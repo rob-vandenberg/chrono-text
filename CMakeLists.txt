@@ -1,10 +1,11 @@
 cmake_minimum_required(VERSION 3.16)
-project(chrono-text VERSION 0.0.2 LANGUAGES CXX)
+project(chrono-text VERSION 0.0.3 LANGUAGES CXX)
 
 # --- Version ------------------------------------------------------------
-# CMakeLists.txt 0.0.2
+# CMakeLists.txt 0.0.3
 
 # --- Version history ----------------------------------------------------
+# v0.0.3: The text area's key table
 # v0.0.2: The program, its libraries Scintilla and Lexilla, and its tests
 # v0.0.1: Initial release
 
@@ -22,6 +23,7 @@ add_library(chrono_text_core STATIC
     src/application_arguments.cpp
     src/main_window.cpp
     src/menu_builder.cpp
+    src/text_area_keys.cpp
     src/menus/file_menu.cpp
     src/menus/edit_menu.cpp
     src/menus/search_menu.cpp

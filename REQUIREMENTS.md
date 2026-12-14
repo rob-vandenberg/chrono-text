@@ -35,3 +35,37 @@ The detailed features are worked out with the owner in brainstorms, and added he
    already works is enabled (the owner, 14 December 2026): File › Exit, and the items the text area already does by
    itself: Edit › Undo, Redo, Cut, Copy, Paste, Delete, Select All, Convert Case to › UPPERCASE and lowercase, and
    View › Zoom › Zoom In, Zoom Out and Restore Default Zoom.
+5. Edit › Cut, Copy and Paste also work with Shift+Del, Ctrl+Insert and Shift+Insert; the menu shows only the first
+   shortcut. The items of View › Fold Level and Unfold Level are exactly "1" to "8".
+
+### Keys of the text area
+
+The text area has none of the library's own keys: it has exactly the reference program's default table below (from
+the reading chat, 14 December 2026). A key not in the table does nothing in the text area, unless a menu shortcut uses
+it. Commands are named by their Scintilla names.
+
+1. Editing: Ctrl+A SELECTALL; Del CLEAR; Ctrl+Z and Alt+Backspace UNDO; Ctrl+Y and Ctrl+Shift+Z REDO; Enter and
+   Shift+Enter NEWLINE; Tab TAB; Shift+Tab BACKTAB; Insert EDITTOGGLEOVERTYPE; Esc CANCEL; Backspace and
+   Shift+Backspace DELETEBACK; Ctrl+Backspace DELWORDLEFT; Ctrl+Del DELWORDRIGHT; Ctrl+Shift+Backspace DELLINELEFT;
+   Ctrl+Shift+Del DELLINERIGHT.
+2. Lines: Ctrl+D SELECTIONDUPLICATE; Ctrl+L LINECUT; Ctrl+Shift+L LINEDELETE; Ctrl+T LINETRANSPOSE; Ctrl+Shift+X
+   LINECOPY. Edit › Line Operations › Duplicate Current Line (LINEDUPLICATE) has no key.
+3. Zoom: Ctrl+Num + ZOOMIN; Ctrl+Num - ZOOMOUT; Ctrl+Num / SETZOOM back to 0. These work as the shortcuts of
+   View › Zoom; the same keys on the main keyboard do not zoom.
+4. Moving the caret, where Shift extends the selection and Alt+Shift makes a column selection:
+   1. Down, Up, Left, Right: LINEDOWN, LINEUP, CHARLEFT, CHARRIGHT, each with its EXTEND and RECTEXTEND forms.
+   2. Ctrl+Down LINESCROLLDOWN; Ctrl+Up LINESCROLLUP.
+   3. Ctrl+] PARADOWN, Ctrl+Shift+] PARADOWNEXTEND; Ctrl+[ PARAUP, Ctrl+Shift+[ PARAUPEXTEND.
+   4. Ctrl+Left WORDLEFT, Ctrl+Shift+Left WORDLEFTEXTEND; Ctrl+Right WORDRIGHT, Ctrl+Shift+Right WORDRIGHTENDEXTEND
+      (to the end of the word).
+   5. Ctrl+/ WORDPARTLEFT, Ctrl+Shift+/ WORDPARTLEFTEXTEND; Ctrl+\ WORDPARTRIGHT, Ctrl+Shift+\ WORDPARTRIGHTEXTEND.
+   6. Home VCHOMEWRAP, Shift+Home VCHOMEWRAPEXTEND, Alt+Shift+Home VCHOMERECTEXTEND, Alt+Home HOMEDISPLAY.
+   7. End LINEENDWRAP, Shift+End LINEENDWRAPEXTEND, Alt+Shift+End LINEENDRECTEXTEND, Alt+End LINEENDDISPLAY.
+   8. Ctrl+Home DOCUMENTSTART, Ctrl+Shift+Home DOCUMENTSTARTEXTEND; Ctrl+End DOCUMENTEND, Ctrl+Shift+End
+      DOCUMENTENDEXTEND.
+   9. PgUp and PgDn: PAGEUP and PAGEDOWN, each with its EXTEND and RECTEXTEND forms.
+5. The bracket, slash and backslash keys are those of the US layout; with Shift they work whichever character the
+   key then gives.
+6. Ctrl+Shift+Up and Ctrl+Shift+Down belong to the menu (Move Up and Move Down Current Line); Ctrl+Shift+T belongs to
+   File › Restore Recent Closed File. While those items are not built, the keys do nothing.
+7. The user can change these keys later; the table is the default.

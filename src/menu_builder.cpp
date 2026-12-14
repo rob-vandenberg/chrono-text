@@ -7,9 +7,10 @@
 #include <QString>
 
 // --- Version ------------------------------------------------------------
-// menu_builder.cpp 0.0.2
+// menu_builder.cpp 0.0.3
 
 // --- Version history ----------------------------------------------------
+// v0.0.3: An item's second shortcut
 // v0.0.2: Initial release
 
 std::map<Command, QAction *> addMenu(QMenuBar *menuBar, const MenuDefinition &definition)
@@ -32,7 +33,10 @@ std::map<Command, QAction *> addMenu(QMenuBar *menuBar, const MenuDefinition &de
             continue;
         }
         QAction *action = menu->addAction(text);
-        action->setShortcut(QKeySequence(QString::fromUtf8(line.shortcut), QKeySequence::PortableText));
+        QList<QKeySequence> shortcuts{QKeySequence(QString::fromUtf8(line.shortcut), QKeySequence::PortableText)};
+        if (*line.secondShortcut)
+            shortcuts.append(QKeySequence(QString::fromUtf8(line.secondShortcut), QKeySequence::PortableText));
+        action->setShortcuts(shortcuts);  // the menu shows the first
         action->setEnabled(line.command != Command::None);
         if (line.command != Command::None)
             actions[line.command] = action;

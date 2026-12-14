@@ -1,9 +1,10 @@
 #include "menus.h"
 
 // --- Version ------------------------------------------------------------
-// edit_menu.cpp 0.0.2
+// edit_menu.cpp 0.0.3
 
 // --- Version history ----------------------------------------------------
+// v0.0.3: Cut, Copy and Paste carry their second shortcuts
 // v0.0.2: Initial release
 
 const MenuDefinition &editMenu()
@@ -12,9 +13,9 @@ const MenuDefinition &editMenu()
         {0, "&Undo", "Ctrl+Z", Command::Undo},
         {0, "&Redo", "Ctrl+Y", Command::Redo},
         {0, menuSeparator},
-        {0, "Cu&t", "Ctrl+X", Command::Cut},
-        {0, "&Copy", "Ctrl+C", Command::Copy},
-        {0, "&Paste", "Ctrl+V", Command::Paste},
+        {0, "Cu&t", "Ctrl+X", Command::Cut, "Shift+Del"},
+        {0, "&Copy", "Ctrl+C", Command::Copy, "Ctrl+Ins"},
+        {0, "&Paste", "Ctrl+V", Command::Paste, "Shift+Ins"},
         {0, "&Delete", "Del", Command::Delete},
         {0, "&Select All", "Ctrl+A", Command::SelectAll},
         {0, "Begin/End &Select", "Ctrl+Shift+B"},

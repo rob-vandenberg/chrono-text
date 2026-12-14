@@ -3,9 +3,10 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// menu_table.h 0.0.2
+// menu_table.h 0.0.3
 
 // --- Version history ----------------------------------------------------
+// v0.0.3: A second shortcut, which the menu does not show
 // v0.0.2: Initial release
 
 // What a menu item does. None: the item has no behaviour yet and is shown greyed out.
@@ -30,12 +31,14 @@ enum class Command {
 inline constexpr const char *menuSeparator = "----";
 
 // One line of a menu, top to bottom. Level 0 lies in the menu itself; a line followed by lines one level deeper is a
-// submenu holding them. The shortcut is in Qt's portable form ("Ctrl+N"), empty for none.
+// submenu holding them. The shortcut is in Qt's portable form ("Ctrl+N"), empty for none; the second shortcut works
+// too, but the menu shows only the first.
 struct MenuLine {
     int level;
     const char *text;
     const char *shortcut = "";
     Command command = Command::None;
+    const char *secondShortcut = "";
 };
 
 struct MenuDefinition {

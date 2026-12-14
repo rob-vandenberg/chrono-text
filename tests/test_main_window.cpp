@@ -11,9 +11,10 @@
 #include <QtTest>
 
 // --- Version ------------------------------------------------------------
-// test_main_window.cpp 0.0.2
+// test_main_window.cpp 0.0.3
 
 // --- Version history ----------------------------------------------------
+// v0.0.3: The text area's keys, and the second shortcuts of Cut, Copy and Paste
 // v0.0.2: Initial release
 
 namespace {
@@ -94,6 +95,12 @@ private slots:
     void exitClosesTheWindow();
     void typedTextArrivesInTheTextArea();
     void theEditItemsActOnTheTextArea();
+    void cutCopyAndPasteHaveTheirSecondShortcuts();
+    void theLineKeysAreTheReferenceProgramsOnes();
+    void controlShiftZRedoes();
+    void controlShiftRightSelectsToTheEndOfTheWord();
+    void controlShiftBracketExtendsToTheNextParagraph();
+    void controlMinusOnTheMainKeyboardDoesNotZoom();
 };
 
 void TestMainWindow::qtGetsNoGrab()
@@ -259,6 +266,74 @@ void TestMainWindow::theEditItemsActOnTheTextArea()
     window.actionFor(Command::ZoomIn)->trigger();
     QCOMPARE(textArea->send(SCI_GETZOOM), sptr_t(1));
     window.actionFor(Command::RestoreDefaultZoom)->trigger();
+    QCOMPARE(textArea->send(SCI_GETZOOM), sptr_t(0));
+}
+
+void TestMainWindow::cutCopyAndPasteHaveTheirSecondShortcuts()
+{
+    MainWindow window;
+    QCOMPARE(window.actionFor(Command::Cut)->shortcuts(),
+             QList<QKeySequence>({QKeySequence(Qt::CTRL | Qt::Key_X), QKeySequence(Qt::SHIFT | Qt::Key_Delete)}));
+    QCOMPARE(window.actionFor(Command::Copy)->shortcuts(),
+             QList<QKeySequence>({QKeySequence(Qt::CTRL | Qt::Key_C), QKeySequence(Qt::CTRL | Qt::Key_Insert)}));
+    QCOMPARE(window.actionFor(Command::Paste)->shortcuts(),
+             QList<QKeySequence>({QKeySequence(Qt::CTRL | Qt::Key_V), QKeySequence(Qt::SHIFT | Qt::Key_Insert)}));
+}
+
+void TestMainWindow::theLineKeysAreTheReferenceProgramsOnes()
+{
+    MainWindow window;
+    ScintillaEditBase *textArea = window.textArea();
+    textArea->send(SCI_SETTEXT, 0, reinterpret_cast<sptr_t>("abc"));
+    textArea->send(SCI_DOCUMENTEND);
+    QTest::keyClick(textArea, Qt::Key_D, Qt::ControlModifier);  // duplicates the line when nothing is selected
+    QCOMPARE(textOf(textArea), QByteArray("abc\nabc"));
+    QTest::keyClick(textArea, Qt::Key_T, Qt::ControlModifier | Qt::ShiftModifier);  // no longer copies the line
+    QCOMPARE(textOf(textArea), QByteArray("abc\nabc"));
+    QTest::keyClick(textArea, Qt::Key_L, Qt::ControlModifier | Qt::ShiftModifier);  // deletes the (last) line
+    QCOMPARE(textOf(textArea), QByteArray("abc"));
+}
+
+void TestMainWindow::controlShiftZRedoes()
+{
+    MainWindow window;
+    ScintillaEditBase *textArea = window.textArea();
+    textArea->send(SCI_SETTEXT, 0, reinterpret_cast<sptr_t>("abc"));
+    textArea->send(SCI_EMPTYUNDOBUFFER);
+    textArea->send(SCI_SELECTALL);
+    textArea->send(SCI_UPPERCASE);
+    textArea->send(SCI_UNDO);
+    QCOMPARE(textOf(textArea), QByteArray("abc"));
+    QTest::keyClick(textArea, Qt::Key_Z, Qt::ControlModifier | Qt::ShiftModifier);
+    QCOMPARE(textOf(textArea), QByteArray("ABC"));
+}
+
+void TestMainWindow::controlShiftRightSelectsToTheEndOfTheWord()
+{
+    MainWindow window;
+    ScintillaEditBase *textArea = window.textArea();
+    textArea->send(SCI_SETTEXT, 0, reinterpret_cast<sptr_t>("hello world"));
+    textArea->send(SCI_GOTOPOS, 0);
+    QTest::keyClick(textArea, Qt::Key_Right, Qt::ControlModifier | Qt::ShiftModifier);
+    QCOMPARE(textArea->send(SCI_GETSELECTIONEND), sptr_t(5));  // the end of "hello", not the start of "world"
+}
+
+void TestMainWindow::controlShiftBracketExtendsToTheNextParagraph()
+{
+    MainWindow window;
+    ScintillaEditBase *textArea = window.textArea();
+    textArea->send(SCI_SETTEXT, 0, reinterpret_cast<sptr_t>("one\n\ntwo"));
+    textArea->send(SCI_GOTOPOS, 0);
+    QTest::keyClick(textArea, Qt::Key_BraceRight, Qt::ControlModifier | Qt::ShiftModifier);  // Ctrl+Shift+] on a US keyboard
+    QVERIFY(textArea->send(SCI_GETSELECTIONEND) > 0);
+    QCOMPARE(textArea->send(SCI_GETSELECTIONSTART), sptr_t(0));
+}
+
+void TestMainWindow::controlMinusOnTheMainKeyboardDoesNotZoom()
+{
+    MainWindow window;
+    ScintillaEditBase *textArea = window.textArea();
+    QTest::keyClick(textArea, Qt::Key_Minus, Qt::ControlModifier);
     QCOMPARE(textArea->send(SCI_GETZOOM), sptr_t(0));
 }
 

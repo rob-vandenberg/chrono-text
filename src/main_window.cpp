@@ -2,6 +2,7 @@
 
 #include "menu_builder.h"
 #include "menus/menus.h"
+#include "text_area_keys.h"
 
 #include <ScintillaEditBase.h>
 #include <Scintilla.h>
@@ -10,9 +11,10 @@
 #include <QMenuBar>
 
 // --- Version ------------------------------------------------------------
-// main_window.cpp 0.0.2
+// main_window.cpp 0.0.3
 
 // --- Version history ----------------------------------------------------
+// v0.0.3: The text area gets the reference program's default keys
 // v0.0.2: Initial release
 
 MainWindow::MainWindow(QWidget *parent)
@@ -21,6 +23,7 @@ MainWindow::MainWindow(QWidget *parent)
 {
     setWindowTitle(QStringLiteral("Chrono Text"));
     setCentralWidget(m_textArea);
+    assignDefaultKeys(m_textArea);
 
     for (const MenuDefinition *definition : {&fileMenu(), &editMenu(), &searchMenu(), &viewMenu(), &encodingMenu()}) {
         for (const auto &[command, action] : addMenu(menuBar(), *definition)) {
