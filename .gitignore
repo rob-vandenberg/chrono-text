@@ -1,0 +1,12 @@
+# Private, never in git (G-30)
+HANDOVER.md
+TODO.md
+scratchpad/
+commit.sh
+push.sh
+build.sh
+release.sh
+dist/
+build/
+build-*/
+__pycache__/
