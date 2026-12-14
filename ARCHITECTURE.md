@@ -23,3 +23,9 @@ C++20, Qt 6 Widgets, built with CMake.
    change (`showTranslated`). `cmake/translations.cmake` gives the target `update_translations`, which gathers the
    texts into `translations/chrono-text.pot`, and builds every `translations/chrono-text_<code>.po` into the program
    under `:/i18n`. Only US English is carried now.
+10. Theme and scaling, copied whole from Chrono IP Scanner (namespace `chrono_text`): `src/settings/theme.*` (the 51
+    colours), `theme_painter.*` (the parts Fusion would shade itself), `appearance.*` (theme, scale and language from
+    the settings group `appearance`), and the UI scaling `program_scale.*`, `scaled_style.*`, `scaled_sizes.*`,
+    `exact_font.*`, with `src/fixed_places.*`, `src/indented_menu_style.*` and `src/toolbar_icon.*` (the icons of
+    `art/icons-dark/` and `art/icons-light/`). The fonts in `fonts/` and the icons are built into the program.
+11. `src/c_message_box.*` is the shared CMessageBox, copied unchanged.

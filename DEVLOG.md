@@ -25,3 +25,9 @@ desktop entry, the app description and the `.deb` and `.rpm` recipe, with the pa
 
 Multi-language support: every menu text is marked for translation and set again at once when the language changes,
 the template `translations/chrono-text.pot`, and the US English file built into the program.
+
+## 0.0.6 (14 December 2026)
+
+The Chrono theme, fonts and UI scaling (stages B and C of the changelist, delivered together because the scaling
+style draws the theme's parts): the palette in both themes with Follow the system, `--dark` and `--light`, Noto Sans
+10pt, the scaling files copied from Chrono IP Scanner, the icon sets and CMessageBox.

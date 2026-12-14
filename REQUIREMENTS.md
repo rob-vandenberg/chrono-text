@@ -52,6 +52,19 @@ The detailed features are worked out with the owner in brainstorms, and added he
 3. At start the program shows the stored language when it has it, else the computer's language when it has it, else
    US English.
 
+### Theme, fonts and UI scaling
+
+1. The window, the menus and every dialog are drawn in the Chrono palette, Light or Dark, with Qt's Fusion style;
+   the default is Follow the system, which follows the desktop while the program runs. The editing area keeps its
+   own colours.
+2. `--dark` and `--light` choose the theme of one run; the stored theme does not change.
+3. The program's font is its own Noto Sans at 10pt; Noto Sans and Noto Sans Mono ship with it. The editing area keeps
+   its own font.
+4. The whole program is drawn at the UI scaling (50% to 200%, in steps of 5%, default 100%); the editing area's own
+   size stays with View › Zoom. Until the Settings window exists, the scale and the theme are only read from the
+   stored settings.
+5. Message boxes are the shared CMessageBox, in the program's colours, icons and scale.
+
 ### Menus
 
 1. The menu bar holds File, Edit, Search, View and Encoding, in that order. Each menu holds the items of the reference

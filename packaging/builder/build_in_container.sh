@@ -6,9 +6,10 @@
 # Copyright (C) 2026 Rob Vandenberg
 #
 # --- Version ------------------------------------------------------------
-# build_in_container.sh 0.0.5
+# build_in_container.sh 0.0.6
 #
 # --- Version history ----------------------------------------------------
+# v0.0.6: The fonts, which the program carries inside itself, and their licence beside it
 # v0.0.5: The translations go into the build
 # v0.0.4: Initial release
 #
@@ -34,7 +35,7 @@ stop() {
 # Only what a build needs is copied in, never the whole folder: of Scintilla and Lexilla only their code and licence.
 rm -rf /work
 mkdir -p /work
-tar -C /src -cf - CMakeLists.txt LICENSE cmake src art packaging translations \
+tar -C /src -cf - CMakeLists.txt LICENSE cmake src art fonts packaging translations \
     third_party/scintilla/License.txt third_party/scintilla/include third_party/scintilla/src \
     third_party/scintilla/qt/ScintillaEditBase \
     third_party/lexilla/License.txt third_party/lexilla/include third_party/lexilla/src third_party/lexilla/lexlib \
@@ -120,6 +121,7 @@ licence qt /work/packaging/licences/LGPL-3.0.txt /work/packaging/licences/GPL-3.
     /work/packaging/licences/GPL-2.0.txt "$QT"/sbom/*.spdx*
 licence scintilla /work/third_party/scintilla/License.txt
 licence lexilla /work/third_party/lexilla/License.txt
+licence noto-fonts /work/fonts/OFL.txt
 find "$LICENCES" -type f -exec chmod 0644 {} +
 
 # The program starts here, with no screen, and keeps running: a first check before the packages.

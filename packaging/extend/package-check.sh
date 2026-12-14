@@ -6,9 +6,10 @@
 # Copyright (C) 2026 Rob Vandenberg
 #
 # --- Version ------------------------------------------------------------
-# package-check.sh 0.0.4
+# package-check.sh 0.0.6
 #
 # --- Version history ----------------------------------------------------
+# v0.0.6: The fonts' licence
 # v0.0.4: Initial release: the desktop entry, the icon, the app description and the licences of Scintilla and Lexilla
 #
 # This project's own checks of an installed package. build.sh runs it in every bare test container, as an ordinary
@@ -20,3 +21,4 @@ set -u
 [ -s /usr/share/metainfo/io.github.rob_vandenberg.chrono_text.metainfo.xml ] || { echo "THE APP DESCRIPTION IS MISSING"; exit 1; }
 [ -s /opt/chrono-text/licences/scintilla/License.txt ] || { echo "SCINTILLA'S LICENCE IS MISSING"; exit 1; }
 [ -s /opt/chrono-text/licences/lexilla/License.txt ] || { echo "LEXILLA'S LICENCE IS MISSING"; exit 1; }
+[ -s /opt/chrono-text/licences/noto-fonts/OFL.txt ] || { echo "THE FONTS LICENCE IS MISSING"; exit 1; }

@@ -1,16 +1,25 @@
 #pragma once
 
-#include <QString>
+#include "settings/theme.h"
+
+#include <QStringList>
+
+#include <optional>
 
 // --- Version ------------------------------------------------------------
-// application_setup.h 0.0.5
+// application_setup.h 0.0.6
 
 // --- Version history ----------------------------------------------------
+// v0.0.6: The program's fonts, Noto Sans 10pt, and the theme asked with --dark or --light; the language comes from
+//         Appearance
 // v0.0.5: Initial release: the names, the settings' place and the language
 
-// Sets up the running application before its first window: its names, where its settings live, and its language.
+// Sets up the running application before its first window: its names, its fonts and US English underneath every
+// other language. The theme, the scale and the language come after it, from chrono_text::Appearance.
 void setUpApplication();
 
-// The language to show at start: the stored one when the program has it, else the computer's when the program has
-// it, else US English (application-requirements.md, section 8.1 item 8 and 8.3 item 7).
-QString languageAtStart();
+// The program's own arguments, as the program was started, without what main() adds for Qt (-nograb).
+QStringList ownArguments(int argc, char *argv[]);
+
+// The theme of this run when --dark or --light was given; the stored theme does not change.
+std::optional<chrono_text::Theme> themeAsked(const QStringList &arguments);

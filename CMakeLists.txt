@@ -1,10 +1,11 @@
 cmake_minimum_required(VERSION 3.16)
-project(chrono-text VERSION 0.0.5 LANGUAGES CXX)
+project(chrono-text VERSION 0.0.6 LANGUAGES CXX)
 
 # --- Version ------------------------------------------------------------
-# CMakeLists.txt 0.0.5
+# CMakeLists.txt 0.0.6
 
 # --- Version history ----------------------------------------------------
+# v0.0.6: The theme, the UI scaling, the fonts, the icon sets and CMessageBox
 # v0.0.5: The language switch, the application setup and the translations
 # v0.0.4: The window icon from art/, the install rule and the switch that leaves the tests out of a release build
 # v0.0.3: The text area's key table
@@ -30,7 +31,18 @@ include(cmake/translations.cmake)
 add_library(chrono_text_core STATIC
     src/application_arguments.cpp
     src/application_setup.cpp
+    src/c_message_box.cpp
+    src/fixed_places.cpp
+    src/indented_menu_style.cpp
     src/language_switch.cpp
+    src/toolbar_icon.cpp
+    src/settings/appearance.cpp
+    src/settings/exact_font.cpp
+    src/settings/program_scale.cpp
+    src/settings/scaled_sizes.cpp
+    src/settings/scaled_style.cpp
+    src/settings/theme.cpp
+    src/settings/theme_painter.cpp
     src/main_window.cpp
     src/menu_builder.cpp
     src/text_area_keys.cpp
@@ -46,6 +58,11 @@ target_compile_options(chrono_text_core PRIVATE -Wall -Wextra -Wpedantic)
 target_link_libraries(chrono_text_core PUBLIC Qt6::Widgets Qt6::Svg scintilla_qt lexilla)
 # The application icon: its one source is art/chrono-text.svg (G-51)
 qt_add_resources(chrono_text_core "icon" PREFIX "/" BASE art FILES art/chrono-text.svg)
+# The program's own icons in both themes (application-requirements.md, section 9.4), and its fonts (section 14)
+file(GLOB CHRONO_TEXT_THEME_ICONS CONFIGURE_DEPENDS art/icons-dark/*.svg art/icons-light/*.svg)
+qt_add_resources(chrono_text_core "theme_icons" PREFIX "/art" BASE art FILES ${CHRONO_TEXT_THEME_ICONS})
+qt_add_resources(chrono_text_core "fonts" PREFIX "/fonts" BASE fonts
+    FILES fonts/NotoSans-Regular.ttf fonts/NotoSans-Bold.ttf fonts/NotoSansMono-Regular.ttf)
 # The translations inside the library, so the program and the tests run with the same US English plural forms
 chrono_text_add_translations(chrono_text_core)
 
@@ -82,3 +99,11 @@ qt_add_resources(test_language "test_translations" PREFIX "/test-i18n" BASE "${C
     FILES "${CMAKE_CURRENT_BINARY_DIR}/test-i18n/test_language_de.qm")
 add_test(NAME test_language COMMAND test_language)
 set_tests_properties(test_language PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+
+add_executable(test_appearance tests/test_appearance.cpp)
+target_compile_options(test_appearance PRIVATE -Wall -Wextra -Wpedantic)
+target_link_libraries(test_appearance PRIVATE chrono_text_core Qt6::Test)
+add_test(NAME test_appearance COMMAND test_appearance)
+# An offscreen screen of 1920 x 1080, so large scales are not clamped (application-requirements.md, 10.8 trap 19)
+set_tests_properties(test_appearance PROPERTIES TIMEOUT 20
+    ENVIRONMENT "QT_QPA_PLATFORM=offscreen:size=1920x1080")
