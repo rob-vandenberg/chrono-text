@@ -15,3 +15,8 @@ replaced (D-001), and a Scintilla text area. Scintilla 5.7.0 and Lexilla 5.6.0 a
 
 The text area has the reference program's default key table instead of the library's own keys; Cut, Copy and Paste
 also work with Shift+Del, Ctrl+Insert and Shift+Insert.
+
+## 0.0.4 (14 December 2026)
+
+The application icon in the window and the taskbar, and the packaging: a builder image, the program folder, the
+desktop entry, the app description and the `.deb` and `.rpm` recipe, with the package's own checks.

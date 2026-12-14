@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+#
+# SPDX-License-Identifier: AGPL-3.0-only
+#
+# Chrono Text, a text editor for Linux.
+# Copyright (C) 2026 Rob Vandenberg
+#
+# --- Version ------------------------------------------------------------
+# package-check.sh 0.0.4
+#
+# --- Version history ----------------------------------------------------
+# v0.0.4: Initial release: the desktop entry, the icon, the app description and the licences of Scintilla and Lexilla
+#
+# This project's own checks of an installed package. build.sh runs it in every bare test container, as an ordinary
+# person, after its standard checks (the licence, the libraries, the start). Exit 0 is a pass.
+set -u
+
+[ -s /usr/share/applications/chrono-text.desktop ] || { echo "THE DESKTOP ENTRY IS MISSING"; exit 1; }
+[ -s /usr/share/icons/hicolor/scalable/apps/chrono-text.svg ] || { echo "THE APPLICATION ICON IS MISSING"; exit 1; }
+[ -s /usr/share/metainfo/io.github.rob_vandenberg.chrono_text.metainfo.xml ] || { echo "THE APP DESCRIPTION IS MISSING"; exit 1; }
+[ -s /opt/chrono-text/licences/scintilla/License.txt ] || { echo "SCINTILLA'S LICENCE IS MISSING"; exit 1; }
+[ -s /opt/chrono-text/licences/lexilla/License.txt ] || { echo "LEXILLA'S LICENCE IS MISSING"; exit 1; }

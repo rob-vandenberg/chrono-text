@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Chrono Text
+GenericName=Text Editor
+Comment=Edit text and source code
+Exec=chrono-text
+Icon=chrono-text
+Terminal=false
+Categories=Utility;TextEditor;
+Keywords=text;editor;notepad;code;

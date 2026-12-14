@@ -8,12 +8,14 @@
 #include <Scintilla.h>
 
 #include <QAction>
+#include <QIcon>
 #include <QMenuBar>
 
 // --- Version ------------------------------------------------------------
-// main_window.cpp 0.0.3
+// main_window.cpp 0.0.4
 
 // --- Version history ----------------------------------------------------
+// v0.0.4: The window icon
 // v0.0.3: The text area gets the reference program's default keys
 // v0.0.2: Initial release
 
@@ -22,6 +24,7 @@ MainWindow::MainWindow(QWidget *parent)
     , m_textArea(new ScintillaEditBase(this))
 {
     setWindowTitle(QStringLiteral("Chrono Text"));
+    setWindowIcon(QIcon(QStringLiteral(":/chrono-text.svg")));
     setCentralWidget(m_textArea);
     assignDefaultKeys(m_textArea);
 

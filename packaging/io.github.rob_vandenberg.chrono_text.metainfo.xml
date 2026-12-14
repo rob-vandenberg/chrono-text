@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<!-- Chrono Text's description for the software centre. Copyright (C) 2026 Rob Vandenberg -->
+<component type="desktop-application">
+  <id>io.github.rob_vandenberg.chrono_text</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>AGPL-3.0-only</project_license>
+  <name>Chrono Text</name>
+  <summary>Edit text and source code</summary>
+  <description>
+    <p>
+      Chrono Text is a text editor for Linux, for plain text and source code. It is built on the Scintilla editing
+      component.
+    </p>
+  </description>
+  <launchable type="desktop-id">chrono-text.desktop</launchable>
+  <icon type="stock">chrono-text</icon>
+  <url type="homepage">https://github.com/rob-vandenberg/chrono-text</url>
+  <developer id="io.github.rob_vandenberg">
+    <name>Rob Vandenberg</name>
+  </developer>
+  <categories>
+    <category>Utility</category>
+    <category>TextEditor</category>
+  </categories>
+  <provides>
+    <binary>chrono-text</binary>
+  </provides>
+  <content_rating type="oars-1.1"/>
+  <releases>
+    <release version="0.0.4" date="2026-12-14"/>
+  </releases>
+</component>

@@ -11,9 +11,10 @@
 #include <QtTest>
 
 // --- Version ------------------------------------------------------------
-// test_main_window.cpp 0.0.3
+// test_main_window.cpp 0.0.4
 
 // --- Version history ----------------------------------------------------
+// v0.0.4: The window shows the application icon
 // v0.0.3: The text area's keys, and the second shortcuts of Cut, Copy and Paste
 // v0.0.2: Initial release
 
@@ -101,6 +102,7 @@ private slots:
     void controlShiftRightSelectsToTheEndOfTheWord();
     void controlShiftBracketExtendsToTheNextParagraph();
     void controlMinusOnTheMainKeyboardDoesNotZoom();
+    void theWindowShowsTheApplicationIcon();
 };
 
 void TestMainWindow::qtGetsNoGrab()
@@ -335,6 +337,12 @@ void TestMainWindow::controlMinusOnTheMainKeyboardDoesNotZoom()
     ScintillaEditBase *textArea = window.textArea();
     QTest::keyClick(textArea, Qt::Key_Minus, Qt::ControlModifier);
     QCOMPARE(textArea->send(SCI_GETZOOM), sptr_t(0));
+}
+
+void TestMainWindow::theWindowShowsTheApplicationIcon()
+{
+    MainWindow window;
+    QVERIFY(!window.windowIcon().pixmap(32, 32).isNull());
 }
 
 QTEST_MAIN(TestMainWindow)

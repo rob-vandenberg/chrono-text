@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <title>chrono-text.svg</title>
+  <g id="Layer_1" data-name="Layer 1">
+    <path d="M26 0 L102 0 C116.359 0 128 11.641 128 26 L128 102 C128 116.359 116.359 128 102 128 L26 128 C11.641 128 0 116.359 0 102 L0 26 C0 11.641 11.641 0 26 0 Z" fill="#2b6cb0"/>
+    <path d="M30 14 L70 14 L88 32 L88 98 C88 101.314 85.314 104 82 104 L30 104 C26.686 104 24 101.314 24 98 L24 20 C24 16.686 26.686 14 30 14 Z" fill="#ffffff"/>
+    <path d="M70 14 L70 27 C70 29.761 72.239 32 75 32 L88 32 Z" fill="#2b6cb0" fill-opacity="0.35"/>
+    <g fill="#2b6cb0">
+      <rect x="32" y="38" width="30" height="5" rx="2.5"/>
+      <rect x="40" y="48" width="34" height="5" rx="2.5"/>
+      <rect x="40" y="58" width="40" height="5" rx="2.5"/>
+      <rect x="40" y="68" width="26" height="5" rx="2.5"/>
+      <rect x="32" y="78" width="22" height="5" rx="2.5"/>
+      <rect x="32" y="88" width="34" height="5" rx="2.5"/>
+    </g>
+    <circle cx="97" cy="93" r="23" fill="#ed8936" stroke="#ffffff" stroke-width="6"/>
+    <polyline points="97,79 97,93 106,99" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

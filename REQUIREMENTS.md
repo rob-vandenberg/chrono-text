@@ -19,6 +19,7 @@ The detailed features are worked out with the owner in brainstorms, and added he
 
 1. The window is titled "Chrono Text" and holds a text area (Scintilla) below the menu bar. Text can be typed,
    selected and edited in it.
+2. The window and the taskbar show the application icon, `art/chrono-text.svg`.
 
 ### Menus
 
