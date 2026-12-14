@@ -5,9 +5,10 @@
 #include <QtGlobal>
 
 // --- Version ------------------------------------------------------------
-// menus.h 0.0.5
+// menus.h 0.0.8
 
 // --- Version history ----------------------------------------------------
+// v0.0.8: The menu "?"
 // v0.0.5: QT_TRANSLATE_NOOP for the menu files; every menu text is in the context "Menu"
 // v0.0.2: Initial release
 
@@ -17,3 +18,4 @@ const MenuDefinition &editMenu();
 const MenuDefinition &searchMenu();
 const MenuDefinition &viewMenu();
 const MenuDefinition &encodingMenu();
+const MenuDefinition &helpMenu();

@@ -1,19 +1,22 @@
 #include "application_arguments.h"
+#include "c_about_box.h"
 #include "main_window.h"
 
 #include <ScintillaEditBase.h>
 #include <Scintilla.h>
 
 #include <QAction>
+#include <QLabel>
 #include <QMenu>
 #include <QMenuBar>
 #include <QSet>
 #include <QtTest>
 
 // --- Version ------------------------------------------------------------
-// test_main_window.cpp 0.0.4
+// test_main_window.cpp 0.0.8
 
 // --- Version history ----------------------------------------------------
+// v0.0.8: The menu "?" with About, F1 and the About box
 // v0.0.4: The window shows the application icon
 // v0.0.3: The text area's keys, and the second shortcuts of Cut, Copy and Paste
 // v0.0.2: Initial release
@@ -87,7 +90,7 @@ class TestMainWindow : public QObject
 
 private slots:
     void qtGetsNoGrab();
-    void theMenuBarHoldsTheFiveMenusInOrder();
+    void theMenuBarHoldsTheSixMenusInOrder();
     void itemsHaveTheShortcutsOfTheDescription_data();
     void itemsHaveTheShortcutsOfTheDescription();
     void eachMenuStartsAndEndsAsTheDescriptionSays();
@@ -103,6 +106,7 @@ private slots:
     void controlShiftBracketExtendsToTheNextParagraph();
     void controlMinusOnTheMainKeyboardDoesNotZoom();
     void theWindowShowsTheApplicationIcon();
+    void aboutAndF1OpenTheAboutBox();
 };
 
 void TestMainWindow::qtGetsNoGrab()
@@ -118,13 +122,13 @@ void TestMainWindow::qtGetsNoGrab()
     QCOMPARE(arguments[3], nullptr);
 }
 
-void TestMainWindow::theMenuBarHoldsTheFiveMenusInOrder()
+void TestMainWindow::theMenuBarHoldsTheSixMenusInOrder()
 {
     MainWindow window;
     QStringList titles;
     for (QAction *action : topMenus(window))
         titles << action->text();
-    QCOMPARE(titles, QStringList({"&File", "&Edit", "&Search", "&View", "E&ncoding"}));
+    QCOMPARE(titles, QStringList({"&File", "&Edit", "&Search", "&View", "E&ncoding", "?"}));
     QCOMPARE(window.windowTitle(), QStringLiteral("Chrono Text"));
 }
 
@@ -182,7 +186,9 @@ void TestMainWindow::eachMenuStartsAndEndsAsTheDescriptionSays()
         {"&Find...", "Find characters in rang&e..."},
         {"Always on &Top", "Monito&ring (tail -f)"},
         {"ANSI", "Convert to UTF-16 LE BOM"},
+        {"About", "About"},
     };
+    QCOMPARE(topMenus(window).size(), expected.size());
     const QList<QAction *> menus = topMenus(window);
     for (int index = 0; index < menus.size(); ++index) {
         const QList<QAction *> items = menuOf(menus[index])->actions();
@@ -227,7 +233,7 @@ void TestMainWindow::onlyTheWorkingItemsAreEnabled()
     }
     const QSet<QString> working = {"E&xit", "&Undo", "&Redo", "Cu&t", "&Copy", "&Paste", "&Delete", "&Select All",
                                    "&UPPERCASE", "&lowercase", "Zoom &In (Ctrl+Mouse Wheel Up)",
-                                   "Zoom &Out (Ctrl+Mouse Wheel Down)", "&Restore Default Zoom"};
+                                   "Zoom &Out (Ctrl+Mouse Wheel Down)", "&Restore Default Zoom", "About"};
     QCOMPARE(enabled, working);
 }
 
@@ -343,6 +349,32 @@ void TestMainWindow::theWindowShowsTheApplicationIcon()
 {
     MainWindow window;
     QVERIFY(!window.windowIcon().pixmap(32, 32).isNull());
+}
+
+void TestMainWindow::aboutAndF1OpenTheAboutBox()
+{
+    MainWindow window;
+    window.show();
+    QAction *about = window.actionFor(Command::About);
+    QVERIFY(about != nullptr);
+    QCOMPARE(about->shortcut(), QKeySequence(Qt::Key_F1));
+    QCOMPARE(window.findChild<CAboutBox *>(), nullptr);
+    about->trigger();
+    auto *box = window.findChild<CAboutBox *>();
+    QVERIFY(box != nullptr);
+    QVERIFY(box->isVisible());
+    // A second time brings the same box to the front instead of opening another.
+    about->trigger();
+    QCOMPARE(window.findChildren<CAboutBox *>().size(), 1);
+    const QStringList texts = [box] {
+        QStringList all;
+        for (const QLabel *label : box->findChildren<QLabel *>())
+            all << label->text();
+        return all;
+    }();
+    QVERIFY2(texts.join(QLatin1Char(' ')).contains(QStringLiteral("Chrono Text")), qPrintable(texts.join(QLatin1Char('|'))));
+    QVERIFY2(texts.join(QLatin1Char(' ')).contains(QStringLiteral(CHRONO_TEXT_VERSION)), qPrintable(texts.join(QLatin1Char('|'))));
+    box->close();
 }
 
 QTEST_MAIN(TestMainWindow)

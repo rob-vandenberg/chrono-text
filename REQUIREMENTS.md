@@ -71,7 +71,7 @@ The detailed features are worked out with the owner in brainstorms, and added he
 
 ### Menus
 
-1. The menu bar holds File, Edit, Search, View and Encoding, in that order. Each menu holds the items of the reference
+1. The menu bar holds File, Edit, Search, View, Encoding and "?", in that order. Each menu holds the items of the reference
    program's menu of the same name in its default English form: the same texts, underlined letters, separators,
    submenus, order and default shortcuts.
 2. The items that only make sense on Windows are replaced (the owner, 14 December 2026): "Explorer" becomes "File
@@ -86,6 +86,9 @@ The detailed features are worked out with the owner in brainstorms, and added he
    View › Zoom › Zoom In, Zoom Out and Restore Default Zoom.
 5. Edit › Cut, Copy and Paste also work with Shift+Del, Ctrl+Insert and Shift+Insert; the menu shows only the first
    shortcut. The items of View › Fold Level and Unfold Level are exactly "1" to "8".
+6. The last menu, "?", ends with About, with F1 (the owner, 14 December 2026); its other items come later. About
+   opens the shared Chrono About box with the program's name, version, icon and licence; it shows no repository link
+   and no Check for Update until the GitHub repository exists. It keeps its size and place.
 
 ### Keys of the text area
 

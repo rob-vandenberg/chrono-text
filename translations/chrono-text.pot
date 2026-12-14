@@ -5,6 +5,22 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "X-Qt-Contexts: true\n"
 
+#: ../src/c_about_box.cpp:347
+#, qt-format
+msgctxt "CAboutBox|"
+msgid "About %1"
+msgstr ""
+
+#: ../src/c_about_box.cpp:349
+msgctxt "CAboutBox|"
+msgid "Check for Update"
+msgstr ""
+
+#: ../src/c_about_box.cpp:350
+msgctxt "CAboutBox|"
+msgid "Close"
+msgstr ""
+
 #: ../src/menus/edit_menu.cpp:13
 msgctxt "Menu|"
 msgid "&Edit"
@@ -1794,4 +1810,57 @@ msgstr ""
 #: ../src/menus/view_menu.cpp:113
 msgctxt "Menu|"
 msgid "Monito&ring (tail -f)"
+msgstr ""
+
+#: ../src/menus/help_menu.cpp:11
+msgctxt "Menu|"
+msgid "?"
+msgstr ""
+
+#: ../src/menus/help_menu.cpp:12
+msgctxt "Menu|"
+msgid "About"
+msgstr ""
+
+#: ../src/c_message_box.cpp:91
+msgctxt "QMessageBox|"
+msgid "Show Details..."
+msgstr ""
+
+#: ../src/c_message_box.cpp:96
+msgctxt "QMessageBox|"
+msgid "Hide Details..."
+msgstr ""
+
+#: ../src/c_message_box.cpp:989
+#, qt-format
+msgctxt "QMessageBox|"
+msgid "<h3>About Qt</h3><p>This program uses Qt version %1.</p>"
+msgstr ""
+
+#: ../src/c_message_box.cpp:991
+#, qt-format
+msgctxt "QMessageBox|"
+msgid ""
+"<p>Qt is a C++ toolkit for cross-platform application development.</p><p>Qt "
+"provides single-source portability across all major desktop operating "
+"systems. It is also available for embedded Linux and other embedded and "
+"mobile operating systems.</p><p>Qt is available under multiple licensing "
+"options designed to accommodate the needs of our various users.</p><p>Qt "
+"licensed under our commercial license agreement is appropriate for "
+"development of proprietary/commercial software where you do not want to "
+"share any source code with third parties or otherwise cannot comply with the "
+"terms of GNU (L)GPL.</p><p>Qt licensed under GNU (L)GPL is appropriate for "
+"the development of Qt&nbsp;applications provided you can comply with the "
+"terms and conditions of the respective licenses.</p><p>Please see <a "
+"href=\"https://%2/\">%2</a> for an overview of Qt licensing.</p><p>Copyright "
+"(C) The Qt Company Ltd. and other contributors.</p><p>Qt and the Qt logo are "
+"trademarks of The Qt Company Ltd.</p><p>Qt is The Qt Company Ltd. product "
+"developed as an open source project. See <a href=\"https://%3/\">%3</a> for "
+"more information.</p>"
+msgstr ""
+
+#: ../src/c_message_box.cpp:1010
+msgctxt "QMessageBox|"
+msgid "About Qt"
 msgstr ""

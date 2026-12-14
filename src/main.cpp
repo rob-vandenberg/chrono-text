@@ -10,9 +10,10 @@
 #include <QSettings>
 
 // --- Version ------------------------------------------------------------
-// main.cpp 0.0.7
+// main.cpp 0.0.8
 
 // --- Version history ----------------------------------------------------
+// v0.0.8: The window keeps the About box's place in the settings
 // v0.0.7: One Chrono Text per person; the main window keeps its size and place
 // v0.0.6: The theme, the scale and the language from Appearance before the first window; --dark and --light
 // v0.0.5: The names and the language from setUpApplication
@@ -38,7 +39,7 @@ int main(int argc, char *argv[])
     chrono_text::Appearance appearance(settings, themeAsked(arguments));
     showLanguage(appearance.language());
 
-    MainWindow window;
+    MainWindow window(&settings);
     QObject::connect(&single, &chrono_text::SingleInstance::showRequested, &window, &MainWindow::comeToFront);
     // Its size and place at 100% (section 2.3); the first time 1000 x 700 at 100%, centred on the desktop.
     constexpr int firstWidth = 1000;

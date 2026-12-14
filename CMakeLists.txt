@@ -1,10 +1,11 @@
 cmake_minimum_required(VERSION 3.16)
-project(chrono-text VERSION 0.0.7 LANGUAGES CXX)
+project(chrono-text VERSION 0.0.8 LANGUAGES CXX)
 
 # --- Version ------------------------------------------------------------
-# CMakeLists.txt 0.0.7
+# CMakeLists.txt 0.0.8
 
 # --- Version history ----------------------------------------------------
+# v0.0.8: The About box, the license file and the menu "?"
 # v0.0.7: The window place, the dialog helper and the single instance
 # v0.0.6: The theme, the UI scaling, the fonts, the icon sets and CMessageBox
 # v0.0.5: The language switch, the application setup and the translations
@@ -32,11 +33,13 @@ include(cmake/translations.cmake)
 add_library(chrono_text_core STATIC
     src/application_arguments.cpp
     src/application_setup.cpp
+    src/c_about_box.cpp
     src/c_message_box.cpp
     src/fixed_dialog.cpp
     src/fixed_places.cpp
     src/indented_menu_style.cpp
     src/language_switch.cpp
+    src/license_file.cpp
     src/single_instance.cpp
     src/toolbar_icon.cpp
     src/window_place.cpp
@@ -55,6 +58,7 @@ add_library(chrono_text_core STATIC
     src/menus/search_menu.cpp
     src/menus/view_menu.cpp
     src/menus/encoding_menu.cpp
+    src/menus/help_menu.cpp
 )
 target_include_directories(chrono_text_core PUBLIC src)
 target_compile_definitions(chrono_text_core PUBLIC CHRONO_TEXT_VERSION="${PROJECT_VERSION}")

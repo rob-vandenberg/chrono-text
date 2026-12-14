@@ -36,3 +36,7 @@ style draws the theme's parts): the palette in both themes with Follow the syste
 
 The main window keeps its size and place at 100% and its maximized state, is at least 320 x 180, and a second start
 brings the running window to the front.
+
+## 0.0.8 (14 December 2026)
+
+The menu "?" with About and F1, opening the shared CAboutBox with the program's name, version, icon and licence.

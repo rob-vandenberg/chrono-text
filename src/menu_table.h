@@ -3,9 +3,10 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// menu_table.h 0.0.3
+// menu_table.h 0.0.8
 
 // --- Version history ----------------------------------------------------
+// v0.0.8: About
 // v0.0.3: A second shortcut, which the menu does not show
 // v0.0.2: Initial release
 
@@ -25,6 +26,7 @@ enum class Command {
     RestoreDefaultZoom,
     Uppercase,
     Lowercase,
+    About,
 };
 
 // The text of a separator line.

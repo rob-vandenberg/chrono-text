@@ -10,9 +10,10 @@
 #include <QtTest>
 
 // --- Version ------------------------------------------------------------
-// test_language.cpp 0.0.5
+// test_language.cpp 0.0.8
 
 // --- Version history ----------------------------------------------------
+// v0.0.8: The menu "?" too
 // v0.0.5: Initial release: the menus change language at once, and every menu text is in the template
 
 namespace {
@@ -81,7 +82,7 @@ void TestLanguage::everyMenuTextIsInTheTemplate()
 {
     const QSet<QString> texts = templateTexts(QStringLiteral(CHRONO_TEXT_SOURCE_DIR "/translations/chrono-text.pot"));
     QVERIFY(!texts.isEmpty());
-    for (const MenuDefinition *menu : {&fileMenu(), &editMenu(), &searchMenu(), &viewMenu(), &encodingMenu()}) {
+    for (const MenuDefinition *menu : {&fileMenu(), &editMenu(), &searchMenu(), &viewMenu(), &encodingMenu(), &helpMenu()}) {
         QVERIFY2(texts.contains(QString::fromUtf8(menu->title)), menu->title);
         for (const MenuLine &line : menu->lines) {
             if (QLatin1String(line.text) == QLatin1String(menuSeparator))

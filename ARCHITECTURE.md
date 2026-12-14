@@ -32,3 +32,5 @@ C++20, Qt 6 Widgets, built with CMake.
 12. `src/window_place.*` keeps a window's size (at 100%), place and maximized state in the settings;
     `src/fixed_dialog.*` is the base of dialog boxes; `src/single_instance.*` keeps one copy per person through a
     local connection. All three copied from Chrono IP Scanner.
+13. `src/c_about_box.*` is the shared CAboutBox, copied unchanged; `src/license_file.*` finds the LICENSE it shows;
+    `src/menus/help_menu.cpp` is the menu "?".
