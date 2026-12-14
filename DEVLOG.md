@@ -40,3 +40,8 @@ brings the running window to the front.
 ## 0.0.8 (14 December 2026)
 
 The menu "?" with About and F1, opening the shared CAboutBox with the program's name, version, icon and licence.
+
+## 0.0.9 (14 December 2026)
+
+The room around menu bar items and menu rows now scales with the UI scaling, like every other control (a change to
+the copied scaling style); `LICENSE` is the shared licence file, which the About box shows.

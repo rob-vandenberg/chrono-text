@@ -28,9 +28,12 @@ C++20, Qt 6 Widgets, built with CMake.
     the settings group `appearance`), and the UI scaling `program_scale.*`, `scaled_style.*`, `scaled_sizes.*`,
     `exact_font.*`, with `src/fixed_places.*`, `src/indented_menu_style.*` and `src/toolbar_icon.*` (the icons of
     `art/icons-dark/` and `art/icons-light/`). The fonts in `fonts/` and the icons are built into the program.
+    `scaled_style.cpp` differs from the shared copy since 0.0.9: the room around menu bar items and menu rows is
+    measured at 100% and scaled once (see its version history), so menus scale like every other control.
 11. `src/c_message_box.*` is the shared CMessageBox, copied unchanged.
 12. `src/window_place.*` keeps a window's size (at 100%), place and maximized state in the settings;
     `src/fixed_dialog.*` is the base of dialog boxes; `src/single_instance.*` keeps one copy per person through a
     local connection. All three copied from Chrono IP Scanner.
-13. `src/c_about_box.*` is the shared CAboutBox, copied unchanged; `src/license_file.*` finds the LICENSE it shows;
+13. `src/c_about_box.*` is the shared CAboutBox, copied unchanged; `src/license_file.*` finds the LICENSE it shows.
+    `LICENSE` is the shared licence file of the Chrono programs, unchanged: one line per paragraph, for the About box;
     `src/menus/help_menu.cpp` is the menu "?".

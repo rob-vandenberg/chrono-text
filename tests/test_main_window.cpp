@@ -1,11 +1,13 @@
 #include "application_arguments.h"
 #include "c_about_box.h"
+#include "license_file.h"
 #include "main_window.h"
 
 #include <ScintillaEditBase.h>
 #include <Scintilla.h>
 
 #include <QAction>
+#include <QFile>
 #include <QLabel>
 #include <QMenu>
 #include <QMenuBar>
@@ -13,9 +15,10 @@
 #include <QtTest>
 
 // --- Version ------------------------------------------------------------
-// test_main_window.cpp 0.0.8
+// test_main_window.cpp 0.0.9
 
 // --- Version history ----------------------------------------------------
+// v0.0.9: The About box's licence is the shared file: Linux line endings, one line per paragraph
 // v0.0.8: The menu "?" with About, F1 and the About box
 // v0.0.4: The window shows the application icon
 // v0.0.3: The text area's keys, and the second shortcuts of Cut, Copy and Paste
@@ -107,6 +110,7 @@ private slots:
     void controlMinusOnTheMainKeyboardDoesNotZoom();
     void theWindowShowsTheApplicationIcon();
     void aboutAndF1OpenTheAboutBox();
+    void theAboutBoxLicenceHasOneLinePerParagraph();
 };
 
 void TestMainWindow::qtGetsNoGrab()
@@ -375,6 +379,20 @@ void TestMainWindow::aboutAndF1OpenTheAboutBox()
     QVERIFY2(texts.join(QLatin1Char(' ')).contains(QStringLiteral("Chrono Text")), qPrintable(texts.join(QLatin1Char('|'))));
     QVERIFY2(texts.join(QLatin1Char(' ')).contains(QStringLiteral(CHRONO_TEXT_VERSION)), qPrintable(texts.join(QLatin1Char('|'))));
     box->close();
+}
+
+void TestMainWindow::theAboutBoxLicenceHasOneLinePerParagraph()
+{
+    QFile licence(licenseFilePath());
+    QVERIFY2(licence.open(QIODevice::ReadOnly), qPrintable(licence.fileName()));
+    const QByteArray text = licence.readAll();
+    QVERIFY(!text.contains('\r'));
+    // The first sentence of the preamble is one line, not broken inside the sentence.
+    const QByteArray first = "The GNU Affero General Public License is a free, copyleft license";
+    const qsizetype start = text.indexOf(first);
+    QVERIFY(start >= 0);
+    const QByteArray line = text.mid(start, text.indexOf('\n', start) - start);
+    QVERIFY2(line.contains("network server software."), line.constData());
 }
 
 QTEST_MAIN(TestMainWindow)

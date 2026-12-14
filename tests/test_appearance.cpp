@@ -14,9 +14,10 @@
 #include <QtTest>
 
 // --- Version ------------------------------------------------------------
-// test_appearance.cpp 0.0.6
+// test_appearance.cpp 0.0.9
 
 // --- Version history ----------------------------------------------------
+// v0.0.9: The menu bar and a menu row are half and double their size at 50% and 200%, within 1 pixel
 // v0.0.6: Initial release: the Chrono palette in both themes, --dark and --light, Noto Sans 10pt and the UI scaling
 
 using chrono_text::Appearance;
@@ -95,24 +96,37 @@ void TestAppearance::theMenusScaleWithTheUiScaling()
     QSettings settings(m_folder.filePath(QStringLiteral("scale.conf")), QSettings::IniFormat);
     Appearance appearance(settings, Theme::Light);
     MainWindow window;
+    QMenu *file = window.menuBar()->actions().first()->menu();
+    QAction *firstItem = file->actions().first();
     struct Measured
     {
         int bar = 0;
+        QSize row;
         qreal line = 0;
     };
-    const auto measuredAt = [&window](int percent) {
+    const auto measuredAt = [&window, file, firstItem](int percent) {
         chrono_text::setProgramScale(percent);
         QCoreApplication::processEvents();
-        return Measured{window.menuBar()->sizeHint().height(), QFontMetricsF(window.menuBar()->font()).height()};
+        file->adjustSize();
+        return Measured{window.menuBar()->sizeHint().height(), file->actionGeometry(firstItem).size(),
+                        QFontMetricsF(window.menuBar()->font()).height()};
     };
     const Measured full = measuredAt(100);
     const Measured half = measuredAt(50);
     const Measured twice = measuredAt(200);
-    // The menus' words scale exactly with every step (exact fonts), and the menu bar grows and shrinks with them.
-    QVERIFY2(qAbs(half.line * 2 - full.line) < 0.5, qPrintable(QStringLiteral("%1 %2").arg(half.line).arg(full.line)));
-    QVERIFY2(qAbs(twice.line - full.line * 2) < 0.5, qPrintable(QStringLiteral("%1 %2").arg(twice.line).arg(full.line)));
-    QVERIFY(half.bar < full.bar);
-    QVERIFY(twice.bar > full.bar);
+    const auto near = [](qreal measured, qreal expected) { return qAbs(measured - expected) <= 1.0; };
+    const auto report = [](const char *what, qreal measured, qreal atFull) {
+        return qPrintable(QStringLiteral("%1: %2, at 100%: %3").arg(QLatin1String(what)).arg(measured).arg(atFull));
+    };
+    // The words scale exactly, and so does the room around them: the menu bar and a menu row are half and double.
+    QVERIFY2(qAbs(half.line * 2 - full.line) < 0.5, report("line at 50%", half.line, full.line));
+    QVERIFY2(qAbs(twice.line - full.line * 2) < 0.5, report("line at 200%", twice.line, full.line));
+    QVERIFY2(near(half.bar, full.bar / 2.0), report("menu bar at 50%", half.bar, full.bar));
+    QVERIFY2(near(twice.bar, full.bar * 2.0), report("menu bar at 200%", twice.bar, full.bar));
+    QVERIFY2(near(half.row.height(), full.row.height() / 2.0), report("row height at 50%", half.row.height(), full.row.height()));
+    QVERIFY2(near(twice.row.height(), full.row.height() * 2.0), report("row height at 200%", twice.row.height(), full.row.height()));
+    QVERIFY2(near(half.row.width(), full.row.width() / 2.0), report("row width at 50%", half.row.width(), full.row.width()));
+    QVERIFY2(near(twice.row.width(), full.row.width() * 2.0), report("row width at 200%", twice.row.width(), full.row.width()));
     chrono_text::setProgramScale(100);
 }
 

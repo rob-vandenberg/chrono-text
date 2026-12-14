@@ -34,9 +34,14 @@
 #include <QWidget>
 
 // --- Version ------------------------------------------------------------
-// scaled_style.cpp 0.0.6
+// scaled_style.cpp 0.0.9
 
 // --- Version history ----------------------------------------------------
+// v0.0.9: CHANGED FROM THE SHARED COPY: the room around a menu bar item and a menu row is measured at 100% and
+//         scaled once, like every other control (CT_MenuBarItem and CT_MenuItem left isMeasuredDirectly); a menu
+//         row's icon column and shortcut column, which Qt measures at the real size, are reduced to 100% while the
+//         room is measured (AsAtFullSize), and so are its words, because Fusion takes a row's height from its
+//         font's line height (scaledSizeFromContents). Before, Fusion's fixed room stayed the same at every scale
 // v0.0.6: Copied from Chrono IP Scanner 1.5.160
 
 namespace chrono_text {
@@ -122,6 +127,14 @@ public:
             frame->tabBarSize = (QSizeF(m_tabBarWas) / factor).toSize();
             frame->leftCornerWidgetSize = (QSizeF(m_leftCornerWas) / factor).toSize();
             frame->rightCornerWidgetSize = (QSizeF(m_rightCornerWas) / factor).toSize();
+        } else if (auto* item = qstyleoption_cast<QStyleOptionMenuItem*>(m_option)) {
+            // The icon column and the shortcut column of a menu row come measured at the real size: at 100% too
+            // while the room around the row is measured, or they came back scaled a second time.
+            m_menuItem = item;
+            m_iconColumnWas = item->maxIconWidth;
+            m_shortcutColumnWas = item->reservedShortcutWidth;
+            item->maxIconWidth = qRound(m_iconColumnWas / factor);
+            item->reservedShortcutWidth = qRound(m_shortcutColumnWas / factor);
         } else if (auto* tab = qstyleoption_cast<QStyleOptionTab*>(m_option)) {
             m_icon = &tab->iconSize;
             m_tab = tab;
@@ -146,6 +159,10 @@ public:
         m_option->fontMetrics = m_metrics;
         if (m_icon != nullptr) {
             *m_icon = m_iconWas;
+        }
+        if (m_menuItem != nullptr) {
+            m_menuItem->maxIconWidth = m_iconColumnWas;
+            m_menuItem->reservedShortcutWidth = m_shortcutColumnWas;
         }
         if (m_tab != nullptr) {
             m_tab->leftButtonSize = m_leftButtonWas;
@@ -172,6 +189,9 @@ private:
     QSize* m_icon = nullptr;
     QSize m_iconWas;
     QStyleOptionTab* m_tab = nullptr;
+    QStyleOptionMenuItem* m_menuItem = nullptr;
+    int m_iconColumnWas = 0;
+    int m_shortcutColumnWas = 0;
     QSize m_leftButtonWas;
     QSize m_rightButtonWas;
     QStyleOptionTabWidgetFrame* m_frame = nullptr;
@@ -308,9 +328,7 @@ bool isMeasuredDirectly(QStyle::ContentsType type)
     switch (type) {
     case QStyle::CT_ItemViewItem:
     case QStyle::CT_Menu:
-    case QStyle::CT_MenuItem:
     case QStyle::CT_MenuBar:
-    case QStyle::CT_MenuBarItem:
         return true;
     default:
         return false;
@@ -471,10 +489,12 @@ QSize ScaledStyle::scaledSizeFromContents(ContentsType type, const QStyleOption*
         }
     }
 
+    // A menu row's height is the line height of its font, not its words: its words are asked at 100% as well.
+    const QSize given = type == CT_MenuItem ? (QSizeF(inside) / scaleFactor()).toSize() : inside;
     QSize atFullSize;
     {
         const AsAtFullSize asked(option, scaleFactor(), widget);
-        atFullSize = QProxyStyle::sizeFromContents(type, option, inside, widget);
+        atFullSize = QProxyStyle::sizeFromContents(type, option, given, widget);
     }
     if (!atFullSize.isValid()) {
         return atFullSize;
@@ -482,7 +502,7 @@ QSize ScaledStyle::scaledSizeFromContents(ContentsType type, const QStyleOption*
 
     // A side the style makes smaller than its contents is the style's own
     // business and is left as it says.
-    QSize around = atFullSize - inside;
+    QSize around = atFullSize - given;
     if (type == CT_TabBarTab) {
         // Its text, icon and buttons are placed one after the other at 100%, each rounded there.
         around.rwidth() += scaledSize(roundedParts);

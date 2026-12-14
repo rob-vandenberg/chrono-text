@@ -1,10 +1,11 @@
 cmake_minimum_required(VERSION 3.16)
-project(chrono-text VERSION 0.0.8 LANGUAGES CXX)
+project(chrono-text VERSION 0.0.9 LANGUAGES CXX)
 
 # --- Version ------------------------------------------------------------
-# CMakeLists.txt 0.0.8
+# CMakeLists.txt 0.0.9
 
 # --- Version history ----------------------------------------------------
+# v0.0.9: The room around menu items scales (scaled_style.cpp); the version only
 # v0.0.8: The About box, the license file and the menu "?"
 # v0.0.7: The window place, the dialog helper and the single instance
 # v0.0.6: The theme, the UI scaling, the fonts, the icon sets and CMessageBox
