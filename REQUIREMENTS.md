@@ -43,6 +43,10 @@ The detailed features are worked out with the owner in brainstorms, and added he
 1. The window is titled "Chrono Text" and holds a text area (Scintilla) below the menu bar. Text can be typed,
    selected and edited in it.
 2. The window and the taskbar show the application icon, `art/chrono-text.svg`.
+3. The window remembers its size and position, kept at 100% so it opens right at every UI scaling, and opens
+   maximized again when it was closed maximized. The first time it opens at 1000 x 700 at 100%, centred on the
+   desktop. Its content is never smaller than 320 x 180 at 100%.
+4. Only one Chrono Text runs per person: a second start brings the running window to the front and ends.
 
 ### Languages
 

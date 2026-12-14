@@ -6,9 +6,10 @@
 # Copyright (C) 2026 Rob Vandenberg
 #
 # --- Version ------------------------------------------------------------
-# builder_setup.sh 0.0.4
+# builder_setup.sh 0.0.7
 #
 # --- Version history ----------------------------------------------------
+# v0.0.7: Qt's Network, which the single instance needs, is checked too
 # v0.0.4: Initial release
 #
 # Runs once, while the builder image is made (packaging/builder/Containerfile). It puts into Ubuntu 22.04 what a
@@ -49,7 +50,7 @@ export PATH="/opt/tools/bin:$PATH"
 # 3. Qt; its base brings Qt's own SVG and Wayland, and qt5compat brings what Scintilla needs.
 aqt install-qt linux desktop "$QT_VERSION" linux_gcc_64 --outputdir /opt/qt --modules qt5compat
 QT="/opt/qt/$QT_VERSION/gcc_64"
-for library in Core Gui Widgets Svg Core5Compat; do
+for library in Core Gui Widgets Svg Network Core5Compat; do
     test -f "$QT/lib/libQt6$library.so.6" || { echo "Qt's $library is missing from the install." >&2; exit 1; }
 done
 

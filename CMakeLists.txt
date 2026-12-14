@@ -1,10 +1,11 @@
 cmake_minimum_required(VERSION 3.16)
-project(chrono-text VERSION 0.0.6 LANGUAGES CXX)
+project(chrono-text VERSION 0.0.7 LANGUAGES CXX)
 
 # --- Version ------------------------------------------------------------
-# CMakeLists.txt 0.0.6
+# CMakeLists.txt 0.0.7
 
 # --- Version history ----------------------------------------------------
+# v0.0.7: The window place, the dialog helper and the single instance
 # v0.0.6: The theme, the UI scaling, the fonts, the icon sets and CMessageBox
 # v0.0.5: The language switch, the application setup and the translations
 # v0.0.4: The window icon from art/, the install rule and the switch that leaves the tests out of a release build
@@ -18,7 +19,7 @@ set(CMAKE_AUTOMOC ON)
 
 option(CHRONO_TEXT_BUILD_TESTS "Build the tests" ON)
 
-find_package(Qt6 REQUIRED COMPONENTS Core Gui Widgets Svg Core5Compat LinguistTools)
+find_package(Qt6 REQUIRED COMPONENTS Core Gui Widgets Svg Network Core5Compat LinguistTools)
 if(CHRONO_TEXT_BUILD_TESTS)
     find_package(Qt6 REQUIRED COMPONENTS Test)
 endif()
@@ -32,10 +33,13 @@ add_library(chrono_text_core STATIC
     src/application_arguments.cpp
     src/application_setup.cpp
     src/c_message_box.cpp
+    src/fixed_dialog.cpp
     src/fixed_places.cpp
     src/indented_menu_style.cpp
     src/language_switch.cpp
+    src/single_instance.cpp
     src/toolbar_icon.cpp
+    src/window_place.cpp
     src/settings/appearance.cpp
     src/settings/exact_font.cpp
     src/settings/program_scale.cpp
@@ -55,7 +59,7 @@ add_library(chrono_text_core STATIC
 target_include_directories(chrono_text_core PUBLIC src)
 target_compile_definitions(chrono_text_core PUBLIC CHRONO_TEXT_VERSION="${PROJECT_VERSION}")
 target_compile_options(chrono_text_core PRIVATE -Wall -Wextra -Wpedantic)
-target_link_libraries(chrono_text_core PUBLIC Qt6::Widgets Qt6::Svg scintilla_qt lexilla)
+target_link_libraries(chrono_text_core PUBLIC Qt6::Widgets Qt6::Svg Qt6::Network scintilla_qt lexilla)
 # The application icon: its one source is art/chrono-text.svg (G-51)
 qt_add_resources(chrono_text_core "icon" PREFIX "/" BASE art FILES art/chrono-text.svg)
 # The program's own icons in both themes (application-requirements.md, section 9.4), and its fonts (section 14)
@@ -106,4 +110,11 @@ target_link_libraries(test_appearance PRIVATE chrono_text_core Qt6::Test)
 add_test(NAME test_appearance COMMAND test_appearance)
 # An offscreen screen of 1920 x 1080, so large scales are not clamped (application-requirements.md, 10.8 trap 19)
 set_tests_properties(test_appearance PROPERTIES TIMEOUT 20
+    ENVIRONMENT "QT_QPA_PLATFORM=offscreen:size=1920x1080")
+
+add_executable(test_window_place tests/test_window_place.cpp)
+target_compile_options(test_window_place PRIVATE -Wall -Wextra -Wpedantic)
+target_link_libraries(test_window_place PRIVATE chrono_text_core Qt6::Test)
+add_test(NAME test_window_place COMMAND test_window_place)
+set_tests_properties(test_window_place PROPERTIES TIMEOUT 20
     ENVIRONMENT "QT_QPA_PLATFORM=offscreen:size=1920x1080")

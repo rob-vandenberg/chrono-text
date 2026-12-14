@@ -1,6 +1,7 @@
 #include "main_window.h"
 
 #include "menu_builder.h"
+#include "settings/scaled_sizes.h"
 #include "menus/menus.h"
 #include "text_area_keys.h"
 
@@ -12,9 +13,10 @@
 #include <QMenuBar>
 
 // --- Version ------------------------------------------------------------
-// main_window.cpp 0.0.4
+// main_window.cpp 0.0.7
 
 // --- Version history ----------------------------------------------------
+// v0.0.7: comeToFront; the content is at least 320 x 180 at 100%
 // v0.0.4: The window icon
 // v0.0.3: The text area gets the reference program's default keys
 // v0.0.2: Initial release
@@ -35,6 +37,24 @@ MainWindow::MainWindow(QWidget *parent)
         }
     }
     m_textArea->setFocus();
+    // The smallest content of the main window (application-requirements.md, section 2.3 item 7), scaled.
+    constexpr int smallestWidth = 320;
+    constexpr int smallestHeight = 180;
+    chrono_text::setScaledMinimumWidth(this, smallestWidth);
+    chrono_text::setScaledMinimumHeight(this, smallestHeight);
+}
+
+void MainWindow::comeToFront(const QByteArray &activationToken)
+{
+    if (!activationToken.isEmpty()) {
+        // Where Qt takes it from when a window is activated: on Wayland it lets this window come to the front.
+        qputenv("XDG_ACTIVATION_TOKEN", activationToken);
+    }
+    if (isMinimized())
+        showNormal();
+    show();
+    raise();
+    activateWindow();
 }
 
 ScintillaEditBase *MainWindow::textArea() const

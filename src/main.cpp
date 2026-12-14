@@ -3,14 +3,17 @@
 #include "language_switch.h"
 #include "main_window.h"
 #include "settings/appearance.h"
+#include "single_instance.h"
+#include "window_place.h"
 
 #include <QApplication>
 #include <QSettings>
 
 // --- Version ------------------------------------------------------------
-// main.cpp 0.0.6
+// main.cpp 0.0.7
 
 // --- Version history ----------------------------------------------------
+// v0.0.7: One Chrono Text per person; the main window keeps its size and place
 // v0.0.6: The theme, the scale and the language from Appearance before the first window; --dark and --light
 // v0.0.5: The names and the language from setUpApplication
 // v0.0.4: The desktop entry's name, so the desktop shows the icon of chrono-text.desktop
@@ -23,6 +26,12 @@ int main(int argc, char *argv[])
     int qtArgumentCount = static_cast<int>(qtArguments.size()) - 1;
     QApplication application(qtArgumentCount, qtArguments.data());
     setUpApplication();
+    // Runs once per person: a second start brings the first to the front and ends (application-requirements.md,
+    // section 17).
+    const QByteArray activationToken = qgetenv("XDG_ACTIVATION_TOKEN");
+    chrono_text::SingleInstance single;
+    if (!single.becomeTheOnlyOne(activationToken))
+        return 0;
     QSettings settings;
     // The theme, the scaling and the language, before the first window; --dark or --light chooses the theme of
     // this run.
@@ -30,6 +39,11 @@ int main(int argc, char *argv[])
     showLanguage(appearance.language());
 
     MainWindow window;
+    QObject::connect(&single, &chrono_text::SingleInstance::showRequested, &window, &MainWindow::comeToFront);
+    // Its size and place at 100% (section 2.3); the first time 1000 x 700 at 100%, centred on the desktop.
+    constexpr int firstWidth = 1000;
+    constexpr int firstHeight = 700;
+    new chrono_text::WindowPlace(&window, settings, QStringLiteral("main-window/place"), QSize(firstWidth, firstHeight));
     window.show();
     return QApplication::exec();
 }

@@ -31,3 +31,8 @@ the template `translations/chrono-text.pot`, and the US English file built into 
 The Chrono theme, fonts and UI scaling (stages B and C of the changelist, delivered together because the scaling
 style draws the theme's parts): the palette in both themes with Follow the system, `--dark` and `--light`, Noto Sans
 10pt, the scaling files copied from Chrono IP Scanner, the icon sets and CMessageBox.
+
+## 0.0.7 (14 December 2026)
+
+The main window keeps its size and place at 100% and its maximized state, is at least 320 x 180, and a second start
+brings the running window to the front.
