@@ -2,11 +2,13 @@
 
 C++20, Qt 6 Widgets, built with CMake.
 
-1. `src/main.cpp` starts the application; `src/application_arguments.*` gives Qt its arguments, with `-nograb`.
+1. `src/main.cpp` starts the application; `src/application_arguments.*` gives Qt its arguments, with `-nograb`;
+   `src/application_setup.*` sets the names, the settings' place (group `appearance`) and the language at start.
 2. `src/main_window.*` is the window: the menu bar and the text area, and what each working menu item does.
 3. `src/menu_table.h` holds the format of a menu definition: one line per item, with its level, text, shortcut and
    command. `src/menu_builder.*` turns a definition into a Qt menu, greyed out where an item has no command.
-4. `src/menus/` holds one file per menu: File, Edit, Search, View and Encoding.
+4. `src/menus/` holds one file per menu: File, Edit, Search, View and Encoding. Every text is marked with
+   `QT_TRANSLATE_NOOP("Menu", ...)` and translated where it is shown.
 5. `third_party/scintilla` and `third_party/lexilla` hold the unchanged library sources (`third_party/SOURCES.md`);
    `cmake/scintilla.cmake` builds Scintilla's own Qt widget and `cmake/lexilla.cmake` builds Lexilla.
 6. `tests/` holds the Qt Test programs.
@@ -17,3 +19,7 @@ C++20, Qt 6 Widgets, built with CMake.
    `nfpm.yaml` turns that folder, the desktop entry, the app description and the icon into a `.deb` and an `.rpm`;
    `extend/package-check.sh` checks an installed package. The CMake switch `CHRONO_TEXT_BUILD_TESTS=OFF` leaves the
    tests out of that build.
+9. Languages: `src/language_switch.*` puts a language in use and sets every registered text again on a language
+   change (`showTranslated`). `cmake/translations.cmake` gives the target `update_translations`, which gathers the
+   texts into `translations/chrono-text.pot`, and builds every `translations/chrono-text_<code>.po` into the program
+   under `:/i18n`. Only US English is carried now.

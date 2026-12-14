@@ -1,38 +1,56 @@
 #include "menu_builder.h"
 
+#include "language_switch.h"
+
 #include <QAction>
+#include <QCoreApplication>
 #include <QKeySequence>
 #include <QMenu>
 #include <QMenuBar>
 #include <QString>
 
 // --- Version ------------------------------------------------------------
-// menu_builder.cpp 0.0.3
+// menu_builder.cpp 0.0.5
 
 // --- Version history ----------------------------------------------------
+// v0.0.5: Every text is translated where it is shown, and again when the language changes
 // v0.0.3: An item's second shortcut
 // v0.0.2: Initial release
+
+namespace {
+
+// A menu text in the language in use; the menu files mark each with QT_TRANSLATE_NOOP("Menu", ...).
+QString translated(const char *text)
+{
+    return QCoreApplication::translate("Menu", text);
+}
+
+} // namespace
 
 std::map<Command, QAction *> addMenu(QMenuBar *menuBar, const MenuDefinition &definition)
 {
     std::map<Command, QAction *> actions;
-    std::vector<QMenu *> openMenus{menuBar->addMenu(QString::fromUtf8(definition.title))};
+    QMenu *topMenu = menuBar->addMenu(QString());
+    showTranslated(topMenu, [topMenu, title = definition.title] { topMenu->setTitle(translated(title)); });
+    std::vector<QMenu *> openMenus{topMenu};
     const auto &lines = definition.lines;
     for (std::size_t index = 0; index < lines.size(); ++index) {
         const MenuLine &line = lines[index];
         openMenus.resize(static_cast<std::size_t>(line.level) + 1);  // a lower level closes the deeper submenus
         QMenu *menu = openMenus.back();
-        const QString text = QString::fromUtf8(line.text);
-        if (text == QLatin1String(menuSeparator)) {
+        if (QLatin1String(line.text) == QLatin1String(menuSeparator)) {
             menu->addSeparator();
             continue;
         }
         const bool opensSubmenu = index + 1 < lines.size() && lines[index + 1].level > line.level;
         if (opensSubmenu) {
-            openMenus.push_back(menu->addMenu(text));
+            QMenu *submenu = menu->addMenu(QString());
+            showTranslated(submenu, [submenu, text = line.text] { submenu->setTitle(translated(text)); });
+            openMenus.push_back(submenu);
             continue;
         }
-        QAction *action = menu->addAction(text);
+        QAction *action = menu->addAction(QString());
+        showTranslated(menu, [action, text = line.text] { action->setText(translated(text)); });
         QList<QKeySequence> shortcuts{QKeySequence(QString::fromUtf8(line.shortcut), QKeySequence::PortableText)};
         if (*line.secondShortcut)
             shortcuts.append(QKeySequence(QString::fromUtf8(line.secondShortcut), QKeySequence::PortableText));

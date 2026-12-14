@@ -6,9 +6,10 @@
 # Copyright (C) 2026 Rob Vandenberg
 #
 # --- Version ------------------------------------------------------------
-# build_in_container.sh 0.0.4
+# build_in_container.sh 0.0.5
 #
 # --- Version history ----------------------------------------------------
+# v0.0.5: The translations go into the build
 # v0.0.4: Initial release
 #
 # Runs inside the builder image, started by build.sh. /src is the project, read only; /out receives the program
@@ -33,7 +34,7 @@ stop() {
 # Only what a build needs is copied in, never the whole folder: of Scintilla and Lexilla only their code and licence.
 rm -rf /work
 mkdir -p /work
-tar -C /src -cf - CMakeLists.txt LICENSE cmake src art packaging \
+tar -C /src -cf - CMakeLists.txt LICENSE cmake src art packaging translations \
     third_party/scintilla/License.txt third_party/scintilla/include third_party/scintilla/src \
     third_party/scintilla/qt/ScintillaEditBase \
     third_party/lexilla/License.txt third_party/lexilla/include third_party/lexilla/src third_party/lexilla/lexlib \

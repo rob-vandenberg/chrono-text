@@ -11,6 +11,29 @@ and source-code editor for Windows.
 2. Cleanroom: Chrono Text is written from the reference program's behaviour only, never from anybody's source code.
 3. Platform: Linux.
 
+## The Chrono requirements
+
+Chrono Text follows the Chrono application requirements, which every Chrono program shares, with these deviations,
+all decided by the owner:
+
+1. Settings follow the Chrono requirements completely: Chrono Text has the shared Chrono Settings window. The
+   reference program's own settings dialogs are not copied; only which settings exist and what they do.
+2. Two kinds of colours:
+   1. The editing area (text, syntax colours, margins, caret, selection and the like) takes its colours from the
+      chosen theme file, in the reference program's theme format, and looks exactly as in the reference program.
+   2. Everything else (the window, menus, panels, the Settings window) follows the Chrono palette, with Light, Dark
+      and Follow the system.
+   3. Colouring the whole interface from a theme file is not required.
+3. Fonts: Noto Sans and Noto Sans Mono are shipped, but the editor allows any font, including the font a theme file
+   names.
+4. The main window's title shows the open file's full path followed by the program name, "/home/user/notes.txt -
+   Chrono Text"; with unsaved changes an asterisk goes in front, without a space; a new, unnamed file is "new 1",
+   "new 2" and so on.
+5. Keyboard shortcuts: no key is ambiguous. Shortcuts imported from a file in the reference program's format are
+   checked, and one that would make a key ambiguous is refused.
+6. Everything else follows the reference program. Where the two differ and this list does not settle it, the owner
+   decides.
+
 ## Features
 
 The detailed features are worked out with the owner in brainstorms, and added here one by one.
@@ -20,6 +43,14 @@ The detailed features are worked out with the owner in brainstorms, and added he
 1. The window is titled "Chrono Text" and holds a text area (Scintilla) below the menu bar. Text can be typed,
    selected and edited in it.
 2. The window and the taskbar show the application icon, `art/chrono-text.svg`.
+
+### Languages
+
+1. Every text the user sees can be translated; the program is written in US English, and US English is the only
+   language carried for now. The other languages come at a milestone.
+2. A change of language shows at once in every menu, without a restart.
+3. At start the program shows the stored language when it has it, else the computer's language when it has it, else
+   US English.
 
 ### Menus
 

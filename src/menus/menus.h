@@ -2,10 +2,13 @@
 
 #include "menu_table.h"
 
+#include <QtGlobal>
+
 // --- Version ------------------------------------------------------------
-// menus.h 0.0.2
+// menus.h 0.0.5
 
 // --- Version history ----------------------------------------------------
+// v0.0.5: QT_TRANSLATE_NOOP for the menu files; every menu text is in the context "Menu"
 // v0.0.2: Initial release
 
 // The menus of the menu bar, from left to right; each is defined in its own file of this folder.

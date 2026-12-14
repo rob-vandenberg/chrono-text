@@ -20,3 +20,8 @@ also work with Shift+Del, Ctrl+Insert and Shift+Insert.
 
 The application icon in the window and the taskbar, and the packaging: a builder image, the program folder, the
 desktop entry, the app description and the `.deb` and `.rpm` recipe, with the package's own checks.
+
+## 0.0.5 (14 December 2026)
+
+Multi-language support: every menu text is marked for translation and set again at once when the language changes,
+the template `translations/chrono-text.pot`, and the US English file built into the program.

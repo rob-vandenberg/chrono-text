@@ -1,10 +1,11 @@
 cmake_minimum_required(VERSION 3.16)
-project(chrono-text VERSION 0.0.4 LANGUAGES CXX)
+project(chrono-text VERSION 0.0.5 LANGUAGES CXX)
 
 # --- Version ------------------------------------------------------------
-# CMakeLists.txt 0.0.4
+# CMakeLists.txt 0.0.5
 
 # --- Version history ----------------------------------------------------
+# v0.0.5: The language switch, the application setup and the translations
 # v0.0.4: The window icon from art/, the install rule and the switch that leaves the tests out of a release build
 # v0.0.3: The text area's key table
 # v0.0.2: The program, its libraries Scintilla and Lexilla, and its tests
@@ -16,17 +17,20 @@ set(CMAKE_AUTOMOC ON)
 
 option(CHRONO_TEXT_BUILD_TESTS "Build the tests" ON)
 
-find_package(Qt6 REQUIRED COMPONENTS Core Gui Widgets Svg Core5Compat)
+find_package(Qt6 REQUIRED COMPONENTS Core Gui Widgets Svg Core5Compat LinguistTools)
 if(CHRONO_TEXT_BUILD_TESTS)
     find_package(Qt6 REQUIRED COMPONENTS Test)
 endif()
 
 include(cmake/scintilla.cmake)
 include(cmake/lexilla.cmake)
+include(cmake/translations.cmake)
 
 # The program's own code, shared by the program and its tests
 add_library(chrono_text_core STATIC
     src/application_arguments.cpp
+    src/application_setup.cpp
+    src/language_switch.cpp
     src/main_window.cpp
     src/menu_builder.cpp
     src/text_area_keys.cpp
@@ -42,6 +46,8 @@ target_compile_options(chrono_text_core PRIVATE -Wall -Wextra -Wpedantic)
 target_link_libraries(chrono_text_core PUBLIC Qt6::Widgets Qt6::Svg scintilla_qt lexilla)
 # The application icon: its one source is art/chrono-text.svg (G-51)
 qt_add_resources(chrono_text_core "icon" PREFIX "/" BASE art FILES art/chrono-text.svg)
+# The translations inside the library, so the program and the tests run with the same US English plural forms
+chrono_text_add_translations(chrono_text_core)
 
 add_executable(chrono-text src/main.cpp)
 target_compile_options(chrono-text PRIVATE -Wall -Wextra -Wpedantic)
@@ -59,3 +65,20 @@ target_compile_options(test_main_window PRIVATE -Wall -Wextra -Wpedantic)
 target_link_libraries(test_main_window PRIVATE chrono_text_core Qt6::Test)
 add_test(NAME test_main_window COMMAND test_main_window)
 set_tests_properties(test_main_window PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+
+add_executable(test_language tests/test_language.cpp)
+target_compile_options(test_language PRIVATE -Wall -Wextra -Wpedantic)
+target_compile_definitions(test_language PRIVATE CHRONO_TEXT_SOURCE_DIR="${PROJECT_SOURCE_DIR}")
+target_link_libraries(test_language PRIVATE chrono_text_core Qt6::Test)
+# The test's own small translation, compiled from tests/data/test_language_de.ts
+add_custom_command(
+    OUTPUT "${CMAKE_CURRENT_BINARY_DIR}/test-i18n/test_language_de.qm"
+    COMMAND Qt6::lconvert -i "${PROJECT_SOURCE_DIR}/tests/data/test_language_de.ts"
+            -o "${CMAKE_CURRENT_BINARY_DIR}/test-i18n/test_language_de.qm" -of qm
+    DEPENDS "${PROJECT_SOURCE_DIR}/tests/data/test_language_de.ts"
+    VERBATIM
+)
+qt_add_resources(test_language "test_translations" PREFIX "/test-i18n" BASE "${CMAKE_CURRENT_BINARY_DIR}/test-i18n"
+    FILES "${CMAKE_CURRENT_BINARY_DIR}/test-i18n/test_language_de.qm")
+add_test(NAME test_language COMMAND test_language)
+set_tests_properties(test_language PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
