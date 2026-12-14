@@ -10,3 +10,8 @@ dist/
 build/
 build-*/
 __pycache__/
+
+# The libraries' own documentation and macOS images: kept on disk unchanged, never in git (the owner, Q9)
+third_party/scintilla/doc/
+third_party/lexilla/doc/
+third_party/scintilla/cocoa/

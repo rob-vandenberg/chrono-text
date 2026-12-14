@@ -14,7 +14,8 @@
 
 ## 3. Technology
 
-C++ and Qt 6.
+C++20 and Qt 6, with Scintilla (the text area) and Lexilla (the lexers), built from their unchanged sources in
+`third_party/`.
 
 ## 4. Golden rules
 

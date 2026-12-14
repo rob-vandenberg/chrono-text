@@ -1,0 +1,44 @@
+#pragma once
+
+#include <vector>
+
+// --- Version ------------------------------------------------------------
+// menu_table.h 0.0.2
+
+// --- Version history ----------------------------------------------------
+// v0.0.2: Initial release
+
+// What a menu item does. None: the item has no behaviour yet and is shown greyed out.
+enum class Command {
+    None,
+    Exit,
+    Undo,
+    Redo,
+    Cut,
+    Copy,
+    Paste,
+    Delete,
+    SelectAll,
+    ZoomIn,
+    ZoomOut,
+    RestoreDefaultZoom,
+    Uppercase,
+    Lowercase,
+};
+
+// The text of a separator line.
+inline constexpr const char *menuSeparator = "----";
+
+// One line of a menu, top to bottom. Level 0 lies in the menu itself; a line followed by lines one level deeper is a
+// submenu holding them. The shortcut is in Qt's portable form ("Ctrl+N"), empty for none.
+struct MenuLine {
+    int level;
+    const char *text;
+    const char *shortcut = "";
+    Command command = Command::None;
+};
+
+struct MenuDefinition {
+    const char *title;
+    std::vector<MenuLine> lines;
+};

@@ -1,0 +1,266 @@
+#include "application_arguments.h"
+#include "main_window.h"
+
+#include <ScintillaEditBase.h>
+#include <Scintilla.h>
+
+#include <QAction>
+#include <QMenu>
+#include <QMenuBar>
+#include <QSet>
+#include <QtTest>
+
+// --- Version ------------------------------------------------------------
+// test_main_window.cpp 0.0.2
+
+// --- Version history ----------------------------------------------------
+// v0.0.2: Initial release
+
+namespace {
+
+QMenu *menuOf(QAction *action)
+{
+    return action ? action->menu() : nullptr;
+}
+
+QList<QAction *> topMenus(const MainWindow &window)
+{
+    return window.menuBar()->actions();
+}
+
+// The action at a path of menu texts, from the menu bar down; null when there is none.
+QAction *actionAt(const MainWindow &window, const QStringList &path)
+{
+    QList<QAction *> level = topMenus(window);
+    QAction *found = nullptr;
+    for (const QString &text : path) {
+        found = nullptr;
+        for (QAction *action : level) {
+            if (action->text() == text) {
+                found = action;
+                break;
+            }
+        }
+        if (!found)
+            return nullptr;
+        level = menuOf(found) ? menuOf(found)->actions() : QList<QAction *>{};
+    }
+    return found;
+}
+
+// Every item that is not a separator and opens no submenu, in every menu.
+void collectItems(const QList<QAction *> &actions, QList<QAction *> &items)
+{
+    for (QAction *action : actions) {
+        if (action->isSeparator())
+            continue;
+        if (QMenu *menu = menuOf(action))
+            collectItems(menu->actions(), items);
+        else
+            items.append(action);
+    }
+}
+
+QList<QAction *> allItems(const MainWindow &window)
+{
+    QList<QAction *> items;
+    collectItems(topMenus(window), items);
+    return items;
+}
+
+QByteArray textOf(ScintillaEditBase *textArea)
+{
+    const auto length = textArea->send(SCI_GETTEXTLENGTH);
+    QByteArray text(static_cast<int>(length) + 1, '\0');
+    textArea->send(SCI_GETTEXT, static_cast<uptr_t>(length + 1), reinterpret_cast<sptr_t>(text.data()));
+    text.chop(1);
+    return text;
+}
+
+} // namespace
+
+class TestMainWindow : public QObject
+{
+    Q_OBJECT
+
+private slots:
+    void qtGetsNoGrab();
+    void theMenuBarHoldsTheFiveMenusInOrder();
+    void itemsHaveTheShortcutsOfTheDescription_data();
+    void itemsHaveTheShortcutsOfTheDescription();
+    void eachMenuStartsAndEndsAsTheDescriptionSays();
+    void theWindowsItemsAreReplaced();
+    void onlyTheWorkingItemsAreEnabled();
+    void exitClosesTheWindow();
+    void typedTextArrivesInTheTextArea();
+    void theEditItemsActOnTheTextArea();
+};
+
+void TestMainWindow::qtGetsNoGrab()
+{
+    char program[] = "chrono-text";
+    char file[] = "notes.txt";
+    char *argv[] = {program, file, nullptr};
+    const std::vector<char *> arguments = argumentsForQt(2, argv);
+    QCOMPARE(arguments.size(), std::size_t(4));
+    QCOMPARE(QByteArray(arguments[0]), QByteArray("chrono-text"));
+    QCOMPARE(QByteArray(arguments[1]), QByteArray("notes.txt"));
+    QCOMPARE(QByteArray(arguments[2]), QByteArray("-nograb"));
+    QCOMPARE(arguments[3], nullptr);
+}
+
+void TestMainWindow::theMenuBarHoldsTheFiveMenusInOrder()
+{
+    MainWindow window;
+    QStringList titles;
+    for (QAction *action : topMenus(window))
+        titles << action->text();
+    QCOMPARE(titles, QStringList({"&File", "&Edit", "&Search", "&View", "E&ncoding"}));
+    QCOMPARE(window.windowTitle(), QStringLiteral("Chrono Text"));
+}
+
+void TestMainWindow::itemsHaveTheShortcutsOfTheDescription_data()
+{
+    QTest::addColumn<QStringList>("path");
+    QTest::addColumn<QKeySequence>("shortcut");
+    QTest::newRow("New") << QStringList{"&File", "&New"} << QKeySequence(Qt::CTRL | Qt::Key_N);
+    QTest::newRow("Save As") << QStringList{"&File", "Save &As..."} << QKeySequence(Qt::CTRL | Qt::ALT | Qt::Key_S);
+    QTest::newRow("Exit") << QStringList{"&File", "E&xit"} << QKeySequence(Qt::ALT | Qt::Key_F4);
+    QTest::newRow("Delete") << QStringList{"&Edit", "&Delete"} << QKeySequence(Qt::Key_Delete);
+    QTest::newRow("UPPERCASE") << QStringList{"&Edit", "Con&vert Case to", "&UPPERCASE"}
+                               << QKeySequence(Qt::CTRL | Qt::SHIFT | Qt::Key_U);
+    QTest::newRow("Insert Blank Line Below") << QStringList{"&Edit", "&Line Operations", "Insert Blank Line Below Current"}
+                                             << QKeySequence(Qt::CTRL | Qt::ALT | Qt::SHIFT | Qt::Key_Return);
+    QTest::newRow("Word Completion") << QStringList{"&Edit", "&Auto-Completion", "Word Completion"}
+                                     << QKeySequence(Qt::CTRL | Qt::Key_Return);
+    QTest::newRow("Column Editor") << QStringList{"&Edit", "Colum&n Editor..."} << QKeySequence(Qt::ALT | Qt::Key_C);
+    QTest::newRow("Find Volatile Previous") << QStringList{"&Search", "Find (&Volatile) Previous"}
+                                            << QKeySequence(Qt::CTRL | Qt::ALT | Qt::SHIFT | Qt::Key_F3);
+    QTest::newRow("Jump Up Find Mark Style") << QStringList{"&Search", "&Jump Up", "Find Mark Style"}
+                                             << QKeySequence(Qt::CTRL | Qt::SHIFT | Qt::Key_0);
+    QTest::newRow("Next Bookmark") << QStringList{"&Search", "&Bookmark", "Next Bookmark"} << QKeySequence(Qt::Key_F2);
+    QTest::newRow("Zoom In") << QStringList{"&View", "&Zoom", "Zoom &In (Ctrl+Mouse Wheel Up)"}
+                             << QKeySequence(Qt::ControlModifier | Qt::KeypadModifier | Qt::Key_Plus);
+    QTest::newRow("Restore Default Zoom") << QStringList{"&View", "&Zoom", "&Restore Default Zoom"}
+                                          << QKeySequence(Qt::ControlModifier | Qt::KeypadModifier | Qt::Key_Slash);
+    QTest::newRow("9th Tab") << QStringList{"&View", "Ta&b", "9th Tab"}
+                             << QKeySequence(Qt::ControlModifier | Qt::KeypadModifier | Qt::Key_9);
+    QTest::newRow("Move Tab Backward") << QStringList{"&View", "Ta&b", "Move Tab Backward"}
+                                       << QKeySequence(Qt::CTRL | Qt::SHIFT | Qt::Key_PageUp);
+    QTest::newRow("Unfold Level 8") << QStringList{"&View", "Unfold Level", "8"}
+                                    << QKeySequence(Qt::ALT | Qt::SHIFT | Qt::Key_8);
+    QTest::newRow("Text Direction LTR") << QStringList{"&View", "Te&xt Direction LTR"}
+                                        << QKeySequence(Qt::CTRL | Qt::ALT | Qt::Key_L);
+    QTest::newRow("Rename has none") << QStringList{"&File", "&Rename..."} << QKeySequence();
+}
+
+void TestMainWindow::itemsHaveTheShortcutsOfTheDescription()
+{
+    QFETCH(QStringList, path);
+    QFETCH(QKeySequence, shortcut);
+    MainWindow window;
+    QAction *action = actionAt(window, path);
+    QVERIFY2(action, qPrintable(path.join(" > ")));
+    QCOMPARE(action->shortcut(), shortcut);
+}
+
+void TestMainWindow::eachMenuStartsAndEndsAsTheDescriptionSays()
+{
+    MainWindow window;
+    const QList<QStringList> expected = {
+        {"&New", "E&xit"},
+        {"&Undo", "Read-Only Permission"},
+        {"&Find...", "Find characters in rang&e..."},
+        {"Always on &Top", "Monito&ring (tail -f)"},
+        {"ANSI", "Convert to UTF-16 LE BOM"},
+    };
+    const QList<QAction *> menus = topMenus(window);
+    for (int index = 0; index < menus.size(); ++index) {
+        const QList<QAction *> items = menuOf(menus[index])->actions();
+        QCOMPARE(items.first()->text(), expected[index][0]);
+        QCOMPARE(items.last()->text(), expected[index][1]);
+    }
+    QVERIFY(actionAt(window, {"&Edit", "Read-&Only in Chrono Text", "Read-Only on Current Document"}));
+    QVERIFY(actionAt(window, {"&Edit", "&On Selection", "&Redact Selection █ (Shift: ●)"}));
+    QVERIFY(actionAt(window, {"E&ncoding", "Character sets", "Western European", "OEM-US : CP437"}));
+    QVERIFY(actionAt(window, {"E&ncoding", "Character sets", "Vietnamese", "Windows-1258"}));
+}
+
+void TestMainWindow::theWindowsItemsAreReplaced()
+{
+    MainWindow window;
+    QStringList openContainingFolder;
+    for (QAction *action : menuOf(actionAt(window, {"&File", "Open Containing &Folder"}))->actions())
+        openContainingFolder << (action->isSeparator() ? QStringLiteral("----") : action->text());
+    QCOMPARE(openContainingFolder, QStringList({"File Manager", "Terminal", "----", "Folder as Workspace"}));
+    QVERIFY(actionAt(window, {"&File", "Move to &Trash"}));
+    QVERIFY(actionAt(window, {"&Edit", "&On Selection", "Open Containing Folder in File Manager"}));
+    QVERIFY(actionAt(window, {"&Edit", "Read-Only Permission"}));
+    QStringList browsers;
+    for (QAction *action : menuOf(actionAt(window, {"&View", "&View Current File in"}))->actions())
+        browsers << action->text();
+    QCOMPARE(browsers, QStringList({"&Firefox", "&Chrome"}));
+    for (QAction *action : allItems(window)) {
+        const QString text = action->text();
+        QVERIFY2(!text.contains("Explorer") && !text.contains("PowerShell") && text != "cmd" && !text.contains("Recycle")
+                     && !text.contains("in Windows"),
+                 qPrintable(text));
+    }
+}
+
+void TestMainWindow::onlyTheWorkingItemsAreEnabled()
+{
+    MainWindow window;
+    QSet<QString> enabled;
+    for (QAction *action : allItems(window)) {
+        if (action->isEnabled())
+            enabled << action->text();
+    }
+    const QSet<QString> working = {"E&xit", "&Undo", "&Redo", "Cu&t", "&Copy", "&Paste", "&Delete", "&Select All",
+                                   "&UPPERCASE", "&lowercase", "Zoom &In (Ctrl+Mouse Wheel Up)",
+                                   "Zoom &Out (Ctrl+Mouse Wheel Down)", "&Restore Default Zoom"};
+    QCOMPARE(enabled, working);
+}
+
+void TestMainWindow::exitClosesTheWindow()
+{
+    MainWindow window;
+    window.show();
+    QVERIFY(QTest::qWaitForWindowExposed(&window));
+    window.actionFor(Command::Exit)->trigger();
+    QVERIFY(!window.isVisible());
+}
+
+void TestMainWindow::typedTextArrivesInTheTextArea()
+{
+    MainWindow window;
+    window.show();
+    QVERIFY(QTest::qWaitForWindowExposed(&window));
+    QTest::keyClicks(window.textArea(), "hello");
+    QCOMPARE(textOf(window.textArea()), QByteArray("hello"));
+}
+
+void TestMainWindow::theEditItemsActOnTheTextArea()
+{
+    MainWindow window;
+    ScintillaEditBase *textArea = window.textArea();
+    textArea->send(SCI_SETTEXT, 0, reinterpret_cast<sptr_t>("abc"));
+    textArea->send(SCI_EMPTYUNDOBUFFER);
+    window.actionFor(Command::SelectAll)->trigger();
+    window.actionFor(Command::Uppercase)->trigger();
+    QCOMPARE(textOf(textArea), QByteArray("ABC"));
+    window.actionFor(Command::Undo)->trigger();
+    QCOMPARE(textOf(textArea), QByteArray("abc"));
+    window.actionFor(Command::Redo)->trigger();
+    QCOMPARE(textOf(textArea), QByteArray("ABC"));
+    window.actionFor(Command::SelectAll)->trigger();
+    window.actionFor(Command::Delete)->trigger();
+    QCOMPARE(textOf(textArea), QByteArray(""));
+    window.actionFor(Command::ZoomIn)->trigger();
+    QCOMPARE(textArea->send(SCI_GETZOOM), sptr_t(1));
+    window.actionFor(Command::RestoreDefaultZoom)->trigger();
+    QCOMPARE(textArea->send(SCI_GETZOOM), sptr_t(0));
+}
+
+QTEST_MAIN(TestMainWindow)
+#include "test_main_window.moc"
