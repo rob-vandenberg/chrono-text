@@ -65,9 +65,11 @@ The detailed features are worked out with the owner in brainstorms, and added he
 3. The program's font is its own Noto Sans at 10pt; Noto Sans and Noto Sans Mono ship with it. The editing area keeps
    its own font.
 4. The whole program is drawn at the UI scaling (50% to 200%, in steps of 5%, default 100%); the editing area's own
-   size stays with View › Zoom. Until the Settings window exists, the scale and the theme are only read from the
-   stored settings.
-5. Message boxes are the shared CMessageBox, in the program's colours, icons and scale.
+   size stays with View › Zoom. Until the Settings window exists, the theme is only read from the stored settings.
+5. Keys of the UI scaling (the owner, 14 December 2026): Ctrl+Alt++ (also Ctrl+Alt+=) one step of 5% larger, up to
+   200%; Ctrl+Alt+- one step smaller, down to 50%; Ctrl+Alt+0 back to 100%. The whole program shows the new scale at
+   once, and it is stored at once, so the program opens at it next time.
+6. Message boxes are the shared CMessageBox, in the program's colours, icons and scale.
 
 ### Menus
 

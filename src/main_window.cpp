@@ -3,6 +3,7 @@
 #include "c_about_box.h"
 #include "license_file.h"
 #include "menu_builder.h"
+#include "scale_keys.h"
 #include "settings/program_scale.h"
 #include "settings/theme.h"
 #include "window_place.h"
@@ -19,9 +20,10 @@
 #include <QMenuBar>
 
 // --- Version ------------------------------------------------------------
-// main_window.cpp 0.0.8
+// main_window.cpp 0.0.10
 
 // --- Version history ----------------------------------------------------
+// v0.0.10: The keys of the UI scaling
 // v0.0.8: The menu "?" with About, which opens the shared About box
 // v0.0.7: comeToFront; the content is at least 320 x 180 at 100%
 // v0.0.4: The window icon
@@ -44,6 +46,7 @@ MainWindow::MainWindow(QSettings *settings, QWidget *parent)
             connect(action, &QAction::triggered, this, [this, command = command] { run(command); });
         }
     }
+    addScaleKeys(this, m_settings);
     m_textArea->setFocus();
     // The smallest content of the main window (application-requirements.md, section 2.3 item 7), scaled.
     constexpr int smallestWidth = 320;

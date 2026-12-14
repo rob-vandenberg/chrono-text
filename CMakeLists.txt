@@ -1,10 +1,11 @@
 cmake_minimum_required(VERSION 3.16)
-project(chrono-text VERSION 0.0.9 LANGUAGES CXX)
+project(chrono-text VERSION 0.0.10 LANGUAGES CXX)
 
 # --- Version ------------------------------------------------------------
-# CMakeLists.txt 0.0.9
+# CMakeLists.txt 0.0.10
 
 # --- Version history ----------------------------------------------------
+# v0.0.10: The keys of the UI scaling
 # v0.0.9: The room around menu items scales (scaled_style.cpp); the version only
 # v0.0.8: The About box, the license file and the menu "?"
 # v0.0.7: The window place, the dialog helper and the single instance
@@ -53,6 +54,7 @@ add_library(chrono_text_core STATIC
     src/settings/theme_painter.cpp
     src/main_window.cpp
     src/menu_builder.cpp
+    src/scale_keys.cpp
     src/text_area_keys.cpp
     src/menus/file_menu.cpp
     src/menus/edit_menu.cpp

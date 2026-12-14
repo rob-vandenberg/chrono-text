@@ -45,3 +45,8 @@ The menu "?" with About and F1, opening the shared CAboutBox with the program's 
 
 The room around menu bar items and menu rows now scales with the UI scaling, like every other control (a change to
 the copied scaling style); `LICENSE` is the shared licence file, which the About box shows.
+
+## 0.0.10 (14 December 2026)
+
+Keys of the UI scaling: Ctrl+Alt++ (or Ctrl+Alt+=) and Ctrl+Alt+- change the scale by 5%, Ctrl+Alt+0 resets it to
+100%; each change is stored at once.

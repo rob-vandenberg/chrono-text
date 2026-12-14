@@ -3,6 +3,8 @@
 #include "settings/appearance.h"
 #include "settings/program_scale.h"
 
+#include <ScintillaEditBase.h>
+
 #include <QApplication>
 #include <QFontInfo>
 #include <QMenu>
@@ -14,9 +16,10 @@
 #include <QtTest>
 
 // --- Version ------------------------------------------------------------
-// test_appearance.cpp 0.0.9
+// test_appearance.cpp 0.0.10
 
 // --- Version history ----------------------------------------------------
+// v0.0.10: Ctrl+Alt++, Ctrl+Alt+= and Ctrl+Alt+- change the scale by a step, Ctrl+Alt+0 resets it, and it is stored
 // v0.0.9: The menu bar and a menu row are half and double their size at 50% and 200%, within 1 pixel
 // v0.0.6: Initial release: the Chrono palette in both themes, --dark and --light, Noto Sans 10pt and the UI scaling
 
@@ -34,6 +37,7 @@ private slots:
     void darkAndLightChooseTheThemeOfThisRun();
     void theProgramFontIsNotoSansAtTenPoints();
     void theMenusScaleWithTheUiScaling();
+    void theScaleKeysChangeAndStoreTheScale();
 
 private:
     QTemporaryDir m_folder;
@@ -128,6 +132,45 @@ void TestAppearance::theMenusScaleWithTheUiScaling()
     QVERIFY2(near(half.row.width(), full.row.width() / 2.0), report("row width at 50%", half.row.width(), full.row.width()));
     QVERIFY2(near(twice.row.width(), full.row.width() * 2.0), report("row width at 200%", twice.row.width(), full.row.width()));
     chrono_text::setProgramScale(100);
+}
+
+void TestAppearance::theScaleKeysChangeAndStoreTheScale()
+{
+    QSettings settings(m_folder.filePath(QStringLiteral("keys.conf")), QSettings::IniFormat);
+    Appearance appearance(settings, Theme::Light);
+    chrono_text::setProgramScale(100);
+    MainWindow window(&settings);
+    window.show();
+    window.activateWindow();
+    QVERIFY(QTest::qWaitForWindowActive(&window));
+    QWidget *typing = window.textArea();
+    const auto press = [typing](Qt::Key key, Qt::KeyboardModifiers more = {}) {
+        QTest::keyClick(typing, key, Qt::ControlModifier | Qt::AltModifier | more);
+        QCoreApplication::processEvents();
+    };
+    const auto stored = [&settings] { return settings.value(QStringLiteral("appearance/scale")).toInt(); };
+
+    press(Qt::Key_Plus);
+    QCOMPARE(chrono_text::programScale(), 105);
+    QCOMPARE(stored(), 105);
+    press(Qt::Key_Equal);
+    QCOMPARE(chrono_text::programScale(), 110);
+    press(Qt::Key_Minus);
+    QCOMPARE(chrono_text::programScale(), 105);
+    QCOMPARE(stored(), 105);
+    press(Qt::Key_0);
+    QCOMPARE(chrono_text::programScale(), 100);
+    QCOMPARE(stored(), 100);
+
+    // It stops at 200% and at 50%.
+    chrono_text::setProgramScale(200);
+    press(Qt::Key_Equal);
+    QCOMPARE(chrono_text::programScale(), 200);
+    chrono_text::setProgramScale(50);
+    press(Qt::Key_Minus);
+    QCOMPARE(chrono_text::programScale(), 50);
+    press(Qt::Key_0);
+    QCOMPARE(chrono_text::programScale(), 100);
 }
 
 QTEST_MAIN(TestAppearance)

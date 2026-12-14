@@ -37,3 +37,4 @@ C++20, Qt 6 Widgets, built with CMake.
 13. `src/c_about_box.*` is the shared CAboutBox, copied unchanged; `src/license_file.*` finds the LICENSE it shows.
     `LICENSE` is the shared licence file of the Chrono programs, unchanged: one line per paragraph, for the About box;
     `src/menus/help_menu.cpp` is the menu "?".
+14. `src/scale_keys.*` gives the main window the keys of the UI scaling, and stores the scale in `appearance/scale`.
