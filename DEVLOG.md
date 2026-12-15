@@ -132,3 +132,8 @@ and the Column Mode Tip.
 
 Column editing, stage 3: the Column Editor inserts a text or numbers (decimal, hex, octal, binary, with increase,
 repeat and leading zeros or spaces) on every row, and keeps its values between starts.
+
+## 0.0.27 (15 December 2026)
+
+The tab state icons follow light and dark: in dark mode a light grey pencil for unsaved changes and no icon for a
+saved tab, switching at once.

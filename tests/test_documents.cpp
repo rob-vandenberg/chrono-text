@@ -8,6 +8,7 @@
 #include "documents/session_store.h"
 #include "application_setup.h"
 #include "main_window.h"
+#include "toolbar_icon.h"
 
 #include <ScintillaEditBase.h>
 #include <Scintilla.h>
@@ -17,6 +18,8 @@
 #include <QFile>
 #include <QSettings>
 #include <QAction>
+#include <QApplication>
+#include <QPalette>
 #include <QTemporaryDir>
 #include <QtTest>
 
@@ -24,9 +27,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_documents.cpp 0.0.17
+// test_documents.cpp 0.0.27
 
 // --- Version history ----------------------------------------------------
+// v0.0.27: The tab icons follow light and dark
 // v0.0.17: An opened file replaces a lone unchanged new tab
 // v0.0.13: The tabs and unsaved changes kept between starts
 // v0.0.12: The recent files list, files changed or deleted on disk, Reload from Disk, the files given at start
@@ -102,6 +106,7 @@ private slots:
     void theCloseMultipleCommandsCloseTheirTabs();
     void theTitleShowsThePathAndTheUnsavedMark();
     void aTabShowsAnAmpersandAsItIs();
+    void theTabIconsFollowLightAndDark();
     void exitAsksAndCancelKeepsTheWindow();
     void appendExtensionAddsTheFiltersFirstExtension();
     void theRecentListHoldsClosedFilesNewestFirst();
@@ -460,6 +465,45 @@ void TestDocuments::aTabShowsAnAmpersandAsItIs()
     writeFile(path("a&b.txt"), "x");
     files()->openPath(path("a&b.txt"));
     QCOMPARE(tabs()->tabBar()->tabText(0), QString("a&&b.txt"));  // "&&" draws one "&", never a mnemonic
+}
+
+void TestDocuments::theTabIconsFollowLightAndDark()
+{
+    const auto image = [](const QIcon &icon) { return icon.pixmap(16, 16).toImage(); };
+    const auto drawsNothing = [](const QImage &picture) {
+        for (int y = 0; y < picture.height(); ++y)
+            for (int x = 0; x < picture.width(); ++x)
+                if (qAlpha(picture.pixel(x, y)) != 0)
+                    return false;
+        return true;
+    };
+    writeFile(path("saved.txt"), "x");
+    files()->openPath(path("saved.txt"));
+    Document *unsaved = files()->newFile();
+    type(unsaved, "y");
+    QTabBar *bar = tabs()->tabBar();
+    const QPalette before = QApplication::palette();
+    QPalette light = before;
+    light.setColor(QPalette::Window, QColor(0xf0, 0xf0, 0xf0));
+    QApplication::setPalette(light);
+    QCoreApplication::processEvents();  // Qt tells the widgets through the event loop
+    // Light: the blue floppy for saved, the red one for unsaved.
+    QCOMPARE(image(bar->tabIcon(0)), image(QIcon(":/art/icons-light/tab-saved.svg")));
+    QCOMPARE(image(bar->tabIcon(1)), image(QIcon(":/art/icons-light/tab-unsaved.svg")));
+    QPalette dark = light;
+    dark.setColor(QPalette::Window, QColor(0x2b, 0x2b, 0x2b));
+    QApplication::setPalette(dark);
+    QCoreApplication::processEvents();
+    // Dark, at once: no picture for saved, but the icon keeps its space; the pencil for unsaved.
+    QVERIFY(!bar->tabIcon(0).isNull());
+    QVERIFY(drawsNothing(image(bar->tabIcon(0))));
+    QCOMPARE(image(bar->tabIcon(1)), image(QIcon(":/art/icons-dark/tab-unsaved.svg")));
+    QVERIFY(!drawsNothing(image(bar->tabIcon(1))));
+    QApplication::setPalette(light);
+    QCoreApplication::processEvents();  // Qt tells the widgets through the event loop
+    QCOMPARE(image(bar->tabIcon(0)), image(QIcon(":/art/icons-light/tab-saved.svg")));
+    QApplication::setPalette(before);
+    QCoreApplication::processEvents();
 }
 
 void TestDocuments::exitAsksAndCancelKeepsTheWindow()

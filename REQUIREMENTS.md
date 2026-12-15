@@ -122,9 +122,11 @@ to 4), and the owner's decisions.
    file opens Save As, and cancelling it cancels the close. Cancel stops the whole command. After closing the
    current tab the one to its right becomes current, else the one to its left. There is always one tab: closing the
    last leaves an empty "new <n>" tab.
-5. Each tab shows the file name ("&" as it is) with a state icon (read-only on disk, unsaved in red, saved in blue),
-   a pin button and a close button. Tabs can be dragged to another place. The current tab carries a coloured bar on
-   top; the others are dimmer.
+5. Each tab shows the file name ("&" as it is) with a state icon (read-only on disk; in light mode a red floppy
+   for unsaved and a blue one for saved; in dark mode a light grey pencil for unsaved and no icon for saved, its
+   space kept so names don't shift; the icons switch at once with light and dark), a pin button and a close
+   button. Tabs can be dragged to another place. The current tab carries a coloured bar on top; the others are
+   dimmer.
 6. Exit does not ask (decision 12): the open tabs are kept, unsaved changes included, and the next start shows them
    again in the same order, with the same current tab, pins and caret, and new files keep their "new <n>" names. A
    copy of every tab with unsaved changes is written every 7 seconds when something changed, so a crash loses at

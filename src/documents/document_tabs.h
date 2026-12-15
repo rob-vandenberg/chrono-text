@@ -25,9 +25,10 @@
 class QStackedWidget;
 
 // --- Version ------------------------------------------------------------
-// document_tabs.h 0.0.20
+// document_tabs.h 0.0.27
 
 // --- Version history ----------------------------------------------------
+// v0.0.27: The icons follow light and dark at once
 // v0.0.20: The documentAdded signal
 // v0.0.13: The signal arrangementChanged
 // v0.0.11: Initial release
@@ -71,6 +72,10 @@ signals:
     void arrangementChanged();
     // The tab's close button was clicked.
     void closeRequested(chrono_text::Document *document);
+
+protected:
+    // A switch between light and dark shows every tab's icons of the new mode.
+    void changeEvent(QEvent *event) override;
 
 private:
     int indexOf(const Document *document) const;

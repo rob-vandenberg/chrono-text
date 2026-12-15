@@ -26,15 +26,17 @@
 #include <ScintillaEditBase.h>
 
 #include <QCoreApplication>
+#include <QEvent>
 #include <QHBoxLayout>
 #include <QStackedWidget>
 #include <QToolButton>
 #include <QVBoxLayout>
 
 // --- Version ------------------------------------------------------------
-// document_tabs.cpp 0.0.20
+// document_tabs.cpp 0.0.27
 
 // --- Version history ----------------------------------------------------
+// v0.0.27: The icons follow light and dark at once
 // v0.0.20: The documentAdded signal
 // v0.0.13: Tells when a tab is added, removed or moved
 // v0.0.11: Initial release
@@ -193,6 +195,15 @@ Document *DocumentTabs::documentAt(int index) const
     if (index < 0 || index >= m_tabBar->count())
         return nullptr;
     return static_cast<Document *>(m_tabBar->tabData(index).value<QObject *>());
+}
+
+void DocumentTabs::changeEvent(QEvent *event)
+{
+    QWidget::changeEvent(event);
+    if (event->type() == QEvent::PaletteChange || event->type() == QEvent::ApplicationPaletteChange) {
+        for (Document *document : documents())
+            showState(document);
+    }
 }
 
 void DocumentTabs::showState(Document *document)

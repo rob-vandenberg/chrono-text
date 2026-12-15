@@ -1,10 +1,11 @@
 cmake_minimum_required(VERSION 3.16)
-project(chrono-text VERSION 0.0.26 LANGUAGES CXX)
+project(chrono-text VERSION 0.0.27 LANGUAGES CXX)
 
 # --- Version ------------------------------------------------------------
-# CMakeLists.txt 0.0.26
+# CMakeLists.txt 0.0.27
 
 # --- Version history ----------------------------------------------------
+# v0.0.27: The tab state icons of dark mode
 # v0.0.26: The Column Editor; test_column_numbers, test_column_editor
 # v0.0.25: Begin/End Select and the Column Mode Tip
 # v0.0.24: Column editing; test_column_editing
