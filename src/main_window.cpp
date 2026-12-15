@@ -32,6 +32,7 @@
 #include "documents/text_editing.h"
 #include "documents/text_styler.h"
 #include "documents/whole_line.h"
+#include "search/finder.h"
 
 #include <ScintillaEditBase.h>
 #include <Scintilla.h>
@@ -46,9 +47,10 @@
 #include <QTimer>
 
 // --- Version ------------------------------------------------------------
-// main_window.cpp 0.1.43
+// main_window.cpp 0.1.45
 
 // --- Version history ----------------------------------------------------
+// v0.1.45: Find..., Find Next and Find Previous
 // v0.1.43: The rules of editing; Cut and Copy take the whole line; the numbers follow the Localization settings
 // v0.0.40: The text look of the settings
 // v0.0.37: Alt and the menu bar
@@ -117,6 +119,14 @@ MainWindow::MainWindow(QSettings *settings, const QString &backupFolder, QWidget
     if (m_settings != nullptr)
         m_localization.read(*m_settings);
     m_statusBar->setLocalization(m_localization);
+    // A result while the Find window is closed shows in the status bar for a moment.
+    const auto showResult = [this](const QString &result) {
+        constexpr int moment = 5000;  // milliseconds
+        result.isEmpty() ? statusBar()->clearMessage() : statusBar()->showMessage(result, moment);
+    };
+    m_finder = new chrono_text::Finder(m_tabs, m_styler, m_settings, showResult,
+                                       {actionFor(Command::Find), actionFor(Command::FindNext), actionFor(Command::FindPrevious)}, this);
+    m_finder->setLocalization(m_localization);
     m_languageMenu = new chrono_text::LanguageMenu(menuBar(), m_tabs);
     m_lineEndingMenu = new chrono_text::LineEndingMenu(menuBar(), m_tabs);
     m_beginEndSelect = new chrono_text::BeginEndSelect(m_tabs, actionFor(Command::BeginEndSelect), actionFor(Command::BeginEndSelectColumn), this);
@@ -204,9 +214,15 @@ chrono_text::TextEditing *MainWindow::textEditing() const
     return m_editing;
 }
 
+chrono_text::Finder *MainWindow::finder() const
+{
+    return m_finder;
+}
+
 void MainWindow::setLocalization(const CLocalization &localization)
 {
     m_localization = localization;
+    m_finder->setLocalization(m_localization);
     m_statusBar->setLocalization(m_localization);
 }
 
@@ -316,6 +332,15 @@ void MainWindow::run(Command command)
         return;
     case Command::Preferences:
         emit preferencesAsked();
+        return;
+    case Command::Find:
+        m_finder->open();
+        return;
+    case Command::FindNext:
+        m_finder->findNext();
+        return;
+    case Command::FindPrevious:
+        m_finder->findPrevious();
         return;
     case Command::ColumnEditor:
         if (m_columnEditor == nullptr)

@@ -28,9 +28,10 @@
 class ScintillaEditBase;
 
 // --- Version ------------------------------------------------------------
-// text_styler.h 0.0.40
+// text_styler.h 0.1.45
 
 // --- Version history ----------------------------------------------------
+// v0.1.45: Tells that the theme changed
 // v0.0.40: How the text area looks apart from its theme (TextLook)
 // v0.0.32: The themes for light and dark mode can be chosen
 // v0.0.22: The theme's extra extensions are used in recognition
@@ -74,6 +75,10 @@ public:
     void setLook(const TextLook &look);
     // Colours every tab with another theme.
     void setTheme(const QString &themeName);
+
+signals:
+    // Every tab has the colours of another theme.
+    void themeChanged();
 
 private:
     const QString &themeInUse() const;

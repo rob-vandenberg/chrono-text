@@ -58,9 +58,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_settings_general.cpp 0.1.43
+// test_settings_general.cpp 0.1.45
 
 // --- Version history ----------------------------------------------------
+// v0.1.45: The section Search
 // v0.1.43: The section Editing; the status bar follows Localization
 // v0.0.40: Appearance has sub-sections
 // v0.0.36: The list has the focus after PgUp and PgDn
@@ -298,7 +299,7 @@ void TestSettingsGeneral::pageUpAndPageDownChangeTheSectionFromEveryField()
             QTest::keyClick(field, isFirst ? Qt::Key_PageDown : Qt::Key_PageUp);
             const bool keepsKeys = qobject_cast<QComboBox *>(field) != nullptr || qobject_cast<QAbstractSpinBox *>(field) != nullptr;
             // Moving passes over the row of a section that has sub-sections: Appearance, Editing and Keyboard shortcuts.
-            const int above = section - 1 == 2 || section - 1 == 8 || section - 1 == 12 ? section - 2 : section - 1;
+            const int above = section - 1 == 2 || section - 1 == 8 || section - 1 == 13 ? section - 2 : section - 1;
             const int expected = keepsKeys ? section : isFirst ? 1 : above;
             QVERIFY2(window->currentSection() == expected, qPrintable(QString("%1 in section %2").arg(field->metaObject()->className()).arg(section)));
             if (!keepsKeys)

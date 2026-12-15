@@ -41,9 +41,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_settings_search.cpp 0.1.44
+// test_settings_search.cpp 0.1.45
 
 // --- Version history ----------------------------------------------------
+// v0.1.45: The section Search
 // v0.1.44: The name Auto-Completion
 // v0.1.43: The section Editing
 // v0.0.40: Appearance has sub-sections
@@ -71,8 +72,10 @@ QWidget *page(const QStringList &labels, const QStringList &items = {})
 CKeyboardShortcutsSection *shortcuts(const CSettingsWindow &window, const QString &title)
 {
     for (int section = 0; section < window.sectionCount(); ++section) {
-        if (window.section(section)->title() == title)
-            return qobject_cast<CKeyboardShortcutsSection *>(window.section(section));
+        // "Search" is a section of its own too.
+        auto *keys = qobject_cast<CKeyboardShortcutsSection *>(window.section(section));
+        if (keys != nullptr && keys->title() == title)
+            return keys;
     }
     return nullptr;
 }
@@ -188,7 +191,7 @@ void TestSettingsSearch::theFieldStandsAboveTheListAndIsAsWide()
 
 void TestSettingsSearch::typingLeavesTheSectionsThatMatchAndEmptyingBringsThemBack()
 {
-    const QStringList all{"General", "Localization", "Appearance", "Colors", "Caret and lines", "Margins", "Highlighting", "Special characters", "Editing", "Typing and selecting", "Indentation", "Auto-Completion", "Keyboard shortcuts", "File", "Edit", "View", "Encoding", "Language",
+    const QStringList all{"General", "Localization", "Appearance", "Colors", "Caret and lines", "Margins", "Highlighting", "Special characters", "Editing", "Typing and selecting", "Indentation", "Auto-Completion", "Search", "Keyboard shortcuts", "File", "Edit", "Search", "View", "Encoding", "Language",
                           "Text area", "Settings", "Other"};
     QCOMPARE(rows(*m_window), all);
     type("cURRENCY");
@@ -392,7 +395,7 @@ void TestSettingsSearch::aCommandIsFoundByItsNameAndByItsKeys()
     type("edit");  // a section by its name, before "Editor colors"
     QCOMPARE(m_window->section(m_window->currentSection())->title(), QString("Edit"));
     type("keyboard shortcuts");
-    QCOMPARE(rows(*m_window).size(), 9);
+    QCOMPARE(rows(*m_window).size(), 10);
     type("no key");
     QCOMPARE(m_window->currentSection(), -1);
 }

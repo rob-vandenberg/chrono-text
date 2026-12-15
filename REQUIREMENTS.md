@@ -208,7 +208,7 @@ to 4), and the owner's decisions.
     and reads it for the languages' extensions; a user's own copy in `~/.config/chrono-text/langs.xml` is read in its
     place. The languages are coloured by the theme (item 18).
 15. The Language menu, after Encoding: "None (Normal Text)", then the languages in letter submenus A to V (KIXtart, XML
-    and YAML as single items), then the User Defined Language part, greyed until step 15. The current tab's language
+    and YAML as single items), then the User Defined Language part, greyed until step 16. The current tab's language
     has the radio mark; choosing one gives the tab that language and shows its long name in the status bar, and the
     choice sticks through Save As and the next start.
 16. A file's language is recognised when it is opened and when it is saved under a new name (unless the user chose
@@ -382,6 +382,44 @@ to 4), and the owner's decisions.
    3. Auto-Completion: grey as a whole. Its three matched pairs each have two fields for one character, in the columns Open
       and Close.
    4. Columns and several carets keep working with every combination of these settings.
+12. Search, between Editing and Keyboard shortcuts. Its changes work at once.
+   1. Find: start with the selected text (on); with no selection, start with the word at the caret (on); start with at most
+      1024 characters (1 to 9999); search only in a selection from 1024 characters (1 to 9999); a monospaced font in the
+      fields of Find (off); highlight all matches while Find is open (on).
+   2. Grey: Find in Files and Search on Internet.
+
+### Find
+
+1. Search › Find... (Ctrl+F) opens the window on its tab Find. Find Next (F3) and Find Previous (Shift+F3) work with the
+   window open or closed, with the last text and options, also after a restart; with no text they open the window. They
+   are ordinary commands, in the sub-section Search of Keyboard shortcuts, and work in the window too.
+   Each has its own direction, whatever Backward direction says.
+2. The window has the tabs Find and Replace. It is not modal and stands above the main window only. Its height is fixed and
+   the same on both tabs, its width is the user's; size and place are remembered. Esc, Close and the title bar hide it, and
+   the text gets the focus back.
+3. Opening it from the text fills "Find what" with the selected text, or else the word at the caret; when that is too long
+   or there is none, the last text stays. The field gets the focus with its text selected. Ctrl+F in the window itself
+   leaves the text. A text of several lines is searched as it is; the field shows its line endings as blanks.
+4. "Find what" keeps the last 10 texts, newest first, also after a restart.
+5. Options: In selection (off, grey without a selection; ticked by itself for a large selection), Backward direction (off),
+   Match whole word only (off), Match case (off), Wrap around (on), and the search mode Normal or Extended. All but In
+   selection are kept for the next start. Without Match case, capitals and small letters are the same in every alphabet.
+6. Extended: \n \r \t \0 \\ \xHH \dDDD \oOOO \bBBBBBBBB \uHHHH stand for a character; anything else stays as typed.
+7. Find Next (the button, and Enter) searches in the chosen direction, Shift+Enter the other way. It starts behind the
+   selection, or before it. The match is selected; out of view, it comes in the middle of the window, and folded lines
+   around it open. Several selections become one. In selection doesn't count for it: Find Next searches the whole file.
+8. The bottom line tells the result: that the search went on from the other side (green), that the text can't be found (red;
+   its tooltip names the options that may be the reason), or the count (blue). The next action clears it. While the window is closed,
+   the status bar shows it for 5 seconds.
+9. Count counts in the selection with In selection, else in the entire file with Wrap around, else from the caret to the end
+   or, backward, from the start to the caret. Its number follows Localization.
+10. While the window is open, all matches in view have a background in the theme's colour; where a theme gives the colour of the
+    text's own background, the colour of the text is used, so that it can be seen. The selected match keeps the colour of a selection.
+11. Transparency (on): the window is see-through when it loses the focus, or always, as far as the slider says (60%; 20% to 100%).
+12. In a file of 200 MB, typing and scrolling never wait for counting or the background. A search never changes the text, its
+    saved state or its undo history.
+13. Grey until their versions come: everything of Replace, Regular expression with ". matches newline", and the two Find All
+    buttons.
 
 ### Keys of the text area
 

@@ -48,9 +48,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_settings_editing.cpp 0.1.44
+// test_settings_editing.cpp 0.1.45
 
 // --- Version history ----------------------------------------------------
+// v0.1.45: The section Search
 // v0.1.44: The name Auto-Completion; the matched pairs
 // v0.1.43: Initial release
 
@@ -144,7 +145,7 @@ void TestSettingsEditing::endProgram()
 
 void TestSettingsEditing::thePagesStandUnderEditing()
 {
-    const QStringList titles{"Editing", "Typing and selecting", "Indentation", "Auto-Completion", "Keyboard shortcuts"};
+    const QStringList titles{"Editing", "Typing and selecting", "Indentation", "Auto-Completion", "Search"};
     for (int page = 0; page < titles.size(); ++page)
         QCOMPARE(m_preferences->window()->section(8 + page)->title(), titles[page]);
     m_preferences->window()->setCurrentSection(8);  // has no page of its own

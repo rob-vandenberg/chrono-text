@@ -35,9 +35,10 @@
 #include <QWidget>
 
 // --- Version ------------------------------------------------------------
-// scaled_style.cpp 0.0.37
+// scaled_style.cpp 0.1.45
 
 // --- Version history ----------------------------------------------------
+// v0.1.45: The frame of a group box stays whole at every scale
 // v0.0.37: setStyleHintAnswer and setTabColour
 // v0.0.9: CHANGED FROM THE SHARED COPY: the room around a menu bar item and a menu row is measured at 100% and
 //         scaled once, like every other control (CT_MenuBarItem and CT_MenuItem left isMeasuredDirectly); a menu
@@ -577,7 +578,9 @@ QRect ScaledStyle::styledPart(ComplexControl control, const QStyleOptionComplex*
         const AsAtFullSize asked(option, factor, widget);
         atFullSize = QProxyStyle::subControlRect(control, option, part, widget);
     }
-    return scaledRect(atFullSize, factor);
+    const QRect scaled = scaledRect(atFullSize, factor);
+    // Rounded up, a frame would be a pixel larger than its box, and lose its right or bottom line.
+    return control == CC_GroupBox && part == SC_GroupBoxFrame ? scaled.intersected(option->rect) : scaled;
 }
 
 QRect ScaledStyle::subElementRect(SubElement element, const QStyleOption* option, const QWidget* widget) const

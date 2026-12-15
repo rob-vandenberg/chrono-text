@@ -3,9 +3,10 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// menu_table.h 0.0.37
+// menu_table.h 0.1.45
 
 // --- Version history ----------------------------------------------------
+// v0.1.45: Find..., Find Next and Find Previous
 // v0.0.37: The name of a menu in the settings
 // v0.0.29: Preferences...
 // v0.0.26: Column Editor...
@@ -52,6 +53,9 @@ enum class Command {
     ColumnModeTip,
     ColumnEditor,
     Preferences,
+    Find,
+    FindNext,
+    FindPrevious,
 };
 
 // The text of a separator line.

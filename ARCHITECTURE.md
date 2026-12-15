@@ -139,3 +139,9 @@ C++20, Qt 6 Widgets, built with CMake.
     `completion_page.*` in `src/settings_pages/`, added by `addEditingPages()`.
 40. The main window holds the `CLocalization` in use: from the settings at the start, from the Localization page at every
     change, and from the computer when its formats change. `DocumentStatusBar` writes its numbers with it.
+41. `src/search/` finds. `Finder` holds the options, runs the commands and tells the results; `FindWindow` only shows the
+    choices and asks. `text_search` does the searching in a text area, with Scintilla's own search. `MatchCounter` counts in
+    pieces of a few milliseconds between the other events. `MatchBackground` gives the matches in view a background, with
+    Scintilla's indicator 28, and searches no more than the part on the screen. `HistoryField` is a field with its last
+    texts, `ResultLine` the bottom line of the window. `SearchOptions` and `FindSettings` are kept in the settings under `search/`; the page
+    is `src/settings_pages/search_page.*`.

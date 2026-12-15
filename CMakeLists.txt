@@ -1,10 +1,11 @@
 cmake_minimum_required(VERSION 3.16)
-project(chrono-text VERSION 0.1.44 LANGUAGES CXX)
+project(chrono-text VERSION 0.1.45 LANGUAGES CXX)
 
 # --- Version ------------------------------------------------------------
-# CMakeLists.txt 0.1.44
+# CMakeLists.txt 0.1.45
 
 # --- Version history ----------------------------------------------------
+# v0.1.45: Find, with Settings > Search
 # v0.1.44: The version only
 # v0.1.43: The rules of editing, the pages of the section Editing and their tests
 # v0.0.42: The version only
@@ -153,6 +154,17 @@ add_library(chrono_text_core STATIC
     src/settings_pages/highlighting_page.cpp
     src/settings_pages/special_characters_page.cpp
     src/preferences.cpp
+    src/search/extended_text.cpp
+    src/search/find_settings.cpp
+    src/search/find_window.cpp
+    src/search/finder.cpp
+    src/search/history_field.cpp
+    src/search/match_background.cpp
+    src/search/match_counter.cpp
+    src/search/result_line.cpp
+    src/search/search_options.cpp
+    src/search/text_search.cpp
+    src/settings_pages/search_page.cpp
     src/menus/settings_menu.cpp
     src/menus/language_menu.cpp
     src/menus/file_menu.cpp
@@ -361,3 +373,15 @@ target_compile_options(test_eol_conversion PRIVATE -Wall -Wextra -Wpedantic)
 target_link_libraries(test_eol_conversion PRIVATE chrono_text_core Qt6::Test)
 add_test(NAME test_eol_conversion COMMAND test_eol_conversion)
 set_tests_properties(test_eol_conversion PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+
+add_executable(test_text_search tests/test_text_search.cpp)
+target_compile_options(test_text_search PRIVATE -Wall -Wextra -Wpedantic)
+target_link_libraries(test_text_search PRIVATE chrono_text_core Qt6::Test)
+add_test(NAME test_text_search COMMAND test_text_search)
+set_tests_properties(test_text_search PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+
+add_executable(test_find_window tests/test_find_window.cpp)
+target_compile_options(test_find_window PRIVATE -Wall -Wextra -Wpedantic)
+target_link_libraries(test_find_window PRIVATE chrono_text_core Qt6::Test)
+add_test(NAME test_find_window COMMAND test_find_window)
+set_tests_properties(test_find_window PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")

@@ -1,0 +1,73 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+//
+// Chrono Text, a text editor for Linux.
+// Copyright (C) 2026 Rob Vandenberg <RobVandenberg64@gmail.com>
+//
+// This program is free software: you can redistribute it and/or modify it
+// under the terms of the GNU Affero General Public License version 3 as
+// published by the Free Software Foundation.
+//
+// This program is distributed in the hope that it will be useful, but
+// WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU Affero
+// General Public License for more details.
+//
+// You should have received a copy of the GNU Affero General Public License
+// along with this program. If not, see <https://www.gnu.org/licenses/>.
+
+#pragma once
+
+#include "search/text_search.h"
+
+#include <QColor>
+#include <QObject>
+#include <QPointer>
+#include <QTimer>
+
+// --- Version ------------------------------------------------------------
+// match_background.h 0.1.45
+
+// --- Version history ----------------------------------------------------
+// v0.1.45: Initial release
+
+namespace chrono_text {
+
+class DocumentTabs;
+class TextStyler;
+
+// Gives every match in view a background in the current tab, shortly after the text, the place in it or the search
+// changed. The match that is selected keeps the colour of a selection.
+class MatchBackground : public QObject
+{
+    Q_OBJECT
+
+public:
+    MatchBackground(DocumentTabs *tabs, TextStyler *styler, QObject *parent = nullptr);
+    ~MatchBackground() override;
+
+    // What to show; an empty query shows nothing.
+    void show(const text_search::Query &query);
+
+    // The theme's own colour for matches; when that is the colour of the background, that of the text.
+    static QColor colourIn(const TextStyler &styler);
+
+    static constexpr int indicator = 28;  // the number the themes give this colour
+
+protected:
+    bool eventFilter(QObject *watched, QEvent *event) override;
+
+private:
+    void follow(ScintillaEditBase *area);
+    void update();
+    std::vector<text_search::Range> matchesInView() const;
+    void clear();
+
+    DocumentTabs *m_tabs;
+    TextStyler *m_styler;
+    QPointer<ScintillaEditBase> m_area;
+    text_search::Query m_query;
+    std::vector<text_search::Range> m_shown;
+    QTimer m_soon;
+};
+
+} // namespace chrono_text

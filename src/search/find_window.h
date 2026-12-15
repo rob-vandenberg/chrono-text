@@ -1,0 +1,128 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+//
+// Chrono Text, a text editor for Linux.
+// Copyright (C) 2026 Rob Vandenberg <RobVandenberg64@gmail.com>
+//
+// This program is free software: you can redistribute it and/or modify it
+// under the terms of the GNU Affero General Public License version 3 as
+// published by the Free Software Foundation.
+//
+// This program is distributed in the hope that it will be useful, but
+// WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU Affero
+// General Public License for more details.
+//
+// You should have received a copy of the GNU Affero General Public License
+// along with this program. If not, see <https://www.gnu.org/licenses/>.
+
+#pragma once
+
+#include "search/result_line.h"
+#include "search/search_options.h"
+
+#include <QDialog>
+
+class QAbstractButton;
+class QButtonGroup;
+class QCheckBox;
+class QGridLayout;
+class QGroupBox;
+class QLabel;
+class QPushButton;
+class QRadioButton;
+class QSlider;
+class QTabBar;
+class QToolButton;
+
+// --- Version ------------------------------------------------------------
+// find_window.h 0.1.45
+
+// --- Version history ----------------------------------------------------
+// v0.1.45: Initial release
+
+namespace chrono_text {
+
+class HistoryField;
+
+// The window of Find and Replace, with a tab for each. It stays open beside the text; it only asks for what the user
+// chose, the searching is the Finder's. Its height is fixed, its width is the user's.
+class FindWindow : public QDialog
+{
+    Q_OBJECT
+
+public:
+    enum class Tab { Find, Replace };
+
+    FindWindow(const SearchOptions &options, const WindowTransparency &transparency, QWidget *parent = nullptr);
+
+    SearchOptions options() const;
+    WindowTransparency transparency() const;
+    void setText(const QString &text);
+    // Puts the keyboard in "Find what", with its text selected.
+    void startTyping();
+    void showTab(Tab tab);
+    Tab tab() const;
+
+    QStringList history() const;
+    void setHistory(const QStringList &texts);
+    void remember();
+    void setMonospaced(bool isMonospaced);
+
+    // "In selection" is grey without a selection.
+    void setHasSelection(bool hasSelection);
+    // Ticks "In selection" for a large selection; `false` takes back only a tick that was set here.
+    void searchInSelection(bool isLarge);
+
+    ResultLine *result() const { return m_result; }
+
+signals:
+    void optionsChanged();
+    void transparencyChanged();
+    void findAsked(bool isBackward);
+    void countAsked();
+    // Hidden by Esc, Close or its title bar.
+    void closed();
+
+protected:
+    void done(int result) override;
+    void keyPressEvent(QKeyEvent *event) override;
+    void changeEvent(QEvent *event) override;
+    bool event(QEvent *event) override;
+
+private:
+    void addFields(QGridLayout *grid);
+    QWidget *optionBoxes();
+    QGroupBox *modeBox();
+    QGroupBox *transparencyBox();
+    void addButtons(QGridLayout *grid);
+    void showChosen();
+    void showOpacity();
+    void followScale();
+    void takeWidth();
+
+    QTabBar *m_tabs;
+    HistoryField *m_text;
+    QLabel *m_replaceLabel;
+    HistoryField *m_replacement;
+    QToolButton *m_swap;
+    QCheckBox *m_inSelection;
+    QCheckBox *m_backward;
+    QCheckBox *m_wholeWord;
+    QCheckBox *m_matchCase;
+    QCheckBox *m_wrap;
+    QButtonGroup *m_modes;
+    QCheckBox *m_dotMatchesNewline;
+    QGroupBox *m_transparency;
+    QRadioButton *m_onLosingFocus;
+    QRadioButton *m_always;
+    QSlider *m_opacity;
+    QPushButton *m_findNext;
+    QList<QWidget *> m_ofFind;     // on that tab only
+    QList<QWidget *> m_ofReplace;
+    ResultLine *m_result;
+    bool m_isTickedHere = false;  // "In selection", by searchInSelection()
+    int m_scale;
+    int m_wantedWidth = 0;  // after a change of the scaling, until the contents have their new size
+};
+
+} // namespace chrono_text

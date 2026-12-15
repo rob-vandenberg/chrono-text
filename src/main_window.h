@@ -28,12 +28,14 @@ class BeginEndSelect;
 class ColumnEditor;
 class TextEditing;
 class TextStyler;
+class Finder;
 }
 
 // --- Version ------------------------------------------------------------
-// main_window.h 0.1.43
+// main_window.h 0.1.45
 
 // --- Version history ----------------------------------------------------
+// v0.1.45: Find
 // v0.1.43: The rules of editing; the Localization settings
 // v0.0.36: keyboardCommands() gives the commands themselves
 // v0.0.31: Every working command can have a key
@@ -76,6 +78,7 @@ public:
     chrono_text::ColumnEditor *columnEditor() const;
     chrono_text::TextStyler *textStyler() const;
     chrono_text::TextEditing *textEditing() const;
+    chrono_text::Finder *finder() const;
     // How the numbers the program shows are written; the settings hold it at the start.
     void setLocalization(const CLocalization &localization);
     // The action of a menu item with a command; null for a command no menu item has.
@@ -120,6 +123,7 @@ private:
     chrono_text::ColumnEditor *m_columnEditor = nullptr;
     chrono_text::TextStyler *m_styler = nullptr;
     chrono_text::TextEditing *m_editing = nullptr;
+    chrono_text::Finder *m_finder = nullptr;
     CLocalization m_localization;
     CAboutBox *m_about = nullptr;
     std::map<Command, QAction *> m_actions;

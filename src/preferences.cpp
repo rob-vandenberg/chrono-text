@@ -22,6 +22,7 @@
 #include "settings/appearance.h"
 #include "settings_pages/appearance_pages.h"
 #include "settings_pages/editing_pages.h"
+#include "settings_pages/search_page.h"
 #include "shared/program_restart/c_program_restart.h"
 #include "shared/sections_window/c_settings_window.h"
 #include "shared/sections_window/pages/c_keyboard_shortcuts_section.h"
@@ -34,9 +35,10 @@
 #include <QShortcut>
 
 // --- Version ------------------------------------------------------------
-// preferences.cpp 0.1.43
+// preferences.cpp 0.1.45
 
 // --- Version history ----------------------------------------------------
+// v0.1.45: The section Search
 // v0.1.43: The section Editing; the Localization settings count in the program
 // v0.0.40: Appearance in sub-sections
 // v0.0.37: The keys of the UI scaling work in the Settings window
@@ -74,6 +76,7 @@ void Preferences::open()
             [this](const CLocalization &localization) { m_mainWindow.setLocalization(localization); }));
         addAppearancePages(*m_window, *m_mainWindow.textStyler(), m_settings);
         addEditingPages(*m_window, *m_mainWindow.textEditing(), m_settings);
+        m_window->addSection(new SearchPage(*m_mainWindow.finder(), m_settings));
         KeyboardCommands &commands = m_mainWindow.keyboardCommands();
         CKeyboardShortcutsSection::addTo(*m_window, commands);
         // A key changed there works in this window at once.

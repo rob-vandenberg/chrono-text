@@ -34,9 +34,10 @@
 #include <array>
 
 // --- Version ------------------------------------------------------------
-// text_styler.cpp 0.0.40
+// text_styler.cpp 0.1.45
 
 // --- Version history ----------------------------------------------------
+// v0.1.45: Tells that the theme changed
 // v0.0.40: How the text area looks apart from its theme (TextLook)
 // v0.0.32: The themes for light and dark mode can be chosen; a theme leaves nothing behind in the next
 // v0.0.22: The theme's extra extensions are used in recognition
@@ -296,6 +297,7 @@ void TextStyler::setTheme(const QString &themeName)
     useOwnExtensions();
     for (Document *document : m_tabs->documents())
         style(document);
+    emit themeChanged();
 }
 
 void TextStyler::style(Document *document)

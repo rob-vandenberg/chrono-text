@@ -229,3 +229,11 @@ the lines between its sections are stronger. Restore Defaults is grey on a page 
 
 The page Completion of Settings › Editing is named Auto-Completion, and its matched pairs have a field for the opening and
 one for the closing character.
+
+## 0.1.45 (15 December 2026)
+
+Find, the first of three versions of Find and Replace: the window, Find Next and Find Previous, Normal and Extended, Count,
+and a background for all matches; Settings › Search. Measured with a text of 200 MB: a search that finds nothing takes
+0.04 seconds forward with Match case and 0.3 without, 1.0 and 1.3 backward; counting 106,383 matches takes 0.4 seconds in
+all, and holds the program up for 51 milliseconds at most. The frame of a group box lost its right or bottom line at some
+scalings; it stays inside its box now.

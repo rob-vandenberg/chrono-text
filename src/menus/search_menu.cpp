@@ -1,19 +1,20 @@
 #include "menus.h"
 
 // --- Version ------------------------------------------------------------
-// search_menu.cpp 0.0.5
+// search_menu.cpp 0.1.45
 
 // --- Version history ----------------------------------------------------
+// v0.1.45: Find..., Find Next and Find Previous work
 // v0.0.5: Every text is marked for translation
 // v0.0.2: Initial release
 
 const MenuDefinition &searchMenu()
 {
     static const MenuDefinition menu{QT_TRANSLATE_NOOP("Menu", "&Search"), {
-        {0, QT_TRANSLATE_NOOP("Menu", "&Find..."), "Ctrl+F"},
+        {0, QT_TRANSLATE_NOOP("Menu", "&Find..."), "Ctrl+F", Command::Find},
         {0, QT_TRANSLATE_NOOP("Menu", "Find in Fi&les..."), "Ctrl+Shift+F"},
-        {0, QT_TRANSLATE_NOOP("Menu", "Find &Next"), "F3"},
-        {0, QT_TRANSLATE_NOOP("Menu", "Find &Previous"), "Shift+F3"},
+        {0, QT_TRANSLATE_NOOP("Menu", "Find &Next"), "F3", Command::FindNext},
+        {0, QT_TRANSLATE_NOOP("Menu", "Find &Previous"), "Shift+F3", Command::FindPrevious},
         {0, QT_TRANSLATE_NOOP("Menu", "&Select and Find Next"), "Ctrl+F3"},
         {0, QT_TRANSLATE_NOOP("Menu", "&Select and Find Previous"), "Ctrl+Shift+F3"},
         {0, QT_TRANSLATE_NOOP("Menu", "Find (&Volatile) Next"), "Ctrl+Alt+F3"},

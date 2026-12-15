@@ -48,9 +48,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_settings_keys.cpp 0.1.44
+// test_settings_keys.cpp 0.1.45
 
 // --- Version history ----------------------------------------------------
+// v0.1.45: The section Search, and its commands
 // v0.1.44: The name Auto-Completion
 // v0.1.43: The section Editing
 // v0.0.40: Appearance has sub-sections
@@ -193,8 +194,10 @@ void TestSettingsKeys::startProgram()
 CKeyboardShortcutsSection *TestSettingsKeys::shortcuts(const QString &title) const
 {
     for (int section = 0; section < m_window->sectionCount(); ++section) {
-        if (m_window->section(section)->title() == title)
-            return qobject_cast<CKeyboardShortcutsSection *>(m_window->section(section));
+        // "Search" is a section of its own too.
+        auto *keys = qobject_cast<CKeyboardShortcutsSection *>(m_window->section(section));
+        if (keys != nullptr && keys->title() == title)
+            return keys;
     }
     return nullptr;
 }
@@ -209,10 +212,9 @@ QStringList TestSettingsKeys::rows() const
 
 void TestSettingsKeys::theSubSectionsStandInTheirOrder()
 {
-    // Not Search: none of its commands works yet.
-    QCOMPARE(rows(), QStringList({"General", "Localization", "Appearance", "Colors", "Caret and lines", "Margins", "Highlighting", "Special characters", "Editing", "Typing and selecting", "Indentation", "Auto-Completion", "Keyboard shortcuts", "File", "Edit", "View", "Encoding", "Language",
+    QCOMPARE(rows(), QStringList({"General", "Localization", "Appearance", "Colors", "Caret and lines", "Margins", "Highlighting", "Special characters", "Editing", "Typing and selecting", "Indentation", "Auto-Completion", "Search", "Keyboard shortcuts", "File", "Edit", "Search", "View", "Encoding", "Language",
                                   "Text area", "Settings", "Other"}));
-    m_window->setCurrentSection(12);
+    m_window->setCurrentSection(13);
     QCOMPARE(m_window->section(m_window->currentSection())->title(), QString("File"));
     // Each command once, and the headings only where there are more groups.
     for (const CShortcutProgram::Action &action : m_mainWindow->keyboardCommands().actions()) {
@@ -325,15 +327,17 @@ void TestSettingsKeys::restoreDefaultsWorksOnOneSubSectionAndAsks()
 void TestSettingsKeys::theSameKeyMayStandInBothWindows()
 {
     // No question opens: it would stay unanswered.
-    shortcuts("File")->assign(save, key("F3"));
+    shortcuts("Settings")->assign(toNext, key("F8"));
+    shortcuts("File")->assign(save, key("F8"));
     shortcuts("Settings")->assign(toNext, key("Ctrl+S"));
-    QCOMPARE(shortcuts("File")->shownKeys(save), QStringList({"Ctrl+S", "F3"}));
-    QCOMPARE(shortcuts("Settings")->shownKeys(toNext), QStringList({"PgDown", "Ctrl+S"}));
-    QVERIFY(shortcuts("Settings")->shownKeys(toSearch).contains("F3"));
+    QCOMPARE(shortcuts("File")->shownKeys(save), QStringList({"Ctrl+S", "F8"}));
+    QCOMPARE(shortcuts("Settings")->shownKeys(toNext), QStringList({"PgDown", "F8", "Ctrl+S"}));
+    // Find Next has F3 in the text, Search settings has it there.
+    QCOMPARE(shortcuts("Search")->shownKeys("Search/Find Next"), QStringList({"F3"}));
     m_window->apply();
     startProgram();
-    QCOMPARE(shortcuts("File")->shownKeys(save), QStringList({"Ctrl+S", "F3"}));
-    QCOMPARE(shortcuts("Settings")->shownKeys(toNext), QStringList({"PgDown", "Ctrl+S"}));
+    QCOMPARE(shortcuts("File")->shownKeys(save), QStringList({"Ctrl+S", "F8"}));
+    QCOMPARE(shortcuts("Settings")->shownKeys(toNext), QStringList({"PgDown", "F8", "Ctrl+S"}));
     QCOMPARE(shortcuts("Settings")->shownKeys(toSearch), QStringList({"F3", "Ctrl+F"}));
 }
 
@@ -571,7 +575,7 @@ void TestSettingsKeys::tabGoesThroughTheWindowInTheOrderOfTheScreen()
 {
     const auto top = [this](const QWidget *of) { return of->mapTo(m_window, QPoint()); };
     for (int section = 0; section < m_window->sectionCount(); ++section) {
-        if (section == 2 || section == 8 || section == 12)
+        if (section == 2 || section == 8 || section == 13)
             continue;  // opens its first sub-section
         m_window->setCurrentSection(section);
         QCoreApplication::processEvents();
@@ -613,7 +617,7 @@ void TestSettingsKeys::tabGoesThroughTheWindowInTheOrderOfTheScreen()
 void TestSettingsKeys::tabFollowsTheButtonsOfARow()
 {
     CKeyboardShortcutsSection *file = shortcuts("File");
-    m_window->setCurrentSection(12);
+    m_window->setCurrentSection(13);
     file->assign(save, key("F9"));
     QCoreApplication::processEvents();
     file->removeButton(save, 0)->setFocus();
@@ -688,7 +692,7 @@ void TestSettingsKeys::theScalingKeysAreKeysOfBothWindows()
     QCOMPARE(seen, QString("Ctrl+Alt+0 is assigned to \"Back to 100%\". Reassign it to \"Next section\"?"));
     answerNextBox(this, "Cancel", seen);
     shortcuts("Other")->assign("UI scaling/Larger", key("F3"));
-    QCOMPARE(seen, QString("F3 is assigned to \"Search settings\". Reassign it to \"Larger\"?"));
+    QCOMPARE(seen, QString("F3 is assigned to \"Find Next\". Reassign it to \"Larger\"?"));
     answerNextBox(this, "OK", seen);
     shortcuts("Settings")->assign(toNext, key("Ctrl+Alt+0"));
     QVERIFY(shortcuts("Other")->shownKeys("UI scaling/Back to 100%").isEmpty());
