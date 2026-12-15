@@ -1,6 +1,6 @@
 # Status of Chrono Text
 
-Version 0.0.30: the window holds documents in tabs, each with a text area that has the reference program's default
+Version 0.0.31: the window holds documents in tabs, each with a text area that has the reference program's default
 keys. New, Open, the saves and the closes of the File menu work, with their questions; the title shows the file's
 full path. The File menu keeps the recent files list, files changed or deleted by another program are noticed, and
 files given at start (or to a second start) open in tabs. Exit keeps every tab, unsaved changes included, for the
@@ -12,4 +12,4 @@ The window and menus use the Chrono palette (Light, Dark, Follow the system), No
 The window remembers its size and place, and only one Chrono Text runs per person.
 The menu "?" holds About (F1), which opens the shared About box.
 Ctrl+Alt++, Ctrl+Alt+- and Ctrl+Alt+0 change the UI scaling. Settings › Preferences... opens the Settings window, with
-the General section: language, theme, UI scaling and factory reset.
+the General section (language, theme, UI scaling and factory reset) and the Keyboard shortcuts section.

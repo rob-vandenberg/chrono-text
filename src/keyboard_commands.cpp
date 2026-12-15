@@ -1,0 +1,277 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+//
+// Chrono Text, a text editor for Linux.
+// Copyright (C) 2026 Rob Vandenberg <RobVandenberg64@gmail.com>
+//
+// This program is free software: you can redistribute it and/or modify it
+// under the terms of the GNU Affero General Public License version 3 as
+// published by the Free Software Foundation.
+//
+// This program is distributed in the hope that it will be useful, but
+// WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU Affero
+// General Public License for more details.
+//
+// You should have received a copy of the GNU Affero General Public License
+// along with this program. If not, see <https://www.gnu.org/licenses/>.
+
+#include "keyboard_commands.h"
+
+#include "text_area_keys.h"
+
+#include <QAction>
+#include <QCoreApplication>
+#include <QMenu>
+#include <QMenuBar>
+#include <QSettings>
+#include <QUrl>
+
+#include <algorithm>
+
+// --- Version ------------------------------------------------------------
+// keyboard_commands.cpp 0.0.31
+
+// --- Version history ----------------------------------------------------
+// v0.0.31: Initial release
+
+namespace chrono_text {
+
+namespace {
+
+constexpr const char *workingProperty = "chrono-text-working";
+const QString settingsGroup = QStringLiteral("keyboard-shortcuts/");
+
+// A menu text without its underlined letter; "&&" is an ampersand.
+QString plain(QString text)
+{
+    const QString ampersand(QChar(0x1));
+    return text.replace(QStringLiteral("&&"), ampersand).remove(QLatin1Char('&')).replace(ampersand, QStringLiteral("&"));
+}
+
+QString settingsKey(const QString &id)
+{
+    return settingsGroup + QString::fromLatin1(QUrl::toPercentEncoding(id));
+}
+
+QString toText(const QList<QKeySequence> &keys)
+{
+    QStringList texts;
+    for (const QKeySequence &key : keys)
+        texts.append(key.toString(QKeySequence::PortableText));
+    return texts.join(QLatin1Char(' '));
+}
+
+QList<QKeySequence> fromText(const QString &text)
+{
+    QList<QKeySequence> keys;
+    for (const QString &each : text.split(QLatin1Char(' '), Qt::SkipEmptyParts)) {
+        const QKeySequence key(each, QKeySequence::PortableText);
+        if (key.count() == 1 && key[0].key() != Qt::Key_unknown && key[0].key() != Qt::Key_Escape)
+            keys.append(key);
+    }
+    return keys;
+}
+
+// The key of the US layout that gives this character with Shift; the key itself for any other.
+int unshifted(int key)
+{
+    static const QString with = QStringLiteral("~!@#$%^&*()_+{}|:\"<>?");
+    static const QString without = QStringLiteral("`1234567890-=[]\\;',./");
+    const qsizetype place = key < 0x80 ? with.indexOf(QChar(key)) : -1;
+    return place < 0 ? key : without[place].unicode();
+}
+
+} // namespace
+
+void markWorking(QAction *action, const QString &source)
+{
+    action->setProperty(workingProperty, true);
+    if (!source.isEmpty())
+        action->setData(source);
+}
+
+KeyboardCommands::KeyboardCommands(QMenuBar *menuBar, const QList<QAction *> &scaleActions, QSettings *settings)
+    : QObject(menuBar)
+    , m_menuBar(menuBar)
+    , m_settings(settings)
+{
+    for (const QAction *top : menuBar->actions()) {
+        if (top->menu() != nullptr)
+            collect(top->menu(), {top->menu()}, plain(top->data().toString()));
+    }
+    for (QAction *action : scaleActions) {
+        Entry entry;
+        entry.id = QStringLiteral("UI scaling/") + action->data().toString();
+        entry.action = action;
+        entry.defaults = action->shortcuts();
+        add(entry);
+    }
+    for (const text_area_keys::Command &command : text_area_keys::commands()) {
+        Entry entry;
+        entry.id = QStringLiteral("Text area/") + QLatin1String(command.id);
+        entry.message = command.message;
+        entry.name = command.name;
+        entry.defaults = fromText(QLatin1String(command.defaultKeys));
+        add(entry);
+    }
+    load();
+}
+
+QList<CShortcutProgram::Action> KeyboardCommands::actions() const
+{
+    QList<Action> all;
+    for (const Entry &entry : m_entries) {
+        if (entry.menus.isEmpty()) {
+            all.append(entry.action != nullptr
+                           ? Action{entry.id, tr("UI scaling"), entry.action->text()}
+                           : Action{entry.id, tr("Text area"), QCoreApplication::translate("TextArea", entry.name)});
+            continue;
+        }
+        QStringList name;
+        for (qsizetype level = 1; level < entry.menus.size(); ++level)
+            name.append(plain(entry.menus[level]->title()));
+        name.append(plain(entry.action->text()));
+        all.append({entry.id, plain(entry.menus.first()->title()), name.join(QStringLiteral(" \u203a "))});
+    }
+    return all;
+}
+
+QList<QKeySequence> KeyboardCommands::keys(const QString &id) const
+{
+    const Entry *entry = find(id);
+    return entry == nullptr ? QList<QKeySequence>() : entry->keys;
+}
+
+QList<QKeySequence> KeyboardCommands::defaultKeys(const QString &id) const
+{
+    const Entry *entry = find(id);
+    return entry == nullptr ? QList<QKeySequence>() : entry->defaults;
+}
+
+void KeyboardCommands::setKeys(const Keys &keys)
+{
+    for (auto each = keys.cbegin(); each != keys.cend(); ++each) {
+        if (const auto found = m_byId.constFind(each.key()); found != m_byId.cend())
+            m_entries[found.value()].keys = each.value();
+    }
+    apply();
+}
+
+void KeyboardCommands::saveKeys()
+{
+    if (m_settings == nullptr)
+        return;
+    m_settings->remove(settingsGroup.chopped(1));
+    // Only what differs from the default, so a default that changes later reaches everyone who left it.
+    for (const Entry &entry : m_entries) {
+        if (entry.keys != entry.defaults)
+            m_settings->setValue(settingsKey(entry.id), toText(entry.keys));
+    }
+}
+
+bool KeyboardCommands::isReserved(const QKeySequence &key) const
+{
+    if (key.isEmpty())
+        return false;
+    const Qt::KeyboardModifiers modifiers = key[0].keyboardModifiers();
+    const bool isCharacter = key[0].key() < Qt::Key_Escape;
+    if (isCharacter && (modifiers & (Qt::ControlModifier | Qt::AltModifier | Qt::MetaModifier)) == 0)
+        return true;
+    const QList<QAction *> menus = m_menuBar->actions();
+    return std::any_of(menus.cbegin(), menus.cend(), [&key](const QAction *menu) { return QKeySequence::mnemonic(menu->text()) == key; });
+}
+
+bool KeyboardCommands::isSameKey(const QKeySequence &a, const QKeySequence &b) const
+{
+    if (a == b)
+        return true;
+    if (a.isEmpty() || b.isEmpty() || a[0].keyboardModifiers() != b[0].keyboardModifiers() || !a[0].keyboardModifiers().testFlag(Qt::ShiftModifier))
+        return false;
+    return unshifted(a[0].key()) == unshifted(b[0].key());
+}
+
+void KeyboardCommands::collect(QMenu *menu, QList<QMenu *> menus, const QString &path)
+{
+    for (QAction *action : menu->actions()) {
+        const QString place = path + QLatin1Char('/') + plain(action->data().toString());
+        if (action->menu() != nullptr) {
+            collect(action->menu(), menus + QList<QMenu *>{action->menu()}, place);
+        } else if (action->property(workingProperty).toBool()) {
+            Entry entry;
+            entry.id = place;
+            entry.action = action;
+            entry.menus = menus;
+            entry.defaults = action->shortcuts();
+            add(entry);
+        } else if (!action->shortcuts().isEmpty()) {
+            m_unbuilt.push_back({action, action->shortcuts()});
+        }
+    }
+}
+
+void KeyboardCommands::add(Entry entry)
+{
+    entry.defaults.removeIf([](const QKeySequence &key) { return key.isEmpty(); });
+    entry.keys = entry.defaults;
+    m_byId.insert(entry.id, m_entries.size());
+    m_entries.push_back(std::move(entry));
+}
+
+void KeyboardCommands::load()
+{
+    if (m_settings != nullptr) {
+        // The user's own keys first; a default, for example of a command that is new, never takes one of them.
+        QList<QKeySequence> taken;
+        const auto isTaken = [this, &taken](const QKeySequence &key) {
+            return std::any_of(taken.cbegin(), taken.cend(), [this, &key](const QKeySequence &each) { return isSameKey(each, key); });
+        };
+        std::vector<bool> isOwn(m_entries.size());
+        for (std::size_t index = 0; index < m_entries.size(); ++index) {
+            Entry &entry = m_entries[index];
+            if (!m_settings->contains(settingsKey(entry.id)))
+                continue;
+            isOwn[index] = true;
+            entry.keys.clear();
+            for (const QKeySequence &key : fromText(m_settings->value(settingsKey(entry.id)).toString())) {
+                if (isTaken(key) || isReserved(key))
+                    continue;
+                entry.keys.append(key);
+                taken.append(key);
+            }
+        }
+        for (std::size_t index = 0; index < m_entries.size(); ++index) {
+            if (!isOwn[index])
+                m_entries[index].keys.removeIf(isTaken);
+        }
+    }
+    apply();
+}
+
+void KeyboardCommands::apply()
+{
+    text_area_keys::Keys textArea;
+    QList<QKeySequence> changed;
+    for (const Entry &entry : m_entries) {
+        if (entry.action != nullptr)
+            entry.action->setShortcuts(entry.keys);  // the menu shows the first
+        else
+            textArea[entry.message] = entry.keys;
+        if (entry.keys != entry.defaults)
+            changed += entry.keys;
+    }
+    text_area_keys::setKeys(textArea);
+    // A greyed item does not show a key the user gave to a command that works.
+    for (const Unbuilt &item : m_unbuilt) {
+        QList<QKeySequence> shown = item.defaults;
+        shown.removeIf([&changed](const QKeySequence &key) { return changed.contains(key); });
+        item.action->setShortcuts(shown);
+    }
+}
+
+const KeyboardCommands::Entry *KeyboardCommands::find(const QString &id) const
+{
+    const auto found = m_byId.constFind(id);
+    return found == m_byId.cend() ? nullptr : &m_entries[found.value()];
+}
+
+} // namespace chrono_text

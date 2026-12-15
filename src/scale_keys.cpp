@@ -1,25 +1,30 @@
 #include "scale_keys.h"
 
+#include "language_switch.h"
 #include "settings/program_scale.h"
 
 #include <QAction>
+#include <QCoreApplication>
 #include <QKeySequence>
 #include <QSettings>
 #include <QWidget>
 
 // --- Version ------------------------------------------------------------
-// scale_keys.cpp 0.0.10
+// scale_keys.cpp 0.0.31
 
 // --- Version history ----------------------------------------------------
+// v0.0.31: The actions have names; their keys can be changed
 // v0.0.10: Initial release: Ctrl+Alt++, Ctrl+Alt+- and Ctrl+Alt+0 change the UI scaling (the owner)
 
 namespace {
 
 constexpr int standardScale = 100;
 
-void addKey(QWidget *window, QSettings *settings, const QList<QKeySequence> &keys, int change)
+QAction *addKey(QWidget *window, QSettings *settings, const char *name, const QList<QKeySequence> &keys, int change)
 {
     auto *action = new QAction(window);
+    action->setData(QString::fromLatin1(name));
+    showTranslated(window, [action, name] { action->setText(QCoreApplication::translate("ScaleKeys", name)); });
     action->setShortcuts(keys);
     QObject::connect(action, &QAction::triggered, window, [settings, change] {
         const int scale = change == 0 ? standardScale : chrono_text::validProgramScale(chrono_text::programScale() + change);
@@ -29,18 +34,21 @@ void addKey(QWidget *window, QSettings *settings, const QList<QKeySequence> &key
             settings->setValue(QStringLiteral("appearance/scale"), chrono_text::programScale());
     });
     window->addAction(action);
+    return action;
 }
 
 } // namespace
 
-void addScaleKeys(QWidget *window, QSettings *settings)
+QList<QAction *> addScaleKeys(QWidget *window, QSettings *settings)
 {
     // "+" shares its key with "=" on most keyboards: without Shift that key reaches Qt as "=".
-    addKey(window, settings,
+    QAction *larger = addKey(window, settings, QT_TRANSLATE_NOOP("ScaleKeys", "Larger"),
            {QKeySequence(QStringLiteral("Ctrl+Alt++"), QKeySequence::PortableText),
             QKeySequence(QStringLiteral("Ctrl+Alt+="), QKeySequence::PortableText)},
            chrono_text::programScaleStep);
-    addKey(window, settings, {QKeySequence(QStringLiteral("Ctrl+Alt+-"), QKeySequence::PortableText)},
+    QAction *smaller = addKey(window, settings, QT_TRANSLATE_NOOP("ScaleKeys", "Smaller"), {QKeySequence(QStringLiteral("Ctrl+Alt+-"), QKeySequence::PortableText)},
            -chrono_text::programScaleStep);
-    addKey(window, settings, {QKeySequence(QStringLiteral("Ctrl+Alt+0"), QKeySequence::PortableText)}, 0);
+    QAction *standard = addKey(window, settings, QT_TRANSLATE_NOOP("ScaleKeys", "Back to 100%"),
+                               {QKeySequence(QStringLiteral("Ctrl+Alt+0"), QKeySequence::PortableText)}, 0);
+    return {larger, smaller, standard};
 }

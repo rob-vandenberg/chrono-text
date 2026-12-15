@@ -18,6 +18,8 @@
 
 #include "documents/recent_files_menu.h"
 
+#include "keyboard_commands.h"
+
 #include "documents/file_commands.h"
 #include "documents/recent_files.h"
 #include "language_switch.h"
@@ -28,9 +30,10 @@
 #include <QMenu>
 
 // --- Version ------------------------------------------------------------
-// recent_files_menu.cpp 0.0.12
+// recent_files_menu.cpp 0.0.31
 
 // --- Version history ----------------------------------------------------
+// v0.0.31: Marks the items that work, for the Keyboard shortcuts section
 // v0.0.12: Initial release
 
 namespace chrono_text {
@@ -62,6 +65,9 @@ RecentFilesMenu::RecentFilesMenu(QMenu *fileMenu, QAction *before, RecentFiles *
     m_separatorAfterEntries->setSeparator(true);
     m_separatorAfterCommands->setSeparator(true);
     m_restore->setShortcut(QKeySequence(QStringLiteral("Ctrl+Shift+T"), QKeySequence::PortableText));
+    markWorking(m_restore, QStringLiteral("Restore Recent Closed File"));
+    markWorking(m_openAll, QStringLiteral("Open All Recent Files"));
+    markWorking(m_empty, QStringLiteral("Empty Recent Files List"));
     m_menu->insertActions(m_before, {m_separatorAfterEntries, m_restore, m_openAll, m_empty, m_separatorAfterCommands});
     showTranslated(m_menu, [this] {
         m_restore->setText(QCoreApplication::translate("Menu", "Restore Recent Closed File"));

@@ -1,9 +1,10 @@
 #include "menus.h"
 
 // --- Version ------------------------------------------------------------
-// edit_menu.cpp 0.0.26
+// edit_menu.cpp 0.0.31
 
 // --- Version history ----------------------------------------------------
+// v0.0.31: Undo and Redo have their second key here
 // v0.0.26: Column Editor... has its command
 // v0.0.25: Begin/End Select, in Column Mode, and Column Mode... have their commands
 // v0.0.5: Every text is marked for translation
@@ -13,8 +14,8 @@
 const MenuDefinition &editMenu()
 {
     static const MenuDefinition menu{QT_TRANSLATE_NOOP("Menu", "&Edit"), {
-        {0, QT_TRANSLATE_NOOP("Menu", "&Undo"), "Ctrl+Z", Command::Undo},
-        {0, QT_TRANSLATE_NOOP("Menu", "&Redo"), "Ctrl+Y", Command::Redo},
+        {0, QT_TRANSLATE_NOOP("Menu", "&Undo"), "Ctrl+Z", Command::Undo, "Alt+Backspace"},
+        {0, QT_TRANSLATE_NOOP("Menu", "&Redo"), "Ctrl+Y", Command::Redo, "Ctrl+Shift+Z"},
         {0, menuSeparator},
         {0, QT_TRANSLATE_NOOP("Menu", "Cu&t"), "Ctrl+X", Command::Cut, "Shift+Del"},
         {0, QT_TRANSLATE_NOOP("Menu", "&Copy"), "Ctrl+C", Command::Copy, "Ctrl+Ins"},

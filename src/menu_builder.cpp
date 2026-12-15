@@ -1,5 +1,6 @@
 #include "menu_builder.h"
 
+#include "keyboard_commands.h"
 #include "language_switch.h"
 
 #include <QAction>
@@ -10,9 +11,10 @@
 #include <QString>
 
 // --- Version ------------------------------------------------------------
-// menu_builder.cpp 0.0.16
+// menu_builder.cpp 0.0.31
 
 // --- Version history ----------------------------------------------------
+// v0.0.31: Marks the items that work, for the Keyboard shortcuts section
 // v0.0.16: Menu titles keep their untranslated text too
 // v0.0.14: Each item keeps its untranslated text as its data, so menus built at run time can find it
 // v0.0.5: Every text is translated where it is shown, and again when the language changes
@@ -48,6 +50,7 @@ std::map<Command, QAction *> addMenu(QMenuBar *menuBar, const MenuDefinition &de
         const bool opensSubmenu = index + 1 < lines.size() && lines[index + 1].level > line.level;
         if (opensSubmenu) {
             QMenu *submenu = menu->addMenu(QString());
+            submenu->menuAction()->setData(QString::fromUtf8(line.text));
             showTranslated(submenu, [submenu, text = line.text] { submenu->setTitle(translated(text)); });
             openMenus.push_back(submenu);
             continue;
@@ -60,8 +63,10 @@ std::map<Command, QAction *> addMenu(QMenuBar *menuBar, const MenuDefinition &de
             shortcuts.append(QKeySequence(QString::fromUtf8(line.secondShortcut), QKeySequence::PortableText));
         action->setShortcuts(shortcuts);  // the menu shows the first
         action->setEnabled(line.command != Command::None);
-        if (line.command != Command::None)
+        if (line.command != Command::None) {
             actions[line.command] = action;
+            chrono_text::markWorking(action);
+        }
     }
     return actions;
 }

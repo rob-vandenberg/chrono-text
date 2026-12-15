@@ -154,3 +154,8 @@ Buttons, fields and number boxes keep their outline above 100%: `theme_painter.c
 edges while `scaled_style.cpp` lays it out by the middles of its pixels, so the outline fell just outside the control.
 Only languages with a translation are shown or chosen as the default. A factory reset was tried in the built program
 from start to finish.
+
+## 0.0.31 (15 December 2026)
+
+The Settings window, stage C: the Keyboard shortcuts section. Every working command, menu or text area, can have any
+number of keys, and no key belongs to two commands.

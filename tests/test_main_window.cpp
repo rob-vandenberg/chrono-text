@@ -16,9 +16,10 @@
 #include <QtTest>
 
 // --- Version ------------------------------------------------------------
-// test_main_window.cpp 0.0.29
+// test_main_window.cpp 0.0.31
 
 // --- Version history ----------------------------------------------------
+// v0.0.31: Ctrl+Shift+Z is a key of Edit › Redo
 // v0.0.29: The Settings menu
 // v0.0.26: Column Editor... is enabled
 // v0.0.25: Begin/End Select, in Column Mode, and Column Mode... are enabled
@@ -358,6 +359,8 @@ void TestMainWindow::theLineKeysAreTheReferenceProgramsOnes()
 void TestMainWindow::controlShiftZRedoes()
 {
     MainWindow window;
+    window.show();  // its key belongs to the Edit menu, which works in the active window
+    QVERIFY(QTest::qWaitForWindowActive(&window));
     ScintillaEditBase *textArea = window.textArea();
     textArea->send(SCI_SETTEXT, 0, reinterpret_cast<sptr_t>("abc"));
     textArea->send(SCI_EMPTYUNDOBUFFER);

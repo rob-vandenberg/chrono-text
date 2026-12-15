@@ -18,6 +18,8 @@
 
 #include "documents/encoding_menu.h"
 
+#include "keyboard_commands.h"
+
 #include "documents/document.h"
 #include "documents/document_tabs.h"
 #include "documents/encoding_commands.h"
@@ -29,9 +31,10 @@
 #include <QMenuBar>
 
 // --- Version ------------------------------------------------------------
-// encoding_menu.cpp 0.0.14
+// encoding_menu.cpp 0.0.31
 
 // --- Version history ----------------------------------------------------
+// v0.0.31: Marks the items that work, for the Keyboard shortcuts section
 // v0.0.14: Initial release
 
 namespace chrono_text {
@@ -72,10 +75,12 @@ EncodingMenu::EncodingMenu(QMenuBar *menuBar, DocumentTabs *tabs, EncodingComman
             const QString encoding = source.mid(convertPrefix.size());
             m_convert[encoding] = action;
             action->setEnabled(true);
+            markWorking(action);
             connect(action, &QAction::triggered, this, [this, commands, encoding] { commands->convertTo(m_tabs->current(), encoding); });
         } else if (chosen.contains(source) && m_choose.count(source) == 0) {
             m_choose[source] = action;
             action->setEnabled(true);
+            markWorking(action);
             action->setCheckable(true);
             m_group->addAction(action);
             connect(action, &QAction::triggered, this, [this, commands, source] {

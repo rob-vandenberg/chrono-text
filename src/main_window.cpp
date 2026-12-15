@@ -26,6 +26,7 @@
 #include "documents/line_ending_menu.h"
 #include "documents/document_status_bar.h"
 #include "documents/language_menu.h"
+#include "keyboard_commands.h"
 #include "documents/text_styler.h"
 
 #include <ScintillaEditBase.h>
@@ -41,9 +42,10 @@
 #include <QTimer>
 
 // --- Version ------------------------------------------------------------
-// main_window.cpp 0.0.29
+// main_window.cpp 0.0.31
 
 // --- Version history ----------------------------------------------------
+// v0.0.31: Every working command can have a key
 // v0.0.29: The Settings menu
 // v0.0.26: Edit › Column Editor... opens the Column Editor
 // v0.0.25: Begin/End Select, in Column Mode, and the Column Mode Tip
@@ -105,7 +107,7 @@ MainWindow::MainWindow(QSettings *settings, const QString &backupFolder, QWidget
     m_lineEndingMenu = new chrono_text::LineEndingMenu(menuBar(), m_tabs);
     m_beginEndSelect = new chrono_text::BeginEndSelect(m_tabs, actionFor(Command::BeginEndSelect), actionFor(Command::BeginEndSelectColumn), this);
     m_encodingMenu = new chrono_text::EncodingMenu(menuBar(), m_tabs, new chrono_text::EncodingCommands(m_files, this));
-    addScaleKeys(this, m_settings);
+    m_keyboardCommands = new chrono_text::KeyboardCommands(menuBar(), addScaleKeys(this, m_settings), m_settings);
     textArea()->setFocus();
     // The smallest content of the main window (application-requirements.md, section 2.3 item 7), scaled.
     constexpr int smallestWidth = 320;
@@ -356,4 +358,9 @@ CAboutBox *MainWindow::showAbout()
     m_about->raise();
     m_about->activateWindow();
     return m_about;
+}
+
+CShortcutProgram &MainWindow::keyboardCommands() const
+{
+    return *m_keyboardCommands;
 }

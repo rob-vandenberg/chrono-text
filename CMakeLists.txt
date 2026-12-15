@@ -1,10 +1,11 @@
 cmake_minimum_required(VERSION 3.16)
-project(chrono-text VERSION 0.0.30 LANGUAGES CXX)
+project(chrono-text VERSION 0.0.31 LANGUAGES CXX)
 
 # --- Version ------------------------------------------------------------
-# CMakeLists.txt 0.0.30
+# CMakeLists.txt 0.0.31
 
 # --- Version history ----------------------------------------------------
+# v0.0.31: The Keyboard shortcuts section; test_keyboard_shortcuts
 # v0.0.30: Outlines of buttons above 100%; the default language
 # v0.0.29: The General section, the Settings menu; test_settings_general
 # v0.0.28: CSectionsWindow, CSettingsSection and CSettingsWindow; test_settings_window
@@ -111,6 +112,9 @@ add_library(chrono_text_core STATIC
     src/shared/sections_window/c_window_look.cpp
     src/shared/sections_window/pages/c_general_section.cpp
     src/shared/program_restart/c_program_restart.cpp
+    src/shared/sections_window/pages/c_key_question.cpp
+    src/shared/sections_window/pages/c_keyboard_shortcuts_section.cpp
+    src/keyboard_commands.cpp
     src/preferences.cpp
     src/menus/settings_menu.cpp
     src/menus/language_menu.cpp
@@ -259,6 +263,12 @@ target_compile_options(test_settings_general PRIVATE -Wall -Wextra -Wpedantic)
 target_link_libraries(test_settings_general PRIVATE chrono_text_core Qt6::Test)
 add_test(NAME test_settings_general COMMAND test_settings_general)
 set_tests_properties(test_settings_general PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+
+add_executable(test_keyboard_shortcuts tests/test_keyboard_shortcuts.cpp)
+target_compile_options(test_keyboard_shortcuts PRIVATE -Wall -Wextra -Wpedantic)
+target_link_libraries(test_keyboard_shortcuts PRIVATE chrono_text_core Qt6::Test)
+add_test(NAME test_keyboard_shortcuts COMMAND test_keyboard_shortcuts)
+set_tests_properties(test_keyboard_shortcuts PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
 
 add_executable(test_eol_conversion tests/test_eol_conversion.cpp)
 target_compile_options(test_eol_conversion PRIVATE -Wall -Wextra -Wpedantic)

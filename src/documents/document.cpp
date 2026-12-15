@@ -28,9 +28,10 @@
 #include <QUuid>
 
 // --- Version ------------------------------------------------------------
-// document.cpp 0.0.24
+// document.cpp 0.0.31
 
 // --- Version history ----------------------------------------------------
+// v0.0.31: The text area follows the keys in use
 // v0.0.24: Column selections and several carets
 // v0.0.23: Setting the line ending
 // v0.0.16: The language
@@ -47,7 +48,7 @@ Document::Document(QWidget *areaParent, QObject *parent)
 {
     m_textArea->send(SCI_SETCODEPAGE, SC_CP_UTF8);
     m_textArea->send(SCI_SETEOLMODE, SC_EOL_LF);  // a new file has the system's line endings
-    assignDefaultKeys(m_textArea);
+    text_area_keys::follow(m_textArea);
     column_editing::setUp(m_textArea);
     connect(m_textArea, &ScintillaEditBase::savePointChanged, this, [this] { emit stateChanged(); });
     connect(m_textArea, &ScintillaEditBase::modified, this, [this](Scintilla::ModificationFlags type) {

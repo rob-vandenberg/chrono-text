@@ -18,6 +18,8 @@
 
 #include "documents/language_menu.h"
 
+#include "keyboard_commands.h"
+
 #include "documents/document.h"
 #include "documents/document_tabs.h"
 #include "documents/languages.h"
@@ -28,9 +30,10 @@
 #include <QMenuBar>
 
 // --- Version ------------------------------------------------------------
-// language_menu.cpp 0.0.16
+// language_menu.cpp 0.0.31
 
 // --- Version history ----------------------------------------------------
+// v0.0.31: Marks the items that work, for the Keyboard shortcuts section
 // v0.0.16: Initial release
 
 namespace chrono_text {
@@ -69,6 +72,7 @@ LanguageMenu::LanguageMenu(QMenuBar *menuBar, DocumentTabs *tabs)
             m_actions[name] = action;
             action->setEnabled(true);
             action->setCheckable(true);
+            markWorking(action);
             m_group->addAction(action);
             connect(action, &QAction::triggered, this, [this, name] {
                 if (Document *document = m_tabs->current(); document != nullptr)

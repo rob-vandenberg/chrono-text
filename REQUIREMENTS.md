@@ -262,6 +262,14 @@ to 4), and the owner's decisions.
    the system), UI scaling (50% to 200% in steps of 5%, applied when the slider is released or by a key) and, last,
    Factory reset. "Delete All Settings" asks first; Reset deletes the settings file only and starts the program
    again, once the old one is gone. The open tabs and their unsaved changes come back.
+6. Keyboard shortcuts: one list of every working command with its keys: the menus' commands by menu, then the UI
+   scaling, then the text area's own commands. × removes a key at once; + asks for a key and adds it (Esc cancels, so
+   Esc is never assigned). The menu shows a command's first key. Every change works at once.
+   1. All commands work in the same window, so no two ever share a key. A key in use is given to another command only
+      after the question "This key has already been assigned"; Cancel is its default.
+   2. Reserved: keys that type text, and Alt with the underlined letter of a menu.
+   3. Undo, Redo, Delete and Select All are one command each, with the keys of the menu and of the text area.
+   4. Only keys that differ from the default are kept. A default never takes a key the user gave to another command.
 
 ### Keys of the text area
 
@@ -294,4 +302,4 @@ it. Commands are named by their Scintilla names.
 6. Ctrl+Shift+Up and Ctrl+Shift+Down belong to the menu (Move Up and Move Down Current Line); Ctrl+Shift+T belongs to
    File › Restore Recent Closed File, which works while the recent files list is not empty. While Move Up and Move
    Down are not built, their keys do nothing.
-7. The user can change these keys later; the table is the default.
+7. The user can change these keys (Settings › Keyboard shortcuts), except Esc; the table is the default.

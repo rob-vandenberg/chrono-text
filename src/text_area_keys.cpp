@@ -1,113 +1,253 @@
 #include "text_area_keys.h"
 
-#include <ScintillaEditBase.h>
 #include <Scintilla.h>
+#include <ScintillaEditBase.h>
+
+#include <QCoreApplication>
+#include <QEvent>
+#include <QKeyEvent>
+
+#include <optional>
 
 // --- Version ------------------------------------------------------------
-// text_area_keys.cpp 0.0.3
+// text_area_keys.cpp 0.0.31
 
 // --- Version history ----------------------------------------------------
-// v0.0.3: Initial release
+// v0.0.31: The keys can be changed, to any key
+
+namespace text_area_keys {
+
+const std::vector<Command> &commands()
+{
+    // Ctrl+Num +, Ctrl+Num - and Ctrl+Num / are the shortcuts of View > Zoom. Undo, Redo, Delete and Select All stand
+    // in the Edit menu with all their keys. Esc, which no user can assign, is given in assign().
+    static const std::vector<Command> all{
+        {SCI_NEWLINE, "NEWLINE", QT_TRANSLATE_NOOP("TextArea", "New line"), "Return Shift+Return"},
+        {SCI_TAB, "TAB", QT_TRANSLATE_NOOP("TextArea", "Insert a tab, or indent the selected lines"), "Tab"},
+        {SCI_BACKTAB, "BACKTAB", QT_TRANSLATE_NOOP("TextArea", "Indent less"), "Shift+Tab"},
+        {SCI_EDITTOGGLEOVERTYPE, "EDITTOGGLEOVERTYPE", QT_TRANSLATE_NOOP("TextArea", "Switch between inserting and overtyping"), "Ins"},
+        {SCI_DELETEBACK, "DELETEBACK", QT_TRANSLATE_NOOP("TextArea", "Delete the character before the caret"), "Backspace Shift+Backspace"},
+        {SCI_DELWORDLEFT, "DELWORDLEFT", QT_TRANSLATE_NOOP("TextArea", "Delete to the start of the word"), "Ctrl+Backspace"},
+        {SCI_DELWORDRIGHT, "DELWORDRIGHT", QT_TRANSLATE_NOOP("TextArea", "Delete to the start of the next word"), "Ctrl+Del"},
+        {SCI_DELLINELEFT, "DELLINELEFT", QT_TRANSLATE_NOOP("TextArea", "Delete to the start of the line"), "Ctrl+Shift+Backspace"},
+        {SCI_DELLINERIGHT, "DELLINERIGHT", QT_TRANSLATE_NOOP("TextArea", "Delete to the end of the line"), "Ctrl+Shift+Del"},
+        {SCI_SELECTIONDUPLICATE, "SELECTIONDUPLICATE", QT_TRANSLATE_NOOP("TextArea", "Duplicate the selection or the line"), "Ctrl+D"},
+        {SCI_LINECUT, "LINECUT", QT_TRANSLATE_NOOP("TextArea", "Cut the line"), "Ctrl+L"},
+        {SCI_LINEDELETE, "LINEDELETE", QT_TRANSLATE_NOOP("TextArea", "Delete the line"), "Ctrl+Shift+L"},
+        {SCI_LINETRANSPOSE, "LINETRANSPOSE", QT_TRANSLATE_NOOP("TextArea", "Swap the line with the one above"), "Ctrl+T"},
+        {SCI_LINECOPY, "LINECOPY", QT_TRANSLATE_NOOP("TextArea", "Copy the line"), "Ctrl+Shift+X"},
+        {SCI_LINEDOWN, "LINEDOWN", QT_TRANSLATE_NOOP("TextArea", "Move one line down"), "Down"},
+        {SCI_LINEDOWNEXTEND, "LINEDOWNEXTEND", QT_TRANSLATE_NOOP("TextArea", "Select one line down"), "Shift+Down"},
+        {SCI_LINEDOWNRECTEXTEND, "LINEDOWNRECTEXTEND", QT_TRANSLATE_NOOP("TextArea", "Select a column one line down"), "Alt+Shift+Down"},
+        {SCI_LINEUP, "LINEUP", QT_TRANSLATE_NOOP("TextArea", "Move one line up"), "Up"},
+        {SCI_LINEUPEXTEND, "LINEUPEXTEND", QT_TRANSLATE_NOOP("TextArea", "Select one line up"), "Shift+Up"},
+        {SCI_LINEUPRECTEXTEND, "LINEUPRECTEXTEND", QT_TRANSLATE_NOOP("TextArea", "Select a column one line up"), "Alt+Shift+Up"},
+        {SCI_CHARLEFT, "CHARLEFT", QT_TRANSLATE_NOOP("TextArea", "Move one character left"), "Left"},
+        {SCI_CHARLEFTEXTEND, "CHARLEFTEXTEND", QT_TRANSLATE_NOOP("TextArea", "Select one character left"), "Shift+Left"},
+        {SCI_CHARLEFTRECTEXTEND, "CHARLEFTRECTEXTEND", QT_TRANSLATE_NOOP("TextArea", "Select a column one character left"), "Alt+Shift+Left"},
+        {SCI_CHARRIGHT, "CHARRIGHT", QT_TRANSLATE_NOOP("TextArea", "Move one character right"), "Right"},
+        {SCI_CHARRIGHTEXTEND, "CHARRIGHTEXTEND", QT_TRANSLATE_NOOP("TextArea", "Select one character right"), "Shift+Right"},
+        {SCI_CHARRIGHTRECTEXTEND, "CHARRIGHTRECTEXTEND", QT_TRANSLATE_NOOP("TextArea", "Select a column one character right"), "Alt+Shift+Right"},
+        {SCI_LINESCROLLDOWN, "LINESCROLLDOWN", QT_TRANSLATE_NOOP("TextArea", "Scroll one line down"), "Ctrl+Down"},
+        {SCI_LINESCROLLUP, "LINESCROLLUP", QT_TRANSLATE_NOOP("TextArea", "Scroll one line up"), "Ctrl+Up"},
+        {SCI_PARADOWN, "PARADOWN", QT_TRANSLATE_NOOP("TextArea", "Move to the next paragraph"), "Ctrl+]"},
+        {SCI_PARADOWNEXTEND, "PARADOWNEXTEND", QT_TRANSLATE_NOOP("TextArea", "Select to the next paragraph"), "Ctrl+Shift+]"},
+        {SCI_PARAUP, "PARAUP", QT_TRANSLATE_NOOP("TextArea", "Move to the previous paragraph"), "Ctrl+["},
+        {SCI_PARAUPEXTEND, "PARAUPEXTEND", QT_TRANSLATE_NOOP("TextArea", "Select to the previous paragraph"), "Ctrl+Shift+["},
+        {SCI_WORDLEFT, "WORDLEFT", QT_TRANSLATE_NOOP("TextArea", "Move one word left"), "Ctrl+Left"},
+        {SCI_WORDLEFTEXTEND, "WORDLEFTEXTEND", QT_TRANSLATE_NOOP("TextArea", "Select one word left"), "Ctrl+Shift+Left"},
+        {SCI_WORDRIGHT, "WORDRIGHT", QT_TRANSLATE_NOOP("TextArea", "Move one word right"), "Ctrl+Right"},
+        {SCI_WORDRIGHTENDEXTEND, "WORDRIGHTENDEXTEND", QT_TRANSLATE_NOOP("TextArea", "Select to the end of the word"), "Ctrl+Shift+Right"},
+        {SCI_WORDPARTLEFT, "WORDPARTLEFT", QT_TRANSLATE_NOOP("TextArea", "Move one part of a word left"), "Ctrl+/"},
+        {SCI_WORDPARTLEFTEXTEND, "WORDPARTLEFTEXTEND", QT_TRANSLATE_NOOP("TextArea", "Select one part of a word left"), "Ctrl+Shift+/"},
+        {SCI_WORDPARTRIGHT, "WORDPARTRIGHT", QT_TRANSLATE_NOOP("TextArea", "Move one part of a word right"), "Ctrl+\\"},
+        {SCI_WORDPARTRIGHTEXTEND, "WORDPARTRIGHTEXTEND", QT_TRANSLATE_NOOP("TextArea", "Select one part of a word right"), "Ctrl+Shift+\\"},
+        {SCI_VCHOMEWRAP, "VCHOMEWRAP", QT_TRANSLATE_NOOP("TextArea", "Move to the start of the line"), "Home"},
+        {SCI_VCHOMEWRAPEXTEND, "VCHOMEWRAPEXTEND", QT_TRANSLATE_NOOP("TextArea", "Select to the start of the line"), "Shift+Home"},
+        {SCI_VCHOMERECTEXTEND, "VCHOMERECTEXTEND", QT_TRANSLATE_NOOP("TextArea", "Select a column to the start of the line"), "Alt+Shift+Home"},
+        {SCI_HOMEDISPLAY, "HOMEDISPLAY", QT_TRANSLATE_NOOP("TextArea", "Move to the start of the line on the screen"), "Alt+Home"},
+        {SCI_LINEENDWRAP, "LINEENDWRAP", QT_TRANSLATE_NOOP("TextArea", "Move to the end of the line"), "End"},
+        {SCI_LINEENDWRAPEXTEND, "LINEENDWRAPEXTEND", QT_TRANSLATE_NOOP("TextArea", "Select to the end of the line"), "Shift+End"},
+        {SCI_LINEENDRECTEXTEND, "LINEENDRECTEXTEND", QT_TRANSLATE_NOOP("TextArea", "Select a column to the end of the line"), "Alt+Shift+End"},
+        {SCI_LINEENDDISPLAY, "LINEENDDISPLAY", QT_TRANSLATE_NOOP("TextArea", "Move to the end of the line on the screen"), "Alt+End"},
+        {SCI_DOCUMENTSTART, "DOCUMENTSTART", QT_TRANSLATE_NOOP("TextArea", "Move to the start of the document"), "Ctrl+Home"},
+        {SCI_DOCUMENTSTARTEXTEND, "DOCUMENTSTARTEXTEND", QT_TRANSLATE_NOOP("TextArea", "Select to the start of the document"), "Ctrl+Shift+Home"},
+        {SCI_DOCUMENTEND, "DOCUMENTEND", QT_TRANSLATE_NOOP("TextArea", "Move to the end of the document"), "Ctrl+End"},
+        {SCI_DOCUMENTENDEXTEND, "DOCUMENTENDEXTEND", QT_TRANSLATE_NOOP("TextArea", "Select to the end of the document"), "Ctrl+Shift+End"},
+        {SCI_PAGEUP, "PAGEUP", QT_TRANSLATE_NOOP("TextArea", "Move one page up"), "PgUp"},
+        {SCI_PAGEUPEXTEND, "PAGEUPEXTEND", QT_TRANSLATE_NOOP("TextArea", "Select one page up"), "Shift+PgUp"},
+        {SCI_PAGEUPRECTEXTEND, "PAGEUPRECTEXTEND", QT_TRANSLATE_NOOP("TextArea", "Select a column one page up"), "Alt+Shift+PgUp"},
+        {SCI_PAGEDOWN, "PAGEDOWN", QT_TRANSLATE_NOOP("TextArea", "Move one page down"), "PgDown"},
+        {SCI_PAGEDOWNEXTEND, "PAGEDOWNEXTEND", QT_TRANSLATE_NOOP("TextArea", "Select one page down"), "Shift+PgDown"},
+        {SCI_PAGEDOWNRECTEXTEND, "PAGEDOWNRECTEXTEND", QT_TRANSLATE_NOOP("TextArea", "Select a column one page down"), "Alt+Shift+PgDown"},
+    };
+    return all;
+}
 
 namespace {
 
-constexpr int none = 0;
-constexpr int shift = SCMOD_SHIFT;
-constexpr int control = SCMOD_CTRL;
-constexpr int alt = SCMOD_ALT;
+// Tells the text areas that the keys have changed.
+class Notifier : public QObject
+{
+    Q_OBJECT
 
-struct KeyBinding {
-    int key;
-    int modifiers;
-    int command;
+signals:
+    void changed();
 };
 
-// The reference program's default table, as the reading chat described it (REQUIREMENTS.md, Keys of the text area).
-constexpr KeyBinding defaultKeys[] = {
-    // Editing
-    {'A', control, SCI_SELECTALL},
-    {SCK_DELETE, none, SCI_CLEAR},
-    {'Z', control, SCI_UNDO},
-    {SCK_BACK, alt, SCI_UNDO},
-    {'Y', control, SCI_REDO},
-    {'Z', control | shift, SCI_REDO},
-    {SCK_RETURN, none, SCI_NEWLINE},
-    {SCK_RETURN, shift, SCI_NEWLINE},
-    {SCK_TAB, none, SCI_TAB},
-    {SCK_TAB, shift, SCI_BACKTAB},
-    {SCK_INSERT, none, SCI_EDITTOGGLEOVERTYPE},
-    {SCK_ESCAPE, none, SCI_CANCEL},
-    {SCK_BACK, none, SCI_DELETEBACK},
-    {SCK_BACK, shift, SCI_DELETEBACK},
-    {SCK_BACK, control, SCI_DELWORDLEFT},
-    {SCK_DELETE, control, SCI_DELWORDRIGHT},
-    {SCK_BACK, control | shift, SCI_DELLINELEFT},
-    {SCK_DELETE, control | shift, SCI_DELLINERIGHT},
-    // Lines
-    {'D', control, SCI_SELECTIONDUPLICATE},
-    {'L', control, SCI_LINECUT},
-    {'L', control | shift, SCI_LINEDELETE},
-    {'T', control, SCI_LINETRANSPOSE},
-    {'X', control | shift, SCI_LINECOPY},
-    // Zoom: Ctrl+Num +, Ctrl+Num - and Ctrl+Num / are the shortcuts of View > Zoom. They are not in this table, because
-    // the Qt widget gives the keypad's keys the main keyboard's codes: Ctrl+- would zoom too, and Ctrl+Num / would
-    // reach the Ctrl+/ row.
-    // Moving the caret: Shift extends the selection, Alt+Shift makes a column selection
-    {SCK_DOWN, none, SCI_LINEDOWN},
-    {SCK_DOWN, shift, SCI_LINEDOWNEXTEND},
-    {SCK_DOWN, alt | shift, SCI_LINEDOWNRECTEXTEND},
-    {SCK_UP, none, SCI_LINEUP},
-    {SCK_UP, shift, SCI_LINEUPEXTEND},
-    {SCK_UP, alt | shift, SCI_LINEUPRECTEXTEND},
-    {SCK_LEFT, none, SCI_CHARLEFT},
-    {SCK_LEFT, shift, SCI_CHARLEFTEXTEND},
-    {SCK_LEFT, alt | shift, SCI_CHARLEFTRECTEXTEND},
-    {SCK_RIGHT, none, SCI_CHARRIGHT},
-    {SCK_RIGHT, shift, SCI_CHARRIGHTEXTEND},
-    {SCK_RIGHT, alt | shift, SCI_CHARRIGHTRECTEXTEND},
-    {SCK_DOWN, control, SCI_LINESCROLLDOWN},
-    {SCK_UP, control, SCI_LINESCROLLUP},
-    {']', control, SCI_PARADOWN},
-    {']', control | shift, SCI_PARADOWNEXTEND},
-    {'}', control | shift, SCI_PARADOWNEXTEND},  // with Shift held, Qt reports the shifted character of the key
-    {'[', control, SCI_PARAUP},
-    {'[', control | shift, SCI_PARAUPEXTEND},
-    {'{', control | shift, SCI_PARAUPEXTEND},
-    {SCK_LEFT, control, SCI_WORDLEFT},
-    {SCK_LEFT, control | shift, SCI_WORDLEFTEXTEND},
-    {SCK_RIGHT, control, SCI_WORDRIGHT},
-    {SCK_RIGHT, control | shift, SCI_WORDRIGHTENDEXTEND},
-    {'/', control, SCI_WORDPARTLEFT},
-    {'/', control | shift, SCI_WORDPARTLEFTEXTEND},
-    {'?', control | shift, SCI_WORDPARTLEFTEXTEND},
-    {'\\', control, SCI_WORDPARTRIGHT},
-    {'\\', control | shift, SCI_WORDPARTRIGHTEXTEND},
-    {'|', control | shift, SCI_WORDPARTRIGHTEXTEND},
-    {SCK_HOME, none, SCI_VCHOMEWRAP},
-    {SCK_HOME, shift, SCI_VCHOMEWRAPEXTEND},
-    {SCK_HOME, alt | shift, SCI_VCHOMERECTEXTEND},
-    {SCK_HOME, alt, SCI_HOMEDISPLAY},
-    {SCK_END, none, SCI_LINEENDWRAP},
-    {SCK_END, shift, SCI_LINEENDWRAPEXTEND},
-    {SCK_END, alt | shift, SCI_LINEENDRECTEXTEND},
-    {SCK_END, alt, SCI_LINEENDDISPLAY},
-    {SCK_HOME, control, SCI_DOCUMENTSTART},
-    {SCK_HOME, control | shift, SCI_DOCUMENTSTARTEXTEND},
-    {SCK_END, control, SCI_DOCUMENTEND},
-    {SCK_END, control | shift, SCI_DOCUMENTENDEXTEND},
-    {SCK_PRIOR, none, SCI_PAGEUP},
-    {SCK_PRIOR, shift, SCI_PAGEUPEXTEND},
-    {SCK_PRIOR, alt | shift, SCI_PAGEUPRECTEXTEND},
-    {SCK_NEXT, none, SCI_PAGEDOWN},
-    {SCK_NEXT, shift, SCI_PAGEDOWNEXTEND},
-    {SCK_NEXT, alt | shift, SCI_PAGEDOWNRECTEXTEND},
+Notifier &notifier()
+{
+    static Notifier one;
+    return one;
+}
+
+Keys &inUse()
+{
+    static Keys keys = [] {
+        Keys defaults;
+        for (const Command &command : commands())
+            defaults[command.message] = QKeySequence::listFromString(
+                QString::fromLatin1(command.defaultKeys).replace(QLatin1Char(' '), QStringLiteral("; ")), QKeySequence::PortableText);
+        return defaults;
+    }();
+    return keys;
+}
+
+// The key as Scintilla's own table names it; nothing for a key that table cannot hold.
+std::optional<int> scintillaKey(Qt::Key key)
+{
+    switch (key) {
+    case Qt::Key_Down:
+        return SCK_DOWN;
+    case Qt::Key_Up:
+        return SCK_UP;
+    case Qt::Key_Left:
+        return SCK_LEFT;
+    case Qt::Key_Right:
+        return SCK_RIGHT;
+    case Qt::Key_Home:
+        return SCK_HOME;
+    case Qt::Key_End:
+        return SCK_END;
+    case Qt::Key_PageUp:
+        return SCK_PRIOR;
+    case Qt::Key_PageDown:
+        return SCK_NEXT;
+    case Qt::Key_Delete:
+        return SCK_DELETE;
+    case Qt::Key_Insert:
+        return SCK_INSERT;
+    case Qt::Key_Backspace:
+        return SCK_BACK;
+    case Qt::Key_Tab:
+        return SCK_TAB;
+    case Qt::Key_Return:
+        return SCK_RETURN;
+    case Qt::Key_Plus:
+        return SCK_ADD;
+    case Qt::Key_Minus:
+        return SCK_SUBTRACT;
+    default:
+        return key > Qt::Key_Space && key < Qt::Key_AsciiTilde ? std::optional<int>(key) : std::nullopt;
+    }
+}
+
+// With Shift held, Qt reports the shifted character of these keys of the US layout.
+int shifted(int key)
+{
+    switch (key) {
+    case ']':
+        return '}';
+    case '[':
+        return '{';
+    case '/':
+        return '?';
+    case '\\':
+        return '|';
+    default:
+        return 0;
+    }
+}
+
+// Runs the keys that Scintilla's own table cannot hold: function keys, keys with Meta and keys of the number pad.
+class OtherKeys : public QObject
+{
+public:
+    explicit OtherKeys(ScintillaEditBase *textArea)
+        : QObject(textArea)
+        , m_textArea(textArea)
+    {
+        textArea->installEventFilter(this);
+    }
+
+    void clear() { m_commands.clear(); }
+    void add(QKeyCombination key, int message) { m_commands[key.toCombined()] = message; }
+
+protected:
+    bool eventFilter(QObject *watched, QEvent *event) override
+    {
+        if (watched != m_textArea || event->type() != QEvent::KeyPress)
+            return false;
+        const auto found = m_commands.find(static_cast<QKeyEvent *>(event)->keyCombination().toCombined());
+        if (found == m_commands.end())
+            return false;
+        m_textArea->send(static_cast<unsigned int>(found->second));
+        event->accept();
+        return true;
+    }
+
+private:
+    ScintillaEditBase *m_textArea;
+    std::map<int, int> m_commands;
 };
+
+void assign(ScintillaEditBase *textArea, OtherKeys *others)
+{
+    textArea->send(SCI_CLEARALLCMDKEYS);
+    textArea->send(SCI_ASSIGNCMDKEY, SCK_ESCAPE, SCI_CANCEL);
+    others->clear();
+    for (const auto &[message, keys] : inUse()) {
+        for (const QKeySequence &sequence : keys) {
+            if (sequence.isEmpty())
+                continue;
+            const QKeyCombination key = sequence[0];
+            const Qt::KeyboardModifiers modifiers = key.keyboardModifiers();
+            const std::optional<int> own = scintillaKey(key.key());
+            if (!own || (modifiers & (Qt::MetaModifier | Qt::KeypadModifier)) != 0) {
+                others->add(key, message);
+                continue;
+            }
+            const int held = (modifiers.testFlag(Qt::ShiftModifier) ? SCMOD_SHIFT : 0) | (modifiers.testFlag(Qt::ControlModifier) ? SCMOD_CTRL : 0)
+                             | (modifiers.testFlag(Qt::AltModifier) ? SCMOD_ALT : 0);
+            textArea->send(SCI_ASSIGNCMDKEY, static_cast<uptr_t>(*own + (held << 16)), message);
+            if (const int second = shifted(*own); second != 0 && modifiers.testFlag(Qt::ShiftModifier))
+                textArea->send(SCI_ASSIGNCMDKEY, static_cast<uptr_t>(second + (held << 16)), message);
+        }
+    }
+}
 
 } // namespace
 
-void assignDefaultKeys(ScintillaEditBase *textArea)
+void setKeys(const Keys &keys)
 {
-    textArea->send(SCI_CLEARALLCMDKEYS);
-    for (const KeyBinding &binding : defaultKeys)
-        textArea->send(SCI_ASSIGNCMDKEY, static_cast<uptr_t>(binding.key + (binding.modifiers << 16)), binding.command);
+    for (const auto &[message, sequences] : keys)
+        inUse()[message] = sequences;
+    emit notifier().changed();
 }
+
+QList<QKeySequence> keys(int message)
+{
+    const auto found = inUse().find(message);
+    return found == inUse().end() ? QList<QKeySequence>() : found->second;
+}
+
+void follow(ScintillaEditBase *textArea)
+{
+    auto *others = new OtherKeys(textArea);
+    assign(textArea, others);
+    QObject::connect(&notifier(), &Notifier::changed, textArea, [textArea, others] { assign(textArea, others); });
+}
+
+} // namespace text_area_keys
+
+#include "text_area_keys.moc"

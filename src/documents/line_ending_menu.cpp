@@ -17,6 +17,8 @@
 
 #include "documents/line_ending_menu.h"
 
+#include "keyboard_commands.h"
+
 #include "documents/document.h"
 #include "documents/document_tabs.h"
 
@@ -31,9 +33,10 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// line_ending_menu.cpp 0.0.23
+// line_ending_menu.cpp 0.0.31
 
 // --- Version history ----------------------------------------------------
+// v0.0.31: Marks the items that work, for the Keyboard shortcuts section
 // v0.0.23: Initial release
 
 namespace chrono_text {
@@ -72,6 +75,7 @@ LineEndingMenu::LineEndingMenu(QMenuBar *menuBar, DocumentTabs *tabs)
             continue;
         const int mode = found->second;
         m_convert[mode] = action;
+        markWorking(action);
         connect(action, &QAction::triggered, this, [this, mode] { convert(m_tabs->current(), mode); });
     }
     connect(m_tabs, &DocumentTabs::currentChanged, this, &LineEndingMenu::showEnabled);

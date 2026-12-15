@@ -8,10 +8,12 @@
 
 class CAboutBox;
 class QAction;
+class CShortcutProgram;
 class QSettings;
 class ScintillaEditBase;
 
 namespace chrono_text {
+class KeyboardCommands;
 class DocumentTabs;
 class FileCommands;
 class RecentFiles;
@@ -27,9 +29,10 @@ class TextStyler;
 }
 
 // --- Version ------------------------------------------------------------
-// main_window.h 0.0.29
+// main_window.h 0.0.31
 
 // --- Version history ----------------------------------------------------
+// v0.0.31: Every working command can have a key
 // v0.0.29: The Settings menu
 // v0.0.26: The Column Editor
 // v0.0.25: Begin/End Select, in Column Mode, and the Column Mode Tip
@@ -77,6 +80,9 @@ public:
     // Opens the About box, or brings it to the front when it is open already.
     CAboutBox *showAbout();
 
+    // Every working command and its keys.
+    CShortcutProgram &keyboardCommands() const;
+
 signals:
     // Settings › Preferences... was chosen.
     void preferencesAsked();
@@ -103,6 +109,7 @@ private:
     chrono_text::LanguageMenu *m_languageMenu = nullptr;
     chrono_text::LineEndingMenu *m_lineEndingMenu = nullptr;
     chrono_text::BeginEndSelect *m_beginEndSelect = nullptr;
+    chrono_text::KeyboardCommands *m_keyboardCommands = nullptr;
     chrono_text::ColumnEditor *m_columnEditor = nullptr;
     chrono_text::TextStyler *m_styler = nullptr;
     CAboutBox *m_about = nullptr;

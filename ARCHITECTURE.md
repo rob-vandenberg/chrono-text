@@ -101,3 +101,7 @@ C++20, Qt 6 Widgets, built with CMake.
 30. `pages/c_general_section.*` there is the General section; a program implements `CGeneralProgram`. Chrono Text does
     in `src/preferences.*`, which also opens the window. `src/shared/program_restart/c_program_restart.*` deletes files
     and starts the program again; `main()` calls it last, after its windows and settings are gone.
+31. `pages/c_keyboard_shortcuts_section.*` there is the list of commands and keys, `pages/c_key_question.*` its
+    questions; a program implements `CShortcutProgram`. Chrono Text does in `src/keyboard_commands.*`: it collects the
+    menu items marked with `markWorking()`, the UI scaling keys and the commands of `src/text_area_keys.*`. That file
+    gives every text area the keys in use; keys Scintilla's own table cannot hold run through an event filter.
