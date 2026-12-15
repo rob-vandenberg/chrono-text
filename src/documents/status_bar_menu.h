@@ -21,12 +21,16 @@
 
 #include <QMenu>
 
+#include <utility>
+#include <vector>
+
 class QSettings;
 
 // --- Version ------------------------------------------------------------
-// status_bar_menu.h 0.1.46
+// status_bar_menu.h 0.1.54
 
 // --- Version history ----------------------------------------------------
+// v0.1.54: Settings shows and changes the same boxes
 // v0.1.46: Initial release
 
 namespace chrono_text {
@@ -40,7 +44,16 @@ class StatusBarMenu : public QMenu
 public:
     StatusBarMenu(StatusBarSections *sections, QSettings *settings);
 
-    void setShown(StatusBarSections::Section section, bool isShown);
+    // In the order of the menu, each with its text in US English, for translation in "StatusBar".
+    static const std::vector<std::pair<StatusBarSections::Section, const char *>> &sections();
+    bool isShown(StatusBarSections::Section section) const;
+    // At once, and kept only by keep().
+    void show(StatusBarSections::Section section, bool isShown);
+    void keep(StatusBarSections::Section section);
+
+signals:
+    // The user ticked or cleared a box in the menu, which is kept.
+    void chosen(chrono_text::StatusBarSections::Section section);
 
 protected:
     void mousePressEvent(QMouseEvent *event) override;

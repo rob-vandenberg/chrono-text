@@ -48,9 +48,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_settings_keys.cpp 0.1.53
+// test_settings_keys.cpp 0.1.54
 
 // --- Version history ----------------------------------------------------
+// v0.1.54: The section Window
 // v0.1.53: The sub-section Custom
 // v0.1.45: The section Search, and its commands
 // v0.1.44: The name Auto-Completion
@@ -213,14 +214,14 @@ QStringList TestSettingsKeys::rows() const
 
 void TestSettingsKeys::theSubSectionsStandInTheirOrder()
 {
-    QCOMPARE(rows(), QStringList({"General", "Localization", "Appearance", "Colors", "Caret and lines", "Margins", "Highlighting", "Special characters", "Editing", "Typing and selecting", "Indentation", "Auto-Completion", "Search", "Keyboard shortcuts", "File", "Edit", "Search", "View", "Encoding", "Language",
+    QCOMPARE(rows(), QStringList({"General", "Localization", "Appearance", "Colors", "Caret and lines", "Margins", "Highlighting", "Special characters", "Editing", "Typing and selecting", "Indentation", "Auto-Completion", "Window", "Tabs", "Toolbar and menus", "Search", "Keyboard shortcuts", "File", "Edit", "Search", "View", "Encoding", "Language",
                                   "Text area", "Settings", "Other", "Custom"}));
-    m_window->setCurrentSection(13);
+    m_window->setCurrentSection(16);
     QCOMPARE(m_window->section(m_window->currentSection())->title(), QString("File"));
     // Each command once, and the headings only where there are more groups.
     for (const CShortcutProgram::Action &action : m_mainWindow->keyboardCommands().actions()) {
         int times = 0;
-        for (int section = 13; section < m_window->sectionCount(); ++section)
+        for (int section = 16; section < m_window->sectionCount(); ++section)
             times += qobject_cast<CKeyboardShortcutsSection *>(m_window->section(section))->addButton(action.id) != nullptr ? 1 : 0;
         QVERIFY2(times == 1, qPrintable(action.id));
         QVERIFY2(shortcuts(action.subSection)->addButton(action.id) != nullptr, qPrintable(action.id));
@@ -576,7 +577,7 @@ void TestSettingsKeys::tabGoesThroughTheWindowInTheOrderOfTheScreen()
 {
     const auto top = [this](const QWidget *of) { return of->mapTo(m_window, QPoint()); };
     for (int section = 0; section < m_window->sectionCount(); ++section) {
-        if (section == 2 || section == 8 || section == 13)
+        if (section == 2 || section == 8 || section == 12 || section == 16)
             continue;  // opens its first sub-section
         m_window->setCurrentSection(section);
         QCoreApplication::processEvents();
@@ -618,7 +619,7 @@ void TestSettingsKeys::tabGoesThroughTheWindowInTheOrderOfTheScreen()
 void TestSettingsKeys::tabFollowsTheButtonsOfARow()
 {
     CKeyboardShortcutsSection *file = shortcuts("File");
-    m_window->setCurrentSection(13);
+    m_window->setCurrentSection(16);
     file->assign(save, key("F9"));
     QCoreApplication::processEvents();
     file->removeButton(save, 0)->setFocus();

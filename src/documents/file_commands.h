@@ -30,9 +30,10 @@
 class QWidget;
 
 // --- Version ------------------------------------------------------------
-// file_commands.h 0.0.14
+// file_commands.h 0.1.54
 
 // --- Version history ----------------------------------------------------
+// v0.1.54: Closing the last tab can leave the program
 // v0.0.14: Files are read and written in their encoding; askQuestion for the other commands
 // v0.0.12: Files changed or deleted on disk, and Reload from Disk
 // v0.0.11: Initial release
@@ -91,6 +92,8 @@ signals:
     void fileOpened(const QString &path);
     // A file's tab closed, or its document was saved under another name.
     void fileClosed(const QString &path);
+    // The user closed the last tab, and the settings say that this leaves the program.
+    void leaveAsked();
 
 private:
     Answer ask(const Question &question) const;
@@ -100,6 +103,8 @@ private:
     // Shows the read-only error when the file exists and may not be written.
     bool refusedAsReadOnly(const QString &path) const;
     bool write(Document *document, const QString &path);
+    // The only tab, unchanged, empty and new, stays where it is.
+    bool keepOnlyTab();
     bool closeDocuments(const std::vector<Document *> &documents, bool forExit);
     void removeDocument(Document *document);
     // The question "Reload"; true when the user wants the file read again.

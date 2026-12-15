@@ -25,11 +25,13 @@
 #include <QScreen>
 #include <QSettings>
 #include <QWidget>
+#include <QWindow>
 
 // --- Version ------------------------------------------------------------
-// window_place.cpp 0.0.7
+// window_place.cpp 0.1.54
 
 // --- Version history ----------------------------------------------------
+// v0.1.54: A window opens where it was left: its place is given once, before it is on the screen
 // v0.0.7: A maximized window keeps its normal size and place, and opens maximized again; copied from Chrono IP Scanner 1.5.148
 
 namespace chrono_text {
@@ -75,9 +77,10 @@ bool WindowPlace::eventFilter(QObject* watched, QEvent* event)
 {
     if (watched == m_window && event->type() == QEvent::Show && !m_placed) {
         m_placed = true;
+        fitSize();
         place();
-        // Some desktops tell the title bar's size only once the window is on screen: placed again then.
-        QMetaObject::invokeMethod(this, &WindowPlace::place, Qt::QueuedConnection);
+        // Some desktops tell the title bar's size only once the window is on screen: its size is fitted again then.
+        QMetaObject::invokeMethod(this, &WindowPlace::fitSize, Qt::QueuedConnection);
     }
     if (watched == m_window && event->type() == QEvent::Hide && m_placed) {
         // The size at 100%, so that it scales with the program; the place as it is. A maximized window keeps the size
@@ -96,7 +99,7 @@ bool WindowPlace::eventFilter(QObject* watched, QEvent* event)
     return QObject::eventFilter(watched, event);
 }
 
-void WindowPlace::place()
+void WindowPlace::fitSize()
 {
     const QSize frame = frameAround(m_window);
     // Never larger than the screen it opens on, so its buttons stay in reach; its smallest size neither.
@@ -106,14 +109,21 @@ void WindowPlace::place()
         m_window->setMinimumSize((scaled(m_smallest) - frame).boundedTo(room));
     }
     const QSizeF kept = m_settings.value(m_key + QStringLiteral("-size")).toSizeF();
-    const QPoint where = m_settings.value(m_key + QStringLiteral("-position")).toPoint();
     if (!kept.isEmpty()) {
         m_window->resize((kept * (programScale() / 100.0)).toSize().boundedTo(room));
     } else if (m_first.isValid()) {
         m_window->resize((scaled(m_first) - frame).boundedTo(room));
     }
+}
+
+void WindowPlace::place()
+{
+    const QPoint where = m_settings.value(m_key + QStringLiteral("-position")).toPoint();
     if (m_settings.contains(m_key + QStringLiteral("-position")) && QGuiApplication::screenAt(where + QPoint(1, 1)) != nullptr) {
         m_window->move(where);
+        // It is the place of the frame. The window exists already here, and move() then places its content until the size of
+        // the title bar is known: on X11 it would open a title bar higher each time.
+        m_window->windowHandle()->setFramePosition(where);
     } else {
         centreOnMainWindow(m_window);
     }

@@ -26,9 +26,10 @@
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// status_bar_menu.cpp 0.1.46
+// status_bar_menu.cpp 0.1.54
 
 // --- Version history ----------------------------------------------------
+// v0.1.54: Settings shows and changes the same boxes
 // v0.1.46: Initial release
 
 namespace chrono_text {
@@ -63,23 +64,47 @@ StatusBarMenu::StatusBarMenu(StatusBarSections *sections, QSettings *settings)
     for (const Box &box : boxes) {
         QAction *action = addAction(QString());
         action->setCheckable(true);
-        connect(action, &QAction::triggered, this, [this, section = box.section](bool isShown) { setShown(section, isShown); });
+        connect(action, &QAction::triggered, this, [this, section = box.section](bool isShown) {
+            show(section, isShown);
+            keep(section);
+            emit chosen(section);
+        });
         if (m_settings != nullptr)
             m_sections->setSwitchedOn(box.section, m_settings->value(QLatin1String(box.key), true).toBool());
     }
     connect(this, &QMenu::aboutToShow, this, &StatusBarMenu::showState);
 }
 
-void StatusBarMenu::setShown(Sections::Section section, bool isShown)
+const std::vector<std::pair<Sections::Section, const char *>> &StatusBarMenu::sections()
+{
+    static const std::vector<std::pair<Sections::Section, const char *>> all = [] {
+        std::vector<std::pair<Sections::Section, const char *>> made;
+        for (const Box &box : boxes)
+            made.emplace_back(box.section, box.text);
+        return made;
+    }();
+    return all;
+}
+
+bool StatusBarMenu::isShown(Sections::Section section) const
+{
+    return m_sections->isSwitchedOn(section);
+}
+
+void StatusBarMenu::show(Sections::Section section, bool isShown)
 {
     m_sections->setSwitchedOn(section, isShown);
-    if (m_settings != nullptr) {
-        for (const Box &box : boxes) {
-            if (box.section == section)
-                m_settings->setValue(QLatin1String(box.key), isShown);
-        }
-    }
     showState();
+}
+
+void StatusBarMenu::keep(Sections::Section section)
+{
+    if (m_settings == nullptr)
+        return;
+    for (const Box &box : boxes) {
+        if (box.section == section)
+            m_settings->setValue(QLatin1String(box.key), isShown(section));
+    }
 }
 
 void StatusBarMenu::showState()

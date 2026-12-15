@@ -32,9 +32,10 @@ class QSettings;
 class QStatusBar;
 
 // --- Version ------------------------------------------------------------
-// document_status_bar.h 0.1.46
+// document_status_bar.h 0.1.54
 
 // --- Version history ----------------------------------------------------
+// v0.1.54: The status bar can be hidden; a message still shows
 // v0.1.46: A menu of its sections, and what a click on one does
 // v0.1.43: Its numbers follow the Localization settings
 // v0.0.41: Follows a change of language; the short form of the encoding
@@ -61,6 +62,13 @@ public:
     // The menu a click on a section opens: one of the menu bar's own. A section without one opens nothing.
     void setMenu(StatusBarSections::Section section, QMenu *menu) { m_menus[section] = menu; }
 
+    // The boxes of its right click menu.
+    StatusBarMenu *boxes() const { return m_boxes; }
+    // Hidden, it comes back for as long as it has a message to tell. Kept only by keepShown().
+    bool isShown() const { return m_isShown; }
+    void setShown(bool isShown);
+    void keepShown();
+
     // How its numbers are written; shown at once. At the start, as the computer writes them.
     void setLocalization(const CLocalization &localization);
 
@@ -86,6 +94,9 @@ private:
     QPointer<Document> m_document;
     StatusBarSections *m_sections;
     StatusBarMenu *m_boxes;
+    QStatusBar *m_statusBar;
+    QSettings *m_settings;
+    bool m_isShown = true;
     std::array<QMenu *, StatusBarSections::sectionCount> m_menus{};
     CLocalization m_localization;
 };

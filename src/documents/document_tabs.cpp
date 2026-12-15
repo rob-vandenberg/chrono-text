@@ -33,9 +33,10 @@
 #include <QVBoxLayout>
 
 // --- Version ------------------------------------------------------------
-// document_tabs.cpp 0.0.40
+// document_tabs.cpp 0.1.54
 
 // --- Version history ----------------------------------------------------
+// v0.1.54: The settings of the tabs
 // v0.0.40: The border around the text
 // v0.0.38: The buttons of open tabs follow the UI scaling
 // v0.0.27: The icons follow light and dark at once
@@ -85,7 +86,13 @@ DocumentTabs::DocumentTabs(QWidget *parent)
         if (document == nullptr)
             return;
         m_stack->setCurrentWidget(document->textArea());
+        showButtons();
         emit currentChanged(document);
+    });
+    connect(m_tabBar, &DocumentTabBar::pointedTabChanged, this, qOverload<>(&DocumentTabs::showButtons));
+    connect(m_tabBar, &DocumentTabBar::tabDoubleClicked, this, [this](int index) {
+        if (m_settings.doubleClickCloses)
+            emit closeRequested(documentAt(index));
     });
     connect(m_tabBar, &QTabBar::tabMoved, this, &DocumentTabs::arrangementChanged);
     whenScaled(m_tabBar, [this] {
@@ -94,6 +101,43 @@ DocumentTabs::DocumentTabs(QWidget *parent)
         // After the buttons have their new size: this places everything in the tabs again.
         m_tabBar->setIconSize(QSize(scaledSize(tabIconPixels), scaledSize(tabIconPixels)));
     });
+}
+
+void DocumentTabs::setSettings(const TabSettings &settings)
+{
+    m_settings = settings;
+    m_tabBar->setSettings(settings);
+    for (Document *document : documents())
+        showState(document);
+    // The buttons can have another size: this places everything in the tabs again.
+    const QSize icons = m_tabBar->iconSize();
+    m_tabBar->setIconSize(icons + QSize(1, 1));
+    m_tabBar->setIconSize(icons);
+}
+
+void DocumentTabs::showButtons()
+{
+    for (int index = 0; index < m_tabBar->count(); ++index)
+        showButtons(index);
+}
+
+// The active tab and the one under the mouse have their buttons; a pinned tab always has its pin. The room of a button that does
+// not show stays, so that no tab moves; a button that is switched off takes none.
+void DocumentTabs::showButtons(int index)
+{
+    const Document *document = documentAt(index);
+    const QWidget *buttons = m_tabBar->tabButton(index, QTabBar::RightSide);
+    if (document == nullptr || buttons == nullptr)
+        return;
+    const bool hasButtons = index == m_tabBar->currentIndex() || index == m_tabBar->pointedTab() || m_settings.othersHaveButtons;
+    for (QToolButton *button : buttons->findChildren<QToolButton *>()) {
+        const bool isPin = button->objectName() == QLatin1String(pinButtonName);
+        const bool isOn = isPin ? m_settings.hasPinButton : m_settings.hasCloseButton;
+        QSizePolicy policy = button->sizePolicy();
+        policy.setRetainSizeWhenHidden(isOn);
+        button->setSizePolicy(policy);
+        button->setVisible(isOn && (hasButtons || (isPin && document->isPinned())));
+    }
 }
 
 void DocumentTabs::setBorder(int pixels)
@@ -239,6 +283,7 @@ void DocumentTabs::showState(Document *document)
             button->setToolTip(QCoreApplication::translate("Documents", "Close"));
         }
     }
+    showButtons(index);
     buttons->adjustSize();  // the tab keeps the size this widget has, not the one its buttons need
 }
 

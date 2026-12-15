@@ -462,17 +462,17 @@ msgctxt "Documents|"
 msgid "new %1"
 msgstr ""
 
-#: ../src/documents/document_tabs.cpp:235
+#: ../src/documents/document_tabs.cpp:279
 msgctxt "Documents|"
 msgid "Unpin"
 msgstr ""
 
-#: ../src/documents/document_tabs.cpp:236
+#: ../src/documents/document_tabs.cpp:280
 msgctxt "Documents|"
 msgid "Pin"
 msgstr ""
 
-#: ../src/documents/document_tabs.cpp:239
+#: ../src/documents/document_tabs.cpp:283
 msgctxt "Documents|"
 msgid "Close"
 msgstr ""
@@ -3326,6 +3326,7 @@ msgid "Advanced"
 msgstr ""
 
 #: ../src/settings_pages/indentation_page.cpp:66
+#: ../src/settings_pages/tabs_page.cpp:34
 msgctxt "Settings|"
 msgid "Tabs"
 msgstr ""
@@ -3362,6 +3363,7 @@ msgstr ""
 
 #: ../src/settings_pages/indentation_page.cpp:145
 #: ../src/settings_pages/search_page.cpp:41
+#: ../src/settings_pages/tabs_page.cpp:46
 msgctxt "Settings|"
 msgid "characters"
 msgstr ""
@@ -3732,6 +3734,226 @@ msgstr ""
 #: ../src/settings_pages/typing_page.cpp:69
 msgctxt "Settings|"
 msgid "Own format:"
+msgstr ""
+
+#: ../src/settings_pages/tabs_page.cpp:40
+msgctxt "Settings|"
+msgid "Tab bar"
+msgstr ""
+
+#: ../src/settings_pages/tabs_page.cpp:41
+msgctxt "Settings|"
+msgid "Hide"
+msgstr ""
+
+#: ../src/settings_pages/tabs_page.cpp:42
+msgctxt "Settings|"
+msgid "Several rows"
+msgstr ""
+
+#: ../src/settings_pages/tabs_page.cpp:43
+msgctxt "Settings|"
+msgid "Vertical"
+msgstr ""
+
+#: ../src/settings_pages/tabs_page.cpp:44
+msgctxt "Settings|"
+msgid "Small tabs"
+msgstr ""
+
+#: ../src/settings_pages/tabs_page.cpp:45
+msgctxt "Settings|"
+msgid "Lock the order"
+msgstr ""
+
+#: ../src/settings_pages/tabs_page.cpp:46
+msgctxt "Settings|"
+msgid "Longest name, 0 is no limit:"
+msgstr ""
+
+#: ../src/settings_pages/tabs_page.cpp:47
+msgctxt "Settings|"
+msgid "The active tab"
+msgstr ""
+
+#: ../src/settings_pages/tabs_page.cpp:48
+msgctxt "Settings|"
+msgid "Draw a colored bar on it"
+msgstr ""
+
+#: ../src/settings_pages/tabs_page.cpp:49
+msgctxt "Settings|"
+msgid "Give the other tabs another color"
+msgstr ""
+
+#: ../src/settings_pages/tabs_page.cpp:50
+msgctxt "Settings|"
+msgid "Buttons"
+msgstr ""
+
+#: ../src/settings_pages/tabs_page.cpp:51
+msgctxt "Settings|"
+msgid "Close button"
+msgstr ""
+
+#: ../src/settings_pages/tabs_page.cpp:52
+msgctxt "Settings|"
+msgid "Pin button"
+msgstr ""
+
+#: ../src/settings_pages/tabs_page.cpp:53
+msgctxt "Settings|"
+msgid "Only the pin of pinned tabs"
+msgstr ""
+
+#: ../src/settings_pages/tabs_page.cpp:55
+msgctxt "Settings|"
+msgid "Also on inactive tabs"
+msgstr ""
+
+#: ../src/settings_pages/tabs_page.cpp:56
+msgctxt "Settings|"
+msgid "Closing"
+msgstr ""
+
+#: ../src/settings_pages/tabs_page.cpp:57
+msgctxt "Settings|"
+msgid "Double click closes a tab"
+msgstr ""
+
+#: ../src/settings_pages/tabs_page.cpp:58
+msgctxt "Settings|"
+msgid "Closing the last tab leaves the program"
+msgstr ""
+
+#: ../src/settings_pages/tabs_page.cpp:60
+msgctxt "Settings|"
+msgid "Show a list"
+msgstr ""
+
+#: ../src/settings_pages/tabs_page.cpp:61
+msgctxt "Settings|"
+msgid "Most recently used first"
+msgstr ""
+
+#: ../src/settings_pages/tabs_page.cpp:62
+msgctxt "Settings|"
+msgid "Preview"
+msgstr ""
+
+#: ../src/settings_pages/tabs_page.cpp:63
+msgctxt "Settings|"
+msgid "When pointing at a tab"
+msgstr ""
+
+#: ../src/settings_pages/tabs_page.cpp:64
+msgctxt "Settings|"
+msgid "At the document map"
+msgstr ""
+
+#: ../src/settings_pages/toolbar_and_menus_page.cpp:36
+msgctxt "Settings|"
+msgid "Toolbar and menus"
+msgstr ""
+
+#: ../src/settings_pages/toolbar_and_menus_page.cpp:41
+msgctxt "Settings|"
+msgid "Toolbar"
+msgstr ""
+
+#: ../src/settings_pages/toolbar_and_menus_page.cpp:42
+msgctxt "Settings|"
+msgid "Show the toolbar"
+msgstr ""
+
+#: ../src/settings_pages/toolbar_and_menus_page.cpp:43
+msgctxt "Settings|"
+msgid "Icons:"
+msgstr ""
+
+#: ../src/settings_pages/toolbar_and_menus_page.cpp:43
+msgctxt "Settings|"
+msgid "Small"
+msgstr ""
+
+#: ../src/settings_pages/toolbar_and_menus_page.cpp:43
+msgctxt "Settings|"
+msgid "Large"
+msgstr ""
+
+#: ../src/settings_pages/toolbar_and_menus_page.cpp:45
+msgctxt "Settings|"
+msgid "Menu bar"
+msgstr ""
+
+#: ../src/settings_pages/toolbar_and_menus_page.cpp:46
+msgctxt "Settings|"
+msgid "Show the menu bar"
+msgstr ""
+
+#: ../src/settings_pages/toolbar_and_menus_page.cpp:47
+msgctxt "Settings|"
+msgid "Status bar"
+msgstr ""
+
+#: ../src/settings_pages/toolbar_and_menus_page.cpp:48
+msgctxt "Settings|"
+msgid "Show the status bar"
+msgstr ""
+
+#: ../src/settings_pages/toolbar_and_menus_page.cpp:51
+msgctxt "Settings|"
+msgid "Title bar"
+msgstr ""
+
+#: ../src/settings_pages/toolbar_and_menus_page.cpp:52
+msgctxt "Settings|"
+msgid "Only the file name"
+msgstr ""
+
+#: ../src/settings_pages/toolbar_and_menus_page.cpp:53
+msgctxt "Settings|"
+msgid "Side panels that open again at the next start"
+msgstr ""
+
+#: ../src/settings_pages/toolbar_and_menus_page.cpp:54
+msgctxt "Settings|"
+msgid "Project Panels"
+msgstr ""
+
+#: ../src/settings_pages/toolbar_and_menus_page.cpp:54
+msgctxt "Settings|"
+msgid "Folder as Workspace"
+msgstr ""
+
+#: ../src/settings_pages/toolbar_and_menus_page.cpp:55
+msgctxt "Settings|"
+msgid "Document Map"
+msgstr ""
+
+#: ../src/settings_pages/toolbar_and_menus_page.cpp:55
+msgctxt "Settings|"
+msgid "Document List"
+msgstr ""
+
+#: ../src/settings_pages/toolbar_and_menus_page.cpp:56
+msgctxt "Settings|"
+msgid "Function List"
+msgstr ""
+
+#: ../src/settings_pages/toolbar_and_menus_page.cpp:56
+msgctxt "Settings|"
+msgid "Character Panel"
+msgstr ""
+
+#: ../src/settings_pages/toolbar_and_menus_page.cpp:57
+msgctxt "Settings|"
+msgid "Clipboard History"
+msgstr ""
+
+#: ../src/settings_pages/window_pages.cpp:35
+msgctxt "Settings|"
+msgid "Window"
 msgstr ""
 
 #: ../src/documents/languages.cpp:94
@@ -4204,32 +4426,32 @@ msgctxt "StatusBar|"
 msgid "YAML Ain't Markup Language"
 msgstr ""
 
-#: ../src/documents/status_bar_menu.cpp:48
+#: ../src/documents/status_bar_menu.cpp:49
 msgctxt "StatusBar|"
 msgid "Text type"
 msgstr ""
 
-#: ../src/documents/status_bar_menu.cpp:49
+#: ../src/documents/status_bar_menu.cpp:50
 msgctxt "StatusBar|"
 msgid "Length"
 msgstr ""
 
-#: ../src/documents/status_bar_menu.cpp:50
+#: ../src/documents/status_bar_menu.cpp:51
 msgctxt "StatusBar|"
 msgid "Position"
 msgstr ""
 
-#: ../src/documents/status_bar_menu.cpp:51
+#: ../src/documents/status_bar_menu.cpp:52
 msgctxt "StatusBar|"
 msgid "Line endings"
 msgstr ""
 
-#: ../src/documents/status_bar_menu.cpp:52
+#: ../src/documents/status_bar_menu.cpp:53
 msgctxt "StatusBar|"
 msgid "Encoding"
 msgstr ""
 
-#: ../src/documents/status_bar_menu.cpp:53
+#: ../src/documents/status_bar_menu.cpp:54
 msgctxt "StatusBar|"
 msgid "Edit mode"
 msgstr ""
@@ -4695,12 +4917,12 @@ msgctxt "chrono_text::EncodingCommands|"
 msgid "Cannot open file \"%1\"."
 msgstr ""
 
-#: ../src/documents/file_commands.cpp:154
+#: ../src/documents/file_commands.cpp:155
 msgctxt "chrono_text::FileCommands|"
 msgid "Amount of files to open is too large"
 msgstr ""
 
-#: ../src/documents/file_commands.cpp:155
+#: ../src/documents/file_commands.cpp:156
 #, qt-format
 msgctxt "chrono_text::FileCommands|"
 msgid ""
@@ -4708,12 +4930,12 @@ msgid ""
 "Are you sure to open them?"
 msgstr ""
 
-#: ../src/documents/file_commands.cpp:177
+#: ../src/documents/file_commands.cpp:178
 msgctxt "chrono_text::FileCommands|"
 msgid "Cannot open file"
 msgstr ""
 
-#: ../src/documents/file_commands.cpp:177
+#: ../src/documents/file_commands.cpp:178
 #, qt-format
 msgctxt "chrono_text::FileCommands|"
 msgid ""
@@ -4721,65 +4943,65 @@ msgid ""
 "Folder \"%2\" doesn't exist."
 msgstr ""
 
-#: ../src/documents/file_commands.cpp:182
-#: ../src/documents/file_commands.cpp:190
+#: ../src/documents/file_commands.cpp:183
+#: ../src/documents/file_commands.cpp:191
 msgctxt "chrono_text::FileCommands|"
 msgid "Create new file"
 msgstr ""
 
-#: ../src/documents/file_commands.cpp:183
+#: ../src/documents/file_commands.cpp:184
 #, qt-format
 msgctxt "chrono_text::FileCommands|"
 msgid "\"%1\" doesn't exist. Create it?"
 msgstr ""
 
-#: ../src/documents/file_commands.cpp:190
+#: ../src/documents/file_commands.cpp:191
 #, qt-format
 msgctxt "chrono_text::FileCommands|"
 msgid "Cannot create the file \"%1\"."
 msgstr ""
 
-#: ../src/documents/file_commands.cpp:196
-#: ../src/documents/file_commands.cpp:268
-#: ../src/documents/file_commands.cpp:297
-#: ../src/documents/file_commands.cpp:476
-#: ../src/documents/file_commands.cpp:528
+#: ../src/documents/file_commands.cpp:197
+#: ../src/documents/file_commands.cpp:269
+#: ../src/documents/file_commands.cpp:298
+#: ../src/documents/file_commands.cpp:486
+#: ../src/documents/file_commands.cpp:538
 msgctxt "chrono_text::FileCommands|"
 msgid "ERROR"
 msgstr ""
 
-#: ../src/documents/file_commands.cpp:196
-#: ../src/documents/file_commands.cpp:476
-#: ../src/documents/file_commands.cpp:528
+#: ../src/documents/file_commands.cpp:197
+#: ../src/documents/file_commands.cpp:486
+#: ../src/documents/file_commands.cpp:538
 #, qt-format
 msgctxt "chrono_text::FileCommands|"
 msgid "Cannot open file \"%1\"."
 msgstr ""
 
-#: ../src/documents/file_commands.cpp:223
-#: ../src/documents/file_commands.cpp:227
+#: ../src/documents/file_commands.cpp:224
+#: ../src/documents/file_commands.cpp:228
 msgctxt "chrono_text::FileCommands|"
 msgid "Save failed"
 msgstr ""
 
-#: ../src/documents/file_commands.cpp:223
+#: ../src/documents/file_commands.cpp:224
 msgctxt "chrono_text::FileCommands|"
 msgid ""
 "Failed to save file.\n"
 "It seems there's not enough space on disk to save file. Your file is not saved."
 msgstr ""
 
-#: ../src/documents/file_commands.cpp:227
+#: ../src/documents/file_commands.cpp:228
 msgctxt "chrono_text::FileCommands|"
 msgid "Please check whether if this file is opened in another program."
 msgstr ""
 
-#: ../src/documents/file_commands.cpp:238
+#: ../src/documents/file_commands.cpp:239
 msgctxt "chrono_text::FileCommands|"
 msgid "Save Failed - File is Read-Only"
 msgstr ""
 
-#: ../src/documents/file_commands.cpp:239
+#: ../src/documents/file_commands.cpp:240
 #, qt-format
 msgctxt "chrono_text::FileCommands|"
 msgid ""
@@ -4788,39 +5010,39 @@ msgid ""
 "Please remove read-only then save your file."
 msgstr ""
 
-#: ../src/documents/file_commands.cpp:263
+#: ../src/documents/file_commands.cpp:264
 msgctxt "chrono_text::FileCommands|"
 msgid "Save As"
 msgstr ""
 
-#: ../src/documents/file_commands.cpp:268
-#: ../src/documents/file_commands.cpp:297
+#: ../src/documents/file_commands.cpp:269
+#: ../src/documents/file_commands.cpp:298
 msgctxt "chrono_text::FileCommands|"
 msgid "The file is already opened in Chrono Text."
 msgstr ""
 
-#: ../src/documents/file_commands.cpp:292
+#: ../src/documents/file_commands.cpp:293
 msgctxt "chrono_text::FileCommands|"
 msgid "Save a Copy As"
 msgstr ""
 
-#: ../src/documents/file_commands.cpp:342
+#: ../src/documents/file_commands.cpp:350
 msgctxt "chrono_text::FileCommands|"
 msgid "Save"
 msgstr ""
 
-#: ../src/documents/file_commands.cpp:343
+#: ../src/documents/file_commands.cpp:351
 #, qt-format
 msgctxt "chrono_text::FileCommands|"
 msgid "Save file \"%1\" ?"
 msgstr ""
 
-#: ../src/documents/file_commands.cpp:455
+#: ../src/documents/file_commands.cpp:465
 msgctxt "chrono_text::FileCommands|"
 msgid "Reload"
 msgstr ""
 
-#: ../src/documents/file_commands.cpp:458
+#: ../src/documents/file_commands.cpp:468
 #, qt-format
 msgctxt "chrono_text::FileCommands|"
 msgid ""
@@ -4830,7 +5052,7 @@ msgid ""
 "Do you want to reload it and lose the changes made in Chrono Text?"
 msgstr ""
 
-#: ../src/documents/file_commands.cpp:462
+#: ../src/documents/file_commands.cpp:472
 #, qt-format
 msgctxt "chrono_text::FileCommands|"
 msgid ""
@@ -4840,12 +5062,12 @@ msgid ""
 "Do you want to reload it?"
 msgstr ""
 
-#: ../src/documents/file_commands.cpp:498
+#: ../src/documents/file_commands.cpp:508
 msgctxt "chrono_text::FileCommands|"
 msgid "Keep non existing file"
 msgstr ""
 
-#: ../src/documents/file_commands.cpp:499
+#: ../src/documents/file_commands.cpp:509
 #, qt-format
 msgctxt "chrono_text::FileCommands|"
 msgid ""
@@ -5312,7 +5534,7 @@ msgctxt "chrono_text::KeyboardCommands|"
 msgid "Delete this text"
 msgstr ""
 
-#: ../src/preferences.cpp:179
+#: ../src/preferences.cpp:182
 msgctxt "chrono_text::Preferences|"
 msgid "Every setting will be deleted, your keyboard shortcuts and custom texts included. Your files and unsaved texts are kept. A factory reset cannot be undone."
 msgstr ""

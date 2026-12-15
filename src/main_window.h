@@ -34,9 +34,10 @@ class CustomTextInserter;
 }
 
 // --- Version ------------------------------------------------------------
-// main_window.h 0.1.52
+// main_window.h 0.1.54
 
 // --- Version history ----------------------------------------------------
+// v0.1.54: The settings of Window
 // v0.1.52: Custom texts
 // v0.1.45: Find
 // v0.1.43: The rules of editing; the Localization settings
@@ -86,6 +87,10 @@ public:
     chrono_text::CustomTextInserter *customTextInserter() const;
     // How the numbers the program shows are written; the settings hold it at the start.
     void setLocalization(const CLocalization &localization);
+    // Whether the title names the file without its folder. Kept only by keepTitle().
+    bool hasShortTitle() const { return m_hasShortTitle; }
+    void setHasShortTitle(bool isShort);
+    void keepTitle();
     // The action of a menu item with a command; null for a command no menu item has.
     QAction *actionFor(Command command) const;
 
@@ -132,6 +137,7 @@ private:
     chrono_text::CustomTexts *m_customTexts = nullptr;
     chrono_text::CustomTextInserter *m_textInserter = nullptr;
     CLocalization m_localization;
+    bool m_hasShortTitle = false;
     CAboutBox *m_about = nullptr;
     std::map<Command, QAction *> m_actions;
 };

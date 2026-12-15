@@ -57,11 +57,13 @@ The detailed features are worked out with the owner in brainstorms, and added he
 
 1. The window holds the open documents in tabs below the menu bar, each with its own text area (Scintilla). Text
    can be typed, selected and edited in it. The title is "<full path> - Chrono Text", with "*" in front while the
-   current document has unsaved changes, and "new <n> - Chrono Text" for a new file (see Documents and tabs).
+   current document has unsaved changes, and "new <n> - Chrono Text" for a new file (see Documents and tabs). Settings › Window can
+   leave out the folder: "*notes.txt - Chrono Text".
 2. The window and the taskbar show the application icon, `art/chrono-text.svg`.
 3. The window remembers its size and position, kept at 100% so it opens right at every UI scaling, and opens
    maximized again when it was closed maximized. The first time it opens at 1000 x 700 at 100%, centred on the
-   desktop. Its content is never smaller than 320 x 180 at 100%.
+   desktop. Its content is never smaller than 320 x 180 at 100%. Every window that remembers its place opens exactly
+   there, however often it is closed and opened.
 4. Only one Chrono Text runs per person: a second start brings the running window to the front and ends.
 
 ### Languages
@@ -150,13 +152,14 @@ to 4), and the owner's decisions.
    Cancel; when more than one file to close has unsaved changes, also "Yes to all" and "No to all". Yes on a new
    file opens Save As, and cancelling it cancels the close. Cancel stops the whole command. After closing the
    current tab the one to its right becomes current, else the one to its left. There is always one tab: closing the
-   last leaves an empty "new <n>" tab.
+   last leaves an empty "new <n>" tab, unless Settings › Window › Tabs says that it leaves the program.
 5. Each tab shows the file name ("&" as it is) with a state icon (read-only on disk; in light mode a red floppy
    for unsaved and a blue one for saved; in dark mode a light grey pencil for unsaved and no icon for saved, its
    space kept so names don't shift; the icons switch at once with light and dark), a pin button and a close
    button. Tabs can be dragged to another place. The current tab carries a coloured bar on top and has its own background (dark
    #33363A, light #FFFFFF, where the others are #EFF0F1); the others are
-   dimmer.
+   dimmer. Only the active tab and the one under the mouse show their buttons, and a pinned tab always its pin; the
+   room of the buttons stays, so that no tab moves (the owner, 15 December 2026). Settings › Window › Tabs changes this.
 6. Exit does not ask (decision 12): the open tabs are kept, unsaved changes included, and the next start shows them
    again in the same order, with the same current tab and pins, and new files keep their "new <n>" names. Every tab,
    also one that isn't shown at the start, comes back exactly as it was left: the same part in view, up and down and
@@ -415,11 +418,23 @@ to 4), and the owner's decisions.
    3. Auto-Completion: grey as a whole. Its three matched pairs each have two fields for one character, in the columns Open
       and Close.
    4. Columns and several carets keep working with every combination of these settings.
-12. Search, between Editing and Keyboard shortcuts. Its changes work at once.
+12. Search, between Window and Keyboard shortcuts. Its changes work at once.
    1. Find: start with the selected text (on); with no selection, start with the word at the caret (on); start with at most
       1024 characters (1 to 9999); search only in a selection from 1024 characters (1 to 9999); a monospaced font in the
       fields of Find (off); highlight all matches while Find is open (on).
    2. Grey: Find in Files and Search on Internet.
+13. Window, between Editing and Search, with the sub-sections Tabs, and Toolbar and menus; Window itself has no page. The rules of
+   item 7 hold here too, and a change works at once, also on the open tabs.
+   1. Tabs. The active tab: a colored bar on it (on); another color for the other tabs (on); off, all tabs look as the active one.
+      Buttons: the close button (on), the pin button (on), both also on inactive tabs (off). A button that is off takes no room.
+      Closing: a double click closes a tab (off), when both clicks were on that tab; closing the last tab leaves the program (off). Both ask
+      about unsaved text as Close does. The program is left after every command to close that leaves no tab, also when the only tab
+      was an empty new one; Cancel stays. It is not left when an opened file takes the place of the empty tab, or after No to "Keep non
+      existing file". Grey: Tab bar, Only the pin of pinned tabs (until the tabs have a menu that can pin), Ctrl+Tab and Preview.
+   2. Toolbar and menus. Show the status bar (on), and under it the six boxes of its right click menu, always the same in both places: a
+      box ticked in that menu is kept at once, one ticked here with Apply or OK. While the status bar is hidden they are
+      grey, and a message brings it back for as long as the message shows, without moving the text. Only the file name in the title bar (off). Grey:
+      Toolbar, Menu bar and Side panels.
 
 ### Find
 

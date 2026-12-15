@@ -11,9 +11,10 @@
 #include <QtTest>
 
 // --- Version ------------------------------------------------------------
-// test_window_place.cpp 0.0.12
+// test_window_place.cpp 0.1.54
 
 // --- Version history ----------------------------------------------------
+// v0.1.54: A window that opens ten times stays where it was
 // v0.0.12: A second start hands over its files
 // v0.0.7: Initial release: the main window's size and place, maximized, its smallest size, and one copy per person
 
@@ -24,6 +25,7 @@ class TestWindowPlace : public QObject
 private slots:
     void initTestCase();
     void theWindowOpensAtItsKeptSizeAndPlace();
+    void theWindowStaysWhereItWasTenTimes();
     void theKeptSizeIsAtOneHundredPercent();
     void aMaximizedWindowKeepsItsNormalSize();
     void theMainWindowIsAtLeast320By180();
@@ -60,6 +62,22 @@ void TestWindowPlace::theWindowOpensAtItsKeptSizeAndPlace()
     QCoreApplication::processEvents();
     QCOMPARE(again.size(), QSize(600, 400));
     QCOMPARE(again.pos(), QPoint(100, 80));
+}
+
+void TestWindowPlace::theWindowStaysWhereItWasTenTimes()
+{
+    QSettings settings(m_folder.filePath(QStringLiteral("ten.conf")), QSettings::IniFormat);
+    for (int time = 0; time < 10; ++time) {
+        QWidget window;
+        new chrono_text::WindowPlace(&window, settings, QStringLiteral("window/place"), QSize(400, 300));
+        window.show();
+        QCoreApplication::processEvents();
+        if (time == 0)
+            window.move(100, 80);
+        QCoreApplication::processEvents();
+        QCOMPARE(window.pos(), QPoint(100, 80));
+        window.hide();
+    }
 }
 
 void TestWindowPlace::theKeptSizeIsAtOneHundredPercent()

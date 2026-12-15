@@ -283,3 +283,9 @@ Qt marks no link when Tab reaches it; the window does that itself. The translati
 The Settings window stays above the main window: it was a plain window, which gets no parent on X11, and is now a dialog with the
 buttons of a window. Settings › Preferences... brings it back when it is minimized. In the sub-section Custom a red trash can stands in front of each
 text, and the button under the rows is called Add Shortcut. Two tests still expected the Settings window without Custom.
+
+## 0.1.54 (15 December 2026)
+
+The section Window of Settings: how the tabs look, their buttons, what closes a tab, the status bar and the title bar. By default only the active tab
+and the one under the mouse show their buttons. A window no longer opens a title bar higher at every opening on X11: its place was given as
+that of its content.

@@ -23,6 +23,7 @@
 #include "settings_pages/appearance_pages.h"
 #include "settings_pages/editing_pages.h"
 #include "settings_pages/search_page.h"
+#include "settings_pages/window_pages.h"
 #include "shared/program_restart/c_program_restart.h"
 #include "shared/sections_window/c_settings_window.h"
 #include "shared/sections_window/pages/c_keyboard_shortcuts_section.h"
@@ -35,9 +36,10 @@
 #include <QShortcut>
 
 // --- Version ------------------------------------------------------------
-// preferences.cpp 0.1.53
+// preferences.cpp 0.1.54
 
 // --- Version history ----------------------------------------------------
+// v0.1.54: The section Window
 // v0.1.53: Preferences... brings back a minimized Settings window
 // v0.1.52: The warning of the factory reset names the custom texts
 // v0.1.45: The section Search
@@ -78,6 +80,7 @@ void Preferences::open()
             [this](const CLocalization &localization) { m_mainWindow.setLocalization(localization); }));
         addAppearancePages(*m_window, *m_mainWindow.textStyler(), m_settings);
         addEditingPages(*m_window, *m_mainWindow.textEditing(), m_settings);
+        addWindowPages(*m_window, m_mainWindow, m_settings);
         m_window->addSection(new SearchPage(*m_mainWindow.finder(), m_settings));
         KeyboardCommands &commands = m_mainWindow.keyboardCommands();
         CKeyboardShortcutsSection::addTo(*m_window, commands);

@@ -35,9 +35,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// settings_page.cpp 0.1.44
+// settings_page.cpp 0.1.54
 
 // --- Version history ----------------------------------------------------
+// v0.1.54: A tick box with a text of another part of the program
 // v0.1.44: pairs()
 // v0.1.43: Restore Defaults is grey on a page that is grey as a whole; labelled round buttons count as a field
 // v0.0.42: Labelled fields of a group start at the same place
@@ -53,9 +54,9 @@ constexpr int betweenChoices = 14;  // round buttons in one row
 constexpr int betweenColumns = 12;
 constexpr int signWidth = 40;       // a field for one character
 
-QString shown(const char *text)
+QString shown(const char *text, const char *context = "Settings")
 {
-    return QCoreApplication::translate("Settings", text);
+    return QCoreApplication::translate(context, text);
 }
 
 // Scrolling the page with the mouse wheel never changes a setting that happens to come under the pointer.
@@ -162,12 +163,12 @@ bool SettingsPage::eventFilter(QObject *watched, QEvent *event)
     return CSettingsSection::eventFilter(watched, event);
 }
 
-QCheckBox *SettingsPage::tick(QBoxLayout *group, const char *text, bool isOn, Place place)
+QCheckBox *SettingsPage::tick(QBoxLayout *group, const char *text, bool isOn, Place place, const char *context)
 {
     QBoxLayout *inside = row(group, place);
     auto *box = new QCheckBox;
     box->setChecked(isOn);
-    follow(text, [box](const QString &words) { box->setText(words); });
+    follow(text, [box](const QString &words) { box->setText(words); }, context);
     addChoice(inside, box);
     inside->addStretch(1);
     return box;
@@ -302,16 +303,16 @@ void SettingsPage::changeEvent(QEvent *event)
 {
     CSettingsSection::changeEvent(event);
     if (event->type() == QEvent::LanguageChange) {
-        for (const auto &[text, show] : m_texts)
-            show(shown(text));
+        for (const Text &each : m_texts)
+            each.show(shown(each.text, each.context));
         alignFields();
     }
 }
 
-void SettingsPage::follow(const char *text, std::function<void(const QString &)> show)
+void SettingsPage::follow(const char *text, std::function<void(const QString &)> show, const char *context)
 {
-    show(shown(text));
-    m_texts.emplace_back(text, std::move(show));
+    show(shown(text, context));
+    m_texts.push_back({text, context, std::move(show)});
 }
 
 } // namespace chrono_text

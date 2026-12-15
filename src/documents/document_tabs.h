@@ -18,6 +18,8 @@
 
 #pragma once
 
+#include "documents/tab_settings.h"
+
 #include <QWidget>
 
 #include <vector>
@@ -25,9 +27,10 @@
 class QStackedWidget;
 
 // --- Version ------------------------------------------------------------
-// document_tabs.h 0.0.40
+// document_tabs.h 0.1.54
 
 // --- Version history ----------------------------------------------------
+// v0.1.54: The settings of the tabs
 // v0.0.40: The border around the text
 // v0.0.27: The icons follow light and dark at once
 // v0.0.20: The documentAdded signal
@@ -62,6 +65,8 @@ public:
     void setCurrent(Document *document);
     int count() const;
     DocumentTabBar *tabBar() const;
+    const TabSettings &settings() const { return m_settings; }
+    void setSettings(const TabSettings &settings);
     // The space around the text of every document, in the window's own background.
     void setBorder(int pixels);
 
@@ -73,7 +78,7 @@ signals:
     void documentChanged(chrono_text::Document *document);
     // A tab was added, removed or moved.
     void arrangementChanged();
-    // The tab's close button was clicked.
+    // The tab's close button was clicked, or the tab double-clicked where that closes it.
     void closeRequested(chrono_text::Document *document);
 
 protected:
@@ -84,9 +89,12 @@ private:
     int indexOf(const Document *document) const;
     Document *documentAt(int index) const;
     void showState(Document *document);
+    void showButtons();
+    void showButtons(int index);
 
     DocumentTabBar *m_tabBar;
     QStackedWidget *m_stack;
+    TabSettings m_settings;
 };
 
 } // namespace chrono_text

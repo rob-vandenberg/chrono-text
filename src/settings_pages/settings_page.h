@@ -35,9 +35,10 @@ class QLineEdit;
 class QSpinBox;
 
 // --- Version ------------------------------------------------------------
-// settings_page.h 0.1.44
+// settings_page.h 0.1.54
 
 // --- Version history ----------------------------------------------------
+// v0.1.54: A tick box with a text of another part of the program
 // v0.1.44: pairs()
 // v0.1.43: Restore Defaults is grey on a page that is grey as a whole; labelled round buttons count as a field
 // v0.0.42: Labelled fields of a group start at the same place
@@ -67,7 +68,7 @@ protected:
     enum class Place { Normal, Indented };  // indented: under the setting it belongs to
 
     QVBoxLayout *group(const char *heading);
-    QCheckBox *tick(QBoxLayout *group, const char *text, bool isOn = false, Place place = Place::Normal);
+    QCheckBox *tick(QBoxLayout *group, const char *text, bool isOn = false, Place place = Place::Normal, const char *context = "Settings");
     // Round buttons under each other, numbered from 0.
     QButtonGroup *choice(QBoxLayout *group, const std::vector<const char *> &texts, int chosen);
     // A few short round buttons in one row, behind a label (which counts as that of a field) or, with none, at the left.
@@ -94,7 +95,7 @@ private:
     void addFieldLabel(QBoxLayout *group, QBoxLayout *row, const char *text, Place place);
     void alignFields();
     // Shows the text now and after each change of language.
-    void follow(const char *text, std::function<void(const QString &)> show);
+    void follow(const char *text, std::function<void(const QString &)> show, const char *context = "Settings");
 
     struct FieldLabel {
         const QBoxLayout *group;
@@ -105,7 +106,12 @@ private:
     const char *m_title;
     int m_laterGroups = 0;
     std::vector<FieldLabel> m_fieldLabels;
-    std::vector<std::pair<const char *, std::function<void(const QString &)>>> m_texts;
+    struct Text {
+        const char *text;
+        const char *context;
+        std::function<void(const QString &)> show;
+    };
+    std::vector<Text> m_texts;
 };
 
 } // namespace chrono_text

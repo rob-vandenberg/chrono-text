@@ -36,9 +36,10 @@
 #include <set>
 
 // --- Version ------------------------------------------------------------
-// file_commands.cpp 0.0.17
+// file_commands.cpp 0.1.54
 
 // --- Version history ----------------------------------------------------
+// v0.1.54: Closing the last tab can leave the program
 // v0.0.17: An opened file replaces a lone unchanged new tab
 // v0.0.16: Files get their language on opening and on Save As
 // v0.0.14: Files are read and written in their encoding
@@ -323,6 +324,13 @@ void FileCommands::removeDocument(Document *document)
         emit fileClosed(path);
 }
 
+bool FileCommands::keepOnlyTab()
+{
+    if (m_tabs->settings().closingTheLastLeaves)
+        emit leaveAsked();
+    return true;
+}
+
 bool FileCommands::closeDocuments(const std::vector<Document *> &documents, bool forExit)
 {
     int unsaved = 0;
@@ -364,10 +372,12 @@ bool FileCommands::closeDocuments(const std::vector<Document *> &documents, bool
             removeDocument(document);
         }
     }
-    if (!forExit && m_tabs->count() == 0)
+    if (!forExit && m_tabs->count() == 0) {
         newFile();
-    else if (wasCurrent != nullptr)
+        keepOnlyTab();
+    } else if (wasCurrent != nullptr) {
         m_tabs->setCurrent(wasCurrent);
+    }
     if (Document *current = m_tabs->current())
         current->textArea()->setFocus();
     return true;
@@ -379,7 +389,7 @@ bool FileCommands::close(Document *document)
         return false;
     // The only tab, unchanged, empty and new, stays: there is always one tab.
     if (m_tabs->count() == 1 && document->isEmptyUnchangedNew())
-        return true;
+        return keepOnlyTab();
     return closeDocuments({document}, false);
 }
 
@@ -387,7 +397,7 @@ bool FileCommands::closeAll()
 {
     std::vector<Document *> all = m_tabs->documents();
     if (all.size() == 1 && all.front()->isEmptyUnchangedNew())
-        return true;
+        return keepOnlyTab();
     return closeDocuments(all, false);
 }
 
@@ -409,7 +419,7 @@ bool FileCommands::closeAllButPinned()
             unpinned.push_back(document);
     }
     if (unpinned.size() == 1 && m_tabs->count() == 1 && unpinned.front()->isEmptyUnchangedNew())
-        return true;
+        return keepOnlyTab();
     return closeDocuments(unpinned, false);
 }
 
@@ -445,7 +455,7 @@ bool FileCommands::closeAllUnchanged()
             unchanged.push_back(document);
     }
     if (unchanged.size() == 1 && m_tabs->count() == 1 && unchanged.front()->isEmptyUnchangedNew())
-        return true;
+        return keepOnlyTab();
     return closeDocuments(unchanged, false);
 }
 

@@ -45,13 +45,15 @@
 #include <QIcon>
 #include <QMenu>
 #include <QMenuBar>
+#include <QSettings>
 #include <QStatusBar>
 #include <QTimer>
 
 // --- Version ------------------------------------------------------------
-// main_window.cpp 0.1.52
+// main_window.cpp 0.1.54
 
 // --- Version history ----------------------------------------------------
+// v0.1.54: The settings of Window
 // v0.1.52: Custom texts
 // v0.1.49: Replace
 // v0.1.46: The menus of the status bar
@@ -83,6 +85,12 @@
 // v0.0.3: The text area gets the reference program's default keys
 // v0.0.2: Initial release
 
+namespace {
+
+const QString shortTitleKey = QStringLiteral("window/title-only-file-name");
+
+} // namespace
+
 MainWindow::MainWindow(QSettings *settings, const QString &backupFolder, QWidget *parent)
     : QMainWindow(parent)
     , m_settings(settings)
@@ -93,6 +101,11 @@ MainWindow::MainWindow(QSettings *settings, const QString &backupFolder, QWidget
 {
     setWindowIcon(QIcon(QStringLiteral(":/chrono-text.svg")));
     setCentralWidget(m_tabs);
+    m_tabs->setSettings(chrono_text::keptTabSettings(settings));
+    if (m_settings != nullptr)
+        m_hasShortTitle = m_settings->value(shortTitleKey, false).toBool();
+    // Queued: the click on the button of the tab that closed is still being answered.
+    connect(m_files, &chrono_text::FileCommands::leaveAsked, this, &MainWindow::close, Qt::QueuedConnection);
     connect(m_tabs, &chrono_text::DocumentTabs::currentChanged, this, [this] { showTitle(); });
     connect(m_tabs, &chrono_text::DocumentTabs::documentChanged, this, [this] { showTitle(); });
     // A tab that becomes current shows whether another program changed its file, once the switch is done.
@@ -263,13 +276,25 @@ void MainWindow::changeEvent(QEvent *event)
         QTimer::singleShot(0, m_files, &chrono_text::FileCommands::checkCurrentOnDisk);
 }
 
+void MainWindow::setHasShortTitle(bool isShort)
+{
+    m_hasShortTitle = isShort;
+    showTitle();
+}
+
+void MainWindow::keepTitle()
+{
+    if (m_settings != nullptr)
+        m_settings->setValue(shortTitleKey, m_hasShortTitle);
+}
+
 void MainWindow::showTitle()
 {
     const chrono_text::Document *document = m_tabs->current();
     if (document == nullptr)
         return;
-    // As the reference program: the full path, an asterisk in front for unsaved changes, then the program's name.
-    const QString name = document->isNew() ? document->displayName() : document->path();
+    // As the reference program: the full path, or only the name where the settings say so, an asterisk in front for unsaved changes, then the program's name.
+    const QString name = document->isNew() || m_hasShortTitle ? document->displayName() : document->path();
     setWindowTitle((document->isUnsaved() ? QStringLiteral("*") : QString()) + name + QStringLiteral(" - Chrono Text"));
 }
 

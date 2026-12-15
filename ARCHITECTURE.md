@@ -174,3 +174,8 @@ C++20, Qt 6 Widgets, built with CMake.
     whose actions the user makes himself, and which is shown without actions too.
 48. `CSectionsWindow` is a window of the type dialog with the buttons of a plain window. Only a dialog gets a parent from Qt on X11 (WM_TRANSIENT_FOR),
     which keeps it above the main window; on Wayland both types have one.
+49. `WindowPlace` gives a window its place once, before it is on the screen, with `QWindow::setFramePosition()`. The window exists at that moment, and
+    `move()` would place its content there, because Qt does not know the size of the title bar yet. Only its size is fitted again later.
+50. Settings › Window: `TabSettings` holds how `DocumentTabs` and its `DocumentTabBar` look and what closes a tab. `FileCommands` signals
+    `leaveAsked()` when a closing command left no tab, and the main window closes as by Exit. `StatusBarMenu` holds the six boxes for the menu and
+    for `ToolbarAndMenusPage`; `DocumentStatusBar` hides the bar and shows it again while it has a message.

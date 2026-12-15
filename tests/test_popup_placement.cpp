@@ -49,9 +49,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_popup_placement.cpp 0.1.48
+// test_popup_placement.cpp 0.1.54
 
 // --- Version history ----------------------------------------------------
+// v0.1.54: The section Window
 // v0.1.48: Initial release
 
 using namespace chrono_text;
@@ -516,7 +517,7 @@ void TestPopupPlacement::theListsOfTheProgram()
     m_window->actionFor(Command::Preferences)->trigger();
     CSettingsWindow *settings = m_preferences->window();
     QVERIFY(settings != nullptr);
-    for (int section = 0; settings->section(section) != nullptr && section < 13; ++section) {
+    for (int section = 0; settings->section(section) != nullptr && section < 16; ++section) {
         settings->setCurrentSection(section);
         QCoreApplication::processEvents();
         checkAll(settings);

@@ -33,14 +33,16 @@
 #include <QKeyEvent>
 #include <QMenu>
 #include <QMouseEvent>
+#include <QSettings>
 #include <QStatusBar>
 
 #include <functional>
 
 // --- Version ------------------------------------------------------------
-// document_status_bar.cpp 0.1.52
+// document_status_bar.cpp 0.1.54
 
 // --- Version history ----------------------------------------------------
+// v0.1.54: The status bar can be hidden; a message still shows
 // v0.1.52: The short name of an encoding comes from encodings
 // v0.1.49: The size follows once for many changes of the text
 // v0.1.46: A menu of its sections, and what a click on one does
@@ -119,6 +121,8 @@ private:
     bool m_isSecond = false;
 };
 
+const QString shownKey = QStringLiteral("status-bar/show");
+
 } // namespace
 
 DocumentStatusBar::DocumentStatusBar(QStatusBar *statusBar, DocumentTabs *tabs, QSettings *settings)
@@ -126,7 +130,12 @@ DocumentStatusBar::DocumentStatusBar(QStatusBar *statusBar, DocumentTabs *tabs, 
     , m_tabs(tabs)
     , m_sections(new StatusBarSections(statusBar))
     , m_boxes(new StatusBarMenu(m_sections, settings))
+    , m_statusBar(statusBar)
+    , m_settings(settings)
 {
+    if (m_settings != nullptr)
+        setShown(m_settings->value(shownKey, true).toBool());
+    connect(m_statusBar, &QStatusBar::messageChanged, this, [this](const QString &message) { m_statusBar->setVisible(m_isShown || !message.isEmpty()); });
     statusBar->installEventFilter(this);
     connect(m_sections, &StatusBarSections::clicked, this, &DocumentStatusBar::sectionClicked);
     statusBar->addWidget(m_sections, 1);
@@ -140,6 +149,18 @@ DocumentStatusBar::DocumentStatusBar(QStatusBar *statusBar, DocumentTabs *tabs, 
         }
     });
     follow(m_tabs->current());
+}
+
+void DocumentStatusBar::setShown(bool isShown)
+{
+    m_isShown = isShown;
+    m_statusBar->setVisible(isShown || !m_statusBar->currentMessage().isEmpty());
+}
+
+void DocumentStatusBar::keepShown()
+{
+    if (m_settings != nullptr)
+        m_settings->setValue(shownKey, m_isShown);
 }
 
 bool DocumentStatusBar::eventFilter(QObject *watched, QEvent *event)

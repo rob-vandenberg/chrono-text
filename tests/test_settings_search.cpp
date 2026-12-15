@@ -41,9 +41,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_settings_search.cpp 0.1.53
+// test_settings_search.cpp 0.1.54
 
 // --- Version history ----------------------------------------------------
+// v0.1.54: The section Window
 // v0.1.53: The sub-section Custom
 // v0.1.45: The section Search
 // v0.1.44: The name Auto-Completion
@@ -192,7 +193,7 @@ void TestSettingsSearch::theFieldStandsAboveTheListAndIsAsWide()
 
 void TestSettingsSearch::typingLeavesTheSectionsThatMatchAndEmptyingBringsThemBack()
 {
-    const QStringList all{"General", "Localization", "Appearance", "Colors", "Caret and lines", "Margins", "Highlighting", "Special characters", "Editing", "Typing and selecting", "Indentation", "Auto-Completion", "Search", "Keyboard shortcuts", "File", "Edit", "Search", "View", "Encoding", "Language",
+    const QStringList all{"General", "Localization", "Appearance", "Colors", "Caret and lines", "Margins", "Highlighting", "Special characters", "Editing", "Typing and selecting", "Indentation", "Auto-Completion", "Window", "Tabs", "Toolbar and menus", "Search", "Keyboard shortcuts", "File", "Edit", "Search", "View", "Encoding", "Language",
                           "Text area", "Settings", "Other", "Custom"};
     QCOMPARE(rows(*m_window), all);
     type("cURRENCY");

@@ -22,9 +22,10 @@
 #include <QString>
 
 // --- Version ------------------------------------------------------------
-// window_place.h 0.0.7
+// window_place.h 0.1.54
 
 // --- Version history ----------------------------------------------------
+// v0.1.54: The size and the place apart
 // v0.0.7: Copied from Chrono IP Scanner 1.5.148
 
 class QSettings;
@@ -44,6 +45,7 @@ protected:
     bool eventFilter(QObject* watched, QEvent* event) override;
 
 private:
+    void fitSize();
     void place();
     QWidget* m_window;
     QSettings& m_settings;

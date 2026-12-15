@@ -1,10 +1,11 @@
 cmake_minimum_required(VERSION 3.16)
-project(chrono-text VERSION 0.1.53 LANGUAGES CXX)
+project(chrono-text VERSION 0.1.54 LANGUAGES CXX)
 
 # --- Version ------------------------------------------------------------
-# CMakeLists.txt 0.1.53
+# CMakeLists.txt 0.1.54
 
 # --- Version history ----------------------------------------------------
+# v0.1.54: The section Window of Settings; test_settings_of_window
 # v0.1.53: The Settings window stays above the main window
 # v0.1.52: Custom texts; test_custom_texts
 # v0.1.51: The version only
@@ -184,6 +185,10 @@ add_library(chrono_text_core STATIC
     src/search/search_options.cpp
     src/search/text_search.cpp
     src/settings_pages/search_page.cpp
+    src/settings_pages/tabs_page.cpp
+    src/settings_pages/toolbar_and_menus_page.cpp
+    src/settings_pages/window_pages.cpp
+    src/documents/tab_settings.cpp
     src/menus/settings_menu.cpp
     src/menus/language_menu.cpp
     src/menus/file_menu.cpp
@@ -436,3 +441,9 @@ target_compile_options(test_custom_texts PRIVATE -Wall -Wextra -Wpedantic)
 target_link_libraries(test_custom_texts PRIVATE chrono_text_core Qt6::Test)
 add_test(NAME test_custom_texts COMMAND test_custom_texts)
 set_tests_properties(test_custom_texts PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_QPA_PLATFORM=offscreen:size=1920x1080")
+
+add_executable(test_settings_of_window tests/test_settings_of_window.cpp)
+target_compile_options(test_settings_of_window PRIVATE -Wall -Wextra -Wpedantic)
+target_link_libraries(test_settings_of_window PRIVATE chrono_text_core Qt6::Test)
+add_test(NAME test_settings_of_window COMMAND test_settings_of_window)
+set_tests_properties(test_settings_of_window PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_QPA_PLATFORM=offscreen:size=1920x1080")

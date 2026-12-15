@@ -1,0 +1,45 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+//
+// Chrono Text, a text editor for Linux.
+// Copyright (C) 2026 Rob Vandenberg <RobVandenberg64@gmail.com>
+//
+// This program is free software: you can redistribute it and/or modify it
+// under the terms of the GNU Affero General Public License version 3 as
+// published by the Free Software Foundation.
+//
+// This program is distributed in the hope that it will be useful, but
+// WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU Affero
+// General Public License for more details.
+//
+// You should have received a copy of the GNU Affero General Public License
+// along with this program. If not, see <https://www.gnu.org/licenses/>.
+
+#pragma once
+
+class QSettings;
+
+// --- Version ------------------------------------------------------------
+// tab_settings.h 0.1.54
+
+// --- Version history ----------------------------------------------------
+// v0.1.54: Initial release
+
+namespace chrono_text {
+
+// How the row of tabs looks and what closes a tab (Settings › Window › Tabs). Every value starts at its default.
+struct TabSettings {
+    bool hasBar = true;             // a coloured bar on the active tab
+    bool othersAreDimmed = true;    // the other tabs in another colour
+    bool hasCloseButton = true;
+    bool hasPinButton = true;
+    bool othersHaveButtons = false;     // the other tabs show their buttons too, not only under the mouse
+    bool doubleClickCloses = false;
+    bool closingTheLastLeaves = false;  // the program, instead of making a new tab
+    bool operator==(const TabSettings &) const = default;
+};
+
+TabSettings keptTabSettings(const QSettings *settings);
+void keepTabSettings(QSettings &settings, const TabSettings &tabs);
+
+} // namespace chrono_text
