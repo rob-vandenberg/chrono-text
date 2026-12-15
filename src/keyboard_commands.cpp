@@ -27,11 +27,14 @@
 #include <QUrl>
 
 #include <algorithm>
+#include <initializer_list>
+#include <tuple>
 
 // --- Version ------------------------------------------------------------
-// keyboard_commands.cpp 0.0.31
+// keyboard_commands.cpp 0.0.36
 
 // --- Version history ----------------------------------------------------
+// v0.0.36: The sub-sections, and the commands of the Settings window
 // v0.0.31: Initial release
 
 namespace chrono_text {
@@ -47,6 +50,16 @@ QString plain(QString text)
     const QString ampersand(QChar(0x1));
     return text.replace(QStringLiteral("&&"), ampersand).remove(QLatin1Char('&')).replace(ampersand, QStringLiteral("&"));
 }
+
+// The menus with a sub-section of their own, by their untranslated names; then come the other sub-sections.
+const QStringList menuPlaces{QStringLiteral("File"), QStringLiteral("Edit"), QStringLiteral("Search"),
+                             QStringLiteral("View"), QStringLiteral("Encoding"), QStringLiteral("Language")};
+enum OtherPlace { TextAreaPlace = 6, SettingsPlace, RemainingPlace };
+
+const QString settingsMenuName = QStringLiteral("Settings");
+const QString searchSettings = QStringLiteral("Settings window/Search settings");
+const QString previousSection = QStringLiteral("Settings window/Previous section");
+const QString nextSection = QStringLiteral("Settings window/Next section");
 
 QString settingsKey(const QString &id)
 {
@@ -104,6 +117,20 @@ KeyboardCommands::KeyboardCommands(QMenuBar *menuBar, const QList<QAction *> &sc
         entry.id = QStringLiteral("UI scaling/") + action->data().toString();
         entry.action = action;
         entry.defaults = action->shortcuts();
+        entry.place = RemainingPlace;
+        add(entry);
+    }
+    const CSectionKeys::Keys ofSettingsWindow;
+    for (const auto &[id, name, defaults] : std::initializer_list<std::tuple<QString, const char *, QList<QKeySequence>>>{
+             {searchSettings, QT_TR_NOOP("Search settings"), ofSettingsWindow.search},
+             {previousSection, QT_TR_NOOP("Previous section"), ofSettingsWindow.previous},
+             {nextSection, QT_TR_NOOP("Next section"), ofSettingsWindow.next}}) {
+        Entry entry;
+        entry.id = id;
+        entry.name = name;
+        entry.isOfSettingsWindow = true;
+        entry.defaults = defaults;
+        entry.place = SettingsPlace;
         add(entry);
     }
     for (const text_area_keys::Command &command : text_area_keys::commands()) {
@@ -112,8 +139,12 @@ KeyboardCommands::KeyboardCommands(QMenuBar *menuBar, const QList<QAction *> &sc
         entry.message = command.message;
         entry.name = command.name;
         entry.defaults = fromText(QLatin1String(command.defaultKeys));
+        entry.place = TextAreaPlace;
         add(entry);
     }
+    std::stable_sort(m_entries.begin(), m_entries.end(), [](const Entry &a, const Entry &b) { return a.place < b.place; });
+    for (std::size_t index = 0; index < m_entries.size(); ++index)
+        m_byId.insert(m_entries[index].id, index);
     load();
 }
 
@@ -121,17 +152,26 @@ QList<CShortcutProgram::Action> KeyboardCommands::actions() const
 {
     QList<Action> all;
     for (const Entry &entry : m_entries) {
-        if (entry.menus.isEmpty()) {
-            all.append(entry.action != nullptr
-                           ? Action{entry.id, tr("UI scaling"), entry.action->text()}
-                           : Action{entry.id, tr("Text area"), QCoreApplication::translate("TextArea", entry.name)});
+        if (entry.isOfSettingsWindow) {
+            all.append({entry.id, tr("Settings window"), tr(entry.name), tr("Settings")});
             continue;
         }
+        if (entry.menus.isEmpty()) {
+            all.append(entry.action != nullptr
+                           ? Action{entry.id, tr("UI scaling"), entry.action->text(), tr("Other")}
+                           : Action{entry.id, tr("Text area"), QCoreApplication::translate("TextArea", entry.name), tr("Text area")});
+            continue;
+        }
+        const QString menu = plain(entry.menus.first()->title());
         QStringList name;
         for (qsizetype level = 1; level < entry.menus.size(); ++level)
             name.append(plain(entry.menus[level]->title()));
         name.append(plain(entry.action->text()));
-        all.append({entry.id, plain(entry.menus.first()->title()), name.join(QStringLiteral(" \u203a "))});
+        const QString fullName = name.join(QStringLiteral(" \u203a "));
+        if (entry.place == SettingsPlace)
+            all.append({entry.id, tr("Settings menu"), fullName, tr("Settings")});
+        else
+            all.append({entry.id, menu, fullName, entry.place == RemainingPlace ? tr("Other") : menu});
     }
     return all;
 }
@@ -169,10 +209,18 @@ void KeyboardCommands::saveKeys()
     }
 }
 
-bool KeyboardCommands::isReserved(const QKeySequence &key) const
+bool KeyboardCommands::isReserved(const QString &id, const QKeySequence &key) const
+{
+    const Entry *entry = find(id);
+    return entry != nullptr && isReserved(*entry, key);
+}
+
+bool KeyboardCommands::isReserved(const Entry &entry, const QKeySequence &key) const
 {
     if (key.isEmpty())
         return false;
+    if (entry.isOfSettingsWindow)
+        return CSectionKeys::isReserved(key);
     const Qt::KeyboardModifiers modifiers = key[0].keyboardModifiers();
     const bool isCharacter = key[0].key() < Qt::Key_Escape;
     if (isCharacter && (modifiers & (Qt::ControlModifier | Qt::AltModifier | Qt::MetaModifier)) == 0)
@@ -190,6 +238,18 @@ bool KeyboardCommands::isSameKey(const QKeySequence &a, const QKeySequence &b) c
     return unshifted(a[0].key()) == unshifted(b[0].key());
 }
 
+bool KeyboardCommands::mayShareKey(const QString &a, const QString &b) const
+{
+    const Entry *first = find(a);
+    const Entry *second = find(b);
+    return first != nullptr && second != nullptr && first->isOfSettingsWindow != second->isOfSettingsWindow;
+}
+
+CSectionKeys::Keys KeyboardCommands::settingsWindowKeys() const
+{
+    return {keys(searchSettings), keys(previousSection), keys(nextSection)};
+}
+
 void KeyboardCommands::collect(QMenu *menu, QList<QMenu *> menus, const QString &path)
 {
     for (QAction *action : menu->actions()) {
@@ -201,6 +261,9 @@ void KeyboardCommands::collect(QMenu *menu, QList<QMenu *> menus, const QString 
             entry.id = place;
             entry.action = action;
             entry.menus = menus;
+            const QString top = place.section(QLatin1Char('/'), 0, 0);
+            const qsizetype own = menuPlaces.indexOf(top);
+            entry.place = own >= 0 ? static_cast<int>(own) : top == settingsMenuName ? SettingsPlace : RemainingPlace;
             entry.defaults = action->shortcuts();
             add(entry);
         } else if (!action->shortcuts().isEmpty()) {
@@ -213,7 +276,6 @@ void KeyboardCommands::add(Entry entry)
 {
     entry.defaults.removeIf([](const QKeySequence &key) { return key.isEmpty(); });
     entry.keys = entry.defaults;
-    m_byId.insert(entry.id, m_entries.size());
     m_entries.push_back(std::move(entry));
 }
 
@@ -221,9 +283,14 @@ void KeyboardCommands::load()
 {
     if (m_settings != nullptr) {
         // The user's own keys first; a default, for example of a command that is new, never takes one of them.
-        QList<QKeySequence> taken;
-        const auto isTaken = [this, &taken](const QKeySequence &key) {
-            return std::any_of(taken.cbegin(), taken.cend(), [this, &key](const QKeySequence &each) { return isSameKey(each, key); });
+        QList<QKeySequence> takenInMainWindow;
+        QList<QKeySequence> takenInSettingsWindow;
+        const auto taken = [&](const Entry &entry) -> QList<QKeySequence> & {
+            return entry.isOfSettingsWindow ? takenInSettingsWindow : takenInMainWindow;
+        };
+        const auto isTaken = [this, &taken](const Entry &entry, const QKeySequence &key) {
+            const QList<QKeySequence> &keys = taken(entry);
+            return std::any_of(keys.cbegin(), keys.cend(), [this, &key](const QKeySequence &each) { return isSameKey(each, key); });
         };
         std::vector<bool> isOwn(m_entries.size());
         for (std::size_t index = 0; index < m_entries.size(); ++index) {
@@ -233,15 +300,16 @@ void KeyboardCommands::load()
             isOwn[index] = true;
             entry.keys.clear();
             for (const QKeySequence &key : fromText(m_settings->value(settingsKey(entry.id)).toString())) {
-                if (isTaken(key) || isReserved(key))
+                if (isTaken(entry, key) || isReserved(entry, key))
                     continue;
                 entry.keys.append(key);
-                taken.append(key);
+                taken(entry).append(key);
             }
         }
         for (std::size_t index = 0; index < m_entries.size(); ++index) {
+            Entry &entry = m_entries[index];
             if (!isOwn[index])
-                m_entries[index].keys.removeIf(isTaken);
+                entry.keys.removeIf([&](const QKeySequence &key) { return isTaken(entry, key); });
         }
     }
     apply();
@@ -252,6 +320,8 @@ void KeyboardCommands::apply()
     text_area_keys::Keys textArea;
     QList<QKeySequence> changed;
     for (const Entry &entry : m_entries) {
+        if (entry.isOfSettingsWindow)
+            continue;
         if (entry.action != nullptr)
             entry.action->setShortcuts(entry.keys);  // the menu shows the first
         else
@@ -266,6 +336,7 @@ void KeyboardCommands::apply()
         shown.removeIf([&changed](const QKeySequence &key) { return changed.contains(key); });
         item.action->setShortcuts(shown);
     }
+    emit keysChanged();
 }
 
 const KeyboardCommands::Entry *KeyboardCommands::find(const QString &id) const

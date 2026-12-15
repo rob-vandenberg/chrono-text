@@ -27,9 +27,10 @@
 #include <QStyleOptionFrame>
 
 // --- Version ------------------------------------------------------------
-// c_search_field.cpp 0.0.34
+// c_search_field.cpp 0.0.36
 
 // --- Version history ----------------------------------------------------
+// v0.0.36: Leaves the keys that change the section to the window
 // v0.0.34: Initial release
 
 namespace {
@@ -48,24 +49,12 @@ CSearchField::CSearchField(QWidget *parent)
 
 void CSearchField::keyPressEvent(QKeyEvent *event)
 {
-    switch (event->key()) {
-    case Qt::Key_Escape:
-        if (text().isEmpty())
-            event->ignore();
-        else
-            clear();
-        return;
-    case Qt::Key_Up:
-    case Qt::Key_PageUp:
-        emit stepAsked(-1);
-        return;
-    case Qt::Key_Down:
-    case Qt::Key_PageDown:
-        emit stepAsked(1);
-        return;
-    default:
+    if (event->key() != Qt::Key_Escape)
         QLineEdit::keyPressEvent(event);
-    }
+    else if (text().isEmpty())
+        event->ignore();
+    else
+        clear();
 }
 
 void CSearchField::paintEvent(QPaintEvent *event)

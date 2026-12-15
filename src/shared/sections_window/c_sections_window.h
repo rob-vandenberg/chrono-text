@@ -18,6 +18,7 @@
 #pragma once
 
 #include "shared/sections_window/c_page_search.h"
+#include "shared/sections_window/c_section_keys.h"
 
 #include <QSize>
 #include <QString>
@@ -35,9 +36,10 @@ class QSettings;
 class QStackedWidget;
 
 // --- Version ------------------------------------------------------------
-// c_sections_window.h 0.0.34
+// c_sections_window.h 0.0.36
 
 // --- Version history ----------------------------------------------------
+// v0.0.36: The keys to the search field and the sections, with their focus; the order of Tab; an exact match opens first
 // v0.0.34: A search field, for a window that switches it on
 // v0.0.29: In no namespace; the scaling, colours, icons and window place come from CWindowLook
 // v0.0.28: Initial release
@@ -63,8 +65,11 @@ public:
     int currentSection() const;
     // Shows the page of `section`; a section with sub-sections shows its first sub-section.
     void setCurrentSection(int section);
-    // The next or previous section in the list, if there is one.
-    void showNextSection(int step);
+    // The next or previous section in the list; false when there is none.
+    bool showNextSection(int step);
+    // The same by the keyboard. The list has the focus then, unless the user is in the search field, which keeps it.
+    // Before the first section comes the search field; going there leaves the section as it is.
+    void step(int step);
     QWidget *page(int section) const;
 
     // Adds a search field above the list, as wide as it. Typing leaves the sections that match, opens the first and
@@ -72,6 +77,12 @@ public:
     void enableSearch();
     CSearchField *searchField() const;  // null without enableSearch()
     QLabel *nothingFound() const;       // null without enableSearch()
+    // Puts the user in the search field, with the words of before selected; the open section stays.
+    void goToSearch();
+
+    // The keys to the search field and to the previous and next section, from everywhere in the window. Without them,
+    // only the list and the search field change the section, by Up, Down, PgUp and PgDn.
+    void setKeys(const CSectionKeys::Keys &keys);
 
     QBoxLayout *listButtons() const;
     QBoxLayout *pageButtons() const;
@@ -88,6 +99,8 @@ protected:
     int searchHeight() const;
     void showEvent(QShowEvent *event) override;
     bool eventFilter(QObject *watched, QEvent *event) override;
+    // Tab: the search field, the list, the fields of the open page as they stand on the screen, and the buttons.
+    bool focusNextPrevChild(bool next) override;
 
 private:
     struct Section {
@@ -114,6 +127,8 @@ private:
     void showList();
     void fitList();
     int rowOf(int section) const;
+    // What Tab can go to in `part`, line by line as on the screen; the field with the focus is always in it.
+    QList<QWidget *> tabStops(const QWidget *part) const;
 
     QListWidget *m_list;
     QStackedWidget *m_pages;
@@ -123,6 +138,7 @@ private:
     QGridLayout *m_layout;
     CSearchField *m_search = nullptr;
     QLabel *m_nothing = nullptr;
+    CSectionKeys *m_keys = nullptr;
     CPageSearch m_marks;
     std::vector<bool> m_found;  // for each section, whether it matches the search itself
     bool m_isSearchQueued = false;

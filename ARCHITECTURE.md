@@ -102,7 +102,8 @@ C++20, Qt 6 Widgets, built with CMake.
     in `src/preferences.*`, which also opens the window. `src/shared/program_restart/c_program_restart.*` deletes files
     and starts the program again; `main()` calls it last, after its windows and settings are gone.
 31. `pages/c_keyboard_shortcuts_section.*` there is the list of commands and keys, `pages/c_key_question.*` its
-    questions; a program implements `CShortcutProgram`. Chrono Text does in `src/keyboard_commands.*`: it collects the
+    questions; a program implements `CShortcutProgram`, and gives its actions a `subSection` to divide them over
+    sub-sections (`CKeyboardShortcutsSection::addTo()`), or none for one list. Chrono Text does in `src/keyboard_commands.*`: it collects the
     menu items marked with `markWorking()`, the UI scaling keys and the commands of `src/text_area_keys.*`. That file
     gives every text area the keys in use; keys Scintilla's own table cannot hold run through an event filter.
 32. `src/appearance_section.*` is Chrono Text's own section of the Settings window; `TextStyler` keeps the themes for
@@ -113,3 +114,7 @@ C++20, Qt 6 Widgets, built with CMake.
     `CSectionsWindow::enableSearch()`; the window keeps the list to the sections that match. `c_page_search.*` finds the
     words on a page and marks them; a page keeps a control out of it with `CPageSearch::leaveOut()`. A program that
     copies the Settings window also needs the icon `search.svg` for light and dark.
+35. `src/shared/sections_window/c_section_keys.*` holds the keys to the search field and to the previous and next
+    section: an event filter of the whole program, because a key goes to the field with the focus first. The program
+    hands in others with `CSectionsWindow::setKeys()`; Chrono Text does in `src/preferences.cpp`. The order of Tab is made
+    from the places on the screen, in `CSectionsWindow::focusNextPrevChild()`.

@@ -25,9 +25,10 @@ class QDialogButtonBox;
 class QPushButton;
 
 // --- Version ------------------------------------------------------------
-// c_settings_window.h 0.0.29
+// c_settings_window.h 0.0.36
 
 // --- Version history ----------------------------------------------------
+// v0.0.36: The keys to the search field and the sections are handed in
 // v0.0.29: In no namespace; the scaling, colours, icons and window place come from CWindowLook
 // v0.0.28: Initial release
 
@@ -42,6 +43,7 @@ class CSettingsWindow : public CSectionsWindow
 
 public:
     // `programName` goes into the title, "<program> - Settings"; `settings` keeps the window's size and place.
+    // Its keys (CSectionsWindow::setKeys) are those of CSectionKeys::Keys until the program hands in others.
     CSettingsWindow(const QString &programName, QSettings *settings, QSize firstSize, QWidget *parent = nullptr);
 
     int addSection(CSettingsSection *section, int parentSection = -1);

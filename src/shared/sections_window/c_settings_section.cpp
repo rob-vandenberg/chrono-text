@@ -29,9 +29,10 @@
 #include <initializer_list>
 
 // --- Version ------------------------------------------------------------
-// c_settings_section.cpp 0.0.29
+// c_settings_section.cpp 0.0.36
 
 // --- Version history ----------------------------------------------------
+// v0.0.36: A group without a heading
 // v0.0.29: In no namespace; the scaling, colours, icons and window place come from CWindowLook
 // v0.0.28: Initial release
 
@@ -90,7 +91,7 @@ QVBoxLayout *CSettingsSection::insertGroup(int index, const QString &heading)
     int at = index * partsOfAGroup;
     for (QWidget *part : std::initializer_list<QWidget *>{spaceAbove, label, spaceBetween, frame})
         m_groups->insertWidget(at++, part);
-    m_list.insert(m_list.begin() + index, {spaceAbove, label, frame});
+    m_list.insert(m_list.begin() + index, {spaceAbove, label, spaceBetween, frame});
     CWindowLook::whenScaled(frame, [this, spaceBetween, inside] {
         const int room = CWindowLook::scaledSize(insideFrame);
         spaceBetween->setFixedHeight(CWindowLook::scaledSize(headingToFrame));
@@ -123,6 +124,14 @@ void CSettingsSection::setGroupHeading(const QWidget *control, const QString &he
         if (group.frame->isAncestorOf(control))
             group.heading->setText(heading);
     }
+}
+
+void CSettingsSection::hideGroupHeading(int index)
+{
+    if (index < 0 || index >= groupCount())
+        return;
+    m_list[static_cast<std::size_t>(index)].heading->hide();
+    m_list[static_cast<std::size_t>(index)].spaceBetween->hide();
 }
 
 void CSettingsSection::fitSpaces()

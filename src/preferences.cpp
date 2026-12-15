@@ -18,6 +18,7 @@
 #include "preferences.h"
 
 #include "appearance_section.h"
+#include "keyboard_commands.h"
 #include "main_window.h"
 #include "settings/appearance.h"
 #include "shared/program_restart/c_program_restart.h"
@@ -31,9 +32,10 @@
 #include <QSettings>
 
 // --- Version ------------------------------------------------------------
-// preferences.cpp 0.0.33
+// preferences.cpp 0.0.36
 
 // --- Version history ----------------------------------------------------
+// v0.0.36: Keyboard shortcuts in sub-sections; the keys of the Settings window
 // v0.0.33: The Localization section
 // v0.0.32: The Appearance section; the text of the factory reset warning
 // v0.0.31: The Keyboard shortcuts section
@@ -66,7 +68,12 @@ void Preferences::open()
             {Group::Date, Group::Time, Group::Numbers, Group::FirstDay, Group::Measurement, Group::Temperature}, m_settings,
             [](const CLocalization &) {}));
         m_window->addSection(new AppearanceSection(*m_mainWindow.textStyler(), m_settings));
-        m_window->addSection(new CKeyboardShortcutsSection(m_mainWindow.keyboardCommands()));
+        KeyboardCommands &commands = m_mainWindow.keyboardCommands();
+        CKeyboardShortcutsSection::addTo(*m_window, commands);
+        // A key changed there works in this window at once.
+        const auto takeKeys = [window = m_window.data(), &commands] { window->setKeys(commands.settingsWindowKeys()); };
+        connect(&commands, &KeyboardCommands::keysChanged, m_window, takeKeys);
+        takeKeys();
     }
     m_window->show();
     m_window->raise();

@@ -8,7 +8,6 @@
 
 class CAboutBox;
 class QAction;
-class CShortcutProgram;
 class QSettings;
 class ScintillaEditBase;
 
@@ -29,9 +28,10 @@ class TextStyler;
 }
 
 // --- Version ------------------------------------------------------------
-// main_window.h 0.0.31
+// main_window.h 0.0.36
 
 // --- Version history ----------------------------------------------------
+// v0.0.36: keyboardCommands() gives the commands themselves
 // v0.0.31: Every working command can have a key
 // v0.0.29: The Settings menu
 // v0.0.26: The Column Editor
@@ -81,7 +81,7 @@ public:
     CAboutBox *showAbout();
 
     // Every working command and its keys.
-    CShortcutProgram &keyboardCommands() const;
+    chrono_text::KeyboardCommands &keyboardCommands() const;
 
 signals:
     // Settings › Preferences... was chosen.

@@ -179,3 +179,9 @@ The Settings window, stage F: the search field, with matching words highlighted 
 Every part of the program is Noto Sans 10pt: the menus and other parts had the desktop's own font, because setting the
 style brings those fonts back. PgUp and PgDn no longer move the slider of the UI scaling, and Before and After of the
 currency position stand in one row.
+
+## 0.0.36 (15 December 2026)
+
+Keyboard shortcuts is divided over sub-sections by menu. The Settings window has keys of its own, which the user can
+change, for its search field and for the previous and next section; the sidebar has the focus after them, and Tab follows
+the screen. Preferences... has the key Ctrl+,.

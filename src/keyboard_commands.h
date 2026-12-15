@@ -17,6 +17,7 @@
 
 #pragma once
 
+#include "shared/sections_window/c_section_keys.h"
 #include "shared/sections_window/pages/c_keyboard_shortcuts_section.h"
 
 #include <QHash>
@@ -31,9 +32,10 @@ class QMenuBar;
 class QSettings;
 
 // --- Version ------------------------------------------------------------
-// keyboard_commands.h 0.0.31
+// keyboard_commands.h 0.0.36
 
 // --- Version history ----------------------------------------------------
+// v0.0.36: The sub-sections, and the commands of the Settings window
 // v0.0.31: Initial release
 
 namespace chrono_text {
@@ -41,9 +43,10 @@ namespace chrono_text {
 // Marks a menu item as working: it can have a key. `source` is its untranslated text, unless it has it already.
 void markWorking(QAction *action, const QString &source = QString());
 
-// Every working command of Chrono Text with its keys: the menus' commands first, then the keys of the UI scaling, then
-// the text area's own commands. Takes the user's keys from the settings and puts them in use. All of them work in the
-// same window, so no two ever share a key.
+// Every working command of Chrono Text with its keys, in the sub-sections of Keyboard shortcuts: the menus' commands, the
+// text area's own commands, those of the Settings menu and the Settings window, and the others. Takes the user's keys
+// from the settings and puts them in use. The commands of the Settings window work only there and all others only in the
+// main window, so those may share a key; no two that work in the same window ever do.
 class KeyboardCommands : public QObject, public CShortcutProgram
 {
     Q_OBJECT
@@ -56,16 +59,27 @@ public:
     QList<QKeySequence> defaultKeys(const QString &id) const override;
     void setKeys(const Keys &keys) override;
     void saveKeys() override;
-    // Keys that type text, and Alt with the letter of a menu in the menu bar.
-    bool isReserved(const QKeySequence &key) const override;
+    // Keys that type text, and Alt with the letter of a menu in the menu bar; for a command of the Settings window the
+    // keys that window needs.
+    bool isReserved(const QString &id, const QKeySequence &key) const override;
     bool isSameKey(const QKeySequence &a, const QKeySequence &b) const override;
+    bool mayShareKey(const QString &a, const QString &b) const override;
+
+    // What the Settings window works with.
+    CSectionKeys::Keys settingsWindowKeys() const;
+
+signals:
+    // Other keys are in use.
+    void keysChanged();
 
 private:
     struct Entry {
         QString id;
         QAction *action = nullptr;    // a menu item or a key of the UI scaling
         int message = 0;              // else a command of the text area
-        const char *name = nullptr;   // of a command of the text area
+        const char *name = nullptr;   // of a command of the text area or the Settings window
+        bool isOfSettingsWindow = false;
+        int place = 0;                // the sub-section it stands in
         QList<QMenu *> menus;         // the menus it lies in, from the menu bar
         QList<QKeySequence> defaults;
         QList<QKeySequence> keys;
@@ -77,6 +91,7 @@ private:
 
     void collect(QMenu *menu, QList<QMenu *> menus, const QString &path);
     void add(Entry entry);
+    bool isReserved(const Entry &entry, const QKeySequence &key) const;
     void load();
     void apply();
     const Entry *find(const QString &id) const;

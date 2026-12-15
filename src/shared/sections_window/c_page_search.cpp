@@ -34,9 +34,10 @@
 #include <cmath>
 
 // --- Version ------------------------------------------------------------
-// c_page_search.cpp 0.0.34
+// c_page_search.cpp 0.0.36
 
 // --- Version history ----------------------------------------------------
+// v0.0.36: matchesWhole
 // v0.0.34: Initial release
 
 namespace {
@@ -226,6 +227,13 @@ void CPageSearch::leaveOut(QWidget *control)
 bool CPageSearch::matches(const QWidget *page, const QString &words)
 {
     return !found(page, words).isEmpty();
+}
+
+bool CPageSearch::matchesWhole(const QWidget *page, const QString &words)
+{
+    const QList<QWidget *> controls = found(page, words);
+    return std::any_of(controls.cbegin(), controls.cend(),
+                       [&words](const QWidget *control) { return textOf(control).compare(words, Qt::CaseInsensitive) == 0; });
 }
 
 void CPageSearch::mark(const QWidget *page, const QString &words)

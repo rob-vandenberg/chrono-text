@@ -32,9 +32,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// c_settings_window.cpp 0.0.34
+// c_settings_window.cpp 0.0.36
 
 // --- Version history ----------------------------------------------------
+// v0.0.36: The keys to the search field and the sections are handed in; a section can change its name
 // v0.0.34: The search field
 // v0.0.29: In no namespace; the scaling, colours, icons and window place come from CWindowLook
 // v0.0.28: Initial release
@@ -75,6 +76,7 @@ CSettingsWindow::CSettingsWindow(const QString &programName, QSettings *settings
     connect(m_apply, &QPushButton::clicked, this, &CSettingsWindow::apply);
     connect(m_cancel, &QPushButton::clicked, this, &QWidget::close);
     enableSearch();
+    setKeys({});
     // Nothing to restore while a search finds nothing.
     connect(this, &CSectionsWindow::currentSectionChanged, this, [this](int section) { m_restoreDefaults->setEnabled(section >= 0); });
     showTexts();
@@ -85,7 +87,9 @@ int CSettingsWindow::addSection(CSettingsSection *section, int parentSection)
 {
     m_sections.push_back(section);
     connect(section, &CSettingsSection::changed, this, &CSettingsWindow::showApply);
-    return CSectionsWindow::addSection(section->title(), section, parentSection);
+    const int index = CSectionsWindow::addSection(section->title(), section, parentSection);
+    connect(section, &CSettingsSection::titleChanged, this, [this, section, index] { setSectionName(index, section->title()); });
+    return index;
 }
 
 CSettingsSection *CSettingsWindow::section(int index) const
@@ -182,11 +186,6 @@ void CSettingsWindow::keyPressEvent(QKeyEvent *event)
     switch (event->key()) {
     case Qt::Key_Escape:
         close();  // a click on Cancel
-        return;
-    case Qt::Key_PageUp:
-    case Qt::Key_PageDown:
-        // Reaches the window only when the field with the focus does not use the key itself.
-        showNextSection(event->key() == Qt::Key_PageUp ? -1 : 1);
         return;
     case Qt::Key_Return:
     case Qt::Key_Enter:

@@ -253,10 +253,9 @@ to 4), and the owner's decisions.
 3. CSettingsWindow: "<Program> - Settings", with Restore Defaults left, and OK, Apply and Cancel right, in the
    desktop's own order. Every change takes effect at once. Apply is greyed while nothing differs from what was saved. Cancel, Esc and the close button
    ask "Save the changes you made in Settings?" (Discard, Save, Cancel) when something was not saved; Discard puts
-   everything back. Restore Defaults asks first and changes only the active section. Enter never presses OK. PgUp
-   and PgDn go to the previous and next section, except in fields that use them. The window scales with the UI
+   everything back. Restore Defaults asks first and changes only the active section. Enter never presses OK. The window scales with the UI
    scaling; it is at least 760 px wide and as high as General needs without a scroll bar.
-4. Settings › Preferences... (after Language, no key) opens the window, or brings the open one to the front. Leaving
+4. Settings › Preferences... (after Language, Ctrl+,) opens the window, or brings the open one to the front. Leaving
    the program asks about unsaved changes in it first.
 5. General: Language (US English and the languages this version has a translation of, by name, the one in use first;
    the default is the computer's language when it is one of them, else US English, and a kept language without a
@@ -276,25 +275,43 @@ to 4), and the owner's decisions.
    "Editor colors in dark mode" each choose one of the shipped themes or the user's own, by the name of its file;
    `stylers.xml` is shown as "Default" and is the default in light mode, `DarkModeDefault` in dark mode. A choice
    colours every tab at once. A theme whose file is gone or broken gives the default one.
-8. Keyboard shortcuts: one list of every working command with its keys: the menus' commands by menu, then the UI
-   scaling, then the text area's own commands. × removes a key at once; + asks for a key and adds it (Esc cancels, so
+8. Keyboard shortcuts: every working command with its keys, in the sub-sections File, Edit, Search, View, Encoding,
+   Language (the commands of that menu), Text area, Settings and Other. A sub-section without commands is left out.
+   Settings has the groups "Settings menu" and "Settings window" (Search settings: F3 and Ctrl+F; Previous section:
+   PgUp; Next section: PgDn); Other has the menu ?, the UI scaling and every later menu without a sub-section. Only a
+   sub-section with more groups has headings. × removes a key at once; + asks for a key and adds it (Esc cancels, so
    Esc is never assigned). The menu shows a command's first key. Every change works at once.
-   1. All commands work in the same window, so no two ever share a key. A key in use is given to another command only
-      after the question "This key has already been assigned"; Cancel is its default.
-   2. Reserved: keys that type text, and Alt with the underlined letter of a menu.
+   1. The commands of the group "Settings window" work only there, all others only in the main window: a key may stand
+      in both. Two commands of the same window never share a key. A key in use there, in whichever sub-section, is given
+      to another command only after the question "This key has already been assigned"; Cancel is its default.
+   2. Reserved: keys that type text, and Alt with the underlined letter of a menu. For the group "Settings window": the
+      keys that window and its fields need (Esc, Enter, Tab, Space, the arrows, Home, End, Del and Backspace, also with
+      Shift, Ctrl or Alt; F4; what edits a text field, such as Ctrl+C) and keys that type text.
    3. Undo, Redo, Delete and Select All are one command each, with the keys of the menu and of the text area.
    4. Only keys that differ from the default are kept. A default never takes a key the user gave to another command.
+   5. Restore Defaults works on the open sub-section. For each default key that a command in another sub-section has now
+      it asks the question of 8.1 first; Cancel leaves only that key there.
 9. A search field stands at the top left of the window, above the sidebar and as wide as it, always visible. While
    empty it shows a grey magnifying glass and "Search..." inside it.
-   Typing leaves only the sections with a match in the sidebar, opens the first of them and scrolls its first match into
-   view; a sub-section that matches keeps its main section above it. It searches the names of the sections, headings,
+   Typing leaves only the sections with a match in the sidebar, opens the first of them, or the first whose name or a text on it is
+   exactly what is typed, and scrolls its first match into view; a sub-section that matches keeps its main section above it. It searches the names of the sections, headings,
    labels, buttons, round buttons, tick boxes and the items of dropdowns, in the language shown and whatever the case,
    not what the user typed in a field, the examples or the percentage. Matching words get a coloured background, a
    dropdown with a matching item a coloured outline. In Keyboard shortcuts a command is found by its name and by any of
    its keys; a command with exactly the typed key is scrolled into view first. Without a match the page is empty with
    the grey text "Nothing found", and Restore Defaults is grey. Emptying the field brings every section back; the open
    one stays open. Searching changes no setting and loses no unsaved change. Esc empties the field; in an empty field
-   it is Cancel. Up, Down, PgUp and PgDn move between the sections that are left.
+   it is Cancel.
+10. The Settings window works with the keyboard alone.
+   1. Previous section and Next section (PgUp and PgDn) move the chosen row of the sidebar, from everywhere in the
+      window. The sidebar has the focus then, also at the last section; in the search field the focus stays there.
+   2. The search field is the row above the first section: Previous section on the first section shown goes to it, and
+      there does nothing. Search settings (F3, Ctrl+F) goes to it from everywhere. Going to it never changes the section.
+   3. Up and Down do the same as Previous and Next section in the sidebar and the search field.
+   4. A dropdown or number field keeps PgUp and PgDn; other keys of these commands work from there too.
+   5. When a search finds nothing, Previous and Next section leave the focus where it is.
+   6. Tab goes from the search field to the sidebar, the fields of the open section as they stand on the screen, and the
+      buttons at the bottom; Shift+Tab goes back.
 
 ### Keys of the text area
 

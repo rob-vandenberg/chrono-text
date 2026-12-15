@@ -39,9 +39,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_keyboard_shortcuts.cpp 0.0.31
+// test_keyboard_shortcuts.cpp 0.0.36
 
 // --- Version history ----------------------------------------------------
+// v0.0.36: The sub-sections
 // v0.0.31: Initial release
 
 namespace {
@@ -157,6 +158,7 @@ void TestKeyboardShortcuts::everyWorkingCommandIsInTheListOnce()
 {
     QSet<QString> ids;
     QStringList groups;
+    QStringList subSections;
     QHash<QString, QString> names;
     for (const CShortcutProgram::Action &action : commands().actions()) {
         QVERIFY2(!ids.contains(action.id), qPrintable(action.id));
@@ -165,8 +167,12 @@ void TestKeyboardShortcuts::everyWorkingCommandIsInTheListOnce()
         names.insert(action.id, action.name);
         if (groups.isEmpty() || groups.last() != action.group)
             groups << action.group;
+        if (subSections.isEmpty() || subSections.last() != action.subSection)
+            subSections << action.subSection;
     }
-    QCOMPARE(groups, QStringList({"File", "Edit", "View", "Encoding", "Language", "Settings", "?", "UI scaling", "Text area"}));
+    // Not Search: none of its commands works yet.
+    QCOMPARE(subSections, QStringList({"File", "Edit", "View", "Encoding", "Language", "Text area", "Settings", "Other"}));
+    QCOMPARE(groups, QStringList({"File", "Edit", "View", "Encoding", "Language", "Text area", "Settings menu", "Settings window", "?", "UI scaling"}));
     QCOMPARE(names.value(save), QString("Save"));
     QCOMPARE(names.value("Edit/Convert Case to/UPPERCASE"), QString::fromUtf8("Convert Case to › UPPERCASE"));
     QCOMPARE(names.value(duplicate), QString("Duplicate the selection or the line"));
@@ -182,9 +188,9 @@ void TestKeyboardShortcuts::noDefaultKeyIsAmbiguousOrReserved()
     for (const CShortcutProgram::Action &action : commands().actions()) {
         for (const QKeySequence &each : commands().defaultKeys(action.id)) {
             QCOMPARE(each.count(), 1);
-            QVERIFY2(!commands().isReserved(each), qPrintable(each.toString()));
+            QVERIFY2(!commands().isReserved(action.id, each), qPrintable(each.toString()));
             for (const auto &[other, owner] : seen)
-                QVERIFY2(!commands().isSameKey(each, other), qPrintable(each.toString() + ": " + action.id + ", " + owner));
+                QVERIFY2(!commands().isSameKey(each, other) || commands().mayShareKey(action.id, owner), qPrintable(each.toString() + ": " + action.id + ", " + owner));
             seen.append({each, action.id});
         }
     }

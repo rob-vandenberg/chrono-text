@@ -36,9 +36,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// c_sections_window.cpp 0.0.34
+// c_sections_window.cpp 0.0.36
 
 // --- Version history ----------------------------------------------------
+// v0.0.36: The keys to the search field and the sections, with their focus; the order of Tab; an exact match opens first
 // v0.0.34: A search field, for a window that switches it on; the list keeps the width of its longest name
 // v0.0.29: In no namespace; the scaling, colours, icons and window place come from CWindowLook
 // v0.0.28: Initial release
@@ -216,7 +217,7 @@ void CSectionsWindow::setCurrentSection(int section)
         emit currentSectionChanged(section);
 }
 
-void CSectionsWindow::showNextSection(int step)
+bool CSectionsWindow::showNextSection(int step)
 {
     // A section with sub-sections opens its first one, so moving passes over its own row; going up would else stop there.
     const auto hasSubSections = [this](int section) {
@@ -225,8 +226,24 @@ void CSectionsWindow::showNextSection(int step)
     int row = m_list->currentRow() + step;
     while (row >= 0 && row < m_list->count() && hasSubSections(m_list->item(row)->data(Qt::UserRole).toInt()))
         row += step;
-    if (row >= 0 && row < m_list->count())
-        setCurrentSection(m_list->item(row)->data(Qt::UserRole).toInt());
+    if (row < 0 || row >= m_list->count())
+        return false;
+    setCurrentSection(m_list->item(row)->data(Qt::UserRole).toInt());
+    return true;
+}
+
+void CSectionsWindow::step(int step)
+{
+    if (m_list->count() == 0)
+        return;  // a search finds nothing
+    const bool isInSearch = m_search != nullptr && focusWidget() == m_search;
+    const bool isMoved = showNextSection(step);
+    if (isInSearch)
+        return;
+    if (!isMoved && step < 0 && m_search != nullptr)
+        m_search->setFocus();
+    else
+        m_list->setFocus();
 }
 
 QWidget *CSectionsWindow::page(int section) const
@@ -260,15 +277,18 @@ bool CSectionsWindow::eventFilter(QObject *watched, QEvent *event)
     if (watched == m_list && event->type() == QEvent::FontChange)
         QMetaObject::invokeMethod(this, &CSectionsWindow::fitList, Qt::QueuedConnection);
     // A page measured itself again (a change of scale or of language): the smallest size follows it.
-    if (watched != m_list && event->type() == QEvent::LayoutRequest) {
+    if (watched != m_list && watched != m_search && event->type() == QEvent::LayoutRequest) {
         QMetaObject::invokeMethod(this, &CSectionsWindow::fitSmallest, Qt::QueuedConnection);
         queueSearch();  // its texts may be others
     }
-    // In the list, PgUp and PgDn go to the previous and the next section, not a page of rows further, as Up and Down.
-    if (watched == m_list && event->type() == QEvent::KeyPress) {
+    // In the list, PgUp and PgDn never go a page of rows further: they are keys of the window (setKeys), or do as Up and
+    // Down.
+    if ((watched == m_list || watched == m_search) && event->type() == QEvent::KeyPress) {
         const int key = static_cast<QKeyEvent *>(event)->key();
-        if (key == Qt::Key_PageUp || key == Qt::Key_PageDown || key == Qt::Key_Up || key == Qt::Key_Down) {
-            showNextSection(key == Qt::Key_PageUp || key == Qt::Key_Up ? -1 : 1);
+        const bool isArrow = key == Qt::Key_Up || key == Qt::Key_Down;
+        if (isArrow || key == Qt::Key_PageUp || key == Qt::Key_PageDown) {
+            if (isArrow || m_keys == nullptr)
+                step(key == Qt::Key_PageUp || key == Qt::Key_Up ? -1 : 1);
             return true;
         }
     }
@@ -299,7 +319,75 @@ void CSectionsWindow::enableSearch()
     fitList();
     setTabOrder(m_search, m_list);
     connect(m_search, &QLineEdit::textChanged, this, &CSectionsWindow::search);
-    connect(m_search, &CSearchField::stepAsked, this, &CSectionsWindow::showNextSection);
+    m_search->installEventFilter(this);
+}
+
+void CSectionsWindow::goToSearch()
+{
+    if (m_search != nullptr)
+        m_search->setFocus(Qt::ShortcutFocusReason);
+}
+
+void CSectionsWindow::setKeys(const CSectionKeys::Keys &keys)
+{
+    if (m_keys == nullptr) {
+        m_keys = new CSectionKeys(this);
+        connect(m_keys, &CSectionKeys::searchAsked, this, &CSectionsWindow::goToSearch);
+        connect(m_keys, &CSectionKeys::stepAsked, this, &CSectionsWindow::step);
+    }
+    m_keys->setKeys(keys);
+}
+
+QList<QWidget *> CSectionsWindow::tabStops(const QWidget *part) const
+{
+    struct Stop {
+        QWidget *field;
+        QRect place;
+    };
+    std::vector<Stop> stops;
+    for (QWidget *field : part->findChildren<QWidget *>()) {
+        if (field->window() != this)
+            continue;  // a dropdown's list
+        // The field with the focus also when it was just hidden or greyed: Tab goes on from its place.
+        const bool isStop = (field->focusPolicy() & Qt::TabFocus) != 0 && field->focusProxy() == nullptr && field->isEnabled() && field->isVisibleTo(this);
+        if (isStop || field == focusWidget())
+            stops.push_back({field, QRect(field->mapTo(this, QPoint()), field->size())});
+    }
+    std::stable_sort(stops.begin(), stops.end(), [](const Stop &a, const Stop &b) { return a.place.top() < b.place.top(); });
+    // Fields beside each other may differ in height: a line holds those whose middle is in the height of its first.
+    QList<QWidget *> order;
+    const bool isRightToLeft = layoutDirection() == Qt::RightToLeft;
+    for (auto line = stops.begin(); line != stops.end();) {
+        const QRect first = line->place;
+        const auto end = std::find_if(line, stops.end(), [&first](const Stop &stop) { return stop.place.center().y() > first.bottom(); });
+        std::stable_sort(line, end, [isRightToLeft](const Stop &a, const Stop &b) {
+            return isRightToLeft ? a.place.right() > b.place.right() : a.place.left() < b.place.left();
+        });
+        for (; line != end; ++line)
+            order.append(line->field);
+    }
+    return order;
+}
+
+bool CSectionsWindow::focusNextPrevChild(bool next)
+{
+    QList<QWidget *> order;
+    if (m_search != nullptr)
+        order.append(m_search);
+    order.append(m_list);
+    if (m_current >= 0)
+        order += tabStops(m_sections[static_cast<std::size_t>(m_current)].scroll);
+    for (QWidget *button : tabStops(this)) {
+        if (!order.contains(button) && !m_pages->isAncestorOf(button))
+            order.append(button);
+    }
+    const qsizetype from = order.indexOf(focusWidget());
+    const qsizetype to = from < 0 ? (next ? 0 : order.size() - 1) : (from + (next ? 1 : -1) + order.size()) % order.size();
+    QWidget *field = order[to];
+    field->setFocus(next ? Qt::TabFocusReason : Qt::BacktabFocusReason);
+    if (m_current >= 0 && m_pages->isAncestorOf(field))
+        m_sections[static_cast<std::size_t>(m_current)].scroll->ensureWidgetVisible(field);
+    return true;
 }
 
 CSearchField *CSectionsWindow::searchField() const
@@ -376,8 +464,19 @@ void CSectionsWindow::findSections()
 
 void CSectionsWindow::openFirstFound()
 {
-    if (m_list->count() > 0)
-        setCurrentSection(m_list->item(0)->data(Qt::UserRole).toInt());
+    if (m_list->count() == 0)
+        return;
+    // One with exactly the words goes first, so F1 is found before F11.
+    int first = m_list->item(0)->data(Qt::UserRole).toInt();
+    for (int row = 0; row < m_list->count(); ++row) {
+        const int section = m_list->item(row)->data(Qt::UserRole).toInt();
+        const Section &each = m_sections[static_cast<std::size_t>(section)];
+        if (each.name.compare(searched(), Qt::CaseInsensitive) == 0 || CPageSearch::matchesWhole(each.page, searched())) {
+            first = section;
+            break;
+        }
+    }
+    setCurrentSection(first);
 }
 
 // The pages, or that nothing is found.

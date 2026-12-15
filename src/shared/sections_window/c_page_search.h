@@ -24,9 +24,10 @@
 class QWidget;
 
 // --- Version ------------------------------------------------------------
-// c_page_search.h 0.0.34
+// c_page_search.h 0.0.36
 
 // --- Version history ----------------------------------------------------
+// v0.0.36: matchesWhole
 // v0.0.34: Initial release
 
 // Finds words in what a page shows: its headings and labels, the texts of its buttons, round buttons and tick boxes,
@@ -37,6 +38,8 @@ public:
     // Keeps a control that names no setting out of every search.
     static void leaveOut(QWidget *control);
     static bool matches(const QWidget *page, const QString &words);
+    // Whether the words are the whole text of a control on the page.
+    static bool matchesWhole(const QWidget *page, const QString &words);
 
     // Marks the words on the page, and takes the marks of before away: a coloured background behind each matching
     // word, a coloured outline round a dropdown with a matching item. Empty words, or no page, leave no mark.

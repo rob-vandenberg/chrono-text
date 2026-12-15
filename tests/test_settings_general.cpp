@@ -39,6 +39,7 @@
 #include <QDir>
 #include <QFile>
 #include <QLabel>
+#include <QListWidget>
 #include <QProcess>
 #include <QPushButton>
 #include <QRadioButton>
@@ -53,9 +54,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_settings_general.cpp 0.0.35
+// test_settings_general.cpp 0.0.36
 
 // --- Version history ----------------------------------------------------
+// v0.0.36: The list has the focus after PgUp and PgDn
 // v0.0.35: Only the arrow keys move the slider; PgUp and PgDn change the section from every field
 // v0.0.32: The text of the factory reset warning is the program's own
 // v0.0.29: Initial release
@@ -288,8 +290,11 @@ void TestSettingsGeneral::pageUpAndPageDownChangeTheSectionFromEveryField()
             const bool isFirst = section == 0;
             QTest::keyClick(field, isFirst ? Qt::Key_PageDown : Qt::Key_PageUp);
             const bool keepsKeys = qobject_cast<QComboBox *>(field) != nullptr || qobject_cast<QAbstractSpinBox *>(field) != nullptr;
-            const int expected = keepsKeys ? section : isFirst ? 1 : section - 1;
+            const int shortcuts = 3;  // has sub-sections, so moving passes over its own row
+            const int expected = keepsKeys ? section : isFirst ? 1 : section - 1 == shortcuts ? shortcuts - 1 : section - 1;
             QVERIFY2(window->currentSection() == expected, qPrintable(QString("%1 in section %2").arg(field->metaObject()->className()).arg(section)));
+            if (!keepsKeys)
+                QCOMPARE(window->focusWidget(), window->sectionList());
             kinds << field->metaObject()->className();
         }
     }

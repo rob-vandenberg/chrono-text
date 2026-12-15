@@ -20,23 +20,20 @@
 #include <QLineEdit>
 
 // --- Version ------------------------------------------------------------
-// c_search_field.h 0.0.34
+// c_search_field.h 0.0.36
 
 // --- Version history ----------------------------------------------------
+// v0.0.36: Leaves the keys that change the section to the window
 // v0.0.34: Initial release
 
 // A field without a label: while it is empty it shows a magnifying glass and "Search..." in grey. Esc empties it; in an
-// empty field Esc is left to the window, as Up, Down, PgUp and PgDn always are.
+// empty field Esc is left to the window.
 class CSearchField : public QLineEdit
 {
     Q_OBJECT
 
 public:
     explicit CSearchField(QWidget *parent = nullptr);
-
-signals:
-    // Up, Down, PgUp or PgDn: -1 to the previous section, 1 to the next.
-    void stepAsked(int step);
 
 protected:
     void keyPressEvent(QKeyEvent *event) override;

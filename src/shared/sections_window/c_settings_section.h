@@ -27,9 +27,10 @@ class QLabel;
 class QVBoxLayout;
 
 // --- Version ------------------------------------------------------------
-// c_settings_section.h 0.0.29
+// c_settings_section.h 0.0.36
 
 // --- Version history ----------------------------------------------------
+// v0.0.36: A group without a heading; titleChanged
 // v0.0.29: In no namespace; the scaling, colours, icons and window place come from CWindowLook
 // v0.0.28: Initial release
 
@@ -65,15 +66,20 @@ public:
     QLabel *groupHeading(int index) const;
     // Changes the heading of the group that holds `control`.
     void setGroupHeading(const QWidget *control, const QString &heading);
+    // Leaves the heading of group `index` out, with its room.
+    void hideGroupHeading(int index);
 
 signals:
     // A value changed on this page.
     void changed();
+    // title() gives another name, other than by a change of language alone.
+    void titleChanged();
 
 private:
     struct Group {
         QWidget *spaceAbove;
         QLabel *heading;
+        QWidget *spaceBetween;
         QWidget *frame;
     };
 

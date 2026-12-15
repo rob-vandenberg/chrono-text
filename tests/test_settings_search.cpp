@@ -41,9 +41,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_settings_search.cpp 0.0.34
+// test_settings_search.cpp 0.0.36
 
 // --- Version history ----------------------------------------------------
+// v0.0.36: Keyboard shortcuts in sub-sections; an exact match opens first
 // v0.0.34: Initial release
 
 namespace {
@@ -62,6 +63,15 @@ QWidget *page(const QStringList &labels, const QStringList &items = {})
     }
     column->addStretch(1);
     return made;
+}
+
+CKeyboardShortcutsSection *shortcuts(const CSettingsWindow &window, const QString &title)
+{
+    for (int section = 0; section < window.sectionCount(); ++section) {
+        if (window.section(section)->title() == title)
+            return qobject_cast<CKeyboardShortcutsSection *>(window.section(section));
+    }
+    return nullptr;
 }
 
 bool isMarked(const QWidget *control)
@@ -175,7 +185,8 @@ void TestSettingsSearch::theFieldStandsAboveTheListAndIsAsWide()
 
 void TestSettingsSearch::typingLeavesTheSectionsThatMatchAndEmptyingBringsThemBack()
 {
-    const QStringList all{"General", "Localization", "Appearance", "Keyboard shortcuts"};
+    const QStringList all{"General", "Localization", "Appearance", "Keyboard shortcuts", "File", "Edit", "View", "Encoding", "Language",
+                          "Text area", "Settings", "Other"};
     QCOMPARE(rows(*m_window), all);
     type("cURRENCY");
     QCOMPARE(rows(*m_window), QStringList({"Localization"}));
@@ -324,25 +335,26 @@ void TestSettingsSearch::searchingKeepsUnsavedChanges()
 
 void TestSettingsSearch::aCommandIsFoundByItsNameAndByItsKeys()
 {
-    auto *keys = qobject_cast<CKeyboardShortcutsSection *>(m_window->section(3));
-    const auto markedTexts = [keys] {
+    CKeyboardShortcutsSection *edit = shortcuts(*m_window, "Edit");
+    CKeyboardShortcutsSection *keys = shortcuts(*m_window, "Text area");
+    const auto markedTexts = [this] {
         QStringList texts;
-        for (const QLabel *label : keys->findChildren<QLabel *>()) {
+        for (const QLabel *label : m_window->page(m_window->currentSection())->findChildren<QLabel *>()) {
             if (isMarked(label))
                 texts << label->text();
         }
         return texts;
     };
     type("duplicate the selection");
-    QCOMPARE(rows(*m_window), QStringList({"Keyboard shortcuts"}));
+    QCOMPARE(rows(*m_window), QStringList({"Keyboard shortcuts", "Text area"}));
     QCOMPARE(markedTexts(), QStringList({"Duplicate the selection or the line"}));
     // Far down the list: scrolled into view.
     const QPushButton *row = keys->addButton("Text area/SELECTIONDUPLICATE");
     QTRY_VERIFY(!row->visibleRegion().isEmpty());
     type("alt+backspace");  // the second key of Undo
-    QCOMPARE(rows(*m_window), QStringList({"Keyboard shortcuts"}));
+    QCOMPARE(rows(*m_window), QStringList({"Keyboard shortcuts", "Edit"}));
     QCOMPARE(markedTexts(), QStringList({"Alt+Backspace"}));
-    QTRY_VERIFY(!keys->addButton("Edit/Undo")->visibleRegion().isEmpty());
+    QTRY_VERIFY(!edit->addButton("Edit/Undo")->visibleRegion().isEmpty());
     // The command with exactly this key is shown, not one further up whose key only starts with it.
     type("ctrl+d");
     QVERIFY(markedTexts().contains("Ctrl+D"));
@@ -354,18 +366,30 @@ void TestSettingsSearch::aCommandIsFoundByItsNameAndByItsKeys()
     }
     QVERIFY(exact != nullptr);
     QTRY_VERIFY(!exact->visibleRegion().isEmpty());
+    // Also when a sub-section further up has a match.
+    shortcuts(*m_window, "File")->assign("File/Save", QKeySequence(Qt::Key_F11));
+    type("f1");
+    QCOMPARE(rows(*m_window), QStringList({"Keyboard shortcuts", "File", "Other"}));
+    QCOMPARE(m_window->section(m_window->currentSection())->title(), QString("Other"));
+    type("f11");
+    QCOMPARE(m_window->section(m_window->currentSection())->title(), QString("File"));
+    shortcuts(*m_window, "File")->revert();
+    type("edit");  // a section by its name, before "Editor colors"
+    QCOMPARE(m_window->section(m_window->currentSection())->title(), QString("Edit"));
+    type("keyboard shortcuts");
+    QCOMPARE(rows(*m_window).size(), 9);
     type("no key");
-    QVERIFY(markedTexts().isEmpty());
+    QCOMPARE(m_window->currentSection(), -1);
 }
 
 void TestSettingsSearch::aChangeOfThePageIsSearchedAgain()
 {
-    auto *keys = qobject_cast<CKeyboardShortcutsSection *>(m_window->section(3));
+    CKeyboardShortcutsSection *keys = shortcuts(*m_window, "File");
     type("F9");
     QCOMPARE(rows(*m_window), QStringList());
     keys->assign("File/Save", QKeySequence(Qt::Key_F9));
-    QTRY_COMPARE(rows(*m_window), QStringList({"Keyboard shortcuts"}));
-    QCOMPARE(m_window->currentSection(), 3);
+    QTRY_COMPARE(rows(*m_window), QStringList({"Keyboard shortcuts", "File"}));
+    QCOMPARE(m_window->currentSection(), 4);
     keys->revert();
 }
 

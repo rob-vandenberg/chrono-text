@@ -43,9 +43,10 @@
 #include <QTimer>
 
 // --- Version ------------------------------------------------------------
-// main_window.cpp 0.0.32
+// main_window.cpp 0.0.36
 
 // --- Version history ----------------------------------------------------
+// v0.0.36: keyboardCommands() gives the commands themselves
 // v0.0.32: The kept themes of the text
 // v0.0.31: Every working command can have a key
 // v0.0.29: The Settings menu
@@ -362,7 +363,7 @@ CAboutBox *MainWindow::showAbout()
     return m_about;
 }
 
-CShortcutProgram &MainWindow::keyboardCommands() const
+chrono_text::KeyboardCommands &MainWindow::keyboardCommands() const
 {
     return *m_keyboardCommands;
 }
