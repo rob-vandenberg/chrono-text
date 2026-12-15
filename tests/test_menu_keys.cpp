@@ -44,9 +44,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_menu_keys.cpp 0.0.37
+// test_menu_keys.cpp 0.0.38
 
 // --- Version history ----------------------------------------------------
+// v0.0.38: The buttons of open tabs follow the UI scaling
 // v0.0.37: Initial release
 
 class TestMenuKeys : public QObject
@@ -75,6 +76,7 @@ private slots:
     void theMenuIsNamedHelpAndAboutKeepsItsKeys();
     void theTabInFrontHasItsOwnBackground_data();
     void theTabInFrontHasItsOwnBackground();
+    void theButtonsOfOpenTabsFollowTheScaling();
 
 private:
     void startProgram();
@@ -444,6 +446,28 @@ void TestMenuKeys::theTabInFrontHasItsOwnBackground()
     QVERIFY2(other == "#1E2124" || other == "#1F2225", qPrintable(other));
     tabs->setCurrentIndex(1);
     QCOMPARE(colour(1), QString("#33363A"));
+}
+
+void TestMenuKeys::theButtonsOfOpenTabsFollowTheScaling()
+{
+    m_window->actionFor(Command::New)->trigger();
+    auto *tabs = m_window->findChild<chrono_text::DocumentTabBar *>();
+    const auto size = [tabs](int index) { return tabs->tabButton(index, QTabBar::RightSide)->size(); };
+    const QSize atFull = size(0);
+    for (const int scale : {200, 50, 150, 100}) {
+        m_appearance->setScale(scale);
+        QCoreApplication::processEvents();
+        // As in a tab opened at this scale, inside their own tab, and as the widget needs.
+        m_window->actionFor(Command::New)->trigger();
+        QCoreApplication::processEvents();
+        for (int index = 0; index < tabs->count() - 1; ++index) {
+            const QWidget *buttons = tabs->tabButton(index, QTabBar::RightSide);
+            QCOMPARE(size(index), size(tabs->count() - 1));
+            QCOMPARE(size(index), buttons->sizeHint());
+            QVERIFY(tabs->tabRect(index).contains(buttons->geometry()));
+        }
+    }
+    QCOMPARE(size(0), atFull);
 }
 
 QTEST_MAIN(TestMenuKeys)

@@ -33,9 +33,10 @@
 #include <QVBoxLayout>
 
 // --- Version ------------------------------------------------------------
-// document_tabs.cpp 0.0.27
+// document_tabs.cpp 0.0.38
 
 // --- Version history ----------------------------------------------------
+// v0.0.38: The buttons of open tabs follow the UI scaling
 // v0.0.27: The icons follow light and dark at once
 // v0.0.20: The documentAdded signal
 // v0.0.13: Tells when a tab is added, removed or moved
@@ -87,9 +88,10 @@ DocumentTabs::DocumentTabs(QWidget *parent)
     });
     connect(m_tabBar, &QTabBar::tabMoved, this, &DocumentTabs::arrangementChanged);
     whenScaled(m_tabBar, [this] {
-        m_tabBar->setIconSize(QSize(scaledSize(tabIconPixels), scaledSize(tabIconPixels)));
         for (Document *document : documents())
             showState(document);
+        // After the buttons have their new size: this places everything in the tabs again.
+        m_tabBar->setIconSize(QSize(scaledSize(tabIconPixels), scaledSize(tabIconPixels)));
     });
 }
 
@@ -231,6 +233,7 @@ void DocumentTabs::showState(Document *document)
             button->setToolTip(QCoreApplication::translate("Documents", "Close"));
         }
     }
+    buttons->adjustSize();  // the tab keeps the size this widget has, not the one its buttons need
 }
 
 } // namespace chrono_text

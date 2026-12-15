@@ -1,10 +1,11 @@
 cmake_minimum_required(VERSION 3.16)
-project(chrono-text VERSION 0.0.37 LANGUAGES CXX)
+project(chrono-text VERSION 0.0.38 LANGUAGES CXX)
 
 # --- Version ------------------------------------------------------------
-# CMakeLists.txt 0.0.37
+# CMakeLists.txt 0.0.38
 
 # --- Version history ----------------------------------------------------
+# v0.0.38: The buttons of open tabs follow the UI scaling
 # v0.0.37: MenuBarKeys; test_menu_keys
 # v0.0.36: CSectionKeys; test_settings_keys
 # v0.0.35: test_desktop_fonts

@@ -191,3 +191,8 @@ the screen. Preferences... has the key Ctrl+,.
 Alt goes to the menu bar and back, and the menus' letters are underlined only then. The menu "?" is named Help. The
 current tab has its own background. In the Settings window the page starts level with the search field, and the keys of
 the UI scaling work there too.
+
+## 0.0.38 (15 December 2026)
+
+The pin and close buttons of tabs that are already open follow a change of the UI scaling. Their icons did, but the
+widget that holds them kept its size.
