@@ -25,9 +25,10 @@ class QLineEdit;
 class QPushButton;
 
 // --- Version ------------------------------------------------------------
-// opening_page.h 0.1.55
+// opening_page.h 0.1.57
 
 // --- Version history ----------------------------------------------------
+// v0.1.57: Save As starts with All types
 // v0.1.55: Initial release
 
 namespace chrono_text {
@@ -47,6 +48,7 @@ public:
     QCheckBox *reloadBox() const { return m_reload; }
     QCheckBox *lastLineBox() const { return m_lastLine; }
     QCheckBox *detectBox() const { return m_detect; }
+    QCheckBox *allTypesBox() const { return m_allTypes; }
     QCheckBox *saveAllBox() const { return m_saveAll; }
 
 protected:
@@ -66,6 +68,7 @@ private:
     QCheckBox *m_lastLine;
     QCheckBox *m_detect;
     QCheckBox *m_saveAll;
+    QCheckBox *m_allTypes;
 };
 
 } // namespace chrono_text

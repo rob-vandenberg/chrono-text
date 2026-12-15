@@ -36,9 +36,10 @@ class QSettings;
 class QStackedWidget;
 
 // --- Version ------------------------------------------------------------
-// c_sections_window.h 0.0.37
+// c_sections_window.h 0.1.57
 
 // --- Version history ----------------------------------------------------
+// v0.1.57: The list has room for its scroll bar
 // v0.0.37: The page starts level with the search field
 // v0.0.36: The keys to the search field and the sections, with their focus; the order of Tab; an exact match opens first
 // v0.0.34: A search field, for a window that switches it on
@@ -125,11 +126,14 @@ private:
     void showMarks(bool scrollToFirst);
     void showList();
     void fitList();
+    // The width of the scroll bar of the list, when all sections together are higher than it.
+    int scrollBarWidth() const;
     int rowOf(int section) const;
     // What Tab can go to in `part`, line by line as on the screen; the field with the focus is always in it.
     QList<QWidget *> tabStops(const QWidget *part) const;
 
     QListWidget *m_list;
+    mutable int m_rowHeight = 0;  // of the list, also while a search empties it
     QStackedWidget *m_pages;
     QBoxLayout *m_listButtons;
     QBoxLayout *m_pageButtons;

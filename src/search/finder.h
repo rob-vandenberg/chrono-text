@@ -37,9 +37,10 @@ class QSettings;
 class ScintillaEditBase;
 
 // --- Version ------------------------------------------------------------
-// finder.h 0.1.50
+// finder.h 0.1.57
 
 // --- Version history ----------------------------------------------------
+// v0.1.57: Replacing without a question or without going on, expressions backward, and how much is remembered
 // v0.1.50: Regular expressions
 // v0.1.49: Replacing
 // v0.1.45: Initial release
@@ -74,6 +75,8 @@ public:
     FindWindow *window() const { return m_window; }
     const FindSettings &settings() const { return m_findSettings; }
     void setSettings(const FindSettings &settings);
+    // They count for good: what the lists no longer show is forgotten.
+    void keepSettings();
     // How the numbers it shows are written.
     void setLocalization(const CLocalization &localization) { m_localization = localization; }
 
@@ -91,6 +94,8 @@ private:
     void showMatch(ScintillaEditBase *area, const text_search::Range &match);
     // Whether the caret still stands at the empty match that was found last.
     bool isAtEmptyMatch(ScintillaEditBase *area) const;
+    // Whether a match without text right at the caret is a new one: not the one shown last, nor what was just put in.
+    bool mayBeEmptyHere(ScintillaEditBase *area) const;
     // Tells what is wrong with a regular expression; false when it can be searched.
     bool refusesExpression(const text_search::Query &query);
     void count();
@@ -127,12 +132,15 @@ private:
     MatchBackground *m_background;
     SearchOptions m_options;
     FindSettings m_findSettings;
+    FindSettings m_keptSettings;
     Asker m_asker = askWithMessageBox;
     CLocalization m_localization;
     enum class Counted { Selection, File, ToEnd, FromStart } m_counted = Counted::File;
     QPointer<ScintillaEditBase> m_followed;
     QPointer<ScintillaEditBase> m_emptyMatchArea;  // where an empty match was found last, and
     text_search::Position m_emptyMatch = 0;        // its place there
+    QPointer<ScintillaEditBase> m_replacedArea;    // where Replace stayed at the text it put in, and
+    text_search::Position m_replaced = 0;          // the place of the caret there
 };
 
 } // namespace chrono_text

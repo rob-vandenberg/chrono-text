@@ -20,9 +20,10 @@
 class QSettings;
 
 // --- Version ------------------------------------------------------------
-// tab_settings.h 0.1.54
+// tab_settings.h 0.1.57
 
 // --- Version history ----------------------------------------------------
+// v0.1.57: The other set of state icons
 // v0.1.54: Initial release
 
 namespace chrono_text {
@@ -36,6 +37,7 @@ struct TabSettings {
     bool othersHaveButtons = false;     // the other tabs show their buttons too, not only under the mouse
     bool doubleClickCloses = false;
     bool closingTheLastLeaves = false;  // the program, instead of making a new tab
+    bool hasOtherIcons = false;         // the other set of icons for saved, unsaved and read-only
     bool operator==(const TabSettings &) const = default;
 };
 

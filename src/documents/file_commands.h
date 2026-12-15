@@ -31,10 +31,13 @@
 class QSettings;
 class QWidget;
 
+#include <functional>
+
 // --- Version ------------------------------------------------------------
-// file_commands.h 0.1.55
+// file_commands.h 0.1.57
 
 // --- Version history ----------------------------------------------------
+// v0.1.57: File types per language; Append extension and its setting are one
 // v0.1.55: The settings of Files
 // v0.1.54: Closing the last tab can leave the program
 // v0.0.14: Files are read and written in their encoding; askQuestion for the other commands
@@ -61,6 +64,9 @@ public:
     void useSettings(QSettings *settings);
     const FileSettings &settings() const { return m_settings; }
     void setSettings(const FileSettings &settings);
+
+    // The languages that have no file type in the dialogs.
+    void setHiddenLanguages(const QStringList &hidden) { m_hiddenLanguages = hidden; }
 
     // A new, empty "new <n>" tab at the end, made current.
     Document *newFile();
@@ -108,9 +114,15 @@ signals:
     void settingsChanged();
     // Always Yes to the question of Save All: kept already.
     void saveAllNeverAsks();
+    // "Append extension" was changed in a save dialog: kept already.
+    void appendExtensionKept(bool appends);
 
 private:
     Answer ask(const Question &question) const;
+    // Changes one setting for good; changes in the Settings window that are not applied yet stay so.
+    void keepOne(const std::function<void(FileSettings &)> &change);
+    // Asks where to save the document.
+    SaveChoice choosePath(const Document *document, const QString &title, bool isCopy);
     void showError(const QString &title, const QString &text) const;
     Document *documentWithPath(const QString &path) const;
     bool openFolder(const QString &folder);
@@ -138,6 +150,7 @@ private:
     FileDialogs m_dialogs;
     QSettings *m_settingsFile = nullptr;
     FileSettings m_settings;
+    QStringList m_hiddenLanguages;
     bool m_checkingDisk = false;  // a question about the disk is open: it does not ask again
 };
 

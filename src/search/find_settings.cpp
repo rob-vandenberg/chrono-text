@@ -20,9 +20,10 @@
 #include <QSettings>
 
 // --- Version ------------------------------------------------------------
-// find_settings.cpp 0.1.45
+// find_settings.cpp 0.1.57
 
 // --- Version history ----------------------------------------------------
+// v0.1.57: Replacing without a question or without going on, expressions backward, and how much is remembered
 // v0.1.45: Initial release
 
 namespace chrono_text {
@@ -35,6 +36,11 @@ const QString longestKey = QStringLiteral("search/longest-start");
 const QString searchInKey = QStringLiteral("search/selection-to-search-in");
 const QString monospacedKey = QStringLiteral("search/monospaced");
 const QString matchesKey = QStringLiteral("search/show-all-matches");
+const QString asksKey = QStringLiteral("search/ask-before-replacing-in-all");
+const QString staysKey = QStringLiteral("search/stay-after-replace");
+const QString backwardKey = QStringLiteral("search/expressions-backward");
+const QString rememberedTextsKey = QStringLiteral("search/remembered-texts");
+const QString rememberedReplacementsKey = QStringLiteral("search/remembered-replacements");
 
 } // namespace
 
@@ -44,17 +50,24 @@ FindSettings keptFindSettings(const QSettings *settings)
     if (settings == nullptr)
         return find;
     const auto take = [settings](const QString &key, bool &value) { value = settings->value(key, value).toBool(); };
-    const auto takeNumber = [settings](const QString &key, int &value) {
-        const int kept = settings->value(key, value).toInt();
-        if (kept >= FindSettings::fewestCharacters && kept <= FindSettings::mostCharacters)
+    const auto takeBetween = [settings](const QString &key, int &value, int least, int most) {
+        bool isNumber = false;
+        const int kept = settings->value(key, value).toInt(&isNumber);
+        if (isNumber && kept >= least && kept <= most)
             value = kept;
     };
+    const auto takeNumber = [&takeBetween](const QString &key, int &value) { takeBetween(key, value, FindSettings::fewestCharacters, FindSettings::mostCharacters); };
     take(selectionKey, find.startsWithSelection);
     take(wordKey, find.startsWithWord);
     takeNumber(longestKey, find.longestStart);
     takeNumber(searchInKey, find.selectionToSearchIn);
     take(monospacedKey, find.isMonospaced);
     take(matchesKey, find.showsAllMatches);
+    take(asksKey, find.asksBeforeReplacingInAll);
+    take(staysKey, find.staysAfterReplace);
+    take(backwardKey, find.searchesExpressionsBackward);
+    takeBetween(rememberedTextsKey, find.rememberedTexts, 0, FindSettings::mostRemembered);
+    takeBetween(rememberedReplacementsKey, find.rememberedReplacements, 0, FindSettings::mostRemembered);
     return find;
 }
 
@@ -66,6 +79,11 @@ void keepFindSettings(QSettings &settings, const FindSettings &find)
     settings.setValue(searchInKey, find.selectionToSearchIn);
     settings.setValue(monospacedKey, find.isMonospaced);
     settings.setValue(matchesKey, find.showsAllMatches);
+    settings.setValue(asksKey, find.asksBeforeReplacingInAll);
+    settings.setValue(staysKey, find.staysAfterReplace);
+    settings.setValue(backwardKey, find.searchesExpressionsBackward);
+    settings.setValue(rememberedTextsKey, find.rememberedTexts);
+    settings.setValue(rememberedReplacementsKey, find.rememberedReplacements);
 }
 
 } // namespace chrono_text

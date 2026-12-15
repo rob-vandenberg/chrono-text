@@ -21,9 +21,10 @@
 #include <QStringList>
 
 // --- Version ------------------------------------------------------------
-// history_field.h 0.1.50
+// history_field.h 0.1.57
 
 // --- Version history ----------------------------------------------------
+// v0.1.57: How many texts it remembers
 // v0.1.50: It tells when a text is cut off
 // v0.1.45: Initial release
 
@@ -36,7 +37,7 @@ class HistoryField : public QComboBox
     Q_OBJECT
 
 public:
-    static constexpr int mostTexts = 10;
+    static constexpr int mostTexts = 30;
 
     explicit HistoryField(QWidget *parent = nullptr);
 
@@ -44,6 +45,8 @@ public:
     void setText(const QString &text);
     const QStringList &history() const { return m_history; }
     void setHistory(const QStringList &texts);
+    // The list shows `shown` texts; those up to `kept` come back when it shows more again. With 0 shown nothing is remembered.
+    void setLimits(int shown, int kept);
     // Puts the text in the field in front of the list; the text itself and the caret in it stay.
     void remember();
 
@@ -60,6 +63,8 @@ private:
     void takeFromHistory(int index);
 
     QStringList m_history;
+    int m_shown = mostTexts;
+    int m_kept = mostTexts;
 };
 
 } // namespace chrono_text

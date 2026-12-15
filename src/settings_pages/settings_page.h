@@ -36,9 +36,10 @@ class QPushButton;
 class QSpinBox;
 
 // --- Version ------------------------------------------------------------
-// settings_page.h 0.1.56
+// settings_page.h 0.1.57
 
 // --- Version history ----------------------------------------------------
+// v0.1.57: A list can stand indented
 // v0.1.56: A button in a group; a button behind any control
 // v0.1.55: A button behind a field
 // v0.1.54: A tick box with a text of another part of the program
@@ -77,7 +78,8 @@ protected:
     // A few short round buttons in one row, behind a label (which counts as that of a field) or, with none, at the left.
     QButtonGroup *shortChoice(QBoxLayout *group, const char *label, const std::vector<const char *> &texts, int chosen, Place place = Place::Normal);
     QSpinBox *number(QBoxLayout *group, const char *label, const char *unit, int least, int most, int value, Place place = Place::Normal);
-    QComboBox *list(QBoxLayout *group, const char *label, const std::vector<const char *> &texts, int chosen, const char *unit = nullptr);
+    QComboBox *list(QBoxLayout *group, const char *label, const std::vector<const char *> &texts, int chosen, const char *unit = nullptr,
+                    Place place = Place::Normal);
     QLineEdit *field(QBoxLayout *group, const char *label, Place place = Place::Normal, int width = 200);
     QPushButton *button(QBoxLayout *group, const char *text);
     // A button in the row of a field or a list, behind it.

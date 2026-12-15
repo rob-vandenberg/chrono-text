@@ -27,6 +27,7 @@
 #include <QLabel>
 #include <QListWidget>
 #include <QScrollArea>
+#include <QScrollBar>
 #include <QSettings>
 #include <QStackedWidget>
 #include <QStyle>
@@ -36,9 +37,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// c_sections_window.cpp 0.1.53
+// c_sections_window.cpp 0.1.57
 
 // --- Version history ----------------------------------------------------
+// v0.1.57: The list has room for its scroll bar
 // v0.1.53: The window stays above its parent
 // v0.0.37: The page starts level with the search field
 // v0.0.36: The keys to the search field and the sections, with their focus; the order of Tab; an exact match opens first
@@ -279,6 +281,9 @@ bool CSectionsWindow::eventFilter(QObject *watched, QEvent *event)
 {
     // The list got the font of a new scale: its names are measured again.
     if (watched == m_list && event->type() == QEvent::FontChange)
+        QMetaObject::invokeMethod(this, &CSectionsWindow::fitList, Qt::QueuedConnection);
+    // Another height: its scroll bar can come or go.
+    if (watched == m_list && event->type() == QEvent::Resize)
         QMetaObject::invokeMethod(this, &CSectionsWindow::fitList, Qt::QueuedConnection);
     // A page measured itself again (a change of scale or of language): the smallest size follows it.
     if (watched != m_list && watched != m_search && event->type() == QEvent::LayoutRequest) {
@@ -591,9 +596,20 @@ void CSectionsWindow::fitList()
     option.initFrom(m_list);
     const int padding = 2 * (m_list->style()->pixelMetric(QStyle::PM_FocusFrameHMargin, &option, m_list) + 1);
     const int frame = 2 * m_list->frameWidth();
-    m_list->setFixedWidth(std::max(CWindowLook::scaledSize(listWidth), longest + padding + CWindowLook::scaledSize(afterLongestName) + frame));
+    m_list->setFixedWidth(std::max(CWindowLook::scaledSize(listWidth), longest + padding + CWindowLook::scaledSize(afterLongestName) + frame)
+                          + scrollBarWidth());
     if (m_search != nullptr)
         m_search->setFixedWidth(m_list->width());
+}
+
+int CSectionsWindow::scrollBarWidth() const
+{
+    // Of every section here too: the width stays while a search shortens the list.
+    if (m_list->count() > 0)
+        m_rowHeight = m_list->sizeHintForRow(0);
+    const QMargins room = m_list->contentsMargins();
+    const int height = m_list->height() - room.top() - room.bottom();
+    return sectionCount() * m_rowHeight > height ? m_list->verticalScrollBar()->sizeHint().width() : 0;
 }
 
 int CSectionsWindow::rowOf(int section) const

@@ -25,9 +25,10 @@ class QSettings;
 
 
 // --- Version ------------------------------------------------------------
-// editing_rules.h 0.1.43
+// editing_rules.h 0.1.57
 
 // --- Version history ----------------------------------------------------
+// v0.1.57: Control characters
 // v0.1.43: Initial release
 
 namespace chrono_text {
@@ -45,6 +46,7 @@ struct TypingRules {
     bool keepsSelectionOnRightClick = false;
     bool dragsSelection = true;
     QString extraWordCharacters;
+    bool keepsControlCharactersOut = true;  // when typing Ctrl and a letter
     bool operator==(const TypingRules &) const = default;
 };
 

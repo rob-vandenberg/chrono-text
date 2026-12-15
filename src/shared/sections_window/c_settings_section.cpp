@@ -29,9 +29,10 @@
 #include <initializer_list>
 
 // --- Version ------------------------------------------------------------
-// c_settings_section.cpp 0.0.36
+// c_settings_section.cpp 0.1.57
 
 // --- Version history ----------------------------------------------------
+// v0.1.57: A group can fill the page
 // v0.0.36: A group without a heading
 // v0.0.29: In no namespace; the scaling, colours, icons and window place come from CWindowLook
 // v0.0.28: Initial release
@@ -100,6 +101,14 @@ QVBoxLayout *CSettingsSection::insertGroup(int index, const QString &heading)
         fitSpaces();
     });
     return inside;
+}
+
+void CSettingsSection::letGroupGrow(int index)
+{
+    if (index < 0 || index >= groupCount())
+        return;
+    m_groups->setStretch(m_groups->count() - 1, 0);  // the empty room below the last group
+    m_groups->setStretchFactor(m_list[static_cast<std::size_t>(index)].frame, 1);
 }
 
 void CSettingsSection::addChoice(QBoxLayout *group, QAbstractButton *choice)

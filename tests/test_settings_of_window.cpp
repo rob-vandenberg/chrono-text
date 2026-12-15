@@ -54,9 +54,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_settings_of_window.cpp 0.1.55
+// test_settings_of_window.cpp 0.1.57
 
 // --- Version history ----------------------------------------------------
+// v0.1.57: The sub-sections Styles and File types; the new grey settings
 // v0.1.55: The section Files
 // v0.1.54: Initial release
 
@@ -211,18 +212,18 @@ void TestSettingsOfWindow::thePagesStandUnderWindow()
 {
     m_preferences->open();
     const CSettingsWindow *window = m_preferences->window();
-    QCOMPARE(window->section(12)->title(), QString("Window"));
-    QCOMPARE(window->section(13)->title(), QString("Tabs"));
-    QCOMPARE(window->section(14)->title(), QString("Toolbar and menus"));
-    QCOMPARE(window->section(15)->title(), QString("Files"));
+    QCOMPARE(window->section(13)->title(), QString("Window"));
+    QCOMPARE(window->section(14)->title(), QString("Tabs"));
+    QCOMPARE(window->section(15)->title(), QString("Toolbar and menus"));
+    QCOMPARE(window->section(16)->title(), QString("Files"));
     const auto headings = [window](int section) {
         QStringList all;
         for (int group = 0; group < window->section(section)->groupCount(); ++group)
             all << window->section(section)->groupHeading(group)->text();
         return all;
     };
-    QCOMPARE(headings(13), QStringList({"Tab bar", "The active tab", "Buttons", "Closing", "Ctrl+Tab", "Preview"}));
-    QCOMPARE(headings(14), QStringList({"Toolbar", "Menu bar", "Status bar", "Title bar", "Side panels that open again at the next start"}));
+    QCOMPARE(headings(14), QStringList({"Tab bar", "The active tab", "Buttons", "Closing", "Ctrl+Tab", "Preview"}));
+    QCOMPARE(headings(15), QStringList({"Toolbar", "Menu bar", "Status bar", "Title bar", "Side panels that open again at the next start", "System tray", "Sounds"}));
 }
 
 void TestSettingsOfWindow::whatComesLaterIsGrey()
@@ -234,7 +235,7 @@ void TestSettingsOfWindow::whatComesLaterIsGrey()
                 works << box->text() + (box->isChecked() ? " on" : " off");
         }
     }
-    QCOMPARE(works, QStringList({"Draw a colored bar on it on", "Give the other tabs another color on", "Close button on", "Pin button on", "Also on inactive tabs off",
+    QCOMPARE(works, QStringList({"The other set of state icons off", "Draw a colored bar on it on", "Give the other tabs another color on", "Close button on", "Pin button on", "Also on inactive tabs off",
                                  "Double click closes a tab off", "Closing the last tab leaves the program off", "Show the status bar on", "Text type on",
                                  "Length on", "Position on", "Line endings on", "Encoding on", "Edit mode on", "Only the file name off"}));
 }

@@ -26,9 +26,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// text_search.cpp 0.1.50
+// text_search.cpp 0.1.57
 
 // --- Version history ----------------------------------------------------
+// v0.1.57: Backward with a regular expression
 // v0.1.50: Regular expressions
 // v0.1.49: The text meant by what was typed
 // v0.1.45: Initial release
@@ -81,6 +82,22 @@ std::optional<Range> find(ScintillaEditBase *area, const Query &query, Position 
     if (start < 0)
         return std::nullopt;
     return Range{start, area->send(SCI_GETTARGETEND)};
+}
+
+std::optional<Range> lastMatch(ScintillaEditBase *area, const RegularExpression &expression, Position before, bool mayBeEmptyAtEnd, const QDeadlineTimer &until)
+{
+    // The library only searches forward. The whole text is read, so a match that goes on behind `before` is not cut off there.
+    const TextPart text = textIn(area);
+    std::optional<Range> last;
+    Position from = 0;
+    while (const auto match = expression.find(text, {from, text.length}, {.mayBeEmptyAtStart = !last, .until = until})) {
+        const bool isEmptyAtEnd = match->range.start == before && match->range.end == before;
+        if (match->range.end > before || (isEmptyAtEnd && !mayBeEmptyAtEnd))
+            break;
+        last = match->range;
+        from = match->range.end;
+    }
+    return last;
 }
 
 TextPart textIn(ScintillaEditBase *area, const Range &part)

@@ -22,12 +22,14 @@
 #include "main_window.h"
 
 #include <QCheckBox>
+#include <QComboBox>
 #include <QVBoxLayout>
 
 // --- Version ------------------------------------------------------------
-// toolbar_and_menus_page.cpp 0.1.54
+// toolbar_and_menus_page.cpp 0.1.57
 
 // --- Version history ----------------------------------------------------
+// v0.1.57: The grey settings that were missing
 // v0.1.54: Initial release
 
 namespace chrono_text {
@@ -42,8 +44,19 @@ ToolbarAndMenusPage::ToolbarAndMenusPage(MainWindow &window)
     tick(toolbar, QT_TRANSLATE_NOOP("Settings", "Show the toolbar"), true);
     shortChoice(toolbar, QT_TRANSLATE_NOOP("Settings", "Icons:"), {QT_TRANSLATE_NOOP("Settings", "Small"), QT_TRANSLATE_NOOP("Settings", "Large")}, 0,
                 Place::Indented);
+    shortChoice(toolbar, QT_TRANSLATE_NOOP("Settings", "Icon style:"),
+                {QT_TRANSLATE_NOOP("Settings", "Fluent"), QT_TRANSLATE_NOOP("Settings", "Filled"), QT_TRANSLATE_NOOP("Settings", "Standard")}, 2, Place::Indented);
+    shortChoice(toolbar, QT_TRANSLATE_NOOP("Settings", "Color:"),
+                {QT_TRANSLATE_NOOP("Settings", "The whole icon"), QT_TRANSLATE_NOOP("Settings", "A part of it")}, 1, Place::Indented);
+    QComboBox *color = list(toolbar, QT_TRANSLATE_NOOP("Settings", "Which color:"),
+                            {QT_TRANSLATE_NOOP("Settings", "Default"), QT_TRANSLATE_NOOP("Settings", "Red"), QT_TRANSLATE_NOOP("Settings", "Green"),
+                             QT_TRANSLATE_NOOP("Settings", "Blue"), QT_TRANSLATE_NOOP("Settings", "Purple"), QT_TRANSLATE_NOOP("Settings", "Cyan"),
+                             QT_TRANSLATE_NOOP("Settings", "Olive"), QT_TRANSLATE_NOOP("Settings", "Yellow"),
+                             QT_TRANSLATE_NOOP("Settings", "The desktop's accent color"), QT_TRANSLATE_NOOP("Settings", "Own color")}, 0, nullptr, Place::Indented);
+    buttonBehind(color, QT_TRANSLATE_NOOP("Settings", "Color..."));
     QVBoxLayout *menuBar = group(QT_TRANSLATE_NOOP("Settings", "Menu bar"));
     tick(menuBar, QT_TRANSLATE_NOOP("Settings", "Show the menu bar"), true);
+    tick(menuBar, QT_TRANSLATE_NOOP("Settings", "Show the buttons for a new tab, the list of tabs and closing the tab"), true);
     QVBoxLayout *statusBar = group(QT_TRANSLATE_NOOP("Settings", "Status bar"));
     m_statusBarBox = tick(statusBar, QT_TRANSLATE_NOOP("Settings", "Show the status bar"));
     for (const auto &[section, text] : StatusBarMenu::sections())
@@ -54,9 +67,14 @@ ToolbarAndMenusPage::ToolbarAndMenusPage(MainWindow &window)
     for (const char *panel : {QT_TRANSLATE_NOOP("Settings", "Project Panels"), QT_TRANSLATE_NOOP("Settings", "Folder as Workspace"),
                               QT_TRANSLATE_NOOP("Settings", "Document Map"), QT_TRANSLATE_NOOP("Settings", "Document List"),
                               QT_TRANSLATE_NOOP("Settings", "Function List"), QT_TRANSLATE_NOOP("Settings", "Character Panel"),
-                              QT_TRANSLATE_NOOP("Settings", "Clipboard History")})
+                              QT_TRANSLATE_NOOP("Settings", "Clipboard History"), QT_TRANSLATE_NOOP("Settings", "Panels of plugins")})
         tick(panels, panel);
-    for (QVBoxLayout *each : {toolbar, menuBar, panels})
+    QVBoxLayout *tray = group(QT_TRANSLATE_NOOP("Settings", "System tray"));
+    choice(tray, {QT_TRANSLATE_NOOP("Settings", "Nothing"), QT_TRANSLATE_NOOP("Settings", "Minimize to it"), QT_TRANSLATE_NOOP("Settings", "Close to it"),
+                  QT_TRANSLATE_NOOP("Settings", "Both")}, 0);
+    QVBoxLayout *sounds = group(QT_TRANSLATE_NOOP("Settings", "Sounds"));
+    tick(sounds, QT_TRANSLATE_NOOP("Settings", "Mute all sounds"));
+    for (QVBoxLayout *each : {toolbar, menuBar, panels, tray, sounds})
         comesLater(each);
 
     use(m_saved);

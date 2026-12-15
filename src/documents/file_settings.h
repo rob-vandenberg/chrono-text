@@ -22,9 +22,10 @@
 class QSettings;
 
 // --- Version ------------------------------------------------------------
-// file_settings.h 0.1.55
+// file_settings.h 0.1.57
 
 // --- Version history ----------------------------------------------------
+// v0.1.57: Append extension
 // v0.1.55: Initial release
 
 namespace chrono_text {
@@ -55,6 +56,7 @@ struct FileSettings {
     bool goesToLastLine = false;
     bool detectsCharacterSet = true;
     bool asksBeforeSaveAll = true;
+    bool appendsExtension = true;  // of the language type Save As starts with; off: it starts with All types
     // New files
     LineEnding lineEnding = LineEnding::Unix;
     QString encoding = QStringLiteral("UTF-8");

@@ -21,13 +21,15 @@
 #include <QCoreApplication>
 #include <QFile>
 #include <QFileInfo>
+#include <QRegularExpression>
 #include <QStandardPaths>
 #include <QXmlStreamReader>
 
 // --- Version ------------------------------------------------------------
-// languages.cpp 0.1.43
+// languages.cpp 0.1.57
 
 // --- Version history ----------------------------------------------------
+// v0.1.57: The extensions of a language, the own ones of the theme too
 // v0.1.43: The indentation langs.xml gives a language
 // v0.0.22: The user's own extensions come first
 // v0.0.20: The keyword lists
@@ -269,6 +271,21 @@ std::vector<Extensions> &ownExtensions()
 void setOwnExtensions(std::vector<Extensions> extensions)
 {
     ownExtensions() = std::move(extensions);
+}
+
+QStringList extensionsOf(const QString &name)
+{
+    static const QRegularExpression unusable(QStringLiteral("[\\s;()*?\\[\\]/]"));  // would be no extension in a file dialog
+    QStringList all;
+    for (const std::vector<Extensions> &source : {extensionsFromFile(), ownExtensions()}) {
+        for (const Extensions &language : source) {
+            if (language.name == name)
+                all += language.extensions;
+        }
+    }
+    all.removeDuplicates();
+    all.removeIf([](const QString &extension) { return extension.isEmpty() || extension.contains(unusable); });
+    return all;
 }
 
 QString recognise(const QString &path, const QByteArray &text)

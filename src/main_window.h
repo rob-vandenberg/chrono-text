@@ -35,9 +35,10 @@ class CustomTextInserter;
 }
 
 // --- Version ------------------------------------------------------------
-// main_window.h 0.1.56
+// main_window.h 0.1.57
 
 // --- Version history ----------------------------------------------------
+// v0.1.57: The folder of the copies
 // v0.1.56: The settings of Languages
 // v0.1.55: The settings of Files
 // v0.1.54: The settings of Window
@@ -92,6 +93,8 @@ public:
     void setLocalization(const CLocalization &localization);
     const chrono_text::LanguageSettings &languageSettings() const { return m_languageSettings; }
     void setLanguageSettings(const chrono_text::LanguageSettings &settings);
+    // Where the open tabs and their unsaved changes are kept; empty when they are not.
+    const QString &backupFolder() const { return m_backupFolder; }
     // The desktop logs out: false when the user wants to stay.
     bool askBeforeLogOut();
     // Whether the title names the file without its folder. Kept only by keepTitle().
@@ -128,6 +131,7 @@ private:
     void takeFileSettings();
 
     QSettings *m_settings;
+    QString m_backupFolder;
     chrono_text::DocumentTabs *m_tabs;
     chrono_text::FileCommands *m_files;
     chrono_text::RecentFiles *m_recent;

@@ -16,9 +16,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_languages.cpp 0.0.16
+// test_languages.cpp 0.1.57
 
 // --- Version history ----------------------------------------------------
+// v0.1.57: The file types of the dialogs
 // v0.0.16: Initial release
 
 using namespace chrono_text;
@@ -145,7 +146,7 @@ void TestLanguages::aChosenLanguageSticksThroughSaveAs()
     m_window->languageMenuItems()->action("sql")->trigger();
     QCOMPARE(m_window->documentStatusBar()->fieldTexts().front(), QString("Structured Query Language file"));
     FileDialogs dialogs;
-    dialogs.chooseSavePath = [this](QWidget *, const QString &, const QString &, bool) { return SaveChoice{path("query.py"), false}; };
+    dialogs.chooseSavePath = [this](QWidget *, const QString &, const QString &, bool, const SaveTypes &) { return SaveChoice{path("query.py"), false}; };
     m_window->fileCommands()->setFileDialogs(dialogs);
     QVERIFY(m_window->fileCommands()->saveAs(document));
     QCOMPARE(document->language(), QString("sql"));
@@ -155,7 +156,7 @@ void TestLanguages::saveAsRecognisesAnUnchosenLanguage()
 {
     Document *document = m_window->documentTabs()->current();
     FileDialogs dialogs;
-    dialogs.chooseSavePath = [this](QWidget *, const QString &, const QString &, bool) { return SaveChoice{path("page.html"), false}; };
+    dialogs.chooseSavePath = [this](QWidget *, const QString &, const QString &, bool, const SaveTypes &) { return SaveChoice{path("page.html"), false}; };
     m_window->fileCommands()->setFileDialogs(dialogs);
     QVERIFY(m_window->fileCommands()->saveAs(document));
     QCOMPARE(document->language(), QString("html"));

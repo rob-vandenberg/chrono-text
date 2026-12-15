@@ -40,9 +40,10 @@
 #include <QToolButton>
 
 // --- Version ------------------------------------------------------------
-// find_window.cpp 0.1.50
+// find_window.cpp 0.1.57
 
 // --- Version history ----------------------------------------------------
+// v0.1.57: Replacing without a question or without going on, expressions backward, and how much is remembered
 // v0.1.50: Regular expressions
 // v0.1.49: The controls of Replace
 // v0.1.45: Initial release
@@ -320,6 +321,7 @@ SearchOptions FindWindow::options() const
     options.replacement = m_replacement->text();
     options.isInSelection = m_inSelection->isChecked() && m_inSelection->isEnabled();
     options.isBackward = m_backward->isChecked();
+    options.mayGoBackWithExpression = m_mayGoBackWithExpression;
     options.isWholeWord = m_wholeWord->isChecked();
     options.matchesCase = m_matchCase->isChecked();
     options.wrapsAround = m_wrap->isChecked();
@@ -402,12 +404,21 @@ void FindWindow::setMonospaced(bool isMonospaced)
     }
 }
 
+void FindWindow::setSettings(const FindSettings &shown, const FindSettings &kept)
+{
+    setMonospaced(shown.isMonospaced);
+    m_text->setLimits(shown.rememberedTexts, kept.rememberedTexts);
+    m_replacement->setLimits(shown.rememberedReplacements, kept.rememberedReplacements);
+    m_mayGoBackWithExpression = shown.searchesExpressionsBackward;
+    showMode();
+}
+
 void FindWindow::showMode()
 {
     const bool isExpression = m_modes->checkedId() == static_cast<int>(SearchMode::RegularExpression);
     m_dotMatchesNewline->setEnabled(isExpression);
-    for (QCheckBox *other : {m_backward, m_wholeWord})
-        other->setEnabled(!isExpression);
+    m_wholeWord->setEnabled(!isExpression);
+    m_backward->setEnabled(!isExpression || m_mayGoBackWithExpression);
 }
 
 void FindWindow::setHasSelection(bool hasSelection)

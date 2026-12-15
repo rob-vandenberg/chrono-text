@@ -27,9 +27,10 @@ class QPushButton;
 class QSettings;
 
 // --- Version ------------------------------------------------------------
-// languages_page.h 0.1.56
+// languages_page.h 0.1.57
 
 // --- Version history ----------------------------------------------------
+// v0.1.57: The list fills the page
 // v0.1.56: Initial release
 
 namespace chrono_text {
@@ -53,14 +54,10 @@ public:
     QCheckBox *compactBox() const { return m_compact; }
     QCheckBox *backslashBox() const { return m_backslash; }
 
-protected:
-    void changeEvent(QEvent *event) override;
-
 private:
     void use(const LanguageSettings &languages);
     void take();  // what the controls show
     void tickAll(bool isOn);
-    void nameLanguages();
 
     MainWindow &m_window;
     QSettings &m_settings;

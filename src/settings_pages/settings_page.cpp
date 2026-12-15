@@ -36,9 +36,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// settings_page.cpp 0.1.56
+// settings_page.cpp 0.1.57
 
 // --- Version history ----------------------------------------------------
+// v0.1.57: A list can stand indented
 // v0.1.56: A button in a group; a button behind any control
 // v0.1.55: A button behind a field
 // v0.1.54: A tick box with a text of another part of the program
@@ -229,10 +230,10 @@ QSpinBox *SettingsPage::number(QBoxLayout *group, const char *label, const char 
     return box;
 }
 
-QComboBox *SettingsPage::list(QBoxLayout *group, const char *label, const std::vector<const char *> &texts, int chosen, const char *unit)
+QComboBox *SettingsPage::list(QBoxLayout *group, const char *label, const std::vector<const char *> &texts, int chosen, const char *unit, Place place)
 {
-    QBoxLayout *inside = row(group, Place::Normal);
-    addFieldLabel(group, inside, label, Place::Normal);
+    QBoxLayout *inside = row(group, place);
+    addFieldLabel(group, inside, label, place);
     auto *box = new QComboBox;
     box->setSizeAdjustPolicy(QComboBox::AdjustToContents);
     for (const char *text : texts) {

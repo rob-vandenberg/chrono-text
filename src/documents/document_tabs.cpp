@@ -33,9 +33,10 @@
 #include <QVBoxLayout>
 
 // --- Version ------------------------------------------------------------
-// document_tabs.cpp 0.1.55
+// document_tabs.cpp 0.1.57
 
 // --- Version history ----------------------------------------------------
+// v0.1.57: The other set of state icons
 // v0.1.55: A file that cannot be reached shows as read-only
 // v0.1.54: The settings of the tabs
 // v0.0.40: The border around the text
@@ -52,13 +53,14 @@ namespace {
 constexpr int tabIconPixels = 16;     // at 100%
 constexpr const char *pinButtonName = "pin";
 
-QString stateIconName(const Document *document)
+QString stateIconName(const Document *document, bool isOther)
 {
+    const QString set = isOther ? QStringLiteral("tab-other-") : QStringLiteral("tab-");
     if (document->isReadOnlyOnDisk() || document->isUnreachable())
-        return QStringLiteral("tab-read-only");
+        return set + QStringLiteral("read-only");
     if (document->isUnsaved())
-        return QStringLiteral("tab-unsaved");
-    return QStringLiteral("tab-saved");
+        return set + QStringLiteral("unsaved");
+    return set + QStringLiteral("saved");
 }
 
 QToolButton *tabButton(QWidget *parent, const QString &objectName)
@@ -267,7 +269,7 @@ void DocumentTabs::showState(Document *document)
     QString name = document->displayName();
     m_tabBar->setTabText(index, name.replace(QLatin1Char('&'), QStringLiteral("&&")));  // never a mnemonic
     m_tabBar->setTabToolTip(index, document->isNew() ? document->displayName() : document->path());
-    m_tabBar->setTabIcon(index, toolbarIcon(stateIconName(document)));
+    m_tabBar->setTabIcon(index, toolbarIcon(stateIconName(document, m_settings.hasOtherIcons)));
     QWidget *buttons = m_tabBar->tabButton(index, QTabBar::RightSide);
     if (buttons == nullptr)
         return;

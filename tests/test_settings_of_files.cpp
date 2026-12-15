@@ -57,9 +57,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_settings_of_files.cpp 0.1.55
+// test_settings_of_files.cpp 0.1.57
 
 // --- Version history ----------------------------------------------------
+// v0.1.57: The sub-sections Styles and File types
 // v0.1.55: Initial release
 
 using namespace chrono_text;
@@ -178,11 +179,11 @@ void TestSettingsOfFiles::startProgram()
         return answer;
     });
     FileDialogs dialogs;
-    dialogs.chooseFilesToOpen = [this](QWidget *, const QString &folder) {
+    dialogs.chooseFilesToOpen = [this](QWidget *, const QString &folder, const std::vector<FileType> &) {
         m_openFolder = folder;
         return m_chosen.isEmpty() ? QStringList() : QStringList{m_chosen};
     };
-    dialogs.chooseSavePath = [this](QWidget *, const QString &, const QString &suggested, bool) {
+    dialogs.chooseSavePath = [this](QWidget *, const QString &, const QString &suggested, bool, const SaveTypes &) {
         m_suggested = suggested;
         return SaveChoice{m_chosen, false};
     };
@@ -222,9 +223,9 @@ void TestSettingsOfFiles::thePagesStandUnderFiles()
     m_preferences->open();
     const CSettingsWindow *window = m_preferences->window();
     QStringList titles;
-    for (int section = 15; section < 23; ++section)
+    for (int section = 16; section < 25; ++section)
         titles << window->section(section)->title();
-    QCOMPARE(titles, QStringList({"Files", "Startup", "Opening and saving", "New files", "Backup", "Recent files", "Large files", "Search"}));
+    QCOMPARE(titles, QStringList({"Files", "Startup", "Opening and saving", "New files", "Backup", "Recent files", "Large files", "File types", "Search"}));
 }
 
 void TestSettingsOfFiles::whatComesLaterIsGrey()
@@ -232,7 +233,7 @@ void TestSettingsOfFiles::whatComesLaterIsGrey()
     m_preferences->open();
     const CSettingsWindow *window = m_preferences->window();
     QStringList works;
-    for (int section = 16; section < 22; ++section) {
+    for (int section = 17; section < 24; ++section) {
         for (const QCheckBox *box : window->section(section)->findChildren<QCheckBox *>()) {
             if (box->isEnabledTo(window->section(section)))
                 works << box->text() + (box->isChecked() ? " on" : " off");
@@ -240,10 +241,10 @@ void TestSettingsOfFiles::whatComesLaterIsGrey()
     }
     QCOMPARE(works, QStringList({"Reopen the files of last time on", "Restore unsaved changes too on", "Also show files that can't be reached off",
                                  "Always open a new file too off", "Reload without asking off", "Go to the last line after it off", "Detect the encoding on",
-                                 "Ask before Save All on", "The first line becomes the tab's name off", "Open ANSI files as UTF-8 on", "In a submenu off",
+                                 "Save As starts with All types off", "Ask before Save All on", "The first line becomes the tab's name off", "Open ANSI files as UTF-8 on", "In a submenu off",
                                  "Check at the start whether they exist off"}));
-    QVERIFY(!window->section(19)->canRestoreDefaults());
-    QVERIFY(!window->section(21)->canRestoreDefaults());
+    QVERIFY(!window->section(20)->canRestoreDefaults());
+    QVERIFY(!window->section(22)->canRestoreDefaults());
     QCOMPARE(page<StartupPage>()->secondsBox()->value(), 7);
     QCOMPARE(page<RecentFilesPage>()->countBox()->value(), 10);
     QCOMPARE(page<RecentFilesPage>()->lengthBox()->value(), 60);

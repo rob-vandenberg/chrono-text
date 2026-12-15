@@ -24,9 +24,10 @@ class QSettings;
 
 
 // --- Version ------------------------------------------------------------
-// typing_page.h 0.1.43
+// typing_page.h 0.1.57
 
 // --- Version history ----------------------------------------------------
+// v0.1.57: Control characters
 // v0.1.43: Initial release
 
 namespace chrono_text {
@@ -53,6 +54,7 @@ public:
     QCheckBox *wholeLineBox() const { return m_wholeLine; }
     QCheckBox *rightClickBox() const { return m_rightClick; }
     QCheckBox *dragBox() const { return m_drag; }
+    QCheckBox *controlBox() const { return m_control; }
     QLineEdit *wordField() const { return m_word; }
 
 private:
@@ -70,6 +72,7 @@ private:
     QCheckBox *m_rightClick;
     QCheckBox *m_drag;
     QLineEdit *m_word;
+    QCheckBox *m_control;
     bool m_isShowing = false;  // the controls are being filled
 };
 

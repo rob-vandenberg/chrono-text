@@ -36,9 +36,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// finder.cpp 0.1.50
+// finder.cpp 0.1.57
 
 // --- Version history ----------------------------------------------------
+// v0.1.57: Replacing without a question or without going on, expressions backward, and how much is remembered
 // v0.1.50: Regular expressions
 // v0.1.49: Replacing
 // v0.1.45: Initial release
@@ -76,7 +77,9 @@ Finder::Finder(DocumentTabs *tabs, TextStyler *styler, QSettings *settings, std:
     , m_background(new MatchBackground(tabs, styler, this))
     , m_options(keptSearchOptions(settings))
     , m_findSettings(keptFindSettings(settings))
+    , m_keptSettings(m_findSettings)
 {
+    m_options.mayGoBackWithExpression = m_findSettings.searchesExpressionsBackward;
     connect(m_counter, &MatchCounter::finished, this, &Finder::showCount);
     connect(m_counter, &MatchCounter::gaveUp, this, [this] {
         Finder::showResult(ResultLine::Kind::Problem, tr("Count: This regular expression takes too long. The search was stopped."));
@@ -107,7 +110,7 @@ void Finder::makeWindow()
 {
     m_window = new FindWindow(m_options, keptTransparency(m_settings), m_mainWindow);
     m_window->addActions(m_keys);
-    m_window->setMonospaced(m_findSettings.isMonospaced);
+    m_window->setSettings(m_findSettings, m_keptSettings);
     if (m_settings != nullptr) {
         constexpr QSize first(760, 100);  // the height is its own
         new WindowPlace(m_window, *m_settings, QStringLiteral("search/place"), first);
@@ -187,9 +190,21 @@ void Finder::setSettings(const FindSettings &settings)
     if (settings == m_findSettings)
         return;
     m_findSettings = settings;
+    m_options.mayGoBackWithExpression = m_findSettings.searchesExpressionsBackward;
     if (m_window != nullptr)
-        m_window->setMonospaced(m_findSettings.isMonospaced);
+        m_window->setSettings(m_findSettings, m_keptSettings);
     showMatches();
+}
+
+void Finder::keepSettings()
+{
+    m_keptSettings = m_findSettings;
+    if (m_window != nullptr)
+        m_window->setSettings(m_findSettings, m_keptSettings);
+    if (m_settings == nullptr)
+        return;
+    m_settings->setValue(historyKey, m_settings->value(historyKey).toStringList().mid(0, m_keptSettings.rememberedTexts));
+    m_settings->setValue(replacementHistoryKey, m_settings->value(replacementHistoryKey).toStringList().mid(0, m_keptSettings.rememberedReplacements));
 }
 
 void Finder::find(bool isBackward)
@@ -201,7 +216,7 @@ void Finder::find(bool isBackward)
         open();
         return;
     }
-    if (isBackward && m_options.mode == SearchMode::RegularExpression) {
+    if (isBackward && m_options.mode == SearchMode::RegularExpression && !m_findSettings.searchesExpressionsBackward) {
         m_asker(isOpen() ? static_cast<QWidget *>(m_window) : m_mainWindow,
                 {.kind = Question::Kind::Information,
                  .title = tr("Find Previous"),
@@ -219,7 +234,7 @@ void Finder::find(bool isBackward)
     try {
         constexpr Position largeFile = 10'000'000;
         const WaitCursor cursor(text->send(SCI_GETLENGTH) > largeFile || query.expression != nullptr);
-        match = nextMatch(text, query, isBackward, !text_search::hasSelection(text) && !isAtEmptyMatch(text), isAround);
+        match = nextMatch(text, query, isBackward, mayBeEmptyHere(text), isAround);
     } catch (const text_search::TakesTooLong &) {
         showResult(ResultLine::Kind::Problem, tr("Find: This regular expression takes too long. The search was stopped."));
         return;
@@ -253,6 +268,12 @@ bool Finder::isAtEmptyMatch(ScintillaEditBase *text) const
     return m_emptyMatchArea == text && !text_search::hasSelection(text) && text_search::selection(text).start == m_emptyMatch;
 }
 
+bool Finder::mayBeEmptyHere(ScintillaEditBase *text) const
+{
+    const bool isBehindReplaced = m_replacedArea == text && text_search::selection(text).start == m_replaced;
+    return !text_search::hasSelection(text) && !isAtEmptyMatch(text) && !isBehindReplaced;
+}
+
 bool Finder::refusesExpression(const text_search::Query &query)
 {
     if (query.expression == nullptr || query.expression->isValid())
@@ -267,6 +288,11 @@ std::optional<Range> Finder::nextMatch(ScintillaEditBase *text, const text_searc
     const Position length = text->send(SCI_GETLENGTH);
     const Range selected = text_search::selection(text);
     const text_search::Manner manner{.mayBeEmptyAtStart = mayBeEmptyHere, .until = text_search::patienceFor(length)};
+    if (isBackward && query.expression != nullptr) {
+        const auto before = text_search::lastMatch(text, *query.expression, selected.start, mayBeEmptyHere, *manner.until);
+        isAround = !before && m_options.wrapsAround;
+        return isAround ? text_search::lastMatch(text, *query.expression, length, true, *manner.until) : before;
+    }
     std::optional<Range> match =
         isBackward ? text_search::find(text, query, selected.start, 0) : text_search::find(text, query, selected.end, length, manner);
     isAround = !match && m_options.wrapsAround;

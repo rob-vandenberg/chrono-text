@@ -300,3 +300,9 @@ reference program does. Log out was tried with a session manager made for it, on
 
 The sections Languages and Printing of Settings: which languages the Language menu shows, in submenus or in one list that scrolls, and the backslash in SQL.
 Printing is grey. A file that is reloaded keeps the lines in view and the caret. The roadmap has new step numbers: step 9 is Styles.
+
+## 0.1.57 (15 December 2026)
+
+The settings that were still missing: what works already works, the rest is grey until its step. Open and Save As know the file types of the languages, and
+"Append extension" is on by default. Searching backward with a regular expression is possible. Smoother letters were left out: Qt draws the same pixels with and
+without it. The list of languages fills its page.

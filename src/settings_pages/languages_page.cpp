@@ -21,21 +21,19 @@
 #include "main_window.h"
 #include "settings/program_scale.h"
 #include "settings/scaled_sizes.h"
+#include "settings_pages/language_list.h"
 
 #include <QCheckBox>
-#include <QCoreApplication>
-#include <QEvent>
 #include <QHBoxLayout>
 #include <QListWidget>
 #include <QPushButton>
 #include <QVBoxLayout>
 
-#include <utility>
-
 // --- Version ------------------------------------------------------------
-// languages_page.cpp 0.1.56
+// languages_page.cpp 0.1.57
 
 // --- Version history ----------------------------------------------------
+// v0.1.57: The list fills the page
 // v0.1.56: Initial release
 
 namespace chrono_text {
@@ -45,16 +43,17 @@ LanguagesPage::LanguagesPage(MainWindow &window, QSettings &settings)
     , m_window(window)
     , m_settings(settings)
     , m_saved(window.languageSettings())
-    , m_list(new QListWidget)
+    , m_list(new LanguageList(true, Qt::Checked))
 {
     constexpr int listWidth = 260;
-    constexpr int listHeight = 340;
+    constexpr int leastListHeight = 90;
     constexpr int besideList = 14;
     constexpr int betweenButtons = 6;
     QVBoxLayout *menu = group(QT_TRANSLATE_NOOP("Settings", "The Language menu shows"));
     auto *both = new QHBoxLayout;
     auto *buttons = new QVBoxLayout;
-    menu->addLayout(both);
+    menu->addLayout(both, 1);
+    letGroupGrow(0);  // only the list scrolls, never the page
     both->addWidget(m_list);
     both->addLayout(buttons);
     both->addStretch(1);
@@ -63,21 +62,14 @@ LanguagesPage::LanguagesPage(MainWindow &window, QSettings &settings)
     buttons->addStretch(1);
     setScaledFixedWidth(m_list, listWidth);
     whenScaled(this, [this, both, buttons] {
-        m_list->setFixedHeight(scaledSize(listHeight));
+        m_list->setMinimumHeight(scaledSize(leastListHeight));
         both->setSpacing(scaledSize(besideList));
         buttons->setSpacing(scaledSize(betweenButtons));
     });
     m_compact = tick(menu, QT_TRANSLATE_NOOP("Settings", "Compact: a submenu for each letter"));
     QVBoxLayout *sql = group("SQL");
     m_backslash = tick(sql, QT_TRANSLATE_NOOP("Settings", "Backslash is an escape character"));
-    for (const LanguageInfo &language : languages::all()) {
-        auto *item = new QListWidgetItem(m_list);
-        item->setData(Qt::UserRole, language.name);
-        item->setCheckState(Qt::Checked);
-        if (language.name == languages::normal)
-            item->setFlags(Qt::ItemIsSelectable);  // it always stays in the menu
-    }
-    nameLanguages();
+    m_list->item(0)->setFlags(Qt::ItemIsSelectable);  // Normal Text always stays in the menu
     m_list->setCurrentRow(1);
 
     use(m_saved);
@@ -107,23 +99,6 @@ void LanguagesPage::revert()
 void LanguagesPage::restoreDefaults()
 {
     use({});
-}
-
-void LanguagesPage::changeEvent(QEvent *event)
-{
-    SettingsPage::changeEvent(event);
-    if (event->type() == QEvent::LanguageChange)
-        nameLanguages();
-}
-
-void LanguagesPage::nameLanguages()
-{
-    const bool wasShowing = std::exchange(m_isShowing, true);
-    for (int row = 0; row < m_list->count(); ++row) {
-        QListWidgetItem *item = m_list->item(row);
-        item->setText(QCoreApplication::translate("Menu", languages::find(item->data(Qt::UserRole).toString())->menuText));
-    }
-    m_isShowing = wasShowing;
 }
 
 void LanguagesPage::tickAll(bool isOn)

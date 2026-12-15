@@ -28,9 +28,10 @@
 #include <QVBoxLayout>
 
 // --- Version ------------------------------------------------------------
-// opening_page.cpp 0.1.55
+// opening_page.cpp 0.1.57
 
 // --- Version history ----------------------------------------------------
+// v0.1.57: Save As starts with All types
 // v0.1.55: Initial release
 
 namespace chrono_text {
@@ -53,6 +54,8 @@ OpeningPage::OpeningPage(FileCommands &files, QSettings &settings)
     m_lastLine = tick(changes, QT_TRANSLATE_NOOP("Settings", "Go to the last line after it"));
     QVBoxLayout *opening = group(QT_TRANSLATE_NOOP("Settings", "Encoding"));
     m_detect = tick(opening, QT_TRANSLATE_NOOP("Settings", "Detect the encoding"));
+    QVBoxLayout *types = group(QT_TRANSLATE_NOOP("Settings", "Save As"));
+    m_allTypes = tick(types, QT_TRANSLATE_NOOP("Settings", "Save As starts with All types"));
     QVBoxLayout *saving = group(QT_TRANSLATE_NOOP("Settings", "Save All"));
     m_saveAll = tick(saving, QT_TRANSLATE_NOOP("Settings", "Ask before Save All"));
     QVBoxLayout *sessions = group(QT_TRANSLATE_NOOP("Settings", "Sessions and workspaces"));
@@ -72,9 +75,11 @@ OpeningPage::OpeningPage(FileCommands &files, QSettings &settings)
     }
     connect(m_folder, &QLineEdit::textChanged, this, &OpeningPage::take);
     connect(m_browse, &QPushButton::clicked, this, &OpeningPage::browse);
-    for (QCheckBox *box : {m_reload, m_lastLine, m_detect, m_saveAll})
+    for (QCheckBox *box : {m_reload, m_lastLine, m_detect, m_saveAll, m_allTypes})
         connect(box, &QCheckBox::toggled, this, &OpeningPage::take);
     connect(&this->files(), &FileCommands::saveAllNeverAsks, this, &OpeningPage::takeKeptSaveAll);
+    connect(&this->files(), &FileCommands::appendExtensionKept, this,
+            [this](bool appends) { takeKept([appends](FileSettings &saved) { saved.appendsExtension = appends; }); });
 }
 
 void OpeningPage::show(const FileSettings &files)
@@ -86,6 +91,7 @@ void OpeningPage::show(const FileSettings &files)
     m_lastLine->setChecked(files.goesToLastLine);
     m_detect->setChecked(files.detectsCharacterSet);
     m_saveAll->setChecked(files.asksBeforeSaveAll);
+    m_allTypes->setChecked(!files.appendsExtension);
 }
 
 void OpeningPage::read(FileSettings &files) const
@@ -97,6 +103,7 @@ void OpeningPage::read(FileSettings &files) const
     files.goesToLastLine = m_lastLine->isChecked();
     files.detectsCharacterSet = m_detect->isChecked();
     files.asksBeforeSaveAll = m_saveAll->isChecked();
+    files.appendsExtension = !m_allTypes->isChecked();
 }
 
 void OpeningPage::showUsable()

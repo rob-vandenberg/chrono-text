@@ -1,10 +1,11 @@
 cmake_minimum_required(VERSION 3.16)
-project(chrono-text VERSION 0.1.56 LANGUAGES CXX)
+project(chrono-text VERSION 0.1.57 LANGUAGES CXX)
 
 # --- Version ------------------------------------------------------------
-# CMakeLists.txt 0.1.56
+# CMakeLists.txt 0.1.57
 
 # --- Version history ----------------------------------------------------
+# v0.1.57: The settings that were missing, the file types; test_missing_settings and test_save_dialog
 # v0.1.56: The sections Languages and Printing of Settings; test_settings_of_languages
 # v0.1.55: The section Files of Settings; test_settings_of_files
 # v0.1.54: The section Window of Settings; test_settings_of_window
@@ -136,6 +137,7 @@ add_library(chrono_text_core STATIC
     src/documents/language_menu.cpp
     src/documents/line_ending_menu.cpp
     src/documents/column_editing.cpp
+    src/documents/control_characters.cpp
     src/documents/begin_end_select.cpp
     src/documents/column_mode_tip.cpp
     src/documents/column_numbers.cpp
@@ -192,6 +194,9 @@ add_library(chrono_text_core STATIC
     src/settings_pages/window_pages.cpp
     src/settings_pages/files_page.cpp
     src/settings_pages/languages_page.cpp
+    src/settings_pages/file_types_page.cpp
+    src/settings_pages/language_list.cpp
+    src/settings_pages/styles_page.cpp
     src/settings_pages/printing_page.cpp
     src/settings_pages/files_pages.cpp
     src/settings_pages/startup_page.cpp
@@ -202,6 +207,8 @@ add_library(chrono_text_core STATIC
     src/settings_pages/large_files_page.cpp
     src/documents/tab_settings.cpp
     src/documents/file_settings.cpp
+    src/documents/file_types.cpp
+    src/documents/save_dialog.cpp
     src/documents/language_settings.cpp
     src/menus/settings_menu.cpp
     src/menus/language_menu.cpp
@@ -473,3 +480,15 @@ target_compile_options(test_settings_of_languages PRIVATE -Wall -Wextra -Wpedant
 target_link_libraries(test_settings_of_languages PRIVATE chrono_text_core Qt6::Test)
 add_test(NAME test_settings_of_languages COMMAND test_settings_of_languages)
 set_tests_properties(test_settings_of_languages PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_QPA_PLATFORM=offscreen:size=1920x1080")
+
+add_executable(test_missing_settings tests/test_missing_settings.cpp)
+target_compile_options(test_missing_settings PRIVATE -Wall -Wextra -Wpedantic)
+target_link_libraries(test_missing_settings PRIVATE chrono_text_core Qt6::Test)
+add_test(NAME test_missing_settings COMMAND test_missing_settings)
+set_tests_properties(test_missing_settings PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_QPA_PLATFORM=offscreen:size=1920x1080")
+
+add_executable(test_save_dialog tests/test_save_dialog.cpp)
+target_compile_options(test_save_dialog PRIVATE -Wall -Wextra -Wpedantic)
+target_link_libraries(test_save_dialog PRIVATE chrono_text_core Qt6::Test)
+add_test(NAME test_save_dialog COMMAND test_save_dialog)
+set_tests_properties(test_save_dialog PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_QPA_PLATFORM=offscreen:size=1920x1080")

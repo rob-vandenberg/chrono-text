@@ -18,44 +18,51 @@
 
 #pragma once
 
+#include "documents/file_types.h"
+
 #include <QString>
 #include <QStringList>
 
 #include <functional>
+#include <optional>
+#include <vector>
 
-class QSettings;
 class QWidget;
 
 // --- Version ------------------------------------------------------------
-// file_dialogs.h 0.0.11
+// file_dialogs.h 0.1.57
 
 // --- Version history ----------------------------------------------------
+// v0.1.57: File types per language; Append extension and its setting are one
 // v0.0.11: Initial release
 
 namespace chrono_text {
 
-// What the save dialog gave: the path, empty when cancelled, and for a copy whether to open it afterwards.
+// What the save dialog gave: the path, empty when cancelled, for a copy whether to open it afterwards, and "Append extension"
+// when the user changed it, also when cancelled.
 struct SaveChoice {
     QString path;
     bool openCopy = false;
+    std::optional<bool> appendsExtension = std::nullopt;
+};
+
+// The file types of a save dialog, and how it starts.
+struct SaveTypes {
+    std::vector<FileType> all;
+    int ofLanguage = 0;          // the type of the document's language
+    bool startsWithAll = false;  // whatever "Append extension" says
+    bool appendsExtension = true;
 };
 
 // The dialogs that ask for files. The tests put their own in their place, which answer without a window.
 struct FileDialogs {
     // The files chosen to open, starting in `folder`; empty when cancelled.
-    std::function<QStringList(QWidget *parent, const QString &folder)> chooseFilesToOpen;
+    std::function<QStringList(QWidget *parent, const QString &folder, const std::vector<FileType> &types)> chooseFilesToOpen;
     // `title` is "Save As" or "Save a Copy As"; `suggestedPath` the file to start from.
-    std::function<SaveChoice(QWidget *parent, const QString &title, const QString &suggestedPath, bool isCopy)> chooseSavePath;
+    std::function<SaveChoice(QWidget *parent, const QString &title, const QString &suggestedPath, bool isCopy, const SaveTypes &types)> chooseSavePath;
 };
 
-// Qt's own file dialogs, the save dialog with the check box "Append extension", whose state `settings` keeps when
-// given.
-FileDialogs standardFileDialogs(QSettings *settings);
-
-// The filter list of the dialogs: "All types" first.
-QStringList fileFilters();
-
-// The name with the first extension of the filter added when it has none, as "Append extension" does.
-QString withFilterExtension(const QString &path, const QString &filter);
+// Qt's own file dialogs.
+FileDialogs standardFileDialogs();
 
 } // namespace chrono_text

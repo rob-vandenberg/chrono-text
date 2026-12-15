@@ -27,9 +27,10 @@ class QLabel;
 class QVBoxLayout;
 
 // --- Version ------------------------------------------------------------
-// c_settings_section.h 0.1.43
+// c_settings_section.h 0.1.57
 
 // --- Version history ----------------------------------------------------
+// v0.1.57: A group can fill the page
 // v0.1.43: canRestoreDefaults
 // v0.0.36: A group without a heading; titleChanged
 // v0.0.29: In no namespace; the scaling, colours, icons and window place come from CWindowLook
@@ -63,6 +64,8 @@ public:
     // Adds a group before group `index`.
     QVBoxLayout *insertGroup(int index, const QString &heading);
     int groupCount() const;
+    // Gives group `index` the room that is left in the height of the page.
+    void letGroupGrow(int index);
     // Adds a round button or tick box to a group's layout, as high as its words, so the gaps between rows are exact.
     static void addChoice(QBoxLayout *group, QAbstractButton *choice);
     // The heading of group `index`, for a change of language.

@@ -132,8 +132,10 @@ to 4), and the owner's decisions.
 
 1. New (Ctrl+N) opens an empty tab at the end, named "new <n>" with the lowest number no open new tab uses; a new
    file is UTF-8 without BOM with Unix (LF) line endings.
-2. Open (Ctrl+O) asks for one or more files in a dialog titled "Open", with the filter "All types (*)" ("*" and not
-   the reference program's "*.*", which would hide the many Linux files without an extension). Each file opens in a
+2. Open (Ctrl+O) asks for one or more files in a dialog titled "Open", which starts with the file type "All types (*)" ("*" and not
+   the reference program's "*.*", which would hide the many Linux files without an extension). Behind it stand the languages, in the
+   order of the Language menu: the long name and the extensions, such as "Python file (*.py;*.pyw)"; a language without extensions, or
+   switched off in Settings › Languages, is not there. Each file opens in a
    new tab at the end; the last becomes current. A file already open (same full path) only becomes current. A file
    that does not exist is created after the question "Create new file"; a file in a missing folder, or one that
    cannot be read, gives an error. A folder opens every file in it and its subfolders, asking first above 200
@@ -142,12 +144,21 @@ to 4), and the owner's decisions.
    new tab with text in it, or one of several tabs, stays. In an opened file Enter inserts the file's first
    line ending (CR LF, CR or LF).
 3. Save (Ctrl+S) writes the file; a new file goes to Save As. A file without write permission is refused ("Save
-   Failed - File is Read-Only"), and so is Save As or Save a Copy As over such a file. Save As (Ctrl+Alt+S) uses Qt's own save dialog with the check box "Append extension"
-   (remembered, off at first); a path open in another tab is refused and that tab becomes current. Save a Copy As
+   Failed - File is Read-Only"), and so is Save As or Save a Copy As over such a file. Save As (Ctrl+Alt+S) uses Qt's own save dialog with the same file types and the tick box
+   "Append extension", see item 3a; a path open in another tab is refused and that tab becomes current. Save a Copy As
    writes the text elsewhere and leaves the tab as it was, with a check box to open the copy. Save All
    (Ctrl+Shift+S) saves every changed tab, after the question "Save All", "Are you sure you want to save all modified files?" with
    Yes (the default), Always Yes and No; it is not asked when only the current tab has changes. Always Yes never asks again. A full disk or a failed write shows an error and keeps the unsaved
    changes; where the folder allows, the old file stays whole when writing fails.
+3a. "Append extension" (on, kept) and "Save As starts with All types" in Settings › Files › Opening and saving are one setting, each
+   other's opposite, for Save As and Save a Copy As.
+   1. On, the dialog starts with the language of the file, and a name without an extension gets the first extension of the chosen type.
+      Off, it starts with All types and nothing is added. With All types nothing is ever added.
+   2. Switching it off chooses All types, switching it on the language type chosen last; choosing a language type switches it on.
+   3. Choosing another language type changes the extension that the name has into the first one of that type, in the field. All types
+      changes nothing, and nothing else changes the name. A name with only a dot in front, such as ".bashrc", has no extension to change.
+   4. A file that already has a name without an extension, such as Makefile, starts with All types, so that its name stays.
+   5. The question before writing over a file looks at the final name, with the extension that was added.
 4. Close (Ctrl+W), Close All (Ctrl+Shift+W) and Close Multiple Documents (all but active, all but pinned, all to the
    left, all to the right, all unchanged). A tab with unsaved changes asks "Save file "<file>" ?" with Yes, No and
    Cancel; when more than one file to close has unsaved changes, also "Yes to all" and "No to all". Yes on a new
@@ -156,7 +167,8 @@ to 4), and the owner's decisions.
    last leaves an empty "new <n>" tab, unless Settings › Window › Tabs says that it leaves the program.
 5. Each tab shows the file name ("&" as it is) with a state icon (read-only on disk; in light mode a red floppy
    for unsaved and a blue one for saved; in dark mode a light grey pencil for unsaved and no icon for saved, its
-   space kept so names don't shift; the icons switch at once with light and dark), a pin button and a close
+   space kept so names don't shift; the icons switch at once with light and dark; Settings › Window › Tabs has another set: a green ring with a
+   check, an orange disc with "!", a grey ring with a slash), a pin button and a close
    button. Tabs can be dragged to another place. The current tab carries a coloured bar on top and has its own background (dark
    #33363A, light #FFFFFF, where the others are #EFF0F1); the others are
    dimmer. Only the active tab and the one under the mouse show their buttons, and a pinned tab always its pin; the
@@ -315,7 +327,7 @@ to 4), and the owner's decisions.
 
 1. The Settings window follows `application-requirements.md` sections 2 to 7, 10, 12 and 19 (decision 27), built as
    shared code in `src/shared/sections_window/` that names nothing of Chrono Text.
-2. CSectionsWindow: a resizable window with the section list, the page of the chosen section, which scrolls, and a
+2. CSectionsWindow: a resizable window with the section list, wide enough for every name also with its scroll bar, the page of the chosen section, which scrolls, and a
    row of buttons with three places; its size and place are remembered. Sub-sections stand indented and their
    section opens the first one.
 3. CSettingsWindow: "<Program> - Settings", with Restore Defaults left, and OK, Apply and Cancel right, in the
@@ -341,7 +353,7 @@ to 4), and the owner's decisions.
    computer's measurements are those of the United States, else Celsius. Every group but First day of the week shows
    an example, which follows every change at once. Only the thousands separator may be empty. Two short choices behind
    a label (Currency position: Before, After) stand in one row.
-7. Appearance: how the text in the editor looks, never the program's own windows. Its sub-sections are Colors, Caret and
+7. Appearance: how the text in the editor looks, never the program's own windows. Its sub-sections are Colors, Styles, Caret and
    lines, Margins, Highlighting and Special characters; Appearance itself has no page. A change shows in every open tab
    at once.
    1. A setting whose function does not exist yet is grey, with its label: it shows its default, changes nothing and is
@@ -364,6 +376,7 @@ to 4), and the owner's decisions.
    6. In a group with labelled fields under one another the labels stand at the left and the fields start at the same
       place, whatever the language of the program (the owner, decision 77).
    7. The mouse wheel scrolls the page; it changes a number or a list only when that has the keyboard.
+   8. Styles: grey as a whole. The colors, font and size of each style, one value for all styles, and extra extensions and keywords of a language.
 8. Keyboard shortcuts: every working command with its keys, in the sub-sections File, Edit, Search, View, Encoding,
    Language (the commands of that menu), Text area, Settings, Other and Custom (see Custom texts). A sub-section without
    commands is left out, except Custom.
@@ -414,7 +427,8 @@ to 4), and the owner's decisions.
       (on); off, the keys that would do so leave one caret. The caret may go past the end of a line (off). Scroll past the last line (on).
       Copy or cut the whole line when nothing is selected (on): Paste puts such a line above the line of the caret, as a
       line of its own. Keep the selection on a right click (off); off, a right click outside it moves the caret. Drag
-      selected text with the mouse (on). Extra characters that count as part of a word (none): signs of ASCII only. Grey:
+      selected text with the mouse (on). Extra characters that count as part of a word (none): signs of ASCII only. Keep control characters out when typing (on): off,
+      Ctrl with a letter that is no command's key types that control character. Grey:
       Select between two characters, Fold commands, Inserted date and time.
    2. Indentation. Tabs: indent with a tab (the default) or spaces, the size 1 to 99 (4), and whether Backspace removes a whole
       indent (off). Per language: a list of the languages, in which each uses the general values or its own; Python and YAML
@@ -426,7 +440,9 @@ to 4), and the owner's decisions.
 12. Search, between Files and Languages. Its changes work at once.
    1. Find: start with the selected text (on); with no selection, start with the word at the caret (on); start with at most
       1024 characters (1 to 9999); search only in a selection from 1024 characters (1 to 9999); a monospaced font in the
-      fields of Find (off); highlight all matches while Find is open (on).
+      fields of Find (off); highlight all matches while Find is open (on). Ask before Replace All in All Opened Documents (on).
+      Replace stays at the replaced text and doesn't look for the next match (off). Allow searching backward with a regular expression (off).
+      How many texts "Find what" and "Replace with" remember, 0 to 30 (10). Grey: the same for Filters and Folder.
    2. Grey: Find in Files and Search on Internet.
 13. Window, between Editing and Files, with the sub-sections Tabs, and Toolbar and menus; Window itself has no page. The rules of
    item 7 hold here too, and a change works at once, also on the open tabs.
@@ -435,16 +451,17 @@ to 4), and the owner's decisions.
       Closing: a double click closes a tab (off), when both clicks were on that tab; closing the last tab leaves the program (off). Both ask
       about unsaved text as Close does. The program is left after every command to close that leaves no tab, also when the only tab
       was an empty new one; Cancel stays. It is not left when an opened file takes the place of the empty tab, or after No to "Keep non
-      existing file". Grey: Tab bar, Only the pin of pinned tabs (until the tabs have a menu that can pin), Ctrl+Tab and Preview.
+      existing file". The other set of state icons (off). Grey: the rest of Tab bar, Only the pin of pinned tabs (until the tabs have a menu that can pin), Ctrl+Tab and Preview.
    2. Toolbar and menus. Show the status bar (on), and under it the six boxes of its right click menu, always the same in both places: a
       box ticked in that menu is kept at once, one ticked here with Apply or OK. While the status bar is hidden they are
       grey, and a message brings it back for as long as the message shows, without moving the text. Only the file name in the title bar (off). Grey:
-      Toolbar, Menu bar and Side panels.
-14. Files, between Window and Search, with the sub-sections Startup, Opening and saving, New files, Backup, Recent files and Large files; Files
-   itself has no page. The rules of item 7 hold here too. Backup and Large files are grey as a whole.
+      Toolbar, Menu bar, Side panels, System tray and Sounds.
+14. Files, between Window and Search, with the sub-sections Startup, Opening and saving, New files, Backup, Recent files, Large files and File types; Files
+   itself has no page. The rules of item 7 hold here too. Backup, Large files and File types (Open with Chrono Text, for each language) are grey as a whole.
    1. Startup. Reopen the files of last time (on); under it Restore unsaved changes too (on) and Also show files that can't be reached (off), both
       grey without it. Always open a new file too (off): it becomes the current tab; an empty new tab that came back is used for it. Keep a copy of the
-      unsaved changes every 1 to 300 seconds (7).
+      unsaved changes every 1 to 300 seconds (7). The folder of the copies is shown, with a button that opens it in the file manager; it can't be changed
+      here. Grey: Keep the settings in another folder.
       1. No unsaved text is ever lost by these settings. The copies are written while the program runs, whatever the settings. With one of the first
          two off, leaving the program asks about every tab with unsaved changes as Close All does, also when the desktop asks its programs at log out;
          Cancel keeps the program open and stops the log out. The copies go only after the answers. After a crash every unsaved text comes back, also
@@ -456,7 +473,7 @@ to 4), and the owner's decisions.
       exist, as by default. Save As of a file follows it too. Changed by another program: watch the current file (the default), all open files (when the window
       gets the focus, one question at a time, and then back to the tab the user was in), or none; Reload without asking (off), never for a tab with
       unsaved changes or a deleted file; Go to the last line after it (off). Detect the encoding (on); off, a BOM, a declaration and valid UTF-8
-      still count, and anything else is ANSI. Ask before Save All (on). Grey: Dropping a folder, Sessions and workspaces.
+      still count, and anything else is ANSI. Save As starts with All types (off), see Documents, item 3a. Ask before Save All (on). Grey: Dropping a folder, Sessions and workspaces.
    3. New files. Line ending (Unix), encoding (UTF-8) and language (Normal Text) of new tabs, not of open ones. Saved under a name that tells no
       language, the file keeps it. The first line becomes the tab's name (off): for new files until they are saved, at most 60 characters,
       also as the name Save As starts with; without text in the first line it is "new <n>". Open ANSI files as UTF-8 (on): off, a file with only
@@ -466,8 +483,9 @@ to 4), and the owner's decisions.
       beginning, "...folder/notes.txt"; a file name that just fits stands alone, and of a longer one the middle gives way; at least its first character stays. Check at the start
       whether they exist (off): those that don't are forgotten.
 15. Languages, after Search. Its changes work at once.
-   1. The Language menu shows: a list of the languages with tick boxes (all on), with the buttons All and None. A language that is off only leaves
-      the menu, also the one the status bar opens: its files are still recognised and coloured, and its key still works. Normal Text can't be switched
+   1. The Language menu shows: a list of the languages with tick boxes (all on), with the buttons All and None. The list fills the height of the
+      page, and only the list scrolls. A language that is off only leaves
+      the menu, also the one the status bar opens, and the file types of Open and Save As: its files are still recognised and coloured, and its key still works. Normal Text can't be switched
       off. A letter without languages disappears. The list works with the keyboard alone: letters go to a language, Space ticks it. The
       search of Settings finds a language and brings it into view.
    2. Compact (on): a submenu for each letter. Off: all languages in one list, in the same order. A Language menu higher than the screen scrolls.
@@ -534,8 +552,9 @@ to 4), and the owner's decisions.
 1. The search mode Regular expression works for Find Next, Count, the background of the matches and every replace button, in the Perl
    syntax of Boost.Regex. `^` and `$` match at every line, whatever its line ending. "." matches no line ending, unless
    ". matches newline" is ticked. A character is one in every alphabet: in `.`, `\w`, `\b`, `[[:upper:]]` and without Match case.
-2. It only searches forward: Find Previous and Shift+Enter show a message box that says why. Backward direction and Match whole word only
-   are grey and don't count.
+2. It searches forward only: Find Previous and Shift+Enter show a message box that says why, and Backward direction is grey. With the tick in Settings ›
+   Search it goes backward too, to the last match that ends before the caret; these are the matches that Count finds. Match whole word only is grey and
+   doesn't count.
 3. "Replace with" knows `$1` to `$9`, `${10}`, `$&`, `\1`, `$+{name}`, `\n`, `\r`, `\t`, `\x{20AC}`, and `\U`, `\L`, `\u`, `\l` and `\E` for
    capitals and small letters. It is the full format of Boost: `( )` group and are not put in; `?1yes:no`, `(?1yes:no)` and
    `(?{name}yes:no)` put in one text when the group matched and the other when it did not; `\(`, `\)`, `\?` and `\:` are the signs

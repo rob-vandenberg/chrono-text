@@ -27,9 +27,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_documents.cpp 0.0.27
+// test_documents.cpp 0.1.57
 
 // --- Version history ----------------------------------------------------
+// v0.1.57: The file types of the dialogs
 // v0.0.27: The tab icons follow light and dark
 // v0.0.17: An opened file replaces a lone unchanged new tab
 // v0.0.13: The tabs and unsaved changes kept between starts
@@ -108,7 +109,6 @@ private slots:
     void aTabShowsAnAmpersandAsItIs();
     void theTabIconsFollowLightAndDark();
     void exitAsksAndCancelKeepsTheWindow();
-    void appendExtensionAddsTheFiltersFirstExtension();
     void theRecentListHoldsClosedFilesNewestFirst();
     void theRecentListKeepsTenAndSurvivesARestart();
     void theRecentCommandsOpenAndEmptyTheList();
@@ -156,8 +156,8 @@ void TestDocuments::init()
         return answer;
     });
     FileDialogs dialogs;
-    dialogs.chooseFilesToOpen = [](QWidget *, const QString &) { return QStringList(); };
-    dialogs.chooseSavePath = [this](QWidget *, const QString &title, const QString &, bool) {
+    dialogs.chooseFilesToOpen = [](QWidget *, const QString &, const std::vector<FileType> &) { return QStringList(); };
+    dialogs.chooseSavePath = [this](QWidget *, const QString &title, const QString &, bool, const SaveTypes &) {
         m_saveTitles.push_back(title);
         return SaveChoice{m_saveAnswer, m_openCopy};
     };
@@ -518,13 +518,6 @@ void TestDocuments::exitAsksAndCancelKeepsTheWindow()
     QCloseEvent accepted;
     QCoreApplication::sendEvent(m_window.get(), &accepted);
     QVERIFY(accepted.isAccepted());
-}
-
-void TestDocuments::appendExtensionAddsTheFiltersFirstExtension()
-{
-    QCOMPARE(withFilterExtension("/tmp/a", "C++ source file (*.cpp *.h)"), QString("/tmp/a.cpp"));
-    QCOMPARE(withFilterExtension("/tmp/a.txt", "C++ source file (*.cpp *.h)"), QString("/tmp/a.txt"));
-    QCOMPARE(withFilterExtension("/tmp/a", "All types (*)"), QString("/tmp/a"));
 }
 
 namespace {

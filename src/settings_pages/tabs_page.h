@@ -23,9 +23,10 @@
 class QSettings;
 
 // --- Version ------------------------------------------------------------
-// tabs_page.h 0.1.54
+// tabs_page.h 0.1.57
 
 // --- Version history ----------------------------------------------------
+// v0.1.57: The other set of state icons
 // v0.1.54: Initial release
 
 namespace chrono_text {
@@ -53,6 +54,7 @@ public:
     QCheckBox *otherButtonsBox() const { return m_otherButtons; }
     QCheckBox *doubleClickBox() const { return m_doubleClick; }
     QCheckBox *lastTabBox() const { return m_lastTab; }
+    QCheckBox *otherIconsBox() const { return m_otherIcons; }
 
 private:
     void use(const TabSettings &tabs);
@@ -69,6 +71,7 @@ private:
     QCheckBox *m_otherButtons;
     QCheckBox *m_doubleClick;
     QCheckBox *m_lastTab;
+    QCheckBox *m_otherIcons;
     bool m_isShowing = false;  // the controls are being filled
 };
 

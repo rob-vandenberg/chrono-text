@@ -17,6 +17,7 @@
 
 #pragma once
 
+#include "search/find_settings.h"
 #include "search/result_line.h"
 #include "search/search_options.h"
 
@@ -35,9 +36,10 @@ class QTabBar;
 class QToolButton;
 
 // --- Version ------------------------------------------------------------
-// find_window.h 0.1.50
+// find_window.h 0.1.57
 
 // --- Version history ----------------------------------------------------
+// v0.1.57: Replacing without a question or without going on, expressions backward, and how much is remembered
 // v0.1.50: Regular expressions
 // v0.1.49: The controls of Replace
 // v0.1.45: Initial release
@@ -74,6 +76,9 @@ public:
     // Replace and Replace All are grey for a text that may not be changed.
     void setMayReplace(bool mayReplace);
     void setMonospaced(bool isMonospaced);
+    // Takes over what Settings says: the font, how many texts the lists show, with how many are kept, and whether a regular
+    // expression can go back.
+    void setSettings(const FindSettings &shown, const FindSettings &kept);
 
     // "In selection" is grey without a selection.
     void setHasSelection(bool hasSelection);
@@ -117,6 +122,7 @@ private:
 
     QTabBar *m_tabs;
     HistoryField *m_text;
+    bool m_mayGoBackWithExpression = false;
     QLabel *m_replaceLabel;
     HistoryField *m_replacement;
     QToolButton *m_swap;

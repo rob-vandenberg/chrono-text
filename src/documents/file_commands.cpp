@@ -38,9 +38,10 @@
 #include <set>
 
 // --- Version ------------------------------------------------------------
-// file_commands.cpp 0.1.56
+// file_commands.cpp 0.1.57
 
 // --- Version history ----------------------------------------------------
+// v0.1.57: File types per language; Append extension and its setting are one
 // v0.1.56: A reload keeps the lines in view and the caret
 // v0.1.55: The settings of Files
 // v0.1.54: Closing the last tab can leave the program
@@ -132,6 +133,32 @@ QString FileCommands::suggestedPath(const Document *document) const
     return document->isNew() ? name : document->path();
 }
 
+void FileCommands::keepOne(const std::function<void(FileSettings &)> &change)
+{
+    if (m_settingsFile != nullptr) {
+        FileSettings kept = keptFileSettings(m_settingsFile);
+        change(kept);
+        keepFileSettings(*m_settingsFile, kept);
+    }
+    FileSettings settings = m_settings;
+    change(settings);
+    setSettings(settings);
+}
+
+SaveChoice FileCommands::choosePath(const Document *document, const QString &title, bool isCopy)
+{
+    SaveTypes types{.all = fileTypes(m_hiddenLanguages), .appendsExtension = m_settings.appendsExtension};
+    types.ofLanguage = fileTypeOf(types.all, document->language());
+    // A file such as Makefile or LICENSE has no extension on purpose, and gets none by itself.
+    types.startsWithAll = !document->isNew() && !QFileInfo(document->path()).fileName().contains(QLatin1Char('.'));
+    const SaveChoice choice = m_dialogs.chooseSavePath(m_window, title, suggestedPath(document), isCopy, types);
+    if (choice.appendsExtension.has_value() && *choice.appendsExtension != m_settings.appendsExtension) {
+        keepOne([&choice](FileSettings &settings) { settings.appendsExtension = *choice.appendsExtension; });
+        emit appendExtensionKept(m_settings.appendsExtension);
+    }
+    return choice;
+}
+
 Answer FileCommands::ask(const Question &question) const
 {
     return m_asker(m_window, question);
@@ -185,7 +212,7 @@ Document *FileCommands::newFile()
 
 void FileCommands::open()
 {
-    const QStringList chosen = m_dialogs.chooseFilesToOpen(m_window, startFolder());
+    const QStringList chosen = m_dialogs.chooseFilesToOpen(m_window, startFolder(), fileTypes(m_hiddenLanguages));
     if (!chosen.isEmpty())
         rememberFolder(chosen.constFirst());
     openPaths(chosen);
@@ -318,8 +345,7 @@ bool FileCommands::saveAs(Document *document)
 {
     if (document == nullptr)
         return false;
-    const QString suggested = suggestedPath(document);
-    const SaveChoice choice = m_dialogs.chooseSavePath(m_window, tr("Save As"), suggested, false);
+    const SaveChoice choice = choosePath(document, tr("Save As"), false);
     if (choice.path.isEmpty())
         return false;
     rememberFolder(choice.path);
@@ -353,8 +379,7 @@ void FileCommands::saveCopyAs(Document *document)
 {
     if (document == nullptr)
         return;
-    const QString suggested = suggestedPath(document);
-    const SaveChoice choice = m_dialogs.chooseSavePath(m_window, tr("Save a Copy As"), suggested, true);
+    const SaveChoice choice = choosePath(document, tr("Save a Copy As"), true);
     if (choice.path.isEmpty())
         return;
     rememberFolder(choice.path);
@@ -386,14 +411,7 @@ bool FileCommands::saveAll()
         if (answer == Answer::No)
             return false;
         if (answer == Answer::AlwaysYes) {
-            FileSettings settings = m_settings;
-            settings.asksBeforeSaveAll = false;
-            if (m_settingsFile != nullptr) {
-                FileSettings kept = keptFileSettings(m_settingsFile);  // changes not applied yet stay so
-                kept.asksBeforeSaveAll = false;
-                keepFileSettings(*m_settingsFile, kept);
-            }
-            setSettings(settings);
+            keepOne([](FileSettings &settings) { settings.asksBeforeSaveAll = false; });
             emit saveAllNeverAsks();
         }
     }

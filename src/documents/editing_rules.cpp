@@ -26,9 +26,10 @@
 
 
 // --- Version ------------------------------------------------------------
-// editing_rules.cpp 0.1.43
+// editing_rules.cpp 0.1.57
 
 // --- Version history ----------------------------------------------------
+// v0.1.57: Control characters
 // v0.1.43: Initial release
 
 namespace chrono_text {
@@ -45,6 +46,7 @@ const QString wholeLineKey = QStringLiteral("editor/copy-whole-line");
 const QString rightClickKey = QStringLiteral("editor/right-click-keeps-selection");
 const QString dragKey = QStringLiteral("editor/drag-selection");
 const QString wordCharactersKey = QStringLiteral("editor/extra-word-characters");
+const QString controlKey = QStringLiteral("editor/control-characters-kept-out");
 const QString generalIndentKey = QStringLiteral("editor/indent");
 const QString ownIndentsKey = QStringLiteral("editor/indent-per-language");
 
@@ -97,6 +99,7 @@ TypingRules keptTypingRules(const QSettings *settings)
         return rules;
     const auto take = [settings](const QString &key, bool &value) { value = settings->value(key, value).toBool(); };
     take(ctrlClickKey, rules.ctrlClickAddsCaret);
+    take(controlKey, rules.keepsControlCharactersOut);
     take(columnCaretsKey, rules.columnBecomesCarets);
     take(pastLineEndKey, rules.caretGoesPastLineEnd);
     take(pastLastLineKey, rules.scrollsPastLastLine);
@@ -110,6 +113,7 @@ TypingRules keptTypingRules(const QSettings *settings)
 void keepTypingRules(QSettings &settings, const TypingRules &rules)
 {
     settings.setValue(ctrlClickKey, rules.ctrlClickAddsCaret);
+    settings.setValue(controlKey, rules.keepsControlCharactersOut);
     settings.setValue(columnCaretsKey, rules.columnBecomesCarets);
     settings.setValue(pastLineEndKey, rules.caretGoesPastLineEnd);
     settings.setValue(pastLastLineKey, rules.scrollsPastLastLine);

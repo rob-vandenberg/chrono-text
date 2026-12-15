@@ -41,7 +41,7 @@ C++20, Qt 6 Widgets, built with CMake.
 15. Documents (`src/documents/`): `document.*` is one open file or new file with its own text area;
     `document_tabs.*` holds them in a tab row (`document_tab_bar.*`, which marks the current tab) above a stack of
     their text areas; `file_commands.*` does the File menu's New, Open, saves and closes with their questions;
-    `file_dialogs.*` the open and save dialogs; `document_file.*` reads and writes whole files (QSaveFile, so a
+    `file_dialogs.*` the open and save dialogs (`save_dialog.*` with "Append extension", `file_types.*` the types per language); `document_file.*` reads and writes whole files (QSaveFile, so a
     failed write leaves the old file whole where the folder allows); `questions.*` shows a question through
     CMessageBox. The questions and the file dialogs are functions the tests replace, so the tests answer without
     windows.
@@ -190,3 +190,10 @@ C++20, Qt 6 Widgets, built with CMake.
     works only while its action belongs to a widget. `letScroll()` (`src/settings/scaled_style.h`) makes a menu scroll.
 55. `ReloadPlace` (`text_place.h`) holds the caret, the selection and the view by line while a file is read again, and puts them back with a
     `TextPlaceRestorer`.
+56. `SaveDialog`: Qt changes the extension of the name when a type is chosen, and adds the default suffix in `selectedFiles()`, which its own question before
+    overwriting uses. The dialog only says when: the suffix is set in `accept()`. Qt separates patterns with a blank; `setFileTypes()` writes the ";" into the
+    list afterwards. `FileSettings::appendsExtension` is kept at once by `FileCommands::keepOne()`, as Always Yes of Save All.
+57. `ControlCharacters` types Ctrl with a letter itself when the setting allows it, only for a key that no action of the window has.
+58. Searching backward with an expression (`text_search::lastMatch()`) walks over the matches from the top, with the clock of every search, because an expression
+    can't be matched from its end.
+59. `LanguageList` is the list with tick boxes of Languages and File types. `CSettingsSection::letGroupGrow()` gives one group of a page the height that is left.

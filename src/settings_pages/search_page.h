@@ -23,9 +23,10 @@
 class QSettings;
 
 // --- Version ------------------------------------------------------------
-// search_page.h 0.1.45
+// search_page.h 0.1.57
 
 // --- Version history ----------------------------------------------------
+// v0.1.57: Replacing without a question or without going on, expressions backward, and how much is remembered
 // v0.1.45: Initial release
 
 namespace chrono_text {
@@ -52,6 +53,12 @@ public:
     QCheckBox *monospacedBox() const { return m_monospaced; }
     QCheckBox *matchesBox() const { return m_matches; }
 
+    QCheckBox *askBox() const { return m_ask; }
+    QCheckBox *stayBox() const { return m_stay; }
+    QCheckBox *expressionsBackBox() const { return m_expressionsBack; }
+    QSpinBox *textsBox() const { return m_texts; }
+    QSpinBox *replacementsBox() const { return m_replacements; }
+
 private:
     void use(const FindSettings &find);
     void take();
@@ -65,6 +72,11 @@ private:
     QSpinBox *m_searchIn;
     QCheckBox *m_monospaced;
     QCheckBox *m_matches;
+    QCheckBox *m_ask;
+    QCheckBox *m_stay;
+    QCheckBox *m_expressionsBack;
+    QSpinBox *m_texts;
+    QSpinBox *m_replacements;
     bool m_isShowing = false;  // the page itself sets its controls
 };
 

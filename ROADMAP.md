@@ -7,7 +7,7 @@ The order in which Chrono Text is built. The owner decides the order and may cha
 | 1 | The basic editor: the window, the menus with their first commands, and the complete Settings window | In progress |
 | 2 | Opening and saving (encodings, BOM, line endings, the status bar), and programming languages: the Language menu, `langs.xml`, recognising a file's language, and colouring it | Done |
 | 3 | Find and Replace: Find, Find Next, Find Previous and Replace | Done |
-| 4 | Custom texts: your own texts with a key, with variables | In progress |
+| 4 | Custom texts: your own texts with a key, with variables | Done |
 | 5 | Themes: the editor's colours from theme files, which must look the same as in the reference program | Done |
 | 6 | EOL conversion: Windows, Unix and Macintosh line endings | Done |
 | 7 | Column editing: selecting and typing in a column with Alt and the mouse (one block with step 8) | Done |
@@ -23,6 +23,6 @@ The order in which Chrono Text is built. The owner decides the order and may cha
 | 17 | User Defined Languages (`userDefineLang.xml`) | Not started |
 | 18 | Compare: comparing two files, a standard function of the editor | Not started |
 | 19 | Plugins: a way for other developers to add functions | Not started |
-| 20 | The system tray icon and sounds, with their settings | Not decided |
+| 20 | The system tray icon and sounds, with their settings | Not started |
 | 21 | Markdown support: colors in the text, and a formatted preview beside it | Not started |
 | 22 | Other window fonts, UI color themes, and more than one Chrono Text at the same time | Not started |

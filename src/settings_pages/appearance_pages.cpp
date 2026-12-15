@@ -22,12 +22,14 @@
 #include "settings_pages/highlighting_page.h"
 #include "settings_pages/margins_page.h"
 #include "settings_pages/special_characters_page.h"
+#include "settings_pages/styles_page.h"
 #include "shared/sections_window/c_settings_window.h"
 
 // --- Version ------------------------------------------------------------
-// appearance_pages.cpp 0.0.40
+// appearance_pages.cpp 0.1.57
 
 // --- Version history ----------------------------------------------------
+// v0.1.57: The sub-section Styles
 // v0.0.40: Initial release
 
 namespace chrono_text {
@@ -36,6 +38,7 @@ void addAppearancePages(CSettingsWindow &window, TextStyler &styler, QSettings &
 {
     const int appearance = window.addSection(new SettingsPage(QT_TRANSLATE_NOOP("Settings", "Appearance")));
     window.addSection(new ColorsPage(styler, settings), appearance);
+    window.addSection(new StylesPage, appearance);
     window.addSection(new CaretPage(styler, settings), appearance);
     window.addSection(new MarginsPage(styler, settings), appearance);
     window.addSection(new HighlightingPage, appearance);

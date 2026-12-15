@@ -18,6 +18,7 @@
 #include "documents/text_editing.h"
 
 #include "documents/column_editing.h"
+#include "documents/control_characters.h"
 #include "documents/document.h"
 #include "documents/document_tabs.h"
 #include "documents/mouse_rules.h"
@@ -29,9 +30,10 @@
 
 
 // --- Version ------------------------------------------------------------
-// text_editing.cpp 0.1.43
+// text_editing.cpp 0.1.57
 
 // --- Version history ----------------------------------------------------
+// v0.1.57: Control characters
 // v0.1.43: Initial release
 
 namespace chrono_text {
@@ -41,6 +43,7 @@ namespace {
 void applyTyping(ScintillaEditBase *area, const TypingRules &rules)
 {
     MouseRules::of(area)->set(rules.ctrlClickAddsCaret, rules.keepsSelectionOnRightClick);
+    ControlCharacters::of(area)->setKeptOut(rules.keepsControlCharactersOut);
     column_editing::setBecomesCarets(area, rules.columnBecomesCarets);
     area->send(SCI_SETVIRTUALSPACEOPTIONS, SCVS_RECTANGULARSELECTION | (rules.caretGoesPastLineEnd ? SCVS_USERACCESSIBLE : SCVS_NONE));
     area->send(SCI_SETENDATLASTLINE, rules.scrollsPastLastLine ? 0 : 1);

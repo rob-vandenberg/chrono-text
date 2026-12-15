@@ -23,9 +23,10 @@
 #include <array>
 
 // --- Version ------------------------------------------------------------
-// tab_settings.cpp 0.1.54
+// tab_settings.cpp 0.1.57
 
 // --- Version history ----------------------------------------------------
+// v0.1.57: The other set of state icons
 // v0.1.54: Initial release
 
 namespace chrono_text {
@@ -36,13 +37,14 @@ struct Kept {
     const char *key;
     bool TabSettings::*value;
 };
-constexpr std::array<Kept, 7> all{{{"tabs/bar-on-active", &TabSettings::hasBar},
+constexpr std::array<Kept, 8> all{{{"tabs/bar-on-active", &TabSettings::hasBar},
                                    {"tabs/others-dimmed", &TabSettings::othersAreDimmed},
                                    {"tabs/close-button", &TabSettings::hasCloseButton},
                                    {"tabs/pin-button", &TabSettings::hasPinButton},
                                    {"tabs/buttons-on-others", &TabSettings::othersHaveButtons},
                                    {"tabs/double-click-closes", &TabSettings::doubleClickCloses},
-                                   {"tabs/closing-last-leaves", &TabSettings::closingTheLastLeaves}}};
+                                   {"tabs/closing-last-leaves", &TabSettings::closingTheLastLeaves},
+                                   {"tabs/other-icons", &TabSettings::hasOtherIcons}}};
 
 } // namespace
 

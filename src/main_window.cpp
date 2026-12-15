@@ -53,9 +53,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// main_window.cpp 0.1.56
+// main_window.cpp 0.1.57
 
 // --- Version history ----------------------------------------------------
+// v0.1.57: The folder of the copies
 // v0.1.56: The settings of Languages
 // v0.1.55: The settings of Files
 // v0.1.54: The settings of Window
@@ -99,9 +100,10 @@ const QString shortTitleKey = QStringLiteral("window/title-only-file-name");
 MainWindow::MainWindow(QSettings *settings, const QString &backupFolder, QWidget *parent)
     : QMainWindow(parent)
     , m_settings(settings)
+    , m_backupFolder(backupFolder)
     , m_tabs(new chrono_text::DocumentTabs(this))
     , m_files(new chrono_text::FileCommands(m_tabs, this, chrono_text::askWithMessageBox,
-                                            chrono_text::standardFileDialogs(settings)))
+                                            chrono_text::standardFileDialogs()))
     , m_recent(new chrono_text::RecentFiles(settings, this))
 {
     setWindowIcon(QIcon(QStringLiteral(":/chrono-text.svg")));
@@ -337,6 +339,7 @@ void MainWindow::setLanguageSettings(const chrono_text::LanguageSettings &settin
 {
     m_languageSettings = settings;
     m_languageMenu->setLook(settings.hidden, settings.isCompact);
+    m_files->setHiddenLanguages(settings.hidden);
     m_styler->setSqlBackslashEscapes(settings.sqlHasBackslashEscapes);
 }
 

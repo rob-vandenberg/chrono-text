@@ -22,10 +22,13 @@
 #include <QSignalBlocker>
 #include <QWheelEvent>
 
+#include <algorithm>
+
 // --- Version ------------------------------------------------------------
-// history_field.cpp 0.1.50
+// history_field.cpp 0.1.57
 
 // --- Version history ----------------------------------------------------
+// v0.1.57: How many texts it remembers
 // v0.1.50: It tells when a text is cut off
 // v0.1.45: Initial release
 
@@ -41,7 +44,8 @@ HistoryField::HistoryField(QWidget *parent)
     constexpr int fewestLetters = 12;
     setMinimumContentsLength(fewestLetters);
     setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Fixed);
-    setMaxVisibleItems(mostTexts);
+    constexpr int seenAtOnce = 20;
+    setMaxVisibleItems(seenAtOnce);
     // Typed, pasted or dropped. The field has no rules for what it takes, so that only its length can be the reason.
     connect(lineEdit(), &QLineEdit::inputRejected, this, [this] { emit cutOff(lineEdit()->maxLength()); });
     connect(this, &QComboBox::activated, this, &HistoryField::takeFromHistory);
@@ -64,20 +68,30 @@ void HistoryField::setHistory(const QStringList &texts)
 {
     m_history.clear();
     for (const QString &text : texts) {
-        if (!text.isEmpty() && !m_history.contains(text) && m_history.size() < mostTexts)
+        if (!text.isEmpty() && !m_history.contains(text) && m_history.size() < std::max(m_shown, m_kept))
             m_history.append(text);
     }
     showHistory();
 }
 
+void HistoryField::setLimits(int shown, int kept)
+{
+    m_shown = shown;
+    m_kept = kept;
+    m_history = m_history.mid(0, std::max(m_shown, m_kept));
+    showHistory();
+}
+
 void HistoryField::remember()
 {
+    if (m_shown == 0)
+        return;
     const QString newest = text();
     if (newest.isEmpty() || (!m_history.isEmpty() && m_history.first() == newest))
         return;
     m_history.removeAll(newest);
     m_history.prepend(newest);
-    m_history = m_history.mid(0, mostTexts);
+    m_history = m_history.mid(0, std::max(m_shown, m_kept));
     showHistory();
 }
 
@@ -91,7 +105,7 @@ void HistoryField::showHistory()
     const int selected = lineEdit()->selectionStart();
     const int length = static_cast<int>(lineEdit()->selectedText().size());
     clear();
-    for (const QString &each : m_history)
+    for (const QString &each : m_history.mid(0, m_shown))
         addItem(QString(each).replace(QStringLiteral("\r\n"), QStringLiteral(" ")).replace(QLatin1Char('\n'), QLatin1Char(' '))
                     .replace(QLatin1Char('\r'), QLatin1Char(' ')));
     setCurrentIndex(-1);

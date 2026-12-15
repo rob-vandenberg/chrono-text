@@ -27,9 +27,10 @@
 
 
 // --- Version ------------------------------------------------------------
-// typing_page.cpp 0.1.43
+// typing_page.cpp 0.1.57
 
 // --- Version history ----------------------------------------------------
+// v0.1.57: Control characters
 // v0.1.43: Initial release
 
 namespace chrono_text {
@@ -56,6 +57,8 @@ TypingPage::TypingPage(TextEditing &editing, QSettings &settings)
     m_word->setMaxLength(TypingRules::mostWordCharacters);
     // Letters and signs outside ASCII belong to a word or not by their own kind; the text area can't be told otherwise.
     m_word->setValidator(new QRegularExpressionValidator(QRegularExpression(QStringLiteral("[!-~]*")), m_word));
+    QVBoxLayout *control = group(QT_TRANSLATE_NOOP("Settings", "Control characters"));
+    m_control = tick(control, QT_TRANSLATE_NOOP("Settings", "Keep control characters out when typing"));
     constexpr int signWidth = 40;
     QVBoxLayout *between = group(QT_TRANSLATE_NOOP("Settings", "Select between two characters"));
     for (const auto &[label, sign] : {std::pair(QT_TRANSLATE_NOOP("Settings", "Opening character:"), "("),
@@ -71,7 +74,7 @@ TypingPage::TypingPage(TextEditing &editing, QSettings &settings)
         comesLater(each);
 
     use(m_saved);
-    for (QCheckBox *box : {m_ctrlClick, m_columnCarets, m_pastLineEnd, m_pastLastLine, m_wholeLine, m_rightClick, m_drag})
+    for (QCheckBox *box : {m_ctrlClick, m_columnCarets, m_pastLineEnd, m_pastLastLine, m_wholeLine, m_rightClick, m_drag, m_control})
         connect(box, &QCheckBox::toggled, this, &TypingPage::take);
     connect(m_word, &QLineEdit::textChanged, this, &TypingPage::take);
 }
@@ -108,6 +111,7 @@ void TypingPage::use(const TypingRules &rules)
     m_rightClick->setChecked(rules.keepsSelectionOnRightClick);
     m_drag->setChecked(rules.dragsSelection);
     m_word->setText(rules.extraWordCharacters);
+    m_control->setChecked(rules.keepsControlCharactersOut);
     m_isShowing = false;
     take();
 }
@@ -117,7 +121,7 @@ void TypingPage::take()
     if (m_isShowing)
         return;
     m_editing.setTyping({m_ctrlClick->isChecked(), m_columnCarets->isChecked(), m_pastLineEnd->isChecked(), m_pastLastLine->isChecked(),
-                         m_wholeLine->isChecked(), m_rightClick->isChecked(), m_drag->isChecked(), m_word->text()});
+                         m_wholeLine->isChecked(), m_rightClick->isChecked(), m_drag->isChecked(), m_word->text(), m_control->isChecked()});
     emit changed();
 }
 

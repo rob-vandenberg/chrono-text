@@ -41,9 +41,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_settings_search.cpp 0.1.56
+// test_settings_search.cpp 0.1.57
 
 // --- Version history ----------------------------------------------------
+// v0.1.57: The sub-sections Styles and File types
 // v0.1.56: The sections Languages and Printing
 // v0.1.55: The section Files
 // v0.1.54: The section Window
@@ -186,6 +187,7 @@ void TestSettingsSearch::theFieldStandsAboveTheListAndIsAsWide()
         QCOMPARE(field->x(), list->x());
         QTRY_COMPARE(list->y() - field->geometry().bottom() - 1, chrono_text::scaledSize(12));
         QCOMPARE(field->y(), chrono_text::scaledSize(12));
+        QTest::qWait(50);  // the list measures its names once it has the new font
         const int width = list->width();
         type("Theme");  // the longest name is hidden now
         QCOMPARE(list->width(), width);
@@ -195,14 +197,14 @@ void TestSettingsSearch::theFieldStandsAboveTheListAndIsAsWide()
 
 void TestSettingsSearch::typingLeavesTheSectionsThatMatchAndEmptyingBringsThemBack()
 {
-    const QStringList all{"General", "Localization", "Appearance", "Colors", "Caret and lines", "Margins", "Highlighting", "Special characters", "Editing", "Typing and selecting", "Indentation", "Auto-Completion", "Window", "Tabs", "Toolbar and menus", "Files", "Startup", "Opening and saving", "New files", "Backup", "Recent files", "Large files", "Search", "Languages", "Printing", "Keyboard shortcuts", "File", "Edit", "Search", "View", "Encoding", "Language",
+    const QStringList all{"General", "Localization", "Appearance", "Colors", "Styles", "Caret and lines", "Margins", "Highlighting", "Special characters", "Editing", "Typing and selecting", "Indentation", "Auto-Completion", "Window", "Tabs", "Toolbar and menus", "Files", "Startup", "Opening and saving", "New files", "Backup", "Recent files", "Large files", "File types", "Search", "Languages", "Printing", "Keyboard shortcuts", "File", "Edit", "Search", "View", "Encoding", "Language",
                           "Text area", "Settings", "Other", "Custom"};
     QCOMPARE(rows(*m_window), all);
     type("cURRENCY");
     QCOMPARE(rows(*m_window), QStringList({"Localization"}));
     QCOMPARE(m_window->currentSection(), 1);
     type("appearance");  // by its name, with nothing to mark
-    QCOMPARE(rows(*m_window), QStringList({"Appearance", "Colors", "Caret and lines", "Margins", "Highlighting", "Special characters"}));
+    QCOMPARE(rows(*m_window), QStringList({"Appearance", "Colors", "Styles", "Caret and lines", "Margins", "Highlighting", "Special characters"}));
     type("Zenburn");  // an item of a dropdown
     QCOMPARE(rows(*m_window), QStringList({"Appearance", "Colors"}));
     QCOMPARE(m_window->currentSection(), 3);
@@ -277,7 +279,7 @@ void TestSettingsSearch::escEmptiesTheFieldAndThenClosesTheWindow()
 
 void TestSettingsSearch::theArrowsMoveBetweenTheSectionsThatAreLeft()
 {
-    type("system");  // General (Follow the system) and Localization
+    type("follow the system");  // General and Localization
     QCOMPARE(rows(*m_window), QStringList({"General", "Localization"}));
     QCOMPARE(m_window->currentSection(), 0);
     QTest::keyClick(m_window->searchField(), Qt::Key_Down);
@@ -286,7 +288,7 @@ void TestSettingsSearch::theArrowsMoveBetweenTheSectionsThatAreLeft()
     QCOMPARE(m_window->currentSection(), 1);
     QTest::keyClick(m_window->searchField(), Qt::Key_PageUp);
     QCOMPARE(m_window->currentSection(), 0);
-    QCOMPARE(m_window->searchField()->text(), QString("system"));
+    QCOMPARE(m_window->searchField()->text(), QString("follow the system"));
 }
 
 void TestSettingsSearch::theWordsAreMarkedWhereTheyStand()

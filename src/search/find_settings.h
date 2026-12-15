@@ -20,9 +20,10 @@
 class QSettings;
 
 // --- Version ------------------------------------------------------------
-// find_settings.h 0.1.45
+// find_settings.h 0.1.57
 
 // --- Version history ----------------------------------------------------
+// v0.1.57: Replacing without a question or without going on, expressions backward, and how much is remembered
 // v0.1.45: Initial release
 
 namespace chrono_text {
@@ -31,6 +32,7 @@ namespace chrono_text {
 struct FindSettings {
     static constexpr int fewestCharacters = 1;
     static constexpr int mostCharacters = 9999;
+    static constexpr int mostRemembered = 30;
 
     bool startsWithSelection = true;
     bool startsWithWord = true;       // the word at the caret, when nothing is selected
@@ -38,6 +40,11 @@ struct FindSettings {
     int selectionToSearchIn = 1024;   // characters: from here on, a selection is searched in by itself
     bool isMonospaced = false;        // the font of the fields
     bool showsAllMatches = true;      // a background for every match, while the window is open
+    bool asksBeforeReplacingInAll = true;  // in all opened documents
+    bool staysAfterReplace = false;        // instead of going to the next match
+    bool searchesExpressionsBackward = false;
+    int rememberedTexts = 10;         // of Find what; 0: none
+    int rememberedReplacements = 10;  // of Replace with
     bool operator==(const FindSettings &) const = default;
 };
 

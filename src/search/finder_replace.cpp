@@ -30,9 +30,10 @@
 #include <Scintilla.h>
 
 // --- Version ------------------------------------------------------------
-// finder_replace.cpp 0.1.52
+// finder_replace.cpp 0.1.57
 
 // --- Version history ----------------------------------------------------
+// v0.1.57: Replacing without a question or without going on; backward with a regular expression
 // v0.1.52: Whether a text may change comes from its document
 // v0.1.50: Regular expressions
 // v0.1.49: Initial release
@@ -143,12 +144,19 @@ void Finder::replace()
         text_replace::replaceOne(text, selected, replacement);
         putIn = {selected.start, selected.start + replacement.size()};
         text->send(SCI_SETEMPTYSELECTION, static_cast<Scintilla::uptr_t>(isBackward ? putIn.start : putIn.end));
+        if (m_findSettings.staysAfterReplace) {
+            m_replacedArea = text;
+            m_replaced = isBackward ? putIn.start : putIn.end;
+            text_search::select(text, {m_replaced, m_replaced});
+            showResult(ResultLine::Kind::Information, tr("Replace: 1 occurrence was replaced."));
+            return;
+        }
     }
     bool isAround = false;
     std::optional<Range> match;
     bool isGivenUp = false;
     try {
-        match = nextMatch(text, query, isBackward, !isReplacing && !text_search::hasSelection(text) && !isAtEmptyMatch(text), isAround);
+        match = nextMatch(text, query, isBackward, !isReplacing && mayBeEmptyHere(text), isAround);
     } catch (const text_search::TakesTooLong &) {
         isGivenUp = true;
     }
@@ -220,7 +228,7 @@ void Finder::replaceInAll()
                             .text = tr("Are you sure you want to replace all occurrences in all open documents?"),
                             .answers = {Answer::Yes, Answer::No},
                             .defaultAnswer = Answer::No};
-    if (m_asker(m_window, question) != Answer::Yes)
+    if (m_findSettings.asksBeforeReplacingInAll && m_asker(m_window, question) != Answer::Yes)
         return;
     const WaitCursor cursor(true);
     qint64 replaced = 0;

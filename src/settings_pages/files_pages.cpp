@@ -20,6 +20,7 @@
 #include "documents/file_commands.h"
 #include "main_window.h"
 #include "settings_pages/backup_page.h"
+#include "settings_pages/file_types_page.h"
 #include "settings_pages/large_files_page.h"
 #include "settings_pages/new_files_page.h"
 #include "settings_pages/opening_page.h"
@@ -28,9 +29,10 @@
 #include "shared/sections_window/c_settings_window.h"
 
 // --- Version ------------------------------------------------------------
-// files_pages.cpp 0.1.55
+// files_pages.cpp 0.1.57
 
 // --- Version history ----------------------------------------------------
+// v0.1.57: The sub-section File types; the folder of the copies
 // v0.1.55: Initial release
 
 namespace chrono_text {
@@ -39,12 +41,13 @@ void addFilesPages(CSettingsWindow &window, MainWindow &mainWindow, QSettings &s
 {
     FileCommands &files = *mainWindow.fileCommands();
     const int section = window.addSection(new SettingsPage(QT_TRANSLATE_NOOP("Settings", "Files")));
-    window.addSection(new StartupPage(files, settings), section);
+    window.addSection(new StartupPage(files, settings, mainWindow.backupFolder()), section);
     window.addSection(new OpeningPage(files, settings), section);
     window.addSection(new NewFilesPage(files, settings), section);
     window.addSection(new BackupPage, section);
     window.addSection(new RecentFilesPage(files, settings, *mainWindow.recentFiles()), section);
     window.addSection(new LargeFilesPage, section);
+    window.addSection(new FileTypesPage, section);
 }
 
 } // namespace chrono_text
