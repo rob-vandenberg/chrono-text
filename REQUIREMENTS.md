@@ -82,7 +82,8 @@ The detailed features are worked out with the owner in brainstorms, and added he
    becomes "Move to Trash"; "Read-Only Attribute in Windows" becomes "Read-Only Permission", which changes the file's
    write permission; the browsers Edge and IE are left out. The item that names the reference program names Chrono
    Text instead.
-3. The recent files list and "Restore Recent Closed File" are not in the File menu yet.
+3. The recent files list and its commands are in the File menu just above Exit, while the list is not empty (see
+   Documents and tabs).
 4. An item whose behaviour is not built yet is shown greyed out (the owner, 14 December 2026). An item whose behaviour
    already works is enabled (the owner, 14 December 2026): File › Exit, and the items the text area already does by
    itself: Edit › Undo, Redo, Cut, Copy, Paste, Delete, Select All, Convert Case to › UPPERCASE and lowercase, and
@@ -125,6 +126,18 @@ encodings come (step 2, stage 4), files are read and written as UTF-8.
    top; the others are dimmer.
 6. Exit asks about every unsaved document, as Close All does, and Cancel keeps the window open. (Stage 3 replaces
    this with remembering the tabs, decision 12.)
+7. The recent files list (02a section 8): the files closed most recently, newest first, at most 10, each once; an
+   open file is never in it, and a file saved under a new name puts its old path in it. It is kept between starts.
+   While it is not empty the File menu shows it just above Exit: the entries "&1: <path>" to "1&0: <path>", then
+   Restore Recent Closed File (Ctrl+Shift+T, opens the top entry), Open All Recent Files and Empty Recent Files List.
+   An entry opens its file as Open does.
+8. A file changed or deleted by another program (02a section 9): the current file is checked when its tab becomes
+   current and when the window gets the focus back. Changed: the question "Reload" (with No as the default when the
+   tab has unsaved changes); Yes reads the file again, No keeps the tab's text as unsaved changes. Deleted: the
+   question "Keep non existing file"; Yes keeps it as unsaved changes, No closes the tab. Each change asks once.
+   Reload from Disk (Ctrl+R) reads the current file again, asking first only when it has unsaved changes.
+9. Files and folders given at start open as Open opens them (decision 20); a second start hands them to the running
+   window, which opens them and comes to the front. Arguments that start with "-" are options, not files.
 
 ### Keys of the text area
 
@@ -155,5 +168,6 @@ it. Commands are named by their Scintilla names.
 5. The bracket, slash and backslash keys are those of the US layout; with Shift they work whichever character the
    key then gives.
 6. Ctrl+Shift+Up and Ctrl+Shift+Down belong to the menu (Move Up and Move Down Current Line); Ctrl+Shift+T belongs to
-   File › Restore Recent Closed File. While those items are not built, the keys do nothing.
+   File › Restore Recent Closed File, which works while the recent files list is not empty. While Move Up and Move
+   Down are not built, their keys do nothing.
 7. The user can change these keys later; the table is the default.

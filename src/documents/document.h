@@ -18,6 +18,7 @@
 #pragma once
 
 #include <QByteArray>
+#include <QDateTime>
 #include <QObject>
 #include <QString>
 
@@ -25,9 +26,10 @@ class ScintillaEditBase;
 class QWidget;
 
 // --- Version ------------------------------------------------------------
-// document.h 0.0.11
+// document.h 0.0.12
 
 // --- Version history ----------------------------------------------------
+// v0.0.12: What the file on disk was when last read or written, to see changes by other programs
 // v0.0.11: Initial release
 
 namespace chrono_text {
@@ -74,6 +76,12 @@ public:
     // After a save: the text equals the file.
     void markSaved();
 
+    // How the file on disk stands against when it was last read or written here.
+    enum class DiskState { Same, Changed, Missing };
+    DiskState diskState() const;
+    // The file on disk as it is now becomes the one known: after reading, writing, or the user's answer.
+    void rememberDiskState();
+
 signals:
     // The name, the path, the pin or the unsaved state changed.
     void stateChanged();
@@ -84,6 +92,9 @@ private:
     int m_newNumber = 0;
     bool m_pinned = false;
     bool m_markedUnsaved = false;
+    bool m_knownMissing = false;
+    QDateTime m_knownModified;
+    qint64 m_knownSize = -1;
 };
 
 } // namespace chrono_text

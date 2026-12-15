@@ -5,14 +5,17 @@
 #include "toolbar_icon.h"
 
 #include <QApplication>
+#include <QDir>
+#include <QFileInfo>
 #include <QFont>
 #include <QFontDatabase>
 #include <QTranslator>
 
 // --- Version ------------------------------------------------------------
-// application_setup.cpp 0.0.6
+// application_setup.cpp 0.0.12
 
 // --- Version history ----------------------------------------------------
+// v0.0.12: filesAsked: the files given at start
 // v0.0.6: The program's fonts, Noto Sans 10pt, the message boxes' scaling and icons, and the theme asked with --dark or --light; the language comes from
 //         Appearance
 // v0.0.5: Initial release: the names, the settings' place and the language
@@ -76,4 +79,14 @@ std::optional<chrono_text::Theme> themeAsked(const QStringList &arguments)
             asked = chrono_text::Theme::Light;
     }
     return asked;
+}
+
+QStringList filesAsked(const QStringList &arguments)
+{
+    QStringList files;
+    for (const QString &each : arguments.mid(1)) {
+        if (!each.startsWith(QLatin1Char('-')))
+            files.append(QDir::cleanPath(QFileInfo(each).absoluteFilePath()));
+    }
+    return files;
 }

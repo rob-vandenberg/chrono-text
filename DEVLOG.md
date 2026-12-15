@@ -56,3 +56,9 @@ Keys of the UI scaling: Ctrl+Alt++ (or Ctrl+Alt+=) and Ctrl+Alt+- change the sca
 Documents in tabs: New, Open, Save, Save As, Save a Copy As, Save All, Close, Close All and the Close Multiple
 commands, with the save question (three and five buttons), the tab icons, pin and close buttons, and the window title
 with the full path. Files are read and written as UTF-8 until the encodings come.
+
+## 0.0.12 (15 December 2026)
+
+The recent files list in the File menu (with Restore Recent Closed File, Open All Recent Files and Empty Recent Files
+List), the questions for a file changed or deleted by another program, Reload from Disk, and the files given at start,
+also handed over by a second start.

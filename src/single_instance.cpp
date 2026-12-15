@@ -20,11 +20,15 @@
 #include <QCryptographicHash>
 #include <QLocalSocket>
 #include <QStandardPaths>
+#include <QUrl>
+
+#include <memory>
 
 // --- Version ------------------------------------------------------------
-// single_instance.cpp 0.0.7
+// single_instance.cpp 0.0.12
 
 // --- Version history ----------------------------------------------------
+// v0.0.12: A later start hands over the files it was given, one line each, before "show"
 // v0.0.7: Copied from Chrono IP Scanner 0.0.2
 
 namespace chrono_text {
@@ -32,6 +36,7 @@ namespace chrono_text {
 namespace {
 
 const QByteArray showWord = QByteArrayLiteral("show");
+const QByteArray openWord = QByteArrayLiteral("open");
 constexpr int waitMilliseconds = 1000;
 
 } // namespace
@@ -43,16 +48,24 @@ SingleInstance::SingleInstance(const QString& name, QObject* parent)
 {
     connect(m_server, &QLocalServer::newConnection, this, [this] {
         while (QLocalSocket* socket = m_server->nextPendingConnection()) {
-            connect(socket, &QLocalSocket::readyRead, this, [this, socket] {
-                if (!socket->canReadLine()) {
+            auto files = std::make_shared<QStringList>();
+            connect(socket, &QLocalSocket::readyRead, this, [this, socket, files] {
+                while (socket->canReadLine()) {
+                    const QByteArray line = socket->readLine().trimmed();
+                    if (line.startsWith(openWord)) {
+                        // Percent-encoded, so a path with any character fits on one line.
+                        files->append(QUrl::fromPercentEncoding(line.mid(openWord.size()).trimmed()));
+                        continue;
+                    }
+                    if (line.startsWith(showWord)) {
+                        if (!files->isEmpty())
+                            emit openRequested(*files);
+                        emit showRequested(line.mid(showWord.size()).trimmed());
+                    }
+                    // Hanging up tells the later start the message arrived.
+                    socket->disconnectFromServer();
                     return;
                 }
-                const QByteArray line = socket->readLine().trimmed();
-                if (line.startsWith(showWord)) {
-                    emit showRequested(line.mid(showWord.size()).trimmed());
-                }
-                // Hanging up tells the later start the message arrived.
-                socket->disconnectFromServer();
             });
             connect(socket, &QLocalSocket::disconnected, socket, &QObject::deleteLater);
         }
@@ -67,11 +80,13 @@ QString SingleInstance::defaultName()
            + QString::fromLatin1(QCryptographicHash::hash(home, QCryptographicHash::Sha256).toHex().left(16));
 }
 
-bool SingleInstance::becomeTheOnlyOne(const QByteArray& activationToken)
+bool SingleInstance::becomeTheOnlyOne(const QByteArray& activationToken, const QStringList& files)
 {
     QLocalSocket other;
     other.connectToServer(m_name);
     if (other.waitForConnected(waitMilliseconds)) {
+        for (const QString& file : files)
+            other.write(openWord + ' ' + QUrl::toPercentEncoding(file) + '\n');
         other.write(showWord + ' ' + activationToken + '\n');
         other.waitForBytesWritten(waitMilliseconds);
         // The running one hangs up once it has read the message; only then does this start end.

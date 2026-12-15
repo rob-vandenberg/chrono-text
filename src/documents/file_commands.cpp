@@ -33,9 +33,10 @@
 #include <set>
 
 // --- Version ------------------------------------------------------------
-// file_commands.cpp 0.0.11
+// file_commands.cpp 0.0.12
 
 // --- Version history ----------------------------------------------------
+// v0.0.12: Files changed or deleted on disk, Reload from Disk; a file saved under a new name leaves the recent list
 // v0.0.11: Initial release
 
 namespace chrono_text {
@@ -187,6 +188,7 @@ Document *FileCommands::openPath(const QString &path)
     Document *document = m_tabs->createDocument();
     document->setPath(file);
     document->setTextFromFile(bytes);
+    document->rememberDiskState();
     m_tabs->append(document);
     m_tabs->setCurrent(document);
     document->textArea()->setFocus();
@@ -231,6 +233,7 @@ bool FileCommands::save(Document *document)
     if (refusedAsReadOnly(document->path()) || !write(document, document->path()))
         return false;
     document->markSaved();
+    document->rememberDiskState();
     return true;
 }
 
@@ -254,8 +257,10 @@ bool FileCommands::saveAs(Document *document)
     const QString oldPath = document->isNew() ? QString() : document->path();
     document->setPath(file);
     document->markSaved();
+    document->rememberDiskState();
     if (!oldPath.isEmpty() && oldPath != file)
         emit fileClosed(oldPath);
+    emit fileOpened(file);
     return true;
 }
 
@@ -422,6 +427,88 @@ bool FileCommands::closeAllUnchanged()
     if (unchanged.size() == 1 && m_tabs->count() == 1 && unchanged.front()->isEmptyUnchangedNew())
         return true;
     return closeDocuments(unchanged, false);
+}
+
+bool FileCommands::askToReload(Document *document) const
+{
+    Question question;
+    question.title = tr("Reload");
+    question.answers = {Answer::Yes, Answer::No};
+    if (document->isUnsaved()) {
+        question.text = tr("\"%1\"\n\nThis file has been modified by another program.\n"
+                           "Do you want to reload it and lose the changes made in Chrono Text?").arg(document->path());
+        question.defaultAnswer = Answer::No;
+    } else {
+        question.text = tr("\"%1\"\n\nThis file has been modified by another program.\nDo you want to reload it?")
+                            .arg(document->path());
+        question.defaultAnswer = Answer::Yes;
+    }
+    return ask(question) == Answer::Yes;
+}
+
+bool FileCommands::reload(Document *document)
+{
+    QByteArray bytes;
+    if (!readWholeFile(document->path(), bytes)) {
+        // This change is answered: the tab keeps its text, which now differs from the file, and is not asked again.
+        document->rememberDiskState();
+        document->markUnsaved();
+        showError(tr("ERROR"), tr("Cannot open file \"%1\".").arg(document->path()));
+        return false;
+    }
+    document->setTextFromFile(bytes);
+    document->rememberDiskState();
+    return true;
+}
+
+void FileCommands::checkCurrentOnDisk()
+{
+    Document *document = m_tabs->current();
+    if (m_checkingDisk || document == nullptr)
+        return;
+    const Document::DiskState state = document->diskState();
+    if (state == Document::DiskState::Same)
+        return;
+    m_checkingDisk = true;
+    if (state == Document::DiskState::Missing) {
+        Question keep;
+        keep.title = tr("Keep non existing file");
+        keep.text = tr("The file \"%1\" doesn't exist anymore.\nKeep this file in editor?").arg(document->path());
+        keep.answers = {Answer::Yes, Answer::No};
+        keep.defaultAnswer = Answer::Yes;
+        if (ask(keep) == Answer::Yes) {
+            document->rememberDiskState();
+            document->markUnsaved();  // so it can be saved again
+        } else {
+            m_tabs->remove(document);
+            if (m_tabs->count() == 0)
+                newFile();
+        }
+    } else if (askToReload(document)) {
+        reload(document);
+    } else {
+        document->rememberDiskState();
+        document->markUnsaved();  // saving it writes this version over the other program's
+    }
+    m_checkingDisk = false;
+}
+
+void FileCommands::reloadFromDisk(Document *document)
+{
+    if (document == nullptr || document->isNew() || m_checkingDisk)
+        return;
+    if (!QFileInfo::exists(document->path())) {
+        // Not asked about yet: the question "Keep non existing file"; kept already: there is nothing to read.
+        if (document->diskState() == Document::DiskState::Missing)
+            checkCurrentOnDisk();
+        else
+            showError(tr("ERROR"), tr("Cannot open file \"%1\".").arg(document->path()));
+        return;
+    }
+    m_checkingDisk = true;
+    if (!document->isUnsaved() || askToReload(document))
+        reload(document);
+    m_checkingDisk = false;
 }
 
 bool FileCommands::closeForExit()

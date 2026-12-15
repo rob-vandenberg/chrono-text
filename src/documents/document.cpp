@@ -26,9 +26,10 @@
 #include <QFileInfo>
 
 // --- Version ------------------------------------------------------------
-// document.cpp 0.0.11
+// document.cpp 0.0.12
 
 // --- Version history ----------------------------------------------------
+// v0.0.12: The file's state on disk
 // v0.0.11: Initial release
 
 namespace chrono_text {
@@ -154,6 +155,26 @@ void Document::markSaved()
     m_markedUnsaved = false;
     m_textArea->send(SCI_SETSAVEPOINT);
     emit stateChanged();
+}
+
+Document::DiskState Document::diskState() const
+{
+    if (isNew())
+        return DiskState::Same;
+    const QFileInfo file(m_path);
+    if (!file.exists())
+        return m_knownMissing ? DiskState::Same : DiskState::Missing;
+    if (m_knownMissing || file.lastModified() != m_knownModified || file.size() != m_knownSize)
+        return DiskState::Changed;
+    return DiskState::Same;
+}
+
+void Document::rememberDiskState()
+{
+    const QFileInfo file(m_path);
+    m_knownMissing = !file.exists();
+    m_knownModified = file.lastModified();
+    m_knownSize = file.size();
 }
 
 } // namespace chrono_text

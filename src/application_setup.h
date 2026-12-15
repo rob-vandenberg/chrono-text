@@ -7,9 +7,10 @@
 #include <optional>
 
 // --- Version ------------------------------------------------------------
-// application_setup.h 0.0.6
+// application_setup.h 0.0.12
 
 // --- Version history ----------------------------------------------------
+// v0.0.12: filesAsked: the files given at start
 // v0.0.6: The program's fonts, Noto Sans 10pt, and the theme asked with --dark or --light; the language comes from
 //         Appearance
 // v0.0.5: Initial release: the names, the settings' place and the language
@@ -23,3 +24,7 @@ QStringList ownArguments(int argc, char *argv[]);
 
 // The theme of this run when --dark or --light was given; the stored theme does not change.
 std::optional<chrono_text::Theme> themeAsked(const QStringList &arguments);
+
+// The files and folders given at start, as full paths: every argument after the program's name that is not an option
+// (an option starts with "-").
+QStringList filesAsked(const QStringList &arguments);

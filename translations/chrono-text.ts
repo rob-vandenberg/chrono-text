@@ -22,7 +22,7 @@
 <context>
     <name>Documents</name>
     <message>
-        <location filename="../src/documents/document.cpp" line="+87"/>
+        <location filename="../src/documents/document.cpp" line="+88"/>
         <source>new %1</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1014,7 +1014,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/menus/file_menu.cpp" line="+13"/>
+        <location filename="../src/menus/file_menu.cpp" line="+14"/>
         <source>&amp;File</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1888,6 +1888,21 @@
         <source>About</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <location filename="../src/documents/recent_files_menu.cpp" line="+67"/>
+        <source>Restore Recent Closed File</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Open All Recent Files</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Empty Recent Files List</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>QMessageBox</name>
@@ -1953,7 +1968,7 @@
 <context>
     <name>chrono_text::FileCommands</name>
     <message>
-        <location filename="../src/documents/file_commands.cpp" line="+142"/>
+        <location filename="../src/documents/file_commands.cpp" line="+143"/>
         <source>Amount of files to open is too large</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1992,18 +2007,20 @@ Folder &quot;%2&quot; doesn&apos;t exist.</source>
     </message>
     <message>
         <location line="+6"/>
-        <location line="+59"/>
-        <location line="+24"/>
+        <location line="+65"/>
+        <location line="+27"/>
+        <location line="+176"/>
         <source>ERROR</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-83"/>
+        <location line="-268"/>
+        <location line="+268"/>
         <source>Cannot open file &quot;%1&quot;.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+19"/>
+        <location line="-248"/>
         <location line="+4"/>
         <source>Save failed</source>
         <translation type="unfinished"></translation>
@@ -2020,7 +2037,7 @@ It seems there&apos;s not enough space on disk to save file. Your file is not sa
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+15"/>
+        <location line="+11"/>
         <source>Save Failed - File is Read-Only</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2032,13 +2049,13 @@ Please remove read-only then save your file.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+15"/>
+        <location line="+24"/>
         <source>Save As</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+5"/>
-        <location line="+24"/>
+        <location line="+27"/>
         <source>The file is already opened in Chrono Text.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2048,13 +2065,45 @@ Please remove read-only then save your file.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+48"/>
+        <location line="+50"/>
         <source>Save</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+1"/>
         <source>Save file &quot;%1&quot; ?</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+112"/>
+        <source>Reload</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>&quot;%1&quot;
+
+This file has been modified by another program.
+Do you want to reload it and lose the changes made in Chrono Text?</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>&quot;%1&quot;
+
+This file has been modified by another program.
+Do you want to reload it?</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+30"/>
+        <source>Keep non existing file</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>The file &quot;%1&quot; doesn&apos;t exist anymore.
+Keep this file in editor?</source>
         <translation type="unfinished"></translation>
     </message>
 </context>

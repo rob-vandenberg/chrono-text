@@ -1,9 +1,10 @@
 #include "menus.h"
 
 // --- Version ------------------------------------------------------------
-// file_menu.cpp 0.0.11
+// file_menu.cpp 0.0.12
 
 // --- Version history ----------------------------------------------------
+// v0.0.12: Reload from Disk has its command
 // v0.0.11: New, Open, the saves and the closes have their commands
 // v0.0.5: Every text is marked for translation
 // v0.0.2: Initial release
@@ -20,7 +21,7 @@ const MenuDefinition &fileMenu()
         {1, QT_TRANSLATE_NOOP("Menu", "Folder as Workspace")},
         {0, QT_TRANSLATE_NOOP("Menu", "Open in &Default Viewer")},
         {0, QT_TRANSLATE_NOOP("Menu", "Open Folder as &Workspace...")},
-        {0, QT_TRANSLATE_NOOP("Menu", "Re&load from Disk"), "Ctrl+R"},
+        {0, QT_TRANSLATE_NOOP("Menu", "Re&load from Disk"), "Ctrl+R", Command::ReloadFromDisk},
         {0, QT_TRANSLATE_NOOP("Menu", "&Save"), "Ctrl+S", Command::Save},
         {0, QT_TRANSLATE_NOOP("Menu", "Save &As..."), "Ctrl+Alt+S", Command::SaveAs},
         {0, QT_TRANSLATE_NOOP("Menu", "Save a Cop&y As..."), "", Command::SaveCopyAs},

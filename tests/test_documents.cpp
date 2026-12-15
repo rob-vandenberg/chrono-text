@@ -3,6 +3,9 @@
 #include "documents/document_tabs.h"
 #include "documents/file_commands.h"
 #include "documents/file_dialogs.h"
+#include "documents/recent_files.h"
+#include "documents/recent_files_menu.h"
+#include "application_setup.h"
 #include "main_window.h"
 
 #include <ScintillaEditBase.h>
@@ -11,6 +14,8 @@
 #include <QCloseEvent>
 #include <QDir>
 #include <QFile>
+#include <QSettings>
+#include <QAction>
 #include <QTemporaryDir>
 #include <QtTest>
 
@@ -18,9 +23,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_documents.cpp 0.0.11
+// test_documents.cpp 0.0.12
 
 // --- Version history ----------------------------------------------------
+// v0.0.12: The recent files list, files changed or deleted on disk, Reload from Disk, the files given at start
 // v0.0.11: Initial release
 
 using namespace chrono_text;
@@ -94,6 +100,15 @@ private slots:
     void aTabShowsAnAmpersandAsItIs();
     void exitAsksAndCancelKeepsTheWindow();
     void appendExtensionAddsTheFiltersFirstExtension();
+    void theRecentListHoldsClosedFilesNewestFirst();
+    void theRecentListKeepsTenAndSurvivesARestart();
+    void theRecentCommandsOpenAndEmptyTheList();
+    void aFileChangedOnDiskIsReloadedAfterAsking();
+    void aChangedFileWithUnsavedChangesDefaultsToNo();
+    void aDeletedFileCanBeKeptOrClosed();
+    void aChangedFileThatCannotBeReadIsAskedOnce();
+    void reloadFromDiskAsksOnlyWithUnsavedChanges();
+    void theFilesGivenAtStartAreFullPathsWithoutOptions();
 
 private:
     QString path(const QString &name) const { return m_folder->filePath(name); }
@@ -437,6 +452,170 @@ void TestDocuments::appendExtensionAddsTheFiltersFirstExtension()
     QCOMPARE(withFilterExtension("/tmp/a", "C++ source file (*.cpp *.h)"), QString("/tmp/a.cpp"));
     QCOMPARE(withFilterExtension("/tmp/a.txt", "C++ source file (*.cpp *.h)"), QString("/tmp/a.txt"));
     QCOMPARE(withFilterExtension("/tmp/a", "All types (*)"), QString("/tmp/a"));
+}
+
+namespace {
+
+// Another program writes the file: new content, and a time the file did not have before.
+void changeOnDisk(const QString &path, const QByteArray &bytes)
+{
+    writeFile(path, bytes);
+    QFile file(path);
+    QVERIFY(file.open(QIODevice::ReadWrite));
+    QVERIFY(file.setFileTime(QDateTime::currentDateTime().addSecs(60), QFileDevice::FileModificationTime));
+}
+
+} // namespace
+
+void TestDocuments::theRecentListHoldsClosedFilesNewestFirst()
+{
+    for (const char *name : {"a.txt", "b&c.txt"}) {
+        writeFile(path(name), "x");
+        files()->openPath(path(name));
+    }
+    QVERIFY(m_window->recentFilesMenu()->entryTexts().isEmpty());
+    QVERIFY(!m_window->recentFilesMenu()->restoreAction()->isVisible());
+    files()->closeAll();
+    QCOMPARE(m_window->recentFiles()->paths(), QStringList({path("b&c.txt"), path("a.txt")}));
+    QCOMPARE(m_window->recentFilesMenu()->entryTexts(),
+             QStringList({"&1: " + QString(path("b&c.txt")).replace("&", "&&"), "&2: " + path("a.txt")}));
+    QVERIFY(m_window->recentFilesMenu()->restoreAction()->isVisible());
+    files()->openPath(path("a.txt"));
+    QCOMPARE(m_window->recentFiles()->paths(), QStringList({path("b&c.txt")}));  // an open file is never in the list
+}
+
+void TestDocuments::theRecentListKeepsTenAndSurvivesARestart()
+{
+    QSettings settings(path("settings.ini"), QSettings::IniFormat);
+    {
+        RecentFiles recent(&settings);
+        for (int number = 1; number <= 11; ++number)
+            recent.add(QString("/f%1").arg(number));
+        recent.add("/f5");
+        QCOMPARE(recent.paths().size(), 10);
+        QCOMPARE(recent.paths().first(), QString("/f5"));
+        QCOMPARE(recent.paths().count("/f5"), 1);
+        QVERIFY(!recent.paths().contains("/f1"));
+    }
+    RecentFiles again(&settings);
+    QCOMPARE(again.paths().size(), 10);
+    QCOMPARE(again.paths().first(), QString("/f5"));
+}
+
+void TestDocuments::theRecentCommandsOpenAndEmptyTheList()
+{
+    for (const char *name : {"a.txt", "b.txt"}) {
+        writeFile(path(name), "x");
+        files()->openPath(path(name));
+    }
+    files()->closeAll();
+    m_window->recentFilesMenu()->restoreAction()->trigger();
+    QCOMPARE(current()->path(), path("b.txt"));
+    m_window->recentFilesMenu()->openAllAction()->trigger();
+    QCOMPARE(tabNames(tabs()), QStringList({"new 1", "b.txt", "a.txt"}));
+    files()->close(current());
+    QCOMPARE(m_window->recentFiles()->paths(), QStringList({path("a.txt")}));
+    m_window->recentFilesMenu()->emptyAction()->trigger();
+    QVERIFY(m_window->recentFiles()->paths().isEmpty());
+    QVERIFY(!m_window->recentFilesMenu()->restoreAction()->isVisible());
+}
+
+void TestDocuments::aFileChangedOnDiskIsReloadedAfterAsking()
+{
+    writeFile(path("a.txt"), "old");
+    Document *document = files()->openPath(path("a.txt"));
+    files()->checkCurrentOnDisk();
+    QVERIFY(m_answers.asked.empty());
+    changeOnDisk(path("a.txt"), "new");
+    m_answers.next = {Answer::Yes};
+    files()->checkCurrentOnDisk();
+    QCOMPARE(m_answers.asked.size(), std::size_t(1));
+    QCOMPARE(m_answers.asked[0].title, QString("Reload"));
+    QCOMPARE(m_answers.asked[0].text, QString("\"%1\"\n\nThis file has been modified by another program.\nDo you want to reload it?").arg(path("a.txt")));
+    QCOMPARE(m_answers.asked[0].defaultAnswer, Answer::Yes);
+    QCOMPARE(document->bytes(), QByteArray("new"));
+    QVERIFY(!document->isUnsaved());
+    files()->checkCurrentOnDisk();
+    QCOMPARE(m_answers.asked.size(), std::size_t(1));  // asked once per change
+}
+
+void TestDocuments::aChangedFileWithUnsavedChangesDefaultsToNo()
+{
+    writeFile(path("a.txt"), "old");
+    Document *document = files()->openPath(path("a.txt"));
+    type(document, "mine ");
+    changeOnDisk(path("a.txt"), "theirs");
+    m_answers.next = {Answer::No};
+    files()->checkCurrentOnDisk();
+    QVERIFY(m_answers.asked[0].text.endsWith("Do you want to reload it and lose the changes made in Chrono Text?"));
+    QCOMPARE(m_answers.asked[0].defaultAnswer, Answer::No);
+    QCOMPARE(document->bytes(), QByteArray("mine old"));
+    QVERIFY(document->isUnsaved());
+    QVERIFY(files()->save(document));
+    QCOMPARE(fileBytes(path("a.txt")), QByteArray("mine old"));
+}
+
+void TestDocuments::aDeletedFileCanBeKeptOrClosed()
+{
+    writeFile(path("a.txt"), "kept");
+    Document *document = files()->openPath(path("a.txt"));
+    QFile::remove(path("a.txt"));
+    m_answers.next = {Answer::Yes};
+    files()->checkCurrentOnDisk();
+    QCOMPARE(m_answers.asked[0].title, QString("Keep non existing file"));
+    QCOMPARE(m_answers.asked[0].text, QString("The file \"%1\" doesn't exist anymore.\nKeep this file in editor?").arg(path("a.txt")));
+    QVERIFY(document->isUnsaved());
+    files()->checkCurrentOnDisk();
+    QCOMPARE(m_answers.asked.size(), std::size_t(1));
+    files()->reloadFromDisk(document);  // a kept file that is gone has nothing to read: it says so
+    QCOMPARE(m_answers.asked.size(), std::size_t(2));
+    QCOMPARE(m_answers.asked[1].title, QString("ERROR"));
+    QVERIFY(files()->save(document));
+    QCOMPARE(fileBytes(path("a.txt")), QByteArray("kept"));
+
+    QFile::remove(path("a.txt"));
+    m_answers.next = {Answer::No};
+    files()->checkCurrentOnDisk();
+    QCOMPARE(tabNames(tabs()), QStringList({"new 1"}));
+    QCOMPARE(m_answers.asked.size(), std::size_t(3));  // No closes without a further question
+}
+
+void TestDocuments::aChangedFileThatCannotBeReadIsAskedOnce()
+{
+    writeFile(path("a.txt"), "old");
+    Document *document = files()->openPath(path("a.txt"));
+    changeOnDisk(path("a.txt"), "new");
+    QFile::setPermissions(path("a.txt"), QFileDevice::Permissions());
+    m_answers.next = {Answer::Yes};
+    files()->checkCurrentOnDisk();
+    QCOMPARE(m_answers.asked.size(), std::size_t(2));
+    QCOMPARE(m_answers.asked[1].title, QString("ERROR"));
+    QCOMPARE(document->bytes(), QByteArray("old"));
+    QVERIFY(document->isUnsaved());
+    files()->checkCurrentOnDisk();
+    QCOMPARE(m_answers.asked.size(), std::size_t(2));
+    QFile::setPermissions(path("a.txt"), QFileDevice::ReadOwner | QFileDevice::WriteOwner);
+}
+
+void TestDocuments::reloadFromDiskAsksOnlyWithUnsavedChanges()
+{
+    writeFile(path("a.txt"), "one");
+    Document *document = files()->openPath(path("a.txt"));
+    writeFile(path("a.txt"), "two");
+    files()->reloadFromDisk(document);
+    QVERIFY(m_answers.asked.empty());
+    QCOMPARE(document->bytes(), QByteArray("two"));
+    type(document, "x");
+    m_answers.next = {Answer::No};
+    files()->reloadFromDisk(document);
+    QCOMPARE(m_answers.asked.size(), std::size_t(1));
+    QCOMPARE(document->bytes(), QByteArray("xtwo"));
+}
+
+void TestDocuments::theFilesGivenAtStartAreFullPathsWithoutOptions()
+{
+    QCOMPARE(filesAsked({"chrono-text", "--dark", "/tmp/a.txt", "-x", "b.txt"}),
+             QStringList({"/tmp/a.txt", QDir::cleanPath(QDir::current().absoluteFilePath("b.txt"))}));
 }
 
 QTEST_MAIN(TestDocuments)

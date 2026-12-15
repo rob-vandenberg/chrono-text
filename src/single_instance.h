@@ -21,11 +21,13 @@
 #include <QLocalServer>
 #include <QObject>
 #include <QString>
+#include <QStringList>
 
 // --- Version ------------------------------------------------------------
-// single_instance.h 0.0.7
+// single_instance.h 0.0.12
 
 // --- Version history ----------------------------------------------------
+// v0.0.12: A later start hands over the files it was given
 // v0.0.7: Copied from Chrono IP Scanner 0.0.2
 
 namespace chrono_text {
@@ -40,12 +42,15 @@ public:
     explicit SingleInstance(const QString& name = defaultName(), QObject* parent = nullptr);
 
     // True when this is the only one running: it then listens for later starts. False when another one runs: it has
-    // been asked to come to the front, handed this start's activation token, and this start should end.
-    [[nodiscard]] bool becomeTheOnlyOne(const QByteArray& activationToken = {});
+    // been handed this start's files to open, asked to come to the front with this start's activation token, and
+    // this start should end.
+    [[nodiscard]] bool becomeTheOnlyOne(const QByteArray& activationToken = {}, const QStringList& files = {});
 
     [[nodiscard]] static QString defaultName();
 
 signals:
+    // A later start was given these files to open (full paths).
+    void openRequested(const QStringList& files);
     // A later start asked this one to come to the front. The token, when there is one, lets Wayland allow it.
     void showRequested(const QByteArray& activationToken);
 

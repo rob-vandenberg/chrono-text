@@ -1,6 +1,7 @@
 #include "application_arguments.h"
 #include "application_setup.h"
 #include "language_switch.h"
+#include "documents/file_commands.h"
 #include "main_window.h"
 #include "settings/appearance.h"
 #include "single_instance.h"
@@ -10,9 +11,10 @@
 #include <QSettings>
 
 // --- Version ------------------------------------------------------------
-// main.cpp 0.0.8
+// main.cpp 0.0.12
 
 // --- Version history ----------------------------------------------------
+// v0.0.12: The files given at start open in tabs; a later start hands its files to the running window
 // v0.0.8: The window keeps the About box's place in the settings
 // v0.0.7: One Chrono Text per person; the main window keeps its size and place
 // v0.0.6: The theme, the scale and the language from Appearance before the first window; --dark and --light
@@ -31,7 +33,7 @@ int main(int argc, char *argv[])
     // section 17).
     const QByteArray activationToken = qgetenv("XDG_ACTIVATION_TOKEN");
     chrono_text::SingleInstance single;
-    if (!single.becomeTheOnlyOne(activationToken))
+    if (!single.becomeTheOnlyOne(activationToken, filesAsked(arguments)))
         return 0;
     QSettings settings;
     // The theme, the scaling and the language, before the first window; --dark or --light chooses the theme of
@@ -40,11 +42,15 @@ int main(int argc, char *argv[])
     showLanguage(appearance.language());
 
     MainWindow window(&settings);
+    QObject::connect(&single, &chrono_text::SingleInstance::openRequested, &window,
+                     [&window](const QStringList &files) { window.fileCommands()->openPaths(files); });
     QObject::connect(&single, &chrono_text::SingleInstance::showRequested, &window, &MainWindow::comeToFront);
     // Its size and place at 100% (section 2.3); the first time 1000 x 700 at 100%, centred on the desktop.
     constexpr int firstWidth = 1000;
     constexpr int firstHeight = 700;
     new chrono_text::WindowPlace(&window, settings, QStringLiteral("main-window/place"), QSize(firstWidth, firstHeight));
     window.show();
+    // The files given at start (decision 20), through Open's own rules.
+    window.fileCommands()->openPaths(filesAsked(arguments));
     return QApplication::exec();
 }

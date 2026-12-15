@@ -14,12 +14,15 @@ class ScintillaEditBase;
 namespace chrono_text {
 class DocumentTabs;
 class FileCommands;
+class RecentFiles;
+class RecentFilesMenu;
 }
 
 // --- Version ------------------------------------------------------------
-// main_window.h 0.0.11
+// main_window.h 0.0.12
 
 // --- Version history ----------------------------------------------------
+// v0.0.12: The recent files list; the current file is checked on disk when its tab or the window becomes active
 // v0.0.11: The documents in tabs, the File menu's commands and the window title
 // v0.0.8: The menu "?" with About, which opens the shared About box; the settings keep its place
 // v0.0.7: comeToFront, for a second start; the smallest size
@@ -38,6 +41,8 @@ public:
     ScintillaEditBase *textArea() const;
     chrono_text::DocumentTabs *documentTabs() const;
     chrono_text::FileCommands *fileCommands() const;
+    chrono_text::RecentFiles *recentFiles() const;
+    chrono_text::RecentFilesMenu *recentFilesMenu() const;
     // The action of a menu item with a command; null for a command no menu item has.
     QAction *actionFor(Command command) const;
 
@@ -50,6 +55,8 @@ public:
 protected:
     // Asks about unsaved documents first; Cancel keeps the window open.
     void closeEvent(QCloseEvent *event) override;
+    // The window got the focus back: another program may have changed the current file.
+    void changeEvent(QEvent *event) override;
 
 private:
     void run(Command command);
@@ -58,6 +65,8 @@ private:
     QSettings *m_settings;
     chrono_text::DocumentTabs *m_tabs;
     chrono_text::FileCommands *m_files;
+    chrono_text::RecentFiles *m_recent;
+    chrono_text::RecentFilesMenu *m_recentMenu = nullptr;
     CAboutBox *m_about = nullptr;
     std::map<Command, QAction *> m_actions;
 };

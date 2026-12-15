@@ -3,9 +3,10 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// menu_table.h 0.0.11
+// menu_table.h 0.0.12
 
 // --- Version history ----------------------------------------------------
+// v0.0.12: Reload from Disk
 // v0.0.11: New, Open, the saves and the closes
 // v0.0.8: About
 // v0.0.3: A second shortcut, which the menu does not show
@@ -41,6 +42,7 @@ enum class Command {
     CloseAllToLeft,
     CloseAllToRight,
     CloseAllUnchanged,
+    ReloadFromDisk,
 };
 
 // The text of a separator line.

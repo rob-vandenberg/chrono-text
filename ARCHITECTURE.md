@@ -45,3 +45,8 @@ C++20, Qt 6 Widgets, built with CMake.
     failed write leaves the old file whole where the folder allows); `questions.*` shows a question through
     CMessageBox. The questions and the file dialogs are functions the tests replace, so the tests answer without
     windows.
+16. `src/documents/recent_files.*` keeps the recent files list in the settings (`recent-files/list`);
+    `recent_files_menu.*` shows it in the File menu above Exit. A document remembers its file's time and size on
+    disk (`Document::rememberDiskState`), and `FileCommands::checkCurrentOnDisk` compares them. `single_instance.*`
+    (changed from the copy in 0.0.12) hands a later start's files to the running one, percent-encoded, one line
+    each, before its "show" line; `filesAsked` in `application_setup.*` picks them from the arguments.

@@ -11,9 +11,10 @@
 #include <QtTest>
 
 // --- Version ------------------------------------------------------------
-// test_window_place.cpp 0.0.7
+// test_window_place.cpp 0.0.12
 
 // --- Version history ----------------------------------------------------
+// v0.0.12: A second start hands over its files
 // v0.0.7: Initial release: the main window's size and place, maximized, its smallest size, and one copy per person
 
 class TestWindowPlace : public QObject
@@ -27,6 +28,7 @@ private slots:
     void aMaximizedWindowKeepsItsNormalSize();
     void theMainWindowIsAtLeast320By180();
     void aSecondStartAsksTheFirstToComeToTheFront();
+    void aSecondStartHandsOverItsFiles();
 
 private:
     QTemporaryDir m_folder;
@@ -121,6 +123,21 @@ void TestWindowPlace::aSecondStartAsksTheFirstToComeToTheFront()
     QVERIFY(!second.becomeTheOnlyOne(QByteArrayLiteral("token")));
     QVERIFY(asked.wait(5000) || asked.count() == 1);
     QCOMPARE(asked.first().first().toByteArray(), QByteArrayLiteral("token"));
+}
+
+void TestWindowPlace::aSecondStartHandsOverItsFiles()
+{
+    const QString name = QStringLiteral("chrono-text-test-files-%1").arg(QCoreApplication::applicationPid());
+    chrono_text::SingleInstance first(name);
+    QVERIFY(first.becomeTheOnlyOne());
+    QSignalSpy opened(&first, &chrono_text::SingleInstance::openRequested);
+    QSignalSpy asked(&first, &chrono_text::SingleInstance::showRequested);
+    chrono_text::SingleInstance second(name);
+    const QStringList files{QStringLiteral("/home/user/a b.txt"), QStringLiteral("/home/user/100% & more.txt")};
+    QVERIFY(!second.becomeTheOnlyOne(QByteArrayLiteral("token"), files));
+    QVERIFY(asked.wait(5000) || asked.count() == 1);
+    QCOMPARE(opened.count(), 1);
+    QCOMPARE(opened.first().first().toStringList(), files);
 }
 
 QTEST_MAIN(TestWindowPlace)

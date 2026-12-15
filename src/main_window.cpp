@@ -14,6 +14,8 @@
 #include "documents/file_commands.h"
 #include "documents/file_dialogs.h"
 #include "documents/questions.h"
+#include "documents/recent_files.h"
+#include "documents/recent_files_menu.h"
 
 #include <ScintillaEditBase.h>
 #include <Scintilla.h>
@@ -22,12 +24,16 @@
 #include <QCloseEvent>
 #include <QApplication>
 #include <QIcon>
+#include <QMenu>
 #include <QMenuBar>
+#include <QTimer>
 
 // --- Version ------------------------------------------------------------
-// main_window.cpp 0.0.11
+// main_window.cpp 0.0.12
 
 // --- Version history ----------------------------------------------------
+// v0.0.12: The recent files list, Reload from Disk; the current file is checked on disk when its tab or the window
+//          becomes active
 // v0.0.11: The documents in tabs, the File menu's commands and the window title
 // v0.0.10: The keys of the UI scaling
 // v0.0.8: The menu "?" with About, which opens the shared About box
@@ -42,11 +48,17 @@ MainWindow::MainWindow(QSettings *settings, QWidget *parent)
     , m_tabs(new chrono_text::DocumentTabs(this))
     , m_files(new chrono_text::FileCommands(m_tabs, this, chrono_text::askWithMessageBox,
                                             chrono_text::standardFileDialogs(settings)))
+    , m_recent(new chrono_text::RecentFiles(settings, this))
 {
     setWindowIcon(QIcon(QStringLiteral(":/chrono-text.svg")));
     setCentralWidget(m_tabs);
     connect(m_tabs, &chrono_text::DocumentTabs::currentChanged, this, [this] { showTitle(); });
     connect(m_tabs, &chrono_text::DocumentTabs::documentChanged, this, [this] { showTitle(); });
+    // A tab that becomes current shows whether another program changed its file, once the switch is done.
+    connect(m_tabs, &chrono_text::DocumentTabs::currentChanged, this,
+            [this] { QTimer::singleShot(0, m_files, &chrono_text::FileCommands::checkCurrentOnDisk); });
+    connect(m_files, &chrono_text::FileCommands::fileClosed, m_recent, &chrono_text::RecentFiles::add);
+    connect(m_files, &chrono_text::FileCommands::fileOpened, m_recent, &chrono_text::RecentFiles::remove);
     m_files->newFile();
 
     for (const MenuDefinition *definition : {&fileMenu(), &editMenu(), &searchMenu(), &viewMenu(), &encodingMenu(), &helpMenu()}) {
@@ -54,6 +66,10 @@ MainWindow::MainWindow(QSettings *settings, QWidget *parent)
             m_actions[command] = action;
             connect(action, &QAction::triggered, this, [this, command = command] { run(command); });
         }
+    }
+    if (QAction *exit = actionFor(Command::Exit); exit != nullptr) {
+        if (auto *fileMenu = qobject_cast<QMenu *>(exit->parent()))
+            m_recentMenu = new chrono_text::RecentFilesMenu(fileMenu, exit, m_recent, m_files);
     }
     addScaleKeys(this, m_settings);
     textArea()->setFocus();
@@ -90,6 +106,23 @@ chrono_text::DocumentTabs *MainWindow::documentTabs() const
 chrono_text::FileCommands *MainWindow::fileCommands() const
 {
     return m_files;
+}
+
+chrono_text::RecentFiles *MainWindow::recentFiles() const
+{
+    return m_recent;
+}
+
+chrono_text::RecentFilesMenu *MainWindow::recentFilesMenu() const
+{
+    return m_recentMenu;
+}
+
+void MainWindow::changeEvent(QEvent *event)
+{
+    QMainWindow::changeEvent(event);
+    if (event->type() == QEvent::ActivationChange && isActiveWindow())
+        QTimer::singleShot(0, m_files, &chrono_text::FileCommands::checkCurrentOnDisk);
 }
 
 void MainWindow::showTitle()
@@ -201,6 +234,9 @@ void MainWindow::run(Command command)
         return;
     case Command::CloseAllUnchanged:
         m_files->closeAllUnchanged();
+        return;
+    case Command::ReloadFromDisk:
+        m_files->reloadFromDisk(m_tabs->current());
         return;
     }
 }

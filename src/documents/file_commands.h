@@ -30,9 +30,10 @@
 class QWidget;
 
 // --- Version ------------------------------------------------------------
-// file_commands.h 0.0.11
+// file_commands.h 0.0.12
 
 // --- Version history ----------------------------------------------------
+// v0.0.12: Files changed or deleted on disk, and Reload from Disk
 // v0.0.11: Initial release
 
 namespace chrono_text {
@@ -74,6 +75,11 @@ public:
     bool closeAllToLeft();
     bool closeAllToRight();
     bool closeAllUnchanged();
+    // Asks about the current file when another program changed or removed it since it was read or written here.
+    void checkCurrentOnDisk();
+    // Reads the file again; with unsaved changes it asks first.
+    void reloadFromDisk(Document *document);
+
     // Before the program ends: asks about every unsaved document, closes nothing; false when cancelled.
     bool closeForExit();
 
@@ -92,11 +98,15 @@ private:
     bool write(Document *document, const QString &path);
     bool closeDocuments(const std::vector<Document *> &documents, bool forExit);
     void removeDocument(Document *document);
+    // The question "Reload"; true when the user wants the file read again.
+    bool askToReload(Document *document) const;
+    bool reload(Document *document);
 
     DocumentTabs *m_tabs;
     QWidget *m_window;
     Asker m_asker;
     FileDialogs m_dialogs;
+    bool m_checkingDisk = false;  // a question about the disk is open: it does not ask again
 };
 
 } // namespace chrono_text
