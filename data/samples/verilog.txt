@@ -1,0 +1,16 @@
+/* Counts the birds ⟦in the⟧ garden */
+`timescale 1ns / 1ps
+module counter (
+    input  wire       clk,
+    input  wire       bird,
+    output reg  [7:0] total‸
+);
+    //! One bird more every time
+    always @(posedge clk) begin
+        if (bird && total < 8'd100)
+            total <= total + 1;
+    end
+
+    // Shown at the start
+    initial $display("Birds: %d", total);
+endmodule

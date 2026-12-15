@@ -1,0 +1,18 @@
+/* Counts the birds ⟦in the⟧ garden */
+@DISPLAY {Width = 640, Height = 480, Title = "My garden"}
+Const #LIMIT = 12
+Global total = 0
+Local sky = $FF8000‸
+
+; One bird more every time
+Function p_CountBird(name$)
+    total = total + 1
+    NPrint("Bird: " .. name$)
+EndFunction
+
+While total < #LIMIT
+    p_CountBird("Robin")
+Wend
+NPrint([[Thank you
+for counting]])
+WaitLeftMouse

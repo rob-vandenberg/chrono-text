@@ -1,0 +1,21 @@
+-- Counts the birds ⟦in the⟧ garden
+library ieee;
+use ieee.std_logic_1164.all;
+use ieee.numeric_std.all;
+
+entity counter is
+  port (clk, bird : in std_logic;
+        total : out unsigned(7 downto 0));‸
+end entity;
+
+architecture garden of counter is
+  signal sum : unsigned(7 downto 0) := "00000000";
+begin
+  --! One bird more every time
+  process (clk) begin
+    if rising_edge(clk) and bird = '1' then
+      sum <= sum + 1; /* until 255 */
+    end if;
+  end process;
+  total <= sum;
+end architecture;

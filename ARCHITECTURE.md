@@ -208,7 +208,7 @@ C++20, Qt 6 Widgets, built with CMake.
 65. `TextStyler::showEdited()` shows the theme that is edited in every tab, whichever is in use, until it gets nothing. `themeInUse()` stays what the settings say.
 66. `src/theme_editor/`: `CThemeEditor` is the window (a `CSectionsWindow`), `EditedTheme` the theme with its changes and the one way to change it, `ThemePage` the page of a
     language, made when it is opened for the first time, and `ThemeSample` the text on which the user clicks. The sample handles the mouse and the keys itself and draws its
-    frames over the text; the selected words are an extra selection, so that the caret can stand elsewhere. `style_names` gives the plain names.
+    frames over the text; the selected words are an extra selection, so that the caret can stand elsewhere. `style_names` gives the plain names; the tables stand in `style_names.cpp` and `style_names_*.cpp`.
 67. `data/samples/<language>.txt` are the samples. `⟦` and `⟧` stand around the selected words, `‸` at the caret; they are taken out when the text is read.
 68. `CSectionsWindow::abovePage()` is a row right of the search field, and `pageColumn()` takes what stays above the page. `enableSearch()` can get a function that says what
     is found besides the names of the sections; the Theme Editor hands in `ThemePage::find()`, which needs no page. `TextStyler::renameTheme()` tells who used a theme its new name.
@@ -222,3 +222,7 @@ C++20, Qt 6 Widgets, built with CMake.
     theme, and `TextStyler` adds its words to those of a list. Extensions stand in the order in which they were added: the last one of the same name wins.
 74. `LanguageFields` shows the lists of words as kinds: a kind is a style of the theme with the lists that color it. Lists that color nothing aren't shown.
 75. `CSettingsSection::putSideBySide()` puts two groups of a page next to each other; they take the height that is left.
+76. `styledWith()` gives the languages whose styles color one text: HTML, PHP, ASP, JSP and the JavaScript inside them belong together, with the keywords of each in their own list of the
+    lexer. The order of the sub-styles in `lexerSetup()` gives them the numbers the themes have. A sample knows the parts of the other languages, but they can't be chosen there.
+77. The lists of Forth and VHDL are handed over in small letters, as their lexers compare; the lexers of escape sequences and of error lists are told to color the text after a sequence.
+    The DOS style has no lexer: its one style colors the text itself.

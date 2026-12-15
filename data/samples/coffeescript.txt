@@ -1,0 +1,18 @@
+###
+Counts the birds in the garden
+###
+class Garden
+  # One bird more ⟦every time⟧
+  constructor: (@name) ->
+    @birds = ['Robin', "Wren of #{@name}"]‸
+
+  count: (limit = 12) ->
+    return null unless @birds.length > 0
+    seen = (bird for bird in @birds when bird isnt 'Cat')
+    console.log "Birds: ", Math.min(seen.length, limit)
+    /^[a-z ]+$/i.test @name
+
+pattern = ///
+  ^ \d+     # how many
+  \s birds
+///

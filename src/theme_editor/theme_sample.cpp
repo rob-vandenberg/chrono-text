@@ -17,6 +17,7 @@
 
 #include "theme_editor/theme_sample.h"
 
+#include "documents/lexer_setup.h"
 #include "documents/languages.h"
 #include "documents/text_look.h"
 #include "documents/text_styler.h"
@@ -38,9 +39,10 @@
 #include <cmath>
 
 // --- Version ------------------------------------------------------------
-// theme_sample.cpp 0.1.60
+// theme_sample.cpp 0.1.64
 
 // --- Version history ----------------------------------------------------
+// v0.1.64: A sample can have text of another language around it; the DOS style
 // v0.1.60: Initial release
 
 namespace chrono_text {
@@ -75,6 +77,12 @@ int takeMark(QByteArray &text, const QByteArray &mark, const std::vector<int *> 
             *other -= static_cast<int>(mark.size());
     }
     return place;
+}
+
+// The HTML around a script, for example.
+bool isOfOther(const ThemePart &part, const QString &language)
+{
+    return !part.language.isEmpty() && part.language != language;
 }
 
 bool isSpace(int character)
@@ -118,7 +126,7 @@ protected:
                 painter.drawRect(place.adjusted(inside, inside, -(width + 1) / 2, -(width + 1) / 2));
             }
         };
-        if (m_sample->m_underMouse && *m_sample->m_underMouse != m_sample->m_chosen)
+        if (m_sample->m_underMouse && *m_sample->m_underMouse != m_sample->m_chosen && !isOfOther(*m_sample->m_underMouse, m_sample->m_language))
             draw(*m_sample->m_underMouse, 1);
         draw(m_sample->m_chosen, chosenFrame);
         if (m_sample->m_area->hasFocus()) {
@@ -157,7 +165,9 @@ ThemeSample::ThemeSample(const QString &language, QWidget *parent)
 void ThemeSample::load()
 {
     QFile file(fileOf(m_language));
-    QByteArray text = file.open(QIODevice::ReadOnly) ? file.readAll().trimmed() : QByteArray();
+    QByteArray text = file.open(QIODevice::ReadOnly) ? file.readAll() : QByteArray();
+    while (text.endsWith('\n'))
+        text.chop(1);
     // The marks in the file: around the selected words, and at the caret.
     m_selectionStart = takeMark(text, "\u27E6");
     m_selectionEnd = takeMark(text, "\u27E7");
@@ -181,6 +191,14 @@ void ThemeSample::load()
 void ThemeSample::show(const TextTheme &theme, bool hasOwnSelectionColor, const std::vector<int> &styles)
 {
     m_styles = styles;
+    m_others.clear();
+    for (const QString &other : styledWith(m_language)) {
+        const LexerTheme *lexer = other == m_language ? nullptr : theme.lexer(other);
+        if (lexer == nullptr)
+            continue;
+        for (const ThemeStyle &style : lexer->styles)
+            m_others[other].push_back(style.id);
+    }
     applyTextTheme(m_area, theme, m_language.isEmpty() ? languages::normal : m_language);
     // Everything that has a look is there, also what the user switched off in Settings.
     TextLook look;
@@ -242,6 +260,9 @@ void ThemeSample::choose(const ThemePart &part)
 
 int ThemeSample::styleAt(int position) const
 {
+    // Text without a lexer has one style of its own in the theme.
+    if (m_language == QLatin1String("nfo"))
+        return STYLE_DEFAULT;
     return static_cast<int>(m_area->send(SCI_GETSTYLEINDEXAT, static_cast<Scintilla::uptr_t>(position)));
 }
 
@@ -264,8 +285,15 @@ ThemePart ThemeSample::partOfText(int position) const
     const int style = styleAt(position);
     const auto length = static_cast<int>(m_area->send(SCI_GETLENGTH));
     const auto character = [this](int at) { return static_cast<int>(m_area->send(SCI_GETCHARAT, static_cast<Scintilla::uptr_t>(at))); };
-    if (position >= length || std::find(m_styles.begin(), m_styles.end(), style) == m_styles.end())
+    if (position >= length)
         return normalText();
+    QString language = m_language;
+    if (std::find(m_styles.begin(), m_styles.end(), style) == m_styles.end()) {
+        const auto owner = std::find_if(m_others.begin(), m_others.end(), [style](const auto &other) { return std::find(other.second.begin(), other.second.end(), style) != other.second.end(); });
+        if (owner == m_others.end())
+            return normalText();
+        language = owner->first;
+    }
     int first = position;
     int last = position;
     while (first > 0 && styleAt(first - 1) == style)
@@ -274,7 +302,7 @@ ThemePart ThemeSample::partOfText(int position) const
         ++last;
     for (int at = first; at <= last; ++at) {
         if (!isSpace(character(at)))
-            return {m_language, style, {}};
+            return {language, style, {}};
     }
     return normalText();
 }
@@ -345,7 +373,18 @@ void ThemeSample::chooseAt(const QPoint &place)
 {
     const auto position = static_cast<int>(m_area->send(SCI_POSITIONFROMPOINT, static_cast<Scintilla::uptr_t>(place.x()), place.y()));
     m_movesFrom = position;
-    emit chosen(partAt(place));
+    const ThemePart part = partAt(place);
+    if (!isOfOther(part, m_language))
+        emit chosen(part);
+}
+
+QString ThemeSample::hintOf(const ThemePart &part) const
+{
+    if (part.language.isEmpty())
+        return style_names::ofGlobal(part.name);
+    if (isOfOther(part, m_language))
+        return tr("This belongs to %1").arg(languages::shownName(part.language));
+    return style_names::ofLanguage(part.language, part.style);
 }
 
 bool ThemeSample::moveCaret(int key)
@@ -413,9 +452,7 @@ bool ThemeSample::eventFilter(QObject *watched, QEvent *event)
     case QEvent::ToolTip:
         if (isText) {
             const auto *help = static_cast<QHelpEvent *>(event);
-            const ThemePart part = partAt(help->pos());
-            QToolTip::showText(help->globalPos(), part.language.isEmpty() ? style_names::ofGlobal(part.name) : style_names::ofLanguage(part.language, part.style),
-                               m_area);
+            QToolTip::showText(help->globalPos(), hintOf(partAt(help->pos())), m_area);
         }
         return isText;
     case QEvent::Wheel:

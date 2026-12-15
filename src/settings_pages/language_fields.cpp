@@ -24,7 +24,6 @@
 #include "theme_editor/style_names.h"
 
 #include <QComboBox>
-#include <QCoreApplication>
 #include <QEvent>
 #include <QFontMetrics>
 #include <QLabel>
@@ -39,9 +38,10 @@
 #include <map>
 
 // --- Version ------------------------------------------------------------
-// language_fields.cpp 0.1.63
+// language_fields.cpp 0.1.64
 
 // --- Version history ----------------------------------------------------
+// v0.1.64: The name of a language comes from languages
 // v0.1.63: Initial release
 
 namespace chrono_text {
@@ -51,12 +51,6 @@ namespace {
 constexpr int underLabel = 3;
 constexpr int betweenFields = 8;
 constexpr int leastLines = 2;  // of a field with words
-
-QString menuName(const QString &language)
-{
-    const LanguageInfo *info = languages::find(language);
-    return info == nullptr ? language : QCoreApplication::translate("Menu", info->menuText);
-}
 
 // A kind of keyword: a part of the text with a style of its own, and the lists of words that color it. The user's own words go to the first.
 struct Kind {
@@ -241,7 +235,7 @@ void LanguageFields::showSameExtensions()
         for (const own_words::Extension &other : m_extensions) {
             if (other.extension == extension && other.language != m_language)
                 lines.append(tr("\"%1\" is also your own extension for %2. It counts for %3, where you added it last.")
-                                 .arg(extension, menuName(other.language), menuName(own_words::languageOf(m_extensions, extension))));
+                                 .arg(extension, languages::shownName(other.language), languages::shownName(own_words::languageOf(m_extensions, extension))));
         }
     }
     m_sameNote->setText(lines.join(QLatin1Char('\n')));

@@ -1,0 +1,20 @@
+/* Counts the birds ⟦in the⟧ garden
+   @short The birds of one garden */
+#include @"garden\birds.ph"
+implement garden
+    open core
+
+class facts
+    bird : (string Name, integer Seen).
+
+clauses
+    bird("Robin", 12).
+    bird("Wren", 3).
+
+    show() :-
+        % One by one
+        foreach bird(Name, _) do‸
+            stdio::write(Name, '!', "\n")
+        end foreach.
+
+end implement garden

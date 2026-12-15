@@ -1,0 +1,15 @@
+"Counts the birds ⟦in the⟧ garden"
+| birds total sign |
+birds := OrderedCollection new.
+birds add: #robin -> 12; add: #wren -> 3.‸
+total := 0.
+birds do: [:bird | total := total + bird value].
+sign := $!.
+total > 10
+    ifTrue: [Transcript show: 'Birds: ', total printString].
+birds isEmpty == true ifTrue: [birds := nil].
+!
+!Garden methodsFor: 'counting'!
+count
+    self isOpen ifFalse: [^0].
+    ^super count! !

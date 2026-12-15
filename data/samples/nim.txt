@@ -1,0 +1,17 @@
+# Counts the birds ⟦in the⟧ garden
+type
+  Bird = object
+    name: string
+    seen: int‸
+
+proc count(birds: seq[Bird]): int {.inline.} =
+  ## Adds up the birds that were seen
+  for bird in birds:
+    result += bird.seen
+
+#[ Shows the total
+   of the garden ]#
+let birds = @[Bird(name: "Robin", seen: 12)]
+echo "Birds: ", count(birds), '!'
+echo """Thank you
+for counting."""

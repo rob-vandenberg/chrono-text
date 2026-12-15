@@ -1,0 +1,21 @@
+/* Counts the birds ⟦in the⟧ garden */
+#ifdef DEBUG
+    Echo( "Debug" )
+#endif
+
+function Integer CountBirds( List birds )
+    Integer total = 0‸
+    Dynamic bird
+
+    // One by one
+    for bird in birds
+        total = total + bird.fSeen
+    end
+    if IsDefined( total ) and total > 12
+        Echo( "Birds: ", Str.Format( '%1', total ) )
+        goto done
+    end
+    $Garden.fMany = FALSE
+done:
+    return total
+end

@@ -1,0 +1,15 @@
+; Counts the birds ⟦in the⟧ garden
+(define birds '((robin . 12) (wren . 3)))‸
+
+#| Adds up the birds
+   that were seen |#
+(define (count-birds birds)
+  (let loop ((rest birds) (total 0))
+    (if (null? rest)
+        total
+        (loop (cdr rest) (+ total (cdar rest))))))
+
+(display "Birds: ")
+(display (count-birds birds))
+(write-char #\!)
+(newline)

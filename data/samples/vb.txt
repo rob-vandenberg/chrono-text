@@ -1,0 +1,17 @@
+' Counts the birds ⟦in the⟧ garden
+#Const Testing = True
+Option Explicit On
+
+Module Garden
+    Private total As Integer = 0
+    Private start As Date = #12/16/2026#‸
+
+    Sub CountBird(name As String)
+        total += 1
+        Console.WriteLine("Bird: " & name)
+    End Sub
+
+    Sub Main()
+        If total < 12 Then CountBird("Robin")
+    End Sub
+End Module

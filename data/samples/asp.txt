@@ -1,0 +1,13 @@
+<%@ Language="VBScript" %>
+<%
+' Counts the birds ⟦in the⟧ garden
+Option Explicit
+Dim total, place
+total = 12‸
+place = "the back garden"
+
+If total > 0 Then
+    Response.Write "Birds in " & place & ": " & total
+End If
+%>
+<p>Thank you for counting.</p>

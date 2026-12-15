@@ -1,0 +1,12 @@
+* Waters the garden ⟦at night⟧
+.param volts=12
+V1 in 0 DC 12
+R1 in out 1.5k
+C1 out 0 10u‸
+.options reltol=0.001
+.control
+tran 1m 10m
+print mean(v(out))
+plot v(in) v(out)
+.endc
+.end

@@ -1,0 +1,17 @@
+/* Counts the birds ⟦in the⟧ garden */
+use uo;
+include "birds";
+
+const LIMIT := 12;
+
+program count_birds( who )
+    var total := 0;‸
+    // One bird more every time
+    while( total < LIMIT )
+        total := total + 1;
+    endwhile
+    if( total > 10 )
+        SendSysMessage( who, "Birds: " + total );
+    endif
+    return total;
+endprogram

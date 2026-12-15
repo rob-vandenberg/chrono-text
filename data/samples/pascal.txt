@@ -1,0 +1,20 @@
+{ Counts the birds ⟦in the⟧ garden }
+program Garden;
+{$mode objfpc}
+(*$R+*)
+(* The number of birds *)
+const
+  Limit = 12;
+  Sky = $FF8000;‸
+var
+  Total: Integer;
+begin
+  Total := 0;
+  // One bird more every time
+  while Total < Limit do
+    Inc(Total);
+  asm
+    nop
+  end;
+  WriteLn('Birds: ', Total, #33);
+end.

@@ -16,6 +16,7 @@
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 #include "application_setup.h"
+#include "documents/file_commands.h"
 #include "documents/document.h"
 #include "documents/document_tabs.h"
 #include "documents/text_styler.h"
@@ -49,15 +50,17 @@
 #include <QTemporaryDir>
 #include <QToolButton>
 #include <QTimer>
+#include <QToolTip>
 #include <QtTest>
 
 #include <functional>
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_theme_editor.cpp 0.1.63
+// test_theme_editor.cpp 0.1.64
 
 // --- Version history ----------------------------------------------------
+// v0.1.64: Samples and plain names for all languages
 // v0.1.63: OK, Apply and Cancel, as in the Settings window
 // v0.1.62: The theme at the top right, with New, Rename and Delete; the search finds the names of parts
 // v0.1.61: The user's own themes
@@ -101,6 +104,9 @@ private slots:
     void theArrowKeysChooseAPart();
     void everySampleShowsItsLanguage();
     void everyPartHasItsOwnName();
+    void htmlAroundAScript();
+    void namesOfTheLanguageMenu();
+    void aNewThemeSaysWhatItCopies();
     void aPartThatTheThemeDoesNotHave();
     void theSidebar();
     void theListOfMore();
@@ -814,32 +820,113 @@ void TestThemeEditor::theArrowKeysChooseAPart()
 
 void TestThemeEditor::everySampleShowsItsLanguage()
 {
-    const QStringList languages{"python", "c", "cpp", "cs", "java", "javascript.js", "typescript", "html", "xml", "css", "php", "json", "yaml", "sql",
-                                "bash", "powershell", "batch", "ini", "ruby", "perl", "lua", "rust", "go", "makefile"};
-    QCOMPARE(QDir(":/data/samples").entryList().size(), languages.size() + 1);
-    for (const QString &language : languages) {
+    QStringList problems;
+    int samples = 0;
+    for (const LexerTheme &lexer : m_window->textStyler()->theme().lexers) {
+        const QString &language = lexer.name;
+        if (language == "searchResult")
+            continue;  // comes with the results themselves
+        ++samples;
         window()->showLanguage(language);
         QVERIFY2(page()->sample() != nullptr, qPrintable(language));
-        const LexerTheme *lexer = m_window->textStyler()->theme().lexer(language);
+        ScintillaEditBase *sample = page()->sample()->textArea();
+        // Everything fits without scrolling down.
+        QTRY_VERIFY(sample->viewport()->height() >= sample->send(SCI_GETLINECOUNT) * sample->send(SCI_TEXTHEIGHT, 0));
+        // Every part has a plain name of its own, and a click on one that is seen chooses it.
         QStringList shown;
         QStringList hidden;
-        for (const ThemeStyle &style : lexer->styles) {
+        for (const ThemeStyle &style : lexer.styles) {
             const ThemePart part{language, style.id, {}};
-            (page()->sample()->placesOf(part).empty() ? hidden : shown).append(style_names::ofLanguage(language, style.id));
+            const QString name = style_names::ofLanguage(language, style.id);
+            if (name.isEmpty() || shown.contains(name) || hidden.contains(name))
+                problems.append(QString("%1: %2 is named \"%3\"").arg(language, style.name, name));
+            const std::vector<QRect> places = page()->sample()->placesOf(part);
+            (places.empty() ? hidden : shown).append(name);
+            if (places.empty())
+                continue;
+            // Somewhere it is in view and isn't selected, and the caret isn't there.
+            QPoint free(-1, -1);
+            constexpr int inside = 5;
+            for (const QRect &place : places) {
+                for (const int x : {place.center().x(), place.left() + inside, place.right() - inside}) {
+                    const QPoint point(x, place.center().y());
+                    if (free.x() < 0 && sample->viewport()->rect().contains(point) && page()->sample()->partAt(point) == part)
+                        free = point;
+                }
+            }
+            if (free.x() < 0) {
+                problems.append(QString("%1: no place to click on \"%2\"").arg(language, name));
+                continue;
+            }
+            QTest::mouseClick(sample->viewport(), Qt::LeftButton, {}, free);
+            if (heading() != name)
+                problems.append(QString("%1: a click on \"%2\" chooses \"%3\"").arg(language, name, heading()));
         }
         qInfo("%s: shown: %s; not shown: %s", qPrintable(language), qPrintable(shown.join(", ")), qPrintable(hidden.join(", ")));
-        QVERIFY2(shown.size() >= 5, qPrintable(language));
-        QVERIFY2(heading() != "Normal text", qPrintable(language));
+        if (shown.isEmpty())
+            problems.append(language + " shows nothing");
         // The marks in the file are gone, and the selected words are those between them.
-        ScintillaEditBase *sample = page()->sample()->textArea();
         const QString file = QString::fromUtf8(read(":/data/samples/" + language + ".txt"));
         QByteArray selected(static_cast<qsizetype>(sample->send(SCI_GETSELECTIONNEND, 0) - sample->send(SCI_GETSELECTIONNSTART, 0)), '\0');
         for (qsizetype at = 0; at < selected.size(); ++at)
             selected[at] = static_cast<char>(sample->send(SCI_GETCHARAT, static_cast<Scintilla::uptr_t>(sample->send(SCI_GETSELECTIONNSTART, 0) + at)));
         QCOMPARE(QString::fromUtf8(selected), file.section(QChar(0x27E6), 1).section(QChar(0x27E7), 0, 0));
-        // Everything fits without scrolling down.
-        QTRY_VERIFY(sample->viewport()->height() >= sample->send(SCI_GETLINECOUNT) * sample->send(SCI_TEXTHEIGHT, 0));
     }
+    QCOMPARE(QDir(":/data/samples").entryList().size(), samples + 1);  // and plain text
+    QVERIFY2(problems.isEmpty(), qPrintable(problems.join('\n')));
+}
+
+void TestThemeEditor::htmlAroundAScript()
+{
+    window()->showLanguage("javascript");
+    const QString before = heading();
+    ScintillaEditBase *sample = page()->sample()->textArea();
+    QTRY_VERIFY(sample->viewport()->height() > 200);
+    const QPoint title = placeOf("title");
+    QCOMPARE(page()->sample()->partAt(title).language, QString("html"));
+    QTest::mouseClick(sample->viewport(), Qt::LeftButton, {}, title);
+    QCOMPARE(heading(), before);  // it chooses nothing
+    QHelpEvent help(QEvent::ToolTip, title, sample->viewport()->mapToGlobal(title));
+    QApplication::sendEvent(sample->viewport(), &help);
+    QCOMPARE(QToolTip::text(), QString("This belongs to HTML"));
+    QToolTip::hideText();
+    // A change shows in a tab with HTML.
+    const QString path = folder() + "page.html";
+    write(path, "<script>while(1);</script>");
+    Document *document = m_window->fileCommands()->openPath(path);
+    QTest::mouseClick(sample->viewport(), Qt::LeftButton, {}, placeOf("function"));
+    QCOMPARE(heading(), QString("Keywords"));
+    choose(page()->textColor(), Qt::red);
+    document->textArea()->send(SCI_COLOURISE, 0, -1);
+    const auto style = document->textArea()->send(SCI_GETSTYLEINDEXAT, 8);
+    QCOMPARE(static_cast<int>(document->textArea()->send(SCI_STYLEGETFORE, static_cast<Scintilla::uptr_t>(style))), 0xFF);
+}
+
+void TestThemeEditor::namesOfTheLanguageMenu()
+{
+    const QListWidget *list = window()->sectionList();
+    const auto isThere = [list](const QString &name) { return !list->findItems(name, Qt::MatchExactly).isEmpty(); };
+    for (const char *name : {"Diff", "Ada", "Shell", "Visual Basic", "MS-DOS Style", "JavaScript (embedded)"})
+        QVERIFY2(isThere(name), name);
+    QVERIFY(!isThere("diff file"));
+    // The search also finds the name in the theme file.
+    for (const auto &[words, name] : {std::pair("diff file", "Diff"), std::pair("bash", "Shell"), std::pair("shell", "Shell"), std::pair("dos style", "MS-DOS Style")}) {
+        window()->searchField()->setText(words);
+        QVERIFY2(isThere(name), words);
+    }
+}
+
+void TestThemeEditor::aNewThemeSaysWhatItCopies()
+{
+    QStringList sentences;
+    QTimer::singleShot(0, this, [&sentences] {
+        auto *ask = qobject_cast<ThemeNameDialog *>(QApplication::activeModalWidget());
+        for (const QLabel *label : ask->findChildren<QLabel *>())
+            sentences.append(label->text());
+        ask->reject();
+    });
+    window()->newButton()->click();
+    QVERIFY2(sentences.contains("Starts as a copy of Default."), qPrintable(sentences.join('|')));
 }
 
 void TestThemeEditor::everyPartHasItsOwnName()
@@ -943,12 +1030,6 @@ void TestThemeEditor::theListOfMore()
     QCOMPARE(page()->moreButton()->text(), QString("More..."));
     window()->showLanguage("cpp");
     QVERIFY(page()->partList()->isHidden());
-    // A language without a sample shows it at once, with the names of the theme file.
-    window()->showLanguage("ada");
-    QVERIFY(page()->sample() == nullptr);
-    QVERIFY(page()->moreButton() == nullptr);
-    QVERIFY(!page()->partList()->isHidden());
-    QCOMPARE(heading(), QString("COMMENT LINE"));
 }
 
 void TestThemeEditor::whatComesLaterIsGrey()
@@ -1051,7 +1132,7 @@ void TestThemeEditor::theSearchFindsParts()
     // A plain name, and the name in the theme file.
     window()->searchField()->setText("comment");
     QVERIFY(found().contains("C++"));
-    QVERIFY(found().contains("ADA"));
+    QVERIFY(found().contains("Ada"));
     QVERIFY(!found().contains("All languages"));
     window()->searchField()->setText("preprocessor");
     QVERIFY(found().contains("C++"));

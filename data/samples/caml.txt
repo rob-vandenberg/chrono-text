@@ -1,0 +1,17 @@
+(* Counts the birds ⟦in the⟧ garden (* one by one *) *)
+open Printf
+
+type bird = { name : string; seen : int }
+
+let count birds =
+  List.fold_left (fun total bird -> total + bird.seen) 0 birds‸
+
+let first = function
+  | [] -> None
+  | bird :: _ -> Some bird.name
+
+let show ?(sign = '!') total =
+  printf "Birds: %d%c\n" total sign
+
+let kind = `Robin
+let () = show (count [ { name = "Robin"; seen = 12 } ])

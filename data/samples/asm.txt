@@ -1,0 +1,22 @@
+; Adds up the birds ⟦in the⟧ garden
+.386
+.model flat, stdcall
+.mmx
+
+.data
+counts  dword 3, 5, 12
+message byte "Birds", 0
+
+.code
+main proc
+    xor  eax, eax
+    mov  ecx, 3‸
+next_count:
+    add  eax, counts[ecx * 4 - 4]
+    loop next_count
+    movd mm0, eax
+    fild counts
+    cmp  al, 'B'
+    ret
+main endp
+end main

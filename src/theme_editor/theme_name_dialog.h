@@ -24,9 +24,10 @@ class QLineEdit;
 class QPushButton;
 
 // --- Version ------------------------------------------------------------
-// theme_name_dialog.h 0.1.62
+// theme_name_dialog.h 0.1.64
 
 // --- Version history ----------------------------------------------------
+// v0.1.64: A sentence below the name
 // v0.1.62: Also for another name of a theme
 // v0.1.61: Initial release
 
@@ -40,7 +41,7 @@ class ThemeNameDialog : public FixedDialog
 public:
     // `button`: the word on the button that takes the name; `proposed`: the name to start with; `renamed`: the file of the theme that gets
     // the name, which may keep its own.
-    ThemeNameDialog(const QString &title, const QString &button, const QString &proposed, QWidget *parent, const QString &renamed = {});
+    ThemeNameDialog(const QString &title, const QString &button, const QString &proposed, QWidget *parent, const QString &renamed = {}, const QString &note = {});
 
     QString name() const;
     QLineEdit *field() const { return m_field; }

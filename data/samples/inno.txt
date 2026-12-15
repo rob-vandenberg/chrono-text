@@ -1,0 +1,18 @@
+; Installs the program ⟦about the⟧ garden
+#define Name "My garden"
+[Setup]
+AppName={#Name}
+AppVersion=1.2
+DefaultDirName={autopf}\Garden
+OutputBaseFilename=garden-setup‸
+
+[Files]
+Source: "garden.exe"; DestDir: "{app}"; Flags: ignoreversion
+
+[Code]
+function InitializeSetup(): Boolean;
+begin
+  // Goes on when the answer is yes
+  Result := MsgBox('Count the birds?', mbConfirmation,
+                   MB_YESNO) = IDYES;
+end;

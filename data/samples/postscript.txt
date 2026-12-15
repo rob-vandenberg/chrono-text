@@ -1,0 +1,18 @@
+%!PS-Adobe-3.0
+%%Title: My garden
+% Writes the number ⟦of the⟧ birds
+<< /PageSize [595 842] >> setpagedevice
+/Helvetica findfont 24 scalefont setfont
+/total 12 def‸
+
+/show-birds {
+    72 720 moveto
+    (Birds: ) show
+    total 10 string cvs show
+} def
+
+//show-birds exec
+<526F62696E> show
+<~;e9M?D#~> show
+showpage
+%%EOF

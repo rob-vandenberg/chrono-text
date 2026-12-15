@@ -1,0 +1,13 @@
+;;; Counts the birds ⟦in the⟧ garden
+(defvar *birds* '((robin . 12) (wren . 3)))‸
+
+#| Adds up the birds
+   that were seen |#
+(defun count-birds (birds)
+  (let ((total 0))
+    (dolist (bird birds total)
+      (setq total (+ total (cdr bird))))))
+
+(format t "Birds: ~a~%" (count-birds *birds*))
+(print (mapcar #'car *birds*))
+(print (list :sign #\B))

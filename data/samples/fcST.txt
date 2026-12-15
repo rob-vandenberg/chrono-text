@@ -1,0 +1,20 @@
+(* Counts the birds ⟦in the⟧ garden *)
+{attribute 'qualified_only'}
+FUNCTION_BLOCK CountBirds
+VAR_INPUT
+    Seen  : BOOL;
+END_VAR
+VAR
+    Total : INT := 0;‸
+    Pause : TON;
+    Start : DATE := DATE#2026-12-16;
+    Mask  : WORD := 16#FF;
+    Name  : STRING := 'Robin';
+    Wide  : WSTRING := "Wren";
+END_VAR
+// One bird more every time
+IF Seen AND Total < 100 THEN
+    Total := ABS(Total) + 1;
+END_IF;
+Pause(IN := Seen, PT := TIME#5s);
+END_FUNCTION_BLOCK

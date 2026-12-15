@@ -42,9 +42,10 @@
 #include <QShortcut>
 
 // --- Version ------------------------------------------------------------
-// preferences.cpp 0.1.60
+// preferences.cpp 0.1.64
 
 // --- Version history ----------------------------------------------------
+// v0.1.64: Delete All Settings names the own keywords and extensions
 // v0.1.60: Opens the Theme Editor
 // v0.1.58: A factory reset deletes the changes to the themes too
 // v0.1.56: The sections Languages and Printing
@@ -217,7 +218,8 @@ void Preferences::save()
 
 QString Preferences::factoryResetText() const
 {
-    return tr("Every setting will be deleted, your keyboard shortcuts, your custom texts and your changes to the themes included. Your files and unsaved texts are kept. "
+    return tr("Every setting will be deleted, your keyboard shortcuts, custom texts, own keywords and extensions, and your changes to the themes that come with the program included. "
+              "Your files, unsaved texts and your own themes are kept. "
               "A factory reset cannot be undone.");
 }
 

@@ -25,9 +25,10 @@
 #include <map>
 
 // --- Version ------------------------------------------------------------
-// lexer_setup.cpp 0.0.20
+// lexer_setup.cpp 0.1.64
 
 // --- Version history ----------------------------------------------------
+// v0.1.64: HTML, PHP, ASP and JSP have the styles and keywords of one another and of the JavaScript inside them
 // v0.0.20: Initial release
 
 namespace chrono_text {
@@ -45,7 +46,7 @@ const std::map<QString, QString> &lexers()
         {"errorlist", "errorlist"}, {"escseq", "escseq"}, {"escript", "escript"}, {"forth", "forth"},
         {"fortran", "fortran"}, {"fortran77", "f77"}, {"freebasic", "freebasic"}, {"gdscript", "gdscript"}, {"go", "cpp"},
         {"gui4cli", "gui4cli"}, {"haskell", "haskell"}, {"hollywood", "hollywood"}, {"html", "hypertext"}, {"ini", "props"},
-        {"inno", "inno"}, {"ihex", "ihex"}, {"java", "cpp"}, {"javascript.js", "cpp"}, {"json", "json"}, {"json5", "json"},
+        {"inno", "inno"}, {"ihex", "ihex"}, {"java", "cpp"}, {"javascript", "hypertext"}, {"javascript.js", "cpp"}, {"json", "json"}, {"json5", "json"},
         {"jsp", "hypertext"}, {"kix", "kix"}, {"latex", "latex"}, {"lisp", "lisp"}, {"lua", "lua"}, {"makefile", "makefile"},
         {"matlab", "matlab"}, {"mssql", "mssql"}, {"mmixal", "mmixal"}, {"nim", "nimrod"}, {"nncrontab", "nncrontab"},
         {"nsis", "nsis"}, {"objc", "cpp"}, {"oscript", "oscript"}, {"pascal", "pascal"}, {"perl", "perl"},
@@ -118,9 +119,16 @@ LexerSetup lexerSetup(const QString &language)
                             {"fold.preprocessor", "1"}, {"lexer.cpp.track.preprocessor", "0"}};
     } else if (setup.lexer == QStringLiteral("hypertext")) {
         const QString html = QStringLiteral("html");
-        setup.keywords = {{html, "instre1", 0}, {"javascript", "instre1", 1}, {"php", "instre1", 4}, {html, "instre2", 5}};
-        setup.substyles = {{SCE_H_TAG, html, substyleLists(1, 4)}, {SCE_H_ATTRIBUTE, html, substyleLists(5, 4)}};
-        setup.properties = {{"fold", "1"}, {"fold.compact", "0"}, {"fold.html", "1"}, {"fold.hypertext.comment", "1"}};
+        // ASP is written in VBScript: its own keywords and those of Visual Basic share a list.
+        setup.keywords = {{html, "instre1", 0}, {"javascript", "instre1", 1}, {"asp", "instre1", 2}, {"vb", "instre1", 2},
+                          {"php", "instre1", 4}, {html, "instre2", 5}};
+        // In this order: the numbers of the sub-styles in the themes follow from it.
+        setup.substyles = {{SCE_H_TAG, html, substyleLists(1, 4)}, {SCE_H_ATTRIBUTE, html, substyleLists(5, 4)},
+                           {SCE_HJ_WORD, "javascript", substyleLists(1, 8)}, {SCE_HPHP_WORD, "php", substyleLists(1, 8)},
+                           {SCE_HB_WORD, "asp", substyleLists(1, 8)}};
+        setup.properties = {{"fold", "1"}, {"fold.compact", "0"}, {"fold.html", "1"}, {"fold.hypertext.comment", "1"},
+                            {"asp.default.language", "2"}};
+        setup.filledStyles = {SCE_HJ_DEFAULT, SCE_HPHP_DEFAULT, SCE_HPHP_COMMENT, SCE_HBA_DEFAULT};
     } else if (language == QStringLiteral("xml")) {
         setup.keywords = {{language, "instre1", 5}};
         setup.properties = {{"lexer.xml.allow.scripts", "0"}};
@@ -143,6 +151,11 @@ LexerSetup lexerSetup(const QString &language)
     } else {
         for (int index = 0; index < listsSent(language); ++index)
             setup.keywords.push_back({language, generalList(index), index});
+        // The escape sequences color the text after them; else the colors of the theme would never show.
+        if (language == QStringLiteral("escseq"))
+            setup.properties = {{"lexer.escseq.colour.text", "1"}};
+        else if (language == QStringLiteral("errorlist"))
+            setup.properties = {{"lexer.errorlist.escape.sequences", "1"}};
         // Python, GDScript, R and Lua turn their substyle lists into sub-styles of the identifier (02b section 5.5).
         if (language == QStringLiteral("python"))
             setup.substyles = {{SCE_P_IDENTIFIER, language, substyleLists(1, 8)}};
@@ -154,6 +167,13 @@ LexerSetup lexerSetup(const QString &language)
             setup.substyles = {{SCE_LUA_IDENTIFIER, language, substyleLists(1, 4)}};
     }
     return setup;
+}
+
+QStringList styledWith(const QString &language)
+{
+    if (lexerSetup(language).lexer == QStringLiteral("hypertext"))
+        return {QStringLiteral("html"), QStringLiteral("javascript"), QStringLiteral("php"), QStringLiteral("asp")};
+    return {language};
 }
 
 } // namespace chrono_text

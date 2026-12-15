@@ -17,31 +17,62 @@
 
 #include "theme_editor/style_names.h"
 
+#include "theme_editor/style_name_tables.h"
+
 #include <QCoreApplication>
 
 #include <map>
+#include <vector>
 
 // --- Version ------------------------------------------------------------
-// style_names.cpp 0.1.60
+// style_names.cpp 0.1.64
 
 // --- Version history ----------------------------------------------------
+// v0.1.64: Plain names for all languages; those of the first 24 stay here
 // v0.1.60: Initial release
 
 namespace chrono_text {
 
 namespace {
 
-// The user's own lists of words; %1 is the number of the list.
-constexpr const char *ownWords = QT_TRANSLATE_NOOP("ThemeEditor", "Your own keywords, list %1");
+using style_names::Name;
+using style_names::ownWords;
 constexpr const char *ownTags = QT_TRANSLATE_NOOP("ThemeEditor", "Your own tags, list %1");
 constexpr const char *ownAttributes = QT_TRANSLATE_NOOP("ThemeEditor", "Your own attributes, list %1");
 constexpr const char *ownVariables = QT_TRANSLATE_NOOP("ThemeEditor", "Your own variables, list %1");
 
-struct Name {
-    Name(const char *words, int number = 0) : text(words), list(number) {}
-    const char *text;
-    int list;
-};
+// The colors of the escape sequences, in the order of their numbers.
+const std::vector<const char *> &escapeColors()
+{
+    static const std::vector<const char *> colors{QT_TRANSLATE_NOOP("ThemeEditor", "normal"), QT_TRANSLATE_NOOP("ThemeEditor", "black"),
+        QT_TRANSLATE_NOOP("ThemeEditor", "red"), QT_TRANSLATE_NOOP("ThemeEditor", "green"), QT_TRANSLATE_NOOP("ThemeEditor", "yellow"),
+        QT_TRANSLATE_NOOP("ThemeEditor", "blue"), QT_TRANSLATE_NOOP("ThemeEditor", "magenta"), QT_TRANSLATE_NOOP("ThemeEditor", "cyan"),
+        QT_TRANSLATE_NOOP("ThemeEditor", "white")};
+    return colors;
+}
+
+// "Red on green", "Bold: red on green": the numbers count through the colors of the text, then those of the background.
+QString ofEscapeSequence(int style)
+{
+    constexpr int afterTheFirst = 31;  // the numbers 31 to 39 are kept for other things
+    constexpr int afterTheGap = 40;
+    constexpr int firstBold = 90;
+    constexpr int firstOther = 171;
+    if (style == firstOther)
+        return QCoreApplication::translate("ThemeEditor", "Escape sequences");
+    if (style == firstOther + 1)
+        return QCoreApplication::translate("ThemeEditor", "Unknown escape sequences");
+    if (style < 0 || style > firstOther || (style >= afterTheFirst && style < afterTheGap))
+        return {};
+    const bool isBold = style >= firstBold;
+    const int number = isBold ? style - firstBold : style >= afterTheGap ? style - (afterTheGap - afterTheFirst) : style;
+    const auto colors = static_cast<int>(escapeColors().size());
+    const auto color = [](int at) { return QCoreApplication::translate("ThemeEditor", escapeColors()[static_cast<std::size_t>(at)]); };
+    QString name = (isBold ? QCoreApplication::translate("ThemeEditor", "Bold: %1 on %2") : QCoreApplication::translate("ThemeEditor", "%1 on %2"))
+                       .arg(color(number % colors), color(number / colors));
+    name[0] = name[0].toUpper();
+    return name;
+}
 
 const std::map<QString, std::map<int, Name>> &languageNames()
 {
@@ -676,14 +707,19 @@ namespace style_names {
 
 QString ofLanguage(const QString &language, int style)
 {
-    const auto names = languageNames().find(language);
-    if (names == languageNames().end())
-        return {};
-    const auto name = names->second.find(style);
-    if (name == names->second.end())
-        return {};
-    const QString text = QCoreApplication::translate("ThemeEditor", name->second.text);
-    return name->second.list == 0 ? text : text.arg(name->second.list);
+    if (language == QLatin1String("escseq"))
+        return ofEscapeSequence(style);
+    for (const Table *table : {&languageNames(), &namesFromAToE(), &namesFromFToO(), &namesFromPToZ()}) {
+        const auto names = table->find(language);
+        if (names == table->end())
+            continue;
+        const auto name = names->second.find(style);
+        if (name == names->second.end())
+            return {};
+        const QString text = QCoreApplication::translate("ThemeEditor", name->second.text);
+        return name->second.list == 0 ? text : text.arg(name->second.list);
+    }
+    return {};
 }
 
 QString ofGlobal(const QString &name)

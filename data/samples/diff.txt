@@ -1,0 +1,12 @@
+diff --git a/garden.txt b/garden.txt
+index 3f2a1b0..8c4d2e9 100644
+--- a/garden.txt
++++ b/garden.txt
+@@ -1,5 +1,6 @@
+ The birds in the garden
+ 
+-robin 3
++robin 12
++wren ⟦five times⟧
+ owl 1
+ Thank you for counting.‸

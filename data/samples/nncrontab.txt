@@ -1,0 +1,9 @@
+# Counts the birds ⟦in the⟧ garden
+#( CountBirds
+\ Every hour on a working day
+AsService NoLog
+Time: 0 9-17 * * 1-5‸
+Action:
+    MSG: "Good morning, %USERNAME%!"
+    START-APP: count.exe robin
+)#

@@ -1,0 +1,17 @@
+; Counts the birds ⟦in the⟧ garden
+Break On
+$total = 0
+$limit = 12‸
+
+While $total < $limit
+    $total = $total + CountBird("Robin")
+Loop
+
+? "Hello " + @UserId + ', there are ' + $total + ' birds.'
+
+Function CountBird($name)
+    $CountBird = 0
+    If Len($name) > 3
+        $CountBird = 1
+    EndIf
+EndFunction

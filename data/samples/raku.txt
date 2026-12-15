@@ -1,0 +1,22 @@
+# Counts the birds ⟦in the⟧ garden
+=begin pod
+The birds of one garden
+=end pod
+use v6;
+class Bird {
+    has Str $.name;
+    has Int $.seen = 0;‸
+}
+
+sub count(@birds --> Int) {
+    return [+] @birds.map(*.seen);
+}
+
+my %seen = robin => 12, wren => 3;
+my @birds = %seen.map({
+    Bird.new(name => .key, seen => .value)
+});
+say "Birds: {count(@birds)}" if 'robin wren' ~~ m:i/ ^ \w+ /;
+say #`(only once) q:to/END/;
+    Thank you for counting.
+    END

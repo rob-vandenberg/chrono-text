@@ -63,9 +63,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_settings_of_languages.cpp 0.1.63
+// test_settings_of_languages.cpp 0.1.64
 
 // --- Version history ----------------------------------------------------
+// v0.1.64: An extension with a dot inside
 // v0.1.63: The user's own keywords and extensions
 // v0.1.60: The page Edit theme is gone
 // v0.1.57: The sub-sections Styles and File types
@@ -617,6 +618,7 @@ void TestSettingsOfLanguages::theSameOwnExtension()
 void TestSettingsOfLanguages::whatTheUserTypes()
 {
     QCOMPARE(own_words::typedExtensions("  .Foo *.bar, baz;foo  *.* ? "), QStringList({"foo", "bar", "baz"}));
+    QCOMPARE(own_words::typedExtensions("html.erb .tar.gz x."), QStringList({"erb", "gz", "x"}));  // the last part counts
     LanguagesPage *languages = page();
     choose(languages, "python");
     QLineEdit *field = languages->fields()->ownExtensionsField();

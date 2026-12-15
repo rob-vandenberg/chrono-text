@@ -31,12 +31,14 @@
 #include <QFontDatabase>
 
 #include <algorithm>
+#include <map>
 #include <array>
 
 // --- Version ------------------------------------------------------------
-// text_styler.cpp 0.1.63
+// text_styler.cpp 0.1.64
 
 // --- Version history ----------------------------------------------------
+// v0.1.64: HTML, PHP, ASP and JSP have the styles of one another and of the JavaScript inside them; the DOS style has its color
 // v0.1.63: The user's own keywords and extensions
 // v0.1.62: A theme that gets another name
 // v0.1.61: Tells that there are other themes; a theme file from elsewhere can do no harm
@@ -142,6 +144,9 @@ void applyNamedColours(ScintillaEditBase *area, const TextTheme &theme)
 QByteArray wordsOf(const TextTheme &theme, const QString &language, const QString &list)
 {
     QString words = languages::keywords(language, list);
+    // The lexers of these compare in small letters, and the lists have capitals.
+    if (language == QLatin1String("forth") || language == QLatin1String("vhdl"))
+        words = words.toLower();
     if (const LexerTheme *lexer = theme.lexer(language)) {
         for (const ThemeStyle &style : lexer->styles) {
             if (style.keywordClass == list && !style.extraWords.isEmpty())
@@ -161,10 +166,11 @@ void setLexer(ScintillaEditBase *area, const TextTheme &theme, const LexerSetup 
     for (const auto &[name, value] : setup.properties)
         area->send(SCI_SETPROPERTY, reinterpret_cast<Scintilla::uptr_t>(name.toUtf8().constData()),
                    reinterpret_cast<Scintilla::sptr_t>(value.toUtf8().constData()));
-    for (const KeywordSource &source : setup.keywords) {
-        const QByteArray words = wordsOf(theme, source.language, source.list);
-        area->send(SCI_SETKEYWORDS, static_cast<Scintilla::uptr_t>(source.wordList), reinterpret_cast<Scintilla::sptr_t>(words.constData()));
-    }
+    std::map<int, QByteArray> lists;  // two languages can share one
+    for (const KeywordSource &source : setup.keywords)
+        lists[source.wordList] += wordsOf(theme, source.language, source.list) + ' ';
+    for (const auto &[number, words] : lists)
+        area->send(SCI_SETKEYWORDS, static_cast<Scintilla::uptr_t>(number), reinterpret_cast<Scintilla::sptr_t>(words.constData()));
     // Sub-styles (03 section 4.3): allocated in order, the theme's style 128 being the first.
     area->send(SCI_FREESUBSTYLES);
     QByteArray bases(256, '\0');
@@ -192,9 +198,12 @@ bool hasSameWords(const TextTheme &one, const TextTheme &other)
 
 bool looksSame(const TextTheme &one, const TextTheme &other, const QString &language)
 {
-    const LexerTheme *a = one.lexer(language);
-    const LexerTheme *b = other.lexer(language);
-    return one.globals == other.globals && (a == nullptr || b == nullptr ? a == b : a->styles == b->styles);
+    const QStringList styled = styledWith(language);
+    return one.globals == other.globals && std::all_of(styled.begin(), styled.end(), [&](const QString &each) {
+        const LexerTheme *a = one.lexer(each);
+        const LexerTheme *b = other.lexer(each);
+        return a == nullptr || b == nullptr ? a == b : a->styles == b->styles;
+    });
 }
 
 } // namespace
@@ -220,12 +229,19 @@ void applyThemeStyles(ScintillaEditBase *area, const TextTheme &theme, const QSt
     // 3: the language's styles, in file order.
     const LexerSetup setup = lexerSetup(language);
     if (!setup.lexer.isEmpty()) {
-        if (const LexerTheme *lexer = theme.lexer(language)) {
-            for (const ThemeStyle &style : lexer->styles)
-                applyStyle(area, style.id, style);
+        for (const QString &each : styledWith(language)) {
+            if (const LexerTheme *lexer = theme.lexer(each)) {
+                for (const ThemeStyle &style : lexer->styles)
+                    applyStyle(area, style.id, style);
+            }
         }
         for (const int style : setup.filledStyles)
             area->send(SCI_STYLESETEOLFILLED, static_cast<Scintilla::uptr_t>(style), 1);
+    }
+    // Text without a lexer, the DOS style, has one style of its own in the theme.
+    if (const LexerTheme *plain = setup.lexer.isEmpty() ? theme.lexer(language) : nullptr; plain != nullptr && !plain->styles.empty()) {
+        applyStyle(area, defaultStyle, plain->styles.front());
+        applyStyle(area, 0, plain->styles.front());
     }
     // 4: the global styles that are Scintilla styles.
     for (const ThemeStyle &style : theme.globals) {

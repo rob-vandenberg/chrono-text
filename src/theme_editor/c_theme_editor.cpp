@@ -17,6 +17,7 @@
 
 #include "theme_editor/c_theme_editor.h"
 
+#include "documents/languages.h"
 #include "c_message_box.h"
 #include "documents/text_styler.h"
 #include "documents/theme_folder.h"
@@ -43,9 +44,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// c_theme_editor.cpp 0.1.63
+// c_theme_editor.cpp 0.1.64
 
 // --- Version history ----------------------------------------------------
+// v0.1.64: The languages have their names of the Language menu; a new theme says what it is a copy of
 // v0.1.63: OK, Apply and Cancel, as in the Settings window
 // v0.1.62: The theme at the top right, with New, Rename and Delete; the search finds the names of parts
 // v0.1.61: The user's own themes: Save as New Theme, Import, Export and Delete Theme
@@ -104,7 +106,10 @@ CThemeEditor::CThemeEditor(TextStyler &styler, QSettings &settings, QWidget *par
     , m_import(new QPushButton)
     , m_export(new QPushButton)
 {
-    enableSearch([this](int section, const QString &words) { return ThemePage::find(m_edited, m_languages[section], words).has_value(); });
+    enableSearch([this](int section, const QString &words) {
+        // Also by the name in the theme file, which people know from elsewhere.
+        return m_fileNames.value(m_languages[section]).contains(words, Qt::CaseInsensitive) || ThemePage::find(m_edited, m_languages[section], words).has_value();
+    });
     abovePage()->addWidget(m_label);
     abovePage()->addWidget(m_themes);
     for (QToolButton *button : {m_new, m_rename, m_delete}) {
@@ -196,8 +201,10 @@ void CThemeEditor::addLanguages()
     const TextTheme every = text_themes::read(text_themes::shippedFile(text_themes::lightDefault)).value_or(TextTheme());
     for (const LexerTheme &lexer : every.lexers) {
         // The search result comes with Find in Files.
-        if (!lexer.styles.empty() && lexer.name != QLatin1String("searchResult"))
-            all.emplace_back(lexer.description.isEmpty() ? lexer.name : lexer.description, lexer.name);
+        if (lexer.styles.empty() || lexer.name == QLatin1String("searchResult"))
+            continue;
+        all.emplace_back(languages::shownName(lexer.name), lexer.name);
+        m_fileNames[lexer.name] = lexer.description;
     }
     std::sort(all.begin(), all.end(), [](const auto &one, const auto &other) { return one.first.compare(other.first, Qt::CaseInsensitive) < 0; });
     for (const auto &[shown, name] : all)
@@ -285,7 +292,8 @@ void CThemeEditor::renameTheme()
 
 void CThemeEditor::makeNewTheme()
 {
-    ThemeNameDialog ask(tr("New Theme"), tr("Create"), theme_folder::freeName(text_themes::shownName(m_edited.name())), this);
+    ThemeNameDialog ask(tr("New Theme"), tr("Create"), theme_folder::freeName(text_themes::shownName(m_edited.name())), this, {},
+                        tr("Starts as a copy of %1.").arg(text_themes::shownName(m_edited.name())));
     if (ask.exec() != QDialog::Accepted)
         return;
     const QString file = theme_folder::fileOf(ask.name());
@@ -492,6 +500,8 @@ void CThemeEditor::showTexts()
     m_export->setText(tr("Export..."));
     m_newThemeNote->setText(tr("To use this theme, choose it in Preferences > Text area > Theme."));
     setSectionName(0, tr("All languages"));
+    for (int section = 1; section < static_cast<int>(m_languages.size()); ++section)
+        setSectionName(section, languages::shownName(m_languages[section]));
     showThemes();
     showButtons();
 }

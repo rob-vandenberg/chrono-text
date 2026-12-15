@@ -1,0 +1,15 @@
+% The page ⟦about the⟧ garden
+\documentclass[11pt]{article}
+\usepackage{comment}
+\begin{document}
+\section{Birds \& trees}
+Seen today: \textbf{12} birds.\\‸
+The average is $x = \frac{a + b}{2}$, or:
+\[ y = \sqrt{x^2 + 1} \]
+\begin{verbatim}
+robin = 12
+\end{verbatim}
+\begin{comment}
+Not on the page
+\end{comment}
+\end{document}

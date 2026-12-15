@@ -26,9 +26,10 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// languages.h 0.1.63
+// languages.h 0.1.64
 
 // --- Version history ----------------------------------------------------
+// v0.1.64: The name of a language as the program shows it
 // v0.1.63: The user's own keywords and extensions
 // v0.1.57: The extensions of a language, the own ones of the theme too
 // v0.1.43: The indentation langs.xml gives a language
@@ -53,6 +54,8 @@ inline const QString normal = QStringLiteral("normal");
 const std::vector<LanguageInfo> &all();
 // The language with this key; null when there is none.
 const LanguageInfo *find(const QString &name);
+// Its name as the Language menu shows it, also that of the JavaScript inside HTML, which has no place in the menu.
+QString shownName(const QString &name);
 // The status bar's long name, translated; Normal Text's for an unknown key.
 QString longName(const QString &name);
 

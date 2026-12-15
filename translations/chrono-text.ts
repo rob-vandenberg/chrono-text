@@ -2379,7 +2379,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/documents/languages.cpp" line="+99"/>
+        <location filename="../src/documents/languages.cpp" line="+100"/>
         <location filename="../src/menus/language_menu.cpp" line="+1"/>
         <source>None (Normal Text)</source>
         <translation type="unfinished"></translation>
@@ -2885,12 +2885,17 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <location line="+38"/>
+        <source>JavaScript (embedded)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <location filename="../src/menus/language_menu.cpp" line="+1"/>
         <source>S</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/documents/languages.cpp" line="+1"/>
+        <location filename="../src/documents/languages.cpp" line="-37"/>
         <location filename="../src/menus/language_menu.cpp" line="+1"/>
         <source>SAS</source>
         <translation type="unfinished"></translation>
@@ -5767,12 +5772,12 @@
 <context>
     <name>ThemeEditor</name>
     <message>
-        <location filename="../src/theme_editor/style_names.cpp" line="+35"/>
+        <location filename="../src/theme_editor/style_name_tables.h" line="+37"/>
         <source>Your own keywords, list %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location filename="../src/theme_editor/style_names.cpp" line="+40"/>
         <source>Your own tags, list %1</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5787,7 +5792,74 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <location line="+5"/>
+        <source>normal</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>black</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>red</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>green</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>yellow</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>blue</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>magenta</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>cyan</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>white</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <location line="+12"/>
+        <location filename="../src/theme_editor/style_names_a_to_e.cpp" line="+379"/>
+        <source>Escape sequences</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <location filename="../src/theme_editor/style_names_a_to_e.cpp" line="+1"/>
+        <source>Unknown escape sequences</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+7"/>
+        <source>Bold: %1 on %2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>%1 on %2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+10"/>
         <location line="+28"/>
         <location line="+30"/>
         <location line="+28"/>
@@ -5801,6 +5873,53 @@
         <location line="+16"/>
         <location line="+57"/>
         <location line="+26"/>
+        <location filename="../src/theme_editor/style_names_a_to_e.cpp" line="-344"/>
+        <location line="+31"/>
+        <location line="+12"/>
+        <location line="+16"/>
+        <location line="+18"/>
+        <location line="+35"/>
+        <location line="+19"/>
+        <location line="+24"/>
+        <location line="+12"/>
+        <location line="+33"/>
+        <location line="+24"/>
+        <location line="+13"/>
+        <location line="+23"/>
+        <location line="+113"/>
+        <location filename="../src/theme_editor/style_names_f_to_o.cpp" line="+39"/>
+        <location line="+17"/>
+        <location line="+16"/>
+        <location line="+15"/>
+        <location line="+23"/>
+        <location line="+29"/>
+        <location line="+30"/>
+        <location line="+37"/>
+        <location line="+5"/>
+        <location line="+39"/>
+        <location line="+29"/>
+        <location line="+15"/>
+        <location line="+61"/>
+        <location line="+17"/>
+        <location line="+12"/>
+        <location line="+12"/>
+        <location line="+35"/>
+        <location filename="../src/theme_editor/style_names_p_to_z.cpp" line="+37"/>
+        <location line="+21"/>
+        <location line="+26"/>
+        <location line="+21"/>
+        <location line="+38"/>
+        <location line="+10"/>
+        <location line="+49"/>
+        <location line="+32"/>
+        <location line="+15"/>
+        <location line="+27"/>
+        <location line="+30"/>
+        <location line="+39"/>
+        <location line="+39"/>
+        <location line="+54"/>
+        <location line="+21"/>
+        <location line="+18"/>
         <source>Names</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5824,6 +5943,54 @@
         <location line="+19"/>
         <location line="+48"/>
         <location line="+27"/>
+        <location filename="../src/theme_editor/style_names_a_to_e.cpp" line="-372"/>
+        <location line="+29"/>
+        <location line="+17"/>
+        <location line="+10"/>
+        <location line="+36"/>
+        <location line="+22"/>
+        <location line="+12"/>
+        <location line="+33"/>
+        <location line="+9"/>
+        <location line="+32"/>
+        <location line="+37"/>
+        <location line="+23"/>
+        <location line="+49"/>
+        <location line="+65"/>
+        <location filename="../src/theme_editor/style_names_f_to_o.cpp" line="-390"/>
+        <location line="+16"/>
+        <location line="+16"/>
+        <location line="+19"/>
+        <location line="+12"/>
+        <location line="+28"/>
+        <location line="+8"/>
+        <location line="+21"/>
+        <location line="+51"/>
+        <location line="+27"/>
+        <location line="+7"/>
+        <location line="+30"/>
+        <location line="+7"/>
+        <location line="+66"/>
+        <location line="+17"/>
+        <location line="+20"/>
+        <location line="+11"/>
+        <location line="+22"/>
+        <location filename="../src/theme_editor/style_names_p_to_z.cpp" line="-432"/>
+        <location line="+14"/>
+        <location line="+30"/>
+        <location line="+9"/>
+        <location line="+43"/>
+        <location line="+13"/>
+        <location line="+49"/>
+        <location line="+37"/>
+        <location line="+5"/>
+        <location line="+62"/>
+        <location line="+30"/>
+        <location line="+48"/>
+        <location line="+45"/>
+        <location line="+9"/>
+        <location line="+21"/>
+        <location line="+11"/>
         <source>Keywords</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5837,6 +6004,19 @@
         <location line="+27"/>
         <location line="+190"/>
         <location line="+173"/>
+        <location filename="../src/theme_editor/style_names_a_to_e.cpp" line="-373"/>
+        <location line="+48"/>
+        <location line="+121"/>
+        <location line="+68"/>
+        <location line="+24"/>
+        <location filename="../src/theme_editor/style_names_f_to_o.cpp" line="-135"/>
+        <location line="+105"/>
+        <location line="+9"/>
+        <location line="+22"/>
+        <location filename="../src/theme_editor/style_names_p_to_z.cpp" line="-327"/>
+        <location line="+61"/>
+        <location line="+103"/>
+        <location line="+157"/>
         <source>Types</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5861,6 +6041,61 @@
         <location line="+21"/>
         <location line="+48"/>
         <location line="+25"/>
+        <location filename="../src/theme_editor/style_names_a_to_e.cpp" line="-260"/>
+        <location line="+29"/>
+        <location line="+14"/>
+        <location line="+10"/>
+        <location line="+18"/>
+        <location line="+17"/>
+        <location line="+19"/>
+        <location line="+16"/>
+        <location line="+26"/>
+        <location line="+22"/>
+        <location line="+23"/>
+        <location line="+6"/>
+        <location line="+18"/>
+        <location line="+19"/>
+        <location line="+28"/>
+        <location line="+31"/>
+        <location line="+70"/>
+        <location filename="../src/theme_editor/style_names_f_to_o.cpp" line="-375"/>
+        <location line="+7"/>
+        <location line="+16"/>
+        <location line="+16"/>
+        <location line="+17"/>
+        <location line="+40"/>
+        <location line="+19"/>
+        <location line="+50"/>
+        <location line="+26"/>
+        <location line="+9"/>
+        <location line="+30"/>
+        <location line="+16"/>
+        <location line="+18"/>
+        <location line="+28"/>
+        <location line="+9"/>
+        <location line="+23"/>
+        <location line="+11"/>
+        <location line="+19"/>
+        <location line="+24"/>
+        <location filename="../src/theme_editor/style_names_p_to_z.cpp" line="-422"/>
+        <location line="+14"/>
+        <location line="+24"/>
+        <location line="+20"/>
+        <location line="+37"/>
+        <location line="+18"/>
+        <location line="+34"/>
+        <location line="+27"/>
+        <location line="+15"/>
+        <location line="+12"/>
+        <location line="+14"/>
+        <location line="+22"/>
+        <location line="+29"/>
+        <location line="+32"/>
+        <location line="+45"/>
+        <location line="+43"/>
+        <location line="+13"/>
+        <location line="+13"/>
+        <location line="+25"/>
         <source>Numbers</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5874,6 +6109,45 @@
         <location line="+27"/>
         <location line="+161"/>
         <location line="+206"/>
+        <location filename="../src/theme_editor/style_names_a_to_e.cpp" line="-365"/>
+        <location line="+31"/>
+        <location line="+9"/>
+        <location line="+14"/>
+        <location line="+37"/>
+        <location line="+18"/>
+        <location line="+15"/>
+        <location line="+25"/>
+        <location line="+23"/>
+        <location line="+28"/>
+        <location line="+37"/>
+        <location line="+28"/>
+        <location line="+31"/>
+        <location line="+71"/>
+        <location filename="../src/theme_editor/style_names_f_to_o.cpp" line="-377"/>
+        <location line="+39"/>
+        <location line="+49"/>
+        <location line="+8"/>
+        <location line="+23"/>
+        <location line="+84"/>
+        <location line="+63"/>
+        <location line="+35"/>
+        <location line="+23"/>
+        <location line="+30"/>
+        <location filename="../src/theme_editor/style_names_p_to_z.cpp" line="-434"/>
+        <location line="+36"/>
+        <location line="+48"/>
+        <location line="+27"/>
+        <location line="+31"/>
+        <location line="+28"/>
+        <location line="+19"/>
+        <location line="+13"/>
+        <location line="+9"/>
+        <location line="+53"/>
+        <location line="+37"/>
+        <location line="+84"/>
+        <location line="+13"/>
+        <location line="+12"/>
+        <location line="+33"/>
         <source>Text between quotes</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5884,6 +6158,18 @@
         <location line="+28"/>
         <location line="+79"/>
         <location line="+368"/>
+        <location filename="../src/theme_editor/style_names_a_to_e.cpp" line="-337"/>
+        <location line="+141"/>
+        <location line="+95"/>
+        <location line="+31"/>
+        <location filename="../src/theme_editor/style_names_f_to_o.cpp" line="-257"/>
+        <location line="+168"/>
+        <location line="+37"/>
+        <location line="+79"/>
+        <location filename="../src/theme_editor/style_names_p_to_z.cpp" line="-362"/>
+        <location line="+60"/>
+        <location line="+84"/>
+        <location line="+211"/>
         <source>Single characters</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5908,6 +6194,56 @@
         <location line="+50"/>
         <location line="+33"/>
         <location line="+16"/>
+        <location filename="../src/theme_editor/style_names_a_to_e.cpp" line="-295"/>
+        <location line="+27"/>
+        <location line="+18"/>
+        <location line="+25"/>
+        <location line="+20"/>
+        <location line="+15"/>
+        <location line="+19"/>
+        <location line="+24"/>
+        <location line="+19"/>
+        <location line="+33"/>
+        <location line="+16"/>
+        <location line="+21"/>
+        <location line="+28"/>
+        <location line="+45"/>
+        <location line="+56"/>
+        <location filename="../src/theme_editor/style_names_f_to_o.cpp" line="-372"/>
+        <location line="+16"/>
+        <location line="+15"/>
+        <location line="+23"/>
+        <location line="+26"/>
+        <location line="+14"/>
+        <location line="+19"/>
+        <location line="+49"/>
+        <location line="+24"/>
+        <location line="+10"/>
+        <location line="+27"/>
+        <location line="+15"/>
+        <location line="+22"/>
+        <location line="+39"/>
+        <location line="+33"/>
+        <location line="+15"/>
+        <location line="+24"/>
+        <location filename="../src/theme_editor/style_names_p_to_z.cpp" line="-434"/>
+        <location line="+35"/>
+        <location line="+21"/>
+        <location line="+36"/>
+        <location line="+19"/>
+        <location line="+27"/>
+        <location line="+39"/>
+        <location line="+8"/>
+        <location line="+17"/>
+        <location line="+11"/>
+        <location line="+20"/>
+        <location line="+31"/>
+        <location line="+32"/>
+        <location line="+46"/>
+        <location line="+43"/>
+        <location line="+8"/>
+        <location line="+17"/>
+        <location line="+23"/>
         <source>Signs and operators</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5920,6 +6256,13 @@
         <location line="+27"/>
         <location line="+27"/>
         <location line="+179"/>
+        <location filename="../src/theme_editor/style_names_a_to_e.cpp" line="-365"/>
+        <location line="+200"/>
+        <location line="+37"/>
+        <location filename="../src/theme_editor/style_names_f_to_o.cpp" line="-161"/>
+        <location line="+138"/>
+        <location filename="../src/theme_editor/style_names_p_to_z.cpp" line="-321"/>
+        <location line="+153"/>
         <source>Text kept as it is</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5933,6 +6276,14 @@
         <location line="+27"/>
         <location line="+269"/>
         <location line="+30"/>
+        <location filename="../src/theme_editor/style_names_a_to_e.cpp" line="-236"/>
+        <location line="+200"/>
+        <location line="+37"/>
+        <location filename="../src/theme_editor/style_names_f_to_o.cpp" line="-185"/>
+        <location line="+186"/>
+        <location filename="../src/theme_editor/style_names_p_to_z.cpp" line="-178"/>
+        <location line="+26"/>
+        <location line="+153"/>
         <source>Regular expressions</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5961,6 +6312,48 @@
         <location line="+34"/>
         <location line="+27"/>
         <location line="+28"/>
+        <location filename="../src/theme_editor/style_names_a_to_e.cpp" line="-236"/>
+        <location line="+28"/>
+        <location line="+5"/>
+        <location line="+13"/>
+        <location line="+18"/>
+        <location line="+51"/>
+        <location line="+27"/>
+        <location line="+26"/>
+        <location line="+7"/>
+        <location line="+26"/>
+        <location line="+62"/>
+        <location line="+94"/>
+        <location filename="../src/theme_editor/style_names_f_to_o.cpp" line="-353"/>
+        <location line="+16"/>
+        <location line="+16"/>
+        <location line="+17"/>
+        <location line="+95"/>
+        <location line="+24"/>
+        <location line="+14"/>
+        <location line="+28"/>
+        <location line="+12"/>
+        <location line="+16"/>
+        <location line="+12"/>
+        <location line="+44"/>
+        <location line="+18"/>
+        <location line="+42"/>
+        <location filename="../src/theme_editor/style_names_p_to_z.cpp" line="-260"/>
+        <location line="+18"/>
+        <location line="+8"/>
+        <location line="+17"/>
+        <location line="+27"/>
+        <location line="+38"/>
+        <location line="+52"/>
+        <location line="+45"/>
+        <location line="+24"/>
+        <location line="+32"/>
+        <location line="+33"/>
+        <location line="+35"/>
+        <location line="+38"/>
+        <location line="+7"/>
+        <location line="+17"/>
+        <location line="+28"/>
         <source>Comments</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5975,6 +6368,18 @@
         <location line="+141"/>
         <location line="+18"/>
         <location line="+191"/>
+        <location filename="../src/theme_editor/style_names_a_to_e.cpp" line="-356"/>
+        <location line="+263"/>
+        <location line="+94"/>
+        <location filename="../src/theme_editor/style_names_f_to_o.cpp" line="-278"/>
+        <location line="+93"/>
+        <location line="+156"/>
+        <location line="+30"/>
+        <location line="+12"/>
+        <location filename="../src/theme_editor/style_names_p_to_z.cpp" line="-433"/>
+        <location line="+123"/>
+        <location line="+153"/>
+        <location line="+130"/>
         <source>Comments after //</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5989,6 +6394,15 @@
         <location line="+188"/>
         <location line="+135"/>
         <location line="+27"/>
+        <location filename="../src/theme_editor/style_names_a_to_e.cpp" line="-356"/>
+        <location line="+200"/>
+        <location line="+37"/>
+        <location line="+26"/>
+        <location line="+94"/>
+        <location filename="../src/theme_editor/style_names_f_to_o.cpp" line="-197"/>
+        <location line="+186"/>
+        <location filename="../src/theme_editor/style_names_p_to_z.cpp" line="-282"/>
+        <location line="+153"/>
         <source>Documentation comments</source>
         <translation type="unfinished"></translation>
     </message>
@@ -6001,6 +6415,13 @@
         <location line="+27"/>
         <location line="+27"/>
         <location line="+350"/>
+        <location filename="../src/theme_editor/style_names_a_to_e.cpp" line="-356"/>
+        <location line="+200"/>
+        <location line="+37"/>
+        <location line="+27"/>
+        <location filename="../src/theme_editor/style_names_f_to_o.cpp" line="+1"/>
+        <location filename="../src/theme_editor/style_names_p_to_z.cpp" line="-152"/>
+        <location line="+153"/>
         <source>Documentation comments after ///</source>
         <translation type="unfinished"></translation>
     </message>
@@ -6013,6 +6434,15 @@
         <location line="+27"/>
         <location line="+27"/>
         <location line="+230"/>
+        <location filename="../src/theme_editor/style_names_a_to_e.cpp" line="-263"/>
+        <location line="+200"/>
+        <location line="+37"/>
+        <location line="+27"/>
+        <location line="+19"/>
+        <location filename="../src/theme_editor/style_names_f_to_o.cpp" line="+1"/>
+        <location filename="../src/theme_editor/style_names_p_to_z.cpp" line="-152"/>
+        <location line="+153"/>
+        <location line="+156"/>
         <source>Documentation keywords</source>
         <translation type="unfinished"></translation>
     </message>
@@ -6024,6 +6454,14 @@
         <location line="+25"/>
         <location line="+27"/>
         <location line="+27"/>
+        <location filename="../src/theme_editor/style_names_a_to_e.cpp" line="-282"/>
+        <location line="+200"/>
+        <location line="+37"/>
+        <location line="+27"/>
+        <location filename="../src/theme_editor/style_names_f_to_o.cpp" line="+1"/>
+        <location filename="../src/theme_editor/style_names_p_to_z.cpp" line="-308"/>
+        <location line="+153"/>
+        <location line="+156"/>
         <source>Unknown documentation keywords</source>
         <translation type="unfinished"></translation>
     </message>
@@ -6034,6 +6472,23 @@
         <location line="+107"/>
         <location line="+321"/>
         <location line="+52"/>
+        <location filename="../src/theme_editor/style_names_a_to_e.cpp" line="-262"/>
+        <location line="+83"/>
+        <location line="+30"/>
+        <location line="+86"/>
+        <location line="+37"/>
+        <location line="+63"/>
+        <location filename="../src/theme_editor/style_names_f_to_o.cpp" line="-350"/>
+        <location line="+16"/>
+        <location line="+17"/>
+        <location line="+74"/>
+        <location line="+32"/>
+        <location line="+180"/>
+        <location line="+34"/>
+        <location filename="../src/theme_editor/style_names_p_to_z.cpp" line="-337"/>
+        <location line="+29"/>
+        <location line="+153"/>
+        <location line="+111"/>
         <source>Preprocessor lines</source>
         <translation type="unfinished"></translation>
     </message>
@@ -6042,6 +6497,9 @@
         <location line="+28"/>
         <location line="+30"/>
         <location line="+107"/>
+        <location filename="../src/theme_editor/style_names_a_to_e.cpp" line="-298"/>
+        <location filename="../src/theme_editor/style_names_p_to_z.cpp" line="-263"/>
+        <location line="+153"/>
         <source>Comments in preprocessor lines</source>
         <translation type="unfinished"></translation>
     </message>
@@ -6050,12 +6508,16 @@
         <location line="+28"/>
         <location line="+30"/>
         <location line="+107"/>
+        <location filename="../src/theme_editor/style_names_a_to_e.cpp" line="+1"/>
+        <location filename="../src/theme_editor/style_names_p_to_z.cpp" line="-152"/>
+        <location line="+153"/>
         <source>Documentation comments in preprocessor lines</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="-136"/>
         <location line="+491"/>
+        <location filename="../src/theme_editor/style_names_a_to_e.cpp" line="+262"/>
         <source>Raw text between quotes</source>
         <translation type="unfinished"></translation>
     </message>
@@ -6078,6 +6540,27 @@
         <location line="+42"/>
         <location line="+27"/>
         <location line="+41"/>
+        <location filename="../src/theme_editor/style_names_a_to_e.cpp" line="-275"/>
+        <location line="+79"/>
+        <location line="+103"/>
+        <location line="+18"/>
+        <location line="+37"/>
+        <location filename="../src/theme_editor/style_names_f_to_o.cpp" line="-360"/>
+        <location line="+16"/>
+        <location line="+34"/>
+        <location line="+102"/>
+        <location line="+9"/>
+        <location line="+21"/>
+        <location line="+42"/>
+        <location line="+15"/>
+        <location line="+35"/>
+        <location line="+54"/>
+        <location line="+20"/>
+        <location line="+27"/>
+        <location filename="../src/theme_editor/style_names_p_to_z.cpp" line="-220"/>
+        <location line="+55"/>
+        <location line="+153"/>
+        <location line="+80"/>
         <source>Text between single quotes</source>
         <translation type="unfinished"></translation>
     </message>
@@ -6085,6 +6568,12 @@
         <location line="-379"/>
         <location line="+27"/>
         <location line="+30"/>
+        <location filename="../src/theme_editor/style_names_a_to_e.cpp" line="-227"/>
+        <location line="+171"/>
+        <location line="+93"/>
+        <location filename="../src/theme_editor/style_names_f_to_o.cpp" line="-213"/>
+        <location line="+111"/>
+        <location line="+86"/>
         <source>Text between backquotes</source>
         <translation type="unfinished"></translation>
     </message>
@@ -6098,6 +6587,8 @@
         <location line="+30"/>
         <location line="+24"/>
         <location line="+110"/>
+        <location filename="../src/theme_editor/style_names_a_to_e.cpp" line="-109"/>
+        <location filename="../src/theme_editor/style_names_f_to_o.cpp" line="-299"/>
         <source>Built-in names</source>
         <translation type="unfinished"></translation>
     </message>
@@ -6126,38 +6617,67 @@
         <location line="+42"/>
         <location line="+29"/>
         <location line="+39"/>
+        <location filename="../src/theme_editor/style_names_a_to_e.cpp" line="-95"/>
+        <location line="+110"/>
+        <location filename="../src/theme_editor/style_names_f_to_o.cpp" line="-59"/>
+        <location line="+16"/>
+        <location line="+32"/>
+        <location line="+102"/>
+        <location line="+9"/>
+        <location line="+21"/>
+        <location line="+46"/>
+        <location line="+45"/>
+        <location line="+57"/>
+        <location line="+47"/>
+        <location filename="../src/theme_editor/style_names_p_to_z.cpp" line="-289"/>
+        <location line="+290"/>
         <source>Text between double quotes</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="-303"/>
+        <location filename="../src/theme_editor/style_names_f_to_o.cpp" line="-324"/>
+        <location line="+245"/>
+        <location filename="../src/theme_editor/style_names_p_to_z.cpp" line="+1"/>
         <source>Text between three single quotes</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+1"/>
+        <location filename="../src/theme_editor/style_names_f_to_o.cpp" line="-244"/>
+        <location filename="../src/theme_editor/style_names_p_to_z.cpp" line="+1"/>
         <source>Text between three double quotes</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+1"/>
         <location line="+235"/>
+        <location filename="../src/theme_editor/style_names_f_to_o.cpp" line="+1"/>
+        <location line="+37"/>
+        <location line="+208"/>
+        <location filename="../src/theme_editor/style_names_p_to_z.cpp" line="-244"/>
         <source>Names of classes</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="-234"/>
         <location line="+235"/>
+        <location filename="../src/theme_editor/style_names_a_to_e.cpp" line="-40"/>
+        <location line="+167"/>
+        <location filename="../src/theme_editor/style_names_f_to_o.cpp" line="-244"/>
+        <location line="+245"/>
         <source>Names of functions</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="-232"/>
+        <location filename="../src/theme_editor/style_names_f_to_o.cpp" line="-242"/>
         <source>Comments after ##</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+2"/>
+        <location filename="../src/theme_editor/style_names_f_to_o.cpp" line="+248"/>
         <source>Decorators</source>
         <translation type="unfinished"></translation>
     </message>
@@ -6166,6 +6686,9 @@
         <location line="+23"/>
         <location line="+29"/>
         <location line="+37"/>
+        <location filename="../src/theme_editor/style_names_a_to_e.cpp" line="-264"/>
+        <location filename="../src/theme_editor/style_names_f_to_o.cpp" line="-228"/>
+        <location filename="../src/theme_editor/style_names_p_to_z.cpp" line="+312"/>
         <source>Attributes</source>
         <translation type="unfinished"></translation>
     </message>
@@ -6192,6 +6715,10 @@
     <message>
         <location line="+11"/>
         <location line="+29"/>
+        <location filename="../src/theme_editor/style_names_f_to_o.cpp" line="+126"/>
+        <location line="+63"/>
+        <location filename="../src/theme_editor/style_names_p_to_z.cpp" line="-397"/>
+        <location line="+314"/>
         <source>Text</source>
         <translation type="unfinished"></translation>
     </message>
@@ -6199,6 +6726,8 @@
         <location line="-24"/>
         <location line="+29"/>
         <location line="+26"/>
+        <location filename="../src/theme_editor/style_names_a_to_e.cpp" line="+120"/>
+        <location filename="../src/theme_editor/style_names_p_to_z.cpp" line="-183"/>
         <source>Tags</source>
         <translation type="unfinished"></translation>
     </message>
@@ -6311,6 +6840,9 @@
     <message>
         <location line="+1"/>
         <location line="+130"/>
+        <location filename="../src/theme_editor/style_names_f_to_o.cpp" line="+10"/>
+        <location filename="../src/theme_editor/style_names_p_to_z.cpp" line="-125"/>
+        <location line="+211"/>
         <source>Values</source>
         <translation type="unfinished"></translation>
     </message>
@@ -6351,6 +6883,14 @@
         <location line="+21"/>
         <location line="+20"/>
         <location line="+137"/>
+        <location filename="../src/theme_editor/style_names_a_to_e.cpp" line="-71"/>
+        <location line="+93"/>
+        <location line="+108"/>
+        <location filename="../src/theme_editor/style_names_f_to_o.cpp" line="-93"/>
+        <location line="+58"/>
+        <location line="+34"/>
+        <location filename="../src/theme_editor/style_names_p_to_z.cpp" line="+61"/>
+        <location line="+135"/>
         <source>Variables</source>
         <translation type="unfinished"></translation>
     </message>
@@ -6365,6 +6905,61 @@
         <location line="+67"/>
         <location line="+111"/>
         <location line="+29"/>
+        <location filename="../src/theme_editor/style_names_a_to_e.cpp" line="-269"/>
+        <location line="+12"/>
+        <location line="+13"/>
+        <location line="+18"/>
+        <location line="+16"/>
+        <location line="+18"/>
+        <location line="+17"/>
+        <location line="+27"/>
+        <location line="+16"/>
+        <location line="+17"/>
+        <location line="+36"/>
+        <location line="+40"/>
+        <location line="+33"/>
+        <location line="+73"/>
+        <location filename="../src/theme_editor/style_names_f_to_o.cpp" line="-293"/>
+        <location line="+14"/>
+        <location line="+16"/>
+        <location line="+16"/>
+        <location line="+17"/>
+        <location line="+27"/>
+        <location line="+12"/>
+        <location line="+19"/>
+        <location line="+17"/>
+        <location line="+20"/>
+        <location line="+15"/>
+        <location line="+23"/>
+        <location line="+12"/>
+        <location line="+28"/>
+        <location line="+36"/>
+        <location line="+15"/>
+        <location line="+21"/>
+        <location line="+18"/>
+        <location line="+13"/>
+        <location line="+41"/>
+        <location filename="../src/theme_editor/style_names_p_to_z.cpp" line="-442"/>
+        <location line="+17"/>
+        <location line="+26"/>
+        <location line="+17"/>
+        <location line="+26"/>
+        <location line="+60"/>
+        <location line="+31"/>
+        <location line="+15"/>
+        <location line="+15"/>
+        <location line="+13"/>
+        <location line="+19"/>
+        <location line="+11"/>
+        <location line="+48"/>
+        <location line="+24"/>
+        <location line="+16"/>
+        <location line="+8"/>
+        <location line="+17"/>
+        <location line="+28"/>
+        <location line="+10"/>
+        <location line="+14"/>
+        <location line="+18"/>
         <source>Other text</source>
         <translation type="unfinished"></translation>
     </message>
@@ -6376,6 +6971,9 @@
     <message>
         <location line="+1"/>
         <location line="+169"/>
+        <location filename="../src/theme_editor/style_names_a_to_e.cpp" line="-169"/>
+        <location filename="../src/theme_editor/style_names_f_to_o.cpp" line="-80"/>
+        <location filename="../src/theme_editor/style_names_p_to_z.cpp" line="-335"/>
         <source>Variables in text</source>
         <translation type="unfinished"></translation>
     </message>
@@ -6391,6 +6989,13 @@
     </message>
     <message>
         <location line="+11"/>
+        <location filename="../src/theme_editor/style_names_a_to_e.cpp" line="-64"/>
+        <location line="+102"/>
+        <location filename="../src/theme_editor/style_names_f_to_o.cpp" line="-224"/>
+        <location line="+245"/>
+        <location line="+73"/>
+        <location filename="../src/theme_editor/style_names_p_to_z.cpp" line="+323"/>
+        <location line="+31"/>
         <source>Text without an end quote</source>
         <translation type="unfinished"></translation>
     </message>
@@ -6402,11 +7007,16 @@
     </message>
     <message>
         <location line="-12"/>
+        <location filename="../src/theme_editor/style_names_p_to_z.cpp" line="-377"/>
+        <location line="+110"/>
+        <location line="+174"/>
+        <location line="+91"/>
         <source>Characters after a backslash</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+4"/>
+        <location filename="../src/theme_editor/style_names_p_to_z.cpp" line="-287"/>
         <source>Web addresses</source>
         <translation type="unfinished"></translation>
     </message>
@@ -6428,6 +7038,14 @@
         <location line="+62"/>
         <location line="+50"/>
         <location line="+14"/>
+        <location filename="../src/theme_editor/style_names_a_to_e.cpp" line="-196"/>
+        <location line="+119"/>
+        <location line="+160"/>
+        <location filename="../src/theme_editor/style_names_f_to_o.cpp" line="-341"/>
+        <location line="+180"/>
+        <location filename="../src/theme_editor/style_names_p_to_z.cpp" line="-113"/>
+        <location line="+37"/>
+        <location line="+266"/>
         <source>Errors</source>
         <translation type="unfinished"></translation>
     </message>
@@ -6443,12 +7061,20 @@
     </message>
     <message>
         <location line="+6"/>
+        <location filename="../src/theme_editor/style_names_a_to_e.cpp" line="-115"/>
+        <location line="+51"/>
+        <location filename="../src/theme_editor/style_names_f_to_o.cpp" line="-22"/>
+        <location filename="../src/theme_editor/style_names_p_to_z.cpp" line="-234"/>
+        <location line="+91"/>
         <source>Extra keywords</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+7"/>
         <location line="+135"/>
+        <location filename="../src/theme_editor/style_names_f_to_o.cpp" line="-96"/>
+        <location line="+139"/>
+        <location filename="../src/theme_editor/style_names_p_to_z.cpp" line="+206"/>
         <source>Comments after --</source>
         <translation type="unfinished"></translation>
     </message>
@@ -6459,6 +7085,7 @@
     </message>
     <message>
         <location line="+13"/>
+        <location filename="../src/theme_editor/style_names_p_to_z.cpp" line="-110"/>
         <source>Variables between { }</source>
         <translation type="unfinished"></translation>
     </message>
@@ -6483,6 +7110,14 @@
     <message>
         <location line="+20"/>
         <location line="+15"/>
+        <location filename="../src/theme_editor/style_names_a_to_e.cpp" line="-65"/>
+        <location line="+97"/>
+        <location line="+39"/>
+        <location filename="../src/theme_editor/style_names_f_to_o.cpp" line="-157"/>
+        <location line="+125"/>
+        <location line="+70"/>
+        <location filename="../src/theme_editor/style_names_p_to_z.cpp" line="-65"/>
+        <location line="+101"/>
         <source>Commands</source>
         <translation type="unfinished"></translation>
     </message>
@@ -6494,6 +7129,19 @@
     <message>
         <location line="+1"/>
         <location line="+104"/>
+        <location filename="../src/theme_editor/style_names_a_to_e.cpp" line="-206"/>
+        <location line="+15"/>
+        <location line="+237"/>
+        <location filename="../src/theme_editor/style_names_f_to_o.cpp" line="-166"/>
+        <location line="+78"/>
+        <location line="+47"/>
+        <location line="+53"/>
+        <location line="+50"/>
+        <location line="+31"/>
+        <location filename="../src/theme_editor/style_names_p_to_z.cpp" line="-236"/>
+        <location line="+97"/>
+        <location line="+39"/>
+        <location line="+185"/>
         <source>Functions</source>
         <translation type="unfinished"></translation>
     </message>
@@ -6517,6 +7165,14 @@
     <message>
         <location line="-62"/>
         <location line="+101"/>
+        <location filename="../src/theme_editor/style_names_a_to_e.cpp" line="-334"/>
+        <location line="+120"/>
+        <location filename="../src/theme_editor/style_names_f_to_o.cpp" line="-359"/>
+        <location line="+16"/>
+        <location line="+10"/>
+        <location line="+214"/>
+        <location line="+86"/>
+        <location filename="../src/theme_editor/style_names_p_to_z.cpp" line="-378"/>
         <source>Labels</source>
         <translation type="unfinished"></translation>
     </message>
@@ -6532,6 +7188,9 @@
     </message>
     <message>
         <location line="+5"/>
+        <location filename="../src/theme_editor/style_names_f_to_o.cpp" line="-190"/>
+        <location line="+134"/>
+        <location filename="../src/theme_editor/style_names_p_to_z.cpp" line="-12"/>
         <source>Sections</source>
         <translation type="unfinished"></translation>
     </message>
@@ -6542,32 +7201,43 @@
     </message>
     <message>
         <location line="+1"/>
+        <location filename="../src/theme_editor/style_names_p_to_z.cpp" line="+2"/>
         <source>Default values</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+1"/>
+        <location filename="../src/theme_editor/style_names_p_to_z.cpp" line="+1"/>
+        <location line="+312"/>
         <source>Names of settings</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+6"/>
         <location line="+58"/>
+        <location filename="../src/theme_editor/style_names_p_to_z.cpp" line="-262"/>
         <source>Documentation</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="-48"/>
+        <location filename="../src/theme_editor/style_names_f_to_o.cpp" line="-46"/>
         <source>Global variables</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+1"/>
+        <location filename="../src/theme_editor/style_names_f_to_o.cpp" line="-38"/>
+        <location line="+68"/>
+        <location filename="../src/theme_editor/style_names_p_to_z.cpp" line="+121"/>
+        <location line="+13"/>
         <source>Symbols</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+1"/>
+        <location filename="../src/theme_editor/style_names_a_to_e.cpp" line="+157"/>
+        <location filename="../src/theme_editor/style_names_f_to_o.cpp" line="-171"/>
         <source>Names of modules</source>
         <translation type="unfinished"></translation>
     </message>
@@ -6594,16 +7264,19 @@
     </message>
     <message>
         <location line="+8"/>
+        <location filename="../src/theme_editor/style_names_p_to_z.cpp" line="-115"/>
         <source>Variables: one value ($)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+1"/>
+        <location filename="../src/theme_editor/style_names_p_to_z.cpp" line="+1"/>
         <source>Variables: lists (@)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+1"/>
+        <location filename="../src/theme_editor/style_names_p_to_z.cpp" line="+1"/>
         <source>Variables: tables (%)</source>
         <translation type="unfinished"></translation>
     </message>
@@ -6619,11 +7292,13 @@
     </message>
     <message>
         <location line="+5"/>
+        <location filename="../src/theme_editor/style_names_p_to_z.cpp" line="-16"/>
         <source>Text after q</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+1"/>
+        <location filename="../src/theme_editor/style_names_p_to_z.cpp" line="+1"/>
         <source>Text after qq</source>
         <translation type="unfinished"></translation>
     </message>
@@ -6659,6 +7334,7 @@
     </message>
     <message>
         <location line="+2"/>
+        <location filename="../src/theme_editor/style_names_p_to_z.cpp" line="+4"/>
         <source>Variables in regular expressions</source>
         <translation type="unfinished"></translation>
     </message>
@@ -6714,6 +7390,7 @@
     </message>
     <message>
         <location line="+8"/>
+        <location filename="../src/theme_editor/style_names_f_to_o.cpp" line="+21"/>
         <source>Text between [[ and ]]</source>
         <translation type="unfinished"></translation>
     </message>
@@ -6739,6 +7416,12 @@
     </message>
     <message>
         <location line="+1"/>
+        <location filename="../src/theme_editor/style_names_a_to_e.cpp" line="-219"/>
+        <location line="+101"/>
+        <location line="+107"/>
+        <location filename="../src/theme_editor/style_names_f_to_o.cpp" line="+72"/>
+        <location line="+97"/>
+        <location filename="../src/theme_editor/style_names_p_to_z.cpp" line="+100"/>
         <source>Macros</source>
         <translation type="unfinished"></translation>
     </message>
@@ -7072,6 +7755,1781 @@
         <source>Selected text keeps its own colors now. To give it this text color, switch on &quot;Give selected text its own color, from the theme&quot; in Preferences &gt; Text area &gt; Theme.</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <location filename="../src/theme_editor/style_names_a_to_e.cpp" line="-257"/>
+        <source>Numbers in an object identifier</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Descriptors</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+11"/>
+        <source>Start and end of ASP</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Start of the line about the page</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+17"/>
+        <source>Instructions of the processor</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Instructions for numbers with a point</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <location filename="../src/theme_editor/style_names_f_to_o.cpp" line="-22"/>
+        <source>Registers</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <location filename="../src/theme_editor/style_names_p_to_z.cpp" line="+43"/>
+        <source>Directives</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Words after a directive</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <location filename="../src/theme_editor/style_names_p_to_z.cpp" line="-95"/>
+        <source>Comments after the word comment</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Extra instructions of the processor</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <location line="+131"/>
+        <location filename="../src/theme_editor/style_names_f_to_o.cpp" line="-155"/>
+        <location line="+95"/>
+        <location filename="../src/theme_editor/style_names_p_to_z.cpp" line="-1"/>
+        <location line="+69"/>
+        <source>Comments after ;</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="-130"/>
+        <source>Comments between #cs and #ce</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <location line="+219"/>
+        <location filename="../src/theme_editor/style_names_f_to_o.cpp" line="-195"/>
+        <location line="+16"/>
+        <location filename="../src/theme_editor/style_names_p_to_z.cpp" line="-153"/>
+        <source>Built-in functions</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="-213"/>
+        <source>Keys in the text of Send</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Words that only the editor uses</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Abbreviations</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Parts of a COM object</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <location filename="../src/theme_editor/style_names_p_to_z.cpp" line="+82"/>
+        <location line="+31"/>
+        <source>Room without text</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <location line="+121"/>
+        <location filename="../src/theme_editor/style_names_f_to_o.cpp" line="+54"/>
+        <location line="+31"/>
+        <location line="+182"/>
+        <location line="+36"/>
+        <location filename="../src/theme_editor/style_names_p_to_z.cpp" line="+19"/>
+        <location line="+223"/>
+        <source>Comments between /* and */</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="-120"/>
+        <source>Comments between [* and *]</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <location line="+138"/>
+        <source>Comments after #</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="-133"/>
+        <location filename="../src/theme_editor/style_names_f_to_o.cpp" line="-26"/>
+        <source>Text between three quotes</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Filters</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Plugins</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Properties of a clip</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <location line="+20"/>
+        <location line="+51"/>
+        <location line="+36"/>
+        <location filename="../src/theme_editor/style_names_f_to_o.cpp" line="-148"/>
+        <location line="+128"/>
+        <location line="+102"/>
+        <location filename="../src/theme_editor/style_names_p_to_z.cpp" line="-6"/>
+        <location line="+18"/>
+        <source>Your own keywords</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="-102"/>
+        <source>Documentation of a DLL</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+9"/>
+        <source>Functions, short names</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Sections inside a main section</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Main sections</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Predefined variables</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Predefined attributes</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Enumerated domains</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Names of tables</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Tables in a query</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Functions of a DLL</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Names of domains</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Names of objects</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Names after #define</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+11"/>
+        <location filename="../src/theme_editor/style_names_f_to_o.cpp" line="-343"/>
+        <location line="+81"/>
+        <location line="+143"/>
+        <location line="+110"/>
+        <location filename="../src/theme_editor/style_names_p_to_z.cpp" line="-422"/>
+        <location line="+43"/>
+        <source>Numbers with base 16</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <location filename="../src/theme_editor/style_names_f_to_o.cpp" line="-333"/>
+        <location filename="../src/theme_editor/style_names_p_to_z.cpp" line="+1"/>
+        <source>Numbers with base 2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <location line="+101"/>
+        <source>Keywords, list 2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="-100"/>
+        <location line="+54"/>
+        <location filename="../src/theme_editor/style_names_f_to_o.cpp" line="+4"/>
+        <location filename="../src/theme_editor/style_names_p_to_z.cpp" line="+3"/>
+        <source>Keywords, list 3</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="-53"/>
+        <location line="+101"/>
+        <location filename="../src/theme_editor/style_names_f_to_o.cpp" line="+1"/>
+        <location filename="../src/theme_editor/style_names_p_to_z.cpp" line="+1"/>
+        <source>Keywords, list 4</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="-92"/>
+        <source>Line numbers after #</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <location filename="../src/theme_editor/style_names_f_to_o.cpp" line="+57"/>
+        <source>Comments inside a comment</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <location filename="../src/theme_editor/style_names_f_to_o.cpp" line="+1"/>
+        <source>Comments, third level</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Comments, fourth level</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+9"/>
+        <location filename="../src/theme_editor/style_names_f_to_o.cpp" line="+43"/>
+        <source>Parameters</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Loops with while</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Loops with foreach</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Conditions with if</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+15"/>
+        <location line="+37"/>
+        <location filename="../src/theme_editor/style_names_p_to_z.cpp" line="+138"/>
+        <source>Other comments</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="-23"/>
+        <source>Start and end of an instrument</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Opcodes</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Settings of the orchestra</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Parameters (p)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Variables for sound (a)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Variables for control (k)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Variables set once (i)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Global variables (g)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+21"/>
+        <source>Comments between ###</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Regular expressions between ///</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Comments in regular expressions</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+9"/>
+        <source>Keywords, list 5</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Keywords, list 6</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Keywords, list 7</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+8"/>
+        <source>Comments between /+ and +/</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+8"/>
+        <source>Lines that stayed the same</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <location line="+36"/>
+        <source>Other lines</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="-34"/>
+        <source>Names of the files</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Places in the file</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Lines taken out</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Lines added</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <location filename="../src/theme_editor/style_names_p_to_z.cpp" line="+244"/>
+        <source>Comments after %</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Comments after %%</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Comments after %%%</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Documentation keywords between { }</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>Macros between single quotes</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Records</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Records between single quotes</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Atoms</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Atoms between single quotes</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Names of nodes</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Names of nodes between single quotes</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>Attributes of a module</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+7"/>
+        <source>Errors of Python</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Errors of GCC</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Errors of Microsoft compilers</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Errors of Borland compilers</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Errors of Perl</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Errors of .NET</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Errors of Lua</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Lines of Ctags</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Differences: lines changed</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Differences: lines added</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Differences: lines taken out</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Differences: names and places</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Errors of PHP</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Errors of the Essential Lahey compiler</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Errors of the Intel compiler, old way</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Errors of the Intel compiler</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Errors of the Absoft compiler</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Errors of Tidy</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Errors of Java</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Values after an error</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Where GCC read the file</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Code that GCC shows</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Errors of Bash</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Black text</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Red text</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Green text</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Brown text</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Blue text</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Magenta text</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Cyan text</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Gray text</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Dark gray text</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Bright red text</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Bright green text</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Yellow text</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Bright blue text</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Bright magenta text</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Bright cyan text</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>White text</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+12"/>
+        <source>Braces</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Words that start and end a block</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/theme_editor/style_names_f_to_o.cpp" line="-160"/>
+        <source>Comments after \</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Comments between ( and )</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Keywords that control</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Words that define</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Words before a name</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Words before two names</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Local names between { }</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+12"/>
+        <location line="+16"/>
+        <source>Extra functions</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="-14"/>
+        <location line="+16"/>
+        <source>Operators between dots</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="-14"/>
+        <location line="+16"/>
+        <source>Signs that continue a line</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+15"/>
+        <source>Preprocessor keywords</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+20"/>
+        <source>Annotations</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Paths of nodes</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+14"/>
+        <source>Words for the whole program</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Events</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+16"/>
+        <location filename="../src/theme_editor/style_names_p_to_z.cpp" line="-208"/>
+        <source>Names with a capital</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Names of types</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Words of an import</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Names of instances</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Comments between {- and -}</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+11"/>
+        <source>Functions of plugins</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Methods of plugins</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <location line="+213"/>
+        <location filename="../src/theme_editor/style_names_p_to_z.cpp" line="-173"/>
+        <source>Constants</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="-208"/>
+        <location filename="../src/theme_editor/style_names_p_to_z.cpp" line="+194"/>
+        <location line="+72"/>
+        <source>Start of a line</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <location filename="../src/theme_editor/style_names_p_to_z.cpp" line="-71"/>
+        <location line="+72"/>
+        <source>Kind of the line</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <location filename="../src/theme_editor/style_names_p_to_z.cpp" line="-71"/>
+        <location line="+72"/>
+        <source>Unknown kind of line</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <location filename="../src/theme_editor/style_names_p_to_z.cpp" line="-71"/>
+        <location line="+72"/>
+        <source>Number of bytes</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <location filename="../src/theme_editor/style_names_p_to_z.cpp" line="-71"/>
+        <location line="+72"/>
+        <source>Wrong number of bytes</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <location filename="../src/theme_editor/style_names_p_to_z.cpp" line="-71"/>
+        <location line="+72"/>
+        <source>Address of the data</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <location filename="../src/theme_editor/style_names_p_to_z.cpp" line="-71"/>
+        <location line="+72"/>
+        <source>Address where the program starts</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <location filename="../src/theme_editor/style_names_p_to_z.cpp" line="-71"/>
+        <location line="+72"/>
+        <source>Unknown kind of address</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <location filename="../src/theme_editor/style_names_p_to_z.cpp" line="-71"/>
+        <location line="+72"/>
+        <source>Data, odd bytes</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <location filename="../src/theme_editor/style_names_p_to_z.cpp" line="-71"/>
+        <location line="+72"/>
+        <source>Data, even bytes</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <location filename="../src/theme_editor/style_names_p_to_z.cpp" line="-71"/>
+        <location line="+72"/>
+        <source>Checksum</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <location filename="../src/theme_editor/style_names_p_to_z.cpp" line="-71"/>
+        <location line="+72"/>
+        <source>Wrong checksum</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <location filename="../src/theme_editor/style_names_p_to_z.cpp" line="-71"/>
+        <location line="+72"/>
+        <source>Text after the end of a line</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <location filename="../src/theme_editor/style_names_p_to_z.cpp" line="-71"/>
+        <source>Address that isn&apos;t used</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Second part of an address</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <location filename="../src/theme_editor/style_names_p_to_z.cpp" line="+2"/>
+        <source>Data of an unknown line</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <location filename="../src/theme_editor/style_names_p_to_z.cpp" line="+1"/>
+        <source>No data</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <location filename="../src/theme_editor/style_names_p_to_z.cpp" line="+119"/>
+        <source>Settings</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Preprocessor words between { }</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Comments in Pascal code</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Keywords in Pascal code</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+14"/>
+        <source>Text between backquotes, on the server</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+36"/>
+        <location line="+15"/>
+        <location filename="../src/theme_editor/style_names_p_to_z.cpp" line="-171"/>
+        <location line="+124"/>
+        <source>Special characters</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="-13"/>
+        <location filename="../src/theme_editor/style_names_p_to_z.cpp" line="-122"/>
+        <source>Comments between #| and |#</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>Start of a part</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Math in the text</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>End of a part</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Math on its own line</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Comments between begin and end</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Short commands</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Options of a command</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>Commands of the system</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+11"/>
+        <source>System tables</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>System procedures</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+8"/>
+        <source>Names between double quotes</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Names between [ ]</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Room before the first word</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Instructions while they are typed</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Room before the instruction</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Instructions</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Unknown instructions</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Room after the instruction</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Names of labels</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+7"/>
+        <source>Lines that are included</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+7"/>
+        <source>Comments after ; and #</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+9"/>
+        <source>Sections in a section</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Conditions with !if</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Groups of sections</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Pages</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+17"/>
+        <source>Comments between #[ and ]#</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Highlighted names</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>Start and end of a task</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Parts of a task</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <location filename="../src/theme_editor/style_names_p_to_z.cpp" line="+82"/>
+        <source>Options</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>The sign *</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Variables between % %</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+7"/>
+        <source>Text between #ifdef DOC and #endif</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+7"/>
+        <source>Global variables ($)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <location filename="../src/theme_editor/style_names_p_to_z.cpp" line="-223"/>
+        <source>Built-in objects</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Properties of an object</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Methods of an object</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+18"/>
+        <source>Keywords that start with @</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <location filename="../src/theme_editor/style_names_p_to_z.cpp" line="-73"/>
+        <source>Comments between (* and *)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>Function blocks</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <location filename="../src/theme_editor/style_names_p_to_z.cpp" line="+2"/>
+        <source>Compiler settings between { }</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+7"/>
+        <location filename="../src/theme_editor/style_names_p_to_z.cpp" line="+355"/>
+        <source>Dates and times</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Keywords in compiler settings</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/theme_editor/style_names_p_to_z.cpp" line="-358"/>
+        <source>Comments between { }</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Compiler settings between (* and *)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>Characters after #</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Assembly code</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Text of several lines</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>Comments about the document</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Values in comments about the document</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Names after /</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Names after //</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Signs around lists</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Signs around dictionaries</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Signs around procedures</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Text with base 16</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Text with base 85</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Errors in text</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>The signs = and :</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+16"/>
+        <source>Keywords of the compiler</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+10"/>
+        <source>Functions of packages</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>Operators between % %</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Operators without an end sign</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Names between backquotes</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Raw text between double quotes</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Raw text between single quotes</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Your own objects</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Your own functions, list 1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Your own functions, list 2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Your own functions, list 3</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Your own functions, list 4</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Your own functions, list 5</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Your own functions, list 6</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>Comments inside a line</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Blocks of text after q</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Blocks of text after qq</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Text after Q</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Adverbs</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+11"/>
+        <source>Variables: code (&amp;)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Names of grammars</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+36"/>
+        <source>Text before the program</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Text between { }</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Pairs, as 640x480</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Versions and addresses, as 1.2.3</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Binary data</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Money</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Numbers after #</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>File names after %</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Mail addresses</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <location line="+234"/>
+        <source>Dates</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="-233"/>
+        <source>Times</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Functions that test</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+11"/>
+        <source>Names of values</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Types of values</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Keys</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Keys that are removed</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Ids in a key</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Ids in text</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Parameters, as %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>Comments after *</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+8"/>
+        <source>Macro keywords</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Macro functions</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+24"/>
+        <source>The words true and false</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>The word self</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>The word super</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>The word nil</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>The sign ^</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Brackets and other signs</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Names that end with :</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>The sign :=</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Messages that control</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+29"/>
+        <source>Number of lines</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+35"/>
+        <source>The sign {*}</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Keywords of objects</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Keywords of Tk</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Commands of Tk</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>Keywords between quotes</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Comments on a line of their own</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Comments in a box</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Comments that fill a block</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+25"/>
+        <source>Braces and $</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Signs and numbers</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+10"/>
+        <location line="+31"/>
+        <source>Tables</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="-18"/>
+        <source>Signs in the text</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Bold text</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Bold text, second way</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Italic text</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Underlined text</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Title, level 1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Title, level 2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Title, level 3</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Title, level 4</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Title, level 5</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Title, level 6</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Signs at the start of a line</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Lists</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Numbered lists</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Quotes</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Text with a line through it</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Lines across the page</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Links</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Code in the text</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Blocks of code</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Changes before the conversion</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Changes after the conversion</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+16"/>
+        <source>System tasks ($)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Preprocessor words</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Comments after //!</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>Comments after --!</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+8"/>
+        <source>Operators in words</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Packages</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>Main keywords</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Directives after #</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+7"/>
+        <source>Names that don&apos;t count (_)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Single characters that are too long</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Single characters with an error</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Quote signs</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Errors after a backslash</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Special characters after @</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Line ends in text of several lines</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>Themes</name>
@@ -7084,20 +9542,20 @@
 <context>
     <name>chrono_text::CThemeEditor</name>
     <message>
-        <location filename="../src/theme_editor/c_theme_editor.cpp" line="+250"/>
+        <location filename="../src/theme_editor/c_theme_editor.cpp" line="+257"/>
         <source>Theme Editor</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+0"/>
-        <location line="+45"/>
+        <location line="+46"/>
         <source>The theme file can&apos;t be written. Your changes are still in the window.
 
 %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-22"/>
+        <location line="-23"/>
         <location line="+9"/>
         <source>Rename Theme</source>
         <translation type="unfinished"></translation>
@@ -7116,17 +9574,17 @@
     </message>
     <message>
         <location line="+6"/>
-        <location line="+7"/>
+        <location line="+8"/>
         <source>New Theme</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-7"/>
+        <location line="-8"/>
         <source>Create</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+127"/>
+        <location line="+128"/>
         <source>Unsaved changes</source>
         <translation type="unfinished"></translation>
     </message>
@@ -7146,7 +9604,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-349"/>
+        <location line="-355"/>
         <source>Themes (*.xml)</source>
         <translation type="unfinished"></translation>
     </message>
@@ -7157,20 +9615,25 @@
     </message>
     <message>
         <location line="+7"/>
-        <location line="+267"/>
+        <location line="+273"/>
         <location line="+12"/>
         <location line="+42"/>
         <source>Import Themes</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-318"/>
-        <location line="+329"/>
+        <location line="-324"/>
+        <location line="+335"/>
         <source>Export Theme</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-100"/>
+        <location line="-120"/>
+        <source>Starts as a copy of %1.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+20"/>
         <source>Delete the theme &quot;%1&quot;? This can&apos;t be undone.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -7288,7 +9751,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+37"/>
+        <location line="+39"/>
         <source>New theme</source>
         <translation type="unfinished"></translation>
     </message>
@@ -7323,7 +9786,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-37"/>
+        <location line="-39"/>
         <source>Import...</source>
         <translation type="unfinished"></translation>
     </message>
@@ -7343,7 +9806,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+11"/>
+        <location line="+13"/>
         <source>%1 (in use now)</source>
         <translation type="unfinished"></translation>
     </message>
@@ -8146,7 +10609,7 @@ Keep this file in editor?</source>
 <context>
     <name>chrono_text::LanguageFields</name>
     <message>
-        <location filename="../src/settings_pages/language_fields.cpp" line="+198"/>
+        <location filename="../src/settings_pages/language_fields.cpp" line="+192"/>
         <source>Extensions of the language:</source>
         <translation type="unfinished"></translation>
     </message>
@@ -8197,8 +10660,8 @@ Keep this file in editor?</source>
 <context>
     <name>chrono_text::Preferences</name>
     <message>
-        <location filename="../src/preferences.cpp" line="+220"/>
-        <source>Every setting will be deleted, your keyboard shortcuts, your custom texts and your changes to the themes included. Your files and unsaved texts are kept. A factory reset cannot be undone.</source>
+        <location filename="../src/preferences.cpp" line="+221"/>
+        <source>Every setting will be deleted, your keyboard shortcuts, custom texts, own keywords and extensions, and your changes to the themes that come with the program included. Your files, unsaved texts and your own themes are kept. A factory reset cannot be undone.</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -8213,7 +10676,7 @@ Keep this file in editor?</source>
 <context>
     <name>chrono_text::ThemeNameDialog</name>
     <message>
-        <location filename="../src/theme_editor/theme_name_dialog.cpp" line="+52"/>
+        <location filename="../src/theme_editor/theme_name_dialog.cpp" line="+53"/>
         <source>Name of the theme:</source>
         <translation type="unfinished"></translation>
     </message>
@@ -8223,7 +10686,7 @@ Keep this file in editor?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+36"/>
+        <location line="+43"/>
         <source>Type a name.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -8240,6 +10703,14 @@ Keep this file in editor?</source>
     <message>
         <location line="+3"/>
         <source>There is already a theme with this name.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>chrono_text::ThemeSample</name>
+    <message>
+        <location filename="../src/theme_editor/theme_sample.cpp" line="+386"/>
+        <source>This belongs to %1</source>
         <translation type="unfinished"></translation>
     </message>
 </context>

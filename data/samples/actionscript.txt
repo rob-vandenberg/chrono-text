@@ -1,0 +1,18 @@
+/**
+ * One bird ⟦in the⟧ garden.
+ * @author the gardener
+ */
+class Bird {
+    private var m_seen:Number = 0;‸
+
+    public function Bird(name:String) {
+        trace("New bird: " + name + '!');
+    }
+
+    // Counts this bird once more
+    public function count(limit:Number):Boolean {
+        m_seen += 1;
+        /* True when it was seen often */
+        return m_seen > limit;
+    }
+}

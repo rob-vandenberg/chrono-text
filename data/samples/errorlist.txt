@@ -1,0 +1,19 @@
+>make garden
+In file included from garden.c:1:
+garden.h:12:5: error: ⟦unknown type⟧ name 'Bird'
+   12 |     Bird first;
+      |     ^~~~
+garden.cpp(12): error C2065: 'birds': undeclared identifier‸
+Error garden.cpp 12: Undefined symbol 'birds'
+  File "garden.py", line 12, in count
+Birds are missing at garden.pl line 12.
+   at Garden.Count() in Garden.cs:line 12
+	at garden.Bird.count(Bird.java:12)
+Parse error: unexpected end of file in garden.php on line 12
+garden.sh: line 12: birds: command not found
+count	garden.c	/^int count(void)$/;"	f
+--- garden.txt
++++ garden.txt
+-robin 3
++robin 12
+!wren 5

@@ -337,3 +337,8 @@ The Theme Editor has the theme at the top right, with New, Rename and Delete bes
 
 Settings › Languages has the user's own keywords and extensions for each language, beside the list; they count with every theme. The Theme Editor has OK, Apply and Cancel, as the
 Settings window has.
+
+## 0.1.64 (16 December 2026)
+
+Every language has a sample and plain names in the Theme Editor. A text with HTML, PHP, ASP or JSP has the colors of all of them and of the JavaScript inside it. The window for a new theme
+says what it is a copy of, and Delete All Settings names more of what goes.

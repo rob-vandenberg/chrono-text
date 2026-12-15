@@ -1,0 +1,15 @@
+      * Counts the birds ⟦in the⟧ garden
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. COUNT-BIRDS.
+       DATA DIVISION.
+       WORKING-STORAGE SECTION.
+       01  BIRD-TOTAL   PIC 9(3) VALUE 0.
+       01  BIRD-LIMIT   PIC 9(3) VALUE 12.‸
+       PROCEDURE DIVISION.
+       MAIN-PARAGRAPH.
+           PERFORM UNTIL BIRD-TOTAL = BIRD-LIMIT
+               ADD 1 TO BIRD-TOTAL
+           END-PERFORM
+           DISPLAY "Birds: " BIRD-TOTAL
+           DISPLAY 'Thank you'
+           STOP RUN.

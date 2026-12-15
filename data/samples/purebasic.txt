@@ -1,0 +1,19 @@
+; Counts the birds ⟦in the⟧ garden
+EnableExplicit
+#Limit = 12
+Global Total.i = 0
+Define Sky = $FF8000, Flags = %1010‸
+
+Procedure CountBird(Name.s)
+  Total + 1
+  PrintN("Bird: " + Name)
+EndProcedure
+
+CompilerIf #PB_Compiler_OS = #PB_OS_Linux
+  OpenConsole()
+CompilerEndIf
+NextBird:
+CountBird("Robin")
+If Total < #Limit
+  Goto NextBird
+EndIf

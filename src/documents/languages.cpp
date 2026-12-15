@@ -28,9 +28,10 @@
 #include <QXmlStreamReader>
 
 // --- Version ------------------------------------------------------------
-// languages.cpp 0.1.63
+// languages.cpp 0.1.64
 
 // --- Version history ----------------------------------------------------
+// v0.1.64: The name of a language as the program shows it
 // v0.1.63: The user's own keywords and extensions
 // v0.1.57: The extensions of a language, the own ones of the theme too
 // v0.1.43: The indentation langs.xml gives a language
@@ -201,6 +202,14 @@ const LanguageInfo *find(const QString &name)
             return &language;
     }
     return nullptr;
+}
+
+QString shownName(const QString &name)
+{
+    if (name == QLatin1String("javascript"))
+        return QCoreApplication::translate("Menu", "JavaScript (embedded)");
+    const LanguageInfo *language = find(name);
+    return language == nullptr ? name : QCoreApplication::translate("Menu", language->menuText);
 }
 
 QString longName(const QString &name)

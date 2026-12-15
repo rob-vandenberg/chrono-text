@@ -1,0 +1,19 @@
+/* Counts the birds ⟦in the⟧ garden */
+* The birds of one garden;
+%let limit = %eval(10 + 2);
+%macro show(data);
+  proc print data=&data;
+  run;
+%mend show;
+
+data birds;
+  input name $ seen;
+  many = (seen > &limit);
+  half = round(seen / 2, 0.5);‸
+  kind = "bird";
+  datalines;
+Robin 14
+Wren 3
+;
+run;
+%show(birds)

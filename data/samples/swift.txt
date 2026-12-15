@@ -1,0 +1,20 @@
+/** Counts the birds ⟦in the⟧ garden.
+ *  @param birds the birds that were seen */
+import Foundation
+
+struct Bird {
+    let name: String
+    var seen: Int = 0‸
+}
+
+func count(_ birds: [Bird], limit: Int) -> Int {
+    // One by one
+    let total = birds.map { $0.seen }.reduce(0, +)
+    return min(total, limit) /* never too many */
+}
+
+#if DEBUG
+let birds = [Bird(name: "Robin", seen: 12),
+             Bird(name: "Wren", seen: 3)]
+print("Birds:", count(birds, limit: 100))
+#endif

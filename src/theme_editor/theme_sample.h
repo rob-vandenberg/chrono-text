@@ -22,15 +22,17 @@
 #include <QRect>
 #include <QWidget>
 
+#include <map>
 #include <optional>
 #include <vector>
 
 class ScintillaEditBase;
 
 // --- Version ------------------------------------------------------------
-// theme_sample.h 0.1.60
+// theme_sample.h 0.1.64
 
 // --- Version history ----------------------------------------------------
+// v0.1.64: A sample can have text of another language around it; the DOS style
 // v0.1.60: Initial release
 
 namespace chrono_text {
@@ -52,7 +54,7 @@ public:
     void choose(const ThemePart &part);
 
     ScintillaEditBase *textArea() const { return m_area; }
-    // The part at a place in the text area.
+    // The part at a place in the text area. It can be of another language, around the sample: that one can't be chosen here.
     ThemePart partAt(const QPoint &place) const;
     // Where the part is seen in the text area.
     std::vector<QRect> placesOf(const ThemePart &part) const;
@@ -73,6 +75,7 @@ private:
     bool moveCaret(int key);
     void chooseAt(const QPoint &place);
     ThemePart partOfText(int position) const;
+    QString hintOf(const ThemePart &part) const;
     int styleAt(int position) const;
     int lineTop(int line) const;
     int leftOfText() const;
@@ -81,6 +84,7 @@ private:
     ScintillaEditBase *m_area;
     Frames *m_frames;
     std::vector<int> m_styles;
+    std::map<QString, std::vector<int>> m_others;  // those of the languages around it
     ThemePart m_chosen;
     std::optional<ThemePart> m_underMouse;
     int m_selectionStart = 0;

@@ -22,9 +22,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_text_styler.cpp 0.1.61
+// test_text_styler.cpp 0.1.64
 
 // --- Version history ----------------------------------------------------
+// v0.1.64: HTML, PHP and ASP in one text; escape sequences; Forth
 // v0.1.61: Selected text keeps its color when text is selected in another window
 // v0.0.22: The user's own extensions
 // v0.0.21: The named global colours, light and dark
@@ -54,6 +55,11 @@ private slots:
     void aWindowStartedDarkUsesTheDarkTheme();
     void theUsersOwnExtensionsComeFirst();
 
+    void htmlWithItsScripts();
+    void escapeSequencesColorTheText();
+    void forthKnowsItsWords();
+    void theDosStyleHasItsColor();
+
 private:
     Document *openWith(const QString &name, const QByteArray &text);
     static Scintilla::sptr_t colour(int rgb) { return ((rgb >> 16) & 0xFF) | (rgb & 0xFF00) | ((rgb & 0xFF) << 16); }
@@ -73,6 +79,51 @@ private:
     std::unique_ptr<QTemporaryDir> m_folder;
     std::unique_ptr<MainWindow> m_window;
 };
+
+void TestTextStyler::htmlWithItsScripts()
+{
+    const QByteArray text = "<p>\n<script>while(1);</script>\n<?php while(1); /* a */ ?>\n<% Dim a %>";
+    for (const char *name : {"a.html", "a.php", "a.asp", "a.jsp"}) {
+        Document *document = openWith(name, text);
+        const auto at = [&](const char *word, int from = 0) { return styleAt(document, static_cast<int>(text.indexOf(word, from))); };
+        QCOMPARE(at("p>"), SCE_H_TAG);
+        QCOMPARE(at("while"), SCE_HJ_KEYWORD);
+        QCOMPARE(at("while", static_cast<int>(text.indexOf("php"))), SCE_HPHP_WORD);
+        QCOMPARE(at("Dim"), SCE_HBA_WORD);
+        // Each part has its own colors of the theme.
+        const auto back = [document](int style) { return document->textArea()->send(SCI_STYLEGETBACK, static_cast<Scintilla::uptr_t>(style)); };
+        QCOMPARE(back(SCE_HJ_KEYWORD), colour(0xF2F4FF));
+        QCOMPARE(back(SCE_HPHP_WORD), colour(0xFEFCF5));
+        QCOMPARE(back(SCE_HBA_WORD), colour(0xC4F9FD));
+        for (const int style : {SCE_HJ_DEFAULT, SCE_HPHP_DEFAULT, SCE_HPHP_COMMENT, SCE_HBA_DEFAULT})
+            QCOMPARE(document->textArea()->send(SCI_STYLEGETEOLFILLED, static_cast<Scintilla::uptr_t>(style)), 1);
+    }
+}
+
+void TestTextStyler::escapeSequencesColorTheText()
+{
+    Document *document = openWith("a.ans", "\x1b[31mred\x1b[0m");
+    document->setLanguage("escseq");
+    QCOMPARE(styleAt(document, 5), SCE_ESCSEQ_RED_DEFAULT);
+    document->setLanguage("errorlist");
+    QCOMPARE(styleAt(document, 5), SCE_ERR_ES_RED);
+}
+
+void TestTextStyler::forthKnowsItsWords()
+{
+    Document *document = openWith("a.forth", "BEGIN DUP UNTIL");
+    document->setLanguage("forth");
+    QCOMPARE(styleAt(document, 0), SCE_FORTH_CONTROL);
+    QCOMPARE(styleAt(document, 6), SCE_FORTH_KEYWORD);
+}
+
+void TestTextStyler::theDosStyleHasItsColor()
+{
+    Document *document = openWith("a.nfo", "words");
+    QCOMPARE(document->textArea()->send(SCI_STYLEGETFORE, 0), colour(0x2E2E2E));
+    document->setLanguage("normal");
+    QCOMPARE(document->textArea()->send(SCI_STYLEGETFORE, 0), colour(0x000000));
+}
 
 void TestTextStyler::initTestCase()
 {

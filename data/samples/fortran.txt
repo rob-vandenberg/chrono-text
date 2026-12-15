@@ -1,0 +1,15 @@
+! Counts the birds ⟦in the⟧ garden
+#define LIMIT 12
+program garden
+  implicit none
+  integer :: total, i
+  double precision :: average‸
+  character(len=5) :: name = 'Robin'
+  total = 0
+  do 10 i = 1, LIMIT
+    total = total + i
+10 continue
+  average = dfloat(total) / 12.0d0
+  if (total .gt. 0 .and. average < 100) &
+    print *, "Birds: ", abs(total), name
+end program garden

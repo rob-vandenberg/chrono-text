@@ -24,9 +24,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// own_words.cpp 0.1.63
+// own_words.cpp 0.1.64
 
 // --- Version history ----------------------------------------------------
+// v0.1.64: Of an own extension with a dot inside the last part counts
 // v0.1.63: Initial release
 
 namespace chrono_text {
@@ -60,7 +61,8 @@ QStringList typedExtensions(const QString &text)
     static const QRegularExpression unusable(QStringLiteral("[.*?()\\[\\]/\\\\]"));
     QStringList extensions;
     for (QString typed : text.toLower().split(between, Qt::SkipEmptyParts)) {
-        typed.remove(unusable);
+        // Of "html.erb" the last part counts, as it does in a file name.
+        typed = typed.section(QLatin1Char('.'), -1, -1, QString::SectionSkipEmpty).remove(unusable);
         if (!typed.isEmpty() && !extensions.contains(typed))
             extensions.append(typed);
     }

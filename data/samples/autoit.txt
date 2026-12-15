@@ -1,0 +1,21 @@
+#cs
+  Counts the birds ⟦in the⟧ garden
+#ce
+#include <MsgBoxConstants.au3>
+#include <Array.au3>
+
+; One bird more every time
+Global $total = 12‸
+Local $names[2] = ["Robin", 'Wren']
+
+Func CountBirds($more)
+    Return $total + $more
+EndFunc
+
+If CountBirds(3) > 10 Then
+    _ArrayDisplay($names)
+    MsgBox($MB_OK, "Birds", "Seen by " & @UserName)
+    Send("Done{ENTER}")
+EndIf
+$list = ObjCreate("Scripting.Dictionary")
+$list.Add("Robin", 12)

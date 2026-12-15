@@ -1,0 +1,22 @@
+/** Counts the birds ⟦in the⟧ garden,
+ *  one by one. */
+module garden;
+import std.stdio : writeln;
+
+/+ A comment /+ in another +/ one +/
+struct Bird {
+    string name;
+    int seen;‸
+}
+/// Only the birds that were seen
+int count(const Bird[] birds) {
+    int total = 0;
+    foreach (bird; birds)  // one by one
+        total += bird.seen;
+    return total;  /* all of them */
+}
+
+void main() {
+    auto birds = [Bird(`Robin`, 12), Bird(r"Wren", 3)];
+    writeln("Birds: ", count(birds), '!');
+}

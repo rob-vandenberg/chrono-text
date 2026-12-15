@@ -1,0 +1,14 @@
+G4C
+/* Shows the birds ⟦in the⟧ garden */
+WINDOW 10 10 300 120 "My garden"
+
+// What happens at the start
+XONLOAD
+    SETVAR birds 12
+    GUIOPEN garden.gc
+
+XBUTTON 10 20 100 20 "Count"
+    ID 1‸
+    IF $birds > 10
+        SAY "Many birds\n"
+    ENDIF

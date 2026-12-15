@@ -28,9 +28,10 @@
 #include <QVBoxLayout>
 
 // --- Version ------------------------------------------------------------
-// theme_name_dialog.cpp 0.1.62
+// theme_name_dialog.cpp 0.1.64
 
 // --- Version history ----------------------------------------------------
+// v0.1.64: A sentence below the name
 // v0.1.62: Also for another name of a theme
 // v0.1.61: Initial release
 
@@ -42,7 +43,7 @@ constexpr int fieldWidth = 320;
 
 } // namespace
 
-ThemeNameDialog::ThemeNameDialog(const QString &title, const QString &button, const QString &proposed, QWidget *parent, const QString &renamed)
+ThemeNameDialog::ThemeNameDialog(const QString &title, const QString &button, const QString &proposed, QWidget *parent, const QString &renamed, const QString &note)
     : FixedDialog(parent)
     , m_renamed(renamed)
     , m_field(new QLineEdit(proposed))
@@ -63,6 +64,13 @@ ThemeNameDialog::ThemeNameDialog(const QString &title, const QString &button, co
     auto *column = new QVBoxLayout(this);
     column->addWidget(label);
     column->addWidget(m_field);
+    if (!note.isEmpty()) {
+        auto *sentence = new QLabel(note);
+        sentence->setTextFormat(Qt::PlainText);
+        sentence->setWordWrap(true);
+        setScaledFixedWidth(sentence, fieldWidth);
+        column->addWidget(sentence);
+    }
     column->addWidget(m_problem);
     column->addWidget(buttons);
     connect(buttons, &QDialogButtonBox::accepted, this, &ThemeNameDialog::accept);

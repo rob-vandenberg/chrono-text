@@ -1,0 +1,16 @@
+\ Counts the birds ⟦in the⟧ garden
+( One bird more every time )
+REQUIRE birds.fs
+12 CONSTANT LIMIT
+VARIABLE TOTAL‸
+
+: COUNT-BIRD ( -- )  1 TOTAL +! ;
+: ALL-BIRDS ( -- )
+  BEGIN  COUNT-BIRD  TOTAL @ LIMIT =  UNTIL ;
+: .SIGN { sign -- }  sign EMIT ;
+
+0 TOTAL !
+ALL-BIRDS
+." Birds: " TOTAL @ .
+CHAR B .SIGN
+CR

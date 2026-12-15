@@ -19,14 +19,16 @@
 #pragma once
 
 #include <QString>
+#include <QStringList>
 
 #include <utility>
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// lexer_setup.h 0.0.20
+// lexer_setup.h 0.1.64
 
 // --- Version history ----------------------------------------------------
+// v0.1.64: HTML, PHP, ASP and JSP have the styles and keywords of one another and of the JavaScript inside them
 // v0.0.20: Initial release
 
 namespace chrono_text {
@@ -58,5 +60,9 @@ struct LexerSetup {
 };
 
 LexerSetup lexerSetup(const QString &language);
+
+// The languages whose styles in a theme color a text in this language: HTML, PHP, ASP and JSP, and the JavaScript inside them, stand in one
+// text; any other language only has its own.
+QStringList styledWith(const QString &language);
 
 } // namespace chrono_text

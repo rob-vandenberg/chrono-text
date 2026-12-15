@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<title>My garden</title>
+<script>
+/** Counts the birds ⟦in the⟧ garden */
+function count(birds) {
+    // One by one
+    let total = 0;‸
+    for (const bird of birds)
+        total += bird.seen;
+    /* All of them */
+    return total;
+}
+
+const birds = [{name: "Robin", seen: 12},
+               {name: 'Wren', seen: 3}];
+const isName = /^[A-Z][a-z]+$/;
+if (isName.test(birds[0].name))
+    document.title = `Birds: ${count(birds)}`;
+</script>

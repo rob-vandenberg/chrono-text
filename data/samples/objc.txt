@@ -1,0 +1,20 @@
+/** Counts the birds ⟦in the⟧ garden.
+ *  @param birds the birds that were seen */
+#import <Foundation/Foundation.h>
+
+@interface Garden : NSObject
+- (int)countBirds:(NSArray *)birds;
+@end
+
+@implementation Garden
+- (int)countBirds:(NSArray *)birds {
+    int total = 0;‸
+    // One by one
+    for (id bird in birds) {
+        total += [bird intValue];
+    }
+    char sign = '!'; /* At the end */
+    NSLog(@"Birds: %d%c", total, sign);
+    return total;
+}
+@end

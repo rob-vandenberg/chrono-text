@@ -1,0 +1,16 @@
+# Counts the birds ⟦in the⟧ garden
+package require Tk
+set birds {Robin 12 Wren 3}‸
+
+proc countBirds {birds} {
+    set total 0
+    foreach {name seen} $birds {
+        incr total [expr {$seen + 0}]
+    }
+    return $total  ;# All of them
+}
+
+wm title . "My garden"
+label .total -text "Birds: [countBirds $birds]"
+button .ok -text "OK" -command exit
+pack .total .ok -side top

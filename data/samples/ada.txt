@@ -1,0 +1,16 @@
+--  Counts the birds ⟦in the⟧ garden
+with Ada.Text_IO;
+
+procedure Count_Birds is
+   Limit : constant Integer := 12;
+   Total : Integer := 0;‸
+   Sign  : constant Character := '!';
+begin
+   <<Next_Bird>>
+   Total := Total + 1;
+   if Total < Limit then
+      goto Next_Bird;
+   end if;
+   Ada.Text_IO.Put_Line
+     ("Birds:" & Integer'Image (Total) & Sign);
+end Count_Birds;

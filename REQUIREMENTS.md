@@ -278,8 +278,10 @@ to 4), and the owner's decisions.
     its language changes: the Default Style (colours, font, size, font style), every style reset to it, then the
     language's Lexilla lexer with its keyword lists (02b section 5 and 03 section 4.2, each with the theme's extra
     words), its sub-styles (the theme's style 128 the first) and its lexer properties, then the language's styles in
-    file order, then the global styles line numbers, brace highlight, bad brace and indent guide. Normal Text, MS-DOS
-    Style and a language without styles in the theme keep the Default Style everywhere. Objective-C uses the C++ lexer
+    file order, then the global styles line numbers, brace highlight, bad brace and indent guide. Normal Text
+    and a language without styles in the theme keep the Default Style everywhere; MS-DOS Style has one style of its own.
+    HTML, PHP, ASP and JSP have the styles and keywords of html, the JavaScript inside it, php and asp together. In an
+    Escape Sequence or ErrorList text the sequences color the text after them. Objective-C uses the C++ lexer
     with lists 0 to 3. A font the system lacks (the default theme's Courier New, the dark theme's Consolas) becomes
     Noto Sans Mono; sizes are points, and Zoom scales on top. The lexer colours the text as it is drawn, so a very
     large file opens without a wait.
@@ -344,7 +346,7 @@ to 4), and the owner's decisions.
    translation counts as US English), User-interface theme (Light, Dark, Follow
    the system), User-interface scaling (50% to 200% in steps of 5%, applied when the slider is released or by an arrow key,
    the only keys that move it) and, last,
-   Factory reset. "Delete All Settings" asks first, in words that say what is deleted and what is kept; Reset deletes the settings file and the changes to the shipped themes, and starts the program
+   Factory reset. "Delete All Settings" asks first, in words that say what is deleted (every setting, the keyboard shortcuts, custom texts, own keywords and extensions, and the changes to the shipped themes) and what is kept (files, unsaved texts and own themes); Reset deletes the settings file and the changes to the shipped themes, and starts the program
    again, once the old one is gone. The open tabs and their unsaved changes come back.
 6. Localization, right under General. Every number the program shows follows it; the groups of values Chrono Text does not
    show yet change nothing: Date, Time, Numbers, First day of the week, Measurement system and Temperature. A group follows the
@@ -382,13 +384,13 @@ to 4), and the owner's decisions.
          the list of every theme with "(in use now)" behind the one in use, with which it starts, and three small buttons with hints: New (+), Rename (pencil) and
          Delete (x) (the owner, 15 December 2026). Another theme keeps the language and the part that were chosen. The sidebar has "All languages" and then the languages in
          alphabetical order. The search above it finds a language by its name and by the names of its parts in the theme that is edited, the plain ones and those of the
-         theme file, never by the words of a sample. Languages whose own name has the words go first. A language found by a part opens with that part chosen. It opens at the language of the current tab, or at All languages.
+         theme file, never by the words of a sample. Languages whose own name has the words go first. A language found by a part opens with that part chosen. The languages have their names of the Language menu; the search finds those of the theme file too. It opens at the language of the current tab, or at All languages.
       2. The page of a language has a short sample text of our own, not to be changed, in the theme that is edited, at the size of the text area without its zoom. A
          click chooses the part under the mouse: everything of that part gets a frame, and what is under the mouse a thin one, with its name as a hint. Line numbers,
          selected words, the caret (with a few pixels beside it) and the line with the caret are parts too; any other empty place is "Normal text". With the keyboard
-         the arrow keys, Home and End move the caret, and the part at the caret is chosen. It opens with the comments chosen. Samples: Python, C, C++, C#, Java,
-         JavaScript, TypeScript, HTML, XML, CSS, PHP, JSON, YAML, SQL, Bash, PowerShell, Batch, INI file, Ruby, Perl, Lua, Rust, Go and Makefile. Their parts have plain
-         names, never two the same in one language; the name in the theme file is the hint in the list.
+         the arrow keys, Home and End move the caret, and the part at the caret is chosen. It opens with the comments chosen. Every language has a
+         sample; a part that it can't show naturally stands in the list only. HTML around a script, PHP or ASP can't be chosen there; its hint says "This belongs to HTML".
+         Search results come with step 16 of the roadmap. The parts have plain names, never two the same in one language; the name in the theme file is the hint in the list.
       3. Under it the part: text color and background color (a tick box and a button that opens the color window; off: the color of normal text), font, size (1 to 99),
          bold, italic and underline. What a part can never have is not shown: a color that is always on has no tick box, and a part without a font has no font,
          size, bold, italic and underline (the owner, 15 December 2026). Grey is what another setting or a damaged theme switches off. The text color of the selected
@@ -397,7 +399,7 @@ to 4), and the owner's decisions.
          Noto Sans Mono, and the theme keeps the name. "For all languages" stands at the parts that every language shares.
       4. When the text or background color of Normal text changes, the styles of every language that had the same color when the theme was opened or last saved change
          along, unless the user gave them another one since.
-      5. "More..." opens a list of every part, and stays open until "Less". A language without a sample shows the list at once, with the names of the theme file.
+      5. "More..." opens a list of every part, and stays open until "Less".
       6. Under All languages: the global styles, and "One value for all styles", seven tick boxes (all off), one setting for all themes. The values are those of the
          style "Global override". They replace those of normal text and of every style of a language, never those of the line numbers, the selection, the caret and the
          other global styles; a color that is off there gives every style the color of normal text. What they replace is grey on the pages, with a sentence that says why.
@@ -411,7 +413,7 @@ to 4), and the owner's decisions.
       10. Restore Defaults is for a shipped theme that the user changed, after a question that names it; it shows at once, and the copy goes at OK or Apply. Else it is grey.
       11. A damaged theme file of the user is never written over: the page says so with its name, everything is grey, and only Restore Defaults works, when it is a shipped theme. A part that
           the theme has no style for can be chosen; instead of its fields a sentence says so.
-      12. New asks for a name, and proposes the name of the theme with a number. A name that is empty, is no file name, is too long, or is in use
+      12. New asks for a name, and proposes the name of the theme with a number. The window says which theme the new one starts as a copy of. A name that is empty, is no file name, is too long, or is in use
           already (whatever its case) gets a sentence that says why, and the window stays. The new theme is a copy of the theme as the window shows it, with the changes
           that are not saved yet; the old one stays as it was saved. The new
           theme is the one that is edited then, and is not put in use: under the row with the list stands "To use this theme, choose it in Preferences > Text area > Theme."
@@ -540,7 +542,7 @@ to 4), and the owner's decisions.
    3. Backslash is an escape character in SQL (on): a quote after a backslash doesn't end the string.
    4. Beside the list stand the fields of one language, under its name. A click on a name in the list chooses the language; a click on a tick box only switches that. The
       page opens at the language of the current tab.
-      1. Extensions of the language, to read, and Your own extensions: separated by spaces, commas or semicolons; a dot or an asterisk is dropped. The own ones come before those of
+      1. Extensions of the language, to read, and Your own extensions: separated by spaces, commas or semicolons; an asterisk is dropped, and of one with a dot inside the last part counts (`html.erb` is `erb`). The own ones come before those of
          all languages. They count at Apply or OK, also for open tabs whose language the user didn't choose, and in the file types of Open and Save As. When another language has the
          same own extension, a sentence names it, and the language where it was added last wins.
       2. Kind of keyword, with the plain names of the Theme Editor; Keywords of the language, to read; and Your own keywords, separated by spaces or lines. They show in the tabs at once.

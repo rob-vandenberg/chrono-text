@@ -1,0 +1,22 @@
+|* Counts the birds ⟦in the⟧ garden
+#include <bic_dam>
+#define LIMIT 12
+
+table   ttgar001            | The birds
+extern  domain tcdsca       place
+
+function extern long count.birds()
+{
+DLLUSAGE
+    Counts the birds that were seen.
+ENDDLLUSAGE
+    long    total
+    total = 0‸
+    select  gar001.seen
+    from    ttgar001
+    selectdo
+            total = total + gar001.seen
+    endselect
+    message("Birds seen: %d", total)
+    return(total)
+}
