@@ -109,3 +109,7 @@ C++20, Qt 6 Widgets, built with CMake.
     light and dark mode.
 33. `src/shared/localization/c_localization.*` holds how dates, numbers and the like are written, reads the computer's
     settings and keeps the user's; `pages/c_localization_section.*` is its page. It needs no other shared class.
+34. `src/shared/sections_window/c_search_field.*` is the search field of a window with sections, switched on with
+    `CSectionsWindow::enableSearch()`; the window keeps the list to the sections that match. `c_page_search.*` finds the
+    words on a page and marks them; a page keeps a control out of it with `CPageSearch::leaveOut()`. A program that
+    copies the Settings window also needs the icon `search.svg` for light and dark.

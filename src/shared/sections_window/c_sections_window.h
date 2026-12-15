@@ -17,22 +17,28 @@
 
 #pragma once
 
+#include "shared/sections_window/c_page_search.h"
+
 #include <QSize>
 #include <QString>
 #include <QWidget>
 
 #include <vector>
 
+class CSearchField;
 class QBoxLayout;
+class QGridLayout;
+class QLabel;
 class QListWidget;
 class QScrollArea;
 class QSettings;
 class QStackedWidget;
 
 // --- Version ------------------------------------------------------------
-// c_sections_window.h 0.0.29
+// c_sections_window.h 0.0.34
 
 // --- Version history ----------------------------------------------------
+// v0.0.34: A search field, for a window that switches it on
 // v0.0.29: In no namespace; the scaling, colours, icons and window place come from CWindowLook
 // v0.0.28: Initial release
 
@@ -53,12 +59,19 @@ public:
     // Changes the name a section shows (a language switch); the section keeps its number.
     void setSectionName(int section, const QString &name);
     int sectionCount() const;
+    // -1 too while a search finds nothing.
     int currentSection() const;
     // Shows the page of `section`; a section with sub-sections shows its first sub-section.
     void setCurrentSection(int section);
     // The next or previous section in the list, if there is one.
     void showNextSection(int step);
     QWidget *page(int section) const;
+
+    // Adds a search field above the list, as wide as it. Typing leaves the sections that match, opens the first and
+    // marks the matching words on its page; it changes nothing else. Emptying the field brings every section back.
+    void enableSearch();
+    CSearchField *searchField() const;  // null without enableSearch()
+    QLabel *nothingFound() const;       // null without enableSearch()
 
     QBoxLayout *listButtons() const;
     QBoxLayout *pageButtons() const;
@@ -71,6 +84,8 @@ signals:
 protected:
     // The smallest content on the screen at the scaling in use; never larger than the screen has room for.
     virtual QSize smallestContent() const;
+    // The room of the search field with the gap under it; 0 without one.
+    int searchHeight() const;
     void showEvent(QShowEvent *event) override;
     bool eventFilter(QObject *watched, QEvent *event) override;
 
@@ -85,6 +100,17 @@ private:
     void fitScale();
     void fitSmallest();
     void fitTo(QSize content);
+    // The words searched for; empty without a search.
+    QString searched() const;
+    // Whether the list shows the section: always without a search.
+    bool isShown(int section) const;
+    void search();
+    void queueSearch();
+    void searchAgain();
+    void findSections();
+    void openFirstFound();
+    void showFound();
+    void showMarks(bool scrollToFirst);
     void showList();
     void fitList();
     int rowOf(int section) const;
@@ -94,6 +120,12 @@ private:
     QBoxLayout *m_listButtons;
     QBoxLayout *m_pageButtons;
     QBoxLayout *m_rightButtons;
+    QGridLayout *m_layout;
+    CSearchField *m_search = nullptr;
+    QLabel *m_nothing = nullptr;
+    CPageSearch m_marks;
+    std::vector<bool> m_found;  // for each section, whether it matches the search itself
+    bool m_isSearchQueued = false;
     std::vector<Section> m_sections;
     int m_current = -1;
     QSize m_smallest;

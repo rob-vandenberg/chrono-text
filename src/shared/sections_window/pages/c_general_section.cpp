@@ -18,6 +18,7 @@
 #include "shared/sections_window/pages/c_general_section.h"
 
 #include "c_message_box.h"
+#include "shared/sections_window/c_page_search.h"
 #include "shared/sections_window/c_window_look.h"
 
 #include <QButtonGroup>
@@ -34,9 +35,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// c_general_section.cpp 0.0.32
+// c_general_section.cpp 0.0.34
 
 // --- Version history ----------------------------------------------------
+// v0.0.34: The percentage is no part of a search
 // v0.0.32: Each program hands in the text of its factory reset warning
 // v0.0.29: Initial release
 
@@ -99,6 +101,7 @@ CGeneralSection::CGeneralSection(CGeneralProgram &program, QWidget *parent)
     auto *scaling = new QHBoxLayout;
     scaling->addWidget(m_scale, 1);
     scaling->addWidget(m_percentage);
+    CPageSearch::leaveOut(m_percentage);
     addGroup(QString())->addLayout(scaling);
 
     m_reset->setAutoDefault(false);

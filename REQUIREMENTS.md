@@ -281,6 +281,17 @@ to 4), and the owner's decisions.
    2. Reserved: keys that type text, and Alt with the underlined letter of a menu.
    3. Undo, Redo, Delete and Select All are one command each, with the keys of the menu and of the text area.
    4. Only keys that differ from the default are kept. A default never takes a key the user gave to another command.
+9. A search field stands at the top left of the window, above the sidebar and as wide as it, always visible. While
+   empty it shows a grey magnifying glass and "Search..." inside it.
+   Typing leaves only the sections with a match in the sidebar, opens the first of them and scrolls its first match into
+   view; a sub-section that matches keeps its main section above it. It searches the names of the sections, headings,
+   labels, buttons, round buttons, tick boxes and the items of dropdowns, in the language shown and whatever the case,
+   not what the user typed in a field, the examples or the percentage. Matching words get a coloured background, a
+   dropdown with a matching item a coloured outline. In Keyboard shortcuts a command is found by its name and by any of
+   its keys; a command with exactly the typed key is scrolled into view first. Without a match the page is empty with
+   the grey text "Nothing found", and Restore Defaults is grey. Emptying the field brings every section back; the open
+   one stays open. Searching changes no setting and loses no unsaved change. Esc empties the field; in an empty field
+   it is Cancel. Up, Down, PgUp and PgDn move between the sections that are left.
 
 ### Keys of the text area
 

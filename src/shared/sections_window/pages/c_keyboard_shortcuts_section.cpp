@@ -17,6 +17,7 @@
 
 #include "shared/sections_window/pages/c_keyboard_shortcuts_section.h"
 
+#include "shared/sections_window/c_page_search.h"
 #include "shared/sections_window/c_window_look.h"
 #include "shared/sections_window/pages/c_key_question.h"
 
@@ -30,9 +31,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// c_keyboard_shortcuts_section.cpp 0.0.31
+// c_keyboard_shortcuts_section.cpp 0.0.34
 
 // --- Version history ----------------------------------------------------
+// v0.0.34: A search finds the commands by their names and their keys
 // v0.0.31: Initial release
 
 namespace {
@@ -65,6 +67,7 @@ public:
         m_name->setWordWrap(true);
         m_name->setTextFormat(Qt::PlainText);
         m_noKey->setForegroundRole(QPalette::PlaceholderText);
+        CPageSearch::leaveOut(m_noKey);
         m_grid->addWidget(m_noKey, 0, KeyColumn, Qt::AlignTop);
         // The place of the missing button, so that "no key" stands under the keys.
         m_grid->addWidget(m_noRemove, 0, RemoveColumn, Qt::AlignTop);
@@ -162,6 +165,7 @@ private:
     {
         auto *made = new QPushButton(text);
         made->setAutoDefault(false);
+        CPageSearch::leaveOut(made);
         return made;
     }
 

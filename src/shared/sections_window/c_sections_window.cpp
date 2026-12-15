@@ -17,12 +17,14 @@
 
 #include "shared/sections_window/c_sections_window.h"
 
+#include "shared/sections_window/c_search_field.h"
 #include "shared/sections_window/c_window_look.h"
 
 #include <QEvent>
 #include <QGridLayout>
 #include <QHBoxLayout>
 #include <QKeyEvent>
+#include <QLabel>
 #include <QListWidget>
 #include <QScrollArea>
 #include <QSettings>
@@ -34,9 +36,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// c_sections_window.cpp 0.0.29
+// c_sections_window.cpp 0.0.34
 
 // --- Version history ----------------------------------------------------
+// v0.0.34: A search field, for a window that switches it on; the list keeps the width of its longest name
 // v0.0.29: In no namespace; the scaling, colours, icons and window place come from CWindowLook
 // v0.0.28: Initial release
 
@@ -49,6 +52,11 @@ constexpr int betweenButtons = 6;     // between two buttons
 constexpr int listWidth = 160;        // the list at least
 constexpr int afterLongestName = 12;  // room after the longest name
 constexpr int indent = 18;            // a sub-section under its section
+
+constexpr int underSearch = 12;       // between the search field and the list
+
+// The rows of the window: the two gaps are rows of their own, because they differ.
+enum Row { SearchRow, SearchGap, SectionsRow, ButtonsGap, ButtonsRow };
 
 constexpr int subSectionRole = Qt::UserRole + 1;
 
@@ -106,6 +114,7 @@ CSectionsWindow::CSectionsWindow(QSettings *settings, const QString &placeKey, Q
     , m_listButtons(buttonRow())
     , m_pageButtons(buttonRow())
     , m_rightButtons(buttonRow())
+    , m_layout(new QGridLayout(this))
     , m_smallest(smallestSize)
     , m_factor(scaleFactor())
 {
@@ -113,21 +122,24 @@ CSectionsWindow::CSectionsWindow(QSettings *settings, const QString &placeKey, Q
     m_list->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
     m_list->installEventFilter(this);
     m_list->setItemDelegate(new IndentedRows(m_list));
-    auto *layout = new QGridLayout(this);
-    layout->addWidget(m_list, 0, 0);
-    layout->addWidget(m_pages, 0, 1);
-    layout->addLayout(m_listButtons, 1, 0);
+    QGridLayout *layout = m_layout;
+    layout->addWidget(m_list, SectionsRow, 0);
+    layout->addWidget(m_pages, SectionsRow, 1);
+    layout->addLayout(m_listButtons, ButtonsRow, 0);
     auto *underPage = new QHBoxLayout;
     underPage->addLayout(m_pageButtons);
     underPage->addStretch(1);
     underPage->addLayout(m_rightButtons);
-    layout->addLayout(underPage, 1, 1);
+    layout->addLayout(underPage, ButtonsRow, 1);
     layout->setColumnStretch(1, 1);
-    layout->setRowStretch(0, 1);
+    layout->setRowStretch(SectionsRow, 1);
     CWindowLook::whenScaled(this, [this, layout] {
         layout->setContentsMargins(CWindowLook::scaledSize(edge), CWindowLook::scaledSize(edge), CWindowLook::scaledSize(edge), CWindowLook::scaledSize(edge));
         layout->setHorizontalSpacing(CWindowLook::scaledSize(besideList));
-        layout->setVerticalSpacing(CWindowLook::scaledSize(aboveButtons));
+        layout->setVerticalSpacing(0);
+        layout->setRowMinimumHeight(ButtonsGap, CWindowLook::scaledSize(aboveButtons));
+        if (m_search != nullptr)
+            layout->setRowMinimumHeight(SearchGap, CWindowLook::scaledSize(underSearch));
         for (QBoxLayout *row : {m_listButtons, m_pageButtons, m_rightButtons})
             row->setSpacing(CWindowLook::scaledSize(betweenButtons));
         fitList();
@@ -167,6 +179,7 @@ void CSectionsWindow::setSectionName(int section, const QString &name)
         return;
     m_sections[static_cast<std::size_t>(section)].name = name;
     showList();
+    queueSearch();
 }
 
 int CSectionsWindow::sectionCount() const
@@ -176,7 +189,7 @@ int CSectionsWindow::sectionCount() const
 
 int CSectionsWindow::currentSection() const
 {
-    return m_current;
+    return m_nothing != nullptr && !m_nothing->isHidden() ? -1 : m_current;
 }
 
 void CSectionsWindow::setCurrentSection(int section)
@@ -185,7 +198,7 @@ void CSectionsWindow::setCurrentSection(int section)
         return;
     // A section with sub-sections opens its first one.
     for (int other = 0; other < sectionCount(); ++other) {
-        if (m_sections[static_cast<std::size_t>(other)].parent == section) {
+        if (m_sections[static_cast<std::size_t>(other)].parent == section && isShown(other)) {
             section = other;
             break;
         }
@@ -198,6 +211,7 @@ void CSectionsWindow::setCurrentSection(int section)
         const QSignalBlocker quiet(m_list);
         m_list->setCurrentRow(row);
     }
+    showMarks(changed);
     if (changed)
         emit currentSectionChanged(section);
 }
@@ -246,8 +260,10 @@ bool CSectionsWindow::eventFilter(QObject *watched, QEvent *event)
     if (watched == m_list && event->type() == QEvent::FontChange)
         QMetaObject::invokeMethod(this, &CSectionsWindow::fitList, Qt::QueuedConnection);
     // A page measured itself again (a change of scale or of language): the smallest size follows it.
-    if (watched != m_list && event->type() == QEvent::LayoutRequest)
+    if (watched != m_list && event->type() == QEvent::LayoutRequest) {
         QMetaObject::invokeMethod(this, &CSectionsWindow::fitSmallest, Qt::QueuedConnection);
+        queueSearch();  // its texts may be others
+    }
     // In the list, PgUp and PgDn go to the previous and the next section, not a page of rows further, as Up and Down.
     if (watched == m_list && event->type() == QEvent::KeyPress) {
         const int key = static_cast<QKeyEvent *>(event)->key();
@@ -262,6 +278,137 @@ bool CSectionsWindow::eventFilter(QObject *watched, QEvent *event)
 QSize CSectionsWindow::smallestContent() const
 {
     return m_smallest * scaleFactor();
+}
+
+int CSectionsWindow::searchHeight() const
+{
+    return m_search == nullptr ? 0 : m_search->sizeHint().height() + CWindowLook::scaledSize(underSearch);
+}
+
+void CSectionsWindow::enableSearch()
+{
+    if (m_search != nullptr)
+        return;
+    m_search = new CSearchField(this);
+    m_nothing = new QLabel(this);
+    m_nothing->setForegroundRole(QPalette::PlaceholderText);
+    m_nothing->hide();
+    m_layout->addWidget(m_search, SearchRow, 0);
+    m_layout->addWidget(m_nothing, SectionsRow, 1, Qt::AlignTop | Qt::AlignLeft);
+    m_layout->setRowMinimumHeight(SearchGap, CWindowLook::scaledSize(underSearch));
+    fitList();
+    setTabOrder(m_search, m_list);
+    connect(m_search, &QLineEdit::textChanged, this, &CSectionsWindow::search);
+    connect(m_search, &CSearchField::stepAsked, this, &CSectionsWindow::showNextSection);
+}
+
+CSearchField *CSectionsWindow::searchField() const
+{
+    return m_search;
+}
+
+QLabel *CSectionsWindow::nothingFound() const
+{
+    return m_nothing;
+}
+
+QString CSectionsWindow::searched() const
+{
+    return m_search == nullptr ? QString() : m_search->text().trimmed();
+}
+
+bool CSectionsWindow::isShown(int section) const
+{
+    if (searched().isEmpty() || m_found.size() != m_sections.size())
+        return true;
+    const auto isFound = [this](int each) { return static_cast<bool>(m_found[static_cast<std::size_t>(each)]); };
+    const int parent = m_sections[static_cast<std::size_t>(section)].parent;
+    // A section whose own name is meant shows all its sub-sections; a sub-section that matches keeps its section.
+    if (isFound(section) || (parent >= 0 && m_sections[static_cast<std::size_t>(parent)].name.contains(searched(), Qt::CaseInsensitive)))
+        return true;
+    for (int sub = 0; sub < sectionCount(); ++sub) {
+        if (m_sections[static_cast<std::size_t>(sub)].parent == section && isFound(sub))
+            return true;
+    }
+    return false;
+}
+
+void CSectionsWindow::search()
+{
+    findSections();
+    showList();
+    showFound();
+    if (!searched().isEmpty())
+        openFirstFound();
+    showMarks(true);
+}
+
+void CSectionsWindow::queueSearch()
+{
+    if (m_isSearchQueued || searched().isEmpty())
+        return;
+    m_isSearchQueued = true;
+    QMetaObject::invokeMethod(this, &CSectionsWindow::searchAgain, Qt::QueuedConnection);
+}
+
+// The pages changed under the search (a switch of language, an extra key): the section that is open stays open.
+void CSectionsWindow::searchAgain()
+{
+    m_isSearchQueued = false;
+    const std::vector<bool> before = m_found;
+    findSections();
+    if (m_found != before) {
+        showList();
+        showFound();
+        if (!searched().isEmpty() && !isShown(m_current))
+            openFirstFound();
+    }
+    showMarks(false);
+}
+
+void CSectionsWindow::findSections()
+{
+    const QString words = searched();
+    m_found.clear();
+    for (const Section &section : m_sections)
+        m_found.push_back(!words.isEmpty() && (section.name.contains(words, Qt::CaseInsensitive) || CPageSearch::matches(section.page, words)));
+}
+
+void CSectionsWindow::openFirstFound()
+{
+    if (m_list->count() > 0)
+        setCurrentSection(m_list->item(0)->data(Qt::UserRole).toInt());
+}
+
+// The pages, or that nothing is found.
+void CSectionsWindow::showFound()
+{
+    const bool isNothing = !searched().isEmpty() && m_list->count() == 0;
+    if (isNothing == !m_nothing->isHidden())
+        return;
+    m_nothing->setText(tr("Nothing found"));
+    m_nothing->setVisible(isNothing);
+    m_pages->setVisible(!isNothing);
+    emit currentSectionChanged(currentSection());
+}
+
+void CSectionsWindow::showMarks(bool scrollToFirst)
+{
+    if (m_search == nullptr || m_current < 0)
+        return;
+    const Section &open = m_sections[static_cast<std::size_t>(m_current)];
+    m_marks.mark(open.page, searched());
+    if (!scrollToFirst || searched().isEmpty())
+        return;
+    // Once the page, which may be shown for the first time, has given its controls their places.
+    QMetaObject::invokeMethod(
+        this,
+        [this, section = m_current] {
+            const Section &shown = m_sections[static_cast<std::size_t>(section)];
+            if (QWidget *first = m_marks.first(shown.page); first != nullptr && section == m_current)
+                shown.scroll->ensureWidgetVisible(first, 0, CWindowLook::scaledSize(aboveButtons));
+        },
+        Qt::QueuedConnection);
 }
 
 void CSectionsWindow::showEvent(QShowEvent *event)
@@ -313,12 +460,12 @@ void CSectionsWindow::showList()
     m_list->clear();
     // Each section, then its sub-sections indented under it; a row is known by its section, never by its words.
     for (int section = 0; section < sectionCount(); ++section) {
-        if (m_sections[static_cast<std::size_t>(section)].parent >= 0)
+        if (m_sections[static_cast<std::size_t>(section)].parent >= 0 || !isShown(section))
             continue;
         auto *item = new QListWidgetItem(m_sections[static_cast<std::size_t>(section)].name, m_list);
         item->setData(Qt::UserRole, section);
         for (int sub = 0; sub < sectionCount(); ++sub) {
-            if (m_sections[static_cast<std::size_t>(sub)].parent != section)
+            if (m_sections[static_cast<std::size_t>(sub)].parent != section || !isShown(sub))
                 continue;
             auto *subItem = new QListWidgetItem(m_sections[static_cast<std::size_t>(sub)].name, m_list);
             subItem->setData(Qt::UserRole, sub);
@@ -332,10 +479,10 @@ void CSectionsWindow::showList()
 void CSectionsWindow::fitList()
 {
     int longest = 0;
-    for (int row = 0; row < m_list->count(); ++row) {
-        const QListWidgetItem *item = m_list->item(row);
-        const int extra = item->data(subSectionRole).toBool() ? CWindowLook::scaledSize(indent) : 0;
-        longest = std::max(longest, m_list->fontMetrics().horizontalAdvance(item->text()) + extra);
+    // Of every section, also those a search hides: the list keeps its width while the user types.
+    for (const Section &section : m_sections) {
+        const int extra = section.parent >= 0 ? CWindowLook::scaledSize(indent) : 0;
+        longest = std::max(longest, m_list->fontMetrics().horizontalAdvance(section.name) + extra);
     }
     // The room the style puts around a row's words, both sides, as the list measures it.
     QStyleOptionViewItem option;
@@ -343,6 +490,8 @@ void CSectionsWindow::fitList()
     const int padding = 2 * (m_list->style()->pixelMetric(QStyle::PM_FocusFrameHMargin, &option, m_list) + 1);
     const int frame = 2 * m_list->frameWidth();
     m_list->setFixedWidth(std::max(CWindowLook::scaledSize(listWidth), longest + padding + CWindowLook::scaledSize(afterLongestName) + frame));
+    if (m_search != nullptr)
+        m_search->setFixedWidth(m_list->width());
 }
 
 int CSectionsWindow::rowOf(int section) const

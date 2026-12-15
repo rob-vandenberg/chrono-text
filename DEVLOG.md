@@ -169,3 +169,7 @@ mode. A theme no longer leaves colors behind in the next one. The factory reset'
 
 The Settings window, stage E: the Localization section, made for every Chrono program. Chrono Text shows it without
 using its settings.
+
+## 0.0.34 (15 December 2026)
+
+The Settings window, stage F: the search field, with matching words highlighted and commands found by name or key.

@@ -17,6 +17,7 @@
 
 #include "shared/sections_window/pages/c_localization_section.h"
 
+#include "shared/sections_window/c_page_search.h"
 #include "shared/sections_window/c_window_look.h"
 
 #include <QButtonGroup>
@@ -36,9 +37,10 @@
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// c_localization_section.cpp 0.0.33
+// c_localization_section.cpp 0.0.34
 
 // --- Version history ----------------------------------------------------
+// v0.0.34: The examples are no part of a search
 // v0.0.33: Initial release
 
 namespace {
@@ -122,6 +124,7 @@ CLocalizationSection::CLocalizationSection(const QList<Kind> &groups, QSettings 
         if (group != Kind::FirstDay) {
             parts.example = new QLabel;
             parts.example->setTextFormat(Qt::PlainText);
+            CPageSearch::leaveOut(parts.example);
             parts.frame->addWidget(parts.example);
         }
         m_parts.insert(static_cast<int>(group), parts);
