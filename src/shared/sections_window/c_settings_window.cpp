@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 //
-// Chrono Text, a text editor for Linux.
+// CSettingsWindow, the Settings window of every Chrono program.
 // Copyright (C) 2026 Rob Vandenberg <RobVandenberg64@gmail.com>
 //
 // This program is free software: you can redistribute it and/or modify it
@@ -17,10 +17,10 @@
 
 #include "shared/sections_window/c_settings_window.h"
 
+#include "shared/sections_window/c_window_look.h"
+
 #include "c_message_box.h"
-#include "settings/program_scale.h"
 #include "shared/sections_window/c_settings_section.h"
-#include "toolbar_icon.h"
 
 #include <QBoxLayout>
 #include <QCloseEvent>
@@ -32,17 +32,18 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// c_settings_window.cpp 0.0.28
+// c_settings_window.cpp 0.0.29
 
 // --- Version history ----------------------------------------------------
+// v0.0.29: In no namespace; the scaling, colours, icons and window place come from CWindowLook
 // v0.0.28: Initial release
-
-namespace chrono_text {
 
 namespace {
 
 constexpr int smallestContentWidth = 760;
 constexpr int betweenButtons = 6;
+constexpr int edge = 12;
+constexpr int aboveButtons = 24;
 
 } // namespace
 
@@ -60,15 +61,11 @@ CSettingsWindow::CSettingsWindow(const QString &programName, QSettings *settings
         button->setAutoDefault(false);
         button->setDefault(false);
     }
-#ifndef Q_OS_WIN
-    m_ok->setIcon(toolbarIcon(QStringLiteral("ok")));
-    m_apply->setIcon(toolbarIcon(QStringLiteral("ok")));
-    m_cancel->setIcon(toolbarIcon(QStringLiteral("cancel")));
-#endif
+    showIcons();
     m_restoreDefaults->setObjectName(QStringLiteral("restoreDefaults"));
     pageButtons()->addWidget(m_restoreDefaults);
     rightButtons()->addWidget(m_buttons);
-    whenScaled(m_buttons, [this] { m_buttons->layout()->setSpacing(scaledSize(betweenButtons)); });
+    CWindowLook::whenScaled(m_buttons, [this] { m_buttons->layout()->setSpacing(CWindowLook::scaledSize(betweenButtons)); });
     connect(m_restoreDefaults, &QPushButton::clicked, this, &CSettingsWindow::restoreDefaults);
     connect(m_ok, &QPushButton::clicked, this, [this] {
         apply();
@@ -142,9 +139,16 @@ void CSettingsWindow::restoreDefaults()
     showApply();
 }
 
+void CSettingsWindow::closeWithoutAsking()
+{
+    m_asksOnClose = false;
+    close();
+    m_asksOnClose = true;
+}
+
 void CSettingsWindow::closeEvent(QCloseEvent *event)
 {
-    if (!hasChanges()) {
+    if (!m_asksOnClose || !hasChanges()) {
         event->accept();
         return;
     }
@@ -193,11 +197,12 @@ void CSettingsWindow::changeEvent(QEvent *event)
     CSectionsWindow::changeEvent(event);
     if (event->type() == QEvent::LanguageChange)
         showTexts();
+    else if (event->type() == QEvent::PaletteChange)
+        showIcons();
 }
 
 void CSettingsWindow::showEvent(QShowEvent *event)
 {
-    fitSmallestSize();
     CSectionsWindow::showEvent(event);
     // The button box makes its accept button the default as it is shown; OK never is (Enter never presses it).
     m_ok->setDefault(false);
@@ -220,14 +225,23 @@ void CSettingsWindow::showApply()
     m_apply->setEnabled(hasChanges());
 }
 
-void CSettingsWindow::fitSmallestSize()
+void CSettingsWindow::showIcons()
 {
-    // At least as high as the first section, General, needs to show without a scroll bar.
-    if (m_sections.empty())
-        return;
-    const int pageHeight = m_sections.front()->sizeHint().height();
-    const int otherHeight = sizeHint().height() - (page(currentSection()) != nullptr ? page(currentSection())->sizeHint().height() : 0);
-    setMinimumHeight(std::max(minimumHeight(), pageHeight + std::max(otherHeight, 0)));
+    // Again after a switch between light and dark. On Windows buttons have no icons.
+#ifndef Q_OS_WIN
+    m_ok->setIcon(CWindowLook::icon(QStringLiteral("ok")));
+    m_apply->setIcon(CWindowLook::icon(QStringLiteral("ok")));
+    m_cancel->setIcon(CWindowLook::icon(QStringLiteral("cancel")));
+#endif
 }
 
-} // namespace chrono_text
+QSize CSettingsWindow::smallestContent() const
+{
+    QSize smallest = CSectionsWindow::smallestContent();
+    if (!m_sections.empty()) {
+        const int height = 2 * CWindowLook::scaledSize(edge) + m_sections.front()->sizeHint().height()
+                           + CWindowLook::scaledSize(aboveButtons) + m_buttons->sizeHint().height();
+        smallest.setHeight(std::max(smallest.height(), height));
+    }
+    return smallest;
+}

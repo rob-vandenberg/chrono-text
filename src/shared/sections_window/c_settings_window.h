@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 //
-// Chrono Text, a text editor for Linux.
+// CSettingsWindow, the Settings window of every Chrono program.
 // Copyright (C) 2026 Rob Vandenberg <RobVandenberg64@gmail.com>
 //
 // This program is free software: you can redistribute it and/or modify it
@@ -25,12 +25,11 @@ class QDialogButtonBox;
 class QPushButton;
 
 // --- Version ------------------------------------------------------------
-// c_settings_window.h 0.0.28
+// c_settings_window.h 0.0.29
 
 // --- Version history ----------------------------------------------------
+// v0.0.29: In no namespace; the scaling, colours, icons and window place come from CWindowLook
 // v0.0.28: Initial release
-
-namespace chrono_text {
 
 class CSettingsSection;
 
@@ -57,17 +56,21 @@ public:
 
     void apply();
     void restoreDefaults();
+    // Closes the window and leaves every unsaved change as it is, without a question (a factory reset).
+    void closeWithoutAsking();
 
 protected:
     void closeEvent(QCloseEvent *event) override;
     void keyPressEvent(QKeyEvent *event) override;
     void changeEvent(QEvent *event) override;
     void showEvent(QShowEvent *event) override;
+    // 760 px wide, and as high as the first section, General, needs without a scroll bar.
+    QSize smallestContent() const override;
 
 private:
     void showTexts();
     void showApply();
-    void fitSmallestSize();
+    void showIcons();
 
     QString m_programName;
     std::vector<CSettingsSection *> m_sections;
@@ -76,6 +79,5 @@ private:
     QPushButton *m_ok;
     QPushButton *m_apply;
     QPushButton *m_cancel;
+    bool m_asksOnClose = true;
 };
-
-} // namespace chrono_text

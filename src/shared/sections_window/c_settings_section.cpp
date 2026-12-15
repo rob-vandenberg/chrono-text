@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 //
-// Chrono Text, a text editor for Linux.
+// CSettingsSection, a page of the Settings window of every Chrono program.
 // Copyright (C) 2026 Rob Vandenberg <RobVandenberg64@gmail.com>
 //
 // This program is free software: you can redistribute it and/or modify it
@@ -17,21 +17,23 @@
 
 #include "shared/sections_window/c_settings_section.h"
 
-#include "settings/program_scale.h"
-#include "settings/theme.h"
+#include "shared/sections_window/c_window_look.h"
 
+#include <QAbstractButton>
 #include <QFrame>
 #include <QLabel>
 #include <QPainter>
 #include <QVBoxLayout>
 
+#include <algorithm>
+#include <initializer_list>
+
 // --- Version ------------------------------------------------------------
-// c_settings_section.cpp 0.0.28
+// c_settings_section.cpp 0.0.29
 
 // --- Version history ----------------------------------------------------
+// v0.0.29: In no namespace; the scaling, colours, icons and window place come from CWindowLook
 // v0.0.28: Initial release
-
-namespace chrono_text {
 
 namespace {
 
@@ -40,6 +42,7 @@ constexpr int frameToHeading = 18;   // B
 constexpr int insideFrame = 12;      // C
 constexpr int betweenControls = 6;   // D
 constexpr int rounding = 4;
+constexpr int choiceHeight = 18;     // a line of the program's font
 
 // The frame of a group: a 1 px rounded outline in the theme's frame colour, the window's own background inside.
 class GroupFrame : public QFrame
@@ -52,10 +55,10 @@ protected:
     {
         QPainter painter(this);
         painter.setRenderHint(QPainter::Antialiasing);
-        painter.setPen(QPen(themeColour(ThemeColour::Frame), 1));
+        painter.setPen(QPen(CWindowLook::frameColour(), 1));
         painter.setBrush(Qt::NoBrush);
         // Through the middle of the outer pixels, so the line covers whole pixels.
-        painter.drawRoundedRect(QRectF(rect()).adjusted(0.5, 0.5, -0.5, -0.5), scaledSize(rounding), scaledSize(rounding));
+        painter.drawRoundedRect(QRectF(rect()).adjusted(0.5, 0.5, -0.5, -0.5), CWindowLook::scaledSize(rounding), CWindowLook::scaledSize(rounding));
     }
 };
 
@@ -72,33 +75,59 @@ CSettingsSection::CSettingsSection(QWidget *parent)
 
 QVBoxLayout *CSettingsSection::addGroup(const QString &heading)
 {
-    const bool first = m_groups->count() == 1;
+    return insertGroup(groupCount(), heading);
+}
+
+QVBoxLayout *CSettingsSection::insertGroup(int index, const QString &heading)
+{
+    constexpr int partsOfAGroup = 4;  // the space above, the heading, the space between, the frame
+    index = std::clamp(index, 0, groupCount());
+    auto *spaceAbove = new QWidget;
     auto *label = new QLabel(heading);
-    label->setObjectName(QStringLiteral("groupHeading"));
+    auto *spaceBetween = new QWidget;
     auto *frame = new GroupFrame;
     auto *inside = new QVBoxLayout(frame);
-    inside->setAlignment(Qt::AlignTop | Qt::AlignLeft);
-    const int at = m_groups->count() - 1;  // before the stretch
-    auto *spaceAbove = new QWidget;
-    spaceAbove->setFixedHeight(0);
-    m_groups->insertWidget(at, spaceAbove);
-    m_groups->insertWidget(at + 1, label);
-    auto *spaceBetween = new QWidget;
-    m_groups->insertWidget(at + 2, spaceBetween);
-    m_groups->insertWidget(at + 3, frame);
-    whenScaled(frame, [=] {
-        spaceAbove->setFixedHeight(first ? 0 : scaledSize(frameToHeading));
-        spaceBetween->setFixedHeight(scaledSize(headingToFrame));
-        inside->setContentsMargins(scaledSize(insideFrame), scaledSize(insideFrame), scaledSize(insideFrame), scaledSize(insideFrame));
-        inside->setSpacing(scaledSize(betweenControls));
+    int at = index * partsOfAGroup;
+    for (QWidget *part : std::initializer_list<QWidget *>{spaceAbove, label, spaceBetween, frame})
+        m_groups->insertWidget(at++, part);
+    m_list.insert(m_list.begin() + index, {spaceAbove, label, frame});
+    CWindowLook::whenScaled(frame, [this, spaceBetween, inside] {
+        const int room = CWindowLook::scaledSize(insideFrame);
+        spaceBetween->setFixedHeight(CWindowLook::scaledSize(headingToFrame));
+        inside->setContentsMargins(room, room, room, room);
+        inside->setSpacing(CWindowLook::scaledSize(betweenControls));
+        fitSpaces();
     });
     return inside;
 }
 
-QLabel *CSettingsSection::groupHeading(int index) const
+void CSettingsSection::addChoice(QBoxLayout *group, QAbstractButton *choice)
 {
-    const QList<QLabel *> headings = findChildren<QLabel *>(QStringLiteral("groupHeading"), Qt::FindDirectChildrenOnly);
-    return index >= 0 && index < headings.size() ? headings.at(index) : nullptr;
+    group->addWidget(choice, 0, Qt::AlignLeft);
+    CWindowLook::whenScaled(choice, [choice] { choice->setFixedHeight(CWindowLook::scaledSize(choiceHeight)); });
 }
 
-} // namespace chrono_text
+int CSettingsSection::groupCount() const
+{
+    return static_cast<int>(m_list.size());
+}
+
+QLabel *CSettingsSection::groupHeading(int index) const
+{
+    return index >= 0 && index < groupCount() ? m_list[static_cast<std::size_t>(index)].heading : nullptr;
+}
+
+void CSettingsSection::setGroupHeading(const QWidget *control, const QString &heading)
+{
+    for (const Group &group : m_list) {
+        if (group.frame->isAncestorOf(control))
+            group.heading->setText(heading);
+    }
+}
+
+void CSettingsSection::fitSpaces()
+{
+    // The first group starts at the top of the page.
+    for (std::size_t index = 0; index < m_list.size(); ++index)
+        m_list[index].spaceAbove->setFixedHeight(index == 0 ? 0 : CWindowLook::scaledSize(frameToHeading));
+}

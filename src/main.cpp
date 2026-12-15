@@ -4,6 +4,8 @@
 #include "documents/file_commands.h"
 #include "documents/text_styler.h"
 #include "main_window.h"
+#include "preferences.h"
+#include "shared/program_restart/c_program_restart.h"
 #include "settings/theme.h"
 #include "settings/appearance.h"
 #include "single_instance.h"
@@ -14,9 +16,10 @@
 #include <QStandardPaths>
 
 // --- Version ------------------------------------------------------------
-// main.cpp 0.0.21
+// main.cpp 0.0.29
 
 // --- Version history ----------------------------------------------------
+// v0.0.29: The Settings window, and the restart after a factory reset
 // v0.0.21: The text area follows light or dark
 // v0.0.13: The open tabs are kept in the person's data folder between starts
 // v0.0.12: The files given at start open in tabs; a later start hands its files to the running window
@@ -27,7 +30,8 @@
 // v0.0.4: The desktop entry's name, so the desktop shows the icon of chrono-text.desktop
 // v0.0.2: Initial release
 
-int main(int argc, char *argv[])
+// The whole run; when it returns, the windows and the settings are gone.
+static int run(int argc, char *argv[])
 {
     const QStringList arguments = ownArguments(argc, argv);
     std::vector<char *> qtArguments = argumentsForQt(argc, argv);
@@ -55,6 +59,7 @@ int main(int argc, char *argv[])
     // The text area's theme follows Chrono's Light, Dark or Follow the system at once (description 03 section 7).
     QObject::connect(&appearance, &chrono_text::Appearance::themeChanged, &window,
                      [&window] { window.textStyler()->showDark(chrono_text::usesDarkColours()); });
+    chrono_text::Preferences preferences(window, appearance, settings);
     // Its size and place at 100% (section 2.3); the first time 1000 x 700 at 100%, centred on the desktop.
     constexpr int firstWidth = 1000;
     constexpr int firstHeight = 700;
@@ -63,4 +68,13 @@ int main(int argc, char *argv[])
     // The files given at start (decision 20), through Open's own rules.
     window.fileCommands()->openPaths(filesAsked(arguments));
     return QApplication::exec();
+}
+
+int main(int argc, char *argv[])
+{
+    const int result = run(argc, argv);
+    // After a factory reset: deletes the settings file and starts the program again (application-requirements.md,
+    // section 12.2).
+    CProgramRestart::run();
+    return result;
 }

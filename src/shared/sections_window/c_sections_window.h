@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 //
-// Chrono Text, a text editor for Linux.
+// CSectionsWindow, the window with a list of sections of every Chrono program.
 // Copyright (C) 2026 Rob Vandenberg <RobVandenberg64@gmail.com>
 //
 // This program is free software: you can redistribute it and/or modify it
@@ -30,12 +30,11 @@ class QSettings;
 class QStackedWidget;
 
 // --- Version ------------------------------------------------------------
-// c_sections_window.h 0.0.28
+// c_sections_window.h 0.0.29
 
 // --- Version history ----------------------------------------------------
+// v0.0.29: In no namespace; the scaling, colours, icons and window place come from CWindowLook
 // v0.0.28: Initial release
-
-namespace chrono_text {
 
 // A window with a list of sections on the left, the page of the chosen section on the right, and a row of buttons
 // under them with three places: under the list, under the page on the left, and at the right
@@ -46,6 +45,7 @@ class CSectionsWindow : public QWidget
     Q_OBJECT
 
 public:
+    // `smallestSize` is the smallest content; every size is at 100%.
     CSectionsWindow(QSettings *settings, const QString &placeKey, QSize firstSize, QSize smallestSize, QWidget *parent = nullptr);
 
     // Adds a section with its page, under `parentSection` when that is a section, and gives its number.
@@ -69,6 +69,9 @@ signals:
     void currentSectionChanged(int section);
 
 protected:
+    // The smallest content on the screen at the scaling in use; never larger than the screen has room for.
+    virtual QSize smallestContent() const;
+    void showEvent(QShowEvent *event) override;
     bool eventFilter(QObject *watched, QEvent *event) override;
 
 private:
@@ -79,6 +82,9 @@ private:
         int parent;
     };
 
+    void fitScale();
+    void fitSmallest();
+    void fitTo(QSize content);
     void showList();
     void fitList();
     int rowOf(int section) const;
@@ -90,6 +96,8 @@ private:
     QBoxLayout *m_rightButtons;
     std::vector<Section> m_sections;
     int m_current = -1;
+    QSize m_smallest;
+    QSizeF m_sizeAtFull;  // the window's size at 100%, as the user left it
+    QSize m_shownSize;    // the size the last change of scale gave
+    double m_factor = 1.0;
 };
-
-} // namespace chrono_text

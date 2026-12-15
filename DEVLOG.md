@@ -142,3 +142,8 @@ saved tab, switching at once.
 
 The Settings window, stage A: the shared classes CSectionsWindow, CSettingsSection and CSettingsWindow. No menu opens
 it yet.
+
+## 0.0.29 (15 December 2026)
+
+The Settings window, stage B: Settings › Preferences... opens it, with the General section and a factory reset that
+restarts the program. The shared classes no longer name Chrono Text or use its headers.

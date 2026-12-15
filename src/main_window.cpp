@@ -41,9 +41,10 @@
 #include <QTimer>
 
 // --- Version ------------------------------------------------------------
-// main_window.cpp 0.0.26
+// main_window.cpp 0.0.29
 
 // --- Version history ----------------------------------------------------
+// v0.0.29: The Settings menu
 // v0.0.26: Edit › Column Editor... opens the Column Editor
 // v0.0.25: Begin/End Select, in Column Mode, and the Column Mode Tip
 // v0.0.24: Paste puts one line at each caret when the counts match; Delete removes line endings at every caret
@@ -89,7 +90,7 @@ MainWindow::MainWindow(QSettings *settings, const QString &backupFolder, QWidget
     if (m_session == nullptr || !m_session->restore())
         m_files->newFile();
 
-    for (const MenuDefinition *definition : {&fileMenu(), &editMenu(), &searchMenu(), &viewMenu(), &encodingMenu(), &languageMenu(), &helpMenu()}) {
+    for (const MenuDefinition *definition : {&fileMenu(), &editMenu(), &searchMenu(), &viewMenu(), &encodingMenu(), &languageMenu(), &settingsMenu(), &helpMenu()}) {
         for (const auto &[command, action] : addMenu(menuBar(), *definition)) {
             m_actions[command] = action;
             connect(action, &QAction::triggered, this, [this, command = command] { run(command); });
@@ -271,6 +272,9 @@ void MainWindow::run(Command command)
         return;
     case Command::ColumnModeTip:
         chrono_text::showColumnModeTip(this);
+        return;
+    case Command::Preferences:
+        emit preferencesAsked();
         return;
     case Command::ColumnEditor:
         if (m_columnEditor == nullptr)

@@ -27,9 +27,10 @@ class TextStyler;
 }
 
 // --- Version ------------------------------------------------------------
-// main_window.h 0.0.26
+// main_window.h 0.0.29
 
 // --- Version history ----------------------------------------------------
+// v0.0.29: The Settings menu
 // v0.0.26: The Column Editor
 // v0.0.25: Begin/End Select, in Column Mode, and the Column Mode Tip
 // v0.0.23: Edit › EOL Conversion works
@@ -75,6 +76,10 @@ public:
 
     // Opens the About box, or brings it to the front when it is open already.
     CAboutBox *showAbout();
+
+signals:
+    // Settings › Preferences... was chosen.
+    void preferencesAsked();
 
 protected:
     // Keeps the tabs for the next start; when there is no backup folder, or it cannot be written, it asks about

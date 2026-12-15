@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 //
-// Chrono Text, a text editor for Linux.
+// CSectionsWindow, the window with a list of sections of every Chrono program.
 // Copyright (C) 2026 Rob Vandenberg <RobVandenberg64@gmail.com>
 //
 // This program is free software: you can redistribute it and/or modify it
@@ -17,8 +17,7 @@
 
 #include "shared/sections_window/c_sections_window.h"
 
-#include "settings/program_scale.h"
-#include "window_place.h"
+#include "shared/sections_window/c_window_look.h"
 
 #include <QEvent>
 #include <QGridLayout>
@@ -35,12 +34,11 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// c_sections_window.cpp 0.0.28
+// c_sections_window.cpp 0.0.29
 
 // --- Version history ----------------------------------------------------
+// v0.0.29: In no namespace; the scaling, colours, icons and window place come from CWindowLook
 // v0.0.28: Initial release
-
-namespace chrono_text {
 
 namespace {
 
@@ -65,7 +63,7 @@ protected:
     {
         QStyledItemDelegate::initStyleOption(option, index);
         if (index.data(subSectionRole).toBool())
-            option->rect.setLeft(option->rect.left() + scaledSize(indent));
+            option->rect.setLeft(option->rect.left() + CWindowLook::scaledSize(indent));
     }
 };
 
@@ -85,6 +83,13 @@ protected:
     }
 };
 
+// The UI scaling as a factor.
+double scaleFactor()
+{
+    constexpr double large = 1000.0;
+    return CWindowLook::scaledSize(large) / large;
+}
+
 QBoxLayout *buttonRow()
 {
     auto *row = new QHBoxLayout;
@@ -101,6 +106,8 @@ CSectionsWindow::CSectionsWindow(QSettings *settings, const QString &placeKey, Q
     , m_listButtons(buttonRow())
     , m_pageButtons(buttonRow())
     , m_rightButtons(buttonRow())
+    , m_smallest(smallestSize)
+    , m_factor(scaleFactor())
 {
     m_list->setObjectName(QStringLiteral("sections"));
     m_list->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
@@ -117,13 +124,14 @@ CSectionsWindow::CSectionsWindow(QSettings *settings, const QString &placeKey, Q
     layout->addLayout(underPage, 1, 1);
     layout->setColumnStretch(1, 1);
     layout->setRowStretch(0, 1);
-    whenScaled(this, [this, layout] {
-        layout->setContentsMargins(scaledSize(edge), scaledSize(edge), scaledSize(edge), scaledSize(edge));
-        layout->setHorizontalSpacing(scaledSize(besideList));
-        layout->setVerticalSpacing(scaledSize(aboveButtons));
+    CWindowLook::whenScaled(this, [this, layout] {
+        layout->setContentsMargins(CWindowLook::scaledSize(edge), CWindowLook::scaledSize(edge), CWindowLook::scaledSize(edge), CWindowLook::scaledSize(edge));
+        layout->setHorizontalSpacing(CWindowLook::scaledSize(besideList));
+        layout->setVerticalSpacing(CWindowLook::scaledSize(aboveButtons));
         for (QBoxLayout *row : {m_listButtons, m_pageButtons, m_rightButtons})
-            row->setSpacing(scaledSize(betweenButtons));
+            row->setSpacing(CWindowLook::scaledSize(betweenButtons));
         fitList();
+        fitScale();
     });
     connect(m_list, &QListWidget::currentRowChanged, this, [this](int row) {
         if (row < 0)
@@ -131,7 +139,9 @@ CSectionsWindow::CSectionsWindow(QSettings *settings, const QString &placeKey, Q
         setCurrentSection(m_list->item(row)->data(Qt::UserRole).toInt());
     });
     if (settings != nullptr)
-        new WindowPlace(this, *settings, placeKey, firstSize, smallestSize);
+        CWindowLook::keepPlace(this, *settings, placeKey, firstSize, QSize());
+    else
+        resize(firstSize * scaleFactor());
 }
 
 int CSectionsWindow::addSection(const QString &name, QWidget *page, int parentSection)
@@ -141,6 +151,7 @@ int CSectionsWindow::addSection(const QString &name, QWidget *page, int parentSe
     scroll->setFrameShape(QFrame::NoFrame);
     scroll->setFocusPolicy(Qt::NoFocus);
     scroll->setWidget(page);
+    page->installEventFilter(this);
     m_pages->addWidget(scroll);
     const bool isSubSection = parentSection >= 0 && parentSection < sectionCount();
     m_sections.push_back({name, page, scroll, isSubSection ? parentSection : -1});
@@ -231,6 +242,12 @@ QListWidget *CSectionsWindow::sectionList() const
 
 bool CSectionsWindow::eventFilter(QObject *watched, QEvent *event)
 {
+    // The list got the font of a new scale: its names are measured again.
+    if (watched == m_list && event->type() == QEvent::FontChange)
+        QMetaObject::invokeMethod(this, &CSectionsWindow::fitList, Qt::QueuedConnection);
+    // A page measured itself again (a change of scale or of language): the smallest size follows it.
+    if (watched != m_list && event->type() == QEvent::LayoutRequest)
+        QMetaObject::invokeMethod(this, &CSectionsWindow::fitSmallest, Qt::QueuedConnection);
     // In the list, PgUp and PgDn go to the previous and the next section, not a page of rows further, as Up and Down.
     if (watched == m_list && event->type() == QEvent::KeyPress) {
         const int key = static_cast<QKeyEvent *>(event)->key();
@@ -240,6 +257,54 @@ bool CSectionsWindow::eventFilter(QObject *watched, QEvent *event)
         }
     }
     return QWidget::eventFilter(watched, event);
+}
+
+QSize CSectionsWindow::smallestContent() const
+{
+    return m_smallest * scaleFactor();
+}
+
+void CSectionsWindow::showEvent(QShowEvent *event)
+{
+    setMinimumSize(smallestContent().boundedTo(screen()->availableGeometry().size()));
+    QWidget::showEvent(event);
+}
+
+void CSectionsWindow::fitScale()
+{
+    // The window scales with its content, up and down, from the size at 100% the user gave it (section 10.4 item 2).
+    const double factor = scaleFactor();
+    if (factor == m_factor)
+        return;
+    if (isVisible() && !isMaximized()) {
+        if (size() != m_shownSize)
+            m_sizeAtFull = QSizeF(size()) / m_factor;
+        m_shownSize = size();
+    }
+    m_factor = factor;
+    // Without the smallest size of before: the pages have not measured themselves at the new scale yet. They tell the
+    // window when they have (eventFilter), and their smallest size is set then.
+    fitTo(CSectionsWindow::smallestContent());
+}
+
+void CSectionsWindow::fitSmallest()
+{
+    fitTo(smallestContent());
+}
+
+void CSectionsWindow::fitTo(QSize content)
+{
+    if (!isVisible())
+        return;
+    const QSize room = screen()->availableGeometry().size() - (frameGeometry().size() - size());
+    const QSize smallest = content.boundedTo(room);
+    // Not when the user has resized it since the last change of scale, and a maximized window stays maximized.
+    const bool asScaled = size() == m_shownSize && !isMaximized();
+    setMinimumSize(smallest);
+    if (asScaled) {
+        resize((m_sizeAtFull * m_factor).toSize().boundedTo(room).expandedTo(smallest));
+        m_shownSize = size();
+    }
 }
 
 void CSectionsWindow::showList()
@@ -269,7 +334,7 @@ void CSectionsWindow::fitList()
     int longest = 0;
     for (int row = 0; row < m_list->count(); ++row) {
         const QListWidgetItem *item = m_list->item(row);
-        const int extra = item->data(subSectionRole).toBool() ? scaledSize(indent) : 0;
+        const int extra = item->data(subSectionRole).toBool() ? CWindowLook::scaledSize(indent) : 0;
         longest = std::max(longest, m_list->fontMetrics().horizontalAdvance(item->text()) + extra);
     }
     // The room the style puts around a row's words, both sides, as the list measures it.
@@ -277,7 +342,7 @@ void CSectionsWindow::fitList()
     option.initFrom(m_list);
     const int padding = 2 * (m_list->style()->pixelMetric(QStyle::PM_FocusFrameHMargin, &option, m_list) + 1);
     const int frame = 2 * m_list->frameWidth();
-    m_list->setFixedWidth(std::max(scaledSize(listWidth), longest + padding + scaledSize(afterLongestName) + frame));
+    m_list->setFixedWidth(std::max(CWindowLook::scaledSize(listWidth), longest + padding + CWindowLook::scaledSize(afterLongestName) + frame));
 }
 
 int CSectionsWindow::rowOf(int section) const
@@ -288,5 +353,3 @@ int CSectionsWindow::rowOf(int section) const
     }
     return -1;
 }
-
-} // namespace chrono_text

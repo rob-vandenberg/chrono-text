@@ -252,7 +252,14 @@ to 4), and the owner's decisions.
    desktop's own order. Every change takes effect at once. Apply is greyed while nothing differs from what was saved. Cancel, Esc and the close button
    ask "Save the changes you made in Settings?" (Discard, Save, Cancel) when something was not saved; Discard puts
    everything back. Restore Defaults asks first and changes only the active section. Enter never presses OK. PgUp
-   and PgDn go to the previous and next section, except in fields that use them.
+   and PgDn go to the previous and next section, except in fields that use them. The window scales with the UI
+   scaling; it is at least 760 px wide and as high as General needs without a scroll bar.
+4. Settings › Preferences... (after Language, no key) opens the window, or brings the open one to the front. Leaving
+   the program asks about unsaved changes in it first.
+5. General: Language (the languages the program carries, by name, the one in use first), Theme (Light, Dark, Follow
+   the system), UI scaling (50% to 200% in steps of 5%, applied when the slider is released or by a key) and, last,
+   Factory reset. "Delete All Settings" asks first; Reset deletes the settings file only and starts the program
+   again, once the old one is gone. The open tabs and their unsaved changes come back.
 
 ### Keys of the text area
 

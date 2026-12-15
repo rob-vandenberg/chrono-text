@@ -3,6 +3,9 @@
 #include "c_message_box.h"
 #include "settings/program_scale.h"
 #include "toolbar_icon.h"
+#include "window_place.h"
+#include "shared/sections_window/c_window_look.h"
+#include "settings/theme.h"
 
 #include <QApplication>
 #include <QDir>
@@ -12,9 +15,10 @@
 #include <QTranslator>
 
 // --- Version ------------------------------------------------------------
-// application_setup.cpp 0.0.12
+// application_setup.cpp 0.0.29
 
 // --- Version history ----------------------------------------------------
+// v0.0.29: Hands the look to the windows with sections
 // v0.0.12: filesAsked: the files given at start
 // v0.0.6: The program's fonts, Noto Sans 10pt, the message boxes' scaling and icons, and the theme asked with --dark or --light; the language comes from
 //         Appearance
@@ -55,6 +59,16 @@ void setUpApplication()
             break;
         }
         return QIcon();
+    });
+    // The same for the windows with sections, such as Settings.
+    CWindowLook::setParts({
+        .scaledSize = [](double size) { return chrono_text::scaledSize(size); },
+        .whenScaled = [](QObject *owner, const std::function<void()> &apply) { chrono_text::whenScaled(owner, apply); },
+        .frameColour = [] { return chrono_text::themeColour(chrono_text::ThemeColour::Frame); },
+        .icon = [](const QString &name) { return chrono_text::toolbarIcon(name); },
+        .keepPlace = [](QWidget *window, QSettings &settings, const QString &key, QSize first, QSize smallest) {
+            new chrono_text::WindowPlace(window, settings, key, first, smallest);
+        },
     });
     static QTranslator usEnglish;
     if (usEnglish.isEmpty() && usEnglish.load(QStringLiteral(":/i18n/chrono-text_en_US")))

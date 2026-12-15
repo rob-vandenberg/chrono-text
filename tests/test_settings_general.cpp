@@ -1,0 +1,420 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+//
+// Chrono Text, a text editor for Linux.
+// Copyright (C) 2026 Rob Vandenberg <RobVandenberg64@gmail.com>
+//
+// This program is free software: you can redistribute it and/or modify it
+// under the terms of the GNU Affero General Public License version 3 as
+// published by the Free Software Foundation.
+//
+// This program is distributed in the hope that it will be useful, but
+// WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU Affero
+// General Public License for more details.
+//
+// You should have received a copy of the GNU Affero General Public License
+// along with this program. If not, see <https://www.gnu.org/licenses/>.
+
+#include "application_setup.h"
+#include "c_message_box.h"
+#include "documents/document.h"
+#include "documents/document_tabs.h"
+#include "main_window.h"
+#include "menu_table.h"
+#include "preferences.h"
+#include "settings/appearance.h"
+#include "settings/program_scale.h"
+#include "shared/program_restart/c_program_restart.h"
+#include "shared/sections_window/c_settings_window.h"
+#include "shared/sections_window/pages/c_general_section.h"
+
+#include <ScintillaEditBase.h>
+#include <Scintilla.h>
+
+#include <QAction>
+#include <QApplication>
+#include <QButtonGroup>
+#include <QComboBox>
+#include <QDir>
+#include <QFile>
+#include <QLabel>
+#include <QProcess>
+#include <QPushButton>
+#include <QRadioButton>
+#include <QSettings>
+#include <QSlider>
+#include <QTemporaryDir>
+#include <QTimer>
+#include <QtTest>
+
+#include <memory>
+
+// --- Version ------------------------------------------------------------
+// test_settings_general.cpp 0.0.29
+
+// --- Version history ----------------------------------------------------
+// v0.0.29: Initial release
+
+namespace {
+
+// A program of no name, which keeps what its General section sets.
+class FakeProgram : public CGeneralProgram
+{
+public:
+    QList<Language> languages() const override
+    {
+        return {{"nl", "Nederlands"}, {"en_US", "English (United States)"}, {"de", "Deutsch"}};
+    }
+    QString language() const override { return m_language; }
+    QString defaultLanguage() const override { return "en_US"; }
+    void setLanguage(const QString &code) override { m_language = code; }
+    Theme theme() const override { return m_theme; }
+    void setTheme(Theme theme) override { m_theme = theme; }
+    int scale() const override { return chrono_text::programScale(); }
+    void setScale(int percent) override { chrono_text::setProgramScale(percent); }
+    void save() override { ++saves; }
+    void factoryReset() override { ++resets; }
+
+    int saves = 0;
+    int resets = 0;
+
+private:
+    QString m_language = "en_US";
+    Theme m_theme = Theme::System;
+};
+
+struct Seen {
+    QString title;
+    QString text;
+};
+
+void answerNextBox(QObject *context, const QString &button, Seen &seen)
+{
+    QTimer::singleShot(0, context, [button, &seen] {
+        auto *box = qobject_cast<CMessageBox *>(QApplication::activeModalWidget());
+        QVERIFY(box != nullptr);
+        seen = {box->windowTitle(), box->text()};
+        for (QAbstractButton *each : box->buttons()) {
+            if (each->text().remove('&') == button) {
+                each->click();
+                return;
+            }
+        }
+        box->reject();
+        QFAIL(qPrintable("no button " + button));
+    });
+}
+
+} // namespace
+
+class TestSettingsGeneral : public QObject
+{
+    Q_OBJECT
+
+private slots:
+    void initTestCase() { setUpApplication(); }
+    void init();
+    void cleanup();
+
+    void theGroupsStandInTheirOrder();
+    void theLanguagesStandByNameWithTheCurrentOneFirst();
+    void everyChoiceTakesEffectAtOnceAndRevertPutsItBack();
+    void theScaleWaitsForTheReleaseOfTheSlider();
+    void aScaleTheProgramSetItselfIsNoChange();
+    void restoreDefaultsSetsTheDefaultsUnsaved();
+    void factoryResetAsksFirst();
+
+    void preferencesOpensOneSettingsWindow();
+    void applyKeepsTheChoicesForTheNextStart();
+    void discardPutsTheProgramBack();
+    void leavingTheProgramAsksAboutUnsavedSettings();
+    void aFactoryResetDeletesTheSettingsAndKeepsTheOpenTabs();
+    void theNewProgramStartsOnceTheOldOneIsGone();
+
+private:
+    void startProgram();
+    void endProgram();
+    CGeneralSection *general() const { return qobject_cast<CGeneralSection *>(m_preferences->window()->section(0)); }
+
+    std::unique_ptr<FakeProgram> m_fake;
+    std::unique_ptr<CGeneralSection> m_section;
+    std::unique_ptr<QTemporaryDir> m_folder;
+    std::unique_ptr<QSettings> m_settings;
+    std::unique_ptr<chrono_text::Appearance> m_appearance;
+    std::unique_ptr<MainWindow> m_mainWindow;
+    std::unique_ptr<chrono_text::Preferences> m_preferences;
+};
+
+void TestSettingsGeneral::init()
+{
+    chrono_text::setProgramScale(100);
+    m_fake = std::make_unique<FakeProgram>();
+    m_section = std::make_unique<CGeneralSection>(*m_fake);
+    m_folder = std::make_unique<QTemporaryDir>();
+}
+
+void TestSettingsGeneral::cleanup()
+{
+    endProgram();
+    m_folder.reset();
+    m_section.reset();
+    m_fake.reset();
+    chrono_text::setProgramScale(100);
+}
+
+void TestSettingsGeneral::startProgram()
+{
+    m_settings = std::make_unique<QSettings>(m_folder->filePath("settings.conf"), QSettings::IniFormat);
+    m_appearance = std::make_unique<chrono_text::Appearance>(*m_settings);
+    m_mainWindow = std::make_unique<MainWindow>(m_settings.get(), m_folder->filePath("backup"));
+    m_preferences = std::make_unique<chrono_text::Preferences>(*m_mainWindow, *m_appearance, *m_settings);
+    m_mainWindow->show();
+}
+
+void TestSettingsGeneral::endProgram()
+{
+    m_preferences.reset();
+    m_mainWindow.reset();
+    m_appearance.reset();
+    m_settings.reset();
+}
+
+void TestSettingsGeneral::theGroupsStandInTheirOrder()
+{
+    QCOMPARE(m_section->title(), QString("General"));
+    QStringList headings;
+    for (int group = 0; group < m_section->groupCount(); ++group)
+        headings << m_section->groupHeading(group)->text();
+    QCOMPARE(headings, QStringList({"Language", "Theme", "UI scaling", "Factory reset"}));
+    QCOMPARE(m_section->themeButtons()->button(0)->text(), QString("Light"));
+    QCOMPARE(m_section->themeButtons()->button(1)->text(), QString("Dark"));
+    QCOMPARE(m_section->themeButtons()->button(2)->text(), QString("Follow the system"));
+    QVERIFY(m_section->themeButtons()->button(2)->isChecked());
+    QCOMPARE(m_section->scaleText()->text(), QString("100%"));
+    QCOMPARE(m_section->scaleSlider()->minimum() * 5, 50);
+    QCOMPARE(m_section->scaleSlider()->maximum() * 5, 200);
+    QCOMPARE(m_section->factoryResetButton()->text(), QString("Delete All Settings"));
+    // A program's own group goes before Factory reset, which stays the last.
+    m_section->insertGroup(m_section->groupCount() - 1, "Own");
+    QCOMPARE(m_section->groupHeading(3)->text(), QString("Own"));
+    QCOMPARE(m_section->groupHeading(4)->text(), QString("Factory reset"));
+}
+
+void TestSettingsGeneral::theLanguagesStandByNameWithTheCurrentOneFirst()
+{
+    QComboBox *list = m_section->languageList();
+    QCOMPARE(list->maxVisibleItems(), 20);
+    QCOMPARE(list->itemText(0), QString("English (United States)"));
+    QCOMPARE(list->itemText(1), QString("Deutsch"));
+    QCOMPARE(list->itemText(2), QString("Nederlands"));
+    list->setCurrentIndex(2);
+    emit list->activated(2);
+    QCOMPARE(m_fake->language(), QString("nl"));
+    QCOMPARE(list->itemText(0), QString("Nederlands"));
+    QCOMPARE(list->currentIndex(), 0);
+}
+
+void TestSettingsGeneral::everyChoiceTakesEffectAtOnceAndRevertPutsItBack()
+{
+    QVERIFY(!m_section->hasChanges());
+    emit m_section->languageList()->activated(1);
+    m_section->themeButtons()->button(1)->click();
+    m_section->scaleSlider()->setValue(30);
+    QCOMPARE(m_fake->language(), QString("de"));
+    QCOMPARE(m_fake->theme(), CGeneralProgram::Theme::Dark);
+    QCOMPARE(chrono_text::programScale(), 150);
+    QCOMPARE(m_section->scaleText()->text(), QString("150%"));
+    QVERIFY(m_section->hasChanges());
+    QCOMPARE(m_fake->saves, 0);
+    m_section->revert();
+    QCOMPARE(m_fake->language(), QString("en_US"));
+    QCOMPARE(m_fake->theme(), CGeneralProgram::Theme::System);
+    QCOMPARE(chrono_text::programScale(), 100);
+    QVERIFY(m_section->themeButtons()->button(2)->isChecked());
+    QVERIFY(!m_section->hasChanges());
+}
+
+void TestSettingsGeneral::theScaleWaitsForTheReleaseOfTheSlider()
+{
+    QSlider *slider = m_section->scaleSlider();
+    slider->setSliderDown(true);
+    slider->setSliderPosition(24);
+    QCOMPARE(m_section->scaleText()->text(), QString("120%"));  // the percentage follows the drag
+    QCOMPARE(chrono_text::programScale(), 100);
+    slider->setSliderDown(false);
+    QCOMPARE(chrono_text::programScale(), 120);
+    QTest::keyClick(slider, Qt::Key_Right);  // a key: one step, at once
+    QCOMPARE(chrono_text::programScale(), 125);
+}
+
+void TestSettingsGeneral::aScaleTheProgramSetItselfIsNoChange()
+{
+    chrono_text::setProgramScale(110);  // the program's own keys, which keep it at once
+    QCOMPARE(m_section->scaleText()->text(), QString("110%"));
+    QVERIFY(!m_section->hasChanges());
+}
+
+void TestSettingsGeneral::restoreDefaultsSetsTheDefaultsUnsaved()
+{
+    emit m_section->languageList()->activated(1);
+    m_section->themeButtons()->button(0)->click();
+    m_section->scaleSlider()->setValue(20 + 4);
+    m_section->save();
+    QCOMPARE(m_fake->saves, 1);
+    QVERIFY(!m_section->hasChanges());
+    m_section->restoreDefaults();
+    QCOMPARE(m_fake->language(), QString("en_US"));
+    QCOMPARE(m_fake->theme(), CGeneralProgram::Theme::System);
+    QCOMPARE(chrono_text::programScale(), 100);
+    QVERIFY(m_section->hasChanges());
+    QCOMPARE(m_fake->saves, 1);
+}
+
+void TestSettingsGeneral::factoryResetAsksFirst()
+{
+    Seen seen;
+    answerNextBox(this, "Cancel", seen);
+    m_section->factoryResetButton()->click();
+    QCOMPARE(seen.title, QString("Factory reset"));
+    QCOMPARE(seen.text, QString("Every profile, template and setting will be deleted. Backup your data first if you want to keep "
+                                "them. A factory reset cannot be undone."));
+    QCOMPARE(m_fake->resets, 0);
+    answerNextBox(this, "Reset", seen);
+    m_section->factoryResetButton()->click();
+    QCOMPARE(m_fake->resets, 1);
+}
+
+void TestSettingsGeneral::preferencesOpensOneSettingsWindow()
+{
+    startProgram();
+    QVERIFY(m_preferences->window() == nullptr);
+    m_mainWindow->actionFor(Command::Preferences)->trigger();
+    CSettingsWindow *window = m_preferences->window();
+    QVERIFY(window != nullptr && window->isVisible());
+    QCOMPARE(window->windowTitle(), QString("Chrono Text - Settings"));
+    m_mainWindow->actionFor(Command::Preferences)->trigger();
+    QCOMPARE(m_preferences->window(), window);
+    // Only the languages this version carries.
+    QCOMPARE(general()->languageList()->count(), 1);
+    QCOMPARE(general()->languageList()->itemText(0), QString("English (United States)"));
+    // At its smallest the General page needs no scroll bar, at every scale, and has no room to spare.
+    // The words take the room they need at every scale, also after a larger one. First the window gets its place,
+    // which it takes once more right after it is shown.
+    QCoreApplication::processEvents();
+    const int slider = general()->scaleSlider()->width();
+    general()->scaleSlider()->setValue(20 + 4);
+    QCoreApplication::processEvents();
+    general()->scaleSlider()->setValue(20);
+    QTRY_COMPARE(general()->scaleSlider()->width(), slider);
+    const QWidget *page = window->page(0);
+    for (const int percent : {50, 100}) {
+        general()->scaleSlider()->setValue(percent / 5);
+        // Made as small as it goes, until it has taken the new scale: the page then fits its place exactly.
+        const auto fits = [window, page, percent] {
+            window->resize(window->minimumSize());
+            return std::abs(window->minimumWidth() - 760 * percent / 100) <= 1 && page->height() == page->parentWidget()->height()
+                   && std::abs(page->height() - page->sizeHint().height()) <= 2;
+        };
+        QTRY_VERIFY(fits());
+    }
+}
+
+void TestSettingsGeneral::applyKeepsTheChoicesForTheNextStart()
+{
+    startProgram();
+    m_preferences->open();
+    general()->themeButtons()->button(1)->click();
+    general()->scaleSlider()->setValue(24);
+    QVERIFY(m_preferences->window()->applyButton()->isEnabled());
+    m_preferences->window()->applyButton()->click();
+    QVERIFY(!m_preferences->window()->applyButton()->isEnabled());
+    endProgram();
+    startProgram();
+    QCOMPARE(m_appearance->theme(), chrono_text::Theme::Dark);
+    QCOMPARE(m_appearance->scale(), 120);
+}
+
+void TestSettingsGeneral::discardPutsTheProgramBack()
+{
+    startProgram();
+    m_preferences->open();
+    general()->themeButtons()->button(1)->click();
+    QCOMPARE(m_appearance->theme(), chrono_text::Theme::Dark);
+    Seen seen;
+    answerNextBox(this, "Discard", seen);
+    m_preferences->window()->cancelButton()->click();
+    QCOMPARE(m_appearance->theme(), chrono_text::Theme::System);
+}
+
+void TestSettingsGeneral::leavingTheProgramAsksAboutUnsavedSettings()
+{
+    startProgram();
+    m_preferences->open();
+    general()->themeButtons()->button(1)->click();
+    Seen seen;
+    answerNextBox(this, "Cancel", seen);
+    QVERIFY(!m_mainWindow->close());
+    QCOMPARE(seen.title, QString("Unsaved changes"));
+    QVERIFY(m_mainWindow->isVisible());
+    answerNextBox(this, "Discard", seen);
+    QVERIFY(m_mainWindow->close());
+}
+
+void TestSettingsGeneral::aFactoryResetDeletesTheSettingsAndKeepsTheOpenTabs()
+{
+    startProgram();
+    m_mainWindow->textArea()->send(SCI_ADDTEXT, 7, reinterpret_cast<Scintilla::sptr_t>("unsaved"));
+    m_preferences->open();
+    general()->themeButtons()->button(1)->click();
+    m_preferences->window()->applyButton()->click();
+    general()->scaleSlider()->setValue(30);  // not applied: lost with the rest, without a question
+    Seen seen;
+    answerNextBox(this, "Reset", seen);
+    general()->factoryResetButton()->click();
+    QVERIFY(!m_mainWindow->isVisible());
+    QVERIFY(CProgramRestart::isAsked());
+    const QString file = m_settings->fileName();
+    endProgram();
+    QVERIFY(QFile::exists(file));
+    QString started;
+    CProgramRestart::setStarter([&started](const QString &program) {
+        started = program;
+        return true;
+    });
+    QVERIFY(CProgramRestart::run());
+    QCOMPARE(started, QCoreApplication::applicationFilePath());
+    QVERIFY(!QFile::exists(file));
+    QVERIFY(!CProgramRestart::isAsked());
+    startProgram();  // as the restart does
+    QCOMPARE(m_appearance->theme(), chrono_text::Theme::System);
+    QCOMPARE(m_appearance->scale(), 100);
+    QCOMPARE(m_mainWindow->documentTabs()->current()->bytes(), QByteArray("unsaved"));
+    QVERIFY(m_mainWindow->documentTabs()->current()->isUnsaved());
+}
+
+void TestSettingsGeneral::theNewProgramStartsOnceTheOldOneIsGone()
+{
+    // The new program, in a folder with a space and a quote in its name: it writes whether the old one still lived.
+    QProcess old;
+    old.start("sleep", {"15"});
+    QVERIFY(old.waitForStarted());
+    QVERIFY(QDir(m_folder->path()).mkdir("it's new"));
+    const QString program = m_folder->filePath("it's new/program");
+    const QString answer = m_folder->filePath("answer");
+    QFile script(program);
+    QVERIFY(script.open(QIODevice::WriteOnly));
+    script.write(QString("#!/bin/sh\nif kill -0 %1 2>/dev/null; then echo lives > '%2.part'; else echo gone > '%2.part'; fi\n"
+                         "mv '%2.part' '%2'\n").arg(QString::number(old.processId()), answer).toUtf8());
+    script.close();
+    QVERIFY(script.setPermissions(QFile::ReadOwner | QFile::WriteOwner | QFile::ExeOwner));
+    QVERIFY(CProgramRestart::startAfter(old.processId(), program));
+    old.kill();
+    QVERIFY(old.waitForFinished());
+    QTRY_VERIFY(QFile::exists(answer));
+    QFile said(answer);
+    QVERIFY(said.open(QIODevice::ReadOnly));
+    QCOMPARE(said.readAll(), QByteArray("gone\n"));
+}
+
+QTEST_MAIN(TestSettingsGeneral)
+#include "test_settings_general.moc"

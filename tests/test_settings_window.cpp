@@ -15,7 +15,9 @@
 // You should have received a copy of the GNU Affero General Public License
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 
+#include "application_setup.h"
 #include "c_message_box.h"
+#include "settings/program_scale.h"
 #include "shared/sections_window/c_settings_section.h"
 #include "shared/sections_window/c_settings_window.h"
 
@@ -36,12 +38,11 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// test_settings_window.cpp 0.0.28
+// test_settings_window.cpp 0.0.29
 
 // --- Version history ----------------------------------------------------
+// v0.0.29: The window follows the UI scaling
 // v0.0.28: Initial release
-
-using namespace chrono_text;
 
 namespace {
 
@@ -115,6 +116,7 @@ class TestSettingsWindow : public QObject
     Q_OBJECT
 
 private slots:
+    void initTestCase() { setUpApplication(); }
     void init();
     void cleanup();
 
@@ -133,6 +135,7 @@ private slots:
     void pageUpAndPageDownChangeTheSection();
     void aNumberFieldKeepsPageUpAndPageDown();
     void theSizeIsRemembered();
+    void theWindowGrowsAndShrinksWithTheScaling();
 
 private:
     std::unique_ptr<QTemporaryDir> m_folder;
@@ -356,6 +359,17 @@ void TestSettingsWindow::theSizeIsRemembered()
     m_window->show();
     QVERIFY(QTest::qWaitForWindowExposed(m_window.get()));
     QCOMPARE(m_window->size(), shown);
+}
+
+void TestSettingsWindow::theWindowGrowsAndShrinksWithTheScaling()
+{
+    const QSize full = m_window->size();
+    for (const int percent : {50, 75, 100}) {
+        chrono_text::setProgramScale(percent);
+        QCoreApplication::processEvents();
+        QVERIFY(std::abs(m_window->width() - full.width() * percent / 100) <= 1);
+        QVERIFY(std::abs(m_window->height() - full.height() * percent / 100) <= 1);
+    }
 }
 
 QTEST_MAIN(TestSettingsWindow)

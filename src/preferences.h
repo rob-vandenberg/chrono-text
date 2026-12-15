@@ -1,0 +1,76 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+//
+// Chrono Text, a text editor for Linux.
+// Copyright (C) 2026 Rob Vandenberg <RobVandenberg64@gmail.com>
+//
+// This program is free software: you can redistribute it and/or modify it
+// under the terms of the GNU Affero General Public License version 3 as
+// published by the Free Software Foundation.
+//
+// This program is distributed in the hope that it will be useful, but
+// WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU Affero
+// General Public License for more details.
+//
+// You should have received a copy of the GNU Affero General Public License
+// along with this program. If not, see <https://www.gnu.org/licenses/>.
+
+#pragma once
+
+#include "shared/sections_window/pages/c_general_section.h"
+
+#include <QObject>
+#include <QPointer>
+
+class CSettingsWindow;
+class MainWindow;
+class QSettings;
+
+// --- Version ------------------------------------------------------------
+// preferences.h 0.0.29
+
+// --- Version history ----------------------------------------------------
+// v0.0.29: Initial release
+
+namespace chrono_text {
+
+class Appearance;
+
+// Settings › Preferences...: opens the Settings window with Chrono Text's sections, and hands the program's language,
+// theme and UI scaling to its General section.
+class Preferences : public QObject, public CGeneralProgram
+{
+    Q_OBJECT
+
+public:
+    Preferences(MainWindow &mainWindow, Appearance &appearance, QSettings &settings);
+
+    // Opens the Settings window, or brings the open one to the front.
+    void open();
+    // The open Settings window; null when none is.
+    CSettingsWindow *window() const;
+
+    QList<Language> languages() const override;
+    QString language() const override;
+    QString defaultLanguage() const override;
+    void setLanguage(const QString &code) override;
+    Theme theme() const override;
+    void setTheme(Theme theme) override;
+    int scale() const override;
+    void setScale(int percent) override;
+    void save() override;
+    // Deletes the settings file only: the open tabs and their unsaved changes come back after the restart.
+    void factoryReset() override;
+
+protected:
+    bool eventFilter(QObject *watched, QEvent *event) override;
+
+private:
+    MainWindow &m_mainWindow;
+    Appearance &m_appearance;
+    QSettings &m_settings;
+    QPointer<CSettingsWindow> m_window;
+    bool m_resetting = false;
+};
+
+} // namespace chrono_text

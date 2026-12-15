@@ -95,4 +95,9 @@ C++20, Qt 6 Widgets, built with CMake.
     keeps its values in the program's settings under "ColumnEditor".
 29. The shared Settings window, `src/shared/sections_window/`: `c_sections_window.*` (the ancestor: list, pages,
     button places, size and place), `c_settings_section.*` (a page: groups, save, revert, restore defaults, the
-    signal changed) and `c_settings_window.*` (the buttons and their rules). Nothing in it names Chrono Text.
+    signal changed) and `c_settings_window.*` (the buttons and their rules). Nothing in it names Chrono Text or
+    includes one of its headers: `c_window_look.*` holds what a program hands in (scaling, frame colour, icons, window
+    place), set in `application_setup.cpp`. It needs one other shared class, `c_message_box.*`.
+30. `pages/c_general_section.*` there is the General section; a program implements `CGeneralProgram`. Chrono Text does
+    in `src/preferences.*`, which also opens the window. `src/shared/program_restart/c_program_restart.*` deletes files
+    and starts the program again; `main()` calls it last, after its windows and settings are gone.

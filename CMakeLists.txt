@@ -1,10 +1,11 @@
 cmake_minimum_required(VERSION 3.16)
-project(chrono-text VERSION 0.0.28 LANGUAGES CXX)
+project(chrono-text VERSION 0.0.29 LANGUAGES CXX)
 
 # --- Version ------------------------------------------------------------
-# CMakeLists.txt 0.0.28
+# CMakeLists.txt 0.0.29
 
 # --- Version history ----------------------------------------------------
+# v0.0.29: The General section, the Settings menu; test_settings_general
 # v0.0.28: CSectionsWindow, CSettingsSection and CSettingsWindow; test_settings_window
 # v0.0.27: The tab state icons of dark mode
 # v0.0.26: The Column Editor; test_column_numbers, test_column_editor
@@ -106,6 +107,11 @@ add_library(chrono_text_core STATIC
     src/shared/sections_window/c_sections_window.cpp
     src/shared/sections_window/c_settings_section.cpp
     src/shared/sections_window/c_settings_window.cpp
+    src/shared/sections_window/c_window_look.cpp
+    src/shared/sections_window/pages/c_general_section.cpp
+    src/shared/program_restart/c_program_restart.cpp
+    src/preferences.cpp
+    src/menus/settings_menu.cpp
     src/menus/language_menu.cpp
     src/menus/file_menu.cpp
     src/menus/edit_menu.cpp
@@ -246,6 +252,12 @@ target_compile_options(test_settings_window PRIVATE -Wall -Wextra -Wpedantic)
 target_link_libraries(test_settings_window PRIVATE chrono_text_core Qt6::Test)
 add_test(NAME test_settings_window COMMAND test_settings_window)
 set_tests_properties(test_settings_window PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+
+add_executable(test_settings_general tests/test_settings_general.cpp)
+target_compile_options(test_settings_general PRIVATE -Wall -Wextra -Wpedantic)
+target_link_libraries(test_settings_general PRIVATE chrono_text_core Qt6::Test)
+add_test(NAME test_settings_general COMMAND test_settings_general)
+set_tests_properties(test_settings_general PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
 
 add_executable(test_eol_conversion tests/test_eol_conversion.cpp)
 target_compile_options(test_eol_conversion PRIVATE -Wall -Wextra -Wpedantic)
