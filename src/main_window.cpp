@@ -14,6 +14,7 @@
 #include "custom_texts/custom_text_inserter.h"
 #include "custom_texts/custom_texts.h"
 #include "documents/document.h"
+#include "documents/languages.h"
 #include "documents/document_tabs.h"
 #include "documents/file_commands.h"
 #include "documents/file_dialogs.h"
@@ -39,6 +40,7 @@
 #include <ScintillaEditBase.h>
 #include <Scintilla.h>
 
+#include <QFileInfo>
 #include <QAction>
 #include <QCloseEvent>
 #include <QApplication>
@@ -53,9 +55,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// main_window.cpp 0.1.60
+// main_window.cpp 0.1.63
 
 // --- Version history ----------------------------------------------------
+// v0.1.63: The user's own keywords and extensions
 // v0.1.60: Theme Editor...
 // v0.1.58: One value for all styles
 // v0.1.57: The folder of the copies
@@ -131,7 +134,11 @@ MainWindow::MainWindow(QSettings *settings, const QString &backupFolder, QWidget
     m_styler = new chrono_text::TextStyler(m_tabs, chrono_text::usesDarkColours(), chrono_text::keptModeThemes(settings),
                                             chrono_text::keptTextLook(settings), chrono_text::all_styles::kept(settings));
     m_editing = new chrono_text::TextEditing(m_tabs, chrono_text::keptTypingRules(settings), chrono_text::keptIndentation(settings));
-    m_styler->setSqlBackslashEscapes(chrono_text::keptLanguageSettings(settings).sqlHasBackslashEscapes);
+    // Before the tabs of the last time come back.
+    const chrono_text::LanguageSettings languages = chrono_text::keptLanguageSettings(settings);
+    m_styler->setSqlBackslashEscapes(languages.sqlHasBackslashEscapes);
+    m_styler->setOwnKeywords(languages.keywords);
+    chrono_text::own_words::useExtensions(languages.extensions);
     // The tabs of the last time, unsaved changes included (decision 12); else one new tab.
     if (!backupFolder.isEmpty())
         m_session = new chrono_text::SessionStore(m_tabs, backupFolder, this);
@@ -343,6 +350,21 @@ void MainWindow::setLanguageSettings(const chrono_text::LanguageSettings &settin
     m_languageMenu->setLook(settings.hidden, settings.isCompact);
     m_files->setHiddenLanguages(settings.hidden);
     m_styler->setSqlBackslashEscapes(settings.sqlHasBackslashEscapes);
+    m_styler->setOwnKeywords(settings.keywords);
+}
+
+void MainWindow::useOwnExtensions()
+{
+    const chrono_text::own_words::Extensions before = chrono_text::own_words::extensionsInUse();
+    chrono_text::own_words::useExtensions(m_languageSettings.extensions);
+    for (chrono_text::Document *document : m_tabs->documents()) {
+        if (document->isNew() || document->isLanguageChosen())
+            continue;
+        // Only where an own extension came, went or goes to another language: else the language stays as it is.
+        const QString extension = QFileInfo(document->path()).suffix().toLower();
+        if (chrono_text::own_words::languageOf(before, extension) != chrono_text::own_words::languageOf(m_languageSettings.extensions, extension))
+            document->setLanguage(chrono_text::languages::recognise(document->path(), document->bytes()));
+    }
 }
 
 void MainWindow::takeFileSettings()

@@ -98,7 +98,7 @@ C++20, Qt 6 Widgets, built with CMake.
     keeps its values in the program's settings under "ColumnEditor".
 29. The shared Settings window, `src/shared/sections_window/`: `c_sections_window.*` (the ancestor: list, pages,
     button places, size and place), `c_settings_section.*` (a page: groups, save, revert, restore defaults, the
-    signal changed) and `c_settings_window.*` (the buttons and their rules). Nothing in it names Chrono Text or
+    signal changed), `c_settings_buttons.*` (OK, Apply and Cancel, also for the Theme Editor) and `c_settings_window.*` (their rules). Nothing in it names Chrono Text or
     includes one of its headers: `c_window_look.*` holds what a program hands in (scaling, frame colour, icons, window
     place), set in `application_setup.cpp`. It needs one other shared class, `c_message_box.*`.
 30. `pages/c_general_section.*` there is the General section; a program implements `CGeneralProgram`. Chrono Text does
@@ -218,3 +218,7 @@ C++20, Qt 6 Widgets, built with CMake.
 70. `ThemeFileDialogs` holds the two file windows of the Theme Editor; the tests put their own in their place.
 71. `SettingsPage::setShown()` hides a row that can never be used; `setUsable()` greys one that another setting switches off.
 72. On X11 the text area draws a selection that another window took over in the "secondary" colors; `applyNamedColours()` and `applySelectionColor()` set those too.
+73. `own_words` (`src/documents/`) holds the user's own extensions and keywords that the program uses; they are kept in `LanguageSettings`. `languages::recognise()` asks it before the
+    theme, and `TextStyler` adds its words to those of a list. Extensions stand in the order in which they were added: the last one of the same name wins.
+74. `LanguageFields` shows the lists of words as kinds: a kind is a style of the theme with the lists that color it. Lists that color nothing aren't shown.
+75. `CSettingsSection::putSideBySide()` puts two groups of a page next to each other; they take the height that is left.

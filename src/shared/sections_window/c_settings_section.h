@@ -27,9 +27,10 @@ class QLabel;
 class QVBoxLayout;
 
 // --- Version ------------------------------------------------------------
-// c_settings_section.h 0.1.58
+// c_settings_section.h 0.1.63
 
 // --- Version history ----------------------------------------------------
+// v0.1.63: Two groups can stand side by side
 // v0.1.58: A page can ask its own question before Restore Defaults
 // v0.1.57: A group can fill the page
 // v0.1.43: canRestoreDefaults
@@ -69,6 +70,9 @@ public:
     int groupCount() const;
     // Gives group `index` the room that is left in the height of the page.
     void letGroupGrow(int index);
+    // Puts group `index` and the one after it side by side, together as high as the room that is left; the second one gets the width that is
+    // left. Only after the last group of the page was added.
+    void putSideBySide(int index);
     // Adds a round button or tick box to a group's layout, as high as its words, so the gaps between rows are exact.
     static void addChoice(QBoxLayout *group, QAbstractButton *choice);
     // The heading of group `index`, for a change of language.

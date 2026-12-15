@@ -29,6 +29,8 @@
 #include "settings/theme.h"
 #include "documents/language_menu.h"
 #include "documents/languages.h"
+#include "documents/text_styler.h"
+#include "settings_pages/language_fields.h"
 #include "settings_pages/languages_page.h"
 #include "settings_pages/opening_page.h"
 #include "shared/sections_window/c_search_field.h"
@@ -49,6 +51,7 @@
 #include <QLineEdit>
 #include <QListWidget>
 #include <QMenu>
+#include <QPlainTextEdit>
 #include <QPushButton>
 #include <QSettings>
 #include <QSpinBox>
@@ -60,9 +63,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_settings_of_languages.cpp 0.1.60
+// test_settings_of_languages.cpp 0.1.63
 
 // --- Version history ----------------------------------------------------
+// v0.1.63: The user's own keywords and extensions
 // v0.1.60: The page Edit theme is gone
 // v0.1.57: The sub-sections Styles and File types
 // v0.1.56: Initial release
@@ -90,6 +94,16 @@ private slots:
     void theBackslashInSql();
     void everythingIsKeptForTheNextStart();
     void discardAndRestoreDefaults();
+    void theFieldsOfALanguage();
+    void theMouseOnTheTickBox();
+    void everyKindHasAName();
+    void ownKeywordsColorAtOnce();
+    void capitalsDoNotMatter();
+    void ownExtensions();
+    void theSameOwnExtension();
+    void whatTheUserTypes();
+    void restoreDefaultsAsksForTheWords();
+    void theSearchFindsTheFields();
     void aReloadKeepsItsPlace_data();
     void aReloadKeepsItsPlace();
     void aReloadOfAShorterText();
@@ -105,6 +119,8 @@ private:
     void applySettings() { m_preferences->window()->applyButton()->click(); }
     QMenu *menu() const { return m_window->languageMenuItems()->menu(); }
     static QStringList texts(const QMenu *menu);
+    static void choose(LanguagesPage *page, const QString &language);
+    static int styleAt(const Document *document, int position);
     static QListWidgetItem *item(const LanguagesPage *page, const QString &language);
     FileCommands *files() const { return m_window->fileCommands(); }
     QString path(const QString &name) const { return m_folder->filePath(name); }
@@ -193,9 +209,9 @@ void TestSettingsOfLanguages::thePagesStandAfterSearch()
     QCOMPARE(window->section(25)->title(), QString("Printing"));
     QCOMPARE(window->section(26)->title(), QString("Keyboard shortcuts"));
     QCOMPARE(languages->languageList()->count(), static_cast<int>(languages::all().size()));
-    for (int row = 0; row < languages->languageList()->count(); ++row)
+    for (int row = 1; row < languages->languageList()->count(); ++row)
         QCOMPARE(languages->languageList()->item(row)->checkState(), Qt::Checked);
-    QVERIFY(!languages->languageList()->item(0)->flags().testFlag(Qt::ItemIsEnabled));  // Normal Text stays
+    QVERIFY(!languages->languageList()->item(0)->data(Qt::CheckStateRole).isValid());  // Normal Text stays: nothing to switch
     QVERIFY(languages->compactBox()->isChecked());
     QVERIFY(languages->backslashBox()->isChecked());
 }
@@ -285,7 +301,6 @@ void TestSettingsOfLanguages::allAndNone()
     const QStringList before = texts(menu());
     languages->noneButton()->click();
     QCOMPARE(texts(menu()), QStringList({"None (Normal Text)", "|", "|", "User Defined Language", "User-Defined"}));
-    QCOMPARE(languages->languageList()->item(0)->checkState(), Qt::Checked);
     languages->allButton()->click();
     QCOMPARE(texts(menu()), before);
     QVERIFY(!languages->hasChanges());
@@ -307,7 +322,8 @@ void TestSettingsOfLanguages::theListWorksWithTheKeyboard()
     LanguagesPage *languages = page();
     QListWidget *list = languages->languageList();
     m_preferences->window()->setCurrentSection(24);
-    QCOMPARE(list->currentRow(), 1);
+    QCOMPARE(list->currentRow(), 0);  // of the current tab
+    list->setCurrentRow(1);
     QTest::keyClick(list, Qt::Key_Space);
     QCOMPARE(list->item(1)->checkState(), Qt::Unchecked);
     QTest::keyClicks(list, "pyth");  // goes to the language that starts so
@@ -381,6 +397,260 @@ void TestSettingsOfLanguages::discardAndRestoreDefaults()
     languages->backslashBox()->setChecked(false);
     languages->restoreDefaults();
     QVERIFY(m_window->languageSettings() == LanguageSettings());
+}
+
+void TestSettingsOfLanguages::choose(LanguagesPage *page, const QString &language)
+{
+    page->languageList()->setCurrentItem(item(page, language));
+}
+
+int TestSettingsOfLanguages::styleAt(const Document *document, int position)
+{
+    document->textArea()->send(SCI_COLOURISE, 0, -1);
+    return static_cast<int>(document->textArea()->send(SCI_GETSTYLEAT, static_cast<Scintilla::uptr_t>(position)));
+}
+
+void TestSettingsOfLanguages::theFieldsOfALanguage()
+{
+    write("a.cpp", "int a;");
+    files()->openPath(path("a.cpp"));
+    // It opens at the language of the current tab.
+    LanguagesPage *languages = page();
+    m_preferences->window()->setCurrentSection(24);
+    const LanguageFields *fields = languages->fields();
+    QCOMPARE(languages->languageList()->currentItem()->text(), QString("C++"));
+    QCOMPARE(languages->groupHeading(1)->text(), QString("C++"));
+    QVERIFY(fields->extensionsField()->text().split(' ').contains("cpp"));
+    QVERIFY(fields->extensionsField()->isReadOnly());
+    QCOMPARE(fields->kindList()->currentText(), QString("Keywords"));
+    QVERIFY(fields->keywordsField()->toPlainText().split(' ').contains("while"));
+    QVERIFY(fields->keywordsField()->isReadOnly());
+    QVERIFY(fields->ownKeywordsField()->toPlainText().isEmpty());
+    fields->kindList()->setCurrentIndex(1);
+    QVERIFY(fields->keywordsField()->toPlainText().split(' ').contains("int"));
+    // Only the list scrolls, also in the smallest window.
+    m_preferences->window()->resize(m_preferences->window()->minimumSize());
+    QTest::qWait(50);
+    QWidget *shown = languages->parentWidget();
+    QVERIFY2(languages->height() <= shown->height(), qPrintable(QString("%1 in %2").arg(languages->height()).arg(shown->height())));
+    // The list is at the left; the page as a whole needs no scrolling.
+    QVERIFY(fields->mapTo(languages, QPoint()).x() > languages->languageList()->mapTo(languages, QPoint()).x() + languages->languageList()->width());
+    // A language without lists of words has no fields for them.
+    choose(languages, "diff");
+    QCOMPARE(languages->groupHeading(1)->text(), QString("Diff"));
+    QVERIFY(fields->ownExtensionsField()->isVisible());
+    for (const QWidget *each : std::initializer_list<const QWidget *>{fields->kindList(), fields->keywordsField(), fields->ownKeywordsField()})
+        QVERIFY(!each->isVisible());
+    choose(languages, "normal");
+    QCOMPARE(languages->groupHeading(1)->text(), QString("None (Normal Text)"));
+    QVERIFY(!fields->kindList()->isVisible());
+    choose(languages, "python");
+    QVERIFY(fields->kindList()->isVisible());
+    QVERIFY(!languages->hasChanges());
+}
+
+void TestSettingsOfLanguages::theMouseOnTheTickBox()
+{
+    LanguagesPage *languages = page();
+    m_preferences->window()->setCurrentSection(24);
+    LanguageList *list = languages->languageList();
+    QListWidgetItem *ada = item(languages, "ada");
+    const QPoint box = list->tickBox(ada).center();
+    // The box switches and chooses nothing; the name chooses and switches nothing.
+    QTest::mouseClick(list->viewport(), Qt::LeftButton, {}, box);
+    QCOMPARE(ada->checkState(), Qt::Unchecked);
+    QCOMPARE(list->currentRow(), 0);
+    QTest::mouseClick(list->viewport(), Qt::LeftButton, {}, box);
+    QCOMPARE(ada->checkState(), Qt::Checked);
+    const QRect row = list->visualItemRect(ada);
+    QTest::mouseClick(list->viewport(), Qt::LeftButton, {}, QPoint(list->tickBox(ada).right() + 12, row.center().y()));
+    QCOMPARE(ada->checkState(), Qt::Checked);
+    QCOMPARE(list->currentItem(), ada);
+    QCOMPARE(languages->groupHeading(1)->text(), ada->text());
+    QTest::mouseClick(list->viewport(), Qt::LeftButton, {}, list->visualItemRect(list->item(0)).center());
+    QCOMPARE(list->currentRow(), 0);
+}
+
+void TestSettingsOfLanguages::everyKindHasAName()
+{
+    LanguagesPage *languages = page();
+    const QComboBox *kinds = languages->fields()->kindList();
+    for (const LanguageInfo &language : languages::all()) {
+        choose(languages, language.name);
+        QSet<QString> names;
+        for (int index = 0; index < kinds->count(); ++index) {
+            QVERIFY2(!kinds->itemData(index).toStringList().isEmpty(), qPrintable(language.name));
+            QVERIFY2(!names.contains(kinds->itemText(index)), qPrintable(language.name + ' ' + kinds->itemText(index)));
+            names.insert(kinds->itemText(index));
+        }
+        // Its words can be added to; only languages whose lists color nothing have none.
+        if (kinds->count() == 0)
+            QVERIFY2(languages::keywords(language.name, "instre1").isEmpty() || own_words::listsOf(language.name).isEmpty(), qPrintable(language.name));
+    }
+    // What one part of the text has in several lists stands together.
+    choose(languages, "postscript");
+    QCOMPARE(kinds->count(), 1);
+    QVERIFY(languages->fields()->keywordsField()->toPlainText().size() > 2500);
+}
+
+void TestSettingsOfLanguages::ownKeywordsColorAtOnce()
+{
+    write("a.cpp", "zork = 1;");
+    write("a.html", "<zork>");
+    write("a.php", "<zork>");
+    const Document *page1 = files()->openPath(path("a.html"));
+    const Document *page2 = files()->openPath(path("a.php"));
+    const Document *document = files()->openPath(path("a.cpp"));
+    QCOMPARE(styleAt(document, 0), SCE_C_IDENTIFIER);
+    LanguagesPage *languages = page();
+    languages->fields()->ownKeywordsField()->setPlainText("blorp\nzork");
+    QCOMPARE(styleAt(document, 0), SCE_C_WORD);
+    QVERIFY(languages->hasChanges());
+    // Another kind has words of its own.
+    languages->fields()->kindList()->setCurrentIndex(1);
+    QVERIFY(languages->fields()->ownKeywordsField()->toPlainText().isEmpty());
+    languages->fields()->ownKeywordsField()->setPlainText("zork");
+    languages->fields()->kindList()->setCurrentIndex(0);
+    QCOMPARE(languages->fields()->ownKeywordsField()->toPlainText(), QString("blorp\nzork"));
+    languages->fields()->ownKeywordsField()->clear();
+    QCOMPARE(styleAt(document, 0), SCE_C_WORD2);
+    languages->revert();
+    QCOMPARE(styleAt(document, 0), SCE_C_IDENTIFIER);
+    QVERIFY(!languages->hasChanges());
+    // The tags of HTML are those of PHP too.
+    QCOMPARE(styleAt(page2, 1), SCE_H_TAGUNKNOWN);
+    choose(languages, "html");
+    languages->fields()->ownKeywordsField()->setPlainText("zork");
+    QCOMPARE(styleAt(page1, 1), SCE_H_TAG);
+    QCOMPARE(styleAt(page2, 1), SCE_H_TAG);
+    // They come back at the next start, with every theme.
+    applySettings();
+    startProgram();
+    QCOMPARE(styleAt(files()->openPath(path("a.html")), 1), SCE_H_TAG);
+    m_window->textStyler()->setModeThemes({"Monokai.xml", "Monokai.xml"});
+    QCOMPARE(styleAt(files()->openPath(path("a.html")), 1), SCE_H_TAG);
+    languages = page();
+    choose(languages, "html");
+    QCOMPARE(languages->fields()->ownKeywordsField()->toPlainText(), QString("zork"));
+    languages->fields()->ownKeywordsField()->clear();
+    applySettings();
+    startProgram();
+    QVERIFY(m_window->languageSettings() == LanguageSettings());
+}
+
+void TestSettingsOfLanguages::capitalsDoNotMatter()
+{
+    write("a.sql", "Zork zork ZORK");
+    write("a.py", "Zork zork");
+    const Document *sql = files()->openPath(path("a.sql"));
+    const Document *python = files()->openPath(path("a.py"));
+    LanguagesPage *languages = page();
+    choose(languages, "sql");
+    languages->fields()->ownKeywordsField()->setPlainText("ZORK");
+    for (const int place : {0, 5, 10})
+        QCOMPARE(styleAt(sql, place), SCE_SQL_WORD);
+    choose(languages, "python");
+    languages->fields()->ownKeywordsField()->setPlainText("Zork");
+    QCOMPARE(styleAt(python, 0), SCE_P_WORD);
+    QCOMPARE(styleAt(python, 5), SCE_P_IDENTIFIER);
+}
+
+void TestSettingsOfLanguages::ownExtensions()
+{
+    write("a.zork", "x = 1");
+    write("b.zork", "x = 1");
+    write("c.py", "x = 1");
+    Document *document = files()->openPath(path("a.zork"));
+    Document *chosen = files()->openPath(path("b.zork"));
+    Document *other = files()->openPath(path("c.py"));
+    chosen->setLanguage("ruby", true);
+    QCOMPARE(document->language(), QString("normal"));
+    LanguagesPage *languages = page();
+    choose(languages, "python");
+    languages->fields()->ownExtensionsField()->setFocus();
+    QTest::keyClicks(languages->fields()->ownExtensionsField(), "*.ZORK");
+    // They count at Apply or OK, and not for a tab whose language the user chose.
+    QCOMPARE(document->language(), QString("normal"));
+    applySettings();
+    QCOMPARE(document->language(), QString("python"));
+    QCOMPARE(chosen->language(), QString("ruby"));
+    QCOMPARE(other->language(), QString("python"));
+    QVERIFY(languages::extensionsOf("python").contains("zork"));  // also in Open and Save As
+    startProgram();
+    QCOMPARE(files()->openPath(path("a.zork"))->language(), QString("python"));
+    // It goes before the extension of another language.
+    languages = page();
+    choose(languages, "cpp");
+    QTest::keyClicks(languages->fields()->ownExtensionsField(), "py");
+    applySettings();
+    QCOMPARE(files()->openPath(path("c.py"))->language(), QString("cpp"));
+    languages->fields()->ownExtensionsField()->clear();
+    QTest::keyClicks(languages->fields()->ownExtensionsField(), " ");
+    applySettings();
+    QCOMPARE(files()->openPath(path("c.py"))->language(), QString("python"));
+    // What a person can break by hand in the settings file.
+    m_settings->setValue("languages/own-extensions", QStringList({"zork", "zork nonsense", "a.b python", "blorp ruby"}));
+    startProgram();
+    QCOMPARE(own_words::extensionsInUse(), own_words::Extensions({{"blorp", "ruby"}}));
+}
+
+void TestSettingsOfLanguages::theSameOwnExtension()
+{
+    LanguagesPage *languages = page();
+    m_preferences->window()->setCurrentSection(24);
+    const LanguageFields *fields = languages->fields();
+    choose(languages, "python");
+    QTest::keyClicks(fields->ownExtensionsField(), "blorp zork");
+    QVERIFY(fields->sameExtensionNote()->isHidden());
+    choose(languages, "cpp");
+    QTest::keyClicks(fields->ownExtensionsField(), "zork");
+    QCOMPARE(fields->sameExtensionNote()->text(), QString("\"zork\" is also your own extension for Python. It counts for C++, where you added it last."));
+    choose(languages, "python");
+    QCOMPARE(fields->sameExtensionNote()->text(), QString("\"zork\" is also your own extension for C++. It counts for C++, where you added it last."));
+    applySettings();
+    write("a.zork", "x");
+    QCOMPARE(files()->openPath(path("a.zork"))->language(), QString("cpp"));
+    startProgram();
+    QCOMPARE(files()->openPath(path("a.zork"))->language(), QString("cpp"));
+}
+
+void TestSettingsOfLanguages::whatTheUserTypes()
+{
+    QCOMPARE(own_words::typedExtensions("  .Foo *.bar, baz;foo  *.* ? "), QStringList({"foo", "bar", "baz"}));
+    LanguagesPage *languages = page();
+    choose(languages, "python");
+    QLineEdit *field = languages->fields()->ownExtensionsField();
+    QTest::keyClicks(field, "*.Foo, .bar");
+    QCOMPARE(field->text(), QString("*.Foo, .bar"));
+    QTest::keyClick(field, Qt::Key_Return);  // as they count
+    QCOMPARE(field->text(), QString("foo bar"));
+}
+
+void TestSettingsOfLanguages::restoreDefaultsAsksForTheWords()
+{
+    LanguagesPage *languages = page();
+    QVERIFY(languages->restoreDefaultsText().isEmpty());
+    choose(languages, "python");
+    languages->fields()->ownKeywordsField()->setPlainText("zork");
+    QVERIFY(languages->restoreDefaultsText().contains("Your own keywords and extensions of all languages"));
+    choose(languages, "cpp");
+    QTest::keyClicks(languages->fields()->ownExtensionsField(), "zork");
+    languages->restoreDefaults();
+    QVERIFY(m_window->languageSettings() == LanguageSettings());
+    QVERIFY(languages->fields()->ownExtensionsField()->text().isEmpty());
+    choose(languages, "python");
+    QVERIFY(languages->fields()->ownKeywordsField()->toPlainText().isEmpty());
+}
+
+void TestSettingsOfLanguages::theSearchFindsTheFields()
+{
+    page();  // at Normal Text, which has no keywords
+    const CSettingsWindow *window = m_preferences->window();
+    for (const char *words : {"own keywords", "kind of keyword", "own extensions"}) {
+        window->searchField()->setText(words);
+        QCOMPARE(window->sectionList()->count(), 1);
+        QCOMPARE(window->currentSection(), 24);
+    }
 }
 
 void TestSettingsOfLanguages::aReloadKeepsItsPlace_data()

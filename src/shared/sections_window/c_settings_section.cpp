@@ -22,6 +22,7 @@
 #include <QAbstractButton>
 #include <QFrame>
 #include <QLabel>
+#include <QHBoxLayout>
 #include <QPainter>
 #include <QVBoxLayout>
 
@@ -29,9 +30,10 @@
 #include <initializer_list>
 
 // --- Version ------------------------------------------------------------
-// c_settings_section.cpp 0.1.57
+// c_settings_section.cpp 0.1.63
 
 // --- Version history ----------------------------------------------------
+// v0.1.63: Two groups can stand side by side
 // v0.1.57: A group can fill the page
 // v0.0.36: A group without a heading
 // v0.0.29: In no namespace; the scaling, colours, icons and window place come from CWindowLook
@@ -43,6 +45,7 @@ constexpr int headingToFrame = 6;    // A
 constexpr int frameToHeading = 18;   // B
 constexpr int insideFrame = 12;      // C
 constexpr int betweenControls = 6;   // D
+constexpr int betweenFrames = 12;    // of groups side by side
 constexpr int rounding = 4;
 constexpr int choiceHeight = 18;     // a line of the program's font
 
@@ -109,6 +112,28 @@ void CSettingsSection::letGroupGrow(int index)
         return;
     m_groups->setStretch(m_groups->count() - 1, 0);  // the empty room below the last group
     m_groups->setStretchFactor(m_list[static_cast<std::size_t>(index)].frame, 1);
+}
+
+void CSettingsSection::putSideBySide(int index)
+{
+    if (index < 0 || index + 1 >= groupCount())
+        return;
+    auto *row = new QHBoxLayout;
+    m_groups->insertLayout(m_groups->indexOf(m_list[static_cast<std::size_t>(index)].heading), row, 1);
+    m_groups->setStretch(m_groups->count() - 1, 0);  // the empty room below the last group
+    for (const Group &group : {m_list[static_cast<std::size_t>(index)], m_list[static_cast<std::size_t>(index) + 1]}) {
+        auto *column = new QVBoxLayout;
+        column->setSpacing(0);
+        for (QWidget *part : std::initializer_list<QWidget *>{group.heading, group.spaceBetween, group.frame}) {
+            m_groups->removeWidget(part);
+            column->addWidget(part, part == group.frame ? 1 : 0);
+        }
+        row->addLayout(column, row->count());  // the first 0, the second 1
+    }
+    QWidget *between = m_list[static_cast<std::size_t>(index) + 1].spaceAbove;
+    m_groups->removeWidget(between);
+    between->hide();  // it stands above no frame now
+    CWindowLook::whenScaled(this, [row] { row->setSpacing(CWindowLook::scaledSize(betweenFrames)); });
 }
 
 void CSettingsSection::addChoice(QBoxLayout *group, QAbstractButton *choice)

@@ -20,9 +20,10 @@
 #include <QListWidget>
 
 // --- Version ------------------------------------------------------------
-// language_list.h 0.1.57
+// language_list.h 0.1.63
 
 // --- Version history ----------------------------------------------------
+// v0.1.63: A click on a tick box can leave the chosen language as it is; Normal Text has no tick box
 // v0.1.57: Initial release
 
 namespace chrono_text {
@@ -35,11 +36,23 @@ class LanguageList : public QListWidget
 public:
     LanguageList(bool hasNormalText, Qt::CheckState state);
 
+    // A click on a tick box only changes that; only a click on the name chooses the language.
+    void setTicksApart(bool isApart) { m_areTicksApart = isApart; }
+    // The tick box of a row, in the viewport.
+    QRect tickBox(const QListWidgetItem *item) const;
+
 protected:
     void changeEvent(QEvent *event) override;
+    void mousePressEvent(QMouseEvent *event) override;
+    void mouseReleaseEvent(QMouseEvent *event) override;
+    void mouseDoubleClickEvent(QMouseEvent *event) override;
 
 private:
     void nameLanguages();
+    QListWidgetItem *itemWithTickBoxAt(const QPoint &place) const;
+
+    bool m_areTicksApart = false;
+    QListWidgetItem *m_pressed = nullptr;  // on its tick box
 };
 
 } // namespace chrono_text

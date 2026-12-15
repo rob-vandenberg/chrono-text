@@ -18,6 +18,7 @@
 
 #pragma once
 
+#include "documents/own_words.h"
 #include "documents/all_styles.h"
 #include "documents/text_look.h"
 #include "documents/text_theme.h"
@@ -30,9 +31,10 @@
 class ScintillaEditBase;
 
 // --- Version ------------------------------------------------------------
-// text_styler.h 0.1.62
+// text_styler.h 0.1.63
 
 // --- Version history ----------------------------------------------------
+// v0.1.63: The user's own keywords and extensions
 // v0.1.62: A theme that gets another name
 // v0.1.61: Tells that there are other themes; a theme file from elsewhere can do no harm
 // v0.1.60: The theme that is being edited shows in every tab
@@ -101,6 +103,8 @@ public:
     void setLook(const TextLook &look);
     // Whether a backslash in an SQL text keeps the quote after it from ending the string.
     void setSqlBackslashEscapes(bool escapes);
+    // The user's own keywords: the tabs of those languages are colored again at once.
+    void setOwnKeywords(const own_words::Keywords &keywords);
     // Colours every tab with another theme.
     void setTheme(const QString &themeName);
 

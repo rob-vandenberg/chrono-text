@@ -17,14 +17,17 @@
 
 #pragma once
 
+#include "documents/own_words.h"
+
 #include <QStringList>
 
 class QSettings;
 
 // --- Version ------------------------------------------------------------
-// language_settings.h 0.1.56
+// language_settings.h 0.1.63
 
 // --- Version history ----------------------------------------------------
+// v0.1.63: The user's own keywords and extensions
 // v0.1.56: Initial release
 
 namespace chrono_text {
@@ -34,6 +37,8 @@ struct LanguageSettings {
     QStringList hidden;  // the languages that are not in the Language menu, by their keys, in the order of languages::all()
     bool isCompact = true;                 // a submenu per letter; off: one list
     bool sqlHasBackslashEscapes = true;    // a quote after a backslash does not end a string in SQL
+    own_words::Extensions extensions;      // the user's own
+    own_words::Keywords keywords;
     bool operator==(const LanguageSettings &) const = default;
 };
 

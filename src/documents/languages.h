@@ -26,9 +26,10 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// languages.h 0.1.57
+// languages.h 0.1.63
 
 // --- Version history ----------------------------------------------------
+// v0.1.63: The user's own keywords and extensions
 // v0.1.57: The extensions of a language, the own ones of the theme too
 // v0.1.43: The indentation langs.xml gives a language
 // v0.0.22: The user's own extensions come first
@@ -75,7 +76,7 @@ QString keywords(const QString &language, const QString &list);
 // The user's own extra extensions per language, from the theme in use; they come first in recognition.
 void setOwnExtensions(std::vector<Extensions> extensions);
 
-// Every extension of a language: those of langs.xml, then those the theme adds.
+// Every extension of a language: those of langs.xml, then those the theme adds, then the user's own.
 QStringList extensionsOf(const QString &name);
 
 // The language of a file, recognised by the user's own extensions, then its extension, its name, then its first line

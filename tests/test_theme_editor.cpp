@@ -55,9 +55,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_theme_editor.cpp 0.1.62
+// test_theme_editor.cpp 0.1.63
 
 // --- Version history ----------------------------------------------------
+// v0.1.63: OK, Apply and Cancel, as in the Settings window
 // v0.1.62: The theme at the top right, with New, Rename and Delete; the search finds the names of parts
 // v0.1.61: The user's own themes
 // v0.1.60: The Theme Editor (before this version test_styles.cpp)
@@ -83,6 +84,7 @@ private slots:
     void savingMakesACopy();
     void whatAnotherProgramChangedStays();
     void aFailedWriteLosesNothing();
+    void okAndApply();
     void offTakesTheColorOfNormalText();
     void aNamedColorCannotBeOff();
     void theColorWindow();
@@ -369,19 +371,19 @@ void TestThemeEditor::aChangeShowsAtOnceAndCancelTakesItBack()
 {
     const int before = styled(SCI_STYLEGETFORE, cppWord);
     choose(keywords);
-    QVERIFY(!window()->saveButton()->isEnabled());
+    QVERIFY(!window()->applyButton()->isEnabled());
     choose(page()->textColor(), Qt::red);
     QCOMPARE(styled(SCI_STYLEGETFORE, cppWord), red);
     QCOMPARE(static_cast<int>(page()->sample()->textArea()->send(SCI_STYLEGETFORE, cppWord)), red);
-    QVERIFY(window()->saveButton()->isEnabled());
+    QVERIFY(window()->applyButton()->isEnabled());
     // Cancel asks; its own Cancel changes nothing.
     const QString text = answer("Cancel", [this] { window()->cancelButton()->click(); });
     QVERIFY(text.contains("Default"));
     QVERIFY(window()->isVisible());
     QCOMPARE(styled(SCI_STYLEGETFORE, cppWord), red);
     // What was saved stays.
-    window()->saveButton()->click();
-    QVERIFY(!window()->saveButton()->isEnabled());
+    window()->applyButton()->click();
+    QVERIFY(!window()->applyButton()->isEnabled());
     choose(page()->textColor(), Qt::green);
     page()->boldBox()->click();
     answer("Discard", [this] { QTest::keyClick(window(), Qt::Key_Escape); });
@@ -400,7 +402,7 @@ void TestThemeEditor::savingMakesACopy()
     const QByteArray shipped = read(":/data/themes/stylers.xml");
     choose(keywords);
     choose(page()->textColor(), Qt::red);
-    window()->saveButton()->click();
+    window()->applyButton()->click();
     const QByteArray own = read(folder() + "stylers.xml");
     QCOMPARE(own.size(), shipped.size());
     QCOMPARE(text_themes::load("stylers.xml").lexer("cpp")->styles[2].foreground, QColor(Qt::red));
@@ -423,7 +425,7 @@ void TestThemeEditor::whatAnotherProgramChangedStays()
     choose(keywords);
     choose(page()->textColor(), Qt::red);
     write(folder() + "stylers.xml", read(":/data/themes/stylers.xml").replace("<LexerType name=\"cpp\" desc=\"C++\" ext=\"\">", "<!-- mine --><LexerType name=\"cpp\" desc=\"C++\" ext=\"zz\">"));
-    window()->saveButton()->click();
+    window()->applyButton()->click();
     const QByteArray own = read(folder() + "stylers.xml");
     QVERIFY(own.contains("<!-- mine --><LexerType name=\"cpp\" desc=\"C++\" ext=\"zz\">"));
     QCOMPARE(text_themes::load("stylers.xml").lexer("cpp")->styles[2].foreground, QColor(Qt::red));
@@ -439,10 +441,10 @@ void TestThemeEditor::aFailedWriteLosesNothing()
     choose(keywords);
     choose(page()->textColor(), Qt::red);
     m_window->textStyler()->setAllStyles({.isItalic = true});
-    const QString text = answer("OK", [this] { window()->saveButton()->click(); });
+    const QString text = answer("OK", [this] { window()->applyButton()->click(); });
     QVERIFY(text.contains(folder() + "stylers.xml"));
     QVERIFY(!all_styles::kept(m_settings.get()).isItalic);
-    QVERIFY(window()->saveButton()->isEnabled());
+    QVERIFY(window()->applyButton()->isEnabled());
     QCOMPARE(read(folder() + "stylers.xml"), before);
     QCOMPARE(page()->textColor()->color(), QColor(Qt::red));
     QCOMPARE(styled(SCI_STYLEGETFORE, cppWord), red);
@@ -451,6 +453,36 @@ void TestThemeEditor::aFailedWriteLosesNothing()
     QTRY_VERIFY(window() == nullptr);
     QVERIFY(all_styles::kept(m_settings.get()).isItalic);
     QCOMPARE(text_themes::load("stylers.xml").lexer("cpp")->styles[2].foreground, QColor(Qt::red));
+}
+
+void TestThemeEditor::okAndApply()
+{
+    QCOMPARE(window()->okButton()->text(), QString("OK"));
+    QCOMPARE(window()->applyButton()->text(), QString("Apply"));
+    QVERIFY(!window()->okButton()->isDefault());
+    // Without changes OK only closes.
+    window()->okButton()->click();
+    QTRY_VERIFY(window() == nullptr);
+    QCOMPARE(read(folder() + "stylers.xml"), QByteArray("none"));
+    m_preferences->openThemeEditor();
+    choose(keywords);
+    choose(page()->textColor(), Qt::red);
+    window()->applyButton()->click();
+    QVERIFY(window()->isVisible());
+    QCOMPARE(text_themes::load("stylers.xml").lexer("cpp")->styles[2].foreground, QColor(Qt::red));
+    choose(page()->textColor(), Qt::blue);
+    // A file that can't be written: the window stays, with the changes.
+    const auto locked = QFile::ReadOwner | QFile::ExeOwner;
+    QVERIFY(QFile::setPermissions(folder(), locked));
+    if (!QFile(folder() + "probe").open(QIODevice::WriteOnly)) {
+        answer("OK", [this] { window()->okButton()->click(); });
+        QVERIFY(window()->isVisible());
+        QVERIFY(window()->hasChanges());
+    }
+    QVERIFY(QFile::setPermissions(folder(), locked | QFile::WriteOwner));
+    window()->okButton()->click();
+    QTRY_VERIFY(window() == nullptr);
+    QCOMPARE(text_themes::load("stylers.xml").lexer("cpp")->styles[2].foreground, QColor(Qt::blue));
 }
 
 void TestThemeEditor::offTakesTheColorOfNormalText()
@@ -549,7 +581,7 @@ void TestThemeEditor::aFontThatIsMissing()
     QCOMPARE(page()->fontList()->currentText(), QString("No Such Font (not on this computer)"));
     QCOMPARE(page()->fontList()->findText("Same as normal text"), -1);
     page()->boldBox()->click();
-    window()->saveButton()->click();
+    window()->applyButton()->click();
     QVERIFY(read(folder() + "themes/Mine.xml").contains("fontName=\"No Such Font\" fontStyle=\"1\""));
 }
 
@@ -603,7 +635,7 @@ void TestThemeEditor::restoreDefaults()
     choose(keywords);
     choose(page()->textColor(), Qt::red);
     QVERIFY(window()->restoreDefaultsButton()->isEnabled());
-    window()->saveButton()->click();
+    window()->applyButton()->click();
     const QByteArray own = read(folder() + "stylers.xml");
     const QString text = answer("Restore Defaults", [this] { window()->restoreDefaultsButton()->click(); });
     QVERIFY(text.contains("Default"));
@@ -616,7 +648,7 @@ void TestThemeEditor::restoreDefaults()
     QCOMPARE(styled(SCI_STYLEGETFORE, cppWord), red);
     m_preferences->openThemeEditor();
     answer("Restore Defaults", [this] { window()->restoreDefaultsButton()->click(); });
-    window()->saveButton()->click();
+    window()->applyButton()->click();
     QCOMPARE(read(folder() + "stylers.xml"), QByteArray("none"));
     QVERIFY(styled(SCI_STYLEGETFORE, cppWord) != red);
 }
@@ -629,7 +661,7 @@ void TestThemeEditor::aThemeOfTheUserHasNoDefault()
     choose(keywords);
     choose(page()->textColor(), Qt::red);
     QVERIFY(!window()->restoreDefaultsButton()->isEnabled());
-    window()->saveButton()->click();
+    window()->applyButton()->click();
     QVERIFY(read(folder() + "themes/Mine.xml") != read(":/data/themes/Monokai.xml"));
 }
 
@@ -641,7 +673,7 @@ void TestThemeEditor::aDamagedFileIsNotWrittenOver()
     QVERIFY(!page()->damagedNote()->isHidden());
     QCOMPARE(page()->damagedNote()->text(), "This theme file is damaged: " + folder() + "stylers.xml");
     for (const QWidget *each : std::initializer_list<QWidget *>{page()->textColor()->button(), page()->backgroundColor()->button(), page()->fontList(),
-                                                              page()->sizeList(), page()->boldBox(), window()->saveButton()})
+                                                              page()->sizeList(), page()->boldBox(), window()->applyButton()})
         QVERIFY(!each->isEnabled());
     QVERIFY(page()->fontList()->isVisibleTo(page()));
     QVERIFY(page()->textColor()->isVisibleTo(page()));
@@ -651,7 +683,7 @@ void TestThemeEditor::aDamagedFileIsNotWrittenOver()
     QVERIFY(page()->damagedNote()->isHidden());
     QVERIFY(page()->fontList()->isEnabled());
     QCOMPARE(read(folder() + "stylers.xml"), damaged);
-    window()->saveButton()->click();
+    window()->applyButton()->click();
     QCOMPARE(read(folder() + "stylers.xml"), QByteArray("none"));
 }
 
@@ -682,7 +714,7 @@ void TestThemeEditor::oneValueForAllStyles()
     QCOMPARE(page()->partNote()->text(), QString("What is grey is the same for all styles, see \"All languages\"."));
     QVERIFY(!page()->partNote()->isHidden());
     QVERIFY(!all_styles::kept(m_settings.get()).hasSize);
-    window()->saveButton()->click();
+    window()->applyButton()->click();
     QVERIFY(all_styles::kept(m_settings.get()).hasSize);
     QVERIFY(!all_styles::kept(m_settings.get()).isBold);
     // Cancel takes a tick box back too.
@@ -721,7 +753,7 @@ void TestThemeEditor::theColorsOfNormalTextTakeOthersAlong()
     window()->showLanguage("python");
     choose("Normal text");
     choose(page()->backgroundColor(), Qt::yellow);
-    window()->saveButton()->click();
+    window()->applyButton()->click();
     QCOMPARE(text_themes::load("stylers.xml").lexer("html")->styles[0].background, QColor(Qt::yellow));
     // From here a style with another color keeps it.
     QCOMPARE(text_themes::load("stylers.xml").lexer("cpp")->styles[2].background, QColor(Qt::red));
@@ -1103,7 +1135,7 @@ void TestThemeEditor::renaming()
     QVERIFY(!themes->hasChanges());
     QVERIFY(window()->hasChanges());
     QCOMPARE(styled(SCI_STYLEGETFORE, cppWord), red);
-    window()->saveButton()->click();
+    window()->applyButton()->click();
     QVERIFY(!window()->hasChanges());
     QCOMPARE(text_themes::load("Sea.xml").lexer("cpp")->styles[2].foreground, QColor(Qt::red));
     QVERIFY(!QFileInfo::exists(folder() + "themes/Mine.xml"));
@@ -1255,7 +1287,7 @@ void TestThemeEditor::importingATakenName()
     const int shown = back.red() | back.green() << 8 | back.blue() << 16;
     QCOMPARE(styled(SCI_STYLEGETBACK, STYLE_DEFAULT), shown);
     answer("Restore Defaults", [this] { window()->restoreDefaultsButton()->click(); });
-    window()->saveButton()->click();
+    window()->applyButton()->click();
     QCOMPARE(read(folder() + "stylers.xml"), QByteArray("none"));
     QVERIFY(styled(SCI_STYLEGETBACK, STYLE_DEFAULT) != shown);
     // Another name, for one of the user's own.

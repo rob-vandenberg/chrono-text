@@ -34,9 +34,10 @@
 #include <array>
 
 // --- Version ------------------------------------------------------------
-// text_styler.cpp 0.1.62
+// text_styler.cpp 0.1.63
 
 // --- Version history ----------------------------------------------------
+// v0.1.63: The user's own keywords and extensions
 // v0.1.62: A theme that gets another name
 // v0.1.61: Tells that there are other themes; a theme file from elsewhere can do no harm
 // v0.1.60: The theme that is being edited shows in every tab
@@ -137,7 +138,7 @@ void applyNamedColours(ScintillaEditBase *area, const TextTheme &theme)
         setElement(SC_ELEMENT_WHITE_SPACE, space->foreground);
 }
 
-// The words of a keyword list: those of langs.xml, then the theme's extra words for it (03 section 4.1).
+// The words of a keyword list: those of langs.xml, then the theme's extra words for it (03 section 4.1), then the user's own.
 QByteArray wordsOf(const TextTheme &theme, const QString &language, const QString &list)
 {
     QString words = languages::keywords(language, list);
@@ -147,6 +148,7 @@ QByteArray wordsOf(const TextTheme &theme, const QString &language, const QStrin
                 words += QLatin1Char(' ') + style.extraWords;
         }
     }
+    words += QLatin1Char(' ') + own_words::wordsForLexer(language, list);
     return words.trimmed().toUtf8();
 }
 
@@ -429,6 +431,27 @@ void TextStyler::setAllStyles(const AllStyles &styles)
         return;
     m_allStyles = styles;
     use(TextTheme(m_written));
+}
+
+void TextStyler::setOwnKeywords(const own_words::Keywords &keywords)
+{
+    const own_words::Keywords before = own_words::keywordsInUse();
+    if (keywords == before)
+        return;
+    own_words::useKeywords(keywords);
+    const auto hasChanged = [&](const QString &language) {
+        const auto was = before.find(language);
+        const auto is = keywords.find(language);
+        return (was == before.end()) != (is == keywords.end()) || (was != before.end() && was->second != is->second);
+    };
+    for (Document *document : m_tabs->documents()) {
+        // A language can use the words of another one, as PHP those of HTML.
+        const LexerSetup setup = lexerSetup(document->language());
+        const bool usesThem = std::any_of(setup.keywords.begin(), setup.keywords.end(), [&](const KeywordSource &source) { return hasChanged(source.language); })
+                              || std::any_of(setup.substyles.begin(), setup.substyles.end(), [&](const SubstyleSource &source) { return hasChanged(source.language); });
+        if (usesThem)
+            style(document);
+    }
 }
 
 void TextStyler::setSqlBackslashEscapes(bool escapes)

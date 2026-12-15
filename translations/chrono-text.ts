@@ -314,9 +314,27 @@
     </message>
 </context>
 <context>
+    <name>CSettingsButtons</name>
+    <message>
+        <location filename="../src/shared/sections_window/c_settings_buttons.cpp" line="+73"/>
+        <source>OK</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Apply</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Cancel</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>CSettingsWindow</name>
     <message>
-        <location filename="../src/shared/sections_window/c_settings_window.cpp" line="+150"/>
+        <location filename="../src/shared/sections_window/c_settings_window.cpp" line="+143"/>
         <source>Restore defaults</source>
         <translation type="unfinished"></translation>
     </message>
@@ -327,12 +345,12 @@
     </message>
     <message>
         <location line="+2"/>
-        <location line="+77"/>
+        <location line="+68"/>
         <source>Restore Defaults</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-53"/>
+        <location line="-44"/>
         <source>Unsaved changes</source>
         <translation type="unfinished"></translation>
     </message>
@@ -352,23 +370,8 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+49"/>
+        <location line="+40"/>
         <source>%1 - Settings</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location line="+2"/>
-        <source>OK</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>Apply</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>Cancel</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -2376,7 +2379,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/documents/languages.cpp" line="+96"/>
+        <location filename="../src/documents/languages.cpp" line="+99"/>
         <location filename="../src/menus/language_menu.cpp" line="+1"/>
         <source>None (Normal Text)</source>
         <translation type="unfinished"></translation>
@@ -3205,7 +3208,7 @@
     <message>
         <location line="+2"/>
         <location filename="../src/settings_pages/indentation_page.cpp" line="+64"/>
-        <location filename="../src/settings_pages/languages_page.cpp" line="+61"/>
+        <location filename="../src/settings_pages/languages_page.cpp" line="+62"/>
         <location filename="../src/settings_pages/margins_page.cpp" line="+63"/>
         <source>None</source>
         <translation type="unfinished"></translation>
@@ -4713,7 +4716,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/settings_pages/languages_page.cpp" line="-19"/>
+        <location filename="../src/settings_pages/languages_page.cpp" line="-15"/>
         <source>Languages</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4723,17 +4726,17 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+8"/>
+        <location line="+4"/>
         <source>All</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+9"/>
+        <location line="+8"/>
         <source>Compact: a submenu for each letter</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="+4"/>
         <source>Backslash is an escape character</source>
         <translation type="unfinished"></translation>
     </message>
@@ -7081,31 +7084,31 @@
 <context>
     <name>chrono_text::CThemeEditor</name>
     <message>
-        <location filename="../src/theme_editor/c_theme_editor.cpp" line="+231"/>
+        <location filename="../src/theme_editor/c_theme_editor.cpp" line="+250"/>
         <source>Theme Editor</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+0"/>
-        <location line="+43"/>
+        <location line="+45"/>
         <source>The theme file can&apos;t be written. Your changes are still in the window.
 
 %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-20"/>
-        <location line="+7"/>
+        <location line="-22"/>
+        <location line="+9"/>
         <source>Rename Theme</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-7"/>
+        <location line="-9"/>
         <source>Rename</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+7"/>
+        <location line="+9"/>
         <source>The theme file can&apos;t be renamed.
 
 %1</source>
@@ -7139,12 +7142,11 @@
     </message>
     <message>
         <location line="+1"/>
-        <location line="+76"/>
         <source>Save</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-406"/>
+        <location line="-349"/>
         <source>Themes (*.xml)</source>
         <translation type="unfinished"></translation>
     </message>
@@ -7155,15 +7157,15 @@
     </message>
     <message>
         <location line="+7"/>
-        <location line="+248"/>
+        <location line="+267"/>
         <location line="+12"/>
         <location line="+42"/>
         <source>Import Themes</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-299"/>
-        <location line="+310"/>
+        <location line="-318"/>
+        <location line="+329"/>
         <source>Export Theme</source>
         <translation type="unfinished"></translation>
     </message>
@@ -7286,7 +7288,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+39"/>
+        <location line="+37"/>
         <source>New theme</source>
         <translation type="unfinished"></translation>
     </message>
@@ -7321,7 +7323,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-39"/>
+        <location line="-37"/>
         <source>Import...</source>
         <translation type="unfinished"></translation>
     </message>
@@ -7333,11 +7335,6 @@
     <message>
         <location line="+1"/>
         <source>To use this theme, choose it in Preferences &gt; Text area &gt; Theme.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location line="+2"/>
-        <source>Cancel</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -8143,6 +8140,57 @@ Keep this file in editor?</source>
     <message>
         <location line="+0"/>
         <source>Delete this text</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>chrono_text::LanguageFields</name>
+    <message>
+        <location filename="../src/settings_pages/language_fields.cpp" line="+198"/>
+        <source>Extensions of the language:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Your own extensions:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Kind of keyword:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Keywords of the language:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Your own keywords:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+20"/>
+        <source>Separated by spaces</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Separated by spaces or lines</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+24"/>
+        <source>&quot;%1&quot; is also your own extension for %2. It counts for %3, where you added it last.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>chrono_text::LanguagesPage</name>
+    <message>
+        <location filename="../src/settings_pages/languages_page.cpp" line="+57"/>
+        <source>Restore the default values on this page? Your own keywords and extensions of all languages go too.</source>
         <translation type="unfinished"></translation>
     </message>
 </context>

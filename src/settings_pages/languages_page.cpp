@@ -18,21 +18,26 @@
 #include "settings_pages/languages_page.h"
 
 #include "documents/languages.h"
+#include "documents/text_styler.h"
 #include "main_window.h"
 #include "settings/program_scale.h"
 #include "settings/scaled_sizes.h"
+#include "settings_pages/language_fields.h"
 #include "settings_pages/language_list.h"
+#include "shared/sections_window/c_page_search.h"
 
 #include <QCheckBox>
 #include <QHBoxLayout>
+#include <QLabel>
 #include <QListWidget>
 #include <QPushButton>
 #include <QVBoxLayout>
 
 // --- Version ------------------------------------------------------------
-// languages_page.cpp 0.1.57
+// languages_page.cpp 0.1.63
 
 // --- Version history ----------------------------------------------------
+// v0.1.63: The user's own keywords and extensions of the chosen language
 // v0.1.57: The list fills the page
 // v0.1.56: Initial release
 
@@ -44,36 +49,52 @@ LanguagesPage::LanguagesPage(MainWindow &window, QSettings &settings)
     , m_settings(settings)
     , m_saved(window.languageSettings())
     , m_list(new LanguageList(true, Qt::Checked))
+    , m_fields(new LanguageFields)
 {
-    constexpr int listWidth = 260;
+    constexpr int listWidth = 230;
     constexpr int leastListHeight = 90;
-    constexpr int besideList = 14;
     constexpr int betweenButtons = 6;
     QVBoxLayout *menu = group(QT_TRANSLATE_NOOP("Settings", "The Language menu shows"));
-    auto *both = new QHBoxLayout;
-    auto *buttons = new QVBoxLayout;
-    menu->addLayout(both, 1);
-    letGroupGrow(0);  // only the list scrolls, never the page
-    both->addWidget(m_list);
-    both->addLayout(buttons);
-    both->addStretch(1);
+    auto *buttons = new QHBoxLayout;
+    menu->addWidget(m_list, 1);
+    menu->addLayout(buttons);
     m_all = button(buttons, QT_TRANSLATE_NOOP("Settings", "All"));
     m_none = button(buttons, QT_TRANSLATE_NOOP("Settings", "None"));
     buttons->addStretch(1);
     setScaledFixedWidth(m_list, listWidth);
-    whenScaled(this, [this, both, buttons] {
+    whenScaled(this, [this, buttons] {
         m_list->setMinimumHeight(scaledSize(leastListHeight));
-        both->setSpacing(scaledSize(besideList));
         buttons->setSpacing(scaledSize(betweenButtons));
     });
     m_compact = tick(menu, QT_TRANSLATE_NOOP("Settings", "Compact: a submenu for each letter"));
+    // The fields of the chosen language beside it, under its name.
+    addGroup(QString())->addWidget(m_fields, 1);
     QVBoxLayout *sql = group("SQL");
     m_backslash = tick(sql, QT_TRANSLATE_NOOP("Settings", "Backslash is an escape character"));
-    m_list->item(0)->setFlags(Qt::ItemIsSelectable);  // Normal Text always stays in the menu
-    m_list->setCurrentRow(1);
+    putSideBySide(0);  // only the list scrolls, never the page
+    m_list->setTicksApart(true);
+    CPageSearch::alsoFindBy(this, QStringList(QStringLiteral("Language")) + m_fields->names());
+    // It opens at the language of the current tab.
+    connect(m_list, &QListWidget::currentItemChanged, this, [this](const QListWidgetItem *item) {
+        if (item == nullptr)
+            return;
+        groupHeading(1)->setText(item->text());
+        m_fields->showLanguage(item->data(Qt::UserRole).toString());
+    });
+    const QString language = m_window.textStyler()->currentLanguage();
+    m_list->setCurrentRow(0);
+    for (int row = 0; row < m_list->count(); ++row) {
+        if (m_list->item(row)->data(Qt::UserRole).toString() == language)
+            m_list->setCurrentRow(row);
+    }
 
     use(m_saved);
-    connect(m_list, &QListWidget::itemChanged, this, &LanguagesPage::take);
+    connect(m_list, &QListWidget::itemChanged, this, [this](const QListWidgetItem *item) {
+        if (item == m_list->currentItem())
+            groupHeading(1)->setText(item->text());  // in another language of the program
+        take();
+    });
+    connect(m_fields, &LanguageFields::changed, this, &LanguagesPage::take);
     connect(m_all, &QPushButton::clicked, this, [this] { tickAll(true); });
     connect(m_none, &QPushButton::clicked, this, [this] { tickAll(false); });
     for (QCheckBox *box : {m_compact, m_backslash})
@@ -89,6 +110,7 @@ void LanguagesPage::save()
 {
     m_saved = m_window.languageSettings();
     keepLanguageSettings(m_settings, m_saved);
+    m_window.useOwnExtensions();
 }
 
 void LanguagesPage::revert()
@@ -99,6 +121,20 @@ void LanguagesPage::revert()
 void LanguagesPage::restoreDefaults()
 {
     use({});
+}
+
+QString LanguagesPage::restoreDefaultsText() const
+{
+    if (m_fields->extensions().empty() && m_fields->keywords().empty())
+        return {};
+    return tr("Restore the default values on this page? Your own keywords and extensions of all languages go too.");
+}
+
+void LanguagesPage::changeEvent(QEvent *event)
+{
+    SettingsPage::changeEvent(event);
+    if (event->type() == QEvent::LanguageChange)
+        CPageSearch::alsoFindBy(this, QStringList(QStringLiteral("Language")) + m_fields->names());
 }
 
 void LanguagesPage::tickAll(bool isOn)
@@ -117,10 +153,13 @@ void LanguagesPage::use(const LanguageSettings &languages)
     m_isShowing = true;
     for (int row = 0; row < m_list->count(); ++row) {
         QListWidgetItem *item = m_list->item(row);
+        if (!item->data(Qt::CheckStateRole).isValid())
+            continue;  // Normal Text always stays in the menu
         item->setCheckState(languages.hidden.contains(item->data(Qt::UserRole).toString()) ? Qt::Unchecked : Qt::Checked);
     }
     m_compact->setChecked(languages.isCompact);
     m_backslash->setChecked(languages.sqlHasBackslashEscapes);
+    m_fields->use(languages.extensions, languages.keywords);
     m_isShowing = false;
     take();
 }
@@ -131,11 +170,13 @@ void LanguagesPage::take()
         return;
     LanguageSettings languages;
     for (int row = 0; row < m_list->count(); ++row) {
-        if (const QListWidgetItem *item = m_list->item(row); item->checkState() != Qt::Checked)
+        if (const QListWidgetItem *item = m_list->item(row); item->data(Qt::CheckStateRole).isValid() && item->checkState() != Qt::Checked)
             languages.hidden.append(item->data(Qt::UserRole).toString());
     }
     languages.isCompact = m_compact->isChecked();
     languages.sqlHasBackslashEscapes = m_backslash->isChecked();
+    languages.extensions = m_fields->extensions();
+    languages.keywords = m_fields->keywords();
     m_window.setLanguageSettings(languages);
     emit changed();
 }

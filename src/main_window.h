@@ -35,9 +35,10 @@ class CustomTextInserter;
 }
 
 // --- Version ------------------------------------------------------------
-// main_window.h 0.1.60
+// main_window.h 0.1.63
 
 // --- Version history ----------------------------------------------------
+// v0.1.63: The user's own keywords and extensions
 // v0.1.60: Theme Editor...
 // v0.1.57: The folder of the copies
 // v0.1.56: The settings of Languages
@@ -94,6 +95,8 @@ public:
     void setLocalization(const CLocalization &localization);
     const chrono_text::LanguageSettings &languageSettings() const { return m_languageSettings; }
     void setLanguageSettings(const chrono_text::LanguageSettings &settings);
+    // The user's own extensions count from now on: for files that are opened, and for the tabs whose language the user didn't choose.
+    void useOwnExtensions();
     // Where the open tabs and their unsaved changes are kept; empty when they are not.
     const QString &backupFolder() const { return m_backupFolder; }
     // The desktop logs out: false when the user wants to stay.

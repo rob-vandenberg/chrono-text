@@ -21,12 +21,18 @@
 
 #include <QCoreApplication>
 #include <QEvent>
+#include <QMouseEvent>
+#include <QStyle>
+#include <QStyleOptionViewItem>
+
+#include <utility>
 #include <QSignalBlocker>
 
 // --- Version ------------------------------------------------------------
-// language_list.cpp 0.1.57
+// language_list.cpp 0.1.63
 
 // --- Version history ----------------------------------------------------
+// v0.1.63: A click on a tick box can leave the chosen language as it is; Normal Text has no tick box
 // v0.1.57: Initial release
 
 namespace chrono_text {
@@ -38,7 +44,8 @@ LanguageList::LanguageList(bool hasNormalText, Qt::CheckState state)
             continue;
         auto *item = new QListWidgetItem(this);
         item->setData(Qt::UserRole, language.name);
-        item->setCheckState(state);
+        if (language.name != languages::normal)  // always in the menu
+            item->setCheckState(state);
     }
     nameLanguages();
 }
@@ -48,6 +55,46 @@ void LanguageList::changeEvent(QEvent *event)
     QListWidget::changeEvent(event);
     if (event->type() == QEvent::LanguageChange)
         nameLanguages();
+}
+
+QRect LanguageList::tickBox(const QListWidgetItem *item) const
+{
+    QStyleOptionViewItem option;
+    initViewItemOption(&option);
+    option.rect = visualItemRect(item);
+    option.features |= QStyleOptionViewItem::HasCheckIndicator | QStyleOptionViewItem::HasDisplay;
+    option.text = item->text();
+    return style()->subElementRect(QStyle::SE_ItemViewItemCheckIndicator, &option, this);
+}
+
+QListWidgetItem *LanguageList::itemWithTickBoxAt(const QPoint &place) const
+{
+    QListWidgetItem *item = m_areTicksApart ? itemAt(place) : nullptr;
+    return item != nullptr && item->data(Qt::CheckStateRole).isValid() && tickBox(item).contains(place) ? item : nullptr;
+}
+
+void LanguageList::mousePressEvent(QMouseEvent *event)
+{
+    m_pressed = event->button() == Qt::LeftButton ? itemWithTickBoxAt(event->position().toPoint()) : nullptr;
+    if (m_pressed == nullptr)
+        QListWidget::mousePressEvent(event);
+}
+
+void LanguageList::mouseReleaseEvent(QMouseEvent *event)
+{
+    QListWidgetItem *pressed = std::exchange(m_pressed, nullptr);
+    if (pressed == nullptr)
+        QListWidget::mouseReleaseEvent(event);
+    else if (itemWithTickBoxAt(event->position().toPoint()) == pressed)
+        pressed->setCheckState(pressed->checkState() == Qt::Checked ? Qt::Unchecked : Qt::Checked);
+}
+
+void LanguageList::mouseDoubleClickEvent(QMouseEvent *event)
+{
+    if (event->button() == Qt::LeftButton && itemWithTickBoxAt(event->position().toPoint()) != nullptr)
+        mousePressEvent(event);  // two quick clicks are two clicks
+    else
+        QListWidget::mouseDoubleClickEvent(event);
 }
 
 void LanguageList::nameLanguages()

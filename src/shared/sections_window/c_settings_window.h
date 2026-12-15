@@ -21,13 +21,14 @@
 
 #include <vector>
 
-class QDialogButtonBox;
+class CSettingsButtons;
 class QPushButton;
 
 // --- Version ------------------------------------------------------------
-// c_settings_window.h 0.1.58
+// c_settings_window.h 0.1.63
 
 // --- Version history ----------------------------------------------------
+// v0.1.63: The three buttons are those of CSettingsButtons
 // v0.1.58: The window stays open when a section could not save
 // v0.0.36: The keys to the search field and the sections are handed in
 // v0.0.29: In no namespace; the scaling, colours, icons and window place come from CWindowLook
@@ -66,7 +67,6 @@ protected:
     void closeEvent(QCloseEvent *event) override;
     void keyPressEvent(QKeyEvent *event) override;
     void changeEvent(QEvent *event) override;
-    void showEvent(QShowEvent *event) override;
     // 760 px wide, and as high as the first section, General, needs without a scroll bar.
     QSize smallestContent() const override;
 
@@ -76,14 +76,10 @@ private:
     void showRestoreDefaults();
     // Saves every section; false when one of them could not.
     bool saved();
-    void showIcons();
 
     QString m_programName;
     std::vector<CSettingsSection *> m_sections;
     QPushButton *m_restoreDefaults;
-    QDialogButtonBox *m_buttons;
-    QPushButton *m_ok;
-    QPushButton *m_apply;
-    QPushButton *m_cancel;
+    CSettingsButtons *m_buttons;
     bool m_asksOnClose = true;
 };

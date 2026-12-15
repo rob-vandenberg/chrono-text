@@ -332,3 +332,8 @@ the color of the theme when text was selected in another window, and its text co
 ## 0.1.62 (15 December 2026)
 
 The Theme Editor has the theme at the top right, with New, Rename and Delete beside it, and its search finds languages by the names of their parts.
+
+## 0.1.63 (16 December 2026)
+
+Settings › Languages has the user's own keywords and extensions for each language, beside the list; they count with every theme. The Theme Editor has OK, Apply and Cancel, as the
+Settings window has.

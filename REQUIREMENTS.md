@@ -262,7 +262,7 @@ to 4), and the owner's decisions.
     choice sticks through Save As and the next start. Settings › Languages says which languages the menu has, and whether
     they stand in submenus or in one list.
 16. A file's language is recognised when it is opened and when it is saved under a new name (unless the user chose
-    one): first by the user's own extensions in the theme in use (a `<LexerType>`'s `ext`, ignoring case), then by its
+    one): first by the user's own extensions of Settings › Languages, then by those in the theme in use (a `<LexerType>`'s `ext`, ignoring case), then by its
     extension, ignoring case, with the later language of `langs.xml` winning a shared one (`.tex` is
     TeX); then a file name such as `Makefile`, `CMakeLists.txt`, `SConstruct`, `Rakefile` or `PKGBUILD`; then the
     first line (`#!` with `sh`, `python`, `perl`, `php`, `ruby` or `node`; `<?xml`, `<?php`, `<html`,
@@ -403,12 +403,12 @@ to 4), and the owner's decisions.
          other global styles; a color that is off there gives every style the color of normal text. What they replace is grey on the pages, with a sentence that says why.
       7. Every change shows at once in the sample and in every open tab. While the window is open the tabs show the theme that is edited, also when another one is in
          use or is chosen; the page Theme then says so. When it closes they show the theme in use again.
-      8. Save writes the whole theme, and is grey without changes. Changes go to the user's own copy of the theme, `stylers.xml` or a file in `themes` in the folder
+      8. The buttons are those of the Settings window: OK, Apply and Cancel. Apply writes the whole theme, the window stays, and it is grey without changes. OK writes it and closes; without changes it only closes. Changes go to the user's own copy of the theme, `stylers.xml` or a file in `themes` in the folder
          of the settings; the shipped themes never change. In the copy only the changed values differ, also from what another program changed in it meanwhile. A crash
-         or a full disk leaves the old file. When it can't be written, a message names it, nothing is saved, and the changes stay in the window.
-      9. Cancel, Esc and the X of the window undo everything since the last Save and close. With unsaved changes they ask first: Save, Discard or Cancel. So do choosing
+         or a full disk leaves the old file. When it can't be written, a message names it, nothing is saved, and the window stays with the changes, after OK too.
+      9. Cancel, Esc and the X of the window undo everything since the last Apply and close. With unsaved changes they ask first: Save, Discard or Cancel. So do choosing
          another theme to edit and leaving the program. Delete All Settings asks it only for a theme of the user's own, because that one stays.
-      10. Restore Defaults is for a shipped theme that the user changed, after a question that names it; it shows at once, and the copy goes at Save. Else it is grey.
+      10. Restore Defaults is for a shipped theme that the user changed, after a question that names it; it shows at once, and the copy goes at OK or Apply. Else it is grey.
       11. A damaged theme file of the user is never written over: the page says so with its name, everything is grey, and only Restore Defaults works, when it is a shipped theme. A part that
           the theme has no style for can be chosen; instead of its fields a sentence says so.
       12. New asks for a name, and proposes the name of the theme with a number. A name that is empty, is no file name, is too long, or is in use
@@ -538,6 +538,15 @@ to 4), and the owner's decisions.
       search of Settings finds a language and brings it into view.
    2. Compact (on): a submenu for each letter. Off: all languages in one list, in the same order. A Language menu higher than the screen scrolls.
    3. Backslash is an escape character in SQL (on): a quote after a backslash doesn't end the string.
+   4. Beside the list stand the fields of one language, under its name. A click on a name in the list chooses the language; a click on a tick box only switches that. The
+      page opens at the language of the current tab.
+      1. Extensions of the language, to read, and Your own extensions: separated by spaces, commas or semicolons; a dot or an asterisk is dropped. The own ones come before those of
+         all languages. They count at Apply or OK, also for open tabs whose language the user didn't choose, and in the file types of Open and Save As. When another language has the
+         same own extension, a sentence names it, and the language where it was added last wins.
+      2. Kind of keyword, with the plain names of the Theme Editor; Keywords of the language, to read; and Your own keywords, separated by spaces or lines. They show in the tabs at once.
+         Where a language makes no difference between capitals and small letters, neither do the own keywords. A language whose keywords can't be added to has no such fields.
+      3. They are settings of the program: they count with every theme, beside those in the theme file. Restore Defaults empties them for all languages, after a question that says so
+         when there are any. The search of Settings finds the page by the names of the fields.
 16. Printing, after Languages: grey as a whole. Pages, Colors, Margins, Header, Footer and the variables for these two.
 
 ### Find

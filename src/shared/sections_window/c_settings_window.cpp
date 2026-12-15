@@ -17,6 +17,7 @@
 
 #include "shared/sections_window/c_settings_window.h"
 
+#include "shared/sections_window/c_settings_buttons.h"
 #include "shared/sections_window/c_window_look.h"
 
 #include "c_message_box.h"
@@ -24,7 +25,6 @@
 
 #include <QBoxLayout>
 #include <QCloseEvent>
-#include <QDialogButtonBox>
 #include <QKeyEvent>
 #include <QPushButton>
 #include <QScrollArea>
@@ -32,9 +32,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// c_settings_window.cpp 0.1.58
+// c_settings_window.cpp 0.1.63
 
 // --- Version history ----------------------------------------------------
+// v0.1.63: The three buttons are those of CSettingsButtons
 // v0.1.58: The window stays open when a section could not save; Restore Defaults follows the page
 // v0.1.43: Restore Defaults is grey on a page without a setting that can be changed
 // v0.0.37: The smallest height is without the search field
@@ -46,7 +47,6 @@
 namespace {
 
 constexpr int smallestContentWidth = 760;
-constexpr int betweenButtons = 6;
 constexpr int edge = 12;
 constexpr int aboveButtons = 24;
 
@@ -56,28 +56,21 @@ CSettingsWindow::CSettingsWindow(const QString &programName, QSettings *settings
     : CSectionsWindow(settings, QStringLiteral("settings-window/place"), firstSize, QSize(smallestContentWidth, 0), parent)
     , m_programName(programName)
     , m_restoreDefaults(new QPushButton)
-    , m_buttons(new QDialogButtonBox)
+    , m_buttons(new CSettingsButtons)
 {
-    m_ok = m_buttons->addButton(QDialogButtonBox::Ok);
-    m_apply = m_buttons->addButton(QDialogButtonBox::Apply);
-    m_cancel = m_buttons->addButton(QDialogButtonBox::Cancel);
     // Enter never presses a button here; Restore Defaults is never the default.
-    for (QPushButton *button : {m_restoreDefaults, m_ok, m_apply, m_cancel}) {
-        button->setAutoDefault(false);
-        button->setDefault(false);
-    }
-    showIcons();
+    m_restoreDefaults->setAutoDefault(false);
+    m_restoreDefaults->setDefault(false);
     m_restoreDefaults->setObjectName(QStringLiteral("restoreDefaults"));
     pageButtons()->addWidget(m_restoreDefaults);
     rightButtons()->addWidget(m_buttons);
-    CWindowLook::whenScaled(m_buttons, [this] { m_buttons->layout()->setSpacing(CWindowLook::scaledSize(betweenButtons)); });
     connect(m_restoreDefaults, &QPushButton::clicked, this, &CSettingsWindow::restoreDefaults);
-    connect(m_ok, &QPushButton::clicked, this, [this] {
+    connect(okButton(), &QPushButton::clicked, this, [this] {
         if (saved())
             close();
     });
-    connect(m_apply, &QPushButton::clicked, this, &CSettingsWindow::apply);
-    connect(m_cancel, &QPushButton::clicked, this, &QWidget::close);
+    connect(applyButton(), &QPushButton::clicked, this, &CSettingsWindow::apply);
+    connect(cancelButton(), &QPushButton::clicked, this, &QWidget::close);
     enableSearch();
     setKeys({});
     // Nothing to restore while a search finds nothing.
@@ -115,17 +108,17 @@ QPushButton *CSettingsWindow::restoreDefaultsButton() const
 
 QPushButton *CSettingsWindow::okButton() const
 {
-    return m_ok;
+    return m_buttons->okButton();
 }
 
 QPushButton *CSettingsWindow::applyButton() const
 {
-    return m_apply;
+    return m_buttons->applyButton();
 }
 
 QPushButton *CSettingsWindow::cancelButton() const
 {
-    return m_cancel;
+    return m_buttons->cancelButton();
 }
 
 void CSettingsWindow::apply()
@@ -212,24 +205,12 @@ void CSettingsWindow::changeEvent(QEvent *event)
     CSectionsWindow::changeEvent(event);
     if (event->type() == QEvent::LanguageChange)
         showTexts();
-    else if (event->type() == QEvent::PaletteChange)
-        showIcons();
-}
-
-void CSettingsWindow::showEvent(QShowEvent *event)
-{
-    CSectionsWindow::showEvent(event);
-    // The button box makes its accept button the default as it is shown; OK never is (Enter never presses it).
-    m_ok->setDefault(false);
 }
 
 void CSettingsWindow::showTexts()
 {
     setWindowTitle(tr("%1 - Settings").arg(m_programName));
     m_restoreDefaults->setText(tr("Restore Defaults"));
-    m_ok->setText(tr("OK"));
-    m_apply->setText(tr("Apply"));
-    m_cancel->setText(tr("Cancel"));
     for (int index = 0; index < static_cast<int>(m_sections.size()); ++index)
         setSectionName(index, m_sections[static_cast<std::size_t>(index)]->title());
 }
@@ -237,23 +218,13 @@ void CSettingsWindow::showTexts()
 void CSettingsWindow::showApply()
 {
     // Greyed while nothing differs from what was saved: after Apply, and when every change was set back by hand.
-    m_apply->setEnabled(hasChanges());
+    applyButton()->setEnabled(hasChanges());
 }
 
 void CSettingsWindow::showRestoreDefaults()
 {
     const CSettingsSection *current = section(currentSection());
     m_restoreDefaults->setEnabled(current != nullptr && current->canRestoreDefaults());
-}
-
-void CSettingsWindow::showIcons()
-{
-    // Again after a switch between light and dark. On Windows buttons have no icons.
-#ifndef Q_OS_WIN
-    m_ok->setIcon(CWindowLook::icon(QStringLiteral("ok")));
-    m_apply->setIcon(CWindowLook::icon(QStringLiteral("ok")));
-    m_cancel->setIcon(CWindowLook::icon(QStringLiteral("cancel")));
-#endif
 }
 
 QSize CSettingsWindow::smallestContent() const

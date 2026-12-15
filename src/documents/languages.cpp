@@ -18,6 +18,8 @@
 
 #include "documents/languages.h"
 
+#include "documents/own_words.h"
+
 #include <QCoreApplication>
 #include <QFile>
 #include <QFileInfo>
@@ -26,9 +28,10 @@
 #include <QXmlStreamReader>
 
 // --- Version ------------------------------------------------------------
-// languages.cpp 0.1.57
+// languages.cpp 0.1.63
 
 // --- Version history ----------------------------------------------------
+// v0.1.63: The user's own keywords and extensions
 // v0.1.57: The extensions of a language, the own ones of the theme too
 // v0.1.43: The indentation langs.xml gives a language
 // v0.0.22: The user's own extensions come first
@@ -283,6 +286,7 @@ QStringList extensionsOf(const QString &name)
                 all += language.extensions;
         }
     }
+    all += own_words::extensionsOf(own_words::extensionsInUse(), name);
     all.removeDuplicates();
     all.removeIf([](const QString &extension) { return extension.isEmpty() || extension.contains(unusable); });
     return all;
@@ -292,7 +296,9 @@ QString recognise(const QString &path, const QByteArray &text)
 {
     const QFileInfo info(path);
     const QString suffix = info.suffix().toLower();
-    // Step 1: the user's own extensions in the theme decide (02b section 3.1).
+    // Step 1: the user's own extensions decide, those of the settings before those in the theme (02b section 3.1).
+    if (const QString own = own_words::languageOf(own_words::extensionsInUse(), suffix); !suffix.isEmpty() && find(own) != nullptr)
+        return own;
     for (const Extensions &language : ownExtensions()) {
         if (!suffix.isEmpty() && language.extensions.contains(suffix) && find(language.name) != nullptr)
             return language.name;

@@ -22,6 +22,7 @@
 #include "documents/theme_folder.h"
 #include "settings/scaled_sizes.h"
 #include "shared/sections_window/c_search_field.h"
+#include "shared/sections_window/c_settings_buttons.h"
 #include "shared/sections_window/c_window_look.h"
 #include "theme_editor/theme_name_dialog.h"
 #include "theme_editor/theme_page.h"
@@ -42,9 +43,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// c_theme_editor.cpp 0.1.62
+// c_theme_editor.cpp 0.1.63
 
 // --- Version history ----------------------------------------------------
+// v0.1.63: OK, Apply and Cancel, as in the Settings window
 // v0.1.62: The theme at the top right, with New, Rename and Delete; the search finds the names of parts
 // v0.1.61: The user's own themes: Save as New Theme, Import, Export and Delete Theme
 // v0.1.60: Initial release
@@ -98,8 +100,7 @@ CThemeEditor::CThemeEditor(TextStyler &styler, QSettings &settings, QWidget *par
     , m_rename(new QToolButton)
     , m_delete(new QToolButton)
     , m_restoreDefaults(new QPushButton)
-    , m_save(new QPushButton)
-    , m_cancel(new QPushButton)
+    , m_buttons(new CSettingsButtons)
     , m_import(new QPushButton)
     , m_export(new QPushButton)
 {
@@ -123,11 +124,10 @@ CThemeEditor::CThemeEditor(TextStyler &styler, QSettings &settings, QWidget *par
     m_themes->setMaxVisibleItems(shownItems);
     setScaledMaximumWidth(m_themes, widestThemeList);
     // Enter never presses a button here.
-    for (QPushButton *button : {m_restoreDefaults, m_save, m_cancel, m_import, m_export})
+    for (QPushButton *button : {m_restoreDefaults, m_import, m_export})
         button->setAutoDefault(false);
     pageButtons()->addWidget(m_restoreDefaults);
-    rightButtons()->addWidget(m_save);
-    rightButtons()->addWidget(m_cancel);
+    rightButtons()->addWidget(m_buttons);
     for (QPushButton *button : {m_import, m_export}) {  // together as wide as the sidebar
         button->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Fixed);
         listButtons()->addWidget(button, 1);
@@ -153,13 +153,32 @@ CThemeEditor::CThemeEditor(TextStyler &styler, QSettings &settings, QWidget *par
     connect(&styler, &TextStyler::themesChanged, this, &CThemeEditor::showThemes);
     connect(m_themes, &QComboBox::activated, this, &CThemeEditor::openTheme);
     connect(m_restoreDefaults, &QPushButton::clicked, this, &CThemeEditor::restoreDefaults);
-    connect(m_save, &QPushButton::clicked, this, &CThemeEditor::save);
+    connect(okButton(), &QPushButton::clicked, this, [this] {
+        if (!hasChanges() || save())
+            close();
+    });
+    connect(applyButton(), &QPushButton::clicked, this, &CThemeEditor::save);
     connect(m_new, &QToolButton::clicked, this, &CThemeEditor::makeNewTheme);
     connect(m_rename, &QToolButton::clicked, this, &CThemeEditor::renameTheme);
     connect(m_delete, &QToolButton::clicked, this, &CThemeEditor::deleteTheme);
     connect(m_import, &QPushButton::clicked, this, &CThemeEditor::importThemes);
     connect(m_export, &QPushButton::clicked, this, &CThemeEditor::exportTheme);
-    connect(m_cancel, &QPushButton::clicked, this, &QWidget::close);
+    connect(cancelButton(), &QPushButton::clicked, this, &QWidget::close);
+}
+
+QPushButton *CThemeEditor::okButton() const
+{
+    return m_buttons->okButton();
+}
+
+QPushButton *CThemeEditor::applyButton() const
+{
+    return m_buttons->applyButton();
+}
+
+QPushButton *CThemeEditor::cancelButton() const
+{
+    return m_buttons->cancelButton();
 }
 
 void CThemeEditor::addLanguages()
@@ -472,8 +491,6 @@ void CThemeEditor::showTexts()
     m_import->setText(tr("Import..."));
     m_export->setText(tr("Export..."));
     m_newThemeNote->setText(tr("To use this theme, choose it in Preferences > Text area > Theme."));
-    m_save->setText(tr("Save"));
-    m_cancel->setText(tr("Cancel"));
     setSectionName(0, tr("All languages"));
     showThemes();
     showButtons();
@@ -496,7 +513,7 @@ void CThemeEditor::showThemes()
 
 void CThemeEditor::showButtons()
 {
-    m_save->setEnabled(hasChanges());
+    applyButton()->setEnabled(hasChanges());
     m_restoreDefaults->setEnabled(m_edited.canBeRestored());
     const bool isShipped = ThemeChanges::hasDefault(m_edited.name());
     m_new->setEnabled(!m_edited.isDamaged());
@@ -514,8 +531,6 @@ void CThemeEditor::showButtons()
 
 void CThemeEditor::showIcons()
 {
-    m_save->setIcon(CWindowLook::icon(QStringLiteral("ok")));
-    m_cancel->setIcon(CWindowLook::icon(QStringLiteral("cancel")));
     m_new->setIcon(CWindowLook::icon(QStringLiteral("add")));
     m_rename->setIcon(CWindowLook::icon(QStringLiteral("rename")));
     m_delete->setIcon(CWindowLook::icon(QStringLiteral("remove")));

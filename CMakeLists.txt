@@ -1,10 +1,11 @@
 cmake_minimum_required(VERSION 3.16)
-project(chrono-text VERSION 0.1.62 LANGUAGES CXX)
+project(chrono-text VERSION 0.1.63 LANGUAGES CXX)
 
 # --- Version ------------------------------------------------------------
-# CMakeLists.txt 0.1.62
+# CMakeLists.txt 0.1.63
 
 # --- Version history ----------------------------------------------------
+# v0.1.63: The user's own keywords and extensions
 # v0.1.62: The theme at the top right of the Theme Editor
 # v0.1.61: The user's own themes
 # v0.1.60: The Theme Editor and its samples
@@ -134,6 +135,7 @@ add_library(chrono_text_core STATIC
     src/documents/all_styles.cpp
     src/documents/theme_changes.cpp
     src/documents/theme_file.cpp
+    src/documents/own_words.cpp
     src/documents/theme_folder.cpp
     src/theme_editor/c_theme_editor.cpp
     src/theme_editor/edited_theme.cpp
@@ -159,6 +161,7 @@ add_library(chrono_text_core STATIC
     src/documents/column_editor.cpp
     src/shared/sections_window/c_sections_window.cpp
     src/shared/sections_window/c_settings_section.cpp
+    src/shared/sections_window/c_settings_buttons.cpp
     src/shared/sections_window/c_settings_window.cpp
     src/shared/sections_window/c_window_look.cpp
     src/shared/sections_window/c_search_field.cpp
@@ -208,6 +211,7 @@ add_library(chrono_text_core STATIC
     src/settings_pages/toolbar_and_menus_page.cpp
     src/settings_pages/window_pages.cpp
     src/settings_pages/files_page.cpp
+    src/settings_pages/language_fields.cpp
     src/settings_pages/languages_page.cpp
     src/settings_pages/file_types_page.cpp
     src/settings_pages/language_list.cpp

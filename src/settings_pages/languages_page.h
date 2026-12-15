@@ -18,6 +18,7 @@
 #pragma once
 
 #include "documents/language_settings.h"
+#include "settings_pages/language_list.h"
 #include "settings_pages/settings_page.h"
 
 class MainWindow;
@@ -27,15 +28,18 @@ class QPushButton;
 class QSettings;
 
 // --- Version ------------------------------------------------------------
-// languages_page.h 0.1.57
+// languages_page.h 0.1.63
 
 // --- Version history ----------------------------------------------------
+// v0.1.63: The user's own keywords and extensions of the chosen language
 // v0.1.57: The list fills the page
 // v0.1.56: Initial release
 
 namespace chrono_text {
 
-// Languages: what the Language menu shows, and the backslash in SQL.
+class LanguageFields;
+
+// Languages: what the Language menu shows, the user's own keywords and extensions, and the backslash in SQL.
 class LanguagesPage : public SettingsPage
 {
     Q_OBJECT
@@ -47,12 +51,17 @@ public:
     void save() override;
     void revert() override;
     void restoreDefaults() override;
+    QString restoreDefaultsText() const override;
 
-    QListWidget *languageList() const { return m_list; }
+    LanguageList *languageList() const { return m_list; }
+    LanguageFields *fields() const { return m_fields; }
     QPushButton *allButton() const { return m_all; }
     QPushButton *noneButton() const { return m_none; }
     QCheckBox *compactBox() const { return m_compact; }
     QCheckBox *backslashBox() const { return m_backslash; }
+
+protected:
+    void changeEvent(QEvent *event) override;
 
 private:
     void use(const LanguageSettings &languages);
@@ -62,7 +71,8 @@ private:
     MainWindow &m_window;
     QSettings &m_settings;
     LanguageSettings m_saved;
-    QListWidget *m_list;
+    LanguageList *m_list;
+    LanguageFields *m_fields;
     QPushButton *m_all;
     QPushButton *m_none;
     QCheckBox *m_compact;

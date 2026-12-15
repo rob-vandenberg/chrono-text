@@ -27,12 +27,15 @@ class QPushButton;
 class QToolButton;
 
 // --- Version ------------------------------------------------------------
-// c_theme_editor.h 0.1.62
+// c_theme_editor.h 0.1.63
 
 // --- Version history ----------------------------------------------------
+// v0.1.63: OK, Apply and Cancel, as in the Settings window
 // v0.1.62: The theme at the top right, with New, Rename and Delete; the search finds the names of parts
 // v0.1.61: The user's own themes: Save as New Theme, Import, Export and Delete Theme
 // v0.1.60: Initial release
+
+class CSettingsButtons;
 
 namespace chrono_text {
 
@@ -62,8 +65,9 @@ public:
     ThemePage *currentPage();
     QComboBox *themeList() const { return m_themes; }
     QPushButton *restoreDefaultsButton() const { return m_restoreDefaults; }
-    QPushButton *saveButton() const { return m_save; }
-    QPushButton *cancelButton() const { return m_cancel; }
+    QPushButton *okButton() const;
+    QPushButton *applyButton() const;
+    QPushButton *cancelButton() const;
     QToolButton *newButton() const { return m_new; }
     QToolButton *renameButton() const { return m_rename; }
     QToolButton *deleteButton() const { return m_delete; }
@@ -121,8 +125,7 @@ private:
     QToolButton *m_rename;
     QToolButton *m_delete;
     QPushButton *m_restoreDefaults;
-    QPushButton *m_save;
-    QPushButton *m_cancel;
+    CSettingsButtons *m_buttons;
     QPushButton *m_import;
     QPushButton *m_export;
 };
