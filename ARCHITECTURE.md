@@ -107,3 +107,5 @@ C++20, Qt 6 Widgets, built with CMake.
     gives every text area the keys in use; keys Scintilla's own table cannot hold run through an event filter.
 32. `src/appearance_section.*` is Chrono Text's own section of the Settings window; `TextStyler` keeps the themes for
     light and dark mode.
+33. `src/shared/localization/c_localization.*` holds how dates, numbers and the like are written, reads the computer's
+    settings and keeps the user's; `pages/c_localization_section.*` is its page. It needs no other shared class.

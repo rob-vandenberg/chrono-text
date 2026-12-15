@@ -164,3 +164,8 @@ number of keys, and no key belongs to two commands.
 
 The Settings window, stage D: the Appearance section, where the colors of the text are chosen for light and for dark
 mode. A theme no longer leaves colors behind in the next one. The factory reset's warning says what is kept.
+
+## 0.0.33 (15 December 2026)
+
+The Settings window, stage E: the Localization section, made for every Chrono program. Chrono Text shows it without
+using its settings.

@@ -23,6 +23,7 @@
 #include "shared/program_restart/c_program_restart.h"
 #include "shared/sections_window/c_settings_window.h"
 #include "shared/sections_window/pages/c_keyboard_shortcuts_section.h"
+#include "shared/sections_window/pages/c_localization_section.h"
 
 #include <QApplication>
 #include <QEvent>
@@ -30,9 +31,10 @@
 #include <QSettings>
 
 // --- Version ------------------------------------------------------------
-// preferences.cpp 0.0.32
+// preferences.cpp 0.0.33
 
 // --- Version history ----------------------------------------------------
+// v0.0.33: The Localization section
 // v0.0.32: The Appearance section; the text of the factory reset warning
 // v0.0.31: The Keyboard shortcuts section
 // v0.0.30: The languages come from Appearance
@@ -57,6 +59,12 @@ void Preferences::open()
         m_window = new CSettingsWindow(QStringLiteral("Chrono Text"), &m_settings, firstSize, &m_mainWindow);
         m_window->setAttribute(Qt::WA_DeleteOnClose);
         m_window->addSection(new CGeneralSection(*this));
+        // Shown so that the owner can judge it (decision 29): Chrono Text itself shows no such data, so its settings
+        // change nothing here.
+        using Group = CLocalization::Group;
+        m_window->addSection(new CLocalizationSection(
+            {Group::Date, Group::Time, Group::Numbers, Group::FirstDay, Group::Measurement, Group::Temperature}, m_settings,
+            [](const CLocalization &) {}));
         m_window->addSection(new AppearanceSection(*m_mainWindow.textStyler(), m_settings));
         m_window->addSection(new CKeyboardShortcutsSection(m_mainWindow.keyboardCommands()));
     }

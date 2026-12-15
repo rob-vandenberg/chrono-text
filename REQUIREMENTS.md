@@ -263,11 +263,17 @@ to 4), and the owner's decisions.
    the system), UI scaling (50% to 200% in steps of 5%, applied when the slider is released or by a key) and, last,
    Factory reset. "Delete All Settings" asks first, in words that say what is deleted and what is kept; Reset deletes the settings file only and starts the program
    again, once the old one is gone. The open tabs and their unsaved changes come back.
-6. Appearance: how the text in the editor looks, never the program's own windows. "Editor colors in light mode" and
+6. Localization, right under General (shown although Chrono Text shows no such data; its settings change nothing in
+   Chrono Text): Date, Time, Numbers, First day of the week, Measurement system and Temperature. A group follows the
+   computer's own settings until "Follow the system" is unticked; it then starts from the computer's values.
+   Temperature has no "Follow the system", because the computer does not supply it: its default is Fahrenheit where the
+   computer's measurements are those of the United States, else Celsius. Every group but First day of the week shows
+   an example, which follows every change at once. Only the thousands separator may be empty.
+7. Appearance: how the text in the editor looks, never the program's own windows. "Editor colors in light mode" and
    "Editor colors in dark mode" each choose one of the shipped themes or the user's own, by the name of its file;
    `stylers.xml` is shown as "Default" and is the default in light mode, `DarkModeDefault` in dark mode. A choice
    colours every tab at once. A theme whose file is gone or broken gives the default one.
-7. Keyboard shortcuts: one list of every working command with its keys: the menus' commands by menu, then the UI
+8. Keyboard shortcuts: one list of every working command with its keys: the menus' commands by menu, then the UI
    scaling, then the text area's own commands. × removes a key at once; + asks for a key and adds it (Esc cancels, so
    Esc is never assigned). The menu shows a command's first key. Every change works at once.
    1. All commands work in the same window, so no two ever share a key. A key in use is given to another command only

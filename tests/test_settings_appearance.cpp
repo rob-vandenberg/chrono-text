@@ -43,9 +43,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_settings_appearance.cpp 0.0.32
+// test_settings_appearance.cpp 0.0.33
 
 // --- Version history ----------------------------------------------------
+// v0.0.33: Localization stands right under General
 // v0.0.32: Initial release
 
 using chrono_text::AppearanceSection;
@@ -84,7 +85,7 @@ private:
     void endProgram();
     QString ownThemes() const;
     void writeTheme(const QString &name, const QByteArray &text) const;
-    AppearanceSection *section() const { return qobject_cast<AppearanceSection *>(m_preferences->window()->section(1)); }
+    AppearanceSection *section() const { return qobject_cast<AppearanceSection *>(m_preferences->window()->section(2)); }
     Scintilla::sptr_t background() const { return m_window->textArea()->send(SCI_STYLEGETBACK, STYLE_DEFAULT); }
     void choose(QComboBox *list, const QString &name) const;
 
@@ -158,8 +159,9 @@ void TestSettingsAppearance::choose(QComboBox *list, const QString &name) const
 void TestSettingsAppearance::theSectionsStandInTheirOrder()
 {
     QCOMPARE(m_preferences->window()->section(0)->title(), QString("General"));
-    QCOMPARE(m_preferences->window()->section(1)->title(), QString("Appearance"));
-    QCOMPARE(m_preferences->window()->section(2)->title(), QString("Keyboard shortcuts"));
+    QCOMPARE(m_preferences->window()->section(1)->title(), QString("Localization"));
+    QCOMPARE(m_preferences->window()->section(2)->title(), QString("Appearance"));
+    QCOMPARE(m_preferences->window()->section(3)->title(), QString("Keyboard shortcuts"));
     QCOMPARE(section()->groupCount(), 2);
     QCOMPARE(section()->groupHeading(0)->text(), QString("Editor colors in light mode"));
     QCOMPARE(section()->groupHeading(1)->text(), QString("Editor colors in dark mode"));

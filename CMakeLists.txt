@@ -1,10 +1,11 @@
 cmake_minimum_required(VERSION 3.16)
-project(chrono-text VERSION 0.0.32 LANGUAGES CXX)
+project(chrono-text VERSION 0.0.33 LANGUAGES CXX)
 
 # --- Version ------------------------------------------------------------
-# CMakeLists.txt 0.0.32
+# CMakeLists.txt 0.0.33
 
 # --- Version history ----------------------------------------------------
+# v0.0.33: The Localization section; test_localization
 # v0.0.32: The Appearance section; test_settings_appearance
 # v0.0.31: The Keyboard shortcuts section; test_keyboard_shortcuts
 # v0.0.30: Outlines of buttons above 100%; the default language
@@ -116,6 +117,8 @@ add_library(chrono_text_core STATIC
     src/shared/sections_window/pages/c_key_question.cpp
     src/shared/sections_window/pages/c_keyboard_shortcuts_section.cpp
     src/keyboard_commands.cpp
+    src/shared/localization/c_localization.cpp
+    src/shared/sections_window/pages/c_localization_section.cpp
     src/appearance_section.cpp
     src/preferences.cpp
     src/menus/settings_menu.cpp
@@ -277,6 +280,12 @@ target_compile_options(test_settings_appearance PRIVATE -Wall -Wextra -Wpedantic
 target_link_libraries(test_settings_appearance PRIVATE chrono_text_core Qt6::Test)
 add_test(NAME test_settings_appearance COMMAND test_settings_appearance)
 set_tests_properties(test_settings_appearance PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+
+add_executable(test_localization tests/test_localization.cpp)
+target_compile_options(test_localization PRIVATE -Wall -Wextra -Wpedantic)
+target_link_libraries(test_localization PRIVATE chrono_text_core Qt6::Test)
+add_test(NAME test_localization COMMAND test_localization)
+set_tests_properties(test_localization PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
 
 add_executable(test_eol_conversion tests/test_eol_conversion.cpp)
 target_compile_options(test_eol_conversion PRIVATE -Wall -Wextra -Wpedantic)
