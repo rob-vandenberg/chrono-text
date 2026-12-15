@@ -21,12 +21,14 @@
 #include <QString>
 #include <QStringList>
 
+#include <map>
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// languages.h 0.0.16
+// languages.h 0.0.20
 
 // --- Version history ----------------------------------------------------
+// v0.0.20: The keyword lists
 // v0.0.16: Initial release
 
 namespace chrono_text {
@@ -53,11 +55,16 @@ QString longName(const QString &name);
 struct Extensions {
     QString name;
     QStringList extensions;
+    // The keyword lists by their names (instre1, type1, substyle1 and so on).
+    std::map<QString, QString> keywords;
 };
 // The languages of langs.xml: the user's own copy in the settings folder when it has any, else the shipped one.
 const std::vector<Extensions> &extensionsFromFile();
 // The languages of one langs.xml file; empty when it cannot be read.
 std::vector<Extensions> readExtensions(const QString &file);
+
+// The words of one keyword list of a language in langs.xml; empty when it has none.
+QString keywords(const QString &language, const QString &list);
 
 // The language of a file, recognised by its extension, its name, then its first line (description 02b section 3).
 QString recognise(const QString &path, const QByteArray &text);

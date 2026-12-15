@@ -1,0 +1,197 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+//
+// Chrono Text, a text editor for Linux.
+// Copyright (C) 2026 Rob Vandenberg <RobVandenberg64@gmail.com>
+//
+// This program is free software: you can redistribute it and/or modify it
+// under the terms of the GNU Affero General Public License version 3 as
+// published by the Free Software Foundation.
+//
+// This program is distributed in the hope that it will be useful, but
+// WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU Affero
+// General Public License for more details.
+//
+// You should have received a copy of the GNU Affero General Public License
+// along with this program. If not, see <https://www.gnu.org/licenses/>.
+
+
+#include "documents/text_styler.h"
+
+#include "documents/document.h"
+#include "documents/document_tabs.h"
+#include "documents/languages.h"
+#include "documents/lexer_setup.h"
+
+#include <ILexer.h>
+#include <Lexilla.h>
+#include <ScintillaEditBase.h>
+#include <Scintilla.h>
+
+#include <QFontDatabase>
+
+#include <algorithm>
+#include <array>
+
+// --- Version ------------------------------------------------------------
+// text_styler.cpp 0.0.20
+
+// --- Version history ----------------------------------------------------
+// v0.0.20: Initial release
+
+namespace chrono_text {
+
+namespace {
+
+constexpr int defaultStyle = STYLE_DEFAULT;
+// The global styles that are Scintilla styles (03 section 3.4): line numbers, brace highlight, bad brace, indent guide.
+constexpr std::array<int, 4> numberedGlobals{STYLE_LINENUMBER, STYLE_BRACELIGHT, STYLE_BRACEBAD, STYLE_INDENTGUIDE};
+constexpr int boldBit = 1;
+constexpr int italicBit = 2;
+constexpr int underlineBit = 4;
+
+// Scintilla wants blue-green-red.
+Scintilla::sptr_t scintillaColour(const QColor &colour)
+{
+    return colour.red() | (colour.green() << 8) | (colour.blue() << 16);
+}
+
+void applyStyle(ScintillaEditBase *area, int id, const ThemeStyle &style)
+{
+    const auto number = static_cast<Scintilla::uptr_t>(id);
+    if (style.foreground)
+        area->send(SCI_STYLESETFORE, number, scintillaColour(*style.foreground));
+    if (style.background)
+        area->send(SCI_STYLESETBACK, number, scintillaColour(*style.background));
+    if (!style.fontName.isEmpty()) {
+        const QByteArray font = availableFont(style.fontName).toUtf8();
+        area->send(SCI_STYLESETFONT, number, reinterpret_cast<Scintilla::sptr_t>(font.constData()));
+    }
+    if (style.fontStyle) {
+        area->send(SCI_STYLESETBOLD, number, (*style.fontStyle & boldBit) != 0);
+        area->send(SCI_STYLESETITALIC, number, (*style.fontStyle & italicBit) != 0);
+        area->send(SCI_STYLESETUNDERLINE, number, (*style.fontStyle & underlineBit) != 0);
+    }
+    if (style.fontSize && *style.fontSize > 0)
+        area->send(SCI_STYLESETSIZE, number, *style.fontSize);
+}
+
+// The words of a keyword list: those of langs.xml, then the theme's extra words for it (03 section 4.1).
+QByteArray wordsOf(const TextTheme &theme, const QString &language, const QString &list)
+{
+    QString words = languages::keywords(language, list);
+    if (const LexerTheme *lexer = theme.lexer(language)) {
+        for (const ThemeStyle &style : lexer->styles) {
+            if (style.keywordClass == list && !style.extraWords.isEmpty())
+                words += QLatin1Char(' ') + style.extraWords;
+        }
+    }
+    return words.trimmed().toUtf8();
+}
+
+void setLexer(ScintillaEditBase *area, const TextTheme &theme, const LexerSetup &setup)
+{
+    Scintilla::ILexer5 *lexer = setup.lexer.isEmpty() ? nullptr : CreateLexer(setup.lexer.toUtf8().constData());
+    area->send(SCI_SETILEXER, 0, reinterpret_cast<Scintilla::sptr_t>(lexer));
+    if (lexer == nullptr)
+        return;
+    for (const auto &[name, value] : setup.properties)
+        area->send(SCI_SETPROPERTY, reinterpret_cast<Scintilla::uptr_t>(name.toUtf8().constData()),
+                   reinterpret_cast<Scintilla::sptr_t>(value.toUtf8().constData()));
+    for (const KeywordSource &source : setup.keywords) {
+        const QByteArray words = wordsOf(theme, source.language, source.list);
+        area->send(SCI_SETKEYWORDS, static_cast<Scintilla::uptr_t>(source.wordList), reinterpret_cast<Scintilla::sptr_t>(words.constData()));
+    }
+    // Sub-styles (03 section 4.3): allocated in order, the theme's style 128 being the first.
+    area->send(SCI_FREESUBSTYLES);
+    QByteArray bases(256, '\0');
+    bases.resize(static_cast<qsizetype>(area->send(SCI_GETSUBSTYLEBASES, 0, reinterpret_cast<Scintilla::sptr_t>(bases.data()))));
+    for (const SubstyleSource &source : setup.substyles) {
+        if (!bases.contains(static_cast<char>(source.baseStyle)))
+            continue;
+        const auto count = static_cast<Scintilla::sptr_t>(source.lists.size());
+        const auto first = area->send(SCI_ALLOCATESUBSTYLES, static_cast<Scintilla::uptr_t>(source.baseStyle), count);
+        for (Scintilla::sptr_t index = 0; first >= 0 && index < count; ++index) {
+            const QByteArray words = wordsOf(theme, source.language, source.lists[static_cast<std::size_t>(index)]);
+            area->send(SCI_SETIDENTIFIERS, static_cast<Scintilla::uptr_t>(first + index), reinterpret_cast<Scintilla::sptr_t>(words.constData()));
+        }
+    }
+}
+
+} // namespace
+
+QString availableFont(const QString &name)
+{
+    static const QStringList families = QFontDatabase::families();
+    return families.contains(name, Qt::CaseInsensitive) ? name : QStringLiteral("Noto Sans Mono");
+}
+
+void applyTextTheme(ScintillaEditBase *area, const TextTheme &theme, const QString &language)
+{
+    // 1 and 2: the Default Style, then every style reset to it.
+    if (const ThemeStyle *base = theme.global(QStringLiteral("Default Style"))) {
+        ThemeStyle complete = *base;
+        if (complete.fontName.isEmpty())
+            complete.fontName = QStringLiteral("Noto Sans Mono");
+        complete.fontStyle = complete.fontStyle.value_or(0);
+        applyStyle(area, defaultStyle, complete);
+    }
+    area->send(SCI_STYLECLEARALL);
+    // 3: the language's lexer, keywords and styles, in file order.
+    const LexerSetup setup = lexerSetup(language);
+    setLexer(area, theme, setup);
+    if (!setup.lexer.isEmpty()) {
+        if (const LexerTheme *lexer = theme.lexer(language)) {
+            for (const ThemeStyle &style : lexer->styles)
+                applyStyle(area, style.id, style);
+        }
+        for (const int style : setup.filledStyles)
+            area->send(SCI_STYLESETEOLFILLED, static_cast<Scintilla::uptr_t>(style), 1);
+    }
+    // 4: the global styles that are Scintilla styles.
+    for (const ThemeStyle &style : theme.globals) {
+        if (std::find(numberedGlobals.begin(), numberedGlobals.end(), style.id) != numberedGlobals.end())
+            applyStyle(area, style.id, style);
+    }
+    // 6: the lexer colours the text as it is drawn, a screen at a time, so a very large file opens without a wait.
+}
+
+TextStyler::TextStyler(DocumentTabs *tabs, const QString &themeName)
+    : QObject(tabs)
+    , m_tabs(tabs)
+    , m_theme(text_themes::load(themeName))
+{
+    connect(m_tabs, &DocumentTabs::documentAdded, this, &TextStyler::style);
+    connect(m_tabs, &DocumentTabs::documentChanged, this, [this](Document *document) {
+        const auto applied = m_applied.find(document);
+        if (applied == m_applied.end() || applied->second != document->language())
+            style(document);
+    });
+    // Closed tabs are forgotten.
+    connect(m_tabs, &DocumentTabs::arrangementChanged, this, [this] {
+        const std::vector<Document *> open = m_tabs->documents();
+        std::erase_if(m_applied, [&open](const auto &entry) { return std::find(open.begin(), open.end(), entry.first) == open.end(); });
+    });
+    for (Document *document : m_tabs->documents())
+        style(document);
+}
+
+const TextTheme &TextStyler::theme() const
+{
+    return m_theme;
+}
+
+void TextStyler::setTheme(const QString &themeName)
+{
+    m_theme = text_themes::load(themeName);
+    for (Document *document : m_tabs->documents())
+        style(document);
+}
+
+void TextStyler::style(Document *document)
+{
+    m_applied[document] = document->language();
+    applyTextTheme(document->textArea(), m_theme, document->language());
+}
+
+} // namespace chrono_text

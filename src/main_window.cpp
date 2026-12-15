@@ -21,6 +21,7 @@
 #include "documents/encoding_menu.h"
 #include "documents/document_status_bar.h"
 #include "documents/language_menu.h"
+#include "documents/text_styler.h"
 
 #include <ScintillaEditBase.h>
 #include <Scintilla.h>
@@ -35,9 +36,10 @@
 #include <QTimer>
 
 // --- Version ------------------------------------------------------------
-// main_window.cpp 0.0.16
+// main_window.cpp 0.0.20
 
 // --- Version history ----------------------------------------------------
+// v0.0.20: The text is coloured by the theme
 // v0.0.16: The Language menu
 // v0.0.15: The status bar
 // v0.0.14: The Encoding menu works
@@ -69,6 +71,8 @@ MainWindow::MainWindow(QSettings *settings, const QString &backupFolder, QWidget
             [this] { QTimer::singleShot(0, m_files, &chrono_text::FileCommands::checkCurrentOnDisk); });
     connect(m_files, &chrono_text::FileCommands::fileClosed, m_recent, &chrono_text::RecentFiles::add);
     connect(m_files, &chrono_text::FileCommands::fileOpened, m_recent, &chrono_text::RecentFiles::remove);
+    // Every tab is coloured by the theme, from its first moment.
+    m_styler = new chrono_text::TextStyler(m_tabs, chrono_text::text_themes::lightDefault);
     // The tabs of the last time, unsaved changes included (decision 12); else one new tab.
     if (!backupFolder.isEmpty())
         m_session = new chrono_text::SessionStore(m_tabs, backupFolder, this);
@@ -148,6 +152,11 @@ chrono_text::DocumentStatusBar *MainWindow::documentStatusBar() const
 chrono_text::LanguageMenu *MainWindow::languageMenuItems() const
 {
     return m_languageMenu;
+}
+
+chrono_text::TextStyler *MainWindow::textStyler() const
+{
+    return m_styler;
 }
 
 void MainWindow::changeEvent(QEvent *event)

@@ -1,10 +1,11 @@
 cmake_minimum_required(VERSION 3.16)
-project(chrono-text VERSION 0.0.19 LANGUAGES CXX)
+project(chrono-text VERSION 0.0.20 LANGUAGES CXX)
 
 # --- Version ------------------------------------------------------------
-# CMakeLists.txt 0.0.19
+# CMakeLists.txt 0.0.20
 
 # --- Version history ----------------------------------------------------
+# v0.0.20: The text coloured by the theme
 # v0.0.19: The theme files and their reading
 # v0.0.18: The container build copies data/
 # v0.0.17: An opened file replaces a lone unchanged new tab
@@ -85,6 +86,8 @@ add_library(chrono_text_core STATIC
     src/documents/document_status_bar.cpp
     src/documents/languages.cpp
     src/documents/text_theme.cpp
+    src/documents/lexer_setup.cpp
+    src/documents/text_styler.cpp
     src/documents/language_menu.cpp
     src/menus/language_menu.cpp
     src/menus/file_menu.cpp
@@ -196,3 +199,9 @@ target_compile_definitions(test_text_theme PRIVATE CHRONO_TEXT_DATA="${CMAKE_CUR
     CHRONO_TEXT_NAME_PATTERNS="${CHRONO_TEXT_NAME_PATTERNS}")
 add_test(NAME test_text_theme COMMAND test_text_theme)
 set_tests_properties(test_text_theme PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+
+add_executable(test_text_styler tests/test_text_styler.cpp)
+target_compile_options(test_text_styler PRIVATE -Wall -Wextra -Wpedantic)
+target_link_libraries(test_text_styler PRIVATE chrono_text_core Qt6::Test)
+add_test(NAME test_text_styler COMMAND test_text_styler)
+set_tests_properties(test_text_styler PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")

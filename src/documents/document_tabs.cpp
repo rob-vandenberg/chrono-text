@@ -32,9 +32,10 @@
 #include <QVBoxLayout>
 
 // --- Version ------------------------------------------------------------
-// document_tabs.cpp 0.0.13
+// document_tabs.cpp 0.0.20
 
 // --- Version history ----------------------------------------------------
+// v0.0.20: The documentAdded signal
 // v0.0.13: Tells when a tab is added, removed or moved
 // v0.0.11: Initial release
 
@@ -104,6 +105,7 @@ Document *DocumentTabs::createDocument()
 
 void DocumentTabs::append(Document *document)
 {
+    emit documentAdded(document);
     m_stack->addWidget(document->textArea());
     const int index = m_tabBar->addTab(QString());
     m_tabBar->setTabData(index, QVariant::fromValue(static_cast<QObject *>(document)));

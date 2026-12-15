@@ -173,7 +173,7 @@ to 4), and the owner's decisions.
     the language field takes the rest.
 14. Languages (description 02b; decision 19). The program ships the reference program's `langs.xml` unchanged
     and reads it for the languages' extensions; a user's own copy in `~/.config/chrono-text/langs.xml` is read in its
-    place. Until the colours come (step 3) every language shows as plain text (Q-B).
+    place. The languages are coloured by the theme (item 18).
 15. The Language menu, after Encoding: "None (Normal Text)", then the languages in letter submenus A to V (KIXtart, XML
     and YAML as single items), then the User Defined Language part, greyed until step 10. The current tab's language
     has the radio mark; choosing one gives the tab that language and shows its long name in the status bar, and the
@@ -190,6 +190,15 @@ to 4), and the owner's decisions.
     and own themes in `~/.config/chrono-text/themes/`, win over the shipped files of the same name; a file that
     cannot be read falls back to the shipped one. The light-mode theme is `stylers.xml`, the dark-mode theme
     `DarkModeDefault.xml`.
+18. Colouring (description 03 sections 3, 4 and 6). Every tab is coloured by the theme when it is added and whenever
+    its language changes: the Default Style (colours, font, size, font style), every style reset to it, then the
+    language's Lexilla lexer with its keyword lists (02b section 5 and 03 section 4.2, each with the theme's extra
+    words), its sub-styles (the theme's style 128 the first) and its lexer properties, then the language's styles in
+    file order, then the global styles line numbers, brace highlight, bad brace and indent guide. Normal Text, MS-DOS
+    Style and a language without styles in the theme keep the Default Style everywhere. Objective-C uses the C++ lexer
+    with lists 0 to 3. A font the system lacks (the default theme's Courier New, the dark theme's Consolas) becomes
+    Noto Sans Mono; sizes are points, and Zoom scales on top. Until light and dark are followed, the light-mode theme
+    is used.
 
 ### Keys of the text area
 

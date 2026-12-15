@@ -25,9 +25,10 @@
 class QStackedWidget;
 
 // --- Version ------------------------------------------------------------
-// document_tabs.h 0.0.13
+// document_tabs.h 0.0.20
 
 // --- Version history ----------------------------------------------------
+// v0.0.20: The documentAdded signal
 // v0.0.13: The signal arrangementChanged
 // v0.0.11: Initial release
 
@@ -61,6 +62,8 @@ public:
     DocumentTabBar *tabBar() const;
 
 signals:
+    // A document's tab was added.
+    void documentAdded(chrono_text::Document *document);
     void currentChanged(chrono_text::Document *document);
     // The name, path, pin or unsaved state of a document changed.
     void documentChanged(chrono_text::Document *document);

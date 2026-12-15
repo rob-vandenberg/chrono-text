@@ -97,3 +97,8 @@ The packages build again: the container build copies the `data` folder with `lan
 ## 0.0.19 (15 December 2026)
 
 Themes, stage 1: the program ships the 23 theme files and reads their format; the user's own theme files win.
+
+## 0.0.20 (15 December 2026)
+
+Themes, stage 2: the text is coloured by the theme, with each language's lexer, keywords (plus the theme's extra
+words), sub-styles and properties; missing fonts become Noto Sans Mono.

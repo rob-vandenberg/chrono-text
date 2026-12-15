@@ -71,3 +71,6 @@ C++20, Qt 6 Widgets, built with CMake.
     into its languages' styles and global styles, and finds a theme by name, the user's own file first.
     `tests/test_text_theme.cpp` also checks, when the build is configured with a patterns file
     (`CHRONO_TEXT_NAME_PATTERNS`), that the shipped data files hold none of those names outside the root element.
+22. Colouring: `src/documents/lexer_setup.*` says per language which Lexilla lexer, keyword lists, sub-styles and
+    properties it gets; `text_styler.*` applies a theme to a text area in the order of description 03 section 3, and
+    its `TextStyler` keeps every tab coloured (on `DocumentTabs::documentAdded` and on a changed language).

@@ -25,9 +25,10 @@
 #include <QXmlStreamReader>
 
 // --- Version ------------------------------------------------------------
-// languages.cpp 0.0.16
+// languages.cpp 0.0.20
 
 // --- Version history ----------------------------------------------------
+// v0.0.20: The keyword lists
 // v0.0.16: Initial release
 
 namespace chrono_text::languages {
@@ -208,13 +209,22 @@ std::vector<Extensions> readExtensions(const QString &file)
     if (!input.open(QIODevice::ReadOnly))
         return result;
     QXmlStreamReader reader(&input);
+    bool inLanguage = false;
     while (!reader.atEnd()) {
         reader.readNext();
-        if (reader.isStartElement() && reader.name() == QStringLiteral("Language")) {
+        if (reader.isEndElement() && reader.name() == QStringLiteral("Language"))
+            inLanguage = false;
+        if (!reader.isStartElement())
+            continue;
+        if (reader.name() == QStringLiteral("Language")) {
             const QString name = reader.attributes().value(QStringLiteral("name")).toString();
             const QString extensions = reader.attributes().value(QStringLiteral("ext")).toString().toLower();
-            if (!name.isEmpty())
-                result.push_back({name, extensions.split(QLatin1Char(' '), Qt::SkipEmptyParts)});
+            inLanguage = !name.isEmpty();
+            if (inLanguage)
+                result.push_back({name, extensions.split(QLatin1Char(' '), Qt::SkipEmptyParts), {}});
+        } else if (reader.name() == QStringLiteral("Keywords") && inLanguage) {
+            const QString list = reader.attributes().value(QStringLiteral("name")).toString();
+            result.back().keywords[list] = reader.readElementText().simplified();
         }
     }
     if (reader.hasError())
@@ -230,6 +240,17 @@ const std::vector<Extensions> &extensionsFromFile()
         return read.empty() ? readExtensions(QStringLiteral(":/data/langs.xml")) : read;
     }();
     return extensions;
+}
+
+QString keywords(const QString &language, const QString &list)
+{
+    for (const Extensions &entry : extensionsFromFile()) {
+        if (entry.name == language) {
+            const auto found = entry.keywords.find(list);
+            return found == entry.keywords.end() ? QString() : found->second;
+        }
+    }
+    return QString();
 }
 
 QString recognise(const QString &path, const QByteArray &text)
