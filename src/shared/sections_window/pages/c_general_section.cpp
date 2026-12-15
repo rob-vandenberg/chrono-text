@@ -36,9 +36,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// c_general_section.cpp 0.0.35
+// c_general_section.cpp 0.0.37
 
 // --- Version history ----------------------------------------------------
+// v0.0.37: stepScale
 // v0.0.35: Only the arrow keys move the slider of the UI scaling
 // v0.0.34: The percentage is no part of a search
 // v0.0.32: Each program hands in the text of its factory reset warning
@@ -209,6 +210,16 @@ QLabel *CGeneralSection::scaleText() const
 QPushButton *CGeneralSection::factoryResetButton() const
 {
     return m_reset;
+}
+
+void CGeneralSection::stepScale(int direction)
+{
+    Values values = inUse();
+    values.scale = direction == 0 ? standardScale : std::clamp(values.scale + direction * step, smallestScale, largestScale);
+    if (values == inUse())
+        return;
+    use(values);
+    emit changed();
 }
 
 void CGeneralSection::changeEvent(QEvent *event)

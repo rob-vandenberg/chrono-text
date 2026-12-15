@@ -29,9 +29,10 @@ class QPushButton;
 class QSlider;
 
 // --- Version ------------------------------------------------------------
-// c_general_section.h 0.0.32
+// c_general_section.h 0.0.37
 
 // --- Version history ----------------------------------------------------
+// v0.0.37: stepScale
 // v0.0.32: Each program hands in the text of its factory reset warning
 // v0.0.29: Initial release
 
@@ -87,6 +88,9 @@ public:
     QSlider *scaleSlider() const;        // in steps of 5%: 10 is 50%, 40 is 200%
     QLabel *scaleText() const;
     QPushButton *factoryResetButton() const;
+
+    // For a program with keys for the UI scaling: what the slider does, one step down (-1) or up (1), or back to 100% (0).
+    void stepScale(int direction);
 
 protected:
     void changeEvent(QEvent *event) override;

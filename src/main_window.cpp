@@ -3,6 +3,7 @@
 #include "appearance_section.h"
 #include "c_about_box.h"
 #include "license_file.h"
+#include "menu_bar_keys.h"
 #include "menu_builder.h"
 #include "scale_keys.h"
 #include "settings/program_scale.h"
@@ -43,9 +44,10 @@
 #include <QTimer>
 
 // --- Version ------------------------------------------------------------
-// main_window.cpp 0.0.36
+// main_window.cpp 0.0.37
 
 // --- Version history ----------------------------------------------------
+// v0.0.37: Alt and the menu bar
 // v0.0.36: keyboardCommands() gives the commands themselves
 // v0.0.32: The kept themes of the text
 // v0.0.31: Every working command can have a key
@@ -111,6 +113,7 @@ MainWindow::MainWindow(QSettings *settings, const QString &backupFolder, QWidget
     m_beginEndSelect = new chrono_text::BeginEndSelect(m_tabs, actionFor(Command::BeginEndSelect), actionFor(Command::BeginEndSelectColumn), this);
     m_encodingMenu = new chrono_text::EncodingMenu(menuBar(), m_tabs, new chrono_text::EncodingCommands(m_files, this));
     m_keyboardCommands = new chrono_text::KeyboardCommands(menuBar(), addScaleKeys(this, m_settings), m_settings);
+    new chrono_text::MenuBarKeys(menuBar(), *m_keyboardCommands);
     textArea()->setFocus();
     // The smallest content of the main window (application-requirements.md, section 2.3 item 7), scaled.
     constexpr int smallestWidth = 320;

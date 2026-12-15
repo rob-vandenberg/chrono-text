@@ -25,6 +25,7 @@
 #include "settings/theme_painter.h"
 
 #include <QApplication>
+#include <QHash>
 #include <QPainter>
 #include <QStyleHints>
 #include <QStyleOption>
@@ -34,9 +35,10 @@
 #include <QWidget>
 
 // --- Version ------------------------------------------------------------
-// scaled_style.cpp 0.0.9
+// scaled_style.cpp 0.0.37
 
 // --- Version history ----------------------------------------------------
+// v0.0.37: setStyleHintAnswer and setTabColour
 // v0.0.9: CHANGED FROM THE SHARED COPY: the room around a menu bar item and a menu row is measured at 100% and
 //         scaled once, like every other control (CT_MenuBarItem and CT_MenuItem left isMeasuredDirectly); a menu
 //         row's icon column and shortcut column, which Qt measures at the real size, are reduced to 100% while the
@@ -612,11 +614,43 @@ QStyle::SubControl ScaledStyle::hitTestComplexControl(ComplexControl control, co
     return QProxyStyle::hitTestComplexControl(control, option, (QPointF(position) / factor).toPoint(), widget);
 }
 
+namespace {
+
+StyleHintAnswer& hintAnswer()
+{
+    static StyleHintAnswer answer;
+    return answer;
+}
+
+QHash<const QObject*, TabColour>& tabColours()
+{
+    static QHash<const QObject*, TabColour> colours;
+    return colours;
+}
+
+} // namespace
+
+void setStyleHintAnswer(StyleHintAnswer answer)
+{
+    hintAnswer() = std::move(answer);
+}
+
+void setTabColour(const QWidget* tabBar, TabColour colour)
+{
+    tabColours().insert(tabBar, std::move(colour));
+    QObject::connect(tabBar, &QObject::destroyed, tabBar, [tabBar] { tabColours().remove(tabBar); });
+}
+
 int ScaledStyle::styleHint(StyleHint hint, const QStyleOption* option, const QWidget* widget,
                            QStyleHintReturn* returnData) const
 {
     if (hint == SH_ComboBox_Popup) {
         return 0;
+    }
+    if (hintAnswer()) {
+        if (const std::optional<int> answer = hintAnswer()(hint, widget)) {
+            return *answer;
+        }
     }
     return QProxyStyle::styleHint(hint, option, widget, returnData);
 }
@@ -640,6 +674,30 @@ void ScaledStyle::drawPrimitive(PrimitiveElement element, const QStyleOption* op
 
 void ScaledStyle::drawControl(ControlElement element, const QStyleOption* option, QPainter* painter,
                               const QWidget* widget) const
+{
+    // The name chosen with the keyboard looks as that of an open menu: the style itself shows only the open one. In a
+    // program that decides the hints of its menus itself.
+    QStyleOptionMenuItem chosen;
+    if (const auto* name = qstyleoption_cast<const QStyleOptionMenuItem*>(option);
+        element == CE_MenuBarItem && name != nullptr && hintAnswer() && widget != nullptr && widget->hasFocus()
+        && (name->state & State_Selected) != 0) {
+        chosen = *name;
+        chosen.state |= State_Sunken;
+        option = &chosen;
+    }
+    drawStyledControl(element, option, painter, widget);
+    if (element != CE_TabBarTabShape || !tabColours().contains(widget)) {
+        return;
+    }
+    const QColor colour = tabColours().value(widget)((option->state & State_Selected) != 0);
+    if (colour.isValid()) {
+        const int outline = std::max(1, qRound(scaleFactor()));
+        painter->fillRect(option->rect.adjusted(outline, outline, -outline, 0), colour);
+    }
+}
+
+void ScaledStyle::drawStyledControl(ControlElement element, const QStyleOption* option, QPainter* painter,
+                                    const QWidget* widget) const
 {
     // The View menu's Only ticks one or two steps in, drawn by this style so they keep the outlined tick boxes.
     QStyleOptionMenuItem indented;

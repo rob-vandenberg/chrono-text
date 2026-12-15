@@ -185,3 +185,9 @@ currency position stand in one row.
 Keyboard shortcuts is divided over sub-sections by menu. The Settings window has keys of its own, which the user can
 change, for its search field and for the previous and next section; the sidebar has the focus after them, and Tab follows
 the screen. Preferences... has the key Ctrl+,.
+
+## 0.0.37 (15 December 2026)
+
+Alt goes to the menu bar and back, and the menus' letters are underlined only then. The menu "?" is named Help. The
+current tab has its own background. In the Settings window the page starts level with the search field, and the keys of
+the UI scaling work there too.

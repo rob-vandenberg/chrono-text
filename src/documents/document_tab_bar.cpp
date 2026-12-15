@@ -19,14 +19,17 @@
 #include "documents/document_tab_bar.h"
 
 #include "settings/program_scale.h"
+#include "settings/scaled_style.h"
+#include "settings/theme.h"
 
 #include <QPainter>
 #include <QPalette>
 
 // --- Version ------------------------------------------------------------
-// document_tab_bar.cpp 0.0.11
+// document_tab_bar.cpp 0.0.37
 
 // --- Version history ----------------------------------------------------
+// v0.0.37: The tab in front has its own background
 // v0.0.11: Initial release
 
 namespace chrono_text {
@@ -47,6 +50,12 @@ DocumentTabBar::DocumentTabBar(QWidget *parent)
     setUsesScrollButtons(true);
     setElideMode(Qt::ElideNone);
     setSelectionBehaviorOnRemove(QTabBar::SelectRightTab);
+    // The tab in front stands out (the owner, decisions 64 and 65).
+    setTabColour(this, [](bool isChosen) {
+        if (usesDarkColours())
+            return isChosen ? themeColour(ThemeColour::Midlight) : QColor();
+        return themeColour(isChosen ? ThemeColour::Base : ThemeColour::Window);
+    });
 }
 
 void DocumentTabBar::paintEvent(QPaintEvent *event)

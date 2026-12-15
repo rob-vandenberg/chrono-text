@@ -36,9 +36,10 @@ class QSettings;
 class QStackedWidget;
 
 // --- Version ------------------------------------------------------------
-// c_sections_window.h 0.0.36
+// c_sections_window.h 0.0.37
 
 // --- Version history ----------------------------------------------------
+// v0.0.37: The page starts level with the search field
 // v0.0.36: The keys to the search field and the sections, with their focus; the order of Tab; an exact match opens first
 // v0.0.34: A search field, for a window that switches it on
 // v0.0.29: In no namespace; the scaling, colours, icons and window place come from CWindowLook
@@ -72,7 +73,7 @@ public:
     void step(int step);
     QWidget *page(int section) const;
 
-    // Adds a search field above the list, as wide as it. Typing leaves the sections that match, opens the first and
+    // Adds a search field above the list, as wide as it; the page starts level with it. Typing leaves the sections that match, opens the first and
     // marks the matching words on its page; it changes nothing else. Emptying the field brings every section back.
     void enableSearch();
     CSearchField *searchField() const;  // null without enableSearch()
@@ -95,8 +96,6 @@ signals:
 protected:
     // The smallest content on the screen at the scaling in use; never larger than the screen has room for.
     virtual QSize smallestContent() const;
-    // The room of the search field with the gap under it; 0 without one.
-    int searchHeight() const;
     void showEvent(QShowEvent *event) override;
     bool eventFilter(QObject *watched, QEvent *event) override;
     // Tab: the search field, the list, the fields of the open page as they stand on the screen, and the buttons.

@@ -3,9 +3,10 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// menu_table.h 0.0.29
+// menu_table.h 0.0.37
 
 // --- Version history ----------------------------------------------------
+// v0.0.37: The name of a menu in the settings
 // v0.0.29: Preferences...
 // v0.0.26: Column Editor...
 // v0.0.25: Begin/End Select, in Column Mode, and Column Mode...
@@ -70,4 +71,5 @@ struct MenuLine {
 struct MenuDefinition {
     const char *title;
     std::vector<MenuLine> lines;
+    const char *savedName = nullptr;  // in the keys the settings keep, when it is not the title
 };

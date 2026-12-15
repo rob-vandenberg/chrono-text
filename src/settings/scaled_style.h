@@ -17,12 +17,17 @@
 
 #pragma once
 
+#include <QColor>
 #include <QProxyStyle>
 
+#include <functional>
+#include <optional>
+
 // --- Version ------------------------------------------------------------
-// scaled_style.h 0.0.6
+// scaled_style.h 0.0.37
 
 // --- Version history ----------------------------------------------------
+// v0.0.37: setStyleHintAnswer and setTabColour
 // v0.0.6: Copied from Chrono IP Scanner 1.5.160
 
 class QStyleOptionSlider;
@@ -69,6 +74,8 @@ public:
                        const QWidget* widget = nullptr) const override;
 
 private:
+    void drawStyledControl(ControlElement element, const QStyleOption* option, QPainter* painter,
+                           const QWidget* widget) const;
     // A slider grows until its handle fits inside it.
     QSize roomForTheHandle(const QStyleOptionSlider& slider, QSize size, const QWidget* widget) const;
     // A part of a scroll bar of section 2.6, at its real size: no arrows, the handle along the whole bar.
@@ -79,6 +86,15 @@ private:
     QSize scaledSizeFromContents(ContentsType type, const QStyleOption* option, const QSize& contents,
                                  const QWidget* widget) const;
 };
+
+// A program that decides some hints itself answers them here, before the style does: nothing when it leaves the hint to
+// the style. An empty function takes the answers away.
+using StyleHintAnswer = std::function<std::optional<int>(QStyle::StyleHint hint, const QWidget* widget)>;
+void setStyleHintAnswer(StyleHintAnswer answer);
+
+// The background of a tab of this bar, chosen or not; an invalid colour leaves the style's own. The outline stays.
+using TabColour = std::function<QColor(bool isChosen)>;
+void setTabColour(const QWidget* tabBar, TabColour colour);
 
 // While the style is asked at 100%, to be scaled as a whole afterwards.
 bool isMeasuringAtFullSize();

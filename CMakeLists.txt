@@ -1,10 +1,11 @@
 cmake_minimum_required(VERSION 3.16)
-project(chrono-text VERSION 0.0.36 LANGUAGES CXX)
+project(chrono-text VERSION 0.0.37 LANGUAGES CXX)
 
 # --- Version ------------------------------------------------------------
-# CMakeLists.txt 0.0.36
+# CMakeLists.txt 0.0.37
 
 # --- Version history ----------------------------------------------------
+# v0.0.37: MenuBarKeys; test_menu_keys
 # v0.0.36: CSectionKeys; test_settings_keys
 # v0.0.35: test_desktop_fonts
 # v0.0.34: The search field of the Settings window; test_settings_search
@@ -123,6 +124,7 @@ add_library(chrono_text_core STATIC
     src/shared/sections_window/pages/c_key_question.cpp
     src/shared/sections_window/pages/c_keyboard_shortcuts_section.cpp
     src/keyboard_commands.cpp
+    src/menu_bar_keys.cpp
     src/shared/localization/c_localization.cpp
     src/shared/sections_window/pages/c_localization_section.cpp
     src/appearance_section.cpp
@@ -304,6 +306,12 @@ target_compile_options(test_settings_keys PRIVATE -Wall -Wextra -Wpedantic)
 target_link_libraries(test_settings_keys PRIVATE chrono_text_core Qt6::Test)
 add_test(NAME test_settings_keys COMMAND test_settings_keys)
 set_tests_properties(test_settings_keys PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+
+add_executable(test_menu_keys tests/test_menu_keys.cpp)
+target_compile_options(test_menu_keys PRIVATE -Wall -Wextra -Wpedantic)
+target_link_libraries(test_menu_keys PRIVATE chrono_text_core Qt6::Test)
+add_test(NAME test_menu_keys COMMAND test_menu_keys)
+set_tests_properties(test_menu_keys PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
 
 # Its own platform theme stands in for a desktop with its own fonts: that needs Qt's platform headers.
 find_package(Qt6 REQUIRED COMPONENTS GuiPrivate)

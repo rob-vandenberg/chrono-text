@@ -1855,7 +1855,7 @@ msgstr ""
 
 #: ../src/menus/help_menu.cpp:11
 msgctxt "Menu|"
-msgid "?"
+msgid "Help"
 msgstr ""
 
 #: ../src/menus/help_menu.cpp:12

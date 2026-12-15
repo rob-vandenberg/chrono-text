@@ -32,9 +32,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// c_settings_window.cpp 0.0.36
+// c_settings_window.cpp 0.0.37
 
 // --- Version history ----------------------------------------------------
+// v0.0.37: The smallest height is without the search field
 // v0.0.36: The keys to the search field and the sections are handed in; a section can change its name
 // v0.0.34: The search field
 // v0.0.29: In no namespace; the scaling, colours, icons and window place come from CWindowLook
@@ -242,7 +243,7 @@ QSize CSettingsWindow::smallestContent() const
 {
     QSize smallest = CSectionsWindow::smallestContent();
     if (!m_sections.empty()) {
-        const int height = 2 * CWindowLook::scaledSize(edge) + searchHeight() + m_sections.front()->sizeHint().height()
+        const int height = 2 * CWindowLook::scaledSize(edge) + m_sections.front()->sizeHint().height()
                            + CWindowLook::scaledSize(aboveButtons) + m_buttons->sizeHint().height();
         smallest.setHeight(std::max(smallest.height(), height));
     }

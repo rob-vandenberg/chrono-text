@@ -16,9 +16,10 @@
 #include <QtTest>
 
 // --- Version ------------------------------------------------------------
-// test_main_window.cpp 0.0.31
+// test_main_window.cpp 0.0.37
 
 // --- Version history ----------------------------------------------------
+// v0.0.37: The menu Help
 // v0.0.31: Ctrl+Shift+Z is a key of Edit › Redo
 // v0.0.29: The Settings menu
 // v0.0.26: Column Editor... is enabled
@@ -142,7 +143,7 @@ void TestMainWindow::theMenuBarHoldsTheSixMenusInOrder()
     QStringList titles;
     for (QAction *action : topMenus(window))
         titles << action->text();
-    QCOMPARE(titles, QStringList({"&File", "&Edit", "&Search", "&View", "E&ncoding", "&Language", "Se&ttings", "?"}));
+    QCOMPARE(titles, QStringList({"&File", "&Edit", "&Search", "&View", "E&ncoding", "&Language", "Se&ttings", "Help"}));
     QCOMPARE(window.windowTitle(), QStringLiteral("new 1 - Chrono Text"));
 }
 

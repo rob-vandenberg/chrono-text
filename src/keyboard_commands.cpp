@@ -31,9 +31,10 @@
 #include <tuple>
 
 // --- Version ------------------------------------------------------------
-// keyboard_commands.cpp 0.0.36
+// keyboard_commands.cpp 0.0.37
 
 // --- Version history ----------------------------------------------------
+// v0.0.37: The UI scaling works in both windows
 // v0.0.36: The sub-sections, and the commands of the Settings window
 // v0.0.31: Initial release
 
@@ -57,6 +58,7 @@ const QStringList menuPlaces{QStringLiteral("File"), QStringLiteral("Edit"), QSt
 enum OtherPlace { TextAreaPlace = 6, SettingsPlace, RemainingPlace };
 
 const QString settingsMenuName = QStringLiteral("Settings");
+const QString scalingGroup = QStringLiteral("UI scaling/");
 const QString searchSettings = QStringLiteral("Settings window/Search settings");
 const QString previousSection = QStringLiteral("Settings window/Previous section");
 const QString nextSection = QStringLiteral("Settings window/Next section");
@@ -114,9 +116,10 @@ KeyboardCommands::KeyboardCommands(QMenuBar *menuBar, const QList<QAction *> &sc
     }
     for (QAction *action : scaleActions) {
         Entry entry;
-        entry.id = QStringLiteral("UI scaling/") + action->data().toString();
+        entry.id = scalingGroup + action->data().toString();
         entry.action = action;
         entry.defaults = action->shortcuts();
+        entry.isInSettingsWindow = true;
         entry.place = RemainingPlace;
         add(entry);
     }
@@ -128,7 +131,8 @@ KeyboardCommands::KeyboardCommands(QMenuBar *menuBar, const QList<QAction *> &sc
         Entry entry;
         entry.id = id;
         entry.name = name;
-        entry.isOfSettingsWindow = true;
+        entry.isInMainWindow = false;
+        entry.isInSettingsWindow = true;
         entry.defaults = defaults;
         entry.place = SettingsPlace;
         add(entry);
@@ -152,7 +156,7 @@ QList<CShortcutProgram::Action> KeyboardCommands::actions() const
 {
     QList<Action> all;
     for (const Entry &entry : m_entries) {
-        if (entry.isOfSettingsWindow) {
+        if (!entry.isInMainWindow) {
             all.append({entry.id, tr("Settings window"), tr(entry.name), tr("Settings")});
             continue;
         }
@@ -212,14 +216,14 @@ void KeyboardCommands::saveKeys()
 bool KeyboardCommands::isReserved(const QString &id, const QKeySequence &key) const
 {
     const Entry *entry = find(id);
-    return entry != nullptr && isReserved(*entry, key);
+    return entry != nullptr && (isReserved(*entry, key) || (entry->isInSettingsWindow && CSectionKeys::isReserved(key)));
 }
 
 bool KeyboardCommands::isReserved(const Entry &entry, const QKeySequence &key) const
 {
     if (key.isEmpty())
         return false;
-    if (entry.isOfSettingsWindow)
+    if (!entry.isInMainWindow)
         return CSectionKeys::isReserved(key);
     const Qt::KeyboardModifiers modifiers = key[0].keyboardModifiers();
     const bool isCharacter = key[0].key() < Qt::Key_Escape;
@@ -242,12 +246,29 @@ bool KeyboardCommands::mayShareKey(const QString &a, const QString &b) const
 {
     const Entry *first = find(a);
     const Entry *second = find(b);
-    return first != nullptr && second != nullptr && first->isOfSettingsWindow != second->isOfSettingsWindow;
+    return first != nullptr && second != nullptr && !(first->isInMainWindow && second->isInMainWindow)
+           && !(first->isInSettingsWindow && second->isInSettingsWindow);
 }
 
 CSectionKeys::Keys KeyboardCommands::settingsWindowKeys() const
 {
     return {keys(searchSettings), keys(previousSection), keys(nextSection)};
+}
+
+KeyboardCommands::ScaleKeys KeyboardCommands::settingsWindowScaleKeys() const
+{
+    const auto usable = [this](const QString &name) {
+        QList<QKeySequence> found = keys(scalingGroup + name);
+        found.removeIf([](const QKeySequence &key) { return CSectionKeys::isReserved(key); });
+        return found;
+    };
+    return {usable(QStringLiteral("Larger")), usable(QStringLiteral("Smaller")), usable(QStringLiteral("Back to 100%"))};
+}
+
+bool KeyboardCommands::isUsedInMainWindow(const QKeySequence &key) const
+{
+    return std::any_of(m_entries.cbegin(), m_entries.cend(),
+                       [&key](const Entry &entry) { return entry.isInMainWindow && entry.keys.contains(key); });
 }
 
 void KeyboardCommands::collect(QMenu *menu, QList<QMenu *> menus, const QString &path)
@@ -285,12 +306,10 @@ void KeyboardCommands::load()
         // The user's own keys first; a default, for example of a command that is new, never takes one of them.
         QList<QKeySequence> takenInMainWindow;
         QList<QKeySequence> takenInSettingsWindow;
-        const auto taken = [&](const Entry &entry) -> QList<QKeySequence> & {
-            return entry.isOfSettingsWindow ? takenInSettingsWindow : takenInMainWindow;
-        };
-        const auto isTaken = [this, &taken](const Entry &entry, const QKeySequence &key) {
-            const QList<QKeySequence> &keys = taken(entry);
-            return std::any_of(keys.cbegin(), keys.cend(), [this, &key](const QKeySequence &each) { return isSameKey(each, key); });
+        const auto isTaken = [&](const Entry &entry, const QKeySequence &key) {
+            const auto isKey = [this, &key](const QKeySequence &each) { return isSameKey(each, key); };
+            return (entry.isInMainWindow && std::any_of(takenInMainWindow.cbegin(), takenInMainWindow.cend(), isKey))
+                   || (entry.isInSettingsWindow && std::any_of(takenInSettingsWindow.cbegin(), takenInSettingsWindow.cend(), isKey));
         };
         std::vector<bool> isOwn(m_entries.size());
         for (std::size_t index = 0; index < m_entries.size(); ++index) {
@@ -303,7 +322,10 @@ void KeyboardCommands::load()
                 if (isTaken(entry, key) || isReserved(entry, key))
                     continue;
                 entry.keys.append(key);
-                taken(entry).append(key);
+                if (entry.isInMainWindow)
+                    takenInMainWindow.append(key);
+                if (entry.isInSettingsWindow)
+                    takenInSettingsWindow.append(key);
             }
         }
         for (std::size_t index = 0; index < m_entries.size(); ++index) {
@@ -320,7 +342,7 @@ void KeyboardCommands::apply()
     text_area_keys::Keys textArea;
     QList<QKeySequence> changed;
     for (const Entry &entry : m_entries) {
-        if (entry.isOfSettingsWindow)
+        if (!entry.isInMainWindow)
             continue;
         if (entry.action != nullptr)
             entry.action->setShortcuts(entry.keys);  // the menu shows the first

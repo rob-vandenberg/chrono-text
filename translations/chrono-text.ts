@@ -1880,7 +1880,7 @@
     </message>
     <message>
         <location filename="../src/menus/help_menu.cpp" line="+11"/>
-        <source>?</source>
+        <source>Help</source>
         <translation type="unfinished"></translation>
     </message>
     <message>

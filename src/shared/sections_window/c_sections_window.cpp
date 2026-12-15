@@ -36,9 +36,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// c_sections_window.cpp 0.0.36
+// c_sections_window.cpp 0.0.37
 
 // --- Version history ----------------------------------------------------
+// v0.0.37: The page starts level with the search field
 // v0.0.36: The keys to the search field and the sections, with their focus; the order of Tab; an exact match opens first
 // v0.0.34: A search field, for a window that switches it on; the list keeps the width of its longest name
 // v0.0.29: In no namespace; the scaling, colours, icons and window place come from CWindowLook
@@ -300,11 +301,6 @@ QSize CSectionsWindow::smallestContent() const
     return m_smallest * scaleFactor();
 }
 
-int CSectionsWindow::searchHeight() const
-{
-    return m_search == nullptr ? 0 : m_search->sizeHint().height() + CWindowLook::scaledSize(underSearch);
-}
-
 void CSectionsWindow::enableSearch()
 {
     if (m_search != nullptr)
@@ -314,7 +310,11 @@ void CSectionsWindow::enableSearch()
     m_nothing->setForegroundRole(QPalette::PlaceholderText);
     m_nothing->hide();
     m_layout->addWidget(m_search, SearchRow, 0);
-    m_layout->addWidget(m_nothing, SectionsRow, 1, Qt::AlignTop | Qt::AlignLeft);
+    // The search field's row is of the list's column only: the page starts at the top of the window.
+    constexpr int rows = SectionsRow - SearchRow + 1;
+    m_layout->removeWidget(m_pages);
+    m_layout->addWidget(m_pages, SearchRow, 1, rows, 1);
+    m_layout->addWidget(m_nothing, SearchRow, 1, rows, 1, Qt::AlignTop | Qt::AlignLeft);
     m_layout->setRowMinimumHeight(SearchGap, CWindowLook::scaledSize(underSearch));
     fitList();
     setTabOrder(m_search, m_list);

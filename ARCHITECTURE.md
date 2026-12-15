@@ -36,7 +36,7 @@ C++20, Qt 6 Widgets, built with CMake.
     local connection. All three copied from Chrono IP Scanner.
 13. `src/c_about_box.*` is the shared CAboutBox, copied unchanged; `src/license_file.*` finds the LICENSE it shows.
     `LICENSE` is the shared licence file of the Chrono programs, unchanged: one line per paragraph, for the About box;
-    `src/menus/help_menu.cpp` is the menu "?".
+    `src/menus/help_menu.cpp` is the menu Help; the settings keep its keys under its first name, "?" (`MenuDefinition::savedName`).
 14. `src/scale_keys.*` gives the main window the keys of the UI scaling, and stores the scale in `appearance/scale`.
 15. Documents (`src/documents/`): `document.*` is one open file or new file with its own text area;
     `document_tabs.*` holds them in a tab row (`document_tab_bar.*`, which marks the current tab) above a stack of
@@ -118,3 +118,6 @@ C++20, Qt 6 Widgets, built with CMake.
     section: an event filter of the whole program, because a key goes to the field with the focus first. The program
     hands in others with `CSectionsWindow::setKeys()`; Chrono Text does in `src/preferences.cpp`. The order of Tab is made
     from the places on the screen, in `CSectionsWindow::focusNextPrevChild()`.
+36. `src/menu_bar_keys.*` decides when Alt and F10 go to the menu bar and when the menus' letters are underlined; Qt's
+    menu bar moves the focus. It answers two hints of the style with `setStyleHintAnswer()` (`src/settings/scaled_style.*`),
+    which also takes the colours of the tabs (`setTabColour()`). A program that sets neither sees no change.

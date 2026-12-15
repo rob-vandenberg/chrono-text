@@ -39,9 +39,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_keyboard_shortcuts.cpp 0.0.36
+// test_keyboard_shortcuts.cpp 0.0.37
 
 // --- Version history ----------------------------------------------------
+// v0.0.37: The menu Help
 // v0.0.36: The sub-sections
 // v0.0.31: Initial release
 
@@ -172,7 +173,7 @@ void TestKeyboardShortcuts::everyWorkingCommandIsInTheListOnce()
     }
     // Not Search: none of its commands works yet.
     QCOMPARE(subSections, QStringList({"File", "Edit", "View", "Encoding", "Language", "Text area", "Settings", "Other"}));
-    QCOMPARE(groups, QStringList({"File", "Edit", "View", "Encoding", "Language", "Text area", "Settings menu", "Settings window", "?", "UI scaling"}));
+    QCOMPARE(groups, QStringList({"File", "Edit", "View", "Encoding", "Language", "Text area", "Settings menu", "Settings window", "Help", "UI scaling"}));
     QCOMPARE(names.value(save), QString("Save"));
     QCOMPARE(names.value("Edit/Convert Case to/UPPERCASE"), QString::fromUtf8("Convert Case to › UPPERCASE"));
     QCOMPARE(names.value(duplicate), QString("Duplicate the selection or the line"));

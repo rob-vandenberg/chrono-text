@@ -24,6 +24,7 @@
 #include "settings/program_scale.h"
 #include "shared/sections_window/c_search_field.h"
 #include "shared/sections_window/c_settings_window.h"
+#include "shared/sections_window/pages/c_general_section.h"
 #include "shared/sections_window/pages/c_keyboard_shortcuts_section.h"
 
 #include <QAction>
@@ -37,6 +38,7 @@
 #include <QMenuBar>
 #include <QPushButton>
 #include <QSettings>
+#include <QSlider>
 #include <QSpinBox>
 #include <QTemporaryDir>
 #include <QTimer>
@@ -46,9 +48,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_settings_keys.cpp 0.0.36
+// test_settings_keys.cpp 0.0.37
 
 // --- Version history ----------------------------------------------------
+// v0.0.37: The UI scaling keys in the Settings window; the place of the page
 // v0.0.36: Initial release
 
 namespace {
@@ -129,7 +132,10 @@ private slots:
     void aWindowWithoutASearchFieldStaysInItsList();
     void tabGoesThroughTheWindowInTheOrderOfTheScreen();
     void tabFollowsTheButtonsOfARow();
-    void theScalingKeysWorkInTheMainWindowOnly();
+    void theScalingKeysDoAsTheSlider();
+    void theScalingKeysAreKeysOfBothWindows();
+    void aScalingKeyTheWindowNeedsIsRefused();
+    void thePageStartsLevelWithTheSearchField();
 
 private:
     void startProgram();
@@ -225,7 +231,7 @@ void TestSettingsKeys::theSubSectionsStandInTheirOrder()
     QCOMPARE(headings("File"), QStringList());
     QCOMPARE(headings("Text area"), QStringList());
     QCOMPARE(headings("Settings"), QStringList({"Settings menu", "Settings window"}));
-    QCOMPARE(headings("Other"), QStringList({"?", "UI scaling"}));
+    QCOMPARE(headings("Other"), QStringList({"Help", "UI scaling"}));
     // A name that changes with the language of the menus.
     m_mainWindow->menuBar()->actions().first()->menu()->setTitle("&Datei");
     QEvent language(QEvent::LanguageChange);
@@ -617,17 +623,117 @@ void TestSettingsKeys::tabFollowsTheButtonsOfARow()
     QVERIFY(m_window->page(m_window->currentSection())->isAncestorOf(field()));
 }
 
-void TestSettingsKeys::theScalingKeysWorkInTheMainWindowOnly()
+void TestSettingsKeys::theScalingKeysDoAsTheSlider()
 {
-    QTest::keyClick(m_window->sectionList(), Qt::Key_Minus, Qt::ControlModifier | Qt::AltModifier);
-    QCoreApplication::processEvents();
+    auto *general = qobject_cast<CGeneralSection *>(m_window->section(0));
+    const auto press = [this](Qt::Key pressed) {
+        QTest::keyClick(m_window->focusWidget(), pressed, Qt::ControlModifier | Qt::AltModifier);
+        QCoreApplication::processEvents();
+    };
+    for (QWidget *from : {static_cast<QWidget *>(m_window->searchField()), static_cast<QWidget *>(m_window->sectionList()),
+                          static_cast<QWidget *>(general->languageList()), static_cast<QWidget *>(general->scaleSlider())}) {
+        from->setFocus();
+        press(Qt::Key_Minus);
+        QCOMPARE(chrono_text::programScale(), 95);
+        QCOMPARE(general->scaleText()->text(), QString("95%"));
+        QCOMPARE(general->scaleSlider()->value(), 19);
+        QVERIFY(m_window->applyButton()->isEnabled());
+        press(Qt::Key_Equal);
+        QCOMPARE(chrono_text::programScale(), 100);
+        QVERIFY(!m_window->applyButton()->isEnabled());
+    }
+    press(Qt::Key_Plus);
+    press(Qt::Key_Plus);
+    QCOMPARE(chrono_text::programScale(), 110);
+    general->revert();  // Discard
     QCOMPARE(chrono_text::programScale(), 100);
-    m_window->close();
+    press(Qt::Key_Minus);
+    press(Qt::Key_0);
+    QCOMPARE(chrono_text::programScale(), 100);
+    press(Qt::Key_Minus);
+    m_window->apply();
+    QCOMPARE(m_settings->value("appearance/scale").toInt(), 95);
+    // The limits.
+    general->stepScale(0);
+    for (int steps = 0; steps < 12; ++steps)
+        general->stepScale(-1);
+    QCOMPARE(chrono_text::programScale(), 50);
+    general->revert();
+    // Another key, at once.
+    shortcuts("Other")->assign("UI scaling/Larger", key("Ctrl+F7"));
+    QTest::keyClick(m_window->sectionList(), Qt::Key_F7, Qt::ControlModifier);
+    QCOMPARE(chrono_text::programScale(), 100);
+    shortcuts("Other")->revert();
+    QTest::keyClick(m_window->sectionList(), Qt::Key_F7, Qt::ControlModifier);
+    QCOMPARE(chrono_text::programScale(), 100);
+    // In the main window as before: kept at once, also while the Settings window is open.
     m_mainWindow->activateWindow();
     QVERIFY(QTest::qWaitForWindowActive(m_mainWindow.get()));
     QTest::keyClick(m_mainWindow->focusWidget(), Qt::Key_Minus, Qt::ControlModifier | Qt::AltModifier);
     QCoreApplication::processEvents();
     QCOMPARE(chrono_text::programScale(), 95);
+    QCOMPARE(m_settings->value("appearance/scale").toInt(), 95);
+    QVERIFY(!m_window->hasChanges());
+}
+
+void TestSettingsKeys::theScalingKeysAreKeysOfBothWindows()
+{
+    QString seen;
+    answerNextBox(this, "Cancel", seen);
+    shortcuts("Settings")->assign(toNext, key("Ctrl+Alt+0"));
+    QCOMPARE(seen, QString("Ctrl+Alt+0 is assigned to \"Back to 100%\". Reassign it to \"Next section\"?"));
+    answerNextBox(this, "Cancel", seen);
+    shortcuts("Other")->assign("UI scaling/Larger", key("F3"));
+    QCOMPARE(seen, QString("F3 is assigned to \"Search settings\". Reassign it to \"Larger\"?"));
+    answerNextBox(this, "OK", seen);
+    shortcuts("Settings")->assign(toNext, key("Ctrl+Alt+0"));
+    QVERIFY(shortcuts("Other")->shownKeys("UI scaling/Back to 100%").isEmpty());
+    answerNextBox(this, "OK", seen);
+    shortcuts("Other")->restoreDefaults();
+    QCOMPARE(seen, QString("Ctrl+Alt+0 is assigned to \"Next section\". Reassign it to \"Back to 100%\"?"));
+    QCOMPARE(shortcuts("Settings")->shownKeys(toNext), QStringList({"PgDown"}));
+    // As 0.0.36 could save it: the user's own key goes before a default.
+    m_settings->setValue("keyboard-shortcuts/Settings%20window%2FNext%20section", "PgDown Ctrl+Alt+0");
+    startProgram();
+    QCOMPARE(shortcuts("Settings")->shownKeys(toNext), QStringList({"PgDown", "Ctrl+Alt+0"}));
+    QVERIFY(shortcuts("Other")->shownKeys("UI scaling/Back to 100%").isEmpty());
+}
+
+void TestSettingsKeys::aScalingKeyTheWindowNeedsIsRefused()
+{
+    QString seen;
+    answerNextBox(this, "OK", seen);
+    shortcuts("Other")->assign("UI scaling/Smaller", key("Ctrl+Home"));
+    QCOMPARE(seen, QString("The Ctrl+Home key is reserved and cannot be assigned."));
+    m_settings->setValue("keyboard-shortcuts/UI%20scaling%2FSmaller", "Ctrl+Shift+Home");  // given before 0.0.37
+    startProgram();
+    QCOMPARE(shortcuts("Other")->shownKeys("UI scaling/Smaller"), QStringList({"Ctrl+Shift+Home"}));
+    m_window->searchField()->setFocus();
+    QTest::keyClick(m_window->searchField(), Qt::Key_Home, Qt::ControlModifier | Qt::ShiftModifier);
+    QCOMPARE(chrono_text::programScale(), 100);
+    m_window->close();
+    m_mainWindow->activateWindow();
+    QVERIFY(QTest::qWaitForWindowActive(m_mainWindow.get()));
+    QTest::keyClick(m_mainWindow->focusWidget(), Qt::Key_Home, Qt::ControlModifier | Qt::ShiftModifier);
+    QCoreApplication::processEvents();
+    QCOMPARE(chrono_text::programScale(), 95);
+}
+
+void TestSettingsKeys::thePageStartsLevelWithTheSearchField()
+{
+    const auto top = [this](const QWidget *of) { return of->mapTo(m_window, QPoint()).y(); };
+    const auto bottom = [this](const QWidget *of) { return of->mapTo(m_window, QPoint(0, of->height())).y(); };
+    QCOMPARE(top(m_window->page(0)), top(m_window->searchField()));
+    QVERIFY(top(m_window->sectionList()) > bottom(m_window->searchField()));
+    const QWidget *view = m_window->page(0)->parentWidget();
+    QCOMPARE(bottom(view), bottom(m_window->sectionList()));
+    const int field = top(m_window->searchField());
+    const int list = top(m_window->sectionList());
+    m_window->searchField()->setText("zzz");
+    QCoreApplication::processEvents();
+    QCOMPARE(top(m_window->nothingFound()), field);
+    QCOMPARE(top(m_window->searchField()), field);
+    QCOMPARE(top(m_window->sectionList()), list);
 }
 
 QTEST_MAIN(TestSettingsKeys)

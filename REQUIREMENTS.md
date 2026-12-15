@@ -75,7 +75,7 @@ The detailed features are worked out with the owner in brainstorms, and added he
 
 ### Menus
 
-1. The menu bar holds File, Edit, Search, View, Encoding and "?", in that order. Each menu holds the items of the reference
+1. The menu bar holds File, Edit, Search, View, Encoding, Language, Settings and Help, in that order. Each menu holds the items of the reference
    program's menu of the same name in its default English form: the same texts, underlined letters, separators,
    submenus, order and default shortcuts.
 2. The items that only make sense on Windows are replaced (the owner, 14 December 2026): "Explorer" becomes "File
@@ -91,9 +91,22 @@ The detailed features are worked out with the owner in brainstorms, and added he
    View › Zoom › Zoom In, Zoom Out and Restore Default Zoom.
 5. Edit › Cut, Copy and Paste also work with Shift+Del, Ctrl+Insert and Shift+Insert; the menu shows only the first
    shortcut. The items of View › Fold Level and Unfold Level are exactly "1" to "8".
-6. The last menu, "?", ends with About, with F1 (the owner, 14 December 2026); its other items come later. About
+6. The last menu, Help, has no underlined letter (Alt+H is View › Hide Lines) and ends with About, with F1 (the owner); its
+   other items come later. Keys given to About before the menu had this name are kept. About
    opens the shared Chrono About box with the program's name, version, icon and licence; it shows no repository link
    and no Check for Update until the GitHub repository exists. It keeps its size and place.
+7. The underlined letters of the menus show only while the keyboard uses the menus (the owner, decision 66); those of
+   dialogs and their buttons always show.
+   1. Alt shows them in the menu bar. Alt released, with no other key, mouse button or wheel used in between, gives the
+      menu bar the focus with File highlighted and not opened; moving the mouse does not matter.
+   2. Then Left and Right choose a menu, going round; Down, Up or Enter opens it; a letter opens the menu that has it. A
+      menu opened with the keyboard shows its underlined letters.
+   3. Alt or Esc goes back to where the focus was, with the same caret and selection. Esc in an open menu first closes
+      only that menu; Alt closes it and goes back at once.
+   4. Alt + letter opens that menu at once. Choosing an item, a click and another window end it. A shortcut such as
+      Ctrl+S runs and ends it.
+   5. Alt used with another key or the mouse, column selection included, never goes to the menu bar.
+   6. F10 does the same as Alt, unless a command has that key.
 
 ### Documents and tabs
 
@@ -126,7 +139,8 @@ to 4), and the owner's decisions.
 5. Each tab shows the file name ("&" as it is) with a state icon (read-only on disk; in light mode a red floppy
    for unsaved and a blue one for saved; in dark mode a light grey pencil for unsaved and no icon for saved, its
    space kept so names don't shift; the icons switch at once with light and dark), a pin button and a close
-   button. Tabs can be dragged to another place. The current tab carries a coloured bar on top; the others are
+   button. Tabs can be dragged to another place. The current tab carries a coloured bar on top and has its own background (dark
+   #33363A, light #FFFFFF, where the others are #EFF0F1); the others are
    dimmer.
 6. Exit does not ask (decision 12): the open tabs are kept, unsaved changes included, and the next start shows them
    again in the same order, with the same current tab, pins and caret, and new files keep their "new <n>" names. A
@@ -178,7 +192,7 @@ to 4), and the owner's decisions.
     and reads it for the languages' extensions; a user's own copy in `~/.config/chrono-text/langs.xml` is read in its
     place. The languages are coloured by the theme (item 18).
 15. The Language menu, after Encoding: "None (Normal Text)", then the languages in letter submenus A to V (KIXtart, XML
-    and YAML as single items), then the User Defined Language part, greyed until step 10. The current tab's language
+    and YAML as single items), then the User Defined Language part, greyed until step 15. The current tab's language
     has the radio mark; choosing one gives the tab that language and shows its long name in the status bar, and the
     choice sticks through Save As and the next start.
 16. A file's language is recognised when it is opened and when it is saved under a new name (unless the user chose
@@ -278,20 +292,22 @@ to 4), and the owner's decisions.
 8. Keyboard shortcuts: every working command with its keys, in the sub-sections File, Edit, Search, View, Encoding,
    Language (the commands of that menu), Text area, Settings and Other. A sub-section without commands is left out.
    Settings has the groups "Settings menu" and "Settings window" (Search settings: F3 and Ctrl+F; Previous section:
-   PgUp; Next section: PgDn); Other has the menu ?, the UI scaling and every later menu without a sub-section. Only a
+   PgUp; Next section: PgDn); Other has the menu Help, the UI scaling and every later menu without a sub-section. Only a
    sub-section with more groups has headings. × removes a key at once; + asks for a key and adds it (Esc cancels, so
    Esc is never assigned). The menu shows a command's first key. Every change works at once.
-   1. The commands of the group "Settings window" work only there, all others only in the main window: a key may stand
-      in both. Two commands of the same window never share a key. A key in use there, in whichever sub-section, is given
+   1. The commands of the group "Settings window" work only there, those of the UI scaling there and in the main window,
+      all others only in the main window: a key may stand in both. Two commands of the same window never share a key. A key in use there, in whichever sub-section, is given
       to another command only after the question "This key has already been assigned"; Cancel is its default.
-   2. Reserved: keys that type text, and Alt with the underlined letter of a menu. For the group "Settings window": the
-      keys that window and its fields need (Esc, Enter, Tab, Space, the arrows, Home, End, Del and Backspace, also with
-      Shift, Ctrl or Alt; F4; what edits a text field, such as Ctrl+C) and keys that type text.
+   2. Reserved: keys that type text, and Alt with the underlined letter of a menu. For the group "Settings window" and the
+      UI scaling: the keys that window and its fields need (Esc, Enter, Tab, Space, the arrows, Home, End, Del and Backspace, also with
+      Shift, Ctrl or Alt; F4; what edits a text field, such as Ctrl+C) and keys that type text. Such a key given to the
+      UI scaling before works in the main window only.
    3. Undo, Redo, Delete and Select All are one command each, with the keys of the menu and of the text area.
    4. Only keys that differ from the default are kept. A default never takes a key the user gave to another command.
    5. Restore Defaults works on the open sub-section. For each default key that a command in another sub-section has now
       it asks the question of 8.1 first; Cancel leaves only that key there.
-9. A search field stands at the top left of the window, above the sidebar and as wide as it, always visible. While
+9. A search field stands at the top left of the window, above the sidebar and as wide as it, always visible. The page of
+   a section, and "Nothing found", start level with its top. While
    empty it shows a grey magnifying glass and "Search..." inside it.
    Typing leaves only the sections with a match in the sidebar, opens the first of them, or the first whose name or a text on it is
    exactly what is typed, and scrolls its first match into view; a sub-section that matches keeps its main section above it. It searches the names of the sections, headings,
@@ -310,7 +326,9 @@ to 4), and the owner's decisions.
    3. Up and Down do the same as Previous and Next section in the sidebar and the search field.
    4. A dropdown or number field keeps PgUp and PgDn; other keys of these commands work from there too.
    5. When a search finds nothing, Previous and Next section leave the focus where it is.
-   6. Tab goes from the search field to the sidebar, the fields of the open section as they stand on the screen, and the
+   6. The keys of the UI scaling do what the slider does: Apply becomes active, and Discard puts the scale back. Pressed
+      in the main window, they keep the new scale at once.
+   7. Tab goes from the search field to the sidebar, the fields of the open section as they stand on the screen, and the
       buttons at the bottom; Shift+Tab goes back.
 
 ### Keys of the text area

@@ -30,11 +30,13 @@
 #include <QEvent>
 #include <QLocale>
 #include <QSettings>
+#include <QShortcut>
 
 // --- Version ------------------------------------------------------------
-// preferences.cpp 0.0.36
+// preferences.cpp 0.0.37
 
 // --- Version history ----------------------------------------------------
+// v0.0.37: The keys of the UI scaling work in the Settings window
 // v0.0.36: Keyboard shortcuts in sub-sections; the keys of the Settings window
 // v0.0.33: The Localization section
 // v0.0.32: The Appearance section; the text of the factory reset warning
@@ -60,7 +62,8 @@ void Preferences::open()
         constexpr QSize firstSize(840, 600);
         m_window = new CSettingsWindow(QStringLiteral("Chrono Text"), &m_settings, firstSize, &m_mainWindow);
         m_window->setAttribute(Qt::WA_DeleteOnClose);
-        m_window->addSection(new CGeneralSection(*this));
+        auto *general = new CGeneralSection(*this);
+        m_window->addSection(general);
         // Shown so that the owner can judge it (decision 29): Chrono Text itself shows no such data, so its settings
         // change nothing here.
         using Group = CLocalization::Group;
@@ -71,7 +74,18 @@ void Preferences::open()
         KeyboardCommands &commands = m_mainWindow.keyboardCommands();
         CKeyboardShortcutsSection::addTo(*m_window, commands);
         // A key changed there works in this window at once.
-        const auto takeKeys = [window = m_window.data(), &commands] { window->setKeys(commands.settingsWindowKeys()); };
+        const auto scaleKey = [window = m_window.data(), general](int direction) {
+            auto *shortcut = new QShortcut(window);
+            connect(shortcut, &QShortcut::activated, general, [general, direction] { general->stepScale(direction); });
+            return shortcut;
+        };
+        const auto takeKeys = [window = m_window.data(), &commands, larger = scaleKey(1), smaller = scaleKey(-1), standard = scaleKey(0)] {
+            window->setKeys(commands.settingsWindowKeys());
+            const KeyboardCommands::ScaleKeys scaling = commands.settingsWindowScaleKeys();
+            larger->setKeys(scaling.larger);
+            smaller->setKeys(scaling.smaller);
+            standard->setKeys(scaling.standard);
+        };
         connect(&commands, &KeyboardCommands::keysChanged, m_window, takeKeys);
         takeKeys();
     }
