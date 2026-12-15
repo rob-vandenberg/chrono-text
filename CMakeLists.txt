@@ -1,10 +1,11 @@
 cmake_minimum_required(VERSION 3.16)
-project(chrono-text VERSION 0.0.10 LANGUAGES CXX)
+project(chrono-text VERSION 0.0.11 LANGUAGES CXX)
 
 # --- Version ------------------------------------------------------------
-# CMakeLists.txt 0.0.10
+# CMakeLists.txt 0.0.11
 
 # --- Version history ----------------------------------------------------
+# v0.0.11: The documents in tabs and the File menu's commands, with their test
 # v0.0.10: The keys of the UI scaling
 # v0.0.9: The room around menu items scales (scaled_style.cpp); the version only
 # v0.0.8: The About box, the license file and the menu "?"
@@ -56,6 +57,13 @@ add_library(chrono_text_core STATIC
     src/menu_builder.cpp
     src/scale_keys.cpp
     src/text_area_keys.cpp
+    src/documents/document.cpp
+    src/documents/document_file.cpp
+    src/documents/document_tab_bar.cpp
+    src/documents/document_tabs.cpp
+    src/documents/file_commands.cpp
+    src/documents/file_dialogs.cpp
+    src/documents/questions.cpp
     src/menus/file_menu.cpp
     src/menus/edit_menu.cpp
     src/menus/search_menu.cpp
@@ -125,3 +133,9 @@ target_link_libraries(test_window_place PRIVATE chrono_text_core Qt6::Test)
 add_test(NAME test_window_place COMMAND test_window_place)
 set_tests_properties(test_window_place PROPERTIES TIMEOUT 20
     ENVIRONMENT "QT_QPA_PLATFORM=offscreen:size=1920x1080")
+
+add_executable(test_documents tests/test_documents.cpp)
+target_compile_options(test_documents PRIVATE -Wall -Wextra -Wpedantic)
+target_link_libraries(test_documents PRIVATE chrono_text_core Qt6::Test)
+add_test(NAME test_documents COMMAND test_documents)
+set_tests_properties(test_documents PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")

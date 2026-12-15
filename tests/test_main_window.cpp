@@ -15,9 +15,10 @@
 #include <QtTest>
 
 // --- Version ------------------------------------------------------------
-// test_main_window.cpp 0.0.9
+// test_main_window.cpp 0.0.11
 
 // --- Version history ----------------------------------------------------
+// v0.0.11: The title of the first tab; the File menu's working items are enabled
 // v0.0.9: The About box's licence is the shared file: Linux line endings, one line per paragraph
 // v0.0.8: The menu "?" with About, F1 and the About box
 // v0.0.4: The window shows the application icon
@@ -133,7 +134,7 @@ void TestMainWindow::theMenuBarHoldsTheSixMenusInOrder()
     for (QAction *action : topMenus(window))
         titles << action->text();
     QCOMPARE(titles, QStringList({"&File", "&Edit", "&Search", "&View", "E&ncoding", "?"}));
-    QCOMPARE(window.windowTitle(), QStringLiteral("Chrono Text"));
+    QCOMPARE(window.windowTitle(), QStringLiteral("new 1 - Chrono Text"));
 }
 
 void TestMainWindow::itemsHaveTheShortcutsOfTheDescription_data()
@@ -237,7 +238,11 @@ void TestMainWindow::onlyTheWorkingItemsAreEnabled()
     }
     const QSet<QString> working = {"E&xit", "&Undo", "&Redo", "Cu&t", "&Copy", "&Paste", "&Delete", "&Select All",
                                    "&UPPERCASE", "&lowercase", "Zoom &In (Ctrl+Mouse Wheel Up)",
-                                   "Zoom &Out (Ctrl+Mouse Wheel Down)", "&Restore Default Zoom", "About"};
+                                   "Zoom &Out (Ctrl+Mouse Wheel Down)", "&Restore Default Zoom", "About",
+                                   "&New", "&Open...", "&Save", "Save &As...", "Save a Cop&y As...", "Sa&ve All",
+                                   "&Close", "Clos&e All", "Close All but Active Document",
+                                   "Close All but Pinned Documents", "Close All to the Left", "Close All to the Right",
+                                   "Close All Unchanged"};
     QCOMPARE(enabled, working);
 }
 

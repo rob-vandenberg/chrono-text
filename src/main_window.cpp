@@ -9,20 +9,26 @@
 #include "window_place.h"
 #include "settings/scaled_sizes.h"
 #include "menus/menus.h"
-#include "text_area_keys.h"
+#include "documents/document.h"
+#include "documents/document_tabs.h"
+#include "documents/file_commands.h"
+#include "documents/file_dialogs.h"
+#include "documents/questions.h"
 
 #include <ScintillaEditBase.h>
 #include <Scintilla.h>
 
 #include <QAction>
+#include <QCloseEvent>
 #include <QApplication>
 #include <QIcon>
 #include <QMenuBar>
 
 // --- Version ------------------------------------------------------------
-// main_window.cpp 0.0.10
+// main_window.cpp 0.0.11
 
 // --- Version history ----------------------------------------------------
+// v0.0.11: The documents in tabs, the File menu's commands and the window title
 // v0.0.10: The keys of the UI scaling
 // v0.0.8: The menu "?" with About, which opens the shared About box
 // v0.0.7: comeToFront; the content is at least 320 x 180 at 100%
@@ -33,12 +39,15 @@
 MainWindow::MainWindow(QSettings *settings, QWidget *parent)
     : QMainWindow(parent)
     , m_settings(settings)
-    , m_textArea(new ScintillaEditBase(this))
+    , m_tabs(new chrono_text::DocumentTabs(this))
+    , m_files(new chrono_text::FileCommands(m_tabs, this, chrono_text::askWithMessageBox,
+                                            chrono_text::standardFileDialogs(settings)))
 {
-    setWindowTitle(QStringLiteral("Chrono Text"));
     setWindowIcon(QIcon(QStringLiteral(":/chrono-text.svg")));
-    setCentralWidget(m_textArea);
-    assignDefaultKeys(m_textArea);
+    setCentralWidget(m_tabs);
+    connect(m_tabs, &chrono_text::DocumentTabs::currentChanged, this, [this] { showTitle(); });
+    connect(m_tabs, &chrono_text::DocumentTabs::documentChanged, this, [this] { showTitle(); });
+    m_files->newFile();
 
     for (const MenuDefinition *definition : {&fileMenu(), &editMenu(), &searchMenu(), &viewMenu(), &encodingMenu(), &helpMenu()}) {
         for (const auto &[command, action] : addMenu(menuBar(), *definition)) {
@@ -47,7 +56,7 @@ MainWindow::MainWindow(QSettings *settings, QWidget *parent)
         }
     }
     addScaleKeys(this, m_settings);
-    m_textArea->setFocus();
+    textArea()->setFocus();
     // The smallest content of the main window (application-requirements.md, section 2.3 item 7), scaled.
     constexpr int smallestWidth = 320;
     constexpr int smallestHeight = 180;
@@ -70,7 +79,35 @@ void MainWindow::comeToFront(const QByteArray &activationToken)
 
 ScintillaEditBase *MainWindow::textArea() const
 {
-    return m_textArea;
+    return m_tabs->current()->textArea();
+}
+
+chrono_text::DocumentTabs *MainWindow::documentTabs() const
+{
+    return m_tabs;
+}
+
+chrono_text::FileCommands *MainWindow::fileCommands() const
+{
+    return m_files;
+}
+
+void MainWindow::showTitle()
+{
+    const chrono_text::Document *document = m_tabs->current();
+    if (document == nullptr)
+        return;
+    // As the reference program: the full path, an asterisk in front for unsaved changes, then the program's name.
+    const QString name = document->isNew() ? document->displayName() : document->path();
+    setWindowTitle((document->isUnsaved() ? QStringLiteral("*") : QString()) + name + QStringLiteral(" - Chrono Text"));
+}
+
+void MainWindow::closeEvent(QCloseEvent *event)
+{
+    if (m_files->closeForExit())
+        event->accept();
+    else
+        event->ignore();
 }
 
 QAction *MainWindow::actionFor(Command command) const
@@ -88,43 +125,82 @@ void MainWindow::run(Command command)
         close();
         return;
     case Command::Undo:
-        m_textArea->send(SCI_UNDO);
+        textArea()->send(SCI_UNDO);
         return;
     case Command::Redo:
-        m_textArea->send(SCI_REDO);
+        textArea()->send(SCI_REDO);
         return;
     case Command::Cut:
-        m_textArea->send(SCI_CUT);
+        textArea()->send(SCI_CUT);
         return;
     case Command::Copy:
-        m_textArea->send(SCI_COPY);
+        textArea()->send(SCI_COPY);
         return;
     case Command::Paste:
-        m_textArea->send(SCI_PASTE);
+        textArea()->send(SCI_PASTE);
         return;
     case Command::Delete:
-        m_textArea->send(SCI_CLEAR);
+        textArea()->send(SCI_CLEAR);
         return;
     case Command::SelectAll:
-        m_textArea->send(SCI_SELECTALL);
+        textArea()->send(SCI_SELECTALL);
         return;
     case Command::ZoomIn:
-        m_textArea->send(SCI_ZOOMIN);
+        textArea()->send(SCI_ZOOMIN);
         return;
     case Command::ZoomOut:
-        m_textArea->send(SCI_ZOOMOUT);
+        textArea()->send(SCI_ZOOMOUT);
         return;
     case Command::RestoreDefaultZoom:
-        m_textArea->send(SCI_SETZOOM, 0);
+        textArea()->send(SCI_SETZOOM, 0);
         return;
     case Command::Uppercase:
-        m_textArea->send(SCI_UPPERCASE);
+        textArea()->send(SCI_UPPERCASE);
         return;
     case Command::About:
         showAbout();
         return;
     case Command::Lowercase:
-        m_textArea->send(SCI_LOWERCASE);
+        textArea()->send(SCI_LOWERCASE);
+        return;
+    case Command::New:
+        m_files->newFile();
+        return;
+    case Command::Open:
+        m_files->open();
+        return;
+    case Command::Save:
+        m_files->save(m_tabs->current());
+        return;
+    case Command::SaveAs:
+        m_files->saveAs(m_tabs->current());
+        return;
+    case Command::SaveCopyAs:
+        m_files->saveCopyAs(m_tabs->current());
+        return;
+    case Command::SaveAll:
+        m_files->saveAll();
+        return;
+    case Command::Close:
+        m_files->close(m_tabs->current());
+        return;
+    case Command::CloseAll:
+        m_files->closeAll();
+        return;
+    case Command::CloseAllButActive:
+        m_files->closeAllButActive();
+        return;
+    case Command::CloseAllButPinned:
+        m_files->closeAllButPinned();
+        return;
+    case Command::CloseAllToLeft:
+        m_files->closeAllToLeft();
+        return;
+    case Command::CloseAllToRight:
+        m_files->closeAllToRight();
+        return;
+    case Command::CloseAllUnchanged:
+        m_files->closeAllUnchanged();
         return;
     }
 }

@@ -1,0 +1,443 @@
+#include "documents/document.h"
+#include "documents/document_tab_bar.h"
+#include "documents/document_tabs.h"
+#include "documents/file_commands.h"
+#include "documents/file_dialogs.h"
+#include "main_window.h"
+
+#include <ScintillaEditBase.h>
+#include <Scintilla.h>
+
+#include <QCloseEvent>
+#include <QDir>
+#include <QFile>
+#include <QTemporaryDir>
+#include <QtTest>
+
+#include <deque>
+#include <memory>
+
+// --- Version ------------------------------------------------------------
+// test_documents.cpp 0.0.11
+
+// --- Version history ----------------------------------------------------
+// v0.0.11: Initial release
+
+using namespace chrono_text;
+
+namespace {
+
+// Answers the questions in the order given, and keeps every question asked.
+struct Answers {
+    std::deque<Answer> next;
+    std::vector<Question> asked;
+};
+
+void writeFile(const QString &path, const QByteArray &bytes)
+{
+    QFile file(path);
+    QVERIFY(file.open(QIODevice::WriteOnly));
+    file.write(bytes);
+}
+
+QByteArray fileBytes(const QString &path)
+{
+    QFile file(path);
+    if (!file.open(QIODevice::ReadOnly))
+        return {};
+    return file.readAll();
+}
+
+void type(Document *document, const char *text)
+{
+    document->textArea()->send(SCI_ADDTEXT, qstrlen(text), reinterpret_cast<Scintilla::sptr_t>(text));
+}
+
+QStringList tabNames(DocumentTabs *tabs)
+{
+    QStringList names;
+    for (Document *document : tabs->documents())
+        names.append(document->displayName());
+    return names;
+}
+
+} // namespace
+
+class TestDocuments : public QObject
+{
+    Q_OBJECT
+
+private slots:
+    void init();
+    void cleanup();
+
+    void aNewFileTakesTheLowestFreeNumber();
+    void anOpenFileOpensOnceInATabAtTheEnd();
+    void aMissingFileIsCreatedAfterAsking();
+    void aFileInAMissingFolderCannotBeOpened();
+    void aFolderOfMoreThan200FilesAsksFirst();
+    void saveWritesTheFileAndClearsTheUnsavedMark();
+    void saveOnANewFileAsksForAName();
+    void saveAsUnderAPathOpenInAnotherTabIsRefused();
+    void aReadOnlyFileIsNotSaved();
+    void saveAsOverAReadOnlyFileIsRefused();
+    void saveACopyKeepsTheTabAsItWas();
+    void enterInsertsTheFilesOwnLineEnding();
+    void saveAllSavesEveryChangedFile();
+    void closeAsksWithThreeButtonsAndCancelKeepsTheTab();
+    void afterClosingTheTabToTheRightBecomesCurrent();
+    void closingTheLastTabLeavesANewTab();
+    void closingAnotherTabKeepsTheCurrentOne();
+    void closeAllAsksWithFiveButtonsAndNoToAllClosesEverything();
+    void theCloseMultipleCommandsCloseTheirTabs();
+    void theTitleShowsThePathAndTheUnsavedMark();
+    void aTabShowsAnAmpersandAsItIs();
+    void exitAsksAndCancelKeepsTheWindow();
+    void appendExtensionAddsTheFiltersFirstExtension();
+
+private:
+    QString path(const QString &name) const { return m_folder->filePath(name); }
+    Document *current() const { return m_window->documentTabs()->current(); }
+    DocumentTabs *tabs() const { return m_window->documentTabs(); }
+    FileCommands *files() const { return m_window->fileCommands(); }
+
+    std::unique_ptr<QTemporaryDir> m_folder;
+    std::unique_ptr<MainWindow> m_window;
+    Answers m_answers;
+    QString m_saveAnswer;
+    std::vector<QString> m_saveTitles;
+    bool m_openCopy = false;
+};
+
+void TestDocuments::init()
+{
+    m_folder = std::make_unique<QTemporaryDir>();
+    QVERIFY(m_folder->isValid());
+    m_window = std::make_unique<MainWindow>();
+    m_answers = {};
+    m_saveAnswer.clear();
+    m_saveTitles.clear();
+    m_openCopy = false;
+    files()->setAsker([this](QWidget *, const Question &question) {
+        m_answers.asked.push_back(question);
+        if (m_answers.next.empty())
+            return question.answers.front();
+        const Answer answer = m_answers.next.front();
+        m_answers.next.pop_front();
+        return answer;
+    });
+    FileDialogs dialogs;
+    dialogs.chooseFilesToOpen = [](QWidget *, const QString &) { return QStringList(); };
+    dialogs.chooseSavePath = [this](QWidget *, const QString &title, const QString &, bool) {
+        m_saveTitles.push_back(title);
+        return SaveChoice{m_saveAnswer, m_openCopy};
+    };
+    files()->setFileDialogs(dialogs);
+}
+
+void TestDocuments::cleanup()
+{
+    m_window.reset();
+    m_folder.reset();
+}
+
+void TestDocuments::aNewFileTakesTheLowestFreeNumber()
+{
+    QCOMPARE(tabNames(tabs()), QStringList({"new 1"}));
+    files()->newFile();
+    files()->newFile();
+    QCOMPARE(tabNames(tabs()), QStringList({"new 1", "new 2", "new 3"}));
+    tabs()->setCurrent(tabs()->documents()[1]);
+    QVERIFY(files()->close(current()));
+    QVERIFY(m_answers.asked.empty());  // an empty, unchanged new file closes without asking
+    files()->newFile();
+    QCOMPARE(tabNames(tabs()), QStringList({"new 1", "new 3", "new 2"}));
+    QCOMPARE(current()->displayName(), QString("new 2"));
+}
+
+void TestDocuments::anOpenFileOpensOnceInATabAtTheEnd()
+{
+    writeFile(path("a.txt"), "alpha");
+    writeFile(path("b.txt"), "beta");
+    files()->openPaths({path("a.txt"), path("b.txt")});
+    QCOMPARE(tabNames(tabs()), QStringList({"new 1", "a.txt", "b.txt"}));
+    QCOMPARE(current()->path(), path("b.txt"));
+    QCOMPARE(current()->bytes(), QByteArray("beta"));
+    QVERIFY(!current()->isUnsaved());
+    files()->openPath(path("a.txt"));
+    QCOMPARE(tabs()->count(), 3);
+    QCOMPARE(current()->path(), path("a.txt"));
+}
+
+void TestDocuments::aMissingFileIsCreatedAfterAsking()
+{
+    m_answers.next = {Answer::Yes};
+    QVERIFY(files()->openPath(path("missing.txt")) != nullptr);
+    QCOMPARE(m_answers.asked.size(), std::size_t(1));
+    QCOMPARE(m_answers.asked[0].title, QString("Create new file"));
+    QCOMPARE(m_answers.asked[0].text, QString("\"%1\" doesn't exist. Create it?").arg(path("missing.txt")));
+    QVERIFY(QFile::exists(path("missing.txt")));
+    QCOMPARE(current()->displayName(), QString("missing.txt"));
+}
+
+void TestDocuments::aFileInAMissingFolderCannotBeOpened()
+{
+    QVERIFY(files()->openPath(path("nowhere/file.txt")) == nullptr);
+    QCOMPARE(m_answers.asked.size(), std::size_t(1));
+    QCOMPARE(m_answers.asked[0].title, QString("Cannot open file"));
+    QCOMPARE(tabs()->count(), 1);
+}
+
+void TestDocuments::aFolderOfMoreThan200FilesAsksFirst()
+{
+    QDir(m_folder->path()).mkdir("many");
+    for (int number = 0; number < 201; ++number)
+        writeFile(path(QString("many/%1.txt").arg(number)), "x");
+    m_answers.next = {Answer::No};
+    files()->openPaths({path("many")});
+    QCOMPARE(m_answers.asked.size(), std::size_t(1));
+    QCOMPARE(m_answers.asked[0].text, QString("201 files are about to be opened.\nAre you sure to open them?"));
+    QCOMPARE(tabs()->count(), 1);
+}
+
+void TestDocuments::saveWritesTheFileAndClearsTheUnsavedMark()
+{
+    writeFile(path("a.txt"), "alpha");
+    Document *document = files()->openPath(path("a.txt"));
+    document->textArea()->send(SCI_DOCUMENTEND);
+    type(document, " beta");
+    QVERIFY(document->isUnsaved());
+    QVERIFY(files()->save(document));
+    QCOMPARE(fileBytes(path("a.txt")), QByteArray("alpha beta"));
+    QVERIFY(!document->isUnsaved());
+}
+
+void TestDocuments::saveOnANewFileAsksForAName()
+{
+    type(current(), "hello");
+    m_saveAnswer = path("hello.txt");
+    QVERIFY(files()->save(current()));
+    QCOMPARE(m_saveTitles, std::vector<QString>{"Save As"});
+    QCOMPARE(fileBytes(path("hello.txt")), QByteArray("hello"));
+    QCOMPARE(current()->displayName(), QString("hello.txt"));
+    QVERIFY(!current()->isUnsaved());
+}
+
+void TestDocuments::saveAsUnderAPathOpenInAnotherTabIsRefused()
+{
+    writeFile(path("a.txt"), "alpha");
+    Document *opened = files()->openPath(path("a.txt"));
+    Document *fresh = files()->newFile();
+    type(fresh, "other");
+    m_saveAnswer = path("a.txt");
+    QVERIFY(!files()->saveAs(fresh));
+    QCOMPARE(m_answers.asked.back().text, QString("The file is already opened in Chrono Text."));
+    QCOMPARE(current(), opened);
+    QCOMPARE(fileBytes(path("a.txt")), QByteArray("alpha"));
+    QVERIFY(fresh->isUnsaved());
+}
+
+void TestDocuments::aReadOnlyFileIsNotSaved()
+{
+    writeFile(path("locked.txt"), "alpha");
+    Document *document = files()->openPath(path("locked.txt"));
+    QFile::setPermissions(path("locked.txt"), QFileDevice::ReadOwner);
+    type(document, "x");
+    QVERIFY(!files()->save(document));
+    QCOMPARE(m_answers.asked.back().title, QString("Save Failed - File is Read-Only"));
+    QVERIFY(document->isUnsaved());
+    QCOMPARE(fileBytes(path("locked.txt")), QByteArray("alpha"));
+    QFile::setPermissions(path("locked.txt"), QFileDevice::ReadOwner | QFileDevice::WriteOwner);
+}
+
+void TestDocuments::saveAsOverAReadOnlyFileIsRefused()
+{
+    writeFile(path("locked.txt"), "alpha");
+    QFile::setPermissions(path("locked.txt"), QFileDevice::ReadOwner);
+    type(current(), "new text");
+    m_saveAnswer = path("locked.txt");
+    QVERIFY(!files()->saveAs(current()));
+    QCOMPARE(m_answers.asked.back().title, QString("Save Failed - File is Read-Only"));
+    QCOMPARE(fileBytes(path("locked.txt")), QByteArray("alpha"));
+    QVERIFY(current()->isNew());
+    QFile::setPermissions(path("locked.txt"), QFileDevice::ReadOwner | QFileDevice::WriteOwner);
+}
+
+void TestDocuments::enterInsertsTheFilesOwnLineEnding()
+{
+    writeFile(path("windows.txt"), "one\r\ntwo");
+    Document *document = files()->openPath(path("windows.txt"));
+    document->textArea()->send(SCI_DOCUMENTEND);
+    document->textArea()->send(SCI_NEWLINE);
+    QVERIFY(files()->save(document));
+    QCOMPARE(fileBytes(path("windows.txt")), QByteArray("one\r\ntwo\r\n"));
+    QCOMPARE(files()->newFile()->textArea()->send(SCI_GETEOLMODE), Scintilla::sptr_t(SC_EOL_LF));
+}
+
+void TestDocuments::saveACopyKeepsTheTabAsItWas()
+{
+    type(current(), "copy me");
+    m_saveAnswer = path("copy.txt");
+    files()->saveCopyAs(current());
+    QCOMPARE(m_saveTitles, std::vector<QString>{"Save a Copy As"});
+    QCOMPARE(fileBytes(path("copy.txt")), QByteArray("copy me"));
+    QCOMPARE(current()->displayName(), QString("new 1"));
+    QVERIFY(current()->isUnsaved());
+    QCOMPARE(tabs()->count(), 1);
+}
+
+void TestDocuments::saveAllSavesEveryChangedFile()
+{
+    writeFile(path("a.txt"), "a");
+    writeFile(path("b.txt"), "b");
+    Document *first = files()->openPath(path("a.txt"));
+    Document *second = files()->openPath(path("b.txt"));
+    type(first, "1");
+    type(second, "2");
+    QVERIFY(files()->saveAll());
+    QCOMPARE(fileBytes(path("a.txt")), QByteArray("1a"));
+    QCOMPARE(fileBytes(path("b.txt")), QByteArray("2b"));
+    QVERIFY(m_saveTitles.empty());
+}
+
+void TestDocuments::closeAsksWithThreeButtonsAndCancelKeepsTheTab()
+{
+    writeFile(path("a.txt"), "a");
+    Document *document = files()->openPath(path("a.txt"));
+    type(document, "changed ");
+    m_answers.next = {Answer::Cancel};
+    QVERIFY(!files()->close(document));
+    QCOMPARE(m_answers.asked.size(), std::size_t(1));
+    QCOMPARE(m_answers.asked[0].title, QString("Save"));
+    QCOMPARE(m_answers.asked[0].text, QString("Save file \"%1\" ?").arg(path("a.txt")));
+    QCOMPARE(m_answers.asked[0].answers, (std::vector<Answer>{Answer::Yes, Answer::No, Answer::Cancel}));
+    QCOMPARE(tabs()->count(), 2);
+    m_answers.next = {Answer::No};
+    QVERIFY(files()->close(document));
+    QCOMPARE(tabs()->count(), 1);
+    QCOMPARE(fileBytes(path("a.txt")), QByteArray("a"));
+}
+
+void TestDocuments::afterClosingTheTabToTheRightBecomesCurrent()
+{
+    files()->newFile();
+    files()->newFile();
+    tabs()->setCurrent(tabs()->documents()[1]);
+    files()->close(current());
+    QCOMPARE(current()->displayName(), QString("new 3"));
+    files()->close(current());
+    QCOMPARE(current()->displayName(), QString("new 1"));
+}
+
+void TestDocuments::closingTheLastTabLeavesANewTab()
+{
+    writeFile(path("a.txt"), "a");
+    files()->openPath(path("a.txt"));
+    files()->close(tabs()->documents()[0]);
+    QCOMPARE(tabNames(tabs()), QStringList({"a.txt"}));
+    files()->close(current());
+    QCOMPARE(tabNames(tabs()), QStringList({"new 1"}));
+}
+
+void TestDocuments::closingAnotherTabKeepsTheCurrentOne()
+{
+    writeFile(path("a.txt"), "a");
+    Document *background = files()->openPath(path("a.txt"));
+    type(background, "changed");
+    Document *working = files()->newFile();
+    files()->newFile();
+    tabs()->setCurrent(working);
+    m_answers.next = {Answer::No};
+    QVERIFY(files()->close(background));
+    QCOMPARE(current(), working);
+}
+
+void TestDocuments::closeAllAsksWithFiveButtonsAndNoToAllClosesEverything()
+{
+    writeFile(path("a.txt"), "a");
+    writeFile(path("b.txt"), "b");
+    type(files()->openPath(path("a.txt")), "1");
+    type(files()->openPath(path("b.txt")), "2");
+    m_answers.next = {Answer::NoToAll};
+    QVERIFY(files()->closeAll());
+    QCOMPARE(m_answers.asked.size(), std::size_t(1));
+    QCOMPARE(m_answers.asked[0].answers.size(), std::size_t(5));
+    QCOMPARE(tabNames(tabs()), QStringList({"new 1"}));
+    QCOMPARE(fileBytes(path("a.txt")), QByteArray("a"));
+    QCOMPARE(fileBytes(path("b.txt")), QByteArray("b"));
+}
+
+void TestDocuments::theCloseMultipleCommandsCloseTheirTabs()
+{
+    for (const char *name : {"a.txt", "b.txt", "c.txt", "d.txt"}) {
+        writeFile(path(name), name);
+        files()->openPath(path(name));
+    }
+    QCOMPARE(tabNames(tabs()), QStringList({"new 1", "a.txt", "b.txt", "c.txt", "d.txt"}));
+    tabs()->setCurrent(tabs()->documents()[2]);
+    QVERIFY(files()->closeAllToLeft());
+    QCOMPARE(tabNames(tabs()), QStringList({"b.txt", "c.txt", "d.txt"}));
+    QVERIFY(files()->closeAllToRight());
+    QCOMPARE(tabNames(tabs()), QStringList({"b.txt"}));
+
+    files()->openPath(path("c.txt"));
+    files()->openPath(path("d.txt"));
+    tabs()->documents()[1]->setPinned(true);
+    QVERIFY(files()->closeAllButPinned());
+    QCOMPARE(tabNames(tabs()), QStringList({"c.txt"}));
+
+    files()->openPath(path("d.txt"));
+    type(current(), "changed");
+    QVERIFY(files()->closeAllUnchanged());
+    QCOMPARE(tabNames(tabs()), QStringList({"d.txt"}));
+
+    files()->openPath(path("a.txt"));
+    m_answers.next = {Answer::No};
+    QVERIFY(files()->closeAllButActive());
+    QCOMPARE(tabNames(tabs()), QStringList({"a.txt"}));
+}
+
+void TestDocuments::theTitleShowsThePathAndTheUnsavedMark()
+{
+    QCOMPARE(m_window->windowTitle(), QString("new 1 - Chrono Text"));
+    writeFile(path("a.txt"), "a");
+    Document *document = files()->openPath(path("a.txt"));
+    QCOMPARE(m_window->windowTitle(), path("a.txt") + " - Chrono Text");
+    type(document, "x");
+    QCOMPARE(m_window->windowTitle(), "*" + path("a.txt") + " - Chrono Text");
+    files()->save(document);
+    QCOMPARE(m_window->windowTitle(), path("a.txt") + " - Chrono Text");
+    tabs()->setCurrent(tabs()->documents()[0]);
+    QCOMPARE(m_window->windowTitle(), QString("new 1 - Chrono Text"));
+}
+
+void TestDocuments::aTabShowsAnAmpersandAsItIs()
+{
+    writeFile(path("a&b.txt"), "x");
+    files()->openPath(path("a&b.txt"));
+    QCOMPARE(tabs()->tabBar()->tabText(1), QString("a&&b.txt"));  // "&&" draws one "&", never a mnemonic
+}
+
+void TestDocuments::exitAsksAndCancelKeepsTheWindow()
+{
+    type(current(), "unsaved");
+    m_answers.next = {Answer::Cancel};
+    QCloseEvent cancelled;
+    QCoreApplication::sendEvent(m_window.get(), &cancelled);
+    QVERIFY(!cancelled.isAccepted());
+    QCOMPARE(m_answers.asked.size(), std::size_t(1));
+    m_answers.next = {Answer::No};
+    QCloseEvent accepted;
+    QCoreApplication::sendEvent(m_window.get(), &accepted);
+    QVERIFY(accepted.isAccepted());
+}
+
+void TestDocuments::appendExtensionAddsTheFiltersFirstExtension()
+{
+    QCOMPARE(withFilterExtension("/tmp/a", "C++ source file (*.cpp *.h)"), QString("/tmp/a.cpp"));
+    QCOMPARE(withFilterExtension("/tmp/a.txt", "C++ source file (*.cpp *.h)"), QString("/tmp/a.txt"));
+    QCOMPARE(withFilterExtension("/tmp/a", "All types (*)"), QString("/tmp/a"));
+}
+
+QTEST_MAIN(TestDocuments)
+#include "test_documents.moc"

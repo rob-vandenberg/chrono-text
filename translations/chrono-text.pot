@@ -21,6 +21,47 @@ msgctxt "CAboutBox|"
 msgid "Close"
 msgstr ""
 
+#: ../src/documents/document.cpp:87
+#, qt-format
+msgctxt "Documents|"
+msgid "new %1"
+msgstr ""
+
+#: ../src/documents/document_tabs.cpp:210
+msgctxt "Documents|"
+msgid "Unpin"
+msgstr ""
+
+#: ../src/documents/document_tabs.cpp:211
+msgctxt "Documents|"
+msgid "Pin"
+msgstr ""
+
+#: ../src/documents/document_tabs.cpp:214
+msgctxt "Documents|"
+msgid "Close"
+msgstr ""
+
+#: ../src/documents/file_dialogs.cpp:52
+msgctxt "Documents|"
+msgid "Open"
+msgstr ""
+
+#: ../src/documents/file_dialogs.cpp:70
+msgctxt "Documents|"
+msgid "Append extension"
+msgstr ""
+
+#: ../src/documents/file_dialogs.cpp:72
+msgctxt "Documents|"
+msgid "Open the copy after saving"
+msgstr ""
+
+#: ../src/documents/file_dialogs.cpp:101
+msgctxt "Documents|"
+msgid "All types (*)"
+msgstr ""
+
 #: ../src/menus/edit_menu.cpp:13
 msgctxt "Menu|"
 msgid "&Edit"
@@ -966,147 +1007,147 @@ msgctxt "Menu|"
 msgid "Convert to UTF-16 LE BOM"
 msgstr ""
 
-#: ../src/menus/file_menu.cpp:12
+#: ../src/menus/file_menu.cpp:13
 msgctxt "Menu|"
 msgid "&File"
 msgstr ""
 
-#: ../src/menus/file_menu.cpp:13
+#: ../src/menus/file_menu.cpp:14
 msgctxt "Menu|"
 msgid "&New"
 msgstr ""
 
-#: ../src/menus/file_menu.cpp:14
+#: ../src/menus/file_menu.cpp:15
 msgctxt "Menu|"
 msgid "&Open..."
 msgstr ""
 
-#: ../src/menus/file_menu.cpp:15
+#: ../src/menus/file_menu.cpp:16
 msgctxt "Menu|"
 msgid "Open Containing &Folder"
 msgstr ""
 
-#: ../src/menus/file_menu.cpp:16
+#: ../src/menus/file_menu.cpp:17
 msgctxt "Menu|"
 msgid "File Manager"
 msgstr ""
 
-#: ../src/menus/file_menu.cpp:17
+#: ../src/menus/file_menu.cpp:18
 msgctxt "Menu|"
 msgid "Terminal"
 msgstr ""
 
-#: ../src/menus/file_menu.cpp:19
+#: ../src/menus/file_menu.cpp:20
 msgctxt "Menu|"
 msgid "Folder as Workspace"
 msgstr ""
 
-#: ../src/menus/file_menu.cpp:20
+#: ../src/menus/file_menu.cpp:21
 msgctxt "Menu|"
 msgid "Open in &Default Viewer"
 msgstr ""
 
-#: ../src/menus/file_menu.cpp:21
+#: ../src/menus/file_menu.cpp:22
 msgctxt "Menu|"
 msgid "Open Folder as &Workspace..."
 msgstr ""
 
-#: ../src/menus/file_menu.cpp:22
+#: ../src/menus/file_menu.cpp:23
 msgctxt "Menu|"
 msgid "Re&load from Disk"
 msgstr ""
 
-#: ../src/menus/file_menu.cpp:23
+#: ../src/menus/file_menu.cpp:24
 msgctxt "Menu|"
 msgid "&Save"
 msgstr ""
 
-#: ../src/menus/file_menu.cpp:24
+#: ../src/menus/file_menu.cpp:25
 msgctxt "Menu|"
 msgid "Save &As..."
 msgstr ""
 
-#: ../src/menus/file_menu.cpp:25
+#: ../src/menus/file_menu.cpp:26
 msgctxt "Menu|"
 msgid "Save a Cop&y As..."
 msgstr ""
 
-#: ../src/menus/file_menu.cpp:26
+#: ../src/menus/file_menu.cpp:27
 msgctxt "Menu|"
 msgid "Sa&ve All"
 msgstr ""
 
-#: ../src/menus/file_menu.cpp:27
+#: ../src/menus/file_menu.cpp:28
 msgctxt "Menu|"
 msgid "&Rename..."
 msgstr ""
 
-#: ../src/menus/file_menu.cpp:28
+#: ../src/menus/file_menu.cpp:29
 msgctxt "Menu|"
 msgid "&Close"
 msgstr ""
 
-#: ../src/menus/file_menu.cpp:29
+#: ../src/menus/file_menu.cpp:30
 msgctxt "Menu|"
 msgid "Clos&e All"
 msgstr ""
 
-#: ../src/menus/file_menu.cpp:30
+#: ../src/menus/file_menu.cpp:31
 msgctxt "Menu|"
 msgid "Close &Multiple Documents"
 msgstr ""
 
-#: ../src/menus/file_menu.cpp:31
+#: ../src/menus/file_menu.cpp:32
 msgctxt "Menu|"
 msgid "Close All but Active Document"
 msgstr ""
 
-#: ../src/menus/file_menu.cpp:32
+#: ../src/menus/file_menu.cpp:33
 msgctxt "Menu|"
 msgid "Close All but Pinned Documents"
 msgstr ""
 
-#: ../src/menus/file_menu.cpp:33
+#: ../src/menus/file_menu.cpp:34
 msgctxt "Menu|"
 msgid "Close All to the Left"
 msgstr ""
 
-#: ../src/menus/file_menu.cpp:34
+#: ../src/menus/file_menu.cpp:35
 msgctxt "Menu|"
 msgid "Close All to the Right"
 msgstr ""
 
-#: ../src/menus/file_menu.cpp:35
+#: ../src/menus/file_menu.cpp:36
 msgctxt "Menu|"
 msgid "Close All Unchanged"
 msgstr ""
 
-#: ../src/menus/file_menu.cpp:36
+#: ../src/menus/file_menu.cpp:37
 msgctxt "Menu|"
 msgid "Move to &Trash"
 msgstr ""
 
-#: ../src/menus/file_menu.cpp:38
+#: ../src/menus/file_menu.cpp:39
 msgctxt "Menu|"
 msgid "Load Sess&ion..."
 msgstr ""
 
-#: ../src/menus/file_menu.cpp:39
+#: ../src/menus/file_menu.cpp:40
 msgctxt "Menu|"
 msgid "Save Sess&ion..."
 msgstr ""
 
-#: ../src/menus/file_menu.cpp:41
+#: ../src/menus/file_menu.cpp:42
 msgctxt "Menu|"
 msgid "&Print..."
 msgstr ""
 
-#: ../src/menus/file_menu.cpp:42
+#: ../src/menus/file_menu.cpp:43
 msgctxt "Menu|"
 msgid "Print No&w"
 msgstr ""
 
-#: ../src/menus/file_menu.cpp:44
+#: ../src/menus/file_menu.cpp:45
 msgctxt "Menu|"
 msgid "E&xit"
 msgstr ""
@@ -1863,4 +1904,151 @@ msgstr ""
 #: ../src/c_message_box.cpp:1010
 msgctxt "QMessageBox|"
 msgid "About Qt"
+msgstr ""
+
+#: ../src/documents/questions.cpp:41
+msgctxt "Questions|"
+msgid "OK"
+msgstr ""
+
+#: ../src/documents/questions.cpp:43
+msgctxt "Questions|"
+msgid "&Yes"
+msgstr ""
+
+#: ../src/documents/questions.cpp:45
+msgctxt "Questions|"
+msgid "&No"
+msgstr ""
+
+#: ../src/documents/questions.cpp:47
+msgctxt "Questions|"
+msgid "&Cancel"
+msgstr ""
+
+#: ../src/documents/questions.cpp:49
+msgctxt "Questions|"
+msgid "Yes to &all"
+msgstr ""
+
+#: ../src/documents/questions.cpp:51
+msgctxt "Questions|"
+msgid "N&o to all"
+msgstr ""
+
+#: ../src/documents/file_commands.cpp:142
+msgctxt "chrono_text::FileCommands|"
+msgid "Amount of files to open is too large"
+msgstr ""
+
+#: ../src/documents/file_commands.cpp:143
+#, qt-format
+msgctxt "chrono_text::FileCommands|"
+msgid ""
+"%1 files are about to be opened.\n"
+"Are you sure to open them?"
+msgstr ""
+
+#: ../src/documents/file_commands.cpp:165
+msgctxt "chrono_text::FileCommands|"
+msgid "Cannot open file"
+msgstr ""
+
+#: ../src/documents/file_commands.cpp:165
+#, qt-format
+msgctxt "chrono_text::FileCommands|"
+msgid ""
+"\"%1\" cannot be opened:\n"
+"Folder \"%2\" doesn't exist."
+msgstr ""
+
+#: ../src/documents/file_commands.cpp:170
+#: ../src/documents/file_commands.cpp:178
+msgctxt "chrono_text::FileCommands|"
+msgid "Create new file"
+msgstr ""
+
+#: ../src/documents/file_commands.cpp:171
+#, qt-format
+msgctxt "chrono_text::FileCommands|"
+msgid "\"%1\" doesn't exist. Create it?"
+msgstr ""
+
+#: ../src/documents/file_commands.cpp:178
+#, qt-format
+msgctxt "chrono_text::FileCommands|"
+msgid "Cannot create the file \"%1\"."
+msgstr ""
+
+#: ../src/documents/file_commands.cpp:184
+#: ../src/documents/file_commands.cpp:243
+#: ../src/documents/file_commands.cpp:267
+msgctxt "chrono_text::FileCommands|"
+msgid "ERROR"
+msgstr ""
+
+#: ../src/documents/file_commands.cpp:184
+#, qt-format
+msgctxt "chrono_text::FileCommands|"
+msgid "Cannot open file \"%1\"."
+msgstr ""
+
+#: ../src/documents/file_commands.cpp:203
+#: ../src/documents/file_commands.cpp:207
+msgctxt "chrono_text::FileCommands|"
+msgid "Save failed"
+msgstr ""
+
+#: ../src/documents/file_commands.cpp:203
+msgctxt "chrono_text::FileCommands|"
+msgid ""
+"Failed to save file.\n"
+"It seems there's not enough space on disk to save file. Your file is not "
+"saved."
+msgstr ""
+
+#: ../src/documents/file_commands.cpp:207
+msgctxt "chrono_text::FileCommands|"
+msgid "Please check whether if this file is opened in another program."
+msgstr ""
+
+#: ../src/documents/file_commands.cpp:222
+msgctxt "chrono_text::FileCommands|"
+msgid "Save Failed - File is Read-Only"
+msgstr ""
+
+#: ../src/documents/file_commands.cpp:223
+#, qt-format
+msgctxt "chrono_text::FileCommands|"
+msgid ""
+"\"%1\"\n"
+"The file is read-only and cannot be saved.\n"
+"Please remove read-only then save your file."
+msgstr ""
+
+#: ../src/documents/file_commands.cpp:238
+msgctxt "chrono_text::FileCommands|"
+msgid "Save As"
+msgstr ""
+
+#: ../src/documents/file_commands.cpp:243
+#: ../src/documents/file_commands.cpp:267
+msgctxt "chrono_text::FileCommands|"
+msgid "The file is already opened in Chrono Text."
+msgstr ""
+
+#: ../src/documents/file_commands.cpp:262
+msgctxt "chrono_text::FileCommands|"
+msgid "Save a Copy As"
+msgstr ""
+
+#: ../src/documents/file_commands.cpp:310
+msgctxt "chrono_text::FileCommands|"
+msgid "Save"
+msgstr ""
+
+#: ../src/documents/file_commands.cpp:311
+#, qt-format
+msgctxt "chrono_text::FileCommands|"
+msgid "Save file \"%1\" ?"
 msgstr ""

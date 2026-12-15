@@ -3,9 +3,10 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// menu_table.h 0.0.8
+// menu_table.h 0.0.11
 
 // --- Version history ----------------------------------------------------
+// v0.0.11: New, Open, the saves and the closes
 // v0.0.8: About
 // v0.0.3: A second shortcut, which the menu does not show
 // v0.0.2: Initial release
@@ -27,6 +28,19 @@ enum class Command {
     Uppercase,
     Lowercase,
     About,
+    New,
+    Open,
+    Save,
+    SaveAs,
+    SaveCopyAs,
+    SaveAll,
+    Close,
+    CloseAll,
+    CloseAllButActive,
+    CloseAllButPinned,
+    CloseAllToLeft,
+    CloseAllToRight,
+    CloseAllUnchanged,
 };
 
 // The text of a separator line.

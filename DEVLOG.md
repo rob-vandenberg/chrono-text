@@ -50,3 +50,9 @@ the copied scaling style); `LICENSE` is the shared licence file, which the About
 
 Keys of the UI scaling: Ctrl+Alt++ (or Ctrl+Alt+=) and Ctrl+Alt+- change the scale by 5%, Ctrl+Alt+0 resets it to
 100%; each change is stored at once.
+
+## 0.0.11 (15 December 2026)
+
+Documents in tabs: New, Open, Save, Save As, Save a Copy As, Save All, Close, Close All and the Close Multiple
+commands, with the save question (three and five buttons), the tab icons, pin and close buttons, and the window title
+with the full path. Files are read and written as UTF-8 until the encodings come.

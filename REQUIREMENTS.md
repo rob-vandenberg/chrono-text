@@ -40,8 +40,9 @@ The detailed features are worked out with the owner in brainstorms, and added he
 
 ### The main window
 
-1. The window is titled "Chrono Text" and holds a text area (Scintilla) below the menu bar. Text can be typed,
-   selected and edited in it.
+1. The window holds the open documents in tabs below the menu bar, each with its own text area (Scintilla). Text
+   can be typed, selected and edited in it. The title is "<full path> - Chrono Text", with "*" in front while the
+   current document has unsaved changes, and "new <n> - Chrono Text" for a new file (see Documents and tabs).
 2. The window and the taskbar show the application icon, `art/chrono-text.svg`.
 3. The window remembers its size and position, kept at 100% so it opens right at every UI scaling, and opens
    maximized again when it was closed maximized. The first time it opens at 1000 x 700 at 100%, centred on the
@@ -91,6 +92,39 @@ The detailed features are worked out with the owner in brainstorms, and added he
 6. The last menu, "?", ends with About, with F1 (the owner, 14 December 2026); its other items come later. About
    opens the shared Chrono About box with the program's name, version, icon and licence; it shows no repository link
    and no Check for Update until the GitHub repository exists. It keeps its size and place.
+
+### Documents and tabs
+
+From the reading chat's description `02a-files-and-tabs.md` (sections 1 to 7) and the owner's decisions. Until the
+encodings come (step 2, stage 4), files are read and written as UTF-8.
+
+1. New (Ctrl+N) opens an empty tab at the end, named "new <n>" with the lowest number no open new tab uses; a new
+   file is UTF-8 without BOM with Unix (LF) line endings.
+2. Open (Ctrl+O) asks for one or more files in a dialog titled "Open", with the filter "All types (*)" ("*" and not
+   the reference program's "*.*", which would hide the many Linux files without an extension). Each file opens in a
+   new tab at the end; the last becomes current. A file already open (same full path) only becomes current. A file
+   that does not exist is created after the question "Create new file"; a file in a missing folder, or one that
+   cannot be read, gives an error. A folder opens every file in it and its subfolders, asking first above 200
+   files. Opening a file does not replace an unchanged empty new tab: it stays open beside the opened file, as
+   in the reference program. In an opened file Enter inserts the file's first
+   line ending (CR LF, CR or LF).
+3. Save (Ctrl+S) writes the file; a new file goes to Save As. A file without write permission is refused ("Save
+   Failed - File is Read-Only"), and so is Save As or Save a Copy As over such a file. Save As (Ctrl+Alt+S) uses Qt's own save dialog with the check box "Append extension"
+   (remembered, off at first); a path open in another tab is refused and that tab becomes current. Save a Copy As
+   writes the text elsewhere and leaves the tab as it was, with a check box to open the copy. Save All
+   (Ctrl+Shift+S) saves every changed tab. A full disk or a failed write shows an error and keeps the unsaved
+   changes; where the folder allows, the old file stays whole when writing fails.
+4. Close (Ctrl+W), Close All (Ctrl+Shift+W) and Close Multiple Documents (all but active, all but pinned, all to the
+   left, all to the right, all unchanged). A tab with unsaved changes asks "Save file "<file>" ?" with Yes, No and
+   Cancel; when more than one file to close has unsaved changes, also "Yes to all" and "No to all". Yes on a new
+   file opens Save As, and cancelling it cancels the close. Cancel stops the whole command. After closing the
+   current tab the one to its right becomes current, else the one to its left. There is always one tab: closing the
+   last leaves an empty "new <n>" tab.
+5. Each tab shows the file name ("&" as it is) with a state icon (read-only on disk, unsaved in red, saved in blue),
+   a pin button and a close button. Tabs can be dragged to another place. The current tab carries a coloured bar on
+   top; the others are dimmer.
+6. Exit asks about every unsaved document, as Close All does, and Cancel keeps the window open. (Stage 3 replaces
+   this with remembering the tabs, decision 12.)
 
 ### Keys of the text area
 

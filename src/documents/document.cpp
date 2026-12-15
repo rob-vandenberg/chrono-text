@@ -1,0 +1,159 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+//
+// Chrono Text, a text editor for Linux.
+// Copyright (C) 2026 Rob Vandenberg <RobVandenberg64@gmail.com>
+//
+// This program is free software: you can redistribute it and/or modify it
+// under the terms of the GNU Affero General Public License version 3 as
+// published by the Free Software Foundation.
+//
+// This program is distributed in the hope that it will be useful, but
+// WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU Affero
+// General Public License for more details.
+//
+// You should have received a copy of the GNU Affero General Public License
+// along with this program. If not, see <https://www.gnu.org/licenses/>.
+
+#include "documents/document.h"
+
+#include "text_area_keys.h"
+
+#include <ScintillaEditBase.h>
+#include <Scintilla.h>
+
+#include <QCoreApplication>
+#include <QFileInfo>
+
+// --- Version ------------------------------------------------------------
+// document.cpp 0.0.11
+
+// --- Version history ----------------------------------------------------
+// v0.0.11: Initial release
+
+namespace chrono_text {
+
+Document::Document(QWidget *areaParent, QObject *parent)
+    : QObject(parent)
+    , m_textArea(new ScintillaEditBase(areaParent))
+{
+    m_textArea->send(SCI_SETCODEPAGE, SC_CP_UTF8);
+    m_textArea->send(SCI_SETEOLMODE, SC_EOL_LF);  // a new file has the system's line endings
+    assignDefaultKeys(m_textArea);
+    connect(m_textArea, &ScintillaEditBase::savePointChanged, this, [this] { emit stateChanged(); });
+}
+
+Document::~Document()
+{
+    delete m_textArea;
+}
+
+ScintillaEditBase *Document::textArea() const
+{
+    return m_textArea;
+}
+
+QString Document::path() const
+{
+    return m_path;
+}
+
+void Document::setPath(const QString &path)
+{
+    m_path = path;
+    m_newNumber = 0;
+    emit stateChanged();
+}
+
+bool Document::isNew() const
+{
+    return m_path.isEmpty();
+}
+
+int Document::newNumber() const
+{
+    return m_newNumber;
+}
+
+void Document::setNewNumber(int number)
+{
+    m_newNumber = number;
+    emit stateChanged();
+}
+
+QString Document::displayName() const
+{
+    if (isNew())
+        return QCoreApplication::translate("Documents", "new %1").arg(m_newNumber);
+    return QFileInfo(m_path).fileName();
+}
+
+bool Document::isPinned() const
+{
+    return m_pinned;
+}
+
+void Document::setPinned(bool pinned)
+{
+    m_pinned = pinned;
+    emit stateChanged();
+}
+
+bool Document::isUnsaved() const
+{
+    return m_markedUnsaved || m_textArea->send(SCI_GETMODIFY) != 0;
+}
+
+void Document::markUnsaved()
+{
+    m_markedUnsaved = true;
+    emit stateChanged();
+}
+
+bool Document::isEmptyUnchangedNew() const
+{
+    return isNew() && !isUnsaved() && m_textArea->send(SCI_GETLENGTH) == 0;
+}
+
+bool Document::isReadOnlyOnDisk() const
+{
+    if (isNew())
+        return false;
+    const QFileInfo file(m_path);
+    return file.exists() && !file.isWritable();
+}
+
+QByteArray Document::bytes() const
+{
+    const auto length = m_textArea->send(SCI_GETLENGTH);
+    // Scintilla writes a closing zero after the text, so it gets room for one more.
+    QByteArray buffer(static_cast<qsizetype>(length) + 1, Qt::Uninitialized);
+    m_textArea->send(SCI_GETTEXT, static_cast<Scintilla::uptr_t>(length + 1), reinterpret_cast<Scintilla::sptr_t>(buffer.data()));
+    buffer.truncate(static_cast<qsizetype>(length));
+    return buffer;
+}
+
+void Document::setTextFromFile(const QByteArray &bytes)
+{
+    m_textArea->send(SCI_CLEARALL);
+    m_textArea->send(SCI_APPENDTEXT, static_cast<Scintilla::uptr_t>(bytes.size()), reinterpret_cast<Scintilla::sptr_t>(bytes.constData()));
+    m_textArea->send(SCI_EMPTYUNDOBUFFER);
+    m_textArea->send(SCI_GOTOPOS, 0);
+    // The first line ending in the file decides what Enter inserts; a file without one keeps the default.
+    const qsizetype end = bytes.indexOf('\n');
+    const qsizetype carriageReturn = bytes.indexOf('\r');
+    if (carriageReturn >= 0 && (end < 0 || carriageReturn < end))
+        m_textArea->send(SCI_SETEOLMODE, carriageReturn + 1 == end ? SC_EOL_CRLF : SC_EOL_CR);
+    else if (end >= 0)
+        m_textArea->send(SCI_SETEOLMODE, SC_EOL_LF);
+    markSaved();
+}
+
+void Document::markSaved()
+{
+    m_markedUnsaved = false;
+    m_textArea->send(SCI_SETSAVEPOINT);
+    emit stateChanged();
+}
+
+} // namespace chrono_text

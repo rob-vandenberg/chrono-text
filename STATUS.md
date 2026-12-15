@@ -1,8 +1,8 @@
 # Status of Chrono Text
 
-Version 0.0.10: the first window, with the File, Edit, Search, View and Encoding menus and a text area that has the
-reference program's default keys. Only Exit and the items the text area does by itself work; every other menu item
-is greyed out. The window shows the application icon, and the program can be built into `.deb` and `.rpm` packages.
+Version 0.0.11: the window holds documents in tabs, each with a text area that has the reference program's default
+keys. New, Open, the saves and the closes of the File menu work, with their questions; the title shows the file's
+full path. Files are read and written as UTF-8 for now. Menu items without behaviour yet are greyed out. The window shows the application icon, and the program can be built into `.deb` and `.rpm` packages.
 Every menu text can be translated and changes at once with the language; only US English is carried yet.
 The window and menus use the Chrono palette (Light, Dark, Follow the system), Noto Sans 10pt and the UI scaling.
 The window remembers its size and place, and only one Chrono Text runs per person.

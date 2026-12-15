@@ -5,7 +5,7 @@ The order in which Chrono Text is built. The owner decides the order and may cha
 | Step | What it brings | Status |
 |---|---|---|
 | 1 | The basic editor: the window, the File, Edit, Search, View and Encoding menus, and the Settings window | In progress |
-| 2 | Opening and saving (encodings, BOM, line endings, the status bar), and programming languages: the Language menu, `langs.xml`, recognising a file's language, and colouring it | Not started |
+| 2 | Opening and saving (encodings, BOM, line endings, the status bar), and programming languages: the Language menu, `langs.xml`, recognising a file's language, and colouring it | In progress |
 | 3 | Themes: the editor's colours from theme files, which must look the same as in the reference program | Not started |
 | 4 | EOL conversion: Windows, Unix and Macintosh line endings | Not started |
 | 5 | Column editing: selecting and typing in a column with Alt and the mouse | Not started |

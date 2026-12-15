@@ -1,0 +1,102 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+//
+// Chrono Text, a text editor for Linux.
+// Copyright (C) 2026 Rob Vandenberg <RobVandenberg64@gmail.com>
+//
+// This program is free software: you can redistribute it and/or modify it
+// under the terms of the GNU Affero General Public License version 3 as
+// published by the Free Software Foundation.
+//
+// This program is distributed in the hope that it will be useful, but
+// WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU Affero
+// General Public License for more details.
+//
+// You should have received a copy of the GNU Affero General Public License
+// along with this program. If not, see <https://www.gnu.org/licenses/>.
+
+
+#pragma once
+
+#include "documents/file_dialogs.h"
+#include "documents/questions.h"
+
+#include <QObject>
+#include <QString>
+#include <QStringList>
+
+#include <vector>
+
+class QWidget;
+
+// --- Version ------------------------------------------------------------
+// file_commands.h 0.0.11
+
+// --- Version history ----------------------------------------------------
+// v0.0.11: Initial release
+
+namespace chrono_text {
+
+class Document;
+class DocumentTabs;
+
+// The File menu's commands on the open documents: New, Open, the saves and the closes, with their questions.
+class FileCommands : public QObject
+{
+    Q_OBJECT
+
+public:
+    FileCommands(DocumentTabs *tabs, QWidget *window, Asker asker, FileDialogs dialogs);
+
+    void setAsker(Asker asker);
+    void setFileDialogs(FileDialogs dialogs);
+
+    // A new, empty "new <n>" tab at the end, made current.
+    Document *newFile();
+    // Asks for files and opens them.
+    void open();
+    // Opens files and folders one after the other; the last one opened becomes current.
+    void openPaths(const QStringList &paths);
+    // Opens one file, or makes its tab current when it is open already; null when it could not be opened.
+    Document *openPath(const QString &path);
+
+    // Each gives false when the document was not saved: cancelled, refused or failed.
+    bool save(Document *document);
+    bool saveAs(Document *document);
+    void saveCopyAs(Document *document);
+    bool saveAll();
+
+    // Each gives false when a question was cancelled or a save did not happen; the tabs closed until then stay closed.
+    bool close(Document *document);
+    bool closeAll();
+    bool closeAllButActive();
+    bool closeAllButPinned();
+    bool closeAllToLeft();
+    bool closeAllToRight();
+    bool closeAllUnchanged();
+    // Before the program ends: asks about every unsaved document, closes nothing; false when cancelled.
+    bool closeForExit();
+
+signals:
+    void fileOpened(const QString &path);
+    // A file's tab closed, or its document was saved under another name.
+    void fileClosed(const QString &path);
+
+private:
+    Answer ask(const Question &question) const;
+    void showError(const QString &title, const QString &text) const;
+    Document *documentWithPath(const QString &path) const;
+    bool openFolder(const QString &folder);
+    // Shows the read-only error when the file exists and may not be written.
+    bool refusedAsReadOnly(const QString &path) const;
+    bool write(Document *document, const QString &path);
+    bool closeDocuments(const std::vector<Document *> &documents, bool forExit);
+    void removeDocument(Document *document);
+
+    DocumentTabs *m_tabs;
+    QWidget *m_window;
+    Asker m_asker;
+    FileDialogs m_dialogs;
+};
+
+} // namespace chrono_text

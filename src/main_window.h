@@ -11,15 +11,21 @@ class QAction;
 class QSettings;
 class ScintillaEditBase;
 
+namespace chrono_text {
+class DocumentTabs;
+class FileCommands;
+}
+
 // --- Version ------------------------------------------------------------
-// main_window.h 0.0.8
+// main_window.h 0.0.11
 
 // --- Version history ----------------------------------------------------
+// v0.0.11: The documents in tabs, the File menu's commands and the window title
 // v0.0.8: The menu "?" with About, which opens the shared About box; the settings keep its place
 // v0.0.7: comeToFront, for a second start; the smallest size
 // v0.0.2: Initial release
 
-// The window of Chrono Text: the menus File, Edit, Search, View and Encoding, and the text area.
+// The window of Chrono Text: the menus, and the open documents in tabs.
 class MainWindow : public QMainWindow
 {
     Q_OBJECT
@@ -28,7 +34,10 @@ public:
     // `settings` keeps the size and place of the windows it opens; without it they open at their first size.
     explicit MainWindow(QSettings *settings = nullptr, QWidget *parent = nullptr);
 
+    // The text area of the current document.
     ScintillaEditBase *textArea() const;
+    chrono_text::DocumentTabs *documentTabs() const;
+    chrono_text::FileCommands *fileCommands() const;
     // The action of a menu item with a command; null for a command no menu item has.
     QAction *actionFor(Command command) const;
 
@@ -38,11 +47,17 @@ public:
     // Opens the About box, or brings it to the front when it is open already.
     CAboutBox *showAbout();
 
+protected:
+    // Asks about unsaved documents first; Cancel keeps the window open.
+    void closeEvent(QCloseEvent *event) override;
+
 private:
     void run(Command command);
+    void showTitle();
 
     QSettings *m_settings;
-    ScintillaEditBase *m_textArea;
+    chrono_text::DocumentTabs *m_tabs;
+    chrono_text::FileCommands *m_files;
     CAboutBox *m_about = nullptr;
     std::map<Command, QAction *> m_actions;
 };

@@ -1,0 +1,89 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+//
+// Chrono Text, a text editor for Linux.
+// Copyright (C) 2026 Rob Vandenberg <RobVandenberg64@gmail.com>
+//
+// This program is free software: you can redistribute it and/or modify it
+// under the terms of the GNU Affero General Public License version 3 as
+// published by the Free Software Foundation.
+//
+// This program is distributed in the hope that it will be useful, but
+// WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU Affero
+// General Public License for more details.
+//
+// You should have received a copy of the GNU Affero General Public License
+// along with this program. If not, see <https://www.gnu.org/licenses/>.
+
+#pragma once
+
+#include <QByteArray>
+#include <QObject>
+#include <QString>
+
+class ScintillaEditBase;
+class QWidget;
+
+// --- Version ------------------------------------------------------------
+// document.h 0.0.11
+
+// --- Version history ----------------------------------------------------
+// v0.0.11: Initial release
+
+namespace chrono_text {
+
+// One open file, or one new file that has no path yet, with its own text area.
+class Document : public QObject
+{
+    Q_OBJECT
+
+public:
+    // Makes the text area as a child of `areaParent`; the text area goes when the document goes.
+    explicit Document(QWidget *areaParent, QObject *parent = nullptr);
+    ~Document() override;
+
+    ScintillaEditBase *textArea() const;
+
+    // The full path; empty for a new file.
+    QString path() const;
+    void setPath(const QString &path);
+    bool isNew() const;
+    // The number of a new file, as in "new 1"; 0 for a file with a path.
+    int newNumber() const;
+    void setNewNumber(int number);
+    // The name a tab shows: the file name without its folder, or "new <n>".
+    QString displayName() const;
+
+    bool isPinned() const;
+    void setPinned(bool pinned);
+
+    // Whether the text differs from the file, or was marked so.
+    bool isUnsaved() const;
+    // Marks the text as differing from the file although it has not been edited (a file changed on disk).
+    void markUnsaved();
+    // A new file with nothing typed in it, which may close or go without asking.
+    bool isEmptyUnchangedNew() const;
+    // The file exists and may not be written.
+    bool isReadOnlyOnDisk() const;
+
+    // The text as it is written to the file.
+    QByteArray bytes() const;
+    // Puts the file's text in the text area: no undo history, and no unsaved changes. Enter then inserts the file's
+    // first line ending.
+    void setTextFromFile(const QByteArray &bytes);
+    // After a save: the text equals the file.
+    void markSaved();
+
+signals:
+    // The name, the path, the pin or the unsaved state changed.
+    void stateChanged();
+
+private:
+    ScintillaEditBase *m_textArea;
+    QString m_path;
+    int m_newNumber = 0;
+    bool m_pinned = false;
+    bool m_markedUnsaved = false;
+};
+
+} // namespace chrono_text

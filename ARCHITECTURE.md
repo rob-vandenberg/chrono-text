@@ -38,3 +38,10 @@ C++20, Qt 6 Widgets, built with CMake.
     `LICENSE` is the shared licence file of the Chrono programs, unchanged: one line per paragraph, for the About box;
     `src/menus/help_menu.cpp` is the menu "?".
 14. `src/scale_keys.*` gives the main window the keys of the UI scaling, and stores the scale in `appearance/scale`.
+15. Documents (`src/documents/`): `document.*` is one open file or new file with its own text area;
+    `document_tabs.*` holds them in a tab row (`document_tab_bar.*`, which marks the current tab) above a stack of
+    their text areas; `file_commands.*` does the File menu's New, Open, saves and closes with their questions;
+    `file_dialogs.*` the open and save dialogs; `document_file.*` reads and writes whole files (QSaveFile, so a
+    failed write leaves the old file whole where the folder allows); `questions.*` shows a question through
+    CMessageBox. The questions and the file dialogs are functions the tests replace, so the tests answer without
+    windows.
