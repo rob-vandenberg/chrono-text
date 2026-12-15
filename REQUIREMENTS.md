@@ -179,7 +179,8 @@ to 4), and the owner's decisions.
     has the radio mark; choosing one gives the tab that language and shows its long name in the status bar, and the
     choice sticks through Save As and the next start.
 16. A file's language is recognised when it is opened and when it is saved under a new name (unless the user chose
-    one): by its extension, ignoring case, with the later language of `langs.xml` winning a shared one (`.tex` is
+    one): first by the user's own extensions in the theme in use (a `<LexerType>`'s `ext`, ignoring case), then by its
+    extension, ignoring case, with the later language of `langs.xml` winning a shared one (`.tex` is
     TeX); then a file name such as `Makefile`, `CMakeLists.txt`, `SConstruct`, `Rakefile` or `PKGBUILD`; then the
     first line (`#!` with `sh`, `python`, `perl`, `php`, `ruby` or `node`; `<?xml`, `<?php`, `<html`,
     `<!DOCTYPE html`, other `<?`). A new file is Normal Text.

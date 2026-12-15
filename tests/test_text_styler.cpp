@@ -22,9 +22,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_text_styler.cpp 0.0.21
+// test_text_styler.cpp 0.0.22
 
 // --- Version history ----------------------------------------------------
+// v0.0.22: The user's own extensions
 // v0.0.21: The named global colours, light and dark
 // v0.0.20: Initial release
 
@@ -50,6 +51,7 @@ private slots:
     void theNamedColoursAreApplied();
     void darkAndLightSwitchEveryTabAtOnce();
     void aWindowStartedDarkUsesTheDarkTheme();
+    void theUsersOwnExtensionsComeFirst();
 
 private:
     Document *openWith(const QString &name, const QByteArray &text);
@@ -245,6 +247,27 @@ void TestTextStyler::aWindowStartedDarkUsesTheDarkTheme()
     MainWindow dark;
     useDarkColours(before);
     QCOMPARE(dark.textArea()->send(SCI_STYLEGETBACK, STYLE_DEFAULT), colour(0x3F3F3F));
+}
+
+void TestTextStyler::theUsersOwnExtensionsComeFirst()
+{
+    // The user's own stylers.xml gives Python the extensions "h" and "pyx2".
+    QFile shipped(":/data/themes/stylers.xml");
+    QVERIFY(shipped.open(QIODevice::ReadOnly));
+    QByteArray theme = shipped.readAll();
+    const QByteArray python = R"(<LexerType name="python" desc="Python" ext="")";
+    QVERIFY(theme.contains(python));
+    theme.replace(python, R"(<LexerType name="python" desc="Python" ext="h PYX2")");
+    const QString folder = QStandardPaths::writableLocation(QStandardPaths::GenericConfigLocation) + "/chrono-text";
+    QDir().mkpath(folder);
+    QFile own(folder + "/stylers.xml");
+    QVERIFY(own.open(QIODevice::WriteOnly));
+    own.write(theme);
+    own.close();
+    m_window->textStyler()->setTheme("stylers.xml");
+    QCOMPARE(openWith("header.h", "x\n")->language(), QString("python"));  // before langs.xml's C++
+    QCOMPARE(openWith("tool.pyx2", "x\n")->language(), QString("python"));
+    QCOMPARE(openWith("main.cpp", "x\n")->language(), QString("cpp"));
 }
 
 QTEST_MAIN(TestTextStyler)

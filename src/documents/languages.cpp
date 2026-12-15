@@ -25,9 +25,10 @@
 #include <QXmlStreamReader>
 
 // --- Version ------------------------------------------------------------
-// languages.cpp 0.0.20
+// languages.cpp 0.0.22
 
 // --- Version history ----------------------------------------------------
+// v0.0.22: The user's own extensions come first
 // v0.0.20: The keyword lists
 // v0.0.16: Initial release
 
@@ -253,10 +254,26 @@ QString keywords(const QString &language, const QString &list)
     return QString();
 }
 
+std::vector<Extensions> &ownExtensions()
+{
+    static std::vector<Extensions> extensions;
+    return extensions;
+}
+
+void setOwnExtensions(std::vector<Extensions> extensions)
+{
+    ownExtensions() = std::move(extensions);
+}
+
 QString recognise(const QString &path, const QByteArray &text)
 {
     const QFileInfo info(path);
     const QString suffix = info.suffix().toLower();
+    // Step 1: the user's own extensions in the theme decide (02b section 3.1).
+    for (const Extensions &language : ownExtensions()) {
+        if (!suffix.isEmpty() && language.extensions.contains(suffix) && find(language.name) != nullptr)
+            return language.name;
+    }
     if (!suffix.isEmpty()) {
         const auto &extensions = extensionsFromFile();
         // From the last language to the first: when two share an extension, the later one wins.

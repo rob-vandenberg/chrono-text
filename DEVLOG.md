@@ -107,3 +107,7 @@ words), sub-styles and properties; missing fonts become Noto Sans Mono.
 
 Themes, stage 3: the current line, selections, carets, fold margin and white space get the theme's colours; the text
 area follows Light, Dark and Follow the system with the light-mode and dark-mode themes.
+
+## 0.0.22 (15 December 2026)
+
+Themes, stage 4: the user's own extensions in the theme decide a file's language first.

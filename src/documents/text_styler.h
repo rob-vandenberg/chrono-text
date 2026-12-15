@@ -27,9 +27,10 @@
 class ScintillaEditBase;
 
 // --- Version ------------------------------------------------------------
-// text_styler.h 0.0.21
+// text_styler.h 0.0.22
 
 // --- Version history ----------------------------------------------------
+// v0.0.22: The theme's extra extensions are used in recognition
 // v0.0.21: The light or dark theme
 // v0.0.20: Initial release
 
@@ -60,6 +61,7 @@ public:
 
 private:
     void style(Document *document);
+    void useOwnExtensions() const;
 
     DocumentTabs *m_tabs;
     bool m_dark;

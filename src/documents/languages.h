@@ -25,9 +25,10 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// languages.h 0.0.20
+// languages.h 0.0.22
 
 // --- Version history ----------------------------------------------------
+// v0.0.22: The user's own extensions come first
 // v0.0.20: The keyword lists
 // v0.0.16: Initial release
 
@@ -66,7 +67,11 @@ std::vector<Extensions> readExtensions(const QString &file);
 // The words of one keyword list of a language in langs.xml; empty when it has none.
 QString keywords(const QString &language, const QString &list);
 
-// The language of a file, recognised by its extension, its name, then its first line (description 02b section 3).
+// The user's own extra extensions per language, from the theme in use; they come first in recognition.
+void setOwnExtensions(std::vector<Extensions> extensions);
+
+// The language of a file, recognised by the user's own extensions, then its extension, its name, then its first line
+// (description 02b section 3).
 QString recognise(const QString &path, const QByteArray &text);
 
 } // namespace languages

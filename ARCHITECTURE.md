@@ -77,3 +77,5 @@ C++20, Qt 6 Widgets, built with CMake.
 23. The named global colours are applied by `text_styler.cpp` as Scintilla element colours. `TextStyler::showDark`
     switches between the light-mode and the dark-mode theme; `main.cpp` calls it when `Appearance` says the theme
     changed.
+24. The theme's extra extensions: `TextStyler` hands the theme in use's `<LexerType ext>` lists to
+    `languages::setOwnExtensions`, and `languages::recognise` checks them before `langs.xml`.

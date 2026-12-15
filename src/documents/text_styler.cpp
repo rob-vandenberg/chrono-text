@@ -34,9 +34,10 @@
 #include <array>
 
 // --- Version ------------------------------------------------------------
-// text_styler.cpp 0.0.21
+// text_styler.cpp 0.0.22
 
 // --- Version history ----------------------------------------------------
+// v0.0.22: The theme's extra extensions are used in recognition
 // v0.0.21: The named global colours, and the light or dark theme
 // v0.0.20: Initial release
 
@@ -204,6 +205,7 @@ TextStyler::TextStyler(DocumentTabs *tabs, bool dark)
     , m_dark(dark)
     , m_theme(text_themes::load(dark ? text_themes::darkDefault : text_themes::lightDefault))
 {
+    useOwnExtensions();
     connect(m_tabs, &DocumentTabs::documentAdded, this, &TextStyler::style);
     connect(m_tabs, &DocumentTabs::documentChanged, this, [this](Document *document) {
         const auto applied = m_applied.find(document);
@@ -232,9 +234,21 @@ void TextStyler::showDark(bool dark)
     setTheme(dark ? text_themes::darkDefault : text_themes::lightDefault);
 }
 
+// The theme's extra extensions become the first step of recognising a file's language.
+void TextStyler::useOwnExtensions() const
+{
+    std::vector<languages::Extensions> own;
+    for (const LexerTheme &lexer : m_theme.lexers) {
+        if (!lexer.extensions.isEmpty())
+            own.push_back({lexer.name, lexer.extensions, {}});
+    }
+    languages::setOwnExtensions(std::move(own));
+}
+
 void TextStyler::setTheme(const QString &themeName)
 {
     m_theme = text_themes::load(themeName);
+    useOwnExtensions();
     for (Document *document : m_tabs->documents())
         style(document);
 }

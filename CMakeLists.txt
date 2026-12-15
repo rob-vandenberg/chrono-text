@@ -1,10 +1,11 @@
 cmake_minimum_required(VERSION 3.16)
-project(chrono-text VERSION 0.0.21 LANGUAGES CXX)
+project(chrono-text VERSION 0.0.22 LANGUAGES CXX)
 
 # --- Version ------------------------------------------------------------
-# CMakeLists.txt 0.0.21
+# CMakeLists.txt 0.0.22
 
 # --- Version history ----------------------------------------------------
+# v0.0.22: The user's own extensions from the theme
 # v0.0.21: The named global colours, light and dark
 # v0.0.20: The text coloured by the theme
 # v0.0.19: The theme files and their reading
