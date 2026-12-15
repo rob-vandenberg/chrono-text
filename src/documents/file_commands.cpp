@@ -36,9 +36,10 @@
 #include <set>
 
 // --- Version ------------------------------------------------------------
-// file_commands.cpp 0.0.16
+// file_commands.cpp 0.0.17
 
 // --- Version history ----------------------------------------------------
+// v0.0.17: An opened file replaces a lone unchanged new tab
 // v0.0.16: Files get their language on opening and on Save As
 // v0.0.14: Files are read and written in their encoding
 // v0.0.12: Files changed or deleted on disk, Reload from Disk; a file saved under a new name leaves the recent list
@@ -195,6 +196,8 @@ Document *FileCommands::openPath(const QString &path)
         showError(tr("ERROR"), tr("Cannot open file \"%1\".").arg(file));
         return nullptr;
     }
+    // When the only tab is an unchanged new tab, the opened file takes its place (description 02a section 2.10).
+    Document *replaced = m_tabs->count() == 1 && m_tabs->current()->isEmptyUnchangedNew() ? m_tabs->current() : nullptr;
     Document *document = m_tabs->createDocument();
     document->setPath(file);
     const DecodedFile decoded = decodeFile(bytes);
@@ -204,6 +207,8 @@ Document *FileCommands::openPath(const QString &path)
     document->rememberDiskState();
     m_tabs->append(document);
     m_tabs->setCurrent(document);
+    if (replaced != nullptr)
+        m_tabs->remove(replaced);
     document->textArea()->setFocus();
     emit fileOpened(file);
     return document;

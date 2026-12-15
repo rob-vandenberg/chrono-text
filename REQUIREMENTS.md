@@ -106,8 +106,9 @@ to 4), and the owner's decisions.
    new tab at the end; the last becomes current. A file already open (same full path) only becomes current. A file
    that does not exist is created after the question "Create new file"; a file in a missing folder, or one that
    cannot be read, gives an error. A folder opens every file in it and its subfolders, asking first above 200
-   files. Opening a file does not replace an unchanged empty new tab: it stays open beside the opened file, as
-   in the reference program. In an opened file Enter inserts the file's first
+   files. When the only tab is an unchanged empty new tab, the opened file takes its place: that tab
+   closes (Open, files given at start, recent files, Open All Recent Files). File › New never replaces a tab, and a
+   new tab with text in it, or one of several tabs, stays. In an opened file Enter inserts the file's first
    line ending (CR LF, CR or LF).
 3. Save (Ctrl+S) writes the file; a new file goes to Save As. A file without write permission is refused ("Save
    Failed - File is Read-Only"), and so is Save As or Save a Copy As over such a file. Save As (Ctrl+Alt+S) uses Qt's own save dialog with the check box "Append extension"

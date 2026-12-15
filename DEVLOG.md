@@ -84,3 +84,8 @@ INS or OVR, for the current tab.
 Languages: the Language menu with every built-in language, recognition by extension, file name and first line, the
 language's long name in the status bar, and the choice kept through Save As and restarts. The program ships
 `langs.xml`. Colouring follows with step 3.
+
+## 0.0.17 (15 December 2026)
+
+An opened file takes the place of a lone unchanged new tab, as the reference program does (the corrected description
+02a section 2.10).

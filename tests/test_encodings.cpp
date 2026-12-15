@@ -19,9 +19,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_encodings.cpp 0.0.14
+// test_encodings.cpp 0.0.17
 
 // --- Version history ----------------------------------------------------
+// v0.0.17: A second new tab keeps the first from being replaced
 // v0.0.14: Initial release
 
 using namespace chrono_text;
@@ -262,6 +263,7 @@ void TestEncodings::convertToKeepsTheCharacters()
 void TestEncodings::theRadioMarkFollowsTheCurrentTab()
 {
     writeFile(path("bom.txt"), "\xEF\xBB\xBFx");
+    files()->newFile();  // two new tabs: the opened file replaces neither
     Document *withBom = files()->openPath(path("bom.txt"));
     QVERIFY(menu()->chooseAction(encodings::utf8Bom)->isChecked());
     m_window->documentTabs()->setCurrent(m_window->documentTabs()->documents()[0]);

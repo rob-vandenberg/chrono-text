@@ -24,9 +24,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_documents.cpp 0.0.13
+// test_documents.cpp 0.0.17
 
 // --- Version history ----------------------------------------------------
+// v0.0.17: An opened file replaces a lone unchanged new tab
 // v0.0.13: The tabs and unsaved changes kept between starts
 // v0.0.12: The recent files list, files changed or deleted on disk, Reload from Disk, the files given at start
 // v0.0.11: Initial release
@@ -81,6 +82,7 @@ private slots:
 
     void aNewFileTakesTheLowestFreeNumber();
     void anOpenFileOpensOnceInATabAtTheEnd();
+    void onlyALoneUnchangedNewTabIsReplaced();
     void aMissingFileIsCreatedAfterAsking();
     void aFileInAMissingFolderCannotBeOpened();
     void aFolderOfMoreThan200FilesAsksFirst();
@@ -182,13 +184,33 @@ void TestDocuments::anOpenFileOpensOnceInATabAtTheEnd()
     writeFile(path("a.txt"), "alpha");
     writeFile(path("b.txt"), "beta");
     files()->openPaths({path("a.txt"), path("b.txt")});
-    QCOMPARE(tabNames(tabs()), QStringList({"new 1", "a.txt", "b.txt"}));
+    QCOMPARE(tabNames(tabs()), QStringList({"a.txt", "b.txt"}));  // a.txt took the place of "new 1"
     QCOMPARE(current()->path(), path("b.txt"));
     QCOMPARE(current()->bytes(), QByteArray("beta"));
     QVERIFY(!current()->isUnsaved());
     files()->openPath(path("a.txt"));
-    QCOMPARE(tabs()->count(), 3);
+    QCOMPARE(tabs()->count(), 2);
     QCOMPARE(current()->path(), path("a.txt"));
+}
+
+void TestDocuments::onlyALoneUnchangedNewTabIsReplaced()
+{
+    for (const char *name : {"a.txt", "b.txt", "c.txt"})
+        writeFile(path(name), name);
+    files()->newFile();  // File > New never replaces a tab
+    QCOMPARE(tabs()->count(), 2);
+    files()->openPath(path("a.txt"));  // two new tabs: neither is replaced
+    QCOMPARE(tabs()->count(), 3);
+    files()->closeAll();
+    QCOMPARE(tabs()->count(), 1);
+    type(current(), "kept");  // a new tab with text is not replaced
+    files()->openPath(path("b.txt"));
+    QCOMPARE(tabs()->count(), 2);
+    m_answers.next = {Answer::No};  // "kept" is not saved
+    QVERIFY(files()->closeAll());
+    QCOMPARE(tabs()->count(), 1);
+    files()->openPath(path("c.txt"));
+    QCOMPARE(tabNames(tabs()), QStringList({"c.txt"}));
 }
 
 void TestDocuments::aMissingFileIsCreatedAfterAsking()
@@ -333,10 +355,11 @@ void TestDocuments::closeAsksWithThreeButtonsAndCancelKeepsTheTab()
     QCOMPARE(m_answers.asked[0].title, QString("Save"));
     QCOMPARE(m_answers.asked[0].text, QString("Save file \"%1\" ?").arg(path("a.txt")));
     QCOMPARE(m_answers.asked[0].answers, (std::vector<Answer>{Answer::Yes, Answer::No, Answer::Cancel}));
-    QCOMPARE(tabs()->count(), 2);
+    QCOMPARE(tabNames(tabs()), QStringList({"a.txt"}));
     m_answers.next = {Answer::No};
     QVERIFY(files()->close(document));
     QCOMPARE(tabs()->count(), 1);
+    QVERIFY(current()->isNew());
     QCOMPARE(fileBytes(path("a.txt")), QByteArray("a"));
 }
 
@@ -355,7 +378,6 @@ void TestDocuments::closingTheLastTabLeavesANewTab()
 {
     writeFile(path("a.txt"), "a");
     files()->openPath(path("a.txt"));
-    files()->close(tabs()->documents()[0]);
     QCOMPARE(tabNames(tabs()), QStringList({"a.txt"}));
     files()->close(current());
     QCOMPARE(tabNames(tabs()), QStringList({"new 1"}));
@@ -395,8 +417,8 @@ void TestDocuments::theCloseMultipleCommandsCloseTheirTabs()
         writeFile(path(name), name);
         files()->openPath(path(name));
     }
-    QCOMPARE(tabNames(tabs()), QStringList({"new 1", "a.txt", "b.txt", "c.txt", "d.txt"}));
-    tabs()->setCurrent(tabs()->documents()[2]);
+    QCOMPARE(tabNames(tabs()), QStringList({"a.txt", "b.txt", "c.txt", "d.txt"}));
+    tabs()->setCurrent(tabs()->documents()[1]);
     QVERIFY(files()->closeAllToLeft());
     QCOMPARE(tabNames(tabs()), QStringList({"b.txt", "c.txt", "d.txt"}));
     QVERIFY(files()->closeAllToRight());
@@ -429,15 +451,15 @@ void TestDocuments::theTitleShowsThePathAndTheUnsavedMark()
     QCOMPARE(m_window->windowTitle(), "*" + path("a.txt") + " - Chrono Text");
     files()->save(document);
     QCOMPARE(m_window->windowTitle(), path("a.txt") + " - Chrono Text");
-    tabs()->setCurrent(tabs()->documents()[0]);
-    QCOMPARE(m_window->windowTitle(), QString("new 1 - Chrono Text"));
+    files()->newFile();
+    QCOMPARE(m_window->windowTitle(), current()->displayName() + " - Chrono Text");
 }
 
 void TestDocuments::aTabShowsAnAmpersandAsItIs()
 {
     writeFile(path("a&b.txt"), "x");
     files()->openPath(path("a&b.txt"));
-    QCOMPARE(tabs()->tabBar()->tabText(1), QString("a&&b.txt"));  // "&&" draws one "&", never a mnemonic
+    QCOMPARE(tabs()->tabBar()->tabText(0), QString("a&&b.txt"));  // "&&" draws one "&", never a mnemonic
 }
 
 void TestDocuments::exitAsksAndCancelKeepsTheWindow()
@@ -519,7 +541,7 @@ void TestDocuments::theRecentCommandsOpenAndEmptyTheList()
     m_window->recentFilesMenu()->restoreAction()->trigger();
     QCOMPARE(current()->path(), path("b.txt"));
     m_window->recentFilesMenu()->openAllAction()->trigger();
-    QCOMPARE(tabNames(tabs()), QStringList({"new 1", "b.txt", "a.txt"}));
+    QCOMPARE(tabNames(tabs()), QStringList({"b.txt", "a.txt"}));  // b.txt took the place of the new tab
     files()->close(current());
     QCOMPARE(m_window->recentFiles()->paths(), QStringList({path("a.txt")}));
     m_window->recentFilesMenu()->emptyAction()->trigger();
