@@ -213,3 +213,8 @@ caret, the current line and the color of selected text. Settings whose function 
 
 The status bar has no fixed widths anymore: every section is as wide as its own text plus an equal share of the room that
 is left, and an empty one leaves no gap. The encoding has a short form too, and a change of language is followed at once.
+
+## 0.0.42 (15 December 2026)
+
+A thin line stands between the sections of the status bar. In Settings the line numbers have "Dynamic width" and "Constant
+width" without a label, and labelled fields under one another start at the same place.

@@ -31,10 +31,13 @@
 #include <QRadioButton>
 #include <QSpinBox>
 
+#include <algorithm>
+
 // --- Version ------------------------------------------------------------
-// settings_page.cpp 0.0.40
+// settings_page.cpp 0.0.42
 
 // --- Version history ----------------------------------------------------
+// v0.0.42: Labelled fields of a group start at the same place
 // v0.0.40: Initial release
 
 namespace chrono_text {
@@ -108,11 +111,45 @@ QBoxLayout *SettingsPage::row(QBoxLayout *group, Place place)
     return inside;
 }
 
-void SettingsPage::addLabel(QBoxLayout *row, const char *text)
+QLabel *SettingsPage::addLabel(QBoxLayout *row, const char *text)
 {
     auto *label = new QLabel;
     follow(text, [label](const QString &words) { label->setText(words); });
     row->addWidget(label);
+    return label;
+}
+
+void SettingsPage::addFieldLabel(QBoxLayout *group, QBoxLayout *row, const char *text, Place place)
+{
+    QLabel *label = addLabel(row, text);
+    label->installEventFilter(this);
+    m_fieldLabels.push_back({group, label, place});
+    alignFields();
+}
+
+void SettingsPage::alignFields()
+{
+    constexpr int measured = 2;  // a label can ask a little more than its text measures
+    const auto indentOf = [](const FieldLabel &field) { return field.place == Place::Indented ? scaledSize(indentation) : 0; };
+    for (const FieldLabel &field : m_fieldLabels) {
+        int widest = 0;
+        int labels = 0;
+        for (const FieldLabel &other : m_fieldLabels) {
+            if (other.group != field.group)
+                continue;
+            ++labels;
+            widest = std::max(widest, indentOf(other) + other.label->fontMetrics().horizontalAdvance(other.label->text()) + measured);
+        }
+        if (labels > 1)
+            field.label->setMinimumWidth(widest - indentOf(field));
+    }
+}
+
+bool SettingsPage::eventFilter(QObject *watched, QEvent *event)
+{
+    if (event->type() == QEvent::FontChange)  // the UI scaling too
+        alignFields();
+    return CSettingsSection::eventFilter(watched, event);
 }
 
 QCheckBox *SettingsPage::tick(QBoxLayout *group, const char *text, bool isOn, Place place)
@@ -142,7 +179,8 @@ QButtonGroup *SettingsPage::choice(QBoxLayout *group, const std::vector<const ch
 QButtonGroup *SettingsPage::shortChoice(QBoxLayout *group, const char *label, const std::vector<const char *> &texts, int chosen, Place place)
 {
     QBoxLayout *inside = row(group, place);
-    addLabel(inside, label);
+    if (label != nullptr)
+        addLabel(inside, label);
     auto *buttons = new QButtonGroup(this);
     for (const char *text : texts) {
         auto *button = new QRadioButton;
@@ -163,7 +201,7 @@ QButtonGroup *SettingsPage::shortChoice(QBoxLayout *group, const char *label, co
 QSpinBox *SettingsPage::number(QBoxLayout *group, const char *label, const char *unit, int least, int most, int value, Place place)
 {
     QBoxLayout *inside = row(group, place);
-    addLabel(inside, label);
+    addFieldLabel(group, inside, label, place);
     auto *box = new QSpinBox;
     box->setRange(least, most);
     box->setValue(value);
@@ -177,7 +215,7 @@ QSpinBox *SettingsPage::number(QBoxLayout *group, const char *label, const char 
 QComboBox *SettingsPage::list(QBoxLayout *group, const char *label, const std::vector<const char *> &texts, int chosen, const char *unit)
 {
     QBoxLayout *inside = row(group, Place::Normal);
-    addLabel(inside, label);
+    addFieldLabel(group, inside, label, Place::Normal);
     auto *box = new QComboBox;
     box->setSizeAdjustPolicy(QComboBox::AdjustToContents);
     for (const char *text : texts) {
@@ -197,7 +235,7 @@ QComboBox *SettingsPage::list(QBoxLayout *group, const char *label, const std::v
 QLineEdit *SettingsPage::field(QBoxLayout *group, const char *label, Place place)
 {
     QBoxLayout *inside = row(group, place);
-    addLabel(inside, label);
+    addFieldLabel(group, inside, label, place);
     auto *edit = new QLineEdit;
     setScaledFixedWidth(edit, fieldWidth);
     inside->addWidget(edit);
@@ -226,6 +264,7 @@ void SettingsPage::changeEvent(QEvent *event)
     if (event->type() == QEvent::LanguageChange) {
         for (const auto &[text, show] : m_texts)
             show(shown(text));
+        alignFields();
     }
 }
 

@@ -44,14 +44,16 @@
 #include <QSpinBox>
 #include <QStandardPaths>
 #include <QTemporaryDir>
+#include <QTranslator>
 #include <QtTest>
 
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_settings_appearance.cpp 0.0.40
+// test_settings_appearance.cpp 0.0.42
 
 // --- Version history ----------------------------------------------------
+// v0.0.42: The fields of a group start at the same place
 // v0.0.40: The sub-sections of Appearance and what they change in the text area
 // v0.0.33: Localization stands right under General
 // v0.0.32: Initial release
@@ -100,6 +102,7 @@ private slots:
     void keptValuesOutOfTheirLimitsAreTheDefaults();
     void greySettingsChangeAndKeepNothing();
     void theWheelScrollsThePage();
+    void theFieldsOfAGroupStartAtTheSamePlace();
 
 private:
     void startProgram();
@@ -511,6 +514,48 @@ void TestSettingsAppearance::theWheelScrollsThePage()
     QVERIFY(!border->hasFocus());
     turn();
     QCOMPARE(border->value(), 2);
+}
+
+void TestSettingsAppearance::theFieldsOfAGroupStartAtTheSamePlace()
+{
+    // A language with a long word for one of the labels.
+    class LongWord : public QTranslator
+    {
+    public:
+        bool isEmpty() const override { return false; }
+        QString translate(const char *context, const char *source, const char *, int) const override
+        {
+            return qstrcmp(context, "Settings") == 0 && qstrcmp(source, "Right:") == 0 ? QString("Rechterzijkantruimte:") : QString();
+        }
+    };
+    const auto left = [](const QWidget *field, const QWidget *page) { return field->mapTo(page, QPoint()).x(); };
+    const auto check = [this, &left] {
+        QCoreApplication::processEvents();
+        QCoreApplication::processEvents();
+        const MarginsPage *margins = marginsPage();
+        QCOMPARE(left(margins->rightBox(), margins), left(margins->leftBox(), margins));
+        QCOMPARE(left(margins->borderBox(), margins), left(margins->leftBox(), margins));
+        QCOMPARE(margins->rightBox()->width(), margins->leftBox()->width());
+        QCOMPARE(margins->borderBox()->width(), margins->leftBox()->width());
+    };
+    m_preferences->window()->setCurrentSection(5);
+    for (const int scale : {100, 150, 200}) {
+        m_appearance->setScale(scale);
+        check();
+    }
+    m_appearance->setScale(100);
+    check();
+    const int before = left(marginsPage()->leftBox(), marginsPage());
+    LongWord longWord;
+    QVERIFY(QCoreApplication::installTranslator(&longWord));
+    check();
+    QVERIFY(left(marginsPage()->leftBox(), marginsPage()) > before + 50);
+    QCoreApplication::removeTranslator(&longWord);
+    check();
+    QCOMPARE(left(marginsPage()->leftBox(), marginsPage()), before);
+    m_preferences->window()->setCurrentSection(4);
+    QCoreApplication::processEvents();
+    QCOMPARE(left(caretPage()->shapeList(), caretPage()), left(caretPage()->blinkRateBox(), caretPage()));
 }
 
 QTEST_MAIN(TestSettingsAppearance)

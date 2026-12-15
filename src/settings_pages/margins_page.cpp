@@ -28,9 +28,10 @@
 #include <QVBoxLayout>
 
 // --- Version ------------------------------------------------------------
-// margins_page.cpp 0.0.40
+// margins_page.cpp 0.0.42
 
 // --- Version history ----------------------------------------------------
+// v0.0.42: "Dynamic width" and "Constant width", without a label
 // v0.0.40: Initial release
 
 namespace chrono_text {
@@ -49,8 +50,8 @@ MarginsPage::MarginsPage(TextStyler &styler, QSettings &settings)
 {
     QVBoxLayout *numbers = group(QT_TRANSLATE_NOOP("Settings", "Line numbers"));
     m_lineNumbers = tick(numbers, QT_TRANSLATE_NOOP("Settings", "Show line numbers"));
-    m_width = shortChoice(numbers, QT_TRANSLATE_NOOP("Settings", "Width:"),
-                          {QT_TRANSLATE_NOOP("Settings", "Dynamic"), QT_TRANSLATE_NOOP("Settings", "Constant")}, 0, Place::Indented);
+    m_width = shortChoice(numbers, nullptr,
+                          {QT_TRANSLATE_NOOP("Settings", "Dynamic width"), QT_TRANSLATE_NOOP("Settings", "Constant width")}, 0, Place::Indented);
     QVBoxLayout *marks = group(QT_TRANSLATE_NOOP("Settings", "Margin marks"));
     tick(marks, QT_TRANSLATE_NOOP("Settings", "Show bookmarks"), true);
     tick(marks, QT_TRANSLATE_NOOP("Settings", "Show changed lines in the margin"), true);

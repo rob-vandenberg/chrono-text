@@ -5,6 +5,7 @@
 #include "documents/status_bar_sections.h"
 #include "main_window.h"
 #include "settings/program_scale.h"
+#include "settings/theme.h"
 
 #include <ScintillaEditBase.h>
 #include <Scintilla.h>
@@ -19,9 +20,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_status_bar.cpp 0.0.41
+// test_status_bar.cpp 0.0.42
 
 // --- Version history ----------------------------------------------------
+// v0.0.42: The lines between the sections
 // v0.0.41: Equal shares; the short form of the encoding; a change of language
 // v0.0.39: The sections never overlap; their short forms
 // v0.0.15: Initial release
@@ -69,6 +71,7 @@ private slots:
     void everySectionGetsAnEqualShare();
     void theEncodingLosesItsExplanation();
     void aChangeOfLanguageIsMeasuredAgain();
+    void aLineStandsBetweenTheSections();
     void theSectionsNeverOverlap_data();
     void theSectionsNeverOverlap();
     void roomIsGivenUpInOrder();
@@ -500,6 +503,43 @@ void TestStatusBar::onlyAShortenedSectionHasATooltip()
     QCOMPARE(tip(Sections::Position), QString("Ln: 2    Col: 4    Pos: 5"));
     setWidth(1200);
     QCOMPARE(tip(Sections::Position), QString());
+}
+
+void TestStatusBar::aLineStandsBetweenTheSections()
+{
+    type(QByteArray(1500, 'x').constData());
+    const QColor colour = themeColour(ThemeColour::Separator);
+    for (const int scale : {100, 150, 200}) {
+        setProgramScale(scale);
+        for (const int width : {1200, 560, 480, 340, 320}) {
+            setWidth(width);
+            area()->repaint();
+            QList<const QLabel *> labels;
+            for (const auto section : {Sections::Language, Sections::Size, Sections::Position, Sections::LineEnding, Sections::Encoding, Sections::TypingMode}) {
+                if (!shown(section).isEmpty())
+                    labels.append(sections()->label(section));
+            }
+            const QList<QRectF> lines = sections()->lines();
+            QCOMPARE(lines.size(), labels.size() - 1);
+            const QImage picture = sections()->grab().toImage();
+            const int middle = picture.height() / 2;
+            for (qsizetype index = 0; index < lines.size(); ++index) {
+                const QRectF &line = lines[index];
+                QCOMPARE(line.width(), 1.0);
+                QCOMPARE(line.left(), std::floor(line.left()));
+                const int x = static_cast<int>(line.left());
+                // Nearer to the text after it than to the one before, and touching neither.
+                const int before = labels[index]->x() + labels[index]->fontMetrics().horizontalAdvance(labels[index]->text());
+                const int after = labels[index + 1]->x();
+                QVERIFY(x - before >= 4);
+                QCOMPARE(after - x - 1, scaledSize(4));
+                // Whole in one column of pixels, with nothing of it in the next ones.
+                QCOMPARE(picture.pixelColor(x, middle), colour);
+                QVERIFY(picture.pixelColor(x - 1, middle) != colour && picture.pixelColor(x + 1, middle) != colour);
+                QCOMPARE(picture.pixelColor(x - 1, middle), picture.pixelColor(x + 1, middle));
+            }
+        }
+    }
 }
 
 QTEST_MAIN(TestStatusBar)

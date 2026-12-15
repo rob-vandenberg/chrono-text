@@ -1,5 +1,7 @@
 #pragma once
 
+#include <QList>
+#include <QRectF>
 #include <QString>
 #include <QWidget>
 
@@ -8,9 +10,10 @@
 class QLabel;
 
 // --- Version ------------------------------------------------------------
-// status_bar_sections.h 0.0.41
+// status_bar_sections.h 0.0.42
 
 // --- Version history ----------------------------------------------------
+// v0.0.42: A line between the sections
 // v0.0.41: No fixed widths: the room is divided over the texts shown; the short form of the encoding
 // v0.0.39: Initial release
 
@@ -39,6 +42,8 @@ public:
     void startAfresh();
 
     const QLabel *label(Section section) const { return m_sections[section].label; }
+    // The lines between the sections shown, from left to right.
+    QList<QRectF> lines() const;
 
     QSize sizeHint() const override;
     QSize minimumSizeHint() const override;
@@ -46,6 +51,7 @@ public:
 protected:
     void resizeEvent(QResizeEvent *event) override;
     void changeEvent(QEvent *event) override;
+    void paintEvent(QPaintEvent *event) override;
 
 private:
     enum class Form { Full, Brief, None };

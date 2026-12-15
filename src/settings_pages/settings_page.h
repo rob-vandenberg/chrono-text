@@ -30,13 +30,15 @@ class QBoxLayout;
 class QButtonGroup;
 class QCheckBox;
 class QComboBox;
+class QLabel;
 class QLineEdit;
 class QSpinBox;
 
 // --- Version ------------------------------------------------------------
-// settings_page.h 0.0.40
+// settings_page.h 0.0.42
 
 // --- Version history ----------------------------------------------------
+// v0.0.42: Labelled fields of a group start at the same place
 // v0.0.40: Initial release
 
 namespace chrono_text {
@@ -65,7 +67,7 @@ protected:
     QCheckBox *tick(QBoxLayout *group, const char *text, bool isOn = false, Place place = Place::Normal);
     // Round buttons under each other, numbered from 0.
     QButtonGroup *choice(QBoxLayout *group, const std::vector<const char *> &texts, int chosen);
-    // A few short round buttons in one row, behind a label.
+    // A few short round buttons in one row, behind a label or, with none, at the left.
     QButtonGroup *shortChoice(QBoxLayout *group, const char *label, const std::vector<const char *> &texts, int chosen, Place place = Place::Normal);
     QSpinBox *number(QBoxLayout *group, const char *label, const char *unit, int least, int most, int value, Place place = Place::Normal);
     QComboBox *list(QBoxLayout *group, const char *label, const std::vector<const char *> &texts, int chosen, const char *unit = nullptr);
@@ -77,14 +79,25 @@ protected:
     static void comesLater(QBoxLayout *group);
 
     void changeEvent(QEvent *event) override;
+    bool eventFilter(QObject *watched, QEvent *event) override;
 
 private:
     QBoxLayout *row(QBoxLayout *group, Place place);
-    void addLabel(QBoxLayout *row, const char *text);
+    QLabel *addLabel(QBoxLayout *row, const char *text);
+    // The label of a field: the fields of one group start at the same place, whatever the language.
+    void addFieldLabel(QBoxLayout *group, QBoxLayout *row, const char *text, Place place);
+    void alignFields();
     // Shows the text now and after each change of language.
     void follow(const char *text, std::function<void(const QString &)> show);
 
+    struct FieldLabel {
+        const QBoxLayout *group;
+        QLabel *label;
+        Place place;
+    };
+
     const char *m_title;
+    std::vector<FieldLabel> m_fieldLabels;
     std::vector<std::pair<const char *, std::function<void(const QString &)>>> m_texts;
 };
 

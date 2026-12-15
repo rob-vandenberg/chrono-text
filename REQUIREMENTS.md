@@ -200,6 +200,9 @@ to 4), and the owner's decisions.
     4. Nothing moves while typing or moving the caret, unless a text needs more room than its field has. All is measured
        and divided again when the window width, the UI scaling, the language of the program or the current tab changes.
     5. Hovering a shortened text shows the full text as a tooltip; a text that is whole has none.
+    6. One thin line, one pixel wide at every UI scaling, in the palette's separator color stands between every two
+       fields shown, just before the text of the next one. None stands before the first field or after the last, and a
+       line never touches a text (the owner, decision 77).
 14. Languages (description 02b; decision 19). The program ships the reference program's `langs.xml` unchanged
     and reads it for the languages' extensions; a user's own copy in `~/.config/chrono-text/langs.xml` is read in its
     place. The languages are coloured by the theme (item 18).
@@ -310,13 +313,15 @@ to 4), and the owner's decisions.
    3. Caret and lines. Caret: the width 0, 1 (the default), 2 or 3 pixels, Block or Block after; Blink (on), from 50 to
       2500 ms in steps of 50 (600). Current line: None, Highlight the background (the default) or Frame, 1 to 6 px wide
       (1). Grey: Word wrap.
-   4. Margins. Line numbers (on), in the theme's colors, as large as the text: with the width Dynamic (the default) as many
-      digits as the largest line number on the screen has, at least 3; with Constant as many as the file's last line
+   4. Margins. Line numbers (on), in the theme's colors, as large as the text: with "Dynamic width" (the default) as many
+      digits as the largest line number on the screen has, at least 3; with "Constant width" as many as the file's last line
       number has, at least 4; and 8 pixels extra. Vertical edge: a line at each of the columns typed, separated by spaces
       (none by default); or, instead, the background beyond the first of them in the edge's color. Space around the text:
       left and right 0 to 30 px (0), and a border of 0 to 30 px (2) in the window's own background. Pixels here do not
       follow the UI scaling, as the text does not. Grey: Margin marks, Folding and Distraction free.
    5. Grey as a whole: Highlighting and Special characters.
+   6. In a group with labelled fields under one another the labels stand at the left and the fields start at the same
+      place, whatever the language of the program (the owner, decision 77).
    6. The mouse wheel scrolls the page; it changes a number or a list only when that has the keyboard.
 8. Keyboard shortcuts: every working command with its keys, in the sub-sections File, Edit, Search, View, Encoding,
    Language (the commands of that menu), Text area, Settings and Other. A sub-section without commands is left out.

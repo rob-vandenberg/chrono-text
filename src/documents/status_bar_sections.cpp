@@ -1,18 +1,22 @@
 #include "documents/status_bar_sections.h"
 
 #include "settings/program_scale.h"
+#include "settings/theme.h"
 
 #include <QEvent>
 #include <QLabel>
+#include <QPainter>
 #include <QResizeEvent>
 #include <QStyle>
 
 #include <algorithm>
+#include <cmath>
 
 // --- Version ------------------------------------------------------------
-// status_bar_sections.cpp 0.0.41
+// status_bar_sections.cpp 0.0.42
 
 // --- Version history ----------------------------------------------------
+// v0.0.42: A line between the sections
 // v0.0.41: No fixed widths: the room is divided over the texts shown; the short form of the encoding
 // v0.0.39: Initial release
 
@@ -27,6 +31,8 @@ constexpr int betweenSections = 6;  // the distance a status bar keeps between i
 // that it ends clearly where the next section starts.
 constexpr int blankAfterText = 4;
 constexpr int blankAfterGaps = 12;
+constexpr int lineToText = 4;    // at 100%; from a line to the text after it
+constexpr int aboveLine = 2;     // at 100%; and below it
 constexpr int fewestLetters = 6;    // of a language that is cut off
 
 enum class GivenUp { Words, All };
@@ -205,6 +211,37 @@ void StatusBarSections::place()
         }
         show(section);
     }
+    update();  // the lines
+}
+
+// Each stands just before the text of a section, none before the first. A line is one whole pixel of the screen wide, also
+// where the desktop itself is scaled and a pixel of the program is not one of the screen.
+QList<QRectF> StatusBarSections::lines() const
+{
+    QList<QRectF> lines;
+    const qreal ratio = devicePixelRatio();
+    const qreal start = mapTo(window(), QPoint()).x();
+    const int above = scaledSize(aboveLine);
+    const int distance = scaledSize(lineToText);
+    bool isFirst = true;
+    for (const Section section : leftToRight) {
+        if (formOf(section) == Form::None)
+            continue;
+        const QRect place = m_sections[section].label->geometry();
+        if (!isFirst) {
+            const int left = layoutDirection() == Qt::RightToLeft ? place.right() + 1 + distance : place.left() - distance - 1;
+            lines.append(QRectF(std::round((start + left) * ratio) / ratio - start, above, 1 / ratio, height() - 2 * above));
+        }
+        isFirst = false;
+    }
+    return lines;
+}
+
+void StatusBarSections::paintEvent(QPaintEvent *)
+{
+    QPainter painter(this);
+    for (const QRectF &line : lines())
+        painter.fillRect(line, themeColour(ThemeColour::Separator));
 }
 
 QSize StatusBarSections::sizeHint() const

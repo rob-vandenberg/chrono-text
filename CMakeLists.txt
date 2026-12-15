@@ -1,10 +1,11 @@
 cmake_minimum_required(VERSION 3.16)
-project(chrono-text VERSION 0.0.41 LANGUAGES CXX)
+project(chrono-text VERSION 0.0.42 LANGUAGES CXX)
 
 # --- Version ------------------------------------------------------------
-# CMakeLists.txt 0.0.41
+# CMakeLists.txt 0.0.42
 
 # --- Version history ----------------------------------------------------
+# v0.0.42: The version only
 # v0.0.41: The version only
 # v0.0.40: The look of the text area; the pages of Appearance
 # v0.0.39: StatusBarSections
