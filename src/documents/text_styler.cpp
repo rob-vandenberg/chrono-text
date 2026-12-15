@@ -34,9 +34,10 @@
 #include <array>
 
 // --- Version ------------------------------------------------------------
-// text_styler.cpp 0.1.56
+// text_styler.cpp 0.1.58
 
 // --- Version history ----------------------------------------------------
+// v0.1.58: Changes of a theme show at once, without reading the texts again; one value for all styles
 // v0.1.56: A backslash in SQL
 // v0.1.45: Tells that the theme changed
 // v0.0.40: How the text area looks apart from its theme (TextLook)
@@ -168,6 +169,22 @@ void setLexer(ScintillaEditBase *area, const TextTheme &theme, const LexerSetup 
     }
 }
 
+// Whether the lexers get the same words from both themes.
+bool hasSameWords(const TextTheme &one, const TextTheme &other)
+{
+    const auto same = [](const ThemeStyle &a, const ThemeStyle &b) { return a.keywordClass == b.keywordClass && a.extraWords == b.extraWords; };
+    return std::equal(one.lexers.begin(), one.lexers.end(), other.lexers.begin(), other.lexers.end(), [&same](const LexerTheme &a, const LexerTheme &b) {
+        return a.name == b.name && std::equal(a.styles.begin(), a.styles.end(), b.styles.begin(), b.styles.end(), same);
+    });
+}
+
+bool looksSame(const TextTheme &one, const TextTheme &other, const QString &language)
+{
+    const LexerTheme *a = one.lexer(language);
+    const LexerTheme *b = other.lexer(language);
+    return one.globals == other.globals && (a == nullptr || b == nullptr ? a == b : a->styles == b->styles);
+}
+
 } // namespace
 
 QString availableFont(const QString &name)
@@ -176,7 +193,7 @@ QString availableFont(const QString &name)
     return families.contains(name, Qt::CaseInsensitive) ? name : QStringLiteral("Noto Sans Mono");
 }
 
-void applyTextTheme(ScintillaEditBase *area, const TextTheme &theme, const QString &language)
+void applyThemeStyles(ScintillaEditBase *area, const TextTheme &theme, const QString &language)
 {
     // 1 and 2: the Default Style, then every style reset to it.
     area->send(SCI_STYLERESETDEFAULT);
@@ -188,9 +205,8 @@ void applyTextTheme(ScintillaEditBase *area, const TextTheme &theme, const QStri
         applyStyle(area, defaultStyle, complete);
     }
     area->send(SCI_STYLECLEARALL);
-    // 3: the language's lexer, keywords and styles, in file order.
+    // 3: the language's styles, in file order.
     const LexerSetup setup = lexerSetup(language);
-    setLexer(area, theme, setup);
     if (!setup.lexer.isEmpty()) {
         if (const LexerTheme *lexer = theme.lexer(language)) {
             for (const ThemeStyle &style : lexer->styles)
@@ -206,15 +222,23 @@ void applyTextTheme(ScintillaEditBase *area, const TextTheme &theme, const QStri
     }
     // 5: the named global colours.
     applyNamedColours(area, theme);
-    // 6: the lexer colours the text as it is drawn, a screen at a time, so a very large file opens without a wait.
 }
 
-TextStyler::TextStyler(DocumentTabs *tabs, bool dark, ModeThemes themes, TextLook look)
+void applyTextTheme(ScintillaEditBase *area, const TextTheme &theme, const QString &language)
+{
+    // The lexer colours the text as it is drawn, a screen at a time, so a very large file opens without a wait.
+    setLexer(area, theme, lexerSetup(language));
+    applyThemeStyles(area, theme, language);
+}
+
+TextStyler::TextStyler(DocumentTabs *tabs, bool dark, ModeThemes themes, TextLook look, AllStyles allStyles)
     : QObject(tabs)
     , m_tabs(tabs)
     , m_dark(dark)
     , m_themes(std::move(themes))
-    , m_theme(text_themes::load(themeInUse(), dark ? text_themes::darkDefault : text_themes::lightDefault))
+    , m_allStyles(allStyles)
+    , m_written(text_themes::load(themeInUse(), dark ? text_themes::darkDefault : text_themes::lightDefault))
+    , m_theme(all_styles::applied(m_written, m_allStyles))
     , m_look(std::move(look))
 {
     m_tabs->setBorder(m_look.margins.border);
@@ -294,11 +318,60 @@ void TextStyler::useOwnExtensions() const
 void TextStyler::setTheme(const QString &themeName)
 {
     // A theme file that is gone or broken: the default theme of the mode.
-    m_theme = text_themes::load(themeName, m_dark ? text_themes::darkDefault : text_themes::lightDefault);
+    const auto changed = m_changed.find(themeName);
+    use(changed != m_changed.end() ? changed->second : text_themes::load(themeName, m_dark ? text_themes::darkDefault : text_themes::lightDefault));
+}
+
+void TextStyler::use(const TextTheme &theme)
+{
+    const TextTheme before = std::move(m_theme);
+    m_written = theme;
+    m_theme = all_styles::applied(m_written, m_allStyles);
+    if (m_theme == before)
+        return;
     useOwnExtensions();
-    for (Document *document : m_tabs->documents())
-        style(document);
+    const bool isSameText = hasSameWords(before, m_theme);
+    for (Document *document : m_tabs->documents()) {
+        if (!isSameText) {
+            style(document);
+        } else if (!looksSame(before, m_theme, document->language())) {
+            applyThemeStyles(document->textArea(), m_theme, document->language());
+            applyTextLook(document->textArea(), m_theme, m_look);
+        }
+    }
     emit themeChanged();
+}
+
+void TextStyler::showChanged(const QString &themeName, const TextTheme &theme)
+{
+    m_changed[themeName] = theme;
+    if (themeName == themeInUse())
+        use(theme);
+}
+
+void TextStyler::forgetChanges(const QString &themeName)
+{
+    if (m_changed.erase(themeName) != 0 && themeName == themeInUse())
+        setTheme(themeName);
+}
+
+QString TextStyler::currentLanguage() const
+{
+    const Document *current = m_tabs->current();
+    return current == nullptr ? QString() : current->language();
+}
+
+const AllStyles &TextStyler::allStyles() const
+{
+    return m_allStyles;
+}
+
+void TextStyler::setAllStyles(const AllStyles &styles)
+{
+    if (styles == m_allStyles)
+        return;
+    m_allStyles = styles;
+    use(TextTheme(m_written));
 }
 
 void TextStyler::setSqlBackslashEscapes(bool escapes)

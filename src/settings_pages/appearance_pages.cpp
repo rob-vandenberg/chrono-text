@@ -26,9 +26,10 @@
 #include "shared/sections_window/c_settings_window.h"
 
 // --- Version ------------------------------------------------------------
-// appearance_pages.cpp 0.1.57
+// appearance_pages.cpp 0.1.58
 
 // --- Version history ----------------------------------------------------
+// v0.1.58: The page Styles works
 // v0.1.57: The sub-section Styles
 // v0.0.40: Initial release
 
@@ -38,7 +39,7 @@ void addAppearancePages(CSettingsWindow &window, TextStyler &styler, QSettings &
 {
     const int appearance = window.addSection(new SettingsPage(QT_TRANSLATE_NOOP("Settings", "Appearance")));
     window.addSection(new ColorsPage(styler, settings), appearance);
-    window.addSection(new StylesPage, appearance);
+    window.addSection(new StylesPage(styler, settings), appearance);
     window.addSection(new CaretPage(styler, settings), appearance);
     window.addSection(new MarginsPage(styler, settings), appearance);
     window.addSection(new HighlightingPage, appearance);

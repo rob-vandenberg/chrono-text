@@ -27,9 +27,10 @@ class QLabel;
 class QVBoxLayout;
 
 // --- Version ------------------------------------------------------------
-// c_settings_section.h 0.1.57
+// c_settings_section.h 0.1.58
 
 // --- Version history ----------------------------------------------------
+// v0.1.58: A page can ask its own question before Restore Defaults
 // v0.1.57: A group can fill the page
 // v0.1.43: canRestoreDefaults
 // v0.0.36: A group without a heading; titleChanged
@@ -50,7 +51,7 @@ public:
     virtual QString title() const = 0;
     // Whether anything differs from what was last saved.
     virtual bool hasChanges() const = 0;
-    // Keeps the values on the screen as the saved ones.
+    // Keeps the values on the screen as the saved ones. When that fails the section says so, and hasChanges() stays true.
     virtual void save() = 0;
     // Puts back the saved values, and the program shows them at once.
     virtual void revert() = 0;
@@ -58,6 +59,8 @@ public:
     virtual void restoreDefaults() = 0;
     // Whether the page has a setting that can be changed; without one, Restore Defaults is grey.
     virtual bool canRestoreDefaults() const { return true; }
+    // The question before Restore Defaults, for a page where more goes than its settings; empty: the usual one.
+    virtual QString restoreDefaultsText() const { return {}; }
 
     // Adds a group at the bottom of the page: the heading, and a frame whose layout takes the group's controls.
     QVBoxLayout *addGroup(const QString &heading);

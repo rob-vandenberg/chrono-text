@@ -28,9 +28,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// text_theme.cpp 0.0.32
+// text_theme.cpp 0.1.58
 
 // --- Version history ----------------------------------------------------
+// v0.1.58: The values as the file has them, for the page Styles; the own copies
 // v0.0.32: The list of themes
 // v0.0.19: Initial release
 
@@ -40,10 +41,10 @@ namespace {
 
 const QString shippedFolder = QStringLiteral(":/data/themes/");
 
-std::optional<QColor> colour(const QXmlStreamAttributes &attributes, const QString &name, bool counts)
+std::optional<QColor> colour(const QXmlStreamAttributes &attributes, const QString &name)
 {
     const QString value = attributes.value(name).toString();
-    if (!counts || value.size() != 6)
+    if (value.size() != 6)
         return std::nullopt;
     bool ok = false;
     const uint rgb = value.toUInt(&ok, 16);
@@ -64,9 +65,11 @@ ThemeStyle style(QXmlStreamReader &reader)
     style.name = attributes.value(QStringLiteral("name")).toString();
     style.id = attributes.value(QStringLiteral("styleID")).toInt();
     // colorStyle: 1 the foreground counts, 2 the background, 3 both; without it both.
-    const int counted = number(attributes, QStringLiteral("colorStyle")).value_or(3);
-    style.foreground = colour(attributes, QStringLiteral("fgColor"), (counted & 1) != 0);
-    style.background = colour(attributes, QStringLiteral("bgColor"), (counted & 2) != 0);
+    style.countedColours = number(attributes, QStringLiteral("colorStyle")).value_or(style.countedColours);
+    style.writtenForeground = colour(attributes, QStringLiteral("fgColor"));
+    style.writtenBackground = colour(attributes, QStringLiteral("bgColor"));
+    style.countColours();
+    style.hasFont = attributes.hasAttribute(QStringLiteral("fontName"));
     style.fontName = attributes.value(QStringLiteral("fontName")).toString();
     style.fontStyle = number(attributes, QStringLiteral("fontStyle"));
     style.fontSize = number(attributes, QStringLiteral("fontSize"));
@@ -81,6 +84,12 @@ QString settingsFolder()
 }
 
 } // namespace
+
+void ThemeStyle::countColours()
+{
+    foreground = (countedColours & 1) != 0 ? writtenForeground : std::nullopt;
+    background = (countedColours & 2) != 0 ? writtenBackground : std::nullopt;
+}
 
 const LexerTheme *TextTheme::lexer(const QString &name) const
 {
@@ -107,8 +116,13 @@ std::optional<TextTheme> read(const QString &file)
     QFile input(file);
     if (!input.open(QIODevice::ReadOnly))
         return std::nullopt;
+    return parse(input.readAll());
+}
+
+std::optional<TextTheme> parse(const QByteArray &text)
+{
     TextTheme theme;
-    QXmlStreamReader reader(&input);
+    QXmlStreamReader reader(text);
     LexerTheme *lexer = nullptr;
     while (!reader.atEnd()) {
         reader.readNext();
@@ -135,9 +149,29 @@ std::optional<TextTheme> read(const QString &file)
     return theme;
 }
 
+QString ownFile(const QString &name)
+{
+    return name == lightDefault ? settingsFolder() + name : settingsFolder() + QStringLiteral("themes/") + name;
+}
+
+QString shippedFile(const QString &name)
+{
+    return shippedFolder + name;
+}
+
+QStringList changedShipped()
+{
+    QStringList changed;
+    for (const QString &name : QDir(shippedFolder).entryList({QStringLiteral("*.xml")}, QDir::Files)) {
+        if (QFileInfo::exists(ownFile(name)))
+            changed += ownFile(name);
+    }
+    return changed;
+}
+
 QString find(const QString &name)
 {
-    const QString own = name == lightDefault ? settingsFolder() + name : settingsFolder() + QStringLiteral("themes/") + name;
+    const QString own = ownFile(name);
     if (QFileInfo::exists(own))
         return own;
     const QString shipped = shippedFolder + name;

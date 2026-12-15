@@ -19,6 +19,7 @@
 
 #include "settings/scaled_sizes.h"
 #include "settings/program_scale.h"
+#include "settings_pages/color_choice.h"
 #include "shared/sections_window/c_page_search.h"
 
 #include <QBoxLayout>
@@ -36,9 +37,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// settings_page.cpp 0.1.57
+// settings_page.cpp 0.1.58
 
 // --- Version history ----------------------------------------------------
+// v0.1.58: Rows with a color, and a sentence of explanation
 // v0.1.57: A list can stand indented
 // v0.1.56: A button in a group; a button behind any control
 // v0.1.55: A button behind a field
@@ -259,6 +261,25 @@ QLineEdit *SettingsPage::field(QBoxLayout *group, const char *label, Place place
     inside->addWidget(edit);
     inside->addStretch(1);
     return edit;
+}
+
+ColorChoice *SettingsPage::color(QBoxLayout *group, const char *label)
+{
+    QBoxLayout *inside = row(group, Place::Normal);
+    addFieldLabel(group, inside, label, Place::Normal);
+    auto *choice = new ColorChoice;
+    follow(label, [choice](const QString &words) { choice->setName(QString(words).remove(QLatin1Char(':'))); });
+    inside->addWidget(choice);
+    inside->addStretch(1);
+    return choice;
+}
+
+QLabel *SettingsPage::note(QBoxLayout *group, const char *text)
+{
+    QLabel *made = label(text);
+    made->setWordWrap(true);
+    group->addWidget(made);
+    return made;
 }
 
 QPushButton *SettingsPage::button(QBoxLayout *group, const char *text)

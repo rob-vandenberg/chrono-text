@@ -36,9 +36,10 @@ class QPushButton;
 class QSpinBox;
 
 // --- Version ------------------------------------------------------------
-// settings_page.h 0.1.57
+// settings_page.h 0.1.58
 
 // --- Version history ----------------------------------------------------
+// v0.1.58: Rows with a color, and a sentence of explanation
 // v0.1.57: A list can stand indented
 // v0.1.56: A button in a group; a button behind any control
 // v0.1.55: A button behind a field
@@ -49,6 +50,8 @@ class QSpinBox;
 // v0.0.40: Initial release
 
 namespace chrono_text {
+
+class ColorChoice;
 
 // A page of Chrono Text's own in the Settings window, with the rows its pages are made of: a tick box, a set of round
 // buttons, a number with its unit, a list and a text field. Every text is given in US English, marked with
@@ -81,6 +84,9 @@ protected:
     QComboBox *list(QBoxLayout *group, const char *label, const std::vector<const char *> &texts, int chosen, const char *unit = nullptr,
                     Place place = Place::Normal);
     QLineEdit *field(QBoxLayout *group, const char *label, Place place = Place::Normal, int width = 200);
+    ColorChoice *color(QBoxLayout *group, const char *label);
+    // A sentence that explains something, as long as the page is wide.
+    QLabel *note(QBoxLayout *group, const char *text);
     QPushButton *button(QBoxLayout *group, const char *text);
     // A button in the row of a field or a list, behind it.
     QPushButton *buttonBehind(QWidget *control, const char *text);

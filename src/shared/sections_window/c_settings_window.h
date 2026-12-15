@@ -25,9 +25,10 @@ class QDialogButtonBox;
 class QPushButton;
 
 // --- Version ------------------------------------------------------------
-// c_settings_window.h 0.0.36
+// c_settings_window.h 0.1.58
 
 // --- Version history ----------------------------------------------------
+// v0.1.58: The window stays open when a section could not save
 // v0.0.36: The keys to the search field and the sections are handed in
 // v0.0.29: In no namespace; the scaling, colours, icons and window place come from CWindowLook
 // v0.0.28: Initial release
@@ -72,6 +73,9 @@ protected:
 private:
     void showTexts();
     void showApply();
+    void showRestoreDefaults();
+    // Saves every section; false when one of them could not.
+    bool saved();
     void showIcons();
 
     QString m_programName;

@@ -1,0 +1,73 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+//
+// Chrono Text, a text editor for Linux.
+// Copyright (C) 2026 Rob Vandenberg <RobVandenberg64@gmail.com>
+//
+// This program is free software: you can redistribute it and/or modify it
+// under the terms of the GNU Affero General Public License version 3 as
+// published by the Free Software Foundation.
+//
+// This program is distributed in the hope that it will be useful, but
+// WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU Affero
+// General Public License for more details.
+//
+// You should have received a copy of the GNU Affero General Public License
+// along with this program. If not, see <https://www.gnu.org/licenses/>.
+
+#pragma once
+
+#include "documents/text_theme.h"
+
+#include <map>
+
+// --- Version ------------------------------------------------------------
+// theme_changes.h 0.1.58
+
+// --- Version history ----------------------------------------------------
+// v0.1.58: Initial release
+
+namespace chrono_text {
+
+class TextStyler;
+
+// The changes the user makes to themes. They show at once in the tabs that use the theme; save() writes them to the user's
+// own copy. A shipped file is never changed.
+class ThemeChanges
+{
+public:
+    explicit ThemeChanges(TextStyler &styler);
+
+    // The theme as the user has it now.
+    const TextTheme &theme(const QString &name);
+    // The user's own file can't be read as a theme: it can only be restored.
+    bool isDamaged(const QString &name);
+    // Only a shipped theme has defaults.
+    static bool hasDefault(const QString &name);
+
+    void change(const QString &name, const TextTheme &theme);
+    // The shipped theme again; the user's copy goes with save().
+    void restore(const QString &name);
+
+    bool hasChanges() const;
+    void revert();
+    // Gives the files that could not be written; their changes stay.
+    QStringList save();
+
+private:
+    struct Entry {
+        TextTheme saved;
+        TextTheme now;
+        bool isDamaged = false;
+        bool isRestored = false;  // the user's copy has to go
+    };
+
+    Entry &entry(const QString &name);
+    static bool hasChanged(const Entry &entry);
+    static bool write(const QString &name, const Entry &entry);
+
+    TextStyler &m_styler;
+    std::map<QString, Entry> m_entries;
+};
+
+} // namespace chrono_text

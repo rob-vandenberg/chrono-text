@@ -344,7 +344,7 @@ to 4), and the owner's decisions.
    translation counts as US English), Theme (Light, Dark, Follow
    the system), UI scaling (50% to 200% in steps of 5%, applied when the slider is released or by an arrow key,
    the only keys that move it) and, last,
-   Factory reset. "Delete All Settings" asks first, in words that say what is deleted and what is kept; Reset deletes the settings file only and starts the program
+   Factory reset. "Delete All Settings" asks first, in words that say what is deleted and what is kept; Reset deletes the settings file and the changes to the shipped themes, and starts the program
    again, once the old one is gone. The open tabs and their unsaved changes come back.
 6. Localization, right under General. Every number the program shows follows it; the groups of values Chrono Text does not
    show yet change nothing: Date, Time, Numbers, First day of the week, Measurement system and Temperature. A group follows the
@@ -376,7 +376,23 @@ to 4), and the owner's decisions.
    6. In a group with labelled fields under one another the labels stand at the left and the fields start at the same
       place, whatever the language of the program (the owner, decision 77).
    7. The mouse wheel scrolls the page; it changes a number or a list only when that has the keyboard.
-   8. Styles: grey as a whole. The colors, font and size of each style, one value for all styles, and extra extensions and keywords of a language.
+   8. Styles: the colors, font, size, bold, italic and underline of every style of every theme.
+      1. Theme starts with the one in use; another one can be changed without using it ("This theme isn't in use now."). Language: "Global Styles", then the
+         languages of the theme by their names; it starts with that of the current tab. Style: the styles of that language.
+      2. A color has a tick box and a button that opens the color window. Off: the style takes the color of the default style; the default style itself
+         and named colors such as the caret can't be off. A color or font that the style doesn't have is grey.
+      3. Font and size: "As the default style", or a font of the system and a size from 1 to 99. A font that is missing stays in the list with
+         "(not on this computer)"; the text then uses Noto Sans Mono, and the theme keeps the name.
+      4. One value for all styles: seven tick boxes (all off), one setting for all themes. The values are those of the style "Global override". They replace those of
+         the default style and of every style of a language, never those of the line numbers, the selection, the caret and the other global styles. A
+         color that is off there: every style takes that of the default style.
+      5. A change shows at once in every open tab that uses the theme, and nothing is written before Apply or OK. Changes go to the user's own copy
+         of the theme, `stylers.xml` or a file in `themes` in the folder of the settings. The shipped themes never change. In the copy only the changed values
+         differ, also from what another program changed in it meanwhile. A crash or a full disk leaves the old file. When it can't be written, a message names it,
+         the window stays open, and the changes stay on the page.
+      6. Restore Defaults is that of the chosen theme, after a question that names it; the copy goes at Apply or OK. Grey for a theme that isn't shipped.
+      7. A damaged theme file of the user is never written over: the page says so with its name, and only Restore Defaults works.
+      8. Grey: entries of later steps (marks, folding, change history, the colors of tabs and the like), "Search result", and the extensions and keywords of a language.
 8. Keyboard shortcuts: every working command with its keys, in the sub-sections File, Edit, Search, View, Encoding,
    Language (the commands of that menu), Text area, Settings, Other and Custom (see Custom texts). A sub-section without
    commands is left out, except Custom.

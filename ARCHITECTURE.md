@@ -197,3 +197,9 @@ C++20, Qt 6 Widgets, built with CMake.
 58. Searching backward with an expression (`text_search::lastMatch()`) walks over the matches from the top, with the clock of every search, because an expression
     can't be matched from its end.
 59. `LanguageList` is the list with tick boxes of Languages and File types. `CSettingsSection::letGroupGrow()` gives one group of a page the height that is left.
+60. Settings › Appearance › Styles: `ThemeChanges` holds the themes the user changes, and gives them to `TextStyler::showChanged()`, which uses them in place of the
+    file until `forgetChanges()`. `theme_file::changed()` replaces only the values that differ in the text of the file, and reads the result back before it is
+    written with `QSaveFile`. The file is read again at each save, so that changes of another program stay.
+61. `all_styles::applied()` puts the values of "Global override" in a theme before it is used: `TextStyler::theme()` is that result, the pages use the theme as written.
+62. `applyThemeStyles()` gives a tab only colors and fonts; the lexer is set again only when the words of the theme differ. Tabs whose language looks the same are skipped.
+63. `CSettingsSection::save()` can fail: `hasChanges()` then stays true, and `CSettingsWindow` stays open. `restoreDefaultsText()` is a page's own question.

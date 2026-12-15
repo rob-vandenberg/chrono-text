@@ -32,9 +32,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// c_settings_window.cpp 0.1.43
+// c_settings_window.cpp 0.1.58
 
 // --- Version history ----------------------------------------------------
+// v0.1.58: The window stays open when a section could not save; Restore Defaults follows the page
 // v0.1.43: Restore Defaults is grey on a page without a setting that can be changed
 // v0.0.37: The smallest height is without the search field
 // v0.0.36: The keys to the search field and the sections are handed in; a section can change its name
@@ -72,18 +73,15 @@ CSettingsWindow::CSettingsWindow(const QString &programName, QSettings *settings
     CWindowLook::whenScaled(m_buttons, [this] { m_buttons->layout()->setSpacing(CWindowLook::scaledSize(betweenButtons)); });
     connect(m_restoreDefaults, &QPushButton::clicked, this, &CSettingsWindow::restoreDefaults);
     connect(m_ok, &QPushButton::clicked, this, [this] {
-        apply();
-        close();
+        if (saved())
+            close();
     });
     connect(m_apply, &QPushButton::clicked, this, &CSettingsWindow::apply);
     connect(m_cancel, &QPushButton::clicked, this, &QWidget::close);
     enableSearch();
     setKeys({});
     // Nothing to restore while a search finds nothing.
-    connect(this, &CSectionsWindow::currentSectionChanged, this, [this](int index) {
-        const CSettingsSection *current = section(index);
-        m_restoreDefaults->setEnabled(current != nullptr && current->canRestoreDefaults());
-    });
+    connect(this, &CSectionsWindow::currentSectionChanged, this, &CSettingsWindow::showRestoreDefaults);
     showTexts();
     showApply();
 }
@@ -91,7 +89,10 @@ CSettingsWindow::CSettingsWindow(const QString &programName, QSettings *settings
 int CSettingsWindow::addSection(CSettingsSection *section, int parentSection)
 {
     m_sections.push_back(section);
-    connect(section, &CSettingsSection::changed, this, &CSettingsWindow::showApply);
+    connect(section, &CSettingsSection::changed, this, [this] {
+        showApply();
+        showRestoreDefaults();
+    });
     const int index = CSectionsWindow::addSection(section->title(), section, parentSection);
     connect(section, &CSettingsSection::titleChanged, this, [this, section, index] { setSectionName(index, section->title()); });
     return index;
@@ -134,12 +135,19 @@ void CSettingsWindow::apply()
     showApply();
 }
 
+bool CSettingsWindow::saved()
+{
+    apply();
+    return !hasChanges();
+}
+
 void CSettingsWindow::restoreDefaults()
 {
     CSettingsSection *current = section(currentSection());
     if (current == nullptr)
         return;
-    CMessageBox ask(CMessageBox::NoIcon, tr("Restore defaults"), tr("Restore the default values on this page?"),
+    const QString ownText = current->restoreDefaultsText();
+    CMessageBox ask(CMessageBox::NoIcon, tr("Restore defaults"), ownText.isEmpty() ? tr("Restore the default values on this page?") : ownText,
                     CMessageBox::NoButton, this);
     QPushButton *restore = ask.addButton(tr("Restore Defaults"), CMessageBox::ResetRole);
     QPushButton *cancel = ask.addButton(CMessageBox::Cancel);
@@ -179,8 +187,7 @@ void CSettingsWindow::closeEvent(QCloseEvent *event)
         showApply();
         event->accept();
     } else if (ask.clickedButton() == save) {
-        apply();
-        event->accept();
+        event->setAccepted(saved());
     } else {
         event->ignore();  // the window stays open with every change as it was
     }
@@ -231,6 +238,12 @@ void CSettingsWindow::showApply()
 {
     // Greyed while nothing differs from what was saved: after Apply, and when every change was set back by hand.
     m_apply->setEnabled(hasChanges());
+}
+
+void CSettingsWindow::showRestoreDefaults()
+{
+    const CSettingsSection *current = section(currentSection());
+    m_restoreDefaults->setEnabled(current != nullptr && current->canRestoreDefaults());
 }
 
 void CSettingsWindow::showIcons()

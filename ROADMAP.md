@@ -4,7 +4,7 @@ The order in which Chrono Text is built. The owner decides the order and may cha
 
 | Step | What it brings | Status |
 |---|---|---|
-| 1 | The basic editor: the window, the menus with their first commands, and the complete Settings window | In progress |
+| 1 | The basic editor: the window, the menus with their first commands, and the complete Settings window | Done |
 | 2 | Opening and saving (encodings, BOM, line endings, the status bar), and programming languages: the Language menu, `langs.xml`, recognising a file's language, and colouring it | Done |
 | 3 | Find and Replace: Find, Find Next, Find Previous and Replace | Done |
 | 4 | Custom texts: your own texts with a key, with variables | Done |

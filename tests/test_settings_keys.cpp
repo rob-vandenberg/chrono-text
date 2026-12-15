@@ -48,9 +48,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_settings_keys.cpp 0.1.57
+// test_settings_keys.cpp 0.1.58
 
 // --- Version history ----------------------------------------------------
+// v0.1.58: The page Styles works
 // v0.1.57: The sub-sections Styles and File types
 // v0.1.56: The sections Languages and Printing
 // v0.1.55: The section Files
@@ -597,7 +598,7 @@ void TestSettingsKeys::tabGoesThroughTheWindowInTheOrderOfTheScreen()
         }
         QCOMPARE(field(), m_window->searchField());
         const QWidget *page = m_window->page(section);
-        const bool isGrey = section == 4 || section == 7 || section == 8 || section == 12 || section == 20 || section == 22 || section == 23 || section == 26;  // nothing on the page works yet
+        const bool isGrey = section == 7 || section == 8 || section == 12 || section == 20 || section == 22 || section == 23 || section == 26;  // nothing on the page works yet
         QVERIFY2(page->isAncestorOf(order.first()) != isGrey, qPrintable(m_window->section(section)->title()));
         qsizetype inPage = 0;
         while (inPage < order.size() && page->isAncestorOf(order[inPage]))

@@ -306,3 +306,9 @@ Printing is grey. A file that is reloaded keeps the lines in view and the caret.
 The settings that were still missing: what works already works, the rest is grey until its step. Open and Save As know the file types of the languages, and
 "Append extension" is on by default. Searching backward with a regular expression is possible. Smoother letters were left out: Qt draws the same pixels with and
 without it. The list of languages fills its page.
+
+## 0.1.58 (15 December 2026)
+
+Settings › Appearance › Styles works for colors and fonts. The user's copy of a theme is the shipped file with only the changed values replaced, so it stays a theme
+file as the reference program writes it. A change shows in 40 tabs of 10 MB within 5 milliseconds, because the texts are not read again. Delete All Settings deletes
+the changes to the themes too. Next: keywords and extensions.

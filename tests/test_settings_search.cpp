@@ -41,9 +41,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_settings_search.cpp 0.1.57
+// test_settings_search.cpp 0.1.58
 
 // --- Version history ----------------------------------------------------
+// v0.1.58: The page Styles lists the themes too
 // v0.1.57: The sub-sections Styles and File types
 // v0.1.56: The sections Languages and Printing
 // v0.1.55: The section Files
@@ -206,7 +207,7 @@ void TestSettingsSearch::typingLeavesTheSectionsThatMatchAndEmptyingBringsThemBa
     type("appearance");  // by its name, with nothing to mark
     QCOMPARE(rows(*m_window), QStringList({"Appearance", "Colors", "Styles", "Caret and lines", "Margins", "Highlighting", "Special characters"}));
     type("Zenburn");  // an item of a dropdown
-    QCOMPARE(rows(*m_window), QStringList({"Appearance", "Colors"}));
+    QCOMPARE(rows(*m_window), QStringList({"Appearance", "Colors", "Styles"}));
     QCOMPARE(m_window->currentSection(), 3);
     m_window->searchField()->clear();
     QCOMPARE(rows(*m_window), all);

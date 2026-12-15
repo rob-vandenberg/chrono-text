@@ -53,9 +53,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// main_window.cpp 0.1.57
+// main_window.cpp 0.1.58
 
 // --- Version history ----------------------------------------------------
+// v0.1.58: One value for all styles
 // v0.1.57: The folder of the copies
 // v0.1.56: The settings of Languages
 // v0.1.55: The settings of Files
@@ -127,7 +128,7 @@ MainWindow::MainWindow(QSettings *settings, const QString &backupFolder, QWidget
     connect(m_files, &chrono_text::FileCommands::fileOpened, m_recent, &chrono_text::RecentFiles::remove);
     // Every tab is coloured by the theme, from its first moment.
     m_styler = new chrono_text::TextStyler(m_tabs, chrono_text::usesDarkColours(), chrono_text::keptModeThemes(settings),
-                                            chrono_text::keptTextLook(settings));
+                                            chrono_text::keptTextLook(settings), chrono_text::all_styles::kept(settings));
     m_editing = new chrono_text::TextEditing(m_tabs, chrono_text::keptTypingRules(settings), chrono_text::keptIndentation(settings));
     m_styler->setSqlBackslashEscapes(chrono_text::keptLanguageSettings(settings).sqlHasBackslashEscapes);
     // The tabs of the last time, unsaved changes included (decision 12); else one new tab.

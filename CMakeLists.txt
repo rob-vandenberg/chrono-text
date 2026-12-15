@@ -1,10 +1,11 @@
 cmake_minimum_required(VERSION 3.16)
-project(chrono-text VERSION 0.1.57 LANGUAGES CXX)
+project(chrono-text VERSION 0.1.58 LANGUAGES CXX)
 
 # --- Version ------------------------------------------------------------
-# CMakeLists.txt 0.1.57
+# CMakeLists.txt 0.1.58
 
 # --- Version history ----------------------------------------------------
+# v0.1.58: The colors and fonts of the styles; test_styles
 # v0.1.57: The settings that were missing, the file types; test_missing_settings and test_save_dialog
 # v0.1.56: The sections Languages and Printing of Settings; test_settings_of_languages
 # v0.1.55: The section Files of Settings; test_settings_of_files
@@ -126,6 +127,9 @@ add_library(chrono_text_core STATIC
     src/documents/status_bar_menu.cpp
     src/documents/languages.cpp
     src/documents/text_theme.cpp
+    src/documents/all_styles.cpp
+    src/documents/theme_changes.cpp
+    src/documents/theme_file.cpp
     src/documents/lexer_setup.cpp
     src/documents/text_styler.cpp
     src/documents/text_look.cpp
@@ -196,6 +200,7 @@ add_library(chrono_text_core STATIC
     src/settings_pages/languages_page.cpp
     src/settings_pages/file_types_page.cpp
     src/settings_pages/language_list.cpp
+    src/settings_pages/color_choice.cpp
     src/settings_pages/styles_page.cpp
     src/settings_pages/printing_page.cpp
     src/settings_pages/files_pages.cpp
@@ -486,6 +491,12 @@ target_compile_options(test_missing_settings PRIVATE -Wall -Wextra -Wpedantic)
 target_link_libraries(test_missing_settings PRIVATE chrono_text_core Qt6::Test)
 add_test(NAME test_missing_settings COMMAND test_missing_settings)
 set_tests_properties(test_missing_settings PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_QPA_PLATFORM=offscreen:size=1920x1080")
+
+add_executable(test_styles tests/test_styles.cpp)
+target_compile_options(test_styles PRIVATE -Wall -Wextra -Wpedantic)
+target_link_libraries(test_styles PRIVATE chrono_text_core Qt6::Test)
+add_test(NAME test_styles COMMAND test_styles)
+set_tests_properties(test_styles PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_QPA_PLATFORM=offscreen:size=1920x1080")
 
 add_executable(test_save_dialog tests/test_save_dialog.cpp)
 target_compile_options(test_save_dialog PRIVATE -Wall -Wextra -Wpedantic)

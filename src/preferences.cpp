@@ -17,6 +17,7 @@
 
 #include "preferences.h"
 
+#include "documents/text_theme.h"
 #include "keyboard_commands.h"
 #include "main_window.h"
 #include "settings/appearance.h"
@@ -39,9 +40,10 @@
 #include <QShortcut>
 
 // --- Version ------------------------------------------------------------
-// preferences.cpp 0.1.56
+// preferences.cpp 0.1.58
 
 // --- Version history ----------------------------------------------------
+// v0.1.58: A factory reset deletes the changes to the themes too
 // v0.1.56: The sections Languages and Printing
 // v0.1.55: The section Files
 // v0.1.54: The section Window
@@ -187,7 +189,7 @@ void Preferences::save()
 
 QString Preferences::factoryResetText() const
 {
-    return tr("Every setting will be deleted, your keyboard shortcuts and custom texts included. Your files and unsaved texts are kept. "
+    return tr("Every setting will be deleted, your keyboard shortcuts, your custom texts and your changes to the themes included. Your files and unsaved texts are kept. "
               "A factory reset cannot be undone.");
 }
 
@@ -202,7 +204,7 @@ void Preferences::factoryReset()
         return;
     if (m_window != nullptr)
         m_window->closeWithoutAsking();
-    CProgramRestart::ask({m_settings.fileName()});
+    CProgramRestart::ask(QStringList(m_settings.fileName()) + text_themes::changedShipped());
     QApplication::quit();
 }
 

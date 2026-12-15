@@ -300,59 +300,59 @@ msgctxt "CSectionsWindow|"
 msgid "Nothing found"
 msgstr ""
 
-#: ../src/shared/sections_window/c_settings_window.cpp:142
+#: ../src/shared/sections_window/c_settings_window.cpp:150
 msgctxt "CSettingsWindow|"
 msgid "Restore defaults"
 msgstr ""
 
-#: ../src/shared/sections_window/c_settings_window.cpp:142
+#: ../src/shared/sections_window/c_settings_window.cpp:150
 msgctxt "CSettingsWindow|"
 msgid "Restore the default values on this page?"
 msgstr ""
 
-#: ../src/shared/sections_window/c_settings_window.cpp:144
-#: ../src/shared/sections_window/c_settings_window.cpp:222
+#: ../src/shared/sections_window/c_settings_window.cpp:152
+#: ../src/shared/sections_window/c_settings_window.cpp:229
 msgctxt "CSettingsWindow|"
 msgid "Restore Defaults"
 msgstr ""
 
-#: ../src/shared/sections_window/c_settings_window.cpp:168
+#: ../src/shared/sections_window/c_settings_window.cpp:176
 msgctxt "CSettingsWindow|"
 msgid "Unsaved changes"
 msgstr ""
 
-#: ../src/shared/sections_window/c_settings_window.cpp:168
+#: ../src/shared/sections_window/c_settings_window.cpp:176
 msgctxt "CSettingsWindow|"
 msgid "Save the changes you made in Settings?"
 msgstr ""
 
-#: ../src/shared/sections_window/c_settings_window.cpp:170
+#: ../src/shared/sections_window/c_settings_window.cpp:178
 msgctxt "CSettingsWindow|"
 msgid "Discard"
 msgstr ""
 
-#: ../src/shared/sections_window/c_settings_window.cpp:171
+#: ../src/shared/sections_window/c_settings_window.cpp:179
 msgctxt "CSettingsWindow|"
 msgid "Save"
 msgstr ""
 
-#: ../src/shared/sections_window/c_settings_window.cpp:221
+#: ../src/shared/sections_window/c_settings_window.cpp:228
 #, qt-format
 msgctxt "CSettingsWindow|"
 msgid "%1 - Settings"
 msgstr ""
 
-#: ../src/shared/sections_window/c_settings_window.cpp:223
+#: ../src/shared/sections_window/c_settings_window.cpp:230
 msgctxt "CSettingsWindow|"
 msgid "OK"
 msgstr ""
 
-#: ../src/shared/sections_window/c_settings_window.cpp:224
+#: ../src/shared/sections_window/c_settings_window.cpp:231
 msgctxt "CSettingsWindow|"
 msgid "Apply"
 msgstr ""
 
-#: ../src/shared/sections_window/c_settings_window.cpp:225
+#: ../src/shared/sections_window/c_settings_window.cpp:232
 msgctxt "CSettingsWindow|"
 msgid "Cancel"
 msgstr ""
@@ -2999,7 +2999,7 @@ msgctxt "ScaleKeys|"
 msgid "Back to 100%"
 msgstr ""
 
-#: ../src/settings_pages/appearance_pages.cpp:39
+#: ../src/settings_pages/appearance_pages.cpp:40
 msgctxt "Settings|"
 msgid "Appearance"
 msgstr ""
@@ -3094,7 +3094,6 @@ msgid "Wrapped lines:"
 msgstr ""
 
 #: ../src/settings_pages/caret_page.cpp:61
-#: ../src/settings_pages/styles_page.cpp:40
 #: ../src/settings_pages/toolbar_and_menus_page.cpp:52
 msgctxt "Settings|"
 msgid "Default"
@@ -3374,7 +3373,7 @@ msgstr ""
 
 #: ../src/settings_pages/indentation_page.cpp:145
 #: ../src/settings_pages/printing_page.cpp:68
-#: ../src/settings_pages/styles_page.cpp:44
+#: ../src/settings_pages/styles_page.cpp:101
 msgctxt "Settings|"
 msgid "Size:"
 msgstr ""
@@ -4292,7 +4291,7 @@ msgid "Encoding:"
 msgstr ""
 
 #: ../src/settings_pages/new_files_page.cpp:45
-#: ../src/settings_pages/styles_page.cpp:39
+#: ../src/settings_pages/styles_page.cpp:95
 msgctxt "Settings|"
 msgid "Language:"
 msgstr ""
@@ -4700,27 +4699,27 @@ msgid "Middle:"
 msgstr ""
 
 #: ../src/settings_pages/printing_page.cpp:67
-#: ../src/settings_pages/styles_page.cpp:43
+#: ../src/settings_pages/styles_page.cpp:100
 msgctxt "Settings|"
 msgid "Font:"
 msgstr ""
 
 #: ../src/settings_pages/printing_page.cpp:68
-#: ../src/settings_pages/styles_page.cpp:37
+#: ../src/settings_pages/styles_page.cpp:101
 msgctxt "Settings|"
 msgid "points"
 msgstr ""
 
 #: ../src/settings_pages/printing_page.cpp:69
-#: ../src/settings_pages/styles_page.cpp:45
-#: ../src/settings_pages/styles_page.cpp:50
+#: ../src/settings_pages/styles_page.cpp:102
+#: ../src/settings_pages/styles_page.cpp:115
 msgctxt "Settings|"
 msgid "Bold"
 msgstr ""
 
 #: ../src/settings_pages/printing_page.cpp:70
-#: ../src/settings_pages/styles_page.cpp:46
-#: ../src/settings_pages/styles_page.cpp:50
+#: ../src/settings_pages/styles_page.cpp:103
+#: ../src/settings_pages/styles_page.cpp:115
 msgctxt "Settings|"
 msgid "Italic"
 msgstr ""
@@ -4735,80 +4734,134 @@ msgctxt "Settings|"
 msgid "Open with Chrono Text"
 msgstr ""
 
-#: ../src/settings_pages/styles_page.cpp:31
+#: ../src/settings_pages/styles_page.cpp:85
+#: ../src/settings_pages/styles_page.cpp:354
 msgctxt "Settings|"
 msgid "Styles"
 msgstr ""
 
-#: ../src/settings_pages/styles_page.cpp:38
+#: ../src/settings_pages/styles_page.cpp:92
 msgctxt "Settings|"
 msgid "Style"
 msgstr ""
 
-#: ../src/settings_pages/styles_page.cpp:39
+#: ../src/settings_pages/styles_page.cpp:79
 msgctxt "Settings|"
-msgid "The whole editor"
+msgid "As the default style"
 msgstr ""
 
-#: ../src/settings_pages/styles_page.cpp:40
+#: ../src/settings_pages/styles_page.cpp:93
+msgctxt "Settings|"
+msgid "Theme:"
+msgstr ""
+
+#: ../src/settings_pages/styles_page.cpp:96
 msgctxt "Settings|"
 msgid "Style:"
 msgstr ""
 
-#: ../src/settings_pages/styles_page.cpp:41
+#: ../src/settings_pages/styles_page.cpp:97
 msgctxt "Settings|"
 msgid "Text color:"
 msgstr ""
 
-#: ../src/settings_pages/styles_page.cpp:42
+#: ../src/settings_pages/styles_page.cpp:98
 msgctxt "Settings|"
 msgid "Background color:"
 msgstr ""
 
-#: ../src/settings_pages/styles_page.cpp:47
-#: ../src/settings_pages/styles_page.cpp:51
+#: ../src/settings_pages/styles_page.cpp:99
+msgctxt "Settings|"
+msgid "Styles with a background color of their own keep it. \"One value for all styles\" changes them all."
+msgstr ""
+
+#: ../src/settings_pages/styles_page.cpp:104
+#: ../src/settings_pages/styles_page.cpp:116
 msgctxt "Settings|"
 msgid "Underline"
 msgstr ""
 
-#: ../src/settings_pages/styles_page.cpp:48
+#: ../src/settings_pages/styles_page.cpp:112
 msgctxt "Settings|"
 msgid "One value for all styles"
 msgstr ""
 
-#: ../src/settings_pages/styles_page.cpp:49
+#: ../src/settings_pages/styles_page.cpp:113
+msgctxt "Settings|"
+msgid "The values are those of the style \"Global override\", under \"Global Styles\"."
+msgstr ""
+
+#: ../src/settings_pages/styles_page.cpp:114
 msgctxt "Settings|"
 msgid "Text color"
 msgstr ""
 
-#: ../src/settings_pages/styles_page.cpp:49
+#: ../src/settings_pages/styles_page.cpp:114
 msgctxt "Settings|"
 msgid "Background color"
 msgstr ""
 
-#: ../src/settings_pages/styles_page.cpp:49
+#: ../src/settings_pages/styles_page.cpp:114
 msgctxt "Settings|"
 msgid "Font"
 msgstr ""
 
-#: ../src/settings_pages/styles_page.cpp:50
+#: ../src/settings_pages/styles_page.cpp:115
 msgctxt "Settings|"
 msgid "Size"
 msgstr ""
 
-#: ../src/settings_pages/styles_page.cpp:53
+#: ../src/settings_pages/styles_page.cpp:118
 msgctxt "Settings|"
 msgid "Extra for the language"
 msgstr ""
 
-#: ../src/settings_pages/styles_page.cpp:54
+#: ../src/settings_pages/styles_page.cpp:119
 msgctxt "Settings|"
 msgid "Extensions:"
 msgstr ""
 
-#: ../src/settings_pages/styles_page.cpp:55
+#: ../src/settings_pages/styles_page.cpp:120
 msgctxt "Settings|"
 msgid "Keywords:"
+msgstr ""
+
+#: ../src/settings_pages/styles_page.cpp:175
+#: ../src/settings_pages/styles_page.cpp:395
+msgctxt "Settings|"
+msgid "Global Styles"
+msgstr ""
+
+#: ../src/settings_pages/styles_page.cpp:253
+#, qt-format
+msgctxt "Settings|"
+msgid "%1 (not on this computer)"
+msgstr ""
+
+#: ../src/settings_pages/styles_page.cpp:279
+#, qt-format
+msgctxt "Settings|"
+msgid "This theme file is damaged: %1"
+msgstr ""
+
+#: ../src/settings_pages/styles_page.cpp:281
+msgctxt "Settings|"
+msgid "This theme isn't in use now."
+msgstr ""
+
+#: ../src/settings_pages/styles_page.cpp:355
+#, qt-format
+msgctxt "Settings|"
+msgid ""
+"The theme file can't be written. Your changes are still on the page.\n"
+"\n"
+"%1"
+msgstr ""
+
+#: ../src/settings_pages/styles_page.cpp:384
+#, qt-format
+msgctxt "Settings|"
+msgid "Restore the theme \"%1\"? All your changes to it go: its colors, fonts, own keywords and extensions. The tick boxes of \"One value for all styles\" go off."
 msgstr ""
 
 #: ../src/documents/languages.cpp:96
@@ -5601,7 +5654,7 @@ msgctxt "TextArea|"
 msgid "Select a column one page down"
 msgstr ""
 
-#: ../src/documents/text_theme.cpp:173
+#: ../src/documents/text_theme.cpp:207
 msgctxt "Themes|"
 msgid "Default"
 msgstr ""
@@ -6404,9 +6457,9 @@ msgctxt "chrono_text::KeyboardCommands|"
 msgid "Delete this text"
 msgstr ""
 
-#: ../src/preferences.cpp:190
+#: ../src/preferences.cpp:192
 msgctxt "chrono_text::Preferences|"
-msgid "Every setting will be deleted, your keyboard shortcuts and custom texts included. Your files and unsaved texts are kept. A factory reset cannot be undone."
+msgid "Every setting will be deleted, your keyboard shortcuts, your custom texts and your changes to the themes included. Your files and unsaved texts are kept. A factory reset cannot be undone."
 msgstr ""
 
 #: ../src/settings_pages/startup_page.cpp:74

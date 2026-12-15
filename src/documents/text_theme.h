@@ -26,9 +26,10 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// text_theme.h 0.0.32
+// text_theme.h 0.1.58
 
 // --- Version history ----------------------------------------------------
+// v0.1.58: The values as the file has them, for the page Styles; the own copies
 // v0.0.32: The list of themes
 // v0.0.19: Initial release
 
@@ -38,9 +39,15 @@ namespace chrono_text {
 struct ThemeStyle {
     QString name;
     int id = 0;
+    // The colours as the file has them, and which of them count (colorStyle): 1 the foreground, 2 the background, 3 both.
+    std::optional<QColor> writtenForeground;
+    std::optional<QColor> writtenBackground;
+    int countedColours = 3;
     // A colour that does not count (colorStyle, or no attribute) is empty: the Default Style's colour stays.
     std::optional<QColor> foreground;
     std::optional<QColor> background;
+    // Whether the file gives it a font, be it an empty one; the named colours have none.
+    bool hasFont = false;
     // Empty: the Default Style's font.
     QString fontName;
     // Bits 1 bold, 2 italic, 4 underline; empty: the Default Style's.
@@ -50,6 +57,10 @@ struct ThemeStyle {
     // The langs.xml list the style belongs to, and the user's own extra words for it.
     QString keywordClass;
     QString extraWords;
+
+    bool operator==(const ThemeStyle &) const = default;
+    // Sets foreground and background again after a change of the written ones.
+    void countColours();
 };
 
 // The styles of one language in a theme.
@@ -59,6 +70,8 @@ struct LexerTheme {
     // The user's own extra extensions, which come first when a file's language is recognised.
     QStringList extensions;
     std::vector<ThemeStyle> styles;
+
+    bool operator==(const LexerTheme &) const = default;
 };
 
 // A theme file: the colours and fonts of the text area.
@@ -70,6 +83,7 @@ struct TextTheme {
     const LexerTheme *lexer(const QString &name) const;
     // A global style by its name; null when the theme has none.
     const ThemeStyle *global(const QString &name) const;
+    bool operator==(const TextTheme &) const = default;
 };
 
 namespace text_themes {
@@ -79,8 +93,15 @@ inline const QString darkDefault = QStringLiteral("DarkModeDefault.xml");
 
 // Reads one theme file; empty when it cannot be read.
 std::optional<TextTheme> read(const QString &file);
-// Where a theme of this name is found: the user's own file first (stylers.xml in the program's settings folder,
-// other themes in its themes folder), then the shipped one; empty when there is none.
+std::optional<TextTheme> parse(const QByteArray &text);
+// The file of the user's own theme of this name, whether it exists or not: stylers.xml in the program's settings folder,
+// other themes in its themes folder.
+QString ownFile(const QString &name);
+// The shipped file of this name, whether it exists or not.
+QString shippedFile(const QString &name);
+// The user's own files that have the name of a shipped theme: the changes to the themes.
+QStringList changedShipped();
+// Where a theme of this name is found: the user's own file first, then the shipped one; empty when there is none.
 QString find(const QString &name);
 // The theme of this name, found and read; the shipped theme `otherwise` when that fails.
 TextTheme load(const QString &name, const QString &otherwise = lightDefault);

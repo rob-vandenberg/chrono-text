@@ -59,9 +59,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_settings_general.cpp 0.1.57
+// test_settings_general.cpp 0.1.58
 
 // --- Version history ----------------------------------------------------
+// v0.1.58: The factory reset names the themes
 // v0.1.57: The sub-sections Styles and File types
 // v0.1.56: The sections Languages and Printing
 // v0.1.55: The section Files
@@ -493,7 +494,7 @@ void TestSettingsGeneral::aFactoryResetDeletesTheSettingsAndKeepsTheOpenTabs()
     Seen seen;
     answerNextBox(this, "Reset", seen);
     general()->factoryResetButton()->click();
-    QCOMPARE(seen.text, QString("Every setting will be deleted, your keyboard shortcuts and custom texts included. Your files and "
+    QCOMPARE(seen.text, QString("Every setting will be deleted, your keyboard shortcuts, your custom texts and your changes to the themes included. Your files and "
                                 "unsaved texts are kept. A factory reset cannot be undone."));
     QVERIFY(!m_mainWindow->isVisible());
     QVERIFY(CProgramRestart::isAsked());

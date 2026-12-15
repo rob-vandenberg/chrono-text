@@ -18,6 +18,7 @@
 
 #pragma once
 
+#include "documents/all_styles.h"
 #include "documents/text_look.h"
 #include "documents/text_theme.h"
 
@@ -28,9 +29,10 @@
 class ScintillaEditBase;
 
 // --- Version ------------------------------------------------------------
-// text_styler.h 0.1.56
+// text_styler.h 0.1.58
 
 // --- Version history ----------------------------------------------------
+// v0.1.58: Changes of a theme show at once, without reading the texts again; one value for all styles
 // v0.1.56: A backslash in SQL
 // v0.1.45: Tells that the theme changed
 // v0.0.40: How the text area looks apart from its theme (TextLook)
@@ -46,6 +48,8 @@ class DocumentTabs;
 
 // Colours a text area with a theme for a language (description 03 section 3).
 void applyTextTheme(ScintillaEditBase *area, const TextTheme &theme, const QString &language);
+// Only its colours and fonts, for a text that has the lexer and the words of the theme already.
+void applyThemeStyles(ScintillaEditBase *area, const TextTheme &theme, const QString &language);
 // The font a theme names, or the program's own monospaced font when the system does not have it.
 QString availableFont(const QString &name);
 
@@ -63,9 +67,18 @@ class TextStyler : public QObject
     Q_OBJECT
 
 public:
-    TextStyler(DocumentTabs *tabs, bool dark, ModeThemes themes = {}, TextLook look = {});
+    TextStyler(DocumentTabs *tabs, bool dark, ModeThemes themes = {}, TextLook look = {}, AllStyles allStyles = {});
 
+    // The theme as it is shown, with the values for all styles.
     const TextTheme &theme() const;
+    const QString &themeInUse() const;
+    // Uses this in place of the file of that theme, which is not changed, until forgetChanges().
+    void showChanged(const QString &themeName, const TextTheme &theme);
+    void forgetChanges(const QString &themeName);
+    // The language of the current tab.
+    QString currentLanguage() const;
+    const AllStyles &allStyles() const;
+    void setAllStyles(const AllStyles &styles);
     // Uses the dark-mode or the light-mode theme, and colours every tab with it at once.
     void showDark(bool dark);
     const ModeThemes &modeThemes() const;
@@ -84,7 +97,8 @@ signals:
     void themeChanged();
 
 private:
-    const QString &themeInUse() const;
+    // Shows a theme in every tab that looks different with it.
+    void use(const TextTheme &theme);
     void style(Document *document);
     void useOwnExtensions() const;
     void styleBackslash(const Document *document) const;
@@ -93,6 +107,9 @@ private:
     bool m_dark;
     bool m_sqlBackslashEscapes = true;
     ModeThemes m_themes;
+    std::map<QString, TextTheme> m_changed;
+    AllStyles m_allStyles;
+    TextTheme m_written;  // the theme without the values for all styles
     TextTheme m_theme;
     TextLook m_look;
     std::map<Document *, QString> m_applied;
