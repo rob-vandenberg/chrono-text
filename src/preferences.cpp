@@ -21,6 +21,7 @@
 #include "main_window.h"
 #include "settings/appearance.h"
 #include "settings_pages/appearance_pages.h"
+#include "settings_pages/editing_pages.h"
 #include "shared/program_restart/c_program_restart.h"
 #include "shared/sections_window/c_settings_window.h"
 #include "shared/sections_window/pages/c_keyboard_shortcuts_section.h"
@@ -33,9 +34,10 @@
 #include <QShortcut>
 
 // --- Version ------------------------------------------------------------
-// preferences.cpp 0.0.40
+// preferences.cpp 0.1.43
 
 // --- Version history ----------------------------------------------------
+// v0.1.43: The section Editing; the Localization settings count in the program
 // v0.0.40: Appearance in sub-sections
 // v0.0.37: The keys of the UI scaling work in the Settings window
 // v0.0.36: Keyboard shortcuts in sub-sections; the keys of the Settings window
@@ -65,13 +67,13 @@ void Preferences::open()
         m_window->setAttribute(Qt::WA_DeleteOnClose);
         auto *general = new CGeneralSection(*this);
         m_window->addSection(general);
-        // Shown so that the owner can judge it (decision 29): Chrono Text itself shows no such data, so its settings
-        // change nothing here.
+        // Chrono Text shows numbers only; the other groups change nothing yet.
         using Group = CLocalization::Group;
         m_window->addSection(new CLocalizationSection(
             {Group::Date, Group::Time, Group::Numbers, Group::FirstDay, Group::Measurement, Group::Temperature}, m_settings,
-            [](const CLocalization &) {}));
+            [this](const CLocalization &localization) { m_mainWindow.setLocalization(localization); }));
         addAppearancePages(*m_window, *m_mainWindow.textStyler(), m_settings);
+        addEditingPages(*m_window, *m_mainWindow.textEditing(), m_settings);
         KeyboardCommands &commands = m_mainWindow.keyboardCommands();
         CKeyboardShortcutsSection::addTo(*m_window, commands);
         // A key changed there works in this window at once.

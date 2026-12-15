@@ -29,16 +29,16 @@
 #include <QCoreApplication>
 #include <QEvent>
 #include <QKeyEvent>
-#include <QLocale>
 #include <QRegularExpression>
 #include <QStatusBar>
 
 #include <functional>
 
 // --- Version ------------------------------------------------------------
-// document_status_bar.cpp 0.0.41
+// document_status_bar.cpp 0.1.43
 
 // --- Version history ----------------------------------------------------
+// v0.1.43: Its numbers follow the Localization settings; the column of a caret past the end of its line
 // v0.0.41: Follows a change of language; the short form of the encoding
 // v0.0.39: The sections never overlap; their short forms
 // v0.0.16: The language's long name
@@ -51,11 +51,6 @@ namespace {
 using Sections = StatusBarSections;
 
 constexpr Scintilla::sptr_t mostSelectionsWithLines = 99;
-
-QString number(Scintilla::sptr_t value)
-{
-    return QLocale::system().toString(static_cast<qlonglong>(value));
-}
 
 QString translated(const char *text)
 {
@@ -109,6 +104,20 @@ bool DocumentStatusBar::eventFilter(QObject *watched, QEvent *event)
     if (watched == m_sections && event->type() == QEvent::LanguageChange && m_document != nullptr)
         showAll();
     return QObject::eventFilter(watched, event);
+}
+
+void DocumentStatusBar::setLocalization(const CLocalization &localization)
+{
+    if (localization == m_localization)
+        return;
+    m_localization = localization;
+    if (m_document != nullptr)
+        showAll();
+}
+
+QString DocumentStatusBar::number(qint64 value) const
+{
+    return m_localization.number(static_cast<double>(value), 0);
 }
 
 QStringList DocumentStatusBar::fieldTexts() const
@@ -181,7 +190,10 @@ void DocumentStatusBar::showPosition()
     ScintillaEditBase *area = m_document->textArea();
     const auto caret = area->send(SCI_GETCURRENTPOS);
     const auto line = area->send(SCI_LINEFROMPOSITION, static_cast<Scintilla::uptr_t>(caret));
-    const auto column = area->send(SCI_GETCOLUMN, static_cast<Scintilla::uptr_t>(caret));  // a tab counts as the columns it takes
+    // A tab counts as the columns it takes; a caret past the end of its line stands in the column it is in.
+    const auto main = static_cast<Scintilla::uptr_t>(area->send(SCI_GETMAINSELECTION));
+    const auto pastEnd = area->send(SCI_SELECTIONISRECTANGLE) != 0 ? 0 : area->send(SCI_GETSELECTIONNCARETVIRTUALSPACE, main);
+    const auto column = area->send(SCI_GETCOLUMN, static_cast<Scintilla::uptr_t>(caret)) + pastEnd;
     const QString place = translated("Ln: %1    Col: %2    ").arg(number(line + 1), number(column + 1));
     const auto selections = area->send(SCI_GETSELECTIONS);
     auto charactersOf = [area](Scintilla::sptr_t index) {

@@ -32,9 +32,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// c_settings_window.cpp 0.0.37
+// c_settings_window.cpp 0.1.43
 
 // --- Version history ----------------------------------------------------
+// v0.1.43: Restore Defaults is grey on a page without a setting that can be changed
 // v0.0.37: The smallest height is without the search field
 // v0.0.36: The keys to the search field and the sections are handed in; a section can change its name
 // v0.0.34: The search field
@@ -79,7 +80,10 @@ CSettingsWindow::CSettingsWindow(const QString &programName, QSettings *settings
     enableSearch();
     setKeys({});
     // Nothing to restore while a search finds nothing.
-    connect(this, &CSectionsWindow::currentSectionChanged, this, [this](int section) { m_restoreDefaults->setEnabled(section >= 0); });
+    connect(this, &CSectionsWindow::currentSectionChanged, this, [this](int index) {
+        const CSettingsSection *current = section(index);
+        m_restoreDefaults->setEnabled(current != nullptr && current->canRestoreDefaults());
+    });
     showTexts();
     showApply();
 }

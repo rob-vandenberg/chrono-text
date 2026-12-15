@@ -2,6 +2,8 @@
 
 #include "menu_table.h"
 
+#include "shared/localization/c_localization.h"
+
 #include <QMainWindow>
 
 #include <map>
@@ -24,13 +26,15 @@ class LanguageMenu;
 class LineEndingMenu;
 class BeginEndSelect;
 class ColumnEditor;
+class TextEditing;
 class TextStyler;
 }
 
 // --- Version ------------------------------------------------------------
-// main_window.h 0.0.36
+// main_window.h 0.1.43
 
 // --- Version history ----------------------------------------------------
+// v0.1.43: The rules of editing; the Localization settings
 // v0.0.36: keyboardCommands() gives the commands themselves
 // v0.0.31: Every working command can have a key
 // v0.0.29: The Settings menu
@@ -71,6 +75,9 @@ public:
     // The Column Editor; null until Edit › Column Editor... first opens it.
     chrono_text::ColumnEditor *columnEditor() const;
     chrono_text::TextStyler *textStyler() const;
+    chrono_text::TextEditing *textEditing() const;
+    // How the numbers the program shows are written; the settings hold it at the start.
+    void setLocalization(const CLocalization &localization);
     // The action of a menu item with a command; null for a command no menu item has.
     QAction *actionFor(Command command) const;
 
@@ -112,6 +119,8 @@ private:
     chrono_text::KeyboardCommands *m_keyboardCommands = nullptr;
     chrono_text::ColumnEditor *m_columnEditor = nullptr;
     chrono_text::TextStyler *m_styler = nullptr;
+    chrono_text::TextEditing *m_editing = nullptr;
+    CLocalization m_localization;
     CAboutBox *m_about = nullptr;
     std::map<Command, QAction *> m_actions;
 };

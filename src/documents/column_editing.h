@@ -24,9 +24,10 @@
 class ScintillaEditBase;
 
 // --- Version ------------------------------------------------------------
-// column_editing.h 0.0.24
+// column_editing.h 0.1.43
 
 // --- Version history ----------------------------------------------------
+// v0.1.43: A column can also stay one caret on the moving keys
 // v0.0.24: Initial release
 
 namespace chrono_text::column_editing {
@@ -35,6 +36,9 @@ namespace chrono_text::column_editing {
 // several carets with Ctrl + click, typing and pasting at every caret; a column turns into one caret per row on the
 // moving keys, Enter and Backspace, and Escape leaves one caret.
 void setUp(ScintillaEditBase *textArea);
+
+// Whether the moving keys, Enter and Backspace turn a column into carets (as from the start), or leave it to Scintilla.
+void setBecomesCarets(ScintillaEditBase *textArea, bool becomesCarets);
 
 // A column selection becomes one selection per row, each keeping its own part; nothing else changes.
 void splitIntoCarets(ScintillaEditBase *textArea);

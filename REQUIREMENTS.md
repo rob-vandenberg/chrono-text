@@ -186,7 +186,8 @@ to 4), and the owner's decisions.
     (Insert switches it). With a selection Pos becomes "Sel: <characters> | <lines>"; a column selection shows
     "Sel: <rows>x<widest row>" with " = <characters>" when every row is as long, else " -> <characters>"; several
     selections show "Sel <count> : <characters> | <lines>", with "..." for the lines above 99 selections. Numbers have
-    the system's thousands separators.
+    the thousands separator of Settings › Localization, also in the short forms and the tooltips, and follow it at once.
+    The column of a caret past the end of its line is the one it stands in.
     1. No field has a fixed width, because the length of a text depends on the language of the program. One routine
        measures the texts shown and gives every field its own text's width plus an equal share of the room that is left,
        at every window width (the owner, decision 75). Every text stands at the left of its field, and the first field
@@ -200,7 +201,7 @@ to 4), and the owner's decisions.
     4. Nothing moves while typing or moving the caret, unless a text needs more room than its field has. All is measured
        and divided again when the window width, the UI scaling, the language of the program or the current tab changes.
     5. Hovering a shortened text shows the full text as a tooltip; a text that is whole has none.
-    6. One thin line, one pixel wide at every UI scaling, in the palette's separator color stands between every two
+    6. One thin line, one pixel wide at every UI scaling, in the palette's color of a field's border stands between every two
        fields shown, just before the text of the next one. None stands before the first field or after the last, and a
        line never touches a text (the owner, decision 77).
 14. Languages (description 02b; decision 19). The program ships the reference program's `langs.xml` unchanged
@@ -251,7 +252,7 @@ to 4), and the owner's decisions.
     work on every row, rows shorter than the column get spaces first, and each edit on all rows is one undo step.
     Copy and Cut put a column on the clipboard as a column; Paste into a column of as many rows puts one line on each
     row, and at one caret pastes it as a block. Left, Right, Up, Down, Home, End, Enter and Backspace turn a column
-    into one caret per row; Escape leaves one caret.
+    into one caret per row; Escape leaves one caret. Settings › Editing changes the caret in the text and the carets per row.
 23. Several carets (05 section 3): Ctrl + click adds a caret, Ctrl + drag a selection. Typing, Backspace, Delete,
     Enter and Paste act at every caret; Paste with as many clipboard lines as carets puts one line at each. Delete at
     a line end removes the whole line ending (CR LF too) at every caret. Escape leaves only the main caret.
@@ -293,8 +294,8 @@ to 4), and the owner's decisions.
    the only keys that move it) and, last,
    Factory reset. "Delete All Settings" asks first, in words that say what is deleted and what is kept; Reset deletes the settings file only and starts the program
    again, once the old one is gone. The open tabs and their unsaved changes come back.
-6. Localization, right under General (shown although Chrono Text shows no such data; its settings change nothing in
-   Chrono Text): Date, Time, Numbers, First day of the week, Measurement system and Temperature. A group follows the
+6. Localization, right under General. Every number the program shows follows it; the groups of values Chrono Text does not
+   show yet change nothing: Date, Time, Numbers, First day of the week, Measurement system and Temperature. A group follows the
    computer's own settings until "Follow the system" is unticked; it then starts from the computer's values.
    Temperature has no "Follow the system", because the computer does not supply it: its default is Fahrenheit where the
    computer's measurements are those of the United States, else Celsius. Every group but First day of the week shows
@@ -319,10 +320,10 @@ to 4), and the owner's decisions.
       (none by default); or, instead, the background beyond the first of them in the edge's color. Space around the text:
       left and right 0 to 30 px (0), and a border of 0 to 30 px (2) in the window's own background. Pixels here do not
       follow the UI scaling, as the text does not. Grey: Margin marks, Folding and Distraction free.
-   5. Grey as a whole: Highlighting and Special characters.
+   5. Grey as a whole: Highlighting and Special characters. On a page that is grey as a whole Restore Defaults is grey too.
    6. In a group with labelled fields under one another the labels stand at the left and the fields start at the same
       place, whatever the language of the program (the owner, decision 77).
-   6. The mouse wheel scrolls the page; it changes a number or a list only when that has the keyboard.
+   7. The mouse wheel scrolls the page; it changes a number or a list only when that has the keyboard.
 8. Keyboard shortcuts: every working command with its keys, in the sub-sections File, Edit, Search, View, Encoding,
    Language (the commands of that menu), Text area, Settings and Other. A sub-section without commands is left out.
    Settings has the groups "Settings menu" and "Settings window" (Search settings: F3 and Ctrl+F; Previous section:
@@ -345,9 +346,9 @@ to 4), and the owner's decisions.
    empty it shows a grey magnifying glass and "Search..." inside it.
    Typing leaves only the sections with a match in the sidebar, opens the first of them, or the first whose name or a text on it is
    exactly what is typed, and scrolls its first match into view; a sub-section that matches keeps its main section above it. It searches the names of the sections, headings,
-   labels, buttons, round buttons, tick boxes and the items of dropdowns, in the language shown and whatever the case,
+   labels, buttons, round buttons, tick boxes and the items of dropdowns and lists, in the language shown and whatever the case,
    not what the user typed in a field, the examples or the percentage. Matching words get a coloured background, a
-   dropdown with a matching item a coloured outline. Grey settings are found too, and the pages of Appearance also by the
+   dropdown or list with a matching item a coloured outline. Grey settings are found too, and the pages of Appearance and Editing also by the
    names of the reference program's pages that hold their settings. In Keyboard shortcuts a command is found by its name and by any of
    its keys; a command with exactly the typed key is scrolled into view first. Without a match the page is empty with
    the grey text "Nothing found", and Restore Defaults is grey. Emptying the field brings every section back; the open
@@ -365,6 +366,21 @@ to 4), and the owner's decisions.
       in the main window, they keep the new scale at once.
    7. Tab goes from the search field to the sidebar, the fields of the open section as they stand on the screen, and the
       buttons at the bottom; Shift+Tab goes back.
+11. Editing, between Appearance and Keyboard shortcuts: what typing, selecting and copying do. Its sub-sections are Typing
+   and selecting, Indentation and Completion; Editing itself has no page. The rules of item 7 for grey and indented settings,
+   labelled fields and the mouse wheel hold here too. A change works in every open tab at once and never changes a text.
+   1. Typing and selecting. Ctrl+click adds a caret (on); off, it is a plain click. A column selection becomes several carets
+      (on); off, the keys that would do so leave one caret. The caret may go past the end of a line (off). Scroll past the last line (on).
+      Copy or cut the whole line when nothing is selected (on): Paste puts such a line above the line of the caret, as a
+      line of its own. Keep the selection on a right click (off); off, a right click outside it moves the caret. Drag
+      selected text with the mouse (on). Extra characters that count as part of a word (none): signs of ASCII only. Grey:
+      Select between two characters, Fold commands, Inserted date and time.
+   2. Indentation. Tabs: indent with a tab (the default) or spaces, the size 1 to 99 (4), and whether Backspace removes a whole
+      indent (off). Per language: a list of the languages, in which each uses the general values or its own; Python and YAML
+      start with their own 4 spaces, as `langs.xml` gives them. Behind the name of a language with its own values stands what
+      they are: "Python (spaces, 4)". Grey: Automatic indent.
+   3. Completion: grey as a whole.
+   4. Columns and several carets keep working with every combination of these settings.
 
 ### Keys of the text area
 

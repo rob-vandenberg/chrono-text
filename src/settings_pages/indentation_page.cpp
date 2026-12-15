@@ -1,0 +1,223 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+//
+// Chrono Text, a text editor for Linux.
+// Copyright (C) 2026 Rob Vandenberg <RobVandenberg64@gmail.com>
+//
+// This program is free software: you can redistribute it and/or modify it
+// under the terms of the GNU Affero General Public License version 3 as
+// published by the Free Software Foundation.
+//
+// This program is distributed in the hope that it will be useful, but
+// WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU Affero
+// General Public License for more details.
+//
+// You should have received a copy of the GNU Affero General Public License
+// along with this program. If not, see <https://www.gnu.org/licenses/>.
+
+#include "settings_pages/indentation_page.h"
+
+#include "documents/languages.h"
+#include "documents/text_editing.h"
+#include "settings/program_scale.h"
+#include "settings/scaled_sizes.h"
+
+#include <QButtonGroup>
+#include <QCheckBox>
+#include <QEvent>
+#include <QListWidget>
+#include <QSettings>
+#include <QSpinBox>
+#include <QVBoxLayout>
+
+
+// --- Version ------------------------------------------------------------
+// indentation_page.cpp 0.1.43
+
+// --- Version history ----------------------------------------------------
+// v0.1.43: Initial release
+
+namespace chrono_text {
+
+namespace {
+
+constexpr int listWidth = 230;  // at 100%
+constexpr int listHeight = 230;
+constexpr int besideList = 16;
+constexpr int betweenRows = 6;
+
+QString translated(const char *text)
+{
+    return QCoreApplication::translate("Settings", text);
+}
+
+} // namespace
+
+IndentationPage::IndentationPage(TextEditing &editing, QSettings &settings)
+    : SettingsPage(QT_TRANSLATE_NOOP("Settings", "Indentation"))
+    , m_editing(editing)
+    , m_settings(settings)
+    , m_saved(editing.indentation())
+    , m_languages(new QListWidget)
+{
+    QVBoxLayout *automatic = group(QT_TRANSLATE_NOOP("Settings", "Automatic indent"));
+    choice(automatic, {QT_TRANSLATE_NOOP("Settings", "None"), QT_TRANSLATE_NOOP("Settings", "Basic"), QT_TRANSLATE_NOOP("Settings", "Advanced")}, 2);
+    comesLater(automatic);
+    QVBoxLayout *tabs = group(QT_TRANSLATE_NOOP("Settings", "Tabs"));
+    m_general = addControls(tabs, Place::Normal);
+
+    QVBoxLayout *perLanguage = group(QT_TRANSLATE_NOOP("Settings", "Per language"));
+    auto *both = new QHBoxLayout;
+    auto *values = new QVBoxLayout;
+    perLanguage->addLayout(both);
+    both->addWidget(m_languages);
+    both->addLayout(values, 1);
+    setScaledFixedWidth(m_languages, listWidth);
+    whenScaled(this, [this, both, values] {
+        m_languages->setFixedHeight(scaledSize(listHeight));
+        both->setSpacing(scaledSize(besideList));
+        values->setSpacing(scaledSize(betweenRows));
+    });
+    m_usesGeneral = tick(values, QT_TRANSLATE_NOOP("Settings", "Use the general values"));
+    m_ofLanguage = addControls(values, Place::Indented);
+    values->addStretch(1);
+    for (const LanguageInfo &language : languages::all()) {
+        auto *item = new QListWidgetItem(m_languages);
+        item->setData(Qt::UserRole, language.name);
+    }
+    m_languages->setCurrentRow(0);
+
+    use(m_saved);
+    for (const Controls &controls : {m_general, m_ofLanguage}) {
+        connect(controls.kind, &QButtonGroup::idToggled, this, [this](int, bool isOn) {
+            if (isOn)
+                take();
+        });
+        connect(controls.size, &QSpinBox::valueChanged, this, &IndentationPage::take);
+        connect(controls.backspace, &QCheckBox::toggled, this, &IndentationPage::take);
+    }
+    connect(m_usesGeneral, &QCheckBox::toggled, this, [this](bool usesGeneral) {
+        // Its own values start as those of the program for this language, or else as the general ones.
+        if (!usesGeneral && !m_isShowing) {
+            m_isShowing = true;
+            Indentation byDefault = defaultIndentation();
+            byDefault.general = m_editing.indentation().general;
+            show(m_ofLanguage, byDefault.of(chosenLanguage()));
+            m_isShowing = false;
+        }
+        take();
+    });
+    connect(m_languages, &QListWidget::currentRowChanged, this, &IndentationPage::showLanguage);
+}
+
+bool IndentationPage::hasChanges() const
+{
+    return m_editing.indentation() != m_saved;
+}
+
+void IndentationPage::save()
+{
+    m_saved = m_editing.indentation();
+    keepIndentation(m_settings, m_saved);
+}
+
+void IndentationPage::revert()
+{
+    use(m_saved);
+}
+
+void IndentationPage::restoreDefaults()
+{
+    use(defaultIndentation());
+}
+
+void IndentationPage::changeEvent(QEvent *event)
+{
+    SettingsPage::changeEvent(event);
+    if (event->type() == QEvent::LanguageChange)
+        nameLanguages();
+}
+
+IndentationPage::Controls IndentationPage::addControls(QBoxLayout *group, Place place)
+{
+    Controls controls{};
+    controls.kind = shortChoice(group, QT_TRANSLATE_NOOP("Settings", "Indent with:"), {QT_TRANSLATE_NOOP("Settings", "Tab"), QT_TRANSLATE_NOOP("Settings", "Spaces")}, 0, place);
+    controls.size = number(group, QT_TRANSLATE_NOOP("Settings", "Size:"), QT_TRANSLATE_NOOP("Settings", "characters"), Indent::smallest,
+                           Indent::largest, Indent().size, place);
+    controls.backspace = tick(group, QT_TRANSLATE_NOOP("Settings", "Backspace removes a whole indent"), false, place);
+    return controls;
+}
+
+void IndentationPage::show(const Controls &controls, const Indent &indent)
+{
+    controls.kind->button(indent.hasSpaces ? 1 : 0)->setChecked(true);
+    controls.size->setValue(indent.size);
+    controls.backspace->setChecked(indent.backspaceRemovesIt);
+}
+
+Indent IndentationPage::shownBy(const Controls &controls)
+{
+    return {controls.kind->checkedId() == 1, controls.size->value(), controls.backspace->isChecked()};
+}
+
+QString IndentationPage::chosenLanguage() const
+{
+    return m_languages->currentItem()->data(Qt::UserRole).toString();
+}
+
+void IndentationPage::use(const Indentation &indentation)
+{
+    m_editing.setIndentation(indentation);
+    m_isShowing = true;
+    show(m_general, indentation.general);
+    m_isShowing = false;
+    showLanguage();
+    nameLanguages();
+    emit changed();
+}
+
+void IndentationPage::take()
+{
+    if (m_isShowing)
+        return;
+    Indentation indentation = m_editing.indentation();
+    indentation.general = shownBy(m_general);
+    if (m_usesGeneral->isChecked())
+        indentation.own.erase(chosenLanguage());
+    else
+        indentation.own[chosenLanguage()] = shownBy(m_ofLanguage);
+    m_editing.setIndentation(indentation);
+    showLanguage();
+    nameLanguages();
+    emit changed();
+}
+
+void IndentationPage::showLanguage()
+{
+    const Indentation &indentation = m_editing.indentation();
+    const bool hasOwn = indentation.own.contains(chosenLanguage());
+    m_isShowing = true;
+    m_usesGeneral->setChecked(!hasOwn);
+    show(m_ofLanguage, indentation.of(chosenLanguage()));
+    m_isShowing = false;
+    setUsable(m_ofLanguage.kind, hasOwn);
+    setUsable(m_ofLanguage.size, hasOwn);
+    setUsable(m_ofLanguage.backspace, hasOwn);
+}
+
+void IndentationPage::nameLanguages()
+{
+    const Indentation &indentation = m_editing.indentation();
+    for (int row = 0; row < m_languages->count(); ++row) {
+        QListWidgetItem *item = m_languages->item(row);
+        const QString language = item->data(Qt::UserRole).toString();
+        QString name = QCoreApplication::translate("Menu", languages::find(language)->menuText);
+        const auto own = indentation.own.find(language);
+        if (own != indentation.own.end())
+            name = translated(own->second.hasSpaces ? QT_TRANSLATE_NOOP("Settings", "%1 (spaces, %2)") : QT_TRANSLATE_NOOP("Settings", "%1 (tab, %2)"))
+                       .arg(name).arg(own->second.size);
+        item->setText(name);
+    }
+}
+
+} // namespace chrono_text

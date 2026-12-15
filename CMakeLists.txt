@@ -1,10 +1,11 @@
 cmake_minimum_required(VERSION 3.16)
-project(chrono-text VERSION 0.0.42 LANGUAGES CXX)
+project(chrono-text VERSION 0.1.43 LANGUAGES CXX)
 
 # --- Version ------------------------------------------------------------
-# CMakeLists.txt 0.0.42
+# CMakeLists.txt 0.1.43
 
 # --- Version history ----------------------------------------------------
+# v0.1.43: The rules of editing, the pages of the section Editing and their tests
 # v0.0.42: The version only
 # v0.0.41: The version only
 # v0.0.40: The look of the text area; the pages of Appearance
@@ -113,6 +114,10 @@ add_library(chrono_text_core STATIC
     src/documents/text_styler.cpp
     src/documents/text_look.cpp
     src/documents/line_numbers.cpp
+    src/documents/editing_rules.cpp
+    src/documents/mouse_rules.cpp
+    src/documents/text_editing.cpp
+    src/documents/whole_line.cpp
     src/documents/language_menu.cpp
     src/documents/line_ending_menu.cpp
     src/documents/column_editing.cpp
@@ -137,6 +142,10 @@ add_library(chrono_text_core STATIC
     src/shared/sections_window/pages/c_localization_section.cpp
     src/settings_pages/settings_page.cpp
     src/settings_pages/appearance_pages.cpp
+    src/settings_pages/completion_page.cpp
+    src/settings_pages/editing_pages.cpp
+    src/settings_pages/indentation_page.cpp
+    src/settings_pages/typing_page.cpp
     src/settings_pages/colors_page.cpp
     src/settings_pages/caret_page.cpp
     src/settings_pages/margins_page.cpp
@@ -302,6 +311,16 @@ target_compile_options(test_settings_appearance PRIVATE -Wall -Wextra -Wpedantic
 target_link_libraries(test_settings_appearance PRIVATE chrono_text_core Qt6::Test)
 add_test(NAME test_settings_appearance COMMAND test_settings_appearance)
 set_tests_properties(test_settings_appearance PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+add_executable(test_editing_rules tests/test_editing_rules.cpp)
+target_compile_options(test_editing_rules PRIVATE -Wall -Wextra -Wpedantic)
+target_link_libraries(test_editing_rules PRIVATE chrono_text_core Qt6::Test)
+add_test(NAME test_editing_rules COMMAND test_editing_rules)
+set_tests_properties(test_editing_rules PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+add_executable(test_settings_editing tests/test_settings_editing.cpp)
+target_compile_options(test_settings_editing PRIVATE -Wall -Wextra -Wpedantic)
+target_link_libraries(test_settings_editing PRIVATE chrono_text_core Qt6::Test)
+add_test(NAME test_settings_editing COMMAND test_settings_editing)
+set_tests_properties(test_settings_editing PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
 
 add_executable(test_localization tests/test_localization.cpp)
 target_compile_options(test_localization PRIVATE -Wall -Wextra -Wpedantic)

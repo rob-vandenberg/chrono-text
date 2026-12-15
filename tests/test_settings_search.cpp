@@ -41,9 +41,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_settings_search.cpp 0.0.40
+// test_settings_search.cpp 0.1.43
 
 // --- Version history ----------------------------------------------------
+// v0.1.43: The section Editing
 // v0.0.40: Appearance has sub-sections
 // v0.0.36: Keyboard shortcuts in sub-sections; an exact match opens first
 // v0.0.34: Initial release
@@ -186,7 +187,7 @@ void TestSettingsSearch::theFieldStandsAboveTheListAndIsAsWide()
 
 void TestSettingsSearch::typingLeavesTheSectionsThatMatchAndEmptyingBringsThemBack()
 {
-    const QStringList all{"General", "Localization", "Appearance", "Colors", "Caret and lines", "Margins", "Highlighting", "Special characters", "Keyboard shortcuts", "File", "Edit", "View", "Encoding", "Language",
+    const QStringList all{"General", "Localization", "Appearance", "Colors", "Caret and lines", "Margins", "Highlighting", "Special characters", "Editing", "Typing and selecting", "Indentation", "Completion", "Keyboard shortcuts", "File", "Edit", "View", "Encoding", "Language",
                           "Text area", "Settings", "Other"};
     QCOMPARE(rows(*m_window), all);
     type("cURRENCY");
@@ -206,6 +207,10 @@ void TestSettingsSearch::typingLeavesTheSectionsThatMatchAndEmptyingBringsThemBa
     QCOMPARE(rows(*m_window), QStringList({"Appearance", "Margins"}));
     type("cloud & link");
     QCOMPARE(rows(*m_window), QStringList({"Appearance", "Highlighting"}));
+    type("auto-completion");
+    QCOMPARE(rows(*m_window), QStringList({"Editing", "Completion"}));
+    type("(spaces");  // an item of a list
+    QCOMPARE(rows(*m_window), QStringList({"Editing", "Indentation"}));
 }
 
 void TestSettingsSearch::subSectionsKeepTheirSection()

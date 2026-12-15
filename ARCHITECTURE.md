@@ -131,3 +131,11 @@ C++20, Qt 6 Widgets, built with CMake.
     round buttons, number, list, text field), translates them, greys what does not work yet (`comesLater()`) and gives
     the search the other names of a page. Each page changes its own part of `TextLook` and keeps what was saved of it.
     `addAppearancePages()` adds them to the window.
+39. `src/documents/editing_rules.*` holds the rules of Settings › Editing (`TypingRules`, `Indentation`), and reads and keeps
+    them. `TextEditing` (`src/documents/text_editing.*`) gives them to every tab, and the indentation of its language when
+    that changes. `MouseRules` (`src/documents/mouse_rules.*`) does what Scintilla cannot be told: a Ctrl+click without a caret
+    more, and a right click that keeps the selection. `src/documents/whole_line.*` copies, cuts and pastes a whole line; a
+    mark next to the text on the clipboard says that it is one. The pages are `typing_page.*`, `indentation_page.*` and
+    `completion_page.*` in `src/settings_pages/`, added by `addEditingPages()`.
+40. The main window holds the `CLocalization` in use: from the settings at the start, from the Localization page at every
+    change, and from the computer when its formats change. `DocumentStatusBar` writes its numbers with it.

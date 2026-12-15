@@ -24,6 +24,7 @@
 #include <QComboBox>
 #include <QEvent>
 #include <QLabel>
+#include <QListWidget>
 #include <QPainter>
 #include <QRadioButton>
 #include <QStyle>
@@ -34,9 +35,10 @@
 #include <cmath>
 
 // --- Version ------------------------------------------------------------
-// c_page_search.cpp 0.0.40
+// c_page_search.cpp 0.1.43
 
 // --- Version history ----------------------------------------------------
+// v0.1.43: The items of a list
 // v0.0.40: alsoFindBy
 // v0.0.36: matchesWhole
 // v0.0.34: Initial release
@@ -73,6 +75,8 @@ bool isFound(const QWidget *control, const QString &words)
         }
         return false;
     }
+    if (const auto *list = qobject_cast<const QListWidget *>(control))
+        return !list->findItems(words, Qt::MatchContains).isEmpty();
     return textOf(control).contains(words, Qt::CaseInsensitive);
 }
 
@@ -83,7 +87,7 @@ QList<QWidget *> found(const QWidget *page, const QString &words)
         return controls;
     for (QWidget *control : page->findChildren<QWidget *>()) {
         const bool isSearched = qobject_cast<QLabel *>(control) != nullptr || qobject_cast<QAbstractButton *>(control) != nullptr
-                                || qobject_cast<QComboBox *>(control) != nullptr;
+                                || qobject_cast<QComboBox *>(control) != nullptr || qobject_cast<QListWidget *>(control) != nullptr;
         if (isSearched && !control->property(leftOutProperty).toBool() && control->isVisibleTo(page) && isFound(control, words))
             controls.append(control);
     }
@@ -199,7 +203,7 @@ protected:
     {
         const bool isDark = palette().color(QPalette::Window).lightness() < 128;
         QPainter painter(this);
-        if (qobject_cast<QComboBox *>(parentWidget()) != nullptr) {
+        if (qobject_cast<QComboBox *>(parentWidget()) != nullptr || qobject_cast<QListWidget *>(parentWidget()) != nullptr) {
             const qreal width = CWindowLook::scaledSize(outlineWidth);
             painter.setRenderHint(QPainter::Antialiasing);
             painter.setPen(QPen(isDark ? QColor(0xff, 0xb3, 0x00) : QColor(0xe0, 0x8a, 0x00), width));

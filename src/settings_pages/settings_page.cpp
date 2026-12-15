@@ -34,9 +34,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// settings_page.cpp 0.0.42
+// settings_page.cpp 0.1.43
 
 // --- Version history ----------------------------------------------------
+// v0.1.43: Restore Defaults is grey on a page that is grey as a whole; labelled round buttons count as a field
 // v0.0.42: Labelled fields of a group start at the same place
 // v0.0.40: Initial release
 
@@ -47,7 +48,6 @@ namespace {
 constexpr int indentation = 22;     // at 100%: where the words of the tick box above start
 constexpr int betweenParts = 6;     // a label, its control and the unit
 constexpr int betweenChoices = 14;  // round buttons in one row
-constexpr int fieldWidth = 200;
 
 QString shown(const char *text)
 {
@@ -180,7 +180,7 @@ QButtonGroup *SettingsPage::shortChoice(QBoxLayout *group, const char *label, co
 {
     QBoxLayout *inside = row(group, place);
     if (label != nullptr)
-        addLabel(inside, label);
+        addFieldLabel(group, inside, label, place);
     auto *buttons = new QButtonGroup(this);
     for (const char *text : texts) {
         auto *button = new QRadioButton;
@@ -207,7 +207,8 @@ QSpinBox *SettingsPage::number(QBoxLayout *group, const char *label, const char 
     box->setValue(value);
     guardFromWheel(box);
     inside->addWidget(box);
-    addLabel(inside, unit);
+    if (unit != nullptr)
+        addLabel(inside, unit);
     inside->addStretch(1);
     return box;
 }
@@ -232,12 +233,12 @@ QComboBox *SettingsPage::list(QBoxLayout *group, const char *label, const std::v
     return box;
 }
 
-QLineEdit *SettingsPage::field(QBoxLayout *group, const char *label, Place place)
+QLineEdit *SettingsPage::field(QBoxLayout *group, const char *label, Place place, int width)
 {
     QBoxLayout *inside = row(group, place);
     addFieldLabel(group, inside, label, place);
     auto *edit = new QLineEdit;
-    setScaledFixedWidth(edit, fieldWidth);
+    setScaledFixedWidth(edit, width);
     inside->addWidget(edit);
     inside->addStretch(1);
     return edit;
@@ -256,6 +257,7 @@ void SettingsPage::setUsable(QButtonGroup *choice, bool isUsable)
 void SettingsPage::comesLater(QBoxLayout *group)
 {
     group->parentWidget()->setEnabled(false);
+    ++m_laterGroups;
 }
 
 void SettingsPage::changeEvent(QEvent *event)

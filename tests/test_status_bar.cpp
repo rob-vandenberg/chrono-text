@@ -20,9 +20,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_status_bar.cpp 0.0.42
+// test_status_bar.cpp 0.1.43
 
 // --- Version history ----------------------------------------------------
+// v0.1.43: The lines in a stronger color; the column of a caret past the end of its line
 // v0.0.42: The lines between the sections
 // v0.0.41: Equal shares; the short form of the encoding; a change of language
 // v0.0.39: The sections never overlap; their short forms
@@ -62,6 +63,7 @@ private slots:
     void aNewFileShowsItsSixFields();
     void lengthCountsBytesAndColCountsTabs();
     void numbersHaveTheSystemsSeparators();
+    void aCaretPastTheEndOfItsLineShowsItsColumn();
     void oneSelectionShowsCharactersAndLines();
     void aColumnSelectionShowsRowsAndWidth();
     void severalSelectionsShowTheirCount();
@@ -144,7 +146,7 @@ void TestStatusBar::lengthCountsBytesAndColCountsTabs()
 {
     type("ab\t\xC3\xA9");  // "é" is two bytes
     QCOMPARE(fields()[1], QString("length: 5    lines: 1"));
-    QCOMPARE(fields()[2], QString("Ln: 1    Col: 10    Pos: 6"));  // the tab reaches column 9 at the default width 8
+    QCOMPARE(fields()[2], QString("Ln: 1    Col: 6    Pos: 6"));  // the tab reaches column 5 at the default width 4
     type("\nx");
     QCOMPARE(fields()[1], QString("length: 7    lines: 2"));
     QCOMPARE(fields()[2], QString("Ln: 2    Col: 2    Pos: 8"));
@@ -154,7 +156,28 @@ void TestStatusBar::numbersHaveTheSystemsSeparators()
 {
     const QByteArray many(1500, 'x');
     area()->send(SCI_ADDTEXT, static_cast<Scintilla::uptr_t>(many.size()), reinterpret_cast<Scintilla::sptr_t>(many.constData()));
-    QCOMPARE(fields()[1], QString("length: %1    lines: 1").arg(QLocale::system().toString(1500)));
+    QCOMPARE(fields()[1], QString("length: %1    lines: 1").arg(CLocalization().number(1500, 0)));
+    // The computer's own formats change while the numbers follow it.
+    CLocalization other(QLocale("de_DE"));
+    m_window->setLocalization(other);
+    QCOMPARE(fields()[1], QString("length: 1.500    lines: 1"));
+    QEvent change(QEvent::LocaleChange);
+    QCoreApplication::sendEvent(m_window.get(), &change);
+    QCOMPARE(fields()[1], QString("length: %1    lines: 1").arg(CLocalization().number(1500, 0)));
+    // A user's own separator stays.
+    other.setFollowsSystem(CLocalization::Group::Numbers, false);
+    m_window->setLocalization(other);
+    QCoreApplication::sendEvent(m_window.get(), &change);
+    QCOMPARE(fields()[1], QString("length: 1.500    lines: 1"));
+}
+
+void TestStatusBar::aCaretPastTheEndOfItsLineShowsItsColumn()
+{
+    type("ab");
+    area()->send(SCI_SETVIRTUALSPACEOPTIONS, SCVS_RECTANGULARSELECTION | SCVS_USERACCESSIBLE);
+    QTest::keyClick(area(), Qt::Key_Right);
+    QTest::keyClick(area(), Qt::Key_Right);
+    QCOMPARE(fields()[2], QString("Ln: 1    Col: 5    Pos: 3"));
 }
 
 void TestStatusBar::oneSelectionShowsCharactersAndLines()
@@ -508,7 +531,7 @@ void TestStatusBar::onlyAShortenedSectionHasATooltip()
 void TestStatusBar::aLineStandsBetweenTheSections()
 {
     type(QByteArray(1500, 'x').constData());
-    const QColor colour = themeColour(ThemeColour::Separator);
+    const QColor colour = themeColour(ThemeColour::FieldBorder);
     for (const int scale : {100, 150, 200}) {
         setProgramScale(scale);
         for (const int width : {1200, 560, 480, 340, 320}) {

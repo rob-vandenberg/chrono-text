@@ -18,6 +18,7 @@
 #include "application_setup.h"
 #include "c_message_box.h"
 #include "documents/document.h"
+#include "documents/document_status_bar.h"
 #include "documents/document_tabs.h"
 #include "main_window.h"
 #include "menu_table.h"
@@ -27,6 +28,7 @@
 #include "shared/program_restart/c_program_restart.h"
 #include "shared/sections_window/c_settings_window.h"
 #include "shared/sections_window/pages/c_general_section.h"
+#include "shared/sections_window/pages/c_localization_section.h"
 
 #include <ScintillaEditBase.h>
 #include <Scintilla.h>
@@ -39,6 +41,7 @@
 #include <QDir>
 #include <QFile>
 #include <QLabel>
+#include <QLineEdit>
 #include <QListWidget>
 #include <QProcess>
 #include <QPushButton>
@@ -47,6 +50,7 @@
 #include <QSet>
 #include <QSettings>
 #include <QSlider>
+#include <QStatusBar>
 #include <QTemporaryDir>
 #include <QTimer>
 #include <QtTest>
@@ -54,9 +58,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_settings_general.cpp 0.0.40
+// test_settings_general.cpp 0.1.43
 
 // --- Version history ----------------------------------------------------
+// v0.1.43: The section Editing; the status bar follows Localization
 // v0.0.40: Appearance has sub-sections
 // v0.0.36: The list has the focus after PgUp and PgDn
 // v0.0.35: Only the arrow keys move the slider; PgUp and PgDn change the section from every field
@@ -138,6 +143,7 @@ private slots:
     void preferencesOpensOneSettingsWindow();
     void applyKeepsTheChoicesForTheNextStart();
     void discardPutsTheProgramBack();
+    void theStatusBarFollowsLocalization();
     void leavingTheProgramAsksAboutUnsavedSettings();
     void aFactoryResetDeletesTheSettingsAndKeepsTheOpenTabs();
     void theNewProgramStartsOnceTheOldOneIsGone();
@@ -291,8 +297,8 @@ void TestSettingsGeneral::pageUpAndPageDownChangeTheSectionFromEveryField()
             const bool isFirst = section == 0;
             QTest::keyClick(field, isFirst ? Qt::Key_PageDown : Qt::Key_PageUp);
             const bool keepsKeys = qobject_cast<QComboBox *>(field) != nullptr || qobject_cast<QAbstractSpinBox *>(field) != nullptr;
-            // Moving passes over the row of a section that has sub-sections: Appearance and Keyboard shortcuts.
-            const int above = section - 1 == 2 || section - 1 == 8 ? section - 2 : section - 1;
+            // Moving passes over the row of a section that has sub-sections: Appearance, Editing and Keyboard shortcuts.
+            const int above = section - 1 == 2 || section - 1 == 8 || section - 1 == 12 ? section - 2 : section - 1;
             const int expected = keepsKeys ? section : isFirst ? 1 : above;
             QVERIFY2(window->currentSection() == expected, qPrintable(QString("%1 in section %2").arg(field->metaObject()->className()).arg(section)));
             if (!keepsKeys)
@@ -400,6 +406,52 @@ void TestSettingsGeneral::discardPutsTheProgramBack()
     answerNextBox(this, "Discard", seen);
     m_preferences->window()->cancelButton()->click();
     QCOMPARE(m_appearance->theme(), chrono_text::Theme::System);
+}
+
+void TestSettingsGeneral::theStatusBarFollowsLocalization()
+{
+    startProgram();
+    const auto size = [this] {
+        m_mainWindow->textArea()->repaint();
+        return m_mainWindow->documentStatusBar()->fieldTexts()[1];
+    };
+    const auto position = [this] { return m_mainWindow->documentStatusBar()->fieldTexts()[2]; };
+    const QByteArray text(12345, 'x');
+    m_mainWindow->textArea()->send(SCI_ADDTEXT, static_cast<Scintilla::uptr_t>(text.size()), reinterpret_cast<Scintilla::sptr_t>(text.constData()));
+    const QString computers = CLocalization().number(12345, 0);
+    QCOMPARE(size(), QString("length: %1    lines: 1").arg(computers));
+    m_preferences->open();
+    CSettingsWindow *window = m_preferences->window();
+    auto *localization = qobject_cast<CLocalizationSection *>(window->section(1));
+    localization->followSystem(CLocalization::Group::Numbers)->click();
+    const auto choose = [localization](const QString &separator) {
+        localization->thousandsSeparator()->setText(separator);
+        emit localization->thousandsSeparator()->textEdited(separator);
+    };
+    choose("'");
+    QCOMPARE(size(), QString("length: 12'345    lines: 1"));
+    QCOMPARE(position(), QString("Ln: 1    Col: 12'346    Pos: 12'346"));
+    // The short form and its tooltip too.
+    m_mainWindow->resize(320, m_mainWindow->height());
+    QCoreApplication::processEvents();
+    QStringList shown;
+    for (const QLabel *label : m_mainWindow->statusBar()->findChildren<QLabel *>())
+        shown << label->text() << label->toolTip();
+    QVERIFY2(shown.contains("12'345 / 1") && shown.contains("length: 12'345    lines: 1"), qPrintable(shown.join('|')));
+    choose("");
+    QCOMPARE(size(), QString("length: 12345    lines: 1"));
+    localization->revert();  // Discard
+    QCOMPARE(size(), QString("length: %1    lines: 1").arg(computers));
+    localization->followSystem(CLocalization::Group::Numbers)->click();
+    choose("_");
+    window->apply();
+    endProgram();
+    startProgram();
+    m_mainWindow->textArea()->send(SCI_ADDTEXT, static_cast<Scintilla::uptr_t>(text.size()), reinterpret_cast<Scintilla::sptr_t>(text.constData()));
+    QCOMPARE(m_mainWindow->documentStatusBar()->fieldTexts()[1], QString("length: 12_345    lines: 1"));
+    m_preferences->open();
+    m_preferences->window()->section(1)->restoreDefaults();
+    QCOMPARE(m_mainWindow->documentStatusBar()->fieldTexts()[1], QString("length: %1    lines: 1").arg(computers));
 }
 
 void TestSettingsGeneral::leavingTheProgramAsksAboutUnsavedSettings()

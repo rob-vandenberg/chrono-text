@@ -29,7 +29,9 @@
 #include "documents/document_status_bar.h"
 #include "documents/language_menu.h"
 #include "keyboard_commands.h"
+#include "documents/text_editing.h"
 #include "documents/text_styler.h"
+#include "documents/whole_line.h"
 
 #include <ScintillaEditBase.h>
 #include <Scintilla.h>
@@ -44,9 +46,10 @@
 #include <QTimer>
 
 // --- Version ------------------------------------------------------------
-// main_window.cpp 0.0.40
+// main_window.cpp 0.1.43
 
 // --- Version history ----------------------------------------------------
+// v0.1.43: The rules of editing; Cut and Copy take the whole line; the numbers follow the Localization settings
 // v0.0.40: The text look of the settings
 // v0.0.37: Alt and the menu bar
 // v0.0.36: keyboardCommands() gives the commands themselves
@@ -93,6 +96,7 @@ MainWindow::MainWindow(QSettings *settings, const QString &backupFolder, QWidget
     // Every tab is coloured by the theme, from its first moment.
     m_styler = new chrono_text::TextStyler(m_tabs, chrono_text::usesDarkColours(), chrono_text::keptModeThemes(settings),
                                             chrono_text::keptTextLook(settings));
+    m_editing = new chrono_text::TextEditing(m_tabs, chrono_text::keptTypingRules(settings), chrono_text::keptIndentation(settings));
     // The tabs of the last time, unsaved changes included (decision 12); else one new tab.
     if (!backupFolder.isEmpty())
         m_session = new chrono_text::SessionStore(m_tabs, backupFolder, this);
@@ -110,6 +114,9 @@ MainWindow::MainWindow(QSettings *settings, const QString &backupFolder, QWidget
             m_recentMenu = new chrono_text::RecentFilesMenu(fileMenu, exit, m_recent, m_files);
     }
     m_statusBar = new chrono_text::DocumentStatusBar(statusBar(), m_tabs);
+    if (m_settings != nullptr)
+        m_localization.read(*m_settings);
+    m_statusBar->setLocalization(m_localization);
     m_languageMenu = new chrono_text::LanguageMenu(menuBar(), m_tabs);
     m_lineEndingMenu = new chrono_text::LineEndingMenu(menuBar(), m_tabs);
     m_beginEndSelect = new chrono_text::BeginEndSelect(m_tabs, actionFor(Command::BeginEndSelect), actionFor(Command::BeginEndSelectColumn), this);
@@ -192,9 +199,26 @@ chrono_text::TextStyler *MainWindow::textStyler() const
     return m_styler;
 }
 
+chrono_text::TextEditing *MainWindow::textEditing() const
+{
+    return m_editing;
+}
+
+void MainWindow::setLocalization(const CLocalization &localization)
+{
+    m_localization = localization;
+    m_statusBar->setLocalization(m_localization);
+}
+
 void MainWindow::changeEvent(QEvent *event)
 {
     QMainWindow::changeEvent(event);
+    if (event->type() == QEvent::LocaleChange && m_statusBar != nullptr) {
+        // The computer's own formats have changed.
+        CLocalization localization = m_localization;
+        localization.takeSystem();
+        setLocalization(localization);
+    }
     if (event->type() == QEvent::ActivationChange && isActiveWindow())
         QTimer::singleShot(0, m_files, &chrono_text::FileCommands::checkCurrentOnDisk);
 }
@@ -245,13 +269,20 @@ void MainWindow::run(Command command)
         textArea()->send(SCI_REDO);
         return;
     case Command::Cut:
-        textArea()->send(SCI_CUT);
+        if (m_editing->typing().copiesWholeLine)
+            chrono_text::whole_line::cut(textArea());
+        else
+            textArea()->send(SCI_CUT);
         return;
     case Command::Copy:
-        textArea()->send(SCI_COPY);
+        if (m_editing->typing().copiesWholeLine)
+            chrono_text::whole_line::copy(textArea());
+        else
+            textArea()->send(SCI_COPY);
         return;
     case Command::Paste:
-        chrono_text::column_editing::paste(textArea());
+        if (!chrono_text::whole_line::paste(textArea()))
+            chrono_text::column_editing::paste(textArea());
         return;
     case Command::Delete:
         chrono_text::column_editing::deleteForward(textArea());

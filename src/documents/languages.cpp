@@ -25,9 +25,10 @@
 #include <QXmlStreamReader>
 
 // --- Version ------------------------------------------------------------
-// languages.cpp 0.0.22
+// languages.cpp 0.1.43
 
 // --- Version history ----------------------------------------------------
+// v0.1.43: The indentation langs.xml gives a language
 // v0.0.22: The user's own extensions come first
 // v0.0.20: The keyword lists
 // v0.0.16: Initial release
@@ -221,8 +222,13 @@ std::vector<Extensions> readExtensions(const QString &file)
             const QString name = reader.attributes().value(QStringLiteral("name")).toString();
             const QString extensions = reader.attributes().value(QStringLiteral("ext")).toString().toLower();
             inLanguage = !name.isEmpty();
-            if (inLanguage)
+            if (inLanguage) {
                 result.push_back({name, extensions.split(QLatin1Char(' '), Qt::SkipEmptyParts), {}});
+                bool isNumber = false;
+                const int tabSettings = reader.attributes().value(QStringLiteral("tabSettings")).toInt(&isNumber);
+                if (isNumber)
+                    result.back().tabSettings = tabSettings;
+            }
         } else if (reader.name() == QStringLiteral("Keywords") && inLanguage) {
             const QString list = reader.attributes().value(QStringLiteral("name")).toString();
             result.back().keywords[list] = reader.readElementText().simplified();

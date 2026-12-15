@@ -27,9 +27,10 @@ class QLabel;
 class QVBoxLayout;
 
 // --- Version ------------------------------------------------------------
-// c_settings_section.h 0.0.36
+// c_settings_section.h 0.1.43
 
 // --- Version history ----------------------------------------------------
+// v0.1.43: canRestoreDefaults
 // v0.0.36: A group without a heading; titleChanged
 // v0.0.29: In no namespace; the scaling, colours, icons and window place come from CWindowLook
 // v0.0.28: Initial release
@@ -54,6 +55,8 @@ public:
     virtual void revert() = 0;
     // Shows every default at once; nothing is saved.
     virtual void restoreDefaults() = 0;
+    // Whether the page has a setting that can be changed; without one, Restore Defaults is grey.
+    virtual bool canRestoreDefaults() const { return true; }
 
     // Adds a group at the bottom of the page: the heading, and a frame whose layout takes the group's controls.
     QVBoxLayout *addGroup(const QString &heading);

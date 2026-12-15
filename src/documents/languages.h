@@ -22,12 +22,14 @@
 #include <QStringList>
 
 #include <map>
+#include <optional>
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// languages.h 0.0.22
+// languages.h 0.1.43
 
 // --- Version history ----------------------------------------------------
+// v0.1.43: The indentation langs.xml gives a language
 // v0.0.22: The user's own extensions come first
 // v0.0.20: The keyword lists
 // v0.0.16: Initial release
@@ -58,6 +60,8 @@ struct Extensions {
     QStringList extensions;
     // The keyword lists by their names (instre1, type1, substyle1 and so on).
     std::map<QString, QString> keywords;
+    // The attribute tabSettings: the size of an indent, plus 128 when it is made of spaces; none when it has none.
+    std::optional<int> tabSettings = std::nullopt;
 };
 // The languages of langs.xml: the user's own copy in the settings folder when it has any, else the shipped one.
 const std::vector<Extensions> &extensionsFromFile();

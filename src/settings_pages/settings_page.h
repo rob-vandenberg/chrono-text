@@ -35,9 +35,10 @@ class QLineEdit;
 class QSpinBox;
 
 // --- Version ------------------------------------------------------------
-// settings_page.h 0.0.42
+// settings_page.h 0.1.43
 
 // --- Version history ----------------------------------------------------
+// v0.1.43: Restore Defaults is grey on a page that is grey as a whole; labelled round buttons count as a field
 // v0.0.42: Labelled fields of a group start at the same place
 // v0.0.40: Initial release
 
@@ -59,6 +60,7 @@ public:
     void save() override {}
     void revert() override {}
     void restoreDefaults() override {}
+    bool canRestoreDefaults() const override { return m_laterGroups < groupCount(); }
 
 protected:
     enum class Place { Normal, Indented };  // indented: under the setting it belongs to
@@ -67,16 +69,16 @@ protected:
     QCheckBox *tick(QBoxLayout *group, const char *text, bool isOn = false, Place place = Place::Normal);
     // Round buttons under each other, numbered from 0.
     QButtonGroup *choice(QBoxLayout *group, const std::vector<const char *> &texts, int chosen);
-    // A few short round buttons in one row, behind a label or, with none, at the left.
+    // A few short round buttons in one row, behind a label (which counts as that of a field) or, with none, at the left.
     QButtonGroup *shortChoice(QBoxLayout *group, const char *label, const std::vector<const char *> &texts, int chosen, Place place = Place::Normal);
     QSpinBox *number(QBoxLayout *group, const char *label, const char *unit, int least, int most, int value, Place place = Place::Normal);
     QComboBox *list(QBoxLayout *group, const char *label, const std::vector<const char *> &texts, int chosen, const char *unit = nullptr);
-    QLineEdit *field(QBoxLayout *group, const char *label, Place place = Place::Normal);
+    QLineEdit *field(QBoxLayout *group, const char *label, Place place = Place::Normal, int width = 200);
     // Greys the whole row of a control: its label and unit too.
     static void setUsable(QWidget *control, bool isUsable);
     static void setUsable(QButtonGroup *choice, bool isUsable);
     // Greys a group whose function does not exist yet: it shows its defaults and changes nothing.
-    static void comesLater(QBoxLayout *group);
+    void comesLater(QBoxLayout *group);
 
     void changeEvent(QEvent *event) override;
     bool eventFilter(QObject *watched, QEvent *event) override;
@@ -97,6 +99,7 @@ private:
     };
 
     const char *m_title;
+    int m_laterGroups = 0;
     std::vector<FieldLabel> m_fieldLabels;
     std::vector<std::pair<const char *, std::function<void(const QString &)>>> m_texts;
 };

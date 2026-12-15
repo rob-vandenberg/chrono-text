@@ -218,3 +218,9 @@ is left, and an empty one leaves no gap. The encoding has a short form too, and 
 
 A thin line stands between the sections of the status bar. In Settings the line numbers have "Dynamic width" and "Constant
 width" without a label, and labelled fields under one another start at the same place.
+
+## 0.1.43 (15 December 2026)
+
+Settings has the section Editing: carets, scrolling, copying a whole line, dragging, the characters of a word, and the
+indentation, general and per language. A tab is 4 wide instead of 8. The numbers in the status bar follow Localization, and
+the lines between its sections are stronger. Restore Defaults is grey on a page that is grey as a whole.

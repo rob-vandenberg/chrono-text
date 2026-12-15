@@ -22,4 +22,4 @@ The order in which Chrono Text is built. The owner decides the order and may cha
 | 16 | Compare: comparing two files, a standard function of the editor | Not started |
 | 17 | Plugins: a way for other developers to add functions | Not started |
 | 18 | The system tray icon and sounds, with their settings | Not decided |
-| 19 | Markdown support | Not decided |
+| 19 | Markdown support: colors in the text, and a formatted preview beside it | Not started |

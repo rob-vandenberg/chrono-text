@@ -18,6 +18,8 @@
 
 #pragma once
 
+#include "shared/localization/c_localization.h"
+
 #include <QObject>
 #include <QPointer>
 #include <QStringList>
@@ -25,9 +27,10 @@
 class QStatusBar;
 
 // --- Version ------------------------------------------------------------
-// document_status_bar.h 0.0.41
+// document_status_bar.h 0.1.43
 
 // --- Version history ----------------------------------------------------
+// v0.1.43: Its numbers follow the Localization settings
 // v0.0.41: Follows a change of language; the short form of the encoding
 // v0.0.39: The sections never overlap; their short forms
 // v0.0.16: The language's long name
@@ -48,6 +51,9 @@ class DocumentStatusBar : public QObject
 public:
     DocumentStatusBar(QStatusBar *statusBar, DocumentTabs *tabs);
 
+    // How its numbers are written; shown at once. At the start, as the computer writes them.
+    void setLocalization(const CLocalization &localization);
+
     // The fields' whole texts, left to right, whatever form is on screen.
     QStringList fieldTexts() const;
 
@@ -56,6 +62,7 @@ protected:
 
 private:
     void follow(Document *document);
+    QString number(qint64 value) const;
     void showAll();
     void showLanguage();
     void showSize();
@@ -67,6 +74,7 @@ private:
     DocumentTabs *m_tabs;
     QPointer<Document> m_document;
     StatusBarSections *m_sections;
+    CLocalization m_localization;
 };
 
 } // namespace chrono_text

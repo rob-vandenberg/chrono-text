@@ -50,9 +50,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_settings_appearance.cpp 0.0.42
+// test_settings_appearance.cpp 0.1.43
 
 // --- Version history ----------------------------------------------------
+// v0.1.43: Restore Defaults on a grey page
 // v0.0.42: The fields of a group start at the same place
 // v0.0.40: The sub-sections of Appearance and what they change in the text area
 // v0.0.33: Localization stands right under General
@@ -188,7 +189,7 @@ void TestSettingsAppearance::theSectionsStandInTheirOrder()
     QCOMPARE(m_preferences->window()->section(0)->title(), QString("General"));
     QCOMPARE(m_preferences->window()->section(1)->title(), QString("Localization"));
     QCOMPARE(m_preferences->window()->section(2)->title(), QString("Appearance"));
-    const QStringList pages{"Colors", "Caret and lines", "Margins", "Highlighting", "Special characters", "Keyboard shortcuts"};
+    const QStringList pages{"Colors", "Caret and lines", "Margins", "Highlighting", "Special characters", "Editing"};
     for (int page = 0; page < pages.size(); ++page)
         QCOMPARE(m_preferences->window()->section(3 + page)->title(), pages[page]);
     // Appearance itself has no page.
@@ -495,7 +496,11 @@ void TestSettingsAppearance::greySettingsChangeAndKeepNothing()
         CSettingsSection *section = m_preferences->window()->section(page);
         QCOMPARE(greyBoxes(page).size(), section->findChildren<QAbstractButton *>().size());
         QVERIFY(!section->hasChanges());
+        m_preferences->window()->setCurrentSection(page);
+        QVERIFY(!m_preferences->window()->restoreDefaultsButton()->isEnabled());
     }
+    m_preferences->window()->setCurrentSection(5);
+    QVERIFY(m_preferences->window()->restoreDefaultsButton()->isEnabled());
     section()->selectionBox()->click();
     m_preferences->window()->applyButton()->click();
     for (const QString &key : m_settings->allKeys())

@@ -48,9 +48,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_settings_keys.cpp 0.0.40
+// test_settings_keys.cpp 0.1.43
 
 // --- Version history ----------------------------------------------------
+// v0.1.43: The section Editing
 // v0.0.40: Appearance has sub-sections
 // v0.0.37: The UI scaling keys in the Settings window; the place of the page
 // v0.0.36: Initial release
@@ -208,14 +209,14 @@ QStringList TestSettingsKeys::rows() const
 void TestSettingsKeys::theSubSectionsStandInTheirOrder()
 {
     // Not Search: none of its commands works yet.
-    QCOMPARE(rows(), QStringList({"General", "Localization", "Appearance", "Colors", "Caret and lines", "Margins", "Highlighting", "Special characters", "Keyboard shortcuts", "File", "Edit", "View", "Encoding", "Language",
+    QCOMPARE(rows(), QStringList({"General", "Localization", "Appearance", "Colors", "Caret and lines", "Margins", "Highlighting", "Special characters", "Editing", "Typing and selecting", "Indentation", "Completion", "Keyboard shortcuts", "File", "Edit", "View", "Encoding", "Language",
                                   "Text area", "Settings", "Other"}));
-    m_window->setCurrentSection(8);
+    m_window->setCurrentSection(12);
     QCOMPARE(m_window->section(m_window->currentSection())->title(), QString("File"));
     // Each command once, and the headings only where there are more groups.
     for (const CShortcutProgram::Action &action : m_mainWindow->keyboardCommands().actions()) {
         int times = 0;
-        for (int section = 9; section < m_window->sectionCount(); ++section)
+        for (int section = 13; section < m_window->sectionCount(); ++section)
             times += qobject_cast<CKeyboardShortcutsSection *>(m_window->section(section))->addButton(action.id) != nullptr ? 1 : 0;
         QVERIFY2(times == 1, qPrintable(action.id));
         QVERIFY2(shortcuts(action.subSection)->addButton(action.id) != nullptr, qPrintable(action.id));
@@ -569,7 +570,7 @@ void TestSettingsKeys::tabGoesThroughTheWindowInTheOrderOfTheScreen()
 {
     const auto top = [this](const QWidget *of) { return of->mapTo(m_window, QPoint()); };
     for (int section = 0; section < m_window->sectionCount(); ++section) {
-        if (section == 2 || section == 8)
+        if (section == 2 || section == 8 || section == 12)
             continue;  // opens its first sub-section
         m_window->setCurrentSection(section);
         QCoreApplication::processEvents();
@@ -586,15 +587,15 @@ void TestSettingsKeys::tabGoesThroughTheWindowInTheOrderOfTheScreen()
         }
         QCOMPARE(field(), m_window->searchField());
         const QWidget *page = m_window->page(section);
-        const bool isGrey = section == 6 || section == 7;  // nothing on the page works yet
+        const bool isGrey = section == 6 || section == 7 || section == 11;  // nothing on the page works yet
         QVERIFY2(page->isAncestorOf(order.first()) != isGrey, qPrintable(m_window->section(section)->title()));
         qsizetype inPage = 0;
         while (inPage < order.size() && page->isAncestorOf(order[inPage]))
             ++inPage;
         for (qsizetype index = 1; index < inPage; ++index)
             QVERIFY(top(order[index]).y() > top(order[index - 1]).y() || top(order[index]).x() > top(order[index - 1]).x());
-        // Then the buttons from left to right, Apply only while it is not grey.
-        QCOMPARE(order[inPage], m_window->restoreDefaultsButton());
+        // Then the buttons from left to right, Apply only while it is not grey, and Restore Defaults not on a grey page.
+        QCOMPARE(order[inPage] == m_window->restoreDefaultsButton(), !isGrey);
         for (qsizetype index = inPage + 1; index < order.size(); ++index)
             QVERIFY(top(order[index]).x() > top(order[index - 1]).x());
         QVERIFY(order.contains(m_window->okButton()) && order.contains(m_window->cancelButton()));
@@ -611,7 +612,7 @@ void TestSettingsKeys::tabGoesThroughTheWindowInTheOrderOfTheScreen()
 void TestSettingsKeys::tabFollowsTheButtonsOfARow()
 {
     CKeyboardShortcutsSection *file = shortcuts("File");
-    m_window->setCurrentSection(8);
+    m_window->setCurrentSection(12);
     file->assign(save, key("F9"));
     QCoreApplication::processEvents();
     file->removeButton(save, 0)->setFocus();

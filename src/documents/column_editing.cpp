@@ -31,14 +31,17 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// column_editing.cpp 0.0.24
+// column_editing.cpp 0.1.43
 
 // --- Version history ----------------------------------------------------
+// v0.1.43: A column can also stay one caret on the moving keys
 // v0.0.24: Initial release
 
 namespace chrono_text::column_editing {
 
 namespace {
+
+constexpr const char *staysColumn = "columnStaysColumn";
 
 struct Range {
     Scintilla::sptr_t caret;
@@ -108,7 +111,8 @@ protected:
         case Qt::Key_Return:
         case Qt::Key_Enter:
         case Qt::Key_Backspace:
-            splitIntoCarets(m_textArea);
+            if (!m_textArea->property(staysColumn).toBool())
+                splitIntoCarets(m_textArea);
             break;
         case Qt::Key_Escape: {
             const auto caret = m_textArea->send(SCI_GETRECTANGULARSELECTIONCARET);
@@ -137,6 +141,11 @@ void setUp(ScintillaEditBase *textArea)
     textArea->send(SCI_SETADDITIONALSELECTIONTYPING, 1);
     textArea->send(SCI_SETMULTIPASTE, SC_MULTIPASTE_EACH);
     textArea->installEventFilter(new ColumnKeys(textArea));
+}
+
+void setBecomesCarets(ScintillaEditBase *textArea, bool becomesCarets)
+{
+    textArea->setProperty(staysColumn, !becomesCarets);
 }
 
 void splitIntoCarets(ScintillaEditBase *textArea)

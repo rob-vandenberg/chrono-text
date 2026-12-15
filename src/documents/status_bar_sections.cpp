@@ -13,9 +13,10 @@
 #include <cmath>
 
 // --- Version ------------------------------------------------------------
-// status_bar_sections.cpp 0.0.42
+// status_bar_sections.cpp 0.1.43
 
 // --- Version history ----------------------------------------------------
+// v0.1.43: The lines in a stronger color
 // v0.0.42: A line between the sections
 // v0.0.41: No fixed widths: the room is divided over the texts shown; the short form of the encoding
 // v0.0.39: Initial release
@@ -241,7 +242,7 @@ void StatusBarSections::paintEvent(QPaintEvent *)
 {
     QPainter painter(this);
     for (const QRectF &line : lines())
-        painter.fillRect(line, themeColour(ThemeColour::Separator));
+        painter.fillRect(line, themeColour(ThemeColour::FieldBorder));
 }
 
 QSize StatusBarSections::sizeHint() const
