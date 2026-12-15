@@ -22,6 +22,8 @@
 #include <QString>
 
 #include <map>
+#include <utility>
+#include <vector>
 
 class QAction;
 class QActionGroup;
@@ -29,9 +31,10 @@ class QMenu;
 class QMenuBar;
 
 // --- Version ------------------------------------------------------------
-// language_menu.h 0.1.46
+// language_menu.h 0.1.56
 
 // --- Version history ----------------------------------------------------
+// v0.1.56: The languages it shows, in submenus or in one list
 // v0.1.46: Gives its menu
 // v0.0.16: Initial release
 
@@ -50,16 +53,28 @@ public:
 
     // The Language menu itself.
     QMenu *menu() const { return m_menu; }
+    // The languages left out by their keys, and whether the others stand in a submenu per letter or in one list. A language
+    // left out keeps its key.
+    void setLook(const QStringList &hidden, bool isCompact);
     // The item of the language with this key; null when there is none.
     QAction *action(const QString &name) const;
 
 private:
     void showMark();
 
+    // The items of the menu above its last line, in its order: a language, or a letter with its languages.
+    struct Place {
+        QAction *item;
+        std::vector<std::pair<QString, QAction *>> languages;
+        bool isLetter;
+    };
+
     DocumentTabs *m_tabs;
     QMenu *m_menu = nullptr;
     QActionGroup *m_group;
     std::map<QString, QAction *> m_actions;
+    std::vector<Place> m_places;
+    QAction *m_after = nullptr;  // what stands below the languages
 };
 
 } // namespace chrono_text

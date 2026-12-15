@@ -53,9 +53,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// main_window.cpp 0.1.55
+// main_window.cpp 0.1.56
 
 // --- Version history ----------------------------------------------------
+// v0.1.56: The settings of Languages
 // v0.1.55: The settings of Files
 // v0.1.54: The settings of Window
 // v0.1.52: Custom texts
@@ -126,6 +127,7 @@ MainWindow::MainWindow(QSettings *settings, const QString &backupFolder, QWidget
     m_styler = new chrono_text::TextStyler(m_tabs, chrono_text::usesDarkColours(), chrono_text::keptModeThemes(settings),
                                             chrono_text::keptTextLook(settings));
     m_editing = new chrono_text::TextEditing(m_tabs, chrono_text::keptTypingRules(settings), chrono_text::keptIndentation(settings));
+    m_styler->setSqlBackslashEscapes(chrono_text::keptLanguageSettings(settings).sqlHasBackslashEscapes);
     // The tabs of the last time, unsaved changes included (decision 12); else one new tab.
     if (!backupFolder.isEmpty())
         m_session = new chrono_text::SessionStore(m_tabs, backupFolder, this);
@@ -176,6 +178,7 @@ MainWindow::MainWindow(QSettings *settings, const QString &backupFolder, QWidget
     // Now that every command has its name, by its place in the menus, the recent files may move to their submenu.
     connect(m_files, &chrono_text::FileCommands::settingsChanged, this, &MainWindow::takeFileSettings);
     takeFileSettings();
+    setLanguageSettings(chrono_text::keptLanguageSettings(m_settings));
     // Log out, where the desktop asks its programs first. Direct: the session manager waits for the answer.
     connect(qApp, &QGuiApplication::commitDataRequest, this, [this](QSessionManager &manager) {
         if (m_files->settings().keepsUnsaved() || !manager.allowsInteraction()) {
@@ -328,6 +331,13 @@ void MainWindow::showTitle()
     // As the reference program: the full path, or only the name where the settings say so, an asterisk in front for unsaved changes, then the program's name.
     const QString name = document->isNew() || m_hasShortTitle ? document->displayName() : document->path();
     setWindowTitle((document->isUnsaved() ? QStringLiteral("*") : QString()) + name + QStringLiteral(" - Chrono Text"));
+}
+
+void MainWindow::setLanguageSettings(const chrono_text::LanguageSettings &settings)
+{
+    m_languageSettings = settings;
+    m_languageMenu->setLook(settings.hidden, settings.isCompact);
+    m_styler->setSqlBackslashEscapes(settings.sqlHasBackslashEscapes);
 }
 
 void MainWindow::takeFileSettings()

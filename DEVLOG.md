@@ -295,3 +295,8 @@ that of its content.
 The section Files of Settings: what comes back at the start, where Open and Save start, watching files, the encoding, Save All, how a new file starts,
 and the recent files. Copies of unsaved texts are written whatever the settings, so that a crash never loses them. Save All asks first, as the
 reference program does. Log out was tried with a session manager made for it, on a private X11 screen: one question, and Cancel stops it.
+
+## 0.1.56 (15 December 2026)
+
+The sections Languages and Printing of Settings: which languages the Language menu shows, in submenus or in one list that scrolls, and the backslash in SQL.
+Printing is grey. A file that is reloaded keeps the lines in view and the caret. The roadmap has new step numbers: step 9 is Styles.

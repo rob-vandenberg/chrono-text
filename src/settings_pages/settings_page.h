@@ -36,9 +36,10 @@ class QPushButton;
 class QSpinBox;
 
 // --- Version ------------------------------------------------------------
-// settings_page.h 0.1.55
+// settings_page.h 0.1.56
 
 // --- Version history ----------------------------------------------------
+// v0.1.56: A button in a group; a button behind any control
 // v0.1.55: A button behind a field
 // v0.1.54: A tick box with a text of another part of the program
 // v0.1.44: pairs()
@@ -78,8 +79,9 @@ protected:
     QSpinBox *number(QBoxLayout *group, const char *label, const char *unit, int least, int most, int value, Place place = Place::Normal);
     QComboBox *list(QBoxLayout *group, const char *label, const std::vector<const char *> &texts, int chosen, const char *unit = nullptr);
     QLineEdit *field(QBoxLayout *group, const char *label, Place place = Place::Normal, int width = 200);
-    // A button in the row of a field, behind it.
-    QPushButton *buttonBehind(QLineEdit *field, const char *text);
+    QPushButton *button(QBoxLayout *group, const char *text);
+    // A button in the row of a field or a list, behind it.
+    QPushButton *buttonBehind(QWidget *control, const char *text);
     // Rows of two fields for one character each, in two columns under their headings, with the labels at the left.
     void pairs(QBoxLayout *group, const char *openHeading, const char *closeHeading, const std::vector<const char *> &labels);
     // Greys the whole row of a control: its label and unit too.

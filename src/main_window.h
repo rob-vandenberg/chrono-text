@@ -1,5 +1,6 @@
 #pragma once
 
+#include "documents/language_settings.h"
 #include "menu_table.h"
 
 #include "shared/localization/c_localization.h"
@@ -34,9 +35,10 @@ class CustomTextInserter;
 }
 
 // --- Version ------------------------------------------------------------
-// main_window.h 0.1.55
+// main_window.h 0.1.56
 
 // --- Version history ----------------------------------------------------
+// v0.1.56: The settings of Languages
 // v0.1.55: The settings of Files
 // v0.1.54: The settings of Window
 // v0.1.52: Custom texts
@@ -88,6 +90,8 @@ public:
     chrono_text::CustomTextInserter *customTextInserter() const;
     // How the numbers the program shows are written; the settings hold it at the start.
     void setLocalization(const CLocalization &localization);
+    const chrono_text::LanguageSettings &languageSettings() const { return m_languageSettings; }
+    void setLanguageSettings(const chrono_text::LanguageSettings &settings);
     // The desktop logs out: false when the user wants to stay.
     bool askBeforeLogOut();
     // Whether the title names the file without its folder. Kept only by keepTitle().
@@ -143,6 +147,7 @@ private:
     chrono_text::CustomTextInserter *m_textInserter = nullptr;
     CLocalization m_localization;
     bool m_hasShortTitle = false;
+    chrono_text::LanguageSettings m_languageSettings;
     bool m_hasAnsweredLogOut = false;  // the program will be told to quit next
     bool m_isQuitting = false;
     CAboutBox *m_about = nullptr;

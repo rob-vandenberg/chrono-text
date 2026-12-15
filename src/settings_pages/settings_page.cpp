@@ -36,9 +36,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// settings_page.cpp 0.1.55
+// settings_page.cpp 0.1.56
 
 // --- Version history ----------------------------------------------------
+// v0.1.56: A button in a group; a button behind any control
 // v0.1.55: A button behind a field
 // v0.1.54: A tick box with a text of another part of the program
 // v0.1.44: pairs()
@@ -259,13 +260,21 @@ QLineEdit *SettingsPage::field(QBoxLayout *group, const char *label, Place place
     return edit;
 }
 
-QPushButton *SettingsPage::buttonBehind(QLineEdit *field, const char *text)
+QPushButton *SettingsPage::button(QBoxLayout *group, const char *text)
 {
-    auto *button = new QPushButton;
-    follow(text, [button](const QString &words) { button->setText(words); });
-    auto *inside = static_cast<QBoxLayout *>(field->parentWidget()->layout());
-    inside->insertWidget(inside->indexOf(field) + 1, button);
-    return button;
+    auto *made = new QPushButton;
+    follow(text, [made](const QString &words) { made->setText(words); });
+    group->addWidget(made);
+    return made;
+}
+
+QPushButton *SettingsPage::buttonBehind(QWidget *control, const char *text)
+{
+    auto *inside = static_cast<QBoxLayout *>(control->parentWidget()->layout());
+    QPushButton *behind = button(inside, text);
+    inside->removeWidget(behind);
+    inside->insertWidget(inside->indexOf(control) + 1, behind);
+    return behind;
 }
 
 void SettingsPage::pairs(QBoxLayout *group, const char *openHeading, const char *closeHeading, const std::vector<const char *> &labels)

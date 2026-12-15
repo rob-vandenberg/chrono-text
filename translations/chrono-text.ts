@@ -3205,6 +3205,7 @@
     <message>
         <location line="+2"/>
         <location filename="../src/settings_pages/indentation_page.cpp" line="+64"/>
+        <location filename="../src/settings_pages/languages_page.cpp" line="+62"/>
         <location filename="../src/settings_pages/margins_page.cpp" line="+63"/>
         <source>None</source>
         <translation type="unfinished"></translation>
@@ -3262,6 +3263,7 @@
     </message>
     <message>
         <location filename="../src/settings_pages/colors_page.cpp" line="+61"/>
+        <location filename="../src/settings_pages/printing_page.cpp" line="+38"/>
         <source>Colors</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3522,6 +3524,7 @@
     </message>
     <message>
         <location line="+1"/>
+        <location filename="../src/settings_pages/printing_page.cpp" line="+30"/>
         <source>Size:</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3549,6 +3552,7 @@
     </message>
     <message>
         <location filename="../src/settings_pages/margins_page.cpp" line="-26"/>
+        <location filename="../src/settings_pages/printing_page.cpp" line="-27"/>
         <source>Margins</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3670,11 +3674,15 @@
     </message>
     <message>
         <location line="+2"/>
+        <location filename="../src/settings_pages/printing_page.cpp" line="+1"/>
+        <location line="+23"/>
         <source>Left:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+1"/>
+        <location filename="../src/settings_pages/printing_page.cpp" line="-23"/>
+        <location line="+23"/>
         <source>Right:</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4478,6 +4486,171 @@
     <message>
         <location line="+1"/>
         <source>seconds</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/settings_pages/languages_page.cpp" line="-18"/>
+        <source>Languages</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+10"/>
+        <source>The Language menu shows</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+7"/>
+        <source>All</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+9"/>
+        <source>Compact: a submenu for each letter</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Backslash is an escape character</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/settings_pages/printing_page.cpp" line="-33"/>
+        <source>Printing</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Pages</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Print line numbers</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>A form feed starts a new page</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>As on screen</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Inverted</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Black on white</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>No background color</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Top:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Bottom:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>mm</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Header</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Footer</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Variables for the header and the footer</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Variable:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Full file name path</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>File name</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>File directory</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Page</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Short date format</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Long date format</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Time</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Insert</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+10"/>
+        <source>Middle:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Font:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>points</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Bold</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Italic</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -5466,7 +5639,7 @@ Continue?</source>
 <context>
     <name>chrono_text::FileCommands</name>
     <message>
-        <location filename="../src/documents/file_commands.cpp" line="+211"/>
+        <location filename="../src/documents/file_commands.cpp" line="+213"/>
         <source>Amount of files to open is too large</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5508,19 +5681,19 @@ Folder &quot;%2&quot; doesn&apos;t exist.</source>
         <location line="+73"/>
         <location line="+35"/>
         <location line="+215"/>
-        <location line="+105"/>
+        <location line="+107"/>
         <source>ERROR</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-428"/>
+        <location line="-430"/>
         <location line="+323"/>
-        <location line="+105"/>
+        <location line="+107"/>
         <source>Cannot open file &quot;%1&quot;.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-401"/>
+        <location line="-403"/>
         <location line="+4"/>
         <source>Save failed</source>
         <translation type="unfinished"></translation>
@@ -5606,7 +5779,7 @@ Do you want to reload it?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+83"/>
+        <location line="+85"/>
         <source>Keep non existing file</source>
         <translation type="unfinished"></translation>
     </message>
@@ -6078,7 +6251,7 @@ Keep this file in editor?</source>
 <context>
     <name>chrono_text::Preferences</name>
     <message>
-        <location filename="../src/preferences.cpp" line="+185"/>
+        <location filename="../src/preferences.cpp" line="+190"/>
         <source>Every setting will be deleted, your keyboard shortcuts and custom texts included. Your files and unsaved texts are kept. A factory reset cannot be undone.</source>
         <translation type="unfinished"></translation>
     </message>

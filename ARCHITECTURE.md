@@ -185,3 +185,8 @@ C++20, Qt 6 Widgets, built with CMake.
     tab does `storeAnswered()` or `forget()` remove the copies. `restore()` brings back every tab with a copy, also when files are not reopened.
 53. Log out on X11: Qt gives `commitDataRequest()`, in which the main window asks, and then sends `QEvent::Quit`, which closes the windows; the
     answer is remembered only for that. Elsewhere the desktop closes the window, or the copies bring the texts back.
+54. Settings › Languages: `LanguageSettings`, held by the main window. `LanguageMenu::setLook()` takes the language actions out of the menu and puts back
+    those that show, in the order the menu was made with. An action that does not show is an action of the main window, because a shortcut
+    works only while its action belongs to a widget. `letScroll()` (`src/settings/scaled_style.h`) makes a menu scroll.
+55. `ReloadPlace` (`text_place.h`) holds the caret, the selection and the view by line while a file is read again, and puts them back with a
+    `TextPlaceRestorer`.

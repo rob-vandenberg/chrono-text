@@ -24,6 +24,9 @@
 #include "settings/program_scale.h"
 #include "settings/theme_painter.h"
 
+#include <QCoreApplication>
+#include <QEvent>
+#include <QMenu>
 #include <QApplication>
 #include <QHash>
 #include <QPainter>
@@ -35,9 +38,10 @@
 #include <QWidget>
 
 // --- Version ------------------------------------------------------------
-// scaled_style.cpp 0.1.45
+// scaled_style.cpp 0.1.56
 
 // --- Version history ----------------------------------------------------
+// v0.1.56: A menu can scroll instead of breaking into columns
 // v0.1.45: The frame of a group box stays whole at every scale
 // v0.0.37: setStyleHintAnswer and setTabColour
 // v0.0.9: CHANGED FROM THE SHARED COPY: the room around a menu bar item and a menu row is measured at 100% and
@@ -63,6 +67,7 @@ thread_local QTransform scaledMapping;
 
 // The least height Qt gives the line of words in a dropdown or a field.
 constexpr int leastLineHeight = 14;
+constexpr const char* scrollsProperty = "scrollsWhenTooHigh";
 
 // How many parts of a tab are rounded: its ends, its icon and its button.
 constexpr int roundedParts = 3;
@@ -633,6 +638,14 @@ QHash<const QObject*, TabColour>& tabColours()
 
 } // namespace
 
+void letScroll(QMenu* menu)
+{
+    menu->setProperty(scrollsProperty, true);
+    // A menu asks its style for this when it is made, and then only when the style changes.
+    QEvent styleChange(QEvent::StyleChange);
+    QCoreApplication::sendEvent(menu, &styleChange);
+}
+
 void setStyleHintAnswer(StyleHintAnswer answer)
 {
     hintAnswer() = std::move(answer);
@@ -649,6 +662,9 @@ int ScaledStyle::styleHint(StyleHint hint, const QStyleOption* option, const QWi
 {
     if (hint == SH_ComboBox_Popup) {
         return 0;
+    }
+    if (hint == SH_Menu_Scrollable && widget != nullptr && widget->property(scrollsProperty).toBool()) {
+        return 1;
     }
     if (hintAnswer()) {
         if (const std::optional<int> answer = hintAnswer()(hint, widget)) {

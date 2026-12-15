@@ -34,9 +34,10 @@
 #include <array>
 
 // --- Version ------------------------------------------------------------
-// text_styler.cpp 0.1.45
+// text_styler.cpp 0.1.56
 
 // --- Version history ----------------------------------------------------
+// v0.1.56: A backslash in SQL
 // v0.1.45: Tells that the theme changed
 // v0.0.40: How the text area looks apart from its theme (TextLook)
 // v0.0.32: The themes for light and dark mode can be chosen; a theme leaves nothing behind in the next
@@ -300,10 +301,29 @@ void TextStyler::setTheme(const QString &themeName)
     emit themeChanged();
 }
 
+void TextStyler::setSqlBackslashEscapes(bool escapes)
+{
+    if (escapes == m_sqlBackslashEscapes)
+        return;
+    m_sqlBackslashEscapes = escapes;
+    for (const Document *document : m_tabs->documents())
+        styleBackslash(document);
+}
+
+void TextStyler::styleBackslash(const Document *document) const
+{
+    if (document->language() != QLatin1String("sql"))
+        return;
+    document->textArea()->send(SCI_SETPROPERTY, reinterpret_cast<Scintilla::uptr_t>("sql.backslash.escapes"),
+                               reinterpret_cast<Scintilla::sptr_t>(m_sqlBackslashEscapes ? "1" : "0"));
+    document->textArea()->viewport()->update();
+}
+
 void TextStyler::style(Document *document)
 {
     m_applied[document] = document->language();
     applyTextTheme(document->textArea(), m_theme, document->language());
+    styleBackslash(document);
     applyTextLook(document->textArea(), m_theme, m_look);
 }
 

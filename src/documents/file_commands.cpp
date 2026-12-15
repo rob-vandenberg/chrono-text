@@ -24,6 +24,7 @@
 #include "documents/encoding_detection.h"
 #include "documents/languages.h"
 #include "documents/encodings.h"
+#include "documents/text_place.h"
 
 #include <ScintillaEditBase.h>
 
@@ -37,9 +38,10 @@
 #include <set>
 
 // --- Version ------------------------------------------------------------
-// file_commands.cpp 0.1.55
+// file_commands.cpp 0.1.56
 
 // --- Version history ----------------------------------------------------
+// v0.1.56: A reload keeps the lines in view and the caret
 // v0.1.55: The settings of Files
 // v0.1.54: Closing the last tab can leave the program
 // v0.0.17: An opened file replaces a lone unchanged new tab
@@ -578,7 +580,9 @@ bool FileCommands::reload(Document *document)
     }
     // The encoding the tab has stays, also one the user chose: the file is read again in it.
     const DecodedFile decoded = decodeFileAs(bytes, document->encoding());
+    const ReloadPlace place(document->textArea());
     document->setTextFromFile(decoded.text);
+    place.putBack(document->textArea());
     document->setEncoding(decoded.encoding);
     document->rememberDiskState();
     return true;

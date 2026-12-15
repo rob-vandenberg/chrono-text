@@ -25,9 +25,10 @@
 class ScintillaEditBase;
 
 // --- Version ------------------------------------------------------------
-// text_place.h 0.1.49
+// text_place.h 0.1.56
 
 // --- Version history ----------------------------------------------------
+// v0.1.56: A text that is read again keeps its place
 // v0.1.49: The place that waits can be read and changed
 // v0.1.47: Initial release
 
@@ -79,6 +80,27 @@ private:
     ScintillaEditBase *m_area;
     TextPlace m_place;
     bool m_isDone = false;
+};
+
+// Where the caret, the selection and the view of `area` stand, by line: taken before its file is read again, and put back
+// after it, as far as the new text has them. Lines stay where they are when the text of another line changes.
+class ReloadPlace
+{
+public:
+    explicit ReloadPlace(const ScintillaEditBase *area);
+    void putBack(ScintillaEditBase *area) const;
+
+private:
+    struct Spot {
+        std::int64_t line = 0;
+        std::int64_t offset = 0;  // in bytes, from the start of the line
+    };
+    static Spot spotOf(const ScintillaEditBase *area, std::int64_t position);
+    static std::int64_t positionOf(const ScintillaEditBase *area, const Spot &spot);
+
+    TextPlace m_place;
+    Spot m_caret;
+    Spot m_anchor;
 };
 
 } // namespace chrono_text

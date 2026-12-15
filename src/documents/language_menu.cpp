@@ -23,16 +23,20 @@
 #include "documents/document.h"
 #include "documents/document_tabs.h"
 #include "documents/languages.h"
+#include "settings/scaled_style.h"
 
 #include <QAction>
 #include <QActionGroup>
 #include <QMenu>
 #include <QMenuBar>
 
+#include <algorithm>
+
 // --- Version ------------------------------------------------------------
-// language_menu.cpp 0.1.46
+// language_menu.cpp 0.1.56
 
 // --- Version history ----------------------------------------------------
+// v0.1.56: The languages it shows, in submenus or in one list
 // v0.1.46: Gives its menu
 // v0.0.31: Marks the items that work, for the Keyboard shortcuts section
 // v0.0.16: Initial release
@@ -83,9 +87,55 @@ LanguageMenu::LanguageMenu(QMenuBar *menuBar, DocumentTabs *tabs)
             });
         }
     }
+    letScroll(m_menu);  // all the languages in one list can be higher than the screen
+    const auto keyOf = [this](const QAction *action) {
+        const auto found = std::find_if(m_actions.begin(), m_actions.end(), [action](const auto &entry) { return entry.second == action; });
+        return found == m_actions.end() ? QString() : found->first;
+    };
+    for (QAction *item : m_menu->actions()) {
+        Place place{item, {}, item->menu() != nullptr};
+        for (QAction *action : place.isLetter ? item->menu()->actions() : QList<QAction *>{item}) {
+            if (const QString key = keyOf(action); !key.isEmpty())
+                place.languages.emplace_back(key, action);
+        }
+        if (!place.languages.empty() && place.languages.front().first != languages::normal)
+            m_places.push_back(place);
+        else if (!m_places.empty() && m_after == nullptr)
+            m_after = item;
+    }
     connect(m_tabs, &DocumentTabs::currentChanged, this, &LanguageMenu::showMark);
     connect(m_tabs, &DocumentTabs::documentChanged, this, &LanguageMenu::showMark);
     showMark();
+}
+
+void LanguageMenu::setLook(const QStringList &hidden, bool isCompact)
+{
+    QWidget *window = m_menu->parentWidget()->window();
+    for (const Place &place : m_places) {
+        m_menu->removeAction(place.item);
+        for (const auto &[key, action] : place.languages) {
+            m_menu->removeAction(action);
+            if (place.isLetter)
+                place.item->menu()->removeAction(action);
+        }
+    }
+    for (const Place &place : m_places) {
+        bool isEmpty = true;
+        for (const auto &[key, action] : place.languages) {
+            if (hidden.contains(key)) {
+                window->addAction(action);  // a key works only while its action stands somewhere
+                continue;
+            }
+            window->removeAction(action);
+            isEmpty = false;
+            if (isCompact && place.isLetter)
+                place.item->menu()->addAction(action);
+            else
+                m_menu->insertAction(m_after, action);
+        }
+        if (isCompact && place.isLetter && !isEmpty)
+            m_menu->insertAction(m_after, place.item);
+    }
 }
 
 QAction *LanguageMenu::action(const QString &name) const

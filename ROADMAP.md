@@ -12,15 +12,17 @@ The order in which Chrono Text is built. The owner decides the order and may cha
 | 6 | EOL conversion: Windows, Unix and Macintosh line endings | Done |
 | 7 | Column editing: selecting and typing in a column with Alt and the mouse (one block with step 8) | Done |
 | 8 | The Column Editor: inserting text or sequence numbers in a column (one block with step 7) | Done |
-| 9 | The Search menu: Go to and the other missing commands | Not started |
-| 10 | The Edit menu: the missing commands | Not started |
-| 11 | The View menu: the missing commands | Not started |
-| 12 | The File menu: the missing commands, and Restore Previous Session | Not started |
-| 13 | Mark: marking lines that match a search, and the functions on marked lines | Not started |
-| 14 | Macros: recording, playing back and saving | Not started |
-| 15 | Find and Replace in Files | Not started |
-| 16 | User Defined Languages (`userDefineLang.xml`) | Not started |
-| 17 | Compare: comparing two files, a standard function of the editor | Not started |
-| 18 | Plugins: a way for other developers to add functions | Not started |
-| 19 | The system tray icon and sounds, with their settings | Not decided |
-| 20 | Markdown support: colors in the text, and a formatted preview beside it | Not started |
+| 9 | Styles: fonts, colors, extra file extensions and keywords per language | Not started |
+| 10 | The Search menu: Go to and the other missing commands | Not started |
+| 11 | The Edit menu: the missing commands | Not started |
+| 12 | The View menu: the missing commands | Not started |
+| 13 | The File menu: the missing commands, and Restore Previous Session | Not started |
+| 14 | Mark: marking lines that match a search, and the functions on marked lines | Not started |
+| 15 | Macros: recording, playing back and saving | Not started |
+| 16 | Find and Replace in Files | Not started |
+| 17 | User Defined Languages (`userDefineLang.xml`) | Not started |
+| 18 | Compare: comparing two files, a standard function of the editor | Not started |
+| 19 | Plugins: a way for other developers to add functions | Not started |
+| 20 | The system tray icon and sounds, with their settings | Not decided |
+| 21 | Markdown support: colors in the text, and a formatted preview beside it | Not started |
+| 22 | Other window fonts, UI color themes, and more than one Chrono Text at the same time | Not started |

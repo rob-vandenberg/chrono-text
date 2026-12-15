@@ -23,6 +23,8 @@
 #include "settings_pages/appearance_pages.h"
 #include "settings_pages/editing_pages.h"
 #include "settings_pages/files_pages.h"
+#include "settings_pages/languages_page.h"
+#include "settings_pages/printing_page.h"
 #include "settings_pages/search_page.h"
 #include "settings_pages/window_pages.h"
 #include "shared/program_restart/c_program_restart.h"
@@ -37,9 +39,10 @@
 #include <QShortcut>
 
 // --- Version ------------------------------------------------------------
-// preferences.cpp 0.1.55
+// preferences.cpp 0.1.56
 
 // --- Version history ----------------------------------------------------
+// v0.1.56: The sections Languages and Printing
 // v0.1.55: The section Files
 // v0.1.54: The section Window
 // v0.1.53: Preferences... brings back a minimized Settings window
@@ -85,6 +88,8 @@ void Preferences::open()
         addWindowPages(*m_window, m_mainWindow, m_settings);
         addFilesPages(*m_window, m_mainWindow, m_settings);
         m_window->addSection(new SearchPage(*m_mainWindow.finder(), m_settings));
+        m_window->addSection(new LanguagesPage(m_mainWindow, m_settings));
+        m_window->addSection(new PrintingPage);
         KeyboardCommands &commands = m_mainWindow.keyboardCommands();
         CKeyboardShortcutsSection::addTo(*m_window, commands);
         // A key changed there works in this window at once.

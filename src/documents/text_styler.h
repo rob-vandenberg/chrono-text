@@ -28,9 +28,10 @@
 class ScintillaEditBase;
 
 // --- Version ------------------------------------------------------------
-// text_styler.h 0.1.45
+// text_styler.h 0.1.56
 
 // --- Version history ----------------------------------------------------
+// v0.1.56: A backslash in SQL
 // v0.1.45: Tells that the theme changed
 // v0.0.40: How the text area looks apart from its theme (TextLook)
 // v0.0.32: The themes for light and dark mode can be chosen
@@ -73,6 +74,8 @@ public:
     const TextLook &look() const;
     // Gives every tab the look at once, and each tab added later.
     void setLook(const TextLook &look);
+    // Whether a backslash in an SQL text keeps the quote after it from ending the string.
+    void setSqlBackslashEscapes(bool escapes);
     // Colours every tab with another theme.
     void setTheme(const QString &themeName);
 
@@ -84,9 +87,11 @@ private:
     const QString &themeInUse() const;
     void style(Document *document);
     void useOwnExtensions() const;
+    void styleBackslash(const Document *document) const;
 
     DocumentTabs *m_tabs;
     bool m_dark;
+    bool m_sqlBackslashEscapes = true;
     ModeThemes m_themes;
     TextTheme m_theme;
     TextLook m_look;

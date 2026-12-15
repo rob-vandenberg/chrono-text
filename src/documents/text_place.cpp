@@ -25,9 +25,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// text_place.cpp 0.1.49
+// text_place.cpp 0.1.56
 
 // --- Version history ----------------------------------------------------
+// v0.1.56: A text that is read again keeps its place
 // v0.1.49: The place that waits can be read and changed
 // v0.1.47: Initial release
 
@@ -140,6 +141,45 @@ void TextPlaceRestorer::showView()
     }
     m_area->send(SCI_CHOOSECARETX);  // the column that the up and down keys keep
     viewport->setUpdatesEnabled(true);
+}
+
+ReloadPlace::ReloadPlace(const ScintillaEditBase *area)
+    : m_place(textPlace(area))
+    , m_caret(spotOf(area, m_place.caret))
+    , m_anchor(spotOf(area, m_place.anchor))
+{
+}
+
+ReloadPlace::Spot ReloadPlace::spotOf(const ScintillaEditBase *area, std::int64_t position)
+{
+    Spot spot;
+    spot.line = area->send(SCI_LINEFROMPOSITION, static_cast<uptr_t>(position));
+    spot.offset = position - area->send(SCI_POSITIONFROMLINE, static_cast<uptr_t>(spot.line));
+    return spot;
+}
+
+std::int64_t ReloadPlace::positionOf(const ScintillaEditBase *area, const Spot &spot)
+{
+    if (spot.line >= area->send(SCI_GETLINECOUNT))
+        return area->send(SCI_GETLENGTH);
+    const auto line = static_cast<uptr_t>(spot.line);
+    return std::min<std::int64_t>(area->send(SCI_POSITIONFROMLINE, line) + spot.offset, area->send(SCI_GETLINEENDPOSITION, line));
+}
+
+void ReloadPlace::putBack(ScintillaEditBase *area) const
+{
+    TextPlace place = m_place;
+    place.caret = positionOf(area, m_caret);
+    place.anchor = positionOf(area, m_anchor);
+    place.isTextChanged = true;
+    // None of the lines in view is there any more: the last page of the text, and not only its last line.
+    if (const sptr_t lines = area->send(SCI_GETLINECOUNT); place.view.has_value() && place.view->firstLine >= lines)
+        place.view->firstLine = std::max<std::int64_t>(0, lines - area->send(SCI_LINESONSCREEN));
+    qDeleteAll(area->findChildren<TextPlaceRestorer *>(Qt::FindDirectChildrenOnly));
+    area->send(SCI_SETFIRSTVISIBLELINE, 0);
+    area->send(SCI_SETXOFFSET, 0);
+    new TextPlaceRestorer(area, place);  // the text area owns it
+    area->viewport()->update();
 }
 
 } // namespace chrono_text

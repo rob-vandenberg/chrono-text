@@ -24,12 +24,14 @@
 #include <optional>
 
 // --- Version ------------------------------------------------------------
-// scaled_style.h 0.0.37
+// scaled_style.h 0.1.56
 
 // --- Version history ----------------------------------------------------
+// v0.1.56: A menu can scroll instead of breaking into columns
 // v0.0.37: setStyleHintAnswer and setTabColour
 // v0.0.6: Copied from Chrono IP Scanner 1.5.160
 
+class QMenu;
 class QStyleOptionSlider;
 
 namespace chrono_text {
@@ -91,6 +93,9 @@ private:
 // the style. An empty function takes the answers away.
 using StyleHintAnswer = std::function<std::optional<int>(QStyle::StyleHint hint, const QWidget* widget)>;
 void setStyleHintAnswer(StyleHintAnswer answer);
+
+// A menu higher than the screen scrolls; without this it breaks into columns.
+void letScroll(QMenu* menu);
 
 // The background of a tab of this bar, chosen or not; an invalid colour leaves the style's own. The outline stays.
 using TabColour = std::function<QColor(bool isChosen)>;

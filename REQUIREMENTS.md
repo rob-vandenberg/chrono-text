@@ -183,7 +183,9 @@ to 4), and the owner's decisions.
    current and when the window gets the focus back. Changed: the question "Reload" (with No as the default when the
    tab has unsaved changes); Yes reads the file again, No keeps the tab's text as unsaved changes. Deleted: the
    question "Keep non existing file"; Yes keeps it as unsaved changes, No closes the tab. Each change asks once.
-   Reload from Disk (Ctrl+R) reads the current file again, asking first only when it has unsaved changes.
+   Reload from Disk (Ctrl+R) reads the current file again, asking first only when it has unsaved changes. Every
+   reload keeps the lines in view and the caret with its selection at their line and place in it, as far as the new text
+   has them, unless Settings says to go to the last line.
 9. Files and folders given at start open as Open opens them (decision 20); a second start hands them to the running
    window, which opens them and comes to the front. Arguments that start with "-" are options, not files.
 10. Encodings (02a section 10; decisions 13 and 15). The text is held as Unicode; the encoding says how the file's
@@ -243,9 +245,10 @@ to 4), and the owner's decisions.
     and reads it for the languages' extensions; a user's own copy in `~/.config/chrono-text/langs.xml` is read in its
     place. The languages are coloured by the theme (item 18).
 15. The Language menu, after Encoding: "None (Normal Text)", then the languages in letter submenus A to V (KIXtart, XML
-    and YAML as single items), then the User Defined Language part, greyed until step 16. The current tab's language
+    and YAML as single items), then the User Defined Language part, greyed until step 17. The current tab's language
     has the radio mark; choosing one gives the tab that language and shows its long name in the status bar, and the
-    choice sticks through Save As and the next start.
+    choice sticks through Save As and the next start. Settings › Languages says which languages the menu has, and whether
+    they stand in submenus or in one list.
 16. A file's language is recognised when it is opened and when it is saved under a new name (unless the user chose
     one): first by the user's own extensions in the theme in use (a `<LexerType>`'s `ext`, ignoring case), then by its
     extension, ignoring case, with the later language of `langs.xml` winning a shared one (`.tex` is
@@ -420,7 +423,7 @@ to 4), and the owner's decisions.
    3. Auto-Completion: grey as a whole. Its three matched pairs each have two fields for one character, in the columns Open
       and Close.
    4. Columns and several carets keep working with every combination of these settings.
-12. Search, between Files and Keyboard shortcuts. Its changes work at once.
+12. Search, between Files and Languages. Its changes work at once.
    1. Find: start with the selected text (on); with no selection, start with the word at the caret (on); start with at most
       1024 characters (1 to 9999); search only in a selection from 1024 characters (1 to 9999); a monospaced font in the
       fields of Find (off); highlight all matches while Find is open (on).
@@ -462,6 +465,14 @@ to 4), and the owner's decisions.
       their commands, which keep their keys. Show only the name, the full path (the default), or at most 1 to 259 characters (60): the path loses its
       beginning, "...folder/notes.txt"; a file name that just fits stands alone, and of a longer one the middle gives way; at least its first character stays. Check at the start
       whether they exist (off): those that don't are forgotten.
+15. Languages, after Search. Its changes work at once.
+   1. The Language menu shows: a list of the languages with tick boxes (all on), with the buttons All and None. A language that is off only leaves
+      the menu, also the one the status bar opens: its files are still recognised and coloured, and its key still works. Normal Text can't be switched
+      off. A letter without languages disappears. The list works with the keyboard alone: letters go to a language, Space ticks it. The
+      search of Settings finds a language and brings it into view.
+   2. Compact (on): a submenu for each letter. Off: all languages in one list, in the same order. A Language menu higher than the screen scrolls.
+   3. Backslash is an escape character in SQL (on): a quote after a backslash doesn't end the string.
+16. Printing, after Languages: grey as a whole. Pages, Colors, Margins, Header, Footer and the variables for these two.
 
 ### Find
 

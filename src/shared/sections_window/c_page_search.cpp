@@ -35,9 +35,10 @@
 #include <cmath>
 
 // --- Version ------------------------------------------------------------
-// c_page_search.cpp 0.1.43
+// c_page_search.cpp 0.1.56
 
 // --- Version history ----------------------------------------------------
+// v0.1.56: The first item of a list that is found comes into view
 // v0.1.43: The items of a list
 // v0.0.40: alsoFindBy
 // v0.0.36: matchesWhole
@@ -252,6 +253,10 @@ void CPageSearch::mark(const QWidget *page, const QString &words)
     m_words = words;
     QList<QWidget *> controls = found(page, words);
     QList<QPointer<QWidget>> kept;
+    for (QWidget *control : std::as_const(controls)) {
+        if (auto *list = qobject_cast<QListWidget *>(control))
+            list->scrollToItem(list->findItems(words, Qt::MatchContains).constFirst());
+    }
     for (const QPointer<QWidget> &mark : std::as_const(m_marks)) {
         if (mark == nullptr)
             continue;  // gone with its control

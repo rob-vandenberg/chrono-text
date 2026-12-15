@@ -3065,6 +3065,7 @@ msgstr ""
 
 #: ../src/settings_pages/caret_page.cpp:53
 #: ../src/settings_pages/indentation_page.cpp:64
+#: ../src/settings_pages/languages_page.cpp:62
 #: ../src/settings_pages/margins_page.cpp:63
 msgctxt "Settings|"
 msgid "None"
@@ -3122,6 +3123,7 @@ msgid "Indented"
 msgstr ""
 
 #: ../src/settings_pages/colors_page.cpp:61
+#: ../src/settings_pages/printing_page.cpp:38
 msgctxt "Settings|"
 msgid "Colors"
 msgstr ""
@@ -3382,6 +3384,7 @@ msgid "Spaces"
 msgstr ""
 
 #: ../src/settings_pages/indentation_page.cpp:145
+#: ../src/settings_pages/printing_page.cpp:68
 msgctxt "Settings|"
 msgid "Size:"
 msgstr ""
@@ -3411,6 +3414,7 @@ msgid "%1 (tab, %2)"
 msgstr ""
 
 #: ../src/settings_pages/margins_page.cpp:46
+#: ../src/settings_pages/printing_page.cpp:41
 msgctxt "Settings|"
 msgid "Margins"
 msgstr ""
@@ -3532,11 +3536,15 @@ msgid "Space around the text"
 msgstr ""
 
 #: ../src/settings_pages/margins_page.cpp:73
+#: ../src/settings_pages/printing_page.cpp:42
+#: ../src/settings_pages/printing_page.cpp:65
 msgctxt "Settings|"
 msgid "Left:"
 msgstr ""
 
 #: ../src/settings_pages/margins_page.cpp:74
+#: ../src/settings_pages/printing_page.cpp:42
+#: ../src/settings_pages/printing_page.cpp:65
 msgctxt "Settings|"
 msgid "Right:"
 msgstr ""
@@ -4341,6 +4349,171 @@ msgstr ""
 #: ../src/settings_pages/startup_page.cpp:42
 msgctxt "Settings|"
 msgid "seconds"
+msgstr ""
+
+#: ../src/settings_pages/languages_page.cpp:44
+msgctxt "Settings|"
+msgid "Languages"
+msgstr ""
+
+#: ../src/settings_pages/languages_page.cpp:54
+msgctxt "Settings|"
+msgid "The Language menu shows"
+msgstr ""
+
+#: ../src/settings_pages/languages_page.cpp:61
+msgctxt "Settings|"
+msgid "All"
+msgstr ""
+
+#: ../src/settings_pages/languages_page.cpp:70
+msgctxt "Settings|"
+msgid "Compact: a submenu for each letter"
+msgstr ""
+
+#: ../src/settings_pages/languages_page.cpp:72
+msgctxt "Settings|"
+msgid "Backslash is an escape character"
+msgstr ""
+
+#: ../src/settings_pages/printing_page.cpp:32
+msgctxt "Settings|"
+msgid "Printing"
+msgstr ""
+
+#: ../src/settings_pages/printing_page.cpp:35
+msgctxt "Settings|"
+msgid "Pages"
+msgstr ""
+
+#: ../src/settings_pages/printing_page.cpp:36
+msgctxt "Settings|"
+msgid "Print line numbers"
+msgstr ""
+
+#: ../src/settings_pages/printing_page.cpp:37
+msgctxt "Settings|"
+msgid "A form feed starts a new page"
+msgstr ""
+
+#: ../src/settings_pages/printing_page.cpp:39
+msgctxt "Settings|"
+msgid "As on screen"
+msgstr ""
+
+#: ../src/settings_pages/printing_page.cpp:39
+msgctxt "Settings|"
+msgid "Inverted"
+msgstr ""
+
+#: ../src/settings_pages/printing_page.cpp:39
+msgctxt "Settings|"
+msgid "Black on white"
+msgstr ""
+
+#: ../src/settings_pages/printing_page.cpp:40
+msgctxt "Settings|"
+msgid "No background color"
+msgstr ""
+
+#: ../src/settings_pages/printing_page.cpp:42
+msgctxt "Settings|"
+msgid "Top:"
+msgstr ""
+
+#: ../src/settings_pages/printing_page.cpp:43
+msgctxt "Settings|"
+msgid "Bottom:"
+msgstr ""
+
+#: ../src/settings_pages/printing_page.cpp:44
+msgctxt "Settings|"
+msgid "mm"
+msgstr ""
+
+#: ../src/settings_pages/printing_page.cpp:47
+msgctxt "Settings|"
+msgid "Header"
+msgstr ""
+
+#: ../src/settings_pages/printing_page.cpp:48
+msgctxt "Settings|"
+msgid "Footer"
+msgstr ""
+
+#: ../src/settings_pages/printing_page.cpp:49
+msgctxt "Settings|"
+msgid "Variables for the header and the footer"
+msgstr ""
+
+#: ../src/settings_pages/printing_page.cpp:50
+msgctxt "Settings|"
+msgid "Variable:"
+msgstr ""
+
+#: ../src/settings_pages/printing_page.cpp:51
+msgctxt "Settings|"
+msgid "Full file name path"
+msgstr ""
+
+#: ../src/settings_pages/printing_page.cpp:51
+msgctxt "Settings|"
+msgid "File name"
+msgstr ""
+
+#: ../src/settings_pages/printing_page.cpp:52
+msgctxt "Settings|"
+msgid "File directory"
+msgstr ""
+
+#: ../src/settings_pages/printing_page.cpp:52
+msgctxt "Settings|"
+msgid "Page"
+msgstr ""
+
+#: ../src/settings_pages/printing_page.cpp:53
+msgctxt "Settings|"
+msgid "Short date format"
+msgstr ""
+
+#: ../src/settings_pages/printing_page.cpp:53
+msgctxt "Settings|"
+msgid "Long date format"
+msgstr ""
+
+#: ../src/settings_pages/printing_page.cpp:54
+msgctxt "Settings|"
+msgid "Time"
+msgstr ""
+
+#: ../src/settings_pages/printing_page.cpp:55
+msgctxt "Settings|"
+msgid "Insert"
+msgstr ""
+
+#: ../src/settings_pages/printing_page.cpp:65
+msgctxt "Settings|"
+msgid "Middle:"
+msgstr ""
+
+#: ../src/settings_pages/printing_page.cpp:67
+msgctxt "Settings|"
+msgid "Font:"
+msgstr ""
+
+#: ../src/settings_pages/printing_page.cpp:68
+msgctxt "Settings|"
+msgid "points"
+msgstr ""
+
+#: ../src/settings_pages/printing_page.cpp:69
+msgctxt "Settings|"
+msgid "Bold"
+msgstr ""
+
+#: ../src/settings_pages/printing_page.cpp:70
+msgctxt "Settings|"
+msgid "Italic"
 msgstr ""
 
 #: ../src/documents/languages.cpp:94
@@ -5305,12 +5478,12 @@ msgctxt "chrono_text::EncodingCommands|"
 msgid "Cannot open file \"%1\"."
 msgstr ""
 
-#: ../src/documents/file_commands.cpp:211
+#: ../src/documents/file_commands.cpp:213
 msgctxt "chrono_text::FileCommands|"
 msgid "Amount of files to open is too large"
 msgstr ""
 
-#: ../src/documents/file_commands.cpp:212
+#: ../src/documents/file_commands.cpp:214
 #, qt-format
 msgctxt "chrono_text::FileCommands|"
 msgid ""
@@ -5318,12 +5491,12 @@ msgid ""
 "Are you sure to open them?"
 msgstr ""
 
-#: ../src/documents/file_commands.cpp:234
+#: ../src/documents/file_commands.cpp:236
 msgctxt "chrono_text::FileCommands|"
 msgid "Cannot open file"
 msgstr ""
 
-#: ../src/documents/file_commands.cpp:234
+#: ../src/documents/file_commands.cpp:236
 #, qt-format
 msgctxt "chrono_text::FileCommands|"
 msgid ""
@@ -5331,48 +5504,48 @@ msgid ""
 "Folder \"%2\" doesn't exist."
 msgstr ""
 
-#: ../src/documents/file_commands.cpp:239
-#: ../src/documents/file_commands.cpp:247
+#: ../src/documents/file_commands.cpp:241
+#: ../src/documents/file_commands.cpp:249
 msgctxt "chrono_text::FileCommands|"
 msgid "Create new file"
 msgstr ""
 
-#: ../src/documents/file_commands.cpp:240
+#: ../src/documents/file_commands.cpp:242
 #, qt-format
 msgctxt "chrono_text::FileCommands|"
 msgid "\"%1\" doesn't exist. Create it?"
 msgstr ""
 
-#: ../src/documents/file_commands.cpp:247
+#: ../src/documents/file_commands.cpp:249
 #, qt-format
 msgctxt "chrono_text::FileCommands|"
 msgid "Cannot create the file \"%1\"."
 msgstr ""
 
-#: ../src/documents/file_commands.cpp:253
-#: ../src/documents/file_commands.cpp:326
-#: ../src/documents/file_commands.cpp:361
-#: ../src/documents/file_commands.cpp:576
-#: ../src/documents/file_commands.cpp:681
+#: ../src/documents/file_commands.cpp:255
+#: ../src/documents/file_commands.cpp:328
+#: ../src/documents/file_commands.cpp:363
+#: ../src/documents/file_commands.cpp:578
+#: ../src/documents/file_commands.cpp:685
 msgctxt "chrono_text::FileCommands|"
 msgid "ERROR"
 msgstr ""
 
-#: ../src/documents/file_commands.cpp:253
-#: ../src/documents/file_commands.cpp:576
-#: ../src/documents/file_commands.cpp:681
+#: ../src/documents/file_commands.cpp:255
+#: ../src/documents/file_commands.cpp:578
+#: ../src/documents/file_commands.cpp:685
 #, qt-format
 msgctxt "chrono_text::FileCommands|"
 msgid "Cannot open file \"%1\"."
 msgstr ""
 
-#: ../src/documents/file_commands.cpp:280
-#: ../src/documents/file_commands.cpp:284
+#: ../src/documents/file_commands.cpp:282
+#: ../src/documents/file_commands.cpp:286
 msgctxt "chrono_text::FileCommands|"
 msgid "Save failed"
 msgstr ""
 
-#: ../src/documents/file_commands.cpp:280
+#: ../src/documents/file_commands.cpp:282
 msgctxt "chrono_text::FileCommands|"
 msgid ""
 "Failed to save file.\n"
@@ -5380,17 +5553,17 @@ msgid ""
 "saved."
 msgstr ""
 
-#: ../src/documents/file_commands.cpp:284
+#: ../src/documents/file_commands.cpp:286
 msgctxt "chrono_text::FileCommands|"
 msgid "Please check whether if this file is opened in another program."
 msgstr ""
 
-#: ../src/documents/file_commands.cpp:295
+#: ../src/documents/file_commands.cpp:297
 msgctxt "chrono_text::FileCommands|"
 msgid "Save Failed - File is Read-Only"
 msgstr ""
 
-#: ../src/documents/file_commands.cpp:296
+#: ../src/documents/file_commands.cpp:298
 #, qt-format
 msgctxt "chrono_text::FileCommands|"
 msgid ""
@@ -5399,49 +5572,49 @@ msgid ""
 "Please remove read-only then save your file."
 msgstr ""
 
-#: ../src/documents/file_commands.cpp:320
+#: ../src/documents/file_commands.cpp:322
 msgctxt "chrono_text::FileCommands|"
 msgid "Save As"
 msgstr ""
 
-#: ../src/documents/file_commands.cpp:326
-#: ../src/documents/file_commands.cpp:361
+#: ../src/documents/file_commands.cpp:328
+#: ../src/documents/file_commands.cpp:363
 msgctxt "chrono_text::FileCommands|"
 msgid "The file is already opened in Chrono Text."
 msgstr ""
 
-#: ../src/documents/file_commands.cpp:355
+#: ../src/documents/file_commands.cpp:357
 msgctxt "chrono_text::FileCommands|"
 msgid "Save a Copy As"
 msgstr ""
 
-#: ../src/documents/file_commands.cpp:379
+#: ../src/documents/file_commands.cpp:381
 msgctxt "chrono_text::FileCommands|"
 msgid "Save All"
 msgstr ""
 
-#: ../src/documents/file_commands.cpp:380
+#: ../src/documents/file_commands.cpp:382
 msgctxt "chrono_text::FileCommands|"
 msgid "Are you sure you want to save all modified files?"
 msgstr ""
 
-#: ../src/documents/file_commands.cpp:440
+#: ../src/documents/file_commands.cpp:442
 msgctxt "chrono_text::FileCommands|"
 msgid "Save"
 msgstr ""
 
-#: ../src/documents/file_commands.cpp:441
+#: ../src/documents/file_commands.cpp:443
 #, qt-format
 msgctxt "chrono_text::FileCommands|"
 msgid "Save file \"%1\" ?"
 msgstr ""
 
-#: ../src/documents/file_commands.cpp:555
+#: ../src/documents/file_commands.cpp:557
 msgctxt "chrono_text::FileCommands|"
 msgid "Reload"
 msgstr ""
 
-#: ../src/documents/file_commands.cpp:558
+#: ../src/documents/file_commands.cpp:560
 #, qt-format
 msgctxt "chrono_text::FileCommands|"
 msgid ""
@@ -5451,7 +5624,7 @@ msgid ""
 "Do you want to reload it and lose the changes made in Chrono Text?"
 msgstr ""
 
-#: ../src/documents/file_commands.cpp:562
+#: ../src/documents/file_commands.cpp:564
 #, qt-format
 msgctxt "chrono_text::FileCommands|"
 msgid ""
@@ -5461,12 +5634,12 @@ msgid ""
 "Do you want to reload it?"
 msgstr ""
 
-#: ../src/documents/file_commands.cpp:645
+#: ../src/documents/file_commands.cpp:649
 msgctxt "chrono_text::FileCommands|"
 msgid "Keep non existing file"
 msgstr ""
 
-#: ../src/documents/file_commands.cpp:646
+#: ../src/documents/file_commands.cpp:650
 #, qt-format
 msgctxt "chrono_text::FileCommands|"
 msgid ""
@@ -5942,7 +6115,7 @@ msgctxt "chrono_text::KeyboardCommands|"
 msgid "Delete this text"
 msgstr ""
 
-#: ../src/preferences.cpp:185
+#: ../src/preferences.cpp:190
 msgctxt "chrono_text::Preferences|"
 msgid ""
 "Every setting will be deleted, your keyboard shortcuts and custom texts "
