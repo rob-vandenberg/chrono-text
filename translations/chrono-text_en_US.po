@@ -23,53 +23,53 @@ msgctxt "CAboutBox|"
 msgid "Close"
 msgstr ""
 
-#: ../src/shared/sections_window/pages/c_general_section.cpp:166
+#: ../src/shared/sections_window/pages/c_general_section.cpp:167
 msgctxt "CGeneralSection|"
 msgid "General"
 msgstr ""
 
-#: ../src/shared/sections_window/pages/c_general_section.cpp:275
+#: ../src/shared/sections_window/pages/c_general_section.cpp:276
 msgctxt "CGeneralSection|"
 msgid "Language"
 msgstr ""
 
-#: ../src/shared/sections_window/pages/c_general_section.cpp:276
-msgctxt "CGeneralSection|"
-msgid "Theme"
-msgstr ""
-
 #: ../src/shared/sections_window/pages/c_general_section.cpp:277
 msgctxt "CGeneralSection|"
-msgid "UI scaling"
+msgid "User-interface theme"
 msgstr ""
 
 #: ../src/shared/sections_window/pages/c_general_section.cpp:278
-#: ../src/shared/sections_window/pages/c_general_section.cpp:287
+msgctxt "CGeneralSection|"
+msgid "User-interface scaling"
+msgstr ""
+
+#: ../src/shared/sections_window/pages/c_general_section.cpp:279
+#: ../src/shared/sections_window/pages/c_general_section.cpp:288
 msgctxt "CGeneralSection|"
 msgid "Factory reset"
 msgstr ""
 
-#: ../src/shared/sections_window/pages/c_general_section.cpp:279
+#: ../src/shared/sections_window/pages/c_general_section.cpp:280
 msgctxt "CGeneralSection|"
 msgid "Light"
 msgstr ""
 
-#: ../src/shared/sections_window/pages/c_general_section.cpp:280
+#: ../src/shared/sections_window/pages/c_general_section.cpp:281
 msgctxt "CGeneralSection|"
 msgid "Dark"
 msgstr ""
 
-#: ../src/shared/sections_window/pages/c_general_section.cpp:281
+#: ../src/shared/sections_window/pages/c_general_section.cpp:282
 msgctxt "CGeneralSection|"
 msgid "Follow the system"
 msgstr ""
 
-#: ../src/shared/sections_window/pages/c_general_section.cpp:282
+#: ../src/shared/sections_window/pages/c_general_section.cpp:283
 msgctxt "CGeneralSection|"
 msgid "Delete All Settings"
 msgstr ""
 
-#: ../src/shared/sections_window/pages/c_general_section.cpp:289
+#: ../src/shared/sections_window/pages/c_general_section.cpp:290
 msgctxt "CGeneralSection|"
 msgid "Reset"
 msgstr ""
@@ -295,7 +295,7 @@ msgctxt "CSearchField|"
 msgid "Search..."
 msgstr ""
 
-#: ../src/shared/sections_window/c_sections_window.cpp:496
+#: ../src/shared/sections_window/c_sections_window.cpp:524
 msgctxt "CSectionsWindow|"
 msgid "Nothing found"
 msgstr ""
@@ -2999,11 +2999,6 @@ msgctxt "ScaleKeys|"
 msgid "Back to 100%"
 msgstr ""
 
-#: ../src/settings_pages/appearance_pages.cpp:40
-msgctxt "Settings|"
-msgid "Appearance"
-msgstr ""
-
 #: ../src/settings_pages/caret_page.cpp:38
 msgctxt "Settings|"
 msgid "Caret and lines"
@@ -3109,18 +3104,22 @@ msgctxt "Settings|"
 msgid "Indented"
 msgstr ""
 
-#: ../src/settings_pages/colors_page.cpp:61
 #: ../src/settings_pages/printing_page.cpp:38
 msgctxt "Settings|"
 msgid "Colors"
 msgstr ""
 
-#: ../src/settings_pages/colors_page.cpp:80
+#: ../src/settings_pages/colors_page.cpp:62
+msgctxt "Settings|"
+msgid "Theme"
+msgstr ""
+
+#: ../src/settings_pages/colors_page.cpp:81
 msgctxt "Settings|"
 msgid "Selected text"
 msgstr ""
 
-#: ../src/settings_pages/colors_page.cpp:81
+#: ../src/settings_pages/colors_page.cpp:82
 msgctxt "Settings|"
 msgid "Give selected text its own color, from the theme"
 msgstr ""
@@ -3373,7 +3372,7 @@ msgstr ""
 
 #: ../src/settings_pages/indentation_page.cpp:145
 #: ../src/settings_pages/printing_page.cpp:68
-#: ../src/settings_pages/styles_page.cpp:101
+#: ../src/settings_pages/styles_page.cpp:102
 msgctxt "Settings|"
 msgid "Size:"
 msgstr ""
@@ -4291,7 +4290,7 @@ msgid "Encoding:"
 msgstr ""
 
 #: ../src/settings_pages/new_files_page.cpp:45
-#: ../src/settings_pages/styles_page.cpp:95
+#: ../src/settings_pages/styles_page.cpp:96
 msgctxt "Settings|"
 msgid "Language:"
 msgstr ""
@@ -4699,27 +4698,27 @@ msgid "Middle:"
 msgstr ""
 
 #: ../src/settings_pages/printing_page.cpp:67
-#: ../src/settings_pages/styles_page.cpp:100
+#: ../src/settings_pages/styles_page.cpp:101
 msgctxt "Settings|"
 msgid "Font:"
 msgstr ""
 
 #: ../src/settings_pages/printing_page.cpp:68
-#: ../src/settings_pages/styles_page.cpp:101
+#: ../src/settings_pages/styles_page.cpp:102
 msgctxt "Settings|"
 msgid "points"
 msgstr ""
 
 #: ../src/settings_pages/printing_page.cpp:69
-#: ../src/settings_pages/styles_page.cpp:102
-#: ../src/settings_pages/styles_page.cpp:115
+#: ../src/settings_pages/styles_page.cpp:103
+#: ../src/settings_pages/styles_page.cpp:116
 msgctxt "Settings|"
 msgid "Bold"
 msgstr ""
 
 #: ../src/settings_pages/printing_page.cpp:70
-#: ../src/settings_pages/styles_page.cpp:103
-#: ../src/settings_pages/styles_page.cpp:115
+#: ../src/settings_pages/styles_page.cpp:104
+#: ../src/settings_pages/styles_page.cpp:116
 msgctxt "Settings|"
 msgid "Italic"
 msgstr ""
@@ -4734,122 +4733,114 @@ msgctxt "Settings|"
 msgid "Open with Chrono Text"
 msgstr ""
 
-#: ../src/settings_pages/styles_page.cpp:85
-#: ../src/settings_pages/styles_page.cpp:354
-msgctxt "Settings|"
-msgid "Styles"
-msgstr ""
-
-#: ../src/settings_pages/styles_page.cpp:92
-msgctxt "Settings|"
-msgid "Style"
-msgstr ""
-
-#: ../src/settings_pages/styles_page.cpp:79
+#: ../src/settings_pages/styles_page.cpp:80
 msgctxt "Settings|"
 msgid "As the default style"
 msgstr ""
 
+#: ../src/settings_pages/styles_page.cpp:86
 #: ../src/settings_pages/styles_page.cpp:93
+#: ../src/settings_pages/styles_page.cpp:351
 msgctxt "Settings|"
-msgid "Theme:"
-msgstr ""
-
-#: ../src/settings_pages/styles_page.cpp:96
-msgctxt "Settings|"
-msgid "Style:"
+msgid "Edit theme"
 msgstr ""
 
 #: ../src/settings_pages/styles_page.cpp:97
 msgctxt "Settings|"
-msgid "Text color:"
+msgid "Style:"
 msgstr ""
 
 #: ../src/settings_pages/styles_page.cpp:98
 msgctxt "Settings|"
-msgid "Background color:"
+msgid "Text color:"
 msgstr ""
 
 #: ../src/settings_pages/styles_page.cpp:99
 msgctxt "Settings|"
+msgid "Background color:"
+msgstr ""
+
+#: ../src/settings_pages/styles_page.cpp:100
+msgctxt "Settings|"
 msgid "Styles with a background color of their own keep it. \"One value for all styles\" changes them all."
 msgstr ""
 
-#: ../src/settings_pages/styles_page.cpp:104
-#: ../src/settings_pages/styles_page.cpp:116
+#: ../src/settings_pages/styles_page.cpp:105
+#: ../src/settings_pages/styles_page.cpp:117
 msgctxt "Settings|"
 msgid "Underline"
 msgstr ""
 
-#: ../src/settings_pages/styles_page.cpp:112
+#: ../src/settings_pages/styles_page.cpp:113
 msgctxt "Settings|"
 msgid "One value for all styles"
 msgstr ""
 
-#: ../src/settings_pages/styles_page.cpp:113
+#: ../src/settings_pages/styles_page.cpp:114
 msgctxt "Settings|"
 msgid "The values are those of the style \"Global override\", under \"Global Styles\"."
 msgstr ""
 
-#: ../src/settings_pages/styles_page.cpp:114
+#: ../src/settings_pages/styles_page.cpp:115
 msgctxt "Settings|"
 msgid "Text color"
 msgstr ""
 
-#: ../src/settings_pages/styles_page.cpp:114
+#: ../src/settings_pages/styles_page.cpp:115
 msgctxt "Settings|"
 msgid "Background color"
 msgstr ""
 
-#: ../src/settings_pages/styles_page.cpp:114
+#: ../src/settings_pages/styles_page.cpp:115
 msgctxt "Settings|"
 msgid "Font"
 msgstr ""
 
-#: ../src/settings_pages/styles_page.cpp:115
+#: ../src/settings_pages/styles_page.cpp:116
 msgctxt "Settings|"
 msgid "Size"
 msgstr ""
 
-#: ../src/settings_pages/styles_page.cpp:118
+#: ../src/settings_pages/styles_page.cpp:119
 msgctxt "Settings|"
 msgid "Extra for the language"
 msgstr ""
 
-#: ../src/settings_pages/styles_page.cpp:119
+#: ../src/settings_pages/styles_page.cpp:120
 msgctxt "Settings|"
 msgid "Extensions:"
 msgstr ""
 
-#: ../src/settings_pages/styles_page.cpp:120
+#: ../src/settings_pages/styles_page.cpp:121
 msgctxt "Settings|"
 msgid "Keywords:"
 msgstr ""
 
-#: ../src/settings_pages/styles_page.cpp:175
-#: ../src/settings_pages/styles_page.cpp:395
+#: ../src/settings_pages/styles_page.cpp:173
+#: ../src/settings_pages/styles_page.cpp:390
 msgctxt "Settings|"
 msgid "Global Styles"
 msgstr ""
 
-#: ../src/settings_pages/styles_page.cpp:253
+#: ../src/settings_pages/styles_page.cpp:251
 #, qt-format
 msgctxt "Settings|"
 msgid "%1 (not on this computer)"
 msgstr ""
 
-#: ../src/settings_pages/styles_page.cpp:279
+#: ../src/settings_pages/styles_page.cpp:277
 #, qt-format
 msgctxt "Settings|"
 msgid "This theme file is damaged: %1"
 msgstr ""
 
-#: ../src/settings_pages/styles_page.cpp:281
+#: ../src/settings_pages/styles_page.cpp:278
+#, qt-format
 msgctxt "Settings|"
-msgid "This theme isn't in use now."
+msgid "You are changing: %1"
 msgstr ""
 
-#: ../src/settings_pages/styles_page.cpp:355
+#: ../src/settings_pages/styles_page.cpp:352
 #, qt-format
 msgctxt "Settings|"
 msgid ""
@@ -4858,10 +4849,15 @@ msgid ""
 "%1"
 msgstr ""
 
-#: ../src/settings_pages/styles_page.cpp:384
+#: ../src/settings_pages/styles_page.cpp:381
 #, qt-format
 msgctxt "Settings|"
 msgid "Restore the theme \"%1\"? All your changes to it go: its colors, fonts, own keywords and extensions. The tick boxes of \"One value for all styles\" go off."
+msgstr ""
+
+#: ../src/settings_pages/appearance_pages.cpp:41
+msgctxt "Settings|"
+msgid "Text area"
 msgstr ""
 
 #: ../src/documents/languages.cpp:96
@@ -5659,14 +5655,14 @@ msgctxt "Themes|"
 msgid "Default"
 msgstr ""
 
-#: ../src/settings_pages/colors_page.cpp:149
-msgctxt "chrono_text::ColorsPage|"
-msgid "Editor colors in light mode"
-msgstr ""
-
 #: ../src/settings_pages/colors_page.cpp:150
 msgctxt "chrono_text::ColorsPage|"
-msgid "Editor colors in dark mode"
+msgid "Theme in light mode"
+msgstr ""
+
+#: ../src/settings_pages/colors_page.cpp:151
+msgctxt "chrono_text::ColorsPage|"
+msgid "Theme in dark mode"
 msgstr ""
 
 #: ../src/documents/column_editor.cpp:65
@@ -6387,72 +6383,72 @@ msgctxt "chrono_text::Finder|"
 msgid "Replace in Opened Files: %1 occurrences were replaced"
 msgstr ""
 
-#: ../src/keyboard_commands.cpp:134
+#: ../src/keyboard_commands.cpp:135
 msgctxt "chrono_text::KeyboardCommands|"
 msgid "Search settings"
 msgstr ""
 
-#: ../src/keyboard_commands.cpp:135
+#: ../src/keyboard_commands.cpp:136
 msgctxt "chrono_text::KeyboardCommands|"
 msgid "Previous section"
 msgstr ""
 
-#: ../src/keyboard_commands.cpp:136
+#: ../src/keyboard_commands.cpp:137
 msgctxt "chrono_text::KeyboardCommands|"
 msgid "Next section"
 msgstr ""
 
-#: ../src/keyboard_commands.cpp:204
+#: ../src/keyboard_commands.cpp:205
 msgctxt "chrono_text::KeyboardCommands|"
 msgid "Settings window"
 msgstr ""
 
-#: ../src/keyboard_commands.cpp:204 ../src/keyboard_commands.cpp:225
+#: ../src/keyboard_commands.cpp:205 ../src/keyboard_commands.cpp:226
 msgctxt "chrono_text::KeyboardCommands|"
 msgid "Settings"
 msgstr ""
 
-#: ../src/keyboard_commands.cpp:209 ../src/keyboard_commands.cpp:308
+#: ../src/keyboard_commands.cpp:210 ../src/keyboard_commands.cpp:309
 msgctxt "chrono_text::KeyboardCommands|"
 msgid "Custom"
 msgstr ""
 
-#: ../src/keyboard_commands.cpp:214
-msgctxt "chrono_text::KeyboardCommands|"
-msgid "UI scaling"
-msgstr ""
-
-#: ../src/keyboard_commands.cpp:214 ../src/keyboard_commands.cpp:227
+#: ../src/keyboard_commands.cpp:215 ../src/keyboard_commands.cpp:228
 msgctxt "chrono_text::KeyboardCommands|"
 msgid "Other"
 msgstr ""
 
 #: ../src/keyboard_commands.cpp:215
 msgctxt "chrono_text::KeyboardCommands|"
+msgid "User-interface scaling"
+msgstr ""
+
+#: ../src/keyboard_commands.cpp:216
+msgctxt "chrono_text::KeyboardCommands|"
 msgid "Text area"
 msgstr ""
 
-#: ../src/keyboard_commands.cpp:225
+#: ../src/keyboard_commands.cpp:226
 msgctxt "chrono_text::KeyboardCommands|"
 msgid "Settings menu"
 msgstr ""
 
-#: ../src/keyboard_commands.cpp:308
+#: ../src/keyboard_commands.cpp:309
 msgctxt "chrono_text::KeyboardCommands|"
 msgid "Add Shortcut"
 msgstr ""
 
-#: ../src/keyboard_commands.cpp:308
+#: ../src/keyboard_commands.cpp:309
 msgctxt "chrono_text::KeyboardCommands|"
 msgid "Custom text"
 msgstr ""
 
-#: ../src/keyboard_commands.cpp:308
+#: ../src/keyboard_commands.cpp:309
 msgctxt "chrono_text::KeyboardCommands|"
 msgid "Change this text"
 msgstr ""
 
-#: ../src/keyboard_commands.cpp:308
+#: ../src/keyboard_commands.cpp:309
 msgctxt "chrono_text::KeyboardCommands|"
 msgid "Delete this text"
 msgstr ""

@@ -1,10 +1,11 @@
 cmake_minimum_required(VERSION 3.16)
-project(chrono-text VERSION 0.1.58 LANGUAGES CXX)
+project(chrono-text VERSION 0.1.59 LANGUAGES CXX)
 
 # --- Version ------------------------------------------------------------
-# CMakeLists.txt 0.1.58
+# CMakeLists.txt 0.1.59
 
 # --- Version history ----------------------------------------------------
+# v0.1.59: Clearer names in Settings
 # v0.1.58: The colors and fonts of the styles; test_styles
 # v0.1.57: The settings that were missing, the file types; test_missing_settings and test_save_dialog
 # v0.1.56: The sections Languages and Printing of Settings; test_settings_of_languages

@@ -36,9 +36,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// c_general_section.cpp 0.0.37
+// c_general_section.cpp 0.1.59
 
 // --- Version history ----------------------------------------------------
+// v0.1.59: User-interface theme and User-interface scaling
 // v0.0.37: stepScale
 // v0.0.35: Only the arrow keys move the slider of the UI scaling
 // v0.0.34: The percentage is no part of a search
@@ -273,8 +274,8 @@ void CGeneralSection::showValues()
 void CGeneralSection::showTexts()
 {
     setGroupHeading(m_language, tr("Language"));
-    setGroupHeading(m_theme->button(0), tr("Theme"));
-    setGroupHeading(m_scale, tr("UI scaling"));
+    setGroupHeading(m_theme->button(0), tr("User-interface theme"));
+    setGroupHeading(m_scale, tr("User-interface scaling"));
     setGroupHeading(m_reset, tr("Factory reset"));
     m_theme->button(static_cast<int>(CGeneralProgram::Theme::Light))->setText(tr("Light"));
     m_theme->button(static_cast<int>(CGeneralProgram::Theme::Dark))->setText(tr("Dark"));

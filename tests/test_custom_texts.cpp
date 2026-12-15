@@ -56,9 +56,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_custom_texts.cpp 0.1.53
+// test_custom_texts.cpp 0.1.59
 
 // --- Version history ----------------------------------------------------
+// v0.1.59: The factory reset names the themes
 // v0.1.53: The delete button at the left, Add Shortcut
 // v0.1.52: Initial release
 
@@ -801,7 +802,7 @@ void TestCustomTexts::theSearchFindsAText()
 
 void TestCustomTexts::theWarningOfTheFactoryReset()
 {
-    QVERIFY(m_preferences->factoryResetText().contains("Every setting will be deleted, your keyboard shortcuts and custom texts included."));
+    QVERIFY(m_preferences->factoryResetText().contains("Every setting will be deleted, your keyboard shortcuts, your custom texts and your changes to the themes included."));
 }
 
 QTEST_MAIN(TestCustomTexts)

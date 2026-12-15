@@ -25,6 +25,7 @@
 #include <QHBoxLayout>
 #include <QKeyEvent>
 #include <QLabel>
+#include <QItemSelectionModel>
 #include <QListWidget>
 #include <QScrollArea>
 #include <QScrollBar>
@@ -37,9 +38,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// c_sections_window.cpp 0.1.57
+// c_sections_window.cpp 0.1.59
 
 // --- Version history ----------------------------------------------------
+// v0.1.59: A section with sub-sections is never selected in the list
 // v0.1.57: The list has room for its scroll bar
 // v0.1.53: The window stays above its parent
 // v0.0.37: The page starts level with the search field
@@ -96,6 +98,31 @@ protected:
     }
 };
 
+// A section with sub-sections is the header of a group: whatever selects its row, a click, a key or a letter, selects its
+// first sub-section. The list selects a row after it made it the current one, so a later correction would come too early.
+class RowSelection : public QItemSelectionModel
+{
+public:
+    using QItemSelectionModel::QItemSelectionModel;
+
+    void setCurrentIndex(const QModelIndex &index, SelectionFlags command) override { QItemSelectionModel::setCurrentIndex(row(index), command); }
+    void select(const QModelIndex &index, SelectionFlags command) override { QItemSelectionModel::select(row(index), command); }
+    void select(const QItemSelection &selection, SelectionFlags command) override
+    {
+        QItemSelection rows;
+        for (const QModelIndex &index : selection.indexes())
+            rows.select(row(index), row(index));
+        QItemSelectionModel::select(rows, command);
+    }
+
+private:
+    static QModelIndex row(const QModelIndex &index)
+    {
+        const QModelIndex next = index.siblingAtRow(index.row() + 1);
+        return index.isValid() && !index.data(subSectionRole).toBool() && next.data(subSectionRole).toBool() ? next : index;
+    }
+};
+
 // The UI scaling as a factor.
 double scaleFactor()
 {
@@ -127,6 +154,7 @@ CSectionsWindow::CSectionsWindow(QSettings *settings, const QString &placeKey, Q
 {
     m_list->setObjectName(QStringLiteral("sections"));
     m_list->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
+    m_list->setSelectionModel(new RowSelection(m_list->model(), m_list));
     m_list->installEventFilter(this);
     m_list->setItemDelegate(new IndentedRows(m_list));
     QGridLayout *layout = m_layout;

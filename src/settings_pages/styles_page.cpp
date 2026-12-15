@@ -37,9 +37,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// styles_page.cpp 0.1.58
+// styles_page.cpp 0.1.59
 
 // --- Version history ----------------------------------------------------
+// v0.1.59: Edit theme: it changes the theme in use
 // v0.1.58: Colors and fonts can be changed
 // v0.1.57: Initial release
 
@@ -82,15 +83,15 @@ QString asDefault()
 } // namespace
 
 StylesPage::StylesPage(TextStyler &styler, QSettings &settings)
-    : SettingsPage(QT_TRANSLATE_NOOP("Settings", "Styles"), {QStringLiteral("Style Configurator")})
+    : SettingsPage(QT_TRANSLATE_NOOP("Settings", "Edit theme"), {QStringLiteral("Style Configurator")})
     , m_styler(styler)
     , m_settings(settings)
     , m_changes(styler)
     , m_savedAll(styler.allStyles())
 {
     constexpr int wide = 300;
-    QVBoxLayout *style = group(QT_TRANSLATE_NOOP("Settings", "Style"));
-    m_themes = list(style, QT_TRANSLATE_NOOP("Settings", "Theme:"), {}, -1);
+    QVBoxLayout *style = group(QT_TRANSLATE_NOOP("Settings", "Edit theme"));
+    m_theme = note(style, "");
     m_notice = note(style, "");
     m_languages = list(style, QT_TRANSLATE_NOOP("Settings", "Language:"), {}, -1);
     m_styles = list(style, QT_TRANSLATE_NOOP("Settings", "Style:"), {}, -1);
@@ -102,7 +103,7 @@ StylesPage::StylesPage(TextStyler &styler, QSettings &settings)
     m_bold = tick(style, QT_TRANSLATE_NOOP("Settings", "Bold"));
     m_italic = tick(style, QT_TRANSLATE_NOOP("Settings", "Italic"));
     m_underline = tick(style, QT_TRANSLATE_NOOP("Settings", "Underline"));
-    for (QComboBox *each : {m_themes, m_languages, m_styles, m_font}) {
+    for (QComboBox *each : {m_languages, m_styles, m_font}) {
         setScaledFixedWidth(each, listWidth);
         each->setMaxVisibleItems(shownItems);
     }
@@ -120,14 +121,12 @@ StylesPage::StylesPage(TextStyler &styler, QSettings &settings)
     field(extra, QT_TRANSLATE_NOOP("Settings", "Keywords:"), Place::Normal, wide);
     comesLater(extra);
 
-    for (const QString &name : text_themes::names())
-        m_themes->addItem(text_themes::shownName(name), name);
-    m_themes->setCurrentIndex(m_themes->findData(m_styler.themeInUse()));
     fillLanguages();
     showLanguage(m_styler.currentLanguage());
     showAll();
 
-    connect(m_themes, &QComboBox::activated, this, [this] {
+    // Changes to the other theme stay until they are saved or taken back.
+    connect(&m_styler, &TextStyler::themeInUseChanged, this, [this] {
         showAgain();
         emit changed();  // Restore Defaults is that of this theme
     });
@@ -155,12 +154,11 @@ StylesPage::StylesPage(TextStyler &styler, QSettings &settings)
     connect(m_underline, &QCheckBox::toggled, this, [this](bool isOn) { takeBits(underlineBit, isOn); });
     for (QCheckBox *box : m_all)
         connect(box, &QCheckBox::toggled, this, &StylesPage::takeAll);
-    connect(&m_styler, &TextStyler::themeChanged, this, &StylesPage::showNotice);
 }
 
 QString StylesPage::themeName() const
 {
-    return m_themes->currentData().toString();
+    return m_styler.themeInUse();
 }
 
 const std::vector<ThemeStyle> &StylesPage::styles()
@@ -277,8 +275,7 @@ void StylesPage::showNotice()
     QString text;
     if (m_changes.isDamaged(name))
         text = QCoreApplication::translate("Settings", "This theme file is damaged: %1").arg(text_themes::ownFile(name));
-    else if (name != m_styler.themeInUse())
-        text = QCoreApplication::translate("Settings", "This theme isn't in use now.");
+    m_theme->setText(QCoreApplication::translate("Settings", "You are changing: %1").arg(text_themes::shownName(name)));
     m_notice->setText(text);
     m_notice->setVisible(!text.isEmpty());
 }
@@ -351,7 +348,7 @@ void StylesPage::save()
     showAgain();
     if (failed.isEmpty())
         return;
-    CMessageBox message(CMessageBox::Critical, QCoreApplication::translate("Settings", "Styles"),
+    CMessageBox message(CMessageBox::Critical, QCoreApplication::translate("Settings", "Edit theme"),
                         QCoreApplication::translate("Settings", "The theme file can't be written. Your changes are still on the page.\n\n%1").arg(failed.join(QLatin1Char('\n'))),
                         CMessageBox::Ok, window());
     message.exec();
@@ -382,7 +379,7 @@ bool StylesPage::canRestoreDefaults() const
 QString StylesPage::restoreDefaultsText() const
 {
     return QCoreApplication::translate("Settings", "Restore the theme \"%1\"? All your changes to it go: its colors, fonts, own keywords and extensions. "
-                                                   "The tick boxes of \"One value for all styles\" go off.").arg(m_themes->currentText());
+                                                   "The tick boxes of \"One value for all styles\" go off.").arg(text_themes::shownName(themeName()));
 }
 
 void StylesPage::changeEvent(QEvent *event)
@@ -390,8 +387,6 @@ void StylesPage::changeEvent(QEvent *event)
     SettingsPage::changeEvent(event);
     if (event->type() != QEvent::LanguageChange)
         return;
-    for (int index = 0; index < m_themes->count(); ++index)
-        m_themes->setItemText(index, text_themes::shownName(m_themes->itemData(index).toString()));
     m_languages->setItemText(0, QCoreApplication::translate("Settings", "Global Styles"));
     showStyle();
     showNotice();

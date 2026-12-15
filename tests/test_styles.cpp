@@ -46,14 +46,15 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_styles.cpp 0.1.58
+// test_styles.cpp 0.1.59
 
 // --- Version history ----------------------------------------------------
+// v0.1.59: Edit theme changes the theme in use
 // v0.1.58: Initial release
 
 using namespace chrono_text;
 
-// Settings › Appearance › Styles: the colors and fonts of a theme, in the user's own copy of its file.
+// Settings › Text area › Edit theme: the colors and fonts of a theme, in the user's own copy of its file.
 class TestStyles : public QObject
 {
     Q_OBJECT
@@ -75,7 +76,8 @@ private slots:
     void theColorWindow();
     void theSize();
     void aFontThatIsMissing();
-    void anotherThemeIsChangedWithoutUsingIt();
+    void thePageFollowsTheThemeInUse();
+    void twoThemesThatLookTheSame();
     void restoreDefaults();
     void aThemeOfTheUserHasNoDefault();
     void aDamagedFileIsNotWrittenOver();
@@ -94,6 +96,8 @@ private:
     int styled(int message, int style) const { return static_cast<int>(area()->send(message, static_cast<Scintilla::uptr_t>(style))); }
     void open();
     void choose(const QString &style) const;
+    // Takes a theme into use for light mode.
+    void use(const QString &theme) const { m_window->textStyler()->setModeThemes({theme, "DarkModeDefault.xml"}); }
     void choose(ColorChoice *choice, const QColor &color) const;
     // Presses a button of the message that comes, and gives its text.
     QString answer(const QString &button, const std::function<void()> &action) const;
@@ -363,8 +367,7 @@ void TestStyles::offTakesTheColorOfTheDefaultStyle()
 void TestStyles::aNamedColorCannotBeOff()
 {
     // Some themes give it a number, which is no style of the text.
-    page()->themeList()->setCurrentText("DarkModeDefault");
-    emit page()->themeList()->activated(page()->themeList()->currentIndex());
+    use("DarkModeDefault.xml");
     page()->showLanguage({});
     choose("Caret colour");
     QVERIFY(!page()->textColor()->box()->isEnabled());
@@ -420,8 +423,7 @@ void TestStyles::aFontThatIsMissing()
     window()->closeWithoutAsking();
     QTRY_VERIFY(window() == nullptr);
     m_preferences->open();
-    page()->themeList()->setCurrentText("Mine");
-    emit page()->themeList()->activated(page()->themeList()->currentIndex());
+    use("Mine.xml");
     page()->showLanguage({});
     choose("Default Style");
     QCOMPARE(page()->fontList()->currentText(), QString("No Such Font (not on this computer)"));
@@ -431,24 +433,54 @@ void TestStyles::aFontThatIsMissing()
     QVERIFY(read(folder() + "themes/Mine.xml").contains("fontName=\"No Such Font\" fontStyle=\"1\""));
 }
 
-void TestStyles::anotherThemeIsChangedWithoutUsingIt()
+void TestStyles::thePageFollowsTheThemeInUse()
 {
+    QCOMPARE(page()->themeLabel()->text(), QString("You are changing: Default"));
     QVERIFY(page()->notice()->isHidden());
-    page()->themeList()->setCurrentText("Monokai");
-    emit page()->themeList()->activated(page()->themeList()->currentIndex());
-    QCOMPARE(page()->notice()->text(), QString("This theme isn't in use now."));
+    choose("INSTRUCTION WORD");
+    const std::optional<QColor> before = page()->textColor()->color();
+    choose(page()->textColor(), Qt::red);
+    use("Monokai.xml");
+    QCOMPARE(page()->themeLabel()->text(), QString("You are changing: Monokai"));
     QCOMPARE(page()->languageList()->currentText(), QString("C++"));
-    const int before = styled(SCI_STYLEGETFORE, cppWord);
+    QCOMPARE(page()->styleList()->currentText(), QString("INSTRUCTION WORD"));
+    QVERIFY(page()->textColor()->color() != QColor(Qt::red));
+    QVERIFY(styled(SCI_STYLEGETFORE, cppWord) != red);
+    choose(page()->backgroundColor(), Qt::red);
+    m_window->textStyler()->showDark(true);
+    QCOMPARE(page()->themeLabel()->text(), QString("You are changing: DarkModeDefault"));
+    QVERIFY(styled(SCI_STYLEGETBACK, cppWord) != red);
+    m_window->textStyler()->showDark(false);
+    use("stylers.xml");
+    // The changes to both are still there, and are saved together.
+    QCOMPARE(page()->textColor()->color(), QColor(Qt::red));
+    QCOMPARE(styled(SCI_STYLEGETFORE, cppWord), red);
+    page()->save();
+    QVERIFY(!page()->hasChanges());
+    QCOMPARE(text_themes::load("stylers.xml").lexer("cpp")->styles[2].foreground, QColor(Qt::red));
+    QCOMPARE(text_themes::load("Monokai.xml").lexer("cpp")->styles[2].background, QColor(Qt::red));
+    QCOMPARE(read(folder() + "themes/DarkModeDefault.xml"), QByteArray("none"));
+    // Discard takes back those of both.
+    choose(page()->textColor(), Qt::green);
+    use("Monokai.xml");
+    choose(page()->backgroundColor(), Qt::green);
+    page()->revert();
+    QCOMPARE(styled(SCI_STYLEGETBACK, cppWord), red);
+    use("stylers.xml");
+    QCOMPARE(styled(SCI_STYLEGETFORE, cppWord), red);
+    QVERIFY(before != QColor(Qt::red));
+}
+
+void TestStyles::twoThemesThatLookTheSame()
+{
+    write(folder() + "themes/Twin.xml", read(":/data/themes/stylers.xml"));
+    use("Twin.xml");
+    QCOMPARE(page()->themeLabel()->text(), QString("You are changing: Twin"));
+    QVERIFY(!page()->canRestoreDefaults());
     choose("INSTRUCTION WORD");
     choose(page()->textColor(), Qt::red);
-    QCOMPARE(styled(SCI_STYLEGETFORE, cppWord), before);
-    // Taken into use before it is saved, it shows the change.
-    m_window->textStyler()->setModeThemes({"Monokai.xml", "DarkModeDefault.xml"});
-    QCOMPARE(styled(SCI_STYLEGETFORE, cppWord), red);
-    QVERIFY(page()->notice()->isHidden());
-    m_window->textStyler()->setModeThemes({});
-    window()->applyButton()->click();
-    QVERIFY(read(folder() + "themes/Monokai.xml") != "none");
+    page()->save();
+    QVERIFY(read(folder() + "themes/Twin.xml") != read(":/data/themes/stylers.xml"));
     QCOMPARE(read(folder() + "stylers.xml"), QByteArray("none"));
 }
 
@@ -483,8 +515,7 @@ void TestStyles::aThemeOfTheUserHasNoDefault()
     m_preferences->open();
     window()->setCurrentSection(4);
     QVERIFY(window()->restoreDefaultsButton()->isEnabled());
-    page()->themeList()->setCurrentText("Mine");
-    emit page()->themeList()->activated(page()->themeList()->currentIndex());
+    use("Mine.xml");
     QVERIFY(!window()->restoreDefaultsButton()->isEnabled());
 }
 
@@ -499,7 +530,6 @@ void TestStyles::aDamagedFileIsNotWrittenOver()
     for (QWidget *each : std::initializer_list<QWidget *>{page()->languageList(), page()->styleList(), page()->textColor()->button(), page()->fontList(),
                                                         page()->boldBox(), page()->allStylesBoxes()[0]})
         QVERIFY(!each->isEnabled());
-    QVERIFY(page()->themeList()->isEnabled());
     window()->applyButton()->click();
     QCOMPARE(read(folder() + "stylers.xml"), damaged);
     page()->restoreDefaults();

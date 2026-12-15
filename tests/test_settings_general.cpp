@@ -59,9 +59,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_settings_general.cpp 0.1.58
+// test_settings_general.cpp 0.1.59
 
 // --- Version history ----------------------------------------------------
+// v0.1.59: The clearer names in Settings
 // v0.1.58: The factory reset names the themes
 // v0.1.57: The sub-sections Styles and File types
 // v0.1.56: The sections Languages and Printing
@@ -213,7 +214,7 @@ void TestSettingsGeneral::theGroupsStandInTheirOrder()
     QStringList headings;
     for (int group = 0; group < m_section->groupCount(); ++group)
         headings << m_section->groupHeading(group)->text();
-    QCOMPARE(headings, QStringList({"Language", "Theme", "UI scaling", "Factory reset"}));
+    QCOMPARE(headings, QStringList({"Language", "User-interface theme", "User-interface scaling", "Factory reset"}));
     QCOMPARE(m_section->themeButtons()->button(0)->text(), QString("Light"));
     QCOMPARE(m_section->themeButtons()->button(1)->text(), QString("Dark"));
     QCOMPARE(m_section->themeButtons()->button(2)->text(), QString("Follow the system"));

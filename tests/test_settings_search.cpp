@@ -41,9 +41,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_settings_search.cpp 0.1.58
+// test_settings_search.cpp 0.1.59
 
 // --- Version history ----------------------------------------------------
+// v0.1.59: The clearer names in Settings
 // v0.1.58: The page Styles lists the themes too
 // v0.1.57: The sub-sections Styles and File types
 // v0.1.56: The sections Languages and Printing
@@ -198,26 +199,28 @@ void TestSettingsSearch::theFieldStandsAboveTheListAndIsAsWide()
 
 void TestSettingsSearch::typingLeavesTheSectionsThatMatchAndEmptyingBringsThemBack()
 {
-    const QStringList all{"General", "Localization", "Appearance", "Colors", "Styles", "Caret and lines", "Margins", "Highlighting", "Special characters", "Editing", "Typing and selecting", "Indentation", "Auto-Completion", "Window", "Tabs", "Toolbar and menus", "Files", "Startup", "Opening and saving", "New files", "Backup", "Recent files", "Large files", "File types", "Search", "Languages", "Printing", "Keyboard shortcuts", "File", "Edit", "Search", "View", "Encoding", "Language",
+    const QStringList all{"General", "Localization", "Text area", "Theme", "Edit theme", "Caret and lines", "Margins", "Highlighting", "Special characters", "Editing", "Typing and selecting", "Indentation", "Auto-Completion", "Window", "Tabs", "Toolbar and menus", "Files", "Startup", "Opening and saving", "New files", "Backup", "Recent files", "Large files", "File types", "Search", "Languages", "Printing", "Keyboard shortcuts", "File", "Edit", "Search", "View", "Encoding", "Language",
                           "Text area", "Settings", "Other", "Custom"};
     QCOMPARE(rows(*m_window), all);
     type("cURRENCY");
     QCOMPARE(rows(*m_window), QStringList({"Localization"}));
     QCOMPARE(m_window->currentSection(), 1);
-    type("appearance");  // by its name, with nothing to mark
-    QCOMPARE(rows(*m_window), QStringList({"Appearance", "Colors", "Styles", "Caret and lines", "Margins", "Highlighting", "Special characters"}));
+    type("text area");  // by its name, with nothing to mark
+    QCOMPARE(rows(*m_window), QStringList({"Text area", "Theme", "Edit theme", "Caret and lines", "Margins", "Highlighting", "Special characters",
+                                             "Keyboard shortcuts", "Text area"}));
+    QCOMPARE(m_window->currentSection(), 3);
     type("Zenburn");  // an item of a dropdown
-    QCOMPARE(rows(*m_window), QStringList({"Appearance", "Colors", "Styles"}));
+    QCOMPARE(rows(*m_window), QStringList({"Text area", "Theme"}));
     QCOMPARE(m_window->currentSection(), 3);
     m_window->searchField()->clear();
     QCOMPARE(rows(*m_window), all);
     QCOMPARE(m_window->currentSection(), 3);  // the open one stays open
     type("bookmarks");  // a grey setting
-    QCOMPARE(rows(*m_window), QStringList({"Appearance", "Margins"}));
+    QCOMPARE(rows(*m_window), QStringList({"Text area", "Margins"}));
     type("margins/border");  // the name of the reference program's page
-    QCOMPARE(rows(*m_window), QStringList({"Appearance", "Margins"}));
+    QCOMPARE(rows(*m_window), QStringList({"Text area", "Margins"}));
     type("cloud & link");
-    QCOMPARE(rows(*m_window), QStringList({"Appearance", "Highlighting"}));
+    QCOMPARE(rows(*m_window), QStringList({"Text area", "Highlighting"}));
     for (const char *words : {"auto-completion", "matched pair"}) {
         type(words);
         QCOMPARE(rows(*m_window), QStringList({"Editing", "Auto-Completion"}));
@@ -401,7 +404,7 @@ void TestSettingsSearch::aCommandIsFoundByItsNameAndByItsKeys()
     type("f11");
     QCOMPARE(m_window->section(m_window->currentSection())->title(), QString("File"));
     shortcuts(*m_window, "File")->revert();
-    type("edit");  // a section by its name, before "Editor colors"
+    type("edit");  // a section by its name, before "Edit theme"
     QCOMPARE(m_window->section(m_window->currentSection())->title(), QString("Edit"));
     type("keyboard shortcuts");
     QCOMPARE(rows(*m_window).size(), 11);

@@ -33,9 +33,10 @@
 #include <tuple>
 
 // --- Version ------------------------------------------------------------
-// keyboard_commands.cpp 0.1.53
+// keyboard_commands.cpp 0.1.59
 
 // --- Version history ----------------------------------------------------
+// v0.1.59: The group User-interface scaling
 // v0.1.53: Add Shortcut
 // v0.1.52: Custom texts
 // v0.0.37: The UI scaling works in both windows
@@ -211,7 +212,7 @@ QList<CShortcutProgram::Action> KeyboardCommands::actions() const
         }
         if (entry.menus.isEmpty()) {
             all.append(entry.action != nullptr
-                           ? Action{entry.id, tr("UI scaling"), entry.action->text(), tr("Other")}
+                           ? Action{entry.id, tr("User-interface scaling"), entry.action->text(), tr("Other")}
                            : Action{entry.id, tr("Text area"), QCoreApplication::translate("TextArea", entry.name), tr("Text area")});
             continue;
         }

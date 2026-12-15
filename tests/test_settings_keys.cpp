@@ -48,9 +48,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_settings_keys.cpp 0.1.58
+// test_settings_keys.cpp 0.1.59
 
 // --- Version history ----------------------------------------------------
+// v0.1.59: A header of the sidebar is never selected
 // v0.1.58: The page Styles works
 // v0.1.57: The sub-sections Styles and File types
 // v0.1.56: The sections Languages and Printing
@@ -140,6 +141,7 @@ private slots:
     void aFieldKeepsPageUpAndPageDownOnly();
     void nothingFoundLeavesTheFocus();
     void aWindowWithoutASearchFieldStaysInItsList();
+    void aHeaderIsNeverSelected();
     void tabGoesThroughTheWindowInTheOrderOfTheScreen();
     void tabFollowsTheButtonsOfARow();
     void theScalingKeysDoAsTheSlider();
@@ -218,7 +220,7 @@ QStringList TestSettingsKeys::rows() const
 
 void TestSettingsKeys::theSubSectionsStandInTheirOrder()
 {
-    QCOMPARE(rows(), QStringList({"General", "Localization", "Appearance", "Colors", "Styles", "Caret and lines", "Margins", "Highlighting", "Special characters", "Editing", "Typing and selecting", "Indentation", "Auto-Completion", "Window", "Tabs", "Toolbar and menus", "Files", "Startup", "Opening and saving", "New files", "Backup", "Recent files", "Large files", "File types", "Search", "Languages", "Printing", "Keyboard shortcuts", "File", "Edit", "Search", "View", "Encoding", "Language",
+    QCOMPARE(rows(), QStringList({"General", "Localization", "Text area", "Theme", "Edit theme", "Caret and lines", "Margins", "Highlighting", "Special characters", "Editing", "Typing and selecting", "Indentation", "Auto-Completion", "Window", "Tabs", "Toolbar and menus", "Files", "Startup", "Opening and saving", "New files", "Backup", "Recent files", "Large files", "File types", "Search", "Languages", "Printing", "Keyboard shortcuts", "File", "Edit", "Search", "View", "Encoding", "Language",
                                   "Text area", "Settings", "Other", "Custom"}));
     m_window->setCurrentSection(27);
     QCOMPARE(m_window->section(m_window->currentSection())->title(), QString("File"));
@@ -242,7 +244,7 @@ void TestSettingsKeys::theSubSectionsStandInTheirOrder()
     QCOMPARE(headings("File"), QStringList());
     QCOMPARE(headings("Text area"), QStringList());
     QCOMPARE(headings("Settings"), QStringList({"Settings menu", "Settings window"}));
-    QCOMPARE(headings("Other"), QStringList({"Help", "UI scaling"}));
+    QCOMPARE(headings("Other"), QStringList({"Help", "User-interface scaling"}));
     // A name that changes with the language of the menus.
     m_mainWindow->menuBar()->actions().first()->menu()->setTitle("&Datei");
     QEvent language(QEvent::LanguageChange);
@@ -575,6 +577,50 @@ void TestSettingsKeys::aWindowWithoutASearchFieldStaysInItsList()
     QCOMPARE(window.focusWidget(), window.sectionList());
     QTest::keyClick(window.sectionList(), Qt::Key_PageDown);
     QCOMPARE(window.currentSection(), 1);
+}
+
+void TestSettingsKeys::aHeaderIsNeverSelected()
+{
+    QListWidget *list = m_window->sectionList();
+    // The row with the blue bar; -1 when there is not exactly one.
+    const auto selected = [list] { return list->selectedItems().size() == 1 ? list->row(list->selectedItems().first()) : -1; };
+    const std::vector<int> headers{2, 9, 13, 16, 27};
+    const auto isHeader = [&headers](int row) { return std::find(headers.begin(), headers.end(), row) != headers.end(); };
+    for (const int header : headers) {
+        for (const bool isOpen : {false, true}) {  // from elsewhere, and with its first sub-section open already
+            m_window->setCurrentSection(isOpen ? header + 1 : 0);
+            list->scrollToItem(list->item(header));
+            QTest::mouseClick(list->viewport(), Qt::LeftButton, {}, list->visualItemRect(list->item(header)).center());
+            QCOMPARE(m_window->currentSection(), header + 1);
+            QCOMPARE(list->currentRow(), header + 1);
+            QCOMPARE(selected(), header + 1);
+        }
+    }
+    // Down the whole list and back up, with each pair of keys.
+    for (const auto &[down, up] : {std::pair(Qt::Key_Down, Qt::Key_Up), std::pair(Qt::Key_PageDown, Qt::Key_PageUp)}) {
+        m_window->setCurrentSection(0);
+        list->setFocus();
+        QList<int> rows{0};
+        while (rows.last() < list->count() - 1) {
+            QTest::keyClick(list, down);
+            QVERIFY(selected() > rows.last());
+            QVERIFY(!isHeader(selected()));
+            rows.append(selected());
+        }
+        QCOMPARE(rows.size(), list->count() - static_cast<qsizetype>(headers.size()));
+        for (qsizetype index = rows.size() - 2; index >= 0; --index) {
+            QTest::keyClick(list, up);
+            QCOMPARE(selected(), rows[index]);
+            QCOMPARE(m_window->currentSection(), rows[index]);
+        }
+    }
+    for (const Qt::Key key : {Qt::Key_End, Qt::Key_Home, Qt::Key_E, Qt::Key_W, Qt::Key_F, Qt::Key_K, Qt::Key_T, Qt::Key_T, Qt::Key_T, Qt::Key_T, Qt::Key_A}) {
+        list->setFocus();
+        QTest::keyClick(list, key);
+        QVERIFY2(selected() >= 0 && !isHeader(selected()), qPrintable(QKeySequence(key).toString()));
+        QCOMPARE(m_window->currentSection(), selected());
+        QTest::qWait(QApplication::keyboardInputInterval() + 20);  // the next letter starts a new word
+    }
 }
 
 void TestSettingsKeys::tabGoesThroughTheWindowInTheOrderOfTheScreen()

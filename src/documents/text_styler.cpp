@@ -34,9 +34,10 @@
 #include <array>
 
 // --- Version ------------------------------------------------------------
-// text_styler.cpp 0.1.58
+// text_styler.cpp 0.1.59
 
 // --- Version history ----------------------------------------------------
+// v0.1.59: Tells that another theme is in use
 // v0.1.58: Changes of a theme show at once, without reading the texts again; one value for all styles
 // v0.1.56: A backslash in SQL
 // v0.1.45: Tells that the theme changed
@@ -267,8 +268,11 @@ void TextStyler::showDark(bool dark)
 {
     if (dark == m_dark)
         return;
+    const QString before = themeInUse();
     m_dark = dark;
     setTheme(themeInUse());
+    if (themeInUse() != before)
+        emit themeInUseChanged();
 }
 
 const ModeThemes &TextStyler::modeThemes() const
@@ -280,8 +284,10 @@ void TextStyler::setModeThemes(const ModeThemes &themes)
 {
     const QString before = themeInUse();
     m_themes = themes;
-    if (themeInUse() != before)
-        setTheme(themeInUse());
+    if (themeInUse() == before)
+        return;
+    setTheme(themeInUse());
+    emit themeInUseChanged();
 }
 
 const TextLook &TextStyler::look() const

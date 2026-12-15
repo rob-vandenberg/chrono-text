@@ -22,9 +22,10 @@
 #include "settings_pages/settings_page.h"
 
 // --- Version ------------------------------------------------------------
-// styles_page.h 0.1.58
+// styles_page.h 0.1.59
 
 // --- Version history ----------------------------------------------------
+// v0.1.59: Edit theme: it changes the theme in use
 // v0.1.58: Colors and fonts can be changed
 // v0.1.57: Initial release
 
@@ -34,7 +35,7 @@ namespace chrono_text {
 
 class TextStyler;
 
-// Appearance › Styles: the colors and fonts of every style of a theme. Keywords and extensions are grey.
+// Text area › Edit theme: the colors and fonts of every style of the theme in use. Keywords and extensions are grey.
 class StylesPage : public SettingsPage
 {
     Q_OBJECT
@@ -49,7 +50,8 @@ public:
     bool canRestoreDefaults() const override;
     QString restoreDefaultsText() const override;
 
-    QComboBox *themeList() const { return m_themes; }
+    // Says which theme is changed.
+    QLabel *themeLabel() const { return m_theme; }
     QComboBox *languageList() const { return m_languages; }
     QComboBox *styleList() const { return m_styles; }
     ColorChoice *textColor() const { return m_foreground; }
@@ -91,7 +93,7 @@ private:
     QSettings &m_settings;
     ThemeChanges m_changes;
     AllStyles m_savedAll;
-    QComboBox *m_themes;
+    QLabel *m_theme;
     QLabel *m_notice;
     QComboBox *m_languages;
     QComboBox *m_styles;

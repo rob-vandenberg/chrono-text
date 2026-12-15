@@ -27,9 +27,10 @@
 #include <QVBoxLayout>
 
 // --- Version ------------------------------------------------------------
-// colors_page.cpp 0.0.40
+// colors_page.cpp 0.1.59
 
 // --- Version history ----------------------------------------------------
+// v0.1.59: The page is called Theme
 // v0.0.40: The page Colors, a sub-section of Appearance; the color of selected text
 // v0.0.32: Initial release
 
@@ -58,7 +59,7 @@ ModeThemes keptModeThemes(const QSettings *settings)
 }
 
 ColorsPage::ColorsPage(TextStyler &styler, QSettings &settings)
-    : SettingsPage(QT_TRANSLATE_NOOP("Settings", "Colors"), {QStringLiteral("Style Configurator"), QStringLiteral("Editing 1")})
+    : SettingsPage(QT_TRANSLATE_NOOP("Settings", "Theme"), {QStringLiteral("Style Configurator"), QStringLiteral("Editing 1")})
     , m_styler(styler)
     , m_settings(settings)
     , m_saved(styler.modeThemes())
@@ -146,8 +147,8 @@ void ColorsPage::takeSelection()
 
 void ColorsPage::showTexts()
 {
-    setGroupHeading(m_light, tr("Editor colors in light mode"));
-    setGroupHeading(m_dark, tr("Editor colors in dark mode"));
+    setGroupHeading(m_light, tr("Theme in light mode"));
+    setGroupHeading(m_dark, tr("Theme in dark mode"));
     for (QComboBox *list : {m_light, m_dark}) {
         for (int index = 0; index < list->count(); ++index)
             list->setItemText(index, text_themes::shownName(list->itemData(index).toString()));

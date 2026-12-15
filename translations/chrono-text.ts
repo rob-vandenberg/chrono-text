@@ -22,7 +22,7 @@
 <context>
     <name>CGeneralSection</name>
     <message>
-        <location filename="../src/shared/sections_window/pages/c_general_section.cpp" line="+166"/>
+        <location filename="../src/shared/sections_window/pages/c_general_section.cpp" line="+167"/>
         <source>General</source>
         <translation type="unfinished"></translation>
     </message>
@@ -33,12 +33,12 @@
     </message>
     <message>
         <location line="+1"/>
-        <source>Theme</source>
+        <source>User-interface theme</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+1"/>
-        <source>UI scaling</source>
+        <source>User-interface scaling</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -308,7 +308,7 @@
 <context>
     <name>CSectionsWindow</name>
     <message>
-        <location filename="../src/shared/sections_window/c_sections_window.cpp" line="+496"/>
+        <location filename="../src/shared/sections_window/c_sections_window.cpp" line="+524"/>
         <source>Nothing found</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3153,11 +3153,6 @@
 <context>
     <name>Settings</name>
     <message>
-        <location filename="../src/settings_pages/appearance_pages.cpp" line="+40"/>
-        <source>Appearance</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <location filename="../src/settings_pages/caret_page.cpp" line="+38"/>
         <source>Caret and lines</source>
         <translation type="unfinished"></translation>
@@ -3263,9 +3258,13 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/settings_pages/colors_page.cpp" line="+61"/>
         <location filename="../src/settings_pages/printing_page.cpp" line="+38"/>
         <source>Colors</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/settings_pages/colors_page.cpp" line="+62"/>
+        <source>Theme</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -3527,7 +3526,7 @@
     <message>
         <location line="+1"/>
         <location filename="../src/settings_pages/printing_page.cpp" line="+30"/>
-        <location filename="../src/settings_pages/styles_page.cpp" line="+101"/>
+        <location filename="../src/settings_pages/styles_page.cpp" line="+102"/>
         <source>Size:</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4886,28 +4885,19 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/settings_pages/styles_page.cpp" line="-30"/>
-        <location line="+269"/>
-        <source>Styles</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location line="-262"/>
-        <source>Style</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location line="-13"/>
+        <location filename="../src/settings_pages/styles_page.cpp" line="-36"/>
         <source>As the default style</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+14"/>
-        <source>Theme:</source>
+        <location line="+6"/>
+        <location line="+7"/>
+        <location line="+258"/>
+        <source>Edit theme</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="-254"/>
         <source>Style:</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4978,13 +4968,13 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+55"/>
-        <location line="+220"/>
+        <location line="+52"/>
+        <location line="+217"/>
         <source>Global Styles</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-142"/>
+        <location line="-139"/>
         <source>%1 (not on this computer)</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4994,8 +4984,8 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+2"/>
-        <source>This theme isn&apos;t in use now.</source>
+        <location line="+1"/>
+        <source>You are changing: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -5008,6 +4998,11 @@
     <message>
         <location line="+29"/>
         <source>Restore the theme &quot;%1&quot;? All your changes to it go: its colors, fonts, own keywords and extensions. The tick boxes of &quot;One value for all styles&quot; go off.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/settings_pages/appearance_pages.cpp" line="+41"/>
+        <source>Text area</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -5819,12 +5814,12 @@
     <name>chrono_text::ColorsPage</name>
     <message>
         <location filename="../src/settings_pages/colors_page.cpp" line="+68"/>
-        <source>Editor colors in light mode</source>
+        <source>Theme in light mode</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+1"/>
-        <source>Editor colors in dark mode</source>
+        <source>Theme in dark mode</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -6537,7 +6532,7 @@ Keep this file in editor?</source>
 <context>
     <name>chrono_text::KeyboardCommands</name>
     <message>
-        <location filename="../src/keyboard_commands.cpp" line="+134"/>
+        <location filename="../src/keyboard_commands.cpp" line="+135"/>
         <source>Search settings</source>
         <translation type="unfinished"></translation>
     </message>
@@ -6570,17 +6565,17 @@ Keep this file in editor?</source>
     </message>
     <message>
         <location line="-94"/>
-        <source>UI scaling</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location line="+0"/>
         <location line="+13"/>
         <source>Other</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-12"/>
+        <location line="-13"/>
+        <source>User-interface scaling</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
         <source>Text area</source>
         <translation type="unfinished"></translation>
     </message>

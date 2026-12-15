@@ -50,9 +50,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_settings_appearance.cpp 0.1.57
+// test_settings_appearance.cpp 0.1.59
 
 // --- Version history ----------------------------------------------------
+// v0.1.59: The clearer names in Settings
 // v0.1.57: The sub-sections Styles and File types
 // v0.1.43: Restore Defaults on a grey page
 // v0.0.42: The fields of a group start at the same place
@@ -189,16 +190,16 @@ void TestSettingsAppearance::theSectionsStandInTheirOrder()
 {
     QCOMPARE(m_preferences->window()->section(0)->title(), QString("General"));
     QCOMPARE(m_preferences->window()->section(1)->title(), QString("Localization"));
-    QCOMPARE(m_preferences->window()->section(2)->title(), QString("Appearance"));
-    const QStringList pages{"Colors", "Styles", "Caret and lines", "Margins", "Highlighting", "Special characters", "Editing"};
+    QCOMPARE(m_preferences->window()->section(2)->title(), QString("Text area"));
+    const QStringList pages{"Theme", "Edit theme", "Caret and lines", "Margins", "Highlighting", "Special characters", "Editing"};
     for (int page = 0; page < pages.size(); ++page)
         QCOMPARE(m_preferences->window()->section(3 + page)->title(), pages[page]);
     // Appearance itself has no page.
     m_preferences->window()->setCurrentSection(2);
     QCOMPARE(m_preferences->window()->currentSection(), 3);
     QCOMPARE(section()->groupCount(), 3);
-    QCOMPARE(section()->groupHeading(0)->text(), QString("Editor colors in light mode"));
-    QCOMPARE(section()->groupHeading(1)->text(), QString("Editor colors in dark mode"));
+    QCOMPARE(section()->groupHeading(0)->text(), QString("Theme in light mode"));
+    QCOMPARE(section()->groupHeading(1)->text(), QString("Theme in dark mode"));
 }
 
 void TestSettingsAppearance::theListsHoldEveryTheme()

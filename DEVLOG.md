@@ -312,3 +312,9 @@ without it. The list of languages fills its page.
 Settings › Appearance › Styles works for colors and fonts. The user's copy of a theme is the shipped file with only the changed values replaced, so it stays a theme
 file as the reference program writes it. A change shows in 40 tabs of 10 MB within 5 milliseconds, because the texts are not read again. Delete All Settings deletes
 the changes to the themes too. Next: keywords and extensions.
+
+## 0.1.59 (15 December 2026)
+
+Clearer names in Settings, after the owner's check of 0.1.58: "User-interface theme" and "User-interface scaling" on General, Text area in place of Appearance, Theme in
+place of Colors, and Edit theme in place of Styles. Edit theme always changes the theme in use. The header of a group in the sidebar is never selected: the list selected
+the row after the program had moved on to the first sub-section.

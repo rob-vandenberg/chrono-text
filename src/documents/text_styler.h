@@ -29,9 +29,10 @@
 class ScintillaEditBase;
 
 // --- Version ------------------------------------------------------------
-// text_styler.h 0.1.58
+// text_styler.h 0.1.59
 
 // --- Version history ----------------------------------------------------
+// v0.1.59: Tells that another theme is in use
 // v0.1.58: Changes of a theme show at once, without reading the texts again; one value for all styles
 // v0.1.56: A backslash in SQL
 // v0.1.45: Tells that the theme changed
@@ -95,6 +96,8 @@ public:
 signals:
     // Every tab has the colours of another theme.
     void themeChanged();
+    // Another theme is in use, whether it looks different or not.
+    void themeInUseChanged();
 
 private:
     // Shows a theme in every tab that looks different with it.

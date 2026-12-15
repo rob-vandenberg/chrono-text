@@ -328,8 +328,8 @@ to 4), and the owner's decisions.
 1. The Settings window follows `application-requirements.md` sections 2 to 7, 10, 12 and 19 (decision 27), built as
    shared code in `src/shared/sections_window/` that names nothing of Chrono Text.
 2. CSectionsWindow: a resizable window with the section list, wide enough for every name also with its scroll bar, the page of the chosen section, which scrolls, and a
-   row of buttons with three places; its size and place are remembered. Sub-sections stand indented and their
-   section opens the first one.
+   row of buttons with three places; its size and place are remembered. Sub-sections stand indented, and their
+   section is only their header: it is never selected. A click on it is a click on its first sub-section, and the keys pass over it, up and down.
 3. CSettingsWindow: "<Program> - Settings", with Restore Defaults left, and OK, Apply and Cancel right, in the
    desktop's own order. Every change takes effect at once. Apply is greyed while nothing differs from what was saved. Cancel, Esc and the close button
    ask "Save the changes you made in Settings?" (Discard, Save, Cancel) when something was not saved; Discard puts
@@ -341,8 +341,8 @@ to 4), and the owner's decisions.
    opened last is in front.
 5. General: Language (US English and the languages this version has a translation of, by name, the one in use first;
    the default is the computer's language when it is one of them, else US English, and a kept language without a
-   translation counts as US English), Theme (Light, Dark, Follow
-   the system), UI scaling (50% to 200% in steps of 5%, applied when the slider is released or by an arrow key,
+   translation counts as US English), User-interface theme (Light, Dark, Follow
+   the system), User-interface scaling (50% to 200% in steps of 5%, applied when the slider is released or by an arrow key,
    the only keys that move it) and, last,
    Factory reset. "Delete All Settings" asks first, in words that say what is deleted and what is kept; Reset deletes the settings file and the changes to the shipped themes, and starts the program
    again, once the old one is gone. The open tabs and their unsaved changes come back.
@@ -353,13 +353,13 @@ to 4), and the owner's decisions.
    computer's measurements are those of the United States, else Celsius. Every group but First day of the week shows
    an example, which follows every change at once. Only the thousands separator may be empty. Two short choices behind
    a label (Currency position: Before, After) stand in one row.
-7. Appearance: how the text in the editor looks, never the program's own windows. Its sub-sections are Colors, Styles, Caret and
-   lines, Margins, Highlighting and Special characters; Appearance itself has no page. A change shows in every open tab
+7. Text area: how the text in the editor looks, never the program's own windows. Its sub-sections are Theme, Edit theme, Caret and
+   lines, Margins, Highlighting and Special characters; Text area itself has no page. A change shows in every open tab
    at once.
    1. A setting whose function does not exist yet is grey, with its label: it shows its default, changes nothing and is
       not stored. A setting that counts only while another is on stands indented under it, and is grey while that one is
       off.
-   2. Colors. "Editor colors in light mode" and "Editor colors in dark mode" each choose one of the shipped themes or the
+   2. Theme. "Theme in light mode" and "Theme in dark mode" each choose one of the shipped themes or the
       user's own, by the name of its file; `stylers.xml` is shown as "Default" and is the default in light mode,
       `DarkModeDefault` in dark mode. A theme whose file is gone or broken gives the default one. Selected text: "Give
       selected text its own color, from the theme" (off).
@@ -376,8 +376,9 @@ to 4), and the owner's decisions.
    6. In a group with labelled fields under one another the labels stand at the left and the fields start at the same
       place, whatever the language of the program (the owner, decision 77).
    7. The mouse wheel scrolls the page; it changes a number or a list only when that has the keyboard.
-   8. Styles: the colors, font, size, bold, italic and underline of every style of every theme.
-      1. Theme starts with the one in use; another one can be changed without using it ("This theme isn't in use now."). Language: "Global Styles", then the
+   8. Edit theme: the colors, font, size, bold, italic and underline of every style of the theme in use. No other theme can be chosen here (the owner).
+      1. "You are changing: <theme>" names it. The page follows at once when another theme comes into use; changes to the one before stay until Apply, OK or
+         Discard, which hold for both. Language: "Global Styles", then the
          languages of the theme by their names; it starts with that of the current tab. Style: the styles of that language.
       2. A color has a tick box and a button that opens the color window. Off: the style takes the color of the default style; the default style itself
          and named colors such as the caret can't be off. A color or font that the style doesn't have is grey.
@@ -390,7 +391,7 @@ to 4), and the owner's decisions.
          of the theme, `stylers.xml` or a file in `themes` in the folder of the settings. The shipped themes never change. In the copy only the changed values
          differ, also from what another program changed in it meanwhile. A crash or a full disk leaves the old file. When it can't be written, a message names it,
          the window stays open, and the changes stay on the page.
-      6. Restore Defaults is that of the chosen theme, after a question that names it; the copy goes at Apply or OK. Grey for a theme that isn't shipped.
+      6. Restore Defaults is that of the theme in use, after a question that names it; the copy goes at Apply or OK. Grey for a theme that isn't shipped.
       7. A damaged theme file of the user is never written over: the page says so with its name, and only Restore Defaults works.
       8. Grey: entries of later steps (marks, folding, change history, the colors of tabs and the like), "Search result", and the extensions and keywords of a language.
 8. Keyboard shortcuts: every working command with its keys, in the sub-sections File, Edit, Search, View, Encoding,
@@ -418,7 +419,7 @@ to 4), and the owner's decisions.
    exactly what is typed, and scrolls its first match into view; a sub-section that matches keeps its main section above it. It searches the names of the sections, headings,
    labels, buttons, round buttons, tick boxes and the items of dropdowns and lists, in the language shown and whatever the case,
    not what the user typed in a field, the examples or the percentage. Matching words get a coloured background, a
-   dropdown or list with a matching item a coloured outline. Grey settings are found too, and the pages of Appearance and Editing also by the
+   dropdown or list with a matching item a coloured outline. Grey settings are found too, and the pages of Text area and Editing also by the
    names of the reference program's pages that hold their settings. In Keyboard shortcuts a command is found by its name and by any of
    its keys; a command with exactly the typed key is scrolled into view first. Without a match the page is empty with
    the grey text "Nothing found", and Restore Defaults is grey. Emptying the field brings every section back; the open
@@ -436,7 +437,7 @@ to 4), and the owner's decisions.
       in the main window, they keep the new scale at once.
    7. Tab goes from the search field to the sidebar, the fields of the open section as they stand on the screen, and the
       buttons at the bottom; Shift+Tab goes back.
-11. Editing, between Appearance and Keyboard shortcuts: what typing, selecting and copying do. Its sub-sections are Typing
+11. Editing, between Text area and Keyboard shortcuts: what typing, selecting and copying do. Its sub-sections are Typing
    and selecting, Indentation and Auto-Completion; Editing itself has no page. The rules of item 7 for grey and indented settings,
    labelled fields and the mouse wheel hold here too. A change works in every open tab at once and never changes a text.
    1. Typing and selecting. Ctrl+click adds a caret (on); off, it is a plain click. A column selection becomes several carets
