@@ -26,9 +26,10 @@ class ScintillaEditBase;
 class QWidget;
 
 // --- Version ------------------------------------------------------------
-// document.h 0.1.52
+// document.h 0.1.55
 
 // --- Version history ----------------------------------------------------
+// v0.1.55: A name from the first line; a file that cannot be reached
 // v0.1.52: mayChange
 // v0.0.23: Setting the line ending
 // v0.0.16: The language
@@ -59,7 +60,16 @@ public:
     int newNumber() const;
     void setNewNumber(int number);
     // The name a tab shows: the file name without its folder, or "new <n>".
+    // With setNamedByFirstLine(), a new file shows its first line instead, as long as that has any text.
     QString displayName() const;
+    // displayName(), with no sign in it that a new file's name cannot have.
+    QString suggestedFileName() const;
+    bool isNamedByFirstLine() const { return m_isNamedByFirstLine; }
+    void setNamedByFirstLine(bool isNamed);
+
+    // The file of last time could not be read: the tab is empty and read-only until it can.
+    bool isUnreachable() const { return m_isUnreachable; }
+    void setUnreachable(bool isUnreachable);
 
     bool isPinned() const;
     void setPinned(bool pinned);
@@ -118,11 +128,18 @@ signals:
     void stateChanged();
     // Text was typed, deleted or replaced.
     void edited();
+    // The file that could not be reached was read.
+    void reached();
 
 private:
+    void takeFirstLine();
+
     ScintillaEditBase *m_textArea;
     QString m_path;
     int m_newNumber = 0;
+    bool m_isNamedByFirstLine = false;
+    QString m_firstLine;
+    bool m_isUnreachable = false;
     bool m_pinned = false;
     bool m_markedUnsaved = false;
     bool m_knownMissing = false;

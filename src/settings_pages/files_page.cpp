@@ -1,0 +1,93 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+//
+// Chrono Text, a text editor for Linux.
+// Copyright (C) 2026 Rob Vandenberg <RobVandenberg64@gmail.com>
+//
+// This program is free software: you can redistribute it and/or modify it
+// under the terms of the GNU Affero General Public License version 3 as
+// published by the Free Software Foundation.
+//
+// This program is distributed in the hope that it will be useful, but
+// WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU Affero
+// General Public License for more details.
+//
+// You should have received a copy of the GNU Affero General Public License
+// along with this program. If not, see <https://www.gnu.org/licenses/>.
+
+#include "settings_pages/files_page.h"
+
+#include "documents/file_commands.h"
+
+// --- Version ------------------------------------------------------------
+// files_page.cpp 0.1.55
+
+// --- Version history ----------------------------------------------------
+// v0.1.55: Initial release
+
+namespace chrono_text {
+
+FilesPage::FilesPage(const char *title, const QStringList &otherNames, FileCommands &files, QSettings &settings)
+    : SettingsPage(title, otherNames)
+    , m_files(files)
+    , m_settings(settings)
+    , m_saved(files.settings())
+{
+}
+
+FileSettings FilesPage::withOwnPart(FileSettings files) const
+{
+    read(files);
+    return files;
+}
+
+bool FilesPage::hasChanges() const
+{
+    return withOwnPart(m_saved) != m_saved;
+}
+
+void FilesPage::save()
+{
+    m_saved = withOwnPart(m_saved);
+    keepFileSettings(m_settings, withOwnPart(keptFileSettings(&m_settings)));  // the other pages keep theirs themselves
+}
+
+void FilesPage::revert()
+{
+    use(m_saved);
+}
+
+void FilesPage::restoreDefaults()
+{
+    use({});
+}
+
+void FilesPage::showInUse()
+{
+    use(m_files.settings());
+}
+
+void FilesPage::takeKept(const std::function<void(FileSettings &)> &change)
+{
+    change(m_saved);
+    use(m_files.settings());
+}
+
+void FilesPage::use(const FileSettings &files)
+{
+    m_isShowing = true;
+    show(files);
+    m_isShowing = false;
+    take();
+}
+
+void FilesPage::take()
+{
+    if (m_isShowing)
+        return;
+    showUsable();
+    m_files.setSettings(withOwnPart(m_files.settings()));
+    emit changed();
+}
+
+} // namespace chrono_text

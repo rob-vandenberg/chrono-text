@@ -59,9 +59,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_settings_general.cpp 0.1.54
+// test_settings_general.cpp 0.1.55
 
 // --- Version history ----------------------------------------------------
+// v0.1.55: The section Files
 // v0.1.54: The section Window
 // v0.1.53: Settings belongs to the main window and comes back when minimized
 // v0.1.52: The warning of the factory reset names the custom texts
@@ -304,8 +305,8 @@ void TestSettingsGeneral::pageUpAndPageDownChangeTheSectionFromEveryField()
             const bool isFirst = section == 0;
             QTest::keyClick(field, isFirst ? Qt::Key_PageDown : Qt::Key_PageUp);
             const bool keepsKeys = qobject_cast<QComboBox *>(field) != nullptr || qobject_cast<QAbstractSpinBox *>(field) != nullptr;
-            // Moving passes over the row of a section that has sub-sections: Appearance, Editing, Window and Keyboard shortcuts.
-            const int above = section - 1 == 2 || section - 1 == 8 || section - 1 == 12 || section - 1 == 16 ? section - 2 : section - 1;
+            // Moving passes over the row of a section that has sub-sections: Appearance, Editing, Window, Files and Keyboard shortcuts.
+            const int above = section - 1 == 2 || section - 1 == 8 || section - 1 == 12 || section - 1 == 15 || section - 1 == 23 ? section - 2 : section - 1;
             const int expected = keepsKeys ? section : isFirst ? 1 : above;
             QVERIFY2(window->currentSection() == expected, qPrintable(QString("%1 in section %2").arg(field->metaObject()->className()).arg(section)));
             if (!keepsKeys)

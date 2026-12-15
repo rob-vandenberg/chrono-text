@@ -34,9 +34,10 @@ class CustomTextInserter;
 }
 
 // --- Version ------------------------------------------------------------
-// main_window.h 0.1.54
+// main_window.h 0.1.55
 
 // --- Version history ----------------------------------------------------
+// v0.1.55: The settings of Files
 // v0.1.54: The settings of Window
 // v0.1.52: Custom texts
 // v0.1.45: Find
@@ -87,6 +88,8 @@ public:
     chrono_text::CustomTextInserter *customTextInserter() const;
     // How the numbers the program shows are written; the settings hold it at the start.
     void setLocalization(const CLocalization &localization);
+    // The desktop logs out: false when the user wants to stay.
+    bool askBeforeLogOut();
     // Whether the title names the file without its folder. Kept only by keepTitle().
     bool hasShortTitle() const { return m_hasShortTitle; }
     void setHasShortTitle(bool isShort);
@@ -111,12 +114,14 @@ protected:
     // Keeps the tabs for the next start; when there is no backup folder, or it cannot be written, it asks about
     // unsaved documents first, and Cancel keeps the window open.
     void closeEvent(QCloseEvent *event) override;
+    bool eventFilter(QObject *watched, QEvent *event) override;
     // The window got the focus back: another program may have changed the current file.
     void changeEvent(QEvent *event) override;
 
 private:
     void run(Command command);
     void showTitle();
+    void takeFileSettings();
 
     QSettings *m_settings;
     chrono_text::DocumentTabs *m_tabs;
@@ -138,6 +143,8 @@ private:
     chrono_text::CustomTextInserter *m_textInserter = nullptr;
     CLocalization m_localization;
     bool m_hasShortTitle = false;
+    bool m_hasAnsweredLogOut = false;  // the program will be told to quit next
+    bool m_isQuitting = false;
     CAboutBox *m_about = nullptr;
     std::map<Command, QAction *> m_actions;
 };

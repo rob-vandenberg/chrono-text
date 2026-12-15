@@ -25,9 +25,10 @@
 #include <map>
 
 // --- Version ------------------------------------------------------------
-// questions.cpp 0.0.11
+// questions.cpp 0.1.55
 
 // --- Version history ----------------------------------------------------
+// v0.1.55: The answer Always Yes
 // v0.0.11: Initial release
 
 namespace chrono_text {
@@ -49,6 +50,8 @@ QString buttonText(Answer answer)
         return QCoreApplication::translate("Questions", "Yes to &all");
     case Answer::NoToAll:
         return QCoreApplication::translate("Questions", "N&o to all");
+    case Answer::AlwaysYes:
+        return QCoreApplication::translate("Questions", "&Always Yes");
     }
     return {};
 }
@@ -60,6 +63,7 @@ CMessageBox::ButtonRole roleOf(Answer answer)
         return CMessageBox::AcceptRole;
     case Answer::Yes:
     case Answer::YesToAll:
+    case Answer::AlwaysYes:
         return CMessageBox::YesRole;
     case Answer::No:
     case Answer::NoToAll:

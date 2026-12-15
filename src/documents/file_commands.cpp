@@ -31,14 +31,16 @@
 #include <QDirIterator>
 #include <QFile>
 #include <QFileInfo>
+#include <QSettings>
 #include <QWidget>
 
 #include <set>
 
 // --- Version ------------------------------------------------------------
-// file_commands.cpp 0.1.54
+// file_commands.cpp 0.1.55
 
 // --- Version history ----------------------------------------------------
+// v0.1.55: The settings of Files
 // v0.1.54: Closing the last tab can leave the program
 // v0.0.17: An opened file replaces a lone unchanged new tab
 // v0.0.16: Files get their language on opening and on Save As
@@ -50,6 +52,7 @@ namespace chrono_text {
 
 namespace {
 
+const QString lastFolderKey = QStringLiteral("files/last-used");
 constexpr int manyFiles = 200;  // a folder with more files asks first
 
 QString fullPath(const QString &path)
@@ -77,6 +80,54 @@ void FileCommands::setAsker(Asker asker)
 void FileCommands::setFileDialogs(FileDialogs dialogs)
 {
     m_dialogs = std::move(dialogs);
+}
+
+void FileCommands::useSettings(QSettings *settings)
+{
+    m_settingsFile = settings;
+    m_settings = keptFileSettings(settings);
+}
+
+void FileCommands::setSettings(const FileSettings &settings)
+{
+    if (settings == m_settings)
+        return;
+    m_settings = settings;
+    emit settingsChanged();
+}
+
+QString FileCommands::startFolder() const
+{
+    QString folder;
+    switch (m_settings.startFolder) {
+    case FileSettings::StartFolder::OfCurrentFile:
+        if (const Document *current = m_tabs->current(); current != nullptr && !current->isNew())
+            folder = QFileInfo(current->path()).absolutePath();
+        return folder;
+    case FileSettings::StartFolder::LastUsed:
+        if (m_settingsFile != nullptr)
+            folder = m_settingsFile->value(lastFolderKey).toString();
+        break;
+    case FileSettings::StartFolder::This:
+        folder = m_settings.folder;
+        break;
+    }
+    return !folder.isEmpty() && QFileInfo(folder).isDir() ? folder : QString();
+}
+
+void FileCommands::rememberFolder(const QString &path)
+{
+    if (m_settingsFile != nullptr)
+        m_settingsFile->setValue(lastFolderKey, QFileInfo(path).absolutePath());
+}
+
+QString FileCommands::suggestedPath(const Document *document) const
+{
+    const QString name = document->isNew() ? document->suggestedFileName() : QFileInfo(document->path()).fileName();
+    const QString folder = m_settings.startFolder == FileSettings::StartFolder::OfCurrentFile ? QString() : startFolder();
+    if (!folder.isEmpty())
+        return QDir(folder).filePath(name);
+    return document->isNew() ? name : document->path();
 }
 
 Answer FileCommands::ask(const Question &question) const
@@ -119,6 +170,11 @@ Document *FileCommands::newFile()
         ++number;
     Document *document = m_tabs->createDocument();
     document->setNewNumber(number);
+    document->setEncoding(m_settings.encoding);
+    document->setLanguage(m_settings.language);
+    document->setLineEnding(m_settings.lineEnding == FileSettings::LineEnding::Windows ? SC_EOL_CRLF
+                            : m_settings.lineEnding == FileSettings::LineEnding::Macintosh ? SC_EOL_CR : SC_EOL_LF);
+    document->setNamedByFirstLine(m_settings.firstLineNamesTab);
     m_tabs->append(document);
     m_tabs->setCurrent(document);
     document->textArea()->setFocus();
@@ -127,10 +183,10 @@ Document *FileCommands::newFile()
 
 void FileCommands::open()
 {
-    QString folder;
-    if (Document *current = m_tabs->current(); current != nullptr && !current->isNew())
-        folder = QFileInfo(current->path()).absolutePath();
-    openPaths(m_dialogs.chooseFilesToOpen(m_window, folder));
+    const QStringList chosen = m_dialogs.chooseFilesToOpen(m_window, startFolder());
+    if (!chosen.isEmpty())
+        rememberFolder(chosen.constFirst());
+    openPaths(chosen);
 }
 
 void FileCommands::openPaths(const QStringList &paths)
@@ -201,7 +257,7 @@ Document *FileCommands::openPath(const QString &path)
     Document *replaced = m_tabs->count() == 1 && m_tabs->current()->isEmptyUnchangedNew() ? m_tabs->current() : nullptr;
     Document *document = m_tabs->createDocument();
     document->setPath(file);
-    const DecodedFile decoded = decodeFile(bytes);
+    const DecodedFile decoded = decodeFile(bytes, {m_settings.detectsCharacterSet, m_settings.opensAsciiAsUtf8});
     document->setTextFromFile(decoded.text);
     document->setEncoding(decoded.encoding);
     document->setLanguage(languages::recognise(file, decoded.text));
@@ -260,10 +316,11 @@ bool FileCommands::saveAs(Document *document)
 {
     if (document == nullptr)
         return false;
-    const QString suggested = document->isNew() ? document->displayName() : document->path();
+    const QString suggested = suggestedPath(document);
     const SaveChoice choice = m_dialogs.chooseSavePath(m_window, tr("Save As"), suggested, false);
     if (choice.path.isEmpty())
         return false;
+    rememberFolder(choice.path);
     const QString file = fullPath(choice.path);
     if (Document *other = documentWithPath(file); other != nullptr && other != document) {
         showError(tr("ERROR"), tr("The file is already opened in Chrono Text."));
@@ -274,9 +331,14 @@ bool FileCommands::saveAs(Document *document)
     if (refusedAsReadOnly(file) || !write(document, file))
         return false;
     const QString oldPath = document->isNew() ? QString() : document->path();
+    document->setUnreachable(false);
     document->setPath(file);
-    if (!document->isLanguageChosen())
-        document->setLanguage(languages::recognise(file, document->bytes()));
+    if (!document->isLanguageChosen()) {
+        // A new file whose name says nothing keeps the language new files have.
+        const QString recognised = languages::recognise(file, document->bytes());
+        if (!oldPath.isEmpty() || recognised != languages::normal)
+            document->setLanguage(recognised);
+    }
     document->markSaved();
     document->rememberDiskState();
     if (!oldPath.isEmpty() && oldPath != file)
@@ -289,10 +351,11 @@ void FileCommands::saveCopyAs(Document *document)
 {
     if (document == nullptr)
         return;
-    const QString suggested = document->isNew() ? document->displayName() : document->path();
+    const QString suggested = suggestedPath(document);
     const SaveChoice choice = m_dialogs.chooseSavePath(m_window, tr("Save a Copy As"), suggested, true);
     if (choice.path.isEmpty())
         return;
+    rememberFolder(choice.path);
     const QString file = fullPath(choice.path);
     if (Document *open = documentWithPath(file)) {
         showError(tr("ERROR"), tr("The file is already opened in Chrono Text."));
@@ -305,6 +368,33 @@ void FileCommands::saveCopyAs(Document *document)
 
 bool FileCommands::saveAll()
 {
+    std::vector<Document *> unsaved;
+    for (Document *document : m_tabs->documents()) {
+        if (document->isUnsaved())
+            unsaved.push_back(document);
+    }
+    const bool isOnlyCurrent = unsaved.size() == 1 && unsaved.front() == m_tabs->current();
+    if (m_settings.asksBeforeSaveAll && !unsaved.empty() && !isOnlyCurrent) {
+        Question question;
+        question.title = tr("Save All");
+        question.text = tr("Are you sure you want to save all modified files?");
+        question.answers = {Answer::Yes, Answer::AlwaysYes, Answer::No};
+        question.defaultAnswer = Answer::Yes;
+        const Answer answer = ask(question);
+        if (answer == Answer::No)
+            return false;
+        if (answer == Answer::AlwaysYes) {
+            FileSettings settings = m_settings;
+            settings.asksBeforeSaveAll = false;
+            if (m_settingsFile != nullptr) {
+                FileSettings kept = keptFileSettings(m_settingsFile);  // changes not applied yet stay so
+                kept.asksBeforeSaveAll = false;
+                keepFileSettings(*m_settingsFile, kept);
+            }
+            setSettings(settings);
+            emit saveAllNeverAsks();
+        }
+    }
     bool allSaved = true;
     for (Document *document : m_tabs->documents()) {
         if (!document->isUnsaved())
@@ -494,15 +584,62 @@ bool FileCommands::reload(Document *document)
     return true;
 }
 
+bool FileCommands::readUnreachable(Document *document)
+{
+    QByteArray bytes;
+    if (!readWholeFile(document->path(), bytes))
+        return false;
+    document->setUnreachable(false);
+    const DecodedFile decoded = decodeFileAs(bytes, document->encoding());
+    document->setTextFromFile(decoded.text);
+    document->setEncoding(decoded.encoding);
+    document->rememberDiskState();
+    emit document->reached();
+    return true;
+}
+
 void FileCommands::checkCurrentOnDisk()
 {
-    Document *document = m_tabs->current();
-    if (m_checkingDisk || document == nullptr)
+    if (m_checkingDisk || m_tabs->current() == nullptr)
+        return;
+    m_checkingDisk = true;
+    check(m_tabs->current());
+    m_checkingDisk = false;
+}
+
+void FileCommands::checkWatchedOnDisk()
+{
+    if (m_checkingDisk)
+        return;
+    m_checkingDisk = true;
+    const auto isOpen = [this](const Document *document) {
+        const std::vector<Document *> open = m_tabs->documents();
+        return std::find(open.begin(), open.end(), document) != open.end();
+    };
+    Document *wasCurrent = m_tabs->current();
+    for (Document *document : m_tabs->documents()) {
+        if (isOpen(document) && (document == wasCurrent || document->isUnreachable() || m_settings.watch == FileSettings::Watch::AllFiles))
+            check(document);
+    }
+    if (m_tabs->current() != wasCurrent && isOpen(wasCurrent))
+        m_tabs->setCurrent(wasCurrent);
+    m_checkingDisk = false;
+}
+
+void FileCommands::check(Document *document, bool isAsked)
+{
+    if (document->isUnreachable()) {
+        readUnreachable(document);
+        return;
+    }
+    if (m_settings.watch == FileSettings::Watch::None && !isAsked)
         return;
     const Document::DiskState state = document->diskState();
     if (state == Document::DiskState::Same)
         return;
-    m_checkingDisk = true;
+    const bool asks = state == Document::DiskState::Missing || !m_settings.reloadsWithoutAsking || document->isUnsaved();
+    if (asks)
+        m_tabs->setCurrent(document);  // the user sees the file the question is about
     if (state == Document::DiskState::Missing) {
         Question keep;
         keep.title = tr("Keep non existing file");
@@ -517,25 +654,32 @@ void FileCommands::checkCurrentOnDisk()
             if (m_tabs->count() == 0)
                 newFile();
         }
-    } else if (askToReload(document)) {
-        reload(document);
+    } else if (!asks || askToReload(document)) {
+        if (reload(document) && m_settings.goesToLastLine) {
+            const ScintillaEditBase *area = document->textArea();
+            area->send(SCI_GOTOLINE, static_cast<Scintilla::uptr_t>(area->send(SCI_GETLINECOUNT) - 1));
+        }
     } else {
         document->rememberDiskState();
         document->markUnsaved();  // saving it writes this version over the other program's
     }
-    m_checkingDisk = false;
 }
 
 void FileCommands::reloadFromDisk(Document *document)
 {
     if (document == nullptr || document->isNew() || m_checkingDisk)
         return;
+    if (document->isUnreachable() && readUnreachable(document))
+        return;
     if (!QFileInfo::exists(document->path())) {
         // Not asked about yet: the question "Keep non existing file"; kept already: there is nothing to read.
-        if (document->diskState() == Document::DiskState::Missing)
-            checkCurrentOnDisk();
-        else
+        if (document->diskState() == Document::DiskState::Missing) {
+            m_checkingDisk = true;
+            check(document, true);
+            m_checkingDisk = false;
+        } else {
             showError(tr("ERROR"), tr("Cannot open file \"%1\".").arg(document->path()));
+        }
         return;
     }
     m_checkingDisk = true;

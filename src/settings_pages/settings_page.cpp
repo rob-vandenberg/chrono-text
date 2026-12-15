@@ -29,15 +29,17 @@
 #include <QGridLayout>
 #include <QLabel>
 #include <QLineEdit>
+#include <QPushButton>
 #include <QRadioButton>
 #include <QSpinBox>
 
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// settings_page.cpp 0.1.54
+// settings_page.cpp 0.1.55
 
 // --- Version history ----------------------------------------------------
+// v0.1.55: A button behind a field
 // v0.1.54: A tick box with a text of another part of the program
 // v0.1.44: pairs()
 // v0.1.43: Restore Defaults is grey on a page that is grey as a whole; labelled round buttons count as a field
@@ -132,6 +134,8 @@ QLabel *SettingsPage::addLabel(QBoxLayout *row, const char *text)
 
 void SettingsPage::addFieldLabel(QBoxLayout *group, QBoxLayout *row, const char *text, Place place)
 {
+    if (text == nullptr)  // the choice above it says what it is
+        return;
     QLabel *label = addLabel(row, text);
     label->installEventFilter(this);
     m_fieldLabels.push_back({group, label, place});
@@ -253,6 +257,15 @@ QLineEdit *SettingsPage::field(QBoxLayout *group, const char *label, Place place
     inside->addWidget(edit);
     inside->addStretch(1);
     return edit;
+}
+
+QPushButton *SettingsPage::buttonBehind(QLineEdit *field, const char *text)
+{
+    auto *button = new QPushButton;
+    follow(text, [button](const QString &words) { button->setText(words); });
+    auto *inside = static_cast<QBoxLayout *>(field->parentWidget()->layout());
+    inside->insertWidget(inside->indexOf(field) + 1, button);
+    return button;
 }
 
 void SettingsPage::pairs(QBoxLayout *group, const char *openHeading, const char *closeHeading, const std::vector<const char *> &labels)

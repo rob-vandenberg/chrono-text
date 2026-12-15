@@ -179,3 +179,9 @@ C++20, Qt 6 Widgets, built with CMake.
 50. Settings › Window: `TabSettings` holds how `DocumentTabs` and its `DocumentTabBar` look and what closes a tab. `FileCommands` signals
     `leaveAsked()` when a closing command left no tab, and the main window closes as by Exit. `StatusBarMenu` holds the six boxes for the menu and
     for `ToolbarAndMenusPage`; `DocumentStatusBar` hides the bar and shows it again while it has a message.
+51. Settings › Files: `FileSettings` holds every value, `FileCommands` the ones in use; it signals `settingsChanged()`, and the main window hands
+    them to `SessionStore`, `RecentFiles` and `RecentFilesMenu`. `FilesPage` is the base of the pages: each shows and reads its own part of the struct.
+52. Unsaved text: `SessionStore::storeNow()` runs on its timer and at the start of leaving, whatever the settings. Only after `closeForExit()` answered for every
+    tab does `storeAnswered()` or `forget()` remove the copies. `restore()` brings back every tab with a copy, also when files are not reopened.
+53. Log out on X11: Qt gives `commitDataRequest()`, in which the main window asks, and then sends `QEvent::Quit`, which closes the windows; the
+    answer is remembered only for that. Elsewhere the desktop closes the window, or the copies bring the texts back.

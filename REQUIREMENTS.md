@@ -145,7 +145,8 @@ to 4), and the owner's decisions.
    Failed - File is Read-Only"), and so is Save As or Save a Copy As over such a file. Save As (Ctrl+Alt+S) uses Qt's own save dialog with the check box "Append extension"
    (remembered, off at first); a path open in another tab is refused and that tab becomes current. Save a Copy As
    writes the text elsewhere and leaves the tab as it was, with a check box to open the copy. Save All
-   (Ctrl+Shift+S) saves every changed tab. A full disk or a failed write shows an error and keeps the unsaved
+   (Ctrl+Shift+S) saves every changed tab, after the question "Save All", "Are you sure you want to save all modified files?" with
+   Yes (the default), Always Yes and No; it is not asked when only the current tab has changes. Always Yes never asks again. A full disk or a failed write shows an error and keeps the unsaved
    changes; where the folder allows, the old file stays whole when writing fails.
 4. Close (Ctrl+W), Close All (Ctrl+Shift+W) and Close Multiple Documents (all but active, all but pinned, all to the
    left, all to the right, all unchanged). A tab with unsaved changes asks "Save file "<file>" ?" with Yes, No and
@@ -160,7 +161,7 @@ to 4), and the owner's decisions.
    #33363A, light #FFFFFF, where the others are #EFF0F1); the others are
    dimmer. Only the active tab and the one under the mouse show their buttons, and a pinned tab always its pin; the
    room of the buttons stays, so that no tab moves (the owner, 15 December 2026). Settings › Window › Tabs changes this.
-6. Exit does not ask (decision 12): the open tabs are kept, unsaved changes included, and the next start shows them
+6. With the default settings of Settings › Files › Startup, Exit does not ask (decision 12): the open tabs are kept, unsaved changes included, and the next start shows them
    again in the same order, with the same current tab and pins, and new files keep their "new <n>" names. Every tab,
    also one that isn't shown at the start, comes back exactly as it was left: the same part in view, up and down and
    sideways, and the same caret and selection. Of several carets or a column selection only the main one comes back. The
@@ -172,7 +173,8 @@ to 4), and the owner's decisions.
    start asks "Keep non existing file". When the tabs cannot be kept (a full disk, a folder that cannot be made),
    Exit asks about every unsaved document as Close All does, and Cancel keeps the window open; once answered, the
    tabs kept before are forgotten, so the next start begins with one new tab.
-7. The recent files list (02a section 8): the files closed most recently, newest first, at most 10, each once; an
+7. The recent files list (02a section 8; how many and how they show is set in Settings › Files › Recent files): the files closed most
+   recently, newest first, at most 10, each once; an
    open file is never in it, and a file saved under a new name puts its old path in it. It is kept between starts.
    While it is not empty the File menu shows it just above Exit: the entries "&1: <path>" to "1&0: <path>", then
    Restore Recent Closed File (Ctrl+Shift+T, opens the top entry), Open All Recent Files and Empty Recent Files List.
@@ -418,12 +420,12 @@ to 4), and the owner's decisions.
    3. Auto-Completion: grey as a whole. Its three matched pairs each have two fields for one character, in the columns Open
       and Close.
    4. Columns and several carets keep working with every combination of these settings.
-12. Search, between Window and Keyboard shortcuts. Its changes work at once.
+12. Search, between Files and Keyboard shortcuts. Its changes work at once.
    1. Find: start with the selected text (on); with no selection, start with the word at the caret (on); start with at most
       1024 characters (1 to 9999); search only in a selection from 1024 characters (1 to 9999); a monospaced font in the
       fields of Find (off); highlight all matches while Find is open (on).
    2. Grey: Find in Files and Search on Internet.
-13. Window, between Editing and Search, with the sub-sections Tabs, and Toolbar and menus; Window itself has no page. The rules of
+13. Window, between Editing and Files, with the sub-sections Tabs, and Toolbar and menus; Window itself has no page. The rules of
    item 7 hold here too, and a change works at once, also on the open tabs.
    1. Tabs. The active tab: a colored bar on it (on); another color for the other tabs (on); off, all tabs look as the active one.
       Buttons: the close button (on), the pin button (on), both also on inactive tabs (off). A button that is off takes no room.
@@ -435,6 +437,31 @@ to 4), and the owner's decisions.
       box ticked in that menu is kept at once, one ticked here with Apply or OK. While the status bar is hidden they are
       grey, and a message brings it back for as long as the message shows, without moving the text. Only the file name in the title bar (off). Grey:
       Toolbar, Menu bar and Side panels.
+14. Files, between Window and Search, with the sub-sections Startup, Opening and saving, New files, Backup, Recent files and Large files; Files
+   itself has no page. The rules of item 7 hold here too. Backup and Large files are grey as a whole.
+   1. Startup. Reopen the files of last time (on); under it Restore unsaved changes too (on) and Also show files that can't be reached (off), both
+      grey without it. Always open a new file too (off): it becomes the current tab; an empty new tab that came back is used for it. Keep a copy of the
+      unsaved changes every 1 to 300 seconds (7).
+      1. No unsaved text is ever lost by these settings. The copies are written while the program runs, whatever the settings. With one of the first
+         two off, leaving the program asks about every tab with unsaved changes as Close All does, also when the desktop asks its programs at log out;
+         Cancel keeps the program open and stops the log out. The copies go only after the answers. After a crash every unsaved text comes back, also
+         with both off.
+      2. Reopen off: the next start shows one new tab. Reopen on and Restore off: the saved files come back, as they are on disk.
+      3. Off, a file of last time that is gone asks "Keep non existing file" as always. Shown as a file that can't be reached, its tab is empty and
+         read-only, asks nothing, and reads the file as soon as it is there again, at the place it had.
+   2. Opening and saving. Open and Save start in the folder of the current file (the default), the last used folder, or a folder given; when that does not
+      exist, as by default. Save As of a file follows it too. Changed by another program: watch the current file (the default), all open files (when the window
+      gets the focus, one question at a time, and then back to the tab the user was in), or none; Reload without asking (off), never for a tab with
+      unsaved changes or a deleted file; Go to the last line after it (off). Detect the encoding (on); off, a BOM, a declaration and valid UTF-8
+      still count, and anything else is ANSI. Ask before Save All (on). Grey: Dropping a folder, Sessions and workspaces.
+   3. New files. Line ending (Unix), encoding (UTF-8) and language (Normal Text) of new tabs, not of open ones. Saved under a name that tells no
+      language, the file keeps it. The first line becomes the tab's name (off): for new files until they are saved, at most 60 characters,
+      also as the name Save As starts with; without text in the first line it is "new <n>". Open ANSI files as UTF-8 (on): off, a file with only
+      plain ASCII opens as ANSI.
+   4. Recent files. At most 0 to 30 (10); a lower number forgets files only at Apply or OK. In a submenu (off): "Recent Files", with the files and
+      their commands, which keep their keys. Show only the name, the full path (the default), or at most 1 to 259 characters (60): the path loses its
+      beginning, "...folder/notes.txt"; a file name that just fits stands alone, and of a longer one the middle gives way; at least its first character stays. Check at the start
+      whether they exist (off): those that don't are forgotten.
 
 ### Find
 

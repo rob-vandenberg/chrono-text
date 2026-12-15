@@ -1,0 +1,126 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+//
+// Chrono Text, a text editor for Linux.
+// Copyright (C) 2026 Rob Vandenberg <RobVandenberg64@gmail.com>
+//
+// This program is free software: you can redistribute it and/or modify it
+// under the terms of the GNU Affero General Public License version 3 as
+// published by the Free Software Foundation.
+//
+// This program is distributed in the hope that it will be useful, but
+// WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU Affero
+// General Public License for more details.
+//
+// You should have received a copy of the GNU Affero General Public License
+// along with this program. If not, see <https://www.gnu.org/licenses/>.
+
+#include "settings_pages/opening_page.h"
+
+#include "documents/file_commands.h"
+
+#include <QButtonGroup>
+#include <QCheckBox>
+#include <QCoreApplication>
+#include <QFileDialog>
+#include <QLineEdit>
+#include <QPushButton>
+#include <QVBoxLayout>
+
+// --- Version ------------------------------------------------------------
+// opening_page.cpp 0.1.55
+
+// --- Version history ----------------------------------------------------
+// v0.1.55: Initial release
+
+namespace chrono_text {
+
+OpeningPage::OpeningPage(FileCommands &files, QSettings &settings)
+    : FilesPage(QT_TRANSLATE_NOOP("Settings", "Opening and saving"), {QStringLiteral("Default Directory"), QStringLiteral("MISC.")}, files, settings)
+{
+    constexpr int folderWidth = 300;
+    QVBoxLayout *folders = group(QT_TRANSLATE_NOOP("Settings", "Open and Save start in"));
+    m_startFolder = choice(folders, {QT_TRANSLATE_NOOP("Settings", "The folder of the current file"), QT_TRANSLATE_NOOP("Settings", "The last used folder"),
+                                     QT_TRANSLATE_NOOP("Settings", "This folder:")}, 0);
+    m_folder = field(folders, nullptr, Place::Indented, folderWidth);
+    m_browse = buttonBehind(m_folder, QT_TRANSLATE_NOOP("Settings", "Browse..."));
+    QVBoxLayout *dropped = group(QT_TRANSLATE_NOOP("Settings", "Dropping a folder"));
+    tick(dropped, QT_TRANSLATE_NOOP("Settings", "Opens its files"));
+    QVBoxLayout *changes = group(QT_TRANSLATE_NOOP("Settings", "Changed by another program"));
+    m_watch = choice(changes, {QT_TRANSLATE_NOOP("Settings", "Watch the current file"), QT_TRANSLATE_NOOP("Settings", "Watch all open files"),
+                               QT_TRANSLATE_NOOP("Settings", "Don't watch")}, 0);
+    m_reload = tick(changes, QT_TRANSLATE_NOOP("Settings", "Reload without asking"));
+    m_lastLine = tick(changes, QT_TRANSLATE_NOOP("Settings", "Go to the last line after it"));
+    QVBoxLayout *opening = group(QT_TRANSLATE_NOOP("Settings", "Encoding"));
+    m_detect = tick(opening, QT_TRANSLATE_NOOP("Settings", "Detect the encoding"));
+    QVBoxLayout *saving = group(QT_TRANSLATE_NOOP("Settings", "Save All"));
+    m_saveAll = tick(saving, QT_TRANSLATE_NOOP("Settings", "Ask before Save All"));
+    QVBoxLayout *sessions = group(QT_TRANSLATE_NOOP("Settings", "Sessions and workspaces"));
+    constexpr int extensionWidth = 80;
+    field(sessions, QT_TRANSLATE_NOOP("Settings", "Extension of session files:"), Place::Normal, extensionWidth);
+    field(sessions, QT_TRANSLATE_NOOP("Settings", "Extension of workspace files:"), Place::Normal, extensionWidth);
+    tick(sessions, QT_TRANSLATE_NOOP("Settings", "Follow symbolic links in Folder as Workspace"));
+    comesLater(dropped);
+    comesLater(sessions);
+
+    showInUse();
+    for (QButtonGroup *choice : {m_startFolder, m_watch}) {
+        connect(choice, &QButtonGroup::idToggled, this, [this](int, bool isOn) {
+            if (isOn)
+                take();
+        });
+    }
+    connect(m_folder, &QLineEdit::textChanged, this, &OpeningPage::take);
+    connect(m_browse, &QPushButton::clicked, this, &OpeningPage::browse);
+    for (QCheckBox *box : {m_reload, m_lastLine, m_detect, m_saveAll})
+        connect(box, &QCheckBox::toggled, this, &OpeningPage::take);
+    connect(&this->files(), &FileCommands::saveAllNeverAsks, this, &OpeningPage::takeKeptSaveAll);
+}
+
+void OpeningPage::show(const FileSettings &files)
+{
+    m_startFolder->button(static_cast<int>(files.startFolder))->setChecked(true);
+    m_folder->setText(files.folder);
+    m_watch->button(static_cast<int>(files.watch))->setChecked(true);
+    m_reload->setChecked(files.reloadsWithoutAsking);
+    m_lastLine->setChecked(files.goesToLastLine);
+    m_detect->setChecked(files.detectsCharacterSet);
+    m_saveAll->setChecked(files.asksBeforeSaveAll);
+}
+
+void OpeningPage::read(FileSettings &files) const
+{
+    files.startFolder = static_cast<FileSettings::StartFolder>(m_startFolder->checkedId());
+    files.folder = m_folder->text();
+    files.watch = static_cast<FileSettings::Watch>(m_watch->checkedId());
+    files.reloadsWithoutAsking = m_reload->isChecked();
+    files.goesToLastLine = m_lastLine->isChecked();
+    files.detectsCharacterSet = m_detect->isChecked();
+    files.asksBeforeSaveAll = m_saveAll->isChecked();
+}
+
+void OpeningPage::showUsable()
+{
+    const bool isThis = m_startFolder->checkedId() == static_cast<int>(FileSettings::StartFolder::This);
+    const bool isWatched = m_watch->checkedId() != static_cast<int>(FileSettings::Watch::None);
+    setUsable(m_folder, isThis);
+    setUsable(m_reload, isWatched);
+    setUsable(m_lastLine, isWatched);
+}
+
+void OpeningPage::browse()
+{
+    QFileDialog dialog(this, QCoreApplication::translate("Settings", "This folder:").remove(QLatin1Char(':')), m_folder->text());
+    dialog.setOption(QFileDialog::DontUseNativeDialog);
+    dialog.setFileMode(QFileDialog::Directory);
+    dialog.setOption(QFileDialog::ShowDirsOnly);
+    if (dialog.exec() == QDialog::Accepted && !dialog.selectedFiles().isEmpty())
+        m_folder->setText(dialog.selectedFiles().constFirst());
+}
+
+void OpeningPage::takeKeptSaveAll()
+{
+    takeKept([](FileSettings &saved) { saved.asksBeforeSaveAll = false; });
+}
+
+} // namespace chrono_text

@@ -18,16 +18,21 @@
 
 #pragma once
 
+#include "documents/file_settings.h"
+
+#include <QJsonObject>
 #include <QObject>
 #include <QString>
 #include <QTimer>
 
+#include <map>
 #include <set>
 
 // --- Version ------------------------------------------------------------
-// session_store.h 0.0.13
+// session_store.h 0.1.55
 
 // --- Version history ----------------------------------------------------
+// v0.1.55: What comes back at the start, and leaving after the questions
 // v0.0.13: Initial release
 
 namespace chrono_text {
@@ -42,26 +47,31 @@ class SessionStore : public QObject
     Q_OBJECT
 
 public:
-    static constexpr int intervalMilliseconds = 7000;
-
     SessionStore(DocumentTabs *tabs, const QString &folder, QObject *parent = nullptr);
 
-    // Shows the tabs kept at the last Exit or the last backup; false when there were none.
-    bool restore();
+    // How long after a change the tabs are written.
+    void setInterval(int seconds);
+    // Shows the tabs kept at the last Exit or the last backup; false when none came back. Unsaved texts always come back,
+    // whatever the settings: they are there only when nobody was asked about them.
+    bool restore(const FileSettings &settings = {});
     // Writes the tabs now; false when they could not be written (a full disk, a folder that cannot be made).
     bool storeNow();
-    // Forgets the kept tabs, after Exit had to ask about them instead: the next start begins with one new tab.
+    // After the user answered for every unsaved text: the next start shows the saved files only. No more is written after it.
+    bool storeAnswered();
+    // Forgets the kept tabs and the copies of their texts, after Exit had to ask about them instead: the next start begins with one new tab.
     void forget();
     // Writes the tabs when something changed since the last time.
     void storeIfChanged();
 
 private:
     void watch(Document *document);
+    bool store(bool isAnswered);
 
     DocumentTabs *m_tabs;
     QString m_folder;
     QTimer m_timer;
     bool m_changed = false;
+    std::map<Document *, QJsonObject> m_unreachable;  // what was kept of a tab whose file could not be read
     std::set<Document *> m_edited;  // documents whose text changed since their last backup
 };
 

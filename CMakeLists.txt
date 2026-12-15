@@ -1,10 +1,11 @@
 cmake_minimum_required(VERSION 3.16)
-project(chrono-text VERSION 0.1.54 LANGUAGES CXX)
+project(chrono-text VERSION 0.1.55 LANGUAGES CXX)
 
 # --- Version ------------------------------------------------------------
-# CMakeLists.txt 0.1.54
+# CMakeLists.txt 0.1.55
 
 # --- Version history ----------------------------------------------------
+# v0.1.55: The section Files of Settings; test_settings_of_files
 # v0.1.54: The section Window of Settings; test_settings_of_window
 # v0.1.53: The Settings window stays above the main window
 # v0.1.52: Custom texts; test_custom_texts
@@ -188,7 +189,16 @@ add_library(chrono_text_core STATIC
     src/settings_pages/tabs_page.cpp
     src/settings_pages/toolbar_and_menus_page.cpp
     src/settings_pages/window_pages.cpp
+    src/settings_pages/files_page.cpp
+    src/settings_pages/files_pages.cpp
+    src/settings_pages/startup_page.cpp
+    src/settings_pages/opening_page.cpp
+    src/settings_pages/new_files_page.cpp
+    src/settings_pages/backup_page.cpp
+    src/settings_pages/recent_files_page.cpp
+    src/settings_pages/large_files_page.cpp
     src/documents/tab_settings.cpp
+    src/documents/file_settings.cpp
     src/menus/settings_menu.cpp
     src/menus/language_menu.cpp
     src/menus/file_menu.cpp
@@ -447,3 +457,9 @@ target_compile_options(test_settings_of_window PRIVATE -Wall -Wextra -Wpedantic)
 target_link_libraries(test_settings_of_window PRIVATE chrono_text_core Qt6::Test)
 add_test(NAME test_settings_of_window COMMAND test_settings_of_window)
 set_tests_properties(test_settings_of_window PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_QPA_PLATFORM=offscreen:size=1920x1080")
+
+add_executable(test_settings_of_files tests/test_settings_of_files.cpp)
+target_compile_options(test_settings_of_files PRIVATE -Wall -Wextra -Wpedantic)
+target_link_libraries(test_settings_of_files PRIVATE chrono_text_core Qt6::Test)
+add_test(NAME test_settings_of_files COMMAND test_settings_of_files)
+set_tests_properties(test_settings_of_files PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_QPA_PLATFORM=offscreen:size=1920x1080")

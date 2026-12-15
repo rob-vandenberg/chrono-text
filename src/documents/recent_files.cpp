@@ -18,12 +18,16 @@
 
 #include "documents/recent_files.h"
 
+#include <QFileInfo>
 #include <QSettings>
 
+#include <algorithm>
+
 // --- Version ------------------------------------------------------------
-// recent_files.cpp 0.0.12
+// recent_files.cpp 0.1.55
 
 // --- Version history ----------------------------------------------------
+// v0.1.55: How many files; a check whether they exist
 // v0.0.12: Initial release
 
 namespace chrono_text {
@@ -39,19 +43,46 @@ RecentFiles::RecentFiles(QSettings *settings, QObject *parent)
     , m_settings(settings)
 {
     if (m_settings != nullptr)
-        m_paths = m_settings->value(listKey).toStringList().mid(0, mostFiles);
+        m_paths = m_settings->value(listKey).toStringList();
 }
 
 QStringList RecentFiles::paths() const
 {
-    return m_paths;
+    return m_paths.mid(0, m_most);
+}
+
+void RecentFiles::setMost(int most)
+{
+    if (most == m_most)
+        return;
+    m_most = most;
+    emit changed();
+}
+
+void RecentFiles::keepMost(int most)
+{
+    m_most = most;
+    m_keptMost = most;
+    if (m_paths.size() > most) {
+        m_paths = m_paths.mid(0, most);
+        store();
+    } else {
+        emit changed();
+    }
+}
+
+void RecentFiles::removeMissing()
+{
+    const qsizetype missing = m_paths.removeIf([](const QString &path) { return !QFileInfo::exists(path); });
+    if (missing > 0)
+        store();
 }
 
 void RecentFiles::add(const QString &path)
 {
     m_paths.removeAll(path);
     m_paths.prepend(path);
-    while (m_paths.size() > mostFiles)
+    while (m_paths.size() > std::max(m_most, m_keptMost))
         m_paths.removeLast();
     store();
 }

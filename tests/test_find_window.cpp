@@ -55,9 +55,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_find_window.cpp 0.1.54
+// test_find_window.cpp 0.1.55
 
 // --- Version history ----------------------------------------------------
+// v0.1.55: The section Files
 // v0.1.54: The section Window
 // v0.1.50: Regular expression isn't grey any more
 // v0.1.49: Replace works
@@ -122,7 +123,7 @@ private:
     }
     void press(const QString &text) const { button<QPushButton>(text)->click(); }
     void tick(const QString &text, bool isOn) const { button<QCheckBox>(text)->setChecked(isOn); }
-    SearchPage *page() const { return qobject_cast<SearchPage *>(m_preferences->window()->section(15)); }
+    SearchPage *page() const { return qobject_cast<SearchPage *>(m_preferences->window()->section(22)); }
 
     std::unique_ptr<QTemporaryDir> m_folder;
     std::unique_ptr<QSettings> m_settings;

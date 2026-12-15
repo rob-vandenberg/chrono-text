@@ -22,9 +22,10 @@
 #include <QString>
 
 // --- Version ------------------------------------------------------------
-// encoding_detection.h 0.0.14
+// encoding_detection.h 0.1.55
 
 // --- Version history ----------------------------------------------------
+// v0.1.55: The settings of Files
 // v0.0.14: Initial release
 
 namespace chrono_text {
@@ -35,15 +36,21 @@ struct DecodedFile {
     QString encoding;
 };
 
+// What Settings › Files changes of it.
+struct DecodeRules {
+    bool detectsCharacterSet = true;  // off: nothing is guessed, neither by uchardet nor as UTF-16 without a BOM
+    bool asciiIsUtf8 = true;          // off: plain ASCII is ANSI; an empty file stays UTF-8
+};
+
 // Finds the encoding of a file's bytes and reads them in it, in the order of description 02a section 10.1: a BOM,
 // an XML or HTML declaration, the character set uchardet finds (never TIS-620), then UTF-16 LE without a BOM, and
 // ANSI. Plain ASCII and an empty file are UTF-8, and so is valid UTF-8, before uchardet is asked.
-DecodedFile decodeFile(const QByteArray &bytes);
+DecodedFile decodeFile(const QByteArray &bytes, const DecodeRules &rules = {});
 
 // The file's bytes read again in the encoding its tab has, unless they now start with a BOM, which then decides.
 DecodedFile decodeFileAs(const QByteArray &bytes, const QString &encoding);
 
 // Only the encoding, by the same rules.
-QString detectEncoding(const QByteArray &bytes);
+QString detectEncoding(const QByteArray &bytes, const DecodeRules &rules = {});
 
 } // namespace chrono_text

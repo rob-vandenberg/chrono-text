@@ -34,10 +34,13 @@
 #include <QJsonDocument>
 #include <QJsonObject>
 
+#include <algorithm>
+
 // --- Version ------------------------------------------------------------
-// session_store.cpp 0.1.47
+// session_store.cpp 0.1.55
 
 // --- Version history ----------------------------------------------------
+// v0.1.55: What comes back at the start, and leaving after the questions
 // v0.1.47: Each tab keeps its selection and the part in view
 // v0.0.23: Each tab keeps its line ending
 // v0.0.16: Each tab keeps its language
@@ -76,7 +79,14 @@ SessionStore::SessionStore(DocumentTabs *tabs, const QString &folder, QObject *p
     connect(m_tabs, &DocumentTabs::currentChanged, this, [this] { m_changed = true; });
     connect(m_tabs, &DocumentTabs::documentChanged, this, [this] { m_changed = true; });
     connect(&m_timer, &QTimer::timeout, this, &SessionStore::storeIfChanged);
-    m_timer.start(intervalMilliseconds);
+    setInterval(FileSettings().backupSeconds);
+}
+
+void SessionStore::setInterval(int seconds)
+{
+    constexpr int milliseconds = 1000;
+    if (!m_timer.isActive() || m_timer.interval() != seconds * milliseconds)
+        m_timer.start(seconds * milliseconds);
 }
 
 void SessionStore::watch(Document *document)
@@ -88,10 +98,20 @@ void SessionStore::watch(Document *document)
         m_edited.insert(document);
         m_changed = true;
     });
-    connect(document, &QObject::destroyed, this, [this, document] { m_edited.erase(document); });
+    connect(document, &QObject::destroyed, this, [this, document] {
+        m_edited.erase(document);
+        m_unreachable.erase(document);
+    });
+    connect(document, &Document::reached, this, [this, document] {
+        if (const auto kept = m_unreachable.find(document); kept != m_unreachable.end()) {
+            new TextPlaceRestorer(document->textArea(), keptPlace(kept->second));
+            document->textArea()->viewport()->update();
+            m_unreachable.erase(kept);
+        }
+    });
 }
 
-bool SessionStore::restore()
+bool SessionStore::restore(const FileSettings &settings)
 {
     QByteArray listBytes;
     if (!readWholeFile(QDir(m_folder).filePath(listName), listBytes))
@@ -104,15 +124,19 @@ bool SessionStore::restore()
         const QString path = tab.value(QStringLiteral("path")).toString();
         const bool unsaved = tab.value(QStringLiteral("unsaved")).toBool();
         const QString backup = tab.value(QStringLiteral("backup")).toString();
+        QByteArray text;
+        const bool fromBackup = unsaved && !backup.isEmpty() && readWholeFile(QDir(m_folder).filePath(backup), text);
+        if (!settings.reopensFiles && !fromBackup)
+            continue;
         Document *document = m_tabs->createDocument();
         if (path.isEmpty())
             document->setNewNumber(qMax(1, tab.value(QStringLiteral("new")).toInt()));
         else
             document->setPath(path);
-        QByteArray text;
-        const bool fromBackup = unsaved && !backup.isEmpty() && readWholeFile(QDir(m_folder).filePath(backup), text);
+        document->setNamedByFirstLine(tab.value(QStringLiteral("namedByFirstLine")).toBool());
         QString encoding = tab.value(QStringLiteral("encoding")).toString(QStringLiteral("UTF-8"));
-        if (!fromBackup && !path.isEmpty() && readWholeFile(path, text)) {
+        const bool isRead = !fromBackup && !path.isEmpty() && readWholeFile(path, text);
+        if (isRead) {
             // The encoding the tab had, also one the user chose, unless the tab is older than the encodings.
             const DecodedFile decoded = tab.contains(QStringLiteral("encoding")) ? decodeFileAs(text, encoding) : decodeFile(text);
             text = decoded.text;
@@ -143,11 +167,18 @@ bool SessionStore::restore()
                 document->setKnownDiskState(false, {}, -1);  // so the tab asks whether to keep it
         }
         document->setPinned(tab.value(QStringLiteral("pinned")).toBool());
+        const bool isUnreachable = settings.showsUnreachable && !fromBackup && !path.isEmpty() && !isRead;
+        if (isUnreachable) {
+            document->setUnreachable(true);
+            document->rememberDiskState();
+            m_unreachable[document] = tab;
+        }
         TextPlace place = keptPlace(tab);
         place.isTextChanged = !fromBackup && !path.isEmpty()
             && (tab.value(QStringLiteral("modified")).toString() != document->knownModified().toString(Qt::ISODateWithMs)
                 || tab.value(QStringLiteral("size")).toInteger(-1) != document->knownSize());
-        new TextPlaceRestorer(document->textArea(), place);  // the text area owns it
+        if (!isUnreachable)
+            new TextPlaceRestorer(document->textArea(), place);  // the text area owns it
         m_tabs->append(document);
         if (index == list.value(QStringLiteral("current")).toInt())
             current = document;
@@ -161,6 +192,17 @@ bool SessionStore::restore()
 
 bool SessionStore::storeNow()
 {
+    return store(false);
+}
+
+bool SessionStore::storeAnswered()
+{
+    m_timer.stop();
+    return store(true);
+}
+
+bool SessionStore::store(bool isAnswered)
+{
     if (!QDir().mkpath(m_folder))
         return false;
     const QDir folder(m_folder);
@@ -171,7 +213,11 @@ bool SessionStore::storeNow()
     for (std::size_t index = 0; index < documents.size(); ++index) {
         Document *document = documents[index];
         if (document == m_tabs->current())
-            currentIndex = static_cast<int>(index);
+            currentIndex = static_cast<int>(tabs.size());
+        const bool unsaved = !isAnswered && document->isUnsaved();
+        const bool isThrownAway = isAnswered && document->isUnsaved();
+        if (isAnswered && (document->isNew() || (isThrownAway && document->knownMissing())))
+            continue;
         QJsonObject tab;
         tab.insert(QStringLiteral("path"), document->path());
         tab.insert(QStringLiteral("new"), document->newNumber());
@@ -188,11 +234,15 @@ bool SessionStore::storeNow()
             tab.insert(QStringLiteral("xOffset"), place.view->xOffset);
         }
         // The file the place belongs to. Without it the next start takes the text for a changed one.
-        if (document->isUnsaved() || !place.isTextChanged) {
+        if (!isThrownAway && (unsaved || !place.isTextChanged)) {
             tab.insert(QStringLiteral("modified"), document->knownModified().toString(Qt::ISODateWithMs));
             tab.insert(QStringLiteral("size"), document->knownSize());
         }
-        const bool unsaved = document->isUnsaved();
+        tab.insert(QStringLiteral("namedByFirstLine"), document->isNamedByFirstLine());
+        if (const auto kept = m_unreachable.find(document); kept != m_unreachable.end()) {
+            for (const char *name : {"caret", "anchor", "firstLine", "xOffset", "modified", "size"})
+                tab.insert(QLatin1String(name), kept->second.value(QLatin1String(name)));
+        }
         tab.insert(QStringLiteral("unsaved"), unsaved);
         if (unsaved) {
             const QString backup = document->backupName();
@@ -208,7 +258,7 @@ bool SessionStore::storeNow()
     }
     QJsonObject list;
     list.insert(QStringLiteral("tabs"), tabs);
-    list.insert(QStringLiteral("current"), currentIndex);
+    list.insert(QStringLiteral("current"), std::clamp<int>(currentIndex, 0, std::max<int>(0, static_cast<int>(tabs.size()) - 1)));
     if (writeWholeFile(folder.filePath(listName), QJsonDocument(list).toJson()) != WriteResult::Written)
         return false;
     // The backups of tabs closed or saved since are not needed any more.
@@ -224,7 +274,10 @@ bool SessionStore::storeNow()
 void SessionStore::forget()
 {
     m_timer.stop();
-    QFile::remove(QDir(m_folder).filePath(listName));
+    const QDir folder(m_folder);
+    QFile::remove(folder.filePath(listName));
+    for (const QString &name : folder.entryList({QStringLiteral("*.txt")}, QDir::Files))
+        QFile::remove(folder.filePath(name));
 }
 
 void SessionStore::storeIfChanged()

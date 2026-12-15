@@ -18,6 +18,7 @@
 
 #pragma once
 
+#include "documents/file_settings.h"
 #include "documents/file_dialogs.h"
 #include "documents/questions.h"
 
@@ -27,12 +28,14 @@
 
 #include <vector>
 
+class QSettings;
 class QWidget;
 
 // --- Version ------------------------------------------------------------
-// file_commands.h 0.1.54
+// file_commands.h 0.1.55
 
 // --- Version history ----------------------------------------------------
+// v0.1.55: The settings of Files
 // v0.1.54: Closing the last tab can leave the program
 // v0.0.14: Files are read and written in their encoding; askQuestion for the other commands
 // v0.0.12: Files changed or deleted on disk, and Reload from Disk
@@ -53,6 +56,11 @@ public:
 
     void setAsker(Asker asker);
     void setFileDialogs(FileDialogs dialogs);
+
+    // Reads the settings of Files from here, and remembers the folder used last in it.
+    void useSettings(QSettings *settings);
+    const FileSettings &settings() const { return m_settings; }
+    void setSettings(const FileSettings &settings);
 
     // A new, empty "new <n>" tab at the end, made current.
     Document *newFile();
@@ -77,6 +85,9 @@ public:
     bool closeAllToLeft();
     bool closeAllToRight();
     bool closeAllUnchanged();
+    // The window got the focus: checks the files that are watched, as checkCurrentOnDisk() does the current one. A file that
+    // could not be reached is read as soon as it can be, watched or not.
+    void checkWatchedOnDisk();
     // Asks about the current file when another program changed or removed it since it was read or written here.
     void checkCurrentOnDisk();
     // Reads the file again; with unsaved changes it asks first.
@@ -94,6 +105,9 @@ signals:
     void fileClosed(const QString &path);
     // The user closed the last tab, and the settings say that this leaves the program.
     void leaveAsked();
+    void settingsChanged();
+    // Always Yes to the question of Save All: kept already.
+    void saveAllNeverAsks();
 
 private:
     Answer ask(const Question &question) const;
@@ -110,11 +124,20 @@ private:
     // The question "Reload"; true when the user wants the file read again.
     bool askToReload(Document *document) const;
     bool reload(Document *document);
+    bool readUnreachable(Document *document);
+    // What the file on disk asks for now. `isAsked`: the user wants it, so also a file that is not watched.
+    void check(Document *document, bool isAsked = false);
+    // Where Open and Save start; empty where the dialog starts by itself.
+    QString startFolder() const;
+    void rememberFolder(const QString &path);
+    QString suggestedPath(const Document *document) const;
 
     DocumentTabs *m_tabs;
     QWidget *m_window;
     Asker m_asker;
     FileDialogs m_dialogs;
+    QSettings *m_settingsFile = nullptr;
+    FileSettings m_settings;
     bool m_checkingDisk = false;  // a question about the disk is open: it does not ask again
 };
 

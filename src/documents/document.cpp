@@ -27,10 +27,13 @@
 #include <QFileInfo>
 #include <QUuid>
 
+#include <algorithm>
+
 // --- Version ------------------------------------------------------------
-// document.cpp 0.1.52
+// document.cpp 0.1.55
 
 // --- Version history ----------------------------------------------------
+// v0.1.55: A name from the first line; a file that cannot be reached
 // v0.1.52: mayChange
 // v0.0.31: The text area follows the keys in use
 // v0.0.24: Column selections and several carets
@@ -53,8 +56,11 @@ Document::Document(QWidget *areaParent, QObject *parent)
     column_editing::setUp(m_textArea);
     connect(m_textArea, &ScintillaEditBase::savePointChanged, this, [this] { emit stateChanged(); });
     connect(m_textArea, &ScintillaEditBase::modified, this, [this](Scintilla::ModificationFlags type) {
-        if (Scintilla::FlagSet(type, Scintilla::ModificationFlags::InsertText | Scintilla::ModificationFlags::DeleteText))
+        if (Scintilla::FlagSet(type, Scintilla::ModificationFlags::InsertText | Scintilla::ModificationFlags::DeleteText)) {
+            if (m_isNamedByFirstLine)
+                takeFirstLine();
             emit edited();
+        }
     });
 }
 
@@ -98,9 +104,53 @@ void Document::setNewNumber(int number)
 
 QString Document::displayName() const
 {
-    if (isNew())
-        return QCoreApplication::translate("Documents", "new %1").arg(m_newNumber);
-    return QFileInfo(m_path).fileName();
+    if (!isNew())
+        return QFileInfo(m_path).fileName();
+    return m_firstLine.isEmpty() ? QCoreApplication::translate("Documents", "new %1").arg(m_newNumber) : m_firstLine;
+}
+
+QString Document::suggestedFileName() const
+{
+    QString name = displayName();
+    name.replace(QLatin1Char('/'), QLatin1Char('_'));
+    if (name.startsWith(QLatin1Char('~')) || name == QLatin1String(".") || name == QLatin1String(".."))
+        name[0] = QLatin1Char('_');  // the dialog would go to a folder instead
+    return name;
+}
+
+void Document::setNamedByFirstLine(bool isNamed)
+{
+    m_isNamedByFirstLine = isNamed;
+    takeFirstLine();
+}
+
+void Document::takeFirstLine()
+{
+    constexpr int longestName = 60;
+    constexpr Scintilla::sptr_t mostBytes = 4 * longestName;  // of UTF-8
+    QString line;
+    if (m_isNamedByFirstLine) {
+        const auto end = std::min<Scintilla::sptr_t>(m_textArea->send(SCI_GETLINEENDPOSITION, 0), mostBytes);
+        QByteArray bytes;
+        for (Scintilla::sptr_t place = 0; place < end; ++place)
+            bytes.append(static_cast<char>(m_textArea->send(SCI_GETCHARAT, static_cast<Scintilla::uptr_t>(place))));
+        line = QString::fromUtf8(bytes).simplified();
+        line.removeIf([](QChar sign) { return !sign.isPrint() && !sign.isSurrogate(); });
+        line = line.left(longestName).trimmed();
+    }
+    if (line == m_firstLine)
+        return;
+    m_firstLine = line;
+    emit stateChanged();
+}
+
+void Document::setUnreachable(bool isUnreachable)
+{
+    if (isUnreachable == m_isUnreachable)
+        return;
+    m_isUnreachable = isUnreachable;
+    m_textArea->send(SCI_SETREADONLY, isUnreachable ? 1 : 0);
+    emit stateChanged();
 }
 
 bool Document::isPinned() const
@@ -121,6 +171,8 @@ bool Document::isUnsaved() const
 
 void Document::markUnsaved()
 {
+    if (m_isUnreachable)  // there is no text to save
+        return;
     m_markedUnsaved = true;
     emit stateChanged();
 }

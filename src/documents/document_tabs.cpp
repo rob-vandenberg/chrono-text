@@ -33,9 +33,10 @@
 #include <QVBoxLayout>
 
 // --- Version ------------------------------------------------------------
-// document_tabs.cpp 0.1.54
+// document_tabs.cpp 0.1.55
 
 // --- Version history ----------------------------------------------------
+// v0.1.55: A file that cannot be reached shows as read-only
 // v0.1.54: The settings of the tabs
 // v0.0.40: The border around the text
 // v0.0.38: The buttons of open tabs follow the UI scaling
@@ -53,7 +54,7 @@ constexpr const char *pinButtonName = "pin";
 
 QString stateIconName(const Document *document)
 {
-    if (document->isReadOnlyOnDisk())
+    if (document->isReadOnlyOnDisk() || document->isUnreachable())
         return QStringLiteral("tab-read-only");
     if (document->isUnsaved())
         return QStringLiteral("tab-unsaved");

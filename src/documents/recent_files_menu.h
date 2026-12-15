@@ -18,6 +18,8 @@
 
 #pragma once
 
+#include "documents/file_settings.h"
+
 #include <QObject>
 
 #include <vector>
@@ -26,9 +28,10 @@ class QAction;
 class QMenu;
 
 // --- Version ------------------------------------------------------------
-// recent_files_menu.h 0.0.12
+// recent_files_menu.h 0.1.55
 
 // --- Version history ----------------------------------------------------
+// v0.1.55: In a submenu, and how the files are shown
 // v0.0.12: Initial release
 
 namespace chrono_text {
@@ -45,6 +48,13 @@ class RecentFilesMenu : public QObject
 public:
     RecentFilesMenu(QMenu *fileMenu, QAction *before, RecentFiles *recent, FileCommands *files);
 
+    // Whether the entries and their commands stand in the submenu "Recent Files", and how a file is shown.
+    void setLook(bool hasSubmenu, FileSettings::RecentShown shown, int length);
+    QMenu *submenu() const { return m_submenu; }
+    // The path in at most `length` characters: its end, with "..." in front; of a longer file name the middle gives way.
+    // At least the first character of the file name stays, however low the length.
+    static QString shortened(const QString &path, int length);
+
     // The entries' text, "&1: <path>" and so on; empty while the list is empty.
     QStringList entryTexts() const;
     QAction *restoreAction() const;
@@ -53,8 +63,14 @@ public:
 
 private:
     void rebuild();
+    void place();
+    QString shownPath(const QString &path) const;
 
     QMenu *m_menu;
+    QMenu *m_submenu;
+    bool m_hasSubmenu = false;
+    FileSettings::RecentShown m_shown = FileSettings::RecentShown::FullPath;
+    int m_length = FileSettings().recentLength;
     QAction *m_before;
     RecentFiles *m_recent;
     FileCommands *m_files;

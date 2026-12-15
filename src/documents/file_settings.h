@@ -1,0 +1,82 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+//
+// Chrono Text, a text editor for Linux.
+// Copyright (C) 2026 Rob Vandenberg <RobVandenberg64@gmail.com>
+//
+// This program is free software: you can redistribute it and/or modify it
+// under the terms of the GNU Affero General Public License version 3 as
+// published by the Free Software Foundation.
+//
+// This program is distributed in the hope that it will be useful, but
+// WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU Affero
+// General Public License for more details.
+//
+// You should have received a copy of the GNU Affero General Public License
+// along with this program. If not, see <https://www.gnu.org/licenses/>.
+
+#pragma once
+
+#include <QString>
+
+class QSettings;
+
+// --- Version ------------------------------------------------------------
+// file_settings.h 0.1.55
+
+// --- Version history ----------------------------------------------------
+// v0.1.55: Initial release
+
+namespace chrono_text {
+
+// How files are opened, saved, watched and remembered (Settings › Files). Every value starts at its default.
+struct FileSettings {
+    enum class StartFolder { OfCurrentFile, LastUsed, This };
+    enum class Watch { CurrentFile, AllFiles, None };
+    enum class LineEnding { Windows, Unix, Macintosh };
+    enum class RecentShown { FileName, FullPath, Shortened };
+    static constexpr int leastSeconds = 1;
+    static constexpr int mostSeconds = 300;
+    static constexpr int mostRecentFiles = 30;
+    static constexpr int leastPathLength = 1;
+    static constexpr int mostPathLength = 259;
+
+    // Startup
+    bool reopensFiles = true;
+    bool restoresUnsaved = true;  // counts only while reopensFiles is on: see keepsUnsaved()
+    int backupSeconds = 7;
+    bool showsUnreachable = false;
+    bool opensNewFile = false;
+    // Opening and saving
+    StartFolder startFolder = StartFolder::OfCurrentFile;
+    QString folder;
+    Watch watch = Watch::CurrentFile;
+    bool reloadsWithoutAsking = false;
+    bool goesToLastLine = false;
+    bool detectsCharacterSet = true;
+    bool asksBeforeSaveAll = true;
+    // New files
+    LineEnding lineEnding = LineEnding::Unix;
+    QString encoding = QStringLiteral("UTF-8");
+    bool opensAsciiAsUtf8 = true;
+    QString language = QStringLiteral("normal");
+    bool firstLineNamesTab = false;
+    // Recent files
+    int recentFiles = 10;
+    bool hasRecentSubmenu = false;
+    RecentShown recentShown = RecentShown::FullPath;
+    int recentLength = 60;
+    bool checksRecentFiles = false;
+
+    // Leaving keeps the unsaved texts for the next start, and asks nothing.
+    bool keepsUnsaved() const { return reopensFiles && restoresUnsaved; }
+    bool operator==(const FileSettings &) const = default;
+};
+
+FileSettings keptFileSettings(const QSettings *settings);
+void keepFileSettings(QSettings &settings, const FileSettings &files);
+
+// Every encoding a new file can have, by the name it has in the Encoding menu.
+QStringList newFileEncodings();
+
+} // namespace chrono_text

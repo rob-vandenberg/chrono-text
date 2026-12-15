@@ -45,14 +45,18 @@
 #include <QIcon>
 #include <QMenu>
 #include <QMenuBar>
+#include <QSessionManager>
 #include <QSettings>
 #include <QStatusBar>
 #include <QTimer>
 
+#include <algorithm>
+
 // --- Version ------------------------------------------------------------
-// main_window.cpp 0.1.54
+// main_window.cpp 0.1.55
 
 // --- Version history ----------------------------------------------------
+// v0.1.55: The settings of Files
 // v0.1.54: The settings of Window
 // v0.1.52: Custom texts
 // v0.1.49: Replace
@@ -102,6 +106,11 @@ MainWindow::MainWindow(QSettings *settings, const QString &backupFolder, QWidget
     setWindowIcon(QIcon(QStringLiteral(":/chrono-text.svg")));
     setCentralWidget(m_tabs);
     m_tabs->setSettings(chrono_text::keptTabSettings(settings));
+    m_files->useSettings(settings);
+    const chrono_text::FileSettings &fileSettings = m_files->settings();
+    m_recent->keepMost(fileSettings.recentFiles);
+    if (fileSettings.checksRecentFiles)
+        m_recent->removeMissing();
     if (m_settings != nullptr)
         m_hasShortTitle = m_settings->value(shortTitleKey, false).toBool();
     // Queued: the click on the button of the tab that closed is still being answered.
@@ -120,8 +129,14 @@ MainWindow::MainWindow(QSettings *settings, const QString &backupFolder, QWidget
     // The tabs of the last time, unsaved changes included (decision 12); else one new tab.
     if (!backupFolder.isEmpty())
         m_session = new chrono_text::SessionStore(m_tabs, backupFolder, this);
-    if (m_session == nullptr || !m_session->restore())
+    if (m_session == nullptr || !m_session->restore(fileSettings)) {
         m_files->newFile();
+    } else if (fileSettings.opensNewFile) {
+        // An empty new tab that came back is the new file: else there would be one more at every start.
+        const std::vector<chrono_text::Document *> open = m_tabs->documents();
+        const auto empty = std::find_if(open.begin(), open.end(), [](const chrono_text::Document *document) { return document->isEmptyUnchangedNew(); });
+        empty == open.end() ? static_cast<void>(m_files->newFile()) : m_tabs->setCurrent(*empty);
+    }
 
     for (const MenuDefinition *definition : {&fileMenu(), &editMenu(), &searchMenu(), &viewMenu(), &encodingMenu(), &languageMenu(), &settingsMenu(), &helpMenu()}) {
         for (const auto &[command, action] : addMenu(menuBar(), *definition)) {
@@ -158,6 +173,23 @@ MainWindow::MainWindow(QSettings *settings, const QString &backupFolder, QWidget
     m_keyboardCommands = new chrono_text::KeyboardCommands(menuBar(), addScaleKeys(this, m_settings), m_customTexts, m_settings);
     m_keyboardCommands->setLocalization(m_localization);
     new chrono_text::MenuBarKeys(menuBar(), *m_keyboardCommands);
+    // Now that every command has its name, by its place in the menus, the recent files may move to their submenu.
+    connect(m_files, &chrono_text::FileCommands::settingsChanged, this, &MainWindow::takeFileSettings);
+    takeFileSettings();
+    // Log out, where the desktop asks its programs first. Direct: the session manager waits for the answer.
+    connect(qApp, &QGuiApplication::commitDataRequest, this, [this](QSessionManager &manager) {
+        if (m_files->settings().keepsUnsaved() || !manager.allowsInteraction()) {
+            if (m_session != nullptr)
+                m_session->storeNow();
+            return;
+        }
+        // Not release() after cancel(): that tells the desktop first that it may go on.
+        if (askBeforeLogOut())
+            manager.release();
+        else
+            manager.cancel();
+    }, Qt::DirectConnection);
+    qApp->installEventFilter(this);
     textArea()->setFocus();
     // The smallest content of the main window (application-requirements.md, section 2.3 item 7), scaled.
     constexpr int smallestWidth = 320;
@@ -273,7 +305,7 @@ void MainWindow::changeEvent(QEvent *event)
         setLocalization(localization);
     }
     if (event->type() == QEvent::ActivationChange && isActiveWindow())
-        QTimer::singleShot(0, m_files, &chrono_text::FileCommands::checkCurrentOnDisk);
+        QTimer::singleShot(0, m_files, &chrono_text::FileCommands::checkWatchedOnDisk);
 }
 
 void MainWindow::setHasShortTitle(bool isShort)
@@ -298,14 +330,47 @@ void MainWindow::showTitle()
     setWindowTitle((document->isUnsaved() ? QStringLiteral("*") : QString()) + name + QStringLiteral(" - Chrono Text"));
 }
 
+void MainWindow::takeFileSettings()
+{
+    const chrono_text::FileSettings &settings = m_files->settings();
+    if (m_session != nullptr)
+        m_session->setInterval(settings.backupSeconds);
+    m_recent->setMost(settings.recentFiles);
+    if (m_recentMenu != nullptr)
+        m_recentMenu->setLook(settings.hasRecentSubmenu, settings.recentShown, settings.recentLength);
+}
+
+bool MainWindow::askBeforeLogOut()
+{
+    if (m_session != nullptr)
+        m_session->storeNow();  // whatever happens while the questions are open, the texts come back
+    m_hasAnsweredLogOut = m_files->closeForExit();
+    return m_hasAnsweredLogOut;
+}
+
+bool MainWindow::eventFilter(QObject *watched, QEvent *event)
+{
+    // After its questions the desktop tells the program to quit, which closes the windows: that doesn't ask again.
+    if (watched == qApp && event->type() == QEvent::Quit && m_hasAnsweredLogOut) {
+        m_isQuitting = true;
+        QTimer::singleShot(0, this, [this] { m_isQuitting = false; });
+    }
+    return QMainWindow::eventFilter(watched, event);
+}
+
 void MainWindow::closeEvent(QCloseEvent *event)
 {
-    // Kept for the next start, nothing is asked; when they cannot be kept, the unsaved work is asked about instead.
-    if (m_session != nullptr && m_session->storeNow()) {
+    const chrono_text::FileSettings &settings = m_files->settings();
+    // Written in any case, so that the texts come back when the computer stops while a question is open.
+    const bool isStored = m_session != nullptr && m_session->storeNow();
+    const bool isAnswered = m_hasAnsweredLogOut && m_isQuitting;
+    m_hasAnsweredLogOut = false;
+    if (isStored && settings.keepsUnsaved()) {
+        // Kept for the next start, nothing is asked.
         event->accept();
-    } else if (m_files->closeForExit()) {
-        // The user has answered for every tab; the tabs kept before must not come back at the next start.
-        if (m_session != nullptr)
+    } else if (isAnswered || m_files->closeForExit()) {
+        // The user has answered for every tab: what was kept of them before must not come back at the next start.
+        if (m_session != nullptr && !(isStored && settings.reopensFiles && m_session->storeAnswered()))
             m_session->forget();
         event->accept();
     } else {

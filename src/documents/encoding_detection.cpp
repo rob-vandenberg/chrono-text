@@ -26,9 +26,10 @@
 #include <uchardet/uchardet.h>
 
 // --- Version ------------------------------------------------------------
-// encoding_detection.cpp 0.0.14
+// encoding_detection.cpp 0.1.55
 
 // --- Version history ----------------------------------------------------
+// v0.1.55: The settings of Files
 // v0.0.14: Initial release
 
 namespace chrono_text {
@@ -100,7 +101,7 @@ bool looksLikeUtf16Le(const QByteArray &bytes)
 
 } // namespace
 
-QString detectEncoding(const QByteArray &bytes)
+QString detectEncoding(const QByteArray &bytes, const DecodeRules &rules)
 {
     if (const QString bom = encodingOfBom(bytes); !bom.isEmpty())
         return bom;
@@ -108,25 +109,25 @@ QString detectEncoding(const QByteArray &bytes)
         return declared;
     const bool hasZeroBytes = bytes.contains('\0');
     if (isAscii(bytes) && !hasZeroBytes)
-        return encodings::utf8;  // plain ASCII and an empty file: the default "apply to opened ANSI files"
+        return rules.asciiIsUtf8 || bytes.isEmpty() ? encodings::utf8 : encodings::ansi;
     // Valid UTF-8 with other characters than ASCII is UTF-8: bytes of another character set almost never form valid
     // UTF-8, while uchardet misreads short UTF-8 text (two bytes of it were taken for OEM 855).
     if (!hasZeroBytes && isValidUtf8(bytes))
         return encodings::utf8;
     // A guess of UTF-8 for text with zero bytes is UTF-16 without a BOM taken for ASCII: the next rule decides it.
-    if (const QString guessed = guessedCharacterSet(bytes); !guessed.isEmpty() && !(hasZeroBytes && guessed == encodings::utf8))
+    if (const QString guessed = rules.detectsCharacterSet ? guessedCharacterSet(bytes) : QString(); !guessed.isEmpty() && !(hasZeroBytes && guessed == encodings::utf8))
         return guessed;
-    if (looksLikeUtf16Le(bytes))
+    if (rules.detectsCharacterSet && looksLikeUtf16Le(bytes))
         return encodings::utf16Le;
     if (isValidUtf8(bytes))
         return encodings::utf8;
     return encodings::ansi;
 }
 
-DecodedFile decodeFile(const QByteArray &bytes)
+DecodedFile decodeFile(const QByteArray &bytes, const DecodeRules &rules)
 {
     DecodedFile file;
-    file.encoding = detectEncoding(bytes);
+    file.encoding = detectEncoding(bytes, rules);
     const qsizetype markLength = encodings::byteOrderMark(file.encoding).size();
     file.text = encodings::toUtf8(bytes.mid(markLength), file.encoding);
     return file;

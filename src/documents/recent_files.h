@@ -24,9 +24,10 @@
 class QSettings;
 
 // --- Version ------------------------------------------------------------
-// recent_files.h 0.0.12
+// recent_files.h 0.1.55
 
 // --- Version history ----------------------------------------------------
+// v0.1.55: How many files; a check whether they exist
 // v0.0.12: Initial release
 
 namespace chrono_text {
@@ -37,11 +38,14 @@ class RecentFiles : public QObject
     Q_OBJECT
 
 public:
-    static constexpr int mostFiles = 10;
-
     explicit RecentFiles(QSettings *settings, QObject *parent = nullptr);
 
     QStringList paths() const;
+    // How many are shown. More are remembered until keepMost(), so that a lower number can be taken back.
+    void setMost(int most);
+    void keepMost(int most);
+    // Forgets the files that don't exist.
+    void removeMissing();
     // A closed file goes to the top; once in the list.
     void add(const QString &path);
     // An opened file leaves the list.
@@ -56,6 +60,8 @@ private:
 
     QSettings *m_settings;
     QStringList m_paths;
+    int m_most = 10;
+    int m_keptMost = 10;
 };
 
 } // namespace chrono_text

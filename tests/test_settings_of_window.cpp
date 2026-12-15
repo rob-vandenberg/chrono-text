@@ -54,9 +54,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_settings_of_window.cpp 0.1.54
+// test_settings_of_window.cpp 0.1.55
 
 // --- Version history ----------------------------------------------------
+// v0.1.55: The section Files
 // v0.1.54: Initial release
 
 using namespace chrono_text;
@@ -213,7 +214,7 @@ void TestSettingsOfWindow::thePagesStandUnderWindow()
     QCOMPARE(window->section(12)->title(), QString("Window"));
     QCOMPARE(window->section(13)->title(), QString("Tabs"));
     QCOMPARE(window->section(14)->title(), QString("Toolbar and menus"));
-    QCOMPARE(window->section(15)->title(), QString("Search"));
+    QCOMPARE(window->section(15)->title(), QString("Files"));
     const auto headings = [window](int section) {
         QStringList all;
         for (int group = 0; group < window->section(section)->groupCount(); ++group)

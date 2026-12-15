@@ -289,3 +289,9 @@ text, and the button under the rows is called Add Shortcut. Two tests still expe
 The section Window of Settings: how the tabs look, their buttons, what closes a tab, the status bar and the title bar. By default only the active tab
 and the one under the mouse show their buttons. A window no longer opens a title bar higher at every opening on X11: its place was given as
 that of its content.
+
+## 0.1.55 (15 December 2026)
+
+The section Files of Settings: what comes back at the start, where Open and Save start, watching files, the encoding, Save All, how a new file starts,
+and the recent files. Copies of unsaved texts are written whatever the settings, so that a crash never loses them. Save All asks first, as the
+reference program does. Log out was tried with a session manager made for it, on a private X11 screen: one question, and Cancel stops it.

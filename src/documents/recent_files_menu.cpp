@@ -27,12 +27,16 @@
 #include <QAction>
 #include <QCoreApplication>
 #include <QKeySequence>
+#include <QFileInfo>
 #include <QMenu>
 
+#include <algorithm>
+
 // --- Version ------------------------------------------------------------
-// recent_files_menu.cpp 0.0.31
+// recent_files_menu.cpp 0.1.55
 
 // --- Version history ----------------------------------------------------
+// v0.1.55: In a submenu, and how the files are shown
 // v0.0.31: Marks the items that work, for the Keyboard shortcuts section
 // v0.0.12: Initial release
 
@@ -43,8 +47,8 @@ namespace {
 QString entryText(int number, QString path)
 {
     path.replace(QLatin1Char('&'), QStringLiteral("&&"));  // a "&" in the path is shown, never a mnemonic
-    // "&1:" to "&9:", then "1&0:": the underlined digit is the mnemonic.
-    const QString label = number < 10 ? QStringLiteral("&%1:").arg(number) : QStringLiteral("1&0:");
+    // "&1:" to "&9:", then "1&0:": the underlined digit is the mnemonic. The entries above ten have none.
+    const QString label = number < 10 ? QStringLiteral("&%1:").arg(number) : number == 10 ? QStringLiteral("1&0:") : QStringLiteral("%1:").arg(number);
     return label + QLatin1Char(' ') + path;
 }
 
@@ -53,6 +57,7 @@ QString entryText(int number, QString path)
 RecentFilesMenu::RecentFilesMenu(QMenu *fileMenu, QAction *before, RecentFiles *recent, FileCommands *files)
     : QObject(fileMenu)
     , m_menu(fileMenu)
+    , m_submenu(new QMenu(fileMenu))
     , m_before(before)
     , m_recent(recent)
     , m_files(files)
@@ -73,6 +78,7 @@ RecentFilesMenu::RecentFilesMenu(QMenu *fileMenu, QAction *before, RecentFiles *
         m_restore->setText(QCoreApplication::translate("Menu", "Restore Recent Closed File"));
         m_openAll->setText(QCoreApplication::translate("Menu", "Open All Recent Files"));
         m_empty->setText(QCoreApplication::translate("Menu", "Empty Recent Files List"));
+        m_submenu->setTitle(QCoreApplication::translate("Menu", "Recent Files"));
     });
     connect(m_restore, &QAction::triggered, this, [this] {
         if (!m_recent->paths().isEmpty())
@@ -85,6 +91,62 @@ RecentFilesMenu::RecentFilesMenu(QMenu *fileMenu, QAction *before, RecentFiles *
     connect(m_empty, &QAction::triggered, m_recent, &RecentFiles::clear);
     connect(m_recent, &RecentFiles::changed, this, &RecentFilesMenu::rebuild);
     rebuild();
+}
+
+void RecentFilesMenu::setLook(bool hasSubmenu, FileSettings::RecentShown shown, int length)
+{
+    if (hasSubmenu == m_hasSubmenu && shown == m_shown && length == m_length)
+        return;
+    const bool isMoved = hasSubmenu != m_hasSubmenu;
+    m_hasSubmenu = hasSubmenu;
+    m_shown = shown;
+    m_length = length;
+    if (isMoved)
+        place();
+    rebuild();
+}
+
+// The commands keep their keys: these belong to the action, wherever it stands.
+void RecentFilesMenu::place()
+{
+    const QList<QAction *> commands{m_separatorAfterEntries, m_restore, m_openAll, m_empty};
+    for (QAction *command : commands)
+        (m_hasSubmenu ? m_menu : m_submenu)->removeAction(command);
+    if (m_hasSubmenu) {
+        m_submenu->addActions(commands);
+        m_menu->insertMenu(m_separatorAfterCommands, m_submenu);
+    } else {
+        m_menu->removeAction(m_submenu->menuAction());
+        m_menu->insertActions(m_separatorAfterCommands, commands);
+    }
+}
+
+QString RecentFilesMenu::shownPath(const QString &path) const
+{
+    switch (m_shown) {
+    case FileSettings::RecentShown::FileName:
+        return QFileInfo(path).fileName();
+    case FileSettings::RecentShown::Shortened:
+        return shortened(path, m_length);
+    case FileSettings::RecentShown::FullPath:
+        break;
+    }
+    return path;
+}
+
+QString RecentFilesMenu::shortened(const QString &path, int length)
+{
+    const QString dots = QStringLiteral("...");
+    const QString name = QFileInfo(path).fileName();
+    if (path.size() <= length)
+        return path;
+    const qsizetype besideDots = length - dots.size();
+    if (name.size() <= besideDots)
+        return dots + path.right(besideDots);
+    if (name.size() <= length)
+        return name;
+    const qsizetype room = std::max<qsizetype>(besideDots, 1);
+    return name.left(room - room / 2) + dots + name.right(room / 2);
 }
 
 QStringList RecentFilesMenu::entryTexts() const
@@ -115,17 +177,20 @@ void RecentFilesMenu::rebuild()
     // An entry may be rebuilt away while its own click is being handled: it leaves the menu now and goes later.
     for (QAction *entry : m_entries) {
         m_menu->removeAction(entry);
+        m_submenu->removeAction(entry);
         entry->deleteLater();
     }
     m_entries.clear();
+    QMenu *menu = m_hasSubmenu ? m_submenu : m_menu;
     const QStringList paths = m_recent->paths();
     for (int index = 0; index < paths.size(); ++index) {
-        auto *entry = new QAction(entryText(index + 1, paths[index]), m_menu);
+        auto *entry = new QAction(entryText(index + 1, shownPath(paths[index])), menu);
         connect(entry, &QAction::triggered, this, [this, path = paths[index]] { m_files->openPath(path); });
-        m_menu->insertAction(m_separatorAfterEntries, entry);
+        menu->insertAction(m_separatorAfterEntries, entry);
         m_entries.push_back(entry);
     }
     const bool shown = !paths.isEmpty();
+    m_submenu->menuAction()->setVisible(shown);
     for (QAction *part : {m_separatorAfterEntries, m_restore, m_openAll, m_empty, m_separatorAfterCommands})
         part->setVisible(shown);
 }

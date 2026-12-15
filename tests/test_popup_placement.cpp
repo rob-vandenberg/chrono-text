@@ -49,9 +49,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_popup_placement.cpp 0.1.54
+// test_popup_placement.cpp 0.1.55
 
 // --- Version history ----------------------------------------------------
+// v0.1.55: The section Files
 // v0.1.54: The section Window
 // v0.1.48: Initial release
 
@@ -517,7 +518,7 @@ void TestPopupPlacement::theListsOfTheProgram()
     m_window->actionFor(Command::Preferences)->trigger();
     CSettingsWindow *settings = m_preferences->window();
     QVERIFY(settings != nullptr);
-    for (int section = 0; settings->section(section) != nullptr && section < 16; ++section) {
+    for (int section = 0; settings->section(section) != nullptr && section < 23; ++section) {
         settings->setCurrentSection(section);
         QCoreApplication::processEvents();
         checkAll(settings);
