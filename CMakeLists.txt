@@ -1,10 +1,11 @@
 cmake_minimum_required(VERSION 3.16)
-project(chrono-text VERSION 0.1.50 LANGUAGES CXX)
+project(chrono-text VERSION 0.1.51 LANGUAGES CXX)
 
 # --- Version ------------------------------------------------------------
-# CMakeLists.txt 0.1.50
+# CMakeLists.txt 0.1.51
 
 # --- Version history ----------------------------------------------------
+# v0.1.51: The version only
 # v0.1.50: Regular expressions, with Boost.Regex from third_party
 # v0.1.49: Replace
 # v0.1.48: Menus and lists open inside the window

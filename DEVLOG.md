@@ -267,3 +267,7 @@ Regular expressions in Find, Count, the background and every replace button, wit
 questions about letters are answered by Qt, so that every alphabet works without another library. An expression that never ends is
 stopped by a clock. Replace All changes the text only after every match was found. Without Wrap around, Count and Replace All
 include a selected match, and a text that is too long for a field gives a warning.
+
+## 0.1.51 (15 December 2026)
+
+The replacement of a regular expression has the full format of Boost, with groups and conditions, as the reference program.

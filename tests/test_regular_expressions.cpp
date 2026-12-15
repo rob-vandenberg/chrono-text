@@ -48,9 +48,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_regular_expressions.cpp 0.1.50
+// test_regular_expressions.cpp 0.1.51
 
 // --- Version history ----------------------------------------------------
+// v0.1.51: Groups and conditions in the replacement
 // v0.1.50: Initial release
 
 using namespace chrono_text;
@@ -78,6 +79,7 @@ private slots:
     void replaceAll_data();
     void replaceAll();
     void replacingOneByOne();
+    void aConditionWithEveryButton();
     void replacingEmptyMatchesOneByOne();
     void inASelection();
     void theEncodingCounts();
@@ -350,7 +352,28 @@ void TestRegularExpressions::replaceAll_data()
     row("a named group", "één twee", "(?<first>\\w+) (?<second>\\w+)", "$+{second}, $+{first}", "twee, één", 1);
     row("capitals and small letters", "élan VITAL", "(\\w)(\\w*) (\\w+)", "\\u$1$2 \\U$2\\E \\L$3\\E \\l$3", "Élan LAN vital vITAL", 1);
     row("signs", "a;b", ";", "\\t\\r\\n\\x{20AC}", "a\t\r\n€b", 1);
-    row("not a code", "a", "a", "(x) & :", "(x) & :", 1);
+    row("not a code", "a", "a", "& : [x] {y}", "& : [x] {y}", 1);
+    // Groups and conditions; `(a)|(b)` finds an a or a b, so that one of the two groups is always empty.
+    row("a group isn't put in", "a", "a", "(x) (y)", "x y", 1);
+    row("signs of a group as they are", "a", "a", "\\(x\\) y\\?1\\:z", "(x) y?1:z", 1);
+    row("a condition", "ab", "(a)|(b)", "?1yes:no", "yesno", 2);
+    row("a condition up to its group", "ab", "(a)|(b)", "<(?1yes:no)>", "<yes><no>", 2);
+    row("a condition without a second part", "ab", "(a)|(b)", "<(?1yes)>", "<yes><>", 2);
+    row("a condition on a number in braces", "ab", "(a)|(b)", "(?{1}1:2)", "12", 2);
+    row("a condition on a name", "ab", "(?<first>a)|(b)", "(?{first}yes:no)", "yesno", 2);
+    row("codes in a condition", "ab", "(a)|(b)", "(?2[$2]:$1\\:)", "a:[b]", 2);
+    row("a condition in a condition", "abc", "(a)|(b)|c", "(?1one:(?2two:three))", "onetwothree", 3);
+    row("groups in a condition", "ab", "(a)|(b)", "(?1(x)(y):((z)))!", "xy!z!", 2);
+    row("an unfinished group", "ab", "a", "(x", "xb", 1);
+    row("only the begin of a group", "ab", "a", "(", "b", 1);
+    row("only the end of a group", "ab", "a", "x)y", "xb", 1);
+    row("an unfinished condition", "ab", "(a)|(b)", "?1yes", "yes", 2);
+    row("an unfinished condition in a group", "ab", "(a)|(b)", "<(?1yes:no", "<yes<no", 2);
+    row("a condition without parts", "ab", "(a)|(b)", "<?1", "<<", 2);
+    row("an unfinished name", "ab", "(?<first>a)", "?{first", "?{firstb", 1);
+    row("a name that isn't there", "ab", "a", "?{other}x", "?{other}xb", 1);
+    row("a question mark alone", "ab", "a", "why?", "why?b", 1);
+    row("groups in each other", "ab", "a", QString(30, '(') + "x" + QString(30, ')'), "xb", 1);
     row("nothing instead", "a1b22", "\\d+", "", "ab", 2);
     row("in front of every line", "one\r\ntwo\n\nthree", "^", "> ", "> one\r\n> two\n> \n> three", 4);
     row("behind every line", "one\r\ntwo\n\nthree\r\n", "$", ";", "one;\r\ntwo;\n;\nthree;\r\n;", 5);
@@ -418,6 +441,39 @@ void TestRegularExpressions::replacingOneByOne()
     QCOMPARE(selected(), (Range{3, 4}));
     press("Replace");
     QCOMPARE(text(), QByteArray("ab xc"));
+}
+
+void TestRegularExpressions::aConditionWithEveryButton()
+{
+    const QByteArray before = "ab";
+    write(before);
+    open("(a)|(b)", "(?1yes:no)");
+    press("Replace");
+    press("Replace");
+    QCOMPARE(text(), QByteArray("yesb"));
+    press("Replace");
+    QCOMPARE(text(), QByteArray("yesno"));
+    ask(SCI_UNDO);
+    ask(SCI_UNDO);
+    QCOMPARE(text(), before);
+    press("Replace All in All Opened Documents");
+    QCOMPARE(text(), QByteArray("yesno"));
+    checkUndo(before);
+    // Deeper than about a hundred the library takes the signs as they are; it comes to an end and Undo works.
+    field("findWhat")->setText("a");
+    field("replaceWith")->setText(QString("(?1").repeated(10000) + "x");
+    press("Replace All");
+    QVERIFY(text().endsWith("b") && text() != before);
+    checkUndo(before);
+    field("replaceWith")->setText("(?1yes:no)");
+    // In the other modes these signs are ordinary ones.
+    field("findWhat")->setText("a");
+    for (const char *mode : {"Normal", "Extended (\\n, \\r, \\t, \\0, \\x...)"}) {
+        button<QRadioButton>(mode)->setChecked(true);
+        press("Replace All");
+        QCOMPARE(text(), QByteArray("(?1yes:no)b"));
+        checkUndo(before);
+    }
 }
 
 void TestRegularExpressions::replacingEmptyMatchesOneByOne()

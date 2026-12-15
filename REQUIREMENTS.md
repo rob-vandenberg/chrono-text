@@ -481,7 +481,9 @@ to 4), and the owner's decisions.
 2. It only searches forward: Find Previous and Shift+Enter show a message box that says why. Backward direction and Match whole word only
    are grey and don't count.
 3. "Replace with" knows `$1` to `$9`, `${10}`, `$&`, `\1`, `$+{name}`, `\n`, `\r`, `\t`, `\x{20AC}`, and `\U`, `\L`, `\u`, `\l` and `\E` for
-   capitals and small letters.
+   capitals and small letters. It is the full format of Boost: `( )` group and are not put in; `?1yes:no`, `(?1yes:no)` and
+   `(?{name}yes:no)` put in one text when the group matched and the other when it did not; `\(`, `\)`, `\?` and `\:` are the signs
+   themselves. An unfinished group or condition ends with the text. In Normal and Extended all of these are ordinary characters.
 4. An expression can match a place without text, such as `^`. Find Next puts the caret there with the tip "zero length match", and goes on
    behind it the next time. Directly behind a match, and inside a line ending of two characters, such a place doesn't count: `.*`
    matches each line once.

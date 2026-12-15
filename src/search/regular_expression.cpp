@@ -32,9 +32,10 @@
 #include <iterator>
 
 // --- Version ------------------------------------------------------------
-// regular_expression.cpp 0.1.50
+// regular_expression.cpp 0.1.51
 
 // --- Version history ----------------------------------------------------
+// v0.1.51: Groups and conditions in the replacement
 // v0.1.50: Initial release
 
 namespace chrono_text {
@@ -151,7 +152,7 @@ std::optional<RegularExpression::Match> RegularExpression::find(const TextPart &
         match.range = {text.part.start + (found[0].first.place() - text.bytes), text.part.start + (found[0].second.place() - text.bytes)};
         if (replacement != nullptr) {
             std::u32string characters;
-            found.format(std::back_inserter(characters), *replacement, constants::format_perl, m_compiled->expression);
+            found.format(std::back_inserter(characters), *replacement, constants::format_all, m_compiled->expression);
             match.replacement = utf8(characters);
         }
         return match;
