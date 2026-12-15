@@ -145,3 +145,6 @@ C++20, Qt 6 Widgets, built with CMake.
     Scintilla's indicator 28, and searches no more than the part on the screen. `HistoryField` is a field with its last
     texts, `ResultLine` the bottom line of the window. `SearchOptions` and `FindSettings` are kept in the settings under `search/`; the page
     is `src/settings_pages/search_page.*`.
+42. `StatusBarSections` places the fields of the status bar, leaves out those switched off, and tells which one was clicked.
+    `StatusBarMenu` (`src/documents/status_bar_menu.*`) holds the tick boxes and keeps them in the settings under
+    `status-bar/`. `DocumentStatusBar` opens the menus of the menu bar itself, which the main window gives it, for a click.

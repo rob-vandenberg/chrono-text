@@ -1,3 +1,9 @@
+#include "documents/encoding_menu.h"
+#include "documents/language_menu.h"
+#include "documents/line_ending_menu.h"
+#include "documents/status_bar_menu.h"
+#include "menu_table.h"
+#include "search/finder.h"
 #include "documents/document.h"
 #include "documents/document_status_bar.h"
 #include "documents/document_tabs.h"
@@ -15,14 +21,19 @@
 #include <QLocale>
 #include <QTemporaryDir>
 #include <QTranslator>
+#include <QAction>
+#include <QContextMenuEvent>
+#include <QSettings>
+#include <QStatusBar>
 #include <QtTest>
 
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_status_bar.cpp 0.1.43
+// test_status_bar.cpp 0.1.46
 
 // --- Version history ----------------------------------------------------
+// v0.1.46: The tick boxes, and clicking the sections
 // v0.1.43: The lines in a stronger color; the column of a caret past the end of its line
 // v0.0.42: The lines between the sections
 // v0.0.41: Equal shares; the short form of the encoding; a change of language
@@ -74,6 +85,13 @@ private slots:
     void theEncodingLosesItsExplanation();
     void aChangeOfLanguageIsMeasuredAgain();
     void aLineStandsBetweenTheSections();
+    void aRightClickOpensTheSixTickBoxes();
+    void withAllSixOffTheBarStays();
+    void findNextShowsItsResultWithEveryBoxOff();
+    void theTextsFitWithEveryCombinationOfBoxes();
+    void theBoxesAreKeptForTheNextStart();
+    void aClickOpensTheMenuOfTheMenuBar();
+    void aClickOnTheEditModeChangesIt();
     void theSectionsNeverOverlap_data();
     void theSectionsNeverOverlap();
     void roomIsGivenUpInOrder();
@@ -93,6 +111,22 @@ private:
     ScintillaEditBase *area() const { return m_window->textArea(); }
     void type(const char *text) { area()->send(SCI_ADDTEXT, qstrlen(text), reinterpret_cast<Scintilla::sptr_t>(text)); }
 
+    // A right click there, as Qt reports it.
+    static StatusBarMenu *openBoxes(QWidget *place)
+    {
+        const QPoint middle = place->rect().center();
+        QContextMenuEvent event(QContextMenuEvent::Mouse, middle, place->mapToGlobal(middle));
+        QApplication::sendEvent(place, &event);
+        return place->window()->findChild<StatusBarMenu *>();
+    }
+    static void click(QMenu *menu, int index) { QTest::mouseClick(menu, Qt::LeftButton, {}, menu->actionGeometry(menu->actions()[index]).center()); }
+    // The box of the menu, in its order.
+    bool isOn(int index) const
+    {
+        constexpr Sections::Section order[] = {Sections::Language, Sections::Size, Sections::Position, Sections::LineEnding, Sections::Encoding, Sections::TypingMode};
+        return sections()->isSwitchedOn(order[index]);
+    }
+    void clickOn(Sections::Section section) const { QTest::mouseClick(sections(), Qt::LeftButton, {}, sections()->label(section)->geometry().center()); }
     StatusBarSections *sections() const { return m_window->findChild<StatusBarSections *>(); }
     QString shown(Sections::Section section) const
     {
@@ -510,7 +544,7 @@ void TestStatusBar::onlyAShortenedSectionHasATooltip()
 {
     const auto tip = [this](Sections::Section section) { return sections()->label(section)->toolTip(); };
     setWidth(1200);
-    for (int section = 0; section < Sections::sectionCount; ++section)
+    for (int section = 0; section < Sections::TypingMode; ++section)  // the edit mode always has its own
         QCOMPARE(tip(static_cast<Sections::Section>(section)), QString());
     type("\n");
     area()->repaint();
@@ -563,6 +597,200 @@ void TestStatusBar::aLineStandsBetweenTheSections()
             }
         }
     }
+}
+
+void TestStatusBar::aRightClickOpensTheSixTickBoxes()
+{
+    StatusBarMenu *menu = openBoxes(m_window->statusBar());
+    QStringList texts;
+    for (const QAction *action : menu->actions()) {
+        texts << action->text();
+        QVERIFY(action->isChecked());
+    }
+    QCOMPARE(texts, QStringList({"Text type", "Length", "Position", "Line endings", "Encoding", "Edit mode"}));
+    for (int index = 0; index < Sections::sectionCount; ++index) {
+        click(menu, index);
+        QVERIFY(menu->isVisible());  // it stays open
+        QVERIFY(!isOn(index));
+        QVERIFY(!menu->actions()[index]->isChecked());
+    }
+    menu->setActiveAction(menu->actions()[2]);
+    QTest::keyClick(menu, Qt::Key_Space);
+    QVERIFY(menu->isVisible() && isOn(2));
+    QTest::keyClick(menu, Qt::Key_Return);
+    QVERIFY(menu->isVisible() && !isOn(2));
+    QTest::keyClick(menu, Qt::Key_Escape);
+    QVERIFY(!menu->isVisible());
+    openBoxes(sections());
+    QVERIFY(menu->isVisible());
+    QTest::mouseClick(menu, Qt::LeftButton, {}, QPoint(-50, -50));  // elsewhere
+    QVERIFY(!menu->isVisible());
+}
+
+void TestStatusBar::withAllSixOffTheBarStays()
+{
+    for (const int scale : {200, 150, 125, 100}) {
+        setProgramScale(scale);
+        QCoreApplication::processEvents();
+        QCOMPARE(sections()->sizeHint().height(), sections()->label(Sections::Position)->sizeHint().height());
+        QTRY_COMPARE(sections()->height(), sections()->sizeHint().height());
+    }
+    area()->setFocus();
+    const int height = m_window->statusBar()->height();
+    const int before = sections()->height();
+    StatusBarMenu *menu = openBoxes(m_window->statusBar());
+    for (int index = 0; index < Sections::sectionCount; ++index)
+        click(menu, index);
+    menu->close();
+    QCoreApplication::processEvents();
+    for (const int width : {1200, 320}) {
+        setWidth(width);
+        type("abc");
+        area()->repaint();
+        for (int index = 0; index < Sections::sectionCount; ++index)
+            QVERIFY(!sections()->label(static_cast<Sections::Section>(index))->isVisible());
+        QVERIFY(sections()->lines().isEmpty());
+        QCOMPARE(m_window->statusBar()->height(), height);
+        QCOMPARE(sections()->height(), before);
+    }
+    // A message shows all the same.
+    m_window->statusBar()->showMessage("a result", 5000);
+    QCOMPARE(m_window->statusBar()->currentMessage(), QString("a result"));
+    QVERIFY(!sections()->isVisible());
+    QCOMPARE(m_window->statusBar()->height(), height);
+    menu = openBoxes(m_window->statusBar());  // also above a message
+    click(menu, 5);
+    menu->close();
+    m_window->statusBar()->clearMessage();
+    QCOMPARE(shown(Sections::TypingMode), QString("INS"));
+}
+
+void TestStatusBar::findNextShowsItsResultWithEveryBoxOff()
+{
+    for (int index = 0; index < Sections::sectionCount; ++index)
+        sections()->setSwitchedOn(static_cast<Sections::Section>(index), false);
+    type("cat");
+    area()->send(SCI_SETSEL, 0, 3);
+    m_window->actionFor(Command::Find)->trigger();
+    m_window->finder()->window()->reject();
+    m_window->actionFor(Command::FindNext)->trigger();
+    QCOMPARE(m_window->statusBar()->currentMessage(), QString("Find: Reached document end, first occurrence from the top found."));
+}
+
+void TestStatusBar::theTextsFitWithEveryCombinationOfBoxes()
+{
+    type(QByteArray(1500, 'x').constData());
+    sections()->setText(Sections::Encoding, "OEM 860 : Portuguese", "OEM 860");
+    constexpr int combinations = 1 << Sections::sectionCount;
+    for (int combination = 0; combination < combinations; ++combination) {
+        int boxes = 0;
+        for (int index = 0; index < Sections::sectionCount; ++index) {
+            const bool isShown = (combination >> index & 1) != 0;
+            sections()->setSwitchedOn(static_cast<Sections::Section>(index), isShown);
+            boxes += isShown ? 1 : 0;
+        }
+        for (int width = 1000; width >= 320; width -= 40) {
+            setWidth(width);
+            int right = -1;
+            int visible = 0;
+            for (int index = 0; index < Sections::sectionCount; ++index) {
+                const QLabel *label = sections()->label(static_cast<Sections::Section>(index));
+                if (!label->isVisible())
+                    continue;
+                ++visible;
+                QVERIFY((combination >> index & 1) != 0);  // never comes back by itself
+                QCOMPARE(label->x(), right < 0 ? 0 : right + 7);
+                QVERIFY(label->fontMetrics().horizontalAdvance(label->text()) <= label->width());
+                right = label->geometry().right();
+            }
+            if (width == 1000)
+                QCOMPARE(visible, boxes);
+            if (visible > 0 && visible == boxes && width == 1000)
+                QCOMPARE(right + 1, sections()->width());  // the room is divided again
+            QCOMPARE(sections()->lines().size(), std::max(0, visible - 1));
+        }
+    }
+}
+
+void TestStatusBar::theBoxesAreKeptForTheNextStart()
+{
+    const QString file = m_folder->filePath("settings.conf");
+    {
+        QSettings settings(file, QSettings::IniFormat);
+        MainWindow window(&settings);
+        window.show();
+        openBoxes(window.statusBar());
+        auto *menu = window.findChild<StatusBarMenu *>();
+        click(menu, 1);
+        click(menu, 4);
+        menu->close();
+    }
+    QSettings settings(file, QSettings::IniFormat);
+    MainWindow window(&settings);
+    const auto *kept = window.findChild<StatusBarSections *>();
+    for (int index = 0; index < Sections::sectionCount; ++index)
+        QCOMPARE(kept->isSwitchedOn(static_cast<Sections::Section>(index)), index != static_cast<int>(Sections::Size) && index != static_cast<int>(Sections::Encoding));
+    settings.clear();  // as a factory reset does
+    MainWindow fresh(&settings);
+    for (int index = 0; index < Sections::sectionCount; ++index)
+        QVERIFY(fresh.findChild<StatusBarSections *>()->isSwitchedOn(static_cast<Sections::Section>(index)));
+}
+
+void TestStatusBar::aClickOpensTheMenuOfTheMenuBar()
+{
+    setWidth(1000);
+    const std::pair<Sections::Section, QMenu *> menus[] = {{Sections::Language, m_window->languageMenuItems()->menu()},
+                                                           {Sections::LineEnding, m_window->lineEndingMenuItems()->menu()},
+                                                           {Sections::Encoding, m_window->encodingMenuItems()->menu()}};
+    for (const auto &[section, menu] : menus) {
+        QVERIFY(menu != nullptr);
+        clickOn(section);
+        QVERIFY(menu->isVisible());
+        QCOMPARE(QApplication::activePopupWidget(), menu);
+        // The second half of a double click changes nothing.
+        const QPoint mouse = sections()->mapToGlobal(sections()->label(section)->geometry().center());
+        QTest::mousePress(menu, Qt::LeftButton, {}, menu->mapFromGlobal(mouse));
+        QTest::mouseRelease(menu, Qt::LeftButton, {}, menu->mapFromGlobal(mouse));
+        QVERIFY(menu->isVisible());
+        QTest::keyClick(menu, Qt::Key_Escape);
+        QVERIFY(!menu->isVisible());
+    }
+    QCOMPARE(m_window->lineEndingMenuItems()->menu()->actions().size(), 3);
+    QVERIFY(!m_window->lineEndingMenuItems()->convertAction(SC_EOL_LF)->isEnabled());  // the mark of the present one
+    clickOn(Sections::LineEnding);
+    m_window->lineEndingMenuItems()->convertAction(SC_EOL_CRLF)->trigger();
+    QCOMPARE(fields()[3], QString("Windows (CR LF)"));
+    m_window->lineEndingMenuItems()->menu()->close();
+    for (const auto section : {Sections::Size, Sections::Position}) {
+        clickOn(section);
+        QVERIFY(QApplication::activePopupWidget() == nullptr);
+    }
+}
+
+void TestStatusBar::aClickOnTheEditModeChangesIt()
+{
+    area()->setFocus();
+    const QLabel *mode = sections()->label(Sections::TypingMode);
+    QCOMPARE(mode->toolTip(), QString("Insert: typing moves the text behind it. Click or press Insert to change."));
+    clickOn(Sections::TypingMode);
+    QCOMPARE(shown(Sections::TypingMode), QString("OVR"));
+    QCOMPARE(mode->toolTip(), QString("Overtype: typing replaces the text behind it. Click or press Insert to change."));
+    QVERIFY(area()->hasFocus());
+    type("ab");
+    area()->send(SCI_GOTOPOS, 0);
+    QTest::keyClicks(area(), "X");
+    QCOMPARE(area()->send(SCI_GETLENGTH), 2);  // typed over the "a"
+    clickOn(Sections::TypingMode);
+    QCOMPARE(shown(Sections::TypingMode), QString("INS"));
+    // A double click counts as one.
+    const QPoint place = mode->geometry().center();
+    QTest::mouseClick(sections(), Qt::LeftButton, {}, place);
+    QTest::mouseDClick(sections(), Qt::LeftButton, {}, place);
+    QTest::mouseRelease(sections(), Qt::LeftButton, {}, place);
+    QCOMPARE(shown(Sections::TypingMode), QString("OVR"));
+    // A right click changes nothing.
+    QTest::mouseClick(sections(), Qt::RightButton, {}, place);
+    QCOMPARE(shown(Sections::TypingMode), QString("OVR"));
 }
 
 QTEST_MAIN(TestStatusBar)

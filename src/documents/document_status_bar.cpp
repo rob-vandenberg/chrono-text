@@ -21,23 +21,27 @@
 #include "documents/document.h"
 #include "documents/document_tabs.h"
 #include "documents/languages.h"
-#include "documents/status_bar_sections.h"
+#include "documents/status_bar_menu.h"
 
 #include <ScintillaEditBase.h>
 #include <Scintilla.h>
 
-#include <QCoreApplication>
-#include <QEvent>
+#include <QApplication>
+#include <QContextMenuEvent>
+#include <QElapsedTimer>
 #include <QKeyEvent>
+#include <QMenu>
+#include <QMouseEvent>
 #include <QRegularExpression>
 #include <QStatusBar>
 
 #include <functional>
 
 // --- Version ------------------------------------------------------------
-// document_status_bar.cpp 0.1.43
+// document_status_bar.cpp 0.1.46
 
 // --- Version history ----------------------------------------------------
+// v0.1.46: A menu of its sections, and what a click on one does
 // v0.1.43: Its numbers follow the Localization settings; the column of a caret past the end of its line
 // v0.0.41: Follows a change of language; the short form of the encoding
 // v0.0.39: The sections never overlap; their short forms
@@ -79,13 +83,50 @@ private:
     std::function<void()> m_changed;
 };
 
+// A menu opens with the first click of a double click. The second one then belongs to neither the menu nor what lies beside
+// it: it is taken away, or it would close the menu or choose something. Lives until the menu closes.
+class SecondClick : public QObject
+{
+public:
+    SecondClick(QMenu *menu, const QPoint &first)
+        : QObject(menu)
+        , m_first(first)
+    {
+        m_sinceFirst.start();
+        menu->installEventFilter(this);
+        connect(menu, &QMenu::aboutToHide, this, &QObject::deleteLater);
+    }
+
+protected:
+    bool eventFilter(QObject *watched, QEvent *event) override
+    {
+        const bool isPress = event->type() == QEvent::MouseButtonPress || event->type() == QEvent::MouseButtonDblClick;
+        if (isPress) {
+            const QPoint distance = static_cast<QMouseEvent *>(event)->globalPosition().toPoint() - m_first;
+            m_isSecond = !m_sinceFirst.hasExpired(QApplication::doubleClickInterval())
+                         && distance.manhattanLength() < QApplication::startDragDistance();
+        }
+        if (m_isSecond && (isPress || event->type() == QEvent::MouseButtonRelease))
+            return true;
+        return QObject::eventFilter(watched, event);
+    }
+
+private:
+    QPoint m_first;
+    QElapsedTimer m_sinceFirst;
+    bool m_isSecond = false;
+};
+
 } // namespace
 
-DocumentStatusBar::DocumentStatusBar(QStatusBar *statusBar, DocumentTabs *tabs)
+DocumentStatusBar::DocumentStatusBar(QStatusBar *statusBar, DocumentTabs *tabs, QSettings *settings)
     : QObject(statusBar)
     , m_tabs(tabs)
     , m_sections(new StatusBarSections(statusBar))
+    , m_boxes(new StatusBarMenu(m_sections, settings))
 {
+    statusBar->installEventFilter(this);
+    connect(m_sections, &StatusBarSections::clicked, this, &DocumentStatusBar::sectionClicked);
     statusBar->addWidget(m_sections, 1);
     m_sections->installEventFilter(this);
     connect(m_tabs, &DocumentTabs::currentChanged, this, &DocumentStatusBar::follow);
@@ -103,6 +144,11 @@ bool DocumentStatusBar::eventFilter(QObject *watched, QEvent *event)
 {
     if (watched == m_sections && event->type() == QEvent::LanguageChange && m_document != nullptr)
         showAll();
+    // Anywhere on the bar: what a section doesn't take comes here.
+    if (watched == parent() && event->type() == QEvent::ContextMenu) {
+        m_boxes->popup(static_cast<QContextMenuEvent *>(event)->globalPos());
+        return true;
+    }
     return QObject::eventFilter(watched, event);
 }
 
@@ -278,8 +324,25 @@ void DocumentStatusBar::showEncoding()
 
 void DocumentStatusBar::showTypingMode()
 {
-    if (m_document != nullptr)
-        m_sections->setText(Sections::TypingMode, m_document->textArea()->send(SCI_GETOVERTYPE) != 0 ? translated("OVR") : translated("INS"));
+    if (m_document == nullptr)
+        return;
+    const bool isOver = m_document->textArea()->send(SCI_GETOVERTYPE) != 0;
+    m_sections->setText(Sections::TypingMode, isOver ? translated("OVR") : translated("INS"));
+    m_sections->setHelp(Sections::TypingMode,
+                        isOver ? translated("Overtype: typing replaces the text behind it. Click or press Insert to change.")
+                               : translated("Insert: typing moves the text behind it. Click or press Insert to change."));
+}
+
+void DocumentStatusBar::sectionClicked(Sections::Section section, const QPoint &globalPosition)
+{
+    if (section == Sections::TypingMode && m_document != nullptr) {
+        ScintillaEditBase *area = m_document->textArea();
+        area->send(SCI_SETOVERTYPE, area->send(SCI_GETOVERTYPE) == 0 ? 1 : 0);
+        showTypingMode();
+    } else if (QMenu *menu = m_menus[section]; menu != nullptr) {
+        new SecondClick(menu, globalPosition);
+        menu->popup(globalPosition);
+    }
 }
 
 } // namespace chrono_text

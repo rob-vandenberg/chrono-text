@@ -237,3 +237,9 @@ and a background for all matches; Settings › Search. Measured with a text of 2
 0.04 seconds forward with Match case and 0.3 without, 1.0 and 1.3 backward; counting 106,383 matches takes 0.4 seconds in
 all, and holds the program up for 51 milliseconds at most. The frame of a group box lost its right or bottom line at some
 scalings; it stays inside its box now.
+
+## 0.1.46 (15 December 2026)
+
+The status bar can be clicked: a menu with a tick box for each field, the menus of the language, the line endings and the
+encoding, INS and OVR by a click, and a help text on them. The menu bar's own menus are opened, so there is nothing to keep
+the same.

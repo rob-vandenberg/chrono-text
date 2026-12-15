@@ -22,12 +22,14 @@
 #include <map>
 
 class QAction;
+class QMenu;
 class QMenuBar;
 
 // --- Version ------------------------------------------------------------
-// line_ending_menu.h 0.0.23
+// line_ending_menu.h 0.1.46
 
 // --- Version history ----------------------------------------------------
+// v0.1.46: Gives its menu
 // v0.0.23: Initial release
 
 namespace chrono_text {
@@ -44,6 +46,8 @@ class LineEndingMenu : public QObject
 public:
     LineEndingMenu(QMenuBar *menuBar, DocumentTabs *tabs);
 
+    // The submenu EOL Conversion itself; null when there is none.
+    QMenu *menu() const { return m_menu; }
     // The item that converts to `mode` (SC_EOL_CRLF, SC_EOL_LF or SC_EOL_CR); null when there is none.
     QAction *convertAction(int mode) const;
 
@@ -55,6 +59,7 @@ private:
     void showEnabled();
 
     DocumentTabs *m_tabs;
+    QMenu *m_menu = nullptr;
     std::map<int, QAction *> m_convert;
 };
 

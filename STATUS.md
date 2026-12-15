@@ -1,6 +1,6 @@
 # Status of Chrono Text
 
-Version 0.1.45: the window holds documents in tabs, each with a text area that has the reference program's default
+Version 0.1.46: the window holds documents in tabs, each with a text area that has the reference program's default
 keys. New, Open, the saves and the closes of the File menu work, with their questions; the title shows the file's
 full path. The File menu keeps the recent files list, files changed or deleted by another program are noticed, and
 files given at start (or to a second start) open in tabs. Exit keeps every tab, unsaved changes included, for the
@@ -10,6 +10,7 @@ language, length, position or selection, line endings, encoding and typing mode.
 The text shows line numbers; Settings › Appearance chooses the colors, the caret, the current line, the vertical edge and
 the space around the text. Settings › Editing chooses what typing, selecting and copying do, and the indentation, also per
 language. What does not work yet is grey there.
+A right click on the status bar chooses which of its fields show; a left click on one opens its menu, or changes INS and OVR.
 Search › Find... finds and counts text, with options, and shows all matches; Find Next and Find Previous work without its
 window too. Settings › Search chooses how it starts. Replace and regular expressions are grey.
 Every menu text can be translated and changes at once with the language; only US English is carried yet.

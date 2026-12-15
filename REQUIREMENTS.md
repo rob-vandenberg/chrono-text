@@ -197,13 +197,23 @@ to 4), and the owner's decisions.
        "OEM 860", "Big5 (Traditional)" becomes "Big5"); the words of the size ("1,804 / 26"), of the line endings ("CR LF",
        "LF", "CR") and of the position ("1 : 1 : 1", "1 : 1 : 120 | 3", "1 : 1 : 3x12 = 36", "1 : 1 : 2 : 12 | 2"); at last
        the size, the line endings and the position as a whole. With more room they come back in the opposite order.
-    3. The encoding and INS or OVR are never left out. A number is never cut off.
+    3. The encoding and INS or OVR are never left out for want of room. A number is never cut off.
     4. Nothing moves while typing or moving the caret, unless a text needs more room than its field has. All is measured
        and divided again when the window width, the UI scaling, the language of the program or the current tab changes.
-    5. Hovering a shortened text shows the full text as a tooltip; a text that is whole has none.
+    5. Hovering a shortened text shows the full text as a tooltip; a text that is whole has none. The one exception is INS or
+       OVR, which always has a help text: "Insert: typing moves the text behind it. Click or press Insert to change." and
+       "Overtype: typing replaces the text behind it. Click or press Insert to change."
     6. One thin line, one pixel wide at every UI scaling, in the palette's color of a field's border stands between every two
        fields shown, just before the text of the next one. None stands before the first field or after the last, and a
        line never touches a text (the owner, decision 77).
+    7. A right click anywhere on the status bar opens a menu with six tick boxes, all on at first: Text type, Length,
+       Position, Line endings, Encoding, Edit mode. Each shows or hides its field at once, and the room is divided again. The
+       menu stays open while ticking; Esc or a click elsewhere closes it. The choice is kept for the next start. A field that
+       is switched off never comes back by itself. With all six off the empty bar keeps its height, and a message still
+       shows in it.
+    8. A left click on the language opens the Language menu, on the line endings the menu Edit › EOL Conversion, and on the
+       encoding the Encoding menu, at the mouse: the same menus, with the same marks. A click on INS or OVR changes it, and
+       the text keeps the focus. A double click does the same as one click. Length and Position do nothing yet.
 14. Languages (description 02b; decision 19). The program ships the reference program's `langs.xml` unchanged
     and reads it for the languages' extensions; a user's own copy in `~/.config/chrono-text/langs.xml` is read in its
     place. The languages are coloured by the theme (item 18).

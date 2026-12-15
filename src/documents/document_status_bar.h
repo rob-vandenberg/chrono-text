@@ -18,18 +18,24 @@
 
 #pragma once
 
+#include "documents/status_bar_sections.h"
 #include "shared/localization/c_localization.h"
 
 #include <QObject>
 #include <QPointer>
 #include <QStringList>
 
+#include <array>
+
+class QMenu;
+class QSettings;
 class QStatusBar;
 
 // --- Version ------------------------------------------------------------
-// document_status_bar.h 0.1.43
+// document_status_bar.h 0.1.46
 
 // --- Version history ----------------------------------------------------
+// v0.1.46: A menu of its sections, and what a click on one does
 // v0.1.43: Its numbers follow the Localization settings
 // v0.0.41: Follows a change of language; the short form of the encoding
 // v0.0.39: The sections never overlap; their short forms
@@ -40,7 +46,7 @@ namespace chrono_text {
 
 class Document;
 class DocumentTabs;
-class StatusBarSections;
+class StatusBarMenu;
 
 // The six fields of the status bar for the current tab (description 02a section 12), left to right: the language,
 // the length and lines, the position or selection, the line endings, the encoding, and INS or OVR.
@@ -49,7 +55,11 @@ class DocumentStatusBar : public QObject
     Q_OBJECT
 
 public:
-    DocumentStatusBar(QStatusBar *statusBar, DocumentTabs *tabs);
+    // `settings` keep which sections show; without them all do at the start.
+    DocumentStatusBar(QStatusBar *statusBar, DocumentTabs *tabs, QSettings *settings = nullptr);
+
+    // The menu a click on a section opens: one of the menu bar's own. A section without one opens nothing.
+    void setMenu(StatusBarSections::Section section, QMenu *menu) { m_menus[section] = menu; }
 
     // How its numbers are written; shown at once. At the start, as the computer writes them.
     void setLocalization(const CLocalization &localization);
@@ -70,10 +80,13 @@ private:
     void showLineEnding();
     void showEncoding();
     void showTypingMode();
+    void sectionClicked(StatusBarSections::Section section, const QPoint &globalPosition);
 
     DocumentTabs *m_tabs;
     QPointer<Document> m_document;
     StatusBarSections *m_sections;
+    StatusBarMenu *m_boxes;
+    std::array<QMenu *, StatusBarSections::sectionCount> m_menus{};
     CLocalization m_localization;
 };
 

@@ -31,9 +31,10 @@
 #include <QMenuBar>
 
 // --- Version ------------------------------------------------------------
-// encoding_menu.cpp 0.0.31
+// encoding_menu.cpp 0.1.46
 
 // --- Version history ----------------------------------------------------
+// v0.1.46: Gives its menu
 // v0.0.31: Marks the items that work, for the Keyboard shortcuts section
 // v0.0.14: Initial release
 
@@ -67,6 +68,8 @@ EncodingMenu::EncodingMenu(QMenuBar *menuBar, DocumentTabs *tabs, EncodingComman
     for (QAction *top : menuBar->actions()) {
         if (top->menu() != nullptr)
             collectActions(top->menu(), actions);
+        if (top->data().toString() == QStringLiteral("E&ncoding"))
+            m_menu = top->menu();
     }
     // The menu builder keeps each item's untranslated text as its data.
     for (QAction *action : actions) {

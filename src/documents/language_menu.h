@@ -25,12 +25,14 @@
 
 class QAction;
 class QActionGroup;
+class QMenu;
 class QMenuBar;
 
 // --- Version ------------------------------------------------------------
-// language_menu.h 0.0.16
+// language_menu.h 0.1.46
 
 // --- Version history ----------------------------------------------------
+// v0.1.46: Gives its menu
 // v0.0.16: Initial release
 
 namespace chrono_text {
@@ -46,6 +48,8 @@ class LanguageMenu : public QObject
 public:
     LanguageMenu(QMenuBar *menuBar, DocumentTabs *tabs);
 
+    // The Language menu itself.
+    QMenu *menu() const { return m_menu; }
     // The item of the language with this key; null when there is none.
     QAction *action(const QString &name) const;
 
@@ -53,6 +57,7 @@ private:
     void showMark();
 
     DocumentTabs *m_tabs;
+    QMenu *m_menu = nullptr;
     QActionGroup *m_group;
     std::map<QString, QAction *> m_actions;
 };

@@ -47,9 +47,10 @@
 #include <QTimer>
 
 // --- Version ------------------------------------------------------------
-// main_window.cpp 0.1.45
+// main_window.cpp 0.1.46
 
 // --- Version history ----------------------------------------------------
+// v0.1.46: The menus of the status bar
 // v0.1.45: Find..., Find Next and Find Previous
 // v0.1.43: The rules of editing; Cut and Copy take the whole line; the numbers follow the Localization settings
 // v0.0.40: The text look of the settings
@@ -115,7 +116,7 @@ MainWindow::MainWindow(QSettings *settings, const QString &backupFolder, QWidget
         if (auto *fileMenu = qobject_cast<QMenu *>(exit->parent()))
             m_recentMenu = new chrono_text::RecentFilesMenu(fileMenu, exit, m_recent, m_files);
     }
-    m_statusBar = new chrono_text::DocumentStatusBar(statusBar(), m_tabs);
+    m_statusBar = new chrono_text::DocumentStatusBar(statusBar(), m_tabs, m_settings);
     if (m_settings != nullptr)
         m_localization.read(*m_settings);
     m_statusBar->setLocalization(m_localization);
@@ -131,6 +132,9 @@ MainWindow::MainWindow(QSettings *settings, const QString &backupFolder, QWidget
     m_lineEndingMenu = new chrono_text::LineEndingMenu(menuBar(), m_tabs);
     m_beginEndSelect = new chrono_text::BeginEndSelect(m_tabs, actionFor(Command::BeginEndSelect), actionFor(Command::BeginEndSelectColumn), this);
     m_encodingMenu = new chrono_text::EncodingMenu(menuBar(), m_tabs, new chrono_text::EncodingCommands(m_files, this));
+    m_statusBar->setMenu(chrono_text::StatusBarSections::Language, m_languageMenu->menu());
+    m_statusBar->setMenu(chrono_text::StatusBarSections::LineEnding, m_lineEndingMenu->menu());
+    m_statusBar->setMenu(chrono_text::StatusBarSections::Encoding, m_encodingMenu->menu());
     m_keyboardCommands = new chrono_text::KeyboardCommands(menuBar(), addScaleKeys(this, m_settings), m_settings);
     new chrono_text::MenuBarKeys(menuBar(), *m_keyboardCommands);
     textArea()->setFocus();

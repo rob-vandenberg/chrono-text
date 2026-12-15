@@ -25,12 +25,14 @@
 
 class QAction;
 class QActionGroup;
+class QMenu;
 class QMenuBar;
 
 // --- Version ------------------------------------------------------------
-// encoding_menu.h 0.0.14
+// encoding_menu.h 0.1.46
 
 // --- Version history ----------------------------------------------------
+// v0.1.46: Gives its menu
 // v0.0.14: Initial release
 
 namespace chrono_text {
@@ -46,6 +48,8 @@ class EncodingMenu : public QObject
 public:
     EncodingMenu(QMenuBar *menuBar, DocumentTabs *tabs, EncodingCommands *commands);
 
+    // The Encoding menu itself.
+    QMenu *menu() const { return m_menu; }
     // The item that chooses an encoding, or converts to it; null when there is none.
     QAction *chooseAction(const QString &encoding) const;
     QAction *convertAction(const QString &encoding) const;
@@ -54,6 +58,7 @@ private:
     void showMark();
 
     DocumentTabs *m_tabs;
+    QMenu *m_menu = nullptr;
     QActionGroup *m_group;
     std::map<QString, QAction *> m_choose;
     std::map<QString, QAction *> m_convert;

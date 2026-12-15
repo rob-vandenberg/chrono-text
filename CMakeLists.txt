@@ -1,10 +1,11 @@
 cmake_minimum_required(VERSION 3.16)
-project(chrono-text VERSION 0.1.45 LANGUAGES CXX)
+project(chrono-text VERSION 0.1.46 LANGUAGES CXX)
 
 # --- Version ------------------------------------------------------------
-# CMakeLists.txt 0.1.45
+# CMakeLists.txt 0.1.46
 
 # --- Version history ----------------------------------------------------
+# v0.1.46: The menu of the status bar
 # v0.1.45: Find, with Settings > Search
 # v0.1.44: The version only
 # v0.1.43: The rules of editing, the pages of the section Editing and their tests
@@ -110,6 +111,7 @@ add_library(chrono_text_core STATIC
     src/documents/encoding_menu.cpp
     src/documents/document_status_bar.cpp
     src/documents/status_bar_sections.cpp
+    src/documents/status_bar_menu.cpp
     src/documents/languages.cpp
     src/documents/text_theme.cpp
     src/documents/lexer_setup.cpp

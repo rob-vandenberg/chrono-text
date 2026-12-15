@@ -13,9 +13,10 @@
 #include <cmath>
 
 // --- Version ------------------------------------------------------------
-// status_bar_sections.cpp 0.1.43
+// status_bar_sections.cpp 0.1.46
 
 // --- Version history ----------------------------------------------------
+// v0.1.46: Sections the user switches off; clicks; a help text
 // v0.1.43: The lines in a stronger color
 // v0.0.42: A line between the sections
 // v0.0.41: No fixed widths: the room is divided over the texts shown; the short form of the encoding
@@ -85,6 +86,20 @@ void StatusBarSections::setText(Section section, const QString &full, const QStr
         place();
 }
 
+void StatusBarSections::setSwitchedOn(Section section, bool isOn)
+{
+    if (m_sections[section].isSwitchedOn == isOn)
+        return;
+    m_sections[section].isSwitchedOn = isOn;
+    startAfresh();
+}
+
+void StatusBarSections::setHelp(Section section, const QString &help)
+{
+    m_sections[section].help = help;
+    show(section);
+}
+
 void StatusBarSections::startAfresh()
 {
     m_step = 0;
@@ -98,6 +113,8 @@ void StatusBarSections::startAfresh()
 
 StatusBarSections::Form StatusBarSections::formOf(Section section) const
 {
+    if (!m_sections[section].isSwitchedOn)
+        return Form::None;
     Form form = Form::Full;
     for (int step = 0; step < m_step; ++step) {
         if (givingUp[static_cast<std::size_t>(step)].section == section)
@@ -168,7 +185,10 @@ void StatusBarSections::show(Section section)
     const Content &content = m_sections[section];
     const QString text = section == Language && formOf(section) == Form::Full ? languageIn(content.label->width()) : textOf(section);
     content.label->setText(text);
-    content.label->setToolTip(text == content.full ? QString() : content.full);
+    if (!content.help.isEmpty())
+        content.label->setToolTip(content.help);
+    else
+        content.label->setToolTip(text == content.full ? QString() : content.full);
 }
 
 // What is left of the width when every section shown has the room for its text; negative when the texts do not fit.
@@ -194,8 +214,9 @@ void StatusBarSections::place()
 {
     while (!fits() && m_step < static_cast<int>(givingUp.size()))
         ++m_step;
-    const auto shown = static_cast<int>(
-        std::count_if(leftToRight.begin(), leftToRight.end(), [this](Section section) { return formOf(section) != Form::None; }));
+    // At least 1: every section can be switched off.
+    const auto shown = std::max(1, static_cast<int>(
+        std::count_if(leftToRight.begin(), leftToRight.end(), [this](Section section) { return formOf(section) != Form::None; })));
     const int room = roomLeft();
     const int share = std::max(0, room) / shown;
     int pixelsOver = std::max(0, room) % shown;
@@ -247,12 +268,49 @@ void StatusBarSections::paintEvent(QPaintEvent *)
 
 QSize StatusBarSections::sizeHint() const
 {
-    return {0, m_sections[Language].label->sizeHint().height()};
+    // As high as a text, also without any section: a right click can bring them back.
+    return {0, fontMetrics().boundingRect(QRect(0, 0, QWIDGETSIZE_MAX, QWIDGETSIZE_MAX), 0, QStringLiteral("X")).height()};
 }
 
 QSize StatusBarSections::minimumSizeHint() const
 {
     return sizeHint();
+}
+
+std::optional<StatusBarSections::Section> StatusBarSections::sectionAt(const QPoint &position) const
+{
+    // The distance between two sections belongs to both, half each.
+    constexpr int half = betweenSections / 2;
+    for (const Section section : leftToRight) {
+        if (formOf(section) != Form::None && m_sections[section].label->geometry().adjusted(-half, 0, half, 0).contains(position))
+            return section;
+    }
+    return std::nullopt;
+}
+
+void StatusBarSections::mousePressEvent(QMouseEvent *event)
+{
+    if (event->button() == Qt::LeftButton)
+        m_pressed = sectionAt(event->position().toPoint());
+    else
+        QWidget::mousePressEvent(event);
+}
+
+void StatusBarSections::mouseDoubleClickEvent(QMouseEvent *event)
+{
+    m_pressed.reset();  // its first click did it all
+    event->accept();
+}
+
+void StatusBarSections::mouseReleaseEvent(QMouseEvent *event)
+{
+    if (event->button() != Qt::LeftButton) {
+        QWidget::mouseReleaseEvent(event);
+        return;
+    }
+    const std::optional<Section> pressed = std::exchange(m_pressed, std::nullopt);
+    if (pressed && sectionAt(event->position().toPoint()) == pressed)
+        emit clicked(*pressed, event->globalPosition().toPoint());
 }
 
 void StatusBarSections::resizeEvent(QResizeEvent *event)

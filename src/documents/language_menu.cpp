@@ -30,9 +30,10 @@
 #include <QMenuBar>
 
 // --- Version ------------------------------------------------------------
-// language_menu.cpp 0.0.31
+// language_menu.cpp 0.1.46
 
 // --- Version history ----------------------------------------------------
+// v0.1.46: Gives its menu
 // v0.0.31: Marks the items that work, for the Keyboard shortcuts section
 // v0.0.16: Initial release
 
@@ -60,8 +61,10 @@ LanguageMenu::LanguageMenu(QMenuBar *menuBar, DocumentTabs *tabs)
     std::vector<QAction *> actions;
     for (QAction *top : menuBar->actions()) {
         // The menu builder keeps each item's untranslated text as its data.
-        if (top->menu() != nullptr && top->data().toString() == QStringLiteral("&Language"))
-            collectActions(top->menu(), actions);
+        if (top->menu() != nullptr && top->data().toString() == QStringLiteral("&Language")) {
+            m_menu = top->menu();
+            collectActions(m_menu, actions);
+        }
     }
     for (QAction *action : actions) {
         const QString source = action->data().toString();

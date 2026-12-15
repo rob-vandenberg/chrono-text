@@ -33,9 +33,10 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// line_ending_menu.cpp 0.0.31
+// line_ending_menu.cpp 0.1.46
 
 // --- Version history ----------------------------------------------------
+// v0.1.46: Gives its menu
 // v0.0.31: Marks the items that work, for the Keyboard shortcuts section
 // v0.0.23: Initial release
 
@@ -75,6 +76,7 @@ LineEndingMenu::LineEndingMenu(QMenuBar *menuBar, DocumentTabs *tabs)
             continue;
         const int mode = found->second;
         m_convert[mode] = action;
+        m_menu = qobject_cast<QMenu *>(action->parent());
         markWorking(action);
         connect(action, &QAction::triggered, this, [this, mode] { convert(m_tabs->current(), mode); });
     }
