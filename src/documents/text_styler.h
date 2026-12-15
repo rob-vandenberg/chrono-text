@@ -27,9 +27,10 @@
 class ScintillaEditBase;
 
 // --- Version ------------------------------------------------------------
-// text_styler.h 0.0.22
+// text_styler.h 0.0.32
 
 // --- Version history ----------------------------------------------------
+// v0.0.32: The themes for light and dark mode can be chosen
 // v0.0.22: The theme's extra extensions are used in recognition
 // v0.0.21: The light or dark theme
 // v0.0.20: Initial release
@@ -44,6 +45,13 @@ void applyTextTheme(ScintillaEditBase *area, const TextTheme &theme, const QStri
 // The font a theme names, or the program's own monospaced font when the system does not have it.
 QString availableFont(const QString &name);
 
+// The themes of the text area in light and in dark mode, by the name of their files.
+struct ModeThemes {
+    QString light = text_themes::lightDefault;
+    QString dark = text_themes::darkDefault;
+    bool operator==(const ModeThemes &) const = default;
+};
+
 // Keeps every tab coloured: a tab is coloured when it is added and whenever its language changes. The light-mode or
 // the dark-mode theme is used, as Chrono's Light, Dark or Follow the system says (03 section 7).
 class TextStyler : public QObject
@@ -51,20 +59,25 @@ class TextStyler : public QObject
     Q_OBJECT
 
 public:
-    TextStyler(DocumentTabs *tabs, bool dark);
+    TextStyler(DocumentTabs *tabs, bool dark, ModeThemes themes = {});
 
     const TextTheme &theme() const;
     // Uses the dark-mode or the light-mode theme, and colours every tab with it at once.
     void showDark(bool dark);
+    const ModeThemes &modeThemes() const;
+    // The themes for light and dark mode; colours every tab at once when the one in use is another.
+    void setModeThemes(const ModeThemes &themes);
     // Colours every tab with another theme.
     void setTheme(const QString &themeName);
 
 private:
+    const QString &themeInUse() const;
     void style(Document *document);
     void useOwnExtensions() const;
 
     DocumentTabs *m_tabs;
     bool m_dark;
+    ModeThemes m_themes;
     TextTheme m_theme;
     std::map<Document *, QString> m_applied;
 };

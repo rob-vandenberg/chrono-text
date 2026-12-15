@@ -206,8 +206,9 @@ to 4), and the owner's decisions.
     shown, as in the reference program), the selection's background (the selected text keeps its colour; also
     without the focus), the extra selections, the caret, the extra carets, the fold margin and the white space
     symbols. The line-ending and non-printing marks get their colours with View › Show Symbol.
-20. Chrono's Light, Dark or Follow the system decides the text area's theme: `stylers.xml` in light mode,
-    `DarkModeDefault.xml` in dark mode. Switching recolours every tab at once.
+20. Chrono's Light, Dark or Follow the system decides which of the two chosen themes colours the text: the one for
+    light mode (`stylers.xml` by default) or for dark mode (`DarkModeDefault.xml`). Switching recolours every tab at
+    once.
 21. EOL conversion (description 04). Edit › EOL Conversion's three items, Windows (CR LF), Unix (LF) and Macintosh
     (CR), without default shortcuts, convert every line ending in the current tab, mixed ones included, to the chosen
     one, and Enter inserts it from then on; the status bar shows it at once. The tab gets unsaved changes; the file
@@ -260,9 +261,13 @@ to 4), and the owner's decisions.
    the default is the computer's language when it is one of them, else US English, and a kept language without a
    translation counts as US English), Theme (Light, Dark, Follow
    the system), UI scaling (50% to 200% in steps of 5%, applied when the slider is released or by a key) and, last,
-   Factory reset. "Delete All Settings" asks first; Reset deletes the settings file only and starts the program
+   Factory reset. "Delete All Settings" asks first, in words that say what is deleted and what is kept; Reset deletes the settings file only and starts the program
    again, once the old one is gone. The open tabs and their unsaved changes come back.
-6. Keyboard shortcuts: one list of every working command with its keys: the menus' commands by menu, then the UI
+6. Appearance: how the text in the editor looks, never the program's own windows. "Editor colors in light mode" and
+   "Editor colors in dark mode" each choose one of the shipped themes or the user's own, by the name of its file;
+   `stylers.xml` is shown as "Default" and is the default in light mode, `DarkModeDefault` in dark mode. A choice
+   colours every tab at once. A theme whose file is gone or broken gives the default one.
+7. Keyboard shortcuts: one list of every working command with its keys: the menus' commands by menu, then the UI
    scaling, then the text area's own commands. × removes a key at once; + asks for a key and adds it (Esc cancels, so
    Esc is never assigned). The menu shows a command's first key. Every change works at once.
    1. All commands work in the same window, so no two ever share a key. A key in use is given to another command only

@@ -159,3 +159,8 @@ from start to finish.
 
 The Settings window, stage C: the Keyboard shortcuts section. Every working command, menu or text area, can have any
 number of keys, and no key belongs to two commands.
+
+## 0.0.32 (15 December 2026)
+
+The Settings window, stage D: the Appearance section, where the colors of the text are chosen for light and for dark
+mode. A theme no longer leaves colors behind in the next one. The factory reset's warning says what is kept.

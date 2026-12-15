@@ -17,6 +17,7 @@
 
 #include "preferences.h"
 
+#include "appearance_section.h"
 #include "main_window.h"
 #include "settings/appearance.h"
 #include "shared/program_restart/c_program_restart.h"
@@ -29,9 +30,10 @@
 #include <QSettings>
 
 // --- Version ------------------------------------------------------------
-// preferences.cpp 0.0.31
+// preferences.cpp 0.0.32
 
 // --- Version history ----------------------------------------------------
+// v0.0.32: The Appearance section; the text of the factory reset warning
 // v0.0.31: The Keyboard shortcuts section
 // v0.0.30: The languages come from Appearance
 // v0.0.29: Initial release
@@ -55,6 +57,7 @@ void Preferences::open()
         m_window = new CSettingsWindow(QStringLiteral("Chrono Text"), &m_settings, firstSize, &m_mainWindow);
         m_window->setAttribute(Qt::WA_DeleteOnClose);
         m_window->addSection(new CGeneralSection(*this));
+        m_window->addSection(new AppearanceSection(*m_mainWindow.textStyler(), m_settings));
         m_window->addSection(new CKeyboardShortcutsSection(m_mainWindow.keyboardCommands()));
     }
     m_window->show();
@@ -131,6 +134,12 @@ void Preferences::setScale(int percent)
 void Preferences::save()
 {
     m_appearance.save();
+}
+
+QString Preferences::factoryResetText() const
+{
+    return tr("Every setting will be deleted, your keyboard shortcuts included. Your files and unsaved texts are kept. "
+              "A factory reset cannot be undone.");
 }
 
 void Preferences::factoryReset()

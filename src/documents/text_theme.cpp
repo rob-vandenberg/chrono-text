@@ -18,15 +18,20 @@
 
 #include "documents/text_theme.h"
 
+#include <QCoreApplication>
+#include <QDir>
 #include <QFile>
 #include <QFileInfo>
 #include <QStandardPaths>
 #include <QXmlStreamReader>
 
+#include <algorithm>
+
 // --- Version ------------------------------------------------------------
-// text_theme.cpp 0.0.19
+// text_theme.cpp 0.0.32
 
 // --- Version history ----------------------------------------------------
+// v0.0.32: The list of themes
 // v0.0.19: Initial release
 
 namespace chrono_text {
@@ -139,7 +144,7 @@ QString find(const QString &name)
     return QFileInfo::exists(shipped) ? shipped : QString();
 }
 
-TextTheme load(const QString &name)
+TextTheme load(const QString &name, const QString &otherwise)
 {
     const QString file = find(name);
     if (std::optional<TextTheme> theme = file.isEmpty() ? std::nullopt : read(file))
@@ -147,7 +152,26 @@ TextTheme load(const QString &name)
     // A user's broken file: the shipped theme of that name, else the default.
     if (std::optional<TextTheme> shipped = read(shippedFolder + name))
         return *shipped;
-    return read(shippedFolder + lightDefault).value_or(TextTheme());
+    return read(shippedFolder + otherwise).value_or(TextTheme());
+}
+
+QStringList names()
+{
+    const QStringList pattern{QStringLiteral("*.xml")};
+    QStringList all = QDir(shippedFolder).entryList(pattern, QDir::Files);
+    all += QDir(settingsFolder() + QStringLiteral("themes")).entryList(pattern, QDir::Files);
+    all.removeAll(lightDefault);
+    all.removeDuplicates();
+    std::sort(all.begin(), all.end(), [](const QString &a, const QString &b) { return a.compare(b, Qt::CaseInsensitive) < 0; });
+    all.prepend(lightDefault);
+    return all;
+}
+
+QString shownName(const QString &name)
+{
+    if (name == lightDefault)
+        return QCoreApplication::translate("Themes", "Default");
+    return QFileInfo(name).completeBaseName();
 }
 
 } // namespace text_themes

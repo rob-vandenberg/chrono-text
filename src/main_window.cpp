@@ -1,5 +1,6 @@
 #include "main_window.h"
 
+#include "appearance_section.h"
 #include "c_about_box.h"
 #include "license_file.h"
 #include "menu_builder.h"
@@ -42,9 +43,10 @@
 #include <QTimer>
 
 // --- Version ------------------------------------------------------------
-// main_window.cpp 0.0.31
+// main_window.cpp 0.0.32
 
 // --- Version history ----------------------------------------------------
+// v0.0.32: The kept themes of the text
 // v0.0.31: Every working command can have a key
 // v0.0.29: The Settings menu
 // v0.0.26: Edit › Column Editor... opens the Column Editor
@@ -85,7 +87,7 @@ MainWindow::MainWindow(QSettings *settings, const QString &backupFolder, QWidget
     connect(m_files, &chrono_text::FileCommands::fileClosed, m_recent, &chrono_text::RecentFiles::add);
     connect(m_files, &chrono_text::FileCommands::fileOpened, m_recent, &chrono_text::RecentFiles::remove);
     // Every tab is coloured by the theme, from its first moment.
-    m_styler = new chrono_text::TextStyler(m_tabs, chrono_text::usesDarkColours());
+    m_styler = new chrono_text::TextStyler(m_tabs, chrono_text::usesDarkColours(), chrono_text::keptModeThemes(settings));
     // The tabs of the last time, unsaved changes included (decision 12); else one new tab.
     if (!backupFolder.isEmpty())
         m_session = new chrono_text::SessionStore(m_tabs, backupFolder, this);

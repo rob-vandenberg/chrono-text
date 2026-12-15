@@ -34,9 +34,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// c_general_section.cpp 0.0.29
+// c_general_section.cpp 0.0.32
 
 // --- Version history ----------------------------------------------------
+// v0.0.32: Each program hands in the text of its factory reset warning
 // v0.0.29: Initial release
 
 namespace {
@@ -245,9 +246,7 @@ void CGeneralSection::showTexts()
 
 void CGeneralSection::askFactoryReset()
 {
-    CMessageBox ask(CMessageBox::Warning, tr("Factory reset"),
-                    tr("Every profile, template and setting will be deleted. Backup your data first if you want to keep them. "
-                       "A factory reset cannot be undone."),
+    CMessageBox ask(CMessageBox::Warning, tr("Factory reset"), m_program.factoryResetText(),
                     CMessageBox::NoButton, this);
     QPushButton *reset = ask.addButton(tr("Reset"), CMessageBox::ResetRole);  // aligned left
     QPushButton *cancel = ask.addButton(CMessageBox::Cancel);

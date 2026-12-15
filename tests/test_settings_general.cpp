@@ -50,9 +50,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_settings_general.cpp 0.0.29
+// test_settings_general.cpp 0.0.32
 
 // --- Version history ----------------------------------------------------
+// v0.0.32: The text of the factory reset warning is the program's own
 // v0.0.29: Initial release
 
 namespace {
@@ -73,6 +74,7 @@ public:
     int scale() const override { return chrono_text::programScale(); }
     void setScale(int percent) override { chrono_text::setProgramScale(percent); }
     void save() override { ++saves; }
+    QString factoryResetText() const override { return "What is deleted and what is kept."; }
     void factoryReset() override { ++resets; }
 
     int saves = 0;
@@ -276,8 +278,7 @@ void TestSettingsGeneral::factoryResetAsksFirst()
     answerNextBox(this, "Cancel", seen);
     m_section->factoryResetButton()->click();
     QCOMPARE(seen.title, QString("Factory reset"));
-    QCOMPARE(seen.text, QString("Every profile, template and setting will be deleted. Backup your data first if you want to keep "
-                                "them. A factory reset cannot be undone."));
+    QCOMPARE(seen.text, QString("What is deleted and what is kept."));  // the program's own text
     QCOMPARE(m_fake->resets, 0);
     answerNextBox(this, "Reset", seen);
     m_section->factoryResetButton()->click();
@@ -371,6 +372,8 @@ void TestSettingsGeneral::aFactoryResetDeletesTheSettingsAndKeepsTheOpenTabs()
     Seen seen;
     answerNextBox(this, "Reset", seen);
     general()->factoryResetButton()->click();
+    QCOMPARE(seen.text, QString("Every setting will be deleted, your keyboard shortcuts included. Your files and unsaved texts are "
+                                "kept. A factory reset cannot be undone."));
     QVERIFY(!m_mainWindow->isVisible());
     QVERIFY(CProgramRestart::isAsked());
     const QString file = m_settings->fileName();

@@ -105,3 +105,5 @@ C++20, Qt 6 Widgets, built with CMake.
     questions; a program implements `CShortcutProgram`. Chrono Text does in `src/keyboard_commands.*`: it collects the
     menu items marked with `markWorking()`, the UI scaling keys and the commands of `src/text_area_keys.*`. That file
     gives every text area the keys in use; keys Scintilla's own table cannot hold run through an event filter.
+32. `src/appearance_section.*` is Chrono Text's own section of the Settings window; `TextStyler` keeps the themes for
+    light and dark mode.

@@ -34,9 +34,10 @@
 #include <array>
 
 // --- Version ------------------------------------------------------------
-// text_styler.cpp 0.0.22
+// text_styler.cpp 0.0.32
 
 // --- Version history ----------------------------------------------------
+// v0.0.32: The themes for light and dark mode can be chosen; a theme leaves nothing behind in the next
 // v0.0.22: The theme's extra extensions are used in recognition
 // v0.0.21: The named global colours, and the light or dark theme
 // v0.0.20: Initial release
@@ -92,6 +93,12 @@ void applyNamedColours(ScintillaEditBase *area, const TextTheme &theme)
         if (colour)
             area->send(SCI_SETELEMENTCOLOUR, static_cast<Scintilla::uptr_t>(element), opaque(*colour));
     };
+    // A colour the theme does not name is Scintilla's own again, never that of the theme before.
+    for (const int element : {SC_ELEMENT_CARET_LINE_BACK, SC_ELEMENT_SELECTION_BACK, SC_ELEMENT_SELECTION_INACTIVE_BACK,
+                              SC_ELEMENT_SELECTION_ADDITIONAL_BACK, SC_ELEMENT_CARET, SC_ELEMENT_CARET_ADDITIONAL, SC_ELEMENT_WHITE_SPACE})
+        area->send(SCI_RESETELEMENTCOLOUR, static_cast<Scintilla::uptr_t>(element));
+    area->send(SCI_SETFOLDMARGINCOLOUR, 0);
+    area->send(SCI_SETFOLDMARGINHICOLOUR, 0);
     if (const ThemeStyle *line = theme.global(QStringLiteral("Current line background colour"))) {
         area->send(SCI_SETCARETLINEVISIBLE, 1);  // the reference program's default
         setElement(SC_ELEMENT_CARET_LINE_BACK, line->background);
@@ -170,6 +177,7 @@ QString availableFont(const QString &name)
 void applyTextTheme(ScintillaEditBase *area, const TextTheme &theme, const QString &language)
 {
     // 1 and 2: the Default Style, then every style reset to it.
+    area->send(SCI_STYLERESETDEFAULT);
     if (const ThemeStyle *base = theme.global(QStringLiteral("Default Style"))) {
         ThemeStyle complete = *base;
         if (complete.fontName.isEmpty())
@@ -199,11 +207,12 @@ void applyTextTheme(ScintillaEditBase *area, const TextTheme &theme, const QStri
     // 6: the lexer colours the text as it is drawn, a screen at a time, so a very large file opens without a wait.
 }
 
-TextStyler::TextStyler(DocumentTabs *tabs, bool dark)
+TextStyler::TextStyler(DocumentTabs *tabs, bool dark, ModeThemes themes)
     : QObject(tabs)
     , m_tabs(tabs)
     , m_dark(dark)
-    , m_theme(text_themes::load(dark ? text_themes::darkDefault : text_themes::lightDefault))
+    , m_themes(std::move(themes))
+    , m_theme(text_themes::load(themeInUse(), dark ? text_themes::darkDefault : text_themes::lightDefault))
 {
     useOwnExtensions();
     connect(m_tabs, &DocumentTabs::documentAdded, this, &TextStyler::style);
@@ -231,7 +240,25 @@ void TextStyler::showDark(bool dark)
     if (dark == m_dark)
         return;
     m_dark = dark;
-    setTheme(dark ? text_themes::darkDefault : text_themes::lightDefault);
+    setTheme(themeInUse());
+}
+
+const ModeThemes &TextStyler::modeThemes() const
+{
+    return m_themes;
+}
+
+void TextStyler::setModeThemes(const ModeThemes &themes)
+{
+    const QString before = themeInUse();
+    m_themes = themes;
+    if (themeInUse() != before)
+        setTheme(themeInUse());
+}
+
+const QString &TextStyler::themeInUse() const
+{
+    return m_dark ? m_themes.dark : m_themes.light;
 }
 
 // The theme's extra extensions become the first step of recognising a file's language.
@@ -247,7 +274,8 @@ void TextStyler::useOwnExtensions() const
 
 void TextStyler::setTheme(const QString &themeName)
 {
-    m_theme = text_themes::load(themeName);
+    // A theme file that is gone or broken: the default theme of the mode.
+    m_theme = text_themes::load(themeName, m_dark ? text_themes::darkDefault : text_themes::lightDefault);
     useOwnExtensions();
     for (Document *document : m_tabs->documents())
         style(document);

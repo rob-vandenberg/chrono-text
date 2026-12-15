@@ -27,9 +27,10 @@ class MainWindow;
 class QSettings;
 
 // --- Version ------------------------------------------------------------
-// preferences.h 0.0.29
+// preferences.h 0.0.32
 
 // --- Version history ----------------------------------------------------
+// v0.0.32: The text of the factory reset warning
 // v0.0.29: Initial release
 
 namespace chrono_text {
@@ -59,6 +60,7 @@ public:
     int scale() const override;
     void setScale(int percent) override;
     void save() override;
+    QString factoryResetText() const override;
     // Deletes the settings file only: the open tabs and their unsaved changes come back after the restart.
     void factoryReset() override;
 

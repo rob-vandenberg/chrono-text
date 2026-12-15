@@ -26,9 +26,10 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// text_theme.h 0.0.19
+// text_theme.h 0.0.32
 
 // --- Version history ----------------------------------------------------
+// v0.0.32: The list of themes
 // v0.0.19: Initial release
 
 namespace chrono_text {
@@ -81,8 +82,13 @@ std::optional<TextTheme> read(const QString &file);
 // Where a theme of this name is found: the user's own file first (stylers.xml in the program's settings folder,
 // other themes in its themes folder), then the shipped one; empty when there is none.
 QString find(const QString &name);
-// The theme of this name, found and read; the shipped default theme when that fails.
-TextTheme load(const QString &name);
+// The theme of this name, found and read; the shipped theme `otherwise` when that fails.
+TextTheme load(const QString &name, const QString &otherwise = lightDefault);
+// Every theme there is, shipped or the user's own, by the name of its file: the default theme first, then in the order
+// of the names.
+QStringList names();
+// A theme's name as it is shown: its file's without ".xml"; the default theme is "Default".
+QString shownName(const QString &name);
 
 } // namespace text_themes
 

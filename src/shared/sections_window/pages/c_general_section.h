@@ -29,9 +29,10 @@ class QPushButton;
 class QSlider;
 
 // --- Version ------------------------------------------------------------
-// c_general_section.h 0.0.29
+// c_general_section.h 0.0.32
 
 // --- Version history ----------------------------------------------------
+// v0.0.32: Each program hands in the text of its factory reset warning
 // v0.0.29: Initial release
 
 // What a program hands to its General section: its languages, theme and UI scaling, each shown in the whole program
@@ -59,6 +60,8 @@ public:
     virtual void setScale(int percent) = 0;
     // Keeps the language, the theme and the scaling in use for the next start.
     virtual void save() = 0;
+    // What the factory reset deletes and what it keeps, in the language in use: the text of its warning.
+    virtual QString factoryResetText() const = 0;
     // The user chose Reset: deletes the settings and starts the program again.
     virtual void factoryReset() = 0;
 };
