@@ -24,14 +24,14 @@
 
 #include <QApplication>
 #include <QEvent>
-#include <QFile>
 #include <QLocale>
 #include <QSettings>
 
 // --- Version ------------------------------------------------------------
-// preferences.cpp 0.0.29
+// preferences.cpp 0.0.30
 
 // --- Version history ----------------------------------------------------
+// v0.0.30: The languages come from Appearance
 // v0.0.29: Initial release
 
 namespace chrono_text {
@@ -66,13 +66,9 @@ CSettingsWindow *Preferences::window() const
 
 QList<CGeneralProgram::Language> Preferences::languages() const
 {
-    // Only the languages this version carries a translation of; US English is in the code.
     QList<Language> carried;
-    for (const Appearance::Language &language : Appearance::languages()) {
-        if (language.code == QLatin1String("en_US") || language.code == m_appearance.language()
-            || QFile::exists(QStringLiteral(":/i18n/chrono-text_%1.qm").arg(language.code)))
-            carried.append({language.code, language.name});
-    }
+    for (const Appearance::Language &language : Appearance::languages())
+        carried.append({language.code, language.name});
     return carried;
 }
 

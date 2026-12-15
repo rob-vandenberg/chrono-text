@@ -1,10 +1,11 @@
 cmake_minimum_required(VERSION 3.16)
-project(chrono-text VERSION 0.0.29 LANGUAGES CXX)
+project(chrono-text VERSION 0.0.30 LANGUAGES CXX)
 
 # --- Version ------------------------------------------------------------
-# CMakeLists.txt 0.0.29
+# CMakeLists.txt 0.0.30
 
 # --- Version history ----------------------------------------------------
+# v0.0.30: Outlines of buttons above 100%; the default language
 # v0.0.29: The General section, the Settings menu; test_settings_general
 # v0.0.28: CSectionsWindow, CSettingsSection and CSettingsWindow; test_settings_window
 # v0.0.27: The tab state icons of dark mode

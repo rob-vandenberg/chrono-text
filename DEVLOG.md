@@ -147,3 +147,10 @@ it yet.
 
 The Settings window, stage B: Settings › Preferences... opens it, with the General section and a factory reset that
 restarts the program. The shared classes no longer name Chrono Text or use its headers.
+
+## 0.0.30 (15 December 2026)
+
+Buttons, fields and number boxes keep their outline above 100%: `theme_painter.cpp` mapped a control's rectangle by its
+edges while `scaled_style.cpp` lays it out by the middles of its pixels, so the outline fell just outside the control.
+Only languages with a translation are shown or chosen as the default. A factory reset was tried in the built program
+from start to finish.

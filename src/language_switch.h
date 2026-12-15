@@ -5,9 +5,10 @@
 #include <functional>
 
 // --- Version ------------------------------------------------------------
-// language_switch.h 0.0.5
+// language_switch.h 0.0.30
 
 // --- Version history ----------------------------------------------------
+// v0.0.30: Whether a language is carried
 // v0.0.5: Initial release, copied from Chrono IP Scanner
 
 class QWidget;
@@ -16,6 +17,9 @@ class QWidget;
 // US English, installed by setUpApplication, stays underneath. Every open window is told, and shows its texts again
 // in the new language.
 void showLanguage(const QString &code);
+
+// Whether this version has a translation into the language. US English is in the code itself.
+bool isLanguageCarried(const QString &code);
 
 // Sets texts now, and again whenever the language changes, for as long as the owner lives. The owner is the widget
 // the texts belong to, or one that lives as long as they do.

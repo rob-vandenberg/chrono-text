@@ -31,9 +31,10 @@
 #include <QWidget>
 
 // --- Version ------------------------------------------------------------
-// theme_painter.cpp 0.0.6
+// theme_painter.cpp 0.0.30
 
 // --- Version history ----------------------------------------------------
+// v0.0.30: CHANGED FROM THE SHARED COPY: the outline of a button, field and list stays inside it above 100%
 // v0.0.6: Copied from Chrono IP Scanner 1.5.160
 
 namespace chrono_text {
@@ -61,12 +62,20 @@ bool hasFocusOrHover(const QStyleOption& option)
 
 // Draws in device pixels: a painter enlarged or reduced (the copier of ScaledStyle) is undone for the drawing, so a
 // one-pixel line stays one whole pixel. The rectangle given is in the painter's own coordinates.
+// DrawnScaled lays the middle of a control's first and last pixel onto the middle of its real first and last pixel, so
+// that is how a rectangle is mapped back. Mapped by its edges it came out up to half a pixel larger on every side when
+// enlarged, and rounded outward its outline fell just outside the control, where it is cut off.
+QRect inRealPixels(const QTransform& mapping, const QRect& rect)
+{
+    return mapping.mapRect(QRectF(rect).adjusted(0.5, 0.5, -0.5, -0.5)).adjusted(-0.5, -0.5, 0.5, 0.5).toRect();
+}
+
 class RealPixels
 {
 public:
     RealPixels(QPainter& painter, const QRect& rect)
         : m_painter(painter)
-        , m_rect(painter.transform().mapRect(QRectF(rect)).toAlignedRect())
+        , m_rect(inRealPixels(painter.transform(), rect))
         , m_mapping(painter.transform())
     {
         m_painter.save();

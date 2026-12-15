@@ -30,11 +30,13 @@
 #include <QStyleHints>
 
 #include <algorithm>
+#include <iterator>
 
 // --- Version ------------------------------------------------------------
-// appearance.cpp 0.0.6
+// appearance.cpp 0.0.30
 
 // --- Version history ----------------------------------------------------
+// v0.0.30: CHANGED FROM THE SHARED COPY: only the languages this version has a translation of are shown or chosen
 // v0.0.6: Copied from Chrono IP Scanner 1.5.131
 
 namespace chrono_text {
@@ -85,7 +87,7 @@ QList<Appearance::Language> Appearance::languages()
 {
     // Each language named in its own language, never translated, so a person finds their own whatever the program
     // shows (as in Chrono Viewer); in the order of those names.
-    return {
+    const QList<Language> everyProgram = {
         {.code = QStringLiteral("da"), .name = QStringLiteral("Dansk")},
         {.code = QStringLiteral("de"), .name = QStringLiteral("Deutsch")},
         {.code = QStringLiteral("en_GB"), .name = QStringLiteral("English (United Kingdom)")},
@@ -100,13 +102,17 @@ QList<Appearance::Language> Appearance::languages()
         {.code = QStringLiteral("sv"), .name = QStringLiteral("Svenska")},
         {.code = QStringLiteral("ja"), .name = QStringLiteral("日本語")},
     };
+    // Only those this version has a translation of (application-requirements.md, section 8.1 items 1 and 8).
+    QList<Language> carried;
+    std::copy_if(everyProgram.cbegin(), everyProgram.cend(), std::back_inserter(carried),
+                 [](const Language& language) { return isLanguageCarried(language.code); });
+    return carried;
 }
 
-QString Appearance::defaultLanguage(const QString& computer)
+QString Appearance::defaultLanguage(const QString& computer, const QList<Language>& known)
 {
     // The computer's language when the program has it, else US English (application-requirements.md, section 8.1
     // item 8): first the language with its country (en_GB, pt_PT), then the language alone (nl_BE gives nl).
-    const QList<Language> known = languages();
     const auto has = [&known](const QString& code) {
         return std::any_of(known.cbegin(), known.cend(), [&code](const Language& language) { return language.code == code; });
     };
@@ -119,7 +125,7 @@ QString Appearance::defaultLanguage(const QString& computer)
         return alone;
     }
     // Norwegian without its written form is Bokmål.
-    if (alone == QLatin1String("no")) {
+    if (alone == QLatin1String("no") && has(QStringLiteral("nb"))) {
         return QStringLiteral("nb");
     }
     return QStringLiteral("en_US");

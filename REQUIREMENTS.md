@@ -256,7 +256,9 @@ to 4), and the owner's decisions.
    scaling; it is at least 760 px wide and as high as General needs without a scroll bar.
 4. Settings › Preferences... (after Language, no key) opens the window, or brings the open one to the front. Leaving
    the program asks about unsaved changes in it first.
-5. General: Language (the languages the program carries, by name, the one in use first), Theme (Light, Dark, Follow
+5. General: Language (US English and the languages this version has a translation of, by name, the one in use first;
+   the default is the computer's language when it is one of them, else US English, and a kept language without a
+   translation counts as US English), Theme (Light, Dark, Follow
    the system), UI scaling (50% to 200% in steps of 5%, applied when the slider is released or by a key) and, last,
    Factory reset. "Delete All Settings" asks first; Reset deletes the settings file only and starts the program
    again, once the old one is gone. The open tabs and their unsaved changes come back.

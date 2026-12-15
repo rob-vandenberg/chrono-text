@@ -6,6 +6,10 @@
 #include <ScintillaEditBase.h>
 
 #include <QApplication>
+#include <QLineEdit>
+#include <QPushButton>
+#include <QSpinBox>
+#include <QVBoxLayout>
 #include <QFontInfo>
 #include <QMenu>
 #include <QMenuBar>
@@ -16,15 +20,20 @@
 #include <QtTest>
 
 // --- Version ------------------------------------------------------------
-// test_appearance.cpp 0.0.10
+// test_appearance.cpp 0.0.30
 
 // --- Version history ----------------------------------------------------
+// v0.0.30: The outlines at every scale; the default language
 // v0.0.10: Ctrl+Alt++, Ctrl+Alt+= and Ctrl+Alt+- change the scale by a step, Ctrl+Alt+0 resets it, and it is stored
 // v0.0.9: The menu bar and a menu row are half and double their size at 50% and 200%, within 1 pixel
 // v0.0.6: Initial release: the Chrono palette in both themes, --dark and --light, Noto Sans 10pt and the UI scaling
 
 using chrono_text::Appearance;
 using chrono_text::Theme;
+
+using chrono_text::setProgramScale;
+using chrono_text::ThemeColour;
+using chrono_text::themeColour;
 
 class TestAppearance : public QObject
 {
@@ -38,6 +47,9 @@ private slots:
     void theProgramFontIsNotoSansAtTenPoints();
     void theMenusScaleWithTheUiScaling();
     void theScaleKeysChangeAndStoreTheScale();
+    void theOutlinesStayInsideAtEveryScale();
+    void theDefaultLanguageIsOneTheProgramHas();
+    void aKeptLanguageWithoutATranslationShowsUsEnglish();
 
 private:
     QTemporaryDir m_folder;
@@ -171,6 +183,58 @@ void TestAppearance::theScaleKeysChangeAndStoreTheScale()
     QCOMPARE(chrono_text::programScale(), 50);
     press(Qt::Key_0);
     QCOMPARE(chrono_text::programScale(), 100);
+}
+
+void TestAppearance::theOutlinesStayInsideAtEveryScale()
+{
+    QSettings settings(m_folder.filePath("outlines.conf"), QSettings::IniFormat);
+    Appearance appearance(settings, Theme::Light);
+    QWidget window;
+    auto *column = new QVBoxLayout(&window);
+    auto *button = new QPushButton("Restore Defaults");
+    auto *field = new QLineEdit;
+    auto *box = new QSpinBox;
+    for (QWidget *each : std::initializer_list<QWidget *>{button, field, box}) {
+        each->setFocusPolicy(Qt::NoFocus);
+        column->addWidget(each, 0, Qt::AlignLeft);
+    }
+    window.show();
+    for (const int percent : {50, 75, 100, 110, 125, 150, 175, 200}) {
+        setProgramScale(percent);
+        QCoreApplication::processEvents();
+        for (const auto &[widget, line] : std::initializer_list<std::pair<QWidget *, ThemeColour>>{
+                 {button, ThemeColour::ButtonBorder}, {field, ThemeColour::FieldBorder}, {box, ThemeColour::FieldBorder}}) {
+            const QImage picture = widget->grab().toImage();
+            const int right = picture.width() - 1;
+            const int bottom = picture.height() - 1;
+            for (const QPoint &edge : {QPoint(right / 2, 0), QPoint(right / 2, bottom), QPoint(0, bottom / 2), QPoint(right, bottom / 2)}) {
+                QVERIFY2(picture.pixelColor(edge) == themeColour(line),
+                         qPrintable(QString("%1 at %2%: %3 at %4,%5").arg(widget->metaObject()->className()).arg(percent)
+                                        .arg(picture.pixelColor(edge).name()).arg(edge.x()).arg(edge.y())));
+            }
+        }
+    }
+    setProgramScale(100);
+}
+
+void TestAppearance::theDefaultLanguageIsOneTheProgramHas()
+{
+    QCOMPARE(Appearance::languages().size(), 1);  // US English is all this version has
+    QCOMPARE(Appearance::defaultLanguage("nl_NL"), QString("en_US"));
+    QCOMPARE(Appearance::defaultLanguage("no_NO"), QString("en_US"));
+    const QList<Appearance::Language> more = {{"en_US", ""}, {"en_GB", ""}, {"nl", ""}, {"nb", ""}};
+    QCOMPARE(Appearance::defaultLanguage("nl_BE", more), QString("nl"));
+    QCOMPARE(Appearance::defaultLanguage("no_NO", more), QString("nb"));
+    QCOMPARE(Appearance::defaultLanguage("en_GB", more), QString("en_GB"));
+    QCOMPARE(Appearance::defaultLanguage("fr_FR", more), QString("en_US"));
+}
+
+void TestAppearance::aKeptLanguageWithoutATranslationShowsUsEnglish()
+{
+    QSettings settings(m_folder.filePath("language.conf"), QSettings::IniFormat);
+    settings.setValue("appearance/language", "nl");
+    Appearance appearance(settings);
+    QCOMPARE(appearance.language(), QString("en_US"));
 }
 
 QTEST_MAIN(TestAppearance)

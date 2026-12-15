@@ -1,6 +1,7 @@
 #include "language_switch.h"
 
 #include <QApplication>
+#include <QFile>
 #include <QEvent>
 #include <QTranslator>
 #include <QWidget>
@@ -9,9 +10,10 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// language_switch.cpp 0.0.5
+// language_switch.cpp 0.0.30
 
 // --- Version history ----------------------------------------------------
+// v0.0.30: Whether a language is carried
 // v0.0.5: Initial release, copied from Chrono IP Scanner
 
 namespace {
@@ -63,6 +65,11 @@ void showLanguage(const QString &code)
         if (qtTexts.load(QStringLiteral(":/i18n/qtbase_%1").arg(code)))
             QApplication::installTranslator(&qtTexts);
     }
+}
+
+bool isLanguageCarried(const QString &code)
+{
+    return code == QLatin1String("en_US") || QFile::exists(QStringLiteral(":/i18n/chrono-text_%1.qm").arg(code));
 }
 
 void showTranslated(QWidget *owner, std::function<void()> setTexts)

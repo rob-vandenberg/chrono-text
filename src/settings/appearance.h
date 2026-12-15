@@ -25,9 +25,10 @@
 #include <optional>
 
 // --- Version ------------------------------------------------------------
-// appearance.h 0.0.6
+// appearance.h 0.0.30
 
 // --- Version history ----------------------------------------------------
+// v0.0.30: CHANGED FROM THE SHARED COPY: the languages this version has a translation of
 // v0.0.6: Copied from Chrono IP Scanner 1.5.131
 
 class QSettings;
@@ -60,11 +61,12 @@ public:
         QString code{};
         QString name{}; // in the language itself
     };
+    // The languages this version has a translation of, and US English.
     static QList<Language> languages();
     // The language these settings choose, without putting anything in use.
     static QString languageOf(const QSettings& settings);
     // The language of a first start: the computer's (a QLocale name such as nl_NL) when the program has it.
-    static QString defaultLanguage(const QString& computer);
+    static QString defaultLanguage(const QString& computer, const QList<Language>& known = languages());
 
 signals:
     // The colors or the theme changed; what keeps colors of its own makes them again.
