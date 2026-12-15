@@ -25,13 +25,15 @@
 #include <QObject>
 
 #include <map>
+#include <optional>
 
 class ScintillaEditBase;
 
 // --- Version ------------------------------------------------------------
-// text_styler.h 0.1.59
+// text_styler.h 0.1.60
 
 // --- Version history ----------------------------------------------------
+// v0.1.60: The theme that is being edited shows in every tab
 // v0.1.59: Tells that another theme is in use
 // v0.1.58: Changes of a theme show at once, without reading the texts again; one value for all styles
 // v0.1.56: A backslash in SQL
@@ -76,6 +78,9 @@ public:
     // Uses this in place of the file of that theme, which is not changed, until forgetChanges().
     void showChanged(const QString &themeName, const TextTheme &theme);
     void forgetChanges(const QString &themeName);
+    // While a theme is edited every tab shows it, whichever theme is in use; nothing: the theme in use again.
+    void showEdited(const std::optional<QString> &themeName);
+    bool isEditing() const { return m_edited.has_value(); }
     // The language of the current tab.
     QString currentLanguage() const;
     const AllStyles &allStyles() const;
@@ -98,8 +103,11 @@ signals:
     void themeChanged();
     // Another theme is in use, whether it looks different or not.
     void themeInUseChanged();
+    // isEditing() changed.
+    void editingChanged();
 
 private:
+    const QString &shownTheme() const;
     // Shows a theme in every tab that looks different with it.
     void use(const TextTheme &theme);
     void style(Document *document);
@@ -110,6 +118,7 @@ private:
     bool m_dark;
     bool m_sqlBackslashEscapes = true;
     ModeThemes m_themes;
+    std::optional<QString> m_edited;
     std::map<QString, TextTheme> m_changed;
     AllStyles m_allStyles;
     TextTheme m_written;  // the theme without the values for all styles

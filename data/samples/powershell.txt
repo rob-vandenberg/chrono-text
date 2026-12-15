@@ -1,0 +1,19 @@
+<#
+.SYNOPSIS
+Copies the pictures ⟦of the⟧ garden
+#>
+param([string]$Folder = "C:\garden")
+
+$count = 0
+foreach ($picture in Get-ChildItem $Folder) {
+    # Only the pictures‸
+    if ($picture.Extension -eq '.png') {
+        Copy-Item $picture.FullName 'D:\backup'
+        $count += 1
+    }
+}
+Write-Output "$count pictures are copied."
+dir $Folder
+$text = @"
+Ready
+"@

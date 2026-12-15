@@ -1,0 +1,15 @@
+# The birds ⟦of one⟧ garden
+---
+name: Back garden
+birds: 12
+open: true
+kinds:
+  - Blackbird
+  - Robin‸
+usual: &usual
+  food: seeds
+winter: *usual
+note: |
+  This text is kept
+  as it is.
+...

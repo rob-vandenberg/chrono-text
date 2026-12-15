@@ -1,0 +1,15 @@
+/* The page ⟦about the⟧ garden */
+@import url("birds.css");
+:root { --leaf: #2E7D32; }
+
+body {
+  color: var(--leaf);
+  font-family: "Noto Sans", sans-serif;
+  margin: 12px auto !important;‸
+}
+
+.bird:hover, #top::before {
+  content: 'tweet';
+}
+
+@media print { a[href] { color: red; } }

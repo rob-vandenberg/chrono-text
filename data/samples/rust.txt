@@ -1,0 +1,20 @@
+//! Counts the birds in a garden.
+/* A garden ⟦with its⟧ birds */
+use std::fmt;
+
+/// A garden and its name.
+struct Garden<'a> {
+    name: &'a str,
+    birds: Vec<u32>,
+}
+impl<'a> Garden<'a> {
+    fn total(&self) -> u32 {
+        self.birds.iter().sum()  // all of them‸
+    }
+}
+
+fn main() {
+    let garden = Garden { name: "Back garden", birds: vec![3, 5] };
+    println!("{}: {} {}", garden.name, garden.total(), 'x');
+    let folder = r"C:\garden";
+}

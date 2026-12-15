@@ -22,13 +22,13 @@
 #include "settings_pages/highlighting_page.h"
 #include "settings_pages/margins_page.h"
 #include "settings_pages/special_characters_page.h"
-#include "settings_pages/styles_page.h"
 #include "shared/sections_window/c_settings_window.h"
 
 // --- Version ------------------------------------------------------------
-// appearance_pages.cpp 0.1.59
+// appearance_pages.cpp 0.1.60
 
 // --- Version history ----------------------------------------------------
+// v0.1.60: Themes are changed in the Theme Editor
 // v0.1.59: The section is called Text area
 // v0.1.58: The page Styles works
 // v0.1.57: The sub-section Styles
@@ -40,7 +40,6 @@ void addAppearancePages(CSettingsWindow &window, TextStyler &styler, QSettings &
 {
     const int appearance = window.addSection(new SettingsPage(QT_TRANSLATE_NOOP("Settings", "Text area")));
     window.addSection(new ColorsPage(styler, settings), appearance);
-    window.addSection(new StylesPage(styler, settings), appearance);
     window.addSection(new CaretPage(styler, settings), appearance);
     window.addSection(new MarginsPage(styler, settings), appearance);
     window.addSection(new HighlightingPage, appearance);

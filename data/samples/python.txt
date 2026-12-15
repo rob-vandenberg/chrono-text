@@ -1,0 +1,19 @@
+# Counts the birds in the garden
+import math
+from pathlib import Path
+
+@staticmethod
+def average(counts, digits=1):
+    """Gives the ⟦average of the⟧ counts."""
+    total = sum(counts)
+    return round(total / len(counts), digits)
+
+class Garden:
+    '''A garden with its birds.'''
+    name = 'Back garden'‸
+
+    def report(self, birds):
+        ## Only the birds that were seen
+        seen = [bird for bird in birds if bird.count > 0]
+        print(f"{self.name}: {len(seen)} kinds", f'{math.pi}')
+        return "None" if not seen else seen[0]

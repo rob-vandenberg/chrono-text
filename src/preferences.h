@@ -27,18 +27,20 @@ class MainWindow;
 class QSettings;
 
 // --- Version ------------------------------------------------------------
-// preferences.h 0.0.32
+// preferences.h 0.1.60
 
 // --- Version history ----------------------------------------------------
+// v0.1.60: Opens the Theme Editor
 // v0.0.32: The text of the factory reset warning
 // v0.0.29: Initial release
 
 namespace chrono_text {
 
 class Appearance;
+class CThemeEditor;
 
 // Settings › Preferences...: opens the Settings window with Chrono Text's sections, and hands the program's language,
-// theme and UI scaling to its General section.
+// theme and UI scaling to its General section. Settings › Theme Editor... opens the Theme Editor.
 class Preferences : public QObject, public CGeneralProgram
 {
     Q_OBJECT
@@ -50,6 +52,9 @@ public:
     void open();
     // The open Settings window; null when none is.
     CSettingsWindow *window() const;
+    // The same for the Theme Editor, which opens at the language of the current tab.
+    void openThemeEditor();
+    CThemeEditor *themeEditor() const;
 
     QList<Language> languages() const override;
     QString language() const override;
@@ -72,6 +77,7 @@ private:
     Appearance &m_appearance;
     QSettings &m_settings;
     QPointer<CSettingsWindow> m_window;
+    QPointer<CThemeEditor> m_themeEditor;
     bool m_resetting = false;
 };
 

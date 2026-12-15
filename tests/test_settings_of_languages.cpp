@@ -60,9 +60,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_settings_of_languages.cpp 0.1.57
+// test_settings_of_languages.cpp 0.1.60
 
 // --- Version history ----------------------------------------------------
+// v0.1.60: The page Edit theme is gone
 // v0.1.57: The sub-sections Styles and File types
 // v0.1.56: Initial release
 
@@ -187,10 +188,10 @@ void TestSettingsOfLanguages::thePagesStandAfterSearch()
 {
     const LanguagesPage *languages = page();
     const CSettingsWindow *window = m_preferences->window();
-    QCOMPARE(window->section(24)->title(), QString("Search"));
-    QCOMPARE(window->section(25)->title(), QString("Languages"));
-    QCOMPARE(window->section(26)->title(), QString("Printing"));
-    QCOMPARE(window->section(27)->title(), QString("Keyboard shortcuts"));
+    QCOMPARE(window->section(23)->title(), QString("Search"));
+    QCOMPARE(window->section(24)->title(), QString("Languages"));
+    QCOMPARE(window->section(25)->title(), QString("Printing"));
+    QCOMPARE(window->section(26)->title(), QString("Keyboard shortcuts"));
     QCOMPARE(languages->languageList()->count(), static_cast<int>(languages::all().size()));
     for (int row = 0; row < languages->languageList()->count(); ++row)
         QCOMPARE(languages->languageList()->item(row)->checkState(), Qt::Checked);
@@ -202,7 +203,7 @@ void TestSettingsOfLanguages::thePagesStandAfterSearch()
 void TestSettingsOfLanguages::allOfPrintingIsGrey()
 {
     m_preferences->open();
-    const CSettingsSection *printing = m_preferences->window()->section(26);
+    const CSettingsSection *printing = m_preferences->window()->section(25);
     QVERIFY(!printing->canRestoreDefaults());
     for (const QWidget *control : printing->findChildren<QWidget *>()) {
         if (control->focusPolicy() != Qt::NoFocus && control->window() == m_preferences->window())  // not the open list of a dropdown
@@ -305,7 +306,7 @@ void TestSettingsOfLanguages::theListWorksWithTheKeyboard()
 {
     LanguagesPage *languages = page();
     QListWidget *list = languages->languageList();
-    m_preferences->window()->setCurrentSection(25);
+    m_preferences->window()->setCurrentSection(24);
     QCOMPARE(list->currentRow(), 1);
     QTest::keyClick(list, Qt::Key_Space);
     QCOMPARE(list->item(1)->checkState(), Qt::Unchecked);
@@ -319,13 +320,13 @@ void TestSettingsOfLanguages::theListWorksWithTheKeyboard()
 void TestSettingsOfLanguages::theSearchShowsTheLanguage()
 {
     LanguagesPage *languages = page();
-    m_preferences->window()->setCurrentSection(25);
+    m_preferences->window()->setCurrentSection(24);
     QCoreApplication::processEvents();
     const QListWidget *list = languages->languageList();
     const QListWidgetItem *yaml = item(languages, "yaml");
     QVERIFY(!list->viewport()->rect().contains(list->visualItemRect(yaml)));
     QTest::keyClicks(m_preferences->window()->searchField(), "yaml");
-    m_preferences->window()->setCurrentSection(25);
+    m_preferences->window()->setCurrentSection(24);
     QVERIFY(list->viewport()->rect().contains(list->visualItemRect(yaml)));
 }
 

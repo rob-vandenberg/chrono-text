@@ -1,0 +1,14 @@
+<?php
+/* Counts the birds ⟦in the⟧ garden */
+function average($counts) {
+    // No birds, no average‸
+    if (count($counts) === 0) {
+        return 0;
+    }
+    return array_sum($counts) / count($counts);
+}
+
+$name = 'Back garden';
+$birds = [3, 5, 12];
+echo "Seen in $name: {$birds[0]}";
+?>

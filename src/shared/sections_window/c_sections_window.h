@@ -36,9 +36,10 @@ class QSettings;
 class QStackedWidget;
 
 // --- Version ------------------------------------------------------------
-// c_sections_window.h 0.1.57
+// c_sections_window.h 0.1.60
 
 // --- Version history ----------------------------------------------------
+// v0.1.60: A place above the search field; a search of the names only
 // v0.1.57: The list has room for its scroll bar
 // v0.0.37: The page starts level with the search field
 // v0.0.36: The keys to the search field and the sections, with their focus; the order of Tab; an exact match opens first
@@ -76,7 +77,8 @@ public:
 
     // Adds a search field above the list, as wide as it; the page starts level with it. Typing leaves the sections that match, opens the first and
     // marks the matching words on its page; it changes nothing else. Emptying the field brings every section back.
-    void enableSearch();
+    // With `byNameOnly` it finds the sections by their names alone, never by what is on their pages.
+    void enableSearch(bool byNameOnly = false);
     CSearchField *searchField() const;  // null without enableSearch()
     QLabel *nothingFound() const;       // null without enableSearch()
     // Puts the user in the search field, with the words of before selected; the open section stays.
@@ -85,6 +87,9 @@ public:
     // The keys to the search field and to the previous and next section, from everywhere in the window. Without them,
     // only the list and the search field change the section, by Up, Down, PgUp and PgDn.
     void setKeys(const CSectionKeys::Keys &keys);
+
+    // A column above the search field, for what holds for every section. The list is at least as wide as it.
+    QBoxLayout *aboveList();
 
     QBoxLayout *listButtons() const;
     QBoxLayout *pageButtons() const;
@@ -139,6 +144,8 @@ private:
     QBoxLayout *m_pageButtons;
     QBoxLayout *m_rightButtons;
     QGridLayout *m_layout;
+    QWidget *m_above = nullptr;  // null until aboveList()
+    bool m_findsByNameOnly = false;
     CSearchField *m_search = nullptr;
     QLabel *m_nothing = nullptr;
     CSectionKeys *m_keys = nullptr;

@@ -1,0 +1,438 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+//
+// Chrono Text, a text editor for Linux.
+// Copyright (C) 2026 Rob Vandenberg <RobVandenberg64@gmail.com>
+//
+// This program is free software: you can redistribute it and/or modify it
+// under the terms of the GNU Affero General Public License version 3 as
+// published by the Free Software Foundation.
+//
+// This program is distributed in the hope that it will be useful, but
+// WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU Affero
+// General Public License for more details.
+//
+// You should have received a copy of the GNU Affero General Public License
+// along with this program. If not, see <https://www.gnu.org/licenses/>.
+
+#include "theme_editor/theme_page.h"
+
+#include "documents/text_styler.h"
+#include "settings/program_scale.h"
+#include "settings/scaled_sizes.h"
+#include "settings_pages/color_choice.h"
+#include "theme_editor/style_names.h"
+#include "theme_editor/theme_sample.h"
+
+#include <Scintilla.h>
+
+#include <QCheckBox>
+#include <QComboBox>
+#include <QEvent>
+#include <QFontDatabase>
+#include <QLabel>
+#include <QLineEdit>
+#include <QListWidget>
+#include <QPushButton>
+#include <QSignalBlocker>
+#include <QTimer>
+#include <QVBoxLayout>
+
+#include <algorithm>
+
+// --- Version ------------------------------------------------------------
+// theme_page.cpp 0.1.60
+
+// --- Version history ----------------------------------------------------
+// v0.1.60: A page of the Theme Editor, with a sample
+// v0.1.59: Edit theme: it changes the theme in use
+// v0.1.58: Colors and fonts can be changed
+// v0.1.57: Initial release
+
+namespace chrono_text {
+
+namespace {
+
+constexpr int listWidth = 300;
+constexpr int partListHeight = 240;
+constexpr int shownItems = 20;  // before a list needs a scroll bar
+constexpr int smallestSize = 1;
+constexpr int largestSize = 99;
+constexpr int boldBit = 1;
+constexpr int italicBit = 2;
+constexpr int underlineBit = 4;
+constexpr int typingPause = 600;  // milliseconds after which a typed size counts
+
+// The global styles that the program uses; the others come with later steps.
+bool isUsed(const QString &name)
+{
+    static const QStringList used{normalText().name, QStringLiteral("Current line background colour"), QStringLiteral("Selected text colour"),
+        QStringLiteral("Multi-selected text color"), QStringLiteral("Caret colour"), QStringLiteral("Multi-edit carets color"), QStringLiteral("Edge colour"),
+        QStringLiteral("Line number margin"), QStringLiteral("Find matches highlight all"), all_styles::overrideName};
+    return used.contains(name);
+}
+
+// The default theme, which has every style there is.
+const TextTheme &everyStyle()
+{
+    static const TextTheme theme = text_themes::read(text_themes::shippedFile(text_themes::lightDefault)).value_or(TextTheme());
+    return theme;
+}
+
+QString asNormalText()
+{
+    return QCoreApplication::translate("ThemeEditor", "Same as normal text");
+}
+
+} // namespace
+
+ThemePage::ThemePage(EditedTheme &edited, const QString &language)
+    : SettingsPage("")
+    , m_edited(edited)
+    , m_language(language)
+{
+    const bool hasSample = ThemeSample::exists(m_language);
+    QVBoxLayout *choice = group(hasSample ? QT_TRANSLATE_NOOP("Settings", "Click on what you want to change")
+                                          : QT_TRANSLATE_NOOP("Settings", "Choose what you want to change"));
+    m_damaged = note(choice, "");
+    if (hasSample) {
+        m_sample = new ThemeSample(m_language);
+        choice->addWidget(m_sample);
+        connect(m_sample, &ThemeSample::chosen, this, &ThemePage::choose);
+    } else {
+        addList(choice);
+    }
+    QVBoxLayout *look = addGroup(QString());
+    m_partGroup = groupCount() - 1;
+    m_everywhere = note(look, QT_TRANSLATE_NOOP("Settings", "For all languages"));
+    m_note = note(look, "");
+    m_foreground = color(look, QT_TRANSLATE_NOOP("Settings", "Text color:"));
+    m_background = color(look, QT_TRANSLATE_NOOP("Settings", "Background color:"));
+    m_font = list(look, QT_TRANSLATE_NOOP("Settings", "Font:"), {}, -1);
+    m_size = list(look, QT_TRANSLATE_NOOP("Settings", "Size:"), {}, -1, QT_TRANSLATE_NOOP("Settings", "points"));
+    m_bold = tick(look, QT_TRANSLATE_NOOP("Settings", "Bold"));
+    m_italic = tick(look, QT_TRANSLATE_NOOP("Settings", "Italic"));
+    m_underline = tick(look, QT_TRANSLATE_NOOP("Settings", "Underline"));
+    setScaledFixedWidth(m_font, listWidth);
+    m_font->setMaxVisibleItems(shownItems);
+    m_size->setEditable(true);
+    m_size->setInsertPolicy(QComboBox::NoInsert);
+    m_size->setCompleter(nullptr);
+    if (hasSample) {
+        m_more = new QPushButton;
+        m_more->setAutoDefault(false);
+        look->addWidget(m_more, 0, Qt::AlignLeft);
+        addList(look);
+        connect(m_more, &QPushButton::clicked, this, [this] {
+            openList(m_list->isHidden());
+            emit listOpened(!m_list->isHidden());
+        });
+        openList(false);
+    }
+    if (m_language.isEmpty())
+        addAllStyles();
+
+    m_sizeTyped = new QTimer(this);
+    m_sizeTyped->setSingleShot(true);
+    m_sizeTyped->setInterval(typingPause);
+    connect(m_foreground, &ColorChoice::changed, this, [this] {
+        change([this](ThemeStyle &changed) {
+            changed.writtenForeground = m_foreground->color();
+            changed.countedColours = m_foreground->isOn() ? changed.countedColours | 1 : changed.countedColours & ~1;
+        });
+    });
+    connect(m_background, &ColorChoice::changed, this, [this] {
+        change([this](ThemeStyle &changed) {
+            changed.writtenBackground = m_background->color();
+            changed.countedColours = m_background->isOn() ? changed.countedColours | 2 : changed.countedColours & ~2;
+        });
+    });
+    connect(m_font, &QComboBox::activated, this, [this] {
+        change([this](ThemeStyle &style) { style.fontName = m_font->currentData().toString(); });
+    });
+    // A typed size counts when the number is complete: after a pause, with Enter, or when the user leaves the field.
+    connect(m_size, &QComboBox::activated, this, &ThemePage::takeSize);
+    connect(m_size->lineEdit(), &QLineEdit::textEdited, m_sizeTyped, qOverload<>(&QTimer::start));
+    connect(m_sizeTyped, &QTimer::timeout, this, &ThemePage::takeSize);
+    connect(m_size->lineEdit(), &QLineEdit::editingFinished, this, [this] {
+        if (m_size->lineEdit()->isModified())
+            takeSize();
+        showPart();  // something that is no size is not taken: the size in use comes back
+    });
+    connect(m_bold, &QCheckBox::toggled, this, [this](bool isOn) { takeBits(boldBit, isOn); });
+    connect(m_italic, &QCheckBox::toggled, this, [this](bool isOn) { takeBits(italicBit, isOn); });
+    connect(m_underline, &QCheckBox::toggled, this, [this](bool isOn) { takeBits(underlineBit, isOn); });
+    m_part = normalText();
+    fillList();
+    showTheme();
+    choose(firstPart());
+}
+
+void ThemePage::addList(QBoxLayout *group)
+{
+    m_list = new QListWidget;
+    setScaledFixedWidth(m_list, listWidth);
+    whenScaled(m_list, [this] { m_list->setFixedHeight(scaledSize(partListHeight)); });
+    group->addWidget(m_list);
+    connect(m_list, &QListWidget::currentRowChanged, this, [this](int row) {
+        if (row >= 0)
+            choose(m_listed[static_cast<std::size_t>(row)].part);
+    });
+}
+
+void ThemePage::addAllStyles()
+{
+    QVBoxLayout *all = group(QT_TRANSLATE_NOOP("Settings", "One value for all styles"));
+    note(all, QT_TRANSLATE_NOOP("Settings", "The values are those of \"One value for all styles\" in the list of More..."));
+    for (const char *part : {QT_TRANSLATE_NOOP("Settings", "Text color"), QT_TRANSLATE_NOOP("Settings", "Background color"), QT_TRANSLATE_NOOP("Settings", "Font"),
+                             QT_TRANSLATE_NOOP("Settings", "Size"), QT_TRANSLATE_NOOP("Settings", "Bold"), QT_TRANSLATE_NOOP("Settings", "Italic"),
+                             QT_TRANSLATE_NOOP("Settings", "Underline")})
+        m_all.push_back(tick(all, part));
+    for (QCheckBox *box : m_all)
+        connect(box, &QCheckBox::toggled, this, &ThemePage::takeAll);
+}
+
+void ThemePage::openList(bool isOpen)
+{
+    if (m_more == nullptr)
+        return;
+    m_list->setVisible(isOpen);
+    m_more->setText(isOpen ? QCoreApplication::translate("ThemeEditor", "Less") : QCoreApplication::translate("ThemeEditor", "More..."));
+}
+
+std::vector<ThemePage::Listed> ThemePage::listed() const
+{
+    std::vector<Listed> all{{normalText(), normalText().name}};
+    if (m_language.isEmpty()) {
+        for (const ThemeStyle &style : everyStyle().globals) {
+            if (style.name != normalText().name)
+                all.push_back({{{}, 0, style.name}, style.name});
+        }
+        return all;
+    }
+    // Also what the theme that is edited has more.
+    for (const TextTheme *theme : {&everyStyle(), &m_edited.theme()}) {
+        const LexerTheme *lexer = theme->lexer(m_language);
+        if (lexer == nullptr)
+            continue;
+        for (const ThemeStyle &style : lexer->styles) {
+            const ThemePart part{m_language, style.id, {}};
+            if (std::none_of(all.begin(), all.end(), [&part](const Listed &one) { return one.part == part; }))
+                all.push_back({part, style.name});
+        }
+    }
+    return all;
+}
+
+QString ThemePage::shownName(const Listed &one) const
+{
+    if (one.part.language.isEmpty())
+        return style_names::ofGlobal(one.part.name);
+    const QString plain = style_names::ofLanguage(one.part.language, one.part.style);
+    return plain.isEmpty() ? one.fileName : plain;
+}
+
+QString ThemePage::shownName() const
+{
+    const auto found = std::find_if(m_listed.begin(), m_listed.end(), [this](const Listed &one) { return one.part == m_part; });
+    return shownName(found == m_listed.end() ? Listed{m_part, m_part.name} : *found);
+}
+
+ThemePart ThemePage::firstPart() const
+{
+    if (m_language.isEmpty())
+        return normalText();
+    // In the sample, the first comment there is.
+    if (m_sample != nullptr) {
+        for (const Listed &one : m_listed) {
+            if (one.fileName.contains(QLatin1String("COMMENT")) && !m_sample->placesOf(one.part).empty())
+                return one.part;
+        }
+        for (const Listed &one : m_listed) {
+            if (!one.part.language.isEmpty() && !m_sample->placesOf(one.part).empty())
+                return one.part;
+        }
+    }
+    const auto comment = std::find_if(m_listed.begin(), m_listed.end(), [](const Listed &one) { return one.fileName.contains(QLatin1String("COMMENT")); });
+    if (comment != m_listed.end())
+        return comment->part;
+    return m_listed.size() > 1 ? m_listed[1].part : normalText();
+}
+
+void ThemePage::fillList()
+{
+    const QSignalBlocker quiet(m_list);
+    m_listed = listed();
+    m_list->clear();
+    for (const Listed &one : m_listed) {
+        auto *item = new QListWidgetItem(shownName(one), m_list);
+        item->setToolTip(one.fileName);
+        if (one.part.language.isEmpty() && !isUsed(one.part.name))
+            item->setFlags(Qt::NoItemFlags);
+    }
+}
+
+void ThemePage::showTheme()
+{
+    if (listed() != m_listed)
+        fillList();
+    if (m_sample != nullptr) {
+        std::vector<int> styles;
+        for (const Listed &one : m_listed) {
+            if (!one.part.language.isEmpty())
+                styles.push_back(one.part.style);
+        }
+        m_sample->show(m_edited.styler().theme(), m_edited.styler().look().hasOwnSelectionColor, styles);
+    }
+    showPart();
+    showAll();
+}
+
+void ThemePage::choose(const ThemePart &part)
+{
+    if (m_sizeTyped->isActive())
+        takeSize();  // of the part before
+    m_part = part;
+    showPart();
+}
+
+void ThemePage::showPart()
+{
+    const ThemeStyle *found = m_edited.isDamaged() ? nullptr : m_edited.style(m_part);
+    const ThemeStyle style = found == nullptr ? ThemeStyle() : *found;
+    const bool isNormalText = m_part == normalText();
+    const bool isOfLanguage = !m_part.language.isEmpty();
+    // Only a style of the text falls back to normal text; the caret and the other named colors don't.
+    const bool isTextStyle = isOfLanguage || (style.id > STYLE_DEFAULT && style.id <= STYLE_LASTPREDEFINED);
+    const bool canBeOff = isTextStyle || style.name == all_styles::overrideName;
+    if (m_sample != nullptr)
+        m_sample->choose(m_part);
+    {
+        const QSignalBlocker quiet(m_list);
+        const auto place = std::find_if(m_listed.begin(), m_listed.end(), [this](const Listed &one) { return one.part == m_part; });
+        m_list->setCurrentRow(place == m_listed.end() ? -1 : static_cast<int>(place - m_listed.begin()));
+    }
+    groupHeading(m_partGroup)->setText(shownName());
+    // What has one value for all styles can't be changed for one of them.
+    const AllStyles &all = m_edited.allStyles();
+    const bool canBeSame = isOfLanguage || isNormalText;
+    const auto isOwn = [canBeSame](bool isSame) { return !(canBeSame && isSame); };
+    m_foreground->show(style.writtenForeground, (style.countedColours & 1) != 0, canBeOff);
+    m_background->show(style.writtenBackground, (style.countedColours & 2) != 0, canBeOff);
+    setUsable(m_foreground, style.writtenForeground.has_value() && isOwn(all.hasForeground));
+    setUsable(m_background, style.writtenBackground.has_value() && isOwn(all.hasBackground));
+    showFont(style, isNormalText);
+    setUsable(m_font, style.hasFont && isOwn(all.hasFont));
+    setUsable(m_size, style.hasFont && isOwn(all.hasSize));
+    setUsable(m_bold, style.hasFont && isOwn(all.isBold));
+    setUsable(m_italic, style.hasFont && isOwn(all.isItalic));
+    setUsable(m_underline, style.hasFont && isOwn(all.isUnderlined));
+    showNotes(found != nullptr, canBeSame && all != AllStyles());
+}
+
+void ThemePage::showNotes(bool hasStyle, bool isSameForAll)
+{
+    const bool isDamaged = m_edited.isDamaged();
+    m_damaged->setText(isDamaged ? QCoreApplication::translate("ThemeEditor", "This theme file is damaged: %1").arg(text_themes::ownFile(m_edited.name())) : QString());
+    m_damaged->setVisible(isDamaged);
+    m_everywhere->setVisible(m_part.language.isEmpty() && !m_language.isEmpty());
+    QString text;
+    if (!hasStyle && !isDamaged)
+        text = QCoreApplication::translate("ThemeEditor", "This theme has no style of its own for this part.");
+    else if (hasStyle && isSameForAll)
+        text = QCoreApplication::translate("ThemeEditor", "What is grey is the same for all styles, see \"All languages\".");
+    m_note->setText(text);
+    m_note->setVisible(!text.isEmpty());
+}
+
+void ThemePage::showFont(const ThemeStyle &style, bool isNormalText)
+{
+    const ThemeStyle *base = m_edited.style(normalText());
+    const QSignalBlocker quietFont(m_font);
+    const QSignalBlocker quietSize(m_size);
+    static const QStringList families = QFontDatabase::families();
+    m_font->clear();
+    if (!isNormalText)
+        m_font->addItem(asNormalText(), QString());
+    for (const QString &family : families)
+        m_font->addItem(family, family);
+    int font = m_font->findData(isNormalText && style.fontName.isEmpty() ? availableFont({}) : style.fontName, Qt::UserRole, Qt::MatchFixedString);
+    if (font < 0) {
+        font = isNormalText ? 0 : 1;
+        m_font->insertItem(font, QCoreApplication::translate("Settings", "%1 (not on this computer)").arg(style.fontName), style.fontName);
+    }
+    m_font->setCurrentIndex(font);
+    if (!m_sizeTyped->isActive()) {  // else the user is typing it
+        m_size->clear();
+        if (!isNormalText)
+            m_size->addItem(asNormalText());
+        for (const int size : {5, 6, 7, 8, 9, 10, 11, 12, 14, 16, 18, 20, 22, 24, 26, 28})
+            m_size->addItem(QString::number(size));
+        constexpr int usualSize = 10;
+        const int size = style.fontSize.value_or(0);
+        m_size->setCurrentText(size > 0 ? QString::number(size) : isNormalText ? QString::number(usualSize) : asNormalText());
+    }
+    const int bits = style.fontStyle.value_or(base == nullptr ? 0 : base->fontStyle.value_or(0));
+    for (const auto &[box, bit] : {std::pair(m_bold, boldBit), std::pair(m_italic, italicBit), std::pair(m_underline, underlineBit)}) {
+        const QSignalBlocker quiet(box);
+        box->setChecked(style.hasFont && (bits & bit) != 0);
+    }
+}
+
+void ThemePage::change(const std::function<void(ThemeStyle &)> &one)
+{
+    m_edited.change(m_part, one);
+}
+
+void ThemePage::takeSize()
+{
+    m_sizeTyped->stop();
+    const QString typed = m_size->currentText();
+    bool isNumber = false;
+    const int size = typed.trimmed().toInt(&isNumber);
+    if (isNumber ? size < smallestSize || size > largestSize : typed != asNormalText())
+        return;
+    const ThemeStyle *style = m_edited.style(m_part);
+    const std::optional<int> taken = isNumber ? std::optional<int>(size) : std::nullopt;
+    if (style != nullptr && style->fontSize != taken)
+        change([&](ThemeStyle &changed) { changed.fontSize = taken; });
+}
+
+void ThemePage::takeBits(int bit, bool isOn)
+{
+    const ThemeStyle *base = m_edited.style(normalText());
+    const int before = base == nullptr ? 0 : base->fontStyle.value_or(0);
+    change([&](ThemeStyle &style) {
+        const int bits = style.fontStyle.value_or(before);
+        style.fontStyle = isOn ? bits | bit : bits & ~bit;
+    });
+}
+
+void ThemePage::showAll()
+{
+    const AllStyles &all = m_edited.allStyles();
+    const std::vector<bool> values{all.hasForeground, all.hasBackground, all.hasFont, all.hasSize, all.isBold, all.isItalic, all.isUnderlined};
+    for (std::size_t index = 0; index < m_all.size(); ++index) {
+        const QSignalBlocker quiet(m_all[index]);
+        m_all[index]->setChecked(values[index]);
+        m_all[index]->setEnabled(!m_edited.isDamaged());
+    }
+}
+
+void ThemePage::takeAll()
+{
+    const auto isOn = [this](std::size_t index) { return m_all[index]->isChecked(); };
+    m_edited.setAllStyles({isOn(0), isOn(1), isOn(2), isOn(3), isOn(4), isOn(5), isOn(6)});
+}
+
+void ThemePage::changeEvent(QEvent *event)
+{
+    SettingsPage::changeEvent(event);
+    if (event->type() != QEvent::LanguageChange)
+        return;
+    openList(!m_list->isHidden());
+    fillList();
+    showPart();
+}
+
+} // namespace chrono_text

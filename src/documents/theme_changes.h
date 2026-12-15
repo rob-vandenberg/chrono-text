@@ -22,9 +22,10 @@
 #include <map>
 
 // --- Version ------------------------------------------------------------
-// theme_changes.h 0.1.58
+// theme_changes.h 0.1.60
 
 // --- Version history ----------------------------------------------------
+// v0.1.60: What the theme was when it was opened or saved
 // v0.1.58: Initial release
 
 namespace chrono_text {
@@ -42,6 +43,10 @@ public:
     const TextTheme &theme(const QString &name);
     // The user's own file can't be read as a theme: it can only be restored.
     bool isDamaged(const QString &name);
+    // The theme as it was when it was opened, last saved or restored.
+    const TextTheme &start(const QString &name);
+    // A shipped theme that the user changed, or whose own copy is damaged.
+    bool canBeRestored(const QString &name);
     // Only a shipped theme has defaults.
     static bool hasDefault(const QString &name);
 
@@ -58,6 +63,8 @@ private:
     struct Entry {
         TextTheme saved;
         TextTheme now;
+        TextTheme start;
+        std::optional<TextTheme> shipped;
         bool isDamaged = false;
         bool isRestored = false;  // the user's copy has to go
     };

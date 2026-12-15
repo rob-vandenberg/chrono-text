@@ -1,0 +1,13 @@
+{
+  "name": "Back garden",
+  "birds": 12,
+  "open": true,
+  "owner": null,‸
+  "note": "Open on Sunday",
+  "page": "https://example.com/garden",
+  "kinds": [
+    "⟦Blackbird⟧",
+    "Robin"
+  ],
+  "size": 24.5
+}

@@ -34,9 +34,10 @@
 #include <array>
 
 // --- Version ------------------------------------------------------------
-// text_styler.cpp 0.1.59
+// text_styler.cpp 0.1.60
 
 // --- Version history ----------------------------------------------------
+// v0.1.60: The theme that is being edited shows in every tab
 // v0.1.59: Tells that another theme is in use
 // v0.1.58: Changes of a theme show at once, without reading the texts again; one value for all styles
 // v0.1.56: A backslash in SQL
@@ -270,7 +271,7 @@ void TextStyler::showDark(bool dark)
         return;
     const QString before = themeInUse();
     m_dark = dark;
-    setTheme(themeInUse());
+    setTheme(shownTheme());
     if (themeInUse() != before)
         emit themeInUseChanged();
 }
@@ -286,7 +287,7 @@ void TextStyler::setModeThemes(const ModeThemes &themes)
     m_themes = themes;
     if (themeInUse() == before)
         return;
-    setTheme(themeInUse());
+    setTheme(shownTheme());
     emit themeInUseChanged();
 }
 
@@ -351,14 +352,30 @@ void TextStyler::use(const TextTheme &theme)
 void TextStyler::showChanged(const QString &themeName, const TextTheme &theme)
 {
     m_changed[themeName] = theme;
-    if (themeName == themeInUse())
+    if (themeName == shownTheme())
         use(theme);
 }
 
 void TextStyler::forgetChanges(const QString &themeName)
 {
-    if (m_changed.erase(themeName) != 0 && themeName == themeInUse())
+    if (m_changed.erase(themeName) != 0 && themeName == shownTheme())
         setTheme(themeName);
+}
+
+const QString &TextStyler::shownTheme() const
+{
+    return m_edited ? *m_edited : themeInUse();
+}
+
+void TextStyler::showEdited(const std::optional<QString> &themeName)
+{
+    if (themeName == m_edited)
+        return;
+    const bool wasEditing = isEditing();
+    m_edited = themeName;
+    setTheme(shownTheme());
+    if (isEditing() != wasEditing)
+        emit editingChanged();
 }
 
 QString TextStyler::currentLanguage() const

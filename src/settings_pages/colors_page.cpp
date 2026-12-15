@@ -22,14 +22,16 @@
 #include <QCheckBox>
 #include <QComboBox>
 #include <QEvent>
+#include <QLabel>
 #include <QSettings>
 #include <QSignalBlocker>
 #include <QVBoxLayout>
 
 // --- Version ------------------------------------------------------------
-// colors_page.cpp 0.1.59
+// colors_page.cpp 0.1.60
 
 // --- Version history ----------------------------------------------------
+// v0.1.60: Says that the Theme Editor is open
 // v0.1.59: The page is called Theme
 // v0.0.40: The page Colors, a sub-section of Appearance; the color of selected text
 // v0.0.32: Initial release
@@ -78,6 +80,11 @@ ColorsPage::ColorsPage(TextStyler &styler, QSettings &settings)
             emit changed();
         });
     }
+    m_editorNote = note(static_cast<QBoxLayout *>(m_light->parentWidget()->layout()),
+                        QT_TRANSLATE_NOOP("Settings", "The Theme Editor is open: the tabs show the theme you edit there until you close it."));
+    const auto showEditor = [this] { m_editorNote->setVisible(m_styler.isEditing()); };
+    connect(&m_styler, &TextStyler::editingChanged, this, showEditor);
+    showEditor();
     m_selection = tick(group(QT_TRANSLATE_NOOP("Settings", "Selected text")),
                        QT_TRANSLATE_NOOP("Settings", "Give selected text its own color, from the theme"));
     showTexts();

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE garden SYSTEM "garden.dtd">
+<!-- The birds ⟦of one⟧ garden -->
+<garden name="Back garden">
+  <bird count='12'>
+    <name>Blackbird</name>
+    <note>Small &amp; black</note>
+  </bird>‸
+  <empty/>
+  <![CDATA[Text that is kept as it is]]>
+</garden>

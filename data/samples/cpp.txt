@@ -1,0 +1,20 @@
+/** Keeps the score of a game.
+ *  @param points the points to add
+ */
+#include <string>
+/* The score ⟦starts at⟧ zero */
+class Score {
+public:
+    char sign = '+';
+    int add(int points) {
+        if (points < 0 || m_total + points > 100)
+            return -1;  // too many points‸
+        m_total += points;
+        return m_total;
+    }
+    std::string name = "Player";
+    const char *raw = R"(C:\games)";
+
+private:
+    int m_total = 0;
+};

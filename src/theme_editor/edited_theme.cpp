@@ -1,0 +1,186 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+//
+// Chrono Text, a text editor for Linux.
+// Copyright (C) 2026 Rob Vandenberg <RobVandenberg64@gmail.com>
+//
+// This program is free software: you can redistribute it and/or modify it
+// under the terms of the GNU Affero General Public License version 3 as
+// published by the Free Software Foundation.
+//
+// This program is distributed in the hope that it will be useful, but
+// WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU Affero
+// General Public License for more details.
+//
+// You should have received a copy of the GNU Affero General Public License
+// along with this program. If not, see <https://www.gnu.org/licenses/>.
+
+#include "theme_editor/edited_theme.h"
+
+#include "documents/text_styler.h"
+
+// --- Version ------------------------------------------------------------
+// edited_theme.cpp 0.1.60
+
+// --- Version history ----------------------------------------------------
+// v0.1.60: Initial release
+
+namespace chrono_text {
+
+namespace {
+
+ThemeStyle *find(TextTheme &theme, const ThemePart &part)
+{
+    if (part.language.isEmpty()) {
+        for (ThemeStyle &style : theme.globals) {
+            if (style.name == part.name)
+                return &style;
+        }
+        return nullptr;
+    }
+    for (LexerTheme &lexer : theme.lexers) {
+        if (lexer.name != part.language)
+            continue;
+        for (ThemeStyle &style : lexer.styles) {
+            if (style.id == part.style)
+                return &style;
+        }
+    }
+    return nullptr;
+}
+
+// One of the two colors, as the theme has it, and whether it counts.
+struct Color {
+    std::optional<QColor> ThemeStyle::*written;
+    int bit;
+};
+
+// Gives a color of the default style to the styles that follow it.
+void takeAlong(TextTheme &theme, const TextTheme &start, const ThemeStyle &before, const ThemeStyle &after, const Color &color)
+{
+    const ThemeStyle *first = start.global(before.name);
+    if (before.*color.written == after.*color.written || first == nullptr)
+        return;
+    for (std::size_t lexer = 0; lexer < theme.lexers.size(); ++lexer) {
+        for (std::size_t index = 0; index < theme.lexers[lexer].styles.size(); ++index) {
+            ThemeStyle &style = theme.lexers[lexer].styles[index];
+            // A theme keeps its styles and their order while it is edited.
+            const bool wasSame = start.lexers[lexer].styles[index].*color.written == first->*color.written;
+            if ((style.countedColours & color.bit) == 0 || !wasSame || style.*color.written != before.*color.written)
+                continue;
+            style.*color.written = after.*color.written;
+            style.countColours();
+        }
+    }
+}
+
+} // namespace
+
+ThemePart normalText()
+{
+    return {{}, 0, QStringLiteral("Default Style")};
+}
+
+EditedTheme::EditedTheme(TextStyler &styler, QSettings &settings, QObject *parent)
+    : QObject(parent)
+    , m_styler(styler)
+    , m_settings(settings)
+    , m_changes(styler)
+    , m_savedAll(styler.allStyles())
+{
+    open(styler.themeInUse());
+}
+
+void EditedTheme::open(const QString &name)
+{
+    revert();
+    m_name = name;
+    m_styler.showEdited(m_name);
+    emit changed();
+}
+
+void EditedTheme::close()
+{
+    m_styler.showEdited(std::nullopt);
+}
+
+const TextTheme &EditedTheme::theme()
+{
+    return m_changes.theme(m_name);
+}
+
+bool EditedTheme::isDamaged()
+{
+    return m_changes.isDamaged(m_name);
+}
+
+const ThemeStyle *EditedTheme::style(const ThemePart &part)
+{
+    return find(const_cast<TextTheme &>(theme()), part);
+}
+
+void EditedTheme::change(const ThemePart &part, const std::function<void(ThemeStyle &)> &one)
+{
+    TextTheme changedTheme = theme();
+    ThemeStyle *style = find(changedTheme, part);
+    if (style == nullptr || isDamaged())
+        return;
+    const ThemeStyle before = *style;
+    one(*style);
+    style->countColours();
+    const ThemeStyle after = *style;
+    if (part == normalText()) {
+        takeAlong(changedTheme, m_changes.start(m_name), before, after, {&ThemeStyle::writtenForeground, 1});
+        takeAlong(changedTheme, m_changes.start(m_name), before, after, {&ThemeStyle::writtenBackground, 2});
+    }
+    m_changes.change(m_name, changedTheme);
+    emit changed();
+}
+
+const AllStyles &EditedTheme::allStyles() const
+{
+    return m_styler.allStyles();
+}
+
+void EditedTheme::setAllStyles(const AllStyles &styles)
+{
+    m_styler.setAllStyles(styles);
+    emit changed();
+}
+
+bool EditedTheme::hasChanges() const
+{
+    return m_changes.hasChanges() || m_styler.allStyles() != m_savedAll;
+}
+
+QStringList EditedTheme::save()
+{
+    // All or nothing: the values for all styles are not kept when the theme can't be written.
+    const QStringList failed = m_changes.save();
+    if (failed.isEmpty()) {
+        m_savedAll = m_styler.allStyles();
+        all_styles::keep(m_settings, m_savedAll);
+    }
+    emit changed();
+    return failed;
+}
+
+void EditedTheme::revert()
+{
+    m_changes.revert();
+    m_styler.setAllStyles(m_savedAll);
+    emit changed();
+}
+
+bool EditedTheme::canBeRestored()
+{
+    return m_changes.canBeRestored(m_name);
+}
+
+void EditedTheme::restore()
+{
+    m_changes.restore(m_name);
+    emit changed();
+}
+
+} // namespace chrono_text

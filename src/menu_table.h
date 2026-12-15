@@ -3,9 +3,10 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// menu_table.h 0.1.52
+// menu_table.h 0.1.60
 
 // --- Version history ----------------------------------------------------
+// v0.1.60: The Theme Editor
 // v0.1.52: Custom Text...
 // v0.1.49: Replace
 // v0.1.45: Find..., Find Next and Find Previous
@@ -55,6 +56,7 @@ enum class Command {
     ColumnModeTip,
     ColumnEditor,
     Preferences,
+    ThemeEditor,
     Find,
     FindNext,
     FindPrevious,

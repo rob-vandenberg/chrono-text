@@ -353,7 +353,7 @@ to 4), and the owner's decisions.
    computer's measurements are those of the United States, else Celsius. Every group but First day of the week shows
    an example, which follows every change at once. Only the thousands separator may be empty. Two short choices behind
    a label (Currency position: Before, After) stand in one row.
-7. Text area: how the text in the editor looks, never the program's own windows. Its sub-sections are Theme, Edit theme, Caret and
+7. Text area: how the text in the editor looks, never the program's own windows. Its sub-sections are Theme, Caret and
    lines, Margins, Highlighting and Special characters; Text area itself has no page. A change shows in every open tab
    at once.
    1. A setting whose function does not exist yet is grey, with its label: it shows its default, changes nothing and is
@@ -376,24 +376,38 @@ to 4), and the owner's decisions.
    6. In a group with labelled fields under one another the labels stand at the left and the fields start at the same
       place, whatever the language of the program (the owner, decision 77).
    7. The mouse wheel scrolls the page; it changes a number or a list only when that has the keyboard.
-   8. Edit theme: the colors, font, size, bold, italic and underline of every style of the theme in use. No other theme can be chosen here (the owner).
-      1. "You are changing: <theme>" names it. The page follows at once when another theme comes into use; changes to the one before stay until Apply, OK or
-         Discard, which hold for both. Language: "Global Styles", then the
-         languages of the theme by their names; it starts with that of the current tab. Style: the styles of that language.
-      2. A color has a tick box and a button that opens the color window. Off: the style takes the color of the default style; the default style itself
-         and named colors such as the caret can't be off. A color or font that the style doesn't have is grey.
-      3. Font and size: "As the default style", or a font of the system and a size from 1 to 99. A font that is missing stays in the list with
-         "(not on this computer)"; the text then uses Noto Sans Mono, and the theme keeps the name.
-      4. One value for all styles: seven tick boxes (all off), one setting for all themes. The values are those of the style "Global override". They replace those of
-         the default style and of every style of a language, never those of the line numbers, the selection, the caret and the other global styles. A
-         color that is off there: every style takes that of the default style.
-      5. A change shows at once in every open tab that uses the theme, and nothing is written before Apply or OK. Changes go to the user's own copy
-         of the theme, `stylers.xml` or a file in `themes` in the folder of the settings. The shipped themes never change. In the copy only the changed values
-         differ, also from what another program changed in it meanwhile. A crash or a full disk leaves the old file. When it can't be written, a message names it,
-         the window stays open, and the changes stay on the page.
-      6. Restore Defaults is that of the theme in use, after a question that names it; the copy goes at Apply or OK. Grey for a theme that isn't shipped.
-      7. A damaged theme file of the user is never written over: the page says so with its name, and only Restore Defaults works.
-      8. Grey: entries of later steps (marks, folding, change history, the colors of tabs and the like), "Search result", and the extensions and keywords of a language.
+   8. Settings › Theme Editor... (right below Preferences..., no default key) opens a window of its own in which themes are changed; on the page Theme one is only
+      chosen (the owner, 15 December 2026). Someone who never heard of styles can use it: click what you see, choose a color.
+      1. It stays above the main window, which stays usable, and keeps its size and place. Above the sidebar stands "Theme to edit:", with every theme and "(in use
+         now)" behind the one in use, with which it starts. The sidebar has "All languages" and then the languages in alphabetical order; the search above it finds
+         their names only. It opens at the language of the current tab, or at All languages.
+      2. The page of a language has a short sample text of our own, not to be changed, in the theme that is edited, at the size of the text area without its zoom. A
+         click chooses the part under the mouse: everything of that part gets a frame, and what is under the mouse a thin one, with its name as a hint. Line numbers,
+         selected words, the caret (with a few pixels beside it) and the line with the caret are parts too; any other empty place is "Normal text". With the keyboard
+         the arrow keys, Home and End move the caret, and the part at the caret is chosen. It opens with the comments chosen. Samples: Python, C, C++, C#, Java,
+         JavaScript, TypeScript, HTML, XML, CSS, PHP, JSON, YAML, SQL, Bash, PowerShell, Batch, INI file, Ruby, Perl, Lua, Rust, Go and Makefile. Their parts have plain
+         names, never two the same in one language; the name in the theme file is the hint in the list.
+      3. Under it the part: text color and background color (a tick box and a button that opens the color window; off: the color of normal text), font, size (1 to 99),
+         bold, italic and underline. What a part doesn't have is grey. The first choice of font and size is "Same as normal text". A typed size counts after a
+         short pause, with Enter, or when the field is left. A font that is missing stays in the list with "(not on this computer)"; the text then uses
+         Noto Sans Mono, and the theme keeps the name. "For all languages" stands at the parts that every language shares.
+      4. When the text or background color of Normal text changes, the styles of every language that had the same color when the theme was opened or last saved change
+         along, unless the user gave them another one since.
+      5. "More..." opens a list of every part, and stays open until "Less". A language without a sample shows the list at once, with the names of the theme file.
+      6. Under All languages: the global styles, and "One value for all styles", seven tick boxes (all off), one setting for all themes. The values are those of the
+         style "Global override". They replace those of normal text and of every style of a language, never those of the line numbers, the selection, the caret and the
+         other global styles; a color that is off there gives every style the color of normal text. What they replace is grey on the pages, with a sentence that says why.
+      7. Every change shows at once in the sample and in every open tab. While the window is open the tabs show the theme that is edited, also when another one is in
+         use or is chosen; the page Theme then says so. When it closes they show the theme in use again.
+      8. Save writes the whole theme, and is grey without changes. Changes go to the user's own copy of the theme, `stylers.xml` or a file in `themes` in the folder
+         of the settings; the shipped themes never change. In the copy only the changed values differ, also from what another program changed in it meanwhile. A crash
+         or a full disk leaves the old file. When it can't be written, a message names it, nothing is saved, and the changes stay in the window.
+      9. Cancel, Esc and the X of the window undo everything since the last Save and close. With unsaved changes they ask first: Save, Discard or Cancel. So do choosing
+         another theme to edit and leaving the program. Delete All Settings asks it only for a theme of the user's own, because that one stays.
+      10. Restore Defaults is for a shipped theme that the user changed, after a question that names it; it shows at once, and the copy goes at Save. Else it is grey.
+      11. A damaged theme file of the user is never written over: the page says so with its name, everything is grey, and only Restore Defaults works, when it is a shipped theme. A part that
+          the theme has no style for can be chosen; its fields are grey, with a sentence that says why.
+      12. Grey in the list: global styles of later steps (marks, folding, change history, the colors of tabs and the like). "Search result" comes with Find in Files.
 8. Keyboard shortcuts: every working command with its keys, in the sub-sections File, Edit, Search, View, Encoding,
    Language (the commands of that menu), Text area, Settings, Other and Custom (see Custom texts). A sub-section without
    commands is left out, except Custom.

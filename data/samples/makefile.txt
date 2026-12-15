@@ -1,0 +1,17 @@
+# Builds the program ⟦of the⟧ garden
+CC = gcc
+FLAGS := -O2 -Wall
+
+ifeq ($(DEBUG),1)
+FLAGS += -g
+endif
+
+all: garden
+
+garden: garden.o birds.o‸
+	$(CC) $(FLAGS) -o garden garden.o birds.o
+
+clean:
+	rm -f garden *.o
+
+.PHONY: all clean

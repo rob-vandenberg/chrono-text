@@ -48,9 +48,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_settings_keys.cpp 0.1.59
+// test_settings_keys.cpp 0.1.60
 
 // --- Version history ----------------------------------------------------
+// v0.1.60: The page Edit theme is gone
 // v0.1.59: A header of the sidebar is never selected
 // v0.1.58: The page Styles works
 // v0.1.57: The sub-sections Styles and File types
@@ -220,14 +221,14 @@ QStringList TestSettingsKeys::rows() const
 
 void TestSettingsKeys::theSubSectionsStandInTheirOrder()
 {
-    QCOMPARE(rows(), QStringList({"General", "Localization", "Text area", "Theme", "Edit theme", "Caret and lines", "Margins", "Highlighting", "Special characters", "Editing", "Typing and selecting", "Indentation", "Auto-Completion", "Window", "Tabs", "Toolbar and menus", "Files", "Startup", "Opening and saving", "New files", "Backup", "Recent files", "Large files", "File types", "Search", "Languages", "Printing", "Keyboard shortcuts", "File", "Edit", "Search", "View", "Encoding", "Language",
+    QCOMPARE(rows(), QStringList({"General", "Localization", "Text area", "Theme", "Caret and lines", "Margins", "Highlighting", "Special characters", "Editing", "Typing and selecting", "Indentation", "Auto-Completion", "Window", "Tabs", "Toolbar and menus", "Files", "Startup", "Opening and saving", "New files", "Backup", "Recent files", "Large files", "File types", "Search", "Languages", "Printing", "Keyboard shortcuts", "File", "Edit", "Search", "View", "Encoding", "Language",
                                   "Text area", "Settings", "Other", "Custom"}));
-    m_window->setCurrentSection(27);
+    m_window->setCurrentSection(26);
     QCOMPARE(m_window->section(m_window->currentSection())->title(), QString("File"));
     // Each command once, and the headings only where there are more groups.
     for (const CShortcutProgram::Action &action : m_mainWindow->keyboardCommands().actions()) {
         int times = 0;
-        for (int section = 27; section < m_window->sectionCount(); ++section)
+        for (int section = 26; section < m_window->sectionCount(); ++section)
             times += qobject_cast<CKeyboardShortcutsSection *>(m_window->section(section))->addButton(action.id) != nullptr ? 1 : 0;
         QVERIFY2(times == 1, qPrintable(action.id));
         QVERIFY2(shortcuts(action.subSection)->addButton(action.id) != nullptr, qPrintable(action.id));
@@ -584,7 +585,7 @@ void TestSettingsKeys::aHeaderIsNeverSelected()
     QListWidget *list = m_window->sectionList();
     // The row with the blue bar; -1 when there is not exactly one.
     const auto selected = [list] { return list->selectedItems().size() == 1 ? list->row(list->selectedItems().first()) : -1; };
-    const std::vector<int> headers{2, 9, 13, 16, 27};
+    const std::vector<int> headers{2, 8, 12, 15, 26};
     const auto isHeader = [&headers](int row) { return std::find(headers.begin(), headers.end(), row) != headers.end(); };
     for (const int header : headers) {
         for (const bool isOpen : {false, true}) {  // from elsewhere, and with its first sub-section open already
@@ -627,7 +628,7 @@ void TestSettingsKeys::tabGoesThroughTheWindowInTheOrderOfTheScreen()
 {
     const auto top = [this](const QWidget *of) { return of->mapTo(m_window, QPoint()); };
     for (int section = 0; section < m_window->sectionCount(); ++section) {
-        if (section == 2 || section == 9 || section == 13 || section == 16 || section == 27)
+        if (section == 2 || section == 8 || section == 12 || section == 15 || section == 26)
             continue;  // opens its first sub-section
         m_window->setCurrentSection(section);
         QCoreApplication::processEvents();
@@ -644,7 +645,7 @@ void TestSettingsKeys::tabGoesThroughTheWindowInTheOrderOfTheScreen()
         }
         QCOMPARE(field(), m_window->searchField());
         const QWidget *page = m_window->page(section);
-        const bool isGrey = section == 7 || section == 8 || section == 12 || section == 20 || section == 22 || section == 23 || section == 26;  // nothing on the page works yet
+        const bool isGrey = section == 6 || section == 7 || section == 11 || section == 19 || section == 21 || section == 22 || section == 25;  // nothing on the page works yet
         QVERIFY2(page->isAncestorOf(order.first()) != isGrey, qPrintable(m_window->section(section)->title()));
         qsizetype inPage = 0;
         while (inPage < order.size() && page->isAncestorOf(order[inPage]))
@@ -669,7 +670,7 @@ void TestSettingsKeys::tabGoesThroughTheWindowInTheOrderOfTheScreen()
 void TestSettingsKeys::tabFollowsTheButtonsOfARow()
 {
     CKeyboardShortcutsSection *file = shortcuts("File");
-    m_window->setCurrentSection(27);
+    m_window->setCurrentSection(26);
     file->assign(save, key("F9"));
     QCoreApplication::processEvents();
     file->removeButton(save, 0)->setFocus();

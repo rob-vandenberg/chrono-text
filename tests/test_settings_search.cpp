@@ -41,9 +41,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_settings_search.cpp 0.1.59
+// test_settings_search.cpp 0.1.60
 
 // --- Version history ----------------------------------------------------
+// v0.1.60: The page Edit theme is gone
 // v0.1.59: The clearer names in Settings
 // v0.1.58: The page Styles lists the themes too
 // v0.1.57: The sub-sections Styles and File types
@@ -189,8 +190,12 @@ void TestSettingsSearch::theFieldStandsAboveTheListAndIsAsWide()
         QCOMPARE(field->x(), list->x());
         QTRY_COMPARE(list->y() - field->geometry().bottom() - 1, chrono_text::scaledSize(12));
         QCOMPARE(field->y(), chrono_text::scaledSize(12));
-        QTest::qWait(50);  // the list measures its names once it has the new font
-        const int width = list->width();
+        // The list measures its names once it has the new font and its new height.
+        int width = 0;
+        while (width != list->width()) {
+            width = list->width();
+            QTest::qWait(50);
+        }
         type("Theme");  // the longest name is hidden now
         QCOMPARE(list->width(), width);
         m_window->searchField()->clear();
@@ -199,14 +204,14 @@ void TestSettingsSearch::theFieldStandsAboveTheListAndIsAsWide()
 
 void TestSettingsSearch::typingLeavesTheSectionsThatMatchAndEmptyingBringsThemBack()
 {
-    const QStringList all{"General", "Localization", "Text area", "Theme", "Edit theme", "Caret and lines", "Margins", "Highlighting", "Special characters", "Editing", "Typing and selecting", "Indentation", "Auto-Completion", "Window", "Tabs", "Toolbar and menus", "Files", "Startup", "Opening and saving", "New files", "Backup", "Recent files", "Large files", "File types", "Search", "Languages", "Printing", "Keyboard shortcuts", "File", "Edit", "Search", "View", "Encoding", "Language",
+    const QStringList all{"General", "Localization", "Text area", "Theme", "Caret and lines", "Margins", "Highlighting", "Special characters", "Editing", "Typing and selecting", "Indentation", "Auto-Completion", "Window", "Tabs", "Toolbar and menus", "Files", "Startup", "Opening and saving", "New files", "Backup", "Recent files", "Large files", "File types", "Search", "Languages", "Printing", "Keyboard shortcuts", "File", "Edit", "Search", "View", "Encoding", "Language",
                           "Text area", "Settings", "Other", "Custom"};
     QCOMPARE(rows(*m_window), all);
     type("cURRENCY");
     QCOMPARE(rows(*m_window), QStringList({"Localization"}));
     QCOMPARE(m_window->currentSection(), 1);
     type("text area");  // by its name, with nothing to mark
-    QCOMPARE(rows(*m_window), QStringList({"Text area", "Theme", "Edit theme", "Caret and lines", "Margins", "Highlighting", "Special characters",
+    QCOMPARE(rows(*m_window), QStringList({"Text area", "Theme", "Caret and lines", "Margins", "Highlighting", "Special characters",
                                              "Keyboard shortcuts", "Text area"}));
     QCOMPARE(m_window->currentSection(), 3);
     type("Zenburn");  // an item of a dropdown

@@ -1,0 +1,20 @@
+// Counts the birds in a garden
+package main
+import "fmt"
+
+/* A garden ⟦with its⟧ birds */
+type Garden struct {
+	Name  string
+	Birds []int
+}
+func (garden Garden) Total() int {
+	sum := 0
+	for _, count := range garden.Birds {
+		sum += count // one more‸
+	}
+	return sum
+}
+func main() {
+	garden := Garden{Name: `Back garden`, Birds: []int{3, 5, 12}}
+	fmt.Println("Seen:", garden.Total(), 'x', nil)
+}

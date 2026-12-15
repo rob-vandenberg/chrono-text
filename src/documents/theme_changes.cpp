@@ -29,9 +29,10 @@
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// theme_changes.cpp 0.1.58
+// theme_changes.cpp 0.1.60
 
 // --- Version history ----------------------------------------------------
+// v0.1.60: What the theme was when it was opened or saved
 // v0.1.58: Initial release
 
 namespace chrono_text {
@@ -51,6 +52,8 @@ ThemeChanges::Entry &ThemeChanges::entry(const QString &name)
     made.isDamaged = !read.has_value();
     made.saved = read.value_or(text_themes::read(text_themes::shippedFile(name)).value_or(TextTheme()));
     made.now = made.saved;
+    made.start = made.saved;
+    made.shipped = text_themes::read(text_themes::shippedFile(name));
     return made;
 }
 
@@ -62,6 +65,17 @@ const TextTheme &ThemeChanges::theme(const QString &name)
 bool ThemeChanges::isDamaged(const QString &name)
 {
     return entry(name).isDamaged;
+}
+
+const TextTheme &ThemeChanges::start(const QString &name)
+{
+    return entry(name).start;
+}
+
+bool ThemeChanges::canBeRestored(const QString &name)
+{
+    const Entry &one = entry(name);
+    return one.shipped && (one.isDamaged || one.now != *one.shipped);
 }
 
 bool ThemeChanges::hasDefault(const QString &name)
@@ -86,7 +100,8 @@ void ThemeChanges::restore(const QString &name)
     Entry &changed = entry(name);
     changed.isRestored = QFileInfo::exists(text_themes::ownFile(name));
     changed.isDamaged = false;
-    change(name, text_themes::read(text_themes::shippedFile(name)).value_or(changed.saved));
+    changed.start = changed.shipped.value_or(changed.saved);
+    change(name, TextTheme(changed.start));
 }
 
 bool ThemeChanges::hasChanged(const Entry &entry)
@@ -136,7 +151,7 @@ QStringList ThemeChanges::save()
             failed += text_themes::ownFile(name);
             continue;
         }
-        entry = {*written, *written};
+        entry = {*written, *written, *written, std::move(entry.shipped)};
         m_styler.forgetChanges(name);
     }
     return failed;

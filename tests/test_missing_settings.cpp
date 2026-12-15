@@ -77,9 +77,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_missing_settings.cpp 0.1.57
+// test_missing_settings.cpp 0.1.60
 
 // --- Version history ----------------------------------------------------
+// v0.1.60: The page Edit theme is gone
 // v0.1.57: Initial release
 
 using namespace chrono_text;
@@ -556,7 +557,7 @@ void TestMissingSettings::theLanguageListFillsThePage()
 {
     LanguagesPage *languages = page<LanguagesPage>();
     CSettingsWindow *settings = m_preferences->window();
-    settings->setCurrentSection(25);
+    settings->setCurrentSection(24);
     const auto *scroll = qobject_cast<const QScrollArea *>(languages->parentWidget()->parentWidget());
     QVERIFY(scroll != nullptr);
     for (const int scale : {100, 200}) {

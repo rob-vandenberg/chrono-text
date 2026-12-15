@@ -1,0 +1,18 @@
+/** Keeps the score of a game.
+ *  @param {number} points the points to add
+ */
+const most = 100;
+let total = 0;
+
+/* The score ⟦starts at⟧ zero */
+function add(points) {
+  if (points < 0 || total + points > most) {
+    return null;  // too many points‸
+  }
+  total += points;
+  document.title = "The score is " + total;
+  console.log(`Score: ${total}`);
+  return /^[0-9]+$/.test('12');
+}
+
+window.addEventListener('load', () => add(5));

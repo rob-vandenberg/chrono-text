@@ -1,0 +1,16 @@
+#!/bin/bash
+# Copies the pictures ⟦of the⟧ garden
+folder="$HOME/garden"
+count=0
+
+for picture in "$folder"/*.png; do
+    if [ -f "$picture" ]; then
+        cp "$picture" /backup/
+        count=$((count + 1))  # one more‸
+    fi
+done
+
+echo 'Ready' $count ${folder##*/} `date`
+cat <<END
+$count pictures are copied.
+END

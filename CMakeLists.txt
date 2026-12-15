@@ -1,10 +1,11 @@
 cmake_minimum_required(VERSION 3.16)
-project(chrono-text VERSION 0.1.59 LANGUAGES CXX)
+project(chrono-text VERSION 0.1.60 LANGUAGES CXX)
 
 # --- Version ------------------------------------------------------------
-# CMakeLists.txt 0.1.59
+# CMakeLists.txt 0.1.60
 
 # --- Version history ----------------------------------------------------
+# v0.1.60: The Theme Editor and its samples
 # v0.1.59: Clearer names in Settings
 # v0.1.58: The colors and fonts of the styles; test_styles
 # v0.1.57: The settings that were missing, the file types; test_missing_settings and test_save_dialog
@@ -131,6 +132,11 @@ add_library(chrono_text_core STATIC
     src/documents/all_styles.cpp
     src/documents/theme_changes.cpp
     src/documents/theme_file.cpp
+    src/theme_editor/c_theme_editor.cpp
+    src/theme_editor/edited_theme.cpp
+    src/theme_editor/style_names.cpp
+    src/theme_editor/theme_page.cpp
+    src/theme_editor/theme_sample.cpp
     src/documents/lexer_setup.cpp
     src/documents/text_styler.cpp
     src/documents/text_look.cpp
@@ -202,7 +208,6 @@ add_library(chrono_text_core STATIC
     src/settings_pages/file_types_page.cpp
     src/settings_pages/language_list.cpp
     src/settings_pages/color_choice.cpp
-    src/settings_pages/styles_page.cpp
     src/settings_pages/printing_page.cpp
     src/settings_pages/files_pages.cpp
     src/settings_pages/startup_page.cpp
@@ -237,6 +242,9 @@ qt_add_resources(chrono_text_core "languages" PREFIX "/data" BASE data FILES dat
 # The theme files, the reference program's own without the comments that name it (decision 25)
 file(GLOB CHRONO_TEXT_THEMES CONFIGURE_DEPENDS data/themes/*.xml)
 qt_add_resources(chrono_text_core "themes" PREFIX "/data" BASE data FILES ${CHRONO_TEXT_THEMES})
+# The texts of the Theme Editor on which the user clicks, our own
+file(GLOB CHRONO_TEXT_SAMPLES CONFIGURE_DEPENDS data/samples/*.txt)
+qt_add_resources(chrono_text_core "samples" PREFIX "/data" BASE data FILES ${CHRONO_TEXT_SAMPLES})
 qt_add_resources(chrono_text_core "icon" PREFIX "/" BASE art FILES art/chrono-text.svg)
 # The program's own icons in both themes (application-requirements.md, section 9.4), and its fonts (section 14)
 file(GLOB CHRONO_TEXT_THEME_ICONS CONFIGURE_DEPENDS art/icons-dark/*.svg art/icons-light/*.svg)
@@ -493,11 +501,11 @@ target_link_libraries(test_missing_settings PRIVATE chrono_text_core Qt6::Test)
 add_test(NAME test_missing_settings COMMAND test_missing_settings)
 set_tests_properties(test_missing_settings PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_QPA_PLATFORM=offscreen:size=1920x1080")
 
-add_executable(test_styles tests/test_styles.cpp)
-target_compile_options(test_styles PRIVATE -Wall -Wextra -Wpedantic)
-target_link_libraries(test_styles PRIVATE chrono_text_core Qt6::Test)
-add_test(NAME test_styles COMMAND test_styles)
-set_tests_properties(test_styles PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_QPA_PLATFORM=offscreen:size=1920x1080")
+add_executable(test_theme_editor tests/test_theme_editor.cpp)
+target_compile_options(test_theme_editor PRIVATE -Wall -Wextra -Wpedantic)
+target_link_libraries(test_theme_editor PRIVATE chrono_text_core Qt6::Test)
+add_test(NAME test_theme_editor COMMAND test_theme_editor)
+set_tests_properties(test_theme_editor PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_QPA_PLATFORM=offscreen:size=1920x1080")
 
 add_executable(test_save_dialog tests/test_save_dialog.cpp)
 target_compile_options(test_save_dialog PRIVATE -Wall -Wextra -Wpedantic)

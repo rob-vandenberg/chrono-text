@@ -48,9 +48,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_settings_editing.cpp 0.1.57
+// test_settings_editing.cpp 0.1.60
 
 // --- Version history ----------------------------------------------------
+// v0.1.60: The page Edit theme is gone
 // v0.1.57: The sub-sections Styles and File types
 // v0.1.54: The section Window
 // v0.1.45: The section Search
@@ -83,8 +84,8 @@ private slots:
 private:
     void startProgram();
     void endProgram();
-    TypingPage *typing() const { return qobject_cast<TypingPage *>(m_preferences->window()->section(10)); }
-    IndentationPage *indentation() const { return qobject_cast<IndentationPage *>(m_preferences->window()->section(11)); }
+    TypingPage *typing() const { return qobject_cast<TypingPage *>(m_preferences->window()->section(9)); }
+    IndentationPage *indentation() const { return qobject_cast<IndentationPage *>(m_preferences->window()->section(10)); }
     Scintilla::sptr_t ask(unsigned int message) const { return m_window->textArea()->send(message); }
     void chooseLanguage(const QString &key) const
     {
@@ -149,19 +150,19 @@ void TestSettingsEditing::thePagesStandUnderEditing()
 {
     const QStringList titles{"Editing", "Typing and selecting", "Indentation", "Auto-Completion", "Window"};
     for (int page = 0; page < titles.size(); ++page)
-        QCOMPARE(m_preferences->window()->section(9 + page)->title(), titles[page]);
-    m_preferences->window()->setCurrentSection(9);  // has no page of its own
-    QCOMPARE(m_preferences->window()->currentSection(), 10);
+        QCOMPARE(m_preferences->window()->section(8 + page)->title(), titles[page]);
+    m_preferences->window()->setCurrentSection(8);  // has no page of its own
+    QCOMPARE(m_preferences->window()->currentSection(), 9);
     const auto headings = [this](int section) {
         QStringList all;
         for (int group = 0; group < m_preferences->window()->section(section)->groupCount(); ++group)
             all << m_preferences->window()->section(section)->groupHeading(group)->text();
         return all;
     };
-    QCOMPARE(headings(10), QStringList({"Several carets", "Caret and scrolling", "Selecting and copying", "Words", "Control characters",
+    QCOMPARE(headings(9), QStringList({"Several carets", "Caret and scrolling", "Selecting and copying", "Words", "Control characters",
                                        "Select between two characters", "Fold commands", "Inserted date and time"}));
-    QCOMPARE(headings(11), QStringList({"Automatic indent", "Tabs", "Per language"}));
-    QCOMPARE(headings(12), QStringList({"While typing", "Close automatically"}));
+    QCOMPARE(headings(10), QStringList({"Automatic indent", "Tabs", "Per language"}));
+    QCOMPARE(headings(11), QStringList({"While typing", "Close automatically"}));
     for (const QCheckBox *box : {typing()->ctrlClickBox(), typing()->columnCaretsBox(), typing()->pastLastLineBox(), typing()->wholeLineBox(), typing()->dragBox()})
         QVERIFY(box->isChecked());
     for (const QCheckBox *box : {typing()->pastLineEndBox(), typing()->rightClickBox()})
@@ -318,10 +319,10 @@ void TestSettingsEditing::greySettingsChangeAndKeepNothing()
         const auto buttons = m_preferences->window()->section(page)->findChildren<QAbstractButton *>();
         return std::count_if(buttons.begin(), buttons.end(), [](const QAbstractButton *button) { return !button->isEnabled(); });
     };
-    QCOMPARE(greyBoxes(10), 3);       // across lines, the fold commands and time before date
-    QCOMPARE(greyBoxes(11), 3 + 3);  // automatic indent, and the values of a language that uses the general ones
-    CSettingsSection *completion = m_preferences->window()->section(12);
-    QCOMPARE(greyBoxes(12), completion->findChildren<QAbstractButton *>().size());
+    QCOMPARE(greyBoxes(9), 3);       // across lines, the fold commands and time before date
+    QCOMPARE(greyBoxes(10), 3 + 3);  // automatic indent, and the values of a language that uses the general ones
+    CSettingsSection *completion = m_preferences->window()->section(11);
+    QCOMPARE(greyBoxes(11), completion->findChildren<QAbstractButton *>().size());
     QList<const QLineEdit *> pairs;
     for (const QLineEdit *field : completion->findChildren<QLineEdit *>()) {
         QVERIFY(!field->isEnabled());
@@ -335,7 +336,7 @@ void TestSettingsEditing::greySettingsChangeAndKeepNothing()
     }
     QVERIFY(!completion->hasChanges());
     QPushButton *restore = m_preferences->window()->restoreDefaultsButton();
-    for (const auto &[page, isUsable] : {std::pair(10, true), std::pair(11, true), std::pair(12, false), std::pair(14, true)}) {
+    for (const auto &[page, isUsable] : {std::pair(9, true), std::pair(10, true), std::pair(11, false), std::pair(13, true)}) {
         m_preferences->window()->setCurrentSection(page);
         QCOMPARE(restore->isEnabled(), isUsable);
     }
@@ -350,16 +351,16 @@ void TestSettingsEditing::theFieldsOfAGroupStartAtTheSamePlace()
     const auto left = [](const QWidget *field, const QWidget *page) { return field->mapTo(page, QPoint()).x(); };
     for (const int scale : {100, 150, 200}) {
         m_appearance->setScale(scale);
-        m_preferences->window()->setCurrentSection(11);
+        m_preferences->window()->setCurrentSection(10);
         QCoreApplication::processEvents();
         QCoreApplication::processEvents();
         for (const IndentationPage::Controls &controls : {indentation()->general(), indentation()->ofLanguage()})
             QCOMPARE(left(controls.kind->button(0), indentation()), left(controls.size, indentation()));
         // The matched pairs: each column under its heading.
-        m_preferences->window()->setCurrentSection(12);
+        m_preferences->window()->setCurrentSection(11);
         QCoreApplication::processEvents();
         QCoreApplication::processEvents();
-        const QWidget *page = m_preferences->window()->section(12);
+        const QWidget *page = m_preferences->window()->section(11);
         QList<int> columns;
         for (const char *heading : {"Open", "Close"}) {
             for (const QLabel *label : page->findChildren<QLabel *>()) {

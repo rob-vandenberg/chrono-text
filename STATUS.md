@@ -1,13 +1,13 @@
 # Status of Chrono Text
 
-Version 0.1.59: the window holds documents in tabs, each with a text area that has the reference program's default
+Version 0.1.60: the window holds documents in tabs, each with a text area that has the reference program's default
 keys. New, Open, the saves and the closes of the File menu work, with their questions; the title shows the file's
 full path. The File menu keeps the recent files list, files changed or deleted by another program are noticed, and
 files given at start (or to a second start) open in tabs. Exit keeps every tab, unsaved changes included, for the
 next start. Files are read and saved in their own encoding, which the Encoding menu shows and changes. Each tab has a language,
 recognised from the file or chosen in the Language menu and coloured by the theme. The status bar shows the
 language, length, position or selection, line endings, encoding and typing mode. Edit › EOL Conversion converts a tab's line endings. Columns are selected with Alt and edited on every row, and Ctrl + click adds carets; Begin/End Select works in both forms, and the Column Editor inserts text or numbers on every row. Menu items without behaviour yet are greyed out. The window shows the application icon, and the program can be built into `.deb` and `.rpm` packages.
-The text shows line numbers; Settings › Text area chooses the theme, the colors and fonts of every style in it, the caret, the current line, the vertical edge and
+The text shows line numbers; Settings › Theme Editor... changes the colors and fonts of a theme: click on a sample text, and every tab shows it at once. Settings › Text area chooses the theme, the caret, the current line, the vertical edge and
 the space around the text. Settings › Editing chooses what typing, selecting and copying do, and the indentation, also per
 language. What does not work yet is grey there.
 A right click on the status bar chooses which of its fields show; a left click on one opens its menu, or changes INS and OVR.

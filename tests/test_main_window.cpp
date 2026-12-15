@@ -16,9 +16,10 @@
 #include <QtTest>
 
 // --- Version ------------------------------------------------------------
-// test_main_window.cpp 0.1.52
+// test_main_window.cpp 0.1.60
 
 // --- Version history ----------------------------------------------------
+// v0.1.60: Theme Editor...
 // v0.1.52: Custom Text... and the first custom texts
 // v0.1.49: Replace... works
 // v0.1.45: Find..., Find Next and Find Previous work
@@ -205,7 +206,7 @@ void TestMainWindow::eachMenuStartsAndEndsAsTheDescriptionSays()
         {"Always on &Top", "Monito&ring (tail -f)"},
         {"ANSI", "Convert to UTF-16 LE BOM"},
         {"None (Normal Text)", "User-Defined"},
-        {"&Preferences...", "&Preferences..."},
+        {"&Preferences...", "&Theme Editor..."},
         {"About", "About"},
     };
     QCOMPARE(topMenus(window).size(), expected.size());
@@ -272,7 +273,7 @@ void TestMainWindow::onlyTheWorkingItemsAreEnabled()
                                    // A new tab is Unix (LF), so that item is greyed out.
                                    "Windows (CR LF)", "Macintosh (CR)",
                                    "Begin/End &Select", "Begin/End Select in Column Mode", "Column Mode...",
-                                   "Colum&n Editor...", "&Preferences...",
+                                   "Colum&n Editor...", "&Preferences...", "&Theme Editor...",
                                    "&Find...", "Find &Next", "Find &Previous", "&Replace...",
                                    "Custom Text...", QString(QChar(0x26a0)), QString(QChar(0x2014)), "%date%"};
     // Every item of the Encoding menu works, and every language of the Language menu.

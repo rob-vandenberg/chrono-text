@@ -35,9 +35,10 @@ class CustomTextInserter;
 }
 
 // --- Version ------------------------------------------------------------
-// main_window.h 0.1.57
+// main_window.h 0.1.60
 
 // --- Version history ----------------------------------------------------
+// v0.1.60: Theme Editor...
 // v0.1.57: The folder of the copies
 // v0.1.56: The settings of Languages
 // v0.1.55: The settings of Files
@@ -116,6 +117,8 @@ public:
 signals:
     // Settings › Preferences... was chosen.
     void preferencesAsked();
+    // Settings › Theme Editor... was chosen.
+    void themeEditorAsked();
 
 protected:
     // Keeps the tabs for the next start; when there is no backup folder, or it cannot be written, it asks about

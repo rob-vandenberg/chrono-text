@@ -1,0 +1,12 @@
+/* The birds ⟦of one⟧ garden */
+CREATE TABLE bird (
+    id INTEGER PRIMARY KEY,
+    name VARCHAR(40) NOT NULL
+);
+
+-- Only the birds that were seen‸
+SELECT name, COUNT(*) AS seen
+FROM bird
+WHERE name <> 'Robin' AND id > 12
+GROUP BY "name"
+ORDER BY seen DESC;

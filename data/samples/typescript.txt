@@ -1,0 +1,19 @@
+/** Keeps the score of a game.
+ *  @param points the points to add
+ */
+interface Score {
+  name: string;
+  total: number;
+}
+
+/* The score ⟦starts at⟧ zero */
+const score: Score = { name: "Player", total: 0 };
+
+export function add(points: number): boolean {
+  if (points < 0) {
+    return false;  // not a score‸
+  }
+  score.total += points;
+  console.log(`Score: ${score.total}`);
+  return /^[0-9]+$/.test('12');
+}

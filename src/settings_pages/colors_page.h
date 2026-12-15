@@ -26,9 +26,10 @@ class QComboBox;
 class QSettings;
 
 // --- Version ------------------------------------------------------------
-// colors_page.h 0.0.40
+// colors_page.h 0.1.60
 
 // --- Version history ----------------------------------------------------
+// v0.1.60: Says that the Theme Editor is open
 // v0.0.40: The page Colors, a sub-section of Appearance; the color of selected text
 // v0.0.32: Initial release
 
@@ -37,7 +38,7 @@ namespace chrono_text {
 // The themes the settings keep for light and dark mode; the defaults when there are none.
 ModeThemes keptModeThemes(const QSettings *settings);
 
-// Appearance › Colors: the themes of the text area.
+// Text area › Theme: the themes of the text area.
 class ColorsPage : public SettingsPage
 {
     Q_OBJECT
@@ -53,6 +54,8 @@ public:
     QComboBox *lightList() const;
     QComboBox *darkList() const;
     QCheckBox *selectionBox() const { return m_selection; }
+    // Says that the tabs show another theme now, that of the Theme Editor.
+    QLabel *editorNote() const { return m_editorNote; }
 
 protected:
     void changeEvent(QEvent *event) override;
@@ -66,6 +69,7 @@ private:
     QSettings &m_settings;
     ModeThemes m_saved;
     bool m_savedSelection;
+    QLabel *m_editorNote;
     QComboBox *m_light;
     QComboBox *m_dark;
     QCheckBox *m_selection;

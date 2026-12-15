@@ -54,9 +54,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_settings_of_window.cpp 0.1.57
+// test_settings_of_window.cpp 0.1.60
 
 // --- Version history ----------------------------------------------------
+// v0.1.60: The page Edit theme is gone
 // v0.1.57: The sub-sections Styles and File types; the new grey settings
 // v0.1.55: The section Files
 // v0.1.54: Initial release
@@ -212,18 +213,18 @@ void TestSettingsOfWindow::thePagesStandUnderWindow()
 {
     m_preferences->open();
     const CSettingsWindow *window = m_preferences->window();
-    QCOMPARE(window->section(13)->title(), QString("Window"));
-    QCOMPARE(window->section(14)->title(), QString("Tabs"));
-    QCOMPARE(window->section(15)->title(), QString("Toolbar and menus"));
-    QCOMPARE(window->section(16)->title(), QString("Files"));
+    QCOMPARE(window->section(12)->title(), QString("Window"));
+    QCOMPARE(window->section(13)->title(), QString("Tabs"));
+    QCOMPARE(window->section(14)->title(), QString("Toolbar and menus"));
+    QCOMPARE(window->section(15)->title(), QString("Files"));
     const auto headings = [window](int section) {
         QStringList all;
         for (int group = 0; group < window->section(section)->groupCount(); ++group)
             all << window->section(section)->groupHeading(group)->text();
         return all;
     };
-    QCOMPARE(headings(14), QStringList({"Tab bar", "The active tab", "Buttons", "Closing", "Ctrl+Tab", "Preview"}));
-    QCOMPARE(headings(15), QStringList({"Toolbar", "Menu bar", "Status bar", "Title bar", "Side panels that open again at the next start", "System tray", "Sounds"}));
+    QCOMPARE(headings(13), QStringList({"Tab bar", "The active tab", "Buttons", "Closing", "Ctrl+Tab", "Preview"}));
+    QCOMPARE(headings(14), QStringList({"Toolbar", "Menu bar", "Status bar", "Title bar", "Side panels that open again at the next start", "System tray", "Sounds"}));
 }
 
 void TestSettingsOfWindow::whatComesLaterIsGrey()

@@ -1,0 +1,10 @@
+; The settings ⟦of the⟧ garden
+[garden]
+name=Back garden
+open=true
+
+[birds]
+count=12‸
+food=seeds
+; Only in winter
+winter=yes

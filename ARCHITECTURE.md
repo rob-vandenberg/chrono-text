@@ -197,7 +197,7 @@ C++20, Qt 6 Widgets, built with CMake.
 58. Searching backward with an expression (`text_search::lastMatch()`) walks over the matches from the top, with the clock of every search, because an expression
     can't be matched from its end.
 59. `LanguageList` is the list with tick boxes of Languages and File types. `CSettingsSection::letGroupGrow()` gives one group of a page the height that is left.
-60. Settings › Text area › Edit theme (`StylesPage`): `ThemeChanges` holds the themes the user changes, and gives them to `TextStyler::showChanged()`, which uses them in place of the
+60. The Theme Editor (66): `ThemeChanges` holds the themes the user changes, and gives them to `TextStyler::showChanged()`, which uses them in place of the
     file until `forgetChanges()`. `theme_file::changed()` replaces only the values that differ in the text of the file, and reads the result back before it is
     written with `QSaveFile`. The file is read again at each save, so that changes of another program stay.
 61. `all_styles::applied()` puts the values of "Global override" in a theme before it is used: `TextStyler::theme()` is that result, the pages use the theme as written.
@@ -205,3 +205,9 @@ C++20, Qt 6 Widgets, built with CMake.
 63. `CSettingsSection::save()` can fail: `hasChanges()` then stays true, and `CSettingsWindow` stays open. `restoreDefaultsText()` is a page's own question.
 64. `RowSelection` in `c_sections_window.cpp`: the list of sections selects a row after it made it the current one, so a header is replaced by its first
     sub-section in the selection model itself, for the mouse, the keys and letters alike.
+65. `TextStyler::showEdited()` shows the theme that is edited in every tab, whichever is in use, until it gets nothing. `themeInUse()` stays what the settings say.
+66. `src/theme_editor/`: `CThemeEditor` is the window (a `CSectionsWindow`), `EditedTheme` the theme with its changes and the one way to change it, `ThemePage` the page of a
+    language, made when it is opened for the first time, and `ThemeSample` the text on which the user clicks. The sample handles the mouse and the keys itself and draws its
+    frames over the text; the selected words are an extra selection, so that the caret can stand elsewhere. `style_names` gives the plain names.
+67. `data/samples/<language>.txt` are the samples. `⟦` and `⟧` stand around the selected words, `‸` at the caret; they are taken out when the text is read.
+68. `CSectionsWindow::aboveList()` is room above the search field, and `enableSearch(true)` searches the names of the sections only.

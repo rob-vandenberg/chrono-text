@@ -57,9 +57,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_settings_of_files.cpp 0.1.57
+// test_settings_of_files.cpp 0.1.60
 
 // --- Version history ----------------------------------------------------
+// v0.1.60: The page Edit theme is gone
 // v0.1.57: The sub-sections Styles and File types
 // v0.1.55: Initial release
 
@@ -223,7 +224,7 @@ void TestSettingsOfFiles::thePagesStandUnderFiles()
     m_preferences->open();
     const CSettingsWindow *window = m_preferences->window();
     QStringList titles;
-    for (int section = 16; section < 25; ++section)
+    for (int section = 15; section < 24; ++section)
         titles << window->section(section)->title();
     QCOMPARE(titles, QStringList({"Files", "Startup", "Opening and saving", "New files", "Backup", "Recent files", "Large files", "File types", "Search"}));
 }
@@ -233,7 +234,7 @@ void TestSettingsOfFiles::whatComesLaterIsGrey()
     m_preferences->open();
     const CSettingsWindow *window = m_preferences->window();
     QStringList works;
-    for (int section = 17; section < 24; ++section) {
+    for (int section = 16; section < 23; ++section) {
         for (const QCheckBox *box : window->section(section)->findChildren<QCheckBox *>()) {
             if (box->isEnabledTo(window->section(section)))
                 works << box->text() + (box->isChecked() ? " on" : " off");
@@ -243,8 +244,8 @@ void TestSettingsOfFiles::whatComesLaterIsGrey()
                                  "Always open a new file too off", "Reload without asking off", "Go to the last line after it off", "Detect the encoding on",
                                  "Save As starts with All types off", "Ask before Save All on", "The first line becomes the tab's name off", "Open ANSI files as UTF-8 on", "In a submenu off",
                                  "Check at the start whether they exist off"}));
-    QVERIFY(!window->section(20)->canRestoreDefaults());
-    QVERIFY(!window->section(22)->canRestoreDefaults());
+    QVERIFY(!window->section(19)->canRestoreDefaults());
+    QVERIFY(!window->section(21)->canRestoreDefaults());
     QCOMPARE(page<StartupPage>()->secondsBox()->value(), 7);
     QCOMPARE(page<RecentFilesPage>()->countBox()->value(), 10);
     QCOMPARE(page<RecentFilesPage>()->lengthBox()->value(), 60);

@@ -1,0 +1,8 @@
+This is the plain text of the editor.
+The numbers at the left are the line numbers.
+
+⟦These words are selected.⟧
+The caret stands on this line.‸
+
+Click on anything to change how it looks.
+Every language has a page of its own in the list at the left.

@@ -53,9 +53,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// main_window.cpp 0.1.58
+// main_window.cpp 0.1.60
 
 // --- Version history ----------------------------------------------------
+// v0.1.60: Theme Editor...
 // v0.1.58: One value for all styles
 // v0.1.57: The folder of the copies
 // v0.1.56: The settings of Languages
@@ -460,6 +461,9 @@ void MainWindow::run(Command command)
         return;
     case Command::Preferences:
         emit preferencesAsked();
+        return;
+    case Command::ThemeEditor:
+        emit themeEditorAsked();
         return;
     case Command::Find:
         m_finder->open();

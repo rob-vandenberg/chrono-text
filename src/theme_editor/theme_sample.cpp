@@ -1,0 +1,446 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+//
+// Chrono Text, a text editor for Linux.
+// Copyright (C) 2026 Rob Vandenberg <RobVandenberg64@gmail.com>
+//
+// This program is free software: you can redistribute it and/or modify it
+// under the terms of the GNU Affero General Public License version 3 as
+// published by the Free Software Foundation.
+//
+// This program is distributed in the hope that it will be useful, but
+// WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU Affero
+// General Public License for more details.
+//
+// You should have received a copy of the GNU Affero General Public License
+// along with this program. If not, see <https://www.gnu.org/licenses/>.
+
+#include "theme_editor/theme_sample.h"
+
+#include "documents/languages.h"
+#include "documents/text_look.h"
+#include "documents/text_styler.h"
+#include "theme_editor/style_names.h"
+
+#include <ScintillaEditBase.h>
+#include <Scintilla.h>
+
+#include <QFile>
+#include <QHelpEvent>
+#include <QKeyEvent>
+#include <QMouseEvent>
+#include <QPainter>
+#include <QScrollBar>
+#include <QToolTip>
+#include <QVBoxLayout>
+
+#include <algorithm>
+#include <cmath>
+
+// --- Version ------------------------------------------------------------
+// theme_sample.cpp 0.1.60
+
+// --- Version history ----------------------------------------------------
+// v0.1.60: Initial release
+
+namespace chrono_text {
+
+namespace {
+
+constexpr int besideCaret = 4;  // pixels that count as the caret
+constexpr int chosenFrame = 2;
+constexpr int besideWords = 2;  // between the words and their frame
+const QString lineName = QStringLiteral("Current line background colour");
+const QString selectedName = QStringLiteral("Selected text colour");
+const QString caretName = QStringLiteral("Caret colour");
+const QString numbersName = QStringLiteral("Line number margin");
+
+QString fileOf(const QString &language)
+{
+    return QStringLiteral(":/data/samples/%1.txt").arg(language.isEmpty() ? languages::normal : language);
+}
+
+ThemePart global(const QString &name)
+{
+    return {{}, 0, name};
+}
+
+// Takes a mark out of the text and gives its place; the places of other marks, taken out before, that stand after it move along.
+int takeMark(QByteArray &text, const QByteArray &mark, const std::vector<int *> &others = {})
+{
+    const auto place = static_cast<int>(text.indexOf(mark));
+    text.remove(place, mark.size());
+    for (int *other : others) {
+        if (*other > place)
+            *other -= static_cast<int>(mark.size());
+    }
+    return place;
+}
+
+bool isSpace(int character)
+{
+    return character == ' ' || character == '\t' || character == '\n' || character == 0;
+}
+
+} // namespace
+
+// The frames, over the text.
+class ThemeSample::Frames : public QWidget
+{
+public:
+    explicit Frames(ThemeSample *sample)
+        : QWidget(sample->m_area->viewport())
+        , m_sample(sample)
+    {
+        setAttribute(Qt::WA_TransparentForMouseEvents);
+    }
+
+    void showAgain()
+    {
+        setGeometry(parentWidget()->rect());
+        raise();
+        update();
+    }
+
+protected:
+    void paintEvent(QPaintEvent *) override
+    {
+        QPainter painter(this);
+        // A color that differs from the background of every theme.
+        const auto back = static_cast<int>(m_sample->m_area->send(SCI_STYLEGETBACK, STYLE_DEFAULT));
+        const QColor shown(back & 0xFF, (back >> 8) & 0xFF, (back >> 16) & 0xFF);
+        constexpr int middle = 140;
+        const QColor color = qGray(shown.rgb()) > middle ? QColor(0xD0, 0x10, 0x10) : QColor(0xFF, 0xD0, 0x20);
+        const auto draw = [&](const ThemePart &part, int width) {
+            painter.setPen(QPen(color, width, Qt::SolidLine, Qt::SquareCap, Qt::MiterJoin));
+            for (const QRect &place : m_sample->placesOf(part)) {
+                const int inside = width / 2;
+                painter.drawRect(place.adjusted(inside, inside, -(width + 1) / 2, -(width + 1) / 2));
+            }
+        };
+        if (m_sample->m_underMouse && *m_sample->m_underMouse != m_sample->m_chosen)
+            draw(*m_sample->m_underMouse, 1);
+        draw(m_sample->m_chosen, chosenFrame);
+        if (m_sample->m_area->hasFocus()) {
+            painter.setPen(palette().color(QPalette::Highlight));
+            painter.drawRect(rect().adjusted(0, 0, -1, -1));
+        }
+    }
+
+private:
+    ThemeSample *m_sample;
+};
+
+bool ThemeSample::exists(const QString &language)
+{
+    return QFile::exists(fileOf(language));
+}
+
+ThemeSample::ThemeSample(const QString &language, QWidget *parent)
+    : QWidget(parent)
+    , m_language(language)
+    , m_area(new ScintillaEditBase(this))
+    , m_frames(new Frames(this))
+    , m_chosen(normalText())
+{
+    auto *inside = new QVBoxLayout(this);
+    inside->setContentsMargins(0, 0, 0, 0);
+    inside->addWidget(m_area);
+    load();
+    m_area->installEventFilter(this);
+    m_area->viewport()->installEventFilter(this);
+    m_area->viewport()->setMouseTracking(true);
+    m_area->viewport()->setCursor(Qt::PointingHandCursor);
+    connect(m_area->horizontalScrollBar(), &QScrollBar::valueChanged, m_frames, [this] { m_frames->update(); });
+}
+
+void ThemeSample::load()
+{
+    QFile file(fileOf(m_language));
+    QByteArray text = file.open(QIODevice::ReadOnly) ? file.readAll().trimmed() : QByteArray();
+    // The marks in the file: around the selected words, and at the caret.
+    m_selectionStart = takeMark(text, "\u27E6");
+    m_selectionEnd = takeMark(text, "\u27E7");
+    m_caret = takeMark(text, "\u2038", {&m_selectionStart, &m_selectionEnd});
+    m_movesFrom = m_caret;
+    constexpr int tabWidth = 4;
+    m_area->send(SCI_SETCODEPAGE, SC_CP_UTF8);
+    m_area->send(SCI_SETTEXT, 0, reinterpret_cast<Scintilla::sptr_t>(text.constData()));
+    m_area->send(SCI_SETREADONLY, 1);
+    m_area->send(SCI_SETTABWIDTH, tabWidth);
+    m_area->send(SCI_SETVSCROLLBAR, 0);
+    m_area->send(SCI_SETSCROLLWIDTH, 1);
+    m_area->send(SCI_SETSCROLLWIDTHTRACKING, 1);
+    m_area->send(SCI_USEPOPUP, SC_POPUP_NEVER);
+    m_area->send(SCI_SETCARETLINEVISIBLEALWAYS, 1);
+    m_area->send(SCI_SETMULTIPLESELECTION, 1);
+    m_area->send(SCI_SETADDITIONALCARETSVISIBLE, 0);
+    m_area->send(SCI_SETFOCUS, 1);  // the caret shows, whether the user is in the text or not
+}
+
+void ThemeSample::show(const TextTheme &theme, bool hasOwnSelectionColor, const std::vector<int> &styles)
+{
+    m_styles = styles;
+    applyTextTheme(m_area, theme, m_language.isEmpty() ? languages::normal : m_language);
+    // Everything that has a look is there, also what the user switched off in Settings.
+    TextLook look;
+    look.hasOwnSelectionColor = hasOwnSelectionColor;
+    look.caret.blinks = false;
+    look.caret.shape = CaretLook::Medium;
+    look.margins.leftSpace = 2 * besideWords;  // for the frame of a word at the start of a line
+    applyTextLook(m_area, theme, look);
+    // The selected words are an extra selection, so that the caret can stand elsewhere.
+    for (const auto &[from, to] : {std::pair(SC_ELEMENT_SELECTION_BACK, SC_ELEMENT_SELECTION_ADDITIONAL_BACK),
+                                   std::pair(SC_ELEMENT_SELECTION_TEXT, SC_ELEMENT_SELECTION_ADDITIONAL_TEXT)}) {
+        if (m_area->send(SCI_GETELEMENTISSET, static_cast<Scintilla::uptr_t>(from)) != 0)
+            m_area->send(SCI_SETELEMENTCOLOUR, static_cast<Scintilla::uptr_t>(to), m_area->send(SCI_GETELEMENTCOLOUR, static_cast<Scintilla::uptr_t>(from)));
+        else
+            m_area->send(SCI_RESETELEMENTCOLOUR, static_cast<Scintilla::uptr_t>(to));
+    }
+    m_area->send(SCI_COLOURISE, 0, -1);
+    showCaret(m_caret);
+    fitHeight();
+}
+
+void ThemeSample::showCaret(int position)
+{
+    m_caret = position;
+    m_area->send(SCI_SETSELECTION, static_cast<Scintilla::uptr_t>(m_selectionEnd), m_selectionStart);
+    m_area->send(SCI_ADDSELECTION, static_cast<Scintilla::uptr_t>(m_caret), m_caret);
+    m_frames->showAgain();
+}
+
+void ThemeSample::fitHeight()
+{
+    // All lines, and some empty room below them; the page scrolls, never the sample.
+    const int line = static_cast<int>(m_area->send(SCI_TEXTHEIGHT, 0));
+    int widest = 0;
+    const auto lines = static_cast<int>(m_area->send(SCI_GETLINECOUNT));
+    for (int each = 0; each < lines; ++each) {
+        const auto end = m_area->send(SCI_GETLINEENDPOSITION, static_cast<Scintilla::uptr_t>(each));
+        widest = std::max(widest, static_cast<int>(m_area->send(SCI_POINTXFROMPOSITION, 0, end) + m_area->send(SCI_GETXOFFSET)));
+    }
+    const int frame = 2 * m_area->frameWidth();
+    const int bar = widest > width() - frame ? m_area->horizontalScrollBar()->sizeHint().height() : 0;
+    const int height = lines * line + line / 2 + frame + bar;
+    if (height != m_area->height() || height != minimumHeight())
+        setFixedHeight(height);
+    m_frames->showAgain();
+}
+
+void ThemeSample::resizeEvent(QResizeEvent *event)
+{
+    QWidget::resizeEvent(event);
+    fitHeight();
+}
+
+void ThemeSample::choose(const ThemePart &part)
+{
+    m_chosen = part;
+    m_frames->showAgain();
+}
+
+int ThemeSample::styleAt(int position) const
+{
+    return static_cast<int>(m_area->send(SCI_GETSTYLEINDEXAT, static_cast<Scintilla::uptr_t>(position)));
+}
+
+int ThemeSample::lineTop(int line) const
+{
+    return static_cast<int>(m_area->send(SCI_POINTYFROMPOSITION, 0, m_area->send(SCI_POSITIONFROMLINE, static_cast<Scintilla::uptr_t>(line))));
+}
+
+int ThemeSample::leftOfText() const
+{
+    int left = 0;
+    for (int margin = 0; margin < static_cast<int>(m_area->send(SCI_GETMARGINS)); ++margin)
+        left += static_cast<int>(m_area->send(SCI_GETMARGINWIDTHN, static_cast<Scintilla::uptr_t>(margin)));
+    return left;
+}
+
+// The style of the text there. Spaces between words are empty room, so they are normal text; those inside a comment are not.
+ThemePart ThemeSample::partOfText(int position) const
+{
+    const int style = styleAt(position);
+    const auto length = static_cast<int>(m_area->send(SCI_GETLENGTH));
+    const auto character = [this](int at) { return static_cast<int>(m_area->send(SCI_GETCHARAT, static_cast<Scintilla::uptr_t>(at))); };
+    if (position >= length || std::find(m_styles.begin(), m_styles.end(), style) == m_styles.end())
+        return normalText();
+    int first = position;
+    int last = position;
+    while (first > 0 && styleAt(first - 1) == style)
+        --first;
+    while (last + 1 < length && styleAt(last + 1) == style)
+        ++last;
+    for (int at = first; at <= last; ++at) {
+        if (!isSpace(character(at)))
+            return {m_language, style, {}};
+    }
+    return normalText();
+}
+
+ThemePart ThemeSample::partAt(const QPoint &place) const
+{
+    if (place.x() < leftOfText())
+        return global(numbersName);
+    const auto position = static_cast<int>(m_area->send(SCI_CHARPOSITIONFROMPOINTCLOSE, static_cast<Scintilla::uptr_t>(place.x()), place.y()));
+    const auto caretLine = static_cast<int>(m_area->send(SCI_LINEFROMPOSITION, static_cast<Scintilla::uptr_t>(m_caret)));
+    const int top = lineTop(caretLine);
+    const bool isInCaretLine = place.y() >= top && place.y() < top + static_cast<int>(m_area->send(SCI_TEXTHEIGHT, 0));
+    const auto caret = static_cast<int>(m_area->send(SCI_POINTXFROMPOSITION, 0, m_caret));
+    if (isInCaretLine && std::abs(place.x() - caret) <= besideCaret)
+        return global(caretName);
+    if (position >= m_selectionStart && position < m_selectionEnd)
+        return global(selectedName);
+    const ThemePart text = position < 0 ? normalText() : partOfText(position);
+    return isInCaretLine && text == normalText() ? global(lineName) : text;
+}
+
+std::vector<QRect> ThemeSample::placesOf(const ThemePart &part) const
+{
+    const auto height = static_cast<int>(m_area->send(SCI_TEXTHEIGHT, 0));
+    const QRect all = m_area->viewport()->rect();
+    const int left = leftOfText();
+    const auto across = [this](int position) { return static_cast<int>(m_area->send(SCI_POINTXFROMPOSITION, 0, position)); };
+    const auto lineOf = [this](int position) { return static_cast<int>(m_area->send(SCI_LINEFROMPOSITION, static_cast<Scintilla::uptr_t>(position))); };
+    if (part.language.isEmpty()) {
+        if (part.name == numbersName)
+            return {QRect(0, 0, left, all.height())};
+        if (part.name == lineName)
+            return {QRect(left, lineTop(lineOf(m_caret)), all.width() - left, height)};
+        if (part.name == caretName)
+            return {QRect(across(m_caret) - besideCaret, lineTop(lineOf(m_caret)), 2 * besideCaret + CaretLook::Medium, height)};
+        if (part.name == selectedName)
+            return {QRect(across(m_selectionStart) - besideWords, lineTop(lineOf(m_selectionStart)), across(m_selectionEnd) - across(m_selectionStart) + 2 * besideWords, height)};
+        if (part == normalText())
+            return {QRect(left, 0, all.width() - left, all.height())};
+        return {};
+    }
+    std::vector<QRect> places;
+    const auto lines = static_cast<int>(m_area->send(SCI_GETLINECOUNT));
+    for (int line = 0; line < lines; ++line) {
+        const auto end = static_cast<int>(m_area->send(SCI_GETLINEENDPOSITION, static_cast<Scintilla::uptr_t>(line)));
+        auto first = static_cast<int>(m_area->send(SCI_POSITIONFROMLINE, static_cast<Scintilla::uptr_t>(line)));
+        while (first < end) {
+            int last = first;
+            while (last < end && styleAt(last) == styleAt(first))
+                ++last;
+            // The words alone, without the spaces around them.
+            int from = first;
+            int to = last;
+            const auto isSpaceAt = [this](int at) { return isSpace(static_cast<int>(m_area->send(SCI_GETCHARAT, static_cast<Scintilla::uptr_t>(at)))); };
+            while (from < to && isSpaceAt(from))
+                ++from;
+            while (to > from && isSpaceAt(to - 1))
+                --to;
+            if (styleAt(first) == part.style && from < to)
+                places.emplace_back(across(from) - besideWords, lineTop(line), across(to) - across(from) + 2 * besideWords, height);
+            first = last;
+        }
+    }
+    return places;
+}
+
+void ThemeSample::chooseAt(const QPoint &place)
+{
+    const auto position = static_cast<int>(m_area->send(SCI_POSITIONFROMPOINT, static_cast<Scintilla::uptr_t>(place.x()), place.y()));
+    m_movesFrom = position;
+    emit chosen(partAt(place));
+}
+
+bool ThemeSample::moveCaret(int key)
+{
+    const auto from = static_cast<Scintilla::uptr_t>(m_movesFrom);
+    const auto line = static_cast<int>(m_area->send(SCI_LINEFROMPOSITION, from));
+    const auto lines = static_cast<int>(m_area->send(SCI_GETLINECOUNT));
+    const auto ofLine = [this](int each) { return static_cast<Scintilla::uptr_t>(each); };
+    int to = m_movesFrom;
+    switch (key) {
+    case Qt::Key_Left:
+        to = static_cast<int>(m_area->send(SCI_POSITIONBEFORE, from));
+        break;
+    case Qt::Key_Right:
+        to = static_cast<int>(m_area->send(SCI_POSITIONAFTER, from));
+        break;
+    case Qt::Key_Home:
+        to = static_cast<int>(m_area->send(SCI_POSITIONFROMLINE, ofLine(line)));
+        break;
+    case Qt::Key_End:
+        to = static_cast<int>(m_area->send(SCI_GETLINEENDPOSITION, ofLine(line)));
+        break;
+    case Qt::Key_Up:
+    case Qt::Key_Down: {
+        const int other = std::clamp(line + (key == Qt::Key_Up ? -1 : 1), 0, lines - 1);
+        to = static_cast<int>(m_area->send(SCI_FINDCOLUMN, ofLine(other), m_area->send(SCI_GETCOLUMN, from)));
+        break;
+    }
+    default:
+        return false;
+    }
+    m_movesFrom = to;
+    showCaret(to);
+    m_area->send(SCI_SCROLLCARET);
+    emit chosen(partOfText(to));
+    return true;
+}
+
+bool ThemeSample::eventFilter(QObject *watched, QEvent *event)
+{
+    const bool isText = watched == m_area->viewport();
+    switch (event->type()) {
+    case QEvent::MouseButtonPress:
+    case QEvent::MouseButtonDblClick:
+        if (isText && static_cast<QMouseEvent *>(event)->button() == Qt::LeftButton) {
+            m_area->setFocus(Qt::MouseFocusReason);
+            chooseAt(static_cast<QMouseEvent *>(event)->position().toPoint());
+        }
+        return isText;
+    case QEvent::MouseButtonRelease:
+    case QEvent::ContextMenu:
+        return isText;
+    case QEvent::MouseMove:
+        if (isText) {
+            m_underMouse = partAt(static_cast<QMouseEvent *>(event)->position().toPoint());
+            m_frames->update();
+        }
+        return isText;
+    case QEvent::Leave:
+        if (isText) {
+            m_underMouse.reset();
+            m_frames->update();
+        }
+        return false;
+    case QEvent::ToolTip:
+        if (isText) {
+            const auto *help = static_cast<QHelpEvent *>(event);
+            const ThemePart part = partAt(help->pos());
+            QToolTip::showText(help->globalPos(), part.language.isEmpty() ? style_names::ofGlobal(part.name) : style_names::ofLanguage(part.language, part.style),
+                               m_area);
+        }
+        return isText;
+    case QEvent::Wheel:
+        event->ignore();  // the page scrolls
+        return true;
+    case QEvent::KeyPress:
+        if (watched != m_area || moveCaret(static_cast<QKeyEvent *>(event)->key()))
+            return true;
+        event->ignore();  // the window's: Tab, Esc
+        return true;
+    case QEvent::FocusOut:
+        if (watched == m_area)
+            QMetaObject::invokeMethod(m_area, [this] { m_area->send(SCI_SETFOCUS, 1); }, Qt::QueuedConnection);
+        m_frames->update();
+        return false;
+    case QEvent::FocusIn:
+        m_frames->update();
+        return false;
+    case QEvent::Resize:
+        if (isText)
+            m_frames->showAgain();
+        return false;
+    default:
+        return QWidget::eventFilter(watched, event);
+    }
+}
+
+} // namespace chrono_text

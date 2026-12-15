@@ -1,0 +1,17 @@
+/** Keeps the score of a game.
+ *  @param points the points to add
+ */
+#include <stdio.h>
+#define MOST 100
+
+/* The score ⟦starts at⟧ zero */
+static int score = 0;
+
+int add(int points)
+{
+    if (points < 0 || score + points > MOST)
+        return -1;  // too many points‸
+    score += points;
+    printf("The score is %d%c", score, '\n');
+    return score;
+}

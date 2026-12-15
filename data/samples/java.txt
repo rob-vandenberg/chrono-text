@@ -1,0 +1,20 @@
+/** Keeps the score of a game.
+ *  @param points the points to add
+ */
+package games;
+
+/* The score ⟦starts at⟧ zero */
+public class Score {
+    private int total = 0;
+    private char sign = '+';
+
+    @Override
+    public String toString() {
+        return "The score is " + total;
+    }
+
+    public int add(int points) {
+        total += points;  // one more turn‸
+        return total;
+    }
+}

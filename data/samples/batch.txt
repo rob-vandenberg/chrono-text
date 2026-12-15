@@ -1,0 +1,16 @@
+@echo off
+rem Copies the pictures ⟦of the⟧ garden
+set FOLDER=C:\garden
+set COUNT=0
+
+:start
+for %%P in (%FOLDER%\*.png) do (
+    copy "%%P" D:\backup
+    set /a COUNT+=1‸
+)
+if %COUNT%==0 goto nothing
+echo %COUNT% pictures are copied.
+exit /b 0
+
+:nothing
+echo There are no pictures.

@@ -1,0 +1,20 @@
+# Counts the birds ⟦in the⟧ garden
+require 'set'
+
+module Nature
+  class Garden
+    MOST = 100
+    @@gardens = 0
+
+    def initialize(name)
+      @name = name‸
+      $last = name
+    end
+
+    def report(birds)
+      seen = birds.select { |bird| bird[:count] > 0 }
+      puts "#{@name}: #{seen.size} kinds"
+      @name =~ /^Back/ ? `date` : :closed
+    end
+  end
+end

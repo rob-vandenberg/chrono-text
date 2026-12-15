@@ -17,6 +17,7 @@
 
 #include "preferences.h"
 
+#include "documents/text_styler.h"
 #include "documents/text_theme.h"
 #include "keyboard_commands.h"
 #include "main_window.h"
@@ -32,6 +33,7 @@
 #include "shared/sections_window/c_settings_window.h"
 #include "shared/sections_window/pages/c_keyboard_shortcuts_section.h"
 #include "shared/sections_window/pages/c_localization_section.h"
+#include "theme_editor/c_theme_editor.h"
 
 #include <QApplication>
 #include <QEvent>
@@ -40,9 +42,10 @@
 #include <QShortcut>
 
 // --- Version ------------------------------------------------------------
-// preferences.cpp 0.1.58
+// preferences.cpp 0.1.60
 
 // --- Version history ----------------------------------------------------
+// v0.1.60: Opens the Theme Editor
 // v0.1.58: A factory reset deletes the changes to the themes too
 // v0.1.56: The sections Languages and Printing
 // v0.1.55: The section Files
@@ -69,7 +72,32 @@ Preferences::Preferences(MainWindow &mainWindow, Appearance &appearance, QSettin
     , m_settings(settings)
 {
     connect(&m_mainWindow, &MainWindow::preferencesAsked, this, &Preferences::open);
+    connect(&m_mainWindow, &MainWindow::themeEditorAsked, this, &Preferences::openThemeEditor);
     m_mainWindow.installEventFilter(this);
+}
+
+void Preferences::openThemeEditor()
+{
+    if (m_themeEditor == nullptr) {
+        TextStyler &styler = *m_mainWindow.textStyler();
+        m_themeEditor = new CThemeEditor(styler, m_settings, &m_mainWindow);
+        m_themeEditor->setAttribute(Qt::WA_DeleteOnClose);
+        m_themeEditor->showLanguage(styler.currentLanguage());
+        // The keys to the search field and the sections, as in the Settings window.
+        KeyboardCommands &commands = m_mainWindow.keyboardCommands();
+        const auto takeKeys = [editor = m_themeEditor.data(), &commands] { editor->setKeys(commands.settingsWindowKeys()); };
+        connect(&commands, &KeyboardCommands::keysChanged, m_themeEditor, takeKeys);
+        takeKeys();
+    }
+    m_themeEditor->setWindowState(m_themeEditor->windowState() & ~Qt::WindowMinimized);
+    m_themeEditor->show();
+    m_themeEditor->raise();
+    m_themeEditor->activateWindow();
+}
+
+CThemeEditor *Preferences::themeEditor() const
+{
+    return m_themeEditor;
 }
 
 void Preferences::open()
@@ -195,6 +223,9 @@ QString Preferences::factoryResetText() const
 
 void Preferences::factoryReset()
 {
+    // The changes to a shipped theme go anyway; a theme of the user's own stays, so its changes are asked about.
+    if (m_themeEditor != nullptr && !ThemeChanges::hasDefault(m_themeEditor->edited().name()) && !m_themeEditor->settleChanges())
+        return;
     // The main window closes first, and keeps its tabs and unsaved changes as at every Exit. When it stays open
     // (they could not be kept), nothing is reset.
     m_resetting = true;
@@ -204,16 +235,23 @@ void Preferences::factoryReset()
         return;
     if (m_window != nullptr)
         m_window->closeWithoutAsking();
+    if (m_themeEditor != nullptr)
+        m_themeEditor->closeWithoutAsking();
     CProgramRestart::ask(QStringList(m_settings.fileName()) + text_themes::changedShipped());
     QApplication::quit();
 }
 
 bool Preferences::eventFilter(QObject *watched, QEvent *event)
 {
-    // Leaving the program with unsaved changes in the Settings window asks about them first, as closing it does.
-    if (watched == &m_mainWindow && event->type() == QEvent::Close && m_window != nullptr && !m_resetting && !m_window->close()) {
-        event->ignore();
-        return true;
+    // Leaving the program with unsaved changes in the Settings window or the Theme Editor asks about them first, as closing
+    // it does.
+    if (watched == &m_mainWindow && event->type() == QEvent::Close && !m_resetting) {
+        for (QWidget *window : {static_cast<QWidget *>(m_window.data()), static_cast<QWidget *>(m_themeEditor.data())}) {
+            if (window != nullptr && !window->close()) {
+                event->ignore();
+                return true;
+            }
+        }
     }
     return QObject::eventFilter(watched, event);
 }
