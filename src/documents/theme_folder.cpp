@@ -1,0 +1,114 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+//
+// Chrono Text, a text editor for Linux.
+// Copyright (C) 2026 Rob Vandenberg <RobVandenberg64@gmail.com>
+//
+// This program is free software: you can redistribute it and/or modify it
+// under the terms of the GNU Affero General Public License version 3 as
+// published by the Free Software Foundation.
+//
+// This program is distributed in the hope that it will be useful, but
+// WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU Affero
+// General Public License for more details.
+//
+// You should have received a copy of the GNU Affero General Public License
+// along with this program. If not, see <https://www.gnu.org/licenses/>.
+
+#include "documents/theme_folder.h"
+
+#include "documents/text_theme.h"
+
+#include <QDir>
+#include <QFile>
+#include <QFileInfo>
+#include <QSaveFile>
+
+#include <algorithm>
+
+// --- Version ------------------------------------------------------------
+// theme_folder.cpp 0.1.61
+
+// --- Version history ----------------------------------------------------
+// v0.1.61: Initial release
+
+namespace chrono_text {
+
+namespace {
+
+const QString extension = QStringLiteral(".xml");
+constexpr qsizetype longestFileName = 255;         // in bytes, of a Linux file system
+constexpr qint64 largestFile = 10 * 1024 * 1024;  // the themes there are have about 200 kB
+
+bool hasStyles(const TextTheme &theme)
+{
+    return !theme.globals.empty() || std::any_of(theme.lexers.begin(), theme.lexers.end(), [](const LexerTheme &lexer) { return !lexer.styles.empty(); });
+}
+
+} // namespace
+
+namespace theme_folder {
+
+NameProblem problemOf(const QString &typed)
+{
+    const QString name = typed.trimmed();
+    if (name.isEmpty())
+        return NameProblem::Empty;
+    if (name.startsWith(QLatin1Char('.')) || std::any_of(name.begin(), name.end(), [](QChar each) { return each == QLatin1Char('/') || !each.isPrint(); }))
+        return NameProblem::NoFileName;
+    if (fileOf(name).toUtf8().size() > longestFileName)
+        return NameProblem::TooLong;
+    return taken(name).isEmpty() ? NameProblem::None : NameProblem::Taken;
+}
+
+QString fileOf(const QString &typed)
+{
+    return typed.trimmed() + extension;
+}
+
+QString taken(const QString &typed)
+{
+    const QString name = typed.trimmed();
+    for (const QString &file : text_themes::names()) {
+        if (text_themes::shownName(file).compare(name, Qt::CaseInsensitive) == 0 || file.compare(name + extension, Qt::CaseInsensitive) == 0)
+            return file;
+    }
+    return {};
+}
+
+QString freeName(const QString &name)
+{
+    int number = 2;
+    while (!taken(QStringLiteral("%1 %2").arg(name).arg(number)).isEmpty())
+        ++number;
+    return QStringLiteral("%1 %2").arg(name).arg(number);
+}
+
+ThemeFile read(const QString &path)
+{
+    QFile file(path);
+    if (!QFileInfo(path).isFile() || !file.open(QIODevice::ReadOnly))
+        return {FileProblem::Unreadable, {}};
+    if (file.size() > largestFile)
+        return {FileProblem::TooLarge, {}};
+    const QByteArray text = file.read(largestFile);
+    if (file.error() != QFileDevice::NoError)
+        return {FileProblem::Unreadable, {}};
+    // The elements as they are written: a file in two bytes per character can't be changed later.
+    const std::optional<TextTheme> theme = text.contains("<WordsStyle") || text.contains("<WidgetStyle") ? text_themes::parse(text) : std::nullopt;
+    if (!theme || !hasStyles(*theme))
+        return {FileProblem::NoTheme, {}};
+    return {FileProblem::None, text};
+}
+
+bool write(const QString &path, const QByteArray &text)
+{
+    if (!QDir().mkpath(QFileInfo(path).absolutePath()))
+        return false;
+    QSaveFile output(path);
+    return output.open(QIODevice::WriteOnly) && output.write(text) == text.size() && output.commit();
+}
+
+} // namespace theme_folder
+
+} // namespace chrono_text

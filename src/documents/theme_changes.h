@@ -20,11 +20,13 @@
 #include "documents/text_theme.h"
 
 #include <map>
+#include <optional>
 
 // --- Version ------------------------------------------------------------
-// theme_changes.h 0.1.60
+// theme_changes.h 0.1.61
 
 // --- Version history ----------------------------------------------------
+// v0.1.61: The text of a theme with its changes
 // v0.1.60: What the theme was when it was opened or saved
 // v0.1.58: Initial release
 
@@ -56,6 +58,8 @@ public:
 
     bool hasChanges() const;
     void revert();
+    // The text of the theme's file with its changes; empty when the file can't be read or changed.
+    std::optional<QByteArray> text(const QString &name);
     // Gives the files that could not be written; their changes stay.
     QStringList save();
 
@@ -71,6 +75,7 @@ private:
 
     Entry &entry(const QString &name);
     static bool hasChanged(const Entry &entry);
+    static std::optional<QByteArray> text(const QString &name, const Entry &entry);
     static bool write(const QString &name, const Entry &entry);
 
     TextStyler &m_styler;

@@ -356,7 +356,7 @@ to 4), and the owner's decisions.
 7. Text area: how the text in the editor looks, never the program's own windows. Its sub-sections are Theme, Caret and
    lines, Margins, Highlighting and Special characters; Text area itself has no page. A change shows in every open tab
    at once.
-   1. A setting whose function does not exist yet is grey, with its label: it shows its default, changes nothing and is
+   1. A setting that can never be changed is not shown (the owner, 15 December 2026). A setting whose function does not exist yet is grey, with its label: it shows its default, changes nothing and is
       not stored. A setting that counts only while another is on stands indented under it, and is grey while that one is
       off.
    2. Theme. "Theme in light mode" and "Theme in dark mode" each choose one of the shipped themes or the
@@ -388,7 +388,9 @@ to 4), and the owner's decisions.
          JavaScript, TypeScript, HTML, XML, CSS, PHP, JSON, YAML, SQL, Bash, PowerShell, Batch, INI file, Ruby, Perl, Lua, Rust, Go and Makefile. Their parts have plain
          names, never two the same in one language; the name in the theme file is the hint in the list.
       3. Under it the part: text color and background color (a tick box and a button that opens the color window; off: the color of normal text), font, size (1 to 99),
-         bold, italic and underline. What a part doesn't have is grey. The first choice of font and size is "Same as normal text". A typed size counts after a
+         bold, italic and underline. What a part can never have is not shown: a color that is always on has no tick box, and a part without a font has no font,
+         size, bold, italic and underline (the owner, 15 December 2026). Grey is what another setting or a damaged theme switches off. The text color of the selected
+         text is grey while "Give selected text its own color, from the theme" is off, with a sentence that says so, and follows that setting at once. The first choice of font and size is "Same as normal text". A typed size counts after a
          short pause, with Enter, or when the field is left. A font that is missing stays in the list with "(not on this computer)"; the text then uses
          Noto Sans Mono, and the theme keeps the name. "For all languages" stands at the parts that every language shares.
       4. When the text or background color of Normal text changes, the styles of every language that had the same color when the theme was opened or last saved change
@@ -406,8 +408,19 @@ to 4), and the owner's decisions.
          another theme to edit and leaving the program. Delete All Settings asks it only for a theme of the user's own, because that one stays.
       10. Restore Defaults is for a shipped theme that the user changed, after a question that names it; it shows at once, and the copy goes at Save. Else it is grey.
       11. A damaged theme file of the user is never written over: the page says so with its name, everything is grey, and only Restore Defaults works, when it is a shipped theme. A part that
-          the theme has no style for can be chosen; its fields are grey, with a sentence that says why.
-      12. Grey in the list: global styles of later steps (marks, folding, change history, the colors of tabs and the like). "Search result" comes with Find in Files.
+          the theme has no style for can be chosen; instead of its fields a sentence says so.
+      12. "Save as New Theme..." asks for a name, and proposes the name of the theme with a number. A name that is empty, is no file name, is too long, or is in use
+          already (whatever its case) gets a sentence that says why, and the window stays. The changes go to the new theme, the old one stays as it was. The new
+          theme is the one that is edited then, and is not put in use: under the list stands "To use this theme, choose it in Preferences > Text area > Theme."
+      13. "Delete Theme" deletes a theme of the user's own, damaged or not, after a question that names it; it is grey for a shipped theme. A mode that used it has
+          its default theme again, which the question says. The theme in use is edited then.
+      14. "Import..." takes one or more theme files. The name of the file is the name of the theme. Is it in use, then the window asks: Replace, Other Name... or
+          Cancel; for a shipped theme it says that Restore Defaults and Delete All Settings bring that one back. One imported theme is the one that is edited then,
+          after the question about unsaved changes, with the same sentence under the list; after several the edited theme stays. A file that can't be read, is larger than 10 MB or is no theme is not
+          imported, and a message names it. A theme holds only colors, fonts and words: it can make nothing run or open.
+      15. "Export..." writes the theme as the window shows it, with the changes that are not saved yet, to a file. A damaged theme can't be exported or saved as new.
+      16. A theme that comes or goes is at once in the lists of the page Theme and of this window.
+      17. Grey in the list: global styles of later steps (marks, folding, change history, the colors of tabs and the like). "Search result" comes with Find in Files.
 8. Keyboard shortcuts: every working command with its keys, in the sub-sections File, Edit, Search, View, Encoding,
    Language (the commands of that menu), Text area, Settings, Other and Custom (see Custom texts). A sub-section without
    commands is left out, except Custom.

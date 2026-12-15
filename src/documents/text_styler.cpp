@@ -34,9 +34,10 @@
 #include <array>
 
 // --- Version ------------------------------------------------------------
-// text_styler.cpp 0.1.60
+// text_styler.cpp 0.1.61
 
 // --- Version history ----------------------------------------------------
+// v0.1.61: Tells that there are other themes; a theme file from elsewhere can do no harm
 // v0.1.60: The theme that is being edited shows in every tab
 // v0.1.59: Tells that another theme is in use
 // v0.1.58: Changes of a theme show at once, without reading the texts again; one value for all styles
@@ -58,6 +59,7 @@ constexpr std::array<int, 4> numberedGlobals{STYLE_LINENUMBER, STYLE_BRACELIGHT,
 constexpr int boldBit = 1;
 constexpr int italicBit = 2;
 constexpr int underlineBit = 4;
+constexpr int largestSize = 99;  // of a font, in points
 
 // Scintilla wants blue-green-red.
 Scintilla::sptr_t scintillaColour(const QColor &colour)
@@ -67,6 +69,9 @@ Scintilla::sptr_t scintillaColour(const QColor &colour)
 
 void applyStyle(ScintillaEditBase *area, int id, const ThemeStyle &style)
 {
+    // A number that is no style would make the text area ask for that many styles.
+    if (id < 0 || id > STYLE_MAX)
+        return;
     const auto number = static_cast<Scintilla::uptr_t>(id);
     if (style.foreground)
         area->send(SCI_STYLESETFORE, number, scintillaColour(*style.foreground));
@@ -82,7 +87,7 @@ void applyStyle(ScintillaEditBase *area, int id, const ThemeStyle &style)
         area->send(SCI_STYLESETUNDERLINE, number, (*style.fontStyle & underlineBit) != 0);
     }
     if (style.fontSize && *style.fontSize > 0)
-        area->send(SCI_STYLESETSIZE, number, *style.fontSize);
+        area->send(SCI_STYLESETSIZE, number, std::min(*style.fontSize, largestSize));
 }
 
 // A colour Scintilla draws fully opaque (03 section 5).
@@ -101,7 +106,7 @@ void applyNamedColours(ScintillaEditBase *area, const TextTheme &theme)
     };
     // A colour the theme does not name is Scintilla's own again, never that of the theme before.
     for (const int element : {SC_ELEMENT_CARET_LINE_BACK, SC_ELEMENT_SELECTION_BACK, SC_ELEMENT_SELECTION_INACTIVE_BACK,
-                              SC_ELEMENT_SELECTION_ADDITIONAL_BACK, SC_ELEMENT_CARET, SC_ELEMENT_CARET_ADDITIONAL, SC_ELEMENT_WHITE_SPACE})
+                              SC_ELEMENT_SELECTION_SECONDARY_BACK, SC_ELEMENT_SELECTION_ADDITIONAL_BACK, SC_ELEMENT_CARET, SC_ELEMENT_CARET_ADDITIONAL, SC_ELEMENT_WHITE_SPACE})
         area->send(SCI_RESETELEMENTCOLOUR, static_cast<Scintilla::uptr_t>(element));
     area->send(SCI_SETFOLDMARGINCOLOUR, 0);
     area->send(SCI_SETFOLDMARGINHICOLOUR, 0);
@@ -109,9 +114,11 @@ void applyNamedColours(ScintillaEditBase *area, const TextTheme &theme)
         setElement(SC_ELEMENT_CARET_LINE_BACK, line->background);
     }
     if (const ThemeStyle *selected = theme.global(QStringLiteral("Selected text colour"))) {
-        // The selected text keeps its own colour; the selection keeps its colour without the focus too.
+        // The selected text keeps its own colour; the selection keeps its colour without the focus too, and when text was
+        // selected in another window later ("secondary").
         setElement(SC_ELEMENT_SELECTION_BACK, selected->background);
         setElement(SC_ELEMENT_SELECTION_INACTIVE_BACK, selected->background);
+        setElement(SC_ELEMENT_SELECTION_SECONDARY_BACK, selected->background);
     }
     if (const ThemeStyle *extra = theme.global(QStringLiteral("Multi-selected text color")))
         setElement(SC_ELEMENT_SELECTION_ADDITIONAL_BACK, extra->background);
@@ -284,7 +291,10 @@ const ModeThemes &TextStyler::modeThemes() const
 void TextStyler::setModeThemes(const ModeThemes &themes)
 {
     const QString before = themeInUse();
+    const bool isOther = themes != m_themes;
     m_themes = themes;
+    if (isOther)
+        emit themesChanged();
     if (themeInUse() == before)
         return;
     setTheme(shownTheme());
@@ -304,6 +314,7 @@ void TextStyler::setLook(const TextLook &look)
     m_tabs->setBorder(m_look.margins.border);
     for (Document *document : m_tabs->documents())
         applyTextLook(document->textArea(), m_theme, m_look);
+    emit lookChanged();
 }
 
 const QString &TextStyler::themeInUse() const
@@ -376,6 +387,12 @@ void TextStyler::showEdited(const std::optional<QString> &themeName)
     setTheme(shownTheme());
     if (isEditing() != wasEditing)
         emit editingChanged();
+}
+
+void TextStyler::readThemesAgain()
+{
+    setTheme(shownTheme());
+    emit themesChanged();
 }
 
 QString TextStyler::currentLanguage() const

@@ -36,9 +36,10 @@ class QPushButton;
 class QSpinBox;
 
 // --- Version ------------------------------------------------------------
-// settings_page.h 0.1.58
+// settings_page.h 0.1.61
 
 // --- Version history ----------------------------------------------------
+// v0.1.61: A row that can never be used is not shown
 // v0.1.58: Rows with a color, and a sentence of explanation
 // v0.1.57: A list can stand indented
 // v0.1.56: A button in a group; a button behind any control
@@ -95,6 +96,8 @@ protected:
     // Greys the whole row of a control: its label and unit too.
     static void setUsable(QWidget *control, bool isUsable);
     static void setUsable(QButtonGroup *choice, bool isUsable);
+    // Hides the whole row of a control that can never be used here: grey is only for what another setting switches off.
+    static void setShown(QWidget *control, bool isShown);
     // Greys a group whose function does not exist yet: it shows its defaults and changes nothing.
     void comesLater(QBoxLayout *group);
 

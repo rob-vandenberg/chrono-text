@@ -41,9 +41,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// theme_page.cpp 0.1.60
+// theme_page.cpp 0.1.61
 
 // --- Version history ----------------------------------------------------
+// v0.1.61: The text color of selected text follows its setting
 // v0.1.60: A page of the Theme Editor, with a sample
 // v0.1.59: Edit theme: it changes the theme in use
 // v0.1.58: Colors and fonts can be changed
@@ -162,6 +163,7 @@ ThemePage::ThemePage(EditedTheme &edited, const QString &language)
     connect(m_bold, &QCheckBox::toggled, this, [this](bool isOn) { takeBits(boldBit, isOn); });
     connect(m_italic, &QCheckBox::toggled, this, [this](bool isOn) { takeBits(italicBit, isOn); });
     connect(m_underline, &QCheckBox::toggled, this, [this](bool isOn) { takeBits(underlineBit, isOn); });
+    connect(&m_edited.styler(), &TextStyler::lookChanged, this, &ThemePage::showTheme);
     m_part = normalText();
     fillList();
     showTheme();
@@ -319,8 +321,9 @@ void ThemePage::showPart()
     const auto isOwn = [canBeSame](bool isSame) { return !(canBeSame && isSame); };
     m_foreground->show(style.writtenForeground, (style.countedColours & 1) != 0, canBeOff);
     m_background->show(style.writtenBackground, (style.countedColours & 2) != 0, canBeOff);
-    setUsable(m_foreground, style.writtenForeground.has_value() && isOwn(all.hasForeground));
+    setUsable(m_foreground, style.writtenForeground.has_value() && isOwn(all.hasForeground) && !isSelectionColorOff());
     setUsable(m_background, style.writtenBackground.has_value() && isOwn(all.hasBackground));
+    showRows(style);
     showFont(style, isNormalText);
     setUsable(m_font, style.hasFont && isOwn(all.hasFont));
     setUsable(m_size, style.hasFont && isOwn(all.hasSize));
@@ -328,6 +331,29 @@ void ThemePage::showPart()
     setUsable(m_italic, style.hasFont && isOwn(all.isItalic));
     setUsable(m_underline, style.hasFont && isOwn(all.isUnderlined));
     showNotes(found != nullptr, canBeSame && all != AllStyles());
+}
+
+void ThemePage::showRows(const ThemeStyle &style)
+{
+    const ThemeStyle *rows = &style;
+    if (m_edited.isDamaged()) {
+        const LexerTheme *lexer = everyStyle().lexer(m_part.language);
+        const std::vector<ThemeStyle> &styles = lexer == nullptr ? everyStyle().globals : lexer->styles;
+        const auto found = std::find_if(styles.begin(), styles.end(), [this](const ThemeStyle &one) {
+            return m_part.language.isEmpty() ? one.name == m_part.name : one.id == m_part.style;
+        });
+        if (found != styles.end())
+            rows = &*found;
+    }
+    setShown(m_foreground, rows->writtenForeground.has_value());
+    setShown(m_background, rows->writtenBackground.has_value());
+    for (QWidget *each : std::initializer_list<QWidget *>{m_font, m_size, m_bold, m_italic, m_underline})
+        setShown(each, rows->hasFont);
+}
+
+bool ThemePage::isSelectionColorOff() const
+{
+    return m_part.language.isEmpty() && m_part.name == QLatin1String("Selected text colour") && !m_edited.styler().look().hasOwnSelectionColor;
 }
 
 void ThemePage::showNotes(bool hasStyle, bool isSameForAll)
@@ -341,6 +367,9 @@ void ThemePage::showNotes(bool hasStyle, bool isSameForAll)
         text = QCoreApplication::translate("ThemeEditor", "This theme has no style of its own for this part.");
     else if (hasStyle && isSameForAll)
         text = QCoreApplication::translate("ThemeEditor", "What is grey is the same for all styles, see \"All languages\".");
+    else if (hasStyle && isSelectionColorOff())
+        text = QCoreApplication::translate("ThemeEditor", "Selected text keeps its own colors now. To give it this text color, switch on \"Give selected text its own color, from the theme\" "
+                                                          "in Preferences > Text area > Theme.");
     m_note->setText(text);
     m_note->setVisible(!text.isEmpty());
 }

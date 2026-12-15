@@ -20,18 +20,28 @@
 #include "shared/sections_window/c_sections_window.h"
 #include "theme_editor/edited_theme.h"
 
+#include <functional>
+
 class QComboBox;
 class QPushButton;
 
 // --- Version ------------------------------------------------------------
-// c_theme_editor.h 0.1.60
+// c_theme_editor.h 0.1.61
 
 // --- Version history ----------------------------------------------------
+// v0.1.61: The user's own themes: Save as New Theme, Import, Export and Delete Theme
 // v0.1.60: Initial release
 
 namespace chrono_text {
 
 class ThemePage;
+
+// The windows that ask for files. The tests put their own in their place.
+struct ThemeFileDialogs {
+    // Empty when cancelled.
+    std::function<QStringList(QWidget *parent, const QString &folder)> chooseImports;
+    std::function<QString(QWidget *parent, const QString &proposed)> chooseExport;
+};
 
 // Settings › Theme Editor...: makes and changes themes. The languages stand in the sidebar, "All languages" first; the theme to
 // edit above them. While it is open all tabs show that theme. Save writes it; Cancel undoes everything since the last Save.
@@ -52,6 +62,13 @@ public:
     QPushButton *restoreDefaultsButton() const { return m_restoreDefaults; }
     QPushButton *saveButton() const { return m_save; }
     QPushButton *cancelButton() const { return m_cancel; }
+    QPushButton *deleteButton() const { return m_delete; }
+    QPushButton *saveAsButton() const { return m_saveAs; }
+    QPushButton *importButton() const { return m_import; }
+    QPushButton *exportButton() const { return m_export; }
+    // Says where a new theme is put in use; hidden else.
+    QLabel *newThemeNote() const { return m_newThemeNote; }
+    void setFileDialogs(ThemeFileDialogs dialogs) { m_dialogs = std::move(dialogs); }
 
     // Saves the theme; false, after a message, when that fails.
     bool save();
@@ -70,20 +87,37 @@ private:
     void showPage();
     void openTheme(int index);
     void restoreDefaults();
+    void saveAsNew();
+    void deleteTheme();
+    void importThemes();
+    // The file an imported theme gets, after a question when its name is taken; empty: not this one.
+    QString importedName(const QString &name);
+    void exportTheme();
+    void showNewTheme(const QString &name);
+    void tell(const QString &title, const QString &text);
+    QString lastFolder() const;
     void showTexts();
     void showThemes();
     void showButtons();
     void showIcons();
 
+    QSettings &m_settings;
     EditedTheme m_edited;
+    ThemeFileDialogs m_dialogs;
+    QString m_newTheme;  // made or imported just now, and not in use yet
     QStringList m_languages;  // for each section, its name in the theme files
     bool m_isListOpen = false;
     bool m_asksOnClose = true;
     QLabel *m_label;
     QComboBox *m_themes;
+    QLabel *m_newThemeNote;
     QPushButton *m_restoreDefaults;
+    QPushButton *m_delete;
+    QPushButton *m_saveAs;
     QPushButton *m_save;
     QPushButton *m_cancel;
+    QPushButton *m_import;
+    QPushButton *m_export;
 };
 
 } // namespace chrono_text

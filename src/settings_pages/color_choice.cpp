@@ -28,9 +28,10 @@
 #include <QSignalBlocker>
 
 // --- Version ------------------------------------------------------------
-// color_choice.cpp 0.1.58
+// color_choice.cpp 0.1.61
 
 // --- Version history ----------------------------------------------------
+// v0.1.61: No tick box for a color that is always on
 // v0.1.58: Initial release
 
 namespace chrono_text {
@@ -68,8 +69,9 @@ void ColorChoice::show(const std::optional<QColor> &color, bool isOn, bool canBe
 {
     const QSignalBlocker quiet(m_box);
     m_color = color;
-    m_box->setChecked(color.has_value() && isOn);
-    m_box->setEnabled(color.has_value() && canBeOff);
+    m_box->setChecked(color.has_value() && (isOn || !canBeOff));
+    m_box->setEnabled(color.has_value());
+    m_box->setVisible(canBeOff);
     m_button->setEnabled(m_box->isChecked());
     showColor();
 }

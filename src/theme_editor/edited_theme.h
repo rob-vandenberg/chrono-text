@@ -27,9 +27,10 @@
 class QSettings;
 
 // --- Version ------------------------------------------------------------
-// edited_theme.h 0.1.60
+// edited_theme.h 0.1.61
 
 // --- Version history ----------------------------------------------------
+// v0.1.61: The user's own themes
 // v0.1.60: Initial release
 
 namespace chrono_text {
@@ -79,6 +80,15 @@ public:
     void revert();
     bool canBeRestored();
     void restore();
+
+    // The text of its file as the window shows the theme; empty when it is damaged.
+    std::optional<QByteArray> text();
+    // Saves what the window shows as a new theme, and goes on with that one. False when the file can't be written.
+    bool saveAs(const QString &fileName);
+    // Theme files came or were replaced: edits this one as its file has it.
+    void openAgain(const QString &name);
+    // Deletes a theme of the user's own. A mode that used it has its default theme again; the theme in use is edited then.
+    bool remove();
 
 signals:
     void changed();

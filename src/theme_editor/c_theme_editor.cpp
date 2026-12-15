@@ -19,24 +19,31 @@
 
 #include "c_message_box.h"
 #include "documents/text_styler.h"
+#include "documents/theme_folder.h"
 #include "settings/scaled_sizes.h"
 #include "shared/sections_window/c_window_look.h"
+#include "theme_editor/theme_name_dialog.h"
 #include "theme_editor/theme_page.h"
 
 #include <QCloseEvent>
 #include <QComboBox>
+#include <QDir>
+#include <QFileDialog>
+#include <QFileInfo>
 #include <QKeyEvent>
 #include <QLabel>
 #include <QPushButton>
+#include <QSettings>
 #include <QSignalBlocker>
 #include <QVBoxLayout>
 
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// c_theme_editor.cpp 0.1.60
+// c_theme_editor.cpp 0.1.61
 
 // --- Version history ----------------------------------------------------
+// v0.1.61: The user's own themes: Save as New Theme, Import, Export and Delete Theme
 // v0.1.60: Initial release
 
 namespace chrono_text {
@@ -44,36 +51,74 @@ namespace chrono_text {
 namespace {
 
 constexpr QSize firstSize(900, 820);
-constexpr QSize smallestSize(760, 480);
+constexpr QSize smallestSize(840, 480);
 constexpr int shownItems = 20;  // before the list needs a scroll bar
 constexpr int widestThemeList = 260;
+const QString folderKey = QStringLiteral("theme-editor/last-used-folder");
+
+QString themeFiles()
+{
+    return CThemeEditor::tr("Themes (*.xml)") + QStringLiteral(";;") + CThemeEditor::tr("All files (*)");
+}
+
+ThemeFileDialogs standardDialogs()
+{
+    ThemeFileDialogs dialogs;
+    dialogs.chooseImports = [](QWidget *parent, const QString &folder) {
+        return QFileDialog::getOpenFileNames(parent, CThemeEditor::tr("Import Themes"), folder, themeFiles(), nullptr, QFileDialog::DontUseNativeDialog);
+    };
+    dialogs.chooseExport = [](QWidget *parent, const QString &proposed) {
+        QFileDialog dialog(parent, CThemeEditor::tr("Export Theme"), QString(), themeFiles());
+        dialog.setOption(QFileDialog::DontUseNativeDialog);
+        dialog.setAcceptMode(QFileDialog::AcceptSave);
+        dialog.setDefaultSuffix(QStringLiteral("xml"));
+        dialog.selectFile(proposed);
+        return dialog.exec() == QDialog::Accepted ? dialog.selectedFiles().value(0) : QString();
+    };
+    return dialogs;
+}
 
 } // namespace
 
 CThemeEditor::CThemeEditor(TextStyler &styler, QSettings &settings, QWidget *parent)
     : CSectionsWindow(&settings, QStringLiteral("theme-editor/place"), firstSize, smallestSize, parent)
+    , m_settings(settings)
     , m_edited(styler, settings, nullptr)
+    , m_dialogs(standardDialogs())
     , m_label(new QLabel)
     , m_themes(new QComboBox)
+    , m_newThemeNote(new QLabel)
     , m_restoreDefaults(new QPushButton)
+    , m_delete(new QPushButton)
+    , m_saveAs(new QPushButton)
     , m_save(new QPushButton)
     , m_cancel(new QPushButton)
+    , m_import(new QPushButton)
+    , m_export(new QPushButton)
 {
     enableSearch(true);
     aboveList()->addWidget(m_label);
     aboveList()->addWidget(m_themes);
+    aboveList()->addWidget(m_newThemeNote);
+    m_newThemeNote->setWordWrap(true);
+    m_newThemeNote->setSizePolicy(QSizePolicy::Ignored, QSizePolicy::Preferred);  // as wide as the list, which it never widens
+    m_newThemeNote->hide();
     m_label->setBuddy(m_themes);
     m_themes->setSizeAdjustPolicy(QComboBox::AdjustToContents);
     m_themes->setMaxVisibleItems(shownItems);
     setScaledMaximumWidth(m_themes, widestThemeList);
-    for (const QString &name : text_themes::names())
-        m_themes->addItem(QString(), name);
     // Enter never presses a button here.
-    for (QPushButton *button : {m_restoreDefaults, m_save, m_cancel})
+    for (QPushButton *button : {m_restoreDefaults, m_delete, m_saveAs, m_save, m_cancel, m_import, m_export})
         button->setAutoDefault(false);
     pageButtons()->addWidget(m_restoreDefaults);
+    pageButtons()->addWidget(m_delete);
+    rightButtons()->addWidget(m_saveAs);
     rightButtons()->addWidget(m_save);
     rightButtons()->addWidget(m_cancel);
+    for (QPushButton *button : {m_import, m_export}) {  // together as wide as the sidebar
+        button->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Fixed);
+        listButtons()->addWidget(button, 1);
+    }
     addLanguages();
     showTexts();
     showIcons();
@@ -81,13 +126,20 @@ CThemeEditor::CThemeEditor(TextStyler &styler, QSettings &settings, QWidget *par
     showPage();
     connect(this, &CSectionsWindow::currentSectionChanged, this, &CThemeEditor::showPage);
     connect(&m_edited, &EditedTheme::changed, this, [this] {
+        if (m_themes->currentData().toString() != m_edited.name())
+            showThemes();
         showPage();
         showButtons();
     });
     connect(&styler, &TextStyler::themeInUseChanged, this, &CThemeEditor::showThemes);
+    connect(&styler, &TextStyler::themesChanged, this, &CThemeEditor::showThemes);
     connect(m_themes, &QComboBox::activated, this, &CThemeEditor::openTheme);
     connect(m_restoreDefaults, &QPushButton::clicked, this, &CThemeEditor::restoreDefaults);
     connect(m_save, &QPushButton::clicked, this, &CThemeEditor::save);
+    connect(m_delete, &QPushButton::clicked, this, &CThemeEditor::deleteTheme);
+    connect(m_saveAs, &QPushButton::clicked, this, &CThemeEditor::saveAsNew);
+    connect(m_import, &QPushButton::clicked, this, &CThemeEditor::importThemes);
+    connect(m_export, &QPushButton::clicked, this, &CThemeEditor::exportTheme);
     connect(m_cancel, &QPushButton::clicked, this, &QWidget::close);
 }
 
@@ -157,11 +209,139 @@ bool CThemeEditor::save()
     const QStringList failed = m_edited.save();
     if (failed.isEmpty())
         return true;
-    CMessageBox message(CMessageBox::Critical, tr("Theme Editor"),
-                        tr("The theme file can't be written. Your changes are still in the window.\n\n%1").arg(failed.join(QLatin1Char('\n'))),
-                        CMessageBox::Ok, this);
-    message.exec();
+    tell(tr("Theme Editor"), tr("The theme file can't be written. Your changes are still in the window.\n\n%1").arg(failed.join(QLatin1Char('\n'))));
     return false;
+}
+
+void CThemeEditor::tell(const QString &title, const QString &text)
+{
+    CMessageBox message(CMessageBox::Critical, title, text, CMessageBox::Ok, this);
+    message.exec();
+}
+
+void CThemeEditor::saveAsNew()
+{
+    ThemeNameDialog ask(tr("Save as New Theme"), tr("Save"), theme_folder::freeName(text_themes::shownName(m_edited.name())), this);
+    if (ask.exec() != QDialog::Accepted)
+        return;
+    const QString file = theme_folder::fileOf(ask.name());
+    if (m_edited.saveAs(file))
+        showNewTheme(file);
+    else
+        tell(tr("Save as New Theme"), tr("The theme file can't be written. Your changes are still in the window.\n\n%1").arg(text_themes::ownFile(file)));
+}
+
+void CThemeEditor::showNewTheme(const QString &name)
+{
+    m_newTheme = name;
+    showThemes();
+}
+
+void CThemeEditor::deleteTheme()
+{
+    const QString name = text_themes::shownName(m_edited.name());
+    const ModeThemes &modes = m_edited.styler().modeThemes();
+    QString text = tr("Delete the theme \"%1\"? This can't be undone.").arg(name);
+    if (modes.light == m_edited.name())
+        text += QStringLiteral("\n\n") + tr("It is the theme in light mode. That becomes \"%1\" again.").arg(text_themes::shownName(text_themes::lightDefault));
+    if (modes.dark == m_edited.name())
+        text += QStringLiteral("\n\n") + tr("It is the theme in dark mode. That becomes \"%1\" again.").arg(text_themes::shownName(text_themes::darkDefault));
+    CMessageBox ask(CMessageBox::Question, tr("Delete theme"), text, CMessageBox::NoButton, this);
+    QPushButton *remove = ask.addButton(tr("Delete Theme"), CMessageBox::ResetRole);
+    QPushButton *cancel = ask.addButton(CMessageBox::Cancel);
+    ask.setDefaultButton(cancel);
+    ask.setEscapeButton(cancel);
+    ask.exec();
+    if (ask.clickedButton() != remove)
+        return;
+    const QString file = text_themes::ownFile(m_edited.name());
+    if (!m_edited.remove())
+        tell(tr("Delete theme"), tr("The theme file can't be deleted.\n\n%1").arg(file));
+}
+
+QString CThemeEditor::lastFolder() const
+{
+    const QString folder = m_settings.value(folderKey).toString();
+    return folder.isEmpty() || !QFileInfo(folder).isDir() ? QDir::homePath() : folder;
+}
+
+QString CThemeEditor::importedName(const QString &name)
+{
+    const QString file = theme_folder::taken(name);
+    if (file.isEmpty() && theme_folder::problemOf(name) == theme_folder::NameProblem::None)
+        return theme_folder::fileOf(name);
+    if (!file.isEmpty()) {
+        QString text = tr("There is already a theme with the name \"%1\". Replace it with the one you import?").arg(text_themes::shownName(file));
+        if (ThemeChanges::hasDefault(file)) {
+            text += QStringLiteral("\n\n") + tr("\"%1\" came with Chrono Text. It comes back, and the one you import goes, with Restore Defaults and with Delete All Settings.")
+                                             .arg(text_themes::shownName(file));
+        }
+        CMessageBox ask(CMessageBox::Question, tr("Import Themes"), text, CMessageBox::NoButton, this);
+        QPushButton *replace = ask.addButton(tr("Replace"), CMessageBox::ResetRole);
+        QPushButton *other = ask.addButton(tr("Other Name..."), CMessageBox::AcceptRole);
+        QPushButton *cancel = ask.addButton(CMessageBox::Cancel);
+        ask.setDefaultButton(cancel);
+        ask.setEscapeButton(cancel);
+        ask.exec();
+        if (ask.clickedButton() == replace)
+            return file;
+        if (ask.clickedButton() != other)
+            return {};
+    }
+    ThemeNameDialog ask(tr("Import Themes"), tr("Import"), file.isEmpty() ? name : theme_folder::freeName(text_themes::shownName(file)), this);
+    return ask.exec() == QDialog::Accepted ? theme_folder::fileOf(ask.name()) : QString();
+}
+
+void CThemeEditor::importThemes()
+{
+    const QStringList paths = m_dialogs.chooseImports(this, lastFolder());
+    if (paths.isEmpty())
+        return;
+    m_settings.setValue(folderKey, QFileInfo(paths.first()).absolutePath());
+    const bool isOne = paths.size() == 1;
+    QStringList refused;
+    QString edited;  // what is edited afterwards
+    bool hasNew = false;
+    for (const QString &path : paths) {
+        const theme_folder::ThemeFile file = theme_folder::read(path);
+        if (file.problem != theme_folder::FileProblem::None) {
+            const QString reason = file.problem == theme_folder::FileProblem::Unreadable ? tr("can't be read")
+                                   : file.problem == theme_folder::FileProblem::TooLarge ? tr("is too large for a theme")
+                                                                                         : tr("is no theme");
+            refused += QStringLiteral("%1: %2").arg(path, reason);
+            continue;
+        }
+        const QString name = importedName(QFileInfo(path).completeBaseName());
+        // One file becomes the theme that is edited; of more, only one that replaces it touches its changes.
+        if (name.isEmpty() || ((isOne || name == m_edited.name()) && !settleChanges()))
+            continue;
+        if (!theme_folder::write(text_themes::ownFile(name), file.text)) {
+            refused += QStringLiteral("%1: %2").arg(text_themes::ownFile(name), tr("can't be written"));
+            continue;
+        }
+        hasNew = true;
+        if (isOne || name == m_edited.name())
+            edited = name;
+    }
+    if (!edited.isEmpty())
+        m_edited.openAgain(edited);
+    else if (hasNew)
+        m_edited.styler().readThemesAgain();
+    if (isOne && hasNew)
+        showNewTheme(edited);
+    if (!refused.isEmpty())
+        tell(tr("Import Themes"), tr("Not imported:\n\n%1").arg(refused.join(QLatin1Char('\n'))));
+}
+
+void CThemeEditor::exportTheme()
+{
+    const std::optional<QByteArray> text = m_edited.text();
+    const QString path = m_dialogs.chooseExport(this, lastFolder() + QLatin1Char('/') + theme_folder::fileOf(text_themes::shownName(m_edited.name())));
+    if (path.isEmpty())
+        return;
+    m_settings.setValue(folderKey, QFileInfo(path).absolutePath());
+    if (!text || !theme_folder::write(path, *text))
+        tell(tr("Export Theme"), tr("The theme file can't be written.\n\n%1").arg(path));
 }
 
 bool CThemeEditor::settleChanges()
@@ -244,6 +424,11 @@ void CThemeEditor::showTexts()
     setWindowTitle(tr("Chrono Text - Theme Editor"));
     m_label->setText(tr("Theme to edit:"));
     m_restoreDefaults->setText(tr("Restore Defaults"));
+    m_delete->setText(tr("Delete Theme"));
+    m_saveAs->setText(tr("Save as New Theme..."));
+    m_import->setText(tr("Import..."));
+    m_export->setText(tr("Export..."));
+    m_newThemeNote->setText(tr("To use this theme, choose it in Preferences > Text area > Theme."));
     m_save->setText(tr("Save"));
     m_cancel->setText(tr("Cancel"));
     setSectionName(0, tr("All languages"));
@@ -253,18 +438,25 @@ void CThemeEditor::showTexts()
 void CThemeEditor::showThemes()
 {
     const QSignalBlocker quiet(m_themes);
-    for (int index = 0; index < m_themes->count(); ++index) {
-        const QString name = m_themes->itemData(index).toString();
+    m_themes->clear();
+    for (const QString &name : text_themes::names()) {
         const QString shown = text_themes::shownName(name);
-        m_themes->setItemText(index, name == m_edited.styler().themeInUse() ? tr("%1 (in use now)").arg(shown) : shown);
+        m_themes->addItem(name == m_edited.styler().themeInUse() ? tr("%1 (in use now)").arg(shown) : shown, name);
     }
     m_themes->setCurrentIndex(m_themes->findData(m_edited.name()));
+    const ModeThemes &modes = m_edited.styler().modeThemes();
+    if (m_newTheme != m_edited.name() || m_newTheme == modes.light || m_newTheme == modes.dark)
+        m_newTheme.clear();
+    m_newThemeNote->setVisible(!m_newTheme.isEmpty());
 }
 
 void CThemeEditor::showButtons()
 {
     m_save->setEnabled(hasChanges());
     m_restoreDefaults->setEnabled(m_edited.canBeRestored());
+    m_delete->setEnabled(!ThemeChanges::hasDefault(m_edited.name()));
+    m_saveAs->setEnabled(!m_edited.isDamaged());
+    m_export->setEnabled(!m_edited.isDamaged());
 }
 
 void CThemeEditor::showIcons()

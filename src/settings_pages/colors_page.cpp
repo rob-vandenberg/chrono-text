@@ -28,9 +28,10 @@
 #include <QVBoxLayout>
 
 // --- Version ------------------------------------------------------------
-// colors_page.cpp 0.1.60
+// colors_page.cpp 0.1.61
 
 // --- Version history ----------------------------------------------------
+// v0.1.61: The lists follow the themes there are
 // v0.1.60: Says that the Theme Editor is open
 // v0.1.59: The page is called Theme
 // v0.0.40: The page Colors, a sub-section of Appearance; the color of selected text
@@ -60,6 +61,14 @@ ModeThemes keptModeThemes(const QSettings *settings)
     return {keptTheme(*settings, lightKey, text_themes::lightDefault), keptTheme(*settings, darkKey, text_themes::darkDefault)};
 }
 
+void forgetTheme(QSettings &settings, const QString &name)
+{
+    for (const QString &key : {lightKey, darkKey}) {
+        if (settings.value(key).toString() == name)
+            settings.remove(key);
+    }
+}
+
 ColorsPage::ColorsPage(TextStyler &styler, QSettings &settings)
     : SettingsPage(QT_TRANSLATE_NOOP("Settings", "Theme"), {QStringLiteral("Style Configurator"), QStringLiteral("Editing 1")})
     , m_styler(styler)
@@ -72,8 +81,6 @@ ColorsPage::ColorsPage(TextStyler &styler, QSettings &settings)
     for (QComboBox *list : {m_light, m_dark}) {
         list->setSizeAdjustPolicy(QComboBox::AdjustToContents);
         list->setMaxVisibleItems(themesShown);
-        for (const QString &name : text_themes::names())
-            list->addItem(QString(), name);
         addGroup(QString())->addWidget(list, 0, Qt::AlignLeft);
         connect(list, &QComboBox::activated, this, [this] {
             m_styler.setModeThemes({m_light->currentData().toString(), m_dark->currentData().toString()});
@@ -87,9 +94,32 @@ ColorsPage::ColorsPage(TextStyler &styler, QSettings &settings)
     showEditor();
     m_selection = tick(group(QT_TRANSLATE_NOOP("Settings", "Selected text")),
                        QT_TRANSLATE_NOOP("Settings", "Give selected text its own color, from the theme"));
+    fillLists();
     showTexts();
     use(m_saved, m_savedSelection);
     connect(m_selection, &QCheckBox::toggled, this, &ColorsPage::takeSelection);
+    // The Theme Editor made, imported or deleted one.
+    connect(&m_styler, &TextStyler::themesChanged, this, [this] {
+        const QStringList names = text_themes::names();
+        if (!names.contains(m_saved.light))
+            m_saved.light = text_themes::lightDefault;
+        if (!names.contains(m_saved.dark))
+            m_saved.dark = text_themes::darkDefault;
+        fillLists();
+        emit changed();
+    });
+}
+
+void ColorsPage::fillLists()
+{
+    const ModeThemes &chosen = m_styler.modeThemes();
+    for (const auto &[list, theme] : {std::pair(m_light, chosen.light), std::pair(m_dark, chosen.dark)}) {
+        const QSignalBlocker quiet(list);
+        list->clear();
+        for (const QString &name : text_themes::names())
+            list->addItem(text_themes::shownName(name), name);
+        list->setCurrentIndex(list->findData(theme));
+    }
 }
 
 bool ColorsPage::hasChanges() const

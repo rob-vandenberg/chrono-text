@@ -323,3 +323,8 @@ the row after the program had moved on to the first sub-section.
 
 The Theme Editor, Settings › Theme Editor..., in place of the page Edit theme: a window with the languages in the sidebar and a sample text per language on which the user
 clicks what to change. All open tabs show the edited theme live; Cancel undoes everything since the last Save. Samples and plain names for 24 languages.
+
+## 0.1.61 (15 December 2026)
+
+The user's own themes in the Theme Editor: Save as New Theme, Delete Theme, Import and Export. What a part can never have is no longer shown there. Selected text keeps
+the color of the theme when text was selected in another window, and its text color follows its setting.

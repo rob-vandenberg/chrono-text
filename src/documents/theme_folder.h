@@ -1,0 +1,61 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+//
+// Chrono Text, a text editor for Linux.
+// Copyright (C) 2026 Rob Vandenberg <RobVandenberg64@gmail.com>
+//
+// This program is free software: you can redistribute it and/or modify it
+// under the terms of the GNU Affero General Public License version 3 as
+// published by the Free Software Foundation.
+//
+// This program is distributed in the hope that it will be useful, but
+// WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU Affero
+// General Public License for more details.
+//
+// You should have received a copy of the GNU Affero General Public License
+// along with this program. If not, see <https://www.gnu.org/licenses/>.
+
+#pragma once
+
+#include <QByteArray>
+#include <QString>
+
+#include <optional>
+
+// --- Version ------------------------------------------------------------
+// theme_folder.h 0.1.61
+
+// --- Version history ----------------------------------------------------
+// v0.1.61: Initial release
+
+namespace chrono_text {
+
+// The user's own theme files: names for new ones, and files from elsewhere.
+namespace theme_folder {
+
+enum class NameProblem { None, Empty, NoFileName, TooLong, Taken };
+
+// What is wrong with a name for a new theme, as the user typed it.
+NameProblem problemOf(const QString &typed);
+// The file of a new theme with this name, without its folder.
+QString fileOf(const QString &typed);
+// The file of the theme that has this name already, whatever its case; empty when there is none.
+QString taken(const QString &typed);
+// A name that is free: the name with a number behind it.
+QString freeName(const QString &name);
+
+enum class FileProblem { None, Unreadable, TooLarge, NoTheme };
+
+struct ThemeFile {
+    FileProblem problem = FileProblem::None;
+    QByteArray text;
+};
+
+// The text of a file from elsewhere, when it is a theme.
+ThemeFile read(const QString &path);
+// Writes beside the old file, which the new one replaces when it is whole. Makes the folder when it isn't there.
+bool write(const QString &path, const QByteArray &text);
+
+} // namespace theme_folder
+
+} // namespace chrono_text

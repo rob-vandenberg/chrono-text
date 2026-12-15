@@ -27,9 +27,10 @@
 #include <QStringList>
 
 // --- Version ------------------------------------------------------------
-// text_look.cpp 0.0.40
+// text_look.cpp 0.1.61
 
 // --- Version history ----------------------------------------------------
+// v0.1.61: Selected text keeps its color when text is selected in another window
 // v0.0.40: Initial release
 
 namespace chrono_text {
@@ -87,7 +88,8 @@ void applyCurrentLine(ScintillaEditBase *area, const TextTheme &theme, const Car
 void applySelectionColor(ScintillaEditBase *area, const TextTheme &theme, bool hasOwnColor)
 {
     const ThemeStyle *selected = theme.global(QStringLiteral("Selected text colour"));
-    for (const int element : {SC_ELEMENT_SELECTION_TEXT, SC_ELEMENT_SELECTION_INACTIVE_TEXT, SC_ELEMENT_SELECTION_ADDITIONAL_TEXT}) {
+    for (const int element : {SC_ELEMENT_SELECTION_TEXT, SC_ELEMENT_SELECTION_INACTIVE_TEXT, SC_ELEMENT_SELECTION_SECONDARY_TEXT,
+                              SC_ELEMENT_SELECTION_ADDITIONAL_TEXT}) {
         const auto number = static_cast<Scintilla::uptr_t>(element);
         if (hasOwnColor && selected != nullptr && selected->foreground)
             area->send(SCI_SETELEMENTCOLOUR, number, scintillaColour(*selected->foreground) | (Scintilla::sptr_t(0xFF) << 24));

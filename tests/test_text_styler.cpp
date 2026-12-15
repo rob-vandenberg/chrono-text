@@ -22,9 +22,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_text_styler.cpp 0.0.22
+// test_text_styler.cpp 0.1.61
 
 // --- Version history ----------------------------------------------------
+// v0.1.61: Selected text keeps its color when text is selected in another window
 // v0.0.22: The user's own extensions
 // v0.0.21: The named global colours, light and dark
 // v0.0.20: Initial release
@@ -218,6 +219,7 @@ void TestTextStyler::theNamedColoursAreApplied()
     QCOMPARE(element(document, SC_ELEMENT_CARET_LINE_BACK), opaque(0xE8E8FF));
     QCOMPARE(element(document, SC_ELEMENT_SELECTION_BACK), opaque(0xC0C0C0));
     QCOMPARE(element(document, SC_ELEMENT_SELECTION_INACTIVE_BACK), opaque(0xC0C0C0));
+    QCOMPARE(element(document, SC_ELEMENT_SELECTION_SECONDARY_BACK), opaque(0xC0C0C0));
     QCOMPARE(element(document, SC_ELEMENT_SELECTION_ADDITIONAL_BACK), opaque(0xC0C0C0));
     QCOMPARE(element(document, SC_ELEMENT_CARET), opaque(0x8000FF));
     QCOMPARE(element(document, SC_ELEMENT_CARET_ADDITIONAL), opaque(0x404040));

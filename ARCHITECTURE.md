@@ -211,3 +211,9 @@ C++20, Qt 6 Widgets, built with CMake.
     frames over the text; the selected words are an extra selection, so that the caret can stand elsewhere. `style_names` gives the plain names.
 67. `data/samples/<language>.txt` are the samples. `⟦` and `⟧` stand around the selected words, `‸` at the caret; they are taken out when the text is read.
 68. `CSectionsWindow::aboveList()` is room above the search field, and `enableSearch(true)` searches the names of the sections only.
+69. `theme_folder` (`src/documents/`) knows the names of new themes, reads files from elsewhere (size, XML, styles) and writes theme files. `TextStyler::readThemesAgain()`
+    follows every file that came or went, and tells the pages with `themesChanged()`. The numbers of styles and the sizes in a theme are limited where they are
+    used, in `applyStyle()`, so that a theme from elsewhere can't make the text area ask for endless memory.
+70. `ThemeFileDialogs` holds the two file windows of the Theme Editor; the tests put their own in their place.
+71. `SettingsPage::setShown()` hides a row that can never be used; `setUsable()` greys one that another setting switches off.
+72. On X11 the text area draws a selection that another window took over in the "secondary" colors; `applyNamedColours()` and `applySelectionColor()` set those too.

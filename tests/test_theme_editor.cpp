@@ -20,6 +20,7 @@
 #include "documents/document_tabs.h"
 #include "documents/text_styler.h"
 #include "documents/theme_file.h"
+#include "documents/theme_folder.h"
 #include "main_window.h"
 #include "preferences.h"
 #include "settings/appearance.h"
@@ -27,6 +28,7 @@
 #include "settings_pages/colors_page.h"
 #include "theme_editor/c_theme_editor.h"
 #include "theme_editor/style_names.h"
+#include "theme_editor/theme_name_dialog.h"
 #include "theme_editor/theme_page.h"
 #include "theme_editor/theme_sample.h"
 #include "shared/sections_window/c_search_field.h"
@@ -52,9 +54,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_theme_editor.cpp 0.1.60
+// test_theme_editor.cpp 0.1.61
 
 // --- Version history ----------------------------------------------------
+// v0.1.61: The user's own themes
 // v0.1.60: The Theme Editor (before this version test_styles.cpp)
 // v0.1.59: Edit theme changes the theme in use
 // v0.1.58: Initial release
@@ -101,6 +104,17 @@ private slots:
     void leavingTheProgramAsks();
     void theFactoryReset();
     void theFactoryResetNamesTheCopies();
+    void selectedTextHasItsColors();
+    void saveAsNewTheme();
+    void namesThatCannotBeUsed();
+    void importingOneTheme();
+    void importingATakenName();
+    void importingSeveral();
+    void whatIsNoTheme();
+    void aThemeFromElsewhereDoesNoHarm();
+    void exporting();
+    void deletingATheme();
+    void deletingADamagedTheme();
 
 private:
     CThemeEditor *window() const { return m_preferences->themeEditor(); }
@@ -118,6 +132,10 @@ private:
     QPoint placeOf(const QByteArray &word) const;
     QString heading() const { return page()->groupHeading(1)->text(); }
     void reopen();
+    // What the window that asks for files gives.
+    void choosesFiles(const QStringList &imports, const QString &exported = {}) const;
+    // Types a name in the window that asks for one and presses its button; gives the sentence there when it stays, and closes it.
+    QString name(const QString &typed, const std::function<void()> &action) const;
     // Chooses the theme to edit.
     void edit(const QString &theme) const;
     void choose(ColorChoice *choice, const QColor &color) const;
@@ -216,6 +234,27 @@ QPoint TestThemeEditor::placeOf(const QByteArray &word) const
     const auto x = [sample](qsizetype position) { return static_cast<int>(sample->send(SCI_POINTXFROMPOSITION, 0, position)); };
     const auto y = static_cast<int>(sample->send(SCI_POINTYFROMPOSITION, 0, first));
     return first < 0 ? QPoint(-1, -1) : QPoint((x(first) + x(first + word.size())) / 2, y + static_cast<int>(sample->send(SCI_TEXTHEIGHT, 0)) / 2);
+}
+
+void TestThemeEditor::choosesFiles(const QStringList &imports, const QString &exported) const
+{
+    window()->setFileDialogs({[imports](QWidget *, const QString &) { return imports; }, [exported](QWidget *, const QString &) { return exported; }});
+}
+
+QString TestThemeEditor::name(const QString &typed, const std::function<void()> &action) const
+{
+    QString sentence;
+    QTimer::singleShot(0, window(), [&] {
+        auto *ask = qobject_cast<ThemeNameDialog *>(QApplication::activeModalWidget());
+        QVERIFY(ask != nullptr);
+        ask->field()->setText(typed);
+        ask->okButton()->click();
+        sentence = ask->isVisible() ? ask->problem()->text() : QString();
+        if (ask->isVisible())
+            ask->reject();
+    });
+    action();
+    return sentence;
 }
 
 void TestThemeEditor::reopen()
@@ -418,14 +457,15 @@ void TestThemeEditor::offTakesTheColorOfNormalText()
     QVERIFY(styled(SCI_STYLEGETFORE, cppWord) != styled(SCI_STYLEGETFORE, STYLE_DEFAULT));
     QVERIFY(!window()->hasChanges());
     choose("Normal text");
-    QVERIFY(!page()->textColor()->box()->isEnabled());
+    QVERIFY(page()->textColor()->box()->isHidden());  // always on
     QVERIFY(page()->textColor()->button()->isEnabled());
     window()->showLanguage({});
     choose("Caret");
-    QVERIFY(!page()->textColor()->box()->isEnabled());
-    QVERIFY(!page()->backgroundColor()->button()->isEnabled());
-    QVERIFY(!page()->fontList()->isEnabled());
-    QVERIFY(!page()->boldBox()->isEnabled());
+    QVERIFY(page()->textColor()->box()->isHidden());
+    QVERIFY(page()->textColor()->button()->isVisibleTo(page()));
+    // It has no other color and no font.
+    for (const QWidget *each : std::initializer_list<QWidget *>{page()->backgroundColor(), page()->fontList(), page()->sizeList(), page()->boldBox()})
+        QVERIFY(!each->isVisibleTo(page()));
     choose(page()->textColor(), Qt::red);
     QCOMPARE(static_cast<int>(area()->send(SCI_GETELEMENTCOLOUR, SC_ELEMENT_CARET)) & 0xFFFFFF, red);
 }
@@ -436,10 +476,11 @@ void TestThemeEditor::aNamedColorCannotBeOff()
     edit("DarkModeDefault.xml");
     window()->showLanguage({});
     choose("Caret");
-    QVERIFY(!page()->textColor()->box()->isEnabled());
+    QVERIFY(page()->textColor()->box()->isHidden());
     QVERIFY(page()->textColor()->button()->isEnabled());
     choose("Line numbers");
-    QVERIFY(page()->textColor()->box()->isEnabled());
+    QVERIFY(!page()->textColor()->box()->isHidden());
+    QVERIFY(page()->fontList()->isVisibleTo(page()));
 }
 
 void TestThemeEditor::theColorWindow()
@@ -596,6 +637,8 @@ void TestThemeEditor::aDamagedFileIsNotWrittenOver()
     for (const QWidget *each : std::initializer_list<QWidget *>{page()->textColor()->button(), page()->backgroundColor()->button(), page()->fontList(),
                                                               page()->sizeList(), page()->boldBox(), window()->saveButton()})
         QVERIFY(!each->isEnabled());
+    QVERIFY(page()->fontList()->isVisibleTo(page()));
+    QVERIFY(page()->textColor()->isVisibleTo(page()));
     window()->showLanguage({});
     QVERIFY(!page()->allStylesBoxes()[0]->isEnabled());
     answer("Restore Defaults", [this] { window()->restoreDefaultsButton()->click(); });
@@ -787,14 +830,17 @@ void TestThemeEditor::aPartThatTheThemeDoesNotHave()
     press(placeOf("return"));
     QCOMPARE(heading(), keywords);
     QCOMPARE(page()->partNote()->text(), QString("This theme has no style of its own for this part."));
-    QVERIFY(!page()->textColor()->isEnabled());
-    QVERIFY(!page()->fontList()->isEnabled());
+    QVERIFY(!page()->textColor()->isVisibleTo(page()));
+    QVERIFY(!page()->backgroundColor()->isVisibleTo(page()));
+    QVERIFY(!page()->fontList()->isVisibleTo(page()));
+    QVERIFY(!page()->boldBox()->isVisibleTo(page()));
     choose("Numbers");
+    QVERIFY(page()->textColor()->isVisibleTo(page()));
     QVERIFY(page()->partNote()->isHidden());
     QVERIFY(page()->textColor()->button()->isEnabled());
     window()->showLanguage("python");
     choose(keywords);
-    QVERIFY(!page()->textColor()->isEnabled());
+    QVERIFY(!page()->textColor()->isVisibleTo(page()));
 }
 
 void TestThemeEditor::theSidebar()
@@ -913,6 +959,300 @@ void TestThemeEditor::theFactoryResetNamesTheCopies()
     files.sort();
     QCOMPARE(files, QStringList({folder() + "stylers.xml", folder() + "themes/Monokai.xml"}));
     QVERIFY(m_preferences->factoryResetText().contains("your changes to the themes"));
+}
+
+void TestThemeEditor::selectedTextHasItsColors()
+{
+    window()->showLanguage({});
+    choose(style_names::ofGlobal("Selected text colour"));
+    const auto isGiven = [this](const ScintillaEditBase *area, int element, const QColor &color) {
+        return (area->send(SCI_GETELEMENTCOLOUR, static_cast<Scintilla::uptr_t>(element)) & 0xFFFFFF) == (color.red() | color.green() << 8 | color.blue() << 16);
+    };
+    const ScintillaEditBase *sample = page()->sample()->textArea();
+    const ScintillaEditBase *tab = m_window->documentTabs()->current()->textArea();
+    // Also when text was selected in another window later.
+    choose(page()->backgroundColor(), Qt::red);
+    for (const ScintillaEditBase *area : {sample, tab})
+        QVERIFY(isGiven(area, SC_ELEMENT_SELECTION_SECONDARY_BACK, Qt::red));
+    // The text color counts only with its setting, also when that is changed meanwhile.
+    QVERIFY(!page()->textColor()->button()->isEnabled());
+    QVERIFY(page()->partNote()->text().contains("Preferences > Text area > Theme"));
+    QVERIFY(!page()->partNote()->isHidden());
+    m_preferences->open();
+    QCheckBox *own = nullptr;
+    for (QCheckBox *box : m_preferences->window()->findChild<ColorsPage *>()->findChildren<QCheckBox *>())
+        own = box;
+    QVERIFY(own != nullptr);
+    own->click();
+    QVERIFY(page()->textColor()->button()->isEnabled());
+    QVERIFY(page()->partNote()->isHidden());
+    choose(page()->textColor(), Qt::blue);
+    for (const ScintillaEditBase *area : {sample, tab})
+        QVERIFY(isGiven(area, SC_ELEMENT_SELECTION_SECONDARY_TEXT, Qt::blue));
+    own->click();
+    QVERIFY(!page()->textColor()->button()->isEnabled());
+    QCOMPARE(tab->send(SCI_GETELEMENTISSET, SC_ELEMENT_SELECTION_SECONDARY_TEXT), 0);
+}
+
+void TestThemeEditor::saveAsNewTheme()
+{
+    m_preferences->open();
+    const auto *themes = m_preferences->window()->findChild<ColorsPage *>();
+    QVERIFY(window()->newThemeNote()->isHidden());
+    QVERIFY(!window()->deleteButton()->isEnabled());  // a shipped theme
+    choose(keywords);
+    choose(page()->textColor(), Qt::red);
+    QCOMPARE(name("My theme ", [this] { window()->saveAsButton()->click(); }), QString());
+    // It is the one that is edited now, the tabs show it, and the one it came from is as it was.
+    QCOMPARE(window()->themeList()->currentText(), QString("My theme"));
+    QCOMPARE(styled(SCI_STYLEGETFORE, cppWord), red);
+    QVERIFY(!window()->hasChanges());
+    QVERIFY(window()->deleteButton()->isEnabled());
+    QCOMPARE(text_themes::load("My theme.xml").lexer("cpp")->styles[2].foreground, QColor(Qt::red));
+    QCOMPARE(read(folder() + "stylers.xml"), QByteArray("none"));
+    QCOMPARE(m_window->textStyler()->themeInUse(), QString("stylers.xml"));
+    // Where to choose it stands there, and it can be chosen at once.
+    QVERIFY(!window()->newThemeNote()->isHidden());
+    QVERIFY(window()->newThemeNote()->text().contains("Preferences > Text area > Theme"));
+    const int index = themes->lightList()->findText("My theme");
+    QVERIFY(index > 0);
+    QCOMPARE(themes->lightList()->currentText(), QString("Default"));
+    themes->lightList()->setCurrentIndex(index);
+    emit themes->lightList()->activated(index);
+    QCOMPARE(m_window->textStyler()->themeInUse(), QString("My theme.xml"));
+    QCOMPARE(themes->lightList()->currentText(), QString("My theme"));
+    QVERIFY(window()->newThemeNote()->isHidden());
+    QCOMPARE(window()->themeList()->currentText(), QString("My theme (in use now)"));
+}
+
+void TestThemeEditor::namesThatCannotBeUsed()
+{
+    const auto problem = [this](const QString &typed) { return name(typed, [this] { window()->saveAsButton()->click(); }); };
+    QCOMPARE(problem("  "), QString("Type a name."));
+    QCOMPARE(problem("a/b"), QString("A name can't start with a dot or have a / in it."));
+    QCOMPARE(problem(".hidden"), QString("A name can't start with a dot or have a / in it."));
+    QCOMPARE(problem(QString(130, QChar(0xE9))), QString("This name is too long."));
+    for (const char *taken : {"monokai", "Default", "stylers"})
+        QCOMPARE(problem(taken), QString("There is already a theme with this name."));
+    QCOMPARE(theme_folder::freeName("Default"), QString("Default 2"));
+    QVERIFY(QDir(folder() + "themes").entryList(QDir::Files).isEmpty());
+    // A folder that can't be written in: nothing is lost.
+    choose(keywords);
+    choose(page()->textColor(), Qt::red);
+    QVERIFY(QFile::setPermissions(folder() + "themes", QFile::ReadOwner | QFile::ExeOwner));
+    if (!QFile(folder() + "themes/probe").open(QIODevice::WriteOnly)) {
+        QString told;
+        QTimer::singleShot(0, window(), [&] {
+            auto *ask = qobject_cast<ThemeNameDialog *>(QApplication::activeModalWidget());
+            QVERIFY(ask != nullptr);
+            ask->field()->setText("New");
+            QTimer::singleShot(0, window(), [&] {
+                auto *message = qobject_cast<QDialog *>(QApplication::activeModalWidget());
+                for (const QLabel *label : message->findChildren<QLabel *>())
+                    told += label->text();
+                message->reject();
+            });
+            ask->okButton()->click();
+        });
+        window()->saveAsButton()->click();
+        QVERIFY(told.contains(folder() + "themes/New.xml"));
+        QVERIFY(window()->hasChanges());
+        QCOMPARE(styled(SCI_STYLEGETFORE, cppWord), red);
+    }
+    QFile::setPermissions(folder() + "themes", QFile::ReadOwner | QFile::WriteOwner | QFile::ExeOwner);
+}
+
+void TestThemeEditor::importingOneTheme()
+{
+    const QByteArray text = read(":/data/themes/Monokai.xml");
+    write(m_folder->filePath("Sea.xml"), text);
+    choosesFiles({m_folder->filePath("Sea.xml")});
+    choose(keywords);
+    choose(page()->textColor(), Qt::red);
+    // The changes of the theme that is edited are asked about; Cancel imports nothing.
+    answer("Cancel", [this] { window()->importButton()->click(); });
+    QVERIFY(window()->hasChanges());
+    QVERIFY(!text_themes::names().contains("Sea.xml"));
+    answer("Discard", [this] { window()->importButton()->click(); });
+    QCOMPARE(read(folder() + "themes/Sea.xml"), text);
+    QCOMPARE(window()->themeList()->currentText(), QString("Sea"));
+    QVERIFY(!window()->newThemeNote()->isHidden());
+    const QColor back = *text_themes::load("Monokai.xml").global("Default Style")->background;
+    QCOMPARE(styled(SCI_STYLEGETBACK, STYLE_DEFAULT), back.red() | back.green() << 8 | back.blue() << 16);
+    // Cancelled: nothing.
+    choosesFiles({});
+    window()->importButton()->click();
+    QCOMPARE(window()->themeList()->currentText(), QString("Sea"));
+}
+
+void TestThemeEditor::importingATakenName()
+{
+    // The name of the theme that is edited, which came with the program.
+    const QByteArray text = read(":/data/themes/Monokai.xml");
+    write(m_folder->filePath("default.xml"), text);
+    choosesFiles({m_folder->filePath("default.xml")});
+    const QString question = answer("Cancel", [this] { window()->importButton()->click(); });
+    QVERIFY(question.contains("\"Default\""));
+    QVERIFY(question.contains("Restore Defaults"));
+    QVERIFY(question.contains("Delete All Settings"));
+    QCOMPARE(read(folder() + "stylers.xml"), QByteArray("none"));
+    answer("Replace", [this] { window()->importButton()->click(); });
+    QCOMPARE(read(folder() + "stylers.xml"), text);
+    QCOMPARE(window()->themeList()->currentText(), QString("Default (in use now)"));
+    QVERIFY(window()->newThemeNote()->isHidden());  // it is in use already
+    QVERIFY(window()->restoreDefaultsButton()->isEnabled());
+    const QColor back = *text_themes::load("Monokai.xml").global("Default Style")->background;
+    const int shown = back.red() | back.green() << 8 | back.blue() << 16;
+    QCOMPARE(styled(SCI_STYLEGETBACK, STYLE_DEFAULT), shown);
+    answer("Restore Defaults", [this] { window()->restoreDefaultsButton()->click(); });
+    window()->saveButton()->click();
+    QCOMPARE(read(folder() + "stylers.xml"), QByteArray("none"));
+    QVERIFY(styled(SCI_STYLEGETBACK, STYLE_DEFAULT) != shown);
+    // Another name, for one of the user's own.
+    write(folder() + "themes/Sea.xml", text);
+    write(m_folder->filePath("Sea.xml"), read(":/data/themes/Zenburn.xml"));
+    choosesFiles({m_folder->filePath("Sea.xml")});
+    QTimer::singleShot(0, window(), [this] {
+        QWidget *message = QApplication::activeModalWidget();
+        QVERIFY(message != nullptr);
+        QTimer::singleShot(0, window(), [] {
+            auto *ask = qobject_cast<ThemeNameDialog *>(QApplication::activeModalWidget());
+            QVERIFY(ask != nullptr);
+            QCOMPARE(ask->name(), QString("Sea 2"));
+            ask->okButton()->click();
+        });
+        for (QPushButton *each : message->findChildren<QPushButton *>()) {
+            if (each->text().remove('&') == "Other Name...")
+                each->click();
+        }
+    });
+    window()->importButton()->click();
+    QCOMPARE(read(folder() + "themes/Sea.xml"), text);
+    QCOMPARE(read(folder() + "themes/Sea 2.xml"), read(":/data/themes/Zenburn.xml"));
+    QCOMPARE(window()->themeList()->currentText(), QString("Sea 2"));
+}
+
+void TestThemeEditor::importingSeveral()
+{
+    for (const char *file : {"One.xml", "Two.xml"})
+        write(m_folder->filePath(file), read(":/data/themes/Zenburn.xml"));
+    write(m_folder->filePath("Three.xml"), "<x/>");
+    choosesFiles({m_folder->filePath("One.xml"), m_folder->filePath("Three.xml"), m_folder->filePath("Two.xml")});
+    choose(keywords);
+    choose(page()->textColor(), Qt::red);
+    const QString told = answer("OK", [this] { window()->importButton()->click(); });
+    QVERIFY(told.contains("Three.xml: is no theme"));
+    QVERIFY(!told.contains("One.xml"));
+    // The edited theme stays, with its changes.
+    QCOMPARE(window()->themeList()->currentText(), QString("Default (in use now)"));
+    QVERIFY(window()->hasChanges());
+    QCOMPARE(styled(SCI_STYLEGETFORE, cppWord), red);
+    QVERIFY(window()->themeList()->findData("One.xml") > 0);
+    QVERIFY(window()->themeList()->findData("Two.xml") > 0);
+    QCOMPARE(window()->themeList()->findData("Three.xml"), -1);
+}
+
+void TestThemeEditor::whatIsNoTheme()
+{
+    using theme_folder::FileProblem;
+    const QByteArray theme = read(":/data/themes/Monokai.xml");
+    const auto problem = [this](const QByteArray &text) {
+        write(m_folder->filePath("file.xml"), text);
+        return theme_folder::read(m_folder->filePath("file.xml")).problem;
+    };
+    QCOMPARE(problem(theme), FileProblem::None);
+    QCOMPARE(problem(""), FileProblem::NoTheme);
+    QCOMPARE(problem("some text"), FileProblem::NoTheme);
+    QCOMPARE(problem(theme.left(theme.size() / 2)), FileProblem::NoTheme);
+    QCOMPARE(problem(read(":/data/langs.xml")), FileProblem::NoTheme);
+    QCOMPARE(problem(QByteArray("\x89PNG\0\0<WordsStyle", 17)), FileProblem::NoTheme);
+    QCOMPARE(problem(theme + QByteArray(11 * 1024 * 1024, ' ')), FileProblem::TooLarge);
+    QCOMPARE(problem("<!DOCTYPE x [<!ENTITY a \"aaaaaaaaaa\"><!ENTITY b \"&a;&a;&a;&a;&a;&a;&a;&a;&a;&a;\"><!ENTITY c \"&b;&b;&b;&b;&b;&b;&b;&b;&b;&b;\">"
+                     "<!ENTITY d \"&c;&c;&c;&c;&c;&c;&c;&c;&c;&c;\">]><x><WidgetStyle name=\"A\">&d;&d;&d;&d;&d;&d;&d;&d;</WidgetStyle></x>"), FileProblem::NoTheme);
+    QCOMPARE(theme_folder::read(m_folder->path()).problem, FileProblem::Unreadable);
+    QCOMPARE(theme_folder::read(m_folder->filePath("gone.xml")).problem, FileProblem::Unreadable);
+}
+
+void TestThemeEditor::aThemeFromElsewhereDoesNoHarm()
+{
+    // Numbers of styles and sizes no theme has.
+    write(m_folder->filePath("Odd.xml"), "<x><LexerStyles><LexerType name=\"cpp\" desc=\"C++\" ext=\"\"><WordsStyle name=\"A\" styleID=\"2000000000\" fgColor=\"FF0000\" "
+                                         "bgColor=\"FFFFFF\" fontName=\"\" /><WordsStyle name=\"B\" styleID=\"-5\" fgColor=\"FF0000\" bgColor=\"FFFFFF\" fontName=\"\" />"
+                                         "<WordsStyle name=\"C\" styleID=\"5\" fgColor=\"FF0000\" bgColor=\"FFFFFF\" fontName=\"\" fontSize=\"2000000000\" /></LexerType></LexerStyles>"
+                                         "<GlobalStyles><WidgetStyle name=\"Default Style\" styleID=\"32\" fgColor=\"000000\" bgColor=\"FFFFFF\" fontName=\"\" /></GlobalStyles></x>");
+    choosesFiles({m_folder->filePath("Odd.xml")});
+    window()->importButton()->click();
+    QCOMPARE(window()->themeList()->currentText(), QString("Odd"));
+    QCOMPARE(styled(SCI_STYLEGETFORE, cppWord), red);
+    QCOMPARE(styled(SCI_STYLEGETSIZE, cppWord), 99);
+    m_window->grab();
+    window()->grab();
+}
+
+void TestThemeEditor::exporting()
+{
+    const QString file = m_folder->filePath("Out.xml");
+    choosesFiles({}, file);
+    window()->exportButton()->click();
+    QCOMPARE(read(file), read(":/data/themes/stylers.xml"));
+    // With what isn't saved yet, which stays so.
+    choose(keywords);
+    choose(page()->textColor(), Qt::red);
+    window()->exportButton()->click();
+    QCOMPARE(text_themes::read(file)->lexer("cpp")->styles[2].foreground, QColor(Qt::red));
+    QVERIFY(window()->hasChanges());
+    QCOMPARE(read(folder() + "stylers.xml"), QByteArray("none"));
+    choosesFiles({}, "/proc/Out.xml");
+    QVERIFY(answer("OK", [this] { window()->exportButton()->click(); }).contains("/proc/Out.xml"));
+}
+
+void TestThemeEditor::deletingATheme()
+{
+    write(folder() + "themes/Mine.xml", read(":/data/themes/Monokai.xml"));
+    write(folder() + "themes/Other.xml", read(":/data/themes/Monokai.xml"));
+    m_settings->setValue("editor/light-mode-colors", "Mine.xml");
+    m_settings->setValue("editor/dark-mode-colors", "Other.xml");
+    m_window->textStyler()->setModeThemes({"Mine.xml", "Other.xml"});
+    reopen();
+    m_preferences->open();
+    const auto *themes = m_preferences->window()->findChild<ColorsPage *>();
+    edit("Mine.xml");
+    choose(keywords);
+    choose(page()->textColor(), Qt::red);
+    const QString question = answer("Cancel", [this] { window()->deleteButton()->click(); });
+    QVERIFY(question.contains("\"Mine\""));
+    QVERIFY(question.contains("light mode"));
+    QVERIFY(!question.contains("dark mode"));
+    QVERIFY(QFileInfo::exists(folder() + "themes/Mine.xml"));
+    answer("Delete Theme", [this] { window()->deleteButton()->click(); });
+    QVERIFY(!QFileInfo::exists(folder() + "themes/Mine.xml"));
+    QCOMPARE(m_window->textStyler()->modeThemes().light, QString("stylers.xml"));
+    QCOMPARE(m_window->textStyler()->modeThemes().dark, QString("Other.xml"));
+    QVERIFY(!m_settings->contains("editor/light-mode-colors"));
+    QCOMPARE(m_settings->value("editor/dark-mode-colors").toString(), QString("Other.xml"));
+    QCOMPARE(window()->themeList()->currentText(), QString("Default (in use now)"));
+    QCOMPARE(window()->themeList()->findData("Mine.xml"), -1);
+    QVERIFY(!window()->hasChanges());
+    QCOMPARE(styled(SCI_STYLEGETBACK, STYLE_DEFAULT), 0xFFFFFF);
+    // The page Theme, open meanwhile.
+    QCOMPARE(themes->lightList()->findText("Mine"), -1);
+    QCOMPARE(themes->lightList()->currentText(), QString("Default"));
+    QCOMPARE(themes->darkList()->currentText(), QString("Other"));
+    QVERIFY(!themes->hasChanges());
+}
+
+void TestThemeEditor::deletingADamagedTheme()
+{
+    write(folder() + "themes/Mine.xml", "<x");
+    reopen();
+    edit("Mine.xml");
+    QVERIFY(!page()->damagedNote()->isHidden());
+    QVERIFY(!window()->saveAsButton()->isEnabled());
+    QVERIFY(!window()->exportButton()->isEnabled());
+    QVERIFY(window()->importButton()->isEnabled());
+    answer("Delete Theme", [this] { window()->deleteButton()->click(); });
+    QVERIFY(!QFileInfo::exists(folder() + "themes/Mine.xml"));
+    QVERIFY(page()->damagedNote()->isHidden());
 }
 
 QTEST_MAIN(TestThemeEditor)

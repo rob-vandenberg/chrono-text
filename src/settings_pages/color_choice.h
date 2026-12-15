@@ -26,9 +26,10 @@ class QCheckBox;
 class QPushButton;
 
 // --- Version ------------------------------------------------------------
-// color_choice.h 0.1.58
+// color_choice.h 0.1.61
 
 // --- Version history ----------------------------------------------------
+// v0.1.61: No tick box for a color that is always on
 // v0.1.58: Initial release
 
 namespace chrono_text {
@@ -41,7 +42,7 @@ class ColorChoice : public QWidget
 public:
     explicit ColorChoice(QWidget *parent = nullptr);
 
-    // Without a color everything is grey; `canBeOff`: the tick box can be used.
+    // Without a color everything is grey; a color that can't be off has no tick box.
     void show(const std::optional<QColor> &color, bool isOn, bool canBeOff);
     const std::optional<QColor> &color() const { return m_color; }
     bool isOn() const;

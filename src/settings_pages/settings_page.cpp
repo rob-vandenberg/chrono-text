@@ -37,9 +37,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// settings_page.cpp 0.1.58
+// settings_page.cpp 0.1.61
 
 // --- Version history ----------------------------------------------------
+// v0.1.61: A row that can never be used is not shown
 // v0.1.58: Rows with a color, and a sentence of explanation
 // v0.1.57: A list can stand indented
 // v0.1.56: A button in a group; a button behind any control
@@ -335,6 +336,11 @@ void SettingsPage::setUsable(QWidget *control, bool isUsable)
 void SettingsPage::setUsable(QButtonGroup *choice, bool isUsable)
 {
     setUsable(choice->buttons().first(), isUsable);
+}
+
+void SettingsPage::setShown(QWidget *control, bool isShown)
+{
+    control->parentWidget()->setVisible(isShown);
 }
 
 void SettingsPage::comesLater(QBoxLayout *group)

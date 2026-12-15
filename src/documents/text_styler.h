@@ -30,9 +30,10 @@
 class ScintillaEditBase;
 
 // --- Version ------------------------------------------------------------
-// text_styler.h 0.1.60
+// text_styler.h 0.1.61
 
 // --- Version history ----------------------------------------------------
+// v0.1.61: Tells that there are other themes; a theme file from elsewhere can do no harm
 // v0.1.60: The theme that is being edited shows in every tab
 // v0.1.59: Tells that another theme is in use
 // v0.1.58: Changes of a theme show at once, without reading the texts again; one value for all styles
@@ -81,6 +82,8 @@ public:
     // While a theme is edited every tab shows it, whichever theme is in use; nothing: the theme in use again.
     void showEdited(const std::optional<QString> &themeName);
     bool isEditing() const { return m_edited.has_value(); }
+    // A theme file came, went or was replaced: shows the theme as it is now.
+    void readThemesAgain();
     // The language of the current tab.
     QString currentLanguage() const;
     const AllStyles &allStyles() const;
@@ -105,6 +108,9 @@ signals:
     void themeInUseChanged();
     // isEditing() changed.
     void editingChanged();
+    // There are other themes than before, or other ones are chosen for light or dark mode.
+    void themesChanged();
+    void lookChanged();
 
 private:
     const QString &shownTheme() const;

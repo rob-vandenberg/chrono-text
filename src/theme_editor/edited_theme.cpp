@@ -18,11 +18,17 @@
 #include "theme_editor/edited_theme.h"
 
 #include "documents/text_styler.h"
+#include "documents/theme_folder.h"
+#include "settings_pages/colors_page.h"
+
+#include <QFile>
+#include <QFileInfo>
 
 // --- Version ------------------------------------------------------------
-// edited_theme.cpp 0.1.60
+// edited_theme.cpp 0.1.61
 
 // --- Version history ----------------------------------------------------
+// v0.1.61: The user's own themes
 // v0.1.60: Initial release
 
 namespace chrono_text {
@@ -181,6 +187,45 @@ void EditedTheme::restore()
 {
     m_changes.restore(m_name);
     emit changed();
+}
+
+std::optional<QByteArray> EditedTheme::text()
+{
+    return m_changes.text(m_name);
+}
+
+bool EditedTheme::saveAs(const QString &fileName)
+{
+    const std::optional<QByteArray> written = text();
+    if (!written || !theme_folder::write(text_themes::ownFile(fileName), *written))
+        return false;
+    m_savedAll = m_styler.allStyles();
+    all_styles::keep(m_settings, m_savedAll);
+    openAgain(fileName);
+    return true;
+}
+
+void EditedTheme::openAgain(const QString &name)
+{
+    m_changes.revert();
+    m_styler.readThemesAgain();
+    open(name);
+}
+
+bool EditedTheme::remove()
+{
+    const QString file = text_themes::ownFile(m_name);
+    if (ThemeChanges::hasDefault(m_name) || (QFileInfo::exists(file) && !QFile::remove(file)))
+        return false;
+    ModeThemes modes = m_styler.modeThemes();
+    if (modes.light == m_name)
+        modes.light = text_themes::lightDefault;
+    if (modes.dark == m_name)
+        modes.dark = text_themes::darkDefault;
+    forgetTheme(m_settings, m_name);
+    m_styler.setModeThemes(modes);
+    openAgain(m_styler.themeInUse());
+    return true;
 }
 
 } // namespace chrono_text

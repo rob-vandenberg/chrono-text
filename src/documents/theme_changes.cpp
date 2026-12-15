@@ -19,19 +19,19 @@
 
 #include "documents/text_styler.h"
 #include "documents/theme_file.h"
+#include "documents/theme_folder.h"
 
-#include <QDir>
 #include <QFile>
 #include <QFileInfo>
-#include <QSaveFile>
 
 #include <algorithm>
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// theme_changes.cpp 0.1.60
+// theme_changes.cpp 0.1.61
 
 // --- Version history ----------------------------------------------------
+// v0.1.61: The text of a theme with its changes
 // v0.1.60: What the theme was when it was opened or saved
 // v0.1.58: Initial release
 
@@ -120,24 +120,31 @@ void ThemeChanges::revert()
         m_styler.forgetChanges(name);
 }
 
-bool ThemeChanges::write(const QString &name, const Entry &entry)
+std::optional<QByteArray> ThemeChanges::text(const QString &name, const Entry &entry)
 {
     const QString own = text_themes::ownFile(name);
     const QString shipped = text_themes::shippedFile(name);
-    const TextTheme from = entry.isRestored ? text_themes::read(shipped).value_or(TextTheme()) : entry.saved;
-    if (entry.isRestored && entry.now == from)
-        return !QFileInfo::exists(own) || QFile::remove(own);
+    const TextTheme from = entry.isRestored ? entry.shipped.value_or(TextTheme()) : entry.saved;
     // Read again, so that what another program changed in it meanwhile stays.
     QFile input(entry.isRestored || !QFileInfo::exists(own) ? shipped : own);
     if (!input.open(QIODevice::ReadOnly))
-        return false;
-    const std::optional<QByteArray> text = theme_file::changed(input.readAll(), from, entry.now);
-    input.close();
-    if (!text || !QDir().mkpath(QFileInfo(own).absolutePath()))
-        return false;
-    // Beside the old file, which it replaces when it is whole.
-    QSaveFile output(own);
-    return output.open(QIODevice::WriteOnly) && output.write(*text) == text->size() && output.commit();
+        return std::nullopt;
+    return theme_file::changed(input.readAll(), from, entry.now);
+}
+
+std::optional<QByteArray> ThemeChanges::text(const QString &name)
+{
+    const Entry &one = entry(name);
+    return one.isDamaged ? std::nullopt : text(name, one);
+}
+
+bool ThemeChanges::write(const QString &name, const Entry &entry)
+{
+    const QString own = text_themes::ownFile(name);
+    if (entry.isRestored && entry.shipped && entry.now == *entry.shipped)
+        return !QFileInfo::exists(own) || QFile::remove(own);
+    const std::optional<QByteArray> changed = text(name, entry);
+    return changed && theme_folder::write(own, *changed);
 }
 
 QStringList ThemeChanges::save()

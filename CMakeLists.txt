@@ -1,10 +1,11 @@
 cmake_minimum_required(VERSION 3.16)
-project(chrono-text VERSION 0.1.60 LANGUAGES CXX)
+project(chrono-text VERSION 0.1.61 LANGUAGES CXX)
 
 # --- Version ------------------------------------------------------------
-# CMakeLists.txt 0.1.60
+# CMakeLists.txt 0.1.61
 
 # --- Version history ----------------------------------------------------
+# v0.1.61: The user's own themes
 # v0.1.60: The Theme Editor and its samples
 # v0.1.59: Clearer names in Settings
 # v0.1.58: The colors and fonts of the styles; test_styles
@@ -132,9 +133,11 @@ add_library(chrono_text_core STATIC
     src/documents/all_styles.cpp
     src/documents/theme_changes.cpp
     src/documents/theme_file.cpp
+    src/documents/theme_folder.cpp
     src/theme_editor/c_theme_editor.cpp
     src/theme_editor/edited_theme.cpp
     src/theme_editor/style_names.cpp
+    src/theme_editor/theme_name_dialog.cpp
     src/theme_editor/theme_page.cpp
     src/theme_editor/theme_sample.cpp
     src/documents/lexer_setup.cpp

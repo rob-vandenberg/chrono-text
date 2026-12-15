@@ -24,9 +24,10 @@ class QListWidget;
 class QTimer;
 
 // --- Version ------------------------------------------------------------
-// theme_page.h 0.1.60
+// theme_page.h 0.1.61
 
 // --- Version history ----------------------------------------------------
+// v0.1.61: The text color of selected text follows its setting
 // v0.1.60: A page of the Theme Editor, with a sample
 // v0.1.59: Edit theme: it changes the theme in use
 // v0.1.58: Colors and fonts can be changed
@@ -91,6 +92,10 @@ private:
     void fillList();
     void showPart();
     void showFont(const ThemeStyle &style, bool isNormalText);
+    // Selected text has no text color of its own: a setting says so.
+    bool isSelectionColorOff() const;
+    // Shows the rows this part can have; those of a damaged theme are the rows of the default theme.
+    void showRows(const ThemeStyle &style);
     void showNotes(bool hasStyle, bool isSameForAll);
     void showAll();
     void change(const std::function<void(ThemeStyle &)> &one);

@@ -3268,12 +3268,12 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/settings_pages/colors_page.cpp" line="+64"/>
+        <location filename="../src/settings_pages/colors_page.cpp" line="+73"/>
         <source>Theme</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+20"/>
+        <location line="+18"/>
         <source>The Theme Editor is open: the tabs show the theme you edit there until you close it.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3536,7 +3536,7 @@
     <message>
         <location line="+1"/>
         <location filename="../src/settings_pages/printing_page.cpp" line="+30"/>
-        <location filename="../src/theme_editor/theme_page.cpp" line="+112"/>
+        <location filename="../src/theme_editor/theme_page.cpp" line="+113"/>
         <source>Size:</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4872,14 +4872,14 @@
     <message>
         <location line="+1"/>
         <location filename="../src/theme_editor/theme_page.cpp" line="+1"/>
-        <location line="+75"/>
+        <location line="+76"/>
         <source>Bold</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+1"/>
-        <location filename="../src/theme_editor/theme_page.cpp" line="-74"/>
-        <location line="+74"/>
+        <location filename="../src/theme_editor/theme_page.cpp" line="-75"/>
+        <location line="+75"/>
         <source>Italic</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4894,7 +4894,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/theme_editor/theme_page.cpp" line="-79"/>
+        <location filename="../src/theme_editor/theme_page.cpp" line="-80"/>
         <source>Text color:</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4905,7 +4905,7 @@
     </message>
     <message>
         <location line="+5"/>
-        <location line="+74"/>
+        <location line="+75"/>
         <source>Underline</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4915,7 +4915,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-90"/>
+        <location line="-91"/>
         <source>Click on what you want to change</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4930,7 +4930,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+79"/>
+        <location line="+80"/>
         <source>The values are those of &quot;One value for all styles&quot; in the list of More...</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4955,7 +4955,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+174"/>
+        <location line="+201"/>
         <source>%1 (not on this computer)</source>
         <translation type="unfinished"></translation>
     </message>
@@ -7035,12 +7035,12 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/theme_editor/theme_page.cpp" line="-278"/>
+        <location filename="../src/theme_editor/theme_page.cpp" line="-306"/>
         <source>Same as normal text</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+116"/>
+        <location line="+117"/>
         <source>Less</source>
         <translation type="unfinished"></translation>
     </message>
@@ -7050,7 +7050,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+136"/>
+        <location line="+160"/>
         <source>This theme file is damaged: %1</source>
         <translation type="unfinished"></translation>
     </message>
@@ -7062,6 +7062,11 @@
     <message>
         <location line="+2"/>
         <source>What is grey is the same for all styles, see &quot;All languages&quot;.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Selected text keeps its own colors now. To give it this text color, switch on &quot;Give selected text its own color, from the theme&quot; in Preferences &gt; Text area &gt; Theme.</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -7076,19 +7081,20 @@
 <context>
     <name>chrono_text::CThemeEditor</name>
     <message>
-        <location filename="../src/theme_editor/c_theme_editor.cpp" line="+160"/>
+        <location filename="../src/theme_editor/c_theme_editor.cpp" line="+212"/>
         <source>Theme Editor</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+0"/>
+        <location line="+19"/>
         <source>The theme file can&apos;t be written. Your changes are still in the window.
 
 %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+10"/>
+        <location line="+120"/>
         <source>Unsaved changes</source>
         <translation type="unfinished"></translation>
     </message>
@@ -7103,13 +7109,137 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+1"/>
-        <location line="+73"/>
+        <location line="-129"/>
+        <location line="+130"/>
+        <location line="+78"/>
         <source>Save</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-58"/>
+        <location line="-371"/>
+        <source>Themes (*.xml)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>All files (*)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+7"/>
+        <location line="+211"/>
+        <location line="+12"/>
+        <location line="+42"/>
+        <source>Import Themes</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="-262"/>
+        <location line="+273"/>
+        <source>Export Theme</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="-120"/>
+        <location line="+7"/>
+        <source>Save as New Theme</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+13"/>
+        <source>Delete the theme &quot;%1&quot;? This can&apos;t be undone.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>It is the theme in light mode. That becomes &quot;%1&quot; again.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>It is the theme in dark mode. That becomes &quot;%1&quot; again.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <location line="+10"/>
+        <source>Delete theme</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="-9"/>
+        <location line="+177"/>
+        <source>Delete Theme</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="-168"/>
+        <source>The theme file can&apos;t be deleted.
+
+%1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+15"/>
+        <source>There is already a theme with the name &quot;%1&quot;. Replace it with the one you import?</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>&quot;%1&quot; came with Chrono Text. It comes back, and the one you import goes, with Restore Defaults and with Delete All Settings.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Replace</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Other Name...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+10"/>
+        <source>Import</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+17"/>
+        <source>can&apos;t be read</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>is too large for a theme</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>is no theme</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+9"/>
+        <source>can&apos;t be written</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+14"/>
+        <source>Not imported:
+
+%1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+11"/>
+        <source>The theme file can&apos;t be written.
+
+%1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+25"/>
         <source>Restore defaults</source>
         <translation type="unfinished"></translation>
     </message>
@@ -7136,6 +7266,26 @@
     </message>
     <message>
         <location line="+3"/>
+        <source>Save as New Theme...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Import...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Export...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>To use this theme, choose it in Preferences &gt; Text area &gt; Theme.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
         <source>Cancel</source>
         <translation type="unfinished"></translation>
     </message>
@@ -7153,7 +7303,7 @@
 <context>
     <name>chrono_text::ColorsPage</name>
     <message>
-        <location filename="../src/settings_pages/colors_page.cpp" line="+68"/>
+        <location filename="../src/settings_pages/colors_page.cpp" line="+91"/>
         <source>Theme in light mode</source>
         <translation type="unfinished"></translation>
     </message>
@@ -7958,6 +8108,39 @@ Keep this file in editor?</source>
     <message>
         <location filename="../src/settings_pages/startup_page.cpp" line="+16"/>
         <source>The folder can&apos;t be opened: &quot;%1&quot;.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>chrono_text::ThemeNameDialog</name>
+    <message>
+        <location filename="../src/theme_editor/theme_name_dialog.cpp" line="+50"/>
+        <source>Name of the theme:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+10"/>
+        <source>Cancel</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+36"/>
+        <source>Type a name.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>A name can&apos;t start with a dot or have a / in it.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>This name is too long.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>There is already a theme with this name.</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
