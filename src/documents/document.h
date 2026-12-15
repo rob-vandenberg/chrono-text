@@ -26,9 +26,10 @@ class ScintillaEditBase;
 class QWidget;
 
 // --- Version ------------------------------------------------------------
-// document.h 0.0.16
+// document.h 0.0.23
 
 // --- Version history ----------------------------------------------------
+// v0.0.23: Setting the line ending
 // v0.0.16: The language
 // v0.0.14: Its encoding and its line ending
 // v0.0.13: A name for its backup, the known disk state to keep between starts, and the signal edited
@@ -84,6 +85,8 @@ public:
     void setEncoding(const QString &encoding);
     // What Enter inserts: SC_EOL_CRLF, SC_EOL_CR or SC_EOL_LF.
     int lineEnding() const;
+    // Enter inserts `mode` from now on; the text is left as it is.
+    void setLineEnding(int mode);
 
     // The language's key in langs.xml (see languages.h); a new file is Normal Text. A language the user chose from
     // the menu is never replaced by recognising the file.

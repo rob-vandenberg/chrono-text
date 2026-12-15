@@ -111,3 +111,8 @@ area follows Light, Dark and Follow the system with the light-mode and dark-mode
 ## 0.0.22 (15 December 2026)
 
 Themes, stage 4: the user's own extensions in the theme decide a file's language first.
+
+## 0.0.23 (15 December 2026)
+
+EOL conversion: Edit › EOL Conversion converts every line ending in the current tab, as one undo step; the tab's own
+line ending is greyed out, and it is kept between starts.

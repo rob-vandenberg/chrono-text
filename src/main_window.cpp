@@ -19,6 +19,7 @@
 #include "documents/session_store.h"
 #include "documents/encoding_commands.h"
 #include "documents/encoding_menu.h"
+#include "documents/line_ending_menu.h"
 #include "documents/document_status_bar.h"
 #include "documents/language_menu.h"
 #include "documents/text_styler.h"
@@ -36,9 +37,10 @@
 #include <QTimer>
 
 // --- Version ------------------------------------------------------------
-// main_window.cpp 0.0.21
+// main_window.cpp 0.0.23
 
 // --- Version history ----------------------------------------------------
+// v0.0.23: Edit › EOL Conversion works
 // v0.0.21: The text area follows light or dark
 // v0.0.20: The text is coloured by the theme
 // v0.0.16: The Language menu
@@ -92,6 +94,7 @@ MainWindow::MainWindow(QSettings *settings, const QString &backupFolder, QWidget
     }
     m_statusBar = new chrono_text::DocumentStatusBar(statusBar(), m_tabs);
     m_languageMenu = new chrono_text::LanguageMenu(menuBar(), m_tabs);
+    m_lineEndingMenu = new chrono_text::LineEndingMenu(menuBar(), m_tabs);
     m_encodingMenu = new chrono_text::EncodingMenu(menuBar(), m_tabs, new chrono_text::EncodingCommands(m_files, this));
     addScaleKeys(this, m_settings);
     textArea()->setFocus();
@@ -153,6 +156,11 @@ chrono_text::DocumentStatusBar *MainWindow::documentStatusBar() const
 chrono_text::LanguageMenu *MainWindow::languageMenuItems() const
 {
     return m_languageMenu;
+}
+
+chrono_text::LineEndingMenu *MainWindow::lineEndingMenuItems() const
+{
+    return m_lineEndingMenu;
 }
 
 chrono_text::TextStyler *MainWindow::textStyler() const

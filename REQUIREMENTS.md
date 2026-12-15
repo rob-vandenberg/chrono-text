@@ -206,6 +206,12 @@ to 4), and the owner's decisions.
     symbols. The line-ending and non-printing marks get their colours with View › Show Symbol.
 20. Chrono's Light, Dark or Follow the system decides the text area's theme: `stylers.xml` in light mode,
     `DarkModeDefault.xml` in dark mode. Switching recolours every tab at once.
+21. EOL conversion (description 04). Edit › EOL Conversion's three items, Windows (CR LF), Unix (LF) and Macintosh
+    (CR), without default shortcuts, convert every line ending in the current tab, mixed ones included, to the chosen
+    one, and Enter inserts it from then on; the status bar shows it at once. The tab gets unsaved changes; the file
+    changes only when saved. The conversion is one undo step, and undoing it keeps the chosen line ending. A
+    read-only tab (no write permission, or read-only in the program) is not converted. The item of the current tab's
+    line ending is greyed out, following the current tab. The line ending is kept between starts.
 
 ### Keys of the text area
 

@@ -34,9 +34,10 @@
 #include <QJsonObject>
 
 // --- Version ------------------------------------------------------------
-// session_store.cpp 0.0.16
+// session_store.cpp 0.0.23
 
 // --- Version history ----------------------------------------------------
+// v0.0.23: Each tab keeps its line ending
 // v0.0.16: Each tab keeps its language
 // v0.0.14: Each tab keeps its encoding
 // v0.0.13: Initial release
@@ -106,6 +107,10 @@ bool SessionStore::restore()
         }  // a file that is gone shows empty, and asks "Keep non existing file"
         document->setTextFromFile(text);
         document->setEncoding(encoding);
+        // The line ending the tab had, also one converted to; a tab older than the conversion keeps the one recognised.
+        const int lineEnding = tab.value(QStringLiteral("lineEnding")).toInt(-1);
+        if (lineEnding == SC_EOL_CRLF || lineEnding == SC_EOL_CR || lineEnding == SC_EOL_LF)
+            document->setLineEnding(lineEnding);
         // The language the tab had, also one the user chose; a tab older than the languages gets it recognised.
         if (tab.contains(QStringLiteral("language")))
             document->setLanguage(tab.value(QStringLiteral("language")).toString(), tab.value(QStringLiteral("languageChosen")).toBool());
@@ -155,6 +160,7 @@ bool SessionStore::storeNow()
         tab.insert(QStringLiteral("new"), document->newNumber());
         tab.insert(QStringLiteral("pinned"), document->isPinned());
         tab.insert(QStringLiteral("encoding"), document->encoding());
+        tab.insert(QStringLiteral("lineEnding"), document->lineEnding());
         tab.insert(QStringLiteral("language"), document->language());
         tab.insert(QStringLiteral("languageChosen"), document->isLanguageChosen());
         tab.insert(QStringLiteral("caret"), static_cast<qint64>(document->textArea()->send(SCI_GETCURRENTPOS)));

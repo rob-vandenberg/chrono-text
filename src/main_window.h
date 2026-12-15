@@ -20,13 +20,15 @@ class SessionStore;
 class EncodingMenu;
 class DocumentStatusBar;
 class LanguageMenu;
+class LineEndingMenu;
 class TextStyler;
 }
 
 // --- Version ------------------------------------------------------------
-// main_window.h 0.0.20
+// main_window.h 0.0.23
 
 // --- Version history ----------------------------------------------------
+// v0.0.23: Edit › EOL Conversion works
 // v0.0.20: The text is coloured by the theme
 // v0.0.16: The Language menu
 // v0.0.15: The status bar
@@ -57,6 +59,7 @@ public:
     chrono_text::EncodingMenu *encodingMenuItems() const;
     chrono_text::DocumentStatusBar *documentStatusBar() const;
     chrono_text::LanguageMenu *languageMenuItems() const;
+    chrono_text::LineEndingMenu *lineEndingMenuItems() const;
     chrono_text::TextStyler *textStyler() const;
     // The action of a menu item with a command; null for a command no menu item has.
     QAction *actionFor(Command command) const;
@@ -87,6 +90,7 @@ private:
     chrono_text::EncodingMenu *m_encodingMenu = nullptr;
     chrono_text::DocumentStatusBar *m_statusBar = nullptr;
     chrono_text::LanguageMenu *m_languageMenu = nullptr;
+    chrono_text::LineEndingMenu *m_lineEndingMenu = nullptr;
     chrono_text::TextStyler *m_styler = nullptr;
     CAboutBox *m_about = nullptr;
     std::map<Command, QAction *> m_actions;

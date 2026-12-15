@@ -16,9 +16,10 @@
 #include <QtTest>
 
 // --- Version ------------------------------------------------------------
-// test_main_window.cpp 0.0.16
+// test_main_window.cpp 0.0.23
 
 // --- Version history ----------------------------------------------------
+// v0.0.23: Edit › EOL Conversion's items other than the tab's own line ending are enabled
 // v0.0.16: The Language menu follows Encoding
 // v0.0.14: Every item of the Encoding menu is enabled
 // v0.0.12: Reload from Disk is enabled
@@ -258,7 +259,9 @@ void TestMainWindow::onlyTheWorkingItemsAreEnabled()
                                    "&New", "&Open...", "&Save", "Save &As...", "Save a Cop&y As...", "Sa&ve All",
                                    "&Close", "Clos&e All", "Close All but Active Document",
                                    "Close All but Pinned Documents", "Close All to the Left", "Close All to the Right",
-                                   "Close All Unchanged", "Re&load from Disk"};
+                                   "Close All Unchanged", "Re&load from Disk",
+                                   // A new tab is Unix (LF), so that item is greyed out.
+                                   "Windows (CR LF)", "Macintosh (CR)"};
     // Every item of the Encoding menu works, and every language of the Language menu.
     QSet<QString> encodingItems;
     for (QAction *top : topMenus(window)) {

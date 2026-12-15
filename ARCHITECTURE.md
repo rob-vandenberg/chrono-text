@@ -79,3 +79,6 @@ C++20, Qt 6 Widgets, built with CMake.
     changed.
 24. The theme's extra extensions: `TextStyler` hands the theme in use's `<LexerType ext>` lists to
     `languages::setOwnExtensions`, and `languages::recognise` checks them before `langs.xml`.
+25. EOL conversion: `src/documents/line_ending_menu.*` connects Edit › EOL Conversion's three items, converts with
+    Scintilla's `SCI_CONVERTEOLS` (one undo step) and then `Document::setLineEnding`, and greys out the current tab's
+    line ending. The session store keeps each tab's line ending.

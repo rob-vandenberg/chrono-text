@@ -27,9 +27,10 @@
 #include <QUuid>
 
 // --- Version ------------------------------------------------------------
-// document.cpp 0.0.16
+// document.cpp 0.0.23
 
 // --- Version history ----------------------------------------------------
+// v0.0.23: Setting the line ending
 // v0.0.16: The language
 // v0.0.14: Its encoding and its line ending
 // v0.0.13: Its backup name, the known disk state kept between starts, and the signal edited
@@ -245,6 +246,12 @@ void Document::setLanguage(const QString &name, bool chosen)
 int Document::lineEnding() const
 {
     return static_cast<int>(m_textArea->send(SCI_GETEOLMODE));
+}
+
+void Document::setLineEnding(int mode)
+{
+    m_textArea->send(SCI_SETEOLMODE, static_cast<Scintilla::uptr_t>(mode));
+    emit stateChanged();
 }
 
 void Document::setBackupName(const QString &name)
