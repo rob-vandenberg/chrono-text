@@ -41,9 +41,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// theme_page.cpp 0.1.61
+// theme_page.cpp 0.1.62
 
 // --- Version history ----------------------------------------------------
+// v0.1.62: Finds a part by its name
 // v0.1.61: The text color of selected text follows its setting
 // v0.1.60: A page of the Theme Editor, with a sample
 // v0.1.59: Edit theme: it changes the theme in use
@@ -278,6 +279,9 @@ void ThemePage::showTheme()
 {
     if (listed() != m_listed)
         fillList();
+    // A part that only another theme has.
+    if (std::none_of(m_listed.begin(), m_listed.end(), [this](const Listed &one) { return one.part == m_part; }))
+        m_part = firstPart();
     if (m_sample != nullptr) {
         std::vector<int> styles;
         for (const Listed &one : m_listed) {
@@ -288,6 +292,29 @@ void ThemePage::showTheme()
     }
     showPart();
     showAll();
+}
+
+std::optional<ThemePart> ThemePage::find(EditedTheme &edited, const QString &language, const QString &words)
+{
+    if (edited.isDamaged())
+        return std::nullopt;
+    const TextTheme &theme = edited.theme();
+    const LexerTheme *lexer = language.isEmpty() ? nullptr : theme.lexer(language);
+    if (!language.isEmpty() && lexer == nullptr)
+        return std::nullopt;
+    std::optional<ThemePart> found;
+    for (const ThemeStyle &style : lexer == nullptr ? theme.globals : lexer->styles) {
+        if (lexer == nullptr && !isUsed(style.name))
+            continue;  // a later step
+        const ThemePart part = lexer == nullptr ? ThemePart{{}, 0, style.name} : ThemePart{language, style.id, {}};
+        for (const QString &name : {lexer == nullptr ? style_names::ofGlobal(style.name) : style_names::ofLanguage(language, style.id), style.name}) {
+            if (name.compare(words, Qt::CaseInsensitive) == 0)
+                return part;
+            if (!found && name.contains(words, Qt::CaseInsensitive))
+                found = part;
+        }
+    }
+    return found;
 }
 
 void ThemePage::choose(const ThemePart &part)

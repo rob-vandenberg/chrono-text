@@ -24,9 +24,10 @@ class QLineEdit;
 class QPushButton;
 
 // --- Version ------------------------------------------------------------
-// theme_name_dialog.h 0.1.61
+// theme_name_dialog.h 0.1.62
 
 // --- Version history ----------------------------------------------------
+// v0.1.62: Also for another name of a theme
 // v0.1.61: Initial release
 
 namespace chrono_text {
@@ -37,8 +38,9 @@ class ThemeNameDialog : public FixedDialog
     Q_OBJECT
 
 public:
-    // `button`: the word on the button that takes the name; `proposed`: the name to start with.
-    ThemeNameDialog(const QString &title, const QString &button, const QString &proposed, QWidget *parent);
+    // `button`: the word on the button that takes the name; `proposed`: the name to start with; `renamed`: the file of the theme that gets
+    // the name, which may keep its own.
+    ThemeNameDialog(const QString &title, const QString &button, const QString &proposed, QWidget *parent, const QString &renamed = {});
 
     QString name() const;
     QLineEdit *field() const { return m_field; }
@@ -49,6 +51,7 @@ private:
     void accept() override;
     void showProblem();
 
+    QString m_renamed;
     QLineEdit *m_field;
     QLabel *m_problem;
     QPushButton *m_ok;

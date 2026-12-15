@@ -24,9 +24,10 @@ class QListWidget;
 class QTimer;
 
 // --- Version ------------------------------------------------------------
-// theme_page.h 0.1.61
+// theme_page.h 0.1.62
 
 // --- Version history ----------------------------------------------------
+// v0.1.62: Finds a part by its name
 // v0.1.61: The text color of selected text follows its setting
 // v0.1.60: A page of the Theme Editor, with a sample
 // v0.1.59: Edit theme: it changes the theme in use
@@ -52,6 +53,9 @@ public:
     // Shows the look of a part.
     void choose(const ThemePart &part);
     const ThemePart &part() const { return m_part; }
+    // The first part of a language with these words in its name, in the theme that is edited: the plain name, or that in the theme file. A part
+    // whose whole name they are goes first. Without a language: the parts of all languages.
+    static std::optional<ThemePart> find(EditedTheme &edited, const QString &language, const QString &words);
     // Whether the list under More... is open; a page without a sample always shows it.
     void openList(bool isOpen);
 

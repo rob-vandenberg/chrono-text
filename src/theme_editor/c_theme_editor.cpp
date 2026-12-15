@@ -21,6 +21,7 @@
 #include "documents/text_styler.h"
 #include "documents/theme_folder.h"
 #include "settings/scaled_sizes.h"
+#include "shared/sections_window/c_search_field.h"
 #include "shared/sections_window/c_window_look.h"
 #include "theme_editor/theme_name_dialog.h"
 #include "theme_editor/theme_page.h"
@@ -34,15 +35,17 @@
 #include <QLabel>
 #include <QPushButton>
 #include <QSettings>
+#include <QToolButton>
 #include <QSignalBlocker>
 #include <QVBoxLayout>
 
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// c_theme_editor.cpp 0.1.61
+// c_theme_editor.cpp 0.1.62
 
 // --- Version history ----------------------------------------------------
+// v0.1.62: The theme at the top right, with New, Rename and Delete; the search finds the names of parts
 // v0.1.61: The user's own themes: Save as New Theme, Import, Export and Delete Theme
 // v0.1.60: Initial release
 
@@ -53,7 +56,10 @@ namespace {
 constexpr QSize firstSize(900, 820);
 constexpr QSize smallestSize(840, 480);
 constexpr int shownItems = 20;  // before the list needs a scroll bar
-constexpr int widestThemeList = 260;
+constexpr int widestThemeList = 320;
+constexpr int smallButton = 28;
+constexpr int smallIcon = 16;
+constexpr int underNote = 8;
 const QString folderKey = QStringLiteral("theme-editor/last-used-folder");
 
 QString themeFiles()
@@ -88,31 +94,38 @@ CThemeEditor::CThemeEditor(TextStyler &styler, QSettings &settings, QWidget *par
     , m_label(new QLabel)
     , m_themes(new QComboBox)
     , m_newThemeNote(new QLabel)
+    , m_new(new QToolButton)
+    , m_rename(new QToolButton)
+    , m_delete(new QToolButton)
     , m_restoreDefaults(new QPushButton)
-    , m_delete(new QPushButton)
-    , m_saveAs(new QPushButton)
     , m_save(new QPushButton)
     , m_cancel(new QPushButton)
     , m_import(new QPushButton)
     , m_export(new QPushButton)
 {
-    enableSearch(true);
-    aboveList()->addWidget(m_label);
-    aboveList()->addWidget(m_themes);
-    aboveList()->addWidget(m_newThemeNote);
+    enableSearch([this](int section, const QString &words) { return ThemePage::find(m_edited, m_languages[section], words).has_value(); });
+    abovePage()->addWidget(m_label);
+    abovePage()->addWidget(m_themes);
+    for (QToolButton *button : {m_new, m_rename, m_delete}) {
+        button->setSizePolicy(QSizePolicy::Fixed, QSizePolicy::Expanding);  // as high as the row
+        setScaledFixedWidth(button, smallButton);
+        setScaledIconSize(button, smallIcon);
+        button->setFocusPolicy(Qt::StrongFocus);
+        abovePage()->addWidget(button);
+    }
+    abovePage()->addStretch(1);
+    pageColumn()->insertWidget(0, m_newThemeNote);
+    setScaledMargins(m_newThemeNote, QMargins(0, 0, 0, underNote));
     m_newThemeNote->setWordWrap(true);
-    m_newThemeNote->setSizePolicy(QSizePolicy::Ignored, QSizePolicy::Preferred);  // as wide as the list, which it never widens
     m_newThemeNote->hide();
     m_label->setBuddy(m_themes);
     m_themes->setSizeAdjustPolicy(QComboBox::AdjustToContents);
     m_themes->setMaxVisibleItems(shownItems);
     setScaledMaximumWidth(m_themes, widestThemeList);
     // Enter never presses a button here.
-    for (QPushButton *button : {m_restoreDefaults, m_delete, m_saveAs, m_save, m_cancel, m_import, m_export})
+    for (QPushButton *button : {m_restoreDefaults, m_save, m_cancel, m_import, m_export})
         button->setAutoDefault(false);
     pageButtons()->addWidget(m_restoreDefaults);
-    pageButtons()->addWidget(m_delete);
-    rightButtons()->addWidget(m_saveAs);
     rightButtons()->addWidget(m_save);
     rightButtons()->addWidget(m_cancel);
     for (QPushButton *button : {m_import, m_export}) {  // together as wide as the sidebar
@@ -124,20 +137,26 @@ CThemeEditor::CThemeEditor(TextStyler &styler, QSettings &settings, QWidget *par
     showIcons();
     showButtons();
     showPage();
-    connect(this, &CSectionsWindow::currentSectionChanged, this, &CThemeEditor::showPage);
+    connect(this, &CSectionsWindow::currentSectionChanged, this, [this] {
+        showPage();
+        showFoundPart();
+    });
+    connect(searchField(), &QLineEdit::textChanged, this, &CThemeEditor::showFoundPart);  // after the search itself
     connect(&m_edited, &EditedTheme::changed, this, [this] {
         if (m_themes->currentData().toString() != m_edited.name())
             showThemes();
         showPage();
         showButtons();
+        queueSearch();  // another theme has other parts
     });
     connect(&styler, &TextStyler::themeInUseChanged, this, &CThemeEditor::showThemes);
     connect(&styler, &TextStyler::themesChanged, this, &CThemeEditor::showThemes);
     connect(m_themes, &QComboBox::activated, this, &CThemeEditor::openTheme);
     connect(m_restoreDefaults, &QPushButton::clicked, this, &CThemeEditor::restoreDefaults);
     connect(m_save, &QPushButton::clicked, this, &CThemeEditor::save);
-    connect(m_delete, &QPushButton::clicked, this, &CThemeEditor::deleteTheme);
-    connect(m_saveAs, &QPushButton::clicked, this, &CThemeEditor::saveAsNew);
+    connect(m_new, &QToolButton::clicked, this, &CThemeEditor::makeNewTheme);
+    connect(m_rename, &QToolButton::clicked, this, &CThemeEditor::renameTheme);
+    connect(m_delete, &QToolButton::clicked, this, &CThemeEditor::deleteTheme);
     connect(m_import, &QPushButton::clicked, this, &CThemeEditor::importThemes);
     connect(m_export, &QPushButton::clicked, this, &CThemeEditor::exportTheme);
     connect(m_cancel, &QPushButton::clicked, this, &QWidget::close);
@@ -219,16 +238,42 @@ void CThemeEditor::tell(const QString &title, const QString &text)
     message.exec();
 }
 
-void CThemeEditor::saveAsNew()
+void CThemeEditor::showFoundPart()
 {
-    ThemeNameDialog ask(tr("Save as New Theme"), tr("Save"), theme_folder::freeName(text_themes::shownName(m_edited.name())), this);
+    ThemePage *current = searched().isEmpty() ? nullptr : currentPage();
+    // A language that was found by its own name keeps its part.
+    if (current == nullptr || hasNameWith(currentSection(), searched()))
+        return;
+    if (const std::optional<ThemePart> part = ThemePage::find(m_edited, m_languages[currentSection()], searched()))
+        current->choose(*part);
+}
+
+void CThemeEditor::renameTheme()
+{
+    const QString before = m_edited.name();
+    ThemeNameDialog ask(tr("Rename Theme"), tr("Rename"), text_themes::shownName(before), this, before);
+    if (ask.exec() != QDialog::Accepted)
+        return;
+    const QString file = theme_folder::fileOf(ask.name());
+    const bool isNew = m_newTheme == before;
+    const bool isRenamed = m_edited.rename(file);
+    if (isNew)
+        m_newTheme = m_edited.name();
+    if (!isRenamed)
+        tell(tr("Rename Theme"), tr("The theme file can't be renamed.\n\n%1").arg(text_themes::ownFile(before)));
+    showThemes();
+}
+
+void CThemeEditor::makeNewTheme()
+{
+    ThemeNameDialog ask(tr("New Theme"), tr("Create"), theme_folder::freeName(text_themes::shownName(m_edited.name())), this);
     if (ask.exec() != QDialog::Accepted)
         return;
     const QString file = theme_folder::fileOf(ask.name());
     if (m_edited.saveAs(file))
         showNewTheme(file);
     else
-        tell(tr("Save as New Theme"), tr("The theme file can't be written. Your changes are still in the window.\n\n%1").arg(text_themes::ownFile(file)));
+        tell(tr("New Theme"), tr("The theme file can't be written. Your changes are still in the window.\n\n%1").arg(text_themes::ownFile(file)));
 }
 
 void CThemeEditor::showNewTheme(const QString &name)
@@ -422,10 +467,8 @@ void CThemeEditor::changeEvent(QEvent *event)
 void CThemeEditor::showTexts()
 {
     setWindowTitle(tr("Chrono Text - Theme Editor"));
-    m_label->setText(tr("Theme to edit:"));
+    m_label->setText(tr("Theme:"));
     m_restoreDefaults->setText(tr("Restore Defaults"));
-    m_delete->setText(tr("Delete Theme"));
-    m_saveAs->setText(tr("Save as New Theme..."));
     m_import->setText(tr("Import..."));
     m_export->setText(tr("Export..."));
     m_newThemeNote->setText(tr("To use this theme, choose it in Preferences > Text area > Theme."));
@@ -433,6 +476,7 @@ void CThemeEditor::showTexts()
     m_cancel->setText(tr("Cancel"));
     setSectionName(0, tr("All languages"));
     showThemes();
+    showButtons();
 }
 
 void CThemeEditor::showThemes()
@@ -454,8 +498,17 @@ void CThemeEditor::showButtons()
 {
     m_save->setEnabled(hasChanges());
     m_restoreDefaults->setEnabled(m_edited.canBeRestored());
-    m_delete->setEnabled(!ThemeChanges::hasDefault(m_edited.name()));
-    m_saveAs->setEnabled(!m_edited.isDamaged());
+    const bool isShipped = ThemeChanges::hasDefault(m_edited.name());
+    m_new->setEnabled(!m_edited.isDamaged());
+    m_rename->setEnabled(!isShipped);
+    m_delete->setEnabled(!isShipped);
+    const auto hint = [](QToolButton *button, const QString &name, const QString &text) {
+        button->setAccessibleName(name);
+        button->setToolTip(text);
+    };
+    hint(m_new, tr("New theme"), m_edited.isDamaged() ? tr("A damaged theme can't be copied") : tr("New theme, a copy of this one"));
+    hint(m_rename, tr("Rename the theme"), isShipped ? tr("This theme came with Chrono Text and can't be renamed") : tr("Rename the theme"));
+    hint(m_delete, tr("Delete the theme"), isShipped ? tr("This theme came with Chrono Text and can't be deleted") : tr("Delete the theme"));
     m_export->setEnabled(!m_edited.isDamaged());
 }
 
@@ -463,6 +516,9 @@ void CThemeEditor::showIcons()
 {
     m_save->setIcon(CWindowLook::icon(QStringLiteral("ok")));
     m_cancel->setIcon(CWindowLook::icon(QStringLiteral("cancel")));
+    m_new->setIcon(CWindowLook::icon(QStringLiteral("add")));
+    m_rename->setIcon(CWindowLook::icon(QStringLiteral("rename")));
+    m_delete->setIcon(CWindowLook::icon(QStringLiteral("remove")));
 }
 
 } // namespace chrono_text

@@ -30,9 +30,10 @@
 class ScintillaEditBase;
 
 // --- Version ------------------------------------------------------------
-// text_styler.h 0.1.61
+// text_styler.h 0.1.62
 
 // --- Version history ----------------------------------------------------
+// v0.1.62: A theme that gets another name
 // v0.1.61: Tells that there are other themes; a theme file from elsewhere can do no harm
 // v0.1.60: The theme that is being edited shows in every tab
 // v0.1.59: Tells that another theme is in use
@@ -84,6 +85,8 @@ public:
     bool isEditing() const { return m_edited.has_value(); }
     // A theme file came, went or was replaced: shows the theme as it is now.
     void readThemesAgain();
+    // A theme file has another name: what used it, uses it on.
+    void renameTheme(const QString &from, const QString &to);
     // The language of the current tab.
     QString currentLanguage() const;
     const AllStyles &allStyles() const;
@@ -110,6 +113,8 @@ signals:
     void editingChanged();
     // There are other themes than before, or other ones are chosen for light or dark mode.
     void themesChanged();
+    // Comes before themesChanged().
+    void themeRenamed(const QString &from, const QString &to);
     void lookChanged();
 
 private:

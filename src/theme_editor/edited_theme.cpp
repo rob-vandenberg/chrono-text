@@ -25,9 +25,10 @@
 #include <QFileInfo>
 
 // --- Version ------------------------------------------------------------
-// edited_theme.cpp 0.1.61
+// edited_theme.cpp 0.1.62
 
 // --- Version history ----------------------------------------------------
+// v0.1.62: Rename
 // v0.1.61: The user's own themes
 // v0.1.60: Initial release
 
@@ -210,6 +211,21 @@ void EditedTheme::openAgain(const QString &name)
     m_changes.revert();
     m_styler.readThemesAgain();
     open(name);
+}
+
+bool EditedTheme::rename(const QString &fileName)
+{
+    const QString before = m_name;
+    if (fileName == before)
+        return true;
+    if (ThemeChanges::hasDefault(before) || !QFile::rename(text_themes::ownFile(before), text_themes::ownFile(fileName)))
+        return false;
+    m_name = fileName;
+    m_changes.rename(before, fileName);
+    renameKeptTheme(m_settings, before, fileName);
+    m_styler.renameTheme(before, fileName);
+    emit changed();
+    return true;
 }
 
 bool EditedTheme::remove()

@@ -27,9 +27,10 @@
 class QSettings;
 
 // --- Version ------------------------------------------------------------
-// edited_theme.h 0.1.61
+// edited_theme.h 0.1.62
 
 // --- Version history ----------------------------------------------------
+// v0.1.62: Rename
 // v0.1.61: The user's own themes
 // v0.1.60: Initial release
 
@@ -89,6 +90,8 @@ public:
     void openAgain(const QString &name);
     // Deletes a theme of the user's own. A mode that used it has its default theme again; the theme in use is edited then.
     bool remove();
+    // Gives a theme of the user's own another file name. Its unsaved changes stay, and who used it uses it on.
+    bool rename(const QString &fileName);
 
 signals:
     void changed();

@@ -328,3 +328,7 @@ clicks what to change. All open tabs show the edited theme live; Cancel undoes e
 
 The user's own themes in the Theme Editor: Save as New Theme, Delete Theme, Import and Export. What a part can never have is no longer shown there. Selected text keeps
 the color of the theme when text was selected in another window, and its text color follows its setting.
+
+## 0.1.62 (15 December 2026)
+
+The Theme Editor has the theme at the top right, with New, Rename and Delete beside it, and its search finds languages by the names of their parts.

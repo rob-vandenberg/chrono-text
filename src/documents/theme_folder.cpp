@@ -27,9 +27,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// theme_folder.cpp 0.1.61
+// theme_folder.cpp 0.1.62
 
 // --- Version history ----------------------------------------------------
+// v0.1.62: A theme that gets another name
 // v0.1.61: Initial release
 
 namespace chrono_text {
@@ -49,7 +50,7 @@ bool hasStyles(const TextTheme &theme)
 
 namespace theme_folder {
 
-NameProblem problemOf(const QString &typed)
+NameProblem problemOf(const QString &typed, const QString &renamed)
 {
     const QString name = typed.trimmed();
     if (name.isEmpty())
@@ -58,7 +59,8 @@ NameProblem problemOf(const QString &typed)
         return NameProblem::NoFileName;
     if (fileOf(name).toUtf8().size() > longestFileName)
         return NameProblem::TooLong;
-    return taken(name).isEmpty() ? NameProblem::None : NameProblem::Taken;
+    const QString other = taken(name);
+    return other.isEmpty() || other == renamed ? NameProblem::None : NameProblem::Taken;
 }
 
 QString fileOf(const QString &typed)

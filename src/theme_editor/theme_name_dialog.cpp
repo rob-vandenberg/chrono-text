@@ -28,9 +28,10 @@
 #include <QVBoxLayout>
 
 // --- Version ------------------------------------------------------------
-// theme_name_dialog.cpp 0.1.61
+// theme_name_dialog.cpp 0.1.62
 
 // --- Version history ----------------------------------------------------
+// v0.1.62: Also for another name of a theme
 // v0.1.61: Initial release
 
 namespace chrono_text {
@@ -41,8 +42,9 @@ constexpr int fieldWidth = 320;
 
 } // namespace
 
-ThemeNameDialog::ThemeNameDialog(const QString &title, const QString &button, const QString &proposed, QWidget *parent)
+ThemeNameDialog::ThemeNameDialog(const QString &title, const QString &button, const QString &proposed, QWidget *parent, const QString &renamed)
     : FixedDialog(parent)
+    , m_renamed(renamed)
     , m_field(new QLineEdit(proposed))
     , m_problem(new QLabel)
 {
@@ -77,7 +79,7 @@ QString ThemeNameDialog::name() const
 
 void ThemeNameDialog::accept()
 {
-    if (theme_folder::problemOf(name()) == theme_folder::NameProblem::None) {
+    if (theme_folder::problemOf(name(), m_renamed) == theme_folder::NameProblem::None) {
         FixedDialog::accept();
         return;
     }
@@ -88,7 +90,7 @@ void ThemeNameDialog::accept()
 
 void ThemeNameDialog::showProblem()
 {
-    switch (theme_folder::problemOf(name())) {
+    switch (theme_folder::problemOf(name(), m_renamed)) {
     case theme_folder::NameProblem::None:
         m_problem->clear();
         break;

@@ -308,7 +308,7 @@
 <context>
     <name>CSectionsWindow</name>
     <message>
-        <location filename="../src/shared/sections_window/c_sections_window.cpp" line="+545"/>
+        <location filename="../src/shared/sections_window/c_sections_window.cpp" line="+564"/>
         <source>Nothing found</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3268,7 +3268,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/settings_pages/colors_page.cpp" line="+73"/>
+        <location filename="../src/settings_pages/colors_page.cpp" line="+82"/>
         <source>Theme</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3536,7 +3536,7 @@
     <message>
         <location line="+1"/>
         <location filename="../src/settings_pages/printing_page.cpp" line="+30"/>
-        <location filename="../src/theme_editor/theme_page.cpp" line="+113"/>
+        <location filename="../src/theme_editor/theme_page.cpp" line="+114"/>
         <source>Size:</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4955,7 +4955,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+201"/>
+        <location line="+227"/>
         <source>%1 (not on this computer)</source>
         <translation type="unfinished"></translation>
     </message>
@@ -7035,7 +7035,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/theme_editor/theme_page.cpp" line="-306"/>
+        <location filename="../src/theme_editor/theme_page.cpp" line="-332"/>
         <source>Same as normal text</source>
         <translation type="unfinished"></translation>
     </message>
@@ -7050,7 +7050,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+160"/>
+        <location line="+186"/>
         <source>This theme file is damaged: %1</source>
         <translation type="unfinished"></translation>
     </message>
@@ -7081,20 +7081,49 @@
 <context>
     <name>chrono_text::CThemeEditor</name>
     <message>
-        <location filename="../src/theme_editor/c_theme_editor.cpp" line="+212"/>
+        <location filename="../src/theme_editor/c_theme_editor.cpp" line="+231"/>
         <source>Theme Editor</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+0"/>
-        <location line="+19"/>
+        <location line="+43"/>
         <source>The theme file can&apos;t be written. Your changes are still in the window.
 
 %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+120"/>
+        <location line="-20"/>
+        <location line="+7"/>
+        <source>Rename Theme</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="-7"/>
+        <source>Rename</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+7"/>
+        <source>The theme file can&apos;t be renamed.
+
+%1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <location line="+7"/>
+        <source>New Theme</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="-7"/>
+        <source>Create</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+127"/>
         <source>Unsaved changes</source>
         <translation type="unfinished"></translation>
     </message>
@@ -7109,14 +7138,13 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-129"/>
-        <location line="+130"/>
-        <location line="+78"/>
+        <location line="+1"/>
+        <location line="+76"/>
         <source>Save</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-371"/>
+        <location line="-406"/>
         <source>Themes (*.xml)</source>
         <translation type="unfinished"></translation>
     </message>
@@ -7127,26 +7155,20 @@
     </message>
     <message>
         <location line="+7"/>
-        <location line="+211"/>
+        <location line="+248"/>
         <location line="+12"/>
         <location line="+42"/>
         <source>Import Themes</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-262"/>
-        <location line="+273"/>
+        <location line="-299"/>
+        <location line="+310"/>
         <source>Export Theme</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-120"/>
-        <location line="+7"/>
-        <source>Save as New Theme</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location line="+13"/>
+        <location line="-100"/>
         <source>Delete the theme &quot;%1&quot;? This can&apos;t be undone.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -7168,12 +7190,11 @@
     </message>
     <message>
         <location line="-9"/>
-        <location line="+177"/>
         <source>Delete Theme</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-168"/>
+        <location line="+9"/>
         <source>The theme file can&apos;t be deleted.
 
 %1</source>
@@ -7261,16 +7282,46 @@
     </message>
     <message>
         <location line="+1"/>
-        <source>Theme to edit:</source>
+        <source>Theme:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+3"/>
-        <source>Save as New Theme...</source>
+        <location line="+39"/>
+        <source>New theme</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>A damaged theme can&apos;t be copied</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>New theme, a copy of this one</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+1"/>
+        <source>Rename the theme</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>This theme came with Chrono Text and can&apos;t be renamed</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Delete the theme</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>This theme came with Chrono Text and can&apos;t be deleted</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="-39"/>
         <source>Import...</source>
         <translation type="unfinished"></translation>
     </message>
@@ -7295,7 +7346,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+10"/>
+        <location line="+11"/>
         <source>%1 (in use now)</source>
         <translation type="unfinished"></translation>
     </message>
@@ -7303,7 +7354,7 @@
 <context>
     <name>chrono_text::ColorsPage</name>
     <message>
-        <location filename="../src/settings_pages/colors_page.cpp" line="+91"/>
+        <location filename="../src/settings_pages/colors_page.cpp" line="+97"/>
         <source>Theme in light mode</source>
         <translation type="unfinished"></translation>
     </message>
@@ -8114,7 +8165,7 @@ Keep this file in editor?</source>
 <context>
     <name>chrono_text::ThemeNameDialog</name>
     <message>
-        <location filename="../src/theme_editor/theme_name_dialog.cpp" line="+50"/>
+        <location filename="../src/theme_editor/theme_name_dialog.cpp" line="+52"/>
         <source>Name of the theme:</source>
         <translation type="unfinished"></translation>
     </message>

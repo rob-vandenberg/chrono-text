@@ -23,9 +23,10 @@
 #include <optional>
 
 // --- Version ------------------------------------------------------------
-// theme_changes.h 0.1.61
+// theme_changes.h 0.1.62
 
 // --- Version history ----------------------------------------------------
+// v0.1.62: A theme that gets another name
 // v0.1.61: The text of a theme with its changes
 // v0.1.60: What the theme was when it was opened or saved
 // v0.1.58: Initial release
@@ -58,6 +59,8 @@ public:
 
     bool hasChanges() const;
     void revert();
+    // The theme has another name; its changes stay.
+    void rename(const QString &from, const QString &to);
     // The text of the theme's file with its changes; empty when the file can't be read or changed.
     std::optional<QByteArray> text(const QString &name);
     // Gives the files that could not be written; their changes stay.

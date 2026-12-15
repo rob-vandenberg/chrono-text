@@ -26,9 +26,10 @@ class QComboBox;
 class QSettings;
 
 // --- Version ------------------------------------------------------------
-// colors_page.h 0.1.61
+// colors_page.h 0.1.62
 
 // --- Version history ----------------------------------------------------
+// v0.1.62: A theme that gets another name
 // v0.1.61: The lists follow the themes there are
 // v0.1.60: Says that the Theme Editor is open
 // v0.0.40: The page Colors, a sub-section of Appearance; the color of selected text
@@ -40,6 +41,8 @@ namespace chrono_text {
 ModeThemes keptModeThemes(const QSettings *settings);
 // A theme that is gone is no longer kept: its mode has its default theme again.
 void forgetTheme(QSettings &settings, const QString &name);
+// A kept theme that has another name now.
+void renameKeptTheme(QSettings &settings, const QString &from, const QString &to);
 
 // Text area › Theme: the themes of the text area.
 class ColorsPage : public SettingsPage

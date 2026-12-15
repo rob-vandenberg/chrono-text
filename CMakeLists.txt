@@ -1,10 +1,11 @@
 cmake_minimum_required(VERSION 3.16)
-project(chrono-text VERSION 0.1.61 LANGUAGES CXX)
+project(chrono-text VERSION 0.1.62 LANGUAGES CXX)
 
 # --- Version ------------------------------------------------------------
-# CMakeLists.txt 0.1.61
+# CMakeLists.txt 0.1.62
 
 # --- Version history ----------------------------------------------------
+# v0.1.62: The theme at the top right of the Theme Editor
 # v0.1.61: The user's own themes
 # v0.1.60: The Theme Editor and its samples
 # v0.1.59: Clearer names in Settings

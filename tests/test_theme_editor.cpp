@@ -47,6 +47,7 @@
 #include <QListWidget>
 #include <QSettings>
 #include <QTemporaryDir>
+#include <QToolButton>
 #include <QTimer>
 #include <QtTest>
 
@@ -54,9 +55,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_theme_editor.cpp 0.1.61
+// test_theme_editor.cpp 0.1.62
 
 // --- Version history ----------------------------------------------------
+// v0.1.62: The theme at the top right, with New, Rename and Delete; the search finds the names of parts
 // v0.1.61: The user's own themes
 // v0.1.60: The Theme Editor (before this version test_styles.cpp)
 // v0.1.59: Edit theme changes the theme in use
@@ -105,6 +107,10 @@ private slots:
     void theFactoryReset();
     void theFactoryResetNamesTheCopies();
     void selectedTextHasItsColors();
+    void theSearchFindsParts();
+    void anotherThemeKeepsThePart();
+    void renaming();
+    void renamingADamagedTheme();
     void saveAsNewTheme();
     void namesThatCannotBeUsed();
     void importingOneTheme();
@@ -856,20 +862,23 @@ void TestThemeEditor::theSidebar()
     QCOMPARE(names, sorted);
     QVERIFY(names.contains("Python"));
     QVERIFY(!names.contains("Search result"));
-    // The search finds names, never what is on a page.
-    window()->searchField()->setText("comments");
-    QCOMPARE(list->count(), 0);
     window()->searchField()->setText("pyth");
-    QCOMPARE(list->count(), 1);
+    QCOMPARE(list->item(0)->text(), QString("Python"));
     QCOMPARE(list->currentItem()->text(), QString("Python"));
     QCOMPARE(heading(), QString("Comments"));
     window()->searchField()->clear();
     QCOMPARE(list->currentItem()->text(), QString("Python"));
-    // Above it the theme to edit, as wide as the list at most; Tab starts there.
-    QVERIFY(window()->themeList()->mapTo(window(), QPoint()).y() < window()->searchField()->y());
-    window()->themeList()->setFocus();
-    QTest::keyClick(window()->themeList(), Qt::Key_Tab);
-    QCOMPARE(window()->focusWidget(), window()->searchField());
+    // Right of it the theme to edit, level with it; it stays when the page scrolls. Tab goes there after the list.
+    const auto middle = [this](const QWidget *each) { return each->mapTo(window(), each->rect().center()); };
+    QVERIFY(std::abs(middle(window()->themeList()).y() - middle(window()->searchField()).y()) <= 1);
+    QVERIFY(middle(window()->themeList()).x() > window()->searchField()->geometry().right());
+    QVERIFY(middle(window()->newButton()).x() > middle(window()->themeList()).x());
+    QVERIFY(middle(window()->renameButton()).x() > middle(window()->newButton()).x());
+    QVERIFY(middle(window()->deleteButton()).x() > middle(window()->renameButton()).x());
+    QVERIFY(!page()->isAncestorOf(window()->themeList()));
+    window()->sectionList()->setFocus();
+    QTest::keyClick(window()->sectionList(), Qt::Key_Tab);
+    QCOMPARE(window()->focusWidget(), window()->themeList());
     // A change in one language stays when another one is opened.
     choose(keywords);
     choose(page()->textColor(), Qt::red);
@@ -994,6 +1003,147 @@ void TestThemeEditor::selectedTextHasItsColors()
     QCOMPARE(tab->send(SCI_GETELEMENTISSET, SC_ELEMENT_SELECTION_SECONDARY_TEXT), 0);
 }
 
+void TestThemeEditor::theSearchFindsParts()
+{
+    write(folder() + "themes/Mine.xml", "<x><LexerStyles><LexerType name=\"python\" desc=\"Python\" ext=\"\"><WordsStyle name=\"NUMBER\" styleID=\"2\" fgColor=\"FF0000\" "
+                                        "bgColor=\"FFFFFF\" fontName=\"\" fontStyle=\"0\" /></LexerType></LexerStyles><GlobalStyles><WidgetStyle name=\"Default Style\" styleID=\"32\" "
+                                        "fgColor=\"000000\" bgColor=\"FFFFFF\" fontName=\"Courier New\" fontStyle=\"0\" fontSize=\"10\" /></GlobalStyles></x>");
+    reopen();
+    const QListWidget *list = window()->sectionList();
+    const auto found = [list] {
+        QStringList names;
+        for (int row = 0; row < list->count(); ++row)
+            names.append(list->item(row)->text());
+        return names;
+    };
+    // A plain name, and the name in the theme file.
+    window()->searchField()->setText("comment");
+    QVERIFY(found().contains("C++"));
+    QVERIFY(found().contains("ADA"));
+    QVERIFY(!found().contains("All languages"));
+    window()->searchField()->setText("preprocessor");
+    QVERIFY(found().contains("C++"));
+    QVERIFY(!found().contains("Python"));
+    window()->showLanguage("cpp");
+    QVERIFY(page()->partList()->currentItem()->text().contains("preprocessor", Qt::CaseInsensitive)
+            || page()->partList()->currentItem()->toolTip().contains("preprocessor", Qt::CaseInsensitive));
+    // Also when the language stays the same.
+    window()->searchField()->setText("number");
+    window()->showLanguage("cpp");
+    QCOMPARE(heading(), QString("Numbers"));
+    window()->searchField()->setText("instruction word");
+    window()->showLanguage("cpp");
+    QCOMPARE(heading(), keywords);
+    // All languages has parts too, but not those of later steps. Words of the sample are not found.
+    window()->searchField()->setText("caret");
+    QCOMPARE(found().first(), QString("All languages"));
+    QVERIFY(heading().contains("caret", Qt::CaseInsensitive));
+    window()->searchField()->setText("Mark 1");
+    QCOMPARE(list->count(), 0);
+    window()->searchField()->setText("too many points");
+    QCOMPARE(list->count(), 0);
+    // A language with the words in its own name goes first, and opens with its comments.
+    window()->searchField()->setText("python");
+    QCOMPARE(found().first(), QString("Python"));
+    QCOMPARE(heading(), QString("Comments"));
+    // Another theme has other parts.
+    window()->searchField()->setText("number");
+    QVERIFY(list->count() > 10);
+    edit("Mine.xml");
+    QTRY_COMPARE(found(), QStringList("Python"));
+    QCOMPARE(heading(), QString("Numbers"));
+}
+
+void TestThemeEditor::anotherThemeKeepsThePart()
+{
+    write(folder() + "themes/Mine.xml", "<x><LexerStyles><LexerType name=\"cpp\" desc=\"C++\" ext=\"\"><WordsStyle name=\"EXTRA\" styleID=\"99\" fgColor=\"FF0000\" "
+                                        "bgColor=\"FFFFFF\" fontName=\"\" fontStyle=\"0\" /></LexerType></LexerStyles><GlobalStyles><WidgetStyle name=\"Default Style\" styleID=\"32\" "
+                                        "fgColor=\"000000\" bgColor=\"FFFFFF\" fontName=\"Courier New\" fontStyle=\"0\" fontSize=\"10\" /></GlobalStyles></x>");
+    reopen();
+    choose("Numbers");
+    edit("Monokai.xml");
+    QCOMPARE(window()->sectionList()->currentItem()->text(), QString("C++"));
+    QCOMPARE(heading(), QString("Numbers"));
+    // A part that only one theme has.
+    edit("Mine.xml");
+    choose("EXTRA");
+    edit("Monokai.xml");
+    QCOMPARE(heading(), QString("Comments"));
+}
+
+void TestThemeEditor::renaming()
+{
+    QVERIFY(!window()->renameButton()->isEnabled());  // a shipped theme
+    QVERIFY(window()->renameButton()->toolTip().contains("can't be renamed"));
+    QVERIFY(window()->deleteButton()->toolTip().contains("can't be deleted"));
+    write(folder() + "themes/Mine.xml", read(":/data/themes/Monokai.xml"));
+    write(folder() + "themes/Other.xml", read(":/data/themes/Monokai.xml"));
+    m_settings->setValue("editor/light-mode-colors", "Mine.xml");
+    m_window->textStyler()->setModeThemes({"Mine.xml", "DarkModeDefault.xml"});
+    reopen();
+    m_preferences->open();
+    const auto *themes = m_preferences->window()->findChild<ColorsPage *>();
+    edit("Mine.xml");
+    choose(keywords);
+    choose(page()->textColor(), Qt::red);
+    const auto problem = [this](const QString &typed) { return name(typed, [this] { window()->renameButton()->click(); }); };
+    QCOMPARE(problem("other"), QString("There is already a theme with this name."));
+    QCOMPARE(problem("Mine"), QString());  // the name it has
+    QVERIFY(QFileInfo::exists(folder() + "themes/Mine.xml"));
+    QCOMPARE(problem("mine"), QString());
+    QVERIFY(QFileInfo::exists(folder() + "themes/mine.xml"));
+    QCOMPARE(problem("Sea"), QString());
+    QVERIFY(QFileInfo::exists(folder() + "themes/Sea.xml"));
+    QVERIFY(!QFileInfo::exists(folder() + "themes/mine.xml"));
+    // It stays in use, and the unsaved change stays.
+    QCOMPARE(window()->themeList()->currentText(), QString("Sea (in use now)"));
+    QCOMPARE(m_window->textStyler()->themeInUse(), QString("Sea.xml"));
+    QCOMPARE(m_settings->value("editor/light-mode-colors").toString(), QString("Sea.xml"));
+    QCOMPARE(themes->lightList()->currentText(), QString("Sea"));
+    QVERIFY(!themes->hasChanges());
+    QVERIFY(window()->hasChanges());
+    QCOMPARE(styled(SCI_STYLEGETFORE, cppWord), red);
+    window()->saveButton()->click();
+    QVERIFY(!window()->hasChanges());
+    QCOMPARE(text_themes::load("Sea.xml").lexer("cpp")->styles[2].foreground, QColor(Qt::red));
+    QVERIFY(!QFileInfo::exists(folder() + "themes/Mine.xml"));
+    // The sentence that says where to choose a new theme stays, also when the file can't be renamed.
+    name("New", [this] { window()->newButton()->click(); });
+    QCOMPARE(problem("Newer"), QString());
+    QCOMPARE(window()->themeList()->currentText(), QString("Newer"));
+    QVERIFY(!window()->newThemeNote()->isHidden());
+    QVERIFY(QFile::remove(folder() + "themes/Newer.xml"));
+    QString told;
+    QTimer::singleShot(0, window(), [&] {
+        auto *ask = qobject_cast<ThemeNameDialog *>(QApplication::activeModalWidget());
+        QVERIFY(ask != nullptr);
+        ask->field()->setText("Newest");
+        QTimer::singleShot(0, window(), [&] {
+            auto *message = qobject_cast<QDialog *>(QApplication::activeModalWidget());
+            for (const QLabel *label : message->findChildren<QLabel *>())
+                told += label->text();
+            message->reject();
+        });
+        ask->okButton()->click();
+    });
+    window()->renameButton()->click();
+    QVERIFY(told.contains(folder() + "themes/Newer.xml"));
+    QCOMPARE(window()->edited().name(), QString("Newer.xml"));
+    QVERIFY(!window()->newThemeNote()->isHidden());
+}
+
+void TestThemeEditor::renamingADamagedTheme()
+{
+    write(folder() + "themes/Mine.xml", "<x");
+    reopen();
+    edit("Mine.xml");
+    QCOMPARE(name("Sea", [this] { window()->renameButton()->click(); }), QString());
+    QCOMPARE(window()->themeList()->currentText(), QString("Sea"));
+    QVERIFY(!page()->damagedNote()->isHidden());
+    QVERIFY(page()->damagedNote()->text().contains("Sea.xml"));
+    QCOMPARE(read(folder() + "themes/Sea.xml"), QByteArray("<x"));
+}
+
 void TestThemeEditor::saveAsNewTheme()
 {
     m_preferences->open();
@@ -1002,7 +1152,7 @@ void TestThemeEditor::saveAsNewTheme()
     QVERIFY(!window()->deleteButton()->isEnabled());  // a shipped theme
     choose(keywords);
     choose(page()->textColor(), Qt::red);
-    QCOMPARE(name("My theme ", [this] { window()->saveAsButton()->click(); }), QString());
+    QCOMPARE(name("My theme ", [this] { window()->newButton()->click(); }), QString());
     // It is the one that is edited now, the tabs show it, and the one it came from is as it was.
     QCOMPARE(window()->themeList()->currentText(), QString("My theme"));
     QCOMPARE(styled(SCI_STYLEGETFORE, cppWord), red);
@@ -1027,7 +1177,7 @@ void TestThemeEditor::saveAsNewTheme()
 
 void TestThemeEditor::namesThatCannotBeUsed()
 {
-    const auto problem = [this](const QString &typed) { return name(typed, [this] { window()->saveAsButton()->click(); }); };
+    const auto problem = [this](const QString &typed) { return name(typed, [this] { window()->newButton()->click(); }); };
     QCOMPARE(problem("  "), QString("Type a name."));
     QCOMPARE(problem("a/b"), QString("A name can't start with a dot or have a / in it."));
     QCOMPARE(problem(".hidden"), QString("A name can't start with a dot or have a / in it."));
@@ -1054,7 +1204,7 @@ void TestThemeEditor::namesThatCannotBeUsed()
             });
             ask->okButton()->click();
         });
-        window()->saveAsButton()->click();
+        window()->newButton()->click();
         QVERIFY(told.contains(folder() + "themes/New.xml"));
         QVERIFY(window()->hasChanges());
         QCOMPARE(styled(SCI_STYLEGETFORE, cppWord), red);
@@ -1247,7 +1397,7 @@ void TestThemeEditor::deletingADamagedTheme()
     reopen();
     edit("Mine.xml");
     QVERIFY(!page()->damagedNote()->isHidden());
-    QVERIFY(!window()->saveAsButton()->isEnabled());
+    QVERIFY(!window()->newButton()->isEnabled());
     QVERIFY(!window()->exportButton()->isEnabled());
     QVERIFY(window()->importButton()->isEnabled());
     answer("Delete Theme", [this] { window()->deleteButton()->click(); });

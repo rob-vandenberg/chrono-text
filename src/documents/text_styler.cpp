@@ -34,9 +34,10 @@
 #include <array>
 
 // --- Version ------------------------------------------------------------
-// text_styler.cpp 0.1.61
+// text_styler.cpp 0.1.62
 
 // --- Version history ----------------------------------------------------
+// v0.1.62: A theme that gets another name
 // v0.1.61: Tells that there are other themes; a theme file from elsewhere can do no harm
 // v0.1.60: The theme that is being edited shows in every tab
 // v0.1.59: Tells that another theme is in use
@@ -392,6 +393,22 @@ void TextStyler::showEdited(const std::optional<QString> &themeName)
 void TextStyler::readThemesAgain()
 {
     setTheme(shownTheme());
+    emit themesChanged();
+}
+
+void TextStyler::renameTheme(const QString &from, const QString &to)
+{
+    for (QString *each : {&m_themes.light, &m_themes.dark}) {
+        if (*each == from)
+            *each = to;
+    }
+    if (m_edited == from)
+        m_edited = to;
+    if (auto changed = m_changed.extract(from); !changed.empty()) {
+        changed.key() = to;
+        m_changed.insert(std::move(changed));
+    }
+    emit themeRenamed(from, to);
     emit themesChanged();
 }
 

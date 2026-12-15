@@ -23,9 +23,10 @@
 #include <optional>
 
 // --- Version ------------------------------------------------------------
-// theme_folder.h 0.1.61
+// theme_folder.h 0.1.62
 
 // --- Version history ----------------------------------------------------
+// v0.1.62: A theme that gets another name
 // v0.1.61: Initial release
 
 namespace chrono_text {
@@ -35,8 +36,8 @@ namespace theme_folder {
 
 enum class NameProblem { None, Empty, NoFileName, TooLong, Taken };
 
-// What is wrong with a name for a new theme, as the user typed it.
-NameProblem problemOf(const QString &typed);
+// What is wrong with a name for a new theme, as the user typed it. `renamed`: the file of the theme that gets it, which may keep its name.
+NameProblem problemOf(const QString &typed, const QString &renamed = {});
 // The file of a new theme with this name, without its folder.
 QString fileOf(const QString &typed);
 // The file of the theme that has this name already, whatever its case; empty when there is none.

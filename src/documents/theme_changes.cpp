@@ -28,9 +28,10 @@
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// theme_changes.cpp 0.1.61
+// theme_changes.cpp 0.1.62
 
 // --- Version history ----------------------------------------------------
+// v0.1.62: A theme that gets another name
 // v0.1.61: The text of a theme with its changes
 // v0.1.60: What the theme was when it was opened or saved
 // v0.1.58: Initial release
@@ -112,6 +113,15 @@ bool ThemeChanges::hasChanged(const Entry &entry)
 bool ThemeChanges::hasChanges() const
 {
     return std::any_of(m_entries.begin(), m_entries.end(), [](const auto &each) { return hasChanged(each.second); });
+}
+
+void ThemeChanges::rename(const QString &from, const QString &to)
+{
+    auto entry = m_entries.extract(from);
+    if (entry.empty())
+        return;
+    entry.key() = to;
+    m_entries.insert(std::move(entry));
 }
 
 void ThemeChanges::revert()

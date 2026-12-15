@@ -28,9 +28,10 @@
 #include <QVBoxLayout>
 
 // --- Version ------------------------------------------------------------
-// colors_page.cpp 0.1.61
+// colors_page.cpp 0.1.62
 
 // --- Version history ----------------------------------------------------
+// v0.1.62: A theme that gets another name
 // v0.1.61: The lists follow the themes there are
 // v0.1.60: Says that the Theme Editor is open
 // v0.1.59: The page is called Theme
@@ -69,6 +70,14 @@ void forgetTheme(QSettings &settings, const QString &name)
     }
 }
 
+void renameKeptTheme(QSettings &settings, const QString &from, const QString &to)
+{
+    for (const QString &key : {lightKey, darkKey}) {
+        if (settings.value(key).toString() == from)
+            settings.setValue(key, to);
+    }
+}
+
 ColorsPage::ColorsPage(TextStyler &styler, QSettings &settings)
     : SettingsPage(QT_TRANSLATE_NOOP("Settings", "Theme"), {QStringLiteral("Style Configurator"), QStringLiteral("Editing 1")})
     , m_styler(styler)
@@ -98,7 +107,13 @@ ColorsPage::ColorsPage(TextStyler &styler, QSettings &settings)
     showTexts();
     use(m_saved, m_savedSelection);
     connect(m_selection, &QCheckBox::toggled, this, &ColorsPage::takeSelection);
-    // The Theme Editor made, imported or deleted one.
+    connect(&m_styler, &TextStyler::themeRenamed, this, [this](const QString &from, const QString &to) {
+        for (QString *each : {&m_saved.light, &m_saved.dark}) {
+            if (*each == from)
+                *each = to;
+        }
+    });
+    // The Theme Editor made, imported, renamed or deleted one.
     connect(&m_styler, &TextStyler::themesChanged, this, [this] {
         const QStringList names = text_themes::names();
         if (!names.contains(m_saved.light))

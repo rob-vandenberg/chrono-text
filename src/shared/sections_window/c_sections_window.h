@@ -24,6 +24,7 @@
 #include <QString>
 #include <QWidget>
 
+#include <functional>
 #include <vector>
 
 class CSearchField;
@@ -36,9 +37,10 @@ class QSettings;
 class QStackedWidget;
 
 // --- Version ------------------------------------------------------------
-// c_sections_window.h 0.1.60
+// c_sections_window.h 0.1.62
 
 // --- Version history ----------------------------------------------------
+// v0.1.62: A row above the page, right of the search field, in place of the one above it; a window can say itself what its search finds
 // v0.1.60: A place above the search field; a search of the names only
 // v0.1.57: The list has room for its scroll bar
 // v0.0.37: The page starts level with the search field
@@ -77,8 +79,10 @@ public:
 
     // Adds a search field above the list, as wide as it; the page starts level with it. Typing leaves the sections that match, opens the first and
     // marks the matching words on its page; it changes nothing else. Emptying the field brings every section back.
-    // With `byNameOnly` it finds the sections by their names alone, never by what is on their pages.
-    void enableSearch(bool byNameOnly = false);
+    // With `finds` the window says itself whether a section has the words, besides in its name: the pages are not searched then, and the sections
+    // whose own name has the words go first.
+    using Finds = std::function<bool(int section, const QString &words)>;
+    void enableSearch(const Finds &finds = {});
     CSearchField *searchField() const;  // null without enableSearch()
     QLabel *nothingFound() const;       // null without enableSearch()
     // Puts the user in the search field, with the words of before selected; the open section stays.
@@ -88,8 +92,10 @@ public:
     // only the list and the search field change the section, by Up, Down, PgUp and PgDn.
     void setKeys(const CSectionKeys::Keys &keys);
 
-    // A column above the search field, for what holds for every section. The list is at least as wide as it.
-    QBoxLayout *aboveList();
+    // A row above the page, right of the search field and level with it, for what holds for every section. It stays when the page scrolls.
+    QBoxLayout *abovePage();
+    // The column that holds the page, as its last part. What is put before it stays too when the page scrolls.
+    QBoxLayout *pageColumn() const;
 
     QBoxLayout *listButtons() const;
     QBoxLayout *pageButtons() const;
@@ -102,6 +108,12 @@ signals:
 protected:
     // The smallest content on the screen at the scaling in use; never larger than the screen has room for.
     virtual QSize smallestContent() const;
+    // Searches again when what can be found has changed; the open section stays when it still has the words.
+    void queueSearch();
+    // The words searched for; empty without a search.
+    QString searched() const;
+    // Whether the words searched for are in the name of the section itself.
+    bool hasNameWith(int section, const QString &words) const;
     void showEvent(QShowEvent *event) override;
     bool eventFilter(QObject *watched, QEvent *event) override;
     // Tab: the search field, the list, the fields of the open page as they stand on the screen, and the buttons.
@@ -118,12 +130,10 @@ private:
     void fitScale();
     void fitSmallest();
     void fitTo(QSize content);
-    // The words searched for; empty without a search.
-    QString searched() const;
     // Whether the list shows the section: always without a search.
     bool isShown(int section) const;
     void search();
-    void queueSearch();
+    void placePage();
     void searchAgain();
     void findSections();
     void openFirstFound();
@@ -144,8 +154,9 @@ private:
     QBoxLayout *m_pageButtons;
     QBoxLayout *m_rightButtons;
     QGridLayout *m_layout;
-    QWidget *m_above = nullptr;  // null until aboveList()
-    bool m_findsByNameOnly = false;
+    QWidget *m_pageArea;
+    QWidget *m_above = nullptr;  // null until abovePage()
+    Finds m_finds;
     CSearchField *m_search = nullptr;
     QLabel *m_nothing = nullptr;
     CSectionKeys *m_keys = nullptr;

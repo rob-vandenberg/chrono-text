@@ -26,3 +26,4 @@ The order in which Chrono Text is built. The owner decides the order and may cha
 | 20 | The system tray icon and sounds, with their settings | Not started |
 | 21 | Markdown support: colors in the text, and a formatted preview beside it | Not started |
 | 22 | Other window fonts, UI color themes, and more than one Chrono Text at the same time | Not started |
+| 23 | Improve YAML support, like Home Assistant | Not started |

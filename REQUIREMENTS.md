@@ -378,9 +378,11 @@ to 4), and the owner's decisions.
    7. The mouse wheel scrolls the page; it changes a number or a list only when that has the keyboard.
    8. Settings › Theme Editor... (right below Preferences..., no default key) opens a window of its own in which themes are changed; on the page Theme one is only
       chosen (the owner, 15 December 2026). Someone who never heard of styles can use it: click what you see, choose a color.
-      1. It stays above the main window, which stays usable, and keeps its size and place. Above the sidebar stands "Theme to edit:", with every theme and "(in use
-         now)" behind the one in use, with which it starts. The sidebar has "All languages" and then the languages in alphabetical order; the search above it finds
-         their names only. It opens at the language of the current tab, or at All languages.
+      1. It stays above the main window, which stays usable, and keeps its size and place. Right of the search field, level with it and always in view, stand "Theme:",
+         the list of every theme with "(in use now)" behind the one in use, with which it starts, and three small buttons with hints: New (+), Rename (pencil) and
+         Delete (x) (the owner, 15 December 2026). Another theme keeps the language and the part that were chosen. The sidebar has "All languages" and then the languages in
+         alphabetical order. The search above it finds a language by its name and by the names of its parts in the theme that is edited, the plain ones and those of the
+         theme file, never by the words of a sample. Languages whose own name has the words go first. A language found by a part opens with that part chosen. It opens at the language of the current tab, or at All languages.
       2. The page of a language has a short sample text of our own, not to be changed, in the theme that is edited, at the size of the text area without its zoom. A
          click chooses the part under the mouse: everything of that part gets a frame, and what is under the mouse a thin one, with its name as a hint. Line numbers,
          selected words, the caret (with a few pixels beside it) and the line with the caret are parts too; any other empty place is "Normal text". With the keyboard
@@ -409,14 +411,16 @@ to 4), and the owner's decisions.
       10. Restore Defaults is for a shipped theme that the user changed, after a question that names it; it shows at once, and the copy goes at Save. Else it is grey.
       11. A damaged theme file of the user is never written over: the page says so with its name, everything is grey, and only Restore Defaults works, when it is a shipped theme. A part that
           the theme has no style for can be chosen; instead of its fields a sentence says so.
-      12. "Save as New Theme..." asks for a name, and proposes the name of the theme with a number. A name that is empty, is no file name, is too long, or is in use
-          already (whatever its case) gets a sentence that says why, and the window stays. The changes go to the new theme, the old one stays as it was. The new
-          theme is the one that is edited then, and is not put in use: under the list stands "To use this theme, choose it in Preferences > Text area > Theme."
-      13. "Delete Theme" deletes a theme of the user's own, damaged or not, after a question that names it; it is grey for a shipped theme. A mode that used it has
+      12. New asks for a name, and proposes the name of the theme with a number. A name that is empty, is no file name, is too long, or is in use
+          already (whatever its case) gets a sentence that says why, and the window stays. The new theme is a copy of the theme as the window shows it, with the changes
+          that are not saved yet; the old one stays as it was saved. The new
+          theme is the one that is edited then, and is not put in use: under the row with the list stands "To use this theme, choose it in Preferences > Text area > Theme."
+      13. Rename and Delete are for a theme of the user's own, damaged or not; for a shipped theme they are grey, with a hint that says why. Rename follows the rules for
+          names of New. A renamed theme stays in use when it was, and keeps its unsaved changes. Delete asks first, with the name of the theme. A mode that used it has
           its default theme again, which the question says. The theme in use is edited then.
       14. "Import..." takes one or more theme files. The name of the file is the name of the theme. Is it in use, then the window asks: Replace, Other Name... or
           Cancel; for a shipped theme it says that Restore Defaults and Delete All Settings bring that one back. One imported theme is the one that is edited then,
-          after the question about unsaved changes, with the same sentence under the list; after several the edited theme stays. A file that can't be read, is larger than 10 MB or is no theme is not
+          after the question about unsaved changes, with the same sentence under the row; after several the edited theme stays. A file that can't be read, is larger than 10 MB or is no theme is not
           imported, and a message names it. A theme holds only colors, fonts and words: it can make nothing run or open.
       15. "Export..." writes the theme as the window shows it, with the changes that are not saved yet, to a file. A damaged theme can't be exported or saved as new.
       16. A theme that comes or goes is at once in the lists of the page Theme and of this window.

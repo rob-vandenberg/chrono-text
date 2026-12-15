@@ -24,11 +24,13 @@
 
 class QComboBox;
 class QPushButton;
+class QToolButton;
 
 // --- Version ------------------------------------------------------------
-// c_theme_editor.h 0.1.61
+// c_theme_editor.h 0.1.62
 
 // --- Version history ----------------------------------------------------
+// v0.1.62: The theme at the top right, with New, Rename and Delete; the search finds the names of parts
 // v0.1.61: The user's own themes: Save as New Theme, Import, Export and Delete Theme
 // v0.1.60: Initial release
 
@@ -62,8 +64,9 @@ public:
     QPushButton *restoreDefaultsButton() const { return m_restoreDefaults; }
     QPushButton *saveButton() const { return m_save; }
     QPushButton *cancelButton() const { return m_cancel; }
-    QPushButton *deleteButton() const { return m_delete; }
-    QPushButton *saveAsButton() const { return m_saveAs; }
+    QToolButton *newButton() const { return m_new; }
+    QToolButton *renameButton() const { return m_rename; }
+    QToolButton *deleteButton() const { return m_delete; }
     QPushButton *importButton() const { return m_import; }
     QPushButton *exportButton() const { return m_export; }
     // Says where a new theme is put in use; hidden else.
@@ -87,7 +90,10 @@ private:
     void showPage();
     void openTheme(int index);
     void restoreDefaults();
-    void saveAsNew();
+    // Chooses the part that the search found.
+    void showFoundPart();
+    void makeNewTheme();
+    void renameTheme();
     void deleteTheme();
     void importThemes();
     // The file an imported theme gets, after a question when its name is taken; empty: not this one.
@@ -111,9 +117,10 @@ private:
     QLabel *m_label;
     QComboBox *m_themes;
     QLabel *m_newThemeNote;
+    QToolButton *m_new;
+    QToolButton *m_rename;
+    QToolButton *m_delete;
     QPushButton *m_restoreDefaults;
-    QPushButton *m_delete;
-    QPushButton *m_saveAs;
     QPushButton *m_save;
     QPushButton *m_cancel;
     QPushButton *m_import;
