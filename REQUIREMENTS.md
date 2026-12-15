@@ -355,7 +355,8 @@ to 4), and the owner's decisions.
       place, whatever the language of the program (the owner, decision 77).
    7. The mouse wheel scrolls the page; it changes a number or a list only when that has the keyboard.
 8. Keyboard shortcuts: every working command with its keys, in the sub-sections File, Edit, Search, View, Encoding,
-   Language (the commands of that menu), Text area, Settings and Other. A sub-section without commands is left out.
+   Language (the commands of that menu), Text area, Settings, Other and Custom (see Custom texts). A sub-section without
+   commands is left out, except Custom.
    Settings has the groups "Settings menu" and "Settings window" (Search settings: F3 and Ctrl+F; Previous section:
    PgUp; Next section: PgDn); Other has the menu Help, the UI scaling and every later menu without a sub-section. Only a
    sub-section with more groups has headings. × removes a key at once; + asks for a key and adds it (Esc cancels, so
@@ -494,6 +495,32 @@ to 4), and the owner's decisions.
    10 MB of text. Count runs beside the program: typing and scrolling go on, and any change or new action stops it.
 8. The background takes at most 50 milliseconds; a match longer than the text around the part in view (16 KB) can be without it.
 9. New text that the encoding of the file can't hold is refused, also when a code such as `\x{416}` makes it.
+
+### Custom texts
+
+The user's own texts, each put in by a key, the menu or a list (roadmap step 4; the owner, 15 December 2026).
+
+1. Settings › Keyboard shortcuts has the sub-section Custom, the last one, always shown. Each text has a row, in the order in which
+   the texts were made: the start of its first line with something in it (at most 40 characters, "..." when there is more), its keys with × and +,
+   and a button that deletes it. A click on the text, or Space on it, opens the window to change it; Add Text under the rows makes one.
+   Everything works at once, and Cancel with Discard brings every text and key back.
+2. It starts with three texts: the warning triangle (U+26A0), the em dash and %date%, with Ctrl+Alt+W, Ctrl+Alt+M and Ctrl+Alt+D. They can be changed and
+   deleted. Restore Defaults puts them back, at the top, and leaves the texts the user made, with their keys. Delete All Settings deletes every text.
+3. The window "Custom text" has a field of several lines in the editor's font (Enter makes a new line, Tab a tab; Shift+Tab and the
+   underlined letters leave it), the words below, each with a help text, the keys of the text, OK and Cancel. A word that is clicked, or chosen with Tab and
+   Enter, comes at the cursor in place of a selection. OK is grey while the text is empty. Cancel changes nothing, keys included.
+4. Variables, filled in when the text is put in: %date% and %time% in the format of Settings › Localization; %date_long% (16 December 2026, or December 16, 2026
+   when the month comes first there) and %weekday% in the language of the program; %filename%, %folder% and %path% of the current file. In a file
+   that was never saved %filename% and %path% give the name of the tab and %folder% nothing.
+5. Positions: <selection> becomes the text that was selected, as often as it occurs; at the first <cursor> the caret ends up, the others
+   disappear. Without <cursor> the caret stands behind the text.
+6. Only these words, exactly as written, are replaced, and what comes in for a word is never searched for words again.
+7. A text comes at every caret, and in every row of a column selection, in place of what is selected there. One Undo takes it out. Its line
+   ends become those of the file. When the encoding of the file doesn't have a character, nothing is put in and the status bar says for 5 seconds:
+   Can't insert this text: the encoding ANSI doesn't have the character "—". In a read-only file the commands are grey.
+8. Edit › Insert has, under a line, Custom Text... (without a default key) and then every text with its key. Custom Text... opens a list of the texts at the
+   caret: the arrows and Enter, a click, or typing the first letters choose one; Esc closes it. Without any text it is grey.
+9. The texts are kept with the settings, exactly as typed.
 
 ### Keys of the text area
 

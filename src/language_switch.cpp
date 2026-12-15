@@ -10,9 +10,10 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// language_switch.cpp 0.0.30
+// language_switch.cpp 0.1.52
 
 // --- Version history ----------------------------------------------------
+// v0.1.52: shownLanguage
 // v0.0.30: Whether a language is carried
 // v0.0.5: Initial release, copied from Chrono IP Scanner
 
@@ -46,16 +47,26 @@ private:
     std::vector<std::function<void()>> m_setters;
 };
 
+QString &shownCode()
+{
+    static QString code = QStringLiteral("en_US");
+    return code;
+}
+
 } // namespace
+
+QString shownLanguage()
+{
+    return shownCode();
+}
 
 void showLanguage(const QString &code)
 {
     static QTranslator program;
     static QTranslator qtTexts;
-    static QString shown = QStringLiteral("en_US");
-    if (code == shown)
+    if (code == shownCode())
         return;
-    shown = code;
+    shownCode() = code;
     QApplication::removeTranslator(&qtTexts);
     QApplication::removeTranslator(&program);
     // US English needs nothing above the file setUpApplication installed. A language whose file is missing shows

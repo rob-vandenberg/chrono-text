@@ -18,6 +18,7 @@
 
 #include "documents/encodings.h"
 
+#include <QRegularExpression>
 #include <QStringDecoder>
 #include <QStringEncoder>
 
@@ -29,9 +30,10 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// encodings.cpp 0.1.49
+// encodings.cpp 0.1.52
 
 // --- Version history ----------------------------------------------------
+// v0.1.52: The short name of an encoding
 // v0.1.49: Whether an encoding can hold a text
 // v0.0.14: Initial release
 
@@ -255,6 +257,12 @@ QByteArray fromUtf8(const QByteArray &text, const QString &encoding)
         return utf8ToOem720(text);
     const QByteArray name = iconvName(encoding);
     return name.isEmpty() ? text : convert(text, "UTF-8", name.constData());
+}
+
+QString shortName(const QString &encoding)
+{
+    static const QRegularExpression explanation(QStringLiteral(" (:|\\().*$"));
+    return QString(encoding).remove(explanation);
 }
 
 bool canHold(const QByteArray &text, const QString &encoding)

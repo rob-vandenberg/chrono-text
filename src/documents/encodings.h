@@ -23,9 +23,10 @@
 #include <QStringList>
 
 // --- Version ------------------------------------------------------------
-// encodings.h 0.1.49
+// encodings.h 0.1.52
 
 // --- Version history ----------------------------------------------------
+// v0.1.52: The short name of an encoding
 // v0.1.49: Whether an encoding can hold a text
 // v0.0.14: Initial release
 
@@ -57,6 +58,8 @@ QByteArray byteOrderMark(const QString &encoding);
 QByteArray toUtf8(const QByteArray &bytes, const QString &encoding);
 // The file's bytes for the text, BOM included. A character the encoding cannot hold becomes "?".
 QByteArray fromUtf8(const QByteArray &text, const QString &encoding);
+// The name without the explanation some have: "OEM 860 : Portuguese", "Big5 (Traditional)".
+QString shortName(const QString &encoding);
 // Whether every character of the UTF-8 text can be written in the encoding.
 bool canHold(const QByteArray &text, const QString &encoding);
 

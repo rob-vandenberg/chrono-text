@@ -166,3 +166,9 @@ C++20, Qt 6 Widgets, built with CMake.
     it also stopped ordinary searches in large files. A stopped search throws `text_search::TakesTooLong`, which `Finder` turns into
     a message. `text_replace::replaceAllMatches` collects every match with its new text first and changes the text only then.
     `MatchCounter` counts in a thread of its own, in a copy of the text, because a search of the library can't be interrupted and continued.
+47. Custom texts stand in `src/custom_texts/`. `CustomTexts` holds the list in use, each text with a hidden id and its `QAction`, and keeps it in the
+    settings array `custom-texts`. `text_words` fills in the words in one pass. `CustomTextInserter` puts a text in with
+    `column_editing::replaceEachSelection`, keeps the items of Edit › Insert in step and opens `CustomTextList`. `CustomTextDialog` is the
+    window. `KeyboardCommands` makes every text a command with the id `Custom text/<id>`, so that keys work for it as for all.
+    The shared `CKeyboardShortcutsSection` knows nothing of texts: a program that gives `CShortcutProgram::ownSubSection()` a name has a last sub-section
+    whose actions the user makes himself, and which is shown without actions too.

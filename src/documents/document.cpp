@@ -28,9 +28,10 @@
 #include <QUuid>
 
 // --- Version ------------------------------------------------------------
-// document.cpp 0.0.31
+// document.cpp 0.1.52
 
 // --- Version history ----------------------------------------------------
+// v0.1.52: mayChange
 // v0.0.31: The text area follows the keys in use
 // v0.0.24: Column selections and several carets
 // v0.0.23: Setting the line ending
@@ -135,6 +136,11 @@ bool Document::isReadOnlyOnDisk() const
         return false;
     const QFileInfo file(m_path);
     return file.exists() && !file.isWritable();
+}
+
+bool Document::mayChange() const
+{
+    return !isReadOnlyOnDisk() && m_textArea->send(SCI_GETREADONLY) == 0;
 }
 
 QByteArray Document::bytes() const

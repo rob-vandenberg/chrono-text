@@ -17,6 +17,7 @@
 
 #pragma once
 
+#include "shared/localization/c_localization.h"
 #include "shared/sections_window/c_section_keys.h"
 #include "shared/sections_window/pages/c_keyboard_shortcuts_section.h"
 
@@ -32,14 +33,17 @@ class QMenuBar;
 class QSettings;
 
 // --- Version ------------------------------------------------------------
-// keyboard_commands.h 0.0.37
+// keyboard_commands.h 0.1.52
 
 // --- Version history ----------------------------------------------------
+// v0.1.52: Custom texts
 // v0.0.37: The UI scaling works in both windows; the menu "?" is named Help
 // v0.0.36: The sub-sections, and the commands of the Settings window
 // v0.0.31: Initial release
 
 namespace chrono_text {
+
+class CustomTexts;
 
 // Marks a menu item as working: it can have a key. `source` is its untranslated text, unless it has it already.
 void markWorking(QAction *action, const QString &source = QString());
@@ -53,7 +57,8 @@ class KeyboardCommands : public QObject, public CShortcutProgram
     Q_OBJECT
 
 public:
-    KeyboardCommands(QMenuBar *menuBar, const QList<QAction *> &scaleActions, QSettings *settings);
+    // The custom texts are commands too, in the sub-section Custom.
+    KeyboardCommands(QMenuBar *menuBar, const QList<QAction *> &scaleActions, CustomTexts *texts, QSettings *settings);
 
     QList<Action> actions() const override;
     QList<QKeySequence> keys(const QString &id) const override;
@@ -65,6 +70,16 @@ public:
     bool isReserved(const QString &id, const QKeySequence &key) const override;
     bool isSameKey(const QKeySequence &a, const QKeySequence &b) const override;
     bool mayShareKey(const QString &a, const QString &b) const override;
+
+    OwnSubSection ownSubSection() const override;
+    bool editOwn(QWidget *parent, const QString &id) override;
+    void removeOwn(const QString &id) override;
+    QVariant ownActions() const override;
+    void setOwnActions(const QVariant &actions) override;
+    QVariant defaultOwnActions() const override;
+
+    // How the window of a custom text writes its examples.
+    void setLocalization(const CLocalization &localization) { m_localization = localization; }
 
     // What the Settings window works with.
     CSectionKeys::Keys settingsWindowKeys() const;
@@ -102,13 +117,17 @@ private:
 
     void collect(QMenu *menu, QList<QMenu *> menus, const QString &path);
     void add(Entry entry);
+    void takeTexts();
+    void sortEntries();
     bool isReserved(const Entry &entry, const QKeySequence &key) const;
     void load();
     void apply();
     const Entry *find(const QString &id) const;
 
     QMenuBar *m_menuBar;
+    CustomTexts *m_texts;
     QSettings *m_settings;
+    CLocalization m_localization;
     std::vector<Entry> m_entries;
     QHash<QString, std::size_t> m_byId;
     std::vector<Unbuilt> m_unbuilt;  // greyed items, whose key is only shown

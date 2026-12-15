@@ -1,10 +1,11 @@
 cmake_minimum_required(VERSION 3.16)
-project(chrono-text VERSION 0.1.51 LANGUAGES CXX)
+project(chrono-text VERSION 0.1.52 LANGUAGES CXX)
 
 # --- Version ------------------------------------------------------------
-# CMakeLists.txt 0.1.51
+# CMakeLists.txt 0.1.52
 
 # --- Version history ----------------------------------------------------
+# v0.1.52: Custom texts; test_custom_texts
 # v0.1.51: The version only
 # v0.1.50: Regular expressions, with Boost.Regex from third_party
 # v0.1.49: Replace
@@ -148,6 +149,11 @@ add_library(chrono_text_core STATIC
     src/shared/sections_window/pages/c_key_question.cpp
     src/shared/sections_window/pages/c_keyboard_shortcuts_section.cpp
     src/keyboard_commands.cpp
+    src/custom_texts/custom_text_dialog.cpp
+    src/custom_texts/custom_text_inserter.cpp
+    src/custom_texts/custom_text_list.cpp
+    src/custom_texts/custom_texts.cpp
+    src/custom_texts/text_words.cpp
     src/menu_bar_keys.cpp
     src/shared/localization/c_localization.cpp
     src/shared/sections_window/pages/c_localization_section.cpp
@@ -423,3 +429,9 @@ target_compile_options(test_regular_expressions PRIVATE -Wall -Wextra -Wpedantic
 target_link_libraries(test_regular_expressions PRIVATE chrono_text_core Qt6::Test)
 add_test(NAME test_regular_expressions COMMAND test_regular_expressions)
 set_tests_properties(test_regular_expressions PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_QPA_PLATFORM=offscreen:size=1920x1080")
+
+add_executable(test_custom_texts tests/test_custom_texts.cpp)
+target_compile_options(test_custom_texts PRIVATE -Wall -Wextra -Wpedantic)
+target_link_libraries(test_custom_texts PRIVATE chrono_text_core Qt6::Test)
+add_test(NAME test_custom_texts COMMAND test_custom_texts)
+set_tests_properties(test_custom_texts PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_QPA_PLATFORM=offscreen:size=1920x1080")

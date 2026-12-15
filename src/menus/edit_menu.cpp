@@ -1,9 +1,10 @@
 #include "menus.h"
 
 // --- Version ------------------------------------------------------------
-// edit_menu.cpp 0.0.31
+// edit_menu.cpp 0.1.52
 
 // --- Version history ----------------------------------------------------
+// v0.1.52: Custom Text...
 // v0.0.31: Undo and Redo have their second key here
 // v0.0.26: Column Editor... has its command
 // v0.0.25: Begin/End Select, in Column Mode, and Column Mode... have their commands
@@ -29,6 +30,8 @@ const MenuDefinition &editMenu()
         {1, QT_TRANSLATE_NOOP("Menu", "Date Time (short)")},
         {1, QT_TRANSLATE_NOOP("Menu", "Date Time (long)")},
         {1, QT_TRANSLATE_NOOP("Menu", "Date Time (customized)")},
+        {1, menuSeparator},
+        {1, QT_TRANSLATE_NOOP("Menu", "Custom Text..."), "", Command::CustomText},  // the texts themselves come behind it
         {0, QT_TRANSLATE_NOOP("Menu", "Cop&y to Clipboard")},
         {1, QT_TRANSLATE_NOOP("Menu", "Copy Current Full File path")},
         {1, QT_TRANSLATE_NOOP("Menu", "Copy Current Filename")},

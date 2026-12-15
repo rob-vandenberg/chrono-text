@@ -1,6 +1,6 @@
 # Status of Chrono Text
 
-Version 0.1.51: the window holds documents in tabs, each with a text area that has the reference program's default
+Version 0.1.52: the window holds documents in tabs, each with a text area that has the reference program's default
 keys. New, Open, the saves and the closes of the File menu work, with their questions; the title shows the file's
 full path. The File menu keeps the recent files list, files changed or deleted by another program are noticed, and
 files given at start (or to a second start) open in tabs. Exit keeps every tab, unsaved changes included, for the
@@ -14,6 +14,8 @@ A right click on the status bar chooses which of its fields show; a left click o
 Search › Replace... replaces one match, all, or all in every tab, each with Undo.
 Search › Find... finds and counts text, with options, and shows all matches; Find Next and Find Previous work without its
 window too. Settings › Search chooses how it starts. Regular expressions work in both.
+Custom texts, with variables such as the date, come in by a key, by Edit › Insert or from a list at the caret; they are made in
+Settings › Keyboard shortcuts › Custom.
 Every menu text can be translated and changes at once with the language; only US English is carried yet.
 The window and menus use the Chrono palette (Light, Dark, Follow the system), Noto Sans 10pt and the UI scaling.
 The window remembers its size and place, and only one Chrono Text runs per person.

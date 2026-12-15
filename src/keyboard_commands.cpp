@@ -17,6 +17,8 @@
 
 #include "keyboard_commands.h"
 
+#include "custom_texts/custom_text_dialog.h"
+#include "custom_texts/custom_texts.h"
 #include "text_area_keys.h"
 
 #include <QAction>
@@ -31,9 +33,10 @@
 #include <tuple>
 
 // --- Version ------------------------------------------------------------
-// keyboard_commands.cpp 0.0.37
+// keyboard_commands.cpp 0.1.52
 
 // --- Version history ----------------------------------------------------
+// v0.1.52: Custom texts
 // v0.0.37: The UI scaling works in both windows
 // v0.0.36: The sub-sections, and the commands of the Settings window
 // v0.0.31: Initial release
@@ -55,9 +58,10 @@ QString plain(QString text)
 // The menus with a sub-section of their own, by their untranslated names; then come the other sub-sections.
 const QStringList menuPlaces{QStringLiteral("File"), QStringLiteral("Edit"), QStringLiteral("Search"),
                              QStringLiteral("View"), QStringLiteral("Encoding"), QStringLiteral("Language")};
-enum OtherPlace { TextAreaPlace = 6, SettingsPlace, RemainingPlace };
+enum OtherPlace { TextAreaPlace = 6, SettingsPlace, RemainingPlace, CustomPlace };
 
 const QString settingsMenuName = QStringLiteral("Settings");
+const QString customGroup = QStringLiteral("Custom text/");
 const QString scalingGroup = QStringLiteral("UI scaling/");
 const QString searchSettings = QStringLiteral("Settings window/Search settings");
 const QString previousSection = QStringLiteral("Settings window/Previous section");
@@ -105,9 +109,10 @@ void markWorking(QAction *action, const QString &source)
         action->setData(source);
 }
 
-KeyboardCommands::KeyboardCommands(QMenuBar *menuBar, const QList<QAction *> &scaleActions, QSettings *settings)
+KeyboardCommands::KeyboardCommands(QMenuBar *menuBar, const QList<QAction *> &scaleActions, CustomTexts *texts, QSettings *settings)
     : QObject(menuBar)
     , m_menuBar(menuBar)
+    , m_texts(texts)
     , m_settings(settings)
 {
     for (const QAction *top : menuBar->actions()) {
@@ -146,10 +151,48 @@ KeyboardCommands::KeyboardCommands(QMenuBar *menuBar, const QList<QAction *> &sc
         entry.place = TextAreaPlace;
         add(entry);
     }
+    for (const CustomText &text : m_texts->all()) {
+        Entry entry;
+        entry.id = customGroup + text.id;
+        entry.action = m_texts->action(text.id);
+        entry.defaults = CustomTexts::defaultKeys(text.id);
+        entry.place = CustomPlace;
+        add(entry);
+    }
+    sortEntries();
+    load();
+    connect(m_texts, &CustomTexts::changed, this, &KeyboardCommands::takeTexts);
+}
+
+void KeyboardCommands::sortEntries()
+{
     std::stable_sort(m_entries.begin(), m_entries.end(), [](const Entry &a, const Entry &b) { return a.place < b.place; });
+    m_byId.clear();
     for (std::size_t index = 0; index < m_entries.size(); ++index)
         m_byId.insert(m_entries[index].id, index);
-    load();
+}
+
+void KeyboardCommands::takeTexts()
+{
+    const Keys before = [this] {
+        Keys keys;
+        for (const Entry &entry : m_entries)
+            keys.insert(entry.id, entry.keys);
+        return keys;
+    }();
+    std::erase_if(m_entries, [](const Entry &entry) { return entry.place == CustomPlace; });
+    for (const CustomText &text : m_texts->all()) {
+        Entry entry;
+        entry.id = customGroup + text.id;
+        entry.action = m_texts->action(text.id);
+        entry.defaults = CustomTexts::defaultKeys(text.id);
+        entry.place = CustomPlace;
+        add(entry);
+        // A new one gets its keys later, when it is sure that no other command has them.
+        m_entries.back().keys = before.value(entry.id);
+    }
+    sortEntries();
+    apply();
 }
 
 QList<CShortcutProgram::Action> KeyboardCommands::actions() const
@@ -158,6 +201,11 @@ QList<CShortcutProgram::Action> KeyboardCommands::actions() const
     for (const Entry &entry : m_entries) {
         if (!entry.isInMainWindow) {
             all.append({entry.id, tr("Settings window"), tr(entry.name), tr("Settings")});
+            continue;
+        }
+        if (entry.place == CustomPlace) {
+            const QString name = CustomTexts::name(m_texts->text(entry.id.sliced(customGroup.size())));
+            all.append({entry.id, tr("Custom"), name, tr("Custom")});
             continue;
         }
         if (entry.menus.isEmpty()) {
@@ -189,7 +237,10 @@ QList<QKeySequence> KeyboardCommands::keys(const QString &id) const
 QList<QKeySequence> KeyboardCommands::defaultKeys(const QString &id) const
 {
     const Entry *entry = find(id);
-    return entry == nullptr ? QList<QKeySequence>() : entry->defaults;
+    if (entry == nullptr)
+        return {};
+    // The keys of a text the user made are his own: Restore Defaults leaves them.
+    return entry->place == CustomPlace && entry->defaults.isEmpty() ? entry->keys : entry->defaults;
 }
 
 void KeyboardCommands::setKeys(const Keys &keys)
@@ -205,6 +256,7 @@ void KeyboardCommands::saveKeys()
 {
     if (m_settings == nullptr)
         return;
+    m_texts->save(*m_settings);
     m_settings->remove(settingsGroup.chopped(1));
     // Only what differs from the default, so a default that changes later reaches everyone who left it.
     for (const Entry &entry : m_entries) {
@@ -248,6 +300,60 @@ bool KeyboardCommands::mayShareKey(const QString &a, const QString &b) const
     const Entry *second = find(b);
     return first != nullptr && second != nullptr && !(first->isInMainWindow && second->isInMainWindow)
            && !(first->isInSettingsWindow && second->isInSettingsWindow);
+}
+
+CShortcutProgram::OwnSubSection KeyboardCommands::ownSubSection() const
+{
+    return {tr("Custom"), tr("Add Text"), tr("Change this text"), tr("Delete this text")};
+}
+
+bool KeyboardCommands::editOwn(QWidget *parent, const QString &id)
+{
+    const QString own = id.isEmpty() ? customGroup + CustomTexts::newId() : id;
+    const QString textId = own.sliced(customGroup.size());
+    CustomTextDialog dialog(*this, own, m_texts->text(textId), m_localization, parent);
+    if (dialog.exec() != QDialog::Accepted)
+        return false;
+    m_texts->set({textId, dialog.text()});
+    setKeys(dialog.keys());
+    return true;
+}
+
+void KeyboardCommands::removeOwn(const QString &id)
+{
+    m_texts->remove(id.sliced(customGroup.size()));
+}
+
+namespace {
+
+QVariant packed(const QList<CustomText> &texts)
+{
+    QVariantList all;
+    for (const CustomText &text : texts)
+        all.append(QStringList{text.id, text.text});
+    return all;
+}
+
+} // namespace
+
+QVariant KeyboardCommands::ownActions() const
+{
+    return packed(m_texts->all());
+}
+
+void KeyboardCommands::setOwnActions(const QVariant &actions)
+{
+    QList<CustomText> texts;
+    for (const QVariant &each : actions.toList()) {
+        const QStringList text = each.toStringList();
+        texts.append({text.value(0), text.value(1)});
+    }
+    m_texts->setAll(texts);
+}
+
+QVariant KeyboardCommands::defaultOwnActions() const
+{
+    return packed(m_texts->withDefaults());
 }
 
 CSectionKeys::Keys KeyboardCommands::settingsWindowKeys() const
@@ -364,7 +470,16 @@ void KeyboardCommands::apply()
 const KeyboardCommands::Entry *KeyboardCommands::find(const QString &id) const
 {
     const auto found = m_byId.constFind(id);
-    return found == m_byId.cend() ? nullptr : &m_entries[found.value()];
+    if (found != m_byId.cend())
+        return &m_entries[found.value()];
+    // A text that is still being made already follows the rules of the others.
+    static const Entry newText = [] {
+        Entry entry;
+        entry.id = customGroup;
+        entry.place = CustomPlace;
+        return entry;
+    }();
+    return id.startsWith(customGroup) ? &newText : nullptr;
 }
 
 } // namespace chrono_text

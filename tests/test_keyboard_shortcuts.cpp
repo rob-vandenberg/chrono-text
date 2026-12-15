@@ -39,9 +39,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_keyboard_shortcuts.cpp 0.1.49
+// test_keyboard_shortcuts.cpp 0.1.52
 
 // --- Version history ----------------------------------------------------
+// v0.1.52: The sub-section Custom
 // v0.1.49: Replace... is in the list
 // v0.1.45: The commands of the Search menu
 // v0.0.37: The menu Help
@@ -173,8 +174,8 @@ void TestKeyboardShortcuts::everyWorkingCommandIsInTheListOnce()
         if (subSections.isEmpty() || subSections.last() != action.subSection)
             subSections << action.subSection;
     }
-    QCOMPARE(subSections, QStringList({"File", "Edit", "Search", "View", "Encoding", "Language", "Text area", "Settings", "Other"}));
-    QCOMPARE(groups, QStringList({"File", "Edit", "Search", "View", "Encoding", "Language", "Text area", "Settings menu", "Settings window", "Help", "UI scaling"}));
+    QCOMPARE(subSections, QStringList({"File", "Edit", "Search", "View", "Encoding", "Language", "Text area", "Settings", "Other", "Custom"}));
+    QCOMPARE(groups, QStringList({"File", "Edit", "Search", "View", "Encoding", "Language", "Text area", "Settings menu", "Settings window", "Help", "UI scaling", "Custom"}));
     QCOMPARE(names.value(save), QString("Save"));
     QCOMPARE(names.value("Edit/Convert Case to/UPPERCASE"), QString::fromUtf8("Convert Case to › UPPERCASE"));
     QCOMPARE(names.value(duplicate), QString("Duplicate the selection or the line"));

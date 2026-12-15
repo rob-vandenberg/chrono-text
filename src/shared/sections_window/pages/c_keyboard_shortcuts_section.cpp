@@ -32,9 +32,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// c_keyboard_shortcuts_section.cpp 0.0.36
+// c_keyboard_shortcuts_section.cpp 0.1.52
 
 // --- Version history ----------------------------------------------------
+// v0.1.52: A sub-section whose rows the user makes himself
 // v0.0.36: Sub-sections; Restore Defaults asks for a key of another sub-section
 // v0.0.34: A search finds the commands by their names and their keys
 // v0.0.31: Initial release
@@ -46,8 +47,18 @@ constexpr int keyToButtons = 24;
 constexpr int betweenButtons = 6;
 constexpr int betweenRows = 6;
 constexpr int buttonSide = 24;
+constexpr int deleteIcon = 14;
+constexpr int besideText = 7;
 
-enum Column { NameColumn, KeyColumn, RemoveColumn, AddColumn };
+enum Column { NameColumn, KeyColumn, RemoveColumn, AddColumn, DeleteColumn };
+
+QPushButton *button(const QString &text)
+{
+    auto *made = new QPushButton(text);
+    made->setAutoDefault(false);
+    CPageSearch::leaveOut(made);
+    return made;
+}
 
 } // namespace
 
@@ -55,7 +66,7 @@ enum Column { NameColumn, KeyColumn, RemoveColumn, AddColumn };
 class CKeyboardShortcutsSection::Row : public QWidget
 {
 public:
-    Row(CKeyboardShortcutsSection &section, QString id)
+    Row(CKeyboardShortcutsSection &section, QString id, bool isOwn)
         : m_section(section)
         , m_id(std::move(id))
         , m_grid(new QGridLayout(this))
@@ -74,11 +85,28 @@ public:
         // The place of the missing button, so that "no key" stands under the keys.
         m_grid->addWidget(m_noRemove, 0, RemoveColumn, Qt::AlignTop);
         m_grid->addWidget(m_add, 0, AddColumn, Qt::AlignTop);
-        connect(m_add, &QPushButton::clicked, &m_section, [this] { m_section.askKey(m_id); });
+        connect(m_add, &QPushButton::clicked, &m_section, [this] {
+            const CShortcutProgram::Action action{m_id, {}, m_text};
+            CShortcutProgram::Keys changes;
+            askKey(m_section.m_program, action, changes, m_section.window());
+            if (changes.isEmpty())
+                return;
+            m_section.use(changes);
+            emit m_section.changed();
+        });
+        if (isOwn)
+            addOwnButtons();
     }
 
     const QString &id() const { return m_id; }
-    QString name() const { return m_name->text(); }
+    QPushButton *changeButton() const { return m_change; }
+    QPushButton *deleteButton() const { return m_delete; }
+    void setHelp(const CShortcutProgram::OwnSubSection &texts)
+    {
+        m_change->setToolTip(texts.change);
+        m_delete->setToolTip(texts.remove);
+        m_delete->setAccessibleName(texts.remove);
+    }
     QPushButton *addButton() const { return m_add; }
     QPushButton *removeButton(int index) const
     {
@@ -87,7 +115,11 @@ public:
 
     void setTexts(const QString &name, const QString &noKey)
     {
-        m_name->setText(name);
+        m_text = name;
+        if (m_change != nullptr)
+            m_change->setText(QString(name).replace(QLatin1Char('&'), QStringLiteral("&&")));
+        else
+            m_name->setText(name);
         m_noKey->setText(noKey);
     }
 
@@ -129,8 +161,10 @@ public:
         // A long name wraps beside all the keys of its action, its first line level with the first key. Where it is
         // higher than the keys, the room goes below the last key.
         const int lines = std::max(1, static_cast<int>(count));
-        m_grid->removeWidget(m_name);
-        m_grid->addWidget(m_name, 0, NameColumn, lines, 1, Qt::AlignTop);
+        if (m_change == nullptr) {
+            m_grid->removeWidget(m_name);
+            m_grid->addWidget(m_name, 0, NameColumn, lines, 1, Qt::AlignTop);
+        }
         for (int line = 0; line < m_grid->rowCount(); ++line)
             m_grid->setRowStretch(line, line == lines - 1 ? 1 : 0);
         fit();
@@ -163,18 +197,44 @@ private:
         QPushButton *remove;
     };
 
-    static QPushButton *button(const QString &text)
+    // Light and dark have their own.
+    void changeEvent(QEvent *event) override
     {
-        auto *made = new QPushButton(text);
-        made->setAutoDefault(false);
-        CPageSearch::leaveOut(made);
-        return made;
+        QWidget::changeEvent(event);
+        if (event->type() == QEvent::PaletteChange && m_delete != nullptr)
+            showIcon();
+    }
+
+    void showIcon() { m_delete->setIcon(CWindowLook::icon(QStringLiteral("delete"))); }
+
+    // The name becomes a button that opens the action; the search finds its words.
+    void addOwnButtons()
+    {
+        m_name->hide();
+        m_change = new QPushButton;
+        m_change->setAutoDefault(false);
+        m_change->setFlat(true);
+        m_change->setCursor(Qt::PointingHandCursor);
+        m_delete = button(QString());
+        m_grid->addWidget(m_change, 0, NameColumn, Qt::AlignTop | Qt::AlignLeft);
+        m_grid->addWidget(m_delete, 0, DeleteColumn, Qt::AlignTop);
+        connect(m_change, &QPushButton::clicked, &m_section, [this] { m_section.edit(m_id); });
+        connect(m_delete, &QPushButton::clicked, &m_section, [this] { m_section.removeAction(m_id); });
     }
 
     void fit()
     {
         const int side = CWindowLook::scaledSize(buttonSide);
         m_add->setFixedSize(side, side);
+        if (m_change != nullptr) {
+            // As wide as its text, which so stands at the left as every other name.
+            const int width = m_change->fontMetrics().size(Qt::TextShowMnemonic, m_change->text()).width();
+            m_change->setFixedSize(width + 2 * CWindowLook::scaledSize(besideText), side);
+            m_delete->setFixedSize(side, side);
+            showIcon();
+            const int icon = CWindowLook::scaledSize(deleteIcon);
+            m_delete->setIconSize({icon, icon});
+        }
         m_noKey->setFixedHeight(side);
         m_noRemove->setFixedSize(side, side);
         for (const KeyLine &line : m_keys) {
@@ -192,7 +252,10 @@ private:
     CKeyboardShortcutsSection &m_section;
     QString m_id;
     QGridLayout *m_grid;
+    QString m_text;  // the name as the program gives it
     QLabel *m_name;
+    QPushButton *m_change = nullptr;  // in the place of the name
+    QPushButton *m_delete = nullptr;
     QLabel *m_noKey;
     QWidget *m_noRemove;
     QPushButton *m_add;
@@ -206,12 +269,15 @@ void CKeyboardShortcutsSection::addTo(CSettingsWindow &window, CShortcutProgram 
         QStringList ids;
     };
     std::vector<SubSection> division;
+    const QString own = program.ownSubSection().name;
     for (const CShortcutProgram::Action &action : program.actions()) {
+        if (!own.isEmpty() && action.subSection == own)
+            continue;
         if (division.empty() || division.back().name != action.subSection)
             division.push_back({action.subSection, {}});
         division.back().ids.append(action.id);
     }
-    if (division.empty() || (division.size() == 1 && division.front().name.isEmpty())) {
+    if (own.isEmpty() && (division.empty() || (division.size() == 1 && division.front().name.isEmpty()))) {
         window.addSection(new CKeyboardShortcutsSection(program));
         return;
     }
@@ -219,6 +285,10 @@ void CKeyboardShortcutsSection::addTo(CSettingsWindow &window, CShortcutProgram 
     std::vector<CKeyboardShortcutsSection *> all;
     for (const SubSection &each : division) {
         all.push_back(new CKeyboardShortcutsSection(program, each.ids));
+        window.addSection(all.back(), parentSection);
+    }
+    if (!own.isEmpty()) {
+        all.push_back(new CKeyboardShortcutsSection(program, {}, Kind::Own, nullptr));
         window.addSection(all.back(), parentSection);
     }
     // One sub-section can take a key from another, which then shows that it lost it.
@@ -231,35 +301,37 @@ void CKeyboardShortcutsSection::addTo(CSettingsWindow &window, CShortcutProgram 
 }
 
 CKeyboardShortcutsSection::CKeyboardShortcutsSection(CShortcutProgram &program, QWidget *parent)
-    : CKeyboardShortcutsSection(program, {}, true, parent)
+    : CKeyboardShortcutsSection(program, {}, Kind::Whole, parent)
 {
 }
 
 CKeyboardShortcutsSection::CKeyboardShortcutsSection(CShortcutProgram &program, const QStringList &ids, QWidget *parent)
-    : CKeyboardShortcutsSection(program, ids, false, parent)
+    : CKeyboardShortcutsSection(program, ids, Kind::SubSection, parent)
 {
 }
 
-CKeyboardShortcutsSection::CKeyboardShortcutsSection(CShortcutProgram &program, const QStringList &ids, bool isWhole, QWidget *parent)
+CKeyboardShortcutsSection::CKeyboardShortcutsSection(CShortcutProgram &program, const QStringList &ids, Kind kind, QWidget *parent)
     : CSettingsSection(parent)
     , m_program(program)
     , m_ids(ids)
-    , m_isWhole(isWhole)
+    , m_kind(kind)
     , m_actions(ownActions())
     , m_saved(inUse())
+    , m_savedActions(m_kind == Kind::Own ? program.ownActions() : QVariant())
 {
-    QVBoxLayout *group = nullptr;
-    QString heading;
-    for (const CShortcutProgram::Action &action : m_actions) {
-        if (group == nullptr || action.group != heading) {
-            heading = action.group;
-            group = addGroup(heading);
-        }
-        m_rows.push_back(new Row(*this, action.id));
-        group->addWidget(m_rows.back());
+    if (m_kind == Kind::Own) {
+        auto *group = addGroup(QString());
+        m_ownRows = new QVBoxLayout;
+        m_ownRows->setContentsMargins(0, 0, 0, 0);
+        m_addRow = new QPushButton;
+        m_addRow->setAutoDefault(false);
+        group->addLayout(m_ownRows);
+        group->addWidget(m_addRow, 0, Qt::AlignLeft);
+        connect(m_addRow, &QPushButton::clicked, this, [this] { edit(QString()); });
     }
+    makeRows();
     // The only heading of a sub-section would repeat its name.
-    if (!m_isWhole && groupCount() == 1)
+    if (m_kind != Kind::Whole && groupCount() == 1)
         hideGroupHeading(0);
     showNames();
     showKeys();
@@ -270,14 +342,72 @@ CKeyboardShortcutsSection::CKeyboardShortcutsSection(CShortcutProgram &program, 
     });
 }
 
+void CKeyboardShortcutsSection::makeRows()
+{
+    QVBoxLayout *group = m_ownRows;
+    QString heading;
+    for (const CShortcutProgram::Action &action : m_actions) {
+        if (m_kind != Kind::Own && (group == nullptr || action.group != heading)) {
+            heading = action.group;
+            group = addGroup(heading);
+        }
+        m_rows.push_back(new Row(*this, action.id, m_kind == Kind::Own));
+        group->addWidget(m_rows.back());
+    }
+}
+
+void CKeyboardShortcutsSection::remakeRows()
+{
+    for (Row *each : m_rows) {
+        // Later: a button may be handling its own click.
+        m_ownRows->removeWidget(each);
+        each->hide();
+        each->deleteLater();
+    }
+    m_rows.clear();
+    m_actions = ownActions();
+    makeRows();
+    showNames();
+    showKeys();
+    for (Row *each : m_rows)
+        each->show();
+    emit titleChanged();  // a search looks at the new rows
+}
+
+void CKeyboardShortcutsSection::edit(const QString &id)
+{
+    if (!m_program.editOwn(window(), id))
+        return;
+    remakeRows();
+    const QString changedId = id.isEmpty() && !m_actions.isEmpty() ? m_actions.last().id : id;
+    if (QPushButton *button = changeButton(changedId); button != nullptr)
+        button->setFocus();
+    emit keysChanged();
+    emit changed();
+}
+
+void CKeyboardShortcutsSection::removeAction(const QString &id)
+{
+    const auto found = std::find_if(m_rows.cbegin(), m_rows.cend(), [&id](const Row *each) { return each->id() == id; });
+    const auto place = static_cast<std::size_t>(found - m_rows.cbegin());
+    m_program.removeOwn(id);
+    remakeRows();
+    // The keyboard goes on at the row that came in its place, or at the button under the last.
+    (place < m_rows.size() ? m_rows[place]->deleteButton() : m_addRow)->setFocus();
+    emit keysChanged();
+    emit changed();
+}
+
 QString CKeyboardShortcutsSection::title() const
 {
-    return m_isWhole || m_actions.isEmpty() ? tr("Keyboard shortcuts") : m_actions.first().subSection;
+    if (m_kind == Kind::Own)
+        return m_program.ownSubSection().name;
+    return m_kind == Kind::Whole || m_actions.isEmpty() ? tr("Keyboard shortcuts") : m_actions.first().subSection;
 }
 
 bool CKeyboardShortcutsSection::hasChanges() const
 {
-    return inUse() != m_saved;
+    return inUse() != m_saved || (m_kind == Kind::Own && m_program.ownActions() != m_savedActions);
 }
 
 void CKeyboardShortcutsSection::save()
@@ -286,37 +416,49 @@ void CKeyboardShortcutsSection::save()
         return;
     m_program.saveKeys();
     m_saved = inUse();
+    if (m_kind == Kind::Own)
+        m_savedActions = m_program.ownActions();
 }
 
 void CKeyboardShortcutsSection::revert()
 {
+    if (m_kind == Kind::Own) {
+        m_program.setOwnActions(m_savedActions);
+        remakeRows();
+    }
     use(m_saved);
 }
 
 void CKeyboardShortcutsSection::restoreDefaults()
 {
+    if (m_kind == Kind::Own) {
+        m_program.setOwnActions(m_program.defaultOwnActions());
+        remakeRows();
+    }
     CShortcutProgram::Keys defaults;
     for (const CShortcutProgram::Action &action : m_actions)
         defaults.insert(action.id, m_program.defaultKeys(action.id));
     for (const CShortcutProgram::Action &action : m_actions) {
-        for (const QKeySequence &key : m_program.defaultKeys(action.id)) {
-            if (!takeFromOthers(action, key, defaults))
+        // One that was just given to an action above it is gone from here.
+        for (const QKeySequence &key : defaults.value(action.id)) {
+            if (!takeFromOthers(m_program, action, key, defaults, window()))
                 defaults[action.id].removeOne(key);
         }
     }
     use(defaults);
 }
 
-bool CKeyboardShortcutsSection::takeFromOthers(const CShortcutProgram::Action &action, const QKeySequence &key, CShortcutProgram::Keys &changes)
+bool CKeyboardShortcutsSection::takeFromOthers(CShortcutProgram &program, const CShortcutProgram::Action &action, const QKeySequence &key,
+                                               CShortcutProgram::Keys &changes, QWidget *parent)
 {
-    const auto isKey = [this, &key](const QKeySequence &each) { return m_program.isSameKey(each, key); };
-    for (const CShortcutProgram::Action &other : m_program.actions()) {
-        if (other.id == action.id || m_program.mayShareKey(other.id, action.id))
+    const auto isKey = [&program, &key](const QKeySequence &each) { return program.isSameKey(each, key); };
+    for (const CShortcutProgram::Action &other : program.actions()) {
+        if (other.id == action.id || program.mayShareKey(other.id, action.id))
             continue;
-        QList<QKeySequence> keys = changes.contains(other.id) ? changes.value(other.id) : m_program.keys(other.id);
+        QList<QKeySequence> keys = changes.contains(other.id) ? changes.value(other.id) : program.keys(other.id);
         if (std::none_of(keys.cbegin(), keys.cend(), isKey))
             continue;
-        if (!CKeyQuestion::reassign(window(), key, other.name, action.name))
+        if (!CKeyQuestion::reassign(parent, key, other.name, action.name))
             return false;
         keys.removeIf(isKey);
         changes.insert(other.id, keys);
@@ -342,24 +484,51 @@ QPushButton *CKeyboardShortcutsSection::removeButton(const QString &id, int inde
     return found == nullptr ? nullptr : found->removeButton(index);
 }
 
+QPushButton *CKeyboardShortcutsSection::changeButton(const QString &id) const
+{
+    const Row *found = row(id);
+    return found == nullptr ? nullptr : found->changeButton();
+}
+
+QPushButton *CKeyboardShortcutsSection::deleteButton(const QString &id) const
+{
+    const Row *found = row(id);
+    return found == nullptr ? nullptr : found->deleteButton();
+}
+
+void CKeyboardShortcutsSection::askKey(CShortcutProgram &program, const CShortcutProgram::Action &action, CShortcutProgram::Keys &changes, QWidget *parent)
+{
+    const QKeySequence key = CKeyQuestion::newKey(parent, action.name);
+    CShortcutProgram::Keys tried = changes;
+    if (addKey(program, action, key, tried, parent))
+        changes = tried;
+}
+
+bool CKeyboardShortcutsSection::addKey(CShortcutProgram &program, const CShortcutProgram::Action &action, const QKeySequence &key,
+                                       CShortcutProgram::Keys &changes, QWidget *parent)
+{
+    if (key.isEmpty())
+        return false;
+    if (program.isReserved(action.id, key)) {
+        CKeyQuestion::tellReserved(parent, key);
+        return false;
+    }
+    QList<QKeySequence> own = changes.contains(action.id) ? changes.value(action.id) : program.keys(action.id);
+    if (std::any_of(own.cbegin(), own.cend(), [&program, &key](const QKeySequence &each) { return program.isSameKey(each, key); }))
+        return false;  // it has this key already
+    if (!takeFromOthers(program, action, key, changes, parent))
+        return false;
+    own.append(key);
+    changes.insert(action.id, own);
+    return true;
+}
+
 void CKeyboardShortcutsSection::assign(const QString &id, const QKeySequence &key)
 {
     const auto action = std::find_if(m_actions.cbegin(), m_actions.cend(), [&id](const CShortcutProgram::Action &each) { return each.id == id; });
-    if (action == m_actions.cend() || key.isEmpty())
-        return;
-    if (m_program.isReserved(id, key)) {
-        CKeyQuestion::tellReserved(window(), key);
-        return;
-    }
-    const auto isKey = [this, &key](const QKeySequence &each) { return m_program.isSameKey(each, key); };
-    QList<QKeySequence> own = m_program.keys(id);
-    if (std::any_of(own.cbegin(), own.cend(), isKey))
-        return;  // it has this key already
     CShortcutProgram::Keys changes;
-    if (!takeFromOthers(*action, key, changes))
+    if (action == m_actions.cend() || !addKey(m_program, *action, key, changes, window()))
         return;
-    own.append(key);
-    changes.insert(id, own);
     use(changes);
     emit changed();
 }
@@ -381,8 +550,12 @@ void CKeyboardShortcutsSection::changeEvent(QEvent *event)
 QList<CShortcutProgram::Action> CKeyboardShortcutsSection::ownActions() const
 {
     QList<CShortcutProgram::Action> own = m_program.actions();
-    if (!m_isWhole)
+    if (m_kind == Kind::Own) {
+        const QString name = m_program.ownSubSection().name;
+        own.removeIf([&name](const CShortcutProgram::Action &action) { return action.subSection != name; });
+    } else if (m_kind == Kind::SubSection) {
         own.removeIf([this](const CShortcutProgram::Action &action) { return !m_ids.contains(action.id); });
+    }
     return own;
 }
 
@@ -411,19 +584,19 @@ void CKeyboardShortcutsSection::remove(const QString &id, int index)
     emit changed();
 }
 
-void CKeyboardShortcutsSection::askKey(const QString &id)
-{
-    if (const Row *asking = row(id); asking != nullptr)
-        assign(id, CKeyQuestion::newKey(window(), asking->name()));
-}
-
 void CKeyboardShortcutsSection::showNames()
 {
     m_actions = ownActions();
+    const CShortcutProgram::OwnSubSection own = m_kind == Kind::Own ? m_program.ownSubSection() : CShortcutProgram::OwnSubSection();
+    if (m_addRow != nullptr)
+        m_addRow->setText(own.add);
     for (std::size_t index = 0; index < m_rows.size(); ++index) {
         const CShortcutProgram::Action &action = m_actions[static_cast<qsizetype>(index)];
         m_rows[index]->setTexts(action.name, tr("no key"));
-        setGroupHeading(m_rows[index], action.group);
+        if (m_kind == Kind::Own)
+            m_rows[index]->setHelp(own);
+        else
+            setGroupHeading(m_rows[index], action.group);
     }
 }
 

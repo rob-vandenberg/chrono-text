@@ -30,9 +30,10 @@
 #include <Scintilla.h>
 
 // --- Version ------------------------------------------------------------
-// finder_replace.cpp 0.1.50
+// finder_replace.cpp 0.1.52
 
 // --- Version history ----------------------------------------------------
+// v0.1.52: Whether a text may change comes from its document
 // v0.1.50: Regular expressions
 // v0.1.49: Initial release
 
@@ -47,7 +48,7 @@ using text_search::Range;
 
 bool mayChange(const Document *document)
 {
-    return document != nullptr && !document->isReadOnlyOnDisk() && document->textArea()->send(SCI_GETREADONLY) == 0;
+    return document != nullptr && document->mayChange();
 }
 
 } // namespace

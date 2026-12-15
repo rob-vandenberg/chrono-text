@@ -21,23 +21,456 @@ msgctxt "CAboutBox|"
 msgid "Close"
 msgstr ""
 
-#: ../src/documents/document.cpp:96
+#: ../src/shared/sections_window/pages/c_general_section.cpp:166
+msgctxt "CGeneralSection|"
+msgid "General"
+msgstr ""
+
+#: ../src/shared/sections_window/pages/c_general_section.cpp:275
+msgctxt "CGeneralSection|"
+msgid "Language"
+msgstr ""
+
+#: ../src/shared/sections_window/pages/c_general_section.cpp:276
+msgctxt "CGeneralSection|"
+msgid "Theme"
+msgstr ""
+
+#: ../src/shared/sections_window/pages/c_general_section.cpp:277
+msgctxt "CGeneralSection|"
+msgid "UI scaling"
+msgstr ""
+
+#: ../src/shared/sections_window/pages/c_general_section.cpp:278
+#: ../src/shared/sections_window/pages/c_general_section.cpp:287
+msgctxt "CGeneralSection|"
+msgid "Factory reset"
+msgstr ""
+
+#: ../src/shared/sections_window/pages/c_general_section.cpp:279
+msgctxt "CGeneralSection|"
+msgid "Light"
+msgstr ""
+
+#: ../src/shared/sections_window/pages/c_general_section.cpp:280
+msgctxt "CGeneralSection|"
+msgid "Dark"
+msgstr ""
+
+#: ../src/shared/sections_window/pages/c_general_section.cpp:281
+msgctxt "CGeneralSection|"
+msgid "Follow the system"
+msgstr ""
+
+#: ../src/shared/sections_window/pages/c_general_section.cpp:282
+msgctxt "CGeneralSection|"
+msgid "Delete All Settings"
+msgstr ""
+
+#: ../src/shared/sections_window/pages/c_general_section.cpp:289
+msgctxt "CGeneralSection|"
+msgid "Reset"
+msgstr ""
+
+#: ../src/shared/sections_window/pages/c_key_question.cpp:109
+msgctxt "CKeyQuestion|"
+msgid "Press the new key"
+msgstr ""
+
+#: ../src/shared/sections_window/pages/c_key_question.cpp:109
+#, qt-format
+msgctxt "CKeyQuestion|"
+msgid "Press a key for \"%1\""
+msgstr ""
+
+#: ../src/shared/sections_window/pages/c_key_question.cpp:117
+#: ../src/shared/sections_window/pages/c_key_question.cpp:126
+msgctxt "CKeyQuestion|"
+msgid "Keyboard shortcuts"
+msgstr ""
+
+#: ../src/shared/sections_window/pages/c_key_question.cpp:117
+msgctxt "CKeyQuestion|"
+msgid "This key has already been assigned"
+msgstr ""
+
+#: ../src/shared/sections_window/pages/c_key_question.cpp:119
+#, qt-format
+msgctxt "CKeyQuestion|"
+msgid "%1 is assigned to \"%2\". Reassign it to \"%3\"?"
+msgstr ""
+
+#: ../src/shared/sections_window/pages/c_key_question.cpp:126
+#, qt-format
+msgctxt "CKeyQuestion|"
+msgid "The %1 key is reserved and cannot be assigned."
+msgstr ""
+
+#: ../src/shared/sections_window/pages/c_keyboard_shortcuts_section.cpp:405
+msgctxt "CKeyboardShortcutsSection|"
+msgid "Keyboard shortcuts"
+msgstr ""
+
+#: ../src/shared/sections_window/pages/c_keyboard_shortcuts_section.cpp:595
+msgctxt "CKeyboardShortcutsSection|"
+msgid "no key"
+msgstr ""
+
+#: ../src/shared/localization/c_localization.cpp:272
+msgctxt "CLocalization|"
+msgid "AM"
+msgstr ""
+
+#: ../src/shared/localization/c_localization.cpp:272
+msgctxt "CLocalization|"
+msgid "PM"
+msgstr ""
+
+#: ../src/shared/sections_window/pages/c_localization_section.cpp:140
+msgctxt "CLocalizationSection|"
+msgid "Localization"
+msgstr ""
+
+#: ../src/shared/sections_window/pages/c_localization_section.cpp:380
+#, qt-format
+msgctxt "CLocalizationSection|"
+msgid "Example: %1"
+msgstr ""
+
+#: ../src/shared/sections_window/pages/c_localization_section.cpp:392
+msgctxt "CLocalizationSection|"
+msgid "Date"
+msgstr ""
+
+#: ../src/shared/sections_window/pages/c_localization_section.cpp:393
+msgctxt "CLocalizationSection|"
+msgid "Time"
+msgstr ""
+
+#: ../src/shared/sections_window/pages/c_localization_section.cpp:394
+msgctxt "CLocalizationSection|"
+msgid "Numbers"
+msgstr ""
+
+#: ../src/shared/sections_window/pages/c_localization_section.cpp:395
+msgctxt "CLocalizationSection|"
+msgid "First day of the week"
+msgstr ""
+
+#: ../src/shared/sections_window/pages/c_localization_section.cpp:396
+msgctxt "CLocalizationSection|"
+msgid "Measurement system"
+msgstr ""
+
+#: ../src/shared/sections_window/pages/c_localization_section.cpp:397
+msgctxt "CLocalizationSection|"
+msgid "Temperature"
+msgstr ""
+
+#: ../src/shared/sections_window/pages/c_localization_section.cpp:402
+msgctxt "CLocalizationSection|"
+msgid "Follow the system"
+msgstr ""
+
+#: ../src/shared/sections_window/pages/c_localization_section.cpp:405
+msgctxt "CLocalizationSection|"
+msgid "Order"
+msgstr ""
+
+#: ../src/shared/sections_window/pages/c_localization_section.cpp:406
+msgctxt "CLocalizationSection|"
+msgid "Separator"
+msgstr ""
+
+#: ../src/shared/sections_window/pages/c_localization_section.cpp:407
+msgctxt "CLocalizationSection|"
+msgid "DD-MM-YYYY"
+msgstr ""
+
+#: ../src/shared/sections_window/pages/c_localization_section.cpp:408
+msgctxt "CLocalizationSection|"
+msgid "MM-DD-YYYY"
+msgstr ""
+
+#: ../src/shared/sections_window/pages/c_localization_section.cpp:409
+msgctxt "CLocalizationSection|"
+msgid "YYYY-MM-DD"
+msgstr ""
+
+#: ../src/shared/sections_window/pages/c_localization_section.cpp:412
+msgctxt "CLocalizationSection|"
+msgid "12-hour clock"
+msgstr ""
+
+#: ../src/shared/sections_window/pages/c_localization_section.cpp:413
+msgctxt "CLocalizationSection|"
+msgid "24-hour clock"
+msgstr ""
+
+#: ../src/shared/sections_window/pages/c_localization_section.cpp:416
+msgctxt "CLocalizationSection|"
+msgid "Thousands separator"
+msgstr ""
+
+#: ../src/shared/sections_window/pages/c_localization_section.cpp:417
+msgctxt "CLocalizationSection|"
+msgid "Decimal separator"
+msgstr ""
+
+#: ../src/shared/sections_window/pages/c_localization_section.cpp:418
+msgctxt "CLocalizationSection|"
+msgid "Currency"
+msgstr ""
+
+#: ../src/shared/sections_window/pages/c_localization_section.cpp:419
+msgctxt "CLocalizationSection|"
+msgid "Currency position"
+msgstr ""
+
+#: ../src/shared/sections_window/pages/c_localization_section.cpp:420
+msgctxt "CLocalizationSection|"
+msgid "Before"
+msgstr ""
+
+#: ../src/shared/sections_window/pages/c_localization_section.cpp:421
+msgctxt "CLocalizationSection|"
+msgid "After"
+msgstr ""
+
+#: ../src/shared/sections_window/pages/c_localization_section.cpp:422
+msgctxt "CLocalizationSection|"
+msgid "Space between currency and number"
+msgstr ""
+
+#: ../src/shared/sections_window/pages/c_localization_section.cpp:425
+msgctxt "CLocalizationSection|"
+msgid "Saturday"
+msgstr ""
+
+#: ../src/shared/sections_window/pages/c_localization_section.cpp:426
+msgctxt "CLocalizationSection|"
+msgid "Sunday"
+msgstr ""
+
+#: ../src/shared/sections_window/pages/c_localization_section.cpp:427
+msgctxt "CLocalizationSection|"
+msgid "Monday"
+msgstr ""
+
+#: ../src/shared/sections_window/pages/c_localization_section.cpp:430
+msgctxt "CLocalizationSection|"
+msgid "Metric system"
+msgstr ""
+
+#: ../src/shared/sections_window/pages/c_localization_section.cpp:431
+msgctxt "CLocalizationSection|"
+msgid "Imperial system"
+msgstr ""
+
+#: ../src/shared/sections_window/pages/c_localization_section.cpp:434
+msgctxt "CLocalizationSection|"
+msgid "Celsius"
+msgstr ""
+
+#: ../src/shared/sections_window/pages/c_localization_section.cpp:435
+msgctxt "CLocalizationSection|"
+msgid "Fahrenheit"
+msgstr ""
+
+#: ../src/shared/sections_window/pages/c_localization_section.cpp:436
+msgctxt "CLocalizationSection|"
+msgid "Kelvin"
+msgstr ""
+
+#: ../src/shared/sections_window/c_search_field.cpp:47
+#: ../src/shared/sections_window/c_search_field.cpp:82
+msgctxt "CSearchField|"
+msgid "Search"
+msgstr ""
+
+#: ../src/shared/sections_window/c_search_field.cpp:75
+msgctxt "CSearchField|"
+msgid "Search..."
+msgstr ""
+
+#: ../src/shared/sections_window/c_sections_window.cpp:488
+msgctxt "CSectionsWindow|"
+msgid "Nothing found"
+msgstr ""
+
+#: ../src/shared/sections_window/c_settings_window.cpp:142
+msgctxt "CSettingsWindow|"
+msgid "Restore defaults"
+msgstr ""
+
+#: ../src/shared/sections_window/c_settings_window.cpp:142
+msgctxt "CSettingsWindow|"
+msgid "Restore the default values on this page?"
+msgstr ""
+
+#: ../src/shared/sections_window/c_settings_window.cpp:144
+#: ../src/shared/sections_window/c_settings_window.cpp:222
+msgctxt "CSettingsWindow|"
+msgid "Restore Defaults"
+msgstr ""
+
+#: ../src/shared/sections_window/c_settings_window.cpp:168
+msgctxt "CSettingsWindow|"
+msgid "Unsaved changes"
+msgstr ""
+
+#: ../src/shared/sections_window/c_settings_window.cpp:168
+msgctxt "CSettingsWindow|"
+msgid "Save the changes you made in Settings?"
+msgstr ""
+
+#: ../src/shared/sections_window/c_settings_window.cpp:170
+msgctxt "CSettingsWindow|"
+msgid "Discard"
+msgstr ""
+
+#: ../src/shared/sections_window/c_settings_window.cpp:171
+msgctxt "CSettingsWindow|"
+msgid "Save"
+msgstr ""
+
+#: ../src/shared/sections_window/c_settings_window.cpp:221
+#, qt-format
+msgctxt "CSettingsWindow|"
+msgid "%1 - Settings"
+msgstr ""
+
+#: ../src/shared/sections_window/c_settings_window.cpp:223
+msgctxt "CSettingsWindow|"
+msgid "OK"
+msgstr ""
+
+#: ../src/shared/sections_window/c_settings_window.cpp:224
+msgctxt "CSettingsWindow|"
+msgid "Apply"
+msgstr ""
+
+#: ../src/shared/sections_window/c_settings_window.cpp:225
+msgctxt "CSettingsWindow|"
+msgid "Cancel"
+msgstr ""
+
+#: ../src/documents/column_numbers.cpp:78
+msgctxt "ColumnEditor|"
+msgid "Invalid Numeric Entry"
+msgstr ""
+
+#: ../src/documents/column_numbers.cpp:86
+msgctxt "ColumnEditor|"
+msgid "Hex numbers use 0-9, A-F!"
+msgstr ""
+
+#: ../src/documents/column_numbers.cpp:89
+msgctxt "ColumnEditor|"
+msgid "Oct numbers only use 0-7!"
+msgstr ""
+
+#: ../src/documents/column_numbers.cpp:92
+msgctxt "ColumnEditor|"
+msgid "Bin numbers only use 0-1!"
+msgstr ""
+
+#: ../src/documents/column_numbers.cpp:95
+msgctxt "ColumnEditor|"
+msgid "Decimal numbers only use 0-9!"
+msgstr ""
+
+#: ../src/documents/column_numbers.cpp:98
+#, qt-format
+msgctxt "ColumnEditor|"
+msgid "Entered string \"%1\":"
+msgstr ""
+
+#: ../src/documents/column_mode_tip.cpp:34
+msgctxt "ColumnModeTip|"
+msgid "Column Mode Tip"
+msgstr ""
+
+#: ../src/documents/column_mode_tip.cpp:39
+msgctxt "ColumnModeTip|"
+msgid ""
+"There are 3 ways to switch to column-select mode:\n"
+"\n"
+"1. (Keyboard and Mouse)  Hold Alt while left-click dragging\n"
+"\n"
+"2. (Keyboard only)  Hold Alt+Shift while using arrow keys\n"
+"\n"
+"3. (Keyboard or Mouse)\n"
+"      Put caret at desired start of column block position, then\n"
+"       execute \"Begin/End Select in Column Mode\" command;\n"
+"      Move caret to desired end of column block position, then\n"
+"       execute \"Begin/End Select in Column Mode\" command again"
+msgstr ""
+
+#: ../src/custom_texts/text_words.cpp:114
+msgctxt "CustomTexts|"
+msgid "Today's date, in the format set in Localization"
+msgstr ""
+
+#: ../src/custom_texts/text_words.cpp:116
+#, qt-format
+msgctxt "CustomTexts|"
+msgid "Today's date in words, such as %1"
+msgstr ""
+
+#: ../src/custom_texts/text_words.cpp:118
+#, qt-format
+msgctxt "CustomTexts|"
+msgid "The day of the week, such as %1"
+msgstr ""
+
+#: ../src/custom_texts/text_words.cpp:120
+msgctxt "CustomTexts|"
+msgid "The time, in the format set in Localization"
+msgstr ""
+
+#: ../src/custom_texts/text_words.cpp:122
+msgctxt "CustomTexts|"
+msgid "The name of the current file"
+msgstr ""
+
+#: ../src/custom_texts/text_words.cpp:124
+msgctxt "CustomTexts|"
+msgid "The folder of the current file"
+msgstr ""
+
+#: ../src/custom_texts/text_words.cpp:126
+msgctxt "CustomTexts|"
+msgid "The folder and name of the current file"
+msgstr ""
+
+#: ../src/custom_texts/text_words.cpp:128
+msgctxt "CustomTexts|"
+msgid "The text you had selected goes here"
+msgstr ""
+
+#: ../src/custom_texts/text_words.cpp:130
+msgctxt "CustomTexts|"
+msgid "The cursor ends up here"
+msgstr ""
+
+#: ../src/documents/document.cpp:102
 #, qt-format
 msgctxt "Documents|"
 msgid "new %1"
 msgstr ""
 
-#: ../src/documents/document_tabs.cpp:214
+#: ../src/documents/document_tabs.cpp:235
 msgctxt "Documents|"
 msgid "Unpin"
 msgstr ""
 
-#: ../src/documents/document_tabs.cpp:215
+#: ../src/documents/document_tabs.cpp:236
 msgctxt "Documents|"
 msgid "Pin"
 msgstr ""
 
-#: ../src/documents/document_tabs.cpp:218
+#: ../src/documents/document_tabs.cpp:239
 msgctxt "Documents|"
 msgid "Close"
 msgstr ""
@@ -62,577 +495,582 @@ msgctxt "Documents|"
 msgid "All types (*)"
 msgstr ""
 
-#: ../src/menus/edit_menu.cpp:13
+#: ../src/menus/edit_menu.cpp:17
 msgctxt "Menu|"
 msgid "&Edit"
 msgstr ""
 
-#: ../src/menus/edit_menu.cpp:14
+#: ../src/menus/edit_menu.cpp:18
 msgctxt "Menu|"
 msgid "&Undo"
 msgstr ""
 
-#: ../src/menus/edit_menu.cpp:15
+#: ../src/menus/edit_menu.cpp:19
 msgctxt "Menu|"
 msgid "&Redo"
 msgstr ""
 
-#: ../src/menus/edit_menu.cpp:17
+#: ../src/menus/edit_menu.cpp:21
 msgctxt "Menu|"
 msgid "Cu&t"
 msgstr ""
 
-#: ../src/menus/edit_menu.cpp:18
+#: ../src/menus/edit_menu.cpp:22
 msgctxt "Menu|"
 msgid "&Copy"
 msgstr ""
 
-#: ../src/menus/edit_menu.cpp:19
+#: ../src/menus/edit_menu.cpp:23
 msgctxt "Menu|"
 msgid "&Paste"
 msgstr ""
 
-#: ../src/menus/edit_menu.cpp:20
+#: ../src/menus/edit_menu.cpp:24
 msgctxt "Menu|"
 msgid "&Delete"
 msgstr ""
 
-#: ../src/menus/edit_menu.cpp:21
+#: ../src/menus/edit_menu.cpp:25
 msgctxt "Menu|"
 msgid "&Select All"
 msgstr ""
 
-#: ../src/menus/edit_menu.cpp:22
+#: ../src/menus/edit_menu.cpp:26
 msgctxt "Menu|"
 msgid "Begin/End &Select"
 msgstr ""
 
-#: ../src/menus/edit_menu.cpp:23
+#: ../src/menus/edit_menu.cpp:27
 msgctxt "Menu|"
 msgid "Begin/End Select in Column Mode"
 msgstr ""
 
-#: ../src/menus/edit_menu.cpp:25
+#: ../src/menus/edit_menu.cpp:29
 msgctxt "Menu|"
 msgid "Insert"
 msgstr ""
 
-#: ../src/menus/edit_menu.cpp:26
+#: ../src/menus/edit_menu.cpp:30
 msgctxt "Menu|"
 msgid "Date Time (short)"
 msgstr ""
 
-#: ../src/menus/edit_menu.cpp:27
+#: ../src/menus/edit_menu.cpp:31
 msgctxt "Menu|"
 msgid "Date Time (long)"
 msgstr ""
 
-#: ../src/menus/edit_menu.cpp:28
+#: ../src/menus/edit_menu.cpp:32
 msgctxt "Menu|"
 msgid "Date Time (customized)"
 msgstr ""
 
-#: ../src/menus/edit_menu.cpp:29
-msgctxt "Menu|"
-msgid "Cop&y to Clipboard"
-msgstr ""
-
-#: ../src/menus/edit_menu.cpp:30
-msgctxt "Menu|"
-msgid "Copy Current Full File path"
-msgstr ""
-
-#: ../src/menus/edit_menu.cpp:31
-msgctxt "Menu|"
-msgid "Copy Current Filename"
-msgstr ""
-
-#: ../src/menus/edit_menu.cpp:32
-msgctxt "Menu|"
-msgid "Copy Current Dir. Path"
-msgstr ""
-
 #: ../src/menus/edit_menu.cpp:34
 msgctxt "Menu|"
-msgid "Copy All Filenames"
+msgid "Custom Text..."
 msgstr ""
 
 #: ../src/menus/edit_menu.cpp:35
 msgctxt "Menu|"
-msgid "Copy All File Paths"
+msgid "Cop&y to Clipboard"
 msgstr ""
 
 #: ../src/menus/edit_menu.cpp:36
 msgctxt "Menu|"
-msgid "&Indent"
+msgid "Copy Current Full File path"
 msgstr ""
 
 #: ../src/menus/edit_menu.cpp:37
 msgctxt "Menu|"
-msgid "Increase Line Indent"
+msgid "Copy Current Filename"
 msgstr ""
 
 #: ../src/menus/edit_menu.cpp:38
 msgctxt "Menu|"
-msgid "Decrease Line Indent"
-msgstr ""
-
-#: ../src/menus/edit_menu.cpp:39
-msgctxt "Menu|"
-msgid "Con&vert Case to"
+msgid "Copy Current Dir. Path"
 msgstr ""
 
 #: ../src/menus/edit_menu.cpp:40
 msgctxt "Menu|"
-msgid "&UPPERCASE"
+msgid "Copy All Filenames"
 msgstr ""
 
 #: ../src/menus/edit_menu.cpp:41
 msgctxt "Menu|"
-msgid "&lowercase"
+msgid "Copy All File Paths"
 msgstr ""
 
 #: ../src/menus/edit_menu.cpp:42
 msgctxt "Menu|"
-msgid "&Proper Case"
+msgid "&Indent"
 msgstr ""
 
 #: ../src/menus/edit_menu.cpp:43
 msgctxt "Menu|"
-msgid "Proper Case (blend)"
+msgid "Increase Line Indent"
 msgstr ""
 
 #: ../src/menus/edit_menu.cpp:44
 msgctxt "Menu|"
-msgid "&Sentence case"
+msgid "Decrease Line Indent"
 msgstr ""
 
 #: ../src/menus/edit_menu.cpp:45
 msgctxt "Menu|"
-msgid "Sentence case (blend)"
+msgid "Con&vert Case to"
 msgstr ""
 
 #: ../src/menus/edit_menu.cpp:46
 msgctxt "Menu|"
-msgid "&iNVERT cASE"
+msgid "&UPPERCASE"
 msgstr ""
 
 #: ../src/menus/edit_menu.cpp:47
 msgctxt "Menu|"
-msgid "&ranDOm CasE"
+msgid "&lowercase"
 msgstr ""
 
 #: ../src/menus/edit_menu.cpp:48
 msgctxt "Menu|"
-msgid "&Line Operations"
+msgid "&Proper Case"
 msgstr ""
 
 #: ../src/menus/edit_menu.cpp:49
 msgctxt "Menu|"
-msgid "Duplicate Current Line"
+msgid "Proper Case (blend)"
 msgstr ""
 
 #: ../src/menus/edit_menu.cpp:50
 msgctxt "Menu|"
-msgid "Remove Duplicate Lines"
+msgid "&Sentence case"
 msgstr ""
 
 #: ../src/menus/edit_menu.cpp:51
 msgctxt "Menu|"
-msgid "Remove Consecutive Duplicate Lines"
+msgid "Sentence case (blend)"
 msgstr ""
 
 #: ../src/menus/edit_menu.cpp:52
 msgctxt "Menu|"
-msgid "Split Lines"
+msgid "&iNVERT cASE"
 msgstr ""
 
 #: ../src/menus/edit_menu.cpp:53
 msgctxt "Menu|"
-msgid "Join Lines"
+msgid "&ranDOm CasE"
 msgstr ""
 
 #: ../src/menus/edit_menu.cpp:54
 msgctxt "Menu|"
-msgid "Move Up Current Line"
+msgid "&Line Operations"
 msgstr ""
 
 #: ../src/menus/edit_menu.cpp:55
 msgctxt "Menu|"
-msgid "Move Down Current Line"
+msgid "Duplicate Current Line"
 msgstr ""
 
 #: ../src/menus/edit_menu.cpp:56
 msgctxt "Menu|"
-msgid "Remove Empty Lines"
+msgid "Remove Duplicate Lines"
 msgstr ""
 
 #: ../src/menus/edit_menu.cpp:57
 msgctxt "Menu|"
-msgid "Remove Empty Lines (Containing Blank characters)"
+msgid "Remove Consecutive Duplicate Lines"
 msgstr ""
 
 #: ../src/menus/edit_menu.cpp:58
 msgctxt "Menu|"
-msgid "Insert Blank Line Above Current"
+msgid "Split Lines"
 msgstr ""
 
 #: ../src/menus/edit_menu.cpp:59
 msgctxt "Menu|"
-msgid "Insert Blank Line Below Current"
+msgid "Join Lines"
 msgstr ""
 
 #: ../src/menus/edit_menu.cpp:60
 msgctxt "Menu|"
-msgid "Reverse Line Order"
+msgid "Move Up Current Line"
 msgstr ""
 
 #: ../src/menus/edit_menu.cpp:61
 msgctxt "Menu|"
-msgid "Randomize Line Order"
+msgid "Move Down Current Line"
+msgstr ""
+
+#: ../src/menus/edit_menu.cpp:62
+msgctxt "Menu|"
+msgid "Remove Empty Lines"
 msgstr ""
 
 #: ../src/menus/edit_menu.cpp:63
 msgctxt "Menu|"
-msgid "Sort Lines Lexicographically Ascending"
+msgid "Remove Empty Lines (Containing Blank characters)"
 msgstr ""
 
 #: ../src/menus/edit_menu.cpp:64
 msgctxt "Menu|"
-msgid "Sort Lines Lex. Ascending Ignoring Case"
+msgid "Insert Blank Line Above Current"
 msgstr ""
 
 #: ../src/menus/edit_menu.cpp:65
 msgctxt "Menu|"
-msgid "Sort Lines In Locale Order Ascending"
+msgid "Insert Blank Line Below Current"
 msgstr ""
 
 #: ../src/menus/edit_menu.cpp:66
 msgctxt "Menu|"
-msgid "Sort Lines As Integers Ascending"
+msgid "Reverse Line Order"
 msgstr ""
 
 #: ../src/menus/edit_menu.cpp:67
 msgctxt "Menu|"
-msgid "Sort Lines As Decimals (Comma) Ascending"
-msgstr ""
-
-#: ../src/menus/edit_menu.cpp:68
-msgctxt "Menu|"
-msgid "Sort Lines As Decimals (Dot) Ascending"
+msgid "Randomize Line Order"
 msgstr ""
 
 #: ../src/menus/edit_menu.cpp:69
 msgctxt "Menu|"
-msgid "Sort Lines By Length Ascending"
+msgid "Sort Lines Lexicographically Ascending"
+msgstr ""
+
+#: ../src/menus/edit_menu.cpp:70
+msgctxt "Menu|"
+msgid "Sort Lines Lex. Ascending Ignoring Case"
 msgstr ""
 
 #: ../src/menus/edit_menu.cpp:71
 msgctxt "Menu|"
-msgid "Sort Lines Lexicographically Descending"
+msgid "Sort Lines In Locale Order Ascending"
 msgstr ""
 
 #: ../src/menus/edit_menu.cpp:72
 msgctxt "Menu|"
-msgid "Sort Lines Lex. Descending Ignoring Case"
+msgid "Sort Lines As Integers Ascending"
 msgstr ""
 
 #: ../src/menus/edit_menu.cpp:73
 msgctxt "Menu|"
-msgid "Sort Lines In Locale Order Descending"
+msgid "Sort Lines As Decimals (Comma) Ascending"
 msgstr ""
 
 #: ../src/menus/edit_menu.cpp:74
 msgctxt "Menu|"
-msgid "Sort Lines As Integers Descending"
+msgid "Sort Lines As Decimals (Dot) Ascending"
 msgstr ""
 
 #: ../src/menus/edit_menu.cpp:75
 msgctxt "Menu|"
-msgid "Sort Lines As Decimals (Comma) Descending"
-msgstr ""
-
-#: ../src/menus/edit_menu.cpp:76
-msgctxt "Menu|"
-msgid "Sort Lines As Decimals (Dot) Descending"
+msgid "Sort Lines By Length Ascending"
 msgstr ""
 
 #: ../src/menus/edit_menu.cpp:77
 msgctxt "Menu|"
-msgid "Sort Lines By Length Descending"
+msgid "Sort Lines Lexicographically Descending"
 msgstr ""
 
 #: ../src/menus/edit_menu.cpp:78
 msgctxt "Menu|"
-msgid "Co&mment/Uncomment"
+msgid "Sort Lines Lex. Descending Ignoring Case"
 msgstr ""
 
 #: ../src/menus/edit_menu.cpp:79
 msgctxt "Menu|"
-msgid "Toggle Single Line Comment"
+msgid "Sort Lines In Locale Order Descending"
 msgstr ""
 
 #: ../src/menus/edit_menu.cpp:80
 msgctxt "Menu|"
-msgid "Single Line Comment"
+msgid "Sort Lines As Integers Descending"
 msgstr ""
 
 #: ../src/menus/edit_menu.cpp:81
 msgctxt "Menu|"
-msgid "Single Line Uncomment"
+msgid "Sort Lines As Decimals (Comma) Descending"
 msgstr ""
 
 #: ../src/menus/edit_menu.cpp:82
 msgctxt "Menu|"
-msgid "Block Comment"
+msgid "Sort Lines As Decimals (Dot) Descending"
 msgstr ""
 
 #: ../src/menus/edit_menu.cpp:83
 msgctxt "Menu|"
-msgid "Block Uncomment"
+msgid "Sort Lines By Length Descending"
 msgstr ""
 
 #: ../src/menus/edit_menu.cpp:84
 msgctxt "Menu|"
-msgid "&Auto-Completion"
+msgid "Co&mment/Uncomment"
 msgstr ""
 
 #: ../src/menus/edit_menu.cpp:85
 msgctxt "Menu|"
-msgid "Function Completion"
+msgid "Toggle Single Line Comment"
 msgstr ""
 
 #: ../src/menus/edit_menu.cpp:86
 msgctxt "Menu|"
-msgid "Word Completion"
+msgid "Single Line Comment"
 msgstr ""
 
 #: ../src/menus/edit_menu.cpp:87
 msgctxt "Menu|"
-msgid "Function Parameters Hint"
+msgid "Single Line Uncomment"
 msgstr ""
 
 #: ../src/menus/edit_menu.cpp:88
 msgctxt "Menu|"
-msgid "Function Parameters Previous Hint"
+msgid "Block Comment"
 msgstr ""
 
 #: ../src/menus/edit_menu.cpp:89
 msgctxt "Menu|"
-msgid "Function Parameters Next Hint"
+msgid "Block Uncomment"
 msgstr ""
 
 #: ../src/menus/edit_menu.cpp:90
 msgctxt "Menu|"
-msgid "Path Completion"
+msgid "&Auto-Completion"
 msgstr ""
 
 #: ../src/menus/edit_menu.cpp:91
 msgctxt "Menu|"
-msgid "&EOL Conversion"
+msgid "Function Completion"
 msgstr ""
 
 #: ../src/menus/edit_menu.cpp:92
 msgctxt "Menu|"
-msgid "Windows (CR LF)"
+msgid "Word Completion"
 msgstr ""
 
 #: ../src/menus/edit_menu.cpp:93
 msgctxt "Menu|"
-msgid "Unix (LF)"
+msgid "Function Parameters Hint"
 msgstr ""
 
 #: ../src/menus/edit_menu.cpp:94
 msgctxt "Menu|"
-msgid "Macintosh (CR)"
+msgid "Function Parameters Previous Hint"
 msgstr ""
 
 #: ../src/menus/edit_menu.cpp:95
 msgctxt "Menu|"
-msgid "&Blank Operations"
+msgid "Function Parameters Next Hint"
 msgstr ""
 
 #: ../src/menus/edit_menu.cpp:96
 msgctxt "Menu|"
-msgid "Trim Trailing Space"
+msgid "Path Completion"
 msgstr ""
 
 #: ../src/menus/edit_menu.cpp:97
 msgctxt "Menu|"
-msgid "Trim Leading Space"
+msgid "&EOL Conversion"
 msgstr ""
 
 #: ../src/menus/edit_menu.cpp:98
 msgctxt "Menu|"
-msgid "Trim Leading and Trailing Space"
+msgid "Windows (CR LF)"
 msgstr ""
 
 #: ../src/menus/edit_menu.cpp:99
 msgctxt "Menu|"
-msgid "EOL to Space"
+msgid "Unix (LF)"
 msgstr ""
 
 #: ../src/menus/edit_menu.cpp:100
 msgctxt "Menu|"
-msgid "Trim both and EOL to Space"
+msgid "Macintosh (CR)"
+msgstr ""
+
+#: ../src/menus/edit_menu.cpp:101
+msgctxt "Menu|"
+msgid "&Blank Operations"
 msgstr ""
 
 #: ../src/menus/edit_menu.cpp:102
 msgctxt "Menu|"
-msgid "TAB to Space"
+msgid "Trim Trailing Space"
 msgstr ""
 
 #: ../src/menus/edit_menu.cpp:103
 msgctxt "Menu|"
-msgid "Space to TAB (All)"
+msgid "Trim Leading Space"
 msgstr ""
 
 #: ../src/menus/edit_menu.cpp:104
 msgctxt "Menu|"
-msgid "Space to TAB (Leading)"
+msgid "Trim Leading and Trailing Space"
 msgstr ""
 
 #: ../src/menus/edit_menu.cpp:105
 msgctxt "Menu|"
-msgid "&Paste Special"
+msgid "EOL to Space"
 msgstr ""
 
 #: ../src/menus/edit_menu.cpp:106
 msgctxt "Menu|"
-msgid "Paste HTML Content"
+msgid "Trim both and EOL to Space"
 msgstr ""
 
-#: ../src/menus/edit_menu.cpp:107
+#: ../src/menus/edit_menu.cpp:108
 msgctxt "Menu|"
-msgid "Paste RTF Content"
+msgid "TAB to Space"
 msgstr ""
 
 #: ../src/menus/edit_menu.cpp:109
 msgctxt "Menu|"
-msgid "Copy Binary Content"
+msgid "Space to TAB (All)"
 msgstr ""
 
 #: ../src/menus/edit_menu.cpp:110
 msgctxt "Menu|"
-msgid "Cut Binary Content"
+msgid "Space to TAB (Leading)"
 msgstr ""
 
 #: ../src/menus/edit_menu.cpp:111
 msgctxt "Menu|"
-msgid "Paste Binary Content"
+msgid "&Paste Special"
 msgstr ""
 
 #: ../src/menus/edit_menu.cpp:112
 msgctxt "Menu|"
-msgid "&On Selection"
+msgid "Paste HTML Content"
 msgstr ""
 
 #: ../src/menus/edit_menu.cpp:113
 msgctxt "Menu|"
-msgid "Open File"
+msgid "Paste RTF Content"
 msgstr ""
 
-#: ../src/menus/edit_menu.cpp:114
+#: ../src/menus/edit_menu.cpp:115
 msgctxt "Menu|"
-msgid "Open Containing Folder in File Manager"
+msgid "Copy Binary Content"
 msgstr ""
 
 #: ../src/menus/edit_menu.cpp:116
 msgctxt "Menu|"
-msgid "&Redact Selection █ (Shift: ●)"
+msgid "Cut Binary Content"
+msgstr ""
+
+#: ../src/menus/edit_menu.cpp:117
+msgctxt "Menu|"
+msgid "Paste Binary Content"
 msgstr ""
 
 #: ../src/menus/edit_menu.cpp:118
 msgctxt "Menu|"
-msgid "Search on Internet"
+msgid "&On Selection"
 msgstr ""
 
 #: ../src/menus/edit_menu.cpp:119
 msgctxt "Menu|"
+msgid "Open File"
+msgstr ""
+
+#: ../src/menus/edit_menu.cpp:120
+msgctxt "Menu|"
+msgid "Open Containing Folder in File Manager"
+msgstr ""
+
+#: ../src/menus/edit_menu.cpp:122
+msgctxt "Menu|"
+msgid "&Redact Selection █ (Shift: ●)"
+msgstr ""
+
+#: ../src/menus/edit_menu.cpp:124
+msgctxt "Menu|"
+msgid "Search on Internet"
+msgstr ""
+
+#: ../src/menus/edit_menu.cpp:125
+msgctxt "Menu|"
 msgid "Change Search Engine..."
 msgstr ""
 
-#: ../src/menus/edit_menu.cpp:121
+#: ../src/menus/edit_menu.cpp:127
 msgctxt "Menu|"
 msgid "Multi-select All"
 msgstr ""
 
-#: ../src/menus/edit_menu.cpp:122 ../src/menus/edit_menu.cpp:127
+#: ../src/menus/edit_menu.cpp:128 ../src/menus/edit_menu.cpp:133
 msgctxt "Menu|"
 msgid "Ignore Case && Whole Word"
 msgstr ""
 
-#: ../src/menus/edit_menu.cpp:123 ../src/menus/edit_menu.cpp:128
+#: ../src/menus/edit_menu.cpp:129 ../src/menus/edit_menu.cpp:134
 msgctxt "Menu|"
 msgid "Match Case Only"
 msgstr ""
 
-#: ../src/menus/edit_menu.cpp:124 ../src/menus/edit_menu.cpp:129
+#: ../src/menus/edit_menu.cpp:130 ../src/menus/edit_menu.cpp:135
 msgctxt "Menu|"
 msgid "Match Whole Word Only"
 msgstr ""
 
-#: ../src/menus/edit_menu.cpp:125 ../src/menus/edit_menu.cpp:130
+#: ../src/menus/edit_menu.cpp:131 ../src/menus/edit_menu.cpp:136
 msgctxt "Menu|"
 msgid "Match Case && Whole Word"
 msgstr ""
 
-#: ../src/menus/edit_menu.cpp:126
+#: ../src/menus/edit_menu.cpp:132
 msgctxt "Menu|"
 msgid "Multi-select Next"
 msgstr ""
 
-#: ../src/menus/edit_menu.cpp:131
+#: ../src/menus/edit_menu.cpp:137
 msgctxt "Menu|"
 msgid "Undo the Latest Added Multi-Select"
 msgstr ""
 
-#: ../src/menus/edit_menu.cpp:132
+#: ../src/menus/edit_menu.cpp:138
 msgctxt "Menu|"
 msgid "Skip Current && Go to Next Multi-select"
 msgstr ""
 
-#: ../src/menus/edit_menu.cpp:134
+#: ../src/menus/edit_menu.cpp:140
 msgctxt "Menu|"
 msgid "Column Mode..."
 msgstr ""
 
-#: ../src/menus/edit_menu.cpp:135
+#: ../src/menus/edit_menu.cpp:141
 msgctxt "Menu|"
 msgid "Colum&n Editor..."
 msgstr ""
 
-#: ../src/menus/edit_menu.cpp:136
+#: ../src/menus/edit_menu.cpp:142
 msgctxt "Menu|"
 msgid "Character &Panel"
 msgstr ""
 
-#: ../src/menus/edit_menu.cpp:137
+#: ../src/menus/edit_menu.cpp:143
 msgctxt "Menu|"
 msgid "Clipboard &History"
 msgstr ""
 
-#: ../src/menus/edit_menu.cpp:139
+#: ../src/menus/edit_menu.cpp:145
 msgctxt "Menu|"
 msgid "Read-&Only in Chrono Text"
 msgstr ""
 
-#: ../src/menus/edit_menu.cpp:140
+#: ../src/menus/edit_menu.cpp:146
 msgctxt "Menu|"
 msgid "Read-Only on Current Document"
 msgstr ""
 
-#: ../src/menus/edit_menu.cpp:141
+#: ../src/menus/edit_menu.cpp:147
 msgctxt "Menu|"
 msgid "Read-Only for All Documents"
 msgstr ""
 
-#: ../src/menus/edit_menu.cpp:142
+#: ../src/menus/edit_menu.cpp:148
 msgctxt "Menu|"
 msgid "Clear Read-Only for All Documents"
 msgstr ""
 
-#: ../src/menus/edit_menu.cpp:143
+#: ../src/menus/edit_menu.cpp:149
 msgctxt "Menu|"
 msgid "Read-Only Permission"
 msgstr ""
@@ -1152,298 +1590,298 @@ msgctxt "Menu|"
 msgid "E&xit"
 msgstr ""
 
-#: ../src/menus/search_menu.cpp:12
+#: ../src/menus/search_menu.cpp:14
 msgctxt "Menu|"
 msgid "&Search"
 msgstr ""
 
-#: ../src/menus/search_menu.cpp:13
+#: ../src/menus/search_menu.cpp:15
 msgctxt "Menu|"
 msgid "&Find..."
 msgstr ""
 
-#: ../src/menus/search_menu.cpp:14
+#: ../src/menus/search_menu.cpp:16
 msgctxt "Menu|"
 msgid "Find in Fi&les..."
 msgstr ""
 
-#: ../src/menus/search_menu.cpp:15
+#: ../src/menus/search_menu.cpp:17
 msgctxt "Menu|"
 msgid "Find &Next"
 msgstr ""
 
-#: ../src/menus/search_menu.cpp:16
+#: ../src/menus/search_menu.cpp:18
 msgctxt "Menu|"
 msgid "Find &Previous"
 msgstr ""
 
-#: ../src/menus/search_menu.cpp:17
+#: ../src/menus/search_menu.cpp:19
 msgctxt "Menu|"
 msgid "&Select and Find Next"
 msgstr ""
 
-#: ../src/menus/search_menu.cpp:18
+#: ../src/menus/search_menu.cpp:20
 msgctxt "Menu|"
 msgid "&Select and Find Previous"
 msgstr ""
 
-#: ../src/menus/search_menu.cpp:19
+#: ../src/menus/search_menu.cpp:21
 msgctxt "Menu|"
 msgid "Find (&Volatile) Next"
 msgstr ""
 
-#: ../src/menus/search_menu.cpp:20
+#: ../src/menus/search_menu.cpp:22
 msgctxt "Menu|"
 msgid "Find (&Volatile) Previous"
 msgstr ""
 
-#: ../src/menus/search_menu.cpp:21
+#: ../src/menus/search_menu.cpp:23
 msgctxt "Menu|"
 msgid "&Replace..."
 msgstr ""
 
-#: ../src/menus/search_menu.cpp:22
+#: ../src/menus/search_menu.cpp:24
 msgctxt "Menu|"
 msgid "&Incremental Search"
 msgstr ""
 
-#: ../src/menus/search_menu.cpp:23
+#: ../src/menus/search_menu.cpp:25
 msgctxt "Menu|"
 msgid "Search Results &Window"
 msgstr ""
 
-#: ../src/menus/search_menu.cpp:24
+#: ../src/menus/search_menu.cpp:26
 msgctxt "Menu|"
 msgid "Next Search Resul&t"
 msgstr ""
 
-#: ../src/menus/search_menu.cpp:25
+#: ../src/menus/search_menu.cpp:27
 msgctxt "Menu|"
 msgid "Previous Search Resul&t"
 msgstr ""
 
-#: ../src/menus/search_menu.cpp:26
+#: ../src/menus/search_menu.cpp:28
 msgctxt "Menu|"
 msgid "&Go to..."
 msgstr ""
 
-#: ../src/menus/search_menu.cpp:27
+#: ../src/menus/search_menu.cpp:29
 msgctxt "Menu|"
 msgid "Go to &Matching Brace"
 msgstr ""
 
-#: ../src/menus/search_menu.cpp:28
+#: ../src/menus/search_menu.cpp:30
 msgctxt "Menu|"
 msgid "Select All In-betw&een {} [] or ()"
 msgstr ""
 
-#: ../src/menus/search_menu.cpp:29
+#: ../src/menus/search_menu.cpp:31
 msgctxt "Menu|"
 msgid "Mar&k..."
 msgstr ""
 
-#: ../src/menus/search_menu.cpp:31
+#: ../src/menus/search_menu.cpp:33
 msgctxt "Menu|"
 msgid "Change History"
 msgstr ""
 
-#: ../src/menus/search_menu.cpp:32
+#: ../src/menus/search_menu.cpp:34
 msgctxt "Menu|"
 msgid "Go to Next Change"
 msgstr ""
 
-#: ../src/menus/search_menu.cpp:33
+#: ../src/menus/search_menu.cpp:35
 msgctxt "Menu|"
 msgid "Go to Previous Change"
 msgstr ""
 
-#: ../src/menus/search_menu.cpp:34
+#: ../src/menus/search_menu.cpp:36
 msgctxt "Menu|"
 msgid "Clear Change History"
 msgstr ""
 
-#: ../src/menus/search_menu.cpp:36
+#: ../src/menus/search_menu.cpp:38
 msgctxt "Menu|"
 msgid "Style &All Occurrences of Token"
 msgstr ""
 
-#: ../src/menus/search_menu.cpp:37 ../src/menus/search_menu.cpp:43
+#: ../src/menus/search_menu.cpp:39 ../src/menus/search_menu.cpp:45
 msgctxt "Menu|"
 msgid "Using 1st Style"
 msgstr ""
 
-#: ../src/menus/search_menu.cpp:38 ../src/menus/search_menu.cpp:44
+#: ../src/menus/search_menu.cpp:40 ../src/menus/search_menu.cpp:46
 msgctxt "Menu|"
 msgid "Using 2nd Style"
 msgstr ""
 
-#: ../src/menus/search_menu.cpp:39 ../src/menus/search_menu.cpp:45
+#: ../src/menus/search_menu.cpp:41 ../src/menus/search_menu.cpp:47
 msgctxt "Menu|"
 msgid "Using 3rd Style"
 msgstr ""
 
-#: ../src/menus/search_menu.cpp:40 ../src/menus/search_menu.cpp:46
+#: ../src/menus/search_menu.cpp:42 ../src/menus/search_menu.cpp:48
 msgctxt "Menu|"
 msgid "Using 4th Style"
 msgstr ""
 
-#: ../src/menus/search_menu.cpp:41 ../src/menus/search_menu.cpp:47
+#: ../src/menus/search_menu.cpp:43 ../src/menus/search_menu.cpp:49
 msgctxt "Menu|"
 msgid "Using 5th Style"
 msgstr ""
 
-#: ../src/menus/search_menu.cpp:42
+#: ../src/menus/search_menu.cpp:44
 msgctxt "Menu|"
 msgid "Style &One Token"
 msgstr ""
 
-#: ../src/menus/search_menu.cpp:48
+#: ../src/menus/search_menu.cpp:50
 msgctxt "Menu|"
 msgid "Clear Style"
 msgstr ""
 
-#: ../src/menus/search_menu.cpp:49
+#: ../src/menus/search_menu.cpp:51
 msgctxt "Menu|"
 msgid "Clear 1st Style"
 msgstr ""
 
-#: ../src/menus/search_menu.cpp:50
+#: ../src/menus/search_menu.cpp:52
 msgctxt "Menu|"
 msgid "Clear 2nd Style"
 msgstr ""
 
-#: ../src/menus/search_menu.cpp:51
+#: ../src/menus/search_menu.cpp:53
 msgctxt "Menu|"
 msgid "Clear 3rd Style"
 msgstr ""
 
-#: ../src/menus/search_menu.cpp:52
+#: ../src/menus/search_menu.cpp:54
 msgctxt "Menu|"
 msgid "Clear 4th Style"
 msgstr ""
 
-#: ../src/menus/search_menu.cpp:53
+#: ../src/menus/search_menu.cpp:55
 msgctxt "Menu|"
 msgid "Clear 5th Style"
 msgstr ""
 
-#: ../src/menus/search_menu.cpp:54
+#: ../src/menus/search_menu.cpp:56
 msgctxt "Menu|"
 msgid "Clear all Styles"
 msgstr ""
 
-#: ../src/menus/search_menu.cpp:55
+#: ../src/menus/search_menu.cpp:57
 msgctxt "Menu|"
 msgid "&Jump Up"
-msgstr ""
-
-#: ../src/menus/search_menu.cpp:56 ../src/menus/search_menu.cpp:63
-#: ../src/menus/search_menu.cpp:70
-msgctxt "Menu|"
-msgid "1st Style"
-msgstr ""
-
-#: ../src/menus/search_menu.cpp:57 ../src/menus/search_menu.cpp:64
-#: ../src/menus/search_menu.cpp:71
-msgctxt "Menu|"
-msgid "2nd Style"
 msgstr ""
 
 #: ../src/menus/search_menu.cpp:58 ../src/menus/search_menu.cpp:65
 #: ../src/menus/search_menu.cpp:72
 msgctxt "Menu|"
-msgid "3rd Style"
+msgid "1st Style"
 msgstr ""
 
 #: ../src/menus/search_menu.cpp:59 ../src/menus/search_menu.cpp:66
 #: ../src/menus/search_menu.cpp:73
 msgctxt "Menu|"
-msgid "4th Style"
+msgid "2nd Style"
 msgstr ""
 
 #: ../src/menus/search_menu.cpp:60 ../src/menus/search_menu.cpp:67
 #: ../src/menus/search_menu.cpp:74
 msgctxt "Menu|"
-msgid "5th Style"
+msgid "3rd Style"
 msgstr ""
 
 #: ../src/menus/search_menu.cpp:61 ../src/menus/search_menu.cpp:68
+#: ../src/menus/search_menu.cpp:75
+msgctxt "Menu|"
+msgid "4th Style"
+msgstr ""
+
+#: ../src/menus/search_menu.cpp:62 ../src/menus/search_menu.cpp:69
 #: ../src/menus/search_menu.cpp:76
+msgctxt "Menu|"
+msgid "5th Style"
+msgstr ""
+
+#: ../src/menus/search_menu.cpp:63 ../src/menus/search_menu.cpp:70
+#: ../src/menus/search_menu.cpp:78
 msgctxt "Menu|"
 msgid "Find Mark Style"
 msgstr ""
 
-#: ../src/menus/search_menu.cpp:62
+#: ../src/menus/search_menu.cpp:64
 msgctxt "Menu|"
 msgid "Jump &Down"
 msgstr ""
 
-#: ../src/menus/search_menu.cpp:69
+#: ../src/menus/search_menu.cpp:71
 msgctxt "Menu|"
 msgid "&Copy Styled Text"
 msgstr ""
 
-#: ../src/menus/search_menu.cpp:75
+#: ../src/menus/search_menu.cpp:77
 msgctxt "Menu|"
 msgid "All Styles"
 msgstr ""
 
-#: ../src/menus/search_menu.cpp:78
+#: ../src/menus/search_menu.cpp:80
 msgctxt "Menu|"
 msgid "&Bookmark"
 msgstr ""
 
-#: ../src/menus/search_menu.cpp:79
+#: ../src/menus/search_menu.cpp:81
 msgctxt "Menu|"
 msgid "Toggle Bookmark"
 msgstr ""
 
-#: ../src/menus/search_menu.cpp:80
+#: ../src/menus/search_menu.cpp:82
 msgctxt "Menu|"
 msgid "Next Bookmark"
 msgstr ""
 
-#: ../src/menus/search_menu.cpp:81
+#: ../src/menus/search_menu.cpp:83
 msgctxt "Menu|"
 msgid "Previous Bookmark"
 msgstr ""
 
-#: ../src/menus/search_menu.cpp:82
+#: ../src/menus/search_menu.cpp:84
 msgctxt "Menu|"
 msgid "Clear All Bookmarks"
 msgstr ""
 
-#: ../src/menus/search_menu.cpp:83
+#: ../src/menus/search_menu.cpp:85
 msgctxt "Menu|"
 msgid "Cut Bookmarked Lines"
 msgstr ""
 
-#: ../src/menus/search_menu.cpp:84
+#: ../src/menus/search_menu.cpp:86
 msgctxt "Menu|"
 msgid "Copy Bookmarked Lines"
 msgstr ""
 
-#: ../src/menus/search_menu.cpp:85
+#: ../src/menus/search_menu.cpp:87
 msgctxt "Menu|"
 msgid "Paste to (Replace) Bookmarked Lines"
 msgstr ""
 
-#: ../src/menus/search_menu.cpp:86
+#: ../src/menus/search_menu.cpp:88
 msgctxt "Menu|"
 msgid "Remove Bookmarked Lines"
 msgstr ""
 
-#: ../src/menus/search_menu.cpp:87
+#: ../src/menus/search_menu.cpp:89
 msgctxt "Menu|"
 msgid "Remove Non-Bookmarked Lines"
 msgstr ""
 
-#: ../src/menus/search_menu.cpp:88
+#: ../src/menus/search_menu.cpp:90
 msgctxt "Menu|"
 msgid "Inverse Bookmarks"
 msgstr ""
 
-#: ../src/menus/search_menu.cpp:90
+#: ../src/menus/search_menu.cpp:92
 msgctxt "Menu|"
 msgid "Find characters in rang&e..."
 msgstr ""
@@ -1853,27 +2291,27 @@ msgctxt "Menu|"
 msgid "Monito&ring (tail -f)"
 msgstr ""
 
-#: ../src/menus/help_menu.cpp:11
+#: ../src/menus/help_menu.cpp:12
 msgctxt "Menu|"
 msgid "Help"
 msgstr ""
 
-#: ../src/menus/help_menu.cpp:12
+#: ../src/menus/help_menu.cpp:13
 msgctxt "Menu|"
 msgid "About"
 msgstr ""
 
-#: ../src/documents/recent_files_menu.cpp:67
+#: ../src/documents/recent_files_menu.cpp:73
 msgctxt "Menu|"
 msgid "Restore Recent Closed File"
 msgstr ""
 
-#: ../src/documents/recent_files_menu.cpp:68
+#: ../src/documents/recent_files_menu.cpp:74
 msgctxt "Menu|"
 msgid "Open All Recent Files"
 msgstr ""
 
-#: ../src/documents/recent_files_menu.cpp:69
+#: ../src/documents/recent_files_menu.cpp:75
 msgctxt "Menu|"
 msgid "Empty Recent Files List"
 msgstr ""
@@ -1883,7 +2321,7 @@ msgctxt "Menu|"
 msgid "&Language"
 msgstr ""
 
-#: ../src/documents/languages.cpp:91 ../src/menus/language_menu.cpp:31
+#: ../src/documents/languages.cpp:94 ../src/menus/language_menu.cpp:31
 msgctxt "Menu|"
 msgid "None (Normal Text)"
 msgstr ""
@@ -1893,37 +2331,37 @@ msgctxt "Menu|"
 msgid "A"
 msgstr ""
 
-#: ../src/documents/languages.cpp:92 ../src/menus/language_menu.cpp:34
+#: ../src/documents/languages.cpp:95 ../src/menus/language_menu.cpp:34
 msgctxt "Menu|"
 msgid "ActionScript"
 msgstr ""
 
-#: ../src/documents/languages.cpp:93 ../src/menus/language_menu.cpp:35
+#: ../src/documents/languages.cpp:96 ../src/menus/language_menu.cpp:35
 msgctxt "Menu|"
 msgid "Ada"
 msgstr ""
 
-#: ../src/documents/languages.cpp:94 ../src/menus/language_menu.cpp:36
+#: ../src/documents/languages.cpp:97 ../src/menus/language_menu.cpp:36
 msgctxt "Menu|"
 msgid "ASN.1"
 msgstr ""
 
-#: ../src/documents/languages.cpp:95 ../src/menus/language_menu.cpp:37
+#: ../src/documents/languages.cpp:98 ../src/menus/language_menu.cpp:37
 msgctxt "Menu|"
 msgid "ASP"
 msgstr ""
 
-#: ../src/documents/languages.cpp:96 ../src/menus/language_menu.cpp:38
+#: ../src/documents/languages.cpp:99 ../src/menus/language_menu.cpp:38
 msgctxt "Menu|"
 msgid "Assembly"
 msgstr ""
 
-#: ../src/documents/languages.cpp:97 ../src/menus/language_menu.cpp:39
+#: ../src/documents/languages.cpp:100 ../src/menus/language_menu.cpp:39
 msgctxt "Menu|"
 msgid "AutoIt"
 msgstr ""
 
-#: ../src/documents/languages.cpp:98 ../src/menus/language_menu.cpp:40
+#: ../src/documents/languages.cpp:101 ../src/menus/language_menu.cpp:40
 msgctxt "Menu|"
 msgid "AviSynth"
 msgstr ""
@@ -1933,74 +2371,74 @@ msgctxt "Menu|"
 msgid "B"
 msgstr ""
 
-#: ../src/documents/languages.cpp:99 ../src/menus/language_menu.cpp:42
+#: ../src/documents/languages.cpp:102 ../src/menus/language_menu.cpp:42
 msgctxt "Menu|"
 msgid "BaanC"
 msgstr ""
 
-#: ../src/documents/languages.cpp:100 ../src/menus/language_menu.cpp:43
+#: ../src/documents/languages.cpp:103 ../src/menus/language_menu.cpp:43
 msgctxt "Menu|"
 msgid "Batch"
 msgstr ""
 
-#: ../src/documents/languages.cpp:101 ../src/menus/language_menu.cpp:44
+#: ../src/documents/languages.cpp:104 ../src/menus/language_menu.cpp:44
 msgctxt "Menu|"
 msgid "Blitzbasic"
 msgstr ""
 
-#: ../src/documents/languages.cpp:102 ../src/menus/language_menu.cpp:45
+#: ../src/documents/languages.cpp:105 ../src/menus/language_menu.cpp:45
 #: ../src/menus/language_menu.cpp:46
 msgctxt "Menu|"
 msgid "C"
 msgstr ""
 
-#: ../src/documents/languages.cpp:103 ../src/menus/language_menu.cpp:47
+#: ../src/documents/languages.cpp:106 ../src/menus/language_menu.cpp:47
 msgctxt "Menu|"
 msgid "C#"
 msgstr ""
 
-#: ../src/documents/languages.cpp:104 ../src/menus/language_menu.cpp:48
+#: ../src/documents/languages.cpp:107 ../src/menus/language_menu.cpp:48
 msgctxt "Menu|"
 msgid "C++"
 msgstr ""
 
-#: ../src/documents/languages.cpp:105 ../src/menus/language_menu.cpp:49
+#: ../src/documents/languages.cpp:108 ../src/menus/language_menu.cpp:49
 msgctxt "Menu|"
 msgid "Caml"
 msgstr ""
 
-#: ../src/documents/languages.cpp:106 ../src/menus/language_menu.cpp:50
+#: ../src/documents/languages.cpp:109 ../src/menus/language_menu.cpp:50
 msgctxt "Menu|"
 msgid "CMake"
 msgstr ""
 
-#: ../src/documents/languages.cpp:107 ../src/menus/language_menu.cpp:51
+#: ../src/documents/languages.cpp:110 ../src/menus/language_menu.cpp:51
 msgctxt "Menu|"
 msgid "COBOL"
 msgstr ""
 
-#: ../src/documents/languages.cpp:108 ../src/menus/language_menu.cpp:52
+#: ../src/documents/languages.cpp:111 ../src/menus/language_menu.cpp:52
 msgctxt "Menu|"
 msgid "CSound"
 msgstr ""
 
-#: ../src/documents/languages.cpp:109 ../src/menus/language_menu.cpp:53
+#: ../src/documents/languages.cpp:112 ../src/menus/language_menu.cpp:53
 msgctxt "Menu|"
 msgid "CoffeeScript"
 msgstr ""
 
-#: ../src/documents/languages.cpp:110 ../src/menus/language_menu.cpp:54
+#: ../src/documents/languages.cpp:113 ../src/menus/language_menu.cpp:54
 msgctxt "Menu|"
 msgid "CSS"
 msgstr ""
 
-#: ../src/documents/languages.cpp:111 ../src/menus/language_menu.cpp:55
+#: ../src/documents/languages.cpp:114 ../src/menus/language_menu.cpp:55
 #: ../src/menus/language_menu.cpp:56
 msgctxt "Menu|"
 msgid "D"
 msgstr ""
 
-#: ../src/documents/languages.cpp:112 ../src/menus/language_menu.cpp:57
+#: ../src/documents/languages.cpp:115 ../src/menus/language_menu.cpp:57
 msgctxt "Menu|"
 msgid "Diff"
 msgstr ""
@@ -2010,22 +2448,22 @@ msgctxt "Menu|"
 msgid "E"
 msgstr ""
 
-#: ../src/documents/languages.cpp:113 ../src/menus/language_menu.cpp:59
+#: ../src/documents/languages.cpp:116 ../src/menus/language_menu.cpp:59
 msgctxt "Menu|"
 msgid "Erlang"
 msgstr ""
 
-#: ../src/documents/languages.cpp:114 ../src/menus/language_menu.cpp:60
+#: ../src/documents/languages.cpp:117 ../src/menus/language_menu.cpp:60
 msgctxt "Menu|"
 msgid "ErrorList"
 msgstr ""
 
-#: ../src/documents/languages.cpp:115 ../src/menus/language_menu.cpp:61
+#: ../src/documents/languages.cpp:118 ../src/menus/language_menu.cpp:61
 msgctxt "Menu|"
 msgid "Escape Sequence (ANSI)"
 msgstr ""
 
-#: ../src/documents/languages.cpp:116 ../src/menus/language_menu.cpp:62
+#: ../src/documents/languages.cpp:119 ../src/menus/language_menu.cpp:62
 msgctxt "Menu|"
 msgid "ESCRIPT"
 msgstr ""
@@ -2035,22 +2473,22 @@ msgctxt "Menu|"
 msgid "F"
 msgstr ""
 
-#: ../src/documents/languages.cpp:117 ../src/menus/language_menu.cpp:64
+#: ../src/documents/languages.cpp:120 ../src/menus/language_menu.cpp:64
 msgctxt "Menu|"
 msgid "Forth"
 msgstr ""
 
-#: ../src/documents/languages.cpp:118 ../src/menus/language_menu.cpp:65
+#: ../src/documents/languages.cpp:121 ../src/menus/language_menu.cpp:65
 msgctxt "Menu|"
 msgid "Fortran (free form)"
 msgstr ""
 
-#: ../src/documents/languages.cpp:119 ../src/menus/language_menu.cpp:66
+#: ../src/documents/languages.cpp:122 ../src/menus/language_menu.cpp:66
 msgctxt "Menu|"
 msgid "Fortran (fixed form)"
 msgstr ""
 
-#: ../src/documents/languages.cpp:120 ../src/menus/language_menu.cpp:67
+#: ../src/documents/languages.cpp:123 ../src/menus/language_menu.cpp:67
 msgctxt "Menu|"
 msgid "Freebasic"
 msgstr ""
@@ -2060,17 +2498,17 @@ msgctxt "Menu|"
 msgid "G"
 msgstr ""
 
-#: ../src/documents/languages.cpp:121 ../src/menus/language_menu.cpp:69
+#: ../src/documents/languages.cpp:124 ../src/menus/language_menu.cpp:69
 msgctxt "Menu|"
 msgid "GDScript"
 msgstr ""
 
-#: ../src/documents/languages.cpp:122 ../src/menus/language_menu.cpp:70
+#: ../src/documents/languages.cpp:125 ../src/menus/language_menu.cpp:70
 msgctxt "Menu|"
 msgid "Go"
 msgstr ""
 
-#: ../src/documents/languages.cpp:123 ../src/menus/language_menu.cpp:71
+#: ../src/documents/languages.cpp:126 ../src/menus/language_menu.cpp:71
 msgctxt "Menu|"
 msgid "Gui4Cli"
 msgstr ""
@@ -2080,17 +2518,17 @@ msgctxt "Menu|"
 msgid "H"
 msgstr ""
 
-#: ../src/documents/languages.cpp:124 ../src/menus/language_menu.cpp:73
+#: ../src/documents/languages.cpp:127 ../src/menus/language_menu.cpp:73
 msgctxt "Menu|"
 msgid "Haskell"
 msgstr ""
 
-#: ../src/documents/languages.cpp:125 ../src/menus/language_menu.cpp:74
+#: ../src/documents/languages.cpp:128 ../src/menus/language_menu.cpp:74
 msgctxt "Menu|"
 msgid "Hollywood"
 msgstr ""
 
-#: ../src/documents/languages.cpp:126 ../src/menus/language_menu.cpp:75
+#: ../src/documents/languages.cpp:129 ../src/menus/language_menu.cpp:75
 msgctxt "Menu|"
 msgid "HTML"
 msgstr ""
@@ -2100,17 +2538,17 @@ msgctxt "Menu|"
 msgid "I"
 msgstr ""
 
-#: ../src/documents/languages.cpp:127 ../src/menus/language_menu.cpp:77
+#: ../src/documents/languages.cpp:130 ../src/menus/language_menu.cpp:77
 msgctxt "Menu|"
 msgid "INI file"
 msgstr ""
 
-#: ../src/documents/languages.cpp:128 ../src/menus/language_menu.cpp:78
+#: ../src/documents/languages.cpp:131 ../src/menus/language_menu.cpp:78
 msgctxt "Menu|"
 msgid "Inno Setup"
 msgstr ""
 
-#: ../src/documents/languages.cpp:129 ../src/menus/language_menu.cpp:79
+#: ../src/documents/languages.cpp:132 ../src/menus/language_menu.cpp:79
 msgctxt "Menu|"
 msgid "Intel HEX"
 msgstr ""
@@ -2120,32 +2558,32 @@ msgctxt "Menu|"
 msgid "J"
 msgstr ""
 
-#: ../src/documents/languages.cpp:130 ../src/menus/language_menu.cpp:81
+#: ../src/documents/languages.cpp:133 ../src/menus/language_menu.cpp:81
 msgctxt "Menu|"
 msgid "Java"
 msgstr ""
 
-#: ../src/documents/languages.cpp:131 ../src/menus/language_menu.cpp:82
+#: ../src/documents/languages.cpp:134 ../src/menus/language_menu.cpp:82
 msgctxt "Menu|"
 msgid "JavaScript"
 msgstr ""
 
-#: ../src/documents/languages.cpp:132 ../src/menus/language_menu.cpp:83
+#: ../src/documents/languages.cpp:135 ../src/menus/language_menu.cpp:83
 msgctxt "Menu|"
 msgid "JSON"
 msgstr ""
 
-#: ../src/documents/languages.cpp:133 ../src/menus/language_menu.cpp:84
+#: ../src/documents/languages.cpp:136 ../src/menus/language_menu.cpp:84
 msgctxt "Menu|"
 msgid "JSON5"
 msgstr ""
 
-#: ../src/documents/languages.cpp:134 ../src/menus/language_menu.cpp:85
+#: ../src/documents/languages.cpp:137 ../src/menus/language_menu.cpp:85
 msgctxt "Menu|"
 msgid "JSP"
 msgstr ""
 
-#: ../src/documents/languages.cpp:135 ../src/menus/language_menu.cpp:86
+#: ../src/documents/languages.cpp:138 ../src/menus/language_menu.cpp:86
 msgctxt "Menu|"
 msgid "KIXtart"
 msgstr ""
@@ -2155,17 +2593,17 @@ msgctxt "Menu|"
 msgid "L"
 msgstr ""
 
-#: ../src/documents/languages.cpp:136 ../src/menus/language_menu.cpp:88
+#: ../src/documents/languages.cpp:139 ../src/menus/language_menu.cpp:88
 msgctxt "Menu|"
 msgid "LaTeX"
 msgstr ""
 
-#: ../src/documents/languages.cpp:137 ../src/menus/language_menu.cpp:89
+#: ../src/documents/languages.cpp:140 ../src/menus/language_menu.cpp:89
 msgctxt "Menu|"
 msgid "LISP"
 msgstr ""
 
-#: ../src/documents/languages.cpp:138 ../src/menus/language_menu.cpp:90
+#: ../src/documents/languages.cpp:141 ../src/menus/language_menu.cpp:90
 msgctxt "Menu|"
 msgid "Lua"
 msgstr ""
@@ -2175,27 +2613,27 @@ msgctxt "Menu|"
 msgid "M"
 msgstr ""
 
-#: ../src/documents/languages.cpp:139 ../src/menus/language_menu.cpp:92
+#: ../src/documents/languages.cpp:142 ../src/menus/language_menu.cpp:92
 msgctxt "Menu|"
 msgid "Makefile"
 msgstr ""
 
-#: ../src/documents/languages.cpp:140 ../src/menus/language_menu.cpp:93
+#: ../src/documents/languages.cpp:143 ../src/menus/language_menu.cpp:93
 msgctxt "Menu|"
 msgid "Matlab"
 msgstr ""
 
-#: ../src/documents/languages.cpp:141 ../src/menus/language_menu.cpp:94
+#: ../src/documents/languages.cpp:144 ../src/menus/language_menu.cpp:94
 msgctxt "Menu|"
 msgid "Microsoft Transact-SQL"
 msgstr ""
 
-#: ../src/documents/languages.cpp:142 ../src/menus/language_menu.cpp:95
+#: ../src/documents/languages.cpp:145 ../src/menus/language_menu.cpp:95
 msgctxt "Menu|"
 msgid "MMIXAL"
 msgstr ""
 
-#: ../src/documents/languages.cpp:143 ../src/menus/language_menu.cpp:96
+#: ../src/documents/languages.cpp:146 ../src/menus/language_menu.cpp:96
 msgctxt "Menu|"
 msgid "MS-DOS Style"
 msgstr ""
@@ -2205,17 +2643,17 @@ msgctxt "Menu|"
 msgid "N"
 msgstr ""
 
-#: ../src/documents/languages.cpp:144 ../src/menus/language_menu.cpp:98
+#: ../src/documents/languages.cpp:147 ../src/menus/language_menu.cpp:98
 msgctxt "Menu|"
 msgid "Nim"
 msgstr ""
 
-#: ../src/documents/languages.cpp:145 ../src/menus/language_menu.cpp:99
+#: ../src/documents/languages.cpp:148 ../src/menus/language_menu.cpp:99
 msgctxt "Menu|"
 msgid "Nncrontab"
 msgstr ""
 
-#: ../src/documents/languages.cpp:146 ../src/menus/language_menu.cpp:100
+#: ../src/documents/languages.cpp:149 ../src/menus/language_menu.cpp:100
 msgctxt "Menu|"
 msgid "NSIS"
 msgstr ""
@@ -2225,12 +2663,12 @@ msgctxt "Menu|"
 msgid "O"
 msgstr ""
 
-#: ../src/documents/languages.cpp:147 ../src/menus/language_menu.cpp:102
+#: ../src/documents/languages.cpp:150 ../src/menus/language_menu.cpp:102
 msgctxt "Menu|"
 msgid "Objective-C"
 msgstr ""
 
-#: ../src/documents/languages.cpp:148 ../src/menus/language_menu.cpp:103
+#: ../src/documents/languages.cpp:151 ../src/menus/language_menu.cpp:103
 msgctxt "Menu|"
 msgid "OScript"
 msgstr ""
@@ -2240,78 +2678,78 @@ msgctxt "Menu|"
 msgid "P"
 msgstr ""
 
-#: ../src/documents/languages.cpp:149 ../src/menus/language_menu.cpp:105
+#: ../src/documents/languages.cpp:152 ../src/menus/language_menu.cpp:105
 msgctxt "Menu|"
 msgid "Pascal"
 msgstr ""
 
-#: ../src/documents/languages.cpp:150 ../src/menus/language_menu.cpp:106
+#: ../src/documents/languages.cpp:153 ../src/menus/language_menu.cpp:106
 msgctxt "Menu|"
 msgid "Perl"
 msgstr ""
 
-#: ../src/documents/languages.cpp:151 ../src/menus/language_menu.cpp:107
+#: ../src/documents/languages.cpp:154 ../src/menus/language_menu.cpp:107
 msgctxt "Menu|"
 msgid "PHP"
 msgstr ""
 
-#: ../src/documents/languages.cpp:152 ../src/menus/language_menu.cpp:108
+#: ../src/documents/languages.cpp:155 ../src/menus/language_menu.cpp:108
 msgctxt "Menu|"
 msgid "PostScript"
 msgstr ""
 
-#: ../src/documents/languages.cpp:153 ../src/menus/language_menu.cpp:109
+#: ../src/documents/languages.cpp:156 ../src/menus/language_menu.cpp:109
 msgctxt "Menu|"
 msgid "PowerShell"
 msgstr ""
 
-#: ../src/documents/languages.cpp:154 ../src/menus/language_menu.cpp:110
+#: ../src/documents/languages.cpp:157 ../src/menus/language_menu.cpp:110
 msgctxt "Menu|"
 msgid "Properties"
 msgstr ""
 
-#: ../src/documents/languages.cpp:155 ../src/menus/language_menu.cpp:111
+#: ../src/documents/languages.cpp:158 ../src/menus/language_menu.cpp:111
 msgctxt "Menu|"
 msgid "Purebasic"
 msgstr ""
 
-#: ../src/documents/languages.cpp:156 ../src/menus/language_menu.cpp:112
+#: ../src/documents/languages.cpp:159 ../src/menus/language_menu.cpp:112
 msgctxt "Menu|"
 msgid "Python"
 msgstr ""
 
-#: ../src/documents/languages.cpp:157 ../src/menus/language_menu.cpp:113
+#: ../src/documents/languages.cpp:160 ../src/menus/language_menu.cpp:113
 #: ../src/menus/language_menu.cpp:114
 msgctxt "Menu|"
 msgid "R"
 msgstr ""
 
-#: ../src/documents/languages.cpp:158 ../src/menus/language_menu.cpp:115
+#: ../src/documents/languages.cpp:161 ../src/menus/language_menu.cpp:115
 msgctxt "Menu|"
 msgid "Raku"
 msgstr ""
 
-#: ../src/documents/languages.cpp:159 ../src/menus/language_menu.cpp:116
+#: ../src/documents/languages.cpp:162 ../src/menus/language_menu.cpp:116
 msgctxt "Menu|"
 msgid "REBOL"
 msgstr ""
 
-#: ../src/documents/languages.cpp:160 ../src/menus/language_menu.cpp:117
+#: ../src/documents/languages.cpp:163 ../src/menus/language_menu.cpp:117
 msgctxt "Menu|"
 msgid "Registry"
 msgstr ""
 
-#: ../src/documents/languages.cpp:161 ../src/menus/language_menu.cpp:118
+#: ../src/documents/languages.cpp:164 ../src/menus/language_menu.cpp:118
 msgctxt "Menu|"
 msgid "Resource file"
 msgstr ""
 
-#: ../src/documents/languages.cpp:162 ../src/menus/language_menu.cpp:119
+#: ../src/documents/languages.cpp:165 ../src/menus/language_menu.cpp:119
 msgctxt "Menu|"
 msgid "Ruby"
 msgstr ""
 
-#: ../src/documents/languages.cpp:163 ../src/menus/language_menu.cpp:120
+#: ../src/documents/languages.cpp:166 ../src/menus/language_menu.cpp:120
 msgctxt "Menu|"
 msgid "Rust"
 msgstr ""
@@ -2321,47 +2759,47 @@ msgctxt "Menu|"
 msgid "S"
 msgstr ""
 
-#: ../src/documents/languages.cpp:164 ../src/menus/language_menu.cpp:122
+#: ../src/documents/languages.cpp:167 ../src/menus/language_menu.cpp:122
 msgctxt "Menu|"
 msgid "SAS"
 msgstr ""
 
-#: ../src/documents/languages.cpp:165 ../src/menus/language_menu.cpp:123
+#: ../src/documents/languages.cpp:168 ../src/menus/language_menu.cpp:123
 msgctxt "Menu|"
 msgid "Shell"
 msgstr ""
 
-#: ../src/documents/languages.cpp:166 ../src/menus/language_menu.cpp:124
+#: ../src/documents/languages.cpp:169 ../src/menus/language_menu.cpp:124
 msgctxt "Menu|"
 msgid "Scheme"
 msgstr ""
 
-#: ../src/documents/languages.cpp:167 ../src/menus/language_menu.cpp:125
+#: ../src/documents/languages.cpp:170 ../src/menus/language_menu.cpp:125
 msgctxt "Menu|"
 msgid "Smalltalk"
 msgstr ""
 
-#: ../src/documents/languages.cpp:168 ../src/menus/language_menu.cpp:126
+#: ../src/documents/languages.cpp:171 ../src/menus/language_menu.cpp:126
 msgctxt "Menu|"
 msgid "Spice"
 msgstr ""
 
-#: ../src/documents/languages.cpp:169 ../src/menus/language_menu.cpp:127
+#: ../src/documents/languages.cpp:172 ../src/menus/language_menu.cpp:127
 msgctxt "Menu|"
 msgid "SQL"
 msgstr ""
 
-#: ../src/documents/languages.cpp:170 ../src/menus/language_menu.cpp:128
+#: ../src/documents/languages.cpp:173 ../src/menus/language_menu.cpp:128
 msgctxt "Menu|"
 msgid "Structured Text"
 msgstr ""
 
-#: ../src/documents/languages.cpp:171 ../src/menus/language_menu.cpp:129
+#: ../src/documents/languages.cpp:174 ../src/menus/language_menu.cpp:129
 msgctxt "Menu|"
 msgid "Swift"
 msgstr ""
 
-#: ../src/documents/languages.cpp:172 ../src/menus/language_menu.cpp:130
+#: ../src/documents/languages.cpp:175 ../src/menus/language_menu.cpp:130
 msgctxt "Menu|"
 msgid "S-Record"
 msgstr ""
@@ -2371,32 +2809,32 @@ msgctxt "Menu|"
 msgid "T"
 msgstr ""
 
-#: ../src/documents/languages.cpp:173 ../src/menus/language_menu.cpp:132
+#: ../src/documents/languages.cpp:176 ../src/menus/language_menu.cpp:132
 msgctxt "Menu|"
 msgid "TCL"
 msgstr ""
 
-#: ../src/documents/languages.cpp:174 ../src/menus/language_menu.cpp:133
+#: ../src/documents/languages.cpp:177 ../src/menus/language_menu.cpp:133
 msgctxt "Menu|"
 msgid "Tektronix extended HEX"
 msgstr ""
 
-#: ../src/documents/languages.cpp:175 ../src/menus/language_menu.cpp:134
+#: ../src/documents/languages.cpp:178 ../src/menus/language_menu.cpp:134
 msgctxt "Menu|"
 msgid "TeX"
 msgstr ""
 
-#: ../src/documents/languages.cpp:176 ../src/menus/language_menu.cpp:135
+#: ../src/documents/languages.cpp:179 ../src/menus/language_menu.cpp:135
 msgctxt "Menu|"
 msgid "TOML"
 msgstr ""
 
-#: ../src/documents/languages.cpp:177 ../src/menus/language_menu.cpp:136
+#: ../src/documents/languages.cpp:180 ../src/menus/language_menu.cpp:136
 msgctxt "Menu|"
 msgid "txt2tags"
 msgstr ""
 
-#: ../src/documents/languages.cpp:178 ../src/menus/language_menu.cpp:137
+#: ../src/documents/languages.cpp:181 ../src/menus/language_menu.cpp:137
 msgctxt "Menu|"
 msgid "TypeScript"
 msgstr ""
@@ -2406,32 +2844,32 @@ msgctxt "Menu|"
 msgid "V"
 msgstr ""
 
-#: ../src/documents/languages.cpp:179 ../src/menus/language_menu.cpp:139
+#: ../src/documents/languages.cpp:182 ../src/menus/language_menu.cpp:139
 msgctxt "Menu|"
 msgid "Visual Basic"
 msgstr ""
 
-#: ../src/documents/languages.cpp:180 ../src/menus/language_menu.cpp:140
+#: ../src/documents/languages.cpp:183 ../src/menus/language_menu.cpp:140
 msgctxt "Menu|"
 msgid "Visual Prolog"
 msgstr ""
 
-#: ../src/documents/languages.cpp:181 ../src/menus/language_menu.cpp:141
+#: ../src/documents/languages.cpp:184 ../src/menus/language_menu.cpp:141
 msgctxt "Menu|"
 msgid "VHDL"
 msgstr ""
 
-#: ../src/documents/languages.cpp:182 ../src/menus/language_menu.cpp:142
+#: ../src/documents/languages.cpp:185 ../src/menus/language_menu.cpp:142
 msgctxt "Menu|"
 msgid "Verilog"
 msgstr ""
 
-#: ../src/documents/languages.cpp:183 ../src/menus/language_menu.cpp:143
+#: ../src/documents/languages.cpp:186 ../src/menus/language_menu.cpp:143
 msgctxt "Menu|"
 msgid "XML"
 msgstr ""
 
-#: ../src/documents/languages.cpp:184 ../src/menus/language_menu.cpp:144
+#: ../src/documents/languages.cpp:187 ../src/menus/language_menu.cpp:144
 msgctxt "Menu|"
 msgid "YAML"
 msgstr ""
@@ -2459,6 +2897,16 @@ msgstr ""
 #: ../src/menus/language_menu.cpp:150
 msgctxt "Menu|"
 msgid "User-Defined"
+msgstr ""
+
+#: ../src/menus/settings_menu.cpp:12
+msgctxt "Menu|"
+msgid "Se&ttings"
+msgstr ""
+
+#: ../src/menus/settings_menu.cpp:13
+msgctxt "Menu|"
+msgid "&Preferences..."
 msgstr ""
 
 #: ../src/c_message_box.cpp:91
@@ -2534,474 +2982,1702 @@ msgctxt "Questions|"
 msgid "N&o to all"
 msgstr ""
 
-#: ../src/documents/languages.cpp:91
-msgctxt "StatusBar|"
-msgid "Normal text file"
+#: ../src/search/regular_expression.cpp:114
+#, qt-format
+msgctxt "RegularExpression|"
+msgid "At character %1."
 msgstr ""
 
-#: ../src/documents/languages.cpp:92
-msgctxt "StatusBar|"
-msgid "Flash ActionScript file"
+#: ../src/scale_keys.cpp:45
+msgctxt "ScaleKeys|"
+msgid "Larger"
 msgstr ""
 
-#: ../src/documents/languages.cpp:93
-msgctxt "StatusBar|"
-msgid "Ada file"
+#: ../src/scale_keys.cpp:49
+msgctxt "ScaleKeys|"
+msgid "Smaller"
+msgstr ""
+
+#: ../src/scale_keys.cpp:51
+msgctxt "ScaleKeys|"
+msgid "Back to 100%"
+msgstr ""
+
+#: ../src/settings_pages/appearance_pages.cpp:37
+msgctxt "Settings|"
+msgid "Appearance"
+msgstr ""
+
+#: ../src/settings_pages/caret_page.cpp:38
+msgctxt "Settings|"
+msgid "Caret and lines"
+msgstr ""
+
+#: ../src/settings_pages/caret_page.cpp:44
+msgctxt "Settings|"
+msgid "Caret"
+msgstr ""
+
+#: ../src/settings_pages/caret_page.cpp:45
+msgctxt "Settings|"
+msgid "Width:"
+msgstr ""
+
+#: ../src/settings_pages/caret_page.cpp:46
+msgctxt "Settings|"
+msgid "Block"
+msgstr ""
+
+#: ../src/settings_pages/caret_page.cpp:46
+msgctxt "Settings|"
+msgid "Block after"
+msgstr ""
+
+#: ../src/settings_pages/caret_page.cpp:47
+msgctxt "Settings|"
+msgid "Blink"
+msgstr ""
+
+#: ../src/settings_pages/caret_page.cpp:48
+msgctxt "Settings|"
+msgid "Blink rate:"
+msgstr ""
+
+#: ../src/settings_pages/caret_page.cpp:48
+msgctxt "Settings|"
+msgid "ms"
+msgstr ""
+
+#: ../src/settings_pages/caret_page.cpp:51
+msgctxt "Settings|"
+msgid "Current line"
+msgstr ""
+
+#: ../src/settings_pages/caret_page.cpp:53
+#: ../src/settings_pages/indentation_page.cpp:64
+#: ../src/settings_pages/margins_page.cpp:63
+msgctxt "Settings|"
+msgid "None"
+msgstr ""
+
+#: ../src/settings_pages/caret_page.cpp:53
+msgctxt "Settings|"
+msgid "Highlight the background"
+msgstr ""
+
+#: ../src/settings_pages/caret_page.cpp:54
+msgctxt "Settings|"
+msgid "Frame"
+msgstr ""
+
+#: ../src/settings_pages/caret_page.cpp:56
+msgctxt "Settings|"
+msgid "Width of the frame:"
+msgstr ""
+
+#: ../src/settings_pages/caret_page.cpp:56
+#: ../src/settings_pages/margins_page.cpp:72
+msgctxt "Settings|"
+msgid "px"
+msgstr ""
+
+#: ../src/settings_pages/caret_page.cpp:58
+msgctxt "Settings|"
+msgid "Word wrap"
+msgstr ""
+
+#: ../src/settings_pages/caret_page.cpp:59
+msgctxt "Settings|"
+msgid "Wrap long lines in every new tab"
+msgstr ""
+
+#: ../src/settings_pages/caret_page.cpp:60
+msgctxt "Settings|"
+msgid "Wrapped lines:"
+msgstr ""
+
+#: ../src/settings_pages/caret_page.cpp:61
+msgctxt "Settings|"
+msgid "Default"
+msgstr ""
+
+#: ../src/settings_pages/caret_page.cpp:61
+msgctxt "Settings|"
+msgid "Aligned"
+msgstr ""
+
+#: ../src/settings_pages/caret_page.cpp:61
+msgctxt "Settings|"
+msgid "Indented"
+msgstr ""
+
+#: ../src/settings_pages/colors_page.cpp:61
+msgctxt "Settings|"
+msgid "Colors"
+msgstr ""
+
+#: ../src/settings_pages/colors_page.cpp:80
+msgctxt "Settings|"
+msgid "Selected text"
+msgstr ""
+
+#: ../src/settings_pages/colors_page.cpp:81
+msgctxt "Settings|"
+msgid "Give selected text its own color, from the theme"
+msgstr ""
+
+#: ../src/settings_pages/completion_page.cpp:33
+msgctxt "Settings|"
+msgid "Auto-Completion"
+msgstr ""
+
+#: ../src/settings_pages/completion_page.cpp:36
+msgctxt "Settings|"
+msgid "While typing"
+msgstr ""
+
+#: ../src/settings_pages/completion_page.cpp:37
+msgctxt "Settings|"
+msgid "Suggest words"
+msgstr ""
+
+#: ../src/settings_pages/completion_page.cpp:38
+msgctxt "Settings|"
+msgid "Suggest:"
+msgstr ""
+
+#: ../src/settings_pages/completion_page.cpp:39
+msgctxt "Settings|"
+msgid "Functions"
+msgstr ""
+
+#: ../src/settings_pages/completion_page.cpp:39
+#: ../src/settings_pages/typing_page.cpp:54
+msgctxt "Settings|"
+msgid "Words"
+msgstr ""
+
+#: ../src/settings_pages/completion_page.cpp:39
+msgctxt "Settings|"
+msgid "Both"
+msgstr ""
+
+#: ../src/settings_pages/completion_page.cpp:41
+msgctxt "Settings|"
+msgid "From character:"
+msgstr ""
+
+#: ../src/settings_pages/completion_page.cpp:42
+msgctxt "Settings|"
+msgid "Ignore numbers"
+msgstr ""
+
+#: ../src/settings_pages/completion_page.cpp:43
+msgctxt "Settings|"
+msgid "Short list"
+msgstr ""
+
+#: ../src/settings_pages/completion_page.cpp:44
+msgctxt "Settings|"
+msgid "Insert with Tab"
+msgstr ""
+
+#: ../src/settings_pages/completion_page.cpp:45
+msgctxt "Settings|"
+msgid "Insert with Enter"
+msgstr ""
+
+#: ../src/settings_pages/completion_page.cpp:46
+msgctxt "Settings|"
+msgid "Show a function's parameters"
+msgstr ""
+
+#: ../src/settings_pages/completion_page.cpp:47
+msgctxt "Settings|"
+msgid "Close automatically"
+msgstr ""
+
+#: ../src/settings_pages/completion_page.cpp:50
+msgctxt "Settings|"
+msgid "html/xml tags"
+msgstr ""
+
+#: ../src/settings_pages/completion_page.cpp:51
+msgctxt "Settings|"
+msgid "Open"
+msgstr ""
+
+#: ../src/settings_pages/completion_page.cpp:51
+msgctxt "Settings|"
+msgid "Close"
+msgstr ""
+
+#: ../src/settings_pages/completion_page.cpp:52
+msgctxt "Settings|"
+msgid "Matched pair 1:"
+msgstr ""
+
+#: ../src/settings_pages/completion_page.cpp:52
+msgctxt "Settings|"
+msgid "Matched pair 2:"
+msgstr ""
+
+#: ../src/settings_pages/completion_page.cpp:53
+msgctxt "Settings|"
+msgid "Matched pair 3:"
+msgstr ""
+
+#: ../src/settings_pages/editing_pages.cpp:36
+msgctxt "Settings|"
+msgid "Editing"
+msgstr ""
+
+#: ../src/settings_pages/highlighting_page.cpp:31
+msgctxt "Settings|"
+msgid "Highlighting"
+msgstr ""
+
+#: ../src/settings_pages/highlighting_page.cpp:33
+msgctxt "Settings|"
+msgid "The same word elsewhere"
+msgstr ""
+
+#: ../src/settings_pages/highlighting_page.cpp:34
+msgctxt "Settings|"
+msgid "Highlight it"
+msgstr ""
+
+#: ../src/settings_pages/highlighting_page.cpp:35
+#: ../src/settings_pages/highlighting_page.cpp:40
+msgctxt "Settings|"
+msgid "Match case"
+msgstr ""
+
+#: ../src/settings_pages/highlighting_page.cpp:36
+#: ../src/settings_pages/highlighting_page.cpp:41
+msgctxt "Settings|"
+msgid "Whole word only"
+msgstr ""
+
+#: ../src/settings_pages/highlighting_page.cpp:37
+msgctxt "Settings|"
+msgid "Use the settings of Find"
+msgstr ""
+
+#: ../src/settings_pages/highlighting_page.cpp:38
+msgctxt "Settings|"
+msgid "In the other view too"
+msgstr ""
+
+#: ../src/settings_pages/highlighting_page.cpp:39
+msgctxt "Settings|"
+msgid "Style all occurrences"
+msgstr ""
+
+#: ../src/settings_pages/highlighting_page.cpp:42
+msgctxt "Settings|"
+msgid "Matching tags"
+msgstr ""
+
+#: ../src/settings_pages/highlighting_page.cpp:43
+msgctxt "Settings|"
+msgid "Highlight them"
+msgstr ""
+
+#: ../src/settings_pages/highlighting_page.cpp:44
+msgctxt "Settings|"
+msgid "Highlight their attributes"
+msgstr ""
+
+#: ../src/settings_pages/highlighting_page.cpp:45
+msgctxt "Settings|"
+msgid "Highlight comment/php/asp zones"
+msgstr ""
+
+#: ../src/settings_pages/highlighting_page.cpp:46
+msgctxt "Settings|"
+msgid "Links"
+msgstr ""
+
+#: ../src/settings_pages/highlighting_page.cpp:47
+msgctxt "Settings|"
+msgid "Clickable"
+msgstr ""
+
+#: ../src/settings_pages/highlighting_page.cpp:48
+msgctxt "Settings|"
+msgid "Underline them"
+msgstr ""
+
+#: ../src/settings_pages/highlighting_page.cpp:49
+msgctxt "Settings|"
+msgid "Draw a box around them"
+msgstr ""
+
+#: ../src/settings_pages/highlighting_page.cpp:50
+msgctxt "Settings|"
+msgid "Extra link types:"
+msgstr ""
+
+#: ../src/settings_pages/indentation_page.cpp:57
+msgctxt "Settings|"
+msgid "Indentation"
+msgstr ""
+
+#: ../src/settings_pages/indentation_page.cpp:63
+msgctxt "Settings|"
+msgid "Automatic indent"
+msgstr ""
+
+#: ../src/settings_pages/indentation_page.cpp:64
+msgctxt "Settings|"
+msgid "Basic"
+msgstr ""
+
+#: ../src/settings_pages/indentation_page.cpp:64
+msgctxt "Settings|"
+msgid "Advanced"
+msgstr ""
+
+#: ../src/settings_pages/indentation_page.cpp:66
+msgctxt "Settings|"
+msgid "Tabs"
+msgstr ""
+
+#: ../src/settings_pages/indentation_page.cpp:69
+msgctxt "Settings|"
+msgid "Per language"
+msgstr ""
+
+#: ../src/settings_pages/indentation_page.cpp:81
+msgctxt "Settings|"
+msgid "Use the general values"
+msgstr ""
+
+#: ../src/settings_pages/indentation_page.cpp:144
+msgctxt "Settings|"
+msgid "Indent with:"
+msgstr ""
+
+#: ../src/settings_pages/indentation_page.cpp:144
+msgctxt "Settings|"
+msgid "Tab"
+msgstr ""
+
+#: ../src/settings_pages/indentation_page.cpp:144
+msgctxt "Settings|"
+msgid "Spaces"
+msgstr ""
+
+#: ../src/settings_pages/indentation_page.cpp:145
+msgctxt "Settings|"
+msgid "Size:"
+msgstr ""
+
+#: ../src/settings_pages/indentation_page.cpp:145
+#: ../src/settings_pages/search_page.cpp:41
+msgctxt "Settings|"
+msgid "characters"
+msgstr ""
+
+#: ../src/settings_pages/indentation_page.cpp:147
+msgctxt "Settings|"
+msgid "Backspace removes a whole indent"
+msgstr ""
+
+#: ../src/settings_pages/indentation_page.cpp:217
+#, qt-format
+msgctxt "Settings|"
+msgid "%1 (spaces, %2)"
+msgstr ""
+
+#: ../src/settings_pages/indentation_page.cpp:217
+#, qt-format
+msgctxt "Settings|"
+msgid "%1 (tab, %2)"
+msgstr ""
+
+#: ../src/settings_pages/margins_page.cpp:46
+msgctxt "Settings|"
+msgid "Margins"
+msgstr ""
+
+#: ../src/settings_pages/margins_page.cpp:51
+msgctxt "Settings|"
+msgid "Line numbers"
+msgstr ""
+
+#: ../src/settings_pages/margins_page.cpp:52
+msgctxt "Settings|"
+msgid "Show line numbers"
+msgstr ""
+
+#: ../src/settings_pages/margins_page.cpp:54
+msgctxt "Settings|"
+msgid "Dynamic width"
+msgstr ""
+
+#: ../src/settings_pages/margins_page.cpp:54
+msgctxt "Settings|"
+msgid "Constant width"
+msgstr ""
+
+#: ../src/settings_pages/margins_page.cpp:55
+msgctxt "Settings|"
+msgid "Margin marks"
+msgstr ""
+
+#: ../src/settings_pages/margins_page.cpp:56
+msgctxt "Settings|"
+msgid "Show bookmarks"
+msgstr ""
+
+#: ../src/settings_pages/margins_page.cpp:57
+msgctxt "Settings|"
+msgid "Show changed lines in the margin"
+msgstr ""
+
+#: ../src/settings_pages/margins_page.cpp:58
+msgctxt "Settings|"
+msgid "Show changed lines in the text"
+msgstr ""
+
+#: ../src/settings_pages/margins_page.cpp:60
+msgctxt "Settings|"
+msgid "Folding"
+msgstr ""
+
+#: ../src/settings_pages/margins_page.cpp:62
+msgctxt "Settings|"
+msgid "Simple"
+msgstr ""
+
+#: ../src/settings_pages/margins_page.cpp:62
+msgctxt "Settings|"
+msgid "Arrow"
+msgstr ""
+
+#: ../src/settings_pages/margins_page.cpp:62
+msgctxt "Settings|"
+msgid "Circle"
+msgstr ""
+
+#: ../src/settings_pages/margins_page.cpp:63
+msgctxt "Settings|"
+msgid "Box"
+msgstr ""
+
+#: ../src/settings_pages/margins_page.cpp:66
+msgctxt "Settings|"
+msgid "Vertical edge"
+msgstr ""
+
+#: ../src/settings_pages/margins_page.cpp:67
+msgctxt "Settings|"
+msgid "Columns, separated by spaces:"
+msgstr ""
+
+#: ../src/settings_pages/margins_page.cpp:70
+msgctxt "Settings|"
+msgid "Color the background beyond it instead of a line"
+msgstr ""
+
+#: ../src/settings_pages/margins_page.cpp:71
+msgctxt "Settings|"
+msgid "Space around the text"
+msgstr ""
+
+#: ../src/settings_pages/margins_page.cpp:73
+msgctxt "Settings|"
+msgid "Left:"
+msgstr ""
+
+#: ../src/settings_pages/margins_page.cpp:74
+msgctxt "Settings|"
+msgid "Right:"
+msgstr ""
+
+#: ../src/settings_pages/margins_page.cpp:75
+msgctxt "Settings|"
+msgid "Border:"
+msgstr ""
+
+#: ../src/settings_pages/margins_page.cpp:76
+msgctxt "Settings|"
+msgid "Distraction free"
+msgstr ""
+
+#: ../src/settings_pages/margins_page.cpp:77
+msgctxt "Settings|"
+msgid "Empty part at each side:"
+msgstr ""
+
+#: ../src/settings_pages/margins_page.cpp:78
+msgctxt "Settings|"
+msgid "of the width"
+msgstr ""
+
+#: ../src/settings_pages/search_page.cpp:36
+msgctxt "Settings|"
+msgid "Search"
+msgstr ""
+
+#: ../src/settings_pages/search_page.cpp:42
+msgctxt "Settings|"
+msgid "Find"
+msgstr ""
+
+#: ../src/settings_pages/search_page.cpp:43
+msgctxt "Settings|"
+msgid "Start with the selected text"
+msgstr ""
+
+#: ../src/settings_pages/search_page.cpp:44
+msgctxt "Settings|"
+msgid "With no selection, start with the word at the caret"
+msgstr ""
+
+#: ../src/settings_pages/search_page.cpp:45
+msgctxt "Settings|"
+msgid "Start with at most:"
+msgstr ""
+
+#: ../src/settings_pages/search_page.cpp:47
+msgctxt "Settings|"
+msgid "Search only in a selection from:"
+msgstr ""
+
+#: ../src/settings_pages/search_page.cpp:49
+msgctxt "Settings|"
+msgid "Monospaced font in Find"
+msgstr ""
+
+#: ../src/settings_pages/search_page.cpp:50
+msgctxt "Settings|"
+msgid "Highlight all matches while Find is open"
+msgstr ""
+
+#: ../src/settings_pages/search_page.cpp:51
+msgctxt "Settings|"
+msgid "Find in Files"
+msgstr ""
+
+#: ../src/settings_pages/search_page.cpp:52
+msgctxt "Settings|"
+msgid "Start in the folder of the current file"
+msgstr ""
+
+#: ../src/settings_pages/search_page.cpp:53
+msgctxt "Settings|"
+msgid "Search the saved file, not the open tab"
+msgstr ""
+
+#: ../src/settings_pages/search_page.cpp:54
+msgctxt "Settings|"
+msgid "One result per line"
+msgstr ""
+
+#: ../src/settings_pages/search_page.cpp:55
+msgctxt "Settings|"
+msgid "Keep Find open after it"
+msgstr ""
+
+#: ../src/settings_pages/search_page.cpp:56
+msgctxt "Settings|"
+msgid "Search on Internet"
+msgstr ""
+
+#: ../src/settings_pages/search_page.cpp:57
+msgctxt "Settings|"
+msgid "Own address, with $(CURRENT_WORD) for the word"
+msgstr ""
+
+#: ../src/settings_pages/search_page.cpp:59
+msgctxt "Settings|"
+msgid "Address:"
+msgstr ""
+
+#: ../src/settings_pages/special_characters_page.cpp:31
+msgctxt "Settings|"
+msgid "Special characters"
+msgstr ""
+
+#: ../src/settings_pages/special_characters_page.cpp:33
+msgctxt "Settings|"
+msgid "Line endings"
+msgstr ""
+
+#: ../src/settings_pages/special_characters_page.cpp:34
+msgctxt "Settings|"
+msgid "As a symbol"
+msgstr ""
+
+#: ../src/settings_pages/special_characters_page.cpp:34
+msgctxt "Settings|"
+msgid "As plain text"
+msgstr ""
+
+#: ../src/settings_pages/special_characters_page.cpp:35
+#: ../src/settings_pages/special_characters_page.cpp:38
+msgctxt "Settings|"
+msgid "Own color"
+msgstr ""
+
+#: ../src/settings_pages/special_characters_page.cpp:36
+msgctxt "Settings|"
+msgid "Non-printing characters"
+msgstr ""
+
+#: ../src/settings_pages/special_characters_page.cpp:37
+msgctxt "Settings|"
+msgid "Abbreviation"
+msgstr ""
+
+#: ../src/settings_pages/special_characters_page.cpp:37
+msgctxt "Settings|"
+msgid "Code point"
+msgstr ""
+
+#: ../src/settings_pages/special_characters_page.cpp:39
+msgctxt "Settings|"
+msgid "The same for control characters and Unicode line ends"
+msgstr ""
+
+#: ../src/settings_pages/typing_page.cpp:38
+msgctxt "Settings|"
+msgid "Typing and selecting"
+msgstr ""
+
+#: ../src/settings_pages/typing_page.cpp:44
+msgctxt "Settings|"
+msgid "Several carets"
+msgstr ""
+
+#: ../src/settings_pages/typing_page.cpp:45
+msgctxt "Settings|"
+msgid "Ctrl+click adds a caret"
+msgstr ""
+
+#: ../src/settings_pages/typing_page.cpp:46
+msgctxt "Settings|"
+msgid "A column selection becomes several carets"
+msgstr ""
+
+#: ../src/settings_pages/typing_page.cpp:47
+msgctxt "Settings|"
+msgid "Caret and scrolling"
+msgstr ""
+
+#: ../src/settings_pages/typing_page.cpp:48
+msgctxt "Settings|"
+msgid "The caret may go past the end of a line"
+msgstr ""
+
+#: ../src/settings_pages/typing_page.cpp:49
+msgctxt "Settings|"
+msgid "Scroll past the last line"
+msgstr ""
+
+#: ../src/settings_pages/typing_page.cpp:50
+msgctxt "Settings|"
+msgid "Selecting and copying"
+msgstr ""
+
+#: ../src/settings_pages/typing_page.cpp:51
+msgctxt "Settings|"
+msgid "Copy or cut the whole line when nothing is selected"
+msgstr ""
+
+#: ../src/settings_pages/typing_page.cpp:52
+msgctxt "Settings|"
+msgid "Keep the selection on a right click"
+msgstr ""
+
+#: ../src/settings_pages/typing_page.cpp:53
+msgctxt "Settings|"
+msgid "Drag selected text with the mouse"
+msgstr ""
+
+#: ../src/settings_pages/typing_page.cpp:55
+msgctxt "Settings|"
+msgid "Extra characters that count as part of a word:"
+msgstr ""
+
+#: ../src/settings_pages/typing_page.cpp:60
+msgctxt "Settings|"
+msgid "Select between two characters"
+msgstr ""
+
+#: ../src/settings_pages/typing_page.cpp:61
+msgctxt "Settings|"
+msgid "Opening character:"
+msgstr ""
+
+#: ../src/settings_pages/typing_page.cpp:62
+msgctxt "Settings|"
+msgid "Closing character:"
+msgstr ""
+
+#: ../src/settings_pages/typing_page.cpp:64
+msgctxt "Settings|"
+msgid "Across lines"
+msgstr ""
+
+#: ../src/settings_pages/typing_page.cpp:65
+msgctxt "Settings|"
+msgid "Fold commands"
+msgstr ""
+
+#: ../src/settings_pages/typing_page.cpp:66
+msgctxt "Settings|"
+msgid "Fold and unfold with the same command"
+msgstr ""
+
+#: ../src/settings_pages/typing_page.cpp:67
+msgctxt "Settings|"
+msgid "Inserted date and time"
+msgstr ""
+
+#: ../src/settings_pages/typing_page.cpp:68
+msgctxt "Settings|"
+msgid "Time before date"
+msgstr ""
+
+#: ../src/settings_pages/typing_page.cpp:69
+msgctxt "Settings|"
+msgid "Own format:"
 msgstr ""
 
 #: ../src/documents/languages.cpp:94
 msgctxt "StatusBar|"
-msgid "Abstract Syntax Notation One file"
+msgid "Normal text file"
 msgstr ""
 
 #: ../src/documents/languages.cpp:95
 msgctxt "StatusBar|"
-msgid "Active Server Pages script file"
+msgid "Flash ActionScript file"
 msgstr ""
 
 #: ../src/documents/languages.cpp:96
 msgctxt "StatusBar|"
-msgid "Assembly language source file"
+msgid "Ada file"
 msgstr ""
 
 #: ../src/documents/languages.cpp:97
 msgctxt "StatusBar|"
-msgid "AutoIt"
+msgid "Abstract Syntax Notation One file"
 msgstr ""
 
 #: ../src/documents/languages.cpp:98
 msgctxt "StatusBar|"
-msgid "AviSynth scripts files"
+msgid "Active Server Pages script file"
 msgstr ""
 
 #: ../src/documents/languages.cpp:99
 msgctxt "StatusBar|"
-msgid "BaanC File"
+msgid "Assembly language source file"
 msgstr ""
 
 #: ../src/documents/languages.cpp:100
 msgctxt "StatusBar|"
-msgid "Batch file"
+msgid "AutoIt"
 msgstr ""
 
 #: ../src/documents/languages.cpp:101
 msgctxt "StatusBar|"
-msgid "BlitzBasic file"
+msgid "AviSynth scripts files"
 msgstr ""
 
 #: ../src/documents/languages.cpp:102
 msgctxt "StatusBar|"
-msgid "C source file"
+msgid "BaanC File"
 msgstr ""
 
 #: ../src/documents/languages.cpp:103
 msgctxt "StatusBar|"
-msgid "C# source file"
+msgid "Batch file"
 msgstr ""
 
 #: ../src/documents/languages.cpp:104
 msgctxt "StatusBar|"
-msgid "C++ source file"
+msgid "BlitzBasic file"
 msgstr ""
 
 #: ../src/documents/languages.cpp:105
 msgctxt "StatusBar|"
-msgid "Categorical Abstract Machine Language"
+msgid "C source file"
 msgstr ""
 
 #: ../src/documents/languages.cpp:106
 msgctxt "StatusBar|"
-msgid "CMake file"
+msgid "C# source file"
 msgstr ""
 
 #: ../src/documents/languages.cpp:107
 msgctxt "StatusBar|"
-msgid "COmmon Business Oriented Language"
+msgid "C++ source file"
 msgstr ""
 
 #: ../src/documents/languages.cpp:108
 msgctxt "StatusBar|"
-msgid "Csound file"
+msgid "Categorical Abstract Machine Language"
 msgstr ""
 
 #: ../src/documents/languages.cpp:109
 msgctxt "StatusBar|"
-msgid "CoffeeScript file"
+msgid "CMake file"
 msgstr ""
 
 #: ../src/documents/languages.cpp:110
 msgctxt "StatusBar|"
-msgid "Cascade Style Sheets File"
+msgid "COmmon Business Oriented Language"
 msgstr ""
 
 #: ../src/documents/languages.cpp:111
 msgctxt "StatusBar|"
-msgid "D programming language"
+msgid "Csound file"
 msgstr ""
 
 #: ../src/documents/languages.cpp:112
 msgctxt "StatusBar|"
-msgid "Diff file"
+msgid "CoffeeScript file"
 msgstr ""
 
 #: ../src/documents/languages.cpp:113
 msgctxt "StatusBar|"
-msgid "Erlang file"
+msgid "Cascade Style Sheets File"
 msgstr ""
 
 #: ../src/documents/languages.cpp:114
 msgctxt "StatusBar|"
-msgid "ErrorList file"
+msgid "D programming language"
 msgstr ""
 
 #: ../src/documents/languages.cpp:115
 msgctxt "StatusBar|"
-msgid "Escape Sequence (ANSI) file"
+msgid "Diff file"
 msgstr ""
 
 #: ../src/documents/languages.cpp:116
 msgctxt "StatusBar|"
-msgid "ESCRIPT file"
+msgid "Erlang file"
 msgstr ""
 
 #: ../src/documents/languages.cpp:117
 msgctxt "StatusBar|"
-msgid "Forth file"
+msgid "ErrorList file"
 msgstr ""
 
 #: ../src/documents/languages.cpp:118
 msgctxt "StatusBar|"
-msgid "Fortran free form source file"
+msgid "Escape Sequence (ANSI) file"
 msgstr ""
 
 #: ../src/documents/languages.cpp:119
 msgctxt "StatusBar|"
-msgid "Fortran fixed form source file"
+msgid "ESCRIPT file"
 msgstr ""
 
 #: ../src/documents/languages.cpp:120
 msgctxt "StatusBar|"
-msgid "FreeBasic file"
+msgid "Forth file"
 msgstr ""
 
 #: ../src/documents/languages.cpp:121
 msgctxt "StatusBar|"
-msgid "GDScript file"
+msgid "Fortran free form source file"
 msgstr ""
 
 #: ../src/documents/languages.cpp:122
 msgctxt "StatusBar|"
-msgid "Go source file"
+msgid "Fortran fixed form source file"
 msgstr ""
 
 #: ../src/documents/languages.cpp:123
 msgctxt "StatusBar|"
-msgid "Gui4Cli file"
+msgid "FreeBasic file"
 msgstr ""
 
 #: ../src/documents/languages.cpp:124
 msgctxt "StatusBar|"
-msgid "Haskell"
+msgid "GDScript file"
 msgstr ""
 
 #: ../src/documents/languages.cpp:125
 msgctxt "StatusBar|"
-msgid "Hollywood script"
+msgid "Go source file"
 msgstr ""
 
 #: ../src/documents/languages.cpp:126
 msgctxt "StatusBar|"
-msgid "Hyper Text Markup Language file"
+msgid "Gui4Cli file"
 msgstr ""
 
 #: ../src/documents/languages.cpp:127
 msgctxt "StatusBar|"
-msgid "MS ini file"
+msgid "Haskell"
 msgstr ""
 
 #: ../src/documents/languages.cpp:128
 msgctxt "StatusBar|"
-msgid "Inno Setup script"
+msgid "Hollywood script"
 msgstr ""
 
 #: ../src/documents/languages.cpp:129
 msgctxt "StatusBar|"
-msgid "Intel HEX binary data"
+msgid "Hyper Text Markup Language file"
 msgstr ""
 
 #: ../src/documents/languages.cpp:130
 msgctxt "StatusBar|"
-msgid "Java source file"
+msgid "MS ini file"
 msgstr ""
 
 #: ../src/documents/languages.cpp:131
 msgctxt "StatusBar|"
-msgid "JavaScript file"
+msgid "Inno Setup script"
 msgstr ""
 
 #: ../src/documents/languages.cpp:132
 msgctxt "StatusBar|"
-msgid "JSON file"
+msgid "Intel HEX binary data"
 msgstr ""
 
 #: ../src/documents/languages.cpp:133
 msgctxt "StatusBar|"
-msgid "JSON5 file"
+msgid "Java source file"
 msgstr ""
 
 #: ../src/documents/languages.cpp:134
 msgctxt "StatusBar|"
-msgid "JavaServer Pages script file"
+msgid "JavaScript file"
 msgstr ""
 
 #: ../src/documents/languages.cpp:135
 msgctxt "StatusBar|"
-msgid "KiXtart file"
+msgid "JSON file"
 msgstr ""
 
 #: ../src/documents/languages.cpp:136
 msgctxt "StatusBar|"
-msgid "LaTeX file"
+msgid "JSON5 file"
 msgstr ""
 
 #: ../src/documents/languages.cpp:137
 msgctxt "StatusBar|"
-msgid "List Processing language file"
+msgid "JavaServer Pages script file"
 msgstr ""
 
 #: ../src/documents/languages.cpp:138
 msgctxt "StatusBar|"
-msgid "Lua source File"
+msgid "KiXtart file"
 msgstr ""
 
 #: ../src/documents/languages.cpp:139
 msgctxt "StatusBar|"
-msgid "Makefile"
+msgid "LaTeX file"
 msgstr ""
 
 #: ../src/documents/languages.cpp:140
 msgctxt "StatusBar|"
-msgid "MATrix LABoratory"
+msgid "List Processing language file"
 msgstr ""
 
 #: ../src/documents/languages.cpp:141
 msgctxt "StatusBar|"
-msgid "Microsoft Transact-SQL (SQL Server) file"
+msgid "Lua source File"
 msgstr ""
 
 #: ../src/documents/languages.cpp:142
 msgctxt "StatusBar|"
-msgid "MMIXAL file"
+msgid "Makefile"
 msgstr ""
 
 #: ../src/documents/languages.cpp:143
 msgctxt "StatusBar|"
-msgid "MSDOS Style/ASCII Art"
+msgid "MATrix LABoratory"
 msgstr ""
 
 #: ../src/documents/languages.cpp:144
 msgctxt "StatusBar|"
-msgid "Nim file"
+msgid "Microsoft Transact-SQL (SQL Server) file"
 msgstr ""
 
 #: ../src/documents/languages.cpp:145
 msgctxt "StatusBar|"
-msgid "extended crontab file"
+msgid "MMIXAL file"
 msgstr ""
 
 #: ../src/documents/languages.cpp:146
 msgctxt "StatusBar|"
-msgid "Nullsoft Scriptable Install System script file"
+msgid "MSDOS Style/ASCII Art"
 msgstr ""
 
 #: ../src/documents/languages.cpp:147
 msgctxt "StatusBar|"
-msgid "Objective-C source file"
+msgid "Nim file"
 msgstr ""
 
 #: ../src/documents/languages.cpp:148
 msgctxt "StatusBar|"
-msgid "OScript source file"
+msgid "extended crontab file"
 msgstr ""
 
 #: ../src/documents/languages.cpp:149
 msgctxt "StatusBar|"
-msgid "Pascal source file"
+msgid "Nullsoft Scriptable Install System script file"
 msgstr ""
 
 #: ../src/documents/languages.cpp:150
 msgctxt "StatusBar|"
-msgid "Perl source file"
+msgid "Objective-C source file"
 msgstr ""
 
 #: ../src/documents/languages.cpp:151
 msgctxt "StatusBar|"
-msgid "PHP Hypertext Preprocessor file"
+msgid "OScript source file"
 msgstr ""
 
 #: ../src/documents/languages.cpp:152
 msgctxt "StatusBar|"
-msgid "PostScript file"
+msgid "Pascal source file"
 msgstr ""
 
 #: ../src/documents/languages.cpp:153
 msgctxt "StatusBar|"
-msgid "Windows PowerShell"
+msgid "Perl source file"
 msgstr ""
 
 #: ../src/documents/languages.cpp:154
 msgctxt "StatusBar|"
-msgid "Properties file"
+msgid "PHP Hypertext Preprocessor file"
 msgstr ""
 
 #: ../src/documents/languages.cpp:155
 msgctxt "StatusBar|"
-msgid "PureBasic file"
+msgid "PostScript file"
 msgstr ""
 
 #: ../src/documents/languages.cpp:156
 msgctxt "StatusBar|"
-msgid "Python file"
+msgid "Windows PowerShell"
 msgstr ""
 
 #: ../src/documents/languages.cpp:157
 msgctxt "StatusBar|"
-msgid "R programming language"
+msgid "Properties file"
 msgstr ""
 
 #: ../src/documents/languages.cpp:158
 msgctxt "StatusBar|"
-msgid "Raku source file"
+msgid "PureBasic file"
 msgstr ""
 
 #: ../src/documents/languages.cpp:159
 msgctxt "StatusBar|"
-msgid "REBOL file"
+msgid "Python file"
 msgstr ""
 
 #: ../src/documents/languages.cpp:160
 msgctxt "StatusBar|"
-msgid "registry file"
+msgid "R programming language"
 msgstr ""
 
 #: ../src/documents/languages.cpp:161
 msgctxt "StatusBar|"
-msgid "Windows Resource file"
+msgid "Raku source file"
 msgstr ""
 
 #: ../src/documents/languages.cpp:162
 msgctxt "StatusBar|"
-msgid "Ruby file"
+msgid "REBOL file"
 msgstr ""
 
 #: ../src/documents/languages.cpp:163
 msgctxt "StatusBar|"
-msgid "Rust file"
+msgid "registry file"
 msgstr ""
 
 #: ../src/documents/languages.cpp:164
 msgctxt "StatusBar|"
-msgid "SAS file"
+msgid "Windows Resource file"
 msgstr ""
 
 #: ../src/documents/languages.cpp:165
 msgctxt "StatusBar|"
-msgid "Unix script file"
+msgid "Ruby file"
 msgstr ""
 
 #: ../src/documents/languages.cpp:166
 msgctxt "StatusBar|"
-msgid "Scheme file"
+msgid "Rust file"
 msgstr ""
 
 #: ../src/documents/languages.cpp:167
 msgctxt "StatusBar|"
-msgid "Smalltalk file"
+msgid "SAS file"
 msgstr ""
 
 #: ../src/documents/languages.cpp:168
 msgctxt "StatusBar|"
-msgid "spice file"
+msgid "Unix script file"
 msgstr ""
 
 #: ../src/documents/languages.cpp:169
 msgctxt "StatusBar|"
-msgid "Structured Query Language file"
+msgid "Scheme file"
 msgstr ""
 
 #: ../src/documents/languages.cpp:170
 msgctxt "StatusBar|"
-msgid "IEC 61131-3 Structured Text file"
+msgid "Smalltalk file"
 msgstr ""
 
 #: ../src/documents/languages.cpp:171
 msgctxt "StatusBar|"
-msgid "Swift file"
+msgid "spice file"
 msgstr ""
 
 #: ../src/documents/languages.cpp:172
 msgctxt "StatusBar|"
-msgid "Motorola S-Record binary data"
+msgid "Structured Query Language file"
 msgstr ""
 
 #: ../src/documents/languages.cpp:173
 msgctxt "StatusBar|"
-msgid "Tool Command Language file"
+msgid "IEC 61131-3 Structured Text file"
 msgstr ""
 
 #: ../src/documents/languages.cpp:174
 msgctxt "StatusBar|"
-msgid "Tektronix extended HEX binary data"
+msgid "Swift file"
 msgstr ""
 
 #: ../src/documents/languages.cpp:175
 msgctxt "StatusBar|"
-msgid "TeX file"
+msgid "Motorola S-Record binary data"
 msgstr ""
 
 #: ../src/documents/languages.cpp:176
 msgctxt "StatusBar|"
-msgid "Tom's Obvious Minimal Language file"
+msgid "Tool Command Language file"
 msgstr ""
 
 #: ../src/documents/languages.cpp:177
 msgctxt "StatusBar|"
-msgid "txt2tags file"
+msgid "Tektronix extended HEX binary data"
 msgstr ""
 
 #: ../src/documents/languages.cpp:178
 msgctxt "StatusBar|"
-msgid "TypeScript file"
+msgid "TeX file"
 msgstr ""
 
 #: ../src/documents/languages.cpp:179
 msgctxt "StatusBar|"
-msgid "Visual Basic file"
+msgid "Tom's Obvious Minimal Language file"
 msgstr ""
 
 #: ../src/documents/languages.cpp:180
 msgctxt "StatusBar|"
-msgid "Visual Prolog file"
+msgid "txt2tags file"
 msgstr ""
 
 #: ../src/documents/languages.cpp:181
 msgctxt "StatusBar|"
-msgid "VHSIC Hardware Description Language file"
+msgid "TypeScript file"
 msgstr ""
 
 #: ../src/documents/languages.cpp:182
 msgctxt "StatusBar|"
-msgid "Verilog file"
+msgid "Visual Basic file"
 msgstr ""
 
 #: ../src/documents/languages.cpp:183
 msgctxt "StatusBar|"
-msgid "eXtensible Markup Language file"
+msgid "Visual Prolog file"
 msgstr ""
 
 #: ../src/documents/languages.cpp:184
 msgctxt "StatusBar|"
+msgid "VHSIC Hardware Description Language file"
+msgstr ""
+
+#: ../src/documents/languages.cpp:185
+msgctxt "StatusBar|"
+msgid "Verilog file"
+msgstr ""
+
+#: ../src/documents/languages.cpp:186
+msgctxt "StatusBar|"
+msgid "eXtensible Markup Language file"
+msgstr ""
+
+#: ../src/documents/languages.cpp:187
+msgctxt "StatusBar|"
 msgid "YAML Ain't Markup Language"
+msgstr ""
+
+#: ../src/documents/status_bar_menu.cpp:48
+msgctxt "StatusBar|"
+msgid "Text type"
+msgstr ""
+
+#: ../src/documents/status_bar_menu.cpp:49
+msgctxt "StatusBar|"
+msgid "Length"
+msgstr ""
+
+#: ../src/documents/status_bar_menu.cpp:50
+msgctxt "StatusBar|"
+msgid "Position"
+msgstr ""
+
+#: ../src/documents/status_bar_menu.cpp:51
+msgctxt "StatusBar|"
+msgid "Line endings"
+msgstr ""
+
+#: ../src/documents/status_bar_menu.cpp:52
+msgctxt "StatusBar|"
+msgid "Encoding"
+msgstr ""
+
+#: ../src/documents/status_bar_menu.cpp:53
+msgctxt "StatusBar|"
+msgid "Edit mode"
+msgstr ""
+
+#: ../src/text_area_keys.cpp:25
+msgctxt "TextArea|"
+msgid "New line"
+msgstr ""
+
+#: ../src/text_area_keys.cpp:26
+msgctxt "TextArea|"
+msgid "Insert a tab, or indent the selected lines"
+msgstr ""
+
+#: ../src/text_area_keys.cpp:27
+msgctxt "TextArea|"
+msgid "Indent less"
+msgstr ""
+
+#: ../src/text_area_keys.cpp:28
+msgctxt "TextArea|"
+msgid "Switch between inserting and overtyping"
+msgstr ""
+
+#: ../src/text_area_keys.cpp:29
+msgctxt "TextArea|"
+msgid "Delete the character before the caret"
+msgstr ""
+
+#: ../src/text_area_keys.cpp:30
+msgctxt "TextArea|"
+msgid "Delete to the start of the word"
+msgstr ""
+
+#: ../src/text_area_keys.cpp:31
+msgctxt "TextArea|"
+msgid "Delete to the start of the next word"
+msgstr ""
+
+#: ../src/text_area_keys.cpp:32
+msgctxt "TextArea|"
+msgid "Delete to the start of the line"
+msgstr ""
+
+#: ../src/text_area_keys.cpp:33
+msgctxt "TextArea|"
+msgid "Delete to the end of the line"
+msgstr ""
+
+#: ../src/text_area_keys.cpp:34
+msgctxt "TextArea|"
+msgid "Duplicate the selection or the line"
+msgstr ""
+
+#: ../src/text_area_keys.cpp:35
+msgctxt "TextArea|"
+msgid "Cut the line"
+msgstr ""
+
+#: ../src/text_area_keys.cpp:36
+msgctxt "TextArea|"
+msgid "Delete the line"
+msgstr ""
+
+#: ../src/text_area_keys.cpp:37
+msgctxt "TextArea|"
+msgid "Swap the line with the one above"
+msgstr ""
+
+#: ../src/text_area_keys.cpp:38
+msgctxt "TextArea|"
+msgid "Copy the line"
+msgstr ""
+
+#: ../src/text_area_keys.cpp:39
+msgctxt "TextArea|"
+msgid "Move one line down"
+msgstr ""
+
+#: ../src/text_area_keys.cpp:40
+msgctxt "TextArea|"
+msgid "Select one line down"
+msgstr ""
+
+#: ../src/text_area_keys.cpp:41
+msgctxt "TextArea|"
+msgid "Select a column one line down"
+msgstr ""
+
+#: ../src/text_area_keys.cpp:42
+msgctxt "TextArea|"
+msgid "Move one line up"
+msgstr ""
+
+#: ../src/text_area_keys.cpp:43
+msgctxt "TextArea|"
+msgid "Select one line up"
+msgstr ""
+
+#: ../src/text_area_keys.cpp:44
+msgctxt "TextArea|"
+msgid "Select a column one line up"
+msgstr ""
+
+#: ../src/text_area_keys.cpp:45
+msgctxt "TextArea|"
+msgid "Move one character left"
+msgstr ""
+
+#: ../src/text_area_keys.cpp:46
+msgctxt "TextArea|"
+msgid "Select one character left"
+msgstr ""
+
+#: ../src/text_area_keys.cpp:47
+msgctxt "TextArea|"
+msgid "Select a column one character left"
+msgstr ""
+
+#: ../src/text_area_keys.cpp:48
+msgctxt "TextArea|"
+msgid "Move one character right"
+msgstr ""
+
+#: ../src/text_area_keys.cpp:49
+msgctxt "TextArea|"
+msgid "Select one character right"
+msgstr ""
+
+#: ../src/text_area_keys.cpp:50
+msgctxt "TextArea|"
+msgid "Select a column one character right"
+msgstr ""
+
+#: ../src/text_area_keys.cpp:51
+msgctxt "TextArea|"
+msgid "Scroll one line down"
+msgstr ""
+
+#: ../src/text_area_keys.cpp:52
+msgctxt "TextArea|"
+msgid "Scroll one line up"
+msgstr ""
+
+#: ../src/text_area_keys.cpp:53
+msgctxt "TextArea|"
+msgid "Move to the next paragraph"
+msgstr ""
+
+#: ../src/text_area_keys.cpp:54
+msgctxt "TextArea|"
+msgid "Select to the next paragraph"
+msgstr ""
+
+#: ../src/text_area_keys.cpp:55
+msgctxt "TextArea|"
+msgid "Move to the previous paragraph"
+msgstr ""
+
+#: ../src/text_area_keys.cpp:56
+msgctxt "TextArea|"
+msgid "Select to the previous paragraph"
+msgstr ""
+
+#: ../src/text_area_keys.cpp:57
+msgctxt "TextArea|"
+msgid "Move one word left"
+msgstr ""
+
+#: ../src/text_area_keys.cpp:58
+msgctxt "TextArea|"
+msgid "Select one word left"
+msgstr ""
+
+#: ../src/text_area_keys.cpp:59
+msgctxt "TextArea|"
+msgid "Move one word right"
+msgstr ""
+
+#: ../src/text_area_keys.cpp:60
+msgctxt "TextArea|"
+msgid "Select to the end of the word"
+msgstr ""
+
+#: ../src/text_area_keys.cpp:61
+msgctxt "TextArea|"
+msgid "Move one part of a word left"
+msgstr ""
+
+#: ../src/text_area_keys.cpp:62
+msgctxt "TextArea|"
+msgid "Select one part of a word left"
+msgstr ""
+
+#: ../src/text_area_keys.cpp:63
+msgctxt "TextArea|"
+msgid "Move one part of a word right"
+msgstr ""
+
+#: ../src/text_area_keys.cpp:64
+msgctxt "TextArea|"
+msgid "Select one part of a word right"
+msgstr ""
+
+#: ../src/text_area_keys.cpp:65
+msgctxt "TextArea|"
+msgid "Move to the start of the line"
+msgstr ""
+
+#: ../src/text_area_keys.cpp:66
+msgctxt "TextArea|"
+msgid "Select to the start of the line"
+msgstr ""
+
+#: ../src/text_area_keys.cpp:67
+msgctxt "TextArea|"
+msgid "Select a column to the start of the line"
+msgstr ""
+
+#: ../src/text_area_keys.cpp:68
+msgctxt "TextArea|"
+msgid "Move to the start of the line on the screen"
+msgstr ""
+
+#: ../src/text_area_keys.cpp:69
+msgctxt "TextArea|"
+msgid "Move to the end of the line"
+msgstr ""
+
+#: ../src/text_area_keys.cpp:70
+msgctxt "TextArea|"
+msgid "Select to the end of the line"
+msgstr ""
+
+#: ../src/text_area_keys.cpp:71
+msgctxt "TextArea|"
+msgid "Select a column to the end of the line"
+msgstr ""
+
+#: ../src/text_area_keys.cpp:72
+msgctxt "TextArea|"
+msgid "Move to the end of the line on the screen"
+msgstr ""
+
+#: ../src/text_area_keys.cpp:73
+msgctxt "TextArea|"
+msgid "Move to the start of the document"
+msgstr ""
+
+#: ../src/text_area_keys.cpp:74
+msgctxt "TextArea|"
+msgid "Select to the start of the document"
+msgstr ""
+
+#: ../src/text_area_keys.cpp:75
+msgctxt "TextArea|"
+msgid "Move to the end of the document"
+msgstr ""
+
+#: ../src/text_area_keys.cpp:76
+msgctxt "TextArea|"
+msgid "Select to the end of the document"
+msgstr ""
+
+#: ../src/text_area_keys.cpp:77
+msgctxt "TextArea|"
+msgid "Move one page up"
+msgstr ""
+
+#: ../src/text_area_keys.cpp:78
+msgctxt "TextArea|"
+msgid "Select one page up"
+msgstr ""
+
+#: ../src/text_area_keys.cpp:79
+msgctxt "TextArea|"
+msgid "Select a column one page up"
+msgstr ""
+
+#: ../src/text_area_keys.cpp:80
+msgctxt "TextArea|"
+msgid "Move one page down"
+msgstr ""
+
+#: ../src/text_area_keys.cpp:81
+msgctxt "TextArea|"
+msgid "Select one page down"
+msgstr ""
+
+#: ../src/text_area_keys.cpp:82
+msgctxt "TextArea|"
+msgid "Select a column one page down"
+msgstr ""
+
+#: ../src/documents/text_theme.cpp:173
+msgctxt "Themes|"
+msgid "Default"
+msgstr ""
+
+#: ../src/settings_pages/colors_page.cpp:149
+msgctxt "chrono_text::ColorsPage|"
+msgid "Editor colors in light mode"
+msgstr ""
+
+#: ../src/settings_pages/colors_page.cpp:150
+msgctxt "chrono_text::ColorsPage|"
+msgid "Editor colors in dark mode"
+msgstr ""
+
+#: ../src/documents/column_editor.cpp:65
+msgctxt "chrono_text::ColumnEditor|"
+msgid "&Text to Insert"
+msgstr ""
+
+#: ../src/documents/column_editor.cpp:66
+msgctxt "chrono_text::ColumnEditor|"
+msgid "&Number to Insert"
+msgstr ""
+
+#: ../src/documents/column_editor.cpp:72
+msgctxt "chrono_text::ColumnEditor|"
+msgid "Format"
+msgstr ""
+
+#: ../src/documents/column_editor.cpp:76
+msgctxt "chrono_text::ColumnEditor|"
+msgid "Column / Multi-Selection Editor"
+msgstr ""
+
+#: ../src/documents/column_editor.cpp:86
+msgctxt "chrono_text::ColumnEditor|"
+msgid "None"
+msgstr ""
+
+#: ../src/documents/column_editor.cpp:86
+msgctxt "chrono_text::ColumnEditor|"
+msgid "Zeros"
+msgstr ""
+
+#: ../src/documents/column_editor.cpp:86
+msgctxt "chrono_text::ColumnEditor|"
+msgid "Spaces"
+msgstr ""
+
+#: ../src/documents/column_editor.cpp:94
+msgctxt "chrono_text::ColumnEditor|"
+msgid "&Dec"
+msgstr ""
+
+#: ../src/documents/column_editor.cpp:94
+msgctxt "chrono_text::ColumnEditor|"
+msgid "&Hex"
+msgstr ""
+
+#: ../src/documents/column_editor.cpp:94
+msgctxt "chrono_text::ColumnEditor|"
+msgid "&Oct"
+msgstr ""
+
+#: ../src/documents/column_editor.cpp:94
+msgctxt "chrono_text::ColumnEditor|"
+msgid "&Bin"
+msgstr ""
+
+#: ../src/documents/column_editor.cpp:111
+msgctxt "chrono_text::ColumnEditor|"
+msgid "&Initial number:"
+msgstr ""
+
+#: ../src/documents/column_editor.cpp:112
+msgctxt "chrono_text::ColumnEditor|"
+msgid "Increase b&y:"
+msgstr ""
+
+#: ../src/documents/column_editor.cpp:113
+msgctxt "chrono_text::ColumnEditor|"
+msgid "&Repeat:"
+msgstr ""
+
+#: ../src/documents/column_editor.cpp:114
+msgctxt "chrono_text::ColumnEditor|"
+msgid "&Leading:"
+msgstr ""
+
+#: ../src/documents/column_editor.cpp:118
+msgctxt "chrono_text::ColumnEditor|"
+msgid "OK"
+msgstr ""
+
+#: ../src/documents/column_editor.cpp:119
+msgctxt "chrono_text::ColumnEditor|"
+msgid "Cancel"
+msgstr ""
+
+#: ../src/custom_texts/custom_text_dialog.cpp:154
+msgctxt "chrono_text::CustomTextDialog|"
+msgid "Custom text"
+msgstr ""
+
+#: ../src/custom_texts/custom_text_dialog.cpp:155
+msgctxt "chrono_text::CustomTextDialog|"
+msgid "&Variables:"
+msgstr ""
+
+#: ../src/custom_texts/custom_text_dialog.cpp:156
+msgctxt "chrono_text::CustomTextDialog|"
+msgid "&Positions:"
+msgstr ""
+
+#: ../src/custom_texts/custom_text_dialog.cpp:157
+msgctxt "chrono_text::CustomTextDialog|"
+msgid "&Keys:"
+msgstr ""
+
+#: ../src/custom_texts/custom_text_dialog.cpp:158
+msgctxt "chrono_text::CustomTextDialog|"
+msgid "&OK"
+msgstr ""
+
+#: ../src/custom_texts/custom_text_dialog.cpp:159
+msgctxt "chrono_text::CustomTextDialog|"
+msgid "&Cancel"
+msgstr ""
+
+#: ../src/custom_texts/custom_text_dialog.cpp:230
+msgctxt "chrono_text::CustomTextDialog|"
+msgid "no key"
+msgstr ""
+
+#: ../src/custom_texts/custom_text_inserter.cpp:124
+#, qt-format
+msgctxt "chrono_text::CustomTextInserter|"
+msgid ""
+"Can't insert this text: the encoding %1 doesn't have the character \"%2\"."
 msgstr ""
 
 #: ../src/documents/encoding_commands.cpp:103
@@ -3034,12 +4710,12 @@ msgctxt "chrono_text::EncodingCommands|"
 msgid "Cannot open file \"%1\"."
 msgstr ""
 
-#: ../src/documents/file_commands.cpp:153
+#: ../src/documents/file_commands.cpp:154
 msgctxt "chrono_text::FileCommands|"
 msgid "Amount of files to open is too large"
 msgstr ""
 
-#: ../src/documents/file_commands.cpp:154
+#: ../src/documents/file_commands.cpp:155
 #, qt-format
 msgctxt "chrono_text::FileCommands|"
 msgid ""
@@ -3047,12 +4723,12 @@ msgid ""
 "Are you sure to open them?"
 msgstr ""
 
-#: ../src/documents/file_commands.cpp:176
+#: ../src/documents/file_commands.cpp:177
 msgctxt "chrono_text::FileCommands|"
 msgid "Cannot open file"
 msgstr ""
 
-#: ../src/documents/file_commands.cpp:176
+#: ../src/documents/file_commands.cpp:177
 #, qt-format
 msgctxt "chrono_text::FileCommands|"
 msgid ""
@@ -3060,48 +4736,48 @@ msgid ""
 "Folder \"%2\" doesn't exist."
 msgstr ""
 
-#: ../src/documents/file_commands.cpp:181
-#: ../src/documents/file_commands.cpp:189
+#: ../src/documents/file_commands.cpp:182
+#: ../src/documents/file_commands.cpp:190
 msgctxt "chrono_text::FileCommands|"
 msgid "Create new file"
 msgstr ""
 
-#: ../src/documents/file_commands.cpp:182
+#: ../src/documents/file_commands.cpp:183
 #, qt-format
 msgctxt "chrono_text::FileCommands|"
 msgid "\"%1\" doesn't exist. Create it?"
 msgstr ""
 
-#: ../src/documents/file_commands.cpp:189
+#: ../src/documents/file_commands.cpp:190
 #, qt-format
 msgctxt "chrono_text::FileCommands|"
 msgid "Cannot create the file \"%1\"."
 msgstr ""
 
-#: ../src/documents/file_commands.cpp:195
-#: ../src/documents/file_commands.cpp:263
-#: ../src/documents/file_commands.cpp:292
-#: ../src/documents/file_commands.cpp:471
-#: ../src/documents/file_commands.cpp:523
+#: ../src/documents/file_commands.cpp:196
+#: ../src/documents/file_commands.cpp:268
+#: ../src/documents/file_commands.cpp:297
+#: ../src/documents/file_commands.cpp:476
+#: ../src/documents/file_commands.cpp:528
 msgctxt "chrono_text::FileCommands|"
 msgid "ERROR"
 msgstr ""
 
-#: ../src/documents/file_commands.cpp:195
-#: ../src/documents/file_commands.cpp:471
-#: ../src/documents/file_commands.cpp:523
+#: ../src/documents/file_commands.cpp:196
+#: ../src/documents/file_commands.cpp:476
+#: ../src/documents/file_commands.cpp:528
 #, qt-format
 msgctxt "chrono_text::FileCommands|"
 msgid "Cannot open file \"%1\"."
 msgstr ""
 
-#: ../src/documents/file_commands.cpp:218
-#: ../src/documents/file_commands.cpp:222
+#: ../src/documents/file_commands.cpp:223
+#: ../src/documents/file_commands.cpp:227
 msgctxt "chrono_text::FileCommands|"
 msgid "Save failed"
 msgstr ""
 
-#: ../src/documents/file_commands.cpp:218
+#: ../src/documents/file_commands.cpp:223
 msgctxt "chrono_text::FileCommands|"
 msgid ""
 "Failed to save file.\n"
@@ -3109,17 +4785,17 @@ msgid ""
 "saved."
 msgstr ""
 
-#: ../src/documents/file_commands.cpp:222
+#: ../src/documents/file_commands.cpp:227
 msgctxt "chrono_text::FileCommands|"
 msgid "Please check whether if this file is opened in another program."
 msgstr ""
 
-#: ../src/documents/file_commands.cpp:233
+#: ../src/documents/file_commands.cpp:238
 msgctxt "chrono_text::FileCommands|"
 msgid "Save Failed - File is Read-Only"
 msgstr ""
 
-#: ../src/documents/file_commands.cpp:234
+#: ../src/documents/file_commands.cpp:239
 #, qt-format
 msgctxt "chrono_text::FileCommands|"
 msgid ""
@@ -3128,39 +4804,39 @@ msgid ""
 "Please remove read-only then save your file."
 msgstr ""
 
-#: ../src/documents/file_commands.cpp:258
+#: ../src/documents/file_commands.cpp:263
 msgctxt "chrono_text::FileCommands|"
 msgid "Save As"
 msgstr ""
 
-#: ../src/documents/file_commands.cpp:263
-#: ../src/documents/file_commands.cpp:292
+#: ../src/documents/file_commands.cpp:268
+#: ../src/documents/file_commands.cpp:297
 msgctxt "chrono_text::FileCommands|"
 msgid "The file is already opened in Chrono Text."
 msgstr ""
 
-#: ../src/documents/file_commands.cpp:287
+#: ../src/documents/file_commands.cpp:292
 msgctxt "chrono_text::FileCommands|"
 msgid "Save a Copy As"
 msgstr ""
 
-#: ../src/documents/file_commands.cpp:337
+#: ../src/documents/file_commands.cpp:342
 msgctxt "chrono_text::FileCommands|"
 msgid "Save"
 msgstr ""
 
-#: ../src/documents/file_commands.cpp:338
+#: ../src/documents/file_commands.cpp:343
 #, qt-format
 msgctxt "chrono_text::FileCommands|"
 msgid "Save file \"%1\" ?"
 msgstr ""
 
-#: ../src/documents/file_commands.cpp:450
+#: ../src/documents/file_commands.cpp:455
 msgctxt "chrono_text::FileCommands|"
 msgid "Reload"
 msgstr ""
 
-#: ../src/documents/file_commands.cpp:453
+#: ../src/documents/file_commands.cpp:458
 #, qt-format
 msgctxt "chrono_text::FileCommands|"
 msgid ""
@@ -3170,7 +4846,7 @@ msgid ""
 "Do you want to reload it and lose the changes made in Chrono Text?"
 msgstr ""
 
-#: ../src/documents/file_commands.cpp:457
+#: ../src/documents/file_commands.cpp:462
 #, qt-format
 msgctxt "chrono_text::FileCommands|"
 msgid ""
@@ -3180,15 +4856,486 @@ msgid ""
 "Do you want to reload it?"
 msgstr ""
 
-#: ../src/documents/file_commands.cpp:493
+#: ../src/documents/file_commands.cpp:498
 msgctxt "chrono_text::FileCommands|"
 msgid "Keep non existing file"
 msgstr ""
 
-#: ../src/documents/file_commands.cpp:494
+#: ../src/documents/file_commands.cpp:499
 #, qt-format
 msgctxt "chrono_text::FileCommands|"
 msgid ""
 "The file \"%1\" doesn't exist anymore.\n"
 "Keep this file in editor?"
+msgstr ""
+
+#: ../src/search/find_window.cpp:129
+msgctxt "chrono_text::FindWindow|"
+msgid "Find"
+msgstr ""
+
+#: ../src/search/find_window.cpp:130
+msgctxt "chrono_text::FindWindow|"
+msgid "Replace"
+msgstr ""
+
+#: ../src/search/find_window.cpp:178
+msgctxt "chrono_text::FindWindow|"
+msgid "Fi&nd what:"
+msgstr ""
+
+#: ../src/search/find_window.cpp:179
+msgctxt "chrono_text::FindWindow|"
+msgid "Rep&lace with:"
+msgstr ""
+
+#: ../src/search/find_window.cpp:193
+msgctxt "chrono_text::FindWindow|"
+msgid "Swap the two texts"
+msgstr ""
+
+#: ../src/search/find_window.cpp:199
+msgctxt "chrono_text::FindWindow|"
+msgid "Copy from Find to Replace"
+msgstr ""
+
+#: ../src/search/find_window.cpp:200
+msgctxt "chrono_text::FindWindow|"
+msgid "Copy from Replace to Find"
+msgstr ""
+
+#: ../src/search/find_window.cpp:221
+msgctxt "chrono_text::FindWindow|"
+msgid "In select&ion"
+msgstr ""
+
+#: ../src/search/find_window.cpp:222
+msgctxt "chrono_text::FindWindow|"
+msgid "Back&ward direction"
+msgstr ""
+
+#: ../src/search/find_window.cpp:223
+msgctxt "chrono_text::FindWindow|"
+msgid "Match whole w&ord only"
+msgstr ""
+
+#: ../src/search/find_window.cpp:224
+msgctxt "chrono_text::FindWindow|"
+msgid "Match &case"
+msgstr ""
+
+#: ../src/search/find_window.cpp:225
+msgctxt "chrono_text::FindWindow|"
+msgid "Wrap aro&und"
+msgstr ""
+
+#: ../src/search/find_window.cpp:245
+msgctxt "chrono_text::FindWindow|"
+msgid "Search mode"
+msgstr ""
+
+#: ../src/search/find_window.cpp:247
+msgctxt "chrono_text::FindWindow|"
+msgid "Nor&mal"
+msgstr ""
+
+#: ../src/search/find_window.cpp:248
+msgctxt "chrono_text::FindWindow|"
+msgid "E&xtended (\\n, \\r, \\t, \\0, \\x...)"
+msgstr ""
+
+#: ../src/search/find_window.cpp:249
+msgctxt "chrono_text::FindWindow|"
+msgid "Re&gular expression"
+msgstr ""
+
+#: ../src/search/find_window.cpp:257
+msgctxt "chrono_text::FindWindow|"
+msgid "&. matches newline"
+msgstr ""
+
+#: ../src/search/find_window.cpp:273
+msgctxt "chrono_text::FindWindow|"
+msgid "Trans&parency"
+msgstr ""
+
+#: ../src/search/find_window.cpp:274
+msgctxt "chrono_text::FindWindow|"
+msgid "On lo&sing focus"
+msgstr ""
+
+#: ../src/search/find_window.cpp:275
+msgctxt "chrono_text::FindWindow|"
+msgid "Alwa&ys"
+msgstr ""
+
+#: ../src/search/find_window.cpp:276
+msgctxt "chrono_text::FindWindow|"
+msgid "Opacity"
+msgstr ""
+
+#: ../src/search/find_window.cpp:290
+msgctxt "chrono_text::FindWindow|"
+msgid "&Find Next"
+msgstr ""
+
+#: ../src/search/find_window.cpp:292
+msgctxt "chrono_text::FindWindow|"
+msgid "Coun&t"
+msgstr ""
+
+#: ../src/search/find_window.cpp:294
+msgctxt "chrono_text::FindWindow|"
+msgid "Find &All in Current Document"
+msgstr ""
+
+#: ../src/search/find_window.cpp:295
+msgctxt "chrono_text::FindWindow|"
+msgid "Find All in All Opene&d Documents"
+msgstr ""
+
+#: ../src/search/find_window.cpp:296
+msgctxt "chrono_text::FindWindow|"
+msgid "Clos&e"
+msgstr ""
+
+#: ../src/search/find_window.cpp:301
+msgctxt "chrono_text::FindWindow|"
+msgid "&Replace"
+msgstr ""
+
+#: ../src/search/find_window.cpp:302
+msgctxt "chrono_text::FindWindow|"
+msgid "Replace &All"
+msgstr ""
+
+#: ../src/search/find_window.cpp:303
+msgctxt "chrono_text::FindWindow|"
+msgid "Replace All in All Opene&d Documents"
+msgstr ""
+
+#: ../src/search/finder.cpp:82
+msgctxt "chrono_text::Finder|"
+msgid "Count: This regular expression takes too long. The search was stopped."
+msgstr ""
+
+#: ../src/search/finder.cpp:129
+#, qt-format
+msgctxt "chrono_text::Finder|"
+msgid "The text is too long: only the first %1 characters were kept."
+msgstr ""
+
+#: ../src/search/finder.cpp:207
+msgctxt "chrono_text::Finder|"
+msgid "Find Previous"
+msgstr ""
+
+#: ../src/search/finder.cpp:208
+msgctxt "chrono_text::Finder|"
+msgid ""
+"Searching backward isn't possible with a regular expression, because the "
+"results could be wrong."
+msgstr ""
+
+#: ../src/search/finder.cpp:224
+msgctxt "chrono_text::Finder|"
+msgid "Find: This regular expression takes too long. The search was stopped."
+msgstr ""
+
+#: ../src/search/finder.cpp:228
+#, qt-format
+msgctxt "chrono_text::Finder|"
+msgid "Find: Can't find the text \"%1\""
+msgstr ""
+
+#: ../src/search/finder.cpp:233
+msgctxt "chrono_text::Finder|"
+msgid ""
+"Find: Reached document beginning, first occurrence from the bottom found."
+msgstr ""
+
+#: ../src/search/finder.cpp:234
+msgctxt "chrono_text::Finder|"
+msgid "Find: Reached document end, first occurrence from the top found."
+msgstr ""
+
+#: ../src/search/finder.cpp:248
+msgctxt "chrono_text::Finder|"
+msgid "zero length match"
+msgstr ""
+
+#: ../src/search/finder.cpp:260
+msgctxt "chrono_text::Finder|"
+msgid "Find: Invalid regular expression"
+msgstr ""
+
+#: ../src/search/finder.cpp:288
+msgctxt "chrono_text::Finder|"
+msgid "Match case is on."
+msgstr ""
+
+#: ../src/search/finder.cpp:290
+msgctxt "chrono_text::Finder|"
+msgid "Match whole word only is on."
+msgstr ""
+
+#: ../src/search/finder.cpp:292
+msgctxt "chrono_text::Finder|"
+msgid "Wrap around is off."
+msgstr ""
+
+#: ../src/search/finder.cpp:295
+msgctxt "chrono_text::Finder|"
+msgid "This may be the reason:"
+msgstr ""
+
+#: ../src/search/finder.cpp:315
+msgctxt "chrono_text::Finder|"
+msgid "Count: counting..."
+msgstr ""
+
+#: ../src/search/finder.cpp:350
+msgctxt "chrono_text::Finder|"
+msgid "Count: 1 match in selected text"
+msgstr ""
+
+#: ../src/search/finder.cpp:350
+#, qt-format
+msgctxt "chrono_text::Finder|"
+msgid "Count: %1 matches in selected text"
+msgstr ""
+
+#: ../src/search/finder.cpp:353
+msgctxt "chrono_text::Finder|"
+msgid "Count: 1 match in entire file"
+msgstr ""
+
+#: ../src/search/finder.cpp:353
+#, qt-format
+msgctxt "chrono_text::Finder|"
+msgid "Count: %1 matches in entire file"
+msgstr ""
+
+#: ../src/search/finder.cpp:356
+msgctxt "chrono_text::Finder|"
+msgid "Count: 1 match from caret to end-of-file"
+msgstr ""
+
+#: ../src/search/finder.cpp:356
+#, qt-format
+msgctxt "chrono_text::Finder|"
+msgid "Count: %1 matches from caret to end-of-file"
+msgstr ""
+
+#: ../src/search/finder.cpp:359
+msgctxt "chrono_text::Finder|"
+msgid "Count: 1 match from start-of-file to caret"
+msgstr ""
+
+#: ../src/search/finder.cpp:359
+#, qt-format
+msgctxt "chrono_text::Finder|"
+msgid "Count: %1 matches from start-of-file to caret"
+msgstr ""
+
+#: ../src/search/finder_replace.cpp:84
+msgctxt "chrono_text::Finder|"
+msgid "Replace: can't replace with non-ANSI text in ANSI document"
+msgstr ""
+
+#: ../src/search/finder_replace.cpp:85
+#, qt-format
+msgctxt "chrono_text::Finder|"
+msgid ""
+"The encoding of this document, %1, can't hold every character of \"Replace "
+"with\"."
+msgstr ""
+
+#: ../src/search/finder_replace.cpp:136 ../src/search/finder_replace.cpp:167
+msgctxt "chrono_text::Finder|"
+msgid "Replace: This regular expression takes too long. Nothing was replaced."
+msgstr ""
+
+#: ../src/search/finder_replace.cpp:166
+msgctxt "chrono_text::Finder|"
+msgid ""
+"Replace: 1 occurrence was replaced. The search for the next one takes too "
+"long and was stopped."
+msgstr ""
+
+#: ../src/search/finder_replace.cpp:169
+msgctxt "chrono_text::Finder|"
+msgid "Replace: Reached document beginning, started from bottom."
+msgstr ""
+
+#: ../src/search/finder_replace.cpp:170
+msgctxt "chrono_text::Finder|"
+msgid "Replace: Reached document end, started from top."
+msgstr ""
+
+#: ../src/search/finder_replace.cpp:172
+msgctxt "chrono_text::Finder|"
+msgid "Replace: 1 occurrence was replaced. The next occurrence found."
+msgstr ""
+
+#: ../src/search/finder_replace.cpp:173
+msgctxt "chrono_text::Finder|"
+msgid "Replace: 1 occurrence was replaced. No more occurrences were found."
+msgstr ""
+
+#: ../src/search/finder_replace.cpp:175
+msgctxt "chrono_text::Finder|"
+msgid "Replace: no occurrence was found"
+msgstr ""
+
+#: ../src/search/finder_replace.cpp:196
+msgctxt "chrono_text::Finder|"
+msgid ""
+"Replace All: This regular expression takes too long. Nothing was replaced."
+msgstr ""
+
+#: ../src/search/finder_replace.cpp:204
+msgctxt "chrono_text::Finder|"
+msgid ""
+"Replace All: the text would become larger than 2 GB. Nothing was replaced."
+msgstr ""
+
+#: ../src/search/finder_replace.cpp:208
+msgctxt "chrono_text::Finder|"
+msgid "Replace All: 1 occurrence was replaced"
+msgstr ""
+
+#: ../src/search/finder_replace.cpp:209
+#, qt-format
+msgctxt "chrono_text::Finder|"
+msgid "Replace All: %1 occurrences were replaced"
+msgstr ""
+
+#: ../src/search/finder_replace.cpp:219
+msgctxt "chrono_text::Finder|"
+msgid "Are you sure?"
+msgstr ""
+
+#: ../src/search/finder_replace.cpp:220
+msgctxt "chrono_text::Finder|"
+msgid "Are you sure you want to replace all occurrences in all open documents?"
+msgstr ""
+
+#: ../src/search/finder_replace.cpp:232
+#, qt-format
+msgctxt "chrono_text::Finder|"
+msgid "%1: it was not searched any more."
+msgstr ""
+
+#: ../src/search/finder_replace.cpp:241
+#, qt-format
+msgctxt "chrono_text::Finder|"
+msgid "%1: it is read-only."
+msgstr ""
+
+#: ../src/search/finder_replace.cpp:246
+#, qt-format
+msgctxt "chrono_text::Finder|"
+msgid "%1: its encoding, %2, can't hold the new text."
+msgstr ""
+
+#: ../src/search/finder_replace.cpp:248
+#, qt-format
+msgctxt "chrono_text::Finder|"
+msgid "%1: its text would become larger than 2 GB."
+msgstr ""
+
+#: ../src/search/finder_replace.cpp:251
+#, qt-format
+msgctxt "chrono_text::Finder|"
+msgid "%1: the regular expression takes too long in it."
+msgstr ""
+
+#: ../src/search/finder_replace.cpp:257
+msgctxt "chrono_text::Finder|"
+msgid "Skipped:"
+msgstr ""
+
+#: ../src/search/finder_replace.cpp:261
+msgctxt "chrono_text::Finder|"
+msgid "Replace in Opened Files: 1 occurrence was replaced"
+msgstr ""
+
+#: ../src/search/finder_replace.cpp:262
+#, qt-format
+msgctxt "chrono_text::Finder|"
+msgid "Replace in Opened Files: %1 occurrences were replaced"
+msgstr ""
+
+#: ../src/keyboard_commands.cpp:133
+msgctxt "chrono_text::KeyboardCommands|"
+msgid "Search settings"
+msgstr ""
+
+#: ../src/keyboard_commands.cpp:134
+msgctxt "chrono_text::KeyboardCommands|"
+msgid "Previous section"
+msgstr ""
+
+#: ../src/keyboard_commands.cpp:135
+msgctxt "chrono_text::KeyboardCommands|"
+msgid "Next section"
+msgstr ""
+
+#: ../src/keyboard_commands.cpp:203
+msgctxt "chrono_text::KeyboardCommands|"
+msgid "Settings window"
+msgstr ""
+
+#: ../src/keyboard_commands.cpp:203 ../src/keyboard_commands.cpp:224
+msgctxt "chrono_text::KeyboardCommands|"
+msgid "Settings"
+msgstr ""
+
+#: ../src/keyboard_commands.cpp:208 ../src/keyboard_commands.cpp:307
+msgctxt "chrono_text::KeyboardCommands|"
+msgid "Custom"
+msgstr ""
+
+#: ../src/keyboard_commands.cpp:213
+msgctxt "chrono_text::KeyboardCommands|"
+msgid "UI scaling"
+msgstr ""
+
+#: ../src/keyboard_commands.cpp:213 ../src/keyboard_commands.cpp:226
+msgctxt "chrono_text::KeyboardCommands|"
+msgid "Other"
+msgstr ""
+
+#: ../src/keyboard_commands.cpp:214
+msgctxt "chrono_text::KeyboardCommands|"
+msgid "Text area"
+msgstr ""
+
+#: ../src/keyboard_commands.cpp:224
+msgctxt "chrono_text::KeyboardCommands|"
+msgid "Settings menu"
+msgstr ""
+
+#: ../src/keyboard_commands.cpp:307
+msgctxt "chrono_text::KeyboardCommands|"
+msgid "Add Text"
+msgstr ""
+
+#: ../src/keyboard_commands.cpp:307
+msgctxt "chrono_text::KeyboardCommands|"
+msgid "Change this text"
+msgstr ""
+
+#: ../src/keyboard_commands.cpp:307
+msgctxt "chrono_text::KeyboardCommands|"
+msgid "Delete this text"
+msgstr ""
+
+#: ../src/preferences.cpp:177
+msgctxt "chrono_text::Preferences|"
+msgid ""
+"Every setting will be deleted, your keyboard shortcuts and custom texts "
+"included. Your files and unsaved texts are kept. A factory reset cannot be "
+"undone."
 msgstr ""

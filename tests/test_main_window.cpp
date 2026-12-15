@@ -16,9 +16,10 @@
 #include <QtTest>
 
 // --- Version ------------------------------------------------------------
-// test_main_window.cpp 0.1.49
+// test_main_window.cpp 0.1.52
 
 // --- Version history ----------------------------------------------------
+// v0.1.52: Custom Text... and the first custom texts
 // v0.1.49: Replace... works
 // v0.1.45: Find..., Find Next and Find Previous work
 // v0.0.37: The menu Help
@@ -272,7 +273,8 @@ void TestMainWindow::onlyTheWorkingItemsAreEnabled()
                                    "Windows (CR LF)", "Macintosh (CR)",
                                    "Begin/End &Select", "Begin/End Select in Column Mode", "Column Mode...",
                                    "Colum&n Editor...", "&Preferences...",
-                                   "&Find...", "Find &Next", "Find &Previous", "&Replace..."};
+                                   "&Find...", "Find &Next", "Find &Previous", "&Replace...",
+                                   "Custom Text...", QString(QChar(0x26a0)), QString(QChar(0x2014)), "%date%"};
     // Every item of the Encoding menu works, and every language of the Language menu.
     QSet<QString> encodingItems;
     for (QAction *top : topMenus(window)) {

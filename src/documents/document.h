@@ -26,9 +26,10 @@ class ScintillaEditBase;
 class QWidget;
 
 // --- Version ------------------------------------------------------------
-// document.h 0.0.23
+// document.h 0.1.52
 
 // --- Version history ----------------------------------------------------
+// v0.1.52: mayChange
 // v0.0.23: Setting the line ending
 // v0.0.16: The language
 // v0.0.14: Its encoding and its line ending
@@ -71,6 +72,8 @@ public:
     bool isEmptyUnchangedNew() const;
     // The file exists and may not be written.
     bool isReadOnlyOnDisk() const;
+    // Whether the program may change the text.
+    bool mayChange() const;
 
     // The text as it is written to the file.
     QByteArray bytes() const;

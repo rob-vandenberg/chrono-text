@@ -24,6 +24,7 @@
 #include <QList>
 #include <QString>
 #include <QStringList>
+#include <QVariant>
 
 #include <vector>
 
@@ -31,9 +32,10 @@ class CSettingsWindow;
 class QPushButton;
 
 // --- Version ------------------------------------------------------------
-// c_keyboard_shortcuts_section.h 0.0.36
+// c_keyboard_shortcuts_section.h 0.1.52
 
 // --- Version history ----------------------------------------------------
+// v0.1.52: A sub-section whose rows the user makes himself
 // v0.0.36: Sub-sections; a reserved key is asked for its action
 // v0.0.31: Initial release
 
@@ -65,6 +67,23 @@ public:
     virtual bool isSameKey(const QKeySequence &a, const QKeySequence &b) const { return a == b; }
     // Whether the context always makes clear which of the two actions a shared key runs.
     virtual bool mayShareKey(const QString &, const QString &) const { return false; }
+
+    // A sub-section whose actions the user makes himself: each has a button to change and one to delete it, and a button
+    // under them adds one. It is shown without actions too. Its texts are in the language in use.
+    struct OwnSubSection {
+        QString name;  // as the actions give it; empty in a program without one
+        QString add;
+        QString change;  // the help texts of the buttons of an action
+        QString remove;
+    };
+    virtual OwnSubSection ownSubSection() const { return {}; }
+    // Lets the user change the action, or make one when `id` is empty, and puts it in use; false when nothing changed.
+    virtual bool editOwn(QWidget *, const QString &) { return false; }
+    virtual void removeOwn(const QString &) {}
+    // Everything about these actions but their keys, to put it back later; saveKeys() keeps it too.
+    virtual QVariant ownActions() const { return {}; }
+    virtual void setOwnActions(const QVariant &) {}
+    virtual QVariant defaultOwnActions() const { return {}; }
 };
 
 // The Keyboard shortcuts section (application-requirements.md, section 19): every action with its keys, a button to
@@ -95,6 +114,12 @@ public:
     QPushButton *addButton(const QString &id) const;
     QPushButton *removeButton(const QString &id, int index) const;
 
+    // The buttons of the sub-section whose rows the user makes; null in any other.
+    QPushButton *changeButton(const QString &id) const;
+    QPushButton *deleteButton(const QString &id) const;
+    QPushButton *addRowButton() const { return m_addRow; }
+    // Asks for a key for the action and puts it in `changes`, as the page does: with the question or message it needs.
+    static void askKey(CShortcutProgram &program, const CShortcutProgram::Action &action, CShortcutProgram::Keys &changes, QWidget *parent);
     // Gives the action the key as if the user had pressed it: with the question or message it needs.
     void assign(const QString &id, const QKeySequence &key);
 
@@ -108,17 +133,25 @@ protected:
 private:
     class Row;
 
-    CKeyboardShortcutsSection(CShortcutProgram &program, const QStringList &ids, bool isWhole, QWidget *parent);
+    enum class Kind { Whole, SubSection, Own };  // one list with every action, a part of them, or those the user makes
+
+    CKeyboardShortcutsSection(CShortcutProgram &program, const QStringList &ids, Kind kind, QWidget *parent);
+    void makeRows();
+    void remakeRows();
+    void edit(const QString &id);
+    void removeAction(const QString &id);
+    static bool addKey(CShortcutProgram &program, const CShortcutProgram::Action &action, const QKeySequence &key, CShortcutProgram::Keys &changes,
+                       QWidget *parent);
 
     // Its own actions, as the program names them now.
     QList<CShortcutProgram::Action> ownActions() const;
     CShortcutProgram::Keys inUse() const;
     // Takes the key out of `changes`, or out of use there, for every other action it would be ambiguous with, each after
     // a question; false when the user keeps it.
-    bool takeFromOthers(const CShortcutProgram::Action &action, const QKeySequence &key, CShortcutProgram::Keys &changes);
+    static bool takeFromOthers(CShortcutProgram &program, const CShortcutProgram::Action &action, const QKeySequence &key,
+                               CShortcutProgram::Keys &changes, QWidget *parent);
     void use(const CShortcutProgram::Keys &keys);
     void remove(const QString &id, int index);
-    void askKey(const QString &id);
     void showNames();
     void showKeys();
     void fitKeys();
@@ -126,8 +159,11 @@ private:
 
     CShortcutProgram &m_program;
     QStringList m_ids;
-    bool m_isWhole;  // one list with every action
+    Kind m_kind;
     QList<CShortcutProgram::Action> m_actions;
     CShortcutProgram::Keys m_saved;
+    QVariant m_savedActions;         // of the actions the user makes
+    QVBoxLayout *m_ownRows = nullptr;  // where they stand
+    QPushButton *m_addRow = nullptr;
     std::vector<Row *> m_rows;  // one for each action
 };

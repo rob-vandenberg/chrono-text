@@ -16,6 +16,7 @@
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 
+#include "documents/encodings.h"
 #include "documents/document_status_bar.h"
 
 #include "documents/document.h"
@@ -32,15 +33,15 @@
 #include <QKeyEvent>
 #include <QMenu>
 #include <QMouseEvent>
-#include <QRegularExpression>
 #include <QStatusBar>
 
 #include <functional>
 
 // --- Version ------------------------------------------------------------
-// document_status_bar.cpp 0.1.49
+// document_status_bar.cpp 0.1.52
 
 // --- Version history ----------------------------------------------------
+// v0.1.52: The short name of an encoding comes from encodings
 // v0.1.49: The size follows once for many changes of the text
 // v0.1.46: A menu of its sections, and what a click on one does
 // v0.1.43: Its numbers follow the Localization settings; the column of a caret past the end of its line
@@ -315,10 +316,8 @@ void DocumentStatusBar::showEncoding()
 {
     if (m_document == nullptr)
         return;
-    // Without the explanation some names have: "OEM 860 : Portuguese", "Big5 (Traditional)".
     const QString name = m_document->encoding();
-    static const QRegularExpression explanation(QStringLiteral(" (:|\\().*$"));
-    m_sections->setText(Sections::Encoding, name, QString(name).remove(explanation));
+    m_sections->setText(Sections::Encoding, name, encodings::shortName(name));
 }
 
 void DocumentStatusBar::showTypingMode()

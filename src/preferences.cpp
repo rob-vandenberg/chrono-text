@@ -35,9 +35,10 @@
 #include <QShortcut>
 
 // --- Version ------------------------------------------------------------
-// preferences.cpp 0.1.45
+// preferences.cpp 0.1.52
 
 // --- Version history ----------------------------------------------------
+// v0.1.52: The warning of the factory reset names the custom texts
 // v0.1.45: The section Search
 // v0.1.43: The section Editing; the Localization settings count in the program
 // v0.0.40: Appearance in sub-sections
@@ -69,7 +70,7 @@ void Preferences::open()
         m_window->setAttribute(Qt::WA_DeleteOnClose);
         auto *general = new CGeneralSection(*this);
         m_window->addSection(general);
-        // Chrono Text shows numbers only; the other groups change nothing yet.
+        // Numbers are used everywhere, dates and times in the custom texts; the other groups change nothing yet.
         using Group = CLocalization::Group;
         m_window->addSection(new CLocalizationSection(
             {Group::Date, Group::Time, Group::Numbers, Group::FirstDay, Group::Measurement, Group::Temperature}, m_settings,
@@ -173,7 +174,7 @@ void Preferences::save()
 
 QString Preferences::factoryResetText() const
 {
-    return tr("Every setting will be deleted, your keyboard shortcuts included. Your files and unsaved texts are kept. "
+    return tr("Every setting will be deleted, your keyboard shortcuts and custom texts included. Your files and unsaved texts are kept. "
               "A factory reset cannot be undone.");
 }
 

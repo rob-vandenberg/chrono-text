@@ -11,6 +11,8 @@
 #include "window_place.h"
 #include "settings/scaled_sizes.h"
 #include "menus/menus.h"
+#include "custom_texts/custom_text_inserter.h"
+#include "custom_texts/custom_texts.h"
 #include "documents/document.h"
 #include "documents/document_tabs.h"
 #include "documents/file_commands.h"
@@ -47,9 +49,10 @@
 #include <QTimer>
 
 // --- Version ------------------------------------------------------------
-// main_window.cpp 0.1.49
+// main_window.cpp 0.1.52
 
 // --- Version history ----------------------------------------------------
+// v0.1.52: Custom texts
 // v0.1.49: Replace
 // v0.1.46: The menus of the status bar
 // v0.1.45: Find..., Find Next and Find Previous
@@ -121,7 +124,7 @@ MainWindow::MainWindow(QSettings *settings, const QString &backupFolder, QWidget
     if (m_settings != nullptr)
         m_localization.read(*m_settings);
     m_statusBar->setLocalization(m_localization);
-    // A result while the Find window is closed shows in the status bar for a moment.
+    // A result while the Find window is closed, and why a custom text was not put in, show in the status bar for a moment.
     const auto showResult = [this](const QString &result) {
         constexpr int moment = 5000;  // milliseconds
         result.isEmpty() ? statusBar()->clearMessage() : statusBar()->showMessage(result, moment);
@@ -136,7 +139,11 @@ MainWindow::MainWindow(QSettings *settings, const QString &backupFolder, QWidget
     m_statusBar->setMenu(chrono_text::StatusBarSections::Language, m_languageMenu->menu());
     m_statusBar->setMenu(chrono_text::StatusBarSections::LineEnding, m_lineEndingMenu->menu());
     m_statusBar->setMenu(chrono_text::StatusBarSections::Encoding, m_encodingMenu->menu());
-    m_keyboardCommands = new chrono_text::KeyboardCommands(menuBar(), addScaleKeys(this, m_settings), m_settings);
+    m_customTexts = new chrono_text::CustomTexts(m_settings, this);
+    m_textInserter = new chrono_text::CustomTextInserter(m_customTexts, m_tabs, actionFor(Command::CustomText), showResult, this);
+    m_textInserter->setLocalization(m_localization);
+    m_keyboardCommands = new chrono_text::KeyboardCommands(menuBar(), addScaleKeys(this, m_settings), m_customTexts, m_settings);
+    m_keyboardCommands->setLocalization(m_localization);
     new chrono_text::MenuBarKeys(menuBar(), *m_keyboardCommands);
     textArea()->setFocus();
     // The smallest content of the main window (application-requirements.md, section 2.3 item 7), scaled.
@@ -219,6 +226,16 @@ chrono_text::TextEditing *MainWindow::textEditing() const
     return m_editing;
 }
 
+chrono_text::CustomTexts *MainWindow::customTexts() const
+{
+    return m_customTexts;
+}
+
+chrono_text::CustomTextInserter *MainWindow::customTextInserter() const
+{
+    return m_textInserter;
+}
+
 chrono_text::Finder *MainWindow::finder() const
 {
     return m_finder;
@@ -229,6 +246,8 @@ void MainWindow::setLocalization(const CLocalization &localization)
     m_localization = localization;
     m_finder->setLocalization(m_localization);
     m_statusBar->setLocalization(m_localization);
+    m_textInserter->setLocalization(m_localization);
+    m_keyboardCommands->setLocalization(m_localization);
 }
 
 void MainWindow::changeEvent(QEvent *event)
@@ -349,6 +368,9 @@ void MainWindow::run(Command command)
         return;
     case Command::FindPrevious:
         m_finder->findPrevious();
+        return;
+    case Command::CustomText:
+        m_textInserter->showList();
         return;
     case Command::ColumnEditor:
         if (m_columnEditor == nullptr)

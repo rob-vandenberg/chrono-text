@@ -58,9 +58,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_settings_general.cpp 0.1.49
+// test_settings_general.cpp 0.1.52
 
 // --- Version history ----------------------------------------------------
+// v0.1.52: The warning of the factory reset names the custom texts
 // v0.1.49: The status bar counts when the text is painted
 // v0.1.45: The section Search
 // v0.1.43: The section Editing; the status bar follows Localization
@@ -482,8 +483,8 @@ void TestSettingsGeneral::aFactoryResetDeletesTheSettingsAndKeepsTheOpenTabs()
     Seen seen;
     answerNextBox(this, "Reset", seen);
     general()->factoryResetButton()->click();
-    QCOMPARE(seen.text, QString("Every setting will be deleted, your keyboard shortcuts included. Your files and unsaved texts are "
-                                "kept. A factory reset cannot be undone."));
+    QCOMPARE(seen.text, QString("Every setting will be deleted, your keyboard shortcuts and custom texts included. Your files and "
+                                "unsaved texts are kept. A factory reset cannot be undone."));
     QVERIFY(!m_mainWindow->isVisible());
     QVERIFY(CProgramRestart::isAsked());
     const QString file = m_settings->fileName();
