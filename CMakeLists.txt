@@ -1,10 +1,11 @@
 cmake_minimum_required(VERSION 3.16)
-project(chrono-text VERSION 0.1.48 LANGUAGES CXX)
+project(chrono-text VERSION 0.1.49 LANGUAGES CXX)
 
 # --- Version ------------------------------------------------------------
-# CMakeLists.txt 0.1.48
+# CMakeLists.txt 0.1.49
 
 # --- Version history ----------------------------------------------------
+# v0.1.49: Replace
 # v0.1.48: Menus and lists open inside the window
 # v0.1.47: The place in each tab
 # v0.1.46: The menu of the status bar
@@ -164,6 +165,8 @@ add_library(chrono_text_core STATIC
     src/search/find_settings.cpp
     src/search/find_window.cpp
     src/search/finder.cpp
+    src/search/finder_replace.cpp
+    src/search/text_replace.cpp
     src/search/history_field.cpp
     src/search/match_background.cpp
     src/search/match_counter.cpp
@@ -403,3 +406,9 @@ target_compile_options(test_popup_placement PRIVATE -Wall -Wextra -Wpedantic)
 target_link_libraries(test_popup_placement PRIVATE chrono_text_core Qt6::Test)
 add_test(NAME test_popup_placement COMMAND test_popup_placement)
 set_tests_properties(test_popup_placement PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_QPA_PLATFORM=offscreen:configfile=${CMAKE_SOURCE_DIR}/tests/test_popup_placement.json")
+
+add_executable(test_replace tests/test_replace.cpp)
+target_compile_options(test_replace PRIVATE -Wall -Wextra -Wpedantic)
+target_link_libraries(test_replace PRIVATE chrono_text_core Qt6::Test)
+add_test(NAME test_replace COMMAND test_replace)
+set_tests_properties(test_replace PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_QPA_PLATFORM=offscreen:size=1920x1080")

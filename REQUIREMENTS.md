@@ -448,8 +448,29 @@ to 4), and the owner's decisions.
 11. Transparency (on): the window is see-through when it loses the focus, or always, as far as the slider says (60%; 20% to 100%).
 12. In a file of 200 MB, typing and scrolling never wait for counting or the background. A search never changes the text, its
     saved state or its undo history.
-13. Grey until their versions come: everything of Replace, Regular expression with ". matches newline", and the two Find All
-    buttons.
+13. Grey until their versions come: Regular expression with ". matches newline", and the two Find All buttons.
+
+### Replace
+
+1. Search › Replace... (Ctrl+H) opens the window of Find on its tab Replace, in the same way as Find.... It is an ordinary command
+   and works in the window too. Both tabs share the search text and the options.
+2. "Replace with" keeps its text and its last 10 texts, also after a restart. In the mode Extended it knows the same characters as
+   "Find what". A button swaps the two texts; its small menu copies one to the other.
+3. Replace: a selected match is replaced and the next one is selected; otherwise only the next match is selected, so that the first
+   click shows what will be replaced. What was just put in is not offered as the next match. Each is one step for Undo.
+4. Replace All: in the selection with In selection, else in the entire file with Wrap around, else from the caret to the end
+   or, backward, from the start to the caret: the same matches that Count counts. What was put in is never searched again. One
+   Undo brings back exactly the text of before. The selection covers the same text, with its new length; the caret and the
+   scrolling stay.
+5. Replace All in All Opened Documents asks "Are you sure?" first, with No as the default. It works on the whole of every tab,
+   each with its own Undo. A tab that isn't shown yet since the start keeps its place.
+6. The bottom line tells how many were replaced, that the search went on from the other side, or that nothing was found.
+7. Text that the encoding of the file can't hold is not put in: "Replace: can't replace with non-ANSI text in ANSI document". In all
+   opened documents such a tab is skipped.
+8. A read-only tab: Replace and Replace All are grey, and all opened documents skips it. The tooltip of the result names
+   every tab with matches that was skipped, and why.
+9. When the text would become larger than 2 GB, nothing is replaced, and the bottom line says so.
+10. A file of 200 MB with 100,000 matches stays usable: a wait cursor shows while it takes long.
 
 ### Keys of the text area
 

@@ -58,9 +58,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_settings_general.cpp 0.1.45
+// test_settings_general.cpp 0.1.49
 
 // --- Version history ----------------------------------------------------
+// v0.1.49: The status bar counts when the text is painted
 // v0.1.45: The section Search
 // v0.1.43: The section Editing; the status bar follows Localization
 // v0.0.40: Appearance has sub-sections
@@ -187,6 +188,7 @@ void TestSettingsGeneral::startProgram()
     m_mainWindow = std::make_unique<MainWindow>(m_settings.get(), m_folder->filePath("backup"));
     m_preferences = std::make_unique<chrono_text::Preferences>(*m_mainWindow, *m_appearance, *m_settings);
     m_mainWindow->show();
+    QVERIFY(QTest::qWaitForWindowExposed(m_mainWindow.get()));
 }
 
 void TestSettingsGeneral::endProgram()
@@ -449,7 +451,7 @@ void TestSettingsGeneral::theStatusBarFollowsLocalization()
     endProgram();
     startProgram();
     m_mainWindow->textArea()->send(SCI_ADDTEXT, static_cast<Scintilla::uptr_t>(text.size()), reinterpret_cast<Scintilla::sptr_t>(text.constData()));
-    QCOMPARE(m_mainWindow->documentStatusBar()->fieldTexts()[1], QString("length: 12_345    lines: 1"));
+    QCOMPARE(size(), QString("length: 12_345    lines: 1"));
     m_preferences->open();
     m_preferences->window()->section(1)->restoreDefaults();
     QCOMPARE(m_mainWindow->documentStatusBar()->fieldTexts()[1], QString("length: %1    lines: 1").arg(computers));

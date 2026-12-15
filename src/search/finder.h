@@ -17,27 +17,34 @@
 
 #pragma once
 
+#include "documents/questions.h"
 #include "search/find_settings.h"
 #include "search/find_window.h"
+#include "search/text_search.h"
 #include "shared/localization/c_localization.h"
 
 #include <QObject>
 #include <QPointer>
 
 #include <functional>
+#include <optional>
+#include <utility>
+#include <vector>
 
 class QAction;
 class QSettings;
 class ScintillaEditBase;
 
 // --- Version ------------------------------------------------------------
-// finder.h 0.1.45
+// finder.h 0.1.49
 
 // --- Version history ----------------------------------------------------
+// v0.1.49: Replacing
 // v0.1.45: Initial release
 
 namespace chrono_text {
 
+class Document;
 class DocumentTabs;
 class MatchBackground;
 class MatchCounter;
@@ -55,7 +62,9 @@ public:
     Finder(DocumentTabs *tabs, TextStyler *styler, QSettings *settings, std::function<void(const QString &)> showResult,
            const QList<QAction *> &keys, QWidget *mainWindow);
 
-    void open();
+    void open(FindWindow::Tab tab = FindWindow::Tab::Find);
+    // Asks before replacing in every tab; the tests answer themselves.
+    void setAsker(Asker asker) { m_asker = std::move(asker); }
     void findNext() { find(false); }
     void findPrevious() { find(true); }
 
@@ -72,7 +81,19 @@ private:
     void makeWindow();
     void takeTextFrom(ScintillaEditBase *area);
     void find(bool isBackward);
+    // The next match from the selection on, `isAround` when it came from the other side.
+    std::optional<text_search::Range> nextMatch(ScintillaEditBase *area, bool isBackward, bool &isAround) const;
     void count();
+    // What Count and Replace All work on.
+    std::vector<text_search::Range> chosenRanges(ScintillaEditBase *area);
+    void replace();
+    void replaceAll();
+    void replaceInAll();
+    // Makes ready for a replace button; false when there is nothing to search for.
+    bool startReplacing();
+    bool refusesReplacement(const Document *document);
+    void showMayReplace();
+    QString number(qint64 value) const;
     void showCount(qint64 matches);
     void showResult(ResultLine::Kind kind, const QString &message, const QString &reason = {});
     void clearResult();
@@ -81,6 +102,7 @@ private:
     void showSelection();
     void showMatches();
     void remember();
+    void rememberReplacement();
 
     DocumentTabs *m_tabs;
     TextStyler *m_styler;
@@ -93,6 +115,7 @@ private:
     MatchBackground *m_background;
     SearchOptions m_options;
     FindSettings m_findSettings;
+    Asker m_asker = askWithMessageBox;
     CLocalization m_localization;
     enum class Counted { Selection, File, ToEnd, FromStart } m_counted = Counted::File;
     QPointer<ScintillaEditBase> m_followed;

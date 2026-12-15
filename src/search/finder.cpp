@@ -21,22 +21,22 @@
 #include "documents/document_tabs.h"
 #include "search/match_background.h"
 #include "search/match_counter.h"
-#include "search/text_search.h"
+#include "search/wait_cursor.h"
 #include "window_place.h"
 
 #include <ScintillaEditBase.h>
 #include <Scintilla.h>
 
 #include <QAction>
-#include <QApplication>
 #include <QSettings>
 
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// finder.cpp 0.1.45
+// finder.cpp 0.1.49
 
 // --- Version history ----------------------------------------------------
+// v0.1.49: Replacing
 // v0.1.45: Initial release
 
 namespace chrono_text {
@@ -47,27 +47,7 @@ using text_search::Position;
 using text_search::Range;
 
 const QString historyKey = QStringLiteral("search/history");
-
-// A search through a large file can take a moment.
-class WaitCursor
-{
-public:
-    explicit WaitCursor(bool isNeeded) : m_isNeeded(isNeeded)
-    {
-        if (m_isNeeded)
-            QApplication::setOverrideCursor(Qt::WaitCursor);
-    }
-    ~WaitCursor()
-    {
-        if (m_isNeeded)
-            QApplication::restoreOverrideCursor();
-    }
-    WaitCursor(const WaitCursor &) = delete;
-    WaitCursor &operator=(const WaitCursor &) = delete;
-
-private:
-    bool m_isNeeded;
-};
+const QString replacementHistoryKey = QStringLiteral("search/replacement-history");
 
 // Whether the range holds at least so many characters, without counting more of a large one than needed.
 bool hasCharacters(ScintillaEditBase *area, const Range &range, Position characters)
@@ -101,7 +81,9 @@ Finder::Finder(DocumentTabs *tabs, TextStyler *styler, QSettings *settings, std:
             clearResult();
         }
         followSelection();
+        showMayReplace();
     });
+    connect(m_tabs, &DocumentTabs::documentChanged, this, &Finder::showMayReplace);
 }
 
 ScintillaEditBase *Finder::area() const
@@ -123,6 +105,7 @@ void Finder::makeWindow()
         constexpr QSize first(760, 100);  // the height is its own
         new WindowPlace(m_window, *m_settings, QStringLiteral("search/place"), first);
         m_window->setHistory(m_settings->value(historyKey).toStringList());
+        m_window->setReplacementHistory(m_settings->value(replacementHistoryKey).toStringList());
     }
     connect(m_window, &FindWindow::optionsChanged, this, [this] {
         m_options = m_window->options();
@@ -136,6 +119,9 @@ void Finder::makeWindow()
     });
     connect(m_window, &FindWindow::findAsked, this, &Finder::find);
     connect(m_window, &FindWindow::countAsked, this, &Finder::count);
+    connect(m_window, &FindWindow::replaceAsked, this, &Finder::replace);
+    connect(m_window, &FindWindow::replaceAllAsked, this, &Finder::replaceAll);
+    connect(m_window, &FindWindow::replaceInAllAsked, this, &Finder::replaceInAll);
     connect(m_window, &FindWindow::closed, this, [this] {
         m_counter->stop();
         clearResult();
@@ -147,7 +133,7 @@ void Finder::makeWindow()
     });
 }
 
-void Finder::open()
+void Finder::open(FindWindow::Tab tab)
 {
     if (m_window == nullptr)
         makeWindow();
@@ -159,7 +145,8 @@ void Finder::open()
                                     && hasCharacters(area(), text_search::selection(area()), m_findSettings.selectionToSearchIn));
         clearResult();
     }
-    m_window->showTab(FindWindow::Tab::Find);
+    m_window->showTab(tab);
+    showMayReplace();
     m_window->show();
     m_window->raise();
     m_window->activateWindow();
@@ -207,18 +194,9 @@ void Finder::find(bool isBackward)
     clearResult();
     remember();
     constexpr Position largeFile = 10'000'000;
-    const Position length = text->send(SCI_GETLENGTH);
-    const WaitCursor cursor(length > largeFile);
-    const text_search::Query query = text_search::queryFor(m_options);
-    const Range selected = text_search::selection(text);
-    std::optional<Range> match =
-        isBackward ? text_search::find(text, query, selected.start, 0) : text_search::find(text, query, selected.end, length);
-    const bool isAround = !match && m_options.wrapsAround;
-    if (isAround) {
-        // From the other side, up to where it started; a match can lie across that place.
-        match = isBackward ? text_search::find(text, query, length, std::max<Position>(selected.start - query.longestMatch(), 0))
-                           : text_search::find(text, query, 0, std::min(selected.end + query.longestMatch(), length));
-    }
+    const WaitCursor cursor(text->send(SCI_GETLENGTH) > largeFile);
+    bool isAround = false;
+    const std::optional<Range> match = nextMatch(text, isBackward, isAround);
     if (!match) {
         showResult(ResultLine::Kind::Problem, tr("Find: Can't find the text \"%1\"").arg(m_options.text), reasonNothingFound());
         return;
@@ -228,6 +206,22 @@ void Finder::find(bool isBackward)
         showResult(ResultLine::Kind::Wrapped, isBackward ? tr("Find: Reached document beginning, first occurrence from the bottom found.")
                                                          : tr("Find: Reached document end, first occurrence from the top found."));
     }
+}
+
+std::optional<Range> Finder::nextMatch(ScintillaEditBase *text, bool isBackward, bool &isAround) const
+{
+    const Position length = text->send(SCI_GETLENGTH);
+    const text_search::Query query = text_search::queryFor(m_options);
+    const Range selected = text_search::selection(text);
+    std::optional<Range> match =
+        isBackward ? text_search::find(text, query, selected.start, 0) : text_search::find(text, query, selected.end, length);
+    isAround = !match && m_options.wrapsAround;
+    if (isAround) {
+        // From the other side, up to where it started; a match can lie across that place.
+        match = isBackward ? text_search::find(text, query, length, std::max<Position>(selected.start - query.longestMatch(), 0))
+                           : text_search::find(text, query, 0, std::min(selected.end + query.longestMatch(), length));
+    }
+    return match;
 }
 
 QString Finder::reasonNothingFound() const
@@ -254,45 +248,54 @@ void Finder::count()
         return;
     }
     remember();
-    const Position length = text->send(SCI_GETLENGTH);
-    const Range selected = text_search::selection(text);
-    std::vector<Range> ranges;
-    if (m_options.isInSelection && text_search::hasSelection(text)) {
-        m_counted = Counted::Selection;
-        ranges = text_search::selections(text);
-    } else if (m_options.wrapsAround) {
-        m_counted = Counted::File;
-        ranges = {{0, length}};
-    } else if (m_options.isBackward) {
-        m_counted = Counted::FromStart;
-        ranges = {{0, selected.start}};
-    } else {
-        m_counted = Counted::ToEnd;
-        ranges = {{selected.end, length}};
-    }
+    std::vector<Range> ranges = chosenRanges(text);
     clearResult();
     m_counter->start(text, text_search::queryFor(m_options), std::move(ranges));
     if (m_counter->isCounting())
         showResult(ResultLine::Kind::Information, tr("Count: counting..."));
 }
 
+std::vector<Range> Finder::chosenRanges(ScintillaEditBase *text)
+{
+    const Position length = text->send(SCI_GETLENGTH);
+    const Range selected = text_search::selection(text);
+    if (m_options.isInSelection && text_search::hasSelection(text)) {
+        m_counted = Counted::Selection;
+        return text_search::selections(text);
+    }
+    if (m_options.wrapsAround) {
+        m_counted = Counted::File;
+        return {{0, length}};
+    }
+    if (m_options.isBackward) {
+        m_counted = Counted::FromStart;
+        return {{0, selected.start}};
+    }
+    m_counted = Counted::ToEnd;
+    return {{selected.end, length}};
+}
+
+QString Finder::number(qint64 value) const
+{
+    return m_localization.number(static_cast<double>(value), 0);
+}
+
 void Finder::showCount(qint64 matches)
 {
-    const QString number = m_localization.number(static_cast<double>(matches), 0);
     const bool isOne = matches == 1;
     QString message;
     switch (m_counted) {
     case Counted::Selection:
-        message = isOne ? tr("Count: 1 match in selected text") : tr("Count: %1 matches in selected text").arg(number);
+        message = isOne ? tr("Count: 1 match in selected text") : tr("Count: %1 matches in selected text").arg(number(matches));
         break;
     case Counted::File:
-        message = isOne ? tr("Count: 1 match in entire file") : tr("Count: %1 matches in entire file").arg(number);
+        message = isOne ? tr("Count: 1 match in entire file") : tr("Count: %1 matches in entire file").arg(number(matches));
         break;
     case Counted::ToEnd:
-        message = isOne ? tr("Count: 1 match from caret to end-of-file") : tr("Count: %1 matches from caret to end-of-file").arg(number);
+        message = isOne ? tr("Count: 1 match from caret to end-of-file") : tr("Count: %1 matches from caret to end-of-file").arg(number(matches));
         break;
     case Counted::FromStart:
-        message = isOne ? tr("Count: 1 match from start-of-file to caret") : tr("Count: %1 matches from start-of-file to caret").arg(number);
+        message = isOne ? tr("Count: 1 match from start-of-file to caret") : tr("Count: %1 matches from start-of-file to caret").arg(number(matches));
         break;
     }
     showResult(ResultLine::Kind::Information, message);
@@ -344,6 +347,14 @@ void Finder::remember()
     m_window->remember();
     if (m_settings != nullptr)
         m_settings->setValue(historyKey, m_window->history());
+}
+
+void Finder::rememberReplacement()
+{
+    remember();
+    m_window->rememberReplacement();
+    if (m_settings != nullptr)
+        m_settings->setValue(replacementHistoryKey, m_window->replacementHistory());
 }
 
 } // namespace chrono_text

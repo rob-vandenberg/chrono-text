@@ -52,9 +52,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_find_window.cpp 0.1.45
+// test_find_window.cpp 0.1.49
 
 // --- Version history ----------------------------------------------------
+// v0.1.49: Replace works
 // v0.1.45: Initial release
 
 using namespace chrono_text;
@@ -524,11 +525,10 @@ void TestFindWindow::itsHeightIsFixedAndTheSameOnBothTabs()
 void TestFindWindow::whatComesLaterIsGrey()
 {
     run(Command::Find);
-    for (const char *text : {"Find All in Current Document", "Find All in All Opened Documents", "Replace", "Replace All", "Replace All in All Opened Documents"})
+    for (const char *text : {"Find All in Current Document", "Find All in All Opened Documents"})
         QVERIFY2(!button<QPushButton>(text)->isEnabled(), text);
     QVERIFY(!button<QRadioButton>("Regular expression")->isEnabled());
     QVERIFY(!button<QCheckBox>(". matches newline")->isEnabled());
-    QVERIFY(!window()->findChild<HistoryField *>("replaceWith")->isEnabled());
     window()->showTab(FindWindow::Tab::Replace);
     QVERIFY(button<QPushButton>("Replace")->isVisible());
     QVERIFY(!button<QPushButton>("Count")->isVisible());

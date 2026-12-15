@@ -20,9 +20,10 @@
 #include <QSettings>
 
 // --- Version ------------------------------------------------------------
-// search_options.cpp 0.1.45
+// search_options.cpp 0.1.49
 
 // --- Version history ----------------------------------------------------
+// v0.1.49: The text to put in
 // v0.1.45: Initial release
 
 namespace chrono_text {
@@ -30,6 +31,7 @@ namespace chrono_text {
 namespace {
 
 const QString textKey = QStringLiteral("search/text");
+const QString replacementKey = QStringLiteral("search/replacement");
 const QString backwardKey = QStringLiteral("search/backward");
 const QString wholeWordKey = QStringLiteral("search/whole-word");
 const QString matchCaseKey = QStringLiteral("search/match-case");
@@ -49,6 +51,7 @@ SearchOptions keptSearchOptions(const QSettings *settings)
     if (settings == nullptr)
         return options;
     options.text = settings->value(textKey).toString();
+    options.replacement = settings->value(replacementKey).toString();
     options.isBackward = settings->value(backwardKey, options.isBackward).toBool();
     options.isWholeWord = settings->value(wholeWordKey, options.isWholeWord).toBool();
     options.matchesCase = settings->value(matchCaseKey, options.matchesCase).toBool();
@@ -61,6 +64,7 @@ SearchOptions keptSearchOptions(const QSettings *settings)
 void keepSearchOptions(QSettings &settings, const SearchOptions &options)
 {
     settings.setValue(textKey, options.text);
+    settings.setValue(replacementKey, options.replacement);
     settings.setValue(backwardKey, options.isBackward);
     settings.setValue(wholeWordKey, options.isWholeWord);
     settings.setValue(matchCaseKey, options.matchesCase);

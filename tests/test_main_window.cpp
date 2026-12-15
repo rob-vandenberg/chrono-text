@@ -16,9 +16,10 @@
 #include <QtTest>
 
 // --- Version ------------------------------------------------------------
-// test_main_window.cpp 0.1.45
+// test_main_window.cpp 0.1.49
 
 // --- Version history ----------------------------------------------------
+// v0.1.49: Replace... works
 // v0.1.45: Find..., Find Next and Find Previous work
 // v0.0.37: The menu Help
 // v0.0.31: Ctrl+Shift+Z is a key of Edit › Redo
@@ -271,7 +272,7 @@ void TestMainWindow::onlyTheWorkingItemsAreEnabled()
                                    "Windows (CR LF)", "Macintosh (CR)",
                                    "Begin/End &Select", "Begin/End Select in Column Mode", "Column Mode...",
                                    "Colum&n Editor...", "&Preferences...",
-                                   "&Find...", "Find &Next", "Find &Previous"};
+                                   "&Find...", "Find &Next", "Find &Previous", "&Replace..."};
     // Every item of the Encoding menu works, and every language of the Language menu.
     QSet<QString> encodingItems;
     for (QAction *top : topMenus(window)) {

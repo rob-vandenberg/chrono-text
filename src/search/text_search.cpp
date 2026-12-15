@@ -25,9 +25,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// text_search.cpp 0.1.45
+// text_search.cpp 0.1.49
 
 // --- Version history ----------------------------------------------------
+// v0.1.49: The text meant by what was typed
 // v0.1.45: Initial release
 
 namespace chrono_text {
@@ -50,6 +51,11 @@ Query queryFor(const SearchOptions &options)
 {
     const QString text = options.mode == SearchMode::Extended ? extendedText(options.text) : options.text;
     return {text.toUtf8(), (options.matchesCase ? SCFIND_MATCHCASE : 0) | (options.isWholeWord ? SCFIND_WHOLEWORD : 0)};
+}
+
+QByteArray replacementFor(const SearchOptions &options)
+{
+    return (options.mode == SearchMode::Extended ? extendedText(options.replacement) : options.replacement).toUtf8();
 }
 
 std::optional<Range> find(ScintillaEditBase *area, const Query &query, Position from, Position to)

@@ -38,9 +38,10 @@
 #include <functional>
 
 // --- Version ------------------------------------------------------------
-// document_status_bar.cpp 0.1.46
+// document_status_bar.cpp 0.1.49
 
 // --- Version history ----------------------------------------------------
+// v0.1.49: The size follows once for many changes of the text
 // v0.1.46: A menu of its sections, and what a click on one does
 // v0.1.43: Its numbers follow the Localization settings; the column of a caret past the end of its line
 // v0.0.41: Follows a change of language; the short form of the encoding
@@ -188,13 +189,11 @@ void DocumentStatusBar::follow(Document *document)
     if (document == nullptr)
         return;
     ScintillaEditBase *area = document->textArea();
+    // Once before each painting, however many changes came before it: Replace All and its Undo can make a hundred thousand.
     connect(area, &ScintillaEditBase::updateUi, this, [this] {
+        showSize();
         showPosition();
         showTypingMode();
-    });
-    connect(area, &ScintillaEditBase::modified, this, [this](Scintilla::ModificationFlags type) {
-        if (Scintilla::FlagSet(type, Scintilla::ModificationFlags::InsertText | Scintilla::ModificationFlags::DeleteText))
-            showSize();
     });
     if (!area->property("insertWatched").toBool()) {
         area->setProperty("insertWatched", true);

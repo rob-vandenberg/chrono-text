@@ -254,3 +254,9 @@ its real size.
 
 Every menu, submenu and dropdown list opens inside its own window when it fits there: up, to the left or both when needed. Qt
 looks only at the edges of the screen. One shared class does it for the whole program, on X11 and on Wayland.
+
+## 0.1.49 (15 December 2026)
+
+Search › Replace... works: Replace, Replace All and Replace All in All Opened Documents, in the modes Normal and Extended, each with
+Undo. 100,000 replacements take about a second in a file of 200 MB. The status bar counted the length at every change of the
+text, which made them four times as slow; it now does so once before each painting.

@@ -35,9 +35,10 @@ class QTabBar;
 class QToolButton;
 
 // --- Version ------------------------------------------------------------
-// find_window.h 0.1.45
+// find_window.h 0.1.49
 
 // --- Version history ----------------------------------------------------
+// v0.1.49: The controls of Replace
 // v0.1.45: Initial release
 
 namespace chrono_text {
@@ -66,6 +67,11 @@ public:
     QStringList history() const;
     void setHistory(const QStringList &texts);
     void remember();
+    QStringList replacementHistory() const;
+    void setReplacementHistory(const QStringList &texts);
+    void rememberReplacement();
+    // Replace and Replace All are grey for a text that may not be changed.
+    void setMayReplace(bool mayReplace);
     void setMonospaced(bool isMonospaced);
 
     // "In selection" is grey without a selection.
@@ -80,6 +86,9 @@ signals:
     void transparencyChanged();
     void findAsked(bool isBackward);
     void countAsked();
+    void replaceAsked();
+    void replaceAllAsked();
+    void replaceInAllAsked();
     // Hidden by Esc, Close or its title bar.
     void closed();
 
@@ -91,6 +100,7 @@ protected:
 
 private:
     void addFields(QGridLayout *grid);
+    void addSwapButton(QGridLayout *grid);
     QWidget *optionBoxes();
     QGroupBox *modeBox();
     QGroupBox *transparencyBox();
@@ -117,6 +127,8 @@ private:
     QRadioButton *m_always;
     QSlider *m_opacity;
     QPushButton *m_findNext;
+    QPushButton *m_replace;
+    QPushButton *m_replaceAll;
     QList<QWidget *> m_ofFind;     // on that tab only
     QList<QWidget *> m_ofReplace;
     ResultLine *m_result;

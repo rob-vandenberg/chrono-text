@@ -27,9 +27,10 @@
 class ScintillaEditBase;
 
 // --- Version ------------------------------------------------------------
-// text_search.h 0.1.45
+// text_search.h 0.1.49
 
 // --- Version history ----------------------------------------------------
+// v0.1.49: The text meant by what was typed
 // v0.1.45: Initial release
 
 namespace chrono_text {
@@ -56,6 +57,8 @@ struct Query {
 };
 
 Query queryFor(const SearchOptions &options);
+// What "Replace with" puts in, as UTF-8.
+QByteArray replacementFor(const SearchOptions &options);
 
 // The first match from `from` to `to`; backward when `to` comes first.
 std::optional<Range> find(ScintillaEditBase *area, const Query &query, Position from, Position to);

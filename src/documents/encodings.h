@@ -23,9 +23,10 @@
 #include <QStringList>
 
 // --- Version ------------------------------------------------------------
-// encodings.h 0.0.14
+// encodings.h 0.1.49
 
 // --- Version history ----------------------------------------------------
+// v0.1.49: Whether an encoding can hold a text
 // v0.0.14: Initial release
 
 namespace chrono_text {
@@ -56,6 +57,8 @@ QByteArray byteOrderMark(const QString &encoding);
 QByteArray toUtf8(const QByteArray &bytes, const QString &encoding);
 // The file's bytes for the text, BOM included. A character the encoding cannot hold becomes "?".
 QByteArray fromUtf8(const QByteArray &text, const QString &encoding);
+// Whether every character of the UTF-8 text can be written in the encoding.
+bool canHold(const QByteArray &text, const QString &encoding);
 
 // The encoding a character set name stands for ("windows-1251", "ISO-8859-1", "Shift_JIS", "IBM866", ...): the
 // menu's character set, ANSI for Windows-1252, UTF-8 for UTF-8 and ASCII; empty when it is none of them.

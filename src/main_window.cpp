@@ -47,9 +47,10 @@
 #include <QTimer>
 
 // --- Version ------------------------------------------------------------
-// main_window.cpp 0.1.46
+// main_window.cpp 0.1.49
 
 // --- Version history ----------------------------------------------------
+// v0.1.49: Replace
 // v0.1.46: The menus of the status bar
 // v0.1.45: Find..., Find Next and Find Previous
 // v0.1.43: The rules of editing; Cut and Copy take the whole line; the numbers follow the Localization settings
@@ -126,7 +127,7 @@ MainWindow::MainWindow(QSettings *settings, const QString &backupFolder, QWidget
         result.isEmpty() ? statusBar()->clearMessage() : statusBar()->showMessage(result, moment);
     };
     m_finder = new chrono_text::Finder(m_tabs, m_styler, m_settings, showResult,
-                                       {actionFor(Command::Find), actionFor(Command::FindNext), actionFor(Command::FindPrevious)}, this);
+                                       {actionFor(Command::Find), actionFor(Command::FindNext), actionFor(Command::FindPrevious), actionFor(Command::Replace)}, this);
     m_finder->setLocalization(m_localization);
     m_languageMenu = new chrono_text::LanguageMenu(menuBar(), m_tabs);
     m_lineEndingMenu = new chrono_text::LineEndingMenu(menuBar(), m_tabs);
@@ -339,6 +340,9 @@ void MainWindow::run(Command command)
         return;
     case Command::Find:
         m_finder->open();
+        return;
+    case Command::Replace:
+        m_finder->open(chrono_text::FindWindow::Tab::Replace);
         return;
     case Command::FindNext:
         m_finder->findNext();

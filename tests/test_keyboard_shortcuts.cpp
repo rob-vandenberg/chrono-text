@@ -39,9 +39,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_keyboard_shortcuts.cpp 0.1.45
+// test_keyboard_shortcuts.cpp 0.1.49
 
 // --- Version history ----------------------------------------------------
+// v0.1.49: Replace... is in the list
 // v0.1.45: The commands of the Search menu
 // v0.0.37: The menu Help
 // v0.0.36: The sub-sections
@@ -181,7 +182,8 @@ void TestKeyboardShortcuts::everyWorkingCommandIsInTheListOnce()
     QVERIFY(ids.contains("Encoding/Convert to UTF-8"));
     QVERIFY(ids.contains("Settings/Preferences..."));
     QVERIFY(ids.contains("Search/Find Previous"));
-    QVERIFY(!ids.contains("Search/Replace..."));  // not built yet: greyed out
+    QVERIFY(ids.contains("Search/Replace..."));
+    QVERIFY(!ids.contains("Search/Find in Files..."));  // not built yet: greyed out
 }
 
 void TestKeyboardShortcuts::noDefaultKeyIsAmbiguousOrReserved()

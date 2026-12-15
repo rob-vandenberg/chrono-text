@@ -22,9 +22,10 @@
 class QSettings;
 
 // --- Version ------------------------------------------------------------
-// search_options.h 0.1.45
+// search_options.h 0.1.49
 
 // --- Version history ----------------------------------------------------
+// v0.1.49: The text to put in
 // v0.1.45: Initial release
 
 namespace chrono_text {
@@ -34,6 +35,7 @@ enum class SearchMode { Normal, Extended, RegularExpression };
 // What Find and Replace search, and how: the choices of their window.
 struct SearchOptions {
     QString text;
+    QString replacement;
     bool isInSelection = false;  // for Count and Replace All; not kept between starts
     bool isBackward = false;
     bool isWholeWord = false;

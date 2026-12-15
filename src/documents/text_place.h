@@ -25,9 +25,10 @@
 class ScintillaEditBase;
 
 // --- Version ------------------------------------------------------------
-// text_place.h 0.1.47
+// text_place.h 0.1.49
 
 // --- Version history ----------------------------------------------------
+// v0.1.49: The place that waits can be read and changed
 // v0.1.47: Initial release
 
 namespace chrono_text {
@@ -51,6 +52,11 @@ struct TextPlace
 // The place in `area` now, or the one it will get when it is shown for the first time.
 TextPlace textPlace(const ScintillaEditBase *area);
 
+// The place that still waits for the first painting; none once the area was shown.
+std::optional<TextPlace> waitingTextPlace(const ScintillaEditBase *area);
+// Changes it, after the text of an area that was not shown yet has changed. The selection stands there already.
+void setWaitingTextPlace(ScintillaEditBase *area, const TextPlace &place);
+
 // Puts a place back: the selection at once, without scrolling, and the part in view just before the first painting,
 // because only then the area has its real size.
 class TextPlaceRestorer : public QObject
@@ -63,7 +69,8 @@ public:
     bool eventFilter(QObject *watched, QEvent *event) override;
 
 private:
-    friend TextPlace textPlace(const ScintillaEditBase *area);
+    friend std::optional<TextPlace> waitingTextPlace(const ScintillaEditBase *area);
+    friend void setWaitingTextPlace(ScintillaEditBase *area, const TextPlace &place);
 
     // Whether nothing has moved the selection or the view since.
     bool isWaiting() const;

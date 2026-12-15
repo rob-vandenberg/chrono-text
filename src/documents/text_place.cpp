@@ -25,9 +25,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// text_place.cpp 0.1.47
+// text_place.cpp 0.1.49
 
 // --- Version history ----------------------------------------------------
+// v0.1.49: The place that waits can be read and changed
 // v0.1.47: Initial release
 
 namespace chrono_text {
@@ -64,11 +65,24 @@ bool isTextInView(const ScintillaEditBase *area, int xOffset)
 
 } // namespace
 
-TextPlace textPlace(const ScintillaEditBase *area)
+std::optional<TextPlace> waitingTextPlace(const ScintillaEditBase *area)
 {
     const auto *restorer = area->findChild<TextPlaceRestorer *>(Qt::FindDirectChildrenOnly);
-    if (restorer != nullptr && restorer->isWaiting())
-        return restorer->m_place;
+    if (restorer == nullptr || !restorer->isWaiting())
+        return std::nullopt;
+    return restorer->m_place;
+}
+
+void setWaitingTextPlace(ScintillaEditBase *area, const TextPlace &place)
+{
+    if (auto *restorer = area->findChild<TextPlaceRestorer *>(Qt::FindDirectChildrenOnly); restorer != nullptr)
+        restorer->m_place = place;
+}
+
+TextPlace textPlace(const ScintillaEditBase *area)
+{
+    if (const std::optional<TextPlace> waiting = waitingTextPlace(area); waiting.has_value())
+        return *waiting;
     const auto main = static_cast<uptr_t>(area->send(SCI_GETMAINSELECTION));
     TextPlace place;
     place.caret = area->send(SCI_GETSELECTIONNCARET, main);

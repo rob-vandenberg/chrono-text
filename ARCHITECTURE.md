@@ -155,3 +155,7 @@ C++20, Qt 6 Widgets, built with CMake.
     application, installed in `setUpApplication`, moves a `QMenu` or the list of a `QComboBox` at its Show event: Qt has chosen
     the place and size then, and nothing is on the screen yet. No menu or list does anything for it itself. On Wayland the
     compositor gets the moved place relative to the window, so the same code works there and on X11.
+45. Replacing: `src/search/text_replace.*` replaces in one text area, as one step for Undo; it finds the next match before it changes the
+    present one, moves the selections along, and checks the new size before the first change. `finder_replace.cpp` is the
+    part of `Finder` behind the three buttons, with their messages. A tab that was not painted yet since the start gets its moved
+    place through `setWaitingTextPlace`. The status bar counts the length once before each painting, not at every change.

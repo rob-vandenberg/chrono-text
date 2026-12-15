@@ -32,6 +32,7 @@
 #include <QKeyEvent>
 #include <QLabel>
 #include <QLineEdit>
+#include <QMenu>
 #include <QPushButton>
 #include <QRadioButton>
 #include <QSlider>
@@ -39,9 +40,10 @@
 #include <QToolButton>
 
 // --- Version ------------------------------------------------------------
-// find_window.cpp 0.1.45
+// find_window.cpp 0.1.49
 
 // --- Version history ----------------------------------------------------
+// v0.1.49: The controls of Replace
 // v0.1.45: Initial release
 
 namespace chrono_text {
@@ -88,6 +90,8 @@ FindWindow::FindWindow(const SearchOptions &options, const WindowTransparency &t
     , m_always(new QRadioButton)
     , m_opacity(new QSlider(Qt::Horizontal))
     , m_findNext(new QPushButton)
+    , m_replace(new QPushButton)
+    , m_replaceAll(new QPushButton)
     , m_result(new ResultLine)
     , m_scale(programScale())
 {
@@ -127,6 +131,7 @@ FindWindow::FindWindow(const SearchOptions &options, const WindowTransparency &t
     });
 
     setText(options.text);
+    m_replacement->setText(options.replacement);
     m_backward->setChecked(options.isBackward);
     m_wholeWord->setChecked(options.isWholeWord);
     m_matchCase->setChecked(options.matchesCase);
@@ -139,7 +144,8 @@ FindWindow::FindWindow(const SearchOptions &options, const WindowTransparency &t
     showOpacity();
 
     connect(m_tabs, &QTabBar::currentChanged, this, &FindWindow::showChosen);
-    connect(m_text->lineEdit(), &QLineEdit::textChanged, this, &FindWindow::optionsChanged);
+    for (const HistoryField *field : {m_text, m_replacement})
+        connect(field->lineEdit(), &QLineEdit::textChanged, this, &FindWindow::optionsChanged);
     for (QCheckBox *box : {m_inSelection, m_backward, m_wholeWord, m_matchCase, m_wrap})
         connect(box, &QCheckBox::toggled, this, &FindWindow::optionsChanged);
     connect(m_inSelection, &QCheckBox::clicked, this, [this] { m_isTickedHere = false; });
@@ -168,14 +174,32 @@ void FindWindow::addFields(QGridLayout *grid)
     grid->addWidget(m_text, 0, fieldColumn);
     grid->addWidget(m_replaceLabel, 1, 0);
     grid->addWidget(m_replacement, 1, fieldColumn);
+    addSwapButton(grid);
+    m_ofReplace += {m_replaceLabel, m_replacement, m_swap};
+}
+
+void FindWindow::addSwapButton(QGridLayout *grid)
+{
     m_swap->setIcon(toolbarIcon(QStringLiteral("swap")));
     setScaledIconSize(m_swap, swapIcon);
     m_swap->setPopupMode(QToolButton::MenuButtonPopup);
     showTranslated(m_swap, [this] { m_swap->setToolTip(tr("Swap the two texts")); });
     grid->addWidget(m_swap, 1, swapColumn);
-    m_ofReplace += {m_replaceLabel, m_replacement, m_swap};
-    for (QWidget *widget : m_ofReplace)
-        widget->setEnabled(false);  // replacing comes in the next version
+    auto *menu = new QMenu(m_swap);
+    QAction *toReplacement = menu->addAction(QString());
+    QAction *toText = menu->addAction(QString());
+    showTranslated(menu, [toReplacement, toText] {
+        toReplacement->setText(tr("Copy from Find to Replace"));
+        toText->setText(tr("Copy from Replace to Find"));
+    });
+    m_swap->setMenu(menu);
+    connect(m_swap, &QToolButton::clicked, this, [this] {
+        const QString text = m_text->text();
+        m_text->setText(m_replacement->text());
+        m_replacement->setText(text);
+    });
+    connect(toReplacement, &QAction::triggered, this, [this] { m_replacement->setText(m_text->text()); });
+    connect(toText, &QAction::triggered, this, [this] { m_text->setText(m_replacement->text()); });
 }
 
 QWidget *FindWindow::optionBoxes()
@@ -270,11 +294,14 @@ void FindWindow::addButtons(QGridLayout *grid)
     grid->setRowStretch(row, 1);
     m_ofFind += {count, inCurrent, inAll};
     row = 1;  // the same places on the other tab
-    QPushButton *replace = add(QT_TR_NOOP("&Replace"));
-    QPushButton *replaceAll = add(QT_TR_NOOP("Replace &All"));
+    add(QT_TR_NOOP("&Replace"), m_replace);
+    add(QT_TR_NOOP("Replace &All"), m_replaceAll);
     QPushButton *replaceInAll = add(QT_TR_NOOP("Replace All in All Opene&d Documents"));
-    m_ofReplace += {replace, replaceAll, replaceInAll};
-    for (QPushButton *later : {inCurrent, inAll, replace, replaceAll, replaceInAll})
+    connect(m_replace, &QPushButton::clicked, this, &FindWindow::replaceAsked);
+    connect(m_replaceAll, &QPushButton::clicked, this, &FindWindow::replaceAllAsked);
+    connect(replaceInAll, &QPushButton::clicked, this, &FindWindow::replaceInAllAsked);
+    m_ofReplace += {m_replace, m_replaceAll, replaceInAll};
+    for (QPushButton *later : {inCurrent, inAll})
         later->setEnabled(false);  // their functions come in later versions
     for (const QList<QWidget *> &each : {m_ofFind, m_ofReplace}) {
         for (QWidget *widget : each)
@@ -286,6 +313,7 @@ SearchOptions FindWindow::options() const
 {
     SearchOptions options;
     options.text = m_text->text();
+    options.replacement = m_replacement->text();
     options.isInSelection = m_inSelection->isChecked() && m_inSelection->isEnabled();
     options.isBackward = m_backward->isChecked();
     options.isWholeWord = m_wholeWord->isChecked();
@@ -334,6 +362,27 @@ void FindWindow::setHistory(const QStringList &texts)
 void FindWindow::remember()
 {
     m_text->remember();
+}
+
+QStringList FindWindow::replacementHistory() const
+{
+    return m_replacement->history();
+}
+
+void FindWindow::setReplacementHistory(const QStringList &texts)
+{
+    m_replacement->setHistory(texts);
+}
+
+void FindWindow::rememberReplacement()
+{
+    m_replacement->remember();
+}
+
+void FindWindow::setMayReplace(bool mayReplace)
+{
+    m_replace->setEnabled(mayReplace);
+    m_replaceAll->setEnabled(mayReplace);
 }
 
 void FindWindow::setMonospaced(bool isMonospaced)
@@ -426,6 +475,8 @@ void FindWindow::changeEvent(QEvent *event)
     QDialog::changeEvent(event);
     if (event->type() == QEvent::ActivationChange)
         showOpacity();
+    if (event->type() == QEvent::PaletteChange || event->type() == QEvent::ApplicationPaletteChange)
+        m_swap->setIcon(toolbarIcon(QStringLiteral("swap")));  // light and dark have their own
 }
 
 void FindWindow::keyPressEvent(QKeyEvent *event)

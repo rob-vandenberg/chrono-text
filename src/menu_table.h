@@ -3,9 +3,10 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// menu_table.h 0.1.45
+// menu_table.h 0.1.49
 
 // --- Version history ----------------------------------------------------
+// v0.1.49: Replace
 // v0.1.45: Find..., Find Next and Find Previous
 // v0.0.37: The name of a menu in the settings
 // v0.0.29: Preferences...
@@ -56,6 +57,7 @@ enum class Command {
     Find,
     FindNext,
     FindPrevious,
+    Replace,
 };
 
 // The text of a separator line.
