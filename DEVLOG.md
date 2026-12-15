@@ -122,3 +122,8 @@ line ending is greyed out, and it is kept between starts.
 Column editing, stage 1: column selections with Alt and the mouse or Alt+Shift and the keys, into virtual space;
 typing, Backspace, Delete, copy, cut and paste on a column; a column turns into carets on the moving keys; several
 carets with Ctrl + click.
+
+## 0.0.25 (15 December 2026)
+
+Column editing, stage 2: Begin/End Select and Begin/End Select in Column Mode, with their check marks and greying,
+and the Column Mode Tip.

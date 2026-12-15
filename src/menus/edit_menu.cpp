@@ -1,9 +1,10 @@
 #include "menus.h"
 
 // --- Version ------------------------------------------------------------
-// edit_menu.cpp 0.0.5
+// edit_menu.cpp 0.0.25
 
 // --- Version history ----------------------------------------------------
+// v0.0.25: Begin/End Select, in Column Mode, and Column Mode... have their commands
 // v0.0.5: Every text is marked for translation
 // v0.0.3: Cut, Copy and Paste carry their second shortcuts
 // v0.0.2: Initial release
@@ -19,8 +20,8 @@ const MenuDefinition &editMenu()
         {0, QT_TRANSLATE_NOOP("Menu", "&Paste"), "Ctrl+V", Command::Paste, "Shift+Ins"},
         {0, QT_TRANSLATE_NOOP("Menu", "&Delete"), "Del", Command::Delete},
         {0, QT_TRANSLATE_NOOP("Menu", "&Select All"), "Ctrl+A", Command::SelectAll},
-        {0, QT_TRANSLATE_NOOP("Menu", "Begin/End &Select"), "Ctrl+Shift+B"},
-        {0, QT_TRANSLATE_NOOP("Menu", "Begin/End Select in Column Mode"), "Alt+Shift+B"},
+        {0, QT_TRANSLATE_NOOP("Menu", "Begin/End &Select"), "Ctrl+Shift+B", Command::BeginEndSelect},
+        {0, QT_TRANSLATE_NOOP("Menu", "Begin/End Select in Column Mode"), "Alt+Shift+B", Command::BeginEndSelectColumn},
         {0, menuSeparator},
         {0, QT_TRANSLATE_NOOP("Menu", "Insert")},
         {1, QT_TRANSLATE_NOOP("Menu", "Date Time (short)")},
@@ -131,7 +132,7 @@ const MenuDefinition &editMenu()
         {0, QT_TRANSLATE_NOOP("Menu", "Undo the Latest Added Multi-Select")},
         {0, QT_TRANSLATE_NOOP("Menu", "Skip Current && Go to Next Multi-select")},
         {0, menuSeparator},
-        {0, QT_TRANSLATE_NOOP("Menu", "Column Mode...")},
+        {0, QT_TRANSLATE_NOOP("Menu", "Column Mode..."), "", Command::ColumnModeTip},
         {0, QT_TRANSLATE_NOOP("Menu", "Colum&n Editor..."), "Alt+C"},
         {0, QT_TRANSLATE_NOOP("Menu", "Character &Panel")},
         {0, QT_TRANSLATE_NOOP("Menu", "Clipboard &History")},

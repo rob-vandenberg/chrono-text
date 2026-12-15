@@ -87,3 +87,5 @@ C++20, Qt 6 Widgets, built with CMake.
     Backspace, and Escape leaves one caret. Edit › Paste and Delete go through it for one line per caret and for
     line endings at every caret; `replaceEachSelection` puts a text into each selection (also for the Column
     Editor).
+27. `src/documents/begin_end_select.*` keeps each tab's start for Begin/End Select and its column form, and the check
+    marks and greying of the two items; `src/documents/column_mode_tip.*` shows the Column Mode Tip.

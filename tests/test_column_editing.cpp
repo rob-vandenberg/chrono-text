@@ -15,8 +15,11 @@
 // You should have received a copy of the GNU Affero General Public License
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 
+#include "c_message_box.h"
+#include "documents/column_mode_tip.h"
 #include "documents/document.h"
 #include "documents/document_tabs.h"
+#include "documents/file_commands.h"
 #include "main_window.h"
 #include "menu_table.h"
 
@@ -26,15 +29,19 @@
 #include <QAction>
 #include <QApplication>
 #include <QClipboard>
+#include <QTimer>
 #include <QtTest>
 
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_column_editing.cpp 0.0.24
+// test_column_editing.cpp 0.0.25
 
 // --- Version history ----------------------------------------------------
+// v0.0.25: Begin/End Select, in Column Mode, and the Column Mode Tip
 // v0.0.24: Initial release
+
+using namespace chrono_text;
 
 class TestColumnEditing : public QObject
 {
@@ -60,6 +67,11 @@ private slots:
     void pasteGivesEachCaretItsLine();
     void pasteIntoAColumnFillsShortRows();
     void outsideAColumnTheCaretStaysInTheText();
+    void beginEndSelectSelectsFromTheStartToTheCaret();
+    void beginEndSelectInColumnModeSelectsAColumn();
+    void theStartedItemIsCheckedAndTheOtherGreyed();
+    void eachTabKeepsItsOwnStart();
+    void columnModeShowsTheTip();
 
 private:
     ScintillaEditBase *area() const { return m_window->documentTabs()->current()->textArea(); }
@@ -306,6 +318,83 @@ void TestColumnEditing::outsideAColumnTheCaretStaysInTheText()
     QTest::keyClick(area(), Qt::Key_Down);
     QCOMPARE(area()->send(SCI_GETCURRENTPOS), at(1, 2));
     QCOMPARE(area()->send(SCI_GETSELECTIONNCARETVIRTUALSPACE, 0), 0);
+}
+
+void TestColumnEditing::beginEndSelectSelectsFromTheStartToTheCaret()
+{
+    setText("abcdef\nabcdef\n");
+    area()->send(SCI_GOTOPOS, at(0, 2));
+    run(Command::BeginEndSelect);
+    area()->send(SCI_GOTOPOS, at(1, 3));
+    run(Command::BeginEndSelect);
+    QVERIFY(area()->send(SCI_SELECTIONISRECTANGLE) == 0);
+    QCOMPARE(area()->send(SCI_GETSELECTIONSTART), at(0, 2));
+    QCOMPARE(area()->send(SCI_GETSELECTIONEND), at(1, 3));
+    QCOMPARE(area()->send(SCI_GETCURRENTPOS), at(1, 3));
+}
+
+void TestColumnEditing::beginEndSelectInColumnModeSelectsAColumn()
+{
+    setText("abcdef\nab\nabcdef\n");
+    area()->send(SCI_GOTOPOS, at(0, 1));
+    run(Command::BeginEndSelectColumn);
+    area()->send(SCI_GOTOPOS, at(2, 4));
+    run(Command::BeginEndSelectColumn);
+    QVERIFY(area()->send(SCI_SELECTIONISRECTANGLE) != 0);
+    QCOMPARE(area()->send(SCI_GETSELECTIONS), 3);
+    QCOMPARE(selectionText(0), QByteArray("bcd"));
+    QCOMPARE(selectionText(1), QByteArray("b"));  // the short row up to its end
+    QCOMPARE(selectionText(2), QByteArray("bcd"));
+}
+
+void TestColumnEditing::theStartedItemIsCheckedAndTheOtherGreyed()
+{
+    QAction *stream = m_window->actionFor(Command::BeginEndSelect);
+    QAction *column = m_window->actionFor(Command::BeginEndSelectColumn);
+    QVERIFY(stream->isEnabled() && column->isEnabled());
+    QVERIFY(!stream->isChecked() && !column->isChecked());
+    run(Command::BeginEndSelectColumn);
+    QVERIFY(column->isChecked());
+    QVERIFY(!stream->isEnabled());
+    run(Command::BeginEndSelectColumn);
+    QVERIFY(!column->isChecked());
+    QVERIFY(stream->isEnabled());
+    run(Command::BeginEndSelect);
+    QVERIFY(stream->isChecked());
+    QVERIFY(!column->isEnabled());
+}
+
+void TestColumnEditing::eachTabKeepsItsOwnStart()
+{
+    QAction *stream = m_window->actionFor(Command::BeginEndSelect);
+    DocumentTabs *tabs = m_window->documentTabs();
+    Document *first = tabs->current();
+    run(Command::BeginEndSelect);
+    Document *second = m_window->fileCommands()->newFile();
+    QCOMPARE(tabs->current(), second);
+    QVERIFY(!stream->isChecked());  // the new tab has no start
+    tabs->setCurrent(first);
+    QVERIFY(stream->isChecked());
+    m_window->fileCommands()->close(first);
+    QVERIFY(!stream->isChecked());
+}
+
+void TestColumnEditing::columnModeShowsTheTip()
+{
+    QString title;
+    QString message;
+    QTimer::singleShot(0, this, [&] {
+        auto *box = qobject_cast<CMessageBox *>(QApplication::activeModalWidget());
+        QVERIFY(box != nullptr);
+        title = box->windowTitle();
+        message = box->text();
+        box->accept();
+    });
+    run(Command::ColumnModeTip);
+    QCOMPARE(title, QString("Column Mode Tip"));
+    QCOMPARE(message, columnModeTipText());
+    QVERIFY(message.startsWith("There are 3 ways to switch to column-select mode:\n\n1. (Keyboard and Mouse)  Hold Alt"));
+    QVERIFY(message.endsWith("       execute \"Begin/End Select in Column Mode\" command again"));
 }
 
 QTEST_MAIN(TestColumnEditing)

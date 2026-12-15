@@ -1,10 +1,11 @@
 cmake_minimum_required(VERSION 3.16)
-project(chrono-text VERSION 0.0.24 LANGUAGES CXX)
+project(chrono-text VERSION 0.0.25 LANGUAGES CXX)
 
 # --- Version ------------------------------------------------------------
-# CMakeLists.txt 0.0.24
+# CMakeLists.txt 0.0.25
 
 # --- Version history ----------------------------------------------------
+# v0.0.25: Begin/End Select and the Column Mode Tip
 # v0.0.24: Column editing; test_column_editing
 # v0.0.23: EOL conversion; test_eol_conversion
 # v0.0.22: The user's own extensions from the theme
@@ -95,6 +96,8 @@ add_library(chrono_text_core STATIC
     src/documents/language_menu.cpp
     src/documents/line_ending_menu.cpp
     src/documents/column_editing.cpp
+    src/documents/begin_end_select.cpp
+    src/documents/column_mode_tip.cpp
     src/menus/language_menu.cpp
     src/menus/file_menu.cpp
     src/menus/edit_menu.cpp

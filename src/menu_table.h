@@ -3,9 +3,10 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// menu_table.h 0.0.12
+// menu_table.h 0.0.25
 
 // --- Version history ----------------------------------------------------
+// v0.0.25: Begin/End Select, in Column Mode, and Column Mode...
 // v0.0.12: Reload from Disk
 // v0.0.11: New, Open, the saves and the closes
 // v0.0.8: About
@@ -43,6 +44,9 @@ enum class Command {
     CloseAllToRight,
     CloseAllUnchanged,
     ReloadFromDisk,
+    BeginEndSelect,
+    BeginEndSelectColumn,
+    ColumnModeTip,
 };
 
 // The text of a separator line.

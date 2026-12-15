@@ -18,7 +18,9 @@
 #include "documents/recent_files_menu.h"
 #include "documents/session_store.h"
 #include "documents/encoding_commands.h"
+#include "documents/begin_end_select.h"
 #include "documents/column_editing.h"
+#include "documents/column_mode_tip.h"
 #include "documents/encoding_menu.h"
 #include "documents/line_ending_menu.h"
 #include "documents/document_status_bar.h"
@@ -38,9 +40,10 @@
 #include <QTimer>
 
 // --- Version ------------------------------------------------------------
-// main_window.cpp 0.0.24
+// main_window.cpp 0.0.25
 
 // --- Version history ----------------------------------------------------
+// v0.0.25: Begin/End Select, in Column Mode, and the Column Mode Tip
 // v0.0.24: Paste puts one line at each caret when the counts match; Delete removes line endings at every caret
 // v0.0.23: Edit › EOL Conversion works
 // v0.0.21: The text area follows light or dark
@@ -97,6 +100,7 @@ MainWindow::MainWindow(QSettings *settings, const QString &backupFolder, QWidget
     m_statusBar = new chrono_text::DocumentStatusBar(statusBar(), m_tabs);
     m_languageMenu = new chrono_text::LanguageMenu(menuBar(), m_tabs);
     m_lineEndingMenu = new chrono_text::LineEndingMenu(menuBar(), m_tabs);
+    m_beginEndSelect = new chrono_text::BeginEndSelect(m_tabs, actionFor(Command::BeginEndSelect), actionFor(Command::BeginEndSelectColumn), this);
     m_encodingMenu = new chrono_text::EncodingMenu(menuBar(), m_tabs, new chrono_text::EncodingCommands(m_files, this));
     addScaleKeys(this, m_settings);
     textArea()->setFocus();
@@ -251,6 +255,15 @@ void MainWindow::run(Command command)
         return;
     case Command::About:
         showAbout();
+        return;
+    case Command::BeginEndSelect:
+        m_beginEndSelect->use(false);
+        return;
+    case Command::BeginEndSelectColumn:
+        m_beginEndSelect->use(true);
+        return;
+    case Command::ColumnModeTip:
+        chrono_text::showColumnModeTip(this);
         return;
     case Command::Lowercase:
         textArea()->send(SCI_LOWERCASE);

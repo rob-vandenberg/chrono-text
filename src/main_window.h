@@ -21,13 +21,15 @@ class EncodingMenu;
 class DocumentStatusBar;
 class LanguageMenu;
 class LineEndingMenu;
+class BeginEndSelect;
 class TextStyler;
 }
 
 // --- Version ------------------------------------------------------------
-// main_window.h 0.0.23
+// main_window.h 0.0.25
 
 // --- Version history ----------------------------------------------------
+// v0.0.25: Begin/End Select, in Column Mode, and the Column Mode Tip
 // v0.0.23: Edit › EOL Conversion works
 // v0.0.20: The text is coloured by the theme
 // v0.0.16: The Language menu
@@ -91,6 +93,7 @@ private:
     chrono_text::DocumentStatusBar *m_statusBar = nullptr;
     chrono_text::LanguageMenu *m_languageMenu = nullptr;
     chrono_text::LineEndingMenu *m_lineEndingMenu = nullptr;
+    chrono_text::BeginEndSelect *m_beginEndSelect = nullptr;
     chrono_text::TextStyler *m_styler = nullptr;
     CAboutBox *m_about = nullptr;
     std::map<Command, QAction *> m_actions;

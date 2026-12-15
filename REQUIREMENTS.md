@@ -222,6 +222,11 @@ to 4), and the owner's decisions.
 23. Several carets (05 section 3): Ctrl + click adds a caret, Ctrl + drag a selection. Typing, Backspace, Delete,
     Enter and Paste act at every caret; Paste with as many clipboard lines as carets puts one line at each. Delete at
     a line end removes the whole line ending (CR LF too) at every caret. Escape leaves only the main caret.
+24. Edit › Begin/End Select (Ctrl+Shift+B) and Begin/End Select in Column Mode (Alt+Shift+B) (05 sections 1.4 and
+    5): the first use marks the start at the caret and checks the item; the second selects from the start to the
+    caret, as a stream or a column, and removes the check. While one is started the other is greyed out. Each tab
+    keeps its own start. Edit › Column Mode... shows the message "Column Mode Tip" with the three ways to select a
+    column (05 section 1.5).
 
 ### Keys of the text area
 
