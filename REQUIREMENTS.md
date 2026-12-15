@@ -186,8 +186,19 @@ to 4), and the owner's decisions.
     (Insert switches it). With a selection Pos becomes "Sel: <characters> | <lines>"; a column selection shows
     "Sel: <rows>x<widest row>" with " = <characters>" when every row is as long, else " -> <characters>"; several
     selections show "Sel <count> : <characters> | <lines>", with "..." for the lines above 99 selections. Numbers have
-    the system's thousands separators. The fixed fields are 220, 260, 110, 120 and 45 pixels wide at 100%, scaled;
-    the language field takes the rest.
+    the system's thousands separators. With enough room the fields after the language are 220, 260, 110, 120 and 45
+    pixels wide at 100%, scaled; a longer text makes its field wider; the language field takes the rest.
+    1. The fields never overlap and no text runs outside its field, at any window width and UI scaling (the owner,
+       decisions 73 and 74).
+    2. With too little room they give up room in this order: the blank space inside the fields; the language, cut off with
+       "...", such as "Normal te...", and empty when fewer than 5 letters fit; then the short forms of the size
+       ("1,804 / 26"), the line endings ("CR LF", "LF", "CR") and the position ("1 : 1 : 1", "1 : 1 : 120 | 3",
+       "1 : 1 : 3x12 = 36", "1 : 1 : 2 : 12 | 2"); at last the size, the line endings and the position are left out as a
+       whole. With more room they come back in the opposite order.
+    3. The encoding and INS or OVR are always whole. A number is never cut off.
+    4. Nothing jumps while typing or moving the caret: a field grows or becomes short only when its text needs it, and
+       goes back only when the window width, the UI scaling or the current tab changes.
+    5. Hovering a shortened field shows its full text as a tooltip; a field that shows its full text has none.
 14. Languages (description 02b; decision 19). The program ships the reference program's `langs.xml` unchanged
     and reads it for the languages' extensions; a user's own copy in `~/.config/chrono-text/langs.xml` is read in its
     place. The languages are coloured by the theme (item 18).

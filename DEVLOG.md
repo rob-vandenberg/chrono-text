@@ -196,3 +196,9 @@ the UI scaling work there too.
 
 The pin and close buttons of tabs that are already open follow a change of the UI scaling. Their icons did, but the
 widget that holds them kept its size.
+
+## 0.0.39 (15 December 2026)
+
+The sections of the status bar never overlap. In a narrow window they give up room in a fixed order: blank space, the
+language, short forms with only the numbers, and at last whole sections. A tooltip shows the full text of a shortened
+one.

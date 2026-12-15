@@ -63,6 +63,8 @@ C++20, Qt 6 Widgets, built with CMake.
     such parts find their items.
 19. `src/documents/document_status_bar.*` fills the main window's status bar from the current tab: it follows the
     text area's update and modification notices, and watches the Insert key for the typing mode.
+    Its texts stand in `src/documents/status_bar_sections.*`, one widget that places the six sections itself: it gives
+    up room in steps and takes a step back only on a fresh start (another width, scale, font or tab), so nothing jumps.
 20. Languages: `src/documents/languages.*` holds the table of languages (menu text, key, status bar name), reads the
     extensions from `langs.xml` (`data/langs.xml`, built into the program as a resource) and recognises a file's
     language; `language_menu.*` gives the Language menu its radio mark and choices. Each document keeps its language

@@ -22,15 +22,13 @@
 #include <QPointer>
 #include <QStringList>
 
-#include <array>
-
-class QLabel;
 class QStatusBar;
 
 // --- Version ------------------------------------------------------------
-// document_status_bar.h 0.0.16
+// document_status_bar.h 0.0.39
 
 // --- Version history ----------------------------------------------------
+// v0.0.39: The sections never overlap; their short forms
 // v0.0.16: The language's long name
 // v0.0.15: Initial release
 
@@ -38,6 +36,7 @@ namespace chrono_text {
 
 class Document;
 class DocumentTabs;
+class StatusBarSections;
 
 // The six fields of the status bar for the current tab (description 02a section 12), left to right: the language,
 // the length and lines, the position or selection, the line endings, the encoding, and INS or OVR.
@@ -48,7 +47,7 @@ class DocumentStatusBar : public QObject
 public:
     DocumentStatusBar(QStatusBar *statusBar, DocumentTabs *tabs);
 
-    // The fields' texts, left to right.
+    // The fields' whole texts, left to right, whatever form is on screen.
     QStringList fieldTexts() const;
 
 private:
@@ -63,7 +62,7 @@ private:
 
     DocumentTabs *m_tabs;
     QPointer<Document> m_document;
-    std::array<QLabel *, 6> m_fields{};
+    StatusBarSections *m_sections;
 };
 
 } // namespace chrono_text

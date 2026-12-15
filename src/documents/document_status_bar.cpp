@@ -21,7 +21,7 @@
 #include "documents/document.h"
 #include "documents/document_tabs.h"
 #include "documents/languages.h"
-#include "settings/program_scale.h"
+#include "documents/status_bar_sections.h"
 
 #include <ScintillaEditBase.h>
 #include <Scintilla.h>
@@ -29,16 +29,16 @@
 #include <QCoreApplication>
 #include <QEvent>
 #include <QKeyEvent>
-#include <QLabel>
 #include <QLocale>
 #include <QStatusBar>
 
 #include <functional>
 
 // --- Version ------------------------------------------------------------
-// document_status_bar.cpp 0.0.16
+// document_status_bar.cpp 0.0.39
 
 // --- Version history ----------------------------------------------------
+// v0.0.39: The sections never overlap; their short forms
 // v0.0.16: The language's long name
 // v0.0.15: Initial release
 
@@ -46,10 +46,8 @@ namespace chrono_text {
 
 namespace {
 
-enum Field { Language, Size, Position, LineEnding, Encoding, TypingMode };
+using Sections = StatusBarSections;
 
-// The widths of the fixed fields at 100%; the language field takes the rest.
-constexpr std::array<int, 6> fieldWidths{0, 220, 260, 110, 120, 45};
 constexpr Scintilla::sptr_t mostSelectionsWithLines = 99;
 
 QString number(Scintilla::sptr_t value)
@@ -89,18 +87,9 @@ private:
 DocumentStatusBar::DocumentStatusBar(QStatusBar *statusBar, DocumentTabs *tabs)
     : QObject(statusBar)
     , m_tabs(tabs)
+    , m_sections(new StatusBarSections(statusBar))
 {
-    for (std::size_t index = 0; index < m_fields.size(); ++index) {
-        m_fields[index] = new QLabel(statusBar);
-        if (index == Language)
-            statusBar->addWidget(m_fields[index], 1);
-        else
-            statusBar->addPermanentWidget(m_fields[index]);
-    }
-    whenScaled(statusBar, [this] {
-        for (std::size_t index = Size; index < m_fields.size(); ++index)
-            m_fields[index]->setFixedWidth(scaledSize(fieldWidths[index]));
-    });
+    statusBar->addWidget(m_sections, 1);
     connect(m_tabs, &DocumentTabs::currentChanged, this, &DocumentStatusBar::follow);
     connect(m_tabs, &DocumentTabs::documentChanged, this, [this](Document *document) {
         if (document == m_document) {
@@ -115,15 +104,15 @@ DocumentStatusBar::DocumentStatusBar(QStatusBar *statusBar, DocumentTabs *tabs)
 QStringList DocumentStatusBar::fieldTexts() const
 {
     QStringList texts;
-    for (const QLabel *field : m_fields)
-        texts.append(field->text());
+    for (int section = 0; section < Sections::sectionCount; ++section)
+        texts.append(m_sections->fullText(static_cast<Sections::Section>(section)));
     return texts;
 }
 
 void DocumentStatusBar::showLanguage()
 {
     if (m_document != nullptr)
-        m_fields[Language]->setText(languages::longName(m_document->language()));
+        m_sections->setText(Sections::Language, languages::longName(m_document->language()));
 }
 
 void DocumentStatusBar::follow(Document *document)
@@ -160,6 +149,7 @@ void DocumentStatusBar::showAll()
     showLineEnding();
     showEncoding();
     showTypingMode();
+    m_sections->startAfresh();
 }
 
 void DocumentStatusBar::showSize()
@@ -168,8 +158,10 @@ void DocumentStatusBar::showSize()
         return;
     ScintillaEditBase *area = m_document->textArea();
     // The length is the number of bytes of the text as UTF-8, which is how the text area holds it.
-    m_fields[Size]->setText(translated("length: %1    lines: %2")
-                                .arg(number(area->send(SCI_GETLENGTH)), number(area->send(SCI_GETLINECOUNT))));
+    const QString length = number(area->send(SCI_GETLENGTH));
+    const QString lines = number(area->send(SCI_GETLINECOUNT));
+    m_sections->setText(Sections::Size, translated("length: %1    lines: %2").arg(length, lines),
+                        length + QStringLiteral(" / ") + lines);
 }
 
 void DocumentStatusBar::showPosition()
@@ -194,7 +186,10 @@ void DocumentStatusBar::showPosition()
         return area->send(SCI_LINEFROMPOSITION, static_cast<Scintilla::uptr_t>(end))
                - area->send(SCI_LINEFROMPOSITION, static_cast<Scintilla::uptr_t>(start)) + 1;
     };
+    // The short forms leave the words out; the numbers and the signs stay.
+    const QString briefPlace = number(line + 1) + QStringLiteral(" : ") + number(column + 1) + QStringLiteral(" : ");
     QString selection;
+    QString briefSelection;
     if (area->send(SCI_SELECTIONISRECTANGLE) != 0) {
         // Rows of the column selection: "=" when every row has as many characters, else "->".
         const auto firstRow = charactersOf(0);
@@ -207,8 +202,9 @@ void DocumentStatusBar::showPosition()
             total += characters;
             widest = qMax(widest, characters);
         }
-        selection = translated("Sel: %1x%2").arg(number(selections), number(widest))
-                    + (even ? QStringLiteral(" = ") : QStringLiteral(" -> ")) + number(total);
+        const QString sum = (even ? QStringLiteral(" = ") : QStringLiteral(" -> ")) + number(total);
+        selection = translated("Sel: %1x%2").arg(number(selections), number(widest)) + sum;
+        briefSelection = number(selections) + QLatin1Char('x') + number(widest) + sum;
     } else if (selections > 1) {
         Scintilla::sptr_t characters = 0;
         Scintilla::sptr_t lines = 0;
@@ -218,12 +214,17 @@ void DocumentStatusBar::showPosition()
         }
         const QString linesText = selections > mostSelectionsWithLines ? QStringLiteral("...") : number(lines);
         selection = translated("Sel %1 : %2 | %3").arg(number(selections), number(characters), linesText);
+        briefSelection = number(selections) + QStringLiteral(" : ") + number(characters) + QStringLiteral(" | ") + linesText;
     } else if (area->send(SCI_GETSELECTIONEMPTY) == 0) {
-        selection = translated("Sel: %1 | %2").arg(number(charactersOf(0)), number(linesOf(0)));
+        const QString characters = number(charactersOf(0));
+        const QString lines = number(linesOf(0));
+        selection = translated("Sel: %1 | %2").arg(characters, lines);
+        briefSelection = characters + QStringLiteral(" | ") + lines;
     } else {
-        selection = translated("Pos: %1").arg(number(caret + 1));
+        briefSelection = number(caret + 1);
+        selection = translated("Pos: %1").arg(briefSelection);
     }
-    m_fields[Position]->setText(place + selection);
+    m_sections->setText(Sections::Position, place + selection, briefPlace + briefSelection);
 }
 
 void DocumentStatusBar::showLineEnding()
@@ -232,13 +233,13 @@ void DocumentStatusBar::showLineEnding()
         return;
     switch (m_document->lineEnding()) {
     case SC_EOL_CRLF:
-        m_fields[LineEnding]->setText(translated("Windows (CR LF)"));
+        m_sections->setText(Sections::LineEnding, translated("Windows (CR LF)"), QStringLiteral("CR LF"));
         break;
     case SC_EOL_CR:
-        m_fields[LineEnding]->setText(translated("Macintosh (CR)"));
+        m_sections->setText(Sections::LineEnding, translated("Macintosh (CR)"), QStringLiteral("CR"));
         break;
     default:
-        m_fields[LineEnding]->setText(translated("Unix (LF)"));
+        m_sections->setText(Sections::LineEnding, translated("Unix (LF)"), QStringLiteral("LF"));
         break;
     }
 }
@@ -246,13 +247,13 @@ void DocumentStatusBar::showLineEnding()
 void DocumentStatusBar::showEncoding()
 {
     if (m_document != nullptr)
-        m_fields[Encoding]->setText(m_document->encoding());
+        m_sections->setText(Sections::Encoding, m_document->encoding());
 }
 
 void DocumentStatusBar::showTypingMode()
 {
     if (m_document != nullptr)
-        m_fields[TypingMode]->setText(m_document->textArea()->send(SCI_GETOVERTYPE) != 0 ? translated("OVR") : translated("INS"));
+        m_sections->setText(Sections::TypingMode, m_document->textArea()->send(SCI_GETOVERTYPE) != 0 ? translated("OVR") : translated("INS"));
 }
 
 } // namespace chrono_text

@@ -2,25 +2,51 @@
 #include "documents/document_status_bar.h"
 #include "documents/document_tabs.h"
 #include "documents/file_commands.h"
+#include "documents/status_bar_sections.h"
 #include "main_window.h"
+#include "settings/program_scale.h"
 
 #include <ScintillaEditBase.h>
 #include <Scintilla.h>
 
 #include <QFile>
+#include <QLabel>
 #include <QLocale>
 #include <QTemporaryDir>
+#include <QTranslator>
 #include <QtTest>
 
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_status_bar.cpp 0.0.15
+// test_status_bar.cpp 0.0.39
 
 // --- Version history ----------------------------------------------------
+// v0.0.39: The sections never overlap; their short forms
 // v0.0.15: Initial release
 
 using namespace chrono_text;
+
+namespace {
+
+using Sections = StatusBarSections;
+
+// A language whose words are longer than the English ones.
+class LongWords : public QTranslator
+{
+public:
+    bool isEmpty() const override { return false; }
+    QString translate(const char *context, const char *source, const char *, int) const override
+    {
+        if (qstrcmp(context, "StatusBar") != 0)
+            return {};
+        QString text = QString::fromLatin1(source);
+        return text.replace("length", "Zeichenkettenlaenge").replace("lines", "Zeilenanzahl").replace("Ln", "Zeilennummer")
+            .replace("Col", "Spaltennummer").replace("Unix", "Unixzeilenende").replace("INS", "EINF").replace("Pos", "Position");
+    }
+};
+
+} // namespace
 
 class TestStatusBar : public QObject
 {
@@ -39,6 +65,15 @@ private slots:
     void anOpenedFileShowsItsLineEndingAndEncoding();
     void insertSwitchesToOvr();
     void theFieldsFollowTheCurrentTab();
+    void aWideWindowKeepsTheStandardWidths();
+    void theSectionsNeverOverlap_data();
+    void theSectionsNeverOverlap();
+    void roomIsGivenUpInOrder();
+    void theShortFormsOfThePosition();
+    void theLanguageIsCutOffWithDots();
+    void nothingJumpsWhileTyping();
+    void aShortenedPositionStaysShort();
+    void onlyAShortenedSectionHasATooltip();
 
 private:
     // The text area reports a moved caret or selection while it paints, as on screen.
@@ -49,6 +84,29 @@ private:
     }
     ScintillaEditBase *area() const { return m_window->textArea(); }
     void type(const char *text) { area()->send(SCI_ADDTEXT, qstrlen(text), reinterpret_cast<Scintilla::sptr_t>(text)); }
+
+    StatusBarSections *sections() const { return m_window->findChild<StatusBarSections *>(); }
+    QString shown(Sections::Section section) const
+    {
+        const QLabel *label = sections()->label(section);
+        return label->isVisible() ? label->text() : QString();
+    }
+    // At 100%; the window is as wide as that at the scale in use.
+    void setWidth(int width)
+    {
+        m_window->resize(width * programScale() / 100, m_window->height());
+        QCoreApplication::processEvents();
+    }
+    QList<QRect> places() const
+    {
+        QList<QRect> places;
+        for (int section = 0; section < Sections::sectionCount; ++section)
+            places.append(sections()->label(static_cast<Sections::Section>(section))->geometry());
+        return places;
+    }
+    // How much is given up: 0 everything is whole, up to the last, the position that is empty.
+    int given() const;
+    bool isEveryTextInItsPlace() const;
 
     std::unique_ptr<QTemporaryDir> m_folder;
     std::unique_ptr<MainWindow> m_window;
@@ -67,6 +125,7 @@ void TestStatusBar::cleanup()
 {
     m_window.reset();
     m_folder.reset();
+    setProgramScale(100);
 }
 
 void TestStatusBar::aNewFileShowsItsSixFields()
@@ -149,6 +208,240 @@ void TestStatusBar::theFieldsFollowTheCurrentTab()
     QCOMPARE(fields()[1], QString("length: 5    lines: 1"));
     m_window->documentTabs()->setCurrent(second);
     QCOMPARE(fields()[2], QString("Ln: 1    Col: 1    Pos: 1"));
+}
+
+int TestStatusBar::given() const
+{
+    const auto isWhole = [this](Sections::Section section) { return shown(section) == sections()->fullText(section); };
+    int given = isWhole(Sections::Language) ? 0 : shown(Sections::Language).isEmpty() ? 2 : 1;
+    int step = 3;
+    for (const bool isEmpty : {false, true}) {
+        for (const auto section : {Sections::Size, Sections::LineEnding, Sections::Position}) {
+            if (isEmpty ? shown(section).isEmpty() : !isWhole(section))
+                given = step;
+            ++step;
+        }
+    }
+    return given;
+}
+
+bool TestStatusBar::isEveryTextInItsPlace() const
+{
+    int left = 0;
+    for (const auto section : {Sections::Language, Sections::Size, Sections::Position, Sections::LineEnding,
+                               Sections::Encoding, Sections::TypingMode}) {
+        const QLabel *label = sections()->label(section);
+        if (shown(section).isEmpty())
+            continue;
+        const QRect place = label->geometry();
+        if (place.left() < left || place.right() >= sections()->width()
+            || label->fontMetrics().horizontalAdvance(label->text()) > place.width()) {
+            qWarning() << sections()->width() << section << label->text() << place << left;
+            return false;
+        }
+        left = place.right() + 1;
+    }
+    return shown(Sections::Encoding) == sections()->fullText(Sections::Encoding)
+           && shown(Sections::TypingMode) == sections()->fullText(Sections::TypingMode);
+}
+
+void TestStatusBar::aWideWindowKeepsTheStandardWidths()
+{
+    for (const int scale : {100, 200}) {
+        setProgramScale(scale);
+        setWidth(1200);
+        const int standard[] = {220, 260, 110, 120, 45};
+        for (int section = 1; section < Sections::sectionCount; ++section)
+            QCOMPARE(places()[section].width(), scaledSize(standard[section - 1]));
+        QCOMPARE(given(), 0);
+    }
+}
+
+void TestStatusBar::theSectionsNeverOverlap_data()
+{
+    QTest::addColumn<int>("scale");
+    QTest::addColumn<QString>("kind");
+    for (const int scale : {100, 150, 200}) {
+        for (const char *kind : {"new file", "long texts", "long words"})
+            QTest::addRow("%s at %d%%", kind, scale) << scale << QString::fromLatin1(kind);
+    }
+}
+
+void TestStatusBar::theSectionsNeverOverlap()
+{
+    QFETCH(int, scale);
+    QFETCH(QString, kind);
+    setProgramScale(scale);
+    LongWords longWords;
+    if (kind == "long words") {
+        QVERIFY(QCoreApplication::installTranslator(&longWords));
+        m_window->fileCommands()->newFile();
+    } else if (kind == "long texts") {  // the numbers of a file of 1 GB
+        sections()->setText(Sections::Language, "Nullsoft Scriptable Install System script file");
+        sections()->setText(Sections::Size, "length: 1,073,741,824    lines: 1,073,741,825", "1,073,741,824 / 1,073,741,825");
+        sections()->setText(Sections::Position, "Ln: 20,000,000    Col: 1,000    Sel: 1,073,741,824 | 20,000,000",
+                            "20,000,000 : 1,000 : 1,073,741,824 | 20,000,000");
+        sections()->setText(Sections::LineEnding, "Macintosh (CR)", "CR");
+        sections()->setText(Sections::Encoding, "OEM 860 : Portuguese");
+    }
+    const int widest = kind == "new file" ? 1000 : 1700;
+    QHash<int, int> goingDown;
+    int before = 0;
+    for (int width = widest; width >= 320; width -= 9) {
+        setWidth(width);
+        QVERIFY(isEveryTextInItsPlace());
+        QVERIFY(given() >= before);
+        before = given();
+        goingDown.insert(width, before);
+    }
+    setWidth(320);
+    QVERIFY(isEveryTextInItsPlace());
+    for (int width = widest; width >= 320; width -= 9) {  // back to a width from the smallest
+        setWidth(320);
+        setWidth(width);
+        QCOMPARE(given(), goingDown.value(width));
+    }
+    QCoreApplication::removeTranslator(&longWords);
+}
+
+void TestStatusBar::roomIsGivenUpInOrder()
+{
+    type(QByteArray(1500, 'x').constData());
+    area()->repaint();
+    sections()->setText(Sections::Encoding, "OEM 860 : Portuguese");
+    QList<int> steps;
+    for (int width = 1000; width >= 320; --width) {
+        setWidth(width);
+        if (steps.isEmpty() || steps.last() != given())
+            steps.append(given());
+        // The blank space goes before the language.
+        if (given() == 1)
+            QVERIFY(places()[Sections::Size].width() < 180);
+    }
+    QCOMPARE(steps, QList<int>({0, 1, 2, 3, 4, 5, 6}));
+    const QString column = QLocale::system().toString(1501);
+    QCOMPARE(shown(Sections::Position), QString("1 : %1 : %1").arg(column));
+    QCOMPARE(shown(Sections::LineEnding), QString("LF"));
+    QCOMPARE(shown(Sections::Size), QString());
+}
+
+void TestStatusBar::theShortFormsOfThePosition()
+{
+    type("abc\nab\nabc");
+    sections()->setText(Sections::Encoding, "OEM 860 : Portuguese");
+    setWidth(340);
+    const auto position = [this] {
+        area()->repaint();
+        return shown(Sections::Position);
+    };
+    QCOMPARE(position(), QString("3 : 4 : 11"));
+    area()->send(SCI_SETSEL, 0, 5);
+    QCOMPARE(position(), QString("2 : 2 : 5 | 2"));
+    area()->send(SCI_SETRECTANGULARSELECTIONANCHOR, 0);
+    area()->send(SCI_SETRECTANGULARSELECTIONCARET, 10);
+    area()->send(SCI_CHARLEFTRECTEXTEND);  // the keys report a changed selection, the calls above don't
+    QVERIFY(position().endsWith(" : 3x2 = 6"));
+    area()->send(SCI_CHARRIGHTRECTEXTEND);
+    QVERIFY(position().endsWith(" : 3x3 -> 8"));
+    area()->send(SCI_SETMULTIPLESELECTION, 1);
+    area()->send(SCI_CLEARALL);
+    type("one two three");
+    area()->send(SCI_SETSELECTION, 0, 3);
+    area()->send(SCI_ADDSELECTION, 4, 7);
+    QVERIFY(position().endsWith(" : 2 : 6 | 2"));
+    area()->send(SCI_CLEARALL);
+    type(QByteArray(400, 'x').constData());
+    area()->send(SCI_SETSELECTION, 0, 1);
+    for (int index = 1; index < 100; ++index)
+        area()->send(SCI_ADDSELECTION, static_cast<Scintilla::uptr_t>(index * 3), index * 3 + 1);
+    QVERIFY2(position().endsWith(" : 100 : 100 | ..."), qPrintable(position()));
+}
+
+void TestStatusBar::theLanguageIsCutOffWithDots()
+{
+    bool isCutOff = false;
+    for (int width = 800; width >= 320; --width) {
+        setWidth(width);
+        const QString text = shown(Sections::Language);
+        if (text.isEmpty())
+            break;
+        if (text == "Normal text file")
+            continue;
+        isCutOff = true;
+        QVERIFY(text.endsWith("..."));
+        QVERIFY(text.size() >= 8 && QString("Normal text file").startsWith(text.chopped(3)));
+    }
+    QVERIFY(isCutOff);
+    QCOMPARE(shown(Sections::Language), QString());
+}
+
+void TestStatusBar::nothingJumpsWhileTyping()
+{
+    type("one two three\nfour");
+    for (const int width : {1200, 640, 560, 400}) {
+        setWidth(width);
+        area()->send(SCI_GOTOPOS, 12);
+        area()->repaint();
+        const QList<QRect> before = places();
+        const int givenBefore = given();
+        for (int position = 12; position > 0; --position) {  // to shorter texts
+            area()->send(SCI_GOTOPOS, static_cast<Scintilla::uptr_t>(position));
+            area()->repaint();
+            QCOMPARE(places(), before);
+        }
+        area()->send(SCI_GOTOPOS, 12);
+        area()->repaint();
+        QCOMPARE(places(), before);
+        QCOMPARE(given(), givenBefore);
+        QVERIFY(isEveryTextInItsPlace());
+    }
+}
+
+void TestStatusBar::aShortenedPositionStaysShort()
+{
+    type("one two three");
+    area()->repaint();
+    sections()->setText(Sections::Encoding, "OEM 860 : Portuguese");
+    int width = 1000;
+    setWidth(width);
+    for (; width > 320 && shown(Sections::Position) == sections()->fullText(Sections::Position); --width)
+        setWidth(width - 1);
+    setWidth(width + 1);  // it only just fits
+    QCOMPARE(shown(Sections::Position), QString("Ln: 1    Col: 14    Pos: 14"));
+    area()->send(SCI_SETSEL, 0, 13);
+    area()->repaint();
+    QCOMPARE(shown(Sections::Position), QString("1 : 14 : 13 | 1"));
+    QVERIFY(isEveryTextInItsPlace());
+    area()->send(SCI_SETSEL, 13, 13);
+    area()->repaint();
+    QCOMPARE(shown(Sections::Position), QString("1 : 14 : 14"));
+    Document *first = m_window->documentTabs()->current();
+    m_window->fileCommands()->newFile();
+    m_window->documentTabs()->setCurrent(first);  // another tab and back
+    area()->repaint();
+    QCOMPARE(shown(Sections::Position), QString("Ln: 1    Col: 14    Pos: 14"));
+}
+
+void TestStatusBar::onlyAShortenedSectionHasATooltip()
+{
+    const auto tip = [this](Sections::Section section) { return sections()->label(section)->toolTip(); };
+    setWidth(1200);
+    for (int section = 0; section < Sections::sectionCount; ++section)
+        QCOMPARE(tip(static_cast<Sections::Section>(section)), QString());
+    type("\n");
+    area()->repaint();
+    sections()->setText(Sections::Encoding, "OEM 860 : Portuguese");
+    setWidth(330);
+    QCOMPARE(tip(Sections::Language), QString("Normal text file"));
+    QCOMPARE(tip(Sections::Position), QString("Ln: 2    Col: 1    Pos: 2"));
+    QCOMPARE(tip(Sections::LineEnding), QString("Unix (LF)"));
+    QCOMPARE(tip(Sections::Encoding), QString());
+    type("abc");
+    area()->repaint();
+    QCOMPARE(tip(Sections::Size), QString("length: 4    lines: 2"));
+    QCOMPARE(tip(Sections::Position), QString("Ln: 2    Col: 4    Pos: 5"));
+    setWidth(1200);
+    QCOMPARE(tip(Sections::Position), QString());
 }
 
 QTEST_MAIN(TestStatusBar)

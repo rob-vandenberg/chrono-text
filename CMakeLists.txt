@@ -1,10 +1,11 @@
 cmake_minimum_required(VERSION 3.16)
-project(chrono-text VERSION 0.0.38 LANGUAGES CXX)
+project(chrono-text VERSION 0.0.39 LANGUAGES CXX)
 
 # --- Version ------------------------------------------------------------
-# CMakeLists.txt 0.0.38
+# CMakeLists.txt 0.0.39
 
 # --- Version history ----------------------------------------------------
+# v0.0.39: StatusBarSections
 # v0.0.38: The buttons of open tabs follow the UI scaling
 # v0.0.37: MenuBarKeys; test_menu_keys
 # v0.0.36: CSectionKeys; test_settings_keys
@@ -102,6 +103,7 @@ add_library(chrono_text_core STATIC
     src/documents/encoding_commands.cpp
     src/documents/encoding_menu.cpp
     src/documents/document_status_bar.cpp
+    src/documents/status_bar_sections.cpp
     src/documents/languages.cpp
     src/documents/text_theme.cpp
     src/documents/lexer_setup.cpp
