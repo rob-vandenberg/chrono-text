@@ -53,14 +53,16 @@
 #include <QStatusBar>
 #include <QTemporaryDir>
 #include <QTimer>
+#include <QWindow>
 #include <QtTest>
 
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_settings_general.cpp 0.1.52
+// test_settings_general.cpp 0.1.53
 
 // --- Version history ----------------------------------------------------
+// v0.1.53: Settings belongs to the main window and comes back when minimized
 // v0.1.52: The warning of the factory reset names the custom texts
 // v0.1.49: The status bar counts when the text is painted
 // v0.1.45: The section Search
@@ -360,6 +362,10 @@ void TestSettingsGeneral::preferencesOpensOneSettingsWindow()
     QCOMPARE(window->windowTitle(), QString("Chrono Text - Settings"));
     m_mainWindow->actionFor(Command::Preferences)->trigger();
     QCOMPARE(m_preferences->window(), window);
+    QCOMPARE(window->windowHandle()->transientParent(), m_mainWindow->windowHandle());
+    window->showMinimized();
+    m_mainWindow->actionFor(Command::Preferences)->trigger();
+    QVERIFY(!window->isMinimized());
     // Only the languages this version carries.
     QCOMPARE(general()->languageList()->count(), 1);
     QCOMPARE(general()->languageList()->itemText(0), QString("English (United States)"));

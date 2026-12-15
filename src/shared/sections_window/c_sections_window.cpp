@@ -36,9 +36,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// c_sections_window.cpp 0.0.37
+// c_sections_window.cpp 0.1.53
 
 // --- Version history ----------------------------------------------------
+// v0.1.53: The window stays above its parent
 // v0.0.37: The page starts level with the search field
 // v0.0.36: The keys to the search field and the sections, with their focus; the order of Tab; an exact match opens first
 // v0.0.34: A search field, for a window that switches it on; the list keeps the width of its longest name
@@ -110,7 +111,9 @@ QBoxLayout *buttonRow()
 } // namespace
 
 CSectionsWindow::CSectionsWindow(QSettings *settings, const QString &placeKey, QSize firstSize, QSize smallestSize, QWidget *parent)
-    : QWidget(parent, Qt::Window)
+    // A dialog stays above its parent's window, which stays usable; a plain window does not on X11. Its other buttons are those
+    // of a window.
+    : QWidget(parent, Qt::Dialog | Qt::WindowTitleHint | Qt::WindowSystemMenuHint | Qt::WindowMinMaxButtonsHint | Qt::WindowCloseButtonHint)
     , m_list(new QListWidget(this))
     , m_pages(new QStackedWidget(this))
     , m_listButtons(buttonRow())

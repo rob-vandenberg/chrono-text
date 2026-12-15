@@ -38,9 +38,10 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// test_settings_window.cpp 0.0.29
+// test_settings_window.cpp 0.1.53
 
 // --- Version history ----------------------------------------------------
+// v0.1.53: The window is a dialog with the buttons of a window
 // v0.0.29: The window follows the UI scaling
 // v0.0.28: Initial release
 
@@ -174,7 +175,11 @@ void TestSettingsWindow::theTitleNamesTheProgramAndGeneralComesFirst()
     QCOMPARE(m_window->windowTitle(), QString("Program - Settings"));
     QCOMPARE(m_window->currentSection(), 0);
     QCOMPARE(m_window->sectionList()->item(0)->text(), QString("General"));
-    QVERIFY(m_window->windowFlags().testFlag(Qt::WindowMaximizeButtonHint) || m_window->windowFlags().testFlag(Qt::Window));
+    // A dialog stays above the window it belongs to, also on X11; this one has all buttons and is not modal.
+    QCOMPARE(m_window->windowType(), Qt::Dialog);
+    for (const Qt::WindowType button : {Qt::WindowMinimizeButtonHint, Qt::WindowMaximizeButtonHint, Qt::WindowCloseButtonHint})
+        QVERIFY(m_window->windowFlags().testFlag(button));
+    QVERIFY(!m_window->isModal());
     QCOMPARE(m_window->restoreDefaultsButton()->text(), QString("Restore Defaults"));
     QCOMPARE(m_window->okButton()->text(), QString("OK"));
     QCOMPARE(m_window->applyButton()->text(), QString("Apply"));

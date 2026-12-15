@@ -172,3 +172,5 @@ C++20, Qt 6 Widgets, built with CMake.
     window. `KeyboardCommands` makes every text a command with the id `Custom text/<id>`, so that keys work for it as for all.
     The shared `CKeyboardShortcutsSection` knows nothing of texts: a program that gives `CShortcutProgram::ownSubSection()` a name has a last sub-section
     whose actions the user makes himself, and which is shown without actions too.
+48. `CSectionsWindow` is a window of the type dialog with the buttons of a plain window. Only a dialog gets a parent from Qt on X11 (WM_TRANSIENT_FOR),
+    which keeps it above the main window; on Wayland both types have one.

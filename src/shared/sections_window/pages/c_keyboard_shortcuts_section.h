@@ -32,9 +32,10 @@ class CSettingsWindow;
 class QPushButton;
 
 // --- Version ------------------------------------------------------------
-// c_keyboard_shortcuts_section.h 0.1.52
+// c_keyboard_shortcuts_section.h 0.1.53
 
 // --- Version history ----------------------------------------------------
+// v0.1.53: Other words by which the search finds the own sub-section
 // v0.1.52: A sub-section whose rows the user makes himself
 // v0.0.36: Sub-sections; a reserved key is asked for its action
 // v0.0.31: Initial release
@@ -75,6 +76,7 @@ public:
         QString add;
         QString change;  // the help texts of the buttons of an action
         QString remove;
+        QStringList otherNames;  // the search finds the page by these too
     };
     virtual OwnSubSection ownSubSection() const { return {}; }
     // Lets the user change the action, or make one when `id` is empty, and puts it in use; false when nothing changed.

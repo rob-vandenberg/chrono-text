@@ -1,10 +1,11 @@
 cmake_minimum_required(VERSION 3.16)
-project(chrono-text VERSION 0.1.52 LANGUAGES CXX)
+project(chrono-text VERSION 0.1.53 LANGUAGES CXX)
 
 # --- Version ------------------------------------------------------------
-# CMakeLists.txt 0.1.52
+# CMakeLists.txt 0.1.53
 
 # --- Version history ----------------------------------------------------
+# v0.1.53: The Settings window stays above the main window
 # v0.1.52: Custom texts; test_custom_texts
 # v0.1.51: The version only
 # v0.1.50: Regular expressions, with Boost.Regex from third_party

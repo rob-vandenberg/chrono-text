@@ -35,9 +35,10 @@
 #include <QShortcut>
 
 // --- Version ------------------------------------------------------------
-// preferences.cpp 0.1.52
+// preferences.cpp 0.1.53
 
 // --- Version history ----------------------------------------------------
+// v0.1.53: Preferences... brings back a minimized Settings window
 // v0.1.52: The warning of the factory reset names the custom texts
 // v0.1.45: The section Search
 // v0.1.43: The section Editing; the Localization settings count in the program
@@ -96,6 +97,7 @@ void Preferences::open()
         connect(&commands, &KeyboardCommands::keysChanged, m_window, takeKeys);
         takeKeys();
     }
+    m_window->setWindowState(m_window->windowState() & ~Qt::WindowMinimized);
     m_window->show();
     m_window->raise();
     m_window->activateWindow();

@@ -33,9 +33,10 @@
 #include <tuple>
 
 // --- Version ------------------------------------------------------------
-// keyboard_commands.cpp 0.1.52
+// keyboard_commands.cpp 0.1.53
 
 // --- Version history ----------------------------------------------------
+// v0.1.53: Add Shortcut
 // v0.1.52: Custom texts
 // v0.0.37: The UI scaling works in both windows
 // v0.0.36: The sub-sections, and the commands of the Settings window
@@ -304,7 +305,7 @@ bool KeyboardCommands::mayShareKey(const QString &a, const QString &b) const
 
 CShortcutProgram::OwnSubSection KeyboardCommands::ownSubSection() const
 {
-    return {tr("Custom"), tr("Add Text"), tr("Change this text"), tr("Delete this text")};
+    return {tr("Custom"), tr("Add Shortcut"), tr("Change this text"), tr("Delete this text"), {tr("Custom text")}};
 }
 
 bool KeyboardCommands::editOwn(QWidget *parent, const QString &id)

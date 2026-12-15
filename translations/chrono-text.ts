@@ -110,12 +110,12 @@
 <context>
     <name>CKeyboardShortcutsSection</name>
     <message>
-        <location filename="../src/shared/sections_window/pages/c_keyboard_shortcuts_section.cpp" line="+405"/>
+        <location filename="../src/shared/sections_window/pages/c_keyboard_shortcuts_section.cpp" line="+406"/>
         <source>Keyboard shortcuts</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+190"/>
+        <location line="+192"/>
         <source>no key</source>
         <translation type="unfinished"></translation>
     </message>
@@ -308,7 +308,7 @@
 <context>
     <name>CSectionsWindow</name>
     <message>
-        <location filename="../src/shared/sections_window/c_sections_window.cpp" line="+488"/>
+        <location filename="../src/shared/sections_window/c_sections_window.cpp" line="+491"/>
         <source>Nothing found</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5397,7 +5397,7 @@ Keep this file in editor?</source>
 <context>
     <name>chrono_text::KeyboardCommands</name>
     <message>
-        <location filename="../src/keyboard_commands.cpp" line="+133"/>
+        <location filename="../src/keyboard_commands.cpp" line="+134"/>
         <source>Search settings</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5451,7 +5451,12 @@ Keep this file in editor?</source>
     </message>
     <message>
         <location line="+83"/>
-        <source>Add Text</source>
+        <source>Add Shortcut</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Custom text</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -5468,7 +5473,7 @@ Keep this file in editor?</source>
 <context>
     <name>chrono_text::Preferences</name>
     <message>
-        <location filename="../src/preferences.cpp" line="+177"/>
+        <location filename="../src/preferences.cpp" line="+179"/>
         <source>Every setting will be deleted, your keyboard shortcuts and custom texts included. Your files and unsaved texts are kept. A factory reset cannot be undone.</source>
         <translation type="unfinished"></translation>
     </message>

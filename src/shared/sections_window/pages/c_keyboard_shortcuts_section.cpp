@@ -32,9 +32,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// c_keyboard_shortcuts_section.cpp 0.1.52
+// c_keyboard_shortcuts_section.cpp 0.1.53
 
 // --- Version history ----------------------------------------------------
+// v0.1.53: The button that deletes a row stands in front of its name
 // v0.1.52: A sub-section whose rows the user makes himself
 // v0.0.36: Sub-sections; Restore Defaults asks for a key of another sub-section
 // v0.0.34: A search finds the commands by their names and their keys
@@ -50,7 +51,7 @@ constexpr int buttonSide = 24;
 constexpr int deleteIcon = 14;
 constexpr int besideText = 7;
 
-enum Column { NameColumn, KeyColumn, RemoveColumn, AddColumn, DeleteColumn };
+enum Column { DeleteColumn, NameColumn, KeyColumn, RemoveColumn, AddColumn };
 
 QPushButton *button(const QString &text)
 {
@@ -211,11 +212,11 @@ private:
     void addOwnButtons()
     {
         m_name->hide();
+        m_delete = button(QString());
         m_change = new QPushButton;
         m_change->setAutoDefault(false);
         m_change->setFlat(true);
         m_change->setCursor(Qt::PointingHandCursor);
-        m_delete = button(QString());
         m_grid->addWidget(m_change, 0, NameColumn, Qt::AlignTop | Qt::AlignLeft);
         m_grid->addWidget(m_delete, 0, DeleteColumn, Qt::AlignTop);
         connect(m_change, &QPushButton::clicked, &m_section, [this] { m_section.edit(m_id); });
@@ -588,8 +589,10 @@ void CKeyboardShortcutsSection::showNames()
 {
     m_actions = ownActions();
     const CShortcutProgram::OwnSubSection own = m_kind == Kind::Own ? m_program.ownSubSection() : CShortcutProgram::OwnSubSection();
-    if (m_addRow != nullptr)
+    if (m_addRow != nullptr) {
         m_addRow->setText(own.add);
+        CPageSearch::alsoFindBy(this, own.otherNames);
+    }
     for (std::size_t index = 0; index < m_rows.size(); ++index) {
         const CShortcutProgram::Action &action = m_actions[static_cast<qsizetype>(index)];
         m_rows[index]->setTexts(action.name, tr("no key"));

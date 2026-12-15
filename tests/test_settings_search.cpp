@@ -41,9 +41,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_settings_search.cpp 0.1.45
+// test_settings_search.cpp 0.1.53
 
 // --- Version history ----------------------------------------------------
+// v0.1.53: The sub-section Custom
 // v0.1.45: The section Search
 // v0.1.44: The name Auto-Completion
 // v0.1.43: The section Editing
@@ -192,7 +193,7 @@ void TestSettingsSearch::theFieldStandsAboveTheListAndIsAsWide()
 void TestSettingsSearch::typingLeavesTheSectionsThatMatchAndEmptyingBringsThemBack()
 {
     const QStringList all{"General", "Localization", "Appearance", "Colors", "Caret and lines", "Margins", "Highlighting", "Special characters", "Editing", "Typing and selecting", "Indentation", "Auto-Completion", "Search", "Keyboard shortcuts", "File", "Edit", "Search", "View", "Encoding", "Language",
-                          "Text area", "Settings", "Other"};
+                          "Text area", "Settings", "Other", "Custom"};
     QCOMPARE(rows(*m_window), all);
     type("cURRENCY");
     QCOMPARE(rows(*m_window), QStringList({"Localization"}));
@@ -395,7 +396,7 @@ void TestSettingsSearch::aCommandIsFoundByItsNameAndByItsKeys()
     type("edit");  // a section by its name, before "Editor colors"
     QCOMPARE(m_window->section(m_window->currentSection())->title(), QString("Edit"));
     type("keyboard shortcuts");
-    QCOMPARE(rows(*m_window).size(), 10);
+    QCOMPARE(rows(*m_window).size(), 11);
     type("no key");
     QCOMPARE(m_window->currentSection(), -1);
 }

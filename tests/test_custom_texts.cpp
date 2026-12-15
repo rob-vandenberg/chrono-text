@@ -56,9 +56,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_custom_texts.cpp 0.1.52
+// test_custom_texts.cpp 0.1.53
 
 // --- Version history ----------------------------------------------------
+// v0.1.53: The delete button at the left, Add Shortcut
 // v0.1.52: Initial release
 
 using namespace chrono_text;
@@ -145,6 +146,7 @@ private slots:
     void theKeysOfTheWindow();
     void aWordByClickAndKeyboard();
     void aKeyInUseIsAsked();
+    void theDeleteButtonStandsFirst();
 
     void discardBringsBackEveryText();
     void restoreDefaultsKeepsTheOwnTexts();
@@ -249,7 +251,7 @@ void TestCustomTexts::theThreeFirstTexts()
     QCOMPARE(custom->title(), QString("Custom"));
     QCOMPARE(custom->changeButton(dateId)->text(), QString("%date%"));
     QVERIFY(custom->addRowButton()->isVisible());
-    QCOMPARE(custom->addRowButton()->text(), QString("Add Text"));
+    QCOMPARE(custom->addRowButton()->text(), QString("Add Shortcut"));
 }
 
 void TestCustomTexts::everyWordIsFilledIn()
@@ -631,6 +633,41 @@ void TestCustomTexts::aWordByClickAndKeyboard()
     QCOMPARE(m_window->customTexts()->all().last().text, QString("say %date%<selection> now"));
 }
 
+void TestCustomTexts::theDeleteButtonStandsFirst()
+{
+    commands().setKeys({{dateId, {key("Ctrl+Alt+D"), key("Ctrl+Alt+F7")}}});
+    CKeyboardShortcutsSection *custom = page();
+    QCoreApplication::processEvents();
+    const auto place = [custom](const QWidget *each) { return QRect(each->mapTo(custom, QPoint()), each->size()); };
+    const QPushButton *remove = custom->deleteButton(dateId);
+    const QPushButton *change = custom->changeButton(dateId);
+    QVERIFY(place(remove).right() < place(change).left());
+    QCOMPARE(place(remove).left(), place(custom->addRowButton()).left());
+    QCOMPARE(remove->toolTip(), QString("Delete this text"));
+    // Right of the text: the keys, × and +, and nothing after +.
+    QWidget *row = remove->parentWidget();
+    int last = 0;
+    QString lastText;
+    for (const QPushButton *each : row->findChildren<QPushButton *>()) {
+        if (each != remove)
+            QVERIFY(place(each).left() > place(remove).right());
+        if (each->isVisible() && place(each).right() > last) {
+            last = place(each).right();
+            lastText = each->text();
+        }
+    }
+    QCOMPARE(lastText, QString("+"));
+    // The trash can is red in light and in dark.
+    const QSize size(24, 24);
+    for (const Theme theme : {Theme::Light, Theme::Dark}) {
+        m_appearance->setTheme(theme);
+        QCoreApplication::processEvents();
+        const QImage image = custom->deleteButton(dateId)->icon().pixmap(size).toImage();
+        QCOMPARE(image.pixelColor(size.width() / 2, 7).name(), QString("#d9302c"));
+    }
+    m_appearance->setTheme(Theme::Light);
+}
+
 void TestCustomTexts::aKeyInUseIsAsked()
 {
     CKeyboardShortcutsSection *custom = page();
@@ -749,13 +786,17 @@ void TestCustomTexts::theSearchFindsAText()
     CSettingsWindow *window = m_preferences->window();
     window->setCurrentSection(0);
     const int last = window->sectionCount() - 1;
-    for (const char *words : {"kind regards", "Ctrl+Alt+F7"}) {
+    for (const char *words : {"kind regards", "Ctrl+Alt+F7", "Add Shortcut"}) {
         window->searchField()->setText(words);
         QTRY_COMPARE(window->currentSection(), last);
         QVERIFY(window->nothingFound()->isHidden());
         window->searchField()->clear();
         window->setCurrentSection(0);
     }
+    // The button by its older word too, also when no row is left.
+    m_window->customTexts()->setAll({});
+    window->searchField()->setText("text");
+    QTRY_COMPARE(window->sectionList()->item(window->sectionList()->count() - 1)->text(), QString("Custom"));
 }
 
 void TestCustomTexts::theWarningOfTheFactoryReset()

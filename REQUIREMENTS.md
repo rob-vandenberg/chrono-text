@@ -315,8 +315,10 @@ to 4), and the owner's decisions.
    ask "Save the changes you made in Settings?" (Discard, Save, Cancel) when something was not saved; Discard puts
    everything back. Restore Defaults asks first and changes only the active section. Enter never presses OK. The window scales with the UI
    scaling; it is at least 760 px wide and as high as General needs without a scroll bar.
-4. Settings › Preferences... (after Language, Ctrl+,) opens the window, or brings the open one to the front. Leaving
-   the program asks about unsaved changes in it first.
+4. Settings › Preferences... (after Language, Ctrl+,) opens the window, or brings the open one to the front, also when it is
+   minimized. Leaving the program asks about unsaved changes in it first. The window always stays above the main window, which stays
+   usable, and not above other programs; it can be minimized and maximized (the owner, 15 December 2026). Of it, Find and the questions, what
+   opened last is in front.
 5. General: Language (US English and the languages this version has a translation of, by name, the one in use first;
    the default is the computer's language when it is one of them, else US English, and a kept language without a
    translation counts as US English), Theme (Light, Dark, Follow
@@ -501,8 +503,9 @@ to 4), and the owner's decisions.
 The user's own texts, each put in by a key, the menu or a list (roadmap step 4; the owner, 15 December 2026).
 
 1. Settings › Keyboard shortcuts has the sub-section Custom, the last one, always shown. Each text has a row, in the order in which
-   the texts were made: the start of its first line with something in it (at most 40 characters, "..." when there is more), its keys with × and +,
-   and a button that deletes it. A click on the text, or Space on it, opens the window to change it; Add Text under the rows makes one.
+   the texts were made: the start of its first line with something in it (at most 40 characters, "..." when there is more), in front of it a button
+   with a red trash can that deletes it, and at the right its keys with × and +, as in the other sub-sections. A click on the text, or Space on it, opens
+   the window to change it; Add Shortcut under the rows makes one.
    Everything works at once, and Cancel with Discard brings every text and key back.
 2. It starts with three texts: the warning triangle (U+26A0), the em dash and %date%, with Ctrl+Alt+W, Ctrl+Alt+M and Ctrl+Alt+D. They can be changed and
    deleted. Restore Defaults puts them back, at the top, and leaves the texts the user made, with their keys. Delete All Settings deletes every text.

@@ -48,9 +48,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_settings_keys.cpp 0.1.45
+// test_settings_keys.cpp 0.1.53
 
 // --- Version history ----------------------------------------------------
+// v0.1.53: The sub-section Custom
 // v0.1.45: The section Search, and its commands
 // v0.1.44: The name Auto-Completion
 // v0.1.43: The section Editing
@@ -213,7 +214,7 @@ QStringList TestSettingsKeys::rows() const
 void TestSettingsKeys::theSubSectionsStandInTheirOrder()
 {
     QCOMPARE(rows(), QStringList({"General", "Localization", "Appearance", "Colors", "Caret and lines", "Margins", "Highlighting", "Special characters", "Editing", "Typing and selecting", "Indentation", "Auto-Completion", "Search", "Keyboard shortcuts", "File", "Edit", "Search", "View", "Encoding", "Language",
-                                  "Text area", "Settings", "Other"}));
+                                  "Text area", "Settings", "Other", "Custom"}));
     m_window->setCurrentSection(13);
     QCOMPARE(m_window->section(m_window->currentSection())->title(), QString("File"));
     // Each command once, and the headings only where there are more groups.

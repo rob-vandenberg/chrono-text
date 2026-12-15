@@ -277,3 +277,9 @@ The replacement of a regular expression has the full format of Boost, with group
 Custom texts: the user's own texts with a key, variables and places for the selection and the caret, in Settings › Keyboard shortcuts ›
 Custom, in Edit › Insert and in a list at the caret. The shared page learned rows that the user makes. A list of links in
 Qt marks no link when Tab reaches it; the window does that itself. The translation files hold every text of the program again.
+
+## 0.1.53 (15 December 2026)
+
+The Settings window stays above the main window: it was a plain window, which gets no parent on X11, and is now a dialog with the
+buttons of a window. Settings › Preferences... brings it back when it is minimized. In the sub-section Custom a red trash can stands in front of each
+text, and the button under the rows is called Add Shortcut. Two tests still expected the Settings window without Custom.
