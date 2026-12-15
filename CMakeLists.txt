@@ -1,10 +1,11 @@
 cmake_minimum_required(VERSION 3.16)
-project(chrono-text VERSION 0.1.47 LANGUAGES CXX)
+project(chrono-text VERSION 0.1.48 LANGUAGES CXX)
 
 # --- Version ------------------------------------------------------------
-# CMakeLists.txt 0.1.47
+# CMakeLists.txt 0.1.48
 
 # --- Version history ----------------------------------------------------
+# v0.1.48: Menus and lists open inside the window
 # v0.1.47: The place in each tab
 # v0.1.46: The menu of the status bar
 # v0.1.45: Find, with Settings > Search
@@ -140,6 +141,7 @@ add_library(chrono_text_core STATIC
     src/shared/sections_window/c_section_keys.cpp
     src/shared/sections_window/pages/c_general_section.cpp
     src/shared/program_restart/c_program_restart.cpp
+    src/shared/popup_placement/c_popup_placement.cpp
     src/shared/sections_window/pages/c_key_question.cpp
     src/shared/sections_window/pages/c_keyboard_shortcuts_section.cpp
     src/keyboard_commands.cpp
@@ -395,3 +397,9 @@ target_compile_options(test_text_place PRIVATE -Wall -Wextra -Wpedantic)
 target_link_libraries(test_text_place PRIVATE chrono_text_core Qt6::Test)
 add_test(NAME test_text_place COMMAND test_text_place)
 set_tests_properties(test_text_place PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_QPA_PLATFORM=offscreen:size=1920x1080")
+
+add_executable(test_popup_placement tests/test_popup_placement.cpp)
+target_compile_options(test_popup_placement PRIVATE -Wall -Wextra -Wpedantic)
+target_link_libraries(test_popup_placement PRIVATE chrono_text_core Qt6::Test)
+add_test(NAME test_popup_placement COMMAND test_popup_placement)
+set_tests_properties(test_popup_placement PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_QPA_PLATFORM=offscreen:configfile=${CMAKE_SOURCE_DIR}/tests/test_popup_placement.json")

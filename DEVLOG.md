@@ -249,3 +249,8 @@ the same.
 After a restart a tab was scrolled sideways when its caret was not at the start of a line: the caret was put back while the
 text area was still narrow. Now each tab keeps its selection and the part in view, and they are put back once the area has
 its real size.
+
+## 0.1.48 (15 December 2026)
+
+Every menu, submenu and dropdown list opens inside its own window when it fits there: up, to the left or both when needed. Qt
+looks only at the edges of the screen. One shared class does it for the whole program, on X11 and on Wayland.

@@ -4,6 +4,7 @@
 #include "settings/program_scale.h"
 #include "toolbar_icon.h"
 #include "window_place.h"
+#include "shared/popup_placement/c_popup_placement.h"
 #include "shared/sections_window/c_window_look.h"
 #include "settings/theme.h"
 
@@ -15,9 +16,10 @@
 #include <QTranslator>
 
 // --- Version ------------------------------------------------------------
-// application_setup.cpp 0.0.29
+// application_setup.cpp 0.1.48
 
 // --- Version history ----------------------------------------------------
+// v0.1.48: Menus and lists open inside the window
 // v0.0.29: Hands the look to the windows with sections
 // v0.0.12: filesAsked: the files given at start
 // v0.0.6: The program's fonts, Noto Sans 10pt, the message boxes' scaling and icons, and the theme asked with --dark or --light; the language comes from
@@ -70,6 +72,8 @@ void setUpApplication()
             new chrono_text::WindowPlace(window, settings, key, first, smallest);
         },
     });
+    // Every menu and dropdown list opens inside its window when it fits there.
+    CPopupPlacement::install();
     static QTranslator usEnglish;
     if (usEnglish.isEmpty() && usEnglish.load(QStringLiteral(":/i18n/chrono-text_en_US")))
         QApplication::installTranslator(&usEnglish);

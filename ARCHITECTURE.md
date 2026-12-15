@@ -151,3 +151,7 @@ C++20, Qt 6 Widgets, built with CMake.
 43. `src/documents/text_place.*` takes and puts back the place in a text: the selection and the part in view. A text area has
     its real size only when it is painted for the first time, so `TextPlaceRestorer` sets the part in view just before that
     painting. Until then `textPlace` gives the place that waits, so a tab that was never shown keeps it at Exit.
+44. `src/shared/popup_placement/c_popup_placement.*` opens every menu and dropdown list inside its window. One event filter on the
+    application, installed in `setUpApplication`, moves a `QMenu` or the list of a `QComboBox` at its Show event: Qt has chosen
+    the place and size then, and nothing is on the screen yet. No menu or list does anything for it itself. On Wayland the
+    compositor gets the moved place relative to the window, so the same code works there and on X11.

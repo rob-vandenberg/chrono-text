@@ -34,6 +34,21 @@ all decided by the owner:
 6. Everything else follows the reference program. Where the two differ and this list does not settle it, the owner
    decides.
 
+## Rules for everything in Chrono Text
+
+1. Every popup opens inside its own window when it fits there (the owner, decision 93): the menus of the menu bar and their
+   submenus, the menus of the status bar, of the tabs, of the text and of a button, and every dropdown list, in the main
+   window, Settings, Find, the Column Editor and every dialog, now and later.
+   1. With no room below, it opens upwards: a menu at the mouse with its bottom edge at the mouse, a list above its field; a
+      submenu moves up as far as needed, and stays beside its row when that row itself sticks out of the window.
+   2. With no room on the right, a menu at the mouse opens to the left with its right edge at the mouse, and a submenu on the
+      left of its menu. A menu under its word in the menu bar or under its button, and a list wider than its field, have
+      their right edges lined up with it.
+   3. Both directions are decided apart. A popup that fits in the window in neither way of a direction stays in that direction
+      where it would be without this rule, and may stick out.
+   4. A popup never falls off the screen: this goes before the rest. This rule never makes it cover the field, word or button it
+      belongs to, and opening a popup never chooses an item under the mouse.
+
 ## Features
 
 The detailed features are worked out with the owner in brainstorms, and added here one by one.
