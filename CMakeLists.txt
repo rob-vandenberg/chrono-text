@@ -1,10 +1,11 @@
 cmake_minimum_required(VERSION 3.16)
-project(chrono-text VERSION 0.0.27 LANGUAGES CXX)
+project(chrono-text VERSION 0.0.28 LANGUAGES CXX)
 
 # --- Version ------------------------------------------------------------
-# CMakeLists.txt 0.0.27
+# CMakeLists.txt 0.0.28
 
 # --- Version history ----------------------------------------------------
+# v0.0.28: CSectionsWindow, CSettingsSection and CSettingsWindow; test_settings_window
 # v0.0.27: The tab state icons of dark mode
 # v0.0.26: The Column Editor; test_column_numbers, test_column_editor
 # v0.0.25: Begin/End Select and the Column Mode Tip
@@ -102,6 +103,9 @@ add_library(chrono_text_core STATIC
     src/documents/column_mode_tip.cpp
     src/documents/column_numbers.cpp
     src/documents/column_editor.cpp
+    src/shared/sections_window/c_sections_window.cpp
+    src/shared/sections_window/c_settings_section.cpp
+    src/shared/sections_window/c_settings_window.cpp
     src/menus/language_menu.cpp
     src/menus/file_menu.cpp
     src/menus/edit_menu.cpp
@@ -236,6 +240,12 @@ target_compile_options(test_column_editor PRIVATE -Wall -Wextra -Wpedantic)
 target_link_libraries(test_column_editor PRIVATE chrono_text_core Qt6::Test)
 add_test(NAME test_column_editor COMMAND test_column_editor)
 set_tests_properties(test_column_editor PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+
+add_executable(test_settings_window tests/test_settings_window.cpp)
+target_compile_options(test_settings_window PRIVATE -Wall -Wextra -Wpedantic)
+target_link_libraries(test_settings_window PRIVATE chrono_text_core Qt6::Test)
+add_test(NAME test_settings_window COMMAND test_settings_window)
+set_tests_properties(test_settings_window PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
 
 add_executable(test_eol_conversion tests/test_eol_conversion.cpp)
 target_compile_options(test_eol_conversion PRIVATE -Wall -Wextra -Wpedantic)

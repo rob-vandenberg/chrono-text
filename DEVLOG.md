@@ -137,3 +137,8 @@ repeat and leading zeros or spaces) on every row, and keeps its values between s
 
 The tab state icons follow light and dark: in dark mode a light grey pencil for unsaved changes and no icon for a
 saved tab, switching at once.
+
+## 0.0.28 (15 December 2026)
+
+The Settings window, stage A: the shared classes CSectionsWindow, CSettingsSection and CSettingsWindow. No menu opens
+it yet.

@@ -241,6 +241,19 @@ to 4), and the owner's decisions.
     Spaces pad every number to the width of the larger of the first and the last. The values are kept between
     starts.
 
+### The Settings window
+
+1. The Settings window follows `application-requirements.md` sections 2 to 7, 10, 12 and 19 (decision 27), built as
+   shared code in `src/shared/sections_window/` that names nothing of Chrono Text.
+2. CSectionsWindow: a resizable window with the section list, the page of the chosen section, which scrolls, and a
+   row of buttons with three places; its size and place are remembered. Sub-sections stand indented and their
+   section opens the first one.
+3. CSettingsWindow: "<Program> - Settings", with Restore Defaults left, and OK, Apply and Cancel right, in the
+   desktop's own order. Every change takes effect at once. Apply is greyed while nothing differs from what was saved. Cancel, Esc and the close button
+   ask "Save the changes you made in Settings?" (Discard, Save, Cancel) when something was not saved; Discard puts
+   everything back. Restore Defaults asks first and changes only the active section. Enter never presses OK. PgUp
+   and PgDn go to the previous and next section, except in fields that use them.
+
 ### Keys of the text area
 
 The text area has none of the library's own keys: it has exactly the reference program's default table below (from

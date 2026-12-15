@@ -93,3 +93,6 @@ C++20, Qt 6 Widgets, built with CMake.
     balloon text, the sequence with repeat, width and padding); `src/documents/column_editor.*` is the dialog, made
     by MainWindow on first use, which inserts through `column_editing::replaceEachSelection` or line by line, and
     keeps its values in the program's settings under "ColumnEditor".
+29. The shared Settings window, `src/shared/sections_window/`: `c_sections_window.*` (the ancestor: list, pages,
+    button places, size and place), `c_settings_section.*` (a page: groups, save, revert, restore defaults, the
+    signal changed) and `c_settings_window.*` (the buttons and their rules). Nothing in it names Chrono Text.
