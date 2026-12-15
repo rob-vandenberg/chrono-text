@@ -32,9 +32,10 @@
 #include <QVBoxLayout>
 
 // --- Version ------------------------------------------------------------
-// document_tabs.cpp 0.0.11
+// document_tabs.cpp 0.0.13
 
 // --- Version history ----------------------------------------------------
+// v0.0.13: Tells when a tab is added, removed or moved
 // v0.0.11: Initial release
 
 namespace chrono_text {
@@ -81,6 +82,7 @@ DocumentTabs::DocumentTabs(QWidget *parent)
         m_stack->setCurrentWidget(document->textArea());
         emit currentChanged(document);
     });
+    connect(m_tabBar, &QTabBar::tabMoved, this, &DocumentTabs::arrangementChanged);
     whenScaled(m_tabBar, [this] {
         m_tabBar->setIconSize(QSize(scaledSize(tabIconPixels), scaledSize(tabIconPixels)));
         for (Document *document : documents())
@@ -131,6 +133,7 @@ void DocumentTabs::append(Document *document)
         m_stack->setCurrentWidget(document->textArea());
         emit currentChanged(document);
     }
+    emit arrangementChanged();
 }
 
 void DocumentTabs::remove(Document *document)
@@ -141,6 +144,7 @@ void DocumentTabs::remove(Document *document)
     m_tabBar->removeTab(index);
     m_stack->removeWidget(document->textArea());
     delete document;
+    emit arrangementChanged();
 }
 
 std::vector<Document *> DocumentTabs::documents() const

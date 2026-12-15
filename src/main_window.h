@@ -16,12 +16,14 @@ class DocumentTabs;
 class FileCommands;
 class RecentFiles;
 class RecentFilesMenu;
+class SessionStore;
 }
 
 // --- Version ------------------------------------------------------------
-// main_window.h 0.0.12
+// main_window.h 0.0.13
 
 // --- Version history ----------------------------------------------------
+// v0.0.13: The open tabs and unsaved changes are kept between starts; Exit does not ask
 // v0.0.12: The recent files list; the current file is checked on disk when its tab or the window becomes active
 // v0.0.11: The documents in tabs, the File menu's commands and the window title
 // v0.0.8: The menu "?" with About, which opens the shared About box; the settings keep its place
@@ -35,7 +37,8 @@ class MainWindow : public QMainWindow
 
 public:
     // `settings` keeps the size and place of the windows it opens; without it they open at their first size.
-    explicit MainWindow(QSettings *settings = nullptr, QWidget *parent = nullptr);
+    // `backupFolder` keeps the open tabs and their unsaved changes between starts; without it Exit asks about them.
+    explicit MainWindow(QSettings *settings = nullptr, const QString &backupFolder = QString(), QWidget *parent = nullptr);
 
     // The text area of the current document.
     ScintillaEditBase *textArea() const;
@@ -53,7 +56,8 @@ public:
     CAboutBox *showAbout();
 
 protected:
-    // Asks about unsaved documents first; Cancel keeps the window open.
+    // Keeps the tabs for the next start; when there is no backup folder, or it cannot be written, it asks about
+    // unsaved documents first, and Cancel keeps the window open.
     void closeEvent(QCloseEvent *event) override;
     // The window got the focus back: another program may have changed the current file.
     void changeEvent(QEvent *event) override;
@@ -67,6 +71,7 @@ private:
     chrono_text::FileCommands *m_files;
     chrono_text::RecentFiles *m_recent;
     chrono_text::RecentFilesMenu *m_recentMenu = nullptr;
+    chrono_text::SessionStore *m_session = nullptr;
     CAboutBox *m_about = nullptr;
     std::map<Command, QAction *> m_actions;
 };

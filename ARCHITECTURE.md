@@ -50,3 +50,8 @@ C++20, Qt 6 Widgets, built with CMake.
     disk (`Document::rememberDiskState`), and `FileCommands::checkCurrentOnDisk` compares them. `single_instance.*`
     (changed from the copy in 0.0.12) hands a later start's files to the running one, percent-encoded, one line
     each, before its "show" line; `filesAsked` in `application_setup.*` picks them from the arguments.
+17. `src/documents/session_store.*` keeps the open tabs between starts in `~/.local/share/chrono-text/backup/`:
+    `session.json` lists the tabs (path or new number, pin, caret, current tab, and for unsaved tabs the known disk
+    state and the backup file), and one backup file per unsaved tab holds its text. It writes every 7 seconds when
+    something changed and at Exit, and removes backups no tab uses. The main window gets the folder from `main.cpp`;
+    without one (the tests that do not test it), Exit asks instead.

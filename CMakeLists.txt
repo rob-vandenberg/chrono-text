@@ -1,10 +1,11 @@
 cmake_minimum_required(VERSION 3.16)
-project(chrono-text VERSION 0.0.12 LANGUAGES CXX)
+project(chrono-text VERSION 0.0.13 LANGUAGES CXX)
 
 # --- Version ------------------------------------------------------------
-# CMakeLists.txt 0.0.12
+# CMakeLists.txt 0.0.13
 
 # --- Version history ----------------------------------------------------
+# v0.0.13: The session store
 # v0.0.12: The recent files list
 # v0.0.11: The documents in tabs and the File menu's commands, with their test
 # v0.0.10: The keys of the UI scaling
@@ -67,6 +68,7 @@ add_library(chrono_text_core STATIC
     src/documents/questions.cpp
     src/documents/recent_files.cpp
     src/documents/recent_files_menu.cpp
+    src/documents/session_store.cpp
     src/menus/file_menu.cpp
     src/menus/edit_menu.cpp
     src/menus/search_menu.cpp

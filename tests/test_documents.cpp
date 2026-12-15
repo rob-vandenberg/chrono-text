@@ -5,6 +5,7 @@
 #include "documents/file_dialogs.h"
 #include "documents/recent_files.h"
 #include "documents/recent_files_menu.h"
+#include "documents/session_store.h"
 #include "application_setup.h"
 #include "main_window.h"
 
@@ -23,9 +24,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_documents.cpp 0.0.12
+// test_documents.cpp 0.0.13
 
 // --- Version history ----------------------------------------------------
+// v0.0.13: The tabs and unsaved changes kept between starts
 // v0.0.12: The recent files list, files changed or deleted on disk, Reload from Disk, the files given at start
 // v0.0.11: Initial release
 
@@ -109,6 +111,11 @@ private slots:
     void aChangedFileThatCannotBeReadIsAskedOnce();
     void reloadFromDiskAsksOnlyWithUnsavedChanges();
     void theFilesGivenAtStartAreFullPathsWithoutOptions();
+    void exitKeepsEveryTabWithoutAsking();
+    void aKeptFileThatIsGoneAsksWhetherToKeepIt();
+    void aBackupIsWrittenOnlyAfterAChange();
+    void exitAsksWhenTheTabsCannotBeKept();
+    void tabsKeptBeforeDoNotReturnAfterExitAsked();
 
 private:
     QString path(const QString &name) const { return m_folder->filePath(name); }
@@ -616,6 +623,144 @@ void TestDocuments::theFilesGivenAtStartAreFullPathsWithoutOptions()
 {
     QCOMPARE(filesAsked({"chrono-text", "--dark", "/tmp/a.txt", "-x", "b.txt"}),
              QStringList({"/tmp/a.txt", QDir::cleanPath(QDir::current().absoluteFilePath("b.txt"))}));
+}
+
+namespace {
+
+std::unique_ptr<MainWindow> windowKeepingTabsIn(const QString &folder, Answers &answers)
+{
+    auto window = std::make_unique<MainWindow>(nullptr, folder);
+    window->fileCommands()->setAsker([&answers](QWidget *, const Question &question) {
+        answers.asked.push_back(question);
+        if (answers.next.empty())
+            return question.answers.front();
+        const Answer answer = answers.next.front();
+        answers.next.pop_front();
+        return answer;
+    });
+    return window;
+}
+
+bool closeWindow(MainWindow *window)
+{
+    QCloseEvent event;
+    QCoreApplication::sendEvent(window, &event);
+    return event.isAccepted();
+}
+
+} // namespace
+
+void TestDocuments::exitKeepsEveryTabWithoutAsking()
+{
+    const QString backup = path("backup");
+    writeFile(path("a.txt"), "on disk");
+    writeFile(path("b.txt"), "saved");
+    Answers answers;
+    {
+        auto first = windowKeepingTabsIn(backup, answers);
+        type(first->documentTabs()->current(), "typed in new 1");
+        Document *changed = first->fileCommands()->openPath(path("a.txt"));
+        type(changed, "mine ");
+        Document *saved = first->fileCommands()->openPath(path("b.txt"));
+        saved->setPinned(true);
+        first->documentTabs()->setCurrent(changed);
+        QVERIFY(closeWindow(first.get()));
+        QVERIFY(answers.asked.empty());
+    }
+    auto second = windowKeepingTabsIn(backup, answers);
+    DocumentTabs *kept = second->documentTabs();
+    QCOMPARE(tabNames(kept), QStringList({"new 1", "a.txt", "b.txt"}));
+    const std::vector<Document *> documents = kept->documents();
+    QCOMPARE(documents[0]->bytes(), QByteArray("typed in new 1"));
+    QVERIFY(documents[0]->isUnsaved());
+    QCOMPARE(documents[1]->bytes(), QByteArray("mine on disk"));
+    QVERIFY(documents[1]->isUnsaved());
+    QCOMPARE(documents[1]->path(), path("a.txt"));
+    QCOMPARE(fileBytes(path("a.txt")), QByteArray("on disk"));  // the file itself is untouched
+    QCOMPARE(documents[2]->bytes(), QByteArray("saved"));
+    QVERIFY(!documents[2]->isUnsaved());
+    QVERIFY(documents[2]->isPinned());
+    QCOMPARE(kept->current(), documents[1]);
+    QCOMPARE(second->windowTitle(), "*" + path("a.txt") + " - Chrono Text");
+}
+
+void TestDocuments::aKeptFileThatIsGoneAsksWhetherToKeepIt()
+{
+    const QString backup = path("backup");
+    writeFile(path("a.txt"), "x");
+    Answers answers;
+    {
+        auto first = windowKeepingTabsIn(backup, answers);
+        first->fileCommands()->openPath(path("a.txt"));
+        QVERIFY(closeWindow(first.get()));
+    }
+    QFile::remove(path("a.txt"));
+    auto second = windowKeepingTabsIn(backup, answers);
+    answers.next = {Answer::No};
+    second->fileCommands()->checkCurrentOnDisk();
+    QCOMPARE(answers.asked.size(), std::size_t(1));
+    QCOMPARE(answers.asked[0].title, QString("Keep non existing file"));
+    QCOMPARE(tabNames(second->documentTabs()), QStringList({"new 1"}));
+}
+
+void TestDocuments::aBackupIsWrittenOnlyAfterAChange()
+{
+    const QString backup = path("backup");
+    Answers answers;
+    auto window = windowKeepingTabsIn(backup, answers);
+    auto *store = window->findChild<SessionStore *>();
+    QVERIFY(store != nullptr);
+    store->storeIfChanged();
+    QVERIFY(QFile::exists(QDir(backup).filePath("session.json")));  // the first tab was added: a change
+    QFile::remove(QDir(backup).filePath("session.json"));
+    store->storeIfChanged();
+    QVERIFY(!QFile::exists(QDir(backup).filePath("session.json")));
+    type(window->documentTabs()->current(), "x");
+    store->storeIfChanged();
+    QVERIFY(QFile::exists(QDir(backup).filePath("session.json")));
+    QCOMPARE(QDir(backup).entryList({"*.txt"}, QDir::Files).size(), 1);
+    answers.next = {Answer::No};
+    window->fileCommands()->close(window->documentTabs()->current());  // closed without saving
+    store->storeIfChanged();
+    QCOMPARE(QDir(backup).entryList({"*.txt"}, QDir::Files).size(), 0);  // its backup went with it
+}
+
+void TestDocuments::exitAsksWhenTheTabsCannotBeKept()
+{
+    writeFile(path("not-a-folder"), "a file where the folder should be");
+    Answers answers;
+    auto window = windowKeepingTabsIn(path("not-a-folder"), answers);
+    type(window->documentTabs()->current(), "unsaved");
+    answers.next = {Answer::Cancel};
+    QVERIFY(!closeWindow(window.get()));
+    QCOMPARE(answers.asked.size(), std::size_t(1));
+    QCOMPARE(answers.asked[0].title, QString("Save"));
+}
+
+void TestDocuments::tabsKeptBeforeDoNotReturnAfterExitAsked()
+{
+    const QString backup = path("backup");
+    Answers answers;
+    {
+        auto first = windowKeepingTabsIn(backup, answers);
+        type(first->documentTabs()->current(), "kept once");
+        QVERIFY(closeWindow(first.get()));
+    }
+    QVERIFY(QFile::exists(QDir(backup).filePath("session.json")));
+    {
+        auto second = windowKeepingTabsIn(backup, answers);
+        // The tab's backup cannot be written now: a folder stands where its file goes.
+        const QString backupFile = QDir(backup).filePath(second->documentTabs()->current()->backupName());
+        QVERIFY(QFile::remove(backupFile));
+        QVERIFY(QDir().mkdir(backupFile));
+        type(second->documentTabs()->current(), " more");
+        answers.next = {Answer::No};
+        QVERIFY(closeWindow(second.get()));
+        QCOMPARE(answers.asked.back().title, QString("Save"));
+    }
+    auto third = windowKeepingTabsIn(backup, answers);
+    QCOMPARE(tabNames(third->documentTabs()), QStringList({"new 1"}));
+    QVERIFY(!third->documentTabs()->current()->isUnsaved());
 }
 
 QTEST_MAIN(TestDocuments)

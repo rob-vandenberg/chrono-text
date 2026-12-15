@@ -25,9 +25,10 @@
 class QStackedWidget;
 
 // --- Version ------------------------------------------------------------
-// document_tabs.h 0.0.11
+// document_tabs.h 0.0.13
 
 // --- Version history ----------------------------------------------------
+// v0.0.13: The signal arrangementChanged
 // v0.0.11: Initial release
 
 namespace chrono_text {
@@ -63,6 +64,8 @@ signals:
     void currentChanged(chrono_text::Document *document);
     // The name, path, pin or unsaved state of a document changed.
     void documentChanged(chrono_text::Document *document);
+    // A tab was added, removed or moved.
+    void arrangementChanged();
     // The tab's close button was clicked.
     void closeRequested(chrono_text::Document *document);
 

@@ -1,0 +1,186 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+//
+// Chrono Text, a text editor for Linux.
+// Copyright (C) 2026 Rob Vandenberg <RobVandenberg64@gmail.com>
+//
+// This program is free software: you can redistribute it and/or modify it
+// under the terms of the GNU Affero General Public License version 3 as
+// published by the Free Software Foundation.
+//
+// This program is distributed in the hope that it will be useful, but
+// WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU Affero
+// General Public License for more details.
+//
+// You should have received a copy of the GNU Affero General Public License
+// along with this program. If not, see <https://www.gnu.org/licenses/>.
+
+
+#include "documents/session_store.h"
+
+#include "documents/document.h"
+#include "documents/document_file.h"
+#include "documents/document_tabs.h"
+
+#include <ScintillaEditBase.h>
+#include <Scintilla.h>
+
+#include <QDir>
+#include <QFileInfo>
+#include <QJsonArray>
+#include <QJsonDocument>
+#include <QJsonObject>
+
+// --- Version ------------------------------------------------------------
+// session_store.cpp 0.0.13
+
+// --- Version history ----------------------------------------------------
+// v0.0.13: Initial release
+
+namespace chrono_text {
+
+namespace {
+
+const QString listName = QStringLiteral("session.json");
+
+} // namespace
+
+SessionStore::SessionStore(DocumentTabs *tabs, const QString &folder, QObject *parent)
+    : QObject(parent)
+    , m_tabs(tabs)
+    , m_folder(folder)
+{
+    connect(m_tabs, &DocumentTabs::arrangementChanged, this, [this] {
+        m_changed = true;
+        for (Document *document : m_tabs->documents())
+            watch(document);
+    });
+    connect(m_tabs, &DocumentTabs::currentChanged, this, [this] { m_changed = true; });
+    connect(m_tabs, &DocumentTabs::documentChanged, this, [this] { m_changed = true; });
+    connect(&m_timer, &QTimer::timeout, this, &SessionStore::storeIfChanged);
+    m_timer.start(intervalMilliseconds);
+}
+
+void SessionStore::watch(Document *document)
+{
+    if (document->property("watched").toBool())
+        return;
+    document->setProperty("watched", true);
+    connect(document, &Document::edited, this, [this, document] {
+        m_edited.insert(document);
+        m_changed = true;
+    });
+    connect(document, &QObject::destroyed, this, [this, document] { m_edited.erase(document); });
+}
+
+bool SessionStore::restore()
+{
+    QByteArray listBytes;
+    if (!readWholeFile(QDir(m_folder).filePath(listName), listBytes))
+        return false;
+    const QJsonObject list = QJsonDocument::fromJson(listBytes).object();
+    const QJsonArray tabs = list.value(QStringLiteral("tabs")).toArray();
+    Document *current = nullptr;
+    for (qsizetype index = 0; index < tabs.size(); ++index) {
+        const QJsonObject tab = tabs[index].toObject();
+        const QString path = tab.value(QStringLiteral("path")).toString();
+        const bool unsaved = tab.value(QStringLiteral("unsaved")).toBool();
+        const QString backup = tab.value(QStringLiteral("backup")).toString();
+        Document *document = m_tabs->createDocument();
+        if (path.isEmpty())
+            document->setNewNumber(qMax(1, tab.value(QStringLiteral("new")).toInt()));
+        else
+            document->setPath(path);
+        QByteArray text;
+        const bool fromBackup = unsaved && !backup.isEmpty() && readWholeFile(QDir(m_folder).filePath(backup), text);
+        if (!fromBackup && !path.isEmpty())
+            readWholeFile(path, text);  // a file that is gone shows empty, and asks "Keep non existing file"
+        document->setTextFromFile(text);
+        if (!backup.isEmpty())
+            document->setBackupName(backup);
+        if (fromBackup) {
+            document->markUnsaved();
+            document->setKnownDiskState(tab.value(QStringLiteral("missing")).toBool(),
+                                        QDateTime::fromString(tab.value(QStringLiteral("modified")).toString(), Qt::ISODateWithMs),
+                                        tab.value(QStringLiteral("size")).toInteger(-1));
+        } else if (!path.isEmpty()) {
+            if (QFileInfo::exists(path))
+                document->rememberDiskState();
+            else
+                document->setKnownDiskState(false, {}, -1);  // so the tab asks whether to keep it
+        }
+        document->setPinned(tab.value(QStringLiteral("pinned")).toBool());
+        document->textArea()->send(SCI_GOTOPOS, static_cast<Scintilla::uptr_t>(tab.value(QStringLiteral("caret")).toInteger()));
+        m_tabs->append(document);
+        if (index == list.value(QStringLiteral("current")).toInt())
+            current = document;
+    }
+    if (current != nullptr)
+        m_tabs->setCurrent(current);
+    m_changed = false;
+    m_edited.clear();
+    return m_tabs->count() > 0;
+}
+
+bool SessionStore::storeNow()
+{
+    if (!QDir().mkpath(m_folder))
+        return false;
+    const QDir folder(m_folder);
+    QJsonArray tabs;
+    QStringList kept{listName};
+    int currentIndex = 0;
+    const std::vector<Document *> documents = m_tabs->documents();
+    for (std::size_t index = 0; index < documents.size(); ++index) {
+        Document *document = documents[index];
+        if (document == m_tabs->current())
+            currentIndex = static_cast<int>(index);
+        QJsonObject tab;
+        tab.insert(QStringLiteral("path"), document->path());
+        tab.insert(QStringLiteral("new"), document->newNumber());
+        tab.insert(QStringLiteral("pinned"), document->isPinned());
+        tab.insert(QStringLiteral("caret"), static_cast<qint64>(document->textArea()->send(SCI_GETCURRENTPOS)));
+        const bool unsaved = document->isUnsaved();
+        tab.insert(QStringLiteral("unsaved"), unsaved);
+        if (unsaved) {
+            const QString backup = document->backupName();
+            const QString backupPath = folder.filePath(backup);
+            if ((m_edited.count(document) != 0 || !QFileInfo::exists(backupPath))
+                && writeWholeFile(backupPath, document->bytes()) != WriteResult::Written)
+                return false;
+            tab.insert(QStringLiteral("backup"), backup);
+            tab.insert(QStringLiteral("missing"), document->knownMissing());
+            tab.insert(QStringLiteral("modified"), document->knownModified().toString(Qt::ISODateWithMs));
+            tab.insert(QStringLiteral("size"), document->knownSize());
+            kept.append(backup);
+        }
+        tabs.append(tab);
+    }
+    QJsonObject list;
+    list.insert(QStringLiteral("tabs"), tabs);
+    list.insert(QStringLiteral("current"), currentIndex);
+    if (writeWholeFile(folder.filePath(listName), QJsonDocument(list).toJson()) != WriteResult::Written)
+        return false;
+    // The backups of tabs closed or saved since are not needed any more.
+    for (const QString &name : folder.entryList({QStringLiteral("*.txt")}, QDir::Files)) {
+        if (!kept.contains(name))
+            QFile::remove(folder.filePath(name));
+    }
+    m_changed = false;
+    m_edited.clear();
+    return true;
+}
+
+void SessionStore::forget()
+{
+    m_timer.stop();
+    QFile::remove(QDir(m_folder).filePath(listName));
+}
+
+void SessionStore::storeIfChanged()
+{
+    if (m_changed)
+        storeNow();
+}
+
+} // namespace chrono_text

@@ -26,9 +26,10 @@ class ScintillaEditBase;
 class QWidget;
 
 // --- Version ------------------------------------------------------------
-// document.h 0.0.12
+// document.h 0.0.13
 
 // --- Version history ----------------------------------------------------
+// v0.0.13: A name for its backup, the known disk state to keep between starts, and the signal edited
 // v0.0.12: What the file on disk was when last read or written, to see changes by other programs
 // v0.0.11: Initial release
 
@@ -81,10 +82,22 @@ public:
     DiskState diskState() const;
     // The file on disk as it is now becomes the one known: after reading, writing, or the user's answer.
     void rememberDiskState();
+    // The disk state known, to keep it between starts.
+    bool knownMissing() const;
+    QDateTime knownModified() const;
+    qint64 knownSize() const;
+    void setKnownDiskState(bool missing, const QDateTime &modified, qint64 size);
+
+    // The name of this document's backup file: its own, for as long as it is open.
+    QString backupName() const;
+    // A document shown again at start keeps the backup file it had.
+    void setBackupName(const QString &name);
 
 signals:
     // The name, the path, the pin or the unsaved state changed.
     void stateChanged();
+    // Text was typed, deleted or replaced.
+    void edited();
 
 private:
     ScintillaEditBase *m_textArea;
@@ -95,6 +108,7 @@ private:
     bool m_knownMissing = false;
     QDateTime m_knownModified;
     qint64 m_knownSize = -1;
+    QString m_backupName;
 };
 
 } // namespace chrono_text

@@ -124,8 +124,13 @@ encodings come (step 2, stage 4), files are read and written as UTF-8.
 5. Each tab shows the file name ("&" as it is) with a state icon (read-only on disk, unsaved in red, saved in blue),
    a pin button and a close button. Tabs can be dragged to another place. The current tab carries a coloured bar on
    top; the others are dimmer.
-6. Exit asks about every unsaved document, as Close All does, and Cancel keeps the window open. (Stage 3 replaces
-   this with remembering the tabs, decision 12.)
+6. Exit does not ask (decision 12): the open tabs are kept, unsaved changes included, and the next start shows them
+   again in the same order, with the same current tab, pins and caret, and new files keep their "new <n>" names. A
+   copy of every tab with unsaved changes is written every 7 seconds when something changed, so a crash loses at
+   most those seconds; the files themselves are untouched until the user saves. A kept file that is gone at the next
+   start asks "Keep non existing file". When the tabs cannot be kept (a full disk, a folder that cannot be made),
+   Exit asks about every unsaved document as Close All does, and Cancel keeps the window open; once answered, the
+   tabs kept before are forgotten, so the next start begins with one new tab.
 7. The recent files list (02a section 8): the files closed most recently, newest first, at most 10, each once; an
    open file is never in it, and a file saved under a new name puts its old path in it. It is kept between starts.
    While it is not empty the File menu shows it just above Exit: the entries "&1: <path>" to "1&0: <path>", then

@@ -62,3 +62,8 @@ with the full path. Files are read and written as UTF-8 until the encodings come
 The recent files list in the File menu (with Restore Recent Closed File, Open All Recent Files and Empty Recent Files
 List), the questions for a file changed or deleted by another program, Reload from Disk, and the files given at start,
 also handed over by a second start.
+
+## 0.0.13 (15 December 2026)
+
+The open tabs and their unsaved changes are kept between starts (decision 12): Exit no longer asks, a backup is
+written every 7 seconds when something changed, and the next start shows every tab again.

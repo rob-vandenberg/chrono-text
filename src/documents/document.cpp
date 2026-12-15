@@ -24,11 +24,13 @@
 
 #include <QCoreApplication>
 #include <QFileInfo>
+#include <QUuid>
 
 // --- Version ------------------------------------------------------------
-// document.cpp 0.0.12
+// document.cpp 0.0.13
 
 // --- Version history ----------------------------------------------------
+// v0.0.13: Its backup name, the known disk state kept between starts, and the signal edited
 // v0.0.12: The file's state on disk
 // v0.0.11: Initial release
 
@@ -42,6 +44,10 @@ Document::Document(QWidget *areaParent, QObject *parent)
     m_textArea->send(SCI_SETEOLMODE, SC_EOL_LF);  // a new file has the system's line endings
     assignDefaultKeys(m_textArea);
     connect(m_textArea, &ScintillaEditBase::savePointChanged, this, [this] { emit stateChanged(); });
+    connect(m_textArea, &ScintillaEditBase::modified, this, [this](Scintilla::ModificationFlags type) {
+        if (Scintilla::FlagSet(type, Scintilla::ModificationFlags::InsertText | Scintilla::ModificationFlags::DeleteText))
+            emit edited();
+    });
 }
 
 Document::~Document()
@@ -175,6 +181,40 @@ void Document::rememberDiskState()
     m_knownMissing = !file.exists();
     m_knownModified = file.lastModified();
     m_knownSize = file.size();
+}
+
+bool Document::knownMissing() const
+{
+    return m_knownMissing;
+}
+
+QDateTime Document::knownModified() const
+{
+    return m_knownModified;
+}
+
+qint64 Document::knownSize() const
+{
+    return m_knownSize;
+}
+
+void Document::setKnownDiskState(bool missing, const QDateTime &modified, qint64 size)
+{
+    m_knownMissing = missing;
+    m_knownModified = modified;
+    m_knownSize = size;
+}
+
+QString Document::backupName() const
+{
+    if (m_backupName.isEmpty())
+        const_cast<Document *>(this)->m_backupName = QUuid::createUuid().toString(QUuid::WithoutBraces) + QStringLiteral(".txt");
+    return m_backupName;
+}
+
+void Document::setBackupName(const QString &name)
+{
+    m_backupName = name;
 }
 
 } // namespace chrono_text

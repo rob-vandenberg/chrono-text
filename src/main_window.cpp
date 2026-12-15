@@ -16,6 +16,7 @@
 #include "documents/questions.h"
 #include "documents/recent_files.h"
 #include "documents/recent_files_menu.h"
+#include "documents/session_store.h"
 
 #include <ScintillaEditBase.h>
 #include <Scintilla.h>
@@ -29,9 +30,10 @@
 #include <QTimer>
 
 // --- Version ------------------------------------------------------------
-// main_window.cpp 0.0.12
+// main_window.cpp 0.0.13
 
 // --- Version history ----------------------------------------------------
+// v0.0.13: The open tabs and unsaved changes are kept between starts; Exit does not ask
 // v0.0.12: The recent files list, Reload from Disk; the current file is checked on disk when its tab or the window
 //          becomes active
 // v0.0.11: The documents in tabs, the File menu's commands and the window title
@@ -42,7 +44,7 @@
 // v0.0.3: The text area gets the reference program's default keys
 // v0.0.2: Initial release
 
-MainWindow::MainWindow(QSettings *settings, QWidget *parent)
+MainWindow::MainWindow(QSettings *settings, const QString &backupFolder, QWidget *parent)
     : QMainWindow(parent)
     , m_settings(settings)
     , m_tabs(new chrono_text::DocumentTabs(this))
@@ -59,7 +61,11 @@ MainWindow::MainWindow(QSettings *settings, QWidget *parent)
             [this] { QTimer::singleShot(0, m_files, &chrono_text::FileCommands::checkCurrentOnDisk); });
     connect(m_files, &chrono_text::FileCommands::fileClosed, m_recent, &chrono_text::RecentFiles::add);
     connect(m_files, &chrono_text::FileCommands::fileOpened, m_recent, &chrono_text::RecentFiles::remove);
-    m_files->newFile();
+    // The tabs of the last time, unsaved changes included (decision 12); else one new tab.
+    if (!backupFolder.isEmpty())
+        m_session = new chrono_text::SessionStore(m_tabs, backupFolder, this);
+    if (m_session == nullptr || !m_session->restore())
+        m_files->newFile();
 
     for (const MenuDefinition *definition : {&fileMenu(), &editMenu(), &searchMenu(), &viewMenu(), &encodingMenu(), &helpMenu()}) {
         for (const auto &[command, action] : addMenu(menuBar(), *definition)) {
@@ -137,10 +143,17 @@ void MainWindow::showTitle()
 
 void MainWindow::closeEvent(QCloseEvent *event)
 {
-    if (m_files->closeForExit())
+    // Kept for the next start, nothing is asked; when they cannot be kept, the unsaved work is asked about instead.
+    if (m_session != nullptr && m_session->storeNow()) {
         event->accept();
-    else
+    } else if (m_files->closeForExit()) {
+        // The user has answered for every tab; the tabs kept before must not come back at the next start.
+        if (m_session != nullptr)
+            m_session->forget();
+        event->accept();
+    } else {
         event->ignore();
+    }
 }
 
 QAction *MainWindow::actionFor(Command command) const

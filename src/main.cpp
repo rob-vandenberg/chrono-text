@@ -9,11 +9,13 @@
 
 #include <QApplication>
 #include <QSettings>
+#include <QStandardPaths>
 
 // --- Version ------------------------------------------------------------
-// main.cpp 0.0.12
+// main.cpp 0.0.13
 
 // --- Version history ----------------------------------------------------
+// v0.0.13: The open tabs are kept in the person's data folder between starts
 // v0.0.12: The files given at start open in tabs; a later start hands its files to the running window
 // v0.0.8: The window keeps the About box's place in the settings
 // v0.0.7: One Chrono Text per person; the main window keeps its size and place
@@ -41,7 +43,9 @@ int main(int argc, char *argv[])
     chrono_text::Appearance appearance(settings, themeAsked(arguments));
     showLanguage(appearance.language());
 
-    MainWindow window(&settings);
+    // The open tabs and their unsaved changes between starts (decision 12).
+    MainWindow window(&settings, QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation)
+                                     + QStringLiteral("/chrono-text/backup"));
     QObject::connect(&single, &chrono_text::SingleInstance::openRequested, &window,
                      [&window](const QStringList &files) { window.fileCommands()->openPaths(files); });
     QObject::connect(&single, &chrono_text::SingleInstance::showRequested, &window, &MainWindow::comeToFront);
