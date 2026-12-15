@@ -21,14 +21,15 @@
 
 
 // --- Version ------------------------------------------------------------
-// completion_page.h 0.1.43
+// completion_page.h 0.1.44
 
 // --- Version history ----------------------------------------------------
+// v0.1.44: The name Auto-Completion
 // v0.1.43: Initial release
 
 namespace chrono_text {
 
-// Editing › Completion. None of its functions exists yet, so every setting is grey.
+// Editing › Auto-Completion. None of its functions exists yet, so every setting is grey.
 class CompletionPage : public SettingsPage
 {
     Q_OBJECT

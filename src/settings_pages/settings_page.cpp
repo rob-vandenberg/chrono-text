@@ -26,6 +26,7 @@
 #include <QCheckBox>
 #include <QComboBox>
 #include <QEvent>
+#include <QGridLayout>
 #include <QLabel>
 #include <QLineEdit>
 #include <QRadioButton>
@@ -34,9 +35,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// settings_page.cpp 0.1.43
+// settings_page.cpp 0.1.44
 
 // --- Version history ----------------------------------------------------
+// v0.1.44: pairs()
 // v0.1.43: Restore Defaults is grey on a page that is grey as a whole; labelled round buttons count as a field
 // v0.0.42: Labelled fields of a group start at the same place
 // v0.0.40: Initial release
@@ -48,6 +50,8 @@ namespace {
 constexpr int indentation = 22;     // at 100%: where the words of the tick box above start
 constexpr int betweenParts = 6;     // a label, its control and the unit
 constexpr int betweenChoices = 14;  // round buttons in one row
+constexpr int betweenColumns = 12;
+constexpr int signWidth = 40;       // a field for one character
 
 QString shown(const char *text)
 {
@@ -111,12 +115,18 @@ QBoxLayout *SettingsPage::row(QBoxLayout *group, Place place)
     return inside;
 }
 
-QLabel *SettingsPage::addLabel(QBoxLayout *row, const char *text)
+QLabel *SettingsPage::label(const char *text)
 {
     auto *label = new QLabel;
     follow(text, [label](const QString &words) { label->setText(words); });
-    row->addWidget(label);
     return label;
+}
+
+QLabel *SettingsPage::addLabel(QBoxLayout *row, const char *text)
+{
+    QLabel *added = label(text);
+    row->addWidget(added);
+    return added;
 }
 
 void SettingsPage::addFieldLabel(QBoxLayout *group, QBoxLayout *row, const char *text, Place place)
@@ -242,6 +252,34 @@ QLineEdit *SettingsPage::field(QBoxLayout *group, const char *label, Place place
     inside->addWidget(edit);
     inside->addStretch(1);
     return edit;
+}
+
+void SettingsPage::pairs(QBoxLayout *group, const char *openHeading, const char *closeHeading, const std::vector<const char *> &labels)
+{
+    constexpr int openColumn = 1;
+    constexpr int closeColumn = 2;
+    auto *widget = new QWidget;
+    auto *grid = new QGridLayout(widget);
+    grid->setContentsMargins(0, 0, 0, 0);
+    grid->setColumnStretch(closeColumn + 1, 1);
+    whenScaled(widget, [grid] {
+        grid->setHorizontalSpacing(scaledSize(betweenColumns));
+        grid->setVerticalSpacing(scaledSize(betweenParts));
+    });
+    grid->addWidget(label(openHeading), 0, openColumn);
+    grid->addWidget(label(closeHeading), 0, closeColumn);
+    int row = 0;
+    for (const char *text : labels) {
+        ++row;
+        grid->addWidget(label(text), row, 0);
+        for (const int column : {openColumn, closeColumn}) {
+            auto *edit = new QLineEdit;
+            edit->setMaxLength(1);
+            setScaledFixedWidth(edit, signWidth);
+            grid->addWidget(edit, row, column, Qt::AlignLeft);
+        }
+    }
+    group->addWidget(widget);
 }
 
 void SettingsPage::setUsable(QWidget *control, bool isUsable)

@@ -48,9 +48,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_settings_editing.cpp 0.1.43
+// test_settings_editing.cpp 0.1.44
 
 // --- Version history ----------------------------------------------------
+// v0.1.44: The name Auto-Completion; the matched pairs
 // v0.1.43: Initial release
 
 using namespace chrono_text;
@@ -143,7 +144,7 @@ void TestSettingsEditing::endProgram()
 
 void TestSettingsEditing::thePagesStandUnderEditing()
 {
-    const QStringList titles{"Editing", "Typing and selecting", "Indentation", "Completion", "Keyboard shortcuts"};
+    const QStringList titles{"Editing", "Typing and selecting", "Indentation", "Auto-Completion", "Keyboard shortcuts"};
     for (int page = 0; page < titles.size(); ++page)
         QCOMPARE(m_preferences->window()->section(8 + page)->title(), titles[page]);
     m_preferences->window()->setCurrentSection(8);  // has no page of its own
@@ -318,8 +319,17 @@ void TestSettingsEditing::greySettingsChangeAndKeepNothing()
     QCOMPARE(greyBoxes(10), 3 + 3);  // automatic indent, and the values of a language that uses the general ones
     CSettingsSection *completion = m_preferences->window()->section(11);
     QCOMPARE(greyBoxes(11), completion->findChildren<QAbstractButton *>().size());
-    for (const QLineEdit *field : completion->findChildren<QLineEdit *>())
+    QList<const QLineEdit *> pairs;
+    for (const QLineEdit *field : completion->findChildren<QLineEdit *>()) {
         QVERIFY(!field->isEnabled());
+        if (qobject_cast<QSpinBox *>(field->parentWidget()) == nullptr)
+            pairs << field;
+    }
+    QCOMPARE(pairs.size(), 6);
+    for (const QLineEdit *field : pairs) {
+        QVERIFY(field->text().isEmpty());
+        QCOMPARE(field->maxLength(), 1);
+    }
     QVERIFY(!completion->hasChanges());
     QPushButton *restore = m_preferences->window()->restoreDefaultsButton();
     for (const auto &[page, isUsable] : {std::pair(9, true), std::pair(10, true), std::pair(11, false), std::pair(13, true)}) {
@@ -342,6 +352,24 @@ void TestSettingsEditing::theFieldsOfAGroupStartAtTheSamePlace()
         QCoreApplication::processEvents();
         for (const IndentationPage::Controls &controls : {indentation()->general(), indentation()->ofLanguage()})
             QCOMPARE(left(controls.kind->button(0), indentation()), left(controls.size, indentation()));
+        // The matched pairs: each column under its heading.
+        m_preferences->window()->setCurrentSection(11);
+        QCoreApplication::processEvents();
+        QCoreApplication::processEvents();
+        const QWidget *page = m_preferences->window()->section(11);
+        QList<int> columns;
+        for (const char *heading : {"Open", "Close"}) {
+            for (const QLabel *label : page->findChildren<QLabel *>()) {
+                if (label->text() == heading)
+                    columns << left(label, page);
+            }
+        }
+        QCOMPARE(columns.size(), 2);
+        int index = 0;
+        for (const QLineEdit *field : page->findChildren<QLineEdit *>()) {
+            if (qobject_cast<QSpinBox *>(field->parentWidget()) == nullptr)
+                QCOMPARE(left(field, page), columns[index++ % 2]);
+        }
     }
 }
 

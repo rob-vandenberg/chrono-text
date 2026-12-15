@@ -35,9 +35,10 @@ class QLineEdit;
 class QSpinBox;
 
 // --- Version ------------------------------------------------------------
-// settings_page.h 0.1.43
+// settings_page.h 0.1.44
 
 // --- Version history ----------------------------------------------------
+// v0.1.44: pairs()
 // v0.1.43: Restore Defaults is grey on a page that is grey as a whole; labelled round buttons count as a field
 // v0.0.42: Labelled fields of a group start at the same place
 // v0.0.40: Initial release
@@ -74,6 +75,8 @@ protected:
     QSpinBox *number(QBoxLayout *group, const char *label, const char *unit, int least, int most, int value, Place place = Place::Normal);
     QComboBox *list(QBoxLayout *group, const char *label, const std::vector<const char *> &texts, int chosen, const char *unit = nullptr);
     QLineEdit *field(QBoxLayout *group, const char *label, Place place = Place::Normal, int width = 200);
+    // Rows of two fields for one character each, in two columns under their headings, with the labels at the left.
+    void pairs(QBoxLayout *group, const char *openHeading, const char *closeHeading, const std::vector<const char *> &labels);
     // Greys the whole row of a control: its label and unit too.
     static void setUsable(QWidget *control, bool isUsable);
     static void setUsable(QButtonGroup *choice, bool isUsable);
@@ -85,6 +88,7 @@ protected:
 
 private:
     QBoxLayout *row(QBoxLayout *group, Place place);
+    QLabel *label(const char *text);
     QLabel *addLabel(QBoxLayout *row, const char *text);
     // The label of a field: the fields of one group start at the same place, whatever the language.
     void addFieldLabel(QBoxLayout *group, QBoxLayout *row, const char *text, Place place);

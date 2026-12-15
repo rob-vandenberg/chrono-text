@@ -21,18 +21,18 @@
 
 
 // --- Version ------------------------------------------------------------
-// completion_page.cpp 0.1.43
+// completion_page.cpp 0.1.44
 
 // --- Version history ----------------------------------------------------
+// v0.1.44: The name Auto-Completion; matched pairs with an opening and a closing character
 // v0.1.43: Initial release
 
 namespace chrono_text {
 
 CompletionPage::CompletionPage()
-    : SettingsPage(QT_TRANSLATE_NOOP("Settings", "Completion"), {QStringLiteral("Auto-Completion")})
+    : SettingsPage(QT_TRANSLATE_NOOP("Settings", "Auto-Completion"))
 {
     constexpr int mostCharacters = 9;
-    constexpr int pairWidth = 60;
     QVBoxLayout *typing = group(QT_TRANSLATE_NOOP("Settings", "While typing"));
     tick(typing, QT_TRANSLATE_NOOP("Settings", "Suggest words"), true);
     shortChoice(typing, QT_TRANSLATE_NOOP("Settings", "Suggest:"),
@@ -48,9 +48,9 @@ CompletionPage::CompletionPage()
     for (const char *sign : {"(", "[", "{", "\"", "'"})
         tick(closing, sign);
     tick(closing, QT_TRANSLATE_NOOP("Settings", "html/xml tags"));
-    for (const char *pair : {QT_TRANSLATE_NOOP("Settings", "Own pair 1:"), QT_TRANSLATE_NOOP("Settings", "Own pair 2:"),
-                             QT_TRANSLATE_NOOP("Settings", "Own pair 3:")})
-        field(closing, pair, Place::Normal, pairWidth);
+    pairs(closing, QT_TRANSLATE_NOOP("Settings", "Open"), QT_TRANSLATE_NOOP("Settings", "Close"),
+          {QT_TRANSLATE_NOOP("Settings", "Matched pair 1:"), QT_TRANSLATE_NOOP("Settings", "Matched pair 2:"),
+           QT_TRANSLATE_NOOP("Settings", "Matched pair 3:")});
     comesLater(typing);
     comesLater(closing);
 }

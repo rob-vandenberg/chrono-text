@@ -48,9 +48,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_settings_keys.cpp 0.1.43
+// test_settings_keys.cpp 0.1.44
 
 // --- Version history ----------------------------------------------------
+// v0.1.44: The name Auto-Completion
 // v0.1.43: The section Editing
 // v0.0.40: Appearance has sub-sections
 // v0.0.37: The UI scaling keys in the Settings window; the place of the page
@@ -209,7 +210,7 @@ QStringList TestSettingsKeys::rows() const
 void TestSettingsKeys::theSubSectionsStandInTheirOrder()
 {
     // Not Search: none of its commands works yet.
-    QCOMPARE(rows(), QStringList({"General", "Localization", "Appearance", "Colors", "Caret and lines", "Margins", "Highlighting", "Special characters", "Editing", "Typing and selecting", "Indentation", "Completion", "Keyboard shortcuts", "File", "Edit", "View", "Encoding", "Language",
+    QCOMPARE(rows(), QStringList({"General", "Localization", "Appearance", "Colors", "Caret and lines", "Margins", "Highlighting", "Special characters", "Editing", "Typing and selecting", "Indentation", "Auto-Completion", "Keyboard shortcuts", "File", "Edit", "View", "Encoding", "Language",
                                   "Text area", "Settings", "Other"}));
     m_window->setCurrentSection(12);
     QCOMPARE(m_window->section(m_window->currentSection())->title(), QString("File"));

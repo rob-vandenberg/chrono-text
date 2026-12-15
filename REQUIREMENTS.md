@@ -367,7 +367,7 @@ to 4), and the owner's decisions.
    7. Tab goes from the search field to the sidebar, the fields of the open section as they stand on the screen, and the
       buttons at the bottom; Shift+Tab goes back.
 11. Editing, between Appearance and Keyboard shortcuts: what typing, selecting and copying do. Its sub-sections are Typing
-   and selecting, Indentation and Completion; Editing itself has no page. The rules of item 7 for grey and indented settings,
+   and selecting, Indentation and Auto-Completion; Editing itself has no page. The rules of item 7 for grey and indented settings,
    labelled fields and the mouse wheel hold here too. A change works in every open tab at once and never changes a text.
    1. Typing and selecting. Ctrl+click adds a caret (on); off, it is a plain click. A column selection becomes several carets
       (on); off, the keys that would do so leave one caret. The caret may go past the end of a line (off). Scroll past the last line (on).
@@ -379,7 +379,8 @@ to 4), and the owner's decisions.
       indent (off). Per language: a list of the languages, in which each uses the general values or its own; Python and YAML
       start with their own 4 spaces, as `langs.xml` gives them. Behind the name of a language with its own values stands what
       they are: "Python (spaces, 4)". Grey: Automatic indent.
-   3. Completion: grey as a whole.
+   3. Auto-Completion: grey as a whole. Its three matched pairs each have two fields for one character, in the columns Open
+      and Close.
    4. Columns and several carets keep working with every combination of these settings.
 
 ### Keys of the text area

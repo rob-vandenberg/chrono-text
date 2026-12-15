@@ -224,3 +224,8 @@ width" without a label, and labelled fields under one another start at the same 
 Settings has the section Editing: carets, scrolling, copying a whole line, dragging, the characters of a word, and the
 indentation, general and per language. A tab is 4 wide instead of 8. The numbers in the status bar follow Localization, and
 the lines between its sections are stronger. Restore Defaults is grey on a page that is grey as a whole.
+
+## 0.1.44 (15 December 2026)
+
+The page Completion of Settings › Editing is named Auto-Completion, and its matched pairs have a field for the opening and
+one for the closing character.
