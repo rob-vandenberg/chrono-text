@@ -160,6 +160,15 @@ From the reading chat's description `02a-files-and-tabs.md` (sections 1 to 11) a
     Undo Ability Warning". "Convert to" keeps the characters and writes them in the new encoding at the next save.
 12. Line endings (02a section 11): the first line ending in the file decides what Enter inserts (Windows CR LF,
     Macintosh CR, Unix LF); a file without one, and a new file, gets Unix (LF). Mixed line endings stay as they are.
+13. The status bar (02a section 12) shows six fields for the current tab, left to right: the language's long name
+    ("Normal text file" until the languages come), "length: <n>    lines: <n>" (the length in bytes of the text as
+    UTF-8), "Ln: <n>    Col: <n>    Pos: <n>" (Col counts a tab as the columns it takes; Pos is the byte position plus
+    1), the line endings ("Windows (CR LF)", "Unix (LF)" or "Macintosh (CR)"), the encoding, and "INS" or "OVR"
+    (Insert switches it). With a selection Pos becomes "Sel: <characters> | <lines>"; a column selection shows
+    "Sel: <rows>x<widest row>" with " = <characters>" when every row is as long, else " -> <characters>"; several
+    selections show "Sel <count> : <characters> | <lines>", with "..." for the lines above 99 selections. Numbers have
+    the system's thousands separators. The fixed fields are 220, 260, 110, 120 and 45 pixels wide at 100%, scaled;
+    the language field takes the rest.
 
 ### Keys of the text area
 

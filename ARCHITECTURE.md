@@ -61,3 +61,5 @@ C++20, Qt 6 Widgets, built with CMake.
     library uchardet (pkg-config; the packages depend on it); `encoding_commands.*` and `encoding_menu.*` give the
     Encoding menu its commands and radio mark. The menu builder keeps each item's untranslated text as its data, so
     such parts find their items.
+19. `src/documents/document_status_bar.*` fills the main window's status bar from the current tab: it follows the
+    text area's update and modification notices, and watches the Insert key for the typing mode.

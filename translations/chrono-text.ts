@@ -1968,7 +1968,7 @@
 <context>
     <name>chrono_text::EncodingCommands</name>
     <message>
-        <location filename="../src/documents/encoding_commands.cpp" line="+93"/>
+        <location filename="../src/documents/encoding_commands.cpp" line="+103"/>
         <source>You should save the current modification.
 All the saved modifications cannot be undone.
 
@@ -2041,19 +2041,19 @@ Folder &quot;%2&quot; doesn&apos;t exist.</source>
         <location line="+67"/>
         <location line="+27"/>
         <location line="+179"/>
-        <location line="+51"/>
+        <location line="+52"/>
         <source>ERROR</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-324"/>
+        <location line="-325"/>
         <location line="+273"/>
-        <location line="+51"/>
+        <location line="+52"/>
         <source>Cannot open file &quot;%1&quot;.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-302"/>
+        <location line="-303"/>
         <location line="+4"/>
         <source>Save failed</source>
         <translation type="unfinished"></translation>
@@ -2129,7 +2129,7 @@ Do you want to reload it?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+35"/>
+        <location line="+36"/>
         <source>Keep non existing file</source>
         <translation type="unfinished"></translation>
     </message>

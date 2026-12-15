@@ -1953,7 +1953,7 @@ msgctxt "Questions|"
 msgid "N&o to all"
 msgstr ""
 
-#: ../src/documents/encoding_commands.cpp:93
+#: ../src/documents/encoding_commands.cpp:103
 msgctxt "chrono_text::EncodingCommands|"
 msgid ""
 "You should save the current modification.\n"
@@ -1962,22 +1962,22 @@ msgid ""
 "Continue?"
 msgstr ""
 
-#: ../src/documents/encoding_commands.cpp:97
+#: ../src/documents/encoding_commands.cpp:107
 msgctxt "chrono_text::EncodingCommands|"
 msgid "Save Current Modification"
 msgstr ""
 
-#: ../src/documents/encoding_commands.cpp:101
+#: ../src/documents/encoding_commands.cpp:111
 msgctxt "chrono_text::EncodingCommands|"
 msgid "Lose Undo Ability Warning"
 msgstr ""
 
-#: ../src/documents/encoding_commands.cpp:108
+#: ../src/documents/encoding_commands.cpp:118
 msgctxt "chrono_text::EncodingCommands|"
 msgid "ERROR"
 msgstr ""
 
-#: ../src/documents/encoding_commands.cpp:109
+#: ../src/documents/encoding_commands.cpp:119
 #, qt-format
 msgctxt "chrono_text::EncodingCommands|"
 msgid "Cannot open file \"%1\"."
@@ -2031,14 +2031,14 @@ msgstr ""
 #: ../src/documents/file_commands.cpp:260
 #: ../src/documents/file_commands.cpp:287
 #: ../src/documents/file_commands.cpp:466
-#: ../src/documents/file_commands.cpp:517
+#: ../src/documents/file_commands.cpp:518
 msgctxt "chrono_text::FileCommands|"
 msgid "ERROR"
 msgstr ""
 
 #: ../src/documents/file_commands.cpp:193
 #: ../src/documents/file_commands.cpp:466
-#: ../src/documents/file_commands.cpp:517
+#: ../src/documents/file_commands.cpp:518
 #, qt-format
 msgctxt "chrono_text::FileCommands|"
 msgid "Cannot open file \"%1\"."
@@ -2129,12 +2129,12 @@ msgid ""
 "Do you want to reload it?"
 msgstr ""
 
-#: ../src/documents/file_commands.cpp:487
+#: ../src/documents/file_commands.cpp:488
 msgctxt "chrono_text::FileCommands|"
 msgid "Keep non existing file"
 msgstr ""
 
-#: ../src/documents/file_commands.cpp:488
+#: ../src/documents/file_commands.cpp:489
 #, qt-format
 msgctxt "chrono_text::FileCommands|"
 msgid ""

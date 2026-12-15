@@ -1,10 +1,11 @@
 cmake_minimum_required(VERSION 3.16)
-project(chrono-text VERSION 0.0.14 LANGUAGES CXX)
+project(chrono-text VERSION 0.0.15 LANGUAGES CXX)
 
 # --- Version ------------------------------------------------------------
-# CMakeLists.txt 0.0.14
+# CMakeLists.txt 0.0.15
 
 # --- Version history ----------------------------------------------------
+# v0.0.15: The status bar
 # v0.0.14: The encodings, with uchardet from the system (pkg-config)
 # v0.0.13: The session store
 # v0.0.12: The recent files list
@@ -77,6 +78,7 @@ add_library(chrono_text_core STATIC
     src/documents/encoding_detection.cpp
     src/documents/encoding_commands.cpp
     src/documents/encoding_menu.cpp
+    src/documents/document_status_bar.cpp
     src/menus/file_menu.cpp
     src/menus/edit_menu.cpp
     src/menus/search_menu.cpp
@@ -158,3 +160,9 @@ target_compile_options(test_encodings PRIVATE -Wall -Wextra -Wpedantic)
 target_link_libraries(test_encodings PRIVATE chrono_text_core Qt6::Test)
 add_test(NAME test_encodings COMMAND test_encodings)
 set_tests_properties(test_encodings PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+
+add_executable(test_status_bar tests/test_status_bar.cpp)
+target_compile_options(test_status_bar PRIVATE -Wall -Wextra -Wpedantic)
+target_link_libraries(test_status_bar PRIVATE chrono_text_core Qt6::Test)
+add_test(NAME test_status_bar COMMAND test_status_bar)
+set_tests_properties(test_status_bar PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")

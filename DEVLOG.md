@@ -73,3 +73,8 @@ written every 7 seconds when something changed, and the next start shows every t
 Encodings: files are read in the encoding found (BOM, declaration, valid UTF-8, uchardet, UTF-16 LE, ANSI as
 Windows-1252) and saved in it; the Encoding menu works, with its radio mark, the reading again in a character set and
 the Convert to items; Enter inserts the file's own line ending. The packages depend on the system's uchardet.
+
+## 0.0.15 (15 December 2026)
+
+The status bar: the language, the length and lines, the position or selection, the line endings, the encoding, and
+INS or OVR, for the current tab.
