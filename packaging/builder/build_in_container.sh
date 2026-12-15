@@ -6,9 +6,10 @@
 # Copyright (C) 2026 Rob Vandenberg
 #
 # --- Version ------------------------------------------------------------
-# build_in_container.sh 0.0.6
+# build_in_container.sh 0.0.18
 #
 # --- Version history ----------------------------------------------------
+# v0.0.18: The data folder with langs.xml, which the program carries inside itself
 # v0.0.6: The fonts, which the program carries inside itself, and their licence beside it
 # v0.0.5: The translations go into the build
 # v0.0.4: Initial release
@@ -35,7 +36,7 @@ stop() {
 # Only what a build needs is copied in, never the whole folder: of Scintilla and Lexilla only their code and licence.
 rm -rf /work
 mkdir -p /work
-tar -C /src -cf - CMakeLists.txt LICENSE cmake src art fonts packaging translations \
+tar -C /src -cf - CMakeLists.txt LICENSE cmake src art data fonts packaging translations \
     third_party/scintilla/License.txt third_party/scintilla/include third_party/scintilla/src \
     third_party/scintilla/qt/ScintillaEditBase \
     third_party/lexilla/License.txt third_party/lexilla/include third_party/lexilla/src third_party/lexilla/lexlib \

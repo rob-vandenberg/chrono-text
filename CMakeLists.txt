@@ -1,10 +1,11 @@
 cmake_minimum_required(VERSION 3.16)
-project(chrono-text VERSION 0.0.17 LANGUAGES CXX)
+project(chrono-text VERSION 0.0.18 LANGUAGES CXX)
 
 # --- Version ------------------------------------------------------------
-# CMakeLists.txt 0.0.17
+# CMakeLists.txt 0.0.18
 
 # --- Version history ----------------------------------------------------
+# v0.0.18: The container build copies data/
 # v0.0.17: An opened file replaces a lone unchanged new tab
 # v0.0.16: The languages and the shipped langs.xml
 # v0.0.15: The status bar

@@ -89,3 +89,7 @@ language's long name in the status bar, and the choice kept through Save As and 
 
 An opened file takes the place of a lone unchanged new tab, as the reference program does (the corrected description
 02a section 2.10).
+
+## 0.0.18 (15 December 2026)
+
+The packages build again: the container build copies the `data` folder with `langs.xml`.
