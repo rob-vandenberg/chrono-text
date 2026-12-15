@@ -15,9 +15,10 @@
 #include <QtTest>
 
 // --- Version ------------------------------------------------------------
-// test_main_window.cpp 0.0.12
+// test_main_window.cpp 0.0.14
 
 // --- Version history ----------------------------------------------------
+// v0.0.14: Every item of the Encoding menu is enabled
 // v0.0.12: Reload from Disk is enabled
 // v0.0.11: The title of the first tab; the File menu's working items are enabled
 // v0.0.9: The About box's licence is the shared file: Linux line endings, one line per paragraph
@@ -244,7 +245,18 @@ void TestMainWindow::onlyTheWorkingItemsAreEnabled()
                                    "&Close", "Clos&e All", "Close All but Active Document",
                                    "Close All but Pinned Documents", "Close All to the Left", "Close All to the Right",
                                    "Close All Unchanged", "Re&load from Disk"};
-    QCOMPARE(enabled, working);
+    // Every item of the Encoding menu works.
+    QSet<QString> encodingItems;
+    for (QAction *top : topMenus(window)) {
+        if (top->text() == "E&ncoding") {
+            QList<QAction *> items;
+            collectItems({top}, items);
+            for (QAction *item : items)
+                encodingItems << item->text();
+        }
+    }
+    QVERIFY(encodingItems.contains("Windows-1252"));
+    QCOMPARE(enabled, working + encodingItems);
 }
 
 void TestMainWindow::exitClosesTheWindow()

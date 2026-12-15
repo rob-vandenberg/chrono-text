@@ -67,3 +67,9 @@ also handed over by a second start.
 
 The open tabs and their unsaved changes are kept between starts (decision 12): Exit no longer asks, a backup is
 written every 7 seconds when something changed, and the next start shows every tab again.
+
+## 0.0.14 (15 December 2026)
+
+Encodings: files are read in the encoding found (BOM, declaration, valid UTF-8, uchardet, UTF-16 LE, ANSI as
+Windows-1252) and saved in it; the Encoding menu works, with its radio mark, the reading again in a character set and
+the Convert to items; Enter inserts the file's own line ending. The packages depend on the system's uchardet.

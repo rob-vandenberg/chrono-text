@@ -1,10 +1,11 @@
 cmake_minimum_required(VERSION 3.16)
-project(chrono-text VERSION 0.0.13 LANGUAGES CXX)
+project(chrono-text VERSION 0.0.14 LANGUAGES CXX)
 
 # --- Version ------------------------------------------------------------
-# CMakeLists.txt 0.0.13
+# CMakeLists.txt 0.0.14
 
 # --- Version history ----------------------------------------------------
+# v0.0.14: The encodings, with uchardet from the system (pkg-config)
 # v0.0.13: The session store
 # v0.0.12: The recent files list
 # v0.0.11: The documents in tabs and the File menu's commands, with their test
@@ -33,6 +34,9 @@ endif()
 include(cmake/scintilla.cmake)
 include(cmake/lexilla.cmake)
 include(cmake/translations.cmake)
+# uchardet recognises a file's character set (decision 13); the system's own library
+find_package(PkgConfig REQUIRED)
+pkg_check_modules(UCHARDET REQUIRED IMPORTED_TARGET uchardet)
 
 # The program's own code, shared by the program and its tests
 add_library(chrono_text_core STATIC
@@ -69,6 +73,10 @@ add_library(chrono_text_core STATIC
     src/documents/recent_files.cpp
     src/documents/recent_files_menu.cpp
     src/documents/session_store.cpp
+    src/documents/encodings.cpp
+    src/documents/encoding_detection.cpp
+    src/documents/encoding_commands.cpp
+    src/documents/encoding_menu.cpp
     src/menus/file_menu.cpp
     src/menus/edit_menu.cpp
     src/menus/search_menu.cpp
@@ -79,7 +87,7 @@ add_library(chrono_text_core STATIC
 target_include_directories(chrono_text_core PUBLIC src)
 target_compile_definitions(chrono_text_core PUBLIC CHRONO_TEXT_VERSION="${PROJECT_VERSION}")
 target_compile_options(chrono_text_core PRIVATE -Wall -Wextra -Wpedantic)
-target_link_libraries(chrono_text_core PUBLIC Qt6::Widgets Qt6::Svg Qt6::Network scintilla_qt lexilla)
+target_link_libraries(chrono_text_core PUBLIC Qt6::Widgets Qt6::Svg Qt6::Network scintilla_qt lexilla PkgConfig::UCHARDET)
 # The application icon: its one source is art/chrono-text.svg (G-51)
 qt_add_resources(chrono_text_core "icon" PREFIX "/" BASE art FILES art/chrono-text.svg)
 # The program's own icons in both themes (application-requirements.md, section 9.4), and its fonts (section 14)
@@ -144,3 +152,9 @@ target_compile_options(test_documents PRIVATE -Wall -Wextra -Wpedantic)
 target_link_libraries(test_documents PRIVATE chrono_text_core Qt6::Test)
 add_test(NAME test_documents COMMAND test_documents)
 set_tests_properties(test_documents PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+
+add_executable(test_encodings tests/test_encodings.cpp)
+target_compile_options(test_encodings PRIVATE -Wall -Wextra -Wpedantic)
+target_link_libraries(test_encodings PRIVATE chrono_text_core Qt6::Test)
+add_test(NAME test_encodings COMMAND test_encodings)
+set_tests_properties(test_encodings PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")

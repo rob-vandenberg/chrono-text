@@ -26,9 +26,10 @@ class ScintillaEditBase;
 class QWidget;
 
 // --- Version ------------------------------------------------------------
-// document.h 0.0.13
+// document.h 0.0.14
 
 // --- Version history ----------------------------------------------------
+// v0.0.14: Its encoding and its line ending
 // v0.0.13: A name for its backup, the known disk state to keep between starts, and the signal edited
 // v0.0.12: What the file on disk was when last read or written, to see changes by other programs
 // v0.0.11: Initial release
@@ -77,6 +78,12 @@ public:
     // After a save: the text equals the file.
     void markSaved();
 
+    // How the file's bytes are read and written (see encodings.h); a new file is UTF-8.
+    QString encoding() const;
+    void setEncoding(const QString &encoding);
+    // What Enter inserts: SC_EOL_CRLF, SC_EOL_CR or SC_EOL_LF.
+    int lineEnding() const;
+
     // How the file on disk stands against when it was last read or written here.
     enum class DiskState { Same, Changed, Missing };
     DiskState diskState() const;
@@ -109,6 +116,7 @@ private:
     QDateTime m_knownModified;
     qint64 m_knownSize = -1;
     QString m_backupName;
+    QString m_encoding = QStringLiteral("UTF-8");
 };
 
 } // namespace chrono_text

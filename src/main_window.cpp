@@ -17,6 +17,8 @@
 #include "documents/recent_files.h"
 #include "documents/recent_files_menu.h"
 #include "documents/session_store.h"
+#include "documents/encoding_commands.h"
+#include "documents/encoding_menu.h"
 
 #include <ScintillaEditBase.h>
 #include <Scintilla.h>
@@ -30,9 +32,10 @@
 #include <QTimer>
 
 // --- Version ------------------------------------------------------------
-// main_window.cpp 0.0.13
+// main_window.cpp 0.0.14
 
 // --- Version history ----------------------------------------------------
+// v0.0.14: The Encoding menu works
 // v0.0.13: The open tabs and unsaved changes are kept between starts; Exit does not ask
 // v0.0.12: The recent files list, Reload from Disk; the current file is checked on disk when its tab or the window
 //          becomes active
@@ -77,6 +80,7 @@ MainWindow::MainWindow(QSettings *settings, const QString &backupFolder, QWidget
         if (auto *fileMenu = qobject_cast<QMenu *>(exit->parent()))
             m_recentMenu = new chrono_text::RecentFilesMenu(fileMenu, exit, m_recent, m_files);
     }
+    m_encodingMenu = new chrono_text::EncodingMenu(menuBar(), m_tabs, new chrono_text::EncodingCommands(m_files, this));
     addScaleKeys(this, m_settings);
     textArea()->setFocus();
     // The smallest content of the main window (application-requirements.md, section 2.3 item 7), scaled.
@@ -122,6 +126,11 @@ chrono_text::RecentFiles *MainWindow::recentFiles() const
 chrono_text::RecentFilesMenu *MainWindow::recentFilesMenu() const
 {
     return m_recentMenu;
+}
+
+chrono_text::EncodingMenu *MainWindow::encodingMenuItems() const
+{
+    return m_encodingMenu;
 }
 
 void MainWindow::changeEvent(QEvent *event)

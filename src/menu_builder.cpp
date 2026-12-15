@@ -10,9 +10,10 @@
 #include <QString>
 
 // --- Version ------------------------------------------------------------
-// menu_builder.cpp 0.0.5
+// menu_builder.cpp 0.0.14
 
 // --- Version history ----------------------------------------------------
+// v0.0.14: Each item keeps its untranslated text as its data, so menus built at run time can find it
 // v0.0.5: Every text is translated where it is shown, and again when the language changes
 // v0.0.3: An item's second shortcut
 // v0.0.2: Initial release
@@ -50,6 +51,7 @@ std::map<Command, QAction *> addMenu(QMenuBar *menuBar, const MenuDefinition &de
             continue;
         }
         QAction *action = menu->addAction(QString());
+        action->setData(QString::fromUtf8(line.text));
         showTranslated(menu, [action, text = line.text] { action->setText(translated(text)); });
         QList<QKeySequence> shortcuts{QKeySequence(QString::fromUtf8(line.shortcut), QKeySequence::PortableText)};
         if (*line.secondShortcut)

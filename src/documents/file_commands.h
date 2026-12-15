@@ -30,9 +30,10 @@
 class QWidget;
 
 // --- Version ------------------------------------------------------------
-// file_commands.h 0.0.12
+// file_commands.h 0.0.14
 
 // --- Version history ----------------------------------------------------
+// v0.0.14: Files are read and written in their encoding; askQuestion for the other commands
 // v0.0.12: Files changed or deleted on disk, and Reload from Disk
 // v0.0.11: Initial release
 
@@ -79,6 +80,9 @@ public:
     void checkCurrentOnDisk();
     // Reads the file again; with unsaved changes it asks first.
     void reloadFromDisk(Document *document);
+
+    // Shows a question with the program's asker, for the commands that work on documents.
+    Answer askQuestion(const Question &question) const;
 
     // Before the program ends: asks about every unsaved document, closes nothing; false when cancelled.
     bool closeForExit();

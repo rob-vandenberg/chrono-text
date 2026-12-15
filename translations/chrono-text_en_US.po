@@ -23,23 +23,23 @@ msgctxt "CAboutBox|"
 msgid "Close"
 msgstr ""
 
-#: ../src/documents/document.cpp:88
+#: ../src/documents/document.cpp:95
 #, qt-format
 msgctxt "Documents|"
 msgid "new %1"
 msgstr ""
 
-#: ../src/documents/document_tabs.cpp:210
+#: ../src/documents/document_tabs.cpp:214
 msgctxt "Documents|"
 msgid "Unpin"
 msgstr ""
 
-#: ../src/documents/document_tabs.cpp:211
+#: ../src/documents/document_tabs.cpp:215
 msgctxt "Documents|"
 msgid "Pin"
 msgstr ""
 
-#: ../src/documents/document_tabs.cpp:214
+#: ../src/documents/document_tabs.cpp:218
 msgctxt "Documents|"
 msgid "Close"
 msgstr ""
@@ -1953,12 +1953,42 @@ msgctxt "Questions|"
 msgid "N&o to all"
 msgstr ""
 
-#: ../src/documents/file_commands.cpp:143
+#: ../src/documents/encoding_commands.cpp:93
+msgctxt "chrono_text::EncodingCommands|"
+msgid ""
+"You should save the current modification.\n"
+"All the saved modifications cannot be undone.\n"
+"\n"
+"Continue?"
+msgstr ""
+
+#: ../src/documents/encoding_commands.cpp:97
+msgctxt "chrono_text::EncodingCommands|"
+msgid "Save Current Modification"
+msgstr ""
+
+#: ../src/documents/encoding_commands.cpp:101
+msgctxt "chrono_text::EncodingCommands|"
+msgid "Lose Undo Ability Warning"
+msgstr ""
+
+#: ../src/documents/encoding_commands.cpp:108
+msgctxt "chrono_text::EncodingCommands|"
+msgid "ERROR"
+msgstr ""
+
+#: ../src/documents/encoding_commands.cpp:109
+#, qt-format
+msgctxt "chrono_text::EncodingCommands|"
+msgid "Cannot open file \"%1\"."
+msgstr ""
+
+#: ../src/documents/file_commands.cpp:151
 msgctxt "chrono_text::FileCommands|"
 msgid "Amount of files to open is too large"
 msgstr ""
 
-#: ../src/documents/file_commands.cpp:144
+#: ../src/documents/file_commands.cpp:152
 #, qt-format
 msgctxt "chrono_text::FileCommands|"
 msgid ""
@@ -1966,12 +1996,12 @@ msgid ""
 "Are you sure to open them?"
 msgstr ""
 
-#: ../src/documents/file_commands.cpp:166
+#: ../src/documents/file_commands.cpp:174
 msgctxt "chrono_text::FileCommands|"
 msgid "Cannot open file"
 msgstr ""
 
-#: ../src/documents/file_commands.cpp:166
+#: ../src/documents/file_commands.cpp:174
 #, qt-format
 msgctxt "chrono_text::FileCommands|"
 msgid ""
@@ -1979,46 +2009,48 @@ msgid ""
 "Folder \"%2\" doesn't exist."
 msgstr ""
 
-#: ../src/documents/file_commands.cpp:171
 #: ../src/documents/file_commands.cpp:179
+#: ../src/documents/file_commands.cpp:187
 msgctxt "chrono_text::FileCommands|"
 msgid "Create new file"
 msgstr ""
 
-#: ../src/documents/file_commands.cpp:172
+#: ../src/documents/file_commands.cpp:180
 #, qt-format
 msgctxt "chrono_text::FileCommands|"
 msgid "\"%1\" doesn't exist. Create it?"
 msgstr ""
 
-#: ../src/documents/file_commands.cpp:179
+#: ../src/documents/file_commands.cpp:187
 #, qt-format
 msgctxt "chrono_text::FileCommands|"
 msgid "Cannot create the file \"%1\"."
 msgstr ""
 
-#: ../src/documents/file_commands.cpp:185
-#: ../src/documents/file_commands.cpp:250
-#: ../src/documents/file_commands.cpp:277
-#: ../src/documents/file_commands.cpp:453
+#: ../src/documents/file_commands.cpp:193
+#: ../src/documents/file_commands.cpp:260
+#: ../src/documents/file_commands.cpp:287
+#: ../src/documents/file_commands.cpp:466
+#: ../src/documents/file_commands.cpp:517
 msgctxt "chrono_text::FileCommands|"
 msgid "ERROR"
 msgstr ""
 
-#: ../src/documents/file_commands.cpp:185
-#: ../src/documents/file_commands.cpp:453
+#: ../src/documents/file_commands.cpp:193
+#: ../src/documents/file_commands.cpp:466
+#: ../src/documents/file_commands.cpp:517
 #, qt-format
 msgctxt "chrono_text::FileCommands|"
 msgid "Cannot open file \"%1\"."
 msgstr ""
 
-#: ../src/documents/file_commands.cpp:205
-#: ../src/documents/file_commands.cpp:209
+#: ../src/documents/file_commands.cpp:215
+#: ../src/documents/file_commands.cpp:219
 msgctxt "chrono_text::FileCommands|"
 msgid "Save failed"
 msgstr ""
 
-#: ../src/documents/file_commands.cpp:205
+#: ../src/documents/file_commands.cpp:215
 msgctxt "chrono_text::FileCommands|"
 msgid ""
 "Failed to save file.\n"
@@ -2026,17 +2058,17 @@ msgid ""
 "saved."
 msgstr ""
 
-#: ../src/documents/file_commands.cpp:209
+#: ../src/documents/file_commands.cpp:219
 msgctxt "chrono_text::FileCommands|"
 msgid "Please check whether if this file is opened in another program."
 msgstr ""
 
-#: ../src/documents/file_commands.cpp:220
+#: ../src/documents/file_commands.cpp:230
 msgctxt "chrono_text::FileCommands|"
 msgid "Save Failed - File is Read-Only"
 msgstr ""
 
-#: ../src/documents/file_commands.cpp:221
+#: ../src/documents/file_commands.cpp:231
 #, qt-format
 msgctxt "chrono_text::FileCommands|"
 msgid ""
@@ -2045,39 +2077,39 @@ msgid ""
 "Please remove read-only then save your file."
 msgstr ""
 
-#: ../src/documents/file_commands.cpp:245
+#: ../src/documents/file_commands.cpp:255
 msgctxt "chrono_text::FileCommands|"
 msgid "Save As"
 msgstr ""
 
-#: ../src/documents/file_commands.cpp:250
-#: ../src/documents/file_commands.cpp:277
+#: ../src/documents/file_commands.cpp:260
+#: ../src/documents/file_commands.cpp:287
 msgctxt "chrono_text::FileCommands|"
 msgid "The file is already opened in Chrono Text."
 msgstr ""
 
-#: ../src/documents/file_commands.cpp:272
+#: ../src/documents/file_commands.cpp:282
 msgctxt "chrono_text::FileCommands|"
 msgid "Save a Copy As"
 msgstr ""
 
-#: ../src/documents/file_commands.cpp:322
+#: ../src/documents/file_commands.cpp:332
 msgctxt "chrono_text::FileCommands|"
 msgid "Save"
 msgstr ""
 
-#: ../src/documents/file_commands.cpp:323
+#: ../src/documents/file_commands.cpp:333
 #, qt-format
 msgctxt "chrono_text::FileCommands|"
 msgid "Save file \"%1\" ?"
 msgstr ""
 
-#: ../src/documents/file_commands.cpp:435
+#: ../src/documents/file_commands.cpp:445
 msgctxt "chrono_text::FileCommands|"
 msgid "Reload"
 msgstr ""
 
-#: ../src/documents/file_commands.cpp:438
+#: ../src/documents/file_commands.cpp:448
 #, qt-format
 msgctxt "chrono_text::FileCommands|"
 msgid ""
@@ -2087,7 +2119,7 @@ msgid ""
 "Do you want to reload it and lose the changes made in Chrono Text?"
 msgstr ""
 
-#: ../src/documents/file_commands.cpp:442
+#: ../src/documents/file_commands.cpp:452
 #, qt-format
 msgctxt "chrono_text::FileCommands|"
 msgid ""
@@ -2097,12 +2129,12 @@ msgid ""
 "Do you want to reload it?"
 msgstr ""
 
-#: ../src/documents/file_commands.cpp:472
+#: ../src/documents/file_commands.cpp:487
 msgctxt "chrono_text::FileCommands|"
 msgid "Keep non existing file"
 msgstr ""
 
-#: ../src/documents/file_commands.cpp:473
+#: ../src/documents/file_commands.cpp:488
 #, qt-format
 msgctxt "chrono_text::FileCommands|"
 msgid ""

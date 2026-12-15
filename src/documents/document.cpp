@@ -27,9 +27,10 @@
 #include <QUuid>
 
 // --- Version ------------------------------------------------------------
-// document.cpp 0.0.13
+// document.cpp 0.0.14
 
 // --- Version history ----------------------------------------------------
+// v0.0.14: Its encoding and its line ending
 // v0.0.13: Its backup name, the known disk state kept between starts, and the signal edited
 // v0.0.12: The file's state on disk
 // v0.0.11: Initial release
@@ -210,6 +211,22 @@ QString Document::backupName() const
     if (m_backupName.isEmpty())
         const_cast<Document *>(this)->m_backupName = QUuid::createUuid().toString(QUuid::WithoutBraces) + QStringLiteral(".txt");
     return m_backupName;
+}
+
+QString Document::encoding() const
+{
+    return m_encoding;
+}
+
+void Document::setEncoding(const QString &encoding)
+{
+    m_encoding = encoding;
+    emit stateChanged();
+}
+
+int Document::lineEnding() const
+{
+    return static_cast<int>(m_textArea->send(SCI_GETEOLMODE));
 }
 
 void Document::setBackupName(const QString &name)

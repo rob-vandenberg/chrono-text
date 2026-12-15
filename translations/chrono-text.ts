@@ -22,12 +22,12 @@
 <context>
     <name>Documents</name>
     <message>
-        <location filename="../src/documents/document.cpp" line="+88"/>
+        <location filename="../src/documents/document.cpp" line="+95"/>
         <source>new %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/documents/document_tabs.cpp" line="+210"/>
+        <location filename="../src/documents/document_tabs.cpp" line="+214"/>
         <source>Unpin</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1966,9 +1966,40 @@
     </message>
 </context>
 <context>
+    <name>chrono_text::EncodingCommands</name>
+    <message>
+        <location filename="../src/documents/encoding_commands.cpp" line="+93"/>
+        <source>You should save the current modification.
+All the saved modifications cannot be undone.
+
+Continue?</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Save Current Modification</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Lose Undo Ability Warning</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+7"/>
+        <source>ERROR</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Cannot open file &quot;%1&quot;.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>chrono_text::FileCommands</name>
     <message>
-        <location filename="../src/documents/file_commands.cpp" line="+143"/>
+        <location filename="../src/documents/file_commands.cpp" line="+151"/>
         <source>Amount of files to open is too large</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2007,20 +2038,22 @@ Folder &quot;%2&quot; doesn&apos;t exist.</source>
     </message>
     <message>
         <location line="+6"/>
-        <location line="+65"/>
+        <location line="+67"/>
         <location line="+27"/>
-        <location line="+176"/>
+        <location line="+179"/>
+        <location line="+51"/>
         <source>ERROR</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-268"/>
-        <location line="+268"/>
+        <location line="-324"/>
+        <location line="+273"/>
+        <location line="+51"/>
         <source>Cannot open file &quot;%1&quot;.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-248"/>
+        <location line="-302"/>
         <location line="+4"/>
         <source>Save failed</source>
         <translation type="unfinished"></translation>
@@ -2096,7 +2129,7 @@ Do you want to reload it?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+30"/>
+        <location line="+35"/>
         <source>Keep non existing file</source>
         <translation type="unfinished"></translation>
     </message>

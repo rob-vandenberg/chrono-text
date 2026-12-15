@@ -21,6 +21,7 @@
 #include "documents/document.h"
 #include "documents/document_file.h"
 #include "documents/document_tabs.h"
+#include "documents/encoding_detection.h"
 
 #include <ScintillaEditBase.h>
 #include <Scintilla.h>
@@ -32,9 +33,10 @@
 #include <QJsonObject>
 
 // --- Version ------------------------------------------------------------
-// session_store.cpp 0.0.13
+// session_store.cpp 0.0.14
 
 // --- Version history ----------------------------------------------------
+// v0.0.14: Each tab keeps its encoding
 // v0.0.13: Initial release
 
 namespace chrono_text {
@@ -93,9 +95,15 @@ bool SessionStore::restore()
             document->setPath(path);
         QByteArray text;
         const bool fromBackup = unsaved && !backup.isEmpty() && readWholeFile(QDir(m_folder).filePath(backup), text);
-        if (!fromBackup && !path.isEmpty())
-            readWholeFile(path, text);  // a file that is gone shows empty, and asks "Keep non existing file"
+        QString encoding = tab.value(QStringLiteral("encoding")).toString(QStringLiteral("UTF-8"));
+        if (!fromBackup && !path.isEmpty() && readWholeFile(path, text)) {
+            // The encoding the tab had, also one the user chose, unless the tab is older than the encodings.
+            const DecodedFile decoded = tab.contains(QStringLiteral("encoding")) ? decodeFileAs(text, encoding) : decodeFile(text);
+            text = decoded.text;
+            encoding = decoded.encoding;
+        }  // a file that is gone shows empty, and asks "Keep non existing file"
         document->setTextFromFile(text);
+        document->setEncoding(encoding);
         if (!backup.isEmpty())
             document->setBackupName(backup);
         if (fromBackup) {
@@ -139,6 +147,7 @@ bool SessionStore::storeNow()
         tab.insert(QStringLiteral("path"), document->path());
         tab.insert(QStringLiteral("new"), document->newNumber());
         tab.insert(QStringLiteral("pinned"), document->isPinned());
+        tab.insert(QStringLiteral("encoding"), document->encoding());
         tab.insert(QStringLiteral("caret"), static_cast<qint64>(document->textArea()->send(SCI_GETCURRENTPOS)));
         const bool unsaved = document->isUnsaved();
         tab.insert(QStringLiteral("unsaved"), unsaved);

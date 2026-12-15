@@ -21,6 +21,8 @@
 #include "documents/document.h"
 #include "documents/document_file.h"
 #include "documents/document_tabs.h"
+#include "documents/encoding_detection.h"
+#include "documents/encodings.h"
 
 #include <ScintillaEditBase.h>
 
@@ -33,9 +35,10 @@
 #include <set>
 
 // --- Version ------------------------------------------------------------
-// file_commands.cpp 0.0.12
+// file_commands.cpp 0.0.14
 
 // --- Version history ----------------------------------------------------
+// v0.0.14: Files are read and written in their encoding
 // v0.0.12: Files changed or deleted on disk, Reload from Disk; a file saved under a new name leaves the recent list
 // v0.0.11: Initial release
 
@@ -75,6 +78,11 @@ void FileCommands::setFileDialogs(FileDialogs dialogs)
 Answer FileCommands::ask(const Question &question) const
 {
     return m_asker(m_window, question);
+}
+
+Answer FileCommands::askQuestion(const Question &question) const
+{
+    return ask(question);
 }
 
 void FileCommands::showError(const QString &title, const QString &text) const
@@ -187,7 +195,9 @@ Document *FileCommands::openPath(const QString &path)
     }
     Document *document = m_tabs->createDocument();
     document->setPath(file);
-    document->setTextFromFile(bytes);
+    const DecodedFile decoded = decodeFile(bytes);
+    document->setTextFromFile(decoded.text);
+    document->setEncoding(decoded.encoding);
     document->rememberDiskState();
     m_tabs->append(document);
     m_tabs->setCurrent(document);
@@ -198,7 +208,7 @@ Document *FileCommands::openPath(const QString &path)
 
 bool FileCommands::write(Document *document, const QString &path)
 {
-    switch (writeWholeFile(path, document->bytes())) {
+    switch (writeWholeFile(path, encodings::fromUtf8(document->bytes(), document->encoding()))) {
     case WriteResult::Written:
         return true;
     case WriteResult::DiskFull:
@@ -456,7 +466,10 @@ bool FileCommands::reload(Document *document)
         showError(tr("ERROR"), tr("Cannot open file \"%1\".").arg(document->path()));
         return false;
     }
-    document->setTextFromFile(bytes);
+    // The encoding the tab has stays, also one the user chose: the file is read again in it.
+    const DecodedFile decoded = decodeFileAs(bytes, document->encoding());
+    document->setTextFromFile(decoded.text);
+    document->setEncoding(decoded.encoding);
     document->rememberDiskState();
     return true;
 }

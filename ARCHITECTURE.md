@@ -55,3 +55,9 @@ C++20, Qt 6 Widgets, built with CMake.
     state and the backup file), and one backup file per unsaved tab holds its text. It writes every 7 seconds when
     something changed and at Exit, and removes backups no tab uses. The main window gets the folder from `main.cpp`;
     without one (the tests that do not test it), Exit asks instead.
+18. Encodings: `src/documents/encodings.*` names the encodings as the status bar shows them and converts between a
+    file's bytes and the program's UTF-8 text, through Qt for UTF-16 and the system's iconv for the character sets
+    (OEM 720, which iconv lacks, has its own table); `encoding_detection.*` finds a file's encoding, with the system
+    library uchardet (pkg-config; the packages depend on it); `encoding_commands.*` and `encoding_menu.*` give the
+    Encoding menu its commands and radio mark. The menu builder keeps each item's untranslated text as its data, so
+    such parts find their items.

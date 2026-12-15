@@ -96,8 +96,7 @@ The detailed features are worked out with the owner in brainstorms, and added he
 
 ### Documents and tabs
 
-From the reading chat's description `02a-files-and-tabs.md` (sections 1 to 7) and the owner's decisions. Until the
-encodings come (step 2, stage 4), files are read and written as UTF-8.
+From the reading chat's description `02a-files-and-tabs.md` (sections 1 to 11) and the owner's decisions.
 
 1. New (Ctrl+N) opens an empty tab at the end, named "new <n>" with the lowest number no open new tab uses; a new
    file is UTF-8 without BOM with Unix (LF) line endings.
@@ -143,6 +142,24 @@ encodings come (step 2, stage 4), files are read and written as UTF-8.
    Reload from Disk (Ctrl+R) reads the current file again, asking first only when it has unsaved changes.
 9. Files and folders given at start open as Open opens them (decision 20); a second start hands them to the running
    window, which opens them and comes to the front. Arguments that start with "-" are options, not files.
+10. Encodings (02a section 10; decisions 13 and 15). The text is held as Unicode; the encoding says how the file's
+    bytes are read and written. On opening: a BOM decides (UTF-8-BOM, UTF-16 BE BOM, UTF-16 LE BOM); then an XML
+    or HTML declaration; plain ASCII, an empty file and valid UTF-8 are UTF-8; then the character set the library
+    uchardet recognises (never TIS-620); then UTF-16 LE without a BOM; else ANSI, which is Windows-1252. (Valid UTF-8
+    comes before uchardet because uchardet misreads short UTF-8 text, and bytes of another set almost never form
+    valid UTF-8.) Saving writes the file in its encoding, with its BOM; a character the encoding cannot hold is
+    written as "?", and a byte the character set does not define is kept and written back unchanged. New files are
+    UTF-8. Reload from Disk, a reload after a change on disk and the next start read the file again in the tab's
+    encoding, also one the user chose, unless the file now starts with a BOM.
+11. The Encoding menu: the current tab's encoding has the radio mark. Switching between the Unicode forms changes
+    only how the next save writes the file (the tab gets unsaved changes), and so does switching between ANSI and
+    UTF-16. Switching between ANSI and UTF-8 (or UTF-8-BOM) reads
+    the same bytes the other way ("é" in UTF-8 becomes "Ã©" under ANSI, and back). A character set, or an upper item
+    while the file was read in a character set, reads the file again from disk in that encoding: with unsaved changes
+    it first asks "Save Current Modification" (Yes saves first, No cancels), with only an undo history it asks "Lose
+    Undo Ability Warning". "Convert to" keeps the characters and writes them in the new encoding at the next save.
+12. Line endings (02a section 11): the first line ending in the file decides what Enter inserts (Windows CR LF,
+    Macintosh CR, Unix LF); a file without one, and a new file, gets Unix (LF). Mixed line endings stay as they are.
 
 ### Keys of the text area
 

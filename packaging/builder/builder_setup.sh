@@ -6,9 +6,10 @@
 # Copyright (C) 2026 Rob Vandenberg
 #
 # --- Version ------------------------------------------------------------
-# builder_setup.sh 0.0.7
+# builder_setup.sh 0.0.14
 #
 # --- Version history ----------------------------------------------------
+# v0.0.14: uchardet's headers, for recognising a file's character set
 # v0.0.7: Qt's Network, which the single instance needs, is checked too
 # v0.0.4: Initial release
 #
@@ -30,7 +31,7 @@ sed -i -e 's|http://archive.ubuntu.com/ubuntu|http://nl.archive.ubuntu.com/ubunt
 apt-get update
 apt-get install -y --no-install-recommends \
     ca-certificates curl xz-utils file zlib1g-dev libssl3 \
-    g++-12 make ninja-build patchelf ccache pkg-config python3 python3-venv \
+    g++-12 make ninja-build patchelf ccache pkg-config python3 python3-venv libuchardet-dev \
     libgl-dev libegl-dev libopengl-dev libxkbcommon-dev \
     libfontconfig1 libfreetype6 libdbus-1-3 libglib2.0-0 libgssapi-krb5-2 \
     libx11-6 libx11-xcb1 libxkbcommon-x11-0 libxcb1 libxcb-cursor0 libxcb-icccm4 libxcb-image0 libxcb-keysyms1 \

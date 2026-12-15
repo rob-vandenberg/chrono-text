@@ -4,14 +4,15 @@
 # Copyright (C) 2026 Rob Vandenberg
 #
 # --- Version ------------------------------------------------------------
-# nfpm.yaml 0.0.4
+# nfpm.yaml 0.0.14
 #
 # --- Version history ----------------------------------------------------
+# v0.0.14: uchardet, from each system
 # v0.0.4: Initial release
 #
 # The .deb and the .rpm of Chrono Text, made by build.sh from the program folder the builder image made.
 # Paths are relative to the project folder. The packaging tool writes only the dependencies listed here:
-# what Qt itself needs from a machine, in each system's own names; Qt ships inside the package.
+# what Qt itself needs from a machine, and uchardet, in each system's own names; Qt ships inside the package.
 # The maintainer's contact is PACKAGE_MAINTAINER from the project's private delivery data, read by build.sh.
 name: chrono-text
 arch: amd64
@@ -77,6 +78,7 @@ overrides:
       - libwayland-cursor0
       - libwayland-egl1
       - zlib1g
+      - libuchardet0
   rpm:
     depends:
       - libgssapi_krb5.so.2()(64bit)
@@ -111,3 +113,4 @@ overrides:
       - libwayland-cursor.so.0()(64bit)
       - libwayland-egl.so.1()(64bit)
       - libz.so.1()(64bit)
+      - libuchardet.so.0()(64bit)
