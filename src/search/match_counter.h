@@ -23,10 +23,13 @@
 #include <QPointer>
 #include <QTimer>
 
+#include <memory>
+
 // --- Version ------------------------------------------------------------
-// match_counter.h 0.1.45
+// match_counter.h 0.1.50
 
 // --- Version history ----------------------------------------------------
+// v0.1.50: Regular expressions, in a thread of their own
 // v0.1.45: Initial release
 
 namespace chrono_text {
@@ -38,6 +41,7 @@ class MatchCounter : public QObject
 
 public:
     explicit MatchCounter(QObject *parent = nullptr);
+    ~MatchCounter() override;
 
     // Starts anew. A short count is finished before this returns.
     void start(ScintillaEditBase *area, const text_search::Query &query, std::vector<text_search::Range> ranges);
@@ -47,11 +51,17 @@ public:
 
 signals:
     void finished(qint64 matches);
+    // The regular expression takes too long: there is no answer.
+    void gaveUp();
     // The text changed, or its tab was closed, before the count was finished.
     void interrupted();
 
 private:
+    struct Job;
+
     void interrupt();
+    void startJob();
+    void finishJob();
     void countFor(int milliseconds);
     void countPiece();
 
@@ -63,6 +73,8 @@ private:
     qint64 m_matches = 0;
     bool m_isCounting = false;
     QTimer m_next;
+    // A regular expression can't stop and go on: it counts in a copy of the text, beside the program.
+    std::unique_ptr<Job> m_job;
 };
 
 } // namespace chrono_text

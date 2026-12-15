@@ -25,9 +25,10 @@
 #include <QTimer>
 
 // --- Version ------------------------------------------------------------
-// match_background.h 0.1.45
+// match_background.h 0.1.50
 
 // --- Version history ----------------------------------------------------
+// v0.1.50: Regular expressions
 // v0.1.45: Initial release
 
 namespace chrono_text {
@@ -59,7 +60,9 @@ protected:
 private:
     void follow(ScintillaEditBase *area);
     void update();
+    std::vector<text_search::Range> partsInView() const;
     std::vector<text_search::Range> matchesInView() const;
+    std::vector<text_search::Range> expressionsInView() const;
     void clear();
 
     DocumentTabs *m_tabs;

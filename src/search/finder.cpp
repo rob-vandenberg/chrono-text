@@ -17,6 +17,8 @@
 
 #include "search/finder.h"
 
+#include "search/regular_expression.h"
+
 #include "documents/document.h"
 #include "documents/document_tabs.h"
 #include "search/match_background.h"
@@ -27,15 +29,17 @@
 #include <ScintillaEditBase.h>
 #include <Scintilla.h>
 
+#include <QToolTip>
 #include <QAction>
 #include <QSettings>
 
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// finder.cpp 0.1.49
+// finder.cpp 0.1.50
 
 // --- Version history ----------------------------------------------------
+// v0.1.50: Regular expressions
 // v0.1.49: Replacing
 // v0.1.45: Initial release
 
@@ -74,6 +78,9 @@ Finder::Finder(DocumentTabs *tabs, TextStyler *styler, QSettings *settings, std:
     , m_findSettings(keptFindSettings(settings))
 {
     connect(m_counter, &MatchCounter::finished, this, &Finder::showCount);
+    connect(m_counter, &MatchCounter::gaveUp, this, [this] {
+        Finder::showResult(ResultLine::Kind::Problem, tr("Count: This regular expression takes too long. The search was stopped."));
+    });
     connect(m_counter, &MatchCounter::interrupted, this, &Finder::clearResult);
     connect(m_tabs, &DocumentTabs::currentChanged, this, [this] {
         if (m_counter->isCounting()) {
@@ -117,6 +124,10 @@ void Finder::makeWindow()
         if (m_settings != nullptr)
             keepTransparency(*m_settings, m_window->transparency());
     });
+    connect(m_window, &FindWindow::textCutOff, this, [this](int kept) {
+        m_window->result()->show(ResultLine::Kind::Problem,
+                                 tr("The text is too long: only the first %1 characters were kept.").arg(number(kept)));
+    });
     connect(m_window, &FindWindow::findAsked, this, &Finder::find);
     connect(m_window, &FindWindow::countAsked, this, &Finder::count);
     connect(m_window, &FindWindow::replaceAsked, this, &Finder::replace);
@@ -140,10 +151,10 @@ void Finder::open(FindWindow::Tab tab)
     const bool isInUse = isOpen() && m_window->isActiveWindow();
     if (!isInUse && area() != nullptr) {
         // Pressed in the text: the search starts with what stands there. Pressed in the window, its text stays.
+        clearResult();
         takeTextFrom(area());
         m_window->searchInSelection(text_search::hasSelection(area())
                                     && hasCharacters(area(), text_search::selection(area()), m_findSettings.selectionToSearchIn));
-        clearResult();
     }
     m_window->showTab(tab);
     showMayReplace();
@@ -190,33 +201,79 @@ void Finder::find(bool isBackward)
         open();
         return;
     }
+    if (isBackward && m_options.mode == SearchMode::RegularExpression) {
+        m_asker(isOpen() ? static_cast<QWidget *>(m_window) : m_mainWindow,
+                {.kind = Question::Kind::Information,
+                 .title = tr("Find Previous"),
+                 .text = tr("Searching backward isn't possible with a regular expression, because the results could be wrong.")});
+        return;
+    }
     m_counter->stop();
     clearResult();
     remember();
-    constexpr Position largeFile = 10'000'000;
-    const WaitCursor cursor(text->send(SCI_GETLENGTH) > largeFile);
+    const text_search::Query query = text_search::queryFor(m_options);
+    if (refusesExpression(query))
+        return;
     bool isAround = false;
-    const std::optional<Range> match = nextMatch(text, isBackward, isAround);
+    std::optional<Range> match;
+    try {
+        constexpr Position largeFile = 10'000'000;
+        const WaitCursor cursor(text->send(SCI_GETLENGTH) > largeFile || query.expression != nullptr);
+        match = nextMatch(text, query, isBackward, !text_search::hasSelection(text) && !isAtEmptyMatch(text), isAround);
+    } catch (const text_search::TakesTooLong &) {
+        showResult(ResultLine::Kind::Problem, tr("Find: This regular expression takes too long. The search was stopped."));
+        return;
+    }
     if (!match) {
         showResult(ResultLine::Kind::Problem, tr("Find: Can't find the text \"%1\"").arg(m_options.text), reasonNothingFound());
         return;
     }
-    text_search::select(text, *match);
+    showMatch(text, *match);
     if (isAround) {
         showResult(ResultLine::Kind::Wrapped, isBackward ? tr("Find: Reached document beginning, first occurrence from the bottom found.")
                                                          : tr("Find: Reached document end, first occurrence from the top found."));
     }
 }
 
-std::optional<Range> Finder::nextMatch(ScintillaEditBase *text, bool isBackward, bool &isAround) const
+void Finder::showMatch(ScintillaEditBase *text, const Range &match)
+{
+    text_search::select(text, match);
+    if (match.start < match.end)
+        return;
+    m_emptyMatchArea = text;
+    m_emptyMatch = match.start;
+    const QPoint caret(static_cast<int>(text->send(SCI_POINTXFROMPOSITION, 0, match.start)),
+                       static_cast<int>(text->send(SCI_POINTYFROMPOSITION, 0, match.start) + text->send(SCI_TEXTHEIGHT)));
+    constexpr int shown = 3000;  // milliseconds
+    QToolTip::showText(text->viewport()->mapToGlobal(caret), tr("zero length match"), text, {}, shown);
+}
+
+bool Finder::isAtEmptyMatch(ScintillaEditBase *text) const
+{
+    return m_emptyMatchArea == text && !text_search::hasSelection(text) && text_search::selection(text).start == m_emptyMatch;
+}
+
+bool Finder::refusesExpression(const text_search::Query &query)
+{
+    if (query.expression == nullptr || query.expression->isValid())
+        return false;
+    showResult(ResultLine::Kind::Problem, tr("Find: Invalid regular expression"), query.expression->error());
+    return true;
+}
+
+std::optional<Range> Finder::nextMatch(ScintillaEditBase *text, const text_search::Query &query, bool isBackward, bool mayBeEmptyHere,
+                                       bool &isAround) const
 {
     const Position length = text->send(SCI_GETLENGTH);
-    const text_search::Query query = text_search::queryFor(m_options);
     const Range selected = text_search::selection(text);
+    const text_search::Manner manner{.mayBeEmptyAtStart = mayBeEmptyHere, .until = text_search::patienceFor(length)};
     std::optional<Range> match =
-        isBackward ? text_search::find(text, query, selected.start, 0) : text_search::find(text, query, selected.end, length);
+        isBackward ? text_search::find(text, query, selected.start, 0) : text_search::find(text, query, selected.end, length, manner);
     isAround = !match && m_options.wrapsAround;
-    if (isAround) {
+    if (isAround && query.expression != nullptr) {
+        // Nothing starts behind the selection any more: the first one of the whole text is the next.
+        match = text_search::find(text, query, 0, length, {.until = manner.until});
+    } else if (isAround) {
         // From the other side, up to where it started; a match can lie across that place.
         match = isBackward ? text_search::find(text, query, length, std::max<Position>(selected.start - query.longestMatch(), 0))
                            : text_search::find(text, query, 0, std::min(selected.end + query.longestMatch(), length));
@@ -229,7 +286,7 @@ QString Finder::reasonNothingFound() const
     QStringList reasons;
     if (m_options.matchesCase)
         reasons += tr("Match case is on.");
-    if (m_options.isWholeWord)
+    if (m_options.searchesWholeWords())
         reasons += tr("Match whole word only is on.");
     if (!m_options.wrapsAround)
         reasons += tr("Wrap around is off.");
@@ -248,9 +305,12 @@ void Finder::count()
         return;
     }
     remember();
-    std::vector<Range> ranges = chosenRanges(text);
+    m_counter->stop();
     clearResult();
-    m_counter->start(text, text_search::queryFor(m_options), std::move(ranges));
+    const text_search::Query query = text_search::queryFor(m_options);
+    if (refusesExpression(query))
+        return;
+    m_counter->start(text, query, chosenRanges(text));
     if (m_counter->isCounting())
         showResult(ResultLine::Kind::Information, tr("Count: counting..."));
 }
@@ -267,12 +327,13 @@ std::vector<Range> Finder::chosenRanges(ScintillaEditBase *text)
         m_counted = Counted::File;
         return {{0, length}};
     }
-    if (m_options.isBackward) {
+    // A selected match, such as Find Next leaves, belongs to it.
+    if (m_options.searchesBackward()) {
         m_counted = Counted::FromStart;
-        return {{0, selected.start}};
+        return {{0, selected.end}};
     }
     m_counted = Counted::ToEnd;
-    return {{selected.end, length}};
+    return {{selected.start, length}};
 }
 
 QString Finder::number(qint64 value) const

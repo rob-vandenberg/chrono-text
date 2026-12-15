@@ -17,6 +17,8 @@
 
 #include "search/match_background.h"
 
+#include "search/regular_expression.h"
+
 #include "documents/document.h"
 #include "documents/document_tabs.h"
 #include "documents/text_styler.h"
@@ -30,9 +32,10 @@
 #include <cstdlib>
 
 // --- Version ------------------------------------------------------------
-// match_background.cpp 0.1.45
+// match_background.cpp 0.1.50
 
 // --- Version history ----------------------------------------------------
+// v0.1.50: Regular expressions
 // v0.1.45: Initial release
 
 namespace chrono_text {
@@ -161,7 +164,45 @@ void MatchBackground::update()
     m_shown = std::move(matches);
 }
 
-std::vector<Range> MatchBackground::matchesInView() const
+std::vector<Range> MatchBackground::expressionsInView() const
+{
+    const auto ask = [this](unsigned int message, Position first, Position second = 0) {
+        return m_area->send(message, static_cast<Scintilla::uptr_t>(first), second);
+    };
+    const Position length = ask(SCI_GETLENGTH, 0);
+    const Range selected = text_search::selection(m_area);
+    std::vector<Range> matches;
+    // How far a match reaches isn't known: so much of the text around the part is read along, to begin with from the
+    // start of a line. This runs after every key, so that it may take no time that can be noticed.
+    constexpr Position around = 1 << 14;
+    text_search::Manner manner{.until = QDeadlineTimer(50)};
+    try {
+        for (const Range &part : partsInView()) {
+            Position start = std::max<Position>(part.start - around, 0);
+            const Position lineStart = ask(SCI_POSITIONFROMLINE, ask(SCI_LINEFROMPOSITION, start));
+            start = start - lineStart <= around ? lineStart : ask(SCI_POSITIONBEFORE, start + 1);
+            const Position wantedEnd = std::min(part.end + around, length);
+            const Position end = wantedEnd == length ? length : ask(SCI_POSITIONBEFORE, wantedEnd + 1);
+            const text_search::TextPart text = text_search::textIn(m_area, {start, end});
+            manner.mayBeEmptyAtStart = true;
+            Position from = start;
+            while (from <= part.end) {
+                const auto match = m_query.expression->find(text, {from, end}, manner);
+                if (!match || match->range.start >= part.end)
+                    break;
+                from = match->range.end;
+                manner.mayBeEmptyAtStart = false;
+                if (match->range.end > part.start && match->range.start < match->range.end && match->range != selected)
+                    matches.push_back(match->range);
+            }
+        }
+    } catch (const text_search::TakesTooLong &) {
+        // The matches found in time have their background; the search itself tells that the expression takes too long.
+    }
+    return matches;
+}
+
+std::vector<Range> MatchBackground::partsInView() const
 {
     const auto ask = [this](unsigned int message, Position first = 0, Position second = 0) {
         return m_area->send(message, static_cast<Scintilla::uptr_t>(first), second);
@@ -194,11 +235,18 @@ std::vector<Range> MatchBackground::matchesInView() const
         else
             parts.push_back(part);
     }
+    return parts;
+}
+
+std::vector<Range> MatchBackground::matchesInView() const
+{
+    if (m_query.expression != nullptr)
+        return expressionsInView();
     const Range selected = text_search::selection(m_area);
-    const Position length = ask(SCI_GETLENGTH);
+    const Position length = m_area->send(SCI_GETLENGTH);
     std::vector<Range> matches;
     Position searched = 0;
-    for (const Range &part : parts) {
+    for (const Range &part : partsInView()) {
         // A match can start before the part, and go on behind it.
         Position from = std::max(part.start - m_query.longestMatch(), searched);
         const Position to = std::min(part.end + m_query.longestMatch(), length);

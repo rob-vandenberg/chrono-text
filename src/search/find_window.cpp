@@ -40,9 +40,10 @@
 #include <QToolButton>
 
 // --- Version ------------------------------------------------------------
-// find_window.cpp 0.1.49
+// find_window.cpp 0.1.50
 
 // --- Version history ----------------------------------------------------
+// v0.1.50: Regular expressions
 // v0.1.49: The controls of Replace
 // v0.1.45: Initial release
 
@@ -137,6 +138,8 @@ FindWindow::FindWindow(const SearchOptions &options, const WindowTransparency &t
     m_matchCase->setChecked(options.matchesCase);
     m_wrap->setChecked(options.wrapsAround);
     m_modes->button(static_cast<int>(options.mode))->setChecked(true);
+    m_dotMatchesNewline->setChecked(options.dotMatchesNewline);
+    showMode();
     m_transparency->setChecked(transparency.isOn);
     (transparency.isAlways ? m_always : m_onLosingFocus)->setChecked(true);
     m_opacity->setValue(transparency.opacity);
@@ -144,14 +147,18 @@ FindWindow::FindWindow(const SearchOptions &options, const WindowTransparency &t
     showOpacity();
 
     connect(m_tabs, &QTabBar::currentChanged, this, &FindWindow::showChosen);
-    for (const HistoryField *field : {m_text, m_replacement})
+    for (const HistoryField *field : {m_text, m_replacement}) {
         connect(field->lineEdit(), &QLineEdit::textChanged, this, &FindWindow::optionsChanged);
-    for (QCheckBox *box : {m_inSelection, m_backward, m_wholeWord, m_matchCase, m_wrap})
+        connect(field, &HistoryField::cutOff, this, &FindWindow::textCutOff);
+    }
+    for (QCheckBox *box : {m_inSelection, m_backward, m_wholeWord, m_matchCase, m_wrap, m_dotMatchesNewline})
         connect(box, &QCheckBox::toggled, this, &FindWindow::optionsChanged);
     connect(m_inSelection, &QCheckBox::clicked, this, [this] { m_isTickedHere = false; });
     connect(m_modes, &QButtonGroup::idToggled, this, [this](int, bool isChosen) {
-        if (isChosen)
-            emit optionsChanged();
+        if (!isChosen)
+            return;
+        showMode();
+        emit optionsChanged();
     });
     const auto changeOpacity = [this] {
         showOpacity();
@@ -249,9 +256,6 @@ QGroupBox *FindWindow::modeBox()
     }
     showTranslated(m_dotMatchesNewline, [this] { m_dotMatchesNewline->setText(tr("&. matches newline")); });
     grid->addWidget(m_dotMatchesNewline, static_cast<int>(SearchMode::RegularExpression), 1);
-    // Regular expressions come in a later version.
-    m_modes->button(static_cast<int>(SearchMode::RegularExpression))->setEnabled(false);
-    m_dotMatchesNewline->setEnabled(false);
     return box;
 }
 
@@ -284,7 +288,7 @@ void FindWindow::addButtons(QGridLayout *grid)
         return button;
     };
     add(QT_TR_NOOP("&Find Next"), m_findNext)->setDefault(true);
-    connect(m_findNext, &QPushButton::clicked, this, [this] { emit findAsked(m_backward->isChecked()); });
+    connect(m_findNext, &QPushButton::clicked, this, [this] { emit findAsked(options().searchesBackward()); });
     QPushButton *count = add(QT_TR_NOOP("Coun&t"));
     connect(count, &QPushButton::clicked, this, &FindWindow::countAsked);
     QPushButton *inCurrent = add(QT_TR_NOOP("Find &All in Current Document"));
@@ -320,6 +324,7 @@ SearchOptions FindWindow::options() const
     options.matchesCase = m_matchCase->isChecked();
     options.wrapsAround = m_wrap->isChecked();
     options.mode = static_cast<SearchMode>(m_modes->checkedId());
+    options.dotMatchesNewline = m_dotMatchesNewline->isChecked();
     return options;
 }
 
@@ -395,6 +400,14 @@ void FindWindow::setMonospaced(bool isMonospaced)
         font.setResolveMask(isMonospaced ? QFont::FamiliesResolved : QFont::NoPropertiesResolved);
         field->setFont(font);
     }
+}
+
+void FindWindow::showMode()
+{
+    const bool isExpression = m_modes->checkedId() == static_cast<int>(SearchMode::RegularExpression);
+    m_dotMatchesNewline->setEnabled(isExpression);
+    for (QCheckBox *other : {m_backward, m_wholeWord})
+        other->setEnabled(!isExpression);
 }
 
 void FindWindow::setHasSelection(bool hasSelection)
@@ -483,7 +496,7 @@ void FindWindow::keyPressEvent(QKeyEvent *event)
 {
     const bool isEnter = event->key() == Qt::Key_Return || event->key() == Qt::Key_Enter;
     if (isEnter && (event->modifiers() & ~Qt::KeypadModifier) == Qt::ShiftModifier) {
-        emit findAsked(!m_backward->isChecked());
+        emit findAsked(!options().searchesBackward());
         return;
     }
     QDialog::keyPressEvent(event);

@@ -21,9 +21,10 @@
 #include <QStringList>
 
 // --- Version ------------------------------------------------------------
-// history_field.h 0.1.45
+// history_field.h 0.1.50
 
 // --- Version history ----------------------------------------------------
+// v0.1.50: It tells when a text is cut off
 // v0.1.45: Initial release
 
 namespace chrono_text {
@@ -45,6 +46,10 @@ public:
     void setHistory(const QStringList &texts);
     // Puts the text in the field in front of the list; the text itself and the caret in it stay.
     void remember();
+
+signals:
+    // A text was longer than the field can hold: only its first `kept` characters are in it.
+    void cutOff(int kept);
 
 protected:
     // Scrolling with the mouse wheel above the field never changes it.

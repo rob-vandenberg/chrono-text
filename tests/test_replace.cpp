@@ -46,9 +46,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_replace.cpp 0.1.49
+// test_replace.cpp 0.1.50
 
 // --- Version history ----------------------------------------------------
+// v0.1.50: A selected match counts without Wrap around
 // v0.1.49: Initial release
 
 using namespace chrono_text;
@@ -400,6 +401,25 @@ void TestReplace::replaceAllWorksWhereItShould()
     ask(SCI_UNDO);
     select(8, 8);
     tick("Backward direction", true);
+    press("Replace All");
+    QCOMPARE(text(), QByteArray("o o cat cat"));
+    ask(SCI_UNDO);
+    // Found first, the match is selected: it belongs to what Count and Replace All work on.
+    select(5, 5);
+    tick("Backward direction", false);
+    press("Find Next");
+    QCOMPARE(selected(), (Range{8, 11}));
+    press("Count");
+    QCOMPARE(message(), QString("Count: 2 matches from caret to end-of-file"));
+    press("Replace All");
+    QCOMPARE(text(), QByteArray("cat cat o o"));
+    ask(SCI_UNDO);
+    select(8, 8);
+    tick("Backward direction", true);
+    press("Find Next");
+    QCOMPARE(selected(), (Range{4, 7}));
+    press("Count");
+    QCOMPARE(message(), QString("Count: 2 matches from start-of-file to caret"));
     press("Replace All");
     QCOMPARE(text(), QByteArray("o o cat cat"));
     ask(SCI_UNDO);

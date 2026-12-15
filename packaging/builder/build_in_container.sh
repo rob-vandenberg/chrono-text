@@ -6,9 +6,10 @@
 # Copyright (C) 2026 Rob Vandenberg
 #
 # --- Version ------------------------------------------------------------
-# build_in_container.sh 0.0.18
+# build_in_container.sh 0.1.50
 #
 # --- Version history ----------------------------------------------------
+# v0.1.50: Boost.Regex: its headers and its licence
 # v0.0.18: The data folder with langs.xml, which the program carries inside itself
 # v0.0.6: The fonts, which the program carries inside itself, and their licence beside it
 # v0.0.5: The translations go into the build
@@ -33,14 +34,14 @@ stop() {
     exit 1
 }
 
-# Only what a build needs is copied in, never the whole folder: of Scintilla and Lexilla only their code and licence.
+# Only what a build needs is copied in, never the whole folder: of Scintilla, Lexilla and Boost.Regex only their code and licence.
 rm -rf /work
 mkdir -p /work
 tar -C /src -cf - CMakeLists.txt LICENSE cmake src art data fonts packaging translations \
     third_party/scintilla/License.txt third_party/scintilla/include third_party/scintilla/src \
     third_party/scintilla/qt/ScintillaEditBase \
     third_party/lexilla/License.txt third_party/lexilla/include third_party/lexilla/src third_party/lexilla/lexlib \
-    third_party/lexilla/lexers | tar -C /work -xf -
+    third_party/lexilla/lexers third_party/boost-regex/include | tar -C /work -xf -
 
 cmake -S /work -B /work/build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCHRONO_TEXT_BUILD_TESTS=OFF \
     -DCMAKE_PREFIX_PATH="$QT" -DCMAKE_CXX_COMPILER_LAUNCHER=ccache \
@@ -122,6 +123,7 @@ licence qt /work/packaging/licences/LGPL-3.0.txt /work/packaging/licences/GPL-3.
     /work/packaging/licences/GPL-2.0.txt "$QT"/sbom/*.spdx*
 licence scintilla /work/third_party/scintilla/License.txt
 licence lexilla /work/third_party/lexilla/License.txt
+licence boost-regex /work/packaging/licences/BSL-1.0.txt
 licence noto-fonts /work/fonts/OFL.txt
 find "$LICENCES" -type f -exec chmod 0644 {} +
 

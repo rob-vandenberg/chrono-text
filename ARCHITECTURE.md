@@ -159,3 +159,10 @@ C++20, Qt 6 Widgets, built with CMake.
     present one, moves the selections along, and checks the new size before the first change. `finder_replace.cpp` is the
     part of `Finder` behind the three buttons, with their messages. A tab that was not painted yet since the start gets its moved
     place through `setWaitingTextPlace`. The status bar counts the length once before each painting, not at every change.
+46. Regular expressions: `src/search/regular_expression.*` is the only file that sees Boost.Regex (`third_party/boost-regex`, headers only,
+    in standalone mode). `searched_characters.h` gives it the UTF-8 bytes of the text area as characters, without a copy, and holds the
+    clock that stops a search; `unicode_traits.h` answers its questions about characters with Qt's tables, so that ICU isn't needed. The
+    clock is asked at every 65,536th step through the text; the library's own limit of steps is raised and only the net under it, because
+    it also stopped ordinary searches in large files. A stopped search throws `text_search::TakesTooLong`, which `Finder` turns into
+    a message. `text_replace::replaceAllMatches` collects every match with its new text first and changes the text only then.
+    `MatchCounter` counts in a thread of its own, in a copy of the text, because a search of the library can't be interrupted and continued.

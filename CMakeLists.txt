@@ -1,10 +1,11 @@
 cmake_minimum_required(VERSION 3.16)
-project(chrono-text VERSION 0.1.49 LANGUAGES CXX)
+project(chrono-text VERSION 0.1.50 LANGUAGES CXX)
 
 # --- Version ------------------------------------------------------------
-# CMakeLists.txt 0.1.49
+# CMakeLists.txt 0.1.50
 
 # --- Version history ----------------------------------------------------
+# v0.1.50: Regular expressions, with Boost.Regex from third_party
 # v0.1.49: Replace
 # v0.1.48: Menus and lists open inside the window
 # v0.1.47: The place in each tab
@@ -170,6 +171,7 @@ add_library(chrono_text_core STATIC
     src/search/history_field.cpp
     src/search/match_background.cpp
     src/search/match_counter.cpp
+    src/search/regular_expression.cpp
     src/search/result_line.cpp
     src/search/search_options.cpp
     src/search/text_search.cpp
@@ -184,6 +186,8 @@ add_library(chrono_text_core STATIC
     src/menus/help_menu.cpp
 )
 target_include_directories(chrono_text_core PUBLIC src)
+# Boost.Regex only, without the rest of Boost: its unchanged source, of which the headers are all it needs
+target_include_directories(chrono_text_core SYSTEM PRIVATE third_party/boost-regex/include)
 target_compile_definitions(chrono_text_core PUBLIC CHRONO_TEXT_VERSION="${PROJECT_VERSION}")
 target_compile_options(chrono_text_core PRIVATE -Wall -Wextra -Wpedantic)
 target_link_libraries(chrono_text_core PUBLIC Qt6::Widgets Qt6::Svg Qt6::Network scintilla_qt lexilla PkgConfig::UCHARDET)
@@ -412,3 +416,9 @@ target_compile_options(test_replace PRIVATE -Wall -Wextra -Wpedantic)
 target_link_libraries(test_replace PRIVATE chrono_text_core Qt6::Test)
 add_test(NAME test_replace COMMAND test_replace)
 set_tests_properties(test_replace PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_QPA_PLATFORM=offscreen:size=1920x1080")
+
+add_executable(test_regular_expressions tests/test_regular_expressions.cpp)
+target_compile_options(test_regular_expressions PRIVATE -Wall -Wextra -Wpedantic)
+target_link_libraries(test_regular_expressions PRIVATE chrono_text_core Qt6::Test)
+add_test(NAME test_regular_expressions COMMAND test_regular_expressions)
+set_tests_properties(test_regular_expressions PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_QPA_PLATFORM=offscreen:size=1920x1080")

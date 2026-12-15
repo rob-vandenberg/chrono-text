@@ -35,9 +35,10 @@ class QTabBar;
 class QToolButton;
 
 // --- Version ------------------------------------------------------------
-// find_window.h 0.1.49
+// find_window.h 0.1.50
 
 // --- Version history ----------------------------------------------------
+// v0.1.50: Regular expressions
 // v0.1.49: The controls of Replace
 // v0.1.45: Initial release
 
@@ -83,6 +84,8 @@ public:
 
 signals:
     void optionsChanged();
+    // One of the two fields could not hold all of a text, only its first `kept` characters.
+    void textCutOff(int kept);
     void transparencyChanged();
     void findAsked(bool isBackward);
     void countAsked();
@@ -107,6 +110,8 @@ private:
     void addButtons(QGridLayout *grid);
     void showChosen();
     void showOpacity();
+    // What the chosen search mode makes grey.
+    void showMode();
     void followScale();
     void takeWidth();
 

@@ -260,3 +260,10 @@ looks only at the edges of the screen. One shared class does it for the whole pr
 Search › Replace... works: Replace, Replace All and Replace All in All Opened Documents, in the modes Normal and Extended, each with
 Undo. 100,000 replacements take about a second in a file of 200 MB. The status bar counted the length at every change of the
 text, which made them four times as slow; it now does so once before each painting.
+
+## 0.1.50 (15 December 2026)
+
+Regular expressions in Find, Count, the background and every replace button, with Boost.Regex 1.93.0 without the rest of Boost. Its
+questions about letters are answered by Qt, so that every alphabet works without another library. An expression that never ends is
+stopped by a clock. Replace All changes the text only after every match was found. Without Wrap around, Count and Replace All
+include a selected match, and a text that is too long for a field gives a warning.

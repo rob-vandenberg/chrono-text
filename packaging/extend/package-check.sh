@@ -6,9 +6,10 @@
 # Copyright (C) 2026 Rob Vandenberg
 #
 # --- Version ------------------------------------------------------------
-# package-check.sh 0.0.14
+# package-check.sh 0.1.50
 #
 # --- Version history ----------------------------------------------------
+# v0.1.50: The licence of Boost.Regex
 # v0.0.14: uchardet is found
 # v0.0.6: The fonts' licence
 # v0.0.4: Initial release: the desktop entry, the icon, the app description and the licences of Scintilla and Lexilla
@@ -22,5 +23,6 @@ set -u
 [ -s /usr/share/metainfo/io.github.rob_vandenberg.chrono_text.metainfo.xml ] || { echo "THE APP DESCRIPTION IS MISSING"; exit 1; }
 [ -s /opt/chrono-text/licences/scintilla/License.txt ] || { echo "SCINTILLA'S LICENCE IS MISSING"; exit 1; }
 [ -s /opt/chrono-text/licences/lexilla/License.txt ] || { echo "LEXILLA'S LICENCE IS MISSING"; exit 1; }
+[ -s /opt/chrono-text/licences/boost-regex/BSL-1.0.txt ] || { echo "THE LICENCE OF BOOST.REGEX IS MISSING"; exit 1; }
 [ -s /opt/chrono-text/licences/noto-fonts/OFL.txt ] || { echo "THE FONTS LICENCE IS MISSING"; exit 1; }
 ldd /opt/chrono-text/chrono-text | grep -q 'libuchardet.so.0 => /' || { echo "UCHARDET IS MISSING"; exit 1; }

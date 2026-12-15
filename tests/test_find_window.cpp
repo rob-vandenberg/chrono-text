@@ -35,8 +35,11 @@
 
 #include <QAction>
 #include <QCheckBox>
+#include <QClipboard>
+#include <QDropEvent>
 #include <QGroupBox>
 #include <QLineEdit>
+#include <QMimeData>
 #include <QPushButton>
 #include <QRadioButton>
 #include <QSettings>
@@ -52,9 +55,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_find_window.cpp 0.1.49
+// test_find_window.cpp 0.1.50
 
 // --- Version history ----------------------------------------------------
+// v0.1.50: Regular expression isn't grey any more
 // v0.1.49: Replace works
 // v0.1.45: Initial release
 
@@ -89,6 +93,9 @@ private slots:
     void itIsSeeThroughWithoutTheFocus();
     void itsHeightIsFixedAndTheSameOnBothTabs();
     void whatComesLaterIsGrey();
+    void aTextThatIsCutOffIsTold_data();
+    void aTextThatIsCutOffIsTold();
+    void aLongSelectionIsCutOffWhenItOpens();
     void noLetterIsUsedTwice();
     void theSettingsWorkAtOnce();
     void theSettingsAreKeptDiscardedAndRestored();
@@ -288,10 +295,17 @@ void TestFindWindow::countTellsWhere()
     QCOMPARE(selected(), Range(8, 11));
     tick("Wrap around", false);
     press("Count");
-    QCOMPARE(message(), QString("Count: 1 match from caret to end-of-file"));
+    QCOMPARE(message(), QString("Count: 2 matches from caret to end-of-file"));  // a selected match belongs to it
     tick("Backward direction", true);
     press("Count");
-    QCOMPARE(message(), QString("Count: 1 match from start-of-file to caret"));
+    QCOMPARE(message(), QString("Count: 2 matches from start-of-file to caret"));
+    select(11, 11);
+    press("Count");
+    QCOMPARE(message(), QString("Count: 2 matches from start-of-file to caret"));
+    tick("Backward direction", false);
+    press("Count");
+    QCOMPARE(message(), QString("Count: 1 match from caret to end-of-file"));
+    tick("Backward direction", true);
     select(0, 11);
     QTRY_VERIFY(button<QCheckBox>("In selection")->isEnabled());
     tick("In selection", true);
@@ -527,11 +541,84 @@ void TestFindWindow::whatComesLaterIsGrey()
     run(Command::Find);
     for (const char *text : {"Find All in Current Document", "Find All in All Opened Documents"})
         QVERIFY2(!button<QPushButton>(text)->isEnabled(), text);
-    QVERIFY(!button<QRadioButton>("Regular expression")->isEnabled());
-    QVERIFY(!button<QCheckBox>(". matches newline")->isEnabled());
     window()->showTab(FindWindow::Tab::Replace);
     QVERIFY(button<QPushButton>("Replace")->isVisible());
     QVERIFY(!button<QPushButton>("Count")->isVisible());
+}
+
+void TestFindWindow::aTextThatIsCutOffIsTold_data()
+{
+    QTest::addColumn<QString>("name");
+    QTest::addRow("Find what") << "findWhat";
+    QTest::addRow("Replace with") << "replaceWith";
+}
+
+void TestFindWindow::aTextThatIsCutOffIsTold()
+{
+    QFETCH(QString, name);
+    const QString warning = "The text is too long: only the first 32,767 characters were kept.";
+    run(Command::Replace);
+    auto *field = window()->findChild<HistoryField *>(name);
+    QLineEdit *line = field->lineEdit();
+    const QString longest(32767, 'x');
+    // By the window itself.
+    field->setText(longest);
+    QCOMPARE(message(), QString());
+    field->setText(longest + 'y');
+    QCOMPARE(message(), warning);
+    const QColor colour = window()->result()->palette().color(QPalette::WindowText);
+    QVERIFY(colour.red() > 2 * colour.green() && colour.red() > 2 * colour.blue());
+    QCOMPARE(field->text(), longest);
+    // By typing: the next action takes the message away.
+    window()->result()->clearMessage();
+    line->setText(longest.chopped(1));
+    line->end(false);
+    QTest::keyClicks(line, "z");
+    QCOMPARE(message(), QString());
+    QTest::keyClicks(line, "z");
+    QCOMPARE(message(), warning);
+    press("Find Next");
+    QVERIFY(message() != warning);
+    // By pasting.
+    line->clear();
+    window()->result()->clearMessage();
+    QGuiApplication::clipboard()->setText(longest);
+    line->paste();
+    QCOMPARE(message(), QString());
+    line->selectAll();
+    QGuiApplication::clipboard()->setText(longest + 'y');
+    line->paste();
+    QCOMPARE(message(), warning);
+    QCOMPARE(field->text(), longest);
+    // By dropping.
+    for (const bool isTooLong : {false, true}) {
+        line->clear();
+        window()->result()->clearMessage();
+        QMimeData dropped;
+        dropped.setText(isTooLong ? longest + 'y' : longest);
+        QDragEnterEvent enter(QPoint(5, 5), Qt::CopyAction, &dropped, Qt::LeftButton, Qt::NoModifier);
+        QCoreApplication::sendEvent(line, &enter);
+        QDropEvent drop(QPointF(5, 5), Qt::CopyAction, &dropped, Qt::LeftButton, Qt::NoModifier);
+        QCoreApplication::sendEvent(line, &drop);
+        QCOMPARE(field->text(), longest);
+        QCOMPARE(message(), isTooLong ? warning : QString());
+    }
+    QGuiApplication::clipboard()->clear();
+}
+
+void TestFindWindow::aLongSelectionIsCutOffWhenItOpens()
+{
+    FindSettings settings = m_window->finder()->settings();
+    settings.longestStart = 100'000;
+    m_window->finder()->setSettings(settings);
+    write(QByteArray(32768, 'x'));
+    select(0, 32767);
+    run(Command::Find);
+    QCOMPARE(message(), QString());
+    window()->reject();
+    select(0, 32768);
+    run(Command::Find);
+    QCOMPARE(message(), QString("The text is too long: only the first 32,767 characters were kept."));
 }
 
 void TestFindWindow::noLetterIsUsedTwice()

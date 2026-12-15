@@ -23,9 +23,10 @@
 #include <QWheelEvent>
 
 // --- Version ------------------------------------------------------------
-// history_field.cpp 0.1.45
+// history_field.cpp 0.1.50
 
 // --- Version history ----------------------------------------------------
+// v0.1.50: It tells when a text is cut off
 // v0.1.45: Initial release
 
 namespace chrono_text {
@@ -41,6 +42,8 @@ HistoryField::HistoryField(QWidget *parent)
     setMinimumContentsLength(fewestLetters);
     setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Fixed);
     setMaxVisibleItems(mostTexts);
+    // Typed, pasted or dropped. The field has no rules for what it takes, so that only its length can be the reason.
+    connect(lineEdit(), &QLineEdit::inputRejected, this, [this] { emit cutOff(lineEdit()->maxLength()); });
     connect(this, &QComboBox::activated, this, &HistoryField::takeFromHistory);
     connect(this, &QComboBox::currentIndexChanged, this, &HistoryField::takeFromHistory);
 }
@@ -53,6 +56,8 @@ QString HistoryField::text() const
 void HistoryField::setText(const QString &text)
 {
     lineEdit()->setText(text);
+    if (text.size() > lineEdit()->maxLength())
+        emit cutOff(lineEdit()->maxLength());
 }
 
 void HistoryField::setHistory(const QStringList &texts)

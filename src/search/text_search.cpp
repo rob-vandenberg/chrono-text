@@ -18,6 +18,7 @@
 #include "search/text_search.h"
 
 #include "search/extended_text.h"
+#include "search/regular_expression.h"
 
 #include <ScintillaEditBase.h>
 #include <Scintilla.h>
@@ -25,9 +26,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// text_search.cpp 0.1.49
+// text_search.cpp 0.1.50
 
 // --- Version history ----------------------------------------------------
+// v0.1.50: Regular expressions
 // v0.1.49: The text meant by what was typed
 // v0.1.45: Initial release
 
@@ -49,8 +51,15 @@ uptr_t number(Position position)
 
 Query queryFor(const SearchOptions &options)
 {
+    const int matchesCase = options.matchesCase ? SCFIND_MATCHCASE : 0;
+    if (options.mode == SearchMode::RegularExpression) {
+        Query query{options.text.toUtf8(), matchesCase, options.dotMatchesNewline, {}};
+        if (!query.isEmpty())
+            query.expression = std::make_shared<const RegularExpression>(options.text, options.matchesCase, options.dotMatchesNewline);
+        return query;
+    }
     const QString text = options.mode == SearchMode::Extended ? extendedText(options.text) : options.text;
-    return {text.toUtf8(), (options.matchesCase ? SCFIND_MATCHCASE : 0) | (options.isWholeWord ? SCFIND_WHOLEWORD : 0)};
+    return {text.toUtf8(), matchesCase | (options.isWholeWord ? SCFIND_WHOLEWORD : 0), false, {}};
 }
 
 QByteArray replacementFor(const SearchOptions &options)
@@ -58,16 +67,31 @@ QByteArray replacementFor(const SearchOptions &options)
     return (options.mode == SearchMode::Extended ? extendedText(options.replacement) : options.replacement).toUtf8();
 }
 
-std::optional<Range> find(ScintillaEditBase *area, const Query &query, Position from, Position to)
+std::optional<Range> find(ScintillaEditBase *area, const Query &query, Position from, Position to, const Manner &manner)
 {
     if (query.isEmpty())
         return std::nullopt;
+    if (query.expression != nullptr) {
+        const auto match = query.expression->find(textIn(area), {from, to}, manner);
+        return match ? std::optional(match->range) : std::nullopt;
+    }
     area->send(SCI_SETSEARCHFLAGS, static_cast<uptr_t>(query.flags));
     area->send(SCI_SETTARGETRANGE, number(from), to);
     const sptr_t start = area->send(SCI_SEARCHINTARGET, number(query.text.size()), reinterpret_cast<sptr_t>(query.text.constData()));
     if (start < 0)
         return std::nullopt;
     return Range{start, area->send(SCI_GETTARGETEND)};
+}
+
+TextPart textIn(ScintillaEditBase *area, const Range &part)
+{
+    const auto *bytes = reinterpret_cast<const char *>(area->send(SCI_GETRANGEPOINTER, number(part.start), part.end - part.start));
+    return {bytes == nullptr ? "" : bytes, part, area->send(SCI_GETLENGTH)};  // an empty text has none
+}
+
+TextPart textIn(ScintillaEditBase *area)
+{
+    return textIn(area, {0, area->send(SCI_GETLENGTH)});
 }
 
 Range selection(ScintillaEditBase *area)

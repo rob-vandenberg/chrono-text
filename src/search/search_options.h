@@ -22,9 +22,10 @@
 class QSettings;
 
 // --- Version ------------------------------------------------------------
-// search_options.h 0.1.49
+// search_options.h 0.1.50
 
 // --- Version history ----------------------------------------------------
+// v0.1.50: Regular expressions
 // v0.1.49: The text to put in
 // v0.1.45: Initial release
 
@@ -42,6 +43,10 @@ struct SearchOptions {
     bool matchesCase = false;
     bool wrapsAround = true;
     SearchMode mode = SearchMode::Normal;
+    bool dotMatchesNewline = false;  // only with a regular expression
+    // With a regular expression these two don't count, whatever was chosen for the other modes.
+    bool searchesBackward() const { return isBackward && mode != SearchMode::RegularExpression; }
+    bool searchesWholeWords() const { return isWholeWord && mode != SearchMode::RegularExpression; }
     bool operator==(const SearchOptions &) const = default;
 };
 

@@ -18,6 +18,7 @@
 #include "search/text_replace.h"
 
 #include "documents/text_place.h"
+#include "search/regular_expression.h"
 
 #include <ScintillaEditBase.h>
 #include <Scintilla.h>
@@ -27,9 +28,10 @@
 #include <optional>
 
 // --- Version ------------------------------------------------------------
-// text_replace.cpp 0.1.49
+// text_replace.cpp 0.1.50
 
 // --- Version history ----------------------------------------------------
+// v0.1.50: Regular expressions
 // v0.1.49: Initial release
 
 namespace chrono_text {
@@ -67,32 +69,6 @@ void put(ScintillaEditBase *area, const Range &match, const QByteArray &replacem
     area->send(SCI_REPLACETARGET, number(replacement.size()), reinterpret_cast<sptr_t>(replacement.constData()));
 }
 
-// Places in the text that go along while it changes from the top down.
-class MovingPlaces
-{
-public:
-    void add(Position *place) { m_places.push_back(place); }
-    void start()
-    {
-        std::sort(m_places.begin(), m_places.end(), [](const Position *left, const Position *right) { return *left < *right; });
-    }
-    // The match as it stands now, where everything before it has already moved by `shift`.
-    void pass(const Range &match, Position shift)
-    {
-        for (; m_next < m_places.size() && *m_places[m_next] + shift < match.end; ++m_next)
-            *m_places[m_next] = std::min(*m_places[m_next] + shift, match.start);  // inside a match: at its start
-    }
-    void finish(Position shift)
-    {
-        for (; m_next < m_places.size(); ++m_next)
-            *m_places[m_next] += shift;
-    }
-
-private:
-    std::vector<Position *> m_places;
-    std::size_t m_next = 0;
-};
-
 struct Selection
 {
     Position anchor = 0;
@@ -115,22 +91,90 @@ void showSelections(const ScintillaEditBase *area, const std::vector<Selection> 
     area->send(SCI_SETMAINSELECTION, main);
 }
 
-// The text area counts lines and places in 31 bits.
+// The selections and the part in view of a text: they go along while it changes from the top down.
+class MovingPlaces
+{
+public:
+    explicit MovingPlaces(ScintillaEditBase *area)
+        : m_area(area)
+        , m_selections(selectionsOf(area))
+        , m_main(static_cast<uptr_t>(area->send(SCI_GETMAINSELECTION)))
+        , m_waiting(waitingTextPlace(area))
+    {
+        // Text put in right at a selection belongs to it: its start stays where it is, its end goes along.
+        for (Selection &selection : m_selections) {
+            m_places.push_back({&selection.anchor, selection.anchor <= selection.caret});
+            m_places.push_back({&selection.caret, selection.caret <= selection.anchor});
+        }
+        // A tab that was not shown yet since the start still has to get its part in view.
+        if (m_waiting && m_waiting->view)
+            m_firstInView = m_area->send(SCI_POSITIONFROMLINE, number(m_waiting->view->firstLine));
+        if (m_firstInView >= 0)
+            m_places.push_back({&m_firstInView, true});
+        std::sort(m_places.begin(), m_places.end(), [](const Place &left, const Place &right) {
+            return *left.position != *right.position ? *left.position < *right.position : left.stays && !right.stays;
+        });
+    }
+    // Puts the text in the place of a match, where everything before the match has already changed.
+    void put(const Range &match, const QByteArray &replacement)
+    {
+        for (; m_next < m_places.size(); ++m_next) {
+            const Place &place = m_places[m_next];
+            const Position now = *place.position + m_shift;
+            if (now > match.end || (now == match.end && (match.start < match.end || !place.stays)))
+                break;
+            *place.position = std::min(now, match.start);  // inside a match: at its start
+        }
+        text_replace::put(m_area, match, replacement);
+        m_shift += replacement.size() - (match.end - match.start);
+    }
+    // How much longer the text before the next match has become.
+    Position shift() const { return m_shift; }
+    void finish()
+    {
+        for (; m_next < m_places.size(); ++m_next)
+            *m_places[m_next].position += m_shift;
+        showSelections(m_area, m_selections, m_main);
+        if (!m_waiting)
+            return;
+        m_waiting->caret = m_selections[m_main].caret;
+        m_waiting->anchor = m_selections[m_main].anchor;
+        if (m_firstInView >= 0)
+            m_waiting->view->firstLine = m_area->send(SCI_LINEFROMPOSITION, number(m_firstInView));
+        setWaitingTextPlace(m_area, *m_waiting);
+    }
+
+private:
+    struct Place {
+        Position *position;
+        bool stays;
+    };
+    ScintillaEditBase *m_area;
+    std::vector<Selection> m_selections;
+    uptr_t m_main;
+    std::optional<TextPlace> m_waiting;
+    Position m_firstInView = -1;
+    std::vector<Place> m_places;
+    std::size_t m_next = 0;
+    Position m_shift = 0;
+};
+
+constexpr Position longestText = std::numeric_limits<int>::max();  // the text area counts lines and places in 31 bits
+
 bool fits(ScintillaEditBase *area, const text_search::Query &query, const QByteArray &replacement, const std::vector<Range> &ranges)
 {
-    constexpr Position most = std::numeric_limits<int>::max();
     const Position length = area->send(SCI_GETLENGTH);
     Position searched = 0;
     for (const Range &range : ranges)
         searched += range.end - range.start;
-    if (length + searched * replacement.size() <= most)
+    if (length + searched * replacement.size() <= longestText)
         return true;  // even when every character is a match
     Position newLength = length;
     for (const Range &range : ranges) {
         for (auto match = text_search::find(area, query, range.start, range.end); match; match = text_search::find(area, query, match->end, range.end))
             newLength += replacement.size() - (match->end - match->start);
     }
-    return newLength <= most;
+    return newLength <= longestText;
 }
 
 } // namespace
@@ -152,36 +196,18 @@ Outcome replaceAll(ScintillaEditBase *area, const text_search::Query &query, con
         return outcome;
     }
 
-    MovingPlaces places;
-    std::vector<Selection> selections = selectionsOf(area);
-    for (Selection &selection : selections) {
-        places.add(&selection.anchor);
-        places.add(&selection.caret);
-    }
-    const uptr_t main = static_cast<uptr_t>(area->send(SCI_GETMAINSELECTION));
-    // A tab that was not shown yet since the start still has to get its part in view.
-    std::optional<TextPlace> waiting = waitingTextPlace(area);
-    Position firstInView = 0;
-    if (waiting && waiting->view)
-        firstInView = area->send(SCI_POSITIONFROMLINE, number(waiting->view->firstLine));
-    const bool isFollowing = waiting && waiting->view && firstInView >= 0;
-    if (isFollowing)
-        places.add(&firstInView);
-    places.start();
-
+    MovingPlaces places(area);
     {
         const UndoStep step(area);
-        Position shift = 0;
         for (const Range &range : ranges) {
-            Position end = range.end + shift;
-            std::optional<Range> match = text_search::find(area, query, range.start + shift, end);
+            Position end = range.end + places.shift();
+            std::optional<Range> match = text_search::find(area, query, range.start + places.shift(), end);
             while (match) {
                 // The next one is found while the text before it is still the old one: a whole word stays one.
                 std::optional<Range> next = text_search::find(area, query, match->end, end);
-                places.pass(*match, shift);
-                put(area, *match, replacement);
-                const Position growth = replacement.size() - (match->end - match->start);
-                shift += growth;
+                const Position before = places.shift();
+                places.put(*match, replacement);
+                const Position growth = places.shift() - before;
                 end += growth;
                 if (next)
                     next = Range{next->start + growth, next->end + growth};
@@ -189,17 +215,61 @@ Outcome replaceAll(ScintillaEditBase *area, const text_search::Query &query, con
                 ++outcome.replaced;
             }
         }
-        places.finish(shift);
     }
+    places.finish();
+    return outcome;
+}
 
-    showSelections(area, selections, main);
-    if (waiting) {
-        waiting->caret = selections[main].caret;
-        waiting->anchor = selections[main].anchor;
-        if (isFollowing)
-            waiting->view->firstLine = area->send(SCI_LINEFROMPOSITION, number(firstInView));
-        setWaitingTextPlace(area, *waiting);
+Outcome replaceAllMatches(ScintillaEditBase *area, const RegularExpression &expression, const QString &codes, const std::vector<Range> &ranges,
+                          const CanHold &canHold, std::optional<QDeadlineTimer> wanted)
+{
+    struct Found {
+        int start;
+        int end;
+        Position textEnd;  // of its new text in `texts`
+    };
+    Outcome outcome;
+    std::vector<Found> all;
+    QByteArray texts;
+    Position newLength = area->send(SCI_GETLENGTH);
+    const std::u32string replacement = codes.toStdU32String();
+    const text_search::TextPart text = text_search::textIn(area);
+    const QDeadlineTimer until = wanted.value_or(text_search::patienceFor(text.length));
+    for (const Range &range : ranges) {
+        text_search::Manner manner{.until = until};
+        Position from = range.start;
+        while (const auto match = expression.find(text, {from, range.end}, manner, &replacement)) {
+            if (until.hasExpired())
+                throw text_search::TakesTooLong();
+            texts += match->replacement;
+            newLength += match->replacement.size() - (match->range.end - match->range.start);
+            if (texts.size() > longestText) {
+                outcome.isTooLarge = true;
+                return outcome;
+            }
+            all.push_back({static_cast<int>(match->range.start), static_cast<int>(match->range.end), texts.size()});
+            from = match->range.end;
+            manner.mayBeEmptyAtStart = false;
+        }
     }
+    if (all.empty())
+        return outcome;
+    outcome.isTooLarge = newLength > longestText;
+    outcome.isRefused = !outcome.isTooLarge && !canHold(texts);
+    if (outcome.isTooLarge || outcome.isRefused)
+        return outcome;
+
+    MovingPlaces places(area);
+    {
+        const UndoStep step(area);
+        Position textStart = 0;
+        for (const Found &each : all) {
+            places.put({each.start + places.shift(), each.end + places.shift()}, texts.sliced(textStart, each.textEnd - textStart));
+            textStart = each.textEnd;
+        }
+    }
+    places.finish();
+    outcome.replaced = static_cast<qint64>(all.size());
     return outcome;
 }
 

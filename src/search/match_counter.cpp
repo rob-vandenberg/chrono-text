@@ -17,17 +17,22 @@
 
 #include "search/match_counter.h"
 
+#include "search/regular_expression.h"
+
 #include <ScintillaEditBase.h>
 #include <Scintilla.h>
 
 #include <QElapsedTimer>
+#include <QThread>
 
 #include <algorithm>
+#include <atomic>
 
 // --- Version ------------------------------------------------------------
-// match_counter.cpp 0.1.45
+// match_counter.cpp 0.1.50
 
 // --- Version history ----------------------------------------------------
+// v0.1.50: Regular expressions, in a thread of their own
 // v0.1.45: Initial release
 
 namespace chrono_text {
@@ -40,12 +45,49 @@ constexpr text_search::Position pieceSize = 1 << 16;  // bytes searched before t
 
 } // namespace
 
+struct MatchCounter::Job {
+    QByteArray text;
+    text_search::Query query;
+    std::vector<text_search::Range> ranges;
+    qint64 matches = 0;
+    bool isGivenUp = false;
+    std::atomic_bool isUnwanted = false;
+    std::unique_ptr<QThread> thread;
+
+    ~Job()
+    {
+        isUnwanted = true;  // it looks at this all the time, so that this takes no time
+        thread->wait();
+    }
+    void count()
+    {
+        const text_search::TextPart whole{text.constData(), {0, text.size()}, text.size()};
+        try {
+            for (const text_search::Range &range : ranges) {
+                text_search::Position from = range.start;
+                bool mayBeEmpty = true;
+                while (const auto match = query.expression->find(whole, {from, range.end}, {.mayBeEmptyAtStart = mayBeEmpty, .until = {}}, nullptr, &isUnwanted)) {
+                    if (isUnwanted)
+                        return;
+                    ++matches;
+                    from = match->range.end;
+                    mayBeEmpty = false;
+                }
+            }
+        } catch (const text_search::TakesTooLong &) {
+            isGivenUp = true;
+        }
+    }
+};
+
 MatchCounter::MatchCounter(QObject *parent)
     : QObject(parent)
 {
     m_next.setSingleShot(true);
     connect(&m_next, &QTimer::timeout, this, [this] { countFor(nextTurns); });
 }
+
+MatchCounter::~MatchCounter() = default;
 
 void MatchCounter::start(ScintillaEditBase *area, const text_search::Query &query, std::vector<text_search::Range> ranges)
 {
@@ -62,12 +104,49 @@ void MatchCounter::start(ScintillaEditBase *area, const text_search::Query &quer
             interrupt();
     });
     connect(area, &QObject::destroyed, this, &MatchCounter::interrupt);
-    countFor(firstTurn);
+    if (m_query.expression != nullptr)
+        startJob();
+    else
+        countFor(firstTurn);
+}
+
+void MatchCounter::startJob()
+{
+    const text_search::TextPart text = text_search::textIn(m_area);
+    m_job = std::make_unique<Job>();
+    m_job->text = QByteArray(text.bytes, text.length);
+    m_job->query = m_query;
+    m_job->ranges = m_ranges;
+    m_job->thread.reset(QThread::create([job = m_job.get()] { job->count(); }));
+    QThread *thread = m_job->thread.get();
+    thread->start();
+    if (thread->wait(firstTurn)) {
+        finishJob();
+        return;
+    }
+    // Nothing is heard from a thread that is gone; one that finished in between still tells it.
+    connect(thread, &QThread::finished, this, &MatchCounter::finishJob, Qt::QueuedConnection);
+    if (thread->isFinished())
+        finishJob();
+}
+
+void MatchCounter::finishJob()
+{
+    if (m_job == nullptr || !m_job->thread->isFinished())
+        return;
+    const qint64 matches = m_job->matches;
+    const bool isGivenUp = m_job->isGivenUp;
+    stop();
+    if (isGivenUp)
+        emit gaveUp();
+    else
+        emit finished(matches);
 }
 
 void MatchCounter::stop()
 {
     m_next.stop();
+    m_job.reset();
     if (m_area != nullptr)
         disconnect(m_area, nullptr, this, nullptr);
     m_area = nullptr;

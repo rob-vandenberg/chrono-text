@@ -433,7 +433,7 @@ to 4), and the owner's decisions.
 4. "Find what" keeps the last 10 texts, newest first, also after a restart.
 5. Options: In selection (off, grey without a selection; ticked by itself for a large selection), Backward direction (off),
    Match whole word only (off), Match case (off), Wrap around (on), and the search mode Normal or Extended. All but In
-   selection are kept for the next start. Without Match case, capitals and small letters are the same in every alphabet.
+   selection are kept for the next start. The third mode is Regular expression, see below. Without Match case, capitals and small letters are the same in every alphabet.
 6. Extended: \n \r \t \0 \\ \xHH \dDDD \oOOO \bBBBBBBBB \uHHHH stand for a character; anything else stays as typed.
 7. Find Next (the button, and Enter) searches in the chosen direction, Shift+Enter the other way. It starts behind the
    selection, or before it. The match is selected; out of view, it comes in the middle of the window, and folded lines
@@ -442,13 +442,14 @@ to 4), and the owner's decisions.
    its tooltip names the options that may be the reason), or the count (blue). The next action clears it. While the window is closed,
    the status bar shows it for 5 seconds.
 9. Count counts in the selection with In selection, else in the entire file with Wrap around, else from the caret to the end
-   or, backward, from the start to the caret. Its number follows Localization.
+   or, backward, from the start to the caret; with a selection, such as a match that was just found, the selection belongs to it. Its number follows Localization.
 10. While the window is open, all matches in view have a background in the theme's colour; where a theme gives the colour of the
     text's own background, the colour of the text is used, so that it can be seen. The selected match keeps the colour of a selection.
 11. Transparency (on): the window is see-through when it loses the focus, or always, as far as the slider says (60%; 20% to 100%).
 12. In a file of 200 MB, typing and scrolling never wait for counting or the background. A search never changes the text, its
     saved state or its undo history.
-13. Grey until their versions come: Regular expression with ". matches newline", and the two Find All buttons.
+13. Grey until their version comes: the two Find All buttons.
+14. Both fields hold at most 32,767 characters. When a text is cut off, however it came in, the bottom line says so in red.
 
 ### Replace
 
@@ -459,7 +460,7 @@ to 4), and the owner's decisions.
 3. Replace: a selected match is replaced and the next one is selected; otherwise only the next match is selected, so that the first
    click shows what will be replaced. What was just put in is not offered as the next match. Each is one step for Undo.
 4. Replace All: in the selection with In selection, else in the entire file with Wrap around, else from the caret to the end
-   or, backward, from the start to the caret: the same matches that Count counts. What was put in is never searched again. One
+   or, backward, from the start to the caret, a selected match included: the same matches that Count counts. What was put in is never searched again. One
    Undo brings back exactly the text of before. The selection covers the same text, with its new length; the caret and the
    scrolling stay.
 5. Replace All in All Opened Documents asks "Are you sure?" first, with No as the default. It works on the whole of every tab,
@@ -471,6 +472,26 @@ to 4), and the owner's decisions.
    every tab with matches that was skipped, and why.
 9. When the text would become larger than 2 GB, nothing is replaced, and the bottom line says so.
 10. A file of 200 MB with 100,000 matches stays usable: a wait cursor shows while it takes long.
+
+### Regular expressions
+
+1. The search mode Regular expression works for Find Next, Count, the background of the matches and every replace button, in the Perl
+   syntax of Boost.Regex. `^` and `$` match at every line, whatever its line ending. "." matches no line ending, unless
+   ". matches newline" is ticked. A character is one in every alphabet: in `.`, `\w`, `\b`, `[[:upper:]]` and without Match case.
+2. It only searches forward: Find Previous and Shift+Enter show a message box that says why. Backward direction and Match whole word only
+   are grey and don't count.
+3. "Replace with" knows `$1` to `$9`, `${10}`, `$&`, `\1`, `$+{name}`, `\n`, `\r`, `\t`, `\x{20AC}`, and `\U`, `\L`, `\u`, `\l` and `\E` for
+   capitals and small letters.
+4. An expression can match a place without text, such as `^`. Find Next puts the caret there with the tip "zero length match", and goes on
+   behind it the next time. Directly behind a match, and inside a line ending of two characters, such a place doesn't count: `.*`
+   matches each line once.
+5. Replace All finds every match before it changes the first: what comes in is never searched, and `^` sees the old lines. When the
+   search fails, the text is unchanged.
+6. A wrong expression: "Find: Invalid regular expression", with the reason in its tooltip.
+7. An expression that takes too long is stopped with a message and nothing is replaced: after 5 seconds, and 1 second more for every
+   10 MB of text. Count runs beside the program: typing and scrolling go on, and any change or new action stops it.
+8. The background takes at most 50 milliseconds; a match longer than the text around the part in view (16 KB) can be without it.
+9. New text that the encoding of the file can't hold is refused, also when a code such as `\x{416}` makes it.
 
 ### Keys of the text area
 

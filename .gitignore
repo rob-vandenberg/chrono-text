@@ -11,7 +11,12 @@ build/
 build-*/
 __pycache__/
 
-# The libraries' own documentation and macOS images: kept on disk unchanged, never in git (the owner, Q9)
+# The libraries' own documentation, tests and macOS images: kept on disk unchanged, never in git (the owner, Q9)
 third_party/scintilla/doc/
 third_party/lexilla/doc/
 third_party/scintilla/cocoa/
+third_party/boost-regex/doc/
+third_party/boost-regex/example/
+third_party/boost-regex/performance/
+third_party/boost-regex/test/
+third_party/boost-regex/tools/

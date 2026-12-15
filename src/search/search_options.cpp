@@ -20,9 +20,10 @@
 #include <QSettings>
 
 // --- Version ------------------------------------------------------------
-// search_options.cpp 0.1.49
+// search_options.cpp 0.1.50
 
 // --- Version history ----------------------------------------------------
+// v0.1.50: Regular expressions
 // v0.1.49: The text to put in
 // v0.1.45: Initial release
 
@@ -37,7 +38,9 @@ const QString wholeWordKey = QStringLiteral("search/whole-word");
 const QString matchCaseKey = QStringLiteral("search/match-case");
 const QString wrapKey = QStringLiteral("search/wrap-around");
 const QString modeKey = QStringLiteral("search/mode");
+const QString dotKey = QStringLiteral("search/dot-matches-newline");
 const QString extendedMode = QStringLiteral("extended");
+const QString regularMode = QStringLiteral("regular-expression");
 const QString normalMode = QStringLiteral("normal");
 const QString transparencyKey = QStringLiteral("search/transparency");
 const QString alwaysKey = QStringLiteral("search/transparency-always");
@@ -58,6 +61,9 @@ SearchOptions keptSearchOptions(const QSettings *settings)
     options.wrapsAround = settings->value(wrapKey, options.wrapsAround).toBool();
     if (settings->value(modeKey).toString() == extendedMode)
         options.mode = SearchMode::Extended;
+    else if (settings->value(modeKey).toString() == regularMode)
+        options.mode = SearchMode::RegularExpression;
+    options.dotMatchesNewline = settings->value(dotKey, options.dotMatchesNewline).toBool();
     return options;
 }
 
@@ -69,7 +75,10 @@ void keepSearchOptions(QSettings &settings, const SearchOptions &options)
     settings.setValue(wholeWordKey, options.isWholeWord);
     settings.setValue(matchCaseKey, options.matchesCase);
     settings.setValue(wrapKey, options.wrapsAround);
-    settings.setValue(modeKey, options.mode == SearchMode::Extended ? extendedMode : normalMode);
+    settings.setValue(modeKey, options.mode == SearchMode::Extended            ? extendedMode
+                               : options.mode == SearchMode::RegularExpression ? regularMode
+                                                                               : normalMode);
+    settings.setValue(dotKey, options.dotMatchesNewline);
 }
 
 WindowTransparency keptTransparency(const QSettings *settings)

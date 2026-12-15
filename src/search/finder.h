@@ -20,6 +20,7 @@
 #include "documents/questions.h"
 #include "search/find_settings.h"
 #include "search/find_window.h"
+#include "search/text_replace.h"
 #include "search/text_search.h"
 #include "shared/localization/c_localization.h"
 
@@ -36,9 +37,10 @@ class QSettings;
 class ScintillaEditBase;
 
 // --- Version ------------------------------------------------------------
-// finder.h 0.1.49
+// finder.h 0.1.50
 
 // --- Version history ----------------------------------------------------
+// v0.1.50: Regular expressions
 // v0.1.49: Replacing
 // v0.1.45: Initial release
 
@@ -82,7 +84,15 @@ private:
     void takeTextFrom(ScintillaEditBase *area);
     void find(bool isBackward);
     // The next match from the selection on, `isAround` when it came from the other side.
-    std::optional<text_search::Range> nextMatch(ScintillaEditBase *area, bool isBackward, bool &isAround) const;
+    // `mayBeEmptyHere` for a match of a regular expression that holds no text, right there.
+    std::optional<text_search::Range> nextMatch(ScintillaEditBase *area, const text_search::Query &query, bool isBackward,
+                                                bool mayBeEmptyHere, bool &isAround) const;
+    // Selects the match, or puts the caret at an empty one and says so.
+    void showMatch(ScintillaEditBase *area, const text_search::Range &match);
+    // Whether the caret still stands at the empty match that was found last.
+    bool isAtEmptyMatch(ScintillaEditBase *area) const;
+    // Tells what is wrong with a regular expression; false when it can be searched.
+    bool refusesExpression(const text_search::Query &query);
     void count();
     // What Count and Replace All work on.
     std::vector<text_search::Range> chosenRanges(ScintillaEditBase *area);
@@ -91,7 +101,9 @@ private:
     void replaceInAll();
     // Makes ready for a replace button; false when there is nothing to search for.
     bool startReplacing();
-    bool refusesReplacement(const Document *document);
+    bool refusesReplacement(const Document *document, const QByteArray &replacement);
+    void tellRefusedReplacement(const Document *document);
+    text_replace::Outcome replaceAllIn(const Document *document, const text_search::Query &query, const std::vector<text_search::Range> &ranges) const;
     void showMayReplace();
     QString number(qint64 value) const;
     void showCount(qint64 matches);
@@ -119,6 +131,8 @@ private:
     CLocalization m_localization;
     enum class Counted { Selection, File, ToEnd, FromStart } m_counted = Counted::File;
     QPointer<ScintillaEditBase> m_followed;
+    QPointer<ScintillaEditBase> m_emptyMatchArea;  // where an empty match was found last, and
+    text_search::Position m_emptyMatch = 0;        // its place there
 };
 
 } // namespace chrono_text
