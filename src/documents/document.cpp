@@ -27,9 +27,10 @@
 #include <QUuid>
 
 // --- Version ------------------------------------------------------------
-// document.cpp 0.0.14
+// document.cpp 0.0.16
 
 // --- Version history ----------------------------------------------------
+// v0.0.16: The language
 // v0.0.14: Its encoding and its line ending
 // v0.0.13: Its backup name, the known disk state kept between starts, and the signal edited
 // v0.0.12: The file's state on disk
@@ -221,6 +222,23 @@ QString Document::encoding() const
 void Document::setEncoding(const QString &encoding)
 {
     m_encoding = encoding;
+    emit stateChanged();
+}
+
+QString Document::language() const
+{
+    return m_language;
+}
+
+bool Document::isLanguageChosen() const
+{
+    return m_languageChosen;
+}
+
+void Document::setLanguage(const QString &name, bool chosen)
+{
+    m_language = name;
+    m_languageChosen = chosen;
     emit stateChanged();
 }
 

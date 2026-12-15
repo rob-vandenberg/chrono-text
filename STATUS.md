@@ -1,11 +1,12 @@
 # Status of Chrono Text
 
-Version 0.0.15: the window holds documents in tabs, each with a text area that has the reference program's default
+Version 0.0.16: the window holds documents in tabs, each with a text area that has the reference program's default
 keys. New, Open, the saves and the closes of the File menu work, with their questions; the title shows the file's
 full path. The File menu keeps the recent files list, files changed or deleted by another program are noticed, and
 files given at start (or to a second start) open in tabs. Exit keeps every tab, unsaved changes included, for the
-next start. Files are read and saved in their own encoding, which the Encoding menu shows and changes. The status bar shows the
-length, position or selection, line endings, encoding and typing mode. Menu items without behaviour yet are greyed out. The window shows the application icon, and the program can be built into `.deb` and `.rpm` packages.
+next start. Files are read and saved in their own encoding, which the Encoding menu shows and changes. Each tab has a language,
+recognised from the file or chosen in the Language menu (colouring comes later). The status bar shows the
+language, length, position or selection, line endings, encoding and typing mode. Menu items without behaviour yet are greyed out. The window shows the application icon, and the program can be built into `.deb` and `.rpm` packages.
 Every menu text can be translated and changes at once with the language; only US English is carried yet.
 The window and menus use the Chrono palette (Light, Dark, Follow the system), Noto Sans 10pt and the UI scaling.
 The window remembers its size and place, and only one Chrono Text runs per person.

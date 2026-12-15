@@ -1,0 +1,258 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+//
+// Chrono Text, a text editor for Linux.
+// Copyright (C) 2026 Rob Vandenberg <RobVandenberg64@gmail.com>
+//
+// This program is free software: you can redistribute it and/or modify it
+// under the terms of the GNU Affero General Public License version 3 as
+// published by the Free Software Foundation.
+//
+// This program is distributed in the hope that it will be useful, but
+// WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU Affero
+// General Public License for more details.
+//
+// You should have received a copy of the GNU Affero General Public License
+// along with this program. If not, see <https://www.gnu.org/licenses/>.
+
+
+#include "documents/languages.h"
+
+#include <QCoreApplication>
+#include <QFile>
+#include <QFileInfo>
+#include <QStandardPaths>
+#include <QXmlStreamReader>
+
+// --- Version ------------------------------------------------------------
+// languages.cpp 0.0.16
+
+// --- Version history ----------------------------------------------------
+// v0.0.16: Initial release
+
+namespace chrono_text::languages {
+
+namespace {
+
+constexpr int firstLineLength = 40;
+
+// The files without an extension that are known by their name, in lower case.
+const std::vector<std::pair<QString, QString>> &knownNames()
+{
+    static const std::vector<std::pair<QString, QString>> names{
+        {QStringLiteral("makefile"), QStringLiteral("makefile")}, {QStringLiteral("gnumakefile"), QStringLiteral("makefile")},
+        {QStringLiteral("cmakelists.txt"), QStringLiteral("cmake")},
+        {QStringLiteral("sconstruct"), QStringLiteral("python")}, {QStringLiteral("sconscript"), QStringLiteral("python")},
+        {QStringLiteral("wscript"), QStringLiteral("python")},
+        {QStringLiteral("rakefile"), QStringLiteral("ruby")}, {QStringLiteral("vagrantfile"), QStringLiteral("ruby")},
+        {QStringLiteral("crontab"), QStringLiteral("bash")}, {QStringLiteral("pkgbuild"), QStringLiteral("bash")},
+        {QStringLiteral("apkbuild"), QStringLiteral("bash")},
+    };
+    return names;
+}
+
+QString byFirstLine(const QByteArray &text)
+{
+    QByteArray rest = text.startsWith("\xEF\xBB\xBF") ? text.mid(3) : text;
+    qsizetype start = 0;
+    while (start < rest.size() && (rest[start] == ' ' || rest[start] == '\t' || rest[start] == '\r' || rest[start] == '\n'))
+        ++start;
+    qsizetype end = start;
+    while (end < rest.size() && end - start < firstLineLength && rest[end] != '\r' && rest[end] != '\n')
+        ++end;
+    const QByteArray line = rest.mid(start, end - start);
+    if (line.startsWith("#!")) {
+        if (line.contains("sh"))
+            return QStringLiteral("bash");
+        for (const auto &[word, language] : {std::pair{"python", "python"}, {"perl", "perl"}, {"php", "php"}, {"ruby", "ruby"},
+                                             {"node", "javascript.js"}}) {
+            if (line.contains(word))
+                return QString::fromLatin1(language);
+        }
+        return normal;
+    }
+    const QByteArray lower = line.toLower();
+    if (lower.startsWith("<?xml"))
+        return QStringLiteral("xml");
+    if (lower.startsWith("<?php"))
+        return QStringLiteral("php");
+    if (lower.startsWith("<html") || lower.startsWith("<!doctype html"))
+        return QStringLiteral("html");
+    if (lower.startsWith("<?"))
+        return QStringLiteral("php");
+    return normal;
+}
+
+} // namespace
+
+const std::vector<LanguageInfo> &all()
+{
+    static const std::vector<LanguageInfo> table{
+        {QT_TRANSLATE_NOOP("Menu", "None (Normal Text)"), QStringLiteral("normal"), QT_TRANSLATE_NOOP("StatusBar", "Normal text file")},
+        {QT_TRANSLATE_NOOP("Menu", "ActionScript"), QStringLiteral("actionscript"), QT_TRANSLATE_NOOP("StatusBar", "Flash ActionScript file")},
+        {QT_TRANSLATE_NOOP("Menu", "Ada"), QStringLiteral("ada"), QT_TRANSLATE_NOOP("StatusBar", "Ada file")},
+        {QT_TRANSLATE_NOOP("Menu", "ASN.1"), QStringLiteral("asn1"), QT_TRANSLATE_NOOP("StatusBar", "Abstract Syntax Notation One file")},
+        {QT_TRANSLATE_NOOP("Menu", "ASP"), QStringLiteral("asp"), QT_TRANSLATE_NOOP("StatusBar", "Active Server Pages script file")},
+        {QT_TRANSLATE_NOOP("Menu", "Assembly"), QStringLiteral("asm"), QT_TRANSLATE_NOOP("StatusBar", "Assembly language source file")},
+        {QT_TRANSLATE_NOOP("Menu", "AutoIt"), QStringLiteral("autoit"), QT_TRANSLATE_NOOP("StatusBar", "AutoIt")},
+        {QT_TRANSLATE_NOOP("Menu", "AviSynth"), QStringLiteral("avs"), QT_TRANSLATE_NOOP("StatusBar", "AviSynth scripts files")},
+        {QT_TRANSLATE_NOOP("Menu", "BaanC"), QStringLiteral("baanc"), QT_TRANSLATE_NOOP("StatusBar", "BaanC File")},
+        {QT_TRANSLATE_NOOP("Menu", "Batch"), QStringLiteral("batch"), QT_TRANSLATE_NOOP("StatusBar", "Batch file")},
+        {QT_TRANSLATE_NOOP("Menu", "Blitzbasic"), QStringLiteral("blitzbasic"), QT_TRANSLATE_NOOP("StatusBar", "BlitzBasic file")},
+        {QT_TRANSLATE_NOOP("Menu", "C"), QStringLiteral("c"), QT_TRANSLATE_NOOP("StatusBar", "C source file")},
+        {QT_TRANSLATE_NOOP("Menu", "C#"), QStringLiteral("cs"), QT_TRANSLATE_NOOP("StatusBar", "C# source file")},
+        {QT_TRANSLATE_NOOP("Menu", "C++"), QStringLiteral("cpp"), QT_TRANSLATE_NOOP("StatusBar", "C++ source file")},
+        {QT_TRANSLATE_NOOP("Menu", "Caml"), QStringLiteral("caml"), QT_TRANSLATE_NOOP("StatusBar", "Categorical Abstract Machine Language")},
+        {QT_TRANSLATE_NOOP("Menu", "CMake"), QStringLiteral("cmake"), QT_TRANSLATE_NOOP("StatusBar", "CMake file")},
+        {QT_TRANSLATE_NOOP("Menu", "COBOL"), QStringLiteral("cobol"), QT_TRANSLATE_NOOP("StatusBar", "COmmon Business Oriented Language")},
+        {QT_TRANSLATE_NOOP("Menu", "CSound"), QStringLiteral("csound"), QT_TRANSLATE_NOOP("StatusBar", "Csound file")},
+        {QT_TRANSLATE_NOOP("Menu", "CoffeeScript"), QStringLiteral("coffeescript"), QT_TRANSLATE_NOOP("StatusBar", "CoffeeScript file")},
+        {QT_TRANSLATE_NOOP("Menu", "CSS"), QStringLiteral("css"), QT_TRANSLATE_NOOP("StatusBar", "Cascade Style Sheets File")},
+        {QT_TRANSLATE_NOOP("Menu", "D"), QStringLiteral("d"), QT_TRANSLATE_NOOP("StatusBar", "D programming language")},
+        {QT_TRANSLATE_NOOP("Menu", "Diff"), QStringLiteral("diff"), QT_TRANSLATE_NOOP("StatusBar", "Diff file")},
+        {QT_TRANSLATE_NOOP("Menu", "Erlang"), QStringLiteral("erlang"), QT_TRANSLATE_NOOP("StatusBar", "Erlang file")},
+        {QT_TRANSLATE_NOOP("Menu", "ErrorList"), QStringLiteral("errorlist"), QT_TRANSLATE_NOOP("StatusBar", "ErrorList file")},
+        {QT_TRANSLATE_NOOP("Menu", "Escape Sequence (ANSI)"), QStringLiteral("escseq"), QT_TRANSLATE_NOOP("StatusBar", "Escape Sequence (ANSI) file")},
+        {QT_TRANSLATE_NOOP("Menu", "ESCRIPT"), QStringLiteral("escript"), QT_TRANSLATE_NOOP("StatusBar", "ESCRIPT file")},
+        {QT_TRANSLATE_NOOP("Menu", "Forth"), QStringLiteral("forth"), QT_TRANSLATE_NOOP("StatusBar", "Forth file")},
+        {QT_TRANSLATE_NOOP("Menu", "Fortran (free form)"), QStringLiteral("fortran"), QT_TRANSLATE_NOOP("StatusBar", "Fortran free form source file")},
+        {QT_TRANSLATE_NOOP("Menu", "Fortran (fixed form)"), QStringLiteral("fortran77"), QT_TRANSLATE_NOOP("StatusBar", "Fortran fixed form source file")},
+        {QT_TRANSLATE_NOOP("Menu", "Freebasic"), QStringLiteral("freebasic"), QT_TRANSLATE_NOOP("StatusBar", "FreeBasic file")},
+        {QT_TRANSLATE_NOOP("Menu", "GDScript"), QStringLiteral("gdscript"), QT_TRANSLATE_NOOP("StatusBar", "GDScript file")},
+        {QT_TRANSLATE_NOOP("Menu", "Go"), QStringLiteral("go"), QT_TRANSLATE_NOOP("StatusBar", "Go source file")},
+        {QT_TRANSLATE_NOOP("Menu", "Gui4Cli"), QStringLiteral("gui4cli"), QT_TRANSLATE_NOOP("StatusBar", "Gui4Cli file")},
+        {QT_TRANSLATE_NOOP("Menu", "Haskell"), QStringLiteral("haskell"), QT_TRANSLATE_NOOP("StatusBar", "Haskell")},
+        {QT_TRANSLATE_NOOP("Menu", "Hollywood"), QStringLiteral("hollywood"), QT_TRANSLATE_NOOP("StatusBar", "Hollywood script")},
+        {QT_TRANSLATE_NOOP("Menu", "HTML"), QStringLiteral("html"), QT_TRANSLATE_NOOP("StatusBar", "Hyper Text Markup Language file")},
+        {QT_TRANSLATE_NOOP("Menu", "INI file"), QStringLiteral("ini"), QT_TRANSLATE_NOOP("StatusBar", "MS ini file")},
+        {QT_TRANSLATE_NOOP("Menu", "Inno Setup"), QStringLiteral("inno"), QT_TRANSLATE_NOOP("StatusBar", "Inno Setup script")},
+        {QT_TRANSLATE_NOOP("Menu", "Intel HEX"), QStringLiteral("ihex"), QT_TRANSLATE_NOOP("StatusBar", "Intel HEX binary data")},
+        {QT_TRANSLATE_NOOP("Menu", "Java"), QStringLiteral("java"), QT_TRANSLATE_NOOP("StatusBar", "Java source file")},
+        {QT_TRANSLATE_NOOP("Menu", "JavaScript"), QStringLiteral("javascript.js"), QT_TRANSLATE_NOOP("StatusBar", "JavaScript file")},
+        {QT_TRANSLATE_NOOP("Menu", "JSON"), QStringLiteral("json"), QT_TRANSLATE_NOOP("StatusBar", "JSON file")},
+        {QT_TRANSLATE_NOOP("Menu", "JSON5"), QStringLiteral("json5"), QT_TRANSLATE_NOOP("StatusBar", "JSON5 file")},
+        {QT_TRANSLATE_NOOP("Menu", "JSP"), QStringLiteral("jsp"), QT_TRANSLATE_NOOP("StatusBar", "JavaServer Pages script file")},
+        {QT_TRANSLATE_NOOP("Menu", "KIXtart"), QStringLiteral("kix"), QT_TRANSLATE_NOOP("StatusBar", "KiXtart file")},
+        {QT_TRANSLATE_NOOP("Menu", "LaTeX"), QStringLiteral("latex"), QT_TRANSLATE_NOOP("StatusBar", "LaTeX file")},
+        {QT_TRANSLATE_NOOP("Menu", "LISP"), QStringLiteral("lisp"), QT_TRANSLATE_NOOP("StatusBar", "List Processing language file")},
+        {QT_TRANSLATE_NOOP("Menu", "Lua"), QStringLiteral("lua"), QT_TRANSLATE_NOOP("StatusBar", "Lua source File")},
+        {QT_TRANSLATE_NOOP("Menu", "Makefile"), QStringLiteral("makefile"), QT_TRANSLATE_NOOP("StatusBar", "Makefile")},
+        {QT_TRANSLATE_NOOP("Menu", "Matlab"), QStringLiteral("matlab"), QT_TRANSLATE_NOOP("StatusBar", "MATrix LABoratory")},
+        {QT_TRANSLATE_NOOP("Menu", "Microsoft Transact-SQL"), QStringLiteral("mssql"), QT_TRANSLATE_NOOP("StatusBar", "Microsoft Transact-SQL (SQL Server) file")},
+        {QT_TRANSLATE_NOOP("Menu", "MMIXAL"), QStringLiteral("mmixal"), QT_TRANSLATE_NOOP("StatusBar", "MMIXAL file")},
+        {QT_TRANSLATE_NOOP("Menu", "MS-DOS Style"), QStringLiteral("nfo"), QT_TRANSLATE_NOOP("StatusBar", "MSDOS Style/ASCII Art")},
+        {QT_TRANSLATE_NOOP("Menu", "Nim"), QStringLiteral("nim"), QT_TRANSLATE_NOOP("StatusBar", "Nim file")},
+        {QT_TRANSLATE_NOOP("Menu", "Nncrontab"), QStringLiteral("nncrontab"), QT_TRANSLATE_NOOP("StatusBar", "extended crontab file")},
+        {QT_TRANSLATE_NOOP("Menu", "NSIS"), QStringLiteral("nsis"), QT_TRANSLATE_NOOP("StatusBar", "Nullsoft Scriptable Install System script file")},
+        {QT_TRANSLATE_NOOP("Menu", "Objective-C"), QStringLiteral("objc"), QT_TRANSLATE_NOOP("StatusBar", "Objective-C source file")},
+        {QT_TRANSLATE_NOOP("Menu", "OScript"), QStringLiteral("oscript"), QT_TRANSLATE_NOOP("StatusBar", "OScript source file")},
+        {QT_TRANSLATE_NOOP("Menu", "Pascal"), QStringLiteral("pascal"), QT_TRANSLATE_NOOP("StatusBar", "Pascal source file")},
+        {QT_TRANSLATE_NOOP("Menu", "Perl"), QStringLiteral("perl"), QT_TRANSLATE_NOOP("StatusBar", "Perl source file")},
+        {QT_TRANSLATE_NOOP("Menu", "PHP"), QStringLiteral("php"), QT_TRANSLATE_NOOP("StatusBar", "PHP Hypertext Preprocessor file")},
+        {QT_TRANSLATE_NOOP("Menu", "PostScript"), QStringLiteral("postscript"), QT_TRANSLATE_NOOP("StatusBar", "PostScript file")},
+        {QT_TRANSLATE_NOOP("Menu", "PowerShell"), QStringLiteral("powershell"), QT_TRANSLATE_NOOP("StatusBar", "Windows PowerShell")},
+        {QT_TRANSLATE_NOOP("Menu", "Properties"), QStringLiteral("props"), QT_TRANSLATE_NOOP("StatusBar", "Properties file")},
+        {QT_TRANSLATE_NOOP("Menu", "Purebasic"), QStringLiteral("purebasic"), QT_TRANSLATE_NOOP("StatusBar", "PureBasic file")},
+        {QT_TRANSLATE_NOOP("Menu", "Python"), QStringLiteral("python"), QT_TRANSLATE_NOOP("StatusBar", "Python file")},
+        {QT_TRANSLATE_NOOP("Menu", "R"), QStringLiteral("r"), QT_TRANSLATE_NOOP("StatusBar", "R programming language")},
+        {QT_TRANSLATE_NOOP("Menu", "Raku"), QStringLiteral("raku"), QT_TRANSLATE_NOOP("StatusBar", "Raku source file")},
+        {QT_TRANSLATE_NOOP("Menu", "REBOL"), QStringLiteral("rebol"), QT_TRANSLATE_NOOP("StatusBar", "REBOL file")},
+        {QT_TRANSLATE_NOOP("Menu", "Registry"), QStringLiteral("registry"), QT_TRANSLATE_NOOP("StatusBar", "registry file")},
+        {QT_TRANSLATE_NOOP("Menu", "Resource file"), QStringLiteral("rc"), QT_TRANSLATE_NOOP("StatusBar", "Windows Resource file")},
+        {QT_TRANSLATE_NOOP("Menu", "Ruby"), QStringLiteral("ruby"), QT_TRANSLATE_NOOP("StatusBar", "Ruby file")},
+        {QT_TRANSLATE_NOOP("Menu", "Rust"), QStringLiteral("rust"), QT_TRANSLATE_NOOP("StatusBar", "Rust file")},
+        {QT_TRANSLATE_NOOP("Menu", "SAS"), QStringLiteral("sas"), QT_TRANSLATE_NOOP("StatusBar", "SAS file")},
+        {QT_TRANSLATE_NOOP("Menu", "Shell"), QStringLiteral("bash"), QT_TRANSLATE_NOOP("StatusBar", "Unix script file")},
+        {QT_TRANSLATE_NOOP("Menu", "Scheme"), QStringLiteral("scheme"), QT_TRANSLATE_NOOP("StatusBar", "Scheme file")},
+        {QT_TRANSLATE_NOOP("Menu", "Smalltalk"), QStringLiteral("smalltalk"), QT_TRANSLATE_NOOP("StatusBar", "Smalltalk file")},
+        {QT_TRANSLATE_NOOP("Menu", "Spice"), QStringLiteral("spice"), QT_TRANSLATE_NOOP("StatusBar", "spice file")},
+        {QT_TRANSLATE_NOOP("Menu", "SQL"), QStringLiteral("sql"), QT_TRANSLATE_NOOP("StatusBar", "Structured Query Language file")},
+        {QT_TRANSLATE_NOOP("Menu", "Structured Text"), QStringLiteral("fcST"), QT_TRANSLATE_NOOP("StatusBar", "IEC 61131-3 Structured Text file")},
+        {QT_TRANSLATE_NOOP("Menu", "Swift"), QStringLiteral("swift"), QT_TRANSLATE_NOOP("StatusBar", "Swift file")},
+        {QT_TRANSLATE_NOOP("Menu", "S-Record"), QStringLiteral("srec"), QT_TRANSLATE_NOOP("StatusBar", "Motorola S-Record binary data")},
+        {QT_TRANSLATE_NOOP("Menu", "TCL"), QStringLiteral("tcl"), QT_TRANSLATE_NOOP("StatusBar", "Tool Command Language file")},
+        {QT_TRANSLATE_NOOP("Menu", "Tektronix extended HEX"), QStringLiteral("tehex"), QT_TRANSLATE_NOOP("StatusBar", "Tektronix extended HEX binary data")},
+        {QT_TRANSLATE_NOOP("Menu", "TeX"), QStringLiteral("tex"), QT_TRANSLATE_NOOP("StatusBar", "TeX file")},
+        {QT_TRANSLATE_NOOP("Menu", "TOML"), QStringLiteral("toml"), QT_TRANSLATE_NOOP("StatusBar", "Tom's Obvious Minimal Language file")},
+        {QT_TRANSLATE_NOOP("Menu", "txt2tags"), QStringLiteral("txt2tags"), QT_TRANSLATE_NOOP("StatusBar", "txt2tags file")},
+        {QT_TRANSLATE_NOOP("Menu", "TypeScript"), QStringLiteral("typescript"), QT_TRANSLATE_NOOP("StatusBar", "TypeScript file")},
+        {QT_TRANSLATE_NOOP("Menu", "Visual Basic"), QStringLiteral("vb"), QT_TRANSLATE_NOOP("StatusBar", "Visual Basic file")},
+        {QT_TRANSLATE_NOOP("Menu", "Visual Prolog"), QStringLiteral("visualprolog"), QT_TRANSLATE_NOOP("StatusBar", "Visual Prolog file")},
+        {QT_TRANSLATE_NOOP("Menu", "VHDL"), QStringLiteral("vhdl"), QT_TRANSLATE_NOOP("StatusBar", "VHSIC Hardware Description Language file")},
+        {QT_TRANSLATE_NOOP("Menu", "Verilog"), QStringLiteral("verilog"), QT_TRANSLATE_NOOP("StatusBar", "Verilog file")},
+        {QT_TRANSLATE_NOOP("Menu", "XML"), QStringLiteral("xml"), QT_TRANSLATE_NOOP("StatusBar", "eXtensible Markup Language file")},
+        {QT_TRANSLATE_NOOP("Menu", "YAML"), QStringLiteral("yaml"), QT_TRANSLATE_NOOP("StatusBar", "YAML Ain't Markup Language")},
+    };
+    return table;
+}
+
+const LanguageInfo *find(const QString &name)
+{
+    for (const LanguageInfo &language : all()) {
+        if (language.name == name)
+            return &language;
+    }
+    return nullptr;
+}
+
+QString longName(const QString &name)
+{
+    const LanguageInfo *language = find(name);
+    return QCoreApplication::translate("StatusBar", (language == nullptr ? all().front() : *language).longName);
+}
+
+std::vector<Extensions> readExtensions(const QString &file)
+{
+    std::vector<Extensions> result;
+    QFile input(file);
+    if (!input.open(QIODevice::ReadOnly))
+        return result;
+    QXmlStreamReader reader(&input);
+    while (!reader.atEnd()) {
+        reader.readNext();
+        if (reader.isStartElement() && reader.name() == QStringLiteral("Language")) {
+            const QString name = reader.attributes().value(QStringLiteral("name")).toString();
+            const QString extensions = reader.attributes().value(QStringLiteral("ext")).toString().toLower();
+            if (!name.isEmpty())
+                result.push_back({name, extensions.split(QLatin1Char(' '), Qt::SkipEmptyParts)});
+        }
+    }
+    if (reader.hasError())
+        return {};
+    return result;
+}
+
+const std::vector<Extensions> &extensionsFromFile()
+{
+    static const std::vector<Extensions> extensions = [] {
+        const QString own = QStandardPaths::writableLocation(QStandardPaths::GenericConfigLocation) + QStringLiteral("/chrono-text/langs.xml");
+        std::vector<Extensions> read = QFileInfo::exists(own) ? readExtensions(own) : std::vector<Extensions>();
+        return read.empty() ? readExtensions(QStringLiteral(":/data/langs.xml")) : read;
+    }();
+    return extensions;
+}
+
+QString recognise(const QString &path, const QByteArray &text)
+{
+    const QFileInfo info(path);
+    const QString suffix = info.suffix().toLower();
+    if (!suffix.isEmpty()) {
+        const auto &extensions = extensionsFromFile();
+        // From the last language to the first: when two share an extension, the later one wins.
+        for (auto language = extensions.rbegin(); language != extensions.rend(); ++language) {
+            if (language->extensions.contains(suffix)) {
+                if (language->name != normal)
+                    return language->name;
+                break;
+            }
+        }
+    }
+    const QString fileName = info.fileName().toLower();
+    for (const auto &[known, language] : knownNames()) {
+        if (fileName == known)
+            return language;
+    }
+    return byFirstLine(text);
+}
+
+} // namespace chrono_text::languages

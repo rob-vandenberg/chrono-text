@@ -1,10 +1,11 @@
 cmake_minimum_required(VERSION 3.16)
-project(chrono-text VERSION 0.0.15 LANGUAGES CXX)
+project(chrono-text VERSION 0.0.16 LANGUAGES CXX)
 
 # --- Version ------------------------------------------------------------
-# CMakeLists.txt 0.0.15
+# CMakeLists.txt 0.0.16
 
 # --- Version history ----------------------------------------------------
+# v0.0.16: The languages and the shipped langs.xml
 # v0.0.15: The status bar
 # v0.0.14: The encodings, with uchardet from the system (pkg-config)
 # v0.0.13: The session store
@@ -79,6 +80,9 @@ add_library(chrono_text_core STATIC
     src/documents/encoding_commands.cpp
     src/documents/encoding_menu.cpp
     src/documents/document_status_bar.cpp
+    src/documents/languages.cpp
+    src/documents/language_menu.cpp
+    src/menus/language_menu.cpp
     src/menus/file_menu.cpp
     src/menus/edit_menu.cpp
     src/menus/search_menu.cpp
@@ -91,6 +95,8 @@ target_compile_definitions(chrono_text_core PUBLIC CHRONO_TEXT_VERSION="${PROJEC
 target_compile_options(chrono_text_core PRIVATE -Wall -Wextra -Wpedantic)
 target_link_libraries(chrono_text_core PUBLIC Qt6::Widgets Qt6::Svg Qt6::Network scintilla_qt lexilla PkgConfig::UCHARDET)
 # The application icon: its one source is art/chrono-text.svg (G-51)
+# The languages' names and extensions, the reference program's file unchanged (decision 19)
+qt_add_resources(chrono_text_core "languages" PREFIX "/data" BASE data FILES data/langs.xml)
 qt_add_resources(chrono_text_core "icon" PREFIX "/" BASE art FILES art/chrono-text.svg)
 # The program's own icons in both themes (application-requirements.md, section 9.4), and its fonts (section 14)
 file(GLOB CHRONO_TEXT_THEME_ICONS CONFIGURE_DEPENDS art/icons-dark/*.svg art/icons-light/*.svg)
@@ -166,3 +172,9 @@ target_compile_options(test_status_bar PRIVATE -Wall -Wextra -Wpedantic)
 target_link_libraries(test_status_bar PRIVATE chrono_text_core Qt6::Test)
 add_test(NAME test_status_bar COMMAND test_status_bar)
 set_tests_properties(test_status_bar PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+
+add_executable(test_languages tests/test_languages.cpp)
+target_compile_options(test_languages PRIVATE -Wall -Wextra -Wpedantic)
+target_link_libraries(test_languages PRIVATE chrono_text_core Qt6::Test)
+add_test(NAME test_languages COMMAND test_languages)
+set_tests_properties(test_languages PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")

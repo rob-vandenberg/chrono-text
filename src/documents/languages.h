@@ -1,0 +1,67 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+//
+// Chrono Text, a text editor for Linux.
+// Copyright (C) 2026 Rob Vandenberg <RobVandenberg64@gmail.com>
+//
+// This program is free software: you can redistribute it and/or modify it
+// under the terms of the GNU Affero General Public License version 3 as
+// published by the Free Software Foundation.
+//
+// This program is distributed in the hope that it will be useful, but
+// WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU Affero
+// General Public License for more details.
+//
+// You should have received a copy of the GNU Affero General Public License
+// along with this program. If not, see <https://www.gnu.org/licenses/>.
+
+
+#pragma once
+
+#include <QString>
+#include <QStringList>
+
+#include <vector>
+
+// --- Version ------------------------------------------------------------
+// languages.h 0.0.16
+
+// --- Version history ----------------------------------------------------
+// v0.0.16: Initial release
+
+namespace chrono_text {
+
+// A built-in language: its text in the Language menu, its key in langs.xml, and its long name in the status bar.
+struct LanguageInfo {
+    const char *menuText;
+    QString name;
+    const char *longName;
+};
+
+namespace languages {
+
+inline const QString normal = QStringLiteral("normal");
+
+// Every language of the Language menu, None (Normal Text) first.
+const std::vector<LanguageInfo> &all();
+// The language with this key; null when there is none.
+const LanguageInfo *find(const QString &name);
+// The status bar's long name, translated; Normal Text's for an unknown key.
+QString longName(const QString &name);
+
+// A language and its extensions, in the order of langs.xml.
+struct Extensions {
+    QString name;
+    QStringList extensions;
+};
+// The languages of langs.xml: the user's own copy in the settings folder when it has any, else the shipped one.
+const std::vector<Extensions> &extensionsFromFile();
+// The languages of one langs.xml file; empty when it cannot be read.
+std::vector<Extensions> readExtensions(const QString &file);
+
+// The language of a file, recognised by its extension, its name, then its first line (description 02b section 3).
+QString recognise(const QString &path, const QByteArray &text);
+
+} // namespace languages
+
+} // namespace chrono_text

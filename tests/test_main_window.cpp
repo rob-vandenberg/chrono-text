@@ -1,6 +1,7 @@
 #include "application_arguments.h"
 #include "c_about_box.h"
 #include "license_file.h"
+#include "documents/languages.h"
 #include "main_window.h"
 
 #include <ScintillaEditBase.h>
@@ -15,9 +16,10 @@
 #include <QtTest>
 
 // --- Version ------------------------------------------------------------
-// test_main_window.cpp 0.0.14
+// test_main_window.cpp 0.0.16
 
 // --- Version history ----------------------------------------------------
+// v0.0.16: The Language menu follows Encoding
 // v0.0.14: Every item of the Encoding menu is enabled
 // v0.0.12: Reload from Disk is enabled
 // v0.0.11: The title of the first tab; the File menu's working items are enabled
@@ -135,7 +137,7 @@ void TestMainWindow::theMenuBarHoldsTheSixMenusInOrder()
     QStringList titles;
     for (QAction *action : topMenus(window))
         titles << action->text();
-    QCOMPARE(titles, QStringList({"&File", "&Edit", "&Search", "&View", "E&ncoding", "?"}));
+    QCOMPARE(titles, QStringList({"&File", "&Edit", "&Search", "&View", "E&ncoding", "&Language", "?"}));
     QCOMPARE(window.windowTitle(), QStringLiteral("new 1 - Chrono Text"));
 }
 
@@ -193,6 +195,7 @@ void TestMainWindow::eachMenuStartsAndEndsAsTheDescriptionSays()
         {"&Find...", "Find characters in rang&e..."},
         {"Always on &Top", "Monito&ring (tail -f)"},
         {"ANSI", "Convert to UTF-16 LE BOM"},
+        {"None (Normal Text)", "User-Defined"},
         {"About", "About"},
     };
     QCOMPARE(topMenus(window).size(), expected.size());
@@ -206,6 +209,15 @@ void TestMainWindow::eachMenuStartsAndEndsAsTheDescriptionSays()
     QVERIFY(actionAt(window, {"&Edit", "&On Selection", "&Redact Selection █ (Shift: ●)"}));
     QVERIFY(actionAt(window, {"E&ncoding", "Character sets", "Western European", "OEM-US : CP437"}));
     QVERIFY(actionAt(window, {"E&ncoding", "Character sets", "Vietnamese", "Windows-1258"}));
+}
+
+// An item of the Language menu that chooses a language.
+bool isLanguageItem(const QAction *action)
+{
+    const auto &all = chrono_text::languages::all();
+    return std::any_of(all.begin(), all.end(), [action](const chrono_text::LanguageInfo &language) {
+        return action->data().toString() == QLatin1String(language.menuText);
+    });
 }
 
 void TestMainWindow::theWindowsItemsAreReplaced()
@@ -224,6 +236,8 @@ void TestMainWindow::theWindowsItemsAreReplaced()
     QCOMPARE(browsers, QStringList({"&Firefox", "&Chrome"}));
     for (QAction *action : allItems(window)) {
         const QString text = action->text();
+        if (isLanguageItem(action))
+            continue;  // PowerShell the language, not the Windows terminal
         QVERIFY2(!text.contains("Explorer") && !text.contains("PowerShell") && text != "cmd" && !text.contains("Recycle")
                      && !text.contains("in Windows"),
                  qPrintable(text));
@@ -245,9 +259,17 @@ void TestMainWindow::onlyTheWorkingItemsAreEnabled()
                                    "&Close", "Clos&e All", "Close All but Active Document",
                                    "Close All but Pinned Documents", "Close All to the Left", "Close All to the Right",
                                    "Close All Unchanged", "Re&load from Disk"};
-    // Every item of the Encoding menu works.
+    // Every item of the Encoding menu works, and every language of the Language menu.
     QSet<QString> encodingItems;
     for (QAction *top : topMenus(window)) {
+        if (top->text() == "&Language") {
+            QList<QAction *> items;
+            collectItems({top}, items);
+            for (QAction *item : items) {
+                if (isLanguageItem(item))
+                    encodingItems << item->text();  // the User Defined Language items come later
+            }
+        }
         if (top->text() == "E&ncoding") {
             QList<QAction *> items;
             collectItems({top}, items);

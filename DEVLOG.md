@@ -78,3 +78,9 @@ the Convert to items; Enter inserts the file's own line ending. The packages dep
 
 The status bar: the language, the length and lines, the position or selection, the line endings, the encoding, and
 INS or OVR, for the current tab.
+
+## 0.0.16 (15 December 2026)
+
+Languages: the Language menu with every built-in language, recognition by extension, file name and first line, the
+language's long name in the status bar, and the choice kept through Save As and restarts. The program ships
+`langs.xml`. Colouring follows with step 3.

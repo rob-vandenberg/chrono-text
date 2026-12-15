@@ -19,12 +19,14 @@ class RecentFilesMenu;
 class SessionStore;
 class EncodingMenu;
 class DocumentStatusBar;
+class LanguageMenu;
 }
 
 // --- Version ------------------------------------------------------------
-// main_window.h 0.0.15
+// main_window.h 0.0.16
 
 // --- Version history ----------------------------------------------------
+// v0.0.16: The Language menu
 // v0.0.15: The status bar
 // v0.0.14: The Encoding menu works
 // v0.0.13: The open tabs and unsaved changes are kept between starts; Exit does not ask
@@ -52,6 +54,7 @@ public:
     chrono_text::RecentFilesMenu *recentFilesMenu() const;
     chrono_text::EncodingMenu *encodingMenuItems() const;
     chrono_text::DocumentStatusBar *documentStatusBar() const;
+    chrono_text::LanguageMenu *languageMenuItems() const;
     // The action of a menu item with a command; null for a command no menu item has.
     QAction *actionFor(Command command) const;
 
@@ -80,6 +83,7 @@ private:
     chrono_text::SessionStore *m_session = nullptr;
     chrono_text::EncodingMenu *m_encodingMenu = nullptr;
     chrono_text::DocumentStatusBar *m_statusBar = nullptr;
+    chrono_text::LanguageMenu *m_languageMenu = nullptr;
     CAboutBox *m_about = nullptr;
     std::map<Command, QAction *> m_actions;
 };

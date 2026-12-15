@@ -20,6 +20,7 @@
 
 #include "documents/document.h"
 #include "documents/document_tabs.h"
+#include "documents/languages.h"
 #include "settings/program_scale.h"
 
 #include <ScintillaEditBase.h>
@@ -35,9 +36,10 @@
 #include <functional>
 
 // --- Version ------------------------------------------------------------
-// document_status_bar.cpp 0.0.15
+// document_status_bar.cpp 0.0.16
 
 // --- Version history ----------------------------------------------------
+// v0.0.16: The language's long name
 // v0.0.15: Initial release
 
 namespace chrono_text {
@@ -95,7 +97,6 @@ DocumentStatusBar::DocumentStatusBar(QStatusBar *statusBar, DocumentTabs *tabs)
         else
             statusBar->addPermanentWidget(m_fields[index]);
     }
-    m_fields[Language]->setText(translated("Normal text file"));
     whenScaled(statusBar, [this] {
         for (std::size_t index = Size; index < m_fields.size(); ++index)
             m_fields[index]->setFixedWidth(scaledSize(fieldWidths[index]));
@@ -103,6 +104,7 @@ DocumentStatusBar::DocumentStatusBar(QStatusBar *statusBar, DocumentTabs *tabs)
     connect(m_tabs, &DocumentTabs::currentChanged, this, &DocumentStatusBar::follow);
     connect(m_tabs, &DocumentTabs::documentChanged, this, [this](Document *document) {
         if (document == m_document) {
+            showLanguage();
             showEncoding();
             showLineEnding();
         }
@@ -118,9 +120,10 @@ QStringList DocumentStatusBar::fieldTexts() const
     return texts;
 }
 
-void DocumentStatusBar::setLanguageName(const QString &name)
+void DocumentStatusBar::showLanguage()
 {
-    m_fields[Language]->setText(name);
+    if (m_document != nullptr)
+        m_fields[Language]->setText(languages::longName(m_document->language()));
 }
 
 void DocumentStatusBar::follow(Document *document)
@@ -151,6 +154,7 @@ void DocumentStatusBar::follow(Document *document)
 
 void DocumentStatusBar::showAll()
 {
+    showLanguage();
     showSize();
     showPosition();
     showLineEnding();

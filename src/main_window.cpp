@@ -20,6 +20,7 @@
 #include "documents/encoding_commands.h"
 #include "documents/encoding_menu.h"
 #include "documents/document_status_bar.h"
+#include "documents/language_menu.h"
 
 #include <ScintillaEditBase.h>
 #include <Scintilla.h>
@@ -34,9 +35,10 @@
 #include <QTimer>
 
 // --- Version ------------------------------------------------------------
-// main_window.cpp 0.0.15
+// main_window.cpp 0.0.16
 
 // --- Version history ----------------------------------------------------
+// v0.0.16: The Language menu
 // v0.0.15: The status bar
 // v0.0.14: The Encoding menu works
 // v0.0.13: The open tabs and unsaved changes are kept between starts; Exit does not ask
@@ -73,7 +75,7 @@ MainWindow::MainWindow(QSettings *settings, const QString &backupFolder, QWidget
     if (m_session == nullptr || !m_session->restore())
         m_files->newFile();
 
-    for (const MenuDefinition *definition : {&fileMenu(), &editMenu(), &searchMenu(), &viewMenu(), &encodingMenu(), &helpMenu()}) {
+    for (const MenuDefinition *definition : {&fileMenu(), &editMenu(), &searchMenu(), &viewMenu(), &encodingMenu(), &languageMenu(), &helpMenu()}) {
         for (const auto &[command, action] : addMenu(menuBar(), *definition)) {
             m_actions[command] = action;
             connect(action, &QAction::triggered, this, [this, command = command] { run(command); });
@@ -84,6 +86,7 @@ MainWindow::MainWindow(QSettings *settings, const QString &backupFolder, QWidget
             m_recentMenu = new chrono_text::RecentFilesMenu(fileMenu, exit, m_recent, m_files);
     }
     m_statusBar = new chrono_text::DocumentStatusBar(statusBar(), m_tabs);
+    m_languageMenu = new chrono_text::LanguageMenu(menuBar(), m_tabs);
     m_encodingMenu = new chrono_text::EncodingMenu(menuBar(), m_tabs, new chrono_text::EncodingCommands(m_files, this));
     addScaleKeys(this, m_settings);
     textArea()->setFocus();
@@ -140,6 +143,11 @@ chrono_text::EncodingMenu *MainWindow::encodingMenuItems() const
 chrono_text::DocumentStatusBar *MainWindow::documentStatusBar() const
 {
     return m_statusBar;
+}
+
+chrono_text::LanguageMenu *MainWindow::languageMenuItems() const
+{
+    return m_languageMenu;
 }
 
 void MainWindow::changeEvent(QEvent *event)

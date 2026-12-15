@@ -10,9 +10,10 @@
 #include <QString>
 
 // --- Version ------------------------------------------------------------
-// menu_builder.cpp 0.0.14
+// menu_builder.cpp 0.0.16
 
 // --- Version history ----------------------------------------------------
+// v0.0.16: Menu titles keep their untranslated text too
 // v0.0.14: Each item keeps its untranslated text as its data, so menus built at run time can find it
 // v0.0.5: Every text is translated where it is shown, and again when the language changes
 // v0.0.3: An item's second shortcut
@@ -32,6 +33,7 @@ std::map<Command, QAction *> addMenu(QMenuBar *menuBar, const MenuDefinition &de
 {
     std::map<Command, QAction *> actions;
     QMenu *topMenu = menuBar->addMenu(QString());
+    topMenu->menuAction()->setData(QString::fromUtf8(definition.title));
     showTranslated(topMenu, [topMenu, title = definition.title] { topMenu->setTitle(translated(title)); });
     std::vector<QMenu *> openMenus{topMenu};
     const auto &lines = definition.lines;

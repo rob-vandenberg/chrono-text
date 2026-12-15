@@ -22,6 +22,7 @@
 #include "documents/document_file.h"
 #include "documents/document_tabs.h"
 #include "documents/encoding_detection.h"
+#include "documents/languages.h"
 
 #include <ScintillaEditBase.h>
 #include <Scintilla.h>
@@ -33,9 +34,10 @@
 #include <QJsonObject>
 
 // --- Version ------------------------------------------------------------
-// session_store.cpp 0.0.14
+// session_store.cpp 0.0.16
 
 // --- Version history ----------------------------------------------------
+// v0.0.16: Each tab keeps its language
 // v0.0.14: Each tab keeps its encoding
 // v0.0.13: Initial release
 
@@ -104,6 +106,11 @@ bool SessionStore::restore()
         }  // a file that is gone shows empty, and asks "Keep non existing file"
         document->setTextFromFile(text);
         document->setEncoding(encoding);
+        // The language the tab had, also one the user chose; a tab older than the languages gets it recognised.
+        if (tab.contains(QStringLiteral("language")))
+            document->setLanguage(tab.value(QStringLiteral("language")).toString(), tab.value(QStringLiteral("languageChosen")).toBool());
+        else if (!path.isEmpty())
+            document->setLanguage(languages::recognise(path, document->bytes()));
         if (!backup.isEmpty())
             document->setBackupName(backup);
         if (fromBackup) {
@@ -148,6 +155,8 @@ bool SessionStore::storeNow()
         tab.insert(QStringLiteral("new"), document->newNumber());
         tab.insert(QStringLiteral("pinned"), document->isPinned());
         tab.insert(QStringLiteral("encoding"), document->encoding());
+        tab.insert(QStringLiteral("language"), document->language());
+        tab.insert(QStringLiteral("languageChosen"), document->isLanguageChosen());
         tab.insert(QStringLiteral("caret"), static_cast<qint64>(document->textArea()->send(SCI_GETCURRENTPOS)));
         const bool unsaved = document->isUnsaved();
         tab.insert(QStringLiteral("unsaved"), unsaved);

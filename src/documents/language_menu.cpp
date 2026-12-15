@@ -1,0 +1,98 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+//
+// Chrono Text, a text editor for Linux.
+// Copyright (C) 2026 Rob Vandenberg <RobVandenberg64@gmail.com>
+//
+// This program is free software: you can redistribute it and/or modify it
+// under the terms of the GNU Affero General Public License version 3 as
+// published by the Free Software Foundation.
+//
+// This program is distributed in the hope that it will be useful, but
+// WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU Affero
+// General Public License for more details.
+//
+// You should have received a copy of the GNU Affero General Public License
+// along with this program. If not, see <https://www.gnu.org/licenses/>.
+
+
+#include "documents/language_menu.h"
+
+#include "documents/document.h"
+#include "documents/document_tabs.h"
+#include "documents/languages.h"
+
+#include <QAction>
+#include <QActionGroup>
+#include <QMenu>
+#include <QMenuBar>
+
+// --- Version ------------------------------------------------------------
+// language_menu.cpp 0.0.16
+
+// --- Version history ----------------------------------------------------
+// v0.0.16: Initial release
+
+namespace chrono_text {
+
+namespace {
+
+void collectActions(QMenu *menu, std::vector<QAction *> &into)
+{
+    for (QAction *action : menu->actions()) {
+        if (action->menu() != nullptr)
+            collectActions(action->menu(), into);
+        else
+            into.push_back(action);
+    }
+}
+
+} // namespace
+
+LanguageMenu::LanguageMenu(QMenuBar *menuBar, DocumentTabs *tabs)
+    : QObject(menuBar)
+    , m_tabs(tabs)
+    , m_group(new QActionGroup(this))
+{
+    std::vector<QAction *> actions;
+    for (QAction *top : menuBar->actions()) {
+        // The menu builder keeps each item's untranslated text as its data.
+        if (top->menu() != nullptr && top->data().toString() == QStringLiteral("&Language"))
+            collectActions(top->menu(), actions);
+    }
+    for (QAction *action : actions) {
+        const QString source = action->data().toString();
+        for (const LanguageInfo &language : languages::all()) {
+            if (source != QLatin1String(language.menuText))
+                continue;
+            const QString name = language.name;
+            m_actions[name] = action;
+            action->setEnabled(true);
+            action->setCheckable(true);
+            m_group->addAction(action);
+            connect(action, &QAction::triggered, this, [this, name] {
+                if (Document *document = m_tabs->current(); document != nullptr)
+                    document->setLanguage(name, true);
+            });
+        }
+    }
+    connect(m_tabs, &DocumentTabs::currentChanged, this, &LanguageMenu::showMark);
+    connect(m_tabs, &DocumentTabs::documentChanged, this, &LanguageMenu::showMark);
+    showMark();
+}
+
+QAction *LanguageMenu::action(const QString &name) const
+{
+    const auto found = m_actions.find(name);
+    return found == m_actions.end() ? nullptr : found->second;
+}
+
+void LanguageMenu::showMark()
+{
+    const Document *document = m_tabs->current();
+    const QString language = document == nullptr ? QString() : document->language();
+    for (const auto &[name, action] : m_actions)
+        action->setChecked(name == language);
+}
+
+} // namespace chrono_text

@@ -22,6 +22,7 @@
 #include "documents/document_file.h"
 #include "documents/document_tabs.h"
 #include "documents/encoding_detection.h"
+#include "documents/languages.h"
 #include "documents/encodings.h"
 
 #include <ScintillaEditBase.h>
@@ -35,9 +36,10 @@
 #include <set>
 
 // --- Version ------------------------------------------------------------
-// file_commands.cpp 0.0.14
+// file_commands.cpp 0.0.16
 
 // --- Version history ----------------------------------------------------
+// v0.0.16: Files get their language on opening and on Save As
 // v0.0.14: Files are read and written in their encoding
 // v0.0.12: Files changed or deleted on disk, Reload from Disk; a file saved under a new name leaves the recent list
 // v0.0.11: Initial release
@@ -198,6 +200,7 @@ Document *FileCommands::openPath(const QString &path)
     const DecodedFile decoded = decodeFile(bytes);
     document->setTextFromFile(decoded.text);
     document->setEncoding(decoded.encoding);
+    document->setLanguage(languages::recognise(file, decoded.text));
     document->rememberDiskState();
     m_tabs->append(document);
     m_tabs->setCurrent(document);
@@ -266,6 +269,8 @@ bool FileCommands::saveAs(Document *document)
         return false;
     const QString oldPath = document->isNew() ? QString() : document->path();
     document->setPath(file);
+    if (!document->isLanguageChosen())
+        document->setLanguage(languages::recognise(file, document->bytes()));
     document->markSaved();
     document->rememberDiskState();
     if (!oldPath.isEmpty() && oldPath != file)

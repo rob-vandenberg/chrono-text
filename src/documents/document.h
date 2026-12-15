@@ -26,9 +26,10 @@ class ScintillaEditBase;
 class QWidget;
 
 // --- Version ------------------------------------------------------------
-// document.h 0.0.14
+// document.h 0.0.16
 
 // --- Version history ----------------------------------------------------
+// v0.0.16: The language
 // v0.0.14: Its encoding and its line ending
 // v0.0.13: A name for its backup, the known disk state to keep between starts, and the signal edited
 // v0.0.12: What the file on disk was when last read or written, to see changes by other programs
@@ -84,6 +85,12 @@ public:
     // What Enter inserts: SC_EOL_CRLF, SC_EOL_CR or SC_EOL_LF.
     int lineEnding() const;
 
+    // The language's key in langs.xml (see languages.h); a new file is Normal Text. A language the user chose from
+    // the menu is never replaced by recognising the file.
+    QString language() const;
+    bool isLanguageChosen() const;
+    void setLanguage(const QString &name, bool chosen = false);
+
     // How the file on disk stands against when it was last read or written here.
     enum class DiskState { Same, Changed, Missing };
     DiskState diskState() const;
@@ -117,6 +124,8 @@ private:
     qint64 m_knownSize = -1;
     QString m_backupName;
     QString m_encoding = QStringLiteral("UTF-8");
+    QString m_language = QStringLiteral("normal");
+    bool m_languageChosen = false;
 };
 
 } // namespace chrono_text

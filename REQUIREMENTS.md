@@ -96,7 +96,8 @@ The detailed features are worked out with the owner in brainstorms, and added he
 
 ### Documents and tabs
 
-From the reading chat's description `02a-files-and-tabs.md` (sections 1 to 11) and the owner's decisions.
+From the reading chat's descriptions `02a-files-and-tabs.md` (sections 1 to 12) and `02b-languages.md` (sections 1
+to 4), and the owner's decisions.
 
 1. New (Ctrl+N) opens an empty tab at the end, named "new <n>" with the lowest number no open new tab uses; a new
    file is UTF-8 without BOM with Unix (LF) line endings.
@@ -169,6 +170,18 @@ From the reading chat's description `02a-files-and-tabs.md` (sections 1 to 11) a
     selections show "Sel <count> : <characters> | <lines>", with "..." for the lines above 99 selections. Numbers have
     the system's thousands separators. The fixed fields are 220, 260, 110, 120 and 45 pixels wide at 100%, scaled;
     the language field takes the rest.
+14. Languages (description 02b; decision 19). The program ships the reference program's `langs.xml` unchanged
+    and reads it for the languages' extensions; a user's own copy in `~/.config/chrono-text/langs.xml` is read in its
+    place. Until the colours come (step 3) every language shows as plain text (Q-B).
+15. The Language menu, after Encoding: "None (Normal Text)", then the languages in letter submenus A to V (KIXtart, XML
+    and YAML as single items), then the User Defined Language part, greyed until step 10. The current tab's language
+    has the radio mark; choosing one gives the tab that language and shows its long name in the status bar, and the
+    choice sticks through Save As and the next start.
+16. A file's language is recognised when it is opened and when it is saved under a new name (unless the user chose
+    one): by its extension, ignoring case, with the later language of `langs.xml` winning a shared one (`.tex` is
+    TeX); then a file name such as `Makefile`, `CMakeLists.txt`, `SConstruct`, `Rakefile` or `PKGBUILD`; then the
+    first line (`#!` with `sh`, `python`, `perl`, `php`, `ruby` or `node`; `<?xml`, `<?php`, `<html`,
+    `<!DOCTYPE html`, other `<?`). A new file is Normal Text.
 
 ### Keys of the text area
 

@@ -28,9 +28,10 @@ class QLabel;
 class QStatusBar;
 
 // --- Version ------------------------------------------------------------
-// document_status_bar.h 0.0.15
+// document_status_bar.h 0.0.16
 
 // --- Version history ----------------------------------------------------
+// v0.0.16: The language's long name
 // v0.0.15: Initial release
 
 namespace chrono_text {
@@ -49,12 +50,11 @@ public:
 
     // The fields' texts, left to right.
     QStringList fieldTexts() const;
-    // The language field; the languages fill it in later.
-    void setLanguageName(const QString &name);
 
 private:
     void follow(Document *document);
     void showAll();
+    void showLanguage();
     void showSize();
     void showPosition();
     void showLineEnding();
