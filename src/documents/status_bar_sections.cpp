@@ -10,9 +10,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// status_bar_sections.cpp 0.0.39
+// status_bar_sections.cpp 0.0.41
 
 // --- Version history ----------------------------------------------------
+// v0.0.41: No fixed widths: the room is divided over the texts shown; the short form of the encoding
 // v0.0.39: Initial release
 
 namespace chrono_text {
@@ -21,20 +22,33 @@ namespace {
 
 using Sections = StatusBarSections;
 
-constexpr std::array<int, Sections::sectionCount> standardWidths{0, 220, 260, 110, 120, 45};  // at 100%
 constexpr int betweenSections = 6;  // the distance a status bar keeps between its parts, the same at every scale
 // The least blank space after a text, at 100%. More after a text with wide gaps of its own ("length: 1    lines: 2"), so
 // that it ends clearly where the next section starts.
 constexpr int blankAfterText = 4;
 constexpr int blankAfterGaps = 12;
-constexpr int fewestLetters = 5;    // of a language that is cut off
+constexpr int fewestLetters = 6;    // of a language that is cut off
 
-// The sections that become short, and after that empty, in this order.
-constexpr std::array<Sections::Section, 3> givingUp{Sections::Size, Sections::LineEnding, Sections::Position};
-constexpr int lastStep = 2 * static_cast<int>(givingUp.size());
+enum class GivenUp { Words, All };
 
-constexpr std::array<Sections::Section, 5> allButLanguage{Sections::Size, Sections::Position, Sections::LineEnding,
-                                                          Sections::Encoding, Sections::TypingMode};
+struct Step
+{
+    Sections::Section section;
+    GivenUp givenUp;
+};
+
+// What gives way when the texts do not fit, the first one first. The encoding and the typing mode never go as a whole.
+constexpr std::array<Step, 8> givingUp{{{Sections::Language, GivenUp::All},
+                                        {Sections::Encoding, GivenUp::Words},
+                                        {Sections::Size, GivenUp::Words},
+                                        {Sections::LineEnding, GivenUp::Words},
+                                        {Sections::Position, GivenUp::Words},
+                                        {Sections::Size, GivenUp::All},
+                                        {Sections::LineEnding, GivenUp::All},
+                                        {Sections::Position, GivenUp::All}}};
+
+constexpr std::array<Sections::Section, Sections::sectionCount> leftToRight{
+    Sections::Language, Sections::Size, Sections::Position, Sections::LineEnding, Sections::Encoding, Sections::TypingMode};
 
 } // namespace
 
@@ -52,15 +66,13 @@ StatusBarSections::StatusBarSections(QWidget *parent)
 void StatusBarSections::setText(Section section, const QString &full, const QString &brief)
 {
     Content &content = m_sections[section];
-    if (content.full == full && content.brief == brief)
+    if (content.full == full && content.brief == (brief.isEmpty() ? full : brief))
         return;
     const bool wasCutOff = section == Language && content.label->text() != content.full;
     content.full = full;
-    content.brief = brief;
+    content.brief = brief.isEmpty() ? full : brief;
     measure(section);
-    const bool fits = formOf(section) == Form::None || wasCutOff
-                      || widthFor(section, formOf(section) == Form::Full ? full : brief) <= content.label->width();
-    if (fits)
+    if (formOf(section) == Form::None || wasCutOff || widthFor(section, textOf(section)) <= content.label->width())
         show(section);
     else
         place();
@@ -79,15 +91,25 @@ void StatusBarSections::startAfresh()
 
 StatusBarSections::Form StatusBarSections::formOf(Section section) const
 {
-    if (section == Language)
-        return m_step == 0 ? Form::Full : Form::None;
-    const auto place = std::find(givingUp.begin(), givingUp.end(), section);
-    if (place == givingUp.end())
-        return Form::Full;
-    const int step = static_cast<int>(place - givingUp.begin()) + 1;
-    if (m_step >= step + static_cast<int>(givingUp.size()))
-        return Form::None;
-    return m_step >= step ? Form::Brief : Form::Full;
+    Form form = Form::Full;
+    for (int step = 0; step < m_step; ++step) {
+        if (givingUp[static_cast<std::size_t>(step)].section == section)
+            form = givingUp[static_cast<std::size_t>(step)].givenUp == GivenUp::All ? Form::None : Form::Brief;
+    }
+    return form;
+}
+
+QString StatusBarSections::textOf(Section section) const
+{
+    switch (formOf(section)) {
+    case Form::Full:
+        return m_sections[section].full;
+    case Form::Brief:
+        return m_sections[section].brief;
+    case Form::None:
+        break;
+    }
+    return {};
 }
 
 int StatusBarSections::widthFor(Section section, const QString &text) const
@@ -137,62 +159,52 @@ QString StatusBarSections::languageIn(int width) const
 void StatusBarSections::show(Section section)
 {
     const Content &content = m_sections[section];
-    QString text;
-    if (section == Language)
-        text = formOf(section) == Form::Full ? languageIn(content.label->width()) : QString();
-    else if (formOf(section) != Form::None)
-        text = formOf(section) == Form::Full ? content.full : content.brief;
+    const QString text = section == Language && formOf(section) == Form::Full ? languageIn(content.label->width()) : textOf(section);
     content.label->setText(text);
     content.label->setToolTip(text == content.full ? QString() : content.full);
 }
 
+// What is left of the width when every section shown has the room for its text; negative when the texts do not fit.
+int StatusBarSections::roomLeft() const
+{
+    int room = width() + betweenSections;
+    for (const Section section : leftToRight) {
+        if (formOf(section) != Form::None)
+            room -= smallestWidthOf(section) + betweenSections;
+    }
+    return room;
+}
+
+// The language may be cut off, as long as enough of it stays.
+bool StatusBarSections::fits() const
+{
+    const int room = roomLeft();
+    return room >= 0 || (formOf(Language) == Form::Full && !languageIn(smallestWidthOf(Language) + room).isEmpty());
+}
+
+// The one routine for every window width: chooses the forms, divides the room that is left, and places the sections.
 void StatusBarSections::place()
 {
-    // The sections on the right, with as few blanks as can be; a section that is empty takes no room at all.
-    int smallest = 0;
-    const auto add = [this, &smallest] {
-        smallest = -betweenSections;
-        for (const Section section : allButLanguage) {
-            if (formOf(section) != Form::None)
-                smallest += smallestWidthOf(section) + betweenSections;
-        }
-        return smallest;
-    };
-    while (add() > width() && m_step < lastStep)
+    while (!fits() && m_step < static_cast<int>(givingUp.size()))
         ++m_step;
-
-    // The room that is left goes to the language first, then to the blanks of the sections, up to their standard width.
-    int wishes = 0;
-    const auto wishOf = [this](Section section) {
-        return std::max(0, scaledSize(standardWidths[section]) - smallestWidthOf(section));
-    };
-    int blanks = 0;
-    if (m_step == 0) {
-        for (const Section section : allButLanguage)
-            wishes += wishOf(section);
-        const int languageWidth = widthFor(Language, m_sections[Language].full) + betweenSections;
-        blanks = std::clamp(width() - smallest - languageWidth, 0, wishes);
-    }
-
-    // From the right to the left, so that the language gets the rest.
-    int right = width();
-    for (auto section = allButLanguage.rbegin(); section != allButLanguage.rend(); ++section) {
-        QLabel *label = m_sections[*section].label;
-        const bool isShown = formOf(*section) != Form::None;
-        int sectionWidth = 0;
-        if (isShown) {
-            const int wish = m_step == 0 ? wishOf(*section) : 0;
-            sectionWidth = smallestWidthOf(*section) + (wishes > 0 ? static_cast<int>(qint64(blanks) * wish / wishes) : 0);
-        }
+    const auto shown = static_cast<int>(
+        std::count_if(leftToRight.begin(), leftToRight.end(), [this](Section section) { return formOf(section) != Form::None; }));
+    const int room = roomLeft();
+    const int share = std::max(0, room) / shown;
+    int pixelsOver = std::max(0, room) % shown;
+    int left = 0;
+    for (const Section section : leftToRight) {
+        QLabel *label = m_sections[section].label;
+        const bool isShown = formOf(section) != Form::None;
         label->setVisible(isShown);
-        label->setGeometry(QStyle::visualRect(layoutDirection(), rect(), QRect(right - sectionWidth, 0, sectionWidth, height())));
-        if (isShown)
-            right -= sectionWidth + betweenSections;
+        if (isShown) {
+            const int cutOff = section == Language ? std::min(0, room) : 0;
+            const int sectionWidth = smallestWidthOf(section) + cutOff + share + (pixelsOver-- > 0 ? 1 : 0);
+            label->setGeometry(QStyle::visualRect(layoutDirection(), rect(), QRect(left, 0, sectionWidth, height())));
+            left += sectionWidth + betweenSections;
+        }
+        show(section);
     }
-    m_sections[Language].label->setGeometry(
-        QStyle::visualRect(layoutDirection(), rect(), QRect(0, 0, std::max(0, right), height())));
-    for (int section = 0; section < sectionCount; ++section)
-        show(static_cast<Section>(section));
 }
 
 QSize StatusBarSections::sizeHint() const

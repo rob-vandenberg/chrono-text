@@ -25,9 +25,10 @@
 class QStatusBar;
 
 // --- Version ------------------------------------------------------------
-// document_status_bar.h 0.0.39
+// document_status_bar.h 0.0.41
 
 // --- Version history ----------------------------------------------------
+// v0.0.41: Follows a change of language; the short form of the encoding
 // v0.0.39: The sections never overlap; their short forms
 // v0.0.16: The language's long name
 // v0.0.15: Initial release
@@ -49,6 +50,9 @@ public:
 
     // The fields' whole texts, left to right, whatever form is on screen.
     QStringList fieldTexts() const;
+
+protected:
+    bool eventFilter(QObject *watched, QEvent *event) override;
 
 private:
     void follow(Document *document);

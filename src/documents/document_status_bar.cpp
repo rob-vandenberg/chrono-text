@@ -30,14 +30,16 @@
 #include <QEvent>
 #include <QKeyEvent>
 #include <QLocale>
+#include <QRegularExpression>
 #include <QStatusBar>
 
 #include <functional>
 
 // --- Version ------------------------------------------------------------
-// document_status_bar.cpp 0.0.39
+// document_status_bar.cpp 0.0.41
 
 // --- Version history ----------------------------------------------------
+// v0.0.41: Follows a change of language; the short form of the encoding
 // v0.0.39: The sections never overlap; their short forms
 // v0.0.16: The language's long name
 // v0.0.15: Initial release
@@ -90,6 +92,7 @@ DocumentStatusBar::DocumentStatusBar(QStatusBar *statusBar, DocumentTabs *tabs)
     , m_sections(new StatusBarSections(statusBar))
 {
     statusBar->addWidget(m_sections, 1);
+    m_sections->installEventFilter(this);
     connect(m_tabs, &DocumentTabs::currentChanged, this, &DocumentStatusBar::follow);
     connect(m_tabs, &DocumentTabs::documentChanged, this, [this](Document *document) {
         if (document == m_document) {
@@ -99,6 +102,13 @@ DocumentStatusBar::DocumentStatusBar(QStatusBar *statusBar, DocumentTabs *tabs)
         }
     });
     follow(m_tabs->current());
+}
+
+bool DocumentStatusBar::eventFilter(QObject *watched, QEvent *event)
+{
+    if (watched == m_sections && event->type() == QEvent::LanguageChange && m_document != nullptr)
+        showAll();
+    return QObject::eventFilter(watched, event);
 }
 
 QStringList DocumentStatusBar::fieldTexts() const
@@ -246,8 +256,12 @@ void DocumentStatusBar::showLineEnding()
 
 void DocumentStatusBar::showEncoding()
 {
-    if (m_document != nullptr)
-        m_sections->setText(Sections::Encoding, m_document->encoding());
+    if (m_document == nullptr)
+        return;
+    // Without the explanation some names have: "OEM 860 : Portuguese", "Big5 (Traditional)".
+    const QString name = m_document->encoding();
+    static const QRegularExpression explanation(QStringLiteral(" (:|\\().*$"));
+    m_sections->setText(Sections::Encoding, name, QString(name).remove(explanation));
 }
 
 void DocumentStatusBar::showTypingMode()

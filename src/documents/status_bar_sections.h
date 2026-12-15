@@ -8,19 +8,20 @@
 class QLabel;
 
 // --- Version ------------------------------------------------------------
-// status_bar_sections.h 0.0.39
+// status_bar_sections.h 0.0.41
 
 // --- Version history ----------------------------------------------------
+// v0.0.41: No fixed widths: the room is divided over the texts shown; the short form of the encoding
 // v0.0.39: Initial release
 
 namespace chrono_text {
 
-// Places the six sections of the status bar next to each other, each inside its own space. With too little room they
-// give up room in steps: the blank space inside the sections, the language (cut off, then empty), the short forms of the
-// size, the line ending and the position, and at last those three as a whole. The encoding and the typing mode stay.
+// Places the sections of the status bar next to each other from left to right: each as wide as its own text, which is
+// measured because it depends on the language, plus an equal share of the room that is left. A section without a text
+// takes no room. With too little room the language is cut off, and then texts give way in the steps of givingUp.
 //
-// So that nothing jumps while a person types, a section only grows, and a step is only taken back when the width, the
-// scale or the font changes, or on startAfresh().
+// So that nothing jumps while a person types, the places stay as they are until a text no longer fits; a section only
+// grows then. All is measured and divided again when the width, the scale or the font changes, or on startAfresh().
 class StatusBarSections : public QWidget
 {
     Q_OBJECT
@@ -31,7 +32,7 @@ public:
 
     explicit StatusBarSections(QWidget *parent = nullptr);
 
-    // Without a short form, the section is always whole (the language is cut off instead).
+    // Without a short form, the section is always whole until it is left out (the language is cut off instead).
     void setText(Section section, const QString &full, const QString &brief = QString());
     QString fullText(Section section) const { return m_sections[section].full; }
     // Forgets what was given up: every section gets the room that its present text can have.
@@ -61,7 +62,10 @@ private:
     int widthFor(Section section, const QString &text) const;
     int smallestWidthOf(Section section) const;
     void measure(Section section);
+    QString textOf(Section section) const;  // in its present form
     QString languageIn(int width) const;
+    int roomLeft() const;
+    bool fits() const;
     void place();
     void show(Section section);
 

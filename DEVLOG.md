@@ -208,3 +208,8 @@ one.
 Appearance has sub-sections in the Settings window: Colors, Caret and lines, Margins, Highlighting and Special
 characters. New in the text area: line numbers, the vertical edge, the space around the text, and the choices for the
 caret, the current line and the color of selected text. Settings whose function comes later are grey.
+
+## 0.0.41 (15 December 2026)
+
+The status bar has no fixed widths anymore: every section is as wide as its own text plus an equal share of the room that
+is left, and an empty one leaves no gap. The encoding has a short form too, and a change of language is followed at once.

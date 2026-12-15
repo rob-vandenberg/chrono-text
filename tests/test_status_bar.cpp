@@ -19,9 +19,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_status_bar.cpp 0.0.39
+// test_status_bar.cpp 0.0.41
 
 // --- Version history ----------------------------------------------------
+// v0.0.41: Equal shares; the short form of the encoding; a change of language
 // v0.0.39: The sections never overlap; their short forms
 // v0.0.15: Initial release
 
@@ -65,7 +66,9 @@ private slots:
     void anOpenedFileShowsItsLineEndingAndEncoding();
     void insertSwitchesToOvr();
     void theFieldsFollowTheCurrentTab();
-    void aWideWindowKeepsTheStandardWidths();
+    void everySectionGetsAnEqualShare();
+    void theEncodingLosesItsExplanation();
+    void aChangeOfLanguageIsMeasuredAgain();
     void theSectionsNeverOverlap_data();
     void theSectionsNeverOverlap();
     void roomIsGivenUpInOrder();
@@ -215,12 +218,15 @@ int TestStatusBar::given() const
     const auto isWhole = [this](Sections::Section section) { return shown(section) == sections()->fullText(section); };
     int given = isWhole(Sections::Language) ? 0 : shown(Sections::Language).isEmpty() ? 2 : 1;
     int step = 3;
-    for (const bool isEmpty : {false, true}) {
-        for (const auto section : {Sections::Size, Sections::LineEnding, Sections::Position}) {
-            if (isEmpty ? shown(section).isEmpty() : !isWhole(section))
-                given = step;
-            ++step;
-        }
+    for (const auto section : {Sections::Encoding, Sections::Size, Sections::LineEnding, Sections::Position}) {
+        if (!isWhole(section))
+            given = step;
+        ++step;
+    }
+    for (const auto section : {Sections::Size, Sections::LineEnding, Sections::Position}) {
+        if (shown(section).isEmpty())
+            given = step;
+        ++step;
     }
     return given;
 }
@@ -228,33 +234,88 @@ int TestStatusBar::given() const
 bool TestStatusBar::isEveryTextInItsPlace() const
 {
     int left = 0;
+    bool isFirst = true;
     for (const auto section : {Sections::Language, Sections::Size, Sections::Position, Sections::LineEnding,
                                Sections::Encoding, Sections::TypingMode}) {
         const QLabel *label = sections()->label(section);
         if (shown(section).isEmpty())
             continue;
         const QRect place = label->geometry();
-        if (place.left() < left || place.right() >= sections()->width()
+        if ((isFirst && place.left() != 0) || place.left() < left || place.right() >= sections()->width()
             || label->fontMetrics().horizontalAdvance(label->text()) > place.width()) {
             qWarning() << sections()->width() << section << label->text() << place << left;
             return false;
         }
         left = place.right() + 1;
+        isFirst = false;
     }
-    return shown(Sections::Encoding) == sections()->fullText(Sections::Encoding)
+    return !shown(Sections::Encoding).isEmpty() && sections()->fullText(Sections::Encoding).startsWith(shown(Sections::Encoding))
            && shown(Sections::TypingMode) == sections()->fullText(Sections::TypingMode);
 }
 
-void TestStatusBar::aWideWindowKeepsTheStandardWidths()
+void TestStatusBar::everySectionGetsAnEqualShare()
 {
-    for (const int scale : {100, 200}) {
+    type("one\ntwo");
+    for (const int scale : {100, 150, 200}) {
         setProgramScale(scale);
-        setWidth(1200);
-        const int standard[] = {220, 260, 110, 120, 45};
-        for (int section = 1; section < Sections::sectionCount; ++section)
-            QCOMPARE(places()[section].width(), scaledSize(standard[section - 1]));
-        QCOMPARE(given(), 0);
+        for (const int width : {1600, 1200, 800, 640, 560, 480, 420, 360, 320}) {
+            setWidth(width);
+            area()->repaint();
+            setWidth(width + 1);  // measured again, with the texts of now
+            // What each box has more than its text, the least blank space after it aside, is the same for all.
+            QList<int> shares;
+            int right = 0;
+            for (int index = 0; index < Sections::sectionCount; ++index) {
+                const auto section = static_cast<Sections::Section>(index);
+                const QLabel *label = sections()->label(section);
+                if (shown(section).isEmpty())
+                    continue;
+                const bool hasGaps = label->text().contains("  ");
+                const int blank = section == Sections::TypingMode ? 0 : scaledSize(hasGaps ? 12 : 4);
+                shares.append(label->width() - label->fontMetrics().horizontalAdvance(label->text()) - blank);
+                right = std::max(right, label->geometry().right() + 1);
+            }
+            if (given() == 1)
+                shares.removeFirst();  // the language is cut off: the others have no more than they need
+            const auto [least, most] = std::minmax_element(shares.cbegin(), shares.cend());
+            QVERIFY2(*least >= 0 && *most - *least <= 1, qPrintable(QString("%1 at %2%: %3 to %4").arg(width).arg(scale).arg(*least).arg(*most)));
+            if (given() != 1)
+                QCOMPARE(right, sections()->width());  // nothing is left over
+        }
     }
+}
+
+void TestStatusBar::theEncodingLosesItsExplanation()
+{
+    Document *document = m_window->documentTabs()->current();
+    setWidth(320);
+    for (const auto &[name, brief] : {std::pair("OEM 860 : Portuguese", "OEM 860"), std::pair("Big5 (Traditional)", "Big5"),
+                                      std::pair("OEM-US : CP437", "OEM-US"), std::pair("UTF-16 LE BOM", "UTF-16 LE BOM")}) {
+        document->setEncoding(name);
+        type("a longer text in this line of the file, so that there is too little room\n");
+        area()->repaint();
+        QCOMPARE(shown(Sections::Encoding), QString(brief));
+        QCOMPARE(sections()->label(Sections::Encoding)->toolTip(), QString(qstrcmp(name, brief) == 0 ? "" : name));
+        setWidth(1200);
+        QCOMPARE(shown(Sections::Encoding), QString(name));
+        setWidth(320);
+    }
+}
+
+void TestStatusBar::aChangeOfLanguageIsMeasuredAgain()
+{
+    setWidth(640);
+    QCOMPARE(given(), 0);
+    LongWords longWords;
+    QVERIFY(QCoreApplication::installTranslator(&longWords));
+    QCoreApplication::processEvents();
+    QCOMPARE(sections()->fullText(Sections::LineEnding), QString("Unixzeilenende (LF)"));
+    QVERIFY(given() > 0);
+    QVERIFY(isEveryTextInItsPlace());
+    QCoreApplication::removeTranslator(&longWords);
+    QCoreApplication::processEvents();
+    QCOMPARE(sections()->fullText(Sections::LineEnding), QString("Unix (LF)"));
+    QCOMPARE(given(), 0);  // all is whole again
 }
 
 void TestStatusBar::theSectionsNeverOverlap_data()
@@ -308,17 +369,14 @@ void TestStatusBar::roomIsGivenUpInOrder()
 {
     type(QByteArray(1500, 'x').constData());
     area()->repaint();
-    sections()->setText(Sections::Encoding, "OEM 860 : Portuguese");
+    sections()->setText(Sections::Encoding, "A rather long name : with a long explanation", "A rather long name");
     QList<int> steps;
     for (int width = 1000; width >= 320; --width) {
         setWidth(width);
         if (steps.isEmpty() || steps.last() != given())
             steps.append(given());
-        // The blank space goes before the language.
-        if (given() == 1)
-            QVERIFY(places()[Sections::Size].width() < 180);
     }
-    QCOMPARE(steps, QList<int>({0, 1, 2, 3, 4, 5, 6}));
+    QCOMPARE(steps, QList<int>({0, 1, 2, 3, 4, 5, 6, 7}));
     const QString column = QLocale::system().toString(1501);
     QCOMPARE(shown(Sections::Position), QString("1 : %1 : %1").arg(column));
     QCOMPARE(shown(Sections::LineEnding), QString("LF"));
@@ -369,7 +427,7 @@ void TestStatusBar::theLanguageIsCutOffWithDots()
             continue;
         isCutOff = true;
         QVERIFY(text.endsWith("..."));
-        QVERIFY(text.size() >= 8 && QString("Normal text file").startsWith(text.chopped(3)));
+        QVERIFY(text.size() >= 9 && QString("Normal text file").startsWith(text.chopped(3)));
     }
     QVERIFY(isCutOff);
     QCOMPARE(shown(Sections::Language), QString());
