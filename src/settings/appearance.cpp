@@ -23,19 +23,23 @@
 #include "settings/scaled_style.h"
 
 #include <QApplication>
+#include <QEvent>
+#include <QFont>
 #include <QLocale>
 #include <QPalette>
 #include <QSettings>
 #include <QStyleFactory>
 #include <QStyleHints>
+#include <QWidget>
 
 #include <algorithm>
 #include <iterator>
 
 // --- Version ------------------------------------------------------------
-// appearance.cpp 0.0.30
+// appearance.cpp 0.0.35
 
 // --- Version history ----------------------------------------------------
+// v0.0.35: CHANGED FROM THE SHARED COPY: the program's font and style hold for every widget, whatever the desktop sets
 // v0.0.30: CHANGED FROM THE SHARED COPY: only the languages this version has a translation of are shown or chosen
 // v0.0.6: Copied from Chrono IP Scanner 1.5.131
 
@@ -64,9 +68,7 @@ Appearance::Appearance(QSettings& settings, std::optional<Theme> asked, QObject*
     , m_theme(asked.value_or(themeFromName(keptValue(settings, themeField).toString())))
     , m_language(languageOf(settings))
 {
-    if (qobject_cast<ScaledStyle*>(QApplication::style()) == nullptr) {
-        QApplication::setStyle(new ScaledStyle(QStyleFactory::create(QStringLiteral("Fusion"))));
-    }
+    useProgramStyle();
     // A value that is not a number gives the standard size, never the smallest.
     bool isNumber = false;
     const int scale = keptValue(settings, scaleField, standardScale).toInt(&isNumber);
@@ -76,11 +78,47 @@ Appearance::Appearance(QSettings& settings, std::optional<Theme> asked, QObject*
         settings.setValue(appearanceGroup + languageField, m_language);
     }
     showTheme();
+    qApp->installEventFilter(this);
     connect(QGuiApplication::styleHints(), &QStyleHints::colorSchemeChanged, this, [this] {
         if (m_theme == Theme::System) {
             showTheme();
         }
     });
+}
+
+void Appearance::useProgramStyle()
+{
+    if (qobject_cast<ScaledStyle*>(QApplication::style()) == nullptr) {
+        QApplication::setStyle(new ScaledStyle(QStyleFactory::create(QStringLiteral("Fusion"))));
+    }
+    // setStyle() gives each kind of widget the desktop's own font for it (menus, tooltips, lists, buttons and more),
+    // over the program's font. Setting the program's font takes every one of those away.
+    QApplication::setFont(scaledFont(programFontAtFullSize()));
+    // Qt tells the widgets there are already only when the program's font itself is another one.
+    const QWidgetList widgets = QApplication::allWidgets();
+    for (QWidget* widget : widgets) {
+        QEvent change(QEvent::ApplicationFontChange);
+        QCoreApplication::sendEvent(widget, &change);
+    }
+    // A desktop whose widget style changes gives every running program that style: the program puts its own back.
+    connect(QApplication::style(), &QObject::destroyed, this, [this] {
+        useProgramStyle();
+        showTheme();
+    }, Qt::QueuedConnection);
+}
+
+// A desktop whose font changes gives every running program that font: the program puts its own back.
+bool Appearance::eventFilter(QObject* watched, QEvent* event)
+{
+    if (watched == qApp && event->type() == QEvent::ApplicationFontChange) {
+        QMetaObject::invokeMethod(this, [] {
+            const QFont font = scaledFont(programFontAtFullSize());
+            if (QApplication::font() != font) {
+                QApplication::setFont(font);
+            }
+        }, Qt::QueuedConnection);
+    }
+    return QObject::eventFilter(watched, event);
 }
 
 QList<Appearance::Language> Appearance::languages()

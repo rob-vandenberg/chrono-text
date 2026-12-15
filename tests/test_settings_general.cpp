@@ -34,6 +34,7 @@
 #include <QAction>
 #include <QApplication>
 #include <QButtonGroup>
+#include <QCheckBox>
 #include <QComboBox>
 #include <QDir>
 #include <QFile>
@@ -41,6 +42,8 @@
 #include <QProcess>
 #include <QPushButton>
 #include <QRadioButton>
+#include <QAbstractSpinBox>
+#include <QSet>
 #include <QSettings>
 #include <QSlider>
 #include <QTemporaryDir>
@@ -50,9 +53,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_settings_general.cpp 0.0.32
+// test_settings_general.cpp 0.0.35
 
 // --- Version history ----------------------------------------------------
+// v0.0.35: Only the arrow keys move the slider; PgUp and PgDn change the section from every field
 // v0.0.32: The text of the factory reset warning is the program's own
 // v0.0.29: Initial release
 
@@ -122,6 +126,8 @@ private slots:
     void theLanguagesStandByNameWithTheCurrentOneFirst();
     void everyChoiceTakesEffectAtOnceAndRevertPutsItBack();
     void theScaleWaitsForTheReleaseOfTheSlider();
+    void onlyTheArrowKeysMoveTheSlider();
+    void pageUpAndPageDownChangeTheSectionFromEveryField();
     void aScaleTheProgramSetItselfIsNoChange();
     void restoreDefaultsSetsTheDefaultsUnsaved();
     void factoryResetAsksFirst();
@@ -247,6 +253,48 @@ void TestSettingsGeneral::theScaleWaitsForTheReleaseOfTheSlider()
     QCOMPARE(chrono_text::programScale(), 120);
     QTest::keyClick(slider, Qt::Key_Right);  // a key: one step, at once
     QCOMPARE(chrono_text::programScale(), 125);
+}
+
+void TestSettingsGeneral::onlyTheArrowKeysMoveTheSlider()
+{
+    QSlider *slider = m_section->scaleSlider();
+    const int start = slider->value();
+    for (const Qt::Key key : {Qt::Key_PageUp, Qt::Key_PageDown, Qt::Key_Home, Qt::Key_End}) {
+        QTest::keyClick(slider, key);
+        QCOMPARE(slider->value(), start);
+    }
+    QTest::keyClick(slider, Qt::Key_Right);
+    QCOMPARE(slider->value(), start + 1);
+    QTest::keyClick(slider, Qt::Key_Down);
+    QCOMPARE(slider->value(), start);
+}
+
+void TestSettingsGeneral::pageUpAndPageDownChangeTheSectionFromEveryField()
+{
+    startProgram();
+    m_preferences->open();
+    CSettingsWindow *window = m_preferences->window();
+    // The fields of a group that follows the system are grey, and a grey field has no keyboard.
+    for (QCheckBox *follow : window->page(1)->findChildren<QCheckBox *>()) {
+        if (follow->isChecked())
+            follow->click();
+    }
+    QSet<QString> kinds;
+    for (int section = 0; section < window->sectionCount(); ++section) {
+        for (QWidget *field : window->page(section)->findChildren<QWidget *>()) {
+            if (field->focusPolicy() == Qt::NoFocus || !field->isEnabled() || field->window() != window)  // a dropdown's open list is the dropdown's
+                continue;
+            window->setCurrentSection(section);
+            const bool isFirst = section == 0;
+            QTest::keyClick(field, isFirst ? Qt::Key_PageDown : Qt::Key_PageUp);
+            const bool keepsKeys = qobject_cast<QComboBox *>(field) != nullptr || qobject_cast<QAbstractSpinBox *>(field) != nullptr;
+            const int expected = keepsKeys ? section : isFirst ? 1 : section - 1;
+            QVERIFY2(window->currentSection() == expected, qPrintable(QString("%1 in section %2").arg(field->metaObject()->className()).arg(section)));
+            kinds << field->metaObject()->className();
+        }
+    }
+    QVERIFY2(kinds.contains("QLineEdit") && kinds.contains("QSlider") && kinds.contains("QComboBox") && kinds.contains("QPushButton"),
+             qPrintable(QStringList(kinds.values()).join(' ')));
 }
 
 void TestSettingsGeneral::aScaleTheProgramSetItselfIsNoChange()

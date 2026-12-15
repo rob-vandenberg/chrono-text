@@ -33,9 +33,10 @@ class QLineEdit;
 class QSettings;
 
 // --- Version ------------------------------------------------------------
-// c_localization_section.h 0.0.33
+// c_localization_section.h 0.0.35
 
 // --- Version history ----------------------------------------------------
+// v0.0.35: addChoices fills any row or column
 // v0.0.33: Initial release
 
 // The Localization section (application-requirements.md, section 13): how the program writes dates, times, numbers
@@ -85,7 +86,7 @@ private:
 
     void addDate(QVBoxLayout *inside);
     void addNumbers(QVBoxLayout *inside);
-    QButtonGroup *addChoices(QVBoxLayout *inside, const QList<int> &ids);
+    QButtonGroup *addChoices(QBoxLayout *inside, const QList<int> &ids);
     QLineEdit *addField(QGridLayout *grid, int row, int width, QString CLocalization::Values::*value, bool mayBeEmpty);
     QLabel *addLabel(QGridLayout *grid, int row);
     void change(const std::function<void(CLocalization::Values &)> &how);

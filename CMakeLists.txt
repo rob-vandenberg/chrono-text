@@ -1,10 +1,11 @@
 cmake_minimum_required(VERSION 3.16)
-project(chrono-text VERSION 0.0.34 LANGUAGES CXX)
+project(chrono-text VERSION 0.0.35 LANGUAGES CXX)
 
 # --- Version ------------------------------------------------------------
-# CMakeLists.txt 0.0.34
+# CMakeLists.txt 0.0.35
 
 # --- Version history ----------------------------------------------------
+# v0.0.35: test_desktop_fonts
 # v0.0.34: The search field of the Settings window; test_settings_search
 # v0.0.33: The Localization section; test_localization
 # v0.0.32: The Appearance section; test_settings_appearance
@@ -295,6 +296,15 @@ target_compile_options(test_settings_search PRIVATE -Wall -Wextra -Wpedantic)
 target_link_libraries(test_settings_search PRIVATE chrono_text_core Qt6::Test)
 add_test(NAME test_settings_search COMMAND test_settings_search)
 set_tests_properties(test_settings_search PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+
+# Its own platform theme stands in for a desktop with its own fonts: that needs Qt's platform headers.
+find_package(Qt6 REQUIRED COMPONENTS GuiPrivate)
+add_executable(test_desktop_fonts tests/test_desktop_fonts.cpp)
+target_compile_options(test_desktop_fonts PRIVATE -Wall -Wextra -Wpedantic)
+target_compile_definitions(test_desktop_fonts PRIVATE QT_STATICPLUGIN)
+target_link_libraries(test_desktop_fonts PRIVATE chrono_text_core Qt6::GuiPrivate Qt6::Test)
+add_test(NAME test_desktop_fonts COMMAND test_desktop_fonts)
+set_tests_properties(test_desktop_fonts PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_QPA_PLATFORM=offscreen;QT_QPA_PLATFORMTHEME=testdesktop")
 
 add_executable(test_eol_conversion tests/test_eol_conversion.cpp)
 target_compile_options(test_eol_conversion PRIVATE -Wall -Wextra -Wpedantic)

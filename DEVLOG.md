@@ -173,3 +173,9 @@ using its settings.
 ## 0.0.34 (15 December 2026)
 
 The Settings window, stage F: the search field, with matching words highlighted and commands found by name or key.
+
+## 0.0.35 (15 December 2026)
+
+Every part of the program is Noto Sans 10pt: the menus and other parts had the desktop's own font, because setting the
+style brings those fonts back. PgUp and PgDn no longer move the slider of the UI scaling, and Before and After of the
+currency position stand in one row.

@@ -34,9 +34,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_localization.cpp 0.0.33
+// test_localization.cpp 0.0.35
 
 // --- Version history ----------------------------------------------------
+// v0.0.35: Before and After stand in one row
 // v0.0.33: Initial release
 
 using Group = CLocalization::Group;
@@ -187,6 +188,14 @@ void TestLocalization::everyChangeShowsInTheExampleAndIsUsedAtOnce()
     type(m_section->thousandsSeparator(), ".");
     type(m_section->decimalSeparator(), ",");
     type(m_section->currency(), "EUR");
+    // Before and After stand next to each other, level; the clock's two stay under each other.
+    m_section->resize(m_section->sizeHint());
+    m_section->show();
+    const QAbstractButton *before = m_section->currencyPosition()->button(0);
+    const QAbstractButton *after = m_section->currencyPosition()->button(1);
+    QCOMPARE(before->y(), after->y());
+    QVERIFY(after->x() > before->geometry().right());
+    QVERIFY(m_section->clock()->button(24)->y() > m_section->clock()->button(12)->geometry().bottom());
     m_section->currencyPosition()->button(1)->click();
     if (!m_section->currencySpace()->isChecked())
         m_section->currencySpace()->click();

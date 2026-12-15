@@ -37,9 +37,10 @@
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// c_localization_section.cpp 0.0.34
+// c_localization_section.cpp 0.0.35
 
 // --- Version history ----------------------------------------------------
+// v0.0.35: Before and After stand in one row
 // v0.0.34: The examples are no part of a search
 // v0.0.33: Initial release
 
@@ -47,6 +48,7 @@ namespace {
 
 using Kind = CLocalization::Group;
 
+constexpr int betweenChoices = 18;  // between two round buttons in one row
 constexpr int betweenControls = 6;
 constexpr int separatorWidth = 48;
 constexpr int currencyWidth = 72;
@@ -271,12 +273,12 @@ void CLocalizationSection::addNumbers(QVBoxLayout *inside)
     CWindowLook::whenScaled(this, [grid] { grid->setSpacing(CWindowLook::scaledSize(betweenControls)); });
     grid->setColumnStretch(2, 1);
     m_numberLabels = {addLabel(grid, 0), addLabel(grid, 1), addLabel(grid, 2), addLabel(grid, 3)};
-    grid->setAlignment(m_numberLabels[3], Qt::AlignTop);
     m_thousands = addField(grid, 0, separatorWidth, &CLocalization::Values::thousands, true);
     m_decimal = addField(grid, 1, separatorWidth, &CLocalization::Values::decimal, false);
     m_currency = addField(grid, 2, currencyWidth, &CLocalization::Values::currency, false);
-    auto *positions = new QVBoxLayout;
-    CWindowLook::whenScaled(this, [positions] { positions->setSpacing(CWindowLook::scaledSize(betweenControls)); });
+    // Two short choices behind a label stand in one row.
+    auto *positions = new QHBoxLayout;
+    CWindowLook::whenScaled(this, [positions] { positions->setSpacing(CWindowLook::scaledSize(betweenChoices)); });
     grid->addLayout(positions, 3, 1);
     m_currencyPosition = addChoices(positions, {0, 1});
     connect(m_currencyPosition, &QButtonGroup::idClicked, this,
@@ -287,7 +289,7 @@ void CLocalizationSection::addNumbers(QVBoxLayout *inside)
             [this](bool checked) { change([checked](CLocalization::Values &values) { values.currencySpace = checked; }); });
 }
 
-QButtonGroup *CLocalizationSection::addChoices(QVBoxLayout *inside, const QList<int> &ids)
+QButtonGroup *CLocalizationSection::addChoices(QBoxLayout *inside, const QList<int> &ids)
 {
     auto *group = new QButtonGroup(this);
     for (const int id : ids) {

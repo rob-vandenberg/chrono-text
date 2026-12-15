@@ -25,6 +25,7 @@
 #include <QComboBox>
 #include <QEvent>
 #include <QHBoxLayout>
+#include <QKeyEvent>
 #include <QLabel>
 #include <QPushButton>
 #include <QRadioButton>
@@ -35,9 +36,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// c_general_section.cpp 0.0.34
+// c_general_section.cpp 0.0.35
 
 // --- Version history ----------------------------------------------------
+// v0.0.35: Only the arrow keys move the slider of the UI scaling
 // v0.0.34: The percentage is no part of a search
 // v0.0.32: Each program hands in the text of its factory reset warning
 // v0.0.29: Initial release
@@ -68,6 +70,28 @@ public:
     }
 };
 
+
+// Only the arrow keys move it; PgUp and PgDn are left to the window, for its sections.
+class ArrowSlider : public QSlider
+{
+public:
+    using QSlider::QSlider;
+
+protected:
+    void keyPressEvent(QKeyEvent *event) override
+    {
+        switch (event->key()) {
+        case Qt::Key_Left:
+        case Qt::Key_Right:
+        case Qt::Key_Up:
+        case Qt::Key_Down:
+            QSlider::keyPressEvent(event);
+            return;
+        default:
+            event->ignore();
+        }
+    }
+};
 } // namespace
 
 CGeneralSection::CGeneralSection(CGeneralProgram &program, QWidget *parent)
@@ -76,7 +100,7 @@ CGeneralSection::CGeneralSection(CGeneralProgram &program, QWidget *parent)
     , m_saved(inUse())
     , m_language(new QComboBox)
     , m_theme(new QButtonGroup(this))
-    , m_scale(new QSlider(Qt::Horizontal))
+    , m_scale(new ArrowSlider(Qt::Horizontal))
     , m_percentage(new PercentageLabel)
     , m_reset(new QPushButton)
 {

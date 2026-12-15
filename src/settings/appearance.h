@@ -25,9 +25,10 @@
 #include <optional>
 
 // --- Version ------------------------------------------------------------
-// appearance.h 0.0.30
+// appearance.h 0.0.35
 
 // --- Version history ----------------------------------------------------
+// v0.0.35: CHANGED FROM THE SHARED COPY: keeps the program's font and style when the desktop sets its own
 // v0.0.30: CHANGED FROM THE SHARED COPY: the languages this version has a translation of
 // v0.0.6: Copied from Chrono IP Scanner 1.5.131
 
@@ -68,6 +69,9 @@ public:
     // The language of a first start: the computer's (a QLocale name such as nl_NL) when the program has it.
     static QString defaultLanguage(const QString& computer, const QList<Language>& known = languages());
 
+protected:
+    bool eventFilter(QObject* watched, QEvent* event) override;
+
 signals:
     // The colors or the theme changed; what keeps colors of its own makes them again.
     void themeChanged();
@@ -75,6 +79,7 @@ signals:
 
 private:
     void showTheme();
+    void useProgramStyle();
 
     QSettings& m_settings;
     Theme m_theme = Theme::System;

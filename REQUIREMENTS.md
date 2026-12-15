@@ -63,7 +63,8 @@ The detailed features are worked out with the owner in brainstorms, and added he
    the default is Follow the system, which follows the desktop while the program runs. The editing area keeps its
    own colours.
 2. `--dark` and `--light` choose the theme of one run; the stored theme does not change.
-3. The program's font is its own Noto Sans at 10pt; Noto Sans and Noto Sans Mono ship with it. The editing area keeps
+3. The program's font is its own Noto Sans at 10pt, in every part of it, the menus included; the desktop's font is
+   never used, also when it changes while the program runs. Noto Sans and Noto Sans Mono ship with it. The editing area keeps
    its own font.
 4. The whole program is drawn at the UI scaling (50% to 200%, in steps of 5%, default 100%); the editing area's own
    size stays with View › Zoom. Until the Settings window exists, the theme is only read from the stored settings.
@@ -260,7 +261,8 @@ to 4), and the owner's decisions.
 5. General: Language (US English and the languages this version has a translation of, by name, the one in use first;
    the default is the computer's language when it is one of them, else US English, and a kept language without a
    translation counts as US English), Theme (Light, Dark, Follow
-   the system), UI scaling (50% to 200% in steps of 5%, applied when the slider is released or by a key) and, last,
+   the system), UI scaling (50% to 200% in steps of 5%, applied when the slider is released or by an arrow key,
+   the only keys that move it) and, last,
    Factory reset. "Delete All Settings" asks first, in words that say what is deleted and what is kept; Reset deletes the settings file only and starts the program
    again, once the old one is gone. The open tabs and their unsaved changes come back.
 6. Localization, right under General (shown although Chrono Text shows no such data; its settings change nothing in
@@ -268,7 +270,8 @@ to 4), and the owner's decisions.
    computer's own settings until "Follow the system" is unticked; it then starts from the computer's values.
    Temperature has no "Follow the system", because the computer does not supply it: its default is Fahrenheit where the
    computer's measurements are those of the United States, else Celsius. Every group but First day of the week shows
-   an example, which follows every change at once. Only the thousands separator may be empty.
+   an example, which follows every change at once. Only the thousands separator may be empty. Two short choices behind
+   a label (Currency position: Before, After) stand in one row.
 7. Appearance: how the text in the editor looks, never the program's own windows. "Editor colors in light mode" and
    "Editor colors in dark mode" each choose one of the shipped themes or the user's own, by the name of its file;
    `stylers.xml` is shown as "Default" and is the default in light mode, `DarkModeDefault` in dark mode. A choice
