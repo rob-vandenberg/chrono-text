@@ -74,3 +74,6 @@ C++20, Qt 6 Widgets, built with CMake.
 22. Colouring: `src/documents/lexer_setup.*` says per language which Lexilla lexer, keyword lists, sub-styles and
     properties it gets; `text_styler.*` applies a theme to a text area in the order of description 03 section 3, and
     its `TextStyler` keeps every tab coloured (on `DocumentTabs::documentAdded` and on a changed language).
+23. The named global colours are applied by `text_styler.cpp` as Scintilla element colours. `TextStyler::showDark`
+    switches between the light-mode and the dark-mode theme; `main.cpp` calls it when `Appearance` says the theme
+    changed.

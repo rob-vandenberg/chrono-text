@@ -197,8 +197,14 @@ to 4), and the owner's decisions.
     file order, then the global styles line numbers, brace highlight, bad brace and indent guide. Normal Text, MS-DOS
     Style and a language without styles in the theme keep the Default Style everywhere. Objective-C uses the C++ lexer
     with lists 0 to 3. A font the system lacks (the default theme's Courier New, the dark theme's Consolas) becomes
-    Noto Sans Mono; sizes are points, and Zoom scales on top. Until light and dark are followed, the light-mode theme
-    is used.
+    Noto Sans Mono; sizes are points, and Zoom scales on top. The lexer colours the text as it is drawn, so a very
+    large file opens without a wait.
+19. The named global colours (03 section 5), all fully opaque: the current line's background (the current line is
+    shown, as in the reference program), the selection's background (the selected text keeps its colour; also
+    without the focus), the extra selections, the caret, the extra carets, the fold margin and the white space
+    symbols. The line-ending and non-printing marks get their colours with View › Show Symbol.
+20. Chrono's Light, Dark or Follow the system decides the text area's theme: `stylers.xml` in light mode,
+    `DarkModeDefault.xml` in dark mode. Switching recolours every tab at once.
 
 ### Keys of the text area
 

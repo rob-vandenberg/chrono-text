@@ -5,6 +5,7 @@
 #include "documents/lexer_setup.h"
 #include "documents/text_styler.h"
 #include "main_window.h"
+#include "settings/theme.h"
 
 #include <ILexer.h>
 #include <Lexilla.h>
@@ -21,9 +22,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_text_styler.cpp 0.0.20
+// test_text_styler.cpp 0.0.21
 
 // --- Version history ----------------------------------------------------
+// v0.0.21: The named global colours, light and dark
 // v0.0.20: Initial release
 
 using namespace chrono_text;
@@ -45,6 +47,9 @@ private slots:
     void theDarkThemeColoursEveryTab();
     void aMissingFontBecomesNotoSansMono();
     void everyLanguagesLexerExists();
+    void theNamedColoursAreApplied();
+    void darkAndLightSwitchEveryTabAtOnce();
+    void aWindowStartedDarkUsesTheDarkTheme();
 
 private:
     Document *openWith(const QString &name, const QByteArray &text);
@@ -75,6 +80,7 @@ void TestTextStyler::init()
 {
     m_folder = std::make_unique<QTemporaryDir>();
     m_window = std::make_unique<MainWindow>();
+    m_window->textStyler()->showDark(false);
 }
 
 void TestTextStyler::cleanup()
@@ -190,6 +196,55 @@ void TestTextStyler::everyLanguagesLexerExists()
         ++coloured;
     }
     QCOMPARE(coloured, int(languages::all().size()) - 2);
+}
+
+// Scintilla answers a colour with its alpha as a 32-bit number.
+static quint32 element(Document *document, int which)
+{
+    return static_cast<quint32>(document->textArea()->send(SCI_GETELEMENTCOLOUR, static_cast<Scintilla::uptr_t>(which)));
+}
+
+static quint32 opaque(int rgb)
+{
+    return static_cast<quint32>(((rgb >> 16) & 0xFF) | (rgb & 0xFF00) | ((rgb & 0xFF) << 16)) | 0xFF000000U;
+}
+
+void TestTextStyler::theNamedColoursAreApplied()
+{
+    Document *document = m_window->documentTabs()->current();
+    QCOMPARE(document->textArea()->send(SCI_GETCARETLINEVISIBLE), Scintilla::sptr_t(1));
+    QCOMPARE(element(document, SC_ELEMENT_CARET_LINE_BACK), opaque(0xE8E8FF));
+    QCOMPARE(element(document, SC_ELEMENT_SELECTION_BACK), opaque(0xC0C0C0));
+    QCOMPARE(element(document, SC_ELEMENT_SELECTION_INACTIVE_BACK), opaque(0xC0C0C0));
+    QCOMPARE(element(document, SC_ELEMENT_SELECTION_ADDITIONAL_BACK), opaque(0xC0C0C0));
+    QCOMPARE(element(document, SC_ELEMENT_CARET), opaque(0x8000FF));
+    QCOMPARE(element(document, SC_ELEMENT_CARET_ADDITIONAL), opaque(0x404040));
+    QCOMPARE(element(document, SC_ELEMENT_WHITE_SPACE), opaque(0xFFB56A));
+    QCOMPARE(document->textArea()->send(SCI_STYLEGETBACK, STYLE_LINENUMBER), colour(0xE4E4E4));
+}
+
+void TestTextStyler::darkAndLightSwitchEveryTabAtOnce()
+{
+    Document *cpp = openWith("main.cpp", "int x;\n");
+    Document *plain = openWith("notes.txt", "x\n");
+    QCOMPARE(m_window->documentTabs()->count(), 2);
+    m_window->textStyler()->showDark(true);
+    for (Document *document : {cpp, plain}) {
+        QCOMPARE(document->textArea()->send(SCI_STYLEGETBACK, STYLE_DEFAULT), colour(0x3F3F3F));
+        QCOMPARE(element(document, SC_ELEMENT_CARET), opaque(0x8FAF9F));
+    }
+    m_window->textStyler()->showDark(false);
+    QCOMPARE(cpp->textArea()->send(SCI_STYLEGETBACK, STYLE_DEFAULT), colour(0xFFFFFF));
+    QCOMPARE(cpp->textArea()->send(SCI_STYLEGETFORE, SCE_C_WORD), colour(0x0000FF));
+}
+
+void TestTextStyler::aWindowStartedDarkUsesTheDarkTheme()
+{
+    const bool before = usesDarkColours();
+    useDarkColours(true);
+    MainWindow dark;
+    useDarkColours(before);
+    QCOMPARE(dark.textArea()->send(SCI_STYLEGETBACK, STYLE_DEFAULT), colour(0x3F3F3F));
 }
 
 QTEST_MAIN(TestTextStyler)

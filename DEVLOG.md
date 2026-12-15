@@ -102,3 +102,8 @@ Themes, stage 1: the program ships the 23 theme files and reads their format; th
 
 Themes, stage 2: the text is coloured by the theme, with each language's lexer, keywords (plus the theme's extra
 words), sub-styles and properties; missing fonts become Noto Sans Mono.
+
+## 0.0.21 (15 December 2026)
+
+Themes, stage 3: the current line, selections, carets, fold margin and white space get the theme's colours; the text
+area follows Light, Dark and Follow the system with the light-mode and dark-mode themes.

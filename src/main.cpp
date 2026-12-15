@@ -2,7 +2,9 @@
 #include "application_setup.h"
 #include "language_switch.h"
 #include "documents/file_commands.h"
+#include "documents/text_styler.h"
 #include "main_window.h"
+#include "settings/theme.h"
 #include "settings/appearance.h"
 #include "single_instance.h"
 #include "window_place.h"
@@ -12,9 +14,10 @@
 #include <QStandardPaths>
 
 // --- Version ------------------------------------------------------------
-// main.cpp 0.0.13
+// main.cpp 0.0.21
 
 // --- Version history ----------------------------------------------------
+// v0.0.21: The text area follows light or dark
 // v0.0.13: The open tabs are kept in the person's data folder between starts
 // v0.0.12: The files given at start open in tabs; a later start hands its files to the running window
 // v0.0.8: The window keeps the About box's place in the settings
@@ -49,6 +52,9 @@ int main(int argc, char *argv[])
     QObject::connect(&single, &chrono_text::SingleInstance::openRequested, &window,
                      [&window](const QStringList &files) { window.fileCommands()->openPaths(files); });
     QObject::connect(&single, &chrono_text::SingleInstance::showRequested, &window, &MainWindow::comeToFront);
+    // The text area's theme follows Chrono's Light, Dark or Follow the system at once (description 03 section 7).
+    QObject::connect(&appearance, &chrono_text::Appearance::themeChanged, &window,
+                     [&window] { window.textStyler()->showDark(chrono_text::usesDarkColours()); });
     // Its size and place at 100% (section 2.3); the first time 1000 x 700 at 100%, centred on the desktop.
     constexpr int firstWidth = 1000;
     constexpr int firstHeight = 700;

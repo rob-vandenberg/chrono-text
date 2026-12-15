@@ -34,9 +34,10 @@
 #include <array>
 
 // --- Version ------------------------------------------------------------
-// text_styler.cpp 0.0.20
+// text_styler.cpp 0.0.21
 
 // --- Version history ----------------------------------------------------
+// v0.0.21: The named global colours, and the light or dark theme
 // v0.0.20: Initial release
 
 namespace chrono_text {
@@ -74,6 +75,45 @@ void applyStyle(ScintillaEditBase *area, int id, const ThemeStyle &style)
     }
     if (style.fontSize && *style.fontSize > 0)
         area->send(SCI_STYLESETSIZE, number, *style.fontSize);
+}
+
+// A colour Scintilla draws fully opaque (03 section 5).
+Scintilla::sptr_t opaque(const QColor &colour)
+{
+    return scintillaColour(colour) | (Scintilla::sptr_t(0xFF) << 24);
+}
+
+// The named global colours of 03 section 5 whose features exist: the current line, the selections, the carets, the
+// fold margin and the white space symbols.
+void applyNamedColours(ScintillaEditBase *area, const TextTheme &theme)
+{
+    const auto setElement = [area](int element, const std::optional<QColor> &colour) {
+        if (colour)
+            area->send(SCI_SETELEMENTCOLOUR, static_cast<Scintilla::uptr_t>(element), opaque(*colour));
+    };
+    if (const ThemeStyle *line = theme.global(QStringLiteral("Current line background colour"))) {
+        area->send(SCI_SETCARETLINEVISIBLE, 1);  // the reference program's default
+        setElement(SC_ELEMENT_CARET_LINE_BACK, line->background);
+    }
+    if (const ThemeStyle *selected = theme.global(QStringLiteral("Selected text colour"))) {
+        // The selected text keeps its own colour; the selection keeps its colour without the focus too.
+        setElement(SC_ELEMENT_SELECTION_BACK, selected->background);
+        setElement(SC_ELEMENT_SELECTION_INACTIVE_BACK, selected->background);
+    }
+    if (const ThemeStyle *extra = theme.global(QStringLiteral("Multi-selected text color")))
+        setElement(SC_ELEMENT_SELECTION_ADDITIONAL_BACK, extra->background);
+    if (const ThemeStyle *caret = theme.global(QStringLiteral("Caret colour")))
+        setElement(SC_ELEMENT_CARET, caret->foreground);
+    if (const ThemeStyle *carets = theme.global(QStringLiteral("Multi-edit carets color")))
+        setElement(SC_ELEMENT_CARET_ADDITIONAL, carets->foreground);
+    if (const ThemeStyle *fold = theme.global(QStringLiteral("Fold margin"))) {
+        if (fold->background)
+            area->send(SCI_SETFOLDMARGINCOLOUR, 1, scintillaColour(*fold->background));
+        if (fold->foreground)
+            area->send(SCI_SETFOLDMARGINHICOLOUR, 1, scintillaColour(*fold->foreground));
+    }
+    if (const ThemeStyle *space = theme.global(QStringLiteral("White space symbol")))
+        setElement(SC_ELEMENT_WHITE_SPACE, space->foreground);
 }
 
 // The words of a keyword list: those of langs.xml, then the theme's extra words for it (03 section 4.1).
@@ -153,13 +193,16 @@ void applyTextTheme(ScintillaEditBase *area, const TextTheme &theme, const QStri
         if (std::find(numberedGlobals.begin(), numberedGlobals.end(), style.id) != numberedGlobals.end())
             applyStyle(area, style.id, style);
     }
+    // 5: the named global colours.
+    applyNamedColours(area, theme);
     // 6: the lexer colours the text as it is drawn, a screen at a time, so a very large file opens without a wait.
 }
 
-TextStyler::TextStyler(DocumentTabs *tabs, const QString &themeName)
+TextStyler::TextStyler(DocumentTabs *tabs, bool dark)
     : QObject(tabs)
     , m_tabs(tabs)
-    , m_theme(text_themes::load(themeName))
+    , m_dark(dark)
+    , m_theme(text_themes::load(dark ? text_themes::darkDefault : text_themes::lightDefault))
 {
     connect(m_tabs, &DocumentTabs::documentAdded, this, &TextStyler::style);
     connect(m_tabs, &DocumentTabs::documentChanged, this, [this](Document *document) {
@@ -179,6 +222,14 @@ TextStyler::TextStyler(DocumentTabs *tabs, const QString &themeName)
 const TextTheme &TextStyler::theme() const
 {
     return m_theme;
+}
+
+void TextStyler::showDark(bool dark)
+{
+    if (dark == m_dark)
+        return;
+    m_dark = dark;
+    setTheme(dark ? text_themes::darkDefault : text_themes::lightDefault);
 }
 
 void TextStyler::setTheme(const QString &themeName)

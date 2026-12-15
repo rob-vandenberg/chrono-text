@@ -27,9 +27,10 @@
 class ScintillaEditBase;
 
 // --- Version ------------------------------------------------------------
-// text_styler.h 0.0.20
+// text_styler.h 0.0.21
 
 // --- Version history ----------------------------------------------------
+// v0.0.21: The light or dark theme
 // v0.0.20: Initial release
 
 namespace chrono_text {
@@ -42,15 +43,18 @@ void applyTextTheme(ScintillaEditBase *area, const TextTheme &theme, const QStri
 // The font a theme names, or the program's own monospaced font when the system does not have it.
 QString availableFont(const QString &name);
 
-// Keeps every tab coloured: a tab is coloured when it is added and whenever its language changes.
+// Keeps every tab coloured: a tab is coloured when it is added and whenever its language changes. The light-mode or
+// the dark-mode theme is used, as Chrono's Light, Dark or Follow the system says (03 section 7).
 class TextStyler : public QObject
 {
     Q_OBJECT
 
 public:
-    TextStyler(DocumentTabs *tabs, const QString &themeName);
+    TextStyler(DocumentTabs *tabs, bool dark);
 
     const TextTheme &theme() const;
+    // Uses the dark-mode or the light-mode theme, and colours every tab with it at once.
+    void showDark(bool dark);
     // Colours every tab with another theme.
     void setTheme(const QString &themeName);
 
@@ -58,6 +62,7 @@ private:
     void style(Document *document);
 
     DocumentTabs *m_tabs;
+    bool m_dark;
     TextTheme m_theme;
     std::map<Document *, QString> m_applied;
 };
