@@ -67,3 +67,7 @@ C++20, Qt 6 Widgets, built with CMake.
     extensions from `langs.xml` (`data/langs.xml`, built into the program as a resource) and recognises a file's
     language; `language_menu.*` gives the Language menu its radio mark and choices. Each document keeps its language
     and whether the user chose it; the session stores both.
+21. Themes: `src/documents/text_theme.*` reads a theme file (`data/themes/`, built into the program as resources)
+    into its languages' styles and global styles, and finds a theme by name, the user's own file first.
+    `tests/test_text_theme.cpp` also checks, when the build is configured with a patterns file
+    (`CHRONO_TEXT_NAME_PATTERNS`), that the shipped data files hold none of those names outside the root element.

@@ -1,0 +1,155 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+//
+// Chrono Text, a text editor for Linux.
+// Copyright (C) 2026 Rob Vandenberg <RobVandenberg64@gmail.com>
+//
+// This program is free software: you can redistribute it and/or modify it
+// under the terms of the GNU Affero General Public License version 3 as
+// published by the Free Software Foundation.
+//
+// This program is distributed in the hope that it will be useful, but
+// WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU Affero
+// General Public License for more details.
+//
+// You should have received a copy of the GNU Affero General Public License
+// along with this program. If not, see <https://www.gnu.org/licenses/>.
+
+
+#include "documents/text_theme.h"
+
+#include <QFile>
+#include <QFileInfo>
+#include <QStandardPaths>
+#include <QXmlStreamReader>
+
+// --- Version ------------------------------------------------------------
+// text_theme.cpp 0.0.19
+
+// --- Version history ----------------------------------------------------
+// v0.0.19: Initial release
+
+namespace chrono_text {
+
+namespace {
+
+const QString shippedFolder = QStringLiteral(":/data/themes/");
+
+std::optional<QColor> colour(const QXmlStreamAttributes &attributes, const QString &name, bool counts)
+{
+    const QString value = attributes.value(name).toString();
+    if (!counts || value.size() != 6)
+        return std::nullopt;
+    bool ok = false;
+    const uint rgb = value.toUInt(&ok, 16);
+    return ok ? std::optional<QColor>(QColor((rgb >> 16) & 0xFF, (rgb >> 8) & 0xFF, rgb & 0xFF)) : std::nullopt;
+}
+
+std::optional<int> number(const QXmlStreamAttributes &attributes, const QString &name)
+{
+    bool ok = false;
+    const int value = attributes.value(name).toInt(&ok);
+    return ok ? std::optional<int>(value) : std::nullopt;
+}
+
+ThemeStyle style(QXmlStreamReader &reader)
+{
+    const QXmlStreamAttributes attributes = reader.attributes();
+    ThemeStyle style;
+    style.name = attributes.value(QStringLiteral("name")).toString();
+    style.id = attributes.value(QStringLiteral("styleID")).toInt();
+    // colorStyle: 1 the foreground counts, 2 the background, 3 both; without it both.
+    const int counted = number(attributes, QStringLiteral("colorStyle")).value_or(3);
+    style.foreground = colour(attributes, QStringLiteral("fgColor"), (counted & 1) != 0);
+    style.background = colour(attributes, QStringLiteral("bgColor"), (counted & 2) != 0);
+    style.fontName = attributes.value(QStringLiteral("fontName")).toString();
+    style.fontStyle = number(attributes, QStringLiteral("fontStyle"));
+    style.fontSize = number(attributes, QStringLiteral("fontSize"));
+    style.keywordClass = attributes.value(QStringLiteral("keywordClass")).toString();
+    style.extraWords = reader.readElementText(QXmlStreamReader::SkipChildElements).simplified();
+    return style;
+}
+
+QString settingsFolder()
+{
+    return QStandardPaths::writableLocation(QStandardPaths::GenericConfigLocation) + QStringLiteral("/chrono-text/");
+}
+
+} // namespace
+
+const LexerTheme *TextTheme::lexer(const QString &name) const
+{
+    for (const LexerTheme &lexer : lexers) {
+        if (lexer.name == name)
+            return &lexer;
+    }
+    return nullptr;
+}
+
+const ThemeStyle *TextTheme::global(const QString &name) const
+{
+    for (const ThemeStyle &style : globals) {
+        if (style.name == name)
+            return &style;
+    }
+    return nullptr;
+}
+
+namespace text_themes {
+
+std::optional<TextTheme> read(const QString &file)
+{
+    QFile input(file);
+    if (!input.open(QIODevice::ReadOnly))
+        return std::nullopt;
+    TextTheme theme;
+    QXmlStreamReader reader(&input);
+    LexerTheme *lexer = nullptr;
+    while (!reader.atEnd()) {
+        reader.readNext();
+        if (reader.isEndElement() && reader.name() == QStringLiteral("LexerType"))
+            lexer = nullptr;
+        if (!reader.isStartElement())
+            continue;
+        const QStringView element = reader.name();
+        if (element == QStringLiteral("LexerType")) {
+            LexerTheme found;
+            found.name = reader.attributes().value(QStringLiteral("name")).toString();
+            found.description = reader.attributes().value(QStringLiteral("desc")).toString();
+            found.extensions = reader.attributes().value(QStringLiteral("ext")).toString().toLower().split(QLatin1Char(' '), Qt::SkipEmptyParts);
+            theme.lexers.push_back(found);
+            lexer = &theme.lexers.back();
+        } else if (element == QStringLiteral("WordsStyle") && lexer != nullptr) {
+            lexer->styles.push_back(style(reader));
+        } else if (element == QStringLiteral("WidgetStyle")) {
+            theme.globals.push_back(style(reader));
+        }
+    }
+    if (reader.hasError() || (theme.lexers.empty() && theme.globals.empty()))
+        return std::nullopt;
+    return theme;
+}
+
+QString find(const QString &name)
+{
+    const QString own = name == lightDefault ? settingsFolder() + name : settingsFolder() + QStringLiteral("themes/") + name;
+    if (QFileInfo::exists(own))
+        return own;
+    const QString shipped = shippedFolder + name;
+    return QFileInfo::exists(shipped) ? shipped : QString();
+}
+
+TextTheme load(const QString &name)
+{
+    const QString file = find(name);
+    if (std::optional<TextTheme> theme = file.isEmpty() ? std::nullopt : read(file))
+        return *theme;
+    // A user's broken file: the shipped theme of that name, else the default.
+    if (std::optional<TextTheme> shipped = read(shippedFolder + name))
+        return *shipped;
+    return read(shippedFolder + lightDefault).value_or(TextTheme());
+}
+
+} // namespace text_themes
+
+} // namespace chrono_text

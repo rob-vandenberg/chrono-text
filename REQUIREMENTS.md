@@ -183,6 +183,13 @@ to 4), and the owner's decisions.
     TeX); then a file name such as `Makefile`, `CMakeLists.txt`, `SConstruct`, `Rakefile` or `PKGBUILD`; then the
     first line (`#!` with `sh`, `python`, `perl`, `php`, `ruby` or `node`; `<?xml`, `<?php`, `<html`,
     `<!DOCTYPE html`, other `<?`). A new file is Normal Text.
+17. Themes (description 03; decisions 24 and 25). The program ships the reference program's 23 theme files, with
+    only the comments that name it taken out (everything else byte for byte), and reads their format: per language
+    the styles (number, colours with `colorStyle`, font, font style, size, keyword list and the user's extra words)
+    and the user's extra extensions, and the global styles. A user's own `stylers.xml` in `~/.config/chrono-text/`,
+    and own themes in `~/.config/chrono-text/themes/`, win over the shipped files of the same name; a file that
+    cannot be read falls back to the shipped one. The light-mode theme is `stylers.xml`, the dark-mode theme
+    `DarkModeDefault.xml`.
 
 ### Keys of the text area
 

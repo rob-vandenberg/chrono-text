@@ -93,3 +93,7 @@ An opened file takes the place of a lone unchanged new tab, as the reference pro
 ## 0.0.18 (15 December 2026)
 
 The packages build again: the container build copies the `data` folder with `langs.xml`.
+
+## 0.0.19 (15 December 2026)
+
+Themes, stage 1: the program ships the 23 theme files and reads their format; the user's own theme files win.

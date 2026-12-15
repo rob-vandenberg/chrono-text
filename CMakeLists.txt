@@ -1,10 +1,11 @@
 cmake_minimum_required(VERSION 3.16)
-project(chrono-text VERSION 0.0.18 LANGUAGES CXX)
+project(chrono-text VERSION 0.0.19 LANGUAGES CXX)
 
 # --- Version ------------------------------------------------------------
-# CMakeLists.txt 0.0.18
+# CMakeLists.txt 0.0.19
 
 # --- Version history ----------------------------------------------------
+# v0.0.19: The theme files and their reading
 # v0.0.18: The container build copies data/
 # v0.0.17: An opened file replaces a lone unchanged new tab
 # v0.0.16: The languages and the shipped langs.xml
@@ -83,6 +84,7 @@ add_library(chrono_text_core STATIC
     src/documents/encoding_menu.cpp
     src/documents/document_status_bar.cpp
     src/documents/languages.cpp
+    src/documents/text_theme.cpp
     src/documents/language_menu.cpp
     src/menus/language_menu.cpp
     src/menus/file_menu.cpp
@@ -99,6 +101,9 @@ target_link_libraries(chrono_text_core PUBLIC Qt6::Widgets Qt6::Svg Qt6::Network
 # The application icon: its one source is art/chrono-text.svg (G-51)
 # The languages' names and extensions, the reference program's file unchanged (decision 19)
 qt_add_resources(chrono_text_core "languages" PREFIX "/data" BASE data FILES data/langs.xml)
+# The theme files, the reference program's own without the comments that name it (decision 25)
+file(GLOB CHRONO_TEXT_THEMES CONFIGURE_DEPENDS data/themes/*.xml)
+qt_add_resources(chrono_text_core "themes" PREFIX "/data" BASE data FILES ${CHRONO_TEXT_THEMES})
 qt_add_resources(chrono_text_core "icon" PREFIX "/" BASE art FILES art/chrono-text.svg)
 # The program's own icons in both themes (application-requirements.md, section 9.4), and its fonts (section 14)
 file(GLOB CHRONO_TEXT_THEME_ICONS CONFIGURE_DEPENDS art/icons-dark/*.svg art/icons-light/*.svg)
@@ -180,3 +185,14 @@ target_compile_options(test_languages PRIVATE -Wall -Wextra -Wpedantic)
 target_link_libraries(test_languages PRIVATE chrono_text_core Qt6::Test)
 add_test(NAME test_languages COMMAND test_languages)
 set_tests_properties(test_languages PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+
+add_executable(test_text_theme tests/test_text_theme.cpp)
+target_compile_options(test_text_theme PRIVATE -Wall -Wextra -Wpedantic)
+target_link_libraries(test_text_theme PRIVATE chrono_text_core Qt6::Test)
+# A file of name patterns the shipped data may not hold (outside the format's root element), given when configuring;
+# without it that test is skipped.
+set(CHRONO_TEXT_NAME_PATTERNS "" CACHE FILEPATH "Patterns the shipped data files may not hold")
+target_compile_definitions(test_text_theme PRIVATE CHRONO_TEXT_DATA="${CMAKE_CURRENT_SOURCE_DIR}/data"
+    CHRONO_TEXT_NAME_PATTERNS="${CHRONO_TEXT_NAME_PATTERNS}")
+add_test(NAME test_text_theme COMMAND test_text_theme)
+set_tests_properties(test_text_theme PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
