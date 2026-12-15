@@ -16,9 +16,10 @@
 #include <QtTest>
 
 // --- Version ------------------------------------------------------------
-// test_main_window.cpp 0.0.25
+// test_main_window.cpp 0.0.26
 
 // --- Version history ----------------------------------------------------
+// v0.0.26: Column Editor... is enabled
 // v0.0.25: Begin/End Select, in Column Mode, and Column Mode... are enabled
 // v0.0.23: Edit › EOL Conversion's items other than the tab's own line ending are enabled
 // v0.0.16: The Language menu follows Encoding
@@ -263,7 +264,8 @@ void TestMainWindow::onlyTheWorkingItemsAreEnabled()
                                    "Close All Unchanged", "Re&load from Disk",
                                    // A new tab is Unix (LF), so that item is greyed out.
                                    "Windows (CR LF)", "Macintosh (CR)",
-                                   "Begin/End &Select", "Begin/End Select in Column Mode", "Column Mode..."};
+                                   "Begin/End &Select", "Begin/End Select in Column Mode", "Column Mode...",
+                                   "Colum&n Editor..."};
     // Every item of the Encoding menu works, and every language of the Language menu.
     QSet<QString> encodingItems;
     for (QAction *top : topMenus(window)) {

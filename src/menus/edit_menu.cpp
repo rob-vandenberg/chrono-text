@@ -1,9 +1,10 @@
 #include "menus.h"
 
 // --- Version ------------------------------------------------------------
-// edit_menu.cpp 0.0.25
+// edit_menu.cpp 0.0.26
 
 // --- Version history ----------------------------------------------------
+// v0.0.26: Column Editor... has its command
 // v0.0.25: Begin/End Select, in Column Mode, and Column Mode... have their commands
 // v0.0.5: Every text is marked for translation
 // v0.0.3: Cut, Copy and Paste carry their second shortcuts
@@ -133,7 +134,7 @@ const MenuDefinition &editMenu()
         {0, QT_TRANSLATE_NOOP("Menu", "Skip Current && Go to Next Multi-select")},
         {0, menuSeparator},
         {0, QT_TRANSLATE_NOOP("Menu", "Column Mode..."), "", Command::ColumnModeTip},
-        {0, QT_TRANSLATE_NOOP("Menu", "Colum&n Editor..."), "Alt+C"},
+        {0, QT_TRANSLATE_NOOP("Menu", "Colum&n Editor..."), "Alt+C", Command::ColumnEditor},
         {0, QT_TRANSLATE_NOOP("Menu", "Character &Panel")},
         {0, QT_TRANSLATE_NOOP("Menu", "Clipboard &History")},
         {0, menuSeparator},

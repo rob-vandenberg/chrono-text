@@ -89,3 +89,7 @@ C++20, Qt 6 Widgets, built with CMake.
     Editor).
 27. `src/documents/begin_end_select.*` keeps each tab's start for Begin/End Select and its column form, and the check
     marks and greying of the two items; `src/documents/column_mode_tip.*` shows the Column Mode Tip.
+28. The Column Editor: `src/documents/column_numbers.*` holds the number rules (reading a field in its format, the
+    balloon text, the sequence with repeat, width and padding); `src/documents/column_editor.*` is the dialog, made
+    by MainWindow on first use, which inserts through `column_editing::replaceEachSelection` or line by line, and
+    keeps its values in the program's settings under "ColumnEditor".

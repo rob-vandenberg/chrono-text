@@ -227,6 +227,17 @@ to 4), and the owner's decisions.
     caret, as a stream or a column, and removes the check. While one is started the other is greyed out. Each tab
     keeps its own start. Edit › Column Mode... shows the message "Column Mode Tip" with the three ways to select a
     column (05 section 1.5).
+25. The Column Editor (05 section 4): Edit › Column Editor... (Alt+C) opens "Column / Multi-Selection Editor", not
+    modal, with "&Text to Insert" and "&Number to Insert" ("&Initial number:", "Increase b&y:", "&Repeat:",
+    "&Leading:" None, Zeros or Spaces, and Format "&Dec", "&Hex", "&Oct", "&Bin" with a-f or A-F for Hex); the fields
+    of the unchosen kind are greyed. OK inserts and closes it: at each row of a column or each of several carets,
+    replacing what is selected there and leaving the rows selected around it, with spaces first in virtual space;
+    otherwise from the caret's line to the last line at the caret's column, padding short lines with spaces. One undo
+    step. Numbers start at Initial number, grow by Increase by, and each is used Repeat times (0 counts as 1); an
+    empty field is 0. A field with a character its format does not use shows the balloon "Invalid Numeric Entry",
+    "Entered string "<text>":" and the format's rule; nothing is inserted and the dialog stays open. Leading Zeros or
+    Spaces pad every number to the width of the larger of the first and the last. The values are kept between
+    starts.
 
 ### Keys of the text area
 

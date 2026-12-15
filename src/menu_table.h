@@ -3,9 +3,10 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// menu_table.h 0.0.25
+// menu_table.h 0.0.26
 
 // --- Version history ----------------------------------------------------
+// v0.0.26: Column Editor...
 // v0.0.25: Begin/End Select, in Column Mode, and Column Mode...
 // v0.0.12: Reload from Disk
 // v0.0.11: New, Open, the saves and the closes
@@ -47,6 +48,7 @@ enum class Command {
     BeginEndSelect,
     BeginEndSelectColumn,
     ColumnModeTip,
+    ColumnEditor,
 };
 
 // The text of a separator line.

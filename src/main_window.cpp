@@ -20,6 +20,7 @@
 #include "documents/encoding_commands.h"
 #include "documents/begin_end_select.h"
 #include "documents/column_editing.h"
+#include "documents/column_editor.h"
 #include "documents/column_mode_tip.h"
 #include "documents/encoding_menu.h"
 #include "documents/line_ending_menu.h"
@@ -40,9 +41,10 @@
 #include <QTimer>
 
 // --- Version ------------------------------------------------------------
-// main_window.cpp 0.0.25
+// main_window.cpp 0.0.26
 
 // --- Version history ----------------------------------------------------
+// v0.0.26: Edit › Column Editor... opens the Column Editor
 // v0.0.25: Begin/End Select, in Column Mode, and the Column Mode Tip
 // v0.0.24: Paste puts one line at each caret when the counts match; Delete removes line endings at every caret
 // v0.0.23: Edit › EOL Conversion works
@@ -169,6 +171,11 @@ chrono_text::LineEndingMenu *MainWindow::lineEndingMenuItems() const
     return m_lineEndingMenu;
 }
 
+chrono_text::ColumnEditor *MainWindow::columnEditor() const
+{
+    return m_columnEditor;
+}
+
 chrono_text::TextStyler *MainWindow::textStyler() const
 {
     return m_styler;
@@ -264,6 +271,13 @@ void MainWindow::run(Command command)
         return;
     case Command::ColumnModeTip:
         chrono_text::showColumnModeTip(this);
+        return;
+    case Command::ColumnEditor:
+        if (m_columnEditor == nullptr)
+            m_columnEditor = new chrono_text::ColumnEditor(m_settings, [this] { return textArea(); }, this);
+        m_columnEditor->show();
+        m_columnEditor->raise();
+        m_columnEditor->activateWindow();
         return;
     case Command::Lowercase:
         textArea()->send(SCI_LOWERCASE);

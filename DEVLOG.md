@@ -127,3 +127,8 @@ carets with Ctrl + click.
 
 Column editing, stage 2: Begin/End Select and Begin/End Select in Column Mode, with their check marks and greying,
 and the Column Mode Tip.
+
+## 0.0.26 (15 December 2026)
+
+Column editing, stage 3: the Column Editor inserts a text or numbers (decimal, hex, octal, binary, with increase,
+repeat and leading zeros or spaces) on every row, and keeps its values between starts.
