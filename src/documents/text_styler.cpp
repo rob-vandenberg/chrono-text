@@ -34,9 +34,10 @@
 #include <array>
 
 // --- Version ------------------------------------------------------------
-// text_styler.cpp 0.0.32
+// text_styler.cpp 0.0.40
 
 // --- Version history ----------------------------------------------------
+// v0.0.40: How the text area looks apart from its theme (TextLook)
 // v0.0.32: The themes for light and dark mode can be chosen; a theme leaves nothing behind in the next
 // v0.0.22: The theme's extra extensions are used in recognition
 // v0.0.21: The named global colours, and the light or dark theme
@@ -100,7 +101,6 @@ void applyNamedColours(ScintillaEditBase *area, const TextTheme &theme)
     area->send(SCI_SETFOLDMARGINCOLOUR, 0);
     area->send(SCI_SETFOLDMARGINHICOLOUR, 0);
     if (const ThemeStyle *line = theme.global(QStringLiteral("Current line background colour"))) {
-        area->send(SCI_SETCARETLINEVISIBLE, 1);  // the reference program's default
         setElement(SC_ELEMENT_CARET_LINE_BACK, line->background);
     }
     if (const ThemeStyle *selected = theme.global(QStringLiteral("Selected text colour"))) {
@@ -207,13 +207,15 @@ void applyTextTheme(ScintillaEditBase *area, const TextTheme &theme, const QStri
     // 6: the lexer colours the text as it is drawn, a screen at a time, so a very large file opens without a wait.
 }
 
-TextStyler::TextStyler(DocumentTabs *tabs, bool dark, ModeThemes themes)
+TextStyler::TextStyler(DocumentTabs *tabs, bool dark, ModeThemes themes, TextLook look)
     : QObject(tabs)
     , m_tabs(tabs)
     , m_dark(dark)
     , m_themes(std::move(themes))
     , m_theme(text_themes::load(themeInUse(), dark ? text_themes::darkDefault : text_themes::lightDefault))
+    , m_look(std::move(look))
 {
+    m_tabs->setBorder(m_look.margins.border);
     useOwnExtensions();
     connect(m_tabs, &DocumentTabs::documentAdded, this, &TextStyler::style);
     connect(m_tabs, &DocumentTabs::documentChanged, this, [this](Document *document) {
@@ -256,6 +258,21 @@ void TextStyler::setModeThemes(const ModeThemes &themes)
         setTheme(themeInUse());
 }
 
+const TextLook &TextStyler::look() const
+{
+    return m_look;
+}
+
+void TextStyler::setLook(const TextLook &look)
+{
+    if (look == m_look)
+        return;
+    m_look = look;
+    m_tabs->setBorder(m_look.margins.border);
+    for (Document *document : m_tabs->documents())
+        applyTextLook(document->textArea(), m_theme, m_look);
+}
+
 const QString &TextStyler::themeInUse() const
 {
     return m_dark ? m_themes.dark : m_themes.light;
@@ -285,6 +302,7 @@ void TextStyler::style(Document *document)
 {
     m_applied[document] = document->language();
     applyTextTheme(document->textArea(), m_theme, document->language());
+    applyTextLook(document->textArea(), m_theme, m_look);
 }
 
 } // namespace chrono_text

@@ -1,0 +1,238 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+//
+// Chrono Text, a text editor for Linux.
+// Copyright (C) 2026 Rob Vandenberg <RobVandenberg64@gmail.com>
+//
+// This program is free software: you can redistribute it and/or modify it
+// under the terms of the GNU Affero General Public License version 3 as
+// published by the Free Software Foundation.
+//
+// This program is distributed in the hope that it will be useful, but
+// WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU Affero
+// General Public License for more details.
+//
+// You should have received a copy of the GNU Affero General Public License
+// along with this program. If not, see <https://www.gnu.org/licenses/>.
+
+#include "settings_pages/settings_page.h"
+
+#include "settings/scaled_sizes.h"
+#include "settings/program_scale.h"
+#include "shared/sections_window/c_page_search.h"
+
+#include <QBoxLayout>
+#include <QButtonGroup>
+#include <QCheckBox>
+#include <QComboBox>
+#include <QEvent>
+#include <QLabel>
+#include <QLineEdit>
+#include <QRadioButton>
+#include <QSpinBox>
+
+// --- Version ------------------------------------------------------------
+// settings_page.cpp 0.0.40
+
+// --- Version history ----------------------------------------------------
+// v0.0.40: Initial release
+
+namespace chrono_text {
+
+namespace {
+
+constexpr int indentation = 22;     // at 100%: where the words of the tick box above start
+constexpr int betweenParts = 6;     // a label, its control and the unit
+constexpr int betweenChoices = 14;  // round buttons in one row
+constexpr int fieldWidth = 200;
+
+QString shown(const char *text)
+{
+    return QCoreApplication::translate("Settings", text);
+}
+
+// Scrolling the page with the mouse wheel never changes a setting that happens to come under the pointer.
+class WheelGuard : public QObject
+{
+public:
+    using QObject::QObject;
+
+protected:
+    bool eventFilter(QObject *watched, QEvent *event) override
+    {
+        if (event->type() == QEvent::Wheel && !static_cast<QWidget *>(watched)->hasFocus()) {
+            event->ignore();  // the page scrolls
+            return true;
+        }
+        return QObject::eventFilter(watched, event);
+    }
+};
+
+void guardFromWheel(QWidget *control)
+{
+    control->setFocusPolicy(Qt::StrongFocus);
+    control->installEventFilter(new WheelGuard(control));
+}
+
+} // namespace
+
+SettingsPage::SettingsPage(const char *title, const QStringList &otherNames, QWidget *parent)
+    : CSettingsSection(parent)
+    , m_title(title)
+{
+    CPageSearch::alsoFindBy(this, otherNames);
+}
+
+QString SettingsPage::title() const
+{
+    return shown(m_title);
+}
+
+QVBoxLayout *SettingsPage::group(const char *heading)
+{
+    QVBoxLayout *inside = addGroup(QString());
+    const int index = groupCount() - 1;
+    follow(heading, [label = groupHeading(index)](const QString &text) { label->setText(text); });
+    return inside;
+}
+
+QBoxLayout *SettingsPage::row(QBoxLayout *group, Place place)
+{
+    auto *widget = new QWidget;
+    auto *inside = new QHBoxLayout(widget);
+    whenScaled(widget, [inside, place] {
+        inside->setContentsMargins(place == Place::Indented ? scaledSize(indentation) : 0, 0, 0, 0);
+        inside->setSpacing(scaledSize(betweenParts));
+    });
+    group->addWidget(widget);
+    return inside;
+}
+
+void SettingsPage::addLabel(QBoxLayout *row, const char *text)
+{
+    auto *label = new QLabel;
+    follow(text, [label](const QString &words) { label->setText(words); });
+    row->addWidget(label);
+}
+
+QCheckBox *SettingsPage::tick(QBoxLayout *group, const char *text, bool isOn, Place place)
+{
+    QBoxLayout *inside = row(group, place);
+    auto *box = new QCheckBox;
+    box->setChecked(isOn);
+    follow(text, [box](const QString &words) { box->setText(words); });
+    addChoice(inside, box);
+    inside->addStretch(1);
+    return box;
+}
+
+QButtonGroup *SettingsPage::choice(QBoxLayout *group, const std::vector<const char *> &texts, int chosen)
+{
+    auto *buttons = new QButtonGroup(this);
+    for (const char *text : texts) {
+        auto *button = new QRadioButton;
+        follow(text, [button](const QString &words) { button->setText(words); });
+        addChoice(group, button);
+        buttons->addButton(button, static_cast<int>(buttons->buttons().size()));
+    }
+    buttons->button(chosen)->setChecked(true);
+    return buttons;
+}
+
+QButtonGroup *SettingsPage::shortChoice(QBoxLayout *group, const char *label, const std::vector<const char *> &texts, int chosen, Place place)
+{
+    QBoxLayout *inside = row(group, place);
+    addLabel(inside, label);
+    auto *buttons = new QButtonGroup(this);
+    for (const char *text : texts) {
+        auto *button = new QRadioButton;
+        follow(text, [button](const QString &words) { button->setText(words); });
+        if (buttons->buttons().size() > 0) {
+            auto *space = new QWidget;
+            setScaledFixedWidth(space, betweenChoices - 2 * betweenParts);
+            inside->addWidget(space);
+        }
+        addChoice(inside, button);
+        buttons->addButton(button, static_cast<int>(buttons->buttons().size()));
+    }
+    inside->addStretch(1);
+    buttons->button(chosen)->setChecked(true);
+    return buttons;
+}
+
+QSpinBox *SettingsPage::number(QBoxLayout *group, const char *label, const char *unit, int least, int most, int value, Place place)
+{
+    QBoxLayout *inside = row(group, place);
+    addLabel(inside, label);
+    auto *box = new QSpinBox;
+    box->setRange(least, most);
+    box->setValue(value);
+    guardFromWheel(box);
+    inside->addWidget(box);
+    addLabel(inside, unit);
+    inside->addStretch(1);
+    return box;
+}
+
+QComboBox *SettingsPage::list(QBoxLayout *group, const char *label, const std::vector<const char *> &texts, int chosen, const char *unit)
+{
+    QBoxLayout *inside = row(group, Place::Normal);
+    addLabel(inside, label);
+    auto *box = new QComboBox;
+    box->setSizeAdjustPolicy(QComboBox::AdjustToContents);
+    for (const char *text : texts) {
+        const int index = box->count();
+        box->addItem(QString());
+        follow(text, [box, index](const QString &words) { box->setItemText(index, words); });
+    }
+    box->setCurrentIndex(chosen);
+    guardFromWheel(box);
+    inside->addWidget(box);
+    if (unit != nullptr)
+        addLabel(inside, unit);
+    inside->addStretch(1);
+    return box;
+}
+
+QLineEdit *SettingsPage::field(QBoxLayout *group, const char *label, Place place)
+{
+    QBoxLayout *inside = row(group, place);
+    addLabel(inside, label);
+    auto *edit = new QLineEdit;
+    setScaledFixedWidth(edit, fieldWidth);
+    inside->addWidget(edit);
+    inside->addStretch(1);
+    return edit;
+}
+
+void SettingsPage::setUsable(QWidget *control, bool isUsable)
+{
+    control->parentWidget()->setEnabled(isUsable);
+}
+
+void SettingsPage::setUsable(QButtonGroup *choice, bool isUsable)
+{
+    setUsable(choice->buttons().first(), isUsable);
+}
+
+void SettingsPage::comesLater(QBoxLayout *group)
+{
+    group->parentWidget()->setEnabled(false);
+}
+
+void SettingsPage::changeEvent(QEvent *event)
+{
+    CSettingsSection::changeEvent(event);
+    if (event->type() == QEvent::LanguageChange) {
+        for (const auto &[text, show] : m_texts)
+            show(shown(text));
+    }
+}
+
+void SettingsPage::follow(const char *text, std::function<void(const QString &)> show)
+{
+    show(shown(text));
+    m_texts.emplace_back(text, std::move(show));
+}
+
+} // namespace chrono_text

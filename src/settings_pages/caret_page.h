@@ -17,54 +17,53 @@
 
 #pragma once
 
-#include "documents/text_styler.h"
-#include "shared/sections_window/c_settings_section.h"
+#include "documents/text_look.h"
+#include "settings_pages/settings_page.h"
 
-#include <QString>
-
-class QComboBox;
 class QSettings;
 
 // --- Version ------------------------------------------------------------
-// appearance_section.h 0.0.32
+// caret_page.h 0.0.40
 
 // --- Version history ----------------------------------------------------
-// v0.0.32: Initial release
+// v0.0.40: Initial release
 
 namespace chrono_text {
 
-// The themes the settings keep for light and dark mode; the defaults when there are none.
-ModeThemes keptModeThemes(const QSettings *settings);
+class TextStyler;
 
-// The Appearance section of the Settings window: how the text in the editor looks, never the program's own windows.
-class AppearanceSection : public CSettingsSection
+// Appearance › Caret and lines.
+class CaretPage : public SettingsPage
 {
     Q_OBJECT
 
 public:
-    AppearanceSection(TextStyler &styler, QSettings &settings, QWidget *parent = nullptr);
+    CaretPage(TextStyler &styler, QSettings &settings);
 
-    QString title() const override;
     bool hasChanges() const override;
     void save() override;
     void revert() override;
     void restoreDefaults() override;
 
-    QComboBox *lightList() const;
-    QComboBox *darkList() const;
-
-protected:
-    void changeEvent(QEvent *event) override;
+    QComboBox *shapeList() const { return m_shape; }
+    QCheckBox *blinkBox() const { return m_blinks; }
+    QSpinBox *blinkRateBox() const { return m_blinkRate; }
+    QButtonGroup *lineChoice() const { return m_lineMark; }
+    QSpinBox *frameWidthBox() const { return m_frameWidth; }
 
 private:
-    void use(const ModeThemes &themes);
-    void showTexts();
+    void use(const CaretLook &look);
+    void take();  // what the controls show
 
     TextStyler &m_styler;
     QSettings &m_settings;
-    ModeThemes m_saved;
-    QComboBox *m_light;
-    QComboBox *m_dark;
+    CaretLook m_saved;
+    QComboBox *m_shape;
+    QCheckBox *m_blinks;
+    QSpinBox *m_blinkRate;
+    QButtonGroup *m_lineMark;
+    QSpinBox *m_frameWidth;
+    bool m_isShowing = false;  // the controls are being filled
 };
 
 } // namespace chrono_text

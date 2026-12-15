@@ -15,10 +15,11 @@
 // You should have received a copy of the GNU Affero General Public License
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 
-#include "appearance_section.h"
+#include "settings_pages/colors_page.h"
 
 #include "documents/text_theme.h"
 
+#include <QCheckBox>
 #include <QComboBox>
 #include <QEvent>
 #include <QSettings>
@@ -26,9 +27,10 @@
 #include <QVBoxLayout>
 
 // --- Version ------------------------------------------------------------
-// appearance_section.cpp 0.0.32
+// colors_page.cpp 0.0.40
 
 // --- Version history ----------------------------------------------------
+// v0.0.40: The page Colors, a sub-section of Appearance; the color of selected text
 // v0.0.32: Initial release
 
 namespace chrono_text {
@@ -55,11 +57,12 @@ ModeThemes keptModeThemes(const QSettings *settings)
     return {keptTheme(*settings, lightKey, text_themes::lightDefault), keptTheme(*settings, darkKey, text_themes::darkDefault)};
 }
 
-AppearanceSection::AppearanceSection(TextStyler &styler, QSettings &settings, QWidget *parent)
-    : CSettingsSection(parent)
+ColorsPage::ColorsPage(TextStyler &styler, QSettings &settings)
+    : SettingsPage(QT_TRANSLATE_NOOP("Settings", "Colors"), {QStringLiteral("Style Configurator"), QStringLiteral("Editing 1")})
     , m_styler(styler)
     , m_settings(settings)
     , m_saved(styler.modeThemes())
+    , m_savedSelection(styler.look().hasOwnSelectionColor)
     , m_light(new QComboBox)
     , m_dark(new QComboBox)
 {
@@ -70,68 +73,78 @@ AppearanceSection::AppearanceSection(TextStyler &styler, QSettings &settings, QW
             list->addItem(QString(), name);
         addGroup(QString())->addWidget(list, 0, Qt::AlignLeft);
         connect(list, &QComboBox::activated, this, [this] {
-            use({m_light->currentData().toString(), m_dark->currentData().toString()});
+            m_styler.setModeThemes({m_light->currentData().toString(), m_dark->currentData().toString()});
             emit changed();
         });
     }
+    m_selection = tick(group(QT_TRANSLATE_NOOP("Settings", "Selected text")),
+                       QT_TRANSLATE_NOOP("Settings", "Give selected text its own color, from the theme"));
     showTexts();
-    use(m_saved);
+    use(m_saved, m_savedSelection);
+    connect(m_selection, &QCheckBox::toggled, this, &ColorsPage::takeSelection);
 }
 
-QString AppearanceSection::title() const
+bool ColorsPage::hasChanges() const
 {
-    return tr("Appearance");
+    return m_styler.modeThemes() != m_saved || m_styler.look().hasOwnSelectionColor != m_savedSelection;
 }
 
-bool AppearanceSection::hasChanges() const
-{
-    return m_styler.modeThemes() != m_saved;
-}
-
-void AppearanceSection::save()
+void ColorsPage::save()
 {
     m_saved = m_styler.modeThemes();
     m_settings.setValue(lightKey, m_saved.light);
     m_settings.setValue(darkKey, m_saved.dark);
+    m_savedSelection = m_styler.look().hasOwnSelectionColor;
+    keepSelectionColor(m_settings, m_styler.look());
 }
 
-void AppearanceSection::revert()
+void ColorsPage::revert()
 {
-    use(m_saved);
+    use(m_saved, m_savedSelection);
 }
 
-void AppearanceSection::restoreDefaults()
+void ColorsPage::restoreDefaults()
 {
-    use({});
+    use({}, TextLook().hasOwnSelectionColor);
 }
 
-QComboBox *AppearanceSection::lightList() const
+QComboBox *ColorsPage::lightList() const
 {
     return m_light;
 }
 
-QComboBox *AppearanceSection::darkList() const
+QComboBox *ColorsPage::darkList() const
 {
     return m_dark;
 }
 
-void AppearanceSection::changeEvent(QEvent *event)
+void ColorsPage::changeEvent(QEvent *event)
 {
-    CSettingsSection::changeEvent(event);
+    SettingsPage::changeEvent(event);
     if (event->type() == QEvent::LanguageChange)
         showTexts();
 }
 
-void AppearanceSection::use(const ModeThemes &themes)
+void ColorsPage::use(const ModeThemes &themes, bool hasOwnSelectionColor)
 {
     m_styler.setModeThemes(themes);
     const QSignalBlocker quietLight(m_light);
     const QSignalBlocker quietDark(m_dark);
     m_light->setCurrentIndex(m_light->findData(themes.light));
     m_dark->setCurrentIndex(m_dark->findData(themes.dark));
+    m_selection->setChecked(hasOwnSelectionColor);
+    takeSelection();
 }
 
-void AppearanceSection::showTexts()
+void ColorsPage::takeSelection()
+{
+    TextLook look = m_styler.look();
+    look.hasOwnSelectionColor = m_selection->isChecked();
+    m_styler.setLook(look);
+    emit changed();
+}
+
+void ColorsPage::showTexts()
 {
     setGroupHeading(m_light, tr("Editor colors in light mode"));
     setGroupHeading(m_dark, tr("Editor colors in dark mode"));

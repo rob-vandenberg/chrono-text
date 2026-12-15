@@ -1,0 +1,86 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+//
+// Chrono Text, a text editor for Linux.
+// Copyright (C) 2026 Rob Vandenberg <RobVandenberg64@gmail.com>
+//
+// This program is free software: you can redistribute it and/or modify it
+// under the terms of the GNU Affero General Public License version 3 as
+// published by the Free Software Foundation.
+//
+// This program is distributed in the hope that it will be useful, but
+// WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU Affero
+// General Public License for more details.
+//
+// You should have received a copy of the GNU Affero General Public License
+// along with this program. If not, see <https://www.gnu.org/licenses/>.
+
+#pragma once
+
+#include <QList>
+#include <QString>
+
+class QSettings;
+class ScintillaEditBase;
+
+// --- Version ------------------------------------------------------------
+// text_look.h 0.0.40
+
+// --- Version history ----------------------------------------------------
+// v0.0.40: Initial release
+
+namespace chrono_text {
+
+struct TextTheme;
+
+// How the text area looks apart from its theme: what the pages of Settings › Appearance change. Every value starts at
+// its default. Pixels are those of the text area, which the UI scaling leaves alone.
+struct CaretLook {
+    enum Shape { Invisible, Thin, Medium, Thick, Block, BlockAfter };  // the first four are the width in pixels
+    enum LineMark { None, Background, Frame };
+    static constexpr int slowestBlink = 2500;
+    static constexpr int fastestBlink = 50;
+    static constexpr int blinkStep = 50;
+    static constexpr int widestFrame = 6;
+
+    int shape = Thin;
+    bool blinks = true;
+    int blinkRate = 600;  // milliseconds
+    int lineMark = Background;
+    int frameWidth = 1;
+    bool operator==(const CaretLook &) const = default;
+};
+
+struct MarginsLook {
+    static constexpr int widestSpace = 30;
+
+    bool showsLineNumbers = true;
+    bool hasConstantWidth = false;
+    QString edgeColumns;  // as the user typed them, separated by spaces
+    bool colorsBeyondEdge = false;
+    int leftSpace = 0;
+    int rightSpace = 0;
+    int border = 2;
+    bool operator==(const MarginsLook &) const = default;
+};
+
+struct TextLook {
+    bool hasOwnSelectionColor = false;  // the selected text in the theme's colour, instead of keeping its own
+    CaretLook caret;
+    MarginsLook margins;
+    bool operator==(const TextLook &) const = default;
+};
+
+// The look the settings keep; a value that is missing or out of its limits is the default.
+TextLook keptTextLook(const QSettings *settings);
+void keepSelectionColor(QSettings &settings, const TextLook &look);
+void keepCaretLook(QSettings &settings, const CaretLook &look);
+void keepMarginsLook(QSettings &settings, const MarginsLook &look);
+
+// The columns in what the user typed, each once, in the order typed.
+QList<int> edgeColumns(const QString &typed);
+
+// Gives a text area the look; after the theme, whose colours it uses. Not the border, which is around the text area.
+void applyTextLook(ScintillaEditBase *area, const TextTheme &theme, const TextLook &look);
+
+} // namespace chrono_text

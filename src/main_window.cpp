@@ -1,6 +1,5 @@
 #include "main_window.h"
 
-#include "appearance_section.h"
 #include "c_about_box.h"
 #include "license_file.h"
 #include "menu_bar_keys.h"
@@ -8,6 +7,7 @@
 #include "scale_keys.h"
 #include "settings/program_scale.h"
 #include "settings/theme.h"
+#include "settings_pages/colors_page.h"
 #include "window_place.h"
 #include "settings/scaled_sizes.h"
 #include "menus/menus.h"
@@ -44,9 +44,10 @@
 #include <QTimer>
 
 // --- Version ------------------------------------------------------------
-// main_window.cpp 0.0.37
+// main_window.cpp 0.0.40
 
 // --- Version history ----------------------------------------------------
+// v0.0.40: The text look of the settings
 // v0.0.37: Alt and the menu bar
 // v0.0.36: keyboardCommands() gives the commands themselves
 // v0.0.32: The kept themes of the text
@@ -90,7 +91,8 @@ MainWindow::MainWindow(QSettings *settings, const QString &backupFolder, QWidget
     connect(m_files, &chrono_text::FileCommands::fileClosed, m_recent, &chrono_text::RecentFiles::add);
     connect(m_files, &chrono_text::FileCommands::fileOpened, m_recent, &chrono_text::RecentFiles::remove);
     // Every tab is coloured by the theme, from its first moment.
-    m_styler = new chrono_text::TextStyler(m_tabs, chrono_text::usesDarkColours(), chrono_text::keptModeThemes(settings));
+    m_styler = new chrono_text::TextStyler(m_tabs, chrono_text::usesDarkColours(), chrono_text::keptModeThemes(settings),
+                                            chrono_text::keptTextLook(settings));
     // The tabs of the last time, unsaved changes included (decision 12); else one new tab.
     if (!backupFolder.isEmpty())
         m_session = new chrono_text::SessionStore(m_tabs, backupFolder, this);

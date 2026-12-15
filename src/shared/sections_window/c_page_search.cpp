@@ -34,15 +34,17 @@
 #include <cmath>
 
 // --- Version ------------------------------------------------------------
-// c_page_search.cpp 0.0.36
+// c_page_search.cpp 0.0.40
 
 // --- Version history ----------------------------------------------------
+// v0.0.40: alsoFindBy
 // v0.0.36: matchesWhole
 // v0.0.34: Initial release
 
 namespace {
 
 constexpr const char *leftOutProperty = "left-out-of-search";
+constexpr const char *otherNamesProperty = "also-found-by";
 constexpr int outlineWidth = 2;
 constexpr int outlineRounding = 4;
 
@@ -224,9 +226,14 @@ void CPageSearch::leaveOut(QWidget *control)
     control->setProperty(leftOutProperty, true);
 }
 
+void CPageSearch::alsoFindBy(QWidget *page, const QStringList &names)
+{
+    page->setProperty(otherNamesProperty, names);
+}
+
 bool CPageSearch::matches(const QWidget *page, const QString &words)
 {
-    return !found(page, words).isEmpty();
+    return !found(page, words).isEmpty() || (page != nullptr && page->property(otherNamesProperty).toStringList().join(QLatin1Char('\n')).contains(words, Qt::CaseInsensitive));
 }
 
 bool CPageSearch::matchesWhole(const QWidget *page, const QString &words)

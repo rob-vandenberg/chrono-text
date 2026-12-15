@@ -108,7 +108,7 @@ C++20, Qt 6 Widgets, built with CMake.
     sub-sections (`CKeyboardShortcutsSection::addTo()`), or none for one list. Chrono Text does in `src/keyboard_commands.*`: it collects the
     menu items marked with `markWorking()`, the UI scaling keys and the commands of `src/text_area_keys.*`. That file
     gives every text area the keys in use; keys Scintilla's own table cannot hold run through an event filter.
-32. `src/appearance_section.*` is Chrono Text's own section of the Settings window; `TextStyler` keeps the themes for
+32. `src/settings_pages/colors_page.*` is Chrono Text's own section of the Settings window; `TextStyler` keeps the themes for
     light and dark mode.
 33. `src/shared/localization/c_localization.*` holds how dates, numbers and the like are written, reads the computer's
     settings and keeps the user's; `pages/c_localization_section.*` is its page. It needs no other shared class.
@@ -123,3 +123,10 @@ C++20, Qt 6 Widgets, built with CMake.
 36. `src/menu_bar_keys.*` decides when Alt and F10 go to the menu bar and when the menus' letters are underlined; Qt's
     menu bar moves the focus. It answers two hints of the style with `setStyleHintAnswer()` (`src/settings/scaled_style.*`),
     which also takes the colours of the tabs (`setTabColour()`). A program that sets neither sees no change.
+37. `src/documents/text_look.*` holds how the text area looks apart from its theme (`TextLook`), reads and keeps it in the
+    settings, and gives it to a text area. `TextStyler` applies it to every tab after the theme, so a new theme keeps it.
+    `src/documents/line_numbers.*` keeps the line number margin of one text area as wide as it needs.
+38. `src/settings_pages/` holds Chrono Text's own pages of the Settings window. `SettingsPage` makes the rows (tick box,
+    round buttons, number, list, text field), translates them, greys what does not work yet (`comesLater()`) and gives
+    the search the other names of a page. Each page changes its own part of `TextLook` and keeps what was saved of it.
+    `addAppearancePages()` adds them to the window.

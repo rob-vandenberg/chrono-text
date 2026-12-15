@@ -1,0 +1,74 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+//
+// Chrono Text, a text editor for Linux.
+// Copyright (C) 2026 Rob Vandenberg <RobVandenberg64@gmail.com>
+//
+// This program is free software: you can redistribute it and/or modify it
+// under the terms of the GNU Affero General Public License version 3 as
+// published by the Free Software Foundation.
+//
+// This program is distributed in the hope that it will be useful, but
+// WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU Affero
+// General Public License for more details.
+//
+// You should have received a copy of the GNU Affero General Public License
+// along with this program. If not, see <https://www.gnu.org/licenses/>.
+
+#pragma once
+
+#include "documents/text_styler.h"
+#include "settings_pages/settings_page.h"
+
+#include <QString>
+
+class QComboBox;
+class QSettings;
+
+// --- Version ------------------------------------------------------------
+// colors_page.h 0.0.40
+
+// --- Version history ----------------------------------------------------
+// v0.0.40: The page Colors, a sub-section of Appearance; the color of selected text
+// v0.0.32: Initial release
+
+namespace chrono_text {
+
+// The themes the settings keep for light and dark mode; the defaults when there are none.
+ModeThemes keptModeThemes(const QSettings *settings);
+
+// Appearance › Colors: the themes of the text area.
+class ColorsPage : public SettingsPage
+{
+    Q_OBJECT
+
+public:
+    ColorsPage(TextStyler &styler, QSettings &settings);
+
+    bool hasChanges() const override;
+    void save() override;
+    void revert() override;
+    void restoreDefaults() override;
+
+    QComboBox *lightList() const;
+    QComboBox *darkList() const;
+    QCheckBox *selectionBox() const { return m_selection; }
+
+protected:
+    void changeEvent(QEvent *event) override;
+
+private:
+    void use(const ModeThemes &themes, bool hasOwnSelectionColor);
+    void takeSelection();
+    void showTexts();
+
+    TextStyler &m_styler;
+    QSettings &m_settings;
+    ModeThemes m_saved;
+    bool m_savedSelection;
+    QComboBox *m_light;
+    QComboBox *m_dark;
+    QCheckBox *m_selection;
+};
+
+} // namespace chrono_text

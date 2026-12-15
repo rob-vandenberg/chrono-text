@@ -1,0 +1,45 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+//
+// Chrono Text, a text editor for Linux.
+// Copyright (C) 2026 Rob Vandenberg <RobVandenberg64@gmail.com>
+//
+// This program is free software: you can redistribute it and/or modify it
+// under the terms of the GNU Affero General Public License version 3 as
+// published by the Free Software Foundation.
+//
+// This program is distributed in the hope that it will be useful, but
+// WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU Affero
+// General Public License for more details.
+//
+// You should have received a copy of the GNU Affero General Public License
+// along with this program. If not, see <https://www.gnu.org/licenses/>.
+
+#include "settings_pages/appearance_pages.h"
+
+#include "settings_pages/caret_page.h"
+#include "settings_pages/colors_page.h"
+#include "settings_pages/highlighting_page.h"
+#include "settings_pages/margins_page.h"
+#include "settings_pages/special_characters_page.h"
+#include "shared/sections_window/c_settings_window.h"
+
+// --- Version ------------------------------------------------------------
+// appearance_pages.cpp 0.0.40
+
+// --- Version history ----------------------------------------------------
+// v0.0.40: Initial release
+
+namespace chrono_text {
+
+void addAppearancePages(CSettingsWindow &window, TextStyler &styler, QSettings &settings)
+{
+    const int appearance = window.addSection(new SettingsPage(QT_TRANSLATE_NOOP("Settings", "Appearance")));
+    window.addSection(new ColorsPage(styler, settings), appearance);
+    window.addSection(new CaretPage(styler, settings), appearance);
+    window.addSection(new MarginsPage(styler, settings), appearance);
+    window.addSection(new HighlightingPage, appearance);
+    window.addSection(new SpecialCharactersPage, appearance);
+}
+
+} // namespace chrono_text

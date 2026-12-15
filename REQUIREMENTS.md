@@ -296,10 +296,27 @@ to 4), and the owner's decisions.
    computer's measurements are those of the United States, else Celsius. Every group but First day of the week shows
    an example, which follows every change at once. Only the thousands separator may be empty. Two short choices behind
    a label (Currency position: Before, After) stand in one row.
-7. Appearance: how the text in the editor looks, never the program's own windows. "Editor colors in light mode" and
-   "Editor colors in dark mode" each choose one of the shipped themes or the user's own, by the name of its file;
-   `stylers.xml` is shown as "Default" and is the default in light mode, `DarkModeDefault` in dark mode. A choice
-   colours every tab at once. A theme whose file is gone or broken gives the default one.
+7. Appearance: how the text in the editor looks, never the program's own windows. Its sub-sections are Colors, Caret and
+   lines, Margins, Highlighting and Special characters; Appearance itself has no page. A change shows in every open tab
+   at once.
+   1. A setting whose function does not exist yet is grey, with its label: it shows its default, changes nothing and is
+      not stored. A setting that counts only while another is on stands indented under it, and is grey while that one is
+      off.
+   2. Colors. "Editor colors in light mode" and "Editor colors in dark mode" each choose one of the shipped themes or the
+      user's own, by the name of its file; `stylers.xml` is shown as "Default" and is the default in light mode,
+      `DarkModeDefault` in dark mode. A theme whose file is gone or broken gives the default one. Selected text: "Give
+      selected text its own color, from the theme" (off).
+   3. Caret and lines. Caret: the width 0, 1 (the default), 2 or 3 pixels, Block or Block after; Blink (on), from 50 to
+      2500 ms in steps of 50 (600). Current line: None, Highlight the background (the default) or Frame, 1 to 6 px wide
+      (1). Grey: Word wrap.
+   4. Margins. Line numbers (on), in the theme's colors, as large as the text: with the width Dynamic (the default) as many
+      digits as the largest line number on the screen has, at least 3; with Constant as many as the file's last line
+      number has, at least 4; and 8 pixels extra. Vertical edge: a line at each of the columns typed, separated by spaces
+      (none by default); or, instead, the background beyond the first of them in the edge's color. Space around the text:
+      left and right 0 to 30 px (0), and a border of 0 to 30 px (2) in the window's own background. Pixels here do not
+      follow the UI scaling, as the text does not. Grey: Margin marks, Folding and Distraction free.
+   5. Grey as a whole: Highlighting and Special characters.
+   6. The mouse wheel scrolls the page; it changes a number or a list only when that has the keyboard.
 8. Keyboard shortcuts: every working command with its keys, in the sub-sections File, Edit, Search, View, Encoding,
    Language (the commands of that menu), Text area, Settings and Other. A sub-section without commands is left out.
    Settings has the groups "Settings menu" and "Settings window" (Search settings: F3 and Ctrl+F; Previous section:
@@ -324,7 +341,8 @@ to 4), and the owner's decisions.
    exactly what is typed, and scrolls its first match into view; a sub-section that matches keeps its main section above it. It searches the names of the sections, headings,
    labels, buttons, round buttons, tick boxes and the items of dropdowns, in the language shown and whatever the case,
    not what the user typed in a field, the examples or the percentage. Matching words get a coloured background, a
-   dropdown with a matching item a coloured outline. In Keyboard shortcuts a command is found by its name and by any of
+   dropdown with a matching item a coloured outline. Grey settings are found too, and the pages of Appearance also by the
+   names of the reference program's pages that hold their settings. In Keyboard shortcuts a command is found by its name and by any of
    its keys; a command with exactly the typed key is scrolled into view first. Without a match the page is empty with
    the grey text "Nothing found", and Restore Defaults is grey. Emptying the field brings every section back; the open
    one stays open. Searching changes no setting and loses no unsaved change. Esc empties the field; in an empty field

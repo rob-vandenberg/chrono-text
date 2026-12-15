@@ -48,9 +48,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_settings_keys.cpp 0.0.37
+// test_settings_keys.cpp 0.0.40
 
 // --- Version history ----------------------------------------------------
+// v0.0.40: Appearance has sub-sections
 // v0.0.37: The UI scaling keys in the Settings window; the place of the page
 // v0.0.36: Initial release
 
@@ -207,14 +208,14 @@ QStringList TestSettingsKeys::rows() const
 void TestSettingsKeys::theSubSectionsStandInTheirOrder()
 {
     // Not Search: none of its commands works yet.
-    QCOMPARE(rows(), QStringList({"General", "Localization", "Appearance", "Keyboard shortcuts", "File", "Edit", "View", "Encoding", "Language",
+    QCOMPARE(rows(), QStringList({"General", "Localization", "Appearance", "Colors", "Caret and lines", "Margins", "Highlighting", "Special characters", "Keyboard shortcuts", "File", "Edit", "View", "Encoding", "Language",
                                   "Text area", "Settings", "Other"}));
-    m_window->setCurrentSection(3);
+    m_window->setCurrentSection(8);
     QCOMPARE(m_window->section(m_window->currentSection())->title(), QString("File"));
     // Each command once, and the headings only where there are more groups.
     for (const CShortcutProgram::Action &action : m_mainWindow->keyboardCommands().actions()) {
         int times = 0;
-        for (int section = 4; section < m_window->sectionCount(); ++section)
+        for (int section = 9; section < m_window->sectionCount(); ++section)
             times += qobject_cast<CKeyboardShortcutsSection *>(m_window->section(section))->addButton(action.id) != nullptr ? 1 : 0;
         QVERIFY2(times == 1, qPrintable(action.id));
         QVERIFY2(shortcuts(action.subSection)->addButton(action.id) != nullptr, qPrintable(action.id));
@@ -359,7 +360,7 @@ void TestSettingsKeys::theSettingsWindowObeysItsKeysAtOnce()
     QTest::keyClick(list, Qt::Key_F8, Qt::ControlModifier);
     QCOMPARE(m_window->currentSection(), 1);
     QTest::keyClick(list, Qt::Key_PageDown);
-    QCOMPARE(m_window->currentSection(), 2);
+    QCOMPARE(m_window->currentSection(), 3);  // past the row of Appearance
     // The number pad has the same keys.
     QTest::keyClick(list, Qt::Key_PageUp, Qt::KeypadModifier);
     QCOMPARE(m_window->currentSection(), 1);
@@ -409,14 +410,14 @@ void TestSettingsKeys::theKeysMoveTheRowAndTheListHasTheFocus()
     auto *follow = m_window->page(1)->findChild<QCheckBox *>();
     follow->setFocus();
     QTest::keyClick(follow, Qt::Key_PageDown);
-    QCOMPARE(m_window->currentSection(), 2);  // the first field of Appearance, a dropdown, does not get it
+    QCOMPARE(m_window->currentSection(), 3);  // the first field of Colors, a dropdown, does not get it
     QCOMPARE(field(), list);
     QTest::keyClick(field(), Qt::Key_PageDown);
     QCOMPARE(m_window->currentSection(), 4);
     QCOMPARE(field(), list);
     m_window->cancelButton()->setFocus();
     QTest::keyClick(field(), Qt::Key_PageUp);
-    QCOMPARE(m_window->currentSection(), 2);
+    QCOMPARE(m_window->currentSection(), 3);
     QCOMPARE(field(), list);
     // At the last section too, where nothing moves.
     const int last = m_window->sectionCount() - 1;
@@ -568,7 +569,7 @@ void TestSettingsKeys::tabGoesThroughTheWindowInTheOrderOfTheScreen()
 {
     const auto top = [this](const QWidget *of) { return of->mapTo(m_window, QPoint()); };
     for (int section = 0; section < m_window->sectionCount(); ++section) {
-        if (section == 3)
+        if (section == 2 || section == 8)
             continue;  // opens its first sub-section
         m_window->setCurrentSection(section);
         QCoreApplication::processEvents();
@@ -585,7 +586,8 @@ void TestSettingsKeys::tabGoesThroughTheWindowInTheOrderOfTheScreen()
         }
         QCOMPARE(field(), m_window->searchField());
         const QWidget *page = m_window->page(section);
-        QVERIFY2(page->isAncestorOf(order.first()), qPrintable(m_window->section(section)->title()));
+        const bool isGrey = section == 6 || section == 7;  // nothing on the page works yet
+        QVERIFY2(page->isAncestorOf(order.first()) != isGrey, qPrintable(m_window->section(section)->title()));
         qsizetype inPage = 0;
         while (inPage < order.size() && page->isAncestorOf(order[inPage]))
             ++inPage;
@@ -609,7 +611,7 @@ void TestSettingsKeys::tabGoesThroughTheWindowInTheOrderOfTheScreen()
 void TestSettingsKeys::tabFollowsTheButtonsOfARow()
 {
     CKeyboardShortcutsSection *file = shortcuts("File");
-    m_window->setCurrentSection(3);
+    m_window->setCurrentSection(8);
     file->assign(save, key("F9"));
     QCoreApplication::processEvents();
     file->removeButton(save, 0)->setFocus();

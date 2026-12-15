@@ -202,3 +202,9 @@ widget that holds them kept its size.
 The sections of the status bar never overlap. In a narrow window they give up room in a fixed order: blank space, the
 language, short forms with only the numbers, and at last whole sections. A tooltip shows the full text of a shortened
 one.
+
+## 0.0.40 (15 December 2026)
+
+Appearance has sub-sections in the Settings window: Colors, Caret and lines, Margins, Highlighting and Special
+characters. New in the text area: line numbers, the vertical edge, the space around the text, and the choices for the
+caret, the current line and the color of selected text. Settings whose function comes later are grey.

@@ -33,9 +33,10 @@
 #include <QVBoxLayout>
 
 // --- Version ------------------------------------------------------------
-// document_tabs.cpp 0.0.38
+// document_tabs.cpp 0.0.40
 
 // --- Version history ----------------------------------------------------
+// v0.0.40: The border around the text
 // v0.0.38: The buttons of open tabs follow the UI scaling
 // v0.0.27: The icons follow light and dark at once
 // v0.0.20: The documentAdded signal
@@ -93,6 +94,11 @@ DocumentTabs::DocumentTabs(QWidget *parent)
         // After the buttons have their new size: this places everything in the tabs again.
         m_tabBar->setIconSize(QSize(scaledSize(tabIconPixels), scaledSize(tabIconPixels)));
     });
+}
+
+void DocumentTabs::setBorder(int pixels)
+{
+    m_stack->setContentsMargins(pixels, pixels, pixels, pixels);
 }
 
 DocumentTabs::~DocumentTabs()

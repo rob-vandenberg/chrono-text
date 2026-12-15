@@ -1,10 +1,11 @@
 cmake_minimum_required(VERSION 3.16)
-project(chrono-text VERSION 0.0.39 LANGUAGES CXX)
+project(chrono-text VERSION 0.0.40 LANGUAGES CXX)
 
 # --- Version ------------------------------------------------------------
-# CMakeLists.txt 0.0.39
+# CMakeLists.txt 0.0.40
 
 # --- Version history ----------------------------------------------------
+# v0.0.40: The look of the text area; the pages of Appearance
 # v0.0.39: StatusBarSections
 # v0.0.38: The buttons of open tabs follow the UI scaling
 # v0.0.37: MenuBarKeys; test_menu_keys
@@ -108,6 +109,8 @@ add_library(chrono_text_core STATIC
     src/documents/text_theme.cpp
     src/documents/lexer_setup.cpp
     src/documents/text_styler.cpp
+    src/documents/text_look.cpp
+    src/documents/line_numbers.cpp
     src/documents/language_menu.cpp
     src/documents/line_ending_menu.cpp
     src/documents/column_editing.cpp
@@ -130,7 +133,13 @@ add_library(chrono_text_core STATIC
     src/menu_bar_keys.cpp
     src/shared/localization/c_localization.cpp
     src/shared/sections_window/pages/c_localization_section.cpp
-    src/appearance_section.cpp
+    src/settings_pages/settings_page.cpp
+    src/settings_pages/appearance_pages.cpp
+    src/settings_pages/colors_page.cpp
+    src/settings_pages/caret_page.cpp
+    src/settings_pages/margins_page.cpp
+    src/settings_pages/highlighting_page.cpp
+    src/settings_pages/special_characters_page.cpp
     src/preferences.cpp
     src/menus/settings_menu.cpp
     src/menus/language_menu.cpp

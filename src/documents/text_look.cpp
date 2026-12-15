@@ -1,0 +1,191 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+//
+// Chrono Text, a text editor for Linux.
+// Copyright (C) 2026 Rob Vandenberg <RobVandenberg64@gmail.com>
+//
+// This program is free software: you can redistribute it and/or modify it
+// under the terms of the GNU Affero General Public License version 3 as
+// published by the Free Software Foundation.
+//
+// This program is distributed in the hope that it will be useful, but
+// WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU Affero
+// General Public License for more details.
+//
+// You should have received a copy of the GNU Affero General Public License
+// along with this program. If not, see <https://www.gnu.org/licenses/>.
+
+#include "documents/text_look.h"
+
+#include "documents/line_numbers.h"
+#include "documents/text_theme.h"
+
+#include <ScintillaEditBase.h>
+#include <Scintilla.h>
+
+#include <QSettings>
+#include <QStringList>
+
+// --- Version ------------------------------------------------------------
+// text_look.cpp 0.0.40
+
+// --- Version history ----------------------------------------------------
+// v0.0.40: Initial release
+
+namespace chrono_text {
+
+namespace {
+
+constexpr int mostColumnDigits = 5;
+
+const QString selectionColorKey = QStringLiteral("editor/selected-text-own-color");
+const QString caretShapeKey = QStringLiteral("editor/caret-shape");
+const QString caretBlinksKey = QStringLiteral("editor/caret-blinks");
+const QString blinkRateKey = QStringLiteral("editor/caret-blink-rate");
+const QString lineMarkKey = QStringLiteral("editor/current-line");
+const QString frameWidthKey = QStringLiteral("editor/current-line-frame-width");
+const QString lineNumbersKey = QStringLiteral("editor/line-numbers");
+const QString constantWidthKey = QStringLiteral("editor/line-numbers-constant-width");
+const QString edgeColumnsKey = QStringLiteral("editor/edge-columns");
+const QString beyondEdgeKey = QStringLiteral("editor/edge-background");
+const QString leftSpaceKey = QStringLiteral("editor/space-left");
+const QString rightSpaceKey = QStringLiteral("editor/space-right");
+const QString borderKey = QStringLiteral("editor/border");
+
+int keptNumber(const QSettings &settings, const QString &key, int byDefault, int least, int most)
+{
+    bool isNumber = false;
+    const int kept = settings.value(key, byDefault).toInt(&isNumber);
+    return isNumber && kept >= least && kept <= most ? kept : byDefault;
+}
+
+Scintilla::sptr_t scintillaColour(const QColor &colour)
+{
+    return colour.red() | (colour.green() << 8) | (colour.blue() << 16);
+}
+
+void applyCaret(ScintillaEditBase *area, const CaretLook &look)
+{
+    const bool isBlock = look.shape == CaretLook::Block || look.shape == CaretLook::BlockAfter;
+    Scintilla::uptr_t style = CARETSTYLE_LINE;
+    if (isBlock)
+        style = look.shape == CaretLook::BlockAfter ? CARETSTYLE_BLOCK | CARETSTYLE_BLOCK_AFTER : CARETSTYLE_BLOCK;
+    area->send(SCI_SETCARETSTYLE, style);
+    area->send(SCI_SETCARETWIDTH, static_cast<Scintilla::uptr_t>(isBlock ? CaretLook::Thin : look.shape));
+    area->send(SCI_SETCARETPERIOD, static_cast<Scintilla::uptr_t>(look.blinks ? look.blinkRate : 0));
+}
+
+void applyCurrentLine(ScintillaEditBase *area, const TextTheme &theme, const CaretLook &look)
+{
+    // A theme that names no colour for the current line leaves it unmarked.
+    const ThemeStyle *line = theme.global(QStringLiteral("Current line background colour"));
+    const bool isMarked = look.lineMark != CaretLook::None && line != nullptr && line->background.has_value();
+    area->send(SCI_SETCARETLINEFRAME, static_cast<Scintilla::uptr_t>(look.lineMark == CaretLook::Frame ? look.frameWidth : 0));
+    area->send(SCI_SETCARETLINEVISIBLE, isMarked ? 1 : 0);
+}
+
+void applySelectionColor(ScintillaEditBase *area, const TextTheme &theme, bool hasOwnColor)
+{
+    const ThemeStyle *selected = theme.global(QStringLiteral("Selected text colour"));
+    for (const int element : {SC_ELEMENT_SELECTION_TEXT, SC_ELEMENT_SELECTION_INACTIVE_TEXT, SC_ELEMENT_SELECTION_ADDITIONAL_TEXT}) {
+        const auto number = static_cast<Scintilla::uptr_t>(element);
+        if (hasOwnColor && selected != nullptr && selected->foreground)
+            area->send(SCI_SETELEMENTCOLOUR, number, scintillaColour(*selected->foreground) | (Scintilla::sptr_t(0xFF) << 24));
+        else
+            area->send(SCI_RESETELEMENTCOLOUR, number);
+    }
+}
+
+void applyEdge(ScintillaEditBase *area, const TextTheme &theme, const MarginsLook &look)
+{
+    const QList<int> columns = edgeColumns(look.edgeColumns);
+    const ThemeStyle *edge = theme.global(QStringLiteral("Edge colour"));
+    const Scintilla::sptr_t colour = scintillaColour(edge != nullptr && edge->foreground ? *edge->foreground : QColor(0xC0, 0xC0, 0xC0));
+    area->send(SCI_MULTIEDGECLEARALL);
+    if (columns.isEmpty()) {
+        area->send(SCI_SETEDGEMODE, EDGE_NONE);
+    } else if (look.colorsBeyondEdge) {
+        area->send(SCI_SETEDGECOLUMN, static_cast<Scintilla::uptr_t>(columns.first()));
+        area->send(SCI_SETEDGECOLOUR, static_cast<Scintilla::uptr_t>(colour));
+        area->send(SCI_SETEDGEMODE, EDGE_BACKGROUND);
+    } else {
+        for (const int column : columns)
+            area->send(SCI_MULTIEDGEADDLINE, static_cast<Scintilla::uptr_t>(column), colour);
+        area->send(SCI_SETEDGEMODE, EDGE_MULTILINE);
+    }
+}
+
+} // namespace
+
+TextLook keptTextLook(const QSettings *settings)
+{
+    TextLook look;
+    if (settings == nullptr)
+        return look;
+    look.hasOwnSelectionColor = settings->value(selectionColorKey, look.hasOwnSelectionColor).toBool();
+    CaretLook &caret = look.caret;
+    caret.shape = keptNumber(*settings, caretShapeKey, caret.shape, CaretLook::Invisible, CaretLook::BlockAfter);
+    caret.blinks = settings->value(caretBlinksKey, caret.blinks).toBool();
+    caret.blinkRate = keptNumber(*settings, blinkRateKey, caret.blinkRate, CaretLook::fastestBlink, CaretLook::slowestBlink);
+    caret.lineMark = keptNumber(*settings, lineMarkKey, caret.lineMark, CaretLook::None, CaretLook::Frame);
+    caret.frameWidth = keptNumber(*settings, frameWidthKey, caret.frameWidth, 1, CaretLook::widestFrame);
+    MarginsLook &margins = look.margins;
+    margins.showsLineNumbers = settings->value(lineNumbersKey, margins.showsLineNumbers).toBool();
+    margins.hasConstantWidth = settings->value(constantWidthKey, margins.hasConstantWidth).toBool();
+    margins.edgeColumns = settings->value(edgeColumnsKey, margins.edgeColumns).toString();
+    margins.colorsBeyondEdge = settings->value(beyondEdgeKey, margins.colorsBeyondEdge).toBool();
+    margins.leftSpace = keptNumber(*settings, leftSpaceKey, margins.leftSpace, 0, MarginsLook::widestSpace);
+    margins.rightSpace = keptNumber(*settings, rightSpaceKey, margins.rightSpace, 0, MarginsLook::widestSpace);
+    margins.border = keptNumber(*settings, borderKey, margins.border, 0, MarginsLook::widestSpace);
+    return look;
+}
+
+void keepSelectionColor(QSettings &settings, const TextLook &look)
+{
+    settings.setValue(selectionColorKey, look.hasOwnSelectionColor);
+}
+
+void keepCaretLook(QSettings &settings, const CaretLook &look)
+{
+    settings.setValue(caretShapeKey, look.shape);
+    settings.setValue(caretBlinksKey, look.blinks);
+    settings.setValue(blinkRateKey, look.blinkRate);
+    settings.setValue(lineMarkKey, look.lineMark);
+    settings.setValue(frameWidthKey, look.frameWidth);
+}
+
+void keepMarginsLook(QSettings &settings, const MarginsLook &look)
+{
+    settings.setValue(lineNumbersKey, look.showsLineNumbers);
+    settings.setValue(constantWidthKey, look.hasConstantWidth);
+    settings.setValue(edgeColumnsKey, look.edgeColumns);
+    settings.setValue(beyondEdgeKey, look.colorsBeyondEdge);
+    settings.setValue(leftSpaceKey, look.leftSpace);
+    settings.setValue(rightSpaceKey, look.rightSpace);
+    settings.setValue(borderKey, look.border);
+}
+
+QList<int> edgeColumns(const QString &typed)
+{
+    QList<int> columns;
+    for (const QString &word : typed.split(QLatin1Char(' '), Qt::SkipEmptyParts)) {
+        bool isNumber = false;
+        const int column = word.toInt(&isNumber);
+        if (isNumber && column > 0 && word.size() <= mostColumnDigits && !columns.contains(column))
+            columns.append(column);
+    }
+    return columns;
+}
+
+void applyTextLook(ScintillaEditBase *area, const TextTheme &theme, const TextLook &look)
+{
+    applyCaret(area, look.caret);
+    applyCurrentLine(area, theme, look.caret);
+    applySelectionColor(area, theme, look.hasOwnSelectionColor);
+    applyEdge(area, theme, look.margins);
+    area->send(SCI_SETMARGINLEFT, 0, look.margins.leftSpace);
+    area->send(SCI_SETMARGINRIGHT, 0, look.margins.rightSpace);
+    LineNumbers::of(area)->show(look.margins.showsLineNumbers, look.margins.hasConstantWidth);
+}
+
+} // namespace chrono_text

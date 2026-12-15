@@ -18,6 +18,7 @@
 
 #pragma once
 
+#include "documents/text_look.h"
 #include "documents/text_theme.h"
 
 #include <QObject>
@@ -27,9 +28,10 @@
 class ScintillaEditBase;
 
 // --- Version ------------------------------------------------------------
-// text_styler.h 0.0.32
+// text_styler.h 0.0.40
 
 // --- Version history ----------------------------------------------------
+// v0.0.40: How the text area looks apart from its theme (TextLook)
 // v0.0.32: The themes for light and dark mode can be chosen
 // v0.0.22: The theme's extra extensions are used in recognition
 // v0.0.21: The light or dark theme
@@ -59,7 +61,7 @@ class TextStyler : public QObject
     Q_OBJECT
 
 public:
-    TextStyler(DocumentTabs *tabs, bool dark, ModeThemes themes = {});
+    TextStyler(DocumentTabs *tabs, bool dark, ModeThemes themes = {}, TextLook look = {});
 
     const TextTheme &theme() const;
     // Uses the dark-mode or the light-mode theme, and colours every tab with it at once.
@@ -67,6 +69,9 @@ public:
     const ModeThemes &modeThemes() const;
     // The themes for light and dark mode; colours every tab at once when the one in use is another.
     void setModeThemes(const ModeThemes &themes);
+    const TextLook &look() const;
+    // Gives every tab the look at once, and each tab added later.
+    void setLook(const TextLook &look);
     // Colours every tab with another theme.
     void setTheme(const QString &themeName);
 
@@ -79,6 +84,7 @@ private:
     bool m_dark;
     ModeThemes m_themes;
     TextTheme m_theme;
+    TextLook m_look;
     std::map<Document *, QString> m_applied;
 };
 

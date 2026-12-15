@@ -41,9 +41,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_settings_search.cpp 0.0.36
+// test_settings_search.cpp 0.0.40
 
 // --- Version history ----------------------------------------------------
+// v0.0.40: Appearance has sub-sections
 // v0.0.36: Keyboard shortcuts in sub-sections; an exact match opens first
 // v0.0.34: Initial release
 
@@ -185,20 +186,26 @@ void TestSettingsSearch::theFieldStandsAboveTheListAndIsAsWide()
 
 void TestSettingsSearch::typingLeavesTheSectionsThatMatchAndEmptyingBringsThemBack()
 {
-    const QStringList all{"General", "Localization", "Appearance", "Keyboard shortcuts", "File", "Edit", "View", "Encoding", "Language",
+    const QStringList all{"General", "Localization", "Appearance", "Colors", "Caret and lines", "Margins", "Highlighting", "Special characters", "Keyboard shortcuts", "File", "Edit", "View", "Encoding", "Language",
                           "Text area", "Settings", "Other"};
     QCOMPARE(rows(*m_window), all);
     type("cURRENCY");
     QCOMPARE(rows(*m_window), QStringList({"Localization"}));
     QCOMPARE(m_window->currentSection(), 1);
     type("appearance");  // by its name, with nothing to mark
-    QCOMPARE(rows(*m_window), QStringList({"Appearance"}));
+    QCOMPARE(rows(*m_window), QStringList({"Appearance", "Colors", "Caret and lines", "Margins", "Highlighting", "Special characters"}));
     type("Zenburn");  // an item of a dropdown
-    QCOMPARE(rows(*m_window), QStringList({"Appearance"}));
-    QCOMPARE(m_window->currentSection(), 2);
+    QCOMPARE(rows(*m_window), QStringList({"Appearance", "Colors"}));
+    QCOMPARE(m_window->currentSection(), 3);
     m_window->searchField()->clear();
     QCOMPARE(rows(*m_window), all);
-    QCOMPARE(m_window->currentSection(), 2);  // the open one stays open
+    QCOMPARE(m_window->currentSection(), 3);  // the open one stays open
+    type("bookmarks");  // a grey setting
+    QCOMPARE(rows(*m_window), QStringList({"Appearance", "Margins"}));
+    type("margins/border");  // the name of the reference program's page
+    QCOMPARE(rows(*m_window), QStringList({"Appearance", "Margins"}));
+    type("cloud & link");
+    QCOMPARE(rows(*m_window), QStringList({"Appearance", "Highlighting"}));
 }
 
 void TestSettingsSearch::subSectionsKeepTheirSection()
@@ -389,7 +396,7 @@ void TestSettingsSearch::aChangeOfThePageIsSearchedAgain()
     QCOMPARE(rows(*m_window), QStringList());
     keys->assign("File/Save", QKeySequence(Qt::Key_F9));
     QTRY_COMPARE(rows(*m_window), QStringList({"Keyboard shortcuts", "File"}));
-    QCOMPARE(m_window->currentSection(), 4);
+    QCOMPARE(m_window->section(m_window->currentSection())->title(), QString("File"));
     keys->revert();
 }
 

@@ -20,13 +20,15 @@
 #include <QList>
 #include <QPointer>
 #include <QString>
+#include <QStringList>
 
 class QWidget;
 
 // --- Version ------------------------------------------------------------
-// c_page_search.h 0.0.36
+// c_page_search.h 0.0.40
 
 // --- Version history ----------------------------------------------------
+// v0.0.40: alsoFindBy
 // v0.0.36: matchesWhole
 // v0.0.34: Initial release
 
@@ -37,6 +39,8 @@ class CPageSearch
 public:
     // Keeps a control that names no setting out of every search.
     static void leaveOut(QWidget *control);
+    // Finds the page by these names too, which it shows nowhere.
+    static void alsoFindBy(QWidget *page, const QStringList &names);
     static bool matches(const QWidget *page, const QString &words);
     // Whether the words are the whole text of a control on the page.
     static bool matchesWhole(const QWidget *page, const QString &words);

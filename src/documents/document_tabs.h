@@ -25,9 +25,10 @@
 class QStackedWidget;
 
 // --- Version ------------------------------------------------------------
-// document_tabs.h 0.0.27
+// document_tabs.h 0.0.40
 
 // --- Version history ----------------------------------------------------
+// v0.0.40: The border around the text
 // v0.0.27: The icons follow light and dark at once
 // v0.0.20: The documentAdded signal
 // v0.0.13: The signal arrangementChanged
@@ -61,6 +62,8 @@ public:
     void setCurrent(Document *document);
     int count() const;
     DocumentTabBar *tabBar() const;
+    // The space around the text of every document, in the window's own background.
+    void setBorder(int pixels);
 
 signals:
     // A document's tab was added.

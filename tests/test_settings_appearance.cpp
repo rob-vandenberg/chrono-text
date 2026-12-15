@@ -15,7 +15,6 @@
 // You should have received a copy of the GNU Affero General Public License
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 
-#include "appearance_section.h"
 #include "application_setup.h"
 #include "documents/document_tabs.h"
 #include "documents/text_styler.h"
@@ -24,18 +23,25 @@
 #include "menu_table.h"
 #include "preferences.h"
 #include "settings/appearance.h"
+#include "settings_pages/caret_page.h"
+#include "settings_pages/colors_page.h"
+#include "settings_pages/margins_page.h"
 #include "shared/sections_window/c_settings_window.h"
 
 #include <ScintillaEditBase.h>
 #include <Scintilla.h>
 
 #include <QAction>
+#include <QButtonGroup>
+#include <QCheckBox>
 #include <QComboBox>
 #include <QDir>
 #include <QFile>
 #include <QLabel>
+#include <QLineEdit>
 #include <QPushButton>
 #include <QSettings>
+#include <QSpinBox>
 #include <QStandardPaths>
 #include <QTemporaryDir>
 #include <QtTest>
@@ -43,13 +49,17 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_settings_appearance.cpp 0.0.33
+// test_settings_appearance.cpp 0.0.40
 
 // --- Version history ----------------------------------------------------
+// v0.0.40: The sub-sections of Appearance and what they change in the text area
 // v0.0.33: Localization stands right under General
 // v0.0.32: Initial release
 
-using chrono_text::AppearanceSection;
+using chrono_text::CaretLook;
+using chrono_text::CaretPage;
+using chrono_text::ColorsPage;
+using chrono_text::MarginsPage;
 namespace text_themes = chrono_text::text_themes;
 
 namespace {
@@ -79,15 +89,29 @@ private slots:
     void theThemesAreKeptForTheNextStart();
     void aThemeFileThatIsGoneOrBrokenGivesTheDefault();
     void aThemeLeavesNothingBehindInTheNext();
+    void selectedTextCanHaveItsOwnColor();
+    void theCaretFollowsItsSettings();
+    void theCurrentLineFollowsItsSettings();
+    void theLineNumbersAreAsWideAsTheyNeed();
+    void theVerticalEdgeFollowsItsColumns();
+    void theSpaceAroundTheText();
+    void everyTabAndEveryNewTabHasTheLook();
+    void theLookIsKeptDiscardedAndRestored();
+    void keptValuesOutOfTheirLimitsAreTheDefaults();
+    void greySettingsChangeAndKeepNothing();
+    void theWheelScrollsThePage();
 
 private:
     void startProgram();
     void endProgram();
     QString ownThemes() const;
     void writeTheme(const QString &name, const QByteArray &text) const;
-    AppearanceSection *section() const { return qobject_cast<AppearanceSection *>(m_preferences->window()->section(2)); }
+    ColorsPage *section() const { return qobject_cast<ColorsPage *>(m_preferences->window()->section(3)); }
     Scintilla::sptr_t background() const { return m_window->textArea()->send(SCI_STYLEGETBACK, STYLE_DEFAULT); }
     void choose(QComboBox *list, const QString &name) const;
+    CaretPage *caretPage() const { return qobject_cast<CaretPage *>(m_preferences->window()->section(4)); }
+    MarginsPage *marginsPage() const { return qobject_cast<MarginsPage *>(m_preferences->window()->section(5)); }
+    Scintilla::sptr_t ask(unsigned int message, Scintilla::uptr_t number = 0) const { return m_window->textArea()->send(message, number); }
 
     std::unique_ptr<QTemporaryDir> m_folder;
     std::unique_ptr<QSettings> m_settings;
@@ -161,8 +185,13 @@ void TestSettingsAppearance::theSectionsStandInTheirOrder()
     QCOMPARE(m_preferences->window()->section(0)->title(), QString("General"));
     QCOMPARE(m_preferences->window()->section(1)->title(), QString("Localization"));
     QCOMPARE(m_preferences->window()->section(2)->title(), QString("Appearance"));
-    QCOMPARE(m_preferences->window()->section(3)->title(), QString("Keyboard shortcuts"));
-    QCOMPARE(section()->groupCount(), 2);
+    const QStringList pages{"Colors", "Caret and lines", "Margins", "Highlighting", "Special characters", "Keyboard shortcuts"};
+    for (int page = 0; page < pages.size(); ++page)
+        QCOMPARE(m_preferences->window()->section(3 + page)->title(), pages[page]);
+    // Appearance itself has no page.
+    m_preferences->window()->setCurrentSection(2);
+    QCOMPARE(m_preferences->window()->currentSection(), 3);
+    QCOMPARE(section()->groupCount(), 3);
     QCOMPARE(section()->groupHeading(0)->text(), QString("Editor colors in light mode"));
     QCOMPARE(section()->groupHeading(1)->text(), QString("Editor colors in dark mode"));
 }
@@ -265,6 +294,223 @@ void TestSettingsAppearance::aThemeLeavesNothingBehindInTheNext()
     QCOMPARE(area->send(SCI_GETELEMENTCOLOUR, SC_ELEMENT_CARET), caret);
     QCOMPARE(area->send(SCI_GETELEMENTCOLOUR, SC_ELEMENT_CARET_LINE_BACK), line);
     QCOMPARE(area->send(SCI_STYLEGETSIZE, STYLE_DEFAULT), size);
+}
+
+void TestSettingsAppearance::selectedTextCanHaveItsOwnColor()
+{
+    const auto isOwn = [this] { return ask(SCI_GETELEMENTISSET, SC_ELEMENT_SELECTION_TEXT) != 0; };
+    QVERIFY(!isOwn());
+    section()->selectionBox()->click();
+    QVERIFY(isOwn());
+    QCOMPARE(ask(SCI_GETELEMENTCOLOUR, SC_ELEMENT_SELECTION_TEXT) & 0xFFFFFF, colour(0, 0, 0));
+    m_window->textStyler()->showDark(true);  // a theme keeps the look
+    QVERIFY(isOwn());
+    section()->selectionBox()->click();
+    QVERIFY(!isOwn());
+}
+
+void TestSettingsAppearance::theCaretFollowsItsSettings()
+{
+    QCOMPARE(ask(SCI_GETCARETWIDTH), 1);
+    QCOMPARE(ask(SCI_GETCARETPERIOD), 600);
+    for (const int width : {0, 2, 3}) {
+        caretPage()->shapeList()->setCurrentIndex(width);
+        QCOMPARE(ask(SCI_GETCARETWIDTH), width);
+        QCOMPARE(ask(SCI_GETCARETSTYLE), CARETSTYLE_LINE);
+    }
+    caretPage()->shapeList()->setCurrentIndex(CaretLook::Block);
+    QCOMPARE(ask(SCI_GETCARETSTYLE), CARETSTYLE_BLOCK);
+    caretPage()->shapeList()->setCurrentIndex(CaretLook::BlockAfter);
+    QCOMPARE(ask(SCI_GETCARETSTYLE), CARETSTYLE_BLOCK | CARETSTYLE_BLOCK_AFTER);
+    caretPage()->blinkRateBox()->setValue(250);
+    QCOMPARE(ask(SCI_GETCARETPERIOD), 250);
+    caretPage()->blinkBox()->click();
+    QCOMPARE(ask(SCI_GETCARETPERIOD), 0);
+    QVERIFY(!caretPage()->blinkRateBox()->isEnabled());
+    caretPage()->blinkBox()->click();
+    QCOMPARE(ask(SCI_GETCARETPERIOD), 250);
+}
+
+void TestSettingsAppearance::theCurrentLineFollowsItsSettings()
+{
+    QCOMPARE(ask(SCI_GETCARETLINEVISIBLE), 1);
+    QCOMPARE(ask(SCI_GETCARETLINEFRAME), 0);
+    QVERIFY(!caretPage()->frameWidthBox()->isEnabled());
+    caretPage()->lineChoice()->button(CaretLook::Frame)->click();
+    QVERIFY(caretPage()->frameWidthBox()->isEnabled());
+    QCOMPARE(ask(SCI_GETCARETLINEFRAME), 1);
+    caretPage()->frameWidthBox()->setValue(4);
+    QCOMPARE(ask(SCI_GETCARETLINEFRAME), 4);
+    caretPage()->lineChoice()->button(CaretLook::None)->click();
+    QCOMPARE(ask(SCI_GETCARETLINEVISIBLE), 0);
+    m_window->textStyler()->showDark(true);  // also with another theme
+    QCOMPARE(ask(SCI_GETCARETLINEVISIBLE), 0);
+}
+
+void TestSettingsAppearance::theLineNumbersAreAsWideAsTheyNeed()
+{
+    ScintillaEditBase *area = m_window->textArea();
+    const auto widthFor = [area](int digits) {
+        return digits * area->send(SCI_TEXTWIDTH, STYLE_LINENUMBER, reinterpret_cast<Scintilla::sptr_t>("8")) + 8;
+    };
+    const auto width = [this] { return ask(SCI_GETMARGINWIDTHN, 0); };
+    QCOMPARE(width(), widthFor(3));
+    marginsPage()->widthChoice()->button(1)->click();
+    QCOMPARE(width(), widthFor(4));
+    const QByteArray lines(123456, '\n');
+    area->send(SCI_SETTEXT, 0, reinterpret_cast<Scintilla::sptr_t>(lines.constData()));
+    QCOMPARE(width(), widthFor(6));
+    marginsPage()->widthChoice()->button(0)->click();
+    QCOMPARE(width(), widthFor(3));
+    area->send(SCI_SETFIRSTVISIBLELINE, 12000);
+    area->repaint();
+    QCOMPARE(width(), widthFor(5));
+    area->send(SCI_SETZOOM, 10);  // the digits grow with the text
+    QCOMPARE(width(), widthFor(5));
+    area->send(SCI_SETZOOM, 0);
+    marginsPage()->lineNumbersBox()->click();
+    QCOMPARE(width(), 0);
+    QVERIFY(!marginsPage()->widthChoice()->button(0)->isEnabled());
+    area->send(SCI_SETFIRSTVISIBLELINE, 0);
+    area->repaint();
+    QCOMPARE(width(), 0);
+    marginsPage()->lineNumbersBox()->click();
+    QCOMPARE(width(), widthFor(3));
+}
+
+void TestSettingsAppearance::theVerticalEdgeFollowsItsColumns()
+{
+    QCOMPARE(ask(SCI_GETEDGEMODE), EDGE_NONE);
+    QVERIFY(!marginsPage()->beyondEdgeBox()->isEnabled());
+    QTest::keyClicks(marginsPage()->edgeField(), "80x -120 80 0");  // only digits and spaces can be typed
+    QCOMPARE(marginsPage()->edgeField()->text(), QString("80 120 80 0"));
+    QCOMPARE(ask(SCI_GETEDGEMODE), EDGE_MULTILINE);
+    QCOMPARE(ask(SCI_GETMULTIEDGECOLUMN, 0), 80);
+    QCOMPARE(ask(SCI_GETMULTIEDGECOLUMN, 1), 120);
+    QCOMPARE(ask(SCI_GETMULTIEDGECOLUMN, 2), -1);
+    marginsPage()->beyondEdgeBox()->click();
+    QCOMPARE(ask(SCI_GETEDGEMODE), EDGE_BACKGROUND);
+    QCOMPARE(ask(SCI_GETEDGECOLUMN), 80);
+    QCOMPARE(ask(SCI_GETEDGECOLOUR), colour(0x80, 0xFF, 0xFF));
+    marginsPage()->edgeField()->clear();
+    QCOMPARE(ask(SCI_GETEDGEMODE), EDGE_NONE);
+}
+
+void TestSettingsAppearance::theSpaceAroundTheText()
+{
+    QWidget *area = m_window->textArea();
+    QCOMPARE(area->pos(), QPoint(2, 2));
+    QCOMPARE(ask(SCI_GETMARGINLEFT), 0);
+    marginsPage()->leftBox()->setValue(12);
+    marginsPage()->rightBox()->setValue(7);
+    marginsPage()->borderBox()->setValue(20);
+    QCOMPARE(ask(SCI_GETMARGINLEFT), 12);
+    QCOMPARE(ask(SCI_GETMARGINRIGHT), 7);
+    QTRY_COMPARE(area->pos(), QPoint(20, 20));
+    QCOMPARE(area->width(), area->parentWidget()->width() - 40);
+}
+
+void TestSettingsAppearance::everyTabAndEveryNewTabHasTheLook()
+{
+    m_window->actionFor(Command::New)->trigger();
+    marginsPage()->edgeField()->setText("50");
+    caretPage()->blinkRateBox()->setValue(1000);
+    m_window->actionFor(Command::New)->trigger();
+    QCOMPARE(m_window->documentTabs()->count(), 3);
+    for (chrono_text::Document *document : m_window->documentTabs()->documents()) {
+        m_window->documentTabs()->setCurrent(document);
+        QCOMPARE(ask(SCI_GETMULTIEDGECOLUMN, 0), 50);
+        QCOMPARE(ask(SCI_GETCARETPERIOD), 1000);
+    }
+}
+
+void TestSettingsAppearance::theLookIsKeptDiscardedAndRestored()
+{
+    const auto changeAll = [this] {
+        section()->selectionBox()->click();
+        caretPage()->shapeList()->setCurrentIndex(CaretLook::Block);
+        caretPage()->lineChoice()->button(CaretLook::Frame)->click();
+        caretPage()->frameWidthBox()->setValue(3);
+        marginsPage()->lineNumbersBox()->click();
+        marginsPage()->edgeField()->setText("72");
+        marginsPage()->borderBox()->setValue(0);
+    };
+    const chrono_text::TextLook defaults;
+    QPushButton *apply = m_preferences->window()->applyButton();
+    QVERIFY(!apply->isEnabled());
+    changeAll();
+    QVERIFY(apply->isEnabled());
+    const chrono_text::TextLook changed = m_window->textStyler()->look();
+    for (int page = 3; page <= 5; ++page)  // Discard
+        m_preferences->window()->section(page)->revert();
+    QVERIFY(m_window->textStyler()->look() == defaults);
+    QVERIFY(!apply->isEnabled());
+    changeAll();
+    apply->click();
+    QVERIFY(!apply->isEnabled());
+    startProgram();
+    QVERIFY(m_window->textStyler()->look() == changed);
+    QCOMPARE(ask(SCI_GETMARGINWIDTHN, 0), 0);
+    QCOMPARE(ask(SCI_GETCARETLINEFRAME), 3);
+    QCOMPARE(marginsPage()->edgeField()->text(), QString("72"));
+    QVERIFY(!m_preferences->window()->hasChanges());
+    caretPage()->restoreDefaults();  // the open page only
+    QVERIFY(m_window->textStyler()->look().caret == defaults.caret);
+    QVERIFY(m_window->textStyler()->look().margins == changed.margins);
+    QVERIFY(m_preferences->window()->hasChanges());
+}
+
+void TestSettingsAppearance::keptValuesOutOfTheirLimitsAreTheDefaults()
+{
+    m_settings->setValue("editor/caret-shape", 99);
+    m_settings->setValue("editor/caret-blink-rate", "quick");
+    m_settings->setValue("editor/current-line", -1);
+    m_settings->setValue("editor/border", 5000);
+    m_settings->setValue("editor/edge-columns", "80 many 99999999999");
+    startProgram();
+    const chrono_text::TextLook look = m_window->textStyler()->look();
+    QVERIFY(look.caret == CaretLook());
+    QCOMPARE(look.margins.border, 2);
+    QCOMPARE(ask(SCI_GETMULTIEDGECOLUMN, 0), 80);
+    QCOMPARE(ask(SCI_GETMULTIEDGECOLUMN, 1), -1);
+}
+
+void TestSettingsAppearance::greySettingsChangeAndKeepNothing()
+{
+    const auto greyBoxes = [this](int page) {
+        QStringList grey;
+        for (const QAbstractButton *button : m_preferences->window()->section(page)->findChildren<QAbstractButton *>()) {
+            if (!button->isEnabled())
+                grey << button->text();
+        }
+        return grey;
+    };
+    QCOMPARE(greyBoxes(3), QStringList());
+    QCOMPARE(greyBoxes(4).size(), 4);   // word wrap
+    QCOMPARE(greyBoxes(5).size(), 9);   // margin marks, folding, and the background beyond an edge there is not
+    for (int page = 6; page <= 7; ++page) {
+        CSettingsSection *section = m_preferences->window()->section(page);
+        QCOMPARE(greyBoxes(page).size(), section->findChildren<QAbstractButton *>().size());
+        QVERIFY(!section->hasChanges());
+    }
+    section()->selectionBox()->click();
+    m_preferences->window()->applyButton()->click();
+    for (const QString &key : m_settings->allKeys())
+        QVERIFY2(!key.contains("bookmark") && !key.contains("fold") && !key.contains("wrap") && !key.contains("/link"), qPrintable(key));
+}
+
+void TestSettingsAppearance::theWheelScrollsThePage()
+{
+    m_preferences->window()->setCurrentSection(5);
+    QSpinBox *border = marginsPage()->borderBox();
+    const auto turn = [border] {
+        const QPointF middle(border->rect().center());
+        QWheelEvent wheel(middle, border->mapToGlobal(middle), {}, QPoint(0, 120), Qt::NoButton, Qt::NoModifier, Qt::NoScrollPhase, false);
+        QApplication::sendEvent(border, &wheel);
+    };
+    QVERIFY(!border->hasFocus());
+    turn();
+    QCOMPARE(border->value(), 2);
 }
 
 QTEST_MAIN(TestSettingsAppearance)

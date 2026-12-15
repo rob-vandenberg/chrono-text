@@ -1,0 +1,91 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+//
+// Chrono Text, a text editor for Linux.
+// Copyright (C) 2026 Rob Vandenberg <RobVandenberg64@gmail.com>
+//
+// This program is free software: you can redistribute it and/or modify it
+// under the terms of the GNU Affero General Public License version 3 as
+// published by the Free Software Foundation.
+//
+// This program is distributed in the hope that it will be useful, but
+// WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU Affero
+// General Public License for more details.
+//
+// You should have received a copy of the GNU Affero General Public License
+// along with this program. If not, see <https://www.gnu.org/licenses/>.
+
+#pragma once
+
+#include "shared/sections_window/c_settings_section.h"
+
+#include <QCoreApplication>
+#include <QStringList>
+
+#include <functional>
+#include <utility>
+#include <vector>
+
+class QBoxLayout;
+class QButtonGroup;
+class QCheckBox;
+class QComboBox;
+class QLineEdit;
+class QSpinBox;
+
+// --- Version ------------------------------------------------------------
+// settings_page.h 0.0.40
+
+// --- Version history ----------------------------------------------------
+// v0.0.40: Initial release
+
+namespace chrono_text {
+
+// A page of Chrono Text's own in the Settings window, with the rows its pages are made of: a tick box, a set of round
+// buttons, a number with its unit, a list and a text field. Every text is given in US English, marked with
+// QT_TRANSLATE_NOOP("Settings", ...), and follows a change of language. A page without settings that work keeps nothing.
+class SettingsPage : public CSettingsSection
+{
+    Q_OBJECT
+
+public:
+    // `otherNames`: the names of the reference program's pages that hold these settings; the search finds the page by them.
+    explicit SettingsPage(const char *title, const QStringList &otherNames = {}, QWidget *parent = nullptr);
+
+    QString title() const override;
+    bool hasChanges() const override { return false; }
+    void save() override {}
+    void revert() override {}
+    void restoreDefaults() override {}
+
+protected:
+    enum class Place { Normal, Indented };  // indented: under the setting it belongs to
+
+    QVBoxLayout *group(const char *heading);
+    QCheckBox *tick(QBoxLayout *group, const char *text, bool isOn = false, Place place = Place::Normal);
+    // Round buttons under each other, numbered from 0.
+    QButtonGroup *choice(QBoxLayout *group, const std::vector<const char *> &texts, int chosen);
+    // A few short round buttons in one row, behind a label.
+    QButtonGroup *shortChoice(QBoxLayout *group, const char *label, const std::vector<const char *> &texts, int chosen, Place place = Place::Normal);
+    QSpinBox *number(QBoxLayout *group, const char *label, const char *unit, int least, int most, int value, Place place = Place::Normal);
+    QComboBox *list(QBoxLayout *group, const char *label, const std::vector<const char *> &texts, int chosen, const char *unit = nullptr);
+    QLineEdit *field(QBoxLayout *group, const char *label, Place place = Place::Normal);
+    // Greys the whole row of a control: its label and unit too.
+    static void setUsable(QWidget *control, bool isUsable);
+    static void setUsable(QButtonGroup *choice, bool isUsable);
+    // Greys a group whose function does not exist yet: it shows its defaults and changes nothing.
+    static void comesLater(QBoxLayout *group);
+
+    void changeEvent(QEvent *event) override;
+
+private:
+    QBoxLayout *row(QBoxLayout *group, Place place);
+    void addLabel(QBoxLayout *row, const char *text);
+    // Shows the text now and after each change of language.
+    void follow(const char *text, std::function<void(const QString &)> show);
+
+    const char *m_title;
+    std::vector<std::pair<const char *, std::function<void(const QString &)>>> m_texts;
+};
+
+} // namespace chrono_text
