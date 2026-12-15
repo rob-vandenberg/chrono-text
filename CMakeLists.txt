@@ -1,10 +1,11 @@
 cmake_minimum_required(VERSION 3.16)
-project(chrono-text VERSION 0.1.46 LANGUAGES CXX)
+project(chrono-text VERSION 0.1.47 LANGUAGES CXX)
 
 # --- Version ------------------------------------------------------------
-# CMakeLists.txt 0.1.46
+# CMakeLists.txt 0.1.47
 
 # --- Version history ----------------------------------------------------
+# v0.1.47: The place in each tab
 # v0.1.46: The menu of the status bar
 # v0.1.45: Find, with Settings > Search
 # v0.1.44: The version only
@@ -105,6 +106,7 @@ add_library(chrono_text_core STATIC
     src/documents/recent_files.cpp
     src/documents/recent_files_menu.cpp
     src/documents/session_store.cpp
+    src/documents/text_place.cpp
     src/documents/encodings.cpp
     src/documents/encoding_detection.cpp
     src/documents/encoding_commands.cpp
@@ -387,3 +389,9 @@ target_compile_options(test_find_window PRIVATE -Wall -Wextra -Wpedantic)
 target_link_libraries(test_find_window PRIVATE chrono_text_core Qt6::Test)
 add_test(NAME test_find_window COMMAND test_find_window)
 set_tests_properties(test_find_window PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+
+add_executable(test_text_place tests/test_text_place.cpp)
+target_compile_options(test_text_place PRIVATE -Wall -Wextra -Wpedantic)
+target_link_libraries(test_text_place PRIVATE chrono_text_core Qt6::Test)
+add_test(NAME test_text_place COMMAND test_text_place)
+set_tests_properties(test_text_place PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_QPA_PLATFORM=offscreen:size=1920x1080")

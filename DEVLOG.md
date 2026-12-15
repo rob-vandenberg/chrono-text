@@ -243,3 +243,9 @@ scalings; it stays inside its box now.
 The status bar can be clicked: a menu with a tick box for each field, the menus of the language, the line endings and the
 encoding, INS and OVR by a click, and a help text on them. The menu bar's own menus are opened, so there is nothing to keep
 the same.
+
+## 0.1.47 (15 December 2026)
+
+After a restart a tab was scrolled sideways when its caret was not at the start of a line: the caret was put back while the
+text area was still narrow. Now each tab keeps its selection and the part in view, and they are put back once the area has
+its real size.

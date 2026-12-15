@@ -143,7 +143,12 @@ to 4), and the owner's decisions.
    #33363A, light #FFFFFF, where the others are #EFF0F1); the others are
    dimmer.
 6. Exit does not ask (decision 12): the open tabs are kept, unsaved changes included, and the next start shows them
-   again in the same order, with the same current tab, pins and caret, and new files keep their "new <n>" names. A
+   again in the same order, with the same current tab and pins, and new files keep their "new <n>" names. Every tab,
+   also one that isn't shown at the start, comes back exactly as it was left: the same part in view, up and down and
+   sideways, and the same caret and selection. Of several carets or a column selection only the main one comes back. The
+   caret may then be out of view, as it was or because the window is smaller; the first key or click scrolls as usual. When the
+   file changed since, the places are limited to what exists, and a sideways scroll with no text left to see there
+   goes back to the start of the lines. A list of an older version opens each tab at its caret. A
    copy of every tab with unsaved changes is written every 7 seconds when something changed, so a crash loses at
    most those seconds; the files themselves are untouched until the user saves. A kept file that is gone at the next
    start asks "Keep non existing file". When the tabs cannot be kept (a full disk, a folder that cannot be made),

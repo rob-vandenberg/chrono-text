@@ -51,7 +51,7 @@ C++20, Qt 6 Widgets, built with CMake.
     (changed from the copy in 0.0.12) hands a later start's files to the running one, percent-encoded, one line
     each, before its "show" line; `filesAsked` in `application_setup.*` picks them from the arguments.
 17. `src/documents/session_store.*` keeps the open tabs between starts in `~/.local/share/chrono-text/backup/`:
-    `session.json` lists the tabs (path or new number, pin, caret, current tab, and for unsaved tabs the known disk
+    `session.json` lists the tabs (path or new number, pin, selection, part in view, current tab, and for unsaved tabs the known disk
     state and the backup file), and one backup file per unsaved tab holds its text. It writes every 7 seconds when
     something changed and at Exit, and removes backups no tab uses. The main window gets the folder from `main.cpp`;
     without one (the tests that do not test it), Exit asks instead.
@@ -148,3 +148,6 @@ C++20, Qt 6 Widgets, built with CMake.
 42. `StatusBarSections` places the fields of the status bar, leaves out those switched off, and tells which one was clicked.
     `StatusBarMenu` (`src/documents/status_bar_menu.*`) holds the tick boxes and keeps them in the settings under
     `status-bar/`. `DocumentStatusBar` opens the menus of the menu bar itself, which the main window gives it, for a click.
+43. `src/documents/text_place.*` takes and puts back the place in a text: the selection and the part in view. A text area has
+    its real size only when it is painted for the first time, so `TextPlaceRestorer` sets the part in view just before that
+    painting. Until then `textPlace` gives the place that waits, so a tab that was never shown keeps it at Exit.

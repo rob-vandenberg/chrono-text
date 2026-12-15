@@ -23,6 +23,7 @@
 #include "documents/document_tabs.h"
 #include "documents/encoding_detection.h"
 #include "documents/languages.h"
+#include "documents/text_place.h"
 
 #include <ScintillaEditBase.h>
 #include <Scintilla.h>
@@ -34,9 +35,10 @@
 #include <QJsonObject>
 
 // --- Version ------------------------------------------------------------
-// session_store.cpp 0.0.23
+// session_store.cpp 0.1.47
 
 // --- Version history ----------------------------------------------------
+// v0.1.47: Each tab keeps its selection and the part in view
 // v0.0.23: Each tab keeps its line ending
 // v0.0.16: Each tab keeps its language
 // v0.0.14: Each tab keeps its encoding
@@ -47,6 +49,17 @@ namespace chrono_text {
 namespace {
 
 const QString listName = QStringLiteral("session.json");
+
+// The place kept for a tab; a list older than a value has none of it.
+TextPlace keptPlace(const QJsonObject &tab)
+{
+    TextPlace place;
+    place.caret = tab.value(QStringLiteral("caret")).toInteger();
+    place.anchor = tab.value(QStringLiteral("anchor")).toInteger(place.caret);
+    if (tab.contains(QStringLiteral("firstLine")))
+        place.view = TextPlace::View{tab.value(QStringLiteral("firstLine")).toInteger(), tab.value(QStringLiteral("xOffset")).toInt()};
+    return place;
+}
 
 } // namespace
 
@@ -130,7 +143,11 @@ bool SessionStore::restore()
                 document->setKnownDiskState(false, {}, -1);  // so the tab asks whether to keep it
         }
         document->setPinned(tab.value(QStringLiteral("pinned")).toBool());
-        document->textArea()->send(SCI_GOTOPOS, static_cast<Scintilla::uptr_t>(tab.value(QStringLiteral("caret")).toInteger()));
+        TextPlace place = keptPlace(tab);
+        place.isTextChanged = !fromBackup && !path.isEmpty()
+            && (tab.value(QStringLiteral("modified")).toString() != document->knownModified().toString(Qt::ISODateWithMs)
+                || tab.value(QStringLiteral("size")).toInteger(-1) != document->knownSize());
+        new TextPlaceRestorer(document->textArea(), place);  // the text area owns it
         m_tabs->append(document);
         if (index == list.value(QStringLiteral("current")).toInt())
             current = document;
@@ -163,7 +180,18 @@ bool SessionStore::storeNow()
         tab.insert(QStringLiteral("lineEnding"), document->lineEnding());
         tab.insert(QStringLiteral("language"), document->language());
         tab.insert(QStringLiteral("languageChosen"), document->isLanguageChosen());
-        tab.insert(QStringLiteral("caret"), static_cast<qint64>(document->textArea()->send(SCI_GETCURRENTPOS)));
+        const TextPlace place = textPlace(document->textArea());
+        tab.insert(QStringLiteral("caret"), static_cast<qint64>(place.caret));
+        tab.insert(QStringLiteral("anchor"), static_cast<qint64>(place.anchor));
+        if (place.view.has_value()) {
+            tab.insert(QStringLiteral("firstLine"), static_cast<qint64>(place.view->firstLine));
+            tab.insert(QStringLiteral("xOffset"), place.view->xOffset);
+        }
+        // The file the place belongs to. Without it the next start takes the text for a changed one.
+        if (document->isUnsaved() || !place.isTextChanged) {
+            tab.insert(QStringLiteral("modified"), document->knownModified().toString(Qt::ISODateWithMs));
+            tab.insert(QStringLiteral("size"), document->knownSize());
+        }
         const bool unsaved = document->isUnsaved();
         tab.insert(QStringLiteral("unsaved"), unsaved);
         if (unsaved) {
@@ -174,8 +202,6 @@ bool SessionStore::storeNow()
                 return false;
             tab.insert(QStringLiteral("backup"), backup);
             tab.insert(QStringLiteral("missing"), document->knownMissing());
-            tab.insert(QStringLiteral("modified"), document->knownModified().toString(Qt::ISODateWithMs));
-            tab.insert(QStringLiteral("size"), document->knownSize());
             kept.append(backup);
         }
         tabs.append(tab);
