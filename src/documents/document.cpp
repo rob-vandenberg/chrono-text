@@ -17,6 +17,7 @@
 
 #include "documents/document.h"
 
+#include "documents/column_editing.h"
 #include "text_area_keys.h"
 
 #include <ScintillaEditBase.h>
@@ -27,9 +28,10 @@
 #include <QUuid>
 
 // --- Version ------------------------------------------------------------
-// document.cpp 0.0.23
+// document.cpp 0.0.24
 
 // --- Version history ----------------------------------------------------
+// v0.0.24: Column selections and several carets
 // v0.0.23: Setting the line ending
 // v0.0.16: The language
 // v0.0.14: Its encoding and its line ending
@@ -46,6 +48,7 @@ Document::Document(QWidget *areaParent, QObject *parent)
     m_textArea->send(SCI_SETCODEPAGE, SC_CP_UTF8);
     m_textArea->send(SCI_SETEOLMODE, SC_EOL_LF);  // a new file has the system's line endings
     assignDefaultKeys(m_textArea);
+    column_editing::setUp(m_textArea);
     connect(m_textArea, &ScintillaEditBase::savePointChanged, this, [this] { emit stateChanged(); });
     connect(m_textArea, &ScintillaEditBase::modified, this, [this](Scintilla::ModificationFlags type) {
         if (Scintilla::FlagSet(type, Scintilla::ModificationFlags::InsertText | Scintilla::ModificationFlags::DeleteText))

@@ -82,3 +82,8 @@ C++20, Qt 6 Widgets, built with CMake.
 25. EOL conversion: `src/documents/line_ending_menu.*` connects Edit › EOL Conversion's three items, converts with
     Scintilla's `SCI_CONVERTEOLS` (one undo step) and then `Document::setLineEnding`, and greys out the current tab's
     line ending. The session store keeps each tab's line ending.
+26. Column editing: `src/documents/column_editing.*` sets every text area's Scintilla options for columns, virtual
+    space and several carets, and filters its keys so a column becomes carets before a moving key, Enter or
+    Backspace, and Escape leaves one caret. Edit › Paste and Delete go through it for one line per caret and for
+    line endings at every caret; `replaceEachSelection` puts a text into each selection (also for the Column
+    Editor).

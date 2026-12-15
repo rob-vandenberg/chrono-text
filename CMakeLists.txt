@@ -1,10 +1,11 @@
 cmake_minimum_required(VERSION 3.16)
-project(chrono-text VERSION 0.0.23 LANGUAGES CXX)
+project(chrono-text VERSION 0.0.24 LANGUAGES CXX)
 
 # --- Version ------------------------------------------------------------
-# CMakeLists.txt 0.0.23
+# CMakeLists.txt 0.0.24
 
 # --- Version history ----------------------------------------------------
+# v0.0.24: Column editing; test_column_editing
 # v0.0.23: EOL conversion; test_eol_conversion
 # v0.0.22: The user's own extensions from the theme
 # v0.0.21: The named global colours, light and dark
@@ -93,6 +94,7 @@ add_library(chrono_text_core STATIC
     src/documents/text_styler.cpp
     src/documents/language_menu.cpp
     src/documents/line_ending_menu.cpp
+    src/documents/column_editing.cpp
     src/menus/language_menu.cpp
     src/menus/file_menu.cpp
     src/menus/edit_menu.cpp
@@ -209,6 +211,12 @@ target_compile_options(test_text_styler PRIVATE -Wall -Wextra -Wpedantic)
 target_link_libraries(test_text_styler PRIVATE chrono_text_core Qt6::Test)
 add_test(NAME test_text_styler COMMAND test_text_styler)
 set_tests_properties(test_text_styler PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+
+add_executable(test_column_editing tests/test_column_editing.cpp)
+target_compile_options(test_column_editing PRIVATE -Wall -Wextra -Wpedantic)
+target_link_libraries(test_column_editing PRIVATE chrono_text_core Qt6::Test)
+add_test(NAME test_column_editing COMMAND test_column_editing)
+set_tests_properties(test_column_editing PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
 
 add_executable(test_eol_conversion tests/test_eol_conversion.cpp)
 target_compile_options(test_eol_conversion PRIVATE -Wall -Wextra -Wpedantic)

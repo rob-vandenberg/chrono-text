@@ -212,6 +212,16 @@ to 4), and the owner's decisions.
     changes only when saved. The conversion is one undo step, and undoing it keeps the chosen line ending. A
     read-only tab (no write permission, or read-only in the program) is not converted. The item of the current tab's
     line ending is greyed out, following the current tab. The line ending is kept between starts.
+22. Column selections (description 05 sections 1 and 2): Alt + drag selects a column, also when Alt is pressed
+    during a drag; Alt+Shift with the arrow keys, Home, End, Page Up and Page Down extends one. A column may reach
+    past the end of short lines (virtual space); elsewhere the caret stays in the text. Typing, Backspace and Delete
+    work on every row, rows shorter than the column get spaces first, and each edit on all rows is one undo step.
+    Copy and Cut put a column on the clipboard as a column; Paste into a column of as many rows puts one line on each
+    row, and at one caret pastes it as a block. Left, Right, Up, Down, Home, End, Enter and Backspace turn a column
+    into one caret per row; Escape leaves one caret.
+23. Several carets (05 section 3): Ctrl + click adds a caret, Ctrl + drag a selection. Typing, Backspace, Delete,
+    Enter and Paste act at every caret; Paste with as many clipboard lines as carets puts one line at each. Delete at
+    a line end removes the whole line ending (CR LF too) at every caret. Escape leaves only the main caret.
 
 ### Keys of the text area
 

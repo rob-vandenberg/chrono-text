@@ -18,6 +18,7 @@
 #include "documents/recent_files_menu.h"
 #include "documents/session_store.h"
 #include "documents/encoding_commands.h"
+#include "documents/column_editing.h"
 #include "documents/encoding_menu.h"
 #include "documents/line_ending_menu.h"
 #include "documents/document_status_bar.h"
@@ -37,9 +38,10 @@
 #include <QTimer>
 
 // --- Version ------------------------------------------------------------
-// main_window.cpp 0.0.23
+// main_window.cpp 0.0.24
 
 // --- Version history ----------------------------------------------------
+// v0.0.24: Paste puts one line at each caret when the counts match; Delete removes line endings at every caret
 // v0.0.23: Edit › EOL Conversion works
 // v0.0.21: The text area follows light or dark
 // v0.0.20: The text is coloured by the theme
@@ -227,10 +229,10 @@ void MainWindow::run(Command command)
         textArea()->send(SCI_COPY);
         return;
     case Command::Paste:
-        textArea()->send(SCI_PASTE);
+        chrono_text::column_editing::paste(textArea());
         return;
     case Command::Delete:
-        textArea()->send(SCI_CLEAR);
+        chrono_text::column_editing::deleteForward(textArea());
         return;
     case Command::SelectAll:
         textArea()->send(SCI_SELECTALL);

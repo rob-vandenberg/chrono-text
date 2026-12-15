@@ -116,3 +116,9 @@ Themes, stage 4: the user's own extensions in the theme decide a file's language
 
 EOL conversion: Edit › EOL Conversion converts every line ending in the current tab, as one undo step; the tab's own
 line ending is greyed out, and it is kept between starts.
+
+## 0.0.24 (15 December 2026)
+
+Column editing, stage 1: column selections with Alt and the mouse or Alt+Shift and the keys, into virtual space;
+typing, Backspace, Delete, copy, cut and paste on a column; a column turns into carets on the moving keys; several
+carets with Ctrl + click.
