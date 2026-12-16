@@ -33,9 +33,10 @@ class QMenuBar;
 class QSettings;
 
 // --- Version ------------------------------------------------------------
-// keyboard_commands.h 0.1.66
+// keyboard_commands.h 0.2.96
 
 // --- Version history ----------------------------------------------------
+// v0.2.96: The keys of the Settings window work in the window Keyboard Shortcuts too
 // v0.1.66: Import and Export
 // v0.1.52: Custom texts
 // v0.0.37: The UI scaling works in both windows; the menu "?" is named Help
@@ -49,9 +50,9 @@ class CustomTexts;
 // Marks a menu item as working: it can have a key. `source` is its untranslated text, unless it has it already.
 void markWorking(QAction *action, const QString &source = QString());
 
-// Every working command of Chrono Text with its keys, in the sub-sections of Keyboard shortcuts: the menus' commands, the
+// Every working command of Chrono Text with its keys, on the pages of Keyboard Shortcuts: the menus' commands, the
 // text area's own commands, those of the Settings menu and the Settings window, and the others. Takes the user's keys
-// from the settings and puts them in use. The commands of the Settings window work only there, those of the UI scaling
+// from the settings and puts them in use. The commands of the Settings window work only there and in the windows like it, those of the UI scaling
 // there and in the main window, and all others only in the main window. No two that work in the same window share a key.
 class KeyboardCommands : public QObject, public CShortcutProgram
 {
@@ -93,6 +94,8 @@ public:
         QList<QKeySequence> standard;
     };
     ScaleKeys settingsWindowScaleKeys() const;
+    // Does what a key of the UI scaling does in the main window; -1: smaller, 1: larger, 0: back to 100%.
+    void stepScale(int direction) const;
     // Whether a command of the main window has the key.
     bool isUsedInMainWindow(const QKeySequence &key) const;
 

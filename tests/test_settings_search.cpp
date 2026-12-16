@@ -25,6 +25,7 @@
 #include "shared/sections_window/c_settings_window.h"
 #include "shared/sections_window/pages/c_general_section.h"
 #include "shared/sections_window/pages/c_keyboard_shortcuts_section.h"
+#include "shared/sections_window/pages/c_shortcuts_window.h"
 
 #include <QButtonGroup>
 #include <QComboBox>
@@ -41,9 +42,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_settings_search.cpp 0.2.81
+// test_settings_search.cpp 0.2.96
 
 // --- Version history ----------------------------------------------------
+// v0.2.96: The shortcuts have a window of their own
 // v0.2.81: Distraction Free is a command too
 // v0.2.79: The commands of Auto-Completion are found
 // v0.2.70: The margin marks work
@@ -207,15 +209,13 @@ void TestSettingsSearch::theFieldStandsAboveTheListAndIsAsWide()
 
 void TestSettingsSearch::typingLeavesTheSectionsThatMatchAndEmptyingBringsThemBack()
 {
-    const QStringList all{"General", "Localization", "Text area", "Theme", "Caret and lines", "Margins", "Highlighting", "Special characters", "Editing", "Typing and selecting", "Indentation", "Auto-Completion", "Window", "Tabs", "Toolbar and menus", "Files", "Startup", "Opening and saving", "New files", "Backup", "Recent files", "Large files", "File types", "Search", "Languages", "Printing", "Keyboard shortcuts", "File", "Edit", "Search", "View", "Encoding", "Language",
-                          "Text area", "Settings", "Other", "Custom"};
+    const QStringList all{"General", "Localization", "Text area", "Theme", "Caret and lines", "Margins", "Highlighting", "Special characters", "Editing", "Typing and selecting", "Indentation", "Auto-Completion", "Window", "Tabs", "Toolbar and menus", "Files", "Startup", "Opening and saving", "New files", "Backup", "Recent files", "Large files", "File types", "Search", "Languages", "Printing"};
     QCOMPARE(rows(*m_window), all);
     type("cURRENCY");
     QCOMPARE(rows(*m_window), QStringList({"Localization"}));
     QCOMPARE(m_window->currentSection(), 1);
     type("text area");  // by its name, with nothing to mark
-    QCOMPARE(rows(*m_window), QStringList({"Text area", "Theme", "Caret and lines", "Margins", "Highlighting", "Special characters",
-                                             "Keyboard shortcuts", "Text area"}));
+    QCOMPARE(rows(*m_window), QStringList({"Text area", "Theme", "Caret and lines", "Margins", "Highlighting", "Special characters"}));
     QCOMPARE(m_window->currentSection(), 3);
     type("Zenburn");  // an item of a dropdown
     QCOMPARE(rows(*m_window), QStringList({"Text area", "Theme"}));
@@ -225,20 +225,20 @@ void TestSettingsSearch::typingLeavesTheSectionsThatMatchAndEmptyingBringsThemBa
     QCOMPARE(m_window->currentSection(), 3);  // the open one stays open
     type("show bookmarks");
     QCOMPARE(rows(*m_window), QStringList({"Text area", "Margins"}));
-    type("bookmarks");  // the commands too
-    QCOMPARE(rows(*m_window), QStringList({"Text area", "Margins", "Keyboard shortcuts", "Search"}));
+    type("bookmarks");  // not the commands: those have a window of their own
+    QCOMPARE(rows(*m_window), QStringList({"Text area", "Margins"}));
     type("distraction free");
-    QCOMPARE(rows(*m_window), QStringList({"Text area", "Margins", "Keyboard shortcuts", "View"}));
+    QCOMPARE(rows(*m_window), QStringList({"Text area", "Margins"}));
     type("margins/border");  // the name of the reference program's page
     QCOMPARE(rows(*m_window), QStringList({"Text area", "Margins"}));
     type("cloud & link");
     QCOMPARE(rows(*m_window), QStringList({"Text area", "Highlighting"}));
     type("matched pair");
     QCOMPARE(rows(*m_window), QStringList({"Editing", "Auto-Completion"}));
-    type("auto-completion");  // its commands have keys too
-    QCOMPARE(rows(*m_window), QStringList({"Editing", "Auto-Completion", "Keyboard shortcuts", "Edit"}));
+    type("auto-completion");
+    QCOMPARE(rows(*m_window), QStringList({"Editing", "Auto-Completion"}));
     type("completion");
-    QCOMPARE(rows(*m_window), QStringList({"Editing", "Auto-Completion", "Files", "Large files", "Keyboard shortcuts", "Edit"}));
+    QCOMPARE(rows(*m_window), QStringList({"Editing", "Auto-Completion", "Files", "Large files"}));
     type("(spaces");  // an item of a list
     QCOMPARE(rows(*m_window), QStringList({"Editing", "Indentation"}));
 }
@@ -377,6 +377,8 @@ void TestSettingsSearch::searchingKeepsUnsavedChanges()
 
 void TestSettingsSearch::aCommandIsFoundByItsNameAndByItsKeys()
 {
+    m_preferences->openShortcuts();
+    m_window = m_preferences->shortcutsWindow();
     CKeyboardShortcutsSection *edit = shortcuts(*m_window, "Edit");
     CKeyboardShortcutsSection *keys = shortcuts(*m_window, "Text area");
     const auto markedTexts = [this] {
@@ -388,13 +390,13 @@ void TestSettingsSearch::aCommandIsFoundByItsNameAndByItsKeys()
         return texts;
     };
     type("duplicate the selection");
-    QCOMPARE(rows(*m_window), QStringList({"Keyboard shortcuts", "Text area"}));
+    QCOMPARE(rows(*m_window), QStringList({"Text area"}));
     QCOMPARE(markedTexts(), QStringList({"Duplicate the selection or the line"}));
     // Far down the list: scrolled into view.
     const QPushButton *row = keys->addButton("Text area/SELECTIONDUPLICATE");
     QTRY_VERIFY(!row->visibleRegion().isEmpty());
     type("alt+backspace");  // the second key of Undo
-    QCOMPARE(rows(*m_window), QStringList({"Keyboard shortcuts", "Edit"}));
+    QCOMPARE(rows(*m_window), QStringList({"Edit"}));
     QCOMPARE(markedTexts(), QStringList({"Alt+Backspace"}));
     QTRY_VERIFY(!edit->addButton("Edit/Undo")->visibleRegion().isEmpty());
     // The command with exactly this key is shown, not one further up whose key only starts with it.
@@ -411,26 +413,26 @@ void TestSettingsSearch::aCommandIsFoundByItsNameAndByItsKeys()
     // Also when a sub-section further up has a match.
     shortcuts(*m_window, "File")->assign("File/Save", QKeySequence(Qt::Key_F13));
     type("f1");
-    QCOMPARE(rows(*m_window), QStringList({"Keyboard shortcuts", "File", "View", "Other"}));
+    QCOMPARE(rows(*m_window), QStringList({"File", "View", "Other"}));
     QCOMPARE(m_window->section(m_window->currentSection())->title(), QString("Other"));
     type("f13");
     QCOMPARE(m_window->section(m_window->currentSection())->title(), QString("File"));
     shortcuts(*m_window, "File")->revert();
     type("edit");  // a section by its name, before "Edit theme"
     QCOMPARE(m_window->section(m_window->currentSection())->title(), QString("Edit"));
-    type("keyboard shortcuts");
-    QCOMPARE(rows(*m_window).size(), 11);
     type("no key");
     QCOMPARE(m_window->currentSection(), -1);
 }
 
 void TestSettingsSearch::aChangeOfThePageIsSearchedAgain()
 {
+    m_preferences->openShortcuts();
+    m_window = m_preferences->shortcutsWindow();
     CKeyboardShortcutsSection *keys = shortcuts(*m_window, "File");
     type("F9");
     QCOMPARE(rows(*m_window), QStringList());
     keys->assign("File/Save", QKeySequence(Qt::Key_F9));
-    QTRY_COMPARE(rows(*m_window), QStringList({"Keyboard shortcuts", "File"}));
+    QTRY_COMPARE(rows(*m_window), QStringList({"File"}));
     QCOMPARE(m_window->section(m_window->currentSection())->title(), QString("File"));
     keys->revert();
 }

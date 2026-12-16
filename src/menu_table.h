@@ -3,9 +3,10 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// menu_table.h 0.2.94
+// menu_table.h 0.2.96
 
 // --- Version history ----------------------------------------------------
+// v0.2.96: Keyboard Shortcuts...
 // v0.2.94: Mark
 // v0.2.91: Printing
 // v0.2.90: Sessions
@@ -77,6 +78,7 @@ enum class Command {
     ColumnModeTip,
     ColumnEditor,
     Preferences,
+    KeyboardShortcuts,
     ThemeEditor,
     Find,
     FindNext,

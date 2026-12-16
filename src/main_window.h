@@ -62,9 +62,10 @@ class DocumentCommands;
 }
 
 // --- Version ------------------------------------------------------------
-// main_window.h 0.2.94
+// main_window.h 0.2.96
 
 // --- Version history ----------------------------------------------------
+// v0.2.96: Keyboard Shortcuts...
 // v0.2.94: Mark
 // v0.2.91: Printing
 // v0.2.90: Sessions
@@ -195,6 +196,8 @@ public:
 signals:
     // Settings › Preferences... was chosen.
     void preferencesAsked();
+    // Settings › Keyboard Shortcuts... was chosen.
+    void keyboardShortcutsAsked();
     // Edit › On Selection › Change Search Engine... was chosen.
     void searchEngineAsked();
     // "Toolbar Settings..." in the menu of the toolbar was chosen.

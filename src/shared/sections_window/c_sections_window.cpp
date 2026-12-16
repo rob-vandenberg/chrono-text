@@ -39,9 +39,10 @@
 #include <numeric>
 
 // --- Version ------------------------------------------------------------
-// c_sections_window.cpp 0.1.67
+// c_sections_window.cpp 0.2.96
 
 // --- Version history ----------------------------------------------------
+// v0.2.96: The list is as wide as the buttons below it when those need more
 // v0.1.67: The buttons under the page always have room between them
 // v0.1.62: A row above the page, right of the search field, in place of the one above it; a window can say itself what its search finds
 // v0.1.60: A place above the search field; a search of the names only
@@ -163,6 +164,8 @@ CSectionsWindow::CSectionsWindow(QSettings *settings, const QString &placeKey, Q
     m_list->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
     m_list->setSelectionModel(new RowSelection(m_list->model(), m_list));
     m_list->installEventFilter(this);
+    // The list, the search field and the buttons below share one column, as wide as the widest of the three needs.
+    m_list->setSizePolicy(QSizePolicy::Ignored, QSizePolicy::Expanding);
     m_list->setItemDelegate(new IndentedRows(m_list));
     QGridLayout *layout = m_layout;
     layout->addWidget(m_list, SectionsRow, 0);
@@ -395,6 +398,7 @@ void CSectionsWindow::enableSearch(const Finds &finds)
         return;
     m_finds = finds;
     m_search = new CSearchField(this);
+    m_search->setSizePolicy(QSizePolicy::Ignored, QSizePolicy::Fixed);
     m_nothing = new QLabel(this);
     m_nothing->setForegroundRole(QPalette::PlaceholderText);
     m_nothing->hide();
@@ -686,9 +690,10 @@ void CSectionsWindow::fitList()
     option.initFrom(m_list);
     const int padding = 2 * (m_list->style()->pixelMetric(QStyle::PM_FocusFrameHMargin, &option, m_list) + 1);
     const int frame = 2 * m_list->frameWidth();
-    m_list->setFixedWidth(std::max(CWindowLook::scaledSize(listWidth), longest + padding + CWindowLook::scaledSize(afterLongestName) + frame) + scrollBarWidth());
+    m_list->setMinimumWidth(std::max(CWindowLook::scaledSize(listWidth), longest + padding + CWindowLook::scaledSize(afterLongestName) + frame) + scrollBarWidth());
     if (m_search != nullptr)
-        m_search->setFixedWidth(m_list->width());
+        m_search->setMinimumWidth(m_list->minimumWidth());
+    m_layout->setColumnMinimumWidth(0, m_list->minimumWidth());
 }
 
 int CSectionsWindow::scrollBarWidth() const

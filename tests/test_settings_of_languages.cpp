@@ -63,9 +63,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_settings_of_languages.cpp 0.2.91
+// test_settings_of_languages.cpp 0.2.96
 
 // --- Version history ----------------------------------------------------
+// v0.2.96: The shortcuts have a window of their own
 // v0.2.91: Printing works
 // v0.1.65: Markdown, Dart, Zig and F#
 // v0.1.64: An extension with a dot inside
@@ -210,7 +211,7 @@ void TestSettingsOfLanguages::thePagesStandAfterSearch()
     QCOMPARE(window->section(23)->title(), QString("Search"));
     QCOMPARE(window->section(24)->title(), QString("Languages"));
     QCOMPARE(window->section(25)->title(), QString("Printing"));
-    QCOMPARE(window->section(26)->title(), QString("Keyboard shortcuts"));
+    QCOMPARE(window->sectionCount(), 26);
     QCOMPARE(languages->languageList()->count(), static_cast<int>(languages::all().size()));
     for (int row = 1; row < languages->languageList()->count(); ++row)
         QCOMPARE(languages->languageList()->item(row)->checkState(), Qt::Checked);

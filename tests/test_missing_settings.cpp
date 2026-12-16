@@ -77,9 +77,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_missing_settings.cpp 0.1.67
+// test_missing_settings.cpp 0.2.96
 
 // --- Version history ----------------------------------------------------
+// v0.2.96: The list with many names is one of the test itself
 // v0.1.67: The first set of state icons has the dot
 // v0.1.60: The page Edit theme is gone
 // v0.1.57: Initial release
@@ -582,8 +583,11 @@ void TestMissingSettings::theLanguageListFillsThePage()
 
 void TestMissingSettings::theNamesOfTheSectionsFit()
 {
-    m_preferences->open();
-    CSettingsWindow *settings = m_preferences->window();
+    auto settings = std::make_unique<CSectionsWindow>(nullptr, QString(), QSize(900, 620), QSize(200, 100));
+    settings->enableSearch();
+    for (int number = 1; number <= 37; ++number)
+        settings->addSection(number == 20 ? QString("Languages and the rest") : QString("Section %1").arg(number), new QWidget);
+    settings->show();
     const QListWidget *list = settings->sectionList();
     for (const int scale : {100, 150, 200}) {
         setProgramScale(scale);

@@ -25,7 +25,9 @@
 #include "settings/settings_folder.h"
 #include "settings/theme.h"
 #include "settings_pages/startup_page.h"
+#include "shared/sections_window/c_search_field.h"
 #include "shared/sections_window/c_settings_window.h"
+#include "shared/sections_window/pages/c_shortcuts_window.h"
 
 #include <QCheckBox>
 #include <QDir>
@@ -33,6 +35,7 @@
 #include <QFileInfo>
 #include <QLabel>
 #include <QLineEdit>
+#include <QListWidget>
 #include <QScrollArea>
 #include <QScrollBar>
 #include <QSettings>
@@ -44,9 +47,10 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// test_settings_pages.cpp 0.2.94
+// test_settings_pages.cpp 0.2.96
 
 // --- Version history ----------------------------------------------------
+// v0.2.96: The window Keyboard Shortcuts too
 // v0.2.94: Initial release
 
 using namespace chrono_text;
@@ -146,26 +150,37 @@ void TestSettingsPages::start()
 void TestSettingsPages::everyPageFitsInTheWindow_data()
 {
     QTest::addColumn<int>("scale");
-    QTest::newRow("100%") << 100;
-    QTest::newRow("150%") << 150;
+    QTest::addColumn<bool>("isOfShortcuts");
+    QTest::newRow("100%") << 100 << false;
+    QTest::newRow("150%") << 150 << false;
+    QTest::newRow("Keyboard Shortcuts, 100%") << 100 << true;
+    QTest::newRow("Keyboard Shortcuts, 150%") << 150 << true;
 }
 
 void TestSettingsPages::everyPageFitsInTheWindow()
 {
     QFETCH(int, scale);
+    QFETCH(bool, isOfShortcuts);
     setProgramScale(scale);
     write("home/.config/chrono-text/chrono-text.conf", "[appearance]\nscale=" + QByteArray::number(scale) + "\n");
     start();
     QCOMPARE(programScale(), scale);
-    const CSettingsWindow *window = m_preferences->window();
+    if (isOfShortcuts)
+        m_preferences->openShortcuts();
+    CSettingsWindow *window = isOfShortcuts ? m_preferences->shortcutsWindow() : m_preferences->window();
     QTRY_VERIFY(window->isVisible());
     constexpr int firstWidth = 840;  // at 100%
     constexpr int frame = 10;
     QVERIFY(qAbs(window->width() - firstWidth * scale / 100) <= frame);
+    // The list has the room for its names, and the page starts beside it.
+    const auto right = [window](const QWidget *of) { return of->mapTo(window, QPoint(of->width(), 0)).x(); };
+    QTRY_VERIFY(window->page(0)->mapTo(window, QPoint()).x() > right(window->sectionList()));
+    QVERIFY(window->sectionList()->width() >= window->sectionList()->minimumWidth());
+    QCOMPARE(right(window->searchField()), right(window->sectionList()));
     QStringList tooWide;
     for (int section = 0; section < window->sectionCount(); ++section) {
-        m_preferences->window()->setCurrentSection(section);
-        if (m_preferences->window()->currentSection() != section)
+        window->setCurrentSection(section);
+        if (window->currentSection() != section)
             continue;  // the header of a group
         QCoreApplication::sendPostedEvents();
         QApplication::processEvents();

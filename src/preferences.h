@@ -22,17 +22,20 @@
 #include <QObject>
 #include <QPointer>
 
+#include <functional>
 #include <vector>
 
 class CSettingsPart;
+class CShortcutsWindow;
 class CSettingsWindow;
 class MainWindow;
 class QSettings;
 
 // --- Version ------------------------------------------------------------
-// preferences.h 0.2.87
+// preferences.h 0.2.96
 
 // --- Version history ----------------------------------------------------
+// v0.2.96: Keyboard Shortcuts is a window of its own
 // v0.2.87: Toolbar Settings opens the page
 // v0.2.76: Comments, inserting, clipboard, On Selection, Paste Special and Read-Only
 // v0.1.66: Export and Import of the settings
@@ -47,7 +50,7 @@ enum class Theme;
 class CThemeEditor;
 
 // Settings › Preferences...: opens the Settings window with Chrono Text's sections, and hands the program's language,
-// theme and UI scaling to its General section. Settings › Theme Editor... opens the Theme Editor.
+// theme and UI scaling to its General section. Settings › Keyboard Shortcuts... and Settings › Theme Editor... open their own windows.
 class Preferences : public QObject, public CGeneralProgram
 {
     Q_OBJECT
@@ -62,6 +65,9 @@ public:
     void openToolbarSettings();
     // The open Settings window; null when none is.
     CSettingsWindow *window() const;
+    // The same for Settings › Keyboard Shortcuts....
+    void openShortcuts();
+    CShortcutsWindow *shortcutsWindow() const;
     // The same for the Theme Editor, which opens at the language of the current tab.
     void openThemeEditor();
     CThemeEditor *themeEditor() const;
@@ -88,17 +94,21 @@ private:
     static Theme themeOf(chrono_text::Theme theme);
     // What Export and Import take along besides the pages.
     void addParts();
-    // An import shows other themes, which an open Theme Editor would hide: it closes, after its question about unsaved changes.
-    bool closeThemeEditor();
-    // The Theme Editor works on the files of the themes: imported ones are saved first, after a question.
-    bool settleImportedThemes();
+    // An import shows other themes and shortcuts, which the windows with unsaved changes in them would hide: they close, after their question.
+    bool closeOtherWindows();
+    // The window works on what Import brought: that is saved first, after a question. False when the user doesn't want to.
+    bool settleImported(const std::vector<const CSettingsPart *> &parts, const QString &question);
+    // The keys to the search field and the sections, and those of the UI scaling, are the user's, and a change counts at once.
+    void giveKeys(CSettingsWindow &window, const std::function<void(int direction)> &stepScale);
 
     MainWindow &m_mainWindow;
     Appearance &m_appearance;
     QSettings &m_settings;
     QPointer<CSettingsWindow> m_window;
+    QPointer<CShortcutsWindow> m_shortcuts;
     QPointer<CThemeEditor> m_themeEditor;
     std::vector<const CSettingsPart *> m_themeParts;  // of the open Settings window
+    const CSettingsPart *m_shortcutsPart = nullptr;
     bool m_resetting = false;
 };
 

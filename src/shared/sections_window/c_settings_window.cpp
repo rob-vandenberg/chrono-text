@@ -38,9 +38,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// c_settings_window.cpp 0.1.67
+// c_settings_window.cpp 0.2.96
 
 // --- Version history ----------------------------------------------------
+// v0.2.96: A window with other settings can be made of it
 // v0.1.67: A message after an export names what it left out
 // v0.1.66: Import and Export
 // v0.1.63: The three buttons are those of CSettingsButtons
@@ -84,7 +85,12 @@ CSettingsFileDialogs standardDialogs()
 } // namespace
 
 CSettingsWindow::CSettingsWindow(const QString &programName, QSettings *settings, QSize firstSize, QWidget *parent)
-    : CSectionsWindow(settings, QStringLiteral("settings-window/place"), firstSize, QSize(smallestContentWidth, 0), parent)
+    : CSettingsWindow(programName, settings, QStringLiteral("settings-window/place"), firstSize, Files::ImportAndExport, parent)
+{
+}
+
+CSettingsWindow::CSettingsWindow(const QString &programName, QSettings *settings, const QString &placeKey, QSize firstSize, Files files, QWidget *parent)
+    : CSectionsWindow(settings, placeKey, firstSize, QSize(smallestContentWidth, 0), parent)
     , m_programName(programName)
     , m_settings(settings)
     , m_dialogs(standardDialogs())
@@ -103,6 +109,7 @@ CSettingsWindow::CSettingsWindow(const QString &programName, QSettings *settings
         button->setAutoDefault(false);
         button->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Fixed);
         listButtons()->addWidget(button, 1);
+        button->setVisible(files == Files::ImportAndExport);
     }
     connect(m_import, &QPushButton::clicked, this, &CSettingsWindow::importSettings);
     connect(m_export, &QPushButton::clicked, this, &CSettingsWindow::exportSettings);
@@ -321,8 +328,7 @@ void CSettingsWindow::closeEvent(QCloseEvent *event)
         event->accept();
         return;
     }
-    CMessageBox ask(CMessageBox::Question, tr("Unsaved changes"), tr("Save the changes you made in Settings?"),
-                    CMessageBox::NoButton, this);
+    CMessageBox ask(CMessageBox::Question, tr("Unsaved changes"), closeQuestion(), CMessageBox::NoButton, this);
     QPushButton *discard = ask.addButton(tr("Discard"), CMessageBox::ResetRole);  // aligned left
     QPushButton *save = ask.addButton(tr("Save"), CMessageBox::AcceptRole);
     QPushButton *cancel = ask.addButton(CMessageBox::Cancel);
@@ -365,9 +371,24 @@ void CSettingsWindow::changeEvent(QEvent *event)
         showTexts();
 }
 
+QString CSettingsWindow::titleText() const
+{
+    return tr("%1 - Settings").arg(m_programName);
+}
+
+QString CSettingsWindow::closeQuestion() const
+{
+    return tr("Save the changes you made in Settings?");
+}
+
+int CSettingsWindow::smallestPageHeight() const
+{
+    return m_sections.front()->sizeHint().height();
+}
+
 void CSettingsWindow::showTexts()
 {
-    setWindowTitle(tr("%1 - Settings").arg(m_programName));
+    setWindowTitle(titleText());
     m_restoreDefaults->setText(tr("Restore Defaults"));
     m_import->setText(tr("Import..."));
     m_export->setText(tr("Export..."));
@@ -393,7 +414,7 @@ QSize CSettingsWindow::smallestContent() const
 {
     QSize smallest = CSectionsWindow::smallestContent();
     if (!m_sections.empty()) {
-        const int height = 2 * CWindowLook::scaledSize(edge) + m_sections.front()->sizeHint().height()
+        const int height = 2 * CWindowLook::scaledSize(edge) + smallestPageHeight()
                            + CWindowLook::scaledSize(aboveButtons) + m_buttons->sizeHint().height();
         smallest.setHeight(std::max(smallest.height(), height));
     }

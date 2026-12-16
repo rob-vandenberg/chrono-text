@@ -32,9 +32,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// c_keyboard_shortcuts_section.cpp 0.1.66
+// c_keyboard_shortcuts_section.cpp 0.2.96
 
 // --- Version history ----------------------------------------------------
+// v0.2.96: Its pages can stand in a window of their own
 // v0.1.66: Import and Export
 // v0.1.53: The button that deletes a row stands in front of its name
 // v0.1.52: A sub-section whose rows the user makes himself
@@ -51,6 +52,8 @@ constexpr int betweenRows = 6;
 constexpr int buttonSide = 24;
 constexpr int deleteIcon = 14;
 constexpr int besideText = 7;
+
+const QString ownPage = QStringLiteral("own");
 
 enum Column { DeleteColumn, NameColumn, KeyColumn, RemoveColumn, AddColumn };
 
@@ -266,6 +269,11 @@ private:
 
 void CKeyboardShortcutsSection::addTo(CSettingsWindow &window, CShortcutProgram &program)
 {
+    addPages(window, program, true);
+}
+
+void CKeyboardShortcutsSection::addPages(CSettingsWindow &window, CShortcutProgram &program, bool hasHeader)
+{
     struct SubSection {
         QString name;
         QStringList ids;
@@ -283,7 +291,7 @@ void CKeyboardShortcutsSection::addTo(CSettingsWindow &window, CShortcutProgram 
         window.addSection(new CKeyboardShortcutsSection(program));
         return;
     }
-    const int parentSection = window.addSection(new CKeyboardShortcutsSection(program, QStringList()));
+    const int parentSection = hasHeader ? window.addSection(new CKeyboardShortcutsSection(program, QStringList())) : -1;
     std::vector<CKeyboardShortcutsSection *> all;
     for (const SubSection &each : division) {
         all.push_back(new CKeyboardShortcutsSection(program, each.ids));
@@ -405,6 +413,16 @@ QString CKeyboardShortcutsSection::title() const
     if (m_kind == Kind::Own)
         return m_program.ownSubSection().name;
     return m_kind == Kind::Whole || m_actions.isEmpty() ? tr("Keyboard shortcuts") : m_actions.first().subSection;
+}
+
+QString CKeyboardShortcutsSection::pageId() const
+{
+    return m_kind == Kind::Own ? ownPage : m_ids.value(0);
+}
+
+bool CKeyboardShortcutsSection::isPage(const QString &id) const
+{
+    return m_kind == Kind::Own ? id == ownPage : m_ids.contains(id);
 }
 
 bool CKeyboardShortcutsSection::hasChanges() const

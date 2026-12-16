@@ -59,9 +59,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_settings_general.cpp 0.1.64
+// test_settings_general.cpp 0.2.96
 
 // --- Version history ----------------------------------------------------
+// v0.2.96: The shortcuts have a window of their own
 // v0.1.64: Delete All Settings names more of what goes
 // v0.1.59: The clearer names in Settings
 // v0.1.58: The factory reset names the themes
@@ -310,8 +311,8 @@ void TestSettingsGeneral::pageUpAndPageDownChangeTheSectionFromEveryField()
             const bool isFirst = section == 0;
             QTest::keyClick(field, isFirst ? Qt::Key_PageDown : Qt::Key_PageUp);
             const bool keepsKeys = qobject_cast<QComboBox *>(field) != nullptr || qobject_cast<QAbstractSpinBox *>(field) != nullptr;
-            // Moving passes over the row of a section that has sub-sections: Appearance, Editing, Window, Files and Keyboard shortcuts.
-            const int above = section - 1 == 2 || section - 1 == 8 || section - 1 == 12 || section - 1 == 15 || section - 1 == 26 ? section - 2 : section - 1;
+            // Moving passes over the row of a section that has sub-sections: Appearance, Editing, Window and Files.
+            const int above = section - 1 == 2 || section - 1 == 8 || section - 1 == 12 || section - 1 == 15 ? section - 2 : section - 1;
             const int expected = keepsKeys ? section : isFirst ? 1 : above;
             QVERIFY2(window->currentSection() == expected, qPrintable(QString("%1 in section %2").arg(field->metaObject()->className()).arg(section)));
             if (!keepsKeys)
@@ -379,7 +380,7 @@ void TestSettingsGeneral::preferencesOpensOneSettingsWindow()
     // At its smallest the General page needs no scroll bar, at every scale, and has no room to spare.
     // The words take the room they need at every scale, also after a larger one. First the window gets its place,
     // which it takes once more right after it is shown.
-    QCoreApplication::processEvents();
+    QTest::qWait(50);
     const int slider = general()->scaleSlider()->width();
     general()->scaleSlider()->setValue(20 + 4);
     QCoreApplication::processEvents();

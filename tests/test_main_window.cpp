@@ -16,9 +16,10 @@
 #include <QtTest>
 
 // --- Version ------------------------------------------------------------
-// test_main_window.cpp 0.2.95
+// test_main_window.cpp 0.2.96
 
 // --- Version history ----------------------------------------------------
+// v0.2.96: Keyboard Shortcuts...
 // v0.2.95: Text Direction is gone
 // v0.2.94: The names of Mark
 // v0.2.91: Print works
@@ -291,7 +292,7 @@ void TestMainWindow::onlyTheWorkingItemsAreEnabled()
                                    // A new tab is Unix (LF), so that item is greyed out.
                                    "Windows (CR LF)", "Macintosh (CR)",
                                    "Begin/End &Select", "Begin/End Select in Column Mode", "Column Mode...",
-                                   "Colum&n Editor...", "&Preferences...", "&Theme Editor...",
+                                   "Colum&n Editor...", "&Preferences...", "&Keyboard Shortcuts...", "&Theme Editor...",
                                    "&Find...", "Find in Fi&les...", "Find &Next", "Find &Previous", "&Replace...",
                                    "&Select and Find Next", "&Select and Find Previous", "Find (&Volatile) Next", "Find (&Volatile) Previous",
                                    "&Incremental Search", "&Go to...", "Go to &Matching Brace", "Select All In-betw&een {} [] or ()",

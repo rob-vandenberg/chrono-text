@@ -47,9 +47,10 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// test_settings_export.cpp 0.1.67
+// test_settings_export.cpp 0.2.96
 
 // --- Version history ----------------------------------------------------
+// v0.2.96: Waits for the layout
 // v0.1.67: A damaged theme is named; room between the buttons
 // v0.1.66: Initial release
 
@@ -239,7 +240,7 @@ void TestSettingsExport::theButtonsAndTheProposedName()
     const auto left = [this](const QWidget *each) { return each->mapTo(window(), QPoint(0, 0)).x(); };
     QVERIFY(left(import) < left(exporting));
     QCOMPARE(left(import), left(window()->sectionList()));
-    QCOMPARE(left(exporting) + exporting->width(), left(window()->sectionList()) + window()->sectionList()->width());
+    QTRY_COMPARE(left(exporting) + exporting->width(), left(window()->sectionList()) + window()->sectionList()->width());
     QCOMPARE(import->mapTo(window(), QPoint(0, 0)).y(), window()->okButton()->mapTo(window(), QPoint(0, 0)).y());
     exported();
     QVERIFY(m_proposed.endsWith("/Chrono Text settings " + QDate::currentDate().toString(Qt::ISODate) + ".json"));

@@ -29,9 +29,10 @@ class CSettingsPart;
 class QPushButton;
 
 // --- Version ------------------------------------------------------------
-// c_settings_window.h 0.1.67
+// c_settings_window.h 0.2.96
 
 // --- Version history ----------------------------------------------------
+// v0.2.96: A window with other settings can be made of it
 // v0.1.67: A message after an export names what it left out
 // v0.1.66: Import and Export
 // v0.1.63: The three buttons are those of CSettingsButtons
@@ -63,6 +64,8 @@ public:
     CSettingsWindow(const QString &programName, QSettings *settings, QSize firstSize, QWidget *parent = nullptr);
 
     int addSection(CSettingsSection *section, int parentSection = -1);
+    // The section that shows now; null while a search finds nothing.
+    CSettingsSection *shownSection() const { return section(currentSection()); }
     CSettingsSection *section(int index) const;
     // Settings without a page, which go along with those of the pages; the window owns the part. Their values are put in use before those of the pages.
     void addPart(CSettingsPart *part);
@@ -86,6 +89,18 @@ public:
     void closeWithoutAsking();
 
 protected:
+    // For a window with a part of the settings of the program: its place has a key of its own, and Import and Export stay away when the files
+    // of the Settings window hold its settings. It calls showTexts() once it is made.
+    enum class Files { ImportAndExport, None };
+    CSettingsWindow(const QString &programName, QSettings *settings, const QString &placeKey, QSize firstSize, Files files, QWidget *parent);
+    // In the language in use.
+    virtual QString titleText() const;
+    virtual QString closeQuestion() const;
+    // That every page keeps in the smallest window, in pixels on the screen.
+    virtual int smallestPageHeight() const;
+    void showTexts();
+    QSettings *settings() const { return m_settings; }
+
     void closeEvent(QCloseEvent *event) override;
     void keyPressEvent(QKeyEvent *event) override;
     void changeEvent(QEvent *event) override;
@@ -93,7 +108,6 @@ protected:
     QSize smallestContent() const override;
 
 private:
-    void showTexts();
     void showApply();
     void showRestoreDefaults();
     // Saves every section; false when one of them could not.

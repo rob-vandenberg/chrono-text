@@ -469,3 +469,7 @@ Mark: a tab in the Find window, five colors for words and selections, jumping to
 ## 0.2.95 (16 December 2026)
 
 A bracket at the caret and its partner light up, with the indent guide between them; a bracket without a partner lights up in the color of an error. In 200 MB typing is as fast as before. The two items for the direction of the text are gone from the View menu.
+
+## 0.2.96 (16 December 2026)
+
+Keyboard Shortcuts is a window of its own, opened from the Settings menu between Preferences and the Theme Editor. All keys and custom texts stay as they were. Both windows can be open together, and each searches, saves and asks for itself. The list of sections is now exactly as wide as Import and Export below it when those need more room.

@@ -35,14 +35,15 @@
 #include "settings_pages/languages_page.h"
 #include "settings_pages/printing_page.h"
 #include "settings_pages/search_page.h"
+#include "settings_pages/shortcuts_part.h"
 #include "settings_pages/toolbar_and_menus_page.h"
 #include "settings_pages/themes_part.h"
 #include "settings_pages/window_pages.h"
 #include "shared/program_restart/c_program_restart.h"
 #include "shared/sections_window/c_search_field.h"
 #include "shared/sections_window/c_settings_window.h"
-#include "shared/sections_window/pages/c_keyboard_shortcuts_section.h"
 #include "shared/sections_window/pages/c_localization_section.h"
+#include "shared/sections_window/pages/c_shortcuts_window.h"
 #include "theme_editor/c_theme_editor.h"
 
 #include <QApplication>
@@ -56,9 +57,10 @@
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// preferences.cpp 0.2.91
+// preferences.cpp 0.2.96
 
 // --- Version history ----------------------------------------------------
+// v0.2.96: Keyboard Shortcuts is a window of its own
 // v0.2.91: Printing works
 // v0.2.87: Toolbar Settings opens the page
 // v0.2.79: Auto-Completion works
@@ -103,6 +105,17 @@ SearchOptions choicesOf(SearchOptions options)
     return options;
 }
 
+constexpr QSize firstSize(840, 600);  // of the windows with sections
+
+// Opens the window, or brings the open one to the front.
+void bringForward(QWidget *window)
+{
+    window->setWindowState(window->windowState() & ~Qt::WindowMinimized);
+    window->show();
+    window->raise();
+    window->activateWindow();
+}
+
 } // namespace
 
 Preferences::Preferences(MainWindow &mainWindow, Appearance &appearance, QSettings &settings)
@@ -112,6 +125,7 @@ Preferences::Preferences(MainWindow &mainWindow, Appearance &appearance, QSettin
     , m_settings(settings)
 {
     connect(&m_mainWindow, &MainWindow::preferencesAsked, this, &Preferences::open);
+    connect(&m_mainWindow, &MainWindow::keyboardShortcutsAsked, this, &Preferences::openShortcuts);
     connect(&m_mainWindow, &MainWindow::toolbarSettingsAsked, this, &Preferences::openToolbarSettings);
     connect(&m_mainWindow, &MainWindow::searchEngineAsked, this, &Preferences::openSearchEngine);
     connect(&m_mainWindow, &MainWindow::themeEditorAsked, this, &Preferences::openThemeEditor);
@@ -121,7 +135,7 @@ Preferences::Preferences(MainWindow &mainWindow, Appearance &appearance, QSettin
 void Preferences::openThemeEditor()
 {
     if (m_themeEditor == nullptr) {
-        if (!settleImportedThemes())
+        if (!settleImported(m_themeParts, tr("You imported settings that are not saved yet. Save them before the Theme Editor opens?")))
             return;
         TextStyler &styler = *m_mainWindow.textStyler();
         m_themeEditor = new CThemeEditor(styler, m_settings, &m_mainWindow);
@@ -133,26 +147,22 @@ void Preferences::openThemeEditor()
         connect(&commands, &KeyboardCommands::keysChanged, m_themeEditor, takeKeys);
         takeKeys();
     }
-    m_themeEditor->setWindowState(m_themeEditor->windowState() & ~Qt::WindowMinimized);
-    m_themeEditor->show();
-    m_themeEditor->raise();
-    m_themeEditor->activateWindow();
+    bringForward(m_themeEditor);
 }
 
-bool Preferences::closeThemeEditor()
+bool Preferences::closeOtherWindows()
 {
-    return m_themeEditor == nullptr || m_themeEditor->close();
+    return (m_shortcuts == nullptr || m_shortcuts->close()) && (m_themeEditor == nullptr || m_themeEditor->close());
 }
 
-bool Preferences::settleImportedThemes()
+bool Preferences::settleImported(const std::vector<const CSettingsPart *> &parts, const QString &question)
 {
-    const auto isWaiting = [this] {
-        return m_window != nullptr && std::any_of(m_themeParts.begin(), m_themeParts.end(), [](const CSettingsPart *part) { return part->hasChanges(); });
+    const auto isWaiting = [this, &parts] {
+        return m_window != nullptr && std::any_of(parts.begin(), parts.end(), [](const CSettingsPart *part) { return part->hasChanges(); });
     };
     if (!isWaiting())
         return true;
-    CMessageBox ask(CMessageBox::Question, tr("Imported settings"),
-                    tr("You imported settings that are not saved yet. Save them before the Theme Editor opens?"), CMessageBox::NoButton, m_window);
+    CMessageBox ask(CMessageBox::Question, tr("Imported settings"), question, CMessageBox::NoButton, m_window);
     QPushButton *save = ask.addButton(tr("Save"), CMessageBox::AcceptRole);
     QPushButton *cancel = ask.addButton(CMessageBox::Cancel);
     ask.setDefaultButton(cancel);
@@ -183,6 +193,9 @@ void Preferences::addParts()
     m_themeParts = {themes, allStyles};
     m_window->addPart(themes);
     m_window->addPart(allStyles);
+    auto *shortcuts = new ShortcutsPart(m_mainWindow.keyboardCommands());
+    m_shortcutsPart = shortcuts;
+    m_window->addPart(shortcuts);
     m_window->addPart(new KeptPart<ColumnChoices>(m_settings, {.kept = keptColumnChoices, .keep = keepColumnChoices, .show = {}, .shown = {}}));
     // The choices in the Find window, without the texts: those are the last search.
     using FindChoices = std::pair<SearchOptions, WindowTransparency>;
@@ -203,13 +216,50 @@ void Preferences::addParts()
         },
         .shown = [bar = m_mainWindow.incrementalSearch()->bar()] { return bar->options(); },
     }));
-    m_window->setMayImport([this] { return closeThemeEditor(); });
+    m_window->setMayImport([this] { return closeOtherWindows(); });
+}
+
+void Preferences::giveKeys(CSettingsWindow &window, const std::function<void(int)> &stepScale)
+{
+    const auto scaleKey = [&window, &stepScale](int direction) {
+        auto *shortcut = new QShortcut(&window);
+        connect(shortcut, &QShortcut::activated, &window, [stepScale, direction] { stepScale(direction); });
+        return shortcut;
+    };
+    KeyboardCommands &commands = m_mainWindow.keyboardCommands();
+    const auto takeKeys = [&window, &commands, larger = scaleKey(1), smaller = scaleKey(-1), standard = scaleKey(0)] {
+        window.setKeys(commands.settingsWindowKeys());
+        const KeyboardCommands::ScaleKeys scaling = commands.settingsWindowScaleKeys();
+        larger->setKeys(scaling.larger);
+        smaller->setKeys(scaling.smaller);
+        standard->setKeys(scaling.standard);
+    };
+    connect(&commands, &KeyboardCommands::keysChanged, &window, takeKeys);
+    takeKeys();
+}
+
+void Preferences::openShortcuts()
+{
+    if (m_shortcuts == nullptr) {
+        if (!settleImported({m_shortcutsPart}, tr("You imported settings that are not saved yet. Save them before Keyboard Shortcuts opens?")))
+            return;
+        KeyboardCommands &commands = m_mainWindow.keyboardCommands();
+        m_shortcuts = new CShortcutsWindow(QStringLiteral("Chrono Text"), &m_settings, commands, firstSize, &m_mainWindow);
+        m_shortcuts->setAttribute(Qt::WA_DeleteOnClose);
+        // It has no setting for the scaling, so a key there counts for good, as in the main window.
+        giveKeys(*m_shortcuts, [&commands](int direction) { commands.stepScale(direction); });
+    }
+    bringForward(m_shortcuts);
+}
+
+CShortcutsWindow *Preferences::shortcutsWindow() const
+{
+    return m_shortcuts;
 }
 
 void Preferences::open()
 {
     if (m_window == nullptr) {
-        constexpr QSize firstSize(840, 600);
         m_window = new CSettingsWindow(QStringLiteral("Chrono Text"), &m_settings, firstSize, &m_mainWindow);
         m_window->setAttribute(Qt::WA_DeleteOnClose);
         addParts();
@@ -227,28 +277,9 @@ void Preferences::open()
         m_window->addSection(new SearchPage(*m_mainWindow.finder(), m_settings));
         m_window->addSection(new LanguagesPage(m_mainWindow, m_settings));
         m_window->addSection(new PrintingPage(*m_mainWindow.printCommands(), m_settings));
-        KeyboardCommands &commands = m_mainWindow.keyboardCommands();
-        CKeyboardShortcutsSection::addTo(*m_window, commands);
-        // A key changed there works in this window at once.
-        const auto scaleKey = [window = m_window.data(), general](int direction) {
-            auto *shortcut = new QShortcut(window);
-            connect(shortcut, &QShortcut::activated, general, [general, direction] { general->stepScale(direction); });
-            return shortcut;
-        };
-        const auto takeKeys = [window = m_window.data(), &commands, larger = scaleKey(1), smaller = scaleKey(-1), standard = scaleKey(0)] {
-            window->setKeys(commands.settingsWindowKeys());
-            const KeyboardCommands::ScaleKeys scaling = commands.settingsWindowScaleKeys();
-            larger->setKeys(scaling.larger);
-            smaller->setKeys(scaling.smaller);
-            standard->setKeys(scaling.standard);
-        };
-        connect(&commands, &KeyboardCommands::keysChanged, m_window, takeKeys);
-        takeKeys();
+        giveKeys(*m_window, [general](int direction) { general->stepScale(direction); });
     }
-    m_window->setWindowState(m_window->windowState() & ~Qt::WindowMinimized);
-    m_window->show();
-    m_window->raise();
-    m_window->activateWindow();
+    bringForward(m_window);
 }
 
 void Preferences::openToolbarSettings()
@@ -370,6 +401,8 @@ QString Preferences::factoryResetText() const
 
 void Preferences::factoryReset()
 {
+    if (m_shortcuts != nullptr && m_shortcuts->hasChanges() && !m_shortcuts->close())
+        return;
     // The changes to a shipped theme go anyway; a theme of the user's own stays, so its changes are asked about.
     if (m_themeEditor != nullptr && !ThemeChanges::hasDefault(m_themeEditor->edited().name()) && !m_themeEditor->settleChanges())
         return;
@@ -382,6 +415,8 @@ void Preferences::factoryReset()
         return;
     if (m_window != nullptr)
         m_window->closeWithoutAsking();
+    if (m_shortcuts != nullptr)
+        m_shortcuts->closeWithoutAsking();
     if (m_themeEditor != nullptr)
         m_themeEditor->closeWithoutAsking();
     CProgramRestart::ask(QStringList(m_settings.fileName()) + text_themes::changedShipped());
@@ -390,10 +425,10 @@ void Preferences::factoryReset()
 
 bool Preferences::eventFilter(QObject *watched, QEvent *event)
 {
-    // Leaving the program with unsaved changes in the Settings window or the Theme Editor asks about them first, as closing
+    // Leaving the program with unsaved changes in the Settings window, Keyboard Shortcuts or the Theme Editor asks about them first, as closing
     // it does.
     if (watched == &m_mainWindow && event->type() == QEvent::Close && !m_resetting) {
-        for (QWidget *window : {static_cast<QWidget *>(m_window.data()), static_cast<QWidget *>(m_themeEditor.data())}) {
+        for (QWidget *window : {static_cast<QWidget *>(m_window.data()), static_cast<QWidget *>(m_shortcuts.data()), static_cast<QWidget *>(m_themeEditor.data())}) {
             if (window != nullptr && !window->close()) {
                 event->ignore();
                 return true;

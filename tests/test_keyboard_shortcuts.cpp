@@ -39,9 +39,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_keyboard_shortcuts.cpp 0.2.94
+// test_keyboard_shortcuts.cpp 0.2.96
 
 // --- Version history ----------------------------------------------------
+// v0.2.96: The shortcuts have a window of their own
 // v0.2.94: Mark
 // v0.2.83: F8 is Focus on Another View now
 // v0.2.82: Another free key: Ctrl+Num+7 chooses the 7th tab
@@ -181,7 +182,7 @@ void TestKeyboardShortcuts::everyWorkingCommandIsInTheListOnce()
             subSections << action.subSection;
     }
     QCOMPARE(subSections, QStringList({"File", "Edit", "Search", "View", "Encoding", "Language", "Text area", "Settings", "Other", "Custom"}));
-    QCOMPARE(groups, QStringList({"File", "Edit", "Search", "View", "Encoding", "Language", "Text area", "Settings menu", "Settings window", "Help", "User-interface scaling", "Custom"}));
+    QCOMPARE(groups, QStringList({"File", "Edit", "Search", "View", "Encoding", "Language", "Text area", "Settings menu", "Settings windows", "Help", "User-interface scaling", "Custom"}));
     QCOMPARE(names.value(save), QString("Save"));
     QCOMPARE(names.value("Edit/Convert Case to/UPPERCASE"), QString::fromUtf8("Convert Case to › UPPERCASE"));
     QCOMPARE(names.value(duplicate), QString("Duplicate the selection or the line"));

@@ -33,9 +33,10 @@
 #include <tuple>
 
 // --- Version ------------------------------------------------------------
-// keyboard_commands.cpp 0.1.66
+// keyboard_commands.cpp 0.2.96
 
 // --- Version history ----------------------------------------------------
+// v0.2.96: The keys of the Settings window work in the window Keyboard Shortcuts too
 // v0.1.66: Import and Export
 // v0.1.59: The group User-interface scaling
 // v0.1.53: Add Shortcut
@@ -66,6 +67,9 @@ enum OtherPlace { TextAreaPlace = 6, SettingsPlace, RemainingPlace, CustomPlace 
 const QString settingsMenuName = QStringLiteral("Settings");
 const QString customGroup = QStringLiteral("Custom text/");
 const QString scalingGroup = QStringLiteral("UI scaling/");
+const QString largerScale = QStringLiteral("Larger");
+const QString smallerScale = QStringLiteral("Smaller");
+const QString standardScale = QStringLiteral("Back to 100%");
 const QString searchSettings = QStringLiteral("Settings window/Search settings");
 const QString previousSection = QStringLiteral("Settings window/Previous section");
 const QString nextSection = QStringLiteral("Settings window/Next section");
@@ -205,7 +209,7 @@ QList<CShortcutProgram::Action> KeyboardCommands::actions() const
     QList<Action> all;
     for (const Entry &entry : m_entries) {
         if (!entry.isInMainWindow) {
-            all.append({entry.id, tr("Settings window"), tr(entry.name), tr("Settings")});
+            all.append({entry.id, tr("Settings windows"), tr(entry.name), tr("Settings")});
             continue;
         }
         if (entry.place == CustomPlace) {
@@ -373,7 +377,14 @@ KeyboardCommands::ScaleKeys KeyboardCommands::settingsWindowScaleKeys() const
         found.removeIf([](const QKeySequence &key) { return CSectionKeys::isReserved(key); });
         return found;
     };
-    return {usable(QStringLiteral("Larger")), usable(QStringLiteral("Smaller")), usable(QStringLiteral("Back to 100%"))};
+    return {usable(largerScale), usable(smallerScale), usable(standardScale)};
+}
+
+void KeyboardCommands::stepScale(int direction) const
+{
+    const Entry *entry = find(scalingGroup + (direction == 0 ? standardScale : direction > 0 ? largerScale : smallerScale));
+    if (entry != nullptr && entry->action != nullptr)
+        entry->action->trigger();
 }
 
 bool KeyboardCommands::isUsedInMainWindow(const QKeySequence &key) const

@@ -137,12 +137,12 @@ msgctxt "CKeyQuestion|"
 msgid "The %1 key is reserved and cannot be assigned."
 msgstr ""
 
-#: ../src/shared/sections_window/pages/c_keyboard_shortcuts_section.cpp:407
+#: ../src/shared/sections_window/pages/c_keyboard_shortcuts_section.cpp:415
 msgctxt "CKeyboardShortcutsSection|"
 msgid "Keyboard shortcuts"
 msgstr ""
 
-#: ../src/shared/sections_window/pages/c_keyboard_shortcuts_section.cpp:608
+#: ../src/shared/sections_window/pages/c_keyboard_shortcuts_section.cpp:626
 msgctxt "CKeyboardShortcutsSection|"
 msgid "no key"
 msgstr ""
@@ -324,7 +324,7 @@ msgctxt "CSearchField|"
 msgid "Search..."
 msgstr ""
 
-#: ../src/shared/sections_window/c_sections_window.cpp:582
+#: ../src/shared/sections_window/c_sections_window.cpp:586
 msgctxt "CSectionsWindow|"
 msgid "Nothing found"
 msgstr ""
@@ -344,52 +344,52 @@ msgctxt "CSettingsButtons|"
 msgid "Cancel"
 msgstr ""
 
-#: ../src/shared/sections_window/c_settings_window.cpp:64
+#: ../src/shared/sections_window/c_settings_window.cpp:65
 msgctxt "CSettingsWindow|"
 msgid "Settings (*.json)"
 msgstr ""
 
-#: ../src/shared/sections_window/c_settings_window.cpp:64
+#: ../src/shared/sections_window/c_settings_window.cpp:65
 msgctxt "CSettingsWindow|"
 msgid "All files (*)"
 msgstr ""
 
-#: ../src/shared/sections_window/c_settings_window.cpp:71
-#: ../src/shared/sections_window/c_settings_window.cpp:267
+#: ../src/shared/sections_window/c_settings_window.cpp:72
+#: ../src/shared/sections_window/c_settings_window.cpp:274
 msgctxt "CSettingsWindow|"
 msgid "Import Settings"
 msgstr ""
 
-#: ../src/shared/sections_window/c_settings_window.cpp:74
-#: ../src/shared/sections_window/c_settings_window.cpp:249
-#: ../src/shared/sections_window/c_settings_window.cpp:257
+#: ../src/shared/sections_window/c_settings_window.cpp:75
+#: ../src/shared/sections_window/c_settings_window.cpp:256
+#: ../src/shared/sections_window/c_settings_window.cpp:264
 msgctxt "CSettingsWindow|"
 msgid "Export Settings"
 msgstr ""
 
-#: ../src/shared/sections_window/c_settings_window.cpp:201
+#: ../src/shared/sections_window/c_settings_window.cpp:208
 msgctxt "CSettingsWindow|"
 msgid "Restore defaults"
 msgstr ""
 
-#: ../src/shared/sections_window/c_settings_window.cpp:201
+#: ../src/shared/sections_window/c_settings_window.cpp:208
 msgctxt "CSettingsWindow|"
 msgid "Restore the default values on this page?"
 msgstr ""
 
-#: ../src/shared/sections_window/c_settings_window.cpp:203
-#: ../src/shared/sections_window/c_settings_window.cpp:371
+#: ../src/shared/sections_window/c_settings_window.cpp:210
+#: ../src/shared/sections_window/c_settings_window.cpp:392
 msgctxt "CSettingsWindow|"
 msgid "Restore Defaults"
 msgstr ""
 
-#: ../src/shared/sections_window/c_settings_window.cpp:241
+#: ../src/shared/sections_window/c_settings_window.cpp:248
 #, qt-format
 msgctxt "CSettingsWindow|the name of a file: program and date"
 msgid "%1 settings %2"
 msgstr ""
 
-#: ../src/shared/sections_window/c_settings_window.cpp:249
+#: ../src/shared/sections_window/c_settings_window.cpp:256
 #, qt-format
 msgctxt "CSettingsWindow|"
 msgid ""
@@ -398,7 +398,7 @@ msgid ""
 "%1"
 msgstr ""
 
-#: ../src/shared/sections_window/c_settings_window.cpp:272
+#: ../src/shared/sections_window/c_settings_window.cpp:279
 #, qt-format
 msgctxt "CSettingsWindow|"
 msgid ""
@@ -407,7 +407,7 @@ msgid ""
 "%1"
 msgstr ""
 
-#: ../src/shared/sections_window/c_settings_window.cpp:275
+#: ../src/shared/sections_window/c_settings_window.cpp:282
 #, qt-format
 msgctxt "CSettingsWindow|"
 msgid ""
@@ -416,7 +416,7 @@ msgid ""
 "%2"
 msgstr ""
 
-#: ../src/shared/sections_window/c_settings_window.cpp:278
+#: ../src/shared/sections_window/c_settings_window.cpp:285
 #, qt-format
 msgctxt "CSettingsWindow|"
 msgid ""
@@ -425,7 +425,7 @@ msgid ""
 "%3"
 msgstr ""
 
-#: ../src/shared/sections_window/c_settings_window.cpp:298
+#: ../src/shared/sections_window/c_settings_window.cpp:305
 #, qt-format
 msgctxt "CSettingsWindow|"
 msgid ""
@@ -433,50 +433,60 @@ msgid ""
 "isn't allowed."
 msgstr ""
 
-#: ../src/shared/sections_window/c_settings_window.cpp:324
+#: ../src/shared/sections_window/c_settings_window.cpp:331
 msgctxt "CSettingsWindow|"
 msgid "Unsaved changes"
 msgstr ""
 
-#: ../src/shared/sections_window/c_settings_window.cpp:324
+#: ../src/shared/sections_window/c_settings_window.cpp:381
 msgctxt "CSettingsWindow|"
 msgid "Save the changes you made in Settings?"
 msgstr ""
 
-#: ../src/shared/sections_window/c_settings_window.cpp:326
+#: ../src/shared/sections_window/c_settings_window.cpp:332
 msgctxt "CSettingsWindow|"
 msgid "Discard"
 msgstr ""
 
-#: ../src/shared/sections_window/c_settings_window.cpp:327
+#: ../src/shared/sections_window/c_settings_window.cpp:333
 msgctxt "CSettingsWindow|"
 msgid "Save"
 msgstr ""
 
-#: ../src/shared/sections_window/c_settings_window.cpp:370
+#: ../src/shared/sections_window/c_settings_window.cpp:376
 #, qt-format
 msgctxt "CSettingsWindow|"
 msgid "%1 - Settings"
 msgstr ""
 
-#: ../src/shared/sections_window/c_settings_window.cpp:372
+#: ../src/shared/sections_window/c_settings_window.cpp:393
 msgctxt "CSettingsWindow|"
 msgid "Import..."
 msgstr ""
 
-#: ../src/shared/sections_window/c_settings_window.cpp:373
+#: ../src/shared/sections_window/c_settings_window.cpp:394
 msgctxt "CSettingsWindow|"
 msgid "Export..."
 msgstr ""
 
-#: ../src/shared/sections_window/c_settings_window.cpp:374
+#: ../src/shared/sections_window/c_settings_window.cpp:395
 msgctxt "CSettingsWindow|"
 msgid "Import all settings from a file"
 msgstr ""
 
-#: ../src/shared/sections_window/c_settings_window.cpp:375
+#: ../src/shared/sections_window/c_settings_window.cpp:396
 msgctxt "CSettingsWindow|"
 msgid "Export all settings to a file"
+msgstr ""
+
+#: ../src/shared/sections_window/pages/c_shortcuts_window.cpp:65
+msgctxt "CShortcutsWindow|"
+msgid "Keyboard Shortcuts"
+msgstr ""
+
+#: ../src/shared/sections_window/pages/c_shortcuts_window.cpp:70
+msgctxt "CShortcutsWindow|"
+msgid "Save the changes you made in Keyboard Shortcuts?"
 msgstr ""
 
 #: ../src/documents/column_numbers.cpp:78
@@ -691,18 +701,18 @@ msgid ""
 "Can't insert this text: the encoding %1 doesn't have the character \"%2\"."
 msgstr ""
 
-#: ../src/main_window.cpp:886
+#: ../src/main_window.cpp:890
 #, qt-format
 msgctxt "MainWindow|"
 msgid "Line %1 has no number. Nothing was sorted."
 msgstr ""
 
-#: ../src/main_window.cpp:899
+#: ../src/main_window.cpp:903
 msgctxt "MainWindow|"
 msgid "Clear Change History"
 msgstr ""
 
-#: ../src/main_window.cpp:900
+#: ../src/main_window.cpp:904
 msgctxt "MainWindow|"
 msgid ""
 "The marks of changed lines go, and Undo can't go back any more. The text "
@@ -3123,17 +3133,22 @@ msgctxt "Menu|"
 msgid "User-Defined"
 msgstr ""
 
-#: ../src/menus/settings_menu.cpp:13
+#: ../src/menus/settings_menu.cpp:14
 msgctxt "Menu|"
 msgid "Se&ttings"
 msgstr ""
 
-#: ../src/menus/settings_menu.cpp:14
+#: ../src/menus/settings_menu.cpp:15
 msgctxt "Menu|"
 msgid "&Preferences..."
 msgstr ""
 
-#: ../src/menus/settings_menu.cpp:15
+#: ../src/menus/settings_menu.cpp:16
+msgctxt "Menu|"
+msgid "&Keyboard Shortcuts..."
+msgstr ""
+
+#: ../src/menus/settings_menu.cpp:17
 msgctxt "Menu|"
 msgid "&Theme Editor..."
 msgstr ""
@@ -12131,72 +12146,72 @@ msgctxt "chrono_text::IncrementalSearch|"
 msgid "Phrase not found"
 msgstr ""
 
-#: ../src/keyboard_commands.cpp:136
+#: ../src/keyboard_commands.cpp:140
 msgctxt "chrono_text::KeyboardCommands|"
 msgid "Search settings"
 msgstr ""
 
-#: ../src/keyboard_commands.cpp:137
+#: ../src/keyboard_commands.cpp:141
 msgctxt "chrono_text::KeyboardCommands|"
 msgid "Previous section"
 msgstr ""
 
-#: ../src/keyboard_commands.cpp:138
+#: ../src/keyboard_commands.cpp:142
 msgctxt "chrono_text::KeyboardCommands|"
 msgid "Next section"
 msgstr ""
 
-#: ../src/keyboard_commands.cpp:208
-msgctxt "chrono_text::KeyboardCommands|"
-msgid "Settings window"
-msgstr ""
-
-#: ../src/keyboard_commands.cpp:208 ../src/keyboard_commands.cpp:229
+#: ../src/keyboard_commands.cpp:212 ../src/keyboard_commands.cpp:233
 msgctxt "chrono_text::KeyboardCommands|"
 msgid "Settings"
 msgstr ""
 
-#: ../src/keyboard_commands.cpp:213 ../src/keyboard_commands.cpp:312
+#: ../src/keyboard_commands.cpp:212
+msgctxt "chrono_text::KeyboardCommands|"
+msgid "Settings windows"
+msgstr ""
+
+#: ../src/keyboard_commands.cpp:217 ../src/keyboard_commands.cpp:316
 msgctxt "chrono_text::KeyboardCommands|"
 msgid "Custom"
 msgstr ""
 
-#: ../src/keyboard_commands.cpp:218 ../src/keyboard_commands.cpp:231
+#: ../src/keyboard_commands.cpp:222 ../src/keyboard_commands.cpp:235
 msgctxt "chrono_text::KeyboardCommands|"
 msgid "Other"
 msgstr ""
 
-#: ../src/keyboard_commands.cpp:218
+#: ../src/keyboard_commands.cpp:222
 msgctxt "chrono_text::KeyboardCommands|"
 msgid "User-interface scaling"
 msgstr ""
 
-#: ../src/keyboard_commands.cpp:219
+#: ../src/keyboard_commands.cpp:223
 msgctxt "chrono_text::KeyboardCommands|"
 msgid "Text area"
 msgstr ""
 
-#: ../src/keyboard_commands.cpp:229
+#: ../src/keyboard_commands.cpp:233
 msgctxt "chrono_text::KeyboardCommands|"
 msgid "Settings menu"
 msgstr ""
 
-#: ../src/keyboard_commands.cpp:312
+#: ../src/keyboard_commands.cpp:316
 msgctxt "chrono_text::KeyboardCommands|"
 msgid "Add Shortcut"
 msgstr ""
 
-#: ../src/keyboard_commands.cpp:312
+#: ../src/keyboard_commands.cpp:316
 msgctxt "chrono_text::KeyboardCommands|"
 msgid "Custom text"
 msgstr ""
 
-#: ../src/keyboard_commands.cpp:312
+#: ../src/keyboard_commands.cpp:316
 msgctxt "chrono_text::KeyboardCommands|"
 msgid "Change this text"
 msgstr ""
 
-#: ../src/keyboard_commands.cpp:312
+#: ../src/keyboard_commands.cpp:316
 msgctxt "chrono_text::KeyboardCommands|"
 msgid "Delete this text"
 msgstr ""
@@ -12279,29 +12294,29 @@ msgctxt "chrono_text::ParameterBox|"
 msgid "%1 of %2"
 msgstr ""
 
-#: ../src/preferences.cpp:154
+#: ../src/preferences.cpp:165
 msgctxt "chrono_text::Preferences|"
 msgid "Imported settings"
 msgstr ""
 
-#: ../src/preferences.cpp:155
+#: ../src/preferences.cpp:138
 msgctxt "chrono_text::Preferences|"
 msgid ""
 "You imported settings that are not saved yet. Save them before the Theme "
 "Editor opens?"
 msgstr ""
 
-#: ../src/preferences.cpp:156
+#: ../src/preferences.cpp:166
 msgctxt "chrono_text::Preferences|"
 msgid "Save"
 msgstr ""
 
-#: ../src/preferences.cpp:176
+#: ../src/preferences.cpp:186
 msgctxt "chrono_text::Preferences|"
 msgid "Import Settings"
 msgstr ""
 
-#: ../src/preferences.cpp:177
+#: ../src/preferences.cpp:187
 #, qt-format
 msgctxt "chrono_text::Preferences|"
 msgid ""
@@ -12311,7 +12326,14 @@ msgid ""
 "%1"
 msgstr ""
 
-#: ../src/preferences.cpp:366
+#: ../src/preferences.cpp:244
+msgctxt "chrono_text::Preferences|"
+msgid ""
+"You imported settings that are not saved yet. Save them before Keyboard "
+"Shortcuts opens?"
+msgstr ""
+
+#: ../src/preferences.cpp:397
 msgctxt "chrono_text::Preferences|"
 msgid ""
 "Every setting will be deleted, your keyboard shortcuts, custom texts, own "

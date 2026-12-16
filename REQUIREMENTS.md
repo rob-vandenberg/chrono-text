@@ -384,7 +384,7 @@ to 4), and the owner's decisions.
    6. In a group with labelled fields under one another the labels stand at the left and the fields start at the same
       place, whatever the language of the program (the owner, decision 77).
    7. The mouse wheel scrolls the page; it changes a number or a list only when that has the keyboard.
-   8. Settings › Theme Editor... (right below Preferences..., no default key) opens a window of its own in which themes are changed; on the page Theme one is only
+   8. Settings › Theme Editor... (the last of the menu, no default key) opens a window of its own in which themes are changed; on the page Theme one is only
       chosen (the owner, 15 December 2026). Someone who never heard of styles can use it: click what you see, choose a color.
       1. It stays above the main window, which stays usable, and keeps its size and place. Right of the search field, level with it and always in view, stand "Theme:",
          the list of every theme with "(in use now)" behind the one in use, with which it starts, and three small buttons with hints: New (+), Rename (pencil) and
@@ -436,23 +436,28 @@ to 4), and the owner's decisions.
       15. "Export..." writes the theme as the window shows it, with the changes that are not saved yet, to a file. A damaged theme can't be exported or saved as new.
       16. A theme that comes or goes is at once in the lists of the page Theme and of this window.
       17. Grey in the list: global styles of later steps (marks, the other colors of tabs and the like). "Search result" comes with Find in Files.
-8. Keyboard shortcuts: every working command with its keys, in the sub-sections File, Edit, Search, View, Encoding,
-   Language (the commands of that menu), Text area, Settings, Other and Custom (see Custom texts). A sub-section without
+8. Settings › Keyboard Shortcuts... (right below Preferences..., no default key) opens a window of its own, "Keyboard Shortcuts", made as the Settings window (decision 137):
+   search field, sections, page, Restore Defaults, OK, Cancel and Apply, above the main window and usable beside it. Its size and place are its own. It opens at the page
+   that was open last, the first time at File. It can be open together with Preferences: each has its own search, its own Apply and its own question ("Save the changes you made in
+   Keyboard Shortcuts?"), also when the program is left. Preferences has no shortcuts. Delete All Settings asks about unsaved changes in this window first.
+   It has every working command with its keys, in the sections File, Edit, Search, View, Encoding,
+   Language (the commands of that menu), Text area, Settings, Other and Custom (see Custom texts). A section without
    commands is left out, except Custom.
-   Settings has the groups "Settings menu" and "Settings window" (Search settings: F3 and Ctrl+F; Previous section:
+   Settings has the groups "Settings menu" and "Settings windows" (Search settings: F3 and Ctrl+F; Previous section:
    PgUp; Next section: PgDn); Other has the menu Help, the UI scaling and every later menu without a sub-section. Only a
-   sub-section with more groups has headings. × removes a key at once; + asks for a key and adds it (Esc cancels, so
+   section with more groups has headings. × removes a key at once; + asks for a key and adds it (Esc cancels, so
    Esc is never assigned). The menu shows a command's first key. Every change works at once.
-   1. The commands of the group "Settings window" work only there, those of the UI scaling there and in the main window,
-      all others only in the main window: a key may stand in both. Two commands of the same window never share a key. A key in use there, in whichever sub-section, is given
+   1. The commands of the group "Settings windows" work only in Preferences, Keyboard Shortcuts and the Theme Editor, a change at once in each that is open. Those of the UI scaling work in
+      Preferences, in Keyboard Shortcuts (kept at once there, as in the main window) and in the main window,
+      all others only in the main window: a key may stand in both. Two commands of the same window never share a key. A key in use there, in whichever section, is given
       to another command only after the question "This key has already been assigned"; Cancel is its default.
-   2. Reserved: keys that type text, and Alt with the underlined letter of a menu. For the group "Settings window" and the
-      UI scaling: the keys that window and its fields need (Esc, Enter, Tab, Space, the arrows, Home, End, Del and Backspace, also with
+   2. Reserved: keys that type text, and Alt with the underlined letter of a menu. For the group "Settings windows" and the
+      UI scaling: the keys those windows and their fields need (Esc, Enter, Tab, Space, the arrows, Home, End, Del and Backspace, also with
       Shift, Ctrl or Alt; F4; what edits a text field, such as Ctrl+C) and keys that type text. Such a key given to the
       UI scaling before works in the main window only.
    3. Undo, Redo, Delete and Select All are one command each, with the keys of the menu and of the text area.
    4. Only keys that differ from the default are kept. A default never takes a key the user gave to another command.
-   5. Restore Defaults works on the open sub-section. For each default key that a command in another sub-section has now
+   5. Restore Defaults works on the open section. For each default key that a command in another section has now
       it asks the question of 8.1 first; Cancel leaves only that key there.
 9. A search field stands at the top left of the window, above the sidebar and as wide as it, always visible. The page of
    a section, and "Nothing found", start level with its top. While
@@ -462,8 +467,8 @@ to 4), and the owner's decisions.
    labels, buttons, round buttons, tick boxes and the items of dropdowns and lists, in the language shown and whatever the case,
    not what the user typed in a field, the examples or the percentage. Matching words get a coloured background, a
    dropdown or list with a matching item a coloured outline. Grey settings are found too, and the pages of Text area and Editing also by the
-   names of the reference program's pages that hold their settings. In Keyboard shortcuts a command is found by its name and by any of
-   its keys; a command with exactly the typed key is scrolled into view first. Without a match the page is empty with
+   names of the reference program's pages that hold their settings. The window Keyboard Shortcuts has the same field: a command is found by its name and by any of
+   its keys, a custom text by its text; a command with exactly the typed key is scrolled into view first. Without a match the page is empty with
    the grey text "Nothing found", and Restore Defaults is grey. Emptying the field brings every section back; the open
    one stays open. Searching changes no setting and loses no unsaved change. Esc empties the field; in an empty field
    it is Cancel.
@@ -479,7 +484,7 @@ to 4), and the owner's decisions.
       in the main window, they keep the new scale at once.
    7. Tab goes from the search field to the sidebar, the fields of the open section as they stand on the screen, and the
       buttons at the bottom; Shift+Tab goes back.
-11. Editing, between Text area and Keyboard shortcuts: what typing, selecting and copying do. Its sub-sections are Typing
+11. Editing, after Text area: what typing, selecting and copying do. Its sub-sections are Typing
    and selecting, Indentation and Auto-Completion; Editing itself has no page. The rules of item 7 for grey and indented settings,
    labelled fields and the mouse wheel hold here too. A change works in every open tab at once and never changes a text.
    1. Typing and selecting. Ctrl+click adds a caret (on); off, it is a plain click. A column selection becomes several carets
@@ -576,14 +581,14 @@ to 4), and the owner's decisions.
    3. A setting that this version doesn't know, or with a value that isn't allowed, is skipped or gets its default, and a message says how many there were. A file that
       is damaged, isn't an export, or comes from another Chrono program (which the message names) changes nothing.
    4. A file holds values only: nothing in it can make the program run or open something, and a theme in it gets no other place than the folder of the themes.
-   5. The Theme Editor asks about its unsaved changes before an import, and closes. It opens again only when the imported settings are saved, which it offers.
+   5. The Theme Editor and Keyboard Shortcuts ask about their unsaved changes before an import, and close. They open again only when the imported settings are saved, which they offer.
    6. The question of Delete All Settings has "Export First...", which exports and comes back to the question.
 
 ### Find
 
 1. Search › Find... (Ctrl+F) opens the window on its tab Find. Find Next (F3) and Find Previous (Shift+F3) work with the
    window open or closed, with the last text and options, also after a restart; with no text they open the window. They
-   are ordinary commands, in the sub-section Search of Keyboard shortcuts, and work in the window too.
+   are ordinary commands, in the section Search of Keyboard Shortcuts, and work in the window too.
    Each has its own direction, whatever Backward direction says.
 2. The window has the tabs Find, Replace and Find in Files. It is not modal and stands above the main window only. Its height is
    fixed, and larger on Find in Files, its width is the user's; size and place are remembered. Esc, Close and the title bar hide it, and
@@ -1028,9 +1033,9 @@ to 4), and the owner's decisions.
 
 The user's own texts, each put in by a key, the menu or a list (roadmap step 4; the owner, 15 December 2026).
 
-1. Settings › Keyboard shortcuts has the sub-section Custom, the last one, always shown. Each text has a row, in the order in which
+1. Settings › Keyboard Shortcuts... has the section Custom, the last one, always shown. Each text has a row, in the order in which
    the texts were made: the start of its first line with something in it (at most 40 characters, "..." when there is more), in front of it a button
-   with a red trash can that deletes it, and at the right its keys with × and +, as in the other sub-sections. A click on the text, or Space on it, opens
+   with a red trash can that deletes it, and at the right its keys with × and +, as in the other sections. A click on the text, or Space on it, opens
    the window to change it; Add Shortcut under the rows makes one.
    Everything works at once, and Cancel with Discard brings every text and key back.
 2. It starts with three texts: the warning triangle (U+26A0), the em dash and %date%, with Ctrl+Alt+W, Ctrl+Alt+M and Ctrl+Alt+D. They can be changed and
@@ -1082,4 +1087,4 @@ it. Commands are named by their Scintilla names.
 6. Ctrl+Shift+Up and Ctrl+Shift+Down belong to the menu (Move Up and Move Down Current Line); Ctrl+Shift+T belongs to
    File › Restore Recent Closed File, which works while the recent files list is not empty. While Move Up and Move
    Down are not built, their keys do nothing.
-7. The user can change these keys (Settings › Keyboard shortcuts), except Esc; the table is the default.
+7. The user can change these keys (Settings › Keyboard Shortcuts...), except Esc; the table is the default.

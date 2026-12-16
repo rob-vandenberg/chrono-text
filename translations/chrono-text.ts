@@ -141,12 +141,12 @@
 <context>
     <name>CKeyboardShortcutsSection</name>
     <message>
-        <location filename="../src/shared/sections_window/pages/c_keyboard_shortcuts_section.cpp" line="+407"/>
+        <location filename="../src/shared/sections_window/pages/c_keyboard_shortcuts_section.cpp" line="+415"/>
         <source>Keyboard shortcuts</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+201"/>
+        <location line="+211"/>
         <source>no key</source>
         <translation type="unfinished"></translation>
     </message>
@@ -339,7 +339,7 @@
 <context>
     <name>CSectionsWindow</name>
     <message>
-        <location filename="../src/shared/sections_window/c_sections_window.cpp" line="+582"/>
+        <location filename="../src/shared/sections_window/c_sections_window.cpp" line="+586"/>
         <source>Nothing found</source>
         <translation type="unfinished"></translation>
     </message>
@@ -365,7 +365,7 @@
 <context>
     <name>CSettingsWindow</name>
     <message>
-        <location filename="../src/shared/sections_window/c_settings_window.cpp" line="+64"/>
+        <location filename="../src/shared/sections_window/c_settings_window.cpp" line="+65"/>
         <source>Settings (*.json)</source>
         <translation type="unfinished"></translation>
     </message>
@@ -376,13 +376,13 @@
     </message>
     <message>
         <location line="+7"/>
-        <location line="+196"/>
+        <location line="+202"/>
         <source>Import Settings</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-193"/>
-        <location line="+175"/>
+        <location line="-199"/>
+        <location line="+181"/>
         <location line="+8"/>
         <source>Export Settings</source>
         <translation type="unfinished"></translation>
@@ -399,12 +399,12 @@
     </message>
     <message>
         <location line="+2"/>
-        <location line="+168"/>
+        <location line="+182"/>
         <source>Restore Defaults</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-130"/>
+        <location line="-144"/>
         <source>%1 settings %2</source>
         <comment>the name of a file: program and date</comment>
         <translation type="unfinished"></translation>
@@ -448,12 +448,12 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+0"/>
+        <location line="+50"/>
         <source>Save the changes you made in Settings?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="-49"/>
         <source>Discard</source>
         <translation type="unfinished"></translation>
     </message>
@@ -468,7 +468,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="+17"/>
         <source>Import...</source>
         <translation type="unfinished"></translation>
     </message>
@@ -485,6 +485,19 @@
     <message>
         <location line="+1"/>
         <source>Export all settings to a file</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>CShortcutsWindow</name>
+    <message>
+        <location filename="../src/shared/sections_window/pages/c_shortcuts_window.cpp" line="+65"/>
+        <source>Keyboard Shortcuts</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>Save the changes you made in Keyboard Shortcuts?</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -707,7 +720,7 @@ Open it?</source>
 <context>
     <name>MainWindow</name>
     <message>
-        <location filename="../src/main_window.cpp" line="+886"/>
+        <location filename="../src/main_window.cpp" line="+890"/>
         <source>Line %1 has no number. Nothing was sorted.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3260,13 +3273,18 @@ Open it?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/menus/settings_menu.cpp" line="+13"/>
+        <location filename="../src/menus/settings_menu.cpp" line="+14"/>
         <source>Se&amp;ttings</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+1"/>
         <source>&amp;Preferences...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>&amp;Keyboard Shortcuts...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -12223,7 +12241,7 @@ Keep this file in editor?</source>
 <context>
     <name>chrono_text::KeyboardCommands</name>
     <message>
-        <location filename="../src/keyboard_commands.cpp" line="+136"/>
+        <location filename="../src/keyboard_commands.cpp" line="+140"/>
         <source>Search settings</source>
         <translation type="unfinished"></translation>
     </message>
@@ -12239,17 +12257,17 @@ Keep this file in editor?</source>
     </message>
     <message>
         <location line="+70"/>
-        <source>Settings window</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location line="+0"/>
         <location line="+21"/>
         <source>Settings</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-16"/>
+        <location line="-21"/>
+        <source>Settings windows</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+5"/>
         <location line="+99"/>
         <source>Custom</source>
         <translation type="unfinished"></translation>
@@ -12384,17 +12402,17 @@ Keep this file in editor?</source>
 <context>
     <name>chrono_text::Preferences</name>
     <message>
-        <location filename="../src/preferences.cpp" line="+154"/>
+        <location filename="../src/preferences.cpp" line="+165"/>
         <source>Imported settings</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="-27"/>
         <source>You imported settings that are not saved yet. Save them before the Theme Editor opens?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+28"/>
         <source>Save</source>
         <translation type="unfinished"></translation>
     </message>
@@ -12411,7 +12429,12 @@ Keep this file in editor?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+189"/>
+        <location line="+57"/>
+        <source>You imported settings that are not saved yet. Save them before Keyboard Shortcuts opens?</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+153"/>
         <source>Every setting will be deleted, your keyboard shortcuts, custom texts, own keywords and extensions, and your changes to the themes that come with the program included. Your files, unsaved texts and your own themes are kept. A factory reset cannot be undone.</source>
         <translation type="unfinished"></translation>
     </message>

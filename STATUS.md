@@ -1,6 +1,6 @@
 # Status of Chrono Text
 
-Version 0.2.95: the window holds documents in tabs, each with a text area that has the reference program's default
+Version 0.2.96: the window holds documents in tabs, each with a text area that has the reference program's default
 keys. New, Open, the saves and the closes of the File menu work, with their questions; the title shows the file's
 full path. The File menu shows a file in the file manager, in a terminal or in its default program, renames it and moves it to the trash. It prints, also to PDF, with line numbers, a header and a footer. It can keep the old version of a file at every save, opens files of more than 2 GB, and opens what is dropped on the window. It saves and loads sessions, and Restore Previous Session brings back the tabs of last time. It keeps the recent files list, files changed or deleted by another program are noticed, and
 files given at start (or to a second start) open in tabs. Exit keeps every tab, unsaved changes included, for the
@@ -20,7 +20,7 @@ Search › Replace... replaces one match, all, or all in every tab, each with Un
 Search › Find... finds and counts text, with options, and shows all matches; Find Next and Find Previous work without its
 window too. Settings › Search chooses how it starts. Regular expressions work in both.
 Custom texts, with variables such as the date, come in by a key, by Edit › Insert or from a list at the caret; they are made in
-Settings › Keyboard shortcuts › Custom.
+Settings › Keyboard Shortcuts... › Custom.
 Every menu text can be translated and changes at once with the language; only US English is carried yet.
 The window and menus use the Chrono palette (Light, Dark, Follow the system), Noto Sans 10pt and the UI scaling.
 The window remembers its size and place, and only one Chrono Text runs per person.
@@ -28,6 +28,6 @@ The menu Help holds About (F1), which opens the shared About box.
 Alt goes from the text to the menu bar and back, and shows the underlined letters of the menus only then.
 Ctrl+Alt++, Ctrl+Alt+- and Ctrl+Alt+0 change the UI scaling. Settings › Preferences... opens the Settings window, with
 the General section (language, theme, UI scaling and factory reset), the Localization section (which the numbers in
-the status bar follow), the sections Text area, Editing, Window, Files, Search, Languages and Printing, and the Keyboard shortcuts section, divided over
-sub-sections by menu. Its search field finds settings, commands and keys, and the whole window works with the keyboard
+the status bar follow), the sections Text area, Editing, Window, Files, Search, Languages and Printing. Settings › Keyboard Shortcuts... opens a window of its own with every command, divided over
+sections by menu. A search field in each finds settings, or commands and keys, and both windows work with the keyboard
 alone. Import... and Export... there bring all settings, own themes included, to another computer or back after a factory reset. Menus and dropdown lists open inside their window when they fit there.

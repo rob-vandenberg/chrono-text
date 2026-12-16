@@ -32,9 +32,10 @@ class CSettingsWindow;
 class QPushButton;
 
 // --- Version ------------------------------------------------------------
-// c_keyboard_shortcuts_section.h 0.1.66
+// c_keyboard_shortcuts_section.h 0.2.96
 
 // --- Version history ----------------------------------------------------
+// v0.2.96: Its pages can stand in a window of their own
 // v0.1.66: Import and Export
 // v0.1.53: Other words by which the search finds the own sub-section
 // v0.1.52: A sub-section whose rows the user makes himself
@@ -104,6 +105,8 @@ class CKeyboardShortcutsSection : public CSettingsSection
 public:
     // Adds the section to the window, with the sub-sections of the program under it when it has them.
     static void addTo(CSettingsWindow &window, CShortcutProgram &program);
+    // The same without the section above them, for a window of their own.
+    static void addPagesTo(CSettingsWindow &window, CShortcutProgram &program) { addPages(window, program, false); }
 
     // Every action in one list.
     explicit CKeyboardShortcutsSection(CShortcutProgram &program, QWidget *parent = nullptr);
@@ -111,6 +114,9 @@ public:
     CKeyboardShortcutsSection(CShortcutProgram &program, const QStringList &ids, QWidget *parent = nullptr);
 
     QString title() const override;
+    // Names the page, whatever the language; a later version with other actions still knows it.
+    QString pageId() const;
+    bool isPage(const QString &id) const;
     bool hasChanges() const override;
     void save() override;
     void revert() override;
@@ -142,6 +148,8 @@ protected:
 
 private:
     class Row;
+
+    static void addPages(CSettingsWindow &window, CShortcutProgram &program, bool hasHeader);
 
     enum class Kind { Whole, SubSection, Own };  // one list with every action, a part of them, or those the user makes
 

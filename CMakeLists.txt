@@ -1,10 +1,11 @@
 cmake_minimum_required(VERSION 3.16)
-project(chrono-text VERSION 0.2.95 LANGUAGES CXX)
+project(chrono-text VERSION 0.2.96 LANGUAGES CXX)
 
 # --- Version ------------------------------------------------------------
-# CMakeLists.txt 0.2.95
+# CMakeLists.txt 0.2.96
 
 # --- Version history ----------------------------------------------------
+# v0.2.96: Keyboard Shortcuts is a window of its own
 # v0.2.95: Brackets that belong together light up; Text Direction is gone
 # v0.2.94: Mark
 # v0.2.93: File types and the folder of the settings
@@ -286,6 +287,7 @@ add_library(chrono_text_core STATIC
     src/menu_bar_keys.cpp
     src/shared/localization/c_localization.cpp
     src/shared/sections_window/pages/c_localization_section.cpp
+    src/shared/sections_window/pages/c_shortcuts_window.cpp
     src/settings_pages/settings_page.cpp
     src/settings_pages/appearance_pages.cpp
     src/settings_pages/completion_page.cpp
@@ -370,6 +372,7 @@ add_library(chrono_text_core STATIC
     src/search/search_options.cpp
     src/search/text_search.cpp
     src/settings_pages/search_page.cpp
+    src/settings_pages/shortcuts_part.cpp
     src/settings_pages/tabs_page.cpp
     src/settings_pages/toolbar_and_menus_page.cpp
     src/settings_pages/window_pages.cpp
@@ -720,6 +723,11 @@ target_compile_options(test_tab_areas PRIVATE -Wall -Wextra -Wpedantic)
 target_link_libraries(test_tab_areas PRIVATE chrono_text_core Qt6::Test)
 add_test(NAME test_tab_areas COMMAND test_tab_areas)
 set_tests_properties(test_tab_areas PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+add_executable(test_shortcuts_window tests/test_shortcuts_window.cpp)
+target_compile_options(test_shortcuts_window PRIVATE -Wall -Wextra -Wpedantic)
+target_link_libraries(test_shortcuts_window PRIVATE chrono_text_core Qt6::Test)
+add_test(NAME test_shortcuts_window COMMAND test_shortcuts_window)
+set_tests_properties(test_shortcuts_window PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
 add_executable(test_brackets tests/test_brackets.cpp)
 target_compile_options(test_brackets PRIVATE -Wall -Wextra -Wpedantic)
 target_link_libraries(test_brackets PRIVATE chrono_text_core Qt6::Test)

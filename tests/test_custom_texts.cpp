@@ -33,6 +33,7 @@
 #include "shared/sections_window/c_search_field.h"
 #include "shared/sections_window/c_settings_window.h"
 #include "shared/sections_window/pages/c_keyboard_shortcuts_section.h"
+#include "shared/sections_window/pages/c_shortcuts_window.h"
 
 #include <ScintillaEditBase.h>
 #include <Scintilla.h>
@@ -56,9 +57,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_custom_texts.cpp 0.1.64
+// test_custom_texts.cpp 0.2.96
 
 // --- Version history ----------------------------------------------------
+// v0.2.96: The shortcuts have a window of their own
 // v0.1.64: Delete All Settings names more of what goes
 // v0.1.59: The factory reset names the themes
 // v0.1.53: The delete button at the left, Add Shortcut
@@ -212,8 +214,8 @@ void TestCustomTexts::startProgram()
 
 void TestCustomTexts::endProgram()
 {
-    if (m_preferences != nullptr && m_preferences->window() != nullptr)
-        m_preferences->window()->closeWithoutAsking();
+    if (m_preferences != nullptr && m_preferences->shortcutsWindow() != nullptr)
+        m_preferences->shortcutsWindow()->closeWithoutAsking();
     m_preferences.reset();
     m_window.reset();
     m_appearance.reset();
@@ -232,8 +234,8 @@ QString TestCustomTexts::add(const QString &text, const QKeySequence &key)
 
 CKeyboardShortcutsSection *TestCustomTexts::page()
 {
-    m_preferences->open();
-    CSettingsWindow *window = m_preferences->window();
+    m_preferences->openShortcuts();
+    CSettingsWindow *window = m_preferences->shortcutsWindow();
     const int last = window->sectionCount() - 1;
     window->setCurrentSection(last);
     return qobject_cast<CKeyboardShortcutsSection *>(window->section(last));
@@ -705,7 +707,7 @@ void TestCustomTexts::discardBringsBackEveryText()
     custom->addRowButton()->click();
     custom->assign(dateId, key("Ctrl+Alt+F8"));
     answer(this, {[](QWidget *window) { clickButton(window, "Discard"); }});
-    m_preferences->window()->cancelButton()->click();
+    m_preferences->shortcutsWindow()->cancelButton()->click();
     QCOMPARE(m_window->customTexts()->all(), before);
     QCOMPARE(commands().keys(own), {key("Ctrl+Alt+F7")});
     QCOMPARE(commands().keys(dashId), {key("Ctrl+Alt+M")});
@@ -755,7 +757,7 @@ void TestCustomTexts::everythingIsKeptForTheNextStart()
     CKeyboardShortcutsSection *custom = page();
     custom->deleteButton(warningId)->click();
     commands().setKeys({{"File/Save", {key("Ctrl+Alt+M")}}, {dashId, {}}});
-    m_preferences->window()->okButton()->click();
+    m_preferences->shortcutsWindow()->okButton()->click();
     startProgram();
     const QList<CustomText> &all = m_window->customTexts()->all();
     QCOMPARE(all.size(), 4);
@@ -775,7 +777,7 @@ void TestCustomTexts::withoutAnyTextThePageStays()
         custom->deleteButton(id)->click();
     QCOMPARE(custom->title(), QString("Custom"));
     QVERIFY(custom->addRowButton()->isVisible());
-    m_preferences->window()->okButton()->click();
+    m_preferences->shortcutsWindow()->okButton()->click();
     startProgram();
     QVERIFY(m_window->customTexts()->all().isEmpty());
     QCOMPARE(page()->title(), QString("Custom"));
@@ -785,7 +787,7 @@ void TestCustomTexts::theSearchFindsAText()
 {
     add("Kind regards", key("Ctrl+Alt+F7"));
     page();
-    CSettingsWindow *window = m_preferences->window();
+    CSettingsWindow *window = m_preferences->shortcutsWindow();
     window->setCurrentSection(0);
     const int last = window->sectionCount() - 1;
     for (const char *words : {"kind regards", "Ctrl+Alt+F7", "Add Shortcut"}) {

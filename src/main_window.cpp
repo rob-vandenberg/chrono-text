@@ -93,9 +93,10 @@
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// main_window.cpp 0.2.94
+// main_window.cpp 0.2.96
 
 // --- Version history ----------------------------------------------------
+// v0.2.96: Keyboard Shortcuts...
 // v0.2.94: Mark
 // v0.2.92: Dropped files, backup in Replace in Files
 // v0.2.91: Printing
@@ -721,6 +722,9 @@ void MainWindow::run(Command command)
         return;
     case Command::Preferences:
         emit preferencesAsked();
+        return;
+    case Command::KeyboardShortcuts:
+        emit keyboardShortcutsAsked();
         return;
     case Command::ThemeEditor:
         emit themeEditorAsked();
