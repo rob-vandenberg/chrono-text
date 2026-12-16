@@ -33,9 +33,10 @@ class CSettingsWindow;
 class QPushButton;
 
 // --- Version ------------------------------------------------------------
-// c_keyboard_shortcuts_section.h 0.2.106
+// c_keyboard_shortcuts_section.h 0.2.109
 
 // --- Version history ----------------------------------------------------
+// v0.2.109: Restore Defaults restores the shortcuts of all pages
 // v0.2.106: Actions without a page
 // v0.2.103: Shortcuts of two keys in a row: what is in the way of a key
 // v0.2.97: A program names the messages as its window
@@ -95,6 +96,9 @@ public:
     virtual QVariant ownActions() const { return {}; }
     virtual void setOwnActions(const QVariant &) {}
     virtual QVariant defaultOwnActions() const { return {}; }
+    virtual bool hasDefaultOwnActions() const { return ownActions() == defaultOwnActions(); }
+    // Whether the keys of the action are the user's own, so that there is no default for them.
+    virtual bool hasOwnKeys(const QString &) const { return false; }
 
     // The keys of every action, and the actions the user made, in other settings than those of the program, for Export and Import. load() puts
     // them in use at once; what isn't there is the default.
@@ -131,8 +135,11 @@ public:
     void revert() override;
     void write(QSettings &settings) const override { m_program.write(settings); }
     void load(const QSettings &settings) override;
-    // Asks first for each default key that an action of another sub-section has now; Cancel leaves it there.
+    // Of every page. An action with keys of the user's own keeps them, except one that a default needs.
     void restoreDefaults() override;
+    bool canRestoreDefaults() const override;
+    QString restoreDefaultsTitle() const override;
+    QString restoreDefaultsText() const override;
 
     // The texts of an action's keys on the page; empty when the page shows "no key".
     QStringList shownKeys(const QString &id) const;
@@ -154,6 +161,8 @@ public:
 signals:
     // The keys in use changed, perhaps also those of another sub-section.
     void keysChanged();
+    // Those of every sub-section, also the actions that the user makes.
+    void allRestored();
 
 protected:
     void changeEvent(QEvent *event) override;

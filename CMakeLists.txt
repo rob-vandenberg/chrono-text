@@ -1,10 +1,11 @@
 cmake_minimum_required(VERSION 3.16)
-project(chrono-text VERSION 0.2.108 LANGUAGES CXX)
+project(chrono-text VERSION 0.2.109 LANGUAGES CXX)
 
 # --- Version ------------------------------------------------------------
-# CMakeLists.txt 0.2.108
+# CMakeLists.txt 0.2.109
 
 # --- Version history ----------------------------------------------------
+# v0.2.109: The texts of replace steps
 # v0.2.108: Edit Macros, test_edit_macros
 # v0.2.107: Macros: searches, many runs and the import, test_macro_runs
 # v0.2.106: Macros, test_macros
@@ -405,11 +406,13 @@ add_library(chrono_text_core STATIC
     src/macros/play_guard.cpp
     src/macros/macro_runs.cpp
     src/macros/text_commands.cpp
+    src/macros/replace_texts_window.cpp
     src/macros/run_macro_window.cpp
     src/macros/step_names.cpp
     src/macros/edited_macros.cpp
     src/macros/step_list.cpp
     src/macros/edit_macros_window.cpp
+    src/macros/macro_page.cpp
     src/documents/file_window_choices.cpp
     src/import_export/added_macros.cpp
     src/import_export/merged_macros.cpp

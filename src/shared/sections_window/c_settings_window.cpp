@@ -38,9 +38,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// c_settings_window.cpp 0.2.105
+// c_settings_window.cpp 0.2.109
 
 // --- Version history ----------------------------------------------------
+// v0.2.109: Restore Defaults for all pages at once
 // v0.2.105: Import opens the window for a file at once; a program can add something to that window
 // v0.2.104: Import can have a menu, with ready-made settings
 // v0.2.97: Other windows can have files of their own; unsaved changes can be settled without closing the window
@@ -207,11 +208,12 @@ bool CSettingsWindow::saved()
 
 void CSettingsWindow::restoreDefaults()
 {
-    CSettingsSection *current = section(currentSection());
+    CSettingsSection *current = restorer();
     if (current == nullptr)
         return;
+    const QString ownTitle = current->restoreDefaultsTitle();
     const QString ownText = current->restoreDefaultsText();
-    CMessageBox ask(CMessageBox::NoIcon, tr("Restore defaults"), ownText.isEmpty() ? tr("Restore the default values on this page?") : ownText,
+    CMessageBox ask(CMessageBox::NoIcon, ownTitle.isEmpty() ? tr("Restore defaults") : ownTitle, ownText.isEmpty() ? tr("Restore the default values on this page?") : ownText,
                     CMessageBox::NoButton, this);
     QPushButton *restore = ask.addButton(tr("Restore Defaults"), CMessageBox::ResetRole);
     QPushButton *cancel = ask.addButton(CMessageBox::Cancel);
@@ -222,6 +224,18 @@ void CSettingsWindow::restoreDefaults()
         return;
     current->restoreDefaults();
     showApply();
+    showRestoreDefaults();
+}
+
+void CSettingsWindow::setRestorer(CSettingsSection *section)
+{
+    m_restorer = section;
+    showRestoreDefaults();
+}
+
+CSettingsSection *CSettingsWindow::restorer() const
+{
+    return m_restorer != nullptr ? m_restorer : section(currentSection());
 }
 
 QString CSettingsWindow::lastFolder(const QSettings *settings)
@@ -471,7 +485,7 @@ void CSettingsWindow::showApply()
 
 void CSettingsWindow::showRestoreDefaults()
 {
-    const CSettingsSection *current = section(currentSection());
+    const CSettingsSection *current = restorer();
     m_restoreDefaults->setEnabled(current != nullptr && current->canRestoreDefaults());
 }
 

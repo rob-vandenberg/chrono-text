@@ -32,3 +32,4 @@ The rows stand in the order of building; a number only names a step.
 | 21 | Markdown support: colors in the text, and a formatted preview beside it | Not started |
 | 23 | Improve YAML support, like Home Assistant | Not started |
 | 26 | Themes of our own, Chrono Dark and Chrono Light, with standard colors that all languages follow. All color themes that come with the program are made new, from a list of their basic colors. Import of themes of another editor, as it exports them | Not started |
+| 27 | Three sets of shortcuts to choose from: those of the reference program, those of VS Code, and a set of our own in which the easiest keys go to what is used most | Not started |

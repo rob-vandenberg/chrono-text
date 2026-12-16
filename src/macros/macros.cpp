@@ -27,9 +27,10 @@
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// macros.cpp 0.2.106
+// macros.cpp 0.2.109
 
 // --- Version history ----------------------------------------------------
+// v0.2.109: The name of the last recording
 // v0.2.106: Initial release
 
 namespace chrono_text {
@@ -120,9 +121,16 @@ QString Macros::newId()
     return QUuid::createUuid().toString(QUuid::WithoutBraces);
 }
 
+QString Macros::recordingName()
+{
+    return tr("Current recorded macro");
+}
+
 QString Macros::freeName(const QString &name, const QList<Macro> &macros)
 {
-    const auto isTaken = [&macros](const QString &one) { return std::any_of(macros.cbegin(), macros.cend(), [&one](const Macro &each) { return each.name == one; }); };
+    const auto isTaken = [&macros](const QString &one) {
+        return one == recordingName() || std::any_of(macros.cbegin(), macros.cend(), [&one](const Macro &each) { return each.name == one; });
+    };
     QString free = name;
     for (int number = 2; isTaken(free); ++number)
         free = QStringLiteral("%1 (%2)").arg(name).arg(number);

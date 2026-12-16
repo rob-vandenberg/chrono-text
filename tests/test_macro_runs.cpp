@@ -17,6 +17,7 @@
 
 #include "application_setup.h"
 #include "documents/document.h"
+#include "documents/document_status_bar.h"
 #include "documents/document_tabs.h"
 #include "import_export/added_shortcuts.h"
 #include "keyboard_commands.h"
@@ -33,10 +34,12 @@
 #include <QComboBox>
 #include <QDir>
 #include <QFile>
+#include <QLabel>
 #include <QPushButton>
 #include <QRadioButton>
 #include <QSettings>
 #include <QSpinBox>
+#include <QStatusBar>
 #include <QTemporaryDir>
 #include <QTimer>
 #include <QtTest>
@@ -44,9 +47,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_macro_runs.cpp 0.2.107
+// test_macro_runs.cpp 0.2.109
 
 // --- Version history ----------------------------------------------------
+// v0.2.109: The status bar says that a macro runs
 // v0.2.107: Initial release
 
 using namespace chrono_text;
@@ -69,6 +73,7 @@ private slots:
     void untilTheEnd_data();
     void untilTheEnd();
     void escStopsALongRun();
+    void theStatusBarSaysThatItRuns();
     void theWindowFollows();
 
     void macrosOfTheReferenceProgram();
@@ -356,6 +361,39 @@ void TestMacroRuns::escStopsALongRun()
     QCOMPARE(text(), QByteArray("a\nb\nc"));
     type("typed");
     QCOMPARE(text(), QByteArray("typeda\nb\nc"));
+}
+
+void TestMacroRuns::theStatusBarSaysThatItRuns()
+{
+    const auto *sign = m_window->statusBar()->findChild<QLabel *>("recording");
+    const int width = m_window->minimumSizeHint().width();
+    macros().setRecording({MacroStep::ofText("x")});
+    run(2);
+    QVERIFY(!sign->isVisible());
+    // As "Recording", also in a hidden status bar, and only after a second.
+    m_window->documentStatusBar()->setShown(false);
+    fill("a\nb\nc");
+    macros().setRecording({MacroStep::ofCommand("Text area/NEWLINE"), MacroStep::ofText("x")});
+    bool isEarly = true;
+    QString shown;
+    int isWider = 0;
+    QTimer::singleShot(500, this, [&] { isEarly = sign->isVisible(); });
+    QTimer::singleShot(1500, this, [&] {
+        if (sign->isVisible())
+            shown = sign->text();
+        isWider = m_window->minimumSizeHint().width() - width;
+        press(Qt::Key_Escape);
+    });
+    runUntilEnd();
+    QVERIFY(!isEarly);
+    QCOMPARE(shown, QString("Macro running ...  (press Esc to abort)"));
+    QCOMPARE(isWider, 0);
+    QVERIFY(!sign->isVisible());
+    QVERIFY(!m_window->statusBar()->isVisible());
+    use(Command::StartRecording);
+    QCOMPARE(sign->text(), QString("Recording"));
+    QVERIFY(sign->isVisible());
+    use(Command::StopRecording);
 }
 
 void TestMacroRuns::theWindowFollows()

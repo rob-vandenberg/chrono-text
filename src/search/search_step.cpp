@@ -17,12 +17,15 @@
 
 #include "search/search_step.h"
 
+#include "search/regular_expression.h"
+
 #include <array>
 #include <utility>
 // --- Version ------------------------------------------------------------
-// search_step.cpp 0.2.107
+// search_step.cpp 0.2.109
 
 // --- Version history ----------------------------------------------------
+// v0.2.109: The texts of a step can be changed
 // v0.2.107: Initial release
 
 namespace chrono_text {
@@ -59,6 +62,13 @@ constexpr std::array choices{
 };
 
 } // namespace
+
+QString SearchStep::expressionError() const
+{
+    if (isOfMarks() || options.mode != SearchMode::RegularExpression || options.text.isEmpty())
+        return {};
+    return RegularExpression(options.text, options.matchesCase, options.dotMatchesNewline).error();
+}
 
 QJsonObject SearchStep::toJson() const
 {

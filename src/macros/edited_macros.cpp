@@ -21,34 +21,156 @@
 
 #include <algorithm>
 // --- Version ------------------------------------------------------------
-// edited_macros.cpp 0.2.108
+// edited_macros.cpp 0.2.109
 
 // --- Version history ----------------------------------------------------
+// v0.2.109: Finds a wrong regular expression, and holds the last recording
 // v0.2.108: Initial release
 
 namespace chrono_text {
 
+namespace {
+
+const Macro *findIn(const QList<Macro> &macros, const QString &id)
+{
+    const auto found = std::find_if(macros.cbegin(), macros.cend(), [&id](const Macro &each) { return each.id == id; });
+    return found == macros.cend() ? nullptr : &*found;
+}
+
+} // namespace
+
 EditedMacros::EditedMacros(KeyboardCommands &commands)
     : m_commands(commands)
-    , m_macros(commands.macros()->all())
+    , m_macros(inUse())
+    , m_before(m_macros)
 {
 }
 
-void EditedMacros::remove(qsizetype index)
+QList<Macro> EditedMacros::inUse() const
 {
-    m_keys.remove(KeyboardCommands::macroCommand(m_macros[index].id));
-    m_macros.removeAt(index);
+    QList<Macro> all = m_commands.macros()->all();
+    if (const MacroSteps &recording = m_commands.macros()->recording(); !recording.isEmpty())
+        all.prepend({{}, Macros::recordingName(), {}, recording});
+    return all;
+}
+
+const Macro *EditedMacros::find(const QString &id) const
+{
+    return findIn(m_macros, id);
+}
+
+void EditedMacros::rename(const QString &id, const QString &name)
+{
+    for (Macro &macro : m_macros) {
+        if (macro.id == id)
+            macro.name = name;
+    }
+}
+
+void EditedMacros::nameRecording()
+{
+    for (QList<Macro> *macros : {&m_macros, &m_before}) {
+        if (!macros->isEmpty() && isRecording(macros->constFirst()))
+            macros->first().name = Macros::recordingName();
+    }
+}
+
+void EditedMacros::setSteps(const QString &id, const MacroSteps &steps)
+{
+    for (Macro &macro : m_macros) {
+        if (macro.id == id)
+            macro.steps = steps;
+    }
+}
+
+void EditedMacros::remove(const QString &id)
+{
+    m_keys.remove(KeyboardCommands::macroCommand(id));
+    m_macros.removeIf([&id](const Macro &each) { return each.id == id; });
+}
+
+void EditedMacros::revert()
+{
+    m_macros = inUse();
+    m_before = m_macros;
+    m_keys.clear();
+}
+
+bool EditedMacros::takeOver()
+{
+    const QList<Macro> now = inUse();
+    QList<Macro> all;
+    for (const Macro &macro : now) {
+        const Macro *before = findIn(m_before, macro.id);
+        const Macro *edited = find(macro.id);
+        const bool isNew = before == nullptr || (isRecording(macro) && before->steps != macro.steps);
+        if (isNew || (edited != nullptr && *edited == *before))
+            all.append(macro);
+        else if (edited != nullptr)
+            all.append(*edited);
+    }
+    const bool isOther = all != m_macros;
+    m_macros = all;
+    m_before = now;
+    // A key that was given to another command elsewhere stays there.
+    const Keys changed = m_keys;
+    const QList<Action> others = actions();
+    for (auto each = changed.cbegin(); each != changed.cend(); ++each) {
+        QList<QKeySequence> keys = each.value();
+        for (const Action &other : others) {
+            if (other.id == each.key() || changed.contains(other.id) || mayShareKey(other.id, each.key()))
+                continue;
+            for (const QKeySequence &taken : m_commands.keys(other.id))
+                keys.removeIf([this, &taken](const QKeySequence &key) { return isInTheWay(key, taken); });
+        }
+        const bool isThere = std::any_of(others.cbegin(), others.cend(), [&each](const Action &action) { return action.id == each.key(); });
+        if (!isThere || keys == m_commands.keys(each.key()))
+            m_keys.remove(each.key());
+        else
+            m_keys.insert(each.key(), keys);
+    }
+    return isOther;
 }
 
 bool EditedMacros::hasChanges() const
 {
-    return !m_keys.isEmpty() || m_macros != m_commands.macros()->all();
+    return !m_keys.isEmpty() || m_macros != m_before;
+}
+
+QString EditedMacros::expressionError() const
+{
+    for (const Macro &macro : m_macros) {
+        const Macro *saved = m_commands.macros()->find(macro.id);
+        const MacroSteps before = isRecording(macro) ? m_commands.macros()->recording() : saved != nullptr ? saved->steps : MacroSteps();
+        for (const MacroStep &step : macro.steps) {
+            if (!step.search || before.contains(step))
+                continue;
+            if (const QString error = step.search->expressionError(); !error.isEmpty())
+                return error;
+        }
+    }
+    return {};
+}
+
+bool EditedMacros::hasRecordingName() const
+{
+    return std::any_of(m_macros.cbegin(), m_macros.cend(), [this](const Macro &macro) {
+        if (isRecording(macro) || macro.name != Macros::recordingName())
+            return false;
+        const Macro *before = m_commands.macros()->find(macro.id);
+        return before == nullptr || before->name != macro.name;
+    });
 }
 
 void EditedMacros::keep()
 {
-    m_commands.changeMacros(m_macros, m_keys);
+    QList<Macro> saved = m_macros;
+    const MacroSteps recording = !saved.isEmpty() && isRecording(saved.constFirst()) ? saved.takeFirst().steps : MacroSteps();
+    if (recording != m_commands.macros()->recording())
+        m_commands.macros()->setRecording(recording);
+    m_commands.changeMacros(saved, m_keys);
     m_keys.clear();
+    m_before = m_macros;
 }
 
 QList<CShortcutProgram::Action> EditedMacros::actions() const

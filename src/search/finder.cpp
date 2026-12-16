@@ -40,9 +40,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// finder.cpp 0.2.107
+// finder.cpp 0.2.109
 
 // --- Version history ----------------------------------------------------
+// v0.2.109: The message for a wrong regular expression
 // v0.2.107: Searches of a macro are recorded and played
 // v0.2.94: Mark
 // v0.2.85: Find in Files for a folder
@@ -392,8 +393,13 @@ bool Finder::refusesExpression(const text_search::Query &query)
 {
     if (query.expression == nullptr || query.expression->isValid())
         return false;
-    showResult(ResultLine::Kind::Problem, tr("Find: Invalid regular expression"), query.expression->error());
+    showResult(ResultLine::Kind::Problem, wrongExpressionMessage(), query.expression->error());
     return true;
+}
+
+QString Finder::wrongExpressionMessage()
+{
+    return tr("Find: Invalid regular expression");
 }
 
 std::optional<Range> Finder::nextMatch(ScintillaEditBase *text, const text_search::Query &query, bool isBackward, bool mayBeEmptyHere,

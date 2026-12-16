@@ -22,9 +22,10 @@
 #include <QJsonObject>
 #include <optional>
 // --- Version ------------------------------------------------------------
-// search_step.h 0.2.107
+// search_step.h 0.2.109
 
 // --- Version history ----------------------------------------------------
+// v0.2.109: The texts of a step can be changed
 // v0.2.107: Initial release
 
 namespace chrono_text {
@@ -40,6 +41,10 @@ struct SearchStep {
 
     // Whether it works in more tabs than the current one.
     bool isInMoreTabs() const { return action == Action::ReplaceInAll || action == Action::ReplaceInFiles; }
+    bool isOfMarks() const { return action == Action::ClearMarks || action == Action::CopyMarks; }
+    bool replaces() const { return action == Action::Replace || action == Action::ReplaceAll || isInMoreTabs(); }
+    // Why its regular expression is a wrong one; empty when it isn't, or in another mode.
+    QString expressionError() const;
     bool operator==(const SearchStep &) const = default;
 
     // As a macro is written. Only what differs from the defaults is in it.

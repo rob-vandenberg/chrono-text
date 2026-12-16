@@ -25,14 +25,15 @@ class QListWidget;
 class QPushButton;
 
 // --- Version ------------------------------------------------------------
-// step_list.h 0.2.108
+// step_list.h 0.2.109
 
 // --- Version history ----------------------------------------------------
+// v0.2.109: The texts of searches and replacements
 // v0.2.108: Initial release
 
 namespace chrono_text {
 
-// The steps of a macro in plain words. A typed text is changed in its own line of the list.
+// The steps of a macro in plain words. A text is changed in its own line of the list, the two texts of a replacement in a small window.
 class StepList : public QWidget
 {
     Q_OBJECT
@@ -48,7 +49,10 @@ signals:
     void changed(const MacroSteps &steps);
 
 private:
-    void changeText(int row, const QString &typed);
+    void changeStep();
+    void changeText(int row, const QString &text);
+    void replaceStep(int row, const MacroStep &step);
+    void showStep(int row);
     void move(int by);
     void removeStep();
     void showUsable();

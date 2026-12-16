@@ -33,9 +33,10 @@
 
 #include <algorithm>
 // --- Version ------------------------------------------------------------
-// run_macro_window.cpp 0.2.107
+// run_macro_window.cpp 0.2.109
 
 // --- Version history ----------------------------------------------------
+// v0.2.109: The name of the last recording stands in one place
 // v0.2.107: Initial release
 
 namespace chrono_text {
@@ -122,7 +123,7 @@ void RunMacroWindow::showMacros()
     const QVariant chosen = m_macro->currentData();
     m_macro->clear();
     if (!m_isRecording && !m_macros.recording().isEmpty())
-        m_macro->addItem(tr("Current recorded macro"), QString());
+        m_macro->addItem(Macros::recordingName(), QString());
     for (const Macro &macro : m_macros.all())
         m_macro->addItem(macro.name, macro.id);
     m_macro->setCurrentIndex(chosen.isValid() ? std::max(0, m_macro->findData(chosen)) : 0);

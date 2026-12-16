@@ -33,9 +33,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// c_keyboard_shortcuts_section.cpp 0.2.106
+// c_keyboard_shortcuts_section.cpp 0.2.109
 
 // --- Version history ----------------------------------------------------
+// v0.2.109: Restore Defaults restores the shortcuts of all pages
 // v0.2.106: Actions without a page: their keys come back with Cancel too
 // v0.2.103: Shortcuts of two keys in a row: what is in the way of a key
 // v0.2.97: A program names the messages as its window
@@ -312,11 +313,15 @@ void CKeyboardShortcutsSection::addPages(CSettingsWindow &window, CShortcutProgr
         all.push_back(new CKeyboardShortcutsSection(program, {}, Kind::Own, nullptr));
         window.addSection(all.back(), parentSection);
     }
+    if (!hasHeader)
+        window.setRestorer(all.front());
     // One sub-section can take a key from another, which then shows that it lost it.
     for (CKeyboardShortcutsSection *changing : all) {
         for (CKeyboardShortcutsSection *other : all) {
             if (other != changing)
                 connect(changing, &CKeyboardShortcutsSection::keysChanged, other, &CKeyboardShortcutsSection::showKeys);
+            if (other != changing && other->m_kind == Kind::Own)
+                connect(changing, &CKeyboardShortcutsSection::allRestored, other, &CKeyboardShortcutsSection::remakeRows);
         }
     }
 }
@@ -479,21 +484,48 @@ void CKeyboardShortcutsSection::load(const QSettings &settings)
 
 void CKeyboardShortcutsSection::restoreDefaults()
 {
-    if (m_kind == Kind::Own) {
+    if (!m_program.ownSubSection().name.isEmpty())
         m_program.setOwnActions(m_program.defaultOwnActions());
-        remakeRows();
-    }
-    CShortcutProgram::Keys defaults;
-    for (const CShortcutProgram::Action &action : m_actions)
-        defaults.insert(action.id, m_program.defaultKeys(action.id));
-    for (const CShortcutProgram::Action &action : m_actions) {
-        // One that was just given to an action above it is gone from here.
-        for (const QKeySequence &key : defaults.value(action.id)) {
-            if (!takeFromOthers(m_program, action, key, defaults, window()))
-                defaults[action.id].removeOne(key);
+    const QList<CShortcutProgram::Action> actions = m_program.actions();
+    CShortcutProgram::Keys keys;
+    for (const CShortcutProgram::Action &action : actions)
+        keys.insert(action.id, m_program.hasOwnKeys(action.id) ? m_program.keys(action.id) : m_program.defaultKeys(action.id));
+    for (const CShortcutProgram::Action &own : actions) {
+        if (!m_program.hasOwnKeys(own.id))
+            continue;
+        for (const CShortcutProgram::Action &other : actions) {
+            if (m_program.hasOwnKeys(other.id) || m_program.mayShareKey(own.id, other.id))
+                continue;
+            for (const QKeySequence &needed : keys.value(other.id))
+                keys[own.id].removeIf([this, &needed](const QKeySequence &each) { return m_program.isInTheWay(each, needed); });
         }
     }
-    use(defaults);
+    m_program.setKeys(keys);
+    if (m_kind == Kind::Own)
+        remakeRows();
+    emit allRestored();
+    showKeys();
+    emit keysChanged();
+}
+
+bool CKeyboardShortcutsSection::canRestoreDefaults() const
+{
+    if (!m_program.ownSubSection().name.isEmpty() && !m_program.hasDefaultOwnActions())
+        return true;
+    const QList<CShortcutProgram::Action> actions = m_program.actions();
+    return std::any_of(actions.cbegin(), actions.cend(), [this](const CShortcutProgram::Action &action) {
+        return !m_program.hasOwnKeys(action.id) && m_program.keys(action.id) != m_program.defaultKeys(action.id);
+    });
+}
+
+QString CKeyboardShortcutsSection::restoreDefaultsTitle() const
+{
+    return tr("Restore Keyboard shortcuts");
+}
+
+QString CKeyboardShortcutsSection::restoreDefaultsText() const
+{
+    return tr("This resets ALL keyboard shortcuts to their defaults, not just those on the current page.");
 }
 
 bool CKeyboardShortcutsSection::takeFromOthers(CShortcutProgram &program, const CShortcutProgram::Action &action, const QKeySequence &key,

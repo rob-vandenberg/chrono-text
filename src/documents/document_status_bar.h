@@ -33,9 +33,10 @@ class QSettings;
 class QStatusBar;
 
 // --- Version ------------------------------------------------------------
-// document_status_bar.h 0.2.106
+// document_status_bar.h 0.2.109
 
 // --- Version history ----------------------------------------------------
+// v0.2.109: Says that a macro runs
 // v0.2.106: Says that a macro is recorded
 // v0.2.83: Documents with two text areas
 // v0.2.81: setAllowed(), for the modes without it
@@ -78,6 +79,8 @@ public:
     void setAllowed(bool isAllowed);
     // Comes up for as long as a macro is recorded, and says so.
     void setRecording(bool isRecording);
+    // The same for a macro that runs; that goes before "Recording".
+    void setRunning(bool isRunning);
     void keepShown();
     void writeShown(QSettings &settings) const;
     static bool isKeptShown(const QSettings &settings);
@@ -98,7 +101,8 @@ signals:
 
 private:
     void follow(Document *document);
-    bool isWanted() const { return (m_isShown && m_isAllowed) || m_isRecording; }
+    void showSign();
+    bool isWanted() const { return (m_isShown && m_isAllowed) || m_isRecording || m_isRunning; }
     QString number(qint64 value) const;
     void showAll();
     void showLanguage();
@@ -120,6 +124,7 @@ private:
     bool m_isShown = true;
     bool m_isAllowed = true;
     bool m_isRecording = false;
+    bool m_isRunning = false;
     std::array<QMenu *, StatusBarSections::sectionCount> m_menus{};
     CLocalization m_localization;
 };

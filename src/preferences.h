@@ -29,14 +29,16 @@
 
 class CSettingsPart;
 class CShortcutsWindow;
+class CSectionsWindow;
 class CSettingsWindow;
 class MainWindow;
 class QSettings;
 
 // --- Version ------------------------------------------------------------
-// preferences.h 0.2.108
+// preferences.h 0.2.109
 
 // --- Version history ----------------------------------------------------
+// v0.2.109: Edit Macros is a window like the others
 // v0.2.108: Opens Edit Macros
 // v0.2.97: Import and Export of the menu File; each window has files of its own
 // v0.2.96: Keyboard Shortcuts is a window of its own
@@ -52,6 +54,7 @@ namespace chrono_text {
 class Appearance;
 enum class Theme;
 class CThemeEditor;
+class EditMacrosWindow;
 class ImportAndExport;
 
 // Settings › Preferences...: opens the Settings window with Chrono Text's sections, and hands the program's language,
@@ -73,7 +76,9 @@ public:
     CSettingsWindow *window() const;
     // The same for Settings › Keyboard Shortcuts....
     void openShortcuts();
+    // The same for Macro › Edit Macros....
     void openMacros();
+    EditMacrosWindow *macrosWindow() const;
     CShortcutsWindow *shortcutsWindow() const;
     // The same for the Theme Editor, which opens at the language of the current tab.
     void openThemeEditor();
@@ -115,7 +120,7 @@ private:
     // The window works on what Import brought: that is saved first, after a question. False when the user doesn't want to.
     bool settleImported(const std::vector<const CSettingsPart *> &parts, const QString &question);
     // The keys to the search field and the sections, and those of the UI scaling, are the user's, and a change counts at once.
-    void giveKeys(CSettingsWindow &window, const std::function<void(int direction)> &stepScale);
+    void giveKeys(CSectionsWindow &window, const std::function<void(int direction)> &stepScale);
 
     MainWindow &m_mainWindow;
     Appearance &m_appearance;
@@ -123,6 +128,7 @@ private:
     QPointer<CSettingsWindow> m_window;
     QPointer<CShortcutsWindow> m_shortcuts;
     QPointer<CThemeEditor> m_themeEditor;
+    QPointer<EditMacrosWindow> m_macros;
     std::vector<const CSettingsPart *> m_themeParts;  // of the open Settings window
     std::unique_ptr<ImportAndExport> m_importAndExport;
     bool m_resetting = false;

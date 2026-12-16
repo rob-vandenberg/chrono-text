@@ -1,6 +1,6 @@
 # Status of Chrono Text
 
-Version 0.2.106: the window holds documents in tabs, each with a text area that has the reference program's default
+Version 0.2.109: the window holds documents in tabs, each with a text area that has the reference program's default
 keys. New, Open, the saves and the closes of the File menu work, with their questions; the title shows the file's
 full path. The File menu shows a file in the file manager, in a terminal or in its default program, renames it and moves it to the trash. It prints, also to PDF, with line numbers, a header and a footer. It can keep the old version of a file at every save, opens files of more than 2 GB, and opens what is dropped on the window. It saves and loads sessions, and Restore Previous Session brings back the tabs of last time. It keeps the recent files list, files changed or deleted by another program are noticed, and
 files given at start (or to a second start) open in tabs. Exit keeps every tab, unsaved changes included, for the
@@ -21,7 +21,7 @@ Search › Find... finds and counts text, with options, and shows all matches; F
 window too. Settings › Search chooses how it starts. Regular expressions work in both.
 Custom texts, with variables such as the date, come in by a key, by Edit › Insert or from a list at the caret; they are made in
 Settings › Keyboard Shortcuts... › Custom.
-Macros record what is typed, done and searched in the text, play it back as one step for Undo, many times or until the end of the file, and are saved with a name and a key. Edit Macros changes their names, keys and steps.
+Macros record what is typed, done and searched in the text, play it back as one step for Undo, many times or until the end of the file, and are saved with a name and a key. Edit Macros changes their names, keys and steps, and those of the last recording.
 Every menu text can be translated and changes at once with the language; only US English is carried yet.
 The window and menus use the Chrono palette (Light, Dark, Follow the system), Noto Sans 10pt and the UI scaling.
 The window remembers its size and place, and only one Chrono Text runs per person.

@@ -63,9 +63,10 @@
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// preferences.cpp 0.2.108
+// preferences.cpp 0.2.109
 
 // --- Version history ----------------------------------------------------
+// v0.2.109: Edit Macros is a window like the others
 // v0.2.108: Opens Edit Macros, after it closed Keyboard Shortcuts
 // v0.2.106: Delete All Settings names the macros
 // v0.2.105: The choices of an import of shortcuts
@@ -200,7 +201,7 @@ bool Preferences::settleAll()
         if (window != nullptr && !window->settleChanges())
             return false;
     }
-    return closeThemeEditor();
+    return (m_macros == nullptr || m_macros->settleChanges()) && closeThemeEditor();
 }
 
 bool Preferences::settleImported(const std::vector<const CSettingsPart *> &parts, const QString &question)
@@ -265,7 +266,7 @@ std::vector<const CSettingsPart *> Preferences::addParts(CSettingsWindow &window
     return {themes, allStyles};
 }
 
-void Preferences::giveKeys(CSettingsWindow &window, const std::function<void(int)> &stepScale)
+void Preferences::giveKeys(CSectionsWindow &window, const std::function<void(int)> &stepScale)
 {
     const auto scaleKey = [&window, &stepScale](int direction) {
         auto *shortcut = new QShortcut(&window);
@@ -309,6 +310,9 @@ CShortcutsWindow *Preferences::makeShortcuts()
 void Preferences::openShortcuts()
 {
     if (m_shortcuts == nullptr) {
+        // Both change the keys of the macros. It asks about its own changes first.
+        if (m_macros != nullptr && !m_macros->close())
+            return;
         KeyboardCommands &commands = m_mainWindow.keyboardCommands();
         m_shortcuts = makeShortcuts();
         m_shortcuts->setAttribute(Qt::WA_DeleteOnClose);
@@ -323,7 +327,18 @@ void Preferences::openMacros()
     // Both change the keys of the macros. It asks about its own changes first.
     if (m_shortcuts != nullptr && !m_shortcuts->close())
         return;
-    EditMacrosWindow(m_mainWindow.keyboardCommands(), &m_mainWindow).exec();
+    if (m_macros == nullptr) {
+        KeyboardCommands &commands = m_mainWindow.keyboardCommands();
+        m_macros = new EditMacrosWindow(commands, &m_settings, &m_mainWindow);
+        m_macros->setAttribute(Qt::WA_DeleteOnClose);
+        giveKeys(*m_macros, [&commands](int direction) { commands.stepScale(direction); });
+    }
+    bringForward(m_macros);
+}
+
+EditMacrosWindow *Preferences::macrosWindow() const
+{
+    return m_macros;
 }
 
 CShortcutsWindow *Preferences::shortcutsWindow() const
@@ -483,6 +498,8 @@ void Preferences::factoryReset()
 {
     if (m_shortcuts != nullptr && m_shortcuts->hasChanges() && !m_shortcuts->close())
         return;
+    if (m_macros != nullptr && !m_macros->settleChanges())
+        return;
     // The changes to a shipped theme go anyway; a theme of the user's own stays, so its changes are asked about.
     if (m_themeEditor != nullptr && !ThemeChanges::hasDefault(m_themeEditor->edited().name()) && !m_themeEditor->settleChanges())
         return;
@@ -497,6 +514,8 @@ void Preferences::factoryReset()
         m_window->closeWithoutAsking();
     if (m_shortcuts != nullptr)
         m_shortcuts->closeWithoutAsking();
+    if (m_macros != nullptr)
+        m_macros->closeWithoutAsking();
     if (m_themeEditor != nullptr)
         m_themeEditor->closeWithoutAsking();
     CProgramRestart::ask(QStringList(m_settings.fileName()) + text_themes::changedShipped());
@@ -511,10 +530,11 @@ bool Preferences::exportFirst(QWidget *parent)
 
 bool Preferences::eventFilter(QObject *watched, QEvent *event)
 {
-    // Leaving the program with unsaved changes in the Settings window, Keyboard Shortcuts or the Theme Editor asks about them first, as closing
-    // it does.
+    // Leaving the program with unsaved changes in the Settings window, Keyboard Shortcuts, the Theme Editor or Edit Macros asks about them first,
+    // as closing it does.
     if (watched == &m_mainWindow && event->type() == QEvent::Close && !m_resetting) {
-        for (QWidget *window : {static_cast<QWidget *>(m_window.data()), static_cast<QWidget *>(m_shortcuts.data()), static_cast<QWidget *>(m_themeEditor.data())}) {
+        for (QWidget *window : {static_cast<QWidget *>(m_window.data()), static_cast<QWidget *>(m_shortcuts.data()), static_cast<QWidget *>(m_themeEditor.data()),
+                                static_cast<QWidget *>(m_macros.data())}) {
             if (window != nullptr && !window->close()) {
                 event->ignore();
                 return true;

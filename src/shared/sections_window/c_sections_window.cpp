@@ -39,9 +39,10 @@
 #include <numeric>
 
 // --- Version ------------------------------------------------------------
-// c_sections_window.cpp 0.2.103
+// c_sections_window.cpp 0.2.109
 
 // --- Version history ----------------------------------------------------
+// v0.2.109: A section can be taken away
 // v0.2.103: Shortcuts of two keys in a row
 // v0.2.102: The search field and the list are one: the list never takes the keyboard
 // v0.2.96: The list is as wide as the buttons below it when those need more
@@ -233,6 +234,51 @@ void CSectionsWindow::setSectionName(int section, const QString &name)
     m_sections[static_cast<std::size_t>(section)].name = name;
     showList();
     queueSearch();
+}
+
+void CSectionsWindow::removeSection(int section)
+{
+    if (section < 0 || section >= sectionCount())
+        return;
+    const int row = std::max(0, m_list->currentRow());
+    for (int sub = sectionCount() - 1; sub >= 0; --sub) {
+        if (sub != section && m_sections[static_cast<std::size_t>(sub)].parent == section) {
+            removeOne(sub);
+            section -= sub < section ? 1 : 0;
+        }
+    }
+    removeOne(section);
+    showList();
+    if (m_nothing != nullptr)
+        showFound();
+    if (m_current >= 0)
+        return;
+    if (m_list->count() > 0)
+        setCurrentSection(m_list->item(std::min(row, m_list->count() - 1))->data(Qt::UserRole).toInt());
+    else if (m_sections.empty())
+        emit currentSectionChanged(-1);
+}
+
+void CSectionsWindow::removeOne(int section)
+{
+    const auto place = static_cast<std::ptrdiff_t>(section);
+    if (section == m_current)
+        m_marks.mark(nullptr, QString());
+    QScrollArea *scroll = m_sections[static_cast<std::size_t>(section)].scroll;
+    m_pages->removeWidget(scroll);
+    scroll->hide();
+    scroll->deleteLater();  // later: a button on the page may be handling its own click
+    if (m_found.size() == m_sections.size())
+        m_found.erase(m_found.begin() + place);
+    m_sections.erase(m_sections.begin() + place);
+    for (Section &each : m_sections) {
+        if (each.parent > section)
+            --each.parent;
+    }
+    if (m_current == section)
+        m_current = -1;
+    else if (m_current > section)
+        --m_current;
 }
 
 int CSectionsWindow::sectionCount() const
@@ -530,6 +576,8 @@ void CSectionsWindow::search()
     showFound();
     if (!searched().isEmpty())
         openFirstFound();
+    else if (m_current < 0 && m_list->count() > 0)
+        setCurrentSection(m_list->item(0)->data(Qt::UserRole).toInt());  // the open one was taken away during the search
     showMarks(true);
 }
 
@@ -550,7 +598,7 @@ void CSectionsWindow::searchAgain()
     if (m_found != before) {
         showList();
         showFound();
-        if (!searched().isEmpty() && !isShown(m_current))
+        if (!searched().isEmpty() && (m_current < 0 || !isShown(m_current)))
             openFirstFound();
     }
     showMarks(false);
@@ -612,8 +660,10 @@ void CSectionsWindow::showMarks(bool scrollToFirst)
     QMetaObject::invokeMethod(
         this,
         [this, section = m_current] {
+            if (section != m_current || section >= sectionCount())
+                return;
             const Section &shown = m_sections[static_cast<std::size_t>(section)];
-            if (QWidget *first = m_marks.first(shown.page); first != nullptr && section == m_current)
+            if (QWidget *first = m_marks.first(shown.page); first != nullptr)
                 shown.scroll->ensureWidgetVisible(first, 0, CWindowLook::scaledSize(aboveButtons));
         },
         Qt::QueuedConnection);

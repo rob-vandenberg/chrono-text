@@ -486,8 +486,9 @@ to 4), and the owner's decisions.
       UI scaling before works in the main window only.
    3. Undo, Redo, Delete and Select All are one command each, with the keys of the menu and of the text area.
    4. Only keys that differ from the default are kept. A default never takes a key the user gave to another command.
-   5. Restore Defaults works on the open section. For each default key that a command in another section has now
-      it asks the question of 8.1 first; Cancel leaves only that key there.
+   5. Restore Defaults works on all pages at once. It asks one question, "Restore Keyboard shortcuts", and then gives every command its default keys, without questions about keys of others. The
+      first three custom texts come back with their keys. The user's own texts and the saved macros keep their keys, unless a default key needs one. The button is grey only when everything on
+      all pages is default, the same on every page and while searching.
    6. + opens the window "Press the new key". It shows the keys as they are pressed: one key, or two in a row; a third starts again as the first. OK is always needed. Esc
       and Cancel change nothing, so Esc is never assigned. Enter is a key itself as the very first press; once a key stands there it means OK. The window says what is in
       the way of the keys. OK is grey for a reserved key, for a key the command has already, for two keys of which the first is the key of a command, and for one key that
@@ -507,7 +508,7 @@ to 4), and the owner's decisions.
    dropdown or list with a matching item a coloured outline. Grey settings are found too, and the pages of Text area and Editing also by the
    names of the reference program's pages that hold their settings. The window Keyboard Shortcuts has the same field: a command is found by its name and by any of
    its keys, a custom text by its text; a command with exactly the typed key is scrolled into view first. Without a match the page is empty with
-   the grey text "Nothing found", and Restore Defaults is grey. Emptying the field brings every section back; the open
+   the grey text "Nothing found", and Restore Defaults is grey (not in Keyboard Shortcuts, 8.5). Emptying the field brings every section back; the open
    one stays open. Searching changes no setting and loses no unsaved change. Esc empties the field; in an empty field
    it is Cancel.
 10. The Settings window works with the keyboard alone.
@@ -661,7 +662,7 @@ to 4), and the owner's decisions.
 8. Import... in Keyboard Shortcuts opens the file window at once, and the program recognizes the kind of file itself. Chrono Text has the default shortcuts of another editor ready; they come in only with Yes
    to the question of 9.
    1. Every command in the list of description 26 gets exactly the keys of that editor. A command without a key there keeps its own when it is free. A key that does something there which Chrono Text
-      doesn't have does nothing. One exception: UI scaling › Smaller keeps Ctrl+Alt+-, as Larger keeps its keys.
+      doesn't have does nothing. Two exceptions: UI scaling › Smaller keeps Ctrl+Alt+-, as Larger keeps its keys, and F1 stays with Help › About.
    2. Other commands and custom texts keep their keys when those are free, and lose them when the ready-made shortcuts need them, also as the first of two keys. Ctrl+, and the keys of the shipped custom texts stay.
 9. The shortcuts file of that editor is taken by File › Import... and by Keyboard Shortcuts, recognized by what is in it; comments and a comma too many are allowed. It holds only what was changed there, so it adds.
    When the shortcuts in use aren't those of 8, or all shortcuts are cleared first, one question comes: "This file holds only the shortcuts that were changed. Load the default shortcuts of that program first?",
@@ -1126,7 +1127,7 @@ The user's own texts, each put in by a key, the menu or a list (roadmap step 4; 
    the window to change it; Add Shortcut under the rows makes one.
    Everything works at once, and Cancel with Discard brings every text and key back.
 2. It starts with three texts: the warning triangle (U+26A0), the em dash and %date%, with Ctrl+Alt+W, Ctrl+Alt+M and Ctrl+Alt+D. They can be changed and
-   deleted. Restore Defaults puts them back, at the top, and leaves the texts the user made, with their keys. Delete All Settings deletes every text.
+   deleted. Restore Defaults puts them back, at the top, and leaves the texts the user made, with their keys unless a default key needs one. Delete All Settings deletes every text.
 3. The window "Custom text" has a field of several lines in the editor's font (Enter makes a new line, Tab a tab; Shift+Tab and the
    underlined letters leave it), the words below, each with a help text, the keys of the text, OK and Cancel. A word that is clicked, or chosen with Tab and
    Enter, comes at the cursor in place of a selection. OK is grey while the text is empty. Cancel changes nothing, keys included.
@@ -1147,15 +1148,16 @@ The user's own texts, each put in by a key, the menu or a list (roadmap step 4; 
 
 1. The menu: Start Recording, Stop Recording, Playback (Ctrl+Shift+P), Save Current Recorded Macro..., Run a Macro Multiple Times... and Edit Macros..., and under a line the saved macros, each with its
    key; macros with a submenu stand in it. The first five have buttons in the toolbar. Keyboard Shortcuts › Other also has Start or Stop Recording, one command for both.
-   1. Start is grey while recording, and Stop while not. Playback and Save are grey while recording and without a recording; Save also once the recording is saved.
+   1. Start is grey while recording, and Stop while not. Playback and Save are grey while recording and without a recording. Save makes a copy, as often as it is used.
    2. Start throws the last recording away without a question. The last recording stays until the next one, also after Chrono Text is closed.
 2. While recording, the mouse pointer over the text is the arrow turned round, and the status bar says "Recording" in red, also when it is hidden otherwise; a click on it stops. While a macro is recorded or
-   played, Auto-Completion shows nothing and nothing closes by itself.
+   played, Auto-Completion shows nothing and nothing closes by itself. While a macro runs longer than a second, the status bar says "Macro running ...  (press Esc to abort)" at the place of "Recording", one text for a run of
+   many times.
 3. Recorded: what is typed, every key of the text area, and the commands of the menus that work on the text, the marks, the folding and the tabs, with Save, Close, Reload and the custom texts. Commands are
    recorded, never keys, so a macro still works after a change of the shortcuts. A click or a drag with the mouse is recorded as the place or the selection it leaves. Not recorded: opening a
    file, settings, and everything that opens a window, except the searches of 7. A saved macro that is run while recording is recorded as its own steps.
 4. Playback is one step for Undo, in each file that the macro changes. A macro that has Undo or Redo in it isn't one step. A place behind the end of the text is the end.
-5. Save Current Recorded Macro... opens the window "Save Macro" with the name and the keys. OK is grey without a name and for a name that another macro has, which a sentence says.
+5. Save Current Recorded Macro... opens the window "Save Macro" with the name and the keys. OK is grey without a name, for a name that another macro has and for "Current recorded macro", which a sentence says.
 6. Saved macros have no page in Keyboard Shortcuts, but their keys count there: a key that a macro has is named with the macro. Delete All Settings deletes them.
 7. Searches are recorded with their text and every choice of the Find window: Find Next and Find Previous (by menu, key or window), Count, Find All, Replace, Replace All, those in all tabs and in files, and
    Mark. A macro searches with its own text: the texts, choices and history of the Find window stay as they are. The next step waits until a search is ready. A question, such as that of Replace in Files, is
@@ -1164,13 +1166,17 @@ The user's own texts, each put in by a key, the menu or a list (roadmap step 4; 
    without a macro and while recording. All runs together are one step for Undo in each file.
    1. Until the end stops when the caret is on the last line (going up: the first one) as a run begins or on the empty line after it, when a run stays on its line and no line went away, when it turns
       round, and when another file is in front.
-9. Edit Macros... opens a window with the list of the saved macros, and of the chosen one its name, its keys and its steps. It is grey without a saved macro and while recording. When Keyboard Shortcuts is open,
-   that window closes first, with its question about changes.
-   1. Each step is said in plain words, such as: Type “- ”, New line, File › Save, Find the next “cat”. Change Text (or a double click, or F2) changes a typed text in its line; Move Up, Move Down and Delete Step
+9. Edit Macros... opens a window like Keyboard Shortcuts: each macro is a section, with its name, its keys and its steps. "Current recorded macro" stands first, then the saved ones in the order of the menu, those
+   of a submenu under its name. The search field finds names of macros and texts of steps. It is grey while recording, and without a recording and a saved macro. The main window stays usable; a recording or macro
+   made meanwhile comes in the list. Edit Macros and Keyboard Shortcuts are never open together: the open one closes first, with its question about changes.
+   1. Each step is said in plain words, such as: Type “- ”, New line, File › Save, Find the next “cat”. Change Text (or a double click, or F2) changes a typed text, or the text of a search, in its line; for a
+      replacement it opens a small window with "Find what:" and "Replace with:". The text to find can't be empty, and a wrong expression is told as in the Find window. Move Up, Move Down and Delete Step
       work on the chosen step. The last step of a macro can't be deleted, only the macro.
-   2. OK and Apply put everything in use and keep it; Cancel brings back everything since the last Apply, deleted macros too. They are grey while a macro has no name or two have the same one, which a
-      sentence says.
+   2. OK and Apply put everything in use and keep it; Cancel brings back everything since the last Apply, deleted macros too. They are grey while a macro has no name, two have the same one, one is named
+      "Current recorded macro" or an expression is wrong, which a sentence says.
    3. A key that another command has is asked about as in Keyboard Shortcuts. The key of a deleted macro is free at once.
+   4. The steps of the recording can be changed, and it can be deleted; its name and its keys, those of Playback, are grey. What is changed is played from then on, also after a new start. The window opens with it
+      when the last recording wasn't saved. The next recording replaces it. An exported file holds the saved macros only.
 10. While a macro is played, keys and clicks do nothing. Esc stops it after the step it is in; what was done stays, as one step for Undo.
 
 ### Keys of the text area

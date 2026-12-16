@@ -57,9 +57,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_custom_texts.cpp 0.2.106
+// test_custom_texts.cpp 0.2.109
 
 // --- Version history ----------------------------------------------------
+// v0.2.109: Restore Defaults asks nothing about keys
 // v0.2.106: Delete All Settings names the macros
 // v0.2.103: The window that asks for the key has OK
 // v0.2.96: The shortcuts have a window of their own
@@ -156,7 +157,7 @@ private slots:
 
     void discardBringsBackEveryText();
     void restoreDefaultsKeepsTheOwnTexts();
-    void restoreDefaultsAsksForATakenKey();
+    void restoreDefaultsTakesWhatADefaultNeeds();
     void everythingIsKeptForTheNextStart();
     void withoutAnyTextThePageStays();
     void theSearchFindsAText();
@@ -744,21 +745,15 @@ void TestCustomTexts::restoreDefaultsKeepsTheOwnTexts()
     QCOMPARE(commands().keys(own), {key("Ctrl+Alt+F7")});
 }
 
-void TestCustomTexts::restoreDefaultsAsksForATakenKey()
+void TestCustomTexts::restoreDefaultsTakesWhatADefaultNeeds()
 {
-    CKeyboardShortcutsSection *custom = page();
-    const QString own = add("mine");
-    custom->revert();
-    Q_UNUSED(own);
-    commands().setKeys({{dateId, {}}, {"File/Save", {key("Ctrl+Alt+D")}}});
-    answer(this, {[](QWidget *window) { QTest::keyClick(window, Qt::Key_Escape); }});
-    custom->restoreDefaults();
-    QVERIFY(commands().keys(dateId).isEmpty());
-    QCOMPARE(commands().keys("File/Save"), {key("Ctrl+Alt+D")});
-    answer(this, {[](QWidget *window) { clickButton(window, "OK"); }});
-    custom->restoreDefaults();
+    const QString own = add("mine", key("Ctrl+Alt+F7"));
+    commands().setKeys({{dateId, {}}, {"File/Save", {}}, {own, {key("Ctrl+S"), key("Ctrl+Alt+F7")}}});
+    page()->restoreDefaults();
     QCOMPARE(commands().keys(dateId), {key("Ctrl+Alt+D")});
-    QVERIFY(commands().keys("File/Save").isEmpty());
+    QCOMPARE(commands().keys("File/Save"), {key("Ctrl+S")});
+    QCOMPARE(commands().keys(own), {key("Ctrl+Alt+F7")});
+    QVERIFY(!page()->canRestoreDefaults());  // the user's own text is no change
 }
 
 void TestCustomTexts::everythingIsKeptForTheNextStart()

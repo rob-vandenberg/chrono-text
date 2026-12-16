@@ -38,9 +38,10 @@ class QSettings;
 class QStackedWidget;
 
 // --- Version ------------------------------------------------------------
-// c_sections_window.h 0.2.103
+// c_sections_window.h 0.2.109
 
 // --- Version history ----------------------------------------------------
+// v0.2.109: A section can be taken away
 // v0.2.103: Shortcuts of two keys in a row
 // v0.2.102: The search field and the list are one: the list never takes the keyboard
 // v0.1.67: The buttons under the page always have room between them
@@ -69,6 +70,8 @@ public:
     int addSection(const QString &name, QWidget *page, int parentSection = -1);
     // Changes the name a section shows (a language switch); the section keeps its number.
     void setSectionName(int section, const QString &name);
+    // Takes a section away with its page and its sub-sections; those after it get lower numbers. The next one in the list opens when the open one goes.
+    void removeSection(int section);
     int sectionCount() const;
     // -1 too while a search finds nothing.
     int currentSection() const;
@@ -145,6 +148,7 @@ private:
     int leastWidth() const;
     // Whether the list shows the section: always without a search.
     bool isShown(int section) const;
+    void removeOne(int section);
     void search();
     void placePage();
     void searchAgain();

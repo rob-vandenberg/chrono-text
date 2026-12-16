@@ -20,20 +20,22 @@
 #include <QLabel>
 
 // --- Version ------------------------------------------------------------
-// recording_sign.h 0.2.106
+// recording_sign.h 0.2.109
 
 // --- Version history ----------------------------------------------------
+// v0.2.109: Also says that a macro runs
 // v0.2.106: Initial release
 
 namespace chrono_text {
 
-// "Recording" in red at the end of the status bar, while a macro is recorded. A click on it stops.
+// "Recording" in red at the end of the status bar, while a macro is recorded: a click on it stops. While a macro runs, it says that and how to stop.
 class RecordingSign : public QLabel
 {
     Q_OBJECT
 
 public:
     explicit RecordingSign(QWidget *parent = nullptr);
+    void setRunning(bool isRunning);
 
 signals:
     void clicked();
@@ -42,6 +44,9 @@ protected:
     void paintEvent(QPaintEvent *event) override;
     void mousePressEvent(QMouseEvent *event) override;
     void mouseReleaseEvent(QMouseEvent *event) override;
+
+private:
+    bool m_isRunning = false;
 };
 
 } // namespace chrono_text

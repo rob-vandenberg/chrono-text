@@ -49,9 +49,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_settings_keys.cpp 0.2.106
+// test_settings_keys.cpp 0.2.109
 
 // --- Version history ----------------------------------------------------
+// v0.2.109: Restore Defaults restores the shortcuts of all pages
 // v0.2.106: The menu Macro
 // v0.2.103: A reserved key is refused in the window that asks for it
 // v0.2.102: The search field and the list are one
@@ -141,7 +142,7 @@ private slots:
     void preferencesHasItsKey();
     void aUserWhoGaveTheKeyOfPreferencesAwayKeepsIt();
     void aKeyOfAnotherSubSectionIsAskedForAndShownAsLost();
-    void restoreDefaultsWorksOnOneSubSectionAndAsks();
+    void restoreDefaultsWorksOnAllPages();
     void theSameKeyMayStandInBothWindows();
     void twoCommandsOfTheSettingsWindowShareNoKey();
     void theSettingsWindowObeysItsKeysAtOnce();
@@ -340,31 +341,45 @@ void TestSettingsKeys::aKeyOfAnotherSubSectionIsAskedForAndShownAsLost()
     QCOMPARE(shortcuts("File")->shownKeys(save), QStringList({"Ctrl+S", "Ctrl+Z"}));
 }
 
-void TestSettingsKeys::restoreDefaultsWorksOnOneSubSectionAndAsks()
+void TestSettingsKeys::restoreDefaultsWorksOnAllPages()
 {
     QString seen;
+    const QPushButton *button = keysWindow()->restoreDefaultsButton();
+    QVERIFY(!button->isEnabled());
     const QString redo = QStringLiteral("Edit/Redo");
+    const QStringList redoKeys = shortcuts("Edit")->shownKeys(redo);
     answerNextBox(this, "OK", seen);
     shortcuts("Edit")->assign(redo, key("Ctrl+S"));  // from Save
     shortcuts("File")->assign(save, key("F9"));
-    shortcuts("File")->removeButton("File/New", 0)->click();
-    const QStringList own = shortcuts("Edit")->shownKeys(redo);
-    // Cancel leaves only that key; everything else is the default again.
-    answerNextBox(this, "Cancel", seen);
-    shortcuts("File")->restoreDefaults();
-    QCOMPARE(seen, QString("Ctrl+S is assigned to \"Redo\". Reassign it to \"Save\"?"));
-    QVERIFY(shortcuts("File")->shownKeys(save).isEmpty());
-    QCOMPARE(shortcuts("File")->shownKeys("File/New"), QStringList({"Ctrl+N"}));
-    QCOMPARE(shortcuts("Edit")->shownKeys(redo), own);
-    answerNextBox(this, "OK", seen);
-    shortcuts("File")->restoreDefaults();
-    QCOMPARE(shortcuts("File")->shownKeys(save), QStringList({"Ctrl+S"}));
-    QVERIFY(!shortcuts("Edit")->shownKeys(redo).contains("Ctrl+S"));
-    QVERIFY(!keysWindow()->hasChanges());  // every key is as it was saved
-    // The key of Preferences... comes back too.
     shortcuts("Settings")->removeButton(preferences, 0)->click();
-    shortcuts("Settings")->restoreDefaults();
+    QVERIFY(button->isEnabled());
+    // On another page, and also while a search finds nothing.
+    keysWindow()->searchField()->setText("zzz");
+    QCOMPARE(keysWindow()->currentSection(), -1);
+    QVERIFY(button->isEnabled());
+    QString title;
+    QString text;
+    for (const char *answer : {"Cancel", "Restore Defaults"}) {
+        QTimer::singleShot(0, this, [&, answer] {
+            QWidget *box = QApplication::activeModalWidget();
+            title = box->windowTitle();
+            text.clear();
+            for (const QLabel *label : box->findChildren<QLabel *>())
+                text += label->text();
+            for (QPushButton *each : box->findChildren<QPushButton *>()) {
+                if (each->text().remove('&') == QLatin1String(answer))
+                    each->click();
+            }
+        });
+        keysWindow()->restoreDefaultsButton()->click();
+        QCOMPARE(title, QString("Restore Keyboard shortcuts"));
+        QCOMPARE(text, QString("This resets ALL keyboard shortcuts to their defaults, not just those on the current page."));
+        QCOMPARE(shortcuts("File")->shownKeys(save), QStringList({QLatin1String(answer) == "Cancel" ? "F9" : "Ctrl+S"}));
+    }
+    QCOMPARE(shortcuts("Edit")->shownKeys(redo), redoKeys);
     QCOMPARE(shortcuts("Settings")->shownKeys(preferences), QStringList({"Ctrl+,"}));
+    QVERIFY(!button->isEnabled());
+    QVERIFY(!keysWindow()->hasChanges());  // every key is as it was saved
 }
 
 void TestSettingsKeys::theSameKeyMayStandInBothWindows()
@@ -807,9 +822,7 @@ void TestSettingsKeys::theScalingKeysAreKeysOfBothWindows()
     answerNextBox(this, "OK", seen);
     shortcuts("Settings")->assign(toNext, key("Ctrl+Alt+0"));
     QVERIFY(shortcuts("Other")->shownKeys("UI scaling/Back to 100%").isEmpty());
-    answerNextBox(this, "OK", seen);
     shortcuts("Other")->restoreDefaults();
-    QCOMPARE(seen, QString("Ctrl+Alt+0 is assigned to \"Next section\". Reassign it to \"Back to 100%\"?"));
     QCOMPARE(shortcuts("Settings")->shownKeys(toNext), QStringList({"PgDown"}));
     // As 0.0.36 could save it: the user's own key goes before a default.
     m_settings->setValue("keyboard-shortcuts/Settings%20window%2FNext%20section", "PgDown Ctrl+Alt+0");

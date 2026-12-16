@@ -37,9 +37,10 @@
 #include <tuple>
 
 // --- Version ------------------------------------------------------------
-// keyboard_commands.cpp 0.2.108
+// keyboard_commands.cpp 0.2.109
 
 // --- Version history ----------------------------------------------------
+// v0.2.109: Restore Defaults for all shortcuts at once
 // v0.2.108: Takes the changes of the window Edit Macros
 // v0.2.106: The macros; says which command was used; runs a command
 // v0.2.105: Reads keys from a text
@@ -318,8 +319,14 @@ QList<QKeySequence> KeyboardCommands::defaultKeys(const QString &id) const
     const Entry *entry = find(id);
     if (entry == nullptr)
         return {};
-    // The keys of a text or a macro the user made are his own: Restore Defaults leaves them.
-    return (entry->place == CustomPlace || entry->place == MacroPlace) && entry->defaults.isEmpty() ? entry->keys : entry->defaults;
+    return hasOwnKeys(id) ? entry->keys : entry->defaults;
+}
+
+// Those of a text or a macro that the user made: Restore Defaults leaves them.
+bool KeyboardCommands::hasOwnKeys(const QString &id) const
+{
+    const Entry *entry = find(id);
+    return entry != nullptr && (entry->place == CustomPlace || entry->place == MacroPlace) && entry->defaults.isEmpty();
 }
 
 void KeyboardCommands::setKeys(const Keys &keys)
@@ -490,6 +497,11 @@ void KeyboardCommands::setOwnActions(const QVariant &actions)
 QVariant KeyboardCommands::defaultOwnActions() const
 {
     return QVariantMap{{textsPart, packed(m_texts->withDefaults())}};
+}
+
+bool KeyboardCommands::hasDefaultOwnActions() const
+{
+    return packed(m_texts->all()) == packed(m_texts->withDefaults());
 }
 
 CSectionKeys::Keys KeyboardCommands::settingsWindowKeys() const

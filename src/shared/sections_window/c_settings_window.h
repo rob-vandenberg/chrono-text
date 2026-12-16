@@ -33,9 +33,10 @@ class QFileDialog;
 class QPushButton;
 
 // --- Version ------------------------------------------------------------
-// c_settings_window.h 0.2.105
+// c_settings_window.h 0.2.109
 
 // --- Version history ----------------------------------------------------
+// v0.2.109: Restore Defaults for all pages at once
 // v0.2.105: Import opens the window for a file at once; a program can add something to that window
 // v0.2.104: Import can have a menu, with ready-made settings
 // v0.2.97: Other windows can have files of their own; unsaved changes can be settled without closing the window
@@ -80,6 +81,8 @@ public:
 
     // The buttons, by what they do.
     QPushButton *restoreDefaultsButton() const;
+    // Restore Defaults asks this section, whatever page is open: for a window whose pages are restored together.
+    void setRestorer(CSettingsSection *section);
     QPushButton *okButton() const;
     QPushButton *applyButton() const;
     QPushButton *cancelButton() const;
@@ -146,6 +149,7 @@ protected:
 private:
     void showApply();
     void showRestoreDefaults();
+    CSettingsSection *restorer() const;
     // Saves every section; false when one of them could not.
     bool saved();
     void importSettings();
@@ -161,6 +165,7 @@ private:
     QString m_programName;
     QSettings *m_settings;
     std::vector<CSettingsSection *> m_sections;
+    CSettingsSection *m_restorer = nullptr;  // null: the open page
     std::vector<std::unique_ptr<CSettingsPart>> m_parts;
     CSettingsFileDialogs m_dialogs;
     FileReader m_reader;

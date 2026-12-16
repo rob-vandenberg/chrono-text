@@ -32,12 +32,14 @@
 #include <QInputMethodEvent>
 
 #include <algorithm>
+#include <chrono>
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// macro_player.cpp 0.2.107
+// macro_player.cpp 0.2.109
 
 // --- Version history ----------------------------------------------------
+// v0.2.109: Tells that it takes long
 // v0.2.107: Searches, many runs, and Esc stops
 // v0.2.106: Initial release
 
@@ -47,6 +49,10 @@ MacroPlayer::MacroPlayer(Parts parts, QObject *parent)
     : QObject(parent)
     , m_parts(std::move(parts))
 {
+    using namespace std::chrono_literals;
+    m_untilLong.setSingleShot(true);
+    m_untilLong.setInterval(1s);
+    connect(&m_untilLong, &QTimer::timeout, this, &MacroPlayer::takesLong);
 }
 
 void MacroPlayer::play(const MacroSteps &steps, const MacroRuns &runs)
@@ -59,6 +65,7 @@ void MacroPlayer::play(const MacroSteps &steps, const MacroRuns &runs)
         return step.command == QLatin1String("Edit/Undo") || step.command == QLatin1String("Edit/Redo");
     });
     emit started();
+    m_untilLong.start();  // its signal comes in breathe(), or while a step asks something
     {
         const PlayGuard guard;
         m_sinceBreath.start();
@@ -70,6 +77,7 @@ void MacroPlayer::play(const MacroSteps &steps, const MacroRuns &runs)
         }
         m_parts.finder->endRun();
     }
+    m_untilLong.stop();
     closeUndoSteps();
     m_isPlaying = false;
     emit ended();

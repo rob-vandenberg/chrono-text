@@ -25,9 +25,10 @@
 #include <QPainter>
 
 // --- Version ------------------------------------------------------------
-// recording_sign.cpp 0.2.106
+// recording_sign.cpp 0.2.109
 
 // --- Version history ----------------------------------------------------
+// v0.2.109: Also says that a macro runs
 // v0.2.106: Initial release
 
 namespace chrono_text {
@@ -37,9 +38,15 @@ RecordingSign::RecordingSign(QWidget *parent)
 {
     constexpr int beside = 8;
     setObjectName(QStringLiteral("recording"));
-    setCursor(Qt::PointingHandCursor);
     setContentsMargins(beside, 0, beside, 0);
-    showTranslated(this, [this] { setText(tr("Recording")); });
+    showTranslated(this, [this] { setRunning(m_isRunning); });
+}
+
+void RecordingSign::setRunning(bool isRunning)
+{
+    m_isRunning = isRunning;
+    setText(isRunning ? tr("Macro running ...  (press Esc to abort)") : tr("Recording"));
+    setCursor(isRunning ? Qt::ArrowCursor : Qt::PointingHandCursor);
 }
 
 void RecordingSign::paintEvent(QPaintEvent *)
@@ -56,7 +63,7 @@ void RecordingSign::mousePressEvent(QMouseEvent *event)
 
 void RecordingSign::mouseReleaseEvent(QMouseEvent *event)
 {
-    if (event->button() == Qt::LeftButton && rect().contains(event->position().toPoint()))
+    if (!m_isRunning && event->button() == Qt::LeftButton && rect().contains(event->position().toPoint()))
         emit clicked();
 }
 

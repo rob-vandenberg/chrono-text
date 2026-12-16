@@ -40,9 +40,10 @@
 #include <functional>
 
 // --- Version ------------------------------------------------------------
-// document_status_bar.cpp 0.2.106
+// document_status_bar.cpp 0.2.109
 
 // --- Version history ----------------------------------------------------
+// v0.2.109: Says that a macro runs
 // v0.2.106: Says that a macro is recorded
 // v0.2.83: Documents with two text areas
 // v0.2.81: setAllowed(), for the modes without it
@@ -170,7 +171,19 @@ void DocumentStatusBar::setShown(bool isShown)
 void DocumentStatusBar::setRecording(bool isRecording)
 {
     m_isRecording = isRecording;
-    m_recording->setVisible(isRecording);
+    showSign();
+}
+
+void DocumentStatusBar::setRunning(bool isRunning)
+{
+    m_isRunning = isRunning;
+    showSign();
+}
+
+void DocumentStatusBar::showSign()
+{
+    m_recording->setRunning(m_isRunning);
+    m_recording->setVisible(m_isRecording || m_isRunning);
     setShown(m_isShown);
 }
 

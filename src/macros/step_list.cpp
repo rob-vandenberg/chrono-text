@@ -17,6 +17,8 @@
 
 #include "step_list.h"
 
+#include "replace_texts_window.h"
+
 #include <QHBoxLayout>
 #include <QLineEdit>
 #include <QListWidget>
@@ -31,22 +33,36 @@
 #include <limits>
 #include <utility>
 // --- Version ------------------------------------------------------------
-// step_list.cpp 0.2.108
+// step_list.cpp 0.2.109
 
 // --- Version history ----------------------------------------------------
+// v0.2.109: The texts of searches and replacements
 // v0.2.108: Initial release
 
 namespace chrono_text {
 
 namespace {
 
-constexpr int typedRole = Qt::UserRole;
+constexpr int textRole = Qt::UserRole;
+
+bool replaces(const MacroStep &step)
+{
+    return step.search && step.search->replaces();
+}
+
+// Of a typed text and of a search; none of a step without one.
+QString textOf(const MacroStep &step)
+{
+    if (!step.search)
+        return step.text;
+    return step.search->isOfMarks() ? QString() : step.search->options.text;
+}
 
 // Shows the sentence of a step, and edits only the text in it.
-class TypedText : public QStyledItemDelegate
+class StepText : public QStyledItemDelegate
 {
 public:
-    TypedText(std::function<void(int row, const QString &typed)> change, QObject *parent)
+    StepText(std::function<void(int row, const QString &text)> change, QObject *parent)
         : QStyledItemDelegate(parent)
         , m_change(std::move(change))
     {
@@ -66,11 +82,11 @@ public:
         const int top = std::clamp(option.rect.center().y() - height / 2, 0, std::max(0, space.height() - height));
         editor->setGeometry(0, top, space.width(), height);
     }
-    void setEditorData(QWidget *editor, const QModelIndex &index) const override { static_cast<QLineEdit *>(editor)->setText(index.data(typedRole).toString()); }
+    void setEditorData(QWidget *editor, const QModelIndex &index) const override { static_cast<QLineEdit *>(editor)->setText(index.data(textRole).toString()); }
     void setModelData(QWidget *editor, QAbstractItemModel *, const QModelIndex &index) const override { m_change(index.row(), static_cast<QLineEdit *>(editor)->text()); }
 
 private:
-    std::function<void(int row, const QString &typed)> m_change;
+    std::function<void(int row, const QString &text)> m_change;
 };
 
 } // namespace
@@ -82,8 +98,8 @@ StepList::StepList(const KeyboardCommands &commands, QWidget *parent)
 {
     m_list->setObjectName(QStringLiteral("steps"));
     m_list->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);  // a long step ends in dots, and its hint has it whole
-    m_list->setEditTriggers(QAbstractItemView::DoubleClicked | QAbstractItemView::EditKeyPressed);
-    m_list->setItemDelegate(new TypedText([this](int row, const QString &typed) { changeText(row, typed); }, m_list));
+    m_list->setEditTriggers(QAbstractItemView::NoEditTriggers);
+    m_list->setItemDelegate(new StepText([this](int row, const QString &text) { changeText(row, text); }, m_list));
     auto *buttons = new QVBoxLayout;
     const auto add = [buttons](const QString &text, const char *name) {
         auto *button = new QPushButton(text);
@@ -101,10 +117,9 @@ StepList::StepList(const KeyboardCommands &commands, QWidget *parent)
     row->setContentsMargins(0, 0, 0, 0);
     row->addWidget(m_list, 1);
     row->addLayout(buttons);
-    connect(m_change, &QPushButton::clicked, this, [this] {
-        m_list->setFocus();
-        m_list->editItem(m_list->currentItem());
-    });
+    connect(m_change, &QPushButton::clicked, this, &StepList::changeStep);
+    connect(m_list, &QListWidget::itemDoubleClicked, this, &StepList::changeStep);
+    connect(new QShortcut(Qt::Key_F2, m_list, nullptr, nullptr, Qt::WidgetShortcut), &QShortcut::activated, this, &StepList::changeStep);
     connect(m_up, &QPushButton::clicked, this, [this] { move(-1); });
     connect(m_down, &QPushButton::clicked, this, [this] { move(1); });
     connect(m_delete, &QPushButton::clicked, this, &StepList::removeStep);
@@ -120,28 +135,56 @@ void StepList::setSteps(const MacroSteps &steps)
     {
         const QSignalBlocker quiet(m_list);
         m_list->clear();
-        for (const MacroStep &step : steps) {
-            const QString name = m_names.of(step);
-            auto *item = new QListWidgetItem(name, m_list);
-            item->setToolTip(name.toHtmlEscaped());
-            item->setData(typedRole, step.text);
-            item->setFlags(step.text.isEmpty() ? Qt::ItemIsSelectable | Qt::ItemIsEnabled : Qt::ItemIsSelectable | Qt::ItemIsEnabled | Qt::ItemIsEditable);
+        for (int row = 0; row < steps.size(); ++row) {
+            auto *item = new QListWidgetItem(m_list);
+            item->setFlags(Qt::ItemIsSelectable | Qt::ItemIsEnabled | Qt::ItemIsEditable);
+            showStep(row);
         }
     }
     m_list->setCurrentRow(steps.isEmpty() ? -1 : 0);
     showUsable();
 }
 
-void StepList::changeText(int row, const QString &typed)
+void StepList::showStep(int row)
+{
+    const QString name = m_names.of(m_steps[row]);
+    QListWidgetItem *item = m_list->item(row);
+    item->setText(name);
+    item->setToolTip(name.toHtmlEscaped());
+    item->setData(textRole, textOf(m_steps[row]));
+}
+
+void StepList::changeStep()
+{
+    const int row = m_list->currentRow();
+    if (row < 0 || textOf(m_steps[row]).isEmpty())
+        return;
+    if (!replaces(m_steps[row])) {
+        m_list->setFocus();
+        m_list->editItem(m_list->currentItem());
+        return;
+    }
+    ReplaceTextsWindow window(*m_steps[row].search, this);
+    if (window.exec() == QDialog::Accepted)
+        replaceStep(row, MacroStep::ofSearch(window.step()));
+}
+
+void StepList::changeText(int row, const QString &text)
 {
     // A step without a text does nothing: Delete Step is there for that.
-    if (row >= m_steps.size() || typed.isEmpty() || typed == m_steps[row].text)
+    if (row >= m_steps.size() || text.isEmpty())
         return;
-    m_steps[row].text = typed;
-    QListWidgetItem *item = m_list->item(row);
-    item->setText(StepNames::ofText(typed));
-    item->setToolTip(item->text().toHtmlEscaped());
-    item->setData(typedRole, typed);
+    MacroStep step = m_steps[row];
+    (step.search ? step.search->options.text : step.text) = text;
+    replaceStep(row, step);
+}
+
+void StepList::replaceStep(int row, const MacroStep &step)
+{
+    if (step == m_steps[row])
+        return;
+    m_steps[row] = step;
+    showStep(row);
     emit changed(m_steps);
 }
 
@@ -164,7 +207,10 @@ void StepList::removeStep()
     if (row < 0 || m_steps.size() < 2)
         return;
     m_steps.removeAt(row);
-    delete m_list->takeItem(row);
+    {
+        const QSignalBlocker quiet(m_list);  // it chooses another row before this one is gone
+        delete m_list->takeItem(row);
+    }
     showUsable();
     emit changed(m_steps);
 }
@@ -172,7 +218,7 @@ void StepList::removeStep()
 void StepList::showUsable()
 {
     const int row = m_list->currentRow();
-    m_change->setEnabled(row >= 0 && !m_steps[row].text.isEmpty());
+    m_change->setEnabled(row >= 0 && !textOf(m_steps[row]).isEmpty());
     m_up->setEnabled(row > 0);
     m_down->setEnabled(row >= 0 && row + 1 < m_steps.size());
     m_delete->setEnabled(row >= 0 && m_steps.size() > 1);  // a macro has a step: the whole macro has its own button

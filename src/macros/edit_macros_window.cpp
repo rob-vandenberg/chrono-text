@@ -17,182 +17,203 @@
 
 #include "edit_macros_window.h"
 
-#include "custom_texts/key_rows.h"
-#include "fixed_dialog.h"
+#include "c_message_box.h"
 #include "keyboard_commands.h"
-#include "settings/program_scale.h"
-#include "settings/scaled_sizes.h"
-#include "step_list.h"
+#include "macro_page.h"
+#include "search/finder.h"
+#include "shared/sections_window/c_settings_buttons.h"
 
-#include <QDialogButtonBox>
-#include <QGridLayout>
-#include <QHBoxLayout>
-#include <QLabel>
-#include <QLineEdit>
-#include <QListWidget>
+#include <QBoxLayout>
+#include <QCloseEvent>
+#include <QHash>
+#include <QKeyEvent>
 #include <QPushButton>
-#include <QShortcut>
-#include <QShowEvent>
-#include <QSignalBlocker>
-#include <QVBoxLayout>
+#include <QTimer>
+
+#include <algorithm>
+
 // --- Version ------------------------------------------------------------
-// edit_macros_window.cpp 0.2.108
+// edit_macros_window.cpp 0.2.109
 
 // --- Version history ----------------------------------------------------
+// v0.2.109: A window with sections; tells a wrong regular expression; the last recording stands first
 // v0.2.108: Initial release
 
 namespace chrono_text {
 
 namespace {
 
-constexpr QSize firstSize(760, 480);
-constexpr int listWidth = 220;
-constexpr int buttonSide = 24;
-constexpr int mostCharacters = 100;
+constexpr QSize firstSize(860, 540);
+constexpr QSize smallestSize(700, 420);
 
 } // namespace
 
-EditMacrosWindow::EditMacrosWindow(KeyboardCommands &commands, QWidget *parent)
-    : QDialog(parent)
+EditMacrosWindow::EditMacrosWindow(KeyboardCommands &commands, QSettings *settings, QWidget *parent)
+    : CSectionsWindow(settings, QStringLiteral("edit-macros/place"), firstSize, smallestSize, parent)
+    , m_commands(commands)
     , m_edited(commands)
-    , m_list(new QListWidget)
-    , m_delete(new QPushButton(tr("De&lete Macro")))
-    , m_macro(new QWidget)
-    , m_name(new QLineEdit)
-    , m_keys(new KeyRows(m_edited, QString(), [this] { return m_name->text().trimmed(); }))
-    , m_steps(new StepList(commands))
-    , m_problem(new QLabel)
+    , m_names(commands)
+    , m_delete(new QPushButton)
+    , m_buttons(new CSettingsButtons)
 {
-    setWindowTitle(tr("Edit Macros"));
-    m_list->setObjectName(QStringLiteral("macros"));
-    setScaledFixedWidth(m_list, listWidth);
-    m_delete->setObjectName(QStringLiteral("deleteMacro"));
+    enableSearch([this](int section, const QString &words) { return hasWords(section, words); });
     m_delete->setAutoDefault(false);
-    m_name->setObjectName(QStringLiteral("name"));
-    m_name->setMaxLength(mostCharacters);
-
-    auto *macrosLabel = new QLabel(tr("&Macros:"));
-    auto *nameLabel = new QLabel(tr("&Name:"));
-    auto *keysLabel = new QLabel(tr("&Keys:"));
-    auto *stepsLabel = new QLabel(tr("&Steps:"));
-    macrosLabel->setBuddy(m_list);
-    nameLabel->setBuddy(m_name);
-    keysLabel->setBuddy(m_keys->addButton());
-    stepsLabel->setBuddy(m_steps->list());
-    setScaledMinimumHeight(keysLabel, buttonSide);  // level with the first key
-    auto *left = new QVBoxLayout;
-    left->addWidget(macrosLabel);
-    left->addWidget(m_list, 1);
-    left->addWidget(m_delete, 0, Qt::AlignLeft);
-    auto *fields = new QGridLayout;
-    fields->addWidget(nameLabel, 0, 0);
-    fields->addWidget(m_name, 0, 1);
-    fields->addWidget(keysLabel, 1, 0, Qt::AlignTop);
-    fields->addWidget(m_keys, 1, 1, Qt::AlignLeft | Qt::AlignTop);
-    auto *right = new QVBoxLayout(m_macro);
-    right->setContentsMargins(0, 0, 0, 0);
-    right->addLayout(fields);
-    right->addWidget(stepsLabel);
-    right->addWidget(m_steps, 1);
-    auto *both = new QHBoxLayout;
-    both->addLayout(left);
-    both->addWidget(m_macro, 1);
-    m_problem->setObjectName(QStringLiteral("problem"));
-    m_problem->setTextFormat(Qt::PlainText);
-    m_problem->setMinimumHeight(m_problem->fontMetrics().height());
-    auto *buttons = new QDialogButtonBox;
-    m_ok = buttons->addButton(tr("&OK"), QDialogButtonBox::AcceptRole);
-    m_ok->setObjectName(QStringLiteral("ok"));
-    m_ok->setDefault(true);
-    m_cancel = buttons->addButton(tr("&Cancel"), QDialogButtonBox::RejectRole);
-    m_cancel->setObjectName(QStringLiteral("cancel"));
-    m_apply = buttons->addButton(tr("&Apply"), QDialogButtonBox::ApplyRole);
-    m_apply->setObjectName(QStringLiteral("apply"));
-    auto *column = new QVBoxLayout(this);
-    column->addLayout(both, 1);
-    column->addWidget(m_problem);
-    column->addWidget(buttons);
-
-    for (const Macro &macro : m_edited.all())
-        m_list->addItem(macro.name);
-    connect(m_list, &QListWidget::currentRowChanged, this, &EditMacrosWindow::showMacro);
+    m_delete->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Fixed);
+    listButtons()->addWidget(m_delete, 1);
+    rightButtons()->addWidget(m_buttons);
+    showTexts();
+    showMacros();
+    // A recording that a saved macro has too isn't what the user comes for.
+    if (m_edited.all().size() > 1 && EditedMacros::isRecording(m_edited.all().constFirst()) && commands.macros()->isRecordingSaved())
+        setCurrentSection(1);
+    connect(this, &CSectionsWindow::currentSectionChanged, this, &EditMacrosWindow::check);
     connect(m_delete, &QPushButton::clicked, this, &EditMacrosWindow::removeMacro);
-    connect(new QShortcut(QKeySequence::Delete, m_list, nullptr, nullptr, Qt::WidgetShortcut), &QShortcut::activated, this, &EditMacrosWindow::removeMacro);
-    connect(m_name, &QLineEdit::textEdited, this, [this] {
-        m_edited.rename(m_list->currentRow(), m_name->text().trimmed());
-        m_list->currentItem()->setText(m_name->text().trimmed());
-        check();
+    connect(okButton(), &QPushButton::clicked, this, [this] {
+        if (hasChanges())
+            apply();
+        close();
     });
-    connect(m_keys, &KeyRows::shown, this, [this] {
-        m_edited.setKeys(m_keys->keys());
-        orderForTab();
-        check();
-    });
-    connect(m_steps, &StepList::changed, this, [this](const MacroSteps &steps) {
-        m_edited.setSteps(m_list->currentRow(), steps);
-        check();
-    });
-    connect(buttons, &QDialogButtonBox::accepted, this, [this] {
-        if (m_edited.hasChanges())
-            m_edited.keep();
-        accept();
-    });
-    connect(buttons, &QDialogButtonBox::rejected, this, &QDialog::reject);
-    connect(m_apply, &QPushButton::clicked, this, [this] {
-        m_edited.keep();
-        check();
-    });
-    m_list->setCurrentRow(0);
-    showMacro();
-    m_list->setFocus();
-    resize(scaledSize(firstSize.width()), scaledSize(firstSize.height()));
+    connect(applyButton(), &QPushButton::clicked, this, &EditMacrosWindow::apply);
+    connect(cancelButton(), &QPushButton::clicked, this, &QWidget::close);
+    connect(commands.macros(), &Macros::changed, this, &EditMacrosWindow::queueTakeOver);
+    connect(commands.macros(), &Macros::recordingChanged, this, &EditMacrosWindow::queueTakeOver);
+    connect(&commands, &KeyboardCommands::keysChanged, this, &EditMacrosWindow::queueTakeOver);
 }
 
-void EditMacrosWindow::showEvent(QShowEvent *event)
+QPushButton *EditMacrosWindow::okButton() const
 {
-    if (!event->spontaneous())
-        centreOnMainWindow(this);
-    QDialog::showEvent(event);
+    return m_buttons->okButton();
 }
 
-void EditMacrosWindow::showMacro()
+QPushButton *EditMacrosWindow::applyButton() const
 {
-    const int row = m_list->currentRow();
-    m_macro->setEnabled(row >= 0);
-    m_delete->setEnabled(row >= 0);
-    const Macro macro = row < 0 ? Macro() : m_edited.all()[row];
-    m_name->setText(macro.name);
-    m_keys->setAction(row < 0 ? QString() : KeyboardCommands::macroCommand(macro.id));
-    m_steps->setSteps(macro.steps);
+    return m_buttons->applyButton();
+}
+
+QPushButton *EditMacrosWindow::cancelButton() const
+{
+    return m_buttons->cancelButton();
+}
+
+MacroPage *EditMacrosWindow::currentPage() const
+{
+    const int section = currentSection();
+    return section < 0 ? nullptr : qobject_cast<MacroPage *>(page(section));
+}
+
+void EditMacrosWindow::showTexts()
+{
+    setWindowTitle(tr("Chrono Text - Edit Macros"));
+    m_delete->setText(tr("De&lete Macro"));
+}
+
+void EditMacrosWindow::showMacros()
+{
+    const MacroPage *open = currentPage();
+    const QString chosen = open == nullptr ? QString() : open->id();
+    setUpdatesEnabled(false);
+    while (sectionCount() > 0)
+        removeSection(sectionCount() - 1);
+    QHash<QString, int> submenus;
+    for (const Macro &macro : m_edited.all()) {
+        int submenu = -1;
+        if (!macro.submenu.isEmpty()) {
+            if (!submenus.contains(macro.submenu))
+                submenus.insert(macro.submenu, addSection(macro.submenu, new QWidget));
+            submenu = submenus.value(macro.submenu);
+        }
+        addMacro(macro, submenu);
+    }
+    setCurrentSection(0);
+    for (int section = 0; section < sectionCount(); ++section) {
+        if (const auto *each = qobject_cast<MacroPage *>(page(section)); each != nullptr && each->id() == chosen)
+            setCurrentSection(section);
+    }
+    setUpdatesEnabled(true);
+    queueSearch();
+    check();
+}
+
+void EditMacrosWindow::addMacro(const Macro &macro, int submenu)
+{
+    auto *made = new MacroPage(m_edited, m_commands, macro.id);
+    addSection(macro.name, made, submenu);
+    connect(made, &MacroPage::renamed, this, [this, made](const QString &name) {
+        for (int section = 0; section < sectionCount(); ++section) {
+            if (page(section) == made)
+                setSectionName(section, name);
+        }
+        check();
+    });
+    connect(made, &MacroPage::keysChanged, this, [this, made] {
+        for (int section = 0; section < sectionCount(); ++section) {
+            if (auto *other = qobject_cast<MacroPage *>(page(section)); other != nullptr && other != made)
+                other->showKeys();
+        }
+        check();
+    });
+    connect(made, &MacroPage::stepsChanged, this, &EditMacrosWindow::check);
+}
+
+void EditMacrosWindow::queueTakeOver()
+{
+    if (m_isTakeOverQueued)
+        return;
+    m_isTakeOverQueued = true;
+    QTimer::singleShot(0, this, &EditMacrosWindow::takeOver);
+}
+
+void EditMacrosWindow::takeOver()
+{
+    m_isTakeOverQueued = false;
+    if (m_edited.takeOver()) {
+        showMacros();
+        return;
+    }
+    for (int section = 0; section < sectionCount(); ++section) {
+        if (auto *each = qobject_cast<MacroPage *>(page(section)); each != nullptr)
+            each->showKeys();
+    }
     check();
 }
 
 void EditMacrosWindow::removeMacro()
 {
-    const int row = m_list->currentRow();
-    if (row < 0)
+    const MacroPage *open = currentPage();
+    if (open == nullptr)
         return;
-    {
-        const QSignalBlocker quiet(m_list);
-        m_edited.remove(row);
-        delete m_list->takeItem(row);
+    const Macro *macro = m_edited.find(open->id());
+    const QString submenu = macro == nullptr ? QString() : macro->submenu;
+    int section = currentSection();
+    m_edited.remove(open->id());
+    // The last one of a submenu takes its heading along.
+    const QList<Macro> &left = m_edited.all();
+    if (!submenu.isEmpty() && std::none_of(left.cbegin(), left.cend(), [&submenu](const Macro &each) { return each.submenu == submenu; })) {
+        while (section > 0 && qobject_cast<MacroPage *>(page(section)) != nullptr)
+            --section;
     }
-    showMacro();
+    removeSection(section);
+    for (int each = 0; each < sectionCount(); ++each) {
+        if (auto *other = qobject_cast<MacroPage *>(page(each)); other != nullptr)
+            other->showKeys();
+    }
+    check();
 }
 
-void EditMacrosWindow::orderForTab()
+void EditMacrosWindow::apply()
 {
-    setTabOrder(m_list, m_delete);
-    setTabOrder(m_delete, m_name);
-    setTabOrder(m_keys->orderAfter(m_name), m_steps->list());
+    m_edited.keep();
+    check();
 }
 
 void EditMacrosWindow::check()
 {
     const QString wrong = problem();
-    m_problem->setText(wrong);
-    m_ok->setEnabled(wrong.isEmpty());
-    m_apply->setEnabled(wrong.isEmpty() && m_edited.hasChanges());
+    if (MacroPage *open = currentPage(); open != nullptr)
+        open->tell(wrong, wrong.isEmpty() ? QString() : m_edited.expressionError());
+    okButton()->setEnabled(wrong.isEmpty());
+    applyButton()->setEnabled(wrong.isEmpty() && hasChanges());
+    m_delete->setEnabled(currentPage() != nullptr);
 }
 
 QString EditMacrosWindow::problem() const
@@ -201,11 +222,90 @@ QString EditMacrosWindow::problem() const
     for (const Macro &macro : m_edited.all()) {
         if (macro.name.isEmpty())
             return tr("A macro has no name.");
+        if (!EditedMacros::isRecording(macro) && macro.name == Macros::recordingName())
+            continue;
         if (names.contains(macro.name))
             return tr("There are two macros with the name \u201c%1\u201d.").arg(macro.name);
         names.append(macro.name);
     }
-    return {};
+    if (m_edited.hasRecordingName())
+        return tr("The name \u201c%1\u201d is kept for the last recording.").arg(Macros::recordingName());
+    return m_edited.expressionError().isEmpty() ? QString() : Finder::wrongExpressionMessage();
+}
+
+bool EditMacrosWindow::hasWords(int section, const QString &words) const
+{
+    const auto *shown = qobject_cast<MacroPage *>(page(section));
+    if (shown == nullptr)
+        return false;
+    // The macro that is being changed stays open, also when it loses the words.
+    if (section == currentSection() && focusWidget() != nullptr && shown->isAncestorOf(focusWidget()))
+        return true;
+    const Macro *macro = m_edited.find(shown->id());
+    return macro != nullptr && std::any_of(macro->steps.cbegin(), macro->steps.cend(), [this, &words](const MacroStep &step) {
+        return m_names.of(step).contains(words, Qt::CaseInsensitive);
+    });
+}
+
+bool EditMacrosWindow::settleChanges()
+{
+    if (!hasChanges())
+        return true;
+    CMessageBox ask(CMessageBox::Question, tr("Unsaved changes"), tr("Save the changes you made in Edit Macros?"), CMessageBox::NoButton, this);
+    QPushButton *discard = ask.addButton(tr("Discard"), CMessageBox::ResetRole);  // aligned left
+    QPushButton *save = ask.addButton(tr("Save"), CMessageBox::AcceptRole);
+    QPushButton *cancel = ask.addButton(CMessageBox::Cancel);
+    save->setEnabled(problem().isEmpty());
+    ask.setDefaultButton(cancel);
+    ask.setEscapeButton(cancel);
+    ask.exec();
+    if (ask.clickedButton() == save) {
+        apply();
+        return true;
+    }
+    if (ask.clickedButton() != discard)
+        return false;
+    m_edited.revert();
+    showMacros();
+    return true;
+}
+
+void EditMacrosWindow::closeWithoutAsking()
+{
+    m_asksOnClose = false;
+    close();
+}
+
+void EditMacrosWindow::closeEvent(QCloseEvent *event)
+{
+    event->setAccepted(!m_asksOnClose || settleChanges());  // else the window stays open with every change as it was
+}
+
+void EditMacrosWindow::keyPressEvent(QKeyEvent *event)
+{
+    switch (event->key()) {
+    case Qt::Key_Escape:
+        close();  // a click on Cancel
+        return;
+    case Qt::Key_Return:
+    case Qt::Key_Enter:
+        return;  // Enter never presses OK
+    default:
+        CSectionsWindow::keyPressEvent(event);
+    }
+}
+
+void EditMacrosWindow::changeEvent(QEvent *event)
+{
+    CSectionsWindow::changeEvent(event);
+    if (event->type() != QEvent::LanguageChange)
+        return;
+    showTexts();
+    // After the menus have taken the new language: the names of the steps come from them.
+    QTimer::singleShot(0, this, [this] {
+        m_edited.nameRecording();
+        showMacros();
+    });
 }
 
 } // namespace chrono_text

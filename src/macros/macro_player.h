@@ -23,15 +23,17 @@
 #include <QElapsedTimer>
 #include <QObject>
 #include <QPointer>
+#include <QTimer>
 
 #include <functional>
 #include <optional>
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// macro_player.h 0.2.107
+// macro_player.h 0.2.109
 
 // --- Version history ----------------------------------------------------
+// v0.2.109: Tells that it takes long
 // v0.2.107: Searches, many runs, and Esc stops
 // v0.2.106: Initial release
 
@@ -64,6 +66,8 @@ public:
 
 signals:
     void started();
+    // Once, when all runs together take longer than a second.
+    void takesLong();
     void ended();
 
 private:
@@ -78,6 +82,7 @@ private:
     bool m_isPlaying = false;
     bool m_isOneStep = true;
     QElapsedTimer m_sinceBreath;
+    QTimer m_untilLong;
     std::vector<QPointer<Document>> m_opened;  // whose step for Undo is open
 };
 

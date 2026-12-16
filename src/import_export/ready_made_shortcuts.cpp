@@ -27,9 +27,10 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// ready_made_shortcuts.cpp 0.2.105
+// ready_made_shortcuts.cpp 0.2.109
 
 // --- Version history ----------------------------------------------------
+// v0.2.109: F1 stays with About
 // v0.2.105: Reached only by an import
 // v0.2.104: Initial release
 
@@ -207,7 +208,7 @@ const std::vector<const char *> &otherKeys()
         "ctrl+k ctrl+up", "ctrl+k ctrl+down", "ctrl+8", "ctrl+5", "ctrl+1", "ctrl+4", "ctrl+k ctrl+left", "f6", "shift+f6", "ctrl+2",
         "ctrl+7", "ctrl+0", "ctrl+6", "ctrl+3", "ctrl+k enter", "ctrl+k ctrl+r", "ctrl+k down", "ctrl+k left", "ctrl+k right", "ctrl+k up",
         "shift+alt+1", "shift+alt+9", "ctrl+alt+left", "ctrl+k ctrl+q", "ctrl+shift+n", "ctrl+k ctrl+pagedown", "ctrl+r",
-        "ctrl+k ctrl+pageup", "ctrl+e", "ctrl+p", "ctrl+alt+o", "ctrl+k ctrl+p", "ctrl+t", "f1", "ctrl+shift+p", "ctrl+k ctrl+\\",
+        "ctrl+k ctrl+pageup", "ctrl+e", "ctrl+p", "ctrl+alt+o", "ctrl+k ctrl+p", "ctrl+t", "ctrl+shift+p", "ctrl+k ctrl+\\",
         "ctrl+alt+b", "shift+alt+0", "ctrl+j", "ctrl+k d", "shift+alt+f4",
         "ctrl+b", "ctrl+shift+b", "ctrl+shift+x", "ctrl+alt+i", "f2", "f7", "f12",
     };

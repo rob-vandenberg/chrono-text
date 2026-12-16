@@ -18,53 +18,71 @@
 #pragma once
 
 #include "edited_macros.h"
+#include "shared/sections_window/c_sections_window.h"
+#include "step_names.h"
 
-#include <QDialog>
-class QLabel;
-class QLineEdit;
-class QListWidget;
+class CSettingsButtons;
 class QPushButton;
+class QSettings;
 
 // --- Version ------------------------------------------------------------
-// edit_macros_window.h 0.2.108
+// edit_macros_window.h 0.2.109
 
 // --- Version history ----------------------------------------------------
+// v0.2.109: A window with sections; the last recording can be changed
 // v0.2.108: Initial release
 
 namespace chrono_text {
 
-class KeyRows;
-class StepList;
+class MacroPage;
 
-// The window of Macro > Edit Macros...: the name, the keys and the steps of each saved macro. OK and Apply put the changes in use and keep them.
-class EditMacrosWindow : public QDialog
+// The window of Macro > Edit Macros...: each macro is a section, the last recording first, and the macros of a submenu stand under its name. OK
+// and Apply put the changes in use and keep them.
+class EditMacrosWindow : public CSectionsWindow
 {
     Q_OBJECT
 
 public:
-    EditMacrosWindow(KeyboardCommands &commands, QWidget *parent);
+    EditMacrosWindow(KeyboardCommands &commands, QSettings *settings, QWidget *parent = nullptr);
+
+    QPushButton *okButton() const;
+    QPushButton *applyButton() const;
+    QPushButton *cancelButton() const;
+    QPushButton *deleteButton() const { return m_delete; }
+    // The open page; null when there is none.
+    MacroPage *currentPage() const;
+
+    bool hasChanges() const { return m_edited.hasChanges(); }
+    // Asks what to do with unsaved changes, and does it; false when the user wants to go on as it was.
+    bool settleChanges();
+    // Closes the window and forgets every unsaved change, without a question (a factory reset).
+    void closeWithoutAsking();
 
 protected:
-    void showEvent(QShowEvent *event) override;
+    void closeEvent(QCloseEvent *event) override;
+    void keyPressEvent(QKeyEvent *event) override;
+    void changeEvent(QEvent *event) override;
 
 private:
-    void showMacro();
+    void showTexts();
+    void showMacros();
+    void addMacro(const Macro &macro, int submenu);
+    // Once for everything that changes at the same moment.
+    void queueTakeOver();
+    void takeOver();
     void removeMacro();
-    void orderForTab();
+    void apply();
     void check();
     QString problem() const;
+    bool hasWords(int section, const QString &words) const;
 
+    KeyboardCommands &m_commands;
     EditedMacros m_edited;
-    QListWidget *m_list;
+    StepNames m_names;
     QPushButton *m_delete;
-    QWidget *m_macro;  // everything about the chosen one
-    QLineEdit *m_name;
-    KeyRows *m_keys;
-    StepList *m_steps;
-    QLabel *m_problem;
-    QPushButton *m_ok;
-    QPushButton *m_cancel;
-    QPushButton *m_apply;
+    CSettingsButtons *m_buttons;
+    bool m_isTakeOverQueued = false;
+    bool m_asksOnClose = true;
 };
 
 } // namespace chrono_text

@@ -521,3 +521,7 @@ Searches are part of a macro, with their own text and choices; the Find window k
 ## 0.2.108 (16 December 2026)
 
 Macro › Edit Macros... opens a window with the saved macros: the name, the keys and the steps of each, in plain words. A typed text can be changed, a step moved or deleted, and a whole macro deleted; nothing counts before Apply or OK. The tick boxes in all file windows stand between the list of files and the name. The codes in the color buttons are in Noto Sans Mono.
+
+## 0.2.109 (16 December 2026)
+
+Edit Macros is a window with sections, as Keyboard Shortcuts is, with a search field. The last recording stands first in it and can be changed too. The texts of searches and replacements in a macro can be changed. While a macro runs longer than a second, the status bar says so. Restore Defaults in Keyboard Shortcuts works on all pages at once. The ready-made shortcuts of another editor leave F1 with Help › About. Deleting a step in Edit Macros no longer reads a step that is gone.

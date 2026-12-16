@@ -33,9 +33,10 @@
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// macro_commands.cpp 0.2.108
+// macro_commands.cpp 0.2.109
 
 // --- Version history ----------------------------------------------------
+// v0.2.109: The status bar says that a macro runs; a recording can be saved again, and changed in Edit Macros
 // v0.2.108: Edit Macros is gray without a saved macro and while recording
 // v0.2.107: Run a Macro Multiple Times, and searches
 // v0.2.106: Initial release
@@ -61,6 +62,8 @@ MacroCommands::MacroCommands(Parts parts, const std::map<Command, QAction *> &ac
     connect(m_macros, &Macros::chosen, this, &MacroCommands::playSaved);
     connect(m_player, &MacroPlayer::started, this, &MacroCommands::showRest);
     connect(m_player, &MacroPlayer::ended, this, &MacroCommands::showRest);
+    connect(m_player, &MacroPlayer::takesLong, m_parts.statusBar, [this] { m_parts.statusBar->setRunning(true); });
+    connect(m_player, &MacroPlayer::ended, m_parts.statusBar, [this] { m_parts.statusBar->setRunning(false); });
     showMacros();
     showUsable();
 }
@@ -166,9 +169,9 @@ void MacroCommands::showUsable()
     m_actions.at(Command::StartRecording)->setEnabled(!isRecording);
     m_actions.at(Command::StopRecording)->setEnabled(isRecording);
     m_actions.at(Command::PlayMacro)->setEnabled(hasRecording);
-    m_actions.at(Command::SaveMacro)->setEnabled(hasRecording && !m_macros->isRecordingSaved());
+    m_actions.at(Command::SaveMacro)->setEnabled(hasRecording);
     m_actions.at(Command::RunMacro)->setEnabled(hasRecording || (!isRecording && !m_macros->all().isEmpty()));
-    m_actions.at(Command::EditMacros)->setEnabled(!isRecording && !m_macros->all().isEmpty());
+    m_actions.at(Command::EditMacros)->setEnabled(hasRecording || (!isRecording && !m_macros->all().isEmpty()));
     if (m_runs != nullptr)
         m_runs->setRecording(isRecording);
 }

@@ -29,9 +29,10 @@ class QLabel;
 class QVBoxLayout;
 
 // --- Version ------------------------------------------------------------
-// c_settings_section.h 0.1.68
+// c_settings_section.h 0.2.109
 
 // --- Version history ----------------------------------------------------
+// v0.2.109: The title of the question before Restore Defaults
 // v0.1.68: A group can have a dropdown as its heading
 // v0.1.66: Pages are parts; a page can ask for an export
 // v0.1.63: Two groups can stand side by side
@@ -60,6 +61,7 @@ public:
     virtual bool canRestoreDefaults() const { return true; }
     // The question before Restore Defaults, for a page where more goes than its settings; empty: the usual one.
     virtual QString restoreDefaultsText() const { return {}; }
+    virtual QString restoreDefaultsTitle() const { return {}; }
 
     // Adds a group at the bottom of the page: the heading, and a frame whose layout takes the group's controls.
     QVBoxLayout *addGroup(const QString &heading);

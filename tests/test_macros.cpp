@@ -51,9 +51,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_macros.cpp 0.2.106
+// test_macros.cpp 0.2.109
 
 // --- Version history ----------------------------------------------------
+// v0.2.109: A recording can be saved again
 // v0.2.106: Initial release
 
 using namespace chrono_text;
@@ -393,7 +394,7 @@ void TestMacros::whatCanBeUsedWhen()
     use(Command::StopRecording);
     QCOMPARE(usable(), QString("1011"));
     save("First");
-    QCOMPARE(usable(), QString("1010"));
+    QCOMPARE(usable(), QString("1011"));
     use(Command::StartRecording);
     use(Command::StopRecording);
     QCOMPARE(usable(), QString("1000"));  // nothing was recorded
@@ -418,7 +419,7 @@ void TestMacros::theLastRecordingStays()
     save("Kept");
     startProgram();
     fill("");
-    QVERIFY(action(Command::PlayMacro)->isEnabled() && !action(Command::SaveMacro)->isEnabled());
+    QVERIFY(action(Command::PlayMacro)->isEnabled() && action(Command::SaveMacro)->isEnabled());  // it can be saved again
     item("Kept")->trigger();
     QCOMPARE(text(), QByteArray("ab\n"));
 }

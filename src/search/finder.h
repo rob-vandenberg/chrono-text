@@ -44,9 +44,10 @@ class QSettings;
 class ScintillaEditBase;
 
 // --- Version ------------------------------------------------------------
-// finder.h 0.2.107
+// finder.h 0.2.109
 
 // --- Version history ----------------------------------------------------
+// v0.2.109: The message for a wrong regular expression
 // v0.2.107: Searches of a macro are recorded and played
 // v0.2.94: Mark
 // v0.2.92: Keeps the old version of a file
@@ -122,6 +123,7 @@ public:
 
     // While a macro runs, the same question is asked only once.
     void startRun();
+    static QString wrongExpressionMessage();
     void endRun();
     // Does a search of a macro and waits until it is ready. What the window shows and remembers stays as it is. `isStopped` is asked meanwhile; false
     // when the user stopped it.

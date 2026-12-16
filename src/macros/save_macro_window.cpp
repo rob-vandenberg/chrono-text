@@ -28,9 +28,10 @@
 #include <QVBoxLayout>
 
 // --- Version ------------------------------------------------------------
-// save_macro_window.cpp 0.2.106
+// save_macro_window.cpp 0.2.109
 
 // --- Version history ----------------------------------------------------
+// v0.2.109: No macro gets the name of the last recording
 // v0.2.106: Initial release
 
 namespace chrono_text {
@@ -98,7 +99,7 @@ QString SaveMacroWindow::name() const
 
 void SaveMacroWindow::check()
 {
-    const bool isTaken = m_commands.macros()->named(name()) != nullptr;
+    const bool isTaken = name() == Macros::recordingName() || m_commands.macros()->named(name()) != nullptr;
     m_problem->setText(isTaken ? tr("There is already a macro with this name.") : QString());
     m_ok->setEnabled(!isTaken && !name().isEmpty());
 }

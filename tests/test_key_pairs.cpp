@@ -53,9 +53,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_key_pairs.cpp 0.2.105
+// test_key_pairs.cpp 0.2.109
 
 // --- Version history ----------------------------------------------------
+// v0.2.109: Restore Defaults asks nothing about keys
 // v0.2.105: The import of shortcuts has choices
 // v0.2.103: Initial release
 
@@ -111,7 +112,7 @@ private slots:
     void enterIsAKeyOnlyWhenNothingStandsThere();
     void whatIsInTheWayIsSaidAtOnce();
     void aTakenPairIsAskedFor();
-    void restoreDefaultsAsksForThePairsInItsWay();
+    void restoreDefaultsTakesThePairsInItsWay();
 
     void menusHintsAndPagesShowThePair();
     void pairsAreKeptForTheNextStart_data();
@@ -521,24 +522,14 @@ void TestKeyPairs::aTakenPairIsAskedFor()
     }
 }
 
-void TestKeyPairs::restoreDefaultsAsksForThePairsInItsWay()
+void TestKeyPairs::restoreDefaultsTakesThePairsInItsWay()
 {
     CKeyboardShortcutsSection file(commands(), QStringList{fresh});
     give(fresh, {});
     give(deleteLine, {key("Ctrl+N, A"), key("F9")});
-    QString question;
-    for (const QString &answer : {QStringLiteral("Cancel"), QStringLiteral("OK")}) {
-        QTimer::singleShot(0, this, [&question, answer] {
-            auto *box = qobject_cast<CMessageBox *>(QApplication::activeModalWidget());
-            question = box->informativeText();
-            buttonOf(*box, answer)->click();
-        });
-        file.restoreDefaults();
-        QCOMPARE(question, QString("Ctrl+N, A is assigned to \"Delete the line\". Take it away there, and give Ctrl+N to \"New\"?"));
-        QCOMPARE(commands().keys(fresh).contains(key("Ctrl+N")), answer == "OK");
-        QCOMPARE(commands().keys(deleteLine).contains(key("Ctrl+N, A")), answer == "Cancel");
-        QVERIFY(commands().keys(deleteLine).contains(key("F9")));
-    }
+    file.restoreDefaults();
+    QCOMPARE(commands().keys(fresh), {key("Ctrl+N")});
+    QCOMPARE(commands().keys(deleteLine), commands().defaultKeys(deleteLine));
 }
 
 void TestKeyPairs::menusHintsAndPagesShowThePair()

@@ -28,9 +28,10 @@ class QAction;
 class QSettings;
 
 // --- Version ------------------------------------------------------------
-// macros.h 0.2.106
+// macros.h 0.2.109
 
 // --- Version history ----------------------------------------------------
+// v0.2.109: The name of the last recording
 // v0.2.106: Initial release
 
 namespace chrono_text {
@@ -58,7 +59,9 @@ public:
     const Macro *find(const QString &id) const;
     const Macro *named(const QString &name) const;
     static QString newId();
-    // The name, or with a number behind it when there is a macro with that name: "Name (2)".
+    // What the last recording is called in the windows; no saved macro gets this name.
+    static QString recordingName();
+    // The name, or with a number behind it when it is taken: "Name (2)".
     static QString freeName(const QString &name, const QList<Macro> &macros);
 
     // Runs the macro; it has the keys of the macro.

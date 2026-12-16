@@ -51,9 +51,10 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// test_vs_code_shortcuts.cpp 0.2.105
+// test_vs_code_shortcuts.cpp 0.2.109
 
 // --- Version history ----------------------------------------------------
+// v0.2.109: F1 stays with About
 // v0.2.105: No menu at Import, the choices of an import
 // v0.2.104: Initial release
 
@@ -325,6 +326,7 @@ void TestVsCodeShortcuts::theSet()
     QCOMPARE(shown("UI scaling/Larger"), QString("Ctrl+Alt++ Ctrl+Alt+="));
     QCOMPARE(shown("Settings window/Search settings"), QString("F3 Ctrl+F"));
     QCOMPARE(shown("Text area/HOMEDISPLAY"), QString("Alt+Home"));
+    QCOMPARE(shown("?/About"), QString("F1"));  // the owner's
     QVERIFY(ready_made_shortcuts::isInUse(m_window->keyboardCommands()));
     // Cancel puts everything back, OK keeps it.
     QVERIFY(window->hasChanges());

@@ -20,10 +20,12 @@
 #include "settings/program_scale.h"
 #include "settings/scaled_style.h"
 #include "shared/sections_window/c_settings_section.h"
+#include "shared/sections_window/c_search_field.h"
 #include "shared/sections_window/c_settings_window.h"
 
 #include <QApplication>
 #include <QCheckBox>
+#include <QLabel>
 #include <QLineEdit>
 #include <QListWidget>
 #include <QPushButton>
@@ -40,9 +42,10 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// test_settings_window.cpp 0.1.67
+// test_settings_window.cpp 0.2.109
 
 // --- Version history ----------------------------------------------------
+// v0.2.109: A section can be taken away
 // v0.1.67: The style of the program, whose buttons follow the scaling
 // v0.1.53: The window is a dialog with the buttons of a window
 // v0.0.29: The window follows the UI scaling
@@ -126,6 +129,7 @@ private slots:
 
     void theTitleNamesTheProgramAndGeneralComesFirst();
     void subSectionsStandIndentedAndTheirSectionOpensTheFirst();
+    void aSectionIsTakenAway();
     void applyIsGreyedUntilAChangeAndAfterApply();
     void applyIsGreyedAgainWhenAChangeIsSetBack();
     void okSavesAndCloses();
@@ -214,6 +218,47 @@ void TestSettingsWindow::subSectionsStandIndentedAndTheirSectionOpensTheFirst()
         QTest::keyClick(m_window->sectionList(), Qt::Key_Down);
         QCOMPARE(m_window->currentSection(), childSection);
     }
+}
+
+void TestSettingsWindow::aSectionIsTakenAway()
+{
+    CSectionsWindow window(nullptr, QString(), QSize(600, 400), QSize(400, 300));
+    window.enableSearch();
+    const auto add = [&window](const QString &name, int parent = -1) { return window.addSection(name, new QLabel("page of " + name), parent); };
+    const auto rows = [&window] {
+        QStringList all;
+        for (int row = 0; row < window.sectionList()->count(); ++row)
+            all += window.sectionList()->item(row)->text();
+        return all.join(' ');
+    };
+    const auto open = [&window] { return static_cast<QLabel *>(window.page(window.currentSection()))->text(); };
+    add("One");
+    const int group = add("Group");
+    add("Two");
+    add("Sub", group);
+    add("Subtoo", group);
+    window.show();
+    window.setCurrentSection(3);
+    window.removeSection(0);
+    QCOMPARE(rows(), QString("Group Sub Subtoo Two"));
+    QCOMPARE(open(), QString("page of Sub"));
+    window.removeSection(window.currentSection());
+    QCOMPARE(open(), QString("page of Subtoo"));
+    window.searchField()->setText("sub");
+    QCOMPARE(rows(), QString("Group Subtoo"));
+    window.removeSection(0);  // with the sub-sections
+    QVERIFY(window.nothingFound()->isVisible());
+    QCOMPARE(window.currentSection(), -1);
+    window.searchField()->clear();
+    QCOMPARE(rows(), QString("Two"));
+    QCOMPARE(open(), QString("page of Two"));
+    window.removeSection(0);
+    QCOMPARE(window.sectionCount(), 0);
+    QCOMPARE(window.currentSection(), -1);
+    window.searchField()->setText("x");
+    window.searchField()->clear();
+    add("New");
+    QCOMPARE(open(), QString("page of New"));
 }
 
 void TestSettingsWindow::applyIsGreyedUntilAChangeAndAfterApply()

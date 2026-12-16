@@ -191,12 +191,22 @@ msgctxt "CKeyQuestion|"
 msgid "%1 is the first key of %2. Press a second key."
 msgstr ""
 
-#: ../src/shared/sections_window/pages/c_keyboard_shortcuts_section.cpp:426
+#: ../src/shared/sections_window/pages/c_keyboard_shortcuts_section.cpp:431
 msgctxt "CKeyboardShortcutsSection|"
 msgid "Keyboard shortcuts"
 msgstr ""
 
-#: ../src/shared/sections_window/pages/c_keyboard_shortcuts_section.cpp:686
+#: ../src/shared/sections_window/pages/c_keyboard_shortcuts_section.cpp:523
+msgctxt "CKeyboardShortcutsSection|"
+msgid "Restore Keyboard shortcuts"
+msgstr ""
+
+#: ../src/shared/sections_window/pages/c_keyboard_shortcuts_section.cpp:528
+msgctxt "CKeyboardShortcutsSection|"
+msgid "This resets ALL keyboard shortcuts to their defaults, not just those on the current page."
+msgstr ""
+
+#: ../src/shared/sections_window/pages/c_keyboard_shortcuts_section.cpp:718
 msgctxt "CKeyboardShortcutsSection|"
 msgid "no key"
 msgstr ""
@@ -378,7 +388,7 @@ msgctxt "CSearchField|"
 msgid "Search..."
 msgstr ""
 
-#: ../src/shared/sections_window/c_sections_window.cpp:597
+#: ../src/shared/sections_window/c_sections_window.cpp:645
 msgctxt "CSectionsWindow|"
 msgid "Nothing found"
 msgstr ""
@@ -398,49 +408,49 @@ msgctxt "CSettingsButtons|"
 msgid "Cancel"
 msgstr ""
 
-#: ../src/shared/sections_window/c_settings_window.cpp:437
+#: ../src/shared/sections_window/c_settings_window.cpp:451
 msgctxt "CSettingsWindow|"
 msgid "Settings (*.json)"
 msgstr ""
 
-#: ../src/shared/sections_window/c_settings_window.cpp:70
+#: ../src/shared/sections_window/c_settings_window.cpp:71
 msgctxt "CSettingsWindow|"
 msgid "All files (*)"
 msgstr ""
 
-#: ../src/shared/sections_window/c_settings_window.cpp:438
+#: ../src/shared/sections_window/c_settings_window.cpp:452
 msgctxt "CSettingsWindow|"
 msgid "Import Settings"
 msgstr ""
 
-#: ../src/shared/sections_window/c_settings_window.cpp:439
+#: ../src/shared/sections_window/c_settings_window.cpp:453
 msgctxt "CSettingsWindow|"
 msgid "Export Settings"
 msgstr ""
 
-#: ../src/shared/sections_window/c_settings_window.cpp:214
+#: ../src/shared/sections_window/c_settings_window.cpp:216
 msgctxt "CSettingsWindow|"
 msgid "Restore defaults"
 msgstr ""
 
-#: ../src/shared/sections_window/c_settings_window.cpp:214
+#: ../src/shared/sections_window/c_settings_window.cpp:216
 msgctxt "CSettingsWindow|"
 msgid "Restore the default values on this page?"
 msgstr ""
 
-#: ../src/shared/sections_window/c_settings_window.cpp:216
-#: ../src/shared/sections_window/c_settings_window.cpp:456
+#: ../src/shared/sections_window/c_settings_window.cpp:218
+#: ../src/shared/sections_window/c_settings_window.cpp:470
 msgctxt "CSettingsWindow|"
 msgid "Restore Defaults"
 msgstr ""
 
-#: ../src/shared/sections_window/c_settings_window.cpp:442
+#: ../src/shared/sections_window/c_settings_window.cpp:456
 #, qt-format
 msgctxt "CSettingsWindow|the name of a file: program and date"
 msgid "%1 settings %2"
 msgstr ""
 
-#: ../src/shared/sections_window/c_settings_window.cpp:260
+#: ../src/shared/sections_window/c_settings_window.cpp:274
 #, qt-format
 msgctxt "CSettingsWindow|"
 msgid ""
@@ -449,7 +459,7 @@ msgid ""
 "%1"
 msgstr ""
 
-#: ../src/shared/sections_window/c_settings_window.cpp:318
+#: ../src/shared/sections_window/c_settings_window.cpp:332
 #, qt-format
 msgctxt "CSettingsWindow|"
 msgid ""
@@ -458,7 +468,7 @@ msgid ""
 "%1"
 msgstr ""
 
-#: ../src/shared/sections_window/c_settings_window.cpp:315
+#: ../src/shared/sections_window/c_settings_window.cpp:329
 #, qt-format
 msgctxt "CSettingsWindow|"
 msgid ""
@@ -467,7 +477,7 @@ msgid ""
 "%2"
 msgstr ""
 
-#: ../src/shared/sections_window/c_settings_window.cpp:321
+#: ../src/shared/sections_window/c_settings_window.cpp:335
 #, qt-format
 msgctxt "CSettingsWindow|"
 msgid ""
@@ -476,54 +486,54 @@ msgid ""
 "%3"
 msgstr ""
 
-#: ../src/shared/sections_window/c_settings_window.cpp:445
+#: ../src/shared/sections_window/c_settings_window.cpp:459
 #, qt-format
 msgctxt "CSettingsWindow|"
 msgid "Skipped settings: %1. This version of %2 doesn't know them, or their value isn't allowed."
 msgstr ""
 
-#: ../src/shared/sections_window/c_settings_window.cpp:385
+#: ../src/shared/sections_window/c_settings_window.cpp:399
 msgctxt "CSettingsWindow|"
 msgid "Unsaved changes"
 msgstr ""
 
-#: ../src/shared/sections_window/c_settings_window.cpp:432
+#: ../src/shared/sections_window/c_settings_window.cpp:446
 msgctxt "CSettingsWindow|"
 msgid "Save the changes you made in Settings?"
 msgstr ""
 
-#: ../src/shared/sections_window/c_settings_window.cpp:386
+#: ../src/shared/sections_window/c_settings_window.cpp:400
 msgctxt "CSettingsWindow|"
 msgid "Discard"
 msgstr ""
 
-#: ../src/shared/sections_window/c_settings_window.cpp:387
+#: ../src/shared/sections_window/c_settings_window.cpp:401
 msgctxt "CSettingsWindow|"
 msgid "Save"
 msgstr ""
 
-#: ../src/shared/sections_window/c_settings_window.cpp:427
+#: ../src/shared/sections_window/c_settings_window.cpp:441
 #, qt-format
 msgctxt "CSettingsWindow|"
 msgid "%1 - Settings"
 msgstr ""
 
-#: ../src/shared/sections_window/c_settings_window.cpp:457
+#: ../src/shared/sections_window/c_settings_window.cpp:471
 msgctxt "CSettingsWindow|"
 msgid "Import..."
 msgstr ""
 
-#: ../src/shared/sections_window/c_settings_window.cpp:458
+#: ../src/shared/sections_window/c_settings_window.cpp:472
 msgctxt "CSettingsWindow|"
 msgid "Export..."
 msgstr ""
 
-#: ../src/shared/sections_window/c_settings_window.cpp:440
+#: ../src/shared/sections_window/c_settings_window.cpp:454
 msgctxt "CSettingsWindow|"
 msgid "Import all settings from a file"
 msgstr ""
 
-#: ../src/shared/sections_window/c_settings_window.cpp:441
+#: ../src/shared/sections_window/c_settings_window.cpp:455
 msgctxt "CSettingsWindow|"
 msgid "Export all settings to a file"
 msgstr ""
@@ -11720,60 +11730,51 @@ msgctxt "chrono_text::DocumentMapPanel|"
 msgid "Document Map"
 msgstr ""
 
-#: ../src/macros/edit_macros_window.cpp:59
+#: ../src/macros/edit_macros_window.cpp:107
 msgctxt "chrono_text::EditMacrosWindow|"
 msgid "De&lete Macro"
 msgstr ""
 
-#: ../src/macros/edit_macros_window.cpp:66
+#: ../src/macros/edit_macros_window.cpp:106
 msgctxt "chrono_text::EditMacrosWindow|"
-msgid "Edit Macros"
+msgid "Chrono Text - Edit Macros"
 msgstr ""
 
-#: ../src/macros/edit_macros_window.cpp:74
-msgctxt "chrono_text::EditMacrosWindow|"
-msgid "&Macros:"
-msgstr ""
-
-#: ../src/macros/edit_macros_window.cpp:75
-msgctxt "chrono_text::EditMacrosWindow|"
-msgid "&Name:"
-msgstr ""
-
-#: ../src/macros/edit_macros_window.cpp:76
-msgctxt "chrono_text::EditMacrosWindow|"
-msgid "&Keys:"
-msgstr ""
-
-#: ../src/macros/edit_macros_window.cpp:77
-msgctxt "chrono_text::EditMacrosWindow|"
-msgid "&Steps:"
-msgstr ""
-
-#: ../src/macros/edit_macros_window.cpp:104
-msgctxt "chrono_text::EditMacrosWindow|"
-msgid "&OK"
-msgstr ""
-
-#: ../src/macros/edit_macros_window.cpp:107
-msgctxt "chrono_text::EditMacrosWindow|"
-msgid "&Cancel"
-msgstr ""
-
-#: ../src/macros/edit_macros_window.cpp:109
-msgctxt "chrono_text::EditMacrosWindow|"
-msgid "&Apply"
-msgstr ""
-
-#: ../src/macros/edit_macros_window.cpp:203
+#: ../src/macros/edit_macros_window.cpp:224
 msgctxt "chrono_text::EditMacrosWindow|"
 msgid "A macro has no name."
 msgstr ""
 
-#: ../src/macros/edit_macros_window.cpp:205
+#: ../src/macros/edit_macros_window.cpp:228
 #, qt-format
 msgctxt "chrono_text::EditMacrosWindow|"
 msgid "There are two macros with the name “%1”."
+msgstr ""
+
+#: ../src/macros/edit_macros_window.cpp:232
+#, qt-format
+msgctxt "chrono_text::EditMacrosWindow|"
+msgid "The name “%1” is kept for the last recording."
+msgstr ""
+
+#: ../src/macros/edit_macros_window.cpp:254
+msgctxt "chrono_text::EditMacrosWindow|"
+msgid "Unsaved changes"
+msgstr ""
+
+#: ../src/macros/edit_macros_window.cpp:254
+msgctxt "chrono_text::EditMacrosWindow|"
+msgid "Save the changes you made in Edit Macros?"
+msgstr ""
+
+#: ../src/macros/edit_macros_window.cpp:255
+msgctxt "chrono_text::EditMacrosWindow|"
+msgid "Discard"
+msgstr ""
+
+#: ../src/macros/edit_macros_window.cpp:256
+msgctxt "chrono_text::EditMacrosWindow|"
+msgid "Save"
 msgstr ""
 
 #: ../src/documents/encoding_commands.cpp:105
@@ -12385,154 +12386,154 @@ msgctxt "chrono_text::FindWindow|"
 msgid "Copy Marked &Text"
 msgstr ""
 
-#: ../src/search/finder.cpp:100
+#: ../src/search/finder.cpp:101
 msgctxt "chrono_text::Finder|"
 msgid "Count: This regular expression takes too long. The search was stopped."
 msgstr ""
 
-#: ../src/search/finder.cpp:105
+#: ../src/search/finder.cpp:106
 msgctxt "chrono_text::Finder|"
 msgid "Mark: This regular expression takes too long. The search was stopped."
 msgstr ""
 
-#: ../src/search/finder.cpp:108
+#: ../src/search/finder.cpp:109
 msgctxt "chrono_text::Finder|"
 msgid "Mark: stopped"
 msgstr ""
 
-#: ../src/search/finder.cpp:160
+#: ../src/search/finder.cpp:161
 #, qt-format
 msgctxt "chrono_text::Finder|"
 msgid "The text is too long: only the first %1 characters were kept."
 msgstr ""
 
-#: ../src/search/finder.cpp:291
+#: ../src/search/finder.cpp:292
 msgctxt "chrono_text::Finder|"
 msgid "Find Previous"
 msgstr ""
 
-#: ../src/search/finder.cpp:292
+#: ../src/search/finder.cpp:293
 msgctxt "chrono_text::Finder|"
 msgid "Searching backward isn't possible with a regular expression, because the results could be wrong."
 msgstr ""
 
-#: ../src/search/finder.cpp:353
+#: ../src/search/finder.cpp:354
 msgctxt "chrono_text::Finder|"
 msgid "Find: This regular expression takes too long. The search was stopped."
 msgstr ""
 
-#: ../src/search/finder.cpp:357
+#: ../src/search/finder.cpp:358
 #, qt-format
 msgctxt "chrono_text::Finder|"
 msgid "Find: Can't find the text \"%1\""
 msgstr ""
 
-#: ../src/search/finder.cpp:362
+#: ../src/search/finder.cpp:363
 msgctxt "chrono_text::Finder|"
 msgid "Find: Reached document beginning, first occurrence from the bottom found."
 msgstr ""
 
-#: ../src/search/finder.cpp:363
+#: ../src/search/finder.cpp:364
 msgctxt "chrono_text::Finder|"
 msgid "Find: Reached document end, first occurrence from the top found."
 msgstr ""
 
-#: ../src/search/finder.cpp:377
+#: ../src/search/finder.cpp:378
 msgctxt "chrono_text::Finder|"
 msgid "zero length match"
 msgstr ""
 
-#: ../src/search/finder.cpp:395
+#: ../src/search/finder.cpp:402
 msgctxt "chrono_text::Finder|"
 msgid "Find: Invalid regular expression"
 msgstr ""
 
-#: ../src/search/finder.cpp:428
+#: ../src/search/finder.cpp:434
 msgctxt "chrono_text::Finder|"
 msgid "Match case is on."
 msgstr ""
 
-#: ../src/search/finder.cpp:430
+#: ../src/search/finder.cpp:436
 msgctxt "chrono_text::Finder|"
 msgid "Match whole word only is on."
 msgstr ""
 
-#: ../src/search/finder.cpp:432
+#: ../src/search/finder.cpp:438
 msgctxt "chrono_text::Finder|"
 msgid "Wrap around is off."
 msgstr ""
 
-#: ../src/search/finder.cpp:435
+#: ../src/search/finder.cpp:441
 msgctxt "chrono_text::Finder|"
 msgid "This may be the reason:"
 msgstr ""
 
-#: ../src/search/finder.cpp:456
+#: ../src/search/finder.cpp:462
 msgctxt "chrono_text::Finder|"
 msgid "Count: counting..."
 msgstr ""
 
-#: ../src/search/finder.cpp:507
+#: ../src/search/finder.cpp:513
 msgctxt "chrono_text::Finder|"
 msgid "Find All: searching..."
 msgstr ""
 
-#: ../src/search/finder.cpp:521
+#: ../src/search/finder.cpp:527
 msgctxt "chrono_text::Finder|"
 msgid "Find All: This regular expression takes too long. The search was stopped."
 msgstr ""
 
-#: ../src/search/finder.cpp:525
+#: ../src/search/finder.cpp:531
 #, qt-format
 msgctxt "chrono_text::Finder|"
 msgid "Find All: %1"
 msgstr ""
 
-#: ../src/search/finder.cpp:556
+#: ../src/search/finder.cpp:562
 #, qt-format
 msgctxt "chrono_text::Finder|"
 msgid "Count: %1"
 msgstr ""
 
-#: ../src/search/finder.cpp:565
+#: ../src/search/finder.cpp:571
 msgctxt "chrono_text::Finder|"
 msgid "1 match in selected text"
 msgstr ""
 
-#: ../src/search/finder.cpp:565
+#: ../src/search/finder.cpp:571
 #, qt-format
 msgctxt "chrono_text::Finder|"
 msgid "%1 matches in selected text"
 msgstr ""
 
-#: ../src/search/finder.cpp:568
+#: ../src/search/finder.cpp:574
 msgctxt "chrono_text::Finder|"
 msgid "1 match in entire file"
 msgstr ""
 
-#: ../src/search/finder.cpp:568
+#: ../src/search/finder.cpp:574
 #, qt-format
 msgctxt "chrono_text::Finder|"
 msgid "%1 matches in entire file"
 msgstr ""
 
-#: ../src/search/finder.cpp:571
+#: ../src/search/finder.cpp:577
 msgctxt "chrono_text::Finder|"
 msgid "1 match from caret to end-of-file"
 msgstr ""
 
-#: ../src/search/finder.cpp:571
+#: ../src/search/finder.cpp:577
 #, qt-format
 msgctxt "chrono_text::Finder|"
 msgid "%1 matches from caret to end-of-file"
 msgstr ""
 
-#: ../src/search/finder.cpp:574
+#: ../src/search/finder.cpp:580
 msgctxt "chrono_text::Finder|"
 msgid "1 match from start-of-file to caret"
 msgstr ""
 
-#: ../src/search/finder.cpp:574
+#: ../src/search/finder.cpp:580
 #, qt-format
 msgctxt "chrono_text::Finder|"
 msgid "%1 matches from start-of-file to caret"
@@ -13059,83 +13060,83 @@ msgctxt "chrono_text::KeyRows|"
 msgid "no key"
 msgstr ""
 
-#: ../src/keyboard_commands.cpp:172
+#: ../src/keyboard_commands.cpp:173
 msgctxt "chrono_text::KeyboardCommands|"
 msgid "Search settings"
 msgstr ""
 
-#: ../src/keyboard_commands.cpp:173
+#: ../src/keyboard_commands.cpp:174
 msgctxt "chrono_text::KeyboardCommands|"
 msgid "Previous section"
 msgstr ""
 
-#: ../src/keyboard_commands.cpp:174
+#: ../src/keyboard_commands.cpp:175
 msgctxt "chrono_text::KeyboardCommands|"
 msgid "Next section"
 msgstr ""
 
-#: ../src/keyboard_commands.cpp:277 ../src/keyboard_commands.cpp:303
+#: ../src/keyboard_commands.cpp:278 ../src/keyboard_commands.cpp:304
 msgctxt "chrono_text::KeyboardCommands|"
 msgid "Settings"
 msgstr ""
 
-#: ../src/keyboard_commands.cpp:277
+#: ../src/keyboard_commands.cpp:278
 msgctxt "chrono_text::KeyboardCommands|"
 msgid "Settings windows"
 msgstr ""
 
-#: ../src/import_export/shortcuts_file.cpp:244 ../src/keyboard_commands.cpp:282
-#: ../src/keyboard_commands.cpp:393
+#: ../src/import_export/shortcuts_file.cpp:244 ../src/keyboard_commands.cpp:283
+#: ../src/keyboard_commands.cpp:400
 msgctxt "chrono_text::KeyboardCommands|"
 msgid "Custom"
 msgstr ""
 
-#: ../src/import_export/merged_macros.cpp:66 ../src/keyboard_commands.cpp:287
+#: ../src/import_export/merged_macros.cpp:66 ../src/keyboard_commands.cpp:288
 msgctxt "chrono_text::KeyboardCommands|"
 msgid "Macro"
 msgstr ""
 
-#: ../src/keyboard_commands.cpp:292 ../src/keyboard_commands.cpp:305
+#: ../src/keyboard_commands.cpp:293 ../src/keyboard_commands.cpp:306
 msgctxt "chrono_text::KeyboardCommands|"
 msgid "Other"
 msgstr ""
 
-#: ../src/keyboard_commands.cpp:292
+#: ../src/keyboard_commands.cpp:293
 msgctxt "chrono_text::KeyboardCommands|"
 msgid "User-interface scaling"
 msgstr ""
 
-#: ../src/keyboard_commands.cpp:293
+#: ../src/keyboard_commands.cpp:294
 msgctxt "chrono_text::KeyboardCommands|"
 msgid "Text area"
 msgstr ""
 
-#: ../src/keyboard_commands.cpp:303
+#: ../src/keyboard_commands.cpp:304
 msgctxt "chrono_text::KeyboardCommands|"
 msgid "Settings menu"
 msgstr ""
 
-#: ../src/keyboard_commands.cpp:393
+#: ../src/keyboard_commands.cpp:400
 msgctxt "chrono_text::KeyboardCommands|"
 msgid "Add Shortcut"
 msgstr ""
 
-#: ../src/keyboard_commands.cpp:393
+#: ../src/keyboard_commands.cpp:400
 msgctxt "chrono_text::KeyboardCommands|"
 msgid "Custom text"
 msgstr ""
 
-#: ../src/keyboard_commands.cpp:393
+#: ../src/keyboard_commands.cpp:400
 msgctxt "chrono_text::KeyboardCommands|"
 msgid "Change this text"
 msgstr ""
 
-#: ../src/keyboard_commands.cpp:393
+#: ../src/keyboard_commands.cpp:400
 msgctxt "chrono_text::KeyboardCommands|"
 msgid "Delete this text"
 msgstr ""
 
-#: ../src/keyboard_commands.cpp:469
+#: ../src/keyboard_commands.cpp:476
 msgctxt "chrono_text::KeyboardCommands|"
 msgid "Keyboard Shortcuts"
 msgstr ""
@@ -13186,6 +13187,26 @@ msgctxt "chrono_text::LanguagesPage|"
 msgid "Restore the default values on this page? Your own keywords and extensions of all languages go too."
 msgstr ""
 
+#: ../src/macros/macro_page.cpp:72
+msgctxt "chrono_text::MacroPage|"
+msgid "&Name:"
+msgstr ""
+
+#: ../src/macros/macro_page.cpp:73
+msgctxt "chrono_text::MacroPage|"
+msgid "&Keys:"
+msgstr ""
+
+#: ../src/macros/macro_page.cpp:74
+msgctxt "chrono_text::MacroPage|"
+msgid "&Steps:"
+msgstr ""
+
+#: ../src/macros/macros.cpp:126
+msgctxt "chrono_text::Macros|"
+msgid "Current recorded macro"
+msgstr ""
+
 #: ../src/marks/mark_commands.cpp:76
 msgctxt "chrono_text::MarkCommands|"
 msgid "Mark: stopped"
@@ -13212,27 +13233,27 @@ msgctxt "chrono_text::ParameterBox|"
 msgid "%1 of %2"
 msgstr ""
 
-#: ../src/preferences.cpp:213
+#: ../src/preferences.cpp:214
 msgctxt "chrono_text::Preferences|"
 msgid "Imported settings"
 msgstr ""
 
-#: ../src/preferences.cpp:176
+#: ../src/preferences.cpp:177
 msgctxt "chrono_text::Preferences|"
 msgid "You imported settings that are not saved yet. Save them before the Theme Editor opens?"
 msgstr ""
 
-#: ../src/preferences.cpp:214
+#: ../src/preferences.cpp:215
 msgctxt "chrono_text::Preferences|"
 msgid "Save"
 msgstr ""
 
-#: ../src/preferences.cpp:234
+#: ../src/preferences.cpp:235
 msgctxt "chrono_text::Preferences|"
 msgid "Import Settings"
 msgstr ""
 
-#: ../src/preferences.cpp:235
+#: ../src/preferences.cpp:236
 #, qt-format
 msgctxt "chrono_text::Preferences|"
 msgid ""
@@ -13241,7 +13262,7 @@ msgid ""
 "%1"
 msgstr ""
 
-#: ../src/preferences.cpp:477
+#: ../src/preferences.cpp:492
 msgctxt "chrono_text::Preferences|"
 msgid "Every setting will be deleted, your keyboard shortcuts, custom texts, macros, own keywords and extensions, and your changes to the themes that come with the program included. Your files, unsaved texts and your own themes are kept. A factory reset cannot be undone."
 msgstr ""
@@ -13321,9 +13342,14 @@ msgctxt "chrono_text::ReadOnlyCommands|"
 msgid "\"%1\" still can't be written. It may be on a drive that is read-only."
 msgstr ""
 
-#: ../src/documents/recording_sign.cpp:42
+#: ../src/documents/recording_sign.cpp:48
 msgctxt "chrono_text::RecordingSign|"
 msgid "Recording"
+msgstr ""
+
+#: ../src/documents/recording_sign.cpp:48
+msgctxt "chrono_text::RecordingSign|"
+msgid "Macro running ...  (press Esc to abort)"
 msgstr ""
 
 #: ../src/files_on_disk/rename_window.cpp:46
@@ -13344,6 +13370,31 @@ msgstr ""
 #: ../src/files_on_disk/rename_window.cpp:60
 msgctxt "chrono_text::RenameWindow|"
 msgid "Cancel"
+msgstr ""
+
+#: ../src/macros/replace_texts_window.cpp:54
+msgctxt "chrono_text::ReplaceTextsWindow|"
+msgid "Change Text"
+msgstr ""
+
+#: ../src/macros/replace_texts_window.cpp:65
+msgctxt "chrono_text::ReplaceTextsWindow|"
+msgid "&Find what:"
+msgstr ""
+
+#: ../src/macros/replace_texts_window.cpp:66
+msgctxt "chrono_text::ReplaceTextsWindow|"
+msgid "Rep&lace with:"
+msgstr ""
+
+#: ../src/macros/replace_texts_window.cpp:68
+msgctxt "chrono_text::ReplaceTextsWindow|"
+msgid "&OK"
+msgstr ""
+
+#: ../src/macros/replace_texts_window.cpp:71
+msgctxt "chrono_text::ReplaceTextsWindow|"
+msgid "&Cancel"
 msgstr ""
 
 #: ../src/search_results/result_list.cpp:178
@@ -13497,77 +13548,72 @@ msgctxt "chrono_text::ResultsPanel|"
 msgid "Purge for every search"
 msgstr ""
 
-#: ../src/macros/run_macro_window.cpp:102
+#: ../src/macros/run_macro_window.cpp:103
 msgctxt "chrono_text::RunMacroWindow|"
 msgid "Run a Macro Multiple Times"
 msgstr ""
 
-#: ../src/macros/run_macro_window.cpp:103
+#: ../src/macros/run_macro_window.cpp:104
 msgctxt "chrono_text::RunMacroWindow|"
 msgid "&Macro to run:"
 msgstr ""
 
-#: ../src/macros/run_macro_window.cpp:104
+#: ../src/macros/run_macro_window.cpp:105
 msgctxt "chrono_text::RunMacroWindow|Run 5 times"
 msgid "Run"
 msgstr ""
 
-#: ../src/macros/run_macro_window.cpp:105
+#: ../src/macros/run_macro_window.cpp:106
 msgctxt "chrono_text::RunMacroWindow|"
 msgid "Number of times"
 msgstr ""
 
-#: ../src/macros/run_macro_window.cpp:106
+#: ../src/macros/run_macro_window.cpp:107
 msgctxt "chrono_text::RunMacroWindow|Run 5 times"
 msgid "times"
 msgstr ""
 
-#: ../src/macros/run_macro_window.cpp:107
+#: ../src/macros/run_macro_window.cpp:108
 msgctxt "chrono_text::RunMacroWindow|"
 msgid "Run until the &end of file"
 msgstr ""
 
-#: ../src/macros/run_macro_window.cpp:108
+#: ../src/macros/run_macro_window.cpp:109
 msgctxt "chrono_text::RunMacroWindow|"
 msgid "&Run"
 msgstr ""
 
-#: ../src/macros/run_macro_window.cpp:109
+#: ../src/macros/run_macro_window.cpp:110
 msgctxt "chrono_text::RunMacroWindow|"
 msgid "&Cancel"
 msgstr ""
 
-#: ../src/macros/run_macro_window.cpp:125
-msgctxt "chrono_text::RunMacroWindow|"
-msgid "Current recorded macro"
-msgstr ""
-
-#: ../src/macros/save_macro_window.cpp:53
+#: ../src/macros/save_macro_window.cpp:54
 msgctxt "chrono_text::SaveMacroWindow|"
 msgid "Save Macro"
 msgstr ""
 
-#: ../src/macros/save_macro_window.cpp:57
+#: ../src/macros/save_macro_window.cpp:58
 msgctxt "chrono_text::SaveMacroWindow|"
 msgid "&Name:"
 msgstr ""
 
-#: ../src/macros/save_macro_window.cpp:58
+#: ../src/macros/save_macro_window.cpp:59
 msgctxt "chrono_text::SaveMacroWindow|"
 msgid "&Keys:"
 msgstr ""
 
-#: ../src/macros/save_macro_window.cpp:70
+#: ../src/macros/save_macro_window.cpp:71
 msgctxt "chrono_text::SaveMacroWindow|"
 msgid "&OK"
 msgstr ""
 
-#: ../src/macros/save_macro_window.cpp:73
+#: ../src/macros/save_macro_window.cpp:74
 msgctxt "chrono_text::SaveMacroWindow|"
 msgid "&Cancel"
 msgstr ""
 
-#: ../src/macros/save_macro_window.cpp:102
+#: ../src/macros/save_macro_window.cpp:103
 msgctxt "chrono_text::SaveMacroWindow|"
 msgid "There is already a macro with this name."
 msgstr ""
@@ -13707,22 +13753,22 @@ msgctxt "chrono_text::StartupPage|"
 msgid "The folder can't be opened: \"%1\"."
 msgstr ""
 
-#: ../src/macros/step_list.cpp:93
+#: ../src/macros/step_list.cpp:111
 msgctxt "chrono_text::StepList|"
 msgid "Change &Text"
 msgstr ""
 
-#: ../src/macros/step_list.cpp:94
+#: ../src/macros/step_list.cpp:112
 msgctxt "chrono_text::StepList|"
 msgid "Move &Up"
 msgstr ""
 
-#: ../src/macros/step_list.cpp:95
+#: ../src/macros/step_list.cpp:113
 msgctxt "chrono_text::StepList|"
 msgid "Move &Down"
 msgstr ""
 
-#: ../src/macros/step_list.cpp:96
+#: ../src/macros/step_list.cpp:114
 msgctxt "chrono_text::StepList|"
 msgid "D&elete Step"
 msgstr ""
