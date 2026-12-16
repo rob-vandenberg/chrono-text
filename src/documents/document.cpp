@@ -32,9 +32,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// document.cpp 0.2.80
+// document.cpp 0.2.81
 
 // --- Version history ----------------------------------------------------
+// v0.2.81: The tab that follows its file
 // v0.2.80: Word wrap
 // v0.2.77: A file without write permission can be changed here; only saving it fails
 // v0.2.76: Comments, inserting, clipboard, On Selection, Paste Special and Read-Only
@@ -171,7 +172,7 @@ void Document::setReadOnly(bool isReadOnly)
 
 void Document::showReadOnly()
 {
-    m_textArea->send(SCI_SETREADONLY, m_isReadOnly || m_isUnreachable ? 1 : 0);
+    m_textArea->send(SCI_SETREADONLY, m_isReadOnly || m_isUnreachable || m_isFollowing ? 1 : 0);
 }
 
 void Document::setWrapsLines(bool wraps)
@@ -242,6 +243,26 @@ QByteArray Document::bytes() const
     m_textArea->send(SCI_GETTEXT, static_cast<Scintilla::uptr_t>(length + 1), reinterpret_cast<Scintilla::sptr_t>(buffer.data()));
     buffer.truncate(static_cast<qsizetype>(length));
     return buffer;
+}
+
+void Document::setFollowing(bool isFollowing)
+{
+    if (isFollowing == m_isFollowing)
+        return;
+    m_isFollowing = isFollowing;
+    showReadOnly();
+    emit stateChanged();
+}
+
+void Document::addFromFile(const QByteArray &text)
+{
+    m_textArea->send(SCI_SETREADONLY, 0);
+    m_textArea->send(SCI_SETUNDOCOLLECTION, 0);
+    m_textArea->send(SCI_APPENDTEXT, static_cast<Scintilla::uptr_t>(text.size()), reinterpret_cast<Scintilla::sptr_t>(text.constData()));
+    m_textArea->send(SCI_SETUNDOCOLLECTION, 1);
+    changed_lines::restart(m_textArea);
+    showReadOnly();
+    m_textArea->send(SCI_GOTOPOS, static_cast<Scintilla::uptr_t>(m_textArea->send(SCI_GETLENGTH)));
 }
 
 void Document::setTextFromFile(const QByteArray &bytes)

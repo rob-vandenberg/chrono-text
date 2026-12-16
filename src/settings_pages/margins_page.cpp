@@ -21,6 +21,7 @@
 
 #include <QButtonGroup>
 #include <QCheckBox>
+#include <QComboBox>
 #include <QLineEdit>
 #include <QRegularExpressionValidator>
 #include <QSettings>
@@ -28,9 +29,10 @@
 #include <QVBoxLayout>
 
 // --- Version ------------------------------------------------------------
-// margins_page.cpp 0.2.80
+// margins_page.cpp 0.2.81
 
 // --- Version history ----------------------------------------------------
+// v0.2.81: Distraction free works
 // v0.2.80: The signs to fold work
 // v0.2.70: Bookmarks and changed lines
 // v0.1.66: Import and Export
@@ -75,9 +77,8 @@ MarginsPage::MarginsPage(TextStyler &styler, QSettings &settings)
     m_right = number(space, QT_TRANSLATE_NOOP("Settings", "Right:"), pixels, 0, MarginsLook::widestSpace, 0);
     m_border = number(space, QT_TRANSLATE_NOOP("Settings", "Border:"), pixels, 0, MarginsLook::widestSpace, 0);
     QVBoxLayout *distraction = group(QT_TRANSLATE_NOOP("Settings", "Distraction free"));
-    list(distraction, QT_TRANSLATE_NOOP("Settings", "Empty part at each side:"), {"1/3", "1/4", "1/5", "1/6", "1/7", "1/8", "1/9"}, 1,
+    m_emptyPart = list(distraction, QT_TRANSLATE_NOOP("Settings", "Empty part at each side:"), {"1/3", "1/4", "1/5", "1/6", "1/7", "1/8", "1/9"}, 1,
          QT_TRANSLATE_NOOP("Settings", "of the width"));
-    comesLater(distraction);
 
     use(m_saved);
     connect(m_lineNumbers, &QCheckBox::toggled, this, &MarginsPage::take);
@@ -93,6 +94,7 @@ MarginsPage::MarginsPage(TextStyler &styler, QSettings &settings)
         connect(box, &QCheckBox::toggled, this, &MarginsPage::take);
     connect(m_edge, &QLineEdit::textChanged, this, &MarginsPage::take);
     connect(m_beyondEdge, &QCheckBox::toggled, this, &MarginsPage::take);
+    connect(m_emptyPart, &QComboBox::currentIndexChanged, this, &MarginsPage::take);
     for (QSpinBox *box : {m_left, m_right, m_border})
         connect(box, &QSpinBox::valueChanged, this, &MarginsPage::take);
 }
@@ -142,6 +144,7 @@ void MarginsPage::use(const MarginsLook &look)
     m_right->setValue(look.rightSpace);
     m_border->setValue(look.border);
     m_foldSigns->button(look.foldSigns)->setChecked(true);
+    m_emptyPart->setCurrentIndex(look.distractionFreePart - MarginsLook::largestPart);
     m_isShowing = false;
     take();
 }
@@ -153,7 +156,7 @@ void MarginsPage::take()
     TextLook look = m_styler.look();
     look.margins = {m_lineNumbers->isChecked(), m_width->checkedId() == 1, m_bookmarks->isChecked(),
                     m_changesInMargin->isChecked(), m_changesInText->isChecked(), m_edge->text(), m_beyondEdge->isChecked(),
-                    m_left->value(), m_right->value(), m_border->value(), m_foldSigns->checkedId()};
+                    m_left->value(), m_right->value(), m_border->value(), m_foldSigns->checkedId(), m_emptyPart->currentIndex() + MarginsLook::largestPart};
     setUsable(m_width, look.margins.showsLineNumbers);
     setUsable(m_beyondEdge, !edgeColumns(look.margins.edgeColumns).isEmpty());
     m_styler.setLook(look);

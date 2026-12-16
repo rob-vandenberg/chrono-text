@@ -31,9 +31,10 @@
 #include <array>
 
 // --- Version ------------------------------------------------------------
-// text_look.cpp 0.2.80
+// text_look.cpp 0.2.81
 
 // --- Version history ----------------------------------------------------
+// v0.2.81: The empty part of Distraction Free
 // v0.2.80: Word wrap, the signs to fold and the symbols
 // v0.2.70: Bookmarks and changed lines
 // v0.1.61: Selected text keeps its color when text is selected in another window
@@ -53,6 +54,7 @@ const QString lineMarkKey = QStringLiteral("editor/current-line");
 const QString frameWidthKey = QStringLiteral("editor/current-line-frame-width");
 const QString wrapsNewTabsKey = QStringLiteral("editor/word-wrap");
 const QString wrapIndentKey = QStringLiteral("editor/word-wrap-indent");
+const QString distractionFreeKey = QStringLiteral("editor/distraction-free-part");
 const QString foldSignsKey = QStringLiteral("editor/fold-signs");
 const QString lineNumbersKey = QStringLiteral("editor/line-numbers");
 const QString constantWidthKey = QStringLiteral("editor/line-numbers-constant-width");
@@ -159,6 +161,7 @@ TextLook keptTextLook(const QSettings *settings)
     margins.colorsBeyondEdge = settings->value(beyondEdgeKey, margins.colorsBeyondEdge).toBool();
     margins.leftSpace = keptNumber(*settings, leftSpaceKey, margins.leftSpace, 0, MarginsLook::widestSpace);
     margins.rightSpace = keptNumber(*settings, rightSpaceKey, margins.rightSpace, 0, MarginsLook::widestSpace);
+    margins.distractionFreePart = keptNumber(*settings, distractionFreeKey, margins.distractionFreePart, MarginsLook::largestPart, MarginsLook::smallestPart);
     margins.foldSigns = keptNumber(*settings, foldSignsKey, margins.foldSigns, FoldMargin::Simple, FoldMargin::None);
     margins.border = keptNumber(*settings, borderKey, margins.border, 0, MarginsLook::widestSpace);
     return look;
@@ -193,6 +196,7 @@ void keepMarginsLook(QSettings &settings, const MarginsLook &look)
     settings.setValue(rightSpaceKey, look.rightSpace);
     settings.setValue(borderKey, look.border);
     settings.setValue(foldSignsKey, look.foldSigns);
+    settings.setValue(distractionFreeKey, look.distractionFreePart);
 }
 
 QList<int> edgeColumns(const QString &typed)

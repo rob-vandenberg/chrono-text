@@ -1,6 +1,8 @@
 #include "main_window.h"
 
+#include "view/file_view_commands.h"
 #include "view/view_commands.h"
+#include "view/window_modes.h"
 
 #include "edit_commands/document_commands.h"
 #include "edit_commands/edit_commands.h"
@@ -8,6 +10,8 @@
 
 #include "character_panel/character_panel.h"
 #include "completion/auto_completion.h"
+#include "completion/completion_list.h"
+#include "completion/parameter_box.h"
 #include "clipboard_history/clipboard_history.h"
 #include "clipboard_history/clipboard_panel.h"
 #include "c_about_box.h"
@@ -73,9 +77,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// main_window.cpp 0.2.80
+// main_window.cpp 0.2.81
 
 // --- Version history ----------------------------------------------------
+// v0.2.81: The modes of the window, the browsers, Summary and Monitoring; back from the taskbar as it was
 // v0.2.80: The View menu
 // v0.2.79: Auto-Completion
 // v0.2.78: The Character Panel and the Clipboard History
@@ -238,6 +243,11 @@ MainWindow::MainWindow(QSettings *settings, const QString &backupFolder, QWidget
     m_view = new chrono_text::ViewCommands({.tabs = m_tabs, .styler = m_styler, .editing = m_editing, .settings = m_settings}, m_actions, this);
     m_completion = new chrono_text::AutoCompletion(m_tabs, chrono_text::keptCompletionRules(m_settings),
                                                    [this](const chrono_text::Document &document) { return m_documentCommands->folderOf(document); }, this);
+    m_fileView = new chrono_text::FileViewCommands({.tabs = m_tabs, .files = m_files, .window = this}, m_actions, showResult, this);
+    m_fileView->setLocalization(m_localization);
+    m_modes = new chrono_text::WindowModes({.window = this, .tabs = m_tabs, .statusBar = m_statusBar, .styler = m_styler,
+                                            .needsEscape = [this] { return m_completion->list()->isVisible() || m_completion->box()->isVisible(); }}, m_actions, this);
+    connect(m_modes, &chrono_text::WindowModes::textAlone, this, [this] { m_incremental->close(); });
     // Two panels at one side share it with tabs, never one above the other.
     setDockOptions(AnimatedDocks | AllowTabbedDocks | ForceTabbedDocks);
     const auto insertText = [this](const QByteArray &text) { m_documentCommands->insertText(text); };
@@ -281,7 +291,7 @@ void MainWindow::comeToFront(const QByteArray &activationToken)
         qputenv("XDG_ACTIVATION_TOKEN", activationToken);
     }
     if (isMinimized())
-        showNormal();
+        setWindowState(windowState() & ~Qt::WindowMinimized);  // maximized or full screen, it stays so
     show();
     raise();
     activateWindow();
@@ -370,6 +380,7 @@ void MainWindow::setLocalization(const CLocalization &localization)
     m_statusBar->setLocalization(m_localization);
     m_textInserter->setLocalization(m_localization);
     m_documentCommands->setLocalization(m_localization);
+    m_fileView->setLocalization(m_localization);
     m_keyboardCommands->setLocalization(m_localization);
 }
 
@@ -716,7 +727,7 @@ void MainWindow::run(Command command)
         m_files->reloadFromDisk(m_tabs->current());
         return;
     default:
-        if (m_view->run(command) || m_completion->run(command) || m_documentCommands->run(command))
+        if (m_modes->run(command) || m_fileView->run(command) || m_view->run(command) || m_completion->run(command) || m_documentCommands->run(command))
             return;
         if (const std::optional<std::ptrdiff_t> line = chrono_text::runEditCommand(textArea(), command)) {
             constexpr int moment = 8000;  // milliseconds

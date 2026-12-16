@@ -23,9 +23,10 @@
 class QSettings;
 
 // --- Version ------------------------------------------------------------
-// margins_page.h 0.2.80
+// margins_page.h 0.2.81
 
 // --- Version history ----------------------------------------------------
+// v0.2.81: Distraction free works
 // v0.2.80: The signs to fold work
 // v0.2.70: Bookmarks and changed lines
 // v0.1.66: Import and Export
@@ -60,6 +61,7 @@ public:
     QSpinBox *leftBox() const { return m_left; }
     QSpinBox *rightBox() const { return m_right; }
     QSpinBox *borderBox() const { return m_border; }
+    QComboBox *emptyPartList() const { return m_emptyPart; }  // 0 is one third
     QButtonGroup *foldChoice() const { return m_foldSigns; }
 
 private:
@@ -77,6 +79,7 @@ private:
     QLineEdit *m_edge;
     QCheckBox *m_beyondEdge;
     QButtonGroup *m_foldSigns;
+    QComboBox *m_emptyPart;
     QSpinBox *m_left;
     QSpinBox *m_right;
     QSpinBox *m_border;

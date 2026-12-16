@@ -38,9 +38,10 @@
 #include <set>
 
 // --- Version ------------------------------------------------------------
-// file_commands.cpp 0.1.57
+// file_commands.cpp 0.2.81
 
 // --- Version history ----------------------------------------------------
+// v0.2.81: A tab that follows its file is not read again or asked about
 // v0.1.57: File types per language; Append extension and its setting are one
 // v0.1.56: A reload keeps the lines in view and the caret
 // v0.1.55: The settings of Files
@@ -654,6 +655,8 @@ void FileCommands::check(Document *document, bool isAsked)
         readUnreachable(document);
         return;
     }
+    if (document->isFollowing())
+        return;  // it is read all the time
     if (m_settings.watch == FileSettings::Watch::None && !isAsked)
         return;
     const Document::DiskState state = document->diskState();
@@ -689,7 +692,7 @@ void FileCommands::check(Document *document, bool isAsked)
 
 void FileCommands::reloadFromDisk(Document *document)
 {
-    if (document == nullptr || document->isNew() || m_checkingDisk)
+    if (document == nullptr || document->isNew() || document->isFollowing() || m_checkingDisk)
         return;
     if (document->isUnreachable() && readUnreachable(document))
         return;

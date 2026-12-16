@@ -28,15 +28,18 @@
 #include <QWindow>
 
 // --- Version ------------------------------------------------------------
-// window_place.cpp 0.1.54
+// window_place.cpp 0.2.81
 
 // --- Version history ----------------------------------------------------
+// v0.2.81: pause(), for a window that fills the screen for a while
 // v0.1.54: A window opens where it was left: its place is given once, before it is on the screen
 // v0.0.7: A maximized window keeps its normal size and place, and opens maximized again; copied from Chrono IP Scanner 1.5.148
 
 namespace chrono_text {
 
 namespace {
+
+constexpr const char* pausedName = "placePaused";
 
 QSize scaled(const QSize& atFullSize)
 {
@@ -83,20 +86,34 @@ bool WindowPlace::eventFilter(QObject* watched, QEvent* event)
         QMetaObject::invokeMethod(this, &WindowPlace::fitSize, Qt::QueuedConnection);
     }
     if (watched == m_window && event->type() == QEvent::Hide && m_placed) {
-        // The size at 100%, so that it scales with the program; the place as it is. A maximized window keeps the size
-        // and place it had before, and that it was maximized (application-requirements.md, section 10.5 item 8).
-        const double scale = programScale() / 100.0;
-        const bool maximized = m_window->isMaximized();
-        const QRect normal = maximized ? m_window->normalGeometry() : m_window->geometry();
-        m_settings.setValue(m_key + QStringLiteral("-maximized"), maximized);
-        if (normal.isValid()) {
-            m_settings.setValue(m_key + QStringLiteral("-size"), QSizeF(normal.size()) / scale);
-            // move() places the frame's corner: the content's corner less the frame's width and title bar.
-            const QPoint frameOffset = m_window->geometry().topLeft() - m_window->pos();
-            m_settings.setValue(m_key + QStringLiteral("-position"), normal.topLeft() - frameOffset);
-        }
+        if (!m_window->property(pausedName).toBool())
+            keep();
     }
+    if (watched == m_window && event->type() == QEvent::DynamicPropertyChange && static_cast<const QDynamicPropertyChangeEvent*>(event)->propertyName() == pausedName
+        && m_placed && m_window->property(pausedName).toBool())
+        keep();
     return QObject::eventFilter(watched, event);
+}
+
+void WindowPlace::pause(QWidget* window, bool isPaused)
+{
+    window->setProperty(pausedName, isPaused);
+}
+
+void WindowPlace::keep()
+{
+    // The size at 100%, so that it scales with the program; the place as it is. A maximized window keeps the size
+    // and place it had before, and that it was maximized (application-requirements.md, section 10.5 item 8).
+    const double scale = programScale() / 100.0;
+    const bool maximized = m_window->isMaximized();
+    const QRect normal = maximized ? m_window->normalGeometry() : m_window->geometry();
+    m_settings.setValue(m_key + QStringLiteral("-maximized"), maximized);
+    if (normal.isValid()) {
+        m_settings.setValue(m_key + QStringLiteral("-size"), QSizeF(normal.size()) / scale);
+        // move() places the frame's corner: the content's corner less the frame's width and title bar.
+        const QPoint frameOffset = m_window->geometry().topLeft() - m_window->pos();
+        m_settings.setValue(m_key + QStringLiteral("-position"), normal.topLeft() - frameOffset);
+    }
 }
 
 void WindowPlace::fitSize()

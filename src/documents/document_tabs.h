@@ -27,9 +27,10 @@
 class QStackedWidget;
 
 // --- Version ------------------------------------------------------------
-// document_tabs.h 0.1.67
+// document_tabs.h 0.2.81
 
 // --- Version history ----------------------------------------------------
+// v0.2.81: setTabBarShown(), for the modes with only the text
 // v0.1.67: The dot for pending changes; only the active tab has room for its buttons
 // v0.1.54: The settings of the tabs
 // v0.0.40: The border around the text
@@ -68,6 +69,7 @@ public:
     DocumentTabBar *tabBar() const;
     const TabSettings &settings() const { return m_settings; }
     void setSettings(const TabSettings &settings);
+    void setTabBarShown(bool isShown);
     // The space around the text of every document, in the window's own background.
     void setBorder(int pixels);
 

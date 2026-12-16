@@ -3,9 +3,10 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// menu_table.h 0.2.80
+// menu_table.h 0.2.81
 
 // --- Version history ----------------------------------------------------
+// v0.2.81: The modes of the window, the browsers, Summary and Monitoring
 // v0.2.80: The View menu: symbols, word wrap, folding and hidden lines
 // v0.2.79: The commands of Auto-Completion
 // v0.2.78: The Character Panel and the Clipboard History
@@ -186,6 +187,15 @@ enum class Command {
     ParametersPrevious,
     ParametersNext,
     PathCompletion,
+    AlwaysOnTop,
+    FullScreen,
+    PostIt,
+    DistractionFree,
+    ViewInDefaultBrowser,
+    ViewInFirefox,
+    ViewInChrome,
+    Summary,
+    Monitoring,
     ShowSpaces,
     ShowLineEndings,
     ShowNonPrinting,

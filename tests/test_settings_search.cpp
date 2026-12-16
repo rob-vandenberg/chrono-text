@@ -41,9 +41,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_settings_search.cpp 0.2.79
+// test_settings_search.cpp 0.2.81
 
 // --- Version history ----------------------------------------------------
+// v0.2.81: Distraction Free is a command too
 // v0.2.79: The commands of Auto-Completion are found
 // v0.2.70: The margin marks work
 // v0.1.60: The page Edit theme is gone
@@ -226,8 +227,8 @@ void TestSettingsSearch::typingLeavesTheSectionsThatMatchAndEmptyingBringsThemBa
     QCOMPARE(rows(*m_window), QStringList({"Text area", "Margins"}));
     type("bookmarks");  // the commands too
     QCOMPARE(rows(*m_window), QStringList({"Text area", "Margins", "Keyboard shortcuts", "Search"}));
-    type("distraction free");  // a grey setting
-    QCOMPARE(rows(*m_window), QStringList({"Text area", "Margins"}));
+    type("distraction free");
+    QCOMPARE(rows(*m_window), QStringList({"Text area", "Margins", "Keyboard shortcuts", "View"}));
     type("margins/border");  // the name of the reference program's page
     QCOMPARE(rows(*m_window), QStringList({"Text area", "Margins"}));
     type("cloud & link");
@@ -408,11 +409,11 @@ void TestSettingsSearch::aCommandIsFoundByItsNameAndByItsKeys()
     QVERIFY(exact != nullptr);
     QTRY_VERIFY(!exact->visibleRegion().isEmpty());
     // Also when a sub-section further up has a match.
-    shortcuts(*m_window, "File")->assign("File/Save", QKeySequence(Qt::Key_F11));
+    shortcuts(*m_window, "File")->assign("File/Save", QKeySequence(Qt::Key_F13));
     type("f1");
-    QCOMPARE(rows(*m_window), QStringList({"Keyboard shortcuts", "File", "Other"}));
+    QCOMPARE(rows(*m_window), QStringList({"Keyboard shortcuts", "File", "View", "Other"}));
     QCOMPARE(m_window->section(m_window->currentSection())->title(), QString("Other"));
-    type("f11");
+    type("f13");
     QCOMPARE(m_window->section(m_window->currentSection())->title(), QString("File"));
     shortcuts(*m_window, "File")->revert();
     type("edit");  // a section by its name, before "Edit theme"

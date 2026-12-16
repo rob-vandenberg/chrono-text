@@ -1,9 +1,10 @@
 #include "menus.h"
 
 // --- Version ------------------------------------------------------------
-// view_menu.cpp 0.2.80
+// view_menu.cpp 0.2.81
 
 // --- Version history ----------------------------------------------------
+// v0.2.81: The modes of the window, the browsers, Summary and Monitoring
 // v0.2.80: How the text is shown: symbols, word wrap, folding and hidden lines
 // v0.0.5: Every text is marked for translation
 // v0.0.2: Initial release
@@ -11,14 +12,15 @@
 const MenuDefinition &viewMenu()
 {
     static const MenuDefinition menu{QT_TRANSLATE_NOOP("Menu", "&View"), {
-        {0, QT_TRANSLATE_NOOP("Menu", "Always on &Top")},
-        {0, QT_TRANSLATE_NOOP("Menu", "To&ggle Full Screen Mode"), "F11"},
-        {0, QT_TRANSLATE_NOOP("Menu", "&Post-It"), "F12"},
-        {0, QT_TRANSLATE_NOOP("Menu", "D&istraction Free Mode")},
+        {0, QT_TRANSLATE_NOOP("Menu", "Always on &Top"), "", Command::AlwaysOnTop},
+        {0, QT_TRANSLATE_NOOP("Menu", "To&ggle Full Screen Mode"), "F11", Command::FullScreen},
+        {0, QT_TRANSLATE_NOOP("Menu", "&Post-It"), "F12", Command::PostIt},
+        {0, QT_TRANSLATE_NOOP("Menu", "D&istraction Free Mode"), "", Command::DistractionFree},
         {0, menuSeparator},
         {0, QT_TRANSLATE_NOOP("Menu", "&View Current File in")},
-        {1, QT_TRANSLATE_NOOP("Menu", "&Firefox")},
-        {1, QT_TRANSLATE_NOOP("Menu", "&Chrome")},
+        {1, QT_TRANSLATE_NOOP("Menu", "&Default Browser"), "", Command::ViewInDefaultBrowser},
+        {1, QT_TRANSLATE_NOOP("Menu", "&Firefox"), "", Command::ViewInFirefox},
+        {1, QT_TRANSLATE_NOOP("Menu", "&Chrome"), "", Command::ViewInChrome},
         {0, menuSeparator},
         {0, QT_TRANSLATE_NOOP("Menu", "Show S&ymbol")},
         {1, QT_TRANSLATE_NOOP("Menu", "Show Space and Tab"), "", Command::ShowSpaces},
@@ -94,7 +96,7 @@ const MenuDefinition &viewMenu()
         {1, QT_TRANSLATE_NOOP("Menu", "7"), "Alt+Shift+7", Command::UnfoldLevel7},
         {1, QT_TRANSLATE_NOOP("Menu", "8"), "Alt+Shift+8", Command::UnfoldLevel8},
         {0, menuSeparator},
-        {0, QT_TRANSLATE_NOOP("Menu", "&Summary...")},
+        {0, QT_TRANSLATE_NOOP("Menu", "&Summary..."), "", Command::Summary},
         {0, menuSeparator},
         {0, QT_TRANSLATE_NOOP("Menu", "Pro&ject Panels")},
         {1, QT_TRANSLATE_NOOP("Menu", "Project Panel &1")},
@@ -111,7 +113,7 @@ const MenuDefinition &viewMenu()
         {0, QT_TRANSLATE_NOOP("Menu", "T&ext Direction RTL"), "Ctrl+Alt+R"},
         {0, QT_TRANSLATE_NOOP("Menu", "Te&xt Direction LTR"), "Ctrl+Alt+L"},
         {0, menuSeparator},
-        {0, QT_TRANSLATE_NOOP("Menu", "Monito&ring (tail -f)")},
+        {0, QT_TRANSLATE_NOOP("Menu", "Monito&ring (tail -f)"), "", Command::Monitoring},
     }};
     return menu;
 }

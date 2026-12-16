@@ -35,9 +35,10 @@
 #include <QVBoxLayout>
 
 // --- Version ------------------------------------------------------------
-// document_tabs.cpp 0.2.76
+// document_tabs.cpp 0.2.81
 
 // --- Version history ----------------------------------------------------
+// v0.2.81: An eye for a tab that follows its file; setTabBarShown()
 // v0.2.76: Comments, inserting, clipboard, On Selection, Paste Special and Read-Only
 // v0.1.67: The dot for pending changes; only the active tab has room for its buttons
 // v0.1.57: The other set of state icons
@@ -61,6 +62,8 @@ constexpr const char *pinButtonName = "pin";
 QString stateIconName(const Document *document, bool isOther)
 {
     const QString set = isOther ? QStringLiteral("tab-other-") : QStringLiteral("tab-");
+    if (document->isFollowing())
+        return QStringLiteral("tab-monitoring");
     // Pending changes go before all else; in the first set they are the dot, and a saved file has no icon.
     if (document->isUnsaved())
         return isOther ? set + QStringLiteral("unsaved") : QString();
@@ -109,6 +112,11 @@ DocumentTabs::DocumentTabs(QWidget *parent)
             showDot(index, false);  // the next one has the new size
         showStates();
     });
+}
+
+void DocumentTabs::setTabBarShown(bool isShown)
+{
+    m_tabBar->setVisible(isShown);
 }
 
 void DocumentTabs::setSettings(const TabSettings &settings)

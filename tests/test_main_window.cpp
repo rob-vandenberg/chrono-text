@@ -16,9 +16,10 @@
 #include <QtTest>
 
 // --- Version ------------------------------------------------------------
-// test_main_window.cpp 0.2.80
+// test_main_window.cpp 0.2.81
 
 // --- Version history ----------------------------------------------------
+// v0.2.81: The modes of the window and Summary
 // v0.2.80: The View menu: how the text is shown
 // v0.2.79: Auto-Completion works
 // v0.2.78: The Character Panel and the Clipboard History
@@ -253,7 +254,7 @@ void TestMainWindow::theWindowsItemsAreReplaced()
     QStringList browsers;
     for (QAction *action : menuOf(actionAt(window, {"&View", "&View Current File in"}))->actions())
         browsers << action->text();
-    QCOMPARE(browsers, QStringList({"&Firefox", "&Chrome"}));
+    QCOMPARE(browsers, QStringList({"&Default Browser", "&Firefox", "&Chrome"}));
     for (QAction *action : allItems(window)) {
         const QString text = action->text();
         if (isLanguageItem(action))
@@ -375,6 +376,7 @@ void TestMainWindow::onlyTheWorkingItemsAreEnabled()
                                    "Match Case && Whole Word",
                                    "Undo the Latest Added Multi-Select",
                                    "Skip Current && Go to Next Multi-select",
+                                   "Always on &Top", "To&ggle Full Screen Mode", "&Post-It", "D&istraction Free Mode", "&Summary...",
                                    "Show Space and Tab", "Show End of Line", "Show Non-Printing Characters", "Show Control Characters && Unicode EOL",
                                    "Show All Characters", "Show Indent Guide", "Show Wrap Symbol", "&Word wrap",
                                    "&Hide Lines", "Fold All", "Unfold All", "Fold Current Level",

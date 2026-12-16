@@ -39,6 +39,7 @@
 #include <QAction>
 #include <QButtonGroup>
 #include <QCheckBox>
+#include <QComboBox>
 #include <QElapsedTimer>
 #include <QSettings>
 #include <QTemporaryDir>
@@ -48,9 +49,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_view_text.cpp 0.2.80
+// test_view_text.cpp 0.2.81
 
 // --- Version history ----------------------------------------------------
+// v0.2.81: The empty part of Distraction Free
 // v0.2.80: Initial release
 
 using namespace chrono_text;
@@ -569,12 +571,13 @@ void TestViewText::theSettings()
     caret->wrapBox()->click();
     caret->wrapChoice()->button(CaretLook::Indented)->click();
     margins->foldChoice()->button(FoldMargin::Circle)->click();
+    margins->emptyPartList()->setCurrentIndex(0);
     special->endingsChoice()->button(1)->click();
     special->endingsColorBox()->click();
     special->othersChoice()->button(1)->click();
     special->sameBox()->click();
     const TextLook look = m_window->textStyler()->look();
-    QVERIFY(look.caret.wrapsNewTabs && look.caret.wrapIndent == CaretLook::Indented && look.margins.foldSigns == FoldMargin::Circle);
+    QVERIFY(look.caret.wrapsNewTabs && look.caret.wrapIndent == CaretLook::Indented && look.margins.foldSigns == FoldMargin::Circle && look.margins.distractionFreePart == 3);
     QVERIFY(look.symbolsLook == SymbolsLook({true, true, true, false, true}));
     QVERIFY(caret->hasChanges() && margins->hasChanges() && special->hasChanges());
     preferences.window()->apply();

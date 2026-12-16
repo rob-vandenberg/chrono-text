@@ -39,9 +39,10 @@
 #include <functional>
 
 // --- Version ------------------------------------------------------------
-// document_status_bar.cpp 0.2.69
+// document_status_bar.cpp 0.2.81
 
 // --- Version history ----------------------------------------------------
+// v0.2.81: setAllowed(), for the modes without it
 // v0.2.69: A click on the position asks for Go to...
 // v0.1.66: Import and Export
 // v0.1.54: The status bar can be hidden; a message still shows
@@ -137,7 +138,7 @@ DocumentStatusBar::DocumentStatusBar(QStatusBar *statusBar, DocumentTabs *tabs, 
 {
     if (m_settings != nullptr)
         setShown(isKeptShown(*m_settings));
-    connect(m_statusBar, &QStatusBar::messageChanged, this, [this](const QString &message) { m_statusBar->setVisible(m_isShown || !message.isEmpty()); });
+    connect(m_statusBar, &QStatusBar::messageChanged, this, [this](const QString &message) { m_statusBar->setVisible((m_isShown && m_isAllowed) || !message.isEmpty()); });
     statusBar->installEventFilter(this);
     connect(m_sections, &StatusBarSections::clicked, this, &DocumentStatusBar::sectionClicked);
     statusBar->addWidget(m_sections, 1);
@@ -156,7 +157,13 @@ DocumentStatusBar::DocumentStatusBar(QStatusBar *statusBar, DocumentTabs *tabs, 
 void DocumentStatusBar::setShown(bool isShown)
 {
     m_isShown = isShown;
-    m_statusBar->setVisible(isShown || !m_statusBar->currentMessage().isEmpty());
+    m_statusBar->setVisible((isShown && m_isAllowed) || !m_statusBar->currentMessage().isEmpty());
+}
+
+void DocumentStatusBar::setAllowed(bool isAllowed)
+{
+    m_isAllowed = isAllowed;
+    setShown(m_isShown);
 }
 
 void DocumentStatusBar::keepShown()

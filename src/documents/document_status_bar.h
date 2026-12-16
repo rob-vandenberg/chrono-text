@@ -32,9 +32,10 @@ class QSettings;
 class QStatusBar;
 
 // --- Version ------------------------------------------------------------
-// document_status_bar.h 0.2.69
+// document_status_bar.h 0.2.81
 
 // --- Version history ----------------------------------------------------
+// v0.2.81: setAllowed(), for the modes without it
 // v0.2.69: A click on the position asks for Go to...
 // v0.1.66: Import and Export
 // v0.1.54: The status bar can be hidden; a message still shows
@@ -69,6 +70,8 @@ public:
     // Hidden, it comes back for as long as it has a message to tell. Kept only by keepShown().
     bool isShown() const { return m_isShown; }
     void setShown(bool isShown);
+    // Off: only a message brings it up, whatever the setting says.
+    void setAllowed(bool isAllowed);
     void keepShown();
     void writeShown(QSettings &settings) const;
     static bool isKeptShown(const QSettings &settings);
@@ -104,6 +107,7 @@ private:
     QStatusBar *m_statusBar;
     QSettings *m_settings;
     bool m_isShown = true;
+    bool m_isAllowed = true;
     std::array<QMenu *, StatusBarSections::sectionCount> m_menus{};
     CLocalization m_localization;
 };

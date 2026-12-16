@@ -50,9 +50,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_settings_appearance.cpp 0.2.80
+// test_settings_appearance.cpp 0.2.81
 
 // --- Version history ----------------------------------------------------
+// v0.2.81: Distraction free works
 // v0.2.80: Word wrap, the signs to fold and Special characters work
 // v0.2.73: Find in Files
 // v0.2.71: The page Highlighting works
@@ -505,8 +506,6 @@ void TestSettingsAppearance::greySettingsChangeAndKeepNothing()
     QVERIFY(m_preferences->window()->restoreDefaultsButton()->isEnabled());
     section()->selectionBox()->click();
     m_preferences->window()->applyButton()->click();
-    for (const QString &key : m_settings->allKeys())
-        QVERIFY2(!key.contains("distraction"), qPrintable(key));
 }
 
 void TestSettingsAppearance::theWheelScrollsThePage()

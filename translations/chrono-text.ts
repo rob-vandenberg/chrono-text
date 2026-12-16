@@ -569,12 +569,12 @@
 <context>
     <name>Documents</name>
     <message>
-        <location filename="../src/documents/document.cpp" line="+116"/>
+        <location filename="../src/documents/document.cpp" line="+117"/>
         <source>new %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/documents/document_tabs.cpp" line="+319"/>
+        <location filename="../src/documents/document_tabs.cpp" line="+327"/>
         <source>Unpin</source>
         <translation type="unfinished"></translation>
     </message>
@@ -620,7 +620,7 @@
 <context>
     <name>MainWindow</name>
     <message>
-        <location filename="../src/main_window.cpp" line="+723"/>
+        <location filename="../src/main_window.cpp" line="+734"/>
         <source>Line %1 has no number. Nothing was sorted.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2044,7 +2044,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/menus/view_menu.cpp" line="+13"/>
+        <location filename="../src/menus/view_menu.cpp" line="+14"/>
         <source>&amp;View</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2071,6 +2071,11 @@
     <message>
         <location line="+2"/>
         <source>&amp;View Current File in</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>&amp;Default Browser</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -3361,7 +3366,7 @@
         <location line="+2"/>
         <location filename="../src/settings_pages/indentation_page.cpp" line="+66"/>
         <location filename="../src/settings_pages/languages_page.cpp" line="+63"/>
-        <location filename="../src/settings_pages/margins_page.cpp" line="+65"/>
+        <location filename="../src/settings_pages/margins_page.cpp" line="+67"/>
         <source>None</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3691,7 +3696,7 @@
     <message>
         <location line="+1"/>
         <location filename="../src/settings_pages/printing_page.cpp" line="+30"/>
-        <location filename="../src/theme_editor/theme_page.cpp" line="+129"/>
+        <location filename="../src/theme_editor/theme_page.cpp" line="+132"/>
         <source>Size:</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5645,6 +5650,59 @@
     <message>
         <location line="+1"/>
         <source>Edit mode</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>Summary</name>
+    <message>
+        <location filename="../src/view/text_summary.cpp" line="+81"/>
+        <source>Path:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Created:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Modified:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Characters (without line endings):</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Words:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Lines:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Length in bytes:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Selected characters:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Selected bytes:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Selected ranges:</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -10594,7 +10652,7 @@
 <context>
     <name>chrono_text::EncodingCommands</name>
     <message>
-        <location filename="../src/documents/encoding_commands.cpp" line="+104"/>
+        <location filename="../src/documents/encoding_commands.cpp" line="+105"/>
         <source>You should save the current modification.
 All the saved modifications cannot be undone.
 
@@ -10625,7 +10683,7 @@ Continue?</source>
 <context>
     <name>chrono_text::FileCommands</name>
     <message>
-        <location filename="../src/documents/file_commands.cpp" line="+240"/>
+        <location filename="../src/documents/file_commands.cpp" line="+241"/>
         <source>Amount of files to open is too large</source>
         <translation type="unfinished"></translation>
     </message>
@@ -10667,19 +10725,19 @@ Folder &quot;%2&quot; doesn&apos;t exist.</source>
         <location line="+72"/>
         <location line="+34"/>
         <location line="+208"/>
-        <location line="+107"/>
+        <location line="+109"/>
         <source>ERROR</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-421"/>
+        <location line="-423"/>
         <location line="+314"/>
-        <location line="+107"/>
+        <location line="+109"/>
         <source>Cannot open file &quot;%1&quot;.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-394"/>
+        <location line="-396"/>
         <location line="+4"/>
         <source>Save failed</source>
         <translation type="unfinished"></translation>
@@ -10765,7 +10823,7 @@ Do you want to reload it?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+85"/>
+        <location line="+87"/>
         <source>Keep non existing file</source>
         <translation type="unfinished"></translation>
     </message>
@@ -10773,6 +10831,34 @@ Do you want to reload it?</source>
         <location line="+1"/>
         <source>The file &quot;%1&quot; doesn&apos;t exist anymore.
 Keep this file in editor?</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>chrono_text::FileViewCommands</name>
+    <message>
+        <location filename="../src/view/file_view_commands.cpp" line="+108"/>
+        <source>The browser can&apos;t be started.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+21"/>
+        <source>Monitoring</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Save the changes first, then start monitoring.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>Monitoring stopped: the file &quot;%1&quot; is gone.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Cannot open file &quot;%1&quot;.</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -11900,6 +11986,19 @@ Keep this file in editor?</source>
     </message>
 </context>
 <context>
+    <name>chrono_text::SummaryWindow</name>
+    <message>
+        <location filename="../src/view/summary_window.cpp" line="+47"/>
+        <source>Summary</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+9"/>
+        <source>OK</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>chrono_text::TextLinks</name>
     <message>
         <location filename="../src/highlights/text_links.cpp" line="+192"/>
@@ -11945,6 +12044,14 @@ Keep this file in editor?</source>
     <message>
         <location filename="../src/theme_editor/theme_sample.cpp" line="+490"/>
         <source>This belongs to %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>chrono_text::WindowModes</name>
+    <message>
+        <location filename="../src/view/window_modes.cpp" line="+252"/>
+        <source>Back to the window (Esc)</source>
         <translation type="unfinished"></translation>
     </message>
 </context>

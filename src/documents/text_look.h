@@ -26,9 +26,10 @@ class QSettings;
 class ScintillaEditBase;
 
 // --- Version ------------------------------------------------------------
-// text_look.h 0.2.80
+// text_look.h 0.2.81
 
 // --- Version history ----------------------------------------------------
+// v0.2.81: The empty part of Distraction Free
 // v0.2.80: Word wrap, the signs to fold and the symbols
 // v0.2.70: Bookmarks and changed lines
 // v0.0.40: Initial release
@@ -72,6 +73,9 @@ struct MarginsLook {
     int rightSpace = 0;
     int border = 2;
     int foldSigns = 3;  // FoldMargin::Signs
+    int distractionFreePart = 4;  // at each side one fourth of the width stays empty
+    static constexpr int largestPart = 3;
+    static constexpr int smallestPart = 9;
     bool operator==(const MarginsLook &) const = default;
 };
 

@@ -22,9 +22,10 @@
 #include <QString>
 
 // --- Version ------------------------------------------------------------
-// window_place.h 0.1.54
+// window_place.h 0.2.81
 
 // --- Version history ----------------------------------------------------
+// v0.2.81: pause(), for a window that fills the screen for a while
 // v0.1.54: The size and the place apart
 // v0.0.7: Copied from Chrono IP Scanner 1.5.148
 
@@ -41,12 +42,16 @@ class WindowPlace : public QObject
 public:
     WindowPlace(QWidget* window, QSettings& settings, const QString& key, QSize first = {}, QSize smallest = {});
 
+    // The place of now is kept, and from then on none until the pause ends: for a mode of the window that isn't kept.
+    static void pause(QWidget* window, bool isPaused);
+
 protected:
     bool eventFilter(QObject* watched, QEvent* event) override;
 
 private:
     void fitSize();
     void place();
+    void keep();
     QWidget* m_window;
     QSettings& m_settings;
     QString m_key;

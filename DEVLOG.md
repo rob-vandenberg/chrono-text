@@ -409,3 +409,7 @@ Auto-Completion: a list with functions, words or paths at the caret, the paramet
 ## 0.2.80 (16 December 2026)
 
 The first part of the View menu, how the text is shown: Show Symbol, Word wrap, folding with its margin, and Hide Lines, with their settings and their colors in the Theme Editor.
+
+## 0.2.81 (16 December 2026)
+
+The second part of the View menu: Full Screen, Post-It, Distraction Free, Always on Top, View Current File in, Summary and Monitoring. Text Direction stays grey: the text area can't do it on Linux. Tried with a window manager under X11 and Wayland.

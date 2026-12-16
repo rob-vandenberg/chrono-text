@@ -1,0 +1,106 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+//
+// Chrono Text, a text editor for Linux.
+// Copyright (C) 2026 Rob Vandenberg <RobVandenberg64@gmail.com>
+//
+// This program is free software: you can redistribute it and/or modify it
+// under the terms of the GNU Affero General Public License version 3 as
+// published by the Free Software Foundation.
+//
+// This program is distributed in the hope that it will be useful, but
+// WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU Affero
+// General Public License for more details.
+//
+// You should have received a copy of the GNU Affero General Public License
+// along with this program. If not, see <https://www.gnu.org/licenses/>.
+
+#pragma once
+
+#include "menu_table.h"
+
+#include <QByteArray>
+#include <QObject>
+#include <QPoint>
+#include <QRect>
+#include <QSize>
+
+#include <functional>
+#include <map>
+#include <vector>
+
+class QAction;
+class QDockWidget;
+class QMainWindow;
+class QToolButton;
+
+// --- Version ------------------------------------------------------------
+// window_modes.h 0.2.81
+
+// --- Version history ----------------------------------------------------
+// v0.2.81: Initial release
+
+namespace chrono_text {
+
+class DocumentStatusBar;
+class DocumentTabs;
+class TextStyler;
+
+// The window with more room for the text: Full Screen, Post-It and Distraction Free, one at a time, and Always on Top.
+// The same command, Esc and the button at the top right lead back to the window as it was. None of it is kept.
+class WindowModes : public QObject
+{
+    Q_OBJECT
+
+public:
+    enum class Mode { None, FullScreen, PostIt, DistractionFree };
+    struct Parts {
+        QMainWindow *window;
+        DocumentTabs *tabs;
+        DocumentStatusBar *statusBar;
+        const TextStyler *styler;
+        std::function<bool()> needsEscape;  // something over the text is open that Esc closes first
+    };
+    WindowModes(const Parts &parts, const std::map<Command, QAction *> &actions, QObject *parent);
+
+    // False for a command of another part of the program.
+    bool run(Command command);
+    Mode mode() const { return m_mode; }
+    void leave();
+    QToolButton *backButton() const { return m_back; }
+    // Under Wayland no program can put itself above the others.
+    static bool canStayOnTop();
+
+signals:
+    // A mode starts that shows only the text.
+    void textAlone();
+
+protected:
+    bool eventFilter(QObject *watched, QEvent *event) override;
+
+private:
+    void enter(Mode mode);
+    void end(bool isNewWindow);
+    void hidePanels();
+    void showPanels();
+    void showAround();     // the empty room at both sides, and the button
+    void showMenuBar();    // in a mode only while it is in use
+    void setFlags(Qt::WindowFlags flags, bool isNewWindow = false);
+    bool leavesWith(QObject *receiver) const;  // Esc
+
+    Parts m_parts;
+    QAction *m_onTop;
+    // Known here: a window that is being destroyed has them no longer, and still gets events.
+    const QWidget *m_menuBar;
+    QWidget *m_center;
+    QToolButton *m_back;
+    Mode m_mode = Mode::None;
+    Qt::WindowFlags m_flags;    // before the mode
+    Qt::WindowStates m_states;
+    QPoint m_place;             // of the frame
+    QRect m_inside;             // without the frame
+    std::vector<QDockWidget *> m_panels;  // that were open
+    std::vector<std::pair<QDockWidget *, QSize>> m_front;  // in front of the others at their side, and how large
+};
+
+} // namespace chrono_text

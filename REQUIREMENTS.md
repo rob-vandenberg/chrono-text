@@ -378,7 +378,7 @@ to 4), and the owner's decisions.
       number has, at least 4; and 8 pixels extra. Vertical edge: a line at each of the columns typed, separated by spaces
       (none by default); or, instead, the background beyond the first of them in the edge's color. Space around the text:
       left and right 0 to 30 px (0), and a border of 0 to 30 px (2) in the window's own background. Pixels here do not
-      follow the UI scaling, as the text does not. Folding: the signs Simple, Arrow, Circle, Box (the default) or None. Grey: Distraction free.
+      follow the UI scaling, as the text does not. Folding: the signs Simple, Arrow, Circle, Box (the default) or None. Distraction free: the empty part at each side, 1/3 to 1/9 of the width (1/4).
    5. Special characters, for the symbols of View › Show Symbol. Line endings: as a symbol (the default) or as plain text, own color (off). Non-printing characters: abbreviation (the default) or code point,
       own color (off), the same for control characters and Unicode line ends (off). On a page that is grey as a whole Restore Defaults is grey too.
    6. In a group with labelled fields under one another the labels stand at the left and the fields start at the same
@@ -786,6 +786,21 @@ to 4), and the owner's decisions.
    2. A caret in what is folded goes to the first line of it. Searching, Go to, Undo and typing open what they need. Folding is no change of the text. What is folded stays so when the file is read again and between starts.
 5. Hide Lines: the selected lines, or that of the caret, go away between two small arrows in the margin of the bookmarks, which is there for them also when bookmarks don't show. A click on an arrow brings them back. Never the first and the last line of the text. Lines
    beside hidden ones join them. They stay hidden when parts are folded and unfolded, come back when the caret or a search result gets there, and are kept as long as the file is open.
+
+### The View menu: the window and the file (description 20, version 12)
+
+1. Full Screen (F11): the text with its tabs over the whole screen. Post-It (F12): only the text, without a title bar and above the other windows. Distraction Free Mode: the whole screen, only the text, with empty room at both sides as Settings says. Menu bar, status
+   bar and panels are gone in each; a message still shows in the status bar for a moment.
+   1. One at a time. The same command, Esc, and a small button at the top right lead back to exactly the place, size and panels of before. Esc first closes what is open over the text and ends more than one caret. Alt opens the menu, and the keys of the menu work.
+   2. A start is never in one of them, also after a crash.
+2. Always on Top, with a tick, until the program closes. Under Wayland a program can't do that: it is grey there, and a Post-It is not above the other windows.
+3. View Current File in: Default Browser, and Firefox and Chrome (or Chromium) when installed. Grey for a tab without a file. The browser shows the file on disk, without unsaved changes.
+4. Summary... shows path, created (when the disk keeps it), modified, characters without line endings, words (between white space), lines, length in bytes (as in the status bar), and the selected characters, bytes and ranges, as Localization says. The text can be selected and copied.
+5. Monitoring (tail -f): the tab follows its file. What is added on disk appears within a moment, and the caret goes to the end. The tab is read-only meanwhile and shows an eye; the menu has a tick. Only what is new is read, and the window stays usable when it is much.
+   1. It never changes the file. With unsaved changes it doesn't start, and says: Save the changes first, then start monitoring. Grey for a tab without a file.
+   2. A file that became shorter, or that is a new file with the same name, is read from its start. It stops when the file is gone, with a message in the status bar, and when the tab gets another file name. A next start of the program doesn't go on with it.
+   3. Once something was added, Undo no longer goes back to before it.
+6. Text Direction RTL and LTR are grey: the text area can't do that on Linux.
 
 ### Bookmarks and changed lines (the Search menu; description 17, version 2)
 

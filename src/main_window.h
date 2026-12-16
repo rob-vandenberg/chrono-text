@@ -19,6 +19,7 @@ namespace chrono_text {
 class KeyboardCommands;
 class DocumentTabs;
 class FileCommands;
+class FileViewCommands;
 class RecentFiles;
 class RecentFilesMenu;
 class AutoCompletion;
@@ -34,6 +35,7 @@ class BeginEndSelect;
 class ColumnEditor;
 class TextEditing;
 class ViewCommands;
+class WindowModes;
 class TextHighlights;
 class TextStyler;
 class Finder;
@@ -45,9 +47,10 @@ class DocumentCommands;
 }
 
 // --- Version ------------------------------------------------------------
-// main_window.h 0.2.80
+// main_window.h 0.2.81
 
 // --- Version history ----------------------------------------------------
+// v0.2.81: The modes of the window, the browsers, Summary and Monitoring
 // v0.2.80: The View menu
 // v0.2.79: Auto-Completion
 // v0.2.78: The Character Panel and the Clipboard History
@@ -111,6 +114,8 @@ public:
     chrono_text::DocumentCommands *documentCommands() const { return m_documentCommands; }
     chrono_text::TextHighlights *textHighlights() const { return m_highlights; }
     chrono_text::AutoCompletion *autoCompletion() const { return m_completion; }
+    chrono_text::WindowModes *windowModes() const { return m_modes; }
+    chrono_text::FileViewCommands *fileViewCommands() const { return m_fileView; }
     chrono_text::CharacterPanel *characterPanel() const { return m_characters; }
     chrono_text::ClipboardPanel *clipboardPanel() const { return m_clipboard; }
     chrono_text::ResultsPanel *resultsPanel() const { return m_results; }
@@ -196,6 +201,8 @@ private:
     chrono_text::CustomTextInserter *m_textInserter = nullptr;
     chrono_text::DocumentCommands *m_documentCommands = nullptr;
     chrono_text::ViewCommands *m_view = nullptr;
+    chrono_text::FileViewCommands *m_fileView = nullptr;
+    chrono_text::WindowModes *m_modes = nullptr;
     chrono_text::AutoCompletion *m_completion = nullptr;
     chrono_text::CharacterPanel *m_characters = nullptr;
     chrono_text::ClipboardPanel *m_clipboard = nullptr;
