@@ -69,9 +69,10 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// test_import_export.cpp 0.2.97
+// test_import_export.cpp 0.2.104
 
 // --- Version history ----------------------------------------------------
+// v0.2.104: Import in Keyboard Shortcuts has a menu
 // v0.2.97: Initial release
 
 using namespace chrono_text;
@@ -117,6 +118,14 @@ private:
     void exportAll();
     // Chooses the files in File › Import... and imports what is ticked then.
     void importAll(const QStringList &files, const std::vector<Step> &more = {});
+    // From a File... in the menu of Import, where it has one.
+    static void importFile(CSettingsWindow *window)
+    {
+        if (QMenu *menu = window->importButton()->menu(); menu != nullptr)
+            menu->actions().first()->trigger();
+        else
+            window->importButton()->click();
+    }
     QString importShortcuts(const QByteArray &elements);
     QString shown(const QString &id) const { return KeyboardCommands::keysText(keys(id)); }
     QList<QKeySequence> keys(const QString &id) const { return m_window->keyboardCommands().keys(id); }
@@ -332,7 +341,7 @@ void TestImportExport::theShortcutsFile()
     m_preferences->openShortcuts();
     window = m_preferences->shortcutsWindow();
     window->setFileDialogs({[this](QWidget *, const QString &) { return at("a.json"); }, {}});
-    window->importButton()->click();
+    importFile(window);
     QCOMPARE(shown(save), QString("F9 Ctrl+Alt+F9"));
     QCOMPARE(shown("File/Open..."), QString());
     QCOMPARE(shown("File/New"), QString("Ctrl+N"));
@@ -346,7 +355,7 @@ void TestImportExport::theShortcutsFile()
     m_preferences->openShortcuts();
     window = m_preferences->shortcutsWindow();
     window->setFileDialogs({[this](QWidget *, const QString &) { return at("a.json"); }, {}});
-    window->importButton()->click();
+    importFile(window);
     window->okButton()->click();
     start();
     QCOMPARE(shown(save), QString("F9 Ctrl+Alt+F9"));
@@ -464,7 +473,7 @@ void TestImportExport::aFileOfTheVersionBeforeInTheWindows()
     QVERIFY(QFile::exists(at(configuration + "themes/My own.xml")));
     m_preferences->openShortcuts();
     m_preferences->shortcutsWindow()->setFileDialogs(dialogs);
-    m_preferences->shortcutsWindow()->importButton()->click();
+    importFile(m_preferences->shortcutsWindow());
     QCOMPARE(shown("File/New"), QString("Ctrl+Alt+Shift+F9"));
     QCOMPARE(shown("Edit/Redo"), QString());
     QCOMPARE(m_window->customTexts()->all(), QList<CustomText>({{"one", "Best regards"}}));
@@ -477,7 +486,7 @@ void TestImportExport::eachWindowRefusesTheOther()
     write("Nice.xml", theme("123456"));
     const auto given = [this](CSettingsWindow *window, const QString &file) {
         window->setFileDialogs({[this, file](QWidget *, const QString &) { return at(file); }, {}});
-        during({press("OK")}, [window] { window->importButton()->click(); });
+        during({press("OK")}, [window] { importFile(window); });
         return window->hasChanges() ? QString("changed") : m_messages.last().section("\n\n", 0, 0);
     };
     m_preferences->open();
@@ -769,13 +778,13 @@ void TestImportExport::aDamagedShortcutsFile()
     const QByteArray good = "<NotepadPlus><InternalCommands><Shortcut id=\"41006\" Key=\"120\"/></InternalCommands>";
     for (const QByteArray &text : {good, QByteArray("<NotepadPlus></NotepadPlus>"), QByteArray("<Other><InternalCommands/></Other>"), QByteArray()}) {
         write("shortcuts.xml", text);
-        during({press("OK")}, [window] { window->importButton()->click(); });
+        during({press("OK")}, [window] { importFile(window); });
         QVERIFY(m_messages.last().startsWith("This file has no keyboard shortcuts of Chrono Text, or it is damaged."));
         QCOMPARE(shown(save), QString("Ctrl+S"));
     }
     // A whole one is a change in the window, as any other.
     write("shortcuts.xml", good + "</NotepadPlus>");
-    during({press("OK")}, [window] { window->importButton()->click(); });
+    during({press("OK")}, [window] { importFile(window); });
     QCOMPARE(shown(save), QString("F9"));
     QVERIFY(window->hasChanges());
     during({press("Discard")}, [window] { window->cancelButton()->click(); });

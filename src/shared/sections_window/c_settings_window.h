@@ -29,12 +29,14 @@
 class CSettingsButtons;
 class CSettingsPart;
 struct CImportedSettings;
+class QAction;
 class QPushButton;
 
 // --- Version ------------------------------------------------------------
-// c_settings_window.h 0.2.97
+// c_settings_window.h 0.2.104
 
 // --- Version history ----------------------------------------------------
+// v0.2.104: Import can have a menu, with ready-made settings
 // v0.2.97: Other windows can have files of their own; unsaved changes can be settled without closing the window
 // v0.2.96: A window with other settings can be made of it
 // v0.1.67: A message after an export names what it left out
@@ -87,6 +89,12 @@ public:
     // Takes out of a file what is for this window. Without one, the window reads the files that it writes itself.
     using FileReader = std::function<CImportedSettings(const QString &path)>;
     void setFileReader(FileReader reader) { m_reader = std::move(reader); }
+    // Settings that come with the program, below "From a File..." in a menu of Import. They are used as those of a file.
+    struct ReadyMade {
+        std::function<QString()> name;  // in the language in use
+        std::function<CImportedSettings()> settings;
+    };
+    void addReadyMade(const ReadyMade &readyMade);
     // The values in use, saved or not, as the parts of a file.
     virtual QJsonObject fileParts() const;
     // The name that Export proposes, with its extension.
@@ -144,6 +152,7 @@ private:
     // Saves every section; false when one of them could not.
     bool saved();
     void importSettings();
+    void import(const CImportedSettings &given);
     void exportSettings();
     // Writes everything that Export writes.
     void write(QSettings &settings) const;
@@ -161,6 +170,8 @@ private:
     FileReader m_reader;
     std::function<bool()> m_mayImport;
     QPushButton *m_import;
+    QAction *m_fromFile = nullptr;  // in the menu of Import, if it has one
+    std::vector<std::pair<QAction *, std::function<QString()>>> m_readyMade;
     QPushButton *m_export;
     QPushButton *m_restoreDefaults;
     CSettingsButtons *m_buttons;

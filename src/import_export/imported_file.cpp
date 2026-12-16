@@ -19,6 +19,7 @@
 
 #include "documents/theme_folder.h"
 #include "import_export/added_shortcuts.h"
+#include "import_export/keybindings_file.h"
 #include "import_export/shortcuts_file.h"
 #include "settings_pages/themes_part.h"
 
@@ -27,11 +28,13 @@
 #include <QFileInfo>
 
 #include <algorithm>
+#include <memory>
 
 // --- Version ------------------------------------------------------------
-// imported_file.cpp 0.2.97
+// imported_file.cpp 0.2.104
 
 // --- Version history ----------------------------------------------------
+// v0.2.104: The shortcuts of another editor
 // v0.2.97: Initial release
 
 namespace chrono_text {
@@ -58,7 +61,7 @@ void findJson(ImportedFile &found, const QByteArray &bytes, const KeyboardComman
         return;
     }
     const auto add = [&](ImportedPart::Kind kind, std::function<CImportedSettings()> values) {
-        found.parts.push_back({kind, found.path, content.created, std::move(values), {}, {}});
+        found.parts.push_back({kind, found.path, content.created, std::move(values), {}, {}, {}});
     };
     if (content.parts.value(CSettingsFile::settingsPart).isObject()) {
         CImportedSettings settings;
@@ -69,7 +72,7 @@ void findJson(ImportedFile &found, const QByteArray &bytes, const KeyboardComman
                 const bool isTheme = ThemesPart::isTheme(each.key());
                 if (isTheme) {
                     if (const auto theme = ThemesPart::themeFile(each.key(), each.value().toString()))
-                        found.parts.push_back({ImportedPart::Kind::Theme, found.path, {}, {}, theme->first, theme->second});
+                        found.parts.push_back({ImportedPart::Kind::Theme, found.path, {}, {}, {}, theme->first, theme->second});
                     else
                         ++settings.skipped;
                 }
@@ -99,13 +102,28 @@ void findXml(ImportedFile &found, const QByteArray &bytes, const KeyboardCommand
         if (taken.isEmpty() && theme_folder::problemOf(name) != theme_folder::NameProblem::None)
             found.problem = ImportedFile::Problem::ThemeName;
         else
-            found.parts.push_back({ImportedPart::Kind::Theme, found.path, {}, {}, taken.isEmpty() ? theme_folder::fileOf(name) : taken, bytes});
+            found.parts.push_back({ImportedPart::Kind::Theme, found.path, {}, {}, {}, taken.isEmpty() ? theme_folder::fileOf(name) : taken, bytes});
         return;
     }
     if (const std::optional<AddedShortcuts> added = readAddedShortcuts(bytes))
-        found.parts.push_back({ImportedPart::Kind::Shortcuts, found.path, {}, [added = *added, &commands] { return withAdded(added, commands); }, {}, {}});
+        found.parts.push_back({ImportedPart::Kind::Shortcuts, found.path, {}, [added = *added, &commands] { return withAdded(added, commands); }, {}, {}, {}});
     else
         found.problem = ImportedFile::Problem::Nothing;
+}
+
+void addKeybindings(ImportedFile &found, const keybindings_file::Content &content, const KeyboardCommands &commands)
+{
+    const auto base = std::make_shared<keybindings_file::Base>(keybindings_file::Base::InUse);
+    ImportedPart part;
+    part.kind = ImportedPart::Kind::Shortcuts;
+    part.path = found.path;
+    part.content = [content, &commands, base] { return keybindings_file::values(content, commands, *base); };
+    part.ask = [&commands, base](QWidget *parent) {
+        const std::optional<keybindings_file::Base> answer = keybindings_file::askBase(commands, parent);
+        *base = answer.value_or(*base);
+        return answer.has_value();
+    };
+    found.parts.push_back(part);
 }
 
 // Why a window can't import the file: what it holds, and where that goes. `none`: the sentence for a file with nothing for the window.
@@ -150,6 +168,8 @@ ImportedFile findParts(const QString &path, const KeyboardCommands &commands)
     const QByteArray bytes = file.readAll();
     if (file.error() != QFileDevice::NoError)
         found.problem = ImportedFile::Problem::Unreadable;
+    else if (const std::optional<keybindings_file::Content> keybindings = keybindings_file::read(bytes))
+        addKeybindings(found, *keybindings, commands);
     else if (bytes.left(largestStart).contains('<') && !bytes.left(bytes.indexOf('<')).contains('{'))
         findXml(found, bytes, commands);
     else
@@ -174,11 +194,16 @@ CImportedSettings readForPreferences(const QString &path, const KeyboardCommands
     return imported;
 }
 
-CImportedSettings readForShortcuts(const QString &path, const KeyboardCommands &commands)
+CImportedSettings readForShortcuts(const QString &path, const KeyboardCommands &commands, QWidget *parent)
 {
     const ImportedFile found = findParts(path, commands);
-    if (const ImportedPart *shortcuts = found.part(ImportedPart::Kind::Shortcuts); shortcuts != nullptr)
-        return shortcuts->content();
+    if (const ImportedPart *shortcuts = found.part(ImportedPart::Kind::Shortcuts); shortcuts != nullptr) {
+        if (!shortcuts->ask || shortcuts->ask(parent))
+            return shortcuts->content();
+        CImportedSettings cancelled;
+        cancelled.isCancelled = true;
+        return cancelled;
+    }
     CImportedSettings refused;
     refused.refusal = refusalOf(found, text(QT_TRANSLATE_NOOP("Import", "This file has no keyboard shortcuts of Chrono Text, or it is damaged. Nothing was changed.")));
     return refused;

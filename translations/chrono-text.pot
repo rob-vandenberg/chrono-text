@@ -400,49 +400,49 @@ msgctxt "CSettingsButtons|"
 msgid "Cancel"
 msgstr ""
 
-#: ../src/shared/sections_window/c_settings_window.cpp:430
+#: ../src/shared/sections_window/c_settings_window.cpp:449
 msgctxt "CSettingsWindow|"
 msgid "Settings (*.json)"
 msgstr ""
 
-#: ../src/shared/sections_window/c_settings_window.cpp:68
+#: ../src/shared/sections_window/c_settings_window.cpp:70
 msgctxt "CSettingsWindow|"
 msgid "All files (*)"
 msgstr ""
 
-#: ../src/shared/sections_window/c_settings_window.cpp:431
+#: ../src/shared/sections_window/c_settings_window.cpp:450
 msgctxt "CSettingsWindow|"
 msgid "Import Settings"
 msgstr ""
 
-#: ../src/shared/sections_window/c_settings_window.cpp:432
+#: ../src/shared/sections_window/c_settings_window.cpp:451
 msgctxt "CSettingsWindow|"
 msgid "Export Settings"
 msgstr ""
 
-#: ../src/shared/sections_window/c_settings_window.cpp:207
+#: ../src/shared/sections_window/c_settings_window.cpp:209
 msgctxt "CSettingsWindow|"
 msgid "Restore defaults"
 msgstr ""
 
-#: ../src/shared/sections_window/c_settings_window.cpp:207
+#: ../src/shared/sections_window/c_settings_window.cpp:209
 msgctxt "CSettingsWindow|"
 msgid "Restore the default values on this page?"
 msgstr ""
 
-#: ../src/shared/sections_window/c_settings_window.cpp:209
-#: ../src/shared/sections_window/c_settings_window.cpp:449
+#: ../src/shared/sections_window/c_settings_window.cpp:211
+#: ../src/shared/sections_window/c_settings_window.cpp:468
 msgctxt "CSettingsWindow|"
 msgid "Restore Defaults"
 msgstr ""
 
-#: ../src/shared/sections_window/c_settings_window.cpp:435
+#: ../src/shared/sections_window/c_settings_window.cpp:454
 #, qt-format
 msgctxt "CSettingsWindow|the name of a file: program and date"
 msgid "%1 settings %2"
 msgstr ""
 
-#: ../src/shared/sections_window/c_settings_window.cpp:253
+#: ../src/shared/sections_window/c_settings_window.cpp:255
 #, qt-format
 msgctxt "CSettingsWindow|"
 msgid ""
@@ -451,7 +451,7 @@ msgid ""
 "%1"
 msgstr ""
 
-#: ../src/shared/sections_window/c_settings_window.cpp:311
+#: ../src/shared/sections_window/c_settings_window.cpp:330
 #, qt-format
 msgctxt "CSettingsWindow|"
 msgid ""
@@ -460,7 +460,7 @@ msgid ""
 "%1"
 msgstr ""
 
-#: ../src/shared/sections_window/c_settings_window.cpp:308
+#: ../src/shared/sections_window/c_settings_window.cpp:327
 #, qt-format
 msgctxt "CSettingsWindow|"
 msgid ""
@@ -469,7 +469,7 @@ msgid ""
 "%2"
 msgstr ""
 
-#: ../src/shared/sections_window/c_settings_window.cpp:314
+#: ../src/shared/sections_window/c_settings_window.cpp:333
 #, qt-format
 msgctxt "CSettingsWindow|"
 msgid ""
@@ -478,7 +478,7 @@ msgid ""
 "%3"
 msgstr ""
 
-#: ../src/shared/sections_window/c_settings_window.cpp:438
+#: ../src/shared/sections_window/c_settings_window.cpp:457
 #, qt-format
 msgctxt "CSettingsWindow|"
 msgid ""
@@ -486,99 +486,104 @@ msgid ""
 "isn't allowed."
 msgstr ""
 
-#: ../src/shared/sections_window/c_settings_window.cpp:378
+#: ../src/shared/sections_window/c_settings_window.cpp:397
 msgctxt "CSettingsWindow|"
 msgid "Unsaved changes"
 msgstr ""
 
-#: ../src/shared/sections_window/c_settings_window.cpp:425
+#: ../src/shared/sections_window/c_settings_window.cpp:444
 msgctxt "CSettingsWindow|"
 msgid "Save the changes you made in Settings?"
 msgstr ""
 
-#: ../src/shared/sections_window/c_settings_window.cpp:379
+#: ../src/shared/sections_window/c_settings_window.cpp:398
 msgctxt "CSettingsWindow|"
 msgid "Discard"
 msgstr ""
 
-#: ../src/shared/sections_window/c_settings_window.cpp:380
+#: ../src/shared/sections_window/c_settings_window.cpp:399
 msgctxt "CSettingsWindow|"
 msgid "Save"
 msgstr ""
 
-#: ../src/shared/sections_window/c_settings_window.cpp:420
+#: ../src/shared/sections_window/c_settings_window.cpp:439
 #, qt-format
 msgctxt "CSettingsWindow|"
 msgid "%1 - Settings"
 msgstr ""
 
-#: ../src/shared/sections_window/c_settings_window.cpp:450
+#: ../src/shared/sections_window/c_settings_window.cpp:469
 msgctxt "CSettingsWindow|"
 msgid "Import..."
 msgstr ""
 
-#: ../src/shared/sections_window/c_settings_window.cpp:451
+#: ../src/shared/sections_window/c_settings_window.cpp:470
 msgctxt "CSettingsWindow|"
 msgid "Export..."
 msgstr ""
 
-#: ../src/shared/sections_window/c_settings_window.cpp:433
+#: ../src/shared/sections_window/c_settings_window.cpp:472
+msgctxt "CSettingsWindow|"
+msgid "From a File..."
+msgstr ""
+
+#: ../src/shared/sections_window/c_settings_window.cpp:452
 msgctxt "CSettingsWindow|"
 msgid "Import all settings from a file"
 msgstr ""
 
-#: ../src/shared/sections_window/c_settings_window.cpp:434
+#: ../src/shared/sections_window/c_settings_window.cpp:453
 msgctxt "CSettingsWindow|"
 msgid "Export all settings to a file"
 msgstr ""
 
-#: ../src/shared/sections_window/pages/c_shortcuts_window.cpp:75
+#: ../src/shared/sections_window/pages/c_shortcuts_window.cpp:76
 msgctxt "CShortcutsWindow|"
 msgid "Keyboard Shortcuts"
 msgstr ""
 
-#: ../src/shared/sections_window/pages/c_shortcuts_window.cpp:80
+#: ../src/shared/sections_window/pages/c_shortcuts_window.cpp:81
 msgctxt "CShortcutsWindow|"
 msgid "Save the changes you made in Keyboard Shortcuts?"
 msgstr ""
 
-#: ../src/shared/sections_window/pages/c_shortcuts_window.cpp:85
+#: ../src/shared/sections_window/pages/c_shortcuts_window.cpp:86
 msgctxt "CShortcutsWindow|"
 msgid "Import Keyboard Shortcuts"
 msgstr ""
 
-#: ../src/shared/sections_window/pages/c_shortcuts_window.cpp:86
+#: ../src/shared/sections_window/pages/c_shortcuts_window.cpp:87
 msgctxt "CShortcutsWindow|"
 msgid "Export Keyboard Shortcuts"
 msgstr ""
 
-#: ../src/shared/sections_window/pages/c_shortcuts_window.cpp:87
+#: ../src/shared/sections_window/pages/c_shortcuts_window.cpp:88
 msgctxt "CShortcutsWindow|"
-msgid "Import all keyboard shortcuts from a file"
+msgid "Import keyboard shortcuts"
 msgstr ""
 
-#: ../src/shared/sections_window/pages/c_shortcuts_window.cpp:88
+#: ../src/shared/sections_window/pages/c_shortcuts_window.cpp:89
 msgctxt "CShortcutsWindow|"
 msgid "Export all keyboard shortcuts to a file"
 msgstr ""
 
-#: ../src/shared/sections_window/pages/c_shortcuts_window.cpp:89
+#: ../src/shared/sections_window/pages/c_shortcuts_window.cpp:90
 #, qt-format
 msgctxt "CShortcutsWindow|the name of a file: program and date"
 msgid "%1 shortcuts %2"
 msgstr ""
 
-#: ../src/shared/sections_window/pages/c_shortcuts_window.cpp:90
+#: ../src/shared/sections_window/pages/c_shortcuts_window.cpp:91
 msgctxt "CShortcutsWindow|"
 msgid "Keyboard shortcuts (*.json *.xml)"
 msgstr ""
 
-#: ../src/shared/sections_window/pages/c_shortcuts_window.cpp:91
+#: ../src/shared/sections_window/pages/c_shortcuts_window.cpp:92
 msgctxt "CShortcutsWindow|"
 msgid "Keyboard shortcuts (*.json)"
 msgstr ""
 
-#: ../src/shared/sections_window/pages/c_shortcuts_window.cpp:92
+#: ../src/shared/sections_window/pages/c_shortcuts_window.cpp:93
 #, qt-format
 msgctxt "CShortcutsWindow|"
 msgid ""
@@ -791,171 +796,174 @@ msgctxt "Documents|"
 msgid "%1 (previous)"
 msgstr ""
 
-#: ../src/import_export/added_shortcuts.cpp:273
+#: ../src/import_export/added_shortcuts.cpp:272
 msgctxt "Import|"
 msgid "its key isn't known to Chrono Text"
 msgstr ""
 
-#: ../src/import_export/added_shortcuts.cpp:277
+#: ../src/import_export/added_shortcuts.cpp:276
+#: ../src/import_export/keybindings_file.cpp:242
 #, qt-format
 msgctxt "Import|"
 msgid "%1 is reserved"
 msgstr ""
 
-#: ../src/import_export/added_shortcuts.cpp:280
+#: ../src/import_export/added_shortcuts.cpp:279
+#: ../src/import_export/keybindings_file.cpp:247
 #, qt-format
 msgctxt "Import|"
 msgid "%1 is already used by %2"
 msgstr ""
 
-#: ../src/import_export/added_shortcuts.cpp:317
+#: ../src/import_export/imported_shortcuts.cpp:68
 #, qt-format
 msgctxt "Import|"
 msgid "Shortcuts taken over: %1."
 msgstr ""
 
-#: ../src/import_export/added_shortcuts.cpp:320
+#: ../src/import_export/imported_shortcuts.cpp:70
 msgctxt "Import|"
 msgid "Not taken over:"
 msgstr ""
 
-#: ../src/import_export/added_shortcuts.cpp:323
+#: ../src/import_export/imported_shortcuts.cpp:73
 #, qt-format
 msgctxt "Import|"
 msgid "and %1 more"
 msgstr ""
 
-#: ../src/import_export/added_shortcuts.cpp:327
+#: ../src/import_export/added_shortcuts.cpp:317
+#: ../src/import_export/keybindings_file.cpp:276
 #, qt-format
 msgctxt "Import|"
 msgid "Commands that Chrono Text doesn't have: %1."
 msgstr ""
 
-#: ../src/import_export/added_shortcuts.cpp:328
+#: ../src/import_export/added_shortcuts.cpp:318
 #, qt-format
 msgctxt "Import|"
 msgid "Commands of plugins: %1."
 msgstr ""
 
-#: ../src/import_export/added_shortcuts.cpp:329
+#: ../src/import_export/added_shortcuts.cpp:319
 #, qt-format
 msgctxt "Import|"
 msgid "Own commands: %1."
 msgstr ""
 
-#: ../src/import_export/added_shortcuts.cpp:330
+#: ../src/import_export/added_shortcuts.cpp:320
 #, qt-format
 msgctxt "Import|"
 msgid "Macros: %1."
 msgstr ""
 
-#: ../src/import_export/added_shortcuts.cpp:335
+#: ../src/import_export/imported_shortcuts.cpp:77
 msgctxt "Import|"
 msgid "Also not taken over:"
 msgstr ""
 
-#: ../src/import_export/import_and_export.cpp:68
+#: ../src/import_export/import_and_export.cpp:70
 msgctxt "Import|"
 msgid "Files of Export (*.json *.xml)"
 msgstr ""
 
-#: ../src/import_export/import_and_export.cpp:68
+#: ../src/import_export/import_and_export.cpp:70
 msgctxt "Import|"
 msgid "All files (*)"
 msgstr ""
 
-#: ../src/import_export/import_and_export.cpp:69
-#: ../src/import_export/import_and_export.cpp:165
+#: ../src/import_export/import_and_export.cpp:71
+#: ../src/import_export/import_and_export.cpp:170
 msgctxt "Import|"
 msgid "Import"
 msgstr ""
 
-#: ../src/import_export/import_and_export.cpp:76
+#: ../src/import_export/import_and_export.cpp:78
 msgctxt "Import|"
 msgid "Export"
 msgstr ""
 
-#: ../src/import_export/import_and_export.cpp:76
+#: ../src/import_export/import_and_export.cpp:78
 msgctxt "Import|"
 msgid "Choose what you want to export."
 msgstr ""
 
-#: ../src/import_export/import_and_export.cpp:81
+#: ../src/import_export/import_and_export.cpp:83
 msgctxt "Import|"
 msgid "Export Before Deleting"
 msgstr ""
 
-#: ../src/import_export/import_and_export.cpp:82
+#: ../src/import_export/import_and_export.cpp:84
 msgctxt "Import|"
 msgid "Choose what to keep in a file before all settings are deleted."
 msgstr ""
 
-#: ../src/import_export/import_and_export.cpp:105
+#: ../src/import_export/import_and_export.cpp:107
 msgctxt "Import|"
 msgid "You have no themes of your own"
 msgstr ""
 
-#: ../src/import_export/import_and_export.cpp:106
+#: ../src/import_export/import_and_export.cpp:108
 msgctxt "Import|"
 msgid "Your own themes, and the themes you changed"
 msgstr ""
 
-#: ../src/import_export/import_and_export.cpp:108
-#: ../src/import_export/import_and_export.cpp:158
+#: ../src/import_export/import_and_export.cpp:110
+#: ../src/import_export/import_and_export.cpp:163
 msgctxt "Import|"
 msgid "Settings"
 msgstr ""
 
-#: ../src/import_export/import_and_export.cpp:108
+#: ../src/import_export/import_and_export.cpp:110
 msgctxt "Import|"
 msgid "With your own keywords and extensions"
 msgstr ""
 
-#: ../src/import_export/import_and_export.cpp:109
-#: ../src/import_export/import_and_export.cpp:160
+#: ../src/import_export/import_and_export.cpp:111
+#: ../src/import_export/import_and_export.cpp:165
 msgctxt "Import|"
 msgid "Keyboard shortcuts"
 msgstr ""
 
-#: ../src/import_export/import_and_export.cpp:109
+#: ../src/import_export/import_and_export.cpp:111
 msgctxt "Import|"
 msgid "With your custom texts"
 msgstr ""
 
-#: ../src/import_export/import_and_export.cpp:110
+#: ../src/import_export/import_and_export.cpp:112
 msgctxt "Import|"
 msgid "Themes"
 msgstr ""
 
-#: ../src/import_export/import_and_export.cpp:117
+#: ../src/import_export/import_and_export.cpp:119
 #, qt-format
 msgctxt "Import|"
 msgid "Not exported, because their theme files are damaged: %1."
 msgstr ""
 
-#: ../src/import_export/import_and_export.cpp:152
+#: ../src/import_export/import_and_export.cpp:157
 #, qt-format
 msgctxt "Import|"
 msgid "Theme \"%1\": the file %2 can't be written"
 msgstr ""
 
-#: ../src/import_export/import_and_export.cpp:163
+#: ../src/import_export/import_and_export.cpp:168
 msgctxt "Import|"
 msgid "Not imported:"
 msgstr ""
 
-#: ../src/import_export/import_and_export.cpp:187
+#: ../src/import_export/import_and_export.cpp:192
 #, qt-format
 msgctxt "Import|"
 msgid "%1: the file %2 can't be written"
 msgstr ""
 
-#: ../src/import_export/imported_file.cpp:116
+#: ../src/import_export/imported_file.cpp:134
 msgctxt "Import|"
 msgid "The file can't be read. Nothing was changed."
 msgstr ""
 
-#: ../src/import_export/imported_file.cpp:118
+#: ../src/import_export/imported_file.cpp:136
 #, qt-format
 msgctxt "Import|"
 msgid ""
@@ -963,38 +971,80 @@ msgid ""
 "changed."
 msgstr ""
 
-#: ../src/import_export/imported_file.cpp:120
+#: ../src/import_export/imported_file.cpp:138
 msgctxt "Import|"
 msgid ""
 "This file has settings. Import it in Preferences, or with File › Import...."
 msgstr ""
 
-#: ../src/import_export/imported_file.cpp:122
+#: ../src/import_export/imported_file.cpp:140
 msgctxt "Import|"
 msgid ""
 "This file has keyboard shortcuts. Import it in Keyboard Shortcuts, or with "
 "File › Import...."
 msgstr ""
 
-#: ../src/import_export/imported_file.cpp:124
+#: ../src/import_export/imported_file.cpp:142
 msgctxt "Import|"
 msgid ""
 "This file has a theme. Import it in the Theme Editor, or with File › "
 "Import...."
 msgstr ""
 
-#: ../src/import_export/imported_file.cpp:166
+#: ../src/import_export/imported_file.cpp:186
 msgctxt "Import|"
 msgid ""
 "This file has no settings of Chrono Text, or it is damaged. Nothing was "
 "changed."
 msgstr ""
 
-#: ../src/import_export/imported_file.cpp:183
+#: ../src/import_export/imported_file.cpp:208
 msgctxt "Import|"
 msgid ""
 "This file has no keyboard shortcuts of Chrono Text, or it is damaged. "
 "Nothing was changed."
+msgstr ""
+
+#: ../src/import_export/keybindings_file.cpp:192
+#, qt-format
+msgctxt "Import|"
+msgid "%1 works only under a condition in VS Code"
+msgstr ""
+
+#: ../src/import_export/keybindings_file.cpp:194
+#, qt-format
+msgctxt "Import|"
+msgid "%1 gives the command arguments"
+msgstr ""
+
+#: ../src/import_export/keybindings_file.cpp:203
+#, qt-format
+msgctxt "Import|"
+msgid "%1 has more than two keys"
+msgstr ""
+
+#: ../src/import_export/keybindings_file.cpp:205
+#, qt-format
+msgctxt "Import|"
+msgid "the key %1 isn't known to Chrono Text"
+msgstr ""
+
+#: ../src/import_export/keybindings_file.cpp:278
+#, qt-format
+msgctxt "Import|"
+msgid "Lines that aren't a shortcut: %1."
+msgstr ""
+
+#: ../src/import_export/keybindings_file.cpp:321
+msgctxt "Import|"
+msgid "Import Keyboard Shortcuts"
+msgstr ""
+
+#: ../src/import_export/keybindings_file.cpp:322
+msgctxt "Import|"
+msgid ""
+"This file holds only the shortcuts that were changed in VS Code. Load the "
+"default shortcuts of VS Code first?"
 msgstr ""
 
 #: ../src/edit_commands/insert_text.cpp:77
@@ -6202,292 +6252,292 @@ msgctxt "TabMenu|"
 msgid "&Pin"
 msgstr ""
 
-#: ../src/text_area_keys.cpp:26
+#: ../src/text_area_keys.cpp:27
 msgctxt "TextArea|"
 msgid "New line"
 msgstr ""
 
-#: ../src/text_area_keys.cpp:27
+#: ../src/text_area_keys.cpp:28
 msgctxt "TextArea|"
 msgid "Insert a tab, or indent the selected lines"
 msgstr ""
 
-#: ../src/text_area_keys.cpp:28
+#: ../src/text_area_keys.cpp:29
 msgctxt "TextArea|"
 msgid "Indent less"
 msgstr ""
 
-#: ../src/text_area_keys.cpp:29
+#: ../src/text_area_keys.cpp:30
 msgctxt "TextArea|"
 msgid "Switch between inserting and overtyping"
 msgstr ""
 
-#: ../src/text_area_keys.cpp:30
+#: ../src/text_area_keys.cpp:31
 msgctxt "TextArea|"
 msgid "Delete the character before the caret"
 msgstr ""
 
-#: ../src/text_area_keys.cpp:31
+#: ../src/text_area_keys.cpp:32
 msgctxt "TextArea|"
 msgid "Delete to the start of the word"
 msgstr ""
 
-#: ../src/text_area_keys.cpp:32
+#: ../src/text_area_keys.cpp:33
 msgctxt "TextArea|"
 msgid "Delete to the start of the next word"
 msgstr ""
 
-#: ../src/text_area_keys.cpp:33
+#: ../src/text_area_keys.cpp:34
 msgctxt "TextArea|"
 msgid "Delete to the start of the line"
 msgstr ""
 
-#: ../src/text_area_keys.cpp:34
+#: ../src/text_area_keys.cpp:35
 msgctxt "TextArea|"
 msgid "Delete to the end of the line"
 msgstr ""
 
-#: ../src/text_area_keys.cpp:35
+#: ../src/text_area_keys.cpp:36
 msgctxt "TextArea|"
 msgid "Duplicate the selection or the line"
 msgstr ""
 
-#: ../src/text_area_keys.cpp:36
+#: ../src/text_area_keys.cpp:37
 msgctxt "TextArea|"
 msgid "Cut the line"
 msgstr ""
 
-#: ../src/text_area_keys.cpp:37
+#: ../src/text_area_keys.cpp:38
 msgctxt "TextArea|"
 msgid "Delete the line"
 msgstr ""
 
-#: ../src/text_area_keys.cpp:38
+#: ../src/text_area_keys.cpp:39
 msgctxt "TextArea|"
 msgid "Swap the line with the one above"
 msgstr ""
 
-#: ../src/text_area_keys.cpp:39
+#: ../src/text_area_keys.cpp:40
 msgctxt "TextArea|"
 msgid "Copy the line"
 msgstr ""
 
-#: ../src/text_area_keys.cpp:40
+#: ../src/text_area_keys.cpp:41
 msgctxt "TextArea|"
 msgid "Move one line down"
 msgstr ""
 
-#: ../src/text_area_keys.cpp:41
+#: ../src/text_area_keys.cpp:42
 msgctxt "TextArea|"
 msgid "Select one line down"
 msgstr ""
 
-#: ../src/text_area_keys.cpp:42
+#: ../src/text_area_keys.cpp:43
 msgctxt "TextArea|"
 msgid "Select a column one line down"
 msgstr ""
 
-#: ../src/text_area_keys.cpp:43
+#: ../src/text_area_keys.cpp:44
 msgctxt "TextArea|"
 msgid "Move one line up"
 msgstr ""
 
-#: ../src/text_area_keys.cpp:44
+#: ../src/text_area_keys.cpp:45
 msgctxt "TextArea|"
 msgid "Select one line up"
 msgstr ""
 
-#: ../src/text_area_keys.cpp:45
+#: ../src/text_area_keys.cpp:46
 msgctxt "TextArea|"
 msgid "Select a column one line up"
 msgstr ""
 
-#: ../src/text_area_keys.cpp:46
+#: ../src/text_area_keys.cpp:47
 msgctxt "TextArea|"
 msgid "Move one character left"
 msgstr ""
 
-#: ../src/text_area_keys.cpp:47
+#: ../src/text_area_keys.cpp:48
 msgctxt "TextArea|"
 msgid "Select one character left"
 msgstr ""
 
-#: ../src/text_area_keys.cpp:48
+#: ../src/text_area_keys.cpp:49
 msgctxt "TextArea|"
 msgid "Select a column one character left"
 msgstr ""
 
-#: ../src/text_area_keys.cpp:49
+#: ../src/text_area_keys.cpp:50
 msgctxt "TextArea|"
 msgid "Move one character right"
 msgstr ""
 
-#: ../src/text_area_keys.cpp:50
+#: ../src/text_area_keys.cpp:51
 msgctxt "TextArea|"
 msgid "Select one character right"
 msgstr ""
 
-#: ../src/text_area_keys.cpp:51
+#: ../src/text_area_keys.cpp:52
 msgctxt "TextArea|"
 msgid "Select a column one character right"
 msgstr ""
 
-#: ../src/text_area_keys.cpp:52
+#: ../src/text_area_keys.cpp:53
 msgctxt "TextArea|"
 msgid "Scroll one line down"
 msgstr ""
 
-#: ../src/text_area_keys.cpp:53
+#: ../src/text_area_keys.cpp:54
 msgctxt "TextArea|"
 msgid "Scroll one line up"
 msgstr ""
 
-#: ../src/text_area_keys.cpp:54
+#: ../src/text_area_keys.cpp:55
 msgctxt "TextArea|"
 msgid "Move to the next paragraph"
 msgstr ""
 
-#: ../src/text_area_keys.cpp:55
+#: ../src/text_area_keys.cpp:56
 msgctxt "TextArea|"
 msgid "Select to the next paragraph"
 msgstr ""
 
-#: ../src/text_area_keys.cpp:56
+#: ../src/text_area_keys.cpp:57
 msgctxt "TextArea|"
 msgid "Move to the previous paragraph"
 msgstr ""
 
-#: ../src/text_area_keys.cpp:57
+#: ../src/text_area_keys.cpp:58
 msgctxt "TextArea|"
 msgid "Select to the previous paragraph"
 msgstr ""
 
-#: ../src/text_area_keys.cpp:58
+#: ../src/text_area_keys.cpp:59
 msgctxt "TextArea|"
 msgid "Move one word left"
 msgstr ""
 
-#: ../src/text_area_keys.cpp:59
+#: ../src/text_area_keys.cpp:60
 msgctxt "TextArea|"
 msgid "Select one word left"
 msgstr ""
 
-#: ../src/text_area_keys.cpp:60
+#: ../src/text_area_keys.cpp:61
 msgctxt "TextArea|"
 msgid "Move one word right"
 msgstr ""
 
-#: ../src/text_area_keys.cpp:61
+#: ../src/text_area_keys.cpp:62
 msgctxt "TextArea|"
 msgid "Select to the end of the word"
 msgstr ""
 
-#: ../src/text_area_keys.cpp:62
+#: ../src/text_area_keys.cpp:63
 msgctxt "TextArea|"
 msgid "Move one part of a word left"
 msgstr ""
 
-#: ../src/text_area_keys.cpp:63
+#: ../src/text_area_keys.cpp:64
 msgctxt "TextArea|"
 msgid "Select one part of a word left"
 msgstr ""
 
-#: ../src/text_area_keys.cpp:64
+#: ../src/text_area_keys.cpp:65
 msgctxt "TextArea|"
 msgid "Move one part of a word right"
 msgstr ""
 
-#: ../src/text_area_keys.cpp:65
+#: ../src/text_area_keys.cpp:66
 msgctxt "TextArea|"
 msgid "Select one part of a word right"
 msgstr ""
 
-#: ../src/text_area_keys.cpp:66
+#: ../src/text_area_keys.cpp:67
 msgctxt "TextArea|"
 msgid "Move to the start of the line"
 msgstr ""
 
-#: ../src/text_area_keys.cpp:67
+#: ../src/text_area_keys.cpp:68
 msgctxt "TextArea|"
 msgid "Select to the start of the line"
 msgstr ""
 
-#: ../src/text_area_keys.cpp:68
+#: ../src/text_area_keys.cpp:69
 msgctxt "TextArea|"
 msgid "Select a column to the start of the line"
 msgstr ""
 
-#: ../src/text_area_keys.cpp:69
+#: ../src/text_area_keys.cpp:70
 msgctxt "TextArea|"
 msgid "Move to the start of the line on the screen"
 msgstr ""
 
-#: ../src/text_area_keys.cpp:70
+#: ../src/text_area_keys.cpp:71
 msgctxt "TextArea|"
 msgid "Move to the end of the line"
 msgstr ""
 
-#: ../src/text_area_keys.cpp:71
+#: ../src/text_area_keys.cpp:72
 msgctxt "TextArea|"
 msgid "Select to the end of the line"
 msgstr ""
 
-#: ../src/text_area_keys.cpp:72
+#: ../src/text_area_keys.cpp:73
 msgctxt "TextArea|"
 msgid "Select a column to the end of the line"
 msgstr ""
 
-#: ../src/text_area_keys.cpp:73
+#: ../src/text_area_keys.cpp:74
 msgctxt "TextArea|"
 msgid "Move to the end of the line on the screen"
 msgstr ""
 
-#: ../src/text_area_keys.cpp:74
+#: ../src/text_area_keys.cpp:75
 msgctxt "TextArea|"
 msgid "Move to the start of the document"
 msgstr ""
 
-#: ../src/text_area_keys.cpp:75
+#: ../src/text_area_keys.cpp:76
 msgctxt "TextArea|"
 msgid "Select to the start of the document"
 msgstr ""
 
-#: ../src/text_area_keys.cpp:76
+#: ../src/text_area_keys.cpp:77
 msgctxt "TextArea|"
 msgid "Move to the end of the document"
 msgstr ""
 
-#: ../src/text_area_keys.cpp:77
+#: ../src/text_area_keys.cpp:78
 msgctxt "TextArea|"
 msgid "Select to the end of the document"
 msgstr ""
 
-#: ../src/text_area_keys.cpp:78
+#: ../src/text_area_keys.cpp:79
 msgctxt "TextArea|"
 msgid "Move one page up"
 msgstr ""
 
-#: ../src/text_area_keys.cpp:79
+#: ../src/text_area_keys.cpp:80
 msgctxt "TextArea|"
 msgid "Select one page up"
 msgstr ""
 
-#: ../src/text_area_keys.cpp:80
+#: ../src/text_area_keys.cpp:81
 msgctxt "TextArea|"
 msgid "Select a column one page up"
 msgstr ""
 
-#: ../src/text_area_keys.cpp:81
+#: ../src/text_area_keys.cpp:82
 msgctxt "TextArea|"
 msgid "Move one page down"
 msgstr ""
 
-#: ../src/text_area_keys.cpp:82
+#: ../src/text_area_keys.cpp:83
 msgctxt "TextArea|"
 msgid "Select one page down"
 msgstr ""
 
-#: ../src/text_area_keys.cpp:83
+#: ../src/text_area_keys.cpp:84
 msgctxt "TextArea|"
 msgid "Select a column one page down"
 msgstr ""
@@ -12782,29 +12832,29 @@ msgctxt "chrono_text::ParameterBox|"
 msgid "%1 of %2"
 msgstr ""
 
-#: ../src/preferences.cpp:206
+#: ../src/preferences.cpp:208
 msgctxt "chrono_text::Preferences|"
 msgid "Imported settings"
 msgstr ""
 
-#: ../src/preferences.cpp:169
+#: ../src/preferences.cpp:171
 msgctxt "chrono_text::Preferences|"
 msgid ""
 "You imported settings that are not saved yet. Save them before the Theme "
 "Editor opens?"
 msgstr ""
 
-#: ../src/preferences.cpp:207
+#: ../src/preferences.cpp:209
 msgctxt "chrono_text::Preferences|"
 msgid "Save"
 msgstr ""
 
-#: ../src/preferences.cpp:227
+#: ../src/preferences.cpp:229
 msgctxt "chrono_text::Preferences|"
 msgid "Import Settings"
 msgstr ""
 
-#: ../src/preferences.cpp:228
+#: ../src/preferences.cpp:230
 #, qt-format
 msgctxt "chrono_text::Preferences|"
 msgid ""
@@ -12814,7 +12864,12 @@ msgid ""
 "%1"
 msgstr ""
 
-#: ../src/preferences.cpp:459
+#: ../src/preferences.cpp:299
+msgctxt "chrono_text::Preferences|"
+msgid "Shortcuts of VS Code"
+msgstr ""
+
+#: ../src/preferences.cpp:463
 msgctxt "chrono_text::Preferences|"
 msgid ""
 "Every setting will be deleted, your keyboard shortcuts, custom texts, own "

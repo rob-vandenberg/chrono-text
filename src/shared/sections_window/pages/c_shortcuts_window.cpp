@@ -27,9 +27,10 @@
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// c_shortcuts_window.cpp 0.2.97
+// c_shortcuts_window.cpp 0.2.104
 
 // --- Version history ----------------------------------------------------
+// v0.2.104: Import is no longer only from a file
 // v0.2.97: It has Import and Export when the program writes and reads its file
 // v0.2.96: Initial release
 
@@ -84,7 +85,7 @@ CSettingsWindow::FileTexts CShortcutsWindow::fileTexts(int skipped) const
 {
     return {.importTitle = tr("Import Keyboard Shortcuts"),
             .exportTitle = tr("Export Keyboard Shortcuts"),
-            .importTip = tr("Import all keyboard shortcuts from a file"),
+            .importTip = tr("Import keyboard shortcuts"),
             .exportTip = tr("Export all keyboard shortcuts to a file"),
             .fileName = tr("%1 shortcuts %2", "the name of a file: program and date").arg(m_programName, QDate::currentDate().toString(Qt::ISODate)),
             .importFilter = tr("Keyboard shortcuts (*.json *.xml)"),

@@ -26,10 +26,13 @@
 #include <functional>
 #include <vector>
 
+class QWidget;
+
 // --- Version ------------------------------------------------------------
-// imported_file.h 0.2.97
+// imported_file.h 0.2.104
 
 // --- Version history ----------------------------------------------------
+// v0.2.104: The shortcuts of another editor, which can ask a question first
 // v0.2.97: Initial release
 
 namespace chrono_text {
@@ -44,6 +47,8 @@ struct ImportedPart {
     QDateTime created;  // not valid when the file doesn't say it
     // Of the settings and the shortcuts: what to load. Asked when it is used, because shortcuts depend on those in use then.
     std::function<CImportedSettings()> content;
+    // Asks the user what `content` needs to know, when it needs something; false when cancelled.
+    std::function<bool(QWidget *parent)> ask;
     // Of a theme: the file it gets in the folder of the user's themes, and its text.
     QString theme;
     QByteArray text;
@@ -65,6 +70,6 @@ ImportedFile findParts(const QString &path, const KeyboardCommands &commands);
 // What Import in Preferences and in Keyboard Shortcuts takes out of a file; the themes of a file of an older version go with the settings. For any other
 // file: what it holds, and where that can be imported.
 CImportedSettings readForPreferences(const QString &path, const KeyboardCommands &commands);
-CImportedSettings readForShortcuts(const QString &path, const KeyboardCommands &commands);
+CImportedSettings readForShortcuts(const QString &path, const KeyboardCommands &commands, QWidget *parent);
 
 } // namespace chrono_text

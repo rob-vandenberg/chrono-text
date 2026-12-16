@@ -642,6 +642,16 @@ to 4), and the owner's decisions.
    and the custom texts stay. It is recognized by itself, and nothing on the screen names the program.
    1. The checks of Keyboard Shortcuts count, for the result of the whole file: a key that another command has, a reserved key and a key that types text aren't taken over. Such a command keeps the keys it had.
    2. A message says how many shortcuts were taken over, and which weren't with the reason, at most 15. Commands that Chrono Text doesn't have, plugins, own commands and macros: only their number.
+8. Import... in Keyboard Shortcuts opens a small menu: "From a File...", and the ready-made shortcuts of another editor. The second shows them in the window at once; Apply or OK keeps them, Cancel puts everything back.
+   1. Every command in the list of description 26 gets exactly the keys of that editor. A command without a key there keeps its own when it is free. A key that does something there which Chrono Text
+      doesn't have does nothing. One exception: UI scaling › Smaller keeps Ctrl+Alt+-, as Larger keeps its keys.
+   2. Other commands and custom texts keep their keys when those are free, and lose them when the ready-made shortcuts need them, also as the first of two keys. Ctrl+, and the keys of the shipped custom texts stay.
+9. The shortcuts file of that editor is taken by File › Import... and by Keyboard Shortcuts, recognized by what is in it; comments and a comma too many are allowed. It holds only what was changed there, so it adds.
+   When the shortcuts in use aren't the ready-made ones, one question comes first: whether to load those, with Yes (the default), No and Cancel.
+   1. Later lines win. A line can take a key away from a command, or all its keys. A line with a condition counts only when that is about the text having the keyboard. Left out: more than two keys, a command
+      with arguments, a key that Chrono Text doesn't know.
+   2. On top of the ready-made shortcuts the keys of the file win over those of every other command. Without them 7.1 counts: what another command keeps after the whole file isn't taken over.
+   3. The message at the end is that of 7.2. A damaged file changes nothing, and nothing in a file can make the program run or open something.
 
 ### Find
 

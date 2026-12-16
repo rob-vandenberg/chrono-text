@@ -33,12 +33,14 @@
 #include <QFileInfo>
 #include <QSettings>
 
+#include <algorithm>
 #include <optional>
 
 // --- Version ------------------------------------------------------------
-// import_and_export.cpp 0.2.97
+// import_and_export.cpp 0.2.104
 
 // --- Version history ----------------------------------------------------
+// v0.2.104: A file can ask a question before it is imported
 // v0.2.97: Initial release
 
 namespace chrono_text {
@@ -130,6 +132,9 @@ void ImportAndExport::importFiles(QWidget *parent)
     ImportWindow window(std::move(files), parent);
     window.setImporter([this, &window](const std::vector<const ImportedPart *> &parts) {
         if (!m_windows.settle())
+            return false;
+        // After the changes are settled: the question is about the shortcuts in use.
+        if (!std::all_of(parts.begin(), parts.end(), [&window](const ImportedPart *part) { return !part->ask || part->ask(&window); }))
             return false;
         import(parts, &window);
         return true;

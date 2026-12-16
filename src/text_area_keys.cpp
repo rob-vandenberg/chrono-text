@@ -10,9 +10,10 @@
 #include <optional>
 
 // --- Version ------------------------------------------------------------
-// text_area_keys.cpp 0.2.103
+// text_area_keys.cpp 0.2.104
 
 // --- Version history ----------------------------------------------------
+// v0.2.104: Every sign with Shift works for a command of the text area
 // v0.2.103: Shortcuts of two keys in a row
 // v0.0.31: The keys can be changed, to any key
 
@@ -156,18 +157,10 @@ std::optional<int> scintillaKey(Qt::Key key)
 // With Shift held, Qt reports the shifted character of these keys of the US layout.
 int shifted(int key)
 {
-    switch (key) {
-    case ']':
-        return '}';
-    case '[':
-        return '{';
-    case '/':
-        return '?';
-    case '\\':
-        return '|';
-    default:
-        return 0;
-    }
+    static const QByteArray without = "`1234567890-=[]\\;',./";
+    static const QByteArray with = "~!@#$%^&*()_+{}|:\"<>?";
+    const qsizetype place = key < 0x80 ? without.indexOf(static_cast<char>(key)) : -1;
+    return place < 0 ? 0 : with[place];
 }
 
 // Runs the keys that Scintilla's own table cannot hold: function keys, keys with Meta and keys of the number pad.

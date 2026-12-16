@@ -501,3 +501,7 @@ The search field and the list of sections in Preferences, Keyboard Shortcuts and
 ## 0.2.103 (16 December 2026)
 
 Every command in Keyboard Shortcuts can have a shortcut of two keys in a row, such as Ctrl+K, Ctrl+T. The status bar says when the program waits for the second key. The window that asks for a key shows the keys as they are pressed, needs OK, and says at once what is in the way. No default key changed. The test of the Theme Editor is divided over two files.
+
+## 0.2.104 (16 December 2026)
+
+Keyboard Shortcuts › Import... has a menu: a file, or the ready-made shortcuts of another editor. The shortcuts file of that editor can be imported too, there and with File › Import...: it adds to the shortcuts in use, and a message says what was taken over and what wasn't, and why. Shortcuts of the text area with Shift and a sign, such as Ctrl+Shift+., now work.

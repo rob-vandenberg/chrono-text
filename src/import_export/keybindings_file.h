@@ -1,0 +1,68 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+//
+// Chrono Text, a text editor for Linux.
+// Copyright (C) 2026 Rob Vandenberg <RobVandenberg64@gmail.com>
+//
+// This program is free software: you can redistribute it and/or modify it
+// under the terms of the GNU Affero General Public License version 3 as
+// published by the Free Software Foundation.
+//
+// This program is distributed in the hope that it will be useful, but
+// WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU Affero
+// General Public License for more details.
+//
+// You should have received a copy of the GNU Affero General Public License
+// along with this program. If not, see <https://www.gnu.org/licenses/>.
+
+#pragma once
+
+#include "shared/sections_window/c_settings_file.h"
+
+#include <QByteArray>
+#include <QString>
+
+#include <optional>
+#include <vector>
+
+class QWidget;
+
+// --- Version ------------------------------------------------------------
+// keybindings_file.h 0.2.104
+
+// --- Version history ----------------------------------------------------
+// v0.2.104: Initial release
+
+namespace chrono_text {
+
+class KeyboardCommands;
+
+// keybindings.json of another editor: only what the user changed there. So an import adds it to the shortcuts in use, or to the ready-made set.
+namespace keybindings_file {
+
+struct Line {
+    QString key;
+    QString command;         // without the "-" in front
+    bool isRemoval = false;  // it takes the key away from the command; without a key all of them
+    QString when;
+    bool hasArguments = false;
+};
+
+struct Content {
+    std::vector<Line> lines;
+    int unreadable = 0;  // what the list has and is no shortcut
+};
+
+// None when the bytes are no such file, or a damaged one. Comments and a comma too many are allowed.
+std::optional<Content> read(const QByteArray &bytes);
+
+// What the lines are added to. On top of the set they are the user's own choice and win; else a key that another command has stays there.
+enum class Base { InUse, ReadyMade };
+CImportedSettings values(const Content &content, const KeyboardCommands &commands, Base base);
+
+// Asks whether the set has to be there first, unless it is in use already; none when the user cancels.
+std::optional<Base> askBase(const KeyboardCommands &commands, QWidget *parent);
+
+} // namespace keybindings_file
+
+} // namespace chrono_text

@@ -1,10 +1,11 @@
 cmake_minimum_required(VERSION 3.16)
-project(chrono-text VERSION 0.2.103 LANGUAGES CXX)
+project(chrono-text VERSION 0.2.104 LANGUAGES CXX)
 
 # --- Version ------------------------------------------------------------
-# CMakeLists.txt 0.2.103
+# CMakeLists.txt 0.2.104
 
 # --- Version history ----------------------------------------------------
+# v0.2.104: The shortcuts of another editor, test_vs_code_shortcuts
 # v0.2.103: Shortcuts of two keys in a row, test_key_pairs and test_theme_editor_parts
 # v0.2.102: The search field and the list of sections are one
 # v0.2.101: A tick box for every color of a theme
@@ -391,9 +392,13 @@ add_library(chrono_text_core STATIC
     src/import_export/command_numbers.cpp
     src/import_export/export_window.cpp
     src/import_export/imported_file.cpp
+    src/import_export/imported_shortcuts.cpp
     src/import_export/import_and_export.cpp
     src/import_export/import_window.cpp
+    src/import_export/keybinding_keys.cpp
+    src/import_export/keybindings_file.cpp
     src/import_export/part_tick.cpp
+    src/import_export/ready_made_shortcuts.cpp
     src/import_export/shortcuts_file.cpp
     src/settings_pages/tabs_page.cpp
     src/settings_pages/toolbar_and_menus_page.cpp
@@ -751,6 +756,12 @@ target_compile_options(test_tab_areas PRIVATE -Wall -Wextra -Wpedantic)
 target_link_libraries(test_tab_areas PRIVATE chrono_text_core Qt6::Test)
 add_test(NAME test_tab_areas COMMAND test_tab_areas)
 set_tests_properties(test_tab_areas PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+add_executable(test_vs_code_shortcuts tests/test_vs_code_shortcuts.cpp)
+target_compile_options(test_vs_code_shortcuts PRIVATE -Wall -Wextra -Wpedantic)
+target_link_libraries(test_vs_code_shortcuts PRIVATE chrono_text_core Qt6::Test)
+add_test(NAME test_vs_code_shortcuts COMMAND test_vs_code_shortcuts)
+set_tests_properties(test_vs_code_shortcuts PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+
 add_executable(test_import_export tests/test_import_export.cpp)
 target_compile_options(test_import_export PRIVATE -Wall -Wextra -Wpedantic)
 target_link_libraries(test_import_export PRIVATE chrono_text_core Qt6::Test)

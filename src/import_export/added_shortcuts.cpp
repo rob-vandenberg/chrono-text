@@ -18,6 +18,7 @@
 #include "import_export/added_shortcuts.h"
 
 #include "import_export/command_numbers.h"
+#include "import_export/imported_shortcuts.h"
 #include "keyboard_commands.h"
 #include "shared/sections_window/pages/c_key_question.h"
 
@@ -31,17 +32,16 @@
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// added_shortcuts.cpp 0.2.103
+// added_shortcuts.cpp 0.2.104
 
 // --- Version history ----------------------------------------------------
+// v0.2.104: What every import of shortcuts does stands in imported_shortcuts
 // v0.2.103: A key that starts two keys in a row of another command is used already
 // v0.2.97: Initial release
 
 namespace chrono_text {
 
 namespace {
-
-constexpr int mostLines = 15;
 
 // Names of the format.
 const QString rootElement = QStringLiteral("NotepadPlus");
@@ -178,9 +178,8 @@ private:
 Adding::Adding(const AddedShortcuts &added, const KeyboardCommands &commands)
     : m_added(added)
     , m_commands(commands)
+    , m_names(imported_shortcuts::names(commands))
 {
-    for (const CShortcutProgram::Action &action : commands.actions())
-        m_names.insert(action.id, action.group + QStringLiteral(" \u203a ") + action.name);
     collect(added);
     settle();
 }
@@ -314,15 +313,6 @@ QString Adding::ownerOf(const QString &id, const QKeySequence &key) const
 
 QString Adding::note() const
 {
-    QStringList paragraphs{text(QT_TRANSLATE_NOOP("Import", "Shortcuts taken over: %1.")).arg(m_changes.size())};
-    const QStringList left = m_unchanged + m_refused;
-    if (!left.isEmpty()) {
-        QStringList lines{text(QT_TRANSLATE_NOOP("Import", "Not taken over:"))};
-        lines += left.mid(0, mostLines);
-        if (left.size() > mostLines)
-            lines.append(text(QT_TRANSLATE_NOOP("Import", "and %1 more")).arg(left.size() - mostLines));
-        paragraphs.append(lines.join(QLatin1Char('\n')));
-    }
     QStringList others;
     for (const auto &[count, sentence] : {std::pair(m_missing, QT_TRANSLATE_NOOP("Import", "Commands that Chrono Text doesn't have: %1.")),
                                           std::pair(m_added.plugins, QT_TRANSLATE_NOOP("Import", "Commands of plugins: %1.")),
@@ -331,20 +321,15 @@ QString Adding::note() const
         if (count > 0)
             others.append(text(sentence).arg(count));
     }
-    if (!others.isEmpty())
-        paragraphs.append(text(QT_TRANSLATE_NOOP("Import", "Also not taken over:")) + QLatin1Char('\n') + others.join(QLatin1Char('\n')));
-    return paragraphs.join(QStringLiteral("\n\n"));
+    return imported_shortcuts::note(static_cast<qsizetype>(m_changes.size()), m_unchanged + m_refused, others);
 }
 
 CImportedSettings Adding::result() const
 {
-    CImportedSettings imported;
-    CPassingSettings now;
-    m_commands.write(now.settings());
-    for (const QString &key : now.settings().allKeys())
-        imported.values.insert(key, now.settings().value(key));
+    CShortcutProgram::Keys keys;
     for (const Change &each : m_changes)
-        imported.values.insert(KeyboardCommands::settingsKey(each.id), KeyboardCommands::keysText(each.accepted));
+        keys.insert(each.id, each.accepted);
+    CImportedSettings imported = imported_shortcuts::withKeys(m_commands, keys);
     imported.notes.append(note());
     return imported;
 }

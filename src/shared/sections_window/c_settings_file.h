@@ -25,9 +25,10 @@
 #include <QVariantMap>
 
 // --- Version ------------------------------------------------------------
-// c_settings_file.h 0.2.97
+// c_settings_file.h 0.2.104
 
 // --- Version history ----------------------------------------------------
+// v0.2.104: An import can be cancelled while the file is read
 // v0.2.97: The file tells the program, its version and the time under Application and Backup; files of older versions still count
 // v0.1.66: Initial release
 
@@ -45,6 +46,7 @@ private:
 
 // What Import takes out of a file for one window.
 struct CImportedSettings {
+    bool isCancelled = false;  // by the user; then nothing happens
     QString refusal;      // why nothing is taken, as a sentence for the user; empty when something is
     QVariantMap values;   // as CSettingsPart::load() knows them
     int skipped = 0;      // what the file has and nothing can use
