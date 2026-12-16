@@ -24,9 +24,10 @@
 #include <optional>
 
 // --- Version ------------------------------------------------------------
-// theme_file.h 0.1.58
+// theme_file.h 0.2.99
 
 // --- Version history ----------------------------------------------------
+// v0.2.99: Writes global styles that the file doesn't have yet
 // v0.1.58: Initial release
 
 namespace chrono_text {
@@ -34,7 +35,7 @@ namespace chrono_text {
 // Changes in the text of a theme file: only the values that differ are replaced, every other byte stays as it was.
 namespace theme_file {
 
-// The text with what differs between the two, which have the same styles, put in. Empty when the text has no such style, or
+// The text with what differs between the two, which have the same styles, put in. `to` can have more global styles, behind the others. Empty when the text has no such style, or
 // would not read back as `to`.
 std::optional<QByteArray> changed(const QByteArray &text, const TextTheme &from, const TextTheme &to);
 

@@ -25,9 +25,10 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// style_names.cpp 0.2.72
+// style_names.cpp 0.2.99
 
 // --- Version history ----------------------------------------------------
+// v0.2.99: The parts that only our themes have
 // v0.2.72: The list of search results
 // v0.1.64: Plain names for all languages; those of the first 24 stay here
 // v0.1.60: Initial release
@@ -665,6 +666,15 @@ const std::map<QString, const char *> &globalNames()
         {"Edge colour", QT_TRANSLATE_NOOP("ThemeEditor", "Vertical edge")},
         {"Line number margin", QT_TRANSLATE_NOOP("ThemeEditor", "Line numbers")},
         {"Bookmark margin", QT_TRANSLATE_NOOP("ThemeEditor", "Margin of the bookmarks")},
+        {"Bookmark sign", QT_TRANSLATE_NOOP("ThemeEditor", "Bookmark sign")},
+        {"Hidden lines arrows", QT_TRANSLATE_NOOP("ThemeEditor", "Arrows at hidden lines")},
+        {"Folded lines line", QT_TRANSLATE_NOOP("ThemeEditor", "Line below folded lines")},
+        {"Links", QT_TRANSLATE_NOOP("ThemeEditor", "Links")},
+        {"Auto-completion list", QT_TRANSLATE_NOOP("ThemeEditor", "Auto-Completion list")},
+        {"Auto-completion chosen line", QT_TRANSLATE_NOOP("ThemeEditor", "Auto-Completion list: chosen line")},
+        {"Parameter box", QT_TRANSLATE_NOOP("ThemeEditor", "Parameter box")},
+        {"Parameter box current parameter", QT_TRANSLATE_NOOP("ThemeEditor", "Parameter box: current parameter")},
+        {"Input method text", QT_TRANSLATE_NOOP("ThemeEditor", "Text typed with an input method")},
         {"Change History margin", QT_TRANSLATE_NOOP("ThemeEditor", "Margin of the change history")},
         {"Change History modified", QT_TRANSLATE_NOOP("ThemeEditor", "Change history: changed")},
         {"Change History revert modified", QT_TRANSLATE_NOOP("ThemeEditor", "Change history: partly undone")},

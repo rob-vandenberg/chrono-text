@@ -1,0 +1,121 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+//
+// Chrono Text, a text editor for Linux.
+// Copyright (C) 2026 Rob Vandenberg <RobVandenberg64@gmail.com>
+//
+// This program is free software: you can redistribute it and/or modify it
+// under the terms of the GNU Affero General Public License version 3 as
+// published by the Free Software Foundation.
+//
+// This program is distributed in the hope that it will be useful, but
+// WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU Affero
+// General Public License for more details.
+//
+// You should have received a copy of the GNU Affero General Public License
+// along with this program. If not, see <https://www.gnu.org/licenses/>.
+
+#include "documents/own_parts.h"
+
+#include "documents/text_theme.h"
+
+#include <QGuiApplication>
+#include <QPalette>
+
+#include <algorithm>
+
+// --- Version ------------------------------------------------------------
+// own_parts.cpp 0.2.99
+
+// --- Version history ----------------------------------------------------
+// v0.2.99: Initial release
+
+namespace chrono_text {
+
+namespace own_parts {
+
+const QString bookmarkSign = QStringLiteral("Bookmark sign");
+const QString hiddenArrows = QStringLiteral("Hidden lines arrows");
+const QString foldedLine = QStringLiteral("Folded lines line");
+const QString links = QStringLiteral("Links");
+const QString list = QStringLiteral("Auto-completion list");
+const QString chosenInList = QStringLiteral("Auto-completion chosen line");
+const QString box = QStringLiteral("Parameter box");
+const QString parameterInBox = QStringLiteral("Parameter box current parameter");
+const QString inputMethod = QStringLiteral("Input method text");
+
+const std::vector<Part> &all()
+{
+    static const std::vector<Part> parts{
+        {bookmarkSign, QStringLiteral("Bookmark margin"), true},
+        {hiddenArrows, bookmarkSign, false},
+        {foldedLine, QStringLiteral("Fold margin"), false},
+        {links, QStringLiteral("Tab color dark mode 5"), false},  // before the link under the mouse
+        {list, QStringLiteral("Non-printing characters custom color"), true},
+        {chosenInList, list, true},
+        {box, chosenInList, true},
+        {parameterInBox, box, false},
+        {inputMethod, parameterInBox, false},
+    };
+    return parts;
+}
+
+const Part *find(const QString &name)
+{
+    const auto found = std::find_if(all().begin(), all().end(), [&name](const Part &part) { return part.name == name; });
+    return found == all().end() ? nullptr : &*found;
+}
+
+std::optional<QColor> ownText(const TextTheme &theme, const QString &name)
+{
+    const ThemeStyle *style = theme.global(name);
+    return style == nullptr ? std::nullopt : style->foreground;
+}
+
+std::optional<QColor> ownBackground(const TextTheme &theme, const QString &name)
+{
+    const ThemeStyle *style = theme.global(name);
+    return style == nullptr ? std::nullopt : style->background;
+}
+
+QColor text(const TextTheme &theme, const QString &name)
+{
+    if (const std::optional<QColor> own = ownText(theme, name))
+        return *own;
+    const QPalette window = QGuiApplication::palette();
+    if (name == bookmarkSign)
+        return QColor(0x1F, 0x5F, 0x9F);
+    if (name == hiddenArrows)
+        return theme.textOf(QStringLiteral("Fold"));
+    if (name == list)
+        return window.color(QPalette::Active, QPalette::Text);
+    if (name == chosenInList)
+        return window.color(QPalette::Active, QPalette::HighlightedText);
+    if (name == box)
+        return window.color(QPalette::Active, QPalette::WindowText);
+    if (name == parameterInBox)
+        return text(theme, box);
+    if (name == inputMethod)
+        return QColor(Qt::blue);
+    return theme.normalText();
+}
+
+QColor background(const TextTheme &theme, const QString &name)
+{
+    if (const std::optional<QColor> own = ownBackground(theme, name))
+        return *own;
+    const QPalette window = QGuiApplication::palette();
+    if (name == bookmarkSign)
+        return QColor(0x4A, 0x90, 0xD9);
+    if (name == list)
+        return window.color(QPalette::Active, QPalette::Base);
+    if (name == chosenInList)
+        return window.color(QPalette::Active, QPalette::Highlight);
+    if (name == box)
+        return window.color(QPalette::Active, QPalette::Window);
+    return theme.normalBackground();
+}
+
+} // namespace own_parts
+
+} // namespace chrono_text

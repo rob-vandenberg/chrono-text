@@ -23,9 +23,10 @@
 class QTimer;
 
 // --- Version ------------------------------------------------------------
-// theme_page.h 0.1.68
+// theme_page.h 0.2.99
 
 // --- Version history ----------------------------------------------------
+// v0.2.99: The parts that only our themes have
 // v0.1.68: A dropdown of the parts in place of the list of More...
 // v0.1.62: Finds a part by its name
 // v0.1.61: The text color of selected text follows its setting
@@ -62,6 +63,9 @@ public:
     QComboBox *partList() const { return m_parts; }
     ColorChoice *textColor() const { return m_foreground; }
     ColorChoice *backgroundColor() const { return m_background; }
+    // Those of the bookmark sign, in place of the two above.
+    ColorChoice *edgeColor() const { return m_edge; }
+    ColorChoice *insideColor() const { return m_inside; }
     QComboBox *fontList() const { return m_font; }
     QComboBox *sizeList() const { return m_size; }
     QCheckBox *boldBox() const { return m_bold; }
@@ -89,6 +93,9 @@ private:
     ThemePart firstPart() const;
     void fillList();
     void showPart();
+    void followColors(ColorChoice *text, ColorChoice *background);
+    // The style of a part of our own, with the colors in use where the theme has none.
+    ThemeStyle ownPart(const ThemeStyle *found) const;
     void showFont(const ThemeStyle &style, bool isNormalText);
     // Selected text has no text color of its own: a setting says so.
     bool isSelectionColorOff() const;
@@ -112,6 +119,8 @@ private:
     QLabel *m_note;
     ColorChoice *m_foreground;
     ColorChoice *m_background;
+    ColorChoice *m_edge;
+    ColorChoice *m_inside;
     QComboBox *m_font;
     QComboBox *m_size;
     QTimer *m_sizeTyped;

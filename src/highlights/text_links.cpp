@@ -17,6 +17,8 @@
 
 #include "highlights/text_links.h"
 
+#include "documents/own_parts.h"
+#include "documents/text_styler.h"
 #include "highlights/link_finder.h"
 #include "search/match_background.h"
 #include "search/text_in_view.h"
@@ -33,9 +35,10 @@
 #include <array>
 
 // --- Version ------------------------------------------------------------
-// text_links.cpp 0.2.92
+// text_links.cpp 0.2.99
 
 // --- Version history ----------------------------------------------------
+// v0.2.99: Links have the color of the theme, also without the mouse
 // v0.2.92: Not in a large file
 // v0.2.83: Links in both areas of tabs
 // v0.2.71: Initial release
@@ -115,13 +118,17 @@ void TextLinks::showLook()
 {
     const auto number = [](const QColor &colour) { return colour.red() | (colour.green() << 8) | (colour.blue() << 16); };
     const auto set = [this](unsigned int message, int indicator, Scintilla::sptr_t value) { area()->send(message, static_cast<Scintilla::uptr_t>(indicator), value); };
-    const Scintilla::sptr_t text = number(MatchBackground::textColourIn(styler(), QStringLiteral("Default Style")));
+    // Without a colour of their own the words keep that of their language, and the line below them has that of normal text.
+    const bool hasColour = own_parts::ownText(styler().theme(), own_parts::links).has_value();
+    const Scintilla::sptr_t text = number(own_parts::text(styler().theme(), own_parts::links));
+    const int letters = hasColour ? INDIC_TEXTFORE : INDIC_HIDDEN;
     const Scintilla::sptr_t link = number(MatchBackground::textColourIn(styler(), QStringLiteral("URL hovered")));
     const int line = m_rules.underlinesLinks ? INDIC_PLAIN : INDIC_HIDDEN;
     const int lineUnderMouse = m_rules.boxesLinks ? INDIC_FULLBOX : line;
     const auto is = [this](unsigned int message, int indicator, Scintilla::sptr_t value) { return area()->send(message, static_cast<Scintilla::uptr_t>(indicator)) == value; };
     if (is(SCI_INDICGETSTYLE, m_line, line) && is(SCI_INDICGETHOVERSTYLE, m_line, lineUnderMouse) && is(SCI_INDICGETFORE, m_line, text)
-        && is(SCI_INDICGETHOVERFORE, m_line, link) && is(SCI_INDICGETHOVERSTYLE, m_letter, INDIC_TEXTFORE))
+        && is(SCI_INDICGETHOVERFORE, m_line, link) && is(SCI_INDICGETHOVERSTYLE, m_letter, INDIC_TEXTFORE)
+        && is(SCI_INDICGETSTYLE, m_letter, letters) && is(SCI_INDICGETFORE, m_letter, text) && is(SCI_INDICGETHOVERFORE, m_letter, link))
         return;
     constexpr int boxFill = 40;  // of 255
     constexpr int boxLine = 160;
@@ -131,9 +138,10 @@ void TextLinks::showLook()
     set(SCI_INDICSETHOVERFORE, m_line, link);
     set(SCI_INDICSETALPHA, m_line, boxFill);
     set(SCI_INDICSETOUTLINEALPHA, m_line, boxLine);
-    set(SCI_INDICSETSTYLE, m_letter, INDIC_HIDDEN);
+    set(SCI_INDICSETSTYLE, m_letter, letters);
     set(SCI_INDICSETHOVERSTYLE, m_letter, INDIC_TEXTFORE);
-    set(SCI_INDICSETFORE, m_letter, link);
+    set(SCI_INDICSETFORE, m_letter, text);
+    set(SCI_INDICSETHOVERFORE, m_letter, link);
 }
 
 void TextLinks::update()

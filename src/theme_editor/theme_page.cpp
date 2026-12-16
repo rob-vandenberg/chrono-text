@@ -18,6 +18,7 @@
 #include "search_results/result_look.h"
 #include "theme_editor/theme_page.h"
 
+#include "documents/own_parts.h"
 #include "documents/text_styler.h"
 #include "settings/program_scale.h"
 #include "settings/scaled_sizes.h"
@@ -40,9 +41,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// theme_page.cpp 0.2.98
+// theme_page.cpp 0.2.99
 
 // --- Version history ----------------------------------------------------
+// v0.2.99: The parts that only our themes have
 // v0.2.98: Braces and the marks can be changed
 // v0.2.84: Document map is used
 // v0.2.82: The five tab colors
@@ -89,7 +91,7 @@ bool isUsed(const QString &name)
         QStringLiteral("Non-printing characters custom color"), QStringLiteral("Document map"), QStringLiteral("Brace highlight style"),
         QStringLiteral("Bad brace colour"), QStringLiteral("Find Mark Style"), QStringLiteral("Mark Style 1"), QStringLiteral("Mark Style 2"),
         QStringLiteral("Mark Style 3"), QStringLiteral("Mark Style 4"), QStringLiteral("Mark Style 5"), all_styles::overrideName};
-    return used.contains(name) || name.startsWith(QLatin1String("Tab color "));
+    return used.contains(name) || own_parts::find(name) != nullptr || name.startsWith(QLatin1String("Tab color "));
 }
 
 // The default theme, which has every style there is.
@@ -133,6 +135,8 @@ ThemePage::ThemePage(EditedTheme &edited, const QString &language)
     m_note = note(look, "");
     m_foreground = color(look, QT_TRANSLATE_NOOP("Settings", "Text color:"));
     m_background = color(look, QT_TRANSLATE_NOOP("Settings", "Background color:"));
+    m_edge = color(look, QT_TRANSLATE_NOOP("Settings", "Edge:"));
+    m_inside = color(look, QT_TRANSLATE_NOOP("Settings", "Inside:"));
     m_font = list(look, QT_TRANSLATE_NOOP("Settings", "Font:"), {}, -1);
     m_size = list(look, QT_TRANSLATE_NOOP("Settings", "Size:"), {}, -1, QT_TRANSLATE_NOOP("Settings", "points"));
     m_bold = tick(look, QT_TRANSLATE_NOOP("Settings", "Bold"));
@@ -149,18 +153,8 @@ ThemePage::ThemePage(EditedTheme &edited, const QString &language)
     m_sizeTyped = new QTimer(this);
     m_sizeTyped->setSingleShot(true);
     m_sizeTyped->setInterval(typingPause);
-    connect(m_foreground, &ColorChoice::changed, this, [this] {
-        change([this](ThemeStyle &changed) {
-            changed.writtenForeground = m_foreground->color();
-            changed.countedColours = m_foreground->isOn() ? changed.countedColours | 1 : changed.countedColours & ~1;
-        });
-    });
-    connect(m_background, &ColorChoice::changed, this, [this] {
-        change([this](ThemeStyle &changed) {
-            changed.writtenBackground = m_background->color();
-            changed.countedColours = m_background->isOn() ? changed.countedColours | 2 : changed.countedColours & ~2;
-        });
-    });
+    followColors(m_foreground, m_background);
+    followColors(m_edge, m_inside);
     connect(m_font, &QComboBox::activated, this, [this] {
         change([this](ThemeStyle &style) { style.fontName = m_font->currentData().toString(); });
     });
@@ -180,6 +174,22 @@ ThemePage::ThemePage(EditedTheme &edited, const QString &language)
     m_part = normalText();
     showTheme();
     choose(firstPart());
+}
+
+void ThemePage::followColors(ColorChoice *text, ColorChoice *background)
+{
+    connect(text, &ColorChoice::changed, this, [this, text] {
+        change([text](ThemeStyle &changed) {
+            changed.writtenForeground = text->color();
+            changed.countedColours = text->isOn() ? changed.countedColours | 1 : changed.countedColours & ~1;
+        });
+    });
+    connect(background, &ColorChoice::changed, this, [this, background] {
+        change([background](ThemeStyle &changed) {
+            changed.writtenBackground = background->color();
+            changed.countedColours = background->isOn() ? changed.countedColours | 2 : changed.countedColours & ~2;
+        });
+    });
 }
 
 void ThemePage::addAllStyles()
@@ -215,6 +225,10 @@ std::vector<ThemePage::Listed> ThemePage::listed() const
         for (const ThemeStyle &style : everyStyle().globals) {
             if (style.name != normalText().name)
                 all.push_back({{{}, 0, style.name}, style.name});
+        }
+        for (const own_parts::Part &part : own_parts::all()) {
+            const auto before = std::find_if(all.begin(), all.end(), [&part](const Listed &one) { return one.fileName == part.after; });
+            all.insert(before == all.end() ? before : before + 1, {{{}, 0, part.name}, part.name});
         }
         return all;
     }
@@ -332,7 +346,16 @@ std::optional<ThemePart> ThemePage::find(EditedTheme &edited, const QString &lan
     if (!language.isEmpty() && lexer == nullptr)
         return std::nullopt;
     std::optional<ThemePart> found;
-    for (const ThemeStyle &style : lexer == nullptr ? theme.globals : lexer->styles) {
+    std::vector<ThemeStyle> styles = lexer == nullptr ? theme.globals : lexer->styles;
+    if (lexer == nullptr) {
+        for (const own_parts::Part &part : own_parts::all()) {
+            if (theme.global(part.name) == nullptr) {
+                styles.emplace_back();
+                styles.back().name = part.name;
+            }
+        }
+    }
+    for (const ThemeStyle &style : styles) {
         if (lexer == nullptr && !isUsed(style.name))
             continue;  // a later step
         const ThemePart part = lexer == nullptr ? ThemePart{{}, 0, style.name} : ThemePart{language, style.id, {}};
@@ -354,15 +377,33 @@ void ThemePage::choose(const ThemePart &part)
     showPart();
 }
 
+ThemeStyle ThemePage::ownPart(const ThemeStyle *found) const
+{
+    const TextTheme &theme = m_edited.styler().theme();
+    ThemeStyle style;
+    style.name = m_part.name;
+    style.countedColours = 0;
+    const auto show = [&](std::optional<QColor> ThemeStyle::*own, std::optional<QColor> ThemeStyle::*written, int bit, const QColor &inUse) {
+        const bool hasOwn = found != nullptr && (found->*own).has_value();
+        style.*written = hasOwn ? *(found->*own) : inUse;
+        style.countedColours |= hasOwn ? bit : 0;
+    };
+    show(&ThemeStyle::foreground, &ThemeStyle::writtenForeground, 1, own_parts::text(theme, m_part.name));
+    if (own_parts::find(m_part.name)->hasBackground)
+        show(&ThemeStyle::background, &ThemeStyle::writtenBackground, 2, own_parts::background(theme, m_part.name));
+    return style;
+}
+
 void ThemePage::showPart()
 {
     const ThemeStyle *found = m_edited.isDamaged() ? nullptr : m_edited.style(m_part);
-    const ThemeStyle style = withFont(m_part.language, found == nullptr ? ThemeStyle() : *found);
+    const bool isOurs = m_part.language.isEmpty() && own_parts::find(m_part.name) != nullptr;
+    const ThemeStyle style = isOurs ? ownPart(found) : withFont(m_part.language, found == nullptr ? ThemeStyle() : *found);
     const bool isNormalText = m_part == normalText();
     const bool isOfLanguage = !m_part.language.isEmpty();
     // Only a style of the text falls back to normal text; the caret and the other named colors don't.
     const bool isTextStyle = isOfLanguage || (style.id > STYLE_DEFAULT && style.id <= STYLE_LASTPREDEFINED);
-    const bool canBeOff = isTextStyle || style.name == all_styles::overrideName;
+    const bool canBeOff = isTextStyle || isOurs || style.name == all_styles::overrideName;
     m_sample->choose(m_part);
     const auto place = std::find_if(m_listed.begin(), m_listed.end(), [this](const Listed &one) { return one.part == m_part; });
     m_parts->setCurrentIndex(place == m_listed.end() ? -1 : m_parts->findData(static_cast<uint>(place - m_listed.begin()), partRole));
@@ -370,10 +411,15 @@ void ThemePage::showPart()
     const AllStyles &all = m_edited.allStyles();
     const bool canBeSame = isOfLanguage || isNormalText;
     const auto isOwn = [canBeSame](bool isSame) { return !(canBeSame && isSame); };
-    m_foreground->show(style.writtenForeground, (style.countedColours & 1) != 0, canBeOff);
-    m_background->show(style.writtenBackground, (style.countedColours & 2) != 0, canBeOff);
-    setUsable(m_foreground, style.writtenForeground.has_value() && isOwn(all.hasForeground) && !isSelectionColorOff());
-    setUsable(m_background, style.writtenBackground.has_value() && isOwn(all.hasBackground));
+    const bool isDamaged = m_edited.isDamaged();
+    for (ColorChoice *each : {m_foreground, m_edge}) {
+        each->show(style.writtenForeground, (style.countedColours & 1) != 0, canBeOff, isOurs);
+        setUsable(each, style.writtenForeground.has_value() && isOwn(all.hasForeground) && !isSelectionColorOff() && !isDamaged);
+    }
+    for (ColorChoice *each : {m_background, m_inside}) {
+        each->show(style.writtenBackground, (style.countedColours & 2) != 0, canBeOff, isOurs);
+        setUsable(each, style.writtenBackground.has_value() && isOwn(all.hasBackground) && !isDamaged);
+    }
     showRows(style);
     showFont(style, isNormalText);
     setUsable(m_font, style.hasFont && isOwn(all.hasFont));
@@ -381,7 +427,7 @@ void ThemePage::showPart()
     setUsable(m_bold, style.hasFont && isOwn(all.isBold));
     setUsable(m_italic, style.hasFont && isOwn(all.isItalic));
     setUsable(m_underline, style.hasFont && isOwn(all.isUnderlined));
-    showNotes(found != nullptr, canBeSame && all != AllStyles());
+    showNotes(found != nullptr || isOurs, canBeSame && all != AllStyles());
 }
 
 void ThemePage::showRows(const ThemeStyle &style)
@@ -396,8 +442,11 @@ void ThemePage::showRows(const ThemeStyle &style)
         if (found != styles.end())
             rows = &*found;
     }
-    setShown(m_foreground, rows->writtenForeground.has_value());
-    setShown(m_background, rows->writtenBackground.has_value());
+    const bool isSign = m_part.language.isEmpty() && m_part.name == own_parts::bookmarkSign;
+    setShown(m_foreground, rows->writtenForeground.has_value() && !isSign);
+    setShown(m_background, rows->writtenBackground.has_value() && !isSign);
+    setShown(m_edge, isSign);
+    setShown(m_inside, isSign);
     for (QWidget *each : std::initializer_list<QWidget *>{m_font, m_size, m_bold, m_italic, m_underline})
         setShown(each, rows->hasFont || style.hasFont);
 }
@@ -510,6 +559,9 @@ void ThemePage::takeAll()
 void ThemePage::changeEvent(QEvent *event)
 {
     SettingsPage::changeEvent(event);
+    // Some parts have the colors of the window.
+    if (event->type() == QEvent::PaletteChange && !m_listed.empty())  // not before it is complete
+        showPart();
     if (event->type() != QEvent::LanguageChange)
         return;
     fillList();

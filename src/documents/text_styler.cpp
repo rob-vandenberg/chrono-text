@@ -24,6 +24,7 @@
 #include "documents/document_tabs.h"
 #include "documents/languages.h"
 #include "documents/lexer_setup.h"
+#include "documents/own_parts.h"
 #include "search_results/found_text.h"
 #include "search_results/result_look.h"
 
@@ -39,9 +40,10 @@
 #include <array>
 
 // --- Version ------------------------------------------------------------
-// text_styler.cpp 0.2.98
+// text_styler.cpp 0.2.99
 
 // --- Version history ----------------------------------------------------
+// v0.2.99: The line below folded lines and text typed with an input method have the colors of the theme
 // v0.2.98: What a theme gives no color has that of normal text
 // v0.2.92: A large file has no colors and no folding
 // v0.2.83: Documents with two text areas
@@ -122,7 +124,7 @@ void applyNamedColours(ScintillaEditBase *area, const TextTheme &theme)
     // The caret and the selection can always be seen: a colour the theme does not name is Scintilla's own again, never
     // that of the theme before.
     for (const int element : {SC_ELEMENT_CARET_LINE_BACK, SC_ELEMENT_SELECTION_BACK, SC_ELEMENT_SELECTION_INACTIVE_BACK,
-                              SC_ELEMENT_SELECTION_SECONDARY_BACK, SC_ELEMENT_SELECTION_ADDITIONAL_BACK, SC_ELEMENT_CARET, SC_ELEMENT_CARET_ADDITIONAL})
+                              SC_ELEMENT_SELECTION_SECONDARY_BACK, SC_ELEMENT_SELECTION_ADDITIONAL_BACK, SC_ELEMENT_CARET, SC_ELEMENT_CARET_ADDITIONAL, SC_ELEMENT_FOLD_LINE})
         area->send(SCI_RESETELEMENTCOLOUR, static_cast<Scintilla::uptr_t>(element));
     if (const ThemeStyle *line = theme.global(QStringLiteral("Current line background colour"))) {
         setElement(SC_ELEMENT_CARET_LINE_BACK, line->background);
@@ -145,6 +147,9 @@ void applyNamedColours(ScintillaEditBase *area, const TextTheme &theme)
     area->send(SCI_SETFOLDMARGINCOLOUR, 1, scintillaColour(theme.backgroundOf(QStringLiteral("Fold margin"))));
     area->send(SCI_SETFOLDMARGINHICOLOUR, 1, scintillaColour(fold != nullptr && fold->foreground ? *fold->foreground : theme.normalBackground()));
     setElement(SC_ELEMENT_WHITE_SPACE, theme.textOf(QStringLiteral("White space symbol")));
+    setElement(SC_ELEMENT_FOLD_LINE, own_parts::ownText(theme, own_parts::foldedLine));
+    for (int indicator = INDICATOR_IME; indicator <= INDICATOR_IME_MAX; ++indicator)
+        area->send(SCI_INDICSETFORE, static_cast<Scintilla::uptr_t>(indicator), scintillaColour(own_parts::text(theme, own_parts::inputMethod)));
 }
 
 // The words of a keyword list: those of langs.xml, then the theme's extra words for it (03 section 4.1), then the user's own.

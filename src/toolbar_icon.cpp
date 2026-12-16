@@ -21,17 +21,28 @@
 #include <QPalette>
 
 // --- Version ------------------------------------------------------------
-// toolbar_icon.cpp 0.0.6
+// toolbar_icon.cpp 0.2.99
 
 // --- Version history ----------------------------------------------------
+// v0.2.99: An icon for a background of its own
 // v0.0.6: Copied from Chrono IP Scanner 0.0.3
 
 namespace chrono_text {
 
 QIcon toolbarIcon(const QString& name)
 {
-    const bool dark = QApplication::palette().color(QPalette::Window).lightness() < 128;
-    return QIcon(QStringLiteral(":/art/icons-%1/%2.svg").arg(dark ? QStringLiteral("dark") : QStringLiteral("light"), name));
+    return toolbarIconOn(QApplication::palette().color(QPalette::Window), name);
+}
+
+QIcon toolbarIconOn(const QColor& background, const QString& name, const QColor& chosen)
+{
+    const auto fileOn = [&name](const QColor& color) {
+        return QStringLiteral(":/art/icons-%1/%2.svg").arg(color.lightness() < 128 ? QStringLiteral("dark") : QStringLiteral("light"), name);
+    };
+    QIcon icon(fileOn(background));
+    if (chosen.isValid())
+        icon.addFile(fileOn(chosen), {}, QIcon::Selected);
+    return icon;
 }
 
 } // namespace chrono_text

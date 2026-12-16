@@ -18,6 +18,7 @@
 #include "theme_editor/edited_theme.h"
 
 #include "documents/derived_styles.h"
+#include "documents/own_parts.h"
 #include "documents/text_styler.h"
 #include "documents/theme_folder.h"
 #include "settings_pages/colors_page.h"
@@ -26,9 +27,10 @@
 #include <QFileInfo>
 
 // --- Version ------------------------------------------------------------
-// edited_theme.cpp 0.1.65
+// edited_theme.cpp 0.2.99
 
 // --- Version history ----------------------------------------------------
+// v0.2.99: Parts that a theme file doesn't have yet
 // v0.1.65: Languages whose styles are derived
 // v0.1.62: Rename
 // v0.1.61: The user's own themes
@@ -131,8 +133,15 @@ const ThemeStyle *EditedTheme::style(const ThemePart &part)
 void EditedTheme::change(const ThemePart &part, const std::function<void(ThemeStyle &)> &one)
 {
     TextTheme changedTheme = theme();
+    if (isDamaged())
+        return;
+    const bool isOurs = part.language.isEmpty() && own_parts::find(part.name) != nullptr;
+    if (isOurs && changedTheme.global(part.name) == nullptr) {
+        changedTheme.globals.emplace_back();
+        changedTheme.globals.back().name = part.name;
+    }
     ThemeStyle *style = find(changedTheme, part);
-    if (style == nullptr || isDamaged())
+    if (style == nullptr)
         return;
     const ThemeStyle before = *style;
     one(*style);
@@ -142,6 +151,8 @@ void EditedTheme::change(const ThemePart &part, const std::function<void(ThemeSt
         takeAlong(changedTheme, m_changes.start(m_name), before, after, {&ThemeStyle::writtenForeground, 1});
         takeAlong(changedTheme, m_changes.start(m_name), before, after, {&ThemeStyle::writtenBackground, 2});
     }
+    if (isOurs && !after.foreground && !after.background && m_changes.start(m_name).global(part.name) == nullptr)
+        std::erase_if(changedTheme.globals, [&part](const ThemeStyle &each) { return each.name == part.name; });
     derived_styles::follow(changedTheme, m_changes.start(m_name), part.language);
     m_changes.change(m_name, changedTheme);
     emit changed();

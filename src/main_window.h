@@ -62,9 +62,10 @@ class DocumentCommands;
 }
 
 // --- Version ------------------------------------------------------------
-// main_window.h 0.2.97
+// main_window.h 0.2.99
 
 // --- Version history ----------------------------------------------------
+// v0.2.99: Hides itself before it goes
 // v0.2.97: Import... and Export... in the menu File
 // v0.2.96: Keyboard Shortcuts...
 // v0.2.94: Mark
@@ -123,6 +124,7 @@ public:
     // `settings` keeps the size and place of the windows it opens; without it they open at their first size.
     // `backupFolder` keeps the open tabs and their unsaved changes between starts; without it Exit asks about them.
     explicit MainWindow(QSettings *settings = nullptr, const QString &backupFolder = QString(), QWidget *parent = nullptr);
+    ~MainWindow() override;
 
     // The text area of the current document.
     ScintillaEditBase *textArea() const;

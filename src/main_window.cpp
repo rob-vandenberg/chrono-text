@@ -93,9 +93,10 @@
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// main_window.cpp 0.2.97
+// main_window.cpp 0.2.99
 
 // --- Version history ----------------------------------------------------
+// v0.2.99: The list and the box of Auto-Completion have the colors of the theme; a window that is open hides before it goes
 // v0.2.97: Import... and Export... in the menu File
 // v0.2.96: Keyboard Shortcuts...
 // v0.2.94: Mark
@@ -278,6 +279,7 @@ MainWindow::MainWindow(QSettings *settings, const QString &backupFolder, QWidget
     m_view = new chrono_text::ViewCommands({.tabs = m_tabs, .styler = m_styler, .editing = m_editing, .settings = m_settings}, m_actions, this);
     m_completion = new chrono_text::AutoCompletion(m_tabs, chrono_text::keptCompletionRules(m_settings),
                                                    [this](const chrono_text::Document &document) { return m_documentCommands->folderOf(document); }, this);
+    m_completion->followTheme(m_styler);
     m_fileView = new chrono_text::FileViewCommands({.tabs = m_tabs, .files = m_files, .window = this}, m_actions, showResult, this);
     m_fileView->setLocalization(m_localization);
     addToolbar();
@@ -340,6 +342,12 @@ MainWindow::MainWindow(QSettings *settings, const QString &backupFolder, QWidget
     constexpr int smallestHeight = 180;
     chrono_text::setScaledMinimumWidth(this, smallestWidth);
     chrono_text::setScaledMinimumHeight(this, smallestHeight);
+}
+
+MainWindow::~MainWindow()
+{
+    // Panels tell that they are hidden, and what listens needs a whole window.
+    hide();
 }
 
 void MainWindow::comeToFront(const QByteArray &activationToken)

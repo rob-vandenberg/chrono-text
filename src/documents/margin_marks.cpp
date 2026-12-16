@@ -19,6 +19,7 @@
 
 #include "documents/bookmarks.h"
 #include "documents/changed_lines.h"
+#include "documents/own_parts.h"
 #include "documents/text_look.h"
 #include "documents/text_theme.h"
 #include "view/hidden_lines.h"
@@ -36,9 +37,10 @@
 #include <cmath>
 
 // --- Version ------------------------------------------------------------
-// margin_marks.cpp 0.2.98
+// margin_marks.cpp 0.2.99
 
 // --- Version history ----------------------------------------------------
+// v0.2.99: The bookmark sign and the arrows at hidden lines have the colors of the theme
 // v0.2.98: What a theme gives no color has that of normal text
 // v0.2.80: The marks of hidden lines, of which a click brings the lines back
 // v0.2.70: Initial release
@@ -54,10 +56,6 @@ constexpr uptr_t bookmarkMargin = 1;
 constexpr uptr_t changeMargin = 2;
 constexpr int narrowestChanges = 4;  // pixels
 constexpr int linesPerChange = 4;    // the height of a line, divided by this, is the width of the changes
-
-// No theme has a colour for the bookmarks themselves.
-constexpr QRgb bookmarkFill = 0xFF4A90D9;
-constexpr QRgb bookmarkEdge = 0xFF1F5F9F;
 
 struct Kind {
     const char *part;
@@ -98,8 +96,6 @@ MarginMarks::MarginMarks(ScintillaEditBase *area)
     m_area->send(SCI_SETMARGINSENSITIVEN, bookmarkMargin, 1);
     m_area->send(SCI_SETMARGINTYPEN, changeMargin, SC_MARGIN_COLOUR);
     m_area->send(SCI_SETMARGINMASKN, changeMargin, changes);
-    m_area->send(SCI_MARKERSETFORE, bookmarks::marker, scintillaColour(QColor(bookmarkEdge)));
-    m_area->send(SCI_MARKERSETBACK, bookmarks::marker, scintillaColour(QColor(bookmarkFill)));
     connect(m_area, &ScintillaEditBase::zoom, this, &MarginMarks::fit);
     connect(m_area, &ScintillaEditBase::marginClicked, this, [this](Scintilla::Position position, Scintilla::KeyMod, int margin) {
         if (static_cast<uptr_t>(margin) != bookmarkMargin)
@@ -117,6 +113,8 @@ void MarginMarks::show(const TextTheme &theme, const MarginsLook &look)
     m_showsChanges = look.showsChangesInMargin;
     // A mark without its margin would colour the whole line.
     m_area->send(SCI_MARKERDEFINE, bookmarks::marker, m_showsBookmarks ? SC_MARK_CIRCLE : SC_MARK_EMPTY);
+    m_area->send(SCI_MARKERSETFORE, bookmarks::marker, scintillaColour(own_parts::text(theme, own_parts::bookmarkSign)));
+    m_area->send(SCI_MARKERSETBACK, bookmarks::marker, scintillaColour(own_parts::background(theme, own_parts::bookmarkSign)));
     m_area->send(SCI_SETMARGINBACKN, bookmarkMargin, scintillaColour(theme.backgroundOf(QStringLiteral("Bookmark margin"))));
     m_area->send(SCI_SETMARGINBACKN, changeMargin, scintillaColour(theme.backgroundOf(QStringLiteral("Change History margin"))));
     for (const Kind &kind : kinds) {
@@ -130,7 +128,7 @@ void MarginMarks::show(const TextTheme &theme, const MarginsLook &look)
         for (const int indicator : {kind.insertion, kind.deletion})
             m_area->send(SCI_INDICSETFORE, static_cast<uptr_t>(indicator), colour);
     }
-    m_hiddenColor = theme.textOf(QStringLiteral("Fold"));
+    m_hiddenColor = own_parts::text(theme, own_parts::hiddenArrows);
     changed_lines::showInText(m_area, look.showsChangesInText);
     fit();
 }

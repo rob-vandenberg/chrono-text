@@ -285,6 +285,11 @@ to 4), and the owner's decisions.
     text color for the rest. So it is with the line numbers, the margins of the bookmarks, the changes and the fold signs, the fold signs, the arrows at
     hidden lines, and the signs for spaces, line ends and other characters. It never has a color of the desktop or of the theme before. Three keep a color that can be seen:
     the selection, the caret and the vertical edge. The mark of a changed line without a background has its own text color, or it couldn't be seen.
+    Nine parts are only in the themes of this program: the bookmark sign (edge and inside), the arrows at hidden lines, the line below folded lines,
+    links, the Auto-Completion list and its chosen line, the parameter box and its current parameter, and text typed with an input method. The
+    rule above isn't for them: without a color of its own the bookmark sign is blue, the arrows have the color of the fold signs, the line and the
+    links that of normal text, the list and the box those of the window, and the input method blue. The Theme Editor shows the color in use, and
+    only a color that the user chooses comes into the theme file, which the reference program still opens.
     Markdown (md, markdown, mdown, mkd), Dart (dart), Zig (zig, zon) and F# (fs, fsi, fsx, fsscript) are languages as
     all others. A theme without one of them gives it the look of the matching parts of the languages it has; the shipped
     theme files stay as they are, and a language comes into the user's copy when the user changes one of its parts.

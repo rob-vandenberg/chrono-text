@@ -22,16 +22,19 @@
 
 #include <QAbstractListModel>
 #include <QIcon>
+#include <QGuiApplication>
 #include <QListView>
+#include <QPalette>
 #include <QScrollBar>
 #include <QVBoxLayout>
 
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// completion_list.cpp 0.2.79
+// completion_list.cpp 0.2.99
 
 // --- Version history ----------------------------------------------------
+// v0.2.99: The colors of the theme
 // v0.2.79: Initial release
 
 namespace chrono_text {
@@ -52,10 +55,17 @@ public:
     void replace(std::vector<Suggestion> suggestions)
     {
         beginResetModel();
-        // Light and dark have their own.
-        m_icons = {toolbarIcon(QStringLiteral("completion-word")), toolbarIcon(QStringLiteral("completion-function")), toolbarIcon(QStringLiteral("file")), toolbarIcon(QStringLiteral("folder"))};
+        makeIcons();
         m_list->m_suggestions = std::move(suggestions);
         endResetModel();
+    }
+    // Light and dark have their own.
+    void makeIcons()
+    {
+        const QColor background = m_list->m_colors.background.value_or(QGuiApplication::palette().color(QPalette::Window));
+        m_icons.clear();
+        for (const QString &name : {QStringLiteral("completion-word"), QStringLiteral("completion-function"), QStringLiteral("file"), QStringLiteral("folder")})
+            m_icons.emplace_back(toolbarIconOn(background, name, m_list->m_colors.chosenBackground.value_or(QColor())));
     }
 
 private:
@@ -84,6 +94,20 @@ CompletionList::CompletionList(QWidget *window)
     m_view->setModel(m_rows);
     connect(m_view, &QListView::clicked, this, &CompletionList::clicked);
     hide();
+}
+
+void CompletionList::setColors(const Colors &colors)
+{
+    QPalette palette;
+    for (const auto &[role, color] : {std::pair(QPalette::Text, colors.text), std::pair(QPalette::Base, colors.background),
+                                      std::pair(QPalette::HighlightedText, colors.chosenText), std::pair(QPalette::Highlight, colors.chosenBackground)}) {
+        if (color)
+            palette.setColor(role, *color);
+    }
+    m_view->setPalette(palette);
+    m_colors = colors;
+    m_rows->makeIcons();
+    m_view->viewport()->update();
 }
 
 void CompletionList::showAll(std::vector<Suggestion> suggestions, int chosen)

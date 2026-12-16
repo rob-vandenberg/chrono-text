@@ -17,13 +17,15 @@
 
 #pragma once
 
+#include <QColor>
 #include <QIcon>
 #include <QString>
 
 // --- Version ------------------------------------------------------------
-// toolbar_icon.h 0.0.6
+// toolbar_icon.h 0.2.99
 
 // --- Version history ----------------------------------------------------
+// v0.2.99: An icon for a background of its own
 // v0.0.6: Copied from Chrono IP Scanner 0.0.3
 
 namespace chrono_text {
@@ -34,5 +36,7 @@ inline constexpr int iconPixels = 24;
 
 // One of the program's own icons, in the colors of the theme in use: art/icons-light or art/icons-dark.
 QIcon toolbarIcon(const QString& name);
+// The one for this background, light or dark, and in a chosen line the one for that.
+QIcon toolbarIconOn(const QColor& background, const QString& name, const QColor& chosen = {});
 
 } // namespace chrono_text

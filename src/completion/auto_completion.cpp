@@ -26,6 +26,8 @@
 #include "completion/word_finder.h"
 #include "documents/document.h"
 #include "documents/document_tabs.h"
+#include "documents/own_parts.h"
+#include "documents/text_styler.h"
 
 #include <ScintillaEditBase.h>
 #include <Scintilla.h>
@@ -36,9 +38,10 @@
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// auto_completion.cpp 0.2.92
+// auto_completion.cpp 0.2.99
 
 // --- Version history ----------------------------------------------------
+// v0.2.99: The colors of the theme
 // v0.2.92: Not in a large file
 // v0.2.83: Documents with two text areas
 // v0.2.79: Initial release
@@ -85,6 +88,20 @@ AutoCompletion::AutoCompletion(DocumentTabs *tabs, const CompletionRules &rules,
     m_window->installEventFilter(this);
     for (Document *document : m_tabs->documents())
         add(document);
+}
+
+void AutoCompletion::followTheme(TextStyler *styler)
+{
+    const auto take = [this, styler] {
+        const TextTheme &theme = styler->theme();
+        m_list->setColors({.text = own_parts::ownText(theme, own_parts::list),
+                           .background = own_parts::ownBackground(theme, own_parts::list),
+                           .chosenText = own_parts::ownText(theme, own_parts::chosenInList),
+                           .chosenBackground = own_parts::ownBackground(theme, own_parts::chosenInList)});
+        m_box->setColors(own_parts::ownText(theme, own_parts::box), own_parts::ownBackground(theme, own_parts::box), own_parts::ownText(theme, own_parts::parameterInBox));
+    };
+    connect(styler, &TextStyler::themeChanged, this, take);
+    take();
 }
 
 void AutoCompletion::add(Document *document)

@@ -28,9 +28,10 @@
 #include <QSignalBlocker>
 
 // --- Version ------------------------------------------------------------
-// color_choice.cpp 0.1.61
+// color_choice.cpp 0.2.99
 
 // --- Version history ----------------------------------------------------
+// v0.2.99: A color that is in use while it is off isn't grey
 // v0.1.61: No tick box for a color that is always on
 // v0.1.58: Initial release
 
@@ -65,10 +66,11 @@ ColorChoice::ColorChoice(QWidget *parent)
     });
 }
 
-void ColorChoice::show(const std::optional<QColor> &color, bool isOn, bool canBeOff)
+void ColorChoice::show(const std::optional<QColor> &color, bool isOn, bool canBeOff, bool isInUse)
 {
     const QSignalBlocker quiet(m_box);
     m_color = color;
+    m_isInUse = isInUse;
     m_box->setChecked(color.has_value() && (isOn || !canBeOff));
     m_box->setEnabled(color.has_value());
     m_box->setVisible(canBeOff);
@@ -114,7 +116,10 @@ void ColorChoice::showColor()
     painter.setPen(QColor(0x80, 0x80, 0x80));
     painter.drawRect(0, 0, size - 1, size - 1);
     painter.end();
-    m_button->setIcon(picture);
+    QIcon icon(picture);
+    if (m_isInUse)
+        icon.addPixmap(picture, QIcon::Disabled);
+    m_button->setIcon(icon);
 }
 
 } // namespace chrono_text

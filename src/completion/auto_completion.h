@@ -34,9 +34,10 @@ struct NotificationData;
 }
 
 // --- Version ------------------------------------------------------------
-// auto_completion.h 0.2.79
+// auto_completion.h 0.2.99
 
 // --- Version history ----------------------------------------------------
+// v0.2.99: The colors of the theme
 // v0.2.79: Initial release
 
 namespace chrono_text {
@@ -45,6 +46,7 @@ class CompletionList;
 class Document;
 class DocumentTabs;
 class ParameterBox;
+class TextStyler;
 
 // Auto-Completion in every tab: the list at the caret, the parameters of a function, and the signs and tags that are closed. The keyboard
 // always stays with the text; the list only gets the keys it needs while it is open.
@@ -56,6 +58,8 @@ public:
     // `folderOf`: where a path that is no full path starts.
     AutoCompletion(DocumentTabs *tabs, const CompletionRules &rules, std::function<QString(const Document &)> folderOf, QWidget *window);
 
+    // The list and the box take the colors that its theme has for them.
+    void followTheme(TextStyler *styler);
     const CompletionRules &rules() const { return m_rules; }
     void setRules(const CompletionRules &rules);
     // False for a command of another part of the program.

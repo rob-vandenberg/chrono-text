@@ -26,9 +26,10 @@ class QCheckBox;
 class QPushButton;
 
 // --- Version ------------------------------------------------------------
-// color_choice.h 0.1.61
+// color_choice.h 0.2.99
 
 // --- Version history ----------------------------------------------------
+// v0.2.99: A color that is in use while it is off isn't grey
 // v0.1.61: No tick box for a color that is always on
 // v0.1.58: Initial release
 
@@ -43,7 +44,8 @@ public:
     explicit ColorChoice(QWidget *parent = nullptr);
 
     // Without a color everything is grey; a color that can't be off has no tick box.
-    void show(const std::optional<QColor> &color, bool isOn, bool canBeOff);
+    // `isInUse`: switched off, it is still the color that shows in the program, so it isn't grey.
+    void show(const std::optional<QColor> &color, bool isOn, bool canBeOff, bool isInUse = false);
     const std::optional<QColor> &color() const { return m_color; }
     bool isOn() const;
     QCheckBox *box() const { return m_box; }
@@ -60,6 +62,7 @@ private:
     void showColor();
 
     std::optional<QColor> m_color;
+    bool m_isInUse = false;
     QString m_name;
     QCheckBox *m_box;
     QPushButton *m_button;

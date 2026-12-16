@@ -944,7 +944,7 @@ Open it?</source>
 <context>
     <name>MainWindow</name>
     <message>
-        <location filename="../src/main_window.cpp" line="+897"/>
+        <location filename="../src/main_window.cpp" line="+899"/>
         <source>Line %1 has no number. Nothing was sorted.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4048,7 +4048,7 @@ Open it?</source>
     <message>
         <location line="+1"/>
         <location filename="../src/settings_pages/printing_page.cpp" line="+49"/>
-        <location filename="../src/theme_editor/theme_page.cpp" line="+137"/>
+        <location filename="../src/theme_editor/theme_page.cpp" line="+141"/>
         <source>Size:</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5393,14 +5393,14 @@ Open it?</source>
     <message>
         <location line="+2"/>
         <location filename="../src/theme_editor/theme_page.cpp" line="+1"/>
-        <location line="+64"/>
+        <location line="+70"/>
         <source>Bold</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+1"/>
-        <location filename="../src/theme_editor/theme_page.cpp" line="-63"/>
-        <location line="+63"/>
+        <location filename="../src/theme_editor/theme_page.cpp" line="-69"/>
+        <location line="+69"/>
         <source>Italic</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5415,7 +5415,7 @@ Open it?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/theme_editor/theme_page.cpp" line="-68"/>
+        <location filename="../src/theme_editor/theme_page.cpp" line="-76"/>
         <source>Text color:</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5425,8 +5425,8 @@ Open it?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+5"/>
-        <location line="+63"/>
+        <location line="+7"/>
+        <location line="+69"/>
         <source>Underline</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5436,7 +5436,7 @@ Open it?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-71"/>
+        <location line="-79"/>
         <source>Click on what you want to change</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5446,7 +5446,17 @@ Open it?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+56"/>
+        <location line="+4"/>
+        <source>Edge:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Inside:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+59"/>
         <source>The values are those of &quot;One value for all styles&quot; in the list of parts above.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5471,7 +5481,7 @@ Open it?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+242"/>
+        <location line="+281"/>
         <source>%1 (not on this computer)</source>
         <translation type="unfinished"></translation>
     </message>
@@ -6551,7 +6561,7 @@ Open it?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/theme_editor/style_names.cpp" line="+41"/>
+        <location filename="../src/theme_editor/style_names.cpp" line="+42"/>
         <source>Your own tags, list %1</source>
         <translation type="unfinished"></translation>
     </message>
@@ -8356,6 +8366,46 @@ Open it?</source>
     </message>
     <message>
         <location line="+1"/>
+        <source>Bookmark sign</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Arrows at hidden lines</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Line below folded lines</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Auto-Completion list</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Auto-Completion list: chosen line</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Parameter box</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Parameter box: current parameter</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Text typed with an input method</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
         <source>Margin of the change history</source>
         <translation type="unfinished"></translation>
     </message>
@@ -8560,12 +8610,12 @@ Open it?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/theme_editor/theme_page.cpp" line="-340"/>
+        <location filename="../src/theme_editor/theme_page.cpp" line="-387"/>
         <source>Same as normal text</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+309"/>
+        <location line="+356"/>
         <source>This theme file is damaged: %1</source>
         <translation type="unfinished"></translation>
     </message>
@@ -10452,12 +10502,13 @@ Open it?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <location filename="../src/theme_editor/style_names.cpp" line="-46"/>
         <location filename="../src/theme_editor/style_names_p_to_z.cpp" line="+1"/>
         <source>Links</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location filename="../src/theme_editor/style_names_p_to_z.cpp" line="+2"/>
         <source>Code in the text</source>
         <translation type="unfinished"></translation>
     </message>
@@ -12759,7 +12810,7 @@ Keep this file in editor?</source>
 <context>
     <name>chrono_text::ParameterBox</name>
     <message>
-        <location filename="../src/completion/parameter_box.cpp" line="+94"/>
+        <location filename="../src/completion/parameter_box.cpp" line="+122"/>
         <source>%1 of %2</source>
         <translation type="unfinished"></translation>
     </message>
@@ -13208,7 +13259,7 @@ The settings of now would replace those in the folder.</source>
 <context>
     <name>chrono_text::TextLinks</name>
     <message>
-        <location filename="../src/highlights/text_links.cpp" line="+208"/>
+        <location filename="../src/highlights/text_links.cpp" line="+216"/>
         <source>The link can&apos;t be opened: &quot;%1&quot;.</source>
         <translation type="unfinished"></translation>
     </message>

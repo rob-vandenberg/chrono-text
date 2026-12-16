@@ -27,9 +27,10 @@
 class QSettings;
 
 // --- Version ------------------------------------------------------------
-// edited_theme.h 0.1.62
+// edited_theme.h 0.2.99
 
 // --- Version history ----------------------------------------------------
+// v0.2.99: Parts that a theme file doesn't have yet
 // v0.1.62: Rename
 // v0.1.61: The user's own themes
 // v0.1.60: Initial release
@@ -71,6 +72,7 @@ public:
     const ThemeStyle *style(const ThemePart &part);
     // When the colors of the normal text change, the styles of every language that had the same color when the theme was opened
     // or saved change along, unless the user gave them another one since.
+    // A part of our own (own_parts.h) comes into the theme with its first color, and goes again when it has none left.
     void change(const ThemePart &part, const std::function<void(ThemeStyle &)> &one);
     const AllStyles &allStyles() const;
     void setAllStyles(const AllStyles &styles);

@@ -16,13 +16,18 @@
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 #include "application_setup.h"
+#include "completion/auto_completion.h"
+#include "completion/completion_list.h"
+#include "completion/parameter_box.h"
 #include "documents/derived_styles.h"
 #include "documents/file_commands.h"
 #include "documents/document.h"
 #include "documents/document_tabs.h"
+#include "documents/own_parts.h"
 #include "documents/text_styler.h"
 #include "documents/theme_file.h"
 #include "documents/theme_folder.h"
+#include "highlights/text_links.h"
 #include "main_window.h"
 #include "marks/mark_commands.h"
 #include "marks/text_marks.h"
@@ -49,6 +54,7 @@
 #include <QMessageBox>
 #include <QPushButton>
 #include <QScrollBar>
+#include <QListView>
 #include <QListWidget>
 #include <QSettings>
 #include <QTemporaryDir>
@@ -61,9 +67,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_theme_editor.cpp 0.2.98
+// test_theme_editor.cpp 0.2.99
 
 // --- Version history ----------------------------------------------------
+// v0.2.99: The parts that only our themes have
 // v0.2.98: Braces and the marks can be changed
 // v0.2.82: The tab colors work
 // v0.2.72: The list of search results
@@ -99,6 +106,9 @@ private slots:
     void aFailedWriteLosesNothing();
     void okAndApply();
     void offTakesTheColorOfNormalText();
+    void ourOwnPartsKeepTheirLook();
+    void ourOwnPartsShowAtOnce();
+    void ourOwnPartsInTheFile();
     void bracesAndMarksShowAtOnce();
     void aNamedColorCannotBeOff();
     void theColorWindow();
@@ -418,6 +428,113 @@ void TestThemeEditor::aChangeShowsAtOnceAndCancelTakesItBack()
     m_preferences->openThemeEditor();
     window()->cancelButton()->click();
     QTRY_VERIFY(window() == nullptr);
+}
+
+void TestThemeEditor::ourOwnPartsKeepTheirLook()
+{
+    window()->showLanguage({});
+    const QPalette colors = QGuiApplication::palette();
+    struct Look {
+        const char *part;
+        QColor text;
+        std::optional<QColor> background;
+    };
+    const TextTheme theme = text_themes::load("stylers.xml");
+    const std::vector<Look> looks{
+        {"Bookmark sign", QColor(0x1F, 0x5F, 0x9F), QColor(0x4A, 0x90, 0xD9)},
+        {"Arrows at hidden lines", theme.textOf("Fold"), {}},
+        {"Line below folded lines", theme.normalText(), {}},
+        {"Links", theme.normalText(), {}},
+        {"Auto-Completion list", colors.color(QPalette::Text), colors.color(QPalette::Base)},
+        {"Auto-Completion list: chosen line", colors.color(QPalette::HighlightedText), colors.color(QPalette::Highlight)},
+        {"Parameter box", colors.color(QPalette::WindowText), colors.color(QPalette::Window)},
+        {"Parameter box: current parameter", colors.color(QPalette::WindowText), {}},
+        {"Text typed with an input method", QColor(Qt::blue), {}},
+    };
+    for (const Look &look : looks) {
+        choose(look.part);
+        const bool isSign = QString(look.part) == "Bookmark sign";
+        ColorChoice *text = isSign ? page()->edgeColor() : page()->textColor();
+        ColorChoice *background = isSign ? page()->insideColor() : page()->backgroundColor();
+        QVERIFY2(text->color() == look.text, look.part);
+        QVERIFY2(text->isVisibleTo(page()) && !text->isOn(), look.part);
+        QVERIFY2(background->isVisibleTo(page()) == look.background.has_value(), look.part);
+        if (look.background)
+            QVERIFY2(background->color() == *look.background && !background->isOn(), look.part);
+        for (const QWidget *each : std::initializer_list<QWidget *>{isSign ? page()->textColor() : page()->edgeColor(), page()->fontList(), page()->sizeList(), page()->boldBox(), page()->partNote()})
+            QVERIFY2(!each->isVisibleTo(page()), look.part);
+    }
+    QVERIFY(!window()->hasChanges());
+}
+
+void TestThemeEditor::ourOwnPartsShowAtOnce()
+{
+    window()->showLanguage({});
+    const auto take = [this](const QString &part, ColorChoice *choice, const QColor &color) {
+        choose(part);
+        choice->box()->click();
+        choose(choice, color);
+    };
+    m_window->documentTabs()->current()->setTextFromFile("http://a.b/c\n");
+    m_window->actionFor(Command::CloneToOtherView)->trigger();  // both areas
+    take("Line below folded lines", page()->textColor(), Qt::red);
+    QCOMPARE(static_cast<int>(area()->send(SCI_GETELEMENTCOLOUR, SC_ELEMENT_FOLD_LINE)) & 0xFFFFFF, red);
+    for (const int each : {0, 1})
+        QCOMPARE(static_cast<int>(m_window->documentTabs()->textAreaIn(each)->send(SCI_GETELEMENTCOLOUR, SC_ELEMENT_FOLD_LINE)) & 0xFFFFFF, red);
+    take("Text typed with an input method", page()->textColor(), Qt::red);
+    for (int indicator = INDICATOR_IME; indicator <= INDICATOR_IME_MAX; ++indicator)
+        QCOMPARE(styled(SCI_INDICGETFORE, indicator), red);
+    QCOMPARE(styled(SCI_INDICGETSTYLE, TextLinks::letterIndicator), INDIC_HIDDEN);
+    take("Links", page()->textColor(), Qt::red);
+    QTRY_COMPARE(styled(SCI_INDICGETFORE, TextLinks::lineIndicator), red);
+    QCOMPARE(styled(SCI_INDICGETSTYLE, TextLinks::letterIndicator), INDIC_TEXTFORE);
+    QCOMPARE(styled(SCI_INDICGETFORE, TextLinks::letterIndicator), red);
+    page()->textColor()->box()->click();
+    QTRY_COMPARE(styled(SCI_INDICGETSTYLE, TextLinks::letterIndicator), INDIC_HIDDEN);
+    take("Auto-Completion list", page()->backgroundColor(), Qt::red);
+    take("Auto-Completion list: chosen line", page()->textColor(), Qt::green);
+    const QWidget *list = m_window->autoCompletion()->list()->findChild<QListView *>();
+    QCOMPARE(list->palette().color(QPalette::Base), QColor(Qt::red));
+    QCOMPARE(list->palette().color(QPalette::HighlightedText), QColor(Qt::green));
+    QCOMPARE(list->palette().color(QPalette::Text), QGuiApplication::palette().color(QPalette::Text));
+    take("Parameter box", page()->backgroundColor(), Qt::red);
+    QCOMPARE(m_window->autoCompletion()->box()->palette().color(QPalette::Window), QColor(Qt::red));
+    QCOMPARE(m_window->autoCompletion()->box()->palette().color(QPalette::WindowText), QGuiApplication::palette().color(QPalette::WindowText));
+}
+
+void TestThemeEditor::ourOwnPartsInTheFile()
+{
+    const QByteArray shipped = read(":/data/themes/stylers.xml");
+    window()->showLanguage({});
+    choose("Bookmark sign");
+    page()->edgeColor()->box()->click();
+    QVERIFY(window()->hasChanges());
+    page()->edgeColor()->box()->click();
+    QVERIFY(!window()->hasChanges());  // the part is gone again
+    page()->edgeColor()->box()->click();
+    choose(page()->edgeColor(), Qt::red);
+    window()->applyButton()->click();
+    const QByteArray own = read(folder() + "stylers.xml");
+    // One line more, and all others as they were.
+    QByteArray line;
+    QList<QByteArray> lines = own.split('\n');
+    for (qsizetype index = 0; index < lines.size(); ++index) {
+        if (lines[index].contains("Bookmark sign"))
+            line = lines.takeAt(index--);
+    }
+    QCOMPARE(lines.join('\n'), shipped);
+    QVERIFY2(line.contains("<WidgetStyle name=\"Bookmark sign\" styleID=\"0\" fgColor=\"FF0000\""), line.constData());
+    QVERIFY2(!line.contains("bgColor"), line.constData());  // only what the user chose
+    const TextTheme saved = text_themes::load("stylers.xml");
+    QCOMPARE(own_parts::text(saved, own_parts::bookmarkSign), QColor(Qt::red));
+    QCOMPARE(own_parts::background(saved, own_parts::bookmarkSign), QColor(0x4A, 0x90, 0xD9));
+    QCOMPARE(own_parts::text(saved, own_parts::hiddenArrows), saved.textOf("Fold"));
+    // A saved one switched off looks as before it was there.
+    page()->edgeColor()->box()->click();
+    QCOMPARE(page()->edgeColor()->color(), QColor(0x1F, 0x5F, 0x9F));
+    window()->applyButton()->click();
+    QCOMPARE(own_parts::text(text_themes::load("stylers.xml"), own_parts::bookmarkSign), QColor(0x1F, 0x5F, 0x9F));
+    QVERIFY(!window()->hasChanges());
 }
 
 void TestThemeEditor::savingMakesACopy()
@@ -1201,7 +1318,7 @@ void TestThemeEditor::whatComesLaterIsGrey()
     const auto isEnabled = [parts](const QString &text) {
         return parts->model()->flags(parts->model()->index(parts->findText(text, Qt::MatchExactly), 0)).testFlag(Qt::ItemIsEnabled);
     };
-    QCOMPARE(parts->count(), 54);  // with the line
+    QCOMPARE(parts->count(), 63);  // with the line
     QVERIFY(isEnabled("Normal text"));
     for (const char *part : {"Matching braces", "Braces without a match", "Marked search results", "Mark 1", "Mark 2", "Mark 3", "Mark 4", "Mark 5"})
         QVERIFY2(isEnabled(part), part);

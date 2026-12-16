@@ -1,10 +1,11 @@
 cmake_minimum_required(VERSION 3.16)
-project(chrono-text VERSION 0.2.98 LANGUAGES CXX)
+project(chrono-text VERSION 0.2.99 LANGUAGES CXX)
 
 # --- Version ------------------------------------------------------------
-# CMakeLists.txt 0.2.98
+# CMakeLists.txt 0.2.99
 
 # --- Version history ----------------------------------------------------
+# v0.2.99: Parts of the text area that only our themes have
 # v0.2.98: The colors of normal text where a theme has none, and pages that are never too wide
 # v0.2.97: Export and Import in files for the settings, the shortcuts and the themes
 # v0.2.96: Keyboard Shortcuts is a window of its own
@@ -215,6 +216,7 @@ add_library(chrono_text_core STATIC
     src/documents/large_files.cpp
     src/documents/old_version.cpp
     src/documents/derived_styles.cpp
+    src/documents/own_parts.cpp
     src/documents/text_theme.cpp
     src/character_panel/character_list.cpp
     src/character_panel/character_panel.cpp

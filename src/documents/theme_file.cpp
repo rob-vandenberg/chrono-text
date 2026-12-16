@@ -23,9 +23,10 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// theme_file.cpp 0.1.65
+// theme_file.cpp 0.2.99
 
 // --- Version history ----------------------------------------------------
+// v0.2.99: Writes global styles that the file doesn't have yet
 // v0.1.65: A language that the file doesn't have is added to it
 // v0.1.58: Initial release
 
@@ -92,6 +93,20 @@ void collect(std::map<Key, Values> &changes, const QString &language, const std:
     }
 }
 
+// Puts whole lines before the tag at `place`.
+bool insertLines(QByteArray &text, qsizetype place, QByteArray lines)
+{
+    if (place < 0)
+        return false;
+    // Before the spaces of that line.
+    while (place > 0 && (text[place - 1] == ' ' || text[place - 1] == '\t'))
+        --place;
+    if (place > 0 && text[place - 1] != '\n')
+        lines.prepend(text.contains("\r\n") ? "\r\n" : "\n");
+    text.insert(place, lines);
+    return true;
+}
+
 // A whole language, as the theme files have it.
 QByteArray written(const LexerTheme &lexer, const QByteArray &lineEnd)
 {
@@ -113,6 +128,29 @@ QByteArray written(const LexerTheme &lexer, const QByteArray &lineEnd)
     return result + "        </LexerType>" + lineEnd;
 }
 
+// Puts global styles, which have colours alone, behind the last one of the file.
+bool addGlobals(QByteArray &text, const std::vector<ThemeStyle> &added)
+{
+    const QByteArray lineEnd = text.contains("\r\n") ? "\r\n" : "\n";
+    QByteArray styles;
+    for (const ThemeStyle &style : added) {
+        styles += "        <WidgetStyle name=\"" + written(style.name) + "\" styleID=\"" + QByteArray::number(style.id) + '"';
+        if (style.writtenForeground)
+            styles += " fgColor=\"" + written(style.writtenForeground) + '"';
+        if (style.writtenBackground)
+            styles += " bgColor=\"" + written(style.writtenBackground) + '"';
+        if (style.countedColours != 3)
+            styles += " colorStyle=\"" + QByteArray::number(style.countedColours) + '"';
+        styles += " />" + lineEnd;
+    }
+    qsizetype place = text.lastIndexOf("</GlobalStyles");
+    if (place < 0) {  // a theme with languages alone
+        place = text.lastIndexOf("</");
+        styles = "    <GlobalStyles>" + lineEnd + styles + "    </GlobalStyles>" + lineEnd;
+    }
+    return insertLines(text, place, styles);
+}
+
 // Puts the languages behind the last one of the file.
 bool addLanguages(QByteArray &text, const std::vector<const LexerTheme *> &added)
 {
@@ -125,15 +163,7 @@ bool addLanguages(QByteArray &text, const std::vector<const LexerTheme *> &added
         place = text.indexOf("<GlobalStyles");
         languages = "    <LexerStyles>" + lineEnd + languages + "    </LexerStyles>" + lineEnd;
     }
-    if (place < 0)
-        return false;
-    // Before the spaces of that line.
-    while (place > 0 && (text[place - 1] == ' ' || text[place - 1] == '\t'))
-        --place;
-    if (place > 0 && text[place - 1] != '\n')
-        languages.prepend(lineEnd);
-    text.insert(place, languages);
-    return true;
+    return insertLines(text, place, languages);
 }
 
 // The attributes of the tag whose name ends at `at`, which comes to stand on its ">" or "/>".
@@ -287,6 +317,9 @@ std::optional<QByteArray> changed(const QByteArray &text, const TextTheme &from,
     result += QByteArrayView(text).sliced(copied);
     if (!added.empty() && !addLanguages(result, added))
         return std::nullopt;
+    const std::vector<ThemeStyle> addedGlobals(to.globals.begin() + static_cast<std::ptrdiff_t>(std::min(from.globals.size(), to.globals.size())), to.globals.end());
+    if (!addedGlobals.empty() && !addGlobals(result, addedGlobals))
+        return std::nullopt;
 
     const std::optional<TextTheme> read = text_themes::parse(result);
     if (!read)
@@ -294,6 +327,11 @@ std::optional<QByteArray> changed(const QByteArray &text, const TextTheme &from,
     for (const LexerTheme *lexer : added) {
         const LexerTheme *there = read->lexer(lexer->name);
         if (there == nullptr || there->styles != lexer->styles)
+            return std::nullopt;
+    }
+    for (const ThemeStyle &style : addedGlobals) {
+        const ThemeStyle *there = read->global(style.name);
+        if (there == nullptr || *there != style)
             return std::nullopt;
     }
     for (const auto &[key, values] : changes) {

@@ -481,3 +481,7 @@ Export and Import in the File menu. The settings, the shortcuts with the custom 
 ## 0.2.98 (16 December 2026)
 
 A part of the text area without a color of its own has the color of normal text. Before, the line numbers got a gray of the desktop, and the fold signs and the marks of changed lines kept the color of the theme before. The braces, the five marks and the marked search results can be changed in the Theme Editor. Localization has only Date, Time and the two separators of numbers. No page of the settings windows gets a scroll bar at the bottom any more, also with a wider font or longer words. Window has Toolbar and menus first.
+
+## 0.2.99 (16 December 2026)
+
+Nine parts that no theme had a color for are in the Theme Editor: the bookmark sign, the arrows at hidden lines, the line below folded lines, links, the Auto-Completion list and its chosen line, the box with the parameters and its current parameter, and text typed with an input method. A theme that doesn't have them looks as before, and only a color that the user chooses comes into the theme file.

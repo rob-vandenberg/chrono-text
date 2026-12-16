@@ -17,18 +17,21 @@
 
 #pragma once
 
+#include <QColor>
 #include <QFrame>
 #include <QRect>
 #include <QString>
 
+#include <optional>
 #include <vector>
 
 class QListView;
 
 // --- Version ------------------------------------------------------------
-// completion_list.h 0.2.79
+// completion_list.h 0.2.99
 
 // --- Version history ----------------------------------------------------
+// v0.2.99: The colors of the theme
 // v0.2.79: Initial release
 
 namespace chrono_text {
@@ -50,6 +53,14 @@ class CompletionList : public QFrame
 public:
     explicit CompletionList(QWidget *window);
 
+    // The colours of the window, and those that the theme has: an empty one stays that of the window.
+    struct Colors {
+        std::optional<QColor> text;
+        std::optional<QColor> background;
+        std::optional<QColor> chosenText;
+        std::optional<QColor> chosenBackground;
+    };
+    void setColors(const Colors &colors);
     void showAll(std::vector<Suggestion> suggestions, int chosen);
     // Below `line`, the line of the caret in the window, or above it where there is more room. `taken`: what it may not cover, and can be empty.
     void placeAt(const QRect &line, const QRect &taken);
@@ -67,6 +78,7 @@ private:
     std::vector<Suggestion> m_suggestions;
     Rows *m_rows;
     QListView *m_view;
+    Colors m_colors;
     bool m_isNew = false;  // not placed yet
 };
 

@@ -22,14 +22,16 @@
 
 #include <QGridLayout>
 #include <QLabel>
+#include <QPalette>
 #include <QToolButton>
 
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// parameter_box.cpp 0.2.79
+// parameter_box.cpp 0.2.99
 
 // --- Version history ----------------------------------------------------
+// v0.2.99: The colors of the theme
 // v0.2.79: Initial release
 
 namespace chrono_text {
@@ -73,6 +75,31 @@ ParameterBox::ParameterBox(QWidget *window)
     hide();
 }
 
+void ParameterBox::setColors(const std::optional<QColor> &text, const std::optional<QColor> &background, const std::optional<QColor> &parameter)
+{
+    QPalette palette;
+    if (text) {
+        for (const QPalette::ColorRole role : {QPalette::WindowText, QPalette::ButtonText})
+            palette.setColor(role, *text);
+    }
+    if (background) {
+        for (const QPalette::ColorRole role : {QPalette::Window, QPalette::Button})
+            palette.setColor(role, *background);
+    }
+    setPalette(palette);
+    m_parameterColor = parameter;
+    showCall();
+}
+
+void ParameterBox::showCall()
+{
+    // The only bold text is the present parameter.
+    QString call = m_form;
+    if (m_parameterColor)
+        call.replace(QLatin1String("<b>"), QStringLiteral("<b style=\"color:%1\">").arg(m_parameterColor->name()));
+    m_call->setText(call);
+}
+
 void ParameterBox::showForm(const KnownWord &function, const KnownWords &words, int form, int parameter)
 {
     const FunctionForm &shown = function.forms[static_cast<std::size_t>(form)];
@@ -85,8 +112,9 @@ void ParameterBox::showForm(const KnownWord &function, const KnownWords &words, 
         parameters += isPresent ? QStringLiteral("<b>%1</b>").arg(name) : name;
     }
     const QString result = shown.result.isEmpty() ? QString() : shown.result.toHtmlEscaped() + u' ';
-    m_call->setText(result + function.name.toHtmlEscaped() + QString(words.start).toHtmlEscaped() + parameters.join(QString(words.separator).toHtmlEscaped() + u' ')
-                    + QString(words.stop).toHtmlEscaped());
+    m_form = result + function.name.toHtmlEscaped() + QString(words.start).toHtmlEscaped() + parameters.join(QString(words.separator).toHtmlEscaped() + u' ')
+                    + QString(words.stop).toHtmlEscaped();
+    showCall();
     constexpr qsizetype longest = 1500;  // characters of an explanation
     m_description->setText(shown.description.size() > longest ? shown.description.left(longest) + QStringLiteral("...") : shown.description.trimmed());
     m_description->setVisible(!shown.description.isEmpty());
@@ -98,7 +126,7 @@ void ParameterBox::showForm(const KnownWord &function, const KnownWords &words, 
 
 QString ParameterBox::text() const
 {
-    return m_call->text();
+    return m_form;
 }
 
 void ParameterBox::placeAt(const QRect &line)

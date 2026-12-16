@@ -19,15 +19,19 @@
 
 #include "completion/known_words.h"
 
+#include <QColor>
 #include <QFrame>
+
+#include <optional>
 
 class QLabel;
 class QToolButton;
 
 // --- Version ------------------------------------------------------------
-// parameter_box.h 0.2.79
+// parameter_box.h 0.2.99
 
 // --- Version history ----------------------------------------------------
+// v0.2.99: The colors of the theme
 // v0.2.79: Initial release
 
 namespace chrono_text {
@@ -40,6 +44,8 @@ class ParameterBox : public QFrame
 public:
     explicit ParameterBox(QWidget *window);
 
+    // An empty colour stays that of the window; the present parameter then has that of the other text.
+    void setColors(const std::optional<QColor> &text, const std::optional<QColor> &background, const std::optional<QColor> &parameter);
     void showForm(const KnownWord &function, const KnownWords &words, int form, int parameter);
     // Above `line`, the line of the caret in the window, or below it where there is no room above.
     void placeAt(const QRect &line);
@@ -49,6 +55,10 @@ signals:
     void otherFormAsked(int step);
 
 private:
+    void showCall();
+
+    QString m_form;  // as HTML, without colours
+    std::optional<QColor> m_parameterColor;
     QLabel *m_count;
     QLabel *m_call;
     QLabel *m_description;
