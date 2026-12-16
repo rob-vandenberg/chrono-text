@@ -39,9 +39,10 @@
 #include <functional>
 
 // --- Version ------------------------------------------------------------
-// document_status_bar.cpp 0.2.81
+// document_status_bar.cpp 0.2.83
 
 // --- Version history ----------------------------------------------------
+// v0.2.83: Documents with two text areas
 // v0.2.81: setAllowed(), for the modes without it
 // v0.2.69: A click on the position asks for Go to...
 // v0.1.66: Import and Export
@@ -224,9 +225,10 @@ void DocumentStatusBar::showLanguage()
 
 void DocumentStatusBar::follow(Document *document)
 {
-    if (m_document != nullptr)
-        disconnect(m_document->textArea(), nullptr, this, nullptr);
+    if (m_area != nullptr)
+        disconnect(m_area, nullptr, this, nullptr);
     m_document = document;
+    m_area = document == nullptr ? nullptr : document->textArea();
     if (document == nullptr)
         return;
     ScintillaEditBase *area = document->textArea();

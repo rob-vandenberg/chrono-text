@@ -26,15 +26,16 @@
 #include <QWidget>
 
 #include <array>
+#include <functional>
 #include <vector>
 
-class QSplitter;
-class QStackedWidget;
+class ScintillaEditBase;
 
 // --- Version ------------------------------------------------------------
-// document_tabs.h 0.2.82
+// document_tabs.h 0.2.83
 
 // --- Version history ----------------------------------------------------
+// v0.2.83: Two areas of tabs; one area is TabArea
 // v0.2.82: Rows, a column and no tabs; colors, the menu of a tab, and what moves them
 // v0.2.81: setTabBarShown(), for the modes with only the text
 // v0.1.67: The dot for pending changes; only the active tab has room for its buttons
@@ -47,41 +48,83 @@ class QStackedWidget;
 
 namespace chrono_text {
 
+class AreaSplitter;
 class DocumentTabBar;
+class TabArea;
 class TabBoard;
 
-// The open documents: one tab each, above the text of the current one. It owns the documents.
+// The open documents, in one area of tabs or in two beside each other. It owns the documents. A document can have a tab in both areas: then it has
+// two text areas with the same text. The commands work on the area in use, the one that had the focus last.
 class DocumentTabs : public QWidget
 {
     Q_OBJECT
 
 public:
+    enum class Which { InUse, Other };
+
     explicit DocumentTabs(QWidget *parent = nullptr);
     ~DocumentTabs() override;
 
     // A new document with its text area, not yet shown in a tab.
     Document *createDocument();
-    // Shows the document in a new tab at the end of the row.
-    void append(Document *document);
-    // Closes the document's tab and deletes it; when it was current, the tab to its right becomes current, or else
+    // Shows the document in a new tab at the end of the row of the area in use, or of this one: 0 the first, 1 the second.
+    void append(Document *document, int area = -1);
+    // Closes the document's tabs and deletes it; when it was current, the tab to its right becomes current, or else
     // the one to its left.
     void remove(Document *document);
 
-    // In the order of the tabs, left to right.
+    // Every open document once: those of the first area, in the order of its tabs, then those that are only in the second.
     std::vector<Document *> documents() const;
+    // Those with a tab in an area, in the order of its tabs.
+    std::vector<Document *> documentsIn(int area) const;
+    // Those of the area in use.
+    std::vector<Document *> documentsHere() const { return documentsIn(m_inUse); }
     Document *current() const;
-    void setCurrent(Document *document);
+    Document *currentIn(int area) const;
+    // Without an area: that in use when the document has a tab there, else the other one, which is in use then.
+    void setCurrent(Document *document, int area = -1);
     int count() const;
+
+    // Whether there are two areas.
+    bool isSplit() const;
+    int areaInUse() const { return m_inUse; }
+    void useArea(int area);
+    // The text area that shows in an area; null when there is none.
+    ScintillaEditBase *textArea(Which which) const;
+    ScintillaEditBase *textAreaIn(int area) const;
+    // That of a document; null when it has no tab there.
+    ScintillaEditBase *textAreaOf(const Document *document, int area) const;
+    bool isCloned(const Document *document) const;
+    // The last tab of the first area can't go away.
+    bool mayMove() const;
+    // The current tab goes to the other area, or is there too.
+    void moveToOther();
+    void cloneToOther();
+    // The document gets a tab in the area that doesn't have it yet; the area in use stays.
+    void addClone(Document *document, int index = -1);
+    // Closes one tab of a document that has two. Without an area: that in use.
+    void closeClone(Document *document, int area = -1);
+
+    // How the areas stand: each turn is a quarter to the right, from the first at the left of the second.
+    int turn() const { return m_turn; }
+    void setTurn(int turn);
+    // The part of the room that the first area has.
+    double share() const { return m_share; }
+    void setShare(double share);
+    // Only the area in use shows.
+    void setAlone(bool isAlone);
+
+    // Those of the area in use.
     DocumentTabBar *tabBar() const;
+    // The tabs in several rows or in a column; hidden while they are in one row.
+    TabBoard *tabBoard() const;
     const TabSettings &settings() const { return m_settings; }
     void setSettings(const TabSettings &settings);
     void setTabBarShown(bool isShown);
-    // The tabs in several rows or in a column; hidden while they are in one row.
-    TabBoard *tabBoard() const { return m_board; }
     // At 100% scaling.
-    int columnWidth() const { return m_columnWidth; }
+    int columnWidth() const;
     void setColumnWidth(int width);
-    // Moves the tab to another place in the order.
+    // Moves the tab to another place in the order of the area in use.
     void move(Document *document, int index);
     void setColors(const std::array<QColor, Document::tabColors> &colors);
     // What stands in front of a document's name: the dot, the icon of its state, or nothing.
@@ -90,47 +133,46 @@ public:
     void setBorder(int pixels);
 
 signals:
-    // A document's tab was added.
+    // A document got a text area, which is its textArea() now: the first one before its tab is there, and one more when it is cloned.
     void documentAdded(chrono_text::Document *document);
+    // Another document is current, or another text area: the same document can be in both areas.
     void currentChanged(chrono_text::Document *document);
-    // The name, path, pin or unsaved state of a document changed.
+    // The area that isn't in use came, went or shows another text.
+    void otherChanged();
+    // The name, path, pin, color or unsaved state of a document changed.
     void documentChanged(chrono_text::Document *document);
     // A tab was added, removed or moved.
     void arrangementChanged();
-    // The tab's close button was clicked, or the tab double-clicked where that closes it.
+    // The tab's close button was clicked, or the tab double-clicked where that closes it. It is the only tab of the document.
     void closeRequested(chrono_text::Document *document);
     // Beside the tabs was double-clicked.
     void newRequested();
     // Right click or the menu key on a tab, which is the current one now.
     void menuAsked(const QPoint &place);
-    // The mouse points at another tab, at this place on the screen; null for none.
-    void pointedAt(chrono_text::Document *document, const QRect &place);
+    // The mouse points at another tab than the active one, at this place on the screen; null for none.
+    void pointedAt(chrono_text::Document *document, ScintillaEditBase *textArea, const QRect &place);
     void columnWidthChanged();
+    // The user changed how the areas stand.
+    void splitChanged();
 
 protected:
-    // A switch between light and dark shows every tab's icons of the new mode.
-    void changeEvent(QEvent *event) override;
-    bool eventFilter(QObject *watched, QEvent *event) override;
     void resizeEvent(QResizeEvent *event) override;
 
 private:
-    int indexOf(const Document *document) const;
-    Document *documentAt(int index) const;
-    void showState(Document *document);
-    void showStates();
+    // Runs a change of the tabs as one: what it means for the tab in use is told once, after it.
+    void change(const std::function<void()> &run);
     void arrange();
-    QColor colorOf(int index) const;
-    void showDot(int index, bool isShown);
-    void showButtons();
-    void showButtons(int index);
+    void showInUse();
+    void take(Document *document, int from, int index);
+    int areaOf(const TabArea *area) const { return area == m_areas[0] ? 0 : 1; }
 
-    DocumentTabBar *m_tabBar;
-    TabBoard *m_board;
-    QSplitter *m_splitter;  // the column of tabs and the text
-    QStackedWidget *m_stack;
-    std::array<QColor, Document::tabColors> m_colors;
-    bool m_isShown = true;
-    int m_columnWidth = 200;
+    AreaSplitter *m_splitter;
+    std::array<TabArea *, 2> m_areas;  // the first one, which always has a tab, and the second
+    int m_inUse = 0;
+    int m_turn = 0;
+    double m_share = 0.5;
+    bool m_isAlone = false;
+    bool m_isQuiet = false;
     TabSettings m_settings;
 };
 

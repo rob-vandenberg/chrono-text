@@ -27,9 +27,10 @@
 #include <functional>
 
 // --- Version ------------------------------------------------------------
-// document_tab_bar.h 0.2.82
+// document_tab_bar.h 0.2.83
 
 // --- Version history ----------------------------------------------------
+// v0.2.83: Whether its area is in use, and a tab dragged away
 // v0.2.82: Colors, large tabs, a menu, a middle click and what is under the mouse; what a tab looks like, for the board
 // v0.1.67: Nothing follows the mouse any more; the second click of a double click on a tab that got its buttons
 // v0.1.54: The tab under the mouse; a double click closes a tab; the bar and the colour of the others can be off
@@ -54,6 +55,12 @@ public:
     // Shift+F10; for the menu key Qt sends the event of a menu itself.
     static bool isMenuKey(const QKeyEvent &key);
     void rememberPress(int index, const QMouseEvent *event);
+    // Not: the bar on the active tab is gray.
+    void setIsInUse(bool isInUse);
+    // Whether a tab may be let go at a place on the screen that is not on these tabs: the mouse shows it.
+    void setTakesDrop(std::function<bool(const QPoint &place)> takesDrop);
+    // While a tab is dragged.
+    void showDrop(QWidget *shown, const QPoint &place) const;
     // The color of each tab; an invalid one is none.
     void setColors(std::function<QColor(int index)> colorOf);
 
@@ -68,6 +75,10 @@ public:
     void drawOver(QPainter &painter, const QRect &tab, int index, Qt::Edge barSide) const;
 
 signals:
+    // Any button, on a tab or beside the tabs.
+    void pressed();
+    // The tab was dragged away from these tabs, and let go there.
+    void letGo(int index, const QPoint &place);
     // Both clicks were on this tab.
     void tabDoubleClicked(int index);
     void tabMiddleClicked(int index);
@@ -84,6 +95,7 @@ protected:
     void mousePressEvent(QMouseEvent *event) override;
     void mouseDoubleClickEvent(QMouseEvent *event) override;
     void keyPressEvent(QKeyEvent *event) override;
+    void mouseMoveEvent(QMouseEvent *event) override;
     void mouseReleaseEvent(QMouseEvent *event) override;
     void contextMenuEvent(QContextMenuEvent *event) override;
     bool event(QEvent *event) override;
@@ -100,6 +112,9 @@ private:
     mutable int m_drawn = -1;  // the tab whose shape is drawn next
     int m_middle = -1;         // the tab the middle button went down on
     int m_pointed = -1;
+    bool m_isInUse = true;
+    bool m_isDragged = false;
+    std::function<bool(const QPoint &)> m_takesDrop;
 };
 
 } // namespace chrono_text

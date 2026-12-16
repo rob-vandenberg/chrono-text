@@ -31,9 +31,10 @@
 class ScintillaEditBase;
 
 // --- Version ------------------------------------------------------------
-// text_styler.h 0.1.66
+// text_styler.h 0.2.83
 
 // --- Version history ----------------------------------------------------
+// v0.2.83: Documents with two text areas
 // v0.1.66: Import and Export
 // v0.1.65: The font of MS-DOS Style
 // v0.1.63: The user's own keywords and extensions
@@ -132,6 +133,7 @@ private:
     // Shows a theme in every tab that looks different with it.
     void use(const TextTheme &theme);
     void style(Document *document);
+    void styleOther(ScintillaEditBase *textArea, const Document *document) const;
     void useOwnExtensions() const;
     void styleBackslash(const Document *document) const;
 

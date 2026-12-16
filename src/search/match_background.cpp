@@ -34,9 +34,10 @@
 #include <optional>
 
 // --- Version ------------------------------------------------------------
-// match_background.cpp 0.2.71
+// match_background.cpp 0.2.83
 
 // --- Version history ----------------------------------------------------
+// v0.2.83: The area of tabs that is not in use
 // v0.2.71: The same word elsewhere, matching tags and links
 // v0.2.69: The bar of Incremental Search has its own
 // v0.1.50: Regular expressions
@@ -71,9 +72,10 @@ QColor visible(const TextStyler &styler, const std::optional<QColor> &colour)
 
 } // namespace
 
-MatchBackground::MatchBackground(DocumentTabs *tabs, TextStyler *styler, QObject *parent, int ownIndicator, const QString &themePart)
+MatchBackground::MatchBackground(DocumentTabs *tabs, TextStyler *styler, QObject *parent, int ownIndicator, const QString &themePart, DocumentTabs::Which which)
     : QObject(parent)
     , m_tabs(tabs)
+    , m_which(which)
     , m_styler(styler)
     , m_indicator(ownIndicator)
     , m_themePart(themePart)
@@ -81,10 +83,14 @@ MatchBackground::MatchBackground(DocumentTabs *tabs, TextStyler *styler, QObject
     m_soon.setSingleShot(true);
     m_soon.setInterval(shortly);
     connect(&m_soon, &QTimer::timeout, this, &MatchBackground::update);
-    connect(m_tabs, &DocumentTabs::currentChanged, this, [this](Document *document) {
+    const auto followNow = [this] {
         if (!m_query.isEmpty())
-            follow(document == nullptr ? nullptr : document->textArea());
-    });
+            follow(m_tabs->textArea(m_which));
+    };
+    if (m_which == DocumentTabs::Which::InUse)
+        connect(m_tabs, &DocumentTabs::currentChanged, this, followNow);
+    else
+        connect(m_tabs, &DocumentTabs::otherChanged, this, followNow);
     connect(m_styler, &TextStyler::themeChanged, this, [this] {
         if (!m_query.isEmpty())
             m_soon.start();
@@ -98,7 +104,7 @@ void MatchBackground::show(const text_search::Query &query)
     if (query == m_query)
         return;
     m_query = query;
-    follow(m_query.isEmpty() || m_tabs->current() == nullptr ? nullptr : m_tabs->current()->textArea());
+    follow(m_query.isEmpty() ? nullptr : m_tabs->textArea(m_which));
 }
 
 QColor MatchBackground::colourIn(const TextStyler &styler, const QString &themePart)
@@ -118,6 +124,7 @@ void MatchBackground::follow(ScintillaEditBase *area)
     if (m_area != area) {
         clear();
         if (m_area != nullptr) {
+            m_area->send(SCI_INDICSETSTYLE, static_cast<Scintilla::uptr_t>(m_indicator), INDIC_HIDDEN);  // the other area can show the same text
             disconnect(m_area, nullptr, this, nullptr);
             m_area->removeEventFilter(this);
         }

@@ -26,9 +26,10 @@
 #include <Scintilla.h>
 
 // --- Version ------------------------------------------------------------
-// same_word.cpp 0.2.71
+// same_word.cpp 0.2.83
 
 // --- Version history ----------------------------------------------------
+// v0.2.83: The same word in the other area
 // v0.2.71: Initial release
 
 namespace chrono_text {
@@ -53,6 +54,7 @@ SameWord::SameWord(DocumentTabs *tabs, TextStyler *styler, std::function<SearchO
     , m_tabs(tabs)
     , m_findOptions(std::move(findOptions))
     , m_background(new MatchBackground(tabs, styler, this, indicator, QStringLiteral("Smart Highlighting")))
+    , m_other(new MatchBackground(tabs, styler, this, otherIndicator, QStringLiteral("Smart Highlighting"), DocumentTabs::Which::Other))
 {
     connect(m_tabs, &DocumentTabs::currentChanged, this, &SameWord::follow);
     follow();
@@ -91,6 +93,7 @@ void SameWord::update()
         }
     }
     m_background->show(query);
+    m_other->show(m_rules.sameWordIsInOther ? query : text_search::Query());
 }
 
 } // namespace chrono_text

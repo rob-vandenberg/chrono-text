@@ -27,14 +27,16 @@
 
 #include <array>
 
+class ScintillaEditBase;
 class QMenu;
 class QSettings;
 class QStatusBar;
 
 // --- Version ------------------------------------------------------------
-// document_status_bar.h 0.2.81
+// document_status_bar.h 0.2.83
 
 // --- Version history ----------------------------------------------------
+// v0.2.83: Documents with two text areas
 // v0.2.81: setAllowed(), for the modes without it
 // v0.2.69: A click on the position asks for Go to...
 // v0.1.66: Import and Export
@@ -102,6 +104,7 @@ private:
 
     DocumentTabs *m_tabs;
     QPointer<Document> m_document;
+    QPointer<ScintillaEditBase> m_area;  // its text area that is followed
     StatusBarSections *m_sections;
     StatusBarMenu *m_boxes;
     QStatusBar *m_statusBar;

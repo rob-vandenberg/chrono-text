@@ -26,9 +26,10 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// tab_menu.cpp 0.2.82
+// tab_menu.cpp 0.2.83
 
 // --- Version history ----------------------------------------------------
+// v0.2.83: Two texts side by side
 // v0.2.82: Initial release
 
 namespace chrono_text {
@@ -78,8 +79,8 @@ const std::vector<Line> &lines()
         {1, Kind::Item, QT_TRANSLATE_NOOP("TabMenu", "Move to &Start"), Command::MoveTabToStart},
         {1, Kind::Item, QT_TRANSLATE_NOOP("TabMenu", "Move to &End"), Command::MoveTabToEnd},
         {1, Kind::Separator},
-        {1, Kind::Item, QT_TRANSLATE_NOOP("TabMenu", "Move to Other &View")},
-        {1, Kind::Item, QT_TRANSLATE_NOOP("TabMenu", "&Clone to Other View")},
+        {1, Kind::Item, QT_TRANSLATE_NOOP("TabMenu", "Move to Other &View"), Command::MoveToOtherView},
+        {1, Kind::Item, QT_TRANSLATE_NOOP("TabMenu", "&Clone to Other View"), Command::CloneToOtherView},
         {0, Kind::Submenu, QT_TRANSLATE_NOOP("TabMenu", "App&ly Color to Tab")},
         {1, Kind::Item, QT_TRANSLATE_NOOP("TabMenu", "Apply Color &1"), Command::TabColor1},
         {1, Kind::Item, QT_TRANSLATE_NOOP("TabMenu", "Apply Color &2"), Command::TabColor2},

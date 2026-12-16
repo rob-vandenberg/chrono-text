@@ -18,33 +18,25 @@
 
 #include "documents/document_tabs.h"
 
-#include "documents/document.h"
 #include "documents/document_tab_bar.h"
-#include "documents/pending_changes_dot.h"
 #include "settings/program_scale.h"
-#include "toolbar_icon.h"
+#include "tabs/area_splitter.h"
+#include "tabs/tab_area.h"
 
 #include <ScintillaEditBase.h>
-#include "tabs/tab_board.h"
-#include "tabs/tab_look.h"
 
-#include <QCoreApplication>
-#include <QEvent>
-#include <QHBoxLayout>
-#include <QMouseEvent>
-#include <QPainter>
-#include <QPixmap>
-#include <QSplitter>
-#include <QStackedWidget>
-#include <QToolButton>
+#include <QApplication>
+#include <QTimer>
 #include <QVBoxLayout>
 
 #include <algorithm>
+#include <utility>
 
 // --- Version ------------------------------------------------------------
-// document_tabs.cpp 0.2.82
+// document_tabs.cpp 0.2.83
 
 // --- Version history ----------------------------------------------------
+// v0.2.83: Two areas of tabs; one area is TabArea
 // v0.2.82: Rows, a column and no tabs; colors, the longest name, the pin of pinned tabs, and the menu of a tab
 // v0.2.81: An eye for a tab that follows its file; setTabBarShown()
 // v0.2.76: Comments, inserting, clipboard, On Selection, Paste Special and Read-Only
@@ -61,393 +53,400 @@
 
 namespace chrono_text {
 
-namespace {
-
-constexpr int tabIconPixels = 16;     // at 100%
-constexpr const char *pinButtonName = "pin";
-
-// Empty for no icon.
-QString stateIconName(const Document *document, bool isOther)
-{
-    const QString set = isOther ? QStringLiteral("tab-other-") : QStringLiteral("tab-");
-    if (document->isFollowing())
-        return QStringLiteral("tab-monitoring");
-    // Pending changes go before all else; in the first set they are the dot, and a saved file has no icon.
-    if (document->isUnsaved())
-        return isOther ? set + QStringLiteral("unsaved") : QString();
-    if (document->isReadOnly() || document->isReadOnlyOnDisk() || document->isUnreachable())
-        return set + QStringLiteral("read-only");
-    return isOther ? set + QStringLiteral("saved") : QString();
-}
-
-QToolButton *tabButton(QWidget *parent, const QString &objectName)
-{
-    auto *button = new QToolButton(parent);
-    button->setObjectName(objectName);
-    button->setAutoRaise(true);
-    button->setFocusPolicy(Qt::NoFocus);
-    return button;
-}
-
-} // namespace
-
 DocumentTabs::DocumentTabs(QWidget *parent)
     : QWidget(parent)
-    , m_tabBar(new DocumentTabBar(this))
-    , m_board(new TabBoard(m_tabBar, this))
-    , m_splitter(new QSplitter(this))
-    , m_stack(new QStackedWidget(m_splitter))
+    , m_splitter(new AreaSplitter(this))
+    , m_areas{new TabArea, new TabArea}
 {
     auto *layout = new QVBoxLayout(this);
     layout->setContentsMargins(0, 0, 0, 0);
-    layout->setSpacing(0);
-    layout->addWidget(m_tabBar);
-    layout->addWidget(m_splitter, 1);
-    m_board->hide();
+    layout->addWidget(m_splitter);
     m_splitter->setChildrenCollapsible(false);
+    for (TabArea *area : m_areas) {
+        m_splitter->addWidget(area);
+        m_splitter->setStretchFactor(m_splitter->indexOf(area), 1);
+        area->tabBar()->setTakesDrop([this, area](const QPoint &place) {
+            const TabArea *other = m_areas.at(static_cast<std::size_t>(1 - areaOf(area)));
+            return other->isVisible() && other->dropIndex(place) >= 0 && (area == m_areas[1] || area->count() > 1);
+        });
+        connect(area, &TabArea::currentChanged, this, [this, area](Document *document) {
+            if (m_isQuiet)
+                return;
+            if (areaOf(area) == m_inUse)
+                emit currentChanged(document);
+            else
+                emit otherChanged();
+        });
+        connect(area, &TabArea::used, this, [this, area] { useArea(areaOf(area)); });
+        connect(area, &TabArea::arrangementChanged, this, &DocumentTabs::arrangementChanged);
+        connect(area, &TabArea::closeRequested, this, [this, area](Document *document) {
+            if (isCloned(document))
+                closeClone(document, areaOf(area));
+            else
+                emit closeRequested(document);
+        });
+        connect(area, &TabArea::newRequested, this, &DocumentTabs::newRequested);
+        connect(area, &TabArea::menuAsked, this, &DocumentTabs::menuAsked);
+        connect(area, &TabArea::pointedAt, this, &DocumentTabs::pointedAt);
+        connect(area, &TabArea::columnWidthChanged, this, [this, area] {
+            m_areas.at(static_cast<std::size_t>(1 - areaOf(area)))->setColumnWidth(area->columnWidth());
+            emit columnWidthChanged();
+        });
+        // Once the tab bar is done with the mouse.
+        connect(area, &TabArea::letGo, this, [this, area](Document *document, const QPoint &place) {
+            const int from = areaOf(area);
+            const int index = m_areas.at(static_cast<std::size_t>(1 - from))->dropIndex(place);
+            if (index >= 0 && (from == 1 || area->count() > 1))
+                take(document, from, index);
+        }, Qt::QueuedConnection);
+    }
+    m_areas[1]->hide();
     connect(m_splitter, &QSplitter::splitterMoved, this, [this] {
-        constexpr int full = 100;
-        m_columnWidth = qRound(static_cast<double>(m_board->width()) * full / programScale());
-        emit columnWidthChanged();
+        m_share = m_splitter->shareOf(m_areas[0]);
+        emit splitChanged();
     });
-    m_tabBar->setColors([this](int index) { return colorOf(index); });
-    connect(m_tabBar, &DocumentTabBar::emptyDoubleClicked, this, &DocumentTabs::newRequested);
-    connect(m_tabBar, &DocumentTabBar::tabMiddleClicked, this, [this](int index) { emit closeRequested(documentAt(index)); });
-    connect(m_tabBar, &DocumentTabBar::menuAsked, this, [this](int index, const QPoint &place) {
-        m_tabBar->setCurrentIndex(index);
-        emit menuAsked(place);
+    connect(m_splitter, &AreaSplitter::equalAsked, this, [this] {
+        setShare(0.5);
+        emit splitChanged();
     });
-    connect(m_tabBar, &DocumentTabBar::pointedAt, this, [this](int index, const QRect &place) { emit pointedAt(documentAt(index), place); });
-    connect(m_tabBar, &QTabBar::currentChanged, this, [this](int index) {
-        Document *document = documentAt(index);
-        if (document == nullptr)
-            return;
-        m_stack->setCurrentWidget(document->textArea());
-        showButtons();
-        m_board->showCurrent();
-        emit currentChanged(document);
+    connect(m_splitter, &AreaSplitter::turnAsked, this, [this](int quarters) {
+        setTurn(m_turn + quarters);
+        emit splitChanged();
     });
-    connect(m_tabBar, &DocumentTabBar::tabDoubleClicked, this, [this](int index) {
-        if (m_settings.doubleClickCloses)
-            emit closeRequested(documentAt(index));
-    });
-    connect(m_tabBar, &QTabBar::tabMoved, this, &DocumentTabs::arrangementChanged);
-    whenScaled(m_tabBar, [this] {
-        m_tabBar->setIconSize(QSize(scaledSize(tabIconPixels), scaledSize(tabIconPixels)));
-        for (int index = 0; index < m_tabBar->count(); ++index)
-            showDot(index, false);  // the next one has the new size
-        m_tabBar->setSettings(m_settings);  // the larger text of large tabs
-        showStates();
-        arrange();
-    });
-}
-
-void DocumentTabs::setTabBarShown(bool isShown)
-{
-    m_isShown = isShown;
-    arrange();
-}
-
-// Where the tabs are: above the text in one row or more, at its left side, or nowhere.
-void DocumentTabs::arrange()
-{
-    const bool isShown = m_isShown && !m_settings.isHidden;
-    const bool isColumn = m_settings.isVertical;
-    const bool hasBoard = isColumn || m_settings.hasRows;
-    m_tabBar->setVisible(isShown && !hasBoard);
-    if (!isShown || !hasBoard) {
-        m_board->hide();
-        return;
-    }
-    constexpr int narrowest = 80;
-    if (isColumn) {
-        m_splitter->insertWidget(0, m_board);
-        m_board->setMinimumWidth(scaledSize(narrowest));
-    } else {
-        qobject_cast<QVBoxLayout *>(layout())->insertWidget(1, m_board);
-        m_board->setMinimumWidth(0);
-    }
-    m_board->show();
-    m_board->setShape(isColumn ? TabBoard::Shape::Column : TabBoard::Shape::Rows);
-    if (isColumn) {
-        const int width = scaledSize(m_columnWidth);
-        m_splitter->setStretchFactor(0, 0);
-        m_splitter->setStretchFactor(1, 1);
-        m_splitter->setSizes({width, std::max(1, m_splitter->width() - width - m_splitter->handleWidth())});
-    }
-}
-
-void DocumentTabs::setColumnWidth(int width)
-{
-    m_columnWidth = width;
-    arrange();
-}
-
-void DocumentTabs::resizeEvent(QResizeEvent *event)
-{
-    QWidget::resizeEvent(event);
-    m_board->placeTabs();  // the most rows there may be follow the height of the window
-}
-
-void DocumentTabs::move(Document *document, int index)
-{
-    const int from = indexOf(document);
-    if (from >= 0 && index >= 0 && index < m_tabBar->count() && index != from)
-        m_tabBar->moveTab(from, index);
-}
-
-void DocumentTabs::setColors(const std::array<QColor, Document::tabColors> &colors)
-{
-    m_colors = colors;
-    showStates();
-}
-
-QColor DocumentTabs::colorOf(int index) const
-{
-    const Document *document = documentAt(index);
-    return document == nullptr || document->tabColor() == 0 ? QColor() : m_colors.at(static_cast<std::size_t>(document->tabColor() - 1));
-}
-
-QIcon DocumentTabs::iconOf(const Document *document) const
-{
-    if (document->isUnsaved() && !m_settings.hasOtherIcons) {
-        // In the middle of a picture as large as the icons.
-        const PendingChangesDot dot;
-        const double ratio = devicePixelRatio();
-        const QSize size = m_tabBar->iconSize();
-        QPixmap picture(size * ratio);
-        picture.setDevicePixelRatio(ratio);
-        picture.fill(Qt::transparent);
-        QPainter painter(&picture);
-        dot.draw(painter, QRect(QPoint((size.width() - dot.width()) / 2, (size.height() - dot.height()) / 2), dot.size()));
-        return picture;
-    }
-    const QString icon = stateIconName(document, m_settings.hasOtherIcons);
-    return icon.isEmpty() ? QIcon() : toolbarIcon(icon);
-}
-
-void DocumentTabs::setSettings(const TabSettings &settings)
-{
-    m_settings = settings;
-    m_tabBar->setSettings(settings);
-    showStates();
-    arrange();
-}
-
-void DocumentTabs::showStates()
-{
-    for (Document *document : documents())
-        showState(document);
-    m_tabBar->placeTabs();
-}
-
-void DocumentTabs::showButtons()
-{
-    for (int index = 0; index < m_tabBar->count(); ++index)
-        showButtons(index);
-    m_tabBar->placeTabs();
-}
-
-// The active tab has its buttons, the others only when the settings say so; a pinned tab always has its pin. A button that does not show takes
-// no room.
-void DocumentTabs::showButtons(int index)
-{
-    const Document *document = documentAt(index);
-    QWidget *buttons = m_tabBar->tabButton(index, QTabBar::RightSide);
-    if (document == nullptr || buttons == nullptr)
-        return;
-    const bool hasButtons = index == m_tabBar->currentIndex() || m_settings.othersHaveButtons;
-    for (QToolButton *button : buttons->findChildren<QToolButton *>()) {
-        const bool isPin = button->objectName() == QLatin1String(pinButtonName);
-        const bool isOn = isPin ? m_settings.hasPinButton && (!m_settings.onlyPinnedHavePins || document->isPinned()) : m_settings.hasCloseButton;
-        button->setVisible(isOn && (hasButtons || (isPin && document->isPinned())));
-    }
-    buttons->adjustSize();  // the tab keeps the size this widget has, not the one its buttons need
-    buttons->layout()->setGeometry(buttons->rect());  // while the tab bar is hidden too, where the board shows them
-}
-
-void DocumentTabs::showDot(int index, bool isShown)
-{
-    QWidget *dot = m_tabBar->tabButton(index, QTabBar::LeftSide);
-    if (isShown == (dot != nullptr))
-        return;
-    m_tabBar->setTabButton(index, QTabBar::LeftSide, isShown ? new PendingChangesDot(m_tabBar) : nullptr);
-    delete dot;
-}
-
-// A tab that a click chose gets its buttons under the mouse: the second click of a double click belongs to the tab.
-bool DocumentTabs::eventFilter(QObject *watched, QEvent *event)
-{
-    if (event->type() == QEvent::MouseButtonPress || event->type() == QEvent::MouseButtonDblClick) {
-        for (int index = 0; index < m_tabBar->count(); ++index) {
-            const auto *mouse = static_cast<QMouseEvent *>(event);
-            if (watched->parent() != m_tabBar->tabButton(index, QTabBar::RightSide) || !m_tabBar->isSecondClick(index, mouse))
-                continue;
-            // Not now: the button that is being clicked goes with its tab.
-            if (event->type() == QEvent::MouseButtonDblClick && mouse->button() == Qt::LeftButton && m_settings.doubleClickCloses)
-                QMetaObject::invokeMethod(documentAt(index), [this, document = documentAt(index)] { emit closeRequested(document); }, Qt::QueuedConnection);
-            return true;
+    connect(qApp, &QApplication::focusChanged, this, [this](const QWidget *, const QWidget *now) {
+        for (int area = 0; now != nullptr && isSplit() && area < 2; ++area) {
+            if (m_areas.at(static_cast<std::size_t>(area))->isAncestorOf(now))
+                useArea(area);
         }
-    }
-    return QWidget::eventFilter(watched, event);
-}
-
-void DocumentTabs::setBorder(int pixels)
-{
-    m_stack->setContentsMargins(pixels, pixels, pixels, pixels);
+    });
 }
 
 DocumentTabs::~DocumentTabs()
 {
-    // The documents delete their text areas, which the stack would otherwise delete first.
+    disconnect(qApp, nullptr, this, nullptr);
+    // The documents delete their text areas, which the areas would otherwise delete first.
     for (Document *document : documents())
         delete document;
 }
 
 Document *DocumentTabs::createDocument()
 {
-    return new Document(m_stack, this);
+    return new Document(this, this);
 }
 
-void DocumentTabs::append(Document *document)
+void DocumentTabs::append(Document *document, int area)
 {
     emit documentAdded(document);
-    m_stack->addWidget(document->textArea());
-    const int index = m_tabBar->addTab(QString());
-    m_tabBar->setTabData(index, QVariant::fromValue(static_cast<QObject *>(document)));
-
-    auto *buttons = new QWidget(m_tabBar);
-    auto *row = new QHBoxLayout(buttons);
-    row->setContentsMargins(0, 0, 0, 0);
-    row->setSpacing(0);
-    QToolButton *pin = tabButton(buttons, QString::fromLatin1(pinButtonName));
-    pin->setCheckable(true);
-    QToolButton *close = tabButton(buttons, QStringLiteral("close"));
-    row->addWidget(pin);
-    row->addWidget(close);
-    for (QToolButton *button : {pin, close})
-        button->installEventFilter(this);
-    m_tabBar->setTabButton(index, QTabBar::RightSide, buttons);
-    connect(pin, &QToolButton::toggled, document, [document](bool pinned) {
-        if (document->isPinned() != pinned)
-            document->setPinned(pinned);
-    });
-    connect(close, &QToolButton::clicked, this, [this, document] { emit closeRequested(document); });
     connect(document, &Document::stateChanged, this, [this, document] {
-        showState(document);
-        m_tabBar->placeTabs();
+        for (TabArea *each : m_areas) {
+            if (each->has(document))
+                each->showDocument(document);
+        }
         emit documentChanged(document);
     });
-    showState(document);
-    m_tabBar->placeTabs();
-    // The first tab became current while it was added, before it knew its document.
-    if (m_tabBar->currentIndex() == index) {
-        m_stack->setCurrentWidget(document->textArea());
-        emit currentChanged(document);
-    }
+    const bool wasSplit = isSplit();
+    m_areas.at(static_cast<std::size_t>(area < 0 ? m_inUse : area))->add(document, document->textArea());
+    if (isSplit() != wasSplit)
+        arrange();
     emit arrangementChanged();
+}
+
+void DocumentTabs::change(const std::function<void()> &run)
+{
+    const std::array<const ScintillaEditBase *, 2> before{textArea(Which::InUse), textArea(Which::Other)};
+    const QWidget *focused = window()->focusWidget();
+    const bool hadFocus = focused != nullptr && isAncestorOf(focused);
+    m_isQuiet = true;
+    run();
+    if (m_areas[0]->count() == 0 && m_areas[1]->count() > 0) {
+        std::swap(m_areas[0], m_areas[1]);
+        m_inUse = 0;
+    } else if (m_areas[1]->count() == 0) {
+        m_inUse = 0;
+    }
+    arrange();
+    showInUse();
+    m_isQuiet = false;
+    const std::array<const ScintillaEditBase *, 2> after{textArea(Which::InUse), textArea(Which::Other)};
+    if (hadFocus && after[0] != nullptr)
+        textArea(Which::InUse)->setFocus();
+    if (after[0] != before[0] && current() != nullptr)
+        emit currentChanged(current());
+    if (after != before)
+        emit otherChanged();
 }
 
 void DocumentTabs::remove(Document *document)
 {
-    const int index = indexOf(document);
-    if (index < 0)
-        return;
-    m_tabBar->removeTab(index);
-    m_stack->removeWidget(document->textArea());
+    change([this, document] {
+        for (TabArea *area : m_areas)
+            area->remove(document);
+    });
     delete document;
-    m_tabBar->placeTabs();
     emit arrangementChanged();
+}
+
+// Every document that is in the area in use works with its text area there.
+void DocumentTabs::showInUse()
+{
+    for (int area = 0; area < 2; ++area)
+        m_areas.at(static_cast<std::size_t>(area))->setIsInUse(area == m_inUse);
+    const TabArea *area = m_areas.at(static_cast<std::size_t>(m_inUse));
+    for (Document *document : area->documents())
+        document->useTextArea(area->textAreaOf(document));
+}
+
+void DocumentTabs::useArea(int area)
+{
+    if (area == m_inUse || m_areas.at(static_cast<std::size_t>(area))->count() == 0)
+        return;
+    const QWidget *focused = window()->focusWidget();
+    const bool hadFocus = focused != nullptr && m_areas.at(static_cast<std::size_t>(m_inUse))->isAncestorOf(focused);
+    m_inUse = area;
+    showInUse();
+    if (m_isAlone)
+        arrange();
+    if (hadFocus)
+        textArea(Which::InUse)->setFocus();
+    emit currentChanged(current());
+    emit otherChanged();
+}
+
+void DocumentTabs::setCurrent(Document *document, int area)
+{
+    const auto has = [this, document](int each) { return m_areas.at(static_cast<std::size_t>(each))->has(document); };
+    const int where = area >= 0 && has(area) ? area : has(m_inUse) ? m_inUse : 1 - m_inUse;
+    if (!has(where))
+        return;
+    if (where == m_inUse) {
+        m_areas.at(static_cast<std::size_t>(where))->setCurrent(document);
+        return;
+    }
+    m_isQuiet = true;
+    m_areas.at(static_cast<std::size_t>(where))->setCurrent(document);
+    m_isQuiet = false;
+    useArea(where);
 }
 
 std::vector<Document *> DocumentTabs::documents() const
 {
-    std::vector<Document *> all;
-    for (int index = 0; index < m_tabBar->count(); ++index)
-        all.push_back(documentAt(index));
+    std::vector<Document *> all = m_areas[0]->documents();
+    for (Document *document : m_areas[1]->documents()) {
+        if (!m_areas[0]->has(document))
+            all.push_back(document);
+    }
     return all;
 }
 
-Document *DocumentTabs::current() const
+std::vector<Document *> DocumentTabs::documentsIn(int area) const
 {
-    return documentAt(m_tabBar->currentIndex());
-}
-
-void DocumentTabs::setCurrent(Document *document)
-{
-    const int index = indexOf(document);
-    if (index >= 0)
-        m_tabBar->setCurrentIndex(index);
+    return m_areas.at(static_cast<std::size_t>(area))->documents();
 }
 
 int DocumentTabs::count() const
 {
-    return m_tabBar->count();
+    return static_cast<int>(documents().size());
+}
+
+Document *DocumentTabs::current() const
+{
+    return currentIn(m_inUse);
+}
+
+Document *DocumentTabs::currentIn(int area) const
+{
+    return m_areas.at(static_cast<std::size_t>(area))->current();
+}
+
+bool DocumentTabs::isSplit() const
+{
+    return m_areas[1]->count() > 0;
+}
+
+ScintillaEditBase *DocumentTabs::textArea(Which which) const
+{
+    return textAreaIn(which == Which::InUse ? m_inUse : 1 - m_inUse);
+}
+
+ScintillaEditBase *DocumentTabs::textAreaIn(int area) const
+{
+    return m_areas.at(static_cast<std::size_t>(area))->textArea();
+}
+
+ScintillaEditBase *DocumentTabs::textAreaOf(const Document *document, int area) const
+{
+    return m_areas.at(static_cast<std::size_t>(area))->textAreaOf(document);
+}
+
+bool DocumentTabs::isCloned(const Document *document) const
+{
+    return m_areas[0]->has(document) && m_areas[1]->has(document);
+}
+
+bool DocumentTabs::mayMove() const
+{
+    return current() != nullptr && (m_inUse == 1 || m_areas[0]->count() > 1);
+}
+
+// The tab goes to the other area: with its text area, or, when the document has a tab there too, by closing this one.
+void DocumentTabs::take(Document *document, int from, int index)
+{
+    TabArea *here = m_areas.at(static_cast<std::size_t>(from));
+    TabArea *there = m_areas.at(static_cast<std::size_t>(1 - from));
+    if (!here->has(document))
+        return;
+    change([&] {
+        ScintillaEditBase *textArea = here->textAreaOf(document);
+        here->remove(document);
+        if (there->has(document))
+            document->removeTextArea(textArea);
+        else
+            there->add(document, textArea, index);
+        there->setCurrent(document);
+        m_inUse = 1 - from;
+    });
+    emit arrangementChanged();
+}
+
+void DocumentTabs::moveToOther()
+{
+    if (mayMove())
+        take(current(), m_inUse, -1);
+}
+
+void DocumentTabs::cloneToOther()
+{
+    Document *document = current();
+    if (document == nullptr || isCloned(document))
+        return;
+    const int other = 1 - m_inUse;
+    addClone(document);
+    setCurrent(document, other);
+}
+
+void DocumentTabs::addClone(Document *document, int index)
+{
+    if (isCloned(document))
+        return;
+    TabArea *there = m_areas.at(m_areas[0]->has(document) ? 1 : 0);
+    change([&] {
+        ScintillaEditBase *textArea = document->addTextArea(this);
+        document->useTextArea(textArea);
+        emit documentAdded(document);
+        there->add(document, textArea, index);
+    });
+    emit arrangementChanged();
+}
+
+void DocumentTabs::closeClone(Document *document, int area)
+{
+    if (!isCloned(document))
+        return;
+    TabArea *here = m_areas.at(static_cast<std::size_t>(area < 0 ? m_inUse : area));
+    ScintillaEditBase *closed = here->textAreaOf(document);
+    change([&] { here->remove(document); });
+    document->removeTextArea(closed);
+    emit arrangementChanged();
+}
+
+void DocumentTabs::setTurn(int turn)
+{
+    constexpr int full = 4;
+    m_turn = (turn % full + full) % full;
+    arrange();
+}
+
+void DocumentTabs::setShare(double share)
+{
+    constexpr double least = 0.05;
+    m_share = std::clamp(share, least, 1 - least);
+    arrange();
+}
+
+void DocumentTabs::setAlone(bool isAlone)
+{
+    m_isAlone = isAlone;
+    arrange();
+}
+
+void DocumentTabs::arrange()
+{
+    const bool isSecondFirst = m_turn >= 2;
+    m_splitter->setOrientation(m_turn % 2 == 0 ? Qt::Horizontal : Qt::Vertical);
+    TabArea *front = m_areas.at(isSecondFirst ? 1 : 0);
+    if (m_splitter->indexOf(front) != 0)
+        m_splitter->insertWidget(0, front);
+    const bool isBoth = isSplit() && !m_isAlone;
+    const bool wasBoth = !m_areas[0]->isHidden() && !m_areas[1]->isHidden();
+    // First the one that shows: the other can have the focus.
+    m_areas.at(static_cast<std::size_t>(m_inUse))->show();
+    m_areas.at(static_cast<std::size_t>(1 - m_inUse))->setVisible(isBoth);
+    if (isBoth && (!wasBoth || m_splitter->shareOf(m_areas[0]) != m_share))
+        m_splitter->setShareOf(m_areas[0], m_share);
+}
+
+void DocumentTabs::resizeEvent(QResizeEvent *event)
+{
+    QWidget::resizeEvent(event);
+    // Each keeps its part of the room.
+    if (isSplit() && !m_isAlone)
+        QTimer::singleShot(0, this, [this] { m_splitter->setShareOf(m_areas[0], m_share); });
 }
 
 DocumentTabBar *DocumentTabs::tabBar() const
 {
-    return m_tabBar;
+    return m_areas.at(static_cast<std::size_t>(m_inUse))->tabBar();
 }
 
-int DocumentTabs::indexOf(const Document *document) const
+TabBoard *DocumentTabs::tabBoard() const
 {
-    for (int index = 0; index < m_tabBar->count(); ++index) {
-        if (documentAt(index) == document)
-            return index;
-    }
-    return -1;
+    return m_areas.at(static_cast<std::size_t>(m_inUse))->tabBoard();
 }
 
-Document *DocumentTabs::documentAt(int index) const
+void DocumentTabs::setSettings(const TabSettings &settings)
 {
-    if (index < 0 || index >= m_tabBar->count())
-        return nullptr;
-    return static_cast<Document *>(m_tabBar->tabData(index).value<QObject *>());
+    m_settings = settings;
+    for (TabArea *area : m_areas)
+        area->setSettings(settings);
 }
 
-void DocumentTabs::changeEvent(QEvent *event)
+void DocumentTabs::setTabBarShown(bool isShown)
 {
-    QWidget::changeEvent(event);
-    if (event->type() == QEvent::PaletteChange || event->type() == QEvent::ApplicationPaletteChange) {
-        showStates();
-    }
+    for (TabArea *area : m_areas)
+        area->setTabBarShown(isShown);
 }
 
-void DocumentTabs::showState(Document *document)
+int DocumentTabs::columnWidth() const
 {
-    const int index = indexOf(document);
-    if (index < 0)
-        return;
-    QString name = tab_look::shortened(document->displayName(), m_settings.longestName);
-    m_tabBar->setTabText(index, name.replace(QLatin1Char('&'), QStringLiteral("&&")));  // never a mnemonic
-    m_tabBar->setTabToolTip(index, document->isNew() ? document->displayName() : document->path());
-    const QString icon = stateIconName(document, m_settings.hasOtherIcons);
-    m_tabBar->setTabIcon(index, icon.isEmpty() ? QIcon() : toolbarIcon(icon));
-    showDot(index, document->isUnsaved() && !m_settings.hasOtherIcons);
-    if (auto *dot = qobject_cast<PendingChangesDot *>(m_tabBar->tabButton(index, QTabBar::LeftSide))) {
-        constexpr double least = 3;  // what a sign needs to be seen (WCAG 2)
-        const QColor color = colorOf(index);
-        const bool isHard = color.isValid() && tab_look::contrast(color, PendingChangesDot::color()) < least;
-        dot->setRing(isHard ? palette().color(QPalette::WindowText) : QColor());
-    }
-    QWidget *buttons = m_tabBar->tabButton(index, QTabBar::RightSide);
-    if (buttons == nullptr)
-        return;
-    const QSize iconSize(scaledSize(tabIconPixels), scaledSize(tabIconPixels));
-    for (QToolButton *button : buttons->findChildren<QToolButton *>()) {
-        button->setIconSize(iconSize);
-        if (button->objectName() == QLatin1String(pinButtonName)) {
-            button->setChecked(document->isPinned());
-            button->setIcon(toolbarIcon(document->isPinned() ? QStringLiteral("pinned") : QStringLiteral("pin")));
-            button->setToolTip(document->isPinned() ? QCoreApplication::translate("Documents", "Unpin")
-                                                    : QCoreApplication::translate("Documents", "Pin"));
-        } else {
-            button->setIcon(toolbarIcon(QStringLiteral("close")));
-            button->setToolTip(QCoreApplication::translate("Documents", "Close"));
-        }
-    }
-    showButtons(index);
+    return m_areas[0]->columnWidth();
+}
+
+void DocumentTabs::setColumnWidth(int width)
+{
+    for (TabArea *area : m_areas)
+        area->setColumnWidth(width);
+}
+
+void DocumentTabs::move(Document *document, int index)
+{
+    m_areas.at(static_cast<std::size_t>(m_inUse))->move(document, index);
+}
+
+void DocumentTabs::setColors(const std::array<QColor, Document::tabColors> &colors)
+{
+    for (TabArea *area : m_areas)
+        area->setColors(colors);
+}
+
+QIcon DocumentTabs::iconOf(const Document *document) const
+{
+    return m_areas[0]->iconOf(document);
+}
+
+void DocumentTabs::setBorder(int pixels)
+{
+    for (TabArea *area : m_areas)
+        area->setBorder(pixels);
 }
 
 } // namespace chrono_text

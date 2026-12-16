@@ -18,6 +18,7 @@
 #include "application_setup.h"
 #include "character_panel/character_panel.h"
 #include "documents/document.h"
+#include "documents/document_tab_bar.h"
 #include "documents/document_tabs.h"
 #include "documents/encodings.h"
 #include "documents/file_commands.h"
@@ -53,9 +54,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_view_window.cpp 0.2.81
+// test_view_window.cpp 0.2.83
 
 // --- Version history ----------------------------------------------------
+// v0.2.83: The tab bar in use
 // v0.2.81: Initial release
 
 using namespace chrono_text;
@@ -94,7 +96,7 @@ private slots:
 private:
     ScintillaEditBase *area() const { return m_window->textArea(); }
     Document *document() const { return m_window->documentTabs()->current(); }
-    QTabBar *tabBar() const { return m_window->documentTabs()->findChild<QTabBar *>(); }
+    QTabBar *tabBar() const { return m_window->documentTabs()->tabBar(); }
     void start();
     void run(Command command) const;
     QString write(const QString &name, const QByteArray &bytes, QIODevice::OpenMode mode = QIODevice::WriteOnly) const;

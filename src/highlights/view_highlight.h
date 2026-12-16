@@ -17,6 +17,7 @@
 
 #pragma once
 
+#include "documents/document_tabs.h"
 #include "search/text_search.h"
 
 #include <ScintillaEditBase.h>
@@ -28,28 +29,30 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// view_highlight.h 0.2.71
+// view_highlight.h 0.2.83
 
 // --- Version history ----------------------------------------------------
+// v0.2.83: The area of tabs that is not in use
 // v0.2.71: Initial release
 
 namespace chrono_text {
 
 class Document;
-class DocumentTabs;
 class TextStyler;
 
-// Something that lights up in the current tab, brought up to date shortly after the text, the caret or the view changed.
+// Something that lights up in the tab that shows in an area, brought up to date shortly after the text, the caret or the view changed.
 class ViewHighlight : public QObject
 {
     Q_OBJECT
 
 public:
-    ViewHighlight(DocumentTabs *tabs, TextStyler *styler, QObject *parent);
+    ViewHighlight(DocumentTabs *tabs, TextStyler *styler, QObject *parent, DocumentTabs::Which which = DocumentTabs::Which::InUse);
 
 protected:
     // Shows what belongs to the text of now; `area()` is there.
     virtual void update() = 0;
+    // area() is another one now.
+    virtual void arrive() {}
     // Another text area from now on, or none: what was shown in `area()` must go.
     virtual void leave() = 0;
     // The text of area() changed: where something was shown says nothing any more.
@@ -57,6 +60,8 @@ protected:
 
     ScintillaEditBase *area() const { return m_area; }
     Document *document() const;
+    // This indicator shows nothing in area() any more; the other area can show the same text with it.
+    void hide(int indicator) const;
     const TextStyler &styler() const { return *m_styler; }
     void soon();
     // Takes an indicator away, or puts it on these parts alone.
@@ -68,6 +73,7 @@ private:
     void follow(ScintillaEditBase *area);
 
     DocumentTabs *m_tabs;
+    DocumentTabs::Which m_which;
     TextStyler *m_styler;
     QPointer<ScintillaEditBase> m_area;
     QTimer m_soon;

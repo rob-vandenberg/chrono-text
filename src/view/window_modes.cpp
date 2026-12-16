@@ -41,9 +41,10 @@
 #include <QWindow>
 
 // --- Version ------------------------------------------------------------
-// window_modes.cpp 0.2.81
+// window_modes.cpp 0.2.83
 
 // --- Version history ----------------------------------------------------
+// v0.2.83: The area of tabs in use alone
 // v0.2.81: Initial release
 
 namespace chrono_text {
@@ -151,6 +152,7 @@ void WindowModes::enter(Mode mode)
     }
     m_mode = mode;
     m_parts.tabs->setTabBarShown(mode == Mode::FullScreen);
+    m_parts.tabs->setAlone(mode != Mode::FullScreen);
     showMenuBar();
     if (mode == Mode::PostIt) {
         setFlags(m_flags | Qt::FramelessWindowHint | Qt::WindowStaysOnTopHint, isNewWindow);
@@ -195,6 +197,7 @@ void WindowModes::end(bool isNewWindow)
     }
     showMenuBar();
     m_parts.tabs->setTabBarShown(true);
+    m_parts.tabs->setAlone(false);
 }
 
 void WindowModes::hidePanels()

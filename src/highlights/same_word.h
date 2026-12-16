@@ -26,9 +26,10 @@
 #include <functional>
 
 // --- Version ------------------------------------------------------------
-// same_word.h 0.2.71
+// same_word.h 0.2.83
 
 // --- Version history ----------------------------------------------------
+// v0.2.83: The same word in the other area
 // v0.2.71: Initial release
 
 namespace chrono_text {
@@ -44,6 +45,7 @@ class SameWord : public QObject
 
 public:
     static constexpr int indicator = 29;  // the number the themes give this colour
+    static constexpr int otherIndicator = 21;  // in the other area of tabs: it can show the same text
 
     // `findOptions`: the choices of Find, for who wants those.
     SameWord(DocumentTabs *tabs, TextStyler *styler, std::function<SearchOptions()> findOptions, QObject *parent);
@@ -57,6 +59,7 @@ private:
     DocumentTabs *m_tabs;
     std::function<SearchOptions()> m_findOptions;
     MatchBackground *m_background;
+    MatchBackground *m_other;  // in the area of tabs that isn't in use
     HighlightRules m_rules;
     QMetaObject::Connection m_following;
 };

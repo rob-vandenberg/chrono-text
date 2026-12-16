@@ -417,3 +417,7 @@ The second part of the View menu: Full Screen, Post-It, Distraction Free, Always
 ## 0.2.82 (16 December 2026)
 
 The third part of the View menu, the tabs: the submenu Tab with five colors, the menu of a tab, several rows, a column at the side, hidden and large tabs, the longest name, the list of Ctrl+Tab, and the small picture of another tab's text.
+
+## 0.2.83 (16 December 2026)
+
+The fourth part of the View menu, two texts side by side: a second area of tabs, the same text in both, a line between them that can be dragged and turned, scrolling and zooming together, and both areas back at the next start.

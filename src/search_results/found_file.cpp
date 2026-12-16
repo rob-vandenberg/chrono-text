@@ -23,9 +23,10 @@
 #include <Scintilla.h>
 
 // --- Version ------------------------------------------------------------
-// found_file.cpp 0.2.72
+// found_file.cpp 0.2.83
 
 // --- Version history ----------------------------------------------------
+// v0.2.83: Documents with two text areas
 // v0.2.72: Initial release
 
 namespace chrono_text {
@@ -33,10 +34,10 @@ namespace chrono_text {
 void FoundFile::follow(Document *document, bool isSure)
 {
     if (m_document != nullptr)
-        disconnect(m_document->textArea(), nullptr, this, nullptr);
+        disconnect(m_document, nullptr, this, nullptr);
     m_document = document;
     m_isSure = isSure;
-    connect(document->textArea(), &ScintillaEditBase::modified, this,
+    connect(document, &Document::modified, this,
             [this](Scintilla::ModificationFlags type, Scintilla::Position place, Scintilla::Position length) {
                 const bool isInsert = Scintilla::FlagSet(type, Scintilla::ModificationFlags::InsertText);
                 if (!isInsert && !Scintilla::FlagSet(type, Scintilla::ModificationFlags::DeleteText))

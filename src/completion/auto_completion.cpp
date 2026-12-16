@@ -36,9 +36,10 @@
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// auto_completion.cpp 0.2.79
+// auto_completion.cpp 0.2.83
 
 // --- Version history ----------------------------------------------------
+// v0.2.83: Documents with two text areas
 // v0.2.79: Initial release
 
 namespace chrono_text {
@@ -105,8 +106,10 @@ void AutoCompletion::setRules(const CompletionRules &rules)
         return;
     m_rules = rules;
     close();
-    for (Document *document : m_tabs->documents())
-        PairCloser::of(document->textArea())->set(m_rules);
+    for (const Document *document : m_tabs->documents()) {
+        for (ScintillaEditBase *textArea : document->textAreas())
+            PairCloser::of(textArea)->set(m_rules);
+    }
 }
 
 ScintillaEditBase *AutoCompletion::area() const

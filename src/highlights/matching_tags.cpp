@@ -27,9 +27,10 @@
 #include <QStringList>
 
 // --- Version ------------------------------------------------------------
-// matching_tags.cpp 0.2.71
+// matching_tags.cpp 0.2.83
 
 // --- Version history ----------------------------------------------------
+// v0.2.83: The same text in two areas
 // v0.2.71: Initial release
 
 namespace chrono_text {
@@ -44,6 +45,8 @@ void MatchingTags::setRules(const HighlightRules &rules)
 void MatchingTags::leave()
 {
     clear();
+    hide(tagIndicator);
+    hide(attributeIndicator);
     m_place = -1;
 }
 

@@ -33,6 +33,7 @@ class LanguageMenu;
 class LineEndingMenu;
 class BeginEndSelect;
 class ColumnEditor;
+class AreaCommands;
 class TabCommands;
 class TextEditing;
 class ViewCommands;
@@ -48,9 +49,10 @@ class DocumentCommands;
 }
 
 // --- Version ------------------------------------------------------------
-// main_window.h 0.2.82
+// main_window.h 0.2.83
 
 // --- Version history ----------------------------------------------------
+// v0.2.83: Two texts side by side
 // v0.2.82: The submenu Tab, Ctrl+Tab and the preview
 // v0.2.81: The modes of the window, the browsers, Summary and Monitoring
 // v0.2.80: The View menu
@@ -207,6 +209,7 @@ private:
     chrono_text::FileViewCommands *m_fileView = nullptr;
     chrono_text::WindowModes *m_modes = nullptr;
     chrono_text::TabCommands *m_tabCommands = nullptr;
+    chrono_text::AreaCommands *m_areaCommands = nullptr;
     chrono_text::AutoCompletion *m_completion = nullptr;
     chrono_text::CharacterPanel *m_characters = nullptr;
     chrono_text::ClipboardPanel *m_clipboard = nullptr;

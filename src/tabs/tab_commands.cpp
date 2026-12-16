@@ -36,9 +36,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// tab_commands.cpp 0.2.82
+// tab_commands.cpp 0.2.83
 
 // --- Version history ----------------------------------------------------
+// v0.2.83: The area of tabs in use
 // v0.2.82: Initial release
 
 namespace chrono_text {
@@ -112,7 +113,7 @@ bool TabCommands::run(Command command)
         return false;
     DocumentTabs *tabs = m_parts.tabs;
     Document *current = tabs->current();
-    const std::vector<Document *> all = tabs->documents();
+    const std::vector<Document *> all = tabs->documentsHere();
     const int count = static_cast<int>(all.size());
     const int index = static_cast<int>(std::find(all.begin(), all.end(), current) - all.begin());
     const auto show = [&](int which) {

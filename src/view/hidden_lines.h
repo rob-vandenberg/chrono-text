@@ -29,9 +29,10 @@ struct NotificationData;
 }
 
 // --- Version ------------------------------------------------------------
-// hidden_lines.h 0.2.80
+// hidden_lines.h 0.2.83
 
 // --- Version history ----------------------------------------------------
+// v0.2.83: The same lines hidden in both areas of tabs
 // v0.2.80: Initial release
 
 namespace chrono_text {
@@ -71,10 +72,13 @@ signals:
 private:
     explicit HiddenLines(ScintillaEditBase *area);
     void mark(const std::vector<Block> &blocks);
+    void takeMarks();
     void unhide(const Block &block);
 
     ScintillaEditBase *m_area;
     bool m_hasAny = false;
+    bool m_isMarking = false;
+    bool m_waits = false;  // marks that another one changed will be taken
 };
 
 } // namespace chrono_text

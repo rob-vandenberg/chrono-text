@@ -22,9 +22,10 @@
 class QSettings;
 
 // --- Version ------------------------------------------------------------
-// highlight_rules.h 0.2.71
+// highlight_rules.h 0.2.83
 
 // --- Version history ----------------------------------------------------
+// v0.2.83: The same word in the other area
 // v0.2.71: Initial release
 
 namespace chrono_text {
@@ -37,6 +38,7 @@ struct HighlightRules {
     bool sameWordMatchesCase = false;
     bool sameWordIsWhole = true;  // else any selection within one line
     bool sameWordIsAsInFind = false;  // in place of the two above
+    bool sameWordIsInOther = false;   // in the other area of tabs too
     bool showsTags = true;
     bool showsAttributes = true;
     bool looksInZones = false;  // comments, PHP and ASP

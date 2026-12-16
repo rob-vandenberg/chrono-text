@@ -1,9 +1,10 @@
 #include "menus.h"
 
 // --- Version ------------------------------------------------------------
-// view_menu.cpp 0.2.82
+// view_menu.cpp 0.2.83
 
 // --- Version history ----------------------------------------------------
+// v0.2.83: Two texts side by side
 // v0.2.82: The submenu Tab
 // v0.2.81: The modes of the window, the browsers, Summary and Monitoring
 // v0.2.80: How the text is shown: symbols, word wrap, folding and hidden lines
@@ -37,10 +38,10 @@ const MenuDefinition &viewMenu()
         {1, QT_TRANSLATE_NOOP("Menu", "Zoom &Out (Ctrl+Mouse Wheel Down)"), "Ctrl+Num+-", Command::ZoomOut},
         {1, QT_TRANSLATE_NOOP("Menu", "&Restore Default Zoom"), "Ctrl+Num+/", Command::RestoreDefaultZoom},
         {1, menuSeparator},
-        {1, QT_TRANSLATE_NOOP("Menu", "&Synchronize Across Views")},
+        {1, QT_TRANSLATE_NOOP("Menu", "&Synchronize Across Views"), "", Command::SynchronizeZoom},
         {0, QT_TRANSLATE_NOOP("Menu", "&Move/Clone Current Document")},
-        {1, QT_TRANSLATE_NOOP("Menu", "&Move to Other View")},
-        {1, QT_TRANSLATE_NOOP("Menu", "&Clone to Other View")},
+        {1, QT_TRANSLATE_NOOP("Menu", "&Move to Other View"), "", Command::MoveToOtherView},
+        {1, QT_TRANSLATE_NOOP("Menu", "&Clone to Other View"), "", Command::CloneToOtherView},
         {1, QT_TRANSLATE_NOOP("Menu", "Mo&ve to New Instance")},
         {1, QT_TRANSLATE_NOOP("Menu", "&Open in New Instance")},
         {0, QT_TRANSLATE_NOOP("Menu", "Ta&b")},
@@ -71,7 +72,7 @@ const MenuDefinition &viewMenu()
         {1, QT_TRANSLATE_NOOP("Menu", "Apply Color 5"), "", Command::TabColor5},
         {1, QT_TRANSLATE_NOOP("Menu", "Remove Color"), "", Command::RemoveTabColor},
         {0, QT_TRANSLATE_NOOP("Menu", "&Word wrap"), "", Command::WordWrap},
-        {0, QT_TRANSLATE_NOOP("Menu", "Focus on &Another View"), "F8"},
+        {0, QT_TRANSLATE_NOOP("Menu", "Focus on &Another View"), "F8", Command::FocusOtherView},
         {0, QT_TRANSLATE_NOOP("Menu", "&Hide Lines"), "Alt+H", Command::HideLines},
         {0, menuSeparator},
         {0, QT_TRANSLATE_NOOP("Menu", "Fold All"), "Alt+0", Command::FoldAll},
@@ -108,8 +109,8 @@ const MenuDefinition &viewMenu()
         {0, QT_TRANSLATE_NOOP("Menu", "D&ocument List")},
         {0, QT_TRANSLATE_NOOP("Menu", "Function &List")},
         {0, menuSeparator},
-        {0, QT_TRANSLATE_NOOP("Menu", "Sy&nchronize Vertical Scrolling")},
-        {0, QT_TRANSLATE_NOOP("Menu", "Syn&chronize Horizontal Scrolling")},
+        {0, QT_TRANSLATE_NOOP("Menu", "Sy&nchronize Vertical Scrolling"), "", Command::SynchronizeVertical},
+        {0, QT_TRANSLATE_NOOP("Menu", "Syn&chronize Horizontal Scrolling"), "", Command::SynchronizeHorizontal},
         {0, menuSeparator},
         {0, QT_TRANSLATE_NOOP("Menu", "T&ext Direction RTL"), "Ctrl+Alt+R"},
         {0, QT_TRANSLATE_NOOP("Menu", "Te&xt Direction LTR"), "Ctrl+Alt+L"},

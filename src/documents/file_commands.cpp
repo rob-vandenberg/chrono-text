@@ -38,9 +38,10 @@
 #include <set>
 
 // --- Version ------------------------------------------------------------
-// file_commands.cpp 0.2.81
+// file_commands.cpp 0.2.83
 
 // --- Version history ----------------------------------------------------
+// v0.2.83: Two areas of tabs: a document with two tabs
 // v0.2.81: A tab that follows its file is not read again or asked about
 // v0.1.57: File types per language; Append extension and its setting are one
 // v0.1.56: A reload keeps the lines in view and the caret
@@ -450,6 +451,7 @@ bool FileCommands::closeDocuments(const std::vector<Document *> &documents, bool
     const bool several = unsaved > 1;
     // A question shows its tab; afterwards the tab the user was in becomes current again, when it is still open.
     Document *wasCurrent = m_tabs->current();
+    const int wasArea = m_tabs->areaInUse();
     bool yesToAll = false;
     bool noToAll = false;
     for (Document *document : documents) {
@@ -487,7 +489,7 @@ bool FileCommands::closeDocuments(const std::vector<Document *> &documents, bool
         newFile();
         keepOnlyTab();
     } else if (wasCurrent != nullptr) {
-        m_tabs->setCurrent(wasCurrent);
+        m_tabs->setCurrent(wasCurrent, wasArea);
     }
     if (Document *current = m_tabs->current())
         current->textArea()->setFocus();
@@ -498,6 +500,11 @@ bool FileCommands::close(Document *document)
 {
     if (document == nullptr)
         return false;
+    if (m_tabs->isCloned(document)) {
+        m_tabs->closeClone(document);  // the text stays in the other area: nothing to ask
+        m_tabs->current()->textArea()->setFocus();
+        return true;
+    }
     // The only tab, unchanged, empty and new, stays: there is always one tab.
     if (m_tabs->count() == 1 && document->isEmptyUnchangedNew())
         return keepOnlyTab();
@@ -519,7 +526,10 @@ bool FileCommands::closeAllButActive()
         if (document != m_tabs->current())
             others.push_back(document);
     }
-    return closeDocuments(others, false);
+    if (!closeDocuments(others, false))
+        return false;
+    m_tabs->closeClone(m_tabs->current(), 1 - m_tabs->areaInUse());
+    return true;
 }
 
 bool FileCommands::closeAllButPinned()
@@ -534,28 +544,42 @@ bool FileCommands::closeAllButPinned()
     return closeDocuments(unpinned, false);
 }
 
+// Only the tabs of the area in use: a document that has one in the other area too stays open there.
+bool FileCommands::closeHere(const std::vector<Document *> &documents)
+{
+    std::vector<Document *> clones;
+    std::vector<Document *> others;
+    for (Document *document : documents)
+        (m_tabs->isCloned(document) ? clones : others).push_back(document);
+    if (!closeDocuments(others, false))
+        return false;
+    for (Document *document : clones)
+        m_tabs->closeClone(document);
+    return true;
+}
+
 bool FileCommands::closeAllToLeft()
 {
     std::vector<Document *> left;
-    for (Document *document : m_tabs->documents()) {
+    for (Document *document : m_tabs->documentsHere()) {
         if (document == m_tabs->current())
             break;
         left.push_back(document);
     }
-    return closeDocuments(left, false);
+    return closeHere(left);
 }
 
 bool FileCommands::closeAllToRight()
 {
     std::vector<Document *> right;
     bool pastCurrent = false;
-    for (Document *document : m_tabs->documents()) {
+    for (Document *document : m_tabs->documentsHere()) {
         if (pastCurrent)
             right.push_back(document);
         if (document == m_tabs->current())
             pastCurrent = true;
     }
-    return closeDocuments(right, false);
+    return closeHere(right);
 }
 
 bool FileCommands::closeAllUnchanged()
@@ -599,9 +623,12 @@ bool FileCommands::reload(Document *document)
     }
     // The encoding the tab has stays, also one the user chose: the file is read again in it.
     const DecodedFile decoded = decodeFileAs(bytes, document->encoding());
-    const ReloadPlace place(document->textArea());
+    std::vector<std::pair<ScintillaEditBase *, ReloadPlace>> places;
+    for (ScintillaEditBase *textArea : document->textAreas())
+        places.emplace_back(textArea, ReloadPlace(textArea));
     document->setTextFromFile(decoded.text);
-    place.putBack(document->textArea());
+    for (const auto &[textArea, place] : places)
+        place.putBack(textArea);
     document->setEncoding(decoded.encoding);
     document->rememberDiskState();
     return true;
@@ -640,12 +667,13 @@ void FileCommands::checkWatchedOnDisk()
         return std::find(open.begin(), open.end(), document) != open.end();
     };
     Document *wasCurrent = m_tabs->current();
+    const int wasArea = m_tabs->areaInUse();
     for (Document *document : m_tabs->documents()) {
         if (isOpen(document) && (document == wasCurrent || document->isUnreachable() || m_settings.watch == FileSettings::Watch::AllFiles))
             check(document);
     }
     if (m_tabs->current() != wasCurrent && isOpen(wasCurrent))
-        m_tabs->setCurrent(wasCurrent);
+        m_tabs->setCurrent(wasCurrent, wasArea);
     m_checkingDisk = false;
 }
 

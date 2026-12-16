@@ -24,9 +24,10 @@
 #include <QVBoxLayout>
 
 // --- Version ------------------------------------------------------------
-// highlighting_page.cpp 0.2.71
+// highlighting_page.cpp 0.2.83
 
 // --- Version history ----------------------------------------------------
+// v0.2.83: In the other view too
 // v0.2.71: The same word elsewhere, matching tags and links
 // v0.0.40: Initial release
 
@@ -43,7 +44,7 @@ HighlightingPage::HighlightingPage(TextHighlights &highlights, QSettings &settin
     m_sameWordCase = tick(word, QT_TRANSLATE_NOOP("Settings", "Match case"), false, Place::Indented);
     m_sameWordWhole = tick(word, QT_TRANSLATE_NOOP("Settings", "Whole word only"), false, Place::Indented);
     m_sameWordAsFind = tick(word, QT_TRANSLATE_NOOP("Settings", "Use the settings of Find"), false, Place::Indented);
-    setUsable(tick(word, QT_TRANSLATE_NOOP("Settings", "In the other view too"), false, Place::Indented), false);  // there is one view
+    m_sameWordOther = tick(word, QT_TRANSLATE_NOOP("Settings", "In the other view too"), false, Place::Indented);
     QVBoxLayout *all = group(QT_TRANSLATE_NOOP("Settings", "Style all occurrences"));
     tick(all, QT_TRANSLATE_NOOP("Settings", "Match case"));
     tick(all, QT_TRANSLATE_NOOP("Settings", "Whole word only"), true);
@@ -60,7 +61,7 @@ HighlightingPage::HighlightingPage(TextHighlights &highlights, QSettings &settin
     comesLater(all);
 
     use(m_saved);
-    for (QCheckBox *box : {m_sameWord, m_sameWordCase, m_sameWordWhole, m_sameWordAsFind, m_tags, m_attributes, m_zones, m_links, m_underline, m_box})
+    for (QCheckBox *box : {m_sameWord, m_sameWordCase, m_sameWordWhole, m_sameWordAsFind, m_sameWordOther, m_tags, m_attributes, m_zones, m_links, m_underline, m_box})
         connect(box, &QCheckBox::toggled, this, &HighlightingPage::take);
     connect(m_extraTypes, &QLineEdit::textChanged, this, &HighlightingPage::take);
 }
@@ -103,6 +104,7 @@ void HighlightingPage::use(const HighlightRules &rules)
     m_sameWordCase->setChecked(rules.sameWordMatchesCase);
     m_sameWordWhole->setChecked(rules.sameWordIsWhole);
     m_sameWordAsFind->setChecked(rules.sameWordIsAsInFind);
+    m_sameWordOther->setChecked(rules.sameWordIsInOther);
     m_tags->setChecked(rules.showsTags);
     m_attributes->setChecked(rules.showsAttributes);
     m_zones->setChecked(rules.looksInZones);
@@ -123,6 +125,7 @@ void HighlightingPage::take()
     rules.sameWordMatchesCase = m_sameWordCase->isChecked();
     rules.sameWordIsWhole = m_sameWordWhole->isChecked();
     rules.sameWordIsAsInFind = m_sameWordAsFind->isChecked();
+    rules.sameWordIsInOther = m_sameWordOther->isChecked();
     rules.showsTags = m_tags->isChecked();
     rules.showsAttributes = m_attributes->isChecked();
     rules.looksInZones = m_zones->isChecked();
@@ -133,6 +136,7 @@ void HighlightingPage::take()
     for (QCheckBox *box : {m_sameWordCase, m_sameWordWhole})
         setUsable(box, rules.showsSameWord && !rules.sameWordIsAsInFind);
     setUsable(m_sameWordAsFind, rules.showsSameWord);
+    setUsable(m_sameWordOther, rules.showsSameWord);
     for (QCheckBox *box : {m_attributes, m_zones})
         setUsable(box, rules.showsTags);
     for (QWidget *control : {static_cast<QWidget *>(m_underline), static_cast<QWidget *>(m_box), static_cast<QWidget *>(m_extraTypes)})

@@ -17,6 +17,7 @@
 
 #pragma once
 
+#include "documents/document_tabs.h"
 #include "search/text_search.h"
 
 #include <QColor>
@@ -26,9 +27,10 @@
 #include <QTimer>
 
 // --- Version ------------------------------------------------------------
-// match_background.h 0.2.71
+// match_background.h 0.2.83
 
 // --- Version history ----------------------------------------------------
+// v0.2.83: The area of tabs that is not in use
 // v0.2.71: The same word elsewhere, matching tags and links
 // v0.2.69: The bar of Incremental Search has its own
 // v0.1.50: Regular expressions
@@ -36,7 +38,6 @@
 
 namespace chrono_text {
 
-class DocumentTabs;
 class TextStyler;
 
 // Gives every match in view a background in the current tab, shortly after the text, the place in it or the search
@@ -48,7 +49,7 @@ class MatchBackground : public QObject
 public:
     // Two at the same time need an indicator each.
     MatchBackground(DocumentTabs *tabs, TextStyler *styler, QObject *parent = nullptr, int ownIndicator = indicator,
-                    const QString &themePart = QStringLiteral("Find matches highlight all"));
+                    const QString &themePart = QStringLiteral("Find matches highlight all"), DocumentTabs::Which which = DocumentTabs::Which::InUse);
     ~MatchBackground() override;
 
     // What to show; an empty query shows nothing.
@@ -73,6 +74,7 @@ private:
     void clear();
 
     DocumentTabs *m_tabs;
+    DocumentTabs::Which m_which;
     TextStyler *m_styler;
     QPointer<ScintillaEditBase> m_area;
     text_search::Query m_query;

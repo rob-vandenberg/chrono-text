@@ -39,9 +39,10 @@
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// document_tab_bar.cpp 0.2.82
+// document_tab_bar.cpp 0.2.83
 
 // --- Version history ----------------------------------------------------
+// v0.2.83: Whether its area is in use, and a tab dragged away
 // v0.2.82: Colors, large tabs, a menu, a middle click and what is under the mouse
 // v0.1.67: Nothing follows the mouse any more; the second click of a double click on a tab that got its buttons
 // v0.1.54: The tab under the mouse; a double click closes a tab; the bar and the colour of the others can be off
@@ -93,9 +94,11 @@ void DocumentTabBar::paintEvent(QPaintEvent *event)
 void DocumentTabBar::drawOver(QPainter &painter, const QRect &tab, int index, Qt::Edge barSide) const
 {
     if (index == currentIndex()) {
+        constexpr double half = 0.5;
         const int width = scaledSize(barHeight);
         if (m_settings.hasBar)
-            painter.fillRect(barSide == Qt::TopEdge ? QRect(tab.left(), tab.top(), tab.width(), width) : QRect(tab.left(), tab.top(), width, tab.height()), palette().color(QPalette::Highlight));
+            painter.fillRect(barSide == Qt::TopEdge ? QRect(tab.left(), tab.top(), tab.width(), width) : QRect(tab.left(), tab.top(), width, tab.height()),
+                             m_isInUse ? palette().color(QPalette::Highlight) : tab_look::mixed(palette().color(QPalette::WindowText), palette().color(QPalette::Window), half));
         return;
     }
     // Not over a color: its name would be hard to read.
@@ -104,6 +107,25 @@ void DocumentTabBar::drawOver(QPainter &painter, const QRect &tab, int index, Qt
     QColor dimmed = palette().color(QPalette::Window);
     dimmed.setAlpha(dimmedAlpha);
     painter.fillRect(tab, dimmed);
+}
+
+void DocumentTabBar::setIsInUse(bool isInUse)
+{
+    m_isInUse = isInUse;
+    update();
+}
+
+void DocumentTabBar::setTakesDrop(std::function<bool(const QPoint &)> takesDrop)
+{
+    m_takesDrop = std::move(takesDrop);
+}
+
+void DocumentTabBar::showDrop(QWidget *shown, const QPoint &place) const
+{
+    if (m_takesDrop && m_takesDrop(place))
+        shown->setCursor(Qt::DragMoveCursor);
+    else
+        shown->unsetCursor();
 }
 
 void DocumentTabBar::setColors(std::function<QColor(int)> colorOf)
@@ -192,11 +214,26 @@ void DocumentTabBar::rememberPress(int index, const QMouseEvent *event)
     m_pressed = tabData(index);
     m_pressedAt = event->globalPosition();
     m_pressedTime = event->timestamp();
+    m_isDragged = false;
+    emit pressed();
+}
+
+void DocumentTabBar::mouseMoveEvent(QMouseEvent *event)
+{
+    QTabBar::mouseMoveEvent(event);
+    if (!event->buttons().testFlag(Qt::LeftButton) || !m_pressed.isValid() || !isMovable())
+        return;
+    m_isDragged = m_isDragged || (event->globalPosition() - m_pressedAt).manhattanLength() >= QApplication::startDragDistance();
+    if (m_isDragged)
+        showDrop(this, event->globalPosition().toPoint());
 }
 
 void DocumentTabBar::mouseReleaseEvent(QMouseEvent *event)
 {
     QTabBar::mouseReleaseEvent(event);
+    unsetCursor();
+    if (event->button() == Qt::LeftButton && std::exchange(m_isDragged, false) && !rect().contains(event->position().toPoint()))
+        emit letGo(currentIndex(), event->globalPosition().toPoint());
     const int middle = std::exchange(m_middle, -1);
     if (event->button() == Qt::MiddleButton && middle >= 0 && tabAt(event->position().toPoint()) == middle)
         emit tabMiddleClicked(middle);

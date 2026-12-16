@@ -33,9 +33,10 @@
 #include <array>
 
 // --- Version ------------------------------------------------------------
-// text_links.cpp 0.2.71
+// text_links.cpp 0.2.83
 
 // --- Version history ----------------------------------------------------
+// v0.2.83: Links in both areas of tabs
 // v0.2.71: Initial release
 
 namespace chrono_text {
@@ -64,11 +65,16 @@ bool isProgram(const QFileInfo &file)
 
 } // namespace
 
-TextLinks::TextLinks(DocumentTabs *tabs, TextStyler *styler, std::function<void(const QString &)> showProblem, QObject *parent)
-    : ViewHighlight(tabs, styler, parent)
+TextLinks::TextLinks(DocumentTabs *tabs, TextStyler *styler, std::function<void(const QString &)> showProblem, QObject *parent,
+                     DocumentTabs::Which which)
+    : ViewHighlight(tabs, styler, parent, which)
     , m_showProblem(std::move(showProblem))
     , m_opener([](const QUrl &url) { return QDesktopServices::openUrl(url); })
 {
+    if (which == DocumentTabs::Which::Other) {
+        m_line = otherLineIndicator;
+        m_letter = otherLetterIndicator;
+    }
 }
 
 void TextLinks::setRules(const HighlightRules &rules)
@@ -79,9 +85,18 @@ void TextLinks::setRules(const HighlightRules &rules)
     soon();
 }
 
+void TextLinks::arrive()
+{
+    disconnect(m_clicks);
+    m_connected = area();
+    m_clicks = connect(area(), &ScintillaEditBase::doubleClick, this, [this](Position place) { openAt(place); });
+}
+
 void TextLinks::leave()
 {
     clear();
+    hide(m_line);
+    hide(m_letter);
     disconnect(m_clicks);
     m_connected = nullptr;
 }
@@ -89,8 +104,8 @@ void TextLinks::leave()
 void TextLinks::clear()
 {
     if (!m_shown.empty()) {
-        mark(lineIndicator, {});
-        mark(letterIndicator, {});
+        mark(m_line, {});
+        mark(m_letter, {});
     }
     m_shown.clear();
 }
@@ -104,28 +119,26 @@ void TextLinks::showLook()
     const int line = m_rules.underlinesLinks ? INDIC_PLAIN : INDIC_HIDDEN;
     const int lineUnderMouse = m_rules.boxesLinks ? INDIC_FULLBOX : line;
     const auto is = [this](unsigned int message, int indicator, Scintilla::sptr_t value) { return area()->send(message, static_cast<Scintilla::uptr_t>(indicator)) == value; };
-    if (is(SCI_INDICGETSTYLE, lineIndicator, line) && is(SCI_INDICGETHOVERSTYLE, lineIndicator, lineUnderMouse) && is(SCI_INDICGETFORE, lineIndicator, text)
-        && is(SCI_INDICGETHOVERFORE, lineIndicator, link) && is(SCI_INDICGETHOVERSTYLE, letterIndicator, INDIC_TEXTFORE))
+    if (is(SCI_INDICGETSTYLE, m_line, line) && is(SCI_INDICGETHOVERSTYLE, m_line, lineUnderMouse) && is(SCI_INDICGETFORE, m_line, text)
+        && is(SCI_INDICGETHOVERFORE, m_line, link) && is(SCI_INDICGETHOVERSTYLE, m_letter, INDIC_TEXTFORE))
         return;
     constexpr int boxFill = 40;  // of 255
     constexpr int boxLine = 160;
-    set(SCI_INDICSETSTYLE, lineIndicator, line);
-    set(SCI_INDICSETHOVERSTYLE, lineIndicator, lineUnderMouse);
-    set(SCI_INDICSETFORE, lineIndicator, text);
-    set(SCI_INDICSETHOVERFORE, lineIndicator, link);
-    set(SCI_INDICSETALPHA, lineIndicator, boxFill);
-    set(SCI_INDICSETOUTLINEALPHA, lineIndicator, boxLine);
-    set(SCI_INDICSETSTYLE, letterIndicator, INDIC_HIDDEN);
-    set(SCI_INDICSETHOVERSTYLE, letterIndicator, INDIC_TEXTFORE);
-    set(SCI_INDICSETFORE, letterIndicator, link);
+    set(SCI_INDICSETSTYLE, m_line, line);
+    set(SCI_INDICSETHOVERSTYLE, m_line, lineUnderMouse);
+    set(SCI_INDICSETFORE, m_line, text);
+    set(SCI_INDICSETHOVERFORE, m_line, link);
+    set(SCI_INDICSETALPHA, m_line, boxFill);
+    set(SCI_INDICSETOUTLINEALPHA, m_line, boxLine);
+    set(SCI_INDICSETSTYLE, m_letter, INDIC_HIDDEN);
+    set(SCI_INDICSETHOVERSTYLE, m_letter, INDIC_TEXTFORE);
+    set(SCI_INDICSETFORE, m_letter, link);
 }
 
 void TextLinks::update()
 {
-    if (m_connected != area()) {
-        m_connected = area();
-        m_clicks = connect(area(), &ScintillaEditBase::doubleClick, this, [this](Position place) { openAt(place); });
-    }
+    if (m_connected != area())
+        arrive();
     showLook();
     std::vector<Range> links = m_rules.showsLinks ? linksInView() : std::vector<Range>();
     // Showing tells that the text area changed, which brings us here again: then nothing is left to do.
@@ -134,8 +147,8 @@ void TextLinks::update()
     m_isStale = false;
     if (links.empty() && m_shown.empty())
         return;
-    mark(lineIndicator, links);
-    mark(letterIndicator, links);
+    mark(m_line, links);
+    mark(m_letter, links);
     m_shown = std::move(links);
 }
 

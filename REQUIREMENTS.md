@@ -822,6 +822,17 @@ to 4), and the owner's decisions.
    Without the list each press goes to another tab at once. Most recently used first (on): the order in which the tabs were used, else that of the tabs. A key the user gave to a command goes before it.
 5. Preview, When pointing at a tab: after half a second a small picture of that tab's text, with its path in place of the hint; never for the active tab.
 
+### Two texts side by side (the View menu; description 20, version 14)
+
+1. Move to Other View takes the tab to a second area with its own tab bar beside the first; Clone to Other View shows the same text in both. Both are in the View menu and in the menu of a tab. The last tab of the first area can't be moved away: the item is grey. The second area closes with its last tab; when the first one loses its last tab by closing, the second takes its place.
+2. A clone is one document: a change shows at once in both, with one Undo, one state of changes, one set of bookmarks, the same hidden lines, and the same word wrap. The caret, scrolling, folding and zoom are each area's own. A cloned tab has no second clone. Moving it to the other area closes it here.
+3. The line between the two can be dragged; a double click makes both equal; a right click on it offers Rotate to Right and Rotate to Left, which put the areas beside or below each other. Place and direction are remembered. A tab can be dragged from one tab bar to the other, not when the order is locked.
+4. Every command works on the area that had the focus last: the bar on its active tab is blue, that in the other area grey. Focus on Another View (F8) goes to the other one. A new tab opens there, and View › Tab, Close All to the Left and Close All to the Right count only its tabs. A file that is open in either area is shown there, not opened again.
+5. Closing one of two clones never asks and loses nothing; closing the last one asks as always. Save All, Close All, Find All in All Opened Documents, Replace All in All Opened Documents and the number of files count a clone once. Close All But Active Document leaves only the active tab.
+6. Synchronize Vertical Scrolling and Synchronize Horizontal Scrolling: both areas move the same number of lines or columns, from where they stood when it was switched on; another tab in one of them starts from where it stands then. Zoom › Synchronize Across Views: both have the same zoom. The three are grey, and off, without a second area, and a start begins with them off.
+7. Post-It and Distraction Free Mode show only the area in use; Full Screen shows both.
+8. The areas, which tab stands where, the clones and their places are kept for the next start, unsaved changes included, also after a crash. A list of tabs of an older version opens as before, in one area.
+
 ### Bookmarks and changed lines (the Search menu; description 17, version 2)
 
 1. A bookmark is a blue round mark in a margin of its own between the line numbers and the text. A click there sets or clears one, and so does Toggle Bookmark for the line of the
@@ -849,7 +860,7 @@ to 4), and the owner's decisions.
    when that is on, and opens by a double click in the program of the desktop. Signs behind it that belong to the sentence are left out. A link to a file that is a program or a script
    opens only its folder. When nothing can open a link, the status bar says so.
 4. The colors are the theme's; one that can't be seen on the background is replaced by that of the text. Only the text in view is looked at for words and links.
-5. Grey until later: "In the other view too" and "Style all occurrences".
+5. "In the other view too" (off): also in the other area of tabs (see "Two texts side by side"). Grey until later: "Style all occurrences".
 
 ### Replace
 

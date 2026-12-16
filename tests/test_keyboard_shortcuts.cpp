@@ -39,9 +39,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_keyboard_shortcuts.cpp 0.2.82
+// test_keyboard_shortcuts.cpp 0.2.83
 
 // --- Version history ----------------------------------------------------
+// v0.2.83: F8 is Focus on Another View now
 // v0.2.82: Another free key: Ctrl+Num+7 chooses the 7th tab
 // v0.2.76: Ctrl+K belongs to a command now
 // v0.2.73: Find in Files
@@ -342,7 +343,7 @@ void TestKeyboardShortcuts::theTextAreaFollowsItsKeys()
     QCOMPARE(text(), QByteArray("one\ntwo\n"));
     for (const auto &[name, pressed, modifiers] : std::initializer_list<std::tuple<const char *, Qt::Key, Qt::KeyboardModifiers>>{
              {"Ctrl+Alt+K", Qt::Key_K, Qt::ControlModifier | Qt::AltModifier},
-             {"F8", Qt::Key_F8, Qt::NoModifier},
+             {"F9", Qt::Key_F9, Qt::NoModifier},
              {"Meta+K", Qt::Key_K, Qt::MetaModifier},
              {"Ctrl+Num+0", Qt::Key_0, Qt::ControlModifier | Qt::KeypadModifier}}) {
         m_section->assign(deleteLine, key(name));
@@ -353,7 +354,7 @@ void TestKeyboardShortcuts::theTextAreaFollowsItsKeys()
     // In a tab opened later too.
     m_window->actionFor(Command::New)->trigger();
     fill();
-    QTest::keyClick(area(), Qt::Key_F8);
+    QTest::keyClick(area(), Qt::Key_F9);
     QCOMPARE(text(), QByteArray("two\n"));
 }
 
@@ -361,12 +362,12 @@ void TestKeyboardShortcuts::theKeysAreKeptForTheNextStart()
 {
     m_section->assign(saveCopy, key("Ctrl+Shift+F9"));
     m_section->removeButton(save, 0)->click();
-    m_section->assign(deleteLine, key("F8"));
+    m_section->assign(deleteLine, key("F9"));
     m_section->save();
     startProgram();
     QCOMPARE(m_section->shownKeys(saveCopy), QStringList({"Ctrl+Shift+F9"}));
     QVERIFY(m_section->shownKeys(save).isEmpty());
-    QCOMPARE(m_section->shownKeys(deleteLine), QStringList({"Ctrl+Shift+L", "F8"}));
+    QCOMPARE(m_section->shownKeys(deleteLine), QStringList({"Ctrl+Shift+L", "F9"}));
     QCOMPARE(m_section->shownKeys(undo), QStringList({"Ctrl+Z", "Alt+Backspace"}));
     QVERIFY(!m_section->hasChanges());
     // Only what differs from the defaults is kept.

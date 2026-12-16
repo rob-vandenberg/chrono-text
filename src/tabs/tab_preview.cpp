@@ -31,9 +31,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// tab_preview.cpp 0.2.82
+// tab_preview.cpp 0.2.83
 
 // --- Version history ----------------------------------------------------
+// v0.2.83: Two areas of tabs
 // v0.2.82: Initial release
 
 namespace chrono_text {
@@ -65,17 +66,19 @@ TabPreview::TabPreview(DocumentTabs *tabs, QWidget *window)
     m_moment->setSingleShot(true);
     m_moment->setInterval(moment);
     connect(m_moment, &QTimer::timeout, this, &TabPreview::showPicture);
-    connect(m_tabs, &DocumentTabs::pointedAt, this, &TabPreview::point);
+    connect(m_tabs, &DocumentTabs::pointedAt, this, [this](Document *document, ScintillaEditBase *textArea, const QRect &place) { point(document, place, textArea); });
+    connect(m_tabs, &DocumentTabs::otherChanged, this, &TabPreview::leave);
     connect(m_tabs, &DocumentTabs::currentChanged, this, [this] { point(nullptr, {}); });
     connect(m_tabs, &DocumentTabs::arrangementChanged, this, [this] { point(nullptr, {}); });
 }
 
-void TabPreview::point(Document *document, const QRect &place)
+void TabPreview::point(Document *document, const QRect &place, ScintillaEditBase *textArea)
 {
     hide();
     m_document = document;
+    m_textArea = textArea;
     m_place = place;
-    if (document != nullptr && document != m_tabs->current() && m_tabs->settings().hasPreviews)
+    if (document != nullptr && m_tabs->settings().hasPreviews)
         m_moment->start();
     else
         m_moment->stop();
@@ -83,12 +86,11 @@ void TabPreview::point(Document *document, const QRect &place)
 
 void TabPreview::showPicture()
 {
-    if (m_document.isNull() || !window()->isActiveWindow())
+    if (m_document.isNull() || m_textArea.isNull() || !window()->isActiveWindow())
         return;
     // As it looks when the tab comes in front: the text area of a hidden tab can still have another size.
-    ScintillaEditBase *area = m_document->textArea();
-    area->resize(m_tabs->current()->textArea()->size());
-    const QPixmap whole = area->grab();
+    m_textArea->resize(m_textArea->parentWidget()->contentsRect().size());
+    const QPixmap whole = m_textArea->grab();
     const QSize room = QSize(scaledSize(widest), scaledSize(highest)) * whole.devicePixelRatio();
     QPixmap small = whole.scaled(room.boundedTo(whole.size()), Qt::KeepAspectRatio, Qt::SmoothTransformation);
     small.setDevicePixelRatio(whole.devicePixelRatio());

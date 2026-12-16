@@ -17,20 +17,26 @@
 
 #pragma once
 
+#include <cstdint>
+
+#include <ScintillaTypes.h>
+
 #include <QByteArray>
 #include <QDateTime>
 #include <QObject>
 #include <QString>
 
 #include <optional>
+#include <vector>
 
 class ScintillaEditBase;
 class QWidget;
 
 // --- Version ------------------------------------------------------------
-// document.h 0.2.82
+// document.h 0.2.83
 
 // --- Version history ----------------------------------------------------
+// v0.2.83: A second text area with the same text
 // v0.2.82: The color of its tab
 // v0.2.81: The tab that follows its file
 // v0.2.80: Word wrap
@@ -58,7 +64,16 @@ public:
     explicit Document(QWidget *areaParent, QObject *parent = nullptr);
     ~Document() override;
 
+    // The one in use.
     ScintillaEditBase *textArea() const;
+    // One, or two when the document has a tab in both areas of tabs. They share the text with its Undo, bookmarks and marks of changed lines; the
+    // caret, the scrolling, the folding and the zoom are each one's own.
+    const std::vector<ScintillaEditBase *> &textAreas() const { return m_textAreas; }
+    // Starts with the caret, the view and the zoom of the one in use.
+    ScintillaEditBase *addTextArea(QWidget *areaParent);
+    // Deletes one of the two.
+    void removeTextArea(ScintillaEditBase *textArea);
+    void useTextArea(ScintillaEditBase *textArea);
 
     // The full path; empty for a new file.
     QString path() const;
@@ -157,14 +172,18 @@ signals:
     void stateChanged();
     // Text was typed, deleted or replaced.
     void edited();
+    // As the text area tells it, once for the document.
+    void modified(Scintilla::ModificationFlags type, Scintilla::Position place, Scintilla::Position length);
     // The file that could not be reached was read.
     void reached();
 
 private:
+    void setUp(ScintillaEditBase *textArea);
     void takeFirstLine();
     void showReadOnly();
 
     ScintillaEditBase *m_textArea;
+    std::vector<ScintillaEditBase *> m_textAreas;
     QString m_path;
     int m_newNumber = 0;
     bool m_isNamedByFirstLine = false;

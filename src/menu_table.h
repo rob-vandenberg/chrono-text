@@ -3,9 +3,10 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// menu_table.h 0.2.82
+// menu_table.h 0.2.83
 
 // --- Version history ----------------------------------------------------
+// v0.2.83: Two texts side by side
 // v0.2.82: The submenu Tab
 // v0.2.81: The modes of the window, the browsers, Summary and Monitoring
 // v0.2.80: The View menu: symbols, word wrap, folding and hidden lines
@@ -249,6 +250,12 @@ enum class Command {
     TabColor4,
     TabColor5,
     RemoveTabColor,
+    MoveToOtherView,
+    CloneToOtherView,
+    FocusOtherView,
+    SynchronizeVertical,
+    SynchronizeHorizontal,
+    SynchronizeZoom,
 };
 
 // The text of a separator line.

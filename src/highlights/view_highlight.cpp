@@ -27,16 +27,18 @@
 #include <QEvent>
 
 // --- Version ------------------------------------------------------------
-// view_highlight.cpp 0.2.71
+// view_highlight.cpp 0.2.83
 
 // --- Version history ----------------------------------------------------
+// v0.2.83: The area of tabs that is not in use
 // v0.2.71: Initial release
 
 namespace chrono_text {
 
-ViewHighlight::ViewHighlight(DocumentTabs *tabs, TextStyler *styler, QObject *parent)
+ViewHighlight::ViewHighlight(DocumentTabs *tabs, TextStyler *styler, QObject *parent, DocumentTabs::Which which)
     : QObject(parent)
     , m_tabs(tabs)
+    , m_which(which)
     , m_styler(styler)
 {
     constexpr int shortly = 100;  // milliseconds after the last change
@@ -46,21 +48,31 @@ ViewHighlight::ViewHighlight(DocumentTabs *tabs, TextStyler *styler, QObject *pa
         if (m_area != nullptr)
             update();
     });
-    connect(m_tabs, &DocumentTabs::currentChanged, this, [this](Document *document) {
-        follow(document == nullptr ? nullptr : document->textArea());
+    const auto followNow = [this] {
+        follow(m_tabs->textArea(m_which));
         forget();  // the text area of before can be gone already: then leave() was not called
-    });
+    };
+    if (m_which == DocumentTabs::Which::InUse)
+        connect(m_tabs, &DocumentTabs::currentChanged, this, followNow);
+    else
+        connect(m_tabs, &DocumentTabs::otherChanged, this, followNow);
     connect(m_tabs, &DocumentTabs::documentChanged, this, [this](Document *document) {
-        if (document == m_tabs->current())
+        if (document == this->document())
             soon();  // its language can be another
     });
     connect(m_styler, &TextStyler::themeChanged, this, &ViewHighlight::soon);
-    follow(m_tabs->current() == nullptr ? nullptr : m_tabs->current()->textArea());
+    follow(m_tabs->textArea(m_which));
 }
 
 Document *ViewHighlight::document() const
 {
-    return m_tabs->current();
+    return m_tabs->currentIn(m_which == DocumentTabs::Which::InUse ? m_tabs->areaInUse() : 1 - m_tabs->areaInUse());
+}
+
+void ViewHighlight::hide(int indicator) const
+{
+    for (const unsigned int look : {SCI_INDICSETSTYLE, SCI_INDICSETHOVERSTYLE})
+        m_area->send(look, static_cast<Scintilla::uptr_t>(indicator), INDIC_HIDDEN);
 }
 
 void ViewHighlight::soon()
@@ -87,6 +99,7 @@ void ViewHighlight::follow(ScintillaEditBase *area)
                 forget();
         });
         m_area->installEventFilter(this);
+        arrive();
     }
     soon();
 }

@@ -2,6 +2,19 @@
 <!DOCTYPE TS>
 <TS version="2.1">
 <context>
+    <name>AreaSplitter</name>
+    <message>
+        <location filename="../src/tabs/area_splitter.cpp" line="+53"/>
+        <source>Rotate to &amp;Right</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Rotate to &amp;Left</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>CAboutBox</name>
     <message>
         <location filename="../src/c_about_box.cpp" line="+347"/>
@@ -569,12 +582,12 @@
 <context>
     <name>Documents</name>
     <message>
-        <location filename="../src/documents/document.cpp" line="+118"/>
+        <location filename="../src/documents/document.cpp" line="+185"/>
         <source>new %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/documents/document_tabs.cpp" line="+443"/>
+        <location filename="../src/tabs/tab_area.cpp" line="+458"/>
         <source>Unpin</source>
         <translation type="unfinished"></translation>
     </message>
@@ -620,7 +633,7 @@
 <context>
     <name>MainWindow</name>
     <message>
-        <location filename="../src/main_window.cpp" line="+737"/>
+        <location filename="../src/main_window.cpp" line="+740"/>
         <source>Line %1 has no number. Nothing was sorted.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2044,7 +2057,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/menus/view_menu.cpp" line="+15"/>
+        <location filename="../src/menus/view_menu.cpp" line="+16"/>
         <source>&amp;View</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3555,7 +3568,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/settings_pages/highlighting_page.cpp" line="+36"/>
+        <location filename="../src/settings_pages/highlighting_page.cpp" line="+37"/>
         <source>Highlighting</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5709,7 +5722,7 @@
 <context>
     <name>TabMenu</name>
     <message>
-        <location filename="../src/tabs/tab_menu.cpp" line="+50"/>
+        <location filename="../src/tabs/tab_menu.cpp" line="+51"/>
         <source>&amp;Close</source>
         <translation type="unfinished"></translation>
     </message>
@@ -10871,7 +10884,7 @@ Continue?</source>
 <context>
     <name>chrono_text::FileCommands</name>
     <message>
-        <location filename="../src/documents/file_commands.cpp" line="+241"/>
+        <location filename="../src/documents/file_commands.cpp" line="+242"/>
         <source>Amount of files to open is too large</source>
         <translation type="unfinished"></translation>
     </message>
@@ -10912,20 +10925,20 @@ Folder &quot;%2&quot; doesn&apos;t exist.</source>
         <location line="+6"/>
         <location line="+72"/>
         <location line="+34"/>
-        <location line="+208"/>
-        <location line="+109"/>
+        <location line="+231"/>
+        <location line="+113"/>
         <source>ERROR</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-423"/>
-        <location line="+314"/>
-        <location line="+109"/>
+        <location line="-450"/>
+        <location line="+337"/>
+        <location line="+113"/>
         <source>Cannot open file &quot;%1&quot;.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-396"/>
+        <location line="-423"/>
         <location line="+4"/>
         <source>Save failed</source>
         <translation type="unfinished"></translation>
@@ -10980,7 +10993,7 @@ Please remove read-only then save your file.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+53"/>
+        <location line="+54"/>
         <source>Save</source>
         <translation type="unfinished"></translation>
     </message>
@@ -10990,7 +11003,7 @@ Please remove read-only then save your file.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+114"/>
+        <location line="+136"/>
         <source>Reload</source>
         <translation type="unfinished"></translation>
     </message>
@@ -11011,7 +11024,7 @@ Do you want to reload it?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+87"/>
+        <location line="+91"/>
         <source>Keep non existing file</source>
         <translation type="unfinished"></translation>
     </message>
@@ -12189,7 +12202,7 @@ Keep this file in editor?</source>
 <context>
     <name>chrono_text::TextLinks</name>
     <message>
-        <location filename="../src/highlights/text_links.cpp" line="+192"/>
+        <location filename="../src/highlights/text_links.cpp" line="+205"/>
         <source>The link can&apos;t be opened: &quot;%1&quot;.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -12238,7 +12251,7 @@ Keep this file in editor?</source>
 <context>
     <name>chrono_text::WindowModes</name>
     <message>
-        <location filename="../src/view/window_modes.cpp" line="+250"/>
+        <location filename="../src/view/window_modes.cpp" line="+253"/>
         <source>Back to the window (Esc)</source>
         <translation type="unfinished"></translation>
     </message>

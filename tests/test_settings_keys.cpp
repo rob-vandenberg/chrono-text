@@ -48,9 +48,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_settings_keys.cpp 0.2.80
+// test_settings_keys.cpp 0.2.83
 
 // --- Version history ----------------------------------------------------
+// v0.2.83: F8 is Focus on Another View now
 // v0.2.80: The page Special characters works
 // v0.2.79: The page Auto-Completion works
 // v0.2.71: The page Highlighting works
@@ -340,17 +341,17 @@ void TestSettingsKeys::restoreDefaultsWorksOnOneSubSectionAndAsks()
 void TestSettingsKeys::theSameKeyMayStandInBothWindows()
 {
     // No question opens: it would stay unanswered.
-    shortcuts("Settings")->assign(toNext, key("F8"));
-    shortcuts("File")->assign(save, key("F8"));
+    shortcuts("Settings")->assign(toNext, key("F9"));
+    shortcuts("File")->assign(save, key("F9"));
     shortcuts("Settings")->assign(toNext, key("Ctrl+S"));
-    QCOMPARE(shortcuts("File")->shownKeys(save), QStringList({"Ctrl+S", "F8"}));
-    QCOMPARE(shortcuts("Settings")->shownKeys(toNext), QStringList({"PgDown", "F8", "Ctrl+S"}));
+    QCOMPARE(shortcuts("File")->shownKeys(save), QStringList({"Ctrl+S", "F9"}));
+    QCOMPARE(shortcuts("Settings")->shownKeys(toNext), QStringList({"PgDown", "F9", "Ctrl+S"}));
     // Find Next has F3 in the text, Search settings has it there.
     QCOMPARE(shortcuts("Search")->shownKeys("Search/Find Next"), QStringList({"F3"}));
     m_window->apply();
     startProgram();
-    QCOMPARE(shortcuts("File")->shownKeys(save), QStringList({"Ctrl+S", "F8"}));
-    QCOMPARE(shortcuts("Settings")->shownKeys(toNext), QStringList({"PgDown", "F8", "Ctrl+S"}));
+    QCOMPARE(shortcuts("File")->shownKeys(save), QStringList({"Ctrl+S", "F9"}));
+    QCOMPARE(shortcuts("Settings")->shownKeys(toNext), QStringList({"PgDown", "F9", "Ctrl+S"}));
     QCOMPARE(shortcuts("Settings")->shownKeys(toSearch), QStringList({"F3", "Ctrl+F"}));
 }
 

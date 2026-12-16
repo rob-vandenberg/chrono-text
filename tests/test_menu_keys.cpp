@@ -44,9 +44,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_menu_keys.cpp 0.1.67
+// test_menu_keys.cpp 0.2.83
 
 // --- Version history ----------------------------------------------------
+// v0.2.83: The tab bar in use
 // v0.1.67: Every tab has its buttons for the test of their size
 // v0.0.38: The buttons of open tabs follow the UI scaling
 // v0.0.37: Initial release
@@ -432,7 +433,7 @@ void TestMenuKeys::theTabInFrontHasItsOwnBackground()
     QFETCH(int, scale);
     chrono_text::setProgramScale(scale);
     m_window->actionFor(Command::New)->trigger();
-    auto *tabs = m_window->findChild<chrono_text::DocumentTabBar *>();
+    auto *tabs = m_window->documentTabs()->tabBar();
     const auto colour = [tabs](int index) {
         QCoreApplication::processEvents();
         const QRect tab = tabs->tabRect(index);
@@ -452,7 +453,7 @@ void TestMenuKeys::theTabInFrontHasItsOwnBackground()
 void TestMenuKeys::theButtonsOfOpenTabsFollowTheScaling()
 {
     m_window->actionFor(Command::New)->trigger();
-    auto *tabs = m_window->findChild<chrono_text::DocumentTabBar *>();
+    auto *tabs = m_window->documentTabs()->tabBar();
     chrono_text::TabSettings settings;
     settings.othersHaveButtons = true;
     m_window->documentTabs()->setSettings(settings);

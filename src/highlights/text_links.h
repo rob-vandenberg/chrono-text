@@ -26,9 +26,10 @@
 #include <functional>
 
 // --- Version ------------------------------------------------------------
-// text_links.h 0.2.71
+// text_links.h 0.2.83
 
 // --- Version history ----------------------------------------------------
+// v0.2.83: Links in both areas of tabs
 // v0.2.71: Initial release
 
 namespace chrono_text {
@@ -41,11 +42,14 @@ class TextLinks : public ViewHighlight
 public:
     static constexpr int lineIndicator = 8;  // numbers that no theme names
     static constexpr int letterIndicator = 9;
+    static constexpr int otherLineIndicator = 10;  // in the area that isn't in use: it can show the same text
+    static constexpr int otherLetterIndicator = 11;
 
     using Opener = std::function<bool(const QUrl &)>;
 
     // `showProblem` says why a link was not opened.
-    TextLinks(DocumentTabs *tabs, TextStyler *styler, std::function<void(const QString &)> showProblem, QObject *parent);
+    TextLinks(DocumentTabs *tabs, TextStyler *styler, std::function<void(const QString &)> showProblem, QObject *parent,
+              DocumentTabs::Which which = DocumentTabs::Which::InUse);
 
     void setRules(const HighlightRules &rules);
     // What opens an address, in place of the desktop; for the tests.
@@ -56,6 +60,7 @@ public:
 
 protected:
     void update() override;
+    void arrive() override;
     void leave() override;
     void forget() override { m_isStale = true; }
 
@@ -74,6 +79,8 @@ private:
     bool m_isStale = false;  // the text changed since they were shown
     QMetaObject::Connection m_clicks;
     QPointer<ScintillaEditBase> m_connected;
+    int m_line = lineIndicator;
+    int m_letter = letterIndicator;
 };
 
 } // namespace chrono_text

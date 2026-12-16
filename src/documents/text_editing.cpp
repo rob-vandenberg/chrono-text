@@ -31,9 +31,10 @@
 
 
 // --- Version ------------------------------------------------------------
-// text_editing.cpp 0.2.77
+// text_editing.cpp 0.2.83
 
 // --- Version history ----------------------------------------------------
+// v0.2.83: Documents with two text areas
 // v0.2.77: Several selections, automatic indent, and selecting between two characters
 // v0.1.57: Control characters
 // v0.1.43: Initial release
@@ -89,8 +90,10 @@ void TextEditing::setTyping(const TypingRules &typing)
     if (typing == m_typing)
         return;
     m_typing = typing;
-    for (Document *document : m_tabs->documents())
-        applyTyping(document->textArea(), m_typing);
+    for (const Document *document : m_tabs->documents()) {
+        for (ScintillaEditBase *textArea : document->textAreas())
+            applyTyping(textArea, m_typing);
+    }
 }
 
 void TextEditing::setIndentation(const Indentation &indentation)
@@ -117,7 +120,8 @@ void TextEditing::applyIndent(Document *document)
     area->send(SCI_SETINDENT, 0);  // as wide as a tab
     area->send(SCI_SETUSETABS, indent.hasSpaces ? 0 : 1);
     area->send(SCI_SETBACKSPACEUNINDENTS, indent.backspaceRemovesIt ? 1 : 0);
-    AutoIndent::of(area)->set(m_indentation.automatic, document->language());
+    for (ScintillaEditBase *textArea : document->textAreas())
+        AutoIndent::of(textArea)->set(m_indentation.automatic, document->language());
 }
 
 } // namespace chrono_text

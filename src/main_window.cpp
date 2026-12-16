@@ -1,5 +1,6 @@
 #include "main_window.h"
 
+#include "tabs/area_commands.h"
 #include "tabs/tab_commands.h"
 #include "view/file_view_commands.h"
 #include "view/view_commands.h"
@@ -78,9 +79,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// main_window.cpp 0.2.82
+// main_window.cpp 0.2.83
 
 // --- Version history ----------------------------------------------------
+// v0.2.83: Two texts side by side
 // v0.2.82: The submenu Tab, Ctrl+Tab and the preview
 // v0.2.81: The modes of the window, the browsers, Summary and Monitoring; back from the taskbar as it was
 // v0.2.80: The View menu
@@ -251,6 +253,7 @@ MainWindow::MainWindow(QSettings *settings, const QString &backupFolder, QWidget
                                             .needsEscape = [this] { return m_completion->list()->isVisible() || m_completion->box()->isVisible(); }}, m_actions, this);
     connect(m_modes, &chrono_text::WindowModes::textAlone, this, [this] { m_incremental->close(); });
     m_tabCommands = new chrono_text::TabCommands({.tabs = m_tabs, .files = m_files, .styler = m_styler, .settings = m_settings, .window = this}, m_actions, this);
+    m_areaCommands = new chrono_text::AreaCommands(m_tabs, m_settings, m_actions, this);
     // Two panels at one side share it with tabs, never one above the other.
     setDockOptions(AnimatedDocks | AllowTabbedDocks | ForceTabbedDocks);
     const auto insertText = [this](const QByteArray &text) { m_documentCommands->insertText(text); };
@@ -730,7 +733,7 @@ void MainWindow::run(Command command)
         m_files->reloadFromDisk(m_tabs->current());
         return;
     default:
-        if (m_tabCommands->run(command) || m_modes->run(command) || m_fileView->run(command) || m_view->run(command) || m_completion->run(command) || m_documentCommands->run(command))
+        if (m_tabCommands->run(command) || m_areaCommands->run(command) || m_modes->run(command) || m_fileView->run(command) || m_view->run(command) || m_completion->run(command) || m_documentCommands->run(command))
             return;
         if (const std::optional<std::ptrdiff_t> line = chrono_text::runEditCommand(textArea(), command)) {
             constexpr int moment = 8000;  // milliseconds

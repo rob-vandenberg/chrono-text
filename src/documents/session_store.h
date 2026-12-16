@@ -29,11 +29,14 @@
 #include <set>
 
 // --- Version ------------------------------------------------------------
-// session_store.h 0.1.55
+// session_store.h 0.2.83
 
 // --- Version history ----------------------------------------------------
+// v0.2.83: The second area of tabs
 // v0.1.55: What comes back at the start, and leaving after the questions
 // v0.0.13: Initial release
+
+class ScintillaEditBase;
 
 namespace chrono_text {
 
@@ -66,6 +69,10 @@ public:
 private:
     void watch(Document *document);
     bool store(bool isAnswered);
+    void show(const QJsonObject &list, const std::map<int, Document *> &opened);
+    void keepSecondArea(QJsonObject &list, const std::map<const Document *, int> &places) const;
+    // The document's text area in an area of tabs, or the only one it has.
+    ScintillaEditBase *areaIn(const Document *document, int area) const;
 
     DocumentTabs *m_tabs;
     QString m_folder;

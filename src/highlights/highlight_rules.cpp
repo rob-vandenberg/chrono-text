@@ -20,9 +20,10 @@
 #include <QSettings>
 
 // --- Version ------------------------------------------------------------
-// highlight_rules.cpp 0.2.71
+// highlight_rules.cpp 0.2.83
 
 // --- Version history ----------------------------------------------------
+// v0.2.83: The same word in the other area
 // v0.2.71: Initial release
 
 namespace chrono_text {
@@ -33,6 +34,7 @@ const QString sameWordKey = QStringLiteral("editor/same-word");
 const QString sameWordCaseKey = QStringLiteral("editor/same-word-matches-case");
 const QString sameWordWholeKey = QStringLiteral("editor/same-word-whole");
 const QString sameWordFindKey = QStringLiteral("editor/same-word-as-in-find");
+const QString sameWordOtherKey = QStringLiteral("editor/same-word-in-other-view");
 const QString tagsKey = QStringLiteral("editor/matching-tags");
 const QString attributesKey = QStringLiteral("editor/matching-tags-attributes");
 const QString zonesKey = QStringLiteral("editor/matching-tags-in-zones");
@@ -53,6 +55,7 @@ HighlightRules keptHighlightRules(const QSettings *settings)
     take(sameWordCaseKey, rules.sameWordMatchesCase);
     take(sameWordWholeKey, rules.sameWordIsWhole);
     take(sameWordFindKey, rules.sameWordIsAsInFind);
+    take(sameWordOtherKey, rules.sameWordIsInOther);
     take(tagsKey, rules.showsTags);
     take(attributesKey, rules.showsAttributes);
     take(zonesKey, rules.looksInZones);
@@ -69,6 +72,7 @@ void keepHighlightRules(QSettings &settings, const HighlightRules &rules)
     settings.setValue(sameWordCaseKey, rules.sameWordMatchesCase);
     settings.setValue(sameWordWholeKey, rules.sameWordIsWhole);
     settings.setValue(sameWordFindKey, rules.sameWordIsAsInFind);
+    settings.setValue(sameWordOtherKey, rules.sameWordIsInOther);
     settings.setValue(tagsKey, rules.showsTags);
     settings.setValue(attributesKey, rules.showsAttributes);
     settings.setValue(zonesKey, rules.looksInZones);

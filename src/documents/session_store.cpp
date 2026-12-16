@@ -38,9 +38,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// session_store.cpp 0.2.82
+// session_store.cpp 0.2.83
 
 // --- Version history ----------------------------------------------------
+// v0.2.83: The second area of tabs
 // v0.2.82: The color of a tab
 // v0.2.80: Word wrap and the folded parts
 // v0.2.76: Comments, inserting, clipboard, On Selection, Paste Special and Read-Only
@@ -80,6 +81,21 @@ std::vector<bookmarks::Line> keptBookmarks(const QJsonObject &tab)
     return lines;
 }
 
+// Writes a place into the values kept for a tab.
+void keepPlace(QJsonObject &tab, const TextPlace &place)
+{
+    tab.insert(QStringLiteral("caret"), static_cast<qint64>(place.caret));
+    tab.insert(QStringLiteral("anchor"), static_cast<qint64>(place.anchor));
+    if (place.view.has_value()) {
+        tab.insert(QStringLiteral("firstLine"), static_cast<qint64>(place.view->firstLine));
+        tab.insert(QStringLiteral("xOffset"), place.view->xOffset);
+    }
+    QJsonArray folded;
+    for (const std::ptrdiff_t line : place.foldedLines)
+        folded.append(static_cast<qint64>(line));
+    tab.insert(QStringLiteral("folded"), folded);
+}
+
 } // namespace
 
 SessionStore::SessionStore(DocumentTabs *tabs, const QString &folder, QObject *parent)
@@ -93,6 +109,7 @@ SessionStore::SessionStore(DocumentTabs *tabs, const QString &folder, QObject *p
             watch(document);
     });
     connect(m_tabs, &DocumentTabs::currentChanged, this, [this] { m_changed = true; });
+    connect(m_tabs, &DocumentTabs::otherChanged, this, [this] { m_changed = true; });
     connect(m_tabs, &DocumentTabs::documentChanged, this, [this] { m_changed = true; });
     connect(&m_timer, &QTimer::timeout, this, &SessionStore::storeIfChanged);
     setInterval(FileSettings().backupSeconds);
@@ -114,7 +131,7 @@ void SessionStore::watch(Document *document)
         m_edited.insert(document);
         m_changed = true;
     });
-    connect(document->textArea(), &ScintillaEditBase::modified, this, [this](Scintilla::ModificationFlags type) {
+    connect(document, &Document::modified, this, [this](Scintilla::ModificationFlags type) {
         if (Scintilla::FlagSet(type, Scintilla::ModificationFlags::ChangeMarker))
             m_changed = true;  // a bookmark
     });
@@ -139,7 +156,7 @@ bool SessionStore::restore(const FileSettings &settings)
         return false;
     const QJsonObject list = QJsonDocument::fromJson(listBytes).object();
     const QJsonArray tabs = list.value(QStringLiteral("tabs")).toArray();
-    Document *current = nullptr;
+    std::map<int, Document *> opened;  // by their place in the list
     for (qsizetype index = 0; index < tabs.size(); ++index) {
         const QJsonObject tab = tabs[index].toObject();
         const QString path = tab.value(QStringLiteral("path")).toString();
@@ -206,15 +223,96 @@ bool SessionStore::restore(const FileSettings &settings)
             new TextPlaceRestorer(document->textArea(), place);  // the text area owns it
             bookmarks::add(document->textArea(), keptBookmarks(tab));
         }
-        m_tabs->append(document);
-        if (index == list.value(QStringLiteral("current")).toInt())
-            current = document;
+        opened[static_cast<int>(index)] = document;
     }
-    if (current != nullptr)
-        m_tabs->setCurrent(current);
+    show(list, opened);
     m_changed = false;
     m_edited.clear();
     return m_tabs->count() > 0;
+}
+
+ScintillaEditBase *SessionStore::areaIn(const Document *document, int area) const
+{
+    ScintillaEditBase *found = m_tabs->textAreaOf(document, area);
+    return found == nullptr ? document->textArea() : found;
+}
+
+// Gives every document that came back its tab, in one area or in both.
+void SessionStore::show(const QJsonObject &list, const std::map<int, Document *> &opened)
+{
+    struct Second {
+        Document *document = nullptr;
+        bool isClone = false;
+        TextPlace place;
+    };
+    std::vector<Second> second;
+    std::set<const Document *> onlySecond;
+    for (const QJsonValue &value : list.value(QStringLiteral("second")).toArray()) {
+        const QJsonObject tab = value.toObject();
+        const auto found = opened.find(tab.value(QStringLiteral("tab")).toInt(-1));
+        if (found == opened.end() || std::any_of(second.begin(), second.end(), [&found](const Second &each) { return each.document == found->second; }))
+            continue;
+        second.push_back({found->second, tab.value(QStringLiteral("clone")).toBool(), keptPlace(tab)});
+        if (!second.back().isClone)
+            onlySecond.insert(found->second);
+    }
+    // The first area is never empty: when none of its tabs came back, all go there.
+    const bool isSplit = !second.empty() && onlySecond.size() < opened.size();
+    for (const auto &[index, document] : opened) {
+        if (!isSplit || onlySecond.count(document) == 0)
+            m_tabs->append(document, 0);
+    }
+    const auto documentOf = [&opened, &list](const QString &key) {
+        const auto found = opened.find(list.value(key).toInt());
+        return found == opened.end() ? nullptr : found->second;
+    };
+    Document *current = documentOf(QStringLiteral("current"));
+    if (!isSplit) {
+        if (current != nullptr)
+            m_tabs->setCurrent(current);
+        return;
+    }
+    for (const Second &each : second) {
+        if (!each.isClone) {
+            m_tabs->append(each.document, 1);
+            continue;
+        }
+        TextPlace place = each.place;
+        // The same file as in the first area, changed or not.
+        const std::optional<TextPlace> waiting = waitingTextPlace(each.document->textArea());
+        place.isTextChanged = waiting.has_value() && waiting->isTextChanged;
+        m_tabs->addClone(each.document);
+        ScintillaEditBase *area = areaIn(each.document, 1);
+        qDeleteAll(area->findChildren<TextPlaceRestorer *>(Qt::FindDirectChildrenOnly));
+        new TextPlaceRestorer(area, place);  // the text area owns it
+    }
+    const int inUse = list.value(QStringLiteral("inUse")).toInt() == 1 ? 1 : 0;
+    if (Document *other = documentOf(QStringLiteral("otherCurrent")); other != nullptr)
+        m_tabs->setCurrent(other, 1 - inUse);
+    if (current != nullptr)
+        m_tabs->setCurrent(current, inUse);
+}
+
+// `places`: where each document stands in the list.
+void SessionStore::keepSecondArea(QJsonObject &list, const std::map<const Document *, int> &places) const
+{
+    QJsonArray second;
+    for (const Document *document : m_tabs->documentsIn(1)) {
+        const auto found = places.find(document);
+        if (found == places.end())
+            continue;
+        QJsonObject tab;
+        tab.insert(QStringLiteral("tab"), found->second);
+        if (m_tabs->isCloned(document)) {
+            tab.insert(QStringLiteral("clone"), true);
+            keepPlace(tab, textPlace(areaIn(document, 1)));
+        }
+        second.append(tab);
+    }
+    list.insert(QStringLiteral("second"), second);
+    list.insert(QStringLiteral("inUse"), m_tabs->areaInUse());
+    const auto other = places.find(m_tabs->currentIn(1 - m_tabs->areaInUse()));
+    list.insert(QStringLiteral("otherCurrent"), other == places.end() ? -1 : other->second);
 }
 
 bool SessionStore::storeNow()
@@ -235,6 +333,7 @@ bool SessionStore::store(bool isAnswered)
     const QDir folder(m_folder);
     QJsonArray tabs;
     QStringList kept{listName};
+    std::map<const Document *, int> places;
     int currentIndex = 0;
     const std::vector<Document *> documents = m_tabs->documents();
     for (std::size_t index = 0; index < documents.size(); ++index) {
@@ -256,19 +355,11 @@ bool SessionStore::store(bool isAnswered)
         tab.insert(QStringLiteral("lineEnding"), document->lineEnding());
         tab.insert(QStringLiteral("language"), document->language());
         tab.insert(QStringLiteral("languageChosen"), document->isLanguageChosen());
-        const TextPlace place = textPlace(document->textArea());
-        tab.insert(QStringLiteral("caret"), static_cast<qint64>(place.caret));
-        tab.insert(QStringLiteral("anchor"), static_cast<qint64>(place.anchor));
-        if (place.view.has_value()) {
-            tab.insert(QStringLiteral("firstLine"), static_cast<qint64>(place.view->firstLine));
-            tab.insert(QStringLiteral("xOffset"), place.view->xOffset);
-        }
+        // That in the first area when it has two.
+        const TextPlace place = textPlace(areaIn(document, 0));
+        keepPlace(tab, place);
         if (document->wrapsLines().has_value())
             tab.insert(QStringLiteral("wordWrap"), *document->wrapsLines());
-        QJsonArray folded;
-        for (const std::ptrdiff_t line : place.foldedLines)
-            folded.append(static_cast<qint64>(line));
-        tab.insert(QStringLiteral("folded"), folded);
         QJsonArray marked;
         for (const bookmarks::Line line : bookmarks::lines(document->textArea()))
             marked.append(static_cast<qint64>(line));
@@ -294,11 +385,14 @@ bool SessionStore::store(bool isAnswered)
             tab.insert(QStringLiteral("missing"), document->knownMissing());
             kept.append(backup);
         }
+        places[document] = static_cast<int>(tabs.size());
         tabs.append(tab);
     }
     QJsonObject list;
     list.insert(QStringLiteral("tabs"), tabs);
     list.insert(QStringLiteral("current"), std::clamp<int>(currentIndex, 0, std::max<int>(0, static_cast<int>(tabs.size()) - 1)));
+    if (m_tabs->isSplit())
+        keepSecondArea(list, places);
     if (writeWholeFile(folder.filePath(listName), QJsonDocument(list).toJson()) != WriteResult::Written)
         return false;
     // The backups of tabs closed or saved since are not needed any more.

@@ -21,13 +21,16 @@
 #include <QPointer>
 #include <QRect>
 
+#include <ScintillaEditBase.h>
+
 class QLabel;
 class QTimer;
 
 // --- Version ------------------------------------------------------------
-// tab_preview.h 0.2.82
+// tab_preview.h 0.2.83
 
 // --- Version history ----------------------------------------------------
+// v0.2.83: Two areas of tabs
 // v0.2.82: Initial release
 
 namespace chrono_text {
@@ -47,7 +50,7 @@ public:
     void leave() { point(nullptr, {}); }
 
 private:
-    void point(Document *document, const QRect &place);
+    void point(Document *document, const QRect &place, ScintillaEditBase *textArea = nullptr);
     void showPicture();
 
     DocumentTabs *m_tabs;
@@ -55,6 +58,7 @@ private:
     QLabel *m_path;
     QTimer *m_moment;
     QPointer<Document> m_document;
+    QPointer<ScintillaEditBase> m_textArea;
     QRect m_place;  // of the tab, on the screen
 };
 

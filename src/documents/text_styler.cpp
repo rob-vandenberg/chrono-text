@@ -39,9 +39,10 @@
 #include <array>
 
 // --- Version ------------------------------------------------------------
-// text_styler.cpp 0.2.80
+// text_styler.cpp 0.2.83
 
 // --- Version history ----------------------------------------------------
+// v0.2.83: Documents with two text areas
 // v0.2.80: Whether a language can fold
 // v0.2.72: The list of search results
 // v0.1.66: Import and Export
@@ -305,7 +306,12 @@ TextStyler::TextStyler(DocumentTabs *tabs, bool dark, ModeThemes themes, TextLoo
 {
     m_tabs->setBorder(m_look.margins.border);
     useOwnExtensions();
-    connect(m_tabs, &DocumentTabs::documentAdded, this, &TextStyler::style);
+    connect(m_tabs, &DocumentTabs::documentAdded, this, [this](Document *document) {
+        if (document->textAreas().size() == 1)
+            style(document);
+        else
+            styleOther(document->textArea(), document);
+    });
     connect(m_tabs, &DocumentTabs::documentChanged, this, [this](Document *document) {
         const auto applied = m_applied.find(document);
         if (applied == m_applied.end() || applied->second != document->language())
@@ -365,8 +371,10 @@ void TextStyler::setLook(const TextLook &look)
         return;
     m_look = look;
     m_tabs->setBorder(m_look.margins.border);
-    for (Document *document : m_tabs->documents())
-        applyTextLook(document->textArea(), m_theme, m_look);
+    for (const Document *document : m_tabs->documents()) {
+        for (ScintillaEditBase *textArea : document->textAreas())
+            applyTextLook(textArea, m_theme, m_look);
+    }
     emit lookChanged();
 }
 
@@ -406,8 +414,10 @@ void TextStyler::use(const TextTheme &theme)
         if (!isSameText) {
             style(document);
         } else if (!looksSame(before, m_theme, document->language())) {
-            applyThemeStyles(document->textArea(), m_theme, document->language());
-            applyTextLook(document->textArea(), m_theme, m_look);
+            for (ScintillaEditBase *textArea : document->textAreas()) {
+                applyThemeStyles(textArea, m_theme, document->language());
+                applyTextLook(textArea, m_theme, m_look);
+            }
         }
     }
     emit themeChanged();
@@ -530,15 +540,29 @@ void TextStyler::styleBackslash(const Document *document) const
         return;
     document->textArea()->send(SCI_SETPROPERTY, reinterpret_cast<Scintilla::uptr_t>("sql.backslash.escapes"),
                                reinterpret_cast<Scintilla::sptr_t>(m_sqlBackslashEscapes ? "1" : "0"));
-    document->textArea()->viewport()->update();
+    for (ScintillaEditBase *textArea : document->textAreas())
+        textArea->viewport()->update();
 }
 
 void TextStyler::style(Document *document)
 {
     m_applied[document] = document->language();
-    applyTextTheme(document->textArea(), m_theme, document->language());
+    ScintillaEditBase *first = document->textAreas().front();
+    applyTextTheme(first, m_theme, document->language());
     styleBackslash(document);
-    applyTextLook(document->textArea(), m_theme, m_look);
+    applyTextLook(first, m_theme, m_look);
+    for (ScintillaEditBase *textArea : document->textAreas()) {
+        if (textArea != first)
+            styleOther(textArea, document);
+    }
+}
+
+// The lexer belongs to the text, and came with the first text area.
+void TextStyler::styleOther(ScintillaEditBase *textArea, const Document *document) const
+{
+    folding::setCanFold(textArea, folding::canFold(document->textAreas().front()));
+    applyThemeStyles(textArea, m_theme, document->language());
+    applyTextLook(textArea, m_theme, m_look);
 }
 
 } // namespace chrono_text

@@ -34,9 +34,10 @@ class QWidget;
 #include <functional>
 
 // --- Version ------------------------------------------------------------
-// file_commands.h 0.2.76
+// file_commands.h 0.2.83
 
 // --- Version history ----------------------------------------------------
+// v0.2.83: Two areas of tabs: a document with two tabs
 // v0.2.76: Comments, inserting, clipboard, On Selection, Paste Special and Read-Only
 // v0.1.57: File types per language; Append extension and its setting are one
 // v0.1.55: The settings of Files
@@ -135,6 +136,7 @@ private:
     // The only tab, unchanged, empty and new, stays where it is.
     bool keepOnlyTab();
     bool closeDocuments(const std::vector<Document *> &documents, bool forExit);
+    bool closeHere(const std::vector<Document *> &documents);
     void removeDocument(Document *document);
     // The question "Reload"; true when the user wants the file read again.
     bool askToReload(Document *document) const;

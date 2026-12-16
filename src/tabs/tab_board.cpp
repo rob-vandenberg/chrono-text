@@ -39,9 +39,10 @@
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// tab_board.cpp 0.2.82
+// tab_board.cpp 0.2.83
 
 // --- Version history ----------------------------------------------------
+// v0.2.83: A tab dragged away
 // v0.2.82: Initial release
 
 namespace chrono_text {
@@ -307,6 +308,8 @@ void TabBoard::mouseMoveEvent(QMouseEvent *event)
     if (m_pressedTab < 0 || !m_tabs->isMovable())
         return;
     m_isDragged = m_isDragged || (place - m_pressedAt).manhattanLength() >= QApplication::startDragDistance();
+    if (m_isDragged)
+        m_tabs->showDrop(viewport(), event->globalPosition().toPoint());
     if (!m_isDragged || index < 0 || index == m_pressedTab)
         return;
     // Past the middle of the other tab: else two tabs of different widths would change places all the time.
@@ -327,7 +330,11 @@ void TabBoard::mouseReleaseEvent(QMouseEvent *event)
     const int index = tabAt(place);
     const QPointer<QToolButton> pressed = std::exchange(m_pressedButton, nullptr);
     const int middle = std::exchange(m_middle, -1);
+    const int dragged = m_isDragged ? std::exchange(m_pressedTab, -1) : -1;
     m_pressedTab = -1;
+    viewport()->unsetCursor();
+    if (event->button() == Qt::LeftButton && dragged >= 0 && !viewport()->rect().contains(place))
+        emit m_tabs->letGo(dragged, event->globalPosition().toPoint());
     if (event->button() == Qt::LeftButton && pressed != nullptr && buttonAt(index, place) == pressed)
         pressed->click();
     else if (event->button() == Qt::MiddleButton && middle >= 0 && middle == index)

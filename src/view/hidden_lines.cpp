@@ -25,9 +25,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// hidden_lines.cpp 0.2.80
+// hidden_lines.cpp 0.2.83
 
 // --- Version history ----------------------------------------------------
+// v0.2.83: The same lines hidden in both areas of tabs
 // v0.2.80: Initial release
 
 namespace chrono_text {
@@ -65,6 +66,41 @@ HiddenLines::HiddenLines(ScintillaEditBase *area)
         const Line line = m_area->send(SCI_LINEFROMPOSITION, number(m_area->send(SCI_GETCURRENTPOS)));
         show(line, line);
     });
+    // The marks belong to the text: another text area with the same text hides and shows the same lines.
+    connect(area, &ScintillaEditBase::modified, this, [this](Scintilla::ModificationFlags type) {
+        if (m_isMarking || m_waits || !Scintilla::FlagSet(type, Scintilla::ModificationFlags::ChangeMarker))
+            return;
+        m_waits = true;
+        QMetaObject::invokeMethod(this, &HiddenLines::takeMarks, Qt::QueuedConnection);
+    });
+    // A second text area, whose text has hidden lines already.
+    if (!blocks().empty()) {
+        m_waits = true;
+        QMetaObject::invokeMethod(this, &HiddenLines::takeMarks, Qt::QueuedConnection);
+    }
+}
+
+void HiddenLines::takeMarks()
+{
+    m_waits = false;
+    const std::vector<Block> all = blocks();
+    if (all.empty() && !m_hasAny)
+        return;
+    m_hasAny = !all.empty();
+    const auto isIn = [&all](Line line) { return std::any_of(all.begin(), all.end(), [line](const Block &block) { return line >= block.first && line <= block.last; }); };
+    // What was hidden before and is no longer.
+    const Line count = m_area->send(SCI_GETLINECOUNT);
+    for (Line line = 0; m_area->send(SCI_GETALLLINESVISIBLE) == 0 && line < count; ++line) {
+        if (m_area->send(SCI_GETLINEVISIBLE, number(line)) == 0 && !isIn(line))
+            unhide({line, line});
+    }
+    const Line caret = m_area->send(SCI_LINEFROMPOSITION, number(m_area->send(SCI_GETCURRENTPOS)));
+    for (const Block &block : all) {
+        if (caret >= block.first && caret <= block.last)
+            m_area->send(SCI_SETEMPTYSELECTION, number(m_area->send(SCI_GETLINEENDPOSITION, number(block.first - 1))));
+    }
+    hideAgain();
+    emit changed();
 }
 
 std::vector<HiddenLines::Block> HiddenLines::blocks() const
@@ -82,12 +118,14 @@ std::vector<HiddenLines::Block> HiddenLines::blocks() const
 
 void HiddenLines::mark(const std::vector<Block> &blocks)
 {
+    m_isMarking = true;
     m_area->send(SCI_MARKERDELETEALL, beginMarker);
     m_area->send(SCI_MARKERDELETEALL, endMarker);
     for (const Block &block : blocks) {
         m_area->send(SCI_MARKERADD, number(block.first - 1), beginMarker);
         m_area->send(SCI_MARKERADD, number(block.last + 1), endMarker);
     }
+    m_isMarking = false;
     m_hasAny = !blocks.empty();
     emit changed();
 }

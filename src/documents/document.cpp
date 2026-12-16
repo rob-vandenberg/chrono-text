@@ -21,6 +21,7 @@
 #include "documents/changed_lines.h"
 #include "documents/column_editing.h"
 #include "text_area_keys.h"
+#include "documents/text_place.h"
 
 #include <ScintillaEditBase.h>
 #include <Scintilla.h>
@@ -30,11 +31,13 @@
 #include <QUuid>
 
 #include <algorithm>
+#include <utility>
 
 // --- Version ------------------------------------------------------------
-// document.cpp 0.2.82
+// document.cpp 0.2.83
 
 // --- Version history ----------------------------------------------------
+// v0.2.83: A second text area with the same text
 // v0.2.82: The color of its tab
 // v0.2.81: The tab that follows its file
 // v0.2.80: Word wrap
@@ -54,17 +57,52 @@
 
 namespace chrono_text {
 
+namespace {
+
+void wrapLines(ScintillaEditBase *textArea, bool wraps)
+{
+    // The line at the top of the window stays there; the text area only sees to that by itself when it starts wrapping.
+    const auto number = [](Scintilla::sptr_t value) { return static_cast<Scintilla::uptr_t>(value); };
+    const Scintilla::sptr_t top = textArea->send(SCI_DOCLINEFROMVISIBLE, number(textArea->send(SCI_GETFIRSTVISIBLELINE)));
+    textArea->send(SCI_SETWRAPMODE, wraps ? SC_WRAP_WORD : SC_WRAP_NONE);
+    if (!wraps) {
+        textArea->send(SCI_ENSUREVISIBLE, number(top));  // gives every line its one row again; this one is in view already
+        textArea->send(SCI_SETFIRSTVISIBLELINE, number(textArea->send(SCI_VISIBLEFROMDOCLINE, number(top))));
+    }
+    if (wraps)
+        textArea->send(SCI_SETXOFFSET, 0);
+}
+
+} // namespace
+
 Document::Document(QWidget *areaParent, QObject *parent)
     : QObject(parent)
     , m_textArea(new ScintillaEditBase(areaParent))
 {
     m_textArea->send(SCI_SETCODEPAGE, SC_CP_UTF8);
     m_textArea->send(SCI_SETEOLMODE, SC_EOL_LF);  // a new file has the system's line endings
-    text_area_keys::follow(m_textArea);
-    column_editing::setUp(m_textArea);
+    setUp(m_textArea);
     changed_lines::restart(m_textArea);
-    connect(m_textArea, &ScintillaEditBase::savePointChanged, this, [this] { emit stateChanged(); });
-    connect(m_textArea, &ScintillaEditBase::modified, this, [this](Scintilla::ModificationFlags type) {
+}
+
+// What each text area needs for itself.
+void Document::setUp(ScintillaEditBase *textArea)
+{
+    m_textAreas.push_back(textArea);
+    text_area_keys::follow(textArea);
+    column_editing::setUp(textArea);
+    // What lights up is marked in the text, so in both text areas; each shows only the marks that were given a look there.
+    for (Scintilla::uptr_t indicator = INDICATOR_CONTAINER; indicator < INDICATOR_IME; ++indicator)
+        textArea->send(SCI_INDICSETSTYLE, indicator, INDIC_HIDDEN);
+    // Both tell the same: the first one counts.
+    connect(textArea, &ScintillaEditBase::savePointChanged, this, [this, textArea] {
+        if (textArea == m_textAreas.front())
+            emit stateChanged();
+    });
+    connect(textArea, &ScintillaEditBase::modified, this, [this, textArea](Scintilla::ModificationFlags type, Scintilla::Position place, Scintilla::Position length) {
+        if (textArea != m_textAreas.front())
+            return;
+        emit modified(type, place, length);
         if (Scintilla::FlagSet(type, Scintilla::ModificationFlags::InsertText | Scintilla::ModificationFlags::DeleteText)) {
             if (m_isNamedByFirstLine)
                 takeFirstLine();
@@ -75,7 +113,36 @@ Document::Document(QWidget *areaParent, QObject *parent)
 
 Document::~Document()
 {
-    delete m_textArea;
+    for (ScintillaEditBase *textArea : std::exchange(m_textAreas, {}))
+        delete textArea;
+}
+
+ScintillaEditBase *Document::addTextArea(QWidget *areaParent)
+{
+    auto *added = new ScintillaEditBase(areaParent);
+    added->send(SCI_SETDOCPOINTER, 0, m_textArea->send(SCI_GETDOCPOINTER));
+    setUp(added);
+    added->send(SCI_SETCHANGEHISTORY, static_cast<Scintilla::uptr_t>(m_textArea->send(SCI_GETCHANGEHISTORY)));
+    added->send(SCI_SETWRAPMODE, m_wrapsLines.value_or(false) ? SC_WRAP_WORD : SC_WRAP_NONE);
+    added->send(SCI_SETZOOM, static_cast<Scintilla::uptr_t>(m_textArea->send(SCI_GETZOOM)));
+    new TextPlaceRestorer(added, textPlace(m_textArea));  // the text area owns it
+    return added;
+}
+
+void Document::removeTextArea(ScintillaEditBase *textArea)
+{
+    if (m_textAreas.size() < 2)
+        return;
+    std::erase(m_textAreas, textArea);
+    if (m_textArea == textArea)
+        m_textArea = m_textAreas.front();
+    delete textArea;
+}
+
+void Document::useTextArea(ScintillaEditBase *textArea)
+{
+    if (textArea != nullptr)
+        m_textArea = textArea;
 }
 
 ScintillaEditBase *Document::textArea() const
@@ -181,16 +248,8 @@ void Document::setWrapsLines(bool wraps)
     if (m_wrapsLines == wraps)
         return;
     m_wrapsLines = wraps;
-    // The line at the top of the window stays there; the text area only sees to that by itself when it starts wrapping.
-    const auto number = [](Scintilla::sptr_t value) { return static_cast<Scintilla::uptr_t>(value); };
-    const Scintilla::sptr_t top = m_textArea->send(SCI_DOCLINEFROMVISIBLE, number(m_textArea->send(SCI_GETFIRSTVISIBLELINE)));
-    m_textArea->send(SCI_SETWRAPMODE, wraps ? SC_WRAP_WORD : SC_WRAP_NONE);
-    if (!wraps) {
-        m_textArea->send(SCI_ENSUREVISIBLE, number(top));  // gives every line its one row again; this one is in view already
-        m_textArea->send(SCI_SETFIRSTVISIBLELINE, number(m_textArea->send(SCI_VISIBLEFROMDOCLINE, number(top))));
-    }
-    if (wraps)
-        m_textArea->send(SCI_SETXOFFSET, 0);
+    for (ScintillaEditBase *textArea : m_textAreas)
+        wrapLines(textArea, wraps);
     emit stateChanged();
 }
 

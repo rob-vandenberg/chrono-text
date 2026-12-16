@@ -25,9 +25,10 @@
 #include <functional>
 
 // --- Version ------------------------------------------------------------
-// text_highlights.h 0.2.71
+// text_highlights.h 0.2.83
 
 // --- Version history ----------------------------------------------------
+// v0.2.83: Links in both areas of tabs
 // v0.2.71: Initial release
 
 namespace chrono_text {
@@ -56,6 +57,7 @@ private:
     SameWord *m_sameWord;
     MatchingTags *m_tags;
     TextLinks *m_links;
+    TextLinks *m_otherLinks;  // in the area of tabs that isn't in use
 };
 
 } // namespace chrono_text
