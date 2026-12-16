@@ -20,6 +20,7 @@
 #include "documents/document.h"
 #include "documents/document_tabs.h"
 #include "keyboard_commands.h"
+#include "search/finder.h"
 #include "recordable_commands.h"
 #include "text_area_keys.h"
 #include "text_places.h"
@@ -34,9 +35,10 @@
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// macro_recorder.cpp 0.2.106
+// macro_recorder.cpp 0.2.107
 
 // --- Version history ----------------------------------------------------
+// v0.2.107: Searches
 // v0.2.106: Initial release
 
 namespace chrono_text {
@@ -73,6 +75,12 @@ MacroRecorder::MacroRecorder(Parts parts, QObject *parent)
     , m_parts(std::move(parts))
 {
     connect(m_parts.commands, &KeyboardCommands::used, this, &MacroRecorder::take);
+    connect(m_parts.finder, &Finder::used, this, [this](const SearchStep &search) {
+        if (m_isRecording && !m_isPaused) {
+            settle();
+            m_steps.append(MacroStep::ofSearch(search));
+        }
+    });
     connect(m_parts.tabs, &DocumentTabs::documentAdded, this, [this](const Document *document) {
         if (m_isRecording)
             follow(document);

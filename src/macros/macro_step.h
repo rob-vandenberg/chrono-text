@@ -17,6 +17,8 @@
 
 #pragma once
 
+#include "search/search_step.h"
+
 #include <QJsonObject>
 #include <QList>
 #include <QString>
@@ -25,9 +27,10 @@
 #include <optional>
 
 // --- Version ------------------------------------------------------------
-// macro_step.h 0.2.106
+// macro_step.h 0.2.107
 
 // --- Version history ----------------------------------------------------
+// v0.2.107: Searches
 // v0.2.106: Initial release
 
 namespace chrono_text {
@@ -46,9 +49,11 @@ struct MacroStep {
     QString text;         // else what was typed
     QList<Place> carets;  // else where a click of the mouse put the carets and what it selected
     bool isColumn = false;
+    std::optional<SearchStep> search;  // else this, from the Find window
 
     static MacroStep ofCommand(const QString &id, bool hasShift = false);
     static MacroStep ofText(const QString &typed);
+    static MacroStep ofSearch(const SearchStep &search);
 
     bool operator==(const MacroStep &) const = default;
 

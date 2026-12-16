@@ -40,9 +40,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// finder.cpp 0.2.94
+// finder.cpp 0.2.107
 
 // --- Version history ----------------------------------------------------
+// v0.2.107: Searches of a macro are recorded and played
 // v0.2.94: Mark
 // v0.2.85: Find in Files for a folder
 // v0.2.74: Replace in Files
@@ -144,9 +145,10 @@ void Finder::makeWindow()
         m_window->setFolderHistory(m_settings->value(folderHistoryKey).toStringList());
     }
     connect(m_window, &FindWindow::optionsChanged, this, [this] {
-        m_options = m_window->options();
+        SearchOptions &own = m_ownOptions ? *m_ownOptions : m_options;
+        own = m_window->options();
         if (m_settings != nullptr)
-            keepSearchOptions(*m_settings, m_options);
+            keepSearchOptions(*m_settings, own);
         showMatches();
     });
     connect(m_window, &FindWindow::transparencyChanged, this, [this] {
@@ -157,7 +159,7 @@ void Finder::makeWindow()
         m_window->result()->show(ResultLine::Kind::Problem,
                                  tr("The text is too long: only the first %1 characters were kept.").arg(number(kept)));
     });
-    connect(m_window, &FindWindow::findAsked, this, &Finder::find);
+    connect(m_window, &FindWindow::findAsked, this, [this](bool isBackward) { find(isBackward); });
     connect(m_window, &FindWindow::countAsked, this, &Finder::count);
     connect(m_window, &FindWindow::findAllAsked, this, &Finder::findAll);
     connect(m_window, &FindWindow::markAllAsked, this, &Finder::markAll);
@@ -275,7 +277,7 @@ void Finder::keepSettings()
         m_settings->setValue(key, m_settings->value(key).toStringList().mid(0, most));
 }
 
-void Finder::find(bool isBackward)
+void Finder::find(bool isBackward, bool isNoted)
 {
     ScintillaEditBase *text = area();
     if (text == nullptr)
@@ -285,13 +287,14 @@ void Finder::find(bool isBackward)
         return;
     }
     if (isBackward && m_options.mode == SearchMode::RegularExpression && !m_findSettings.searchesExpressionsBackward) {
-        m_asker(isOpen() ? static_cast<QWidget *>(m_window) : m_mainWindow,
-                {.kind = Question::Kind::Information,
-                 .title = tr("Find Previous"),
-                 .text = tr("Searching backward isn't possible with a regular expression, because the results could be wrong.")});
+        ask({.kind = Question::Kind::Information,
+             .title = tr("Find Previous"),
+             .text = tr("Searching backward isn't possible with a regular expression, because the results could be wrong.")});
         return;
     }
     remember();
+    if (isNoted)
+        note(isBackward ? SearchStep::Action::FindPrevious : SearchStep::Action::FindNext);
     search(m_options, isBackward);
 }
 
@@ -319,7 +322,7 @@ void Finder::selectAndFind(bool isBackward)
     if (m_window == nullptr)
         makeWindow();  // it holds the text, its history and the options
     m_window->setPlainText(text);
-    find(isBackward);
+    find(isBackward, false);  // a macro gets the command
 }
 
 void Finder::findVolatile(bool isBackward)
@@ -447,6 +450,7 @@ void Finder::count()
     const text_search::Query query = text_search::queryFor(m_options);
     if (refusesExpression(query))
         return;
+    note(SearchStep::Action::Count);
     m_counter->start(text, query, chosenRanges(text));
     if (m_counter->isCounting())
         showResult(ResultLine::Kind::Information, tr("Count: counting..."));
@@ -495,6 +499,7 @@ void Finder::findAll(bool isInAllDocuments)
     const text_search::Query query = text_search::queryFor(m_options);
     if (refusesExpression(query))
         return;
+    note(isInAllDocuments ? SearchStep::Action::FindAllInAll : SearchStep::Action::FindAll);
     const bool isInSelection = !isInAllDocuments && m_options.isInSelection && text_search::hasSelection(text);
     m_findAll->start(m_options, query, isInAllDocuments ? m_tabs->documents() : std::vector<Document *>{m_tabs->current()},
                      isInSelection ? text_search::selections(text) : std::vector<Range>());
@@ -505,12 +510,13 @@ void Finder::findAll(bool isInAllDocuments)
 void Finder::showFoundAll(int hits, int files, int searched, bool tookTooLong)
 {
     const bool staysOpen = hits == 0 || tookTooLong || m_findSettings.staysOpenAfterFindAll;
-    if (!staysOpen)
+    if (!staysOpen && isOpen())
         m_window->close();
     m_panel->open();
     if (!staysOpen)
         return;
-    m_window->activateWindow();
+    if (isOpen())
+        m_window->activateWindow();
     if (tookTooLong) {
         showResult(ResultLine::Kind::Problem, tr("Find All: This regular expression takes too long. The search was stopped."));
         return;
@@ -607,12 +613,12 @@ void Finder::showSelection()
 
 void Finder::showMatches()
 {
-    m_background->show(isOpen() && m_findSettings.showsAllMatches ? text_search::queryFor(m_options) : text_search::Query());
+    m_background->show(isOpen() && m_findSettings.showsAllMatches ? text_search::queryFor(options()) : text_search::Query());
 }
 
 void Finder::remember()
 {
-    if (m_window == nullptr)
+    if (m_window == nullptr || m_ownOptions)
         return;
     m_window->remember();
     if (m_settings != nullptr)
@@ -621,6 +627,8 @@ void Finder::remember()
 
 void Finder::rememberFiles()
 {
+    if (m_ownOptions)
+        return;
     m_window->rememberFiles();
     if (m_settings == nullptr)
         return;
@@ -630,6 +638,8 @@ void Finder::rememberFiles()
 
 void Finder::rememberReplacement()
 {
+    if (m_ownOptions)
+        return;
     remember();
     m_window->rememberReplacement();
     if (m_settings != nullptr)

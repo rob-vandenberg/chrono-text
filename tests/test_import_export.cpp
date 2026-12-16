@@ -70,9 +70,10 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// test_import_export.cpp 0.2.106
+// test_import_export.cpp 0.2.107
 
 // --- Version history ----------------------------------------------------
+// v0.2.107: Macros of the reference program
 // v0.2.106: The part "Macros"
 // v0.2.105: The two tick boxes of an import of shortcuts
 // v0.2.104: Import in Keyboard Shortcuts has a menu
@@ -742,7 +743,7 @@ void TestImportExport::newKeysOfAnotherProgram()
         "<ScintillaKeys><ScintKey ScintID=\"2338\" menuCmdID=\"0\" Ctrl=\"yes\" Alt=\"no\" Shift=\"no\" Key=\"46\">"
         "<NextKey Ctrl=\"no\" Alt=\"yes\" Shift=\"no\" Key=\"46\"/></ScintKey>"
         "<ScintKey ScintID=\"2336\" menuCmdID=\"0\" Ctrl=\"yes\" Alt=\"yes\" Shift=\"no\" Key=\"46\"/></ScintillaKeys>");
-    QCOMPARE(message, QString("Shortcuts taken over: 8.\n\nAlso not taken over:\nCommands that Chrono Text doesn't have: 1.\nCommands of plugins: 1.\nOwn commands: 2.\nMacros: 1.\n\n"
+    QCOMPARE(message, QString("Shortcuts taken over: 8.\n\nNot taken over:\nMacro › a: it has no step that Chrono Text can do\n\nAlso not taken over:\nCommands that Chrono Text doesn't have: 1.\nCommands of plugins: 1.\nOwn commands: 2.\n\n"
                               "Lost their key:\nFile › New: Ctrl+N\nFile › Open...: Ctrl+O\nText area › Delete to the start of the next word: Ctrl+Del"));
     QCOMPARE(shown(save), QString("F9"));
     QCOMPARE(shown("File/New"), QString("Ctrl+O"));

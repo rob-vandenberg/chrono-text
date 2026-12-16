@@ -18,9 +18,10 @@
 #include "menus.h"
 
 // --- Version ------------------------------------------------------------
-// macro_menu.cpp 0.2.106
+// macro_menu.cpp 0.2.107
 
 // --- Version history ----------------------------------------------------
+// v0.2.107: Run a Macro Multiple Times
 // v0.2.106: Initial release
 
 // The saved macros come below these.
@@ -31,7 +32,7 @@ const MenuDefinition &macroMenu()
         {0, QT_TRANSLATE_NOOP("Menu", "S&top Recording"), "", Command::StopRecording},
         {0, QT_TRANSLATE_NOOP("Menu", "&Playback"), "Ctrl+Shift+P", Command::PlayMacro},
         {0, QT_TRANSLATE_NOOP("Menu", "&Save Current Recorded Macro..."), "", Command::SaveMacro},
-        {0, QT_TRANSLATE_NOOP("Menu", "Run a Macro &Multiple Times...")},
+        {0, QT_TRANSLATE_NOOP("Menu", "Run a Macro &Multiple Times..."), "", Command::RunMacro},
     }, "Macro"};
     return menu;
 }

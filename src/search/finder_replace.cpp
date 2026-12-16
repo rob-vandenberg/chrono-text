@@ -30,9 +30,10 @@
 #include <Scintilla.h>
 
 // --- Version ------------------------------------------------------------
-// finder_replace.cpp 0.2.74
+// finder_replace.cpp 0.2.107
 
 // --- Version history ----------------------------------------------------
+// v0.2.107: Replacements of a macro are recorded and played
 // v0.2.74: Replace in Files
 // v0.2.69: Select and Find, and Find (Volatile)
 // v0.1.57: Replacing without a question or without going on; backward with a regular expression
@@ -114,6 +115,7 @@ void Finder::replace()
     QByteArray replacement = query.expression == nullptr ? text_search::replacementFor(m_options) : QByteArray();
     if (refusesReplacement(document, replacement))
         return;
+    note(SearchStep::Action::Replace);
     ScintillaEditBase *text = document->textArea();
     constexpr Position largeFile = 10'000'000;
     const WaitCursor cursor(text->send(SCI_GETLENGTH) > largeFile || query.expression != nullptr);
@@ -197,6 +199,7 @@ void Finder::replaceAll()
     const text_search::Query query = text_search::queryFor(m_options);
     if (!startReplacing() || refusesExpression(query))
         return;
+    note(SearchStep::Action::ReplaceAll);
     ScintillaEditBase *text = document->textArea();
     text_replace::Outcome outcome;
     try {
@@ -248,8 +251,9 @@ void Finder::replaceInAll()
                             .text = tr("Are you sure you want to replace all occurrences in all open documents?"),
                             .answers = {Answer::Yes, Answer::No},
                             .defaultAnswer = Answer::No};
-    if (m_findSettings.asksBeforeReplacingInAll && m_asker(m_window, question) != Answer::Yes)
+    if (m_findSettings.asksBeforeReplacingInAll && ask(question) != Answer::Yes)
         return;
+    note(SearchStep::Action::ReplaceInAll);
     const WaitCursor cursor(true);
     qint64 replaced = 0;
     QStringList skipped;

@@ -655,7 +655,9 @@ to 4), and the owner's decisions.
 7. The shortcuts file of the reference program is taken by File › Import... and by Keyboard Shortcuts. It holds only what was changed there, so it adds: those commands get their new keys, every other command
    and the custom texts stay. It is recognized by itself, and nothing on the screen names the program.
    1. The checks of Keyboard Shortcuts count, for the result of the whole file: a reserved key and a key that types text aren't taken over, and the two tick boxes of 6 decide about a key that another command has.
-   2. The message is that of 6.5. Commands that Chrono Text doesn't have, plugins, own commands and macros: only their number.
+   2. The message is that of 6.5. Commands that Chrono Text doesn't have, plugins and own commands: only their number.
+   3. Its macros are added as those of 6.3, with their keys and submenu. A step that Chrono Text can't do is left out, and the message names it under "Macros without steps that Chrono Text can't do:". A
+      macro with no step left isn't added, and stands under "Not taken over:".
 8. Import... in Keyboard Shortcuts opens the file window at once, and the program recognizes the kind of file itself. Chrono Text has the default shortcuts of another editor ready; they come in only with Yes
    to the question of 9.
    1. Every command in the list of description 26 gets exactly the keys of that editor. A command without a key there keeps its own when it is free. A key that does something there which Chrono Text
@@ -1009,7 +1011,7 @@ to 4), and the owner's decisions.
 ### The toolbar (description 20, version 17)
 
 1. A toolbar under the menu bar, shown at first, with a line between its groups: New, Open, Save, Save All, Close, Close All, Print | Cut, Copy, Paste | Undo, Redo | Find, Replace | Zoom In, Zoom Out | Synchronize Vertical Scrolling, Synchronize Horizontal Scrolling | Word wrap, Show All Characters, Show Indent Guide | Define your language, Document Map, Document List, Function List, Folder as Workspace | Monitoring | Start Recording, Stop Recording, Playback, Run a Macro Multiple Times, Save Current Recorded Macro.
-2. A button is its menu item: grey and pressed as it is, with its name and its first key in the hint. What isn't built yet is grey: Define your language and Run a Macro Multiple Times.
+2. A button is its menu item: grey and pressed as it is, with its name and its first key in the hint. What isn't built yet is grey: Define your language.
 3. A button never takes the keyboard: after a click typing goes on in the text, also when the click opened a panel.
 4. In a narrow window the buttons without room, from the end, are in the menu of a button at the right end, with their names. The toolbar never makes the window wider.
 5. A right click on it has "Show the toolbar", which is kept at once, and "Toolbar Settings...", which opens Window › Toolbar and menus.
@@ -1143,18 +1145,26 @@ The user's own texts, each put in by a key, the menu or a list (roadmap step 4; 
 
 ### Macros (the menu Macro; description 24)
 
-1. The menu: Start Recording, Stop Recording, Playback (Ctrl+Shift+P), Save Current Recorded Macro... and Run a Macro Multiple Times... (grey, not built yet), and under a line the saved macros, each with its
+1. The menu: Start Recording, Stop Recording, Playback (Ctrl+Shift+P), Save Current Recorded Macro... and Run a Macro Multiple Times..., and under a line the saved macros, each with its
    key; macros with a submenu stand in it. The first five have buttons in the toolbar. Keyboard Shortcuts › Other also has Start or Stop Recording, one command for both.
    1. Start is grey while recording, and Stop while not. Playback and Save are grey while recording and without a recording; Save also once the recording is saved.
    2. Start throws the last recording away without a question. The last recording stays until the next one, also after Chrono Text is closed.
 2. While recording, the mouse pointer over the text is the arrow turned round, and the status bar says "Recording" in red, also when it is hidden otherwise; a click on it stops. While a macro is recorded or
    played, Auto-Completion shows nothing and nothing closes by itself.
 3. Recorded: what is typed, every key of the text area, and the commands of the menus that work on the text, the marks, the folding and the tabs, with Save, Close, Reload and the custom texts. Commands are
-   recorded, never keys, so a macro still works after a change of the shortcuts. A click or a drag with the mouse is recorded as the place or the selection it leaves. Not recorded: searches (yet), opening a
-   file, settings, and everything that opens a window. A saved macro that is run while recording is recorded as its own steps.
+   recorded, never keys, so a macro still works after a change of the shortcuts. A click or a drag with the mouse is recorded as the place or the selection it leaves. Not recorded: opening a
+   file, settings, and everything that opens a window, except the searches of 7. A saved macro that is run while recording is recorded as its own steps.
 4. Playback is one step for Undo, in each file that the macro changes. A macro that has Undo or Redo in it isn't one step. A place behind the end of the text is the end.
 5. Save Current Recorded Macro... opens the window "Save Macro" with the name and the keys. OK is grey without a name and for a name that another macro has, which a sentence says.
 6. Saved macros have no page in Keyboard Shortcuts, but their keys count there: a key that a macro has is named with the macro. Delete All Settings deletes them.
+7. Searches are recorded with their text and every choice of the Find window: Find Next and Find Previous (by menu, key or window), Count, Find All, Replace, Replace All, those in all tabs and in files, and
+   Mark. A macro searches with its own text: the texts, choices and history of the Find window stay as they are. The next step waits until a search is ready. A question, such as that of Replace in Files, is
+   asked once for all runs; after No or Cancel that step is left out and the macro goes on. Select and Find, and Find (Volatile), are recorded as commands, so they take the word at the caret each time.
+8. Run a Macro Multiple Times... opens a window beside the text: the macro ("Current recorded macro" first, then the saved ones), a number of times from 1 to 9999, or until the end of the file. It is grey
+   without a macro and while recording. All runs together are one step for Undo in each file.
+   1. Until the end stops when the caret is on the last line (going up: the first one) as a run begins or on the empty line after it, when a run stays on its line and no line went away, when it turns
+      round, and when another file is in front.
+9. While a macro is played, keys and clicks do nothing. Esc stops it after the step it is in; what was done stays, as one step for Undo.
 
 ### Keys of the text area
 

@@ -25,9 +25,10 @@
 #include <Scintilla.h>
 
 // --- Version ------------------------------------------------------------
-// finder_mark.cpp 0.2.94
+// finder_mark.cpp 0.2.107
 
 // --- Version history ----------------------------------------------------
+// v0.2.107: The marks of a macro are recorded and played
 // v0.2.94: Initial release
 
 namespace chrono_text {
@@ -49,6 +50,7 @@ void Finder::markAll()
     const text_search::Query query = text_search::queryFor(m_options);
     if (refusesExpression(query))
         return;
+    note(SearchStep::Action::MarkAll);
     m_marker->start(m_tabs->current(), {.query = query, .ranges = chosenRanges(text), .kind = text_marks::ofFind, .hasBookmarks = m_options.hasBookmarks,
                                         .purges = m_options.purgesMarks, .palette = m_markColors()});
     if (m_marker->isMarking())
@@ -65,6 +67,7 @@ void Finder::clearMarks()
     ScintillaEditBase *text = area();
     if (text == nullptr)
         return;
+    note(SearchStep::Action::ClearMarks);
     stopSearching();
     clearResult();
     const bool isInSelection = m_options.isInSelection && text_search::hasSelection(text);
@@ -84,8 +87,10 @@ void Finder::clearMarks()
 
 void Finder::copyMarks()
 {
-    if (area() != nullptr)
-        text_marks::copy(area(), {text_marks::ofFind});
+    if (area() == nullptr)
+        return;
+    note(SearchStep::Action::CopyMarks);
+    text_marks::copy(area(), {text_marks::ofFind});
 }
 
 } // namespace chrono_text

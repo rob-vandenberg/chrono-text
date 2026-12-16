@@ -20,6 +20,7 @@
 #include "import_export/command_numbers.h"
 #include "import_export/imported_shortcuts.h"
 #include "import_export/merged_keys.h"
+#include "import_export/merged_macros.h"
 #include "keyboard_commands.h"
 
 #include <QCoreApplication>
@@ -32,9 +33,10 @@
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// added_shortcuts.cpp 0.2.105
+// added_shortcuts.cpp 0.2.107
 
 // --- Version history ----------------------------------------------------
+// v0.2.107: The macros of the file
 // v0.2.105: Its keys win, or come in only when they are free
 // v0.2.104: What every import of shortcuts does stands in imported_shortcuts
 // v0.2.103: A key that starts two keys in a row of another command is used already
@@ -114,6 +116,29 @@ void readTextAreaKeys(QXmlStreamReader &xml, AddedShortcuts &added)
             xml.skipCurrentElement();
         }
         added.textAreaKeys.push_back(command);
+    }
+}
+
+void readMacros(QXmlStreamReader &xml, AddedShortcuts &added)
+{
+    while (xml.readNextStartElement()) {
+        if (xml.name() != QLatin1String("Macro")) {
+            xml.skipCurrentElement();
+            continue;
+        }
+        const QXmlStreamAttributes attributes = xml.attributes();
+        AddedShortcuts::NamedMacro macro{attributes.value(QLatin1String("name")).trimmed().toString(), attributes.value(QLatin1String("FolderName")).trimmed().toString(), readKey(attributes), {}};
+        while (xml.readNextStartElement()) {
+            if (xml.name() == QLatin1String("Action")) {
+                const QXmlStreamAttributes action = xml.attributes();
+                bool hasType = false;
+                const int type = action.value(QLatin1String("type")).toInt(&hasType);
+                macro.actions.append({hasType ? type : -1, action.value(QLatin1String("message")).toInt(), action.value(QLatin1String("wParam")).toLongLong(),
+                                      action.value(QLatin1String("lParam")).toLongLong(), action.value(QLatin1String("sParam")).toString()});
+            }
+            xml.skipCurrentElement();
+        }
+        added.macros.push_back(macro);
     }
 }
 
@@ -220,7 +245,7 @@ std::optional<AddedShortcuts> readAddedShortcuts(const QByteArray &bytes)
         else if (part == QLatin1String("ScintillaKeys"))
             readTextAreaKeys(xml, added);
         else if (part == QLatin1String("Macros"))
-            added.macros += countElements(xml);
+            readMacros(xml, added);
         else if (part == QLatin1String("UserDefinedCommands"))
             added.ownCommands += countElements(xml);
         else if (part == QLatin1String("PluginCommands"))
@@ -238,21 +263,45 @@ std::optional<AddedShortcuts> readAddedShortcuts(const QByteArray &bytes)
 
 CImportedSettings withAdded(const AddedShortcuts &added, const KeyboardCommands &commands, ImportChoices choices)
 {
-    const QHash<QString, QString> names = imported_shortcuts::names(commands);
+    QHash<QString, QString> names = imported_shortcuts::names(commands);
     int missing = 0;
-    const std::vector<merged_keys::Change> changes = changesOf(added, commands, names, missing);
+    std::vector<merged_keys::Change> changes = changesOf(added, commands, names, missing);
     const CShortcutProgram::Keys base = merged_keys::inUse(commands);
+    const auto isCommand = [own = names](const QString &id) { return own.contains(id); };
+    QList<Macro> macros = commands.macros()->all();
+    QStringList leftSteps;
+    QStringList leftMacros;
+    for (const AddedShortcuts::NamedMacro &each : added.macros) {
+        const added_macros::Steps found = added_macros::stepsOf(each.actions, isCommand);
+        const QString name = each.name.isEmpty() ? text(QT_TRANSLATE_NOOP("Import", "Macro")) : each.name;
+        if (found.steps.isEmpty()) {
+            leftMacros.append(QStringLiteral("%1: %2").arg(merged_macros::commandName({{}, name, {}, {}}), text(QT_TRANSLATE_NOOP("Import", "it has no step that Chrono Text can do"))));
+            continue;
+        }
+        if (!found.left.isEmpty())
+            leftSteps.append(QStringLiteral("%1: %2").arg(name, found.left.join(QStringLiteral(", "))));
+        const merged_macros::Added one = merged_macros::add({{}, name, each.submenu, found.steps}, macros);
+        const QString id = KeyboardCommands::macroCommand(one.macro.id);
+        names.insert(id, merged_macros::commandName(one.macro));
+        merged_keys::Change changed{id, {}, {}, {}, {}};
+        if (each.key.key)
+            changed.fresh.append(*each.key.key);
+        if (!each.key.isKnown)
+            changed.reasons.append(QStringLiteral("%1: %2").arg(names.value(id), text(QT_TRANSLATE_NOOP("Import", "its key isn't known to Chrono Text"))));
+        if (each.key.key || !each.key.isKnown)
+            changes.push_back(changed);
+    }
     const merged_keys::Result merged = choices.overwrites ? merged_keys::overwriting(commands, base, changes, names) : merged_keys::adding(commands, base, changes, names);
     QStringList others;
     for (const auto &[count, sentence] : {std::pair(missing, QT_TRANSLATE_NOOP("Import", "Commands that Chrono Text doesn't have: %1.")),
                                           std::pair(added.plugins, QT_TRANSLATE_NOOP("Import", "Commands of plugins: %1.")),
-                                          std::pair(added.ownCommands, QT_TRANSLATE_NOOP("Import", "Own commands: %1.")),
-                                          std::pair(added.macros, QT_TRANSLATE_NOOP("Import", "Macros: %1."))}) {
+                                          std::pair(added.ownCommands, QT_TRANSLATE_NOOP("Import", "Own commands: %1."))}) {
         if (count > 0)
             others.append(text(sentence).arg(count));
     }
     CImportedSettings imported = imported_shortcuts::withKeys(commands, merged.keys);
-    imported.notes.append(imported_shortcuts::note({merged.taken, merged.left, others, merged_keys::lost(commands, base, merged.keys, names)}));
+    imported.notes.append(imported_shortcuts::note({merged.taken, merged.left + leftMacros, others, merged_keys::lost(commands, base, merged.keys, names), leftSteps}));
+    merged_macros::write(macros, imported);
     return imported;
 }
 

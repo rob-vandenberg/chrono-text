@@ -17,8 +17,10 @@
 
 #pragma once
 
+#include "macro_runs.h"
 #include "macro_step.h"
 
+#include <QElapsedTimer>
 #include <QObject>
 #include <QPointer>
 
@@ -27,16 +29,19 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// macro_player.h 0.2.106
+// macro_player.h 0.2.107
 
 // --- Version history ----------------------------------------------------
+// v0.2.107: Searches, many runs, and Esc stops
 // v0.2.106: Initial release
 
 namespace chrono_text {
 
 class Document;
 class DocumentTabs;
+class Finder;
 class KeyboardCommands;
+class PlayGuard;
 
 // Does the steps of a macro in the current tab. All of it is one step for Undo, in every tab it comes to.
 class MacroPlayer : public QObject
@@ -47,27 +52,32 @@ public:
     struct Parts {
         DocumentTabs *tabs;
         KeyboardCommands *commands;
+        Finder *finder;
         // Whether the command that runs now counts Shift as held, whatever the keyboard says; none: the keyboard says it.
         std::function<void(std::optional<bool> hasShift)> setShift;
     };
     MacroPlayer(Parts parts, QObject *parent);
 
     bool isPlaying() const { return m_isPlaying; }
-    // A step that can't be done is left out.
-    void play(const MacroSteps &steps);
+    // A step that can't be done is left out. All runs together are the one step for Undo, also what was done when Esc stops them.
+    void play(const MacroSteps &steps, const MacroRuns &runs = {});
 
 signals:
     void started();
     void ended();
 
 private:
-    void playOne(const MacroStep &step);
-    void openUndoStep();
+    bool playAll(const MacroSteps &steps, const PlayGuard &guard);
+    bool playOne(const MacroStep &step, const PlayGuard &guard);
+    RunsUntilEnd::Place place() const;
+    void breathe();
+    void openUndoStep(Document *document);
     void closeUndoSteps();
 
     Parts m_parts;
     bool m_isPlaying = false;
     bool m_isOneStep = true;
+    QElapsedTimer m_sinceBreath;
     std::vector<QPointer<Document>> m_opened;  // whose step for Undo is open
 };
 

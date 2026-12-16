@@ -98,9 +98,10 @@
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// main_window.cpp 0.2.106
+// main_window.cpp 0.2.107
 
 // --- Version history ----------------------------------------------------
+// v0.2.107: Macros with searches
 // v0.2.106: The menu Macro
 // v0.2.103: The status bar says that a second key is waited for
 // v0.2.99: The list and the box of Auto-Completion have the colors of the theme; a window that is open hides before it goes
@@ -329,7 +330,7 @@ MainWindow::MainWindow(QSettings *settings, const QString &backupFolder, QWidget
     addAction(startOrStop);
     m_keyboardCommands = new chrono_text::KeyboardCommands(menuBar(), addScaleKeys(this, m_settings), m_customTexts, {m_macros, startOrStop}, m_settings);
     m_keyboardCommands->setLocalization(m_localization);
-    m_macroCommands = new chrono_text::MacroCommands({.tabs = m_tabs, .commands = m_keyboardCommands, .completion = m_completion, .statusBar = m_statusBar,
+    m_macroCommands = new chrono_text::MacroCommands({.tabs = m_tabs, .commands = m_keyboardCommands, .finder = m_finder, .completion = m_completion, .statusBar = m_statusBar,
                                                       .startOrStop = startOrStop,
                                                       .hasShift = [this](const QString &command) {
                                                           return m_keyboardCommands->action(command) == actionFor(Command::RedactSelection) && m_documentCommands->redactsWithDots();

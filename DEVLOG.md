@@ -513,3 +513,7 @@ Import... in Keyboard Shortcuts opens the file window at once, without a menu. B
 ## 0.2.106 (16 December 2026)
 
 The menu Macro: what is typed and done in the text is recorded, played back as one step for Undo in each file, and saved with a name and a key. The saved macros stand in the menu. While recording, the status bar says so in red, and a click there stops. The last recording stays after the program is closed. The shortcuts file holds the macros, and an import only ever adds them. Searches are not recorded yet, and a macro runs once at a time.
+
+## 0.2.107 (16 December 2026)
+
+Searches are part of a macro, with their own text and choices; the Find window keeps its own. Run a Macro Multiple Times plays a macro a number of times or until the end of the file, as one step for Undo in each file. While a macro is played, keys and clicks do nothing, and Esc stops it. The macros in a shortcuts file of the reference program are imported with their keys and submenus, and the message names each step that Chrono Text can't do.

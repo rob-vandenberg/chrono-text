@@ -21,6 +21,7 @@
 #include "marks/text_marks.h"
 #include "search/find_settings.h"
 #include "search/find_window.h"
+#include "search/search_step.h"
 #include "search/text_replace.h"
 #include "search/text_search.h"
 #include "search_results/find_in_files.h"
@@ -28,6 +29,7 @@
 #include "shared/localization/c_localization.h"
 
 #include <QElapsedTimer>
+#include <QHash>
 #include <QObject>
 #include <QPointer>
 #include <QTimer>
@@ -42,9 +44,10 @@ class QSettings;
 class ScintillaEditBase;
 
 // --- Version ------------------------------------------------------------
-// finder.h 0.2.94
+// finder.h 0.2.107
 
 // --- Version history ----------------------------------------------------
+// v0.2.107: Searches of a macro are recorded and played
 // v0.2.94: Mark
 // v0.2.92: Keeps the old version of a file
 // v0.2.85: Find in Files for a folder
@@ -106,7 +109,7 @@ public:
     void keepSettings();
     // Puts other choices of the window in use, but not its texts; nothing is kept.
     void showChoices(const SearchOptions &options, const WindowTransparency &transparency);
-    const SearchOptions &options() const { return m_options; }
+    const SearchOptions &options() const { return m_ownOptions ? *m_ownOptions : m_options; }
     WindowTransparency transparency() const;
     // How the numbers it shows are written.
     void setLocalization(const CLocalization &localization);
@@ -117,12 +120,28 @@ public:
     // What Replace in Files does with the old version of a file.
     void setOldVersionRules(const OldVersionRules &rules) { m_oldVersion = rules; }
 
+    // While a macro runs, the same question is asked only once.
+    void startRun();
+    void endRun();
+    // Does a search of a macro and waits until it is ready. What the window shows and remembers stays as it is. `isStopped` is asked meanwhile; false
+    // when the user stopped it.
+    bool play(const SearchStep &step, const std::function<bool()> &isStopped);
+
+signals:
+    // The user started this search or replacement.
+    void used(const SearchStep &step);
+
 private:
     ScintillaEditBase *area() const;
     bool isOpen() const;
     void makeWindow();
     void takeTextFrom(ScintillaEditBase *area);
-    void find(bool isBackward);
+    // `isNoted`: a macro that is recorded gets it.
+    void find(bool isBackward, bool isNoted = true);
+    void note(SearchStep::Action action);
+    Answer ask(const Question &question);
+    bool isSearching() const;
+    void waitForEnd(const std::function<bool()> &isStopped);
     // Makes the search of `options` and tells its result.
     void search(const SearchOptions &options, bool isBackward);
     // The selection, or the word at the caret, which is selected; nothing when there is none.
@@ -208,6 +227,10 @@ private:
     OldVersionRules m_oldVersion;
     MatchBackground *m_background;
     SearchOptions m_options;
+    std::optional<SearchOptions> m_ownOptions;  // while m_options are those of a macro
+    bool m_isRun = false;                       // a macro runs, with
+    QHash<QString, Answer> m_answers;           // what was answered in it
+    bool m_isRunStopped = false;
     std::optional<WindowTransparency> m_transparency;  // shown by showChoices(); else the kept one counts
     FindSettings m_findSettings;
     FindSettings m_keptSettings;

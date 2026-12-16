@@ -802,7 +802,8 @@ Open it?</source>
 <context>
     <name>Import</name>
     <message>
-        <location filename="../src/import_export/added_shortcuts.cpp" line="+148"/>
+        <location filename="../src/import_export/added_shortcuts.cpp" line="+173"/>
+        <location line="+117"/>
         <source>its key isn&apos;t known to Chrono Text</source>
         <translation type="unfinished"></translation>
     </message>
@@ -817,7 +818,7 @@ Open it?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/import_export/imported_shortcuts.cpp" line="+69"/>
+        <location filename="../src/import_export/imported_shortcuts.cpp" line="+70"/>
         <source>Shortcuts taken over: %1.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -828,16 +829,31 @@ Open it?</source>
     </message>
     <message>
         <location line="+2"/>
+        <source>Macros without steps that Chrono Text can&apos;t do:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
         <source>Lost their key:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-5"/>
+        <location line="-6"/>
         <source>and %1 more</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/import_export/added_shortcuts.cpp" line="+99"/>
+        <location filename="../src/import_export/added_shortcuts.cpp" line="-14"/>
+        <source>Macro</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>it has no step that Chrono Text can do</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+18"/>
         <location filename="../src/import_export/keybindings_file.cpp" line="+197"/>
         <source>Commands that Chrono Text doesn&apos;t have: %1.</source>
         <translation type="unfinished"></translation>
@@ -850,11 +866,6 @@ Open it?</source>
     <message>
         <location line="+1"/>
         <source>Own commands: %1.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>Macros: %1.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -1045,6 +1056,46 @@ Open it?</source>
         <source>All shortcuts go back to how they were when Chrono Text was installed. Then the file is imported.</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <location filename="../src/import_export/added_macros.cpp" line="+95"/>
+        <source>menu command %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+46"/>
+        <source>go to a line</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>insert text at another place</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>add text at the end of the file</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>text command %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+111"/>
+        <source>Find in Projects</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Replace in Projects</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>search command %1</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>InsertText</name>
@@ -1057,7 +1108,7 @@ Open it?</source>
 <context>
     <name>MainWindow</name>
     <message>
-        <location filename="../src/main_window.cpp" line="+328"/>
+        <location filename="../src/main_window.cpp" line="+329"/>
         <source>Start or Stop Recording</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3655,7 +3706,7 @@ Open it?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/menus/macro_menu.cpp" line="+29"/>
+        <location filename="../src/menus/macro_menu.cpp" line="+30"/>
         <source>&amp;Macro</source>
         <translation type="unfinished"></translation>
     </message>
@@ -6698,6 +6749,181 @@ Open it?</source>
     <message>
         <location line="+1"/>
         <source>Select a column one page down</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/macros/text_commands.cpp" line="+46"/>
+        <source>Delete everything</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Insert a page break</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Select to the start of the next word</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Move to the end of the previous word</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Select to the end of the previous word</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Move to the end of the next word</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Move to the first column of the line</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Select to the first column of the line</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Select a column to the first column of the line</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Select to the start of the line on the screen</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Move to the first column of the line, or of the line on the screen</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Select to the first column of the line, or of the line on the screen</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Move to the start of the whole line</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Select to the start of the whole line</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Move to the start of the text on the screen line</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Select to the start of the text on the screen line</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Move to the end of the whole line</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Select to the end of the whole line</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Select to the end of the line on the screen</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Move to the top of the page, then a page up</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Select to the top of the page, then a page up</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Move to the bottom of the page, then a page down</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Select to the bottom of the page, then a page down</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Indent the lines</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Indent the lines less</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Delete to the end of the next word</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Duplicate the line</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Delete to the left, within the line</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Scroll the caret to the middle</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Scroll to the start of the text</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Scroll to the end of the text</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Scroll to the caret</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Move the caret into view</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Swap the two ends of the selection</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Go to the next selection</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -10763,7 +10989,7 @@ Open it?</source>
 <context>
     <name>Toolbar</name>
     <message>
-        <location filename="../src/toolbar/toolbar.cpp" line="+79"/>
+        <location filename="../src/toolbar/toolbar.cpp" line="+80"/>
         <source>Define your language</source>
         <translation type="unfinished"></translation>
     </message>
@@ -12125,7 +12351,7 @@ Keep this file in editor?</source>
 <context>
     <name>chrono_text::Finder</name>
     <message>
-        <location filename="../src/search/finder.cpp" line="+99"/>
+        <location filename="../src/search/finder.cpp" line="+100"/>
         <source>Count: This regular expression takes too long. The search was stopped.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -12140,12 +12366,12 @@ Keep this file in editor?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+51"/>
+        <location line="+52"/>
         <source>The text is too long: only the first %1 characters were kept.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+132"/>
+        <location line="+131"/>
         <source>Find Previous</source>
         <translation type="unfinished"></translation>
     </message>
@@ -12155,7 +12381,7 @@ Keep this file in editor?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+59"/>
+        <location line="+61"/>
         <source>Find: This regular expression takes too long. The search was stopped.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -12205,17 +12431,17 @@ Keep this file in editor?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+20"/>
+        <location line="+21"/>
         <source>Count: counting...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+50"/>
+        <location line="+51"/>
         <source>Find All: searching...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+13"/>
+        <location line="+14"/>
         <source>Find All: This regular expression takes too long. The search was stopped.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -12270,7 +12496,7 @@ Keep this file in editor?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/search/finder_replace.cpp" line="+87"/>
+        <location filename="../src/search/finder_replace.cpp" line="+88"/>
         <source>Replace: can&apos;t replace with non-ANSI text in ANSI document</source>
         <translation type="unfinished"></translation>
     </message>
@@ -12280,7 +12506,7 @@ Keep this file in editor?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+52"/>
+        <location line="+53"/>
         <location line="+38"/>
         <source>Replace: This regular expression takes too long. Nothing was replaced.</source>
         <translation type="unfinished"></translation>
@@ -12321,7 +12547,7 @@ Keep this file in editor?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+21"/>
+        <location line="+22"/>
         <source>Replace All: This regular expression takes too long. Nothing was replaced.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -12351,12 +12577,12 @@ Keep this file in editor?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+12"/>
+        <location line="+13"/>
         <source>%1: it was not searched any more.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/search/finder_files.cpp" line="+54"/>
+        <location filename="../src/search/finder_files.cpp" line="+55"/>
         <source>%1: Choose the folder to search.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -12367,18 +12593,18 @@ Keep this file in editor?</source>
     </message>
     <message>
         <location line="+43"/>
-        <location line="+9"/>
+        <location line="+10"/>
         <source>Find in Files</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+12"/>
-        <location line="+143"/>
+        <location line="+145"/>
         <source>Replace in Files</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-135"/>
+        <location line="-137"/>
         <source>Replace all occurrences in: %1, for every file?</source>
         <translation type="unfinished"></translation>
     </message>
@@ -12393,7 +12619,7 @@ Keep this file in editor?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location line="+6"/>
         <source>Replace in Files: replacing...</source>
         <translation type="unfinished"></translation>
     </message>
@@ -12408,8 +12634,8 @@ Keep this file in editor?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+45"/>
-        <location filename="../src/search/finder_replace.cpp" line="-29"/>
+        <location line="+47"/>
+        <location filename="../src/search/finder_replace.cpp" line="-30"/>
         <source>%1: it is read-only.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -12433,7 +12659,7 @@ Keep this file in editor?</source>
     <message>
         <location line="+3"/>
         <location line="+32"/>
-        <location filename="../src/search/finder_replace.cpp" line="+31"/>
+        <location filename="../src/search/finder_replace.cpp" line="+32"/>
         <source>%1: the regular expression takes too long in it.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -12509,7 +12735,7 @@ Keep this file in editor?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="+1"/>
         <source>Not replaced in:</source>
         <translation type="unfinished"></translation>
     </message>
@@ -12529,18 +12755,18 @@ Keep this file in editor?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/search/finder_files.cpp" line="-161"/>
+        <location filename="../src/search/finder_files.cpp" line="-163"/>
         <source>Find in Files: searching...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+72"/>
-        <location line="+72"/>
+        <location line="+74"/>
+        <location line="+73"/>
         <source>(stopped)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-70"/>
+        <location line="-71"/>
         <source>Find in Files: This regular expression takes too long in some files. They count as skipped.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -12550,7 +12776,7 @@ Keep this file in editor?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/search/finder_mark.cpp" line="+55"/>
+        <location filename="../src/search/finder_mark.cpp" line="+57"/>
         <source>Mark: marking... Esc stops it.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -12824,14 +13050,14 @@ Keep this file in editor?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/import_export/shortcuts_file.cpp" line="+250"/>
+        <location filename="../src/import_export/shortcuts_file.cpp" line="+244"/>
         <location filename="../src/keyboard_commands.cpp" line="+5"/>
         <location line="+111"/>
         <source>Custom</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+26"/>
+        <location filename="../src/import_export/merged_macros.cpp" line="+66"/>
         <location filename="../src/keyboard_commands.cpp" line="-106"/>
         <source>Macro</source>
         <translation type="unfinished"></translation>
@@ -13255,6 +13481,56 @@ Keep this file in editor?</source>
     <message>
         <location line="+1"/>
         <source>Purge for every search</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>chrono_text::RunMacroWindow</name>
+    <message>
+        <location filename="../src/macros/run_macro_window.cpp" line="+102"/>
+        <source>Run a Macro Multiple Times</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>&amp;Macro to run:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Run</source>
+        <comment>Run 5 times</comment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Number of times</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>times</source>
+        <comment>Run 5 times</comment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Run until the &amp;end of file</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>&amp;Run</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>&amp;Cancel</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+16"/>
+        <source>Current recorded macro</source>
         <translation type="unfinished"></translation>
     </message>
 </context>

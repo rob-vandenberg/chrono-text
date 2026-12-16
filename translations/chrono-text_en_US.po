@@ -785,7 +785,8 @@ msgctxt "Documents|"
 msgid "%1 (previous)"
 msgstr ""
 
-#: ../src/import_export/added_shortcuts.cpp:148
+#: ../src/import_export/added_shortcuts.cpp:173
+#: ../src/import_export/added_shortcuts.cpp:290
 msgctxt "Import|"
 msgid "its key isn't known to Chrono Text"
 msgstr ""
@@ -802,54 +803,63 @@ msgctxt "Import|"
 msgid "%1 is already used by %2"
 msgstr ""
 
-#: ../src/import_export/imported_shortcuts.cpp:69
+#: ../src/import_export/imported_shortcuts.cpp:70
 #, qt-format
 msgctxt "Import|"
 msgid "Shortcuts taken over: %1."
 msgstr ""
 
-#: ../src/import_export/imported_shortcuts.cpp:79
+#: ../src/import_export/imported_shortcuts.cpp:80
 msgctxt "Import|"
 msgid "Not taken over:"
 msgstr ""
 
-#: ../src/import_export/imported_shortcuts.cpp:81
+#: ../src/import_export/imported_shortcuts.cpp:82
+msgctxt "Import|"
+msgid "Macros without steps that Chrono Text can't do:"
+msgstr ""
+
+#: ../src/import_export/imported_shortcuts.cpp:83
 msgctxt "Import|"
 msgid "Lost their key:"
 msgstr ""
 
-#: ../src/import_export/imported_shortcuts.cpp:76
+#: ../src/import_export/imported_shortcuts.cpp:77
 #, qt-format
 msgctxt "Import|"
 msgid "and %1 more"
 msgstr ""
 
-#: ../src/import_export/added_shortcuts.cpp:247
+#: ../src/import_export/added_shortcuts.cpp:276
+msgctxt "Import|"
+msgid "Macro"
+msgstr ""
+
+#: ../src/import_export/added_shortcuts.cpp:278
+msgctxt "Import|"
+msgid "it has no step that Chrono Text can do"
+msgstr ""
+
+#: ../src/import_export/added_shortcuts.cpp:296
 #: ../src/import_export/keybindings_file.cpp:197
 #, qt-format
 msgctxt "Import|"
 msgid "Commands that Chrono Text doesn't have: %1."
 msgstr ""
 
-#: ../src/import_export/added_shortcuts.cpp:248
+#: ../src/import_export/added_shortcuts.cpp:297
 #, qt-format
 msgctxt "Import|"
 msgid "Commands of plugins: %1."
 msgstr ""
 
-#: ../src/import_export/added_shortcuts.cpp:249
+#: ../src/import_export/added_shortcuts.cpp:298
 #, qt-format
 msgctxt "Import|"
 msgid "Own commands: %1."
 msgstr ""
 
-#: ../src/import_export/added_shortcuts.cpp:250
-#, qt-format
-msgctxt "Import|"
-msgid "Macros: %1."
-msgstr ""
-
-#: ../src/import_export/imported_shortcuts.cpp:80
+#: ../src/import_export/imported_shortcuts.cpp:81
 msgctxt "Import|"
 msgid "Also not taken over:"
 msgstr ""
@@ -1046,40 +1056,83 @@ msgctxt "Import|"
 msgid "All shortcuts go back to how they were when Chrono Text was installed. Then the file is imported."
 msgstr ""
 
+#: ../src/import_export/added_macros.cpp:95
+#, qt-format
+msgctxt "Import|"
+msgid "menu command %1"
+msgstr ""
+
+#: ../src/import_export/added_macros.cpp:141
+msgctxt "Import|"
+msgid "go to a line"
+msgstr ""
+
+#: ../src/import_export/added_macros.cpp:142
+msgctxt "Import|"
+msgid "insert text at another place"
+msgstr ""
+
+#: ../src/import_export/added_macros.cpp:143
+msgctxt "Import|"
+msgid "add text at the end of the file"
+msgstr ""
+
+#: ../src/import_export/added_macros.cpp:145
+#, qt-format
+msgctxt "Import|"
+msgid "text command %1"
+msgstr ""
+
+#: ../src/import_export/added_macros.cpp:256
+msgctxt "Import|"
+msgid "Find in Projects"
+msgstr ""
+
+#: ../src/import_export/added_macros.cpp:256
+msgctxt "Import|"
+msgid "Replace in Projects"
+msgstr ""
+
+#: ../src/import_export/added_macros.cpp:258
+#, qt-format
+msgctxt "Import|"
+msgid "search command %1"
+msgstr ""
+
 #: ../src/edit_commands/insert_text.cpp:77
 #, qt-format
 msgctxt "InsertText|"
 msgid "Can't insert this text: the encoding %1 doesn't have the character \"%2\"."
 msgstr ""
 
-#: ../src/main_window.cpp:328
+#: ../src/main_window.cpp:329
 msgctxt "MainWindow|"
 msgid "Start or Stop Recording"
 msgstr ""
 
-#: ../src/main_window.cpp:930
+#: ../src/main_window.cpp:931
 #, qt-format
 msgctxt "MainWindow|"
 msgid "Line %1 has no number. Nothing was sorted."
 msgstr ""
 
-#: ../src/main_window.cpp:943
+#: ../src/main_window.cpp:944
 msgctxt "MainWindow|"
 msgid "Clear Change History"
 msgstr ""
 
-#: ../src/main_window.cpp:944
+#: ../src/main_window.cpp:945
 msgctxt "MainWindow|"
 msgid "The marks of changed lines go, and Undo can't go back any more. The text stays as it is."
 msgstr ""
 
-#: ../src/main_window.cpp:981
+#: ../src/main_window.cpp:982
 #, qt-format
 msgctxt "MainWindow|"
 msgid "%1 was pressed. Waiting for the second key..."
 msgstr ""
 
-#: ../src/main_window.cpp:986
+#: ../src/main_window.cpp:987
 #, qt-format
 msgctxt "MainWindow|"
 msgid "%1 is no shortcut"
@@ -3529,32 +3582,32 @@ msgctxt "Menu|"
 msgid "&Theme Editor..."
 msgstr ""
 
-#: ../src/menus/macro_menu.cpp:29
+#: ../src/menus/macro_menu.cpp:30
 msgctxt "Menu|"
 msgid "&Macro"
 msgstr ""
 
-#: ../src/menus/macro_menu.cpp:30
+#: ../src/menus/macro_menu.cpp:31
 msgctxt "Menu|"
 msgid "Start &Recording"
 msgstr ""
 
-#: ../src/menus/macro_menu.cpp:31
+#: ../src/menus/macro_menu.cpp:32
 msgctxt "Menu|"
 msgid "S&top Recording"
 msgstr ""
 
-#: ../src/menus/macro_menu.cpp:32
+#: ../src/menus/macro_menu.cpp:33
 msgctxt "Menu|"
 msgid "&Playback"
 msgstr ""
 
-#: ../src/menus/macro_menu.cpp:33
+#: ../src/menus/macro_menu.cpp:34
 msgctxt "Menu|"
 msgid "&Save Current Recorded Macro..."
 msgstr ""
 
-#: ../src/menus/macro_menu.cpp:34
+#: ../src/menus/macro_menu.cpp:35
 msgctxt "Menu|"
 msgid "Run a Macro &Multiple Times..."
 msgstr ""
@@ -6550,6 +6603,181 @@ msgstr ""
 #: ../src/text_area_keys.cpp:85
 msgctxt "TextArea|"
 msgid "Select a column one page down"
+msgstr ""
+
+#: ../src/macros/text_commands.cpp:46
+msgctxt "TextArea|"
+msgid "Delete everything"
+msgstr ""
+
+#: ../src/macros/text_commands.cpp:47
+msgctxt "TextArea|"
+msgid "Insert a page break"
+msgstr ""
+
+#: ../src/macros/text_commands.cpp:48
+msgctxt "TextArea|"
+msgid "Select to the start of the next word"
+msgstr ""
+
+#: ../src/macros/text_commands.cpp:49
+msgctxt "TextArea|"
+msgid "Move to the end of the previous word"
+msgstr ""
+
+#: ../src/macros/text_commands.cpp:50
+msgctxt "TextArea|"
+msgid "Select to the end of the previous word"
+msgstr ""
+
+#: ../src/macros/text_commands.cpp:51
+msgctxt "TextArea|"
+msgid "Move to the end of the next word"
+msgstr ""
+
+#: ../src/macros/text_commands.cpp:52
+msgctxt "TextArea|"
+msgid "Move to the first column of the line"
+msgstr ""
+
+#: ../src/macros/text_commands.cpp:53
+msgctxt "TextArea|"
+msgid "Select to the first column of the line"
+msgstr ""
+
+#: ../src/macros/text_commands.cpp:54
+msgctxt "TextArea|"
+msgid "Select a column to the first column of the line"
+msgstr ""
+
+#: ../src/macros/text_commands.cpp:55
+msgctxt "TextArea|"
+msgid "Select to the start of the line on the screen"
+msgstr ""
+
+#: ../src/macros/text_commands.cpp:56
+msgctxt "TextArea|"
+msgid "Move to the first column of the line, or of the line on the screen"
+msgstr ""
+
+#: ../src/macros/text_commands.cpp:57
+msgctxt "TextArea|"
+msgid "Select to the first column of the line, or of the line on the screen"
+msgstr ""
+
+#: ../src/macros/text_commands.cpp:58
+msgctxt "TextArea|"
+msgid "Move to the start of the whole line"
+msgstr ""
+
+#: ../src/macros/text_commands.cpp:59
+msgctxt "TextArea|"
+msgid "Select to the start of the whole line"
+msgstr ""
+
+#: ../src/macros/text_commands.cpp:60
+msgctxt "TextArea|"
+msgid "Move to the start of the text on the screen line"
+msgstr ""
+
+#: ../src/macros/text_commands.cpp:61
+msgctxt "TextArea|"
+msgid "Select to the start of the text on the screen line"
+msgstr ""
+
+#: ../src/macros/text_commands.cpp:62
+msgctxt "TextArea|"
+msgid "Move to the end of the whole line"
+msgstr ""
+
+#: ../src/macros/text_commands.cpp:63
+msgctxt "TextArea|"
+msgid "Select to the end of the whole line"
+msgstr ""
+
+#: ../src/macros/text_commands.cpp:64
+msgctxt "TextArea|"
+msgid "Select to the end of the line on the screen"
+msgstr ""
+
+#: ../src/macros/text_commands.cpp:65
+msgctxt "TextArea|"
+msgid "Move to the top of the page, then a page up"
+msgstr ""
+
+#: ../src/macros/text_commands.cpp:66
+msgctxt "TextArea|"
+msgid "Select to the top of the page, then a page up"
+msgstr ""
+
+#: ../src/macros/text_commands.cpp:67
+msgctxt "TextArea|"
+msgid "Move to the bottom of the page, then a page down"
+msgstr ""
+
+#: ../src/macros/text_commands.cpp:68
+msgctxt "TextArea|"
+msgid "Select to the bottom of the page, then a page down"
+msgstr ""
+
+#: ../src/macros/text_commands.cpp:69
+msgctxt "TextArea|"
+msgid "Indent the lines"
+msgstr ""
+
+#: ../src/macros/text_commands.cpp:70
+msgctxt "TextArea|"
+msgid "Indent the lines less"
+msgstr ""
+
+#: ../src/macros/text_commands.cpp:71
+msgctxt "TextArea|"
+msgid "Delete to the end of the next word"
+msgstr ""
+
+#: ../src/macros/text_commands.cpp:72
+msgctxt "TextArea|"
+msgid "Duplicate the line"
+msgstr ""
+
+#: ../src/macros/text_commands.cpp:73
+msgctxt "TextArea|"
+msgid "Delete to the left, within the line"
+msgstr ""
+
+#: ../src/macros/text_commands.cpp:74
+msgctxt "TextArea|"
+msgid "Scroll the caret to the middle"
+msgstr ""
+
+#: ../src/macros/text_commands.cpp:75
+msgctxt "TextArea|"
+msgid "Scroll to the start of the text"
+msgstr ""
+
+#: ../src/macros/text_commands.cpp:76
+msgctxt "TextArea|"
+msgid "Scroll to the end of the text"
+msgstr ""
+
+#: ../src/macros/text_commands.cpp:77
+msgctxt "TextArea|"
+msgid "Scroll to the caret"
+msgstr ""
+
+#: ../src/macros/text_commands.cpp:78
+msgctxt "TextArea|"
+msgid "Move the caret into view"
+msgstr ""
+
+#: ../src/macros/text_commands.cpp:79
+msgctxt "TextArea|"
+msgid "Swap the two ends of the selection"
+msgstr ""
+
+#: ../src/macros/text_commands.cpp:80
+msgctxt "TextArea|"
+msgid "Go to the next selection"
 msgstr ""
 
 #: ../src/theme_editor/style_name_tables.h:37
@@ -10613,32 +10841,32 @@ msgctxt "Themes|"
 msgid "Default"
 msgstr ""
 
-#: ../src/toolbar/toolbar.cpp:79
+#: ../src/toolbar/toolbar.cpp:80
 msgctxt "Toolbar|"
 msgid "Define your language"
 msgstr ""
 
-#: ../src/toolbar/toolbar.cpp:85
+#: ../src/toolbar/toolbar.cpp:86
 msgctxt "Toolbar|"
 msgid "Start Recording"
 msgstr ""
 
-#: ../src/toolbar/toolbar.cpp:86
+#: ../src/toolbar/toolbar.cpp:87
 msgctxt "Toolbar|"
 msgid "Stop Recording"
 msgstr ""
 
-#: ../src/toolbar/toolbar.cpp:87
+#: ../src/toolbar/toolbar.cpp:88
 msgctxt "Toolbar|"
 msgid "Playback"
 msgstr ""
 
-#: ../src/toolbar/toolbar.cpp:88
+#: ../src/toolbar/toolbar.cpp:89
 msgctxt "Toolbar|"
 msgid "Run a Macro Multiple Times"
 msgstr ""
 
-#: ../src/toolbar/toolbar.cpp:89
+#: ../src/toolbar/toolbar.cpp:90
 msgctxt "Toolbar|"
 msgid "Save Current Recorded Macro"
 msgstr ""
@@ -11975,461 +12203,461 @@ msgctxt "chrono_text::FindWindow|"
 msgid "Copy Marked &Text"
 msgstr ""
 
-#: ../src/search/finder.cpp:99
+#: ../src/search/finder.cpp:100
 msgctxt "chrono_text::Finder|"
 msgid "Count: This regular expression takes too long. The search was stopped."
 msgstr ""
 
-#: ../src/search/finder.cpp:104
+#: ../src/search/finder.cpp:105
 msgctxt "chrono_text::Finder|"
 msgid "Mark: This regular expression takes too long. The search was stopped."
 msgstr ""
 
-#: ../src/search/finder.cpp:107
+#: ../src/search/finder.cpp:108
 msgctxt "chrono_text::Finder|"
 msgid "Mark: stopped"
 msgstr ""
 
-#: ../src/search/finder.cpp:158
+#: ../src/search/finder.cpp:160
 #, qt-format
 msgctxt "chrono_text::Finder|"
 msgid "The text is too long: only the first %1 characters were kept."
 msgstr ""
 
-#: ../src/search/finder.cpp:290
+#: ../src/search/finder.cpp:291
 msgctxt "chrono_text::Finder|"
 msgid "Find Previous"
 msgstr ""
 
-#: ../src/search/finder.cpp:291
+#: ../src/search/finder.cpp:292
 msgctxt "chrono_text::Finder|"
 msgid "Searching backward isn't possible with a regular expression, because the results could be wrong."
 msgstr ""
 
-#: ../src/search/finder.cpp:350
+#: ../src/search/finder.cpp:353
 msgctxt "chrono_text::Finder|"
 msgid "Find: This regular expression takes too long. The search was stopped."
 msgstr ""
 
-#: ../src/search/finder.cpp:354
+#: ../src/search/finder.cpp:357
 #, qt-format
 msgctxt "chrono_text::Finder|"
 msgid "Find: Can't find the text \"%1\""
 msgstr ""
 
-#: ../src/search/finder.cpp:359
+#: ../src/search/finder.cpp:362
 msgctxt "chrono_text::Finder|"
 msgid "Find: Reached document beginning, first occurrence from the bottom found."
 msgstr ""
 
-#: ../src/search/finder.cpp:360
+#: ../src/search/finder.cpp:363
 msgctxt "chrono_text::Finder|"
 msgid "Find: Reached document end, first occurrence from the top found."
 msgstr ""
 
-#: ../src/search/finder.cpp:374
+#: ../src/search/finder.cpp:377
 msgctxt "chrono_text::Finder|"
 msgid "zero length match"
 msgstr ""
 
-#: ../src/search/finder.cpp:392
+#: ../src/search/finder.cpp:395
 msgctxt "chrono_text::Finder|"
 msgid "Find: Invalid regular expression"
 msgstr ""
 
-#: ../src/search/finder.cpp:425
+#: ../src/search/finder.cpp:428
 msgctxt "chrono_text::Finder|"
 msgid "Match case is on."
 msgstr ""
 
-#: ../src/search/finder.cpp:427
+#: ../src/search/finder.cpp:430
 msgctxt "chrono_text::Finder|"
 msgid "Match whole word only is on."
 msgstr ""
 
-#: ../src/search/finder.cpp:429
+#: ../src/search/finder.cpp:432
 msgctxt "chrono_text::Finder|"
 msgid "Wrap around is off."
 msgstr ""
 
-#: ../src/search/finder.cpp:432
+#: ../src/search/finder.cpp:435
 msgctxt "chrono_text::Finder|"
 msgid "This may be the reason:"
 msgstr ""
 
-#: ../src/search/finder.cpp:452
+#: ../src/search/finder.cpp:456
 msgctxt "chrono_text::Finder|"
 msgid "Count: counting..."
 msgstr ""
 
-#: ../src/search/finder.cpp:502
+#: ../src/search/finder.cpp:507
 msgctxt "chrono_text::Finder|"
 msgid "Find All: searching..."
 msgstr ""
 
-#: ../src/search/finder.cpp:515
+#: ../src/search/finder.cpp:521
 msgctxt "chrono_text::Finder|"
 msgid "Find All: This regular expression takes too long. The search was stopped."
 msgstr ""
 
-#: ../src/search/finder.cpp:519
+#: ../src/search/finder.cpp:525
 #, qt-format
 msgctxt "chrono_text::Finder|"
 msgid "Find All: %1"
 msgstr ""
 
-#: ../src/search/finder.cpp:550
+#: ../src/search/finder.cpp:556
 #, qt-format
 msgctxt "chrono_text::Finder|"
 msgid "Count: %1"
 msgstr ""
 
-#: ../src/search/finder.cpp:559
+#: ../src/search/finder.cpp:565
 msgctxt "chrono_text::Finder|"
 msgid "1 match in selected text"
 msgstr ""
 
-#: ../src/search/finder.cpp:559
+#: ../src/search/finder.cpp:565
 #, qt-format
 msgctxt "chrono_text::Finder|"
 msgid "%1 matches in selected text"
 msgstr ""
 
-#: ../src/search/finder.cpp:562
+#: ../src/search/finder.cpp:568
 msgctxt "chrono_text::Finder|"
 msgid "1 match in entire file"
 msgstr ""
 
-#: ../src/search/finder.cpp:562
+#: ../src/search/finder.cpp:568
 #, qt-format
 msgctxt "chrono_text::Finder|"
 msgid "%1 matches in entire file"
 msgstr ""
 
-#: ../src/search/finder.cpp:565
+#: ../src/search/finder.cpp:571
 msgctxt "chrono_text::Finder|"
 msgid "1 match from caret to end-of-file"
 msgstr ""
 
-#: ../src/search/finder.cpp:565
+#: ../src/search/finder.cpp:571
 #, qt-format
 msgctxt "chrono_text::Finder|"
 msgid "%1 matches from caret to end-of-file"
 msgstr ""
 
-#: ../src/search/finder.cpp:568
+#: ../src/search/finder.cpp:574
 msgctxt "chrono_text::Finder|"
 msgid "1 match from start-of-file to caret"
 msgstr ""
 
-#: ../src/search/finder.cpp:568
+#: ../src/search/finder.cpp:574
 #, qt-format
 msgctxt "chrono_text::Finder|"
 msgid "%1 matches from start-of-file to caret"
 msgstr ""
 
-#: ../src/search/finder_replace.cpp:87
+#: ../src/search/finder_replace.cpp:88
 msgctxt "chrono_text::Finder|"
 msgid "Replace: can't replace with non-ANSI text in ANSI document"
 msgstr ""
 
-#: ../src/search/finder_replace.cpp:88
+#: ../src/search/finder_replace.cpp:89
 #, qt-format
 msgctxt "chrono_text::Finder|"
 msgid "The encoding of this document, %1, can't hold every character of \"Replace with\"."
 msgstr ""
 
-#: ../src/search/finder_replace.cpp:140 ../src/search/finder_replace.cpp:178
+#: ../src/search/finder_replace.cpp:142 ../src/search/finder_replace.cpp:180
 msgctxt "chrono_text::Finder|"
 msgid "Replace: This regular expression takes too long. Nothing was replaced."
 msgstr ""
 
-#: ../src/search/finder_replace.cpp:154
+#: ../src/search/finder_replace.cpp:156
 msgctxt "chrono_text::Finder|"
 msgid "Replace: 1 occurrence was replaced."
 msgstr ""
 
-#: ../src/search/finder_replace.cpp:177
+#: ../src/search/finder_replace.cpp:179
 msgctxt "chrono_text::Finder|"
 msgid "Replace: 1 occurrence was replaced. The search for the next one takes too long and was stopped."
 msgstr ""
 
-#: ../src/search/finder_replace.cpp:180
+#: ../src/search/finder_replace.cpp:182
 msgctxt "chrono_text::Finder|"
 msgid "Replace: Reached document beginning, started from bottom."
 msgstr ""
 
-#: ../src/search/finder_replace.cpp:181
+#: ../src/search/finder_replace.cpp:183
 msgctxt "chrono_text::Finder|"
 msgid "Replace: Reached document end, started from top."
 msgstr ""
 
-#: ../src/search/finder_replace.cpp:183
+#: ../src/search/finder_replace.cpp:185
 msgctxt "chrono_text::Finder|"
 msgid "Replace: 1 occurrence was replaced. The next occurrence found."
 msgstr ""
 
-#: ../src/search/finder_replace.cpp:184
+#: ../src/search/finder_replace.cpp:186
 msgctxt "chrono_text::Finder|"
 msgid "Replace: 1 occurrence was replaced. No more occurrences were found."
 msgstr ""
 
-#: ../src/search/finder_replace.cpp:186
+#: ../src/search/finder_replace.cpp:188
 msgctxt "chrono_text::Finder|"
 msgid "Replace: no occurrence was found"
 msgstr ""
 
-#: ../src/search/finder_replace.cpp:207
+#: ../src/search/finder_replace.cpp:210
 msgctxt "chrono_text::Finder|"
 msgid "Replace All: This regular expression takes too long. Nothing was replaced."
 msgstr ""
 
-#: ../src/search/finder_replace.cpp:215
+#: ../src/search/finder_replace.cpp:218
 msgctxt "chrono_text::Finder|"
 msgid "Replace All: the text would become larger than 2 GB. Nothing was replaced."
 msgstr ""
 
-#: ../src/search/finder_replace.cpp:219
+#: ../src/search/finder_replace.cpp:222
 msgctxt "chrono_text::Finder|"
 msgid "Replace All: 1 occurrence was replaced"
 msgstr ""
 
-#: ../src/search/finder_replace.cpp:220
+#: ../src/search/finder_replace.cpp:223
 #, qt-format
 msgctxt "chrono_text::Finder|"
 msgid "Replace All: %1 occurrences were replaced"
 msgstr ""
 
-#: ../src/search/finder_replace.cpp:247
+#: ../src/search/finder_replace.cpp:250
 msgctxt "chrono_text::Finder|"
 msgid "Are you sure?"
 msgstr ""
 
-#: ../src/search/finder_replace.cpp:248
+#: ../src/search/finder_replace.cpp:251
 msgctxt "chrono_text::Finder|"
 msgid "Are you sure you want to replace all occurrences in all open documents?"
 msgstr ""
 
-#: ../src/search/finder_replace.cpp:260
+#: ../src/search/finder_replace.cpp:264
 #, qt-format
 msgctxt "chrono_text::Finder|"
 msgid "%1: it was not searched any more."
 msgstr ""
 
-#: ../src/search/finder_files.cpp:54
+#: ../src/search/finder_files.cpp:55
 #, qt-format
 msgctxt "chrono_text::Finder|"
 msgid "%1: Choose the folder to search."
 msgstr ""
 
-#: ../src/search/finder_files.cpp:58
+#: ../src/search/finder_files.cpp:59
 #, qt-format
 msgctxt "chrono_text::Finder|"
 msgid "%1: The folder \"%2\" doesn't exist."
 msgstr ""
 
-#: ../src/search/finder_files.cpp:101 ../src/search/finder_files.cpp:110
+#: ../src/search/finder_files.cpp:102 ../src/search/finder_files.cpp:112
 msgctxt "chrono_text::Finder|"
 msgid "Find in Files"
 msgstr ""
 
-#: ../src/search/finder_files.cpp:122 ../src/search/finder_files.cpp:265
+#: ../src/search/finder_files.cpp:124 ../src/search/finder_files.cpp:269
 msgctxt "chrono_text::Finder|"
 msgid "Replace in Files"
 msgstr ""
 
-#: ../src/search/finder_files.cpp:130
+#: ../src/search/finder_files.cpp:132
 #, qt-format
 msgctxt "chrono_text::Finder|"
 msgid "Replace all occurrences in: %1, for every file?"
 msgstr ""
 
-#: ../src/search/finder_files.cpp:131
+#: ../src/search/finder_files.cpp:133
 #, qt-format
 msgctxt "chrono_text::Finder|"
 msgid "Replace all occurrences in: %1, for files: %2?"
 msgstr ""
 
-#: ../src/search/finder_files.cpp:132
+#: ../src/search/finder_files.cpp:134
 msgctxt "chrono_text::Finder|"
 msgid "Files on disk are changed at once, and Undo doesn't bring them back."
 msgstr ""
 
-#: ../src/search/finder_files.cpp:137
+#: ../src/search/finder_files.cpp:140
 msgctxt "chrono_text::Finder|"
 msgid "Replace in Files: replacing..."
 msgstr ""
 
-#: ../src/search/finder_files.cpp:151
+#: ../src/search/finder_files.cpp:154
 msgctxt "chrono_text::Finder|"
 msgid "Replaced:"
 msgstr ""
 
-#: ../src/search/finder_files.cpp:151
+#: ../src/search/finder_files.cpp:154
 msgctxt "chrono_text::Finder|"
 msgid "Hits:"
 msgstr ""
 
-#: ../src/search/finder_files.cpp:196 ../src/search/finder_replace.cpp:231
+#: ../src/search/finder_files.cpp:201 ../src/search/finder_replace.cpp:234
 #, qt-format
 msgctxt "chrono_text::Finder|"
 msgid "%1: it is read-only."
 msgstr ""
 
-#: ../src/search/finder_files.cpp:199 ../src/search/finder_replace.cpp:234
+#: ../src/search/finder_files.cpp:204 ../src/search/finder_replace.cpp:237
 #, qt-format
 msgctxt "chrono_text::Finder|"
 msgid "%1: its encoding, %2, can't hold the new text."
 msgstr ""
 
-#: ../src/search/finder_files.cpp:202
+#: ../src/search/finder_files.cpp:207
 #, qt-format
 msgctxt "chrono_text::Finder|"
 msgid "%1: it holds bytes that don't belong to its encoding, %2."
 msgstr ""
 
-#: ../src/search/finder_files.cpp:205 ../src/search/finder_replace.cpp:236
+#: ../src/search/finder_files.cpp:210 ../src/search/finder_replace.cpp:239
 #, qt-format
 msgctxt "chrono_text::Finder|"
 msgid "%1: its text would become larger than 2 GB."
 msgstr ""
 
-#: ../src/search/finder_files.cpp:208 ../src/search/finder_files.cpp:240
-#: ../src/search/finder_replace.cpp:267
+#: ../src/search/finder_files.cpp:213 ../src/search/finder_files.cpp:245
+#: ../src/search/finder_replace.cpp:271
 #, qt-format
 msgctxt "chrono_text::Finder|"
 msgid "%1: the regular expression takes too long in it."
 msgstr ""
 
-#: ../src/search/finder_files.cpp:211
+#: ../src/search/finder_files.cpp:216
 #, qt-format
 msgctxt "chrono_text::Finder|"
 msgid "%1: another program changed it meanwhile."
 msgstr ""
 
-#: ../src/search/finder_files.cpp:214
+#: ../src/search/finder_files.cpp:219
 #, qt-format
 msgctxt "chrono_text::Finder|"
 msgid "%1: the disk is full."
 msgstr ""
 
-#: ../src/search/finder_files.cpp:217
+#: ../src/search/finder_files.cpp:222
 #, qt-format
 msgctxt "chrono_text::Finder|"
 msgid "%1: its old version could not be kept in \"%2\"."
 msgstr ""
 
-#: ../src/search/finder_files.cpp:220
+#: ../src/search/finder_files.cpp:225
 #, qt-format
 msgctxt "chrono_text::Finder|"
 msgid "%1: it can't be written. Its folder may not take new files."
 msgstr ""
 
-#: ../src/search/finder_files.cpp:227
+#: ../src/search/finder_files.cpp:232
 #, qt-format
 msgctxt "chrono_text::Finder|"
 msgid "%1: its tab was closed meanwhile."
 msgstr ""
 
-#: ../src/search/finder_files.cpp:243
+#: ../src/search/finder_files.cpp:248
 #, qt-format
 msgctxt "chrono_text::Finder|312 occurrences / 14 files"
 msgid "Replaced %1 in %2."
 msgstr ""
 
-#: ../src/search/finder_files.cpp:244
+#: ../src/search/finder_files.cpp:249
 msgctxt "chrono_text::Finder|"
 msgid "1 occurrence"
 msgstr ""
 
-#: ../src/search/finder_files.cpp:244
+#: ../src/search/finder_files.cpp:249
 #, qt-format
 msgctxt "chrono_text::Finder|"
 msgid "%1 occurrences"
 msgstr ""
 
-#: ../src/search/finder_files.cpp:244
+#: ../src/search/finder_files.cpp:249
 msgctxt "chrono_text::Finder|"
 msgid "1 file"
 msgstr ""
 
-#: ../src/search/finder_files.cpp:244
+#: ../src/search/finder_files.cpp:249
 #, qt-format
 msgctxt "chrono_text::Finder|"
 msgid "%1 files"
 msgstr ""
 
-#: ../src/search/finder_files.cpp:246
+#: ../src/search/finder_files.cpp:251
 msgctxt "chrono_text::Finder|"
 msgid "1 file is open and waits to be saved."
 msgstr ""
 
-#: ../src/search/finder_files.cpp:246
+#: ../src/search/finder_files.cpp:251
 #, qt-format
 msgctxt "chrono_text::Finder|"
 msgid "%1 files are open and wait to be saved."
 msgstr ""
 
-#: ../src/search/finder_files.cpp:253
+#: ../src/search/finder_files.cpp:258
 #, qt-format
 msgctxt "chrono_text::Finder|"
 msgid "Files and folders that were skipped, because they aren't text or may not be read: %1"
 msgstr ""
 
-#: ../src/search/finder_files.cpp:263
+#: ../src/search/finder_files.cpp:268
 #, qt-format
 msgctxt "chrono_text::Finder|"
 msgid "and %1 more"
 msgstr ""
 
-#: ../src/search/finder_files.cpp:265
+#: ../src/search/finder_files.cpp:269
 msgctxt "chrono_text::Finder|"
 msgid "Not replaced in:"
 msgstr ""
 
-#: ../src/search/finder_replace.cpp:273
+#: ../src/search/finder_replace.cpp:277
 msgctxt "chrono_text::Finder|"
 msgid "Skipped:"
 msgstr ""
 
-#: ../src/search/finder_replace.cpp:277
+#: ../src/search/finder_replace.cpp:281
 msgctxt "chrono_text::Finder|"
 msgid "Replace in Opened Files: 1 occurrence was replaced"
 msgstr ""
 
-#: ../src/search/finder_replace.cpp:278
+#: ../src/search/finder_replace.cpp:282
 #, qt-format
 msgctxt "chrono_text::Finder|"
 msgid "Replace in Opened Files: %1 occurrences were replaced"
 msgstr ""
 
-#: ../src/search/finder_files.cpp:104
+#: ../src/search/finder_files.cpp:106
 msgctxt "chrono_text::Finder|"
 msgid "Find in Files: searching..."
 msgstr ""
 
-#: ../src/search/finder_files.cpp:176 ../src/search/finder_files.cpp:248
+#: ../src/search/finder_files.cpp:180 ../src/search/finder_files.cpp:253
 msgctxt "chrono_text::Finder|"
 msgid "(stopped)"
 msgstr ""
 
-#: ../src/search/finder_files.cpp:178
+#: ../src/search/finder_files.cpp:182
 msgctxt "chrono_text::Finder|"
 msgid "Find in Files: This regular expression takes too long in some files. They count as skipped."
 msgstr ""
 
-#: ../src/search/finder_files.cpp:183
+#: ../src/search/finder_files.cpp:187
 #, qt-format
 msgctxt "chrono_text::Finder|"
 msgid "Find in Files: %1"
 msgstr ""
 
-#: ../src/search/finder_mark.cpp:55
+#: ../src/search/finder_mark.cpp:57
 msgctxt "chrono_text::Finder|"
 msgid "Mark: marking... Esc stops it."
 msgstr ""
 
-#: ../src/search/finder_mark.cpp:60
+#: ../src/search/finder_mark.cpp:62
 #, qt-format
 msgctxt "chrono_text::Finder|"
 msgid "Mark: %1"
@@ -12674,13 +12902,13 @@ msgctxt "chrono_text::KeyboardCommands|"
 msgid "Settings windows"
 msgstr ""
 
-#: ../src/import_export/shortcuts_file.cpp:250 ../src/keyboard_commands.cpp:281
+#: ../src/import_export/shortcuts_file.cpp:244 ../src/keyboard_commands.cpp:281
 #: ../src/keyboard_commands.cpp:392
 msgctxt "chrono_text::KeyboardCommands|"
 msgid "Custom"
 msgstr ""
 
-#: ../src/import_export/shortcuts_file.cpp:276 ../src/keyboard_commands.cpp:286
+#: ../src/import_export/merged_macros.cpp:66 ../src/keyboard_commands.cpp:286
 msgctxt "chrono_text::KeyboardCommands|"
 msgid "Macro"
 msgstr ""
@@ -13087,6 +13315,51 @@ msgctxt "chrono_text::ResultsPanel|"
 msgid "Purge for every search"
 msgstr ""
 
+#: ../src/macros/run_macro_window.cpp:102
+msgctxt "chrono_text::RunMacroWindow|"
+msgid "Run a Macro Multiple Times"
+msgstr ""
+
+#: ../src/macros/run_macro_window.cpp:103
+msgctxt "chrono_text::RunMacroWindow|"
+msgid "&Macro to run:"
+msgstr ""
+
+#: ../src/macros/run_macro_window.cpp:104
+msgctxt "chrono_text::RunMacroWindow|Run 5 times"
+msgid "Run"
+msgstr ""
+
+#: ../src/macros/run_macro_window.cpp:105
+msgctxt "chrono_text::RunMacroWindow|"
+msgid "Number of times"
+msgstr ""
+
+#: ../src/macros/run_macro_window.cpp:106
+msgctxt "chrono_text::RunMacroWindow|Run 5 times"
+msgid "times"
+msgstr ""
+
+#: ../src/macros/run_macro_window.cpp:107
+msgctxt "chrono_text::RunMacroWindow|"
+msgid "Run until the &end of file"
+msgstr ""
+
+#: ../src/macros/run_macro_window.cpp:108
+msgctxt "chrono_text::RunMacroWindow|"
+msgid "&Run"
+msgstr ""
+
+#: ../src/macros/run_macro_window.cpp:109
+msgctxt "chrono_text::RunMacroWindow|"
+msgid "&Cancel"
+msgstr ""
+
+#: ../src/macros/run_macro_window.cpp:125
+msgctxt "chrono_text::RunMacroWindow|"
+msgid "Current recorded macro"
+msgstr ""
+
 #: ../src/macros/save_macro_window.cpp:53
 msgctxt "chrono_text::SaveMacroWindow|"
 msgid "Save Macro"
@@ -13309,22 +13582,22 @@ msgctxt "chrono_text::ThemeSample|"
 msgid "This belongs to %1"
 msgstr ""
 
-#: ../src/toolbar/toolbar.cpp:125
+#: ../src/toolbar/toolbar.cpp:126
 msgctxt "chrono_text::Toolbar|"
 msgid "Toolbar"
 msgstr ""
 
-#: ../src/toolbar/toolbar.cpp:126
+#: ../src/toolbar/toolbar.cpp:127
 msgctxt "chrono_text::Toolbar|"
 msgid "Show the toolbar"
 msgstr ""
 
-#: ../src/toolbar/toolbar.cpp:127
+#: ../src/toolbar/toolbar.cpp:128
 msgctxt "chrono_text::Toolbar|"
 msgid "Toolbar Settings..."
 msgstr ""
 
-#: ../src/toolbar/toolbar.cpp:128
+#: ../src/toolbar/toolbar.cpp:129
 msgctxt "chrono_text::Toolbar|"
 msgid "More buttons"
 msgstr ""

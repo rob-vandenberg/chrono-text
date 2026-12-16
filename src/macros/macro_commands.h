@@ -17,6 +17,7 @@
 
 #pragma once
 
+#include "macro_runs.h"
 #include "macro_step.h"
 #include "menu_table.h"
 
@@ -33,9 +34,10 @@ class QMenu;
 class QWidget;
 
 // --- Version ------------------------------------------------------------
-// macro_commands.h 0.2.106
+// macro_commands.h 0.2.107
 
 // --- Version history ----------------------------------------------------
+// v0.2.107: Run a Macro Multiple Times, and searches
 // v0.2.106: Initial release
 
 namespace chrono_text {
@@ -43,10 +45,12 @@ namespace chrono_text {
 class AutoCompletion;
 class DocumentStatusBar;
 class DocumentTabs;
+class Finder;
 class KeyboardCommands;
 class MacroPlayer;
 class MacroRecorder;
 class Macros;
+class RunMacroWindow;
 
 // The menu Macro: recording, playing and saving, and the saved macros below them.
 class MacroCommands : public QObject
@@ -57,6 +61,7 @@ public:
     struct Parts {
         DocumentTabs *tabs;
         KeyboardCommands *commands;
+        Finder *finder;
         AutoCompletion *completion;
         DocumentStatusBar *statusBar;
         QAction *startOrStop;  // the command that no menu has
@@ -74,7 +79,8 @@ private:
     void start();
     void stop();
     void save();
-    void play(const MacroSteps &steps);
+    void openRuns();
+    void runMany(const QString &id, const MacroRuns &runs);
     void playSaved(const QString &id);
     void showMacros();
     void showUsable();
@@ -85,6 +91,7 @@ private:
     Macros *m_macros;
     MacroRecorder *m_recorder;
     MacroPlayer *m_player;
+    RunMacroWindow *m_runs = nullptr;  // made when it is first opened
     QMenu *m_menu;
     QAction *m_line;  // between the commands and the macros
     QList<QPointer<QAction>> m_shown;  // a macro can be gone already

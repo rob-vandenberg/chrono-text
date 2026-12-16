@@ -20,12 +20,12 @@
 #include "custom_texts/custom_texts.h"
 #include "import_export/imported_shortcuts.h"
 #include "import_export/merged_keys.h"
+#include "import_export/merged_macros.h"
 #include "keyboard_commands.h"
 
 #include <QCoreApplication>
 #include <QHash>
 #include <QJsonArray>
-#include <QRegularExpression>
 #include <QStringList>
 #include <QUrl>
 
@@ -35,9 +35,10 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// shortcuts_file.cpp 0.2.106
+// shortcuts_file.cpp 0.2.107
 
 // --- Version history ----------------------------------------------------
+// v0.2.107: How macros are added stands in merged_macros
 // v0.2.106: The part "Macros"
 // v0.2.105: An import adds to the shortcuts in use
 // v0.2.103: Shortcuts of two keys in a row
@@ -113,13 +114,6 @@ int findTexts(MacroSteps &steps, const QList<QStringList> &texts)
     const auto missing = static_cast<int>(steps.size() - found.size());
     steps = found;
     return missing;
-}
-
-// Whether it has this name, or the one it got because another macro had it.
-bool isNamed(const Macro &macro, const QString &name)
-{
-    static const QRegularExpression number(QStringLiteral("^ \\(\\d+\\)$"));
-    return macro.name == name || (macro.name.startsWith(name) && number.match(macro.name.sliced(name.size())).hasMatch());
 }
 
 QList<QStringList> asLists(const QList<CustomText> &texts)
@@ -263,18 +257,10 @@ CImportedSettings values(const Content &content, const KeyboardCommands &command
         imported.skipped += findTexts(macro.steps, texts);
         if (macro.steps.isEmpty())
             continue;
-        const auto same = std::find_if(macros.cbegin(), macros.cend(), [&macro](const Macro &one) { return isNamed(one, macro.name) && one.steps == macro.steps; });
-        const bool isHere = same != macros.cend();
-        if (isHere) {
-            macro = *same;
-        } else {
-            macro.id = Macros::newId();
-            macro.name = Macros::freeName(macro.name, macros);
-            macros.append(macro);
-        }
-        const QString command = KeyboardCommands::macroCommand(macro.id);
-        names.insert(command, QCoreApplication::translate("chrono_text::KeyboardCommands", "Macro") + QStringLiteral(" \u203a ") + macro.name);
-        if (isHere || !each.keys.isEmpty())
+        const merged_macros::Added added = merged_macros::add(macro, macros);
+        const QString command = KeyboardCommands::macroCommand(added.macro.id);
+        names.insert(command, merged_macros::commandName(added.macro));
+        if (added.isHere || !each.keys.isEmpty())
             given.append({command, each.keys});
     }
     std::vector<merged_keys::Change> changes;
@@ -298,10 +284,7 @@ CImportedSettings values(const Content &content, const KeyboardCommands &command
         imported.values.insert(group + QStringLiteral("/text"), texts[place].value(1));
     }
     imported.values.insert(textsGroup + QStringLiteral("size"), static_cast<int>(texts.size()));
-    CPassingSettings kept;
-    Macros::write(kept.settings(), macros);
-    for (const QString &key : kept.settings().allKeys())
-        imported.values.insert(key, kept.settings().value(key));
+    merged_macros::write(macros, imported);
     return imported;
 }
 

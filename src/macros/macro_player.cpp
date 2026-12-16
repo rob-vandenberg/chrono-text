@@ -20,6 +20,9 @@
 #include "documents/document.h"
 #include "documents/document_tabs.h"
 #include "keyboard_commands.h"
+#include "play_guard.h"
+#include "search/finder.h"
+#include "text_commands.h"
 #include "text_places.h"
 
 #include <Scintilla.h>
@@ -32,9 +35,10 @@
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// macro_player.cpp 0.2.106
+// macro_player.cpp 0.2.107
 
 // --- Version history ----------------------------------------------------
+// v0.2.107: Searches, many runs, and Esc stops
 // v0.2.106: Initial release
 
 namespace chrono_text {
@@ -45,7 +49,7 @@ MacroPlayer::MacroPlayer(Parts parts, QObject *parent)
 {
 }
 
-void MacroPlayer::play(const MacroSteps &steps)
+void MacroPlayer::play(const MacroSteps &steps, const MacroRuns &runs)
 {
     if (m_isPlaying)
         return;
@@ -55,22 +59,72 @@ void MacroPlayer::play(const MacroSteps &steps)
         return step.command == QLatin1String("Edit/Undo") || step.command == QLatin1String("Edit/Redo");
     });
     emit started();
-    for (const MacroStep &step : MacroSteps(steps)) {
-        openUndoStep();
-        playOne(step);
+    {
+        const PlayGuard guard;
+        m_sinceBreath.start();
+        m_parts.finder->startRun();
+        RunsUntilEnd untilEnd(place());
+        for (int run = 0; runs.isUntilEnd || run < runs.times; ++run) {
+            if (!playAll(steps, guard) || (runs.isUntilEnd && !untilEnd.goesOn(place())))
+                break;
+        }
+        m_parts.finder->endRun();
     }
     closeUndoSteps();
     m_isPlaying = false;
     emit ended();
 }
 
-void MacroPlayer::playOne(const MacroStep &step)
+// False when the user stopped it, or when there is nothing to work on.
+bool MacroPlayer::playAll(const MacroSteps &steps, const PlayGuard &guard)
+{
+    for (const MacroStep &step : steps) {
+        if (m_parts.tabs->current() == nullptr)
+            return false;
+        openUndoStep(m_parts.tabs->current());
+        if (step.search && step.search->isInMoreTabs()) {
+            for (Document *document : m_parts.tabs->documents())
+                openUndoStep(document);
+        }
+        if (!playOne(step, guard))
+            return false;
+        breathe();
+        if (guard.isStopped())
+            return false;
+    }
+    return true;
+}
+
+RunsUntilEnd::Place MacroPlayer::place() const
 {
     const Document *document = m_parts.tabs->current();
     if (document == nullptr)
-        return;
+        return {};
     ScintillaEditBase *textArea = document->textArea();
-    if (!step.command.isEmpty()) {
+    const auto line = static_cast<uptr_t>(textArea->send(SCI_LINEFROMPOSITION, static_cast<uptr_t>(textArea->send(SCI_GETCURRENTPOS))));
+    return {.document = document, .line = static_cast<std::ptrdiff_t>(line), .lines = textArea->send(SCI_GETLINECOUNT),
+            .isEmptyLine = textArea->send(SCI_LINELENGTH, line) == 0};
+}
+
+// A long macro shows what it does, and hears Esc.
+void MacroPlayer::breathe()
+{
+    constexpr int longEnough = 100;  // milliseconds
+    if (m_sinceBreath.elapsed() < longEnough)
+        return;
+    QCoreApplication::processEvents();
+    m_sinceBreath.restart();
+}
+
+bool MacroPlayer::playOne(const MacroStep &step, const PlayGuard &guard)
+{
+    if (step.search)
+        return m_parts.finder->play(*step.search, [&guard] { return guard.isStopped(); });
+    const Document *document = m_parts.tabs->current();
+    ScintillaEditBase *textArea = document->textArea();
+    if (const int message = text_commands::messageOf(step.command); message != 0) {
+        textArea->send(static_cast<unsigned int>(message));
+    } else if (!step.command.isEmpty()) {
         m_parts.setShift(step.hasShift);
         m_parts.commands->run(step.command, textArea);
         m_parts.setShift(std::nullopt);
@@ -82,12 +136,12 @@ void MacroPlayer::playOne(const MacroStep &step)
     } else {
         text_places::show(textArea, step);
     }
+    return true;
 }
 
-void MacroPlayer::openUndoStep()
+void MacroPlayer::openUndoStep(Document *document)
 {
-    Document *document = m_parts.tabs->current();
-    if (!m_isOneStep || document == nullptr || std::find(m_opened.cbegin(), m_opened.cend(), document) != m_opened.cend())
+    if (!m_isOneStep || std::find(m_opened.cbegin(), m_opened.cend(), document) != m_opened.cend())
         return;
     document->textArea()->send(SCI_BEGINUNDOACTION);
     m_opened.push_back(document);

@@ -23,6 +23,7 @@
 #include "keyboard_commands.h"
 #include "macro_player.h"
 #include "macro_recorder.h"
+#include "run_macro_window.h"
 #include "save_macro_window.h"
 
 #include <QAction>
@@ -32,9 +33,10 @@
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// macro_commands.cpp 0.2.106
+// macro_commands.cpp 0.2.107
 
 // --- Version history ----------------------------------------------------
+// v0.2.107: Run a Macro Multiple Times, and searches
 // v0.2.106: Initial release
 
 namespace chrono_text {
@@ -44,8 +46,8 @@ MacroCommands::MacroCommands(Parts parts, const std::map<Command, QAction *> &ac
     , m_parts(std::move(parts))
     , m_actions(actions)
     , m_macros(m_parts.commands->macros())
-    , m_recorder(new MacroRecorder({.tabs = m_parts.tabs, .commands = m_parts.commands, .hasShift = m_parts.hasShift}, this))
-    , m_player(new MacroPlayer({.tabs = m_parts.tabs, .commands = m_parts.commands, .setShift = m_parts.setShift}, this))
+    , m_recorder(new MacroRecorder({.tabs = m_parts.tabs, .commands = m_parts.commands, .finder = m_parts.finder, .hasShift = m_parts.hasShift}, this))
+    , m_player(new MacroPlayer({.tabs = m_parts.tabs, .commands = m_parts.commands, .finder = m_parts.finder, .setShift = m_parts.setShift}, this))
     , m_menu(qobject_cast<QMenu *>(m_actions.at(Command::StartRecording)->parent()))
     , m_line(new QAction(this))
 {
@@ -53,6 +55,7 @@ MacroCommands::MacroCommands(Parts parts, const std::map<Command, QAction *> &ac
     connect(m_parts.startOrStop, &QAction::triggered, this, [this] { m_recorder->isRecording() ? stop() : start(); });
     connect(m_parts.statusBar, &DocumentStatusBar::stopAsked, this, &MacroCommands::stop);
     connect(m_macros, &Macros::changed, this, &MacroCommands::showMacros);
+    connect(m_macros, &Macros::changed, this, &MacroCommands::showUsable);
     connect(m_macros, &Macros::recordingChanged, this, &MacroCommands::showUsable);
     connect(m_macros, &Macros::chosen, this, &MacroCommands::playSaved);
     connect(m_player, &MacroPlayer::started, this, &MacroCommands::showRest);
@@ -71,7 +74,10 @@ bool MacroCommands::run(Command command)
         stop();
         return true;
     case Command::PlayMacro:
-        play(m_macros->recording());
+        m_player->play(m_macros->recording());
+        return true;
+    case Command::RunMacro:
+        openRuns();
         return true;
     case Command::SaveMacro:
         save();
@@ -111,9 +117,25 @@ void MacroCommands::save()
     m_macros->setRecording(steps, true);
 }
 
-void MacroCommands::play(const MacroSteps &steps)
+void MacroCommands::openRuns()
 {
-    m_player->play(steps);
+    if (m_runs == nullptr) {
+        m_runs = new RunMacroWindow(*m_macros, m_parts.window);
+        m_runs->setRecording(m_recorder->isRecording());
+        connect(m_runs, &RunMacroWindow::runAsked, this, &MacroCommands::runMany);
+    }
+    m_runs->show();
+    m_runs->raise();
+    m_runs->activateWindow();
+}
+
+void MacroCommands::runMany(const QString &id, const MacroRuns &runs)
+{
+    const Macro *macro = m_macros->find(id);
+    if (m_recorder->isRecording() || (macro == nullptr && !id.isEmpty()))
+        return;
+    const MacroSteps steps = macro == nullptr ? m_macros->recording() : macro->steps;  // the macro can go while it plays
+    m_player->play(steps, runs);
 }
 
 void MacroCommands::playSaved(const QString &id)
@@ -123,7 +145,7 @@ void MacroCommands::playSaved(const QString &id)
         return;
     const MacroSteps steps = macro->steps;  // the macro can go while it plays
     m_recorder->setPaused(true);
-    play(steps);
+    m_player->play(steps);
     m_recorder->setPaused(false);
     if (m_recorder->isRecording())
         m_recorder->add(steps);
@@ -144,6 +166,9 @@ void MacroCommands::showUsable()
     m_actions.at(Command::StopRecording)->setEnabled(isRecording);
     m_actions.at(Command::PlayMacro)->setEnabled(hasRecording);
     m_actions.at(Command::SaveMacro)->setEnabled(hasRecording && !m_macros->isRecordingSaved());
+    m_actions.at(Command::RunMacro)->setEnabled(hasRecording || (!isRecording && !m_macros->all().isEmpty()));
+    if (m_runs != nullptr)
+        m_runs->setRecording(isRecording);
 }
 
 void MacroCommands::showMacros()

@@ -24,9 +24,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// recordable_commands.cpp 0.2.106
+// recordable_commands.cpp 0.2.107
 
 // --- Version history ----------------------------------------------------
+// v0.2.107: The searches that take the text at the caret
 // v0.2.106: Initial release
 
 namespace chrono_text {
@@ -47,15 +48,14 @@ const QStringList &recorded()
     return all;
 }
 
-// Those of the menus above that are not.
+// Those of the menus above that are not. Find Next and Find Previous come with what they look for, as a search.
 const QStringList &leftOut()
 {
     static const QStringList all{
         QStringLiteral("Edit/Auto-Completion/"), QStringLiteral("Edit/On Selection/Open File"),
         QStringLiteral("Edit/On Selection/Open Containing Folder in File Manager"), QStringLiteral("Edit/On Selection/Search on Internet"),
         QStringLiteral("Edit/Character Panel"), QStringLiteral("Edit/Clipboard History"), QStringLiteral("Search/Find Next"),
-        QStringLiteral("Search/Find Previous"), QStringLiteral("Search/Select and Find Next"), QStringLiteral("Search/Select and Find Previous"),
-        QStringLiteral("Search/Find (Volatile) Next"), QStringLiteral("Search/Find (Volatile) Previous"), QStringLiteral("Search/Incremental Search"),
+        QStringLiteral("Search/Find Previous"), QStringLiteral("Search/Incremental Search"),
         QStringLiteral("Search/Search Results Window"), QStringLiteral("Search/Next Search Result"), QStringLiteral("Search/Previous Search Result"),
         QStringLiteral("Search/Change History/Clear Change History"),
     };

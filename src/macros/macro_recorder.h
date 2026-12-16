@@ -28,15 +28,17 @@ class QEvent;
 class ScintillaEditBase;
 
 // --- Version ------------------------------------------------------------
-// macro_recorder.h 0.2.106
+// macro_recorder.h 0.2.107
 
 // --- Version history ----------------------------------------------------
+// v0.2.107: Searches
 // v0.2.106: Initial release
 
 namespace chrono_text {
 
 class Document;
 class DocumentTabs;
+class Finder;
 class KeyboardCommands;
 
 // Writes down what the user does with the text, as the steps of a macro.
@@ -48,6 +50,7 @@ public:
     struct Parts {
         DocumentTabs *tabs;
         KeyboardCommands *commands;
+        Finder *finder;
         // Whether Shift, held now, makes this command do something else.
         std::function<bool(const QString &command)> hasShift;
     };

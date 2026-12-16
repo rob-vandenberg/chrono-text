@@ -19,6 +19,7 @@
 
 #include "shared/sections_window/c_settings_file.h"
 
+#include "import_export/added_macros.h"
 #include "import_export/import_choices.h"
 
 #include <QByteArray>
@@ -30,9 +31,10 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// added_shortcuts.h 0.2.105
+// added_shortcuts.h 0.2.107
 
 // --- Version history ----------------------------------------------------
+// v0.2.107: The macros of the file
 // v0.2.105: Its keys win, or come in only when they are free
 // v0.2.97: Initial release
 
@@ -41,7 +43,7 @@ namespace chrono_text {
 class KeyboardCommands;
 
 // What the shortcuts file of the reference program holds: only the keys that the user changed there. So Import adds them: the commands in it
-// get their new keys, and every other command and the custom texts stay as they are.
+// get their new keys, its macros come behind those that are here, and every other command and the custom texts stay as they are.
 struct AddedShortcuts {
     // A key of one command; none when the key was taken away there, or when it isn't known.
     struct Key {
@@ -60,7 +62,13 @@ struct AddedShortcuts {
     };
     std::vector<MenuKey> menuKeys;
     std::vector<TextAreaKeys> textAreaKeys;
-    int macros = 0;
+    struct NamedMacro {
+        QString name;
+        QString submenu;
+        Key key;
+        QList<added_macros::Action> actions;
+    };
+    std::vector<NamedMacro> macros;
     int ownCommands = 0;
     int plugins = 0;
 };

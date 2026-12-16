@@ -23,9 +23,10 @@
 #include <QSettings>
 
 // --- Version ------------------------------------------------------------
-// imported_shortcuts.cpp 0.2.105
+// imported_shortcuts.cpp 0.2.107
 
 // --- Version history ----------------------------------------------------
+// v0.2.107: Steps left out of macros
 // v0.2.105: The note names the keys that commands lost
 // v0.2.104: Initial release
 
@@ -78,6 +79,7 @@ QString note(const Summary &summary)
     };
     add(text(QT_TRANSLATE_NOOP("Import", "Not taken over:")), summary.left);
     add(text(QT_TRANSLATE_NOOP("Import", "Also not taken over:")), summary.counted);
+    add(text(QT_TRANSLATE_NOOP("Import", "Macros without steps that Chrono Text can't do:")), summary.steps);
     add(text(QT_TRANSLATE_NOOP("Import", "Lost their key:")), summary.lost);
     return paragraphs.join(QStringLiteral("\n\n"));
 }

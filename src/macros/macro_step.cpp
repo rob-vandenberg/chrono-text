@@ -21,9 +21,10 @@
 #include <QJsonValue>
 
 // --- Version ------------------------------------------------------------
-// macro_step.cpp 0.2.106
+// macro_step.cpp 0.2.107
 
 // --- Version history ----------------------------------------------------
+// v0.2.107: Searches
 // v0.2.106: Initial release
 
 namespace chrono_text {
@@ -55,8 +56,17 @@ MacroStep MacroStep::ofText(const QString &typed)
     return step;
 }
 
+MacroStep MacroStep::ofSearch(const SearchStep &search)
+{
+    MacroStep step;
+    step.search = search;
+    return step;
+}
+
 QJsonObject MacroStep::toJson() const
 {
+    if (search)
+        return search->toJson();
     if (!command.isEmpty())
         return hasShift ? QJsonObject{{commandField, command}, {shiftField, true}} : QJsonObject{{commandField, command}};
     if (!text.isEmpty())
@@ -76,6 +86,8 @@ std::optional<MacroStep> MacroStep::fromJson(const QJsonObject &object)
         return ofCommand(command, object.value(shiftField).toBool());
     if (const QString text = object.value(textField).toString(); !text.isEmpty())
         return ofText(text);
+    if (const std::optional<SearchStep> search = SearchStep::fromJson(object))
+        return ofSearch(*search);
     MacroStep step;
     for (const QJsonValue &each : object.value(caretField).toArray()) {
         const QJsonObject place = each.toObject();

@@ -29,9 +29,10 @@
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// finder_files.cpp 0.2.92
+// finder_files.cpp 0.2.107
 
 // --- Version history ----------------------------------------------------
+// v0.2.107: Searches in files of a macro are recorded and played
 // v0.2.92: Keeps the old version of a file
 // v0.2.74: Replace in Files
 // v0.2.73: Initial release
@@ -101,6 +102,7 @@ void Finder::findInFiles()
     const std::optional<FilesIn> where = filesWanted(tr("Find in Files"));
     if (!where)
         return;
+    note(SearchStep::Action::FindInFiles);
     showResult(ResultLine::Kind::Information, tr("Find in Files: searching..."));
     m_findInFiles->start({.options = m_options,
                           .query = query,
@@ -132,8 +134,9 @@ void Finder::replaceInFiles()
                                     + QStringLiteral("\n\n") + tr("Files on disk are changed at once, and Undo doesn't bring them back."),
                             .answers = {Answer::Replace, Answer::Cancel},
                             .defaultAnswer = Answer::Cancel};
-    if (m_asker(m_window, question) != Answer::Replace)
+    if (ask(question) != Answer::Replace)
         return;
+    note(SearchStep::Action::ReplaceInFiles);
     showResult(ResultLine::Kind::Information, tr("Replace in Files: replacing..."));
     m_replaceInFiles->start(wanted);
     watch(m_replaceInFiles, name);
@@ -163,6 +166,7 @@ void Finder::showFoundInFiles(const FindInFiles::Summary &summary)
     // Who went on working in the text meanwhile keeps the keyboard there.
     const bool isWaitedFor = m_window->isActiveWindow() || (m_progress != nullptr && m_progress->isActiveWindow());
     stopWatching();
+    m_isRunStopped = summary.isStopped;
     const bool staysOpen = isOpen() && (summary.hits == 0 || summary.tookTooLong || m_findSettings.staysOpenAfterFindAll);
     if (!staysOpen && isOpen())
         m_window->close();
@@ -186,6 +190,7 @@ void Finder::showFoundInFiles(const FindInFiles::Summary &summary)
 void Finder::showReplacedInFiles(const ReplaceInFiles::Summary &summary)
 {
     stopWatching();
+    m_isRunStopped = summary.isStopped;
     qint64 replaced = summary.replaced;
     int files = summary.files;
     int waiting = 0;  // tabs, to be saved
@@ -261,8 +266,7 @@ void Finder::showReplacedInFiles(const ReplaceInFiles::Summary &summary)
     QString names = problems.mid(0, mostShown).join(u'\n');
     if (problems.size() > mostShown)
         names += u'\n' + tr("and %1 more").arg(number(problems.size() - mostShown));
-    m_asker(isOpen() ? static_cast<QWidget *>(m_window) : m_mainWindow,
-            {.kind = Question::Kind::Warning, .title = tr("Replace in Files"), .text = result + QStringLiteral("\n\n") + tr("Not replaced in:") + u'\n' + names});
+    ask({.kind = Question::Kind::Warning, .title = tr("Replace in Files"), .text = result + QStringLiteral("\n\n") + tr("Not replaced in:") + u'\n' + names});
 }
 
 } // namespace chrono_text
