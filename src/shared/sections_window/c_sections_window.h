@@ -38,9 +38,10 @@ class QSettings;
 class QStackedWidget;
 
 // --- Version ------------------------------------------------------------
-// c_sections_window.h 0.1.67
+// c_sections_window.h 0.2.102
 
 // --- Version history ----------------------------------------------------
+// v0.2.102: The search field and the list are one: the list never takes the keyboard
 // v0.1.67: The buttons under the page always have room between them
 // v0.1.62: A row above the page, right of the search field, in place of the one above it; a window can say itself what its search finds
 // v0.1.60: A place above the search field; a search of the names only
@@ -74,13 +75,14 @@ public:
     void setCurrentSection(int section);
     // The next or previous section in the list; false when there is none.
     bool showNextSection(int step);
-    // The same by the keyboard. The list has the focus then, unless the user is in the search field, which keeps it.
-    // Before the first section comes the search field; going there leaves the section as it is.
+    // The same by the keyboard, which is in the search field then, also when there is no section to go to.
     void step(int step);
     QWidget *page(int section) const;
 
     // Adds a search field above the list, as wide as it; the page starts level with it. Typing leaves the sections that match, opens the first and
     // marks the matching words on its page; it changes nothing else. Emptying the field brings every section back.
+    // The field and the list are one: the field has the keyboard when the window opens, after a click on a section and
+    // after a key to another section, and the list never has it. The words in the field and its caret stay as they were.
     // With `finds` the window says itself whether a section has the words, besides in its name: the pages are not searched then, and the sections
     // whose own name has the words go first.
     using Finds = std::function<bool(int section, const QString &words)>;
@@ -119,7 +121,7 @@ protected:
     void showEvent(QShowEvent *event) override;
     bool event(QEvent *event) override;
     bool eventFilter(QObject *watched, QEvent *event) override;
-    // Tab: the search field, the list, the fields of the open page as they stand on the screen, and the buttons.
+    // Tab: the search field (the list in a window without one), the fields of the open page as they stand on the screen, and the buttons.
     bool focusNextPrevChild(bool next) override;
 
 private:
@@ -130,6 +132,8 @@ private:
         int parent;
     };
 
+    // Gives the keyboard to the search field, or to the list of a window without one.
+    void takeKeyboard();
     void fitScale();
     void fitSmallest();
     // The smallest size is the content, but never narrower than `least`.

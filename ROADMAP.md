@@ -22,7 +22,7 @@ The rows stand in the order of building; a number only names a step.
 | 14 | The File menu: the missing commands, and Restore Previous Session | Done (0.2.93) |
 | 15 | Mark: marking lines that match a search, and the functions on marked lines | Done (0.2.94) |
 | 24 | Improvements: lit brackets, Keyboard Shortcuts as a window of its own, export and import of everything, and the Theme Editor with a sample of every part and a tick box for every color | Done (0.2.101) |
-| 25 | Shortcuts: a search field that is always ready, two keys in a row, and the shortcuts of VS Code | Not started |
+| 25 | Shortcuts: a search field that is always ready, two keys in a row, and the shortcuts of VS Code | In progress |
 | 16 | Macros: recording, playing back and saving | Not started |
 | 20 | The system tray icon and sounds, with their settings | Not started |
 | 22 | Other window fonts, UI color themes, and more than one Chrono Text at the same time | Not started |

@@ -67,9 +67,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_theme_editor.cpp 0.2.101
+// test_theme_editor.cpp 0.2.102
 
 // --- Version history ----------------------------------------------------
+// v0.2.102: Tab goes from the search field to the dropdown of the themes
 // v0.2.101: A tick box for every color
 // v0.2.100: The sample of the Theme Editor has margins
 // v0.2.99: The parts that only our themes have
@@ -1245,7 +1246,7 @@ void TestThemeEditor::theSidebar()
     QCOMPARE(heading(), QString("Comments"));
     window()->searchField()->clear();
     QCOMPARE(list->currentItem()->text(), QString("Python"));
-    // Right of it the theme to edit, level with it; it stays when the page scrolls. Tab goes there after the list.
+    // Right of it the theme to edit, level with it; it stays when the page scrolls. Tab goes there from the search field.
     const auto middle = [this](const QWidget *each) { return each->mapTo(window(), each->rect().center()); };
     QVERIFY(std::abs(middle(window()->themeList()).y() - middle(window()->searchField()).y()) <= 1);
     QVERIFY(middle(window()->themeList()).x() > window()->searchField()->geometry().right());
@@ -1253,8 +1254,8 @@ void TestThemeEditor::theSidebar()
     QVERIFY(middle(window()->renameButton()).x() > middle(window()->newButton()).x());
     QVERIFY(middle(window()->deleteButton()).x() > middle(window()->renameButton()).x());
     QVERIFY(!page()->isAncestorOf(window()->themeList()));
-    window()->sectionList()->setFocus();
-    QTest::keyClick(window()->sectionList(), Qt::Key_Tab);
+    window()->searchField()->setFocus();
+    QTest::keyClick(window()->searchField(), Qt::Key_Tab);
     QCOMPARE(window()->focusWidget(), window()->themeList());
     // A change in one language stays when another one is opened.
     choose(keywords);

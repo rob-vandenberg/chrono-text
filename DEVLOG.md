@@ -493,3 +493,7 @@ The samples of the Theme Editor look as the text area does, with all margins, in
 ## 0.2.101 (16 December 2026)
 
 Every color in the Theme Editor has a tick box of its own. Off means that the color isn't there: a background is transparent and shows what is behind it, such as the line with the caret behind a bracket, and the selection, the carets and the vertical edge get the standard color of the program. The color stays in the theme file for later. The button of a color has its code and a circle, and shows the resulting color while it is off. The setting for the text color of selected text went from Preferences to its box in the Theme Editor.
+
+## 0.2.102 (16 December 2026)
+
+The search field and the list of sections in Preferences, Keyboard Shortcuts and the Theme Editor are one. The cursor is in the field when the window opens, after a click on a section and after PgUp or PgDn, so typing always searches; Up, Down, PgUp and PgDn move the blue bar. The text in the field and the place of its cursor stay when the section changes. Tab goes from the field to the page.

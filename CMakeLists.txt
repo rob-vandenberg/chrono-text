@@ -1,10 +1,11 @@
 cmake_minimum_required(VERSION 3.16)
-project(chrono-text VERSION 0.2.101 LANGUAGES CXX)
+project(chrono-text VERSION 0.2.102 LANGUAGES CXX)
 
 # --- Version ------------------------------------------------------------
-# CMakeLists.txt 0.2.101
+# CMakeLists.txt 0.2.102
 
 # --- Version history ----------------------------------------------------
+# v0.2.102: The search field and the list of sections are one
 # v0.2.101: A tick box for every color of a theme
 # v0.2.100: The sample of the Theme Editor has the margins and everything that a theme colors
 # v0.2.99: Parts of the text area that only our themes have

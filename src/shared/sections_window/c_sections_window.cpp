@@ -39,9 +39,10 @@
 #include <numeric>
 
 // --- Version ------------------------------------------------------------
-// c_sections_window.cpp 0.2.96
+// c_sections_window.cpp 0.2.102
 
 // --- Version history ----------------------------------------------------
+// v0.2.102: The search field and the list are one: the list never takes the keyboard
 // v0.2.96: The list is as wide as the buttons below it when those need more
 // v0.1.67: The buttons under the page always have room between them
 // v0.1.62: A row above the page, right of the search field, in place of the one above it; a window can say itself what its search finds
@@ -198,6 +199,7 @@ CSectionsWindow::CSectionsWindow(QSettings *settings, const QString &placeKey, Q
     connect(m_list, &QListWidget::currentRowChanged, this, [this](int row) {
         if (row < 0)
             return;
+        takeKeyboard();  // before the page with the cursor goes away (step)
         setCurrentSection(m_list->item(row)->data(Qt::UserRole).toInt());
     });
     if (settings != nullptr)
@@ -283,16 +285,17 @@ bool CSectionsWindow::showNextSection(int step)
 
 void CSectionsWindow::step(int step)
 {
-    if (m_list->count() == 0)
-        return;  // a search finds nothing
-    const bool isInSearch = m_search != nullptr && focusWidget() == m_search;
-    const bool isMoved = showNextSection(step);
-    if (isInSearch)
-        return;
-    if (!isMoved && step < 0 && m_search != nullptr)
-        m_search->setFocus();
-    else
-        m_list->setFocus();
+    // First the keyboard: from a field on a page that goes away it would go on as with Tab, which selects the words of the
+    // search field.
+    takeKeyboard();
+    showNextSection(step);
+}
+
+void CSectionsWindow::takeKeyboard()
+{
+    // Not as Tab or a shortcut does it: those select the words, and the caret has to stay where it was.
+    QWidget *holder = m_search != nullptr ? static_cast<QWidget *>(m_search) : m_list;
+    holder->setFocus(Qt::OtherFocusReason);
 }
 
 QWidget *CSectionsWindow::page(int section) const
@@ -367,8 +370,8 @@ bool CSectionsWindow::eventFilter(QObject *watched, QEvent *event)
         QMetaObject::invokeMethod(this, &CSectionsWindow::fitSmallest, Qt::QueuedConnection);
         queueSearch();  // its texts may be others
     }
-    // In the list, PgUp and PgDn never go a page of rows further: they are keys of the window (setKeys), or do as Up and
-    // Down.
+    // In the search field, and in the list of a window without one, PgUp and PgDn are keys of the window (setKeys), or do
+    // as Up and Down.
     if ((watched == m_list || watched == m_search) && event->type() == QEvent::KeyPress) {
         const int key = static_cast<QKeyEvent *>(event)->key();
         const bool isArrow = key == Qt::Key_Up || key == Qt::Key_Down;
@@ -406,7 +409,8 @@ void CSectionsWindow::enableSearch(const Finds &finds)
     pageColumn()->addWidget(m_nothing, 1, Qt::AlignTop | Qt::AlignLeft);
     m_layout->setRowMinimumHeight(SearchGap, CWindowLook::scaledSize(underSearch));
     fitList();
-    setTabOrder(m_search, m_list);
+    m_list->setFocusPolicy(Qt::NoFocus);
+    connect(m_list, &QListWidget::itemPressed, this, &CSectionsWindow::takeKeyboard);  // the open section too
     connect(m_search, &QLineEdit::textChanged, this, &CSectionsWindow::search);
     m_search->installEventFilter(this);
 }
@@ -463,7 +467,8 @@ bool CSectionsWindow::focusNextPrevChild(bool next)
     QList<QWidget *> order;
     if (m_search != nullptr)
         order.append(m_search);
-    order.append(m_list);
+    else
+        order.append(m_list);
     if (m_above != nullptr)
         order += tabStops(m_above);
     if (m_current >= 0)
@@ -611,6 +616,8 @@ void CSectionsWindow::showMarks(bool scrollToFirst)
 void CSectionsWindow::showEvent(QShowEvent *event)
 {
     setMinimumSize(smallestContent().boundedTo(screen()->availableGeometry().size()).expandedTo(QSize(leastWidth(), 0)));
+    if (!event->spontaneous())
+        takeKeyboard();
     QWidget::showEvent(event);
 }
 

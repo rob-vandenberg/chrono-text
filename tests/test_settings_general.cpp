@@ -26,6 +26,7 @@
 #include "settings/appearance.h"
 #include "settings/program_scale.h"
 #include "shared/program_restart/c_program_restart.h"
+#include "shared/sections_window/c_search_field.h"
 #include "shared/sections_window/c_settings_window.h"
 #include "shared/sections_window/pages/c_general_section.h"
 #include "shared/sections_window/pages/c_localization_section.h"
@@ -59,9 +60,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_settings_general.cpp 0.2.96
+// test_settings_general.cpp 0.2.102
 
 // --- Version history ----------------------------------------------------
+// v0.2.102: The search field has the focus after PgUp and PgDn
 // v0.2.96: The shortcuts have a window of their own
 // v0.1.64: Delete All Settings names more of what goes
 // v0.1.59: The clearer names in Settings
@@ -316,7 +318,7 @@ void TestSettingsGeneral::pageUpAndPageDownChangeTheSectionFromEveryField()
             const int expected = keepsKeys ? section : isFirst ? 1 : above;
             QVERIFY2(window->currentSection() == expected, qPrintable(QString("%1 in section %2").arg(field->metaObject()->className()).arg(section)));
             if (!keepsKeys)
-                QCOMPARE(window->focusWidget(), window->sectionList());
+                QCOMPARE(window->focusWidget(), window->searchField());
             kinds << field->metaObject()->className();
         }
     }

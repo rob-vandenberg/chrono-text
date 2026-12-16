@@ -49,9 +49,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_settings_keys.cpp 0.2.98
+// test_settings_keys.cpp 0.2.102
 
 // --- Version history ----------------------------------------------------
+// v0.2.102: The search field and the list are one
 // v0.2.98: Toolbar and menus stands before Tabs
 // v0.2.96: The shortcuts have a window of their own
 // v0.2.93: The page File types works
@@ -146,12 +147,14 @@ private slots:
     void aKeyTheSettingsWindowNeedsIsRefused_data();
     void aKeyTheSettingsWindowNeedsIsRefused();
     void f4OpensADropdown();
-    void theKeysMoveTheRowAndTheListHasTheFocus();
-    void theSearchFieldIsAboveTheFirstSection();
+    void theKeysMoveTheRowAndTheSearchFieldHasTheFocus();
+    void theCursorIsInTheSearchFieldAtOpening();
+    void aClickInTheListKeepsTheCursorInTheField();
+    void theBlueBarLooksTheSameWithoutTheCursor();
     void theSearchFieldKeepsTheFocus();
     void searchSettingsWorksFromEverywhere();
     void aFieldKeepsPageUpAndPageDownOnly();
-    void nothingFoundLeavesTheFocus();
+    void nothingFoundMovesNothing();
     void aWindowWithoutASearchFieldStaysInItsList();
     void aHeaderIsNeverSelected();
     void tabGoesThroughTheWindowInTheOrderOfTheScreen();
@@ -447,7 +450,7 @@ void TestSettingsKeys::f4OpensADropdown()
     list->hidePopup();
 }
 
-void TestSettingsKeys::theKeysMoveTheRowAndTheListHasTheFocus()
+void TestSettingsKeys::theKeysMoveTheRowAndTheSearchFieldHasTheFocus()
 {
     QListWidget *list = m_window->sectionList();
     m_window->setCurrentSection(1);
@@ -455,58 +458,83 @@ void TestSettingsKeys::theKeysMoveTheRowAndTheListHasTheFocus()
     follow->setFocus();
     QTest::keyClick(follow, Qt::Key_PageDown);
     QCOMPARE(m_window->currentSection(), 3);  // the first field of Colors, a dropdown, does not get it
-    QCOMPARE(field(), list);
+    QCOMPARE(field(), m_window->searchField());
     QTest::keyClick(field(), Qt::Key_PageDown);
     QCOMPARE(m_window->currentSection(), 4);
-    QCOMPARE(field(), list);
     m_window->cancelButton()->setFocus();
     QTest::keyClick(field(), Qt::Key_PageUp);
     QCOMPARE(m_window->currentSection(), 3);
-    QCOMPARE(field(), list);
-    // At the last section too, where nothing moves.
+    QCOMPARE(field(), m_window->searchField());
+    // At the first and the last section nothing more happens, but the cursor comes back there too.
     const int last = m_window->sectionCount() - 1;
-    m_window->setCurrentSection(last);
-    m_window->cancelButton()->setFocus();
-    QTest::keyClick(field(), Qt::Key_PageDown);
-    QCOMPARE(m_window->currentSection(), last);
-    QCOMPARE(field(), list);
-    QTest::keyClick(field(), Qt::Key_Up);
-    QCOMPARE(m_window->currentSection(), last - 1);
-    QCOMPARE(list->currentRow(), last - 1);
-    QCOMPARE(field(), list);
+    for (const auto &[end, pressed, arrow] : {std::tuple(0, Qt::Key_PageUp, Qt::Key_Up), std::tuple(last, Qt::Key_PageDown, Qt::Key_Down)}) {
+        m_window->setCurrentSection(end);
+        m_window->cancelButton()->setFocus();
+        for (const Qt::Key each : {pressed, pressed, arrow}) {
+            QTest::keyClick(field(), each);
+            QCOMPARE(m_window->currentSection(), end);
+            QCOMPARE(list->currentRow(), end);
+            QCOMPARE(field(), m_window->searchField());
+        }
+    }
 }
 
-void TestSettingsKeys::theSearchFieldIsAboveTheFirstSection()
+void TestSettingsKeys::theCursorIsInTheSearchFieldAtOpening()
 {
-    for (const Qt::Key up : {Qt::Key_PageUp, Qt::Key_Up}) {
-        m_window->setCurrentSection(0);
-        m_window->sectionList()->setFocus();
-        QTest::keyClick(field(), up);
-        QCOMPARE(field(), m_window->searchField());
-        QCOMPARE(m_window->currentSection(), 0);
-        QCOMPARE(m_window->sectionList()->currentRow(), 0);
-        QTest::keyClick(field(), up);  // nothing above it
-        QCOMPARE(field(), m_window->searchField());
-        QCOMPARE(m_window->currentSection(), 0);
-        QTest::keyClick(field(), Qt::Key_PageDown);
-        QCOMPARE(m_window->currentSection(), 1);
-        QCOMPARE(field(), m_window->searchField());
-    }
-    // Above the first page, in the other window too, and above the first section a search leaves.
-    m_window = keysWindow();
-    m_window->activateWindow();
-    QVERIFY(QTest::qWaitForWindowActive(m_window));
+    QCOMPARE(QApplication::focusWidget(), m_window->searchField());
+    CSettingsWindow *keys = keysWindow();
+    keys->activateWindow();
+    QVERIFY(QTest::qWaitForWindowActive(keys));
+    QTRY_COMPARE(QApplication::focusWidget(), keys->searchField());
+}
+
+void TestSettingsKeys::aClickInTheListKeepsTheCursorInTheField()
+{
+    QListWidget *list = m_window->sectionList();
+    CSearchField *search = m_window->searchField();
+    const auto click = [list](int row) { QTest::mouseClick(list->viewport(), Qt::LeftButton, {}, list->visualItemRect(list->item(row)).center()); };
     m_window->setCurrentSection(0);
-    auto *reset = m_window->page(0)->findChild<QPushButton *>();
-    reset->setFocus();
-    QTest::keyClick(reset, Qt::Key_PageUp);
-    QCOMPARE(field(), m_window->searchField());
-    QTest::keyClicks(field(), "undo");
-    QCOMPARE(rows(), QStringList({"Edit"}));
-    m_window->sectionList()->setFocus();
-    QTest::keyClick(field(), Qt::Key_PageUp);
-    QCOMPARE(field(), m_window->searchField());
-    QCOMPARE(m_window->section(m_window->currentSection())->title(), QString("Edit"));
+    // The words and the place of the caret stay, with a click and with a key.
+    QTest::keyClicks(search, "system");
+    QVERIFY(list->count() > 1);
+    search->setCursorPosition(2);
+    click(1);
+    QCOMPARE(list->currentRow(), 1);
+    const int second = m_window->currentSection();
+    QVERIFY(second > 0);
+    QCOMPARE(field(), search);
+    QCOMPARE(search->cursorPosition(), 2);
+    auto *tick = m_window->page(second)->findChild<QCheckBox *>();
+    QTest::mouseClick(tick, Qt::LeftButton, {}, QPoint(8, tick->height() / 2));
+    QCOMPARE(field(), tick);
+    click(1);  // the section that is open already
+    QCOMPARE(m_window->currentSection(), second);
+    QCOMPARE(field(), search);
+    tick->setFocus();
+    QTest::keyClick(tick, Qt::Key_PageUp);
+    QCOMPARE(m_window->currentSection(), 0);
+    QCOMPARE(field(), search);
+    QCOMPARE(search->text(), QString("system"));
+    QCOMPARE(search->cursorPosition(), 2);
+    QVERIFY(!search->hasSelectedText());
+    // The other keys belong to the words.
+    QTest::keyClick(field(), Qt::Key_End);
+    QTest::keyClick(field(), Qt::Key_Left);
+    QTest::keyClick(field(), Qt::Key_Backspace);
+    QCOMPARE(search->text(), QString("systm"));
+    QTest::keyClick(field(), Qt::Key_Home);
+    QTest::keyClick(field(), Qt::Key_Right);
+    QTest::keyClick(field(), Qt::Key_Delete);
+    QCOMPARE(search->text(), QString("sstm"));
+}
+
+void TestSettingsKeys::theBlueBarLooksTheSameWithoutTheCursor()
+{
+    m_window->setCurrentSection(1);
+    m_window->searchField()->setFocus();
+    const QImage with = m_window->sectionList()->grab().toImage();
+    m_window->cancelButton()->setFocus();
+    QCOMPARE(m_window->sectionList()->grab().toImage(), with);
 }
 
 void TestSettingsKeys::theSearchFieldKeepsTheFocus()
@@ -533,7 +561,7 @@ void TestSettingsKeys::searchSettingsWorksFromEverywhere()
     auto *number = new QSpinBox;
     m_window->section(0)->addGroup("Number")->addWidget(number);
     for (QWidget *from : {static_cast<QWidget *>(m_window->page(0)->findChild<QComboBox *>()), static_cast<QWidget *>(number),
-                          static_cast<QWidget *>(m_window->sectionList()), static_cast<QWidget *>(m_window->cancelButton())}) {
+                          static_cast<QWidget *>(m_window->cancelButton())}) {
         for (const auto &[pressed, modifiers] : {std::pair{Qt::Key_F3, Qt::NoModifier}, std::pair{Qt::Key_F, Qt::ControlModifier}}) {
             from->setFocus();
             QTest::keyClick(from, pressed, modifiers);
@@ -542,7 +570,7 @@ void TestSettingsKeys::searchSettingsWorksFromEverywhere()
         }
     }
     // Not while a question is open: the window behind it stays as it is.
-    m_window->sectionList()->setFocus();
+    m_window->cancelButton()->setFocus();
     QString seen;
     QTimer::singleShot(0, this, [] {
         QWidget *box = QApplication::activeModalWidget();
@@ -568,7 +596,7 @@ void TestSettingsKeys::aFieldKeepsPageUpAndPageDownOnly()
         QCOMPARE(field(), from);
         QTest::keyClick(from, Qt::Key_PageDown, Qt::ControlModifier);
         QCOMPARE(m_window->currentSection(), 1);
-        QCOMPARE(field(), m_window->sectionList());
+        QCOMPARE(field(), m_window->searchField());
     }
     QCOMPARE(number->value(), 40);
     // Also after a click in the words of the field, to the widget that has the focus then.
@@ -580,15 +608,15 @@ void TestSettingsKeys::aFieldKeepsPageUpAndPageDownOnly()
     QCOMPARE(number->value(), 30);
 }
 
-void TestSettingsKeys::nothingFoundLeavesTheFocus()
+void TestSettingsKeys::nothingFoundMovesNothing()
 {
     m_window->searchField()->setText("zzz");
-    for (QWidget *from : {static_cast<QWidget *>(m_window->searchField()), static_cast<QWidget *>(m_window->sectionList()),
-                          static_cast<QWidget *>(m_window->cancelButton())}) {
+    for (QWidget *from : {static_cast<QWidget *>(m_window->searchField()), static_cast<QWidget *>(m_window->cancelButton())}) {
         for (const Qt::Key pressed : {Qt::Key_PageUp, Qt::Key_PageDown}) {
             from->setFocus();
             QTest::keyClick(from, pressed);
-            QCOMPARE(field(), from);
+            QCOMPARE(m_window->currentSection(), -1);
+            QCOMPARE(field(), m_window->searchField());
         }
     }
     QTest::keyClick(field(), Qt::Key_F3);
@@ -632,27 +660,19 @@ void TestSettingsKeys::aHeaderIsNeverSelected()
     // Down the whole list and back up, with each pair of keys.
     for (const auto &[down, up] : {std::pair(Qt::Key_Down, Qt::Key_Up), std::pair(Qt::Key_PageDown, Qt::Key_PageUp)}) {
         m_window->setCurrentSection(0);
-        list->setFocus();
         QList<int> rows{0};
         while (rows.last() < list->count() - 1) {
-            QTest::keyClick(list, down);
+            QTest::keyClick(field(), down);
             QVERIFY(selected() > rows.last());
             QVERIFY(!isHeader(selected()));
             rows.append(selected());
         }
         QCOMPARE(rows.size(), list->count() - static_cast<qsizetype>(headers.size()));
         for (qsizetype index = rows.size() - 2; index >= 0; --index) {
-            QTest::keyClick(list, up);
+            QTest::keyClick(field(), up);
             QCOMPARE(selected(), rows[index]);
             QCOMPARE(m_window->currentSection(), rows[index]);
         }
-    }
-    for (const Qt::Key key : {Qt::Key_End, Qt::Key_Home, Qt::Key_E, Qt::Key_W, Qt::Key_F, Qt::Key_K, Qt::Key_T, Qt::Key_T, Qt::Key_T, Qt::Key_T, Qt::Key_A}) {
-        list->setFocus();
-        QTest::keyClick(list, key);
-        QVERIFY2(selected() >= 0 && !isHeader(selected()), qPrintable(QKeySequence(key).toString()));
-        QCOMPARE(m_window->currentSection(), selected());
-        QTest::qWait(QApplication::keyboardInputInterval() + 20);  // the next letter starts a new word
     }
 }
 
@@ -665,8 +685,6 @@ void TestSettingsKeys::tabGoesThroughTheWindowInTheOrderOfTheScreen()
         m_window->setCurrentSection(section);
         QCoreApplication::processEvents();
         m_window->searchField()->setFocus();
-        QTest::keyClick(field(), Qt::Key_Tab);
-        QCOMPARE(field(), m_window->sectionList());
         QList<QWidget *> order;
         // Round once, back to the search field.
         for (int steps = 0; steps < 2000; ++steps) {
@@ -697,7 +715,7 @@ void TestSettingsKeys::tabGoesThroughTheWindowInTheOrderOfTheScreen()
             QCOMPARE(field(), *back);
         }
         QTest::keyClick(field(), Qt::Key_Backtab, Qt::ShiftModifier);
-        QCOMPARE(field(), m_window->sectionList());
+        QCOMPARE(field(), m_window->searchField());
     }
 }
 
