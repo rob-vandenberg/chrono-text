@@ -24,6 +24,7 @@
 
 #include <QAction>
 #include <QHBoxLayout>
+#include <QKeyEvent>
 #include <QLabel>
 #include <QToolButton>
 #include <QCloseEvent>
@@ -34,9 +35,10 @@
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// dock_panel.cpp 0.2.78
+// dock_panel.cpp 0.2.85
 
 // --- Version history ----------------------------------------------------
+// v0.2.85: Delete belongs to the panel with the keyboard
 // v0.2.78: Panels at the same side share it with tabs; the side is remembered
 // v0.2.73: Find in Files: opening without the keyboard
 // v0.2.72: Initial release
@@ -168,6 +170,18 @@ void DockPanel::changeEvent(QEvent *event)
     QDockWidget::changeEvent(event);
     if (event->type() == QEvent::PaletteChange)
         showIcons();  // light and dark have their own
+}
+
+bool DockPanel::event(QEvent *event)
+{
+    // Pressed in a panel, Delete is never the one of the Edit menu: that would take something out of the text.
+    if (event->type() == QEvent::ShortcutOverride) {
+        if (const auto *key = static_cast<QKeyEvent *>(event); key->key() == Qt::Key_Delete && key->modifiers() == Qt::NoModifier) {
+            event->accept();
+            return true;
+        }
+    }
+    return QDockWidget::event(event);
 }
 
 bool DockPanel::eventFilter(QObject *watched, QEvent *event)

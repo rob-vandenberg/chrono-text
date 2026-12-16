@@ -27,9 +27,10 @@ class QMainWindow;
 class QSettings;
 
 // --- Version ------------------------------------------------------------
-// dock_panel.h 0.2.78
+// dock_panel.h 0.2.85
 
 // --- Version history ----------------------------------------------------
+// v0.2.85: Delete belongs to the panel with the keyboard
 // v0.2.78: Panels at the same side share it with tabs; the side is remembered
 // v0.2.73: Find in Files: opening without the keyboard
 // v0.2.72: Initial release
@@ -59,6 +60,7 @@ signals:
     void closed();
 
 protected:
+    bool event(QEvent *event) override;
     void hideEvent(QHideEvent *event) override;
     void closeEvent(QCloseEvent *event) override;
     void changeEvent(QEvent *event) override;

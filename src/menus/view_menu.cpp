@@ -1,9 +1,10 @@
 #include "menus.h"
 
 // --- Version ------------------------------------------------------------
-// view_menu.cpp 0.2.84
+// view_menu.cpp 0.2.85
 
 // --- Version history ----------------------------------------------------
+// v0.2.85: Folder as Workspace
 // v0.2.84: Document List and Document Map
 // v0.2.83: Two texts side by side
 // v0.2.82: The submenu Tab
@@ -105,7 +106,7 @@ const MenuDefinition &viewMenu()
         {1, QT_TRANSLATE_NOOP("Menu", "Project Panel &1")},
         {1, QT_TRANSLATE_NOOP("Menu", "Project Panel &2")},
         {1, QT_TRANSLATE_NOOP("Menu", "Project Panel &3")},
-        {0, QT_TRANSLATE_NOOP("Menu", "Folder as Wor&kspace")},
+        {0, QT_TRANSLATE_NOOP("Menu", "Folder as Wor&kspace"), "", Command::FolderAsWorkspace},
         {0, QT_TRANSLATE_NOOP("Menu", "&Document Map"), "", Command::DocumentMap},
         {0, QT_TRANSLATE_NOOP("Menu", "D&ocument List"), "", Command::DocumentList},
         {0, QT_TRANSLATE_NOOP("Menu", "Function &List")},

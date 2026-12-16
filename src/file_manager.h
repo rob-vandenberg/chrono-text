@@ -24,9 +24,10 @@
 class QUrl;
 
 // --- Version ------------------------------------------------------------
-// file_manager.h 0.2.76
+// file_manager.h 0.2.85
 
 // --- Version history ----------------------------------------------------
+// v0.2.85: Tells a program file from a document
 // v0.2.76: Initial release
 
 namespace chrono_text {
@@ -38,5 +39,8 @@ struct Desktop {
 };
 
 Desktop standardDesktop();
+
+// Whether opening this file in the program the desktop has for it can start it: a program, a script that may be run, a starter.
+bool isProgram(const QString &path);
 
 } // namespace chrono_text

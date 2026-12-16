@@ -39,9 +39,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// finder.cpp 0.2.74
+// finder.cpp 0.2.85
 
 // --- Version history ----------------------------------------------------
+// v0.2.85: Find in Files for a folder
 // v0.2.74: Replace in Files
 // v0.2.73: Find in Files
 // v0.2.72: The list of search results
@@ -189,6 +190,12 @@ void Finder::open(FindWindow::Tab tab)
     m_window->startTyping();
     followSelection();
     showMatches();
+}
+
+void Finder::openIn(const QString &folder)
+{
+    open(FindWindow::Tab::Files);
+    m_window->setFolder(folder);
 }
 
 void Finder::takeTextFrom(ScintillaEditBase *area)

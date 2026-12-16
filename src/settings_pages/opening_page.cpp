@@ -28,9 +28,10 @@
 #include <QVBoxLayout>
 
 // --- Version ------------------------------------------------------------
-// opening_page.cpp 0.1.57
+// opening_page.cpp 0.2.85
 
 // --- Version history ----------------------------------------------------
+// v0.2.85: Follow symbolic links in Folder as Workspace
 // v0.1.57: Save As starts with All types
 // v0.1.55: Initial release
 
@@ -60,11 +61,10 @@ OpeningPage::OpeningPage(FileCommands &files, QSettings &settings)
     m_saveAll = tick(saving, QT_TRANSLATE_NOOP("Settings", "Ask before Save All"));
     QVBoxLayout *sessions = group(QT_TRANSLATE_NOOP("Settings", "Sessions and workspaces"));
     constexpr int extensionWidth = 80;
-    field(sessions, QT_TRANSLATE_NOOP("Settings", "Extension of session files:"), Place::Normal, extensionWidth);
-    field(sessions, QT_TRANSLATE_NOOP("Settings", "Extension of workspace files:"), Place::Normal, extensionWidth);
-    tick(sessions, QT_TRANSLATE_NOOP("Settings", "Follow symbolic links in Folder as Workspace"));
+    for (const char *label : {QT_TRANSLATE_NOOP("Settings", "Extension of session files:"), QT_TRANSLATE_NOOP("Settings", "Extension of workspace files:")})
+        setUsable(field(sessions, label, Place::Normal, extensionWidth), false);  // come later
+    m_links = tick(sessions, QT_TRANSLATE_NOOP("Settings", "Follow symbolic links in Folder as Workspace"));
     comesLater(dropped);
-    comesLater(sessions);
 
     showInUse();
     for (QButtonGroup *choice : {m_startFolder, m_watch}) {
@@ -75,7 +75,7 @@ OpeningPage::OpeningPage(FileCommands &files, QSettings &settings)
     }
     connect(m_folder, &QLineEdit::textChanged, this, &OpeningPage::take);
     connect(m_browse, &QPushButton::clicked, this, &OpeningPage::browse);
-    for (QCheckBox *box : {m_reload, m_lastLine, m_detect, m_saveAll, m_allTypes})
+    for (QCheckBox *box : {m_reload, m_lastLine, m_detect, m_saveAll, m_allTypes, m_links})
         connect(box, &QCheckBox::toggled, this, &OpeningPage::take);
     connect(&this->files(), &FileCommands::saveAllNeverAsks, this, &OpeningPage::takeKeptSaveAll);
     connect(&this->files(), &FileCommands::appendExtensionKept, this,
@@ -92,6 +92,7 @@ void OpeningPage::show(const FileSettings &files)
     m_detect->setChecked(files.detectsCharacterSet);
     m_saveAll->setChecked(files.asksBeforeSaveAll);
     m_allTypes->setChecked(!files.appendsExtension);
+    m_links->setChecked(files.followsWorkspaceLinks);
 }
 
 void OpeningPage::read(FileSettings &files) const
@@ -104,6 +105,7 @@ void OpeningPage::read(FileSettings &files) const
     files.detectsCharacterSet = m_detect->isChecked();
     files.asksBeforeSaveAll = m_saveAll->isChecked();
     files.appendsExtension = !m_allTypes->isChecked();
+    files.followsWorkspaceLinks = m_links->isChecked();
 }
 
 void OpeningPage::showUsable()

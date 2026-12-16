@@ -25,6 +25,7 @@
 #include "settings/theme.h"
 #include "settings_pages/colors_page.h"
 #include "window_place.h"
+#include "workspace/workspace_panel.h"
 #include "settings/scaled_sizes.h"
 #include "menus/menus.h"
 #include "custom_texts/custom_text_inserter.h"
@@ -81,9 +82,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// main_window.cpp 0.2.84
+// main_window.cpp 0.2.85
 
 // --- Version history ----------------------------------------------------
+// v0.2.85: Folder as Workspace
 // v0.2.84: Document List and Document Map
 // v0.2.83: Two texts side by side
 // v0.2.82: The submenu Tab, Ctrl+Tab and the preview
@@ -270,6 +272,9 @@ MainWindow::MainWindow(QSettings *settings, const QString &backupFolder, QWidget
     m_documentList->followedBy(actionFor(Command::DocumentList));
     m_documentMap = new chrono_text::DocumentMapPanel(m_tabs, m_styler, m_settings, this);
     m_documentMap->followedBy(actionFor(Command::DocumentMap));
+    m_workspace = new chrono_text::WorkspacePanel({.tabs = m_tabs, .files = m_files, .findIn = [this](const QString &folder) { m_finder->openIn(folder); },
+                                                   .showMessage = showResult}, m_settings, this);
+    m_workspace->followedBy(actionFor(Command::FolderAsWorkspace));
     m_keyboardCommands = new chrono_text::KeyboardCommands(menuBar(), addScaleKeys(this, m_settings), m_customTexts, m_settings);
     m_keyboardCommands->setLocalization(m_localization);
     new chrono_text::MenuBarKeys(menuBar(), *m_keyboardCommands);
@@ -530,6 +535,10 @@ void MainWindow::run(Command command)
     case Command::ClipboardHistory:
     case Command::DocumentList:
     case Command::DocumentMap:
+    case Command::FolderAsWorkspace:
+        return;
+    case Command::OpenWorkspaceFolder:
+        m_workspace->chooseFolder();
         return;
     case Command::Exit:
         close();

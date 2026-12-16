@@ -633,7 +633,7 @@
 <context>
     <name>MainWindow</name>
     <message>
-        <location filename="../src/main_window.cpp" line="+751"/>
+        <location filename="../src/main_window.cpp" line="+760"/>
         <source>Line %1 has no number. Nothing was sorted.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1605,7 +1605,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/menus/file_menu.cpp" line="+14"/>
+        <location filename="../src/menus/file_menu.cpp" line="+15"/>
         <source>&amp;File</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2057,7 +2057,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/menus/view_menu.cpp" line="+17"/>
+        <location filename="../src/menus/view_menu.cpp" line="+18"/>
         <source>&amp;View</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4649,7 +4649,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/settings_pages/opening_page.cpp" line="+40"/>
+        <location filename="../src/settings_pages/opening_page.cpp" line="+41"/>
         <source>Opening and saving</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4670,12 +4670,12 @@
     </message>
     <message>
         <location line="+1"/>
-        <location line="+75"/>
+        <location line="+76"/>
         <source>This folder:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-73"/>
+        <location line="-74"/>
         <location filename="../src/settings_pages/startup_page.cpp" line="+59"/>
         <source>Browse...</source>
         <translation type="unfinished"></translation>
@@ -4761,12 +4761,12 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+0"/>
         <source>Extension of workspace files:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+2"/>
         <source>Follow symbolic links in Folder as Workspace</source>
         <translation type="unfinished"></translation>
     </message>
@@ -10786,7 +10786,7 @@
 <context>
     <name>chrono_text::DockPanel</name>
     <message>
-        <location filename="../src/panels/dock_panel.cpp" line="+152"/>
+        <location filename="../src/panels/dock_panel.cpp" line="+154"/>
         <source>Put it back</source>
         <translation type="unfinished"></translation>
     </message>
@@ -10859,13 +10859,13 @@
     </message>
     <message>
         <location line="+0"/>
-        <location line="+245"/>
+        <location line="+246"/>
         <source>Ext.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-245"/>
-        <location line="+246"/>
+        <location line="-246"/>
+        <location line="+247"/>
         <source>Path</source>
         <translation type="unfinished"></translation>
     </message>
@@ -10886,7 +10886,7 @@
 <context>
     <name>chrono_text::DocumentMap</name>
     <message>
-        <location filename="../src/document_map/document_map.cpp" line="+129"/>
+        <location filename="../src/document_map/document_map.cpp" line="+130"/>
         <source>The map is empty: the lines of this file are so long that drawing it would slow down typing.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -11319,7 +11319,7 @@ Keep this file in editor?</source>
 <context>
     <name>chrono_text::Finder</name>
     <message>
-        <location filename="../src/search/finder.cpp" line="+95"/>
+        <location filename="../src/search/finder.cpp" line="+96"/>
         <source>Count: This regular expression takes too long. The search was stopped.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -11329,7 +11329,7 @@ Keep this file in editor?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+123"/>
+        <location line="+129"/>
         <source>Find Previous</source>
         <translation type="unfinished"></translation>
     </message>
@@ -12302,6 +12302,108 @@ Keep this file in editor?</source>
     <message>
         <location filename="../src/view/window_modes.cpp" line="+253"/>
         <source>Back to the window (Esc)</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>chrono_text::WorkspacePanel</name>
+    <message>
+        <location filename="../src/workspace/workspace_panel.cpp" line="+56"/>
+        <source>Choose a folder</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+40"/>
+        <location line="+66"/>
+        <location line="+21"/>
+        <source>Folder as Workspace</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="-86"/>
+        <source>Unfold all</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Fold all</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Locate the current file</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+10"/>
+        <source>Unfold all stopped at %1 folders.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+54"/>
+        <source>&quot;%1&quot; can&apos;t be added: it contains &quot;%2&quot;, which is in the panel already. Remove that one first.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+21"/>
+        <source>&quot;%1&quot; can&apos;t be opened.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+9"/>
+        <location line="+57"/>
+        <source>Open in Default Program</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="-56"/>
+        <source>&quot;%1&quot; is a program: opening it can start it.
+Open it?</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+30"/>
+        <source>Add...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Remove All</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+8"/>
+        <source>Remove</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+11"/>
+        <source>Open</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Copy Path</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Copy File Name</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Find in Files...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Open in File Manager</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Open in Terminal</source>
         <translation type="unfinished"></translation>
     </message>
 </context>

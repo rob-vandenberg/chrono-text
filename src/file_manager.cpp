@@ -23,13 +23,19 @@
 #include <QDBusPendingCallWatcher>
 #include <QDBusPendingReply>
 #include <QDesktopServices>
+#include <QFile>
 #include <QFileInfo>
+#include <QMimeDatabase>
 #include <QUrl>
 
+#include <algorithm>
+#include <array>
+
 // --- Version ------------------------------------------------------------
-// file_manager.cpp 0.2.76
+// file_manager.cpp 0.2.85
 
 // --- Version history ----------------------------------------------------
+// v0.2.85: Tells a program file from a document
 // v0.2.76: Initial release
 
 namespace chrono_text {
@@ -60,6 +66,19 @@ void showFile(const QString &path)
 Desktop standardDesktop()
 {
     return {.open = [](const QUrl &url) { return QDesktopServices::openUrl(url); }, .showFile = showFile};
+}
+
+bool isProgram(const QString &path)
+{
+    const QMimeType type = QMimeDatabase().mimeTypeForFile(path);
+    constexpr std::array programs{"application/x-executable", "application/x-pie-executable", "application/x-sharedlib", "application/x-desktop", "application/vnd.appimage",
+                                  "application/x-iso9660-appimage", "application/vnd.microsoft.portable-executable", "application/x-ms-dos-executable", "application/x-msdos-program",
+                                  "application/x-dosexec", "application/x-msdownload", "application/x-bat", "application/x-msi", "application/java-archive", "application/x-java-archive"};
+    if (std::any_of(programs.begin(), programs.end(), [&type](const char *each) { return type.inherits(QLatin1String(each)); }))
+        return true;
+    // Not only by its permission: on some disks every file has that one.
+    QFile file(path);
+    return QFileInfo(path).isExecutable() && file.open(QIODevice::ReadOnly) && file.read(2) == "#!";
 }
 
 } // namespace chrono_text

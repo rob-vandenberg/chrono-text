@@ -535,7 +535,7 @@ to 4), and the owner's decisions.
       exist, as by default. Save As of a file follows it too. Changed by another program: watch the current file (the default), all open files (when the window
       gets the focus, one question at a time, and then back to the tab the user was in), or none; Reload without asking (off), never for a tab with
       unsaved changes or a deleted file; Go to the last line after it (off). Detect the encoding (on); off, a BOM, a declaration and valid UTF-8
-      still count, and anything else is ANSI. Save As starts with All types (off), see Documents, item 3a. Ask before Save All (on). Grey: Dropping a folder, Sessions and workspaces.
+      still count, and anything else is ANSI. Save As starts with All types (off), see Documents, item 3a. Ask before Save All (on). Follow symbolic links in Folder as Workspace (off), see there. Grey: Dropping a folder, and the extensions of session and workspace files.
    3. New files. Line ending (Unix), encoding (UTF-8) and language (Normal Text) of new tabs, not of open ones. Saved under a name that tells no
       language, the file keeps it. The first line becomes the tab's name (off): for new files until they are saved, at most 60 characters,
       also as the name Save As starts with; without text in the first line it is "new <n>". Open ANSI files as UTF-8 (on): off, a file with only
@@ -843,6 +843,17 @@ to 4), and the owner's decisions.
 6. A click brings that place to the middle of the text; dragging and the wheel move the text. With the focus in the map Up and Down move one line, Page Up and Page Down one page. The caret stays where it is. Esc goes back to the text.
 7. Typing never waits for the map: it follows a tenth of a second later. With very long lines (more than 400,000 bytes in the part it would show) it is empty, with a sentence that says why.
 8. Settings › Window › Tabs › Preview, At the document map (off): pointing at a place in the map shows that part of the text in its normal size beside the map, after a moment; it goes on with the mouse.
+
+### Folder as Workspace (the View menu; description 20, version 16)
+
+1. A panel, at the left side at first, with one or more folders ("roots") and what is in them: folders first, then files, both by name, 2 before 10, hidden ones too. A root stays in the order it was added. Nothing in the panel changes, moves or deletes anything on disk.
+2. File › Open Folder as Workspace... asks for a folder, opens the panel and adds it. A folder that is inside a root already isn't added: the panel goes to it. One that contains a root isn't added either, and a message says which root.
+3. A folder is read when it is unfolded, in the background: a slow or very large one never stops the window. Every two seconds the panel looks whether an unfolded folder changed, on every kind of disk: what is new, gone or renamed shows by itself, and what was chosen and unfolded stays so.
+4. Three buttons: Unfold all, Fold all and Locate the current file (grey when its file isn't in a root). Unfold all stops at 2,000 folders, and the status bar says so.
+5. Double click or Enter opens a file and goes to its text; on a folder they unfold or fold it. Delete takes a root out of the panel. Esc goes back to the text. Pointing at a root or a file shows its path. A file that went a moment ago gives a message, never the question whether to create it.
+6. Right click, or the menu key. On the empty room: Add..., Remove All. On a root: Remove; on a root and a folder: Copy Path, Find in Files..., Open in File Manager. On a file: Open, Copy Path, Copy File Name, Open in Default Program, Open in File Manager. A program, a script that may be run or a starter asks first before it opens in its default program. Open in Terminal is grey until a later version.
+7. The roots and what was unfolded are kept between starts. A root that isn't there, such as a drive that isn't connected, stays, grey and empty, and shows again as it was when it is back. So does a folder that may not be read.
+8. Links to folders show. They can be unfolded with Settings › Files › Opening and saving › Follow symbolic links in Folder as Workspace (off). Unfold all doesn't go into a folder that is also one of those it is in.
 
 ### Bookmarks and changed lines (the Search menu; description 17, version 2)
 

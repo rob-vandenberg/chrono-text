@@ -26,9 +26,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// file_settings.cpp 0.1.57
+// file_settings.cpp 0.2.85
 
 // --- Version history ----------------------------------------------------
+// v0.2.85: Links to folders in Folder as Workspace
 // v0.1.57: Append extension
 // v0.1.55: Initial release
 
@@ -59,6 +60,7 @@ void forEach(Settings &files, One one)
     one("detect-character-set", files.detectsCharacterSet);
     one("ask-before-save-all", files.asksBeforeSaveAll);
     one("append-extension", files.appendsExtension);
+    one("follow-links", files.followsWorkspaceLinks);
     one("new-line-ending", files.lineEnding, 2);
     one("new-encoding", files.encoding);
     one("ascii-as-utf8", files.opensAsciiAsUtf8);

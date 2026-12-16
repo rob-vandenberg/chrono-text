@@ -425,3 +425,7 @@ The fourth part of the View menu, two texts side by side: a second area of tabs,
 ## 0.2.84 (16 December 2026)
 
 The fifth part of the View menu: the Document List, with a menu for several files at once, and the Document Map, with its preview. Typing is as fast with the map as without it, also in a file of 60 MB. More tests with two areas: searching, replacing, Go to, the status bar, read-only and monitoring.
+
+## 0.2.85 (16 December 2026)
+
+Folder as Workspace: a panel with folders and their files, read in the background, that follows what changes on disk and never changes anything there itself. The setting for links to folders works. Delete in a panel no longer reaches the text.

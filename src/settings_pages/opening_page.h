@@ -25,9 +25,10 @@ class QLineEdit;
 class QPushButton;
 
 // --- Version ------------------------------------------------------------
-// opening_page.h 0.1.57
+// opening_page.h 0.2.85
 
 // --- Version history ----------------------------------------------------
+// v0.2.85: Follow symbolic links in Folder as Workspace
 // v0.1.57: Save As starts with All types
 // v0.1.55: Initial release
 
@@ -49,6 +50,7 @@ public:
     QCheckBox *lastLineBox() const { return m_lastLine; }
     QCheckBox *detectBox() const { return m_detect; }
     QCheckBox *allTypesBox() const { return m_allTypes; }
+    QCheckBox *linksBox() const { return m_links; }
     QCheckBox *saveAllBox() const { return m_saveAll; }
 
 protected:
@@ -69,6 +71,7 @@ private:
     QCheckBox *m_detect;
     QCheckBox *m_saveAll;
     QCheckBox *m_allTypes;
+    QCheckBox *m_links;
 };
 
 } // namespace chrono_text

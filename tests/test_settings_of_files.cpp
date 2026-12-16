@@ -57,9 +57,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_settings_of_files.cpp 0.1.60
+// test_settings_of_files.cpp 0.2.85
 
 // --- Version history ----------------------------------------------------
+// v0.2.85: Follow symbolic links in Folder as Workspace
 // v0.1.60: The page Edit theme is gone
 // v0.1.57: The sub-sections Styles and File types
 // v0.1.55: Initial release
@@ -242,7 +243,7 @@ void TestSettingsOfFiles::whatComesLaterIsGrey()
     }
     QCOMPARE(works, QStringList({"Reopen the files of last time on", "Restore unsaved changes too on", "Also show files that can't be reached off",
                                  "Always open a new file too off", "Reload without asking off", "Go to the last line after it off", "Detect the encoding on",
-                                 "Save As starts with All types off", "Ask before Save All on", "The first line becomes the tab's name off", "Open ANSI files as UTF-8 on", "In a submenu off",
+                                 "Save As starts with All types off", "Ask before Save All on", "Follow symbolic links in Folder as Workspace off", "The first line becomes the tab's name off", "Open ANSI files as UTF-8 on", "In a submenu off",
                                  "Check at the start whether they exist off"}));
     QVERIFY(!window->section(19)->canRestoreDefaults());
     QVERIFY(!window->section(21)->canRestoreDefaults());

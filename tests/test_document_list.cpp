@@ -46,9 +46,10 @@
 #include <optional>
 
 // --- Version ------------------------------------------------------------
-// test_document_list.cpp 0.2.84
+// test_document_list.cpp 0.2.85
 
 // --- Version history ----------------------------------------------------
+// v0.2.85: Delete in the list
 // v0.2.84: Initial release
 
 using namespace chrono_text;
@@ -282,6 +283,9 @@ void TestDocumentList::clickAndEnterOpen()
     tabs()->current()->textArea()->send(SCI_ADDTEXT, 1, reinterpret_cast<Scintilla::sptr_t>("x"));
     QCOMPARE(rows(), QString("a b* c*"));  // a change of state leaves it
     list()->setFocus();
+    const QByteArray text = tabs()->current()->bytes();
+    QTest::keyClick(list(), Qt::Key_Delete);
+    QCOMPARE(tabs()->current()->bytes(), text);  // Delete of the Edit menu is for the text
     QTest::keyClick(list(), Qt::Key_Escape);
     QVERIFY(area()->hasFocus());
     // The empty room.

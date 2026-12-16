@@ -41,9 +41,10 @@ class QSettings;
 class ScintillaEditBase;
 
 // --- Version ------------------------------------------------------------
-// finder.h 0.2.74
+// finder.h 0.2.85
 
 // --- Version history ----------------------------------------------------
+// v0.2.85: Find in Files for a folder
 // v0.2.74: Replace in Files
 // v0.2.73: Find in Files
 // v0.2.72: The list of search results
@@ -81,6 +82,8 @@ public:
     void setResultsPanel(ResultsPanel *panel);
 
     void open(FindWindow::Tab tab = FindWindow::Tab::Find);
+    // Opens Find in Files for this folder.
+    void openIn(const QString &folder);
     // Asks before replacing in every tab; the tests answer themselves.
     void setAsker(Asker asker) { m_asker = std::move(asker); }
     void findNext() { find(false); }

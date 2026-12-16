@@ -609,18 +609,18 @@ msgctxt "InsertText|"
 msgid "Can't insert this text: the encoding %1 doesn't have the character \"%2\"."
 msgstr ""
 
-#: ../src/main_window.cpp:751
+#: ../src/main_window.cpp:760
 #, qt-format
 msgctxt "MainWindow|"
 msgid "Line %1 has no number. Nothing was sorted."
 msgstr ""
 
-#: ../src/main_window.cpp:764
+#: ../src/main_window.cpp:773
 msgctxt "MainWindow|"
 msgid "Clear Change History"
 msgstr ""
 
-#: ../src/main_window.cpp:765
+#: ../src/main_window.cpp:774
 msgctxt "MainWindow|"
 msgid "The marks of changed lines go, and Undo can't go back any more. The text stays as it is."
 msgstr ""
@@ -1575,147 +1575,147 @@ msgctxt "Menu|"
 msgid "Convert to UTF-16 LE BOM"
 msgstr ""
 
-#: ../src/menus/file_menu.cpp:14
+#: ../src/menus/file_menu.cpp:15
 msgctxt "Menu|"
 msgid "&File"
 msgstr ""
 
-#: ../src/menus/file_menu.cpp:15
+#: ../src/menus/file_menu.cpp:16
 msgctxt "Menu|"
 msgid "&New"
 msgstr ""
 
-#: ../src/menus/file_menu.cpp:16
+#: ../src/menus/file_menu.cpp:17
 msgctxt "Menu|"
 msgid "&Open..."
 msgstr ""
 
-#: ../src/menus/file_menu.cpp:17
+#: ../src/menus/file_menu.cpp:18
 msgctxt "Menu|"
 msgid "Open Containing &Folder"
 msgstr ""
 
-#: ../src/menus/file_menu.cpp:18
+#: ../src/menus/file_menu.cpp:19
 msgctxt "Menu|"
 msgid "File Manager"
 msgstr ""
 
-#: ../src/menus/file_menu.cpp:19
+#: ../src/menus/file_menu.cpp:20
 msgctxt "Menu|"
 msgid "Terminal"
 msgstr ""
 
-#: ../src/menus/file_menu.cpp:21
+#: ../src/menus/file_menu.cpp:22
 msgctxt "Menu|"
 msgid "Folder as Workspace"
 msgstr ""
 
-#: ../src/menus/file_menu.cpp:22
+#: ../src/menus/file_menu.cpp:23
 msgctxt "Menu|"
 msgid "Open in &Default Viewer"
 msgstr ""
 
-#: ../src/menus/file_menu.cpp:23
+#: ../src/menus/file_menu.cpp:24
 msgctxt "Menu|"
 msgid "Open Folder as &Workspace..."
 msgstr ""
 
-#: ../src/menus/file_menu.cpp:24
+#: ../src/menus/file_menu.cpp:25
 msgctxt "Menu|"
 msgid "Re&load from Disk"
 msgstr ""
 
-#: ../src/menus/file_menu.cpp:25
+#: ../src/menus/file_menu.cpp:26
 msgctxt "Menu|"
 msgid "&Save"
 msgstr ""
 
-#: ../src/menus/file_menu.cpp:26
+#: ../src/menus/file_menu.cpp:27
 msgctxt "Menu|"
 msgid "Save &As..."
 msgstr ""
 
-#: ../src/menus/file_menu.cpp:27
+#: ../src/menus/file_menu.cpp:28
 msgctxt "Menu|"
 msgid "Save a Cop&y As..."
 msgstr ""
 
-#: ../src/menus/file_menu.cpp:28
+#: ../src/menus/file_menu.cpp:29
 msgctxt "Menu|"
 msgid "Sa&ve All"
 msgstr ""
 
-#: ../src/menus/file_menu.cpp:29
+#: ../src/menus/file_menu.cpp:30
 msgctxt "Menu|"
 msgid "&Rename..."
 msgstr ""
 
-#: ../src/menus/file_menu.cpp:30
+#: ../src/menus/file_menu.cpp:31
 msgctxt "Menu|"
 msgid "&Close"
 msgstr ""
 
-#: ../src/menus/file_menu.cpp:31
+#: ../src/menus/file_menu.cpp:32
 msgctxt "Menu|"
 msgid "Clos&e All"
 msgstr ""
 
-#: ../src/menus/file_menu.cpp:32
+#: ../src/menus/file_menu.cpp:33
 msgctxt "Menu|"
 msgid "Close &Multiple Documents"
 msgstr ""
 
-#: ../src/menus/file_menu.cpp:33
+#: ../src/menus/file_menu.cpp:34
 msgctxt "Menu|"
 msgid "Close All but Active Document"
 msgstr ""
 
-#: ../src/menus/file_menu.cpp:34
+#: ../src/menus/file_menu.cpp:35
 msgctxt "Menu|"
 msgid "Close All but Pinned Documents"
 msgstr ""
 
-#: ../src/menus/file_menu.cpp:35
+#: ../src/menus/file_menu.cpp:36
 msgctxt "Menu|"
 msgid "Close All to the Left"
 msgstr ""
 
-#: ../src/menus/file_menu.cpp:36
+#: ../src/menus/file_menu.cpp:37
 msgctxt "Menu|"
 msgid "Close All to the Right"
 msgstr ""
 
-#: ../src/menus/file_menu.cpp:37
+#: ../src/menus/file_menu.cpp:38
 msgctxt "Menu|"
 msgid "Close All Unchanged"
 msgstr ""
 
-#: ../src/menus/file_menu.cpp:38
+#: ../src/menus/file_menu.cpp:39
 msgctxt "Menu|"
 msgid "Move to &Trash"
 msgstr ""
 
-#: ../src/menus/file_menu.cpp:40
+#: ../src/menus/file_menu.cpp:41
 msgctxt "Menu|"
 msgid "Load Sess&ion..."
 msgstr ""
 
-#: ../src/menus/file_menu.cpp:41
+#: ../src/menus/file_menu.cpp:42
 msgctxt "Menu|"
 msgid "Save Sess&ion..."
 msgstr ""
 
-#: ../src/menus/file_menu.cpp:43
+#: ../src/menus/file_menu.cpp:44
 msgctxt "Menu|"
 msgid "&Print..."
 msgstr ""
 
-#: ../src/menus/file_menu.cpp:44
+#: ../src/menus/file_menu.cpp:45
 msgctxt "Menu|"
 msgid "Print No&w"
 msgstr ""
 
-#: ../src/menus/file_menu.cpp:46
+#: ../src/menus/file_menu.cpp:47
 msgctxt "Menu|"
 msgid "E&xit"
 msgstr ""
@@ -2016,412 +2016,412 @@ msgctxt "Menu|"
 msgid "Find characters in rang&e..."
 msgstr ""
 
-#: ../src/menus/view_menu.cpp:17
+#: ../src/menus/view_menu.cpp:18
 msgctxt "Menu|"
 msgid "&View"
 msgstr ""
 
-#: ../src/menus/view_menu.cpp:18
+#: ../src/menus/view_menu.cpp:19
 msgctxt "Menu|"
 msgid "Always on &Top"
 msgstr ""
 
-#: ../src/menus/view_menu.cpp:19
+#: ../src/menus/view_menu.cpp:20
 msgctxt "Menu|"
 msgid "To&ggle Full Screen Mode"
 msgstr ""
 
-#: ../src/menus/view_menu.cpp:20
+#: ../src/menus/view_menu.cpp:21
 msgctxt "Menu|"
 msgid "&Post-It"
 msgstr ""
 
-#: ../src/menus/view_menu.cpp:21
+#: ../src/menus/view_menu.cpp:22
 msgctxt "Menu|"
 msgid "D&istraction Free Mode"
 msgstr ""
 
-#: ../src/menus/view_menu.cpp:23
+#: ../src/menus/view_menu.cpp:24
 msgctxt "Menu|"
 msgid "&View Current File in"
 msgstr ""
 
-#: ../src/menus/view_menu.cpp:24
+#: ../src/menus/view_menu.cpp:25
 msgctxt "Menu|"
 msgid "&Default Browser"
 msgstr ""
 
-#: ../src/menus/view_menu.cpp:25
+#: ../src/menus/view_menu.cpp:26
 msgctxt "Menu|"
 msgid "&Firefox"
 msgstr ""
 
-#: ../src/menus/view_menu.cpp:26
+#: ../src/menus/view_menu.cpp:27
 msgctxt "Menu|"
 msgid "&Chrome"
 msgstr ""
 
-#: ../src/menus/view_menu.cpp:28
+#: ../src/menus/view_menu.cpp:29
 msgctxt "Menu|"
 msgid "Show S&ymbol"
 msgstr ""
 
-#: ../src/menus/view_menu.cpp:29
+#: ../src/menus/view_menu.cpp:30
 msgctxt "Menu|"
 msgid "Show Space and Tab"
 msgstr ""
 
-#: ../src/menus/view_menu.cpp:30
+#: ../src/menus/view_menu.cpp:31
 msgctxt "Menu|"
 msgid "Show End of Line"
 msgstr ""
 
-#: ../src/menus/view_menu.cpp:31
+#: ../src/menus/view_menu.cpp:32
 msgctxt "Menu|"
 msgid "Show Non-Printing Characters"
 msgstr ""
 
-#: ../src/menus/view_menu.cpp:32
+#: ../src/menus/view_menu.cpp:33
 msgctxt "Menu|"
 msgid "Show Control Characters && Unicode EOL"
 msgstr ""
 
-#: ../src/menus/view_menu.cpp:33
+#: ../src/menus/view_menu.cpp:34
 msgctxt "Menu|"
 msgid "Show All Characters"
 msgstr ""
 
-#: ../src/menus/view_menu.cpp:35
+#: ../src/menus/view_menu.cpp:36
 msgctxt "Menu|"
 msgid "Show Indent Guide"
 msgstr ""
 
-#: ../src/menus/view_menu.cpp:36
+#: ../src/menus/view_menu.cpp:37
 msgctxt "Menu|"
 msgid "Show Wrap Symbol"
 msgstr ""
 
-#: ../src/menus/view_menu.cpp:37
+#: ../src/menus/view_menu.cpp:38
 msgctxt "Menu|"
 msgid "&Zoom"
 msgstr ""
 
-#: ../src/menus/view_menu.cpp:38
+#: ../src/menus/view_menu.cpp:39
 msgctxt "Menu|"
 msgid "Zoom &In (Ctrl+Mouse Wheel Up)"
 msgstr ""
 
-#: ../src/menus/view_menu.cpp:39
+#: ../src/menus/view_menu.cpp:40
 msgctxt "Menu|"
 msgid "Zoom &Out (Ctrl+Mouse Wheel Down)"
 msgstr ""
 
-#: ../src/menus/view_menu.cpp:40
+#: ../src/menus/view_menu.cpp:41
 msgctxt "Menu|"
 msgid "&Restore Default Zoom"
 msgstr ""
 
-#: ../src/menus/view_menu.cpp:42
+#: ../src/menus/view_menu.cpp:43
 msgctxt "Menu|"
 msgid "&Synchronize Across Views"
 msgstr ""
 
-#: ../src/menus/view_menu.cpp:43
+#: ../src/menus/view_menu.cpp:44
 msgctxt "Menu|"
 msgid "&Move/Clone Current Document"
 msgstr ""
 
-#: ../src/menus/view_menu.cpp:44
+#: ../src/menus/view_menu.cpp:45
 msgctxt "Menu|"
 msgid "&Move to Other View"
 msgstr ""
 
-#: ../src/menus/view_menu.cpp:45
+#: ../src/menus/view_menu.cpp:46
 msgctxt "Menu|"
 msgid "&Clone to Other View"
 msgstr ""
 
-#: ../src/menus/view_menu.cpp:46
+#: ../src/menus/view_menu.cpp:47
 msgctxt "Menu|"
 msgid "Mo&ve to New Instance"
 msgstr ""
 
-#: ../src/menus/view_menu.cpp:47
+#: ../src/menus/view_menu.cpp:48
 msgctxt "Menu|"
 msgid "&Open in New Instance"
 msgstr ""
 
-#: ../src/menus/view_menu.cpp:48
+#: ../src/menus/view_menu.cpp:49
 msgctxt "Menu|"
 msgid "Ta&b"
 msgstr ""
 
-#: ../src/menus/view_menu.cpp:49
+#: ../src/menus/view_menu.cpp:50
 msgctxt "Menu|"
 msgid "1st Tab"
 msgstr ""
 
-#: ../src/menus/view_menu.cpp:50
+#: ../src/menus/view_menu.cpp:51
 msgctxt "Menu|"
 msgid "2nd Tab"
 msgstr ""
 
-#: ../src/menus/view_menu.cpp:51
+#: ../src/menus/view_menu.cpp:52
 msgctxt "Menu|"
 msgid "3rd Tab"
 msgstr ""
 
-#: ../src/menus/view_menu.cpp:52
+#: ../src/menus/view_menu.cpp:53
 msgctxt "Menu|"
 msgid "4th Tab"
 msgstr ""
 
-#: ../src/menus/view_menu.cpp:53
+#: ../src/menus/view_menu.cpp:54
 msgctxt "Menu|"
 msgid "5th Tab"
 msgstr ""
 
-#: ../src/menus/view_menu.cpp:54
+#: ../src/menus/view_menu.cpp:55
 msgctxt "Menu|"
 msgid "6th Tab"
 msgstr ""
 
-#: ../src/menus/view_menu.cpp:55
+#: ../src/menus/view_menu.cpp:56
 msgctxt "Menu|"
 msgid "7th Tab"
 msgstr ""
 
-#: ../src/menus/view_menu.cpp:56
+#: ../src/menus/view_menu.cpp:57
 msgctxt "Menu|"
 msgid "8th Tab"
 msgstr ""
 
-#: ../src/menus/view_menu.cpp:57
+#: ../src/menus/view_menu.cpp:58
 msgctxt "Menu|"
 msgid "9th Tab"
 msgstr ""
 
-#: ../src/menus/view_menu.cpp:59
+#: ../src/menus/view_menu.cpp:60
 msgctxt "Menu|"
 msgid "First Tab"
 msgstr ""
 
-#: ../src/menus/view_menu.cpp:60
+#: ../src/menus/view_menu.cpp:61
 msgctxt "Menu|"
 msgid "Last Tab"
 msgstr ""
 
-#: ../src/menus/view_menu.cpp:61
+#: ../src/menus/view_menu.cpp:62
 msgctxt "Menu|"
 msgid "Next Tab"
 msgstr ""
 
-#: ../src/menus/view_menu.cpp:62
+#: ../src/menus/view_menu.cpp:63
 msgctxt "Menu|"
 msgid "Previous Tab"
 msgstr ""
 
-#: ../src/menus/view_menu.cpp:64
+#: ../src/menus/view_menu.cpp:65
 msgctxt "Menu|"
 msgid "Move to Start"
 msgstr ""
 
-#: ../src/menus/view_menu.cpp:65
+#: ../src/menus/view_menu.cpp:66
 msgctxt "Menu|"
 msgid "Move to End"
 msgstr ""
 
-#: ../src/menus/view_menu.cpp:66
+#: ../src/menus/view_menu.cpp:67
 msgctxt "Menu|"
 msgid "Move Tab Forward"
 msgstr ""
 
-#: ../src/menus/view_menu.cpp:67
+#: ../src/menus/view_menu.cpp:68
 msgctxt "Menu|"
 msgid "Move Tab Backward"
 msgstr ""
 
-#: ../src/menus/view_menu.cpp:69
+#: ../src/menus/view_menu.cpp:70
 msgctxt "Menu|"
 msgid "Apply Color 1"
 msgstr ""
 
-#: ../src/menus/view_menu.cpp:70
+#: ../src/menus/view_menu.cpp:71
 msgctxt "Menu|"
 msgid "Apply Color 2"
 msgstr ""
 
-#: ../src/menus/view_menu.cpp:71
+#: ../src/menus/view_menu.cpp:72
 msgctxt "Menu|"
 msgid "Apply Color 3"
 msgstr ""
 
-#: ../src/menus/view_menu.cpp:72
+#: ../src/menus/view_menu.cpp:73
 msgctxt "Menu|"
 msgid "Apply Color 4"
 msgstr ""
 
-#: ../src/menus/view_menu.cpp:73
+#: ../src/menus/view_menu.cpp:74
 msgctxt "Menu|"
 msgid "Apply Color 5"
 msgstr ""
 
-#: ../src/menus/view_menu.cpp:74
+#: ../src/menus/view_menu.cpp:75
 msgctxt "Menu|"
 msgid "Remove Color"
 msgstr ""
 
-#: ../src/menus/view_menu.cpp:75
+#: ../src/menus/view_menu.cpp:76
 msgctxt "Menu|"
 msgid "&Word wrap"
 msgstr ""
 
-#: ../src/menus/view_menu.cpp:76
+#: ../src/menus/view_menu.cpp:77
 msgctxt "Menu|"
 msgid "Focus on &Another View"
 msgstr ""
 
-#: ../src/menus/view_menu.cpp:77
+#: ../src/menus/view_menu.cpp:78
 msgctxt "Menu|"
 msgid "&Hide Lines"
 msgstr ""
 
-#: ../src/menus/view_menu.cpp:79
+#: ../src/menus/view_menu.cpp:80
 msgctxt "Menu|"
 msgid "Fold All"
 msgstr ""
 
-#: ../src/menus/view_menu.cpp:80
+#: ../src/menus/view_menu.cpp:81
 msgctxt "Menu|"
 msgid "Unfold All"
 msgstr ""
 
-#: ../src/menus/view_menu.cpp:81
+#: ../src/menus/view_menu.cpp:82
 msgctxt "Menu|"
 msgid "Fold Current Level"
 msgstr ""
 
-#: ../src/menus/view_menu.cpp:82
+#: ../src/menus/view_menu.cpp:83
 msgctxt "Menu|"
 msgid "Unfold Current Level"
 msgstr ""
 
-#: ../src/menus/view_menu.cpp:83
+#: ../src/menus/view_menu.cpp:84
 msgctxt "Menu|"
 msgid "Fold Level"
 msgstr ""
 
-#: ../src/menus/view_menu.cpp:84 ../src/menus/view_menu.cpp:93
+#: ../src/menus/view_menu.cpp:85 ../src/menus/view_menu.cpp:94
 msgctxt "Menu|"
 msgid "1"
 msgstr ""
 
-#: ../src/menus/view_menu.cpp:85 ../src/menus/view_menu.cpp:94
+#: ../src/menus/view_menu.cpp:86 ../src/menus/view_menu.cpp:95
 msgctxt "Menu|"
 msgid "2"
 msgstr ""
 
-#: ../src/menus/view_menu.cpp:86 ../src/menus/view_menu.cpp:95
+#: ../src/menus/view_menu.cpp:87 ../src/menus/view_menu.cpp:96
 msgctxt "Menu|"
 msgid "3"
 msgstr ""
 
-#: ../src/menus/view_menu.cpp:87 ../src/menus/view_menu.cpp:96
+#: ../src/menus/view_menu.cpp:88 ../src/menus/view_menu.cpp:97
 msgctxt "Menu|"
 msgid "4"
 msgstr ""
 
-#: ../src/menus/view_menu.cpp:88 ../src/menus/view_menu.cpp:97
+#: ../src/menus/view_menu.cpp:89 ../src/menus/view_menu.cpp:98
 msgctxt "Menu|"
 msgid "5"
 msgstr ""
 
-#: ../src/menus/view_menu.cpp:89 ../src/menus/view_menu.cpp:98
+#: ../src/menus/view_menu.cpp:90 ../src/menus/view_menu.cpp:99
 msgctxt "Menu|"
 msgid "6"
 msgstr ""
 
-#: ../src/menus/view_menu.cpp:90 ../src/menus/view_menu.cpp:99
+#: ../src/menus/view_menu.cpp:91 ../src/menus/view_menu.cpp:100
 msgctxt "Menu|"
 msgid "7"
 msgstr ""
 
-#: ../src/menus/view_menu.cpp:91 ../src/menus/view_menu.cpp:100
+#: ../src/menus/view_menu.cpp:92 ../src/menus/view_menu.cpp:101
 msgctxt "Menu|"
 msgid "8"
 msgstr ""
 
-#: ../src/menus/view_menu.cpp:92
+#: ../src/menus/view_menu.cpp:93
 msgctxt "Menu|"
 msgid "Unfold Level"
 msgstr ""
 
-#: ../src/menus/view_menu.cpp:102
+#: ../src/menus/view_menu.cpp:103
 msgctxt "Menu|"
 msgid "&Summary..."
 msgstr ""
 
-#: ../src/menus/view_menu.cpp:104
+#: ../src/menus/view_menu.cpp:105
 msgctxt "Menu|"
 msgid "Pro&ject Panels"
 msgstr ""
 
-#: ../src/menus/view_menu.cpp:105
+#: ../src/menus/view_menu.cpp:106
 msgctxt "Menu|"
 msgid "Project Panel &1"
 msgstr ""
 
-#: ../src/menus/view_menu.cpp:106
+#: ../src/menus/view_menu.cpp:107
 msgctxt "Menu|"
 msgid "Project Panel &2"
 msgstr ""
 
-#: ../src/menus/view_menu.cpp:107
+#: ../src/menus/view_menu.cpp:108
 msgctxt "Menu|"
 msgid "Project Panel &3"
 msgstr ""
 
-#: ../src/menus/view_menu.cpp:108
+#: ../src/menus/view_menu.cpp:109
 msgctxt "Menu|"
 msgid "Folder as Wor&kspace"
 msgstr ""
 
-#: ../src/menus/view_menu.cpp:109
+#: ../src/menus/view_menu.cpp:110
 msgctxt "Menu|"
 msgid "&Document Map"
 msgstr ""
 
-#: ../src/menus/view_menu.cpp:110
+#: ../src/menus/view_menu.cpp:111
 msgctxt "Menu|"
 msgid "D&ocument List"
 msgstr ""
 
-#: ../src/menus/view_menu.cpp:111
+#: ../src/menus/view_menu.cpp:112
 msgctxt "Menu|"
 msgid "Function &List"
 msgstr ""
 
-#: ../src/menus/view_menu.cpp:113
+#: ../src/menus/view_menu.cpp:114
 msgctxt "Menu|"
 msgid "Sy&nchronize Vertical Scrolling"
 msgstr ""
 
-#: ../src/menus/view_menu.cpp:114
+#: ../src/menus/view_menu.cpp:115
 msgctxt "Menu|"
 msgid "Syn&chronize Horizontal Scrolling"
 msgstr ""
 
-#: ../src/menus/view_menu.cpp:116
+#: ../src/menus/view_menu.cpp:117
 msgctxt "Menu|"
 msgid "T&ext Direction RTL"
 msgstr ""
 
-#: ../src/menus/view_menu.cpp:117
+#: ../src/menus/view_menu.cpp:118
 msgctxt "Menu|"
 msgid "Te&xt Direction LTR"
 msgstr ""
 
-#: ../src/menus/view_menu.cpp:119
+#: ../src/menus/view_menu.cpp:120
 msgctxt "Menu|"
 msgid "Monito&ring (tail -f)"
 msgstr ""
@@ -4492,114 +4492,114 @@ msgctxt "Settings|"
 msgid "Open ANSI files as UTF-8"
 msgstr ""
 
-#: ../src/settings_pages/opening_page.cpp:40
+#: ../src/settings_pages/opening_page.cpp:41
 msgctxt "Settings|"
 msgid "Opening and saving"
 msgstr ""
 
-#: ../src/settings_pages/opening_page.cpp:43
+#: ../src/settings_pages/opening_page.cpp:44
 msgctxt "Settings|"
 msgid "Open and Save start in"
 msgstr ""
 
-#: ../src/settings_pages/opening_page.cpp:44
+#: ../src/settings_pages/opening_page.cpp:45
 msgctxt "Settings|"
 msgid "The folder of the current file"
 msgstr ""
 
-#: ../src/settings_pages/opening_page.cpp:44
+#: ../src/settings_pages/opening_page.cpp:45
 msgctxt "Settings|"
 msgid "The last used folder"
 msgstr ""
 
-#: ../src/settings_pages/opening_page.cpp:45
-#: ../src/settings_pages/opening_page.cpp:120
+#: ../src/settings_pages/opening_page.cpp:46
+#: ../src/settings_pages/opening_page.cpp:122
 msgctxt "Settings|"
 msgid "This folder:"
 msgstr ""
 
-#: ../src/settings_pages/opening_page.cpp:47
+#: ../src/settings_pages/opening_page.cpp:48
 #: ../src/settings_pages/startup_page.cpp:59
 msgctxt "Settings|"
 msgid "Browse..."
 msgstr ""
 
-#: ../src/settings_pages/opening_page.cpp:48
+#: ../src/settings_pages/opening_page.cpp:49
 msgctxt "Settings|"
 msgid "Dropping a folder"
 msgstr ""
 
-#: ../src/settings_pages/opening_page.cpp:49
+#: ../src/settings_pages/opening_page.cpp:50
 msgctxt "Settings|"
 msgid "Opens its files"
 msgstr ""
 
-#: ../src/settings_pages/opening_page.cpp:50
+#: ../src/settings_pages/opening_page.cpp:51
 msgctxt "Settings|"
 msgid "Changed by another program"
 msgstr ""
 
-#: ../src/settings_pages/opening_page.cpp:51
+#: ../src/settings_pages/opening_page.cpp:52
 msgctxt "Settings|"
 msgid "Watch the current file"
 msgstr ""
 
-#: ../src/settings_pages/opening_page.cpp:51
+#: ../src/settings_pages/opening_page.cpp:52
 msgctxt "Settings|"
 msgid "Watch all open files"
 msgstr ""
 
-#: ../src/settings_pages/opening_page.cpp:52
+#: ../src/settings_pages/opening_page.cpp:53
 msgctxt "Settings|"
 msgid "Don't watch"
 msgstr ""
 
-#: ../src/settings_pages/opening_page.cpp:53
+#: ../src/settings_pages/opening_page.cpp:54
 msgctxt "Settings|"
 msgid "Reload without asking"
 msgstr ""
 
-#: ../src/settings_pages/opening_page.cpp:54
+#: ../src/settings_pages/opening_page.cpp:55
 msgctxt "Settings|"
 msgid "Go to the last line after it"
 msgstr ""
 
-#: ../src/settings_pages/opening_page.cpp:55
+#: ../src/settings_pages/opening_page.cpp:56
 msgctxt "Settings|"
 msgid "Encoding"
 msgstr ""
 
-#: ../src/settings_pages/opening_page.cpp:56
+#: ../src/settings_pages/opening_page.cpp:57
 msgctxt "Settings|"
 msgid "Detect the encoding"
 msgstr ""
 
-#: ../src/settings_pages/opening_page.cpp:57
+#: ../src/settings_pages/opening_page.cpp:58
 msgctxt "Settings|"
 msgid "Save As"
 msgstr ""
 
-#: ../src/settings_pages/opening_page.cpp:58
+#: ../src/settings_pages/opening_page.cpp:59
 msgctxt "Settings|"
 msgid "Save As starts with All types"
 msgstr ""
 
-#: ../src/settings_pages/opening_page.cpp:59
+#: ../src/settings_pages/opening_page.cpp:60
 msgctxt "Settings|"
 msgid "Save All"
 msgstr ""
 
-#: ../src/settings_pages/opening_page.cpp:60
+#: ../src/settings_pages/opening_page.cpp:61
 msgctxt "Settings|"
 msgid "Ask before Save All"
 msgstr ""
 
-#: ../src/settings_pages/opening_page.cpp:61
+#: ../src/settings_pages/opening_page.cpp:62
 msgctxt "Settings|"
 msgid "Sessions and workspaces"
 msgstr ""
 
-#: ../src/settings_pages/opening_page.cpp:63
+#: ../src/settings_pages/opening_page.cpp:64
 msgctxt "Settings|"
 msgid "Extension of session files:"
 msgstr ""
@@ -4609,7 +4609,7 @@ msgctxt "Settings|"
 msgid "Extension of workspace files:"
 msgstr ""
 
-#: ../src/settings_pages/opening_page.cpp:65
+#: ../src/settings_pages/opening_page.cpp:66
 msgctxt "Settings|"
 msgid "Follow symbolic links in Folder as Workspace"
 msgstr ""
@@ -10617,17 +10617,17 @@ msgctxt "chrono_text::CustomTextDialog|"
 msgid "no key"
 msgstr ""
 
-#: ../src/panels/dock_panel.cpp:152
+#: ../src/panels/dock_panel.cpp:154
 msgctxt "chrono_text::DockPanel|"
 msgid "Put it back"
 msgstr ""
 
-#: ../src/panels/dock_panel.cpp:152
+#: ../src/panels/dock_panel.cpp:154
 msgctxt "chrono_text::DockPanel|"
 msgid "Pull it loose"
 msgstr ""
 
-#: ../src/panels/dock_panel.cpp:153
+#: ../src/panels/dock_panel.cpp:155
 msgctxt "chrono_text::DockPanel|"
 msgid "Close"
 msgstr ""
@@ -10687,18 +10687,18 @@ msgid "Name"
 msgstr ""
 
 #: ../src/document_list/document_list.cpp:119
-#: ../src/document_list/document_list.cpp:364
+#: ../src/document_list/document_list.cpp:365
 msgctxt "chrono_text::DocumentList|"
 msgid "Ext."
 msgstr ""
 
 #: ../src/document_list/document_list.cpp:119
-#: ../src/document_list/document_list.cpp:365
+#: ../src/document_list/document_list.cpp:366
 msgctxt "chrono_text::DocumentList|"
 msgid "Path"
 msgstr ""
 
-#: ../src/document_list/document_list.cpp:367
+#: ../src/document_list/document_list.cpp:368
 msgctxt "chrono_text::DocumentList|"
 msgid "Group by View"
 msgstr ""
@@ -10708,7 +10708,7 @@ msgctxt "chrono_text::DocumentListPanel|"
 msgid "Document List"
 msgstr ""
 
-#: ../src/document_map/document_map.cpp:129
+#: ../src/document_map/document_map.cpp:130
 msgctxt "chrono_text::DocumentMap|"
 msgid "The map is empty: the lines of this file are so long that drawing it would slow down typing."
 msgstr ""
@@ -11144,138 +11144,138 @@ msgctxt "chrono_text::FindWindow|"
 msgid "Replace &in Files"
 msgstr ""
 
-#: ../src/search/finder.cpp:95
+#: ../src/search/finder.cpp:96
 msgctxt "chrono_text::Finder|"
 msgid "Count: This regular expression takes too long. The search was stopped."
 msgstr ""
 
-#: ../src/search/finder.cpp:147
+#: ../src/search/finder.cpp:148
 #, qt-format
 msgctxt "chrono_text::Finder|"
 msgid "The text is too long: only the first %1 characters were kept."
 msgstr ""
 
-#: ../src/search/finder.cpp:270
+#: ../src/search/finder.cpp:277
 msgctxt "chrono_text::Finder|"
 msgid "Find Previous"
 msgstr ""
 
-#: ../src/search/finder.cpp:271
+#: ../src/search/finder.cpp:278
 msgctxt "chrono_text::Finder|"
 msgid "Searching backward isn't possible with a regular expression, because the results could be wrong."
 msgstr ""
 
-#: ../src/search/finder.cpp:330
+#: ../src/search/finder.cpp:337
 msgctxt "chrono_text::Finder|"
 msgid "Find: This regular expression takes too long. The search was stopped."
 msgstr ""
 
-#: ../src/search/finder.cpp:334
+#: ../src/search/finder.cpp:341
 #, qt-format
 msgctxt "chrono_text::Finder|"
 msgid "Find: Can't find the text \"%1\""
 msgstr ""
 
-#: ../src/search/finder.cpp:339
+#: ../src/search/finder.cpp:346
 msgctxt "chrono_text::Finder|"
 msgid "Find: Reached document beginning, first occurrence from the bottom found."
 msgstr ""
 
-#: ../src/search/finder.cpp:340
+#: ../src/search/finder.cpp:347
 msgctxt "chrono_text::Finder|"
 msgid "Find: Reached document end, first occurrence from the top found."
 msgstr ""
 
-#: ../src/search/finder.cpp:354
+#: ../src/search/finder.cpp:361
 msgctxt "chrono_text::Finder|"
 msgid "zero length match"
 msgstr ""
 
-#: ../src/search/finder.cpp:372
+#: ../src/search/finder.cpp:379
 msgctxt "chrono_text::Finder|"
 msgid "Find: Invalid regular expression"
 msgstr ""
 
-#: ../src/search/finder.cpp:405
+#: ../src/search/finder.cpp:412
 msgctxt "chrono_text::Finder|"
 msgid "Match case is on."
 msgstr ""
 
-#: ../src/search/finder.cpp:407
+#: ../src/search/finder.cpp:414
 msgctxt "chrono_text::Finder|"
 msgid "Match whole word only is on."
 msgstr ""
 
-#: ../src/search/finder.cpp:409
+#: ../src/search/finder.cpp:416
 msgctxt "chrono_text::Finder|"
 msgid "Wrap around is off."
 msgstr ""
 
-#: ../src/search/finder.cpp:412
+#: ../src/search/finder.cpp:419
 msgctxt "chrono_text::Finder|"
 msgid "This may be the reason:"
 msgstr ""
 
-#: ../src/search/finder.cpp:432
+#: ../src/search/finder.cpp:439
 msgctxt "chrono_text::Finder|"
 msgid "Count: counting..."
 msgstr ""
 
-#: ../src/search/finder.cpp:481
+#: ../src/search/finder.cpp:488
 msgctxt "chrono_text::Finder|"
 msgid "Find All: searching..."
 msgstr ""
 
-#: ../src/search/finder.cpp:494
+#: ../src/search/finder.cpp:501
 msgctxt "chrono_text::Finder|"
 msgid "Find All: This regular expression takes too long. The search was stopped."
 msgstr ""
 
-#: ../src/search/finder.cpp:498
+#: ../src/search/finder.cpp:505
 #, qt-format
 msgctxt "chrono_text::Finder|"
 msgid "Find All: %1"
 msgstr ""
 
-#: ../src/search/finder.cpp:533
+#: ../src/search/finder.cpp:540
 msgctxt "chrono_text::Finder|"
 msgid "Count: 1 match in selected text"
 msgstr ""
 
-#: ../src/search/finder.cpp:533
+#: ../src/search/finder.cpp:540
 #, qt-format
 msgctxt "chrono_text::Finder|"
 msgid "Count: %1 matches in selected text"
 msgstr ""
 
-#: ../src/search/finder.cpp:536
+#: ../src/search/finder.cpp:543
 msgctxt "chrono_text::Finder|"
 msgid "Count: 1 match in entire file"
 msgstr ""
 
-#: ../src/search/finder.cpp:536
+#: ../src/search/finder.cpp:543
 #, qt-format
 msgctxt "chrono_text::Finder|"
 msgid "Count: %1 matches in entire file"
 msgstr ""
 
-#: ../src/search/finder.cpp:539
+#: ../src/search/finder.cpp:546
 msgctxt "chrono_text::Finder|"
 msgid "Count: 1 match from caret to end-of-file"
 msgstr ""
 
-#: ../src/search/finder.cpp:539
+#: ../src/search/finder.cpp:546
 #, qt-format
 msgctxt "chrono_text::Finder|"
 msgid "Count: %1 matches from caret to end-of-file"
 msgstr ""
 
-#: ../src/search/finder.cpp:542
+#: ../src/search/finder.cpp:549
 msgctxt "chrono_text::Finder|"
 msgid "Count: 1 match from start-of-file to caret"
 msgstr ""
 
-#: ../src/search/finder.cpp:542
+#: ../src/search/finder.cpp:549
 #, qt-format
 msgctxt "chrono_text::Finder|"
 msgid "Count: %1 matches from start-of-file to caret"
@@ -12103,4 +12103,108 @@ msgstr ""
 #: ../src/view/window_modes.cpp:253
 msgctxt "chrono_text::WindowModes|"
 msgid "Back to the window (Esc)"
+msgstr ""
+
+#: ../src/workspace/workspace_panel.cpp:56
+msgctxt "chrono_text::WorkspacePanel|"
+msgid "Choose a folder"
+msgstr ""
+
+#: ../src/workspace/workspace_panel.cpp:96
+#: ../src/workspace/workspace_panel.cpp:162
+#: ../src/workspace/workspace_panel.cpp:183
+msgctxt "chrono_text::WorkspacePanel|"
+msgid "Folder as Workspace"
+msgstr ""
+
+#: ../src/workspace/workspace_panel.cpp:97
+msgctxt "chrono_text::WorkspacePanel|"
+msgid "Unfold all"
+msgstr ""
+
+#: ../src/workspace/workspace_panel.cpp:98
+msgctxt "chrono_text::WorkspacePanel|"
+msgid "Fold all"
+msgstr ""
+
+#: ../src/workspace/workspace_panel.cpp:99
+msgctxt "chrono_text::WorkspacePanel|"
+msgid "Locate the current file"
+msgstr ""
+
+#: ../src/workspace/workspace_panel.cpp:109
+#, qt-format
+msgctxt "chrono_text::WorkspacePanel|"
+msgid "Unfold all stopped at %1 folders."
+msgstr ""
+
+#: ../src/workspace/workspace_panel.cpp:163
+#, qt-format
+msgctxt "chrono_text::WorkspacePanel|"
+msgid "\"%1\" can't be added: it contains \"%2\", which is in the panel already. Remove that one first."
+msgstr ""
+
+#: ../src/workspace/workspace_panel.cpp:184
+#, qt-format
+msgctxt "chrono_text::WorkspacePanel|"
+msgid "\"%1\" can't be opened."
+msgstr ""
+
+#: ../src/workspace/workspace_panel.cpp:193
+#: ../src/workspace/workspace_panel.cpp:250
+msgctxt "chrono_text::WorkspacePanel|"
+msgid "Open in Default Program"
+msgstr ""
+
+#: ../src/workspace/workspace_panel.cpp:194
+#, qt-format
+msgctxt "chrono_text::WorkspacePanel|"
+msgid ""
+"\"%1\" is a program: opening it can start it.\n"
+"Open it?"
+msgstr ""
+
+#: ../src/workspace/workspace_panel.cpp:224
+msgctxt "chrono_text::WorkspacePanel|"
+msgid "Add..."
+msgstr ""
+
+#: ../src/workspace/workspace_panel.cpp:225
+msgctxt "chrono_text::WorkspacePanel|"
+msgid "Remove All"
+msgstr ""
+
+#: ../src/workspace/workspace_panel.cpp:233
+msgctxt "chrono_text::WorkspacePanel|"
+msgid "Remove"
+msgstr ""
+
+#: ../src/workspace/workspace_panel.cpp:244
+msgctxt "chrono_text::WorkspacePanel|"
+msgid "Open"
+msgstr ""
+
+#: ../src/workspace/workspace_panel.cpp:247
+msgctxt "chrono_text::WorkspacePanel|"
+msgid "Copy Path"
+msgstr ""
+
+#: ../src/workspace/workspace_panel.cpp:249
+msgctxt "chrono_text::WorkspacePanel|"
+msgid "Copy File Name"
+msgstr ""
+
+#: ../src/workspace/workspace_panel.cpp:252
+msgctxt "chrono_text::WorkspacePanel|"
+msgid "Find in Files..."
+msgstr ""
+
+#: ../src/workspace/workspace_panel.cpp:255
+msgctxt "chrono_text::WorkspacePanel|"
+msgid "Open in File Manager"
+msgstr ""
+
+#: ../src/workspace/workspace_panel.cpp:256
+msgctxt "chrono_text::WorkspacePanel|"
+msgid "Open in Terminal"
 msgstr ""

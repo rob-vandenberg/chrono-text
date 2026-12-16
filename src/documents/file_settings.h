@@ -22,9 +22,10 @@
 class QSettings;
 
 // --- Version ------------------------------------------------------------
-// file_settings.h 0.1.57
+// file_settings.h 0.2.85
 
 // --- Version history ----------------------------------------------------
+// v0.2.85: Links to folders in Folder as Workspace
 // v0.1.57: Append extension
 // v0.1.55: Initial release
 
@@ -56,6 +57,7 @@ struct FileSettings {
     bool goesToLastLine = false;
     bool detectsCharacterSet = true;
     bool asksBeforeSaveAll = true;
+    bool followsWorkspaceLinks = false;
     bool appendsExtension = true;  // of the language type Save As starts with; off: it starts with All types
     // New files
     LineEnding lineEnding = LineEnding::Unix;
