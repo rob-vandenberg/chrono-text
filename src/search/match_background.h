@@ -22,12 +22,14 @@
 #include <QColor>
 #include <QObject>
 #include <QPointer>
+#include <QString>
 #include <QTimer>
 
 // --- Version ------------------------------------------------------------
-// match_background.h 0.2.69
+// match_background.h 0.2.71
 
 // --- Version history ----------------------------------------------------
+// v0.2.71: The same word elsewhere, matching tags and links
 // v0.2.69: The bar of Incremental Search has its own
 // v0.1.50: Regular expressions
 // v0.1.45: Initial release
@@ -45,14 +47,17 @@ class MatchBackground : public QObject
 
 public:
     // Two at the same time need an indicator each.
-    MatchBackground(DocumentTabs *tabs, TextStyler *styler, QObject *parent = nullptr, int ownIndicator = indicator);
+    MatchBackground(DocumentTabs *tabs, TextStyler *styler, QObject *parent = nullptr, int ownIndicator = indicator,
+                    const QString &themePart = QStringLiteral("Find matches highlight all"));
     ~MatchBackground() override;
 
     // What to show; an empty query shows nothing.
     void show(const text_search::Query &query);
 
     // The theme's own colour for matches; when that is the colour of the background, that of the text.
-    static QColor colourIn(const TextStyler &styler);
+    static QColor colourIn(const TextStyler &styler, const QString &themePart = QStringLiteral("Find matches highlight all"));
+    // The same for a part of the theme that colours the letters.
+    static QColor textColourIn(const TextStyler &styler, const QString &themePart);
 
     static constexpr int indicator = 28;  // the number the themes give this colour
     static constexpr int incrementalIndicator = 20;  // one that no theme names
@@ -63,7 +68,6 @@ protected:
 private:
     void follow(ScintillaEditBase *area);
     void update();
-    std::vector<text_search::Range> partsInView() const;
     std::vector<text_search::Range> matchesInView() const;
     std::vector<text_search::Range> expressionsInView() const;
     void clear();
@@ -75,6 +79,7 @@ private:
     std::vector<text_search::Range> m_shown;
     QTimer m_soon;
     int m_indicator;
+    QString m_themePart;
 };
 
 } // namespace chrono_text

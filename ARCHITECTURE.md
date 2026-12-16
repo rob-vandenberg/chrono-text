@@ -250,3 +250,7 @@ C++20, Qt 6 Widgets, built with CMake.
     the commands that remove lines clear the bookmarks first.
 89. `changed_lines` uses the change history of Scintilla, which can only begin when there is nothing to undo: `Document` begins it when a text is read. Its markers are always on, because the
     commands find the lines by them; `MarginMarks` makes them invisible when the margin is off, or they would color the whole line.
+90. `src/highlights/` holds what lights up by itself; `TextHighlights` is the one the window and Settings use. `SameWord` gives a search to a `MatchBackground` of its own; `MatchingTags` and
+    `TextLinks` are each a `ViewHighlight`, which follows the current tab and calls them 100 ms after the last change. Finding is apart from showing: `tag_finder` and `link_finder` know
+    only bytes.
+91. `tag_finder` reads from the start of the text and not from the colors of the lexer, because those are made only for the part in view. It stops after 50 ms.

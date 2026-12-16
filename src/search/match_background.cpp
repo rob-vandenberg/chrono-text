@@ -18,6 +18,7 @@
 #include "search/match_background.h"
 
 #include "search/regular_expression.h"
+#include "search/text_in_view.h"
 
 #include "documents/document.h"
 #include "documents/document_tabs.h"
@@ -30,11 +31,13 @@
 
 #include <algorithm>
 #include <cstdlib>
+#include <optional>
 
 // --- Version ------------------------------------------------------------
-// match_background.cpp 0.2.69
+// match_background.cpp 0.2.71
 
 // --- Version history ----------------------------------------------------
+// v0.2.71: The same word elsewhere, matching tags and links
 // v0.2.69: The bar of Incremental Search has its own
 // v0.1.50: Regular expressions
 // v0.1.45: Initial release
@@ -48,7 +51,6 @@ using text_search::Range;
 
 constexpr int shortly = 100;           // milliseconds after the last change
 constexpr int transparency = 100;      // of 255: the text stays readable on every colour
-constexpr Position longLine = 4096;    // bytes: of a longer line only the part in view is searched
 
 // Whether two colours can't be told apart under the transparency above.
 bool isAlike(const QColor &left, const QColor &right)
@@ -58,13 +60,23 @@ bool isAlike(const QColor &left, const QColor &right)
            < smallestDifference;
 }
 
+// The colour, or that of the text when it can't be seen on the background.
+QColor visible(const TextStyler &styler, const std::optional<QColor> &colour)
+{
+    const ThemeStyle *text = styler.theme().global(QStringLiteral("Default Style"));
+    const QColor background = text != nullptr && text->background ? *text->background : QColor(Qt::white);
+    const QColor foreground = text != nullptr && text->foreground ? *text->foreground : QColor(Qt::black);
+    return !colour || isAlike(*colour, background) ? foreground : *colour;
+}
+
 } // namespace
 
-MatchBackground::MatchBackground(DocumentTabs *tabs, TextStyler *styler, QObject *parent, int ownIndicator)
+MatchBackground::MatchBackground(DocumentTabs *tabs, TextStyler *styler, QObject *parent, int ownIndicator, const QString &themePart)
     : QObject(parent)
     , m_tabs(tabs)
     , m_styler(styler)
     , m_indicator(ownIndicator)
+    , m_themePart(themePart)
 {
     m_soon.setSingleShot(true);
     m_soon.setInterval(shortly);
@@ -89,15 +101,16 @@ void MatchBackground::show(const text_search::Query &query)
     follow(m_query.isEmpty() || m_tabs->current() == nullptr ? nullptr : m_tabs->current()->textArea());
 }
 
-QColor MatchBackground::colourIn(const TextStyler &styler)
+QColor MatchBackground::colourIn(const TextStyler &styler, const QString &themePart)
 {
-    const ThemeStyle *text = styler.theme().global(QStringLiteral("Default Style"));
-    const QColor background = text != nullptr && text->background ? *text->background : QColor(Qt::white);
-    const QColor foreground = text != nullptr && text->foreground ? *text->foreground : QColor(Qt::black);
-    const ThemeStyle *match = styler.theme().global(QStringLiteral("Find matches highlight all"));
-    if (match == nullptr || !match->background || isAlike(*match->background, background))
-        return foreground;
-    return *match->background;
+    const ThemeStyle *part = styler.theme().global(themePart);
+    return visible(styler, part == nullptr ? std::nullopt : part->background);
+}
+
+QColor MatchBackground::textColourIn(const TextStyler &styler, const QString &themePart)
+{
+    const ThemeStyle *part = styler.theme().global(themePart);
+    return visible(styler, part == nullptr ? std::nullopt : part->foreground);
 }
 
 void MatchBackground::follow(ScintillaEditBase *area)
@@ -146,7 +159,7 @@ void MatchBackground::update()
 {
     if (m_area == nullptr)
         return;
-    const QColor colour = colourIn(*m_styler);
+    const QColor colour = colourIn(*m_styler, m_themePart);
     const Scintilla::sptr_t wanted = colour.red() | (colour.green() << 8) | (colour.blue() << 16);
     if (m_area->send(SCI_INDICGETFORE, m_indicator) != wanted || m_area->send(SCI_INDICGETSTYLE, m_indicator) != INDIC_FULLBOX) {
         m_area->send(SCI_INDICSETSTYLE, m_indicator, INDIC_FULLBOX);
@@ -179,7 +192,7 @@ std::vector<Range> MatchBackground::expressionsInView() const
     constexpr Position around = 1 << 14;
     text_search::Manner manner{.until = QDeadlineTimer(50)};
     try {
-        for (const Range &part : partsInView()) {
+        for (const Range &part : text_search::partsInView(m_area)) {
             Position start = std::max<Position>(part.start - around, 0);
             const Position lineStart = ask(SCI_POSITIONFROMLINE, ask(SCI_LINEFROMPOSITION, start));
             start = start - lineStart <= around ? lineStart : ask(SCI_POSITIONBEFORE, start + 1);
@@ -204,42 +217,6 @@ std::vector<Range> MatchBackground::expressionsInView() const
     return matches;
 }
 
-std::vector<Range> MatchBackground::partsInView() const
-{
-    const auto ask = [this](unsigned int message, Position first = 0, Position second = 0) {
-        return m_area->send(message, static_cast<Scintilla::uptr_t>(first), second);
-    };
-    // The parts of the text in view, from the top down: whole lines, joined when they follow each other.
-    std::vector<Range> parts;
-    const Position firstRow = ask(SCI_GETFIRSTVISIBLELINE);
-    const Position rows = ask(SCI_LINESONSCREEN) + 1;
-    const Position height = std::max<Position>(ask(SCI_TEXTHEIGHT), 1);
-    const Position lineCount = ask(SCI_GETLINECOUNT);
-    Position lastLine = -1;
-    for (Position row = 0; row < rows; ++row) {
-        const Position line = ask(SCI_DOCLINEFROMVISIBLE, firstRow + row);
-        if (line >= lineCount)
-            break;
-        Range part{ask(SCI_POSITIONFROMLINE, line), ask(SCI_GETLINEENDPOSITION, line)};
-        const bool isLong = part.end - part.start > longLine;
-        if (line == lastLine && !isLong)
-            continue;
-        if (isLong) {
-            const Position y = row * height;
-            const Range seen{ask(SCI_POSITIONFROMPOINT, 0, y), ask(SCI_POSITIONFROMPOINT, m_area->viewport()->width(), y)};
-            part = {std::max(part.start, seen.start), std::min(part.end, seen.end + 1)};
-        } else if (line + 1 < lineCount) {
-            part.end = ask(SCI_POSITIONFROMLINE, line + 1);  // the line ending can belong to a match
-        }
-        lastLine = line;
-        if (!parts.empty() && part.start <= parts.back().end)
-            parts.back().end = std::max(parts.back().end, part.end);
-        else
-            parts.push_back(part);
-    }
-    return parts;
-}
-
 std::vector<Range> MatchBackground::matchesInView() const
 {
     if (m_query.expression != nullptr)
@@ -248,7 +225,7 @@ std::vector<Range> MatchBackground::matchesInView() const
     const Position length = m_area->send(SCI_GETLENGTH);
     std::vector<Range> matches;
     Position searched = 0;
-    for (const Range &part : partsInView()) {
+    for (const Range &part : text_search::partsInView(m_area)) {
         // A match can start before the part, and go on behind it.
         Position from = std::max(part.start - m_query.longestMatch(), searched);
         const Position to = std::min(part.end + m_query.longestMatch(), length);

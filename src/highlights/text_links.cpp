@@ -1,0 +1,195 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+//
+// Chrono Text, a text editor for Linux.
+// Copyright (C) 2026 Rob Vandenberg <RobVandenberg64@gmail.com>
+//
+// This program is free software: you can redistribute it and/or modify it
+// under the terms of the GNU Affero General Public License version 3 as
+// published by the Free Software Foundation.
+//
+// This program is distributed in the hope that it will be useful, but
+// WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU Affero
+// General Public License for more details.
+//
+// You should have received a copy of the GNU Affero General Public License
+// along with this program. If not, see <https://www.gnu.org/licenses/>.
+
+#include "highlights/text_links.h"
+
+#include "highlights/link_finder.h"
+#include "search/match_background.h"
+#include "search/text_in_view.h"
+
+#include <ScintillaEditBase.h>
+#include <Scintilla.h>
+
+#include <QDesktopServices>
+#include <QFile>
+#include <QFileInfo>
+#include <QMimeDatabase>
+
+#include <algorithm>
+#include <array>
+
+// --- Version ------------------------------------------------------------
+// text_links.cpp 0.2.71
+
+// --- Version history ----------------------------------------------------
+// v0.2.71: Initial release
+
+namespace chrono_text {
+
+namespace {
+
+using text_search::Position;
+using text_search::Range;
+
+// Whether the desktop would start this file in place of showing it.
+bool isProgram(const QFileInfo &file)
+{
+    constexpr std::array<const char *, 11> kinds{"application/x-executable", "application/x-sharedlib", "application/x-shellscript", "application/x-desktop",
+                                                "application/vnd.appimage", "application/x-java-archive", "application/x-msdownload", "application/x-ms-dos-executable",
+                                                "application/vnd.microsoft.portable-executable", "application/x-perl",
+                                                "text/x-python"};
+    const QMimeType type = QMimeDatabase().mimeTypeForFile(file);
+    if (std::any_of(kinds.begin(), kinds.end(), [&type](const char *kind) { return type.inherits(QLatin1String(kind)); }))
+        return true;
+    // On a drive of Windows every file may be started, as far as its permissions say: they count only for a file of no known kind.
+    if (!file.isExecutable())
+        return false;
+    QFile script(file.filePath());
+    return type.isDefault() || (script.open(QIODevice::ReadOnly) && script.read(2) == "#!");
+}
+
+} // namespace
+
+TextLinks::TextLinks(DocumentTabs *tabs, TextStyler *styler, std::function<void(const QString &)> showProblem, QObject *parent)
+    : ViewHighlight(tabs, styler, parent)
+    , m_showProblem(std::move(showProblem))
+    , m_opener([](const QUrl &url) { return QDesktopServices::openUrl(url); })
+{
+}
+
+void TextLinks::setRules(const HighlightRules &rules)
+{
+    m_rules = rules;
+    m_starts = link_finder::startsWith(rules.extraLinkTypes);
+    m_isStale = true;
+    soon();
+}
+
+void TextLinks::leave()
+{
+    clear();
+    disconnect(m_clicks);
+    m_connected = nullptr;
+}
+
+void TextLinks::clear()
+{
+    if (!m_shown.empty()) {
+        mark(lineIndicator, {});
+        mark(letterIndicator, {});
+    }
+    m_shown.clear();
+}
+
+void TextLinks::showLook()
+{
+    const auto number = [](const QColor &colour) { return colour.red() | (colour.green() << 8) | (colour.blue() << 16); };
+    const auto set = [this](unsigned int message, int indicator, Scintilla::sptr_t value) { area()->send(message, static_cast<Scintilla::uptr_t>(indicator), value); };
+    const Scintilla::sptr_t text = number(MatchBackground::textColourIn(styler(), QStringLiteral("Default Style")));
+    const Scintilla::sptr_t link = number(MatchBackground::textColourIn(styler(), QStringLiteral("URL hovered")));
+    const int line = m_rules.underlinesLinks ? INDIC_PLAIN : INDIC_HIDDEN;
+    const int lineUnderMouse = m_rules.boxesLinks ? INDIC_FULLBOX : line;
+    const auto is = [this](unsigned int message, int indicator, Scintilla::sptr_t value) { return area()->send(message, static_cast<Scintilla::uptr_t>(indicator)) == value; };
+    if (is(SCI_INDICGETSTYLE, lineIndicator, line) && is(SCI_INDICGETHOVERSTYLE, lineIndicator, lineUnderMouse) && is(SCI_INDICGETFORE, lineIndicator, text)
+        && is(SCI_INDICGETHOVERFORE, lineIndicator, link) && is(SCI_INDICGETHOVERSTYLE, letterIndicator, INDIC_TEXTFORE))
+        return;
+    constexpr int boxFill = 40;  // of 255
+    constexpr int boxLine = 160;
+    set(SCI_INDICSETSTYLE, lineIndicator, line);
+    set(SCI_INDICSETHOVERSTYLE, lineIndicator, lineUnderMouse);
+    set(SCI_INDICSETFORE, lineIndicator, text);
+    set(SCI_INDICSETHOVERFORE, lineIndicator, link);
+    set(SCI_INDICSETALPHA, lineIndicator, boxFill);
+    set(SCI_INDICSETOUTLINEALPHA, lineIndicator, boxLine);
+    set(SCI_INDICSETSTYLE, letterIndicator, INDIC_HIDDEN);
+    set(SCI_INDICSETHOVERSTYLE, letterIndicator, INDIC_TEXTFORE);
+    set(SCI_INDICSETFORE, letterIndicator, link);
+}
+
+void TextLinks::update()
+{
+    if (m_connected != area()) {
+        m_connected = area();
+        m_clicks = connect(area(), &ScintillaEditBase::doubleClick, this, [this](Position place) { openAt(place); });
+    }
+    showLook();
+    std::vector<Range> links = m_rules.showsLinks ? linksInView() : std::vector<Range>();
+    // Showing tells that the text area changed, which brings us here again: then nothing is left to do.
+    if (links == m_shown && !m_isStale)
+        return;
+    m_isStale = false;
+    if (links.empty() && m_shown.empty())
+        return;
+    mark(lineIndicator, links);
+    mark(letterIndicator, links);
+    m_shown = std::move(links);
+}
+
+std::vector<Range> TextLinks::linksInView() const
+{
+    constexpr Position around = 4096;  // an address can start before the view, and go on behind it
+    const auto ask = [this](unsigned int message, Position value) { return area()->send(message, static_cast<Scintilla::uptr_t>(value)); };
+    std::vector<Range> links;
+    for (const Range &part : text_search::partsInView(area())) {
+        const Position lineStart = ask(SCI_POSITIONFROMLINE, ask(SCI_LINEFROMPOSITION, part.start));
+        const Position lineEnd = std::max(part.end, ask(SCI_GETLINEENDPOSITION, ask(SCI_LINEFROMPOSITION, part.end)));
+        const Range wide{std::max(lineStart, part.start - around), std::min(lineEnd, part.end + around)};
+        const text_search::TextPart text = text_search::textIn(area(), wide);
+        const std::string_view bytes(text.bytes + (wide.start - text.part.start), static_cast<std::size_t>(wide.end - wide.start));
+        for (const Range &link : link_finder::in(bytes, m_starts)) {
+            const Range found{wide.start + link.start, wide.start + link.end};
+            // Cut off by the limit above it would be another address.
+            if (found.end <= part.start || found.start >= part.end || (found.end == wide.end && wide.end != lineEnd))
+                continue;
+            if (links.empty() || links.back().end <= found.start)
+                links.push_back(found);
+        }
+    }
+    return links;
+}
+
+void TextLinks::openAt(Position place)
+{
+    update();  // the text can have changed a moment ago
+    for (const Range &link : m_shown) {
+        if (link.start <= place && place <= link.end) {
+            // After the text area is done with the click.
+            QMetaObject::invokeMethod(this, [this, address = text_search::textOf(area(), link)] { open(address); }, Qt::QueuedConnection);
+            return;
+        }
+    }
+}
+
+QUrl TextLinks::toOpen(const QString &address)
+{
+    const QUrl url(address);
+    if (!url.isLocalFile())
+        return url;
+    const QFileInfo file(url.toLocalFile());
+    if (file.isFile() && isProgram(file))
+        return QUrl::fromLocalFile(file.absolutePath());
+    return file.exists() ? QUrl::fromLocalFile(file.absoluteFilePath()) : QUrl();
+}
+
+void TextLinks::open(const QString &address) const
+{
+    const QUrl url = toOpen(address);
+    if (!url.isValid() || !m_opener(url))
+        m_showProblem(tr("The link can't be opened: \"%1\".").arg(address));
+}
+
+} // namespace chrono_text

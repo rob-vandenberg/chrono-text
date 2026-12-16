@@ -369,3 +369,7 @@ The first part of the Search menu: Select and Find, Find (Volatile), Incremental
 ## 0.2.70 (16 December 2026)
 
 Bookmarks with their commands and margin, and the marks of changed lines in the margin or in the text.
+
+## 0.2.71 (16 December 2026)
+
+The same word elsewhere, matching tags and links light up by themselves, with their settings. Step 10 of the roadmap is done.

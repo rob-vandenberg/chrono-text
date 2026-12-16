@@ -54,9 +54,10 @@
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// preferences.cpp 0.2.69
+// preferences.cpp 0.2.71
 
 // --- Version history ----------------------------------------------------
+// v0.2.71: The same word elsewhere, matching tags and links
 // v0.2.69: The tick boxes of Incremental Search
 // v0.1.66: Export and Import of the settings
 // v0.1.64: Delete All Settings names the own keywords and extensions
@@ -208,7 +209,7 @@ void Preferences::open()
         m_window->addSection(new CLocalizationSection(
             {Group::Date, Group::Time, Group::Numbers, Group::FirstDay, Group::Measurement, Group::Temperature}, m_settings,
             [this](const CLocalization &localization) { m_mainWindow.setLocalization(localization); }));
-        addAppearancePages(*m_window, *m_mainWindow.textStyler(), m_settings);
+        addAppearancePages(*m_window, *m_mainWindow.textStyler(), *m_mainWindow.textHighlights(), m_settings);
         addEditingPages(*m_window, *m_mainWindow.textEditing(), m_settings);
         addWindowPages(*m_window, m_mainWindow, m_settings);
         addFilesPages(*m_window, m_mainWindow, m_settings);

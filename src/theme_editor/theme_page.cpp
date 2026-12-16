@@ -39,9 +39,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// theme_page.cpp 0.2.70
+// theme_page.cpp 0.2.71
 
 // --- Version history ----------------------------------------------------
+// v0.2.71: The same word elsewhere, matching tags and links
 // v0.2.70: Bookmarks and changed lines
 // v0.2.69: The tick boxes of all styles in two columns
 // v0.1.68: A dropdown of the parts in place of the list of More...
@@ -76,7 +77,8 @@ bool isUsed(const QString &name)
         QStringLiteral("Multi-selected text color"), QStringLiteral("Caret colour"), QStringLiteral("Multi-edit carets color"), QStringLiteral("Edge colour"),
         QStringLiteral("Line number margin"), QStringLiteral("Bookmark margin"), QStringLiteral("Change History margin"),
         QStringLiteral("Change History modified"), QStringLiteral("Change History revert modified"), QStringLiteral("Change History revert origin"),
-        QStringLiteral("Change History saved"), QStringLiteral("Find matches highlight all"), all_styles::overrideName};
+        QStringLiteral("Change History saved"), QStringLiteral("Find matches highlight all"), QStringLiteral("Smart Highlighting"),
+        QStringLiteral("Tags match highlighting"), QStringLiteral("Tags attribute"), QStringLiteral("URL hovered"), all_styles::overrideName};
     return used.contains(name);
 }
 

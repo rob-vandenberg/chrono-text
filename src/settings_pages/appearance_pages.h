@@ -21,16 +21,18 @@ class CSettingsWindow;
 class QSettings;
 
 // --- Version ------------------------------------------------------------
-// appearance_pages.h 0.0.40
+// appearance_pages.h 0.2.71
 
 // --- Version history ----------------------------------------------------
+// v0.2.71: The same word elsewhere, matching tags and links
 // v0.0.40: Initial release
 
 namespace chrono_text {
 
+class TextHighlights;
 class TextStyler;
 
 // Adds the section Appearance, how the text in the editor looks, with its sub-sections.
-void addAppearancePages(CSettingsWindow &window, TextStyler &styler, QSettings &settings);
+void addAppearancePages(CSettingsWindow &window, TextStyler &styler, TextHighlights &highlights, QSettings &settings);
 
 } // namespace chrono_text

@@ -28,6 +28,7 @@ class LineEndingMenu;
 class BeginEndSelect;
 class ColumnEditor;
 class TextEditing;
+class TextHighlights;
 class TextStyler;
 class Finder;
 class IncrementalSearch;
@@ -37,9 +38,10 @@ class CustomTextInserter;
 }
 
 // --- Version ------------------------------------------------------------
-// main_window.h 0.2.70
+// main_window.h 0.2.71
 
 // --- Version history ----------------------------------------------------
+// v0.2.71: The same word elsewhere, matching tags and links
 // v0.2.70: Bookmarks and changed lines
 // v0.2.69: Select and Find, Find (Volatile), Incremental Search, Go to..., brackets and characters in range
 // v0.1.66: Import and Export
@@ -94,6 +96,7 @@ public:
     chrono_text::TextStyler *textStyler() const;
     chrono_text::TextEditing *textEditing() const;
     chrono_text::Finder *finder() const;
+    chrono_text::TextHighlights *textHighlights() const { return m_highlights; }
     chrono_text::IncrementalSearch *incrementalSearch() const { return m_incremental; }
     // Find characters in range; null until it is first opened.
     chrono_text::CharacterRangeWindow *characterRangeWindow() const { return m_characterRange; }
@@ -166,6 +169,7 @@ private:
     chrono_text::IncrementalSearch *m_incremental = nullptr;
     chrono_text::CharacterRangeWindow *m_characterRange = nullptr;
     chrono_text::Finder *m_finder = nullptr;
+    chrono_text::TextHighlights *m_highlights = nullptr;
     chrono_text::CustomTexts *m_customTexts = nullptr;
     chrono_text::CustomTextInserter *m_textInserter = nullptr;
     CLocalization m_localization;

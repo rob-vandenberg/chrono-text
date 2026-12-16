@@ -1,10 +1,11 @@
 cmake_minimum_required(VERSION 3.16)
-project(chrono-text VERSION 0.2.70 LANGUAGES CXX)
+project(chrono-text VERSION 0.2.71 LANGUAGES CXX)
 
 # --- Version ------------------------------------------------------------
-# CMakeLists.txt 0.2.70
+# CMakeLists.txt 0.2.71
 
 # --- Version history ----------------------------------------------------
+# v0.2.71: The same word elsewhere, matching tags and links
 # v0.2.70: Bookmarks and changed lines
 # v0.2.69: The search commands that go to a place
 # v0.1.68: A dropdown of the parts in the Theme Editor
@@ -224,6 +225,15 @@ add_library(chrono_text_core STATIC
     src/search/incremental_bar.cpp
     src/search/incremental_search.cpp
     src/search/match_background.cpp
+    src/search/text_in_view.cpp
+    src/highlights/highlight_rules.cpp
+    src/highlights/link_finder.cpp
+    src/highlights/matching_tags.cpp
+    src/highlights/same_word.cpp
+    src/highlights/tag_finder.cpp
+    src/highlights/text_highlights.cpp
+    src/highlights/text_links.cpp
+    src/highlights/view_highlight.cpp
     src/search/match_counter.cpp
     src/search/regular_expression.cpp
     src/search/result_line.cpp
@@ -495,6 +505,12 @@ target_compile_options(test_bookmarks PRIVATE -Wall -Wextra -Wpedantic)
 target_link_libraries(test_bookmarks PRIVATE chrono_text_core Qt6::Test)
 add_test(NAME test_bookmarks COMMAND test_bookmarks)
 set_tests_properties(test_bookmarks PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+
+add_executable(test_highlights tests/test_highlights.cpp)
+target_compile_options(test_highlights PRIVATE -Wall -Wextra -Wpedantic)
+target_link_libraries(test_highlights PRIVATE chrono_text_core Qt6::Test)
+add_test(NAME test_highlights COMMAND test_highlights)
+set_tests_properties(test_highlights PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
 
 add_executable(test_text_place tests/test_text_place.cpp)
 target_compile_options(test_text_place PRIVATE -Wall -Wextra -Wpedantic)

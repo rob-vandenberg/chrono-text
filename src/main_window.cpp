@@ -1,5 +1,7 @@
 #include "main_window.h"
 
+#include "highlights/text_highlights.h"
+
 #include "c_about_box.h"
 #include "license_file.h"
 #include "menu_bar_keys.h"
@@ -62,9 +64,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// main_window.cpp 0.2.70
+// main_window.cpp 0.2.71
 
 // --- Version history ----------------------------------------------------
+// v0.2.71: The same word elsewhere, matching tags and links
 // v0.2.70: Bookmarks and changed lines
 // v0.2.69: Select and Find, Find (Volatile), Incremental Search, Go to..., brackets and characters in range
 // v0.1.66: Import and Export
@@ -189,6 +192,8 @@ MainWindow::MainWindow(QSettings *settings, const QString &backupFolder, QWidget
     m_finder = new chrono_text::Finder(m_tabs, m_styler, m_settings, showResult,
                                        {actionFor(Command::Find), actionFor(Command::FindNext), actionFor(Command::FindPrevious), actionFor(Command::Replace)}, this);
     m_finder->setLocalization(m_localization);
+    m_highlights = new chrono_text::TextHighlights(m_tabs, m_styler, chrono_text::keptHighlightRules(m_settings),
+                                                   [this] { return m_finder->options(); }, showResult, this);
     m_incremental = new chrono_text::IncrementalSearch(m_tabs, m_styler, m_settings, column, actionFor(Command::FindNext), actionFor(Command::FindPrevious), this);
     m_incremental->setLocalization(m_localization);
     m_languageMenu = new chrono_text::LanguageMenu(menuBar(), m_tabs);

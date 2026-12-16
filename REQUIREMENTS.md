@@ -378,7 +378,7 @@ to 4), and the owner's decisions.
       (none by default); or, instead, the background beyond the first of them in the edge's color. Space around the text:
       left and right 0 to 30 px (0), and a border of 0 to 30 px (2) in the window's own background. Pixels here do not
       follow the UI scaling, as the text does not. Grey: Margin marks, Folding and Distraction free.
-   5. Grey as a whole: Highlighting and Special characters. On a page that is grey as a whole Restore Defaults is grey too.
+   5. Grey as a whole: Special characters. On a page that is grey as a whole Restore Defaults is grey too.
    6. In a group with labelled fields under one another the labels stand at the left and the fields start at the same
       place, whatever the language of the program (the owner, decision 77).
    7. The mouse wheel scrolls the page; it changes a number or a list only when that has the keyboard.
@@ -641,6 +641,19 @@ to 4), and the owner's decisions.
    it; unsaved changes stay unsaved.
 6. Settings › Text area › Margins: Show bookmarks (on), Show changed lines in the margin (on), in the text (off). What isn't shown is kept, and the commands work.
 7. In a file of 200 MB typing doesn't wait for any of it.
+
+### What lights up by itself (Settings › Text area › Highlighting; description 17, version 3)
+
+1. The same word elsewhere: a word that is selected completely lights up at its other places in view. Match case (off); Whole word only (on; off: any selection within one line that
+   isn't only spaces); or the settings of Find in place of both. It goes with the selection.
+2. Matching tags: in HTML, XML, PHP, ASP and JSP the tag at the caret and its partner light up, with their attributes when that is on. A tag that closes itself lights up alone, and so
+   does one that needs no end in HTML, such as br. Without a partner nothing lights up. In HTML capitals don't count, in XML they do. Comments, PHP and ASP are skipped, unless "comment/php/asp
+   zones" is on: then the tags inside such a zone find each other. In a very large file a partner that can't be found at once isn't shown.
+3. Links: an address that starts with http, https, ftp, mailto, file or a type of the user's own is underlined (on), has the link color of the theme under the mouse, with a box around it
+   when that is on, and opens by a double click in the program of the desktop. Signs behind it that belong to the sentence are left out. A link to a file that is a program or a script
+   opens only its folder. When nothing can open a link, the status bar says so.
+4. The colors are the theme's; one that can't be seen on the background is replaced by that of the text. Only the text in view is looked at for words and links.
+5. Grey until later: "In the other view too" and "Style all occurrences".
 
 ### Replace
 

@@ -48,9 +48,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_settings_keys.cpp 0.1.66
+// test_settings_keys.cpp 0.2.71
 
 // --- Version history ----------------------------------------------------
+// v0.2.71: The page Highlighting works
 // v0.1.66: Import and Export come first in the row of buttons
 // v0.1.60: The page Edit theme is gone
 // v0.1.59: A header of the sidebar is never selected
@@ -646,7 +647,7 @@ void TestSettingsKeys::tabGoesThroughTheWindowInTheOrderOfTheScreen()
         }
         QCOMPARE(field(), m_window->searchField());
         const QWidget *page = m_window->page(section);
-        const bool isGrey = section == 6 || section == 7 || section == 11 || section == 19 || section == 21 || section == 22 || section == 25;  // nothing on the page works yet
+        const bool isGrey = section == 7 || section == 11 || section == 19 || section == 21 || section == 22 || section == 25;  // nothing on the page works yet
         QVERIFY2(page->isAncestorOf(order.first()) != isGrey, qPrintable(m_window->section(section)->title()));
         qsizetype inPage = 0;
         while (inPage < order.size() && page->isAncestorOf(order[inPage]))

@@ -612,7 +612,7 @@
 <context>
     <name>MainWindow</name>
     <message>
-        <location filename="../src/main_window.cpp" line="+666"/>
+        <location filename="../src/main_window.cpp" line="+671"/>
         <source>Clear Change History</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3532,12 +3532,12 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/settings_pages/highlighting_page.cpp" line="+31"/>
+        <location filename="../src/settings_pages/highlighting_page.cpp" line="+36"/>
         <source>Highlighting</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="+5"/>
         <source>The same word elsewhere</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3673,7 +3673,7 @@
     <message>
         <location line="+1"/>
         <location filename="../src/settings_pages/printing_page.cpp" line="+30"/>
-        <location filename="../src/theme_editor/theme_page.cpp" line="+125"/>
+        <location filename="../src/theme_editor/theme_page.cpp" line="+127"/>
         <source>Size:</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5092,7 +5092,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/settings_pages/appearance_pages.cpp" line="+41"/>
+        <location filename="../src/settings_pages/appearance_pages.cpp" line="+42"/>
         <source>Text area</source>
         <translation type="unfinished"></translation>
     </message>
@@ -11240,7 +11240,7 @@ Keep this file in editor?</source>
 <context>
     <name>chrono_text::Preferences</name>
     <message>
-        <location filename="../src/preferences.cpp" line="+142"/>
+        <location filename="../src/preferences.cpp" line="+143"/>
         <source>Imported settings</source>
         <translation type="unfinished"></translation>
     </message>
@@ -11277,6 +11277,14 @@ Keep this file in editor?</source>
     <message>
         <location filename="../src/settings_pages/startup_page.cpp" line="+16"/>
         <source>The folder can&apos;t be opened: &quot;%1&quot;.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>chrono_text::TextLinks</name>
+    <message>
+        <location filename="../src/highlights/text_links.cpp" line="+186"/>
+        <source>The link can&apos;t be opened: &quot;%1&quot;.</source>
         <translation type="unfinished"></translation>
     </message>
 </context>

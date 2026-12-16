@@ -25,9 +25,10 @@
 #include "shared/sections_window/c_settings_window.h"
 
 // --- Version ------------------------------------------------------------
-// appearance_pages.cpp 0.1.60
+// appearance_pages.cpp 0.2.71
 
 // --- Version history ----------------------------------------------------
+// v0.2.71: The same word elsewhere, matching tags and links
 // v0.1.60: Themes are changed in the Theme Editor
 // v0.1.59: The section is called Text area
 // v0.1.58: The page Styles works
@@ -36,13 +37,13 @@
 
 namespace chrono_text {
 
-void addAppearancePages(CSettingsWindow &window, TextStyler &styler, QSettings &settings)
+void addAppearancePages(CSettingsWindow &window, TextStyler &styler, TextHighlights &highlights, QSettings &settings)
 {
     const int appearance = window.addSection(new SettingsPage(QT_TRANSLATE_NOOP("Settings", "Text area")));
     window.addSection(new ColorsPage(styler, settings), appearance);
     window.addSection(new CaretPage(styler, settings), appearance);
     window.addSection(new MarginsPage(styler, settings), appearance);
-    window.addSection(new HighlightingPage, appearance);
+    window.addSection(new HighlightingPage(highlights, settings), appearance);
     window.addSection(new SpecialCharactersPage, appearance);
 }
 
