@@ -649,7 +649,7 @@ to 4), and the owner's decisions.
 
 1. Search › Find in Files... (Ctrl+Shift+F) opens the Find window on its tab Find in Files, in the same way as Find...: a selected text is taken. Find what, Replace with, Filters and Directory; the last two
    remember what was used, as many as Settings says. "..." chooses a folder, "<<" takes that of the current file. In all sub-folders (on), In hidden folders (off; those whose name starts with a dot). Match whole
-   word only, Match case and the search modes are those of Find. Buttons: Find All, Replace in Files (grey until its version comes), Close.
+   word only, Match case and the search modes are those of Find. Buttons: Find All, Replace in Files, Close.
 2. Filters: names with * and ?, separated by spaces or semicolons; capitals don't count. Empty and "*.*" are every file. "!" in front leaves files out, "!/build" the folder at the top and "!+/build" at any depth.
    A "?" shows these examples.
 3. The directory is the last one, or that of the current file with the setting, or when there is none yet. A directory that doesn't exist: the bottom line says so in red. "~" is the home folder.
@@ -660,6 +660,18 @@ to 4), and the owner's decisions.
    search; what was found goes to the list, with "(stopped)". Closing Find doesn't stop it.
 6. The results come in the list of Search results, when the search is ready. Find closes as after Find All. Who went on working in the text keeps the keyboard there. Nothing found: the bottom line of Find says so.
 7. A regular expression that takes too long in a file: that file counts as skipped, what was found in it before stays, and the search goes on. Find stays open then, and its bottom line says so in red.
+
+### Replace in Files (description 18, version 6)
+
+1. The button Replace in Files asks once, without counting first: "Replace all occurrences in: <folder>, for files: <filters>?", or "for every file?" without filters, and that files on disk are changed at once and Undo doesn't bring them back.
+   Replace, and Cancel as the default button. The files are those of Find in Files, the replacing is that of Replace All. Then the same small window shows how much was replaced, with Cancel.
+2. A file that is open in a tab: the text in the tab is replaced, as one step for Undo, and its file isn't written. The tabs come last. A tab that was closed meanwhile: its file stays as it is, and is named.
+3. Every other file: each byte outside the replaced places stays, with the encoding, the BOM, the line endings and the permissions. A file where that can't be guaranteed isn't written, and is named. It is the
+   old file or the new one, never a part: the new text is written beside it first. So a folder that takes no new files keeps its files as they are. A file without a match isn't touched, not even its date.
+4. A file that another program changed since it was read isn't written. A link stays a link, the file behind it is changed; a file found in two ways is replaced once.
+5. At the end the bottom line of Find says "Replaced 312 occurrences in 14 files.", and how many of them are open and wait to be saved. Files that couldn't be replaced are named in a message with the reason: read-only,
+   the encoding can't hold the new text or doesn't fit the bytes, changed by another program, the disk is full, not writable, too large, a regular expression that takes too long. It names 15, and the number of the others.
+6. Cancel stops between two files; what was replaced stays, and the line says how much, with "(stopped)". Tabs are not changed after Cancel.
 
 ### Bookmarks and changed lines (the Search menu; description 17, version 2)
 

@@ -25,9 +25,10 @@
 #include <map>
 
 // --- Version ------------------------------------------------------------
-// questions.cpp 0.2.70
+// questions.cpp 0.2.74
 
 // --- Version history ----------------------------------------------------
+// v0.2.74: Replace in Files
 // v0.2.70: Bookmarks and changed lines
 // v0.1.55: The answer Always Yes
 // v0.0.11: Initial release
@@ -55,6 +56,8 @@ QString buttonText(Answer answer)
         return QCoreApplication::translate("Questions", "&Always Yes");
     case Answer::Clear:
         return QCoreApplication::translate("Questions", "C&lear");
+    case Answer::Replace:
+        return QCoreApplication::translate("Questions", "&Replace");
     }
     return {};
 }
@@ -64,6 +67,7 @@ CMessageBox::ButtonRole roleOf(Answer answer)
     switch (answer) {
     case Answer::Ok:
     case Answer::Clear:
+    case Answer::Replace:
         return CMessageBox::AcceptRole;
     case Answer::Yes:
     case Answer::YesToAll:

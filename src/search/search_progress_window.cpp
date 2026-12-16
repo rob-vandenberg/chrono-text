@@ -28,9 +28,10 @@
 #include <QVBoxLayout>
 
 // --- Version ------------------------------------------------------------
-// search_progress_window.cpp 0.2.73
+// search_progress_window.cpp 0.2.74
 
 // --- Version history ----------------------------------------------------
+// v0.2.74: Replace in Files
 // v0.2.73: Initial release
 
 namespace chrono_text {
@@ -46,17 +47,17 @@ void showShortened(QLabel *label, const QString &text)
 
 } // namespace
 
-SearchProgressWindow::SearchProgressWindow(QWidget *parent)
+SearchProgressWindow::SearchProgressWindow(const QString &title, const QString &hitsLabel, QWidget *parent)
     : FixedDialog(parent)
     , m_folder(new QLabel)
     , m_file(new QLabel)
     , m_hits(new QLabel)
     , m_bar(new QProgressBar)
 {
-    setWindowTitle(tr("Find in Files"));
+    setWindowTitle(title);
     auto *grid = new QGridLayout;
     int row = 0;
-    for (const auto &[name, value] : {std::pair(tr("Folder:"), m_folder), std::pair(tr("File:"), m_file), std::pair(tr("Hits:"), m_hits)}) {
+    for (const auto &[name, value] : {std::pair(tr("Folder:"), m_folder), std::pair(tr("File:"), m_file), std::pair(hitsLabel, m_hits)}) {
         value->setTextFormat(Qt::PlainText);
         setScaledFixedWidth(value, textWidth);
         grid->addWidget(new QLabel(name), row, 0);

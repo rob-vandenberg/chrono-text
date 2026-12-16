@@ -18,19 +18,18 @@
 #pragma once
 
 #include "documents/encoding_detection.h"
-#include "search/file_walk.h"
 #include "search/search_options.h"
 #include "search/text_search.h"
+#include "search_results/files_run.h"
 
 #include <QObject>
 #include <QString>
 
-#include <memory>
-
 // --- Version ------------------------------------------------------------
-// find_in_files.h 0.2.73
+// find_in_files.h 0.2.74
 
 // --- Version history ----------------------------------------------------
+// v0.2.74: Replace in Files
 // v0.2.73: Initial release
 
 namespace chrono_text {
@@ -40,7 +39,7 @@ class ResultsPanel;
 
 // Searches the files of a folder in a thread and puts the results in the panel. What a file holds on disk is searched, and of
 // a tab with unsaved changes its text.
-class FindInFiles : public QObject
+class FindInFiles : public FilesRun
 {
     Q_OBJECT
 
@@ -52,13 +51,6 @@ public:
         bool searchesSavedFiles = false;  // never the text of a tab
         DecodeRules rules;
     };
-    struct Progress {
-        QString folder;
-        QString file;    // empty while the files are still being looked for
-        int hits = 0;
-        int done = 0;
-        int files = 0;   // 0: not known yet
-    };
     struct Summary {
         int hits = 0;
         int files = 0;     // with hits
@@ -69,25 +61,19 @@ public:
     };
 
     FindInFiles(ResultsPanel *panel, DocumentTabs *tabs, QObject *parent);
-    ~FindInFiles() override;
 
     void start(const Wanted &wanted);
-    bool isSearching() const { return m_job != nullptr; }
-    Progress progress() const;
-    // It ends soon; what was found stays.
-    void cancel();
 
 signals:
     void finished(const chrono_text::FindInFiles::Summary &summary);
 
 private:
-    struct Job;
+    struct SearchJob;
 
-    void finish();
+    void finish(Job &job) override;
 
     ResultsPanel *m_panel;
     DocumentTabs *m_tabs;
-    std::unique_ptr<Job> m_job;
 };
 
 } // namespace chrono_text

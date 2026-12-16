@@ -18,20 +18,22 @@
 #pragma once
 
 #include "documents/encoding_detection.h"
+#include "documents/file_identity.h"
 
 #include <QString>
 
 #include <atomic>
 
 // --- Version ------------------------------------------------------------
-// text_file.h 0.2.73
+// text_file.h 0.2.74
 
 // --- Version history ----------------------------------------------------
+// v0.2.74: Replace in Files
 // v0.2.73: Initial release
 
 namespace chrono_text {
 
-// A file read to be searched, not to be shown.
+// A file read to be searched, or to be changed, without showing it.
 struct TextFile {
     enum class State {
         Text,
@@ -41,6 +43,8 @@ struct TextFile {
     };
     State state = State::Skipped;
     DecodedFile content;
+    QByteArray bytes;       // as they are on disk
+    FileIdentity identity;  // from before they were read
 };
 
 // The encoding is recognized as at opening. A file with a null character in its first part is no text, unless it is UTF-16.

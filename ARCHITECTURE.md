@@ -263,3 +263,7 @@ C++20, Qt 6 Widgets, built with CMake.
 95. `FindInFiles` (`src/search_results/`) runs one thread: `walkFiles()` finds the files, `readTextFile()` reads each, `findIn()` searches it. The thread touches no tab: the texts of unsaved tabs are copied
     before it starts, and everything goes to the list at once, when it ends. The window reads its progress ten times a second, so a file never waits for the window.
 96. `FindWindow` moves its options one or two rows down on the tab Find in Files; the fields of all tabs stay in the same places.
+97. `FilesRun` is the walk through a folder in a thread; `FindInFiles` and `ReplaceInFiles` give it their job. `replaceInText()` makes the new bytes of a file piece by piece, and proves with the old texts that the
+    same pieces give the old bytes; else the file isn't written. `replaceWholeFile()` writes a new file beside the old one, compares the old one once more with what was read, by its bytes and its `FileIdentity`,
+    and only then puts the new one in its place. It never writes into the old file.
+98. `ReplaceInFiles` leaves files that are open to the Finder, which replaces in the tabs as Replace All in All Opened Documents does.

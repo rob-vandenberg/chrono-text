@@ -30,9 +30,10 @@
 #include <Scintilla.h>
 
 // --- Version ------------------------------------------------------------
-// finder_replace.cpp 0.2.69
+// finder_replace.cpp 0.2.74
 
 // --- Version history ----------------------------------------------------
+// v0.2.74: Replace in Files
 // v0.2.69: Select and Find, and Find (Volatile)
 // v0.1.57: Replacing without a question or without going on; backward with a regular expression
 // v0.1.52: Whether a text may change comes from its document
@@ -87,12 +88,13 @@ void Finder::tellRefusedReplacement(const Document *document)
                tr("The encoding of this document, %1, can't hold every character of \"Replace with\".").arg(document->encoding()));
 }
 
-text_replace::Outcome Finder::replaceAllIn(const Document *document, const text_search::Query &query, const std::vector<Range> &ranges) const
+text_replace::Outcome Finder::replaceAllIn(const Document *document, const SearchOptions &options, const text_search::Query &query,
+                                           const std::vector<Range> &ranges)
 {
     const auto canHold = [document](const QByteArray &text) { return encodings::canHold(text, document->encoding()); };
     if (query.expression != nullptr)
-        return text_replace::replaceAllMatches(document->textArea(), *query.expression, m_options.replacement, ranges, canHold);
-    const QByteArray replacement = text_search::replacementFor(m_options);
+        return text_replace::replaceAllMatches(document->textArea(), *query.expression, options.replacement, ranges, canHold);
+    const QByteArray replacement = text_search::replacementFor(options);
     if (!canHold(replacement))
         return {.isRefused = true};
     return text_replace::replaceAll(document->textArea(), query, replacement, ranges);
@@ -200,7 +202,7 @@ void Finder::replaceAll()
     try {
         constexpr Position largeFile = 1'000'000;
         const WaitCursor cursor(text->send(SCI_GETLENGTH) > largeFile || query.expression != nullptr);
-        outcome = replaceAllIn(document, query, chosenRanges(text));
+        outcome = replaceAllIn(document, m_options, query, chosenRanges(text));
     } catch (const text_search::TakesTooLong &) {
         showResult(ResultLine::Kind::Problem, tr("Replace All: This regular expression takes too long. Nothing was replaced."));
         return;
@@ -217,6 +219,23 @@ void Finder::replaceAll()
                outcome.replaced == 1 ? tr("Replace All: 1 occurrence was replaced")
                                      : tr("Replace All: %1 occurrences were replaced").arg(number(outcome.replaced)),
                outcome.replaced == 0 ? reasonNothingFound(m_options) : QString());
+}
+
+QString Finder::replaceInTab(const Document *document, const QString &name, const SearchOptions &options, const text_search::Query &query, qint64 &replaced)
+{
+    ScintillaEditBase *text = document->textArea();
+    const Position length = text->send(SCI_GETLENGTH);
+    if (!text_search::find(text, query, 0, length))
+        return {};
+    if (!mayChange(document))
+        return tr("%1: it is read-only.").arg(name);
+    const text_replace::Outcome outcome = replaceAllIn(document, options, query, {{0, length}});
+    if (outcome.isRefused)
+        return tr("%1: its encoding, %2, can't hold the new text.").arg(name, document->encoding());
+    if (outcome.isTooLarge)
+        return tr("%1: its text would become larger than 2 GB.").arg(name);
+    replaced += outcome.replaced;
+    return {};
 }
 
 void Finder::replaceInAll()
@@ -242,20 +261,8 @@ void Finder::replaceInAll()
             continue;
         }
         try {
-            ScintillaEditBase *text = document->textArea();
-            const Position length = text->send(SCI_GETLENGTH);
-            if (!text_search::find(text, query, 0, length))
-                continue;
-            if (!mayChange(document)) {
-                skipped += tr("%1: it is read-only.").arg(document->displayName());
-                continue;
-            }
-            const text_replace::Outcome outcome = replaceAllIn(document, query, {{0, length}});
-            if (outcome.isRefused)
-                skipped += tr("%1: its encoding, %2, can't hold the new text.").arg(document->displayName(), document->encoding());
-            if (outcome.isTooLarge)
-                skipped += tr("%1: its text would become larger than 2 GB.").arg(document->displayName());
-            replaced += outcome.replaced;
+            if (const QString problem = replaceInTab(document, document->displayName(), m_options, query, replaced); !problem.isEmpty())
+                skipped += problem;
         } catch (const text_search::TakesTooLong &) {
             skipped += tr("%1: the regular expression takes too long in it.").arg(document->displayName());
             isGivenUp = true;

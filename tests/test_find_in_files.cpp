@@ -59,9 +59,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_find_in_files.cpp 0.2.73
+// test_find_in_files.cpp 0.2.74
 
 // --- Version history ----------------------------------------------------
+// v0.2.74: Replace in Files
 // v0.2.73: Initial release
 
 using namespace chrono_text;
@@ -323,7 +324,7 @@ void TestFindInFiles::theTabHasItsFields()
     for (const char *name : {"findWhat", "replaceWith", "filters", "folder"})
         QVERIFY2(field<QWidget>(name)->isVisible(), name);
     QVERIFY(button("Find All")->isVisible() && button("Find All")->isDefault());
-    QVERIFY(button("Replace in Files")->isVisible() && !button("Replace in Files")->isEnabled());
+    QVERIFY(button("Replace in Files")->isVisible() && button("Replace in Files")->isEnabled());
     QVERIFY(!button("Find Next")->isVisible() && !button("Count")->isVisible() && button("Close")->isVisible());
     QStringList ticks;
     for (const QCheckBox *box : window()->findChildren<QCheckBox *>()) {

@@ -42,9 +42,10 @@
 #include <QToolTip>
 
 // --- Version ------------------------------------------------------------
-// find_window.cpp 0.2.73
+// find_window.cpp 0.2.74
 
 // --- Version history ----------------------------------------------------
+// v0.2.74: Replace in Files
 // v0.2.73: Find in Files
 // v0.2.72: The list of search results
 // v0.2.69: Select and Find
@@ -108,6 +109,7 @@ FindWindow::FindWindow(const SearchOptions &options, const WindowTransparency &t
     , m_replace(new QPushButton)
     , m_replaceAll(new QPushButton)
     , m_findInFiles(new QPushButton)
+    , m_replaceInFiles(new QPushButton)
     , m_result(new ResultLine)
     , m_scale(programScale())
 {
@@ -384,20 +386,19 @@ void FindWindow::addButtons(QGridLayout *grid)
 void FindWindow::addFileButtons(QGridLayout *grid)
 {
     // On the places of the first two of the other tabs.
-    auto *replaceInFiles = new QPushButton;
-    replaceInFiles->setEnabled(false);  // comes in a later version
     int row = 0;
-    for (QPushButton *button : {m_findInFiles, replaceInFiles}) {
+    for (QPushButton *button : {m_findInFiles, m_replaceInFiles}) {
         button->setSizePolicy(QSizePolicy::Minimum, QSizePolicy::Fixed);
         grid->addWidget(button, row++, buttonColumn, Qt::AlignTop);
         keepPlace(button);
         m_ofFiles += button;
     }
-    showTranslated(m_findInFiles, [this, replaceInFiles] {
+    showTranslated(m_findInFiles, [this] {
         m_findInFiles->setText(tr("Find &All"));
-        replaceInFiles->setText(tr("Replace &in Files"));
+        m_replaceInFiles->setText(tr("Replace &in Files"));
     });
     connect(m_findInFiles, &QPushButton::clicked, this, &FindWindow::findInFilesAsked);
+    connect(m_replaceInFiles, &QPushButton::clicked, this, &FindWindow::replaceInFilesAsked);
     keepPlace(m_findNext);
 }
 
@@ -537,9 +538,10 @@ void FindWindow::setCurrentFolder(const QString &folder)
     m_currentFolder->setEnabled(!folder.isEmpty());
 }
 
-void FindWindow::setMayFindInFiles(bool mayFind)
+void FindWindow::setMayUseFiles(bool mayUse)
 {
-    m_findInFiles->setEnabled(mayFind);
+    m_findInFiles->setEnabled(mayUse);
+    m_replaceInFiles->setEnabled(mayUse);
 }
 
 void FindWindow::setMayReplace(bool mayReplace)

@@ -23,6 +23,7 @@
 #include "search/text_replace.h"
 #include "search/text_search.h"
 #include "search_results/find_in_files.h"
+#include "search_results/replace_in_files.h"
 #include "shared/localization/c_localization.h"
 
 #include <QElapsedTimer>
@@ -40,9 +41,10 @@ class QSettings;
 class ScintillaEditBase;
 
 // --- Version ------------------------------------------------------------
-// finder.h 0.2.73
+// finder.h 0.2.74
 
 // --- Version history ----------------------------------------------------
+// v0.2.74: Replace in Files
 // v0.2.73: Find in Files
 // v0.2.72: The list of search results
 // v0.2.69: Select and Find, and Find (Volatile)
@@ -129,6 +131,12 @@ private:
     void count();
     void findAll(bool isInAllDocuments);
     void findInFiles();
+    void replaceInFiles();
+    void showReplacedInFiles(const ReplaceInFiles::Summary &summary);
+    // Where the window says; nothing, with the reason in the bottom line, when that can't be searched. `name`: of the command.
+    std::optional<FilesIn> filesWanted(const QString &name);
+    void watch(FilesRun *run, const QString &name);
+    void stopWatching();
     void showFoundInFiles(const FindInFiles::Summary &summary);
     void showFilesProgress();
     void followFolder();
@@ -143,7 +151,10 @@ private:
     bool startReplacing();
     bool refusesReplacement(const Document *document, const QByteArray &replacement);
     void tellRefusedReplacement(const Document *document);
-    text_replace::Outcome replaceAllIn(const Document *document, const text_search::Query &query, const std::vector<text_search::Range> &ranges) const;
+    static text_replace::Outcome replaceAllIn(const Document *document, const SearchOptions &options, const text_search::Query &query,
+                                              const std::vector<text_search::Range> &ranges);
+    // Replaces in a whole tab and adds to `replaced`; or gives what is wrong, for the list of what was skipped. `name`: of the tab there.
+    static QString replaceInTab(const Document *document, const QString &name, const SearchOptions &options, const text_search::Query &query, qint64 &replaced);
     void showMayReplace();
     QString number(qint64 value) const;
     void showCount(qint64 matches);
@@ -168,6 +179,9 @@ private:
     ResultsPanel *m_panel = nullptr;
     FindAll *m_findAll = nullptr;
     FindInFiles *m_findInFiles = nullptr;
+    ReplaceInFiles *m_replaceInFiles = nullptr;
+    FilesRun *m_run = nullptr;  // the one of these two that is busy
+    QString m_runName;
     SearchProgressWindow *m_progress = nullptr;
     QTimer m_progressTimer;
     QElapsedTimer m_searchedFor;

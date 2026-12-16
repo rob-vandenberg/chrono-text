@@ -23,10 +23,16 @@
 #include <QSaveFile>
 #include <QStorageInfo>
 
+#include <sys/stat.h>
+#include <unistd.h>
+
+#include <cerrno>
+
 // --- Version ------------------------------------------------------------
-// document_file.cpp 0.0.11
+// document_file.cpp 0.2.74
 
 // --- Version history ----------------------------------------------------
+// v0.2.74: Replace in Files
 // v0.0.11: Initial release
 
 namespace chrono_text {
@@ -40,6 +46,17 @@ bool readWholeFile(const QString &path, QByteArray &bytes)
     return file.error() == QFileDevice::NoError;
 }
 
+namespace {
+
+// Whatever the system called a failure, a disk without room for the text is what the user must hear.
+bool hasRoomFor(const QString &path, const QByteArray &bytes)
+{
+    const QStorageInfo storage(QFileInfo(path).absolutePath());
+    return !storage.isValid() || storage.bytesAvailable() >= bytes.size() + 1;
+}
+
+} // namespace
+
 WriteResult writeWholeFile(const QString &path, const QByteArray &bytes)
 {
     QSaveFile file(path);
@@ -48,11 +65,43 @@ WriteResult writeWholeFile(const QString &path, const QByteArray &bytes)
     if (file.open(QIODevice::WriteOnly) && file.write(bytes) == bytes.size() && file.commit())
         return WriteResult::Written;
     file.cancelWriting();
-    // Whatever the system called the failure, a disk without room for the text is what the user must hear.
-    const QStorageInfo storage(QFileInfo(path).absolutePath());
-    if (storage.isValid() && storage.bytesAvailable() < bytes.size() + 1)
-        return WriteResult::DiskFull;
-    return WriteResult::Failed;
+    return hasRoomFor(path, bytes) ? WriteResult::Failed : WriteResult::DiskFull;
+}
+
+ReplaceResult replaceWholeFile(const QString &path, const QByteArray &bytes, const TextFile &before, const std::atomic_bool &isUnwanted)
+{
+    const QFileInfo info(path);
+    if (!info.exists())
+        return ReplaceResult::Changed;
+    if (!info.isWritable())
+        return ReplaceResult::ReadOnly;
+    QSaveFile file(path);  // beside the old one, which it takes the place of when everything is written
+    const auto failed = [&] { return hasRoomFor(path, bytes) ? ReplaceResult::Failed : ReplaceResult::DiskFull; };
+    if (!file.open(QIODevice::WriteOnly))
+        return failed();
+    if (file.write(bytes) != bytes.size() || !file.flush()) {
+        const ReplaceResult result = failed();
+        file.cancelWriting();
+        return result;
+    }
+    // Somebody else's file keeps its owner where the system allows it, and its group; the permissions come last, as these can take some away.
+    if (fchown(file.handle(), before.identity.owner, before.identity.group) != 0 && fchown(file.handle(), static_cast<uid_t>(-1), before.identity.group) != 0)
+        errno = 0;
+    constexpr mode_t permissions = 07777;
+    if (fchmod(file.handle(), before.identity.mode & permissions) != 0) {
+        file.cancelWriting();
+        return ReplaceResult::Failed;
+    }
+    if (isUnwanted) {
+        file.cancelWriting();
+        return ReplaceResult::Unwanted;
+    }
+    QByteArray now;
+    if (!readWholeFile(path, now) || now != before.bytes || FileIdentity::of(path) != before.identity) {
+        file.cancelWriting();
+        return ReplaceResult::Changed;
+    }
+    return file.commit() ? ReplaceResult::Written : failed();
 }
 
 } // namespace chrono_text

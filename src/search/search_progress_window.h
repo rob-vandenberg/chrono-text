@@ -23,9 +23,10 @@ class QLabel;
 class QProgressBar;
 
 // --- Version ------------------------------------------------------------
-// search_progress_window.h 0.2.73
+// search_progress_window.h 0.2.74
 
 // --- Version history ----------------------------------------------------
+// v0.2.74: Replace in Files
 // v0.2.73: Initial release
 
 namespace chrono_text {
@@ -36,7 +37,8 @@ class SearchProgressWindow : public FixedDialog
     Q_OBJECT
 
 public:
-    explicit SearchProgressWindow(QWidget *parent);
+    // `hitsLabel`: what is counted.
+    SearchProgressWindow(const QString &title, const QString &hitsLabel, QWidget *parent);
 
     // `files` 0: their number isn't known yet. `hits` is ready to show.
     void showProgress(const QString &folder, const QString &file, const QString &hits, int done, int files);

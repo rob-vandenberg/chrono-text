@@ -20,6 +20,7 @@
 #include "documents/document.h"
 #include "documents/document_tabs.h"
 #include "search/search_progress_window.h"
+#include "search/wait_cursor.h"
 #include "search_results/results_panel.h"
 
 #include <QDir>
@@ -28,9 +29,10 @@
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// finder_files.cpp 0.2.73
+// finder_files.cpp 0.2.74
 
 // --- Version history ----------------------------------------------------
+// v0.2.74: Replace in Files
 // v0.2.73: Initial release
 
 namespace chrono_text {
@@ -42,9 +44,47 @@ void Finder::followFolder()
         m_window->setCurrentFolder(document == nullptr || document->isNew() ? QString() : QFileInfo(document->path()).absolutePath());
 }
 
+std::optional<FilesIn> Finder::filesWanted(const QString &name)
+{
+    QString folder = m_options.folder.trimmed();
+    if (folder == QLatin1String("~") || folder.startsWith(QLatin1String("~/")))
+        folder.replace(0, 1, QDir::homePath());
+    if (folder.isEmpty()) {
+        showResult(ResultLine::Kind::Problem, tr("%1: Choose the folder to search.").arg(name));
+        return std::nullopt;
+    }
+    if (!QDir::isAbsolutePath(folder) || !QFileInfo(folder).isDir()) {
+        showResult(ResultLine::Kind::Problem, tr("%1: The folder \"%2\" doesn't exist.").arg(name, folder));
+        return std::nullopt;
+    }
+    return FilesIn{QDir::cleanPath(folder), FileFilters(m_options.filters), m_options.isInSubFolders, m_options.isInHiddenFolders};
+}
+
+void Finder::watch(FilesRun *run, const QString &name)
+{
+    m_run = run;
+    m_runName = name;
+    m_window->setMayUseFiles(false);
+    m_searchedFor.start();
+    constexpr int oftenEnough = 100;  // milliseconds
+    m_progressTimer.start(oftenEnough);
+}
+
+void Finder::stopWatching()
+{
+    m_run = nullptr;
+    m_progressTimer.stop();
+    if (m_progress != nullptr) {
+        m_progress->hide();
+        m_progress->deleteLater();
+        m_progress = nullptr;
+    }
+    m_window->setMayUseFiles(true);
+}
+
 void Finder::findInFiles()
 {
-    if (m_findInFiles == nullptr || m_findInFiles->isSearching() || area() == nullptr)
+    if (m_findInFiles == nullptr || m_run != nullptr || area() == nullptr)
         return;
     if (m_options.text.isEmpty()) {
         m_window->startTyping();
@@ -57,59 +97,71 @@ void Finder::findInFiles()
     const text_search::Query query = text_search::queryFor(m_options);
     if (refusesExpression(query))
         return;
-    QString folder = m_options.folder.trimmed();
-    if (folder == QLatin1String("~") || folder.startsWith(QLatin1String("~/")))
-        folder.replace(0, 1, QDir::homePath());
-    if (folder.isEmpty()) {
-        showResult(ResultLine::Kind::Problem, tr("Find in Files: Choose the folder to search."));
+    const std::optional<FilesIn> where = filesWanted(tr("Find in Files"));
+    if (!where)
         return;
-    }
-    if (!QDir::isAbsolutePath(folder) || !QFileInfo(folder).isDir()) {
-        showResult(ResultLine::Kind::Problem, tr("Find in Files: The folder \"%1\" doesn't exist.").arg(folder));
-        return;
-    }
-    m_window->setMayFindInFiles(false);
     showResult(ResultLine::Kind::Information, tr("Find in Files: searching..."));
     m_findInFiles->start({.options = m_options,
                           .query = query,
-                          .where = {folder, FileFilters(m_options.filters), m_options.isInSubFolders, m_options.isInHiddenFolders},
+                          .where = *where,
                           .searchesSavedFiles = m_findSettings.searchesSavedFiles,
                           .rules = m_decodeRules});
-    m_searchedFor.start();
-    constexpr int oftenEnough = 100;  // milliseconds
-    m_progressTimer.start(oftenEnough);
+    watch(m_findInFiles, tr("Find in Files"));
+}
+
+void Finder::replaceInFiles()
+{
+    if (m_replaceInFiles == nullptr || m_run != nullptr || area() == nullptr || !startReplacing())
+        return;
+    rememberFiles();
+    stopSearching();
+    const text_search::Query query = text_search::queryFor(m_options);
+    if (refusesExpression(query))
+        return;
+    const QString name = tr("Replace in Files");
+    const std::optional<FilesIn> where = filesWanted(name);
+    if (!where)
+        return;
+    const QString filters = m_options.filters.trimmed();
+    const ReplaceInFiles::Wanted wanted{.options = m_options, .query = query, .where = *where, .rules = m_decodeRules};
+    const Question question{.kind = Question::Kind::Warning,
+                            .title = name,
+                            .text = (filters.isEmpty() ? tr("Replace all occurrences in: %1, for every file?").arg(where->folder)
+                                                       : tr("Replace all occurrences in: %1, for files: %2?").arg(where->folder, filters))
+                                    + QStringLiteral("\n\n") + tr("Files on disk are changed at once, and Undo doesn't bring them back."),
+                            .answers = {Answer::Replace, Answer::Cancel},
+                            .defaultAnswer = Answer::Cancel};
+    if (m_asker(m_window, question) != Answer::Replace)
+        return;
+    showResult(ResultLine::Kind::Information, tr("Replace in Files: replacing..."));
+    m_replaceInFiles->start(wanted);
+    watch(m_replaceInFiles, name);
 }
 
 void Finder::showFilesProgress()
 {
-    const FindInFiles::Progress progress = m_findInFiles->progress();
-    if (m_progress == nullptr) {
+    const FilesRun::Progress progress = m_run->progress();
+    const bool isNew = m_progress == nullptr;
+    if (isNew) {
         // A short search is over before its window could be read.
         constexpr int tooShortToShow = 300;  // milliseconds
         if (m_searchedFor.elapsed() < tooShortToShow)
             return;
-        m_progress = new SearchProgressWindow(m_mainWindow);
-        connect(m_progress, &SearchProgressWindow::cancelled, m_findInFiles, &FindInFiles::cancel);
-        m_progress->showProgress(progress.folder, progress.file, number(progress.hits), progress.done, progress.files);
+        m_progress = new SearchProgressWindow(m_runName, m_run == m_replaceInFiles ? tr("Replaced:") : tr("Hits:"), m_mainWindow);
+        connect(m_progress, &SearchProgressWindow::cancelled, m_run, &FilesRun::cancel);
         // The keyboard stays where the user is.
         m_progress->setAttribute(Qt::WA_ShowWithoutActivating, !m_window->isActiveWindow());
-        m_progress->show();
-        return;
     }
     m_progress->showProgress(progress.folder, progress.file, number(progress.hits), progress.done, progress.files);
+    if (isNew)
+        m_progress->show();
 }
 
 void Finder::showFoundInFiles(const FindInFiles::Summary &summary)
 {
-    m_progressTimer.stop();
     // Who went on working in the text meanwhile keeps the keyboard there.
     const bool isWaitedFor = m_window->isActiveWindow() || (m_progress != nullptr && m_progress->isActiveWindow());
-    if (m_progress != nullptr) {
-        m_progress->hide();
-        m_progress->deleteLater();
-        m_progress = nullptr;
-    }
-    m_window->setMayFindInFiles(true);
+    stopWatching();
     const bool staysOpen = isOpen() && (summary.hits == 0 || summary.tookTooLong || m_findSettings.staysOpenAfterFindAll);
     if (!staysOpen && isOpen())
         m_window->close();
@@ -128,6 +180,85 @@ void Finder::showFoundInFiles(const FindInFiles::Summary &summary)
     const QString reason = summary.hits == 0 ? reasonNothingFound(options) : QString();
     if (staysOpen || summary.hits == 0)
         showResult(summary.hits == 0 ? ResultLine::Kind::Problem : ResultLine::Kind::Information, tr("Find in Files: %1").arg(result), reason);
+}
+
+void Finder::showReplacedInFiles(const ReplaceInFiles::Summary &summary)
+{
+    stopWatching();
+    qint64 replaced = summary.replaced;
+    int files = summary.files;
+    int waiting = 0;  // tabs, to be saved
+    QStringList problems;
+    for (const ReplaceInFiles::NotReplaced &each : summary.notReplaced) {
+        switch (each.problem) {
+        case ReplaceInFiles::Problem::ReadOnly:
+            problems += tr("%1: it is read-only.").arg(each.path);
+            break;
+        case ReplaceInFiles::Problem::Encoding:
+            problems += tr("%1: its encoding, %2, can't hold the new text.").arg(each.path, each.encoding);
+            break;
+        case ReplaceInFiles::Problem::Bytes:
+            problems += tr("%1: it holds bytes that don't belong to its encoding, %2.").arg(each.path, each.encoding);
+            break;
+        case ReplaceInFiles::Problem::TooLarge:
+            problems += tr("%1: its text would become larger than 2 GB.").arg(each.path);
+            break;
+        case ReplaceInFiles::Problem::TooLong:
+            problems += tr("%1: the regular expression takes too long in it.").arg(each.path);
+            break;
+        case ReplaceInFiles::Problem::Changed:
+            problems += tr("%1: another program changed it meanwhile.").arg(each.path);
+            break;
+        case ReplaceInFiles::Problem::DiskFull:
+            problems += tr("%1: the disk is full.").arg(each.path);
+            break;
+        case ReplaceInFiles::Problem::Failed:
+            problems += tr("%1: it can't be written. Its folder may not take new files.").arg(each.path);
+            break;
+        }
+    }
+    // The files that are open: the text in their tab is replaced, with Undo. After Cancel nothing changes any more.
+    for (const ReplaceInFiles::InTab &each : summary.isStopped ? std::vector<ReplaceInFiles::InTab>() : summary.inTabs) {
+        if (each.document == nullptr) {
+            problems += tr("%1: its tab was closed meanwhile.").arg(each.path);
+            continue;
+        }
+        try {
+            const WaitCursor cursor(true);
+            const qint64 before = replaced;
+            if (const QString problem = replaceInTab(each.document, each.path, summary.wanted.options, summary.wanted.query, replaced); !problem.isEmpty())
+                problems += problem;
+            if (replaced > before) {
+                ++files;
+                ++waiting;
+            }
+        } catch (const text_search::TakesTooLong &) {
+            problems += tr("%1: the regular expression takes too long in it.").arg(each.path);
+        }
+    }
+    QString result = tr("Replaced %1 in %2.", "312 occurrences / 14 files")
+                         .arg(replaced == 1 ? tr("1 occurrence") : tr("%1 occurrences").arg(number(replaced)), files == 1 ? tr("1 file") : tr("%1 files").arg(number(files)));
+    if (waiting > 0)
+        result += u' ' + (waiting == 1 ? tr("1 file is open and waits to be saved.") : tr("%1 files are open and wait to be saved.").arg(number(waiting)));
+    if (summary.isStopped)
+        result += u' ' + tr("(stopped)");
+    SearchOptions options = summary.wanted.options;
+    options.wrapsAround = true;  // it doesn't count here
+    QStringList reasons;
+    if (summary.skipped > 0)
+        reasons += tr("Files and folders that were skipped, because they aren't text or may not be read: %1").arg(number(summary.skipped));
+    if (replaced == 0 && problems.isEmpty())
+        reasons += reasonNothingFound(options);
+    reasons.removeAll(QString());
+    showResult(problems.isEmpty() ? ResultLine::Kind::Information : ResultLine::Kind::Problem, result, reasons.join(u'\n'));
+    if (problems.isEmpty())
+        return;
+    constexpr qsizetype mostShown = 15;
+    QString names = problems.mid(0, mostShown).join(u'\n');
+    if (problems.size() > mostShown)
+        names += u'\n' + tr("and %1 more").arg(number(problems.size() - mostShown));
+    m_asker(isOpen() ? static_cast<QWidget *>(m_window) : m_mainWindow,
+            {.kind = Question::Kind::Warning, .title = tr("Replace in Files"), .text = result + QStringLiteral("\n\n") + tr("Not replaced in:") + u'\n' + names});
 }
 
 } // namespace chrono_text

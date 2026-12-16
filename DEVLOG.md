@@ -381,3 +381,7 @@ The panel Search Results with its menu and keys, the two Find All buttons, and t
 ## 0.2.73 (16 December 2026)
 
 Find in Files with its filters, its small window with Cancel and its settings. The list shows up to 2,000 bytes of a long line.
+
+## 0.2.74 (16 December 2026)
+
+Replace in Files. Step 11 is done.

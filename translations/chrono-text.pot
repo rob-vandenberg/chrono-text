@@ -3097,44 +3097,49 @@ msgctxt "QMessageBox|"
 msgid "About Qt"
 msgstr ""
 
-#: ../src/documents/questions.cpp:43
+#: ../src/documents/questions.cpp:44
 msgctxt "Questions|"
 msgid "OK"
 msgstr ""
 
-#: ../src/documents/questions.cpp:45
+#: ../src/documents/questions.cpp:46
 msgctxt "Questions|"
 msgid "&Yes"
 msgstr ""
 
-#: ../src/documents/questions.cpp:47
+#: ../src/documents/questions.cpp:48
 msgctxt "Questions|"
 msgid "&No"
 msgstr ""
 
-#: ../src/documents/questions.cpp:49
+#: ../src/documents/questions.cpp:50
 msgctxt "Questions|"
 msgid "&Cancel"
 msgstr ""
 
-#: ../src/documents/questions.cpp:51
+#: ../src/documents/questions.cpp:52
 msgctxt "Questions|"
 msgid "Yes to &all"
 msgstr ""
 
-#: ../src/documents/questions.cpp:53
+#: ../src/documents/questions.cpp:54
 msgctxt "Questions|"
 msgid "N&o to all"
 msgstr ""
 
-#: ../src/documents/questions.cpp:55
+#: ../src/documents/questions.cpp:56
 msgctxt "Questions|"
 msgid "&Always Yes"
 msgstr ""
 
-#: ../src/documents/questions.cpp:57
+#: ../src/documents/questions.cpp:58
 msgctxt "Questions|"
 msgid "C&lear"
+msgstr ""
+
+#: ../src/documents/questions.cpp:60
+msgctxt "Questions|"
+msgid "&Replace"
 msgstr ""
 
 #: ../src/search/regular_expression.cpp:114
@@ -10550,52 +10555,52 @@ msgid ""
 "Keep this file in editor?"
 msgstr ""
 
-#: ../src/search/find_window.cpp:147
+#: ../src/search/find_window.cpp:149
 msgctxt "chrono_text::FindWindow|"
 msgid "Find"
 msgstr ""
 
-#: ../src/search/find_window.cpp:148
+#: ../src/search/find_window.cpp:150
 msgctxt "chrono_text::FindWindow|"
 msgid "Replace"
 msgstr ""
 
-#: ../src/search/find_window.cpp:149
+#: ../src/search/find_window.cpp:151
 msgctxt "chrono_text::FindWindow|"
 msgid "Find in Files"
 msgstr ""
 
-#: ../src/search/find_window.cpp:189
+#: ../src/search/find_window.cpp:191
 msgctxt "chrono_text::FindWindow|"
 msgid "Fi&nd what:"
 msgstr ""
 
-#: ../src/search/find_window.cpp:190
+#: ../src/search/find_window.cpp:192
 msgctxt "chrono_text::FindWindow|"
 msgid "Rep&lace with:"
 msgstr ""
 
-#: ../src/search/find_window.cpp:213
+#: ../src/search/find_window.cpp:215
 msgctxt "chrono_text::FindWindow|"
 msgid "Filte&rs:"
 msgstr ""
 
-#: ../src/search/find_window.cpp:214
+#: ../src/search/find_window.cpp:216
 msgctxt "chrono_text::FindWindow|"
 msgid "&Directory:"
 msgstr ""
 
-#: ../src/search/find_window.cpp:215 ../src/search/find_window.cpp:244
+#: ../src/search/find_window.cpp:217 ../src/search/find_window.cpp:246
 msgctxt "chrono_text::FindWindow|"
 msgid "Choose a folder"
 msgstr ""
 
-#: ../src/search/find_window.cpp:216
+#: ../src/search/find_window.cpp:218
 msgctxt "chrono_text::FindWindow|"
 msgid "The folder of the current file"
 msgstr ""
 
-#: ../src/search/find_window.cpp:217
+#: ../src/search/find_window.cpp:219
 msgctxt "chrono_text::FindWindow|"
 msgid ""
 "The names of the files to search, separated by spaces or semicolons. Empty: "
@@ -10607,137 +10612,137 @@ msgid ""
 "!+/build\tno folder \"build\" at all"
 msgstr ""
 
-#: ../src/search/find_window.cpp:257
+#: ../src/search/find_window.cpp:259
 msgctxt "chrono_text::FindWindow|"
 msgid "Swap the two texts"
 msgstr ""
 
-#: ../src/search/find_window.cpp:263
+#: ../src/search/find_window.cpp:265
 msgctxt "chrono_text::FindWindow|"
 msgid "Copy from Find to Replace"
 msgstr ""
 
-#: ../src/search/find_window.cpp:264
+#: ../src/search/find_window.cpp:266
 msgctxt "chrono_text::FindWindow|"
 msgid "Copy from Replace to Find"
 msgstr ""
 
-#: ../src/search/find_window.cpp:285
+#: ../src/search/find_window.cpp:287
 msgctxt "chrono_text::FindWindow|"
 msgid "In select&ion"
 msgstr ""
 
-#: ../src/search/find_window.cpp:286
+#: ../src/search/find_window.cpp:288
 msgctxt "chrono_text::FindWindow|"
 msgid "Back&ward direction"
 msgstr ""
 
-#: ../src/search/find_window.cpp:287
+#: ../src/search/find_window.cpp:289
 msgctxt "chrono_text::FindWindow|"
 msgid "Match whole w&ord only"
 msgstr ""
 
-#: ../src/search/find_window.cpp:288
+#: ../src/search/find_window.cpp:290
 msgctxt "chrono_text::FindWindow|"
 msgid "Match &case"
 msgstr ""
 
-#: ../src/search/find_window.cpp:289
+#: ../src/search/find_window.cpp:291
 msgctxt "chrono_text::FindWindow|"
 msgid "Wrap aro&und"
 msgstr ""
 
-#: ../src/search/find_window.cpp:290
+#: ../src/search/find_window.cpp:292
 msgctxt "chrono_text::FindWindow|"
 msgid "In all su&b-folders"
 msgstr ""
 
-#: ../src/search/find_window.cpp:291
+#: ../src/search/find_window.cpp:293
 msgctxt "chrono_text::FindWindow|"
 msgid "In &hidden folders"
 msgstr ""
 
-#: ../src/search/find_window.cpp:313
+#: ../src/search/find_window.cpp:315
 msgctxt "chrono_text::FindWindow|"
 msgid "Search mode"
 msgstr ""
 
-#: ../src/search/find_window.cpp:315
+#: ../src/search/find_window.cpp:317
 msgctxt "chrono_text::FindWindow|"
 msgid "Nor&mal"
 msgstr ""
 
-#: ../src/search/find_window.cpp:316
+#: ../src/search/find_window.cpp:318
 msgctxt "chrono_text::FindWindow|"
 msgid "E&xtended (\\n, \\r, \\t, \\0, \\x...)"
 msgstr ""
 
-#: ../src/search/find_window.cpp:317
+#: ../src/search/find_window.cpp:319
 msgctxt "chrono_text::FindWindow|"
 msgid "Re&gular expression"
 msgstr ""
 
-#: ../src/search/find_window.cpp:325
+#: ../src/search/find_window.cpp:327
 msgctxt "chrono_text::FindWindow|"
 msgid "&. matches newline"
 msgstr ""
 
-#: ../src/search/find_window.cpp:341
+#: ../src/search/find_window.cpp:343
 msgctxt "chrono_text::FindWindow|"
 msgid "Trans&parency"
 msgstr ""
 
-#: ../src/search/find_window.cpp:342
+#: ../src/search/find_window.cpp:344
 msgctxt "chrono_text::FindWindow|"
 msgid "On lo&sing focus"
 msgstr ""
 
-#: ../src/search/find_window.cpp:343
+#: ../src/search/find_window.cpp:345
 msgctxt "chrono_text::FindWindow|"
 msgid "Alwa&ys"
 msgstr ""
 
-#: ../src/search/find_window.cpp:344
+#: ../src/search/find_window.cpp:346
 msgctxt "chrono_text::FindWindow|"
 msgid "Opacity"
 msgstr ""
 
-#: ../src/search/find_window.cpp:358
+#: ../src/search/find_window.cpp:360
 msgctxt "chrono_text::FindWindow|"
 msgid "&Find Next"
 msgstr ""
 
-#: ../src/search/find_window.cpp:360
+#: ../src/search/find_window.cpp:362
 msgctxt "chrono_text::FindWindow|"
 msgid "Coun&t"
 msgstr ""
 
-#: ../src/search/find_window.cpp:362
+#: ../src/search/find_window.cpp:364
 msgctxt "chrono_text::FindWindow|"
 msgid "Find &All in Current Document"
 msgstr ""
 
-#: ../src/search/find_window.cpp:363
+#: ../src/search/find_window.cpp:365
 msgctxt "chrono_text::FindWindow|"
 msgid "Find All in All Opene&d Documents"
 msgstr ""
 
-#: ../src/search/find_window.cpp:364
+#: ../src/search/find_window.cpp:366
 msgctxt "chrono_text::FindWindow|"
 msgid "Clos&e"
 msgstr ""
 
-#: ../src/search/find_window.cpp:369
+#: ../src/search/find_window.cpp:371
 msgctxt "chrono_text::FindWindow|"
 msgid "&Replace"
 msgstr ""
 
-#: ../src/search/find_window.cpp:370
+#: ../src/search/find_window.cpp:372
 msgctxt "chrono_text::FindWindow|"
 msgid "Replace &All"
 msgstr ""
 
-#: ../src/search/find_window.cpp:371
+#: ../src/search/find_window.cpp:373
 msgctxt "chrono_text::FindWindow|"
 msgid "Replace All in All Opene&d Documents"
 msgstr ""
@@ -10752,153 +10757,153 @@ msgctxt "chrono_text::FindWindow|"
 msgid "Replace &in Files"
 msgstr ""
 
-#: ../src/search/finder.cpp:94
+#: ../src/search/finder.cpp:95
 msgctxt "chrono_text::Finder|"
 msgid "Count: This regular expression takes too long. The search was stopped."
 msgstr ""
 
-#: ../src/search/finder.cpp:146
+#: ../src/search/finder.cpp:147
 #, qt-format
 msgctxt "chrono_text::Finder|"
 msgid "The text is too long: only the first %1 characters were kept."
 msgstr ""
 
-#: ../src/search/finder.cpp:268
+#: ../src/search/finder.cpp:270
 msgctxt "chrono_text::Finder|"
 msgid "Find Previous"
 msgstr ""
 
-#: ../src/search/finder.cpp:269
+#: ../src/search/finder.cpp:271
 msgctxt "chrono_text::Finder|"
 msgid ""
 "Searching backward isn't possible with a regular expression, because the "
 "results could be wrong."
 msgstr ""
 
-#: ../src/search/finder.cpp:328
+#: ../src/search/finder.cpp:330
 msgctxt "chrono_text::Finder|"
 msgid "Find: This regular expression takes too long. The search was stopped."
 msgstr ""
 
-#: ../src/search/finder.cpp:332
+#: ../src/search/finder.cpp:334
 #, qt-format
 msgctxt "chrono_text::Finder|"
 msgid "Find: Can't find the text \"%1\""
 msgstr ""
 
-#: ../src/search/finder.cpp:337
+#: ../src/search/finder.cpp:339
 msgctxt "chrono_text::Finder|"
 msgid ""
 "Find: Reached document beginning, first occurrence from the bottom found."
 msgstr ""
 
-#: ../src/search/finder.cpp:338
+#: ../src/search/finder.cpp:340
 msgctxt "chrono_text::Finder|"
 msgid "Find: Reached document end, first occurrence from the top found."
 msgstr ""
 
-#: ../src/search/finder.cpp:352
+#: ../src/search/finder.cpp:354
 msgctxt "chrono_text::Finder|"
 msgid "zero length match"
 msgstr ""
 
-#: ../src/search/finder.cpp:370
+#: ../src/search/finder.cpp:372
 msgctxt "chrono_text::Finder|"
 msgid "Find: Invalid regular expression"
 msgstr ""
 
-#: ../src/search/finder.cpp:403
+#: ../src/search/finder.cpp:405
 msgctxt "chrono_text::Finder|"
 msgid "Match case is on."
 msgstr ""
 
-#: ../src/search/finder.cpp:405
+#: ../src/search/finder.cpp:407
 msgctxt "chrono_text::Finder|"
 msgid "Match whole word only is on."
 msgstr ""
 
-#: ../src/search/finder.cpp:407
+#: ../src/search/finder.cpp:409
 msgctxt "chrono_text::Finder|"
 msgid "Wrap around is off."
 msgstr ""
 
-#: ../src/search/finder.cpp:410
+#: ../src/search/finder.cpp:412
 msgctxt "chrono_text::Finder|"
 msgid "This may be the reason:"
 msgstr ""
 
-#: ../src/search/finder.cpp:430
+#: ../src/search/finder.cpp:432
 msgctxt "chrono_text::Finder|"
 msgid "Count: counting..."
 msgstr ""
 
-#: ../src/search/finder.cpp:477
+#: ../src/search/finder.cpp:481
 msgctxt "chrono_text::Finder|"
 msgid "Find All: searching..."
 msgstr ""
 
-#: ../src/search/finder.cpp:490
+#: ../src/search/finder.cpp:494
 msgctxt "chrono_text::Finder|"
 msgid ""
 "Find All: This regular expression takes too long. The search was stopped."
 msgstr ""
 
-#: ../src/search/finder.cpp:494
+#: ../src/search/finder.cpp:498
 #, qt-format
 msgctxt "chrono_text::Finder|"
 msgid "Find All: %1"
 msgstr ""
 
-#: ../src/search/finder.cpp:529
+#: ../src/search/finder.cpp:533
 msgctxt "chrono_text::Finder|"
 msgid "Count: 1 match in selected text"
 msgstr ""
 
-#: ../src/search/finder.cpp:529
+#: ../src/search/finder.cpp:533
 #, qt-format
 msgctxt "chrono_text::Finder|"
 msgid "Count: %1 matches in selected text"
 msgstr ""
 
-#: ../src/search/finder.cpp:532
+#: ../src/search/finder.cpp:536
 msgctxt "chrono_text::Finder|"
 msgid "Count: 1 match in entire file"
 msgstr ""
 
-#: ../src/search/finder.cpp:532
+#: ../src/search/finder.cpp:536
 #, qt-format
 msgctxt "chrono_text::Finder|"
 msgid "Count: %1 matches in entire file"
 msgstr ""
 
-#: ../src/search/finder.cpp:535
+#: ../src/search/finder.cpp:539
 msgctxt "chrono_text::Finder|"
 msgid "Count: 1 match from caret to end-of-file"
 msgstr ""
 
-#: ../src/search/finder.cpp:535
+#: ../src/search/finder.cpp:539
 #, qt-format
 msgctxt "chrono_text::Finder|"
 msgid "Count: %1 matches from caret to end-of-file"
 msgstr ""
 
-#: ../src/search/finder.cpp:538
+#: ../src/search/finder.cpp:542
 msgctxt "chrono_text::Finder|"
 msgid "Count: 1 match from start-of-file to caret"
 msgstr ""
 
-#: ../src/search/finder.cpp:538
+#: ../src/search/finder.cpp:542
 #, qt-format
 msgctxt "chrono_text::Finder|"
 msgid "Count: %1 matches from start-of-file to caret"
 msgstr ""
 
-#: ../src/search/finder_replace.cpp:86
+#: ../src/search/finder_replace.cpp:87
 msgctxt "chrono_text::Finder|"
 msgid "Replace: can't replace with non-ANSI text in ANSI document"
 msgstr ""
 
-#: ../src/search/finder_replace.cpp:87
+#: ../src/search/finder_replace.cpp:88
 #, qt-format
 msgctxt "chrono_text::Finder|"
 msgid ""
@@ -10906,156 +10911,288 @@ msgid ""
 "with\"."
 msgstr ""
 
-#: ../src/search/finder_replace.cpp:138 ../src/search/finder_replace.cpp:176
+#: ../src/search/finder_replace.cpp:140 ../src/search/finder_replace.cpp:178
 msgctxt "chrono_text::Finder|"
 msgid "Replace: This regular expression takes too long. Nothing was replaced."
 msgstr ""
 
-#: ../src/search/finder_replace.cpp:152
+#: ../src/search/finder_replace.cpp:154
 msgctxt "chrono_text::Finder|"
 msgid "Replace: 1 occurrence was replaced."
 msgstr ""
 
-#: ../src/search/finder_replace.cpp:175
+#: ../src/search/finder_replace.cpp:177
 msgctxt "chrono_text::Finder|"
 msgid ""
 "Replace: 1 occurrence was replaced. The search for the next one takes too "
 "long and was stopped."
 msgstr ""
 
-#: ../src/search/finder_replace.cpp:178
+#: ../src/search/finder_replace.cpp:180
 msgctxt "chrono_text::Finder|"
 msgid "Replace: Reached document beginning, started from bottom."
 msgstr ""
 
-#: ../src/search/finder_replace.cpp:179
+#: ../src/search/finder_replace.cpp:181
 msgctxt "chrono_text::Finder|"
 msgid "Replace: Reached document end, started from top."
 msgstr ""
 
-#: ../src/search/finder_replace.cpp:181
+#: ../src/search/finder_replace.cpp:183
 msgctxt "chrono_text::Finder|"
 msgid "Replace: 1 occurrence was replaced. The next occurrence found."
 msgstr ""
 
-#: ../src/search/finder_replace.cpp:182
+#: ../src/search/finder_replace.cpp:184
 msgctxt "chrono_text::Finder|"
 msgid "Replace: 1 occurrence was replaced. No more occurrences were found."
 msgstr ""
 
-#: ../src/search/finder_replace.cpp:184
+#: ../src/search/finder_replace.cpp:186
 msgctxt "chrono_text::Finder|"
 msgid "Replace: no occurrence was found"
 msgstr ""
 
-#: ../src/search/finder_replace.cpp:205
+#: ../src/search/finder_replace.cpp:207
 msgctxt "chrono_text::Finder|"
 msgid ""
 "Replace All: This regular expression takes too long. Nothing was replaced."
 msgstr ""
 
-#: ../src/search/finder_replace.cpp:213
+#: ../src/search/finder_replace.cpp:215
 msgctxt "chrono_text::Finder|"
 msgid ""
 "Replace All: the text would become larger than 2 GB. Nothing was replaced."
 msgstr ""
 
-#: ../src/search/finder_replace.cpp:217
+#: ../src/search/finder_replace.cpp:219
 msgctxt "chrono_text::Finder|"
 msgid "Replace All: 1 occurrence was replaced"
 msgstr ""
 
-#: ../src/search/finder_replace.cpp:218
+#: ../src/search/finder_replace.cpp:220
 #, qt-format
 msgctxt "chrono_text::Finder|"
 msgid "Replace All: %1 occurrences were replaced"
 msgstr ""
 
-#: ../src/search/finder_replace.cpp:228
+#: ../src/search/finder_replace.cpp:247
 msgctxt "chrono_text::Finder|"
 msgid "Are you sure?"
 msgstr ""
 
-#: ../src/search/finder_replace.cpp:229
+#: ../src/search/finder_replace.cpp:248
 msgctxt "chrono_text::Finder|"
 msgid "Are you sure you want to replace all occurrences in all open documents?"
-msgstr ""
-
-#: ../src/search/finder_replace.cpp:241
-#, qt-format
-msgctxt "chrono_text::Finder|"
-msgid "%1: it was not searched any more."
-msgstr ""
-
-#: ../src/search/finder_replace.cpp:250
-#, qt-format
-msgctxt "chrono_text::Finder|"
-msgid "%1: it is read-only."
-msgstr ""
-
-#: ../src/search/finder_replace.cpp:255
-#, qt-format
-msgctxt "chrono_text::Finder|"
-msgid "%1: its encoding, %2, can't hold the new text."
-msgstr ""
-
-#: ../src/search/finder_replace.cpp:257
-#, qt-format
-msgctxt "chrono_text::Finder|"
-msgid "%1: its text would become larger than 2 GB."
 msgstr ""
 
 #: ../src/search/finder_replace.cpp:260
 #, qt-format
 msgctxt "chrono_text::Finder|"
+msgid "%1: it was not searched any more."
+msgstr ""
+
+#: ../src/search/finder_files.cpp:53
+#, qt-format
+msgctxt "chrono_text::Finder|"
+msgid "%1: Choose the folder to search."
+msgstr ""
+
+#: ../src/search/finder_files.cpp:57
+#, qt-format
+msgctxt "chrono_text::Finder|"
+msgid "%1: The folder \"%2\" doesn't exist."
+msgstr ""
+
+#: ../src/search/finder_files.cpp:100 ../src/search/finder_files.cpp:109
+msgctxt "chrono_text::Finder|"
+msgid "Find in Files"
+msgstr ""
+
+#: ../src/search/finder_files.cpp:121 ../src/search/finder_files.cpp:261
+msgctxt "chrono_text::Finder|"
+msgid "Replace in Files"
+msgstr ""
+
+#: ../src/search/finder_files.cpp:129
+#, qt-format
+msgctxt "chrono_text::Finder|"
+msgid "Replace all occurrences in: %1, for every file?"
+msgstr ""
+
+#: ../src/search/finder_files.cpp:130
+#, qt-format
+msgctxt "chrono_text::Finder|"
+msgid "Replace all occurrences in: %1, for files: %2?"
+msgstr ""
+
+#: ../src/search/finder_files.cpp:131
+msgctxt "chrono_text::Finder|"
+msgid "Files on disk are changed at once, and Undo doesn't bring them back."
+msgstr ""
+
+#: ../src/search/finder_files.cpp:136
+msgctxt "chrono_text::Finder|"
+msgid "Replace in Files: replacing..."
+msgstr ""
+
+#: ../src/search/finder_files.cpp:150
+msgctxt "chrono_text::Finder|"
+msgid "Replaced:"
+msgstr ""
+
+#: ../src/search/finder_files.cpp:150
+msgctxt "chrono_text::Finder|"
+msgid "Hits:"
+msgstr ""
+
+#: ../src/search/finder_files.cpp:195 ../src/search/finder_replace.cpp:231
+#, qt-format
+msgctxt "chrono_text::Finder|"
+msgid "%1: it is read-only."
+msgstr ""
+
+#: ../src/search/finder_files.cpp:198 ../src/search/finder_replace.cpp:234
+#, qt-format
+msgctxt "chrono_text::Finder|"
+msgid "%1: its encoding, %2, can't hold the new text."
+msgstr ""
+
+#: ../src/search/finder_files.cpp:201
+#, qt-format
+msgctxt "chrono_text::Finder|"
+msgid "%1: it holds bytes that don't belong to its encoding, %2."
+msgstr ""
+
+#: ../src/search/finder_files.cpp:204 ../src/search/finder_replace.cpp:236
+#, qt-format
+msgctxt "chrono_text::Finder|"
+msgid "%1: its text would become larger than 2 GB."
+msgstr ""
+
+#: ../src/search/finder_files.cpp:207 ../src/search/finder_files.cpp:236
+#: ../src/search/finder_replace.cpp:267
+#, qt-format
+msgctxt "chrono_text::Finder|"
 msgid "%1: the regular expression takes too long in it."
 msgstr ""
 
-#: ../src/search/finder_replace.cpp:266
+#: ../src/search/finder_files.cpp:210
+#, qt-format
+msgctxt "chrono_text::Finder|"
+msgid "%1: another program changed it meanwhile."
+msgstr ""
+
+#: ../src/search/finder_files.cpp:213
+#, qt-format
+msgctxt "chrono_text::Finder|"
+msgid "%1: the disk is full."
+msgstr ""
+
+#: ../src/search/finder_files.cpp:216
+#, qt-format
+msgctxt "chrono_text::Finder|"
+msgid "%1: it can't be written. Its folder may not take new files."
+msgstr ""
+
+#: ../src/search/finder_files.cpp:223
+#, qt-format
+msgctxt "chrono_text::Finder|"
+msgid "%1: its tab was closed meanwhile."
+msgstr ""
+
+#: ../src/search/finder_files.cpp:239
+#, qt-format
+msgctxt "chrono_text::Finder|312 occurrences / 14 files"
+msgid "Replaced %1 in %2."
+msgstr ""
+
+#: ../src/search/finder_files.cpp:240
+msgctxt "chrono_text::Finder|"
+msgid "1 occurrence"
+msgstr ""
+
+#: ../src/search/finder_files.cpp:240
+#, qt-format
+msgctxt "chrono_text::Finder|"
+msgid "%1 occurrences"
+msgstr ""
+
+#: ../src/search/finder_files.cpp:240
+msgctxt "chrono_text::Finder|"
+msgid "1 file"
+msgstr ""
+
+#: ../src/search/finder_files.cpp:240
+#, qt-format
+msgctxt "chrono_text::Finder|"
+msgid "%1 files"
+msgstr ""
+
+#: ../src/search/finder_files.cpp:242
+msgctxt "chrono_text::Finder|"
+msgid "1 file is open and waits to be saved."
+msgstr ""
+
+#: ../src/search/finder_files.cpp:242
+#, qt-format
+msgctxt "chrono_text::Finder|"
+msgid "%1 files are open and wait to be saved."
+msgstr ""
+
+#: ../src/search/finder_files.cpp:249
+#, qt-format
+msgctxt "chrono_text::Finder|"
+msgid ""
+"Files and folders that were skipped, because they aren't text or may not be "
+"read: %1"
+msgstr ""
+
+#: ../src/search/finder_files.cpp:259
+#, qt-format
+msgctxt "chrono_text::Finder|"
+msgid "and %1 more"
+msgstr ""
+
+#: ../src/search/finder_files.cpp:261
+msgctxt "chrono_text::Finder|"
+msgid "Not replaced in:"
+msgstr ""
+
+#: ../src/search/finder_replace.cpp:273
 msgctxt "chrono_text::Finder|"
 msgid "Skipped:"
 msgstr ""
 
-#: ../src/search/finder_replace.cpp:270
+#: ../src/search/finder_replace.cpp:277
 msgctxt "chrono_text::Finder|"
 msgid "Replace in Opened Files: 1 occurrence was replaced"
 msgstr ""
 
-#: ../src/search/finder_replace.cpp:271
+#: ../src/search/finder_replace.cpp:278
 #, qt-format
 msgctxt "chrono_text::Finder|"
 msgid "Replace in Opened Files: %1 occurrences were replaced"
 msgstr ""
 
-#: ../src/search/finder_files.cpp:64
-msgctxt "chrono_text::Finder|"
-msgid "Find in Files: Choose the folder to search."
-msgstr ""
-
-#: ../src/search/finder_files.cpp:68
-#, qt-format
-msgctxt "chrono_text::Finder|"
-msgid "Find in Files: The folder \"%1\" doesn't exist."
-msgstr ""
-
-#: ../src/search/finder_files.cpp:72
+#: ../src/search/finder_files.cpp:103
 msgctxt "chrono_text::Finder|"
 msgid "Find in Files: searching..."
 msgstr ""
 
-#: ../src/search/finder_files.cpp:123
+#: ../src/search/finder_files.cpp:175 ../src/search/finder_files.cpp:244
 msgctxt "chrono_text::Finder|"
 msgid "(stopped)"
 msgstr ""
 
-#: ../src/search/finder_files.cpp:125
+#: ../src/search/finder_files.cpp:177
 msgctxt "chrono_text::Finder|"
 msgid ""
 "Find in Files: This regular expression takes too long in some files. They "
 "count as skipped."
 msgstr ""
 
-#: ../src/search/finder_files.cpp:130
+#: ../src/search/finder_files.cpp:182
 #, qt-format
 msgctxt "chrono_text::Finder|"
 msgid "Find in Files: %1"
@@ -11504,27 +11641,17 @@ msgctxt "chrono_text::SearchInResultsWindow|"
 msgid "Cancel"
 msgstr ""
 
-#: ../src/search/search_progress_window.cpp:56
-msgctxt "chrono_text::SearchProgressWindow|"
-msgid "Find in Files"
-msgstr ""
-
-#: ../src/search/search_progress_window.cpp:59
+#: ../src/search/search_progress_window.cpp:60
 msgctxt "chrono_text::SearchProgressWindow|"
 msgid "Folder:"
 msgstr ""
 
-#: ../src/search/search_progress_window.cpp:59
+#: ../src/search/search_progress_window.cpp:60
 msgctxt "chrono_text::SearchProgressWindow|"
 msgid "File:"
 msgstr ""
 
-#: ../src/search/search_progress_window.cpp:59
-msgctxt "chrono_text::SearchProgressWindow|"
-msgid "Hits:"
-msgstr ""
-
-#: ../src/search/search_progress_window.cpp:70
+#: ../src/search/search_progress_window.cpp:71
 msgctxt "chrono_text::SearchProgressWindow|"
 msgid "Cancel"
 msgstr ""

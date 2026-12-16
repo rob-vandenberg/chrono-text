@@ -18,13 +18,16 @@
 
 #pragma once
 
+#include "documents/text_file.h"
+
 #include <QByteArray>
 #include <QString>
 
 // --- Version ------------------------------------------------------------
-// document_file.h 0.0.11
+// document_file.h 0.2.74
 
 // --- Version history ----------------------------------------------------
+// v0.2.74: Replace in Files
 // v0.0.11: Initial release
 
 namespace chrono_text {
@@ -37,5 +40,11 @@ enum class WriteResult { Written, DiskFull, Failed };
 // Writes a whole file. The old content stays as it was when the writing fails, where the folder allows a new file
 // beside it; otherwise the file is written in place.
 WriteResult writeWholeFile(const QString &path, const QByteArray &bytes);
+
+enum class ReplaceResult { Written, ReadOnly, Changed, DiskFull, Failed, Unwanted };
+
+// Puts other bytes in a file that was read as `before`. It is the old file or the new one, never a part of it, whatever goes wrong; its permissions
+// stay. Without room for a new file beside it, or when somebody changed it since it was read, nothing is written. `path` is no link.
+ReplaceResult replaceWholeFile(const QString &path, const QByteArray &bytes, const TextFile &before, const std::atomic_bool &isUnwanted);
 
 } // namespace chrono_text

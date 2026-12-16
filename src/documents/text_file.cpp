@@ -25,9 +25,10 @@
 #include <new>
 
 // --- Version ------------------------------------------------------------
-// text_file.cpp 0.2.73
+// text_file.cpp 0.2.74
 
 // --- Version history ----------------------------------------------------
+// v0.2.74: Replace in Files
 // v0.2.73: Initial release
 
 namespace chrono_text {
@@ -43,6 +44,7 @@ TextFile readTextFile(const QString &path, const DecodeRules &rules, const std::
         read.state = file.exists() ? TextFile::State::Skipped : TextFile::State::Gone;
         return read;
     }
+    read.identity = FileIdentity::of(file).value_or(FileIdentity());
     try {
         QByteArray bytes = file.read(firstPart);
         const auto isUtf16 = [](const QString &encoding) { return encoding.startsWith(QLatin1String("UTF-16")); };
@@ -62,6 +64,7 @@ TextFile readTextFile(const QString &path, const DecodeRules &rules, const std::
         if (file.error() != QFileDevice::NoError || bytes.size() >= largest)
             return read;
         read.content = decodeFile(bytes, rules);
+        read.bytes = std::move(bytes);
         read.state = read.content.text.size() < largest ? TextFile::State::Text : TextFile::State::Skipped;
     } catch (const std::bad_alloc &) {
         read = {};  // too large for this computer

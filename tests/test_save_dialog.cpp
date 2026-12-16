@@ -44,9 +44,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_save_dialog.cpp 0.1.57
+// test_save_dialog.cpp 0.2.74
 
 // --- Version history ----------------------------------------------------
+// v0.2.74: The last type is Zig, since that language was added
 // v0.1.57: Initial release
 
 using namespace chrono_text;
@@ -205,7 +206,7 @@ void TestSaveDialog::theTypes()
     QCOMPARE(all[0].text, QString("All types (*)"));
     QCOMPARE(all[1].text, QString("Normal text file (*.txt)"));
     QCOMPARE(all[2].text, QString("Flash ActionScript file (*.as;*.mx)"));
-    QCOMPARE(all.back().text, QString("YAML Ain't Markup Language (*.yml;*.yaml)"));
+    QCOMPARE(all.back().text, QString("Zig source file (*.zig;*.zon)"));
     QCOMPARE(all[static_cast<std::size_t>(fileTypeOf(all, "python"))].text, QString("Python file (*.py;*.pyw;*.pyx;*.pxd;*.pxi;*.pyi)"));
     QCOMPARE(fileTypeOf(all, "nonsense"), 0);
     const std::vector<FileType> less = fileTypes({"python", "ada"});

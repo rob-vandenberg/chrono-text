@@ -1,6 +1,6 @@
 # Status of Chrono Text
 
-Version 0.2.73: the window holds documents in tabs, each with a text area that has the reference program's default
+Version 0.2.74: the window holds documents in tabs, each with a text area that has the reference program's default
 keys. New, Open, the saves and the closes of the File menu work, with their questions; the title shows the file's
 full path. The File menu keeps the recent files list, files changed or deleted by another program are noticed, and
 files given at start (or to a second start) open in tabs. Exit keeps every tab, unsaved changes included, for the
@@ -15,7 +15,7 @@ The Search menu also has Incremental Search in a bar, Select and Find, Go to...,
 Bookmarks and changed lines show in margins beside the line numbers, with commands to go to them.
 The same word elsewhere, matching tags and links light up by themselves; a double click opens a link.
 Find All lists its results in the panel Search Results, the first panel that can be docked or pulled loose.
-Find in Files searches a folder, with filters for the names, beside the window.
+Find in Files searches a folder, with filters for the names, beside the window. Replace in Files changes them, safely.
 Search › Replace... replaces one match, all, or all in every tab, each with Undo.
 Search › Find... finds and counts text, with options, and shows all matches; Find Next and Find Previous work without its
 window too. Settings › Search chooses how it starts. Regular expressions work in both.

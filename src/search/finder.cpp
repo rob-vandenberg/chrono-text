@@ -39,9 +39,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// finder.cpp 0.2.73
+// finder.cpp 0.2.74
 
 // --- Version history ----------------------------------------------------
+// v0.2.74: Replace in Files
 // v0.2.73: Find in Files
 // v0.2.72: The list of search results
 // v0.2.69: Select and Find, and Find (Volatile)
@@ -149,6 +150,7 @@ void Finder::makeWindow()
     connect(m_window, &FindWindow::countAsked, this, &Finder::count);
     connect(m_window, &FindWindow::findAllAsked, this, &Finder::findAll);
     connect(m_window, &FindWindow::findInFilesAsked, this, &Finder::findInFiles);
+    connect(m_window, &FindWindow::replaceInFilesAsked, this, &Finder::replaceInFiles);
     connect(m_window, &FindWindow::replaceAsked, this, &Finder::replace);
     connect(m_window, &FindWindow::replaceAllAsked, this, &Finder::replaceAll);
     connect(m_window, &FindWindow::replaceInAllAsked, this, &Finder::replaceInAll);
@@ -439,6 +441,8 @@ void Finder::setResultsPanel(ResultsPanel *panel)
     connect(m_findAll, &FindAll::finished, this, &Finder::showFoundAll);
     m_findInFiles = new FindInFiles(panel, m_tabs, this);
     connect(m_findInFiles, &FindInFiles::finished, this, &Finder::showFoundInFiles);
+    m_replaceInFiles = new ReplaceInFiles(m_tabs, this);
+    connect(m_replaceInFiles, &ReplaceInFiles::finished, this, &Finder::showReplacedInFiles);
 }
 
 void Finder::setLocalization(const CLocalization &localization)

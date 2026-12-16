@@ -36,9 +36,10 @@ class QTabBar;
 class QToolButton;
 
 // --- Version ------------------------------------------------------------
-// find_window.h 0.2.73
+// find_window.h 0.2.74
 
 // --- Version history ----------------------------------------------------
+// v0.2.74: Replace in Files
 // v0.2.73: Find in Files
 // v0.2.72: The list of search results
 // v0.2.69: Select and Find
@@ -93,7 +94,7 @@ public:
     // That of the current file, for its button; empty: it has none.
     void setCurrentFolder(const QString &folder);
     // False while one is running.
-    void setMayFindInFiles(bool mayFind);
+    void setMayUseFiles(bool mayUse);
 
     void setMonospaced(bool isMonospaced);
     // Takes over what Settings says: the font, how many texts the lists show, with how many are kept, and whether a regular
@@ -119,6 +120,7 @@ signals:
     void replaceAllAsked();
     void replaceInAllAsked();
     void findInFilesAsked();
+    void replaceInFilesAsked();
     // Hidden by Esc, Close or its title bar.
     void closed();
 
@@ -175,6 +177,7 @@ private:
     QPushButton *m_replace;
     QPushButton *m_replaceAll;
     QPushButton *m_findInFiles;
+    QPushButton *m_replaceInFiles;
     QList<QWidget *> m_ofFind;     // on that tab only
     QList<QWidget *> m_ofReplace;
     QList<QWidget *> m_ofFiles;

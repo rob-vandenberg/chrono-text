@@ -3226,7 +3226,7 @@
 <context>
     <name>Questions</name>
     <message>
-        <location filename="../src/documents/questions.cpp" line="+43"/>
+        <location filename="../src/documents/questions.cpp" line="+44"/>
         <source>OK</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3263,6 +3263,11 @@
     <message>
         <location line="+2"/>
         <source>C&amp;lear</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>&amp;Replace</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -10659,7 +10664,7 @@ Keep this file in editor?</source>
 <context>
     <name>chrono_text::FindWindow</name>
     <message>
-        <location filename="../src/search/find_window.cpp" line="+147"/>
+        <location filename="../src/search/find_window.cpp" line="+149"/>
         <source>Find</source>
         <translation type="unfinished"></translation>
     </message>
@@ -10850,7 +10855,7 @@ Keep this file in editor?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+26"/>
+        <location line="+24"/>
         <source>Find &amp;All</source>
         <translation type="unfinished"></translation>
     </message>
@@ -10863,7 +10868,7 @@ Keep this file in editor?</source>
 <context>
     <name>chrono_text::Finder</name>
     <message>
-        <location filename="../src/search/finder.cpp" line="+94"/>
+        <location filename="../src/search/finder.cpp" line="+95"/>
         <source>Count: This regular expression takes too long. The search was stopped.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -10873,7 +10878,7 @@ Keep this file in editor?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+122"/>
+        <location line="+123"/>
         <source>Find Previous</source>
         <translation type="unfinished"></translation>
     </message>
@@ -10938,7 +10943,7 @@ Keep this file in editor?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+47"/>
+        <location line="+49"/>
         <source>Find All: searching...</source>
         <translation type="unfinished"></translation>
     </message>
@@ -10993,7 +10998,7 @@ Keep this file in editor?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/search/finder_replace.cpp" line="+86"/>
+        <location filename="../src/search/finder_replace.cpp" line="+87"/>
         <source>Replace: can&apos;t replace with non-ANSI text in ANSI document</source>
         <translation type="unfinished"></translation>
     </message>
@@ -11003,7 +11008,7 @@ Keep this file in editor?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+51"/>
+        <location line="+52"/>
         <location line="+38"/>
         <source>Replace: This regular expression takes too long. Nothing was replaced.</source>
         <translation type="unfinished"></translation>
@@ -11064,7 +11069,7 @@ Keep this file in editor?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+10"/>
+        <location line="+27"/>
         <source>Are you sure?</source>
         <translation type="unfinished"></translation>
     </message>
@@ -11079,27 +11084,160 @@ Keep this file in editor?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <location filename="../src/search/finder_files.cpp" line="+53"/>
+        <source>%1: Choose the folder to search.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>%1: The folder &quot;%2&quot; doesn&apos;t exist.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+43"/>
         <location line="+9"/>
-        <source>%1: it is read-only.</source>
+        <source>Find in Files</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+12"/>
+        <location line="+140"/>
+        <source>Replace in Files</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="-132"/>
+        <source>Replace all occurrences in: %1, for every file?</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Replace all occurrences in: %1, for files: %2?</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Files on disk are changed at once, and Undo doesn&apos;t bring them back.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+5"/>
+        <source>Replace in Files: replacing...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+14"/>
+        <source>Replaced:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Hits:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+45"/>
+        <location filename="../src/search/finder_replace.cpp" line="-29"/>
+        <source>%1: it is read-only.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <location filename="../src/search/finder_replace.cpp" line="+3"/>
         <source>%1: its encoding, %2, can&apos;t hold the new text.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="+3"/>
+        <source>%1: it holds bytes that don&apos;t belong to its encoding, %2.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <location filename="../src/search/finder_replace.cpp" line="+2"/>
         <source>%1: its text would become larger than 2 GB.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+3"/>
+        <location line="+29"/>
+        <location filename="../src/search/finder_replace.cpp" line="+31"/>
         <source>%1: the regular expression takes too long in it.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+6"/>
+        <location line="-26"/>
+        <source>%1: another program changed it meanwhile.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>%1: the disk is full.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>%1: it can&apos;t be written. Its folder may not take new files.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+7"/>
+        <source>%1: its tab was closed meanwhile.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+16"/>
+        <source>Replaced %1 in %2.</source>
+        <comment>312 occurrences / 14 files</comment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>1 occurrence</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>%1 occurrences</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>1 file</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>%1 files</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>1 file is open and waits to be saved.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>%1 files are open and wait to be saved.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+7"/>
+        <source>Files and folders that were skipped, because they aren&apos;t text or may not be read: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+10"/>
+        <source>and %1 more</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Not replaced in:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/search/finder_replace.cpp" line="+6"/>
         <source>Skipped:</source>
         <translation type="unfinished"></translation>
     </message>
@@ -11114,27 +11252,18 @@ Keep this file in editor?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/search/finder_files.cpp" line="+64"/>
-        <source>Find in Files: Choose the folder to search.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location line="+4"/>
-        <source>Find in Files: The folder &quot;%1&quot; doesn&apos;t exist.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location line="+4"/>
+        <location filename="../src/search/finder_files.cpp" line="-158"/>
         <source>Find in Files: searching...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+51"/>
+        <location line="+72"/>
+        <location line="+69"/>
         <source>(stopped)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="-67"/>
         <source>Find in Files: This regular expression takes too long in some files. They count as skipped.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -11605,23 +11734,13 @@ Keep this file in editor?</source>
 <context>
     <name>chrono_text::SearchProgressWindow</name>
     <message>
-        <location filename="../src/search/search_progress_window.cpp" line="+56"/>
-        <source>Find in Files</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location line="+3"/>
+        <location filename="../src/search/search_progress_window.cpp" line="+60"/>
         <source>Folder:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+0"/>
         <source>File:</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location line="+0"/>
-        <source>Hits:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
