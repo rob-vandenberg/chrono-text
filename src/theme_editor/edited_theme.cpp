@@ -17,6 +17,7 @@
 
 #include "theme_editor/edited_theme.h"
 
+#include "documents/derived_styles.h"
 #include "documents/text_styler.h"
 #include "documents/theme_folder.h"
 #include "settings_pages/colors_page.h"
@@ -25,9 +26,10 @@
 #include <QFileInfo>
 
 // --- Version ------------------------------------------------------------
-// edited_theme.cpp 0.1.62
+// edited_theme.cpp 0.1.65
 
 // --- Version history ----------------------------------------------------
+// v0.1.65: Languages whose styles are derived
 // v0.1.62: Rename
 // v0.1.61: The user's own themes
 // v0.1.60: Initial release
@@ -140,6 +142,7 @@ void EditedTheme::change(const ThemePart &part, const std::function<void(ThemeSt
         takeAlong(changedTheme, m_changes.start(m_name), before, after, {&ThemeStyle::writtenForeground, 1});
         takeAlong(changedTheme, m_changes.start(m_name), before, after, {&ThemeStyle::writtenBackground, 2});
     }
+    derived_styles::follow(changedTheme, m_changes.start(m_name), part.language);
     m_changes.change(m_name, changedTheme);
     emit changed();
 }

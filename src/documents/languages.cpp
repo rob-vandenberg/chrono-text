@@ -28,9 +28,10 @@
 #include <QXmlStreamReader>
 
 // --- Version ------------------------------------------------------------
-// languages.cpp 0.1.64
+// languages.cpp 0.1.65
 
 // --- Version history ----------------------------------------------------
+// v0.1.65: Markdown, Dart, Zig and F#
 // v0.1.64: The name of a language as the program shows it
 // v0.1.63: The user's own keywords and extensions
 // v0.1.57: The extensions of a language, the own ones of the theme too
@@ -118,11 +119,13 @@ const std::vector<LanguageInfo> &all()
         {QT_TRANSLATE_NOOP("Menu", "CoffeeScript"), QStringLiteral("coffeescript"), QT_TRANSLATE_NOOP("StatusBar", "CoffeeScript file")},
         {QT_TRANSLATE_NOOP("Menu", "CSS"), QStringLiteral("css"), QT_TRANSLATE_NOOP("StatusBar", "Cascade Style Sheets File")},
         {QT_TRANSLATE_NOOP("Menu", "D"), QStringLiteral("d"), QT_TRANSLATE_NOOP("StatusBar", "D programming language")},
+        {QT_TRANSLATE_NOOP("Menu", "Dart"), QStringLiteral("dart"), QT_TRANSLATE_NOOP("StatusBar", "Dart source file")},
         {QT_TRANSLATE_NOOP("Menu", "Diff"), QStringLiteral("diff"), QT_TRANSLATE_NOOP("StatusBar", "Diff file")},
         {QT_TRANSLATE_NOOP("Menu", "Erlang"), QStringLiteral("erlang"), QT_TRANSLATE_NOOP("StatusBar", "Erlang file")},
         {QT_TRANSLATE_NOOP("Menu", "ErrorList"), QStringLiteral("errorlist"), QT_TRANSLATE_NOOP("StatusBar", "ErrorList file")},
         {QT_TRANSLATE_NOOP("Menu", "Escape Sequence (ANSI)"), QStringLiteral("escseq"), QT_TRANSLATE_NOOP("StatusBar", "Escape Sequence (ANSI) file")},
         {QT_TRANSLATE_NOOP("Menu", "ESCRIPT"), QStringLiteral("escript"), QT_TRANSLATE_NOOP("StatusBar", "ESCRIPT file")},
+        {QT_TRANSLATE_NOOP("Menu", "F#"), QStringLiteral("fsharp"), QT_TRANSLATE_NOOP("StatusBar", "F# source file")},
         {QT_TRANSLATE_NOOP("Menu", "Forth"), QStringLiteral("forth"), QT_TRANSLATE_NOOP("StatusBar", "Forth file")},
         {QT_TRANSLATE_NOOP("Menu", "Fortran (free form)"), QStringLiteral("fortran"), QT_TRANSLATE_NOOP("StatusBar", "Fortran free form source file")},
         {QT_TRANSLATE_NOOP("Menu", "Fortran (fixed form)"), QStringLiteral("fortran77"), QT_TRANSLATE_NOOP("StatusBar", "Fortran fixed form source file")},
@@ -146,6 +149,7 @@ const std::vector<LanguageInfo> &all()
         {QT_TRANSLATE_NOOP("Menu", "LISP"), QStringLiteral("lisp"), QT_TRANSLATE_NOOP("StatusBar", "List Processing language file")},
         {QT_TRANSLATE_NOOP("Menu", "Lua"), QStringLiteral("lua"), QT_TRANSLATE_NOOP("StatusBar", "Lua source File")},
         {QT_TRANSLATE_NOOP("Menu", "Makefile"), QStringLiteral("makefile"), QT_TRANSLATE_NOOP("StatusBar", "Makefile")},
+        {QT_TRANSLATE_NOOP("Menu", "Markdown"), QStringLiteral("markdown"), QT_TRANSLATE_NOOP("StatusBar", "Markdown file")},
         {QT_TRANSLATE_NOOP("Menu", "Matlab"), QStringLiteral("matlab"), QT_TRANSLATE_NOOP("StatusBar", "MATrix LABoratory")},
         {QT_TRANSLATE_NOOP("Menu", "Microsoft Transact-SQL"), QStringLiteral("mssql"), QT_TRANSLATE_NOOP("StatusBar", "Microsoft Transact-SQL (SQL Server) file")},
         {QT_TRANSLATE_NOOP("Menu", "MMIXAL"), QStringLiteral("mmixal"), QT_TRANSLATE_NOOP("StatusBar", "MMIXAL file")},
@@ -191,6 +195,7 @@ const std::vector<LanguageInfo> &all()
         {QT_TRANSLATE_NOOP("Menu", "Verilog"), QStringLiteral("verilog"), QT_TRANSLATE_NOOP("StatusBar", "Verilog file")},
         {QT_TRANSLATE_NOOP("Menu", "XML"), QStringLiteral("xml"), QT_TRANSLATE_NOOP("StatusBar", "eXtensible Markup Language file")},
         {QT_TRANSLATE_NOOP("Menu", "YAML"), QStringLiteral("yaml"), QT_TRANSLATE_NOOP("StatusBar", "YAML Ain't Markup Language")},
+        {QT_TRANSLATE_NOOP("Menu", "Zig"), QStringLiteral("zig"), QT_TRANSLATE_NOOP("StatusBar", "Zig source file")},
     };
     return table;
 }
@@ -258,7 +263,13 @@ const std::vector<Extensions> &extensionsFromFile()
     static const std::vector<Extensions> extensions = [] {
         const QString own = QStandardPaths::writableLocation(QStandardPaths::GenericConfigLocation) + QStringLiteral("/chrono-text/langs.xml");
         std::vector<Extensions> read = QFileInfo::exists(own) ? readExtensions(own) : std::vector<Extensions>();
-        return read.empty() ? readExtensions(QStringLiteral(":/data/langs.xml")) : read;
+        if (read.empty())
+            read = readExtensions(QStringLiteral(":/data/langs.xml"));
+        for (Extensions &more : readExtensions(QStringLiteral(":/data/more_langs.xml"))) {
+            if (std::none_of(read.begin(), read.end(), [&more](const Extensions &each) { return each.name == more.name; }))
+                read.push_back(std::move(more));
+        }
+        return read;
     }();
     return extensions;
 }

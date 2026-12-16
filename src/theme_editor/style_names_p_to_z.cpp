@@ -20,9 +20,10 @@
 #include <QtGlobal>
 
 // --- Version ------------------------------------------------------------
-// style_names_p_to_z.cpp 0.1.64
+// style_names_p_to_z.cpp 0.1.65
 
 // --- Version history ----------------------------------------------------
+// v0.1.65: Markdown, Dart, Zig and F#
 // v0.1.64: Initial release
 
 namespace chrono_text {
@@ -489,6 +490,27 @@ const Table &namesFromPToZ()
             {20, QT_TRANSLATE_NOOP("ThemeEditor", "Text between quotes")},
             {21, QT_TRANSLATE_NOOP("ThemeEditor", "Special characters after @")},
             {22, QT_TRANSLATE_NOOP("ThemeEditor", "Line ends in text of several lines")},
+        }},
+        {"zig", {
+            {0, QT_TRANSLATE_NOOP("ThemeEditor", "Other text")},
+            {10, QT_TRANSLATE_NOOP("ThemeEditor", "Names")},
+            {17, QT_TRANSLATE_NOOP("ThemeEditor", "Names between @ and quotes")},
+            {13, QT_TRANSLATE_NOOP("ThemeEditor", "Keywords")},
+            {14, QT_TRANSLATE_NOOP("ThemeEditor", "Fixed values")},
+            {15, QT_TRANSLATE_NOOP("ThemeEditor", "Keywords, list 3")},
+            {16, QT_TRANSLATE_NOOP("ThemeEditor", "Types")},
+            {11, QT_TRANSLATE_NOOP("ThemeEditor", "Names of functions")},
+            {12, QT_TRANSLATE_NOOP("ThemeEditor", "Built-in functions after @")},
+            {4, QT_TRANSLATE_NOOP("ThemeEditor", "Numbers")},
+            {7, QT_TRANSLATE_NOOP("ThemeEditor", "Text between quotes")},
+            {8, QT_TRANSLATE_NOOP("ThemeEditor", "Lines of text after \\\\")},
+            {6, QT_TRANSLATE_NOOP("ThemeEditor", "Single characters")},
+            {9, QT_TRANSLATE_NOOP("ThemeEditor", "Escape sequences")},
+            {18, QT_TRANSLATE_NOOP("ThemeEditor", "Text without an end quote")},
+            {5, QT_TRANSLATE_NOOP("ThemeEditor", "Signs and operators")},
+            {1, QT_TRANSLATE_NOOP("ThemeEditor", "Comments after //")},
+            {2, QT_TRANSLATE_NOOP("ThemeEditor", "Documentation comments after ///")},
+            {3, QT_TRANSLATE_NOOP("ThemeEditor", "Comments about the file after //!")},
         }},
     };
     return names;

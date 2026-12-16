@@ -22,9 +22,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_text_styler.cpp 0.1.64
+// test_text_styler.cpp 0.1.65
 
 // --- Version history ----------------------------------------------------
+// v0.1.65: Markdown, Dart, Zig and F#
 // v0.1.64: HTML, PHP and ASP in one text; escape sequences; Forth
 // v0.1.61: Selected text keeps its color when text is selected in another window
 // v0.0.22: The user's own extensions
@@ -59,6 +60,7 @@ private slots:
     void escapeSequencesColorTheText();
     void forthKnowsItsWords();
     void theDosStyleHasItsColor();
+    void fourMoreLanguagesInEveryTheme();
 
 private:
     Document *openWith(const QString &name, const QByteArray &text);
@@ -117,10 +119,47 @@ void TestTextStyler::forthKnowsItsWords()
     QCOMPARE(styleAt(document, 6), SCE_FORTH_KEYWORD);
 }
 
+void TestTextStyler::fourMoreLanguagesInEveryTheme()
+{
+    struct Example {
+        const char *file;
+        const char *text;
+        const char *lexer;
+        int style;  // of the first sign
+    };
+    const std::vector<Example> examples{{"a.md", "# Birds", "markdown", SCE_MARKDOWN_HEADER1}, {"a.dart", "class Bird {}", "dart", SCE_DART_KW_PRIMARY},
+                                        {"a.zig", "const a = 1;", "zig", SCE_ZIG_KW_PRIMARY}, {"a.fsx", "let a = 1", "fsharp", SCE_FSHARP_KEYWORD}};
+    for (const Example &each : examples) {
+        Document *document = openWith(each.file, each.text);
+        QCOMPARE(lexerOf(document), QByteArray(each.lexer));
+        QCOMPARE(styleAt(document, 0), each.style);
+        QCOMPARE(document->textArea()->send(SCI_STYLEGETFORE, static_cast<Scintilla::uptr_t>(each.style)), colour(0x0000FF));
+        QCOMPARE(document->textArea()->send(SCI_STYLEGETBOLD, static_cast<Scintilla::uptr_t>(each.style)), 1);
+    }
+    // Every shipped theme gives them the colors of its own keywords.
+    for (const QString &name : text_themes::names()) {
+        const TextTheme theme = text_themes::load(name);
+        const auto colorOf = [&theme](const QString &language, int id) {
+            const LexerTheme *lexer = theme.lexer(language);
+            const auto found = std::find_if(lexer->styles.begin(), lexer->styles.end(), [id](const ThemeStyle &style) { return style.id == id; });
+            return found->foreground;
+        };
+        const std::optional<QColor> keyword = colorOf("cpp", SCE_C_WORD);
+        for (const Example &each : examples) {
+            QVERIFY2(theme.lexer(each.lexer) != nullptr && theme.lexer(each.lexer)->isDerived, qPrintable(name));
+            QVERIFY2(colorOf(each.lexer, each.style) == keyword, qPrintable(name));
+        }
+    }
+}
+
 void TestTextStyler::theDosStyleHasItsColor()
 {
     Document *document = openWith("a.nfo", "words");
     QCOMPARE(document->textArea()->send(SCI_STYLEGETFORE, 0), colour(0x2E2E2E));
+    QCOMPARE(document->textArea()->send(SCI_STYLEGETSIZE, 0), 10);
+    QByteArray font(64, '\0');
+    font.resize(static_cast<qsizetype>(document->textArea()->send(SCI_STYLEGETFONT, 0, reinterpret_cast<Scintilla::sptr_t>(font.data()))));
+    QCOMPARE(QString::fromUtf8(font), availableFont("Lucida Console"));
     document->setLanguage("normal");
     QCOMPARE(document->textArea()->send(SCI_STYLEGETFORE, 0), colour(0x000000));
 }

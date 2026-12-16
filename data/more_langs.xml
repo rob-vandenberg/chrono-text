@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- The languages that langs.xml doesn't have, in the same format. The words come from the public documentation of each language. -->
+<ChronoText>
+    <Languages>
+        <Language name="dart" ext="dart" commentLine="//" commentStart="/*" commentEnd="*/">
+            <Keywords name="instre1">assert async await break case catch class const continue default do else enum extends false final finally for if in is new null rethrow return super switch sync this throw true try var void when while with yield</Keywords>
+            <Keywords name="instre2">abstract as base covariant deferred export extension external factory get hide implements import interface late library mixin of on operator part required sealed set show static typedef</Keywords>
+            <Keywords name="type1">identical identityHashCode main print</Keywords>
+            <Keywords name="type2">BigInt Comparable DateTime Duration Enum Error Exception Function Future FutureOr Iterable Iterator List Map MapEntry Match Never Null Object Pattern Record RegExp Runes Set Sink StackTrace Stopwatch Stream String StringBuffer StringSink Symbol Type Uri bool double dynamic int num</Keywords>
+        </Language>
+        <Language name="fsharp" ext="fs fsi fsx fsscript" commentLine="//" commentStart="(*" commentEnd="*)">
+            <Keywords name="instre1">abstract and as assert base begin class const default delegate do do! done downcast downto elif else end exception extern false finally fixed for fun function global if in inherit inline interface internal lazy let let! match match! member module mutable namespace new null of open or override private public rec return return! select sig static struct then to true try type upcast use use! val void when while while! with yield yield!</Keywords>
+            <Keywords name="instre2">abs box ceil choose collect compare concat contains countBy defaultArg distinct eprintf eprintfn exists exit failwith failwithf filter find floor fold forall fprintf fprintfn fst groupBy hash head id ignore invalidArg isEmpty isNull iter iteri length limitedHash map mapi max maxBy min minBy not nullArg partition pown printf printfn raise reduce ref reraise rev round sign snd sort sortBy sprintf sqrt stderr stdin stdout sum sumBy tail toArray toList toSeq truncate tryFind unbox zip</Keywords>
+            <Keywords name="type1">Array Async Choice Error List Map None Ok Option Result Seq Set Some String System array bigint bool byte byref char decimal double exn float float32 int int16 int32 int64 int8 list nativeint obj option sbyte seq single string uint uint16 uint32 uint64 uint8 unativeint unit voption</Keywords>
+            <Keywords name="type2"></Keywords>
+            <Keywords name="type3"></Keywords>
+        </Language>
+        <Language name="markdown" ext="md markdown mdown mkd" commentStart="&lt;!--" commentEnd="--&gt;"/>
+        <Language name="zig" ext="zig zon" commentLine="//">
+            <Keywords name="instre1">addrspace align allowzero and anyframe anytype asm async await break callconv catch comptime const continue defer else enum errdefer error export extern fn for if inline linksection noalias noinline nosuspend opaque or orelse packed pub resume return struct suspend switch test threadlocal try union unreachable usingnamespace var volatile while</Keywords>
+            <Keywords name="instre2">false null true undefined</Keywords>
+            <Keywords name="type1"></Keywords>
+            <Keywords name="type2">anyerror anyopaque bool c_char c_int c_long c_longdouble c_longlong c_short c_uint c_ulong c_ulonglong c_ushort comptime_float comptime_int f128 f16 f32 f64 f80 i128 i16 i32 i64 i8 isize noreturn type u1 u128 u16 u2 u3 u32 u4 u5 u6 u64 u7 u8 usize void</Keywords>
+        </Language>
+    </Languages>
+</ChronoText>

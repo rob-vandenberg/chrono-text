@@ -26,9 +26,10 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// text_theme.h 0.1.58
+// text_theme.h 0.1.65
 
 // --- Version history ----------------------------------------------------
+// v0.1.65: Languages whose styles are derived
 // v0.1.58: The values as the file has them, for the page Styles; the own copies
 // v0.0.32: The list of themes
 // v0.0.19: Initial release
@@ -70,6 +71,8 @@ struct LexerTheme {
     // The user's own extra extensions, which come first when a file's language is recognised.
     QStringList extensions;
     std::vector<ThemeStyle> styles;
+    // The theme file doesn't have the language: its styles come from those of others (derived_styles.h).
+    bool isDerived = false;
 
     bool operator==(const LexerTheme &) const = default;
 };

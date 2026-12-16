@@ -1,0 +1,21 @@
+/// Counts the birds in a garden.
+/* A garden ⟦with its⟧ birds */
+import 'package:garden/trees.dart';
+
+/** One kind of bird. */
+class Bird {
+  const Bird(this.name, {this.seen = 0});
+  final String name;
+  final int seen;
+  @override
+  String toString() => '$name: $seen\n';
+}
+
+void main() {
+  var birds = [Bird('Robin', seen: 12), Bird("Wren")];
+  print(birds.first);  // one of them‸
+  print(r'C:\garden' + '${birds.length * 2} wings');
+  print('''Thank you
+for counting.''');
+  print(#garden);
+}

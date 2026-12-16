@@ -1,10 +1,11 @@
 cmake_minimum_required(VERSION 3.16)
-project(chrono-text VERSION 0.1.64 LANGUAGES CXX)
+project(chrono-text VERSION 0.1.65 LANGUAGES CXX)
 
 # --- Version ------------------------------------------------------------
-# CMakeLists.txt 0.1.64
+# CMakeLists.txt 0.1.65
 
 # --- Version history ----------------------------------------------------
+# v0.1.65: Markdown, Dart, Zig and F#
 # v0.1.64: Samples and plain names for all languages
 # v0.1.63: The user's own keywords and extensions
 # v0.1.62: The theme at the top right of the Theme Editor
@@ -132,6 +133,7 @@ add_library(chrono_text_core STATIC
     src/documents/status_bar_sections.cpp
     src/documents/status_bar_menu.cpp
     src/documents/languages.cpp
+    src/documents/derived_styles.cpp
     src/documents/text_theme.cpp
     src/documents/all_styles.cpp
     src/documents/theme_changes.cpp
@@ -250,7 +252,7 @@ target_compile_options(chrono_text_core PRIVATE -Wall -Wextra -Wpedantic)
 target_link_libraries(chrono_text_core PUBLIC Qt6::Widgets Qt6::Svg Qt6::Network scintilla_qt lexilla PkgConfig::UCHARDET)
 # The application icon: its one source is art/chrono-text.svg (G-51)
 # The languages' names and extensions, the reference program's file unchanged (decision 19)
-qt_add_resources(chrono_text_core "languages" PREFIX "/data" BASE data FILES data/langs.xml)
+qt_add_resources(chrono_text_core "languages" PREFIX "/data" BASE data FILES data/langs.xml data/more_langs.xml)
 # The theme files, the reference program's own without the comments that name it (decision 25)
 file(GLOB CHRONO_TEXT_THEMES CONFIGURE_DEPENDS data/themes/*.xml)
 qt_add_resources(chrono_text_core "themes" PREFIX "/data" BASE data FILES ${CHRONO_TEXT_THEMES})

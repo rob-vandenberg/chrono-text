@@ -279,7 +279,11 @@ to 4), and the owner's decisions.
     language's Lexilla lexer with its keyword lists (02b section 5 and 03 section 4.2, each with the theme's extra
     words), its sub-styles (the theme's style 128 the first) and its lexer properties, then the language's styles in
     file order, then the global styles line numbers, brace highlight, bad brace and indent guide. Normal Text
-    and a language without styles in the theme keep the Default Style everywhere; MS-DOS Style has one style of its own.
+    and a language without styles in the theme keep the Default Style everywhere; MS-DOS Style has one style of its own, with
+    the font Lucida Console at 10 points when the theme gives it no font.
+    Markdown (md, markdown, mdown, mkd), Dart (dart), Zig (zig, zon) and F# (fs, fsi, fsx, fsscript) are languages as
+    all others. A theme without one of them gives it the look of the matching parts of the languages it has; the shipped
+    theme files stay as they are, and a language comes into the user's copy when the user changes one of its parts.
     HTML, PHP, ASP and JSP have the styles and keywords of html, the JavaScript inside it, php and asp together. In an
     Escape Sequence or ErrorList text the sequences color the text after them. Objective-C uses the C++ lexer
     with lists 0 to 3. A font the system lacks (the default theme's Courier New, the dark theme's Consolas) becomes
@@ -385,7 +389,7 @@ to 4), and the owner's decisions.
          Delete (x) (the owner, 15 December 2026). Another theme keeps the language and the part that were chosen. The sidebar has "All languages" and then the languages in
          alphabetical order. The search above it finds a language by its name and by the names of its parts in the theme that is edited, the plain ones and those of the
          theme file, never by the words of a sample. Languages whose own name has the words go first. A language found by a part opens with that part chosen. The languages have their names of the Language menu; the search finds those of the theme file too. It opens at the language of the current tab, or at All languages.
-      2. The page of a language has a short sample text of our own, not to be changed, in the theme that is edited, at the size of the text area without its zoom. A
+      2. The page of a language has, under the sentence "Click on what you want to change" in the same frame, a short sample text of our own, not to be changed, in the theme that is edited, at the size of the text area without its zoom. A
          click chooses the part under the mouse: everything of that part gets a frame, and what is under the mouse a thin one, with its name as a hint. Line numbers,
          selected words, the caret (with a few pixels beside it) and the line with the caret are parts too; any other empty place is "Normal text". With the keyboard
          the arrow keys, Home and End move the caret, and the part at the caret is chosen. It opens with the comments chosen. Every language has a

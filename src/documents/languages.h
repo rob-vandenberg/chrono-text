@@ -26,9 +26,10 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// languages.h 0.1.64
+// languages.h 0.1.65
 
 // --- Version history ----------------------------------------------------
+// v0.1.65: Markdown, Dart, Zig and F#
 // v0.1.64: The name of a language as the program shows it
 // v0.1.63: The user's own keywords and extensions
 // v0.1.57: The extensions of a language, the own ones of the theme too
@@ -68,7 +69,8 @@ struct Extensions {
     // The attribute tabSettings: the size of an indent, plus 128 when it is made of spaces; none when it has none.
     std::optional<int> tabSettings = std::nullopt;
 };
-// The languages of langs.xml: the user's own copy in the settings folder when it has any, else the shipped one.
+// The languages of langs.xml: the user's own copy in the settings folder when it has any, else the shipped one. Those of
+// more_langs.xml that it doesn't have come after them.
 const std::vector<Extensions> &extensionsFromFile();
 // The languages of one langs.xml file; empty when it cannot be read.
 std::vector<Extensions> readExtensions(const QString &file);

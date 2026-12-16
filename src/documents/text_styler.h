@@ -31,9 +31,10 @@
 class ScintillaEditBase;
 
 // --- Version ------------------------------------------------------------
-// text_styler.h 0.1.63
+// text_styler.h 0.1.65
 
 // --- Version history ----------------------------------------------------
+// v0.1.65: The font of MS-DOS Style
 // v0.1.63: The user's own keywords and extensions
 // v0.1.62: A theme that gets another name
 // v0.1.61: Tells that there are other themes; a theme file from elsewhere can do no harm
@@ -59,6 +60,8 @@ void applyTextTheme(ScintillaEditBase *area, const TextTheme &theme, const QStri
 void applyThemeStyles(ScintillaEditBase *area, const TextTheme &theme, const QString &language);
 // The font a theme names, or the program's own monospaced font when the system does not have it.
 QString availableFont(const QString &name);
+// The style as it is used: that of MS-DOS Style has a font of its own when the theme gives it none.
+ThemeStyle withFont(const QString &language, ThemeStyle style);
 
 // The themes of the text area in light and in dark mode, by the name of their files.
 struct ModeThemes {

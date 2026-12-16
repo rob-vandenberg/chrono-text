@@ -20,9 +20,10 @@
 #include <QtGlobal>
 
 // --- Version ------------------------------------------------------------
-// style_names_a_to_e.cpp 0.1.64
+// style_names_a_to_e.cpp 0.1.65
 
 // --- Version history ----------------------------------------------------
+// v0.1.65: Markdown, Dart, Zig and F#
 // v0.1.64: Initial release
 
 namespace chrono_text {
@@ -314,6 +315,36 @@ const Table &namesFromAToE()
             {17, QT_TRANSLATE_NOOP("ThemeEditor", "Unknown documentation keywords")},
             {18, QT_TRANSLATE_NOOP("ThemeEditor", "Text between backquotes")},
             {19, QT_TRANSLATE_NOOP("ThemeEditor", "Raw text between quotes")},
+        }},
+        {"dart", {
+            {0, QT_TRANSLATE_NOOP("ThemeEditor", "Other text")},
+            {14, QT_TRANSLATE_NOOP("ThemeEditor", "Names")},
+            {23, QT_TRANSLATE_NOOP("ThemeEditor", "Keywords")},
+            {24, QT_TRANSLATE_NOOP("ThemeEditor", "Keywords, list 2")},
+            {25, QT_TRANSLATE_NOOP("ThemeEditor", "Built-in functions")},
+            {26, QT_TRANSLATE_NOOP("ThemeEditor", "Types")},
+            {20, QT_TRANSLATE_NOOP("ThemeEditor", "Numbers")},
+            {5, QT_TRANSLATE_NOOP("ThemeEditor", "Text between single quotes")},
+            {6, QT_TRANSLATE_NOOP("ThemeEditor", "Text between double quotes")},
+            {7, QT_TRANSLATE_NOOP("ThemeEditor", "Text between three single quotes")},
+            {8, QT_TRANSLATE_NOOP("ThemeEditor", "Text between three double quotes")},
+            {9, QT_TRANSLATE_NOOP("ThemeEditor", "Raw text between single quotes")},
+            {10, QT_TRANSLATE_NOOP("ThemeEditor", "Raw text between double quotes")},
+            {11, QT_TRANSLATE_NOOP("ThemeEditor", "Raw text between three single quotes")},
+            {12, QT_TRANSLATE_NOOP("ThemeEditor", "Raw text between three double quotes")},
+            {13, QT_TRANSLATE_NOOP("ThemeEditor", "Escape sequences")},
+            {15, QT_TRANSLATE_NOOP("ThemeEditor", "Names in text")},
+            {17, QT_TRANSLATE_NOOP("ThemeEditor", "Signs in text")},
+            {27, QT_TRANSLATE_NOOP("ThemeEditor", "Text without an end quote")},
+            {21, QT_TRANSLATE_NOOP("ThemeEditor", "Names before a colon")},
+            {18, QT_TRANSLATE_NOOP("ThemeEditor", "Symbols after #")},
+            {19, QT_TRANSLATE_NOOP("ThemeEditor", "Symbols of signs after #")},
+            {22, QT_TRANSLATE_NOOP("ThemeEditor", "Annotations")},
+            {16, QT_TRANSLATE_NOOP("ThemeEditor", "Signs and operators")},
+            {3, QT_TRANSLATE_NOOP("ThemeEditor", "Comments")},
+            {1, QT_TRANSLATE_NOOP("ThemeEditor", "Comments after //")},
+            {4, QT_TRANSLATE_NOOP("ThemeEditor", "Documentation comments")},
+            {2, QT_TRANSLATE_NOOP("ThemeEditor", "Documentation comments after ///")},
         }},
         {"diff", {
             {0, QT_TRANSLATE_NOOP("ThemeEditor", "Lines that stayed the same")},

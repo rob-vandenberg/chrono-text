@@ -16,6 +16,7 @@
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 #include "application_setup.h"
+#include "documents/derived_styles.h"
 #include "documents/file_commands.h"
 #include "documents/document.h"
 #include "documents/document_tabs.h"
@@ -57,9 +58,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_theme_editor.cpp 0.1.64
+// test_theme_editor.cpp 0.1.65
 
 // --- Version history ----------------------------------------------------
+// v0.1.65: Markdown, Dart, Zig and F#
 // v0.1.64: Samples and plain names for all languages
 // v0.1.63: OK, Apply and Cancel, as in the Settings window
 // v0.1.62: The theme at the top right, with New, Rename and Delete; the search finds the names of parts
@@ -105,6 +107,8 @@ private slots:
     void everySampleShowsItsLanguage();
     void everyPartHasItsOwnName();
     void htmlAroundAScript();
+    void aDerivedLanguageComesIntoTheFileWhenItChanges();
+    void msDosStyleShowsItsOwnFont();
     void namesOfTheLanguageMenu();
     void aNewThemeSaysWhatItCopies();
     void aPartThatTheThemeDoesNotHave();
@@ -322,6 +326,7 @@ void TestThemeEditor::onlyTheChangedValuesDiffer()
     word.fontName = QString::fromUtf8("Größe & <x>");
     word.fontSize = 14;
     word.countColours();
+    derived_styles::follow(to, from, QStringLiteral("cpp"));
     const std::optional<QByteArray> after = theme_file::changed(before, from, to);
     QVERIFY(after.has_value());
     QCOMPARE(*text_themes::parse(*after), to);
@@ -876,6 +881,45 @@ void TestThemeEditor::everySampleShowsItsLanguage()
     QVERIFY2(problems.isEmpty(), qPrintable(problems.join('\n')));
 }
 
+void TestThemeEditor::aDerivedLanguageComesIntoTheFileWhenItChanges()
+{
+    const QString file = folder() + "stylers.xml";
+    const QByteArray shipped = read(":/data/themes/stylers.xml");
+    const auto colorOf = [this](const QString &language, int style) { return m_window->textStyler()->theme().lexer(language)->styles[static_cast<std::size_t>(style)].foreground; };
+    // It follows the language it comes from.
+    window()->showLanguage("cpp");
+    page()->choose({"cpp", 1, {}});
+    choose(page()->textColor(), Qt::red);
+    QCOMPARE(colorOf("dart", 3), QColor(Qt::red));
+    QCOMPARE(colorOf("zig", 1), QColor(0, 0x80, 0));  // C++ comments after // are another part
+    window()->applyButton()->click();
+    QVERIFY(!read(file).contains("\"dart\""));
+    // Its own change comes into the file, with the whole language.
+    window()->showLanguage("dart");
+    page()->choose({"dart", 3, {}});
+    choose(page()->textColor(), Qt::blue);
+    window()->applyButton()->click();
+    const QByteArray written = read(file);
+    QVERIFY(written.contains("<LexerType name=\"dart\" desc=\"Dart\" ext=\"\">"));
+    QVERIFY(!written.contains("\"zig\""));
+    QCOMPARE(written.count("<LexerType "), shipped.count("<LexerType ") + 1);
+    QCOMPARE(text_themes::load("stylers.xml").lexer("dart")->styles[3].foreground, QColor(Qt::blue));
+    // From now on it is the user's own.
+    window()->showLanguage("cpp");
+    page()->choose({"cpp", 1, {}});
+    choose(page()->textColor(), Qt::darkGreen);
+    QCOMPARE(colorOf("dart", 3), QColor(Qt::blue));
+}
+
+void TestThemeEditor::msDosStyleShowsItsOwnFont()
+{
+    window()->showLanguage("nfo");
+    QVERIFY(!page()->fontList()->isHidden() && page()->fontList()->isEnabled());
+    QVERIFY(page()->fontList()->currentText().startsWith("Lucida Console"));
+    QCOMPARE(page()->sizeList()->currentText(), QString("10"));
+    QVERIFY(page()->fontList()->findText("Same as normal text") < 0);
+}
+
 void TestThemeEditor::htmlAroundAScript()
 {
     window()->showLanguage("javascript");
@@ -1163,7 +1207,8 @@ void TestThemeEditor::theSearchFindsParts()
     window()->searchField()->setText("number");
     QVERIFY(list->count() > 10);
     edit("Mine.xml");
-    QTRY_COMPARE(found(), QStringList("Python"));
+    QTRY_COMPARE(found(), QStringList({"Dart", "F#", "Markdown", "Python", "Zig"}));  // the theme gives four languages their parts itself
+    window()->showLanguage("python");
     QCOMPARE(heading(), QString("Numbers"));
 }
 

@@ -18,6 +18,8 @@
 
 #include "documents/text_theme.h"
 
+#include "documents/derived_styles.h"
+
 #include <QCoreApplication>
 #include <QDir>
 #include <QFile>
@@ -28,9 +30,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// text_theme.cpp 0.1.58
+// text_theme.cpp 0.1.65
 
 // --- Version history ----------------------------------------------------
+// v0.1.65: Languages whose styles are derived
 // v0.1.58: The values as the file has them, for the page Styles; the own copies
 // v0.0.32: The list of themes
 // v0.0.19: Initial release
@@ -146,6 +149,7 @@ std::optional<TextTheme> parse(const QByteArray &text)
     }
     if (reader.hasError() || (theme.lexers.empty() && theme.globals.empty()))
         return std::nullopt;
+    derived_styles::add(theme);
     return theme;
 }
 

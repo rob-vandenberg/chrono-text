@@ -63,9 +63,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_settings_of_languages.cpp 0.1.64
+// test_settings_of_languages.cpp 0.1.65
 
 // --- Version history ----------------------------------------------------
+// v0.1.65: Markdown, Dart, Zig and F#
 // v0.1.64: An extension with a dot inside
 // v0.1.63: The user's own keywords and extensions
 // v0.1.60: The page Edit theme is gone
@@ -278,7 +279,7 @@ void TestSettingsOfLanguages::oneListWithoutLetters()
     const QStringList all = texts(menu());
     QCOMPARE(all.size(), static_cast<qsizetype>(languages::all().size()) - 1 + 4);  // two lines and the User Defined Languages
     QCOMPARE(all.mid(0, 5), QStringList({"None (Normal Text)", "|", "Ada", "ASN.1", "ASP"}));
-    QCOMPARE(all.mid(all.size() - 5), QStringList({"XML", "YAML", "|", "User Defined Language", "User-Defined"}));
+    QCOMPARE(all.mid(all.size() - 6), QStringList({"XML", "YAML", "Zig", "|", "User Defined Language", "User-Defined"}));
     // The marks stay right, and the items work.
     m_window->languageMenuItems()->action("sql")->trigger();
     QCOMPARE(m_window->documentTabs()->current()->language(), QString("sql"));

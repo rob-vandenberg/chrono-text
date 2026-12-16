@@ -23,9 +23,10 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// theme_file.cpp 0.1.58
+// theme_file.cpp 0.1.65
 
 // --- Version history ----------------------------------------------------
+// v0.1.65: A language that the file doesn't have is added to it
 // v0.1.58: Initial release
 
 namespace chrono_text {
@@ -89,6 +90,50 @@ void collect(std::map<Key, Values> &changes, const QString &language, const std:
         if (!values.empty())
             changes.emplace(Key(language, to[index].name, to[index].id), std::move(values));
     }
+}
+
+// A whole language, as the theme files have it.
+QByteArray written(const LexerTheme &lexer, const QByteArray &lineEnd)
+{
+    QByteArray result = "        <LexerType name=\"" + written(lexer.name) + "\" desc=\"" + written(lexer.description) + "\" ext=\"" + written(lexer.extensions.join(QLatin1Char(' '))) + "\">" + lineEnd;
+    for (const ThemeStyle &style : lexer.styles) {
+        result += "            <WordsStyle name=\"" + written(style.name) + "\" styleID=\"" + QByteArray::number(style.id) + '"';
+        // A color that isn't there stays away, so that normal text shows through as before.
+        if (style.writtenForeground)
+            result += " fgColor=\"" + written(style.writtenForeground) + '"';
+        if (style.writtenBackground)
+            result += " bgColor=\"" + written(style.writtenBackground) + '"';
+        if (style.countedColours != 3)
+            result += " colorStyle=\"" + QByteArray::number(style.countedColours) + '"';
+        result += " fontName=\"" + written(style.fontName) + "\" fontStyle=\"" + written(style.fontStyle) + "\" fontSize=\"" + written(style.fontSize) + '"';
+        if (!style.keywordClass.isEmpty())
+            result += " keywordClass=\"" + written(style.keywordClass) + '"';
+        result += " />" + lineEnd;
+    }
+    return result + "        </LexerType>" + lineEnd;
+}
+
+// Puts the languages behind the last one of the file.
+bool addLanguages(QByteArray &text, const std::vector<const LexerTheme *> &added)
+{
+    const QByteArray lineEnd = text.contains("\r\n") ? "\r\n" : "\n";
+    QByteArray languages;
+    for (const LexerTheme *lexer : added)
+        languages += written(*lexer, lineEnd);
+    qsizetype place = text.lastIndexOf("</LexerStyles");
+    if (place < 0) {  // a theme with global styles alone
+        place = text.indexOf("<GlobalStyles");
+        languages = "    <LexerStyles>" + lineEnd + languages + "    </LexerStyles>" + lineEnd;
+    }
+    if (place < 0)
+        return false;
+    // Before the spaces of that line.
+    while (place > 0 && (text[place - 1] == ' ' || text[place - 1] == '\t'))
+        --place;
+    if (place > 0 && text[place - 1] != '\n')
+        languages.prepend(lineEnd);
+    text.insert(place, languages);
+    return true;
 }
 
 // The attributes of the tag whose name ends at `at`, which comes to stand on its ">" or "/>".
@@ -192,9 +237,16 @@ namespace theme_file {
 std::optional<QByteArray> changed(const QByteArray &text, const TextTheme &from, const TextTheme &to)
 {
     std::map<Key, Values> changes;
+    std::vector<const LexerTheme *> added;
     collect(changes, QString(), from.globals, to.globals);
-    for (std::size_t index = 0; index < from.lexers.size() && index < to.lexers.size(); ++index)
-        collect(changes, to.lexers[index].name, from.lexers[index].styles, to.lexers[index].styles);
+    for (std::size_t index = 0; index < from.lexers.size() && index < to.lexers.size(); ++index) {
+        if (to.lexers[index].isDerived)
+            continue;  // it follows the other languages, and the file doesn't have it
+        if (from.lexers[index].isDerived)
+            added.push_back(&to.lexers[index]);
+        else
+            collect(changes, to.lexers[index].name, from.lexers[index].styles, to.lexers[index].styles);
+    }
 
     std::map<Key, Values> left = changes;
     QByteArray result;
@@ -233,10 +285,17 @@ std::optional<QByteArray> changed(const QByteArray &text, const TextTheme &from,
     if (!left.empty())
         return std::nullopt;
     result += QByteArrayView(text).sliced(copied);
+    if (!added.empty() && !addLanguages(result, added))
+        return std::nullopt;
 
     const std::optional<TextTheme> read = text_themes::parse(result);
     if (!read)
         return std::nullopt;
+    for (const LexerTheme *lexer : added) {
+        const LexerTheme *there = read->lexer(lexer->name);
+        if (there == nullptr || there->styles != lexer->styles)
+            return std::nullopt;
+    }
     for (const auto &[key, values] : changes) {
         const ThemeStyle *style = find(*read, key);
         const ThemeStyle *wanted = find(to, key);

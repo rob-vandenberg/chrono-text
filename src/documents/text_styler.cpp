@@ -35,9 +35,10 @@
 #include <array>
 
 // --- Version ------------------------------------------------------------
-// text_styler.cpp 0.1.64
+// text_styler.cpp 0.1.65
 
 // --- Version history ----------------------------------------------------
+// v0.1.65: The font of MS-DOS Style
 // v0.1.64: HTML, PHP, ASP and JSP have the styles of one another and of the JavaScript inside them; the DOS style has its color
 // v0.1.63: The user's own keywords and extensions
 // v0.1.62: A theme that gets another name
@@ -214,6 +215,20 @@ QString availableFont(const QString &name)
     return families.contains(name, Qt::CaseInsensitive) ? name : QStringLiteral("Noto Sans Mono");
 }
 
+ThemeStyle withFont(const QString &language, ThemeStyle style)
+{
+    if (language != QLatin1String("nfo"))
+        return style;
+    style.hasFont = true;
+    if (style.fontName.isEmpty()) {
+        constexpr int itsSize = 10;
+        style.fontName = QStringLiteral("Lucida Console");
+        if (style.fontSize.value_or(0) <= 0)
+            style.fontSize = itsSize;
+    }
+    return style;
+}
+
 void applyThemeStyles(ScintillaEditBase *area, const TextTheme &theme, const QString &language)
 {
     // 1 and 2: the Default Style, then every style reset to it.
@@ -240,8 +255,9 @@ void applyThemeStyles(ScintillaEditBase *area, const TextTheme &theme, const QSt
     }
     // Text without a lexer, the DOS style, has one style of its own in the theme.
     if (const LexerTheme *plain = setup.lexer.isEmpty() ? theme.lexer(language) : nullptr; plain != nullptr && !plain->styles.empty()) {
-        applyStyle(area, defaultStyle, plain->styles.front());
-        applyStyle(area, 0, plain->styles.front());
+        const ThemeStyle style = withFont(language, plain->styles.front());
+        applyStyle(area, defaultStyle, style);
+        applyStyle(area, 0, style);
     }
     // 4: the global styles that are Scintilla styles.
     for (const ThemeStyle &style : theme.globals) {

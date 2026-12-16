@@ -20,9 +20,10 @@
 #include <QtGlobal>
 
 // --- Version ------------------------------------------------------------
-// style_names_f_to_o.cpp 0.1.64
+// style_names_f_to_o.cpp 0.1.65
 
 // --- Version history ----------------------------------------------------
+// v0.1.65: Markdown, Dart, Zig and F#
 // v0.1.64: Initial release
 
 namespace chrono_text {
@@ -94,6 +95,28 @@ const Table &namesFromFToO()
             {10, QT_TRANSLATE_NOOP("ThemeEditor", "Preprocessor keywords")},
             {11, QT_TRANSLATE_NOOP("ThemeEditor", "Keywords, list 3")},
             {12, QT_TRANSLATE_NOOP("ThemeEditor", "Keywords, list 4")},
+        }},
+        {"fsharp", {
+            {0, QT_TRANSLATE_NOOP("ThemeEditor", "Other text")},
+            {6, QT_TRANSLATE_NOOP("ThemeEditor", "Names")},
+            {7, QT_TRANSLATE_NOOP("ThemeEditor", "Names between double backquotes")},
+            {1, QT_TRANSLATE_NOOP("ThemeEditor", "Keywords")},
+            {2, QT_TRANSLATE_NOOP("ThemeEditor", "Built-in functions")},
+            {3, QT_TRANSLATE_NOOP("ThemeEditor", "Types")},
+            {4, QT_TRANSLATE_NOOP("ThemeEditor", "Keywords, list 4")},
+            {5, QT_TRANSLATE_NOOP("ThemeEditor", "Keywords, list 5")},
+            {13, QT_TRANSLATE_NOOP("ThemeEditor", "Numbers")},
+            {15, QT_TRANSLATE_NOOP("ThemeEditor", "Text between quotes")},
+            {14, QT_TRANSLATE_NOOP("ThemeEditor", "Single characters")},
+            {16, QT_TRANSLATE_NOOP("ThemeEditor", "Text kept as it is")},
+            {19, QT_TRANSLATE_NOOP("ThemeEditor", "Places for values in text")},
+            {17, QT_TRANSLATE_NOOP("ThemeEditor", "Quotations")},
+            {18, QT_TRANSLATE_NOOP("ThemeEditor", "Attributes")},
+            {12, QT_TRANSLATE_NOOP("ThemeEditor", "Signs and operators")},
+            {10, QT_TRANSLATE_NOOP("ThemeEditor", "Preprocessor lines")},
+            {11, QT_TRANSLATE_NOOP("ThemeEditor", "Line numbers after #")},
+            {8, QT_TRANSLATE_NOOP("ThemeEditor", "Comments")},
+            {9, QT_TRANSLATE_NOOP("ThemeEditor", "Comments after //")},
         }},
         {"gdscript", {
             {0, QT_TRANSLATE_NOOP("ThemeEditor", "Other text")},
@@ -267,6 +290,33 @@ const Table &namesFromFToO()
             {10, QT_TRANSLATE_NOOP("ThemeEditor", "Special characters")},
             {11, QT_TRANSLATE_NOOP("ThemeEditor", "Options of a command")},
             {12, QT_TRANSLATE_NOOP("ThemeEditor", "Errors")},
+        }},
+        {"markdown", {
+            {0, QT_TRANSLATE_NOOP("ThemeEditor", "Text")},
+            {1, QT_TRANSLATE_NOOP("ThemeEditor", "Start of a line")},
+            {12, QT_TRANSLATE_NOOP("ThemeEditor", "Spaces before a line")},
+            {6, QT_TRANSLATE_NOOP("ThemeEditor", "Headings 1")},
+            {7, QT_TRANSLATE_NOOP("ThemeEditor", "Headings 2")},
+            {8, QT_TRANSLATE_NOOP("ThemeEditor", "Headings 3")},
+            {9, QT_TRANSLATE_NOOP("ThemeEditor", "Headings 4")},
+            {10, QT_TRANSLATE_NOOP("ThemeEditor", "Headings 5")},
+            {11, QT_TRANSLATE_NOOP("ThemeEditor", "Headings 6")},
+            {2, QT_TRANSLATE_NOOP("ThemeEditor", "Bold text between **")},
+            {3, QT_TRANSLATE_NOOP("ThemeEditor", "Bold text between __")},
+            {4, QT_TRANSLATE_NOOP("ThemeEditor", "Italic text between *")},
+            {5, QT_TRANSLATE_NOOP("ThemeEditor", "Italic text between _")},
+            {16, QT_TRANSLATE_NOOP("ThemeEditor", "Struck out text")},
+            {18, QT_TRANSLATE_NOOP("ThemeEditor", "Links and images")},
+            {19, QT_TRANSLATE_NOOP("ThemeEditor", "Code between backquotes")},
+            {20, QT_TRANSLATE_NOOP("ThemeEditor", "Code between double backquotes")},
+            {21, QT_TRANSLATE_NOOP("ThemeEditor", "Blocks of code")},
+            {13, QT_TRANSLATE_NOOP("ThemeEditor", "Signs of a list")},
+            {14, QT_TRANSLATE_NOOP("ThemeEditor", "Numbers of a list")},
+            {15, QT_TRANSLATE_NOOP("ThemeEditor", "Quotes after >")},
+            {17, QT_TRANSLATE_NOOP("ThemeEditor", "Lines across the page")},
+            {22, QT_TRANSLATE_NOOP("ThemeEditor", "Start and end of the properties")},
+            {23, QT_TRANSLATE_NOOP("ThemeEditor", "Values of the properties")},
+            {24, QT_TRANSLATE_NOOP("ThemeEditor", "Names of the properties")},
         }},
         {"matlab", {
             {0, QT_TRANSLATE_NOOP("ThemeEditor", "Other text")},

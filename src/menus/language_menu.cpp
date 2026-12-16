@@ -19,9 +19,10 @@
 #include "menus.h"
 
 // --- Version ------------------------------------------------------------
-// language_menu.cpp 0.0.16
+// language_menu.cpp 0.1.65
 
 // --- Version history ----------------------------------------------------
+// v0.1.65: Markdown, Dart, Zig and F#
 // v0.0.16: Initial release
 
 // The Language menu (description 02b section 1): the languages in letter submenus; the texts have no mnemonics.
@@ -54,6 +55,7 @@ const MenuDefinition &languageMenu()
         {1, QT_TRANSLATE_NOOP("Menu", "CSS")},
         {0, QT_TRANSLATE_NOOP("Menu", "D")},
         {1, QT_TRANSLATE_NOOP("Menu", "D")},
+        {1, QT_TRANSLATE_NOOP("Menu", "Dart")},
         {1, QT_TRANSLATE_NOOP("Menu", "Diff")},
         {0, QT_TRANSLATE_NOOP("Menu", "E")},
         {1, QT_TRANSLATE_NOOP("Menu", "Erlang")},
@@ -61,6 +63,7 @@ const MenuDefinition &languageMenu()
         {1, QT_TRANSLATE_NOOP("Menu", "Escape Sequence (ANSI)")},
         {1, QT_TRANSLATE_NOOP("Menu", "ESCRIPT")},
         {0, QT_TRANSLATE_NOOP("Menu", "F")},
+        {1, QT_TRANSLATE_NOOP("Menu", "F#")},
         {1, QT_TRANSLATE_NOOP("Menu", "Forth")},
         {1, QT_TRANSLATE_NOOP("Menu", "Fortran (free form)")},
         {1, QT_TRANSLATE_NOOP("Menu", "Fortran (fixed form)")},
@@ -90,6 +93,7 @@ const MenuDefinition &languageMenu()
         {1, QT_TRANSLATE_NOOP("Menu", "Lua")},
         {0, QT_TRANSLATE_NOOP("Menu", "M")},
         {1, QT_TRANSLATE_NOOP("Menu", "Makefile")},
+        {1, QT_TRANSLATE_NOOP("Menu", "Markdown")},
         {1, QT_TRANSLATE_NOOP("Menu", "Matlab")},
         {1, QT_TRANSLATE_NOOP("Menu", "Microsoft Transact-SQL")},
         {1, QT_TRANSLATE_NOOP("Menu", "MMIXAL")},
@@ -142,6 +146,7 @@ const MenuDefinition &languageMenu()
         {1, QT_TRANSLATE_NOOP("Menu", "Verilog")},
         {0, QT_TRANSLATE_NOOP("Menu", "XML")},
         {0, QT_TRANSLATE_NOOP("Menu", "YAML")},
+        {0, QT_TRANSLATE_NOOP("Menu", "Zig")},
         {0, menuSeparator},
         {0, QT_TRANSLATE_NOOP("Menu", "User Defined Language")},
         {1, QT_TRANSLATE_NOOP("Menu", "Define your language...")},

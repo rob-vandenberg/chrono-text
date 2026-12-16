@@ -25,9 +25,10 @@
 #include <map>
 
 // --- Version ------------------------------------------------------------
-// lexer_setup.cpp 0.1.64
+// lexer_setup.cpp 0.1.65
 
 // --- Version history ----------------------------------------------------
+// v0.1.65: Markdown, Dart, Zig and F#
 // v0.1.64: HTML, PHP, ASP and JSP have the styles and keywords of one another and of the JavaScript inside them
 // v0.0.20: Initial release
 
@@ -42,13 +43,13 @@ const std::map<QString, QString> &lexers()
         {"actionscript", "cpp"}, {"ada", "ada"}, {"asn1", "asn1"}, {"asp", "hypertext"}, {"asm", "asm"}, {"autoit", "au3"},
         {"avs", "avs"}, {"baanc", "baan"}, {"batch", "batch"}, {"blitzbasic", "blitzbasic"}, {"c", "cpp"}, {"cs", "cpp"},
         {"cpp", "cpp"}, {"caml", "caml"}, {"cmake", "cmake"}, {"cobol", "COBOL"}, {"csound", "csound"},
-        {"coffeescript", "coffeescript"}, {"css", "css"}, {"d", "d"}, {"diff", "diff"}, {"erlang", "erlang"},
-        {"errorlist", "errorlist"}, {"escseq", "escseq"}, {"escript", "escript"}, {"forth", "forth"},
+        {"coffeescript", "coffeescript"}, {"css", "css"}, {"d", "d"}, {"dart", "dart"}, {"diff", "diff"}, {"erlang", "erlang"},
+        {"errorlist", "errorlist"}, {"escseq", "escseq"}, {"escript", "escript"}, {"forth", "forth"}, {"fsharp", "fsharp"},
         {"fortran", "fortran"}, {"fortran77", "f77"}, {"freebasic", "freebasic"}, {"gdscript", "gdscript"}, {"go", "cpp"},
         {"gui4cli", "gui4cli"}, {"haskell", "haskell"}, {"hollywood", "hollywood"}, {"html", "hypertext"}, {"ini", "props"},
         {"inno", "inno"}, {"ihex", "ihex"}, {"java", "cpp"}, {"javascript", "hypertext"}, {"javascript.js", "cpp"}, {"json", "json"}, {"json5", "json"},
         {"jsp", "hypertext"}, {"kix", "kix"}, {"latex", "latex"}, {"lisp", "lisp"}, {"lua", "lua"}, {"makefile", "makefile"},
-        {"matlab", "matlab"}, {"mssql", "mssql"}, {"mmixal", "mmixal"}, {"nim", "nimrod"}, {"nncrontab", "nncrontab"},
+        {"markdown", "markdown"}, {"matlab", "matlab"}, {"mssql", "mssql"}, {"mmixal", "mmixal"}, {"nim", "nimrod"}, {"nncrontab", "nncrontab"},
         {"nsis", "nsis"}, {"objc", "cpp"}, {"oscript", "oscript"}, {"pascal", "pascal"}, {"perl", "perl"},
         {"php", "hypertext"}, {"postscript", "ps"}, {"powershell", "powershell"}, {"props", "props"},
         {"purebasic", "purebasic"}, {"python", "python"}, {"r", "r"}, {"raku", "raku"}, {"rebol", "rebol"},
@@ -56,7 +57,7 @@ const std::map<QString, QString> &lexers()
         {"scheme", "lisp"}, {"smalltalk", "smalltalk"}, {"spice", "spice"}, {"sql", "sql"}, {"fcST", "fcST"},
         {"swift", "cpp"}, {"srec", "srec"}, {"tcl", "tcl"}, {"tehex", "tehex"}, {"tex", "tex"}, {"toml", "toml"},
         {"txt2tags", "txt2tags"}, {"typescript", "cpp"}, {"vb", "vb"}, {"visualprolog", "visualprolog"}, {"vhdl", "vhdl"},
-        {"verilog", "verilog"}, {"xml", "xml"}, {"yaml", "yaml"},
+        {"verilog", "verilog"}, {"xml", "xml"}, {"yaml", "yaml"}, {"zig", "zig"},
     };
     return table;
 }
@@ -70,9 +71,9 @@ int listsSent(const QString &language)
         {"gdscript", 2}, {"lisp", 2}, {"python", 2}, {"scheme", 2}, {"verilog", 2},
         {"caml", 3}, {"cmake", 3}, {"cobol", 3}, {"csound", 3}, {"escript", 3}, {"fortran", 3}, {"fortran77", 3},
         {"kix", 3}, {"mmixal", 3}, {"nncrontab", 3}, {"r", 3}, {"spice", 3},
-        {"asn1", 4}, {"blitzbasic", 4}, {"coffeescript", 4}, {"freebasic", 4}, {"hollywood", 4}, {"nsis", 4},
+        {"asn1", 4}, {"dart", 4}, {"zig", 4}, {"blitzbasic", 4}, {"coffeescript", 4}, {"freebasic", 4}, {"hollywood", 4}, {"nsis", 4},
         {"postscript", 4}, {"purebasic", 4}, {"sas", 4}, {"visualprolog", 4},
-        {"gui4cli", 5},
+        {"fsharp", 5}, {"gui4cli", 5},
         {"avs", 6}, {"erlang", 6}, {"forth", 6}, {"inno", 6}, {"mssql", 6}, {"oscript", 6}, {"powershell", 6}, {"fcST", 6},
         {"autoit", 7}, {"d", 7}, {"raku", 7}, {"rebol", 7}, {"rust", 7}, {"vhdl", 7},
         {"asm", 8}, {"lua", 8},
@@ -156,6 +157,8 @@ LexerSetup lexerSetup(const QString &language)
             setup.properties = {{"lexer.escseq.colour.text", "1"}};
         else if (language == QStringLiteral("errorlist"))
             setup.properties = {{"lexer.errorlist.escape.sequences", "1"}};
+        else if (language == QStringLiteral("markdown"))
+            setup.properties = {{"lexer.markdown.header.eolfill", "1"}};  // the whole heading, not its signs alone
         // Python, GDScript, R and Lua turn their substyle lists into sub-styles of the identifier (02b section 5.5).
         if (language == QStringLiteral("python"))
             setup.substyles = {{SCE_P_IDENTIFIER, language, substyleLists(1, 8)}};

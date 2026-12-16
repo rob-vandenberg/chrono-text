@@ -41,9 +41,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// theme_page.cpp 0.1.62
+// theme_page.cpp 0.1.65
 
 // --- Version history ----------------------------------------------------
+// v0.1.65: MS-DOS Style shows its own font; the sentence stands in the frame of the sample
 // v0.1.62: Finds a part by its name
 // v0.1.61: The text color of selected text follows its setting
 // v0.1.60: A page of the Theme Editor, with a sample
@@ -94,8 +95,11 @@ ThemePage::ThemePage(EditedTheme &edited, const QString &language)
     , m_language(language)
 {
     const bool hasSample = ThemeSample::exists(m_language);
-    QVBoxLayout *choice = group(hasSample ? QT_TRANSLATE_NOOP("Settings", "Click on what you want to change")
-                                          : QT_TRANSLATE_NOOP("Settings", "Choose what you want to change"));
+    QVBoxLayout *choice = hasSample ? addGroup(QString()) : group(QT_TRANSLATE_NOOP("Settings", "Choose what you want to change"));
+    if (hasSample) {
+        hideGroupHeading(0);
+        note(choice, QT_TRANSLATE_NOOP("Settings", "Click on what you want to change"));
+    }
     m_damaged = note(choice, "");
     if (hasSample) {
         m_sample = new ThemeSample(m_language);
@@ -328,7 +332,7 @@ void ThemePage::choose(const ThemePart &part)
 void ThemePage::showPart()
 {
     const ThemeStyle *found = m_edited.isDamaged() ? nullptr : m_edited.style(m_part);
-    const ThemeStyle style = found == nullptr ? ThemeStyle() : *found;
+    const ThemeStyle style = withFont(m_part.language, found == nullptr ? ThemeStyle() : *found);
     const bool isNormalText = m_part == normalText();
     const bool isOfLanguage = !m_part.language.isEmpty();
     // Only a style of the text falls back to normal text; the caret and the other named colors don't.
@@ -375,7 +379,7 @@ void ThemePage::showRows(const ThemeStyle &style)
     setShown(m_foreground, rows->writtenForeground.has_value());
     setShown(m_background, rows->writtenBackground.has_value());
     for (QWidget *each : std::initializer_list<QWidget *>{m_font, m_size, m_bold, m_italic, m_underline})
-        setShown(each, rows->hasFont);
+        setShown(each, rows->hasFont || style.hasFont);
 }
 
 bool ThemePage::isSelectionColorOff() const
@@ -403,24 +407,26 @@ void ThemePage::showNotes(bool hasStyle, bool isSameForAll)
 
 void ThemePage::showFont(const ThemeStyle &style, bool isNormalText)
 {
+    // MS-DOS Style has a font of its own, never that of normal text.
+    const bool canFollow = !isNormalText && m_part.language != QLatin1String("nfo");
     const ThemeStyle *base = m_edited.style(normalText());
     const QSignalBlocker quietFont(m_font);
     const QSignalBlocker quietSize(m_size);
     static const QStringList families = QFontDatabase::families();
     m_font->clear();
-    if (!isNormalText)
+    if (canFollow)
         m_font->addItem(asNormalText(), QString());
     for (const QString &family : families)
         m_font->addItem(family, family);
     int font = m_font->findData(isNormalText && style.fontName.isEmpty() ? availableFont({}) : style.fontName, Qt::UserRole, Qt::MatchFixedString);
     if (font < 0) {
-        font = isNormalText ? 0 : 1;
+        font = canFollow ? 1 : 0;
         m_font->insertItem(font, QCoreApplication::translate("Settings", "%1 (not on this computer)").arg(style.fontName), style.fontName);
     }
     m_font->setCurrentIndex(font);
     if (!m_sizeTyped->isActive()) {  // else the user is typing it
         m_size->clear();
-        if (!isNormalText)
+        if (canFollow)
             m_size->addItem(asNormalText());
         for (const int size : {5, 6, 7, 8, 9, 10, 11, 12, 14, 16, 18, 20, 22, 24, 26, 28})
             m_size->addItem(QString::number(size));

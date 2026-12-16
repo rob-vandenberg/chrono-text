@@ -16,9 +16,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_languages.cpp 0.1.57
+// test_languages.cpp 0.1.65
 
 // --- Version history ----------------------------------------------------
+// v0.1.65: Markdown, Dart, Zig and F#
 // v0.1.57: The file types of the dialogs
 // v0.0.16: Initial release
 
@@ -76,7 +77,7 @@ void TestLanguages::cleanup()
 void TestLanguages::theShippedFileHasEveryLanguage()
 {
     const auto &read = languages::extensionsFromFile();
-    QCOMPARE(read.size(), std::size_t(96));
+    QCOMPARE(read.size(), std::size_t(100));
     for (const LanguageInfo &language : languages::all()) {
         const bool inFile = std::any_of(read.begin(), read.end(), [&](const auto &entry) { return entry.name == language.name; });
         QVERIFY2(inFile, qPrintable(language.name));
@@ -89,6 +90,10 @@ void TestLanguages::recognition_data()
     QTest::addColumn<QByteArray>("text");
     QTest::addColumn<QString>("language");
     QTest::newRow("extension") << "main.cpp" << QByteArray() << "cpp";
+    QTest::newRow("Markdown") << "README.md" << QByteArray() << "markdown";
+    QTest::newRow("Dart") << "main.dart" << QByteArray() << "dart";
+    QTest::newRow("Zig") << "build.zig.zon" << QByteArray() << "zig";
+    QTest::newRow("F#") << "Program.fs" << QByteArray() << "fsharp";
     QTest::newRow("upper case") << "MAIN.PY" << QByteArray() << "python";
     QTest::newRow("later wins") << "paper.tex" << QByteArray() << "tex";
     QTest::newRow("txt by first line") << "notes.txt" << QByteArray("#!/bin/sh") << "bash";
@@ -126,7 +131,7 @@ void TestLanguages::theMenuHasTheLettersInOrder()
     for (QAction *action : menu->actions())
         texts << (action->isSeparator() ? QStringLiteral("|") : action->text());
     QCOMPARE(texts, QStringList({"None (Normal Text)", "|", "A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "KIXtart", "L", "M",
-                                 "N", "O", "P", "R", "S", "T", "V", "XML", "YAML", "|", "User Defined Language", "User-Defined"}));
+                                 "N", "O", "P", "R", "S", "T", "V", "XML", "YAML", "Zig", "|", "User Defined Language", "User-Defined"}));
     QVERIFY(m_window->languageMenuItems()->action("normal")->isChecked());
     QVERIFY(!menu->actions().back()->isEnabled());  // the User Defined Languages come later
 }

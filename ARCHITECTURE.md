@@ -226,3 +226,6 @@ C++20, Qt 6 Widgets, built with CMake.
     lexer. The order of the sub-styles in `lexerSetup()` gives them the numbers the themes have. A sample knows the parts of the other languages, but they can't be chosen there.
 77. The lists of Forth and VHDL are handed over in small letters, as their lexers compare; the lexers of escape sequences and of error lists are told to color the text after a sequence.
     The DOS style has no lexer: its one style colors the text itself.
+78. `data/more_langs.xml` has the languages that the shipped `langs.xml` doesn't have (Markdown, Dart, Zig, F#), in the same format; they come behind those of `langs.xml`, the user's own one included.
+79. `derived_styles` gives every theme that is read the styles of those languages, from a table that names for each part a part of another language. `LexerTheme::isDerived` marks them:
+    while a theme is edited they follow the other languages, and `theme_file` writes the whole language into the file when the user changed one of its parts.

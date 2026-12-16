@@ -1,0 +1,20 @@
+---
+title: My garden
+---
+# The birds in the garden
+
+This is a page ⟦about the⟧ birds. They are **bold**,
+*fast* and [nice](https://example.com/birds). Type `count`.‸
+
+## What was seen
+- 12 robins
+- 3 wrens, ~~and a cat~~
+1. Look outside
+2. Count them
+
+> A garden without birds is too quiet.
+
+***
+```
+count = 12
+```

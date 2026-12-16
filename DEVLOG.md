@@ -342,3 +342,8 @@ Settings window has.
 
 Every language has a sample and plain names in the Theme Editor. A text with HTML, PHP, ASP or JSP has the colors of all of them and of the JavaScript inside it. The window for a new theme
 says what it is a copy of, and Delete All Settings names more of what goes.
+
+## 0.1.65 (16 December 2026)
+
+Markdown, Dart, Zig and F# are languages of their own, colored in every theme without a change of the theme files. MS-DOS Style has its own font. In the Theme Editor the sentence above a
+sample stands in the frame of the sample.
