@@ -393,8 +393,8 @@ to 4), and the owner's decisions.
          click chooses the part under the mouse: everything of that part gets a frame, and what is under the mouse a thin one, with its name as a hint. Line numbers,
          selected words, the caret (with a few pixels beside it) and the line with the caret are parts too; any other empty place is "Normal text". With the keyboard
          the arrow keys, Home and End move the caret, and the part at the caret is chosen. It opens with the comments chosen. Every language has a
-         sample; a part that it can't show naturally stands in the list only. HTML around a script, PHP or ASP can't be chosen there; its hint says "This belongs to HTML".
-         Search results come with step 16 of the roadmap. The parts have plain names, never two the same in one language; the name in the theme file is the hint in the list.
+         sample; a part that it can't show naturally stands in the dropdown only. A sample of a language with numbers has one of 4 or 5 digits, unless its numbers have another form. HTML around a script, PHP or ASP can't be chosen there; its hint says "This belongs to HTML".
+         Search results come with step 11 of the roadmap. The parts have plain names, never two the same in one language; the name in the theme file is the hint in the dropdown.
       3. Under it the part: text color and background color (a tick box and a button that opens the color window; off: the color of normal text), font, size (1 to 99),
          bold, italic and underline. What a part can never have is not shown: a color that is always on has no tick box, and a part without a font has no font,
          size, bold, italic and underline (the owner, 15 December 2026). Grey is what another setting or a damaged theme switches off. The text color of the selected
@@ -403,8 +403,11 @@ to 4), and the owner's decisions.
          Noto Sans Mono, and the theme keeps the name. "For all languages" stands at the parts that every language shares.
       4. When the text or background color of Normal text changes, the styles of every language that had the same color when the theme was opened or last saved change
          along, unless the user gave them another one since.
-      5. "More..." opens a list of every part, and stays open until "Less".
-      6. Under All languages: the global styles, and "One value for all styles", seven tick boxes (all off), one setting for all themes. The values are those of the
+      5. Above the frame with the look of the part stands a dropdown with every part, with its plain name: first those the sample shows, in the order of their first place in it, then a
+         line, then the others in the order of the theme file; without others there is no line. The name in the theme file is the hint of an item. The dropdown and the sample follow
+         each other: a click in the sample sets the dropdown, and a choice in the dropdown gives the part its frame and scrolls to its first place when that is out of view.
+         It is the same on the page All languages, where parts of later steps are grey (the owner, 16 December 2026).
+      6. Under All languages: the global styles, and "One value for all styles", seven tick boxes (all off) below the fields, one setting for all themes. The values are those of the
          style "Global override". They replace those of normal text and of every style of a language, never those of the line numbers, the selection, the caret and the
          other global styles; a color that is off there gives every style the color of normal text. What they replace is grey on the pages, with a sentence that says why.
       7. Every change shows at once in the sample and in every open tab. While the window is open the tabs show the theme that is edited, also when another one is in

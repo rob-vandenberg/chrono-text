@@ -11,7 +11,7 @@ proc count(birds: seq[Bird]): int {.inline.} =
 
 #[ Shows the total
    of the garden ]#
-let birds = @[Bird(name: "Robin", seen: 12)]
+let birds = @[Bird(name: "Robin", seen: 1200)]
 echo "Birds: ", count(birds), '!'
 echo """Thank you
 for counting."""

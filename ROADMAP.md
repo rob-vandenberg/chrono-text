@@ -14,12 +14,12 @@ The order in which Chrono Text is built. The owner decides the order and may cha
 | 8 | The Column Editor: inserting text or sequence numbers in a column (one block with step 7) | Done |
 | 9 | The Theme Editor: a window of its own to make and change themes, with a sample and live in the text; own keywords and extensions per language; export and import of the settings | Done |
 | 10 | The Search menu: Go to and the other missing commands | Not started |
-| 11 | The Edit menu: the missing commands | Not started |
-| 12 | The View menu: the missing commands | Not started |
-| 13 | The File menu: the missing commands, and Restore Previous Session | Not started |
-| 14 | Mark: marking lines that match a search, and the functions on marked lines | Not started |
-| 15 | Macros: recording, playing back and saving | Not started |
-| 16 | Find and Replace in Files | Not started |
+| 11 | Find and Replace in Files | Not started |
+| 12 | The Edit menu: the missing commands | Not started |
+| 13 | The View menu: the missing commands | Not started |
+| 14 | The File menu: the missing commands, and Restore Previous Session | Not started |
+| 15 | Mark: marking lines that match a search, and the functions on marked lines | Not started |
+| 16 | Macros: recording, playing back and saving | Not started |
 | 17 | User Defined Languages (`userDefineLang.xml`) | Not started |
 | 18 | Compare: comparing two files, a standard function of the editor | Not started |
 | 19 | Plugins: a way for other developers to add functions | Not started |

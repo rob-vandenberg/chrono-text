@@ -4,7 +4,7 @@ program Garden;
 (*$R+*)
 (* The number of birds *)
 const
-  Limit = 12;
+  Limit = 2500;
   Sky = $FF8000;‸
 var
   Total: Integer;

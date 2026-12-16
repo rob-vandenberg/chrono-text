@@ -5,7 +5,7 @@ package games;
 
 /* The score ⟦starts at⟧ zero */
 public class Score {
-    private int total = 0;
+    private int total = 1200;
     private char sign = '+';
 
     @Override

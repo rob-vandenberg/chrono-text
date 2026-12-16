@@ -29,9 +29,10 @@
 class ScintillaEditBase;
 
 // --- Version ------------------------------------------------------------
-// theme_sample.h 0.1.64
+// theme_sample.h 0.1.68
 
 // --- Version history ----------------------------------------------------
+// v0.1.68: Tells which parts it shows, and brings one into view
 // v0.1.64: A sample can have text of another language around it; the DOS style
 // v0.1.60: Initial release
 
@@ -53,7 +54,12 @@ public:
     // Gives the part its frame.
     void choose(const ThemePart &part);
 
+    // Scrolls to the first place of the part when it is out of view.
+    void bringIntoView(const ThemePart &part);
+
     ScintillaEditBase *textArea() const { return m_area; }
+    // What the sample shows and the user can choose there, in the order of the first places.
+    std::vector<ThemePart> parts() const;
     // The part at a place in the text area. It can be of another language, around the sample: that one can't be chosen here.
     ThemePart partAt(const QPoint &place) const;
     // Where the part is seen in the text area.
@@ -90,6 +96,7 @@ private:
     int m_selectionStart = 0;
     int m_selectionEnd = 0;
     int m_caret = 0;
+    int m_firstCaret = 0;  // before the arrow keys moved it
     int m_movesFrom = 0;  // where the arrow keys start: the caret, or the last click
 };
 

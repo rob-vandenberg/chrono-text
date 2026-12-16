@@ -1,6 +1,6 @@
 ; Counts the birds ⟦in the⟧ garden
 Graphics 640, 480
-Const LIMIT = 12
+Const LIMIT = 2500
 Global total = 0
 Local sky = $FF8000, flags = %1010‸
 

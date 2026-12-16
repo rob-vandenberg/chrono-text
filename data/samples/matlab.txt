@@ -4,7 +4,7 @@ function total = countBirds(seen)
     for bird = 1:numel(seen)
         total = total + seen(bird);‸
     end
-    if total > 12
+    if total > 2500
         fprintf('Birds: %d\n', total);
     end
     names = ["Robin", "Wren"];

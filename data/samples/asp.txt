@@ -3,7 +3,7 @@
 ' Counts the birds ⟦in the⟧ garden
 Option Explicit
 Dim total, place
-total = 12‸
+total = 1200‸
 place = "the back garden"
 
 If total > 0 Then

@@ -5,7 +5,7 @@ CREATE TABLE dbo.Bird (
 );
 
 -- Only the birds that were seen
-DECLARE @limit INT = 12;‸
+DECLARE @limit INT = 2500;‸
 SELECT [Name], COUNT(*) AS "Times seen"
 FROM dbo.Bird
 WHERE [Name] <> 'Robin' AND Id > @limit

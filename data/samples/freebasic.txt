@@ -1,6 +1,6 @@
 ' Counts the birds ⟦in the⟧ garden
 #include "birds.bi"
-Const LIMIT = 12
+Const LIMIT = 2500
 Dim Shared total As Integer = 0
 Dim As Integer sky = &hFF8000, flags = &b1010‸
 

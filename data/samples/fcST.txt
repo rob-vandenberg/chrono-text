@@ -13,7 +13,7 @@ VAR
     Wide  : WSTRING := "Wren";
 END_VAR
 // One bird more every time
-IF Seen AND Total < 100 THEN
+IF Seen AND Total < 2500 THEN
     Total := ABS(Total) + 1;
 END_IF;
 Pause(IN := Seen, PT := TIME#5s);

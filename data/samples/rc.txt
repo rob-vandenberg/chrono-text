@@ -14,5 +14,5 @@ END
 
 STRINGTABLE
 BEGIN
-    200, "Birds seen: %d"
+    2500, "Birds seen: %d"
 END

@@ -1,5 +1,5 @@
 ; Counts the birds ⟦in the⟧ garden
-(define birds '((robin . 12) (wren . 3)))‸
+(define birds '((robin . 1200) (wren . 3)))‸
 
 #| Adds up the birds
    that were seen |#

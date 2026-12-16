@@ -2,7 +2,7 @@
 extends Node2D
 
 ## The most birds that are counted
-@export var limit: int = 12
+@export var limit: int = 2500
 @onready var label = $Panel/Label‸
 const TEXT = """Thank you
 for counting."""

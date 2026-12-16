@@ -2,10 +2,10 @@
  *  @param points the points to add
  */
 #include <stdio.h>
-#define MOST 100
+#define MOST 2500
 
 /* The score ⟦starts at⟧ zero */
-static int score = 0;
+static int score = 1200;
 
 int add(int points)
 {

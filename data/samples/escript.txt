@@ -2,7 +2,7 @@
 use uo;
 include "birds";
 
-const LIMIT := 12;
+const LIMIT := 2500;
 
 program count_birds( who )
     var total := 0;‸

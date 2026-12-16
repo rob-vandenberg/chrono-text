@@ -7,6 +7,6 @@ CREATE TABLE bird (
 -- Only the birds that were seen‸
 SELECT name, COUNT(*) AS seen
 FROM bird
-WHERE name <> 'Robin' AND id > 12
+WHERE name <> 'Robin' AND id > 2500
 GROUP BY "name"
 ORDER BY seen DESC;

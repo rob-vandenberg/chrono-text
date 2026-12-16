@@ -7,7 +7,7 @@ interface Score {
 }
 
 /* The score ⟦starts at⟧ zero */
-const score: Score = { name: "Player", total: 0 };
+const score: Score = { name: "Player", total: 1200 };
 
 export function add(points: number): boolean {
   if (points < 0) {

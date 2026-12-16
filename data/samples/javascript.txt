@@ -11,7 +11,7 @@ function count(birds) {
     return total;
 }
 
-const birds = [{name: "Robin", seen: 12},
+const birds = [{name: "Robin", seen: 1200},
                {name: 'Wren', seen: 3}];
 const isName = /^[A-Z][a-z]+$/;
 if (isName.test(birds[0].name))

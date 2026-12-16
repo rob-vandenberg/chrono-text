@@ -357,3 +357,7 @@ Settings can export first.
 
 A dot marks a tab with unsaved changes, a saved file has no icon, and inactive tabs have no room for buttons they don't show. The buttons of Settings and of the Theme Editor never touch, and
 an export names the damaged themes it leaves out.
+
+## 0.1.68 (16 December 2026)
+
+In the Theme Editor a dropdown above the look of a part holds every part of the language, those of the sample first; it takes the place of the list under "More...". The samples have larger numbers.

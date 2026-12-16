@@ -27,9 +27,10 @@ class QPushButton;
 class QToolButton;
 
 // --- Version ------------------------------------------------------------
-// c_theme_editor.h 0.1.64
+// c_theme_editor.h 0.1.68
 
 // --- Version history ----------------------------------------------------
+// v0.1.68: The list of More... is gone
 // v0.1.64: The languages have their names of the Language menu; a new theme says what it is a copy of
 // v0.1.63: OK, Apply and Cancel, as in the Settings window
 // v0.1.62: The theme at the top right, with New, Rename and Delete; the search finds the names of parts
@@ -118,7 +119,6 @@ private:
     QString m_newTheme;  // made or imported just now, and not in use yet
     QHash<QString, QString> m_fileNames;  // of the languages, in the theme file
     QStringList m_languages;  // for each section, its name in the theme files
-    bool m_isListOpen = false;
     bool m_asksOnClose = true;
     QLabel *m_label;
     QComboBox *m_themes;

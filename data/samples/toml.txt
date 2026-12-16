@@ -4,7 +4,7 @@ open = true
 start = 2026-12-16T09:30:00Z
 
 [birds]
-seen = 12‸
+seen = 1200‸
 names = ["Robin", 'Wren']
 text = "Thank you\nfor counting"
 about = """

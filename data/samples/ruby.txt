@@ -3,7 +3,7 @@ require 'set'
 
 module Nature
   class Garden
-    MOST = 100
+    MOST = 2500
     @@gardens = 0
 
     def initialize(name)

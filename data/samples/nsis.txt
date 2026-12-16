@@ -14,7 +14,7 @@ SectionGroup "Birds"
 Section "Program"
   SetOutPath $INSTDIR
   File garden.exe
-  IntOp $Total 3 + 12
+  IntOp $Total 3 + 1200
 SectionEnd
 SectionGroupEnd
 

@@ -9,6 +9,6 @@ function average($counts) {
 }
 
 $name = 'Back garden';
-$birds = [3, 5, 12];
+$birds = [3, 5, 1200];
 echo "Seen in $name: {$birds[0]}";
 ?>

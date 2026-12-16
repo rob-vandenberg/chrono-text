@@ -14,7 +14,7 @@ begin
   --! One bird more every time
   process (clk) begin
     if rising_edge(clk) and bird = '1' then
-      sum <= sum + 1; /* until 255 */
+      sum <= sum + 1 after 1200 ps; /* until 255 */
     end if;
   end process;
   total <= sum;

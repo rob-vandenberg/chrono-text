@@ -8,7 +8,7 @@ class facts
     bird : (string Name, integer Seen).
 
 clauses
-    bird("Robin", 12).
+    bird("Robin", 1200).
     bird("Wren", 3).
 
     show() :-

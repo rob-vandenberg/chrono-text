@@ -8,7 +8,7 @@ IMPORTS
 garden OBJECT IDENTIFIER ::= { enterprises 99999 }
 
 birdName OBJECT-TYPE
-    SYNTAX  OCTET STRING (SIZE (0..40))‸
+    SYNTAX  OCTET STRING (SIZE (0..2500))‸
     ACCESS  read-only
     STATUS  mandatory
     DESCRIPTION "The bird that was seen last."

@@ -240,3 +240,5 @@ C++20, Qt 6 Widgets, built with CMake.
     `DocumentTabBar::placeTabs()` measures every tab again after its dot or buttons changed. The first click of a double click brings the buttons of a tab under the mouse;
     `DocumentTabBar::isSecondClick()` tells `DocumentTabs` that the second one belongs to the tab.
 84. `CSectionsWindow::leastWidth()` is what the two rows of buttons need with the room between them; no smallest size goes below it, not for a small screen either.
+85. `ThemeSample::parts()` gives the parts that a sample shows, in the order of their first places; `ThemePage` fills its dropdown with them and then with the others. The items hold the place of
+    their part in `m_listed`, which stays in the order of the theme file. `CSettingsSection::replaceGroupHeading()` puts the dropdown in the place of a heading.

@@ -17,4 +17,4 @@ count = foldl' (\total bird -> total + seen bird) 0
 
 main :: IO ()
 main = putStrLn ("Birds: " ++ show total ++ ['!'])
-  where total = count [Bird "Robin" 12]
+  where total = count [Bird "Robin" 1200]

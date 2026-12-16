@@ -1,7 +1,7 @@
 ; Counts the birds ⟦in the⟧ garden
 Break On
 $total = 0
-$limit = 12‸
+$limit = 2500‸
 
 While $total < $limit
     $total = $total + CountBird("Robin")

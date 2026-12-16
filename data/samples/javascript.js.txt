@@ -1,7 +1,7 @@
 /** Keeps the score of a game.
  *  @param {number} points the points to add
  */
-const most = 100;
+const most = 2500;
 let total = 0;
 
 /* The score ⟦starts at⟧ zero */

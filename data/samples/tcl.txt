@@ -1,6 +1,6 @@
 # Counts the birds ⟦in the⟧ garden
 package require Tk
-set birds {Robin 12 Wren 3}‸
+set birds {Robin 1200 Wren 3}‸
 
 proc countBirds {birds} {
     set total 0

@@ -36,9 +36,10 @@ class QPushButton;
 class QSpinBox;
 
 // --- Version ------------------------------------------------------------
-// settings_page.h 0.1.61
+// settings_page.h 0.1.68
 
 // --- Version history ----------------------------------------------------
+// v0.1.68: The guard from the mouse wheel is for pages too
 // v0.1.61: A row that can never be used is not shown
 // v0.1.58: Rows with a color, and a sentence of explanation
 // v0.1.57: A list can stand indented
@@ -73,6 +74,8 @@ public:
     bool canRestoreDefaults() const override { return m_laterGroups < groupCount(); }
 
 protected:
+    // The mouse wheel changes the control only when it has the focus; else it scrolls the page.
+    static void guardFromWheel(QWidget *control);
     enum class Place { Normal, Indented };  // indented: under the setting it belongs to
 
     QVBoxLayout *group(const char *heading);

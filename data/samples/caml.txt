@@ -14,4 +14,4 @@ let show ?(sign = '!') total =
   printf "Birds: %d%c\n" total sign
 
 let kind = `Robin
-let () = show (count [ { name = "Robin"; seen = 12 } ])
+let () = show (count [ { name = "Robin"; seen = 1200 } ])

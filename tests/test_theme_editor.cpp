@@ -46,6 +46,7 @@
 #include <QLineEdit>
 #include <QMessageBox>
 #include <QPushButton>
+#include <QScrollBar>
 #include <QListWidget>
 #include <QSettings>
 #include <QTemporaryDir>
@@ -58,9 +59,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_theme_editor.cpp 0.1.65
+// test_theme_editor.cpp 0.1.68
 
 // --- Version history ----------------------------------------------------
+// v0.1.68: The dropdown of the parts; larger numbers in the samples
 // v0.1.65: Markdown, Dart, Zig and F#
 // v0.1.64: Samples and plain names for all languages
 // v0.1.63: OK, Apply and Cancel, as in the Settings window
@@ -113,7 +115,8 @@ private slots:
     void aNewThemeSaysWhatItCopies();
     void aPartThatTheThemeDoesNotHave();
     void theSidebar();
-    void theListOfMore();
+    void theDropdownOfTheParts();
+    void aChoiceScrollsTheSample();
     void whatComesLaterIsGrey();
     void leavingTheProgramAsks();
     void theFactoryReset();
@@ -148,7 +151,7 @@ private:
     void press(const QPoint &place) const;
     // The middle of the first place of a word in the sample.
     QPoint placeOf(const QByteArray &word) const;
-    QString heading() const { return page()->groupHeading(1)->text(); }
+    QString heading() const { return page()->partList()->currentText(); }
     void reopen();
     // What the window that asks for files gives.
     void choosesFiles(const QStringList &imports, const QString &exported = {}) const;
@@ -225,9 +228,11 @@ void TestThemeEditor::write(const QString &file, const QByteArray &bytes) const
 
 void TestThemeEditor::choose(const QString &part) const
 {
-    const QList<QListWidgetItem *> found = page()->partList()->findItems(part, Qt::MatchExactly | Qt::MatchCaseSensitive);
-    QCOMPARE(found.size(), 1);
-    page()->partList()->setCurrentItem(found.first());
+    QComboBox *parts = page()->partList();
+    const int item = parts->findText(part, Qt::MatchExactly | Qt::MatchCaseSensitive);
+    QVERIFY2(item >= 0, qPrintable(part));
+    parts->setCurrentIndex(item);
+    emit parts->activated(item);
 }
 
 void TestThemeEditor::edit(const QString &theme) const
@@ -777,7 +782,6 @@ void TestThemeEditor::aClickChoosesAPart()
     QCOMPARE(heading(), QString("Comments"));
     press(placeOf("return"));
     QCOMPARE(heading(), keywords);
-    QCOMPARE(page()->partList()->currentItem()->text(), keywords);
     press(placeOf("too many points"));
     QCOMPARE(heading(), QString("Comments after //"));
     press(placeOf("starts at"));
@@ -867,6 +871,26 @@ void TestThemeEditor::everySampleShowsItsLanguage()
             if (heading() != name)
                 problems.append(QString("%1: a click on \"%2\" chooses \"%3\"").arg(language, name, heading()));
         }
+        // Numbers show how their digits stand next to each other.
+        bool hasNumbers = false;
+        bool hasLarge = false;
+        for (const ThemeStyle &style : lexer.styles) {
+            if (style_names::ofLanguage(language, style.id) != "Numbers")
+                continue;
+            hasNumbers = true;
+            int digits = 0;
+            for (Scintilla::sptr_t at = 0; at <= sample->send(SCI_GETLENGTH); ++at) {
+                const auto place = static_cast<Scintilla::uptr_t>(at);
+                const auto character = static_cast<char>(sample->send(SCI_GETCHARAT, place));
+                const bool isDigit = character >= '0' && character <= '9' && sample->send(SCI_GETSTYLEINDEXAT, place) == style.id;
+                if (!isDigit)
+                    hasLarge = hasLarge || digits == 4 || digits == 5;
+                digits = isDigit ? digits + 1 : 0;
+            }
+        }
+        // Those of the registry have 8 digits with base 16; XML has numbers only where it is written wrong.
+        if (hasNumbers && !hasLarge && language != "registry" && language != "xml")
+            problems.append(language + " has no number of 4 or 5 digits");
         qInfo("%s: shown: %s; not shown: %s", qPrintable(language), qPrintable(shown.join(", ")), qPrintable(hidden.join(", ")));
         if (shown.isEmpty())
             problems.append(language + " shows nothing");
@@ -979,7 +1003,9 @@ void TestThemeEditor::everyPartHasItsOwnName()
         window()->setCurrentSection(section);
         QSet<QString> names;
         for (int row = 0; row < page()->partList()->count(); ++row) {
-            const QString name = page()->partList()->item(row)->text();
+            if (page()->partList()->itemData(row, Qt::AccessibleDescriptionRole).toString() == "separator")
+                continue;
+            const QString name = page()->partList()->itemText(row);
             QVERIFY(!name.isEmpty());
             QVERIFY2(!names.contains(name), qPrintable(window()->sectionList()->item(section)->text() + ": " + name));
             names.insert(name);
@@ -1059,33 +1085,92 @@ void TestThemeEditor::theSidebar()
     QCOMPARE(heading(), QString("Normal text"));
 }
 
-void TestThemeEditor::theListOfMore()
+void TestThemeEditor::theDropdownOfTheParts()
 {
-    QVERIFY(page()->partList()->isHidden());
-    QCOMPARE(page()->moreButton()->text(), QString("More..."));
-    page()->moreButton()->click();
-    QVERIFY(!page()->partList()->isHidden());
-    QCOMPARE(page()->partList()->item(0)->text(), QString("Normal text"));
-    QCOMPARE(page()->partList()->findItems(keywords, Qt::MatchExactly).first()->toolTip(), QString("INSTRUCTION WORD"));
-    // It stays open in another language.
+    const auto lists = [this] {
+        QStringList shown;
+        QStringList others;
+        bool isAfterLine = false;
+        for (int item = 0; item < page()->partList()->count(); ++item) {
+            if (page()->partList()->itemData(item, Qt::AccessibleDescriptionRole).toString() == "separator")
+                isAfterLine = true;
+            else
+                (isAfterLine ? others : shown).append(page()->partList()->itemText(item));
+        }
+        return std::pair(shown, others);
+    };
     window()->showLanguage("python");
-    QVERIFY(!page()->partList()->isHidden());
-    page()->moreButton()->click();
-    QCOMPARE(page()->moreButton()->text(), QString("More..."));
-    window()->showLanguage("cpp");
-    QVERIFY(page()->partList()->isHidden());
+    const auto [shown, others] = lists();
+    // In the order of their first place in the sample.
+    QCOMPARE(shown.mid(0, 4), QStringList({"Line numbers", "Comments", "Normal text", "Keywords"}));
+    QVERIFY(shown.indexOf("Decorators") < shown.indexOf("Names of functions"));
+    QVERIFY(shown.contains("Selected text") && shown.contains("Caret") && shown.contains("Numbers"));
+    QVERIFY(!others.isEmpty());
+    for (const QString &name : others)
+        QVERIFY(!shown.contains(name));
+    // The dropdown and the sample follow each other; the name in the theme file is the hint.
+    QTRY_VERIFY(page()->sample()->textArea()->width() > 300);
+    press(placeOf("return"));
+    QCOMPARE(heading(), QString("Keywords"));
+    QCOMPARE(page()->partList()->currentData(Qt::ToolTipRole).toString(), QString("KEYWORDS"));
+    choose("Numbers");
+    QVERIFY(!page()->sample()->placesOf(page()->part()).empty());
+    choose(others.last());
+    QVERIFY(page()->sample()->placesOf(page()->part()).empty());
+    QCOMPARE(heading(), others.last());
+    // The keyboard, from the sample on.
+    window()->activateWindow();
+    page()->sample()->textArea()->setFocus();
+    QTest::keyClick(page()->sample()->textArea(), Qt::Key_Tab);
+    QCOMPARE(QApplication::focusWidget(), page()->partList());
+    QTest::keyClick(page()->partList(), Qt::Key_Home);
+    QCOMPARE(heading(), shown.first());
+    QCOMPARE(page()->part().name, QString("Line number margin"));
+    // The wheel changes it only while it has the focus.
+    page()->sample()->textArea()->setFocus();
+    const QPointF middle = page()->partList()->rect().center();
+    QWheelEvent wheel(middle, page()->partList()->mapToGlobal(middle), {}, {0, -120}, Qt::NoButton, {}, Qt::NoScrollPhase, false);
+    QApplication::sendEvent(page()->partList(), &wheel);
+    QCOMPARE(heading(), shown.first());
+}
+
+void TestThemeEditor::aChoiceScrollsTheSample()
+{
+    window()->showLanguage("python");
+    window()->resize(window()->minimumSize());
+    QCoreApplication::processEvents();
+    ThemeSample *sample = page()->sample();
+    const QWidget *text = sample->textArea()->viewport();
+    QScrollBar *bar = sample->textArea()->horizontalScrollBar();
+    sample->setFixedWidth(220);  // narrower than its lines
+    QCoreApplication::processEvents();
+    QVERIFY(bar->maximum() > 0);
+    const auto first = [&] { return sample->placesOf(page()->part()).front(); };
+    for (const int from : {bar->maximum(), 0}) {
+        for (const char *part : {"Keywords", "Numbers", "Caret"}) {
+            bar->setValue(from);
+            choose(part);
+            QVERIFY2(first().left() >= 0 && first().left() < text->width(), part);
+            const QPoint inWindow = text->mapTo(window(), first().center());
+            const QWidget *view = page()->parentWidget()->parentWidget();
+            QVERIFY2(view->rect().contains(view->mapFrom(window(), inWindow)), part);
+        }
+    }
 }
 
 void TestThemeEditor::whatComesLaterIsGrey()
 {
     window()->showLanguage({});
-    const auto isEnabled = [this](const QString &text) {
-        return page()->partList()->findItems(text, Qt::MatchExactly).first()->flags().testFlag(Qt::ItemIsEnabled);
+    QComboBox *parts = page()->partList();
+    const auto isEnabled = [parts](const QString &text) {
+        return parts->model()->flags(parts->model()->index(parts->findText(text, Qt::MatchExactly), 0)).testFlag(Qt::ItemIsEnabled);
     };
-    QCOMPARE(page()->partList()->count(), 53);
+    QCOMPARE(parts->count(), 54);  // with the line
     QVERIFY(isEnabled("Normal text"));
     QVERIFY(!isEnabled("Mark 1"));
     QVERIFY(!isEnabled("Tab color 1"));
+    for (const QCheckBox *box : page()->allStylesBoxes())
+        QVERIFY(box->isVisible());
 }
 
 void TestThemeEditor::leavingTheProgramAsks()
@@ -1182,8 +1267,8 @@ void TestThemeEditor::theSearchFindsParts()
     QVERIFY(found().contains("C++"));
     QVERIFY(!found().contains("Python"));
     window()->showLanguage("cpp");
-    QVERIFY(page()->partList()->currentItem()->text().contains("preprocessor", Qt::CaseInsensitive)
-            || page()->partList()->currentItem()->toolTip().contains("preprocessor", Qt::CaseInsensitive));
+    QVERIFY(heading().contains("preprocessor", Qt::CaseInsensitive)
+            || page()->partList()->currentData(Qt::ToolTipRole).toString().contains("preprocessor", Qt::CaseInsensitive));
     // Also when the language stays the same.
     window()->searchField()->setText("number");
     window()->showLanguage("cpp");

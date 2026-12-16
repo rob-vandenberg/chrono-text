@@ -4,7 +4,7 @@ Copies the pictures ⟦of the⟧ garden
 #>
 param([string]$Folder = "C:\garden")
 
-$count = 0
+$count = 1200
 foreach ($picture in Get-ChildItem $Folder) {
     # Only the pictures‸
     if ($picture.Extension -eq '.png') {

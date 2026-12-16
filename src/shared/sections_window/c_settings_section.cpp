@@ -30,9 +30,10 @@
 #include <initializer_list>
 
 // --- Version ------------------------------------------------------------
-// c_settings_section.cpp 0.1.63
+// c_settings_section.cpp 0.1.68
 
 // --- Version history ----------------------------------------------------
+// v0.1.68: A group can have a dropdown as its heading
 // v0.1.63: Two groups can stand side by side
 // v0.1.57: A group can fill the page
 // v0.0.36: A group without a heading
@@ -158,6 +159,16 @@ void CSettingsSection::setGroupHeading(const QWidget *control, const QString &he
         if (group.frame->isAncestorOf(control))
             group.heading->setText(heading);
     }
+}
+
+void CSettingsSection::replaceGroupHeading(int index, QWidget *widget)
+{
+    if (index < 0 || index >= groupCount())
+        return;
+    QLabel *heading = m_list[static_cast<std::size_t>(index)].heading;
+    delete m_groups->replaceWidget(heading, widget);
+    m_groups->setAlignment(widget, Qt::AlignLeft);
+    heading->hide();
 }
 
 void CSettingsSection::hideGroupHeading(int index)

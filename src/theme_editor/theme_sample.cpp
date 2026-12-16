@@ -31,6 +31,7 @@
 #include <QKeyEvent>
 #include <QMouseEvent>
 #include <QPainter>
+#include <QScrollArea>
 #include <QScrollBar>
 #include <QToolTip>
 #include <QVBoxLayout>
@@ -39,9 +40,10 @@
 #include <cmath>
 
 // --- Version ------------------------------------------------------------
-// theme_sample.cpp 0.1.64
+// theme_sample.cpp 0.1.68
 
 // --- Version history ----------------------------------------------------
+// v0.1.68: Tells which parts it shows, and brings one into view
 // v0.1.64: A sample can have text of another language around it; the DOS style
 // v0.1.60: Initial release
 
@@ -172,6 +174,7 @@ void ThemeSample::load()
     m_selectionStart = takeMark(text, "\u27E6");
     m_selectionEnd = takeMark(text, "\u27E7");
     m_caret = takeMark(text, "\u2038", {&m_selectionStart, &m_selectionEnd});
+    m_firstCaret = m_caret;
     m_movesFrom = m_caret;
     constexpr int tabWidth = 4;
     m_area->send(SCI_SETCODEPAGE, SC_CP_UTF8);
@@ -367,6 +370,61 @@ std::vector<QRect> ThemeSample::placesOf(const ThemePart &part) const
         }
     }
     return places;
+}
+
+std::vector<ThemePart> ThemeSample::parts() const
+{
+    // With their places; the line numbers stand before the first text, and what lies over the text comes after the text itself.
+    std::vector<std::pair<int, ThemePart>> found;
+    const auto length = static_cast<int>(m_area->send(SCI_GETLENGTH));
+    const auto add = [&found](int position, const ThemePart &part) {
+        if (std::none_of(found.begin(), found.end(), [&part](const auto &one) { return one.second == part; }))
+            found.emplace_back(position, part);
+    };
+    for (int position = 0; position < length; ++position) {
+        if (position > 0 && styleAt(position) == styleAt(position - 1))
+            continue;
+        if (const ThemePart part = partOfText(position); !isOfOther(part, m_language))
+            add(position, part);
+    }
+    add(length, normalText());  // the empty room beside the text
+    add(-1, global(numbersName));
+    const auto line = m_area->send(SCI_LINEFROMPOSITION, static_cast<Scintilla::uptr_t>(m_firstCaret));
+    add(static_cast<int>(m_area->send(SCI_POSITIONFROMLINE, static_cast<Scintilla::uptr_t>(line))), global(lineName));
+    add(m_selectionStart, global(selectedName));
+    add(m_firstCaret, global(caretName));
+    std::stable_sort(found.begin(), found.end(), [](const auto &one, const auto &other) { return one.first < other.first; });
+    std::vector<ThemePart> parts;
+    for (const auto &[position, part] : found)
+        parts.push_back(part);
+    return parts;
+}
+
+void ThemeSample::bringIntoView(const ThemePart &part)
+{
+    const std::vector<QRect> places = placesOf(part);
+    // These are everywhere, or as wide as the sample.
+    if (places.empty() || part == normalText() || part == global(numbersName))
+        return;
+    QRect place = places.front();
+    if (part != global(lineName)) {
+        const int left = leftOfText();
+        const int right = m_area->viewport()->width();
+        int move = std::max(0, place.right() + 1 - right);
+        move = std::min(move, place.left() - left);  // its start is what matters
+        if (move != 0) {
+            QScrollBar *bar = m_area->horizontalScrollBar();
+            bar->setValue(bar->value() + move);
+            place = placesOf(part).front();
+        }
+    }
+    for (QWidget *each = parentWidget(); each != nullptr; each = each->parentWidget()) {
+        if (auto *page = qobject_cast<QScrollArea *>(each); page != nullptr) {
+            const QPoint middle = m_area->viewport()->mapTo(page->widget(), place.center());
+            page->ensureVisible(middle.x(), middle.y(), 0, place.height());
+            return;
+        }
+    }
 }
 
 void ThemeSample::chooseAt(const QPoint &place)

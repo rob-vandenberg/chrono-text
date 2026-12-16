@@ -16,5 +16,5 @@ func count(_ birds: [Bird], limit: Int) -> Int {
 #if DEBUG
 let birds = [Bird(name: "Robin", seen: 12),
              Bird(name: "Wren", seen: 3)]
-print("Birds:", count(birds, limit: 100))
+print("Birds:", count(birds, limit: 2500))
 #endif

@@ -1,7 +1,7 @@
 # The birds ⟦of one⟧ garden
 ---
 name: Back garden
-birds: 12
+birds: 1200
 open: true
 kinds:
   - Blackbird

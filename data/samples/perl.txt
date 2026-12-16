@@ -3,7 +3,7 @@
 use strict;
 
 my $name = 'Back garden';
-my @birds = (3, 5, 12);
+my @birds = (3, 5, 1200);
 my %kinds = (robin => 3);
 
 sub total {

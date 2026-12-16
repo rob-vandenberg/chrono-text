@@ -17,6 +17,6 @@ int count(const Bird[] birds) {
 }
 
 void main() {
-    auto birds = [Bird(`Robin`, 12), Bird(r"Wren", 3)];
+    auto birds = [Bird(`Robin`, 1200), Bird(r"Wren", 3)];
     writeln("Birds: ", count(birds), '!');
 }

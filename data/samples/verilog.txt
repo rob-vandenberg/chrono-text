@@ -7,7 +7,7 @@ module counter (
 );
     //! One bird more every time
     always @(posedge clk) begin
-        if (bird && total < 8'd100)
+        if (bird && total < 2500)
             total <= total + 1;
     end
 

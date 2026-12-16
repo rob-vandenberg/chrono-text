@@ -8,7 +8,7 @@
 
 @implementation Garden
 - (int)countBirds:(NSArray *)birds {
-    int total = 0;‸
+    int total = 1200;‸
     // One by one
     for (id bird in birds) {
         total += [bird intValue];

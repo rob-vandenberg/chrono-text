@@ -7,7 +7,7 @@ module Garden
 type Bird = { Name: string; Seen: int }
 
 let birds =
-    [ { Name = "Robin"; Seen = 12 }
+    [ { Name = "Robin"; Seen = 1200 }
       { Name = "Wren"; Seen = 3 } ]
 
 let total = birds |> List.sumBy (fun bird -> bird.Seen)‸

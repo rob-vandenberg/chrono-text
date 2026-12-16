@@ -44,9 +44,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// c_theme_editor.cpp 0.1.64
+// c_theme_editor.cpp 0.1.68
 
 // --- Version history ----------------------------------------------------
+// v0.1.68: The list of More... is gone
 // v0.1.64: The languages have their names of the Language menu; a new theme says what it is a copy of
 // v0.1.63: OK, Apply and Cancel, as in the Settings window
 // v0.1.62: The theme at the top right, with New, Rename and Delete; the search finds the names of parts
@@ -226,7 +227,6 @@ ThemePage *CThemeEditor::currentPage()
         return built;
     auto *built = new ThemePage(m_edited, m_languages[section]);
     place->layout()->addWidget(built);
-    connect(built, &ThemePage::listOpened, this, [this](bool isOpen) { m_isListOpen = isOpen; });
     return built;
 }
 
@@ -235,7 +235,6 @@ void CThemeEditor::showPage()
     ThemePage *current = currentPage();
     if (current == nullptr)
         return;
-    current->openList(m_isListOpen);
     current->showTheme();
 }
 

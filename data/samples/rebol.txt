@@ -2,7 +2,7 @@ REBOL [Title: "My garden" Date: 16-Dec-2026 Version: 1.2.3]
 ; Counts the birds ⟦in the⟧ garden
 comment [The birds of one garden]
 total: 0‸
-foreach [name seen] ["Robin" 12 "Wren" 3] [
+foreach [name seen] ["Robin" 1200 "Wren" 3] [
     total: total + seen
 ]
 if integer? total [print {Birds were seen}]

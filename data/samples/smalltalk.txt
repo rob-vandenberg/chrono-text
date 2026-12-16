@@ -1,7 +1,7 @@
 "Counts the birds ⟦in the⟧ garden"
 | birds total sign |
 birds := OrderedCollection new.
-birds add: #robin -> 12; add: #wren -> 3.‸
+birds add: #robin -> 1200; add: #wren -> 3.‸
 total := 0.
 birds do: [:bird | total := total + bird value].
 sign := $!.

@@ -3,7 +3,7 @@
  * @author the gardener
  */
 class Bird {
-    private var m_seen:Number = 0;‸
+    private var m_seen:Number = 1200;‸
 
     public function Bird(name:String) {
         trace("New bird: " + name + '!');

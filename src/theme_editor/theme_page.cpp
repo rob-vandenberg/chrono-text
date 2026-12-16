@@ -32,8 +32,6 @@
 #include <QFontDatabase>
 #include <QLabel>
 #include <QLineEdit>
-#include <QListWidget>
-#include <QPushButton>
 #include <QSignalBlocker>
 #include <QTimer>
 #include <QVBoxLayout>
@@ -41,9 +39,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// theme_page.cpp 0.1.65
+// theme_page.cpp 0.1.68
 
 // --- Version history ----------------------------------------------------
+// v0.1.68: A dropdown of the parts in place of the list of More...
 // v0.1.65: MS-DOS Style shows its own font; the sentence stands in the frame of the sample
 // v0.1.62: Finds a part by its name
 // v0.1.61: The text color of selected text follows its setting
@@ -56,8 +55,8 @@ namespace chrono_text {
 
 namespace {
 
+constexpr int partRole = Qt::UserRole + 1;  // the place of the part in the order of the theme file
 constexpr int listWidth = 300;
-constexpr int partListHeight = 240;
 constexpr int shownItems = 20;  // before a list needs a scroll bar
 constexpr int smallestSize = 1;
 constexpr int largestSize = 99;
@@ -94,22 +93,24 @@ ThemePage::ThemePage(EditedTheme &edited, const QString &language)
     , m_edited(edited)
     , m_language(language)
 {
-    const bool hasSample = ThemeSample::exists(m_language);
-    QVBoxLayout *choice = hasSample ? addGroup(QString()) : group(QT_TRANSLATE_NOOP("Settings", "Choose what you want to change"));
-    if (hasSample) {
-        hideGroupHeading(0);
-        note(choice, QT_TRANSLATE_NOOP("Settings", "Click on what you want to change"));
-    }
+    QVBoxLayout *choice = addGroup(QString());
+    hideGroupHeading(0);
+    note(choice, QT_TRANSLATE_NOOP("Settings", "Click on what you want to change"));
     m_damaged = note(choice, "");
-    if (hasSample) {
-        m_sample = new ThemeSample(m_language);
-        choice->addWidget(m_sample);
-        connect(m_sample, &ThemeSample::chosen, this, &ThemePage::choose);
-    } else {
-        addList(choice);
-    }
+    m_sample = new ThemeSample(m_language);
+    choice->addWidget(m_sample);
+    connect(m_sample, &ThemeSample::chosen, this, &ThemePage::choose);
     QVBoxLayout *look = addGroup(QString());
-    m_partGroup = groupCount() - 1;
+    m_parts = new QComboBox;
+    m_parts->setSizeAdjustPolicy(QComboBox::AdjustToContents);
+    m_parts->setMaxVisibleItems(shownItems);
+    guardFromWheel(m_parts);
+    replaceGroupHeading(1, m_parts);
+    connect(m_parts, &QComboBox::activated, this, [this](int item) {
+        const ThemePart part = m_listed[m_parts->itemData(item, partRole).toUInt()].part;
+        choose(part);
+        m_sample->bringIntoView(part);
+    });
     m_everywhere = note(look, QT_TRANSLATE_NOOP("Settings", "For all languages"));
     m_note = note(look, "");
     m_foreground = color(look, QT_TRANSLATE_NOOP("Settings", "Text color:"));
@@ -124,17 +125,6 @@ ThemePage::ThemePage(EditedTheme &edited, const QString &language)
     m_size->setEditable(true);
     m_size->setInsertPolicy(QComboBox::NoInsert);
     m_size->setCompleter(nullptr);
-    if (hasSample) {
-        m_more = new QPushButton;
-        m_more->setAutoDefault(false);
-        look->addWidget(m_more, 0, Qt::AlignLeft);
-        addList(look);
-        connect(m_more, &QPushButton::clicked, this, [this] {
-            openList(m_list->isHidden());
-            emit listOpened(!m_list->isHidden());
-        });
-        openList(false);
-    }
     if (m_language.isEmpty())
         addAllStyles();
 
@@ -170,41 +160,20 @@ ThemePage::ThemePage(EditedTheme &edited, const QString &language)
     connect(m_underline, &QCheckBox::toggled, this, [this](bool isOn) { takeBits(underlineBit, isOn); });
     connect(&m_edited.styler(), &TextStyler::lookChanged, this, &ThemePage::showTheme);
     m_part = normalText();
-    fillList();
     showTheme();
     choose(firstPart());
-}
-
-void ThemePage::addList(QBoxLayout *group)
-{
-    m_list = new QListWidget;
-    setScaledFixedWidth(m_list, listWidth);
-    whenScaled(m_list, [this] { m_list->setFixedHeight(scaledSize(partListHeight)); });
-    group->addWidget(m_list);
-    connect(m_list, &QListWidget::currentRowChanged, this, [this](int row) {
-        if (row >= 0)
-            choose(m_listed[static_cast<std::size_t>(row)].part);
-    });
 }
 
 void ThemePage::addAllStyles()
 {
     QVBoxLayout *all = group(QT_TRANSLATE_NOOP("Settings", "One value for all styles"));
-    note(all, QT_TRANSLATE_NOOP("Settings", "The values are those of \"One value for all styles\" in the list of More..."));
+    note(all, QT_TRANSLATE_NOOP("Settings", "The values are those of \"One value for all styles\" in the list of parts above."));
     for (const char *part : {QT_TRANSLATE_NOOP("Settings", "Text color"), QT_TRANSLATE_NOOP("Settings", "Background color"), QT_TRANSLATE_NOOP("Settings", "Font"),
                              QT_TRANSLATE_NOOP("Settings", "Size"), QT_TRANSLATE_NOOP("Settings", "Bold"), QT_TRANSLATE_NOOP("Settings", "Italic"),
                              QT_TRANSLATE_NOOP("Settings", "Underline")})
         m_all.push_back(tick(all, part));
     for (QCheckBox *box : m_all)
         connect(box, &QCheckBox::toggled, this, &ThemePage::takeAll);
-}
-
-void ThemePage::openList(bool isOpen)
-{
-    if (m_more == nullptr)
-        return;
-    m_list->setVisible(isOpen);
-    m_more->setText(isOpen ? QCoreApplication::translate("ThemeEditor", "Less") : QCoreApplication::translate("ThemeEditor", "More..."));
 }
 
 std::vector<ThemePage::Listed> ThemePage::listed() const
@@ -228,6 +197,11 @@ std::vector<ThemePage::Listed> ThemePage::listed() const
                 all.push_back({part, style.name});
         }
     }
+    // What every sample shows besides the text.
+    for (const ThemePart &part : m_sample->parts()) {
+        if (part.language.isEmpty() && part != normalText())
+            all.push_back({part, part.name});
+    }
     return all;
 }
 
@@ -250,15 +224,13 @@ ThemePart ThemePage::firstPart() const
     if (m_language.isEmpty())
         return normalText();
     // In the sample, the first comment there is.
-    if (m_sample != nullptr) {
-        for (const Listed &one : m_listed) {
-            if (one.fileName.contains(QLatin1String("COMMENT")) && !m_sample->placesOf(one.part).empty())
-                return one.part;
-        }
-        for (const Listed &one : m_listed) {
-            if (!one.part.language.isEmpty() && !m_sample->placesOf(one.part).empty())
-                return one.part;
-        }
+    for (const Listed &one : m_listed) {
+        if (one.fileName.contains(QLatin1String("COMMENT")) && !m_sample->placesOf(one.part).empty())
+            return one.part;
+    }
+    for (const Listed &one : m_listed) {
+        if (!one.part.language.isEmpty() && !m_sample->placesOf(one.part).empty())
+            return one.part;
     }
     const auto comment = std::find_if(m_listed.begin(), m_listed.end(), [](const Listed &one) { return one.fileName.contains(QLatin1String("COMMENT")); });
     if (comment != m_listed.end())
@@ -268,32 +240,49 @@ ThemePart ThemePage::firstPart() const
 
 void ThemePage::fillList()
 {
-    const QSignalBlocker quiet(m_list);
-    m_listed = listed();
-    m_list->clear();
-    for (const Listed &one : m_listed) {
-        auto *item = new QListWidgetItem(shownName(one), m_list);
-        item->setToolTip(one.fileName);
+    const QSignalBlocker quiet(m_parts);
+    m_parts->clear();
+    std::vector<bool> isListed(m_listed.size());
+    const auto add = [&](std::size_t index) {
+        const Listed &one = m_listed[index];
+        const int item = m_parts->count();
+        m_parts->addItem(shownName(one));
+        m_parts->setItemData(item, static_cast<uint>(index), partRole);
+        m_parts->setItemData(item, one.fileName, Qt::ToolTipRole);
         if (one.part.language.isEmpty() && !isUsed(one.part.name))
-            item->setFlags(Qt::NoItemFlags);
+            m_parts->setItemData(item, 0, Qt::UserRole - 1);  // grey: the flags of the item, as QComboBox keeps them
+        isListed[index] = true;
+    };
+    for (const ThemePart &part : m_sample->parts()) {
+        const auto found = std::find_if(m_listed.begin(), m_listed.end(), [&part](const Listed &one) { return one.part == part; });
+        if (found != m_listed.end())
+            add(static_cast<std::size_t>(found - m_listed.begin()));
     }
+    const int shown = m_parts->count();
+    for (std::size_t index = 0; index < m_listed.size(); ++index) {
+        if (!isListed[index])
+            add(index);
+    }
+    if (shown > 0 && shown < m_parts->count())
+        m_parts->insertSeparator(shown);
 }
 
 void ThemePage::showTheme()
 {
-    if (listed() != m_listed)
+    std::vector<Listed> now = listed();
+    std::vector<int> styles;
+    for (const Listed &one : now) {
+        if (!one.part.language.isEmpty())
+            styles.push_back(one.part.style);
+    }
+    m_sample->show(m_edited.styler().theme(), m_edited.styler().look().hasOwnSelectionColor, styles);
+    if (now != m_listed) {
+        m_listed = std::move(now);
         fillList();
+    }
     // A part that only another theme has.
     if (std::none_of(m_listed.begin(), m_listed.end(), [this](const Listed &one) { return one.part == m_part; }))
         m_part = firstPart();
-    if (m_sample != nullptr) {
-        std::vector<int> styles;
-        for (const Listed &one : m_listed) {
-            if (!one.part.language.isEmpty())
-                styles.push_back(one.part.style);
-        }
-        m_sample->show(m_edited.styler().theme(), m_edited.styler().look().hasOwnSelectionColor, styles);
-    }
     showPart();
     showAll();
 }
@@ -338,14 +327,9 @@ void ThemePage::showPart()
     // Only a style of the text falls back to normal text; the caret and the other named colors don't.
     const bool isTextStyle = isOfLanguage || (style.id > STYLE_DEFAULT && style.id <= STYLE_LASTPREDEFINED);
     const bool canBeOff = isTextStyle || style.name == all_styles::overrideName;
-    if (m_sample != nullptr)
-        m_sample->choose(m_part);
-    {
-        const QSignalBlocker quiet(m_list);
-        const auto place = std::find_if(m_listed.begin(), m_listed.end(), [this](const Listed &one) { return one.part == m_part; });
-        m_list->setCurrentRow(place == m_listed.end() ? -1 : static_cast<int>(place - m_listed.begin()));
-    }
-    groupHeading(m_partGroup)->setText(shownName());
+    m_sample->choose(m_part);
+    const auto place = std::find_if(m_listed.begin(), m_listed.end(), [this](const Listed &one) { return one.part == m_part; });
+    m_parts->setCurrentIndex(place == m_listed.end() ? -1 : m_parts->findData(static_cast<uint>(place - m_listed.begin()), partRole));
     // What has one value for all styles can't be changed for one of them.
     const AllStyles &all = m_edited.allStyles();
     const bool canBeSame = isOfLanguage || isNormalText;
@@ -492,7 +476,6 @@ void ThemePage::changeEvent(QEvent *event)
     SettingsPage::changeEvent(event);
     if (event->type() != QEvent::LanguageChange)
         return;
-    openList(!m_list->isHidden());
     fillList();
     showPart();
 }

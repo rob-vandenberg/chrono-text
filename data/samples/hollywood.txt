@@ -1,6 +1,6 @@
 /* Counts the birds ⟦in the⟧ garden */
 @DISPLAY {Width = 640, Height = 480, Title = "My garden"}
-Const #LIMIT = 12
+Const #LIMIT = 2500
 Global total = 0
 Local sky = $FF8000‸
 

@@ -4,7 +4,7 @@
 .mmx
 
 .data
-counts  dword 3, 5, 12
+counts  dword 3, 5, 1200
 message byte "Birds", 0
 
 .code

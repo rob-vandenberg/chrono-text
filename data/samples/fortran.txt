@@ -9,7 +9,7 @@ program garden
   do 10 i = 1, LIMIT
     total = total + i
 10 continue
-  average = dfloat(total) / 12.0d0
+  average = dfloat(total) / 1200
   if (total .gt. 0 .and. average < 100) &
     print *, "Birds: ", abs(total), name
 end program garden

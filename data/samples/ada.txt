@@ -2,7 +2,7 @@
 with Ada.Text_IO;
 
 procedure Count_Birds is
-   Limit : constant Integer := 12;
+   Limit : constant Integer := 2500;
    Total : Integer := 0;‸
    Sign  : constant Character := '!';
 begin

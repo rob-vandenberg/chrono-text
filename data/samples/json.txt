@@ -1,6 +1,6 @@
 {
   "name": "Back garden",
-  "birds": 12,
+  "birds": 1200,
   "open": true,
   "owner": null,‸
   "note": "Open on Sunday",

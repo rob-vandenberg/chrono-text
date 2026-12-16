@@ -2,7 +2,7 @@
 %%% @author The gardener
 -module(garden).
 -export([count/1, main/0]).
--define(LIMIT, 12).
+-define(LIMIT, 2500).
 -record(bird, {name, seen = 0}).‸
 
 %% @doc Adds up the birds, see {@link main/0}

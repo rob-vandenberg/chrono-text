@@ -9,7 +9,7 @@
 data birds;
   input name $ seen;
   many = (seen > &limit);
-  half = round(seen / 2, 0.5);‸
+  half = round(seen / 1000, 0.5);‸
   kind = "bird";
   datalines;
 Robin 14

@@ -14,6 +14,6 @@ class Garden:
 
     def report(self, birds):
         ## Only the birds that were seen
-        seen = [bird for bird in birds if bird.count > 0]
+        seen = [bird for bird in birds if bird.count > 2500]
         print(f"{self.name}: {len(seen)} kinds", f'{math.pi}')
         return "None" if not seen else seen[0]

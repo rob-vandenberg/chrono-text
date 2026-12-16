@@ -20,13 +20,13 @@
 #include "settings_pages/settings_page.h"
 #include "theme_editor/edited_theme.h"
 
-class QListWidget;
 class QTimer;
 
 // --- Version ------------------------------------------------------------
-// theme_page.h 0.1.62
+// theme_page.h 0.1.68
 
 // --- Version history ----------------------------------------------------
+// v0.1.68: A dropdown of the parts in place of the list of More...
 // v0.1.62: Finds a part by its name
 // v0.1.61: The text color of selected text follows its setting
 // v0.1.60: A page of the Theme Editor, with a sample
@@ -38,8 +38,8 @@ namespace chrono_text {
 
 class ThemeSample;
 
-// A page of the Theme Editor, for one language or for all of them: a sample on which the user clicks what to change, the look of
-// that part, and a list of every part.
+// A page of the Theme Editor, for one language or for all of them: a sample on which the user clicks what to change, a dropdown of every
+// part, and the look of the chosen part.
 class ThemePage : public SettingsPage
 {
     Q_OBJECT
@@ -56,12 +56,10 @@ public:
     // The first part of a language with these words in its name, in the theme that is edited: the plain name, or that in the theme file. A part
     // whose whole name they are goes first. Without a language: the parts of all languages.
     static std::optional<ThemePart> find(EditedTheme &edited, const QString &language, const QString &words);
-    // Whether the list under More... is open; a page without a sample always shows it.
-    void openList(bool isOpen);
 
-    ThemeSample *sample() const { return m_sample; }  // null without one
-    QListWidget *partList() const { return m_list; }
-    QPushButton *moreButton() const { return m_more; }  // null without a sample
+    ThemeSample *sample() const { return m_sample; }
+    // The parts in the sample first, in their order there, a line, and the others.
+    QComboBox *partList() const { return m_parts; }
     ColorChoice *textColor() const { return m_foreground; }
     ColorChoice *backgroundColor() const { return m_background; }
     QComboBox *fontList() const { return m_font; }
@@ -73,9 +71,6 @@ public:
     QLabel *damagedNote() const { return m_damaged; }
     QLabel *partNote() const { return m_note; }
 
-signals:
-    void listOpened(bool isOpen);
-
 protected:
     void changeEvent(QEvent *event) override;
 
@@ -86,7 +81,6 @@ private:
         bool operator==(const Listed &) const = default;
     };
 
-    void addList(QBoxLayout *group);
     void addAllStyles();
     std::vector<Listed> listed() const;
     QString shownName(const Listed &one) const;
@@ -110,12 +104,10 @@ private:
     EditedTheme &m_edited;
     QString m_language;
     ThemePart m_part;
-    std::vector<Listed> m_listed;
+    std::vector<Listed> m_listed;  // in the order of the theme file
     QLabel *m_damaged;
-    ThemeSample *m_sample = nullptr;
-    QListWidget *m_list = nullptr;
-    QPushButton *m_more = nullptr;
-    int m_partGroup = 0;
+    ThemeSample *m_sample;
+    QComboBox *m_parts;
     QLabel *m_everywhere;
     QLabel *m_note;
     ColorChoice *m_foreground;

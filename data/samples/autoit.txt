@@ -5,7 +5,7 @@
 #include <Array.au3>
 
 ; One bird more every time
-Global $total = 12‸
+Global $total = 1200‸
 Local $names[2] = ["Robin", 'Wren']
 
 Func CountBirds($more)

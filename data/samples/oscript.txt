@@ -11,7 +11,7 @@ function Integer CountBirds( List birds )
     for bird in birds
         total = total + bird.fSeen
     end
-    if IsDefined( total ) and total > 12
+    if IsDefined( total ) and total > 2500
         Echo( "Birds: ", Str.Format( '%1', total ) )
         goto done
     end

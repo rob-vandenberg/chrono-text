@@ -1,7 +1,7 @@
 C     Counts the birds ⟦in the⟧ garden
       PROGRAM GARDEN
       INTEGER TOTAL, I, LIMIT
-      PARAMETER (LIMIT = 12)
+      PARAMETER (LIMIT = 2500)
       DOUBLE PRECISION AVERAG‸
       CHARACTER*5 NAME
       NAME = 'Robin'

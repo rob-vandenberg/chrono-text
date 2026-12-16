@@ -3,7 +3,7 @@
 % Writes the number ⟦of the⟧ birds
 << /PageSize [595 842] >> setpagedevice
 /Helvetica findfont 24 scalefont setfont
-/total 12 def‸
+/total 1200 def‸
 
 /show-birds {
     72 720 moveto

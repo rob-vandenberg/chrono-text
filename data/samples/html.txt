@@ -7,7 +7,7 @@
 <body class='green'>
   <h1 id="top">Birds &amp; trees</h1>
   <p>Seen today: <b>12</b> birds.</p>‸
-  <img src="bird.png" width=200 alt="A bird">
+  <img src="bird.png" width=1200 alt="A bird">
   <bird-list kind="small"></bird-list>
 </body>
 </html>

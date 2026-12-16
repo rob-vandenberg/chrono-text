@@ -37,9 +37,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// settings_page.cpp 0.1.61
+// settings_page.cpp 0.1.68
 
 // --- Version history ----------------------------------------------------
+// v0.1.68: The guard from the mouse wheel is for pages too
 // v0.1.61: A row that can never be used is not shown
 // v0.1.58: Rows with a color, and a sentence of explanation
 // v0.1.57: A list can stand indented
@@ -83,13 +84,13 @@ protected:
     }
 };
 
-void guardFromWheel(QWidget *control)
+} // namespace
+
+void SettingsPage::guardFromWheel(QWidget *control)
 {
     control->setFocusPolicy(Qt::StrongFocus);
     control->installEventFilter(new WheelGuard(control));
 }
-
-} // namespace
 
 SettingsPage::SettingsPage(const char *title, const QStringList &otherNames, QWidget *parent)
     : CSettingsSection(parent)

@@ -5,5 +5,5 @@ AsService NoLog
 Time: 0 9-17 * * 1-5‸
 Action:
     MSG: "Good morning, %USERNAME%!"
-    START-APP: count.exe robin
+    START-APP: count.exe 2500
 )#

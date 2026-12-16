@@ -313,7 +313,7 @@
 <context>
     <name>CSectionsWindow</name>
     <message>
-        <location filename="../src/shared/sections_window/c_sections_window.cpp" line="+574"/>
+        <location filename="../src/shared/sections_window/c_sections_window.cpp" line="+582"/>
         <source>Nothing found</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3655,7 +3655,7 @@
     <message>
         <location line="+1"/>
         <location filename="../src/settings_pages/printing_page.cpp" line="+30"/>
-        <location filename="../src/theme_editor/theme_page.cpp" line="+118"/>
+        <location filename="../src/theme_editor/theme_page.cpp" line="+119"/>
         <source>Size:</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4991,14 +4991,14 @@
     <message>
         <location line="+1"/>
         <location filename="../src/theme_editor/theme_page.cpp" line="+1"/>
-        <location line="+76"/>
+        <location line="+52"/>
         <source>Bold</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+1"/>
-        <location filename="../src/theme_editor/theme_page.cpp" line="-75"/>
-        <location line="+75"/>
+        <location filename="../src/theme_editor/theme_page.cpp" line="-51"/>
+        <location line="+51"/>
         <source>Italic</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5013,7 +5013,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/theme_editor/theme_page.cpp" line="-80"/>
+        <location filename="../src/theme_editor/theme_page.cpp" line="-56"/>
         <source>Text color:</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5024,7 +5024,7 @@
     </message>
     <message>
         <location line="+5"/>
-        <location line="+75"/>
+        <location line="+51"/>
         <source>Underline</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5034,23 +5034,18 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-91"/>
+        <location line="-71"/>
         <source>Click on what you want to change</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-3"/>
-        <source>Choose what you want to change</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location line="+15"/>
+        <location line="+16"/>
         <source>For all languages</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+80"/>
-        <source>The values are those of &quot;One value for all styles&quot; in the list of More...</source>
+        <location line="+56"/>
+        <source>The values are those of &quot;One value for all styles&quot; in the list of parts above.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -5074,7 +5069,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+229"/>
+        <location line="+236"/>
         <source>%1 (not on this computer)</source>
         <translation type="unfinished"></translation>
     </message>
@@ -7905,22 +7900,12 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/theme_editor/theme_page.cpp" line="-337"/>
+        <location filename="../src/theme_editor/theme_page.cpp" line="-322"/>
         <source>Same as normal text</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+120"/>
-        <source>Less</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location line="+0"/>
-        <source>More...</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location line="+186"/>
+        <location line="+291"/>
         <source>This theme file is damaged: %1</source>
         <translation type="unfinished"></translation>
     </message>
@@ -9919,7 +9904,7 @@
 <context>
     <name>chrono_text::CThemeEditor</name>
     <message>
-        <location filename="../src/theme_editor/c_theme_editor.cpp" line="+257"/>
+        <location filename="../src/theme_editor/c_theme_editor.cpp" line="+256"/>
         <source>Theme Editor</source>
         <translation type="unfinished"></translation>
     </message>
@@ -9981,7 +9966,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-355"/>
+        <location line="-353"/>
         <source>Themes (*.xml)</source>
         <translation type="unfinished"></translation>
     </message>
@@ -9992,15 +9977,15 @@
     </message>
     <message>
         <location line="+7"/>
-        <location line="+273"/>
+        <location line="+271"/>
         <location line="+12"/>
         <location line="+42"/>
         <source>Import Themes</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-324"/>
-        <location line="+335"/>
+        <location line="-322"/>
+        <location line="+333"/>
         <source>Export Theme</source>
         <translation type="unfinished"></translation>
     </message>
@@ -11113,7 +11098,7 @@ Keep this file in editor?</source>
 <context>
     <name>chrono_text::ThemeSample</name>
     <message>
-        <location filename="../src/theme_editor/theme_sample.cpp" line="+386"/>
+        <location filename="../src/theme_editor/theme_sample.cpp" line="+444"/>
         <source>This belongs to %1</source>
         <translation type="unfinished"></translation>
     </message>

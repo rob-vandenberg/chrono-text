@@ -1,6 +1,6 @@
 ; Counts the birds ⟦in the⟧ garden
 EnableExplicit
-#Limit = 12
+#Limit = 2500
 Global Total.i = 0
 Define Sky = $FF8000, Flags = %1010‸
 

@@ -2,7 +2,7 @@
 /* The film of last spring */
 [* Without its first seconds *]
 film = AviSource("birds.avi")‸
-film = film.Trim(100, 500)
+film = film.Trim(100, 2500)
 title = """My "back" garden"""
 
 function Slower(clip c, float factor) {

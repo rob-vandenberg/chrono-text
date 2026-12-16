@@ -10,7 +10,7 @@ const Bird = struct {
 
 // Adds up ⟦all the⟧ birds
 fn count(birds: []const Bird) u32 {
-    var total: u32 = 0;‸
+    var total: u32 = 1200;‸
     for (birds) |bird| total += bird.seen;
     return total;
 }

@@ -12,6 +12,6 @@ Module Garden
     End Sub
 
     Sub Main()
-        If total < 12 Then CountBird("Robin")
+        If total < 2500 Then CountBird("Robin")
     End Sub
 End Module
