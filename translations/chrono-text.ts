@@ -612,7 +612,7 @@
 <context>
     <name>MainWindow</name>
     <message>
-        <location filename="../src/main_window.cpp" line="+671"/>
+        <location filename="../src/main_window.cpp" line="+691"/>
         <source>Clear Change History</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1724,7 +1724,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/menus/search_menu.cpp" line="+16"/>
+        <location filename="../src/menus/search_menu.cpp" line="+17"/>
         <source>&amp;Search</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2479,7 +2479,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/documents/languages.cpp" line="+101"/>
+        <location filename="../src/documents/languages.cpp" line="+104"/>
         <location filename="../src/menus/language_menu.cpp" line="+1"/>
         <source>None (Normal Text)</source>
         <translation type="unfinished"></translation>
@@ -3673,13 +3673,13 @@
     <message>
         <location line="+1"/>
         <location filename="../src/settings_pages/printing_page.cpp" line="+30"/>
-        <location filename="../src/theme_editor/theme_page.cpp" line="+127"/>
+        <location filename="../src/theme_editor/theme_page.cpp" line="+129"/>
         <source>Size:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+0"/>
-        <location filename="../src/settings_pages/search_page.cpp" line="+43"/>
+        <location filename="../src/settings_pages/search_page.cpp" line="+44"/>
         <location filename="../src/settings_pages/tabs_page.cpp" line="+13"/>
         <source>characters</source>
         <translation type="unfinished"></translation>
@@ -5087,7 +5087,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+238"/>
+        <location line="+242"/>
         <source>%1 (not on this computer)</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5931,7 +5931,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/theme_editor/style_names.cpp" line="+40"/>
+        <location filename="../src/theme_editor/style_names.cpp" line="+41"/>
         <source>Your own tags, list %1</source>
         <translation type="unfinished"></translation>
     </message>
@@ -6025,7 +6025,7 @@
         <location line="+41"/>
         <location line="+169"/>
         <location line="+24"/>
-        <location line="+42"/>
+        <location line="+50"/>
         <location line="+16"/>
         <location line="+57"/>
         <location line="+26"/>
@@ -6083,7 +6083,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-539"/>
+        <location line="-547"/>
         <location line="+28"/>
         <location line="+30"/>
         <location line="+28"/>
@@ -6098,7 +6098,7 @@
         <location line="+15"/>
         <location line="+30"/>
         <location line="+13"/>
-        <location line="+22"/>
+        <location line="+30"/>
         <location line="+19"/>
         <location line="+48"/>
         <location line="+27"/>
@@ -6157,7 +6157,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-527"/>
+        <location line="-535"/>
         <location line="+28"/>
         <location line="+30"/>
         <location line="+28"/>
@@ -6165,7 +6165,7 @@
         <location line="+27"/>
         <location line="+27"/>
         <location line="+190"/>
-        <location line="+173"/>
+        <location line="+181"/>
         <location filename="../src/theme_editor/style_names_a_to_e.cpp" line="-403"/>
         <location line="+48"/>
         <location line="+121"/>
@@ -6186,7 +6186,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-527"/>
+        <location line="-535"/>
         <location line="+28"/>
         <location line="+30"/>
         <location line="+28"/>
@@ -6202,7 +6202,7 @@
         <location line="+10"/>
         <location line="+13"/>
         <location line="+25"/>
-        <location line="+38"/>
+        <location line="+46"/>
         <location line="+21"/>
         <location line="+48"/>
         <location line="+25"/>
@@ -6268,7 +6268,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-524"/>
+        <location line="-532"/>
         <location line="+28"/>
         <location line="+30"/>
         <location line="+28"/>
@@ -6276,7 +6276,7 @@
         <location line="+27"/>
         <location line="+27"/>
         <location line="+161"/>
-        <location line="+206"/>
+        <location line="+214"/>
         <location filename="../src/theme_editor/style_names_a_to_e.cpp" line="-395"/>
         <location line="+31"/>
         <location line="+9"/>
@@ -6322,12 +6322,12 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-531"/>
+        <location line="-539"/>
         <location line="+28"/>
         <location line="+30"/>
         <location line="+28"/>
         <location line="+79"/>
-        <location line="+368"/>
+        <location line="+376"/>
         <location filename="../src/theme_editor/style_names_a_to_e.cpp" line="-367"/>
         <location line="+141"/>
         <location line="+95"/>
@@ -6346,7 +6346,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-532"/>
+        <location line="-540"/>
         <location line="+28"/>
         <location line="+30"/>
         <location line="+28"/>
@@ -6361,7 +6361,7 @@
         <location line="+13"/>
         <location line="+24"/>
         <location line="+20"/>
-        <location line="+22"/>
+        <location line="+30"/>
         <location line="+16"/>
         <location line="+50"/>
         <location line="+33"/>
@@ -6423,7 +6423,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-548"/>
+        <location line="-556"/>
         <location line="+28"/>
         <location line="+30"/>
         <location line="+28"/>
@@ -6450,7 +6450,7 @@
         <location line="+25"/>
         <location line="+27"/>
         <location line="+27"/>
-        <location line="+269"/>
+        <location line="+277"/>
         <location line="+30"/>
         <location filename="../src/theme_editor/style_names_a_to_e.cpp" line="-236"/>
         <location line="+200"/>
@@ -6464,7 +6464,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-463"/>
+        <location line="-471"/>
         <location line="+28"/>
         <location line="+30"/>
         <location line="+28"/>
@@ -6482,7 +6482,7 @@
         <location line="+15"/>
         <location line="+16"/>
         <location line="+19"/>
-        <location line="+11"/>
+        <location line="+19"/>
         <location line="+9"/>
         <location line="+31"/>
         <location line="+34"/>
@@ -6536,7 +6536,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-542"/>
+        <location line="-550"/>
         <location line="+28"/>
         <location line="+30"/>
         <location line="+28"/>
@@ -6545,7 +6545,7 @@
         <location line="+27"/>
         <location line="+141"/>
         <location line="+18"/>
-        <location line="+191"/>
+        <location line="+199"/>
         <location filename="../src/theme_editor/style_names_a_to_e.cpp" line="-386"/>
         <location line="+263"/>
         <location line="+35"/>
@@ -6565,7 +6565,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-514"/>
+        <location line="-522"/>
         <location line="+28"/>
         <location line="+30"/>
         <location line="+28"/>
@@ -6573,7 +6573,7 @@
         <location line="+27"/>
         <location line="+27"/>
         <location line="+188"/>
-        <location line="+135"/>
+        <location line="+143"/>
         <location line="+27"/>
         <location filename="../src/theme_editor/style_names_a_to_e.cpp" line="-386"/>
         <location line="+200"/>
@@ -6589,14 +6589,14 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-514"/>
+        <location line="-522"/>
         <location line="+28"/>
         <location line="+30"/>
         <location line="+28"/>
         <location line="+25"/>
         <location line="+27"/>
         <location line="+27"/>
-        <location line="+350"/>
+        <location line="+358"/>
         <location filename="../src/theme_editor/style_names_a_to_e.cpp" line="-386"/>
         <location line="+200"/>
         <location line="+37"/>
@@ -6610,7 +6610,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-514"/>
+        <location line="-522"/>
         <location line="+28"/>
         <location line="+30"/>
         <location line="+28"/>
@@ -6654,7 +6654,7 @@
         <location line="+28"/>
         <location line="+30"/>
         <location line="+107"/>
-        <location line="+321"/>
+        <location line="+329"/>
         <location line="+52"/>
         <location filename="../src/theme_editor/style_names_a_to_e.cpp" line="-262"/>
         <location line="+83"/>
@@ -6678,7 +6678,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-537"/>
+        <location line="-545"/>
         <location line="+28"/>
         <location line="+30"/>
         <location line="+107"/>
@@ -6701,13 +6701,13 @@
     </message>
     <message>
         <location line="-136"/>
-        <location line="+491"/>
+        <location line="+499"/>
         <location filename="../src/theme_editor/style_names_a_to_e.cpp" line="+262"/>
         <source>Raw text between quotes</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-490"/>
+        <location line="-498"/>
         <source>Numbers and texts with a unit</source>
         <translation type="unfinished"></translation>
     </message>
@@ -6722,7 +6722,7 @@
         <location line="+49"/>
         <location line="+13"/>
         <location line="+22"/>
-        <location line="+42"/>
+        <location line="+50"/>
         <location line="+27"/>
         <location line="+41"/>
         <location filename="../src/theme_editor/style_names_a_to_e.cpp" line="-275"/>
@@ -6751,7 +6751,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-379"/>
+        <location line="-387"/>
         <location line="+27"/>
         <location line="+30"/>
         <location filename="../src/theme_editor/style_names_a_to_e.cpp" line="-275"/>
@@ -6784,7 +6784,7 @@
         <location line="+44"/>
         <location line="+40"/>
         <location line="+24"/>
-        <location line="+38"/>
+        <location line="+46"/>
         <location line="+23"/>
         <location line="+43"/>
         <location line="+27"/>
@@ -6792,7 +6792,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-325"/>
+        <location line="-333"/>
         <location line="+30"/>
         <location line="+29"/>
         <location line="+40"/>
@@ -6800,7 +6800,7 @@
         <location line="+51"/>
         <location line="+13"/>
         <location line="+22"/>
-        <location line="+42"/>
+        <location line="+50"/>
         <location line="+29"/>
         <location line="+39"/>
         <location filename="../src/theme_editor/style_names_a_to_e.cpp" line="-95"/>
@@ -6822,7 +6822,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-303"/>
+        <location line="-311"/>
         <location filename="../src/theme_editor/style_names_a_to_e.cpp" line="+1"/>
         <location filename="../src/theme_editor/style_names_f_to_o.cpp" line="-351"/>
         <location line="+272"/>
@@ -6840,7 +6840,7 @@
     </message>
     <message>
         <location line="+1"/>
-        <location line="+235"/>
+        <location line="+243"/>
         <location filename="../src/theme_editor/style_names_f_to_o.cpp" line="+1"/>
         <location line="+37"/>
         <location line="+235"/>
@@ -6849,8 +6849,8 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-234"/>
-        <location line="+235"/>
+        <location line="-242"/>
+        <location line="+243"/>
         <location filename="../src/theme_editor/style_names_a_to_e.cpp" line="-148"/>
         <location line="+197"/>
         <location filename="../src/theme_editor/style_names_f_to_o.cpp" line="-271"/>
@@ -6860,7 +6860,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-232"/>
+        <location line="-240"/>
         <location filename="../src/theme_editor/style_names_f_to_o.cpp" line="-269"/>
         <source>Comments after ##</source>
         <translation type="unfinished"></translation>
@@ -7031,7 +7031,7 @@
     </message>
     <message>
         <location line="+1"/>
-        <location line="+130"/>
+        <location line="+138"/>
         <location filename="../src/theme_editor/style_names_f_to_o.cpp" line="+10"/>
         <location filename="../src/theme_editor/style_names_p_to_z.cpp" line="-125"/>
         <location line="+211"/>
@@ -7039,7 +7039,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-128"/>
+        <location line="-136"/>
         <source>Ids</source>
         <translation type="unfinished"></translation>
     </message>
@@ -7074,7 +7074,7 @@
         <location line="+62"/>
         <location line="+21"/>
         <location line="+20"/>
-        <location line="+137"/>
+        <location line="+145"/>
         <location filename="../src/theme_editor/style_names_a_to_e.cpp" line="-71"/>
         <location line="+93"/>
         <location line="+138"/>
@@ -7087,7 +7087,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-248"/>
+        <location line="-256"/>
         <source>Start and end of PHP</source>
         <translation type="unfinished"></translation>
     </message>
@@ -7095,7 +7095,7 @@
         <location line="+1"/>
         <location line="+37"/>
         <location line="+67"/>
-        <location line="+111"/>
+        <location line="+119"/>
         <location line="+29"/>
         <location filename="../src/theme_editor/style_names_a_to_e.cpp" line="-299"/>
         <location line="+12"/>
@@ -7159,13 +7159,13 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-242"/>
+        <location line="-250"/>
         <source>Variables between { } in text</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+1"/>
-        <location line="+169"/>
+        <location line="+177"/>
         <location filename="../src/theme_editor/style_names_a_to_e.cpp" line="-199"/>
         <location filename="../src/theme_editor/style_names_f_to_o.cpp" line="-80"/>
         <location filename="../src/theme_editor/style_names_p_to_z.cpp" line="-360"/>
@@ -7173,7 +7173,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-160"/>
+        <location line="-168"/>
         <source>Functions, list 1</source>
         <translation type="unfinished"></translation>
     </message>
@@ -7231,7 +7231,7 @@
         <location line="+1"/>
         <location line="+11"/>
         <location line="+17"/>
-        <location line="+62"/>
+        <location line="+70"/>
         <location line="+62"/>
         <location line="+50"/>
         <location line="+14"/>
@@ -7247,7 +7247,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-208"/>
+        <location line="-216"/>
         <source>References</source>
         <translation type="unfinished"></translation>
     </message>
@@ -7268,7 +7268,7 @@
     </message>
     <message>
         <location line="+7"/>
-        <location line="+135"/>
+        <location line="+143"/>
         <location filename="../src/theme_editor/style_names_f_to_o.cpp" line="-96"/>
         <location line="+166"/>
         <location filename="../src/theme_editor/style_names_p_to_z.cpp" line="+206"/>
@@ -7276,7 +7276,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-133"/>
+        <location line="-141"/>
         <source>Text between q&apos; and &apos;</source>
         <translation type="unfinished"></translation>
     </message>
@@ -7288,19 +7288,19 @@
     </message>
     <message>
         <location line="+1"/>
-        <location line="+69"/>
+        <location line="+77"/>
         <location line="+18"/>
         <source>Commands between backquotes</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-86"/>
-        <location line="+95"/>
+        <location line="-94"/>
+        <location line="+103"/>
         <source>Start and end of a block of text</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-94"/>
+        <location line="-102"/>
         <source>Blocks of text</source>
         <translation type="unfinished"></translation>
     </message>
@@ -7325,7 +7325,7 @@
     </message>
     <message>
         <location line="+1"/>
-        <location line="+104"/>
+        <location line="+112"/>
         <location filename="../src/theme_editor/style_names_a_to_e.cpp" line="-236"/>
         <location line="+15"/>
         <location line="+267"/>
@@ -7343,25 +7343,25 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-102"/>
+        <location line="-110"/>
         <source>Comments between &lt;# and #&gt;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+1"/>
-        <location line="+71"/>
+        <location line="+79"/>
         <source>Blocks of text between double quotes</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-70"/>
-        <location line="+69"/>
+        <location line="-78"/>
+        <location line="+77"/>
         <source>Blocks of text between single quotes</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-62"/>
-        <location line="+101"/>
+        <location line="-70"/>
+        <location line="+109"/>
         <location filename="../src/theme_editor/style_names_a_to_e.cpp" line="-364"/>
         <location line="+120"/>
         <location filename="../src/theme_editor/style_names_f_to_o.cpp" line="-408"/>
@@ -7374,7 +7374,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-100"/>
+        <location line="-108"/>
         <source>The sign @</source>
         <translation type="unfinished"></translation>
     </message>
@@ -7384,7 +7384,27 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location line="+3"/>
+        <source>The lines that were found</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Searches</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Files</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>What was searched for</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+6"/>
         <location filename="../src/theme_editor/style_names_f_to_o.cpp" line="-217"/>
         <location line="+161"/>
         <location filename="../src/theme_editor/style_names_p_to_z.cpp" line="-12"/>
@@ -7673,7 +7693,8 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="-150"/>
+        <location line="+151"/>
         <source>Line with the caret</source>
         <translation type="unfinished"></translation>
     </message>
@@ -7703,7 +7724,8 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="-158"/>
+        <location line="+159"/>
         <source>Line numbers</source>
         <translation type="unfinished"></translation>
     </message>
@@ -7918,12 +7940,12 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/theme_editor/theme_page.cpp" line="-336"/>
+        <location filename="../src/theme_editor/theme_page.cpp" line="-340"/>
         <source>Same as normal text</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+305"/>
+        <location line="+309"/>
         <source>This theme file is damaged: %1</source>
         <translation type="unfinished"></translation>
     </message>
@@ -9910,6 +9932,11 @@
         <source>Line ends in text of several lines</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <location filename="../src/documents/languages.cpp" line="+19"/>
+        <source>Search results</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>Themes</name>
@@ -9984,7 +10011,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-353"/>
+        <location line="-352"/>
         <source>Themes (*.xml)</source>
         <translation type="unfinished"></translation>
     </message>
@@ -9995,15 +10022,15 @@
     </message>
     <message>
         <location line="+7"/>
-        <location line="+271"/>
+        <location line="+270"/>
         <location line="+12"/>
         <location line="+42"/>
         <source>Import Themes</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-322"/>
-        <location line="+333"/>
+        <location line="-321"/>
+        <location line="+332"/>
         <source>Export Theme</source>
         <translation type="unfinished"></translation>
     </message>
@@ -10427,6 +10454,24 @@
     </message>
 </context>
 <context>
+    <name>chrono_text::DockPanel</name>
+    <message>
+        <location filename="../src/panels/dock_panel.cpp" line="+85"/>
+        <source>Put it back</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Pull it loose</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Close</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>chrono_text::EncodingCommands</name>
     <message>
         <location filename="../src/documents/encoding_commands.cpp" line="+103"/>
@@ -10614,7 +10659,7 @@ Keep this file in editor?</source>
 <context>
     <name>chrono_text::FindWindow</name>
     <message>
-        <location filename="../src/search/find_window.cpp" line="+132"/>
+        <location filename="../src/search/find_window.cpp" line="+133"/>
         <source>Find</source>
         <translation type="unfinished"></translation>
     </message>
@@ -10762,7 +10807,7 @@ Keep this file in editor?</source>
 <context>
     <name>chrono_text::Finder</name>
     <message>
-        <location filename="../src/search/finder.cpp" line="+87"/>
+        <location filename="../src/search/finder.cpp" line="+90"/>
         <source>Count: This regular expression takes too long. The search was stopped.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -10772,7 +10817,7 @@ Keep this file in editor?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+111"/>
+        <location line="+114"/>
         <source>Find Previous</source>
         <translation type="unfinished"></translation>
     </message>
@@ -10834,6 +10879,21 @@ Keep this file in editor?</source>
     <message>
         <location line="+20"/>
         <source>Count: counting...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+45"/>
+        <source>Find All: searching...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+13"/>
+        <source>Find All: This regular expression takes too long. The search was stopped.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Find All: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -11273,6 +11333,184 @@ Keep this file in editor?</source>
     </message>
 </context>
 <context>
+    <name>chrono_text::ResultList</name>
+    <message>
+        <location filename="../src/search_results/result_list.cpp" line="+177"/>
+        <location line="+6"/>
+        <source>1 hit</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="-6"/>
+        <location line="+6"/>
+        <source>%1 hits</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>in 1 file</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>in %1 files</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>%1 %2 of %3 searched</source>
+        <comment>12 hits / in 3 files / 40</comment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>Normal</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Extended</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Regular expression</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Case</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Word</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>Search &quot;%1&quot; (%2) [%3]</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>(stopped)</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>chrono_text::ResultsPanel</name>
+    <message>
+        <location filename="../src/search_results/results_panel.cpp" line="+95"/>
+        <source>Search Results</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+25"/>
+        <source>Line %1:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+40"/>
+        <source>The tab &quot;%1&quot; is closed.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <location line="+19"/>
+        <source>The file &quot;%1&quot; isn&apos;t there any more.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+27"/>
+        <source>Find in these search results...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Fold all</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Unfold all</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Copy</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Copy Selected Line(s)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Copy Selected Pathname(s)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Select all</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Clear all</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Open Selected Pathname(s)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+13"/>
+        <source>Word wrap long lines</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Purge for every search</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>chrono_text::SearchInResultsWindow</name>
+    <message>
+        <location filename="../src/search_results/search_in_results_window.cpp" line="+38"/>
+        <source>Match whole w&amp;ord only</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Match &amp;case</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Find in these search results</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>Fi&amp;nd what:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Find &amp;All</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Cancel</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>chrono_text::StartupPage</name>
     <message>
         <location filename="../src/settings_pages/startup_page.cpp" line="+16"/>
@@ -11283,7 +11521,7 @@ Keep this file in editor?</source>
 <context>
     <name>chrono_text::TextLinks</name>
     <message>
-        <location filename="../src/highlights/text_links.cpp" line="+186"/>
+        <location filename="../src/highlights/text_links.cpp" line="+192"/>
         <source>The link can&apos;t be opened: &quot;%1&quot;.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -11324,7 +11562,7 @@ Keep this file in editor?</source>
 <context>
     <name>chrono_text::ThemeSample</name>
     <message>
-        <location filename="../src/theme_editor/theme_sample.cpp" line="+454"/>
+        <location filename="../src/theme_editor/theme_sample.cpp" line="+485"/>
         <source>This belongs to %1</source>
         <translation type="unfinished"></translation>
     </message>

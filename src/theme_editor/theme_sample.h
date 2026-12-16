@@ -29,9 +29,10 @@
 class ScintillaEditBase;
 
 // --- Version ------------------------------------------------------------
-// theme_sample.h 0.1.68
+// theme_sample.h 0.2.72
 
 // --- Version history ----------------------------------------------------
+// v0.2.72: The list of search results
 // v0.1.68: Tells which parts it shows, and brings one into view
 // v0.1.64: A sample can have text of another language around it; the DOS style
 // v0.1.60: Initial release
@@ -85,8 +86,12 @@ private:
     int styleAt(int position) const;
     int lineTop(int line) const;
     int leftOfText() const;
+    // The line with the caret: the list of search results has a color of its own for it.
+    ThemePart linePart() const;
+    bool isOfResults() const;
 
     QString m_language;
+    QByteArray m_resultStyles;
     ScintillaEditBase *m_area;
     Frames *m_frames;
     std::vector<int> m_styles;

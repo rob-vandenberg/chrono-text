@@ -17,6 +17,8 @@
 
 #include "theme_editor/theme_sample.h"
 
+#include "search_results/found_text.h"
+#include "search_results/result_look.h"
 #include "documents/lexer_setup.h"
 #include "documents/languages.h"
 #include "documents/text_look.h"
@@ -40,9 +42,10 @@
 #include <cmath>
 
 // --- Version ------------------------------------------------------------
-// theme_sample.cpp 0.2.70
+// theme_sample.cpp 0.2.72
 
 // --- Version history ----------------------------------------------------
+// v0.2.72: The list of search results
 // v0.2.70: Bookmarks and changed lines
 // v0.2.69: What every sample has comes after the parts of the language
 // v0.1.68: Tells which parts it shows, and brings one into view
@@ -176,6 +179,14 @@ void ThemeSample::load()
     m_selectionStart = takeMark(text, "\u27E6");
     m_selectionEnd = takeMark(text, "\u27E7");
     m_caret = takeMark(text, "\u2038", {&m_selectionStart, &m_selectionEnd});
+    if (isOfResults()) {
+        // The marks around its matches, of two bytes each, go too.
+        for (int *place : {&m_selectionStart, &m_selectionEnd, &m_caret}) {
+            const QByteArray before = text.left(*place);
+            *place -= 2 * static_cast<int>(before.count("\u00AB") + before.count("\u00BB"));
+        }
+        text = result_look::takeMatches(text, m_resultStyles);
+    }
     m_firstCaret = m_caret;
     m_movesFrom = m_caret;
     constexpr int tabWidth = 4;
@@ -210,10 +221,16 @@ void ThemeSample::show(const TextTheme &theme, bool hasOwnSelectionColor, const 
     look.hasOwnSelectionColor = hasOwnSelectionColor;
     look.caret.blinks = false;
     look.caret.shape = CaretLook::Medium;
+    look.margins.showsLineNumbers = !isOfResults();  // those stand in its text
     look.margins.showsBookmarks = false;  // it has no marks in its margins
     look.margins.showsChangesInMargin = false;
     look.margins.leftSpace = 2 * besideWords;  // for the frame of a word at the start of a line
     applyTextLook(m_area, theme, look);
+    if (isOfResults()) {
+        result_look::showCurrentLine(m_area, theme);
+        m_area->send(SCI_STARTSTYLING, 0);
+        m_area->send(SCI_SETSTYLINGEX, static_cast<Scintilla::uptr_t>(m_resultStyles.size()), reinterpret_cast<Scintilla::sptr_t>(m_resultStyles.constData()));
+    }
     // The selected words are an extra selection, so that the caret can stand elsewhere.
     for (const auto &[from, to] : {std::pair(SC_ELEMENT_SELECTION_BACK, SC_ELEMENT_SELECTION_ADDITIONAL_BACK),
                                    std::pair(SC_ELEMENT_SELECTION_TEXT, SC_ELEMENT_SELECTION_ADDITIONAL_TEXT)}) {
@@ -222,7 +239,8 @@ void ThemeSample::show(const TextTheme &theme, bool hasOwnSelectionColor, const 
         else
             m_area->send(SCI_RESETELEMENTCOLOUR, static_cast<Scintilla::uptr_t>(to));
     }
-    m_area->send(SCI_COLOURISE, 0, -1);
+    if (!isOfResults())
+        m_area->send(SCI_COLOURISE, 0, -1);
     showCaret(m_caret);
     fitHeight();
 }
@@ -278,6 +296,16 @@ int ThemeSample::lineTop(int line) const
     return static_cast<int>(m_area->send(SCI_POINTYFROMPOSITION, 0, m_area->send(SCI_POSITIONFROMLINE, static_cast<Scintilla::uptr_t>(line))));
 }
 
+bool ThemeSample::isOfResults() const
+{
+    return m_language == result_look::language;
+}
+
+ThemePart ThemeSample::linePart() const
+{
+    return isOfResults() ? ThemePart{m_language, result_style::currentLine, {}} : global(lineName);
+}
+
 int ThemeSample::leftOfText() const
 {
     int left = 0;
@@ -328,7 +356,7 @@ ThemePart ThemeSample::partAt(const QPoint &place) const
     if (position >= m_selectionStart && position < m_selectionEnd)
         return global(selectedName);
     const ThemePart text = position < 0 ? normalText() : partOfText(position);
-    return isInCaretLine && text == normalText() ? global(lineName) : text;
+    return isInCaretLine && text == normalText() ? linePart() : text;
 }
 
 std::vector<QRect> ThemeSample::placesOf(const ThemePart &part) const
@@ -341,7 +369,7 @@ std::vector<QRect> ThemeSample::placesOf(const ThemePart &part) const
     if (part.language.isEmpty()) {
         if (part.name == numbersName)
             return {QRect(0, 0, left, all.height())};
-        if (part.name == lineName)
+        if (part == linePart())
             return {QRect(left, lineTop(lineOf(m_caret)), all.width() - left, height)};
         if (part.name == caretName)
             return {QRect(across(m_caret) - besideCaret, lineTop(lineOf(m_caret)), 2 * besideCaret + CaretLook::Medium, height)};
@@ -351,6 +379,8 @@ std::vector<QRect> ThemeSample::placesOf(const ThemePart &part) const
             return {QRect(left, 0, all.width() - left, all.height())};
         return {};
     }
+    if (part == linePart())
+        return {QRect(left, lineTop(lineOf(m_caret)), all.width() - left, height)};
     std::vector<QRect> places;
     const auto lines = static_cast<int>(m_area->send(SCI_GETLINECOUNT));
     for (int line = 0; line < lines; ++line) {
@@ -392,14 +422,15 @@ std::vector<ThemePart> ThemeSample::parts() const
             add(position, part);
     }
     add(length, normalText());  // the empty room beside the text
-    add(-1, global(numbersName));
+    if (!isOfResults())
+        add(-1, global(numbersName));
     const auto line = m_area->send(SCI_LINEFROMPOSITION, static_cast<Scintilla::uptr_t>(m_firstCaret));
-    add(static_cast<int>(m_area->send(SCI_POSITIONFROMLINE, static_cast<Scintilla::uptr_t>(line))), global(lineName));
+    add(static_cast<int>(m_area->send(SCI_POSITIONFROMLINE, static_cast<Scintilla::uptr_t>(line))), linePart());
     add(m_selectionStart, global(selectedName));
     add(m_firstCaret, global(caretName));
     // What every sample has stands behind the parts of the language.
-    const auto isOfEverySample = [](const ThemePart &part) {
-        return part == global(numbersName) || part == global(lineName) || part == global(selectedName) || part == global(caretName);
+    const auto isOfEverySample = [this](const ThemePart &part) {
+        return part == global(numbersName) || part == linePart() || part == global(selectedName) || part == global(caretName);
     };
     std::stable_sort(found.begin(), found.end(), [&](const auto &one, const auto &other) {
         return std::pair(isOfEverySample(one.second), one.first) < std::pair(isOfEverySample(other.second), other.first);
@@ -417,7 +448,7 @@ void ThemeSample::bringIntoView(const ThemePart &part)
     if (places.empty() || part == normalText() || part == global(numbersName))
         return;
     QRect place = places.front();
-    if (part != global(lineName)) {
+    if (part != linePart()) {
         const int left = leftOfText();
         const int right = m_area->viewport()->width();
         int move = std::max(0, place.right() + 1 - right);

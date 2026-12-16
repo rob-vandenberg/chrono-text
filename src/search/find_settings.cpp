@@ -20,9 +20,10 @@
 #include <QSettings>
 
 // --- Version ------------------------------------------------------------
-// find_settings.cpp 0.1.57
+// find_settings.cpp 0.2.72
 
 // --- Version history ----------------------------------------------------
+// v0.2.72: The list of search results
 // v0.1.57: Replacing without a question or without going on, expressions backward, and how much is remembered
 // v0.1.45: Initial release
 
@@ -39,6 +40,8 @@ const QString matchesKey = QStringLiteral("search/show-all-matches");
 const QString asksKey = QStringLiteral("search/ask-before-replacing-in-all");
 const QString staysKey = QStringLiteral("search/stay-after-replace");
 const QString backwardKey = QStringLiteral("search/expressions-backward");
+const QString oneResultKey = QStringLiteral("search/one-result-per-line");
+const QString staysOpenKey = QStringLiteral("search/stay-open-after-find-all");
 const QString rememberedTextsKey = QStringLiteral("search/remembered-texts");
 const QString rememberedReplacementsKey = QStringLiteral("search/remembered-replacements");
 
@@ -66,6 +69,8 @@ FindSettings keptFindSettings(const QSettings *settings)
     take(asksKey, find.asksBeforeReplacingInAll);
     take(staysKey, find.staysAfterReplace);
     take(backwardKey, find.searchesExpressionsBackward);
+    take(oneResultKey, find.hasOneResultPerRow);
+    take(staysOpenKey, find.staysOpenAfterFindAll);
     takeBetween(rememberedTextsKey, find.rememberedTexts, 0, FindSettings::mostRemembered);
     takeBetween(rememberedReplacementsKey, find.rememberedReplacements, 0, FindSettings::mostRemembered);
     return find;
@@ -82,6 +87,8 @@ void keepFindSettings(QSettings &settings, const FindSettings &find)
     settings.setValue(asksKey, find.asksBeforeReplacingInAll);
     settings.setValue(staysKey, find.staysAfterReplace);
     settings.setValue(backwardKey, find.searchesExpressionsBackward);
+    settings.setValue(oneResultKey, find.hasOneResultPerRow);
+    settings.setValue(staysOpenKey, find.staysOpenAfterFindAll);
     settings.setValue(rememberedTextsKey, find.rememberedTexts);
     settings.setValue(rememberedReplacementsKey, find.rememberedReplacements);
 }

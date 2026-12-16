@@ -1,0 +1,79 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+//
+// Chrono Text, a text editor for Linux.
+// Copyright (C) 2026 Rob Vandenberg <RobVandenberg64@gmail.com>
+//
+// This program is free software: you can redistribute it and/or modify it
+// under the terms of the GNU Affero General Public License version 3 as
+// published by the Free Software Foundation.
+//
+// This program is distributed in the hope that it will be useful, but
+// WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU Affero
+// General Public License for more details.
+//
+// You should have received a copy of the GNU Affero General Public License
+// along with this program. If not, see <https://www.gnu.org/licenses/>.
+
+#pragma once
+
+#include <QDockWidget>
+
+class QLabel;
+class QToolButton;
+
+class QMainWindow;
+class QSettings;
+
+// --- Version ------------------------------------------------------------
+// dock_panel.h 0.2.72
+
+// --- Version history ----------------------------------------------------
+// v0.2.72: Initial release
+
+namespace chrono_text {
+
+// A panel at a side of the window, such as Search Results. It can be made larger and smaller, closed with its x, pulled loose
+// into a window of its own and put back; its size and whether it is loose are remembered. What it shows is the widget it gets.
+class DockPanel : public QDockWidget
+{
+    Q_OBJECT
+
+public:
+    // `key`: its name in the settings. `size`: its height at the top or the bottom, its width at a side, at 100%.
+    DockPanel(const QString &key, Qt::DockWidgetAreas areas, Qt::DockWidgetArea first, int size, QSettings *settings, QMainWindow *window);
+
+    // Shows it and gives it the keyboard.
+    void open();
+
+    QToolButton *looseButton() const { return m_loose; }
+    QToolButton *closeButton() const { return m_close; }
+
+signals:
+    // Closed by its x.
+    void closed();
+
+protected:
+    void hideEvent(QHideEvent *event) override;
+    void closeEvent(QCloseEvent *event) override;
+    void changeEvent(QEvent *event) override;
+    bool eventFilter(QObject *watched, QEvent *event) override;
+
+private:
+    bool isAcross() const;  // at the top or the bottom
+    void keep();
+    void addTitleBar();
+    void showIcons();
+    QString nameOf(const char *value) const;
+
+    QString m_key;
+    int m_size;
+    QSettings *m_settings;
+    QMainWindow *m_window;
+    QLabel *m_title;
+    QToolButton *m_loose;
+    QToolButton *m_close;
+    bool m_isPlaced = false;
+};
+
+} // namespace chrono_text

@@ -11,6 +11,7 @@
 
 class CAboutBox;
 class QAction;
+class QMenu;
 class QSettings;
 class ScintillaEditBase;
 
@@ -20,6 +21,7 @@ class DocumentTabs;
 class FileCommands;
 class RecentFiles;
 class RecentFilesMenu;
+class ResultsPanel;
 class SessionStore;
 class EncodingMenu;
 class DocumentStatusBar;
@@ -38,9 +40,10 @@ class CustomTextInserter;
 }
 
 // --- Version ------------------------------------------------------------
-// main_window.h 0.2.71
+// main_window.h 0.2.72
 
 // --- Version history ----------------------------------------------------
+// v0.2.72: The list of search results
 // v0.2.71: The same word elsewhere, matching tags and links
 // v0.2.70: Bookmarks and changed lines
 // v0.2.69: Select and Find, Find (Volatile), Incremental Search, Go to..., brackets and characters in range
@@ -97,6 +100,7 @@ public:
     chrono_text::TextEditing *textEditing() const;
     chrono_text::Finder *finder() const;
     chrono_text::TextHighlights *textHighlights() const { return m_highlights; }
+    chrono_text::ResultsPanel *resultsPanel() const { return m_results; }
     chrono_text::IncrementalSearch *incrementalSearch() const { return m_incremental; }
     // Find characters in range; null until it is first opened.
     chrono_text::CharacterRangeWindow *characterRangeWindow() const { return m_characterRange; }
@@ -137,6 +141,8 @@ signals:
     void themeEditorAsked();
 
 protected:
+    // No menu for the panels on a right click anywhere.
+    QMenu *createPopupMenu() override { return nullptr; }
     // Keeps the tabs for the next start; when there is no backup folder, or it cannot be written, it asks about
     // unsaved documents first, and Cancel keeps the window open.
     void closeEvent(QCloseEvent *event) override;
@@ -169,6 +175,7 @@ private:
     chrono_text::IncrementalSearch *m_incremental = nullptr;
     chrono_text::CharacterRangeWindow *m_characterRange = nullptr;
     chrono_text::Finder *m_finder = nullptr;
+    chrono_text::ResultsPanel *m_results = nullptr;
     chrono_text::TextHighlights *m_highlights = nullptr;
     chrono_text::CustomTexts *m_customTexts = nullptr;
     chrono_text::CustomTextInserter *m_textInserter = nullptr;

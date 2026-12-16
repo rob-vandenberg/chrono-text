@@ -44,9 +44,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// c_theme_editor.cpp 0.1.68
+// c_theme_editor.cpp 0.2.72
 
 // --- Version history ----------------------------------------------------
+// v0.2.72: The list of search results
 // v0.1.68: The list of More... is gone
 // v0.1.64: The languages have their names of the Language menu; a new theme says what it is a copy of
 // v0.1.63: OK, Apply and Cancel, as in the Settings window
@@ -201,8 +202,7 @@ void CThemeEditor::addLanguages()
     std::vector<std::pair<QString, QString>> all;
     const TextTheme every = text_themes::read(text_themes::shippedFile(text_themes::lightDefault)).value_or(TextTheme());
     for (const LexerTheme &lexer : every.lexers) {
-        // The search result comes with Find in Files.
-        if (lexer.styles.empty() || lexer.name == QLatin1String("searchResult"))
+        if (lexer.styles.empty())
             continue;
         all.emplace_back(languages::shownName(lexer.name), lexer.name);
         m_fileNames[lexer.name] = lexer.description;

@@ -22,6 +22,8 @@
 #include "documents/document_tabs.h"
 #include "documents/languages.h"
 #include "documents/lexer_setup.h"
+#include "search_results/found_text.h"
+#include "search_results/result_look.h"
 
 #include <ILexer.h>
 #include <Lexilla.h>
@@ -35,9 +37,10 @@
 #include <array>
 
 // --- Version ------------------------------------------------------------
-// text_styler.cpp 0.1.66
+// text_styler.cpp 0.2.72
 
 // --- Version history ----------------------------------------------------
+// v0.2.72: The list of search results
 // v0.1.66: Import and Export
 // v0.1.65: The font of MS-DOS Style
 // v0.1.64: HTML, PHP, ASP and JSP have the styles of one another and of the JavaScript inside them; the DOS style has its color
@@ -254,8 +257,18 @@ void applyThemeStyles(ScintillaEditBase *area, const TextTheme &theme, const QSt
         for (const int style : setup.filledStyles)
             area->send(SCI_STYLESETEOLFILLED, static_cast<Scintilla::uptr_t>(style), 1);
     }
+    // The list of search results gets its styles from the program.
+    const bool isResults = language == result_look::language;
+    if (const LexerTheme *results = isResults ? theme.lexer(language) : nullptr) {
+        for (const ThemeStyle &style : results->styles) {
+            if (style.id != result_style::currentLine)
+                applyStyle(area, style.id, style);
+        }
+        for (const int header : {result_style::search, result_style::file})
+            area->send(SCI_STYLESETEOLFILLED, static_cast<Scintilla::uptr_t>(header), 1);
+    }
     // Text without a lexer, the DOS style, has one style of its own in the theme.
-    if (const LexerTheme *plain = setup.lexer.isEmpty() ? theme.lexer(language) : nullptr; plain != nullptr && !plain->styles.empty()) {
+    if (const LexerTheme *plain = setup.lexer.isEmpty() && !isResults ? theme.lexer(language) : nullptr; plain != nullptr && !plain->styles.empty()) {
         const ThemeStyle style = withFont(language, plain->styles.front());
         applyStyle(area, defaultStyle, style);
         applyStyle(area, 0, style);

@@ -55,9 +55,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_find_window.cpp 0.1.60
+// test_find_window.cpp 0.2.72
 
 // --- Version history ----------------------------------------------------
+// v0.2.72: The list of search results
 // v0.1.60: The page Edit theme is gone
 // v0.1.57: The sub-sections Styles and File types
 // v0.1.55: The section Files
@@ -96,7 +97,7 @@ private slots:
     void theLastTabCanCloseWhileItIsOpen();
     void itIsSeeThroughWithoutTheFocus();
     void itsHeightIsFixedAndTheSameOnBothTabs();
-    void whatComesLaterIsGrey();
+    void everyTabHasItsButtons();
     void aTextThatIsCutOffIsTold_data();
     void aTextThatIsCutOffIsTold();
     void aLongSelectionIsCutOffWhenItOpens();
@@ -540,11 +541,11 @@ void TestFindWindow::itsHeightIsFixedAndTheSameOnBothTabs()
     QTRY_COMPARE(window()->width(), 800);
 }
 
-void TestFindWindow::whatComesLaterIsGrey()
+void TestFindWindow::everyTabHasItsButtons()
 {
     run(Command::Find);
     for (const char *text : {"Find All in Current Document", "Find All in All Opened Documents"})
-        QVERIFY2(!button<QPushButton>(text)->isEnabled(), text);
+        QVERIFY2(button<QPushButton>(text)->isEnabled(), text);
     window()->showTab(FindWindow::Tab::Replace);
     QVERIFY(button<QPushButton>("Replace")->isVisible());
     QVERIFY(!button<QPushButton>("Count")->isVisible());
@@ -718,7 +719,7 @@ void TestFindWindow::theSettingsAreKeptDiscardedAndRestored()
     int grey = 0;
     for (const QAbstractButton *each : page()->findChildren<QAbstractButton *>())
         grey += each->isEnabled() ? 0 : 1;
-    QCOMPARE(grey, 9);
+    QCOMPARE(grey, 7);
     m_settings->setValue("search/longest-start", 0);
     m_settings->setValue("search/opacity", 3);
     m_settings->sync();

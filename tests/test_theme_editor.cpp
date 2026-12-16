@@ -59,9 +59,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_theme_editor.cpp 0.2.69
+// test_theme_editor.cpp 0.2.72
 
 // --- Version history ----------------------------------------------------
+// v0.2.72: The list of search results
 // v0.2.69: What every sample has comes behind the parts of the language
 // v0.1.68: The dropdown of the parts; larger numbers in the samples
 // v0.1.65: Markdown, Dart, Zig and F#
@@ -834,8 +835,6 @@ void TestThemeEditor::everySampleShowsItsLanguage()
     int samples = 0;
     for (const LexerTheme &lexer : m_window->textStyler()->theme().lexers) {
         const QString &language = lexer.name;
-        if (language == "searchResult")
-            continue;  // comes with the results themselves
         ++samples;
         window()->showLanguage(language);
         QVERIFY2(page()->sample() != nullptr, qPrintable(language));
@@ -847,6 +846,8 @@ void TestThemeEditor::everySampleShowsItsLanguage()
         QStringList hidden;
         for (const ThemeStyle &style : lexer.styles) {
             const ThemePart part{language, style.id, {}};
+            if (language == "searchResult" && style.id == 5)
+                continue;  // the selected line: the program has no use for it
             const QString name = style_names::ofLanguage(language, style.id);
             if (name.isEmpty() || shown.contains(name) || hidden.contains(name))
                 problems.append(QString("%1: %2 is named \"%3\"").arg(language, style.name, name));

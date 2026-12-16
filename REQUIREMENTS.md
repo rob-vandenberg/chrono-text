@@ -626,6 +626,24 @@ to 4), and the owner's decisions.
    (down), and Wrap around (off). It selects the next whole character whose number is in the range; a line ending of two characters is found as one. Wrong numbers, nothing found and
    going round are told at the bottom of the window.
 
+### Search results (Find All; description 18, version 4)
+
+1. A panel is docked at a side of the window: Search Results at the bottom, over the full width, above the status bar. Its height can be dragged, its x closes it, and a button pulls it
+   loose into a window of its own and puts it back. Its height and whether it is loose are remembered. Every later panel works the same way. No panel opens by itself at a start.
+2. Find All in Current Document (with In selection: only there) and Find All in All Opened Documents put their results in the list, open the panel and give it the keyboard. The Find window
+   closes, unless "Keep Find open after it" is on.
+3. The list, newest search on top: the search with its numbers, search mode and ticks; the files with their numbers, by full path or the name of a new tab; the lines with every match in
+   color. "One result per line" on: a line with two matches stands there once for each; off: once. Numbers follow Localization. Of a line longer than 300 bytes a part is shown, with "..."
+   and the match in view. The colors are those of the part Search results of the theme, which the Theme Editor has too.
+4. A double click or Enter opens a result: the tab, or the file again, with the match selected and the keyboard in the text. On a search or a file it folds. Results move along with the text
+   of an open tab. In a file that was closed and changed, the same words in that line are looked for, or else the caret goes to the line. A tab or a file that is gone: the status bar says so.
+5. F7 goes to the list and from there back to the text. F4 and Shift+F4 open the next and the previous result of the newest search, and go round. The three are grey without results.
+6. The menu: Find in these search results... (the lines of the search at the caret that hold a text, as a new search), Fold all, Unfold all, Copy, Copy Selected Line(s), Copy Selected
+   Pathname(s), Select all, Clear all, Open Selected Pathname(s), Word wrap long lines and Purge for every search; those two are remembered. Delete takes the selected results, files or searches
+   out of the list only, and the numbers follow.
+7. Nothing found: the list and the bottom line of Find say so, and Find stays open. The list is gone after the program closes.
+8. It searches beside the window, which stays usable. Closing Find stops it. One search shows at most 1,000,000 results, then it says "(stopped)".
+
 ### Bookmarks and changed lines (the Search menu; description 17, version 2)
 
 1. A bookmark is a blue round mark in a margin of its own between the line numbers and the text. A click there sets or clears one, and so does Toggle Bookmark for the line of the

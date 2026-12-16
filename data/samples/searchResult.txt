@@ -1,0 +1,6 @@
+Search "garden" (3 hits in 2 files of 5 searched) [Normal: Case]
+ /home/garden/plants.txt (2 hits)
+	Line 3: The ⟦back⟧ «garden» has roses
+	Line 12: Water the «garden» at night‸
+ /home/garden/tools.txt (1 hit)
+	Line 7: A fork for the «garden»

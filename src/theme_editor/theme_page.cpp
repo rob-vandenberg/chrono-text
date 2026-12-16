@@ -15,6 +15,7 @@
 // You should have received a copy of the GNU Affero General Public License
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 
+#include "search_results/result_look.h"
 #include "theme_editor/theme_page.h"
 
 #include "documents/text_styler.h"
@@ -39,9 +40,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// theme_page.cpp 0.2.71
+// theme_page.cpp 0.2.72
 
 // --- Version history ----------------------------------------------------
+// v0.2.72: The list of search results
 // v0.2.71: The same word elsewhere, matching tags and links
 // v0.2.70: Bookmarks and changed lines
 // v0.2.69: The tick boxes of all styles in two columns
@@ -214,6 +216,10 @@ std::vector<ThemePage::Listed> ThemePage::listed() const
         if (lexer == nullptr)
             continue;
         for (const ThemeStyle &style : lexer->styles) {
+            // The program has no use for the selected line of some themes.
+            constexpr int selectedResult = 5;
+            if (m_language == result_look::language && style.id == selectedResult)
+                continue;
             const ThemePart part{m_language, style.id, {}};
             if (std::none_of(all.begin(), all.end(), [&part](const Listed &one) { return one.part == part; }))
                 all.push_back({part, style.name});

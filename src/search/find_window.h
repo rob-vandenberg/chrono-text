@@ -36,9 +36,10 @@ class QTabBar;
 class QToolButton;
 
 // --- Version ------------------------------------------------------------
-// find_window.h 0.2.69
+// find_window.h 0.2.72
 
 // --- Version history ----------------------------------------------------
+// v0.2.72: The list of search results
 // v0.2.69: Select and Find
 // v0.1.66: Import and Export
 // v0.1.57: Replacing without a question or without going on, expressions backward, and how much is remembered
@@ -100,6 +101,7 @@ signals:
     void transparencyChanged();
     void findAsked(bool isBackward);
     void countAsked();
+    void findAllAsked(bool isInAllDocuments);
     void replaceAsked();
     void replaceAllAsked();
     void replaceInAllAsked();

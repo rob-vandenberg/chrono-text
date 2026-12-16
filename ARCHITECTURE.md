@@ -254,3 +254,9 @@ C++20, Qt 6 Widgets, built with CMake.
     `TextLinks` are each a `ViewHighlight`, which follows the current tab and calls them 100 ms after the last change. Finding is apart from showing: `tag_finder` and `link_finder` know
     only bytes.
 91. `tag_finder` reads from the start of the text and not from the colors of the lexer, because those are made only for the part in view. It stops after 50 ms.
+92. `src/panels/dock_panel` is the one way to dock: a panel names its key, its sides and its first size, and sets its widget. It has a title bar of its own, because a loose panel gets the
+    frame of the desktop otherwise, without a button to put it back. Size and looseness are kept when it is hidden, not with `saveState()`, which would open panels again at a start.
+93. `src/search_results/`: `FindAll` takes a copy of one text after the other and searches it in a thread; `TextInMemory` searches with the library's own document class, so that its matches
+    are those of Find. The thread makes the lines of the list with their styles; `ResultList` only puts them in. `FoundFile` follows its tab from the moment of the copy, and
+    `MovingPlaces` moves all places behind a change at once.
+94. The list is a read-only text area with the styles of the theme part `searchResult`, which has no lexer: `applyThemeStyles` sets its styles, the program gives them to the text.

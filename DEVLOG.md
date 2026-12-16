@@ -373,3 +373,7 @@ Bookmarks with their commands and margin, and the marks of changed lines in the 
 ## 0.2.71 (16 December 2026)
 
 The same word elsewhere, matching tags and links light up by themselves, with their settings. Step 10 of the roadmap is done.
+
+## 0.2.72 (16 December 2026)
+
+The panel Search Results with its menu and keys, the two Find All buttons, and the docking for this and later panels.

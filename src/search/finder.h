@@ -37,9 +37,10 @@ class QSettings;
 class ScintillaEditBase;
 
 // --- Version ------------------------------------------------------------
-// finder.h 0.2.69
+// finder.h 0.2.72
 
 // --- Version history ----------------------------------------------------
+// v0.2.72: The list of search results
 // v0.2.69: Select and Find, and Find (Volatile)
 // v0.1.66: Import and Export
 // v0.1.57: Replacing without a question or without going on, expressions backward, and how much is remembered
@@ -50,6 +51,8 @@ class ScintillaEditBase;
 namespace chrono_text {
 
 class Document;
+class FindAll;
+class ResultsPanel;
 class DocumentTabs;
 class MatchBackground;
 class MatchCounter;
@@ -66,6 +69,9 @@ public:
     // that work in the window too. Without settings nothing is kept.
     Finder(DocumentTabs *tabs, TextStyler *styler, QSettings *settings, std::function<void(const QString &)> showResult,
            const QList<QAction *> &keys, QWidget *mainWindow);
+
+    // Where Find All puts what it finds.
+    void setResultsPanel(ResultsPanel *panel);
 
     void open(FindWindow::Tab tab = FindWindow::Tab::Find);
     // Asks before replacing in every tab; the tests answer themselves.
@@ -89,7 +95,7 @@ public:
     const SearchOptions &options() const { return m_options; }
     WindowTransparency transparency() const;
     // How the numbers it shows are written.
-    void setLocalization(const CLocalization &localization) { m_localization = localization; }
+    void setLocalization(const CLocalization &localization);
 
 private:
     ScintillaEditBase *area() const;
@@ -114,6 +120,9 @@ private:
     // Tells what is wrong with a regular expression; false when it can be searched.
     bool refusesExpression(const text_search::Query &query);
     void count();
+    void findAll(bool isInAllDocuments);
+    void showFoundAll(int hits, int files, int searched, bool tookTooLong);
+    void stopSearching();  // Count and Find All
     // What Count and Replace All work on.
     std::vector<text_search::Range> chosenRanges(ScintillaEditBase *area);
     void replace();
@@ -144,6 +153,8 @@ private:
     QWidget *m_mainWindow;
     FindWindow *m_window = nullptr;
     MatchCounter *m_counter;
+    ResultsPanel *m_panel = nullptr;
+    FindAll *m_findAll = nullptr;
     MatchBackground *m_background;
     SearchOptions m_options;
     std::optional<WindowTransparency> m_transparency;  // shown by showChoices(); else the kept one counts

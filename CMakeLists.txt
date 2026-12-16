@@ -1,10 +1,11 @@
 cmake_minimum_required(VERSION 3.16)
-project(chrono-text VERSION 0.2.71 LANGUAGES CXX)
+project(chrono-text VERSION 0.2.72 LANGUAGES CXX)
 
 # --- Version ------------------------------------------------------------
-# CMakeLists.txt 0.2.71
+# CMakeLists.txt 0.2.72
 
 # --- Version history ----------------------------------------------------
+# v0.2.72: The list of search results
 # v0.2.71: The same word elsewhere, matching tags and links
 # v0.2.70: Bookmarks and changed lines
 # v0.2.69: The search commands that go to a place
@@ -225,6 +226,16 @@ add_library(chrono_text_core STATIC
     src/search/incremental_bar.cpp
     src/search/incremental_search.cpp
     src/search/match_background.cpp
+    src/panels/dock_panel.cpp
+    src/search_results/find_all.cpp
+    src/search_results/found_file.cpp
+    src/search_results/found_text.cpp
+    src/search_results/moving_places.cpp
+    src/search_results/result_list.cpp
+    src/search_results/result_look.cpp
+    src/search_results/results_panel.cpp
+    src/search_results/search_in_results_window.cpp
+    src/search_results/text_in_memory.cpp
     src/search/text_in_view.cpp
     src/highlights/highlight_rules.cpp
     src/highlights/link_finder.cpp
@@ -511,6 +522,12 @@ target_compile_options(test_highlights PRIVATE -Wall -Wextra -Wpedantic)
 target_link_libraries(test_highlights PRIVATE chrono_text_core Qt6::Test)
 add_test(NAME test_highlights COMMAND test_highlights)
 set_tests_properties(test_highlights PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+
+add_executable(test_search_results tests/test_search_results.cpp)
+target_compile_options(test_search_results PRIVATE -Wall -Wextra -Wpedantic)
+target_link_libraries(test_search_results PRIVATE chrono_text_core Qt6::Test)
+add_test(NAME test_search_results COMMAND test_search_results)
+set_tests_properties(test_search_results PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
 
 add_executable(test_text_place tests/test_text_place.cpp)
 target_compile_options(test_text_place PRIVATE -Wall -Wextra -Wpedantic)

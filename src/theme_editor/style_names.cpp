@@ -25,9 +25,10 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// style_names.cpp 0.1.64
+// style_names.cpp 0.2.72
 
 // --- Version history ----------------------------------------------------
+// v0.2.72: The list of search results
 // v0.1.64: Plain names for all languages; those of the first 24 stay here
 // v0.1.60: Initial release
 
@@ -498,6 +499,14 @@ const std::map<QString, std::map<int, Name>> &languageNames()
             {6, QT_TRANSLATE_NOOP("ThemeEditor", "Variables")},
             {7, QT_TRANSLATE_NOOP("ThemeEditor", "Signs and operators")},
             {8, QT_TRANSLATE_NOOP("ThemeEditor", "Text after a label")},
+        }},
+        {"searchResult", {
+            {0, QT_TRANSLATE_NOOP("ThemeEditor", "The lines that were found")},
+            {1, QT_TRANSLATE_NOOP("ThemeEditor", "Searches")},
+            {2, QT_TRANSLATE_NOOP("ThemeEditor", "Files")},
+            {3, QT_TRANSLATE_NOOP("ThemeEditor", "Line numbers")},
+            {4, QT_TRANSLATE_NOOP("ThemeEditor", "What was searched for")},
+            {6, QT_TRANSLATE_NOOP("ThemeEditor", "Line with the caret")},
         }},
         {"ini", {
             {0, QT_TRANSLATE_NOOP("ThemeEditor", "Values")},

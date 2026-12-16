@@ -25,9 +25,10 @@
 #include <QVBoxLayout>
 
 // --- Version ------------------------------------------------------------
-// search_page.cpp 0.1.66
+// search_page.cpp 0.2.72
 
 // --- Version history ----------------------------------------------------
+// v0.2.72: The list of search results
 // v0.1.66: Import and Export
 // v0.1.57: Replacing without a question or without going on, expressions backward, and how much is remembered; Stack Overflow
 // v0.1.45: Initial release
@@ -60,19 +61,18 @@ SearchPage::SearchPage(Finder &finder, QSettings &settings)
     for (const char *label : {QT_TRANSLATE_NOOP("Settings", "Filters, remember at most:"), QT_TRANSLATE_NOOP("Settings", "Folder, remember at most:")})
         setUsable(number(find, label, searches, 0, FindSettings::mostRemembered, defaults.rememberedTexts), false);  // of Find in Files
     QVBoxLayout *inFiles = group(QT_TRANSLATE_NOOP("Settings", "Find in Files"));
-    tick(inFiles, QT_TRANSLATE_NOOP("Settings", "Start in the folder of the current file"));
-    tick(inFiles, QT_TRANSLATE_NOOP("Settings", "Search the saved file, not the open tab"));
-    tick(inFiles, QT_TRANSLATE_NOOP("Settings", "One result per line"), true);
-    tick(inFiles, QT_TRANSLATE_NOOP("Settings", "Keep Find open after it"));
+    setUsable(tick(inFiles, QT_TRANSLATE_NOOP("Settings", "Start in the folder of the current file")), false);  // of Find in Files
+    setUsable(tick(inFiles, QT_TRANSLATE_NOOP("Settings", "Search the saved file, not the open tab")), false);
+    m_oneResult = tick(inFiles, QT_TRANSLATE_NOOP("Settings", "One result per line"));
+    m_staysOpen = tick(inFiles, QT_TRANSLATE_NOOP("Settings", "Keep Find open after it"));
     QVBoxLayout *internet = group(QT_TRANSLATE_NOOP("Settings", "Search on Internet"));
     choice(internet, {"DuckDuckGo", "Google", "Yahoo!", "Stack Overflow", QT_TRANSLATE_NOOP("Settings", "Own address, with $(CURRENT_WORD) for the word")}, 1);
     constexpr int addressWidth = 300;
     field(internet, QT_TRANSLATE_NOOP("Settings", "Address:"), Place::Indented, addressWidth);
-    comesLater(inFiles);
     comesLater(internet);
 
     use(m_saved);
-    for (QCheckBox *box : {m_selection, m_word, m_monospaced, m_matches, m_ask, m_stay, m_expressionsBack})
+    for (QCheckBox *box : {m_selection, m_word, m_monospaced, m_matches, m_ask, m_stay, m_expressionsBack, m_oneResult, m_staysOpen})
         connect(box, &QCheckBox::toggled, this, &SearchPage::take);
     for (QSpinBox *box : {m_longest, m_searchIn, m_texts, m_replacements})
         connect(box, &QSpinBox::valueChanged, this, &SearchPage::take);
@@ -122,6 +122,8 @@ void SearchPage::use(const FindSettings &find)
     m_ask->setChecked(find.asksBeforeReplacingInAll);
     m_stay->setChecked(find.staysAfterReplace);
     m_expressionsBack->setChecked(find.searchesExpressionsBackward);
+    m_oneResult->setChecked(find.hasOneResultPerRow);
+    m_staysOpen->setChecked(find.staysOpenAfterFindAll);
     m_texts->setValue(find.rememberedTexts);
     m_replacements->setValue(find.rememberedReplacements);
     m_isShowing = false;
@@ -133,7 +135,8 @@ void SearchPage::take()
     if (m_isShowing)
         return;
     m_finder.setSettings({m_selection->isChecked(), m_word->isChecked(), m_longest->value(), m_searchIn->value(), m_monospaced->isChecked(),
-                          m_matches->isChecked(), m_ask->isChecked(), m_stay->isChecked(), m_expressionsBack->isChecked(), m_texts->value(),
+                          m_matches->isChecked(), m_ask->isChecked(), m_stay->isChecked(), m_expressionsBack->isChecked(), m_oneResult->isChecked(),
+                          m_staysOpen->isChecked(), m_texts->value(),
                           m_replacements->value()});
     emit changed();
 }

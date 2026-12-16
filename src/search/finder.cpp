@@ -24,6 +24,8 @@
 #include "search/match_background.h"
 #include "search/match_counter.h"
 #include "search/wait_cursor.h"
+#include "search_results/find_all.h"
+#include "search_results/results_panel.h"
 #include "window_place.h"
 
 #include <ScintillaEditBase.h>
@@ -36,9 +38,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// finder.cpp 0.2.69
+// finder.cpp 0.2.72
 
 // --- Version history ----------------------------------------------------
+// v0.2.72: The list of search results
 // v0.2.69: Select and Find, and Find (Volatile)
 // v0.1.66: Import and Export
 // v0.1.57: Replacing without a question or without going on, expressions backward, and how much is remembered
@@ -135,11 +138,12 @@ void Finder::makeWindow()
     });
     connect(m_window, &FindWindow::findAsked, this, &Finder::find);
     connect(m_window, &FindWindow::countAsked, this, &Finder::count);
+    connect(m_window, &FindWindow::findAllAsked, this, &Finder::findAll);
     connect(m_window, &FindWindow::replaceAsked, this, &Finder::replace);
     connect(m_window, &FindWindow::replaceAllAsked, this, &Finder::replaceAll);
     connect(m_window, &FindWindow::replaceInAllAsked, this, &Finder::replaceInAll);
     connect(m_window, &FindWindow::closed, this, [this] {
-        m_counter->stop();
+        stopSearching();
         clearResult();
         followSelection();
         showMatches();
@@ -192,6 +196,8 @@ void Finder::setSettings(const FindSettings &settings)
     if (settings == m_findSettings)
         return;
     m_findSettings = settings;
+    if (m_panel != nullptr)
+        m_panel->setOneHitPerRow(settings.hasOneResultPerRow);
     m_options.mayGoBackWithExpression = m_findSettings.searchesExpressionsBackward;
     if (m_window != nullptr)
         m_window->setSettings(m_findSettings, m_keptSettings);
@@ -290,7 +296,7 @@ void Finder::findVolatile(bool isBackward)
 void Finder::search(const SearchOptions &options, bool isBackward)
 {
     ScintillaEditBase *text = area();
-    m_counter->stop();
+    stopSearching();
     clearResult();
     const text_search::Query query = text_search::queryFor(options);
     if (refusesExpression(query))
@@ -397,7 +403,7 @@ void Finder::count()
         return;
     }
     remember();
-    m_counter->stop();
+    stopSearching();
     clearResult();
     const text_search::Query query = text_search::queryFor(m_options);
     if (refusesExpression(query))
@@ -405,6 +411,68 @@ void Finder::count()
     m_counter->start(text, query, chosenRanges(text));
     if (m_counter->isCounting())
         showResult(ResultLine::Kind::Information, tr("Count: counting..."));
+}
+
+void Finder::setResultsPanel(ResultsPanel *panel)
+{
+    m_panel = panel;
+    m_panel->setOneHitPerRow(m_findSettings.hasOneResultPerRow);
+    m_panel->setLocalization(m_localization);
+    m_findAll = new FindAll(panel, this);
+    connect(m_findAll, &FindAll::finished, this, &Finder::showFoundAll);
+}
+
+void Finder::setLocalization(const CLocalization &localization)
+{
+    m_localization = localization;
+    if (m_panel != nullptr)
+        m_panel->setLocalization(localization);
+}
+
+void Finder::stopSearching()
+{
+    m_counter->stop();
+    if (m_findAll != nullptr)
+        m_findAll->stop();
+}
+
+void Finder::findAll(bool isInAllDocuments)
+{
+    ScintillaEditBase *text = area();
+    if (text == nullptr || m_findAll == nullptr)
+        return;
+    if (m_options.text.isEmpty()) {
+        m_window->startTyping();
+        return;
+    }
+    remember();
+    stopSearching();
+    clearResult();
+    const text_search::Query query = text_search::queryFor(m_options);
+    if (refusesExpression(query))
+        return;
+    const bool isInSelection = !isInAllDocuments && m_options.isInSelection && text_search::hasSelection(text);
+    m_findAll->start(m_options, query, isInAllDocuments ? m_tabs->documents() : std::vector<Document *>{m_tabs->current()},
+                     isInSelection ? text_search::selections(text) : std::vector<Range>());
+    if (m_findAll->isSearching())
+        showResult(ResultLine::Kind::Information, tr("Find All: searching..."));
+}
+
+void Finder::showFoundAll(int hits, int files, int searched, bool tookTooLong)
+{
+    const bool staysOpen = hits == 0 || tookTooLong || m_findSettings.staysOpenAfterFindAll;
+    if (!staysOpen)
+        m_window->close();
+    m_panel->open();
+    if (!staysOpen)
+        return;
+    m_window->activateWindow();
+    if (tookTooLong) {
+        showResult(ResultLine::Kind::Problem, tr("Find All: This regular expression takes too long. The search was stopped."));
+        return;
+    }
+    showResult(hits == 0 ? ResultLine::Kind::Problem : ResultLine::Kind::Information,
+               tr("Find All: %1").arg(ResultList::summary(hits, files, searched, m_localization)), hits == 0 ? reasonNothingFound(m_options) : QString());
 }
 
 std::vector<Range> Finder::chosenRanges(ScintillaEditBase *text)

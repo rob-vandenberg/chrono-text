@@ -20,6 +20,8 @@
 
 #include "documents/own_words.h"
 
+#include "search_results/result_look.h"
+
 #include <QCoreApplication>
 #include <QFile>
 #include <QFileInfo>
@@ -28,9 +30,10 @@
 #include <QXmlStreamReader>
 
 // --- Version ------------------------------------------------------------
-// languages.cpp 0.1.65
+// languages.cpp 0.2.72
 
 // --- Version history ----------------------------------------------------
+// v0.2.72: The list of search results
 // v0.1.65: Markdown, Dart, Zig and F#
 // v0.1.64: The name of a language as the program shows it
 // v0.1.63: The user's own keywords and extensions
@@ -213,6 +216,8 @@ QString shownName(const QString &name)
 {
     if (name == QLatin1String("javascript"))
         return QCoreApplication::translate("Menu", "JavaScript (embedded)");
+    if (name == result_look::language)
+        return QCoreApplication::translate("ThemeEditor", "Search results");
     const LanguageInfo *language = find(name);
     return language == nullptr ? name : QCoreApplication::translate("Menu", language->menuText);
 }

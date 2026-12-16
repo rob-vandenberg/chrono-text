@@ -1,9 +1,10 @@
 #include "menus.h"
 
 // --- Version ------------------------------------------------------------
-// search_menu.cpp 0.2.70
+// search_menu.cpp 0.2.72
 
 // --- Version history ----------------------------------------------------
+// v0.2.72: The list of search results
 // v0.2.70: Bookmarks and changed lines
 // v0.2.69: The commands that go to a place
 // v0.1.49: Replace works
@@ -24,9 +25,9 @@ const MenuDefinition &searchMenu()
         {0, QT_TRANSLATE_NOOP("Menu", "Find (&Volatile) Previous"), "Ctrl+Alt+Shift+F3", Command::FindVolatilePrevious},
         {0, QT_TRANSLATE_NOOP("Menu", "&Replace..."), "Ctrl+H", Command::Replace},
         {0, QT_TRANSLATE_NOOP("Menu", "&Incremental Search"), "Ctrl+Alt+I", Command::IncrementalSearch},
-        {0, QT_TRANSLATE_NOOP("Menu", "Search Results &Window"), "F7"},
-        {0, QT_TRANSLATE_NOOP("Menu", "Next Search Resul&t"), "F4"},
-        {0, QT_TRANSLATE_NOOP("Menu", "Previous Search Resul&t"), "Shift+F4"},
+        {0, QT_TRANSLATE_NOOP("Menu", "Search Results &Window"), "F7", Command::SearchResultsWindow},
+        {0, QT_TRANSLATE_NOOP("Menu", "Next Search Resul&t"), "F4", Command::NextResult},
+        {0, QT_TRANSLATE_NOOP("Menu", "Previous Search Resul&t"), "Shift+F4", Command::PreviousResult},
         {0, QT_TRANSLATE_NOOP("Menu", "&Go to..."), "Ctrl+G", Command::GoTo},
         {0, QT_TRANSLATE_NOOP("Menu", "Go to &Matching Brace"), "Ctrl+B", Command::GoToMatchingBrace},
         {0, QT_TRANSLATE_NOOP("Menu", "Select All In-betw&een {} [] or ()"), "Ctrl+Alt+B", Command::SelectBetweenBraces},

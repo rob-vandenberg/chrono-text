@@ -44,6 +44,7 @@
 #include "search/finder.h"
 #include "search/go_to_window.h"
 #include "search/incremental_search.h"
+#include "search_results/results_panel.h"
 
 #include <ScintillaEditBase.h>
 #include <Scintilla.h>
@@ -64,9 +65,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// main_window.cpp 0.2.71
+// main_window.cpp 0.2.72
 
 // --- Version history ----------------------------------------------------
+// v0.2.72: The list of search results
 // v0.2.71: The same word elsewhere, matching tags and links
 // v0.2.70: Bookmarks and changed lines
 // v0.2.69: Select and Find, Find (Volatile), Incremental Search, Go to..., brackets and characters in range
@@ -192,6 +194,15 @@ MainWindow::MainWindow(QSettings *settings, const QString &backupFolder, QWidget
     m_finder = new chrono_text::Finder(m_tabs, m_styler, m_settings, showResult,
                                        {actionFor(Command::Find), actionFor(Command::FindNext), actionFor(Command::FindPrevious), actionFor(Command::Replace)}, this);
     m_finder->setLocalization(m_localization);
+    m_results = new chrono_text::ResultsPanel(m_tabs, m_files, m_styler, m_settings, showResult, this);
+    m_finder->setResultsPanel(m_results);
+    const auto showUsable = [this] {
+        actionFor(Command::SearchResultsWindow)->setEnabled(m_results->isUsable());
+        for (const Command command : {Command::NextResult, Command::PreviousResult})
+            actionFor(command)->setEnabled(m_results->list()->hasResults());
+    };
+    connect(m_results, &chrono_text::ResultsPanel::usableChanged, this, showUsable);
+    showUsable();
     m_highlights = new chrono_text::TextHighlights(m_tabs, m_styler, chrono_text::keptHighlightRules(m_settings),
                                                    [this] { return m_finder->options(); }, showResult, this);
     m_incremental = new chrono_text::IncrementalSearch(m_tabs, m_styler, m_settings, column, actionFor(Command::FindNext), actionFor(Command::FindPrevious), this);
@@ -602,6 +613,15 @@ void MainWindow::run(Command command)
         return;
     case Command::ClearChanges:
         clearChangeHistory();
+        return;
+    case Command::SearchResultsWindow:
+        m_results->switchFocus();
+        return;
+    case Command::NextResult:
+        m_results->goToNext(false);
+        return;
+    case Command::PreviousResult:
+        m_results->goToNext(true);
         return;
     case Command::CustomText:
         m_textInserter->showList();

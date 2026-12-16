@@ -20,9 +20,10 @@
 class QSettings;
 
 // --- Version ------------------------------------------------------------
-// find_settings.h 0.1.57
+// find_settings.h 0.2.72
 
 // --- Version history ----------------------------------------------------
+// v0.2.72: The list of search results
 // v0.1.57: Replacing without a question or without going on, expressions backward, and how much is remembered
 // v0.1.45: Initial release
 
@@ -43,6 +44,8 @@ struct FindSettings {
     bool asksBeforeReplacingInAll = true;  // in all opened documents
     bool staysAfterReplace = false;        // instead of going to the next match
     bool searchesExpressionsBackward = false;
+    bool hasOneResultPerRow = true;   // in the list of results: else a line with several matches stands there once
+    bool staysOpenAfterFindAll = false;
     int rememberedTexts = 10;         // of Find what; 0: none
     int rememberedReplacements = 10;  // of Replace with
     bool operator==(const FindSettings &) const = default;

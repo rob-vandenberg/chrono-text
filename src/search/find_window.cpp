@@ -40,9 +40,10 @@
 #include <QToolButton>
 
 // --- Version ------------------------------------------------------------
-// find_window.cpp 0.2.69
+// find_window.cpp 0.2.72
 
 // --- Version history ----------------------------------------------------
+// v0.2.72: The list of search results
 // v0.2.69: Select and Find
 // v0.1.66: Import and Export
 // v0.1.57: Replacing without a question or without going on, expressions backward, and how much is remembered
@@ -298,8 +299,8 @@ void FindWindow::addButtons(QGridLayout *grid)
     connect(m_replaceAll, &QPushButton::clicked, this, &FindWindow::replaceAllAsked);
     connect(replaceInAll, &QPushButton::clicked, this, &FindWindow::replaceInAllAsked);
     m_ofReplace += {m_replace, m_replaceAll, replaceInAll};
-    for (QPushButton *later : {inCurrent, inAll})
-        later->setEnabled(false);  // their functions come in later versions
+    connect(inCurrent, &QPushButton::clicked, this, [this] { emit findAllAsked(false); });
+    connect(inAll, &QPushButton::clicked, this, [this] { emit findAllAsked(true); });
     for (const QList<QWidget *> &each : {m_ofFind, m_ofReplace}) {
         for (QWidget *widget : each)
             keepPlace(widget);
