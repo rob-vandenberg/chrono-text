@@ -25,6 +25,7 @@
 #include "keyboard_commands.h"
 #include "main_window.h"
 #include "search/finder.h"
+#include "search/incremental_search.h"
 #include "search/search_options.h"
 #include "settings/appearance.h"
 #include "settings_pages/appearance_pages.h"
@@ -53,9 +54,10 @@
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// preferences.cpp 0.1.66
+// preferences.cpp 0.2.69
 
 // --- Version history ----------------------------------------------------
+// v0.2.69: The tick boxes of Incremental Search
 // v0.1.66: Export and Import of the settings
 // v0.1.64: Delete All Settings names the own keywords and extensions
 // v0.1.60: Opens the Theme Editor
@@ -180,6 +182,14 @@ void Preferences::addParts()
         },
         .show = [finder = m_mainWindow.finder()](const FindChoices &choices) { finder->showChoices(choices.first, choices.second); },
         .shown = [finder = m_mainWindow.finder()] { return FindChoices(choicesOf(finder->options()), finder->transparency()); },
+    }));
+    m_window->addPart(new KeptPart<IncrementalOptions>(m_settings, {
+        .kept = keptIncrementalOptions, .keep = keepIncrementalOptions,
+        .show = [bar = m_mainWindow.incrementalSearch()->bar()](const IncrementalOptions &options) {
+            const QSignalBlocker quiet(bar);  // its changes are kept at once, these are not
+            bar->setOptions(options);
+        },
+        .shown = [bar = m_mainWindow.incrementalSearch()->bar()] { return bar->options(); },
     }));
     m_window->setMayImport([this] { return closeThemeEditor(); });
 }

@@ -26,9 +26,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// text_search.cpp 0.1.57
+// text_search.cpp 0.2.69
 
 // --- Version history ----------------------------------------------------
+// v0.2.69: A hidden line shows when a match is in it
 // v0.1.57: Backward with a regular expression
 // v0.1.50: Regular expressions
 // v0.1.49: The text meant by what was typed
@@ -145,8 +146,11 @@ QString textOf(ScintillaEditBase *area, const Range &range)
 void select(ScintillaEditBase *area, const Range &range)
 {
     const sptr_t lastLine = area->send(SCI_LINEFROMPOSITION, number(range.end));
-    for (sptr_t line = area->send(SCI_LINEFROMPOSITION, number(range.start)); line <= lastLine; ++line)
+    for (sptr_t line = area->send(SCI_LINEFROMPOSITION, number(range.start)); line <= lastLine; ++line) {
         area->send(SCI_ENSUREVISIBLE, number(line));
+        if (area->send(SCI_GETLINEVISIBLE, number(line)) == 0)
+            area->send(SCI_SHOWLINES, number(line), line);  // hidden, not folded
+    }
     // Where it starts now, counted in lines on the screen from the first one in view.
     const sptr_t top = area->send(SCI_POINTYFROMPOSITION, 0, range.start);
     const sptr_t lineHeight = std::max<sptr_t>(area->send(SCI_TEXTHEIGHT), 1);

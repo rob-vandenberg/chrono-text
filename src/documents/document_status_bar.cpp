@@ -39,9 +39,10 @@
 #include <functional>
 
 // --- Version ------------------------------------------------------------
-// document_status_bar.cpp 0.1.66
+// document_status_bar.cpp 0.2.69
 
 // --- Version history ----------------------------------------------------
+// v0.2.69: A click on the position asks for Go to...
 // v0.1.66: Import and Export
 // v0.1.54: The status bar can be hidden; a message still shows
 // v0.1.52: The short name of an encoding comes from encodings
@@ -369,6 +370,8 @@ void DocumentStatusBar::sectionClicked(Sections::Section section, const QPoint &
         ScintillaEditBase *area = m_document->textArea();
         area->send(SCI_SETOVERTYPE, area->send(SCI_GETOVERTYPE) == 0 ? 1 : 0);
         showTypingMode();
+    } else if (section == Sections::Position) {
+        emit goToAsked();
     } else if (QMenu *menu = m_menus[section]; menu != nullptr) {
         new SecondClick(menu, globalPosition);
         menu->popup(globalPosition);

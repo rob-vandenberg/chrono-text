@@ -40,9 +40,10 @@
 #include <QToolButton>
 
 // --- Version ------------------------------------------------------------
-// find_window.cpp 0.1.66
+// find_window.cpp 0.2.69
 
 // --- Version history ----------------------------------------------------
+// v0.2.69: Select and Find
 // v0.1.66: Import and Export
 // v0.1.57: Replacing without a question or without going on, expressions backward, and how much is remembered
 // v0.1.50: Regular expressions
@@ -343,6 +344,12 @@ WindowTransparency FindWindow::transparency() const
 
 void FindWindow::setText(const QString &text)
 {
+    m_text->setText(text);
+}
+
+void FindWindow::setPlainText(const QString &text)
+{
+    m_modes->button(static_cast<int>(SearchMode::Normal))->setChecked(true);
     m_text->setText(text);
 }
 

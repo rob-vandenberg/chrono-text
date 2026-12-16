@@ -36,9 +36,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// finder.cpp 0.1.66
+// finder.cpp 0.2.69
 
 // --- Version history ----------------------------------------------------
+// v0.2.69: Select and Find, and Find (Volatile)
 // v0.1.66: Import and Export
 // v0.1.57: Replacing without a question or without going on, expressions backward, and how much is remembered
 // v0.1.50: Regular expressions
@@ -245,10 +246,53 @@ void Finder::find(bool isBackward)
                  .text = tr("Searching backward isn't possible with a regular expression, because the results could be wrong.")});
         return;
     }
+    remember();
+    search(m_options, isBackward);
+}
+
+QString Finder::textHere() const
+{
+    ScintillaEditBase *text = area();
+    if (text == nullptr)
+        return {};
+    Range range = text_search::selection(text);
+    if (!text_search::hasSelection(text)) {
+        const auto caret = static_cast<Scintilla::uptr_t>(range.start);
+        range = {text->send(SCI_WORDSTARTPOSITION, caret, 1), text->send(SCI_WORDENDPOSITION, caret, 1)};
+        // Selected, so that the search goes on behind or before it and doesn't find this word first.
+        if (range.start < range.end)
+            text_search::select(text, range);
+    }
+    return range.start < range.end ? text_search::textOf(text, range) : QString();
+}
+
+void Finder::selectAndFind(bool isBackward)
+{
+    const QString text = textHere();
+    if (text.isEmpty())
+        return;
+    if (m_window == nullptr)
+        makeWindow();  // it holds the text, its history and the options
+    m_window->setPlainText(text);
+    find(isBackward);
+}
+
+void Finder::findVolatile(bool isBackward)
+{
+    const QString text = textHere();
+    if (text.isEmpty())
+        return;
+    SearchOptions options;
+    options.text = text;
+    search(options, isBackward);
+}
+
+void Finder::search(const SearchOptions &options, bool isBackward)
+{
+    ScintillaEditBase *text = area();
     m_counter->stop();
     clearResult();
-    remember();
-    const text_search::Query query = text_search::queryFor(m_options);
+    const text_search::Query query = text_search::queryFor(options);
     if (refusesExpression(query))
         return;
     bool isAround = false;
@@ -256,13 +300,13 @@ void Finder::find(bool isBackward)
     try {
         constexpr Position largeFile = 10'000'000;
         const WaitCursor cursor(text->send(SCI_GETLENGTH) > largeFile || query.expression != nullptr);
-        match = nextMatch(text, query, isBackward, mayBeEmptyHere(text), isAround);
+        match = nextMatch(text, query, isBackward, mayBeEmptyHere(text), options.wrapsAround, isAround);
     } catch (const text_search::TakesTooLong &) {
         showResult(ResultLine::Kind::Problem, tr("Find: This regular expression takes too long. The search was stopped."));
         return;
     }
     if (!match) {
-        showResult(ResultLine::Kind::Problem, tr("Find: Can't find the text \"%1\"").arg(m_options.text), reasonNothingFound());
+        showResult(ResultLine::Kind::Problem, tr("Find: Can't find the text \"%1\"").arg(options.text), reasonNothingFound(options));
         return;
     }
     showMatch(text, *match);
@@ -305,19 +349,19 @@ bool Finder::refusesExpression(const text_search::Query &query)
 }
 
 std::optional<Range> Finder::nextMatch(ScintillaEditBase *text, const text_search::Query &query, bool isBackward, bool mayBeEmptyHere,
-                                       bool &isAround) const
+                                       bool wrapsAround, bool &isAround) const
 {
     const Position length = text->send(SCI_GETLENGTH);
     const Range selected = text_search::selection(text);
     const text_search::Manner manner{.mayBeEmptyAtStart = mayBeEmptyHere, .until = text_search::patienceFor(length)};
     if (isBackward && query.expression != nullptr) {
         const auto before = text_search::lastMatch(text, *query.expression, selected.start, mayBeEmptyHere, *manner.until);
-        isAround = !before && m_options.wrapsAround;
+        isAround = !before && wrapsAround;
         return isAround ? text_search::lastMatch(text, *query.expression, length, true, *manner.until) : before;
     }
     std::optional<Range> match =
         isBackward ? text_search::find(text, query, selected.start, 0) : text_search::find(text, query, selected.end, length, manner);
-    isAround = !match && m_options.wrapsAround;
+    isAround = !match && wrapsAround;
     if (isAround && query.expression != nullptr) {
         // Nothing starts behind the selection any more: the first one of the whole text is the next.
         match = text_search::find(text, query, 0, length, {.until = manner.until});
@@ -329,14 +373,14 @@ std::optional<Range> Finder::nextMatch(ScintillaEditBase *text, const text_searc
     return match;
 }
 
-QString Finder::reasonNothingFound() const
+QString Finder::reasonNothingFound(const SearchOptions &options)
 {
     QStringList reasons;
-    if (m_options.matchesCase)
+    if (options.matchesCase)
         reasons += tr("Match case is on.");
-    if (m_options.searchesWholeWords())
+    if (options.searchesWholeWords())
         reasons += tr("Match whole word only is on.");
-    if (!m_options.wrapsAround)
+    if (!options.wrapsAround)
         reasons += tr("Wrap around is off.");
     if (reasons.isEmpty())
         return {};

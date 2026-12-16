@@ -59,9 +59,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_theme_editor.cpp 0.1.68
+// test_theme_editor.cpp 0.2.69
 
 // --- Version history ----------------------------------------------------
+// v0.2.69: What every sample has comes behind the parts of the language
 // v0.1.68: The dropdown of the parts; larger numbers in the samples
 // v0.1.65: Markdown, Dart, Zig and F#
 // v0.1.64: Samples and plain names for all languages
@@ -1101,8 +1102,9 @@ void TestThemeEditor::theDropdownOfTheParts()
     };
     window()->showLanguage("python");
     const auto [shown, others] = lists();
-    // In the order of their first place in the sample.
-    QCOMPARE(shown.mid(0, 4), QStringList({"Line numbers", "Comments", "Normal text", "Keywords"}));
+    // In the order of their first place in the sample; what every sample has comes last.
+    QCOMPARE(shown.mid(0, 3), QStringList({"Comments", "Normal text", "Keywords"}));
+    QCOMPARE(shown.mid(shown.size() - 4), QStringList({"Line numbers", "Selected text", "Line with the caret", "Caret"}));
     QVERIFY(shown.indexOf("Decorators") < shown.indexOf("Names of functions"));
     QVERIFY(shown.contains("Selected text") && shown.contains("Caret") && shown.contains("Numbers"));
     QVERIFY(!others.isEmpty());
@@ -1125,7 +1127,6 @@ void TestThemeEditor::theDropdownOfTheParts()
     QCOMPARE(QApplication::focusWidget(), page()->partList());
     QTest::keyClick(page()->partList(), Qt::Key_Home);
     QCOMPARE(heading(), shown.first());
-    QCOMPARE(page()->part().name, QString("Line number margin"));
     // The wheel changes it only while it has the focus.
     page()->sample()->textArea()->setFocus();
     const QPointF middle = page()->partList()->rect().center();
@@ -1169,8 +1170,14 @@ void TestThemeEditor::whatComesLaterIsGrey()
     QVERIFY(isEnabled("Normal text"));
     QVERIFY(!isEnabled("Mark 1"));
     QVERIFY(!isEnabled("Tab color 1"));
-    for (const QCheckBox *box : page()->allStylesBoxes())
+    // All seven are in view at the first size of the window, which the screen of the test is too low for.
+    const QWidget *view = page()->parentWidget()->parentWidget();
+    constexpr int firstHeight = 820;
+    const int missing = std::max(0, firstHeight - window()->height());
+    for (const QCheckBox *box : page()->allStylesBoxes()) {
         QVERIFY(box->isVisible());
+        QTRY_VERIFY2(box->mapTo(view, QPoint(0, box->height())).y() <= view->height() + missing, qPrintable(box->text()));
+    }
 }
 
 void TestThemeEditor::leavingTheProgramAsks()

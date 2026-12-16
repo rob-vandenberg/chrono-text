@@ -1711,7 +1711,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/menus/search_menu.cpp" line="+14"/>
+        <location filename="../src/menus/search_menu.cpp" line="+15"/>
         <source>&amp;Search</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3655,7 +3655,7 @@
     <message>
         <location line="+1"/>
         <location filename="../src/settings_pages/printing_page.cpp" line="+30"/>
-        <location filename="../src/theme_editor/theme_page.cpp" line="+119"/>
+        <location filename="../src/theme_editor/theme_page.cpp" line="+122"/>
         <source>Size:</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4991,14 +4991,14 @@
     <message>
         <location line="+1"/>
         <location filename="../src/theme_editor/theme_page.cpp" line="+1"/>
-        <location line="+52"/>
+        <location line="+64"/>
         <source>Bold</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+1"/>
-        <location filename="../src/theme_editor/theme_page.cpp" line="-51"/>
-        <location line="+51"/>
+        <location filename="../src/theme_editor/theme_page.cpp" line="-63"/>
+        <location line="+63"/>
         <source>Italic</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5013,7 +5013,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/theme_editor/theme_page.cpp" line="-56"/>
+        <location filename="../src/theme_editor/theme_page.cpp" line="-68"/>
         <source>Text color:</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5024,12 +5024,12 @@
     </message>
     <message>
         <location line="+5"/>
-        <location line="+51"/>
+        <location line="+63"/>
         <source>Underline</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-4"/>
+        <location line="-16"/>
         <source>One value for all styles</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5049,7 +5049,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+13"/>
         <source>Text color</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5069,7 +5069,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+236"/>
+        <location line="+238"/>
         <source>%1 (not on this computer)</source>
         <translation type="unfinished"></translation>
     </message>
@@ -7900,12 +7900,12 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/theme_editor/theme_page.cpp" line="-322"/>
+        <location filename="../src/theme_editor/theme_page.cpp" line="-336"/>
         <source>Same as normal text</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+291"/>
+        <location line="+305"/>
         <source>This theme file is damaged: %1</source>
         <translation type="unfinished"></translation>
     </message>
@@ -10174,6 +10174,94 @@
     </message>
 </context>
 <context>
+    <name>chrono_text::CharacterRangeWindow</name>
+    <message>
+        <location filename="../src/search/character_range_window.cpp" line="+108"/>
+        <source>Find Characters in Range</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Characters</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>&amp;Non-ASCII characters</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>&amp;ASCII characters (0-127)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Custom &amp;range (0-255):</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>First number</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Last number</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Direction</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>&amp;Up</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>&amp;Down</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>&amp;Wrap around</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>&amp;Find</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>&amp;Close</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+32"/>
+        <source>Type numbers from 0 to 255, the smaller one first.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+12"/>
+        <source>No such character was found.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>Reached top of text, continued from the end</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Reached end of text, continued from the top</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>chrono_text::ColorsPage</name>
     <message>
         <location filename="../src/settings_pages/colors_page.cpp" line="+114"/>
@@ -10508,7 +10596,7 @@ Keep this file in editor?</source>
 <context>
     <name>chrono_text::FindWindow</name>
     <message>
-        <location filename="../src/search/find_window.cpp" line="+131"/>
+        <location filename="../src/search/find_window.cpp" line="+132"/>
         <source>Find</source>
         <translation type="unfinished"></translation>
     </message>
@@ -10656,7 +10744,7 @@ Keep this file in editor?</source>
 <context>
     <name>chrono_text::Finder</name>
     <message>
-        <location filename="../src/search/finder.cpp" line="+86"/>
+        <location filename="../src/search/finder.cpp" line="+87"/>
         <source>Count: This regular expression takes too long. The search was stopped.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -10676,7 +10764,7 @@ Keep this file in editor?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+16"/>
+        <location line="+59"/>
         <source>Find: This regular expression takes too long. The search was stopped.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -10771,7 +10859,7 @@ Keep this file in editor?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/search/finder_replace.cpp" line="+85"/>
+        <location filename="../src/search/finder_replace.cpp" line="+86"/>
         <source>Replace: can&apos;t replace with non-ANSI text in ANSI document</source>
         <translation type="unfinished"></translation>
     </message>
@@ -10889,6 +10977,118 @@ Keep this file in editor?</source>
     <message>
         <location line="+1"/>
         <source>Replace in Opened Files: %1 occurrences were replaced</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>chrono_text::GoToWindow</name>
+    <message>
+        <location filename="../src/search/go_to_window.cpp" line="+49"/>
+        <source>&amp;Line</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>&amp;Offset</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>Go to...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+16"/>
+        <source>You are here:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>You &amp;want to go to:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>You can&apos;t go further than:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>&amp;Go</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Cancel</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>chrono_text::IncrementalBar</name>
+    <message>
+        <location filename="../src/search/incremental_bar.cpp" line="+79"/>
+        <source>Close</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <location line="+109"/>
+        <source>Move this bar to the bottom</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="-109"/>
+        <location line="+109"/>
+        <source>Move this bar to the top</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="-108"/>
+        <source>Previous match</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Next match</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+14"/>
+        <source>Find:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Match case</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Highlight all</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Count</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>chrono_text::IncrementalSearch</name>
+    <message>
+        <location filename="../src/search/incremental_search.cpp" line="+176"/>
+        <location line="+21"/>
+        <source>Reached end of text, continued from the top</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Reached top of text, continued from the end</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>Phrase not found</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -11022,7 +11222,7 @@ Keep this file in editor?</source>
 <context>
     <name>chrono_text::Preferences</name>
     <message>
-        <location filename="../src/preferences.cpp" line="+140"/>
+        <location filename="../src/preferences.cpp" line="+142"/>
         <source>Imported settings</source>
         <translation type="unfinished"></translation>
     </message>
@@ -11049,7 +11249,7 @@ Keep this file in editor?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+158"/>
+        <location line="+166"/>
         <source>Every setting will be deleted, your keyboard shortcuts, custom texts, own keywords and extensions, and your changes to the themes that come with the program included. Your files, unsaved texts and your own themes are kept. A factory reset cannot be undone.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -11098,7 +11298,7 @@ Keep this file in editor?</source>
 <context>
     <name>chrono_text::ThemeSample</name>
     <message>
-        <location filename="../src/theme_editor/theme_sample.cpp" line="+444"/>
+        <location filename="../src/theme_editor/theme_sample.cpp" line="+451"/>
         <source>This belongs to %1</source>
         <translation type="unfinished"></translation>
     </message>

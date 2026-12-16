@@ -3,9 +3,10 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// menu_table.h 0.1.60
+// menu_table.h 0.2.69
 
 // --- Version history ----------------------------------------------------
+// v0.2.69: The commands that go to a place
 // v0.1.60: The Theme Editor
 // v0.1.52: Custom Text...
 // v0.1.49: Replace
@@ -61,6 +62,15 @@ enum class Command {
     FindNext,
     FindPrevious,
     Replace,
+    SelectAndFindNext,
+    SelectAndFindPrevious,
+    FindVolatileNext,
+    FindVolatilePrevious,
+    IncrementalSearch,
+    GoTo,
+    GoToMatchingBrace,
+    SelectBetweenBraces,
+    FindCharactersInRange,
     CustomText,
 };
 

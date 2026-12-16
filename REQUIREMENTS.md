@@ -252,7 +252,7 @@ to 4), and the owner's decisions.
        shows in it.
     8. A left click on the language opens the Language menu, on the line endings the menu Edit › EOL Conversion, and on the
        encoding the Encoding menu, at the mouse: the same menus, with the same marks. A click on INS or OVR changes it, and
-       the text keeps the focus. A double click does the same as one click. Length and Position do nothing yet.
+       the text keeps the focus. A double click does the same as one click. A click on the position opens Go to.... Length does nothing yet.
 14. Languages (description 02b; decision 19). The program ships the reference program's `langs.xml` unchanged
     and reads it for the languages' extensions; a user's own copy in `~/.config/chrono-text/langs.xml` is read in its
     place. The languages are coloured by the theme (item 18).
@@ -403,11 +403,11 @@ to 4), and the owner's decisions.
          Noto Sans Mono, and the theme keeps the name. "For all languages" stands at the parts that every language shares.
       4. When the text or background color of Normal text changes, the styles of every language that had the same color when the theme was opened or last saved change
          along, unless the user gave them another one since.
-      5. Above the frame with the look of the part stands a dropdown with every part, with its plain name: first those the sample shows, in the order of their first place in it, then a
+      5. Above the frame with the look of the part stands a dropdown with every part, with its plain name: first those the sample shows, in the order of their first place in it, with the line numbers, the line with the caret, the selected text and the caret behind them, then a
          line, then the others in the order of the theme file; without others there is no line. The name in the theme file is the hint of an item. The dropdown and the sample follow
          each other: a click in the sample sets the dropdown, and a choice in the dropdown gives the part its frame and scrolls to its first place when that is out of view.
          It is the same on the page All languages, where parts of later steps are grey (the owner, 16 December 2026).
-      6. Under All languages: the global styles, and "One value for all styles", seven tick boxes (all off) below the fields, one setting for all themes. The values are those of the
+      6. Under All languages: the global styles, and "One value for all styles", seven tick boxes (all off) in two columns below the fields, all in view at the first size of the window, one setting for all themes. The values are those of the
          style "Global override". They replace those of normal text and of every style of a language, never those of the line numbers, the selection, the caret and the
          other global styles; a color that is off there gives every style the color of normal text. What they replace is grey on the pages, with a sentence that says why.
       7. Every change shows at once in the sample and in every open tab. While the window is open the tabs show the theme that is edited, also when another one is in
@@ -604,6 +604,27 @@ to 4), and the owner's decisions.
     saved state or its undo history.
 13. Grey until their version comes: the two Find All buttons.
 14. Both fields hold at most 32,767 characters. When a text is cut off, however it came in, the bottom line says so in red.
+
+### Going to places (the rest of the Search menu; description 17)
+
+1. Select and Find Next / Previous: the selected text, else the word at the caret, becomes the text of Find, also in its window and history, and the next or previous match is
+   selected. It is searched as a plain text, so the search mode of Find becomes Normal; the other options stay. Nothing at the caret: nothing happens.
+2. Find (Volatile) Next / Previous: the same search, but Find keeps its text and options. It searches without Match case and Match whole word only, and with Wrap around.
+3. Incremental Search opens a bar across the width of the window, between the text and the status bar. From left to right: close, move (to the top and back; remembered),
+   "Find:" with its field, previous, next, Match case, Highlight all, Count, and the result. In a narrow window the tick boxes and the result go to a second row.
+   1. It opens with the selected text, of one line, and with the focus in the field. The command again gives the field the focus; with the focus there, it goes to the next match.
+   2. Typing searches at once from the start of the present match. Enter and F3 go to the next match, Shift+Enter and Shift+F3 to the previous one (or the keys chosen for those commands). It goes round.
+   3. The result: "3/17" with Count on, "Phrase not found" (the text in the field gets that color too), "Reached end of text, continued from the top", "Reached top of text,
+      continued from the end". Numbers follow Localization. A change of the text clears it.
+   4. Highlight all gives every match in view the color of "All matches while searching". Esc, in the bar, and the cross close it: the colors go, the text gets the focus, and the match stays selected.
+   5. The tick boxes (off) are remembered and go into an export of the settings.
+4. Go to... asks for a line or an offset in a small window, with where the caret is and the furthest place. An offset counts as Pos in the status bar, from 1. More than there is goes to
+   the last one. An offset inside a character or a line ending goes to the place before it. A folded or hidden line opens. Go is grey while the field is empty.
+5. Go to Matching Brace: from the bracket before the caret, else the one behind it, to behind its partner; the same command goes back. Select All In-between selects from one to the
+   other, with both. Only brackets with the same color belong together. No bracket or no partner: nothing happens.
+6. Find characters in range... opens a window that stays beside the text: Non-ASCII characters (chosen at first), ASCII characters (0-127), or a custom range (0-255); up or down
+   (down), and Wrap around (off). It selects the next whole character whose number is in the range; a line ending of two characters is found as one. Wrong numbers, nothing found and
+   going round are told at the bottom of the window.
 
 ### Replace
 

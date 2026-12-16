@@ -30,9 +30,10 @@
 #include <Scintilla.h>
 
 // --- Version ------------------------------------------------------------
-// finder_replace.cpp 0.1.57
+// finder_replace.cpp 0.2.69
 
 // --- Version history ----------------------------------------------------
+// v0.2.69: Select and Find, and Find (Volatile)
 // v0.1.57: Replacing without a question or without going on; backward with a regular expression
 // v0.1.52: Whether a text may change comes from its document
 // v0.1.50: Regular expressions
@@ -156,7 +157,7 @@ void Finder::replace()
     std::optional<Range> match;
     bool isGivenUp = false;
     try {
-        match = nextMatch(text, query, isBackward, !isReplacing && mayBeEmptyHere(text), isAround);
+        match = nextMatch(text, query, isBackward, !isReplacing && mayBeEmptyHere(text), m_options.wrapsAround, isAround);
     } catch (const text_search::TakesTooLong &) {
         isGivenUp = true;
     }
@@ -180,7 +181,7 @@ void Finder::replace()
         showResult(ResultLine::Kind::Information, match ? tr("Replace: 1 occurrence was replaced. The next occurrence found.")
                                                         : tr("Replace: 1 occurrence was replaced. No more occurrences were found."));
     } else if (!match) {
-        showResult(ResultLine::Kind::Problem, tr("Replace: no occurrence was found"), reasonNothingFound());
+        showResult(ResultLine::Kind::Problem, tr("Replace: no occurrence was found"), reasonNothingFound(m_options));
     }
 }
 
@@ -215,7 +216,7 @@ void Finder::replaceAll()
     showResult(ResultLine::Kind::Information,
                outcome.replaced == 1 ? tr("Replace All: 1 occurrence was replaced")
                                      : tr("Replace All: %1 occurrences were replaced").arg(number(outcome.replaced)),
-               outcome.replaced == 0 ? reasonNothingFound() : QString());
+               outcome.replaced == 0 ? reasonNothingFound(m_options) : QString());
 }
 
 void Finder::replaceInAll()
@@ -264,7 +265,7 @@ void Finder::replaceInAll()
     if (!skipped.isEmpty())
         reason = tr("Skipped:") + QLatin1Char('\n') + skipped.join(QLatin1Char('\n'));
     else if (replaced == 0)
-        reason = reasonNothingFound();
+        reason = reasonNothingFound(m_options);
     showResult(ResultLine::Kind::Information,
                replaced == 1 ? tr("Replace in Opened Files: 1 occurrence was replaced")
                              : tr("Replace in Opened Files: %1 occurrences were replaced").arg(number(replaced)),

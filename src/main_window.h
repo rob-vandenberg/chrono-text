@@ -30,14 +30,17 @@ class ColumnEditor;
 class TextEditing;
 class TextStyler;
 class Finder;
+class IncrementalSearch;
+class CharacterRangeWindow;
 class CustomTexts;
 class CustomTextInserter;
 }
 
 // --- Version ------------------------------------------------------------
-// main_window.h 0.1.66
+// main_window.h 0.2.69
 
 // --- Version history ----------------------------------------------------
+// v0.2.69: Select and Find, Find (Volatile), Incremental Search, Go to..., brackets and characters in range
 // v0.1.66: Import and Export
 // v0.1.63: The user's own keywords and extensions
 // v0.1.60: Theme Editor...
@@ -90,6 +93,9 @@ public:
     chrono_text::TextStyler *textStyler() const;
     chrono_text::TextEditing *textEditing() const;
     chrono_text::Finder *finder() const;
+    chrono_text::IncrementalSearch *incrementalSearch() const { return m_incremental; }
+    // Find characters in range; null until it is first opened.
+    chrono_text::CharacterRangeWindow *characterRangeWindow() const { return m_characterRange; }
     chrono_text::CustomTexts *customTexts() const;
     chrono_text::CustomTextInserter *customTextInserter() const;
     // How the numbers the program shows are written; the settings hold it at the start.
@@ -155,6 +161,8 @@ private:
     chrono_text::ColumnEditor *m_columnEditor = nullptr;
     chrono_text::TextStyler *m_styler = nullptr;
     chrono_text::TextEditing *m_editing = nullptr;
+    chrono_text::IncrementalSearch *m_incremental = nullptr;
+    chrono_text::CharacterRangeWindow *m_characterRange = nullptr;
     chrono_text::Finder *m_finder = nullptr;
     chrono_text::CustomTexts *m_customTexts = nullptr;
     chrono_text::CustomTextInserter *m_textInserter = nullptr;

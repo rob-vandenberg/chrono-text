@@ -361,3 +361,7 @@ an export names the damaged themes it leaves out.
 ## 0.1.68 (16 December 2026)
 
 In the Theme Editor a dropdown above the look of a part holds every part of the language, those of the sample first; it takes the place of the list under "More...". The samples have larger numbers.
+
+## 0.2.69 (16 December 2026)
+
+The first part of the Search menu: Select and Find, Find (Volatile), Incremental Search, Go to..., the two commands of the brackets, and Find characters in range. In the Theme Editor what every sample has stands behind the parts of the language, and the tick boxes of all styles have two columns.

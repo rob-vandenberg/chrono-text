@@ -39,9 +39,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// theme_page.cpp 0.1.68
+// theme_page.cpp 0.2.69
 
 // --- Version history ----------------------------------------------------
+// v0.2.69: The tick boxes of all styles in two columns
 // v0.1.68: A dropdown of the parts in place of the list of More...
 // v0.1.65: MS-DOS Style shows its own font; the sentence stands in the frame of the sample
 // v0.1.62: Finds a part by its name
@@ -57,6 +58,8 @@ namespace {
 
 constexpr int partRole = Qt::UserRole + 1;  // the place of the part in the order of the theme file
 constexpr int listWidth = 300;
+constexpr int betweenColumns = 24;
+constexpr int betweenBoxes = 6;
 constexpr int shownItems = 20;  // before a list needs a scroll bar
 constexpr int smallestSize = 1;
 constexpr int largestSize = 99;
@@ -168,10 +171,24 @@ void ThemePage::addAllStyles()
 {
     QVBoxLayout *all = group(QT_TRANSLATE_NOOP("Settings", "One value for all styles"));
     note(all, QT_TRANSLATE_NOOP("Settings", "The values are those of \"One value for all styles\" in the list of parts above."));
+    // Two columns, so that all of them are in view at the first size of the window.
+    auto *columns = new QHBoxLayout;
+    auto *left = new QVBoxLayout;
+    auto *right = new QVBoxLayout;
+    columns->addLayout(left);
+    columns->addLayout(right);
+    columns->addStretch(1);
+    setScaledSpacing(columns, betweenColumns);
+    for (QVBoxLayout *column : {left, right})
+        setScaledSpacing(column, betweenBoxes);
+    all->addLayout(columns);
+    constexpr std::size_t inTheFirst = 4;
     for (const char *part : {QT_TRANSLATE_NOOP("Settings", "Text color"), QT_TRANSLATE_NOOP("Settings", "Background color"), QT_TRANSLATE_NOOP("Settings", "Font"),
                              QT_TRANSLATE_NOOP("Settings", "Size"), QT_TRANSLATE_NOOP("Settings", "Bold"), QT_TRANSLATE_NOOP("Settings", "Italic"),
                              QT_TRANSLATE_NOOP("Settings", "Underline")})
-        m_all.push_back(tick(all, part));
+        m_all.push_back(tick(m_all.size() < inTheFirst ? left : right, part));
+    for (QVBoxLayout *column : {left, right})
+        column->addStretch(1);
     for (QCheckBox *box : m_all)
         connect(box, &QCheckBox::toggled, this, &ThemePage::takeAll);
 }

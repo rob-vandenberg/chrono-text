@@ -32,9 +32,10 @@
 #include <cstdlib>
 
 // --- Version ------------------------------------------------------------
-// match_background.cpp 0.1.50
+// match_background.cpp 0.2.69
 
 // --- Version history ----------------------------------------------------
+// v0.2.69: The bar of Incremental Search has its own
 // v0.1.50: Regular expressions
 // v0.1.45: Initial release
 
@@ -59,10 +60,11 @@ bool isAlike(const QColor &left, const QColor &right)
 
 } // namespace
 
-MatchBackground::MatchBackground(DocumentTabs *tabs, TextStyler *styler, QObject *parent)
+MatchBackground::MatchBackground(DocumentTabs *tabs, TextStyler *styler, QObject *parent, int ownIndicator)
     : QObject(parent)
     , m_tabs(tabs)
     , m_styler(styler)
+    , m_indicator(ownIndicator)
 {
     m_soon.setSingleShot(true);
     m_soon.setInterval(shortly);
@@ -134,7 +136,7 @@ bool MatchBackground::eventFilter(QObject *watched, QEvent *event)
 void MatchBackground::clear()
 {
     if (m_area != nullptr && !m_shown.empty()) {
-        m_area->send(SCI_SETINDICATORCURRENT, indicator);
+        m_area->send(SCI_SETINDICATORCURRENT, m_indicator);
         m_area->send(SCI_INDICATORCLEARRANGE, 0, m_area->send(SCI_GETLENGTH));
     }
     m_shown.clear();
@@ -146,19 +148,19 @@ void MatchBackground::update()
         return;
     const QColor colour = colourIn(*m_styler);
     const Scintilla::sptr_t wanted = colour.red() | (colour.green() << 8) | (colour.blue() << 16);
-    if (m_area->send(SCI_INDICGETFORE, indicator) != wanted || m_area->send(SCI_INDICGETSTYLE, indicator) != INDIC_FULLBOX) {
-        m_area->send(SCI_INDICSETSTYLE, indicator, INDIC_FULLBOX);
-        m_area->send(SCI_INDICSETFORE, indicator, wanted);
-        m_area->send(SCI_INDICSETALPHA, indicator, transparency);
-        m_area->send(SCI_INDICSETOUTLINEALPHA, indicator, transparency);
-        m_area->send(SCI_INDICSETUNDER, indicator, 1);
+    if (m_area->send(SCI_INDICGETFORE, m_indicator) != wanted || m_area->send(SCI_INDICGETSTYLE, m_indicator) != INDIC_FULLBOX) {
+        m_area->send(SCI_INDICSETSTYLE, m_indicator, INDIC_FULLBOX);
+        m_area->send(SCI_INDICSETFORE, m_indicator, wanted);
+        m_area->send(SCI_INDICSETALPHA, m_indicator, transparency);
+        m_area->send(SCI_INDICSETOUTLINEALPHA, m_indicator, transparency);
+        m_area->send(SCI_INDICSETUNDER, m_indicator, 1);
     }
     std::vector<Range> matches = matchesInView();
     // Filling tells that the text area changed, which brings us here again: then nothing is left to do.
     if (matches == m_shown)
         return;
     clear();
-    m_area->send(SCI_SETINDICATORCURRENT, indicator);
+    m_area->send(SCI_SETINDICATORCURRENT, m_indicator);
     for (const Range &match : matches)
         m_area->send(SCI_INDICATORFILLRANGE, static_cast<Scintilla::uptr_t>(match.start), match.end - match.start);
     m_shown = std::move(matches);

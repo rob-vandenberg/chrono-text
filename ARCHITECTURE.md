@@ -242,3 +242,7 @@ C++20, Qt 6 Widgets, built with CMake.
 84. `CSectionsWindow::leastWidth()` is what the two rows of buttons need with the room between them; no smallest size goes below it, not for a small screen either.
 85. `ThemeSample::parts()` gives the parts that a sample shows, in the order of their first places; `ThemePage` fills its dropdown with them and then with the others. The items hold the place of
     their part in `m_listed`, which stays in the order of the theme file. `CSettingsSection::replaceGroupHeading()` puts the dropdown in the place of a heading.
+86. `IncrementalSearch` searches, `IncrementalBar` shows; the bar stands in the column of the main window, above or below `DocumentTabs`. It takes the keys of Find Next and Find Previous through
+    `ShortcutOverride`. Its background has an indicator of its own, so that it and Find don't clear each other's. The number of a match is counted in two turns: up to the match, then the rest.
+87. `brackets` lets Scintilla color the whole text before it looks for a partner: in text without colors every bracket would count. `findCharacter()` reads the text with the iterator of the
+    regular expressions, so that a character of several bytes is one.

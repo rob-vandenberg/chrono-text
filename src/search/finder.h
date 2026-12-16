@@ -37,9 +37,10 @@ class QSettings;
 class ScintillaEditBase;
 
 // --- Version ------------------------------------------------------------
-// finder.h 0.1.66
+// finder.h 0.2.69
 
 // --- Version history ----------------------------------------------------
+// v0.2.69: Select and Find, and Find (Volatile)
 // v0.1.66: Import and Export
 // v0.1.57: Replacing without a question or without going on, expressions backward, and how much is remembered
 // v0.1.50: Regular expressions
@@ -71,6 +72,11 @@ public:
     void setAsker(Asker asker) { m_asker = std::move(asker); }
     void findNext() { find(false); }
     void findPrevious() { find(true); }
+    // Looks for the selected text or the word at the caret, as a plain text; without one nothing happens. It becomes the
+    // text of Find, which goes on with its other options;
+    void selectAndFind(bool isBackward);
+    // or Find keeps its own text and options.
+    void findVolatile(bool isBackward);
 
     // The window; null until it is first opened.
     FindWindow *window() const { return m_window; }
@@ -91,10 +97,14 @@ private:
     void makeWindow();
     void takeTextFrom(ScintillaEditBase *area);
     void find(bool isBackward);
+    // Makes the search of `options` and tells its result.
+    void search(const SearchOptions &options, bool isBackward);
+    // The selection, or the word at the caret, which is selected; nothing when there is none.
+    QString textHere() const;
     // The next match from the selection on, `isAround` when it came from the other side.
     // `mayBeEmptyHere` for a match of a regular expression that holds no text, right there.
     std::optional<text_search::Range> nextMatch(ScintillaEditBase *area, const text_search::Query &query, bool isBackward,
-                                                bool mayBeEmptyHere, bool &isAround) const;
+                                                bool mayBeEmptyHere, bool wrapsAround, bool &isAround) const;
     // Selects the match, or puts the caret at an empty one and says so.
     void showMatch(ScintillaEditBase *area, const text_search::Range &match);
     // Whether the caret still stands at the empty match that was found last.
@@ -119,7 +129,7 @@ private:
     void showCount(qint64 matches);
     void showResult(ResultLine::Kind kind, const QString &message, const QString &reason = {});
     void clearResult();
-    QString reasonNothingFound() const;
+    static QString reasonNothingFound(const SearchOptions &options);
     void followSelection();
     void showSelection();
     void showMatches();

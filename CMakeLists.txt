@@ -1,10 +1,11 @@
 cmake_minimum_required(VERSION 3.16)
-project(chrono-text VERSION 0.1.68 LANGUAGES CXX)
+project(chrono-text VERSION 0.2.69 LANGUAGES CXX)
 
 # --- Version ------------------------------------------------------------
-# CMakeLists.txt 0.1.68
+# CMakeLists.txt 0.2.69
 
 # --- Version history ----------------------------------------------------
+# v0.2.69: The search commands that go to a place
 # v0.1.68: A dropdown of the parts in the Theme Editor
 # v0.1.67: The dot for pending changes
 # v0.1.66: Export and Import of the settings
@@ -205,13 +206,19 @@ add_library(chrono_text_core STATIC
     src/settings_pages/special_characters_page.cpp
     src/settings_pages/themes_part.cpp
     src/preferences.cpp
+    src/search/brackets.cpp
+    src/search/character_range.cpp
+    src/search/character_range_window.cpp
     src/search/extended_text.cpp
     src/search/find_settings.cpp
     src/search/find_window.cpp
     src/search/finder.cpp
     src/search/finder_replace.cpp
     src/search/text_replace.cpp
+    src/search/go_to_window.cpp
     src/search/history_field.cpp
+    src/search/incremental_bar.cpp
+    src/search/incremental_search.cpp
     src/search/match_background.cpp
     src/search/match_counter.cpp
     src/search/regular_expression.cpp
@@ -472,6 +479,12 @@ target_compile_options(test_find_window PRIVATE -Wall -Wextra -Wpedantic)
 target_link_libraries(test_find_window PRIVATE chrono_text_core Qt6::Test)
 add_test(NAME test_find_window COMMAND test_find_window)
 set_tests_properties(test_find_window PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+
+add_executable(test_search_menu tests/test_search_menu.cpp)
+target_compile_options(test_search_menu PRIVATE -Wall -Wextra -Wpedantic)
+target_link_libraries(test_search_menu PRIVATE chrono_text_core Qt6::Test)
+add_test(NAME test_search_menu COMMAND test_search_menu)
+set_tests_properties(test_search_menu PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
 
 add_executable(test_text_place tests/test_text_place.cpp)
 target_compile_options(test_text_place PRIVATE -Wall -Wextra -Wpedantic)

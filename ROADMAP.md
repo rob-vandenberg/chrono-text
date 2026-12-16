@@ -13,7 +13,7 @@ The order in which Chrono Text is built. The owner decides the order and may cha
 | 7 | Column editing: selecting and typing in a column with Alt and the mouse (one block with step 8) | Done |
 | 8 | The Column Editor: inserting text or sequence numbers in a column (one block with step 7) | Done |
 | 9 | The Theme Editor: a window of its own to make and change themes, with a sample and live in the text; own keywords and extensions per language; export and import of the settings | Done |
-| 10 | The Search menu: Go to and the other missing commands | Not started |
+| 10 | The Search menu: Go to and the other missing commands | In progress |
 | 11 | Find and Replace in Files | Not started |
 | 12 | The Edit menu: the missing commands | Not started |
 | 13 | The View menu: the missing commands | Not started |

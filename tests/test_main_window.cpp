@@ -16,9 +16,10 @@
 #include <QtTest>
 
 // --- Version ------------------------------------------------------------
-// test_main_window.cpp 0.1.60
+// test_main_window.cpp 0.2.69
 
 // --- Version history ----------------------------------------------------
+// v0.2.69: The commands of the Search menu that go to a place
 // v0.1.60: Theme Editor...
 // v0.1.52: Custom Text... and the first custom texts
 // v0.1.49: Replace... works
@@ -275,6 +276,9 @@ void TestMainWindow::onlyTheWorkingItemsAreEnabled()
                                    "Begin/End &Select", "Begin/End Select in Column Mode", "Column Mode...",
                                    "Colum&n Editor...", "&Preferences...", "&Theme Editor...",
                                    "&Find...", "Find &Next", "Find &Previous", "&Replace...",
+                                   "&Select and Find Next", "&Select and Find Previous", "Find (&Volatile) Next", "Find (&Volatile) Previous",
+                                   "&Incremental Search", "&Go to...", "Go to &Matching Brace", "Select All In-betw&een {} [] or ()",
+                                   "Find characters in rang&e...",
                                    "Custom Text...", QString(QChar(0x26a0)), QString(QChar(0x2014)), "%date%"};
     // Every item of the Encoding menu works, and every language of the Language menu.
     QSet<QString> encodingItems;

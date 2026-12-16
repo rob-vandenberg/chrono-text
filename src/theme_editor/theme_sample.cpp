@@ -40,9 +40,10 @@
 #include <cmath>
 
 // --- Version ------------------------------------------------------------
-// theme_sample.cpp 0.1.68
+// theme_sample.cpp 0.2.69
 
 // --- Version history ----------------------------------------------------
+// v0.2.69: What every sample has comes after the parts of the language
 // v0.1.68: Tells which parts it shows, and brings one into view
 // v0.1.64: A sample can have text of another language around it; the DOS style
 // v0.1.60: Initial release
@@ -393,7 +394,13 @@ std::vector<ThemePart> ThemeSample::parts() const
     add(static_cast<int>(m_area->send(SCI_POSITIONFROMLINE, static_cast<Scintilla::uptr_t>(line))), global(lineName));
     add(m_selectionStart, global(selectedName));
     add(m_firstCaret, global(caretName));
-    std::stable_sort(found.begin(), found.end(), [](const auto &one, const auto &other) { return one.first < other.first; });
+    // What every sample has stands behind the parts of the language.
+    const auto isOfEverySample = [](const ThemePart &part) {
+        return part == global(numbersName) || part == global(lineName) || part == global(selectedName) || part == global(caretName);
+    };
+    std::stable_sort(found.begin(), found.end(), [&](const auto &one, const auto &other) {
+        return std::pair(isOfEverySample(one.second), one.first) < std::pair(isOfEverySample(other.second), other.first);
+    });
     std::vector<ThemePart> parts;
     for (const auto &[position, part] : found)
         parts.push_back(part);

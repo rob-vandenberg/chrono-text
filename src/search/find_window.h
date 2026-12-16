@@ -36,9 +36,10 @@ class QTabBar;
 class QToolButton;
 
 // --- Version ------------------------------------------------------------
-// find_window.h 0.1.66
+// find_window.h 0.2.69
 
 // --- Version history ----------------------------------------------------
+// v0.2.69: Select and Find
 // v0.1.66: Import and Export
 // v0.1.57: Replacing without a question or without going on, expressions backward, and how much is remembered
 // v0.1.50: Regular expressions
@@ -65,6 +66,8 @@ public:
     void showChoices(const SearchOptions &options, const WindowTransparency &transparency);
     WindowTransparency transparency() const;
     void setText(const QString &text);
+    // A text to search as it is: the search mode becomes Normal.
+    void setPlainText(const QString &text);
     // Puts the keyboard in "Find what", with its text selected.
     void startTyping();
     void showTab(Tab tab);

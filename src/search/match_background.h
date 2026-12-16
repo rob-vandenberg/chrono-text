@@ -25,9 +25,10 @@
 #include <QTimer>
 
 // --- Version ------------------------------------------------------------
-// match_background.h 0.1.50
+// match_background.h 0.2.69
 
 // --- Version history ----------------------------------------------------
+// v0.2.69: The bar of Incremental Search has its own
 // v0.1.50: Regular expressions
 // v0.1.45: Initial release
 
@@ -43,7 +44,8 @@ class MatchBackground : public QObject
     Q_OBJECT
 
 public:
-    MatchBackground(DocumentTabs *tabs, TextStyler *styler, QObject *parent = nullptr);
+    // Two at the same time need an indicator each.
+    MatchBackground(DocumentTabs *tabs, TextStyler *styler, QObject *parent = nullptr, int ownIndicator = indicator);
     ~MatchBackground() override;
 
     // What to show; an empty query shows nothing.
@@ -53,6 +55,7 @@ public:
     static QColor colourIn(const TextStyler &styler);
 
     static constexpr int indicator = 28;  // the number the themes give this colour
+    static constexpr int incrementalIndicator = 20;  // one that no theme names
 
 protected:
     bool eventFilter(QObject *watched, QEvent *event) override;
@@ -71,6 +74,7 @@ private:
     text_search::Query m_query;
     std::vector<text_search::Range> m_shown;
     QTimer m_soon;
+    int m_indicator;
 };
 
 } // namespace chrono_text

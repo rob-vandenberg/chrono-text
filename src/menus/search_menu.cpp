@@ -1,9 +1,10 @@
 #include "menus.h"
 
 // --- Version ------------------------------------------------------------
-// search_menu.cpp 0.1.49
+// search_menu.cpp 0.2.69
 
 // --- Version history ----------------------------------------------------
+// v0.2.69: The commands that go to a place
 // v0.1.49: Replace works
 // v0.1.45: Find..., Find Next and Find Previous work
 // v0.0.5: Every text is marked for translation
@@ -16,18 +17,18 @@ const MenuDefinition &searchMenu()
         {0, QT_TRANSLATE_NOOP("Menu", "Find in Fi&les..."), "Ctrl+Shift+F"},
         {0, QT_TRANSLATE_NOOP("Menu", "Find &Next"), "F3", Command::FindNext},
         {0, QT_TRANSLATE_NOOP("Menu", "Find &Previous"), "Shift+F3", Command::FindPrevious},
-        {0, QT_TRANSLATE_NOOP("Menu", "&Select and Find Next"), "Ctrl+F3"},
-        {0, QT_TRANSLATE_NOOP("Menu", "&Select and Find Previous"), "Ctrl+Shift+F3"},
-        {0, QT_TRANSLATE_NOOP("Menu", "Find (&Volatile) Next"), "Ctrl+Alt+F3"},
-        {0, QT_TRANSLATE_NOOP("Menu", "Find (&Volatile) Previous"), "Ctrl+Alt+Shift+F3"},
+        {0, QT_TRANSLATE_NOOP("Menu", "&Select and Find Next"), "Ctrl+F3", Command::SelectAndFindNext},
+        {0, QT_TRANSLATE_NOOP("Menu", "&Select and Find Previous"), "Ctrl+Shift+F3", Command::SelectAndFindPrevious},
+        {0, QT_TRANSLATE_NOOP("Menu", "Find (&Volatile) Next"), "Ctrl+Alt+F3", Command::FindVolatileNext},
+        {0, QT_TRANSLATE_NOOP("Menu", "Find (&Volatile) Previous"), "Ctrl+Alt+Shift+F3", Command::FindVolatilePrevious},
         {0, QT_TRANSLATE_NOOP("Menu", "&Replace..."), "Ctrl+H", Command::Replace},
-        {0, QT_TRANSLATE_NOOP("Menu", "&Incremental Search"), "Ctrl+Alt+I"},
+        {0, QT_TRANSLATE_NOOP("Menu", "&Incremental Search"), "Ctrl+Alt+I", Command::IncrementalSearch},
         {0, QT_TRANSLATE_NOOP("Menu", "Search Results &Window"), "F7"},
         {0, QT_TRANSLATE_NOOP("Menu", "Next Search Resul&t"), "F4"},
         {0, QT_TRANSLATE_NOOP("Menu", "Previous Search Resul&t"), "Shift+F4"},
-        {0, QT_TRANSLATE_NOOP("Menu", "&Go to..."), "Ctrl+G"},
-        {0, QT_TRANSLATE_NOOP("Menu", "Go to &Matching Brace"), "Ctrl+B"},
-        {0, QT_TRANSLATE_NOOP("Menu", "Select All In-betw&een {} [] or ()"), "Ctrl+Alt+B"},
+        {0, QT_TRANSLATE_NOOP("Menu", "&Go to..."), "Ctrl+G", Command::GoTo},
+        {0, QT_TRANSLATE_NOOP("Menu", "Go to &Matching Brace"), "Ctrl+B", Command::GoToMatchingBrace},
+        {0, QT_TRANSLATE_NOOP("Menu", "Select All In-betw&een {} [] or ()"), "Ctrl+Alt+B", Command::SelectBetweenBraces},
         {0, QT_TRANSLATE_NOOP("Menu", "Mar&k..."), "Ctrl+M"},
         {0, menuSeparator},
         {0, QT_TRANSLATE_NOOP("Menu", "Change History")},
@@ -89,7 +90,7 @@ const MenuDefinition &searchMenu()
         {1, QT_TRANSLATE_NOOP("Menu", "Remove Non-Bookmarked Lines")},
         {1, QT_TRANSLATE_NOOP("Menu", "Inverse Bookmarks")},
         {0, menuSeparator},
-        {0, QT_TRANSLATE_NOOP("Menu", "Find characters in rang&e...")},
+        {0, QT_TRANSLATE_NOOP("Menu", "Find characters in rang&e..."), "", Command::FindCharactersInRange},
     }};
     return menu;
 }

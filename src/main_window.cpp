@@ -35,7 +35,11 @@
 #include "documents/text_editing.h"
 #include "documents/text_styler.h"
 #include "documents/whole_line.h"
+#include "search/brackets.h"
+#include "search/character_range_window.h"
 #include "search/finder.h"
+#include "search/go_to_window.h"
+#include "search/incremental_search.h"
 
 #include <ScintillaEditBase.h>
 #include <Scintilla.h>
@@ -51,13 +55,15 @@
 #include <QSettings>
 #include <QStatusBar>
 #include <QTimer>
+#include <QVBoxLayout>
 
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// main_window.cpp 0.1.66
+// main_window.cpp 0.2.69
 
 // --- Version history ----------------------------------------------------
+// v0.2.69: Select and Find, Find (Volatile), Incremental Search, Go to..., brackets and characters in range
 // v0.1.66: Import and Export
 // v0.1.63: The user's own keywords and extensions
 // v0.1.60: Theme Editor...
@@ -113,7 +119,12 @@ MainWindow::MainWindow(QSettings *settings, const QString &backupFolder, QWidget
     , m_recent(new chrono_text::RecentFiles(settings, this))
 {
     setWindowIcon(QIcon(QStringLiteral(":/chrono-text.svg")));
-    setCentralWidget(m_tabs);
+    auto *center = new QWidget;
+    auto *column = new QVBoxLayout(center);  // the bar of Incremental Search comes above or below the tabs
+    column->setContentsMargins(0, 0, 0, 0);
+    column->setSpacing(0);
+    column->addWidget(m_tabs, 1);
+    setCentralWidget(center);
     m_tabs->setSettings(chrono_text::keptTabSettings(settings));
     m_files->useSettings(settings);
     const chrono_text::FileSettings &fileSettings = m_files->settings();
@@ -166,6 +177,7 @@ MainWindow::MainWindow(QSettings *settings, const QString &backupFolder, QWidget
     if (m_settings != nullptr)
         m_localization.read(*m_settings);
     m_statusBar->setLocalization(m_localization);
+    connect(m_statusBar, &chrono_text::DocumentStatusBar::goToAsked, actionFor(Command::GoTo), &QAction::trigger);
     // A result while the Find window is closed, and why a custom text was not put in, show in the status bar for a moment.
     const auto showResult = [this](const QString &result) {
         constexpr int moment = 5000;  // milliseconds
@@ -174,6 +186,8 @@ MainWindow::MainWindow(QSettings *settings, const QString &backupFolder, QWidget
     m_finder = new chrono_text::Finder(m_tabs, m_styler, m_settings, showResult,
                                        {actionFor(Command::Find), actionFor(Command::FindNext), actionFor(Command::FindPrevious), actionFor(Command::Replace)}, this);
     m_finder->setLocalization(m_localization);
+    m_incremental = new chrono_text::IncrementalSearch(m_tabs, m_styler, m_settings, column, actionFor(Command::FindNext), actionFor(Command::FindPrevious), this);
+    m_incremental->setLocalization(m_localization);
     m_languageMenu = new chrono_text::LanguageMenu(menuBar(), m_tabs);
     m_lineEndingMenu = new chrono_text::LineEndingMenu(menuBar(), m_tabs);
     m_beginEndSelect = new chrono_text::BeginEndSelect(m_tabs, actionFor(Command::BeginEndSelect), actionFor(Command::BeginEndSelectColumn), this);
@@ -305,6 +319,7 @@ void MainWindow::setLocalization(const CLocalization &localization)
 {
     m_localization = localization;
     m_finder->setLocalization(m_localization);
+    m_incremental->setLocalization(m_localization);
     m_statusBar->setLocalization(m_localization);
     m_textInserter->setLocalization(m_localization);
     m_keyboardCommands->setLocalization(m_localization);
@@ -509,6 +524,37 @@ void MainWindow::run(Command command)
         return;
     case Command::FindPrevious:
         m_finder->findPrevious();
+        return;
+    case Command::SelectAndFindNext:
+        m_finder->selectAndFind(false);
+        return;
+    case Command::SelectAndFindPrevious:
+        m_finder->selectAndFind(true);
+        return;
+    case Command::FindVolatileNext:
+        m_finder->findVolatile(false);
+        return;
+    case Command::FindVolatilePrevious:
+        m_finder->findVolatile(true);
+        return;
+    case Command::IncrementalSearch:
+        m_incremental->use();
+        return;
+    case Command::GoTo:
+        (new chrono_text::GoToWindow(textArea(), m_localization, this))->show();  // it deletes itself
+        return;
+    case Command::GoToMatchingBrace:
+        chrono_text::brackets::goToPartner(textArea());
+        return;
+    case Command::SelectBetweenBraces:
+        chrono_text::brackets::selectBetween(textArea());
+        return;
+    case Command::FindCharactersInRange:
+        if (m_characterRange == nullptr)
+            m_characterRange = new chrono_text::CharacterRangeWindow([this] { return textArea(); }, this);
+        m_characterRange->show();
+        m_characterRange->raise();
+        m_characterRange->activateWindow();
         return;
     case Command::CustomText:
         m_textInserter->showList();

@@ -32,9 +32,10 @@ class QSettings;
 class QStatusBar;
 
 // --- Version ------------------------------------------------------------
-// document_status_bar.h 0.1.66
+// document_status_bar.h 0.2.69
 
 // --- Version history ----------------------------------------------------
+// v0.2.69: A click on the position asks for Go to...
 // v0.1.66: Import and Export
 // v0.1.54: The status bar can be hidden; a message still shows
 // v0.1.46: A menu of its sections, and what a click on one does
@@ -80,6 +81,9 @@ public:
 
 protected:
     bool eventFilter(QObject *watched, QEvent *event) override;
+
+signals:
+    void goToAsked();
 
 private:
     void follow(Document *document);
