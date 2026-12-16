@@ -127,86 +127,58 @@ msgctxt "CKeyDialog|"
 msgid "You can also press two keys in a row."
 msgstr ""
 
-#: ../src/shared/sections_window/pages/c_key_question.cpp:53
+#: ../src/shared/sections_window/pages/c_key_question.cpp:54
 msgctxt "CKeyQuestion|"
 msgid "Keyboard shortcuts"
 msgstr ""
 
-#: ../src/shared/sections_window/pages/c_key_question.cpp:53
-msgctxt "CKeyQuestion|"
-msgid "This key has already been assigned"
-msgstr ""
-
-#: ../src/shared/sections_window/pages/c_key_question.cpp:56
-#, qt-format
-msgctxt "CKeyQuestion|"
-msgid "%1 is assigned to \"%2\". Reassign it to \"%3\"?"
-msgstr ""
-
-#: ../src/shared/sections_window/pages/c_key_question.cpp:57
-#, qt-format
-msgctxt "CKeyQuestion|"
-msgid "%1 is assigned to \"%2\". Take it away there, and give %3 to \"%4\"?"
-msgstr ""
-
-#: ../src/shared/sections_window/pages/c_key_question.cpp:78
+#: ../src/shared/sections_window/pages/c_key_question.cpp:74
+#: ../src/shared/sections_window/pages/c_key_question.cpp:80
 #, qt-format
 msgctxt "CKeyQuestion|"
 msgid "%1 is already used by %2."
 msgstr ""
 
-#: ../src/shared/sections_window/pages/c_key_question.cpp:79
-#, qt-format
-msgctxt "CKeyQuestion|"
-msgid "%1 is already used by %2. No second key can follow it."
-msgstr ""
-
-#: ../src/shared/sections_window/pages/c_key_question.cpp:81
+#: ../src/shared/sections_window/pages/c_key_question.cpp:76
 #, qt-format
 msgctxt "CKeyQuestion|"
 msgid "%1 is already a key of this command."
 msgstr ""
 
-#: ../src/shared/sections_window/pages/c_key_question.cpp:83
+#: ../src/shared/sections_window/pages/c_key_question.cpp:78
 #, qt-format
 msgctxt "CKeyQuestion|"
 msgid "The %1 key is reserved and cannot be assigned."
 msgstr ""
 
-#: ../src/shared/sections_window/pages/c_key_question.cpp:85
+#: ../src/shared/sections_window/pages/c_key_question.cpp:86
 #, qt-format
 msgctxt "CKeyQuestion|"
-msgid "%1 is already used by %2, so no second key can follow it."
+msgid "%1 is the first key of %2."
 msgstr ""
 
-#: ../src/shared/sections_window/pages/c_key_question.cpp:90
+#: ../src/shared/sections_window/pages/c_key_question.cpp:85
 #, qt-format
 msgctxt "CKeyQuestion|"
 msgid "%1 and %2 more"
 msgstr ""
 
-#: ../src/shared/sections_window/pages/c_key_question.cpp:91
-#, qt-format
-msgctxt "CKeyQuestion|"
-msgid "%1 is the first key of %2. Press a second key."
-msgstr ""
-
-#: ../src/shared/sections_window/pages/c_keyboard_shortcuts_section.cpp:432
+#: ../src/shared/sections_window/pages/c_keyboard_shortcuts_section.cpp:433
 msgctxt "CKeyboardShortcutsSection|"
 msgid "Keyboard shortcuts"
 msgstr ""
 
-#: ../src/shared/sections_window/pages/c_keyboard_shortcuts_section.cpp:524
+#: ../src/shared/sections_window/pages/c_keyboard_shortcuts_section.cpp:525
 msgctxt "CKeyboardShortcutsSection|"
 msgid "Restore Keyboard shortcuts"
 msgstr ""
 
-#: ../src/shared/sections_window/pages/c_keyboard_shortcuts_section.cpp:529
+#: ../src/shared/sections_window/pages/c_keyboard_shortcuts_section.cpp:530
 msgctxt "CKeyboardShortcutsSection|"
 msgid "This resets ALL keyboard shortcuts to their defaults, not just those on the current page."
 msgstr ""
 
-#: ../src/shared/sections_window/pages/c_keyboard_shortcuts_section.cpp:723
+#: ../src/shared/sections_window/pages/c_keyboard_shortcuts_section.cpp:734
 msgctxt "CKeyboardShortcutsSection|"
 msgid "no key"
 msgstr ""
@@ -375,6 +347,57 @@ msgstr ""
 #: ../src/shared/sections_window/pages/c_localization_section.cpp:482
 msgctxt "CLocalizationSection|"
 msgid "Kelvin"
+msgstr ""
+
+#: ../src/shared/sections_window/pages/c_reassign_question.cpp:89
+#, qt-format
+msgctxt "CReassignQuestion|"
+msgid "Are you sure you want to re-assign it to %1?"
+msgstr ""
+
+#: ../src/shared/sections_window/pages/c_reassign_question.cpp:102
+#, qt-format
+msgctxt "CReassignQuestion|"
+msgid "This key has already been assigned to %1!"
+msgstr ""
+
+#: ../src/shared/sections_window/pages/c_reassign_question.cpp:102
+#, qt-format
+msgctxt "CReassignQuestion|"
+msgid "%1 has already been assigned to %2!"
+msgstr ""
+
+#: ../src/shared/sections_window/pages/c_reassign_question.cpp:105
+#, qt-format
+msgctxt "CReassignQuestion|"
+msgid "Multiple keys that start with %1 have been assigned to"
+msgstr ""
+
+#: ../src/shared/sections_window/pages/c_reassign_question.cpp:106
+msgctxt "CReassignQuestion|"
+msgid "This key has already been assigned to"
+msgstr ""
+
+#: ../src/shared/sections_window/pages/c_reassign_question.cpp:107
+#, qt-format
+msgctxt "CReassignQuestion|"
+msgid "%1 has already been assigned to"
+msgstr ""
+
+#: ../src/shared/sections_window/pages/c_reassign_question.cpp:109
+#, qt-format
+msgctxt "CReassignQuestion|"
+msgid "Are you sure you want to re-assign %1 to %2?"
+msgstr ""
+
+#: ../src/shared/sections_window/pages/c_reassign_question.cpp:124
+msgctxt "CReassignQuestion|"
+msgid "OK"
+msgstr ""
+
+#: ../src/shared/sections_window/pages/c_reassign_question.cpp:125
+msgctxt "CReassignQuestion|"
+msgid "Cancel"
 msgstr ""
 
 #: ../src/shared/sections_window/c_search_field.cpp:47
@@ -13066,83 +13089,83 @@ msgctxt "chrono_text::KeyRows|"
 msgid "no key"
 msgstr ""
 
-#: ../src/keyboard_commands.cpp:174
+#: ../src/keyboard_commands.cpp:175
 msgctxt "chrono_text::KeyboardCommands|"
 msgid "Search settings"
 msgstr ""
 
-#: ../src/keyboard_commands.cpp:175
+#: ../src/keyboard_commands.cpp:176
 msgctxt "chrono_text::KeyboardCommands|"
 msgid "Previous section"
 msgstr ""
 
-#: ../src/keyboard_commands.cpp:176
+#: ../src/keyboard_commands.cpp:177
 msgctxt "chrono_text::KeyboardCommands|"
 msgid "Next section"
 msgstr ""
 
-#: ../src/keyboard_commands.cpp:279 ../src/keyboard_commands.cpp:305
+#: ../src/keyboard_commands.cpp:280 ../src/keyboard_commands.cpp:306
 msgctxt "chrono_text::KeyboardCommands|"
 msgid "Settings"
 msgstr ""
 
-#: ../src/keyboard_commands.cpp:279
+#: ../src/keyboard_commands.cpp:280
 msgctxt "chrono_text::KeyboardCommands|"
 msgid "Settings windows"
 msgstr ""
 
-#: ../src/import_export/shortcuts_file.cpp:245 ../src/keyboard_commands.cpp:284
-#: ../src/keyboard_commands.cpp:401
+#: ../src/import_export/shortcuts_file.cpp:245 ../src/keyboard_commands.cpp:285
+#: ../src/keyboard_commands.cpp:402
 msgctxt "chrono_text::KeyboardCommands|"
 msgid "Custom"
 msgstr ""
 
-#: ../src/import_export/merged_macros.cpp:66 ../src/keyboard_commands.cpp:289
+#: ../src/import_export/merged_macros.cpp:66 ../src/keyboard_commands.cpp:290
 msgctxt "chrono_text::KeyboardCommands|"
 msgid "Macro"
 msgstr ""
 
-#: ../src/keyboard_commands.cpp:294 ../src/keyboard_commands.cpp:307
+#: ../src/keyboard_commands.cpp:295 ../src/keyboard_commands.cpp:308
 msgctxt "chrono_text::KeyboardCommands|"
 msgid "Other"
 msgstr ""
 
-#: ../src/keyboard_commands.cpp:294
+#: ../src/keyboard_commands.cpp:295
 msgctxt "chrono_text::KeyboardCommands|"
 msgid "User-interface scaling"
 msgstr ""
 
-#: ../src/keyboard_commands.cpp:295
+#: ../src/keyboard_commands.cpp:296
 msgctxt "chrono_text::KeyboardCommands|"
 msgid "Text area"
 msgstr ""
 
-#: ../src/keyboard_commands.cpp:305
+#: ../src/keyboard_commands.cpp:306
 msgctxt "chrono_text::KeyboardCommands|"
 msgid "Settings menu"
 msgstr ""
 
-#: ../src/keyboard_commands.cpp:401
+#: ../src/keyboard_commands.cpp:402
 msgctxt "chrono_text::KeyboardCommands|"
 msgid "Add Shortcut"
 msgstr ""
 
-#: ../src/keyboard_commands.cpp:401
+#: ../src/keyboard_commands.cpp:402
 msgctxt "chrono_text::KeyboardCommands|"
 msgid "Custom text"
 msgstr ""
 
-#: ../src/keyboard_commands.cpp:401
+#: ../src/keyboard_commands.cpp:402
 msgctxt "chrono_text::KeyboardCommands|"
 msgid "Change this text"
 msgstr ""
 
-#: ../src/keyboard_commands.cpp:401
+#: ../src/keyboard_commands.cpp:402
 msgctxt "chrono_text::KeyboardCommands|"
 msgid "Delete this text"
 msgstr ""
 
-#: ../src/keyboard_commands.cpp:477
+#: ../src/keyboard_commands.cpp:478
 msgctxt "chrono_text::KeyboardCommands|"
 msgid "Keyboard Shortcuts"
 msgstr ""
@@ -13594,32 +13617,32 @@ msgctxt "chrono_text::RunMacroWindow|"
 msgid "&Cancel"
 msgstr ""
 
-#: ../src/macros/save_macro_window.cpp:54
+#: ../src/macros/save_macro_window.cpp:55
 msgctxt "chrono_text::SaveMacroWindow|"
 msgid "Save Macro"
 msgstr ""
 
-#: ../src/macros/save_macro_window.cpp:58
+#: ../src/macros/save_macro_window.cpp:59
 msgctxt "chrono_text::SaveMacroWindow|"
 msgid "&Name:"
 msgstr ""
 
-#: ../src/macros/save_macro_window.cpp:59
+#: ../src/macros/save_macro_window.cpp:60
 msgctxt "chrono_text::SaveMacroWindow|"
-msgid "&Keys:"
+msgid "&Key:"
 msgstr ""
 
-#: ../src/macros/save_macro_window.cpp:71
+#: ../src/macros/save_macro_window.cpp:72
 msgctxt "chrono_text::SaveMacroWindow|"
 msgid "&OK"
 msgstr ""
 
-#: ../src/macros/save_macro_window.cpp:74
+#: ../src/macros/save_macro_window.cpp:75
 msgctxt "chrono_text::SaveMacroWindow|"
 msgid "&Cancel"
 msgstr ""
 
-#: ../src/macros/save_macro_window.cpp:103
+#: ../src/macros/save_macro_window.cpp:104
 msgctxt "chrono_text::SaveMacroWindow|"
 msgid "There is already a macro with this name."
 msgstr ""

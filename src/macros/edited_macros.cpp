@@ -21,9 +21,10 @@
 
 #include <algorithm>
 // --- Version ------------------------------------------------------------
-// edited_macros.cpp 0.2.110
+// edited_macros.cpp 0.2.111
 
 // --- Version history ----------------------------------------------------
+// v0.2.111: The name of a command with its menu
 // v0.2.110: A macro has one key
 // v0.2.109: Finds a wrong regular expression, and holds the last recording
 // v0.2.108: Initial release
@@ -227,6 +228,11 @@ bool EditedMacros::isReserved(const QString &id, const QKeySequence &key) const
 QString EditedMacros::messageTitle() const
 {
     return m_commands.messageTitle();
+}
+
+QString EditedMacros::fullName(const Action &action) const
+{
+    return m_commands.fullName(action);
 }
 
 bool EditedMacros::isSameKey(const QKeySequence &a, const QKeySequence &b) const

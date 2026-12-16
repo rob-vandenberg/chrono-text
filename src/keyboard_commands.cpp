@@ -37,9 +37,10 @@
 #include <tuple>
 
 // --- Version ------------------------------------------------------------
-// keyboard_commands.cpp 0.2.110
+// keyboard_commands.cpp 0.2.111
 
 // --- Version history ----------------------------------------------------
+// v0.2.111: The name of a command with its menu
 // v0.2.110: A macro has one key
 // v0.2.109: Restore Defaults for all shortcuts at once
 // v0.2.108: Takes the changes of the window Edit Macros
@@ -475,6 +476,18 @@ bool KeyboardCommands::isMacro(const QString &id)
 QString KeyboardCommands::messageTitle() const
 {
     return tr("Keyboard Shortcuts");
+}
+
+QString KeyboardCommands::fullName(const Action &action) const
+{
+    const Entry *entry = find(action.id);
+    if (entry == nullptr || entry->action == nullptr || entry->menus.isEmpty())
+        return action.name;
+    QStringList names;
+    for (const auto &menu : entry->menus)
+        names.append(plain(menu->title()));
+    names.append(plain(entry->action->text()));
+    return names.join(QStringLiteral(" > "));
 }
 
 QVariant KeyboardCommands::ownActions() const

@@ -33,9 +33,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// c_keyboard_shortcuts_section.cpp 0.2.110
+// c_keyboard_shortcuts_section.cpp 0.2.111
 
 // --- Version history ----------------------------------------------------
+// v0.2.111: One question for a key that is in use, also when it starts other shortcuts or its first key is one
 // v0.2.110: An action can have one key only
 // v0.2.109: Restore Defaults restores the shortcuts of all pages
 // v0.2.106: Actions without a page: their keys come back with Cancel too
@@ -529,23 +530,33 @@ QString CKeyboardShortcutsSection::restoreDefaultsText() const
     return tr("This resets ALL keyboard shortcuts to their defaults, not just those on the current page.");
 }
 
-bool CKeyboardShortcutsSection::takeFromOthers(CShortcutProgram &program, const CShortcutProgram::Action &action, const QKeySequence &key,
+bool CKeyboardShortcutsSection::takeFromOwners(CShortcutProgram &program, const CShortcutProgram::Action &action, const QKeySequence &key,
                                                CShortcutProgram::Keys &changes, QWidget *parent)
 {
-    const auto isInTheWay = [&program, &key](const QKeySequence &each) { return program.isInTheWay(each, key); };
-    for (const CShortcutProgram::Action &other : program.actions()) {
-        if (other.id == action.id || program.mayShareKey(other.id, action.id))
-            continue;
-        QList<QKeySequence> keys = changes.contains(other.id) ? changes.value(other.id) : program.keys(other.id);
-        // One, unless the key starts several shortcuts of two keys.
-        for (auto each = std::find_if(keys.cbegin(), keys.cend(), isInTheWay); each != keys.cend(); each = std::find_if(keys.cbegin(), keys.cend(), isInTheWay)) {
-            const QKeySequence owners = *each;
-            if (!CKeyQuestion::reassign(parent, key, owners, other.name, action.name, program.messageTitle()))
-                return false;
-            keys.removeIf([&program, &owners](const QKeySequence &one) { return program.isSameKey(one, owners); });
-            changes.insert(other.id, keys);
+    QList<CKeyQuestion::Owner> owners;
+    CShortcutProgram::Keys left;
+    const auto look = [&](const CShortcutProgram::Action &owner) {
+        QList<QKeySequence> keys = changes.contains(owner.id) ? changes.value(owner.id) : program.keys(owner.id);
+        const qsizetype before = owners.size();
+        for (const QKeySequence &each : std::as_const(keys)) {
+            if (program.isInTheWay(each, key))
+                owners.append({program.fullName(owner), each});
         }
+        if (owners.size() == before)
+            return;
+        keys.removeIf([&program, &key](const QKeySequence &each) { return program.isInTheWay(each, key); });
+        left.insert(owner.id, keys);
+    };
+    // Its own keys too, unless it has one, which the new one replaces anyway.
+    if (!program.hasOneKey(action.id))
+        look(action);
+    for (const CShortcutProgram::Action &other : program.actions()) {
+        if (other.id != action.id && !program.mayShareKey(other.id, action.id))
+            look(other);
     }
+    if (!owners.isEmpty() && !CKeyQuestion::reassign(parent, key, owners, program.fullName(action), program.messageTitle()))
+        return false;
+    changes.insert(left);
     return true;
 }
 
@@ -592,9 +603,9 @@ bool CKeyboardShortcutsSection::addKey(CShortcutProgram &program, const CShortcu
 {
     if (key.isEmpty() || !obstacle(program, action, key, changes).canBeTakenAway())
         return false;
-    QList<QKeySequence> own = changes.contains(action.id) ? changes.value(action.id) : program.keys(action.id);
-    if (!takeFromOthers(program, action, key, changes, parent))
+    if (!takeFromOwners(program, action, key, changes, parent))
         return false;
+    QList<QKeySequence> own = changes.contains(action.id) ? changes.value(action.id) : program.keys(action.id);
     if (program.hasOneKey(action.id))
         own.clear();
     own.append(key);
@@ -618,8 +629,8 @@ CKeyQuestion::Obstacle CKeyboardShortcutsSection::obstacle(const CShortcutProgra
                 continue;  // it goes when the new one comes
             const Kind kind = !program.isSameKey(each, key) ? (isPair ? Kind::FirstTaken : Kind::StartsPairs) : isItself ? Kind::Own : Kind::Taken;
             if (kind != found.kind) {
-                if (!found.canBeTakenAway())
-                    continue;  // what can't be taken away counts
+                if (found.kind != Kind::None && kind != Kind::Own)
+                    continue;  // the first counts, but a key that it has already is never given again
                 found = {kind, {}};
             }
             const QString name = kind == Kind::StartsPairs ? QStringLiteral("%1 (%2)").arg(CKeyQuestion::text(each), owner.name) : owner.name;

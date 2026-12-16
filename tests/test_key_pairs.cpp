@@ -29,6 +29,7 @@
 #include "shared/sections_window/c_search_field.h"
 #include "shared/sections_window/c_settings_window.h"
 #include "shared/sections_window/pages/c_key_dialog.h"
+#include "shared/sections_window/pages/c_reassign_question.h"
 #include "shared/sections_window/pages/c_keyboard_shortcuts_section.h"
 #include "shared/sections_window/pages/c_shortcuts_window.h"
 
@@ -41,6 +42,8 @@
 #include <QLineEdit>
 #include <QListWidget>
 #include <QPushButton>
+#include <QScrollArea>
+#include <QScrollBar>
 #include <QSettings>
 #include <QSignalSpy>
 #include <QStatusBar>
@@ -53,9 +56,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_key_pairs.cpp 0.2.109
+// test_key_pairs.cpp 0.2.111
 
 // --- Version history ----------------------------------------------------
+// v0.2.111: A key in use can always be re-assigned; the question
 // v0.2.109: Restore Defaults asks nothing about keys
 // v0.2.105: The import of shortcuts has choices
 // v0.2.103: Initial release
@@ -112,6 +116,8 @@ private slots:
     void enterIsAKeyOnlyWhenNothingStandsThere();
     void whatIsInTheWayIsSaidAtOnce();
     void aTakenPairIsAskedFor();
+    void theFirstKeyOfTwoCanBeTakenAway();
+    void theQuestionHasRoomForEveryName();
     void restoreDefaultsTakesThePairsInItsWay();
 
     void menusHintsAndPagesShowThePair();
@@ -458,7 +464,7 @@ void TestKeyPairs::theWindowShowsTheKeysPressed()
 void TestKeyPairs::enterIsAKeyOnlyWhenNothingStandsThere()
 {
     using Kind = CKeyQuestion::Obstacle::Kind;
-    CKeyDialog window("New", [](const QKeySequence &pressed) { return CKeyQuestion::Obstacle{pressed.count() == 1 ? Kind::StartsPairs : Kind::None, {"New"}}; },
+    CKeyDialog window("New", [](const QKeySequence &pressed) { return CKeyQuestion::Obstacle{pressed.count() == 1 ? Kind::Reserved : Kind::None, {}}; },
                       m_window.get());
     window.show();
     pressKeys(key("Return"), &window);
@@ -482,17 +488,17 @@ void TestKeyPairs::whatIsInTheWayIsSaidAtOnce()
     };
     QCOMPARE(say("Ctrl+Alt+F9", true), QString());
     QCOMPARE(say("Ctrl+K, B", true), QString());
-    QCOMPARE(say("Ctrl+S", true), QString("Ctrl+S is already used by \"Save\". No second key can follow it."));
-    QCOMPARE(say("Ctrl+S, B", false), QString("Ctrl+S is already used by \"Save\", so no second key can follow it."));
+    QCOMPARE(say("Ctrl+S", true), QString("Ctrl+S is already used by \"Save\"."));
+    QCOMPARE(say("Ctrl+S, B", true), QString("Ctrl+S is already used by \"Save\"."));
     QCOMPARE(say("F9", false), QString("F9 is already a key of this command."));
-    QCOMPARE(say("F9, B", false), QString("F9 is already used by \"Save a Copy As...\", so no second key can follow it."));
+    QCOMPARE(say("F9, B", true), QString("F9 is already used by \"Save a Copy As...\"."));
     QCOMPARE(say("A, Ctrl+K", false), QString("The A key is reserved and cannot be assigned."));
     give(fresh, {key("Ctrl+K, B")});
     QCOMPARE(say("Ctrl+K, B", true), QString("Ctrl+K, B is already used by \"New\"."));
-    QCOMPARE(say("Ctrl+K", false), QString("Ctrl+K is the first key of Ctrl+K, A (Save a Copy As...); Ctrl+K, B (New). Press a second key."));
+    QCOMPARE(say("Ctrl+K", true), QString("Ctrl+K is the first key of Ctrl+K, A (Save a Copy As...); Ctrl+K, B (New)."));
     give(fresh, {key("Ctrl+K, B"), key("Ctrl+K, C"), key("Ctrl+K, D"), key("Ctrl+K, E")});
-    QCOMPARE(say("Ctrl+K", false),
-             QString("Ctrl+K is the first key of Ctrl+K, A (Save a Copy As...); Ctrl+K, B (New); Ctrl+K, C (New) and 2 more. Press a second key."));
+    QCOMPARE(say("Ctrl+K", true),
+             QString("Ctrl+K is the first key of Ctrl+K, A (Save a Copy As...); Ctrl+K, B (New); Ctrl+K, C (New) and 2 more."));
     // Keys of windows that are never in use together are no trouble.
     give(searchSettings, {key("Ctrl+Alt+F8")});
     QCOMPARE(say("Ctrl+Alt+F8, A", true), QString());
@@ -508,18 +514,88 @@ void TestKeyPairs::aTakenPairIsAskedFor()
             QWidget *asking = QApplication::activeModalWidget();
             pressKeys(key("Ctrl+K, A"), asking);
             QTimer::singleShot(0, this, [&question, answer] {
-                auto *box = qobject_cast<CMessageBox *>(QApplication::activeModalWidget());
+                auto *box = qobject_cast<CReassignQuestion *>(QApplication::activeModalWidget());
                 QVERIFY(box != nullptr);
-                question = box->informativeText();
+                question = box->text();
                 buttonOf(*box, answer)->click();
             });
             buttonOf(*asking, "OK")->click();
         });
         section.addButton(fresh)->click();
-        QCOMPARE(question, QString("Ctrl+K, A is assigned to \"Save a Copy As...\". Reassign it to \"New\"?"));
+        QCOMPARE(question, QString("This key has already been assigned to \"File > Save a Copy As...\"!\nAre you sure you want to re-assign it to \"File > New\"?"));
         QCOMPARE(commands().keys(fresh).contains(key("Ctrl+K, A")), answer == "OK");
         QCOMPARE(commands().keys(saveCopy).isEmpty(), answer == "OK");
     }
+}
+
+void TestKeyPairs::theFirstKeyOfTwoCanBeTakenAway()
+{
+    CKeyboardShortcutsSection section(commands());
+    QString question;
+    const auto ask = [&](const char *pressed, const QString &answer) {
+        question.clear();
+        QTimer::singleShot(0, this, [&question, answer] {
+            auto *box = qobject_cast<CReassignQuestion *>(QApplication::activeModalWidget());
+            QVERIFY(box != nullptr);
+            question = box->text();
+            buttonOf(*box, answer)->click();
+        });
+        section.assign(saveCopy, key(pressed));
+    };
+    // The first of two keys is a shortcut.
+    ask("Ctrl+N, 1", "Cancel");
+    QCOMPARE(commands().keys(fresh), QList<QKeySequence>{key("Ctrl+N")});
+    QVERIFY(commands().keys(saveCopy).isEmpty());
+    ask("Ctrl+N, 1", "OK");
+    QCOMPARE(question, QString("Ctrl+N has already been assigned to \"File > New\"!\nAre you sure you want to re-assign it to \"File > Save a Copy As...\"?"));
+    QVERIFY(commands().keys(fresh).isEmpty());
+    QCOMPARE(commands().keys(saveCopy), QList<QKeySequence>{key("Ctrl+N, 1")});
+    // After that the other keys behind it are free, without a question.
+    section.assign(fresh, key("Ctrl+N, 2"));
+    section.assign(fresh, key("Ctrl+N, 3"));
+    QCOMPARE(commands().keys(fresh).size(), 2);
+    // One key that starts more shortcuts, also one of its own: one question for all.
+    ask("Ctrl+N", "Cancel");
+    QCOMPARE(commands().keys(fresh).size(), 2);
+    ask("Ctrl+N", "OK");
+    QCOMPARE(question, QString("Multiple keys that start with Ctrl+N have been assigned to\n\"File > Save a Copy As...\" (Ctrl+N, 1)\n\"File > New\" (Ctrl+N, 2)\n"
+                               "\"File > New\" (Ctrl+N, 3)!\nAre you sure you want to re-assign Ctrl+N to \"File > Save a Copy As...\"?"));
+    QVERIFY(commands().keys(fresh).isEmpty());
+    QCOMPARE(commands().keys(saveCopy), QList<QKeySequence>{key("Ctrl+N")});
+    // One that starts a single shortcut.
+    give(saveCopy, {});
+    give(fresh, {key("Ctrl+N, 2")});
+    ask("Ctrl+N", "OK");
+    QCOMPARE(question, QString("Ctrl+N, 2 has already been assigned to \"File > New\"!\nAre you sure you want to re-assign it to \"File > Save a Copy As...\"?"));
+}
+
+void TestKeyPairs::theQuestionHasRoomForEveryName()
+{
+    const QKeySequence one = key("Ctrl+M");
+    const QString longName = QString("A name that needs a whole line ").repeated(2).trimmed();
+    const auto ask = [&](const QString &owner, const QString &action) { return CReassignQuestion(one, {{owner, one}}, action, "Title", nullptr).text(); };
+    const QString longLine = QString("\"%1\"").arg(longName);
+    QCOMPARE(ask("A", "B"), QString("This key has already been assigned to \"A\"!\nAre you sure you want to re-assign it to \"B\"?"));
+    QCOMPARE(ask(longName, "B"), QString("This key has already been assigned to\n%1!\nAre you sure you want to re-assign it to \"B\"?").arg(longLine));
+    QCOMPARE(ask("A", longName), QString("This key has already been assigned to \"A\"!\nAre you sure you want to re-assign it to\n%1?").arg(longLine));
+    QCOMPARE(ask(longName, longName), QString("This key has already been assigned to\n%1!\nAre you sure you want to re-assign it to\n%1?").arg(longLine));
+    // A very long list scrolls, and a name of one long word doesn't make the window wider.
+    CReassignQuestion usual(one, {{"A", one}}, "B", "Title", nullptr);
+    usual.show();
+    QList<CKeyQuestion::Owner> many;
+    for (int each = 0; each < 60; ++each)
+        many.append({QString("x").repeated(150), key("Ctrl+M, 1")});
+    many.append({"last", key("Ctrl+M, 2")});
+    CReassignQuestion full(one, many, QString("y").repeated(1000), "Title", nullptr);
+    full.show();
+    QCOMPARE(full.width(), usual.width());
+    QVERIFY2(full.height() < 500, qPrintable(QString::number(full.height())));
+    QVERIFY(full.findChild<QScrollArea *>()->verticalScrollBar()->maximum() > 0);
+    QVERIFY(full.rect().contains(buttonOf(full, "OK")->mapTo(&full, buttonOf(full, "OK")->rect().bottomRight())));
+    // Enter keeps everything as it is.
+    QTest::keyClick(&full, Qt::Key_Return);
+    QVERIFY(!full.isVisible());
+    QCOMPARE(full.result(), static_cast<int>(QDialog::Rejected));
 }
 
 void TestKeyPairs::restoreDefaultsTakesThePairsInItsWay()

@@ -18,6 +18,7 @@
 #pragma once
 
 #include <QKeySequence>
+#include <QList>
 #include <QString>
 #include <QStringList>
 
@@ -26,9 +27,10 @@
 class QWidget;
 
 // --- Version ------------------------------------------------------------
-// c_key_question.h 0.2.103
+// c_key_question.h 0.2.111
 
 // --- Version history ----------------------------------------------------
+// v0.2.111: A key in use can always be re-assigned, with one question that names every action that loses its key
 // v0.2.103: The new key stands in a window with OK, and can be two keys in a row; what is in the way of it
 // v0.2.97: A program names the messages as its window
 // v0.0.31: Initial release
@@ -50,15 +52,19 @@ public:
         Kind kind = Kind::None;
         QStringList names;  // of the commands it belongs to; with StartsPairs each with its keys
 
-        bool canBeTakenAway() const { return kind == Kind::None || kind == Kind::Taken; }
+        bool canBeTakenAway() const { return kind != Kind::Own && kind != Kind::Reserved; }
     };
     using Judge = std::function<Obstacle(const QKeySequence &key)>;
 
     // Asks for a key for the action, one or two in a row. Empty when the user cancels; Esc cancels, so it is never returned.
     static QKeySequence newKey(QWidget *parent, const QString &action, const Judge &judge);
-    // `owners`, the key that belongs to `owner`, is in the way of `key`: the same one, or one of them starts with the other. Returns whether the
-    // user gives `key` to `action`.
-    static bool reassign(QWidget *parent, const QKeySequence &key, const QKeySequence &owners, const QString &owner, const QString &action, const QString &title = {});
+    // An action that loses its key, which is in the way of the new one: the same one, or one of them starts with the other.
+    struct Owner {
+        QString name;
+        QKeySequence key;
+    };
+    // Returns whether the user takes the keys from the owners, of which there is at least one, and gives `key` to `action`.
+    static bool reassign(QWidget *parent, const QKeySequence &key, const QList<Owner> &owners, const QString &action, const QString &title = {});
     // The key as it is shown.
     static QString text(const QKeySequence &key);
     // Says what is in the way; empty when nothing is.

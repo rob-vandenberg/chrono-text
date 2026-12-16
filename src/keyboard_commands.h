@@ -36,9 +36,10 @@ class QSettings;
 class ScintillaEditBase;
 
 // --- Version ------------------------------------------------------------
-// keyboard_commands.h 0.2.110
+// keyboard_commands.h 0.2.111
 
 // --- Version history ----------------------------------------------------
+// v0.2.111: The name of a command with its menu
 // v0.2.110: A macro has one key
 // v0.2.109: Restore Defaults for all shortcuts at once
 // v0.2.108: Takes the changes of the window Edit Macros
@@ -88,6 +89,7 @@ public:
     // window the keys that window needs.
     bool isReserved(const QString &id, const QKeySequence &key) const override;
     QString messageTitle() const override;
+    QString fullName(const Action &action) const override;
     // How write() and load() name the keys of a command, and write the keys themselves.
     static QString settingsKey(const QString &id);
     // Between two keys of a pair stands a comma, between two shortcuts a space.

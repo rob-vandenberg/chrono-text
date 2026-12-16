@@ -33,6 +33,7 @@
 #include "shared/sections_window/c_search_field.h"
 #include "shared/sections_window/c_settings_window.h"
 #include "shared/sections_window/pages/c_keyboard_shortcuts_section.h"
+#include "shared/sections_window/pages/c_reassign_question.h"
 #include "shared/sections_window/pages/c_shortcuts_window.h"
 
 #include <ScintillaEditBase.h>
@@ -57,9 +58,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_custom_texts.cpp 0.2.109
+// test_custom_texts.cpp 0.2.111
 
 // --- Version history ----------------------------------------------------
+// v0.2.111: The question about a key in use is a window of its own
 // v0.2.109: Restore Defaults asks nothing about keys
 // v0.2.106: Delete All Settings names the macros
 // v0.2.103: The window that asks for the key has OK
@@ -696,7 +698,7 @@ void TestCustomTexts::aKeyInUseIsAsked()
                       clickButton(window, "OK");
                   },
                   [&question](QWidget *window) {
-                      question = static_cast<CMessageBox *>(window)->text() + static_cast<CMessageBox *>(window)->informativeText();
+                      question = qobject_cast<CReassignQuestion *>(window)->text();
                       clickButton(window, "OK");
                   }});
     custom->addRowButton()->click();

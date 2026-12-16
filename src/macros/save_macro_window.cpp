@@ -28,9 +28,10 @@
 #include <QVBoxLayout>
 
 // --- Version ------------------------------------------------------------
-// save_macro_window.cpp 0.2.109
+// save_macro_window.cpp 0.2.111
 
 // --- Version history ----------------------------------------------------
+// v0.2.111: "Key:", because a macro has one key
 // v0.2.109: No macro gets the name of the last recording
 // v0.2.106: Initial release
 
@@ -56,7 +57,7 @@ SaveMacroWindow::SaveMacroWindow(KeyboardCommands &commands, const QString &id, 
     m_name->setMaxLength(mostCharacters);
     setScaledFixedWidth(m_name, fieldWidth);
     auto *nameLabel = new QLabel(tr("&Name:"));
-    auto *keysLabel = new QLabel(tr("&Keys:"));
+    auto *keysLabel = new QLabel(tr("&Key:"));
     nameLabel->setBuddy(m_name);
     keysLabel->setBuddy(m_keys->addButton());
     setScaledMinimumHeight(keysLabel, buttonSide);  // level with the first key

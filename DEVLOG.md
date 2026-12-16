@@ -529,3 +529,7 @@ Edit Macros is a window with sections, as Keyboard Shortcuts is, with a search f
 ## 0.2.110 (16 December 2026)
 
 The list in Edit Macros is wide and shows the key of each macro, with the buttons × and +. The page has only the name, the steps and their buttons, with Delete Macro beside the name. A macro has one key: a new one takes the place of the old one, and a macro with more keys keeps the first. The search finds keys too. A sentence about a wrong name or expression stands between the steps and the buttons, where nothing moves for it.
+
+## 0.2.111 (17 December 2026)
+
+A key in use can always be re-assigned: also when the first of two keys is in use, and when one key starts other shortcuts. One wide question with a warning triangle names every action that loses its key, with its menu. Save Macro says "Key:".

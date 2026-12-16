@@ -23,9 +23,10 @@
 #include <QList>
 #include <QString>
 // --- Version ------------------------------------------------------------
-// edited_macros.h 0.2.110
+// edited_macros.h 0.2.111
 
 // --- Version history ----------------------------------------------------
+// v0.2.111: The name of a command with its menu
 // v0.2.110: A macro has one key
 // v0.2.109: Finds a wrong regular expression, and holds the last recording
 // v0.2.108: Initial release
@@ -66,6 +67,7 @@ public:
     void saveKeys() override {}  // keep() does it
     bool isReserved(const QString &id, const QKeySequence &key) const override;
     QString messageTitle() const override;
+    QString fullName(const Action &action) const override;
     bool isSameKey(const QKeySequence &a, const QKeySequence &b) const override;
     bool mayShareKey(const QString &a, const QString &b) const override;
     bool hasOneKey(const QString &id) const override;

@@ -32,6 +32,7 @@
 #include "settings/scaled_style.h"
 #include "shared/sections_window/c_search_field.h"
 #include "shared/sections_window/c_window_look.h"
+#include "shared/sections_window/pages/c_reassign_question.h"
 #include "shared/sections_window/pages/c_shortcuts_window.h"
 
 #include <QAction>
@@ -54,9 +55,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_edit_macros.cpp 0.2.110
+// test_edit_macros.cpp 0.2.111
 
 // --- Version history ----------------------------------------------------
+// v0.2.111: The first of two keys can be taken from a command
 // v0.2.110: The keys in the list, and the places of the parts
 // v0.2.109: The texts of searches and replacements
 // v0.2.108: Initial release
@@ -94,6 +96,7 @@ private slots:
     void choicesStandAboveTheName();
     void theListShowsTheKeys();
     void aMacroHasOneKey();
+    void theFirstKeyOfTwoIsTakenFromACommand();
     void aLongNameEndsInDots();
     void thePartsStandInLine();
 
@@ -746,6 +749,35 @@ void TestEditMacros::aMacroHasOneKey()
     QCOMPARE(keys("1"), QList<QKeySequence>{QKeySequence("Ctrl+Alt+F10")});
     commands().setKeys({{"File/Save", {QKeySequence("Ctrl+S"), QKeySequence("F9")}}});
     QCOMPARE(commands().keys("File/Save").size(), 2);
+}
+
+void TestEditMacros::theFirstKeyOfTwoIsTakenFromACommand()
+{
+    const QList<QKeySequence> before = commands().keys("File/Save");
+    QCOMPARE(before, QList<QKeySequence>{QKeySequence("Ctrl+S")});
+    QString question;
+    QPushButton *ask = rowButton(1);
+    QTimer::singleShot(0, m_edit.get(), [this, &question] {
+        QWidget *asks = QApplication::activeModalWidget();
+        QTest::keyClick(asks, Qt::Key_S, Qt::ControlModifier);
+        QTest::keyClick(asks, Qt::Key_1);
+        QTimer::singleShot(0, m_edit.get(), [&question] {
+            auto *box = qobject_cast<CReassignQuestion *>(QApplication::activeModalWidget());
+            QVERIFY(box != nullptr);
+            question = box->text();
+            box->accept();
+        });
+        for (QPushButton *button : asks->findChildren<QPushButton *>()) {
+            if (button->text() == "OK")
+                button->click();
+        }
+    });
+    ask->click();
+    QCOMPARE(question, QString("Ctrl+S has already been assigned to \"File > Save\"!\nAre you sure you want to re-assign it to \"First\"?"));
+    QCOMPARE(commands().keys("File/Save"), before);  // it counts at Apply
+    m_edit->applyButton()->click();
+    QVERIFY(commands().keys("File/Save").isEmpty());
+    QCOMPARE(keys("1"), QList<QKeySequence>{QKeySequence("Ctrl+S, 1")});
 }
 
 void TestEditMacros::aLongNameEndsInDots()

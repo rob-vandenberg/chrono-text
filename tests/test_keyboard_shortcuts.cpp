@@ -23,6 +23,7 @@
 #include "main_window.h"
 #include "menu_table.h"
 #include "shared/sections_window/pages/c_keyboard_shortcuts_section.h"
+#include "shared/sections_window/pages/c_reassign_question.h"
 
 #include <ScintillaEditBase.h>
 #include <Scintilla.h>
@@ -39,9 +40,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_keyboard_shortcuts.cpp 0.2.106
+// test_keyboard_shortcuts.cpp 0.2.111
 
 // --- Version history ----------------------------------------------------
+// v0.2.111: The question about a key in use is a window of its own
 // v0.2.106: The menu Macro
 // v0.2.103: The window that asks for the key has OK
 // v0.2.97: The title of the messages
@@ -84,6 +86,16 @@ struct Seen {
 void answerNextBox(QObject *context, Seen &seen, int press, Qt::KeyboardModifiers modifiers = Qt::NoModifier, const QString &button = QString())
 {
     QTimer::singleShot(0, context, [&seen, press, modifiers, button] {
+        if (auto *question = qobject_cast<CReassignQuestion *>(QApplication::activeModalWidget()); question != nullptr) {
+            seen = {question->windowTitle(), question->text(), {}, {}, {}};
+            for (QPushButton *each : question->findChildren<QPushButton *>()) {
+                if (each->isDefault())
+                    seen.defaultButton = each->text();
+                if (each->text() == button)
+                    QTimer::singleShot(0, each, &QPushButton::click);
+            }
+            return;
+        }
         auto *box = qobject_cast<CMessageBox *>(QApplication::activeModalWidget());
         QVERIFY(box != nullptr);
         seen = {box->windowTitle(), box->text(), box->informativeText(),
@@ -316,8 +328,7 @@ void TestKeyboardShortcuts::aKeyInUseIsReassignedOnlyWhenAsked()
     answerNextBox(this, seen, 0, {}, "Cancel");
     m_section->assign(saveCopy, key("Ctrl+D"));
     QCOMPARE(seen.title, QString("Keyboard Shortcuts"));
-    QCOMPARE(seen.text, QString("This key has already been assigned"));
-    QCOMPARE(seen.more, QString("Ctrl+D is assigned to \"Duplicate the selection or the line\". Reassign it to \"Save a Copy As...\"?"));
+    QCOMPARE(seen.text, QString("This key has already been assigned to \"Duplicate the selection or the line\"!\nAre you sure you want to re-assign it to \"File > Save a Copy As...\"?"));
     QCOMPARE(seen.defaultButton, QString("Cancel"));
     QVERIFY(!m_section->hasChanges());
     answerNextBox(this, seen, 0, {}, "OK");
@@ -327,7 +338,7 @@ void TestKeyboardShortcuts::aKeyInUseIsReassignedOnlyWhenAsked()
     // The same key of the keyboard, which Qt reports by the character it gives with Shift.
     answerNextBox(this, seen, 0, {}, "Cancel");
     m_section->assign(saveCopy, key("Ctrl+Shift+}"));
-    QCOMPARE(seen.text, QString("This key has already been assigned"));
+    QVERIFY2(seen.text.startsWith("This key has already been assigned to"), qPrintable(seen.text));
 }
 
 void TestKeyboardShortcuts::aReservedKeyIsRefused_data()

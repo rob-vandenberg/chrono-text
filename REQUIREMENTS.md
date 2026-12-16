@@ -479,7 +479,7 @@ to 4), and the owner's decisions.
    1. The commands of the group "Settings windows" work only in Preferences, Keyboard Shortcuts and the Theme Editor, a change at once in each that is open. Those of the UI scaling work in
       Preferences, in Keyboard Shortcuts (kept at once there, as in the main window) and in the main window,
       all others only in the main window: a key may stand in both. Two commands of the same window never share a key. A key in use there, in whichever section, is given
-      to another command only after the question "This key has already been assigned"; Cancel is its default.
+      to another command only after the question of 8.9.
    2. Reserved: keys that type text, and Alt with the underlined letter of a menu. For the group "Settings windows" and the
       UI scaling: the keys those windows and their fields need (Esc, Enter, Tab, Space, the arrows, Home, End, Del and Backspace, also with
       Shift, Ctrl or Alt; F4; what edits a text field, such as Ctrl+C) and keys that type text. Such a key given to the
@@ -491,13 +491,20 @@ to 4), and the owner's decisions.
       all pages is default, the same on every page and while searching.
    6. + opens the window "Press the new key". It shows the keys as they are pressed: one key, or two in a row; a third starts again as the first. OK is always needed. Esc
       and Cancel change nothing, so Esc is never assigned. Enter is a key itself as the very first press; once a key stands there it means OK. The window says what is in
-      the way of the keys. OK is grey for a reserved key, for a key the command has already, for two keys of which the first is the key of a command, and for one key that
-      is the first of other shortcuts (it names three of them, and how many more there are). With a key that another command has, OK works and the question of 8.1 follows.
+      the way of the keys. OK is grey for a reserved key and for a key the command has already. With any other key that is in use, OK works and the question of 8.9 follows: also when
+      the first of two keys is the key of a command, and when one key is the first of other shortcuts (the window names three of them, and how many more there are).
    7. Two keys in a row, such as Ctrl+K, Ctrl+T, are a shortcut for every command in this window; never more than two. The rules of a single key count for the first one;
       the second can be any key but Esc. No default shortcut has two keys. A key is never a shortcut itself and the first key of another one in the same window.
    8. After the first key the status bar of the main window says "Ctrl+K was pressed. Waiting for the second key...", without a time limit. The next key does nothing
       else and types nothing. When the two are no shortcut, the status bar says "Ctrl+K, Ctrl+Z is no shortcut" for 5 seconds. Esc, a click, another window or another tab
       ends the waiting. A key that is held down counts once. Two keys work wherever a single shortcut of the command does. A key that starts no shortcut never waits.
+   9. A key that is in use is given away after one question, in every window that asks for a key. It is wide, has the orange warning triangle, and names every action that loses its key, a
+      command with its menu. OK takes the keys away there; Cancel, its default, changes nothing. It counts when the window behind it is applied.
+      1. The same key: "This key has already been assigned to "File > Print..."!" and on the next line "Are you sure you want to re-assign it to "Temp"?".
+      2. Another key, because the first of two is in use or one key starts a single shortcut: the same, with that key in place of "This key".
+      3. More shortcuts that start with the key: "Multiple keys that start with Ctrl+M have been assigned to", each action with its key on a line of its own, and "Are you sure you want to re-assign
+         Ctrl+M to ...?". A list of more than ten lines scrolls.
+      4. A name that doesn't fit behind the words stands on a line of its own.
 9. A search field stands at the top left of the window, above the sidebar and as wide as it, always visible. The page of
    a section, and "Nothing found", start level with its top. While
    empty it shows a grey magnifying glass and "Search..." inside it.

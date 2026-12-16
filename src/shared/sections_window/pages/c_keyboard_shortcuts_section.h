@@ -33,9 +33,10 @@ class CSettingsWindow;
 class QPushButton;
 
 // --- Version ------------------------------------------------------------
-// c_keyboard_shortcuts_section.h 0.2.110
+// c_keyboard_shortcuts_section.h 0.2.111
 
 // --- Version history ----------------------------------------------------
+// v0.2.111: One question for a key that is in use; the name of an action in it
 // v0.2.110: An action can have one key only
 // v0.2.109: Restore Defaults restores the shortcuts of all pages
 // v0.2.106: Actions without a page
@@ -108,6 +109,8 @@ public:
     virtual void write(QSettings &) const {}
     // Above its messages, in the language in use: the name of the window with the shortcuts. Empty in a program with the section of that name.
     virtual QString messageTitle() const { return {}; }
+    // The name of the action where it stands alone, such as in a question.
+    virtual QString fullName(const Action &action) const { return action.name; }
     virtual void load(const QSettings &) {}
 };
 
@@ -189,9 +192,9 @@ private:
     QList<CShortcutProgram::Action> ownActions() const;
     QList<CShortcutProgram::Action> hiddenActions() const;
     CShortcutProgram::Keys inUse() const;
-    // Takes the key out of `changes`, or out of use there, for every other action it would be ambiguous with, each after
-    // a question; false when the user keeps it.
-    static bool takeFromOthers(CShortcutProgram &program, const CShortcutProgram::Action &action, const QKeySequence &key,
+    // Takes every key that would be ambiguous with the new one out of `changes`, or out of use there, after one question;
+    // false when the user keeps them.
+    static bool takeFromOwners(CShortcutProgram &program, const CShortcutProgram::Action &action, const QKeySequence &key,
                                CShortcutProgram::Keys &changes, QWidget *parent);
     void use(const CShortcutProgram::Keys &keys);
     void remove(const QString &id, int index);

@@ -25,6 +25,7 @@
 #include "shared/sections_window/c_search_field.h"
 #include "shared/sections_window/c_settings_window.h"
 #include "shared/sections_window/pages/c_general_section.h"
+#include "shared/sections_window/pages/c_reassign_question.h"
 #include "shared/sections_window/pages/c_keyboard_shortcuts_section.h"
 #include "shared/sections_window/pages/c_shortcuts_window.h"
 
@@ -49,9 +50,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_settings_keys.cpp 0.2.109
+// test_settings_keys.cpp 0.2.111
 
 // --- Version history ----------------------------------------------------
+// v0.2.111: The question about a key in use is a window of its own
 // v0.2.109: Restore Defaults restores the shortcuts of all pages
 // v0.2.106: The menu Macro
 // v0.2.103: A reserved key is refused in the window that asks for it
@@ -98,6 +100,15 @@ QKeySequence key(const char *text)
 void answerNextBox(QObject *context, const QString &button, QString &seen)
 {
     QTimer::singleShot(0, context, [&seen, button] {
+        if (auto *question = qobject_cast<CReassignQuestion *>(QApplication::activeModalWidget()); question != nullptr) {
+            seen = question->text();
+            for (QPushButton *each : question->findChildren<QPushButton *>()) {
+                if (each->text() == button)
+                    each->click();
+            }
+            QVERIFY(!question->isVisible());
+            return;
+        }
         auto *box = qobject_cast<CMessageBox *>(QApplication::activeModalWidget());
         QVERIFY(box != nullptr);
         seen = box->informativeText().isEmpty() ? box->text() : box->informativeText();
@@ -326,7 +337,7 @@ void TestSettingsKeys::aKeyOfAnotherSubSectionIsAskedForAndShownAsLost()
     QString seen;
     answerNextBox(this, "Cancel", seen);
     shortcuts("File")->assign(save, key("Ctrl+Z"));
-    QCOMPARE(seen, QString("Ctrl+Z is assigned to \"Undo\". Reassign it to \"Save\"?"));
+    QCOMPARE(seen, QString("This key has already been assigned to \"Edit > Undo\"!\nAre you sure you want to re-assign it to \"File > Save\"?"));
     QVERIFY(!keysWindow()->hasChanges());
     answerNextBox(this, "OK", seen);
     shortcuts("File")->assign(save, key("Ctrl+Z"));
@@ -404,7 +415,7 @@ void TestSettingsKeys::twoCommandsOfTheSettingsWindowShareNoKey()
     QString seen;
     answerNextBox(this, "OK", seen);
     shortcuts("Settings")->assign(toNext, key("F3"));
-    QCOMPARE(seen, QString("F3 is assigned to \"Search settings\". Reassign it to \"Next section\"?"));
+    QCOMPARE(seen, QString("This key has already been assigned to \"Search settings\"!\nAre you sure you want to re-assign it to \"Next section\"?"));
     QCOMPARE(shortcuts("Settings")->shownKeys(toSearch), QStringList({"Ctrl+F"}));
 }
 
@@ -815,10 +826,10 @@ void TestSettingsKeys::theScalingKeysAreKeysOfBothWindows()
     QString seen;
     answerNextBox(this, "Cancel", seen);
     shortcuts("Settings")->assign(toNext, key("Ctrl+Alt+0"));
-    QCOMPARE(seen, QString("Ctrl+Alt+0 is assigned to \"Back to 100%\". Reassign it to \"Next section\"?"));
+    QCOMPARE(seen, QString("This key has already been assigned to \"Back to 100%\"!\nAre you sure you want to re-assign it to \"Next section\"?"));
     answerNextBox(this, "Cancel", seen);
     shortcuts("Other")->assign("UI scaling/Larger", key("F3"));
-    QCOMPARE(seen, QString("F3 is assigned to \"Find Next\". Reassign it to \"Larger\"?"));
+    QCOMPARE(seen, QString("This key has already been assigned to\n\"Search > Find Next\"\n\"Search settings\"!\nAre you sure you want to re-assign it to \"Larger\"?"));
     answerNextBox(this, "OK", seen);
     shortcuts("Settings")->assign(toNext, key("Ctrl+Alt+0"));
     QVERIFY(shortcuts("Other")->shownKeys("UI scaling/Back to 100%").isEmpty());

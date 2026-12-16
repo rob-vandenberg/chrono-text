@@ -135,37 +135,18 @@
 <context>
     <name>CKeyQuestion</name>
     <message>
-        <location filename="../src/shared/sections_window/pages/c_key_question.cpp" line="+53"/>
+        <location filename="../src/shared/sections_window/pages/c_key_question.cpp" line="+54"/>
         <source>Keyboard shortcuts</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+0"/>
-        <source>This key has already been assigned</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location line="+3"/>
-        <source>%1 is assigned to &quot;%2&quot;. Reassign it to &quot;%3&quot;?</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>%1 is assigned to &quot;%2&quot;. Take it away there, and give %3 to &quot;%4&quot;?</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location line="+21"/>
+        <location line="+20"/>
+        <location line="+6"/>
         <source>%1 is already used by %2.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+1"/>
-        <source>%1 is already used by %2. No second key can follow it.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location line="+2"/>
+        <location line="-4"/>
         <source>%1 is already a key of this command.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -175,25 +156,20 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+2"/>
-        <source>%1 is already used by %2, so no second key can follow it.</source>
+        <location line="+8"/>
+        <source>%1 is the first key of %2.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location line="-1"/>
         <source>%1 and %2 more</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>%1 is the first key of %2. Press a second key.</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
     <name>CKeyboardShortcutsSection</name>
     <message>
-        <location filename="../src/shared/sections_window/pages/c_keyboard_shortcuts_section.cpp" line="+432"/>
+        <location filename="../src/shared/sections_window/pages/c_keyboard_shortcuts_section.cpp" line="+433"/>
         <source>Keyboard shortcuts</source>
         <translation type="unfinished"></translation>
     </message>
@@ -208,7 +184,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+194"/>
+        <location line="+204"/>
         <source>no key</source>
         <translation type="unfinished"></translation>
     </message>
@@ -381,6 +357,54 @@
     <message>
         <location line="+1"/>
         <source>Kelvin</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>CReassignQuestion</name>
+    <message>
+        <location filename="../src/shared/sections_window/pages/c_reassign_question.cpp" line="+89"/>
+        <source>Are you sure you want to re-assign it to %1?</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+13"/>
+        <source>This key has already been assigned to %1!</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>%1 has already been assigned to %2!</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Multiple keys that start with %1 have been assigned to</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>This key has already been assigned to</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>%1 has already been assigned to</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Are you sure you want to re-assign %1 to %2?</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+15"/>
+        <source>OK</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Cancel</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -13200,7 +13224,7 @@ Keep this file in editor?</source>
 <context>
     <name>chrono_text::KeyboardCommands</name>
     <message>
-        <location filename="../src/keyboard_commands.cpp" line="+174"/>
+        <location filename="../src/keyboard_commands.cpp" line="+175"/>
         <source>Search settings</source>
         <translation type="unfinished"></translation>
     </message>
@@ -13767,7 +13791,7 @@ Keep this file in editor?</source>
 <context>
     <name>chrono_text::SaveMacroWindow</name>
     <message>
-        <location filename="../src/macros/save_macro_window.cpp" line="+54"/>
+        <location filename="../src/macros/save_macro_window.cpp" line="+55"/>
         <source>Save Macro</source>
         <translation type="unfinished"></translation>
     </message>
@@ -13778,7 +13802,7 @@ Keep this file in editor?</source>
     </message>
     <message>
         <location line="+1"/>
-        <source>&amp;Keys:</source>
+        <source>&amp;Key:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
