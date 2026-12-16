@@ -30,7 +30,6 @@
 #include <QFileDialog>
 #include <QFileInfo>
 #include <QKeyEvent>
-#include <QMenu>
 #include <QPushButton>
 #include <QScrollArea>
 #include <QSettings>
@@ -39,9 +38,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// c_settings_window.cpp 0.2.104
+// c_settings_window.cpp 0.2.105
 
 // --- Version history ----------------------------------------------------
+// v0.2.105: Import opens the window for a file at once; a program can add something to that window
 // v0.2.104: Import can have a menu, with ready-made settings
 // v0.2.97: Other windows can have files of their own; unsaved changes can be settled without closing the window
 // v0.2.96: A window with other settings can be made of it
@@ -88,7 +88,12 @@ CSettingsWindow::CSettingsWindow(const QString &programName, QSettings *settings
 {
     m_dialogs.chooseImport = [this](QWidget *owner, const QString &folder) {
         const FileTexts texts = fileTexts();
-        return QFileDialog::getOpenFileName(owner, texts.importTitle, folder, withAllFiles(texts.importFilter), nullptr, QFileDialog::DontUseNativeDialog);
+        QFileDialog dialog(owner, texts.importTitle, folder, withAllFiles(texts.importFilter));
+        dialog.setOption(QFileDialog::DontUseNativeDialog);
+        dialog.setFileMode(QFileDialog::ExistingFile);
+        if (m_setUpImport)
+            m_setUpImport(dialog);
+        return dialog.exec() == QDialog::Accepted ? dialog.selectedFiles().value(0) : QString();
     };
     m_dialogs.chooseExport = [this](QWidget *owner, const QString &proposed) {
         const FileTexts texts = fileTexts();
@@ -284,11 +289,7 @@ void CSettingsWindow::importSettings()
     if (path.isEmpty())
         return;
     keepFolder(m_settings, QFileInfo(path).absolutePath());
-    import(m_reader(path));
-}
-
-void CSettingsWindow::import(const CImportedSettings &given)
-{
+    const CImportedSettings given = m_reader(path);
     const QString title = fileTexts().importTitle;
     if (!given.refusal.isEmpty()) {
         tell(title, given.refusal);
@@ -297,19 +298,6 @@ void CSettingsWindow::import(const CImportedSettings &given)
     if (given.isCancelled || (m_mayImport && !m_mayImport()))
         return;
     note(title, use(given));
-}
-
-void CSettingsWindow::addReadyMade(const ReadyMade &readyMade)
-{
-    if (m_fromFile == nullptr) {
-        auto *menu = new QMenu(m_import);
-        m_import->setMenu(menu);
-        disconnect(m_import, &QPushButton::clicked, this, &CSettingsWindow::importSettings);  // a click opens the menu now
-        m_fromFile = menu->addAction(QString(), this, &CSettingsWindow::importSettings);
-    }
-    QAction *action = m_import->menu()->addAction(QString(), this, [this, settings = readyMade.settings] { import(settings()); });
-    m_readyMade.emplace_back(action, readyMade.name);
-    showTexts();
 }
 
 CImportedSettings CSettingsWindow::readOwnFile(const QString &path) const
@@ -468,10 +456,6 @@ void CSettingsWindow::showTexts()
     m_restoreDefaults->setText(tr("Restore Defaults"));
     m_import->setText(tr("Import..."));
     m_export->setText(tr("Export..."));
-    if (m_fromFile != nullptr)
-        m_fromFile->setText(tr("From a File..."));
-    for (const auto &[action, name] : m_readyMade)
-        action->setText(name());
     const FileTexts texts = fileTexts();
     m_import->setToolTip(texts.importTip);
     m_export->setToolTip(texts.exportTip);

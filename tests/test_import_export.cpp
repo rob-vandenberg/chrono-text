@@ -57,6 +57,7 @@
 #include <QFile>
 #include <QFileInfo>
 #include <QLabel>
+#include <QFileDialog>
 #include <QListWidget>
 #include <QPushButton>
 #include <QSettings>
@@ -69,9 +70,10 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// test_import_export.cpp 0.2.104
+// test_import_export.cpp 0.2.105
 
 // --- Version history ----------------------------------------------------
+// v0.2.105: The two tick boxes of an import of shortcuts
 // v0.2.104: Import in Keyboard Shortcuts has a menu
 // v0.2.97: Initial release
 
@@ -102,6 +104,9 @@ private slots:
     void newKeysOfAnotherProgram();
     void keysThatAreLeftOut();
     void aDamagedShortcutsFile();
+    void theTickBoxes();
+    void withoutOverwriting();
+    void cancelAfterClear();
 
 private:
     using Step = std::function<void(QWidget *window)>;
@@ -117,15 +122,8 @@ private:
     Step press(const QString &button);
     void exportAll();
     // Chooses the files in File › Import... and imports what is ticked then.
-    void importAll(const QStringList &files, const std::vector<Step> &more = {});
-    // From a File... in the menu of Import, where it has one.
-    static void importFile(CSettingsWindow *window)
-    {
-        if (QMenu *menu = window->importButton()->menu(); menu != nullptr)
-            menu->actions().first()->trigger();
-        else
-            window->importButton()->click();
-    }
+    void importAll(const QStringList &files, const std::vector<Step> &more = {}, ImportChoices choices = {});
+    static void importFile(CSettingsWindow *window) { window->importButton()->click(); }
     QString importShortcuts(const QByteArray &elements);
     QString shown(const QString &id) const { return KeyboardCommands::keysText(keys(id)); }
     QList<QKeySequence> keys(const QString &id) const { return m_window->keyboardCommands().keys(id); }
@@ -265,12 +263,15 @@ void TestImportExport::exportAll()
            [this] { m_window->actionFor(Command::Export)->trigger(); });
 }
 
-void TestImportExport::importAll(const QStringList &files, const std::vector<Step> &more)
+void TestImportExport::importAll(const QStringList &files, const std::vector<Step> &more, ImportChoices choices)
 {
     QStringList paths;
     for (const QString &file : files)
         paths << (QDir::isAbsolutePath(file) ? file : at(file));
-    m_preferences->importAndExport().setFileChooser([paths](QWidget *, const QString &) { return paths; });
+    m_preferences->importAndExport().setFileChooser([paths, choices](QWidget *, const QString &, ImportChoices &given) {
+        given = choices;
+        return paths;
+    });
     std::vector<Step> steps{[](QWidget *window) {
         auto *importing = qobject_cast<ImportWindow *>(window);
         QVERIFY(importing != nullptr);
@@ -330,48 +331,50 @@ void TestImportExport::theShortcutsFile()
     QCOMPARE(all["Custom texts"].toArray().size(), 4);
     QCOMPARE(all["Custom texts"].toArray().last().toObject(), QJsonObject({{"Keys", QJsonArray{"Ctrl+Alt+K"}}, {"Text", "Kind regards"}}));
 
-    // It is shown at once; Discard puts it back, Apply keeps it. What the file doesn't have becomes the default.
+    // It is shown at once; Discard puts it back, Apply keeps it. A command that the file doesn't have stays as it is.
     window->closeWithoutAsking();
     QTRY_VERIFY(m_preferences->shortcutsWindow() == nullptr);
     setKeys(save, {key("F10")});
     setKeys("File/Open...", {key("Ctrl+O")});
-    setKeys("File/New", {key("F11")});
+    setKeys("File/New", {key("Ctrl+Alt+F11")});
     m_window->customTexts()->setAll({{"other", "Something else"}});
     m_window->keyboardCommands().saveKeys();
     m_preferences->openShortcuts();
     window = m_preferences->shortcutsWindow();
     window->setFileDialogs({[this](QWidget *, const QString &) { return at("a.json"); }, {}});
-    importFile(window);
+    during({press("OK")}, [window] { importFile(window); });
+    QCOMPARE(m_messages.last(), QString("Shortcuts taken over: 6."));
     QCOMPARE(shown(save), QString("F9 Ctrl+Alt+F9"));
     QCOMPARE(shown("File/Open..."), QString());
-    QCOMPARE(shown("File/New"), QString("Ctrl+N"));
-    QCOMPARE(m_window->customTexts()->all().size(), 4);
+    QCOMPARE(shown("File/New"), QString("Ctrl+Alt+F11"));
+    QCOMPARE(m_window->customTexts()->all().size(), 5);
     QVERIFY(window->applyButton()->isEnabled());
     during({press("Discard")}, [window] { window->cancelButton()->click(); });
     QCOMPARE(shown(save), QString("F10"));
-    QCOMPARE(shown("File/New"), QString("F11"));
+    QCOMPARE(shown("File/New"), QString("Ctrl+Alt+F11"));
     QCOMPARE(m_window->customTexts()->all(), QList<CustomText>({{"other", "Something else"}}));
     QTRY_VERIFY(m_preferences->shortcutsWindow() == nullptr);
     m_preferences->openShortcuts();
     window = m_preferences->shortcutsWindow();
     window->setFileDialogs({[this](QWidget *, const QString &) { return at("a.json"); }, {}});
-    importFile(window);
+    during({press("OK")}, [window] { importFile(window); });
     window->okButton()->click();
     start();
     QCOMPARE(shown(save), QString("F9 Ctrl+Alt+F9"));
     const QList<CustomText> texts = m_window->customTexts()->all();
     QCOMPARE(texts.last().text, QString("Kind regards"));
     QCOMPARE(shown("Custom text/" + texts.last().id), QString("Ctrl+Alt+K"));
-    QCOMPARE(texts.first().id, QString("warning"));  // one of the three it starts with stays that one
+    QCOMPARE(texts.first().text, QString("Something else"));
+    QCOMPARE(texts.at(1).id, QString("warning"));  // one of the three it starts with stays that one
     // Something unknown is skipped and counted.
     write("marked.json", "\xEF\xBB\xBF" + text);  // as an editor can save it
-    importAll({"marked.json"});
+    importAll({"marked.json"}, {press("OK")});
     QCOMPARE(shown(save), QString("F9 Ctrl+Alt+F9"));
     QJsonObject newer = all;
     newer["Shortcuts"] = QJsonObject{{"File/Save", QJsonArray{"F9"}}, {"File/Something new", QJsonArray{"F3"}}, {"File/New", 3}};
     write("b.json", QJsonDocument(newer).toJson());
     importAll({"b.json"}, {press("OK")});
-    QCOMPARE(m_messages.last(), QString("Skipped shortcuts: 2. This version of Chrono Text doesn't know them, or their key isn't allowed."));
+    QCOMPARE(m_messages.last(), QString("Shortcuts taken over: 5.\n\nSkipped shortcuts: 2. This version of Chrono Text doesn't know them, or their key isn't allowed."));
     QCOMPARE(shown(save), QString("F9"));
 }
 
@@ -383,7 +386,7 @@ void TestImportExport::exportDeleteImport()
     m_window->textStyler()->readThemesAgain();
     // Every setting of 0.2.96 that differs from the default, with its own shortcuts and custom text.
     write("old.json", read(QStringLiteral(TEST_FOLDER "/export_of_0.2.96.json")));
-    importAll({"old.json"});
+    importAll({"old.json"}, {press("OK")}, {.overwrites = true, .clears = true});
     setKeys("Text area/LINEDELETE", {key("Ctrl+Alt+F5")});
     m_window->customTexts()->set({"mine", "Two\nlines"});
     setKeys("Custom text/mine", {key("Ctrl+Alt+K"), key("Ctrl+Alt+F6")});
@@ -402,7 +405,7 @@ void TestImportExport::exportDeleteImport()
     QStringList paths;
     for (const QString &file : files)
         paths << "out/" + file;
-    importAll(paths);
+    importAll(paths, {press("OK")}, {.overwrites = true, .clears = true});
     start();  // all of it was kept
     QVERIFY(QDir(at("out")).removeRecursively() && QDir().mkpath(at("out")));
     exportAll();
@@ -430,7 +433,10 @@ void TestImportExport::aFileOfTheVersionBefore()
     QVERIFY(old.open(QIODevice::ReadOnly));
     const QVariantMap given = QJsonDocument::fromJson(old.readAll()).object()["settings"].toObject().toVariantMap();
     QVERIFY(given.size() > 600);
-    m_preferences->importAndExport().setFileChooser([&file](QWidget *, const QString &) { return QStringList(file); });
+    m_preferences->importAndExport().setFileChooser([&file](QWidget *, const QString &, ImportChoices &choices) {
+        choices.clears = true;
+        return QStringList(file);
+    });
     during({[](QWidget *window) {
                auto *importing = qobject_cast<ImportWindow *>(window);
                QStringList names;
@@ -442,7 +448,8 @@ void TestImportExport::aFileOfTheVersionBefore()
                QCOMPARE(names, QStringList({"Settings", "Keyboard shortcuts", "Theme \"My own\"", "Theme \"Default\""}));
                QVERIFY(importing->problems() == nullptr);
                importing->importButton()->click();
-           }},
+           },
+            press("OK")},
            [this] { m_window->actionFor(Command::Import)->trigger(); });
     start();
     CPassingSettings now;
@@ -451,7 +458,16 @@ void TestImportExport::aFileOfTheVersionBefore()
     const CImportedSettings settings = m_preferences->window()->inUse();
     for (auto each = settings.values.begin(); each != settings.values.end(); ++each)
         now.settings().setValue(each.key(), each.value());
+    // The program gives a text of the file its own name; nothing on screen shows it.
+    const QString textName = now.settings().value("custom-texts/1/id").toString();
+    QVERIFY(!textName.isEmpty());
     for (auto each = given.begin(); each != given.end(); ++each) {
+        if (each.key() == "custom-texts/1/id")
+            continue;
+        if (each.key() == "keyboard-shortcuts/Custom%20text%2Fone") {
+            QCOMPARE(now.settings().value(KeyboardCommands::settingsKey(KeyboardCommands::customTextCommand(textName))).toString(), each.value().toString());
+            continue;
+        }
         const bool isList = each.value().typeId() == QMetaType::QVariantList;
         QVERIFY2(isList ? now.settings().value(each.key()).toStringList() == each.value().toStringList()
                         : now.settings().value(each.key()).toString() == each.value().toString(), qPrintable(each.key()));
@@ -473,10 +489,11 @@ void TestImportExport::aFileOfTheVersionBeforeInTheWindows()
     QVERIFY(QFile::exists(at(configuration + "themes/My own.xml")));
     m_preferences->openShortcuts();
     m_preferences->shortcutsWindow()->setFileDialogs(dialogs);
-    importFile(m_preferences->shortcutsWindow());
+    during({press("OK")}, [this] { importFile(m_preferences->shortcutsWindow()); });
     QCOMPARE(shown("File/New"), QString("Ctrl+Alt+Shift+F9"));
     QCOMPARE(shown("Edit/Redo"), QString());
-    QCOMPARE(m_window->customTexts()->all(), QList<CustomText>({{"one", "Best regards"}}));
+    QCOMPARE(m_window->customTexts()->all().last().text, QString("Best regards"));
+    QCOMPARE(m_window->customTexts()->all().size(), 4);
     m_preferences->shortcutsWindow()->okButton()->click();
 }
 
@@ -601,7 +618,7 @@ void TestImportExport::whatCantBeImported()
     QStringList files;
     for (const char *each : {"text.json", "mail.json", ".xml", "gone.json", "odd.txt"})
         files << at(each);
-    m_preferences->importAndExport().setFileChooser([files](QWidget *, const QString &) { return files; });
+    m_preferences->importAndExport().setFileChooser([files](QWidget *, const QString &, ImportChoices &) { return files; });
     during({[](QWidget *window) {
                auto *importing = qobject_cast<ImportWindow *>(window);
                QCOMPARE(importing->ticks().size(), 1U);
@@ -632,7 +649,7 @@ void TestImportExport::theNewestOfTwo()
     file("b.json", "2026-12-16T13:00:00+00:00", 120);
     file("c.json", "no date", 130);
     const QStringList files{at("a.json"), at("b.json"), at("c.json")};
-    m_preferences->importAndExport().setFileChooser([&files](QWidget *, const QString &) { return files; });
+    m_preferences->importAndExport().setFileChooser([&files](QWidget *, const QString &, ImportChoices &) { return files; });
     during({[](QWidget *window) {
                auto *importing = qobject_cast<ImportWindow *>(window);
                const auto ticked = [importing] {
@@ -663,7 +680,7 @@ void TestImportExport::unsavedChangesAreAskedAbout()
     auto *page = qobject_cast<CKeyboardShortcutsSection *>(m_preferences->shortcutsWindow()->section(0));
     page->assign(save, key("F9"));
     const QStringList files{at("out/" + today("settings")), at("out/" + today("shortcuts"))};
-    m_preferences->importAndExport().setFileChooser([&files](QWidget *, const QString &) { return files; });
+    m_preferences->importAndExport().setFileChooser([&files](QWidget *, const QString &, ImportChoices &) { return files; });
     during({[](QWidget *window) {
                auto *importing = qobject_cast<ImportWindow *>(window);
                importing->importButton()->click();
@@ -674,8 +691,8 @@ void TestImportExport::unsavedChangesAreAskedAbout()
            [this] { m_window->actionFor(Command::Import)->trigger(); });
     QCOMPARE(m_messages.last(), QString("Save the changes you made in Settings?"));
     QCOMPARE(m_appearance->scale(), larger);
-    importAll({"out/" + today("settings"), "out/" + today("shortcuts")}, {press("Discard"), press("Save")});
-    QCOMPARE(m_messages.last(), QString("Save the changes you made in Keyboard Shortcuts?"));
+    importAll({"out/" + today("settings"), "out/" + today("shortcuts")}, {press("Discard"), press("Save"), press("OK")}, {.overwrites = true, .clears = true});
+    QCOMPARE(m_messages.at(m_messages.size() - 2), QString("Save the changes you made in Keyboard Shortcuts?"));
     // Both windows are still open and show what came in, with nothing to save.
     QCOMPARE(m_appearance->scale(), 100);
     QCOMPARE(page->shownKeys(save), QStringList("Ctrl+S"));
@@ -724,7 +741,8 @@ void TestImportExport::newKeysOfAnotherProgram()
         "<ScintillaKeys><ScintKey ScintID=\"2338\" menuCmdID=\"0\" Ctrl=\"yes\" Alt=\"no\" Shift=\"no\" Key=\"46\">"
         "<NextKey Ctrl=\"no\" Alt=\"yes\" Shift=\"no\" Key=\"46\"/></ScintKey>"
         "<ScintKey ScintID=\"2336\" menuCmdID=\"0\" Ctrl=\"yes\" Alt=\"yes\" Shift=\"no\" Key=\"46\"/></ScintillaKeys>");
-    QCOMPARE(message, QString("Shortcuts taken over: 8.\n\nAlso not taken over:\nCommands that Chrono Text doesn't have: 1.\nCommands of plugins: 1.\nOwn commands: 2.\nMacros: 1."));
+    QCOMPARE(message, QString("Shortcuts taken over: 8.\n\nAlso not taken over:\nCommands that Chrono Text doesn't have: 1.\nCommands of plugins: 1.\nOwn commands: 2.\nMacros: 1.\n\n"
+                              "Lost their key:\nFile › New: Ctrl+N\nFile › Open...: Ctrl+O\nText area › Delete to the start of the next word: Ctrl+Del"));
     QCOMPARE(shown(save), QString("F9"));
     QCOMPARE(shown("File/New"), QString("Ctrl+O"));
     QCOMPARE(shown("File/Open..."), QString("Ctrl+N"));
@@ -751,14 +769,15 @@ void TestImportExport::keysThatAreLeftOut()
         "<Shortcut id=\"41003\" Ctrl=\"no\" Alt=\"no\" Shift=\"yes\" Key=\"65\"/>"  // Close: types text
         "<Shortcut id=\"41007\" Ctrl=\"no\" Alt=\"no\" Shift=\"no\" Key=\"255\"/>"  // Save All: a key nobody knows
         "</InternalCommands>");
-    QVERIFY(message.startsWith("Shortcuts taken over: 0.\n\nNot taken over:\n"));
-    QStringList lines = message.split('\n').mid(3);
+    QVERIFY(message.startsWith("Shortcuts taken over: 2.\n\nNot taken over:\n"));
+    QVERIFY(message.endsWith("\n\nLost their key:\nFile › Save: Ctrl+S\nText area › Duplicate the selection or the line: Ctrl+D"));
+    QStringList lines = message.section("\n\n", 1, 1).split('\n').mid(1);
     lines.sort();
-    QCOMPARE(lines, QStringList({"File › Close: Shift+A is reserved", "File › New: Ctrl+S is already used by File › Save", "File › Open...: Alt+F is reserved",
-                                 "File › Save All: its key isn't known to Chrono Text",
-                                 "File › Save: Ctrl+D is already used by Text area › Duplicate the selection or the line"}));
-    QCOMPARE(shown(save), QString("Ctrl+S"));
-    QCOMPARE(shown("File/New"), QString("Ctrl+N"));
+    QCOMPARE(lines, QStringList({"File › Close: Shift+A is reserved", "File › Open...: Alt+F is reserved", "File › Save All: its key isn't known to Chrono Text"}));
+    // The file wins over the command that had the key.
+    QCOMPARE(shown(save), QString("Ctrl+D"));
+    QCOMPARE(shown("Text area/SELECTIONDUPLICATE"), QString());
+    QCOMPARE(shown("File/New"), QString("Ctrl+S"));
     QCOMPARE(shown("File/Open..."), QString("Ctrl+O"));
     QCOMPARE(shown("File/Close"), QString("Ctrl+W"));
     // A long list is cut.
@@ -789,6 +808,118 @@ void TestImportExport::aDamagedShortcutsFile()
     QVERIFY(window->hasChanges());
     during({press("Discard")}, [window] { window->cancelButton()->click(); });
     QCOMPARE(shown(save), QString("Ctrl+S"));
+}
+
+// In both windows for a file, and each time as at first.
+void TestImportExport::theTickBoxes()
+{
+    const Step look = [](QWidget *window) {
+        auto *dialog = qobject_cast<QFileDialog *>(window);
+        QVERIFY(dialog != nullptr);
+        auto *overwrite = dialog->findChild<QCheckBox *>("overwriteKeys");
+        auto *clear = dialog->findChild<QCheckBox *>("clearShortcuts");
+        QVERIFY(overwrite != nullptr && clear != nullptr);
+        QCOMPARE(overwrite->text(), QString("Overwrite existing keys"));
+        QCOMPARE(clear->text(), QString("Clear existing shortcuts before import"));
+        const QWidget *types = dialog->findChild<QWidget *>("fileTypeCombo");
+        QVERIFY(types->geometry().bottom() < overwrite->y() && overwrite->geometry().bottom() < clear->y());
+        QVERIFY(overwrite->isChecked() && overwrite->isEnabled() && !clear->isChecked());
+        overwrite->click();
+        clear->click();
+        QVERIFY(overwrite->isChecked() && !overwrite->isEnabled());
+        clear->click();
+        QVERIFY(!overwrite->isChecked() && overwrite->isEnabled());
+        dialog->reject();
+    };
+    for (int time = 0; time < 2; ++time)
+        during({look}, [this] { m_window->actionFor(Command::Import)->trigger(); });
+    m_preferences->openShortcuts();
+    during({look}, [this] { importFile(m_preferences->shortcutsWindow()); });
+    // Preferences has no shortcuts.
+    m_preferences->open();
+    during({[](QWidget *window) {
+               auto *dialog = qobject_cast<QFileDialog *>(window);
+               QVERIFY(dialog != nullptr && dialog->findChild<QCheckBox *>("overwriteKeys") == nullptr);
+               dialog->reject();
+           }},
+           [this] { m_preferences->window()->importButton()->click(); });
+}
+
+const QByteArray ours = R"({"Application": {"Name": "Chrono Text"},
+    "Shortcuts": {"File/Save": ["Ctrl+N", "F9"], "File/Open...": [], "Edit/Undo": ["Ctrl+K,Ctrl+U"]},
+    "Custom texts": [{"Text": "Kind regards", "Keys": ["Ctrl+Alt+K", "Ctrl+D"]}, {"Text": "Mine", "Keys": ["F10"]}]})";
+
+void TestImportExport::withoutOverwriting()
+{
+    m_window->customTexts()->set({"mine", "Mine"});
+    write("ours.json", ours);
+    importAll({"ours.json"}, {press("OK")}, {.overwrites = false, .clears = false});
+    QCOMPARE(m_messages.last(), QString("Shortcuts taken over: 3.\n\nNot taken over:\n"
+                                        "Edit › Undo: Ctrl+K is already used by Edit › Comment/Uncomment › Single Line Comment\n"
+                                        "File › Save: Ctrl+N is already used by File › New\n"
+                                        "Custom › Kind regards: Ctrl+D is already used by Text area › Duplicate the selection or the line"));
+    QCOMPARE(shown(save), QString("Ctrl+S F9"));
+    QCOMPARE(shown("File/Open..."), QString("Ctrl+O"));
+    QCOMPARE(shown("File/New"), QString("Ctrl+N"));
+    QCOMPARE(m_window->customTexts()->all().size(), 5);  // "Mine" isn't doubled
+    QCOMPARE(shown("Custom text/mine"), QString("F10"));
+    QCOMPARE(shown("Custom text/" + m_window->customTexts()->all().last().id), QString("Ctrl+Alt+K"));
+    importAll({"ours.json"}, {press("OK")});
+    QCOMPARE(m_messages.last(), QString("Shortcuts taken over: 5.\n\nLost their key:\n"
+                                        "File › New: Ctrl+N\n"
+                                        "Edit › Comment/Uncomment › Single Line Comment: Ctrl+K\n"
+                                        "Text area › Duplicate the selection or the line: Ctrl+D"));
+    QCOMPARE(shown(save), QString("Ctrl+N F9"));
+    QCOMPARE(shown("File/New"), QString());
+    QCOMPARE(shown("File/Open..."), QString());
+    QCOMPARE(shown("Edit/Undo"), QString("Ctrl+K,Ctrl+U"));
+    QCOMPARE(shown("Edit/Comment/Uncomment/Single Line Comment"), QString());  // it has the first of the two
+    QCOMPARE(shown("Text area/SELECTIONDUPLICATE"), QString());
+    QCOMPARE(m_window->customTexts()->all().size(), 5);
+}
+
+// Clear is a change in the window as well: Cancel brings everything back, and OK keeps exactly what the file has.
+void TestImportExport::cancelAfterClear()
+{
+    m_window->customTexts()->set({"own", "Own"});
+    setKeys("File/New", {key("Ctrl+Alt+F11")});
+    m_window->keyboardCommands().saveKeys();
+    write("ours.json", ours);
+    const Step choose = [this](QWidget *window) {
+        auto *dialog = qobject_cast<QFileDialog *>(window);
+        QVERIFY(dialog != nullptr);
+        dialog->findChild<QCheckBox *>("clearShortcuts")->click();
+        dialog->setDirectory(m_folder->path());
+        dialog->findChild<QLineEdit *>("fileNameEdit")->setText(at("ours.json"));
+        static_cast<QDialog *>(dialog)->accept();
+    };
+    const auto isFromFile = [this] {
+        QStringList texts;
+        for (const CustomText &each : m_window->customTexts()->all())
+            texts << each.text;
+        QCOMPARE(texts, QStringList({"Kind regards", "Mine"}));
+        QCOMPARE(shown("File/New"), QString());  // its default is a key of the file
+        QCOMPARE(shown("File/Close"), QString("Ctrl+W"));
+        QCOMPARE(shown(save), QString("Ctrl+N F9"));
+    };
+    setKeys("File/Close", {key("F12")});
+    m_window->keyboardCommands().saveKeys();
+    m_preferences->openShortcuts();
+    during({choose, press("OK")}, [this] { importFile(m_preferences->shortcutsWindow()); });
+    isFromFile();
+    // Compared with the defaults: New had another key of the user, and Open... has none by the choice of the file.
+    QVERIFY(m_messages.last().contains("\nFile › New: Ctrl+N\n"));
+    QVERIFY(!m_messages.last().contains("Ctrl+Alt+F11") && !m_messages.last().contains("F12") && !m_messages.last().contains("Open..."));
+    during({press("Discard")}, [this] { m_preferences->shortcutsWindow()->cancelButton()->click(); });
+    QCOMPARE(shown("File/New"), QString("Ctrl+Alt+F11"));
+    QCOMPARE(shown("File/Close"), QString("F12"));
+    QCOMPARE(m_window->customTexts()->all().last().text, QString("Own"));
+    QTRY_VERIFY(m_preferences->shortcutsWindow() == nullptr);
+    m_preferences->openShortcuts();
+    during({choose, press("OK")}, [this] { importFile(m_preferences->shortcutsWindow()); });
+    m_preferences->shortcutsWindow()->okButton()->click();
+    start();
+    isFromFile();
 }
 
 int main(int argc, char *argv[])

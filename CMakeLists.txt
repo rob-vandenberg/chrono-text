@@ -1,10 +1,11 @@
 cmake_minimum_required(VERSION 3.16)
-project(chrono-text VERSION 0.2.104 LANGUAGES CXX)
+project(chrono-text VERSION 0.2.105 LANGUAGES CXX)
 
 # --- Version ------------------------------------------------------------
-# CMakeLists.txt 0.2.104
+# CMakeLists.txt 0.2.105
 
 # --- Version history ----------------------------------------------------
+# v0.2.105: The choices of an import of shortcuts
 # v0.2.104: The shortcuts of another editor, test_vs_code_shortcuts
 # v0.2.103: Shortcuts of two keys in a row, test_key_pairs and test_theme_editor_parts
 # v0.2.102: The search field and the list of sections are one
@@ -394,7 +395,9 @@ add_library(chrono_text_core STATIC
     src/import_export/imported_file.cpp
     src/import_export/imported_shortcuts.cpp
     src/import_export/import_and_export.cpp
+    src/import_export/import_choices.cpp
     src/import_export/import_window.cpp
+    src/import_export/merged_keys.cpp
     src/import_export/keybinding_keys.cpp
     src/import_export/keybindings_file.cpp
     src/import_export/part_tick.cpp

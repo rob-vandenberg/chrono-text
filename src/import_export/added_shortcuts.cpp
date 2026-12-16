@@ -19,8 +19,8 @@
 
 #include "import_export/command_numbers.h"
 #include "import_export/imported_shortcuts.h"
+#include "import_export/merged_keys.h"
 #include "keyboard_commands.h"
-#include "shared/sections_window/pages/c_key_question.h"
 
 #include <QCoreApplication>
 #include <QHash>
@@ -32,9 +32,10 @@
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// added_shortcuts.cpp 0.2.104
+// added_shortcuts.cpp 0.2.105
 
 // --- Version history ----------------------------------------------------
+// v0.2.105: Its keys win, or come in only when they are free
 // v0.2.104: What every import of shortcuts does stands in imported_shortcuts
 // v0.2.103: A key that starts two keys in a row of another command is used already
 // v0.2.97: Initial release
@@ -126,83 +127,35 @@ int countElements(QXmlStreamReader &xml)
     return count;
 }
 
-// A command that gets other keys.
-struct Change {
-    QString id;
-    QList<QKeySequence> fresh;  // from the file
-    QList<QKeySequence> rest;   // default keys that the file leaves
-    QList<QKeySequence> order;  // of all of them: the menu shows the first
-    bool hasUnknown = false;
-    QList<QKeySequence> accepted;
-};
-
 QString text(const char *sentence)
 {
     return QCoreApplication::translate("Import", sentence);
 }
 
-// What the commands get when the whole file is in use.
-class Adding
+// The commands of the file. `missing` becomes the number of those that Chrono Text doesn't have.
+std::vector<merged_keys::Change> changesOf(const AddedShortcuts &added, const KeyboardCommands &keyboard, const QHash<QString, QString> &names, int &missing)
 {
-public:
-    Adding(const AddedShortcuts &added, const KeyboardCommands &commands);
-
-    CImportedSettings result() const;
-
-private:
-    struct Owner {
-        QString id;
-        QKeySequence key;
+    std::vector<merged_keys::Change> changes;
+    const auto change = [&changes](const QString &id) -> merged_keys::Change & {
+        const auto found = std::find_if(changes.begin(), changes.end(), [&id](const merged_keys::Change &each) { return each.id == id; });
+        if (found != changes.end())
+            return *found;
+        changes.push_back({id, {}, {}, {}, {}});
+        return changes.back();
     };
-    void collect(const AddedShortcuts &added);
-    Change &change(const QString &id);
-    void settle();
-    // Gives the changed commands their keys; false when one gets none of its new ones, and stays as it is.
-    bool give();
-    // The other command that has the key; empty when none has.
-    QString ownerOf(const QString &id, const QKeySequence &key) const;
-    QString name(const QString &id) const { return m_names.value(id); }
-    QString line(const QString &id, const QString &reason) const { return QStringLiteral("%1: %2").arg(name(id), reason); }
-    QString note() const;
-
-    const AddedShortcuts &m_added;
-    const KeyboardCommands &m_commands;
-    QHash<QString, QString> m_names;
-    std::vector<Change> m_changes;
-    std::vector<Owner> m_owners;
-    QStringList m_unchanged;  // why a command stays as it is
-    QStringList m_refused;    // why a command gets some of its keys only
-    int m_missing = 0;        // commands that Chrono Text doesn't have
-};
-
-Adding::Adding(const AddedShortcuts &added, const KeyboardCommands &commands)
-    : m_added(added)
-    , m_commands(commands)
-    , m_names(imported_shortcuts::names(commands))
-{
-    collect(added);
-    settle();
-}
-
-Change &Adding::change(const QString &id)
-{
-    const auto found = std::find_if(m_changes.begin(), m_changes.end(), [&id](const Change &each) { return each.id == id; });
-    if (found != m_changes.end())
-        return *found;
-    m_changes.push_back({id, {}, {}, {}, false, {}});
-    return m_changes.back();
-}
-
-void Adding::collect(const AddedShortcuts &added)
-{
+    const auto tellUnknown = [&names](merged_keys::Change &changed, const AddedShortcuts::Key &key) {
+        if (!key.isKnown && changed.reasons.isEmpty())
+            changed.reasons.append(QStringLiteral("%1: %2").arg(names.value(changed.id), text(QT_TRANSLATE_NOOP("Import", "its key isn't known to Chrono Text"))));
+    };
+    using Change = merged_keys::Change;
     // The keys of a menu item by their place: one the file doesn't name is the default one.
     std::vector<std::pair<QString, std::map<int, AddedShortcuts::Key>>> items;
-    QList<int> missing;
+    QList<int> commands;
     for (const AddedShortcuts::MenuKey &each : added.menuKeys) {
         const QString id = command_numbers::ofMenuItem(each.command);
-        if (!m_names.contains(id)) {
-            if (!missing.contains(each.command))
-                missing.append(each.command);
+        if (!names.contains(id)) {
+            if (!commands.contains(each.command))
+                commands.append(each.command);
             continue;
         }
         auto item = std::find_if(items.begin(), items.end(), [&id](const auto &one) { return one.first == id; });
@@ -210,10 +163,10 @@ void Adding::collect(const AddedShortcuts &added)
             item = items.insert(items.end(), {id, {}});
         item->second[each.place] = each.key;
     }
-    m_missing = static_cast<int>(missing.size());
+    missing = static_cast<int>(commands.size());
     for (const auto &[id, keys] : items) {
         Change &changed = change(id);
-        const QList<QKeySequence> defaults = m_commands.defaultKeys(id);
+        const QList<QKeySequence> defaults = keyboard.defaultKeys(id);
         std::map<int, QKeySequence> order;
         for (int place = 0; place < defaults.size(); ++place) {
             if (keys.contains(place))
@@ -226,15 +179,15 @@ void Adding::collect(const AddedShortcuts &added)
                 changed.fresh.append(*key.key);
                 order[place] = *key.key;
             }
-            changed.hasUnknown |= !key.isKnown;
+            tellUnknown(changed, key);
         }
         for (const auto &[place, key] : order)
             changed.order.append(key);
     }
     for (const AddedShortcuts::TextAreaKeys &each : added.textAreaKeys) {
         const QString id = each.menuItem != 0 ? command_numbers::ofMenuItem(each.menuItem) : command_numbers::ofTextArea(each.command);
-        if (!m_names.contains(id)) {
-            ++m_missing;
+        if (!names.contains(id)) {
+            ++missing;
             continue;
         }
         Change &changed = change(id);
@@ -244,94 +197,10 @@ void Adding::collect(const AddedShortcuts &added)
                 changed.fresh.append(*key.key);
                 changed.order.append(*key.key);
             }
-            changed.hasUnknown |= !key.isKnown;
+            tellUnknown(changed, key);
         }
     }
-}
-
-void Adding::settle()
-{
-    // A command that stays as it is keeps its keys, and those can be in the way of another: so once more, until every command has its own.
-    while (!give()) { }
-}
-
-bool Adding::give()
-{
-    m_owners.clear();
-    m_refused.clear();
-    for (const CShortcutProgram::Action &action : m_commands.actions()) {
-        if (std::any_of(m_changes.cbegin(), m_changes.cend(), [&action](const Change &each) { return each.id == action.id; }))
-            continue;
-        for (const QKeySequence &key : m_commands.keys(action.id))
-            m_owners.push_back({action.id, key});
-    }
-    for (auto each = m_changes.begin(); each != m_changes.end(); ++each) {
-        each->accepted.clear();
-        QStringList reasons;
-        if (each->hasUnknown)
-            reasons.append(line(each->id, text(QT_TRANSLATE_NOOP("Import", "its key isn't known to Chrono Text"))));
-        for (const QKeySequence &key : std::as_const(each->fresh)) {
-            const QString shown = CKeyQuestion::text(key);
-            if (m_commands.isReserved(each->id, key) || key[0].key() == Qt::Key_Escape) {
-                reasons.append(line(each->id, text(QT_TRANSLATE_NOOP("Import", "%1 is reserved")).arg(shown)));
-            } else if (const QString owner = ownerOf(each->id, key); !owner.isEmpty()) {
-                if (owner != each->id)
-                    reasons.append(line(each->id, text(QT_TRANSLATE_NOOP("Import", "%1 is already used by %2")).arg(shown, name(owner))));
-            } else {
-                each->accepted.append(key);
-                m_owners.push_back({each->id, key});
-            }
-        }
-        if (each->accepted.isEmpty() && !reasons.isEmpty()) {
-            m_unchanged += reasons;
-            m_changes.erase(each);
-            return false;
-        }
-        m_refused += reasons;
-    }
-    // The default keys that are left, where nothing else has them.
-    for (Change &each : m_changes) {
-        for (const QKeySequence &key : std::as_const(each.rest)) {
-            if (!ownerOf(each.id, key).isEmpty())
-                continue;
-            each.accepted.append(key);
-            m_owners.push_back({each.id, key});
-        }
-        std::stable_sort(each.accepted.begin(), each.accepted.end(),
-                         [&each](const QKeySequence &a, const QKeySequence &b) { return each.order.indexOf(a) < each.order.indexOf(b); });
-    }
-    return true;
-}
-
-QString Adding::ownerOf(const QString &id, const QKeySequence &key) const
-{
-    const auto found = std::find_if(m_owners.cbegin(), m_owners.cend(), [&](const Owner &each) {
-        return m_commands.isInTheWay(each.key, key) && (each.id == id || !m_commands.mayShareKey(each.id, id));
-    });
-    return found == m_owners.cend() ? QString() : found->id;
-}
-
-QString Adding::note() const
-{
-    QStringList others;
-    for (const auto &[count, sentence] : {std::pair(m_missing, QT_TRANSLATE_NOOP("Import", "Commands that Chrono Text doesn't have: %1.")),
-                                          std::pair(m_added.plugins, QT_TRANSLATE_NOOP("Import", "Commands of plugins: %1.")),
-                                          std::pair(m_added.ownCommands, QT_TRANSLATE_NOOP("Import", "Own commands: %1.")),
-                                          std::pair(m_added.macros, QT_TRANSLATE_NOOP("Import", "Macros: %1."))}) {
-        if (count > 0)
-            others.append(text(sentence).arg(count));
-    }
-    return imported_shortcuts::note(static_cast<qsizetype>(m_changes.size()), m_unchanged + m_refused, others);
-}
-
-CImportedSettings Adding::result() const
-{
-    CShortcutProgram::Keys keys;
-    for (const Change &each : m_changes)
-        keys.insert(each.id, each.accepted);
-    CImportedSettings imported = imported_shortcuts::withKeys(m_commands, keys);
-    imported.notes.append(note());
-    return imported;
+    return changes;
 }
 
 } // namespace
@@ -367,9 +236,24 @@ std::optional<AddedShortcuts> readAddedShortcuts(const QByteArray &bytes)
     return hasPart && !xml.hasError() ? std::optional(added) : std::nullopt;
 }
 
-CImportedSettings withAdded(const AddedShortcuts &added, const KeyboardCommands &commands)
+CImportedSettings withAdded(const AddedShortcuts &added, const KeyboardCommands &commands, ImportChoices choices)
 {
-    return Adding(added, commands).result();
+    const QHash<QString, QString> names = imported_shortcuts::names(commands);
+    int missing = 0;
+    const std::vector<merged_keys::Change> changes = changesOf(added, commands, names, missing);
+    const CShortcutProgram::Keys base = merged_keys::inUse(commands);
+    const merged_keys::Result merged = choices.overwrites ? merged_keys::overwriting(commands, base, changes, names) : merged_keys::adding(commands, base, changes, names);
+    QStringList others;
+    for (const auto &[count, sentence] : {std::pair(missing, QT_TRANSLATE_NOOP("Import", "Commands that Chrono Text doesn't have: %1.")),
+                                          std::pair(added.plugins, QT_TRANSLATE_NOOP("Import", "Commands of plugins: %1.")),
+                                          std::pair(added.ownCommands, QT_TRANSLATE_NOOP("Import", "Own commands: %1.")),
+                                          std::pair(added.macros, QT_TRANSLATE_NOOP("Import", "Macros: %1."))}) {
+        if (count > 0)
+            others.append(text(sentence).arg(count));
+    }
+    CImportedSettings imported = imported_shortcuts::withKeys(commands, merged.keys);
+    imported.notes.append(imported_shortcuts::note({merged.taken, merged.left, others, merged_keys::lost(commands, base, merged.keys, names)}));
+    return imported;
 }
 
 } // namespace chrono_text

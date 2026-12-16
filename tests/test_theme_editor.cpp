@@ -18,9 +18,10 @@
 #include "theme_editor_fixture.h"
 
 // --- Version ------------------------------------------------------------
-// test_theme_editor.cpp 0.2.103
+// test_theme_editor.cpp 0.2.105
 
 // --- Version history ----------------------------------------------------
+// v0.2.105: One color for the margin of the signs to fold
 // v0.2.103: Its parts and files stand in test_theme_editor_parts.cpp
 // v0.2.102: Tab goes from the search field to the dropdown of the themes
 // v0.2.101: A tick box for every color
@@ -65,6 +66,7 @@ private slots:
     void bracesAndMarksShowAtOnce();
     void everyColorHasABox();
     void aColorThatIsOffShowsWhatIsThere();
+    void theMarginOfTheSignsToFoldHasOneColor();
     void theColorWindow();
     void aTypedSizeCountsWhenItIsComplete();
     void aFontThatIsMissing();
@@ -460,6 +462,38 @@ void TestThemeEditor::aColorThatIsOffShowsWhatIsThere()
     QVERIFY(!page()->backgroundColor()->isOn());
     page()->backgroundColor()->box()->click();
     QCOMPARE(*page()->backgroundColor()->button()->shown(), own);
+}
+
+void TestThemeEditor::theMarginOfTheSignsToFoldHasOneColor()
+{
+    const auto saved = [this] {
+        window()->applyButton()->click();
+        return *text_themes::load("stylers.xml").global("Fold margin");
+    };
+    window()->showLanguage({});
+    choose("Margin of the signs to fold");
+    ColorChoice *background = page()->backgroundColor();
+    QVERIFY(background->isVisibleTo(page()) && !page()->textColor()->isVisibleTo(page()));
+    QVERIFY(background->isOn());
+    // This theme has two colors: they stay, also when the box is switched off and on.
+    QCOMPARE(*background->button()->shown(), QColor(0xE9, 0xE9, 0xE9));
+    background->box()->click();
+    QCOMPARE(*background->button()->shown(), QColor(Qt::white));  // what is behind it
+    ThemeStyle style = saved();
+    QVERIFY(!style.foreground && !style.background);
+    reopen();
+    window()->showLanguage({});
+    choose("Margin of the signs to fold");
+    QVERIFY(!page()->backgroundColor()->isOn());
+    page()->backgroundColor()->box()->click();
+    style = saved();
+    QCOMPARE(*style.foreground, QColor(Qt::white));
+    QCOMPARE(*style.background, QColor(0xE9, 0xE9, 0xE9));
+    // Another color is for both.
+    choose(page()->backgroundColor(), Qt::red);
+    style = saved();
+    QCOMPARE(*style.foreground, QColor(Qt::red));
+    QCOMPARE(*style.background, QColor(Qt::red));
 }
 
 void TestThemeEditor::theColorWindow()

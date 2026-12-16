@@ -17,15 +17,15 @@
 
 #pragma once
 
-#include "shared/sections_window/c_settings_file.h"
 #include "shared/sections_window/pages/c_keyboard_shortcuts_section.h"
 
 #include <QString>
 
 // --- Version ------------------------------------------------------------
-// ready_made_shortcuts.h 0.2.104
+// ready_made_shortcuts.h 0.2.105
 
 // --- Version history ----------------------------------------------------
+// v0.2.105: Reached only by an import
 // v0.2.104: Initial release
 
 namespace chrono_text {
@@ -38,9 +38,9 @@ namespace ready_made_shortcuts {
 
 // The keys of every command when the set is in use.
 CShortcutProgram::Keys keys(const KeyboardCommands &commands);
+// Whether the other editor uses the key for something, also for what Chrono Text doesn't have.
+bool isUsed(const KeyboardCommands &commands, const QKeySequence &key);
 bool isInUse(const KeyboardCommands &commands);
-// The set as the values that the commands load.
-CImportedSettings values(const KeyboardCommands &commands);
 // Our command by the name that the other program gives it; empty when there is none.
 QString commandOf(const QString &name);
 

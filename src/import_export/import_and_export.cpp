@@ -37,9 +37,10 @@
 #include <optional>
 
 // --- Version ------------------------------------------------------------
-// import_and_export.cpp 0.2.104
+// import_and_export.cpp 0.2.105
 
 // --- Version history ----------------------------------------------------
+// v0.2.105: The choices of an import of shortcuts
 // v0.2.104: A file can ask a question before it is imported
 // v0.2.97: Initial release
 
@@ -66,9 +67,13 @@ ImportAndExport::ImportAndExport(QSettings &settings, KeyboardCommands &commands
     , m_commands(commands)
     , m_styler(styler)
     , m_windows(std::move(windows))
-    , m_chooseFiles([](QWidget *parent, const QString &folder) {
+    , m_chooseFiles([](QWidget *parent, const QString &folder, ImportChoices &choices) {
         const QString filter = text(QT_TRANSLATE_NOOP("Import", "Files of Export (*.json *.xml)")) + QStringLiteral(";;") + text(QT_TRANSLATE_NOOP("Import", "All files (*)"));
-        return QFileDialog::getOpenFileNames(parent, text(QT_TRANSLATE_NOOP("Import", "Import")), folder, filter, nullptr, QFileDialog::DontUseNativeDialog);
+        QFileDialog dialog(parent, text(QT_TRANSLATE_NOOP("Import", "Import")), folder, filter);
+        dialog.setOption(QFileDialog::DontUseNativeDialog);
+        dialog.setFileMode(QFileDialog::ExistingFiles);
+        addImportChoices(dialog, choices);
+        return dialog.exec() == QDialog::Accepted ? dialog.selectedFiles() : QStringList();
     })
 {
 }
@@ -122,7 +127,8 @@ void ImportAndExport::openExport(const QString &title, const QString &sentence, 
 
 void ImportAndExport::importFiles(QWidget *parent)
 {
-    const QStringList paths = m_chooseFiles(parent, CSettingsWindow::lastFolder(&m_settings));
+    ImportChoices choices;
+    const QStringList paths = m_chooseFiles(parent, CSettingsWindow::lastFolder(&m_settings), choices);
     if (paths.isEmpty())
         return;
     CSettingsWindow::keepFolder(&m_settings, QFileInfo(paths.first()).absolutePath());
@@ -130,19 +136,19 @@ void ImportAndExport::importFiles(QWidget *parent)
     for (const QString &path : paths)
         files.push_back(findParts(path, m_commands));
     ImportWindow window(std::move(files), parent);
-    window.setImporter([this, &window](const std::vector<const ImportedPart *> &parts) {
+    window.setImporter([this, &window, choices](const std::vector<const ImportedPart *> &parts) {
         if (!m_windows.settle())
             return false;
         // After the changes are settled: the question is about the shortcuts in use.
-        if (!std::all_of(parts.begin(), parts.end(), [&window](const ImportedPart *part) { return !part->ask || part->ask(&window); }))
+        if (!std::all_of(parts.begin(), parts.end(), [&window, choices](const ImportedPart *part) { return !part->ask || part->ask(choices, &window); }))
             return false;
-        import(parts, &window);
+        import(parts, choices, &window);
         return true;
     });
     window.exec();
 }
 
-void ImportAndExport::import(const std::vector<const ImportedPart *> &parts, QWidget *parent)
+void ImportAndExport::import(const std::vector<const ImportedPart *> &parts, ImportChoices choices, QWidget *parent)
 {
     QStringList failed;
     QStringList notes;
@@ -160,9 +166,9 @@ void ImportAndExport::import(const std::vector<const ImportedPart *> &parts, QWi
         m_styler.readThemesAgain();
     for (const ImportedPart *part : parts) {
         if (part->kind == ImportedPart::Kind::Settings)
-            notes += keep(m_windows.settings, *part, text(QT_TRANSLATE_NOOP("Import", "Settings")), failed);
+            notes += keep(m_windows.settings, *part, choices, text(QT_TRANSLATE_NOOP("Import", "Settings")), failed);
         else if (part->kind == ImportedPart::Kind::Shortcuts)
-            notes += keep(m_windows.shortcuts, *part, text(QT_TRANSLATE_NOOP("Import", "Keyboard shortcuts")), failed);
+            notes += keep(m_windows.shortcuts, *part, choices, text(QT_TRANSLATE_NOOP("Import", "Keyboard shortcuts")), failed);
     }
     if (!failed.isEmpty())
         notes.prepend(text(QT_TRANSLATE_NOOP("Import", "Not imported:")) + QLatin1Char('\n') + failed.join(QLatin1Char('\n')));
@@ -170,14 +176,14 @@ void ImportAndExport::import(const std::vector<const ImportedPart *> &parts, QWi
         tell(parent, failed.isEmpty() ? CMessageBox::Information : CMessageBox::Critical, text(QT_TRANSLATE_NOOP("Import", "Import")), notes.join(QStringLiteral("\n\n")));
 }
 
-QStringList ImportAndExport::keep(const WithWindow &with, const ImportedPart &part, const QString &name, QStringList &failed)
+QStringList ImportAndExport::keep(const WithWindow &with, const ImportedPart &part, ImportChoices choices, const QString &name, QStringList &failed)
 {
     QStringList notes;
     bool isKept = m_settings.isWritable();
     if (isKept) {
         with([&](CSettingsWindow &window) {
             const CImportedSettings before = window.inUse();
-            notes = window.use(part.content());
+            notes = window.use(part.kind == ImportedPart::Kind::Shortcuts ? shortcutsOf(part, m_commands, choices) : part.content(choices));
             window.apply();
             m_settings.sync();
             isKept = m_settings.status() == QSettings::NoError;

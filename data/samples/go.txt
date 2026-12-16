@@ -15,6 +15,7 @@ func (garden Garden) Total() int {
 	return sum
 }
 func main() {
-	garden := Garden{Name: `Back garden`, Birds: []int{3, 5, 1200}}
+	robins := 1200
+	garden := Garden{Name: `Back garden`, Birds: []int{3, 5, robins}}
 	fmt.Println("Seen:", garden.Total(), 'x', nil)
 }

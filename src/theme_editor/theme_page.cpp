@@ -42,9 +42,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// theme_page.cpp 0.2.101
+// theme_page.cpp 0.2.105
 
 // --- Version history ----------------------------------------------------
+// v0.2.105: One color for the margin of the signs to fold
 // v0.2.101: A tick box for every color; a color that is off shows what is there without it
 // v0.2.100: The sample gets the look of Settings too
 // v0.2.99: The parts that only our themes have
@@ -102,6 +103,21 @@ const TextTheme &everyStyle()
 {
     static const TextTheme theme = text_themes::read(text_themes::shippedFile(text_themes::lightDefault)).value_or(TextTheme());
     return theme;
+}
+
+// This margin has two backgrounds in the theme file, drawn dot by dot. The user chooses one color for both.
+bool isFoldMargin(const ThemePart &part)
+{
+    return part.language.isEmpty() && part.name == QLatin1String("Fold margin");
+}
+
+constexpr int bothColors = part_colors::Text | part_colors::Background;
+
+// The one that is shown: of two different ones the background, unless only the other is in use.
+std::optional<QColor> foldMarginColor(const ThemeStyle &style)
+{
+    const bool usesOther = !style.background && style.foreground;
+    return usesOther || !style.writtenBackground ? style.writtenForeground : style.writtenBackground;
 }
 
 QString asNormalText()
@@ -196,6 +212,15 @@ void ThemePage::followColors(ColorChoice *text, ColorChoice *background)
         });
     });
     connect(background, &ColorChoice::changed, this, [this, background] {
+        if (isFoldMargin(m_part)) {
+            change([background](ThemeStyle &changed) {
+                // Two different colors stay until the user chooses another one.
+                if (!changed.writtenForeground || !changed.writtenBackground || background->color() != foldMarginColor(changed))
+                    changed.writtenForeground = changed.writtenBackground = background->color();
+                changed.countedColours = background->isOn() ? changed.countedColours | bothColors : changed.countedColours & ~bothColors;
+            });
+            return;
+        }
         change([background](ThemeStyle &changed) {
             changed.writtenBackground = background->color();
             changed.countedColours = background->isOn() ? changed.countedColours | 2 : changed.countedColours & ~2;
@@ -401,9 +426,10 @@ void ThemePage::showColors(const ThemeStyle &style, bool isUsable, bool canBeSam
     const AllStyles &all = m_edited.allStyles();
     const auto show = [&](std::initializer_list<ColorChoice *> choices, part_colors::Kind kind, bool isSame) {
         const bool isText = kind == part_colors::Text;
-        const std::optional<QColor> &written = isText ? style.writtenForeground : style.writtenBackground;
+        const bool isBoth = !isText && isFoldMargin(m_part);
+        const std::optional<QColor> written = isBoth ? foldMarginColor(style) : isText ? style.writtenForeground : style.writtenBackground;
         const bool isLeftOut = isText && m_part == selectedText() && !m_edited.hasSelectionColor();
-        const bool isOn = written.has_value() && (style.countedColours & kind) != 0 && !isLeftOut;
+        const bool isOn = written.has_value() && (style.countedColours & (isBoth ? bothColors : kind)) != 0 && !isLeftOut;
         std::optional<QColor> without = inUse == nullptr || isOn || isLeftOut ? std::nullopt : isText ? inUse->foreground : inUse->background;
         if (!without && isUsable)
             without = colorWithout(theme, m_part, kind);
@@ -455,7 +481,7 @@ void ThemePage::showRows(const ThemeStyle &style)
     const own_parts::Part *ours = m_part.language.isEmpty() ? own_parts::find(m_part.name) : nullptr;
     const bool isThere = m_edited.isDamaged() || m_edited.style(m_part) != nullptr;
     const auto can = [&](std::optional<QColor> ThemeStyle::*written) { return isThere && ((rows->*written).has_value() || (usual != nullptr && (usual->*written).has_value())); };
-    setShown(m_foreground, (ours != nullptr || can(&ThemeStyle::writtenForeground)) && !isSign);
+    setShown(m_foreground, (ours != nullptr || can(&ThemeStyle::writtenForeground)) && !isSign && !isFoldMargin(m_part));
     setShown(m_background, (ours != nullptr ? ours->hasBackground : can(&ThemeStyle::writtenBackground)) && !isSign);
     setShown(m_edge, isSign);
     setShown(m_inside, isSign);

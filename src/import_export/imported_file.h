@@ -17,6 +17,7 @@
 
 #pragma once
 
+#include "import_export/import_choices.h"
 #include "shared/sections_window/c_settings_file.h"
 
 #include <QByteArray>
@@ -29,9 +30,10 @@
 class QWidget;
 
 // --- Version ------------------------------------------------------------
-// imported_file.h 0.2.104
+// imported_file.h 0.2.105
 
 // --- Version history ----------------------------------------------------
+// v0.2.105: The choices of an import of shortcuts
 // v0.2.104: The shortcuts of another editor, which can ask a question first
 // v0.2.97: Initial release
 
@@ -46,9 +48,10 @@ struct ImportedPart {
     QString path;
     QDateTime created;  // not valid when the file doesn't say it
     // Of the settings and the shortcuts: what to load. Asked when it is used, because shortcuts depend on those in use then.
-    std::function<CImportedSettings()> content;
+    // The choices count for shortcuts only.
+    std::function<CImportedSettings(ImportChoices choices)> content;
     // Asks the user what `content` needs to know, when it needs something; false when cancelled.
-    std::function<bool(QWidget *parent)> ask;
+    std::function<bool(ImportChoices choices, QWidget *parent)> ask;
     // Of a theme: the file it gets in the folder of the user's themes, and its text.
     QString theme;
     QByteArray text;
@@ -70,6 +73,8 @@ ImportedFile findParts(const QString &path, const KeyboardCommands &commands);
 // What Import in Preferences and in Keyboard Shortcuts takes out of a file; the themes of a file of an older version go with the settings. For any other
 // file: what it holds, and where that can be imported.
 CImportedSettings readForPreferences(const QString &path, const KeyboardCommands &commands);
-CImportedSettings readForShortcuts(const QString &path, const KeyboardCommands &commands, QWidget *parent);
+CImportedSettings readForShortcuts(const QString &path, KeyboardCommands &commands, ImportChoices choices, QWidget *parent);
+// The content of a part with shortcuts. The commands have the default shortcuts and custom texts afterwards when the choices say so.
+CImportedSettings shortcutsOf(const ImportedPart &part, KeyboardCommands &commands, ImportChoices choices);
 
 } // namespace chrono_text

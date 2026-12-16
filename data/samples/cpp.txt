@@ -7,7 +7,7 @@ class Score {
 public:
     char sign = '+';
     int add(int points) {
-        if (points < 0 || m_total + points > 2500)
+        if (points < 0 || m_total + points > m_most)
             return -1;  // too many points‸
         m_total += points;
         return m_total;
@@ -16,5 +16,6 @@ public:
     const char *raw = R"(C:\games)";
 
 private:
+    int m_most = 2500;
     int m_total = 0;
 };

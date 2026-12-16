@@ -35,9 +35,10 @@
 #include <tuple>
 
 // --- Version ------------------------------------------------------------
-// keyboard_commands.cpp 0.2.103
+// keyboard_commands.cpp 0.2.105
 
 // --- Version history ----------------------------------------------------
+// v0.2.105: Reads keys from a text
 // v0.2.103: Shortcuts of two keys in a row
 // v0.2.97: Says how keys and custom texts are named in settings; its messages have the name of the window
 // v0.2.96: The keys of the Settings window work in the window Keyboard Shortcuts too
@@ -373,6 +374,11 @@ QString KeyboardCommands::keysText(const QList<QKeySequence> &keys)
     for (const QKeySequence &key : keys)
         texts.append(CKeyPairs::isPair(key) ? oneText(key[0]) + QLatin1Char(',') + oneText(key[1]) : key.toString(QKeySequence::PortableText));
     return texts.join(QLatin1Char(' '));
+}
+
+QList<QKeySequence> KeyboardCommands::keysIn(const QString &text)
+{
+    return fromText(text);
 }
 
 QString KeyboardCommands::customTextCommand(const QString &textId)

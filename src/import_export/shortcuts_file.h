@@ -17,15 +17,21 @@
 
 #pragma once
 
+#include "import_export/import_choices.h"
 #include "shared/sections_window/c_settings_file.h"
 
 #include <QJsonObject>
+#include <QList>
+#include <QString>
 #include <QVariantMap>
 
+#include <utility>
+
 // --- Version ------------------------------------------------------------
-// shortcuts_file.h 0.2.97
+// shortcuts_file.h 0.2.105
 
 // --- Version history ----------------------------------------------------
+// v0.2.105: An import adds to the shortcuts in use
 // v0.2.97: Initial release
 
 namespace chrono_text {
@@ -42,8 +48,18 @@ extern const QString customTextsPart;
 
 // The commands whose keys differ from the default, and every custom text.
 QJsonObject parts(const KeyboardCommands &commands);
-// The same as the values that the commands load; what the file doesn't have is the default.
-CImportedSettings read(const QJsonObject &parts, const KeyboardCommands &commands);
+// What a file has. Keys are written as KeyboardCommands::keysText() does.
+struct Content {
+    QList<std::pair<QString, QString>> commands;  // the name and the keys
+    bool hasTexts = false;
+    QList<std::pair<QString, QString>> texts;     // the text and its keys
+    int skipped = 0;                              // what is neither
+};
+Content read(const QJsonObject &parts);
+// The same from the settings of a file of an older version.
+Content read(const QVariantMap &settings);
+// The shortcuts in use with those of the file, as the values that the commands load.
+CImportedSettings values(const Content &content, const KeyboardCommands &commands, ImportChoices choices);
 // Whether a value in a file of an older version, which has all settings together, is one of these.
 bool isOne(const QString &key);
 

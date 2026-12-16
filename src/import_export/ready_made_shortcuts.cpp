@@ -17,7 +17,6 @@
 
 #include "import_export/ready_made_shortcuts.h"
 
-#include "import_export/imported_shortcuts.h"
 #include "import_export/keybinding_keys.h"
 #include "keyboard_commands.h"
 
@@ -28,9 +27,10 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// ready_made_shortcuts.cpp 0.2.104
+// ready_made_shortcuts.cpp 0.2.105
 
 // --- Version history ----------------------------------------------------
+// v0.2.105: Reached only by an import
 // v0.2.104: Initial release
 
 namespace chrono_text {
@@ -245,6 +245,11 @@ bool isInMainWindow(const KeyboardCommands &commands, const QString &id)
 
 } // namespace
 
+bool isUsed(const KeyboardCommands &commands, const QKeySequence &key)
+{
+    return std::any_of(set().all.cbegin(), set().all.cend(), [&](const QKeySequence &each) { return commands.isInTheWay(each, key); });
+}
+
 CShortcutProgram::Keys keys(const KeyboardCommands &commands)
 {
     CShortcutProgram::Keys result;
@@ -262,7 +267,7 @@ CShortcutProgram::Keys keys(const KeyboardCommands &commands)
             now = given;
         } else if (isInMainWindow(commands, action.id)) {
             now.removeIf([&commands](const QKeySequence &key) {
-                return std::any_of(set().all.cbegin(), set().all.cend(), [&](const QKeySequence &each) { return commands.isInTheWay(each, key); });
+                return isUsed(commands, key);
             });
         }
         result.insert(action.id, now);
@@ -274,11 +279,6 @@ bool isInUse(const KeyboardCommands &commands)
 {
     const CShortcutProgram::Keys all = keys(commands);
     return std::all_of(all.keyBegin(), all.keyEnd(), [&](const QString &id) { return all.value(id) == commands.keys(id); });
-}
-
-CImportedSettings values(const KeyboardCommands &commands)
-{
-    return imported_shortcuts::withKeys(commands, keys(commands));
 }
 
 QString commandOf(const QString &name)

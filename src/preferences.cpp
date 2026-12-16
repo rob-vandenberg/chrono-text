@@ -25,7 +25,7 @@
 #include "keyboard_commands.h"
 #include "import_export/imported_file.h"
 #include "import_export/import_and_export.h"
-#include "import_export/ready_made_shortcuts.h"
+#include "import_export/import_choices.h"
 #include "import_export/shortcuts_file.h"
 #include "main_window.h"
 #include "search/finder.h"
@@ -62,9 +62,10 @@
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// preferences.cpp 0.2.104
+// preferences.cpp 0.2.105
 
 // --- Version history ----------------------------------------------------
+// v0.2.105: The choices of an import of shortcuts
 // v0.2.104: The ready-made shortcuts of another editor
 // v0.2.103: Shortcuts of two keys in a row
 // v0.2.98: Localization has only what the program uses
@@ -292,11 +293,12 @@ void Preferences::giveKeys(CSettingsWindow &window, const std::function<void(int
 CShortcutsWindow *Preferences::makeShortcuts()
 {
     KeyboardCommands &commands = m_mainWindow.keyboardCommands();
+    const auto choices = std::make_shared<ImportChoices>();
     auto *window = new CShortcutsWindow(QStringLiteral("Chrono Text"), &m_settings, commands,
                                 {[&commands] { return shortcuts_file::parts(commands); },
-                                 [this, &commands](const QString &path) { return readForShortcuts(path, commands, m_shortcuts); }},
+                                 [this, &commands, choices](const QString &path) { return readForShortcuts(path, commands, *choices, m_shortcuts); }},
                                 firstSize, &m_mainWindow);
-    window->addReadyMade({[] { return tr("Shortcuts of VS Code"); }, [&commands] { return ready_made_shortcuts::values(commands); }});
+    window->setImportDialogSetup([choices](QFileDialog &dialog) { addImportChoices(dialog, *choices); });
     return window;
 }
 

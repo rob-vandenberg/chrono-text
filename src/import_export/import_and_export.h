@@ -17,6 +17,8 @@
 
 #pragma once
 
+#include "import_export/import_choices.h"
+
 #include <QString>
 #include <QStringList>
 
@@ -29,9 +31,10 @@ class QSettings;
 class QWidget;
 
 // --- Version ------------------------------------------------------------
-// import_and_export.h 0.2.97
+// import_and_export.h 0.2.105
 
 // --- Version history ----------------------------------------------------
+// v0.2.105: The choices of an import of shortcuts
 // v0.2.97: Initial release
 
 namespace chrono_text {
@@ -60,15 +63,15 @@ public:
     void exportBeforeDeleting(QWidget *parent);
     void importFiles(QWidget *parent);
 
-    // Asks for the files to import; none when cancelled. The tests put their own in its place.
-    using FileChooser = std::function<QStringList(QWidget *parent, const QString &folder)>;
+    // Asks for the files to import, none when cancelled, and changes the choices for shortcuts. The tests put their own in its place.
+    using FileChooser = std::function<QStringList(QWidget *parent, const QString &folder, ImportChoices &choices)>;
     void setFileChooser(FileChooser chooser) { m_chooseFiles = std::move(chooser); }
 
 private:
     void openExport(const QString &title, const QString &sentence, QWidget *parent);
-    void import(const std::vector<const ImportedPart *> &parts, QWidget *parent);
+    void import(const std::vector<const ImportedPart *> &parts, ImportChoices choices, QWidget *parent);
     // Puts the part in use and keeps it; returns what the user has to know. Adds to `failed` when it can't be kept, and then all is as it was.
-    QStringList keep(const WithWindow &with, const ImportedPart &part, const QString &name, QStringList &failed);
+    QStringList keep(const WithWindow &with, const ImportedPart &part, ImportChoices choices, const QString &name, QStringList &failed);
 
     QSettings &m_settings;
     KeyboardCommands &m_commands;

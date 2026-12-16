@@ -417,17 +417,17 @@
 <context>
     <name>CSettingsWindow</name>
     <message>
-        <location filename="../src/shared/sections_window/c_settings_window.cpp" line="+449"/>
+        <location filename="../src/shared/sections_window/c_settings_window.cpp" line="+437"/>
         <source>Settings (*.json)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-379"/>
+        <location line="-367"/>
         <source>All files (*)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+380"/>
+        <location line="+368"/>
         <source>Import Settings</source>
         <translation type="unfinished"></translation>
     </message>
@@ -437,7 +437,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-242"/>
+        <location line="-225"/>
         <source>Restore defaults</source>
         <translation type="unfinished"></translation>
     </message>
@@ -448,7 +448,7 @@
     </message>
     <message>
         <location line="+2"/>
-        <location line="+257"/>
+        <location line="+240"/>
         <source>Restore Defaults</source>
         <translation type="unfinished"></translation>
     </message>
@@ -459,14 +459,14 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-199"/>
+        <location line="-182"/>
         <source>The file can&apos;t be written.
 
 %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+75"/>
+        <location line="+58"/>
         <source>The file can&apos;t be read. Nothing was changed.
 
 %1</source>
@@ -527,12 +527,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+2"/>
-        <source>From a File...</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location line="-20"/>
+        <location line="-18"/>
         <source>Import all settings from a file</source>
         <translation type="unfinished"></translation>
     </message>
@@ -807,40 +802,43 @@ Open it?</source>
 <context>
     <name>Import</name>
     <message>
-        <location filename="../src/import_export/added_shortcuts.cpp" line="+272"/>
+        <location filename="../src/import_export/added_shortcuts.cpp" line="+148"/>
         <source>its key isn&apos;t known to Chrono Text</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+4"/>
-        <location filename="../src/import_export/keybindings_file.cpp" line="+242"/>
+        <location filename="../src/import_export/merged_keys.cpp" line="+91"/>
         <source>%1 is reserved</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+3"/>
-        <location filename="../src/import_export/keybindings_file.cpp" line="+5"/>
+        <location line="+7"/>
         <source>%1 is already used by %2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/import_export/imported_shortcuts.cpp" line="+68"/>
+        <location filename="../src/import_export/imported_shortcuts.cpp" line="+69"/>
         <source>Shortcuts taken over: %1.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="+10"/>
         <source>Not taken over:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+2"/>
+        <source>Lost their key:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="-5"/>
         <source>and %1 more</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/import_export/added_shortcuts.cpp" line="+38"/>
-        <location filename="../src/import_export/keybindings_file.cpp" line="+29"/>
+        <location filename="../src/import_export/added_shortcuts.cpp" line="+99"/>
+        <location filename="../src/import_export/keybindings_file.cpp" line="+197"/>
         <source>Commands that Chrono Text doesn&apos;t have: %1.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -865,7 +863,7 @@ Open it?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/import_export/import_and_export.cpp" line="+70"/>
+        <location filename="../src/import_export/import_and_export.cpp" line="+71"/>
         <source>Files of Export (*.json *.xml)</source>
         <translation type="unfinished"></translation>
     </message>
@@ -876,12 +874,12 @@ Open it?</source>
     </message>
     <message>
         <location line="+1"/>
-        <location line="+99"/>
+        <location line="+104"/>
         <source>Import</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-92"/>
+        <location line="-93"/>
         <source>Export</source>
         <translation type="unfinished"></translation>
     </message>
@@ -912,23 +910,23 @@ Open it?</source>
     </message>
     <message>
         <location line="+2"/>
-        <location line="+53"/>
+        <location line="+54"/>
         <source>Settings</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-53"/>
+        <location line="-54"/>
         <source>With your own keywords and extensions</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+1"/>
-        <location line="+54"/>
+        <location line="+55"/>
         <source>Keyboard shortcuts</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-54"/>
+        <location line="-55"/>
         <source>With your custom texts</source>
         <translation type="unfinished"></translation>
     </message>
@@ -943,7 +941,7 @@ Open it?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+38"/>
+        <location line="+39"/>
         <source>Theme &quot;%1&quot;: the file %2 can&apos;t be written</source>
         <translation type="unfinished"></translation>
     </message>
@@ -958,7 +956,7 @@ Open it?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/import_export/imported_file.cpp" line="+134"/>
+        <location filename="../src/import_export/imported_file.cpp" line="+137"/>
         <source>The file can&apos;t be read. Nothing was changed.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -988,13 +986,13 @@ Open it?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+22"/>
+        <location line="+29"/>
         <source>This file has no keyboard shortcuts of Chrono Text, or it is damaged. Nothing was changed.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/import_export/keybindings_file.cpp" line="-84"/>
-        <source>%1 works only under a condition in VS Code</source>
+        <location filename="../src/import_export/keybindings_file.cpp" line="-33"/>
+        <source>%1 works only under a condition in that program</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -1013,18 +1011,38 @@ Open it?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+73"/>
+        <location line="+22"/>
         <source>Lines that aren&apos;t a shortcut: %1.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+43"/>
+        <location line="+64"/>
         <source>Import Keyboard Shortcuts</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+1"/>
-        <source>This file holds only the shortcuts that were changed in VS Code. Load the default shortcuts of VS Code first?</source>
+        <source>This file holds only the shortcuts that were changed. Load the default shortcuts of that program first?</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/import_export/import_choices.cpp" line="+44"/>
+        <source>Overwrite existing keys</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>On: the file wins; another command that has the same key loses it. Off: your keys stay; a key from the file only comes in when it is free.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Clear existing shortcuts before import</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>All shortcuts go back to how they were when Chrono Text was installed. Then the file is imported.</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -4143,7 +4161,7 @@ Open it?</source>
     <message>
         <location line="+1"/>
         <location filename="../src/settings_pages/printing_page.cpp" line="+49"/>
-        <location filename="../src/theme_editor/theme_page.cpp" line="+144"/>
+        <location filename="../src/theme_editor/theme_page.cpp" line="+160"/>
         <source>Size:</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5488,14 +5506,14 @@ Open it?</source>
     <message>
         <location line="+2"/>
         <location filename="../src/theme_editor/theme_page.cpp" line="+1"/>
-        <location line="+78"/>
+        <location line="+87"/>
         <source>Bold</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+1"/>
-        <location filename="../src/theme_editor/theme_page.cpp" line="-77"/>
-        <location line="+77"/>
+        <location filename="../src/theme_editor/theme_page.cpp" line="-86"/>
+        <location line="+86"/>
         <source>Italic</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5510,7 +5528,7 @@ Open it?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/theme_editor/theme_page.cpp" line="-84"/>
+        <location filename="../src/theme_editor/theme_page.cpp" line="-93"/>
         <source>Text color:</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5521,7 +5539,7 @@ Open it?</source>
     </message>
     <message>
         <location line="+7"/>
-        <location line="+77"/>
+        <location line="+86"/>
         <source>Underline</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5531,7 +5549,7 @@ Open it?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-87"/>
+        <location line="-96"/>
         <source>Click on what you want to change</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5551,7 +5569,7 @@ Open it?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+67"/>
+        <location line="+76"/>
         <source>The values are those of &quot;One value for all styles&quot; in the list of parts above.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5576,7 +5594,7 @@ Open it?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+274"/>
+        <location line="+275"/>
         <source>%1 (not on this computer)</source>
         <translation type="unfinished"></translation>
     </message>
@@ -8705,12 +8723,12 @@ Open it?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/theme_editor/theme_page.cpp" line="-388"/>
+        <location filename="../src/theme_editor/theme_page.cpp" line="-398"/>
         <source>Same as normal text</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+360"/>
+        <location line="+370"/>
         <source>This theme file is damaged: %1</source>
         <translation type="unfinished"></translation>
     </message>
@@ -12742,7 +12760,7 @@ Keep this file in editor?</source>
 <context>
     <name>chrono_text::KeyboardCommands</name>
     <message>
-        <location filename="../src/keyboard_commands.cpp" line="+153"/>
+        <location filename="../src/keyboard_commands.cpp" line="+154"/>
         <source>Search settings</source>
         <translation type="unfinished"></translation>
     </message>
@@ -12768,13 +12786,14 @@ Keep this file in editor?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location filename="../src/import_export/shortcuts_file.cpp" line="+168"/>
+        <location filename="../src/keyboard_commands.cpp" line="+5"/>
         <location line="+102"/>
         <source>Custom</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-97"/>
+        <location filename="../src/keyboard_commands.cpp" line="-97"/>
         <location line="+13"/>
         <source>Other</source>
         <translation type="unfinished"></translation>
@@ -12815,7 +12834,7 @@ Keep this file in editor?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+58"/>
+        <location line="+63"/>
         <source>Keyboard Shortcuts</source>
         <translation type="unfinished"></translation>
     </message>
@@ -12908,7 +12927,7 @@ Keep this file in editor?</source>
 <context>
     <name>chrono_text::Preferences</name>
     <message>
-        <location filename="../src/preferences.cpp" line="+208"/>
+        <location filename="../src/preferences.cpp" line="+209"/>
         <source>Imported settings</source>
         <translation type="unfinished"></translation>
     </message>
@@ -12935,12 +12954,7 @@ Keep this file in editor?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+69"/>
-        <source>Shortcuts of VS Code</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location line="+164"/>
+        <location line="+234"/>
         <source>Every setting will be deleted, your keyboard shortcuts, custom texts, own keywords and extensions, and your changes to the themes that come with the program included. Your files, unsaved texts and your own themes are kept. A factory reset cannot be undone.</source>
         <translation type="unfinished"></translation>
     </message>

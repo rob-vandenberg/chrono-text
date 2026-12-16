@@ -23,9 +23,10 @@
 #include <QSettings>
 
 // --- Version ------------------------------------------------------------
-// imported_shortcuts.cpp 0.2.104
+// imported_shortcuts.cpp 0.2.105
 
 // --- Version history ----------------------------------------------------
+// v0.2.105: The note names the keys that commands lost
 // v0.2.104: Initial release
 
 namespace chrono_text {
@@ -63,18 +64,21 @@ CImportedSettings withKeys(const KeyboardCommands &commands, const CShortcutProg
     return imported;
 }
 
-QString note(qsizetype taken, const QStringList &left, const QStringList &counted)
+QString note(const Summary &summary)
 {
-    QStringList paragraphs{text(QT_TRANSLATE_NOOP("Import", "Shortcuts taken over: %1.")).arg(taken)};
-    if (!left.isEmpty()) {
-        QStringList lines{text(QT_TRANSLATE_NOOP("Import", "Not taken over:"))};
-        lines += left.mid(0, mostLines);
-        if (left.size() > mostLines)
-            lines.append(text(QT_TRANSLATE_NOOP("Import", "and %1 more")).arg(left.size() - mostLines));
+    QStringList paragraphs{text(QT_TRANSLATE_NOOP("Import", "Shortcuts taken over: %1.")).arg(summary.taken)};
+    const auto add = [&paragraphs](const QString &heading, const QStringList &all) {
+        if (all.isEmpty())
+            return;
+        QStringList lines{heading};
+        lines += all.mid(0, mostLines);
+        if (all.size() > mostLines)
+            lines.append(text(QT_TRANSLATE_NOOP("Import", "and %1 more")).arg(all.size() - mostLines));
         paragraphs.append(lines.join(QLatin1Char('\n')));
-    }
-    if (!counted.isEmpty())
-        paragraphs.append(text(QT_TRANSLATE_NOOP("Import", "Also not taken over:")) + QLatin1Char('\n') + counted.join(QLatin1Char('\n')));
+    };
+    add(text(QT_TRANSLATE_NOOP("Import", "Not taken over:")), summary.left);
+    add(text(QT_TRANSLATE_NOOP("Import", "Also not taken over:")), summary.counted);
+    add(text(QT_TRANSLATE_NOOP("Import", "Lost their key:")), summary.lost);
     return paragraphs.join(QStringLiteral("\n\n"));
 }
 

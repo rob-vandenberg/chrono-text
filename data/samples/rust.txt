@@ -14,7 +14,8 @@ impl<'a> Garden<'a> {
 }
 
 fn main() {
-    let garden = Garden { name: "Back garden", birds: vec![3, 1200] };
+    let robins = 1200;
+    let garden = Garden { name: "Back garden", birds: vec![3, robins] };
     println!("{}: {} {}", garden.name, garden.total(), 'x');
     let folder = r"C:\garden";
 }

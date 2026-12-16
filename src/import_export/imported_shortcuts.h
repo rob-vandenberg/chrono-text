@@ -24,9 +24,10 @@
 #include <QStringList>
 
 // --- Version ------------------------------------------------------------
-// imported_shortcuts.h 0.2.104
+// imported_shortcuts.h 0.2.105
 
 // --- Version history ----------------------------------------------------
+// v0.2.105: The note names the keys that commands lost
 // v0.2.104: Initial release
 
 namespace chrono_text {
@@ -40,8 +41,14 @@ namespace imported_shortcuts {
 QHash<QString, QString> names(const KeyboardCommands &commands);
 // The keys in use with these in their place, as the values that the commands load.
 CImportedSettings withKeys(const KeyboardCommands &commands, const CShortcutProgram::Keys &keys);
-// How many commands got other keys, what is left out with the reason, and what is only counted.
-QString note(qsizetype taken, const QStringList &left, const QStringList &counted);
+// What an import of shortcuts did.
+struct Summary {
+    qsizetype taken = 0;  // commands that got something from the file
+    QStringList left;     // what is left out, with the reason
+    QStringList counted;  // what is left out and only counted
+    QStringList lost;     // commands and the keys that they lost to others
+};
+QString note(const Summary &summary);
 
 } // namespace imported_shortcuts
 

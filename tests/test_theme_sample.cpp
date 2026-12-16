@@ -41,9 +41,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_theme_sample.cpp 0.2.100
+// test_theme_sample.cpp 0.2.105
 
 // --- Version history ----------------------------------------------------
+// v0.2.105: The margins of the changes and of the signs to fold
 // v0.2.100: Initial release
 
 using namespace chrono_text;
@@ -58,6 +59,8 @@ private slots:
     void cleanup();
     void everyLanguageHasTheMarginsAndBrackets();
     void withoutSignsToFoldItHasBoxes();
+    void besideASignItIsTheMargin();
+    void theBarOfTheChangesIsWiderForTheMouse();
     void allLanguagesShowsEverything();
     void aChangedColorShowsAtOnce();
     void theSampleOfAllLanguagesScrolls();
@@ -187,6 +190,50 @@ void TestThemeSample::withoutSignsToFoldItHasBoxes()
         // These have no color of their own where the caret is.
         QCOMPARE(m_sample->placesOf(part("Fold active")).empty(), signs == FoldMargin::Arrow);
     }
+}
+
+void TestThemeSample::besideASignItIsTheMargin()
+{
+    for (const int signs : {int(FoldMargin::Arrow), int(FoldMargin::Box)}) {
+        TextLook look;
+        look.margins.foldSigns = signs;
+        open("cpp", look);
+        ScintillaEditBase *area = m_sample->textArea();
+        const QRect margin = m_sample->placesOf(part("Fold margin")).front();
+        const auto height = static_cast<int>(area->send(SCI_TEXTHEIGHT, 0));
+        int heads = 0;
+        for (int line = 0; line < area->send(SCI_GETLINECOUNT); ++line) {
+            const bool isHead = (area->send(SCI_GETFOLDLEVEL, static_cast<Scintilla::uptr_t>(line)) & SC_FOLDLEVELHEADERFLAG) != 0;
+            heads += isHead ? 1 : 0;
+            const QString found = m_sample->partAt({margin.center().x(), line * height + height / 2}).name;
+            QVERIFY2(isHead ? found.startsWith("Fold") && found != "Fold margin" : found == "Fold margin", qPrintable(QString("line %1: %2").arg(line).arg(found)));
+        }
+        QVERIFY(heads > 2);
+    }
+}
+
+void TestThemeSample::theBarOfTheChangesIsWiderForTheMouse()
+{
+    open("cpp");
+    ScintillaEditBase *area = m_sample->textArea();
+    const QRect bar = m_sample->placesOf(part("Change History margin")).front();
+    QCOMPARE(area->send(SCI_GETMARGINWIDTHN, 2), 4);
+    QCOMPARE(bar.width(), 8);
+    const auto height = static_cast<int>(area->send(SCI_TEXTHEIGHT, 0));
+    for (int line = 0; line < area->send(SCI_GETLINECOUNT); ++line) {
+        const int y = line * height + height / 2;
+        const QString inside = m_sample->partAt({bar.center().x(), y}).name;
+        QVERIFY(inside.startsWith("Change History"));
+        // At both sides it ends where a sign stands.
+        const QString before = m_sample->partAt({bar.left() - 1, y}).name;
+        const QString after = m_sample->partAt({bar.right() + 1, y}).name;
+        QCOMPARE(m_sample->partAt({bar.left(), y}).name, before == "Bookmark margin" ? inside : before);
+        QCOMPARE(m_sample->partAt({bar.right(), y}).name, after == "Fold margin" ? inside : after);
+    }
+    for (const char *each : {"Change History modified", "Change History saved", "Change History revert origin", "Change History revert modified"})
+        QVERIFY(m_sample->placesOf(part(each)).front().width() >= 4);
+    // It looks as narrow as in the tabs.
+    QCOMPARE(area->send(SCI_GETMARGINWIDTHN, 2), 4);
 }
 
 void TestThemeSample::allLanguagesShowsEverything()

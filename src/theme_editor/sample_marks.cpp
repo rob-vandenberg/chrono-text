@@ -29,9 +29,10 @@
 #include <cmath>
 
 // --- Version ------------------------------------------------------------
-// sample_marks.cpp 0.2.101
+// sample_marks.cpp 0.2.105
 
 // --- Version history ----------------------------------------------------
+// v0.2.105: Only the signs to fold themselves are signs; a wider place to click on the bar of the change history
 // v0.2.101: Brackets whose colors are switched off
 // v0.2.100: Initial release
 
@@ -182,10 +183,12 @@ void SampleMarks::addMargins(std::vector<SampleSpot> &spots, int caret) const
     const auto isHead = [this](int line) { return (ask(m_area, SCI_GETFOLDLEVEL, line) & SC_FOLDLEVELHEADERFLAG) != 0; };
     const int head = isHead(caretLine) ? caretLine : ask(m_area, SCI_GETFOLDPARENT, caretLine);
     const int tail = head < 0 ? -1 : ask(m_area, SCI_GETLASTCHILD, head, -1);
-    const auto add = [&](int margin, int line, const QString &part, int order) {
+    // The bar of the change history is narrow, so half its width beside it belongs to it too, but not over a sign.
+    const int beside = margins[changeMargin].width() / 2;
+    const auto add = [&](int margin, int line, const QString &part, int order, int before = 0, int after = 0) {
         const QRect &whole = margins[static_cast<std::size_t>(margin)];
         if (whole.width() > 0)
-            spots.push_back({part, QRect(whole.left(), sample_place::top(m_area, sample_place::lineStart(m_area, line)), whole.width(), height), order});
+            spots.push_back({part, QRect(whole.left() - before, sample_place::top(m_area, sample_place::lineStart(m_area, line)), before + whole.width() + after, height), order});
     };
     for (int line = 0; line < sample_place::lines(m_area); ++line) {
         if (!sample_place::isShown(m_area, line))
@@ -194,24 +197,27 @@ void SampleMarks::addMargins(std::vector<SampleSpot> &spots, int caret) const
         const auto has = [signs](int marker) { return (signs & (1U << static_cast<unsigned int>(marker))) != 0; };
         if (has(bookmarks::marker))
             add(bookmarkMargin, line, own_parts::bookmarkSign, BookmarkSign);
-        if (has(HiddenLines::beginMarker) || has(HiddenLines::endMarker))
+        const bool hasArrows = has(HiddenLines::beginMarker) || has(HiddenLines::endMarker);
+        if (hasArrows)
             add(bookmarkMargin, line, own_parts::hiddenArrows, HiddenArrows);
-        for (std::size_t index = 0; index < changes.size(); ++index) {
-            if (has(changes[index].marker))
-                add(changeMargin, line, QLatin1String(changes[index].part), FirstChange + static_cast<int>(index));
-        }
-        const bool isInBlock = (ask(m_area, SCI_GETFOLDLEVEL, line) & SC_FOLDLEVELNUMBERMASK) > SC_FOLDLEVELBASE;
-        if (isHead(line) || (isInBlock && m_lightsFolds)) {
+        if (isHead(line)) {
             const bool isActive = m_lightsFolds && head >= 0 && line >= head && line <= tail;
             add(foldMargin, line, isActive ? QStringLiteral("Fold active") : QStringLiteral("Fold"), isActive ? ActiveFold : Folds);
         }
+        for (std::size_t index = 0; index < changes.size(); ++index) {
+            if (has(changes[index].marker)) {
+                add(changeMargin, line, QLatin1String(changes[index].part), FirstChange + static_cast<int>(index), hasArrows || has(bookmarks::marker) ? 0 : beside,
+                    isHead(line) && margins[foldMargin].width() > 0 ? 0 : beside);
+            }
+        }
     }
-    const auto addMargin = [&](int margin, const char *part, int order) {
+    const auto addMargin = [&](int margin, const char *part, int order, int wider = 0) {
         if (const QRect &whole = margins[static_cast<std::size_t>(margin)]; whole.width() > 0)
-            spots.push_back({QLatin1String(part), whole, order});
+            spots.push_back({QLatin1String(part), whole.adjusted(-wider, 0, wider, 0), order});
     };
+    // The first that has a place gets the click.
+    addMargin(changeMargin, "Change History margin", ChangeMargin, beside);
     addMargin(bookmarkMargin, "Bookmark margin", BookmarkMargin);
-    addMargin(changeMargin, "Change History margin", ChangeMargin);
     addMargin(foldMargin, "Fold margin", FoldMarginItself);
 }
 

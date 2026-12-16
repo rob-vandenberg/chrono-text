@@ -53,9 +53,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_key_pairs.cpp 0.2.103
+// test_key_pairs.cpp 0.2.105
 
 // --- Version history ----------------------------------------------------
+// v0.2.105: The import of shortcuts has choices
 // v0.2.103: Initial release
 
 using namespace chrono_text;
@@ -594,7 +595,7 @@ void TestKeyPairs::theFileOfTheShortcutsHoldsPairs()
     give(saveCopy, {key("Ctrl+K, ,"), key("F9")});
     const QJsonObject parts = shortcuts_file::parts(commands());
     give(saveCopy, {});
-    const CImportedSettings imported = shortcuts_file::read(parts, commands());
+    const CImportedSettings imported = shortcuts_file::values(shortcuts_file::read(parts), commands(), {});
     QCOMPARE(imported.skipped, 0);
     QSettings settings(m_folder->filePath("import.conf"), QSettings::IniFormat);
     for (auto each = imported.values.cbegin(); each != imported.values.cend(); ++each)

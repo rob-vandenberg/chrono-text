@@ -505,3 +505,7 @@ Every command in Keyboard Shortcuts can have a shortcut of two keys in a row, su
 ## 0.2.104 (16 December 2026)
 
 Keyboard Shortcuts › Import... has a menu: a file, or the ready-made shortcuts of another editor. The shortcuts file of that editor can be imported too, there and with File › Import...: it adds to the shortcuts in use, and a message says what was taken over and what wasn't, and why. Shortcuts of the text area with Shift and a sign, such as Ctrl+Shift+., now work.
+
+## 0.2.105 (16 December 2026)
+
+Import... in Keyboard Shortcuts opens the file window at once, without a menu. Below the kinds of files stand two choices, there and in File › Import...: whether the keys of the file win over those in use, and whether all shortcuts are cleared first. After every import of shortcuts a message says how many were taken over, what wasn't and why, and which commands lost their key. In the Theme Editor the margin of the fold signs has one color, a click beside a sign chooses the margin, and the bar of the changed lines is easier to click on. Every sample has its longer number in view. The circle in the color buttons is larger, and text selected at more places is less bright in DarkModeDefault.

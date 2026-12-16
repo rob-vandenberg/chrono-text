@@ -17,6 +17,7 @@
 
 #pragma once
 
+#include "import_export/import_choices.h"
 #include "shared/sections_window/c_settings_file.h"
 
 #include <QByteArray>
@@ -28,9 +29,10 @@
 class QWidget;
 
 // --- Version ------------------------------------------------------------
-// keybindings_file.h 0.2.104
+// keybindings_file.h 0.2.105
 
 // --- Version history ----------------------------------------------------
+// v0.2.105: Its keys win, or come in only when they are free; no text on the screen names the other editor
 // v0.2.104: Initial release
 
 namespace chrono_text {
@@ -56,12 +58,12 @@ struct Content {
 // None when the bytes are no such file, or a damaged one. Comments and a comma too many are allowed.
 std::optional<Content> read(const QByteArray &bytes);
 
-// What the lines are added to. On top of the set they are the user's own choice and win; else a key that another command has stays there.
+// What the lines are added to.
 enum class Base { InUse, ReadyMade };
-CImportedSettings values(const Content &content, const KeyboardCommands &commands, Base base);
+CImportedSettings values(const Content &content, const KeyboardCommands &commands, Base base, ImportChoices choices);
 
-// Asks whether the set has to be there first, unless it is in use already; none when the user cancels.
-std::optional<Base> askBase(const KeyboardCommands &commands, QWidget *parent);
+// Asks whether the set has to be there first, unless it is in use already and stays; none when the user cancels.
+std::optional<Base> askBase(const KeyboardCommands &commands, ImportChoices choices, QWidget *parent);
 
 } // namespace keybindings_file
 

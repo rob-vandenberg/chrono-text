@@ -18,9 +18,10 @@
 #include "theme_editor_fixture.h"
 
 // --- Version ------------------------------------------------------------
-// test_theme_editor_parts.cpp 0.2.103
+// test_theme_editor_parts.cpp 0.2.105
 
 // --- Version history ----------------------------------------------------
+// v0.2.105: Every part that a sample shows is in view at the first width
 // v0.2.103: Initial release (before this version in test_theme_editor.cpp)
 
 // The Theme Editor: the parts of a theme with their sample, and the names and files of themes.
@@ -155,6 +156,9 @@ void TestThemeEditorParts::everySampleShowsItsLanguage()
                         free = point;
                 }
             }
+            const auto isInView = [&](const QRect &place) { return place.left() >= 0 && place.right() < sample->viewport()->width(); };
+            if (std::none_of(places.begin(), places.end(), isInView))
+                problems.append(QString("%1: \"%2\" isn't in view").arg(language, name));
             if (free.x() < 0) {
                 problems.append(QString("%1: no place to click on \"%2\"").arg(language, name));
                 continue;
@@ -176,13 +180,13 @@ void TestThemeEditorParts::everySampleShowsItsLanguage()
                 const auto character = static_cast<char>(sample->send(SCI_GETCHARAT, place));
                 const bool isDigit = character >= '0' && character <= '9' && sample->send(SCI_GETSTYLEINDEXAT, place) == style.id;
                 if (!isDigit)
-                    hasLarge = hasLarge || digits == 4 || digits == 5;
+                    hasLarge = hasLarge || ((digits == 4 || digits == 5) && sample->send(SCI_POINTXFROMPOSITION, 0, at) < sample->viewport()->width());
                 digits = isDigit ? digits + 1 : 0;
             }
         }
         // Those of the registry have 8 digits with base 16; XML has numbers only where it is written wrong.
         if (hasNumbers && !hasLarge && language != "registry" && language != "xml")
-            problems.append(language + " has no number of 4 or 5 digits");
+            problems.append(language + " has no number of 4 or 5 digits in view");
         qInfo("%s: shown: %s; not shown: %s", qPrintable(language), qPrintable(shown.join(", ")), qPrintable(hidden.join(", ")));
         if (shown.isEmpty())
             problems.append(language + " shows nothing");

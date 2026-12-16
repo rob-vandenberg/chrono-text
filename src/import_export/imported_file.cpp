@@ -21,6 +21,7 @@
 #include "import_export/added_shortcuts.h"
 #include "import_export/keybindings_file.h"
 #include "import_export/shortcuts_file.h"
+#include "keyboard_commands.h"
 #include "settings_pages/themes_part.h"
 
 #include <QCoreApplication>
@@ -31,9 +32,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// imported_file.cpp 0.2.104
+// imported_file.cpp 0.2.105
 
 // --- Version history ----------------------------------------------------
+// v0.2.105: The choices of an import of shortcuts
 // v0.2.104: The shortcuts of another editor
 // v0.2.97: Initial release
 
@@ -60,13 +62,13 @@ void findJson(ImportedFile &found, const QByteArray &bytes, const KeyboardComman
         found.program = content.program;
         return;
     }
-    const auto add = [&](ImportedPart::Kind kind, std::function<CImportedSettings()> values) {
+    const auto add = [&](ImportedPart::Kind kind, std::function<CImportedSettings(ImportChoices choices)> values) {
         found.parts.push_back({kind, found.path, content.created, std::move(values), {}, {}, {}});
     };
     if (content.parts.value(CSettingsFile::settingsPart).isObject()) {
         CImportedSettings settings;
         settings.values = CSettingsFile::values(content.parts.value(CSettingsFile::settingsPart).toObject(), settings.skipped);
-        CImportedSettings shortcuts;
+        QVariantMap shortcuts;
         if (content.isOld) {  // all settings together
             for (auto each = settings.values.begin(); each != settings.values.end();) {
                 const bool isTheme = ThemesPart::isTheme(each.key());
@@ -78,16 +80,17 @@ void findJson(ImportedFile &found, const QByteArray &bytes, const KeyboardComman
                 }
                 const bool isShortcut = shortcuts_file::isOne(each.key());
                 if (isShortcut)
-                    shortcuts.values.insert(each.key(), each.value());
+                    shortcuts.insert(each.key(), each.value());
                 each = isTheme || isShortcut ? settings.values.erase(each) : std::next(each);
             }
         }
-        add(ImportedPart::Kind::Settings, [settings] { return settings; });
-        if (!shortcuts.values.isEmpty())
-            add(ImportedPart::Kind::Shortcuts, [shortcuts] { return shortcuts; });
+        add(ImportedPart::Kind::Settings, [settings](ImportChoices) { return settings; });
+        if (!shortcuts.isEmpty()) {
+            add(ImportedPart::Kind::Shortcuts, [own = shortcuts_file::read(shortcuts), &commands](ImportChoices choices) { return shortcuts_file::values(own, commands, choices); });
+        }
     }
     if (content.parts.value(shortcuts_file::shortcutsPart).isObject() || content.parts.value(shortcuts_file::customTextsPart).isArray())
-        add(ImportedPart::Kind::Shortcuts, [parts = content.parts, &commands] { return shortcuts_file::read(parts, commands); });
+        add(ImportedPart::Kind::Shortcuts, [own = shortcuts_file::read(content.parts), &commands](ImportChoices choices) { return shortcuts_file::values(own, commands, choices); });
     // Settings, shortcuts, themes: the order in which they are shown.
     std::stable_sort(found.parts.begin(), found.parts.end(), [](const ImportedPart &a, const ImportedPart &b) { return a.kind < b.kind; });
     if (found.parts.empty())
@@ -106,7 +109,7 @@ void findXml(ImportedFile &found, const QByteArray &bytes, const KeyboardCommand
         return;
     }
     if (const std::optional<AddedShortcuts> added = readAddedShortcuts(bytes))
-        found.parts.push_back({ImportedPart::Kind::Shortcuts, found.path, {}, [added = *added, &commands] { return withAdded(added, commands); }, {}, {}, {}});
+        found.parts.push_back({ImportedPart::Kind::Shortcuts, found.path, {}, [added = *added, &commands](ImportChoices choices) { return withAdded(added, commands, choices); }, {}, {}, {}});
     else
         found.problem = ImportedFile::Problem::Nothing;
 }
@@ -117,9 +120,9 @@ void addKeybindings(ImportedFile &found, const keybindings_file::Content &conten
     ImportedPart part;
     part.kind = ImportedPart::Kind::Shortcuts;
     part.path = found.path;
-    part.content = [content, &commands, base] { return keybindings_file::values(content, commands, *base); };
-    part.ask = [&commands, base](QWidget *parent) {
-        const std::optional<keybindings_file::Base> answer = keybindings_file::askBase(commands, parent);
+    part.content = [content, &commands, base](ImportChoices choices) { return keybindings_file::values(content, commands, *base, choices); };
+    part.ask = [&commands, base](ImportChoices choices, QWidget *parent) {
+        const std::optional<keybindings_file::Base> answer = keybindings_file::askBase(commands, choices, parent);
         *base = answer.value_or(*base);
         return answer.has_value();
     };
@@ -186,7 +189,7 @@ CImportedSettings readForPreferences(const QString &path, const KeyboardCommands
         refused.refusal = refusalOf(found, text(QT_TRANSLATE_NOOP("Import", "This file has no settings of Chrono Text, or it is damaged. Nothing was changed.")));
         return refused;
     }
-    CImportedSettings imported = settings->content();
+    CImportedSettings imported = settings->content({});
     for (const ImportedPart &each : found.parts) {
         if (each.kind == ImportedPart::Kind::Theme)
             imported.values.insert(ThemesPart::settingsKey(each.theme), ThemesPart::settingsText(each.text));
@@ -194,12 +197,19 @@ CImportedSettings readForPreferences(const QString &path, const KeyboardCommands
     return imported;
 }
 
-CImportedSettings readForShortcuts(const QString &path, const KeyboardCommands &commands, QWidget *parent)
+CImportedSettings shortcutsOf(const ImportedPart &part, KeyboardCommands &commands, ImportChoices choices)
+{
+    if (choices.clears)
+        commands.load(CPassingSettings().settings());  // without any, all are the defaults
+    return part.content(choices);
+}
+
+CImportedSettings readForShortcuts(const QString &path, KeyboardCommands &commands, ImportChoices choices, QWidget *parent)
 {
     const ImportedFile found = findParts(path, commands);
     if (const ImportedPart *shortcuts = found.part(ImportedPart::Kind::Shortcuts); shortcuts != nullptr) {
-        if (!shortcuts->ask || shortcuts->ask(parent))
-            return shortcuts->content();
+        if (!shortcuts->ask || shortcuts->ask(choices, parent))
+            return shortcutsOf(*shortcuts, commands, choices);
         CImportedSettings cancelled;
         cancelled.isCancelled = true;
         return cancelled;

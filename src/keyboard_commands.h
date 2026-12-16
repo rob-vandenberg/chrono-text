@@ -34,9 +34,10 @@ class QMenuBar;
 class QSettings;
 
 // --- Version ------------------------------------------------------------
-// keyboard_commands.h 0.2.103
+// keyboard_commands.h 0.2.105
 
 // --- Version history ----------------------------------------------------
+// v0.2.105: Reads keys from a text
 // v0.2.103: Shortcuts of two keys in a row
 // v0.2.97: Says how keys and custom texts are named in settings; its messages have the name of the window
 // v0.2.96: The keys of the Settings window work in the window Keyboard Shortcuts too
@@ -80,6 +81,7 @@ public:
     static QString settingsKey(const QString &id);
     // Between two keys of a pair stands a comma, between two shortcuts a space.
     static QString keysText(const QList<QKeySequence> &keys);
+    static QList<QKeySequence> keysIn(const QString &text);
     // The command of a custom text, and whether a command is one.
     static QString customTextCommand(const QString &textId);
     static bool isCustomText(const QString &id);

@@ -20,9 +20,9 @@
 #include "c_message_box.h"
 #include "import_export/imported_shortcuts.h"
 #include "import_export/keybinding_keys.h"
+#include "import_export/merged_keys.h"
 #include "import_export/ready_made_shortcuts.h"
 #include "keyboard_commands.h"
-#include "shared/sections_window/pages/c_key_question.h"
 
 #include <QCoreApplication>
 #include <QJsonArray>
@@ -37,9 +37,10 @@
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// keybindings_file.cpp 0.2.104
+// keybindings_file.cpp 0.2.105
 
 // --- Version history ----------------------------------------------------
+// v0.2.105: Its keys win, or come in only when they are free; no text on the screen names the other editor
 // v0.2.104: Initial release
 
 namespace chrono_text {
@@ -105,77 +106,48 @@ bool isForTheText(const QString &when)
 }
 
 // What the lines do with the keys.
-class Adding
+class Lines
 {
 public:
-    Adding(const Content &content, const KeyboardCommands &commands, Base base);
+    Lines(const Content &content, const KeyboardCommands &commands, const CShortcutProgram::Keys &base);
 
-    CImportedSettings result() const;
+    const std::vector<merged_keys::Change> &changes() const { return m_changes; }
+    const QHash<QString, QString> &names() const { return m_names; }
+    QString note(const merged_keys::Result &merged, const QStringList &lost) const;
 
 private:
-    // A command in the file.
-    struct Change {
-        QString id;
-        QList<QKeySequence> before;    // in the shortcuts that it is added to
-        QList<QKeySequence> kept;      // of those, what the file leaves
-        QList<QKeySequence> fresh;     // from the file
-        QList<QKeySequence> accepted;  // of those, what the command gets
-    };
     void read(const Line &line);
-    Change &change(const QString &id);
-    bool isInTheWay(const QString &id, const QKeySequence &key, const QString &otherId, const QKeySequence &other) const;
-    // Gives the keys of the file; false when a command gets none of its new ones, and stays as it is.
-    bool give();
-    // The command that keeps the key for itself; empty when none does.
-    QString ownerOf(const Change &change, const QKeySequence &key) const;
-    QString line(const QString &id, const QString &reason) const { return QStringLiteral("%1: %2").arg(m_names.value(id), reason); }
+    merged_keys::Change &change(const QString &id);
 
     const KeyboardCommands &m_commands;
+    const CShortcutProgram::Keys &m_base;
     QHash<QString, QString> m_names;
-    bool m_wins;
-    CShortcutProgram::Keys m_base;
-    CShortcutProgram::Keys m_keys;  // of every command, with the file
-    std::vector<Change> m_changes;
+    std::vector<merged_keys::Change> m_changes;
     QStringList m_left;       // lines that aren't taken over
-    QStringList m_unchanged;  // commands that stay as they are
-    QStringList m_refused;    // keys that a command doesn't get
     QSet<QString> m_missing;  // commands that Chrono Text doesn't have
     int m_unreadable;
 };
 
-Adding::Adding(const Content &content, const KeyboardCommands &commands, Base base)
+Lines::Lines(const Content &content, const KeyboardCommands &commands, const CShortcutProgram::Keys &base)
     : m_commands(commands)
+    , m_base(base)
     , m_names(imported_shortcuts::names(commands))
-    , m_wins(base == Base::ReadyMade)
     , m_unreadable(content.unreadable)
 {
-    if (m_wins) {
-        m_base = ready_made_shortcuts::keys(commands);
-    } else {
-        for (const CShortcutProgram::Action &action : commands.actions())
-            m_base.insert(action.id, commands.keys(action.id));
-    }
     for (const Line &each : content.lines)
         read(each);
-    // A command that stays as it is keeps its keys, and those can be in the way of another: so once more, until every command has its own.
-    while (!give()) { }
 }
 
-Adding::Change &Adding::change(const QString &id)
+merged_keys::Change &Lines::change(const QString &id)
 {
-    const auto found = std::find_if(m_changes.begin(), m_changes.end(), [&id](const Change &each) { return each.id == id; });
+    const auto found = std::find_if(m_changes.begin(), m_changes.end(), [&id](const merged_keys::Change &each) { return each.id == id; });
     if (found != m_changes.end())
         return *found;
-    m_changes.push_back({id, m_base.value(id), m_base.value(id), {}, {}});
+    m_changes.push_back({id, {}, m_base.value(id), {}, {}});
     return m_changes.back();
 }
 
-bool Adding::isInTheWay(const QString &id, const QKeySequence &key, const QString &otherId, const QKeySequence &other) const
-{
-    return m_commands.isInTheWay(key, other) && (id == otherId || !m_commands.mayShareKey(id, otherId));
-}
-
-void Adding::read(const Line &each)
+void Lines::read(const Line &each)
 {
     const QString id = ready_made_shortcuts::commandOf(each.command);
     if (!m_names.contains(id)) {
@@ -184,17 +156,17 @@ void Adding::read(const Line &each)
         return;
     }
     const auto refuse = [&](const QString &reason) {
-        if (const QString left = line(id, reason); !m_left.contains(left))
+        if (const QString left = QStringLiteral("%1: %2").arg(m_names.value(id), reason); !m_left.contains(left))
             m_left.append(left);
     };
     const QString shown = each.key.size() > longestKey ? each.key.left(longestKey) + QStringLiteral("…") : each.key;
     if (!isForTheText(each.when))
-        return refuse(text(QT_TRANSLATE_NOOP("Import", "%1 works only under a condition in VS Code")).arg(shown));
+        return refuse(text(QT_TRANSLATE_NOOP("Import", "%1 works only under a condition in that program")).arg(shown));
     if (each.hasArguments)
         return refuse(text(QT_TRANSLATE_NOOP("Import", "%1 gives the command arguments")).arg(shown));
     if (each.isRemoval && each.key.isEmpty()) {
-        Change &changed = change(id);
-        changed.kept.clear();
+        merged_keys::Change &changed = change(id);
+        changed.rest.clear();
         changed.fresh.clear();
         return;
     }
@@ -205,81 +177,27 @@ void Adding::read(const Line &each)
         return refuse(text(QT_TRANSLATE_NOOP("Import", "the key %1 isn't known to Chrono Text")).arg(shown));
     const auto isSame = [&](const QKeySequence &own) { return m_commands.isSameKey(own, keys.keys); };
     if (each.isRemoval) {
-        Change &changed = change(id);
-        changed.kept.removeIf(isSame);
+        merged_keys::Change &changed = change(id);
+        changed.rest.removeIf(isSame);
         changed.fresh.removeIf(isSame);
         return;
     }
     // A later line wins.
-    for (Change &other : m_changes)
-        other.fresh.removeIf([&](const QKeySequence &own) { return isInTheWay(other.id, own, id, keys.keys); });
+    for (merged_keys::Change &other : m_changes) {
+        if (id == other.id || !m_commands.mayShareKey(id, other.id))
+            other.fresh.removeIf([&](const QKeySequence &own) { return m_commands.isInTheWay(own, keys.keys); });
+    }
     change(id).fresh.append(keys.keys);
 }
 
-QString Adding::ownerOf(const Change &change, const QKeySequence &key) const
-{
-    for (auto each = m_keys.cbegin(); each != m_keys.cend(); ++each) {
-        const auto isInItsWay = [&](const QKeySequence &own) { return isInTheWay(each.key(), own, change.id, key); };
-        // The command itself gets the new key in place of its own.
-        if (each.key() != change.id && std::any_of(each->cbegin(), each->cend(), isInItsWay))
-            return each.key();
-    }
-    return {};
-}
-
-bool Adding::give()
-{
-    m_keys = m_base;
-    m_refused.clear();
-    for (const Change &each : m_changes)
-        m_keys[each.id] = each.kept;
-    for (auto each = m_changes.begin(); each != m_changes.end(); ++each) {
-        each->accepted.clear();
-        QStringList reasons;
-        for (const QKeySequence &key : std::as_const(each->fresh)) {
-            QString shown = CKeyQuestion::text(key);
-            if (m_commands.isReserved(each->id, key) || key[0].key() == Qt::Key_Escape || key[1].key() == Qt::Key_Escape) {
-                reasons.append(line(each->id, text(QT_TRANSLATE_NOOP("Import", "%1 is reserved")).arg(shown)));
-            } else if (const QString owner = m_wins ? QString() : ownerOf(*each, key); !owner.isEmpty()) {
-                const QList<QKeySequence> owners = m_keys.value(owner);
-                if (std::none_of(owners.cbegin(), owners.cend(), [&](const QKeySequence &own) { return m_commands.isSameKey(own, key); }))
-                    shown = CKeyQuestion::text(CKeyPairs::firstOf(key));
-                reasons.append(line(each->id, text(QT_TRANSLATE_NOOP("Import", "%1 is already used by %2")).arg(shown, m_names.value(owner))));
-            } else {
-                each->accepted.append(key);
-            }
-        }
-        if (each->accepted.isEmpty() && !reasons.isEmpty()) {
-            m_unchanged += reasons;
-            m_changes.erase(each);
-            return false;
-        }
-        m_refused += reasons;
-    }
-    for (const Change &each : m_changes) {
-        for (const QKeySequence &key : each.accepted) {
-            for (auto other = m_keys.begin(); other != m_keys.end(); ++other)
-                other->removeIf([&](const QKeySequence &own) { return isInTheWay(other.key(), own, each.id, key); });
-        }
-    }
-    for (const Change &each : m_changes) {
-        // The menu shows the first: what the user chose.
-        m_keys[each.id] = each.accepted + m_keys.value(each.id);
-    }
-    return true;
-}
-
-CImportedSettings Adding::result() const
+QString Lines::note(const merged_keys::Result &merged, const QStringList &lost) const
 {
     QStringList counted;
     if (!m_missing.isEmpty())
         counted.append(text(QT_TRANSLATE_NOOP("Import", "Commands that Chrono Text doesn't have: %1.")).arg(m_missing.size()));
     if (m_unreadable > 0)
         counted.append(text(QT_TRANSLATE_NOOP("Import", "Lines that aren't a shortcut: %1.")).arg(m_unreadable));
-    const auto taken = std::count_if(m_changes.begin(), m_changes.end(), [this](const Change &each) { return !each.accepted.isEmpty() || each.kept != each.before; });
-    CImportedSettings imported = imported_shortcuts::withKeys(m_commands, m_keys);
-    imported.notes.append(imported_shortcuts::note(taken, m_left + m_unchanged + m_refused, counted));
-    return imported;
+    return imported_shortcuts::note({merged.taken, m_left + merged.left, counted, lost});
 }
 
 } // namespace
@@ -309,17 +227,41 @@ std::optional<Content> read(const QByteArray &bytes)
     return content.lines.empty() ? std::nullopt : std::optional(content);
 }
 
-CImportedSettings values(const Content &content, const KeyboardCommands &commands, Base base)
+CImportedSettings values(const Content &content, const KeyboardCommands &commands, Base base, ImportChoices choices)
 {
-    return Adding(content, commands, base).result();
+    const CShortcutProgram::Keys inUse = merged_keys::inUse(commands);
+    const CShortcutProgram::Keys first = base == Base::ReadyMade ? ready_made_shortcuts::keys(commands) : inUse;
+    const Lines lines(content, commands, first);
+    merged_keys::Result merged;
+    if (choices.overwrites) {
+        merged = merged_keys::overwriting(commands, first, lines.changes(), lines.names());
+    } else {
+        merged = merged_keys::adding(commands, inUse, lines.changes(), lines.names());
+        if (base == Base::ReadyMade) {
+            // Then what is still free of the set, without the keys that the file takes away. Nobody is told about the others: they aren't in the file.
+            std::vector<merged_keys::Change> ofTheSet;
+            for (auto each = first.cbegin(); each != first.cend(); ++each) {
+                const auto changed = std::find_if(lines.changes().cbegin(), lines.changes().cend(), [&each](const merged_keys::Change &one) { return one.id == each.key(); });
+                ofTheSet.push_back({each.key(), changed == lines.changes().cend() ? each.value() : changed->rest, {}, {}, {}});
+            }
+            merged.keys = merged_keys::adding(commands, merged.keys, ofTheSet, lines.names()).keys;
+        }
+    }
+    CImportedSettings imported = imported_shortcuts::withKeys(commands, merged.keys);
+    // A key of the set that does nothing here is gone as well.
+    const auto isUnusable = [&](const QString &id, const QKeySequence &key) {
+        return base == Base::ReadyMade && !first.value(id).contains(key) && ready_made_shortcuts::isUsed(commands, key);
+    };
+    imported.notes.append(lines.note(merged, merged_keys::lost(commands, inUse, merged.keys, lines.names(), isUnusable)));
+    return imported;
 }
 
-std::optional<Base> askBase(const KeyboardCommands &commands, QWidget *parent)
+std::optional<Base> askBase(const KeyboardCommands &commands, ImportChoices choices, QWidget *parent)
 {
-    if (ready_made_shortcuts::isInUse(commands))
+    if (!choices.clears && ready_made_shortcuts::isInUse(commands))
         return Base::ReadyMade;
     CMessageBox ask(CMessageBox::Question, text(QT_TRANSLATE_NOOP("Import", "Import Keyboard Shortcuts")),
-                    text(QT_TRANSLATE_NOOP("Import", "This file holds only the shortcuts that were changed in VS Code. Load the default shortcuts of VS Code first?")),
+                    text(QT_TRANSLATE_NOOP("Import", "This file holds only the shortcuts that were changed. Load the default shortcuts of that program first?")),
                     CMessageBox::Yes | CMessageBox::No | CMessageBox::Cancel, parent);
     ask.setDefaultButton(CMessageBox::Yes);
     ask.setEscapeButton(CMessageBox::Cancel);

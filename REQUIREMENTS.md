@@ -409,12 +409,12 @@ to 4), and the owner's decisions.
          click chooses the part under the mouse: everything of that part gets a frame, and what is under the mouse a thin one, with its name as a hint. Line numbers,
          selected words, the caret (with a few pixels beside it) and the line with the caret are parts too; any other empty place is "Normal text". With the keyboard
          the arrow keys, Home and End move the caret, and the part at the caret is chosen. It opens with the comments chosen. Every language has a
-         sample; a part that it can't show naturally stands in the dropdown only. A sample of a language with numbers has one of 4 or 5 digits, unless its numbers have another form. HTML around a script, PHP or ASP can't be chosen there; its hint says "This belongs to HTML".
+         sample; a part that it can't show naturally stands in the dropdown only. A sample of a language with numbers has one of 4 or 5 digits, unless its numbers have another form. Every part that a sample shows, and that number, is in view at the first width of the window. HTML around a script, PHP or ASP can't be chosen there; its hint says "This belongs to HTML".
          Search results come with step 11 of the roadmap. The parts have plain names, never two the same in one language; the name in the theme file is the hint in the dropdown.
       3. Under it the part: text color and background color, font, size (1 to 99),
          bold, italic and underline. Every color of every part has a tick box of its own, apart from all others, and a button that opens the color window; only
          Normal text has no boxes. On: the color chosen. Off: what is there without it (item 18, Colouring), and the color chosen stays in the file and comes back with the box. The button
-         shows the code and right of it a circle of 16 px with a thin edge, which follow the UI scaling, so in the whole program. While a color is off the button is grey and
+         shows the code and right of it a circle of 20 px with a thin edge, which follow the UI scaling, so in the whole program. While a color is off the button is grey and
          shows the color that the part really has now, at once when that changes; switched on without a color of its own, it starts with that one. Where that isn't one color, as for the
          letters of selected text, it is empty. What a part can never have is not shown: a part without a font has no font,
          size, bold, italic and underline (the owner, 15 December 2026). Grey is what another setting or a damaged theme switches off. The box of the text color of
@@ -433,6 +433,10 @@ to 4), and the owner's decisions.
          wrapped lines, the vertical edge, text selected at more places, every mark, the same word, a match while searching, links, matching tags, the Auto-Completion list,
          the parameter box and text of an input method, one thing on a line with words that say what it is. It shows everything, whatever is switched off in Settings,
          in the colors as they are being edited. A click anywhere, also in a margin, only chooses that part: it never folds, sets a bookmark or opens a link.
+         In the margin of the fold signs a click on a sign chooses the signs, and anywhere else that margin. The bar of the changed lines looks as narrow as in the text area, but for the mouse and
+         its frame it is 2 px wider at both sides (8 px at 100%), except where a bookmark or a fold sign stands.
+         The margin of the fold signs has one color, "Background color". The theme file has two for it: the color chosen goes into both, and off makes the whole margin transparent. A theme with two
+         different colors keeps its pattern until another color is chosen.
          The sample of All languages is at most half as high as the page and has a scroll bar of its own, always visible, with half a line at its lower edge; a higher window
          makes it higher, the colors of the chosen part stay in view below it at the first size of the window, and the page scrolls only with a new turn of the wheel.
       6. Under All languages: the global styles, and "One value for all styles", seven tick boxes (all off) in two columns below the fields, one setting for all themes. The values are those of the
@@ -638,20 +642,30 @@ to 4), and the owner's decisions.
 6. File › Import... takes one or more files and recognizes each by what is in it, never by its name. The window "Import" has a tick box for each part found with the name of its file, all ticked; a theme that replaces an
    own one says so. Below them: what can't be imported, and why. Of two files with the same part only one can be ticked, at first the newest by Created. Import does the ticked parts at once and keeps them; Cancel changes
    nothing. Unsaved changes in Preferences, Keyboard Shortcuts or the Theme Editor are asked about first. When a part fails, the others still count and a message names it; a part is taken over completely or not at all.
+   The file window of File › Import... and that of Keyboard Shortcuts have two tick boxes below "Files of type:", for the shortcuts in the file only. They are as at first every time the window opens.
+   1. "Overwrite existing keys" (on). On: a command in the file gets the keys of the file, none when the file says so, and every other command that has one of them loses it, also as the first of two keys.
+      Off: no command loses a key; a key of the file only comes in when it is free, beside those the command has, and a command without keys in the file stays as it is.
+   2. "Clear existing shortcuts before import" (off). On: all shortcuts and custom texts go back to how they were installed, and then the file is imported; the other box is on and grey, and comes back as it was.
+   3. The custom texts of the file are added. One that is here already isn't doubled and gets its keys by 1. With 2 on exactly those of the file are there.
+   4. Commands that aren't in the file stay as they are. The keys in use are those that the window shows, also when they aren't applied yet. Cancel brings everything back.
+   5. After every import of shortcuts a message says how many were taken over, then "Not taken over:" with the reasons, and "Lost their key:" with each command that lost keys to another one, or to a key
+      that does nothing now, and those keys. At most 15 lines for each list, then "and 8 more"; an empty list isn't there. With 2 on, what was lost is compared with the shortcuts as installed.
 7. The shortcuts file of the reference program is taken by File › Import... and by Keyboard Shortcuts. It holds only what was changed there, so it adds: those commands get their new keys, every other command
    and the custom texts stay. It is recognized by itself, and nothing on the screen names the program.
-   1. The checks of Keyboard Shortcuts count, for the result of the whole file: a key that another command has, a reserved key and a key that types text aren't taken over. Such a command keeps the keys it had.
-   2. A message says how many shortcuts were taken over, and which weren't with the reason, at most 15. Commands that Chrono Text doesn't have, plugins, own commands and macros: only their number.
-8. Import... in Keyboard Shortcuts opens a small menu: "From a File...", and the ready-made shortcuts of another editor. The second shows them in the window at once; Apply or OK keeps them, Cancel puts everything back.
+   1. The checks of Keyboard Shortcuts count, for the result of the whole file: a reserved key and a key that types text aren't taken over, and the two tick boxes of 6 decide about a key that another command has.
+   2. The message is that of 6.5. Commands that Chrono Text doesn't have, plugins, own commands and macros: only their number.
+8. Import... in Keyboard Shortcuts opens the file window at once, and the program recognizes the kind of file itself. Chrono Text has the default shortcuts of another editor ready; they come in only with Yes
+   to the question of 9.
    1. Every command in the list of description 26 gets exactly the keys of that editor. A command without a key there keeps its own when it is free. A key that does something there which Chrono Text
       doesn't have does nothing. One exception: UI scaling › Smaller keeps Ctrl+Alt+-, as Larger keeps its keys.
    2. Other commands and custom texts keep their keys when those are free, and lose them when the ready-made shortcuts need them, also as the first of two keys. Ctrl+, and the keys of the shipped custom texts stay.
 9. The shortcuts file of that editor is taken by File › Import... and by Keyboard Shortcuts, recognized by what is in it; comments and a comma too many are allowed. It holds only what was changed there, so it adds.
-   When the shortcuts in use aren't the ready-made ones, one question comes first: whether to load those, with Yes (the default), No and Cancel.
+   When the shortcuts in use aren't those of 8, or all shortcuts are cleared first, one question comes: "This file holds only the shortcuts that were changed. Load the default shortcuts of that program first?",
+   with Yes (the default), No and Cancel. Nothing on the screen names that program.
    1. Later lines win. A line can take a key away from a command, or all its keys. A line with a condition counts only when that is about the text having the keyboard. Left out: more than two keys, a command
       with arguments, a key that Chrono Text doesn't know.
-   2. On top of the ready-made shortcuts the keys of the file win over those of every other command. Without them 7.1 counts: what another command keeps after the whole file isn't taken over.
-   3. The message at the end is that of 7.2. A damaged file changes nothing, and nothing in a file can make the program run or open something.
+   2. After Yes, with "Overwrite existing keys" off, the keys of the file come in first and then what is still free of the default shortcuts; the message names only what stayed out of the file.
+   3. The message at the end is that of 6.5. A damaged file changes nothing, and nothing in a file can make the program run or open something.
 
 ### Find
 

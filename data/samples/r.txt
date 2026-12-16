@@ -1,6 +1,7 @@
 # Counts the birds ⟦in the⟧ garden :)
 library(nlme)
-birds <- data.frame(name = c("Robin", 'Wren'), seen = c(1200, 3))
+seen <- c(1200, 3)
+birds <- data.frame(name = c("Robin", 'Wren'), seen = seen)
 
 count_birds <- function(seen) {
   total <- 0

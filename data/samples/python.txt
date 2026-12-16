@@ -11,9 +11,10 @@ def average(counts, digits=1):
 class Garden:
     '''A garden with its birds.'''
     name = 'Back garden'‸
+    minimum = 2500
 
     def report(self, birds):
         ## Only the birds that were seen
-        seen = [bird for bird in birds if bird.count > 2500]
+        seen = [bird for bird in birds if bird.count > self.minimum]
         print(f"{self.name}: {len(seen)} kinds", f'{math.pi}')
         return "None" if not seen else seen[0]

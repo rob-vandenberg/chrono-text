@@ -26,16 +26,17 @@
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// color_button.cpp 0.2.101
+// color_button.cpp 0.2.105
 
 // --- Version history ----------------------------------------------------
+// v0.2.105: The circle is 20 pixels
 // v0.2.101: Initial release
 
 namespace chrono_text {
 
 namespace {
 
-constexpr int circleSize = 16;  // pixels at 100%
+constexpr int circleSize = 20;  // pixels at 100%
 constexpr int beforeCircle = 8;
 constexpr int buttonWidth = 110;
 

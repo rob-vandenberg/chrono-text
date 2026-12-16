@@ -38,12 +38,12 @@
 #include <QDir>
 #include <QFile>
 #include <QFileInfo>
-#include <QMenu>
 #include <QPointer>
 #include <QPushButton>
 #include <QSettings>
 #include <QStandardPaths>
 #include <QTemporaryDir>
+#include <QRegularExpression>
 #include <QTest>
 #include <QTimer>
 
@@ -51,9 +51,10 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// test_vs_code_shortcuts.cpp 0.2.104
+// test_vs_code_shortcuts.cpp 0.2.105
 
 // --- Version history ----------------------------------------------------
+// v0.2.105: No menu at Import, the choices of an import
 // v0.2.104: Initial release
 
 using namespace chrono_text;
@@ -70,12 +71,13 @@ private slots:
     void theKeys_data();
     void theKeys();
     void theFile();
-    void theMenu();
     void theSet();
     void theSetTakesKeysAway();
     void theSetAtWork();
     void theFileOnTopOfTheSet();
     void theFileWithoutTheSet();
+    void onlyFreeKeys();
+    void clearedFirst();
     void cancelled();
     void whatIsLeftOut();
     void laterLinesWin();
@@ -91,9 +93,12 @@ private:
     void during(const std::vector<Step> &steps, const std::function<void()> &action);
     Step press(const QString &button);
     CShortcutsWindow *open();
-    void useSet() { open()->importButton()->menu()->actions().at(1)->trigger(); }
-    // From a File... in Keyboard Shortcuts; the buttons answer the messages.
+    // It comes in only with a file that changes something; this one has nothing for Chrono Text.
+    void useSet() { importFile(R"([{"key": "f9", "command": "something.we.do.not.have"}])", {"Yes", "OK"}); }
+    // Import... in Keyboard Shortcuts; the buttons answer the messages.
     void importFile(const QByteArray &text, const QStringList &buttons);
+    // The same with File › Import..., which keeps it at once.
+    void importMenuFile(const QByteArray &text, ImportChoices choices, const QString &answer);
     QString shown(const QString &id) const { return KeyboardCommands::keysText(m_window->keyboardCommands().keys(id)); }
     void setKeys(const QString &id, const QList<QKeySequence> &keys) { m_window->keyboardCommands().setKeys({{id, keys}}); }
 
@@ -105,7 +110,7 @@ private:
     std::unique_ptr<Preferences> m_preferences;
 };
 
-const QString question = QStringLiteral("This file holds only the shortcuts that were changed in VS Code. Load the default shortcuts of VS Code first?");
+const QString question = QStringLiteral("This file holds only the shortcuts that were changed. Load the default shortcuts of that program first?");
 const QString comment = QStringLiteral("Edit/Comment/Uncomment/Single Line Comment");
 
 QKeySequence key(const char *text)
@@ -219,7 +224,7 @@ void TestVsCodeShortcuts::importFile(const QByteArray &text, const QStringList &
     std::vector<Step> steps;
     for (const QString &button : buttons)
         steps.push_back(press(button));
-    during(steps, [window] { window->importButton()->menu()->actions().at(0)->trigger(); });
+    during(steps, [window] { window->importButton()->click(); });
 }
 
 void TestVsCodeShortcuts::theKeys_data()
@@ -286,29 +291,6 @@ void TestVsCodeShortcuts::theFile()
     QVERIFY(content->lines[2].isRemoval && content->lines[2].key.isEmpty());
     QVERIFY(content->lines[3].hasArguments);
     QCOMPARE(content->unreadable, 2);
-}
-
-// A click opens it, and the keyboard chooses in it.
-void TestVsCodeShortcuts::theMenu()
-{
-    CShortcutsWindow *window = open();
-    QTRY_COMPARE(QApplication::activeWindow(), window);
-    QStringList names;
-    QMenu *menu = window->importButton()->menu();
-    connect(menu, &QMenu::aboutToShow, menu, [&names, menu] {
-        // Once it is there: the click waits until it closes.
-        QTimer::singleShot(0, menu, [&names, menu] {
-            for (const QAction *action : menu->actions())
-                names << action->text();
-            QTest::keyClick(menu, Qt::Key_Down);
-            QTest::keyClick(menu, Qt::Key_Down);
-            QTest::keyClick(menu, Qt::Key_Return);
-        });
-    });
-    QTest::mouseClick(window->importButton(), Qt::LeftButton);
-    QTRY_COMPARE(names, QStringList({"From a File...", "Shortcuts of VS Code"}));
-    QTRY_COMPARE(shown("File/Save As..."), QString("Ctrl+Shift+S"));
-    QVERIFY(window->applyButton()->isEnabled());
 }
 
 void TestVsCodeShortcuts::theSet()
@@ -428,7 +410,12 @@ const QByteArray changes = R"([
 void TestVsCodeShortcuts::theFileOnTopOfTheSet()
 {
     importFile(changes, {"Yes", "OK"});
-    QCOMPARE(m_messages, QStringList({question, "Shortcuts taken over: 5."}));
+    QCOMPARE(m_messages.size(), 2);
+    QCOMPARE(m_messages.first(), question);
+    // New lost its key to the file, Reload from Disk to the set, where it does nothing. What the file itself takes away isn't lost.
+    QVERIFY(m_messages.last().startsWith("Shortcuts taken over: 5.\n\nLost their key:\nFile › New: Ctrl+N\nFile › Reload from Disk: Ctrl+R\n"));
+    QVERIFY(m_messages.last().contains(QRegularExpression("\nand \\d+ more$")));
+    QVERIFY(!m_messages.last().contains("Edit › Cut"));
     QCOMPARE(shown("File/Save"), QString("F9 Ctrl+K,S"));
     // Its keys win, over those of the set and of every other command.
     QCOMPARE(shown("Edit/Undo"), QString("Ctrl+K,Ctrl+X Ctrl+Z"));
@@ -444,44 +431,82 @@ void TestVsCodeShortcuts::theFileOnTopOfTheSet()
     QCOMPARE(shown("File/Save"), QString("Ctrl+S"));
     // Nothing is asked when the set is in use.
     QTRY_VERIFY(m_preferences->shortcutsWindow() == nullptr);
-    m_messages.clear();
     useSet();
+    m_messages.clear();
     importFile(changes, {"OK"});
-    QCOMPARE(m_messages, QStringList({"Shortcuts taken over: 5."}));
+    QCOMPARE(m_messages.size(), 1);
+    QVERIFY(m_messages.last().startsWith("Shortcuts taken over: 5.\n\nLost their key:\nFile › New: Ctrl+N\n"));
     QCOMPARE(shown("File/New"), QString());
 }
 
+const QByteArray swaps = R"([
+    { "key": "ctrl+k ctrl+x", "command": "undo" },
+    { "key": "ctrl+n", "command": "redo" },
+    { "key": "ctrl+s", "command": "editor.action.selectAll" },
+    { "key": "f9", "command": "workbench.action.files.save" },
+    { "key": "ctrl+s", "command": "-workbench.action.files.save" },
+    { "key": "ctrl+o ctrl+o", "command": "workbench.action.files.openFile" },
+])";
+
 void TestVsCodeShortcuts::theFileWithoutTheSet()
 {
-    importFile(R"([
-        { "key": "ctrl+k ctrl+x", "command": "undo" },
-        { "key": "ctrl+n", "command": "redo" },
-        { "key": "ctrl+s", "command": "editor.action.selectAll" },
-        { "key": "f9", "command": "workbench.action.files.save" },
-        { "key": "ctrl+s", "command": "-workbench.action.files.save" },
-        { "key": "ctrl+o ctrl+o", "command": "workbench.action.files.openFile" },
-    ])", {"No", "OK"});
-    QCOMPARE(m_messages.last(), QString("Shortcuts taken over: 3.\n\nNot taken over:\n"
-                                        "Edit › Undo: Ctrl+K is already used by Edit › Comment/Uncomment › Single Line Comment\n"
-                                        "Edit › Redo: Ctrl+N is already used by File › New"));
-    QCOMPARE(shown("Edit/Undo"), QString("Ctrl+Z Alt+Backspace"));
-    QCOMPARE(shown(comment), QString("Ctrl+K"));
-    // The file frees it, further on.
+    importFile(swaps, {"No", "OK"});
+    QCOMPARE(m_messages.last(), QString("Shortcuts taken over: 5.\n\nLost their key:\nFile › New: Ctrl+N\nFile › Save: Ctrl+S\n"
+                                        "Edit › Comment/Uncomment › Single Line Comment: Ctrl+K"));
+    // The file wins, also over a command that has only the first of its two keys.
+    QCOMPARE(shown("Edit/Undo"), QString("Ctrl+K,Ctrl+X Ctrl+Z Alt+Backspace"));
+    QCOMPARE(shown(comment), QString());
+    QVERIFY(shown("Edit/Redo").startsWith("Ctrl+N "));
+    QCOMPARE(shown("File/New"), QString());
     QCOMPARE(shown("Edit/Select All"), QString("Ctrl+S Ctrl+A"));
     QCOMPARE(shown("File/Save"), QString("F9"));
     QCOMPARE(shown("File/Open..."), QString("Ctrl+O,Ctrl+O"));  // its own key makes place
     QCOMPARE(shown("Text area/LINECUT"), QString("Ctrl+L"));
-    // A command that keeps its key is in the way of another.
-    start();
-    importFile(R"([
-        { "key": "ctrl+o", "command": "workbench.action.files.save" },
-        { "key": "ctrl+s", "command": "-workbench.action.files.save" },
-        { "key": "ctrl+s", "command": "editor.action.selectAll" },
-    ])", {"No", "OK"});
-    QCOMPARE(m_messages.last(), QString("Shortcuts taken over: 0.\n\nNot taken over:\nFile › Save: Ctrl+O is already used by File › Open...\n"
-                                        "Edit › Select All: Ctrl+S is already used by File › Save"));
-    QCOMPARE(shown("File/Save"), QString("Ctrl+S"));
+}
+
+// With "Overwrite existing keys" off no command loses a key.
+void TestVsCodeShortcuts::onlyFreeKeys()
+{
+    importMenuFile(swaps, {.overwrites = false, .clears = false}, "No");
+    QCOMPARE(m_messages.last(), QString("Shortcuts taken over: 1.\n\nNot taken over:\n"
+                                        "Edit › Undo: Ctrl+K is already used by Edit › Comment/Uncomment › Single Line Comment\n"
+                                        "Edit › Redo: Ctrl+N is already used by File › New\n"
+                                        "Edit › Select All: Ctrl+S is already used by File › Save\n"
+                                        "File › Open...: Ctrl+O is already used by File › Open..."));
+    QCOMPARE(shown("File/Save"), QString("Ctrl+S F9"));
     QCOMPARE(shown("Edit/Select All"), QString("Ctrl+A"));
+    QCOMPARE(shown("File/Open..."), QString("Ctrl+O"));
+    QCOMPARE(shown(comment), QString("Ctrl+K"));
+    // With the set: after the file comes what is free of it, and a key that does nothing there stays.
+    importMenuFile(R"([{"key": "alt+z", "command": "undo"}])", {.overwrites = false, .clears = false}, "Yes");
+    QCOMPARE(m_messages.last(), QString("Shortcuts taken over: 1."));
+    QCOMPARE(shown("Edit/Undo"), QString("Ctrl+Z Alt+Backspace Alt+Z"));
+    QCOMPARE(shown("View/Word wrap"), QString());
+    QCOMPARE(shown("Text area/LINECUT"), QString("Ctrl+L"));
+    QCOMPARE(shown(comment), QString("Ctrl+K"));
+}
+
+// With Clear the defaults come back first, so it is always asked whether the set has to be there.
+void TestVsCodeShortcuts::clearedFirst()
+{
+    useSet();
+    m_preferences->shortcutsWindow()->okButton()->click();
+    QTRY_VERIFY(m_preferences->shortcutsWindow() == nullptr);
+    importMenuFile(R"([{"key": "f9", "command": "undo"}])", {.overwrites = true, .clears = true}, "No");
+    QCOMPARE(shown("Edit/Undo"), QString("F9 Ctrl+Z Alt+Backspace"));
+    QCOMPARE(shown(comment), QString("Ctrl+K"));
+    QCOMPARE(shown("Text area/LINECUT"), QString("Ctrl+L"));
+}
+
+void TestVsCodeShortcuts::importMenuFile(const QByteArray &text, ImportChoices choices, const QString &answer)
+{
+    write("keybindings.json", text);
+    m_preferences->importAndExport().setFileChooser([this, choices](QWidget *, const QString &, ImportChoices &given) {
+        given = choices;
+        return QStringList{at("keybindings.json")};
+    });
+    during({[](QWidget *window) { qobject_cast<ImportWindow *>(window)->importButton()->click(); }, press(answer), press("OK")},
+           [this] { m_window->actionFor(Command::Import)->trigger(); });
 }
 
 void TestVsCodeShortcuts::cancelled()
@@ -506,10 +531,10 @@ void TestVsCodeShortcuts::whatIsLeftOut()
         { "key": "f11", "command": "-another.one" },
         "text",
     ])", {"Yes", "OK"});
-    QCOMPARE(m_messages.last(), QString("Shortcuts taken over: 0.\n\nNot taken over:\n"
+    QCOMPARE(m_messages.last().section("\n\nLost their key:", 0, 0), QString("Shortcuts taken over: 0.\n\nNot taken over:\n"
                                         "Edit › Undo: ctrl+k ctrl+l ctrl+m has more than two keys\n"
                                         "Edit › Redo: the key ctrl+[IntlBackslash] isn't known to Chrono Text\n"
-                                        "File › Save: f9 works only under a condition in VS Code\n"
+                                        "File › Save: f9 works only under a condition in that program\n"
                                         "Edit › Select All: f10 gives the command arguments\n"
                                         "File › New: A is reserved\n\n"
                                         "Also not taken over:\nCommands that Chrono Text doesn't have: 2.\nLines that aren't a shortcut: 1."));
@@ -533,7 +558,7 @@ void TestVsCodeShortcuts::laterLinesWin()
         { "key": "f10", "command": "workbench.action.files.openFile" },
         { "key": "f10", "command": "-workbench.action.files.openFile" },
     ])", {"Yes", "OK"});
-    QCOMPARE(m_messages.last(), QString("Shortcuts taken over: 2."));
+    QCOMPARE(m_messages.last().section("\n\n", 0, 0), QString("Shortcuts taken over: 2."));
     QCOMPARE(shown("Edit/Undo"), QString("Ctrl+Z"));
     QCOMPARE(shown("Edit/Redo"), QString("F9 Ctrl+Y Ctrl+Shift+Z"));
     QCOMPARE(shown("Edit/Select All"), QString("Ctrl+A"));
@@ -554,7 +579,7 @@ void TestVsCodeShortcuts::aDamagedFile()
 void TestVsCodeShortcuts::theMenuFile()
 {
     write("keybindings.json", changes);
-    m_preferences->importAndExport().setFileChooser([this](QWidget *, const QString &) { return QStringList{at("keybindings.json")}; });
+    m_preferences->importAndExport().setFileChooser([this](QWidget *, const QString &, ImportChoices &) { return QStringList{at("keybindings.json")}; });
     const auto start = [](QWidget *window) {
         auto *importing = qobject_cast<ImportWindow *>(window);
         QVERIFY(importing != nullptr);
@@ -570,7 +595,8 @@ void TestVsCodeShortcuts::theMenuFile()
            }, press("Cancel")},
            [this] { m_window->actionFor(Command::Import)->trigger(); });
     during({start, press("Yes"), press("OK")}, [this] { m_window->actionFor(Command::Import)->trigger(); });
-    QCOMPARE(m_messages, QStringList({question, question, "Shortcuts taken over: 5."}));
+    QCOMPARE(m_messages.mid(0, 2), QStringList({question, question}));
+    QVERIFY(m_messages.size() == 3 && m_messages.last().startsWith("Shortcuts taken over: 5."));
     // It is kept at once.
     this->start();
     QCOMPARE(shown("File/Save"), QString("F9 Ctrl+K,S"));
