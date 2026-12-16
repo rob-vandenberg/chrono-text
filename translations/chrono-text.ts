@@ -2116,7 +2116,7 @@ Open it?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/menus/view_menu.cpp" line="+19"/>
+        <location filename="../src/menus/view_menu.cpp" line="+20"/>
         <source>&amp;View</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2516,16 +2516,6 @@ Open it?</source>
     <message>
         <location line="+1"/>
         <source>Syn&amp;chronize Horizontal Scrolling</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location line="+2"/>
-        <source>T&amp;ext Direction RTL</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>Te&amp;xt Direction LTR</source>
         <translation type="unfinished"></translation>
     </message>
     <message>

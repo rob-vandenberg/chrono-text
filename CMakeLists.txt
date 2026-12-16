@@ -1,10 +1,11 @@
 cmake_minimum_required(VERSION 3.16)
-project(chrono-text VERSION 0.2.94 LANGUAGES CXX)
+project(chrono-text VERSION 0.2.95 LANGUAGES CXX)
 
 # --- Version ------------------------------------------------------------
-# CMakeLists.txt 0.2.94
+# CMakeLists.txt 0.2.95
 
 # --- Version history ----------------------------------------------------
+# v0.2.95: Brackets that belong together light up; Text Direction is gone
 # v0.2.94: Mark
 # v0.2.93: File types and the folder of the settings
 # v0.2.92: Backup, large files and dropped files
@@ -351,9 +352,12 @@ add_library(chrono_text_core STATIC
     src/search_results/search_in_results_window.cpp
     src/search_results/text_in_memory.cpp
     src/search/text_in_view.cpp
+    src/highlights/bracket_light.cpp
+    src/highlights/bracket_lights.cpp
     src/highlights/highlight_rules.cpp
     src/highlights/link_finder.cpp
     src/highlights/matching_tags.cpp
+    src/highlights/partner_search.cpp
     src/highlights/same_word.cpp
     src/highlights/tag_finder.cpp
     src/highlights/text_highlights.cpp
@@ -716,6 +720,11 @@ target_compile_options(test_tab_areas PRIVATE -Wall -Wextra -Wpedantic)
 target_link_libraries(test_tab_areas PRIVATE chrono_text_core Qt6::Test)
 add_test(NAME test_tab_areas COMMAND test_tab_areas)
 set_tests_properties(test_tab_areas PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+add_executable(test_brackets tests/test_brackets.cpp)
+target_compile_options(test_brackets PRIVATE -Wall -Wextra -Wpedantic)
+target_link_libraries(test_brackets PRIVATE chrono_text_core Qt6::Test)
+add_test(NAME test_brackets COMMAND test_brackets)
+set_tests_properties(test_brackets PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
 add_executable(test_mark tests/test_mark.cpp)
 target_compile_options(test_mark PRIVATE -Wall -Wextra -Wpedantic)
 target_link_libraries(test_mark PRIVATE chrono_text_core Qt6::Test)

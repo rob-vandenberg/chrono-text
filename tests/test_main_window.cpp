@@ -16,9 +16,10 @@
 #include <QtTest>
 
 // --- Version ------------------------------------------------------------
-// test_main_window.cpp 0.2.94
+// test_main_window.cpp 0.2.95
 
 // --- Version history ----------------------------------------------------
+// v0.2.95: Text Direction is gone
 // v0.2.94: The names of Mark
 // v0.2.91: Print works
 // v0.2.90: Load Session works
@@ -200,8 +201,6 @@ void TestMainWindow::itemsHaveTheShortcutsOfTheDescription_data()
                                        << QKeySequence(Qt::CTRL | Qt::SHIFT | Qt::Key_PageUp);
     QTest::newRow("Unfold Level 8") << QStringList{"&View", "Unfold Level", "8"}
                                     << QKeySequence(Qt::ALT | Qt::SHIFT | Qt::Key_8);
-    QTest::newRow("Text Direction LTR") << QStringList{"&View", "Te&xt Direction LTR"}
-                                        << QKeySequence(Qt::CTRL | Qt::ALT | Qt::Key_L);
     QTest::newRow("Rename has none") << QStringList{"&File", "&Rename..."} << QKeySequence();
 }
 

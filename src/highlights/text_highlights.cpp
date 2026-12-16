@@ -17,14 +17,16 @@
 
 #include "highlights/text_highlights.h"
 
+#include "highlights/bracket_lights.h"
 #include "highlights/matching_tags.h"
 #include "highlights/same_word.h"
 #include "highlights/text_links.h"
 
 // --- Version ------------------------------------------------------------
-// text_highlights.cpp 0.2.83
+// text_highlights.cpp 0.2.95
 
 // --- Version history ----------------------------------------------------
+// v0.2.95: Brackets that belong together light up
 // v0.2.83: Links in both areas of tabs
 // v0.2.71: Initial release
 
@@ -38,6 +40,7 @@ TextHighlights::TextHighlights(DocumentTabs *tabs, TextStyler *styler, const Hig
     , m_links(new TextLinks(tabs, styler, showProblem, this))
     , m_otherLinks(new TextLinks(tabs, styler, std::move(showProblem), this, DocumentTabs::Which::Other))
 {
+    new BracketLights(tabs, this);
     setRules(rules);
 }
 

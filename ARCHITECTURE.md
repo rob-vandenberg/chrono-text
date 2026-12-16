@@ -340,3 +340,5 @@ C++20, Qt 6 Widgets, built with CMake.
 162. `Marker` searches in a copy of the text beside the program and marks in turns of 10 ms. Esc reaches it through a filter on the application that is only there while it works, so that the Find window doesn't close on it.
 163. The commands of one row of colors stand one after the other in `Command`: `MarkCommands` counts on it.
 164. `test_settings_pages` goes through every page of the Settings window at its first size, on a screen of 1920 x 1080: no page may be wider.
+165. The light of the brackets belongs to the text area, not to the tab in use (`src/highlights/bracket_light.*`), so both areas show their own. `BracketLights` gives one to each area that shows. It looks again when the text area tells that the caret moved, right before painting.
+166. `PartnerSearch` looks for the partner in turns: 5 ms at once, then 10 ms between two keys, and it starts again when the text changes. The text area's own search would hold up the window in a large text. It gives colors on the way, in steps that grow within one long line.

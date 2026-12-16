@@ -629,7 +629,11 @@ to 4), and the owner's decisions.
    the last one. An offset inside a character or a line ending goes to the place before it. A folded or hidden line opens. Go is grey while the field is empty.
 5. Go to Matching Brace: from the bracket before the caret, else the one behind it, to behind its partner; the same command goes back. Select All In-between selects from one to the
    other, with both. Only brackets with the same color belong together. No bracket or no partner: nothing happens.
-6. Find characters in range... opens a window that stays beside the text: Non-ASCII characters (chosen at first), ASCII characters (0-127), or a custom range (0-255); up or down
+6. A bracket at the caret, one of ( ) [ ] { }, lights up with its partner, by itself and at once: the sign before the caret counts first, else the one behind it. With indent guides shown, the guide that joins them lights up too. Without a partner that bracket alone lights up, in the color of an error, also when another one stands on the other side of the caret.
+   1. Brackets belong together by the rule of item 5. The colors are those of the theme ("Matching braces" and "Braces without a match" in the Theme Editor).
+   2. Each text area shows its own caret's; with more than one caret the main one counts. It isn't printed and is no change of the file.
+   3. A partner that is far away lights up a moment later; typing never waits for it. A large file does without, unless "Matching brackets" is left on in Settings › Files › Large files, which holds for tags too.
+7. Find characters in range... opens a window that stays beside the text: Non-ASCII characters (chosen at first), ASCII characters (0-127), or a custom range (0-255); up or down
    (down), and Wrap around (off). It selects the next whole character whose number is in the range; a line ending of two characters is found as one. Wrong numbers, nothing found and
    going round are told at the bottom of the window.
 
@@ -802,7 +806,6 @@ to 4), and the owner's decisions.
    1. It never changes the file. With unsaved changes it doesn't start, and says: Save the changes first, then start monitoring. Grey for a tab without a file.
    2. A file that became shorter, or that is a new file with the same name, is read from its start. It stops when the file is gone, with a message in the status bar, and when the tab gets another file name. A next start of the program doesn't go on with it.
    3. Once something was added, Undo no longer goes back to before it.
-6. Text Direction RTL and LTR are grey: the text area can't do that on Linux.
 
 ### The tabs (the View menu and Settings › Window › Tabs; description 20)
 

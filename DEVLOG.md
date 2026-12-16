@@ -465,3 +465,7 @@ File types: which kinds of files the desktop opens with Chrono Text, per languag
 ## 0.2.94 (16 December 2026)
 
 Mark: a tab in the Find window, five colors for words and selections, jumping to marks, copying and clearing them. A million marks take about two seconds, and the window works meanwhile. A new test goes through all pages of the Settings window at 100% and 150%. This is the last of steps 10 to 15.
+
+## 0.2.95 (16 December 2026)
+
+A bracket at the caret and its partner light up, with the indent guide between them; a bracket without a partner lights up in the color of an error. In 200 MB typing is as fast as before. The two items for the direction of the text are gone from the View menu.

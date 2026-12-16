@@ -1,9 +1,10 @@
 #include "menus.h"
 
 // --- Version ------------------------------------------------------------
-// view_menu.cpp 0.2.86
+// view_menu.cpp 0.2.95
 
 // --- Version history ----------------------------------------------------
+// v0.2.95: Text Direction is gone
 // v0.2.86: Function List
 // v0.2.85: Folder as Workspace
 // v0.2.84: Document List and Document Map
@@ -114,9 +115,6 @@ const MenuDefinition &viewMenu()
         {0, menuSeparator},
         {0, QT_TRANSLATE_NOOP("Menu", "Sy&nchronize Vertical Scrolling"), "", Command::SynchronizeVertical},
         {0, QT_TRANSLATE_NOOP("Menu", "Syn&chronize Horizontal Scrolling"), "", Command::SynchronizeHorizontal},
-        {0, menuSeparator},
-        {0, QT_TRANSLATE_NOOP("Menu", "T&ext Direction RTL"), "Ctrl+Alt+R"},
-        {0, QT_TRANSLATE_NOOP("Menu", "Te&xt Direction LTR"), "Ctrl+Alt+L"},
         {0, menuSeparator},
         {0, QT_TRANSLATE_NOOP("Menu", "Monito&ring (tail -f)"), "", Command::Monitoring},
     }};
