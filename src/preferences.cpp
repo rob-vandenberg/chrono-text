@@ -27,6 +27,7 @@
 #include "import_export/import_and_export.h"
 #include "import_export/import_choices.h"
 #include "import_export/shortcuts_file.h"
+#include "macros/edit_macros_window.h"
 #include "main_window.h"
 #include "search/finder.h"
 #include "search/incremental_search.h"
@@ -62,9 +63,10 @@
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// preferences.cpp 0.2.106
+// preferences.cpp 0.2.108
 
 // --- Version history ----------------------------------------------------
+// v0.2.108: Opens Edit Macros, after it closed Keyboard Shortcuts
 // v0.2.106: Delete All Settings names the macros
 // v0.2.105: The choices of an import of shortcuts
 // v0.2.104: The ready-made shortcuts of another editor
@@ -137,6 +139,7 @@ Preferences::Preferences(MainWindow &mainWindow, Appearance &appearance, QSettin
 {
     connect(&m_mainWindow, &MainWindow::preferencesAsked, this, &Preferences::open);
     connect(&m_mainWindow, &MainWindow::keyboardShortcutsAsked, this, &Preferences::openShortcuts);
+    connect(&m_mainWindow, &MainWindow::editMacrosAsked, this, &Preferences::openMacros);
     connect(&m_mainWindow, &MainWindow::toolbarSettingsAsked, this, &Preferences::openToolbarSettings);
     connect(&m_mainWindow, &MainWindow::searchEngineAsked, this, &Preferences::openSearchEngine);
     connect(&m_mainWindow, &MainWindow::themeEditorAsked, this, &Preferences::openThemeEditor);
@@ -313,6 +316,14 @@ void Preferences::openShortcuts()
         giveKeys(*m_shortcuts, [&commands](int direction) { commands.stepScale(direction); });
     }
     bringForward(m_shortcuts);
+}
+
+void Preferences::openMacros()
+{
+    // Both change the keys of the macros. It asks about its own changes first.
+    if (m_shortcuts != nullptr && !m_shortcuts->close())
+        return;
+    EditMacrosWindow(m_mainWindow.keyboardCommands(), &m_mainWindow).exec();
 }
 
 CShortcutsWindow *Preferences::shortcutsWindow() const

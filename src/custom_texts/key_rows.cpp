@@ -27,9 +27,10 @@
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// key_rows.cpp 0.2.106
+// key_rows.cpp 0.2.108
 
 // --- Version history ----------------------------------------------------
+// v0.2.108: Can show the keys of another action
 // v0.2.106: Initial release
 
 namespace chrono_text {
@@ -55,6 +56,13 @@ KeyRows::KeyRows(CShortcutProgram &program, const QString &id, std::function<QSt
     m_addKey->setObjectName(QStringLiteral("addKey"));
     m_addKey->setAutoDefault(false);
     connect(m_addKey, &QPushButton::clicked, this, &KeyRows::askKey);
+}
+
+void KeyRows::setAction(const QString &id)
+{
+    m_id = id;
+    m_keys = {{id, m_program.keys(id)}};
+    showKeys();
 }
 
 void KeyRows::askKey()

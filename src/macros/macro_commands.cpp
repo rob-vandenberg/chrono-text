@@ -33,9 +33,10 @@
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// macro_commands.cpp 0.2.107
+// macro_commands.cpp 0.2.108
 
 // --- Version history ----------------------------------------------------
+// v0.2.108: Edit Macros is gray without a saved macro and while recording
 // v0.2.107: Run a Macro Multiple Times, and searches
 // v0.2.106: Initial release
 
@@ -167,6 +168,7 @@ void MacroCommands::showUsable()
     m_actions.at(Command::PlayMacro)->setEnabled(hasRecording);
     m_actions.at(Command::SaveMacro)->setEnabled(hasRecording && !m_macros->isRecordingSaved());
     m_actions.at(Command::RunMacro)->setEnabled(hasRecording || (!isRecording && !m_macros->all().isEmpty()));
+    m_actions.at(Command::EditMacros)->setEnabled(!isRecording && !m_macros->all().isEmpty());
     if (m_runs != nullptr)
         m_runs->setRecording(isRecording);
 }

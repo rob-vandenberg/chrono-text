@@ -1,10 +1,11 @@
 cmake_minimum_required(VERSION 3.16)
-project(chrono-text VERSION 0.2.107 LANGUAGES CXX)
+project(chrono-text VERSION 0.2.108 LANGUAGES CXX)
 
 # --- Version ------------------------------------------------------------
-# CMakeLists.txt 0.2.107
+# CMakeLists.txt 0.2.108
 
 # --- Version history ----------------------------------------------------
+# v0.2.108: Edit Macros, test_edit_macros
 # v0.2.107: Macros: searches, many runs and the import, test_macro_runs
 # v0.2.106: Macros, test_macros
 # v0.2.105: The choices of an import of shortcuts
@@ -405,6 +406,11 @@ add_library(chrono_text_core STATIC
     src/macros/macro_runs.cpp
     src/macros/text_commands.cpp
     src/macros/run_macro_window.cpp
+    src/macros/step_names.cpp
+    src/macros/edited_macros.cpp
+    src/macros/step_list.cpp
+    src/macros/edit_macros_window.cpp
+    src/documents/file_window_choices.cpp
     src/import_export/added_macros.cpp
     src/import_export/merged_macros.cpp
     src/search/text_search.cpp
@@ -654,6 +660,12 @@ target_compile_options(test_macros PRIVATE -Wall -Wextra -Wpedantic)
 target_link_libraries(test_macros PRIVATE chrono_text_core Qt6::Test)
 add_test(NAME test_macros COMMAND test_macros)
 set_tests_properties(test_macros PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+
+add_executable(test_edit_macros tests/test_edit_macros.cpp)
+target_compile_options(test_edit_macros PRIVATE -Wall -Wextra -Wpedantic)
+target_link_libraries(test_edit_macros PRIVATE chrono_text_core Qt6::Test)
+add_test(NAME test_edit_macros COMMAND test_edit_macros)
+set_tests_properties(test_edit_macros PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
 
 add_executable(test_macro_runs tests/test_macro_runs.cpp)
 target_compile_options(test_macro_runs PRIVATE -Wall -Wextra -Wpedantic)

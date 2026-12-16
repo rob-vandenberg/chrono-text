@@ -34,9 +34,10 @@ class MainWindow;
 class QSettings;
 
 // --- Version ------------------------------------------------------------
-// preferences.h 0.2.97
+// preferences.h 0.2.108
 
 // --- Version history ----------------------------------------------------
+// v0.2.108: Opens Edit Macros
 // v0.2.97: Import and Export of the menu File; each window has files of its own
 // v0.2.96: Keyboard Shortcuts is a window of its own
 // v0.2.87: Toolbar Settings opens the page
@@ -72,6 +73,7 @@ public:
     CSettingsWindow *window() const;
     // The same for Settings › Keyboard Shortcuts....
     void openShortcuts();
+    void openMacros();
     CShortcutsWindow *shortcutsWindow() const;
     // The same for the Theme Editor, which opens at the language of the current tab.
     void openThemeEditor();

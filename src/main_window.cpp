@@ -98,9 +98,10 @@
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// main_window.cpp 0.2.107
+// main_window.cpp 0.2.108
 
 // --- Version history ----------------------------------------------------
+// v0.2.108: Asks for the window Edit Macros
 // v0.2.107: Macros with searches
 // v0.2.106: The menu Macro
 // v0.2.103: The status bar says that a second key is waited for
@@ -760,6 +761,9 @@ void MainWindow::run(Command command)
         return;
     case Command::KeyboardShortcuts:
         emit keyboardShortcutsAsked();
+        return;
+    case Command::EditMacros:
+        emit editMacrosAsked();
         return;
     case Command::ThemeEditor:
         emit themeEditorAsked();

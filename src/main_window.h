@@ -65,9 +65,10 @@ class DocumentCommands;
 }
 
 // --- Version ------------------------------------------------------------
-// main_window.h 0.2.106
+// main_window.h 0.2.108
 
 // --- Version history ----------------------------------------------------
+// v0.2.108: Asks for the window Edit Macros
 // v0.2.106: The menu Macro
 // v0.2.103: The status bar says that a second key is waited for
 // v0.2.99: Hides itself before it goes
@@ -208,6 +209,8 @@ signals:
     void preferencesAsked();
     // Settings › Keyboard Shortcuts... was chosen.
     void keyboardShortcutsAsked();
+    // Macro › Edit Macros... was chosen.
+    void editMacrosAsked();
     void importAsked();
     void exportAsked();
     // Edit › On Selection › Change Search Engine... was chosen.

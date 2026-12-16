@@ -17,18 +17,21 @@
 
 #include "settings_pages/color_button.h"
 
+#include "settings/exact_font.h"
 #include "settings/program_scale.h"
 #include "settings/scaled_sizes.h"
 
+#include <QFontDatabase>
 #include <QStyleOptionButton>
 #include <QStylePainter>
 
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// color_button.cpp 0.2.105
+// color_button.cpp 0.2.108
 
 // --- Version history ----------------------------------------------------
+// v0.2.108: The code of the color in Noto Sans Mono
 // v0.2.105: The circle is 20 pixels
 // v0.2.101: Initial release
 
@@ -68,7 +71,11 @@ void ColorButton::paintEvent(QPaintEvent *)
         return;
     const int size = scaledSize(circleSize);
     const int between = scaledSize(beforeCircle);
-    const int letters = fontMetrics().horizontalAdvance(code);
+    // Only the letters: the size of the button follows the font of the program.
+    QFont font = this->font();
+    font.setFamilies({QStringLiteral("Noto Sans Mono"), QFontDatabase::systemFont(QFontDatabase::FixedFont).family()});
+    painter.setFont(exactFont(font, exactPixelSize(this->font())));
+    const int letters = painter.fontMetrics().horizontalAdvance(code);
     const int left = (width() - letters - between - size) / 2;
     painter.drawItemText(QRect(left, 0, letters, height()), Qt::AlignLeft | Qt::AlignVCenter | Qt::TextSingleLine, option.palette, isEnabled(), code, QPalette::ButtonText);
     painter.setRenderHint(QPainter::Antialiasing);

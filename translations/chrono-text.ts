@@ -779,7 +779,7 @@ Open it?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/documents/save_dialog.cpp" line="+51"/>
+        <location filename="../src/documents/save_dialog.cpp" line="+53"/>
         <source>Append extension</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1037,7 +1037,7 @@ Open it?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/import_export/import_choices.cpp" line="+44"/>
+        <location filename="../src/import_export/import_choices.cpp" line="+45"/>
         <source>Overwrite existing keys</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1108,12 +1108,12 @@ Open it?</source>
 <context>
     <name>MainWindow</name>
     <message>
-        <location filename="../src/main_window.cpp" line="+329"/>
+        <location filename="../src/main_window.cpp" line="+330"/>
         <source>Start or Stop Recording</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+602"/>
+        <location line="+605"/>
         <source>Line %1 has no number. Nothing was sorted.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3706,7 +3706,7 @@ Open it?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/menus/macro_menu.cpp" line="+30"/>
+        <location filename="../src/menus/macro_menu.cpp" line="+31"/>
         <source>&amp;Macro</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3733,6 +3733,11 @@ Open it?</source>
     <message>
         <location line="+1"/>
         <source>Run a Macro &amp;Multiple Times...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>&amp;Edit Macros...</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -3851,7 +3856,7 @@ Open it?</source>
 <context>
     <name>Sessions</name>
     <message>
-        <location filename="../src/sessions/session_dialogs.cpp" line="+46"/>
+        <location filename="../src/sessions/session_dialogs.cpp" line="+48"/>
         <source>All types (*)</source>
         <translation type="unfinished"></translation>
     </message>
@@ -6215,6 +6220,114 @@ Open it?</source>
     <message>
         <location line="+1"/>
         <source>Edit mode</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>StepNames</name>
+    <message>
+        <location filename="../src/macros/step_names.cpp" line="+42"/>
+        <source>%1, with Shift</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+8"/>
+        <source>Type “%1”</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+8"/>
+        <source>Go back to one caret</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>A command that isn&apos;t there any more</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>Select a column</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Put %1 carets in the text</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Put the caret at position %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Select from position %1 to %2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+11"/>
+        <source>Find the next “%1”</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Find the previous “%1”</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Count “%1”</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Find every “%1”</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Find every “%1” in all tabs</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Replace “%1” with “%2”</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Replace every “%1” with “%2”</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Replace every “%1” with “%2” in all tabs</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Find “%1” in the files of %2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Replace “%1” with “%2” in the files of %3</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Mark every “%1”</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Clear all marks</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Copy the marked text</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -11758,6 +11871,64 @@ Open it?</source>
     </message>
 </context>
 <context>
+    <name>chrono_text::EditMacrosWindow</name>
+    <message>
+        <location filename="../src/macros/edit_macros_window.cpp" line="+59"/>
+        <source>De&amp;lete Macro</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+7"/>
+        <source>Edit Macros</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+8"/>
+        <source>&amp;Macros:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>&amp;Name:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>&amp;Keys:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>&amp;Steps:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+27"/>
+        <source>&amp;OK</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>&amp;Cancel</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>&amp;Apply</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+94"/>
+        <source>A macro has no name.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>There are two macros with the name “%1”.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>chrono_text::EncodingCommands</name>
     <message>
         <location filename="../src/documents/encoding_commands.cpp" line="+105"/>
@@ -13016,7 +13187,7 @@ Keep this file in editor?</source>
 <context>
     <name>chrono_text::KeyRows</name>
     <message>
-        <location filename="../src/custom_texts/key_rows.cpp" line="+92"/>
+        <location filename="../src/custom_texts/key_rows.cpp" line="+100"/>
         <source>no key</source>
         <translation type="unfinished"></translation>
     </message>
@@ -13024,7 +13195,7 @@ Keep this file in editor?</source>
 <context>
     <name>chrono_text::KeyboardCommands</name>
     <message>
-        <location filename="../src/keyboard_commands.cpp" line="+171"/>
+        <location filename="../src/keyboard_commands.cpp" line="+172"/>
         <source>Search settings</source>
         <translation type="unfinished"></translation>
     </message>
@@ -13197,7 +13368,7 @@ Keep this file in editor?</source>
 <context>
     <name>chrono_text::Preferences</name>
     <message>
-        <location filename="../src/preferences.cpp" line="+210"/>
+        <location filename="../src/preferences.cpp" line="+213"/>
         <source>Imported settings</source>
         <translation type="unfinished"></translation>
     </message>
@@ -13224,7 +13395,7 @@ Keep this file in editor?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+234"/>
+        <location line="+242"/>
         <source>Every setting will be deleted, your keyboard shortcuts, custom texts, macros, own keywords and extensions, and your changes to the themes that come with the program included. Your files, unsaved texts and your own themes are kept. A factory reset cannot be undone.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -13702,6 +13873,29 @@ The settings of now would replace those in the folder.</source>
     <message>
         <location line="+8"/>
         <source>The folder can&apos;t be opened: &quot;%1&quot;.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>chrono_text::StepList</name>
+    <message>
+        <location filename="../src/macros/step_list.cpp" line="+93"/>
+        <source>Change &amp;Text</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Move &amp;Up</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Move &amp;Down</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>D&amp;elete Step</source>
         <translation type="unfinished"></translation>
     </message>
 </context>

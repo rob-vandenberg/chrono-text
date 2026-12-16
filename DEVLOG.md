@@ -517,3 +517,7 @@ The menu Macro: what is typed and done in the text is recorded, played back as o
 ## 0.2.107 (16 December 2026)
 
 Searches are part of a macro, with their own text and choices; the Find window keeps its own. Run a Macro Multiple Times plays a macro a number of times or until the end of the file, as one step for Undo in each file. While a macro is played, keys and clicks do nothing, and Esc stops it. The macros in a shortcuts file of the reference program are imported with their keys and submenus, and the message names each step that Chrono Text can't do.
+
+## 0.2.108 (16 December 2026)
+
+Macro › Edit Macros... opens a window with the saved macros: the name, the keys and the steps of each, in plain words. A typed text can be changed, a step moved or deleted, and a whole macro deleted; nothing counts before Apply or OK. The tick boxes in all file windows stand between the list of files and the name. The codes in the color buttons are in Noto Sans Mono.

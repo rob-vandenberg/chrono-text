@@ -17,20 +17,22 @@
 
 #include "documents/save_dialog.h"
 
+#include "documents/file_window_choices.h"
+
 #include <QCheckBox>
 #include <QComboBox>
 #include <QCoreApplication>
 #include <QDir>
 #include <QEvent>
 #include <QFileInfo>
-#include <QGridLayout>
 #include <QLineEdit>
 #include <QSignalBlocker>
 
 // --- Version ------------------------------------------------------------
-// save_dialog.cpp 0.1.57
+// save_dialog.cpp 0.2.108
 
 // --- Version history ----------------------------------------------------
+// v0.2.108: The tick boxes above the name
 // v0.1.57: Initial release
 
 namespace chrono_text {
@@ -62,8 +64,7 @@ SaveDialog::SaveDialog(QWidget *parent, const QString &title, const QString &sug
 QCheckBox *SaveDialog::addCheckBox(const QString &text)
 {
     auto *checkBox = new QCheckBox(text, this);
-    if (auto *grid = qobject_cast<QGridLayout *>(layout()))
-        grid->addWidget(checkBox, grid->rowCount(), 0, 1, grid->columnCount());
+    addChoice(*this, checkBox);
     return checkBox;
 }
 

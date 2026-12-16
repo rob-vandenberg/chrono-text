@@ -17,16 +17,18 @@
 
 #include "sessions/session_dialogs.h"
 
+#include "documents/file_window_choices.h"
+
 #include <QCheckBox>
 #include <QCoreApplication>
 #include <QDir>
 #include <QFileDialog>
-#include <QGridLayout>
 
 // --- Version ------------------------------------------------------------
-// session_dialogs.cpp 0.2.90
+// session_dialogs.cpp 0.2.108
 
 // --- Version history ----------------------------------------------------
+// v0.2.108: The tick box above the name
 // v0.2.90: Initial release
 
 namespace chrono_text {
@@ -67,8 +69,7 @@ SessionSaveChoice chooseToSave(QWidget *parent, const QString &folder, const QSt
     dialog.selectFile(QStringLiteral("session.") + dialog.defaultSuffix());
     auto *folders = new QCheckBox(translated(QT_TRANSLATE_NOOP("Sessions", "Save Folder as Workspace too")), &dialog);
     folders->setEnabled(hasFolders);
-    if (auto *grid = qobject_cast<QGridLayout *>(dialog.layout()))
-        grid->addWidget(folders, grid->rowCount(), 0, 1, grid->columnCount());
+    addChoice(dialog, folders);
     if (dialog.exec() != QDialog::Accepted)
         return {};
     return {.path = dialog.selectedFiles().value(0), .withFolders = folders->isChecked()};

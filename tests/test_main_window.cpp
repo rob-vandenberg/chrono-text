@@ -16,9 +16,10 @@
 #include <QtTest>
 
 // --- Version ------------------------------------------------------------
-// test_main_window.cpp 0.2.106
+// test_main_window.cpp 0.2.108
 
 // --- Version history ----------------------------------------------------
+// v0.2.108: Edit Macros
 // v0.2.106: The menu Macro
 // v0.2.97: Import... and Export...
 // v0.2.96: Keyboard Shortcuts...
@@ -228,7 +229,7 @@ void TestMainWindow::eachMenuStartsAndEndsAsTheDescriptionSays()
         {"ANSI", "Convert to UTF-16 LE BOM"},
         {"None (Normal Text)", "User-Defined"},
         {"&Preferences...", "&Theme Editor..."},
-        {"Start &Recording", "Run a Macro &Multiple Times..."},
+        {"Start &Recording", "&Edit Macros..."},
         {"About", "About"},
     };
     QCOMPARE(topMenus(window).size(), expected.size());

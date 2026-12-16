@@ -764,12 +764,12 @@ msgctxt "Documents|"
 msgid "Open"
 msgstr ""
 
-#: ../src/documents/save_dialog.cpp:51
+#: ../src/documents/save_dialog.cpp:53
 msgctxt "Documents|"
 msgid "Append extension"
 msgstr ""
 
-#: ../src/documents/save_dialog.cpp:54
+#: ../src/documents/save_dialog.cpp:56
 msgctxt "Documents|"
 msgid "Open the copy after saving"
 msgstr ""
@@ -1036,22 +1036,22 @@ msgctxt "Import|"
 msgid "This file holds only the shortcuts that were changed. Load the default shortcuts of that program first?"
 msgstr ""
 
-#: ../src/import_export/import_choices.cpp:44
+#: ../src/import_export/import_choices.cpp:45
 msgctxt "Import|"
 msgid "Overwrite existing keys"
 msgstr ""
 
-#: ../src/import_export/import_choices.cpp:45
+#: ../src/import_export/import_choices.cpp:46
 msgctxt "Import|"
 msgid "On: the file wins; another command that has the same key loses it. Off: your keys stay; a key from the file only comes in when it is free."
 msgstr ""
 
-#: ../src/import_export/import_choices.cpp:47
+#: ../src/import_export/import_choices.cpp:48
 msgctxt "Import|"
 msgid "Clear existing shortcuts before import"
 msgstr ""
 
-#: ../src/import_export/import_choices.cpp:48
+#: ../src/import_export/import_choices.cpp:49
 msgctxt "Import|"
 msgid "All shortcuts go back to how they were when Chrono Text was installed. Then the file is imported."
 msgstr ""
@@ -1105,34 +1105,34 @@ msgctxt "InsertText|"
 msgid "Can't insert this text: the encoding %1 doesn't have the character \"%2\"."
 msgstr ""
 
-#: ../src/main_window.cpp:329
+#: ../src/main_window.cpp:330
 msgctxt "MainWindow|"
 msgid "Start or Stop Recording"
 msgstr ""
 
-#: ../src/main_window.cpp:931
+#: ../src/main_window.cpp:935
 #, qt-format
 msgctxt "MainWindow|"
 msgid "Line %1 has no number. Nothing was sorted."
 msgstr ""
 
-#: ../src/main_window.cpp:944
+#: ../src/main_window.cpp:948
 msgctxt "MainWindow|"
 msgid "Clear Change History"
 msgstr ""
 
-#: ../src/main_window.cpp:945
+#: ../src/main_window.cpp:949
 msgctxt "MainWindow|"
 msgid "The marks of changed lines go, and Undo can't go back any more. The text stays as it is."
 msgstr ""
 
-#: ../src/main_window.cpp:982
+#: ../src/main_window.cpp:986
 #, qt-format
 msgctxt "MainWindow|"
 msgid "%1 was pressed. Waiting for the second key..."
 msgstr ""
 
-#: ../src/main_window.cpp:987
+#: ../src/main_window.cpp:991
 #, qt-format
 msgctxt "MainWindow|"
 msgid "%1 is no shortcut"
@@ -3582,34 +3582,39 @@ msgctxt "Menu|"
 msgid "&Theme Editor..."
 msgstr ""
 
-#: ../src/menus/macro_menu.cpp:30
+#: ../src/menus/macro_menu.cpp:31
 msgctxt "Menu|"
 msgid "&Macro"
 msgstr ""
 
-#: ../src/menus/macro_menu.cpp:31
+#: ../src/menus/macro_menu.cpp:32
 msgctxt "Menu|"
 msgid "Start &Recording"
 msgstr ""
 
-#: ../src/menus/macro_menu.cpp:32
+#: ../src/menus/macro_menu.cpp:33
 msgctxt "Menu|"
 msgid "S&top Recording"
 msgstr ""
 
-#: ../src/menus/macro_menu.cpp:33
+#: ../src/menus/macro_menu.cpp:34
 msgctxt "Menu|"
 msgid "&Playback"
 msgstr ""
 
-#: ../src/menus/macro_menu.cpp:34
+#: ../src/menus/macro_menu.cpp:35
 msgctxt "Menu|"
 msgid "&Save Current Recorded Macro..."
 msgstr ""
 
-#: ../src/menus/macro_menu.cpp:35
+#: ../src/menus/macro_menu.cpp:36
 msgctxt "Menu|"
 msgid "Run a Macro &Multiple Times..."
+msgstr ""
+
+#: ../src/menus/macro_menu.cpp:37
+msgctxt "Menu|"
+msgid "&Edit Macros..."
 msgstr ""
 
 #: ../src/c_message_box.cpp:91
@@ -3715,27 +3720,27 @@ msgctxt "ScaleKeys|"
 msgid "Back to 100%"
 msgstr ""
 
-#: ../src/sessions/session_dialogs.cpp:46
+#: ../src/sessions/session_dialogs.cpp:48
 msgctxt "Sessions|"
 msgid "All types (*)"
 msgstr ""
 
-#: ../src/sessions/session_dialogs.cpp:48
+#: ../src/sessions/session_dialogs.cpp:50
 msgctxt "Sessions|"
 msgid "Session files"
 msgstr ""
 
-#: ../src/sessions/session_dialogs.cpp:54
+#: ../src/sessions/session_dialogs.cpp:56
 msgctxt "Sessions|"
 msgid "Load Session"
 msgstr ""
 
-#: ../src/sessions/session_dialogs.cpp:62
+#: ../src/sessions/session_dialogs.cpp:64
 msgctxt "Sessions|"
 msgid "Save Session"
 msgstr ""
 
-#: ../src/sessions/session_dialogs.cpp:68
+#: ../src/sessions/session_dialogs.cpp:70
 msgctxt "Sessions|"
 msgid "Save Folder as Workspace too"
 msgstr ""
@@ -6078,6 +6083,127 @@ msgstr ""
 #: ../src/documents/status_bar_menu.cpp:55
 msgctxt "StatusBar|"
 msgid "Edit mode"
+msgstr ""
+
+#: ../src/macros/step_names.cpp:42
+#, qt-format
+msgctxt "StepNames|"
+msgid "%1, with Shift"
+msgstr ""
+
+#: ../src/macros/step_names.cpp:50
+#, qt-format
+msgctxt "StepNames|"
+msgid "Type “%1”"
+msgstr ""
+
+#: ../src/macros/step_names.cpp:58
+msgctxt "StepNames|"
+msgid "Go back to one caret"
+msgstr ""
+
+#: ../src/macros/step_names.cpp:60
+msgctxt "StepNames|"
+msgid "A command that isn't there any more"
+msgstr ""
+
+#: ../src/macros/step_names.cpp:66
+msgctxt "StepNames|"
+msgid "Select a column"
+msgstr ""
+
+#: ../src/macros/step_names.cpp:68
+#, qt-format
+msgctxt "StepNames|"
+msgid "Put %1 carets in the text"
+msgstr ""
+
+#: ../src/macros/step_names.cpp:72
+#, qt-format
+msgctxt "StepNames|"
+msgid "Put the caret at position %1"
+msgstr ""
+
+#: ../src/macros/step_names.cpp:73
+#, qt-format
+msgctxt "StepNames|"
+msgid "Select from position %1 to %2"
+msgstr ""
+
+#: ../src/macros/step_names.cpp:84
+#, qt-format
+msgctxt "StepNames|"
+msgid "Find the next “%1”"
+msgstr ""
+
+#: ../src/macros/step_names.cpp:86
+#, qt-format
+msgctxt "StepNames|"
+msgid "Find the previous “%1”"
+msgstr ""
+
+#: ../src/macros/step_names.cpp:88
+#, qt-format
+msgctxt "StepNames|"
+msgid "Count “%1”"
+msgstr ""
+
+#: ../src/macros/step_names.cpp:90
+#, qt-format
+msgctxt "StepNames|"
+msgid "Find every “%1”"
+msgstr ""
+
+#: ../src/macros/step_names.cpp:92
+#, qt-format
+msgctxt "StepNames|"
+msgid "Find every “%1” in all tabs"
+msgstr ""
+
+#: ../src/macros/step_names.cpp:94
+#, qt-format
+msgctxt "StepNames|"
+msgid "Replace “%1” with “%2”"
+msgstr ""
+
+#: ../src/macros/step_names.cpp:96
+#, qt-format
+msgctxt "StepNames|"
+msgid "Replace every “%1” with “%2”"
+msgstr ""
+
+#: ../src/macros/step_names.cpp:98
+#, qt-format
+msgctxt "StepNames|"
+msgid "Replace every “%1” with “%2” in all tabs"
+msgstr ""
+
+#: ../src/macros/step_names.cpp:100
+#, qt-format
+msgctxt "StepNames|"
+msgid "Find “%1” in the files of %2"
+msgstr ""
+
+#: ../src/macros/step_names.cpp:102
+#, qt-format
+msgctxt "StepNames|"
+msgid "Replace “%1” with “%2” in the files of %3"
+msgstr ""
+
+#: ../src/macros/step_names.cpp:104
+#, qt-format
+msgctxt "StepNames|"
+msgid "Mark every “%1”"
+msgstr ""
+
+#: ../src/macros/step_names.cpp:106
+msgctxt "StepNames|"
+msgid "Clear all marks"
+msgstr ""
+
+#: ../src/macros/step_names.cpp:108
+msgctxt "StepNames|"
+msgid "Copy the marked text"
 msgstr ""
 
 #: ../src/view/text_summary.cpp:81
@@ -11594,6 +11720,62 @@ msgctxt "chrono_text::DocumentMapPanel|"
 msgid "Document Map"
 msgstr ""
 
+#: ../src/macros/edit_macros_window.cpp:59
+msgctxt "chrono_text::EditMacrosWindow|"
+msgid "De&lete Macro"
+msgstr ""
+
+#: ../src/macros/edit_macros_window.cpp:66
+msgctxt "chrono_text::EditMacrosWindow|"
+msgid "Edit Macros"
+msgstr ""
+
+#: ../src/macros/edit_macros_window.cpp:74
+msgctxt "chrono_text::EditMacrosWindow|"
+msgid "&Macros:"
+msgstr ""
+
+#: ../src/macros/edit_macros_window.cpp:75
+msgctxt "chrono_text::EditMacrosWindow|"
+msgid "&Name:"
+msgstr ""
+
+#: ../src/macros/edit_macros_window.cpp:76
+msgctxt "chrono_text::EditMacrosWindow|"
+msgid "&Keys:"
+msgstr ""
+
+#: ../src/macros/edit_macros_window.cpp:77
+msgctxt "chrono_text::EditMacrosWindow|"
+msgid "&Steps:"
+msgstr ""
+
+#: ../src/macros/edit_macros_window.cpp:104
+msgctxt "chrono_text::EditMacrosWindow|"
+msgid "&OK"
+msgstr ""
+
+#: ../src/macros/edit_macros_window.cpp:107
+msgctxt "chrono_text::EditMacrosWindow|"
+msgid "&Cancel"
+msgstr ""
+
+#: ../src/macros/edit_macros_window.cpp:109
+msgctxt "chrono_text::EditMacrosWindow|"
+msgid "&Apply"
+msgstr ""
+
+#: ../src/macros/edit_macros_window.cpp:203
+msgctxt "chrono_text::EditMacrosWindow|"
+msgid "A macro has no name."
+msgstr ""
+
+#: ../src/macros/edit_macros_window.cpp:205
+#, qt-format
+msgctxt "chrono_text::EditMacrosWindow|"
+msgid "There are two macros with the name “%1”."
+msgstr ""
+
 #: ../src/documents/encoding_commands.cpp:105
 msgctxt "chrono_text::EncodingCommands|"
 msgid ""
@@ -12872,88 +13054,88 @@ msgctxt "chrono_text::IncrementalSearch|"
 msgid "Phrase not found"
 msgstr ""
 
-#: ../src/custom_texts/key_rows.cpp:92
+#: ../src/custom_texts/key_rows.cpp:100
 msgctxt "chrono_text::KeyRows|"
 msgid "no key"
 msgstr ""
 
-#: ../src/keyboard_commands.cpp:171
+#: ../src/keyboard_commands.cpp:172
 msgctxt "chrono_text::KeyboardCommands|"
 msgid "Search settings"
 msgstr ""
 
-#: ../src/keyboard_commands.cpp:172
+#: ../src/keyboard_commands.cpp:173
 msgctxt "chrono_text::KeyboardCommands|"
 msgid "Previous section"
 msgstr ""
 
-#: ../src/keyboard_commands.cpp:173
+#: ../src/keyboard_commands.cpp:174
 msgctxt "chrono_text::KeyboardCommands|"
 msgid "Next section"
 msgstr ""
 
-#: ../src/keyboard_commands.cpp:276 ../src/keyboard_commands.cpp:302
+#: ../src/keyboard_commands.cpp:277 ../src/keyboard_commands.cpp:303
 msgctxt "chrono_text::KeyboardCommands|"
 msgid "Settings"
 msgstr ""
 
-#: ../src/keyboard_commands.cpp:276
+#: ../src/keyboard_commands.cpp:277
 msgctxt "chrono_text::KeyboardCommands|"
 msgid "Settings windows"
 msgstr ""
 
-#: ../src/import_export/shortcuts_file.cpp:244 ../src/keyboard_commands.cpp:281
-#: ../src/keyboard_commands.cpp:392
+#: ../src/import_export/shortcuts_file.cpp:244 ../src/keyboard_commands.cpp:282
+#: ../src/keyboard_commands.cpp:393
 msgctxt "chrono_text::KeyboardCommands|"
 msgid "Custom"
 msgstr ""
 
-#: ../src/import_export/merged_macros.cpp:66 ../src/keyboard_commands.cpp:286
+#: ../src/import_export/merged_macros.cpp:66 ../src/keyboard_commands.cpp:287
 msgctxt "chrono_text::KeyboardCommands|"
 msgid "Macro"
 msgstr ""
 
-#: ../src/keyboard_commands.cpp:291 ../src/keyboard_commands.cpp:304
+#: ../src/keyboard_commands.cpp:292 ../src/keyboard_commands.cpp:305
 msgctxt "chrono_text::KeyboardCommands|"
 msgid "Other"
 msgstr ""
 
-#: ../src/keyboard_commands.cpp:291
+#: ../src/keyboard_commands.cpp:292
 msgctxt "chrono_text::KeyboardCommands|"
 msgid "User-interface scaling"
 msgstr ""
 
-#: ../src/keyboard_commands.cpp:292
+#: ../src/keyboard_commands.cpp:293
 msgctxt "chrono_text::KeyboardCommands|"
 msgid "Text area"
 msgstr ""
 
-#: ../src/keyboard_commands.cpp:302
+#: ../src/keyboard_commands.cpp:303
 msgctxt "chrono_text::KeyboardCommands|"
 msgid "Settings menu"
 msgstr ""
 
-#: ../src/keyboard_commands.cpp:392
+#: ../src/keyboard_commands.cpp:393
 msgctxt "chrono_text::KeyboardCommands|"
 msgid "Add Shortcut"
 msgstr ""
 
-#: ../src/keyboard_commands.cpp:392
+#: ../src/keyboard_commands.cpp:393
 msgctxt "chrono_text::KeyboardCommands|"
 msgid "Custom text"
 msgstr ""
 
-#: ../src/keyboard_commands.cpp:392
+#: ../src/keyboard_commands.cpp:393
 msgctxt "chrono_text::KeyboardCommands|"
 msgid "Change this text"
 msgstr ""
 
-#: ../src/keyboard_commands.cpp:392
+#: ../src/keyboard_commands.cpp:393
 msgctxt "chrono_text::KeyboardCommands|"
 msgid "Delete this text"
 msgstr ""
 
-#: ../src/keyboard_commands.cpp:468
+#: ../src/keyboard_commands.cpp:469
 msgctxt "chrono_text::KeyboardCommands|"
 msgid "Keyboard Shortcuts"
 msgstr ""
@@ -13030,27 +13212,27 @@ msgctxt "chrono_text::ParameterBox|"
 msgid "%1 of %2"
 msgstr ""
 
-#: ../src/preferences.cpp:210
+#: ../src/preferences.cpp:213
 msgctxt "chrono_text::Preferences|"
 msgid "Imported settings"
 msgstr ""
 
-#: ../src/preferences.cpp:173
+#: ../src/preferences.cpp:176
 msgctxt "chrono_text::Preferences|"
 msgid "You imported settings that are not saved yet. Save them before the Theme Editor opens?"
 msgstr ""
 
-#: ../src/preferences.cpp:211
+#: ../src/preferences.cpp:214
 msgctxt "chrono_text::Preferences|"
 msgid "Save"
 msgstr ""
 
-#: ../src/preferences.cpp:231
+#: ../src/preferences.cpp:234
 msgctxt "chrono_text::Preferences|"
 msgid "Import Settings"
 msgstr ""
 
-#: ../src/preferences.cpp:232
+#: ../src/preferences.cpp:235
 #, qt-format
 msgctxt "chrono_text::Preferences|"
 msgid ""
@@ -13059,7 +13241,7 @@ msgid ""
 "%1"
 msgstr ""
 
-#: ../src/preferences.cpp:466
+#: ../src/preferences.cpp:477
 msgctxt "chrono_text::Preferences|"
 msgid "Every setting will be deleted, your keyboard shortcuts, custom texts, macros, own keywords and extensions, and your changes to the themes that come with the program included. Your files, unsaved texts and your own themes are kept. A factory reset cannot be undone."
 msgstr ""
@@ -13523,6 +13705,26 @@ msgstr ""
 #, qt-format
 msgctxt "chrono_text::StartupPage|"
 msgid "The folder can't be opened: \"%1\"."
+msgstr ""
+
+#: ../src/macros/step_list.cpp:93
+msgctxt "chrono_text::StepList|"
+msgid "Change &Text"
+msgstr ""
+
+#: ../src/macros/step_list.cpp:94
+msgctxt "chrono_text::StepList|"
+msgid "Move &Up"
+msgstr ""
+
+#: ../src/macros/step_list.cpp:95
+msgctxt "chrono_text::StepList|"
+msgid "Move &Down"
+msgstr ""
+
+#: ../src/macros/step_list.cpp:96
+msgctxt "chrono_text::StepList|"
+msgid "D&elete Step"
 msgstr ""
 
 #: ../src/view/summary_window.cpp:47

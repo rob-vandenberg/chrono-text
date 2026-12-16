@@ -70,9 +70,10 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// test_import_export.cpp 0.2.107
+// test_import_export.cpp 0.2.108
 
 // --- Version history ----------------------------------------------------
+// v0.2.108: The tick boxes stand above the name of the file
 // v0.2.107: Macros of the reference program
 // v0.2.106: The part "Macros"
 // v0.2.105: The two tick boxes of an import of shortcuts
@@ -823,8 +824,8 @@ void TestImportExport::theTickBoxes()
         QVERIFY(overwrite != nullptr && clear != nullptr);
         QCOMPARE(overwrite->text(), QString("Overwrite existing keys"));
         QCOMPARE(clear->text(), QString("Clear existing shortcuts before import"));
-        const QWidget *types = dialog->findChild<QWidget *>("fileTypeCombo");
-        QVERIFY(types->geometry().bottom() < overwrite->y() && overwrite->geometry().bottom() < clear->y());
+        const auto topOf = [dialog](const QWidget *widget) { return widget->mapTo(dialog, QPoint()).y(); };
+        QVERIFY(topOf(overwrite) < topOf(clear) && topOf(clear) < topOf(dialog->findChild<QWidget *>("fileNameEdit")));
         QVERIFY(overwrite->isChecked() && overwrite->isEnabled() && !clear->isChecked());
         overwrite->click();
         clear->click();

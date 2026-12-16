@@ -3,9 +3,10 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// menu_table.h 0.2.107
+// menu_table.h 0.2.108
 
 // --- Version history ----------------------------------------------------
+// v0.2.108: Edit Macros
 // v0.2.107: Run a Macro Multiple Times
 // v0.2.106: The menu Macro
 // v0.2.97: Import... and Export... in the menu File
@@ -329,6 +330,7 @@ enum class Command {
     PlayMacro,
     SaveMacro,
     RunMacro,
+    EditMacros,
 };
 
 // The text of a separator line.

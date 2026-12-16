@@ -412,7 +412,7 @@ to 4), and the owner's decisions.
          sample; a part that it can't show naturally stands in the dropdown only. A sample of a language with numbers has one of 4 or 5 digits, unless its numbers have another form. Every part that a sample shows, and that number, is in view at the first width of the window. HTML around a script, PHP or ASP can't be chosen there; its hint says "This belongs to HTML".
          Search results come with step 11 of the roadmap. The parts have plain names, never two the same in one language; the name in the theme file is the hint in the dropdown.
       3. Under it the part: text color and background color, font, size (1 to 99),
-         bold, italic and underline. Every color of every part has a tick box of its own, apart from all others, and a button that opens the color window; only
+         bold, italic and underline. Every color of every part has a tick box of its own, apart from all others, and a button that opens the color window, with the code of the color in Noto Sans Mono; only
          Normal text has no boxes. On: the color chosen. Off: what is there without it (item 18, Colouring), and the color chosen stays in the file and comes back with the box. The button
          shows the code and right of it a circle of 20 px with a thin edge, which follow the UI scaling, so in the whole program. While a color is off the button is grey and
          shows the color that the part really has now, at once when that changes; switched on without a color of its own, it starts with that one. Where that isn't one color, as for the
@@ -642,7 +642,7 @@ to 4), and the owner's decisions.
 6. File › Import... takes one or more files and recognizes each by what is in it, never by its name. The window "Import" has a tick box for each part found with the name of its file, all ticked; a theme that replaces an
    own one says so. Below them: what can't be imported, and why. Of two files with the same part only one can be ticked, at first the newest by Created. Import does the ticked parts at once and keeps them; Cancel changes
    nothing. Unsaved changes in Preferences, Keyboard Shortcuts or the Theme Editor are asked about first. When a part fails, the others still count and a message names it; a part is taken over completely or not at all.
-   The file window of File › Import... and that of Keyboard Shortcuts have two tick boxes below "Files of type:", for the shortcuts in the file only. They are as at first every time the window opens.
+   The file window of File › Import... and that of Keyboard Shortcuts have two tick boxes between the list of files and "File name:", for the shortcuts in the file only. In every file window the tick boxes stand there, also in those of Save As and Save Session. They are as at first every time the window opens.
    1. "Overwrite existing keys" (on). On: a command in the file gets the keys of the file, none when the file says so, and every other command that has one of them loses it, also as the first of two keys.
       Off: no command loses a key; a key of the file only comes in when it is free, beside those the command has, and a command without keys in the file stays as it is.
    2. "Clear existing shortcuts before import" (off). On: all shortcuts and custom texts go back to how they were installed, and then the file is imported; the other box is on and grey, and comes back as it was.
@@ -1145,7 +1145,7 @@ The user's own texts, each put in by a key, the menu or a list (roadmap step 4; 
 
 ### Macros (the menu Macro; description 24)
 
-1. The menu: Start Recording, Stop Recording, Playback (Ctrl+Shift+P), Save Current Recorded Macro... and Run a Macro Multiple Times..., and under a line the saved macros, each with its
+1. The menu: Start Recording, Stop Recording, Playback (Ctrl+Shift+P), Save Current Recorded Macro..., Run a Macro Multiple Times... and Edit Macros..., and under a line the saved macros, each with its
    key; macros with a submenu stand in it. The first five have buttons in the toolbar. Keyboard Shortcuts › Other also has Start or Stop Recording, one command for both.
    1. Start is grey while recording, and Stop while not. Playback and Save are grey while recording and without a recording; Save also once the recording is saved.
    2. Start throws the last recording away without a question. The last recording stays until the next one, also after Chrono Text is closed.
@@ -1164,7 +1164,14 @@ The user's own texts, each put in by a key, the menu or a list (roadmap step 4; 
    without a macro and while recording. All runs together are one step for Undo in each file.
    1. Until the end stops when the caret is on the last line (going up: the first one) as a run begins or on the empty line after it, when a run stays on its line and no line went away, when it turns
       round, and when another file is in front.
-9. While a macro is played, keys and clicks do nothing. Esc stops it after the step it is in; what was done stays, as one step for Undo.
+9. Edit Macros... opens a window with the list of the saved macros, and of the chosen one its name, its keys and its steps. It is grey without a saved macro and while recording. When Keyboard Shortcuts is open,
+   that window closes first, with its question about changes.
+   1. Each step is said in plain words, such as: Type “- ”, New line, File › Save, Find the next “cat”. Change Text (or a double click, or F2) changes a typed text in its line; Move Up, Move Down and Delete Step
+      work on the chosen step. The last step of a macro can't be deleted, only the macro.
+   2. OK and Apply put everything in use and keep it; Cancel brings back everything since the last Apply, deleted macros too. They are grey while a macro has no name or two have the same one, which a
+      sentence says.
+   3. A key that another command has is asked about as in Keyboard Shortcuts. The key of a deleted macro is free at once.
+10. While a macro is played, keys and clicks do nothing. Esc stops it after the step it is in; what was done stays, as one step for Undo.
 
 ### Keys of the text area
 

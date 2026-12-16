@@ -1,0 +1,65 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+//
+// Chrono Text, a text editor for Linux.
+// Copyright (C) 2026 Rob Vandenberg <RobVandenberg64@gmail.com>
+//
+// This program is free software: you can redistribute it and/or modify it
+// under the terms of the GNU Affero General Public License version 3 as
+// published by the Free Software Foundation.
+//
+// This program is distributed in the hope that it will be useful, but
+// WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU Affero
+// General Public License for more details.
+//
+// You should have received a copy of the GNU Affero General Public License
+// along with this program. If not, see <https://www.gnu.org/licenses/>.
+
+#pragma once
+
+#include "macros.h"
+#include "shared/sections_window/pages/c_keyboard_shortcuts_section.h"
+
+#include <QList>
+#include <QString>
+// --- Version ------------------------------------------------------------
+// edited_macros.h 0.2.108
+
+// --- Version history ----------------------------------------------------
+// v0.2.108: Initial release
+
+namespace chrono_text {
+
+class KeyboardCommands;
+
+// The saved macros and the keys as the window Edit Macros has changed them, until keep() puts them in use. The questions about a key ask this
+// class, so that they know the new names and keys.
+class EditedMacros : public CShortcutProgram
+{
+public:
+    explicit EditedMacros(KeyboardCommands &commands);
+
+    const QList<Macro> &all() const { return m_macros; }
+    void rename(qsizetype index, const QString &name) { m_macros[index].name = name; }
+    void setSteps(qsizetype index, const MacroSteps &steps) { m_macros[index].steps = steps; }
+    void remove(qsizetype index);
+    bool hasChanges() const;
+    void keep();
+
+    QList<Action> actions() const override;
+    QList<QKeySequence> keys(const QString &id) const override;
+    QList<QKeySequence> defaultKeys(const QString &id) const override;
+    void setKeys(const Keys &keys) override;
+    void saveKeys() override {}  // keep() does it
+    bool isReserved(const QString &id, const QKeySequence &key) const override;
+    QString messageTitle() const override;
+    bool isSameKey(const QKeySequence &a, const QKeySequence &b) const override;
+    bool mayShareKey(const QString &a, const QString &b) const override;
+
+private:
+    KeyboardCommands &m_commands;
+    QList<Macro> m_macros;
+    Keys m_keys;  // that differ from those in use, also of the commands that gave one
+};
+
+} // namespace chrono_text

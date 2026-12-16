@@ -17,15 +17,17 @@
 
 #include "import_export/import_choices.h"
 
+#include "documents/file_window_choices.h"
+
 #include <QCheckBox>
 #include <QCoreApplication>
 #include <QFileDialog>
-#include <QGridLayout>
 
 // --- Version ------------------------------------------------------------
-// import_choices.cpp 0.2.105
+// import_choices.cpp 0.2.108
 
 // --- Version history ----------------------------------------------------
+// v0.2.108: The tick boxes above the name
 // v0.2.105: Initial release
 
 namespace chrono_text {
@@ -37,8 +39,7 @@ void addImportChoices(QFileDialog &dialog, ImportChoices &choices)
         auto *box = new QCheckBox(QCoreApplication::translate("Import", text), &dialog);
         box->setObjectName(QLatin1String(name));
         box->setToolTip(QCoreApplication::translate("Import", tip));
-        if (auto *grid = qobject_cast<QGridLayout *>(dialog.layout()))
-            grid->addWidget(box, grid->rowCount(), 0, 1, grid->columnCount());
+        addChoice(dialog, box);
         return box;
     };
     QCheckBox *overwrite = add("overwriteKeys", QT_TRANSLATE_NOOP("Import", "Overwrite existing keys"),

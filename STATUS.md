@@ -21,7 +21,7 @@ Search › Find... finds and counts text, with options, and shows all matches; F
 window too. Settings › Search chooses how it starts. Regular expressions work in both.
 Custom texts, with variables such as the date, come in by a key, by Edit › Insert or from a list at the caret; they are made in
 Settings › Keyboard Shortcuts... › Custom.
-Macros record what is typed, done and searched in the text, play it back as one step for Undo, many times or until the end of the file, and are saved with a name and a key.
+Macros record what is typed, done and searched in the text, play it back as one step for Undo, many times or until the end of the file, and are saved with a name and a key. Edit Macros changes their names, keys and steps.
 Every menu text can be translated and changes at once with the language; only US English is carried yet.
 The window and menus use the Chrono palette (Light, Dark, Follow the system), Noto Sans 10pt and the UI scaling.
 The window remembers its size and place, and only one Chrono Text runs per person.

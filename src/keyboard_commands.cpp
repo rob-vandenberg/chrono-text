@@ -37,9 +37,10 @@
 #include <tuple>
 
 // --- Version ------------------------------------------------------------
-// keyboard_commands.cpp 0.2.106
+// keyboard_commands.cpp 0.2.108
 
 // --- Version history ----------------------------------------------------
+// v0.2.108: Takes the changes of the window Edit Macros
 // v0.2.106: The macros; says which command was used; runs a command
 // v0.2.105: Reads keys from a text
 // v0.2.103: Shortcuts of two keys in a row
@@ -667,6 +668,17 @@ void KeyboardCommands::addMacro(const Macro &macro, const Keys &keys)
     Macros::write(*m_settings, m_keptMacros);
     for (auto each = keys.cbegin(); each != keys.cend(); ++each)
         m_settings->setValue(settingsKey(each.key()), keysText(each.value()));
+}
+
+void KeyboardCommands::changeMacros(const QList<Macro> &macros, const Keys &keys)
+{
+    m_macros->setAll(macros);
+    setKeys(keys);
+    saveKeys();
+    // The last recording can be saved again once no macro has its steps.
+    const MacroSteps recording = m_macros->recording();
+    if (m_macros->isRecordingSaved() && std::none_of(macros.cbegin(), macros.cend(), [&recording](const Macro &each) { return each.steps == recording; }))
+        m_macros->setRecording(recording, false);
 }
 
 QAction *KeyboardCommands::action(const QString &id) const

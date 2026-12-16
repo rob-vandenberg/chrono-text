@@ -36,9 +36,10 @@ class QSettings;
 class ScintillaEditBase;
 
 // --- Version ------------------------------------------------------------
-// keyboard_commands.h 0.2.106
+// keyboard_commands.h 0.2.108
 
 // --- Version history ----------------------------------------------------
+// v0.2.108: Takes the changes of the window Edit Macros
 // v0.2.106: The macros; says which command was used
 // v0.2.105: Reads keys from a text
 // v0.2.103: Shortcuts of two keys in a row
@@ -129,6 +130,8 @@ public:
     // Puts a new macro in use with these keys, of which another command may have lost one, and keeps them. Nothing else is kept with it: what is
     // changed in the window Keyboard Shortcuts waits there for its own buttons.
     void addMacro(const Macro &macro, const Keys &keys);
+    // Puts these macros and keys in use, and keeps them; a macro that isn't among them is gone. Keyboard Shortcuts is closed then.
+    void changeMacros(const QList<Macro> &macros, const Keys &keys);
     // Runs a command as its menu item or its key does; nothing when it is gray or not there.
     void run(const QString &id, ScintillaEditBase *textArea);
     QAction *action(const QString &id) const;
