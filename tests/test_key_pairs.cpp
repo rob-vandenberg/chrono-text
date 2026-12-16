@@ -1,0 +1,607 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+//
+// Tests of the shortcuts of two keys in a row.
+// Copyright (C) 2026 Rob Vandenberg <RobVandenberg64@gmail.com>
+//
+// This program is free software: you can redistribute it and/or modify it
+// under the terms of the GNU Affero General Public License version 3 as
+// published by the Free Software Foundation.
+//
+// This program is distributed in the hope that it will be useful, but
+// WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU Affero
+// General Public License for more details.
+//
+// You should have received a copy of the GNU Affero General Public License
+// along with this program. If not, see <https://www.gnu.org/licenses/>.
+
+#include "application_setup.h"
+#include "c_message_box.h"
+#include "documents/document.h"
+#include "documents/document_tabs.h"
+#include "import_export/shortcuts_file.h"
+#include "keyboard_commands.h"
+#include "main_window.h"
+#include "menu_table.h"
+#include "preferences.h"
+#include "search/incremental_bar.h"
+#include "settings/appearance.h"
+#include "shared/sections_window/c_search_field.h"
+#include "shared/sections_window/c_settings_window.h"
+#include "shared/sections_window/pages/c_key_dialog.h"
+#include "shared/sections_window/pages/c_keyboard_shortcuts_section.h"
+#include "shared/sections_window/pages/c_shortcuts_window.h"
+
+#include <Scintilla.h>
+#include <ScintillaEditBase.h>
+
+#include <QAction>
+#include <QInputMethodEvent>
+#include <QLabel>
+#include <QLineEdit>
+#include <QListWidget>
+#include <QPushButton>
+#include <QSettings>
+#include <QSignalSpy>
+#include <QStatusBar>
+#include <QTemporaryDir>
+#include <QtTest>
+#include <QTimer>
+#include <QToolButton>
+
+#include <algorithm>
+#include <memory>
+
+// --- Version ------------------------------------------------------------
+// test_key_pairs.cpp 0.2.103
+
+// --- Version history ----------------------------------------------------
+// v0.2.103: Initial release
+
+using namespace chrono_text;
+
+namespace {
+
+const QString fresh = QStringLiteral("File/New");
+const QString save = QStringLiteral("File/Save");
+const QString saveCopy = QStringLiteral("File/Save a Copy As...");
+const QString findNext = QStringLiteral("Search/Find Next");
+const QString deleteLine = QStringLiteral("Text area/LINEDELETE");
+const QString uppercase = QStringLiteral("Edit/Convert Case to/UPPERCASE");
+const QString larger = QStringLiteral("UI scaling/Larger");
+const QString searchSettings = QStringLiteral("Settings window/Search settings");
+
+QKeySequence key(const char *text)
+{
+    return QKeySequence(QString::fromLatin1(text), QKeySequence::PortableText);
+}
+
+QPushButton *buttonOf(const QWidget &window, const QString &text)
+{
+    for (QPushButton *each : window.findChildren<QPushButton *>()) {
+        if (each->text().remove('&') == text)
+            return each;
+    }
+    return nullptr;
+}
+
+} // namespace
+
+class TestKeyPairs : public QObject
+{
+    Q_OBJECT
+
+private slots:
+    void initTestCase() { setUpApplication(); }
+    void init();
+    void cleanup();
+
+    void aPairRunsItsCommandAndTheStatusBarWaits();
+    void aKeyThatMakesNoPairDoesNothing();
+    void escAClickAndAnotherTabEndTheWaiting();
+    void aKeyHeldDownCountsOnce();
+    void theMenuAndTheTextAreaShareAFirstKey();
+    void aPanelAndAFieldFollowTheRulesOfASingleKey();
+    void theSearchBarTakesThePairOfFindNext();
+    void anInputMethodTypesNothingWhileItWaits();
+    void theWindowsOfTheSettingsHavePairsToo();
+
+    void theWindowShowsTheKeysPressed();
+    void enterIsAKeyOnlyWhenNothingStandsThere();
+    void whatIsInTheWayIsSaidAtOnce();
+    void aTakenPairIsAskedFor();
+    void restoreDefaultsAsksForThePairsInItsWay();
+
+    void menusHintsAndPagesShowThePair();
+    void pairsAreKeptForTheNextStart_data();
+    void pairsAreKeptForTheNextStart();
+    void aDamagedFileGivesNoAmbiguousPair();
+    void theFileOfTheShortcutsHoldsPairs();
+
+private:
+    void startProgram();
+    // Gives the command these keys, and takes away what is in their way, such as the default Ctrl+K.
+    void give(const QString &id, const QList<QKeySequence> &keys);
+    void pressKeys(const QKeySequence &keys, QWidget *widget = nullptr);
+    KeyboardCommands &commands() const { return m_window->keyboardCommands(); }
+    ScintillaEditBase *area() const { return m_window->textArea(); }
+    QByteArray text() const { return m_window->documentTabs()->current()->bytes(); }
+    void fill(const char *text) const;
+    QString status() const { return m_window->statusBar()->currentMessage(); }
+    QAction *action(Command command) const { return m_window->actionFor(command); }
+
+    std::unique_ptr<QTemporaryDir> m_folder;
+    std::unique_ptr<QSettings> m_settings;
+    std::unique_ptr<MainWindow> m_window;
+};
+
+void TestKeyPairs::init()
+{
+    m_folder = std::make_unique<QTemporaryDir>();
+    startProgram();
+}
+
+void TestKeyPairs::cleanup()
+{
+    // The text area's keys belong to the whole program: the next test starts with the default ones.
+    CShortcutProgram::Keys defaults;
+    for (const CShortcutProgram::Action &each : commands().actions())
+        defaults.insert(each.id, commands().defaultKeys(each.id));
+    commands().setKeys(defaults);
+    m_window.reset();
+    m_settings.reset();
+    m_folder.reset();
+}
+
+void TestKeyPairs::startProgram()
+{
+    m_window.reset();
+    m_settings = std::make_unique<QSettings>(m_folder->filePath("settings.conf"), QSettings::IniFormat);
+    m_window = std::make_unique<MainWindow>(m_settings.get(), QString());
+    m_window->show();
+    m_window->activateWindow();
+    QVERIFY(QTest::qWaitForWindowActive(m_window.get()));
+    area()->setFocus();
+}
+
+void TestKeyPairs::give(const QString &id, const QList<QKeySequence> &keys)
+{
+    CShortcutProgram::Keys changes{{id, keys}};
+    for (const CShortcutProgram::Action &each : commands().actions()) {
+        if (each.id == id)
+            continue;
+        QList<QKeySequence> left = commands().keys(each.id);
+        const auto removed = left.removeIf([&](const QKeySequence &own) {
+            return std::any_of(keys.cbegin(), keys.cend(),
+                               [&](const QKeySequence &key) { return key.count() != own.count() && commands().isInTheWay(own, key); });
+        });
+        if (removed > 0)
+            changes.insert(each.id, left);
+    }
+    commands().setKeys(changes);
+}
+
+void TestKeyPairs::pressKeys(const QKeySequence &keys, QWidget *widget)
+{
+    for (uint place = 0; place < static_cast<uint>(keys.count()); ++place)
+        QTest::keyClick(widget != nullptr ? widget : QApplication::focusWidget(), keys[place].key(), keys[place].keyboardModifiers());
+}
+
+void TestKeyPairs::fill(const char *text) const
+{
+    area()->send(SCI_SETTEXT, 0, reinterpret_cast<Scintilla::sptr_t>(text));
+    area()->send(SCI_GOTOPOS, 0);
+}
+
+void TestKeyPairs::aPairRunsItsCommandAndTheStatusBarWaits()
+{
+    give(saveCopy, {key("Ctrl+K, N")});
+    QSignalSpy ran(action(Command::SaveCopyAs), &QAction::triggered);
+    disconnect(action(Command::SaveCopyAs), &QAction::triggered, m_window.get(), nullptr);
+    pressKeys(key("Ctrl+K"));
+    QCOMPARE(status(), QString("Ctrl+K was pressed. Waiting for the second key..."));
+    QCOMPARE(ran.count(), 0);
+    pressKeys(key("N"));
+    QCOMPARE(ran.count(), 1);
+    QCOMPARE(status(), QString());
+    QCOMPARE(text(), QByteArray());
+    // And the keys do what they always did again.
+    pressKeys(key("N"));
+    QCOMPARE(text(), QByteArray("n"));
+    // A gray command: nothing happens, as with a single key.
+    action(Command::SaveCopyAs)->setEnabled(false);
+    pressKeys(key("Ctrl+K, N"));
+    QCOMPARE(ran.count(), 1);
+    QCOMPARE(text(), QByteArray("n"));
+}
+
+void TestKeyPairs::aKeyThatMakesNoPairDoesNothing()
+{
+    give(saveCopy, {key("Ctrl+K, N")});
+    const int tabs = m_window->documentTabs()->count();
+    pressKeys(key("Ctrl+K, X"));
+    QCOMPARE(status(), QString("Ctrl+K, X is no shortcut"));
+    QCOMPARE(text(), QByteArray());
+    pressKeys(key("Ctrl+K, Ctrl+N"));  // New, as a single key
+    QCOMPARE(m_window->documentTabs()->count(), tabs);
+    QCOMPARE(status(), QString("Ctrl+K, Ctrl+N is no shortcut"));
+    // Keys that other parts of the window take by themselves.
+    pressKeys(key("Ctrl+K, Ctrl+Tab"));
+    QCOMPARE(status(), QString("Ctrl+K, Ctrl+Tab is no shortcut"));
+    pressKeys(key("Ctrl+K, F10"));
+    QCoreApplication::processEvents();
+    QVERIFY(area()->hasFocus());
+    // Shift and the like are no keys.
+    pressKeys(key("Ctrl+K"));
+    QTest::keyClick(area(), Qt::Key_Shift);
+    QVERIFY(commands().pairs()->isWaiting());
+}
+
+void TestKeyPairs::escAClickAndAnotherTabEndTheWaiting()
+{
+    give(saveCopy, {key("Ctrl+K, N")});
+    const auto begin = [this] {
+        pressKeys(key("Ctrl+K"));
+        return commands().pairs()->isWaiting();
+    };
+    QVERIFY(begin());
+    pressKeys(key("Esc"));
+    QVERIFY(!commands().pairs()->isWaiting());
+    QCOMPARE(status(), QString());
+    QVERIFY(begin());
+    QTest::mouseClick(area()->viewport(), Qt::LeftButton);
+    QVERIFY(!commands().pairs()->isWaiting());
+    QVERIFY(begin());
+    action(Command::New)->trigger();
+    QVERIFY(!commands().pairs()->isWaiting());
+    QCOMPARE(status(), QString());
+    area()->setFocus();
+    QVERIFY(begin());
+    QDialog other(m_window.get());
+    other.show();
+    other.activateWindow();
+    QTRY_COMPARE(QApplication::activeWindow(), &other);
+    QVERIFY(!commands().pairs()->isWaiting());
+}
+
+void TestKeyPairs::aKeyHeldDownCountsOnce()
+{
+    give(saveCopy, {key("Ctrl+K, Ctrl+K")});
+    disconnect(action(Command::SaveCopyAs), &QAction::triggered, m_window.get(), nullptr);
+    QSignalSpy ran(action(Command::SaveCopyAs), &QAction::triggered);
+    const auto hold = [this](int pressed, Qt::KeyboardModifiers modifiers, const QString &letter) {
+        for (const QEvent::Type type : {QEvent::ShortcutOverride, QEvent::KeyPress}) {
+            QKeyEvent repeated(type, pressed, modifiers, letter, true);
+            QCoreApplication::sendEvent(area(), &repeated);
+        }
+    };
+    pressKeys(key("Ctrl+K"));
+    hold(Qt::Key_K, Qt::ControlModifier, {});
+    hold(Qt::Key_K, Qt::ControlModifier, {});
+    QVERIFY(commands().pairs()->isWaiting());
+    QCOMPARE(ran.count(), 0);
+    // The second key neither runs the command again nor types.
+    give(saveCopy, {key("Ctrl+K, N")});
+    pressKeys(key("Ctrl+K"));
+    QTest::keyPress(area(), Qt::Key_N);
+    hold(Qt::Key_N, Qt::NoModifier, "n");
+    hold(Qt::Key_N, Qt::NoModifier, "n");
+    QTest::keyRelease(area(), Qt::Key_N);
+    QCOMPARE(ran.count(), 1);
+    QCOMPARE(text(), QByteArray());
+}
+
+void TestKeyPairs::theMenuAndTheTextAreaShareAFirstKey()
+{
+    give(uppercase, {key("Ctrl+K, Ctrl+C")});
+    give(deleteLine, {key("Ctrl+K, Ctrl+X"), key("F9")});
+    fill("one\ntwo\n");
+    pressKeys(key("Ctrl+K, Ctrl+X"));
+    QCOMPARE(text(), QByteArray("two\n"));
+    area()->send(SCI_SELECTALL);
+    pressKeys(key("Ctrl+K, Ctrl+C"));
+    QCOMPARE(text(), QByteArray("TWO\n"));
+    // A single key of the same command, and one that starts no pair, never wait.
+    area()->send(SCI_GOTOPOS, 0);
+    pressKeys(key("F9"));
+    QCOMPARE(text(), QByteArray());
+    // The first key alone does nothing of the text area.
+    give(deleteLine, {key("Ctrl+Shift+L, Ctrl+X")});
+    fill("one\n");
+    pressKeys(key("Ctrl+Shift+L, Esc"));
+    QCOMPARE(text(), QByteArray("one\n"));
+}
+
+void TestKeyPairs::aPanelAndAFieldFollowTheRulesOfASingleKey()
+{
+    give(saveCopy, {key("Ctrl+K, S")});
+    give(uppercase, {key("Ctrl+K, Ctrl+C")});
+    give(deleteLine, {key("Ctrl+K, Ctrl+X")});
+    disconnect(action(Command::SaveCopyAs), &QAction::triggered, m_window.get(), nullptr);
+    QSignalSpy ran(action(Command::SaveCopyAs), &QAction::triggered);
+    fill("one\n");
+    area()->send(SCI_SELECTALL);
+    action(Command::DocumentList)->trigger();
+    QWidget *panel = nullptr;
+    for (QWidget *each : m_window->findChildren<QWidget *>()) {
+        if (each->isVisible() && each->focusPolicy() != Qt::NoFocus && each->inherits("QTreeWidget"))
+            panel = each;
+    }
+    QVERIFY(panel != nullptr);
+    panel->setFocus();
+    QVERIFY(panel->hasFocus());
+    pressKeys(key("Ctrl+K, S"));
+    QCOMPARE(ran.count(), 1);
+    // What changes the text works in the text only.
+    pressKeys(key("Ctrl+K, Ctrl+C"));
+    pressKeys(key("Ctrl+K, Ctrl+X"));
+    QCOMPARE(status(), QString("Ctrl+K, Ctrl+X is no shortcut"));
+    QCOMPARE(text(), QByteArray("one\n"));
+    // A field keeps the key it uses itself.
+    give(saveCopy, {key("Ctrl+A, S")});
+    give(QStringLiteral("Edit/Select All"), {});
+    action(Command::IncrementalSearch)->trigger();
+    auto *field = m_window->findChild<IncrementalBar *>()->findChild<QLineEdit *>();
+    field->setFocus();
+    pressKeys(key("Ctrl+A"), field);
+    QVERIFY(!commands().pairs()->isWaiting());
+    area()->setFocus();
+    pressKeys(key("Ctrl+A, S"));
+    QCOMPARE(ran.count(), 2);
+}
+
+void TestKeyPairs::theSearchBarTakesThePairOfFindNext()
+{
+    give(findNext, {key("Ctrl+K, F")});
+    fill("one one one");
+    action(Command::IncrementalSearch)->trigger();
+    auto *bar = m_window->findChild<IncrementalBar *>();
+    auto *field = bar->findChild<QLineEdit *>();
+    QVERIFY(field->hasFocus());
+    field->setText("one");
+    QSignalSpy asked(bar, &IncrementalBar::searchAsked);
+    QSignalSpy ran(action(Command::FindNext), &QAction::triggered);
+    pressKeys(key("Ctrl+K, F"), field);
+    QCOMPARE(asked.count(), 1);
+    QCOMPARE(asked.first().first().toBool(), false);
+    QCOMPARE(ran.count(), 0);
+    QCOMPARE(field->text(), QString("one"));
+}
+
+void TestKeyPairs::anInputMethodTypesNothingWhileItWaits()
+{
+    give(saveCopy, {key("Ctrl+K, N")});
+    disconnect(action(Command::SaveCopyAs), &QAction::triggered, m_window.get(), nullptr);
+    QSignalSpy ran(action(Command::SaveCopyAs), &QAction::triggered);
+    const auto typeText = [this](const QString &typed) {
+        QInputMethodEvent event;
+        event.setCommitString(typed);
+        QCoreApplication::sendEvent(area(), &event);
+    };
+    pressKeys(key("Ctrl+K"));
+    typeText("n");
+    QCOMPARE(ran.count(), 1);
+    pressKeys(key("Ctrl+K"));
+    typeText(QString(QChar(0xe9)));
+    QCOMPARE(text(), QByteArray());
+    QVERIFY(!commands().pairs()->isWaiting());
+    typeText("n");
+    QCOMPARE(text(), QByteArray("n"));
+}
+
+void TestKeyPairs::theWindowsOfTheSettingsHavePairsToo()
+{
+    give(searchSettings, {key("Ctrl+K, F"), key("Ctrl+F8, F")});
+    QSettings settings(m_folder->filePath("other.conf"), QSettings::IniFormat);
+    Appearance appearance(settings, Theme::Light);
+    Preferences preferences(*m_window, appearance, settings);
+    preferences.open();
+    CSettingsWindow *window = preferences.window();
+    QVERIFY(window != nullptr);
+    window->activateWindow();
+    QTRY_COMPARE(QApplication::activeWindow(), window);
+    window->cancelButton()->setFocus();
+    pressKeys(key("Ctrl+F8"), window->cancelButton());
+    QCOMPARE(status(), QString("Ctrl+F8 was pressed. Waiting for the second key..."));
+    pressKeys(key("F"), window->cancelButton());
+    QVERIFY(window->searchField()->hasFocus());
+    QCOMPARE(window->searchField()->text(), QString());
+    // The UI scaling; a change of its keys counts at once in an open window.
+    const double before = window->cancelButton()->font().pointSizeF();
+    give(larger, {key("Ctrl+F8, L")});
+    pressKeys(key("Ctrl+F8, L"), window->searchField());
+    QTRY_VERIFY(window->cancelButton()->font().pointSizeF() > before);
+    QCOMPARE(window->searchField()->text(), QString());
+    // Nothing of the main window.
+    const int tabs = m_window->documentTabs()->count();
+    give(fresh, {key("Ctrl+F8, N")});
+    pressKeys(key("Ctrl+F8, N"), window->searchField());
+    QCOMPARE(m_window->documentTabs()->count(), tabs);
+    delete window;  // without its question about the changes
+}
+
+void TestKeyPairs::theWindowShowsTheKeysPressed()
+{
+    CKeyDialog window("New", [](const QKeySequence &) { return CKeyQuestion::Obstacle(); }, m_window.get());
+    window.show();
+    const auto *shown = window.findChild<QLabel *>("keys");
+    QPushButton *ok = buttonOf(window, "OK");
+    QCOMPARE(shown->text(), QString());
+    QVERIFY(!ok->isEnabled());
+    const QSize size = window.size();
+    for (const auto &[pressed, expected] : {std::pair{"Ctrl+K", "Ctrl+K"}, {"T", "Ctrl+K, T"}, {"Ctrl+L", "Ctrl+L"}, {"Shift+Tab", "Ctrl+L, Shift+Tab"},
+                                            {"Space", "Space"}}) {
+        pressKeys(key(pressed), &window);
+        QCOMPARE(shown->text(), QString(expected));
+        QVERIFY(ok->isEnabled());
+        QVERIFY(window.isVisible());  // never without OK
+    }
+    QCOMPARE(window.size(), size);
+    pressKeys(key("Ctrl+K"), &window);
+    QCOMPARE(window.keys(), key("Space, Ctrl+K"));
+    pressKeys(key("Esc"), &window);
+    QVERIFY(!window.isVisible());
+    QCOMPARE(window.result(), static_cast<int>(QDialog::Rejected));
+    // Very long names: the window grows, and nothing is cut off.
+    const QString name = QString("A very long name of a command").repeated(5);
+    CKeyDialog full("New", [&name](const QKeySequence &) { return CKeyQuestion::Obstacle{CKeyQuestion::Obstacle::Kind::StartsPairs, {name, name, name}}; },
+                    m_window.get());
+    full.show();
+    pressKeys(key("Ctrl+K"), &full);
+    const auto *problem = full.findChild<QLabel *>("problem");
+    QTRY_VERIFY(problem->height() >= problem->heightForWidth(problem->width()));
+    QTRY_VERIFY(problem->geometry().bottom() < buttonOf(full, "OK")->parentWidget()->y());
+}
+
+void TestKeyPairs::enterIsAKeyOnlyWhenNothingStandsThere()
+{
+    using Kind = CKeyQuestion::Obstacle::Kind;
+    CKeyDialog window("New", [](const QKeySequence &pressed) { return CKeyQuestion::Obstacle{pressed.count() == 1 ? Kind::StartsPairs : Kind::None, {"New"}}; },
+                      m_window.get());
+    window.show();
+    pressKeys(key("Return"), &window);
+    QCOMPARE(window.keys(), key("Return"));
+    pressKeys(key("Return"), &window);  // OK is gray
+    QVERIFY(window.isVisible());
+    QCOMPARE(window.keys(), key("Return"));
+    pressKeys(key("Ctrl+Return"), &window);
+    QCOMPARE(window.keys(), key("Return, Ctrl+Return"));
+    pressKeys(key("Enter"), &window);
+    QVERIFY(!window.isVisible());
+    QCOMPARE(window.result(), static_cast<int>(QDialog::Accepted));
+}
+
+void TestKeyPairs::whatIsInTheWayIsSaidAtOnce()
+{
+    give(saveCopy, {key("Ctrl+K, A"), key("F9")});
+    const auto say = [this](const char *pressed, bool canHave) {
+        const CKeyQuestion::Obstacle found = CKeyboardShortcutsSection::obstacle(commands(), {saveCopy, {}, "Save a Copy As..."}, key(pressed), {});
+        return found.canBeTakenAway() == canHave ? CKeyQuestion::text(found, key(pressed)) : QString("wrong");
+    };
+    QCOMPARE(say("Ctrl+Alt+F9", true), QString());
+    QCOMPARE(say("Ctrl+K, B", true), QString());
+    QCOMPARE(say("Ctrl+S", true), QString("Ctrl+S is already used by \"Save\". No second key can follow it."));
+    QCOMPARE(say("Ctrl+S, B", false), QString("Ctrl+S is already used by \"Save\", so no second key can follow it."));
+    QCOMPARE(say("F9", false), QString("F9 is already a key of this command."));
+    QCOMPARE(say("F9, B", false), QString("F9 is already used by \"Save a Copy As...\", so no second key can follow it."));
+    QCOMPARE(say("A, Ctrl+K", false), QString("The A key is reserved and cannot be assigned."));
+    give(fresh, {key("Ctrl+K, B")});
+    QCOMPARE(say("Ctrl+K, B", true), QString("Ctrl+K, B is already used by \"New\"."));
+    QCOMPARE(say("Ctrl+K", false), QString("Ctrl+K is the first key of Ctrl+K, A (Save a Copy As...); Ctrl+K, B (New). Press a second key."));
+    give(fresh, {key("Ctrl+K, B"), key("Ctrl+K, C"), key("Ctrl+K, D"), key("Ctrl+K, E")});
+    QCOMPARE(say("Ctrl+K", false),
+             QString("Ctrl+K is the first key of Ctrl+K, A (Save a Copy As...); Ctrl+K, B (New); Ctrl+K, C (New) and 2 more. Press a second key."));
+    // Keys of windows that are never in use together are no trouble.
+    give(searchSettings, {key("Ctrl+Alt+F8")});
+    QCOMPARE(say("Ctrl+Alt+F8, A", true), QString());
+}
+
+void TestKeyPairs::aTakenPairIsAskedFor()
+{
+    give(saveCopy, {key("Ctrl+K, A")});
+    CKeyboardShortcutsSection section(commands());
+    QString question;
+    for (const QString &answer : {QStringLiteral("Cancel"), QStringLiteral("OK")}) {
+        QTimer::singleShot(0, this, [this, &question, answer] {
+            QWidget *asking = QApplication::activeModalWidget();
+            pressKeys(key("Ctrl+K, A"), asking);
+            QTimer::singleShot(0, this, [&question, answer] {
+                auto *box = qobject_cast<CMessageBox *>(QApplication::activeModalWidget());
+                QVERIFY(box != nullptr);
+                question = box->informativeText();
+                buttonOf(*box, answer)->click();
+            });
+            buttonOf(*asking, "OK")->click();
+        });
+        section.addButton(fresh)->click();
+        QCOMPARE(question, QString("Ctrl+K, A is assigned to \"Save a Copy As...\". Reassign it to \"New\"?"));
+        QCOMPARE(commands().keys(fresh).contains(key("Ctrl+K, A")), answer == "OK");
+        QCOMPARE(commands().keys(saveCopy).isEmpty(), answer == "OK");
+    }
+}
+
+void TestKeyPairs::restoreDefaultsAsksForThePairsInItsWay()
+{
+    CKeyboardShortcutsSection file(commands(), QStringList{fresh});
+    give(fresh, {});
+    give(deleteLine, {key("Ctrl+N, A"), key("F9")});
+    QString question;
+    for (const QString &answer : {QStringLiteral("Cancel"), QStringLiteral("OK")}) {
+        QTimer::singleShot(0, this, [&question, answer] {
+            auto *box = qobject_cast<CMessageBox *>(QApplication::activeModalWidget());
+            question = box->informativeText();
+            buttonOf(*box, answer)->click();
+        });
+        file.restoreDefaults();
+        QCOMPARE(question, QString("Ctrl+N, A is assigned to \"Delete the line\". Take it away there, and give Ctrl+N to \"New\"?"));
+        QCOMPARE(commands().keys(fresh).contains(key("Ctrl+N")), answer == "OK");
+        QCOMPARE(commands().keys(deleteLine).contains(key("Ctrl+N, A")), answer == "Cancel");
+        QVERIFY(commands().keys(deleteLine).contains(key("F9")));
+    }
+}
+
+void TestKeyPairs::menusHintsAndPagesShowThePair()
+{
+    give(fresh, {key("Ctrl+K, Ctrl+N")});
+    QCOMPARE(action(Command::New)->shortcut().toString(QKeySequence::NativeText), QString("Ctrl+K, Ctrl+N"));
+    CShortcutsWindow window("Chrono Text", nullptr, commands(), {}, QSize(900, 600));
+    auto *page = qobject_cast<CKeyboardShortcutsSection *>(window.section(0));
+    QCOMPARE(page->shownKeys(fresh), QStringList({"Ctrl+K, Ctrl+N"}));
+    window.searchField()->setText("ctrl+k, ctrl+n");
+    QVERIFY(window.nothingFound()->isHidden());
+    QCOMPARE(window.currentSection(), 0);
+    window.searchField()->setText("ctrl+k, ctrl+m");
+    QVERIFY(!window.nothingFound()->isHidden());
+}
+
+void TestKeyPairs::pairsAreKeptForTheNextStart_data()
+{
+    QTest::addColumn<QString>("keys");
+    for (const char *each : {"Ctrl+K, Ctrl+T", "Ctrl+K, T", "Ctrl+K, ,", "Ctrl+,, A", "Ctrl+Alt++, Ctrl++", "F9, PgDown", "Ctrl+K, Shift+Tab", "Ctrl+Num+9, Num+5"})
+        QTest::newRow(each) << QString::fromLatin1(each);
+}
+
+void TestKeyPairs::pairsAreKeptForTheNextStart()
+{
+    QFETCH(QString, keys);
+    const QKeySequence pair(keys, QKeySequence::PortableText);
+    QCOMPARE(pair.count(), 2);
+    give(QStringLiteral("Settings/Preferences..."), {});  // its key can be one of these
+    give(larger, {});
+    give(saveCopy, {pair, key("Ctrl+F9")});
+    commands().saveKeys();
+    startProgram();
+    QCOMPARE(commands().keys(saveCopy), QList<QKeySequence>({pair, key("Ctrl+F9")}));
+}
+
+void TestKeyPairs::aDamagedFileGivesNoAmbiguousPair()
+{
+    m_settings->setValue("keyboard-shortcuts/File%2FSave", "Ctrl+D,Ctrl+X A,Ctrl+K Ctrl+K,Esc Ctrl+K,A,B Ctrl+K,, Ctrl+K");
+    m_settings->setValue("keyboard-shortcuts/File%2FOpen...", "Ctrl+D Ctrl+K,A");
+    startProgram();
+    QCOMPARE(commands().keys("File/Open..."), QList<QKeySequence>({key("Ctrl+D"), key("Ctrl+K, A")}));  // the first in the list has it
+    QCOMPARE(commands().keys(save), QList<QKeySequence>({key("Ctrl+K, ,")}));
+    // A default key that starts a pair of the user stays away.
+    m_settings->clear();
+    m_settings->setValue("keyboard-shortcuts/File%2FSave", "Ctrl+D,Ctrl+X");
+    startProgram();
+    QCOMPARE(commands().keys(save), QList<QKeySequence>({key("Ctrl+D, Ctrl+X")}));
+    QVERIFY(commands().keys("Text area/SELECTIONDUPLICATE").isEmpty());
+}
+
+void TestKeyPairs::theFileOfTheShortcutsHoldsPairs()
+{
+    give(saveCopy, {key("Ctrl+K, ,"), key("F9")});
+    const QJsonObject parts = shortcuts_file::parts(commands());
+    give(saveCopy, {});
+    const CImportedSettings imported = shortcuts_file::read(parts, commands());
+    QCOMPARE(imported.skipped, 0);
+    QSettings settings(m_folder->filePath("import.conf"), QSettings::IniFormat);
+    for (auto each = imported.values.cbegin(); each != imported.values.cend(); ++each)
+        settings.setValue(each.key(), each.value());
+    commands().load(settings);
+    QCOMPARE(commands().keys(saveCopy), QList<QKeySequence>({key("Ctrl+K, ,"), key("F9")}));
+}
+
+QTEST_MAIN(TestKeyPairs)
+#include "test_key_pairs.moc"

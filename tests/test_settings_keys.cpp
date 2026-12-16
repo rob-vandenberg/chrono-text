@@ -49,9 +49,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_settings_keys.cpp 0.2.102
+// test_settings_keys.cpp 0.2.103
 
 // --- Version history ----------------------------------------------------
+// v0.2.103: A reserved key is refused in the window that asks for it
 // v0.2.102: The search field and the list are one
 // v0.2.98: Toolbar and menus stands before Tabs
 // v0.2.96: The shortcuts have a window of their own
@@ -434,10 +435,11 @@ void TestSettingsKeys::aKeyTheSettingsWindowNeedsIsRefused_data()
 void TestSettingsKeys::aKeyTheSettingsWindowNeedsIsRefused()
 {
     QFETCH(QString, pressed);
-    QString seen;
-    answerNextBox(this, "OK", seen);
-    shortcuts("Settings")->assign(toNext, QKeySequence(pressed, QKeySequence::PortableText));
-    QCOMPARE(seen, QString("The %1 key is reserved and cannot be assigned.").arg(pressed));
+    const QKeySequence key(pressed, QKeySequence::PortableText);
+    const CKeyQuestion::Obstacle obstacle = CKeyboardShortcutsSection::obstacle(m_mainWindow->keyboardCommands(), {toNext, {}, {}}, key, {});
+    QVERIFY(!obstacle.canBeTakenAway());
+    shortcuts("Settings")->assign(toNext, key);
+    QCOMPARE(CKeyQuestion::text(obstacle, key), QString("The %1 key is reserved and cannot be assigned.").arg(pressed));
     QCOMPARE(shortcuts("Settings")->shownKeys(toNext), QStringList({"PgDown"}));
 }
 
@@ -817,10 +819,11 @@ void TestSettingsKeys::theScalingKeysAreKeysOfBothWindows()
 
 void TestSettingsKeys::aScalingKeyTheWindowNeedsIsRefused()
 {
-    QString seen;
-    answerNextBox(this, "OK", seen);
-    shortcuts("Other")->assign("UI scaling/Smaller", key("Ctrl+Home"));
-    QCOMPARE(seen, QString("The Ctrl+Home key is reserved and cannot be assigned."));
+    const QString smaller = QStringLiteral("UI scaling/Smaller");
+    const QStringList before = shortcuts("Other")->shownKeys(smaller);
+    QVERIFY(!CKeyboardShortcutsSection::obstacle(m_mainWindow->keyboardCommands(), {smaller, {}, {}}, key("Ctrl+Home"), {}).canBeTakenAway());
+    shortcuts("Other")->assign(smaller, key("Ctrl+Home"));
+    QCOMPARE(shortcuts("Other")->shownKeys(smaller), before);
     m_settings->setValue("keyboard-shortcuts/UI%20scaling%2FSmaller", "Ctrl+Shift+Home");  // given before 0.0.37
     startProgram();
     QCOMPARE(shortcuts("Other")->shownKeys("UI scaling/Smaller"), QStringList({"Ctrl+Shift+Home"}));

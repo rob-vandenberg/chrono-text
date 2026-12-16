@@ -471,8 +471,7 @@ to 4), and the owner's decisions.
    commands is left out, except Custom.
    Settings has the groups "Settings menu" and "Settings windows" (Search settings: F3 and Ctrl+F; Previous section:
    PgUp; Next section: PgDn); Other has the menu Help, the UI scaling and every later menu without a sub-section. Only a
-   section with more groups has headings. × removes a key at once; + asks for a key and adds it (Esc cancels, so
-   Esc is never assigned). The menu shows a command's first key. Every change works at once.
+   section with more groups has headings. × removes a key at once; + asks for a key and adds it (8.6). The menu shows a command's first key. Every change works at once.
    1. The commands of the group "Settings windows" work only in Preferences, Keyboard Shortcuts and the Theme Editor, a change at once in each that is open. Those of the UI scaling work in
       Preferences, in Keyboard Shortcuts (kept at once there, as in the main window) and in the main window,
       all others only in the main window: a key may stand in both. Two commands of the same window never share a key. A key in use there, in whichever section, is given
@@ -485,6 +484,15 @@ to 4), and the owner's decisions.
    4. Only keys that differ from the default are kept. A default never takes a key the user gave to another command.
    5. Restore Defaults works on the open section. For each default key that a command in another section has now
       it asks the question of 8.1 first; Cancel leaves only that key there.
+   6. + opens the window "Press the new key". It shows the keys as they are pressed: one key, or two in a row; a third starts again as the first. OK is always needed. Esc
+      and Cancel change nothing, so Esc is never assigned. Enter is a key itself as the very first press; once a key stands there it means OK. The window says what is in
+      the way of the keys. OK is grey for a reserved key, for a key the command has already, for two keys of which the first is the key of a command, and for one key that
+      is the first of other shortcuts (it names three of them, and how many more there are). With a key that another command has, OK works and the question of 8.1 follows.
+   7. Two keys in a row, such as Ctrl+K, Ctrl+T, are a shortcut for every command in this window; never more than two. The rules of a single key count for the first one;
+      the second can be any key but Esc. No default shortcut has two keys. A key is never a shortcut itself and the first key of another one in the same window.
+   8. After the first key the status bar of the main window says "Ctrl+K was pressed. Waiting for the second key...", without a time limit. The next key does nothing
+      else and types nothing. When the two are no shortcut, the status bar says "Ctrl+K, Ctrl+Z is no shortcut" for 5 seconds. Esc, a click, another window or another tab
+      ends the waiting. A key that is held down counts once. Two keys work wherever a single shortcut of the command does. A key that starts no shortcut never waits.
 9. A search field stands at the top left of the window, above the sidebar and as wide as it, always visible. The page of
    a section, and "Nothing found", start level with its top. While
    empty it shows a grey magnifying glass and "Search..." inside it.

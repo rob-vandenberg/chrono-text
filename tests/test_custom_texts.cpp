@@ -57,9 +57,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_custom_texts.cpp 0.2.96
+// test_custom_texts.cpp 0.2.103
 
 // --- Version history ----------------------------------------------------
+// v0.2.103: The window that asks for the key has OK
 // v0.2.96: The shortcuts have a window of their own
 // v0.1.64: Delete All Settings names more of what goes
 // v0.1.59: The factory reset names the themes
@@ -565,7 +566,10 @@ void TestCustomTexts::cancelOfTheWindowChangesNothing()
                       window->findChild<QPushButton *>("addKey")->click();
                       clickButton(window, "Cancel");
                   },
-                  [](QWidget *window) { QTest::keyClick(window, Qt::Key_S, Qt::ControlModifier); },
+                  [](QWidget *window) {
+                      QTest::keyClick(window, Qt::Key_S, Qt::ControlModifier);
+                      clickButton(window, "OK");
+                  },
                   [](QWidget *window) { clickButton(window, "OK"); }});
     custom->changeButton(dateId)->click();
     QCOMPARE(m_window->customTexts()->text("date"), QString("%date%"));
@@ -582,10 +586,14 @@ void TestCustomTexts::theKeysOfTheWindow()
                       window->findChild<QPushButton *>("addKey")->click();
                       window->findChild<QPushButton *>("ok")->click();
                   },
-                  [](QWidget *window) { QTest::keyClick(window, Qt::Key_F7, Qt::ControlModifier | Qt::AltModifier); }});
+                  [](QWidget *window) {
+                      QTest::keyClick(window, Qt::Key_F7, Qt::ControlModifier | Qt::AltModifier);
+                      QTest::keyClick(window, Qt::Key_D);
+                      clickButton(window, "OK");
+                  }});
     custom->changeButton(dateId)->click();
-    QCOMPARE(commands().keys(dateId), {key("Ctrl+Alt+F7")});
-    QCOMPARE(action(dateId)->shortcut(), key("Ctrl+Alt+F7"));
+    QCOMPARE(commands().keys(dateId), {key("Ctrl+Alt+F7, D")});  // two keys in a row
+    QCOMPARE(action(dateId)->shortcut(), key("Ctrl+Alt+F7, D"));
 }
 
 void TestCustomTexts::aWordByClickAndKeyboard()
@@ -681,7 +689,10 @@ void TestCustomTexts::aKeyInUseIsAsked()
                       window->findChild<QPushButton *>("addKey")->click();
                       window->findChild<QPushButton *>("ok")->click();
                   },
-                  [](QWidget *window) { QTest::keyClick(window, Qt::Key_S, Qt::ControlModifier); },
+                  [](QWidget *window) {
+                      QTest::keyClick(window, Qt::Key_S, Qt::ControlModifier);
+                      clickButton(window, "OK");
+                  },
                   [&question](QWidget *window) {
                       question = static_cast<CMessageBox *>(window)->text() + static_cast<CMessageBox *>(window)->informativeText();
                       clickButton(window, "OK");

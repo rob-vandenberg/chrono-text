@@ -25,9 +25,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// c_section_keys.cpp 0.0.36
+// c_section_keys.cpp 0.2.103
 
 // --- Version history ----------------------------------------------------
+// v0.2.103: Shortcuts of two keys in a row
 // v0.0.36: Initial release
 
 namespace {
@@ -51,20 +52,35 @@ bool keepsPageKeys(const QWidget *field)
 CSectionKeys::CSectionKeys(QWidget *window)
     : QObject(window)
     , m_window(window)
+    , m_pairs(new CKeyPairs(window, CKeyPairs::First::Window))
 {
     // Of the whole program, because a key goes to the field with the focus first.
     QApplication::instance()->installEventFilter(this);
 }
 
-void CSectionKeys::setKeys(const Keys &keys)
+void CSectionKeys::setKeys(const Keys &keys, const QList<CKeyPairs::Pair> &others)
 {
     m_keys = keys;
+    QList<CKeyPairs::Pair> pairs = others;
+    const auto add = [&pairs](const QList<QKeySequence> &all, const std::function<void()> &run) {
+        for (const QKeySequence &each : all) {
+            if (!CKeyPairs::isPair(each))
+                continue;
+            const bool isPage = isPageKey(each[0].key()) && (each[0].keyboardModifiers() & ~Qt::KeypadModifier) == 0;
+            pairs.append({each, run, [isPage] { return !isPage || !keepsPageKeys(QApplication::focusWidget()); }});
+        }
+    };
+    add(keys.search, [this] { emit searchAsked(); });
+    add(keys.previous, [this] { emit stepAsked(-1); });
+    add(keys.next, [this] { emit stepAsked(1); });
+    m_pairs->setPairs(pairs);
 }
 
-bool CSectionKeys::isReserved(const QKeySequence &key)
+bool CSectionKeys::isReserved(const QKeySequence &keys)
 {
-    if (key.isEmpty())
+    if (keys.isEmpty())
         return false;
+    const QKeySequence key = CKeyPairs::firstOf(keys);  // the second can be any key
     const Qt::KeyboardModifiers modifiers = key[0].keyboardModifiers();
     switch (key[0].key()) {
     case Qt::Key_Escape:

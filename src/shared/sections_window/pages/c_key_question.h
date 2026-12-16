@@ -19,13 +19,17 @@
 
 #include <QKeySequence>
 #include <QString>
+#include <QStringList>
+
+#include <functional>
 
 class QWidget;
 
 // --- Version ------------------------------------------------------------
-// c_key_question.h 0.2.97
+// c_key_question.h 0.2.103
 
 // --- Version history ----------------------------------------------------
+// v0.2.103: The new key stands in a window with OK, and can be two keys in a row; what is in the way of it
 // v0.2.97: A program names the messages as its window
 // v0.0.31: Initial release
 
@@ -33,11 +37,30 @@ class QWidget;
 class CKeyQuestion
 {
 public:
-    // Asks for a key for the action. Empty when the user cancels; Esc cancels, so it is never returned.
-    static QKeySequence newKey(QWidget *parent, const QString &action);
-    // The key belongs to `owner`. Returns whether the user gives it to `action`.
-    static bool reassign(QWidget *parent, const QKeySequence &key, const QString &owner, const QString &action, const QString &title = {});
-    static void tellReserved(QWidget *parent, const QKeySequence &key, const QString &title = {});
+    // What is in the way of a new key.
+    struct Obstacle {
+        enum class Kind {
+            None,
+            Taken,       // another command has it, and can lose it
+            Own,         // the command has it already
+            Reserved,    // it, or the first of two, can't be a shortcut
+            FirstTaken,  // the first of two is a shortcut itself
+            StartsPairs  // it is the first key of other shortcuts
+        };
+        Kind kind = Kind::None;
+        QStringList names;  // of the commands it belongs to; with StartsPairs each with its keys
+
+        bool canBeTakenAway() const { return kind == Kind::None || kind == Kind::Taken; }
+    };
+    using Judge = std::function<Obstacle(const QKeySequence &key)>;
+
+    // Asks for a key for the action, one or two in a row. Empty when the user cancels; Esc cancels, so it is never returned.
+    static QKeySequence newKey(QWidget *parent, const QString &action, const Judge &judge);
+    // `owners`, the key that belongs to `owner`, is in the way of `key`: the same one, or one of them starts with the other. Returns whether the
+    // user gives `key` to `action`.
+    static bool reassign(QWidget *parent, const QKeySequence &key, const QKeySequence &owners, const QString &owner, const QString &action, const QString &title = {});
     // The key as it is shown.
     static QString text(const QKeySequence &key);
+    // Says what is in the way; empty when nothing is.
+    static QString text(const Obstacle &obstacle, const QKeySequence &key);
 };

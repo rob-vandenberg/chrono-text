@@ -20,6 +20,7 @@
 #include "language_switch.h"
 #include "settings/program_scale.h"
 #include "settings/scaled_sizes.h"
+#include "shared/sections_window/c_key_pairs.h"
 #include "toolbar_icon.h"
 
 #include <QAction>
@@ -34,9 +35,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// incremental_bar.cpp 0.2.69
+// incremental_bar.cpp 0.2.103
 
 // --- Version history ----------------------------------------------------
+// v0.2.103: Shortcuts of two keys in a row
 // v0.2.69: Initial release
 
 namespace chrono_text {
@@ -231,11 +233,10 @@ void IncrementalBar::arrange()
     m_field->setMaximumWidth(isBeside ? room : QWIDGETSIZE_MAX);
 }
 
-QAction *IncrementalBar::commandOf(const QKeyEvent *event) const
+QAction *IncrementalBar::commandOf(const QKeySequence &keys) const
 {
-    const QKeySequence pressed(event->keyCombination());
     for (QAction *command : {m_next, m_previous}) {
-        if (command != nullptr && command->shortcuts().contains(pressed))
+        if (command != nullptr && command->shortcuts().contains(keys))
             return command;
     }
     return nullptr;
@@ -244,8 +245,15 @@ QAction *IncrementalBar::commandOf(const QKeyEvent *event) const
 bool IncrementalBar::event(QEvent *event)
 {
     // The keys of Find Next and Find Previous come here as keys, instead of going to those commands.
-    if (event->type() == QEvent::ShortcutOverride && commandOf(static_cast<QKeyEvent *>(event)) != nullptr) {
+    if (event->type() == QEvent::ShortcutOverride && commandOf(static_cast<QKeyEvent *>(event)->keyCombination()) != nullptr) {
         event->accept();
+        return true;
+    }
+    if (event->type() == CKeyPairEvent::ownType()) {
+        if (const QAction *command = commandOf(static_cast<CKeyPairEvent *>(event)->keys()); command != nullptr) {
+            event->accept();
+            emit searchAsked(command == m_previous);
+        }
         return true;
     }
     const bool isTaken = QWidget::event(event);
@@ -256,7 +264,7 @@ bool IncrementalBar::event(QEvent *event)
 
 void IncrementalBar::keyPressEvent(QKeyEvent *event)
 {
-    if (const QAction *command = commandOf(event); command != nullptr) {
+    if (const QAction *command = commandOf(event->keyCombination()); command != nullptr) {
         emit searchAsked(command == m_previous);
         return;
     }

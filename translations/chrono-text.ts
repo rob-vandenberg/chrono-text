@@ -105,48 +105,100 @@
     </message>
 </context>
 <context>
-    <name>CKeyQuestion</name>
+    <name>CKeyDialog</name>
     <message>
-        <location filename="../src/shared/sections_window/pages/c_key_question.cpp" line="+110"/>
+        <location filename="../src/shared/sections_window/pages/c_key_dialog.cpp" line="+64"/>
         <source>Press the new key</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+0"/>
+        <location line="+9"/>
+        <source>OK</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Cancel</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+11"/>
         <source>Press a key for &quot;%1&quot;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+8"/>
-        <location line="+9"/>
+        <location line="+2"/>
+        <source>You can also press two keys in a row.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>CKeyQuestion</name>
+    <message>
+        <location filename="../src/shared/sections_window/pages/c_key_question.cpp" line="+53"/>
         <source>Keyboard shortcuts</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-9"/>
+        <location line="+0"/>
         <source>This key has already been assigned</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="+3"/>
         <source>%1 is assigned to &quot;%2&quot;. Reassign it to &quot;%3&quot;?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+8"/>
+        <location line="+1"/>
+        <source>%1 is assigned to &quot;%2&quot;. Take it away there, and give %3 to &quot;%4&quot;?</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+21"/>
+        <source>%1 is already used by %2.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>%1 is already used by %2. No second key can follow it.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>%1 is already a key of this command.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
         <source>The %1 key is reserved and cannot be assigned.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>%1 is already used by %2, so no second key can follow it.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>%1 and %2 more</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>%1 is the first key of %2. Press a second key.</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
     <name>CKeyboardShortcutsSection</name>
     <message>
-        <location filename="../src/shared/sections_window/pages/c_keyboard_shortcuts_section.cpp" line="+416"/>
+        <location filename="../src/shared/sections_window/pages/c_keyboard_shortcuts_section.cpp" line="+425"/>
         <source>Keyboard shortcuts</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+211"/>
+        <location line="+239"/>
         <source>no key</source>
         <translation type="unfinished"></translation>
     </message>
@@ -339,7 +391,7 @@
 <context>
     <name>CSectionsWindow</name>
     <message>
-        <location filename="../src/shared/sections_window/c_sections_window.cpp" line="+586"/>
+        <location filename="../src/shared/sections_window/c_sections_window.cpp" line="+597"/>
         <source>Nothing found</source>
         <translation type="unfinished"></translation>
     </message>
@@ -750,7 +802,7 @@ Open it?</source>
 <context>
     <name>Import</name>
     <message>
-        <location filename="../src/import_export/added_shortcuts.cpp" line="+272"/>
+        <location filename="../src/import_export/added_shortcuts.cpp" line="+273"/>
         <source>its key isn&apos;t known to Chrono Text</source>
         <translation type="unfinished"></translation>
     </message>
@@ -944,7 +996,7 @@ Open it?</source>
 <context>
     <name>MainWindow</name>
     <message>
-        <location filename="../src/main_window.cpp" line="+905"/>
+        <location filename="../src/main_window.cpp" line="+910"/>
         <source>Line %1 has no number. Nothing was sorted.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -956,6 +1008,16 @@ Open it?</source>
     <message>
         <location line="+1"/>
         <source>The marks of changed lines go, and Undo can&apos;t go back any more. The text stays as it is.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+37"/>
+        <source>%1 was pressed. Waiting for the second key...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>%1 is no shortcut</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -6253,7 +6315,7 @@ Open it?</source>
 <context>
     <name>TextArea</name>
     <message>
-        <location filename="../src/text_area_keys.cpp" line="+25"/>
+        <location filename="../src/text_area_keys.cpp" line="+26"/>
         <source>New line</source>
         <translation type="unfinished"></translation>
     </message>
@@ -11283,7 +11345,7 @@ Open it?</source>
 <context>
     <name>chrono_text::DocumentCommands</name>
     <message>
-        <location filename="../src/edit_commands/document_commands.cpp" line="+216"/>
+        <location filename="../src/edit_commands/document_commands.cpp" line="+217"/>
         <source>Multi-select All</source>
         <translation type="unfinished"></translation>
     </message>
@@ -12568,7 +12630,7 @@ Keep this file in editor?</source>
 <context>
     <name>chrono_text::IncrementalBar</name>
     <message>
-        <location filename="../src/search/incremental_bar.cpp" line="+79"/>
+        <location filename="../src/search/incremental_bar.cpp" line="+81"/>
         <source>Close</source>
         <translation type="unfinished"></translation>
     </message>
@@ -12637,7 +12699,7 @@ Keep this file in editor?</source>
 <context>
     <name>chrono_text::KeyboardCommands</name>
     <message>
-        <location filename="../src/keyboard_commands.cpp" line="+128"/>
+        <location filename="../src/keyboard_commands.cpp" line="+153"/>
         <source>Search settings</source>
         <translation type="unfinished"></translation>
     </message>
@@ -12664,12 +12726,12 @@ Keep this file in editor?</source>
     </message>
     <message>
         <location line="+5"/>
-        <location line="+99"/>
+        <location line="+102"/>
         <source>Custom</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-94"/>
+        <location line="-97"/>
         <location line="+13"/>
         <source>Other</source>
         <translation type="unfinished"></translation>
@@ -12690,7 +12752,7 @@ Keep this file in editor?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+83"/>
+        <location line="+86"/>
         <source>Add Shortcut</source>
         <translation type="unfinished"></translation>
     </message>
@@ -12710,7 +12772,7 @@ Keep this file in editor?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+57"/>
+        <location line="+58"/>
         <source>Keyboard Shortcuts</source>
         <translation type="unfinished"></translation>
     </message>
@@ -12803,17 +12865,17 @@ Keep this file in editor?</source>
 <context>
     <name>chrono_text::Preferences</name>
     <message>
-        <location filename="../src/preferences.cpp" line="+204"/>
+        <location filename="../src/preferences.cpp" line="+206"/>
         <source>Imported settings</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-36"/>
+        <location line="-37"/>
         <source>You imported settings that are not saved yet. Save them before the Theme Editor opens?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+37"/>
+        <location line="+38"/>
         <source>Save</source>
         <translation type="unfinished"></translation>
     </message>
@@ -12830,7 +12892,7 @@ Keep this file in editor?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+221"/>
+        <location line="+231"/>
         <source>Every setting will be deleted, your keyboard shortcuts, custom texts, own keywords and extensions, and your changes to the themes that come with the program included. Your files, unsaved texts and your own themes are kept. A factory reset cannot be undone.</source>
         <translation type="unfinished"></translation>
     </message>

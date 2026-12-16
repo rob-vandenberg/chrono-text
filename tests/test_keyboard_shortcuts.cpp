@@ -39,9 +39,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_keyboard_shortcuts.cpp 0.2.97
+// test_keyboard_shortcuts.cpp 0.2.103
 
 // --- Version history ----------------------------------------------------
+// v0.2.103: The window that asks for the key has OK
 // v0.2.97: The title of the messages
 // v0.2.96: The shortcuts have a window of their own
 // v0.2.94: Mark
@@ -99,6 +100,30 @@ void answerNextBox(QObject *context, Seen &seen, int press, Qt::KeyboardModifier
         if (box->isVisible()) {
             box->reject();
             QFAIL("the box stayed open");
+        }
+    });
+}
+
+// Presses keys in the window that asks for a new one, looks at it, and clicks a button.
+void answerKeyWindow(QObject *context, Seen &seen, const QList<QKeyCombination> &pressed, const QString &button)
+{
+    QTimer::singleShot(0, context, [&seen, pressed, button] {
+        auto *window = qobject_cast<QDialog *>(QApplication::activeModalWidget());
+        QVERIFY(window != nullptr);
+        for (const QKeyCombination each : pressed)
+            QTest::keyClick(window, each.key(), each.keyboardModifiers());
+        seen = {window->windowTitle(), window->findChild<QLabel *>()->text(), window->findChild<QLabel *>("problem")->text(), {}, {}};
+        for (QPushButton *each : window->findChildren<QPushButton *>()) {
+            if (each->isEnabled())
+                seen.buttons << each->text();
+        }
+        for (QPushButton *each : window->findChildren<QPushButton *>()) {
+            if (each->text() == button)
+                each->click();
+        }
+        if (window->isVisible()) {
+            window->reject();
+            QFAIL("the window stayed open");
         }
     });
 }
@@ -252,11 +277,11 @@ void TestKeyboardShortcuts::theColumnsStandUnderOneAnother()
 void TestKeyboardShortcuts::plusAsksForAKeyAndUsesItAtOnce()
 {
     Seen seen;
-    answerNextBox(this, seen, Qt::Key_F9, Qt::ControlModifier);
+    answerKeyWindow(this, seen, {Qt::CTRL | Qt::Key_F9}, "OK");
     m_section->addButton(saveCopy)->click();
     QCOMPARE(seen.title, QString("Press the new key"));
     QCOMPARE(seen.text, QString("Press a key for \"Save a Copy As...\""));
-    QCOMPARE(seen.buttons, QStringList({"Cancel"}));
+    QCOMPARE(seen.buttons, QStringList({"OK", "Cancel"}));
     QCOMPARE(m_section->shownKeys(saveCopy), QStringList({"Ctrl+F9"}));
     QCOMPARE(m_window->actionFor(Command::SaveCopyAs)->shortcut(), key("Ctrl+F9"));
     // A menu command answers to its new key, and no longer to the removed one.
@@ -275,7 +300,10 @@ void TestKeyboardShortcuts::plusAsksForAKeyAndUsesItAtOnce()
 void TestKeyboardShortcuts::escCancelsTheQuestion()
 {
     Seen seen;
-    answerNextBox(this, seen, Qt::Key_Escape);
+    answerKeyWindow(this, seen, {Qt::CTRL | Qt::Key_F9}, "Cancel");
+    m_section->addButton(saveCopy)->click();
+    QVERIFY(m_section->shownKeys(saveCopy).isEmpty());
+    QTimer::singleShot(0, this, [] { QTest::keyClick(QApplication::activeModalWidget(), Qt::Key_Escape); });
     m_section->addButton(saveCopy)->click();
     QVERIFY(m_section->shownKeys(saveCopy).isEmpty());
     QVERIFY(!m_section->hasChanges());
@@ -314,10 +342,11 @@ void TestKeyboardShortcuts::aReservedKeyIsRefused()
 {
     QFETCH(QString, pressed);
     Seen seen;
-    answerNextBox(this, seen, 0, {}, "OK");
-    m_section->assign(saveCopy, QKeySequence(pressed, QKeySequence::PortableText));
-    QCOMPARE(seen.title, QString("Keyboard Shortcuts"));
-    QCOMPARE(seen.text, QString("The %1 key is reserved and cannot be assigned.").arg(pressed));
+    const QKeySequence reserved(pressed, QKeySequence::PortableText);
+    answerKeyWindow(this, seen, {reserved[0]}, "Cancel");
+    m_section->addButton(saveCopy)->click();
+    QCOMPARE(seen.buttons, QStringList({"Cancel"}));
+    QCOMPARE(seen.more, QString("The %1 key is reserved and cannot be assigned.").arg(pressed));
     QVERIFY(!m_section->hasChanges());
 }
 

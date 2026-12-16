@@ -31,9 +31,10 @@
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// added_shortcuts.cpp 0.2.97
+// added_shortcuts.cpp 0.2.103
 
 // --- Version history ----------------------------------------------------
+// v0.2.103: A key that starts two keys in a row of another command is used already
 // v0.2.97: Initial release
 
 namespace chrono_text {
@@ -306,7 +307,7 @@ bool Adding::give()
 QString Adding::ownerOf(const QString &id, const QKeySequence &key) const
 {
     const auto found = std::find_if(m_owners.cbegin(), m_owners.cend(), [&](const Owner &each) {
-        return m_commands.isSameKey(each.key, key) && (each.id == id || !m_commands.mayShareKey(each.id, id));
+        return m_commands.isInTheWay(each.key, key) && (each.id == id || !m_commands.mayShareKey(each.id, id));
     });
     return found == m_owners.cend() ? QString() : found->id;
 }

@@ -61,9 +61,10 @@
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// preferences.cpp 0.2.98
+// preferences.cpp 0.2.103
 
 // --- Version history ----------------------------------------------------
+// v0.2.103: Shortcuts of two keys in a row
 // v0.2.98: Localization has only what the program uses
 // v0.2.97: Import and Export of the menu File; each window has files of its own
 // v0.2.96: Keyboard Shortcuts is a window of its own
@@ -176,6 +177,7 @@ void Preferences::openThemeEditor()
         const auto takeKeys = [editor = m_themeEditor.data(), &commands] { editor->setKeys(commands.settingsWindowKeys()); };
         connect(&commands, &KeyboardCommands::keysChanged, m_themeEditor, takeKeys);
         takeKeys();
+        m_mainWindow.tellWaiting(*m_themeEditor->keyPairs());
     }
     bringForward(m_themeEditor);
 }
@@ -265,14 +267,24 @@ void Preferences::giveKeys(CSettingsWindow &window, const std::function<void(int
     };
     KeyboardCommands &commands = m_mainWindow.keyboardCommands();
     const auto takeKeys = [&window, &commands, larger = scaleKey(1), smaller = scaleKey(-1), standard = scaleKey(0)] {
-        window.setKeys(commands.settingsWindowKeys());
         const KeyboardCommands::ScaleKeys scaling = commands.settingsWindowScaleKeys();
-        larger->setKeys(scaling.larger);
-        smaller->setKeys(scaling.smaller);
-        standard->setKeys(scaling.standard);
+        QList<CKeyPairs::Pair> pairs;
+        const auto give = [&pairs](QShortcut *shortcut, QList<QKeySequence> keys) {
+            for (const QKeySequence &each : std::as_const(keys)) {
+                if (CKeyPairs::isPair(each))
+                    pairs.append({each, [shortcut] { emit shortcut->activated(); }});
+            }
+            keys.removeIf([](const QKeySequence &each) { return CKeyPairs::isPair(each); });
+            shortcut->setKeys(keys);
+        };
+        give(larger, scaling.larger);
+        give(smaller, scaling.smaller);
+        give(standard, scaling.standard);
+        window.setKeys(commands.settingsWindowKeys(), pairs);
     };
     connect(&commands, &KeyboardCommands::keysChanged, &window, takeKeys);
     takeKeys();
+    m_mainWindow.tellWaiting(*window.keyPairs());
 }
 
 CShortcutsWindow *Preferences::makeShortcuts()

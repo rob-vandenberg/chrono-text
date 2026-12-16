@@ -11,6 +11,7 @@
 #include <vector>
 
 class CAboutBox;
+class CKeyPairs;
 class QAction;
 class QMenu;
 class QSettings;
@@ -62,9 +63,10 @@ class DocumentCommands;
 }
 
 // --- Version ------------------------------------------------------------
-// main_window.h 0.2.99
+// main_window.h 0.2.103
 
 // --- Version history ----------------------------------------------------
+// v0.2.103: The status bar says that a second key is waited for
 // v0.2.99: Hides itself before it goes
 // v0.2.97: Import... and Export... in the menu File
 // v0.2.96: Keyboard Shortcuts...
@@ -195,6 +197,8 @@ public:
 
     // Every working command and its keys.
     chrono_text::KeyboardCommands &keyboardCommands() const;
+    // The status bar says when these wait for the second key of a shortcut, also those of another window.
+    void tellWaiting(const CKeyPairs &pairs);
 
 signals:
     // Settings › Preferences... was chosen.

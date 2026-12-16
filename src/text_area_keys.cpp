@@ -3,16 +3,17 @@
 #include <Scintilla.h>
 #include <ScintillaEditBase.h>
 
-#include <QCoreApplication>
+#include <QApplication>
 #include <QEvent>
 #include <QKeyEvent>
 
 #include <optional>
 
 // --- Version ------------------------------------------------------------
-// text_area_keys.cpp 0.0.31
+// text_area_keys.cpp 0.2.103
 
 // --- Version history ----------------------------------------------------
+// v0.2.103: Shortcuts of two keys in a row
 // v0.0.31: The keys can be changed, to any key
 
 namespace text_area_keys {
@@ -182,12 +183,25 @@ public:
 
     void clear() { m_commands.clear(); }
     void add(QKeyCombination key, int message) { m_commands[key.toCombined()] = message; }
+    // Those that look at the keys of the text area get this one too.
+    void run(QKeyCombination key, int message)
+    {
+        m_coming = message;
+        QKeyEvent press(QEvent::KeyPress, key.key(), key.keyboardModifiers());
+        QCoreApplication::sendEvent(m_textArea, &press);
+        m_coming.reset();
+    }
 
 protected:
     bool eventFilter(QObject *watched, QEvent *event) override
     {
         if (watched != m_textArea || event->type() != QEvent::KeyPress)
             return false;
+        if (m_coming) {
+            m_textArea->send(static_cast<unsigned int>(*m_coming));
+            event->accept();
+            return true;
+        }
         const auto found = m_commands.find(static_cast<QKeyEvent *>(event)->keyCombination().toCombined());
         if (found == m_commands.end())
             return false;
@@ -199,7 +213,21 @@ protected:
 private:
     ScintillaEditBase *m_textArea;
     std::map<int, int> m_commands;
+    std::optional<int> m_coming;  // the command of the press that is sent now
 };
+
+// Those of the text area with the focus; null when none has it.
+OtherKeys *withFocus()
+{
+    const QWidget *focused = QApplication::focusWidget();
+    if (focused == nullptr)
+        return nullptr;
+    for (QObject *child : focused->children()) {
+        if (auto *own = dynamic_cast<OtherKeys *>(child); own != nullptr)
+            return own;
+    }
+    return nullptr;
+}
 
 void assign(ScintillaEditBase *textArea, OtherKeys *others)
 {
@@ -208,8 +236,8 @@ void assign(ScintillaEditBase *textArea, OtherKeys *others)
     others->clear();
     for (const auto &[message, keys] : inUse()) {
         for (const QKeySequence &sequence : keys) {
-            if (sequence.isEmpty())
-                continue;
+            if (sequence.count() != 1)
+                continue;  // run() does two keys in a row
             const QKeyCombination key = sequence[0];
             const Qt::KeyboardModifiers modifiers = key.keyboardModifiers();
             const std::optional<int> own = scintillaKey(key.key());
@@ -246,6 +274,17 @@ void follow(ScintillaEditBase *textArea)
     auto *others = new OtherKeys(textArea);
     assign(textArea, others);
     QObject::connect(&notifier(), &Notifier::changed, textArea, [textArea, others] { assign(textArea, others); });
+}
+
+bool hasFocus()
+{
+    return withFocus() != nullptr;
+}
+
+void run(int message, QKeyCombination first)
+{
+    if (OtherKeys *keys = withFocus(); keys != nullptr)
+        keys->run(first, message);
 }
 
 } // namespace text_area_keys

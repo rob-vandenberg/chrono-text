@@ -497,3 +497,7 @@ Every color in the Theme Editor has a tick box of its own. Off means that the co
 ## 0.2.102 (16 December 2026)
 
 The search field and the list of sections in Preferences, Keyboard Shortcuts and the Theme Editor are one. The cursor is in the field when the window opens, after a click on a section and after PgUp or PgDn, so typing always searches; Up, Down, PgUp and PgDn move the blue bar. The text in the field and the place of its cursor stay when the section changes. Tab goes from the field to the page.
+
+## 0.2.103 (16 December 2026)
+
+Every command in Keyboard Shortcuts can have a shortcut of two keys in a row, such as Ctrl+K, Ctrl+T. The status bar says when the program waits for the second key. The window that asks for a key shows the keys as they are pressed, needs OK, and says at once what is in the way. No default key changed. The test of the Theme Editor is divided over two files.

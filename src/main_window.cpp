@@ -62,6 +62,8 @@
 #include "documents/document_status_bar.h"
 #include "documents/language_menu.h"
 #include "keyboard_commands.h"
+#include "shared/sections_window/c_key_pairs.h"
+#include "shared/sections_window/pages/c_key_question.h"
 #include "documents/text_editing.h"
 #include "documents/text_styler.h"
 #include "documents/whole_line.h"
@@ -93,9 +95,10 @@
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// main_window.cpp 0.2.99
+// main_window.cpp 0.2.103
 
 // --- Version history ----------------------------------------------------
+// v0.2.103: The status bar says that a second key is waited for
 // v0.2.99: The list and the box of Auto-Completion have the colors of the theme; a window that is open hides before it goes
 // v0.2.97: Import... and Export... in the menu File
 // v0.2.96: Keyboard Shortcuts...
@@ -318,6 +321,8 @@ MainWindow::MainWindow(QSettings *settings, const QString &backupFolder, QWidget
     m_keyboardCommands = new chrono_text::KeyboardCommands(menuBar(), addScaleKeys(this, m_settings), m_customTexts, m_settings);
     m_keyboardCommands->setLocalization(m_localization);
     new chrono_text::MenuBarKeys(menuBar(), *m_keyboardCommands);
+    tellWaiting(*m_keyboardCommands->pairs());
+    connect(m_tabs, &chrono_text::DocumentTabs::currentChanged, m_keyboardCommands->pairs(), &CKeyPairs::end);
     // Now that every command has its name, by its place in the menus, the recent files may move to their submenu.
     connect(m_files, &chrono_text::FileCommands::settingsChanged, this, &MainWindow::takeFileSettings);
     takeFileSettings();
@@ -948,6 +953,18 @@ CAboutBox *MainWindow::showAbout()
     m_about->raise();
     m_about->activateWindow();
     return m_about;
+}
+
+void MainWindow::tellWaiting(const CKeyPairs &pairs)
+{
+    connect(&pairs, &CKeyPairs::waiting, this, [this](const QKeySequence &first) {
+        statusBar()->showMessage(tr("%1 was pressed. Waiting for the second key...").arg(CKeyQuestion::text(first)));
+    });
+    connect(&pairs, &CKeyPairs::ended, statusBar(), &QStatusBar::clearMessage);
+    connect(&pairs, &CKeyPairs::unknown, this, [this](const QKeySequence &keys) {
+        constexpr int moment = 5000;  // milliseconds
+        statusBar()->showMessage(tr("%1 is no shortcut").arg(CKeyQuestion::text(keys)), moment);
+    });
 }
 
 chrono_text::KeyboardCommands &MainWindow::keyboardCommands() const

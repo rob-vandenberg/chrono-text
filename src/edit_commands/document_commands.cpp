@@ -47,9 +47,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// document_commands.cpp 0.2.77
+// document_commands.cpp 0.2.103
 
 // --- Version history ----------------------------------------------------
+// v0.2.103: Redact: Shift can be in the second key of its shortcut
 // v0.2.77: Several selections, automatic indent, and selecting between two characters
 // v0.2.76: Initial release
 
@@ -257,7 +258,7 @@ void DocumentCommands::redact()
     const Document &document = *m_parts.tabs->current();
     // Shift while the item is chosen; a key for the item can have Shift itself.
     const QList<QKeySequence> keys = m_redact->shortcuts();
-    const bool hasShift = std::any_of(keys.begin(), keys.end(), [](const QKeySequence &key) { return !key.isEmpty() && key[0].keyboardModifiers().testFlag(Qt::ShiftModifier); });
+    const bool hasShift = std::any_of(keys.begin(), keys.end(), [](const QKeySequence &key) { return !key.isEmpty() && key[static_cast<uint>(key.count() - 1)].keyboardModifiers().testFlag(Qt::ShiftModifier); });
     const bool isDot = !hasShift && QApplication::keyboardModifiers().testFlag(Qt::ShiftModifier);
     QByteArray sign = isDot ? QByteArray("\u25CF") : QByteArray("\u2588");
     if (!encodings::canHold(sign, document.encoding()))

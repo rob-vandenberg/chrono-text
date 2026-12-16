@@ -18,6 +18,7 @@
 #pragma once
 
 #include "shared/sections_window/c_settings_section.h"
+#include "shared/sections_window/pages/c_key_question.h"
 
 #include <QHash>
 #include <QKeySequence>
@@ -32,9 +33,10 @@ class CSettingsWindow;
 class QPushButton;
 
 // --- Version ------------------------------------------------------------
-// c_keyboard_shortcuts_section.h 0.2.97
+// c_keyboard_shortcuts_section.h 0.2.103
 
 // --- Version history ----------------------------------------------------
+// v0.2.103: Shortcuts of two keys in a row: what is in the way of a key
 // v0.2.97: A program names the messages as its window
 // v0.2.96: Its pages can stand in a window of their own
 // v0.1.66: Import and Export
@@ -65,10 +67,12 @@ public:
     virtual void setKeys(const Keys &keys) = 0;
     // Keeps the keys in use for the next start.
     virtual void saveKeys() = 0;
-    // Whether the action cannot have the key, because something else needs it.
+    // Whether the action cannot have the key, because something else needs it. Of two keys in a row the first is looked at.
     virtual bool isReserved(const QString &, const QKeySequence &) const { return false; }
     // Whether two keys are one and the same on the keyboard, although written differently.
     virtual bool isSameKey(const QKeySequence &a, const QKeySequence &b) const { return a == b; }
+    // Whether only one of the two can be in use: they are the same, or the one is the first key of the other.
+    bool isInTheWay(const QKeySequence &a, const QKeySequence &b) const;
     // Whether the context always makes clear which of the two actions a shared key runs.
     virtual bool mayShareKey(const QString &, const QString &) const { return false; }
 
@@ -139,7 +143,10 @@ public:
     QPushButton *addRowButton() const { return m_addRow; }
     // Asks for a key for the action and puts it in `changes`, as the page does: with the question or message it needs.
     static void askKey(CShortcutProgram &program, const CShortcutProgram::Action &action, CShortcutProgram::Keys &changes, QWidget *parent);
-    // Gives the action the key as if the user had pressed it: with the question or message it needs.
+    // What is in the way of the key for the action, when `changes` are in use.
+    static CKeyQuestion::Obstacle obstacle(const CShortcutProgram &program, const CShortcutProgram::Action &action, const QKeySequence &key,
+                                           const CShortcutProgram::Keys &changes);
+    // Gives the action the key as if the user had pressed it and OK: with the question it needs, and not when OK would be gray.
     void assign(const QString &id, const QKeySequence &key);
 
 signals:

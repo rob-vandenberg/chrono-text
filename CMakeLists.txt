@@ -1,10 +1,11 @@
 cmake_minimum_required(VERSION 3.16)
-project(chrono-text VERSION 0.2.102 LANGUAGES CXX)
+project(chrono-text VERSION 0.2.103 LANGUAGES CXX)
 
 # --- Version ------------------------------------------------------------
-# CMakeLists.txt 0.2.102
+# CMakeLists.txt 0.2.103
 
 # --- Version history ----------------------------------------------------
+# v0.2.103: Shortcuts of two keys in a row, test_key_pairs and test_theme_editor_parts
 # v0.2.102: The search field and the list of sections are one
 # v0.2.101: A tick box for every color of a theme
 # v0.2.100: The sample of the Theme Editor has the margins and everything that a theme colors
@@ -283,10 +284,12 @@ add_library(chrono_text_core STATIC
     src/shared/sections_window/c_window_look.cpp
     src/shared/sections_window/c_search_field.cpp
     src/shared/sections_window/c_page_search.cpp
+    src/shared/sections_window/c_key_pairs.cpp
     src/shared/sections_window/c_section_keys.cpp
     src/shared/sections_window/pages/c_general_section.cpp
     src/shared/program_restart/c_program_restart.cpp
     src/shared/popup_placement/c_popup_placement.cpp
+    src/shared/sections_window/pages/c_key_dialog.cpp
     src/shared/sections_window/pages/c_key_question.cpp
     src/shared/sections_window/pages/c_keyboard_shortcuts_section.cpp
     src/keyboard_commands.cpp
@@ -611,6 +614,11 @@ target_compile_options(test_keyboard_shortcuts PRIVATE -Wall -Wextra -Wpedantic)
 target_link_libraries(test_keyboard_shortcuts PRIVATE chrono_text_core Qt6::Test)
 add_test(NAME test_keyboard_shortcuts COMMAND test_keyboard_shortcuts)
 set_tests_properties(test_keyboard_shortcuts PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+add_executable(test_key_pairs tests/test_key_pairs.cpp)
+target_compile_options(test_key_pairs PRIVATE -Wall -Wextra -Wpedantic)
+target_link_libraries(test_key_pairs PRIVATE chrono_text_core Qt6::Test)
+add_test(NAME test_key_pairs COMMAND test_key_pairs)
+set_tests_properties(test_key_pairs PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
 
 add_executable(test_settings_appearance tests/test_settings_appearance.cpp)
 target_compile_options(test_settings_appearance PRIVATE -Wall -Wextra -Wpedantic)
@@ -939,11 +947,16 @@ target_link_libraries(test_missing_settings PRIVATE chrono_text_core Qt6::Test)
 add_test(NAME test_missing_settings COMMAND test_missing_settings)
 set_tests_properties(test_missing_settings PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_QPA_PLATFORM=offscreen:size=1920x1080")
 
-add_executable(test_theme_editor tests/test_theme_editor.cpp)
+add_executable(test_theme_editor tests/test_theme_editor.cpp tests/theme_editor_fixture.cpp)
 target_compile_options(test_theme_editor PRIVATE -Wall -Wextra -Wpedantic)
 target_link_libraries(test_theme_editor PRIVATE chrono_text_core Qt6::Test)
 add_test(NAME test_theme_editor COMMAND test_theme_editor)
 set_tests_properties(test_theme_editor PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_QPA_PLATFORM=offscreen:size=1920x1080")
+add_executable(test_theme_editor_parts tests/test_theme_editor_parts.cpp tests/theme_editor_fixture.cpp)
+target_compile_options(test_theme_editor_parts PRIVATE -Wall -Wextra -Wpedantic)
+target_link_libraries(test_theme_editor_parts PRIVATE chrono_text_core Qt6::Test)
+add_test(NAME test_theme_editor_parts COMMAND test_theme_editor_parts)
+set_tests_properties(test_theme_editor_parts PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_QPA_PLATFORM=offscreen:size=1920x1080")
 
 add_executable(test_switched_off_colors tests/test_switched_off_colors.cpp)
 target_compile_options(test_switched_off_colors PRIVATE -Wall -Wextra -Wpedantic)

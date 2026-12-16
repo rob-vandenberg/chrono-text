@@ -38,9 +38,10 @@ class QSettings;
 class QStackedWidget;
 
 // --- Version ------------------------------------------------------------
-// c_sections_window.h 0.2.102
+// c_sections_window.h 0.2.103
 
 // --- Version history ----------------------------------------------------
+// v0.2.103: Shortcuts of two keys in a row
 // v0.2.102: The search field and the list are one: the list never takes the keyboard
 // v0.1.67: The buttons under the page always have room between them
 // v0.1.62: A row above the page, right of the search field, in place of the one above it; a window can say itself what its search finds
@@ -94,7 +95,9 @@ public:
 
     // The keys to the search field and to the previous and next section, from everywhere in the window. Without them,
     // only the list and the search field change the section, by Up, Down, PgUp and PgDn.
-    void setKeys(const CSectionKeys::Keys &keys);
+    // `others`: pairs of keys of the program that work here too.
+    void setKeys(const CSectionKeys::Keys &keys, const QList<CKeyPairs::Pair> &others = {});
+    CKeyPairs *keyPairs() const;  // null without setKeys()
 
     // A row above the page, right of the search field and level with it, for what holds for every section. It stays when the page scrolls.
     QBoxLayout *abovePage();

@@ -18,16 +18,16 @@
 #include "shared/sections_window/pages/c_key_question.h"
 
 #include "c_message_box.h"
+#include "shared/sections_window/c_key_pairs.h"
+#include "shared/sections_window/pages/c_key_dialog.h"
 
-#include <QApplication>
 #include <QCoreApplication>
-#include <QKeyEvent>
-#include <QPushButton>
 
 // --- Version ------------------------------------------------------------
-// c_key_question.cpp 0.2.97
+// c_key_question.cpp 0.2.103
 
 // --- Version history ----------------------------------------------------
+// v0.2.103: The new key stands in a window with OK, and can be two keys in a row; what is in the way of it
 // v0.2.97: A program names the messages as its window
 // v0.0.31: Initial release
 
@@ -38,99 +38,58 @@ QString tr(const char *text)
     return QCoreApplication::translate("CKeyQuestion", text);
 }
 
-bool isModifier(int key)
-{
-    switch (key) {
-    case Qt::Key_Shift:
-    case Qt::Key_Control:
-    case Qt::Key_Alt:
-    case Qt::Key_AltGr:
-    case Qt::Key_Meta:
-    case Qt::Key_Super_L:
-    case Qt::Key_Super_R:
-    case Qt::Key_CapsLock:
-    case Qt::Key_NumLock:
-    case Qt::Key_ScrollLock:
-        return true;
-    default:
-        return false;
-    }
-}
-
-// Takes every key while the box is open, before the box's button can.
-class KeyCatcher : public QObject
-{
-public:
-    explicit KeyCatcher(CMessageBox &box)
-        : m_box(box)
-    {
-        QApplication::instance()->installEventFilter(this);
-    }
-
-    QKeySequence key() const { return m_key; }
-
-protected:
-    bool eventFilter(QObject *watched, QEvent *event) override
-    {
-        const auto *widget = qobject_cast<QWidget *>(watched);
-        if (widget == nullptr || widget->window() != &m_box)
-            return false;
-        if (event->type() == QEvent::ShortcutOverride) {
-            event->accept();  // no shortcut of the program runs
-            return true;
-        }
-        if (event->type() != QEvent::KeyPress)
-            return false;
-        const auto *press = static_cast<QKeyEvent *>(event);
-        int key = press->key();
-        if (press->isAutoRepeat() || key == 0 || key == Qt::Key_unknown || isModifier(key))
-            return true;
-        if (key == Qt::Key_Escape) {
-            m_box.reject();
-            return true;
-        }
-        if (key == Qt::Key_Backtab)
-            key = Qt::Key_Tab;  // Shift+Tab
-        const Qt::KeyboardModifiers modifiers =
-            press->modifiers() & (Qt::ShiftModifier | Qt::ControlModifier | Qt::AltModifier | Qt::MetaModifier | Qt::KeypadModifier);
-        m_key = QKeySequence(QKeyCombination(modifiers, static_cast<Qt::Key>(key)));
-        m_box.accept();
-        return true;
-    }
-
-private:
-    CMessageBox &m_box;
-    QKeySequence m_key;
-};
+constexpr qsizetype mostNames = 3;
 
 } // namespace
 
-QKeySequence CKeyQuestion::newKey(QWidget *parent, const QString &action)
+QKeySequence CKeyQuestion::newKey(QWidget *parent, const QString &action, const Judge &judge)
 {
-    CMessageBox box(CMessageBox::NoIcon, tr("Press the new key"), tr("Press a key for \"%1\"").arg(action), CMessageBox::Cancel, parent);
-    const KeyCatcher catcher(box);
-    box.exec();
-    return catcher.key();
+    CKeyDialog dialog(action, judge, parent);
+    return dialog.exec() == QDialog::Accepted ? dialog.keys() : QKeySequence();
 }
 
-bool CKeyQuestion::reassign(QWidget *parent, const QKeySequence &key, const QString &owner, const QString &action, const QString &title)
+bool CKeyQuestion::reassign(QWidget *parent, const QKeySequence &key, const QKeySequence &owners, const QString &owner, const QString &action, const QString &title)
 {
     CMessageBox box(CMessageBox::Question, title.isEmpty() ? tr("Keyboard shortcuts") : title, tr("This key has already been assigned"),
                     CMessageBox::Ok | CMessageBox::Cancel, parent);
-    box.setInformativeText(tr("%1 is assigned to \"%2\". Reassign it to \"%3\"?").arg(text(key), owner, action));
+    box.setInformativeText(key.count() == owners.count()
+                               ? tr("%1 is assigned to \"%2\". Reassign it to \"%3\"?").arg(text(key), owner, action)
+                               : tr("%1 is assigned to \"%2\". Take it away there, and give %3 to \"%4\"?").arg(text(owners), owner, text(key), action));
     box.setDefaultButton(CMessageBox::Cancel);
     return box.exec() == CMessageBox::Ok;
-}
-
-void CKeyQuestion::tellReserved(QWidget *parent, const QKeySequence &key, const QString &title)
-{
-    CMessageBox(CMessageBox::Warning, title.isEmpty() ? tr("Keyboard shortcuts") : title,
-                tr("The %1 key is reserved and cannot be assigned.").arg(text(key)),
-                CMessageBox::Ok, parent)
-        .exec();
 }
 
 QString CKeyQuestion::text(const QKeySequence &key)
 {
     return key.toString(QKeySequence::NativeText);
+}
+
+QString CKeyQuestion::text(const Obstacle &obstacle, const QKeySequence &key)
+{
+    const QString first = text(CKeyPairs::firstOf(key));
+    QStringList quoted;
+    for (const QString &name : obstacle.names)
+        quoted.append(QStringLiteral("\"%1\"").arg(name));
+    const QString names = quoted.join(QStringLiteral(", "));
+    switch (obstacle.kind) {
+    case Obstacle::Kind::None:
+        break;
+    case Obstacle::Kind::Taken:
+        return CKeyPairs::isPair(key) ? tr("%1 is already used by %2.").arg(text(key), names)
+                                      : tr("%1 is already used by %2. No second key can follow it.").arg(first, names);
+    case Obstacle::Kind::Own:
+        return tr("%1 is already a key of this command.").arg(text(key));
+    case Obstacle::Kind::Reserved:
+        return tr("The %1 key is reserved and cannot be assigned.").arg(first);
+    case Obstacle::Kind::FirstTaken:
+        return tr("%1 is already used by %2, so no second key can follow it.").arg(first, names);
+    case Obstacle::Kind::StartsPairs: {
+        QStringList shown = obstacle.names.mid(0, mostNames);
+        QString all = shown.join(QStringLiteral("; "));
+        if (obstacle.names.size() > mostNames)
+            all = tr("%1 and %2 more").arg(all).arg(obstacle.names.size() - mostNames);
+        return tr("%1 is the first key of %2. Press a second key.").arg(first, all);
+    }
+    }
+    return {};
 }

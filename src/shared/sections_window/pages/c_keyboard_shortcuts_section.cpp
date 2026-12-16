@@ -17,6 +17,7 @@
 
 #include "shared/sections_window/pages/c_keyboard_shortcuts_section.h"
 
+#include "shared/sections_window/c_key_pairs.h"
 #include "shared/sections_window/c_page_search.h"
 #include "shared/sections_window/c_settings_window.h"
 #include "shared/sections_window/c_window_look.h"
@@ -32,9 +33,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// c_keyboard_shortcuts_section.cpp 0.2.97
+// c_keyboard_shortcuts_section.cpp 0.2.103
 
 // --- Version history ----------------------------------------------------
+// v0.2.103: Shortcuts of two keys in a row: what is in the way of a key
 // v0.2.97: A program names the messages as its window
 // v0.2.96: Its pages can stand in a window of their own
 // v0.1.66: Import and Export
@@ -268,6 +270,13 @@ private:
     std::vector<KeyLine> m_keys;
 };
 
+bool CShortcutProgram::isInTheWay(const QKeySequence &a, const QKeySequence &b) const
+{
+    if (isSameKey(a, b))
+        return true;
+    return a.count() != b.count() && isSameKey(CKeyPairs::firstOf(a), CKeyPairs::firstOf(b));
+}
+
 void CKeyboardShortcutsSection::addTo(CSettingsWindow &window, CShortcutProgram &program)
 {
     addPages(window, program, true);
@@ -481,17 +490,19 @@ void CKeyboardShortcutsSection::restoreDefaults()
 bool CKeyboardShortcutsSection::takeFromOthers(CShortcutProgram &program, const CShortcutProgram::Action &action, const QKeySequence &key,
                                                CShortcutProgram::Keys &changes, QWidget *parent)
 {
-    const auto isKey = [&program, &key](const QKeySequence &each) { return program.isSameKey(each, key); };
+    const auto isInTheWay = [&program, &key](const QKeySequence &each) { return program.isInTheWay(each, key); };
     for (const CShortcutProgram::Action &other : program.actions()) {
         if (other.id == action.id || program.mayShareKey(other.id, action.id))
             continue;
         QList<QKeySequence> keys = changes.contains(other.id) ? changes.value(other.id) : program.keys(other.id);
-        if (std::none_of(keys.cbegin(), keys.cend(), isKey))
-            continue;
-        if (!CKeyQuestion::reassign(parent, key, other.name, action.name, program.messageTitle()))
-            return false;
-        keys.removeIf(isKey);
-        changes.insert(other.id, keys);
+        // One, unless the key starts several shortcuts of two keys.
+        for (auto each = std::find_if(keys.cbegin(), keys.cend(), isInTheWay); each != keys.cend(); each = std::find_if(keys.cbegin(), keys.cend(), isInTheWay)) {
+            const QKeySequence owners = *each;
+            if (!CKeyQuestion::reassign(parent, key, owners, other.name, action.name, program.messageTitle()))
+                return false;
+            keys.removeIf([&program, &owners](const QKeySequence &one) { return program.isSameKey(one, owners); });
+            changes.insert(other.id, keys);
+        }
     }
     return true;
 }
@@ -528,7 +539,7 @@ QPushButton *CKeyboardShortcutsSection::deleteButton(const QString &id) const
 
 void CKeyboardShortcutsSection::askKey(CShortcutProgram &program, const CShortcutProgram::Action &action, CShortcutProgram::Keys &changes, QWidget *parent)
 {
-    const QKeySequence key = CKeyQuestion::newKey(parent, action.name);
+    const QKeySequence key = CKeyQuestion::newKey(parent, action.name, [&](const QKeySequence &pressed) { return obstacle(program, action, pressed, changes); });
     CShortcutProgram::Keys tried = changes;
     if (addKey(program, action, key, tried, parent))
         changes = tried;
@@ -537,20 +548,46 @@ void CKeyboardShortcutsSection::askKey(CShortcutProgram &program, const CShortcu
 bool CKeyboardShortcutsSection::addKey(CShortcutProgram &program, const CShortcutProgram::Action &action, const QKeySequence &key,
                                        CShortcutProgram::Keys &changes, QWidget *parent)
 {
-    if (key.isEmpty())
+    if (key.isEmpty() || !obstacle(program, action, key, changes).canBeTakenAway())
         return false;
-    if (program.isReserved(action.id, key)) {
-        CKeyQuestion::tellReserved(parent, key, program.messageTitle());
-        return false;
-    }
     QList<QKeySequence> own = changes.contains(action.id) ? changes.value(action.id) : program.keys(action.id);
-    if (std::any_of(own.cbegin(), own.cend(), [&program, &key](const QKeySequence &each) { return program.isSameKey(each, key); }))
-        return false;  // it has this key already
     if (!takeFromOthers(program, action, key, changes, parent))
         return false;
     own.append(key);
     changes.insert(action.id, own);
     return true;
+}
+
+CKeyQuestion::Obstacle CKeyboardShortcutsSection::obstacle(const CShortcutProgram &program, const CShortcutProgram::Action &action, const QKeySequence &key,
+                                                           const CShortcutProgram::Keys &changes)
+{
+    using Kind = CKeyQuestion::Obstacle::Kind;
+    if (program.isReserved(action.id, key))
+        return {Kind::Reserved, {}};
+    const bool isPair = CKeyPairs::isPair(key);
+    CKeyQuestion::Obstacle found;
+    const auto look = [&](const CShortcutProgram::Action &owner, bool isItself) {
+        for (const QKeySequence &each : changes.contains(owner.id) ? changes.value(owner.id) : program.keys(owner.id)) {
+            if (!program.isInTheWay(each, key))
+                continue;
+            const Kind kind = !program.isSameKey(each, key) ? (isPair ? Kind::FirstTaken : Kind::StartsPairs) : isItself ? Kind::Own : Kind::Taken;
+            if (kind != found.kind) {
+                if (!found.canBeTakenAway())
+                    continue;  // what can't be taken away counts
+                found = {kind, {}};
+            }
+            const QString name = kind == Kind::StartsPairs ? QStringLiteral("%1 (%2)").arg(CKeyQuestion::text(each), owner.name) : owner.name;
+            if (!found.names.contains(name))
+                found.names.append(name);
+        }
+    };
+    // The action itself can be one that is still being made, which the program doesn't list.
+    look(action, true);
+    for (const CShortcutProgram::Action &other : program.actions()) {
+        if (other.id != action.id && !program.mayShareKey(other.id, action.id))
+            look(other, false);
+    }
+    return found;
 }
 
 void CKeyboardShortcutsSection::assign(const QString &id, const QKeySequence &key)

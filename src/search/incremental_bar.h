@@ -32,9 +32,10 @@ class QSettings;
 class QToolButton;
 
 // --- Version ------------------------------------------------------------
-// incremental_bar.h 0.2.69
+// incremental_bar.h 0.2.103
 
 // --- Version history ----------------------------------------------------
+// v0.2.103: Shortcuts of two keys in a row
 // v0.2.69: Initial release
 
 namespace chrono_text {
@@ -94,7 +95,7 @@ private:
     void showField();
     void arrange();
     // The command whose key this is; null for another key.
-    QAction *commandOf(const QKeyEvent *event) const;
+    QAction *commandOf(const QKeySequence &keys) const;
 
     QAction *m_next;
     QAction *m_previous;

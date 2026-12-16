@@ -25,7 +25,9 @@
 #include <QCoreApplication>
 #include <QMenu>
 #include <QMenuBar>
+#include <QRegularExpression>
 #include <QSettings>
+#include <QShortcutEvent>
 #include <QUrl>
 
 #include <algorithm>
@@ -33,9 +35,10 @@
 #include <tuple>
 
 // --- Version ------------------------------------------------------------
-// keyboard_commands.cpp 0.2.97
+// keyboard_commands.cpp 0.2.103
 
 // --- Version history ----------------------------------------------------
+// v0.2.103: Shortcuts of two keys in a row
 // v0.2.97: Says how keys and custom texts are named in settings; its messages have the name of the window
 // v0.2.96: The keys of the Settings window work in the window Keyboard Shortcuts too
 // v0.1.66: Import and Export
@@ -75,13 +78,27 @@ const QString searchSettings = QStringLiteral("Settings window/Search settings")
 const QString previousSection = QStringLiteral("Settings window/Previous section");
 const QString nextSection = QStringLiteral("Settings window/Next section");
 
+// One key; empty when there is no such key, or no shortcut can have it.
+QKeySequence oneKey(const QString &text)
+{
+    const QKeySequence key(text, QKeySequence::PortableText);
+    return key.count() == 1 && key[0].key() != Qt::Key_unknown && key[0].key() != Qt::Key_Escape ? key : QKeySequence();
+}
+
 QList<QKeySequence> fromText(const QString &text)
 {
+    // The comma can be a key itself, the plus sign too: the first comma behind a whole key divides.
+    static const QRegularExpression two(QStringLiteral("^((?:\\w+\\+)*.[^,]*),(.+)$"));
     QList<QKeySequence> keys;
     for (const QString &each : text.split(QLatin1Char(' '), Qt::SkipEmptyParts)) {
-        const QKeySequence key(each, QKeySequence::PortableText);
-        if (key.count() == 1 && key[0].key() != Qt::Key_unknown && key[0].key() != Qt::Key_Escape)
-            keys.append(key);
+        const QRegularExpressionMatch found = two.match(each);
+        const QKeySequence first = oneKey(found.hasMatch() ? found.captured(1) : each);
+        if (first.isEmpty())
+            continue;
+        if (!found.hasMatch())
+            keys.append(first);
+        else if (const QKeySequence second = oneKey(found.captured(2)); !second.isEmpty())
+            keys.append(QKeySequence(first[0], second[0]));
     }
     return keys;
 }
@@ -93,6 +110,13 @@ int unshifted(int key)
     static const QString without = QStringLiteral("`1234567890-=[]\\;',./");
     const qsizetype place = key < 0x80 ? with.indexOf(QChar(key)) : -1;
     return place < 0 ? key : without[place].unicode();
+}
+
+bool isOneKey(QKeyCombination a, QKeyCombination b)
+{
+    if (a == b)
+        return true;
+    return a.keyboardModifiers() == b.keyboardModifiers() && a.keyboardModifiers().testFlag(Qt::ShiftModifier) && unshifted(a.key()) == unshifted(b.key());
 }
 
 } // namespace
@@ -109,6 +133,7 @@ KeyboardCommands::KeyboardCommands(QMenuBar *menuBar, const QList<QAction *> &sc
     , m_menuBar(menuBar)
     , m_texts(texts)
     , m_settings(settings)
+    , m_pairs(new CKeyPairs(menuBar->window(), CKeyPairs::First::Field))
 {
     for (const QAction *top : menuBar->actions()) {
         if (top->menu() != nullptr)
@@ -268,10 +293,11 @@ bool KeyboardCommands::isReserved(const QString &id, const QKeySequence &key) co
     return entry != nullptr && (isReserved(*entry, key) || (entry->isInSettingsWindow && CSectionKeys::isReserved(key)));
 }
 
-bool KeyboardCommands::isReserved(const Entry &entry, const QKeySequence &key) const
+bool KeyboardCommands::isReserved(const Entry &entry, const QKeySequence &keys) const
 {
-    if (key.isEmpty())
+    if (keys.isEmpty())
         return false;
+    const QKeySequence key = CKeyPairs::firstOf(keys);  // the second can be any key
     if (!entry.isInMainWindow)
         return CSectionKeys::isReserved(key);
     const Qt::KeyboardModifiers modifiers = key[0].keyboardModifiers();
@@ -284,11 +310,13 @@ bool KeyboardCommands::isReserved(const Entry &entry, const QKeySequence &key) c
 
 bool KeyboardCommands::isSameKey(const QKeySequence &a, const QKeySequence &b) const
 {
-    if (a == b)
-        return true;
-    if (a.isEmpty() || b.isEmpty() || a[0].keyboardModifiers() != b[0].keyboardModifiers() || !a[0].keyboardModifiers().testFlag(Qt::ShiftModifier))
+    if (a.count() != b.count())
         return false;
-    return unshifted(a[0].key()) == unshifted(b[0].key());
+    for (uint place = 0; place < static_cast<uint>(a.count()); ++place) {
+        if (!isOneKey(a[place], b[place]))
+            return false;
+    }
+    return true;
 }
 
 bool KeyboardCommands::mayShareKey(const QString &a, const QString &b) const
@@ -340,9 +368,10 @@ QString KeyboardCommands::settingsKey(const QString &id)
 
 QString KeyboardCommands::keysText(const QList<QKeySequence> &keys)
 {
+    const auto oneText = [](QKeyCombination key) { return QKeySequence(key).toString(QKeySequence::PortableText); };
     QStringList texts;
     for (const QKeySequence &key : keys)
-        texts.append(key.toString(QKeySequence::PortableText));
+        texts.append(CKeyPairs::isPair(key) ? oneText(key[0]) + QLatin1Char(',') + oneText(key[1]) : key.toString(QKeySequence::PortableText));
     return texts.join(QLatin1Char(' '));
 }
 
@@ -406,7 +435,10 @@ void KeyboardCommands::stepScale(int direction) const
 bool KeyboardCommands::isUsedInMainWindow(const QKeySequence &key) const
 {
     return std::any_of(m_entries.cbegin(), m_entries.cend(),
-                       [&key](const Entry &entry) { return entry.isInMainWindow && entry.keys.contains(key); });
+                       [&key](const Entry &entry) {
+                           return entry.isInMainWindow
+                                  && std::any_of(entry.keys.cbegin(), entry.keys.cend(), [&key](const QKeySequence &each) { return CKeyPairs::firstOf(each) == key; });
+                       });
 }
 
 void KeyboardCommands::collect(QMenu *menu, QList<QMenu *> menus, const QString &path)
@@ -461,7 +493,7 @@ void KeyboardCommands::takeKeys(const QSettings &settings)
     QList<QKeySequence> takenInMainWindow;
     QList<QKeySequence> takenInSettingsWindow;
     const auto isTaken = [&](const Entry &entry, const QKeySequence &key) {
-        const auto isKey = [this, &key](const QKeySequence &each) { return isSameKey(each, key); };
+        const auto isKey = [this, &key](const QKeySequence &each) { return isInTheWay(each, key); };
         return (entry.isInMainWindow && std::any_of(takenInMainWindow.cbegin(), takenInMainWindow.cend(), isKey))
                || (entry.isInSettingsWindow && std::any_of(takenInSettingsWindow.cbegin(), takenInSettingsWindow.cend(), isKey));
     };
@@ -493,6 +525,7 @@ void KeyboardCommands::apply()
 {
     text_area_keys::Keys textArea;
     QList<QKeySequence> changed;
+    QList<CKeyPairs::Pair> pairs;
     for (const Entry &entry : m_entries) {
         if (!entry.isInMainWindow)
             continue;
@@ -500,14 +533,31 @@ void KeyboardCommands::apply()
             entry.action->setShortcuts(entry.keys);  // the menu shows the first
         else
             textArea[entry.message] = entry.keys;
+        for (const QKeySequence &key : entry.keys) {
+            if (!CKeyPairs::isPair(key))
+                continue;
+            if (entry.action != nullptr)
+                pairs.append({key, [action = entry.action, key] {
+                                  // As a shortcut, not as a click: those that guard the text tell them apart.
+                                  QShortcutEvent pressed(key, 0);
+                                  QCoreApplication::sendEvent(action, &pressed);
+                              }});
+            else
+                pairs.append({key, [this, message = entry.message, first = key[0]] {
+                                  m_pairs->letThrough([message, first] { text_area_keys::run(message, first); });
+                              }, &text_area_keys::hasFocus});
+        }
         if (entry.keys != entry.defaults)
             changed += entry.keys;
     }
     text_area_keys::setKeys(textArea);
+    m_pairs->setPairs(pairs);
     // A greyed item does not show a key the user gave to a command that works.
     for (const Unbuilt &item : m_unbuilt) {
         QList<QKeySequence> shown = item.defaults;
-        shown.removeIf([&changed](const QKeySequence &key) { return changed.contains(key); });
+        shown.removeIf([this, &changed](const QKeySequence &key) {
+            return std::any_of(changed.cbegin(), changed.cend(), [this, &key](const QKeySequence &each) { return isInTheWay(each, key); });
+        });
         item.action->setShortcuts(shown);
     }
     emit keysChanged();

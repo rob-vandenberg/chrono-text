@@ -39,9 +39,10 @@
 #include <numeric>
 
 // --- Version ------------------------------------------------------------
-// c_sections_window.cpp 0.2.102
+// c_sections_window.cpp 0.2.103
 
 // --- Version history ----------------------------------------------------
+// v0.2.103: Shortcuts of two keys in a row
 // v0.2.102: The search field and the list are one: the list never takes the keyboard
 // v0.2.96: The list is as wide as the buttons below it when those need more
 // v0.1.67: The buttons under the page always have room between them
@@ -421,14 +422,19 @@ void CSectionsWindow::goToSearch()
         m_search->setFocus(Qt::ShortcutFocusReason);
 }
 
-void CSectionsWindow::setKeys(const CSectionKeys::Keys &keys)
+void CSectionsWindow::setKeys(const CSectionKeys::Keys &keys, const QList<CKeyPairs::Pair> &others)
 {
     if (m_keys == nullptr) {
         m_keys = new CSectionKeys(this);
         connect(m_keys, &CSectionKeys::searchAsked, this, &CSectionsWindow::goToSearch);
         connect(m_keys, &CSectionKeys::stepAsked, this, &CSectionsWindow::step);
     }
-    m_keys->setKeys(keys);
+    m_keys->setKeys(keys, others);
+}
+
+CKeyPairs *CSectionsWindow::keyPairs() const
+{
+    return m_keys == nullptr ? nullptr : m_keys->pairs();
 }
 
 QList<QWidget *> CSectionsWindow::tabStops(const QWidget *part) const

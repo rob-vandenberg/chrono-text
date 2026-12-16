@@ -18,6 +18,7 @@
 #pragma once
 
 #include "shared/localization/c_localization.h"
+#include "shared/sections_window/c_key_pairs.h"
 #include "shared/sections_window/c_section_keys.h"
 #include "shared/sections_window/pages/c_keyboard_shortcuts_section.h"
 
@@ -33,9 +34,10 @@ class QMenuBar;
 class QSettings;
 
 // --- Version ------------------------------------------------------------
-// keyboard_commands.h 0.2.97
+// keyboard_commands.h 0.2.103
 
 // --- Version history ----------------------------------------------------
+// v0.2.103: Shortcuts of two keys in a row
 // v0.2.97: Says how keys and custom texts are named in settings; its messages have the name of the window
 // v0.2.96: The keys of the Settings window work in the window Keyboard Shortcuts too
 // v0.1.66: Import and Export
@@ -76,6 +78,7 @@ public:
     QString messageTitle() const override;
     // How write() and load() name the keys of a command, and write the keys themselves.
     static QString settingsKey(const QString &id);
+    // Between two keys of a pair stands a comma, between two shortcuts a space.
     static QString keysText(const QList<QKeySequence> &keys);
     // The command of a custom text, and whether a command is one.
     static QString customTextCommand(const QString &textId);
@@ -104,7 +107,9 @@ public:
     ScaleKeys settingsWindowScaleKeys() const;
     // Does what a key of the UI scaling does in the main window; -1: smaller, 1: larger, 0: back to 100%.
     void stepScale(int direction) const;
-    // Whether a command of the main window has the key.
+    // Waits in the main window for the second key of a pair.
+    CKeyPairs *pairs() const { return m_pairs; }
+    // Whether a command of the main window has the key, also as the first of two.
     bool isUsedInMainWindow(const QKeySequence &key) const;
 
 signals:
@@ -142,6 +147,7 @@ private:
     CustomTexts *m_texts;
     QSettings *m_settings;
     CLocalization m_localization;
+    CKeyPairs *m_pairs;
     std::vector<Entry> m_entries;
     QHash<QString, std::size_t> m_byId;
     std::vector<Unbuilt> m_unbuilt;  // greyed items, whose key is only shown

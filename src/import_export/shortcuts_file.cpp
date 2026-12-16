@@ -26,9 +26,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// shortcuts_file.cpp 0.2.97
+// shortcuts_file.cpp 0.2.103
 
 // --- Version history ----------------------------------------------------
+// v0.2.103: Shortcuts of two keys in a row
 // v0.2.97: Initial release
 
 namespace chrono_text {
@@ -57,7 +58,7 @@ std::optional<QString> keysIn(const QJsonValue &value)
     for (const QJsonValue &each : value.toArray()) {
         if (!each.isString())
             return std::nullopt;
-        keys.append(each.toString());
+        keys.append(each.toString().replace(QStringLiteral(", "), QStringLiteral(",")));  // two keys in a row
     }
     return keys.join(QLatin1Char(' '));
 }
