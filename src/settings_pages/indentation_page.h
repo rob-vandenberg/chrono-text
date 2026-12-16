@@ -25,9 +25,10 @@ class QSettings;
 
 
 // --- Version ------------------------------------------------------------
-// indentation_page.h 0.1.66
+// indentation_page.h 0.2.77
 
 // --- Version history ----------------------------------------------------
+// v0.2.77: Several selections, automatic indent, and selecting between two characters
 // v0.1.66: Import and Export
 // v0.1.43: Initial release
 
@@ -57,6 +58,7 @@ public:
     void write(QSettings &settings) const override;
     void load(const QSettings &settings) override;
 
+    QButtonGroup *automaticChoice() const { return m_automatic; }
     const Controls &general() const { return m_general; }
     QListWidget *languageList() const { return m_languages; }
     QCheckBox *generalValuesBox() const { return m_usesGeneral; }
@@ -78,6 +80,7 @@ private:
     TextEditing &m_editing;
     QSettings &m_settings;
     Indentation m_saved;
+    QButtonGroup *m_automatic;
     Controls m_general{};
     QListWidget *m_languages;
     QCheckBox *m_usesGeneral;

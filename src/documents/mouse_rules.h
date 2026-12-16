@@ -17,6 +17,8 @@
 
 #pragma once
 
+#include "documents/character_pair.h"
+
 #include <QObject>
 
 class QContextMenuEvent;
@@ -24,9 +26,10 @@ class ScintillaEditBase;
 
 
 // --- Version ------------------------------------------------------------
-// mouse_rules.h 0.1.43
+// mouse_rules.h 0.2.77
 
 // --- Version history ----------------------------------------------------
+// v0.2.77: Several selections, automatic indent, and selecting between two characters
 // v0.1.43: Initial release
 
 namespace chrono_text {
@@ -40,7 +43,7 @@ public:
     // The one of this text area, made at the first use; it lives as long as the text area.
     static MouseRules *of(ScintillaEditBase *area);
 
-    void set(bool ctrlClickAddsCaret, bool keepsSelectionOnRightClick);
+    void set(bool ctrlClickAddsCaret, bool keepsSelectionOnRightClick, const CharacterPair &pair);
 
 protected:
     bool eventFilter(QObject *watched, QEvent *event) override;
@@ -48,10 +51,13 @@ protected:
 private:
     explicit MouseRules(ScintillaEditBase *area);
 
+    // Ctrl + double click: what stands between the two characters around the mouse, or else the word.
+    bool selectBetween(const QPoint &place);
     // Opens the context menu as if the click was inside the selection, which Scintilla leaves alone then.
     bool openMenuInSelection(const QContextMenuEvent &event);
 
     ScintillaEditBase *m_area;
+    CharacterPair m_pair;
     bool m_ctrlClickAddsCaret = true;
     bool m_keepsSelection = false;
     bool m_isOneCaretClick = false;  // a Ctrl + click that adds no caret has just been given to the text area

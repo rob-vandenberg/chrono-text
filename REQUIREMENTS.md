@@ -300,7 +300,7 @@ to 4), and the owner's decisions.
     (CR), without default shortcuts, convert every line ending in the current tab, mixed ones included, to the chosen
     one, and Enter inserts it from then on; the status bar shows it at once. The tab gets unsaved changes; the file
     changes only when saved. The conversion is one undo step, and undoing it keeps the chosen line ending. A
-    read-only tab (no write permission, or read-only in the program) is not converted. The item of the current tab's
+    tab that is read-only in the program is not converted. The item of the current tab's
     line ending is greyed out, following the current tab. The line ending is kept between starts.
 22. Column selections (description 05 sections 1 and 2): Alt + drag selects a column, also when Alt is pressed
     during a drag; Alt+Shift with the arrow keys, Home, End, Page Up and Page Down extends one. A column may reach
@@ -486,11 +486,12 @@ to 4), and the owner's decisions.
       line of its own. Keep the selection on a right click (off); off, a right click outside it moves the caret. Drag
       selected text with the mouse (on). Extra characters that count as part of a word (none): signs of ASCII only. Keep control characters out when typing (on): off,
       Ctrl with a letter that is no command's key types that control character. Inserted date and time: Time before date (on),
-      and the own format (yyyy-MM-dd HH:mm:ss). Grey: Select between two characters, Fold commands.
+      and the own format (yyyy-MM-dd HH:mm:ss). Select between two characters: the opening "(" and the closing character ")",
+      and Across lines (off). Grey: Fold commands.
    2. Indentation. Tabs: indent with a tab (the default) or spaces, the size 1 to 99 (4), and whether Backspace removes a whole
       indent (off). Per language: a list of the languages, in which each uses the general values or its own; Python and YAML
       start with their own 4 spaces, as `langs.xml` gives them. Behind the name of a language with its own values stands what
-      they are: "Python (spaces, 4)". Grey: Automatic indent.
+      they are: "Python (spaces, 4)". Automatic indent: None, Basic or Advanced (the default).
    3. Auto-Completion: grey as a whole. Its three matched pairs each have two fields for one character, in the columns Open
       and Close.
    4. Columns and several carets keep working with every combination of these settings.
@@ -716,9 +717,27 @@ to 4), and the owner's decisions.
    other byte, within the program; another program gets the text.
 6. Read-Only in Chrono Text, for the current tab (with a tick), for all tabs, or cleared for all: no command and no key changes the text then, its encoding or its line endings. The tab shows the read-only icon, as long as
    it has no unsaved changes. Replace All in All Opened Documents and Replace in Files name the tab as not replaced. Saving works, and Reload from Disk reads the file again. It is kept between starts.
-   In a file that only can't be written on disk, typing and the commands of this section work: it can be saved under another name.
+   A file without write permission is no read-only tab: typing and every command work in it, and only saving it fails, with a message. It can be saved under another name.
 7. Read-Only Permission, with a tick, takes away the permission to write the file itself, for everyone, or gives it back to those who had it (after a restart: to the owner of the file). Not allowed: a message with the
    reason. It is grey for a tab without a file.
+
+### The Edit menu: several selections, automatic indent and selecting between two characters (description 19, version 9)
+
+1. Multi-select looks for the selected text; without a selection the word at the caret is selected first. Each command has four ways: no care for capitals and words, match case, whole word, both. With a block of columns nothing
+   happens.
+   1. Multi-select All: every place in the text becomes a selection with its own caret. The place the user had stays the main one, and the view doesn't jump. With more than 10,000 places a question says how many there are, and that typing
+      is slow then.
+   2. Multi-select Next adds the next place, going round, and shows it. Undo the Latest Added Multi-Select takes the last one away. Skip Current && Go to Next Multi-select leaves the last one out and takes the next, in the way that was used
+      last.
+   3. Typing, deleting, copying and pasting work at every caret.
+2. Automatic indent (Settings › Editing › Indentation) works while typing with one caret, never when pasting. The kind of indent and its width are those of the language. Enter and its indent are one step for Undo.
+   1. None: a new line starts at the left. Basic: it gets the indent of the last line above that isn't empty. Enter at the start of a line or in the middle of its indent adds nothing.
+   2. Advanced, in languages with braces (C, C++, Java, C#, Objective-C, PHP, JavaScript, TypeScript, JSP, CSS, Perl, Rust, PowerShell, JSON, JSON5, Go, Swift, Dart, Zig): behind "{" one indent more; between "{" and "}" the "}" goes to its own
+      line. After if, else, for, foreach or while without a brace the next line gets one more, and the line after it goes back; not in CSS, Perl, Rust, PowerShell and JSON. "{" or "}" typed alone on a line goes to the indent of its pair.
+   3. Advanced, in Python: one more after a line that ends with ":". In HTML, XML and ASP: one more after a start tag, but not after one without an end tag, such as <br>; a closing tag alone on its line goes back to its start tag. Comments
+      don't count. Every other language: as Basic.
+3. Ctrl + double click selects what stands between the two characters of Settings › Editing › Typing and selecting, without them; pairs inside are skipped. It looks on the line, or in the whole text with Across lines. When both characters are
+   the same, such as two quotes, the nearest at both sides on the line count. No pair: the word. With one of the two fields empty it is what it was without this setting.
 
 ### Bookmarks and changed lines (the Search menu; description 17, version 2)
 
@@ -766,7 +785,7 @@ to 4), and the owner's decisions.
 6. The bottom line tells how many were replaced, that the search went on from the other side, or that nothing was found.
 7. Text that the encoding of the file can't hold is not put in: "Replace: can't replace with non-ANSI text in ANSI document". In all
    opened documents such a tab is skipped.
-8. A read-only tab: Replace and Replace All are grey, and all opened documents skips it. The tooltip of the result names
+8. A tab that is read-only in the program: Replace and Replace All are grey, and all opened documents skips it. The tooltip of the result names
    every tab with matches that was skipped, and why.
 9. When the text would become larger than 2 GB, nothing is replaced, and the bottom line says so.
 10. A file of 200 MB with 100,000 matches stays usable: a wait cursor shows while it takes long.
@@ -816,7 +835,7 @@ The user's own texts, each put in by a key, the menu or a list (roadmap step 4; 
 6. Only these words, exactly as written, are replaced, and what comes in for a word is never searched for words again.
 7. A text comes at every caret, and in every row of a column selection, in place of what is selected there. One Undo takes it out. Its line
    ends become those of the file. When the encoding of the file doesn't have a character, nothing is put in and the status bar says for 5 seconds:
-   Can't insert this text: the encoding ANSI doesn't have the character "—". In a read-only file the commands are grey.
+   Can't insert this text: the encoding ANSI doesn't have the character "—". In a tab that is read-only in the program the commands are grey.
 8. Edit › Insert has, under a line, Custom Text... (without a default key) and then every text with its key. Custom Text... opens a list of the texts at the
    caret: the arrows and Enter, a click, or typing the first letters choose one; Esc closes it. Without any text it is grey.
 9. The texts are kept with the settings, exactly as typed.

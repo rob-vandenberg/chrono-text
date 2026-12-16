@@ -275,3 +275,8 @@ C++20, Qt 6 Widgets, built with CMake.
     the file manager; the tests put their own in its place. The file manager is asked over D-Bus (Qt's DBus library).
 103. `changeSelected()` puts another text in the place of each selection, line by line; Convert Case and Redact Selection use it.
 104. `Document::setReadOnly()` makes the text area itself read-only, so no key and no command can pass it. Only `setTextFromFile()` goes around it: that is the file, and no change of the user.
+105. A file without write permission is no read-only text: `Document::mayChange()` looks at the text area only.
+106. `MultiSelect` (`src/search/`) puts all places in the text area in one go (`SCI_SETSELECTIONSERIALIZED`); one by one takes time with the square of their number. The last selection of the text area is the latest one.
+107. `AutoIndent`, one for each text area, acts on the signal that only typing gives (`charAdded`). It opens an undo step at the press of Enter and closes it when the text area has handled the key. Comments and strings are known from the
+    tags of the styles.
+108. `MouseRules` handles Ctrl + double click; `betweenCharacters()` finds the pair.

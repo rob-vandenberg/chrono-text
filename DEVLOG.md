@@ -393,3 +393,7 @@ The Edit menu: Indent, Convert Case, Line Operations and Blank Operations. A sav
 ## 0.2.76 (16 December 2026)
 
 The Edit menu: Comment/Uncomment, Insert, Copy to Clipboard, On Selection, Paste Special, Read-Only and Read-Only Permission. The settings for the inserted date and for the search engine work.
+
+## 0.2.77 (16 December 2026)
+
+The Edit menu: Multi-select, automatic indent, and selecting between two characters, with their settings. A file without write permission can be changed everywhere; only saving it fails.

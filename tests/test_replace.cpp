@@ -46,9 +46,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_replace.cpp 0.1.50
+// test_replace.cpp 0.2.77
 
 // --- Version history ----------------------------------------------------
+// v0.2.77: A file without write permission can be changed here
 // v0.1.50: A selected match counts without Wrap around
 // v0.1.49: Initial release
 
@@ -626,9 +627,7 @@ void TestReplace::aReadOnlyTextStays()
     Document *other = openFile("other.txt", "cat");
     open("cat", "dog");
     QVERIFY(button<QPushButton>("Replace")->isEnabled());
-    QFile::setPermissions(locked->path(), QFile::ReadOwner);
-    if (!locked->isReadOnlyOnDisk())
-        QSKIP("This user may write everything.");
+    locked->setReadOnly(true);
     tabs()->setCurrent(locked);
     QVERIFY(!button<QPushButton>("Replace")->isEnabled());
     QVERIFY(!button<QPushButton>("Replace All")->isEnabled());
@@ -639,12 +638,14 @@ void TestReplace::aReadOnlyTextStays()
     QVERIFY(window()->result()->toolTip().contains("locked.txt"));
     tabs()->setCurrent(other);
     QVERIFY(button<QPushButton>("Replace")->isEnabled());
-    // Locked while the window is open: the click still changes nothing.
+    other->setReadOnly(true);  // while the window is open
+    QVERIFY(!button<QPushButton>("Replace All")->isEnabled());
+    other->setReadOnly(false);
+    // A file that can't be written: only saving it fails.
     QFile::setPermissions(other->path(), QFile::ReadOwner);
     field("findWhat")->setText("dog");
     press("Replace All");
-    QCOMPARE(other->bytes(), QByteArray("dog"));
-    QVERIFY(!button<QPushButton>("Replace All")->isEnabled());
+    QCOMPARE(other->bytes(), QByteArray("cat").replace("cat", field("replaceWith")->text().toUtf8()));
 }
 
 void TestReplace::aTextThatWouldBeTooLargeStays()

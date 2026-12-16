@@ -17,6 +17,7 @@
 
 #include "documents/text_editing.h"
 
+#include "documents/auto_indent.h"
 #include "documents/column_editing.h"
 #include "documents/control_characters.h"
 #include "documents/document.h"
@@ -30,9 +31,10 @@
 
 
 // --- Version ------------------------------------------------------------
-// text_editing.cpp 0.1.57
+// text_editing.cpp 0.2.77
 
 // --- Version history ----------------------------------------------------
+// v0.2.77: Several selections, automatic indent, and selecting between two characters
 // v0.1.57: Control characters
 // v0.1.43: Initial release
 
@@ -42,7 +44,8 @@ namespace {
 
 void applyTyping(ScintillaEditBase *area, const TypingRules &rules)
 {
-    MouseRules::of(area)->set(rules.ctrlClickAddsCaret, rules.keepsSelectionOnRightClick);
+    MouseRules::of(area)->set(rules.ctrlClickAddsCaret, rules.keepsSelectionOnRightClick,
+                              {rules.openingCharacter, rules.closingCharacter, rules.selectsAcrossLines});
     ControlCharacters::of(area)->setKeptOut(rules.keepsControlCharactersOut);
     column_editing::setBecomesCarets(area, rules.columnBecomesCarets);
     area->send(SCI_SETVIRTUALSPACEOPTIONS, SCVS_RECTANGULARSELECTION | (rules.caretGoesPastLineEnd ? SCVS_USERACCESSIBLE : SCVS_NONE));
@@ -114,6 +117,7 @@ void TextEditing::applyIndent(Document *document)
     area->send(SCI_SETINDENT, 0);  // as wide as a tab
     area->send(SCI_SETUSETABS, indent.hasSpaces ? 0 : 1);
     area->send(SCI_SETBACKSPACEUNINDENTS, indent.backspaceRemovesIt ? 1 : 0);
+    AutoIndent::of(area)->set(m_indentation.automatic, document->language());
 }
 
 } // namespace chrono_text

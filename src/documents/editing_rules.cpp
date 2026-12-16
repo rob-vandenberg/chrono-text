@@ -26,9 +26,10 @@
 
 
 // --- Version ------------------------------------------------------------
-// editing_rules.cpp 0.2.76
+// editing_rules.cpp 0.2.77
 
 // --- Version history ----------------------------------------------------
+// v0.2.77: Several selections, automatic indent, and selecting between two characters
 // v0.2.76: Comments, inserting, clipboard, On Selection, Paste Special and Read-Only
 // v0.1.57: Control characters
 // v0.1.43: Initial release
@@ -47,9 +48,14 @@ const QString wholeLineKey = QStringLiteral("editor/copy-whole-line");
 const QString rightClickKey = QStringLiteral("editor/right-click-keeps-selection");
 const QString dragKey = QStringLiteral("editor/drag-selection");
 const QString wordCharactersKey = QStringLiteral("editor/extra-word-characters");
+const QString openingKey = QStringLiteral("editor/select-between-opening");
+const QString closingKey = QStringLiteral("editor/select-between-closing");
+const QString acrossLinesKey = QStringLiteral("editor/select-between-across-lines");
 const QString controlKey = QStringLiteral("editor/control-characters-kept-out");
 const QString timeFirstKey = QStringLiteral("editor/insert-time-first");
 const QString dateFormatKey = QStringLiteral("editor/insert-date-format");
+const QString automaticIndentKey = QStringLiteral("editor/automatic-indent");
+const QStringList automaticNames{QStringLiteral("none"), QStringLiteral("basic"), QStringLiteral("advanced")};
 const QString generalIndentKey = QStringLiteral("editor/indent");
 const QString ownIndentsKey = QStringLiteral("editor/indent-per-language");
 
@@ -110,6 +116,9 @@ TypingRules keptTypingRules(const QSettings *settings)
     take(rightClickKey, rules.keepsSelectionOnRightClick);
     take(dragKey, rules.dragsSelection);
     rules.extraWordCharacters = settings->value(wordCharactersKey).toString().left(TypingRules::mostWordCharacters);
+    rules.openingCharacter = settings->value(openingKey, rules.openingCharacter).toString().left(1);
+    rules.closingCharacter = settings->value(closingKey, rules.closingCharacter).toString().left(1);
+    take(acrossLinesKey, rules.selectsAcrossLines);
     take(timeFirstKey, rules.insertsTimeFirst);
     rules.dateFormat = settings->value(dateFormatKey, rules.dateFormat).toString();
     return rules;
@@ -126,6 +135,9 @@ void keepTypingRules(QSettings &settings, const TypingRules &rules)
     settings.setValue(rightClickKey, rules.keepsSelectionOnRightClick);
     settings.setValue(dragKey, rules.dragsSelection);
     settings.setValue(wordCharactersKey, rules.extraWordCharacters);
+    settings.setValue(openingKey, rules.openingCharacter);
+    settings.setValue(closingKey, rules.closingCharacter);
+    settings.setValue(acrossLinesKey, rules.selectsAcrossLines);
     settings.setValue(timeFirstKey, rules.insertsTimeFirst);
     settings.setValue(dateFormatKey, rules.dateFormat);
 }
@@ -135,6 +147,9 @@ Indentation keptIndentation(const QSettings *settings)
     Indentation indentation = defaultIndentation();
     if (settings == nullptr)
         return indentation;
+    const qsizetype automatic = automaticNames.indexOf(settings->value(automaticIndentKey).toString());
+    if (automatic >= 0)
+        indentation.automatic = static_cast<AutomaticIndent>(automatic);
     indentation.general = readIndent(settings->value(generalIndentKey).toString()).value_or(indentation.general);
     if (!settings->contains(ownIndentsKey))
         return indentation;
@@ -152,6 +167,7 @@ Indentation keptIndentation(const QSettings *settings)
 
 void keepIndentation(QSettings &settings, const Indentation &indentation)
 {
+    settings.setValue(automaticIndentKey, automaticNames.at(static_cast<qsizetype>(indentation.automatic)));
     settings.setValue(generalIndentKey, written(indentation.general));
     QStringList own;
     for (const auto &[language, indent] : indentation.own)

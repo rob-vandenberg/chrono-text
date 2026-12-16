@@ -34,9 +34,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_eol_conversion.cpp 0.0.23
+// test_eol_conversion.cpp 0.2.77
 
 // --- Version history ----------------------------------------------------
+// v0.2.77: A file without write permission can be changed here
 // v0.0.23: Initial release
 
 using namespace chrono_text;
@@ -72,7 +73,7 @@ private slots:
     void enterAndTheStatusBarFollowAtOnce();
     void theTabGetsUnsavedChangesAndTheFileStaysAsItWas();
     void oneUndoPutsEveryLineEndingBack();
-    void aReadOnlyFileIsNotConverted();
+    void aReadOnlyTextIsNotConverted();
     void theTabsOwnLineEndingIsGreyedOut();
     void onlyTheCurrentTabIsConverted();
     void aConvertedTabKeepsItsLineEndingBetweenStarts();
@@ -157,14 +158,15 @@ void TestEolConversion::oneUndoPutsEveryLineEndingBack()
     QCOMPARE(document->lineEnding(), int(SC_EOL_LF));  // the tab's line ending stays the chosen one
 }
 
-void TestEolConversion::aReadOnlyFileIsNotConverted()
+void TestEolConversion::aReadOnlyTextIsNotConverted()
 {
     Document *document = openMixed();
     QVERIFY(QFile::setPermissions(path("mixed.txt"), QFileDevice::ReadOwner));
-    item(SC_EOL_LF)->trigger();
-    QCOMPARE(document->bytes(), mixed);
-    QCOMPARE(document->lineEnding(), int(SC_EOL_CRLF));
-    QVERIFY(!document->isUnsaved());
+    item(SC_EOL_LF)->trigger();  // only saving the file fails
+    QCOMPARE(document->lineEnding(), int(SC_EOL_LF));
+    QVERIFY(document->isUnsaved());
+    document->textArea()->send(SCI_UNDO);
+    document->setLineEnding(SC_EOL_CRLF);
     // Read-only in the program: the text area does not take changes.
     QVERIFY(QFile::setPermissions(path("mixed.txt"), QFileDevice::ReadOwner | QFileDevice::WriteOwner));
     document->textArea()->send(SCI_SETREADONLY, 1);

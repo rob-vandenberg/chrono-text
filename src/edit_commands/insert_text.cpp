@@ -35,9 +35,10 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// insert_text.cpp 0.2.76
+// insert_text.cpp 0.2.77
 
 // --- Version history ----------------------------------------------------
+// v0.2.77: A file without write permission can be changed here; only saving it fails
 // v0.2.76: Initial release
 
 namespace chrono_text {
@@ -79,12 +80,11 @@ QString insertProblem(const Document &document, const QByteArray &text)
 
 QString insertAtCarets(const Document &document, const QByteArray &text)
 {
-    ScintillaEditBase *area = document.textArea();
-    // As with typing: the text of a file that can't be written may change, it can be saved under another name.
-    if (text.isEmpty() || area->send(SCI_GETREADONLY) != 0)
+    if (text.isEmpty() || !document.mayChange())
         return {};
     if (const QString problem = insertProblem(document, text); !problem.isEmpty())
         return problem;
+    ScintillaEditBase *area = document.textArea();
     column_editing::splitIntoCarets(area);  // each row of a column gets it
     column_editing::replaceEachSelection(area, std::vector<QByteArray>(static_cast<std::size_t>(area->send(SCI_GETSELECTIONS)), text), false);
     area->send(SCI_SCROLLCARET);

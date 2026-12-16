@@ -1,9 +1,10 @@
 #include "menus.h"
 
 // --- Version ------------------------------------------------------------
-// edit_menu.cpp 0.2.76
+// edit_menu.cpp 0.2.77
 
 // --- Version history ----------------------------------------------------
+// v0.2.77: Several selections, automatic indent, and selecting between two characters
 // v0.2.76: Comments, inserting, clipboard, On Selection, Paste Special and Read-Only
 // v0.2.75: The Edit menu: Indent, Convert Case, Line Operations and Blank Operations
 // v0.1.52: Custom Text...
@@ -127,17 +128,17 @@ const MenuDefinition &editMenu()
         {1, QT_TRANSLATE_NOOP("Menu", "Change Search Engine..."), "", Command::ChangeSearchEngine},
         {0, menuSeparator},
         {0, QT_TRANSLATE_NOOP("Menu", "Multi-select All")},
-        {1, QT_TRANSLATE_NOOP("Menu", "Ignore Case && Whole Word")},
-        {1, QT_TRANSLATE_NOOP("Menu", "Match Case Only")},
-        {1, QT_TRANSLATE_NOOP("Menu", "Match Whole Word Only")},
-        {1, QT_TRANSLATE_NOOP("Menu", "Match Case && Whole Word")},
+        {1, QT_TRANSLATE_NOOP("Menu", "Ignore Case && Whole Word"), "", Command::MultiSelectAll},
+        {1, QT_TRANSLATE_NOOP("Menu", "Match Case Only"), "", Command::MultiSelectAllCase},
+        {1, QT_TRANSLATE_NOOP("Menu", "Match Whole Word Only"), "", Command::MultiSelectAllWord},
+        {1, QT_TRANSLATE_NOOP("Menu", "Match Case && Whole Word"), "", Command::MultiSelectAllBoth},
         {0, QT_TRANSLATE_NOOP("Menu", "Multi-select Next")},
-        {1, QT_TRANSLATE_NOOP("Menu", "Ignore Case && Whole Word")},
-        {1, QT_TRANSLATE_NOOP("Menu", "Match Case Only")},
-        {1, QT_TRANSLATE_NOOP("Menu", "Match Whole Word Only")},
-        {1, QT_TRANSLATE_NOOP("Menu", "Match Case && Whole Word")},
-        {0, QT_TRANSLATE_NOOP("Menu", "Undo the Latest Added Multi-Select")},
-        {0, QT_TRANSLATE_NOOP("Menu", "Skip Current && Go to Next Multi-select")},
+        {1, QT_TRANSLATE_NOOP("Menu", "Ignore Case && Whole Word"), "", Command::MultiSelectNext},
+        {1, QT_TRANSLATE_NOOP("Menu", "Match Case Only"), "", Command::MultiSelectNextCase},
+        {1, QT_TRANSLATE_NOOP("Menu", "Match Whole Word Only"), "", Command::MultiSelectNextWord},
+        {1, QT_TRANSLATE_NOOP("Menu", "Match Case && Whole Word"), "", Command::MultiSelectNextBoth},
+        {0, QT_TRANSLATE_NOOP("Menu", "Undo the Latest Added Multi-Select"), "", Command::MultiSelectUndo},
+        {0, QT_TRANSLATE_NOOP("Menu", "Skip Current && Go to Next Multi-select"), "", Command::MultiSelectSkip},
         {0, menuSeparator},
         {0, QT_TRANSLATE_NOOP("Menu", "Column Mode..."), "", Command::ColumnModeTip},
         {0, QT_TRANSLATE_NOOP("Menu", "Colum&n Editor..."), "Alt+C", Command::ColumnEditor},

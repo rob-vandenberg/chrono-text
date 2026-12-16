@@ -19,6 +19,7 @@
 
 #include "file_manager.h"
 #include "menu_table.h"
+#include "search/multi_select.h"
 #include "shared/localization/c_localization.h"
 
 #include <QObject>
@@ -30,9 +31,10 @@
 class QAction;
 
 // --- Version ------------------------------------------------------------
-// document_commands.h 0.2.76
+// document_commands.h 0.2.77
 
 // --- Version history ----------------------------------------------------
+// v0.2.77: Several selections, automatic indent, and selecting between two characters
 // v0.2.76: Initial release
 
 namespace chrono_text {
@@ -78,10 +80,12 @@ private:
     void redact();
     void copyBinary(bool isCut);
     void pasteBinary();
+    bool mayBeSoMany(qint64 count) const;
     void tell(const QString &title, const QString &text) const;
 
     Parts m_parts;
     std::function<void(const QString &)> m_showMessage;
+    MultiSelect m_multiSelect;
     QAction *m_redact;
     ReadOnlyCommands *m_readOnly;
     CLocalization m_localization;

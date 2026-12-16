@@ -47,9 +47,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// document_commands.cpp 0.2.76
+// document_commands.cpp 0.2.77
 
 // --- Version history ----------------------------------------------------
+// v0.2.77: Several selections, automatic indent, and selecting between two characters
 // v0.2.76: Initial release
 
 namespace chrono_text {
@@ -70,6 +71,7 @@ DocumentCommands::DocumentCommands(const Parts &parts, const std::map<Command, Q
     : QObject(parent)
     , m_parts(parts)
     , m_showMessage(std::move(showMessage))
+    , m_multiSelect([this](qint64 count) { return mayBeSoMany(count); })
     , m_redact(actions.at(Command::RedactSelection))
     , m_readOnly(new ReadOnlyCommands(parts.tabs, actions.at(Command::ReadOnlyCurrent), actions.at(Command::ReadOnlyPermission),
                                       [this](const QString &title, const QString &text) { tell(title, text); }, this))
@@ -167,7 +169,7 @@ bool DocumentCommands::run(Command command)
         m_readOnly->switchPermission();
         return true;
     default:
-        return false;
+        return m_multiSelect.run(area, command);
     }
 }
 
@@ -206,6 +208,16 @@ void DocumentCommands::tell(const QString &title, const QString &text) const
     message.title = title;
     message.text = text;
     static_cast<void>(m_parts.files->askQuestion(message));
+}
+
+bool DocumentCommands::mayBeSoMany(qint64 count) const
+{
+    const Question question{.kind = Question::Kind::Question,
+                            .title = tr("Multi-select All"),
+                            .text = tr("There are %1 places. Typing at so many places at once is slow. Do you want to select them all?").arg(m_localization.number(static_cast<double>(count), 0)),
+                            .answers = {Answer::Yes, Answer::No},
+                            .defaultAnswer = Answer::No};
+    return m_parts.files->askQuestion(question) == Answer::Yes;
 }
 
 void DocumentCommands::openSelected(bool isFolder)

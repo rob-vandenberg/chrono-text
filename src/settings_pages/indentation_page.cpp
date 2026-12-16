@@ -32,9 +32,10 @@
 
 
 // --- Version ------------------------------------------------------------
-// indentation_page.cpp 0.1.66
+// indentation_page.cpp 0.2.77
 
 // --- Version history ----------------------------------------------------
+// v0.2.77: Several selections, automatic indent, and selecting between two characters
 // v0.1.66: Import and Export
 // v0.1.43: Initial release
 
@@ -62,8 +63,7 @@ IndentationPage::IndentationPage(TextEditing &editing, QSettings &settings)
     , m_languages(new QListWidget)
 {
     QVBoxLayout *automatic = group(QT_TRANSLATE_NOOP("Settings", "Automatic indent"));
-    choice(automatic, {QT_TRANSLATE_NOOP("Settings", "None"), QT_TRANSLATE_NOOP("Settings", "Basic"), QT_TRANSLATE_NOOP("Settings", "Advanced")}, 2);
-    comesLater(automatic);
+    m_automatic = choice(automatic, {QT_TRANSLATE_NOOP("Settings", "None"), QT_TRANSLATE_NOOP("Settings", "Basic"), QT_TRANSLATE_NOOP("Settings", "Advanced")}, 2);
     QVBoxLayout *tabs = group(QT_TRANSLATE_NOOP("Settings", "Tabs"));
     m_general = addControls(tabs, Place::Normal);
 
@@ -89,11 +89,13 @@ IndentationPage::IndentationPage(TextEditing &editing, QSettings &settings)
     m_languages->setCurrentRow(0);
 
     use(m_saved);
-    for (const Controls &controls : {m_general, m_ofLanguage}) {
-        connect(controls.kind, &QButtonGroup::idToggled, this, [this](int, bool isOn) {
+    for (const QButtonGroup *buttons : {m_automatic, m_general.kind, m_ofLanguage.kind}) {
+        connect(buttons, &QButtonGroup::idToggled, this, [this](int, bool isOn) {
             if (isOn)
                 take();
         });
+    }
+    for (const Controls &controls : {m_general, m_ofLanguage}) {
         connect(controls.size, &QSpinBox::valueChanged, this, &IndentationPage::take);
         connect(controls.backspace, &QCheckBox::toggled, this, &IndentationPage::take);
     }
@@ -180,6 +182,7 @@ void IndentationPage::use(const Indentation &indentation)
 {
     m_editing.setIndentation(indentation);
     m_isShowing = true;
+    m_automatic->button(static_cast<int>(indentation.automatic))->setChecked(true);
     show(m_general, indentation.general);
     m_isShowing = false;
     showLanguage();
@@ -192,6 +195,7 @@ void IndentationPage::take()
     if (m_isShowing)
         return;
     Indentation indentation = m_editing.indentation();
+    indentation.automatic = static_cast<AutomaticIndent>(m_automatic->checkedId());
     indentation.general = shownBy(m_general);
     if (m_usesGeneral->isChecked())
         indentation.own.erase(chosenLanguage());

@@ -33,9 +33,10 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// line_ending_menu.cpp 0.1.46
+// line_ending_menu.cpp 0.2.77
 
 // --- Version history ----------------------------------------------------
+// v0.2.77: A file without write permission can be changed here; only saving it fails
 // v0.1.46: Gives its menu
 // v0.0.31: Marks the items that work, for the Keyboard shortcuts section
 // v0.0.23: Initial release
@@ -93,7 +94,7 @@ QAction *LineEndingMenu::convertAction(int mode) const
 
 void LineEndingMenu::convert(Document *document, int mode)
 {
-    if (document == nullptr || document->isReadOnlyOnDisk() || document->textArea()->send(SCI_GETREADONLY) != 0)
+    if (document == nullptr || !document->mayChange())
         return;
     // Scintilla converts the whole text as one undo step; the line ending itself is not part of the undo history.
     document->textArea()->send(SCI_CONVERTEOLS, static_cast<Scintilla::uptr_t>(mode));

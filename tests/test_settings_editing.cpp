@@ -48,9 +48,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_settings_editing.cpp 0.2.76
+// test_settings_editing.cpp 0.2.77
 
 // --- Version history ----------------------------------------------------
+// v0.2.77: Several selections, automatic indent, and selecting between two characters
 // v0.2.76: The date and time that are inserted
 // v0.2.73: Find in Files
 // v0.1.60: The page Edit theme is gone
@@ -321,8 +322,8 @@ void TestSettingsEditing::greySettingsChangeAndKeepNothing()
         const auto buttons = m_preferences->window()->section(page)->findChildren<QAbstractButton *>();
         return std::count_if(buttons.begin(), buttons.end(), [](const QAbstractButton *button) { return !button->isEnabled(); });
     };
-    QCOMPARE(greyBoxes(9), 2);       // across lines, and the fold commands
-    QCOMPARE(greyBoxes(10), 3 + 3);  // automatic indent, and the values of a language that uses the general ones
+    QCOMPARE(greyBoxes(9), 1);   // the fold commands
+    QCOMPARE(greyBoxes(10), 3);  // the values of a language that uses the general ones
     CSettingsSection *completion = m_preferences->window()->section(11);
     QCOMPARE(greyBoxes(11), completion->findChildren<QAbstractButton *>().size());
     QList<const QLineEdit *> pairs;
@@ -345,7 +346,7 @@ void TestSettingsEditing::greySettingsChangeAndKeepNothing()
     typing()->dragBox()->click();
     m_preferences->window()->apply();
     for (const QString &key : m_settings->allKeys())
-        QVERIFY2(!(key.contains("fold") && !key.contains("folder")) && !key.contains("complet") && !key.contains("automatic"), qPrintable(key));
+        QVERIFY2(!(key.contains("fold") && !key.contains("folder")) && !key.contains("complet"), qPrintable(key));
 }
 
 void TestSettingsEditing::theFieldsOfAGroupStartAtTheSamePlace()

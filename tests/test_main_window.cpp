@@ -16,9 +16,10 @@
 #include <QtTest>
 
 // --- Version ------------------------------------------------------------
-// test_main_window.cpp 0.2.76
+// test_main_window.cpp 0.2.77
 
 // --- Version history ----------------------------------------------------
+// v0.2.77: Several selections, automatic indent, and selecting between two characters
 // v0.2.76: The Edit menu: comments, inserting, clipboard, On Selection, Paste Special and Read-Only
 // v0.2.75: The Edit menu: Indent, Convert Case, Line Operations and Blank Operations
 // v0.2.73: Find in Files
@@ -365,6 +366,12 @@ void TestMainWindow::onlyTheWorkingItemsAreEnabled()
                                    "Read-Only on Current Document",
                                    "Read-Only for All Documents",
                                    "Clear Read-Only for All Documents",
+                                   "Ignore Case && Whole Word",
+                                   "Match Case Only",
+                                   "Match Whole Word Only",
+                                   "Match Case && Whole Word",
+                                   "Undo the Latest Added Multi-Select",
+                                   "Skip Current && Go to Next Multi-select",
                                    "Custom Text...", QString(QChar(0x26a0)), QString(QChar(0x2014)), "%date%"};
     // Every item of the Encoding menu works, and every language of the Language menu.
     QSet<QString> encodingItems;

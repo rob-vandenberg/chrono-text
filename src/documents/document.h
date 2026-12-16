@@ -26,9 +26,10 @@ class ScintillaEditBase;
 class QWidget;
 
 // --- Version ------------------------------------------------------------
-// document.h 0.2.76
+// document.h 0.2.77
 
 // --- Version history ----------------------------------------------------
+// v0.2.77: A file without write permission can be changed here; only saving it fails
 // v0.2.76: Comments, inserting, clipboard, On Selection, Paste Special and Read-Only
 // v0.2.70: Bookmarks and changed lines
 // v0.1.55: A name from the first line; a file that cannot be reached
@@ -89,7 +90,7 @@ public:
     // The file exists and may not be written.
     bool isReadOnlyOnDisk() const;
     // Whether the program may change the text.
-    bool mayChange() const;
+    bool mayChange() const;  // a file without write permission too: only saving it fails
 
     // The text as it is written to the file.
     QByteArray bytes() const;

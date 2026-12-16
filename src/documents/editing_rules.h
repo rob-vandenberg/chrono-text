@@ -25,9 +25,10 @@ class QSettings;
 
 
 // --- Version ------------------------------------------------------------
-// editing_rules.h 0.2.76
+// editing_rules.h 0.2.77
 
 // --- Version history ----------------------------------------------------
+// v0.2.77: Several selections, automatic indent, and selecting between two characters
 // v0.2.76: Comments, inserting, clipboard, On Selection, Paste Special and Read-Only
 // v0.1.57: Control characters
 // v0.1.43: Initial release
@@ -47,6 +48,10 @@ struct TypingRules {
     bool keepsSelectionOnRightClick = false;
     bool dragsSelection = true;
     QString extraWordCharacters;
+    // Ctrl + double click selects what stands between these two, each one character; without one of them it doesn't.
+    QString openingCharacter = QStringLiteral("(");
+    QString closingCharacter = QStringLiteral(")");
+    bool selectsAcrossLines = false;
     bool keepsControlCharactersOut = true;  // when typing Ctrl and a letter
     bool insertsTimeFirst = true;           // Edit › Insert: the time before the date
     QString dateFormat = QStringLiteral("yyyy-MM-dd HH:mm:ss");  // of Date Time (customized)
@@ -63,8 +68,12 @@ struct Indent {
     bool operator==(const Indent &) const = default;
 };
 
+// What a new line starts with while typing.
+enum class AutomaticIndent { None, Basic, Advanced };
+
 // The indentation of every language: its own, or the general one.
 struct Indentation {
+    AutomaticIndent automatic = AutomaticIndent::Advanced;
     Indent general;
     std::map<QString, Indent> own;  // by the key of the language in langs.xml
 

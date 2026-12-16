@@ -569,7 +569,7 @@
 <context>
     <name>Documents</name>
     <message>
-        <location filename="../src/documents/document.cpp" line="+114"/>
+        <location filename="../src/documents/document.cpp" line="+115"/>
         <source>new %1</source>
         <translation type="unfinished"></translation>
     </message>
@@ -612,7 +612,7 @@
 <context>
     <name>InsertText</name>
     <message>
-        <location filename="../src/edit_commands/insert_text.cpp" line="+76"/>
+        <location filename="../src/edit_commands/insert_text.cpp" line="+77"/>
         <source>Can&apos;t insert this text: the encoding %1 doesn&apos;t have the character &quot;%2&quot;.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -638,7 +638,7 @@
 <context>
     <name>Menu</name>
     <message>
-        <location filename="../src/menus/edit_menu.cpp" line="+19"/>
+        <location filename="../src/menus/edit_menu.cpp" line="+20"/>
         <source>&amp;Edit</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3359,7 +3359,7 @@
     </message>
     <message>
         <location line="+2"/>
-        <location filename="../src/settings_pages/indentation_page.cpp" line="+65"/>
+        <location filename="../src/settings_pages/indentation_page.cpp" line="+66"/>
         <location filename="../src/settings_pages/languages_page.cpp" line="+63"/>
         <location filename="../src/settings_pages/margins_page.cpp" line="+64"/>
         <source>None</source>
@@ -3469,7 +3469,7 @@
     </message>
     <message>
         <location line="+0"/>
-        <location filename="../src/settings_pages/typing_page.cpp" line="+57"/>
+        <location filename="../src/settings_pages/typing_page.cpp" line="+58"/>
         <source>Words</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3658,7 +3658,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="+1"/>
         <location filename="../src/settings_pages/tabs_page.cpp" line="+38"/>
         <source>Tabs</source>
         <translation type="unfinished"></translation>
@@ -3674,7 +3674,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+73"/>
+        <location line="+75"/>
         <source>Indent with:</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3708,7 +3708,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+70"/>
+        <location line="+72"/>
         <source>%1 (spaces, %2)</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4126,7 +4126,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="+3"/>
         <source>Across lines</source>
         <translation type="unfinished"></translation>
     </message>
@@ -10484,7 +10484,17 @@
 <context>
     <name>chrono_text::DocumentCommands</name>
     <message>
-        <location filename="../src/edit_commands/document_commands.cpp" line="+217"/>
+        <location filename="../src/edit_commands/document_commands.cpp" line="+216"/>
+        <source>Multi-select All</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>There are %1 places. Typing at so many places at once is slow. Do you want to select them all?</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+12"/>
         <source>Open Containing Folder</source>
         <translation type="unfinished"></translation>
     </message>

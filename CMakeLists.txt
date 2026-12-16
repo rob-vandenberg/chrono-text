@@ -1,10 +1,11 @@
 cmake_minimum_required(VERSION 3.16)
-project(chrono-text VERSION 0.2.76 LANGUAGES CXX)
+project(chrono-text VERSION 0.2.77 LANGUAGES CXX)
 
 # --- Version ------------------------------------------------------------
-# CMakeLists.txt 0.2.76
+# CMakeLists.txt 0.2.77
 
 # --- Version history ----------------------------------------------------
+# v0.2.77: Several selections, automatic indent, and selecting between two characters
 # v0.2.76: Comments, inserting, clipboard, On Selection, Paste Special and Read-Only
 # v0.2.75: The Edit menu: Indent, Convert Case, Line Operations and Blank Operations
 # v0.2.74: Replace in Files
@@ -173,7 +174,10 @@ add_library(chrono_text_core STATIC
     src/documents/line_ending_menu.cpp
     src/documents/column_editing.cpp
     src/documents/control_characters.cpp
+    src/documents/auto_indent.cpp
     src/documents/begin_end_select.cpp
+    src/documents/character_pair.cpp
+    src/documents/tags.cpp
     src/documents/bookmarks.cpp
     src/documents/changed_lines.cpp
     src/documents/margin_marks.cpp
@@ -249,6 +253,7 @@ add_library(chrono_text_core STATIC
     src/edit_commands/selected_text.cpp
     src/file_manager.cpp
     src/search/internet_search.cpp
+    src/search/multi_select.cpp
     src/edit_commands/edit_commands.cpp
     src/edit_commands/letter_case.cpp
     src/edit_commands/line_block.cpp
@@ -559,6 +564,12 @@ target_compile_options(test_document_commands PRIVATE -Wall -Wextra -Wpedantic)
 target_link_libraries(test_document_commands PRIVATE chrono_text_core Qt6::Test)
 add_test(NAME test_document_commands COMMAND test_document_commands)
 set_tests_properties(test_document_commands PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+
+add_executable(test_typing_help tests/test_typing_help.cpp)
+target_compile_options(test_typing_help PRIVATE -Wall -Wextra -Wpedantic)
+target_link_libraries(test_typing_help PRIVATE chrono_text_core Qt6::Test)
+add_test(NAME test_typing_help COMMAND test_typing_help)
+set_tests_properties(test_typing_help PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
 
 add_executable(test_file_attributes tests/test_file_attributes.cpp)
 target_compile_options(test_file_attributes PRIVATE -Wall -Wextra -Wpedantic)

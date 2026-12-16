@@ -3,9 +3,10 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// menu_table.h 0.2.76
+// menu_table.h 0.2.77
 
 // --- Version history ----------------------------------------------------
+// v0.2.77: Several selections, automatic indent, and selecting between two characters
 // v0.2.76: Comments, inserting, clipboard, On Selection, Paste Special and Read-Only
 // v0.2.75: The Edit menu: Indent, Convert Case, Line Operations and Blank Operations
 // v0.2.73: Find in Files
@@ -164,6 +165,16 @@ enum class Command {
     ReadOnlyAll,
     ClearReadOnlyAll,
     ReadOnlyPermission,
+    MultiSelectAll,
+    MultiSelectAllCase,
+    MultiSelectAllWord,
+    MultiSelectAllBoth,
+    MultiSelectNext,
+    MultiSelectNextCase,
+    MultiSelectNextWord,
+    MultiSelectNextBoth,
+    MultiSelectUndo,
+    MultiSelectSkip,
 };
 
 // The text of a separator line.

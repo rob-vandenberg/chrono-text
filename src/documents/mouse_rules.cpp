@@ -26,9 +26,10 @@
 
 
 // --- Version ------------------------------------------------------------
-// mouse_rules.cpp 0.1.43
+// mouse_rules.cpp 0.2.77
 
 // --- Version history ----------------------------------------------------
+// v0.2.77: Several selections, automatic indent, and selecting between two characters
 // v0.1.43: Initial release
 
 namespace chrono_text {
@@ -47,8 +48,9 @@ MouseRules::MouseRules(ScintillaEditBase *area)
     area->viewport()->installEventFilter(this);
 }
 
-void MouseRules::set(bool ctrlClickAddsCaret, bool keepsSelectionOnRightClick)
+void MouseRules::set(bool ctrlClickAddsCaret, bool keepsSelectionOnRightClick, const CharacterPair &pair)
 {
+    m_pair = pair;
     m_ctrlClickAddsCaret = ctrlClickAddsCaret;
     m_keepsSelection = keepsSelectionOnRightClick;
 }
@@ -61,6 +63,9 @@ bool MouseRules::eventFilter(QObject *, QEvent *event)
         // Scintilla adds carets with Ctrl only while it allows several selections. It looks at that at the press alone,
         // so this one click goes without; columns and their carets need it at every other moment.
         const auto *press = static_cast<QMouseEvent *>(event);
+        if (event->type() == QEvent::MouseButtonDblClick && press->button() == Qt::LeftButton && press->modifiers() == Qt::ControlModifier
+            && selectBetween(press->position().toPoint()))
+            return true;
         const bool isOneCaretClick = !m_ctrlClickAddsCaret && press->button() == Qt::LeftButton && press->modifiers().testFlag(Qt::ControlModifier);
         if (isOneCaretClick != m_isOneCaretClick) {
             m_isOneCaretClick = isOneCaretClick;
@@ -84,6 +89,22 @@ bool MouseRules::eventFilter(QObject *, QEvent *event)
     default:
         return false;
     }
+}
+
+bool MouseRules::selectBetween(const QPoint &place)
+{
+    Scintilla::sptr_t margins = 0;
+    for (Scintilla::uptr_t margin = 0; margin < static_cast<Scintilla::uptr_t>(m_area->send(SCI_GETMARGINS)); ++margin)
+        margins += m_area->send(SCI_GETMARGINWIDTHN, margin);
+    if (place.x() < margins || m_pair.opening.isEmpty() || m_pair.closing.isEmpty())
+        return false;
+    const Scintilla::sptr_t position = m_area->send(SCI_POSITIONFROMPOINT, static_cast<Scintilla::uptr_t>(place.x()), place.y());
+    const auto at = static_cast<Scintilla::uptr_t>(position);
+    const text_search::Range range = betweenCharacters(m_area, m_pair, position)
+                                         .value_or(text_search::Range{m_area->send(SCI_WORDSTARTPOSITION, at, 1), m_area->send(SCI_WORDENDPOSITION, at, 1)});
+    m_area->send(SCI_SETSELECTION, static_cast<Scintilla::uptr_t>(range.end), range.start);
+    m_area->send(SCI_CHOOSECARETX);
+    return true;
 }
 
 bool MouseRules::openMenuInSelection(const QContextMenuEvent &event)

@@ -24,9 +24,10 @@ class QSettings;
 
 
 // --- Version ------------------------------------------------------------
-// typing_page.h 0.2.76
+// typing_page.h 0.2.77
 
 // --- Version history ----------------------------------------------------
+// v0.2.77: Several selections, automatic indent, and selecting between two characters
 // v0.2.76: Comments, inserting, clipboard, On Selection, Paste Special and Read-Only
 // v0.1.66: Import and Export
 // v0.1.57: Control characters
@@ -60,6 +61,9 @@ public:
     QCheckBox *dragBox() const { return m_drag; }
     QCheckBox *controlBox() const { return m_control; }
     QLineEdit *wordField() const { return m_word; }
+    QLineEdit *openingField() const { return m_opening; }
+    QLineEdit *closingField() const { return m_closing; }
+    QCheckBox *acrossLinesBox() const { return m_acrossLines; }
     QCheckBox *timeFirstBox() const { return m_timeFirst; }
     QLineEdit *dateFormatField() const { return m_dateFormat; }
 
@@ -79,6 +83,9 @@ private:
     QCheckBox *m_drag;
     QLineEdit *m_word;
     QCheckBox *m_control;
+    QLineEdit *m_opening;
+    QLineEdit *m_closing;
+    QCheckBox *m_acrossLines;
     QCheckBox *m_timeFirst;
     QLineEdit *m_dateFormat;
     bool m_isShowing = false;  // the controls are being filled
