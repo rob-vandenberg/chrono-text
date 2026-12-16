@@ -29,9 +29,10 @@ class QPushButton;
 class QSlider;
 
 // --- Version ------------------------------------------------------------
-// c_general_section.h 0.0.37
+// c_general_section.h 0.1.66
 
 // --- Version history ----------------------------------------------------
+// v0.1.66: Import and Export; Export First before the factory reset
 // v0.0.37: stepScale
 // v0.0.32: Each program hands in the text of its factory reset warning
 // v0.0.29: Initial release
@@ -63,6 +64,15 @@ public:
     virtual void save() = 0;
     // What the factory reset deletes and what it keeps, in the language in use: the text of its warning.
     virtual QString factoryResetText() const = 0;
+    // The same three values in other settings than those of the program, for Export and Import.
+    struct Values {
+        QString language;
+        Theme theme;
+        int scale;
+        bool operator==(const Values &) const = default;
+    };
+    virtual void write(QSettings &) const {}
+    virtual Values read(const QSettings &) const { return {language(), theme(), scale()}; }
     // The user chose Reset: deletes the settings and starts the program again.
     virtual void factoryReset() = 0;
 };
@@ -82,6 +92,8 @@ public:
     void save() override;
     void revert() override;
     void restoreDefaults() override;
+    void write(QSettings &settings) const override { m_program.write(settings); }
+    void load(const QSettings &settings) override { use(m_program.read(settings)); }
 
     QComboBox *languageList() const;
     QButtonGroup *themeButtons() const;  // the numbers are CGeneralProgram::Theme
@@ -96,12 +108,7 @@ protected:
     void changeEvent(QEvent *event) override;
 
 private:
-    struct Values {
-        QString language;
-        CGeneralProgram::Theme theme;
-        int scale;
-        bool operator==(const Values &) const = default;
-    };
+    using Values = CGeneralProgram::Values;
 
     Values inUse() const;
     void use(const Values &values);

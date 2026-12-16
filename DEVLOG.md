@@ -347,3 +347,8 @@ says what it is a copy of, and Delete All Settings names more of what goes.
 
 Markdown, Dart, Zig and F# are languages of their own, colored in every theme without a change of the theme files. MS-DOS Style has its own font. In the Theme Editor the sentence above a
 sample stands in the frame of the sample.
+
+## 0.1.66 (16 December 2026)
+
+Settings has Import... and Export... for all settings in one file, themes, own keywords and shortcuts included. An import shows at once and counts with Apply or OK. The question of Delete All
+Settings can export first.

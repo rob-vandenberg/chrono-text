@@ -24,9 +24,10 @@
 class MainWindow;
 
 // --- Version ------------------------------------------------------------
-// toolbar_and_menus_page.h 0.1.54
+// toolbar_and_menus_page.h 0.1.66
 
 // --- Version history ----------------------------------------------------
+// v0.1.66: Import and Export
 // v0.1.54: Initial release
 
 namespace chrono_text {
@@ -45,6 +46,8 @@ public:
     void save() override;
     void revert() override;
     void restoreDefaults() override;
+    void write(QSettings &settings) const override;
+    void load(const QSettings &settings) override;
 
     QCheckBox *statusBarBox() const { return m_statusBarBox; }
     // Those of the right click menu of the status bar, in its order.

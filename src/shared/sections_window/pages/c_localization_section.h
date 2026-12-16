@@ -33,9 +33,10 @@ class QLineEdit;
 class QSettings;
 
 // --- Version ------------------------------------------------------------
-// c_localization_section.h 0.0.35
+// c_localization_section.h 0.1.66
 
 // --- Version history ----------------------------------------------------
+// v0.1.66: Import and Export
 // v0.0.35: addChoices fills any row or column
 // v0.0.33: Initial release
 
@@ -55,6 +56,8 @@ public:
     void save() override;
     void revert() override;
     void restoreDefaults() override;
+    void write(QSettings &settings) const override;
+    void load(const QSettings &settings) override;
 
     const CLocalization &localization() const;
 

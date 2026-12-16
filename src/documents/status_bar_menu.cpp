@@ -26,9 +26,10 @@
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// status_bar_menu.cpp 0.1.54
+// status_bar_menu.cpp 0.1.66
 
 // --- Version history ----------------------------------------------------
+// v0.1.66: Import and Export
 // v0.1.54: Settings shows and changes the same boxes
 // v0.1.46: Initial release
 
@@ -99,12 +100,21 @@ void StatusBarMenu::show(Sections::Section section, bool isShown)
 
 void StatusBarMenu::keep(Sections::Section section)
 {
-    if (m_settings == nullptr)
-        return;
+    if (m_settings != nullptr)
+        write(*m_settings, section);
+}
+
+void StatusBarMenu::write(QSettings &settings, Sections::Section section) const
+{
     for (const Box &box : boxes) {
         if (box.section == section)
-            m_settings->setValue(QLatin1String(box.key), isShown(section));
+            settings.setValue(QLatin1String(box.key), isShown(section));
     }
+}
+
+bool StatusBarMenu::isKeptShown(const QSettings &settings, Sections::Section section)
+{
+    return std::all_of(boxes.begin(), boxes.end(), [&](const Box &box) { return box.section != section || settings.value(QLatin1String(box.key), true).toBool(); });
 }
 
 void StatusBarMenu::showState()

@@ -22,14 +22,18 @@
 #include <QObject>
 #include <QPointer>
 
+#include <vector>
+
+class CSettingsPart;
 class CSettingsWindow;
 class MainWindow;
 class QSettings;
 
 // --- Version ------------------------------------------------------------
-// preferences.h 0.1.60
+// preferences.h 0.1.66
 
 // --- Version history ----------------------------------------------------
+// v0.1.66: Export and Import of the settings
 // v0.1.60: Opens the Theme Editor
 // v0.0.32: The text of the factory reset warning
 // v0.0.29: Initial release
@@ -37,6 +41,7 @@ class QSettings;
 namespace chrono_text {
 
 class Appearance;
+enum class Theme;
 class CThemeEditor;
 
 // Settings › Preferences...: opens the Settings window with Chrono Text's sections, and hands the program's language,
@@ -65,6 +70,8 @@ public:
     int scale() const override;
     void setScale(int percent) override;
     void save() override;
+    void write(QSettings &settings) const override;
+    Values read(const QSettings &settings) const override;
     QString factoryResetText() const override;
     // Deletes the settings file only: the open tabs and their unsaved changes come back after the restart.
     void factoryReset() override;
@@ -73,11 +80,20 @@ protected:
     bool eventFilter(QObject *watched, QEvent *event) override;
 
 private:
+    static Theme themeOf(chrono_text::Theme theme);
+    // What Export and Import take along besides the pages.
+    void addParts();
+    // An import shows other themes, which an open Theme Editor would hide: it closes, after its question about unsaved changes.
+    bool closeThemeEditor();
+    // The Theme Editor works on the files of the themes: imported ones are saved first, after a question.
+    bool settleImportedThemes();
+
     MainWindow &m_mainWindow;
     Appearance &m_appearance;
     QSettings &m_settings;
     QPointer<CSettingsWindow> m_window;
     QPointer<CThemeEditor> m_themeEditor;
+    std::vector<const CSettingsPart *> m_themeParts;  // of the open Settings window
     bool m_resetting = false;
 };
 

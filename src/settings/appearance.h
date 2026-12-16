@@ -25,9 +25,10 @@
 #include <optional>
 
 // --- Version ------------------------------------------------------------
-// appearance.h 0.0.35
+// appearance.h 0.1.66
 
 // --- Version history ----------------------------------------------------
+// v0.1.66: Import and Export
 // v0.0.35: CHANGED FROM THE SHARED COPY: keeps the program's font and style when the desktop sets its own
 // v0.0.30: CHANGED FROM THE SHARED COPY: the languages this version has a translation of
 // v0.0.6: Copied from Chrono IP Scanner 1.5.131
@@ -55,7 +56,17 @@ public:
     QString language() const { return m_language; }
     void setLanguage(const QString& language);
 
-    void save();
+    void save() { write(m_settings); }
+    // The values in use, into these settings.
+    void write(QSettings& settings) const;
+    struct Values
+    {
+        Theme theme = Theme::System;
+        QString language{};
+        int scale = 100;
+    };
+    // What these settings say, without putting anything in use; a value that is not there or not allowed is the default.
+    static Values kept(const QSettings& settings);
 
     struct Language
     {

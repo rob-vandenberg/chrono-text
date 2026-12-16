@@ -36,9 +36,10 @@
 #include <iterator>
 
 // --- Version ------------------------------------------------------------
-// appearance.cpp 0.0.35
+// appearance.cpp 0.1.66
 
 // --- Version history ----------------------------------------------------
+// v0.1.66: Import and Export
 // v0.0.35: CHANGED FROM THE SHARED COPY: the program's font and style hold for every widget, whatever the desktop sets
 // v0.0.30: CHANGED FROM THE SHARED COPY: only the languages this version has a translation of are shown or chosen
 // v0.0.6: Copied from Chrono IP Scanner 1.5.131
@@ -225,11 +226,19 @@ void Appearance::setLanguage(const QString& language)
     showLanguage(language);
 }
 
-void Appearance::save()
+void Appearance::write(QSettings& settings) const
 {
-    m_settings.setValue(appearanceGroup + themeField, themeName(m_theme));
-    m_settings.setValue(appearanceGroup + scaleField, scale());
-    m_settings.setValue(appearanceGroup + languageField, m_language);
+    settings.setValue(appearanceGroup + themeField, themeName(m_theme));
+    settings.setValue(appearanceGroup + scaleField, scale());
+    settings.setValue(appearanceGroup + languageField, m_language);
+}
+
+Appearance::Values Appearance::kept(const QSettings& settings)
+{
+    bool isNumber = false;
+    const int scale = keptValue(settings, scaleField, standardScale).toInt(&isNumber);
+    return {.theme = themeFromName(keptValue(settings, themeField).toString()), .language = languageOf(settings),
+            .scale = isNumber ? validProgramScale(scale) : standardScale};
 }
 
 } // namespace chrono_text

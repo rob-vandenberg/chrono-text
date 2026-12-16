@@ -28,9 +28,10 @@ class QPushButton;
 class QSettings;
 
 // --- Version ------------------------------------------------------------
-// languages_page.h 0.1.63
+// languages_page.h 0.1.66
 
 // --- Version history ----------------------------------------------------
+// v0.1.66: Import and Export
 // v0.1.63: The user's own keywords and extensions of the chosen language
 // v0.1.57: The list fills the page
 // v0.1.56: Initial release
@@ -51,6 +52,8 @@ public:
     void save() override;
     void revert() override;
     void restoreDefaults() override;
+    void write(QSettings &settings) const override;
+    void load(const QSettings &settings) override;
     QString restoreDefaultsText() const override;
 
     LanguageList *languageList() const { return m_list; }

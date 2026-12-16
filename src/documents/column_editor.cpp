@@ -42,9 +42,10 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// column_editor.cpp 0.0.26
+// column_editor.cpp 0.1.66
 
 // --- Version history ----------------------------------------------------
+// v0.1.66: Import and Export
 // v0.0.26: Initial release
 
 namespace chrono_text {
@@ -57,6 +58,28 @@ using column_numbers::Leading;
 const QString group = QStringLiteral("ColumnEditor/");
 
 } // namespace
+
+ColumnChoices keptColumnChoices(const QSettings *settings)
+{
+    if (settings == nullptr)
+        return {};
+    const auto value = [settings](const char *name) { return settings->value(group + QLatin1String(name)); };
+    constexpr int lastLeading = 2;
+    constexpr int lastFormat = 3;
+    return {value("numbers").toBool(), value("initial").toString(), value("increase").toString(), value("repeat").toString(),
+            std::clamp(value("leading").toInt(), 0, lastLeading), std::clamp(value("format").toInt(), 0, lastFormat), value("upperCase").toBool()};
+}
+
+void keepColumnChoices(QSettings &settings, const ColumnChoices &choices)
+{
+    settings.setValue(group + QStringLiteral("numbers"), choices.putsNumbers);
+    settings.setValue(group + QStringLiteral("initial"), choices.initial);
+    settings.setValue(group + QStringLiteral("increase"), choices.increase);
+    settings.setValue(group + QStringLiteral("repeat"), choices.repeat);
+    settings.setValue(group + QStringLiteral("leading"), choices.leading);
+    settings.setValue(group + QStringLiteral("format"), choices.format);
+    settings.setValue(group + QStringLiteral("upperCase"), choices.isUpperCase);
+}
 
 ColumnEditor::ColumnEditor(QSettings *settings, std::function<ScintillaEditBase *()> target, QWidget *parent)
     : FixedDialog(parent)
@@ -156,32 +179,24 @@ void ColumnEditor::showChosen()
 
 void ColumnEditor::load()
 {
-    const auto value = [this](const QString &key, const QVariant &first) {
-        return m_settings == nullptr ? first : m_settings->value(group + key, first);
-    };
-    (value(QStringLiteral("numbers"), false).toBool() ? m_numberMode : m_textMode)->setChecked(true);
-    m_text->setText(value(QStringLiteral("text"), QString()).toString());
-    m_initial->setText(value(QStringLiteral("initial"), QString()).toString());
-    m_increase->setText(value(QStringLiteral("increase"), QString()).toString());
-    m_repeat->setText(value(QStringLiteral("repeat"), QString()).toString());
-    m_leading->setCurrentIndex(std::clamp(value(QStringLiteral("leading"), 0).toInt(), 0, 2));
-    const int format = std::clamp(value(QStringLiteral("format"), 0).toInt(), 0, 3);
-    m_formats->button(format)->setChecked(true);
-    m_letters->setCurrentIndex(value(QStringLiteral("upperCase"), false).toBool() ? 1 : 0);
+    const ColumnChoices choices = keptColumnChoices(m_settings);
+    (choices.putsNumbers ? m_numberMode : m_textMode)->setChecked(true);
+    m_text->setText(m_settings == nullptr ? QString() : m_settings->value(group + QStringLiteral("text")).toString());
+    m_initial->setText(choices.initial);
+    m_increase->setText(choices.increase);
+    m_repeat->setText(choices.repeat);
+    m_leading->setCurrentIndex(choices.leading);
+    m_formats->button(choices.format)->setChecked(true);
+    m_letters->setCurrentIndex(choices.isUpperCase ? 1 : 0);
 }
 
 void ColumnEditor::save() const
 {
     if (m_settings == nullptr)
         return;
-    m_settings->setValue(group + QStringLiteral("numbers"), m_numberMode->isChecked());
     m_settings->setValue(group + QStringLiteral("text"), m_text->text());
-    m_settings->setValue(group + QStringLiteral("initial"), m_initial->text());
-    m_settings->setValue(group + QStringLiteral("increase"), m_increase->text());
-    m_settings->setValue(group + QStringLiteral("repeat"), m_repeat->text());
-    m_settings->setValue(group + QStringLiteral("leading"), m_leading->currentIndex());
-    m_settings->setValue(group + QStringLiteral("format"), m_formats->checkedId());
-    m_settings->setValue(group + QStringLiteral("upperCase"), m_letters->currentIndex() == 1);
+    keepColumnChoices(*m_settings, {m_numberMode->isChecked(), m_initial->text(), m_increase->text(), m_repeat->text(), m_leading->currentIndex(),
+                                    m_formats->checkedId(), m_letters->currentIndex() == 1});
 }
 
 void ColumnEditor::showBalloon(QLineEdit *field, const QString &text)

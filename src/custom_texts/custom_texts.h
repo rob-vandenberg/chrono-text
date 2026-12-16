@@ -27,9 +27,10 @@ class QAction;
 class QSettings;
 
 // --- Version ------------------------------------------------------------
-// custom_texts.h 0.1.52
+// custom_texts.h 0.1.66
 
 // --- Version history ----------------------------------------------------
+// v0.1.66: Import and Export
 // v0.1.52: Initial release
 
 namespace chrono_text {
@@ -53,6 +54,8 @@ public:
     void setAll(const QList<CustomText> &texts);
     // The three it starts with as they were, before every text the user made.
     QList<CustomText> withDefaults() const;
+    // The texts these settings have; the three it starts with when they have none, also not an empty list.
+    static QList<CustomText> kept(const QSettings *settings);
     static QList<QKeySequence> defaultKeys(const QString &id);
     static bool isDefault(const QString &id);
 

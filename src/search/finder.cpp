@@ -36,9 +36,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// finder.cpp 0.1.57
+// finder.cpp 0.1.66
 
 // --- Version history ----------------------------------------------------
+// v0.1.66: Import and Export
 // v0.1.57: Replacing without a question or without going on, expressions backward, and how much is remembered
 // v0.1.50: Regular expressions
 // v0.1.49: Replacing
@@ -108,7 +109,7 @@ bool Finder::isOpen() const
 
 void Finder::makeWindow()
 {
-    m_window = new FindWindow(m_options, keptTransparency(m_settings), m_mainWindow);
+    m_window = new FindWindow(m_options, transparency(), m_mainWindow);
     m_window->addActions(m_keys);
     m_window->setSettings(m_findSettings, m_keptSettings);
     if (m_settings != nullptr) {
@@ -193,6 +194,27 @@ void Finder::setSettings(const FindSettings &settings)
     m_options.mayGoBackWithExpression = m_findSettings.searchesExpressionsBackward;
     if (m_window != nullptr)
         m_window->setSettings(m_findSettings, m_keptSettings);
+    showMatches();
+}
+
+WindowTransparency Finder::transparency() const
+{
+    return m_window != nullptr ? m_window->transparency() : m_transparency.value_or(keptTransparency(m_settings));
+}
+
+void Finder::showChoices(const SearchOptions &options, const WindowTransparency &transparency)
+{
+    SearchOptions shown = options;
+    shown.text = m_options.text;
+    shown.replacement = m_options.replacement;
+    shown.isInSelection = m_options.isInSelection;
+    shown.mayGoBackWithExpression = m_options.mayGoBackWithExpression;
+    m_options = shown;
+    m_transparency = transparency;
+    if (m_window != nullptr) {
+        const QSignalBlocker quiet(m_window);  // its changes are kept at once, these are not
+        m_window->showChoices(options, transparency);
+    }
     showMatches();
 }
 

@@ -554,6 +554,20 @@ to 4), and the owner's decisions.
       3. They are settings of the program: they count with every theme, beside those in the theme file. Restore Defaults empties them for all languages, after a question that says so
          when there are any. The search of Settings finds the page by the names of the fields.
 16. Printing, after Languages: grey as a whole. Pages, Colors, Margins, Header, Footer and the variables for these two.
+17. "Import..." and "Export..." stand below the list of sections on every page, together as wide as the list, and work on all settings of the program. They are in
+   the shared code, which needs of a program only its name and the data that has no page.
+   1. Export writes one JSON file with every setting as the window shows it now, saved or not: those of every section, the keyboard shortcuts, the custom texts, own keywords
+      and extensions, what the Find window and the Column Editor remember of their choices, the values for all styles, the changes to the shipped themes and the
+      user's own themes. Not in it: open tabs and their texts, recent files, the last searches, the places of windows and the folders used last. The proposed
+      name is "Chrono Text settings" with the date. The file window asks before it replaces a file; a write that fails gives a message and leaves the old file whole.
+   2. Import is a change as any other in this window: everything shows at once, Apply or OK keeps it, Cancel with Discard puts everything back, the themes too. It replaces
+      everything that Export writes; what the file doesn't have becomes the default. Own themes that the file doesn't have stay; a message names the own themes that
+      Apply or OK replaces.
+   3. A setting that this version doesn't know, or with a value that isn't allowed, is skipped or gets its default, and a message says how many there were. A file that
+      is damaged, isn't an export, or comes from another Chrono program (which the message names) changes nothing.
+   4. A file holds values only: nothing in it can make the program run or open something, and a theme in it gets no other place than the folder of the themes.
+   5. The Theme Editor asks about its unsaved changes before an import, and closes. It opens again only when the imported settings are saved, which it offers.
+   6. The question of Delete All Settings has "Export First...", which exports and comes back to the question.
 
 ### Find
 

@@ -23,9 +23,10 @@
 class QSettings;
 
 // --- Version ------------------------------------------------------------
-// tabs_page.h 0.1.57
+// tabs_page.h 0.1.66
 
 // --- Version history ----------------------------------------------------
+// v0.1.66: Import and Export
 // v0.1.57: The other set of state icons
 // v0.1.54: Initial release
 
@@ -45,6 +46,8 @@ public:
     void save() override;
     void revert() override;
     void restoreDefaults() override;
+    void write(QSettings &settings) const override;
+    void load(const QSettings &settings) override;
 
     QCheckBox *barBox() const { return m_bar; }
     QCheckBox *dimmedBox() const { return m_dimmed; }

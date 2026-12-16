@@ -32,9 +32,10 @@
 
 
 // --- Version ------------------------------------------------------------
-// indentation_page.cpp 0.1.43
+// indentation_page.cpp 0.1.66
 
 // --- Version history ----------------------------------------------------
+// v0.1.66: Import and Export
 // v0.1.43: Initial release
 
 namespace chrono_text {
@@ -124,6 +125,16 @@ void IndentationPage::save()
 void IndentationPage::revert()
 {
     use(m_saved);
+}
+
+void IndentationPage::write(QSettings &settings) const
+{
+    keepIndentation(settings, m_editing.indentation());
+}
+
+void IndentationPage::load(const QSettings &settings)
+{
+    use(keptIndentation(&settings));
 }
 
 void IndentationPage::restoreDefaults()

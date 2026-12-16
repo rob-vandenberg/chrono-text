@@ -32,9 +32,10 @@ class QSettings;
 class QStatusBar;
 
 // --- Version ------------------------------------------------------------
-// document_status_bar.h 0.1.54
+// document_status_bar.h 0.1.66
 
 // --- Version history ----------------------------------------------------
+// v0.1.66: Import and Export
 // v0.1.54: The status bar can be hidden; a message still shows
 // v0.1.46: A menu of its sections, and what a click on one does
 // v0.1.43: Its numbers follow the Localization settings
@@ -68,6 +69,8 @@ public:
     bool isShown() const { return m_isShown; }
     void setShown(bool isShown);
     void keepShown();
+    void writeShown(QSettings &settings) const;
+    static bool isKeptShown(const QSettings &settings);
 
     // How its numbers are written; shown at once. At the start, as the computer writes them.
     void setLocalization(const CLocalization &localization);

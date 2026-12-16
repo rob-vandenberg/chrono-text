@@ -33,9 +33,10 @@ class QMenuBar;
 class QSettings;
 
 // --- Version ------------------------------------------------------------
-// keyboard_commands.h 0.1.52
+// keyboard_commands.h 0.1.66
 
 // --- Version history ----------------------------------------------------
+// v0.1.66: Import and Export
 // v0.1.52: Custom texts
 // v0.0.37: The UI scaling works in both windows; the menu "?" is named Help
 // v0.0.36: The sub-sections, and the commands of the Settings window
@@ -65,6 +66,8 @@ public:
     QList<QKeySequence> defaultKeys(const QString &id) const override;
     void setKeys(const Keys &keys) override;
     void saveKeys() override;
+    void write(QSettings &settings) const override;
+    void load(const QSettings &settings) override;
     // Keys that type text, and Alt with the letter of a menu in the menu bar; for a command that works in the Settings
     // window the keys that window needs.
     bool isReserved(const QString &id, const QKeySequence &key) const override;
@@ -120,7 +123,7 @@ private:
     void takeTexts();
     void sortEntries();
     bool isReserved(const Entry &entry, const QKeySequence &key) const;
-    void load();
+    void takeKeys(const QSettings &settings);
     void apply();
     const Entry *find(const QString &id) const;
 

@@ -25,9 +25,10 @@ class QSettings;
 
 
 // --- Version ------------------------------------------------------------
-// indentation_page.h 0.1.43
+// indentation_page.h 0.1.66
 
 // --- Version history ----------------------------------------------------
+// v0.1.66: Import and Export
 // v0.1.43: Initial release
 
 namespace chrono_text {
@@ -53,6 +54,8 @@ public:
     void save() override;
     void revert() override;
     void restoreDefaults() override;
+    void write(QSettings &settings) const override;
+    void load(const QSettings &settings) override;
 
     const Controls &general() const { return m_general; }
     QListWidget *languageList() const { return m_languages; }

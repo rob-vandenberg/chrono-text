@@ -17,6 +17,8 @@
 
 #pragma once
 
+#include "shared/sections_window/c_settings_part.h"
+
 #include <QWidget>
 
 #include <vector>
@@ -27,9 +29,10 @@ class QLabel;
 class QVBoxLayout;
 
 // --- Version ------------------------------------------------------------
-// c_settings_section.h 0.1.63
+// c_settings_section.h 0.1.66
 
 // --- Version history ----------------------------------------------------
+// v0.1.66: Pages are parts; a page can ask for an export
 // v0.1.63: Two groups can stand side by side
 // v0.1.58: A page can ask its own question before Restore Defaults
 // v0.1.57: A group can fill the page
@@ -41,7 +44,7 @@ class QVBoxLayout;
 // A page of the Settings window (application-requirements.md, sections 4 and 5): a column of groups, each a heading
 // over a rounded frame. Every control takes effect at once; the section keeps what was last saved so the window can
 // save, put back or restore the defaults.
-class CSettingsSection : public QWidget
+class CSettingsSection : public QWidget, public CSettingsPart
 {
     Q_OBJECT
 
@@ -50,12 +53,6 @@ public:
 
     // The name in the window's list, in the language in use.
     virtual QString title() const = 0;
-    // Whether anything differs from what was last saved.
-    virtual bool hasChanges() const = 0;
-    // Keeps the values on the screen as the saved ones. When that fails the section says so, and hasChanges() stays true.
-    virtual void save() = 0;
-    // Puts back the saved values, and the program shows them at once.
-    virtual void revert() = 0;
     // Shows every default at once; nothing is saved.
     virtual void restoreDefaults() = 0;
     // Whether the page has a setting that can be changed; without one, Restore Defaults is grey.
@@ -85,6 +82,8 @@ public:
 signals:
     // A value changed on this page.
     void changed();
+    // The user wants to export all settings from here; the window has done it, or has said why not, when the signal comes back.
+    void exportAsked();
     // title() gives another name, other than by a change of language alone.
     void titleChanged();
 

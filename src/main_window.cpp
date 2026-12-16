@@ -55,9 +55,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// main_window.cpp 0.1.63
+// main_window.cpp 0.1.66
 
 // --- Version history ----------------------------------------------------
+// v0.1.66: Import and Export
 // v0.1.63: The user's own keywords and extensions
 // v0.1.60: Theme Editor...
 // v0.1.58: One value for all styles
@@ -120,7 +121,7 @@ MainWindow::MainWindow(QSettings *settings, const QString &backupFolder, QWidget
     if (fileSettings.checksRecentFiles)
         m_recent->removeMissing();
     if (m_settings != nullptr)
-        m_hasShortTitle = m_settings->value(shortTitleKey, false).toBool();
+        m_hasShortTitle = hasKeptShortTitle(*m_settings);
     // Queued: the click on the button of the tab that closed is still being answered.
     connect(m_files, &chrono_text::FileCommands::leaveAsked, this, &MainWindow::close, Qt::QueuedConnection);
     connect(m_tabs, &chrono_text::DocumentTabs::currentChanged, this, [this] { showTitle(); });
@@ -331,7 +332,17 @@ void MainWindow::setHasShortTitle(bool isShort)
 void MainWindow::keepTitle()
 {
     if (m_settings != nullptr)
-        m_settings->setValue(shortTitleKey, m_hasShortTitle);
+        writeTitle(*m_settings);
+}
+
+void MainWindow::writeTitle(QSettings &settings) const
+{
+    settings.setValue(shortTitleKey, m_hasShortTitle);
+}
+
+bool MainWindow::hasKeptShortTitle(const QSettings &settings)
+{
+    return settings.value(shortTitleKey, false).toBool();
 }
 
 void MainWindow::showTitle()

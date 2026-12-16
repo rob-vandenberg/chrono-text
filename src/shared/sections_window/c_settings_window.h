@@ -19,15 +19,20 @@
 
 #include "shared/sections_window/c_sections_window.h"
 
+#include <functional>
+#include <memory>
+#include <utility>
 #include <vector>
 
 class CSettingsButtons;
+class CSettingsPart;
 class QPushButton;
 
 // --- Version ------------------------------------------------------------
-// c_settings_window.h 0.1.63
+// c_settings_window.h 0.1.66
 
 // --- Version history ----------------------------------------------------
+// v0.1.66: Import and Export
 // v0.1.63: The three buttons are those of CSettingsButtons
 // v0.1.58: The window stays open when a section could not save
 // v0.0.36: The keys to the search field and the sections are handed in
@@ -36,9 +41,17 @@ class QPushButton;
 
 class CSettingsSection;
 
+// The windows that ask for the file of Export and Import. The tests put their own in their place.
+struct CSettingsFileDialogs {
+    // Empty when cancelled.
+    std::function<QString(QWidget *parent, const QString &folder)> chooseImport;
+    std::function<QString(QWidget *parent, const QString &proposed)> chooseExport;
+};
+
 // The Settings window (application-requirements.md, sections 2.2, 3 and 5): sections added by the program, General
 // first, and the buttons Restore Defaults, OK, Apply and Cancel with their rules. Every change takes effect at once;
-// OK and Apply save, Cancel puts back what was not saved, after asking when there is something.
+// OK and Apply save, Cancel puts back what was not saved, after asking when there is something. Import and Export, below the sections,
+// are for all settings of the program in one file; an import is a change like any other.
 class CSettingsWindow : public CSectionsWindow
 {
     Q_OBJECT
@@ -50,6 +63,8 @@ public:
 
     int addSection(CSettingsSection *section, int parentSection = -1);
     CSettingsSection *section(int index) const;
+    // Settings without a page, which go along with those of the pages; the window owns the part. Their values are put in use before those of the pages.
+    void addPart(CSettingsPart *part);
     bool hasChanges() const;
 
     // The buttons, by what they do.
@@ -57,6 +72,12 @@ public:
     QPushButton *okButton() const;
     QPushButton *applyButton() const;
     QPushButton *cancelButton() const;
+
+    QPushButton *importButton() const { return m_import; }
+    QPushButton *exportButton() const { return m_export; }
+    void setFileDialogs(CSettingsFileDialogs dialogs) { m_dialogs = std::move(dialogs); }
+    // Asked when the user has chosen a file that can be imported: false when the program can't have other settings now.
+    void setMayImport(std::function<bool()> mayImport) { m_mayImport = std::move(mayImport); }
 
     void apply();
     void restoreDefaults();
@@ -76,9 +97,24 @@ private:
     void showRestoreDefaults();
     // Saves every section; false when one of them could not.
     bool saved();
+    void importSettings();
+    void exportSettings();
+    // Writes everything that Export writes.
+    void write(QSettings &settings) const;
+    QString lastFolder() const;
+    void keepFolder(const QString &path);
+    void tell(const QString &title, const QString &text);
+    // Every page, and every part without one.
+    std::vector<CSettingsPart *> all() const;
 
     QString m_programName;
+    QSettings *m_settings;
     std::vector<CSettingsSection *> m_sections;
+    std::vector<std::unique_ptr<CSettingsPart>> m_parts;
+    CSettingsFileDialogs m_dialogs;
+    std::function<bool()> m_mayImport;
+    QPushButton *m_import;
+    QPushButton *m_export;
     QPushButton *m_restoreDefaults;
     CSettingsButtons *m_buttons;
     bool m_asksOnClose = true;

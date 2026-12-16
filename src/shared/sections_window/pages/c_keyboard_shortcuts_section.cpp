@@ -32,9 +32,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// c_keyboard_shortcuts_section.cpp 0.1.53
+// c_keyboard_shortcuts_section.cpp 0.1.66
 
 // --- Version history ----------------------------------------------------
+// v0.1.66: Import and Export
 // v0.1.53: The button that deletes a row stands in front of its name
 // v0.1.52: A sub-section whose rows the user makes himself
 // v0.0.36: Sub-sections; Restore Defaults asks for a key of another sub-section
@@ -428,6 +429,15 @@ void CKeyboardShortcutsSection::revert()
         remakeRows();
     }
     use(m_saved);
+}
+
+void CKeyboardShortcutsSection::load(const QSettings &settings)
+{
+    m_program.load(settings);
+    if (m_kind == Kind::Own)
+        remakeRows();
+    showKeys();
+    emit keysChanged();
 }
 
 void CKeyboardShortcutsSection::restoreDefaults()

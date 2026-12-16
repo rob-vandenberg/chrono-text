@@ -28,9 +28,10 @@
 #include <QVBoxLayout>
 
 // --- Version ------------------------------------------------------------
-// margins_page.cpp 0.0.42
+// margins_page.cpp 0.1.66
 
 // --- Version history ----------------------------------------------------
+// v0.1.66: Import and Export
 // v0.0.42: "Dynamic width" and "Constant width", without a label
 // v0.0.40: Initial release
 
@@ -104,6 +105,16 @@ void MarginsPage::save()
 void MarginsPage::revert()
 {
     use(m_saved);
+}
+
+void MarginsPage::write(QSettings &settings) const
+{
+    keepMarginsLook(settings, m_styler.look().margins);
+}
+
+void MarginsPage::load(const QSettings &settings)
+{
+    use(keptTextLook(&settings).margins);
 }
 
 void MarginsPage::restoreDefaults()

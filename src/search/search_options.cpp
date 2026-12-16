@@ -20,9 +20,10 @@
 #include <QSettings>
 
 // --- Version ------------------------------------------------------------
-// search_options.cpp 0.1.50
+// search_options.cpp 0.1.66
 
 // --- Version history ----------------------------------------------------
+// v0.1.66: Import and Export
 // v0.1.50: Regular expressions
 // v0.1.49: The text to put in
 // v0.1.45: Initial release
@@ -71,6 +72,11 @@ void keepSearchOptions(QSettings &settings, const SearchOptions &options)
 {
     settings.setValue(textKey, options.text);
     settings.setValue(replacementKey, options.replacement);
+    keepSearchChoices(settings, options);
+}
+
+void keepSearchChoices(QSettings &settings, const SearchOptions &options)
+{
     settings.setValue(backwardKey, options.isBackward);
     settings.setValue(wholeWordKey, options.isWholeWord);
     settings.setValue(matchCaseKey, options.matchesCase);

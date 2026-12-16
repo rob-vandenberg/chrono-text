@@ -34,9 +34,10 @@
 #include <QVBoxLayout>
 
 // --- Version ------------------------------------------------------------
-// languages_page.cpp 0.1.63
+// languages_page.cpp 0.1.66
 
 // --- Version history ----------------------------------------------------
+// v0.1.66: Import and Export
 // v0.1.63: The user's own keywords and extensions of the chosen language
 // v0.1.57: The list fills the page
 // v0.1.56: Initial release
@@ -116,6 +117,16 @@ void LanguagesPage::save()
 void LanguagesPage::revert()
 {
     use(m_saved);
+}
+
+void LanguagesPage::write(QSettings &settings) const
+{
+    keepLanguageSettings(settings, m_window.languageSettings());
+}
+
+void LanguagesPage::load(const QSettings &settings)
+{
+    use(keptLanguageSettings(&settings));
 }
 
 void LanguagesPage::restoreDefaults()

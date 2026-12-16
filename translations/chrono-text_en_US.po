@@ -23,55 +23,60 @@ msgctxt "CAboutBox|"
 msgid "Close"
 msgstr ""
 
-#: ../src/shared/sections_window/pages/c_general_section.cpp:167
+#: ../src/shared/sections_window/pages/c_general_section.cpp:168
 msgctxt "CGeneralSection|"
 msgid "General"
 msgstr ""
 
-#: ../src/shared/sections_window/pages/c_general_section.cpp:276
+#: ../src/shared/sections_window/pages/c_general_section.cpp:277
 msgctxt "CGeneralSection|"
 msgid "Language"
 msgstr ""
 
-#: ../src/shared/sections_window/pages/c_general_section.cpp:277
+#: ../src/shared/sections_window/pages/c_general_section.cpp:278
 msgctxt "CGeneralSection|"
 msgid "User-interface theme"
 msgstr ""
 
-#: ../src/shared/sections_window/pages/c_general_section.cpp:278
+#: ../src/shared/sections_window/pages/c_general_section.cpp:279
 msgctxt "CGeneralSection|"
 msgid "User-interface scaling"
 msgstr ""
 
-#: ../src/shared/sections_window/pages/c_general_section.cpp:279
-#: ../src/shared/sections_window/pages/c_general_section.cpp:288
+#: ../src/shared/sections_window/pages/c_general_section.cpp:280
+#: ../src/shared/sections_window/pages/c_general_section.cpp:291
 msgctxt "CGeneralSection|"
 msgid "Factory reset"
 msgstr ""
 
-#: ../src/shared/sections_window/pages/c_general_section.cpp:280
+#: ../src/shared/sections_window/pages/c_general_section.cpp:281
 msgctxt "CGeneralSection|"
 msgid "Light"
 msgstr ""
 
-#: ../src/shared/sections_window/pages/c_general_section.cpp:281
+#: ../src/shared/sections_window/pages/c_general_section.cpp:282
 msgctxt "CGeneralSection|"
 msgid "Dark"
 msgstr ""
 
-#: ../src/shared/sections_window/pages/c_general_section.cpp:282
+#: ../src/shared/sections_window/pages/c_general_section.cpp:283
 msgctxt "CGeneralSection|"
 msgid "Follow the system"
 msgstr ""
 
-#: ../src/shared/sections_window/pages/c_general_section.cpp:283
+#: ../src/shared/sections_window/pages/c_general_section.cpp:284
 msgctxt "CGeneralSection|"
 msgid "Delete All Settings"
 msgstr ""
 
-#: ../src/shared/sections_window/pages/c_general_section.cpp:290
+#: ../src/shared/sections_window/pages/c_general_section.cpp:293
 msgctxt "CGeneralSection|"
 msgid "Reset"
+msgstr ""
+
+#: ../src/shared/sections_window/pages/c_general_section.cpp:294
+msgctxt "CGeneralSection|"
+msgid "Export First..."
 msgstr ""
 
 #: ../src/shared/sections_window/pages/c_key_question.cpp:109
@@ -108,12 +113,12 @@ msgctxt "CKeyQuestion|"
 msgid "The %1 key is reserved and cannot be assigned."
 msgstr ""
 
-#: ../src/shared/sections_window/pages/c_keyboard_shortcuts_section.cpp:406
+#: ../src/shared/sections_window/pages/c_keyboard_shortcuts_section.cpp:407
 msgctxt "CKeyboardShortcutsSection|"
 msgid "Keyboard shortcuts"
 msgstr ""
 
-#: ../src/shared/sections_window/pages/c_keyboard_shortcuts_section.cpp:598
+#: ../src/shared/sections_window/pages/c_keyboard_shortcuts_section.cpp:608
 msgctxt "CKeyboardShortcutsSection|"
 msgid "no key"
 msgstr ""
@@ -128,158 +133,158 @@ msgctxt "CLocalization|"
 msgid "PM"
 msgstr ""
 
-#: ../src/shared/sections_window/pages/c_localization_section.cpp:140
+#: ../src/shared/sections_window/pages/c_localization_section.cpp:141
 msgctxt "CLocalizationSection|"
 msgid "Localization"
 msgstr ""
 
-#: ../src/shared/sections_window/pages/c_localization_section.cpp:380
+#: ../src/shared/sections_window/pages/c_localization_section.cpp:393
 #, qt-format
 msgctxt "CLocalizationSection|"
 msgid "Example: %1"
 msgstr ""
 
-#: ../src/shared/sections_window/pages/c_localization_section.cpp:392
+#: ../src/shared/sections_window/pages/c_localization_section.cpp:405
 msgctxt "CLocalizationSection|"
 msgid "Date"
 msgstr ""
 
-#: ../src/shared/sections_window/pages/c_localization_section.cpp:393
+#: ../src/shared/sections_window/pages/c_localization_section.cpp:406
 msgctxt "CLocalizationSection|"
 msgid "Time"
 msgstr ""
 
-#: ../src/shared/sections_window/pages/c_localization_section.cpp:394
+#: ../src/shared/sections_window/pages/c_localization_section.cpp:407
 msgctxt "CLocalizationSection|"
 msgid "Numbers"
 msgstr ""
 
-#: ../src/shared/sections_window/pages/c_localization_section.cpp:395
+#: ../src/shared/sections_window/pages/c_localization_section.cpp:408
 msgctxt "CLocalizationSection|"
 msgid "First day of the week"
 msgstr ""
 
-#: ../src/shared/sections_window/pages/c_localization_section.cpp:396
+#: ../src/shared/sections_window/pages/c_localization_section.cpp:409
 msgctxt "CLocalizationSection|"
 msgid "Measurement system"
 msgstr ""
 
-#: ../src/shared/sections_window/pages/c_localization_section.cpp:397
+#: ../src/shared/sections_window/pages/c_localization_section.cpp:410
 msgctxt "CLocalizationSection|"
 msgid "Temperature"
 msgstr ""
 
-#: ../src/shared/sections_window/pages/c_localization_section.cpp:402
+#: ../src/shared/sections_window/pages/c_localization_section.cpp:415
 msgctxt "CLocalizationSection|"
 msgid "Follow the system"
 msgstr ""
 
-#: ../src/shared/sections_window/pages/c_localization_section.cpp:405
+#: ../src/shared/sections_window/pages/c_localization_section.cpp:418
 msgctxt "CLocalizationSection|"
 msgid "Order"
 msgstr ""
 
-#: ../src/shared/sections_window/pages/c_localization_section.cpp:406
+#: ../src/shared/sections_window/pages/c_localization_section.cpp:419
 msgctxt "CLocalizationSection|"
 msgid "Separator"
 msgstr ""
 
-#: ../src/shared/sections_window/pages/c_localization_section.cpp:407
+#: ../src/shared/sections_window/pages/c_localization_section.cpp:420
 msgctxt "CLocalizationSection|"
 msgid "DD-MM-YYYY"
 msgstr ""
 
-#: ../src/shared/sections_window/pages/c_localization_section.cpp:408
+#: ../src/shared/sections_window/pages/c_localization_section.cpp:421
 msgctxt "CLocalizationSection|"
 msgid "MM-DD-YYYY"
 msgstr ""
 
-#: ../src/shared/sections_window/pages/c_localization_section.cpp:409
+#: ../src/shared/sections_window/pages/c_localization_section.cpp:422
 msgctxt "CLocalizationSection|"
 msgid "YYYY-MM-DD"
 msgstr ""
 
-#: ../src/shared/sections_window/pages/c_localization_section.cpp:412
+#: ../src/shared/sections_window/pages/c_localization_section.cpp:425
 msgctxt "CLocalizationSection|"
 msgid "12-hour clock"
 msgstr ""
 
-#: ../src/shared/sections_window/pages/c_localization_section.cpp:413
+#: ../src/shared/sections_window/pages/c_localization_section.cpp:426
 msgctxt "CLocalizationSection|"
 msgid "24-hour clock"
 msgstr ""
 
-#: ../src/shared/sections_window/pages/c_localization_section.cpp:416
+#: ../src/shared/sections_window/pages/c_localization_section.cpp:429
 msgctxt "CLocalizationSection|"
 msgid "Thousands separator"
 msgstr ""
 
-#: ../src/shared/sections_window/pages/c_localization_section.cpp:417
+#: ../src/shared/sections_window/pages/c_localization_section.cpp:430
 msgctxt "CLocalizationSection|"
 msgid "Decimal separator"
 msgstr ""
 
-#: ../src/shared/sections_window/pages/c_localization_section.cpp:418
+#: ../src/shared/sections_window/pages/c_localization_section.cpp:431
 msgctxt "CLocalizationSection|"
 msgid "Currency"
 msgstr ""
 
-#: ../src/shared/sections_window/pages/c_localization_section.cpp:419
+#: ../src/shared/sections_window/pages/c_localization_section.cpp:432
 msgctxt "CLocalizationSection|"
 msgid "Currency position"
 msgstr ""
 
-#: ../src/shared/sections_window/pages/c_localization_section.cpp:420
+#: ../src/shared/sections_window/pages/c_localization_section.cpp:433
 msgctxt "CLocalizationSection|"
 msgid "Before"
 msgstr ""
 
-#: ../src/shared/sections_window/pages/c_localization_section.cpp:421
+#: ../src/shared/sections_window/pages/c_localization_section.cpp:434
 msgctxt "CLocalizationSection|"
 msgid "After"
 msgstr ""
 
-#: ../src/shared/sections_window/pages/c_localization_section.cpp:422
+#: ../src/shared/sections_window/pages/c_localization_section.cpp:435
 msgctxt "CLocalizationSection|"
 msgid "Space between currency and number"
 msgstr ""
 
-#: ../src/shared/sections_window/pages/c_localization_section.cpp:425
+#: ../src/shared/sections_window/pages/c_localization_section.cpp:438
 msgctxt "CLocalizationSection|"
 msgid "Saturday"
 msgstr ""
 
-#: ../src/shared/sections_window/pages/c_localization_section.cpp:426
+#: ../src/shared/sections_window/pages/c_localization_section.cpp:439
 msgctxt "CLocalizationSection|"
 msgid "Sunday"
 msgstr ""
 
-#: ../src/shared/sections_window/pages/c_localization_section.cpp:427
+#: ../src/shared/sections_window/pages/c_localization_section.cpp:440
 msgctxt "CLocalizationSection|"
 msgid "Monday"
 msgstr ""
 
-#: ../src/shared/sections_window/pages/c_localization_section.cpp:430
+#: ../src/shared/sections_window/pages/c_localization_section.cpp:443
 msgctxt "CLocalizationSection|"
 msgid "Metric system"
 msgstr ""
 
-#: ../src/shared/sections_window/pages/c_localization_section.cpp:431
+#: ../src/shared/sections_window/pages/c_localization_section.cpp:444
 msgctxt "CLocalizationSection|"
 msgid "Imperial system"
 msgstr ""
 
-#: ../src/shared/sections_window/pages/c_localization_section.cpp:434
+#: ../src/shared/sections_window/pages/c_localization_section.cpp:447
 msgctxt "CLocalizationSection|"
 msgid "Celsius"
 msgstr ""
 
-#: ../src/shared/sections_window/pages/c_localization_section.cpp:435
+#: ../src/shared/sections_window/pages/c_localization_section.cpp:448
 msgctxt "CLocalizationSection|"
 msgid "Fahrenheit"
 msgstr ""
 
-#: ../src/shared/sections_window/pages/c_localization_section.cpp:436
+#: ../src/shared/sections_window/pages/c_localization_section.cpp:449
 msgctxt "CLocalizationSection|"
 msgid "Kelvin"
 msgstr ""
@@ -315,46 +320,136 @@ msgctxt "CSettingsButtons|"
 msgid "Cancel"
 msgstr ""
 
-#: ../src/shared/sections_window/c_settings_window.cpp:143
+#: ../src/shared/sections_window/c_settings_window.cpp:63
+msgctxt "CSettingsWindow|"
+msgid "Settings (*.json)"
+msgstr ""
+
+#: ../src/shared/sections_window/c_settings_window.cpp:63
+msgctxt "CSettingsWindow|"
+msgid "All files (*)"
+msgstr ""
+
+#: ../src/shared/sections_window/c_settings_window.cpp:70
+#: ../src/shared/sections_window/c_settings_window.cpp:258
+msgctxt "CSettingsWindow|"
+msgid "Import Settings"
+msgstr ""
+
+#: ../src/shared/sections_window/c_settings_window.cpp:73
+#: ../src/shared/sections_window/c_settings_window.cpp:248
+msgctxt "CSettingsWindow|"
+msgid "Export Settings"
+msgstr ""
+
+#: ../src/shared/sections_window/c_settings_window.cpp:200
 msgctxt "CSettingsWindow|"
 msgid "Restore defaults"
 msgstr ""
 
-#: ../src/shared/sections_window/c_settings_window.cpp:143
+#: ../src/shared/sections_window/c_settings_window.cpp:200
 msgctxt "CSettingsWindow|"
 msgid "Restore the default values on this page?"
 msgstr ""
 
-#: ../src/shared/sections_window/c_settings_window.cpp:145
-#: ../src/shared/sections_window/c_settings_window.cpp:213
+#: ../src/shared/sections_window/c_settings_window.cpp:202
+#: ../src/shared/sections_window/c_settings_window.cpp:357
 msgctxt "CSettingsWindow|"
 msgid "Restore Defaults"
 msgstr ""
 
-#: ../src/shared/sections_window/c_settings_window.cpp:169
+#: ../src/shared/sections_window/c_settings_window.cpp:240
+#, qt-format
+msgctxt "CSettingsWindow|the name of a file: program and date"
+msgid "%1 settings %2"
+msgstr ""
+
+#: ../src/shared/sections_window/c_settings_window.cpp:248
+#, qt-format
+msgctxt "CSettingsWindow|"
+msgid ""
+"The file can't be written.\n"
+"\n"
+"%1"
+msgstr ""
+
+#: ../src/shared/sections_window/c_settings_window.cpp:263
+#, qt-format
+msgctxt "CSettingsWindow|"
+msgid ""
+"The file can't be read. Nothing was changed.\n"
+"\n"
+"%1"
+msgstr ""
+
+#: ../src/shared/sections_window/c_settings_window.cpp:266
+#, qt-format
+msgctxt "CSettingsWindow|"
+msgid ""
+"This file has no settings of %1, or it is damaged. Nothing was changed.\n"
+"\n"
+"%2"
+msgstr ""
+
+#: ../src/shared/sections_window/c_settings_window.cpp:269
+#, qt-format
+msgctxt "CSettingsWindow|"
+msgid ""
+"This file has the settings of %1, not those of %2. Nothing was changed.\n"
+"\n"
+"%3"
+msgstr ""
+
+#: ../src/shared/sections_window/c_settings_window.cpp:289
+#, qt-format
+msgctxt "CSettingsWindow|"
+msgid "Skipped settings: %1. This version of %2 doesn't know them, or their value isn't allowed."
+msgstr ""
+
+#: ../src/shared/sections_window/c_settings_window.cpp:310
 msgctxt "CSettingsWindow|"
 msgid "Unsaved changes"
 msgstr ""
 
-#: ../src/shared/sections_window/c_settings_window.cpp:169
+#: ../src/shared/sections_window/c_settings_window.cpp:310
 msgctxt "CSettingsWindow|"
 msgid "Save the changes you made in Settings?"
 msgstr ""
 
-#: ../src/shared/sections_window/c_settings_window.cpp:171
+#: ../src/shared/sections_window/c_settings_window.cpp:312
 msgctxt "CSettingsWindow|"
 msgid "Discard"
 msgstr ""
 
-#: ../src/shared/sections_window/c_settings_window.cpp:172
+#: ../src/shared/sections_window/c_settings_window.cpp:313
 msgctxt "CSettingsWindow|"
 msgid "Save"
 msgstr ""
 
-#: ../src/shared/sections_window/c_settings_window.cpp:212
+#: ../src/shared/sections_window/c_settings_window.cpp:356
 #, qt-format
 msgctxt "CSettingsWindow|"
 msgid "%1 - Settings"
+msgstr ""
+
+#: ../src/shared/sections_window/c_settings_window.cpp:358
+msgctxt "CSettingsWindow|"
+msgid "Import..."
+msgstr ""
+
+#: ../src/shared/sections_window/c_settings_window.cpp:359
+msgctxt "CSettingsWindow|"
+msgid "Export..."
+msgstr ""
+
+#: ../src/shared/sections_window/c_settings_window.cpp:360
+msgctxt "CSettingsWindow|"
+msgid "Import all settings from a file"
+msgstr ""
+
+#: ../src/shared/sections_window/c_settings_window.cpp:361
+msgctxt "CSettingsWindow|"
+msgid "Export all settings to a file"
 msgstr ""
 
 #: ../src/documents/column_numbers.cpp:78
@@ -3029,107 +3124,107 @@ msgctxt "ScaleKeys|"
 msgid "Back to 100%"
 msgstr ""
 
-#: ../src/settings_pages/caret_page.cpp:38
+#: ../src/settings_pages/caret_page.cpp:39
 msgctxt "Settings|"
 msgid "Caret and lines"
 msgstr ""
 
-#: ../src/settings_pages/caret_page.cpp:44
+#: ../src/settings_pages/caret_page.cpp:45
 msgctxt "Settings|"
 msgid "Caret"
 msgstr ""
 
-#: ../src/settings_pages/caret_page.cpp:45
+#: ../src/settings_pages/caret_page.cpp:46
 msgctxt "Settings|"
 msgid "Width:"
 msgstr ""
 
-#: ../src/settings_pages/caret_page.cpp:46
+#: ../src/settings_pages/caret_page.cpp:47
 msgctxt "Settings|"
 msgid "Block"
 msgstr ""
 
-#: ../src/settings_pages/caret_page.cpp:46
+#: ../src/settings_pages/caret_page.cpp:47
 msgctxt "Settings|"
 msgid "Block after"
 msgstr ""
 
-#: ../src/settings_pages/caret_page.cpp:47
+#: ../src/settings_pages/caret_page.cpp:48
 msgctxt "Settings|"
 msgid "Blink"
 msgstr ""
 
-#: ../src/settings_pages/caret_page.cpp:48
+#: ../src/settings_pages/caret_page.cpp:49
 msgctxt "Settings|"
 msgid "Blink rate:"
 msgstr ""
 
-#: ../src/settings_pages/caret_page.cpp:48
+#: ../src/settings_pages/caret_page.cpp:49
 msgctxt "Settings|"
 msgid "ms"
 msgstr ""
 
-#: ../src/settings_pages/caret_page.cpp:51
+#: ../src/settings_pages/caret_page.cpp:52
 msgctxt "Settings|"
 msgid "Current line"
 msgstr ""
 
-#: ../src/settings_pages/caret_page.cpp:53
-#: ../src/settings_pages/indentation_page.cpp:64
-#: ../src/settings_pages/languages_page.cpp:62
-#: ../src/settings_pages/margins_page.cpp:63
+#: ../src/settings_pages/caret_page.cpp:54
+#: ../src/settings_pages/indentation_page.cpp:65
+#: ../src/settings_pages/languages_page.cpp:63
+#: ../src/settings_pages/margins_page.cpp:64
 msgctxt "Settings|"
 msgid "None"
 msgstr ""
 
-#: ../src/settings_pages/caret_page.cpp:53
+#: ../src/settings_pages/caret_page.cpp:54
 msgctxt "Settings|"
 msgid "Highlight the background"
 msgstr ""
 
-#: ../src/settings_pages/caret_page.cpp:54
+#: ../src/settings_pages/caret_page.cpp:55
 msgctxt "Settings|"
 msgid "Frame"
 msgstr ""
 
-#: ../src/settings_pages/caret_page.cpp:56
+#: ../src/settings_pages/caret_page.cpp:57
 msgctxt "Settings|"
 msgid "Width of the frame:"
 msgstr ""
 
-#: ../src/settings_pages/caret_page.cpp:56
-#: ../src/settings_pages/margins_page.cpp:72
+#: ../src/settings_pages/caret_page.cpp:57
+#: ../src/settings_pages/margins_page.cpp:73
 msgctxt "Settings|"
 msgid "px"
 msgstr ""
 
-#: ../src/settings_pages/caret_page.cpp:58
+#: ../src/settings_pages/caret_page.cpp:59
 msgctxt "Settings|"
 msgid "Word wrap"
 msgstr ""
 
-#: ../src/settings_pages/caret_page.cpp:59
+#: ../src/settings_pages/caret_page.cpp:60
 msgctxt "Settings|"
 msgid "Wrap long lines in every new tab"
 msgstr ""
 
-#: ../src/settings_pages/caret_page.cpp:60
+#: ../src/settings_pages/caret_page.cpp:61
 msgctxt "Settings|"
 msgid "Wrapped lines:"
 msgstr ""
 
-#: ../src/settings_pages/caret_page.cpp:61
-#: ../src/settings_pages/toolbar_and_menus_page.cpp:52
+#: ../src/settings_pages/caret_page.cpp:62
+#: ../src/settings_pages/toolbar_and_menus_page.cpp:53
 msgctxt "Settings|"
 msgid "Default"
 msgstr ""
 
-#: ../src/settings_pages/caret_page.cpp:61
+#: ../src/settings_pages/caret_page.cpp:62
 msgctxt "Settings|"
 msgid "Aligned"
 msgstr ""
 
-#: ../src/settings_pages/caret_page.cpp:61
+#: ../src/settings_pages/caret_page.cpp:62
 msgctxt "Settings|"
 msgid "Indented"
 msgstr ""
@@ -3139,22 +3234,22 @@ msgctxt "Settings|"
 msgid "Colors"
 msgstr ""
 
-#: ../src/settings_pages/colors_page.cpp:82
+#: ../src/settings_pages/colors_page.cpp:83
 msgctxt "Settings|"
 msgid "Theme"
 msgstr ""
 
-#: ../src/settings_pages/colors_page.cpp:100
+#: ../src/settings_pages/colors_page.cpp:101
 msgctxt "Settings|"
 msgid "The Theme Editor is open: the tabs show the theme you edit there until you close it."
 msgstr ""
 
-#: ../src/settings_pages/colors_page.cpp:104
+#: ../src/settings_pages/colors_page.cpp:105
 msgctxt "Settings|"
 msgid "Selected text"
 msgstr ""
 
-#: ../src/settings_pages/colors_page.cpp:105
+#: ../src/settings_pages/colors_page.cpp:106
 msgctxt "Settings|"
 msgid "Give selected text its own color, from the theme"
 msgstr ""
@@ -3185,13 +3280,13 @@ msgid "Functions"
 msgstr ""
 
 #: ../src/settings_pages/completion_page.cpp:39
-#: ../src/settings_pages/typing_page.cpp:55
+#: ../src/settings_pages/typing_page.cpp:56
 msgctxt "Settings|"
 msgid "Words"
 msgstr ""
 
 #: ../src/settings_pages/completion_page.cpp:39
-#: ../src/settings_pages/toolbar_and_menus_page.cpp:74
+#: ../src/settings_pages/toolbar_and_menus_page.cpp:75
 msgctxt "Settings|"
 msgid "Both"
 msgstr ""
@@ -3354,135 +3449,135 @@ msgctxt "Settings|"
 msgid "Extra link types:"
 msgstr ""
 
-#: ../src/settings_pages/indentation_page.cpp:57
+#: ../src/settings_pages/indentation_page.cpp:58
 msgctxt "Settings|"
 msgid "Indentation"
 msgstr ""
 
-#: ../src/settings_pages/indentation_page.cpp:63
+#: ../src/settings_pages/indentation_page.cpp:64
 msgctxt "Settings|"
 msgid "Automatic indent"
 msgstr ""
 
-#: ../src/settings_pages/indentation_page.cpp:64
+#: ../src/settings_pages/indentation_page.cpp:65
 msgctxt "Settings|"
 msgid "Basic"
 msgstr ""
 
-#: ../src/settings_pages/indentation_page.cpp:64
+#: ../src/settings_pages/indentation_page.cpp:65
 msgctxt "Settings|"
 msgid "Advanced"
 msgstr ""
 
-#: ../src/settings_pages/indentation_page.cpp:66
-#: ../src/settings_pages/tabs_page.cpp:36
+#: ../src/settings_pages/indentation_page.cpp:67
+#: ../src/settings_pages/tabs_page.cpp:37
 msgctxt "Settings|"
 msgid "Tabs"
 msgstr ""
 
-#: ../src/settings_pages/indentation_page.cpp:69
+#: ../src/settings_pages/indentation_page.cpp:70
 msgctxt "Settings|"
 msgid "Per language"
 msgstr ""
 
-#: ../src/settings_pages/indentation_page.cpp:81
+#: ../src/settings_pages/indentation_page.cpp:82
 msgctxt "Settings|"
 msgid "Use the general values"
 msgstr ""
 
-#: ../src/settings_pages/indentation_page.cpp:144
+#: ../src/settings_pages/indentation_page.cpp:155
 msgctxt "Settings|"
 msgid "Indent with:"
 msgstr ""
 
-#: ../src/settings_pages/indentation_page.cpp:144
+#: ../src/settings_pages/indentation_page.cpp:155
 msgctxt "Settings|"
 msgid "Tab"
 msgstr ""
 
-#: ../src/settings_pages/indentation_page.cpp:144
+#: ../src/settings_pages/indentation_page.cpp:155
 msgctxt "Settings|"
 msgid "Spaces"
 msgstr ""
 
-#: ../src/settings_pages/indentation_page.cpp:145
+#: ../src/settings_pages/indentation_page.cpp:156
 #: ../src/settings_pages/printing_page.cpp:68
 #: ../src/theme_editor/theme_page.cpp:118
 msgctxt "Settings|"
 msgid "Size:"
 msgstr ""
 
-#: ../src/settings_pages/indentation_page.cpp:145
-#: ../src/settings_pages/search_page.cpp:42
-#: ../src/settings_pages/tabs_page.cpp:49
+#: ../src/settings_pages/indentation_page.cpp:156
+#: ../src/settings_pages/search_page.cpp:43
+#: ../src/settings_pages/tabs_page.cpp:50
 msgctxt "Settings|"
 msgid "characters"
 msgstr ""
 
-#: ../src/settings_pages/indentation_page.cpp:147
+#: ../src/settings_pages/indentation_page.cpp:158
 msgctxt "Settings|"
 msgid "Backspace removes a whole indent"
 msgstr ""
 
-#: ../src/settings_pages/indentation_page.cpp:217
+#: ../src/settings_pages/indentation_page.cpp:228
 #, qt-format
 msgctxt "Settings|"
 msgid "%1 (spaces, %2)"
 msgstr ""
 
-#: ../src/settings_pages/indentation_page.cpp:217
+#: ../src/settings_pages/indentation_page.cpp:228
 #, qt-format
 msgctxt "Settings|"
 msgid "%1 (tab, %2)"
 msgstr ""
 
-#: ../src/settings_pages/margins_page.cpp:46
+#: ../src/settings_pages/margins_page.cpp:47
 #: ../src/settings_pages/printing_page.cpp:41
 msgctxt "Settings|"
 msgid "Margins"
 msgstr ""
 
-#: ../src/settings_pages/margins_page.cpp:51
+#: ../src/settings_pages/margins_page.cpp:52
 msgctxt "Settings|"
 msgid "Line numbers"
 msgstr ""
 
-#: ../src/settings_pages/margins_page.cpp:52
+#: ../src/settings_pages/margins_page.cpp:53
 msgctxt "Settings|"
 msgid "Show line numbers"
 msgstr ""
 
-#: ../src/settings_pages/margins_page.cpp:54
+#: ../src/settings_pages/margins_page.cpp:55
 msgctxt "Settings|"
 msgid "Dynamic width"
 msgstr ""
 
-#: ../src/settings_pages/margins_page.cpp:54
+#: ../src/settings_pages/margins_page.cpp:55
 msgctxt "Settings|"
 msgid "Constant width"
 msgstr ""
 
-#: ../src/settings_pages/margins_page.cpp:55
+#: ../src/settings_pages/margins_page.cpp:56
 msgctxt "Settings|"
 msgid "Margin marks"
 msgstr ""
 
-#: ../src/settings_pages/margins_page.cpp:56
+#: ../src/settings_pages/margins_page.cpp:57
 msgctxt "Settings|"
 msgid "Show bookmarks"
 msgstr ""
 
-#: ../src/settings_pages/margins_page.cpp:57
+#: ../src/settings_pages/margins_page.cpp:58
 msgctxt "Settings|"
 msgid "Show changed lines in the margin"
 msgstr ""
 
-#: ../src/settings_pages/margins_page.cpp:58
+#: ../src/settings_pages/margins_page.cpp:59
 msgctxt "Settings|"
 msgid "Show changed lines in the text"
 msgstr ""
 
-#: ../src/settings_pages/margins_page.cpp:60
+#: ../src/settings_pages/margins_page.cpp:61
 msgctxt "Settings|"
 msgid "Folding"
 msgstr ""
@@ -3498,7 +3593,7 @@ msgid "When saving, keep the old file"
 msgstr ""
 
 #: ../src/settings_pages/backup_page.cpp:34
-#: ../src/settings_pages/margins_page.cpp:62
+#: ../src/settings_pages/margins_page.cpp:63
 msgctxt "Settings|"
 msgid "Simple"
 msgstr ""
@@ -3523,191 +3618,191 @@ msgctxt "Settings|"
 msgid "Folder:"
 msgstr ""
 
-#: ../src/settings_pages/margins_page.cpp:62
+#: ../src/settings_pages/margins_page.cpp:63
 msgctxt "Settings|"
 msgid "Arrow"
 msgstr ""
 
-#: ../src/settings_pages/margins_page.cpp:62
+#: ../src/settings_pages/margins_page.cpp:63
 msgctxt "Settings|"
 msgid "Circle"
 msgstr ""
 
-#: ../src/settings_pages/margins_page.cpp:63
+#: ../src/settings_pages/margins_page.cpp:64
 msgctxt "Settings|"
 msgid "Box"
 msgstr ""
 
-#: ../src/settings_pages/margins_page.cpp:66
+#: ../src/settings_pages/margins_page.cpp:67
 msgctxt "Settings|"
 msgid "Vertical edge"
 msgstr ""
 
-#: ../src/settings_pages/margins_page.cpp:67
+#: ../src/settings_pages/margins_page.cpp:68
 msgctxt "Settings|"
 msgid "Columns, separated by spaces:"
 msgstr ""
 
-#: ../src/settings_pages/margins_page.cpp:70
+#: ../src/settings_pages/margins_page.cpp:71
 msgctxt "Settings|"
 msgid "Color the background beyond it instead of a line"
 msgstr ""
 
-#: ../src/settings_pages/margins_page.cpp:71
+#: ../src/settings_pages/margins_page.cpp:72
 msgctxt "Settings|"
 msgid "Space around the text"
-msgstr ""
-
-#: ../src/settings_pages/margins_page.cpp:73
-#: ../src/settings_pages/printing_page.cpp:42
-#: ../src/settings_pages/printing_page.cpp:65
-msgctxt "Settings|"
-msgid "Left:"
 msgstr ""
 
 #: ../src/settings_pages/margins_page.cpp:74
 #: ../src/settings_pages/printing_page.cpp:42
 #: ../src/settings_pages/printing_page.cpp:65
 msgctxt "Settings|"
-msgid "Right:"
+msgid "Left:"
 msgstr ""
 
 #: ../src/settings_pages/margins_page.cpp:75
+#: ../src/settings_pages/printing_page.cpp:42
+#: ../src/settings_pages/printing_page.cpp:65
 msgctxt "Settings|"
-msgid "Border:"
+msgid "Right:"
 msgstr ""
 
 #: ../src/settings_pages/margins_page.cpp:76
 msgctxt "Settings|"
-msgid "Distraction free"
+msgid "Border:"
 msgstr ""
 
 #: ../src/settings_pages/margins_page.cpp:77
 msgctxt "Settings|"
-msgid "Empty part at each side:"
+msgid "Distraction free"
 msgstr ""
 
 #: ../src/settings_pages/margins_page.cpp:78
 msgctxt "Settings|"
+msgid "Empty part at each side:"
+msgstr ""
+
+#: ../src/settings_pages/margins_page.cpp:79
+msgctxt "Settings|"
 msgid "of the width"
 msgstr ""
 
-#: ../src/settings_pages/search_page.cpp:37
+#: ../src/settings_pages/search_page.cpp:38
 msgctxt "Settings|"
 msgid "Search"
 msgstr ""
 
-#: ../src/settings_pages/search_page.cpp:43
+#: ../src/settings_pages/search_page.cpp:44
 msgctxt "Settings|"
 msgid "Find"
 msgstr ""
 
-#: ../src/settings_pages/search_page.cpp:44
+#: ../src/settings_pages/search_page.cpp:45
 msgctxt "Settings|"
 msgid "Start with the selected text"
 msgstr ""
 
-#: ../src/settings_pages/search_page.cpp:45
+#: ../src/settings_pages/search_page.cpp:46
 msgctxt "Settings|"
 msgid "With no selection, start with the word at the caret"
 msgstr ""
 
-#: ../src/settings_pages/search_page.cpp:46
+#: ../src/settings_pages/search_page.cpp:47
 msgctxt "Settings|"
 msgid "Start with at most:"
 msgstr ""
 
-#: ../src/settings_pages/search_page.cpp:48
+#: ../src/settings_pages/search_page.cpp:49
 msgctxt "Settings|"
 msgid "Search only in a selection from:"
 msgstr ""
 
-#: ../src/settings_pages/search_page.cpp:50
+#: ../src/settings_pages/search_page.cpp:51
 msgctxt "Settings|"
 msgid "Monospaced font in Find"
 msgstr ""
 
-#: ../src/settings_pages/search_page.cpp:51
+#: ../src/settings_pages/search_page.cpp:52
 msgctxt "Settings|"
 msgid "Highlight all matches while Find is open"
 msgstr ""
 
-#: ../src/settings_pages/search_page.cpp:52
+#: ../src/settings_pages/search_page.cpp:53
 msgctxt "Settings|"
 msgid "Ask before Replace All in All Opened Documents"
 msgstr ""
 
-#: ../src/settings_pages/search_page.cpp:53
+#: ../src/settings_pages/search_page.cpp:54
 msgctxt "Settings|"
 msgid "Replace stays at the replaced text and doesn't look for the next match"
 msgstr ""
 
-#: ../src/settings_pages/search_page.cpp:54
+#: ../src/settings_pages/search_page.cpp:55
 msgctxt "Settings|"
 msgid "Allow searching backward with a regular expression; results can be unexpected"
 msgstr ""
 
-#: ../src/settings_pages/search_page.cpp:55
+#: ../src/settings_pages/search_page.cpp:56
 msgctxt "Settings|"
 msgid "searches"
 msgstr ""
 
-#: ../src/settings_pages/search_page.cpp:57
+#: ../src/settings_pages/search_page.cpp:58
 msgctxt "Settings|"
 msgid "Find what, remember at most:"
 msgstr ""
 
-#: ../src/settings_pages/search_page.cpp:58
+#: ../src/settings_pages/search_page.cpp:59
 msgctxt "Settings|"
 msgid "Replace with, remember at most:"
 msgstr ""
 
-#: ../src/settings_pages/search_page.cpp:59
+#: ../src/settings_pages/search_page.cpp:60
 msgctxt "Settings|"
 msgid "Filters, remember at most:"
 msgstr ""
 
-#: ../src/settings_pages/search_page.cpp:59
+#: ../src/settings_pages/search_page.cpp:60
 msgctxt "Settings|"
 msgid "Folder, remember at most:"
 msgstr ""
 
-#: ../src/settings_pages/search_page.cpp:61
+#: ../src/settings_pages/search_page.cpp:62
 msgctxt "Settings|"
 msgid "Find in Files"
 msgstr ""
 
-#: ../src/settings_pages/search_page.cpp:62
+#: ../src/settings_pages/search_page.cpp:63
 msgctxt "Settings|"
 msgid "Start in the folder of the current file"
 msgstr ""
 
-#: ../src/settings_pages/search_page.cpp:63
+#: ../src/settings_pages/search_page.cpp:64
 msgctxt "Settings|"
 msgid "Search the saved file, not the open tab"
 msgstr ""
 
-#: ../src/settings_pages/search_page.cpp:64
+#: ../src/settings_pages/search_page.cpp:65
 msgctxt "Settings|"
 msgid "One result per line"
 msgstr ""
 
-#: ../src/settings_pages/search_page.cpp:65
+#: ../src/settings_pages/search_page.cpp:66
 msgctxt "Settings|"
 msgid "Keep Find open after it"
 msgstr ""
 
-#: ../src/settings_pages/search_page.cpp:66
+#: ../src/settings_pages/search_page.cpp:67
 msgctxt "Settings|"
 msgid "Search on Internet"
 msgstr ""
 
-#: ../src/settings_pages/search_page.cpp:67
+#: ../src/settings_pages/search_page.cpp:68
 msgctxt "Settings|"
 msgid "Own address, with $(CURRENT_WORD) for the word"
 msgstr ""
 
-#: ../src/settings_pages/search_page.cpp:69
+#: ../src/settings_pages/search_page.cpp:70
 msgctxt "Settings|"
 msgid "Address:"
 msgstr ""
@@ -3734,7 +3829,7 @@ msgstr ""
 
 #: ../src/settings_pages/special_characters_page.cpp:35
 #: ../src/settings_pages/special_characters_page.cpp:38
-#: ../src/settings_pages/toolbar_and_menus_page.cpp:55
+#: ../src/settings_pages/toolbar_and_menus_page.cpp:56
 msgctxt "Settings|"
 msgid "Own color"
 msgstr ""
@@ -3759,462 +3854,462 @@ msgctxt "Settings|"
 msgid "The same for control characters and Unicode line ends"
 msgstr ""
 
-#: ../src/settings_pages/typing_page.cpp:39
+#: ../src/settings_pages/typing_page.cpp:40
 msgctxt "Settings|"
 msgid "Typing and selecting"
 msgstr ""
 
-#: ../src/settings_pages/typing_page.cpp:45
+#: ../src/settings_pages/typing_page.cpp:46
 msgctxt "Settings|"
 msgid "Several carets"
 msgstr ""
 
-#: ../src/settings_pages/typing_page.cpp:46
+#: ../src/settings_pages/typing_page.cpp:47
 msgctxt "Settings|"
 msgid "Ctrl+click adds a caret"
 msgstr ""
 
-#: ../src/settings_pages/typing_page.cpp:47
+#: ../src/settings_pages/typing_page.cpp:48
 msgctxt "Settings|"
 msgid "A column selection becomes several carets"
 msgstr ""
 
-#: ../src/settings_pages/typing_page.cpp:48
+#: ../src/settings_pages/typing_page.cpp:49
 msgctxt "Settings|"
 msgid "Caret and scrolling"
 msgstr ""
 
-#: ../src/settings_pages/typing_page.cpp:49
+#: ../src/settings_pages/typing_page.cpp:50
 msgctxt "Settings|"
 msgid "The caret may go past the end of a line"
 msgstr ""
 
-#: ../src/settings_pages/typing_page.cpp:50
+#: ../src/settings_pages/typing_page.cpp:51
 msgctxt "Settings|"
 msgid "Scroll past the last line"
 msgstr ""
 
-#: ../src/settings_pages/typing_page.cpp:51
+#: ../src/settings_pages/typing_page.cpp:52
 msgctxt "Settings|"
 msgid "Selecting and copying"
 msgstr ""
 
-#: ../src/settings_pages/typing_page.cpp:52
+#: ../src/settings_pages/typing_page.cpp:53
 msgctxt "Settings|"
 msgid "Copy or cut the whole line when nothing is selected"
 msgstr ""
 
-#: ../src/settings_pages/typing_page.cpp:53
+#: ../src/settings_pages/typing_page.cpp:54
 msgctxt "Settings|"
 msgid "Keep the selection on a right click"
 msgstr ""
 
-#: ../src/settings_pages/typing_page.cpp:54
+#: ../src/settings_pages/typing_page.cpp:55
 msgctxt "Settings|"
 msgid "Drag selected text with the mouse"
 msgstr ""
 
-#: ../src/settings_pages/typing_page.cpp:56
+#: ../src/settings_pages/typing_page.cpp:57
 msgctxt "Settings|"
 msgid "Extra characters that count as part of a word:"
 msgstr ""
 
-#: ../src/settings_pages/typing_page.cpp:60
+#: ../src/settings_pages/typing_page.cpp:61
 msgctxt "Settings|"
 msgid "Control characters"
 msgstr ""
 
-#: ../src/settings_pages/typing_page.cpp:61
+#: ../src/settings_pages/typing_page.cpp:62
 msgctxt "Settings|"
 msgid "Keep control characters out when typing"
 msgstr ""
 
-#: ../src/settings_pages/typing_page.cpp:63
+#: ../src/settings_pages/typing_page.cpp:64
 msgctxt "Settings|"
 msgid "Select between two characters"
 msgstr ""
 
-#: ../src/settings_pages/typing_page.cpp:64
+#: ../src/settings_pages/typing_page.cpp:65
 msgctxt "Settings|"
 msgid "Opening character:"
 msgstr ""
 
-#: ../src/settings_pages/typing_page.cpp:65
+#: ../src/settings_pages/typing_page.cpp:66
 msgctxt "Settings|"
 msgid "Closing character:"
 msgstr ""
 
-#: ../src/settings_pages/typing_page.cpp:67
+#: ../src/settings_pages/typing_page.cpp:68
 msgctxt "Settings|"
 msgid "Across lines"
 msgstr ""
 
-#: ../src/settings_pages/typing_page.cpp:68
+#: ../src/settings_pages/typing_page.cpp:69
 msgctxt "Settings|"
 msgid "Fold commands"
 msgstr ""
 
-#: ../src/settings_pages/typing_page.cpp:69
+#: ../src/settings_pages/typing_page.cpp:70
 msgctxt "Settings|"
 msgid "Fold and unfold with the same command"
 msgstr ""
 
-#: ../src/settings_pages/typing_page.cpp:70
+#: ../src/settings_pages/typing_page.cpp:71
 msgctxt "Settings|"
 msgid "Inserted date and time"
 msgstr ""
 
-#: ../src/settings_pages/typing_page.cpp:71
+#: ../src/settings_pages/typing_page.cpp:72
 msgctxt "Settings|"
 msgid "Time before date"
 msgstr ""
 
-#: ../src/settings_pages/typing_page.cpp:72
+#: ../src/settings_pages/typing_page.cpp:73
 msgctxt "Settings|"
 msgid "Own format:"
 msgstr ""
 
-#: ../src/settings_pages/tabs_page.cpp:42
+#: ../src/settings_pages/tabs_page.cpp:43
 msgctxt "Settings|"
 msgid "Tab bar"
 msgstr ""
 
-#: ../src/settings_pages/tabs_page.cpp:44
+#: ../src/settings_pages/tabs_page.cpp:45
 msgctxt "Settings|"
 msgid "Hide"
 msgstr ""
 
-#: ../src/settings_pages/tabs_page.cpp:45
+#: ../src/settings_pages/tabs_page.cpp:46
 msgctxt "Settings|"
 msgid "Several rows"
 msgstr ""
 
-#: ../src/settings_pages/tabs_page.cpp:46
+#: ../src/settings_pages/tabs_page.cpp:47
 msgctxt "Settings|"
 msgid "Vertical"
 msgstr ""
 
-#: ../src/settings_pages/tabs_page.cpp:47
+#: ../src/settings_pages/tabs_page.cpp:48
 msgctxt "Settings|"
 msgid "Small tabs"
 msgstr ""
 
-#: ../src/settings_pages/tabs_page.cpp:48
+#: ../src/settings_pages/tabs_page.cpp:49
 msgctxt "Settings|"
 msgid "Lock the order"
 msgstr ""
 
-#: ../src/settings_pages/tabs_page.cpp:49
+#: ../src/settings_pages/tabs_page.cpp:50
 msgctxt "Settings|"
 msgid "Longest name, 0 is no limit:"
 msgstr ""
 
-#: ../src/settings_pages/tabs_page.cpp:52
+#: ../src/settings_pages/tabs_page.cpp:53
 msgctxt "Settings|"
 msgid "The other set of state icons"
 msgstr ""
 
-#: ../src/settings_pages/tabs_page.cpp:53
+#: ../src/settings_pages/tabs_page.cpp:54
 msgctxt "Settings|"
 msgid "The active tab"
 msgstr ""
 
-#: ../src/settings_pages/tabs_page.cpp:54
+#: ../src/settings_pages/tabs_page.cpp:55
 msgctxt "Settings|"
 msgid "Draw a colored bar on it"
 msgstr ""
 
-#: ../src/settings_pages/tabs_page.cpp:55
+#: ../src/settings_pages/tabs_page.cpp:56
 msgctxt "Settings|"
 msgid "Give the other tabs another color"
 msgstr ""
 
-#: ../src/settings_pages/tabs_page.cpp:56
+#: ../src/settings_pages/tabs_page.cpp:57
 msgctxt "Settings|"
 msgid "Buttons"
 msgstr ""
 
-#: ../src/settings_pages/tabs_page.cpp:57
+#: ../src/settings_pages/tabs_page.cpp:58
 msgctxt "Settings|"
 msgid "Close button"
 msgstr ""
 
-#: ../src/settings_pages/tabs_page.cpp:58
+#: ../src/settings_pages/tabs_page.cpp:59
 msgctxt "Settings|"
 msgid "Pin button"
 msgstr ""
 
-#: ../src/settings_pages/tabs_page.cpp:59
+#: ../src/settings_pages/tabs_page.cpp:60
 msgctxt "Settings|"
 msgid "Only the pin of pinned tabs"
 msgstr ""
 
-#: ../src/settings_pages/tabs_page.cpp:61
+#: ../src/settings_pages/tabs_page.cpp:62
 msgctxt "Settings|"
 msgid "Also on inactive tabs"
 msgstr ""
 
-#: ../src/settings_pages/tabs_page.cpp:62
+#: ../src/settings_pages/tabs_page.cpp:63
 msgctxt "Settings|"
 msgid "Closing"
 msgstr ""
 
-#: ../src/settings_pages/tabs_page.cpp:63
+#: ../src/settings_pages/tabs_page.cpp:64
 msgctxt "Settings|"
 msgid "Double click closes a tab"
 msgstr ""
 
-#: ../src/settings_pages/tabs_page.cpp:64
+#: ../src/settings_pages/tabs_page.cpp:65
 msgctxt "Settings|"
 msgid "Closing the last tab leaves the program"
 msgstr ""
 
-#: ../src/settings_pages/tabs_page.cpp:66
+#: ../src/settings_pages/tabs_page.cpp:67
 msgctxt "Settings|"
 msgid "Show a list"
 msgstr ""
 
-#: ../src/settings_pages/tabs_page.cpp:67
+#: ../src/settings_pages/tabs_page.cpp:68
 msgctxt "Settings|"
 msgid "Most recently used first"
 msgstr ""
 
-#: ../src/settings_pages/tabs_page.cpp:68
+#: ../src/settings_pages/tabs_page.cpp:69
 msgctxt "Settings|"
 msgid "Preview"
 msgstr ""
 
-#: ../src/settings_pages/tabs_page.cpp:69
+#: ../src/settings_pages/tabs_page.cpp:70
 msgctxt "Settings|"
 msgid "When pointing at a tab"
 msgstr ""
 
-#: ../src/settings_pages/tabs_page.cpp:70
+#: ../src/settings_pages/tabs_page.cpp:71
 msgctxt "Settings|"
 msgid "At the document map"
 msgstr ""
 
-#: ../src/settings_pages/toolbar_and_menus_page.cpp:38
+#: ../src/settings_pages/toolbar_and_menus_page.cpp:39
 msgctxt "Settings|"
 msgid "Toolbar and menus"
 msgstr ""
 
-#: ../src/settings_pages/toolbar_and_menus_page.cpp:43
+#: ../src/settings_pages/toolbar_and_menus_page.cpp:44
 msgctxt "Settings|"
 msgid "Toolbar"
 msgstr ""
 
-#: ../src/settings_pages/toolbar_and_menus_page.cpp:44
+#: ../src/settings_pages/toolbar_and_menus_page.cpp:45
 msgctxt "Settings|"
 msgid "Show the toolbar"
 msgstr ""
 
-#: ../src/settings_pages/toolbar_and_menus_page.cpp:45
+#: ../src/settings_pages/toolbar_and_menus_page.cpp:46
 msgctxt "Settings|"
 msgid "Icons:"
 msgstr ""
 
-#: ../src/settings_pages/toolbar_and_menus_page.cpp:45
+#: ../src/settings_pages/toolbar_and_menus_page.cpp:46
 msgctxt "Settings|"
 msgid "Small"
 msgstr ""
 
-#: ../src/settings_pages/toolbar_and_menus_page.cpp:45
+#: ../src/settings_pages/toolbar_and_menus_page.cpp:46
 msgctxt "Settings|"
 msgid "Large"
 msgstr ""
 
-#: ../src/settings_pages/toolbar_and_menus_page.cpp:47
+#: ../src/settings_pages/toolbar_and_menus_page.cpp:48
 msgctxt "Settings|"
 msgid "Icon style:"
 msgstr ""
 
-#: ../src/settings_pages/toolbar_and_menus_page.cpp:48
+#: ../src/settings_pages/toolbar_and_menus_page.cpp:49
 msgctxt "Settings|"
 msgid "Fluent"
 msgstr ""
 
-#: ../src/settings_pages/toolbar_and_menus_page.cpp:48
+#: ../src/settings_pages/toolbar_and_menus_page.cpp:49
 msgctxt "Settings|"
 msgid "Filled"
 msgstr ""
 
-#: ../src/settings_pages/toolbar_and_menus_page.cpp:48
+#: ../src/settings_pages/toolbar_and_menus_page.cpp:49
 msgctxt "Settings|"
 msgid "Standard"
 msgstr ""
 
-#: ../src/settings_pages/toolbar_and_menus_page.cpp:49
+#: ../src/settings_pages/toolbar_and_menus_page.cpp:50
 msgctxt "Settings|"
 msgid "Color:"
 msgstr ""
 
-#: ../src/settings_pages/toolbar_and_menus_page.cpp:50
+#: ../src/settings_pages/toolbar_and_menus_page.cpp:51
 msgctxt "Settings|"
 msgid "The whole icon"
 msgstr ""
 
-#: ../src/settings_pages/toolbar_and_menus_page.cpp:50
+#: ../src/settings_pages/toolbar_and_menus_page.cpp:51
 msgctxt "Settings|"
 msgid "A part of it"
 msgstr ""
 
-#: ../src/settings_pages/toolbar_and_menus_page.cpp:51
+#: ../src/settings_pages/toolbar_and_menus_page.cpp:52
 msgctxt "Settings|"
 msgid "Which color:"
 msgstr ""
 
-#: ../src/settings_pages/toolbar_and_menus_page.cpp:52
+#: ../src/settings_pages/toolbar_and_menus_page.cpp:53
 msgctxt "Settings|"
 msgid "Red"
 msgstr ""
 
-#: ../src/settings_pages/toolbar_and_menus_page.cpp:52
+#: ../src/settings_pages/toolbar_and_menus_page.cpp:53
 msgctxt "Settings|"
 msgid "Green"
 msgstr ""
 
-#: ../src/settings_pages/toolbar_and_menus_page.cpp:53
+#: ../src/settings_pages/toolbar_and_menus_page.cpp:54
 msgctxt "Settings|"
 msgid "Blue"
 msgstr ""
 
-#: ../src/settings_pages/toolbar_and_menus_page.cpp:53
+#: ../src/settings_pages/toolbar_and_menus_page.cpp:54
 msgctxt "Settings|"
 msgid "Purple"
 msgstr ""
 
-#: ../src/settings_pages/toolbar_and_menus_page.cpp:53
+#: ../src/settings_pages/toolbar_and_menus_page.cpp:54
 msgctxt "Settings|"
 msgid "Cyan"
 msgstr ""
 
-#: ../src/settings_pages/toolbar_and_menus_page.cpp:54
+#: ../src/settings_pages/toolbar_and_menus_page.cpp:55
 msgctxt "Settings|"
 msgid "Olive"
 msgstr ""
 
-#: ../src/settings_pages/toolbar_and_menus_page.cpp:54
+#: ../src/settings_pages/toolbar_and_menus_page.cpp:55
 msgctxt "Settings|"
 msgid "Yellow"
 msgstr ""
 
-#: ../src/settings_pages/toolbar_and_menus_page.cpp:55
+#: ../src/settings_pages/toolbar_and_menus_page.cpp:56
 msgctxt "Settings|"
 msgid "The desktop's accent color"
 msgstr ""
 
-#: ../src/settings_pages/toolbar_and_menus_page.cpp:56
+#: ../src/settings_pages/toolbar_and_menus_page.cpp:57
 msgctxt "Settings|"
 msgid "Color..."
 msgstr ""
 
-#: ../src/settings_pages/toolbar_and_menus_page.cpp:57
+#: ../src/settings_pages/toolbar_and_menus_page.cpp:58
 msgctxt "Settings|"
 msgid "Menu bar"
 msgstr ""
 
-#: ../src/settings_pages/toolbar_and_menus_page.cpp:58
+#: ../src/settings_pages/toolbar_and_menus_page.cpp:59
 msgctxt "Settings|"
 msgid "Show the menu bar"
 msgstr ""
 
-#: ../src/settings_pages/toolbar_and_menus_page.cpp:59
+#: ../src/settings_pages/toolbar_and_menus_page.cpp:60
 msgctxt "Settings|"
 msgid "Show the buttons for a new tab, the list of tabs and closing the tab"
 msgstr ""
 
-#: ../src/settings_pages/toolbar_and_menus_page.cpp:60
+#: ../src/settings_pages/toolbar_and_menus_page.cpp:61
 msgctxt "Settings|"
 msgid "Status bar"
 msgstr ""
 
-#: ../src/settings_pages/toolbar_and_menus_page.cpp:61
+#: ../src/settings_pages/toolbar_and_menus_page.cpp:62
 msgctxt "Settings|"
 msgid "Show the status bar"
 msgstr ""
 
-#: ../src/settings_pages/toolbar_and_menus_page.cpp:64
+#: ../src/settings_pages/toolbar_and_menus_page.cpp:65
 msgctxt "Settings|"
 msgid "Title bar"
 msgstr ""
 
-#: ../src/settings_pages/toolbar_and_menus_page.cpp:65
+#: ../src/settings_pages/toolbar_and_menus_page.cpp:66
 msgctxt "Settings|"
 msgid "Only the file name"
 msgstr ""
 
-#: ../src/settings_pages/toolbar_and_menus_page.cpp:66
+#: ../src/settings_pages/toolbar_and_menus_page.cpp:67
 msgctxt "Settings|"
 msgid "Side panels that open again at the next start"
 msgstr ""
 
-#: ../src/settings_pages/toolbar_and_menus_page.cpp:67
+#: ../src/settings_pages/toolbar_and_menus_page.cpp:68
 msgctxt "Settings|"
 msgid "Project Panels"
 msgstr ""
 
-#: ../src/settings_pages/toolbar_and_menus_page.cpp:67
+#: ../src/settings_pages/toolbar_and_menus_page.cpp:68
 msgctxt "Settings|"
 msgid "Folder as Workspace"
 msgstr ""
 
-#: ../src/settings_pages/toolbar_and_menus_page.cpp:68
+#: ../src/settings_pages/toolbar_and_menus_page.cpp:69
 msgctxt "Settings|"
 msgid "Document Map"
 msgstr ""
 
-#: ../src/settings_pages/toolbar_and_menus_page.cpp:68
+#: ../src/settings_pages/toolbar_and_menus_page.cpp:69
 msgctxt "Settings|"
 msgid "Document List"
 msgstr ""
 
-#: ../src/settings_pages/toolbar_and_menus_page.cpp:69
+#: ../src/settings_pages/toolbar_and_menus_page.cpp:70
 msgctxt "Settings|"
 msgid "Function List"
 msgstr ""
 
-#: ../src/settings_pages/toolbar_and_menus_page.cpp:69
+#: ../src/settings_pages/toolbar_and_menus_page.cpp:70
 msgctxt "Settings|"
 msgid "Character Panel"
 msgstr ""
 
-#: ../src/settings_pages/toolbar_and_menus_page.cpp:70
+#: ../src/settings_pages/toolbar_and_menus_page.cpp:71
 msgctxt "Settings|"
 msgid "Clipboard History"
 msgstr ""
 
-#: ../src/settings_pages/toolbar_and_menus_page.cpp:70
+#: ../src/settings_pages/toolbar_and_menus_page.cpp:71
 msgctxt "Settings|"
 msgid "Panels of plugins"
 msgstr ""
 
-#: ../src/settings_pages/toolbar_and_menus_page.cpp:72
+#: ../src/settings_pages/toolbar_and_menus_page.cpp:73
 msgctxt "Settings|"
 msgid "System tray"
 msgstr ""
 
-#: ../src/settings_pages/toolbar_and_menus_page.cpp:73
+#: ../src/settings_pages/toolbar_and_menus_page.cpp:74
 msgctxt "Settings|"
 msgid "Nothing"
 msgstr ""
 
-#: ../src/settings_pages/toolbar_and_menus_page.cpp:73
+#: ../src/settings_pages/toolbar_and_menus_page.cpp:74
 msgctxt "Settings|"
 msgid "Minimize to it"
 msgstr ""
 
-#: ../src/settings_pages/toolbar_and_menus_page.cpp:73
+#: ../src/settings_pages/toolbar_and_menus_page.cpp:74
 msgctxt "Settings|"
 msgid "Close to it"
 msgstr ""
 
-#: ../src/settings_pages/toolbar_and_menus_page.cpp:75
+#: ../src/settings_pages/toolbar_and_menus_page.cpp:76
 msgctxt "Settings|"
 msgid "Sounds"
 msgstr ""
 
-#: ../src/settings_pages/toolbar_and_menus_page.cpp:76
+#: ../src/settings_pages/toolbar_and_menus_page.cpp:77
 msgctxt "Settings|"
 msgid "Mute all sounds"
 msgstr ""
@@ -4586,27 +4681,27 @@ msgctxt "Settings|"
 msgid "Keep the settings in another folder"
 msgstr ""
 
-#: ../src/settings_pages/languages_page.cpp:47
+#: ../src/settings_pages/languages_page.cpp:48
 msgctxt "Settings|"
 msgid "Languages"
 msgstr ""
 
-#: ../src/settings_pages/languages_page.cpp:57
+#: ../src/settings_pages/languages_page.cpp:58
 msgctxt "Settings|"
 msgid "The Language menu shows"
 msgstr ""
 
-#: ../src/settings_pages/languages_page.cpp:61
+#: ../src/settings_pages/languages_page.cpp:62
 msgctxt "Settings|"
 msgid "All"
 msgstr ""
 
-#: ../src/settings_pages/languages_page.cpp:69
+#: ../src/settings_pages/languages_page.cpp:70
 msgctxt "Settings|"
 msgid "Compact: a submenu for each letter"
 msgstr ""
 
-#: ../src/settings_pages/languages_page.cpp:73
+#: ../src/settings_pages/languages_page.cpp:74
 msgctxt "Settings|"
 msgid "Backslash is an escape character"
 msgstr ""
@@ -4837,6 +4932,12 @@ msgstr ""
 #: ../src/settings_pages/appearance_pages.cpp:41
 msgctxt "Settings|"
 msgid "Text area"
+msgstr ""
+
+#: ../src/settings_pages/themes_part.cpp:158
+#, qt-format
+msgctxt "Settings|"
+msgid "Your own themes that OK or Apply replaces by those in the file: %1."
 msgstr ""
 
 #: ../src/documents/languages.cpp:101
@@ -5329,32 +5430,32 @@ msgctxt "StatusBar|"
 msgid "Zig source file"
 msgstr ""
 
-#: ../src/documents/status_bar_menu.cpp:49
+#: ../src/documents/status_bar_menu.cpp:50
 msgctxt "StatusBar|"
 msgid "Text type"
 msgstr ""
 
-#: ../src/documents/status_bar_menu.cpp:50
+#: ../src/documents/status_bar_menu.cpp:51
 msgctxt "StatusBar|"
 msgid "Length"
 msgstr ""
 
-#: ../src/documents/status_bar_menu.cpp:51
+#: ../src/documents/status_bar_menu.cpp:52
 msgctxt "StatusBar|"
 msgid "Position"
 msgstr ""
 
-#: ../src/documents/status_bar_menu.cpp:52
+#: ../src/documents/status_bar_menu.cpp:53
 msgctxt "StatusBar|"
 msgid "Line endings"
 msgstr ""
 
-#: ../src/documents/status_bar_menu.cpp:53
+#: ../src/documents/status_bar_menu.cpp:54
 msgctxt "StatusBar|"
 msgid "Encoding"
 msgstr ""
 
-#: ../src/documents/status_bar_menu.cpp:54
+#: ../src/documents/status_bar_menu.cpp:55
 msgctxt "StatusBar|"
 msgid "Edit mode"
 msgstr ""
@@ -9945,97 +10046,97 @@ msgctxt "chrono_text::CThemeEditor|"
 msgid "%1 (in use now)"
 msgstr ""
 
-#: ../src/settings_pages/colors_page.cpp:202
+#: ../src/settings_pages/colors_page.cpp:220
 msgctxt "chrono_text::ColorsPage|"
 msgid "Theme in light mode"
 msgstr ""
 
-#: ../src/settings_pages/colors_page.cpp:203
+#: ../src/settings_pages/colors_page.cpp:221
 msgctxt "chrono_text::ColorsPage|"
 msgid "Theme in dark mode"
 msgstr ""
 
-#: ../src/documents/column_editor.cpp:65
+#: ../src/documents/column_editor.cpp:88
 msgctxt "chrono_text::ColumnEditor|"
 msgid "&Text to Insert"
 msgstr ""
 
-#: ../src/documents/column_editor.cpp:66
+#: ../src/documents/column_editor.cpp:89
 msgctxt "chrono_text::ColumnEditor|"
 msgid "&Number to Insert"
 msgstr ""
 
-#: ../src/documents/column_editor.cpp:72
+#: ../src/documents/column_editor.cpp:95
 msgctxt "chrono_text::ColumnEditor|"
 msgid "Format"
 msgstr ""
 
-#: ../src/documents/column_editor.cpp:76
+#: ../src/documents/column_editor.cpp:99
 msgctxt "chrono_text::ColumnEditor|"
 msgid "Column / Multi-Selection Editor"
 msgstr ""
 
-#: ../src/documents/column_editor.cpp:86
+#: ../src/documents/column_editor.cpp:109
 msgctxt "chrono_text::ColumnEditor|"
 msgid "None"
 msgstr ""
 
-#: ../src/documents/column_editor.cpp:86
+#: ../src/documents/column_editor.cpp:109
 msgctxt "chrono_text::ColumnEditor|"
 msgid "Zeros"
 msgstr ""
 
-#: ../src/documents/column_editor.cpp:86
+#: ../src/documents/column_editor.cpp:109
 msgctxt "chrono_text::ColumnEditor|"
 msgid "Spaces"
 msgstr ""
 
-#: ../src/documents/column_editor.cpp:94
+#: ../src/documents/column_editor.cpp:117
 msgctxt "chrono_text::ColumnEditor|"
 msgid "&Dec"
 msgstr ""
 
-#: ../src/documents/column_editor.cpp:94
+#: ../src/documents/column_editor.cpp:117
 msgctxt "chrono_text::ColumnEditor|"
 msgid "&Hex"
 msgstr ""
 
-#: ../src/documents/column_editor.cpp:94
+#: ../src/documents/column_editor.cpp:117
 msgctxt "chrono_text::ColumnEditor|"
 msgid "&Oct"
 msgstr ""
 
-#: ../src/documents/column_editor.cpp:94
+#: ../src/documents/column_editor.cpp:117
 msgctxt "chrono_text::ColumnEditor|"
 msgid "&Bin"
 msgstr ""
 
-#: ../src/documents/column_editor.cpp:111
+#: ../src/documents/column_editor.cpp:134
 msgctxt "chrono_text::ColumnEditor|"
 msgid "&Initial number:"
 msgstr ""
 
-#: ../src/documents/column_editor.cpp:112
+#: ../src/documents/column_editor.cpp:135
 msgctxt "chrono_text::ColumnEditor|"
 msgid "Increase b&y:"
 msgstr ""
 
-#: ../src/documents/column_editor.cpp:113
+#: ../src/documents/column_editor.cpp:136
 msgctxt "chrono_text::ColumnEditor|"
 msgid "&Repeat:"
 msgstr ""
 
-#: ../src/documents/column_editor.cpp:114
+#: ../src/documents/column_editor.cpp:137
 msgctxt "chrono_text::ColumnEditor|"
 msgid "&Leading:"
 msgstr ""
 
-#: ../src/documents/column_editor.cpp:118
+#: ../src/documents/column_editor.cpp:141
 msgctxt "chrono_text::ColumnEditor|"
 msgid "OK"
 msgstr ""
 
-#: ../src/documents/column_editor.cpp:119
+#: ../src/documents/column_editor.cpp:142
 msgctxt "chrono_text::ColumnEditor|"
 msgid "Cancel"
 msgstr ""
@@ -10279,267 +10380,267 @@ msgid ""
 "Keep this file in editor?"
 msgstr ""
 
-#: ../src/search/find_window.cpp:130
+#: ../src/search/find_window.cpp:131
 msgctxt "chrono_text::FindWindow|"
 msgid "Find"
 msgstr ""
 
-#: ../src/search/find_window.cpp:131
+#: ../src/search/find_window.cpp:132
 msgctxt "chrono_text::FindWindow|"
 msgid "Replace"
 msgstr ""
 
-#: ../src/search/find_window.cpp:179
+#: ../src/search/find_window.cpp:170
 msgctxt "chrono_text::FindWindow|"
 msgid "Fi&nd what:"
 msgstr ""
 
-#: ../src/search/find_window.cpp:180
+#: ../src/search/find_window.cpp:171
 msgctxt "chrono_text::FindWindow|"
 msgid "Rep&lace with:"
 msgstr ""
 
-#: ../src/search/find_window.cpp:194
+#: ../src/search/find_window.cpp:185
 msgctxt "chrono_text::FindWindow|"
 msgid "Swap the two texts"
 msgstr ""
 
-#: ../src/search/find_window.cpp:200
+#: ../src/search/find_window.cpp:191
 msgctxt "chrono_text::FindWindow|"
 msgid "Copy from Find to Replace"
 msgstr ""
 
-#: ../src/search/find_window.cpp:201
+#: ../src/search/find_window.cpp:192
 msgctxt "chrono_text::FindWindow|"
 msgid "Copy from Replace to Find"
 msgstr ""
 
-#: ../src/search/find_window.cpp:222
+#: ../src/search/find_window.cpp:213
 msgctxt "chrono_text::FindWindow|"
 msgid "In select&ion"
 msgstr ""
 
-#: ../src/search/find_window.cpp:223
+#: ../src/search/find_window.cpp:214
 msgctxt "chrono_text::FindWindow|"
 msgid "Back&ward direction"
 msgstr ""
 
-#: ../src/search/find_window.cpp:224
+#: ../src/search/find_window.cpp:215
 msgctxt "chrono_text::FindWindow|"
 msgid "Match whole w&ord only"
 msgstr ""
 
-#: ../src/search/find_window.cpp:225
+#: ../src/search/find_window.cpp:216
 msgctxt "chrono_text::FindWindow|"
 msgid "Match &case"
 msgstr ""
 
-#: ../src/search/find_window.cpp:226
+#: ../src/search/find_window.cpp:217
 msgctxt "chrono_text::FindWindow|"
 msgid "Wrap aro&und"
 msgstr ""
 
-#: ../src/search/find_window.cpp:246
+#: ../src/search/find_window.cpp:237
 msgctxt "chrono_text::FindWindow|"
 msgid "Search mode"
 msgstr ""
 
-#: ../src/search/find_window.cpp:248
+#: ../src/search/find_window.cpp:239
 msgctxt "chrono_text::FindWindow|"
 msgid "Nor&mal"
 msgstr ""
 
-#: ../src/search/find_window.cpp:249
+#: ../src/search/find_window.cpp:240
 msgctxt "chrono_text::FindWindow|"
 msgid "E&xtended (\\n, \\r, \\t, \\0, \\x...)"
 msgstr ""
 
-#: ../src/search/find_window.cpp:250
+#: ../src/search/find_window.cpp:241
 msgctxt "chrono_text::FindWindow|"
 msgid "Re&gular expression"
 msgstr ""
 
-#: ../src/search/find_window.cpp:258
+#: ../src/search/find_window.cpp:249
 msgctxt "chrono_text::FindWindow|"
 msgid "&. matches newline"
 msgstr ""
 
-#: ../src/search/find_window.cpp:274
+#: ../src/search/find_window.cpp:265
 msgctxt "chrono_text::FindWindow|"
 msgid "Trans&parency"
 msgstr ""
 
-#: ../src/search/find_window.cpp:275
+#: ../src/search/find_window.cpp:266
 msgctxt "chrono_text::FindWindow|"
 msgid "On lo&sing focus"
 msgstr ""
 
-#: ../src/search/find_window.cpp:276
+#: ../src/search/find_window.cpp:267
 msgctxt "chrono_text::FindWindow|"
 msgid "Alwa&ys"
 msgstr ""
 
-#: ../src/search/find_window.cpp:277
+#: ../src/search/find_window.cpp:268
 msgctxt "chrono_text::FindWindow|"
 msgid "Opacity"
 msgstr ""
 
-#: ../src/search/find_window.cpp:291
+#: ../src/search/find_window.cpp:282
 msgctxt "chrono_text::FindWindow|"
 msgid "&Find Next"
 msgstr ""
 
-#: ../src/search/find_window.cpp:293
+#: ../src/search/find_window.cpp:284
 msgctxt "chrono_text::FindWindow|"
 msgid "Coun&t"
 msgstr ""
 
-#: ../src/search/find_window.cpp:295
+#: ../src/search/find_window.cpp:286
 msgctxt "chrono_text::FindWindow|"
 msgid "Find &All in Current Document"
 msgstr ""
 
-#: ../src/search/find_window.cpp:296
+#: ../src/search/find_window.cpp:287
 msgctxt "chrono_text::FindWindow|"
 msgid "Find All in All Opene&d Documents"
 msgstr ""
 
-#: ../src/search/find_window.cpp:297
+#: ../src/search/find_window.cpp:288
 msgctxt "chrono_text::FindWindow|"
 msgid "Clos&e"
 msgstr ""
 
-#: ../src/search/find_window.cpp:302
+#: ../src/search/find_window.cpp:293
 msgctxt "chrono_text::FindWindow|"
 msgid "&Replace"
 msgstr ""
 
-#: ../src/search/find_window.cpp:303
+#: ../src/search/find_window.cpp:294
 msgctxt "chrono_text::FindWindow|"
 msgid "Replace &All"
 msgstr ""
 
-#: ../src/search/find_window.cpp:304
+#: ../src/search/find_window.cpp:295
 msgctxt "chrono_text::FindWindow|"
 msgid "Replace All in All Opene&d Documents"
 msgstr ""
 
-#: ../src/search/finder.cpp:85
+#: ../src/search/finder.cpp:86
 msgctxt "chrono_text::Finder|"
 msgid "Count: This regular expression takes too long. The search was stopped."
 msgstr ""
 
-#: ../src/search/finder.cpp:132
+#: ../src/search/finder.cpp:133
 #, qt-format
 msgctxt "chrono_text::Finder|"
 msgid "The text is too long: only the first %1 characters were kept."
 msgstr ""
 
-#: ../src/search/finder.cpp:222
+#: ../src/search/finder.cpp:244
 msgctxt "chrono_text::Finder|"
 msgid "Find Previous"
 msgstr ""
 
-#: ../src/search/finder.cpp:223
+#: ../src/search/finder.cpp:245
 msgctxt "chrono_text::Finder|"
 msgid "Searching backward isn't possible with a regular expression, because the results could be wrong."
 msgstr ""
 
-#: ../src/search/finder.cpp:239
+#: ../src/search/finder.cpp:261
 msgctxt "chrono_text::Finder|"
 msgid "Find: This regular expression takes too long. The search was stopped."
 msgstr ""
 
-#: ../src/search/finder.cpp:243
+#: ../src/search/finder.cpp:265
 #, qt-format
 msgctxt "chrono_text::Finder|"
 msgid "Find: Can't find the text \"%1\""
 msgstr ""
 
-#: ../src/search/finder.cpp:248
+#: ../src/search/finder.cpp:270
 msgctxt "chrono_text::Finder|"
 msgid "Find: Reached document beginning, first occurrence from the bottom found."
 msgstr ""
 
-#: ../src/search/finder.cpp:249
+#: ../src/search/finder.cpp:271
 msgctxt "chrono_text::Finder|"
 msgid "Find: Reached document end, first occurrence from the top found."
 msgstr ""
 
-#: ../src/search/finder.cpp:263
+#: ../src/search/finder.cpp:285
 msgctxt "chrono_text::Finder|"
 msgid "zero length match"
 msgstr ""
 
-#: ../src/search/finder.cpp:281
+#: ../src/search/finder.cpp:303
 msgctxt "chrono_text::Finder|"
 msgid "Find: Invalid regular expression"
 msgstr ""
 
-#: ../src/search/finder.cpp:314
+#: ../src/search/finder.cpp:336
 msgctxt "chrono_text::Finder|"
 msgid "Match case is on."
 msgstr ""
 
-#: ../src/search/finder.cpp:316
+#: ../src/search/finder.cpp:338
 msgctxt "chrono_text::Finder|"
 msgid "Match whole word only is on."
 msgstr ""
 
-#: ../src/search/finder.cpp:318
+#: ../src/search/finder.cpp:340
 msgctxt "chrono_text::Finder|"
 msgid "Wrap around is off."
 msgstr ""
 
-#: ../src/search/finder.cpp:321
+#: ../src/search/finder.cpp:343
 msgctxt "chrono_text::Finder|"
 msgid "This may be the reason:"
 msgstr ""
 
-#: ../src/search/finder.cpp:341
+#: ../src/search/finder.cpp:363
 msgctxt "chrono_text::Finder|"
 msgid "Count: counting..."
 msgstr ""
 
-#: ../src/search/finder.cpp:376
+#: ../src/search/finder.cpp:398
 msgctxt "chrono_text::Finder|"
 msgid "Count: 1 match in selected text"
 msgstr ""
 
-#: ../src/search/finder.cpp:376
+#: ../src/search/finder.cpp:398
 #, qt-format
 msgctxt "chrono_text::Finder|"
 msgid "Count: %1 matches in selected text"
 msgstr ""
 
-#: ../src/search/finder.cpp:379
+#: ../src/search/finder.cpp:401
 msgctxt "chrono_text::Finder|"
 msgid "Count: 1 match in entire file"
 msgstr ""
 
-#: ../src/search/finder.cpp:379
+#: ../src/search/finder.cpp:401
 #, qt-format
 msgctxt "chrono_text::Finder|"
 msgid "Count: %1 matches in entire file"
 msgstr ""
 
-#: ../src/search/finder.cpp:382
+#: ../src/search/finder.cpp:404
 msgctxt "chrono_text::Finder|"
 msgid "Count: 1 match from caret to end-of-file"
 msgstr ""
 
-#: ../src/search/finder.cpp:382
+#: ../src/search/finder.cpp:404
 #, qt-format
 msgctxt "chrono_text::Finder|"
 msgid "Count: %1 matches from caret to end-of-file"
 msgstr ""
 
-#: ../src/search/finder.cpp:385
+#: ../src/search/finder.cpp:407
 msgctxt "chrono_text::Finder|"
 msgid "Count: 1 match from start-of-file to caret"
 msgstr ""
 
-#: ../src/search/finder.cpp:385
+#: ../src/search/finder.cpp:407
 #, qt-format
 msgctxt "chrono_text::Finder|"
 msgid "Count: %1 matches from start-of-file to caret"
@@ -10673,72 +10774,72 @@ msgctxt "chrono_text::Finder|"
 msgid "Replace in Opened Files: %1 occurrences were replaced"
 msgstr ""
 
-#: ../src/keyboard_commands.cpp:135
+#: ../src/keyboard_commands.cpp:136
 msgctxt "chrono_text::KeyboardCommands|"
 msgid "Search settings"
 msgstr ""
 
-#: ../src/keyboard_commands.cpp:136
+#: ../src/keyboard_commands.cpp:137
 msgctxt "chrono_text::KeyboardCommands|"
 msgid "Previous section"
 msgstr ""
 
-#: ../src/keyboard_commands.cpp:137
+#: ../src/keyboard_commands.cpp:138
 msgctxt "chrono_text::KeyboardCommands|"
 msgid "Next section"
 msgstr ""
 
-#: ../src/keyboard_commands.cpp:205
+#: ../src/keyboard_commands.cpp:208
 msgctxt "chrono_text::KeyboardCommands|"
 msgid "Settings window"
 msgstr ""
 
-#: ../src/keyboard_commands.cpp:205 ../src/keyboard_commands.cpp:226
+#: ../src/keyboard_commands.cpp:208 ../src/keyboard_commands.cpp:229
 msgctxt "chrono_text::KeyboardCommands|"
 msgid "Settings"
 msgstr ""
 
-#: ../src/keyboard_commands.cpp:210 ../src/keyboard_commands.cpp:309
+#: ../src/keyboard_commands.cpp:213 ../src/keyboard_commands.cpp:312
 msgctxt "chrono_text::KeyboardCommands|"
 msgid "Custom"
 msgstr ""
 
-#: ../src/keyboard_commands.cpp:215 ../src/keyboard_commands.cpp:228
+#: ../src/keyboard_commands.cpp:218 ../src/keyboard_commands.cpp:231
 msgctxt "chrono_text::KeyboardCommands|"
 msgid "Other"
 msgstr ""
 
-#: ../src/keyboard_commands.cpp:215
+#: ../src/keyboard_commands.cpp:218
 msgctxt "chrono_text::KeyboardCommands|"
 msgid "User-interface scaling"
 msgstr ""
 
-#: ../src/keyboard_commands.cpp:216
+#: ../src/keyboard_commands.cpp:219
 msgctxt "chrono_text::KeyboardCommands|"
 msgid "Text area"
 msgstr ""
 
-#: ../src/keyboard_commands.cpp:226
+#: ../src/keyboard_commands.cpp:229
 msgctxt "chrono_text::KeyboardCommands|"
 msgid "Settings menu"
 msgstr ""
 
-#: ../src/keyboard_commands.cpp:309
+#: ../src/keyboard_commands.cpp:312
 msgctxt "chrono_text::KeyboardCommands|"
 msgid "Add Shortcut"
 msgstr ""
 
-#: ../src/keyboard_commands.cpp:309
+#: ../src/keyboard_commands.cpp:312
 msgctxt "chrono_text::KeyboardCommands|"
 msgid "Custom text"
 msgstr ""
 
-#: ../src/keyboard_commands.cpp:309
+#: ../src/keyboard_commands.cpp:312
 msgctxt "chrono_text::KeyboardCommands|"
 msgid "Change this text"
 msgstr ""
 
-#: ../src/keyboard_commands.cpp:309
+#: ../src/keyboard_commands.cpp:312
 msgctxt "chrono_text::KeyboardCommands|"
 msgid "Delete this text"
 msgstr ""
@@ -10784,12 +10885,41 @@ msgctxt "chrono_text::LanguageFields|"
 msgid "\"%1\" is also your own extension for %2. It counts for %3, where you added it last."
 msgstr ""
 
-#: ../src/settings_pages/languages_page.cpp:130
+#: ../src/settings_pages/languages_page.cpp:141
 msgctxt "chrono_text::LanguagesPage|"
 msgid "Restore the default values on this page? Your own keywords and extensions of all languages go too."
 msgstr ""
 
-#: ../src/preferences.cpp:221
+#: ../src/preferences.cpp:140
+msgctxt "chrono_text::Preferences|"
+msgid "Imported settings"
+msgstr ""
+
+#: ../src/preferences.cpp:141
+msgctxt "chrono_text::Preferences|"
+msgid "You imported settings that are not saved yet. Save them before the Theme Editor opens?"
+msgstr ""
+
+#: ../src/preferences.cpp:142
+msgctxt "chrono_text::Preferences|"
+msgid "Save"
+msgstr ""
+
+#: ../src/preferences.cpp:162
+msgctxt "chrono_text::Preferences|"
+msgid "Import Settings"
+msgstr ""
+
+#: ../src/preferences.cpp:163
+#, qt-format
+msgctxt "chrono_text::Preferences|"
+msgid ""
+"These theme files can't be written. The themes are still shown, but not saved.\n"
+"\n"
+"%1"
+msgstr ""
+
+#: ../src/preferences.cpp:321
 msgctxt "chrono_text::Preferences|"
 msgid "Every setting will be deleted, your keyboard shortcuts, custom texts, own keywords and extensions, and your changes to the themes that come with the program included. Your files, unsaved texts and your own themes are kept. A factory reset cannot be undone."
 msgstr ""

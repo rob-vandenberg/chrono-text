@@ -40,9 +40,10 @@
 #include <QToolButton>
 
 // --- Version ------------------------------------------------------------
-// find_window.cpp 0.1.57
+// find_window.cpp 0.1.66
 
 // --- Version history ----------------------------------------------------
+// v0.1.66: Import and Export
 // v0.1.57: Replacing without a question or without going on, expressions backward, and how much is remembered
 // v0.1.50: Regular expressions
 // v0.1.49: The controls of Replace
@@ -134,18 +135,8 @@ FindWindow::FindWindow(const SearchOptions &options, const WindowTransparency &t
 
     setText(options.text);
     m_replacement->setText(options.replacement);
-    m_backward->setChecked(options.isBackward);
-    m_wholeWord->setChecked(options.isWholeWord);
-    m_matchCase->setChecked(options.matchesCase);
-    m_wrap->setChecked(options.wrapsAround);
-    m_modes->button(static_cast<int>(options.mode))->setChecked(true);
-    m_dotMatchesNewline->setChecked(options.dotMatchesNewline);
-    showMode();
-    m_transparency->setChecked(transparency.isOn);
-    (transparency.isAlways ? m_always : m_onLosingFocus)->setChecked(true);
-    m_opacity->setValue(transparency.opacity);
+    showChoices(options, transparency);
     showChosen();
-    showOpacity();
 
     connect(m_tabs, &QTabBar::currentChanged, this, &FindWindow::showChosen);
     for (const HistoryField *field : {m_text, m_replacement}) {
@@ -312,6 +303,21 @@ void FindWindow::addButtons(QGridLayout *grid)
         for (QWidget *widget : each)
             keepPlace(widget);
     }
+}
+
+void FindWindow::showChoices(const SearchOptions &options, const WindowTransparency &transparency)
+{
+    m_backward->setChecked(options.isBackward);
+    m_wholeWord->setChecked(options.isWholeWord);
+    m_matchCase->setChecked(options.matchesCase);
+    m_wrap->setChecked(options.wrapsAround);
+    m_modes->button(static_cast<int>(options.mode))->setChecked(true);
+    m_dotMatchesNewline->setChecked(options.dotMatchesNewline);
+    showMode();
+    m_transparency->setChecked(transparency.isOn);
+    (transparency.isAlways ? m_always : m_onLosingFocus)->setChecked(true);
+    m_opacity->setValue(transparency.opacity);
+    showOpacity();
 }
 
 SearchOptions FindWindow::options() const

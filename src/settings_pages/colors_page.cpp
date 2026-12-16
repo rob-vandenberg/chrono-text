@@ -28,9 +28,10 @@
 #include <QVBoxLayout>
 
 // --- Version ------------------------------------------------------------
-// colors_page.cpp 0.1.62
+// colors_page.cpp 0.1.66
 
 // --- Version history ----------------------------------------------------
+// v0.1.66: Import and Export
 // v0.1.62: A theme that gets another name
 // v0.1.61: The lists follow the themes there are
 // v0.1.60: Says that the Theme Editor is open
@@ -115,7 +116,7 @@ ColorsPage::ColorsPage(TextStyler &styler, QSettings &settings)
     });
     // The Theme Editor made, imported, renamed or deleted one.
     connect(&m_styler, &TextStyler::themesChanged, this, [this] {
-        const QStringList names = text_themes::names();
+        const QStringList names = m_styler.themeNames();
         if (!names.contains(m_saved.light))
             m_saved.light = text_themes::lightDefault;
         if (!names.contains(m_saved.dark))
@@ -131,7 +132,7 @@ void ColorsPage::fillLists()
     for (const auto &[list, theme] : {std::pair(m_light, chosen.light), std::pair(m_dark, chosen.dark)}) {
         const QSignalBlocker quiet(list);
         list->clear();
-        for (const QString &name : text_themes::names())
+        for (const QString &name : m_styler.themeNames())
             list->addItem(text_themes::shownName(name), name);
         list->setCurrentIndex(list->findData(theme));
     }
@@ -154,6 +155,23 @@ void ColorsPage::save()
 void ColorsPage::revert()
 {
     use(m_saved, m_savedSelection);
+}
+
+void ColorsPage::write(QSettings &settings) const
+{
+    settings.setValue(lightKey, m_styler.modeThemes().light);
+    settings.setValue(darkKey, m_styler.modeThemes().dark);
+    keepSelectionColor(settings, m_styler.look());
+}
+
+void ColorsPage::load(const QSettings &settings)
+{
+    const QStringList names = m_styler.themeNames();  // with those of an import that is not saved yet
+    const auto kept = [&](const QString &key, const QString &byDefault) {
+        const QString name = settings.value(key, byDefault).toString();
+        return names.contains(name) ? name : byDefault;
+    };
+    use({kept(lightKey, text_themes::lightDefault), kept(darkKey, text_themes::darkDefault)}, keptTextLook(&settings).hasOwnSelectionColor);
 }
 
 void ColorsPage::restoreDefaults()

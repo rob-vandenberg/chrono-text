@@ -37,9 +37,10 @@ class QSettings;
 class ScintillaEditBase;
 
 // --- Version ------------------------------------------------------------
-// finder.h 0.1.57
+// finder.h 0.1.66
 
 // --- Version history ----------------------------------------------------
+// v0.1.66: Import and Export
 // v0.1.57: Replacing without a question or without going on, expressions backward, and how much is remembered
 // v0.1.50: Regular expressions
 // v0.1.49: Replacing
@@ -77,6 +78,10 @@ public:
     void setSettings(const FindSettings &settings);
     // They count for good: what the lists no longer show is forgotten.
     void keepSettings();
+    // Puts other choices of the window in use, but not its texts; nothing is kept.
+    void showChoices(const SearchOptions &options, const WindowTransparency &transparency);
+    const SearchOptions &options() const { return m_options; }
+    WindowTransparency transparency() const;
     // How the numbers it shows are written.
     void setLocalization(const CLocalization &localization) { m_localization = localization; }
 
@@ -131,6 +136,7 @@ private:
     MatchCounter *m_counter;
     MatchBackground *m_background;
     SearchOptions m_options;
+    std::optional<WindowTransparency> m_transparency;  // shown by showChoices(); else the kept one counts
     FindSettings m_findSettings;
     FindSettings m_keptSettings;
     Asker m_asker = askWithMessageBox;

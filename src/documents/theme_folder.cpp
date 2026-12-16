@@ -27,9 +27,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// theme_folder.cpp 0.1.62
+// theme_folder.cpp 0.1.66
 
 // --- Version history ----------------------------------------------------
+// v0.1.66: The theme in a text
 // v0.1.62: A theme that gets another name
 // v0.1.61: Initial release
 
@@ -86,6 +87,15 @@ QString freeName(const QString &name)
     return QStringLiteral("%1 %2").arg(name).arg(number);
 }
 
+std::optional<TextTheme> themeIn(const QByteArray &text)
+{
+    if (text.size() > largestFile)
+        return std::nullopt;
+    // The elements as they are written: a file in two bytes per character can't be changed later.
+    const std::optional<TextTheme> theme = text.contains("<WordsStyle") || text.contains("<WidgetStyle") ? text_themes::parse(text) : std::nullopt;
+    return theme && hasStyles(*theme) ? theme : std::nullopt;
+}
+
 ThemeFile read(const QString &path)
 {
     QFile file(path);
@@ -96,9 +106,7 @@ ThemeFile read(const QString &path)
     const QByteArray text = file.read(largestFile);
     if (file.error() != QFileDevice::NoError)
         return {FileProblem::Unreadable, {}};
-    // The elements as they are written: a file in two bytes per character can't be changed later.
-    const std::optional<TextTheme> theme = text.contains("<WordsStyle") || text.contains("<WidgetStyle") ? text_themes::parse(text) : std::nullopt;
-    if (!theme || !hasStyles(*theme))
+    if (!themeIn(text))
         return {FileProblem::NoTheme, {}};
     return {FileProblem::None, text};
 }

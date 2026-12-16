@@ -17,15 +17,18 @@
 
 #pragma once
 
+#include "documents/text_theme.h"
+
 #include <QByteArray>
 #include <QString>
 
 #include <optional>
 
 // --- Version ------------------------------------------------------------
-// theme_folder.h 0.1.62
+// theme_folder.h 0.1.66
 
 // --- Version history ----------------------------------------------------
+// v0.1.66: The theme in a text
 // v0.1.62: A theme that gets another name
 // v0.1.61: Initial release
 
@@ -52,6 +55,8 @@ struct ThemeFile {
     QByteArray text;
 };
 
+// The theme in the text of a file from elsewhere; nothing when it is too large or no theme.
+std::optional<TextTheme> themeIn(const QByteArray &text);
 // The text of a file from elsewhere, when it is a theme.
 ThemeFile read(const QString &path);
 // Writes beside the old file, which the new one replaces when it is whole. Makes the folder when it isn't there.

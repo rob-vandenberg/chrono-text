@@ -17,17 +17,24 @@
 
 #include "preferences.h"
 
+#include "c_message_box.h"
+#include "documents/all_styles.h"
+#include "documents/column_editor.h"
 #include "documents/text_styler.h"
 #include "documents/text_theme.h"
 #include "keyboard_commands.h"
 #include "main_window.h"
+#include "search/finder.h"
+#include "search/search_options.h"
 #include "settings/appearance.h"
 #include "settings_pages/appearance_pages.h"
 #include "settings_pages/editing_pages.h"
 #include "settings_pages/files_pages.h"
+#include "settings_pages/kept_part.h"
 #include "settings_pages/languages_page.h"
 #include "settings_pages/printing_page.h"
 #include "settings_pages/search_page.h"
+#include "settings_pages/themes_part.h"
 #include "settings_pages/window_pages.h"
 #include "shared/program_restart/c_program_restart.h"
 #include "shared/sections_window/c_settings_window.h"
@@ -38,13 +45,18 @@
 #include <QApplication>
 #include <QEvent>
 #include <QLocale>
+#include <QPushButton>
 #include <QSettings>
 #include <QShortcut>
 
+#include <algorithm>
+#include <utility>
+
 // --- Version ------------------------------------------------------------
-// preferences.cpp 0.1.64
+// preferences.cpp 0.1.66
 
 // --- Version history ----------------------------------------------------
+// v0.1.66: Export and Import of the settings
 // v0.1.64: Delete All Settings names the own keywords and extensions
 // v0.1.60: Opens the Theme Editor
 // v0.1.58: A factory reset deletes the changes to the themes too
@@ -66,6 +78,21 @@
 
 namespace chrono_text {
 
+namespace {
+
+// The choices without the texts and what goes with one search only.
+SearchOptions choicesOf(SearchOptions options)
+{
+    const SearchOptions none;
+    options.text = none.text;
+    options.replacement = none.replacement;
+    options.isInSelection = none.isInSelection;
+    options.mayGoBackWithExpression = none.mayGoBackWithExpression;
+    return options;
+}
+
+} // namespace
+
 Preferences::Preferences(MainWindow &mainWindow, Appearance &appearance, QSettings &settings)
     : QObject(&mainWindow)
     , m_mainWindow(mainWindow)
@@ -80,6 +107,8 @@ Preferences::Preferences(MainWindow &mainWindow, Appearance &appearance, QSettin
 void Preferences::openThemeEditor()
 {
     if (m_themeEditor == nullptr) {
+        if (!settleImportedThemes())
+            return;
         TextStyler &styler = *m_mainWindow.textStyler();
         m_themeEditor = new CThemeEditor(styler, m_settings, &m_mainWindow);
         m_themeEditor->setAttribute(Qt::WA_DeleteOnClose);
@@ -96,9 +125,63 @@ void Preferences::openThemeEditor()
     m_themeEditor->activateWindow();
 }
 
+bool Preferences::closeThemeEditor()
+{
+    return m_themeEditor == nullptr || m_themeEditor->close();
+}
+
+bool Preferences::settleImportedThemes()
+{
+    const auto isWaiting = [this] {
+        return m_window != nullptr && std::any_of(m_themeParts.begin(), m_themeParts.end(), [](const CSettingsPart *part) { return part->hasChanges(); });
+    };
+    if (!isWaiting())
+        return true;
+    CMessageBox ask(CMessageBox::Question, tr("Imported settings"),
+                    tr("You imported settings that are not saved yet. Save them before the Theme Editor opens?"), CMessageBox::NoButton, m_window);
+    QPushButton *save = ask.addButton(tr("Save"), CMessageBox::AcceptRole);
+    QPushButton *cancel = ask.addButton(CMessageBox::Cancel);
+    ask.setDefaultButton(cancel);
+    ask.setEscapeButton(cancel);
+    ask.exec();
+    if (ask.clickedButton() != save)
+        return false;
+    m_window->apply();
+    return !isWaiting();
+}
+
 CThemeEditor *Preferences::themeEditor() const
 {
     return m_themeEditor;
+}
+
+void Preferences::addParts()
+{
+    // The themes come first: the choice of a theme needs them.
+    auto *themes = new ThemesPart(*m_mainWindow.textStyler(), [this](const QStringList &files) {
+        CMessageBox message(CMessageBox::Critical, tr("Import Settings"),
+                            tr("These theme files can't be written. The themes are still shown, but not saved.\n\n%1").arg(files.join(QLatin1Char('\n'))), CMessageBox::Ok, m_window);
+        message.setTextFormat(Qt::PlainText);
+        message.exec();
+    });
+    auto *allStyles = new KeptPart<AllStyles>(m_settings, {.kept = all_styles::kept, .keep = all_styles::keep,
+        .show = [styler = m_mainWindow.textStyler()](const AllStyles &styles) { styler->setAllStyles(styles); }, .shown = {}});
+    m_themeParts = {themes, allStyles};
+    m_window->addPart(themes);
+    m_window->addPart(allStyles);
+    m_window->addPart(new KeptPart<ColumnChoices>(m_settings, {.kept = keptColumnChoices, .keep = keepColumnChoices, .show = {}, .shown = {}}));
+    // The choices in the Find window, without the texts: those are the last search.
+    using FindChoices = std::pair<SearchOptions, WindowTransparency>;
+    m_window->addPart(new KeptPart<FindChoices>(m_settings, {
+        .kept = [](const QSettings *settings) { return FindChoices(choicesOf(keptSearchOptions(settings)), keptTransparency(settings)); },
+        .keep = [](QSettings &settings, const FindChoices &choices) {
+            keepSearchChoices(settings, choices.first);
+            keepTransparency(settings, choices.second);
+        },
+        .show = [finder = m_mainWindow.finder()](const FindChoices &choices) { finder->showChoices(choices.first, choices.second); },
+        .shown = [finder = m_mainWindow.finder()] { return FindChoices(choicesOf(finder->options()), finder->transparency()); },
+    }));
+    m_window->setMayImport([this] { return closeThemeEditor(); });
 }
 
 void Preferences::open()
@@ -107,6 +190,7 @@ void Preferences::open()
         constexpr QSize firstSize(840, 600);
         m_window = new CSettingsWindow(QStringLiteral("Chrono Text"), &m_settings, firstSize, &m_mainWindow);
         m_window->setAttribute(Qt::WA_DeleteOnClose);
+        addParts();
         auto *general = new CGeneralSection(*this);
         m_window->addSection(general);
         // Numbers are used everywhere, dates and times in the custom texts; the other groups change nothing yet.
@@ -175,7 +259,12 @@ void Preferences::setLanguage(const QString &code)
 
 CGeneralProgram::Theme Preferences::theme() const
 {
-    switch (m_appearance.theme()) {
+    return themeOf(m_appearance.theme());
+}
+
+CGeneralProgram::Theme Preferences::themeOf(chrono_text::Theme theme)
+{
+    switch (theme) {
     case chrono_text::Theme::Light:
         return Theme::Light;
     case chrono_text::Theme::Dark:
@@ -214,6 +303,17 @@ void Preferences::setScale(int percent)
 void Preferences::save()
 {
     m_appearance.save();
+}
+
+void Preferences::write(QSettings &settings) const
+{
+    m_appearance.write(settings);
+}
+
+CGeneralProgram::Values Preferences::read(const QSettings &settings) const
+{
+    const Appearance::Values kept = Appearance::kept(settings);
+    return {kept.language, themeOf(kept.theme), kept.scale};
 }
 
 QString Preferences::factoryResetText() const

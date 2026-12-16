@@ -18,6 +18,7 @@
 #include "shared/sections_window/c_settings_window.h"
 
 #include "shared/sections_window/c_settings_buttons.h"
+#include "shared/sections_window/c_settings_file.h"
 #include "shared/sections_window/c_window_look.h"
 
 #include "c_message_box.h"
@@ -25,16 +26,22 @@
 
 #include <QBoxLayout>
 #include <QCloseEvent>
+#include <QDate>
+#include <QFileDialog>
+#include <QFileInfo>
 #include <QKeyEvent>
 #include <QPushButton>
 #include <QScrollArea>
+#include <QSettings>
+#include <QStandardPaths>
 
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// c_settings_window.cpp 0.1.63
+// c_settings_window.cpp 0.1.66
 
 // --- Version history ----------------------------------------------------
+// v0.1.66: Import and Export
 // v0.1.63: The three buttons are those of CSettingsButtons
 // v0.1.58: The window stays open when a section could not save; Restore Defaults follows the page
 // v0.1.43: Restore Defaults is grey on a page without a setting that can be changed
@@ -49,12 +56,39 @@ namespace {
 constexpr int smallestContentWidth = 760;
 constexpr int edge = 12;
 constexpr int aboveButtons = 24;
+const QString folderKey = QStringLiteral("settings-window/last-used-folder");
+
+QString settingsFiles()
+{
+    return CSettingsWindow::tr("Settings (*.json)") + QStringLiteral(";;") + CSettingsWindow::tr("All files (*)");
+}
+
+CSettingsFileDialogs standardDialogs()
+{
+    CSettingsFileDialogs dialogs;
+    dialogs.chooseImport = [](QWidget *parent, const QString &folder) {
+        return QFileDialog::getOpenFileName(parent, CSettingsWindow::tr("Import Settings"), folder, settingsFiles(), nullptr, QFileDialog::DontUseNativeDialog);
+    };
+    dialogs.chooseExport = [](QWidget *parent, const QString &proposed) {
+        QFileDialog dialog(parent, CSettingsWindow::tr("Export Settings"), QString(), settingsFiles());
+        dialog.setOption(QFileDialog::DontUseNativeDialog);
+        dialog.setAcceptMode(QFileDialog::AcceptSave);
+        dialog.setDefaultSuffix(QStringLiteral("json"));
+        dialog.selectFile(proposed);
+        return dialog.exec() == QDialog::Accepted ? dialog.selectedFiles().value(0) : QString();
+    };
+    return dialogs;
+}
 
 } // namespace
 
 CSettingsWindow::CSettingsWindow(const QString &programName, QSettings *settings, QSize firstSize, QWidget *parent)
     : CSectionsWindow(settings, QStringLiteral("settings-window/place"), firstSize, QSize(smallestContentWidth, 0), parent)
     , m_programName(programName)
+    , m_settings(settings)
+    , m_dialogs(standardDialogs())
+    , m_import(new QPushButton)
+    , m_export(new QPushButton)
     , m_restoreDefaults(new QPushButton)
     , m_buttons(new CSettingsButtons)
 {
@@ -64,6 +98,13 @@ CSettingsWindow::CSettingsWindow(const QString &programName, QSettings *settings
     m_restoreDefaults->setObjectName(QStringLiteral("restoreDefaults"));
     pageButtons()->addWidget(m_restoreDefaults);
     rightButtons()->addWidget(m_buttons);
+    for (QPushButton *button : {m_import, m_export}) {  // together as wide as the sections
+        button->setAutoDefault(false);
+        button->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Fixed);
+        listButtons()->addWidget(button, 1);
+    }
+    connect(m_import, &QPushButton::clicked, this, &CSettingsWindow::importSettings);
+    connect(m_export, &QPushButton::clicked, this, &CSettingsWindow::exportSettings);
     connect(m_restoreDefaults, &QPushButton::clicked, this, &CSettingsWindow::restoreDefaults);
     connect(okButton(), &QPushButton::clicked, this, [this] {
         if (saved())
@@ -86,6 +127,7 @@ int CSettingsWindow::addSection(CSettingsSection *section, int parentSection)
         showApply();
         showRestoreDefaults();
     });
+    connect(section, &CSettingsSection::exportAsked, this, &CSettingsWindow::exportSettings);
     const int index = CSectionsWindow::addSection(section->title(), section, parentSection);
     connect(section, &CSettingsSection::titleChanged, this, [this, section, index] { setSectionName(index, section->title()); });
     return index;
@@ -98,7 +140,22 @@ CSettingsSection *CSettingsWindow::section(int index) const
 
 bool CSettingsWindow::hasChanges() const
 {
-    return std::any_of(m_sections.begin(), m_sections.end(), [](const CSettingsSection *section) { return section->hasChanges(); });
+    const std::vector<CSettingsPart *> parts = all();
+    return std::any_of(parts.begin(), parts.end(), [](const CSettingsPart *part) { return part->hasChanges(); });
+}
+
+void CSettingsWindow::addPart(CSettingsPart *part)
+{
+    m_parts.emplace_back(part);
+}
+
+std::vector<CSettingsPart *> CSettingsWindow::all() const
+{
+    std::vector<CSettingsPart *> parts;
+    for (const std::unique_ptr<CSettingsPart> &part : m_parts)
+        parts.push_back(part.get());
+    parts.insert(parts.end(), m_sections.begin(), m_sections.end());
+    return parts;
 }
 
 QPushButton *CSettingsWindow::restoreDefaultsButton() const
@@ -123,8 +180,8 @@ QPushButton *CSettingsWindow::cancelButton() const
 
 void CSettingsWindow::apply()
 {
-    for (CSettingsSection *section : m_sections)
-        section->save();
+    for (CSettingsPart *part : all())
+        part->save();
     showApply();
 }
 
@@ -153,6 +210,90 @@ void CSettingsWindow::restoreDefaults()
     showApply();
 }
 
+QString CSettingsWindow::lastFolder() const
+{
+    const QString kept = m_settings == nullptr ? QString() : m_settings->value(folderKey).toString();
+    return !kept.isEmpty() && QFileInfo(kept).isDir() ? kept : QStandardPaths::writableLocation(QStandardPaths::DocumentsLocation);
+}
+
+void CSettingsWindow::keepFolder(const QString &path)
+{
+    if (m_settings != nullptr)
+        m_settings->setValue(folderKey, QFileInfo(path).absolutePath());
+}
+
+void CSettingsWindow::tell(const QString &title, const QString &text)
+{
+    CMessageBox message(CMessageBox::Critical, title, text, CMessageBox::Ok, this);
+    message.setTextFormat(Qt::PlainText);
+    message.exec();
+}
+
+void CSettingsWindow::write(QSettings &settings) const
+{
+    for (const CSettingsPart *part : all())
+        part->write(settings);
+}
+
+void CSettingsWindow::exportSettings()
+{
+    const QString name = tr("%1 settings %2", "the name of a file: program and date").arg(m_programName, QDate::currentDate().toString(Qt::ISODate));
+    const QString path = m_dialogs.chooseExport(this, lastFolder() + QLatin1Char('/') + name + QStringLiteral(".json"));
+    if (path.isEmpty())
+        return;
+    keepFolder(path);
+    CPassingSettings shown;
+    write(shown.settings());
+    if (!CSettingsFile::write(path, m_programName, shown.settings()))
+        tell(tr("Export Settings"), tr("The file can't be written.\n\n%1").arg(path));
+}
+
+void CSettingsWindow::importSettings()
+{
+    const QString path = m_dialogs.chooseImport(this, lastFolder());
+    if (path.isEmpty())
+        return;
+    keepFolder(path);
+    const CSettingsFile::Content file = CSettingsFile::read(path, m_programName);
+    const QString title = tr("Import Settings");
+    switch (file.problem) {
+    case CSettingsFile::Problem::None:
+        break;
+    case CSettingsFile::Problem::Unreadable:
+        tell(title, tr("The file can't be read. Nothing was changed.\n\n%1").arg(path));
+        return;
+    case CSettingsFile::Problem::NoSettings:
+        tell(title, tr("This file has no settings of %1, or it is damaged. Nothing was changed.\n\n%2").arg(m_programName, path));
+        return;
+    case CSettingsFile::Problem::OtherProgram:
+        tell(title, tr("This file has the settings of %1, not those of %2. Nothing was changed.\n\n%3").arg(file.program, m_programName, path));
+        return;
+    }
+    if (m_mayImport && !m_mayImport())
+        return;
+    CPassingSettings given;
+    for (auto each = file.values.begin(); each != file.values.end(); ++each)
+        given.settings().setValue(each.key(), each.value());
+    QStringList notes;
+    for (CSettingsPart *part : all()) {
+        part->load(given.settings());
+        if (const QString note = part->importNote(); !note.isEmpty())
+            notes.append(note);
+    }
+    showApply();
+    showRestoreDefaults();
+    // What is in use now and differs from the file was not taken.
+    CPassingSettings taken;
+    write(taken.settings());
+    if (const int skipped = file.skipped + CSettingsFile::countMissing(given.settings(), taken.settings()); skipped > 0)
+        notes.append(tr("Skipped settings: %1. This version of %2 doesn't know them, or their value isn't allowed.").arg(skipped).arg(m_programName));
+    if (notes.isEmpty())
+        return;
+    CMessageBox message(CMessageBox::Information, title, notes.join(QStringLiteral("\n\n")), CMessageBox::Ok, this);
+    message.setTextFormat(Qt::PlainText);
+    message.exec();
+}
+
 void CSettingsWindow::closeWithoutAsking()
 {
     m_asksOnClose = false;
@@ -175,8 +316,11 @@ void CSettingsWindow::closeEvent(QCloseEvent *event)
     ask.setEscapeButton(cancel);
     ask.exec();
     if (ask.clickedButton() == discard) {
-        for (CSettingsSection *section : m_sections)
-            section->revert();
+        // The pages first: one can still use what a part takes away, such as a theme.
+        std::vector<CSettingsPart *> parts = all();
+        std::rotate(parts.begin(), parts.begin() + static_cast<std::ptrdiff_t>(m_parts.size()), parts.end());
+        for (CSettingsPart *part : parts)
+            part->revert();
         showApply();
         event->accept();
     } else if (ask.clickedButton() == save) {
@@ -211,6 +355,10 @@ void CSettingsWindow::showTexts()
 {
     setWindowTitle(tr("%1 - Settings").arg(m_programName));
     m_restoreDefaults->setText(tr("Restore Defaults"));
+    m_import->setText(tr("Import..."));
+    m_export->setText(tr("Export..."));
+    m_import->setToolTip(tr("Import all settings from a file"));
+    m_export->setToolTip(tr("Export all settings to a file"));
     for (int index = 0; index < static_cast<int>(m_sections.size()); ++index)
         setSectionName(index, m_sections[static_cast<std::size_t>(index)]->title());
 }

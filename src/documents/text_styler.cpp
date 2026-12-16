@@ -35,9 +35,10 @@
 #include <array>
 
 // --- Version ------------------------------------------------------------
-// text_styler.cpp 0.1.65
+// text_styler.cpp 0.1.66
 
 // --- Version history ----------------------------------------------------
+// v0.1.66: Import and Export
 // v0.1.65: The font of MS-DOS Style
 // v0.1.64: HTML, PHP, ASP and JSP have the styles of one another and of the JavaScript inside them; the DOS style has its color
 // v0.1.63: The user's own keywords and extensions
@@ -406,6 +407,17 @@ void TextStyler::forgetChanges(const QString &themeName)
 {
     if (m_changed.erase(themeName) != 0 && themeName == shownTheme())
         setTheme(themeName);
+}
+
+QStringList TextStyler::themeNames() const
+{
+    QStringList names = text_themes::names();
+    for (const auto &[name, theme] : m_changed) {
+        if (!names.contains(name))
+            names.append(name);
+    }
+    std::sort(names.begin() + 1, names.end(), [](const QString &a, const QString &b) { return a.compare(b, Qt::CaseInsensitive) < 0; });  // the default theme stays first
+    return names;
 }
 
 const QString &TextStyler::shownTheme() const

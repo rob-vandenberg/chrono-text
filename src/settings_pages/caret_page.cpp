@@ -27,9 +27,10 @@
 #include <QVBoxLayout>
 
 // --- Version ------------------------------------------------------------
-// caret_page.cpp 0.0.40
+// caret_page.cpp 0.1.66
 
 // --- Version history ----------------------------------------------------
+// v0.1.66: Import and Export
 // v0.0.40: Initial release
 
 namespace chrono_text {
@@ -86,6 +87,16 @@ void CaretPage::save()
 void CaretPage::revert()
 {
     use(m_saved);
+}
+
+void CaretPage::write(QSettings &settings) const
+{
+    keepCaretLook(settings, m_styler.look().caret);
+}
+
+void CaretPage::load(const QSettings &settings)
+{
+    use(keptTextLook(&settings).caret);
 }
 
 void CaretPage::restoreDefaults()

@@ -33,9 +33,10 @@
 #include <tuple>
 
 // --- Version ------------------------------------------------------------
-// keyboard_commands.cpp 0.1.59
+// keyboard_commands.cpp 0.1.66
 
 // --- Version history ----------------------------------------------------
+// v0.1.66: Import and Export
 // v0.1.59: The group User-interface scaling
 // v0.1.53: Add Shortcut
 // v0.1.52: Custom texts
@@ -162,7 +163,9 @@ KeyboardCommands::KeyboardCommands(QMenuBar *menuBar, const QList<QAction *> &sc
         add(entry);
     }
     sortEntries();
-    load();
+    if (m_settings != nullptr)
+        takeKeys(*m_settings);
+    apply();
     connect(m_texts, &CustomTexts::changed, this, &KeyboardCommands::takeTexts);
 }
 
@@ -408,41 +411,55 @@ void KeyboardCommands::add(Entry entry)
     m_entries.push_back(std::move(entry));
 }
 
-void KeyboardCommands::load()
+void KeyboardCommands::write(QSettings &settings) const
 {
-    if (m_settings != nullptr) {
-        // The user's own keys first; a default, for example of a command that is new, never takes one of them.
-        QList<QKeySequence> takenInMainWindow;
-        QList<QKeySequence> takenInSettingsWindow;
-        const auto isTaken = [&](const Entry &entry, const QKeySequence &key) {
-            const auto isKey = [this, &key](const QKeySequence &each) { return isSameKey(each, key); };
-            return (entry.isInMainWindow && std::any_of(takenInMainWindow.cbegin(), takenInMainWindow.cend(), isKey))
-                   || (entry.isInSettingsWindow && std::any_of(takenInSettingsWindow.cbegin(), takenInSettingsWindow.cend(), isKey));
-        };
-        std::vector<bool> isOwn(m_entries.size());
-        for (std::size_t index = 0; index < m_entries.size(); ++index) {
-            Entry &entry = m_entries[index];
-            if (!m_settings->contains(settingsKey(entry.id)))
+    m_texts->save(settings);
+    // Of every command, so that an import gives the same keys in a version with other defaults.
+    for (const Entry &entry : m_entries)
+        settings.setValue(settingsKey(entry.id), toText(entry.keys));
+}
+
+void KeyboardCommands::load(const QSettings &settings)
+{
+    m_texts->setAll(CustomTexts::kept(&settings));
+    for (Entry &entry : m_entries)
+        entry.keys = entry.defaults;
+    takeKeys(settings);
+    apply();
+}
+
+void KeyboardCommands::takeKeys(const QSettings &settings)
+{
+    // The user's own keys first; a default, for example of a command that is new, never takes one of them.
+    QList<QKeySequence> takenInMainWindow;
+    QList<QKeySequence> takenInSettingsWindow;
+    const auto isTaken = [&](const Entry &entry, const QKeySequence &key) {
+        const auto isKey = [this, &key](const QKeySequence &each) { return isSameKey(each, key); };
+        return (entry.isInMainWindow && std::any_of(takenInMainWindow.cbegin(), takenInMainWindow.cend(), isKey))
+               || (entry.isInSettingsWindow && std::any_of(takenInSettingsWindow.cbegin(), takenInSettingsWindow.cend(), isKey));
+    };
+    std::vector<bool> isOwn(m_entries.size());
+    for (std::size_t index = 0; index < m_entries.size(); ++index) {
+        Entry &entry = m_entries[index];
+        if (!settings.contains(settingsKey(entry.id)))
+            continue;
+        isOwn[index] = true;
+        entry.keys.clear();
+        for (const QKeySequence &key : fromText(settings.value(settingsKey(entry.id)).toString())) {
+            if (isTaken(entry, key) || isReserved(entry, key))
                 continue;
-            isOwn[index] = true;
-            entry.keys.clear();
-            for (const QKeySequence &key : fromText(m_settings->value(settingsKey(entry.id)).toString())) {
-                if (isTaken(entry, key) || isReserved(entry, key))
-                    continue;
-                entry.keys.append(key);
-                if (entry.isInMainWindow)
-                    takenInMainWindow.append(key);
-                if (entry.isInSettingsWindow)
-                    takenInSettingsWindow.append(key);
-            }
-        }
-        for (std::size_t index = 0; index < m_entries.size(); ++index) {
-            Entry &entry = m_entries[index];
-            if (!isOwn[index])
-                entry.keys.removeIf([&](const QKeySequence &key) { return isTaken(entry, key); });
+            entry.keys.append(key);
+            if (entry.isInMainWindow)
+                takenInMainWindow.append(key);
+            if (entry.isInSettingsWindow)
+                takenInSettingsWindow.append(key);
         }
     }
-    apply();
+    for (std::size_t index = 0; index < m_entries.size(); ++index) {
+        Entry &entry = m_entries[index];
+        if (!isOwn[index])
+            entry.keys.removeIf([&](const QKeySequence &key) { return isTaken(entry, key); });
+    }
 }
 
 void KeyboardCommands::apply()

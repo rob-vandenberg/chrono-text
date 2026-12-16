@@ -39,9 +39,10 @@
 #include <functional>
 
 // --- Version ------------------------------------------------------------
-// document_status_bar.cpp 0.1.54
+// document_status_bar.cpp 0.1.66
 
 // --- Version history ----------------------------------------------------
+// v0.1.66: Import and Export
 // v0.1.54: The status bar can be hidden; a message still shows
 // v0.1.52: The short name of an encoding comes from encodings
 // v0.1.49: The size follows once for many changes of the text
@@ -134,7 +135,7 @@ DocumentStatusBar::DocumentStatusBar(QStatusBar *statusBar, DocumentTabs *tabs, 
     , m_settings(settings)
 {
     if (m_settings != nullptr)
-        setShown(m_settings->value(shownKey, true).toBool());
+        setShown(isKeptShown(*m_settings));
     connect(m_statusBar, &QStatusBar::messageChanged, this, [this](const QString &message) { m_statusBar->setVisible(m_isShown || !message.isEmpty()); });
     statusBar->installEventFilter(this);
     connect(m_sections, &StatusBarSections::clicked, this, &DocumentStatusBar::sectionClicked);
@@ -160,7 +161,17 @@ void DocumentStatusBar::setShown(bool isShown)
 void DocumentStatusBar::keepShown()
 {
     if (m_settings != nullptr)
-        m_settings->setValue(shownKey, m_isShown);
+        writeShown(*m_settings);
+}
+
+void DocumentStatusBar::writeShown(QSettings &settings) const
+{
+    settings.setValue(shownKey, m_isShown);
+}
+
+bool DocumentStatusBar::isKeptShown(const QSettings &settings)
+{
+    return settings.value(shownKey, true).toBool();
 }
 
 bool DocumentStatusBar::eventFilter(QObject *watched, QEvent *event)

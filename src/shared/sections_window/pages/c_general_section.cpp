@@ -36,9 +36,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// c_general_section.cpp 0.1.59
+// c_general_section.cpp 0.1.66
 
 // --- Version history ----------------------------------------------------
+// v0.1.66: Export First before the factory reset
 // v0.1.59: User-interface theme and User-interface scaling
 // v0.0.37: stepScale
 // v0.0.35: Only the arrow keys move the slider of the UI scaling
@@ -285,13 +286,22 @@ void CGeneralSection::showTexts()
 
 void CGeneralSection::askFactoryReset()
 {
-    CMessageBox ask(CMessageBox::Warning, tr("Factory reset"), m_program.factoryResetText(),
-                    CMessageBox::NoButton, this);
-    QPushButton *reset = ask.addButton(tr("Reset"), CMessageBox::ResetRole);  // aligned left
-    QPushButton *cancel = ask.addButton(CMessageBox::Cancel);
-    ask.setDefaultButton(cancel);
-    ask.setEscapeButton(cancel);
-    ask.exec();
-    if (ask.clickedButton() == reset)
-        m_program.factoryReset();
+    // An export comes back to the question.
+    for (;;) {
+        CMessageBox ask(CMessageBox::Warning, tr("Factory reset"), m_program.factoryResetText(),
+                        CMessageBox::NoButton, this);
+        QPushButton *reset = ask.addButton(tr("Reset"), CMessageBox::ResetRole);  // aligned left
+        QPushButton *first = ask.addButton(tr("Export First..."), CMessageBox::ActionRole);
+        QPushButton *cancel = ask.addButton(CMessageBox::Cancel);
+        ask.setDefaultButton(cancel);
+        ask.setEscapeButton(cancel);
+        ask.exec();
+        if (ask.clickedButton() == first) {
+            emit exportAsked();
+            continue;
+        }
+        if (ask.clickedButton() == reset)
+            m_program.factoryReset();
+        return;
+    }
 }

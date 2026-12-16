@@ -25,9 +25,10 @@
 class QSettings;
 
 // --- Version ------------------------------------------------------------
-// files_page.h 0.1.55
+// files_page.h 0.1.66
 
 // --- Version history ----------------------------------------------------
+// v0.1.66: Import and Export
 // v0.1.55: Initial release
 
 namespace chrono_text {
@@ -46,6 +47,8 @@ public:
     void save() override;
     void revert() override;
     void restoreDefaults() override;
+    void write(QSettings &settings) const override;
+    void load(const QSettings &settings) override;
 
 protected:
     // This page's part of the settings, to its controls and from them.

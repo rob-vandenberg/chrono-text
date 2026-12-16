@@ -27,9 +27,10 @@
 
 
 // --- Version ------------------------------------------------------------
-// typing_page.cpp 0.1.57
+// typing_page.cpp 0.1.66
 
 // --- Version history ----------------------------------------------------
+// v0.1.66: Import and Export
 // v0.1.57: Control characters
 // v0.1.43: Initial release
 
@@ -93,6 +94,16 @@ void TypingPage::save()
 void TypingPage::revert()
 {
     use(m_saved);
+}
+
+void TypingPage::write(QSettings &settings) const
+{
+    keepTypingRules(settings, m_editing.typing());
+}
+
+void TypingPage::load(const QSettings &settings)
+{
+    use(keptTypingRules(&settings));
 }
 
 void TypingPage::restoreDefaults()

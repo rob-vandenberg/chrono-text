@@ -32,9 +32,10 @@ class CSettingsWindow;
 class QPushButton;
 
 // --- Version ------------------------------------------------------------
-// c_keyboard_shortcuts_section.h 0.1.53
+// c_keyboard_shortcuts_section.h 0.1.66
 
 // --- Version history ----------------------------------------------------
+// v0.1.66: Import and Export
 // v0.1.53: Other words by which the search finds the own sub-section
 // v0.1.52: A sub-section whose rows the user makes himself
 // v0.0.36: Sub-sections; a reserved key is asked for its action
@@ -86,6 +87,11 @@ public:
     virtual QVariant ownActions() const { return {}; }
     virtual void setOwnActions(const QVariant &) {}
     virtual QVariant defaultOwnActions() const { return {}; }
+
+    // The keys of every action, and the actions the user made, in other settings than those of the program, for Export and Import. load() puts
+    // them in use at once; what isn't there is the default.
+    virtual void write(QSettings &) const {}
+    virtual void load(const QSettings &) {}
 };
 
 // The Keyboard shortcuts section (application-requirements.md, section 19): every action with its keys, a button to
@@ -108,6 +114,8 @@ public:
     bool hasChanges() const override;
     void save() override;
     void revert() override;
+    void write(QSettings &settings) const override { m_program.write(settings); }
+    void load(const QSettings &settings) override;
     // Asks first for each default key that an action of another sub-section has now; Cancel leaves it there.
     void restoreDefaults() override;
 

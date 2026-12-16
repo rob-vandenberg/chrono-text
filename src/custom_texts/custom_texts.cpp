@@ -24,9 +24,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// custom_texts.cpp 0.1.52
+// custom_texts.cpp 0.1.66
 
 // --- Version history ----------------------------------------------------
+// v0.1.66: Import and Export
 // v0.1.52: Initial release
 
 namespace chrono_text {
@@ -56,14 +57,22 @@ const QList<First> &firstTexts()
 CustomTexts::CustomTexts(const QSettings *settings, QObject *parent)
     : QObject(parent)
 {
+    setAll(kept(settings));
+}
+
+QList<CustomText> CustomTexts::kept(const QSettings *settings)
+{
     // Without any kept, also after a start that kept none, the three first ones; a user can have deleted them all.
     const QString size = group + QStringLiteral("/size");
     if (settings == nullptr || !settings->contains(size)) {
-        setAll(withDefaults());
-        return;
+        QList<CustomText> first;
+        for (const First &each : firstTexts())
+            first.append({each.id, each.text});
+        return first;
     }
     QList<CustomText> kept;
-    const int count = settings->value(size).toInt();
+    // No more than there can be, whatever the number in the file says.
+    const int count = std::min(settings->value(size).toInt(), static_cast<int>(settings->allKeys().size()));
     for (int index = 1; index <= count; ++index) {
         const QString place = QStringLiteral("%1/%2/").arg(group).arg(index);
         CustomText text{settings->value(place + idKey).toString(), settings->value(place + textKey).toString()};
@@ -71,7 +80,7 @@ CustomTexts::CustomTexts(const QSettings *settings, QObject *parent)
         if (!text.id.isEmpty() && !text.text.isEmpty() && !isKnown)
             kept.append(text);
     }
-    setAll(kept);
+    return kept;
 }
 
 void CustomTexts::setAll(const QList<CustomText> &texts)

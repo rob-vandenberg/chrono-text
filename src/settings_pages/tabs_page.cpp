@@ -24,9 +24,10 @@
 #include <QVBoxLayout>
 
 // --- Version ------------------------------------------------------------
-// tabs_page.cpp 0.1.57
+// tabs_page.cpp 0.1.66
 
 // --- Version history ----------------------------------------------------
+// v0.1.66: Import and Export
 // v0.1.57: The other set of state icons
 // v0.1.54: Initial release
 
@@ -90,6 +91,16 @@ void TabsPage::save()
 void TabsPage::revert()
 {
     use(m_saved);
+}
+
+void TabsPage::write(QSettings &settings) const
+{
+    keepTabSettings(settings, m_tabs.settings());
+}
+
+void TabsPage::load(const QSettings &settings)
+{
+    use(keptTabSettings(&settings));
 }
 
 void TabsPage::restoreDefaults()

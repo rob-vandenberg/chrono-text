@@ -48,9 +48,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_settings_keys.cpp 0.1.60
+// test_settings_keys.cpp 0.1.66
 
 // --- Version history ----------------------------------------------------
+// v0.1.66: Import and Export come first in the row of buttons
 // v0.1.60: The page Edit theme is gone
 // v0.1.59: A header of the sidebar is never selected
 // v0.1.58: The page Styles works
@@ -653,7 +654,9 @@ void TestSettingsKeys::tabGoesThroughTheWindowInTheOrderOfTheScreen()
         for (qsizetype index = 1; index < inPage; ++index)
             QVERIFY(top(order[index]).y() > top(order[index - 1]).y() || top(order[index]).x() > top(order[index - 1]).x());
         // Then the buttons from left to right, Apply only while it is not grey, and Restore Defaults not on a grey page.
-        QCOMPARE(order[inPage] == m_window->restoreDefaultsButton(), !isGrey);
+        QCOMPARE(order[inPage], m_window->importButton());
+        QCOMPARE(order[inPage + 1], m_window->exportButton());
+        QCOMPARE(order[inPage + 2] == m_window->restoreDefaultsButton(), !isGrey);
         for (qsizetype index = inPage + 1; index < order.size(); ++index)
             QVERIFY(top(order[index]).x() > top(order[index - 1]).x());
         QVERIFY(order.contains(m_window->okButton()) && order.contains(m_window->cancelButton()));

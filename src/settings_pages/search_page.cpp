@@ -25,9 +25,10 @@
 #include <QVBoxLayout>
 
 // --- Version ------------------------------------------------------------
-// search_page.cpp 0.1.57
+// search_page.cpp 0.1.66
 
 // --- Version history ----------------------------------------------------
+// v0.1.66: Import and Export
 // v0.1.57: Replacing without a question or without going on, expressions backward, and how much is remembered; Stack Overflow
 // v0.1.45: Initial release
 
@@ -92,6 +93,16 @@ void SearchPage::save()
 void SearchPage::revert()
 {
     use(m_saved);
+}
+
+void SearchPage::write(QSettings &settings) const
+{
+    keepFindSettings(settings, m_finder.settings());
+}
+
+void SearchPage::load(const QSettings &settings)
+{
+    use(keptFindSettings(&settings));
 }
 
 void SearchPage::restoreDefaults()

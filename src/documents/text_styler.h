@@ -31,9 +31,10 @@
 class ScintillaEditBase;
 
 // --- Version ------------------------------------------------------------
-// text_styler.h 0.1.65
+// text_styler.h 0.1.66
 
 // --- Version history ----------------------------------------------------
+// v0.1.66: Import and Export
 // v0.1.65: The font of MS-DOS Style
 // v0.1.63: The user's own keywords and extensions
 // v0.1.62: A theme that gets another name
@@ -85,6 +86,8 @@ public:
     // Uses this in place of the file of that theme, which is not changed, until forgetChanges().
     void showChanged(const QString &themeName, const TextTheme &theme);
     void forgetChanges(const QString &themeName);
+    // Every theme by the name of its file, as text_themes::names(), also one that is used in place of a file that isn't there yet.
+    QStringList themeNames() const;
     // While a theme is edited every tab shows it, whichever theme is in use; nothing: the theme in use again.
     void showEdited(const std::optional<QString> &themeName);
     bool isEditing() const { return m_edited.has_value(); }

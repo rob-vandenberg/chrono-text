@@ -20,9 +20,10 @@
 #include "documents/file_commands.h"
 
 // --- Version ------------------------------------------------------------
-// files_page.cpp 0.1.55
+// files_page.cpp 0.1.66
 
 // --- Version history ----------------------------------------------------
+// v0.1.66: Import and Export
 // v0.1.55: Initial release
 
 namespace chrono_text {
@@ -55,6 +56,16 @@ void FilesPage::save()
 void FilesPage::revert()
 {
     use(m_saved);
+}
+
+void FilesPage::write(QSettings &settings) const
+{
+    keepFileSettings(settings, m_files.settings());
+}
+
+void FilesPage::load(const QSettings &settings)
+{
+    use(keptFileSettings(&settings));
 }
 
 void FilesPage::restoreDefaults()

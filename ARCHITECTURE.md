@@ -229,3 +229,10 @@ C++20, Qt 6 Widgets, built with CMake.
 78. `data/more_langs.xml` has the languages that the shipped `langs.xml` doesn't have (Markdown, Dart, Zig, F#), in the same format; they come behind those of `langs.xml`, the user's own one included.
 79. `derived_styles` gives every theme that is read the styles of those languages, from a table that names for each part a part of another language. `LexerTheme::isDerived` marks them:
     while a theme is edited they follow the other languages, and `theme_file` writes the whole language into the file when the user changed one of its parts.
+80. Export and Import of the settings stand in `CSettingsWindow`. `CSettingsPart` is what saves, puts back, writes and loads as one: every page (`CSettingsSection`) is one, and
+    `addPart()` adds data without a page. `write()` gives the values in use to other settings, `load()` puts those of other settings in use; pages do it with the functions that read and
+    keep the settings file. The values pass through `CPassingSettings`, a settings file that exists for a moment. After an import everything is written once more:
+    what differs from the file was skipped, so no page has to count.
+81. `CSettingsFile` reads and writes the file: JSON with the program's name, its version and the settings by their key.
+82. `ThemesPart` (`src/settings_pages/`) holds the themes of an import until the window saves; `TextStyler::showChanged()` shows them meanwhile, and `TextStyler::themeNames()` also names those
+    without a file. `KeptPart` is the same for settings that only a window remembers. Parts load before the pages and are put back after them, because the page Theme chooses from the themes.

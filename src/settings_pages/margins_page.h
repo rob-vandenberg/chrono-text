@@ -23,9 +23,10 @@
 class QSettings;
 
 // --- Version ------------------------------------------------------------
-// margins_page.h 0.0.40
+// margins_page.h 0.1.66
 
 // --- Version history ----------------------------------------------------
+// v0.1.66: Import and Export
 // v0.0.40: Initial release
 
 namespace chrono_text {
@@ -44,6 +45,8 @@ public:
     void save() override;
     void revert() override;
     void restoreDefaults() override;
+    void write(QSettings &settings) const override;
+    void load(const QSettings &settings) override;
 
     QCheckBox *lineNumbersBox() const { return m_lineNumbers; }
     QButtonGroup *widthChoice() const { return m_width; }  // 0 dynamic, 1 constant

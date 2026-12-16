@@ -22,7 +22,7 @@
 <context>
     <name>CGeneralSection</name>
     <message>
-        <location filename="../src/shared/sections_window/pages/c_general_section.cpp" line="+167"/>
+        <location filename="../src/shared/sections_window/pages/c_general_section.cpp" line="+168"/>
         <source>General</source>
         <translation type="unfinished"></translation>
     </message>
@@ -43,12 +43,12 @@
     </message>
     <message>
         <location line="+1"/>
-        <location line="+9"/>
+        <location line="+11"/>
         <source>Factory reset</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-8"/>
+        <location line="-10"/>
         <source>Light</source>
         <translation type="unfinished"></translation>
     </message>
@@ -68,8 +68,13 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+7"/>
+        <location line="+9"/>
         <source>Reset</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Export First...</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -110,12 +115,12 @@
 <context>
     <name>CKeyboardShortcutsSection</name>
     <message>
-        <location filename="../src/shared/sections_window/pages/c_keyboard_shortcuts_section.cpp" line="+406"/>
+        <location filename="../src/shared/sections_window/pages/c_keyboard_shortcuts_section.cpp" line="+407"/>
         <source>Keyboard shortcuts</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+192"/>
+        <location line="+201"/>
         <source>no key</source>
         <translation type="unfinished"></translation>
     </message>
@@ -136,12 +141,12 @@
 <context>
     <name>CLocalizationSection</name>
     <message>
-        <location filename="../src/shared/sections_window/pages/c_localization_section.cpp" line="+140"/>
+        <location filename="../src/shared/sections_window/pages/c_localization_section.cpp" line="+141"/>
         <source>Localization</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+240"/>
+        <location line="+252"/>
         <source>Example: %1</source>
         <translation type="unfinished"></translation>
     </message>
@@ -334,7 +339,29 @@
 <context>
     <name>CSettingsWindow</name>
     <message>
-        <location filename="../src/shared/sections_window/c_settings_window.cpp" line="+143"/>
+        <location filename="../src/shared/sections_window/c_settings_window.cpp" line="+63"/>
+        <source>Settings (*.json)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>All files (*)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+7"/>
+        <location line="+188"/>
+        <source>Import Settings</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="-185"/>
+        <location line="+175"/>
+        <source>Export Settings</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="-48"/>
         <source>Restore defaults</source>
         <translation type="unfinished"></translation>
     </message>
@@ -345,12 +372,51 @@
     </message>
     <message>
         <location line="+2"/>
-        <location line="+68"/>
+        <location line="+155"/>
         <source>Restore Defaults</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-44"/>
+        <location line="-117"/>
+        <source>%1 settings %2</source>
+        <comment>the name of a file: program and date</comment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+8"/>
+        <source>The file can&apos;t be written.
+
+%1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+15"/>
+        <source>The file can&apos;t be read. Nothing was changed.
+
+%1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>This file has no settings of %1, or it is damaged. Nothing was changed.
+
+%2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>This file has the settings of %1, not those of %2. Nothing was changed.
+
+%3</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+20"/>
+        <source>Skipped settings: %1. This version of %2 doesn&apos;t know them, or their value isn&apos;t allowed.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+21"/>
         <source>Unsaved changes</source>
         <translation type="unfinished"></translation>
     </message>
@@ -370,8 +436,28 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+40"/>
+        <location line="+43"/>
         <source>%1 - Settings</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Import...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Export...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Import all settings from a file</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Export all settings to a file</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -3190,7 +3276,7 @@
 <context>
     <name>Settings</name>
     <message>
-        <location filename="../src/settings_pages/caret_page.cpp" line="+38"/>
+        <location filename="../src/settings_pages/caret_page.cpp" line="+39"/>
         <source>Caret and lines</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3236,9 +3322,9 @@
     </message>
     <message>
         <location line="+2"/>
-        <location filename="../src/settings_pages/indentation_page.cpp" line="+64"/>
-        <location filename="../src/settings_pages/languages_page.cpp" line="+62"/>
-        <location filename="../src/settings_pages/margins_page.cpp" line="+63"/>
+        <location filename="../src/settings_pages/indentation_page.cpp" line="+65"/>
+        <location filename="../src/settings_pages/languages_page.cpp" line="+63"/>
+        <location filename="../src/settings_pages/margins_page.cpp" line="+64"/>
         <source>None</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3280,7 +3366,7 @@
     </message>
     <message>
         <location line="+1"/>
-        <location filename="../src/settings_pages/toolbar_and_menus_page.cpp" line="+52"/>
+        <location filename="../src/settings_pages/toolbar_and_menus_page.cpp" line="+53"/>
         <source>Default</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3300,7 +3386,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/settings_pages/colors_page.cpp" line="+82"/>
+        <location filename="../src/settings_pages/colors_page.cpp" line="+83"/>
         <source>Theme</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3346,7 +3432,7 @@
     </message>
     <message>
         <location line="+0"/>
-        <location filename="../src/settings_pages/typing_page.cpp" line="+55"/>
+        <location filename="../src/settings_pages/typing_page.cpp" line="+56"/>
         <source>Words</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3536,7 +3622,7 @@
     </message>
     <message>
         <location line="+2"/>
-        <location filename="../src/settings_pages/tabs_page.cpp" line="+36"/>
+        <location filename="../src/settings_pages/tabs_page.cpp" line="+37"/>
         <source>Tabs</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3551,7 +3637,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+63"/>
+        <location line="+73"/>
         <source>Indent with:</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3574,7 +3660,7 @@
     </message>
     <message>
         <location line="+0"/>
-        <location filename="../src/settings_pages/search_page.cpp" line="+42"/>
+        <location filename="../src/settings_pages/search_page.cpp" line="+43"/>
         <location filename="../src/settings_pages/tabs_page.cpp" line="+13"/>
         <source>characters</source>
         <translation type="unfinished"></translation>
@@ -4996,6 +5082,11 @@
         <source>Text area</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <location filename="../src/settings_pages/themes_part.cpp" line="+158"/>
+        <source>Your own themes that OK or Apply replaces by those in the file: %1.</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>StatusBar</name>
@@ -5490,7 +5581,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/documents/status_bar_menu.cpp" line="+49"/>
+        <location filename="../src/documents/status_bar_menu.cpp" line="+50"/>
         <source>Text type</source>
         <translation type="unfinished"></translation>
     </message>
@@ -10094,7 +10185,7 @@
 <context>
     <name>chrono_text::ColorsPage</name>
     <message>
-        <location filename="../src/settings_pages/colors_page.cpp" line="+97"/>
+        <location filename="../src/settings_pages/colors_page.cpp" line="+114"/>
         <source>Theme in light mode</source>
         <translation type="unfinished"></translation>
     </message>
@@ -10107,7 +10198,7 @@
 <context>
     <name>chrono_text::ColumnEditor</name>
     <message>
-        <location filename="../src/documents/column_editor.cpp" line="+65"/>
+        <location filename="../src/documents/column_editor.cpp" line="+88"/>
         <source>&amp;Text to Insert</source>
         <translation type="unfinished"></translation>
     </message>
@@ -10426,7 +10517,7 @@ Keep this file in editor?</source>
 <context>
     <name>chrono_text::FindWindow</name>
     <message>
-        <location filename="../src/search/find_window.cpp" line="+130"/>
+        <location filename="../src/search/find_window.cpp" line="+131"/>
         <source>Find</source>
         <translation type="unfinished"></translation>
     </message>
@@ -10436,7 +10527,7 @@ Keep this file in editor?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+48"/>
+        <location line="+38"/>
         <source>Fi&amp;nd what:</source>
         <translation type="unfinished"></translation>
     </message>
@@ -10574,7 +10665,7 @@ Keep this file in editor?</source>
 <context>
     <name>chrono_text::Finder</name>
     <message>
-        <location filename="../src/search/finder.cpp" line="+85"/>
+        <location filename="../src/search/finder.cpp" line="+86"/>
         <source>Count: This regular expression takes too long. The search was stopped.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -10584,7 +10675,7 @@ Keep this file in editor?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+90"/>
+        <location line="+111"/>
         <source>Find Previous</source>
         <translation type="unfinished"></translation>
     </message>
@@ -10813,7 +10904,7 @@ Keep this file in editor?</source>
 <context>
     <name>chrono_text::KeyboardCommands</name>
     <message>
-        <location filename="../src/keyboard_commands.cpp" line="+135"/>
+        <location filename="../src/keyboard_commands.cpp" line="+136"/>
         <source>Search settings</source>
         <translation type="unfinished"></translation>
     </message>
@@ -10828,7 +10919,7 @@ Keep this file in editor?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+68"/>
+        <location line="+70"/>
         <source>Settings window</source>
         <translation type="unfinished"></translation>
     </message>
@@ -10932,7 +11023,7 @@ Keep this file in editor?</source>
 <context>
     <name>chrono_text::LanguagesPage</name>
     <message>
-        <location filename="../src/settings_pages/languages_page.cpp" line="+57"/>
+        <location filename="../src/settings_pages/languages_page.cpp" line="+67"/>
         <source>Restore the default values on this page? Your own keywords and extensions of all languages go too.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -10940,7 +11031,34 @@ Keep this file in editor?</source>
 <context>
     <name>chrono_text::Preferences</name>
     <message>
-        <location filename="../src/preferences.cpp" line="+221"/>
+        <location filename="../src/preferences.cpp" line="+140"/>
+        <source>Imported settings</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>You imported settings that are not saved yet. Save them before the Theme Editor opens?</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Save</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+20"/>
+        <source>Import Settings</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>These theme files can&apos;t be written. The themes are still shown, but not saved.
+
+%1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+158"/>
         <source>Every setting will be deleted, your keyboard shortcuts, custom texts, own keywords and extensions, and your changes to the themes that come with the program included. Your files, unsaved texts and your own themes are kept. A factory reset cannot be undone.</source>
         <translation type="unfinished"></translation>
     </message>

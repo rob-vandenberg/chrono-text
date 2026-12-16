@@ -35,9 +35,10 @@ class CustomTextInserter;
 }
 
 // --- Version ------------------------------------------------------------
-// main_window.h 0.1.63
+// main_window.h 0.1.66
 
 // --- Version history ----------------------------------------------------
+// v0.1.66: Import and Export
 // v0.1.63: The user's own keywords and extensions
 // v0.1.60: Theme Editor...
 // v0.1.57: The folder of the copies
@@ -105,6 +106,8 @@ public:
     bool hasShortTitle() const { return m_hasShortTitle; }
     void setHasShortTitle(bool isShort);
     void keepTitle();
+    void writeTitle(QSettings &settings) const;
+    static bool hasKeptShortTitle(const QSettings &settings);
     // The action of a menu item with a command; null for a command no menu item has.
     QAction *actionFor(Command command) const;
 

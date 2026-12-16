@@ -37,9 +37,10 @@
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// c_localization_section.cpp 0.0.35
+// c_localization_section.cpp 0.1.66
 
 // --- Version history ----------------------------------------------------
+// v0.1.66: Import and Export
 // v0.0.35: Before and After stand in one row
 // v0.0.34: The examples are no part of a search
 // v0.0.33: Initial release
@@ -159,6 +160,18 @@ void CLocalizationSection::revert()
 void CLocalizationSection::restoreDefaults()
 {
     put(CLocalization());
+}
+
+void CLocalizationSection::write(QSettings &settings) const
+{
+    m_localization.write(settings);
+}
+
+void CLocalizationSection::load(const QSettings &settings)
+{
+    CLocalization localization;
+    localization.read(settings);
+    put(localization);
 }
 
 const CLocalization &CLocalizationSection::localization() const

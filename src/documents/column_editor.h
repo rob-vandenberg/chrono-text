@@ -32,9 +32,10 @@ class QSettings;
 class ScintillaEditBase;
 
 // --- Version ------------------------------------------------------------
-// column_editor.h 0.0.26
+// column_editor.h 0.1.66
 
 // --- Version history ----------------------------------------------------
+// v0.1.66: Import and Export
 // v0.0.26: Initial release
 
 namespace chrono_text {
@@ -42,6 +43,21 @@ namespace chrono_text {
 // Edit › Column Editor...: "Column / Multi-Selection Editor" inserts a text or a sequence of numbers on many rows at
 // once. It is not modal; OK inserts into the text area `target` gives at that moment, and closes it. The values are
 // kept in `settings` between starts (none kept without settings).
+// What the Column Editor remembers of the last time, but for the text that was put in.
+struct ColumnChoices {
+    bool putsNumbers = false;
+    QString initial;
+    QString increase;
+    QString repeat;
+    int leading = 0;  // the place in its list
+    int format = 0;
+    bool isUpperCase = false;
+    bool operator==(const ColumnChoices &) const = default;
+};
+
+ColumnChoices keptColumnChoices(const QSettings *settings);
+void keepColumnChoices(QSettings &settings, const ColumnChoices &choices);
+
 class ColumnEditor : public FixedDialog
 {
     Q_OBJECT

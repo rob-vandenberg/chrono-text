@@ -27,9 +27,10 @@
 class QSettings;
 
 // --- Version ------------------------------------------------------------
-// status_bar_menu.h 0.1.54
+// status_bar_menu.h 0.1.66
 
 // --- Version history ----------------------------------------------------
+// v0.1.66: Import and Export
 // v0.1.54: Settings shows and changes the same boxes
 // v0.1.46: Initial release
 
@@ -50,6 +51,8 @@ public:
     // At once, and kept only by keep().
     void show(StatusBarSections::Section section, bool isShown);
     void keep(StatusBarSections::Section section);
+    void write(QSettings &settings, StatusBarSections::Section section) const;
+    static bool isKeptShown(const QSettings &settings, StatusBarSections::Section section);
 
 signals:
     // The user ticked or cleared a box in the menu, which is kept.

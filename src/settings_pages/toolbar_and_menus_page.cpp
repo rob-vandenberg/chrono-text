@@ -26,9 +26,10 @@
 #include <QVBoxLayout>
 
 // --- Version ------------------------------------------------------------
-// toolbar_and_menus_page.cpp 0.1.57
+// toolbar_and_menus_page.cpp 0.1.66
 
 // --- Version history ----------------------------------------------------
+// v0.1.66: Import and Export
 // v0.1.57: The grey settings that were missing
 // v0.1.54: Initial release
 
@@ -120,6 +121,24 @@ void ToolbarAndMenusPage::save()
 void ToolbarAndMenusPage::revert()
 {
     use(m_saved);
+}
+
+void ToolbarAndMenusPage::write(QSettings &settings) const
+{
+    m_statusBar.writeShown(settings);
+    for (const auto &[section, text] : StatusBarMenu::sections())
+        m_statusBar.boxes()->write(settings, section);
+    m_window.writeTitle(settings);
+}
+
+void ToolbarAndMenusPage::load(const QSettings &settings)
+{
+    Values values;
+    values.hasStatusBar = DocumentStatusBar::isKeptShown(settings);
+    for (const auto &[section, text] : StatusBarMenu::sections())
+        values.parts.push_back(StatusBarMenu::isKeptShown(settings, section));
+    values.hasShortTitle = MainWindow::hasKeptShortTitle(settings);
+    use(values);
 }
 
 void ToolbarAndMenusPage::restoreDefaults()

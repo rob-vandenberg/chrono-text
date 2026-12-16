@@ -26,9 +26,10 @@ class QComboBox;
 class QSettings;
 
 // --- Version ------------------------------------------------------------
-// colors_page.h 0.1.62
+// colors_page.h 0.1.66
 
 // --- Version history ----------------------------------------------------
+// v0.1.66: Import and Export
 // v0.1.62: A theme that gets another name
 // v0.1.61: The lists follow the themes there are
 // v0.1.60: Says that the Theme Editor is open
@@ -56,6 +57,8 @@ public:
     void save() override;
     void revert() override;
     void restoreDefaults() override;
+    void write(QSettings &settings) const override;
+    void load(const QSettings &settings) override;
 
     QComboBox *lightList() const;
     QComboBox *darkList() const;
