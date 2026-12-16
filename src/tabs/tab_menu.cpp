@@ -26,9 +26,10 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// tab_menu.cpp 0.2.84
+// tab_menu.cpp 0.2.89
 
 // --- Version history ----------------------------------------------------
+// v0.2.89: File Manager, Terminal, Default Viewer, Rename and Move to Trash
 // v0.2.84: The same menu for several tabs
 // v0.2.83: Two texts side by side
 // v0.2.82: Initial release
@@ -61,11 +62,11 @@ const std::vector<Line> &lines()
         {0, Kind::Item, QT_TRANSLATE_NOOP("TabMenu", "&Save"), Command::Save},
         {0, Kind::Item, QT_TRANSLATE_NOOP("TabMenu", "Save &As..."), Command::SaveAs},
         {0, Kind::Submenu, QT_TRANSLATE_NOOP("TabMenu", "&Open into")},
-        {1, Kind::Item, QT_TRANSLATE_NOOP("TabMenu", "&File Manager")},
-        {1, Kind::Item, QT_TRANSLATE_NOOP("TabMenu", "&Terminal")},
-        {1, Kind::Item, QT_TRANSLATE_NOOP("TabMenu", "&Default Viewer")},
-        {0, Kind::Item, QT_TRANSLATE_NOOP("TabMenu", "Re&name...")},
-        {0, Kind::Item, QT_TRANSLATE_NOOP("TabMenu", "Move to &Trash")},
+        {1, Kind::Item, QT_TRANSLATE_NOOP("TabMenu", "&File Manager"), Command::ShowInFileManager},
+        {1, Kind::Item, QT_TRANSLATE_NOOP("TabMenu", "&Terminal"), Command::OpenTerminal},
+        {1, Kind::Item, QT_TRANSLATE_NOOP("TabMenu", "&Default Viewer"), Command::OpenInDefaultViewer},
+        {0, Kind::Item, QT_TRANSLATE_NOOP("TabMenu", "Re&name..."), Command::Rename},
+        {0, Kind::Item, QT_TRANSLATE_NOOP("TabMenu", "Move to &Trash"), Command::MoveToTrash},
         {0, Kind::Item, QT_TRANSLATE_NOOP("TabMenu", "R&eload"), Command::ReloadFromDisk},
         {0, Kind::Item, QT_TRANSLATE_NOOP("TabMenu", "P&rint...")},
         {0, Kind::Separator},

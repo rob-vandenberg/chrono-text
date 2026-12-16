@@ -52,9 +52,10 @@
 #include <optional>
 
 // --- Version ------------------------------------------------------------
-// test_workspace.cpp 0.2.85
+// test_workspace.cpp 0.2.89
 
 // --- Version history ----------------------------------------------------
+// v0.2.89: Open in Terminal works
 // v0.2.85: Initial release
 
 using namespace chrono_text;
@@ -146,7 +147,8 @@ void TestWorkspace::start()
         return m_answer.value_or(question.defaultAnswer);
     });
     m_window->workspacePanel()->setDesktop({.open = [this](const QUrl &url) { m_opened << url.toLocalFile(); return true; },
-                                            .showFile = [this](const QString &path) { m_shown << path; }});
+                                            .showFile = [this](const QString &path) { m_shown << path; },
+                                            .openTerminal = [this](const QString &folder) { m_shown << "terminal " + folder; return true; }});
     m_window->resize(1000, 600);
     m_window->show();
     QVERIFY(QTest::qWaitForWindowActive(m_window.get()));
@@ -480,9 +482,9 @@ void TestWorkspace::theMenus()
     addFolder("work");
     QTRY_COMPARE(tree()->topLevelItem(0)->childCount(), 2);
     QCOMPARE(textsOf(menuOn(nullptr)), QStringList({"Add...", "Remove All"}));
-    QCOMPARE(textsOf(menuOn(row("work"))), QStringList({"Remove", "|", "Copy Path", "Find in Files...", "|", "Open in File Manager", "Open in Terminal (gray)"}));
-    QCOMPARE(textsOf(menuOn(row("work/sub"))), QStringList({"Copy Path", "Find in Files...", "|", "Open in File Manager", "Open in Terminal (gray)"}));
-    QCOMPARE(textsOf(menuOn(row("work/b.txt"))), QStringList({"Open", "|", "Copy Path", "Copy File Name", "Open in Default Program", "|", "Open in File Manager", "Open in Terminal (gray)"}));
+    QCOMPARE(textsOf(menuOn(row("work"))), QStringList({"Remove", "|", "Copy Path", "Find in Files...", "|", "Open in File Manager", "Open in Terminal"}));
+    QCOMPARE(textsOf(menuOn(row("work/sub"))), QStringList({"Copy Path", "Find in Files...", "|", "Open in File Manager", "Open in Terminal"}));
+    QCOMPARE(textsOf(menuOn(row("work/b.txt"))), QStringList({"Open", "|", "Copy Path", "Copy File Name", "Open in Default Program", "|", "Open in File Manager", "Open in Terminal"}));
     choose(row("work/sub"), "Copy Path");
     QCOMPARE(QGuiApplication::clipboard()->text(), at("work/sub"));
     choose(row("work/b.txt"), "Copy File Name");
@@ -526,6 +528,10 @@ void TestWorkspace::aProgramIsAskedFirst()
     m_answer = Answer::Yes;
     choose(row("work/tool.sh"), "Open in Default Program");
     QCOMPARE(m_opened, QStringList({at("work/notes.txt"), at("work/tool.sh")}));
+    m_shown.clear();
+    choose(row("work"), "Open in Terminal");
+    choose(row("work/tool.sh"), "Open in Terminal");
+    QCOMPARE(m_shown, QStringList({"terminal " + at("work"), "terminal " + at("work")}));
 }
 
 void TestWorkspace::filesThatAreGone()

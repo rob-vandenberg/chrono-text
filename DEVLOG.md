@@ -441,3 +441,7 @@ The toolbar, with 32 buttons and our own drawings for each in three styles, its 
 ## 0.2.88 (16 December 2026)
 
 The menu bar can be hidden and comes back with Alt or F10; at its right end are buttons for a new tab, the list of open files and closing the tab. Side panels that were open can open again at the next start. With this the View menu is done, except Text Direction and the Project Panels.
+
+## 0.2.89 (16 December 2026)
+
+The File menu, first part: a file in the file manager, a terminal or its default program, Rename and Move to Trash. A renaming can never replace a file, because the disk itself refuses it. The bar of Incremental Search now has the same protection as the panels: no key there changes the text.

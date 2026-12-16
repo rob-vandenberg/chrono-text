@@ -50,9 +50,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_text_command_keys.cpp 0.2.87
+// test_text_command_keys.cpp 0.2.89
 
 // --- Version history ----------------------------------------------------
+// v0.2.89: The bar of Incremental Search
 // v0.2.87: Initial release
 
 using namespace chrono_text;
@@ -69,6 +70,8 @@ private slots:
 
     void noKeyInAPanelChangesTheText_data();
     void noKeyInAPanelChangesTheText();
+    void noKeyInIncrementalSearchChangesTheText_data() { noKeyInAPanelChangesTheText_data(); }
+    void noKeyInIncrementalSearchChangesTheText();
     void aFieldInAPanelKeepsItsKeys();
     void theMenuStillWorks();
     void theFolderOfAFile();
@@ -156,6 +159,21 @@ void TestTextCommandKeys::noKeyInAPanelChangesTheText()
     QVERIFY(QTest::qWaitForWindowActive(m_window->functionListPanel()));
     m_window->functionListPanel()->list()->field()->setFocus();
     check(m_window->functionListPanel());
+}
+
+void TestTextCommandKeys::noKeyInIncrementalSearchChangesTheText()
+{
+    QFETCH(const QKeySequence, key);
+    area()->send(SCI_ADDTEXT, before.size(), reinterpret_cast<Scintilla::sptr_t>(before.constData()));
+    m_window->actionFor(Command::DuplicateLine)->setShortcut(QKeySequence("F9"));
+    area()->send(SCI_SETSEL, 2, 12);
+    QApplication::clipboard()->setText("pasted");
+    run(Command::IncrementalSearch);
+    QTRY_VERIFY(qobject_cast<QLineEdit *>(QApplication::focusWidget()) != nullptr);
+    QTest::keyClick(QApplication::focusWidget(), key[0].key(), key[0].keyboardModifiers());
+    QCoreApplication::processEvents();
+    QCOMPARE(text(), before);
+    QCOMPARE(m_window->documentTabs()->count(), 1);
 }
 
 void TestTextCommandKeys::aFieldInAPanelKeepsItsKeys()

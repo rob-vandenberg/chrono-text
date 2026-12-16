@@ -38,9 +38,10 @@
 #include <set>
 
 // --- Version ------------------------------------------------------------
-// file_commands.cpp 0.2.84
+// file_commands.cpp 0.2.89
 
 // --- Version history ----------------------------------------------------
+// v0.2.89: Renamed and trashed files
 // v0.2.84: Closes several chosen tabs
 // v0.2.83: Two areas of tabs: a document with two tabs
 // v0.2.81: A tab that follows its file is not read again or asked about
@@ -427,6 +428,24 @@ bool FileCommands::saveAll()
         allSaved = save(document) && allSaved;
     }
     return allSaved;
+}
+
+void FileCommands::takeRenamed(Document *document, const QString &path)
+{
+    document->setPath(path);
+    if (!document->isLanguageChosen())
+        document->setLanguage(languages::recognise(path, document->bytes()));
+    emit fileOpened(path);  // it is no closed file, if it was one under this name
+}
+
+void FileCommands::removeTrashed(Document *document)
+{
+    m_tabs->remove(document);
+    if (m_tabs->count() == 0) {
+        newFile();
+        keepOnlyTab();
+    }
+    m_tabs->current()->textArea()->setFocus();
 }
 
 void FileCommands::removeDocument(Document *document)

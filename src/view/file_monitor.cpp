@@ -32,9 +32,10 @@
 #include <sys/stat.h>
 
 // --- Version ------------------------------------------------------------
-// file_monitor.cpp 0.2.81
+// file_monitor.cpp 0.2.89
 
 // --- Version history ----------------------------------------------------
+// v0.2.89: A file renamed here is followed on
 // v0.2.81: Initial release
 
 namespace chrono_text {
@@ -66,9 +67,14 @@ FileMonitor::FileMonitor(Document *document)
 {
     m_timer.setSingleShot(true);
     connect(&m_timer, &QTimer::timeout, this, &FileMonitor::look);
-    // Saved under another name, or renamed: that is another file.
+    // Saved under another name: that is another file.
     connect(m_document, &Document::stateChanged, this, [this] {
-        if (m_document->isFollowing() && m_document->path() != m_path)
+        if (!m_document->isFollowing() || m_document->path() == m_path)
+            return;
+        struct stat state{};
+        if (::stat(QFile::encodeName(m_document->path()).constData(), &state) == 0 && state.st_ino == m_file && state.st_dev == m_disk)
+            m_path = m_document->path();  // renamed here
+        else
             stop();
     });
 }

@@ -34,9 +34,10 @@
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// document.cpp 0.2.83
+// document.cpp 0.2.89
 
 // --- Version history ----------------------------------------------------
+// v0.2.89: A name the user gave a tab without a file
 // v0.2.83: A second text area with the same text
 // v0.2.82: The color of its tab
 // v0.2.81: The tab that follows its file
@@ -159,6 +160,7 @@ void Document::setPath(const QString &path)
 {
     m_path = path;
     m_newNumber = 0;
+    m_givenName.clear();
     emit stateChanged();
 }
 
@@ -178,10 +180,20 @@ void Document::setNewNumber(int number)
     emit stateChanged();
 }
 
+void Document::setGivenName(const QString &name)
+{
+    if (name == m_givenName)
+        return;
+    m_givenName = name;
+    emit stateChanged();
+}
+
 QString Document::displayName() const
 {
     if (!isNew())
         return QFileInfo(m_path).fileName();
+    if (!m_givenName.isEmpty())
+        return m_givenName;
     return m_firstLine.isEmpty() ? QCoreApplication::translate("Documents", "new %1").arg(m_newNumber) : m_firstLine;
 }
 

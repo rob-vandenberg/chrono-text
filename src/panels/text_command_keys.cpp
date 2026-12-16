@@ -17,16 +17,17 @@
 
 #include "panels/text_command_keys.h"
 
-#include "panels/dock_panel.h"
-
 #include <QAction>
 #include <QApplication>
 #include <QEvent>
 
+#include <utility>
+
 // --- Version ------------------------------------------------------------
-// text_command_keys.cpp 0.2.87
+// text_command_keys.cpp 0.2.89
 
 // --- Version history ----------------------------------------------------
+// v0.2.89: Only from the text, whatever field has the keyboard
 // v0.2.87: Initial release
 
 namespace chrono_text {
@@ -112,6 +113,12 @@ bool changesText(Command command)
     }
 }
 
+TextCommandKeys::TextCommandKeys(std::function<bool(const QWidget *)> isText, QObject *parent)
+    : QObject(parent)
+    , m_isText(std::move(isText))
+{
+}
+
 void TextCommandKeys::guard(QAction *item)
 {
     item->installEventFilter(this);  // once, however often it is asked
@@ -121,11 +128,8 @@ bool TextCommandKeys::eventFilter(QObject *watched, QEvent *event)
 {
     if (event->type() != QEvent::Shortcut)
         return QObject::eventFilter(watched, event);
-    for (const QWidget *widget = QApplication::focusWidget(); widget != nullptr; widget = widget->parentWidget()) {
-        if (qobject_cast<const DockPanel *>(widget) != nullptr)
-            return true;
-    }
-    return false;
+    const QWidget *widget = QApplication::focusWidget();
+    return widget != nullptr && !m_isText(widget);
 }
 
 } // namespace chrono_text

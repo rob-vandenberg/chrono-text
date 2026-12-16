@@ -34,13 +34,13 @@
 #include <QHBoxLayout>
 #include <QMenu>
 #include <QToolButton>
-#include <QUrl>
 #include <QVBoxLayout>
 
 // --- Version ------------------------------------------------------------
-// workspace_panel.cpp 0.2.85
+// workspace_panel.cpp 0.2.89
 
 // --- Version history ----------------------------------------------------
+// v0.2.89: Open in Terminal
 // v0.2.85: Initial release
 
 namespace chrono_text {
@@ -65,7 +65,7 @@ QString askFolder(QWidget *parent, const QString &start)
 WorkspacePanel::WorkspacePanel(Parts parts, QSettings *settings, QMainWindow *window)
     : DockPanel(QStringLiteral("folder-as-workspace"), Qt::LeftDockWidgetArea | Qt::RightDockWidgetArea, Qt::LeftDockWidgetArea, firstWidth, settings, window)
     , m_parts(std::move(parts))
-    , m_desktop(standardDesktop())
+    , m_opener(m_parts.files)
     , m_chooseFolder(askFolder)
     , m_tree(new FolderTree(settings, m_parts.files->settings().followsWorkspaceLinks))
     , m_unfold(new QToolButton)
@@ -185,34 +185,6 @@ void WorkspacePanel::tellCannotOpen(const QString &path) const
     m_parts.files->askQuestion(question);
 }
 
-void WorkspacePanel::openInDefaultProgram(const QString &path)
-{
-    if (isProgram(path)) {
-        Question question;
-        question.kind = Question::Kind::Warning;
-        question.title = tr("Open in Default Program");
-        question.text = tr("\"%1\" is a program: opening it can start it.\nOpen it?").arg(path);
-        question.answers = {Answer::Yes, Answer::No};
-        question.defaultAnswer = Answer::No;
-        if (m_parts.files->askQuestion(question) != Answer::Yes)
-            return;
-    }
-    if (!QFileInfo::exists(path) || !m_desktop.open(QUrl::fromLocalFile(path)))
-        tellCannotOpen(path);
-}
-
-void WorkspacePanel::showInFileManager(const QString &path, bool isFolder)
-{
-    if (!QFileInfo::exists(path)) {
-        tellCannotOpen(path);
-        return;
-    }
-    if (!isFolder)
-        m_desktop.showFile(path);
-    else if (!m_desktop.open(QUrl::fromLocalFile(path)))
-        tellCannotOpen(path);
-}
-
 QMenu *WorkspacePanel::showMenu(QTreeWidgetItem *row, const QPoint &place)
 {
     using Kind = FolderTree::Kind;
@@ -247,13 +219,13 @@ QMenu *WorkspacePanel::showMenu(QTreeWidgetItem *row, const QPoint &place)
     menu->addAction(tr("Copy Path"), this, [copy, path] { copy(path); });
     if (kind == Kind::File) {
         menu->addAction(tr("Copy File Name"), this, [copy, path] { copy(path.section(u'/', -1)); });
-        menu->addAction(tr("Open in Default Program"), this, [this, path] { openInDefaultProgram(path); });
+        menu->addAction(tr("Open in Default Program"), this, [this, path] { m_opener.openInDefaultProgram(path); });
     } else {
         menu->addAction(tr("Find in Files..."), this, [this, path] { m_parts.findIn(path); })->setEnabled(isThere);
     }
     menu->addSeparator();
-    menu->addAction(tr("Open in File Manager"), this, [this, path, isFolder = kind != Kind::File] { showInFileManager(path, isFolder); })->setEnabled(isThere);
-    menu->addAction(tr("Open in Terminal"))->setEnabled(false);  // version 18 of the description
+    menu->addAction(tr("Open in File Manager"), this, [this, path] { m_opener.showInFileManager(path); })->setEnabled(isThere);
+    menu->addAction(tr("Open in Terminal"), this, [this, folder = kind == Kind::File ? QFileInfo(path).absolutePath() : path] { m_opener.openTerminalIn(folder); })->setEnabled(isThere);
     menu->popup(place);
     return menu;
 }

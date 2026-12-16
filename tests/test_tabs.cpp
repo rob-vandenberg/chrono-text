@@ -49,9 +49,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_tabs.cpp 0.2.82
+// test_tabs.cpp 0.2.89
 
 // --- Version history ----------------------------------------------------
+// v0.2.89: Rename works
 // v0.2.82: Initial release
 
 using namespace chrono_text;
@@ -276,7 +277,7 @@ void TestTabs::theMenuOfATab()
     QCoreApplication::sendEvent(bar(), &event);
     QCOMPARE(currentName(), QString("file 1.txt"));
     QVERIFY(menu() != nullptr && menu()->isVisible());
-    QVERIFY(!item(menu(), "Print...")->isEnabled() && !item(menu(), "Rename...")->isEnabled());
+    QVERIFY(!item(menu(), "Print...")->isEnabled() && item(menu(), "Rename...")->isEnabled());
     item(menu(), "Copy Name")->trigger();
     QCOMPARE(QGuiApplication::clipboard()->text(), QString("file 1.txt"));
     item(menu(), "Pin")->trigger();

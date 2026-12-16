@@ -562,7 +562,61 @@ msgctxt "CustomTexts|"
 msgid "The cursor ends up here"
 msgstr ""
 
-#: ../src/documents/document.cpp:185
+#: ../src/files_on_disk/desktop_opener.cpp:53
+msgctxt "DesktopOpener|"
+msgid "Open in Default Program"
+msgstr ""
+
+#: ../src/files_on_disk/desktop_opener.cpp:55
+#, qt-format
+msgctxt "DesktopOpener|"
+msgid "\"%1\" doesn't exist."
+msgstr ""
+
+#: ../src/files_on_disk/desktop_opener.cpp:62
+#, qt-format
+msgctxt "DesktopOpener|"
+msgid "Chrono Text is the program your desktop uses for \"%1\"."
+msgstr ""
+
+#: ../src/files_on_disk/desktop_opener.cpp:70
+#, qt-format
+msgctxt "DesktopOpener|"
+msgid ""
+"\"%1\" is a program: opening it can start it.\n"
+"Open it?"
+msgstr ""
+
+#: ../src/files_on_disk/desktop_opener.cpp:77
+#: ../src/files_on_disk/desktop_opener.cpp:86
+#, qt-format
+msgctxt "DesktopOpener|"
+msgid "\"%1\" can't be opened."
+msgstr ""
+
+#: ../src/files_on_disk/desktop_opener.cpp:82
+msgctxt "DesktopOpener|"
+msgid "Open in File Manager"
+msgstr ""
+
+#: ../src/files_on_disk/desktop_opener.cpp:90
+#: ../src/files_on_disk/desktop_opener.cpp:98
+#, qt-format
+msgctxt "DesktopOpener|"
+msgid "The folder \"%1\" doesn't exist."
+msgstr ""
+
+#: ../src/files_on_disk/desktop_opener.cpp:96
+msgctxt "DesktopOpener|"
+msgid "Open in Terminal"
+msgstr ""
+
+#: ../src/files_on_disk/desktop_opener.cpp:100
+msgctxt "DesktopOpener|"
+msgid "No terminal was found on this computer."
+msgstr ""
+
+#: ../src/documents/document.cpp:197
 #, qt-format
 msgctxt "Documents|"
 msgid "new %1"
@@ -610,18 +664,18 @@ msgid ""
 "Can't insert this text: the encoding %1 doesn't have the character \"%2\"."
 msgstr ""
 
-#: ../src/main_window.cpp:858
+#: ../src/main_window.cpp:863
 #, qt-format
 msgctxt "MainWindow|"
 msgid "Line %1 has no number. Nothing was sorted."
 msgstr ""
 
-#: ../src/main_window.cpp:871
+#: ../src/main_window.cpp:876
 msgctxt "MainWindow|"
 msgid "Clear Change History"
 msgstr ""
 
-#: ../src/main_window.cpp:872
+#: ../src/main_window.cpp:877
 msgctxt "MainWindow|"
 msgid ""
 "The marks of changed lines go, and Undo can't go back any more. The text "
@@ -1578,147 +1632,147 @@ msgctxt "Menu|"
 msgid "Convert to UTF-16 LE BOM"
 msgstr ""
 
-#: ../src/menus/file_menu.cpp:16
+#: ../src/menus/file_menu.cpp:17
 msgctxt "Menu|"
 msgid "&File"
 msgstr ""
 
-#: ../src/menus/file_menu.cpp:17
+#: ../src/menus/file_menu.cpp:18
 msgctxt "Menu|"
 msgid "&New"
 msgstr ""
 
-#: ../src/menus/file_menu.cpp:18
+#: ../src/menus/file_menu.cpp:19
 msgctxt "Menu|"
 msgid "&Open..."
 msgstr ""
 
-#: ../src/menus/file_menu.cpp:19
+#: ../src/menus/file_menu.cpp:20
 msgctxt "Menu|"
 msgid "Open Containing &Folder"
 msgstr ""
 
-#: ../src/menus/file_menu.cpp:20
+#: ../src/menus/file_menu.cpp:21
 msgctxt "Menu|"
 msgid "File Manager"
 msgstr ""
 
-#: ../src/menus/file_menu.cpp:21
+#: ../src/menus/file_menu.cpp:22
 msgctxt "Menu|"
 msgid "Terminal"
 msgstr ""
 
-#: ../src/menus/file_menu.cpp:23
+#: ../src/menus/file_menu.cpp:24
 msgctxt "Menu|"
 msgid "Folder as Workspace"
 msgstr ""
 
-#: ../src/menus/file_menu.cpp:24
+#: ../src/menus/file_menu.cpp:25
 msgctxt "Menu|"
 msgid "Open in &Default Viewer"
 msgstr ""
 
-#: ../src/menus/file_menu.cpp:25
+#: ../src/menus/file_menu.cpp:26
 msgctxt "Menu|"
 msgid "Open Folder as &Workspace..."
 msgstr ""
 
-#: ../src/menus/file_menu.cpp:26
+#: ../src/menus/file_menu.cpp:27
 msgctxt "Menu|"
 msgid "Re&load from Disk"
 msgstr ""
 
-#: ../src/menus/file_menu.cpp:27
+#: ../src/menus/file_menu.cpp:28
 msgctxt "Menu|"
 msgid "&Save"
 msgstr ""
 
-#: ../src/menus/file_menu.cpp:28
+#: ../src/menus/file_menu.cpp:29
 msgctxt "Menu|"
 msgid "Save &As..."
 msgstr ""
 
-#: ../src/menus/file_menu.cpp:29
+#: ../src/menus/file_menu.cpp:30
 msgctxt "Menu|"
 msgid "Save a Cop&y As..."
 msgstr ""
 
-#: ../src/menus/file_menu.cpp:30
+#: ../src/menus/file_menu.cpp:31
 msgctxt "Menu|"
 msgid "Sa&ve All"
 msgstr ""
 
-#: ../src/menus/file_menu.cpp:31
+#: ../src/menus/file_menu.cpp:32
 msgctxt "Menu|"
 msgid "&Rename..."
 msgstr ""
 
-#: ../src/menus/file_menu.cpp:32
+#: ../src/menus/file_menu.cpp:33
 msgctxt "Menu|"
 msgid "&Close"
 msgstr ""
 
-#: ../src/menus/file_menu.cpp:33
+#: ../src/menus/file_menu.cpp:34
 msgctxt "Menu|"
 msgid "Clos&e All"
 msgstr ""
 
-#: ../src/menus/file_menu.cpp:34
+#: ../src/menus/file_menu.cpp:35
 msgctxt "Menu|"
 msgid "Close &Multiple Documents"
 msgstr ""
 
-#: ../src/menus/file_menu.cpp:35
+#: ../src/menus/file_menu.cpp:36
 msgctxt "Menu|"
 msgid "Close All but Active Document"
 msgstr ""
 
-#: ../src/menus/file_menu.cpp:36
+#: ../src/menus/file_menu.cpp:37
 msgctxt "Menu|"
 msgid "Close All but Pinned Documents"
 msgstr ""
 
-#: ../src/menus/file_menu.cpp:37
+#: ../src/menus/file_menu.cpp:38
 msgctxt "Menu|"
 msgid "Close All to the Left"
 msgstr ""
 
-#: ../src/menus/file_menu.cpp:38
+#: ../src/menus/file_menu.cpp:39
 msgctxt "Menu|"
 msgid "Close All to the Right"
 msgstr ""
 
-#: ../src/menus/file_menu.cpp:39
+#: ../src/menus/file_menu.cpp:40
 msgctxt "Menu|"
 msgid "Close All Unchanged"
 msgstr ""
 
-#: ../src/menus/file_menu.cpp:40
+#: ../src/menus/file_menu.cpp:41
 msgctxt "Menu|"
 msgid "Move to &Trash"
 msgstr ""
 
-#: ../src/menus/file_menu.cpp:42
+#: ../src/menus/file_menu.cpp:43
 msgctxt "Menu|"
 msgid "Load Sess&ion..."
 msgstr ""
 
-#: ../src/menus/file_menu.cpp:43
+#: ../src/menus/file_menu.cpp:44
 msgctxt "Menu|"
 msgid "Save Sess&ion..."
 msgstr ""
 
-#: ../src/menus/file_menu.cpp:45
+#: ../src/menus/file_menu.cpp:46
 msgctxt "Menu|"
 msgid "&Print..."
 msgstr ""
 
-#: ../src/menus/file_menu.cpp:46
+#: ../src/menus/file_menu.cpp:47
 msgctxt "Menu|"
 msgid "Print No&w"
 msgstr ""
 
-#: ../src/menus/file_menu.cpp:48
+#: ../src/menus/file_menu.cpp:49
 msgctxt "Menu|"
 msgid "E&xit"
 msgstr ""
@@ -5581,187 +5635,187 @@ msgctxt "Summary|"
 msgid "Selected ranges:"
 msgstr ""
 
-#: ../src/tabs/tab_menu.cpp:52
+#: ../src/tabs/tab_menu.cpp:53
 msgctxt "TabMenu|"
 msgid "&Close"
 msgstr ""
 
-#: ../src/tabs/tab_menu.cpp:53
+#: ../src/tabs/tab_menu.cpp:54
 msgctxt "TabMenu|"
 msgid "Close &Multiple Tabs"
 msgstr ""
 
-#: ../src/tabs/tab_menu.cpp:54
+#: ../src/tabs/tab_menu.cpp:55
 msgctxt "TabMenu|"
 msgid "Close All but &This"
 msgstr ""
 
-#: ../src/tabs/tab_menu.cpp:55
+#: ../src/tabs/tab_menu.cpp:56
 msgctxt "TabMenu|"
 msgid "Close All but &Pinned"
 msgstr ""
 
-#: ../src/tabs/tab_menu.cpp:56
+#: ../src/tabs/tab_menu.cpp:57
 msgctxt "TabMenu|"
 msgid "Close All to the &Left"
 msgstr ""
 
-#: ../src/tabs/tab_menu.cpp:57
+#: ../src/tabs/tab_menu.cpp:58
 msgctxt "TabMenu|"
 msgid "Close All to the &Right"
 msgstr ""
 
-#: ../src/tabs/tab_menu.cpp:58
+#: ../src/tabs/tab_menu.cpp:59
 msgctxt "TabMenu|"
 msgid "Close All &Unchanged"
 msgstr ""
 
-#: ../src/tabs/tab_menu.cpp:61
+#: ../src/tabs/tab_menu.cpp:62
 msgctxt "TabMenu|"
 msgid "&Save"
 msgstr ""
 
-#: ../src/tabs/tab_menu.cpp:62
+#: ../src/tabs/tab_menu.cpp:63
 msgctxt "TabMenu|"
 msgid "Save &As..."
 msgstr ""
 
-#: ../src/tabs/tab_menu.cpp:63
+#: ../src/tabs/tab_menu.cpp:64
 msgctxt "TabMenu|"
 msgid "&Open into"
 msgstr ""
 
-#: ../src/tabs/tab_menu.cpp:64
+#: ../src/tabs/tab_menu.cpp:65
 msgctxt "TabMenu|"
 msgid "&File Manager"
 msgstr ""
 
-#: ../src/tabs/tab_menu.cpp:65
+#: ../src/tabs/tab_menu.cpp:66
 msgctxt "TabMenu|"
 msgid "&Terminal"
 msgstr ""
 
-#: ../src/tabs/tab_menu.cpp:66
+#: ../src/tabs/tab_menu.cpp:67
 msgctxt "TabMenu|"
 msgid "&Default Viewer"
 msgstr ""
 
-#: ../src/tabs/tab_menu.cpp:67
+#: ../src/tabs/tab_menu.cpp:68
 msgctxt "TabMenu|"
 msgid "Re&name..."
 msgstr ""
 
-#: ../src/tabs/tab_menu.cpp:68
+#: ../src/tabs/tab_menu.cpp:69
 msgctxt "TabMenu|"
 msgid "Move to &Trash"
 msgstr ""
 
-#: ../src/tabs/tab_menu.cpp:69
+#: ../src/tabs/tab_menu.cpp:70
 msgctxt "TabMenu|"
 msgid "R&eload"
 msgstr ""
 
-#: ../src/tabs/tab_menu.cpp:70
+#: ../src/tabs/tab_menu.cpp:71
 msgctxt "TabMenu|"
 msgid "P&rint..."
 msgstr ""
 
-#: ../src/tabs/tab_menu.cpp:85
+#: ../src/tabs/tab_menu.cpp:86
 msgctxt "TabMenu|"
 msgid "App&ly Color to Tab"
 msgstr ""
 
-#: ../src/tabs/tab_menu.cpp:72
+#: ../src/tabs/tab_menu.cpp:73
 msgctxt "TabMenu|"
 msgid "Read-Onl&y"
 msgstr ""
 
-#: ../src/tabs/tab_menu.cpp:73
+#: ../src/tabs/tab_menu.cpp:74
 msgctxt "TabMenu|"
 msgid "Read-Only Permiss&ion"
 msgstr ""
 
-#: ../src/tabs/tab_menu.cpp:75
+#: ../src/tabs/tab_menu.cpp:76
 msgctxt "TabMenu|"
 msgid "Copy to Clip&board"
 msgstr ""
 
-#: ../src/tabs/tab_menu.cpp:76
+#: ../src/tabs/tab_menu.cpp:77
 msgctxt "TabMenu|"
 msgid "Copy Full &Path"
 msgstr ""
 
-#: ../src/tabs/tab_menu.cpp:77
+#: ../src/tabs/tab_menu.cpp:78
 msgctxt "TabMenu|"
 msgid "Copy &Name"
 msgstr ""
 
-#: ../src/tabs/tab_menu.cpp:78
+#: ../src/tabs/tab_menu.cpp:79
 msgctxt "TabMenu|"
 msgid "Copy &Folder"
 msgstr ""
 
-#: ../src/tabs/tab_menu.cpp:79
+#: ../src/tabs/tab_menu.cpp:80
 msgctxt "TabMenu|"
 msgid "Mo&ve Document"
 msgstr ""
 
-#: ../src/tabs/tab_menu.cpp:80
+#: ../src/tabs/tab_menu.cpp:81
 msgctxt "TabMenu|"
 msgid "Move to &Start"
 msgstr ""
 
-#: ../src/tabs/tab_menu.cpp:81
+#: ../src/tabs/tab_menu.cpp:82
 msgctxt "TabMenu|"
 msgid "Move to &End"
 msgstr ""
 
-#: ../src/tabs/tab_menu.cpp:83
+#: ../src/tabs/tab_menu.cpp:84
 msgctxt "TabMenu|"
 msgid "Move to Other &View"
 msgstr ""
 
-#: ../src/tabs/tab_menu.cpp:84
+#: ../src/tabs/tab_menu.cpp:85
 msgctxt "TabMenu|"
 msgid "&Clone to Other View"
 msgstr ""
 
-#: ../src/tabs/tab_menu.cpp:86
+#: ../src/tabs/tab_menu.cpp:87
 msgctxt "TabMenu|"
 msgid "Apply Color &1"
 msgstr ""
 
-#: ../src/tabs/tab_menu.cpp:87
+#: ../src/tabs/tab_menu.cpp:88
 msgctxt "TabMenu|"
 msgid "Apply Color &2"
 msgstr ""
 
-#: ../src/tabs/tab_menu.cpp:88
+#: ../src/tabs/tab_menu.cpp:89
 msgctxt "TabMenu|"
 msgid "Apply Color &3"
 msgstr ""
 
-#: ../src/tabs/tab_menu.cpp:89
+#: ../src/tabs/tab_menu.cpp:90
 msgctxt "TabMenu|"
 msgid "Apply Color &4"
 msgstr ""
 
-#: ../src/tabs/tab_menu.cpp:90
+#: ../src/tabs/tab_menu.cpp:91
 msgctxt "TabMenu|"
 msgid "Apply Color &5"
 msgstr ""
 
-#: ../src/tabs/tab_menu.cpp:91
+#: ../src/tabs/tab_menu.cpp:92
 msgctxt "TabMenu|"
 msgid "&Remove Color"
 msgstr ""
 
-#: ../src/tabs/tab_menu.cpp:120
+#: ../src/tabs/tab_menu.cpp:121
 msgctxt "TabMenu|"
 msgid "&Unpin"
 msgstr ""
 
-#: ../src/tabs/tab_menu.cpp:120
+#: ../src/tabs/tab_menu.cpp:121
 msgctxt "TabMenu|"
 msgid "&Pin"
 msgstr ""
@@ -10683,6 +10737,73 @@ msgctxt "chrono_text::CustomTextDialog|"
 msgid "no key"
 msgstr ""
 
+#: ../src/files_on_disk/disk_commands.cpp:111
+msgctxt "chrono_text::DiskCommands|"
+msgid "A name is needed."
+msgstr ""
+
+#: ../src/files_on_disk/disk_commands.cpp:115
+#: ../src/files_on_disk/disk_commands.cpp:126
+msgctxt "chrono_text::DiskCommands|"
+msgid "Another tab has this name."
+msgstr ""
+
+#: ../src/files_on_disk/disk_commands.cpp:118
+msgctxt "chrono_text::DiskCommands|"
+msgid "A name can't have a \"/\" in it."
+msgstr ""
+
+#: ../src/files_on_disk/disk_commands.cpp:121
+msgctxt "chrono_text::DiskCommands|"
+msgid "A file can't have this name."
+msgstr ""
+
+#: ../src/files_on_disk/disk_commands.cpp:124
+#: ../src/files_on_disk/disk_commands.cpp:141
+#, qt-format
+msgctxt "chrono_text::DiskCommands|"
+msgid "\"%1\" exists already."
+msgstr ""
+
+#: ../src/files_on_disk/disk_commands.cpp:143
+#: ../src/files_on_disk/disk_commands.cpp:161
+#, qt-format
+msgctxt "chrono_text::DiskCommands|"
+msgid "The file \"%1\" doesn't exist any more."
+msgstr ""
+
+#: ../src/files_on_disk/disk_commands.cpp:147
+msgctxt "chrono_text::DiskCommands|"
+msgid ""
+"The file can't be renamed. Perhaps you may not change its folder, or the "
+"disk doesn't allow this name."
+msgstr ""
+
+#: ../src/files_on_disk/disk_commands.cpp:156
+#: ../src/files_on_disk/disk_commands.cpp:165
+msgctxt "chrono_text::DiskCommands|"
+msgid "Move to Trash"
+msgstr ""
+
+#: ../src/files_on_disk/disk_commands.cpp:166
+#, qt-format
+msgctxt "chrono_text::DiskCommands|"
+msgid "Move \"%1\" to the trash?"
+msgstr ""
+
+#: ../src/files_on_disk/disk_commands.cpp:168
+msgctxt "chrono_text::DiskCommands|"
+msgid "The changes you didn't save are lost."
+msgstr ""
+
+#: ../src/files_on_disk/disk_commands.cpp:175
+#, qt-format
+msgctxt "chrono_text::DiskCommands|"
+msgid ""
+"\"%1\" can't be moved to the trash. Perhaps its drive has no trash, or you "
+"may not change its folder. The file is still there."
+msgstr ""
+
 #: ../src/panels/dock_panel.cpp:157
 msgctxt "chrono_text::DockPanel|"
 msgid "Put it back"
@@ -10820,12 +10941,12 @@ msgctxt "chrono_text::EncodingCommands|"
 msgid "Cannot open file \"%1\"."
 msgstr ""
 
-#: ../src/documents/file_commands.cpp:243
+#: ../src/documents/file_commands.cpp:244
 msgctxt "chrono_text::FileCommands|"
 msgid "Amount of files to open is too large"
 msgstr ""
 
-#: ../src/documents/file_commands.cpp:244
+#: ../src/documents/file_commands.cpp:245
 #, qt-format
 msgctxt "chrono_text::FileCommands|"
 msgid ""
@@ -10833,12 +10954,12 @@ msgid ""
 "Are you sure to open them?"
 msgstr ""
 
-#: ../src/documents/file_commands.cpp:266
+#: ../src/documents/file_commands.cpp:267
 msgctxt "chrono_text::FileCommands|"
 msgid "Cannot open file"
 msgstr ""
 
-#: ../src/documents/file_commands.cpp:266
+#: ../src/documents/file_commands.cpp:267
 #, qt-format
 msgctxt "chrono_text::FileCommands|"
 msgid ""
@@ -10846,48 +10967,48 @@ msgid ""
 "Folder \"%2\" doesn't exist."
 msgstr ""
 
-#: ../src/documents/file_commands.cpp:271
-#: ../src/documents/file_commands.cpp:279
+#: ../src/documents/file_commands.cpp:272
+#: ../src/documents/file_commands.cpp:280
 msgctxt "chrono_text::FileCommands|"
 msgid "Create new file"
 msgstr ""
 
-#: ../src/documents/file_commands.cpp:272
+#: ../src/documents/file_commands.cpp:273
 #, qt-format
 msgctxt "chrono_text::FileCommands|"
 msgid "\"%1\" doesn't exist. Create it?"
 msgstr ""
 
-#: ../src/documents/file_commands.cpp:279
+#: ../src/documents/file_commands.cpp:280
 #, qt-format
 msgctxt "chrono_text::FileCommands|"
 msgid "Cannot create the file \"%1\"."
 msgstr ""
 
-#: ../src/documents/file_commands.cpp:285
-#: ../src/documents/file_commands.cpp:357
-#: ../src/documents/file_commands.cpp:391
-#: ../src/documents/file_commands.cpp:643
-#: ../src/documents/file_commands.cpp:756
+#: ../src/documents/file_commands.cpp:286
+#: ../src/documents/file_commands.cpp:358
+#: ../src/documents/file_commands.cpp:392
+#: ../src/documents/file_commands.cpp:662
+#: ../src/documents/file_commands.cpp:775
 msgctxt "chrono_text::FileCommands|"
 msgid "ERROR"
 msgstr ""
 
-#: ../src/documents/file_commands.cpp:285
-#: ../src/documents/file_commands.cpp:643
-#: ../src/documents/file_commands.cpp:756
+#: ../src/documents/file_commands.cpp:286
+#: ../src/documents/file_commands.cpp:662
+#: ../src/documents/file_commands.cpp:775
 #, qt-format
 msgctxt "chrono_text::FileCommands|"
 msgid "Cannot open file \"%1\"."
 msgstr ""
 
-#: ../src/documents/file_commands.cpp:312
-#: ../src/documents/file_commands.cpp:316
+#: ../src/documents/file_commands.cpp:313
+#: ../src/documents/file_commands.cpp:317
 msgctxt "chrono_text::FileCommands|"
 msgid "Save failed"
 msgstr ""
 
-#: ../src/documents/file_commands.cpp:312
+#: ../src/documents/file_commands.cpp:313
 msgctxt "chrono_text::FileCommands|"
 msgid ""
 "Failed to save file.\n"
@@ -10895,17 +11016,17 @@ msgid ""
 "saved."
 msgstr ""
 
-#: ../src/documents/file_commands.cpp:316
+#: ../src/documents/file_commands.cpp:317
 msgctxt "chrono_text::FileCommands|"
 msgid "Please check whether if this file is opened in another program."
 msgstr ""
 
-#: ../src/documents/file_commands.cpp:327
+#: ../src/documents/file_commands.cpp:328
 msgctxt "chrono_text::FileCommands|"
 msgid "Save Failed - File is Read-Only"
 msgstr ""
 
-#: ../src/documents/file_commands.cpp:328
+#: ../src/documents/file_commands.cpp:329
 #, qt-format
 msgctxt "chrono_text::FileCommands|"
 msgid ""
@@ -10914,49 +11035,49 @@ msgid ""
 "Please remove read-only then save your file."
 msgstr ""
 
-#: ../src/documents/file_commands.cpp:351
+#: ../src/documents/file_commands.cpp:352
 msgctxt "chrono_text::FileCommands|"
 msgid "Save As"
 msgstr ""
 
-#: ../src/documents/file_commands.cpp:357
-#: ../src/documents/file_commands.cpp:391
+#: ../src/documents/file_commands.cpp:358
+#: ../src/documents/file_commands.cpp:392
 msgctxt "chrono_text::FileCommands|"
 msgid "The file is already opened in Chrono Text."
 msgstr ""
 
-#: ../src/documents/file_commands.cpp:385
+#: ../src/documents/file_commands.cpp:386
 msgctxt "chrono_text::FileCommands|"
 msgid "Save a Copy As"
 msgstr ""
 
-#: ../src/documents/file_commands.cpp:409
+#: ../src/documents/file_commands.cpp:410
 msgctxt "chrono_text::FileCommands|"
 msgid "Save All"
 msgstr ""
 
-#: ../src/documents/file_commands.cpp:410
+#: ../src/documents/file_commands.cpp:411
 msgctxt "chrono_text::FileCommands|"
 msgid "Are you sure you want to save all modified files?"
 msgstr ""
 
-#: ../src/documents/file_commands.cpp:464
+#: ../src/documents/file_commands.cpp:483
 msgctxt "chrono_text::FileCommands|"
 msgid "Save"
 msgstr ""
 
-#: ../src/documents/file_commands.cpp:465
+#: ../src/documents/file_commands.cpp:484
 #, qt-format
 msgctxt "chrono_text::FileCommands|"
 msgid "Save file \"%1\" ?"
 msgstr ""
 
-#: ../src/documents/file_commands.cpp:622
+#: ../src/documents/file_commands.cpp:641
 msgctxt "chrono_text::FileCommands|"
 msgid "Reload"
 msgstr ""
 
-#: ../src/documents/file_commands.cpp:625
+#: ../src/documents/file_commands.cpp:644
 #, qt-format
 msgctxt "chrono_text::FileCommands|"
 msgid ""
@@ -10966,7 +11087,7 @@ msgid ""
 "Do you want to reload it and lose the changes made in Chrono Text?"
 msgstr ""
 
-#: ../src/documents/file_commands.cpp:629
+#: ../src/documents/file_commands.cpp:648
 #, qt-format
 msgctxt "chrono_text::FileCommands|"
 msgid ""
@@ -10976,12 +11097,12 @@ msgid ""
 "Do you want to reload it?"
 msgstr ""
 
-#: ../src/documents/file_commands.cpp:720
+#: ../src/documents/file_commands.cpp:739
 msgctxt "chrono_text::FileCommands|"
 msgid "Keep non existing file"
 msgstr ""
 
-#: ../src/documents/file_commands.cpp:721
+#: ../src/documents/file_commands.cpp:740
 #, qt-format
 msgctxt "chrono_text::FileCommands|"
 msgid ""
@@ -11994,6 +12115,26 @@ msgctxt "chrono_text::ReadOnlyCommands|"
 msgid "\"%1\" still can't be written. It may be on a drive that is read-only."
 msgstr ""
 
+#: ../src/files_on_disk/rename_window.cpp:46
+msgctxt "chrono_text::RenameWindow|"
+msgid "Rename"
+msgstr ""
+
+#: ../src/files_on_disk/rename_window.cpp:49
+msgctxt "chrono_text::RenameWindow|"
+msgid "New &name:"
+msgstr ""
+
+#: ../src/files_on_disk/rename_window.cpp:58
+msgctxt "chrono_text::RenameWindow|"
+msgid "OK"
+msgstr ""
+
+#: ../src/files_on_disk/rename_window.cpp:60
+msgctxt "chrono_text::RenameWindow|"
+msgid "Cancel"
+msgstr ""
+
 #: ../src/search_results/result_list.cpp:178
 #: ../src/search_results/result_list.cpp:184
 msgctxt "chrono_text::ResultList|"
@@ -12325,61 +12466,52 @@ msgctxt "chrono_text::WorkspacePanel|"
 msgid "\"%1\" can't be opened."
 msgstr ""
 
-#: ../src/workspace/workspace_panel.cpp:193
-#: ../src/workspace/workspace_panel.cpp:250
+#: ../src/workspace/workspace_panel.cpp:222
 msgctxt "chrono_text::WorkspacePanel|"
 msgid "Open in Default Program"
 msgstr ""
 
-#: ../src/workspace/workspace_panel.cpp:194
-#, qt-format
-msgctxt "chrono_text::WorkspacePanel|"
-msgid ""
-"\"%1\" is a program: opening it can start it.\n"
-"Open it?"
-msgstr ""
-
-#: ../src/workspace/workspace_panel.cpp:224
+#: ../src/workspace/workspace_panel.cpp:196
 msgctxt "chrono_text::WorkspacePanel|"
 msgid "Add..."
 msgstr ""
 
-#: ../src/workspace/workspace_panel.cpp:225
+#: ../src/workspace/workspace_panel.cpp:197
 msgctxt "chrono_text::WorkspacePanel|"
 msgid "Remove All"
 msgstr ""
 
-#: ../src/workspace/workspace_panel.cpp:233
+#: ../src/workspace/workspace_panel.cpp:205
 msgctxt "chrono_text::WorkspacePanel|"
 msgid "Remove"
 msgstr ""
 
-#: ../src/workspace/workspace_panel.cpp:244
+#: ../src/workspace/workspace_panel.cpp:216
 msgctxt "chrono_text::WorkspacePanel|"
 msgid "Open"
 msgstr ""
 
-#: ../src/workspace/workspace_panel.cpp:247
+#: ../src/workspace/workspace_panel.cpp:219
 msgctxt "chrono_text::WorkspacePanel|"
 msgid "Copy Path"
 msgstr ""
 
-#: ../src/workspace/workspace_panel.cpp:249
+#: ../src/workspace/workspace_panel.cpp:221
 msgctxt "chrono_text::WorkspacePanel|"
 msgid "Copy File Name"
 msgstr ""
 
-#: ../src/workspace/workspace_panel.cpp:252
+#: ../src/workspace/workspace_panel.cpp:224
 msgctxt "chrono_text::WorkspacePanel|"
 msgid "Find in Files..."
 msgstr ""
 
-#: ../src/workspace/workspace_panel.cpp:255
+#: ../src/workspace/workspace_panel.cpp:227
 msgctxt "chrono_text::WorkspacePanel|"
 msgid "Open in File Manager"
 msgstr ""
 
-#: ../src/workspace/workspace_panel.cpp:256
+#: ../src/workspace/workspace_panel.cpp:228
 msgctxt "chrono_text::WorkspacePanel|"
 msgid "Open in Terminal"
 msgstr ""

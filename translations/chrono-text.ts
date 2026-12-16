@@ -580,9 +580,60 @@
     </message>
 </context>
 <context>
+    <name>DesktopOpener</name>
+    <message>
+        <location filename="../src/files_on_disk/desktop_opener.cpp" line="+53"/>
+        <source>Open in Default Program</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>&quot;%1&quot; doesn&apos;t exist.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+7"/>
+        <source>Chrono Text is the program your desktop uses for &quot;%1&quot;.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+8"/>
+        <source>&quot;%1&quot; is a program: opening it can start it.
+Open it?</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+7"/>
+        <location line="+9"/>
+        <source>&quot;%1&quot; can&apos;t be opened.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="-4"/>
+        <source>Open in File Manager</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+8"/>
+        <location line="+8"/>
+        <source>The folder &quot;%1&quot; doesn&apos;t exist.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="-2"/>
+        <source>Open in Terminal</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>No terminal was found on this computer.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>Documents</name>
     <message>
-        <location filename="../src/documents/document.cpp" line="+185"/>
+        <location filename="../src/documents/document.cpp" line="+197"/>
         <source>new %1</source>
         <translation type="unfinished"></translation>
     </message>
@@ -633,7 +684,7 @@
 <context>
     <name>MainWindow</name>
     <message>
-        <location filename="../src/main_window.cpp" line="+858"/>
+        <location filename="../src/main_window.cpp" line="+863"/>
         <source>Line %1 has no number. Nothing was sorted.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1605,7 +1656,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/menus/file_menu.cpp" line="+16"/>
+        <location filename="../src/menus/file_menu.cpp" line="+17"/>
         <source>&amp;File</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5718,7 +5769,7 @@
 <context>
     <name>TabMenu</name>
     <message>
-        <location filename="../src/tabs/tab_menu.cpp" line="+52"/>
+        <location filename="../src/tabs/tab_menu.cpp" line="+53"/>
         <source>&amp;Close</source>
         <translation type="unfinished"></translation>
     </message>
@@ -10818,6 +10869,68 @@
     </message>
 </context>
 <context>
+    <name>chrono_text::DiskCommands</name>
+    <message>
+        <location filename="../src/files_on_disk/disk_commands.cpp" line="+111"/>
+        <source>A name is needed.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <location line="+11"/>
+        <source>Another tab has this name.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="-8"/>
+        <source>A name can&apos;t have a &quot;/&quot; in it.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>A file can&apos;t have this name.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <location line="+17"/>
+        <source>&quot;%1&quot; exists already.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <location line="+18"/>
+        <source>The file &quot;%1&quot; doesn&apos;t exist any more.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="-14"/>
+        <source>The file can&apos;t be renamed. Perhaps you may not change its folder, or the disk doesn&apos;t allow this name.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+9"/>
+        <location line="+9"/>
+        <source>Move to Trash</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Move &quot;%1&quot; to the trash?</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>The changes you didn&apos;t save are lost.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+7"/>
+        <source>&quot;%1&quot; can&apos;t be moved to the trash. Perhaps its drive has no trash, or you may not change its folder. The file is still there.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>chrono_text::DockPanel</name>
     <message>
         <location filename="../src/panels/dock_panel.cpp" line="+157"/>
@@ -10967,7 +11080,7 @@ Continue?</source>
 <context>
     <name>chrono_text::FileCommands</name>
     <message>
-        <location filename="../src/documents/file_commands.cpp" line="+243"/>
+        <location filename="../src/documents/file_commands.cpp" line="+244"/>
         <source>Amount of files to open is too large</source>
         <translation type="unfinished"></translation>
     </message>
@@ -11008,20 +11121,20 @@ Folder &quot;%2&quot; doesn&apos;t exist.</source>
         <location line="+6"/>
         <location line="+72"/>
         <location line="+34"/>
-        <location line="+252"/>
+        <location line="+270"/>
         <location line="+113"/>
         <source>ERROR</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-471"/>
-        <location line="+358"/>
+        <location line="-489"/>
+        <location line="+376"/>
         <location line="+113"/>
         <source>Cannot open file &quot;%1&quot;.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-444"/>
+        <location line="-462"/>
         <location line="+4"/>
         <source>Save failed</source>
         <translation type="unfinished"></translation>
@@ -11076,7 +11189,7 @@ Please remove read-only then save your file.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+54"/>
+        <location line="+72"/>
         <source>Save</source>
         <translation type="unfinished"></translation>
     </message>
@@ -12114,6 +12227,29 @@ Keep this file in editor?</source>
     </message>
 </context>
 <context>
+    <name>chrono_text::RenameWindow</name>
+    <message>
+        <location filename="../src/files_on_disk/rename_window.cpp" line="+46"/>
+        <source>Rename</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>New &amp;name:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+9"/>
+        <source>OK</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Cancel</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>chrono_text::ResultList</name>
     <message>
         <location filename="../src/search_results/result_list.cpp" line="+178"/>
@@ -12469,19 +12605,12 @@ Keep this file in editor?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+9"/>
-        <location line="+57"/>
+        <location line="+38"/>
         <source>Open in Default Program</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-56"/>
-        <source>&quot;%1&quot; is a program: opening it can start it.
-Open it?</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location line="+30"/>
+        <location line="-26"/>
         <source>Add...</source>
         <translation type="unfinished"></translation>
     </message>

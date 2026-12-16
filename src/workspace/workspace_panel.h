@@ -18,7 +18,7 @@
 #pragma once
 
 #include "documents/questions.h"
-#include "file_manager.h"
+#include "files_on_disk/desktop_opener.h"
 #include "panels/dock_panel.h"
 
 #include <functional>
@@ -28,9 +28,10 @@ class QToolButton;
 class QTreeWidgetItem;
 
 // --- Version ------------------------------------------------------------
-// workspace_panel.h 0.2.87
+// workspace_panel.h 0.2.89
 
 // --- Version history ----------------------------------------------------
+// v0.2.89: Open in Terminal
 // v0.2.87: addFolder() is for the File menu too
 // v0.2.85: Initial release
 
@@ -70,7 +71,7 @@ public:
     QMenu *showMenu(QTreeWidgetItem *row, const QPoint &place);
 
     // The tests put their own in their place.
-    void setDesktop(Desktop desktop) { m_desktop = std::move(desktop); }
+    void setDesktop(Desktop desktop) { m_opener.setDesktop(std::move(desktop)); }
     void setFolderChooser(FolderChooser chooser) { m_chooseFolder = std::move(chooser); }
 
 protected:
@@ -78,15 +79,13 @@ protected:
 
 private:
     void openFile(const QString &path);
-    void openInDefaultProgram(const QString &path);
-    void showInFileManager(const QString &path, bool isFolder);
     void tellCannotOpen(const QString &path) const;
     void toText();
     void showUsable();
     void showIcons();
 
     Parts m_parts;
-    Desktop m_desktop;
+    DesktopOpener m_opener;
     FolderChooser m_chooseFolder;
     FolderTree *m_tree;
     QToolButton *m_unfold;

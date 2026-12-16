@@ -33,9 +33,10 @@ class ScintillaEditBase;
 class QWidget;
 
 // --- Version ------------------------------------------------------------
-// document.h 0.2.83
+// document.h 0.2.89
 
 // --- Version history ----------------------------------------------------
+// v0.2.89: A name the user gave a tab without a file
 // v0.2.83: A second text area with the same text
 // v0.2.82: The color of its tab
 // v0.2.81: The tab that follows its file
@@ -87,6 +88,9 @@ public:
     QString displayName() const;
     // displayName(), with no sign in it that a new file's name cannot have.
     QString suggestedFileName() const;
+    // The name the user gave a tab without a file; it goes before the others. Empty: none.
+    QString givenName() const { return m_givenName; }
+    void setGivenName(const QString &name);
     bool isNamedByFirstLine() const { return m_isNamedByFirstLine; }
     void setNamedByFirstLine(bool isNamed);
 
@@ -187,6 +191,7 @@ private:
     QString m_path;
     int m_newNumber = 0;
     bool m_isNamedByFirstLine = false;
+    QString m_givenName;
     QString m_firstLine;
     bool m_isUnreachable = false;
     std::optional<bool> m_wrapsLines;

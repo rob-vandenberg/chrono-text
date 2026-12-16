@@ -851,9 +851,18 @@ to 4), and the owner's decisions.
 3. A folder is read when it is unfolded, in the background: a slow or very large one never stops the window. Every two seconds the panel looks whether an unfolded folder changed, on every kind of disk: what is new, gone or renamed shows by itself, and what was chosen and unfolded stays so.
 4. Three buttons: Unfold all, Fold all and Locate the current file (grey when its file isn't in a root). Unfold all stops at 2,000 folders, and the status bar says so.
 5. Double click or Enter opens a file and goes to its text; on a folder they unfold or fold it. Delete takes a root out of the panel. Esc goes back to the text. Pointing at a root or a file shows its path. A file that went a moment ago gives a message, never the question whether to create it.
-6. Right click, or the menu key. On the empty room: Add..., Remove All. On a root: Remove; on a root and a folder: Copy Path, Find in Files..., Open in File Manager. On a file: Open, Copy Path, Copy File Name, Open in Default Program, Open in File Manager. A program, a script that may be run or a starter asks first before it opens in its default program. Open in Terminal is grey until a later version.
+6. Right click, or the menu key. On the empty room: Add..., Remove All. On a root: Remove; on a root and a folder: Copy Path, Find in Files..., Open in File Manager. On a file: Open, Copy Path, Copy File Name, Open in Default Program, Open in File Manager. A program, a script that may be run or a starter asks first before it opens in its default program. Open in Terminal, on everything that is there, opens a terminal in the folder, or in the folder of the file.
 7. The roots and what was unfolded are kept between starts. A root that isn't there, such as a drive that isn't connected, stays, grey and empty, and shows again as it was when it is back. So does a folder that may not be read.
 8. Links to folders show. They can be unfolded with Settings › Files › Opening and saving › Follow symbolic links in Folder as Workspace (off). Unfold all doesn't go into a folder that is also one of those it is in.
+
+### The file on disk (the File menu; description 21, version 18)
+
+1. Open Containing Folder: File Manager shows the folder, with the file selected when the file manager can do that; Terminal opens a terminal in that folder; Folder as Workspace puts the folder in its panel. Open in Default Viewer opens the file in the program the desktop uses for this kind of file. A program, a script that may be run or a starter asks first. When that program is Chrono Text itself, a sentence says so and nothing opens.
+2. The terminal is the one the desktop or the user chose (`xdg-terminal-exec`, the variable `TERMINAL`, the settings of KDE Plasma), else that of the desktop, else the first known one that is installed. Without one, a sentence says so.
+3. Rename... asks for a name, with the part before the extension selected. The file stays in its folder. A sentence under the field says why a name can't be, and OK is grey then: an empty name, one with a "/", one the disk doesn't take, or one that exists. An existing file is never replaced, also not one that appears at the last moment. Unsaved changes stay unsaved changes; bookmarks, folding, color, pin and the second tab stay. The language follows the new extension, unless it was chosen by hand. Monitoring goes on.
+4. For a tab without a file Rename... changes only the name of the tab; it can't be empty or the name of another tab. The name is kept between starts and offered at the first save.
+5. Move to Trash asks, with Cancel as default; with unsaved changes the question says that they are lost. The file goes to the trash of the desktop, from which it can be put back, and its tabs close. When that isn't possible, a sentence says so and the file stays: it is never deleted for good.
+6. All this is for the active tab, also in the menu of a tab. A tab without a file has only Rename... With several tabs chosen in the Document List they are grey.
 
 ### Function List (the View menu; description 20, version 16)
 
@@ -884,7 +893,7 @@ to 4), and the owner's decisions.
 
 ### Keys in a panel
 
-1. While a panel at a side has the keyboard, also a loose one, no key changes the text: not the keys of the Edit menu that change it, such as Cut, Paste, Undo, Delete and the line commands, not those of bookmarked lines, line endings, completion and custom texts, and not a key the user gave one of them. A field in a panel keeps its own keys. A click in a menu or on the toolbar always works.
+1. While a panel at a side, also a loose one, or the bar of Incremental Search has the keyboard, no key changes the text: not the keys of the Edit menu that change it, such as Cut, Paste, Undo, Delete and the line commands, not those of bookmarked lines, line endings, completion and custom texts, and not a key the user gave one of them. A field in a panel or in the bar keeps its own keys. A click in a menu or on the toolbar always works.
 
 ### Bookmarks and changed lines (the Search menu; description 17, version 2)
 

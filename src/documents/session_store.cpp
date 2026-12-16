@@ -38,9 +38,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// session_store.cpp 0.2.83
+// session_store.cpp 0.2.89
 
 // --- Version history ----------------------------------------------------
+// v0.2.89: The name the user gave a tab without a file
 // v0.2.83: The second area of tabs
 // v0.2.82: The color of a tab
 // v0.2.80: Word wrap and the folded parts
@@ -171,6 +172,8 @@ bool SessionStore::restore(const FileSettings &settings)
             document->setNewNumber(qMax(1, tab.value(QStringLiteral("new")).toInt()));
         else
             document->setPath(path);
+        if (path.isEmpty())
+            document->setGivenName(tab.value(QStringLiteral("name")).toString());
         document->setNamedByFirstLine(tab.value(QStringLiteral("namedByFirstLine")).toBool());
         QString encoding = tab.value(QStringLiteral("encoding")).toString(QStringLiteral("UTF-8"));
         const bool isRead = !fromBackup && !path.isEmpty() && readWholeFile(path, text);
@@ -347,6 +350,8 @@ bool SessionStore::store(bool isAnswered)
         QJsonObject tab;
         tab.insert(QStringLiteral("path"), document->path());
         tab.insert(QStringLiteral("new"), document->newNumber());
+        if (!document->givenName().isEmpty())
+            tab.insert(QStringLiteral("name"), document->givenName());
         tab.insert(QStringLiteral("pinned"), document->isPinned());
         if (document->tabColor() > 0)
             tab.insert(QStringLiteral("tabColor"), document->tabColor());

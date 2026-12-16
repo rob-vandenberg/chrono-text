@@ -24,9 +24,10 @@
 class QUrl;
 
 // --- Version ------------------------------------------------------------
-// file_manager.h 0.2.85
+// file_manager.h 0.2.89
 
 // --- Version history ----------------------------------------------------
+// v0.2.89: The terminal, the trash and the program of a file
 // v0.2.85: Tells a program file from a document
 // v0.2.76: Initial release
 
@@ -36,6 +37,9 @@ namespace chrono_text {
 struct Desktop {
     std::function<bool(const QUrl &)> open;              // in the program the desktop has for it
     std::function<void(const QString &path)> showFile;   // its folder in the file manager, with the file selected when that is possible
+    std::function<bool(const QString &folder)> openTerminal = {};
+    std::function<bool(const QString &path)> moveToTrash = {};       // false: the file is still there
+    std::function<QString(const QString &path)> programFor = {};     // the desktop file of the program it opens in, such as "kate.desktop"
 };
 
 Desktop standardDesktop();

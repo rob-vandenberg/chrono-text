@@ -17,6 +17,8 @@
 
 #include "file_manager.h"
 
+#include "files_on_disk/terminal.h"
+
 #include <QCoreApplication>
 #include <QDBusConnection>
 #include <QDBusMessage>
@@ -24,7 +26,10 @@
 #include <QDBusPendingReply>
 #include <QDesktopServices>
 #include <QFile>
+#include <QDir>
 #include <QFileInfo>
+#include <QProcess>
+#include <QStandardPaths>
 #include <QMimeDatabase>
 #include <QUrl>
 
@@ -32,9 +37,10 @@
 #include <array>
 
 // --- Version ------------------------------------------------------------
-// file_manager.cpp 0.2.85
+// file_manager.cpp 0.2.89
 
 // --- Version history ----------------------------------------------------
+// v0.2.89: The terminal, the trash and the program of a file
 // v0.2.85: Tells a program file from a document
 // v0.2.76: Initial release
 
@@ -61,11 +67,43 @@ void showFile(const QString &path)
     });
 }
 
+// Asked from the tool every desktop has for it; empty when it doesn't know.
+QString programFor(const QString &path)
+{
+    const QMimeType type = QMimeDatabase().mimeTypeForFile(path);
+    QStringList names = type.parentMimeTypes();
+    names.prepend(type.name());
+    for (const QString &name : names) {
+        QProcess question;
+        question.start(QStringLiteral("xdg-mime"), {QStringLiteral("query"), QStringLiteral("default"), name});
+        constexpr int longest = 2000;  // milliseconds
+        if (!question.waitForFinished(longest)) {
+            question.kill();
+            question.waitForFinished(longest);
+            return {};
+        }
+        if (const QString found = QString::fromLocal8Bit(question.readAllStandardOutput()).trimmed(); !found.isEmpty())
+            return found;
+    }
+    return {};
+}
+
+bool moveToTrash(const QString &path)
+{
+    // Qt makes the trash itself, but not the folder it is in: a new account can be without it.
+    QDir().mkpath(QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation));
+    return QFile::moveToTrash(path);
+}
+
 } // namespace
 
 Desktop standardDesktop()
 {
-    return {.open = [](const QUrl &url) { return QDesktopServices::openUrl(url); }, .showFile = showFile};
+    return {.open = [](const QUrl &url) { return QDesktopServices::openUrl(url); },
+            .showFile = showFile,
+            .openTerminal = openTerminal,
+            .moveToTrash = moveToTrash,
+            .programFor = programFor};
 }
 
 bool isProgram(const QString &path)

@@ -16,9 +16,10 @@
 #include <QtTest>
 
 // --- Version ------------------------------------------------------------
-// test_main_window.cpp 0.2.86
+// test_main_window.cpp 0.2.89
 
 // --- Version history ----------------------------------------------------
+// v0.2.89: Rename works
 // v0.2.86: Function List
 // v0.2.85: Folder as Workspace
 // v0.2.84: Document List and Document Map
@@ -392,7 +393,7 @@ void TestMainWindow::onlyTheWorkingItemsAreEnabled()
                                    "8",
                                    "Function Completion", "Word Completion", "Function Parameters Hint",
                                    "Function Parameters Previous Hint", "Function Parameters Next Hint", "Path Completion",
-                                   "Character &Panel", "Clipboard &History",
+                                   "Character &Panel", "Clipboard &History", "&Rename...",
                                    "Custom Text...", QString(QChar(0x26a0)), QString(QChar(0x2014)), "%date%"};
     // Every item of the Encoding menu works, and every language of the Language menu.
     QSet<QString> encodingItems;

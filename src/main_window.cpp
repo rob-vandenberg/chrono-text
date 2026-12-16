@@ -38,6 +38,7 @@
 #include "document_list/document_list_panel.h"
 #include "document_map/document_map_panel.h"
 #include "documents/document_tabs.h"
+#include "files_on_disk/disk_commands.h"
 #include "function_list/function_list_panel.h"
 #include "documents/file_commands.h"
 #include "documents/file_dialogs.h"
@@ -88,9 +89,10 @@
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// main_window.cpp 0.2.88
+// main_window.cpp 0.2.89
 
 // --- Version history ----------------------------------------------------
+// v0.2.89: Commands for the file on disk; the bar of Incremental Search keeps its keys
 // v0.2.88: The menu bar can be hidden; panels open again
 // v0.2.87: The toolbar; text commands do nothing from a panel
 // v0.2.86: Function List
@@ -257,6 +259,7 @@ MainWindow::MainWindow(QSettings *settings, const QString &backupFolder, QWidget
     m_textInserter->setLocalization(m_localization);
     m_documentCommands = new chrono_text::DocumentCommands({.tabs = m_tabs, .files = m_files, .editing = m_editing, .finder = m_finder}, m_actions, showResult, this);
     m_documentCommands->setLocalization(m_localization);
+    m_disk = new chrono_text::DiskCommands({.tabs = m_tabs, .files = m_files, .window = this}, m_actions);
     connect(m_documentCommands, &chrono_text::DocumentCommands::searchEngineAsked, this, &MainWindow::searchEngineAsked);
     m_view = new chrono_text::ViewCommands({.tabs = m_tabs, .styler = m_styler, .editing = m_editing, .settings = m_settings}, m_actions, this);
     m_completion = new chrono_text::AutoCompletion(m_tabs, chrono_text::keptCompletionRules(m_settings),
@@ -601,7 +604,9 @@ void MainWindow::openPanelsAgain()
 
 void MainWindow::guardTextCommands()
 {
-    auto *keys = new chrono_text::TextCommandKeys(this);
+    auto *keys = new chrono_text::TextCommandKeys([this](const QWidget *widget) {
+        return widget == this || widget == menuBar() || m_tabs == widget || m_tabs->isAncestorOf(widget);
+    }, this);
     for (const auto &[command, action] : m_actions) {
         if (chrono_text::changesText(command))
             keys->guard(action);
@@ -851,7 +856,7 @@ void MainWindow::run(Command command)
         m_files->reloadFromDisk(m_tabs->current());
         return;
     default:
-        if (m_tabCommands->run(command) || m_areaCommands->run(command) || m_modes->run(command) || m_fileView->run(command) || m_view->run(command) || m_completion->run(command) || m_documentCommands->run(command))
+        if (m_tabCommands->run(command) || m_areaCommands->run(command) || m_modes->run(command) || m_fileView->run(command) || m_disk->run(command) || m_view->run(command) || m_completion->run(command) || m_documentCommands->run(command))
             return;
         if (const std::optional<std::ptrdiff_t> line = chrono_text::runEditCommand(textArea(), command)) {
             constexpr int moment = 8000;  // milliseconds

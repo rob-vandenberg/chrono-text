@@ -30,9 +30,10 @@
 #include <ranges>
 
 // --- Version ------------------------------------------------------------
-// chosen_tabs.cpp 0.2.84
+// chosen_tabs.cpp 0.2.89
 
 // --- Version history ----------------------------------------------------
+// v0.2.89: Commands for one file only
 // v0.2.84: Initial release
 
 namespace chrono_text {
@@ -82,6 +83,11 @@ bool ChosenTabs::isUsable(Command command) const
     switch (command) {
     case Command::CloseAllToLeft:
     case Command::CloseAllToRight:
+    case Command::ShowInFileManager:
+    case Command::OpenTerminal:
+    case Command::OpenInDefaultViewer:
+    case Command::Rename:
+    case Command::MoveToTrash:
         return false;  // of which one?
     case Command::ReloadFromDisk:
     case Command::ReadOnlyPermission: {

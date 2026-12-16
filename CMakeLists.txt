@@ -1,10 +1,11 @@
 cmake_minimum_required(VERSION 3.16)
-project(chrono-text VERSION 0.2.88 LANGUAGES CXX)
+project(chrono-text VERSION 0.2.89 LANGUAGES CXX)
 
 # --- Version ------------------------------------------------------------
-# CMakeLists.txt 0.2.88
+# CMakeLists.txt 0.2.89
 
 # --- Version history ----------------------------------------------------
+# v0.2.89: The file on disk: where it is, Rename, Move to Trash
 # v0.2.88: The menu bar can be hidden, with its buttons
 # v0.2.87: The toolbar with its drawings
 # v0.2.86: Function List, with its definition files
@@ -149,6 +150,11 @@ add_library(chrono_text_core STATIC
     src/function_list/function_list_panel.cpp
     src/function_list/function_model.cpp
     src/function_list/function_search.cpp
+    src/files_on_disk/desktop_opener.cpp
+    src/files_on_disk/disk_commands.cpp
+    src/files_on_disk/file_rename.cpp
+    src/files_on_disk/rename_window.cpp
+    src/files_on_disk/terminal.cpp
     src/menu_bar_view.cpp
     src/tabs/tab_buttons.cpp
     src/panels/text_command_keys.cpp
@@ -684,6 +690,11 @@ target_compile_options(test_tab_areas PRIVATE -Wall -Wextra -Wpedantic)
 target_link_libraries(test_tab_areas PRIVATE chrono_text_core Qt6::Test)
 add_test(NAME test_tab_areas COMMAND test_tab_areas)
 set_tests_properties(test_tab_areas PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+add_executable(test_files_on_disk tests/test_files_on_disk.cpp)
+target_compile_options(test_files_on_disk PRIVATE -Wall -Wextra -Wpedantic)
+target_link_libraries(test_files_on_disk PRIVATE chrono_text_core Qt6::Test)
+add_test(NAME test_files_on_disk COMMAND test_files_on_disk)
+set_tests_properties(test_files_on_disk PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
 add_executable(test_panels_open_again tests/test_panels_open_again.cpp)
 target_compile_options(test_panels_open_again PRIVATE -Wall -Wextra -Wpedantic)
 target_link_libraries(test_panels_open_again PRIVATE chrono_text_core Qt6::Test)

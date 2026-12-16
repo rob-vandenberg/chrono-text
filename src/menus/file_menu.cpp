@@ -1,9 +1,10 @@
 #include "menus.h"
 
 // --- Version ------------------------------------------------------------
-// file_menu.cpp 0.2.87
+// file_menu.cpp 0.2.89
 
 // --- Version history ----------------------------------------------------
+// v0.2.89: File Manager, Terminal, Default Viewer, Rename and Move to Trash
 // v0.2.87: Open Containing Folder: Folder as Workspace
 // v0.2.85: Open Folder as Workspace
 // v0.0.12: Reload from Disk has its command
@@ -17,18 +18,18 @@ const MenuDefinition &fileMenu()
         {0, QT_TRANSLATE_NOOP("Menu", "&New"), "Ctrl+N", Command::New},
         {0, QT_TRANSLATE_NOOP("Menu", "&Open..."), "Ctrl+O", Command::Open},
         {0, QT_TRANSLATE_NOOP("Menu", "Open Containing &Folder")},
-        {1, QT_TRANSLATE_NOOP("Menu", "File Manager")},
-        {1, QT_TRANSLATE_NOOP("Menu", "Terminal")},
+        {1, QT_TRANSLATE_NOOP("Menu", "File Manager"), "", Command::ShowInFileManager},
+        {1, QT_TRANSLATE_NOOP("Menu", "Terminal"), "", Command::OpenTerminal},
         {1, menuSeparator},
         {1, QT_TRANSLATE_NOOP("Menu", "Folder as Workspace"), "", Command::WorkspaceOfFile},
-        {0, QT_TRANSLATE_NOOP("Menu", "Open in &Default Viewer")},
+        {0, QT_TRANSLATE_NOOP("Menu", "Open in &Default Viewer"), "", Command::OpenInDefaultViewer},
         {0, QT_TRANSLATE_NOOP("Menu", "Open Folder as &Workspace..."), "", Command::OpenWorkspaceFolder},
         {0, QT_TRANSLATE_NOOP("Menu", "Re&load from Disk"), "Ctrl+R", Command::ReloadFromDisk},
         {0, QT_TRANSLATE_NOOP("Menu", "&Save"), "Ctrl+S", Command::Save},
         {0, QT_TRANSLATE_NOOP("Menu", "Save &As..."), "Ctrl+Alt+S", Command::SaveAs},
         {0, QT_TRANSLATE_NOOP("Menu", "Save a Cop&y As..."), "", Command::SaveCopyAs},
         {0, QT_TRANSLATE_NOOP("Menu", "Sa&ve All"), "Ctrl+Shift+S", Command::SaveAll},
-        {0, QT_TRANSLATE_NOOP("Menu", "&Rename...")},
+        {0, QT_TRANSLATE_NOOP("Menu", "&Rename..."), "", Command::Rename},
         {0, QT_TRANSLATE_NOOP("Menu", "&Close"), "Ctrl+W", Command::Close},
         {0, QT_TRANSLATE_NOOP("Menu", "Clos&e All"), "Ctrl+Shift+W", Command::CloseAll},
         {0, QT_TRANSLATE_NOOP("Menu", "Close &Multiple Documents")},
@@ -37,7 +38,7 @@ const MenuDefinition &fileMenu()
         {1, QT_TRANSLATE_NOOP("Menu", "Close All to the Left"), "", Command::CloseAllToLeft},
         {1, QT_TRANSLATE_NOOP("Menu", "Close All to the Right"), "", Command::CloseAllToRight},
         {1, QT_TRANSLATE_NOOP("Menu", "Close All Unchanged"), "", Command::CloseAllUnchanged},
-        {0, QT_TRANSLATE_NOOP("Menu", "Move to &Trash")},
+        {0, QT_TRANSLATE_NOOP("Menu", "Move to &Trash"), "", Command::MoveToTrash},
         {0, menuSeparator},
         {0, QT_TRANSLATE_NOOP("Menu", "Load Sess&ion...")},
         {0, QT_TRANSLATE_NOOP("Menu", "Save Sess&ion...")},

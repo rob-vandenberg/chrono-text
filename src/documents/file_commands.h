@@ -35,9 +35,10 @@ class QWidget;
 #include <functional>
 
 // --- Version ------------------------------------------------------------
-// file_commands.h 0.2.84
+// file_commands.h 0.2.89
 
 // --- Version history ----------------------------------------------------
+// v0.2.89: Renamed and trashed files
 // v0.2.84: Closes several chosen tabs
 // v0.2.83: Two areas of tabs: a document with two tabs
 // v0.2.76: Comments, inserting, clipboard, On Selection, Paste Special and Read-Only
@@ -109,6 +110,13 @@ public:
 
     // Shows a question with the program's asker, for the commands that work on documents.
     Answer askQuestion(const Question &question) const;
+
+    // Whether a tab has this file.
+    bool isOpen(const QString &path) const { return documentWithPath(path) != nullptr; }
+    // The file of the document has another name now; its text and whether it is unsaved stay as they are.
+    void takeRenamed(Document *document, const QString &path);
+    // Its file is in the trash: the tab goes, without a question.
+    void removeTrashed(Document *document);
 
     // Before the program ends: asks about every unsaved document, closes nothing; false when cancelled.
     bool closeForExit();
