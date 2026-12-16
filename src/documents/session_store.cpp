@@ -24,6 +24,7 @@
 #include "documents/document_tabs.h"
 #include "documents/encoding_detection.h"
 #include "documents/languages.h"
+#include "documents/large_files.h"
 #include "documents/text_place.h"
 
 #include <ScintillaEditBase.h>
@@ -39,9 +40,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// session_store.cpp 0.2.90
+// session_store.cpp 0.2.92
 
 // --- Version history ----------------------------------------------------
+// v0.2.92: Large files
 // v0.2.90: Restore Previous Session
 // v0.2.89: The name the user gave a tab without a file
 // v0.2.83: The second area of tabs
@@ -203,7 +205,16 @@ Document *SessionStore::make(const QJsonObject &tab, const std::optional<QByteAr
     const QString path = tab.value(QStringLiteral("path")).toString();
     const bool fromBackup = keptText.has_value();
     QByteArray text = keptText.value_or(QByteArray());
-    Document *document = m_tabs->createDocument();
+    const bool isTooLarge = !fromBackup && !path.isEmpty() && !large_files::fitsInMemory(QFileInfo(path).size());
+    QString encoding = tab.value(QStringLiteral("encoding")).toString(QStringLiteral("UTF-8"));
+    const bool isRead = !fromBackup && !path.isEmpty() && !isTooLarge && readWholeFile(path, text);
+    if (isRead) {
+        // The encoding the tab had, also one the user chose, unless the tab is older than the encodings.
+        const DecodedFile decoded = tab.contains(QStringLiteral("encoding")) ? decodeFileAs(text, encoding) : decodeFile(text);
+        text = decoded.text;
+        encoding = decoded.encoding;
+    }  // a file that is gone shows empty, and asks "Keep non existing file"
+    Document *document = m_tabs->createDocument(text.size() >= large_files::forLargeText);
     if (path.isEmpty())
         document->setNewNumber(qMax(1, tab.value(QStringLiteral("new")).toInt()));
     else
@@ -211,14 +222,6 @@ Document *SessionStore::make(const QJsonObject &tab, const std::optional<QByteAr
     if (path.isEmpty())
         document->setGivenName(tab.value(QStringLiteral("name")).toString());
     document->setNamedByFirstLine(tab.value(QStringLiteral("namedByFirstLine")).toBool());
-    QString encoding = tab.value(QStringLiteral("encoding")).toString(QStringLiteral("UTF-8"));
-    const bool isRead = !fromBackup && !path.isEmpty() && readWholeFile(path, text);
-    if (isRead) {
-        // The encoding the tab had, also one the user chose, unless the tab is older than the encodings.
-        const DecodedFile decoded = tab.contains(QStringLiteral("encoding")) ? decodeFileAs(text, encoding) : decodeFile(text);
-        text = decoded.text;
-        encoding = decoded.encoding;
-    }  // a file that is gone shows empty, and asks "Keep non existing file"
     document->setTextFromFile(text);
     document->setEncoding(encoding);
     // The line ending the tab had, also one converted to; a tab older than the conversion keeps the one recognised.
@@ -248,7 +251,8 @@ Document *SessionStore::make(const QJsonObject &tab, const std::optional<QByteAr
     document->setReadOnly(tab.value(QStringLiteral("readOnly")).toBool());
     if (tab.contains(QStringLiteral("wordWrap")))
         document->setWrapsLines(tab.value(QStringLiteral("wordWrap")).toBool());
-    const bool isUnreachable = settings.showsUnreachable && !fromBackup && !path.isEmpty() && !isRead;
+    large_files::limit(document, path.isEmpty() ? text.size() : std::max(text.size(), isTooLarge ? QFileInfo(path).size() : 0), settings);
+    const bool isUnreachable = (settings.showsUnreachable || isTooLarge) && !fromBackup && !path.isEmpty() && !isRead;
     if (isUnreachable) {
         document->setUnreachable(true);
         document->rememberDiskState();
@@ -346,8 +350,10 @@ bool SessionStore::hasPrevious() const
     return false;
 }
 
-SessionStore::Restored SessionStore::restorePrevious()
+SessionStore::Restored SessionStore::restorePrevious(const FileSettings &settings)
 {
+    FileSettings wanted = settings;
+    wanted.showsUnreachable = false;  // what is gone is told
     Restored restored;
     const QJsonArray tabs = m_previous.value(QStringLiteral("tabs")).toArray();
     std::map<int, Document *> opened;
@@ -368,7 +374,7 @@ SessionStore::Restored SessionStore::restorePrevious()
             if (isOpen || path.isEmpty())
                 continue;  // its text is gone
             QByteArray bytes;
-            if (QFileInfo(path).isDir() || !readWholeFile(path, bytes)) {
+            if (QFileInfo(path).isDir() || !large_files::fitsInMemory(QFileInfo(path).size()) || !readWholeFile(path, bytes)) {
                 restored.missing << path;
                 continue;
             }
@@ -377,7 +383,7 @@ SessionStore::Restored SessionStore::restorePrevious()
             tab.insert(QStringLiteral("name"), previousName(path));
             tab.remove(QStringLiteral("path"));
         }
-        Document *document = make(tab, text, {}, false);
+        Document *document = make(tab, text, wanted, false);
         if (document->isNew()) {
             int number = document->newNumber();
             while (numbers.contains(number))

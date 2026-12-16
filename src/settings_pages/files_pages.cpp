@@ -29,9 +29,10 @@
 #include "shared/sections_window/c_settings_window.h"
 
 // --- Version ------------------------------------------------------------
-// files_pages.cpp 0.1.57
+// files_pages.cpp 0.2.92
 
 // --- Version history ----------------------------------------------------
+// v0.2.92: Backup and Large files work
 // v0.1.57: The sub-section File types; the folder of the copies
 // v0.1.55: Initial release
 
@@ -44,9 +45,9 @@ void addFilesPages(CSettingsWindow &window, MainWindow &mainWindow, QSettings &s
     window.addSection(new StartupPage(files, settings, mainWindow.backupFolder()), section);
     window.addSection(new OpeningPage(files, settings), section);
     window.addSection(new NewFilesPage(files, settings), section);
-    window.addSection(new BackupPage, section);
+    window.addSection(new BackupPage(files, settings), section);
     window.addSection(new RecentFilesPage(files, settings, *mainWindow.recentFiles()), section);
-    window.addSection(new LargeFilesPage, section);
+    window.addSection(new LargeFilesPage(files, settings), section);
     window.addSection(new FileTypesPage, section);
 }
 

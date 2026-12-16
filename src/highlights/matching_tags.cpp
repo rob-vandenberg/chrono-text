@@ -27,9 +27,10 @@
 #include <QStringList>
 
 // --- Version ------------------------------------------------------------
-// matching_tags.cpp 0.2.83
+// matching_tags.cpp 0.2.92
 
 // --- Version history ----------------------------------------------------
+// v0.2.92: Not in a large file
 // v0.2.83: The same text in two areas
 // v0.2.71: Initial release
 
@@ -83,6 +84,8 @@ void MatchingTags::update()
     clear();
     m_place = caret;
     m_language = language;
+    if (const std::optional<LargeFileLimits> &limits = document()->limits(); limits.has_value() && !limits->hasMatching)
+        return;
     if (!m_rules.showsTags || !withTags.contains(language))
         return;
     constexpr int patience = 50;  // milliseconds: this runs after every move of the caret

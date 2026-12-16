@@ -35,9 +35,10 @@ class QWidget;
 #include <functional>
 
 // --- Version ------------------------------------------------------------
-// file_commands.h 0.2.90
+// file_commands.h 0.2.92
 
 // --- Version history ----------------------------------------------------
+// v0.2.92: Backup, large files and dropped files
 // v0.2.90: Sessions
 // v0.2.89: Renamed and trashed files
 // v0.2.84: Closes several chosen tabs
@@ -80,6 +81,14 @@ public:
     void open();
     // Opens files and folders one after the other; the last one opened becomes current.
     void openPaths(const QStringList &paths);
+    // Opens what was dropped on the window. What can't be opened is named in one message.
+    void openDropped(const QStringList &paths);
+    // Where a dropped folder goes when its files aren't opened.
+    void setFolderTaker(std::function<void(const QString &folder)> taker) { m_takeFolder = std::move(taker); }
+    // Before a file is read: whether it fits in the memory, and what the user says about one of 2 GB or more.
+    enum class SizeAnswer { Open, TooLarge, No };
+    SizeAnswer checkSize(const QString &file) const;
+
     // Opens one file, or makes its tab current when it is open already; null when it could not be opened.
     Document *openPath(const QString &path);
     // Reads a file into a document that has no tab yet; null when it can't be read. Without an encoding the file tells it.
@@ -157,6 +166,12 @@ private:
     void showError(const QString &title, const QString &text) const;
     Document *documentWithPath(const QString &path) const;
     bool openFolder(const QString &folder);
+    // Whether the user wants so many files opened; not many are no question.
+    bool mayOpenMany(qsizetype count) const;
+    // As openPath(), of a file that is there. What fails is told, or added to `failed` when that is given.
+    Document *openFile(const QString &file, QStringList *failed = nullptr);
+    // Keeps the version on disk, where the settings say so. False: it can't be kept, and the user doesn't want to save then.
+    bool keepOld(const QString &path) const;
     // Shows the read-only error when the file exists and may not be written.
     bool refusedAsReadOnly(const QString &path) const;
     bool write(Document *document, const QString &path);
@@ -180,6 +195,7 @@ private:
     QSettings *m_settingsFile = nullptr;
     FileSettings m_settings;
     Sessions m_sessions;
+    std::function<void(const QString &folder)> m_takeFolder;
     QStringList m_hiddenLanguages;
     bool m_checkingDisk = false;  // a question about the disk is open: it does not ask again
 };

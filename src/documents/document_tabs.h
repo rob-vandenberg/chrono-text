@@ -32,9 +32,10 @@
 class ScintillaEditBase;
 
 // --- Version ------------------------------------------------------------
-// document_tabs.h 0.2.83
+// document_tabs.h 0.2.92
 
 // --- Version history ----------------------------------------------------
+// v0.2.92: Where a file is dropped; a text larger than 2 GB
 // v0.2.83: Two areas of tabs; one area is TabArea
 // v0.2.82: Rows, a column and no tabs; colors, the menu of a tab, and what moves them
 // v0.2.81: setTabBarShown(), for the modes with only the text
@@ -66,7 +67,8 @@ public:
     ~DocumentTabs() override;
 
     // A new document with its text area, not yet shown in a tab.
-    Document *createDocument();
+    // `isForLargeText`: its text can be larger than 2 GB.
+    Document *createDocument(bool isForLargeText = false);
     // Shows the document in a new tab at the end of the row of the area in use, or of this one: 0 the first, 1 the second.
     void append(Document *document, int area = -1);
     // Closes the document's tabs and deletes it; when it was current, the tab to its right becomes current, or else
@@ -89,6 +91,8 @@ public:
     bool isSplit() const;
     int areaInUse() const { return m_inUse; }
     void useArea(int area);
+    // The area at this place on the screen; -1 when there is none.
+    int areaAt(const QPoint &place) const;
     // The text area that shows in an area; null when there is none.
     ScintillaEditBase *textArea(Which which) const;
     ScintillaEditBase *textAreaIn(int area) const;

@@ -34,9 +34,10 @@
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// document.cpp 0.2.89
+// document.cpp 0.2.92
 
 // --- Version history ----------------------------------------------------
+// v0.2.92: The limits of a large file; a text larger than 2 GB
 // v0.2.89: A name the user gave a tab without a file
 // v0.2.83: A second text area with the same text
 // v0.2.82: The color of its tab
@@ -76,10 +77,16 @@ void wrapLines(ScintillaEditBase *textArea, bool wraps)
 
 } // namespace
 
-Document::Document(QWidget *areaParent, QObject *parent)
+Document::Document(QWidget *areaParent, QObject *parent, bool isForLargeText)
     : QObject(parent)
     , m_textArea(new ScintillaEditBase(areaParent))
+    , m_isForLargeText(isForLargeText)
 {
+    if (m_isForLargeText) {
+        const Scintilla::sptr_t text = m_textArea->send(SCI_CREATEDOCUMENT, 0, SC_DOCUMENTOPTION_TEXT_LARGE | SC_DOCUMENTOPTION_STYLES_NONE);
+        m_textArea->send(SCI_SETDOCPOINTER, 0, text);
+        m_textArea->send(SCI_RELEASEDOCUMENT, 0, text);  // the text area holds it
+    }
     m_textArea->send(SCI_SETCODEPAGE, SC_CP_UTF8);
     m_textArea->send(SCI_SETEOLMODE, SC_EOL_LF);  // a new file has the system's line endings
     setUp(m_textArea);
@@ -265,6 +272,19 @@ void Document::setWrapsLines(bool wraps)
     emit stateChanged();
 }
 
+void Document::setLimits(const std::optional<LargeFileLimits> &limits)
+{
+    if (limits == m_limits)
+        return;
+    m_limits = limits;
+    emit stateChanged();
+}
+
+QString Document::shownLanguage() const
+{
+    return m_limits.has_value() || m_isForLargeText ? QStringLiteral("normal") : m_language;
+}
+
 bool Document::isPinned() const
 {
     return m_pinned;
@@ -335,10 +355,9 @@ void Document::setFollowing(bool isFollowing)
 void Document::addFromFile(const QByteArray &text)
 {
     m_textArea->send(SCI_SETREADONLY, 0);
-    m_textArea->send(SCI_SETUNDOCOLLECTION, 0);
-    m_textArea->send(SCI_APPENDTEXT, static_cast<Scintilla::uptr_t>(text.size()), reinterpret_cast<Scintilla::sptr_t>(text.constData()));
-    m_textArea->send(SCI_SETUNDOCOLLECTION, 1);
-    changed_lines::restart(m_textArea);
+    changed_lines::takeFromFile(m_textArea, [&] {
+        m_textArea->send(SCI_APPENDTEXT, static_cast<Scintilla::uptr_t>(text.size()), reinterpret_cast<Scintilla::sptr_t>(text.constData()));
+    });
     showReadOnly();
     m_textArea->send(SCI_GOTOPOS, static_cast<Scintilla::uptr_t>(m_textArea->send(SCI_GETLENGTH)));
 }
@@ -349,9 +368,14 @@ void Document::setTextFromFile(const QByteArray &bytes)
     const std::vector<bookmarks::Line> marked = bookmarks::lines(m_textArea);
     bookmarks::clear(m_textArea);
     m_textArea->send(SCI_SETREADONLY, 0);  // this is the file itself, and no change of the user
-    m_textArea->send(SCI_CLEARALL);
-    m_textArea->send(SCI_APPENDTEXT, static_cast<Scintilla::uptr_t>(bytes.size()), reinterpret_cast<Scintilla::sptr_t>(bytes.constData()));
-    changed_lines::restart(m_textArea);
+    changed_lines::takeFromFile(m_textArea, [&] {
+        m_textArea->send(SCI_CLEARALL);
+        // Growing by itself the text would take twice the memory it needs.
+        constexpr qsizetype roomToType = 1 << 20;
+        if (bytes.size() > roomToType)
+            m_textArea->send(SCI_ALLOCATE, static_cast<Scintilla::uptr_t>(bytes.size() + roomToType));
+        m_textArea->send(SCI_APPENDTEXT, static_cast<Scintilla::uptr_t>(bytes.size()), reinterpret_cast<Scintilla::sptr_t>(bytes.constData()));
+    });
     showReadOnly();
     bookmarks::add(m_textArea, marked);
     m_textArea->send(SCI_GOTOPOS, 0);

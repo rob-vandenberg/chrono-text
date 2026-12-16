@@ -519,7 +519,7 @@ to 4), and the owner's decisions.
       grey, and a message brings it back for as long as the message shows, without moving the text. Only the file name in the title bar (off). Toolbar: see "The toolbar" below. Menu bar
       and Side panels: see "The menu bar and the panels at the start". Grey: System tray and Sounds.
 14. Files, between Window and Search, with the sub-sections Startup, Opening and saving, New files, Backup, Recent files, Large files and File types; Files
-   itself has no page. The rules of item 7 hold here too. Backup, Large files and File types (Open with Chrono Text, for each language) are grey as a whole.
+   itself has no page. The rules of item 7 hold here too. Backup, Large files and Dropping a folder: see "Backup, large files and dropped files" below. File types (Open with Chrono Text, for each language) is grey as a whole.
    1. Startup. Reopen the files of last time (on); under it Restore unsaved changes too (on) and Also show files that can't be reached (off), both
       grey without it. Always open a new file too (off): it becomes the current tab; an empty new tab that came back is used for it. Keep a copy of the
       unsaved changes every 1 to 300 seconds (7). The folder of the copies is shown, with a button that opens it in the file manager; it can't be changed
@@ -535,7 +535,7 @@ to 4), and the owner's decisions.
       exist, as by default. Save As of a file follows it too. Changed by another program: watch the current file (the default), all open files (when the window
       gets the focus, one question at a time, and then back to the tab the user was in), or none; Reload without asking (off), never for a tab with
       unsaved changes or a deleted file; Go to the last line after it (off). Detect the encoding (on); off, a BOM, a declaration and valid UTF-8
-      still count, and anything else is ANSI. Save As starts with All types (off), see Documents, item 3a. Ask before Save All (on). Follow symbolic links in Folder as Workspace (off), see there. Extension of session files (empty): a file with it opens as a session, see Sessions. Grey: Dropping a folder, and the extension of workspace files.
+      still count, and anything else is ANSI. Save As starts with All types (off), see Documents, item 3a. Ask before Save All (on). Follow symbolic links in Folder as Workspace (off), see there. Extension of session files (empty): a file with it opens as a session, see Sessions. Grey: the extension of workspace files.
    3. New files. Line ending (Unix), encoding (UTF-8) and language (Normal Text) of new tabs, not of open ones. Saved under a name that tells no
       language, the file keeps it. The first line becomes the tab's name (off): for new files until they are saved, at most 60 characters,
       also as the name Save As starts with; without text in the first line it is "new <n>". Open ANSI files as UTF-8 (on): off, a file with only
@@ -874,6 +874,16 @@ to 4), and the owner's decisions.
 4. Restore Previous Session brings back the tabs of when the program was last left, as the start does with Reopen the files of last time, also when that setting is off. It is grey when they are all here. What is open stays. Files that are gone are named in one message. It works more than once: a tab that came back and was closed comes back again, with the unsaved text it had then.
 5. An unsaved text that was kept for a file that is open again comes in a tab of its own, without a file, named as "notes (previous).txt".
 6. Leaving the program without any file or unsaved text keeps the session of before. With Reopen the files of last time off, the files that were open when the program was left are kept, and no unsaved text, because leaving has asked about it.
+
+### Backup, large files and dropped files (Settings › Files; description 21, version 20)
+
+1. Backup: When saving, keep the old file: No (the default); Simple: name.bak beside the file, in place of the one of before; With date: name.2026-12-16_143005.bak in a folder "chrono-text-backup" beside the file. In a folder of its own (off): all copies go there under the same names, and the folder is made when it isn't there; without a name for the folder they are beside the file, and a name without a path, such as "backups", is a folder beside the file. The copy is the file as it stood on disk before this save, with its dates and permissions. Every save over an existing file makes one, also Save As, Save a Copy As and Replace in Files; a new file and a large file don't.
+2. A copy that can't be made: "The old version of the file could not be kept in "folder". Save anyway?", with No as default. After No nothing is saved, and the file on disk stays as it was. In Replace in Files such a file isn't changed, and is named at the end.
+3. Large files: Limit what large files do (on), from 200 MB (1 to 2046). Such a file has no language colors and no folding, whatever its language. Off too, unless left on: matching brackets and tags, completion, highlighting the same word, and links. Turn word wrap off (on): when the file is opened; the user can turn it on again. The hint of the tab says that it is a large file. The limits are those of the moment the file is opened, also when it comes back at the start.
+4. From 2 GB on a question comes before a file is opened, with No as default, unless Open them without a warning is on. Not at the start, for the files of last time. A file of more than 2 GB can be opened, changed and saved. It never has colors or folding, also with the limits off. One that doesn't fit in the free memory isn't opened, and the message says how much it needs; at the start its tab is empty and can't be changed.
+5. Files dropped anywhere on the window open as tabs, the last one in front; with two areas of tabs in the one under the mouse. A session file opens as a session. Their path never gets into the text, and they are never moved. What can't be opened is named in one message.
+6. A dropped folder goes to Folder as Workspace. With Dropping a folder › Opens its files (off) its files open, those in the folders in it too; above 200 files, the dropped files counted too, a question with the number comes first.
+7. Dropped text goes into the text at that place, as before.
 
 ### Printing (the File menu; description 21, version 19)
 

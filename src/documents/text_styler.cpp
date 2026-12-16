@@ -39,9 +39,10 @@
 #include <array>
 
 // --- Version ------------------------------------------------------------
-// text_styler.cpp 0.2.83
+// text_styler.cpp 0.2.92
 
 // --- Version history ----------------------------------------------------
+// v0.2.92: A large file has no colors and no folding
 // v0.2.83: Documents with two text areas
 // v0.2.80: Whether a language can fold
 // v0.2.72: The list of search results
@@ -314,7 +315,7 @@ TextStyler::TextStyler(DocumentTabs *tabs, bool dark, ModeThemes themes, TextLoo
     });
     connect(m_tabs, &DocumentTabs::documentChanged, this, [this](Document *document) {
         const auto applied = m_applied.find(document);
-        if (applied == m_applied.end() || applied->second != document->language())
+        if (applied == m_applied.end() || applied->second != document->shownLanguage())
             style(document);
     });
     // Closed tabs are forgotten.
@@ -413,9 +414,9 @@ void TextStyler::use(const TextTheme &theme)
     for (Document *document : m_tabs->documents()) {
         if (!isSameText) {
             style(document);
-        } else if (!looksSame(before, m_theme, document->language())) {
+        } else if (!looksSame(before, m_theme, document->shownLanguage())) {
             for (ScintillaEditBase *textArea : document->textAreas()) {
-                applyThemeStyles(textArea, m_theme, document->language());
+                applyThemeStyles(textArea, m_theme, document->shownLanguage());
                 applyTextLook(textArea, m_theme, m_look);
             }
         }
@@ -517,7 +518,7 @@ void TextStyler::setOwnKeywords(const own_words::Keywords &keywords)
     };
     for (Document *document : m_tabs->documents()) {
         // A language can use the words of another one, as PHP those of HTML.
-        const LexerSetup setup = lexerSetup(document->language());
+        const LexerSetup setup = lexerSetup(document->shownLanguage());
         const bool usesThem = std::any_of(setup.keywords.begin(), setup.keywords.end(), [&](const KeywordSource &source) { return hasChanged(source.language); })
                               || std::any_of(setup.substyles.begin(), setup.substyles.end(), [&](const SubstyleSource &source) { return hasChanged(source.language); });
         if (usesThem)
@@ -536,7 +537,7 @@ void TextStyler::setSqlBackslashEscapes(bool escapes)
 
 void TextStyler::styleBackslash(const Document *document) const
 {
-    if (document->language() != QLatin1String("sql"))
+    if (document->shownLanguage() != QLatin1String("sql"))
         return;
     document->textArea()->send(SCI_SETPROPERTY, reinterpret_cast<Scintilla::uptr_t>("sql.backslash.escapes"),
                                reinterpret_cast<Scintilla::sptr_t>(m_sqlBackslashEscapes ? "1" : "0"));
@@ -546,9 +547,9 @@ void TextStyler::styleBackslash(const Document *document) const
 
 void TextStyler::style(Document *document)
 {
-    m_applied[document] = document->language();
+    m_applied[document] = document->shownLanguage();
     ScintillaEditBase *first = document->textAreas().front();
-    applyTextTheme(first, m_theme, document->language());
+    applyTextTheme(first, m_theme, document->shownLanguage());
     styleBackslash(document);
     applyTextLook(first, m_theme, m_look);
     for (ScintillaEditBase *textArea : document->textAreas()) {
@@ -561,7 +562,7 @@ void TextStyler::style(Document *document)
 void TextStyler::styleOther(ScintillaEditBase *textArea, const Document *document) const
 {
     folding::setCanFold(textArea, folding::canFold(document->textAreas().front()));
-    applyThemeStyles(textArea, m_theme, document->language());
+    applyThemeStyles(textArea, m_theme, document->shownLanguage());
     applyTextLook(textArea, m_theme, m_look);
 }
 

@@ -616,23 +616,28 @@ msgctxt "DesktopOpener|"
 msgid "No terminal was found on this computer."
 msgstr ""
 
-#: ../src/documents/document.cpp:197
+#: ../src/documents/document.cpp:204
 #, qt-format
 msgctxt "Documents|"
 msgid "new %1"
 msgstr ""
 
-#: ../src/tabs/tab_area.cpp:458
+#: ../src/tabs/tab_area.cpp:442
+msgctxt "Documents|"
+msgid "Large file: no language colors, and some functions are off"
+msgstr ""
+
+#: ../src/tabs/tab_area.cpp:462
 msgctxt "Documents|"
 msgid "Unpin"
 msgstr ""
 
-#: ../src/tabs/tab_area.cpp:459
+#: ../src/tabs/tab_area.cpp:463
 msgctxt "Documents|"
 msgid "Pin"
 msgstr ""
 
-#: ../src/tabs/tab_area.cpp:462
+#: ../src/tabs/tab_area.cpp:466
 msgctxt "Documents|"
 msgid "Close"
 msgstr ""
@@ -657,7 +662,7 @@ msgctxt "Documents|"
 msgid "All types (*)"
 msgstr ""
 
-#: ../src/documents/session_store.cpp:188
+#: ../src/documents/session_store.cpp:190
 #, qt-format
 msgctxt "Documents|"
 msgid "%1 (previous)"
@@ -669,18 +674,18 @@ msgctxt "InsertText|"
 msgid "Can't insert this text: the encoding %1 doesn't have the character \"%2\"."
 msgstr ""
 
-#: ../src/main_window.cpp:874
+#: ../src/main_window.cpp:879
 #, qt-format
 msgctxt "MainWindow|"
 msgid "Line %1 has no number. Nothing was sorted."
 msgstr ""
 
-#: ../src/main_window.cpp:887
+#: ../src/main_window.cpp:892
 msgctxt "MainWindow|"
 msgid "Clear Change History"
 msgstr ""
 
-#: ../src/main_window.cpp:888
+#: ../src/main_window.cpp:893
 msgctxt "MainWindow|"
 msgid "The marks of changed lines go, and Undo can't go back any more. The text stays as it is."
 msgstr ""
@@ -3562,7 +3567,7 @@ msgid "Highlight comment/php/asp zones"
 msgstr ""
 
 #: ../src/settings_pages/highlighting_page.cpp:55
-#: ../src/settings_pages/large_files_page.cpp:43
+#: ../src/settings_pages/large_files_page.cpp:44
 msgctxt "Settings|"
 msgid "Links"
 msgstr ""
@@ -3720,38 +3725,39 @@ msgctxt "Settings|"
 msgid "Folding"
 msgstr ""
 
-#: ../src/settings_pages/backup_page.cpp:31
+#: ../src/settings_pages/backup_page.cpp:36
 msgctxt "Settings|"
 msgid "Backup"
 msgstr ""
 
-#: ../src/settings_pages/backup_page.cpp:33
+#: ../src/settings_pages/backup_page.cpp:39
 msgctxt "Settings|"
 msgid "When saving, keep the old file"
 msgstr ""
 
-#: ../src/settings_pages/backup_page.cpp:34
+#: ../src/settings_pages/backup_page.cpp:40
 #: ../src/settings_pages/margins_page.cpp:66
 msgctxt "Settings|"
 msgid "Simple"
 msgstr ""
 
-#: ../src/settings_pages/backup_page.cpp:34
+#: ../src/settings_pages/backup_page.cpp:40
 msgctxt "Settings|"
 msgid "No"
 msgstr ""
 
-#: ../src/settings_pages/backup_page.cpp:34
+#: ../src/settings_pages/backup_page.cpp:40
 msgctxt "Settings|"
 msgid "With date"
 msgstr ""
 
-#: ../src/settings_pages/backup_page.cpp:35
+#: ../src/settings_pages/backup_page.cpp:41
 msgctxt "Settings|"
 msgid "In a folder of its own"
 msgstr ""
 
-#: ../src/settings_pages/backup_page.cpp:36
+#: ../src/settings_pages/backup_page.cpp:42
+#: ../src/settings_pages/backup_page.cpp:52
 msgctxt "Settings|"
 msgid "Folder:"
 msgstr ""
@@ -4453,67 +4459,72 @@ msgctxt "Settings|"
 msgid "Window"
 msgstr ""
 
-#: ../src/settings_pages/files_pages.cpp:43
+#: ../src/settings_pages/files_pages.cpp:44
 msgctxt "Settings|"
 msgid "Files"
 msgstr ""
 
-#: ../src/settings_pages/large_files_page.cpp:31
+#: ../src/settings_pages/large_files_page.cpp:34
 msgctxt "Settings|"
 msgid "Large files"
 msgstr ""
 
-#: ../src/settings_pages/large_files_page.cpp:35
+#: ../src/settings_pages/large_files_page.cpp:36
 msgctxt "Settings|"
 msgid "Limits"
 msgstr ""
 
-#: ../src/settings_pages/large_files_page.cpp:36
+#: ../src/settings_pages/large_files_page.cpp:37
 msgctxt "Settings|"
 msgid "Limit what large files do"
 msgstr ""
 
-#: ../src/settings_pages/large_files_page.cpp:37
+#: ../src/settings_pages/large_files_page.cpp:38
 msgctxt "Settings|"
 msgid "From:"
 msgstr ""
 
-#: ../src/settings_pages/large_files_page.cpp:37
+#: ../src/settings_pages/large_files_page.cpp:38
 msgctxt "Settings|"
 msgid "MB"
 msgstr ""
 
-#: ../src/settings_pages/large_files_page.cpp:38
+#: ../src/settings_pages/large_files_page.cpp:39
 msgctxt "Settings|"
 msgid "Turn word wrap off"
 msgstr ""
 
-#: ../src/settings_pages/large_files_page.cpp:39
+#: ../src/settings_pages/large_files_page.cpp:40
 msgctxt "Settings|"
 msgid "Leave on in large files"
 msgstr ""
 
-#: ../src/settings_pages/large_files_page.cpp:40
+#: ../src/settings_pages/large_files_page.cpp:41
 msgctxt "Settings|"
 msgid "Matching brackets"
 msgstr ""
 
-#: ../src/settings_pages/large_files_page.cpp:41
+#: ../src/settings_pages/large_files_page.cpp:42
 msgctxt "Settings|"
 msgid "Completion"
 msgstr ""
 
-#: ../src/settings_pages/large_files_page.cpp:42
+#: ../src/settings_pages/large_files_page.cpp:43
 msgctxt "Settings|"
 msgid "Highlighting the same word"
 msgstr ""
 
-#: ../src/settings_pages/large_files_page.cpp:44
+#: ../src/settings_pages/large_files_page.cpp:45
+msgctxt "Settings|"
+msgid "The limits count when a file is opened."
+msgstr ""
+
+#: ../src/settings_pages/large_files_page.cpp:46
 msgctxt "Settings|"
 msgid "Files of 2 GB and more"
 msgstr ""
 
-#: ../src/settings_pages/large_files_page.cpp:45
+#: ../src/settings_pages/large_files_page.cpp:47
 msgctxt "Settings|"
 msgid "Open them without a warning"
 msgstr ""
@@ -4604,6 +4615,7 @@ msgctxt "Settings|"
 msgid "This folder:"
 msgstr ""
 
+#: ../src/settings_pages/backup_page.cpp:43
 #: ../src/settings_pages/opening_page.cpp:49
 #: ../src/settings_pages/startup_page.cpp:59
 msgctxt "Settings|"
@@ -10932,12 +10944,12 @@ msgctxt "chrono_text::EncodingCommands|"
 msgid "Cannot open file \"%1\"."
 msgstr ""
 
-#: ../src/documents/file_commands.cpp:247
+#: ../src/documents/file_commands.cpp:308
 msgctxt "chrono_text::FileCommands|"
 msgid "Amount of files to open is too large"
 msgstr ""
 
-#: ../src/documents/file_commands.cpp:248
+#: ../src/documents/file_commands.cpp:309
 #, qt-format
 msgctxt "chrono_text::FileCommands|"
 msgid ""
@@ -10945,12 +10957,12 @@ msgid ""
 "Are you sure to open them?"
 msgstr ""
 
-#: ../src/documents/file_commands.cpp:285
+#: ../src/documents/file_commands.cpp:353
 msgctxt "chrono_text::FileCommands|"
 msgid "Cannot open file"
 msgstr ""
 
-#: ../src/documents/file_commands.cpp:285
+#: ../src/documents/file_commands.cpp:353
 #, qt-format
 msgctxt "chrono_text::FileCommands|"
 msgid ""
@@ -10958,65 +10970,115 @@ msgid ""
 "Folder \"%2\" doesn't exist."
 msgstr ""
 
-#: ../src/documents/file_commands.cpp:290
-#: ../src/documents/file_commands.cpp:298
+#: ../src/documents/file_commands.cpp:358
+#: ../src/documents/file_commands.cpp:366
 msgctxt "chrono_text::FileCommands|"
 msgid "Create new file"
 msgstr ""
 
-#: ../src/documents/file_commands.cpp:291
+#: ../src/documents/file_commands.cpp:359
 #, qt-format
 msgctxt "chrono_text::FileCommands|"
 msgid "\"%1\" doesn't exist. Create it?"
 msgstr ""
 
-#: ../src/documents/file_commands.cpp:298
+#: ../src/documents/file_commands.cpp:366
 #, qt-format
 msgctxt "chrono_text::FileCommands|"
 msgid "Cannot create the file \"%1\"."
 msgstr ""
 
-#: ../src/documents/file_commands.cpp:306
-#: ../src/documents/file_commands.cpp:369
-#: ../src/documents/file_commands.cpp:403
-#: ../src/documents/file_commands.cpp:673
-#: ../src/documents/file_commands.cpp:786
+#: ../src/documents/file_commands.cpp:296
+#: ../src/documents/file_commands.cpp:404
+#: ../src/documents/file_commands.cpp:415
+#: ../src/documents/file_commands.cpp:494
+#: ../src/documents/file_commands.cpp:528
+#: ../src/documents/file_commands.cpp:798
+#: ../src/documents/file_commands.cpp:806
+#: ../src/documents/file_commands.cpp:919
 msgctxt "chrono_text::FileCommands|"
 msgid "ERROR"
 msgstr ""
 
-#: ../src/documents/file_commands.cpp:306
-#: ../src/documents/file_commands.cpp:673
-#: ../src/documents/file_commands.cpp:786
+#: ../src/documents/file_commands.cpp:297
+msgctxt "chrono_text::FileCommands|"
+msgid "These can't be opened:"
+msgstr ""
+
+#: ../src/documents/file_commands.cpp:299
+#, qt-format
+msgctxt "chrono_text::FileCommands|"
+msgid "and %1 more"
+msgstr ""
+
+#: ../src/documents/file_commands.cpp:382
+msgctxt "chrono_text::FileCommands|"
+msgid "Open"
+msgstr ""
+
+#: ../src/documents/file_commands.cpp:383
+#, qt-format
+msgctxt "chrono_text::FileCommands|"
+msgid "Opening a file of %1 can take long and needs as much memory. Open it?"
+msgstr ""
+
+#: ../src/documents/file_commands.cpp:402
+#, qt-format
+msgctxt "chrono_text::FileCommands|"
+msgid "%1 (too large for the memory of this computer)"
+msgstr ""
+
+#: ../src/documents/file_commands.cpp:404
+#, qt-format
+msgctxt "chrono_text::FileCommands|"
+msgid ""
+"\"%1\" is too large for the memory of this computer.\n"
+"The file is %2, and opening it needs %3 of free memory."
+msgstr ""
+
+#: ../src/documents/file_commands.cpp:415
+#: ../src/documents/file_commands.cpp:798
+#: ../src/documents/file_commands.cpp:919
 #, qt-format
 msgctxt "chrono_text::FileCommands|"
 msgid "Cannot open file \"%1\"."
 msgstr ""
 
-#: ../src/documents/file_commands.cpp:324
-#: ../src/documents/file_commands.cpp:328
+#: ../src/documents/file_commands.cpp:434
+msgctxt "chrono_text::FileCommands|"
+msgid "Backup"
+msgstr ""
+
+#: ../src/documents/file_commands.cpp:435
+#, qt-format
+msgctxt "chrono_text::FileCommands|"
+msgid "The old version of the file could not be kept in \"%1\". Save anyway?"
+msgstr ""
+
+#: ../src/documents/file_commands.cpp:449
+#: ../src/documents/file_commands.cpp:453
 msgctxt "chrono_text::FileCommands|"
 msgid "Save failed"
 msgstr ""
 
-#: ../src/documents/file_commands.cpp:324
+#: ../src/documents/file_commands.cpp:449
 msgctxt "chrono_text::FileCommands|"
 msgid ""
 "Failed to save file.\n"
 "It seems there's not enough space on disk to save file. Your file is not saved."
 msgstr ""
 
-#: ../src/documents/file_commands.cpp:328
+#: ../src/documents/file_commands.cpp:453
 msgctxt "chrono_text::FileCommands|"
 msgid "Please check whether if this file is opened in another program."
 msgstr ""
 
-#: ../src/documents/file_commands.cpp:339
+#: ../src/documents/file_commands.cpp:464
 msgctxt "chrono_text::FileCommands|"
 msgid "Save Failed - File is Read-Only"
 msgstr ""
 
-#: ../src/documents/file_commands.cpp:340
+#: ../src/documents/file_commands.cpp:465
 #, qt-format
 msgctxt "chrono_text::FileCommands|"
 msgid ""
@@ -11025,49 +11087,49 @@ msgid ""
 "Please remove read-only then save your file."
 msgstr ""
 
-#: ../src/documents/file_commands.cpp:363
+#: ../src/documents/file_commands.cpp:488
 msgctxt "chrono_text::FileCommands|"
 msgid "Save As"
 msgstr ""
 
-#: ../src/documents/file_commands.cpp:369
-#: ../src/documents/file_commands.cpp:403
+#: ../src/documents/file_commands.cpp:494
+#: ../src/documents/file_commands.cpp:528
 msgctxt "chrono_text::FileCommands|"
 msgid "The file is already opened in Chrono Text."
 msgstr ""
 
-#: ../src/documents/file_commands.cpp:397
+#: ../src/documents/file_commands.cpp:522
 msgctxt "chrono_text::FileCommands|"
 msgid "Save a Copy As"
 msgstr ""
 
-#: ../src/documents/file_commands.cpp:421
+#: ../src/documents/file_commands.cpp:546
 msgctxt "chrono_text::FileCommands|"
 msgid "Save All"
 msgstr ""
 
-#: ../src/documents/file_commands.cpp:422
+#: ../src/documents/file_commands.cpp:547
 msgctxt "chrono_text::FileCommands|"
 msgid "Are you sure you want to save all modified files?"
 msgstr ""
 
-#: ../src/documents/file_commands.cpp:494
+#: ../src/documents/file_commands.cpp:619
 msgctxt "chrono_text::FileCommands|"
 msgid "Save"
 msgstr ""
 
-#: ../src/documents/file_commands.cpp:495
+#: ../src/documents/file_commands.cpp:620
 #, qt-format
 msgctxt "chrono_text::FileCommands|"
 msgid "Save file \"%1\" ?"
 msgstr ""
 
-#: ../src/documents/file_commands.cpp:652
+#: ../src/documents/file_commands.cpp:777
 msgctxt "chrono_text::FileCommands|"
 msgid "Reload"
 msgstr ""
 
-#: ../src/documents/file_commands.cpp:655
+#: ../src/documents/file_commands.cpp:780
 #, qt-format
 msgctxt "chrono_text::FileCommands|"
 msgid ""
@@ -11077,7 +11139,7 @@ msgid ""
 "Do you want to reload it and lose the changes made in Chrono Text?"
 msgstr ""
 
-#: ../src/documents/file_commands.cpp:659
+#: ../src/documents/file_commands.cpp:784
 #, qt-format
 msgctxt "chrono_text::FileCommands|"
 msgid ""
@@ -11087,12 +11149,18 @@ msgid ""
 "Do you want to reload it?"
 msgstr ""
 
-#: ../src/documents/file_commands.cpp:750
+#: ../src/documents/file_commands.cpp:806
+#, qt-format
+msgctxt "chrono_text::FileCommands|"
+msgid "\"%1\" is larger than 2 GB now. Close its tab and open the file again to read it."
+msgstr ""
+
+#: ../src/documents/file_commands.cpp:883
 msgctxt "chrono_text::FileCommands|"
 msgid "Keep non existing file"
 msgstr ""
 
-#: ../src/documents/file_commands.cpp:751
+#: ../src/documents/file_commands.cpp:884
 #, qt-format
 msgctxt "chrono_text::FileCommands|"
 msgid ""
@@ -11553,167 +11621,173 @@ msgctxt "chrono_text::Finder|"
 msgid "%1: it was not searched any more."
 msgstr ""
 
-#: ../src/search/finder_files.cpp:53
+#: ../src/search/finder_files.cpp:54
 #, qt-format
 msgctxt "chrono_text::Finder|"
 msgid "%1: Choose the folder to search."
 msgstr ""
 
-#: ../src/search/finder_files.cpp:57
+#: ../src/search/finder_files.cpp:58
 #, qt-format
 msgctxt "chrono_text::Finder|"
 msgid "%1: The folder \"%2\" doesn't exist."
 msgstr ""
 
-#: ../src/search/finder_files.cpp:100 ../src/search/finder_files.cpp:109
+#: ../src/search/finder_files.cpp:101 ../src/search/finder_files.cpp:110
 msgctxt "chrono_text::Finder|"
 msgid "Find in Files"
 msgstr ""
 
-#: ../src/search/finder_files.cpp:121 ../src/search/finder_files.cpp:261
+#: ../src/search/finder_files.cpp:122 ../src/search/finder_files.cpp:265
 msgctxt "chrono_text::Finder|"
 msgid "Replace in Files"
-msgstr ""
-
-#: ../src/search/finder_files.cpp:129
-#, qt-format
-msgctxt "chrono_text::Finder|"
-msgid "Replace all occurrences in: %1, for every file?"
 msgstr ""
 
 #: ../src/search/finder_files.cpp:130
 #, qt-format
 msgctxt "chrono_text::Finder|"
-msgid "Replace all occurrences in: %1, for files: %2?"
+msgid "Replace all occurrences in: %1, for every file?"
 msgstr ""
 
 #: ../src/search/finder_files.cpp:131
+#, qt-format
+msgctxt "chrono_text::Finder|"
+msgid "Replace all occurrences in: %1, for files: %2?"
+msgstr ""
+
+#: ../src/search/finder_files.cpp:132
 msgctxt "chrono_text::Finder|"
 msgid "Files on disk are changed at once, and Undo doesn't bring them back."
 msgstr ""
 
-#: ../src/search/finder_files.cpp:136
+#: ../src/search/finder_files.cpp:137
 msgctxt "chrono_text::Finder|"
 msgid "Replace in Files: replacing..."
 msgstr ""
 
-#: ../src/search/finder_files.cpp:150
+#: ../src/search/finder_files.cpp:151
 msgctxt "chrono_text::Finder|"
 msgid "Replaced:"
 msgstr ""
 
-#: ../src/search/finder_files.cpp:150
+#: ../src/search/finder_files.cpp:151
 msgctxt "chrono_text::Finder|"
 msgid "Hits:"
 msgstr ""
 
-#: ../src/search/finder_files.cpp:195 ../src/search/finder_replace.cpp:231
+#: ../src/search/finder_files.cpp:196 ../src/search/finder_replace.cpp:231
 #, qt-format
 msgctxt "chrono_text::Finder|"
 msgid "%1: it is read-only."
 msgstr ""
 
-#: ../src/search/finder_files.cpp:198 ../src/search/finder_replace.cpp:234
+#: ../src/search/finder_files.cpp:199 ../src/search/finder_replace.cpp:234
 #, qt-format
 msgctxt "chrono_text::Finder|"
 msgid "%1: its encoding, %2, can't hold the new text."
 msgstr ""
 
-#: ../src/search/finder_files.cpp:201
+#: ../src/search/finder_files.cpp:202
 #, qt-format
 msgctxt "chrono_text::Finder|"
 msgid "%1: it holds bytes that don't belong to its encoding, %2."
 msgstr ""
 
-#: ../src/search/finder_files.cpp:204 ../src/search/finder_replace.cpp:236
+#: ../src/search/finder_files.cpp:205 ../src/search/finder_replace.cpp:236
 #, qt-format
 msgctxt "chrono_text::Finder|"
 msgid "%1: its text would become larger than 2 GB."
 msgstr ""
 
-#: ../src/search/finder_files.cpp:207 ../src/search/finder_files.cpp:236
+#: ../src/search/finder_files.cpp:208 ../src/search/finder_files.cpp:240
 #: ../src/search/finder_replace.cpp:267
 #, qt-format
 msgctxt "chrono_text::Finder|"
 msgid "%1: the regular expression takes too long in it."
 msgstr ""
 
-#: ../src/search/finder_files.cpp:210
+#: ../src/search/finder_files.cpp:211
 #, qt-format
 msgctxt "chrono_text::Finder|"
 msgid "%1: another program changed it meanwhile."
 msgstr ""
 
-#: ../src/search/finder_files.cpp:213
+#: ../src/search/finder_files.cpp:214
 #, qt-format
 msgctxt "chrono_text::Finder|"
 msgid "%1: the disk is full."
 msgstr ""
 
-#: ../src/search/finder_files.cpp:216
+#: ../src/search/finder_files.cpp:217
+#, qt-format
+msgctxt "chrono_text::Finder|"
+msgid "%1: its old version could not be kept in \"%2\"."
+msgstr ""
+
+#: ../src/search/finder_files.cpp:220
 #, qt-format
 msgctxt "chrono_text::Finder|"
 msgid "%1: it can't be written. Its folder may not take new files."
 msgstr ""
 
-#: ../src/search/finder_files.cpp:223
+#: ../src/search/finder_files.cpp:227
 #, qt-format
 msgctxt "chrono_text::Finder|"
 msgid "%1: its tab was closed meanwhile."
 msgstr ""
 
-#: ../src/search/finder_files.cpp:239
+#: ../src/search/finder_files.cpp:243
 #, qt-format
 msgctxt "chrono_text::Finder|312 occurrences / 14 files"
 msgid "Replaced %1 in %2."
 msgstr ""
 
-#: ../src/search/finder_files.cpp:240
+#: ../src/search/finder_files.cpp:244
 msgctxt "chrono_text::Finder|"
 msgid "1 occurrence"
 msgstr ""
 
-#: ../src/search/finder_files.cpp:240
+#: ../src/search/finder_files.cpp:244
 #, qt-format
 msgctxt "chrono_text::Finder|"
 msgid "%1 occurrences"
 msgstr ""
 
-#: ../src/search/finder_files.cpp:240
+#: ../src/search/finder_files.cpp:244
 msgctxt "chrono_text::Finder|"
 msgid "1 file"
 msgstr ""
 
-#: ../src/search/finder_files.cpp:240
+#: ../src/search/finder_files.cpp:244
 #, qt-format
 msgctxt "chrono_text::Finder|"
 msgid "%1 files"
 msgstr ""
 
-#: ../src/search/finder_files.cpp:242
+#: ../src/search/finder_files.cpp:246
 msgctxt "chrono_text::Finder|"
 msgid "1 file is open and waits to be saved."
 msgstr ""
 
-#: ../src/search/finder_files.cpp:242
+#: ../src/search/finder_files.cpp:246
 #, qt-format
 msgctxt "chrono_text::Finder|"
 msgid "%1 files are open and wait to be saved."
 msgstr ""
 
-#: ../src/search/finder_files.cpp:249
+#: ../src/search/finder_files.cpp:253
 #, qt-format
 msgctxt "chrono_text::Finder|"
 msgid "Files and folders that were skipped, because they aren't text or may not be read: %1"
 msgstr ""
 
-#: ../src/search/finder_files.cpp:259
+#: ../src/search/finder_files.cpp:263
 #, qt-format
 msgctxt "chrono_text::Finder|"
 msgid "and %1 more"
 msgstr ""
 
-#: ../src/search/finder_files.cpp:261
+#: ../src/search/finder_files.cpp:265
 msgctxt "chrono_text::Finder|"
 msgid "Not replaced in:"
 msgstr ""
@@ -11734,22 +11808,22 @@ msgctxt "chrono_text::Finder|"
 msgid "Replace in Opened Files: %1 occurrences were replaced"
 msgstr ""
 
-#: ../src/search/finder_files.cpp:103
+#: ../src/search/finder_files.cpp:104
 msgctxt "chrono_text::Finder|"
 msgid "Find in Files: searching..."
 msgstr ""
 
-#: ../src/search/finder_files.cpp:175 ../src/search/finder_files.cpp:244
+#: ../src/search/finder_files.cpp:176 ../src/search/finder_files.cpp:248
 msgctxt "chrono_text::Finder|"
 msgid "(stopped)"
 msgstr ""
 
-#: ../src/search/finder_files.cpp:177
+#: ../src/search/finder_files.cpp:178
 msgctxt "chrono_text::Finder|"
 msgid "Find in Files: This regular expression takes too long in some files. They count as skipped."
 msgstr ""
 
-#: ../src/search/finder_files.cpp:182
+#: ../src/search/finder_files.cpp:183
 #, qt-format
 msgctxt "chrono_text::Finder|"
 msgid "Find in Files: %1"
@@ -12348,56 +12422,56 @@ msgctxt "chrono_text::SearchProgressWindow|"
 msgid "Cancel"
 msgstr ""
 
-#: ../src/sessions/session_commands.cpp:65
+#: ../src/sessions/session_commands.cpp:66
 #, qt-format
 msgctxt "chrono_text::SessionCommands|"
 msgid "and %1 more"
 msgstr ""
 
-#: ../src/sessions/session_commands.cpp:139
+#: ../src/sessions/session_commands.cpp:140
 msgctxt "chrono_text::SessionCommands|"
 msgid "These files can't be opened, or aren't there any more:"
 msgstr ""
 
-#: ../src/sessions/session_commands.cpp:173
+#: ../src/sessions/session_commands.cpp:174
 msgctxt "chrono_text::SessionCommands|"
 msgid "Load Session"
 msgstr ""
 
-#: ../src/sessions/session_commands.cpp:176
+#: ../src/sessions/session_commands.cpp:177
 #, qt-format
 msgctxt "chrono_text::SessionCommands|"
 msgid "\"%1\" can't be opened."
 msgstr ""
 
-#: ../src/sessions/session_commands.cpp:181
+#: ../src/sessions/session_commands.cpp:182
 #, qt-format
 msgctxt "chrono_text::SessionCommands|"
 msgid "\"%1\" isn't a session file, or it is damaged."
 msgstr ""
 
-#: ../src/sessions/session_commands.cpp:290
+#: ../src/sessions/session_commands.cpp:296
 msgctxt "chrono_text::SessionCommands|"
 msgid "Save Session"
 msgstr ""
 
-#: ../src/sessions/session_commands.cpp:299
+#: ../src/sessions/session_commands.cpp:305
 msgctxt "chrono_text::SessionCommands|"
 msgid "The session is saved without these tabs, because they have no file:"
 msgstr ""
 
-#: ../src/sessions/session_commands.cpp:302
+#: ../src/sessions/session_commands.cpp:308
 msgctxt "chrono_text::SessionCommands|"
 msgid "The disk is full: the session is not saved."
 msgstr ""
 
-#: ../src/sessions/session_commands.cpp:305
+#: ../src/sessions/session_commands.cpp:311
 #, qt-format
 msgctxt "chrono_text::SessionCommands|"
 msgid "\"%1\" can't be written: the session is not saved."
 msgstr ""
 
-#: ../src/sessions/session_commands.cpp:322
+#: ../src/sessions/session_commands.cpp:328
 msgctxt "chrono_text::SessionCommands|"
 msgid "Restore Previous Session"
 msgstr ""
@@ -12423,7 +12497,7 @@ msgctxt "chrono_text::TabButtons|"
 msgid "List of the open files"
 msgstr ""
 
-#: ../src/highlights/text_links.cpp:205
+#: ../src/highlights/text_links.cpp:208
 #, qt-format
 msgctxt "chrono_text::TextLinks|"
 msgid "The link can't be opened: \"%1\"."

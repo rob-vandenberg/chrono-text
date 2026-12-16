@@ -25,9 +25,10 @@
 class QSettings;
 
 // --- Version ------------------------------------------------------------
-// files_page.h 0.1.66
+// files_page.h 0.2.92
 
 // --- Version history ----------------------------------------------------
+// v0.2.92: Choosing a folder
 // v0.1.66: Import and Export
 // v0.1.55: Initial release
 
@@ -61,6 +62,8 @@ protected:
     void showInUse();
     void take();
     FileCommands &files() const { return m_files; }
+    // Asks for a folder, from this one on; empty when cancelled. `title`: a text of the page.
+    QString chooseFolder(const char *title, const QString &start);
     // Takes a change that was kept elsewhere: it is no change of this page.
     void takeKept(const std::function<void(FileSettings &)> &change);
 

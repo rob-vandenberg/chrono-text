@@ -24,6 +24,8 @@
 #include "documents/encoding_detection.h"
 #include "documents/languages.h"
 #include "documents/encodings.h"
+#include "documents/large_files.h"
+#include "documents/old_version.h"
 #include "documents/text_place.h"
 
 #include <ScintillaEditBase.h>
@@ -32,15 +34,18 @@
 #include <QDirIterator>
 #include <QFile>
 #include <QFileInfo>
+#include <QLocale>
 #include <QSettings>
 #include <QWidget>
 
+#include <algorithm>
 #include <set>
 
 // --- Version ------------------------------------------------------------
-// file_commands.cpp 0.2.90
+// file_commands.cpp 0.2.92
 
 // --- Version history ----------------------------------------------------
+// v0.2.92: Backup, large files and dropped files
 // v0.2.90: Sessions
 // v0.2.89: Renamed and trashed files
 // v0.2.84: Closes several chosen tabs
@@ -66,6 +71,23 @@ constexpr int manyFiles = 200;  // a folder with more files asks first
 QString fullPath(const QString &path)
 {
     return QDir::cleanPath(QFileInfo(path).absoluteFilePath());
+}
+
+// Every file in a folder and the folders in it.
+QStringList filesIn(const QString &folder)
+{
+    QStringList files;
+    QDirIterator found(folder, QDir::Files | QDir::Hidden | QDir::NoDotAndDotDot, QDirIterator::Subdirectories);
+    while (found.hasNext())
+        files.append(found.next());
+    files.sort();
+    return files;
+}
+
+// As "2.4 GB".
+QString sizeInWords(qint64 bytes)
+{
+    return QLocale().formattedDataSize(bytes, 1, QLocale::DataSizeTraditionalFormat);
 }
 
 } // namespace
@@ -235,35 +257,81 @@ void FileCommands::openPaths(const QStringList &paths)
     }
 }
 
-bool FileCommands::openFolder(const QString &folder)
+void FileCommands::openDropped(const QStringList &paths)
 {
     QStringList files;
-    QDirIterator found(folder, QDir::Files | QDir::Hidden | QDir::NoDotAndDotDot, QDirIterator::Subdirectories);
-    while (found.hasNext())
-        files.append(found.next());
-    files.sort();
-    if (files.size() > manyFiles) {
-        Question question;
-        question.title = tr("Amount of files to open is too large");
-        question.text = tr("%1 files are about to be opened.\nAre you sure to open them?").arg(files.size());
-        question.answers = {Answer::Yes, Answer::No};
-        question.defaultAnswer = Answer::Yes;
-        if (ask(question) != Answer::Yes)
-            return false;
+    QStringList folders;
+    QStringList failed;
+    for (const QString &path : paths) {
+        const QFileInfo info(path);
+        if (!info.isReadable() || (!info.isDir() && !info.isFile()))
+            failed << path;
+        else
+            (info.isDir() ? folders : files) << fullPath(path);
     }
+    QStringList inFolders;
+    for (const QString &folder : folders) {
+        if (m_settings.opensDroppedFolders)
+            inFolders += filesIn(folder);
+        else if (m_takeFolder)
+            m_takeFolder(folder);
+    }
+    if (!inFolders.isEmpty() && mayOpenMany(inFolders.size() + files.size())) {
+        for (const QString &file : inFolders)
+            openFile(file, &failed);
+    }
+    for (const QString &file : files) {
+        if (m_sessions.isSession && m_sessions.isSession(file))
+            m_sessions.load(file);
+        else
+            openFile(file, &failed);
+    }
+    if (m_tabs->current() != nullptr)
+        m_tabs->current()->textArea()->setFocus();
+    if (failed.isEmpty())
+        return;
+    constexpr qsizetype mostShown = 15;
+    Question question;
+    question.kind = Question::Kind::Error;
+    question.title = tr("ERROR");
+    question.text = tr("These can't be opened:") + QLatin1Char('\n') + failed.mid(0, mostShown).join(QLatin1Char('\n'));
+    if (failed.size() > mostShown)
+        question.text += QLatin1Char('\n') + tr("and %1 more").arg(failed.size() - mostShown);
+    ask(question);
+}
+
+bool FileCommands::mayOpenMany(qsizetype count) const
+{
+    if (count <= manyFiles)
+        return true;
+    Question question;
+    question.title = tr("Amount of files to open is too large");
+    question.text = tr("%1 files are about to be opened.\nAre you sure to open them?").arg(count);
+    question.answers = {Answer::Yes, Answer::No};
+    question.defaultAnswer = Answer::Yes;
+    return ask(question) == Answer::Yes;
+}
+
+bool FileCommands::openFolder(const QString &folder)
+{
+    const QStringList files = filesIn(folder);
+    if (!mayOpenMany(files.size()))
+        return false;
     for (const QString &file : files)
         openPath(file);
     return true;
 }
-
 Document *FileCommands::read(const QString &file, const QString &encoding) const
 {
     QByteArray bytes;
     if (QFileInfo(file).isDir() || !readWholeFile(file, bytes))
         return nullptr;
-    Document *document = m_tabs->createDocument();
-    document->setPath(file);
     const DecodedFile decoded = encoding.isEmpty() ? decodeFile(bytes, {m_settings.detectsCharacterSet, m_settings.opensAsciiAsUtf8}) : decodeFileAs(bytes, encoding);
+    const qint64 size = std::max(bytes.size(), decoded.text.size());
+    bytes.clear();
+    Document *document = m_tabs->createDocument(size >= large_files::forLargeText);
+    document->setPath(file);
+    large_files::limit(document, size, m_settings);
     document->setTextFromFile(decoded.text);
     document->setEncoding(decoded.encoding);
     document->setLanguage(languages::recognise(file, decoded.text));
@@ -299,11 +367,52 @@ Document *FileCommands::openPath(const QString &path)
             return nullptr;
         }
     }
+    return openFile(file);
+}
+
+FileCommands::SizeAnswer FileCommands::checkSize(const QString &file) const
+{
+    const qint64 size = QFileInfo(file).size();
+    if (!large_files::fitsInMemory(size))
+        return SizeAnswer::TooLarge;
+    if (size < large_files::huge || m_settings.opensHugeWithoutAsking)
+        return SizeAnswer::Open;
+    Question question;
+    question.kind = Question::Kind::Warning;
+    question.title = tr("Open");
+    question.text = QStringLiteral("\"%1\"\n\n").arg(file) + tr("Opening a file of %1 can take long and needs as much memory. Open it?").arg(sizeInWords(size));
+    question.answers = {Answer::Yes, Answer::No};
+    question.defaultAnswer = Answer::No;
+    return ask(question) == Answer::Yes ? SizeAnswer::Open : SizeAnswer::No;
+}
+
+Document *FileCommands::openFile(const QString &file, QStringList *failed)
+{
+    if (Document *open = documentWithPath(file)) {
+        m_tabs->setCurrent(open);
+        open->textArea()->setFocus();
+        return open;
+    }
+    const SizeAnswer size = checkSize(file);
+    if (size == SizeAnswer::No)
+        return nullptr;
+    if (size == SizeAnswer::TooLarge) {
+        const qint64 bytes = QFileInfo(file).size();
+        if (failed != nullptr)
+            failed->append(tr("%1 (too large for the memory of this computer)").arg(file));
+        else
+            showError(tr("ERROR"), tr("\"%1\" is too large for the memory of this computer.\nThe file is %2, and opening it needs %3 of free memory.")
+                                       .arg(file, sizeInWords(bytes), sizeInWords(large_files::memoryNeeded(bytes))));
+        return nullptr;
+    }
     // When the only tab is an unchanged new tab, the opened file takes its place (description 02a section 2.10).
     Document *replaced = m_tabs->count() == 1 && m_tabs->current()->isEmptyUnchangedNew() ? m_tabs->current() : nullptr;
     Document *document = read(file);
     if (document == nullptr) {
-        showError(tr("ERROR"), tr("Cannot open file \"%1\".").arg(file));
+        if (failed != nullptr)
+            failed->append(file);
+        else
+            showError(tr("ERROR"), tr("Cannot open file \"%1\".").arg(file));
         return nullptr;
     }
     m_tabs->append(document);
@@ -315,8 +424,24 @@ Document *FileCommands::openPath(const QString &path)
     return document;
 }
 
+bool FileCommands::keepOld(const QString &path) const
+{
+    const QString folder = keepOldVersion(path, oldVersionRules(m_settings), QDateTime::currentDateTime());
+    if (folder.isEmpty())
+        return true;
+    Question question;
+    question.kind = Question::Kind::Warning;
+    question.title = tr("Backup");
+    question.text = tr("The old version of the file could not be kept in \"%1\". Save anyway?").arg(folder);
+    question.answers = {Answer::Yes, Answer::No};
+    question.defaultAnswer = Answer::No;
+    return ask(question) == Answer::Yes;
+}
+
 bool FileCommands::write(Document *document, const QString &path)
 {
+    if (!keepOld(path))
+        return false;
     switch (writeWholeFile(path, encodings::fromUtf8(document->bytes(), document->encoding()))) {
     case WriteResult::Written:
         return true;
@@ -675,6 +800,12 @@ bool FileCommands::reload(Document *document)
     }
     // The encoding the tab has stays, also one the user chose: the file is read again in it.
     const DecodedFile decoded = decodeFileAs(bytes, document->encoding());
+    if (decoded.text.size() >= large_files::huge && !document->isForLargeText()) {
+        document->rememberDiskState();
+        document->markUnsaved();
+        showError(tr("ERROR"), tr("\"%1\" is larger than 2 GB now. Close its tab and open the file again to read it.").arg(document->path()));
+        return false;
+    }
     std::vector<std::pair<ScintillaEditBase *, ReloadPlace>> places;
     for (ScintillaEditBase *textArea : document->textAreas())
         places.emplace_back(textArea, ReloadPlace(textArea));
@@ -689,10 +820,12 @@ bool FileCommands::reload(Document *document)
 bool FileCommands::readUnreachable(Document *document)
 {
     QByteArray bytes;
-    if (!readWholeFile(document->path(), bytes))
+    const qint64 size = QFileInfo(document->path()).size();
+    if (size >= large_files::forLargeText || !large_files::fitsInMemory(size) || !readWholeFile(document->path(), bytes))
         return false;
     document->setUnreachable(false);
     const DecodedFile decoded = decodeFileAs(bytes, document->encoding());
+    large_files::limit(document, size, m_settings);
     document->setTextFromFile(decoded.text);
     document->setEncoding(decoded.encoding);
     document->rememberDiskState();

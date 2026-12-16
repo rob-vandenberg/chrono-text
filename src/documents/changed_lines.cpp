@@ -23,9 +23,10 @@
 #include <Scintilla.h>
 
 // --- Version ------------------------------------------------------------
-// changed_lines.cpp 0.2.70
+// changed_lines.cpp 0.2.92
 
 // --- Version history ----------------------------------------------------
+// v0.2.92: Text that comes from the file
 // v0.2.70: Initial release
 
 namespace chrono_text {
@@ -71,6 +72,19 @@ void restart(ScintillaEditBase *area)
     const auto shown = static_cast<uptr_t>(area->send(SCI_GETCHANGEHISTORY));
     area->send(SCI_EMPTYUNDOBUFFER);
     area->send(SCI_SETCHANGEHISTORY, SC_CHANGE_HISTORY_DISABLED);
+    area->send(SCI_SETCHANGEHISTORY, shown | always);
+}
+
+void takeFromFile(ScintillaEditBase *area, const std::function<void()> &change)
+{
+    // The changed lines go first: for each change they look for its step in Undo, also when it keeps none, and the program would crash.
+    const auto shown = static_cast<uptr_t>(area->send(SCI_GETCHANGEHISTORY));
+    area->send(SCI_EMPTYUNDOBUFFER);
+    area->send(SCI_SETCHANGEHISTORY, SC_CHANGE_HISTORY_DISABLED);
+    area->send(SCI_SETUNDOCOLLECTION, 0);
+    change();
+    area->send(SCI_SETUNDOCOLLECTION, 1);
+    area->send(SCI_EMPTYUNDOBUFFER);
     area->send(SCI_SETCHANGEHISTORY, shown | always);
 }
 

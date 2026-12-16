@@ -329,3 +329,7 @@ C++20, Qt 6 Widgets, built with CMake.
 151. When the print system leaves out pages itself (`page-ranges` in its options), all pages are sent: choosing twice would leave out the wrong ones.
 152. Every test has `CUPS_SERVER=127.0.0.1:1`, at the end of `CMakeLists.txt`: no test can reach a printer. Set it too when a test is started by hand.
 153. `PrintSpool` is what makes Cancel work on a printer: Qt sends the pages at `QPainter::end()`, and `QPrinter::abort()` does nothing (Qt 6.10.2, tried on a print server of our own with a made-up printer). The paint engine is made inactive before the end. Qt then warns that the printer is still being painted on, and keeps one closed-off file open; that is all.
+154. `Document::limits()` is decided once, by `large_files::limit()`, when the file is read. `Document::shownLanguage()` is the language for colors and folding; `language()` stays what the file is.
+155. Only a document made with `isForLargeText` can hold more than 2 GB: Scintilla decides that when the text is made. It has no bytes for styles, so it can never have colors.
+156. `FileDrops` is a filter on the application, installed by the main window: the text area takes every drop with addresses for itself and drops them silently, so it must not see them. The files are opened after the drop has ended.
+157. `keepOldVersion()` runs in the thread of Replace in Files too: no texts and no questions in it.

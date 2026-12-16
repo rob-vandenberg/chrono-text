@@ -1,10 +1,11 @@
 cmake_minimum_required(VERSION 3.16)
-project(chrono-text VERSION 0.2.91 LANGUAGES CXX)
+project(chrono-text VERSION 0.2.92 LANGUAGES CXX)
 
 # --- Version ------------------------------------------------------------
-# CMakeLists.txt 0.2.91
+# CMakeLists.txt 0.2.92
 
 # --- Version history ----------------------------------------------------
+# v0.2.92: Backup, large files and dropped files
 # v0.2.91: Printing, with Qt PrintSupport; no test can reach a printer
 # v0.2.90: Session files and Restore Previous Session
 # v0.2.89: The file on disk: where it is, Rename, Move to Trash
@@ -165,6 +166,7 @@ add_library(chrono_text_core STATIC
     src/sessions/session_file.cpp
     src/files_on_disk/desktop_opener.cpp
     src/files_on_disk/disk_commands.cpp
+    src/files_on_disk/file_drops.cpp
     src/files_on_disk/file_rename.cpp
     src/files_on_disk/rename_window.cpp
     src/files_on_disk/terminal.cpp
@@ -201,6 +203,8 @@ add_library(chrono_text_core STATIC
     src/documents/status_bar_sections.cpp
     src/documents/status_bar_menu.cpp
     src/documents/languages.cpp
+    src/documents/large_files.cpp
+    src/documents/old_version.cpp
     src/documents/derived_styles.cpp
     src/documents/text_theme.cpp
     src/character_panel/character_list.cpp
@@ -703,6 +707,21 @@ target_compile_options(test_tab_areas PRIVATE -Wall -Wextra -Wpedantic)
 target_link_libraries(test_tab_areas PRIVATE chrono_text_core Qt6::Test)
 add_test(NAME test_tab_areas COMMAND test_tab_areas)
 set_tests_properties(test_tab_areas PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+add_executable(test_file_drops tests/test_file_drops.cpp)
+target_compile_options(test_file_drops PRIVATE -Wall -Wextra -Wpedantic)
+target_link_libraries(test_file_drops PRIVATE chrono_text_core Qt6::Test)
+add_test(NAME test_file_drops COMMAND test_file_drops)
+set_tests_properties(test_file_drops PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+add_executable(test_large_files tests/test_large_files.cpp)
+target_compile_options(test_large_files PRIVATE -Wall -Wextra -Wpedantic)
+target_link_libraries(test_large_files PRIVATE chrono_text_core Qt6::Test)
+add_test(NAME test_large_files COMMAND test_large_files)
+set_tests_properties(test_large_files PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+add_executable(test_backup tests/test_backup.cpp)
+target_compile_options(test_backup PRIVATE -Wall -Wextra -Wpedantic)
+target_link_libraries(test_backup PRIVATE chrono_text_core Qt6::Test)
+add_test(NAME test_backup COMMAND test_backup)
+set_tests_properties(test_backup PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
 add_executable(test_printing tests/test_printing.cpp)
 target_compile_options(test_printing PRIVATE -Wall -Wextra -Wpedantic)
 target_link_libraries(test_printing PRIVATE chrono_text_core Qt6::Test)

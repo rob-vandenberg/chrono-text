@@ -26,9 +26,10 @@
 #include <Scintilla.h>
 
 // --- Version ------------------------------------------------------------
-// same_word.cpp 0.2.83
+// same_word.cpp 0.2.92
 
 // --- Version history ----------------------------------------------------
+// v0.2.92: Not in a large file
 // v0.2.83: The same word in the other area
 // v0.2.71: Initial release
 
@@ -92,8 +93,9 @@ void SameWord::update()
                 query = text_search::queryFor(options);
         }
     }
-    m_background->show(query);
-    m_other->show(m_rules.sameWordIsInOther ? query : text_search::Query());
+    const auto mayShow = [](const Document *document) { return document == nullptr || !document->limits().has_value() || document->limits()->hasSameWord; };
+    m_background->show(mayShow(m_tabs->current()) ? query : text_search::Query());
+    m_other->show(m_rules.sameWordIsInOther && mayShow(m_tabs->currentIn(1 - m_tabs->areaInUse())) ? query : text_search::Query());
 }
 
 } // namespace chrono_text

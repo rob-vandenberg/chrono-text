@@ -633,12 +633,17 @@ Open it?</source>
 <context>
     <name>Documents</name>
     <message>
-        <location filename="../src/documents/document.cpp" line="+197"/>
+        <location filename="../src/documents/document.cpp" line="+204"/>
         <source>new %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/tabs/tab_area.cpp" line="+458"/>
+        <location filename="../src/tabs/tab_area.cpp" line="+442"/>
+        <source>Large file: no language colors, and some functions are off</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+20"/>
         <source>Unpin</source>
         <translation type="unfinished"></translation>
     </message>
@@ -673,7 +678,7 @@ Open it?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/documents/session_store.cpp" line="+188"/>
+        <location filename="../src/documents/session_store.cpp" line="+190"/>
         <source>%1 (previous)</source>
         <translation type="unfinished"></translation>
     </message>
@@ -689,7 +694,7 @@ Open it?</source>
 <context>
     <name>MainWindow</name>
     <message>
-        <location filename="../src/main_window.cpp" line="+874"/>
+        <location filename="../src/main_window.cpp" line="+879"/>
         <source>Line %1 has no number. Nothing was sorted.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3720,7 +3725,7 @@ Open it?</source>
     </message>
     <message>
         <location line="+1"/>
-        <location filename="../src/settings_pages/large_files_page.cpp" line="+43"/>
+        <location filename="../src/settings_pages/large_files_page.cpp" line="+44"/>
         <source>Links</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3876,12 +3881,12 @@ Open it?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/settings_pages/backup_page.cpp" line="+31"/>
+        <location filename="../src/settings_pages/backup_page.cpp" line="+36"/>
         <source>Backup</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="+3"/>
         <source>When saving, keep the old file</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3908,6 +3913,7 @@ Open it?</source>
     </message>
     <message>
         <location line="+1"/>
+        <location line="+10"/>
         <source>Folder:</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4609,17 +4615,17 @@ Open it?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/settings_pages/files_pages.cpp" line="+43"/>
+        <location filename="../src/settings_pages/files_pages.cpp" line="+44"/>
         <source>Files</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/settings_pages/large_files_page.cpp" line="-12"/>
+        <location filename="../src/settings_pages/large_files_page.cpp" line="-10"/>
         <source>Large files</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="+2"/>
         <source>Limits</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4665,6 +4671,11 @@ Open it?</source>
     </message>
     <message>
         <location line="+2"/>
+        <source>The limits count when a file is opened.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
         <source>Files of 2 GB and more</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4760,13 +4771,14 @@ Open it?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-77"/>
+        <location filename="../src/settings_pages/backup_page.cpp" line="-9"/>
+        <location filename="../src/settings_pages/opening_page.cpp" line="-77"/>
         <location filename="../src/settings_pages/startup_page.cpp" line="+59"/>
         <source>Browse...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location filename="../src/settings_pages/opening_page.cpp" line="+1"/>
         <source>Dropping a folder</source>
         <translation type="unfinished"></translation>
     </message>
@@ -11118,7 +11130,7 @@ Continue?</source>
 <context>
     <name>chrono_text::FileCommands</name>
     <message>
-        <location filename="../src/documents/file_commands.cpp" line="+247"/>
+        <location filename="../src/documents/file_commands.cpp" line="+308"/>
         <source>Amount of files to open is too large</source>
         <translation type="unfinished"></translation>
     </message>
@@ -11129,7 +11141,7 @@ Are you sure to open them?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+37"/>
+        <location line="+44"/>
         <source>Cannot open file</source>
         <translation type="unfinished"></translation>
     </message>
@@ -11156,23 +11168,67 @@ Folder &quot;%2&quot; doesn&apos;t exist.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+8"/>
-        <location line="+63"/>
+        <location line="-70"/>
+        <location line="+108"/>
+        <location line="+11"/>
+        <location line="+79"/>
         <location line="+34"/>
         <location line="+270"/>
+        <location line="+8"/>
         <location line="+113"/>
         <source>ERROR</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-480"/>
-        <location line="+367"/>
-        <location line="+113"/>
+        <location line="-622"/>
+        <source>These can&apos;t be opened:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>and %1 more</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+83"/>
+        <source>Open</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Opening a file of %1 can take long and needs as much memory. Open it?</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+19"/>
+        <source>%1 (too large for the memory of this computer)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>&quot;%1&quot; is too large for the memory of this computer.
+The file is %2, and opening it needs %3 of free memory.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+11"/>
+        <location line="+383"/>
+        <location line="+121"/>
         <source>Cannot open file &quot;%1&quot;.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-462"/>
+        <location line="-485"/>
+        <source>Backup</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>The old version of the file could not be kept in &quot;%1&quot;. Save anyway?</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+14"/>
         <location line="+4"/>
         <source>Save failed</source>
         <translation type="unfinished"></translation>
@@ -11258,7 +11314,12 @@ Do you want to reload it?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+91"/>
+        <location line="+22"/>
+        <source>&quot;%1&quot; is larger than 2 GB now. Close its tab and open the file again to read it.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+77"/>
         <source>Keep non existing file</source>
         <translation type="unfinished"></translation>
     </message>
@@ -11720,7 +11781,7 @@ Keep this file in editor?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/search/finder_files.cpp" line="+53"/>
+        <location filename="../src/search/finder_files.cpp" line="+54"/>
         <source>%1: Choose the folder to search.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -11737,12 +11798,12 @@ Keep this file in editor?</source>
     </message>
     <message>
         <location line="+12"/>
-        <location line="+140"/>
+        <location line="+143"/>
         <source>Replace in Files</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-132"/>
+        <location line="-135"/>
         <source>Replace all occurrences in: %1, for every file?</source>
         <translation type="unfinished"></translation>
     </message>
@@ -11796,19 +11857,24 @@ Keep this file in editor?</source>
     </message>
     <message>
         <location line="+3"/>
-        <location line="+29"/>
+        <location line="+32"/>
         <location filename="../src/search/finder_replace.cpp" line="+31"/>
         <source>%1: the regular expression takes too long in it.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-26"/>
+        <location line="-29"/>
         <source>%1: another program changed it meanwhile.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+3"/>
         <source>%1: the disk is full.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>%1: its old version could not be kept in &quot;%2&quot;.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -11888,18 +11954,18 @@ Keep this file in editor?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/search/finder_files.cpp" line="-158"/>
+        <location filename="../src/search/finder_files.cpp" line="-161"/>
         <source>Find in Files: searching...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+72"/>
-        <location line="+69"/>
+        <location line="+72"/>
         <source>(stopped)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-67"/>
+        <location line="-70"/>
         <source>Find in Files: This regular expression takes too long in some files. They count as skipped.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -12546,7 +12612,7 @@ Keep this file in editor?</source>
 <context>
     <name>chrono_text::SessionCommands</name>
     <message>
-        <location filename="../src/sessions/session_commands.cpp" line="+65"/>
+        <location filename="../src/sessions/session_commands.cpp" line="+66"/>
         <source>and %1 more</source>
         <translation type="unfinished"></translation>
     </message>
@@ -12571,7 +12637,7 @@ Keep this file in editor?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+109"/>
+        <location line="+114"/>
         <source>Save Session</source>
         <translation type="unfinished"></translation>
     </message>
@@ -12628,7 +12694,7 @@ Keep this file in editor?</source>
 <context>
     <name>chrono_text::TextLinks</name>
     <message>
-        <location filename="../src/highlights/text_links.cpp" line="+205"/>
+        <location filename="../src/highlights/text_links.cpp" line="+208"/>
         <source>The link can&apos;t be opened: &quot;%1&quot;.</source>
         <translation type="unfinished"></translation>
     </message>

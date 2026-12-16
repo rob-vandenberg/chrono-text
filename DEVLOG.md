@@ -453,3 +453,7 @@ Sessions: Load Session, Save Session, the extension for session files, and Resto
 ## 0.2.91 (16 December 2026)
 
 Printing: Print..., Print Now and the settings of Printing. The pages are laid out row by row from only what the next rows need: 10 MB of source code takes 23 seconds to a PDF file, 10 MB in one line 7 seconds, without more memory and without a frozen window. The packages now need the library of the print system.
+
+## 0.2.92 (16 December 2026)
+
+Backup at every save, the limits of large files, and dropping files and folders on the window. A file of 2.1 GB opens in 8 seconds, can be changed and is saved right. Opening any file now takes less memory, because Undo no longer keeps a copy of the text that was read.

@@ -31,6 +31,8 @@
 #include "settings_pages/new_files_page.h"
 #include "settings_pages/opening_page.h"
 #include "settings_pages/recent_files_page.h"
+#include "settings_pages/backup_page.h"
+#include "settings_pages/large_files_page.h"
 #include "settings_pages/startup_page.h"
 #include "shared/sections_window/c_settings_window.h"
 
@@ -57,9 +59,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_settings_of_files.cpp 0.2.90
+// test_settings_of_files.cpp 0.2.92
 
 // --- Version history ----------------------------------------------------
+// v0.2.92: Backup, large files and dropped folders
 // v0.2.90: The extension of session files
 // v0.2.85: Follow symbolic links in Folder as Workspace
 // v0.1.60: The page Edit theme is gone
@@ -79,6 +82,7 @@ private slots:
 
     void thePagesStandUnderFiles();
     void whatComesLaterIsGrey();
+    void backupAndLargeFiles();
     void nothingIsAskedByDefault();
     void leavingAsksWithoutReopening_data();
     void leavingAsksWithoutReopening();
@@ -244,16 +248,50 @@ void TestSettingsOfFiles::whatComesLaterIsGrey()
         }
     }
     QCOMPARE(works, QStringList({"Reopen the files of last time on", "Restore unsaved changes too on", "Also show files that can't be reached off",
-                                 "Always open a new file too off", "Reload without asking off", "Go to the last line after it off", "Detect the encoding on",
+                                 "Always open a new file too off", "Opens its files off", "Reload without asking off", "Go to the last line after it off", "Detect the encoding on",
                                  "Save As starts with All types off", "Ask before Save All on", "Follow symbolic links in Folder as Workspace off", "The first line becomes the tab's name off", "Open ANSI files as UTF-8 on", "In a submenu off",
-                                 "Check at the start whether they exist off"}));
-    QVERIFY(!window->section(19)->canRestoreDefaults());
-    QVERIFY(!window->section(21)->canRestoreDefaults());
+                                 "Check at the start whether they exist off", "Limit what large files do on", "Turn word wrap off on", "Matching brackets off", "Completion off",
+                                 "Highlighting the same word off", "Links off", "Open them without a warning off"}));
+    QVERIFY(window->section(19)->canRestoreDefaults());
+    QVERIFY(window->section(21)->canRestoreDefaults());
+    QVERIFY(!window->section(22)->canRestoreDefaults());
     QCOMPARE(page<StartupPage>()->secondsBox()->value(), 7);
     QCOMPARE(page<RecentFilesPage>()->countBox()->value(), 10);
     QCOMPARE(page<RecentFilesPage>()->lengthBox()->value(), 60);
     QCOMPARE(page<RecentFilesPage>()->lengthBox()->minimum(), 1);
     QCOMPARE(page<RecentFilesPage>()->lengthBox()->maximum(), 259);
+}
+
+void TestSettingsOfFiles::backupAndLargeFiles()
+{
+    auto *backup = page<BackupPage>();
+    const CSettingsWindow *window = m_preferences->window();
+    QVERIFY(!backup->ownFolderBox()->isEnabledTo(backup) && !backup->folderField()->isEnabledTo(backup));
+    backup->kindChoice()->button(2)->setChecked(true);
+    QVERIFY(backup->ownFolderBox()->isEnabledTo(backup) && !backup->browseButton()->isEnabledTo(backup));
+    backup->ownFolderBox()->setChecked(true);
+    QVERIFY(backup->folderField()->isEnabledTo(backup) && backup->browseButton()->isEnabledTo(backup));
+    backup->folderField()->setText("/somewhere");
+    auto *large = page<LargeFilesPage>();
+    QCOMPARE(large->fromBox()->value(), 200);
+    QCOMPARE(large->fromBox()->maximum(), 2046);
+    large->fromBox()->setValue(50);
+    large->noWrapBox()->setChecked(false);
+    for (QCheckBox *box : {large->matchingBox(), large->completionBox(), large->sameWordBox(), large->linksBox(), large->hugeBox()})
+        box->setChecked(true);
+    page<OpeningPage>()->droppedBox()->setChecked(true);
+    applySettings();
+    QVERIFY(window != nullptr);
+    const FileSettings before = files()->settings();
+    QVERIFY(m_window->close());
+    startProgram();
+    const FileSettings after = files()->settings();
+    QVERIFY(after == before);
+    QVERIFY(after.oldVersion == OldVersionRules::Kind::WithDate && after.hasOldVersionFolder && after.oldVersionFolder == "/somewhere");
+    QVERIFY(after.largeFrom == 50 && !after.largeHasNoWrap && after.largeHasMatching && after.largeHasCompletion && after.largeHasSameWord && after.largeHasLinks);
+    QVERIFY(after.opensHugeWithoutAsking && after.opensDroppedFolders);
+    page<LargeFilesPage>()->limitBox()->setChecked(false);
+    QVERIFY(!page<LargeFilesPage>()->fromBox()->isEnabledTo(page<LargeFilesPage>()));
 }
 
 void TestSettingsOfFiles::nothingIsAskedByDefault()

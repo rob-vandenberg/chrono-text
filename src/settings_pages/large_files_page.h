@@ -17,23 +17,51 @@
 
 #pragma once
 
-#include "settings_pages/settings_page.h"
+#include "settings_pages/files_page.h"
+
+class QCheckBox;
+class QSpinBox;
 
 // --- Version ------------------------------------------------------------
-// large_files_page.h 0.1.55
+// large_files_page.h 0.2.92
 
 // --- Version history ----------------------------------------------------
+// v0.2.92: The settings work
 // v0.1.55: Initial release
 
 namespace chrono_text {
 
-// Files › Large files: grey until the function exists.
-class LargeFilesPage : public SettingsPage
+// Files › Large files: what they do without.
+class LargeFilesPage : public FilesPage
 {
     Q_OBJECT
 
 public:
-    LargeFilesPage();
+    LargeFilesPage(FileCommands &files, QSettings &settings);
+
+    QCheckBox *limitBox() const { return m_limits; }
+    QSpinBox *fromBox() const { return m_from; }
+    QCheckBox *noWrapBox() const { return m_noWrap; }
+    QCheckBox *matchingBox() const { return m_matching; }
+    QCheckBox *completionBox() const { return m_completion; }
+    QCheckBox *sameWordBox() const { return m_sameWord; }
+    QCheckBox *linksBox() const { return m_links; }
+    QCheckBox *hugeBox() const { return m_huge; }
+
+protected:
+    void show(const FileSettings &files) override;
+    void read(FileSettings &files) const override;
+    void showUsable() override;
+
+private:
+    QCheckBox *m_limits;
+    QSpinBox *m_from;
+    QCheckBox *m_noWrap;
+    QCheckBox *m_matching;
+    QCheckBox *m_completion;
+    QCheckBox *m_sameWord;
+    QCheckBox *m_links;
+    QCheckBox *m_huge;
 };
 
 } // namespace chrono_text

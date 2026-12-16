@@ -33,9 +33,10 @@
 #include <array>
 
 // --- Version ------------------------------------------------------------
-// text_links.cpp 0.2.83
+// text_links.cpp 0.2.92
 
 // --- Version history ----------------------------------------------------
+// v0.2.92: Not in a large file
 // v0.2.83: Links in both areas of tabs
 // v0.2.71: Initial release
 
@@ -140,7 +141,9 @@ void TextLinks::update()
     if (m_connected != area())
         arrive();
     showLook();
-    std::vector<Range> links = m_rules.showsLinks ? linksInView() : std::vector<Range>();
+    const Document *shown = document();
+    const bool mayShow = shown == nullptr || !shown->limits().has_value() || shown->limits()->hasLinks;
+    std::vector<Range> links = m_rules.showsLinks && mayShow ? linksInView() : std::vector<Range>();
     // Showing tells that the text area changed, which brings us here again: then nothing is left to do.
     if (links == m_shown && !m_isStale)
         return;

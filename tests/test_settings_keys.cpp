@@ -48,9 +48,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_settings_keys.cpp 0.2.91
+// test_settings_keys.cpp 0.2.92
 
 // --- Version history ----------------------------------------------------
+// v0.2.92: Backup and Large files work
 // v0.2.91: Printing works
 // v0.2.83: F8 is Focus on Another View now
 // v0.2.80: The page Special characters works
@@ -651,7 +652,7 @@ void TestSettingsKeys::tabGoesThroughTheWindowInTheOrderOfTheScreen()
         }
         QCOMPARE(field(), m_window->searchField());
         const QWidget *page = m_window->page(section);
-        const bool isGrey = section == 19 || section == 21 || section == 22;  // nothing on the page works yet
+        const bool isGrey = section == 22;  // nothing on the page works yet
         QVERIFY2(page->isAncestorOf(order.first()) != isGrey, qPrintable(m_window->section(section)->title()));
         qsizetype inPage = 0;
         while (inPage < order.size() && page->isAncestorOf(order[inPage]))

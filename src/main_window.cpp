@@ -39,6 +39,7 @@
 #include "document_map/document_map_panel.h"
 #include "documents/document_tabs.h"
 #include "files_on_disk/disk_commands.h"
+#include "files_on_disk/file_drops.h"
 #include "printing/print_commands.h"
 #include "sessions/session_commands.h"
 #include "function_list/function_list_panel.h"
@@ -91,9 +92,10 @@
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// main_window.cpp 0.2.91
+// main_window.cpp 0.2.92
 
 // --- Version history ----------------------------------------------------
+// v0.2.92: Dropped files, backup in Replace in Files
 // v0.2.91: Printing
 // v0.2.90: Sessions and Restore Previous Session
 // v0.2.89: Commands for the file on disk; the bar of Incremental Search keeps its keys
@@ -297,6 +299,8 @@ MainWindow::MainWindow(QSettings *settings, const QString &backupFolder, QWidget
     m_workspace->followedBy(actionFor(Command::FolderAsWorkspace));
     m_sessions = new chrono_text::SessionCommands({.tabs = m_tabs, .files = m_files, .workspace = m_workspace, .store = m_session, .window = this}, m_actions);
     m_files->setSessions({.isSession = [this](const QString &path) { return m_sessions->isSession(path); }, .load = [this](const QString &path) { m_sessions->load(path); }});
+    m_files->setFolderTaker([this](const QString &folder) { m_workspace->addFolder(folder); });
+    new chrono_text::FileDrops({.tabs = m_tabs, .files = m_files, .window = this});
     m_functions = new chrono_text::FunctionListPanel(m_tabs, m_settings, this);
     m_functions->followedBy(actionFor(Command::FunctionList));
     guardTextCommands();
@@ -507,6 +511,7 @@ void MainWindow::takeFileSettings()
     if (m_session != nullptr)
         m_session->setInterval(settings.backupSeconds);
     m_finder->setDecodeRules({settings.detectsCharacterSet, settings.opensAsciiAsUtf8});
+    m_finder->setOldVersionRules(chrono_text::oldVersionRules(settings));
     m_recent->setMost(settings.recentFiles);
     if (m_recentMenu != nullptr)
         m_recentMenu->setLook(settings.hasRecentSubmenu, settings.recentShown, settings.recentLength);

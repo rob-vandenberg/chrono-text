@@ -36,9 +36,10 @@
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// auto_completion.cpp 0.2.83
+// auto_completion.cpp 0.2.92
 
 // --- Version history ----------------------------------------------------
+// v0.2.92: Not in a large file
 // v0.2.83: Documents with two text areas
 // v0.2.79: Initial release
 
@@ -120,6 +121,8 @@ ScintillaEditBase *AutoCompletion::area() const
 
 bool AutoCompletion::mayAct() const
 {
+    if (const Document *document = m_tabs->current(); document != nullptr && document->limits().has_value() && !document->limits()->hasCompletion)
+        return false;
     ScintillaEditBase *text = area();
     return text != nullptr && text->send(SCI_GETREADONLY) == 0 && text->send(SCI_GETSELECTIONS) == 1 && text->send(SCI_SELECTIONISRECTANGLE) == 0
            && text->send(SCI_GETSELECTIONEMPTY) != 0;

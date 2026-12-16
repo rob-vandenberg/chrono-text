@@ -40,9 +40,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// tab_area.cpp 0.2.83
+// tab_area.cpp 0.2.92
 
 // --- Version history ----------------------------------------------------
+// v0.2.92: A large file says so in its hint
 // v0.2.83: Initial release
 
 namespace chrono_text {
@@ -436,7 +437,10 @@ void TabArea::showState(Document *document)
         return;
     QString name = tab_look::shortened(document->displayName(), m_settings.longestName);
     m_tabBar->setTabText(index, name.replace(QLatin1Char('&'), QStringLiteral("&&")));  // never a mnemonic
-    m_tabBar->setTabToolTip(index, document->isNew() ? document->displayName() : document->path());
+    QString hint = document->isNew() ? document->displayName() : document->path();
+    if (document->limits().has_value() || document->isForLargeText())
+        hint += QLatin1Char('\n') + QCoreApplication::translate("Documents", "Large file: no language colors, and some functions are off");
+    m_tabBar->setTabToolTip(index, hint);
     const QString icon = stateIconName(document, m_settings.hasOtherIcons);
     m_tabBar->setTabIcon(index, icon.isEmpty() ? QIcon() : toolbarIcon(icon));
     showDot(index, document->isUnsaved() && !m_settings.hasOtherIcons);

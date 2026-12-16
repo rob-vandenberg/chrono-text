@@ -40,9 +40,10 @@
 #include <set>
 
 // --- Version ------------------------------------------------------------
-// session_commands.cpp 0.2.90
+// session_commands.cpp 0.2.92
 
 // --- Version history ----------------------------------------------------
+// v0.2.92: Large files
 // v0.2.90: Initial release
 
 namespace chrono_text {
@@ -161,7 +162,7 @@ Document *SessionCommands::open(const SessionTab &tab, const QString &path) cons
     document->setPinned(tab.isPinned);
     document->setTabColor(tab.tabColor);
     document->setReadOnly(tab.isReadOnly);
-    if (tab.wrapsLines.has_value())
+    if (tab.wrapsLines.has_value() && !document->wrapsLines().has_value())  // a large file has it off already
         document->setWrapsLines(*tab.wrapsLines);
     new TextPlaceRestorer(document->textArea(), tab.place);  // the text area owns it
     bookmarks::add(document->textArea(), tab.bookmarks);
@@ -195,7 +196,12 @@ void SessionCommands::load(const QString &path)
             const QString file = isOfWindows(tab.path) || tab.path.isEmpty() ? QString() : QDir::cleanPath(QFileInfo(path).dir().absoluteFilePath(tab.path));
             Document *document = file.isEmpty() ? nullptr : m_parts.files->openDocument(file);
             if (document == nullptr) {
-                document = file.isEmpty() ? nullptr : open(tab, file);
+                if (!file.isEmpty()) {
+                    const FileCommands::SizeAnswer size = m_parts.files->checkSize(file);
+                    if (size == FileCommands::SizeAnswer::No)
+                        continue;
+                    document = size == FileCommands::SizeAnswer::Open ? open(tab, file) : nullptr;
+                }
                 if (document == nullptr) {
                     if (const QString name = file.isEmpty() ? tab.path : file; !name.isEmpty() && !missing.contains(name))
                         missing << name;
@@ -313,7 +319,7 @@ void SessionCommands::restorePrevious()
         return;
     DocumentTabs *tabs = m_parts.tabs;
     Document *blank = tabs->count() == 1 && tabs->current()->isEmptyUnchangedNew() ? tabs->current() : nullptr;
-    const SessionStore::Restored restored = m_parts.store->restorePrevious();
+    const SessionStore::Restored restored = m_parts.store->restorePrevious(m_parts.files->settings());
     if (blank != nullptr && restored.count > 0)
         tabs->remove(blank);
     for (const QString &path : restored.paths)

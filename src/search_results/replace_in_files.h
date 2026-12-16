@@ -18,6 +18,7 @@
 #pragma once
 
 #include "documents/encoding_detection.h"
+#include "documents/old_version.h"
 #include "search/search_options.h"
 #include "search/text_search.h"
 #include "search_results/files_run.h"
@@ -27,9 +28,10 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// replace_in_files.h 0.2.74
+// replace_in_files.h 0.2.92
 
 // --- Version history ----------------------------------------------------
+// v0.2.92: Keeps the old version of a file
 // v0.2.74: Initial release
 
 namespace chrono_text {
@@ -49,12 +51,13 @@ public:
         text_search::Query query;
         FilesIn where;
         DecodeRules rules;
+        OldVersionRules oldVersion;
     };
-    enum class Problem { ReadOnly, Encoding, Bytes, TooLarge, TooLong, Changed, DiskFull, Failed };
+    enum class Problem { ReadOnly, Encoding, Bytes, TooLarge, TooLong, Changed, DiskFull, Failed, OldVersion };
     struct NotReplaced {
         QString path;
         Problem problem = Problem::Failed;
-        QString encoding;
+        QString encoding;  // of OldVersion: the folder
     };
     struct InTab {
         QString path;

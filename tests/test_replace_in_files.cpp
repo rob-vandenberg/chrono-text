@@ -58,9 +58,10 @@
 
 
 // --- Version ------------------------------------------------------------
-// test_replace_in_files.cpp 0.2.74
+// test_replace_in_files.cpp 0.2.92
 
 // --- Version history ----------------------------------------------------
+// v0.2.92: The old version of a file
 // v0.2.74: Initial release
 
 using namespace chrono_text;
@@ -96,6 +97,7 @@ private slots:
     void aTabThatClosedMeanwhileIsNamed();
     void cancelStopsBetweenTwoFiles();
     void aFullDiskKeepsTheOldFile();
+    void theOldVersionIsKept();
     void manyProblemsAreShortened();
     void findAllAndReplaceAllAgree();
 
@@ -494,6 +496,27 @@ void TestReplaceInFiles::aFullDiskKeepsTheOldFile()
     QCOMPARE(get("small.txt"), QByteArray("blue\n"));
     QCOMPARE(m_asked.back().text, QString("Replaced 1 occurrence in 1 file.\n\nNot replaced in:\n%1/large.txt: the disk is full.").arg(disk));
     QCOMPARE(QDir(disk).entryList(QDir::AllEntries | QDir::Hidden | QDir::NoDotAndDotDot), QStringList({"large.txt", "small.txt"}));
+}
+
+void TestReplaceInFiles::theOldVersionIsKept()
+{
+    write("a.txt", "red");
+    write("b.txt", "blue");
+    FileSettings settings = m_window->fileCommands()->settings();
+    settings.oldVersion = OldVersionRules::Kind::Simple;
+    m_window->fileCommands()->setSettings(settings);
+    replace("red", "green");
+    QCOMPARE(names(), QStringList({"a.txt", "a.txt.bak", "b.txt"}));
+    QCOMPARE(read("a.txt"), QByteArray("green"));
+    QCOMPARE(read("a.txt.bak"), QByteArray("red"));
+    // It can't be kept: the file stays as it was, and is named.
+    settings.hasOldVersionFolder = true;
+    settings.oldVersionFolder = path("b.txt");
+    m_window->fileCommands()->setSettings(settings);
+    m_asked.clear();
+    replace("green", "red");
+    QCOMPARE(read("a.txt"), QByteArray("green"));
+    QVERIFY2(m_asked.back().text.contains(path("a.txt") + ": its old version could not be kept in \"" + path("b.txt") + "\"."), qPrintable(m_asked.back().text));
 }
 
 void TestReplaceInFiles::manyProblemsAreShortened()

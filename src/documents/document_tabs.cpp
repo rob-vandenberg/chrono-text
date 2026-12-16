@@ -33,9 +33,10 @@
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// document_tabs.cpp 0.2.83
+// document_tabs.cpp 0.2.92
 
 // --- Version history ----------------------------------------------------
+// v0.2.92: Where a file is dropped; a text larger than 2 GB
 // v0.2.83: Two areas of tabs; one area is TabArea
 // v0.2.82: Rows, a column and no tabs; colors, the longest name, the pin of pinned tabs, and the menu of a tab
 // v0.2.81: An eye for a tab that follows its file; setTabBarShown()
@@ -129,9 +130,19 @@ DocumentTabs::~DocumentTabs()
         delete document;
 }
 
-Document *DocumentTabs::createDocument()
+Document *DocumentTabs::createDocument(bool isForLargeText)
 {
-    return new Document(this, this);
+    return new Document(this, this, isForLargeText);
+}
+
+int DocumentTabs::areaAt(const QPoint &place) const
+{
+    for (int area = 0; area < 2; ++area) {
+        const TabArea *each = m_areas.at(static_cast<std::size_t>(area));
+        if (each->isVisible() && each->count() > 0 && each->rect().contains(each->mapFromGlobal(place)))
+            return area;
+    }
+    return -1;
 }
 
 void DocumentTabs::append(Document *document, int area)

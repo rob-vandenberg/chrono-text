@@ -19,10 +19,14 @@
 
 #include "documents/file_commands.h"
 
+#include <QCoreApplication>
+#include <QFileDialog>
+
 // --- Version ------------------------------------------------------------
-// files_page.cpp 0.1.66
+// files_page.cpp 0.2.92
 
 // --- Version history ----------------------------------------------------
+// v0.2.92: Choosing a folder
 // v0.1.66: Import and Export
 // v0.1.55: Initial release
 
@@ -82,6 +86,15 @@ void FilesPage::takeKept(const std::function<void(FileSettings &)> &change)
 {
     change(m_saved);
     use(m_files.settings());
+}
+
+QString FilesPage::chooseFolder(const char *title, const QString &start)
+{
+    QFileDialog dialog(this, QCoreApplication::translate("Settings", title).remove(QLatin1Char(':')), start);
+    dialog.setOption(QFileDialog::DontUseNativeDialog);
+    dialog.setFileMode(QFileDialog::Directory);
+    dialog.setOption(QFileDialog::ShowDirsOnly);
+    return dialog.exec() == QDialog::Accepted ? dialog.selectedFiles().value(0) : QString();
 }
 
 void FilesPage::use(const FileSettings &files)

@@ -33,9 +33,10 @@
 #include <set>
 
 // --- Version ------------------------------------------------------------
-// session_store.h 0.2.90
+// session_store.h 0.2.92
 
 // --- Version history ----------------------------------------------------
+// v0.2.92: Large files
 // v0.2.90: Restore Previous Session
 // v0.2.83: The second area of tabs
 // v0.1.55: What comes back at the start, and leaving after the questions
@@ -72,7 +73,8 @@ public:
         QStringList missing;  // those that are gone or can't be read
     };
     // Adds what isn't here. A tab that is open stays as it is: an unsaved text kept for its file comes in a tab of its own.
-    Restored restorePrevious();
+    // `settings`: those in use, which a large file needs.
+    Restored restorePrevious(const FileSettings &settings);
     // After the user answered for every unsaved text, and before forget(): the files that are open are the previous session of the next start.
     void keepAsPrevious();
 

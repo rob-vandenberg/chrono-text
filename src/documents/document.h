@@ -21,6 +21,8 @@
 
 #include <ScintillaTypes.h>
 
+#include "documents/large_files.h"
+
 #include <QByteArray>
 #include <QDateTime>
 #include <QObject>
@@ -33,9 +35,10 @@ class ScintillaEditBase;
 class QWidget;
 
 // --- Version ------------------------------------------------------------
-// document.h 0.2.89
+// document.h 0.2.92
 
 // --- Version history ----------------------------------------------------
+// v0.2.92: The limits of a large file; a text larger than 2 GB
 // v0.2.89: A name the user gave a tab without a file
 // v0.2.83: A second text area with the same text
 // v0.2.82: The color of its tab
@@ -62,7 +65,8 @@ class Document : public QObject
 
 public:
     // Makes the text area as a child of `areaParent`; the text area goes when the document goes.
-    explicit Document(QWidget *areaParent, QObject *parent = nullptr);
+    // `isForLargeText`: the text can be larger than 2 GB; it has no colors.
+    explicit Document(QWidget *areaParent, QObject *parent = nullptr, bool isForLargeText = false);
     ~Document() override;
 
     // The one in use.
@@ -101,6 +105,13 @@ public:
     // Whether long lines go on at the next row; none until the tab got it from the settings.
     std::optional<bool> wrapsLines() const { return m_wrapsLines; }
     void setWrapsLines(bool wraps);
+
+    // What a large file does without; none for any other file. It is decided when the file is opened.
+    const std::optional<LargeFileLimits> &limits() const { return m_limits; }
+    void setLimits(const std::optional<LargeFileLimits> &limits);
+    // The language whose colors and folding the text has: none in a large file.
+    QString shownLanguage() const;
+    bool isForLargeText() const { return m_isForLargeText; }
 
     // The user chose that the text can't be changed here; the file itself stays as it is.
     bool isReadOnly() const { return m_isReadOnly; }
@@ -195,6 +206,8 @@ private:
     QString m_firstLine;
     bool m_isUnreachable = false;
     std::optional<bool> m_wrapsLines;
+    std::optional<LargeFileLimits> m_limits;
+    bool m_isForLargeText;
     bool m_isReadOnly = false;
     bool m_isFollowing = false;
     bool m_pinned = false;

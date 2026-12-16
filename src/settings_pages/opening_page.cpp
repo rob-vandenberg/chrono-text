@@ -22,15 +22,15 @@
 #include <QButtonGroup>
 #include <QCheckBox>
 #include <QCoreApplication>
-#include <QFileDialog>
 #include <QLineEdit>
 #include <QPushButton>
 #include <QVBoxLayout>
 
 // --- Version ------------------------------------------------------------
-// opening_page.cpp 0.2.90
+// opening_page.cpp 0.2.92
 
 // --- Version history ----------------------------------------------------
+// v0.2.92: Dropping a folder
 // v0.2.90: The extension of session files works
 // v0.2.85: Follow symbolic links in Folder as Workspace
 // v0.1.57: Save As starts with All types
@@ -48,7 +48,7 @@ OpeningPage::OpeningPage(FileCommands &files, QSettings &settings)
     m_folder = field(folders, nullptr, Place::Indented, folderWidth);
     m_browse = buttonBehind(m_folder, QT_TRANSLATE_NOOP("Settings", "Browse..."));
     QVBoxLayout *dropped = group(QT_TRANSLATE_NOOP("Settings", "Dropping a folder"));
-    tick(dropped, QT_TRANSLATE_NOOP("Settings", "Opens its files"));
+    m_dropped = tick(dropped, QT_TRANSLATE_NOOP("Settings", "Opens its files"));
     QVBoxLayout *changes = group(QT_TRANSLATE_NOOP("Settings", "Changed by another program"));
     m_watch = choice(changes, {QT_TRANSLATE_NOOP("Settings", "Watch the current file"), QT_TRANSLATE_NOOP("Settings", "Watch all open files"),
                                QT_TRANSLATE_NOOP("Settings", "Don't watch")}, 0);
@@ -65,8 +65,6 @@ OpeningPage::OpeningPage(FileCommands &files, QSettings &settings)
     m_session = field(sessions, QT_TRANSLATE_NOOP("Settings", "Extension of session files:"), Place::Normal, extensionWidth);
     setUsable(field(sessions, QT_TRANSLATE_NOOP("Settings", "Extension of workspace files:"), Place::Normal, extensionWidth), false);  // comes later
     m_links = tick(sessions, QT_TRANSLATE_NOOP("Settings", "Follow symbolic links in Folder as Workspace"));
-    comesLater(dropped);
-
     showInUse();
     for (QButtonGroup *choice : {m_startFolder, m_watch}) {
         connect(choice, &QButtonGroup::idToggled, this, [this](int, bool isOn) {
@@ -77,7 +75,7 @@ OpeningPage::OpeningPage(FileCommands &files, QSettings &settings)
     for (QLineEdit *each : {m_folder, m_session})
         connect(each, &QLineEdit::textChanged, this, &OpeningPage::take);
     connect(m_browse, &QPushButton::clicked, this, &OpeningPage::browse);
-    for (QCheckBox *box : {m_reload, m_lastLine, m_detect, m_saveAll, m_allTypes, m_links})
+    for (QCheckBox *box : {m_dropped, m_reload, m_lastLine, m_detect, m_saveAll, m_allTypes, m_links})
         connect(box, &QCheckBox::toggled, this, &OpeningPage::take);
     connect(&this->files(), &FileCommands::saveAllNeverAsks, this, &OpeningPage::takeKeptSaveAll);
     connect(&this->files(), &FileCommands::appendExtensionKept, this,
@@ -95,6 +93,7 @@ void OpeningPage::show(const FileSettings &files)
     m_saveAll->setChecked(files.asksBeforeSaveAll);
     m_allTypes->setChecked(!files.appendsExtension);
     m_links->setChecked(files.followsWorkspaceLinks);
+    m_dropped->setChecked(files.opensDroppedFolders);
     m_session->setText(files.sessionExtension);
 }
 
@@ -109,6 +108,7 @@ void OpeningPage::read(FileSettings &files) const
     files.asksBeforeSaveAll = m_saveAll->isChecked();
     files.appendsExtension = !m_allTypes->isChecked();
     files.followsWorkspaceLinks = m_links->isChecked();
+    files.opensDroppedFolders = m_dropped->isChecked();
     files.sessionExtension = m_session->text();
 }
 
@@ -123,12 +123,8 @@ void OpeningPage::showUsable()
 
 void OpeningPage::browse()
 {
-    QFileDialog dialog(this, QCoreApplication::translate("Settings", "This folder:").remove(QLatin1Char(':')), m_folder->text());
-    dialog.setOption(QFileDialog::DontUseNativeDialog);
-    dialog.setFileMode(QFileDialog::Directory);
-    dialog.setOption(QFileDialog::ShowDirsOnly);
-    if (dialog.exec() == QDialog::Accepted && !dialog.selectedFiles().isEmpty())
-        m_folder->setText(dialog.selectedFiles().constFirst());
+    if (const QString folder = chooseFolder(QT_TRANSLATE_NOOP("Settings", "This folder:"), m_folder->text()); !folder.isEmpty())
+        m_folder->setText(folder);
 }
 
 void OpeningPage::takeKeptSaveAll()

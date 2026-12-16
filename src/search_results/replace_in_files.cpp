@@ -31,9 +31,10 @@
 #include <QSet>
 
 // --- Version ------------------------------------------------------------
-// replace_in_files.cpp 0.2.74
+// replace_in_files.cpp 0.2.92
 
 // --- Version history ----------------------------------------------------
+// v0.2.92: Keeps the old version of a file
 // v0.2.74: Initial release
 
 namespace chrono_text {
@@ -85,6 +86,12 @@ void ReplaceInFiles::ReplaceJob::workOn(const QString &path)
     }
     if (text.replaced == 0)
         return;
+    if (text.bytes != file.bytes) {
+        if (const QString folder = keepOldVersion(realPath, summary.wanted.oldVersion, QDateTime::currentDateTime()); !folder.isEmpty()) {
+            fail(realPath, Problem::OldVersion, folder);
+            return;
+        }
+    }
     // A text that is put in the place of itself changes nothing.
     const ReplaceResult result = text.bytes == file.bytes ? ReplaceResult::Written : replaceWholeFile(realPath, text.bytes, file, isUnwanted);
     switch (result) {

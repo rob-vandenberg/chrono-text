@@ -26,9 +26,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// file_settings.cpp 0.2.90
+// file_settings.cpp 0.2.92
 
 // --- Version history ----------------------------------------------------
+// v0.2.92: Backup, large files and dropped folders
 // v0.2.90: The extension of session files
 // v0.2.85: Links to folders in Folder as Workspace
 // v0.1.57: Append extension
@@ -63,6 +64,18 @@ void forEach(Settings &files, One one)
     one("append-extension", files.appendsExtension);
     one("session-extension", files.sessionExtension);
     one("follow-links", files.followsWorkspaceLinks);
+    one("dropped-folder-opens-files", files.opensDroppedFolders);
+    one("old-version", files.oldVersion, 2);
+    one("old-version-in-folder", files.hasOldVersionFolder);
+    one("old-version-folder", files.oldVersionFolder);
+    one("limit-large", files.limitsLargeFiles);
+    one("large-from", files.largeFrom, 1, Files::mostLargeFrom);
+    one("large-without-wrap", files.largeHasNoWrap);
+    one("large-matching", files.largeHasMatching);
+    one("large-completion", files.largeHasCompletion);
+    one("large-same-word", files.largeHasSameWord);
+    one("large-links", files.largeHasLinks);
+    one("huge-without-asking", files.opensHugeWithoutAsking);
     one("new-line-ending", files.lineEnding, 2);
     one("new-encoding", files.encoding);
     one("ascii-as-utf8", files.opensAsciiAsUtf8);

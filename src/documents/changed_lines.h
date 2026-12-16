@@ -17,12 +17,15 @@
 
 #pragma once
 
+#include <functional>
+
 class ScintillaEditBase;
 
 // --- Version ------------------------------------------------------------
-// changed_lines.h 0.2.70
+// changed_lines.h 0.2.92
 
 // --- Version history ----------------------------------------------------
+// v0.2.92: Text that comes from the file
 // v0.2.70: Initial release
 
 namespace chrono_text {
@@ -32,6 +35,8 @@ namespace changed_lines {
 
 // Begins anew: what Undo could bring back is gone. The state of unsaved changes is the document's.
 void restart(ScintillaEditBase *area);
+// Runs a change of the text that comes from the file itself, and begins anew: Undo doesn't keep a copy of that text.
+void takeFromFile(ScintillaEditBase *area, const std::function<void()> &change);
 // How they show in the text; they are kept in any case.
 void showInText(ScintillaEditBase *area, bool isShown);
 // The next or previous block of lines that changed, and on from the other side.

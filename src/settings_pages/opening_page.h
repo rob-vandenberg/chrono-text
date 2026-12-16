@@ -25,9 +25,10 @@ class QLineEdit;
 class QPushButton;
 
 // --- Version ------------------------------------------------------------
-// opening_page.h 0.2.90
+// opening_page.h 0.2.92
 
 // --- Version history ----------------------------------------------------
+// v0.2.92: Dropping a folder
 // v0.2.90: The extension of session files works
 // v0.2.85: Follow symbolic links in Folder as Workspace
 // v0.1.57: Save As starts with All types
@@ -47,6 +48,7 @@ public:
     QLineEdit *folderField() const { return m_folder; }
     QPushButton *browseButton() const { return m_browse; }
     QButtonGroup *watchChoice() const { return m_watch; }
+    QCheckBox *droppedBox() const { return m_dropped; }
     QCheckBox *reloadBox() const { return m_reload; }
     QCheckBox *lastLineBox() const { return m_lastLine; }
     QCheckBox *detectBox() const { return m_detect; }
@@ -68,6 +70,7 @@ private:
     QLineEdit *m_folder;
     QPushButton *m_browse;
     QButtonGroup *m_watch;
+    QCheckBox *m_dropped;
     QCheckBox *m_reload;
     QCheckBox *m_lastLine;
     QCheckBox *m_detect;

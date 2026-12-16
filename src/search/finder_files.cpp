@@ -29,9 +29,10 @@
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// finder_files.cpp 0.2.74
+// finder_files.cpp 0.2.92
 
 // --- Version history ----------------------------------------------------
+// v0.2.92: Keeps the old version of a file
 // v0.2.74: Replace in Files
 // v0.2.73: Initial release
 
@@ -123,7 +124,7 @@ void Finder::replaceInFiles()
     if (!where)
         return;
     const QString filters = m_options.filters.trimmed();
-    const ReplaceInFiles::Wanted wanted{.options = m_options, .query = query, .where = *where, .rules = m_decodeRules};
+    const ReplaceInFiles::Wanted wanted{.options = m_options, .query = query, .where = *where, .rules = m_decodeRules, .oldVersion = m_oldVersion};
     const Question question{.kind = Question::Kind::Warning,
                             .title = name,
                             .text = (filters.isEmpty() ? tr("Replace all occurrences in: %1, for every file?").arg(where->folder)
@@ -211,6 +212,9 @@ void Finder::showReplacedInFiles(const ReplaceInFiles::Summary &summary)
             break;
         case ReplaceInFiles::Problem::DiskFull:
             problems += tr("%1: the disk is full.").arg(each.path);
+            break;
+        case ReplaceInFiles::Problem::OldVersion:
+            problems += tr("%1: its old version could not be kept in \"%2\".").arg(each.path, each.encoding);
             break;
         case ReplaceInFiles::Problem::Failed:
             problems += tr("%1: it can't be written. Its folder may not take new files.").arg(each.path);

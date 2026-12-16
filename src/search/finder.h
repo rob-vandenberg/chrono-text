@@ -41,9 +41,10 @@ class QSettings;
 class ScintillaEditBase;
 
 // --- Version ------------------------------------------------------------
-// finder.h 0.2.85
+// finder.h 0.2.92
 
 // --- Version history ----------------------------------------------------
+// v0.2.92: Keeps the old version of a file
 // v0.2.85: Find in Files for a folder
 // v0.2.74: Replace in Files
 // v0.2.73: Find in Files
@@ -108,6 +109,8 @@ public:
     void setLocalization(const CLocalization &localization);
     // How Find in Files recognizes encodings.
     void setDecodeRules(const DecodeRules &rules) { m_decodeRules = rules; }
+    // What Replace in Files does with the old version of a file.
+    void setOldVersionRules(const OldVersionRules &rules) { m_oldVersion = rules; }
 
 private:
     ScintillaEditBase *area() const;
@@ -189,6 +192,7 @@ private:
     QTimer m_progressTimer;
     QElapsedTimer m_searchedFor;
     DecodeRules m_decodeRules;
+    OldVersionRules m_oldVersion;
     MatchBackground *m_background;
     SearchOptions m_options;
     std::optional<WindowTransparency> m_transparency;  // shown by showChoices(); else the kept one counts

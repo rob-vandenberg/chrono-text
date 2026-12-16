@@ -17,23 +17,45 @@
 
 #pragma once
 
-#include "settings_pages/settings_page.h"
+#include "settings_pages/files_page.h"
+
+class QButtonGroup;
+class QCheckBox;
+class QLineEdit;
+class QPushButton;
 
 // --- Version ------------------------------------------------------------
-// backup_page.h 0.1.55
+// backup_page.h 0.2.92
 
 // --- Version history ----------------------------------------------------
+// v0.2.92: The settings work
 // v0.1.55: Initial release
 
 namespace chrono_text {
 
-// Files › Backup: grey until the function exists.
-class BackupPage : public SettingsPage
+// Files › Backup: the old version of a file, kept when it is saved.
+class BackupPage : public FilesPage
 {
     Q_OBJECT
 
 public:
-    BackupPage();
+    BackupPage(FileCommands &files, QSettings &settings);
+
+    QButtonGroup *kindChoice() const { return m_kind; }
+    QCheckBox *ownFolderBox() const { return m_hasFolder; }
+    QLineEdit *folderField() const { return m_folder; }
+    QPushButton *browseButton() const { return m_browse; }
+
+protected:
+    void show(const FileSettings &files) override;
+    void read(FileSettings &files) const override;
+    void showUsable() override;
+
+private:
+    QButtonGroup *m_kind;
+    QCheckBox *m_hasFolder;
+    QLineEdit *m_folder;
+    QPushButton *m_browse;
 };
 
 } // namespace chrono_text

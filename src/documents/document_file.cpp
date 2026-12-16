@@ -24,10 +24,13 @@
 #include <QSaveFile>
 #include <QStorageInfo>
 
+#include <new>
+
 // --- Version ------------------------------------------------------------
-// document_file.cpp 0.2.75
+// document_file.cpp 0.2.92
 
 // --- Version history ----------------------------------------------------
+// v0.2.92: A file that is too large for the memory can't be read
 // v0.2.75: A file keeps its access rules and its other attributes
 // v0.2.74: Replace in Files
 // v0.0.11: Initial release
@@ -39,7 +42,11 @@ bool readWholeFile(const QString &path, QByteArray &bytes)
     QFile file(path);
     if (!file.open(QIODevice::ReadOnly))
         return false;
-    bytes = file.readAll();
+    try {
+        bytes = file.readAll();
+    } catch (const std::bad_alloc &) {
+        return false;  // too large for this computer
+    }
     return file.error() == QFileDevice::NoError;
 }
 

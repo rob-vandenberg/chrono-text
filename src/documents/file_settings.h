@@ -17,14 +17,17 @@
 
 #pragma once
 
+#include "documents/old_version.h"
+
 #include <QString>
 
 class QSettings;
 
 // --- Version ------------------------------------------------------------
-// file_settings.h 0.2.90
+// file_settings.h 0.2.92
 
 // --- Version history ----------------------------------------------------
+// v0.2.92: Backup, large files and dropped folders
 // v0.2.90: The extension of session files
 // v0.2.85: Links to folders in Folder as Workspace
 // v0.1.57: Append extension
@@ -61,6 +64,24 @@ struct FileSettings {
     bool followsWorkspaceLinks = false;
     QString sessionExtension;  // a file with it opens as a session; empty: none does
     bool appendsExtension = true;  // of the language type Save As starts with; off: it starts with All types
+    bool opensDroppedFolders = false;  // their files; off: a dropped folder goes to Folder as Workspace
+
+    // Backup
+    OldVersionRules::Kind oldVersion = OldVersionRules::Kind::None;
+    bool hasOldVersionFolder = false;
+    QString oldVersionFolder;
+
+    // Large files
+    static constexpr int mostLargeFrom = 2046;
+    bool limitsLargeFiles = true;
+    int largeFrom = 200;  // MB
+    bool largeHasNoWrap = true;
+    bool largeHasMatching = false;
+    bool largeHasCompletion = false;
+    bool largeHasSameWord = false;
+    bool largeHasLinks = false;
+    bool opensHugeWithoutAsking = false;
+
     // New files
     LineEnding lineEnding = LineEnding::Unix;
     QString encoding = QStringLiteral("UTF-8");
