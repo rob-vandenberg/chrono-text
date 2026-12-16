@@ -1,5 +1,6 @@
 #pragma once
 
+#include "settings/settings_folder.h"
 #include "settings/theme.h"
 
 #include <QStringList>
@@ -7,9 +8,10 @@
 #include <optional>
 
 // --- Version ------------------------------------------------------------
-// application_setup.h 0.0.12
+// application_setup.h 0.2.93
 
 // --- Version history ----------------------------------------------------
+// v0.2.93: What to say about the folder of the settings
 // v0.0.12: filesAsked: the files given at start
 // v0.0.6: The program's fonts, Noto Sans 10pt, and the theme asked with --dark or --light; the language comes from
 //         Appearance
@@ -21,6 +23,9 @@ void setUpApplication();
 
 // The program's own arguments, as the program was started, without what main() adds for Qt (-nograb).
 QStringList ownArguments(int argc, char *argv[]);
+
+// One sentence when the folder of the settings can't be used; empty when it can.
+QString settingsProblemText(const chrono_text::settings_folder::Problem &problem);
 
 // The theme of this run when --dark or --light was given; the stored theme does not change.
 std::optional<chrono_text::Theme> themeAsked(const QStringList &arguments);

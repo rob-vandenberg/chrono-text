@@ -25,9 +25,10 @@
 #include <map>
 
 // --- Version ------------------------------------------------------------
-// questions.cpp 0.2.74
+// questions.cpp 0.2.93
 
 // --- Version history ----------------------------------------------------
+// v0.2.93: Which settings to keep
 // v0.2.74: Replace in Files
 // v0.2.70: Bookmarks and changed lines
 // v0.1.55: The answer Always Yes
@@ -58,6 +59,10 @@ QString buttonText(Answer answer)
         return QCoreApplication::translate("Questions", "C&lear");
     case Answer::Replace:
         return QCoreApplication::translate("Questions", "&Replace");
+    case Answer::ThoseOfNow:
+        return QCoreApplication::translate("Questions", "&The settings of now");
+    case Answer::ThoseInFolder:
+        return QCoreApplication::translate("Questions", "Those in the &folder");
     }
     return {};
 }
@@ -68,6 +73,8 @@ CMessageBox::ButtonRole roleOf(Answer answer)
     case Answer::Ok:
     case Answer::Clear:
     case Answer::Replace:
+    case Answer::ThoseOfNow:
+    case Answer::ThoseInFolder:
         return CMessageBox::AcceptRole;
     case Answer::Yes:
     case Answer::YesToAll:

@@ -23,9 +23,10 @@ class QCheckBox;
 class QSpinBox;
 
 // --- Version ------------------------------------------------------------
-// startup_page.h 0.1.57
+// startup_page.h 0.2.93
 
 // --- Version history ----------------------------------------------------
+// v0.2.93: The folder of the settings
 // v0.1.57: The folder of the copies
 // v0.1.55: Initial release
 
@@ -46,6 +47,14 @@ public:
     QPushButton *openCopiesButton() const { return m_openCopies; }
     QCheckBox *unreachableBox() const { return m_unreachable; }
     QCheckBox *newFileBox() const { return m_newFile; }
+    QCheckBox *otherFolderBox() const { return m_isElsewhere; }
+    QLineEdit *settingsFolderField() const { return m_settingsFolder; }
+
+    // The folder of the settings is no setting in the file itself: it counts for this computer only.
+    bool hasChanges() const override;
+    void save() override;
+    void revert() override;
+    void restoreDefaults() override;
 
 protected:
     void show(const FileSettings &files) override;
@@ -54,6 +63,10 @@ protected:
 
 private:
     void openCopies();
+    void showSettingsFolder(const QString &folder);
+    // Empty: that of this computer.
+    QString wantedFolder() const;
+    void saveSettingsFolder();
 
     QCheckBox *m_reopen;
     QCheckBox *m_restore;
@@ -62,6 +75,10 @@ private:
     QPushButton *m_openCopies;
     QCheckBox *m_unreachable;
     QCheckBox *m_newFile;
+    QCheckBox *m_isElsewhere;
+    QLineEdit *m_settingsFolder;
+    QPushButton *m_browse;
+    QString m_savedFolder;
 };
 
 } // namespace chrono_text

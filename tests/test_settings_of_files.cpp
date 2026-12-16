@@ -59,9 +59,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_settings_of_files.cpp 0.2.92
+// test_settings_of_files.cpp 0.2.93
 
 // --- Version history ----------------------------------------------------
+// v0.2.93: The folder of the settings
 // v0.2.92: Backup, large files and dropped folders
 // v0.2.90: The extension of session files
 // v0.2.85: Follow symbolic links in Folder as Workspace
@@ -248,7 +249,7 @@ void TestSettingsOfFiles::whatComesLaterIsGrey()
         }
     }
     QCOMPARE(works, QStringList({"Reopen the files of last time on", "Restore unsaved changes too on", "Also show files that can't be reached off",
-                                 "Always open a new file too off", "Opens its files off", "Reload without asking off", "Go to the last line after it off", "Detect the encoding on",
+                                 "Always open a new file too off", "Keep the settings in another folder off", "Opens its files off", "Reload without asking off", "Go to the last line after it off", "Detect the encoding on",
                                  "Save As starts with All types off", "Ask before Save All on", "Follow symbolic links in Folder as Workspace off", "The first line becomes the tab's name off", "Open ANSI files as UTF-8 on", "In a submenu off",
                                  "Check at the start whether they exist off", "Limit what large files do on", "Turn word wrap off on", "Matching brackets off", "Completion off",
                                  "Highlighting the same word off", "Links off", "Open them without a warning off"}));

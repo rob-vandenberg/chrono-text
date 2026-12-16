@@ -25,9 +25,10 @@
 class QWidget;
 
 // --- Version ------------------------------------------------------------
-// questions.h 0.2.74
+// questions.h 0.2.93
 
 // --- Version history ----------------------------------------------------
+// v0.2.93: Which settings to keep
 // v0.2.74: Replace in Files
 // v0.2.70: Bookmarks and changed lines
 // v0.1.55: The answer Always Yes
@@ -36,7 +37,7 @@ class QWidget;
 namespace chrono_text {
 
 // The answers a question about documents can offer, each with the reference program's button text.
-enum class Answer { Ok, Yes, No, Cancel, YesToAll, NoToAll, AlwaysYes, Clear, Replace };
+enum class Answer { Ok, Yes, No, Cancel, YesToAll, NoToAll, AlwaysYes, Clear, Replace, ThoseOfNow, ThoseInFolder };
 
 // A message or question as the user sees it: its title, its text, its kind of icon and its buttons, left to right.
 struct Question {

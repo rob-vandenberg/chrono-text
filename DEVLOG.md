@@ -457,3 +457,7 @@ Printing: Print..., Print Now and the settings of Printing. The pages are laid o
 ## 0.2.92 (16 December 2026)
 
 Backup at every save, the limits of large files, and dropping files and folders on the window. A file of 2.1 GB opens in 8 seconds, can be changed and is saved right. Opening any file now takes less memory, because Undo no longer keeps a copy of the text that was read.
+
+## 0.2.93 (16 December 2026)
+
+File types: which kinds of files the desktop opens with Chrono Text, per language. The settings can be kept in another folder; they are copied at the next start, and a folder that is gone never loses them. With this the File menu and its settings are done.

@@ -18,6 +18,7 @@
 #include "settings_pages/files_pages.h"
 
 #include "documents/file_commands.h"
+#include "files_on_disk/file_associations.h"
 #include "main_window.h"
 #include "settings_pages/backup_page.h"
 #include "settings_pages/file_types_page.h"
@@ -29,9 +30,10 @@
 #include "shared/sections_window/c_settings_window.h"
 
 // --- Version ------------------------------------------------------------
-// files_pages.cpp 0.2.92
+// files_pages.cpp 0.2.93
 
 // --- Version history ----------------------------------------------------
+// v0.2.93: File types work
 // v0.2.92: Backup and Large files work
 // v0.1.57: The sub-section File types; the folder of the copies
 // v0.1.55: Initial release
@@ -48,7 +50,7 @@ void addFilesPages(CSettingsWindow &window, MainWindow &mainWindow, QSettings &s
     window.addSection(new BackupPage(files, settings), section);
     window.addSection(new RecentFilesPage(files, settings, *mainWindow.recentFiles()), section);
     window.addSection(new LargeFilesPage(files, settings), section);
-    window.addSection(new FileTypesPage, section);
+    window.addSection(new FileTypesPage(files, file_associations::tellDesktop), section);
 }
 
 } // namespace chrono_text

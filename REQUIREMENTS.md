@@ -519,11 +519,11 @@ to 4), and the owner's decisions.
       grey, and a message brings it back for as long as the message shows, without moving the text. Only the file name in the title bar (off). Toolbar: see "The toolbar" below. Menu bar
       and Side panels: see "The menu bar and the panels at the start". Grey: System tray and Sounds.
 14. Files, between Window and Search, with the sub-sections Startup, Opening and saving, New files, Backup, Recent files, Large files and File types; Files
-   itself has no page. The rules of item 7 hold here too. Backup, Large files and Dropping a folder: see "Backup, large files and dropped files" below. File types (Open with Chrono Text, for each language) is grey as a whole.
+   itself has no page. The rules of item 7 hold here too. Backup, Large files and Dropping a folder: see "Backup, large files and dropped files" below. File types and Keep the settings in another folder: see "File types and the folder of the settings" below.
    1. Startup. Reopen the files of last time (on); under it Restore unsaved changes too (on) and Also show files that can't be reached (off), both
       grey without it. Always open a new file too (off): it becomes the current tab; an empty new tab that came back is used for it. Keep a copy of the
       unsaved changes every 1 to 300 seconds (7). The folder of the copies is shown, with a button that opens it in the file manager; it can't be changed
-      here. Grey: Keep the settings in another folder.
+      here.
       1. No unsaved text is ever lost by these settings. The copies are written while the program runs, whatever the settings. With one of the first
          two off, leaving the program asks about every tab with unsaved changes as Close All does, also when the desktop asks its programs at log out;
          Cancel keeps the program open and stops the log out. The copies go only after the answers. After a crash every unsaved text comes back, also
@@ -884,6 +884,15 @@ to 4), and the owner's decisions.
 5. Files dropped anywhere on the window open as tabs, the last one in front; with two areas of tabs in the one under the mouse. A session file opens as a session. Their path never gets into the text, and they are never moved. What can't be opened is named in one message.
 6. A dropped folder goes to Folder as Workspace. With Dropping a folder › Opens its files (off) its files open, those in the folders in it too; above 200 files, the dropped files counted too, a question with the number comes first.
 7. Dropped text goes into the text at that place, as before.
+
+### File types and the folder of the settings (Settings › Files; description 21, version 20)
+
+1. File types: a list of the languages with ticks. A ticked language: its kinds of files open with Chrono Text in the desktop, for this user. The list shows what the desktop says now, again each time the page comes up; a half tick: some of its kinds. Beside it, for the chosen language: its extensions, and the programs that open them now.
+2. Apply changes only the kinds that were ticked or unticked. Unticked, the program that had the kind before gets it back, else the desktop chooses: KDE then takes the program of the kind it descends from, so Java follows C there. The rest of the user's file types stays as it is, and nothing is changed by installing or starting the program. A kind that belongs to several languages, such as that of .h, changes for all of them. The page has no Restore Defaults.
+3. An extension without a kind of its own in the desktop is named as not possible. A kind for something else is never taken: .ts is a video in the desktop as well as a text, and only the text opens here. A language without any possible extension has no tick. Where Chrono Text isn't installed, nothing can be ticked, and a sentence says why.
+4. Startup › Keep the settings in another folder: an empty folder gets a copy of the settings, the own themes and the own definition files. A folder that holds settings of Chrono Text asks which to use: the settings of now, which replace those, or those in the folder; or Cancel. It works from the next start on, with everything as the program left it, and a sentence says so. The old folder stays as it is. Without the tick the settings come back to this computer in the same way.
+5. The choice of the folder, unsaved texts, the copies and the session stay on this computer. A factory reset deletes the settings in the folder in use, and leaves the choice of the folder.
+6. A folder that can't be written is refused with a sentence. At a start where the folder can't be reached, the settings of this computer count for that time, with one sentence; changes to them are not kept, neither here nor there. When the folder is there again at a later start, it counts again. When the copying fails, the settings stay where they were, with a sentence.
 
 ### Printing (the File menu; description 21, version 19)
 

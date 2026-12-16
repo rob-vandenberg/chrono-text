@@ -18,6 +18,8 @@
 
 #include "documents/languages.h"
 
+#include "settings/settings_folder.h"
+
 #include "documents/own_words.h"
 
 #include "search_results/result_look.h"
@@ -30,9 +32,10 @@
 #include <QXmlStreamReader>
 
 // --- Version ------------------------------------------------------------
-// languages.cpp 0.2.76
+// languages.cpp 0.2.93
 
 // --- Version history ----------------------------------------------------
+// v0.2.93: The folder of the settings can be another one
 // v0.2.76: Comments, inserting, clipboard, On Selection, Paste Special and Read-Only
 // v0.2.72: The list of search results
 // v0.1.65: Markdown, Dart, Zig and F#
@@ -269,7 +272,7 @@ std::vector<Extensions> readExtensions(const QString &file)
 const std::vector<Extensions> &extensionsFromFile()
 {
     static const std::vector<Extensions> extensions = [] {
-        const QString own = QStandardPaths::writableLocation(QStandardPaths::GenericConfigLocation) + QStringLiteral("/chrono-text/langs.xml");
+        const QString own = settings_folder::folder() + QStringLiteral("langs.xml");
         std::vector<Extensions> read = QFileInfo::exists(own) ? readExtensions(own) : std::vector<Extensions>();
         if (read.empty())
             read = readExtensions(QStringLiteral(":/data/langs.xml"));

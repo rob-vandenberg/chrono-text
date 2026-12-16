@@ -17,6 +17,8 @@
 
 #include "completion/known_words.h"
 
+#include "settings/settings_folder.h"
+
 #include "documents/languages.h"
 
 #include <QFile>
@@ -29,9 +31,10 @@
 #include <map>
 
 // --- Version ------------------------------------------------------------
-// known_words.cpp 0.2.79
+// known_words.cpp 0.2.93
 
 // --- Version history ----------------------------------------------------
+// v0.2.93: The folder of the settings can be another one
 // v0.2.79: Initial release
 
 namespace chrono_text {
@@ -94,7 +97,7 @@ KnownWords read(const QString &language)
 
 QString ownDefinitionFolder()
 {
-    return QStandardPaths::writableLocation(QStandardPaths::GenericConfigLocation) + QStringLiteral("/chrono-text/autoCompletion/");
+    return settings_folder::folder() + QStringLiteral("autoCompletion/");
 }
 
 int KnownWords::compare(const QString &one, const QString &other) const

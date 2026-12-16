@@ -17,6 +17,8 @@
 
 #include "function_list/function_definition.h"
 
+#include "settings/settings_folder.h"
+
 #include "function_list/function_finder.h"
 
 #include <QFile>
@@ -26,9 +28,10 @@
 #include <array>
 
 // --- Version ------------------------------------------------------------
-// function_definition.cpp 0.2.86
+// function_definition.cpp 0.2.93
 
 // --- Version history ----------------------------------------------------
+// v0.2.93: The folder of the settings can be another one
 // v0.2.86: Initial release
 
 namespace chrono_text {
@@ -193,7 +196,7 @@ std::optional<FunctionDefinition> FunctionDefinition::read(const QByteArray &fil
 
 QString FunctionDefinition::ownFolder()
 {
-    return QStandardPaths::writableLocation(QStandardPaths::GenericConfigLocation) + QStringLiteral("/chrono-text/functionList/");
+    return settings_folder::folder() + QStringLiteral("functionList/");
 }
 
 std::optional<FunctionDefinition> FunctionDefinition::ofLanguage(const QString &language)

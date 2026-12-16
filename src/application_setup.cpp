@@ -16,9 +16,10 @@
 #include <QTranslator>
 
 // --- Version ------------------------------------------------------------
-// application_setup.cpp 0.1.48
+// application_setup.cpp 0.2.93
 
 // --- Version history ----------------------------------------------------
+// v0.2.93: What to say about the folder of the settings
 // v0.1.48: Menus and lists open inside the window
 // v0.0.29: Hands the look to the windows with sections
 // v0.0.12: filesAsked: the files given at start
@@ -85,6 +86,19 @@ QStringList ownArguments(int argc, char *argv[])
     for (int index = 0; index < argc; ++index)
         arguments.append(QString::fromLocal8Bit(argv[index]));
     return arguments;
+}
+
+QString settingsProblemText(const chrono_text::settings_folder::Problem &problem)
+{
+    switch (problem.kind) {
+    case chrono_text::settings_folder::Problem::Kind::None:
+        break;
+    case chrono_text::settings_folder::Problem::Kind::Unreachable:
+        return QCoreApplication::translate("Application", "The folder of the settings, \"%1\", can't be reached: Chrono Text uses the settings of this computer until the next start, and doesn't keep changes to them.").arg(problem.folder);
+    case chrono_text::settings_folder::Problem::Kind::NotMoved:
+        return QCoreApplication::translate("Application", "The settings could not be moved to \"%1\", so they stay where they were.").arg(problem.folder);
+    }
+    return {};
 }
 
 std::optional<chrono_text::Theme> themeAsked(const QStringList &arguments)

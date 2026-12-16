@@ -18,6 +18,8 @@
 
 #include "documents/text_theme.h"
 
+#include "settings/settings_folder.h"
+
 #include "documents/derived_styles.h"
 
 #include <QCoreApplication>
@@ -30,9 +32,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// text_theme.cpp 0.1.65
+// text_theme.cpp 0.2.93
 
 // --- Version history ----------------------------------------------------
+// v0.2.93: The folder of the settings can be another one
 // v0.1.65: Languages whose styles are derived
 // v0.1.58: The values as the file has them, for the page Styles; the own copies
 // v0.0.32: The list of themes
@@ -83,7 +86,7 @@ ThemeStyle style(QXmlStreamReader &reader)
 
 QString settingsFolder()
 {
-    return QStandardPaths::writableLocation(QStandardPaths::GenericConfigLocation) + QStringLiteral("/chrono-text/");
+    return settings_folder::folder();
 }
 
 } // namespace

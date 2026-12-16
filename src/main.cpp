@@ -8,17 +8,22 @@
 #include "shared/program_restart/c_program_restart.h"
 #include "settings/theme.h"
 #include "settings/appearance.h"
+#include "settings/settings_folder.h"
 #include "single_instance.h"
 #include "window_place.h"
 
 #include <QApplication>
 #include <QSettings>
 #include <QStandardPaths>
+#include <QTimer>
+
+#include <memory>
 
 // --- Version ------------------------------------------------------------
-// main.cpp 0.0.29
+// main.cpp 0.2.93
 
 // --- Version history ----------------------------------------------------
+// v0.2.93: The folder of the settings can be another one
 // v0.0.29: The Settings window, and the restart after a factory reset
 // v0.0.21: The text area follows light or dark
 // v0.0.13: The open tabs are kept in the person's data folder between starts
@@ -44,7 +49,9 @@ static int run(int argc, char *argv[])
     chrono_text::SingleInstance single;
     if (!single.becomeTheOnlyOne(activationToken, filesAsked(arguments)))
         return 0;
-    QSettings settings;
+    const chrono_text::settings_folder::Problem problem = chrono_text::settings_folder::begin();
+    const std::unique_ptr<QSettings> settingsInUse = chrono_text::settings_folder::settings();
+    QSettings &settings = *settingsInUse;
     // The theme, the scaling and the language, before the first window; --dark or --light chooses the theme of
     // this run.
     chrono_text::Appearance appearance(settings, themeAsked(arguments));
@@ -65,6 +72,8 @@ static int run(int argc, char *argv[])
     constexpr int firstHeight = 700;
     new chrono_text::WindowPlace(&window, settings, QStringLiteral("main-window/place"), QSize(firstWidth, firstHeight));
     window.show();
+    if (const QString sentence = settingsProblemText(problem); !sentence.isEmpty())
+        QTimer::singleShot(0, &window, [&window, sentence] { window.fileCommands()->askQuestion({.kind = chrono_text::Question::Kind::Warning, .title = QStringLiteral("Chrono Text"), .text = sentence}); });
     // The files given at start (decision 20), through Open's own rules.
     window.fileCommands()->openPaths(filesAsked(arguments));
     return QApplication::exec();

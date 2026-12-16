@@ -23,6 +23,7 @@
 set -u
 
 [ -s /usr/share/applications/chrono-text.desktop ] || { echo "THE DESKTOP ENTRY IS MISSING"; exit 1; }
+grep -qx "Exec=chrono-text %F" /usr/share/applications/chrono-text.desktop || { echo "THE DESKTOP ENTRY DOES NOT TAKE FILES"; exit 1; }
 [ -s /usr/share/icons/hicolor/scalable/apps/chrono-text.svg ] || { echo "THE APPLICATION ICON IS MISSING"; exit 1; }
 [ -s /usr/share/metainfo/io.github.rob_vandenberg.chrono_text.metainfo.xml ] || { echo "THE APP DESCRIPTION IS MISSING"; exit 1; }
 [ -s /opt/chrono-text/licences/scintilla/License.txt ] || { echo "SCINTILLA'S LICENCE IS MISSING"; exit 1; }

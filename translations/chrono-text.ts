@@ -2,6 +2,19 @@
 <!DOCTYPE TS>
 <TS version="2.1">
 <context>
+    <name>Application</name>
+    <message>
+        <location filename="../src/application_setup.cpp" line="+97"/>
+        <source>The folder of the settings, &quot;%1&quot;, can&apos;t be reached: Chrono Text uses the settings of this computer until the next start, and doesn&apos;t keep changes to them.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>The settings could not be moved to &quot;%1&quot;, so they stay where they were.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>AreaSplitter</name>
     <message>
         <location filename="../src/tabs/area_splitter.cpp" line="+53"/>
@@ -2576,7 +2589,7 @@ Open it?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/documents/languages.cpp" line="+105"/>
+        <location filename="../src/documents/languages.cpp" line="+108"/>
         <location filename="../src/menus/language_menu.cpp" line="+1"/>
         <source>None (Normal Text)</source>
         <translation type="unfinished"></translation>
@@ -3323,7 +3336,7 @@ Open it?</source>
 <context>
     <name>Questions</name>
     <message>
-        <location filename="../src/documents/questions.cpp" line="+44"/>
+        <location filename="../src/documents/questions.cpp" line="+45"/>
         <source>OK</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3365,6 +3378,16 @@ Open it?</source>
     <message>
         <location line="+2"/>
         <source>&amp;Replace</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>&amp;The settings of now</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Those in the &amp;folder</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -4615,7 +4638,7 @@ Open it?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/settings_pages/files_pages.cpp" line="+44"/>
+        <location filename="../src/settings_pages/files_pages.cpp" line="+46"/>
         <source>Files</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4773,7 +4796,7 @@ Open it?</source>
     <message>
         <location filename="../src/settings_pages/backup_page.cpp" line="-9"/>
         <location filename="../src/settings_pages/opening_page.cpp" line="-77"/>
-        <location filename="../src/settings_pages/startup_page.cpp" line="+59"/>
+        <location filename="../src/settings_pages/startup_page.cpp" line="+63"/>
         <source>Browse...</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4918,7 +4941,7 @@ Open it?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/settings_pages/startup_page.cpp" line="-18"/>
+        <location filename="../src/settings_pages/startup_page.cpp" line="-19"/>
         <source>Startup</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4974,11 +4997,12 @@ Open it?</source>
     </message>
     <message>
         <location line="+1"/>
+        <location line="+18"/>
         <source>Settings folder</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="-17"/>
         <source>Keep the settings in another folder</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5159,12 +5183,12 @@ Open it?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/settings_pages/file_types_page.cpp" line="+34"/>
+        <location filename="../src/settings_pages/file_types_page.cpp" line="+57"/>
         <source>File types</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+8"/>
         <source>Open with Chrono Text</source>
         <translation type="unfinished"></translation>
     </message>
@@ -10320,7 +10344,7 @@ Open it?</source>
 <context>
     <name>Themes</name>
     <message>
-        <location filename="../src/documents/text_theme.cpp" line="+211"/>
+        <location filename="../src/documents/text_theme.cpp" line="+214"/>
         <source>Default</source>
         <translation type="unfinished"></translation>
     </message>
@@ -11327,6 +11351,44 @@ Do you want to reload it?</source>
         <location line="+1"/>
         <source>The file &quot;%1&quot; doesn&apos;t exist anymore.
 Keep this file in editor?</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>chrono_text::FileTypesPage</name>
+    <message>
+        <location filename="../src/settings_pages/file_types_page.cpp" line="+97"/>
+        <source>The desktop doesn&apos;t know Chrono Text, because it isn&apos;t installed on this computer.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+14"/>
+        <source>Files: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>what the desktop chooses</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>They open with: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Not possible: %1. Your desktop has no kind of file for these.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>This language has no extensions.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+14"/>
+        <source>The file types can&apos;t be changed: the file mimeapps.list in your settings can&apos;t be written.</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -12665,7 +12727,33 @@ Keep this file in editor?</source>
 <context>
     <name>chrono_text::StartupPage</name>
     <message>
-        <location filename="../src/settings_pages/startup_page.cpp" line="+16"/>
+        <location filename="../src/settings_pages/startup_page.cpp" line="+72"/>
+        <source>The settings can&apos;t be kept in &quot;%1&quot;: nothing can be written there.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+8"/>
+        <source>&quot;%1&quot; holds settings of Chrono Text already. Which do you want to use?
+The settings of now would replace those in the folder.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+10"/>
+        <source>The choice of the folder can&apos;t be kept: your home folder can&apos;t be written.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>From the next start of Chrono Text on, the settings are on this computer again.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>From the next start of Chrono Text on, the settings are in &quot;%1&quot;.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+8"/>
         <source>The folder can&apos;t be opened: &quot;%1&quot;.</source>
         <translation type="unfinished"></translation>
     </message>

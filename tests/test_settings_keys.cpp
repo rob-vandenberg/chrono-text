@@ -48,9 +48,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_settings_keys.cpp 0.2.92
+// test_settings_keys.cpp 0.2.93
 
 // --- Version history ----------------------------------------------------
+// v0.2.93: The page File types works
 // v0.2.92: Backup and Large files work
 // v0.2.91: Printing works
 // v0.2.83: F8 is Focus on Another View now
@@ -652,17 +653,17 @@ void TestSettingsKeys::tabGoesThroughTheWindowInTheOrderOfTheScreen()
         }
         QCOMPARE(field(), m_window->searchField());
         const QWidget *page = m_window->page(section);
-        const bool isGrey = section == 22;  // nothing on the page works yet
-        QVERIFY2(page->isAncestorOf(order.first()) != isGrey, qPrintable(m_window->section(section)->title()));
+        const bool hasNoDefaults = section == 22;  // the file types are the desktop's
+        QVERIFY2(page->isAncestorOf(order.first()), qPrintable(m_window->section(section)->title()));
         qsizetype inPage = 0;
         while (inPage < order.size() && page->isAncestorOf(order[inPage]))
             ++inPage;
         for (qsizetype index = 1; index < inPage; ++index)
             QVERIFY(top(order[index]).y() > top(order[index - 1]).y() || top(order[index]).x() > top(order[index - 1]).x());
-        // Then the buttons from left to right, Apply only while it is not grey, and Restore Defaults not on a grey page.
+        // Then the buttons from left to right, Apply only while it is not grey, and Restore Defaults not on a page without defaults.
         QCOMPARE(order[inPage], m_window->importButton());
         QCOMPARE(order[inPage + 1], m_window->exportButton());
-        QCOMPARE(order[inPage + 2] == m_window->restoreDefaultsButton(), !isGrey);
+        QCOMPARE(order[inPage + 2] == m_window->restoreDefaultsButton(), !hasNoDefaults);
         for (qsizetype index = inPage + 1; index < order.size(); ++index)
             QVERIFY(top(order[index]).x() > top(order[index - 1]).x());
         QVERIFY(order.contains(m_window->okButton()) && order.contains(m_window->cancelButton()));

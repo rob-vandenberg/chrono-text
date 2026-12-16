@@ -17,7 +17,9 @@
 
 #include "settings_pages/startup_page.h"
 
+#include "documents/file_commands.h"
 #include "documents/questions.h"
+#include "settings/settings_folder.h"
 
 #include <QDesktopServices>
 #include <QDir>
@@ -29,9 +31,10 @@
 #include <QVBoxLayout>
 
 // --- Version ------------------------------------------------------------
-// startup_page.cpp 0.1.57
+// startup_page.cpp 0.2.93
 
 // --- Version history ----------------------------------------------------
+// v0.2.93: The folder of the settings
 // v0.1.57: The folder of the copies; the grey settings folder
 // v0.1.55: Initial release
 
@@ -55,15 +58,104 @@ StartupPage::StartupPage(FileCommands &files, QSettings &settings, const QString
     m_copies->setCursorPosition(0);
     m_openCopies = buttonBehind(m_copies, QT_TRANSLATE_NOOP("Settings", "Open the folder"));
     QVBoxLayout *place = group(QT_TRANSLATE_NOOP("Settings", "Settings folder"));
-    tick(place, QT_TRANSLATE_NOOP("Settings", "Keep the settings in another folder"));
-    buttonBehind(field(place, nullptr, Place::Indented, folderWidth), QT_TRANSLATE_NOOP("Settings", "Browse..."));
-    comesLater(place);
+    m_isElsewhere = tick(place, QT_TRANSLATE_NOOP("Settings", "Keep the settings in another folder"));
+    m_settingsFolder = field(place, nullptr, Place::Indented, folderWidth);
+    m_browse = buttonBehind(m_settingsFolder, QT_TRANSLATE_NOOP("Settings", "Browse..."));
+    m_savedFolder = settings_folder::chosen();
+    showSettingsFolder(m_savedFolder);
 
     showInUse();
     for (QCheckBox *box : {m_reopen, m_restore, m_unreachable, m_newFile})
         connect(box, &QCheckBox::toggled, this, &StartupPage::take);
     connect(m_seconds, &QSpinBox::valueChanged, this, &StartupPage::take);
+    const auto showWanted = [this] {
+        showUsable();
+        emit changed();
+    };
+    connect(m_isElsewhere, &QCheckBox::toggled, this, showWanted);
+    connect(m_settingsFolder, &QLineEdit::textChanged, this, showWanted);
+    connect(m_browse, &QPushButton::clicked, this, [this] {
+        if (const QString folder = chooseFolder(QT_TRANSLATE_NOOP("Settings", "Settings folder"), m_settingsFolder->text()); !folder.isEmpty())
+            m_settingsFolder->setText(folder);
+    });
     connect(m_openCopies, &QPushButton::clicked, this, &StartupPage::openCopies);
+}
+
+void StartupPage::showSettingsFolder(const QString &folder)
+{
+    m_isElsewhere->setChecked(!folder.isEmpty());
+    m_settingsFolder->setText(folder);
+}
+
+QString StartupPage::wantedFolder() const
+{
+    QString folder = m_isElsewhere->isChecked() ? m_settingsFolder->text().trimmed() : QString();
+    if (folder == QLatin1String("~") || folder.startsWith(QLatin1String("~/")))
+        folder.replace(0, 1, QDir::homePath());
+    if (!folder.isEmpty())
+        folder = QDir::cleanPath(folder);
+    return folder == QDir::cleanPath(settings_folder::home()) ? QString() : folder;
+}
+
+bool StartupPage::hasChanges() const
+{
+    return FilesPage::hasChanges() || wantedFolder() != m_savedFolder;
+}
+
+void StartupPage::save()
+{
+    FilesPage::save();
+    if (wantedFolder() != m_savedFolder)
+        saveSettingsFolder();
+}
+
+void StartupPage::revert()
+{
+    FilesPage::revert();
+    showSettingsFolder(m_savedFolder);
+}
+
+void StartupPage::restoreDefaults()
+{
+    FilesPage::restoreDefaults();
+    showSettingsFolder({});
+}
+
+void StartupPage::saveSettingsFolder()
+{
+    const QString folder = wantedFolder();
+    const QString target = folder.isEmpty() ? QDir::cleanPath(settings_folder::home()) : folder;
+    const auto refuse = [this](const QString &text) {
+        files().askQuestion({.kind = Question::Kind::Error, .title = title(), .text = text});
+        showSettingsFolder(m_savedFolder);
+    };
+    if (!settings_folder::canTake(target)) {
+        refuse(tr("The settings can't be kept in \"%1\": nothing can be written there.").arg(target));
+        return;
+    }
+    bool takesCopy = true;
+    // The folder in use, chosen again before a new start: there is nothing to copy or to ask.
+    const bool isInUse = QDir::cleanPath(settings_folder::folder()) == target || (folder.isEmpty() && settings_folder::isAway());
+    if (!isInUse && settings_folder::hasSettings(target)) {
+        const Answer answer = files().askQuestion({.title = title(),
+                                                   .text = tr("\"%1\" holds settings of Chrono Text already. Which do you want to use?\nThe settings of now would replace those in the folder.").arg(target),
+                                                   .answers = {Answer::ThoseOfNow, Answer::ThoseInFolder, Answer::Cancel},
+                                                   .defaultAnswer = Answer::ThoseInFolder});
+        if (answer == Answer::Cancel) {
+            showSettingsFolder(m_savedFolder);
+            return;
+        }
+        takesCopy = answer == Answer::ThoseOfNow;
+    }
+    if (!settings_folder::choose(folder, takesCopy)) {
+        refuse(tr("The choice of the folder can't be kept: your home folder can't be written."));
+        return;
+    }
+    m_savedFolder = folder;
+    showSettingsFolder(folder);
+    files().askQuestion({.kind = Question::Kind::Information, .title = title(),
+                         .text = folder.isEmpty() ? tr("From the next start of Chrono Text on, the settings are on this computer again.")
+                                                  : tr("From the next start of Chrono Text on, the settings are in \"%1\".").arg(folder)});
 }
 
 void StartupPage::openCopies()
@@ -96,6 +188,8 @@ void StartupPage::showUsable()
 {
     setUsable(m_restore, m_reopen->isChecked());
     setUsable(m_unreachable, m_reopen->isChecked());
+    setUsable(m_settingsFolder, m_isElsewhere->isChecked());
+    m_browse->setEnabled(m_isElsewhere->isChecked());
 }
 
 } // namespace chrono_text

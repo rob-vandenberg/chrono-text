@@ -5,6 +5,22 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "X-Qt-Contexts: true\n"
 
+#: ../src/application_setup.cpp:97
+#, qt-format
+msgctxt "Application|"
+msgid ""
+"The folder of the settings, \"%1\", can't be reached: Chrono Text uses the "
+"settings of this computer until the next start, and doesn't keep changes to "
+"them."
+msgstr ""
+
+#: ../src/application_setup.cpp:99
+#, qt-format
+msgctxt "Application|"
+msgid ""
+"The settings could not be moved to \"%1\", so they stay where they were."
+msgstr ""
+
 #: ../src/tabs/area_splitter.cpp:53
 msgctxt "AreaSplitter|"
 msgid "Rotate to &Right"
@@ -2534,7 +2550,7 @@ msgctxt "Menu|"
 msgid "&Language"
 msgstr ""
 
-#: ../src/documents/languages.cpp:105 ../src/menus/language_menu.cpp:32
+#: ../src/documents/languages.cpp:108 ../src/menus/language_menu.cpp:32
 msgctxt "Menu|"
 msgid "None (Normal Text)"
 msgstr ""
@@ -2544,37 +2560,37 @@ msgctxt "Menu|"
 msgid "A"
 msgstr ""
 
-#: ../src/documents/languages.cpp:106 ../src/menus/language_menu.cpp:35
+#: ../src/documents/languages.cpp:109 ../src/menus/language_menu.cpp:35
 msgctxt "Menu|"
 msgid "ActionScript"
 msgstr ""
 
-#: ../src/documents/languages.cpp:107 ../src/menus/language_menu.cpp:36
+#: ../src/documents/languages.cpp:110 ../src/menus/language_menu.cpp:36
 msgctxt "Menu|"
 msgid "Ada"
 msgstr ""
 
-#: ../src/documents/languages.cpp:108 ../src/menus/language_menu.cpp:37
+#: ../src/documents/languages.cpp:111 ../src/menus/language_menu.cpp:37
 msgctxt "Menu|"
 msgid "ASN.1"
 msgstr ""
 
-#: ../src/documents/languages.cpp:109 ../src/menus/language_menu.cpp:38
+#: ../src/documents/languages.cpp:112 ../src/menus/language_menu.cpp:38
 msgctxt "Menu|"
 msgid "ASP"
 msgstr ""
 
-#: ../src/documents/languages.cpp:110 ../src/menus/language_menu.cpp:39
+#: ../src/documents/languages.cpp:113 ../src/menus/language_menu.cpp:39
 msgctxt "Menu|"
 msgid "Assembly"
 msgstr ""
 
-#: ../src/documents/languages.cpp:111 ../src/menus/language_menu.cpp:40
+#: ../src/documents/languages.cpp:114 ../src/menus/language_menu.cpp:40
 msgctxt "Menu|"
 msgid "AutoIt"
 msgstr ""
 
-#: ../src/documents/languages.cpp:112 ../src/menus/language_menu.cpp:41
+#: ../src/documents/languages.cpp:115 ../src/menus/language_menu.cpp:41
 msgctxt "Menu|"
 msgid "AviSynth"
 msgstr ""
@@ -2584,79 +2600,79 @@ msgctxt "Menu|"
 msgid "B"
 msgstr ""
 
-#: ../src/documents/languages.cpp:113 ../src/menus/language_menu.cpp:43
+#: ../src/documents/languages.cpp:116 ../src/menus/language_menu.cpp:43
 msgctxt "Menu|"
 msgid "BaanC"
 msgstr ""
 
-#: ../src/documents/languages.cpp:114 ../src/menus/language_menu.cpp:44
+#: ../src/documents/languages.cpp:117 ../src/menus/language_menu.cpp:44
 msgctxt "Menu|"
 msgid "Batch"
 msgstr ""
 
-#: ../src/documents/languages.cpp:115 ../src/menus/language_menu.cpp:45
+#: ../src/documents/languages.cpp:118 ../src/menus/language_menu.cpp:45
 msgctxt "Menu|"
 msgid "Blitzbasic"
 msgstr ""
 
-#: ../src/documents/languages.cpp:116 ../src/menus/language_menu.cpp:46
+#: ../src/documents/languages.cpp:119 ../src/menus/language_menu.cpp:46
 #: ../src/menus/language_menu.cpp:47
 msgctxt "Menu|"
 msgid "C"
 msgstr ""
 
-#: ../src/documents/languages.cpp:117 ../src/menus/language_menu.cpp:48
+#: ../src/documents/languages.cpp:120 ../src/menus/language_menu.cpp:48
 msgctxt "Menu|"
 msgid "C#"
 msgstr ""
 
-#: ../src/documents/languages.cpp:118 ../src/menus/language_menu.cpp:49
+#: ../src/documents/languages.cpp:121 ../src/menus/language_menu.cpp:49
 msgctxt "Menu|"
 msgid "C++"
 msgstr ""
 
-#: ../src/documents/languages.cpp:119 ../src/menus/language_menu.cpp:50
+#: ../src/documents/languages.cpp:122 ../src/menus/language_menu.cpp:50
 msgctxt "Menu|"
 msgid "Caml"
 msgstr ""
 
-#: ../src/documents/languages.cpp:120 ../src/menus/language_menu.cpp:51
+#: ../src/documents/languages.cpp:123 ../src/menus/language_menu.cpp:51
 msgctxt "Menu|"
 msgid "CMake"
 msgstr ""
 
-#: ../src/documents/languages.cpp:121 ../src/menus/language_menu.cpp:52
+#: ../src/documents/languages.cpp:124 ../src/menus/language_menu.cpp:52
 msgctxt "Menu|"
 msgid "COBOL"
 msgstr ""
 
-#: ../src/documents/languages.cpp:122 ../src/menus/language_menu.cpp:53
+#: ../src/documents/languages.cpp:125 ../src/menus/language_menu.cpp:53
 msgctxt "Menu|"
 msgid "CSound"
 msgstr ""
 
-#: ../src/documents/languages.cpp:123 ../src/menus/language_menu.cpp:54
+#: ../src/documents/languages.cpp:126 ../src/menus/language_menu.cpp:54
 msgctxt "Menu|"
 msgid "CoffeeScript"
 msgstr ""
 
-#: ../src/documents/languages.cpp:124 ../src/menus/language_menu.cpp:55
+#: ../src/documents/languages.cpp:127 ../src/menus/language_menu.cpp:55
 msgctxt "Menu|"
 msgid "CSS"
 msgstr ""
 
-#: ../src/documents/languages.cpp:125 ../src/menus/language_menu.cpp:56
+#: ../src/documents/languages.cpp:128 ../src/menus/language_menu.cpp:56
 #: ../src/menus/language_menu.cpp:57
 msgctxt "Menu|"
 msgid "D"
 msgstr ""
 
-#: ../src/documents/languages.cpp:126 ../src/menus/language_menu.cpp:58
+#: ../src/documents/languages.cpp:129 ../src/menus/language_menu.cpp:58
 msgctxt "Menu|"
 msgid "Dart"
 msgstr ""
 
-#: ../src/documents/languages.cpp:127 ../src/menus/language_menu.cpp:59
+#: ../src/documents/languages.cpp:130 ../src/menus/language_menu.cpp:59
 msgctxt "Menu|"
 msgid "Diff"
 msgstr ""
@@ -2666,22 +2682,22 @@ msgctxt "Menu|"
 msgid "E"
 msgstr ""
 
-#: ../src/documents/languages.cpp:128 ../src/menus/language_menu.cpp:61
+#: ../src/documents/languages.cpp:131 ../src/menus/language_menu.cpp:61
 msgctxt "Menu|"
 msgid "Erlang"
 msgstr ""
 
-#: ../src/documents/languages.cpp:129 ../src/menus/language_menu.cpp:62
+#: ../src/documents/languages.cpp:132 ../src/menus/language_menu.cpp:62
 msgctxt "Menu|"
 msgid "ErrorList"
 msgstr ""
 
-#: ../src/documents/languages.cpp:130 ../src/menus/language_menu.cpp:63
+#: ../src/documents/languages.cpp:133 ../src/menus/language_menu.cpp:63
 msgctxt "Menu|"
 msgid "Escape Sequence (ANSI)"
 msgstr ""
 
-#: ../src/documents/languages.cpp:131 ../src/menus/language_menu.cpp:64
+#: ../src/documents/languages.cpp:134 ../src/menus/language_menu.cpp:64
 msgctxt "Menu|"
 msgid "ESCRIPT"
 msgstr ""
@@ -2691,22 +2707,22 @@ msgctxt "Menu|"
 msgid "F"
 msgstr ""
 
-#: ../src/documents/languages.cpp:133 ../src/menus/language_menu.cpp:67
+#: ../src/documents/languages.cpp:136 ../src/menus/language_menu.cpp:67
 msgctxt "Menu|"
 msgid "Forth"
 msgstr ""
 
-#: ../src/documents/languages.cpp:134 ../src/menus/language_menu.cpp:68
+#: ../src/documents/languages.cpp:137 ../src/menus/language_menu.cpp:68
 msgctxt "Menu|"
 msgid "Fortran (free form)"
 msgstr ""
 
-#: ../src/documents/languages.cpp:135 ../src/menus/language_menu.cpp:69
+#: ../src/documents/languages.cpp:138 ../src/menus/language_menu.cpp:69
 msgctxt "Menu|"
 msgid "Fortran (fixed form)"
 msgstr ""
 
-#: ../src/documents/languages.cpp:136 ../src/menus/language_menu.cpp:70
+#: ../src/documents/languages.cpp:139 ../src/menus/language_menu.cpp:70
 msgctxt "Menu|"
 msgid "Freebasic"
 msgstr ""
@@ -2716,17 +2732,17 @@ msgctxt "Menu|"
 msgid "G"
 msgstr ""
 
-#: ../src/documents/languages.cpp:137 ../src/menus/language_menu.cpp:72
+#: ../src/documents/languages.cpp:140 ../src/menus/language_menu.cpp:72
 msgctxt "Menu|"
 msgid "GDScript"
 msgstr ""
 
-#: ../src/documents/languages.cpp:138 ../src/menus/language_menu.cpp:73
+#: ../src/documents/languages.cpp:141 ../src/menus/language_menu.cpp:73
 msgctxt "Menu|"
 msgid "Go"
 msgstr ""
 
-#: ../src/documents/languages.cpp:139 ../src/menus/language_menu.cpp:74
+#: ../src/documents/languages.cpp:142 ../src/menus/language_menu.cpp:74
 msgctxt "Menu|"
 msgid "Gui4Cli"
 msgstr ""
@@ -2736,17 +2752,17 @@ msgctxt "Menu|"
 msgid "H"
 msgstr ""
 
-#: ../src/documents/languages.cpp:140 ../src/menus/language_menu.cpp:76
+#: ../src/documents/languages.cpp:143 ../src/menus/language_menu.cpp:76
 msgctxt "Menu|"
 msgid "Haskell"
 msgstr ""
 
-#: ../src/documents/languages.cpp:141 ../src/menus/language_menu.cpp:77
+#: ../src/documents/languages.cpp:144 ../src/menus/language_menu.cpp:77
 msgctxt "Menu|"
 msgid "Hollywood"
 msgstr ""
 
-#: ../src/documents/languages.cpp:142 ../src/menus/language_menu.cpp:78
+#: ../src/documents/languages.cpp:145 ../src/menus/language_menu.cpp:78
 msgctxt "Menu|"
 msgid "HTML"
 msgstr ""
@@ -2756,17 +2772,17 @@ msgctxt "Menu|"
 msgid "I"
 msgstr ""
 
-#: ../src/documents/languages.cpp:143 ../src/menus/language_menu.cpp:80
+#: ../src/documents/languages.cpp:146 ../src/menus/language_menu.cpp:80
 msgctxt "Menu|"
 msgid "INI file"
 msgstr ""
 
-#: ../src/documents/languages.cpp:144 ../src/menus/language_menu.cpp:81
+#: ../src/documents/languages.cpp:147 ../src/menus/language_menu.cpp:81
 msgctxt "Menu|"
 msgid "Inno Setup"
 msgstr ""
 
-#: ../src/documents/languages.cpp:145 ../src/menus/language_menu.cpp:82
+#: ../src/documents/languages.cpp:148 ../src/menus/language_menu.cpp:82
 msgctxt "Menu|"
 msgid "Intel HEX"
 msgstr ""
@@ -2776,32 +2792,32 @@ msgctxt "Menu|"
 msgid "J"
 msgstr ""
 
-#: ../src/documents/languages.cpp:146 ../src/menus/language_menu.cpp:84
+#: ../src/documents/languages.cpp:149 ../src/menus/language_menu.cpp:84
 msgctxt "Menu|"
 msgid "Java"
 msgstr ""
 
-#: ../src/documents/languages.cpp:147 ../src/menus/language_menu.cpp:85
+#: ../src/documents/languages.cpp:150 ../src/menus/language_menu.cpp:85
 msgctxt "Menu|"
 msgid "JavaScript"
 msgstr ""
 
-#: ../src/documents/languages.cpp:148 ../src/menus/language_menu.cpp:86
+#: ../src/documents/languages.cpp:151 ../src/menus/language_menu.cpp:86
 msgctxt "Menu|"
 msgid "JSON"
 msgstr ""
 
-#: ../src/documents/languages.cpp:149 ../src/menus/language_menu.cpp:87
+#: ../src/documents/languages.cpp:152 ../src/menus/language_menu.cpp:87
 msgctxt "Menu|"
 msgid "JSON5"
 msgstr ""
 
-#: ../src/documents/languages.cpp:150 ../src/menus/language_menu.cpp:88
+#: ../src/documents/languages.cpp:153 ../src/menus/language_menu.cpp:88
 msgctxt "Menu|"
 msgid "JSP"
 msgstr ""
 
-#: ../src/documents/languages.cpp:151 ../src/menus/language_menu.cpp:89
+#: ../src/documents/languages.cpp:154 ../src/menus/language_menu.cpp:89
 msgctxt "Menu|"
 msgid "KIXtart"
 msgstr ""
@@ -2811,17 +2827,17 @@ msgctxt "Menu|"
 msgid "L"
 msgstr ""
 
-#: ../src/documents/languages.cpp:152 ../src/menus/language_menu.cpp:91
+#: ../src/documents/languages.cpp:155 ../src/menus/language_menu.cpp:91
 msgctxt "Menu|"
 msgid "LaTeX"
 msgstr ""
 
-#: ../src/documents/languages.cpp:153 ../src/menus/language_menu.cpp:92
+#: ../src/documents/languages.cpp:156 ../src/menus/language_menu.cpp:92
 msgctxt "Menu|"
 msgid "LISP"
 msgstr ""
 
-#: ../src/documents/languages.cpp:154 ../src/menus/language_menu.cpp:93
+#: ../src/documents/languages.cpp:157 ../src/menus/language_menu.cpp:93
 msgctxt "Menu|"
 msgid "Lua"
 msgstr ""
@@ -2831,27 +2847,27 @@ msgctxt "Menu|"
 msgid "M"
 msgstr ""
 
-#: ../src/documents/languages.cpp:155 ../src/menus/language_menu.cpp:95
+#: ../src/documents/languages.cpp:158 ../src/menus/language_menu.cpp:95
 msgctxt "Menu|"
 msgid "Makefile"
 msgstr ""
 
-#: ../src/documents/languages.cpp:157 ../src/menus/language_menu.cpp:97
+#: ../src/documents/languages.cpp:160 ../src/menus/language_menu.cpp:97
 msgctxt "Menu|"
 msgid "Matlab"
 msgstr ""
 
-#: ../src/documents/languages.cpp:158 ../src/menus/language_menu.cpp:98
+#: ../src/documents/languages.cpp:161 ../src/menus/language_menu.cpp:98
 msgctxt "Menu|"
 msgid "Microsoft Transact-SQL"
 msgstr ""
 
-#: ../src/documents/languages.cpp:159 ../src/menus/language_menu.cpp:99
+#: ../src/documents/languages.cpp:162 ../src/menus/language_menu.cpp:99
 msgctxt "Menu|"
 msgid "MMIXAL"
 msgstr ""
 
-#: ../src/documents/languages.cpp:160 ../src/menus/language_menu.cpp:100
+#: ../src/documents/languages.cpp:163 ../src/menus/language_menu.cpp:100
 msgctxt "Menu|"
 msgid "MS-DOS Style"
 msgstr ""
@@ -2861,17 +2877,17 @@ msgctxt "Menu|"
 msgid "N"
 msgstr ""
 
-#: ../src/documents/languages.cpp:161 ../src/menus/language_menu.cpp:102
+#: ../src/documents/languages.cpp:164 ../src/menus/language_menu.cpp:102
 msgctxt "Menu|"
 msgid "Nim"
 msgstr ""
 
-#: ../src/documents/languages.cpp:162 ../src/menus/language_menu.cpp:103
+#: ../src/documents/languages.cpp:165 ../src/menus/language_menu.cpp:103
 msgctxt "Menu|"
 msgid "Nncrontab"
 msgstr ""
 
-#: ../src/documents/languages.cpp:163 ../src/menus/language_menu.cpp:104
+#: ../src/documents/languages.cpp:166 ../src/menus/language_menu.cpp:104
 msgctxt "Menu|"
 msgid "NSIS"
 msgstr ""
@@ -2881,12 +2897,12 @@ msgctxt "Menu|"
 msgid "O"
 msgstr ""
 
-#: ../src/documents/languages.cpp:164 ../src/menus/language_menu.cpp:106
+#: ../src/documents/languages.cpp:167 ../src/menus/language_menu.cpp:106
 msgctxt "Menu|"
 msgid "Objective-C"
 msgstr ""
 
-#: ../src/documents/languages.cpp:165 ../src/menus/language_menu.cpp:107
+#: ../src/documents/languages.cpp:168 ../src/menus/language_menu.cpp:107
 msgctxt "Menu|"
 msgid "OScript"
 msgstr ""
@@ -2896,98 +2912,98 @@ msgctxt "Menu|"
 msgid "P"
 msgstr ""
 
-#: ../src/documents/languages.cpp:132 ../src/menus/language_menu.cpp:66
+#: ../src/documents/languages.cpp:135 ../src/menus/language_menu.cpp:66
 msgctxt "Menu|"
 msgid "F#"
 msgstr ""
 
-#: ../src/documents/languages.cpp:156 ../src/menus/language_menu.cpp:96
+#: ../src/documents/languages.cpp:159 ../src/menus/language_menu.cpp:96
 msgctxt "Menu|"
 msgid "Markdown"
 msgstr ""
 
-#: ../src/documents/languages.cpp:166 ../src/menus/language_menu.cpp:109
+#: ../src/documents/languages.cpp:169 ../src/menus/language_menu.cpp:109
 msgctxt "Menu|"
 msgid "Pascal"
 msgstr ""
 
-#: ../src/documents/languages.cpp:167 ../src/menus/language_menu.cpp:110
+#: ../src/documents/languages.cpp:170 ../src/menus/language_menu.cpp:110
 msgctxt "Menu|"
 msgid "Perl"
 msgstr ""
 
-#: ../src/documents/languages.cpp:168 ../src/menus/language_menu.cpp:111
+#: ../src/documents/languages.cpp:171 ../src/menus/language_menu.cpp:111
 msgctxt "Menu|"
 msgid "PHP"
 msgstr ""
 
-#: ../src/documents/languages.cpp:169 ../src/menus/language_menu.cpp:112
+#: ../src/documents/languages.cpp:172 ../src/menus/language_menu.cpp:112
 msgctxt "Menu|"
 msgid "PostScript"
 msgstr ""
 
-#: ../src/documents/languages.cpp:170 ../src/menus/language_menu.cpp:113
+#: ../src/documents/languages.cpp:173 ../src/menus/language_menu.cpp:113
 msgctxt "Menu|"
 msgid "PowerShell"
 msgstr ""
 
-#: ../src/documents/languages.cpp:171 ../src/menus/language_menu.cpp:114
+#: ../src/documents/languages.cpp:174 ../src/menus/language_menu.cpp:114
 msgctxt "Menu|"
 msgid "Properties"
 msgstr ""
 
-#: ../src/documents/languages.cpp:172 ../src/menus/language_menu.cpp:115
+#: ../src/documents/languages.cpp:175 ../src/menus/language_menu.cpp:115
 msgctxt "Menu|"
 msgid "Purebasic"
 msgstr ""
 
-#: ../src/documents/languages.cpp:173 ../src/menus/language_menu.cpp:116
+#: ../src/documents/languages.cpp:176 ../src/menus/language_menu.cpp:116
 msgctxt "Menu|"
 msgid "Python"
 msgstr ""
 
-#: ../src/documents/languages.cpp:174 ../src/menus/language_menu.cpp:117
+#: ../src/documents/languages.cpp:177 ../src/menus/language_menu.cpp:117
 #: ../src/menus/language_menu.cpp:118
 msgctxt "Menu|"
 msgid "R"
 msgstr ""
 
-#: ../src/documents/languages.cpp:175 ../src/menus/language_menu.cpp:119
+#: ../src/documents/languages.cpp:178 ../src/menus/language_menu.cpp:119
 msgctxt "Menu|"
 msgid "Raku"
 msgstr ""
 
-#: ../src/documents/languages.cpp:176 ../src/menus/language_menu.cpp:120
+#: ../src/documents/languages.cpp:179 ../src/menus/language_menu.cpp:120
 msgctxt "Menu|"
 msgid "REBOL"
 msgstr ""
 
-#: ../src/documents/languages.cpp:177 ../src/menus/language_menu.cpp:121
+#: ../src/documents/languages.cpp:180 ../src/menus/language_menu.cpp:121
 msgctxt "Menu|"
 msgid "Registry"
 msgstr ""
 
-#: ../src/documents/languages.cpp:178 ../src/menus/language_menu.cpp:122
+#: ../src/documents/languages.cpp:181 ../src/menus/language_menu.cpp:122
 msgctxt "Menu|"
 msgid "Resource file"
 msgstr ""
 
-#: ../src/documents/languages.cpp:179 ../src/menus/language_menu.cpp:123
+#: ../src/documents/languages.cpp:182 ../src/menus/language_menu.cpp:123
 msgctxt "Menu|"
 msgid "Ruby"
 msgstr ""
 
-#: ../src/documents/languages.cpp:180 ../src/menus/language_menu.cpp:124
+#: ../src/documents/languages.cpp:183 ../src/menus/language_menu.cpp:124
 msgctxt "Menu|"
 msgid "Rust"
 msgstr ""
 
-#: ../src/documents/languages.cpp:202 ../src/menus/language_menu.cpp:149
+#: ../src/documents/languages.cpp:205 ../src/menus/language_menu.cpp:149
 msgctxt "Menu|"
 msgid "Zig"
 msgstr ""
 
-#: ../src/documents/languages.cpp:219
+#: ../src/documents/languages.cpp:222
 msgctxt "Menu|"
 msgid "JavaScript (embedded)"
 msgstr ""
@@ -2997,47 +3013,47 @@ msgctxt "Menu|"
 msgid "S"
 msgstr ""
 
-#: ../src/documents/languages.cpp:181 ../src/menus/language_menu.cpp:126
+#: ../src/documents/languages.cpp:184 ../src/menus/language_menu.cpp:126
 msgctxt "Menu|"
 msgid "SAS"
 msgstr ""
 
-#: ../src/documents/languages.cpp:182 ../src/menus/language_menu.cpp:127
+#: ../src/documents/languages.cpp:185 ../src/menus/language_menu.cpp:127
 msgctxt "Menu|"
 msgid "Shell"
 msgstr ""
 
-#: ../src/documents/languages.cpp:183 ../src/menus/language_menu.cpp:128
+#: ../src/documents/languages.cpp:186 ../src/menus/language_menu.cpp:128
 msgctxt "Menu|"
 msgid "Scheme"
 msgstr ""
 
-#: ../src/documents/languages.cpp:184 ../src/menus/language_menu.cpp:129
+#: ../src/documents/languages.cpp:187 ../src/menus/language_menu.cpp:129
 msgctxt "Menu|"
 msgid "Smalltalk"
 msgstr ""
 
-#: ../src/documents/languages.cpp:185 ../src/menus/language_menu.cpp:130
+#: ../src/documents/languages.cpp:188 ../src/menus/language_menu.cpp:130
 msgctxt "Menu|"
 msgid "Spice"
 msgstr ""
 
-#: ../src/documents/languages.cpp:186 ../src/menus/language_menu.cpp:131
+#: ../src/documents/languages.cpp:189 ../src/menus/language_menu.cpp:131
 msgctxt "Menu|"
 msgid "SQL"
 msgstr ""
 
-#: ../src/documents/languages.cpp:187 ../src/menus/language_menu.cpp:132
+#: ../src/documents/languages.cpp:190 ../src/menus/language_menu.cpp:132
 msgctxt "Menu|"
 msgid "Structured Text"
 msgstr ""
 
-#: ../src/documents/languages.cpp:188 ../src/menus/language_menu.cpp:133
+#: ../src/documents/languages.cpp:191 ../src/menus/language_menu.cpp:133
 msgctxt "Menu|"
 msgid "Swift"
 msgstr ""
 
-#: ../src/documents/languages.cpp:189 ../src/menus/language_menu.cpp:134
+#: ../src/documents/languages.cpp:192 ../src/menus/language_menu.cpp:134
 msgctxt "Menu|"
 msgid "S-Record"
 msgstr ""
@@ -3047,32 +3063,32 @@ msgctxt "Menu|"
 msgid "T"
 msgstr ""
 
-#: ../src/documents/languages.cpp:190 ../src/menus/language_menu.cpp:136
+#: ../src/documents/languages.cpp:193 ../src/menus/language_menu.cpp:136
 msgctxt "Menu|"
 msgid "TCL"
 msgstr ""
 
-#: ../src/documents/languages.cpp:191 ../src/menus/language_menu.cpp:137
+#: ../src/documents/languages.cpp:194 ../src/menus/language_menu.cpp:137
 msgctxt "Menu|"
 msgid "Tektronix extended HEX"
 msgstr ""
 
-#: ../src/documents/languages.cpp:192 ../src/menus/language_menu.cpp:138
+#: ../src/documents/languages.cpp:195 ../src/menus/language_menu.cpp:138
 msgctxt "Menu|"
 msgid "TeX"
 msgstr ""
 
-#: ../src/documents/languages.cpp:193 ../src/menus/language_menu.cpp:139
+#: ../src/documents/languages.cpp:196 ../src/menus/language_menu.cpp:139
 msgctxt "Menu|"
 msgid "TOML"
 msgstr ""
 
-#: ../src/documents/languages.cpp:194 ../src/menus/language_menu.cpp:140
+#: ../src/documents/languages.cpp:197 ../src/menus/language_menu.cpp:140
 msgctxt "Menu|"
 msgid "txt2tags"
 msgstr ""
 
-#: ../src/documents/languages.cpp:195 ../src/menus/language_menu.cpp:141
+#: ../src/documents/languages.cpp:198 ../src/menus/language_menu.cpp:141
 msgctxt "Menu|"
 msgid "TypeScript"
 msgstr ""
@@ -3082,32 +3098,32 @@ msgctxt "Menu|"
 msgid "V"
 msgstr ""
 
-#: ../src/documents/languages.cpp:196 ../src/menus/language_menu.cpp:143
+#: ../src/documents/languages.cpp:199 ../src/menus/language_menu.cpp:143
 msgctxt "Menu|"
 msgid "Visual Basic"
 msgstr ""
 
-#: ../src/documents/languages.cpp:197 ../src/menus/language_menu.cpp:144
+#: ../src/documents/languages.cpp:200 ../src/menus/language_menu.cpp:144
 msgctxt "Menu|"
 msgid "Visual Prolog"
 msgstr ""
 
-#: ../src/documents/languages.cpp:198 ../src/menus/language_menu.cpp:145
+#: ../src/documents/languages.cpp:201 ../src/menus/language_menu.cpp:145
 msgctxt "Menu|"
 msgid "VHDL"
 msgstr ""
 
-#: ../src/documents/languages.cpp:199 ../src/menus/language_menu.cpp:146
+#: ../src/documents/languages.cpp:202 ../src/menus/language_menu.cpp:146
 msgctxt "Menu|"
 msgid "Verilog"
 msgstr ""
 
-#: ../src/documents/languages.cpp:200 ../src/menus/language_menu.cpp:147
+#: ../src/documents/languages.cpp:203 ../src/menus/language_menu.cpp:147
 msgctxt "Menu|"
 msgid "XML"
 msgstr ""
 
-#: ../src/documents/languages.cpp:201 ../src/menus/language_menu.cpp:148
+#: ../src/documents/languages.cpp:204 ../src/menus/language_menu.cpp:148
 msgctxt "Menu|"
 msgid "YAML"
 msgstr ""
@@ -3195,49 +3211,59 @@ msgctxt "QMessageBox|"
 msgid "About Qt"
 msgstr ""
 
-#: ../src/documents/questions.cpp:44
+#: ../src/documents/questions.cpp:45
 msgctxt "Questions|"
 msgid "OK"
 msgstr ""
 
-#: ../src/documents/questions.cpp:46
+#: ../src/documents/questions.cpp:47
 msgctxt "Questions|"
 msgid "&Yes"
 msgstr ""
 
-#: ../src/documents/questions.cpp:48
+#: ../src/documents/questions.cpp:49
 msgctxt "Questions|"
 msgid "&No"
 msgstr ""
 
-#: ../src/documents/questions.cpp:50
+#: ../src/documents/questions.cpp:51
 msgctxt "Questions|"
 msgid "&Cancel"
 msgstr ""
 
-#: ../src/documents/questions.cpp:52
+#: ../src/documents/questions.cpp:53
 msgctxt "Questions|"
 msgid "Yes to &all"
 msgstr ""
 
-#: ../src/documents/questions.cpp:54
+#: ../src/documents/questions.cpp:55
 msgctxt "Questions|"
 msgid "N&o to all"
 msgstr ""
 
-#: ../src/documents/questions.cpp:56
+#: ../src/documents/questions.cpp:57
 msgctxt "Questions|"
 msgid "&Always Yes"
 msgstr ""
 
-#: ../src/documents/questions.cpp:58
+#: ../src/documents/questions.cpp:59
 msgctxt "Questions|"
 msgid "C&lear"
 msgstr ""
 
-#: ../src/documents/questions.cpp:60
+#: ../src/documents/questions.cpp:61
 msgctxt "Questions|"
 msgid "&Replace"
+msgstr ""
+
+#: ../src/documents/questions.cpp:63
+msgctxt "Questions|"
+msgid "&The settings of now"
+msgstr ""
+
+#: ../src/documents/questions.cpp:65
+msgctxt "Questions|"
+msgid "Those in the &folder"
 msgstr ""
 
 #: ../src/search/regular_expression.cpp:114
@@ -4481,7 +4507,7 @@ msgctxt "Settings|"
 msgid "Window"
 msgstr ""
 
-#: ../src/settings_pages/files_pages.cpp:44
+#: ../src/settings_pages/files_pages.cpp:46
 msgctxt "Settings|"
 msgid "Files"
 msgstr ""
@@ -4639,7 +4665,7 @@ msgstr ""
 
 #: ../src/settings_pages/backup_page.cpp:43
 #: ../src/settings_pages/opening_page.cpp:49
-#: ../src/settings_pages/startup_page.cpp:59
+#: ../src/settings_pages/startup_page.cpp:63
 msgctxt "Settings|"
 msgid "Browse..."
 msgstr ""
@@ -4784,67 +4810,68 @@ msgctxt "Settings|"
 msgid "At most this many characters:"
 msgstr ""
 
-#: ../src/settings_pages/startup_page.cpp:41
+#: ../src/settings_pages/startup_page.cpp:44
 msgctxt "Settings|"
 msgid "Startup"
 msgstr ""
 
-#: ../src/settings_pages/startup_page.cpp:43
+#: ../src/settings_pages/startup_page.cpp:46
 msgctxt "Settings|"
 msgid "When the program starts"
 msgstr ""
 
-#: ../src/settings_pages/startup_page.cpp:44
+#: ../src/settings_pages/startup_page.cpp:47
 msgctxt "Settings|"
 msgid "Reopen the files of last time"
 msgstr ""
 
-#: ../src/settings_pages/startup_page.cpp:45
+#: ../src/settings_pages/startup_page.cpp:48
 msgctxt "Settings|"
 msgid "Restore unsaved changes too"
 msgstr ""
 
-#: ../src/settings_pages/startup_page.cpp:46
+#: ../src/settings_pages/startup_page.cpp:49
 msgctxt "Settings|"
 msgid "Also show files that can't be reached"
 msgstr ""
 
-#: ../src/settings_pages/startup_page.cpp:47
+#: ../src/settings_pages/startup_page.cpp:50
 msgctxt "Settings|"
 msgid "Always open a new file too"
 msgstr ""
 
-#: ../src/settings_pages/startup_page.cpp:48
+#: ../src/settings_pages/startup_page.cpp:51
 msgctxt "Settings|"
 msgid "Unsaved changes"
 msgstr ""
 
-#: ../src/settings_pages/startup_page.cpp:49
+#: ../src/settings_pages/startup_page.cpp:52
 msgctxt "Settings|"
 msgid "Keep a copy every:"
 msgstr ""
 
-#: ../src/settings_pages/startup_page.cpp:50
+#: ../src/settings_pages/startup_page.cpp:53
 msgctxt "Settings|"
 msgid "seconds"
 msgstr ""
 
-#: ../src/settings_pages/startup_page.cpp:52
+#: ../src/settings_pages/startup_page.cpp:55
 msgctxt "Settings|"
 msgid "The copies are kept in:"
 msgstr ""
 
-#: ../src/settings_pages/startup_page.cpp:56
+#: ../src/settings_pages/startup_page.cpp:59
 msgctxt "Settings|"
 msgid "Open the folder"
 msgstr ""
 
-#: ../src/settings_pages/startup_page.cpp:57
+#: ../src/settings_pages/startup_page.cpp:60
+#: ../src/settings_pages/startup_page.cpp:78
 msgctxt "Settings|"
 msgid "Settings folder"
 msgstr ""
 
-#: ../src/settings_pages/startup_page.cpp:58
+#: ../src/settings_pages/startup_page.cpp:61
 msgctxt "Settings|"
 msgid "Keep the settings in another folder"
 msgstr ""
@@ -5025,12 +5052,12 @@ msgctxt "Settings|"
 msgid "Italic"
 msgstr ""
 
-#: ../src/settings_pages/file_types_page.cpp:34
+#: ../src/settings_pages/file_types_page.cpp:57
 msgctxt "Settings|"
 msgid "File types"
 msgstr ""
 
-#: ../src/settings_pages/file_types_page.cpp:37
+#: ../src/settings_pages/file_types_page.cpp:65
 msgctxt "Settings|"
 msgid "Open with Chrono Text"
 msgstr ""
@@ -5118,492 +5145,492 @@ msgctxt "Settings|"
 msgid "Your own themes that OK or Apply replaces by those in the file: %1."
 msgstr ""
 
-#: ../src/documents/languages.cpp:105
+#: ../src/documents/languages.cpp:108
 msgctxt "StatusBar|"
 msgid "Normal text file"
 msgstr ""
 
-#: ../src/documents/languages.cpp:106
+#: ../src/documents/languages.cpp:109
 msgctxt "StatusBar|"
 msgid "Flash ActionScript file"
 msgstr ""
 
-#: ../src/documents/languages.cpp:107
+#: ../src/documents/languages.cpp:110
 msgctxt "StatusBar|"
 msgid "Ada file"
 msgstr ""
 
-#: ../src/documents/languages.cpp:108
+#: ../src/documents/languages.cpp:111
 msgctxt "StatusBar|"
 msgid "Abstract Syntax Notation One file"
 msgstr ""
 
-#: ../src/documents/languages.cpp:109
+#: ../src/documents/languages.cpp:112
 msgctxt "StatusBar|"
 msgid "Active Server Pages script file"
 msgstr ""
 
-#: ../src/documents/languages.cpp:110
+#: ../src/documents/languages.cpp:113
 msgctxt "StatusBar|"
 msgid "Assembly language source file"
 msgstr ""
 
-#: ../src/documents/languages.cpp:111
+#: ../src/documents/languages.cpp:114
 msgctxt "StatusBar|"
 msgid "AutoIt"
 msgstr ""
 
-#: ../src/documents/languages.cpp:112
+#: ../src/documents/languages.cpp:115
 msgctxt "StatusBar|"
 msgid "AviSynth scripts files"
 msgstr ""
 
-#: ../src/documents/languages.cpp:113
+#: ../src/documents/languages.cpp:116
 msgctxt "StatusBar|"
 msgid "BaanC File"
 msgstr ""
 
-#: ../src/documents/languages.cpp:114
+#: ../src/documents/languages.cpp:117
 msgctxt "StatusBar|"
 msgid "Batch file"
 msgstr ""
 
-#: ../src/documents/languages.cpp:115
+#: ../src/documents/languages.cpp:118
 msgctxt "StatusBar|"
 msgid "BlitzBasic file"
 msgstr ""
 
-#: ../src/documents/languages.cpp:116
+#: ../src/documents/languages.cpp:119
 msgctxt "StatusBar|"
 msgid "C source file"
 msgstr ""
 
-#: ../src/documents/languages.cpp:117
+#: ../src/documents/languages.cpp:120
 msgctxt "StatusBar|"
 msgid "C# source file"
 msgstr ""
 
-#: ../src/documents/languages.cpp:118
+#: ../src/documents/languages.cpp:121
 msgctxt "StatusBar|"
 msgid "C++ source file"
 msgstr ""
 
-#: ../src/documents/languages.cpp:119
+#: ../src/documents/languages.cpp:122
 msgctxt "StatusBar|"
 msgid "Categorical Abstract Machine Language"
 msgstr ""
 
-#: ../src/documents/languages.cpp:120
+#: ../src/documents/languages.cpp:123
 msgctxt "StatusBar|"
 msgid "CMake file"
 msgstr ""
 
-#: ../src/documents/languages.cpp:121
+#: ../src/documents/languages.cpp:124
 msgctxt "StatusBar|"
 msgid "COmmon Business Oriented Language"
 msgstr ""
 
-#: ../src/documents/languages.cpp:122
+#: ../src/documents/languages.cpp:125
 msgctxt "StatusBar|"
 msgid "Csound file"
 msgstr ""
 
-#: ../src/documents/languages.cpp:123
+#: ../src/documents/languages.cpp:126
 msgctxt "StatusBar|"
 msgid "CoffeeScript file"
 msgstr ""
 
-#: ../src/documents/languages.cpp:124
+#: ../src/documents/languages.cpp:127
 msgctxt "StatusBar|"
 msgid "Cascade Style Sheets File"
 msgstr ""
 
-#: ../src/documents/languages.cpp:125
+#: ../src/documents/languages.cpp:128
 msgctxt "StatusBar|"
 msgid "D programming language"
 msgstr ""
 
-#: ../src/documents/languages.cpp:126
+#: ../src/documents/languages.cpp:129
 msgctxt "StatusBar|"
 msgid "Dart source file"
 msgstr ""
 
-#: ../src/documents/languages.cpp:127
+#: ../src/documents/languages.cpp:130
 msgctxt "StatusBar|"
 msgid "Diff file"
 msgstr ""
 
-#: ../src/documents/languages.cpp:128
+#: ../src/documents/languages.cpp:131
 msgctxt "StatusBar|"
 msgid "Erlang file"
 msgstr ""
 
-#: ../src/documents/languages.cpp:129
+#: ../src/documents/languages.cpp:132
 msgctxt "StatusBar|"
 msgid "ErrorList file"
 msgstr ""
 
-#: ../src/documents/languages.cpp:130
+#: ../src/documents/languages.cpp:133
 msgctxt "StatusBar|"
 msgid "Escape Sequence (ANSI) file"
 msgstr ""
 
-#: ../src/documents/languages.cpp:131
+#: ../src/documents/languages.cpp:134
 msgctxt "StatusBar|"
 msgid "ESCRIPT file"
 msgstr ""
 
-#: ../src/documents/languages.cpp:132
+#: ../src/documents/languages.cpp:135
 msgctxt "StatusBar|"
 msgid "F# source file"
 msgstr ""
 
-#: ../src/documents/languages.cpp:133
+#: ../src/documents/languages.cpp:136
 msgctxt "StatusBar|"
 msgid "Forth file"
 msgstr ""
 
-#: ../src/documents/languages.cpp:134
+#: ../src/documents/languages.cpp:137
 msgctxt "StatusBar|"
 msgid "Fortran free form source file"
 msgstr ""
 
-#: ../src/documents/languages.cpp:135
+#: ../src/documents/languages.cpp:138
 msgctxt "StatusBar|"
 msgid "Fortran fixed form source file"
 msgstr ""
 
-#: ../src/documents/languages.cpp:136
+#: ../src/documents/languages.cpp:139
 msgctxt "StatusBar|"
 msgid "FreeBasic file"
 msgstr ""
 
-#: ../src/documents/languages.cpp:137
+#: ../src/documents/languages.cpp:140
 msgctxt "StatusBar|"
 msgid "GDScript file"
 msgstr ""
 
-#: ../src/documents/languages.cpp:138
+#: ../src/documents/languages.cpp:141
 msgctxt "StatusBar|"
 msgid "Go source file"
 msgstr ""
 
-#: ../src/documents/languages.cpp:139
+#: ../src/documents/languages.cpp:142
 msgctxt "StatusBar|"
 msgid "Gui4Cli file"
 msgstr ""
 
-#: ../src/documents/languages.cpp:140
+#: ../src/documents/languages.cpp:143
 msgctxt "StatusBar|"
 msgid "Haskell"
 msgstr ""
 
-#: ../src/documents/languages.cpp:141
+#: ../src/documents/languages.cpp:144
 msgctxt "StatusBar|"
 msgid "Hollywood script"
 msgstr ""
 
-#: ../src/documents/languages.cpp:142
+#: ../src/documents/languages.cpp:145
 msgctxt "StatusBar|"
 msgid "Hyper Text Markup Language file"
 msgstr ""
 
-#: ../src/documents/languages.cpp:143
+#: ../src/documents/languages.cpp:146
 msgctxt "StatusBar|"
 msgid "MS ini file"
 msgstr ""
 
-#: ../src/documents/languages.cpp:144
+#: ../src/documents/languages.cpp:147
 msgctxt "StatusBar|"
 msgid "Inno Setup script"
 msgstr ""
 
-#: ../src/documents/languages.cpp:145
+#: ../src/documents/languages.cpp:148
 msgctxt "StatusBar|"
 msgid "Intel HEX binary data"
 msgstr ""
 
-#: ../src/documents/languages.cpp:146
+#: ../src/documents/languages.cpp:149
 msgctxt "StatusBar|"
 msgid "Java source file"
 msgstr ""
 
-#: ../src/documents/languages.cpp:147
+#: ../src/documents/languages.cpp:150
 msgctxt "StatusBar|"
 msgid "JavaScript file"
 msgstr ""
 
-#: ../src/documents/languages.cpp:148
+#: ../src/documents/languages.cpp:151
 msgctxt "StatusBar|"
 msgid "JSON file"
 msgstr ""
 
-#: ../src/documents/languages.cpp:149
+#: ../src/documents/languages.cpp:152
 msgctxt "StatusBar|"
 msgid "JSON5 file"
 msgstr ""
 
-#: ../src/documents/languages.cpp:150
+#: ../src/documents/languages.cpp:153
 msgctxt "StatusBar|"
 msgid "JavaServer Pages script file"
 msgstr ""
 
-#: ../src/documents/languages.cpp:151
+#: ../src/documents/languages.cpp:154
 msgctxt "StatusBar|"
 msgid "KiXtart file"
 msgstr ""
 
-#: ../src/documents/languages.cpp:152
+#: ../src/documents/languages.cpp:155
 msgctxt "StatusBar|"
 msgid "LaTeX file"
 msgstr ""
 
-#: ../src/documents/languages.cpp:153
+#: ../src/documents/languages.cpp:156
 msgctxt "StatusBar|"
 msgid "List Processing language file"
 msgstr ""
 
-#: ../src/documents/languages.cpp:154
+#: ../src/documents/languages.cpp:157
 msgctxt "StatusBar|"
 msgid "Lua source File"
 msgstr ""
 
-#: ../src/documents/languages.cpp:155
+#: ../src/documents/languages.cpp:158
 msgctxt "StatusBar|"
 msgid "Makefile"
 msgstr ""
 
-#: ../src/documents/languages.cpp:156
+#: ../src/documents/languages.cpp:159
 msgctxt "StatusBar|"
 msgid "Markdown file"
 msgstr ""
 
-#: ../src/documents/languages.cpp:157
+#: ../src/documents/languages.cpp:160
 msgctxt "StatusBar|"
 msgid "MATrix LABoratory"
 msgstr ""
 
-#: ../src/documents/languages.cpp:158
+#: ../src/documents/languages.cpp:161
 msgctxt "StatusBar|"
 msgid "Microsoft Transact-SQL (SQL Server) file"
 msgstr ""
 
-#: ../src/documents/languages.cpp:159
+#: ../src/documents/languages.cpp:162
 msgctxt "StatusBar|"
 msgid "MMIXAL file"
 msgstr ""
 
-#: ../src/documents/languages.cpp:160
+#: ../src/documents/languages.cpp:163
 msgctxt "StatusBar|"
 msgid "MSDOS Style/ASCII Art"
 msgstr ""
 
-#: ../src/documents/languages.cpp:161
+#: ../src/documents/languages.cpp:164
 msgctxt "StatusBar|"
 msgid "Nim file"
 msgstr ""
 
-#: ../src/documents/languages.cpp:162
+#: ../src/documents/languages.cpp:165
 msgctxt "StatusBar|"
 msgid "extended crontab file"
 msgstr ""
 
-#: ../src/documents/languages.cpp:163
+#: ../src/documents/languages.cpp:166
 msgctxt "StatusBar|"
 msgid "Nullsoft Scriptable Install System script file"
 msgstr ""
 
-#: ../src/documents/languages.cpp:164
+#: ../src/documents/languages.cpp:167
 msgctxt "StatusBar|"
 msgid "Objective-C source file"
 msgstr ""
 
-#: ../src/documents/languages.cpp:165
+#: ../src/documents/languages.cpp:168
 msgctxt "StatusBar|"
 msgid "OScript source file"
 msgstr ""
 
-#: ../src/documents/languages.cpp:166
+#: ../src/documents/languages.cpp:169
 msgctxt "StatusBar|"
 msgid "Pascal source file"
 msgstr ""
 
-#: ../src/documents/languages.cpp:167
+#: ../src/documents/languages.cpp:170
 msgctxt "StatusBar|"
 msgid "Perl source file"
 msgstr ""
 
-#: ../src/documents/languages.cpp:168
+#: ../src/documents/languages.cpp:171
 msgctxt "StatusBar|"
 msgid "PHP Hypertext Preprocessor file"
 msgstr ""
 
-#: ../src/documents/languages.cpp:169
+#: ../src/documents/languages.cpp:172
 msgctxt "StatusBar|"
 msgid "PostScript file"
 msgstr ""
 
-#: ../src/documents/languages.cpp:170
+#: ../src/documents/languages.cpp:173
 msgctxt "StatusBar|"
 msgid "Windows PowerShell"
 msgstr ""
 
-#: ../src/documents/languages.cpp:171
+#: ../src/documents/languages.cpp:174
 msgctxt "StatusBar|"
 msgid "Properties file"
 msgstr ""
 
-#: ../src/documents/languages.cpp:172
+#: ../src/documents/languages.cpp:175
 msgctxt "StatusBar|"
 msgid "PureBasic file"
 msgstr ""
 
-#: ../src/documents/languages.cpp:173
+#: ../src/documents/languages.cpp:176
 msgctxt "StatusBar|"
 msgid "Python file"
 msgstr ""
 
-#: ../src/documents/languages.cpp:174
+#: ../src/documents/languages.cpp:177
 msgctxt "StatusBar|"
 msgid "R programming language"
 msgstr ""
 
-#: ../src/documents/languages.cpp:175
+#: ../src/documents/languages.cpp:178
 msgctxt "StatusBar|"
 msgid "Raku source file"
 msgstr ""
 
-#: ../src/documents/languages.cpp:176
+#: ../src/documents/languages.cpp:179
 msgctxt "StatusBar|"
 msgid "REBOL file"
 msgstr ""
 
-#: ../src/documents/languages.cpp:177
+#: ../src/documents/languages.cpp:180
 msgctxt "StatusBar|"
 msgid "registry file"
 msgstr ""
 
-#: ../src/documents/languages.cpp:178
+#: ../src/documents/languages.cpp:181
 msgctxt "StatusBar|"
 msgid "Windows Resource file"
 msgstr ""
 
-#: ../src/documents/languages.cpp:179
+#: ../src/documents/languages.cpp:182
 msgctxt "StatusBar|"
 msgid "Ruby file"
 msgstr ""
 
-#: ../src/documents/languages.cpp:180
+#: ../src/documents/languages.cpp:183
 msgctxt "StatusBar|"
 msgid "Rust file"
 msgstr ""
 
-#: ../src/documents/languages.cpp:181
+#: ../src/documents/languages.cpp:184
 msgctxt "StatusBar|"
 msgid "SAS file"
 msgstr ""
 
-#: ../src/documents/languages.cpp:182
+#: ../src/documents/languages.cpp:185
 msgctxt "StatusBar|"
 msgid "Unix script file"
 msgstr ""
 
-#: ../src/documents/languages.cpp:183
+#: ../src/documents/languages.cpp:186
 msgctxt "StatusBar|"
 msgid "Scheme file"
 msgstr ""
 
-#: ../src/documents/languages.cpp:184
+#: ../src/documents/languages.cpp:187
 msgctxt "StatusBar|"
 msgid "Smalltalk file"
 msgstr ""
 
-#: ../src/documents/languages.cpp:185
+#: ../src/documents/languages.cpp:188
 msgctxt "StatusBar|"
 msgid "spice file"
 msgstr ""
 
-#: ../src/documents/languages.cpp:186
+#: ../src/documents/languages.cpp:189
 msgctxt "StatusBar|"
 msgid "Structured Query Language file"
 msgstr ""
 
-#: ../src/documents/languages.cpp:187
+#: ../src/documents/languages.cpp:190
 msgctxt "StatusBar|"
 msgid "IEC 61131-3 Structured Text file"
 msgstr ""
 
-#: ../src/documents/languages.cpp:188
+#: ../src/documents/languages.cpp:191
 msgctxt "StatusBar|"
 msgid "Swift file"
 msgstr ""
 
-#: ../src/documents/languages.cpp:189
+#: ../src/documents/languages.cpp:192
 msgctxt "StatusBar|"
 msgid "Motorola S-Record binary data"
 msgstr ""
 
-#: ../src/documents/languages.cpp:190
+#: ../src/documents/languages.cpp:193
 msgctxt "StatusBar|"
 msgid "Tool Command Language file"
 msgstr ""
 
-#: ../src/documents/languages.cpp:191
+#: ../src/documents/languages.cpp:194
 msgctxt "StatusBar|"
 msgid "Tektronix extended HEX binary data"
 msgstr ""
 
-#: ../src/documents/languages.cpp:192
+#: ../src/documents/languages.cpp:195
 msgctxt "StatusBar|"
 msgid "TeX file"
 msgstr ""
 
-#: ../src/documents/languages.cpp:193
+#: ../src/documents/languages.cpp:196
 msgctxt "StatusBar|"
 msgid "Tom's Obvious Minimal Language file"
 msgstr ""
 
-#: ../src/documents/languages.cpp:194
+#: ../src/documents/languages.cpp:197
 msgctxt "StatusBar|"
 msgid "txt2tags file"
 msgstr ""
 
-#: ../src/documents/languages.cpp:195
+#: ../src/documents/languages.cpp:198
 msgctxt "StatusBar|"
 msgid "TypeScript file"
 msgstr ""
 
-#: ../src/documents/languages.cpp:196
+#: ../src/documents/languages.cpp:199
 msgctxt "StatusBar|"
 msgid "Visual Basic file"
 msgstr ""
 
-#: ../src/documents/languages.cpp:197
+#: ../src/documents/languages.cpp:200
 msgctxt "StatusBar|"
 msgid "Visual Prolog file"
 msgstr ""
 
-#: ../src/documents/languages.cpp:198
+#: ../src/documents/languages.cpp:201
 msgctxt "StatusBar|"
 msgid "VHSIC Hardware Description Language file"
 msgstr ""
 
-#: ../src/documents/languages.cpp:199
+#: ../src/documents/languages.cpp:202
 msgctxt "StatusBar|"
 msgid "Verilog file"
 msgstr ""
 
-#: ../src/documents/languages.cpp:200
+#: ../src/documents/languages.cpp:203
 msgctxt "StatusBar|"
 msgid "eXtensible Markup Language file"
 msgstr ""
 
-#: ../src/documents/languages.cpp:201
+#: ../src/documents/languages.cpp:204
 msgctxt "StatusBar|"
 msgid "YAML Ain't Markup Language"
 msgstr ""
 
-#: ../src/documents/languages.cpp:202
+#: ../src/documents/languages.cpp:205
 msgctxt "StatusBar|"
 msgid "Zig source file"
 msgstr ""
@@ -10181,12 +10208,12 @@ msgctxt "ThemeEditor|"
 msgid "Line ends in text of several lines"
 msgstr ""
 
-#: ../src/documents/languages.cpp:221
+#: ../src/documents/languages.cpp:224
 msgctxt "ThemeEditor|"
 msgid "Search results"
 msgstr ""
 
-#: ../src/documents/text_theme.cpp:211
+#: ../src/documents/text_theme.cpp:214
 msgctxt "Themes|"
 msgid "Default"
 msgstr ""
@@ -11214,6 +11241,48 @@ msgctxt "chrono_text::FileCommands|"
 msgid ""
 "The file \"%1\" doesn't exist anymore.\n"
 "Keep this file in editor?"
+msgstr ""
+
+#: ../src/settings_pages/file_types_page.cpp:162
+msgctxt "chrono_text::FileTypesPage|"
+msgid ""
+"The desktop doesn't know Chrono Text, because it isn't installed on this "
+"computer."
+msgstr ""
+
+#: ../src/settings_pages/file_types_page.cpp:176
+#, qt-format
+msgctxt "chrono_text::FileTypesPage|"
+msgid "Files: %1"
+msgstr ""
+
+#: ../src/settings_pages/file_types_page.cpp:180
+msgctxt "chrono_text::FileTypesPage|"
+msgid "what the desktop chooses"
+msgstr ""
+
+#: ../src/settings_pages/file_types_page.cpp:183
+#, qt-format
+msgctxt "chrono_text::FileTypesPage|"
+msgid "They open with: %1"
+msgstr ""
+
+#: ../src/settings_pages/file_types_page.cpp:186
+#, qt-format
+msgctxt "chrono_text::FileTypesPage|"
+msgid "Not possible: %1. Your desktop has no kind of file for these."
+msgstr ""
+
+#: ../src/settings_pages/file_types_page.cpp:188
+msgctxt "chrono_text::FileTypesPage|"
+msgid "This language has no extensions."
+msgstr ""
+
+#: ../src/settings_pages/file_types_page.cpp:202
+msgctxt "chrono_text::FileTypesPage|"
+msgid ""
+"The file types can't be changed: the file mimeapps.list in your settings "
+"can't be written."
 msgstr ""
 
 #: ../src/view/file_view_commands.cpp:108
@@ -12556,7 +12625,40 @@ msgctxt "chrono_text::SessionCommands|"
 msgid "Restore Previous Session"
 msgstr ""
 
-#: ../src/settings_pages/startup_page.cpp:74
+#: ../src/settings_pages/startup_page.cpp:133
+#, qt-format
+msgctxt "chrono_text::StartupPage|"
+msgid "The settings can't be kept in \"%1\": nothing can be written there."
+msgstr ""
+
+#: ../src/settings_pages/startup_page.cpp:141
+#, qt-format
+msgctxt "chrono_text::StartupPage|"
+msgid ""
+"\"%1\" holds settings of Chrono Text already. Which do you want to use?\n"
+"The settings of now would replace those in the folder."
+msgstr ""
+
+#: ../src/settings_pages/startup_page.cpp:151
+msgctxt "chrono_text::StartupPage|"
+msgid ""
+"The choice of the folder can't be kept: your home folder can't be written."
+msgstr ""
+
+#: ../src/settings_pages/startup_page.cpp:157
+msgctxt "chrono_text::StartupPage|"
+msgid ""
+"From the next start of Chrono Text on, the settings are on this computer "
+"again."
+msgstr ""
+
+#: ../src/settings_pages/startup_page.cpp:158
+#, qt-format
+msgctxt "chrono_text::StartupPage|"
+msgid "From the next start of Chrono Text on, the settings are in \"%1\"."
+msgstr ""
+
+#: ../src/settings_pages/startup_page.cpp:166
 #, qt-format
 msgctxt "chrono_text::StartupPage|"
 msgid "The folder can't be opened: \"%1\"."
