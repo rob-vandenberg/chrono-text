@@ -107,12 +107,12 @@
 <context>
     <name>CKeyDialog</name>
     <message>
-        <location filename="../src/shared/sections_window/pages/c_key_dialog.cpp" line="+64"/>
+        <location filename="../src/shared/sections_window/pages/c_key_dialog.cpp" line="+73"/>
         <source>Press the new key</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+9"/>
+        <location line="+12"/>
         <source>OK</source>
         <translation type="unfinished"></translation>
     </message>
@@ -135,12 +135,12 @@
 <context>
     <name>CKeyQuestion</name>
     <message>
-        <location filename="../src/shared/sections_window/pages/c_key_question.cpp" line="+54"/>
+        <location filename="../src/shared/sections_window/pages/c_key_question.cpp" line="+56"/>
         <source>Keyboard shortcuts</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+20"/>
+        <location line="+33"/>
         <location line="+6"/>
         <source>%1 is already used by %2.</source>
         <translation type="unfinished"></translation>
@@ -169,7 +169,7 @@
 <context>
     <name>CKeyboardShortcutsSection</name>
     <message>
-        <location filename="../src/shared/sections_window/pages/c_keyboard_shortcuts_section.cpp" line="+433"/>
+        <location filename="../src/shared/sections_window/pages/c_keyboard_shortcuts_section.cpp" line="+434"/>
         <source>Keyboard shortcuts</source>
         <translation type="unfinished"></translation>
     </message>
@@ -363,7 +363,7 @@
 <context>
     <name>CReassignQuestion</name>
     <message>
-        <location filename="../src/shared/sections_window/pages/c_reassign_question.cpp" line="+89"/>
+        <location filename="../src/shared/sections_window/pages/c_reassign_question.cpp" line="+86"/>
         <source>Are you sure you want to re-assign it to %1?</source>
         <translation type="unfinished"></translation>
     </message>

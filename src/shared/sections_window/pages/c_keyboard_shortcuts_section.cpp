@@ -33,9 +33,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// c_keyboard_shortcuts_section.cpp 0.2.111
+// c_keyboard_shortcuts_section.cpp 0.2.113
 
 // --- Version history ----------------------------------------------------
+// v0.2.113: What has the key is named with its menu in the window that asks for a key too
 // v0.2.111: One question for a key that is in use, also when it starts other shortcuts or its first key is one
 // v0.2.110: An action can have one key only
 // v0.2.109: Restore Defaults restores the shortcuts of all pages
@@ -633,7 +634,7 @@ CKeyQuestion::Obstacle CKeyboardShortcutsSection::obstacle(const CShortcutProgra
                     continue;  // the first counts, but a key that it has already is never given again
                 found = {kind, {}};
             }
-            const QString name = kind == Kind::StartsPairs ? QStringLiteral("%1 (%2)").arg(CKeyQuestion::text(each), owner.name) : owner.name;
+            const QString name = kind == Kind::StartsPairs ? QStringLiteral("%1 (%2)").arg(CKeyQuestion::text(each), program.fullName(owner)) : program.fullName(owner);
             if (!found.names.contains(name))
                 found.names.append(name);
         }

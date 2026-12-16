@@ -537,3 +537,7 @@ A key in use can always be re-assigned: also when the first of two keys is in us
 ## 0.2.112 (17 December 2026)
 
 The underlined letters on buttons, boxes and labels show only while Alt is held, in the window in use. The letters work all the time. The menu bar and the menus stay as they were.
+
+## 0.2.113 (17 December 2026)
+
+The question about a key in use is as wide as its text. In the window that asks for a key, what is in the way is bold, orange or red, and a command is named with its menu.

@@ -33,37 +33,28 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// c_reassign_question.cpp 0.2.111
+// c_reassign_question.cpp 0.2.113
 
 // --- Version history ----------------------------------------------------
+// v0.2.113: The window is as wide as its text, and 560 is only the most
 // v0.2.111: Initial release
 
 namespace {
 
-constexpr int textWidth = 560;
+constexpr int mostTextWidth = 560;
 constexpr int edge = 12;
 constexpr int besideIcon = 18;
 constexpr int aboveButtons = 18;
 constexpr int mostLines = 10;  // of the list, before it scrolls
 constexpr qsizetype longestName = 200;
-constexpr qsizetype longestWord = 30;
-const QChar breakHere(0x200b);  // takes no room
 
-// A name of any length can be shown: a long word may go on at the next line, and of a name without end the middle goes.
+// A name of any length can be shown: of a name without end the middle goes.
 QString quoted(QString name)
 {
     name = name.simplified();
     if (name.size() > longestName)
         name = name.left(longestName / 2) + QChar(0x2026) + name.right(longestName / 2);
-    QString shown;
-    qsizetype inWord = 0;
-    for (const QChar each : name) {
-        inWord = each.isSpace() ? 0 : inWord + 1;
-        if (inWord > longestWord && !each.isLowSurrogate() && !each.isMark())
-            shown.append(breakHere);
-        shown.append(each);
-    }
-    return QStringLiteral("\"%1\"").arg(shown);
+    return QStringLiteral("\"%1\"").arg(CKeyQuestion::withBreaks(name));
 }
 
 QLabel *plainLabel(const char *name)
@@ -76,9 +67,15 @@ QLabel *plainLabel(const char *name)
     return label;
 }
 
-void setSize(QLabel *label, const QString &text, int width)
+// The width of the longest line of the label when no line may be wider than that.
+int widthOfLines(const QLabel *label, int most)
 {
-    label->setText(text);
+    const int width = label->fontMetrics().boundingRect(QRect(0, 0, most, QWIDGETSIZE_MAX), Qt::TextWordWrap | Qt::AlignLeft | Qt::AlignTop, label->text()).width();
+    return std::min(most, width + 1);  // the metrics round to whole pixels
+}
+
+void setWidth(QLabel *label, int width)
+{
     label->setFixedSize(width, label->heightForWidth(width));
 }
 
@@ -136,7 +133,8 @@ CReassignQuestion::CReassignQuestion(const QKeySequence &key, const QList<CKeyQu
     words->addStretch();
     auto *grid = new QGridLayout(this);
     grid->addWidget(m_icon, 0, 0, Qt::AlignTop);
-    grid->addLayout(words, 0, 1);
+    grid->addLayout(words, 0, 1, Qt::AlignLeft);
+    grid->setColumnStretch(1, 1);  // the room that only the buttons need
     grid->addWidget(buttons, 1, 0, 1, 2);
     grid->setSizeConstraint(QLayout::SetFixedSize);
     // Only now the button stands in this window.
@@ -157,7 +155,7 @@ QString CReassignQuestion::text() const
     if (!m_list.isEmpty())
         parts.append(m_listShown->text());
     parts.append(m_questionShown->text());
-    return parts.join(QLatin1Char('\n')).remove(breakHere);
+    return parts.join(QLatin1Char('\n')).remove(CKeyQuestion::breakHere);
 }
 
 QString CReassignQuestion::lines(const Sentence &sentence, int width) const
@@ -174,15 +172,20 @@ QString CReassignQuestion::lines(const Sentence &sentence, int width) const
 
 void CReassignQuestion::layOut()
 {
-    const int width = CWindowLook::scaledSize(textWidth);
+    const int most = CWindowLook::scaledSize(mostTextWidth);
     m_icon->setPixmap(CMessageBox::standardIcon(CMessageBox::Warning));
-    setSize(m_hasShown, lines(m_has, width), width);
-    setSize(m_questionShown, lines(m_question, width), width);
-    if (m_list.isEmpty())
-        return;
-    const int most = mostLines * fontMetrics().lineSpacing();
-    setSize(m_listShown, m_list, width);
-    if (m_listShown->height() > most)
-        setSize(m_listShown, m_list, width - m_scroll->verticalScrollBar()->sizeHint().width());
-    m_scroll->setFixedSize(width, std::min(most, m_listShown->height()));
+    m_hasShown->setText(lines(m_has, most));
+    m_questionShown->setText(lines(m_question, most));
+    int width = std::max(widthOfLines(m_hasShown, most), widthOfLines(m_questionShown, most));
+    if (!m_list.isEmpty()) {
+        const int mostHeight = mostLines * fontMetrics().lineSpacing();
+        m_listShown->setText(m_list);
+        const bool scrolls = m_listShown->heightForWidth(most) > mostHeight;
+        const int bar = scrolls ? m_scroll->verticalScrollBar()->sizeHint().width() : 0;
+        width = std::max(width, widthOfLines(m_listShown, most - bar) + bar);
+        setWidth(m_listShown, width - bar);
+        m_scroll->setFixedSize(width, std::min(mostHeight, m_listShown->height()));
+    }
+    setWidth(m_hasShown, width);
+    setWidth(m_questionShown, width);
 }

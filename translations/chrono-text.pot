@@ -103,86 +103,86 @@ msgctxt "CGeneralSection|"
 msgid "Export First..."
 msgstr ""
 
-#: ../src/shared/sections_window/pages/c_key_dialog.cpp:64
+#: ../src/shared/sections_window/pages/c_key_dialog.cpp:73
 msgctxt "CKeyDialog|"
 msgid "Press the new key"
 msgstr ""
 
-#: ../src/shared/sections_window/pages/c_key_dialog.cpp:73
+#: ../src/shared/sections_window/pages/c_key_dialog.cpp:85
 msgctxt "CKeyDialog|"
 msgid "OK"
 msgstr ""
 
-#: ../src/shared/sections_window/pages/c_key_dialog.cpp:74
+#: ../src/shared/sections_window/pages/c_key_dialog.cpp:86
 msgctxt "CKeyDialog|"
 msgid "Cancel"
 msgstr ""
 
-#: ../src/shared/sections_window/pages/c_key_dialog.cpp:85
+#: ../src/shared/sections_window/pages/c_key_dialog.cpp:97
 #, qt-format
 msgctxt "CKeyDialog|"
 msgid "Press a key for \"%1\""
 msgstr ""
 
-#: ../src/shared/sections_window/pages/c_key_dialog.cpp:87
+#: ../src/shared/sections_window/pages/c_key_dialog.cpp:99
 msgctxt "CKeyDialog|"
 msgid "You can also press two keys in a row."
 msgstr ""
 
-#: ../src/shared/sections_window/pages/c_key_question.cpp:54
+#: ../src/shared/sections_window/pages/c_key_question.cpp:56
 msgctxt "CKeyQuestion|"
 msgid "Keyboard shortcuts"
 msgstr ""
 
-#: ../src/shared/sections_window/pages/c_key_question.cpp:74
-#: ../src/shared/sections_window/pages/c_key_question.cpp:80
+#: ../src/shared/sections_window/pages/c_key_question.cpp:89
+#: ../src/shared/sections_window/pages/c_key_question.cpp:95
 #, qt-format
 msgctxt "CKeyQuestion|"
 msgid "%1 is already used by %2."
 msgstr ""
 
-#: ../src/shared/sections_window/pages/c_key_question.cpp:76
+#: ../src/shared/sections_window/pages/c_key_question.cpp:91
 #, qt-format
 msgctxt "CKeyQuestion|"
 msgid "%1 is already a key of this command."
 msgstr ""
 
-#: ../src/shared/sections_window/pages/c_key_question.cpp:78
+#: ../src/shared/sections_window/pages/c_key_question.cpp:93
 #, qt-format
 msgctxt "CKeyQuestion|"
 msgid "The %1 key is reserved and cannot be assigned."
 msgstr ""
 
-#: ../src/shared/sections_window/pages/c_key_question.cpp:86
+#: ../src/shared/sections_window/pages/c_key_question.cpp:101
 #, qt-format
 msgctxt "CKeyQuestion|"
 msgid "%1 is the first key of %2."
 msgstr ""
 
-#: ../src/shared/sections_window/pages/c_key_question.cpp:85
+#: ../src/shared/sections_window/pages/c_key_question.cpp:100
 #, qt-format
 msgctxt "CKeyQuestion|"
 msgid "%1 and %2 more"
 msgstr ""
 
-#: ../src/shared/sections_window/pages/c_keyboard_shortcuts_section.cpp:433
+#: ../src/shared/sections_window/pages/c_keyboard_shortcuts_section.cpp:434
 msgctxt "CKeyboardShortcutsSection|"
 msgid "Keyboard shortcuts"
 msgstr ""
 
-#: ../src/shared/sections_window/pages/c_keyboard_shortcuts_section.cpp:525
+#: ../src/shared/sections_window/pages/c_keyboard_shortcuts_section.cpp:526
 msgctxt "CKeyboardShortcutsSection|"
 msgid "Restore Keyboard shortcuts"
 msgstr ""
 
-#: ../src/shared/sections_window/pages/c_keyboard_shortcuts_section.cpp:530
+#: ../src/shared/sections_window/pages/c_keyboard_shortcuts_section.cpp:531
 msgctxt "CKeyboardShortcutsSection|"
 msgid ""
 "This resets ALL keyboard shortcuts to their defaults, not just those on the "
 "current page."
 msgstr ""
 
-#: ../src/shared/sections_window/pages/c_keyboard_shortcuts_section.cpp:734
+#: ../src/shared/sections_window/pages/c_keyboard_shortcuts_section.cpp:735
 msgctxt "CKeyboardShortcutsSection|"
 msgid "no key"
 msgstr ""
@@ -353,53 +353,53 @@ msgctxt "CLocalizationSection|"
 msgid "Kelvin"
 msgstr ""
 
-#: ../src/shared/sections_window/pages/c_reassign_question.cpp:89
+#: ../src/shared/sections_window/pages/c_reassign_question.cpp:86
 #, qt-format
 msgctxt "CReassignQuestion|"
 msgid "Are you sure you want to re-assign it to %1?"
 msgstr ""
 
-#: ../src/shared/sections_window/pages/c_reassign_question.cpp:102
+#: ../src/shared/sections_window/pages/c_reassign_question.cpp:99
 #, qt-format
 msgctxt "CReassignQuestion|"
 msgid "This key has already been assigned to %1!"
 msgstr ""
 
-#: ../src/shared/sections_window/pages/c_reassign_question.cpp:102
+#: ../src/shared/sections_window/pages/c_reassign_question.cpp:99
 #, qt-format
 msgctxt "CReassignQuestion|"
 msgid "%1 has already been assigned to %2!"
 msgstr ""
 
-#: ../src/shared/sections_window/pages/c_reassign_question.cpp:105
+#: ../src/shared/sections_window/pages/c_reassign_question.cpp:102
 #, qt-format
 msgctxt "CReassignQuestion|"
 msgid "Multiple keys that start with %1 have been assigned to"
 msgstr ""
 
-#: ../src/shared/sections_window/pages/c_reassign_question.cpp:106
+#: ../src/shared/sections_window/pages/c_reassign_question.cpp:103
 msgctxt "CReassignQuestion|"
 msgid "This key has already been assigned to"
 msgstr ""
 
-#: ../src/shared/sections_window/pages/c_reassign_question.cpp:107
+#: ../src/shared/sections_window/pages/c_reassign_question.cpp:104
 #, qt-format
 msgctxt "CReassignQuestion|"
 msgid "%1 has already been assigned to"
 msgstr ""
 
-#: ../src/shared/sections_window/pages/c_reassign_question.cpp:109
+#: ../src/shared/sections_window/pages/c_reassign_question.cpp:106
 #, qt-format
 msgctxt "CReassignQuestion|"
 msgid "Are you sure you want to re-assign %1 to %2?"
 msgstr ""
 
-#: ../src/shared/sections_window/pages/c_reassign_question.cpp:124
+#: ../src/shared/sections_window/pages/c_reassign_question.cpp:121
 msgctxt "CReassignQuestion|"
 msgid "OK"
 msgstr ""
 
-#: ../src/shared/sections_window/pages/c_reassign_question.cpp:125
+#: ../src/shared/sections_window/pages/c_reassign_question.cpp:122
 msgctxt "CReassignQuestion|"
 msgid "Cancel"
 msgstr ""

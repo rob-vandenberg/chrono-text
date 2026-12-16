@@ -1,10 +1,11 @@
 cmake_minimum_required(VERSION 3.16)
-project(chrono-text VERSION 0.2.112 LANGUAGES CXX)
+project(chrono-text VERSION 0.2.113 LANGUAGES CXX)
 
 # --- Version ------------------------------------------------------------
-# CMakeLists.txt 0.2.112
+# CMakeLists.txt 0.2.113
 
 # --- Version history ----------------------------------------------------
+# v0.2.113: The question about a key in use is as wide as its text
 # v0.2.112: The underlined letters
 # v0.2.111: The question about a key in use
 # v0.2.110: The ends of the rows of a list of sections

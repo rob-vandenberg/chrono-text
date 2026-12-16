@@ -501,13 +501,17 @@ to 4), and the owner's decisions.
    8. After the first key the status bar of the main window says "Ctrl+K was pressed. Waiting for the second key...", without a time limit. The next key does nothing
       else and types nothing. When the two are no shortcut, the status bar says "Ctrl+K, Ctrl+Z is no shortcut" for 5 seconds. Esc, a click, another window or another tab
       ends the waiting. A key that is held down counts once. Two keys work wherever a single shortcut of the command does. A key that starts no shortcut never waits.
-   9. A key that is in use is given away after one question, in every window that asks for a key. It is wide, has the orange warning triangle, and names every action that loses its key, a
+   9. A key that is in use is given away after one question, in every window that asks for a key. It is as wide as its longest line, has the orange warning triangle, and names every action that loses its key, a
       command with its menu. OK takes the keys away there; Cancel, its default, changes nothing. It counts when the window behind it is applied.
       1. The same key: "This key has already been assigned to "File > Print..."!" and on the next line "Are you sure you want to re-assign it to "Temp"?".
       2. Another key, because the first of two is in use or one key starts a single shortcut: the same, with that key in place of "This key".
       3. More shortcuts that start with the key: "Multiple keys that start with Ctrl+M have been assigned to", each action with its key on a line of its own, and "Are you sure you want to re-assign
          Ctrl+M to ...?". A list of more than ten lines scrolls.
-      4. A name that doesn't fit behind the words stands on a line of its own.
+      4. The text is at most 560 px wide at 100%. A name that doesn't fit behind the words then stands on a line of its own, and a longer one wraps. There is no empty
+         place at the right, also not with a list, and the scroll bar of a long list stands beside the names.
+   10. In the window that asks for a key, the line that says what is in the way is bold: orange, as the warning triangle, when OK can take the key away, and red when the
+      keys can't be used (OK is gray). In the light look the orange is darker, so that it reads well. A command is named with its menu, as in the question: "File > Print...". The
+      colors follow a change of light and dark while the window is open, and a long name wraps.
 9. A search field stands at the top left of the window, above the sidebar and as wide as it, always visible. The page of
    a section, and "Nothing found", start level with its top. While
    empty it shows a grey magnifying glass and "Search..." inside it.

@@ -28,6 +28,7 @@
 #include "settings/appearance.h"
 #include "shared/sections_window/c_search_field.h"
 #include "shared/sections_window/c_settings_window.h"
+#include "shared/sections_window/c_window_look.h"
 #include "shared/sections_window/pages/c_key_dialog.h"
 #include "shared/sections_window/pages/c_reassign_question.h"
 #include "shared/sections_window/pages/c_keyboard_shortcuts_section.h"
@@ -48,17 +49,20 @@
 #include <QSignalSpy>
 #include <QStatusBar>
 #include <QTemporaryDir>
+#include <QScopeGuard>
 #include <QtTest>
 #include <QTimer>
 #include <QToolButton>
 
 #include <algorithm>
+#include <cmath>
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_key_pairs.cpp 0.2.111
+// test_key_pairs.cpp 0.2.113
 
 // --- Version history ----------------------------------------------------
+// v0.2.113: The width of the question, and the colours in the window that asks for a key
 // v0.2.111: A key in use can always be re-assigned; the question
 // v0.2.109: Restore Defaults asks nothing about keys
 // v0.2.105: The import of shortcuts has choices
@@ -118,6 +122,9 @@ private slots:
     void aTakenPairIsAskedFor();
     void theFirstKeyOfTwoCanBeTakenAway();
     void theQuestionHasRoomForEveryName();
+    void theQuestionIsAsWideAsItsText();
+    void whatIsInTheWayStandsOut_data();
+    void whatIsInTheWayStandsOut();
     void restoreDefaultsTakesThePairsInItsWay();
 
     void menusHintsAndPagesShowThePair();
@@ -488,17 +495,17 @@ void TestKeyPairs::whatIsInTheWayIsSaidAtOnce()
     };
     QCOMPARE(say("Ctrl+Alt+F9", true), QString());
     QCOMPARE(say("Ctrl+K, B", true), QString());
-    QCOMPARE(say("Ctrl+S", true), QString("Ctrl+S is already used by \"Save\"."));
-    QCOMPARE(say("Ctrl+S, B", true), QString("Ctrl+S is already used by \"Save\"."));
+    QCOMPARE(say("Ctrl+S", true), QString("Ctrl+S is already used by \"File > Save\"."));
+    QCOMPARE(say("Ctrl+S, B", true), QString("Ctrl+S is already used by \"File > Save\"."));
     QCOMPARE(say("F9", false), QString("F9 is already a key of this command."));
-    QCOMPARE(say("F9, B", true), QString("F9 is already used by \"Save a Copy As...\"."));
+    QCOMPARE(say("F9, B", true), QString("F9 is already used by \"File > Save a Copy As...\"."));
     QCOMPARE(say("A, Ctrl+K", false), QString("The A key is reserved and cannot be assigned."));
     give(fresh, {key("Ctrl+K, B")});
-    QCOMPARE(say("Ctrl+K, B", true), QString("Ctrl+K, B is already used by \"New\"."));
-    QCOMPARE(say("Ctrl+K", true), QString("Ctrl+K is the first key of Ctrl+K, A (Save a Copy As...); Ctrl+K, B (New)."));
+    QCOMPARE(say("Ctrl+K, B", true), QString("Ctrl+K, B is already used by \"File > New\"."));
+    QCOMPARE(say("Ctrl+K", true), QString("Ctrl+K is the first key of Ctrl+K, A (File > Save a Copy As...); Ctrl+K, B (File > New)."));
     give(fresh, {key("Ctrl+K, B"), key("Ctrl+K, C"), key("Ctrl+K, D"), key("Ctrl+K, E")});
     QCOMPARE(say("Ctrl+K", true),
-             QString("Ctrl+K is the first key of Ctrl+K, A (Save a Copy As...); Ctrl+K, B (New); Ctrl+K, C (New) and 2 more."));
+             QString("Ctrl+K is the first key of Ctrl+K, A (File > Save a Copy As...); Ctrl+K, B (File > New); Ctrl+K, C (File > New) and 2 more."));
     // Keys of windows that are never in use together are no trouble.
     give(searchSettings, {key("Ctrl+Alt+F8")});
     QCOMPARE(say("Ctrl+Alt+F8, A", true), QString());
@@ -588,7 +595,7 @@ void TestKeyPairs::theQuestionHasRoomForEveryName()
     many.append({"last", key("Ctrl+M, 2")});
     CReassignQuestion full(one, many, QString("y").repeated(1000), "Title", nullptr);
     full.show();
-    QCOMPARE(full.width(), usual.width());
+    QVERIFY(full.width() > usual.width() && full.width() < CWindowLook::scaledSize(660));
     QVERIFY2(full.height() < 500, qPrintable(QString::number(full.height())));
     QVERIFY(full.findChild<QScrollArea *>()->verticalScrollBar()->maximum() > 0);
     QVERIFY(full.rect().contains(buttonOf(full, "OK")->mapTo(&full, buttonOf(full, "OK")->rect().bottomRight())));
@@ -596,6 +603,92 @@ void TestKeyPairs::theQuestionHasRoomForEveryName()
     QTest::keyClick(&full, Qt::Key_Return);
     QVERIFY(!full.isVisible());
     QCOMPARE(full.result(), static_cast<int>(QDialog::Rejected));
+}
+
+void TestKeyPairs::theQuestionIsAsWideAsItsText()
+{
+    const QKeySequence one = key("Ctrl+M");
+    // The room at the right of the longest line: the margin, and the pixel that a text is rounded to.
+    const int margin = CWindowLook::scaledSize(12) + 1;
+    const auto roomAtTheRight = [](const CReassignQuestion &question) {
+        int right = 0;
+        for (const char *name : {"has", "list", "question"}) {
+            const auto *label = question.findChild<QLabel *>(name);
+            if (!label->isVisible())
+                continue;
+            const int wide = label->fontMetrics().boundingRect(QRect(0, 0, label->width(), 10000), Qt::TextWordWrap, label->text()).width();
+            right = std::max(right, label->mapTo(&question, QPoint(wide, 0)).x());
+        }
+        return question.width() - right;
+    };
+    const auto show = [](CReassignQuestion &question) {
+        question.show();
+        return question.width();
+    };
+    const QString longName = QString("A name that needs a whole line ").repeated(2).trimmed();
+    CReassignQuestion usual(one, {{"Search > Mark...", one}}, "Temp", "Title", nullptr);
+    const int width = show(usual);
+    QCOMPARE(roomAtTheRight(usual), margin);
+    QVERIFY(width < CWindowLook::scaledSize(480));
+    CReassignQuestion wide(one, {{longName, one}}, longName, "Title", nullptr);
+    QVERIFY(show(wide) > width);
+    QCOMPARE(roomAtTheRight(wide), margin);
+    CReassignQuestion list(one, {{"A", key("Ctrl+M, 1")}, {"B", key("Ctrl+M, 2")}}, "Temp", "Title", nullptr);
+    show(list);
+    QCOMPARE(roomAtTheRight(list), margin);
+    QCOMPARE(list.findChild<QScrollArea *>()->verticalScrollBar()->maximum(), 0);
+    // The names are the longest lines, and the scroll bar stands beside them.
+    QList<CKeyQuestion::Owner> many;
+    for (int each = 1; each < 13; ++each)
+        many.append({longName, QKeySequence(one[0], QKeySequence("Ctrl+F12")[0])});
+    CReassignQuestion scrolls(one, many, "Temp", "Title", nullptr);
+    show(scrolls);
+    const auto *names = scrolls.findChild<QLabel *>("list");
+    const auto *bar = scrolls.findChild<QScrollArea *>()->verticalScrollBar();
+    QVERIFY(bar->maximum() > 0);
+    QCOMPARE(roomAtTheRight(scrolls), margin + bar->sizeHint().width());
+    QCOMPARE(names->height(), names->fontMetrics().boundingRect(QRect(0, 0, 10000, 10000), 0, names->text()).height());  // no name wraps
+}
+
+void TestKeyPairs::whatIsInTheWayStandsOut_data()
+{
+    QTest::addColumn<Theme>("theme");
+    QTest::newRow("light") << Theme::Light;
+    QTest::newRow("dark") << Theme::Dark;
+}
+
+void TestKeyPairs::whatIsInTheWayStandsOut()
+{
+    QFETCH(const Theme, theme);
+    // The window is open before the look changes.
+    Appearance appearance(*m_settings, theme == Theme::Light ? Theme::Dark : Theme::Light);
+    const auto back = qScopeGuard([&appearance] { appearance.setTheme(Theme::Light); });
+    CKeyDialog window("Temp", [this](const QKeySequence &pressed) {
+        return CKeyboardShortcutsSection::obstacle(commands(), {saveCopy, {}, "Save a Copy As..."}, pressed, {});
+    }, m_window.get());
+    window.show();
+    pressKeys(key("Ctrl+S"), &window);
+    appearance.setTheme(theme);
+    const auto *problem = window.findChild<QLabel *>("problem");
+    const auto light = [](const QColor &color) {
+        const auto part = [](double value) { return value <= 0.04045 ? value / 12.92 : std::pow((value + 0.055) / 1.055, 2.4); };
+        return 0.2126 * part(color.redF()) + 0.7152 * part(color.greenF()) + 0.0722 * part(color.blueF()) + 0.05;
+    };
+    const auto contrast = [&] {
+        const double text = light(problem->palette().color(QPalette::WindowText));
+        const double behind = light(window.palette().color(QPalette::Window));
+        return std::max(text, behind) / std::min(text, behind);
+    };
+    QCOMPARE(problem->text(), QString("Ctrl+S is already used by \"File > Save\"."));
+    QVERIFY(problem->font().bold());
+    QTRY_COMPARE(problem->palette().color(QPalette::WindowText), QColor(theme == Theme::Light ? "#a84f00" : "#f67400"));
+    QVERIFY2(contrast() >= 4.5, qPrintable(QString::number(contrast())));
+    pressKeys(key("A"), &window);  // Ctrl+S, A
+    pressKeys(key("A"), &window);
+    QCOMPARE(problem->text(), QString("The A key is reserved and cannot be assigned."));
+    QCOMPARE(problem->palette().color(QPalette::WindowText), QColor(theme == Theme::Light ? "#c0392b" : "#ef6f5f"));
+    QVERIFY2(contrast() >= 4.5, qPrintable(QString::number(contrast())));
+    QVERIFY(!buttonOf(window, "OK")->isEnabled());
 }
 
 void TestKeyPairs::restoreDefaultsTakesThePairsInItsWay()

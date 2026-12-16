@@ -27,9 +27,10 @@
 class QWidget;
 
 // --- Version ------------------------------------------------------------
-// c_key_question.h 0.2.111
+// c_key_question.h 0.2.113
 
 // --- Version history ----------------------------------------------------
+// v0.2.113: withBreaks(), so that a long word can go on at the next line
 // v0.2.111: A key in use can always be re-assigned, with one question that names every action that loses its key
 // v0.2.103: The new key stands in a window with OK, and can be two keys in a row; what is in the way of it
 // v0.2.97: A program names the messages as its window
@@ -65,6 +66,9 @@ public:
     };
     // Returns whether the user takes the keys from the owners, of which there is at least one, and gives `key` to `action`.
     static bool reassign(QWidget *parent, const QKeySequence &key, const QList<Owner> &owners, const QString &action, const QString &title = {});
+    // A text whose long words may go on at the next line, at places that show nothing.
+    static constexpr QChar breakHere{0x200b};
+    static QString withBreaks(const QString &text);
     // The key as it is shown.
     static QString text(const QKeySequence &key);
     // Says what is in the way; empty when nothing is.

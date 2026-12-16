@@ -25,6 +25,7 @@
 #include <QFrame>
 #include <QKeyEvent>
 #include <QLabel>
+#include <QPalette>
 #include <QPushButton>
 #include <QVBoxLayout>
 
@@ -32,9 +33,10 @@
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// c_key_dialog.cpp 0.2.103
+// c_key_dialog.cpp 0.2.113
 
 // --- Version history ----------------------------------------------------
+// v0.2.113: What is in the way of the key is bold, and orange or red
 // v0.2.103: Initial release
 
 namespace {
@@ -44,6 +46,13 @@ constexpr int fieldHeight = 44;
 constexpr double fieldFont = 1.4;  // times the font of the window
 constexpr int edge = 12;
 constexpr int between = 8;
+
+// Of the warning triangle and of the icon of Cancel, as they are on a dark window; on a light one the orange is darker, so that it can be read.
+constexpr QRgb orangeOnDark = 0xfff67400;
+constexpr QRgb orangeOnLight = 0xffa84f00;
+constexpr QRgb redOnDark = 0xffef6f5f;
+constexpr QRgb redOnLight = 0xffc0392b;
+constexpr int middleLightness = 128;
 
 QLabel *sentence(const QString &text)
 {
@@ -65,6 +74,9 @@ CKeyDialog::CKeyDialog(const QString &action, CKeyQuestion::Judge judge, QWidget
     m_shown->setObjectName(QStringLiteral("keys"));
     m_problem->setObjectName(QStringLiteral("problem"));
     m_problem->setAlignment(Qt::AlignLeft | Qt::AlignTop);
+    QFont bold;
+    bold.setBold(true);
+    m_problem->setFont(bold);
     m_shown->setTextFormat(Qt::PlainText);
     m_shown->setAlignment(Qt::AlignCenter);
     m_shown->setFrameShape(QFrame::StyledPanel);
@@ -117,6 +129,13 @@ bool CKeyDialog::eventFilter(QObject *watched, QEvent *event)
     return true;
 }
 
+void CKeyDialog::changeEvent(QEvent *event)
+{
+    QDialog::changeEvent(event);
+    if (event->type() == QEvent::PaletteChange)
+        colourTheProblem();
+}
+
 void CKeyDialog::take(const QKeyEvent &press)
 {
     if (press.isAutoRepeat() || !CKeyPairs::isKey(press))
@@ -140,9 +159,19 @@ void CKeyDialog::showKeys()
 {
     const CKeyQuestion::Obstacle obstacle = m_keys.isEmpty() ? CKeyQuestion::Obstacle() : m_judge(m_keys);
     m_shown->setText(CKeyQuestion::text(m_keys));
-    m_problem->setText(CKeyQuestion::text(obstacle, m_keys));
-    m_ok->setEnabled(!m_keys.isEmpty() && obstacle.canBeTakenAway());
+    m_problem->setText(CKeyQuestion::withBreaks(CKeyQuestion::text(obstacle, m_keys)));
+    m_canBeUsed = obstacle.canBeTakenAway();
+    m_ok->setEnabled(!m_keys.isEmpty() && m_canBeUsed);
+    colourTheProblem();
     makeRoom();
+}
+
+void CKeyDialog::colourTheProblem()
+{
+    const bool isDark = palette().color(QPalette::Window).lightness() < middleLightness;
+    QPalette colours;
+    colours.setColor(QPalette::WindowText, QColor::fromRgba(m_canBeUsed ? (isDark ? orangeOnDark : orangeOnLight) : (isDark ? redOnDark : redOnLight)));
+    m_problem->setPalette(colours);
 }
 
 void CKeyDialog::makeRoom()

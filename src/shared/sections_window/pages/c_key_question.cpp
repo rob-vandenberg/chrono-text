@@ -24,9 +24,10 @@
 #include <QCoreApplication>
 
 // --- Version ------------------------------------------------------------
-// c_key_question.cpp 0.2.111
+// c_key_question.cpp 0.2.113
 
 // --- Version history ----------------------------------------------------
+// v0.2.113: withBreaks(), so that a long word can go on at the next line
 // v0.2.111: A key in use can always be re-assigned, with one question that names every action that loses its key
 // v0.2.103: The new key stands in a window with OK, and can be two keys in a row; what is in the way of it
 // v0.2.97: A program names the messages as its window
@@ -40,6 +41,7 @@ QString tr(const char *text)
 }
 
 constexpr qsizetype mostNames = 3;
+constexpr qsizetype longestWord = 30;
 
 } // namespace
 
@@ -53,6 +55,19 @@ bool CKeyQuestion::reassign(QWidget *parent, const QKeySequence &key, const QLis
 {
     CReassignQuestion question(key, owners, action, title.isEmpty() ? tr("Keyboard shortcuts") : title, parent);
     return question.exec() == QDialog::Accepted;
+}
+
+QString CKeyQuestion::withBreaks(const QString &text)
+{
+    QString shown;
+    qsizetype inWord = 0;
+    for (const QChar each : text) {
+        inWord = each.isSpace() ? 0 : inWord + 1;
+        if (inWord > longestWord && !each.isLowSurrogate() && !each.isMark())
+            shown.append(breakHere);
+        shown.append(each);
+    }
+    return shown;
 }
 
 QString CKeyQuestion::text(const QKeySequence &key)
