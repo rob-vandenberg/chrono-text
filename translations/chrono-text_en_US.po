@@ -669,18 +669,18 @@ msgctxt "InsertText|"
 msgid "Can't insert this text: the encoding %1 doesn't have the character \"%2\"."
 msgstr ""
 
-#: ../src/main_window.cpp:869
+#: ../src/main_window.cpp:874
 #, qt-format
 msgctxt "MainWindow|"
 msgid "Line %1 has no number. Nothing was sorted."
 msgstr ""
 
-#: ../src/main_window.cpp:882
+#: ../src/main_window.cpp:887
 msgctxt "MainWindow|"
 msgid "Clear Change History"
 msgstr ""
 
-#: ../src/main_window.cpp:883
+#: ../src/main_window.cpp:888
 msgctxt "MainWindow|"
 msgid "The marks of changed lines go, and Undo can't go back any more. The text stays as it is."
 msgstr ""
@@ -1635,152 +1635,152 @@ msgctxt "Menu|"
 msgid "Convert to UTF-16 LE BOM"
 msgstr ""
 
-#: ../src/menus/file_menu.cpp:18
+#: ../src/menus/file_menu.cpp:19
 msgctxt "Menu|"
 msgid "&File"
 msgstr ""
 
-#: ../src/menus/file_menu.cpp:19
+#: ../src/menus/file_menu.cpp:20
 msgctxt "Menu|"
 msgid "&New"
 msgstr ""
 
-#: ../src/menus/file_menu.cpp:20
+#: ../src/menus/file_menu.cpp:21
 msgctxt "Menu|"
 msgid "&Open..."
 msgstr ""
 
-#: ../src/menus/file_menu.cpp:21
+#: ../src/menus/file_menu.cpp:22
 msgctxt "Menu|"
 msgid "Open Containing &Folder"
 msgstr ""
 
-#: ../src/menus/file_menu.cpp:22
+#: ../src/menus/file_menu.cpp:23
 msgctxt "Menu|"
 msgid "File Manager"
 msgstr ""
 
-#: ../src/menus/file_menu.cpp:23
+#: ../src/menus/file_menu.cpp:24
 msgctxt "Menu|"
 msgid "Terminal"
 msgstr ""
 
-#: ../src/menus/file_menu.cpp:25
+#: ../src/menus/file_menu.cpp:26
 msgctxt "Menu|"
 msgid "Folder as Workspace"
 msgstr ""
 
-#: ../src/menus/file_menu.cpp:26
+#: ../src/menus/file_menu.cpp:27
 msgctxt "Menu|"
 msgid "Open in &Default Viewer"
 msgstr ""
 
-#: ../src/menus/file_menu.cpp:27
+#: ../src/menus/file_menu.cpp:28
 msgctxt "Menu|"
 msgid "Open Folder as &Workspace..."
 msgstr ""
 
-#: ../src/menus/file_menu.cpp:28
+#: ../src/menus/file_menu.cpp:29
 msgctxt "Menu|"
 msgid "Re&load from Disk"
 msgstr ""
 
-#: ../src/menus/file_menu.cpp:29
+#: ../src/menus/file_menu.cpp:30
 msgctxt "Menu|"
 msgid "&Save"
 msgstr ""
 
-#: ../src/menus/file_menu.cpp:30
+#: ../src/menus/file_menu.cpp:31
 msgctxt "Menu|"
 msgid "Save &As..."
 msgstr ""
 
-#: ../src/menus/file_menu.cpp:31
+#: ../src/menus/file_menu.cpp:32
 msgctxt "Menu|"
 msgid "Save a Cop&y As..."
 msgstr ""
 
-#: ../src/menus/file_menu.cpp:32
+#: ../src/menus/file_menu.cpp:33
 msgctxt "Menu|"
 msgid "Sa&ve All"
 msgstr ""
 
-#: ../src/menus/file_menu.cpp:33
+#: ../src/menus/file_menu.cpp:34
 msgctxt "Menu|"
 msgid "&Rename..."
 msgstr ""
 
-#: ../src/menus/file_menu.cpp:34
+#: ../src/menus/file_menu.cpp:35
 msgctxt "Menu|"
 msgid "&Close"
 msgstr ""
 
-#: ../src/menus/file_menu.cpp:35
+#: ../src/menus/file_menu.cpp:36
 msgctxt "Menu|"
 msgid "Clos&e All"
 msgstr ""
 
-#: ../src/menus/file_menu.cpp:36
+#: ../src/menus/file_menu.cpp:37
 msgctxt "Menu|"
 msgid "Close &Multiple Documents"
 msgstr ""
 
-#: ../src/menus/file_menu.cpp:37
+#: ../src/menus/file_menu.cpp:38
 msgctxt "Menu|"
 msgid "Close All but Active Document"
 msgstr ""
 
-#: ../src/menus/file_menu.cpp:38
+#: ../src/menus/file_menu.cpp:39
 msgctxt "Menu|"
 msgid "Close All but Pinned Documents"
 msgstr ""
 
-#: ../src/menus/file_menu.cpp:39
+#: ../src/menus/file_menu.cpp:40
 msgctxt "Menu|"
 msgid "Close All to the Left"
 msgstr ""
 
-#: ../src/menus/file_menu.cpp:40
+#: ../src/menus/file_menu.cpp:41
 msgctxt "Menu|"
 msgid "Close All to the Right"
 msgstr ""
 
-#: ../src/menus/file_menu.cpp:41
+#: ../src/menus/file_menu.cpp:42
 msgctxt "Menu|"
 msgid "Close All Unchanged"
 msgstr ""
 
-#: ../src/menus/file_menu.cpp:42
+#: ../src/menus/file_menu.cpp:43
 msgctxt "Menu|"
 msgid "Move to &Trash"
 msgstr ""
 
-#: ../src/menus/file_menu.cpp:44
+#: ../src/menus/file_menu.cpp:45
 msgctxt "Menu|"
 msgid "Load Sess&ion..."
 msgstr ""
 
-#: ../src/menus/file_menu.cpp:45
+#: ../src/menus/file_menu.cpp:46
 msgctxt "Menu|"
 msgid "Save Sess&ion..."
 msgstr ""
 
-#: ../src/menus/file_menu.cpp:46
+#: ../src/menus/file_menu.cpp:47
 msgctxt "Menu|"
 msgid "Restore Previous Sess&ion"
 msgstr ""
 
-#: ../src/menus/file_menu.cpp:48
+#: ../src/menus/file_menu.cpp:49
 msgctxt "Menu|"
 msgid "&Print..."
 msgstr ""
 
-#: ../src/menus/file_menu.cpp:49
+#: ../src/menus/file_menu.cpp:50
 msgctxt "Menu|"
 msgid "Print No&w"
 msgstr ""
 
-#: ../src/menus/file_menu.cpp:51
+#: ../src/menus/file_menu.cpp:52
 msgctxt "Menu|"
 msgid "E&xit"
 msgstr ""
@@ -3367,7 +3367,7 @@ msgctxt "Settings|"
 msgid "Indented"
 msgstr ""
 
-#: ../src/settings_pages/printing_page.cpp:38
+#: ../src/settings_pages/printing_page.cpp:54
 msgctxt "Settings|"
 msgid "Colors"
 msgstr ""
@@ -3639,7 +3639,7 @@ msgid "Spaces"
 msgstr ""
 
 #: ../src/settings_pages/indentation_page.cpp:158
-#: ../src/settings_pages/printing_page.cpp:68
+#: ../src/settings_pages/printing_page.cpp:103
 #: ../src/theme_editor/theme_page.cpp:134
 msgctxt "Settings|"
 msgid "Size:"
@@ -3670,7 +3670,7 @@ msgid "%1 (tab, %2)"
 msgstr ""
 
 #: ../src/settings_pages/margins_page.cpp:51
-#: ../src/settings_pages/printing_page.cpp:41
+#: ../src/settings_pages/printing_page.cpp:57
 msgctxt "Settings|"
 msgid "Margins"
 msgstr ""
@@ -3792,15 +3792,15 @@ msgid "Space around the text"
 msgstr ""
 
 #: ../src/settings_pages/margins_page.cpp:76
-#: ../src/settings_pages/printing_page.cpp:42
-#: ../src/settings_pages/printing_page.cpp:65
+#: ../src/settings_pages/printing_page.cpp:58
+#: ../src/settings_pages/printing_page.cpp:96
 msgctxt "Settings|"
 msgid "Left:"
 msgstr ""
 
 #: ../src/settings_pages/margins_page.cpp:77
-#: ../src/settings_pages/printing_page.cpp:42
-#: ../src/settings_pages/printing_page.cpp:65
+#: ../src/settings_pages/printing_page.cpp:58
+#: ../src/settings_pages/printing_page.cpp:96
 msgctxt "Settings|"
 msgid "Right:"
 msgstr ""
@@ -4840,146 +4840,151 @@ msgctxt "Settings|"
 msgid "Backslash is an escape character"
 msgstr ""
 
-#: ../src/settings_pages/printing_page.cpp:32
+#: ../src/settings_pages/printing_page.cpp:46
 msgctxt "Settings|"
 msgid "Printing"
 msgstr ""
 
-#: ../src/settings_pages/printing_page.cpp:35
+#: ../src/settings_pages/printing_page.cpp:51
 msgctxt "Settings|"
 msgid "Pages"
 msgstr ""
 
-#: ../src/settings_pages/printing_page.cpp:36
+#: ../src/settings_pages/printing_page.cpp:52
 msgctxt "Settings|"
 msgid "Print line numbers"
 msgstr ""
 
-#: ../src/settings_pages/printing_page.cpp:37
+#: ../src/settings_pages/printing_page.cpp:53
 msgctxt "Settings|"
 msgid "A form feed starts a new page"
 msgstr ""
 
-#: ../src/settings_pages/printing_page.cpp:39
+#: ../src/settings_pages/printing_page.cpp:55
 msgctxt "Settings|"
 msgid "As on screen"
 msgstr ""
 
-#: ../src/settings_pages/printing_page.cpp:39
+#: ../src/settings_pages/printing_page.cpp:55
 msgctxt "Settings|"
 msgid "Inverted"
 msgstr ""
 
-#: ../src/settings_pages/printing_page.cpp:39
+#: ../src/settings_pages/printing_page.cpp:55
 msgctxt "Settings|"
 msgid "Black on white"
 msgstr ""
 
-#: ../src/settings_pages/printing_page.cpp:40
+#: ../src/settings_pages/printing_page.cpp:56
 msgctxt "Settings|"
 msgid "No background color"
 msgstr ""
 
-#: ../src/settings_pages/printing_page.cpp:42
+#: ../src/settings_pages/printing_page.cpp:58
 msgctxt "Settings|"
 msgid "Top:"
 msgstr ""
 
-#: ../src/settings_pages/printing_page.cpp:43
+#: ../src/settings_pages/printing_page.cpp:59
 msgctxt "Settings|"
 msgid "Bottom:"
 msgstr ""
 
-#: ../src/settings_pages/printing_page.cpp:44
+#: ../src/settings_pages/printing_page.cpp:61
 msgctxt "Settings|"
 msgid "mm"
 msgstr ""
 
-#: ../src/settings_pages/printing_page.cpp:47
+#: ../src/settings_pages/printing_page.cpp:62
+msgctxt "Settings|"
+msgid "0 is the margin of the printer."
+msgstr ""
+
+#: ../src/settings_pages/printing_page.cpp:63
 msgctxt "Settings|"
 msgid "Header"
 msgstr ""
 
-#: ../src/settings_pages/printing_page.cpp:48
+#: ../src/settings_pages/printing_page.cpp:64
 msgctxt "Settings|"
 msgid "Footer"
 msgstr ""
 
-#: ../src/settings_pages/printing_page.cpp:49
+#: ../src/settings_pages/printing_page.cpp:65
 msgctxt "Settings|"
 msgid "Variables for the header and the footer"
 msgstr ""
 
-#: ../src/settings_pages/printing_page.cpp:50
+#: ../src/settings_pages/printing_page.cpp:66
 msgctxt "Settings|"
 msgid "Variable:"
 msgstr ""
 
-#: ../src/settings_pages/printing_page.cpp:51
+#: ../src/settings_pages/printing_page.cpp:67
 msgctxt "Settings|"
 msgid "Full file name path"
 msgstr ""
 
-#: ../src/settings_pages/printing_page.cpp:51
+#: ../src/settings_pages/printing_page.cpp:67
 msgctxt "Settings|"
 msgid "File name"
 msgstr ""
 
-#: ../src/settings_pages/printing_page.cpp:52
+#: ../src/settings_pages/printing_page.cpp:68
 msgctxt "Settings|"
 msgid "File directory"
 msgstr ""
 
-#: ../src/settings_pages/printing_page.cpp:52
+#: ../src/settings_pages/printing_page.cpp:68
 msgctxt "Settings|"
 msgid "Page"
 msgstr ""
 
-#: ../src/settings_pages/printing_page.cpp:53
+#: ../src/settings_pages/printing_page.cpp:69
 msgctxt "Settings|"
 msgid "Short date format"
 msgstr ""
 
-#: ../src/settings_pages/printing_page.cpp:53
+#: ../src/settings_pages/printing_page.cpp:69
 msgctxt "Settings|"
 msgid "Long date format"
 msgstr ""
 
-#: ../src/settings_pages/printing_page.cpp:54
+#: ../src/settings_pages/printing_page.cpp:70
 msgctxt "Settings|"
 msgid "Time"
 msgstr ""
 
-#: ../src/settings_pages/printing_page.cpp:55
+#: ../src/settings_pages/printing_page.cpp:71
 msgctxt "Settings|"
 msgid "Insert"
 msgstr ""
 
-#: ../src/settings_pages/printing_page.cpp:65
+#: ../src/settings_pages/printing_page.cpp:96
 msgctxt "Settings|"
 msgid "Middle:"
 msgstr ""
 
-#: ../src/settings_pages/printing_page.cpp:67
+#: ../src/settings_pages/printing_page.cpp:101
 #: ../src/theme_editor/theme_page.cpp:133
 msgctxt "Settings|"
 msgid "Font:"
 msgstr ""
 
-#: ../src/settings_pages/printing_page.cpp:68
+#: ../src/settings_pages/printing_page.cpp:103
 #: ../src/theme_editor/theme_page.cpp:134
 msgctxt "Settings|"
 msgid "points"
 msgstr ""
 
-#: ../src/settings_pages/printing_page.cpp:69
+#: ../src/settings_pages/printing_page.cpp:105
 #: ../src/theme_editor/theme_page.cpp:135
 #: ../src/theme_editor/theme_page.cpp:199
 msgctxt "Settings|"
 msgid "Bold"
 msgstr ""
 
-#: ../src/settings_pages/printing_page.cpp:70
+#: ../src/settings_pages/printing_page.cpp:106
 #: ../src/theme_editor/theme_page.cpp:136
 #: ../src/theme_editor/theme_page.cpp:199
 msgctxt "Settings|"
@@ -5645,187 +5650,187 @@ msgctxt "Summary|"
 msgid "Selected ranges:"
 msgstr ""
 
-#: ../src/tabs/tab_menu.cpp:53
+#: ../src/tabs/tab_menu.cpp:54
 msgctxt "TabMenu|"
 msgid "&Close"
 msgstr ""
 
-#: ../src/tabs/tab_menu.cpp:54
+#: ../src/tabs/tab_menu.cpp:55
 msgctxt "TabMenu|"
 msgid "Close &Multiple Tabs"
 msgstr ""
 
-#: ../src/tabs/tab_menu.cpp:55
+#: ../src/tabs/tab_menu.cpp:56
 msgctxt "TabMenu|"
 msgid "Close All but &This"
 msgstr ""
 
-#: ../src/tabs/tab_menu.cpp:56
+#: ../src/tabs/tab_menu.cpp:57
 msgctxt "TabMenu|"
 msgid "Close All but &Pinned"
 msgstr ""
 
-#: ../src/tabs/tab_menu.cpp:57
+#: ../src/tabs/tab_menu.cpp:58
 msgctxt "TabMenu|"
 msgid "Close All to the &Left"
 msgstr ""
 
-#: ../src/tabs/tab_menu.cpp:58
+#: ../src/tabs/tab_menu.cpp:59
 msgctxt "TabMenu|"
 msgid "Close All to the &Right"
 msgstr ""
 
-#: ../src/tabs/tab_menu.cpp:59
+#: ../src/tabs/tab_menu.cpp:60
 msgctxt "TabMenu|"
 msgid "Close All &Unchanged"
 msgstr ""
 
-#: ../src/tabs/tab_menu.cpp:62
+#: ../src/tabs/tab_menu.cpp:63
 msgctxt "TabMenu|"
 msgid "&Save"
 msgstr ""
 
-#: ../src/tabs/tab_menu.cpp:63
+#: ../src/tabs/tab_menu.cpp:64
 msgctxt "TabMenu|"
 msgid "Save &As..."
 msgstr ""
 
-#: ../src/tabs/tab_menu.cpp:64
+#: ../src/tabs/tab_menu.cpp:65
 msgctxt "TabMenu|"
 msgid "&Open into"
 msgstr ""
 
-#: ../src/tabs/tab_menu.cpp:65
+#: ../src/tabs/tab_menu.cpp:66
 msgctxt "TabMenu|"
 msgid "&File Manager"
 msgstr ""
 
-#: ../src/tabs/tab_menu.cpp:66
+#: ../src/tabs/tab_menu.cpp:67
 msgctxt "TabMenu|"
 msgid "&Terminal"
 msgstr ""
 
-#: ../src/tabs/tab_menu.cpp:67
+#: ../src/tabs/tab_menu.cpp:68
 msgctxt "TabMenu|"
 msgid "&Default Viewer"
 msgstr ""
 
-#: ../src/tabs/tab_menu.cpp:68
+#: ../src/tabs/tab_menu.cpp:69
 msgctxt "TabMenu|"
 msgid "Re&name..."
 msgstr ""
 
-#: ../src/tabs/tab_menu.cpp:69
+#: ../src/tabs/tab_menu.cpp:70
 msgctxt "TabMenu|"
 msgid "Move to &Trash"
 msgstr ""
 
-#: ../src/tabs/tab_menu.cpp:70
+#: ../src/tabs/tab_menu.cpp:71
 msgctxt "TabMenu|"
 msgid "R&eload"
 msgstr ""
 
-#: ../src/tabs/tab_menu.cpp:71
+#: ../src/tabs/tab_menu.cpp:72
 msgctxt "TabMenu|"
 msgid "P&rint..."
 msgstr ""
 
-#: ../src/tabs/tab_menu.cpp:86
+#: ../src/tabs/tab_menu.cpp:87
 msgctxt "TabMenu|"
 msgid "App&ly Color to Tab"
 msgstr ""
 
-#: ../src/tabs/tab_menu.cpp:73
+#: ../src/tabs/tab_menu.cpp:74
 msgctxt "TabMenu|"
 msgid "Read-Onl&y"
 msgstr ""
 
-#: ../src/tabs/tab_menu.cpp:74
+#: ../src/tabs/tab_menu.cpp:75
 msgctxt "TabMenu|"
 msgid "Read-Only Permiss&ion"
 msgstr ""
 
-#: ../src/tabs/tab_menu.cpp:76
+#: ../src/tabs/tab_menu.cpp:77
 msgctxt "TabMenu|"
 msgid "Copy to Clip&board"
 msgstr ""
 
-#: ../src/tabs/tab_menu.cpp:77
+#: ../src/tabs/tab_menu.cpp:78
 msgctxt "TabMenu|"
 msgid "Copy Full &Path"
 msgstr ""
 
-#: ../src/tabs/tab_menu.cpp:78
+#: ../src/tabs/tab_menu.cpp:79
 msgctxt "TabMenu|"
 msgid "Copy &Name"
 msgstr ""
 
-#: ../src/tabs/tab_menu.cpp:79
+#: ../src/tabs/tab_menu.cpp:80
 msgctxt "TabMenu|"
 msgid "Copy &Folder"
 msgstr ""
 
-#: ../src/tabs/tab_menu.cpp:80
+#: ../src/tabs/tab_menu.cpp:81
 msgctxt "TabMenu|"
 msgid "Mo&ve Document"
 msgstr ""
 
-#: ../src/tabs/tab_menu.cpp:81
+#: ../src/tabs/tab_menu.cpp:82
 msgctxt "TabMenu|"
 msgid "Move to &Start"
 msgstr ""
 
-#: ../src/tabs/tab_menu.cpp:82
+#: ../src/tabs/tab_menu.cpp:83
 msgctxt "TabMenu|"
 msgid "Move to &End"
 msgstr ""
 
-#: ../src/tabs/tab_menu.cpp:84
+#: ../src/tabs/tab_menu.cpp:85
 msgctxt "TabMenu|"
 msgid "Move to Other &View"
 msgstr ""
 
-#: ../src/tabs/tab_menu.cpp:85
+#: ../src/tabs/tab_menu.cpp:86
 msgctxt "TabMenu|"
 msgid "&Clone to Other View"
 msgstr ""
 
-#: ../src/tabs/tab_menu.cpp:87
+#: ../src/tabs/tab_menu.cpp:88
 msgctxt "TabMenu|"
 msgid "Apply Color &1"
 msgstr ""
 
-#: ../src/tabs/tab_menu.cpp:88
+#: ../src/tabs/tab_menu.cpp:89
 msgctxt "TabMenu|"
 msgid "Apply Color &2"
 msgstr ""
 
-#: ../src/tabs/tab_menu.cpp:89
+#: ../src/tabs/tab_menu.cpp:90
 msgctxt "TabMenu|"
 msgid "Apply Color &3"
 msgstr ""
 
-#: ../src/tabs/tab_menu.cpp:90
+#: ../src/tabs/tab_menu.cpp:91
 msgctxt "TabMenu|"
 msgid "Apply Color &4"
 msgstr ""
 
-#: ../src/tabs/tab_menu.cpp:91
+#: ../src/tabs/tab_menu.cpp:92
 msgctxt "TabMenu|"
 msgid "Apply Color &5"
 msgstr ""
 
-#: ../src/tabs/tab_menu.cpp:92
+#: ../src/tabs/tab_menu.cpp:93
 msgctxt "TabMenu|"
 msgid "&Remove Color"
 msgstr ""
 
-#: ../src/tabs/tab_menu.cpp:121
+#: ../src/tabs/tab_menu.cpp:122
 msgctxt "TabMenu|"
 msgid "&Unpin"
 msgstr ""
 
-#: ../src/tabs/tab_menu.cpp:121
+#: ../src/tabs/tab_menu.cpp:122
 msgctxt "TabMenu|"
 msgid "&Pin"
 msgstr ""
@@ -10145,37 +10150,32 @@ msgctxt "Themes|"
 msgid "Default"
 msgstr ""
 
-#: ../src/toolbar/toolbar.cpp:62
-msgctxt "Toolbar|"
-msgid "Print"
-msgstr ""
-
-#: ../src/toolbar/toolbar.cpp:77
+#: ../src/toolbar/toolbar.cpp:78
 msgctxt "Toolbar|"
 msgid "Define your language"
 msgstr ""
 
-#: ../src/toolbar/toolbar.cpp:83
+#: ../src/toolbar/toolbar.cpp:84
 msgctxt "Toolbar|"
 msgid "Start Recording"
 msgstr ""
 
-#: ../src/toolbar/toolbar.cpp:84
+#: ../src/toolbar/toolbar.cpp:85
 msgctxt "Toolbar|"
 msgid "Stop Recording"
 msgstr ""
 
-#: ../src/toolbar/toolbar.cpp:85
+#: ../src/toolbar/toolbar.cpp:86
 msgctxt "Toolbar|"
 msgid "Playback"
 msgstr ""
 
-#: ../src/toolbar/toolbar.cpp:86
+#: ../src/toolbar/toolbar.cpp:87
 msgctxt "Toolbar|"
 msgid "Run a Macro Multiple Times"
 msgstr ""
 
-#: ../src/toolbar/toolbar.cpp:87
+#: ../src/toolbar/toolbar.cpp:88
 msgctxt "Toolbar|"
 msgid "Save Current Recorded Macro"
 msgstr ""
@@ -12023,27 +12023,27 @@ msgctxt "chrono_text::ParameterBox|"
 msgid "%1 of %2"
 msgstr ""
 
-#: ../src/preferences.cpp:153
+#: ../src/preferences.cpp:154
 msgctxt "chrono_text::Preferences|"
 msgid "Imported settings"
 msgstr ""
 
-#: ../src/preferences.cpp:154
+#: ../src/preferences.cpp:155
 msgctxt "chrono_text::Preferences|"
 msgid "You imported settings that are not saved yet. Save them before the Theme Editor opens?"
 msgstr ""
 
-#: ../src/preferences.cpp:155
+#: ../src/preferences.cpp:156
 msgctxt "chrono_text::Preferences|"
 msgid "Save"
 msgstr ""
 
-#: ../src/preferences.cpp:175
+#: ../src/preferences.cpp:176
 msgctxt "chrono_text::Preferences|"
 msgid "Import Settings"
 msgstr ""
 
-#: ../src/preferences.cpp:176
+#: ../src/preferences.cpp:177
 #, qt-format
 msgctxt "chrono_text::Preferences|"
 msgid ""
@@ -12052,9 +12052,66 @@ msgid ""
 "%1"
 msgstr ""
 
-#: ../src/preferences.cpp:365
+#: ../src/preferences.cpp:366
 msgctxt "chrono_text::Preferences|"
 msgid "Every setting will be deleted, your keyboard shortcuts, custom texts, own keywords and extensions, and your changes to the themes that come with the program included. Your files, unsaved texts and your own themes are kept. A factory reset cannot be undone."
+msgstr ""
+
+#: ../src/printing/print_commands.cpp:139
+#: ../src/printing/print_commands.cpp:231
+msgctxt "chrono_text::PrintCommands|"
+msgid "Print"
+msgstr ""
+
+#: ../src/printing/print_commands.cpp:148
+#, qt-format
+msgctxt "chrono_text::PrintCommands|"
+msgid "\"%1\" is empty: there is nothing to print."
+msgstr ""
+
+#: ../src/printing/print_commands.cpp:185
+msgctxt "chrono_text::PrintCommands|"
+msgid "This computer has no default printer."
+msgstr ""
+
+#: ../src/printing/print_commands.cpp:213
+msgctxt "chrono_text::PrintCommands|"
+msgid "The margins leave no room for the text. You can change them in Settings › Printing."
+msgstr ""
+
+#: ../src/printing/print_commands.cpp:224
+#, qt-format
+msgctxt "chrono_text::PrintCommands|"
+msgid "\"%1\" can't be written."
+msgstr ""
+
+#: ../src/printing/print_commands.cpp:230
+#, qt-format
+msgctxt "chrono_text::PrintCommands|"
+msgid "Printing \"%1\"..."
+msgstr ""
+
+#: ../src/printing/print_commands.cpp:230
+msgctxt "chrono_text::PrintCommands|"
+msgid "Cancel"
+msgstr ""
+
+#: ../src/printing/print_commands.cpp:259
+#, qt-format
+msgctxt "chrono_text::PrintCommands|"
+msgid "\"%1\" can't be printed."
+msgstr ""
+
+#: ../src/printing/print_commands.cpp:259
+#, qt-format
+msgctxt "chrono_text::PrintCommands|"
+msgid "\"%1\" can't be written. Perhaps the disk is full."
+msgstr ""
+
+#: ../src/printing/print_commands.cpp:261
+#, qt-format
+msgctxt "chrono_text::PrintCommands|"
+msgid "The text has no such page: it has %1."
 msgstr ""
 
 #: ../src/edit_commands/read_only_commands.cpp:102
@@ -12408,22 +12465,22 @@ msgctxt "chrono_text::ThemeSample|"
 msgid "This belongs to %1"
 msgstr ""
 
-#: ../src/toolbar/toolbar.cpp:123
+#: ../src/toolbar/toolbar.cpp:124
 msgctxt "chrono_text::Toolbar|"
 msgid "Toolbar"
 msgstr ""
 
-#: ../src/toolbar/toolbar.cpp:124
+#: ../src/toolbar/toolbar.cpp:125
 msgctxt "chrono_text::Toolbar|"
 msgid "Show the toolbar"
 msgstr ""
 
-#: ../src/toolbar/toolbar.cpp:125
+#: ../src/toolbar/toolbar.cpp:126
 msgctxt "chrono_text::Toolbar|"
 msgid "Toolbar Settings..."
 msgstr ""
 
-#: ../src/toolbar/toolbar.cpp:126
+#: ../src/toolbar/toolbar.cpp:127
 msgctxt "chrono_text::Toolbar|"
 msgid "More buttons"
 msgstr ""

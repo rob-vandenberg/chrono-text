@@ -1,10 +1,11 @@
 cmake_minimum_required(VERSION 3.16)
-project(chrono-text VERSION 0.2.90 LANGUAGES CXX)
+project(chrono-text VERSION 0.2.91 LANGUAGES CXX)
 
 # --- Version ------------------------------------------------------------
-# CMakeLists.txt 0.2.90
+# CMakeLists.txt 0.2.91
 
 # --- Version history ----------------------------------------------------
+# v0.2.91: Printing, with Qt PrintSupport; no test can reach a printer
 # v0.2.90: Session files and Restore Previous Session
 # v0.2.89: The file on disk: where it is, Rename, Move to Trash
 # v0.2.88: The menu bar can be hidden, with its buttons
@@ -102,7 +103,7 @@ set(CMAKE_AUTOMOC ON)
 
 option(CHRONO_TEXT_BUILD_TESTS "Build the tests" ON)
 
-find_package(Qt6 REQUIRED COMPONENTS Core Gui Widgets Svg Network DBus Core5Compat LinguistTools)
+find_package(Qt6 REQUIRED COMPONENTS Core Gui Widgets PrintSupport Svg Network DBus Core5Compat LinguistTools)
 if(CHRONO_TEXT_BUILD_TESTS)
     find_package(Qt6 REQUIRED COMPONENTS Test)
 endif()
@@ -151,6 +152,13 @@ add_library(chrono_text_core STATIC
     src/function_list/function_list_panel.cpp
     src/function_list/function_model.cpp
     src/function_list/function_search.cpp
+    src/printing/print_commands.cpp
+    src/printing/print_line.cpp
+    src/printing/print_settings.cpp
+    src/printing/print_spool.cpp
+    src/printing/print_styles.cpp
+    src/printing/print_variables.cpp
+    src/printing/text_printer.cpp
     src/sessions/code_pages.cpp
     src/sessions/session_commands.cpp
     src/sessions/session_dialogs.cpp
@@ -404,7 +412,7 @@ target_include_directories(chrono_text_core PUBLIC src)
 target_include_directories(chrono_text_core SYSTEM PRIVATE third_party/boost-regex/include)
 target_compile_definitions(chrono_text_core PUBLIC CHRONO_TEXT_VERSION="${PROJECT_VERSION}")
 target_compile_options(chrono_text_core PRIVATE -Wall -Wextra -Wpedantic)
-target_link_libraries(chrono_text_core PUBLIC Qt6::Widgets Qt6::Svg Qt6::Network Qt6::DBus scintilla_qt lexilla PkgConfig::UCHARDET)
+target_link_libraries(chrono_text_core PUBLIC Qt6::Widgets Qt6::PrintSupport Qt6::Svg Qt6::Network Qt6::DBus scintilla_qt lexilla PkgConfig::UCHARDET)
 # The application icon: its one source is art/chrono-text.svg (G-51)
 # The languages' names and extensions, the reference program's file unchanged (decision 19)
 qt_add_resources(chrono_text_core "languages" PREFIX "/data" BASE data FILES data/langs.xml data/more_langs.xml)
@@ -695,6 +703,11 @@ target_compile_options(test_tab_areas PRIVATE -Wall -Wextra -Wpedantic)
 target_link_libraries(test_tab_areas PRIVATE chrono_text_core Qt6::Test)
 add_test(NAME test_tab_areas COMMAND test_tab_areas)
 set_tests_properties(test_tab_areas PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+add_executable(test_printing tests/test_printing.cpp)
+target_compile_options(test_printing PRIVATE -Wall -Wextra -Wpedantic)
+target_link_libraries(test_printing PRIVATE chrono_text_core Qt6::Test)
+add_test(NAME test_printing COMMAND test_printing)
+set_tests_properties(test_printing PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
 add_executable(test_sessions tests/test_sessions.cpp)
 target_compile_options(test_sessions PRIVATE -Wall -Wextra -Wpedantic)
 target_link_libraries(test_sessions PRIVATE chrono_text_core Qt6::Test)
@@ -846,3 +859,7 @@ target_compile_options(test_save_dialog PRIVATE -Wall -Wextra -Wpedantic)
 target_link_libraries(test_save_dialog PRIVATE chrono_text_core Qt6::Test)
 add_test(NAME test_save_dialog COMMAND test_save_dialog)
 set_tests_properties(test_save_dialog PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_QPA_PLATFORM=offscreen:size=1920x1080")
+
+# No test can reach a print server, so nothing of a test ever comes out of a printer.
+get_property(all_tests DIRECTORY PROPERTY TESTS)
+set_property(TEST ${all_tests} APPEND PROPERTY ENVIRONMENT "CUPS_SERVER=127.0.0.1:1")

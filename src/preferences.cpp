@@ -56,9 +56,10 @@
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// preferences.cpp 0.2.87
+// preferences.cpp 0.2.91
 
 // --- Version history ----------------------------------------------------
+// v0.2.91: Printing works
 // v0.2.87: Toolbar Settings opens the page
 // v0.2.79: Auto-Completion works
 // v0.2.76: Comments, inserting, clipboard, On Selection, Paste Special and Read-Only
@@ -225,7 +226,7 @@ void Preferences::open()
         addFilesPages(*m_window, m_mainWindow, m_settings);
         m_window->addSection(new SearchPage(*m_mainWindow.finder(), m_settings));
         m_window->addSection(new LanguagesPage(m_mainWindow, m_settings));
-        m_window->addSection(new PrintingPage);
+        m_window->addSection(new PrintingPage(*m_mainWindow.printCommands(), m_settings));
         KeyboardCommands &commands = m_mainWindow.keyboardCommands();
         CKeyboardShortcutsSection::addTo(*m_window, commands);
         // A key changed there works in this window at once.

@@ -30,9 +30,10 @@
 #include <ranges>
 
 // --- Version ------------------------------------------------------------
-// chosen_tabs.cpp 0.2.89
+// chosen_tabs.cpp 0.2.91
 
 // --- Version history ----------------------------------------------------
+// v0.2.91: Print is for one tab
 // v0.2.89: Commands for one file only
 // v0.2.84: Initial release
 
@@ -88,6 +89,7 @@ bool ChosenTabs::isUsable(Command command) const
     case Command::OpenInDefaultViewer:
     case Command::Rename:
     case Command::MoveToTrash:
+    case Command::Print:
         return false;  // of which one?
     case Command::ReloadFromDisk:
     case Command::ReadOnlyPermission: {

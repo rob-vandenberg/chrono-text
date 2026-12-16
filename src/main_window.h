@@ -32,6 +32,7 @@ class WorkspacePanel;
 class FunctionListPanel;
 class DiskCommands;
 class SessionCommands;
+class PrintCommands;
 class Toolbar;
 class DockPanel;
 class MenuBarView;
@@ -60,9 +61,10 @@ class DocumentCommands;
 }
 
 // --- Version ------------------------------------------------------------
-// main_window.h 0.2.90
+// main_window.h 0.2.91
 
 // --- Version history ----------------------------------------------------
+// v0.2.91: Printing
 // v0.2.90: Sessions
 // v0.2.89: Commands for the file on disk
 // v0.2.88: The menu bar can be hidden; panels open again
@@ -151,6 +153,7 @@ public:
     std::vector<chrono_text::DockPanel *> reopeningPanels() const;
     chrono_text::DiskCommands *diskCommands() const { return m_disk; }
     chrono_text::SessionCommands *sessionCommands() const { return m_sessions; }
+    chrono_text::PrintCommands *printCommands() const { return m_printing; }
     chrono_text::Toolbar *toolbar() const { return m_toolbar; }
     chrono_text::ResultsPanel *resultsPanel() const { return m_results; }
     chrono_text::IncrementalSearch *incrementalSearch() const { return m_incremental; }
@@ -257,6 +260,7 @@ private:
     chrono_text::Toolbar *m_toolbar = nullptr;
     chrono_text::DiskCommands *m_disk = nullptr;
     chrono_text::SessionCommands *m_sessions = nullptr;
+    chrono_text::PrintCommands *m_printing = nullptr;
     chrono_text::MenuBarView *m_menuBarView = nullptr;
     chrono_text::TabButtons *m_tabButtons = nullptr;
     bool m_hasPainted = false;

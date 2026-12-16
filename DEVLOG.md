@@ -449,3 +449,7 @@ The File menu, first part: a file in the file manager, a terminal or its default
 ## 0.2.90 (16 December 2026)
 
 Sessions: Load Session, Save Session, the extension for session files, and Restore Previous Session, which also works when the files of last time aren't reopened at the start. No tab that is open changes by any of them.
+
+## 0.2.91 (16 December 2026)
+
+Printing: Print..., Print Now and the settings of Printing. The pages are laid out row by row from only what the next rows need: 10 MB of source code takes 23 seconds to a PDF file, 10 MB in one line 7 seconds, without more memory and without a frozen window. The packages now need the library of the print system.

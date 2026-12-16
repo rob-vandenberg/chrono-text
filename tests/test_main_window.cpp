@@ -16,9 +16,10 @@
 #include <QtTest>
 
 // --- Version ------------------------------------------------------------
-// test_main_window.cpp 0.2.90
+// test_main_window.cpp 0.2.91
 
 // --- Version history ----------------------------------------------------
+// v0.2.91: Print works
 // v0.2.90: Load Session works
 // v0.2.89: Rename works
 // v0.2.86: Function List
@@ -394,7 +395,7 @@ void TestMainWindow::onlyTheWorkingItemsAreEnabled()
                                    "8",
                                    "Function Completion", "Word Completion", "Function Parameters Hint",
                                    "Function Parameters Previous Hint", "Function Parameters Next Hint", "Path Completion",
-                                   "Character &Panel", "Clipboard &History", "&Rename...", "Load Sess&ion...",
+                                   "Character &Panel", "Clipboard &History", "&Rename...", "Load Sess&ion...", "&Print...", "Print No&w",
                                    "Custom Text...", QString(QChar(0x26a0)), QString(QChar(0x2014)), "%date%"};
     // Every item of the Encoding menu works, and every language of the Language menu.
     QSet<QString> encodingItems;

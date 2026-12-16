@@ -6,9 +6,10 @@
 # Copyright (C) 2026 Rob Vandenberg
 #
 # --- Version ------------------------------------------------------------
-# build_in_container.sh 0.1.50
+# build_in_container.sh 0.2.91
 #
 # --- Version history ----------------------------------------------------
+# v0.2.91: Qt's plugin that finds the printers
 # v0.1.50: Boost.Regex: its headers and its licence
 # v0.0.18: The data folder with langs.xml, which the program carries inside itself
 # v0.0.6: The fonts, which the program carries inside itself, and their licence beside it
@@ -68,6 +69,7 @@ copy_plugins platformthemes 'libqxdgdesktopportal.so'
 copy_plugins xcbglintegrations '*.so'
 copy_plugins imageformats 'libqsvg.so'
 copy_plugins iconengines 'libqsvgicon.so'
+copy_plugins printsupport 'libcupsprintersupport.so'
 for kind in "$QT"/plugins/wayland-*; do
     copy_plugins "$(basename "$kind")" '*.so'
 done

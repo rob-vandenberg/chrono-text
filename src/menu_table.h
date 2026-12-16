@@ -3,9 +3,10 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// menu_table.h 0.2.90
+// menu_table.h 0.2.91
 
 // --- Version history ----------------------------------------------------
+// v0.2.91: Printing
 // v0.2.90: Sessions
 // v0.2.89: File: where the file is, Rename and Move to Trash
 // v0.2.87: The folder of a file in Folder as Workspace
@@ -203,6 +204,8 @@ enum class Command {
     LoadSession,
     SaveSession,
     RestorePreviousSession,
+    Print,
+    PrintNow,
     FunctionCompletion,
     WordCompletion,
     ParametersHint,

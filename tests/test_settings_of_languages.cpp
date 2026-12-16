@@ -63,9 +63,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_settings_of_languages.cpp 0.1.65
+// test_settings_of_languages.cpp 0.2.91
 
 // --- Version history ----------------------------------------------------
+// v0.2.91: Printing works
 // v0.1.65: Markdown, Dart, Zig and F#
 // v0.1.64: An extension with a dot inside
 // v0.1.63: The user's own keywords and extensions
@@ -85,7 +86,7 @@ private slots:
     void cleanup();
 
     void thePagesStandAfterSearch();
-    void allOfPrintingIsGrey();
+    void allOfPrintingWorks();
     void aLanguageSwitchedOffLeavesTheMenuOnly();
     void aLetterWithoutLanguagesDisappears();
     void oneListWithoutLetters();
@@ -218,14 +219,14 @@ void TestSettingsOfLanguages::thePagesStandAfterSearch()
     QVERIFY(languages->backslashBox()->isChecked());
 }
 
-void TestSettingsOfLanguages::allOfPrintingIsGrey()
+void TestSettingsOfLanguages::allOfPrintingWorks()
 {
     m_preferences->open();
     const CSettingsSection *printing = m_preferences->window()->section(25);
-    QVERIFY(!printing->canRestoreDefaults());
+    QVERIFY(printing->canRestoreDefaults());
     for (const QWidget *control : printing->findChildren<QWidget *>()) {
         if (control->focusPolicy() != Qt::NoFocus && control->window() == m_preferences->window())  // not the open list of a dropdown
-            QVERIFY(!control->isEnabledTo(printing));
+            QVERIFY(control->isEnabledTo(printing));
     }
     QStringList headings;
     for (int group = 0; group < printing->groupCount(); ++group)

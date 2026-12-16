@@ -689,7 +689,7 @@ Open it?</source>
 <context>
     <name>MainWindow</name>
     <message>
-        <location filename="../src/main_window.cpp" line="+869"/>
+        <location filename="../src/main_window.cpp" line="+874"/>
         <source>Line %1 has no number. Nothing was sorted.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1661,7 +1661,7 @@ Open it?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/menus/file_menu.cpp" line="+18"/>
+        <location filename="../src/menus/file_menu.cpp" line="+19"/>
         <source>&amp;File</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3525,7 +3525,7 @@ Open it?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/settings_pages/printing_page.cpp" line="+38"/>
+        <location filename="../src/settings_pages/printing_page.cpp" line="+54"/>
         <source>Colors</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3797,7 +3797,7 @@ Open it?</source>
     </message>
     <message>
         <location line="+1"/>
-        <location filename="../src/settings_pages/printing_page.cpp" line="+30"/>
+        <location filename="../src/settings_pages/printing_page.cpp" line="+49"/>
         <location filename="../src/theme_editor/theme_page.cpp" line="+134"/>
         <source>Size:</source>
         <translation type="unfinished"></translation>
@@ -3826,7 +3826,7 @@ Open it?</source>
     </message>
     <message>
         <location filename="../src/settings_pages/margins_page.cpp" line="-24"/>
-        <location filename="../src/settings_pages/printing_page.cpp" line="-27"/>
+        <location filename="../src/settings_pages/printing_page.cpp" line="-46"/>
         <source>Margins</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3949,14 +3949,14 @@ Open it?</source>
     <message>
         <location line="+2"/>
         <location filename="../src/settings_pages/printing_page.cpp" line="+1"/>
-        <location line="+23"/>
+        <location line="+38"/>
         <source>Left:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+1"/>
-        <location filename="../src/settings_pages/printing_page.cpp" line="-23"/>
-        <location line="+23"/>
+        <location filename="../src/settings_pages/printing_page.cpp" line="-38"/>
+        <location line="+38"/>
         <source>Right:</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4996,12 +4996,12 @@ Open it?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/settings_pages/printing_page.cpp" line="-33"/>
+        <location filename="../src/settings_pages/printing_page.cpp" line="-50"/>
         <source>Printing</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+5"/>
         <source>Pages</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5046,12 +5046,17 @@ Open it?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+2"/>
         <source>mm</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+1"/>
+        <source>0 is the margin of the printer.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
         <source>Header</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5111,24 +5116,24 @@ Open it?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+10"/>
+        <location line="+25"/>
         <source>Middle:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="+5"/>
         <location filename="../src/theme_editor/theme_page.cpp" line="-1"/>
         <source>Font:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+2"/>
         <location filename="../src/theme_editor/theme_page.cpp" line="+1"/>
         <source>points</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+2"/>
         <location filename="../src/theme_editor/theme_page.cpp" line="+1"/>
         <location line="+64"/>
         <source>Bold</source>
@@ -5807,7 +5812,7 @@ Open it?</source>
 <context>
     <name>TabMenu</name>
     <message>
-        <location filename="../src/tabs/tab_menu.cpp" line="+53"/>
+        <location filename="../src/tabs/tab_menu.cpp" line="+54"/>
         <source>&amp;Close</source>
         <translation type="unfinished"></translation>
     </message>
@@ -10311,12 +10316,7 @@ Open it?</source>
 <context>
     <name>Toolbar</name>
     <message>
-        <location filename="../src/toolbar/toolbar.cpp" line="+62"/>
-        <source>Print</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location line="+15"/>
+        <location filename="../src/toolbar/toolbar.cpp" line="+78"/>
         <source>Define your language</source>
         <translation type="unfinished"></translation>
     </message>
@@ -12213,7 +12213,7 @@ Keep this file in editor?</source>
 <context>
     <name>chrono_text::Preferences</name>
     <message>
-        <location filename="../src/preferences.cpp" line="+153"/>
+        <location filename="../src/preferences.cpp" line="+154"/>
         <source>Imported settings</source>
         <translation type="unfinished"></translation>
     </message>
@@ -12242,6 +12242,60 @@ Keep this file in editor?</source>
     <message>
         <location line="+189"/>
         <source>Every setting will be deleted, your keyboard shortcuts, custom texts, own keywords and extensions, and your changes to the themes that come with the program included. Your files, unsaved texts and your own themes are kept. A factory reset cannot be undone.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>chrono_text::PrintCommands</name>
+    <message>
+        <location filename="../src/printing/print_commands.cpp" line="+139"/>
+        <location line="+92"/>
+        <source>Print</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="-83"/>
+        <source>&quot;%1&quot; is empty: there is nothing to print.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+37"/>
+        <source>This computer has no default printer.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+28"/>
+        <source>The margins leave no room for the text. You can change them in Settings › Printing.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+11"/>
+        <source>&quot;%1&quot; can&apos;t be written.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>Printing &quot;%1&quot;...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Cancel</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+29"/>
+        <source>&quot;%1&quot; can&apos;t be printed.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>&quot;%1&quot; can&apos;t be written. Perhaps the disk is full.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>The text has no such page: it has %1.</source>
         <translation type="unfinished"></translation>
     </message>
 </context>

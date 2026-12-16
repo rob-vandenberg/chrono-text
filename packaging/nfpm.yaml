@@ -4,9 +4,10 @@
 # Copyright (C) 2026 Rob Vandenberg
 #
 # --- Version ------------------------------------------------------------
-# nfpm.yaml 0.0.14
+# nfpm.yaml 0.2.91
 #
 # --- Version history ----------------------------------------------------
+# v0.2.91: The print system, for the list of printers
 # v0.0.14: uchardet, from each system
 # v0.0.4: Initial release
 #
@@ -79,6 +80,7 @@ overrides:
       - libwayland-egl1
       - zlib1g
       - libuchardet0
+      - libcups2 | libcups2t64
   rpm:
     depends:
       - libgssapi_krb5.so.2()(64bit)
@@ -114,3 +116,4 @@ overrides:
       - libwayland-egl.so.1()(64bit)
       - libz.so.1()(64bit)
       - libuchardet.so.0()(64bit)
+      - libcups.so.2()(64bit)

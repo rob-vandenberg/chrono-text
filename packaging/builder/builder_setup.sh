@@ -6,9 +6,10 @@
 # Copyright (C) 2026 Rob Vandenberg
 #
 # --- Version ------------------------------------------------------------
-# builder_setup.sh 0.0.14
+# builder_setup.sh 0.2.91
 #
 # --- Version history ----------------------------------------------------
+# v0.2.91: Qt's PrintSupport is checked too, and the print system's library
 # v0.0.14: uchardet's headers, for recognising a file's character set
 # v0.0.7: Qt's Network, which the single instance needs, is checked too
 # v0.0.4: Initial release
@@ -36,7 +37,8 @@ apt-get install -y --no-install-recommends \
     libfontconfig1 libfreetype6 libdbus-1-3 libglib2.0-0 libgssapi-krb5-2 \
     libx11-6 libx11-xcb1 libxkbcommon-x11-0 libxcb1 libxcb-cursor0 libxcb-icccm4 libxcb-image0 libxcb-keysyms1 \
     libxcb-randr0 libxcb-render0 libxcb-render-util0 libxcb-shape0 libxcb-shm0 libxcb-sync1 libxcb-xfixes0 \
-    libxcb-xinput0 libxcb-xkb1 libxcb-util1 libwayland-client0 libwayland-cursor0 libwayland-egl1
+    libxcb-xinput0 libxcb-xkb1 libxcb-util1 libwayland-client0 libwayland-cursor0 libwayland-egl1 \
+    libcups2
 update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-12 100
 update-alternatives --install /usr/bin/g++ g++ /usr/bin/g++-12 100
 update-alternatives --install /usr/bin/cc cc /usr/bin/gcc-12 100
@@ -51,7 +53,7 @@ export PATH="/opt/tools/bin:$PATH"
 # 3. Qt; its base brings Qt's own SVG and Wayland, and qt5compat brings what Scintilla needs.
 aqt install-qt linux desktop "$QT_VERSION" linux_gcc_64 --outputdir /opt/qt --modules qt5compat
 QT="/opt/qt/$QT_VERSION/gcc_64"
-for library in Core Gui Widgets Svg Network Core5Compat; do
+for library in Core Gui Widgets PrintSupport Svg Network Core5Compat; do
     test -f "$QT/lib/libQt6$library.so.6" || { echo "Qt's $library is missing from the install." >&2; exit 1; }
 done
 

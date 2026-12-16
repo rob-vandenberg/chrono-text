@@ -55,9 +55,10 @@
 #include <set>
 
 // --- Version ------------------------------------------------------------
-// test_toolbar.cpp 0.2.87
+// test_toolbar.cpp 0.2.91
 
 // --- Version history ----------------------------------------------------
+// v0.2.91: Print works
 // v0.2.87: Initial release
 
 using namespace chrono_text;
@@ -170,7 +171,7 @@ void TestToolbar::itsButtons()
     QCOMPARE(button("zoom-out")->name(), QString("Zoom Out"));
     QCOMPARE(button("monitoring")->toolTip(), QString("Monitoring"));
     QCOMPARE(button("folder-as-workspace")->toolTip(), QString("Folder as Workspace"));
-    for (const char *later : {"print", "define-language", "start-recording", "stop-recording", "playback", "playback-multiple", "save-macro"})
+    for (const char *later : {"define-language", "start-recording", "stop-recording", "playback", "playback-multiple", "save-macro"})
         QVERIFY(!button(later)->isEnabled());
     QCOMPARE(button("playback-multiple")->toolTip(), QString("Run a Macro Multiple Times"));
     // The menus have no icons because of it.

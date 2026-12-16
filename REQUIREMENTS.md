@@ -561,7 +561,9 @@ to 4), and the owner's decisions.
          Where a language makes no difference between capitals and small letters, neither do the own keywords. A language whose keywords can't be added to has no such fields.
       3. They are settings of the program: they count with every theme, beside those in the theme file. Restore Defaults empties them for all languages, after a question that says so
          when there are any. The search of Settings finds the page by the names of the fields.
-16. Printing, after Languages: grey as a whole. Pages, Colors, Margins, Header, Footer and the variables for these two.
+16. Printing, after Languages: see Printing for what they do.
+      1. Pages: Print line numbers (on), A form feed starts a new page (off). Colors: As on screen, Inverted, Black on white, No background color (the one at first). Margins: Left, Top, Right and Bottom in mm (0).
+      2. Header and Footer, each: Left, Middle and Right (empty), Font (Noto Sans Mono), Size (9 points), Bold and Italic. Insert puts the chosen variable in the field of the two that had the keyboard last, at the caret.
 17. "Import..." and "Export..." stand below the list of sections on every page, together as wide as the list, and work on all settings of the program. They are in
    the shared code, which needs of a program only its name and the data that has no page.
    1. Export writes one JSON file with every setting as the window shows it now, saved or not: those of every section, the keyboard shortcuts, the custom texts, own keywords
@@ -873,6 +875,15 @@ to 4), and the owner's decisions.
 5. An unsaved text that was kept for a file that is open again comes in a tab of its own, without a file, named as "notes (previous).txt".
 6. Leaving the program without any file or unsaved text keeps the session of before. With Reopen the files of last time off, the files that were open when the program was left are kept, and no unsaved text, because leaving has asked about it.
 
+### Printing (the File menu; description 21, version 19)
+
+1. Print... (Ctrl+P, also in the menu of a tab and on the toolbar) opens the print window, with every printer of the computer and Print to File (PDF), and with Selection when there is one. Print Now prints at once on the default printer: the selection, or else the whole text. Without a default printer a sentence says so, and so it does for an empty text.
+2. On paper: the text in the fonts and sizes of the theme, whatever the zoom on the screen, wrapped at the edge of the page, with the colors of its language. Folded and hidden lines are printed too. Of several selected parts each one starts on a new line. Line numbers are those of the text; a line that goes on at the next row has one number.
+3. Colors: As on screen, with the background of the theme behind the text (the margins, the header and the footer stay white); Inverted, light for dark; Black on white; No background color: the colors of the theme on white, and of a dark theme made dark enough to read.
+4. Margins go before those of the print window; 0 is that of the printer, and none is smaller than the printer can. Margins that leave no room for text give a sentence.
+5. The header and the footer stand on every page when one of their three texts has something in it, with a line under the header and above the footer. Variables: $(FULL_CURRENT_PATH), $(FILE_NAME), $(CURRENT_DIRECTORY), $(CURRENT_PRINTING_PAGE), $(SHORT_DATE), $(LONG_DATE) and $(TIME); dates and the time follow Localization. A text that would run into another one is cut in the middle, as far as needed.
+6. After half a second a progress shows, with Cancel. The window keeps reacting, and a long text, also one of a single line, takes no more memory. A PDF file takes the place of the one that was there, with its rights, only when it is complete: after Cancel, or on a full disk, the old one stays. After Cancel nothing at all comes out of a printer.
+
 ### Function List (the View menu; description 20, version 16)
 
 1. A panel, at the right side at first. At the top a search field and the buttons Sort, Reload and Preferences (one tick: Sort functions (A to Z) by default, off). Below it a tree: the file, under it the classes with their functions, then the functions without a class, as in the text or, with Sort, A to Z.
@@ -886,7 +897,7 @@ to 4), and the owner's decisions.
 ### The toolbar (description 20, version 17)
 
 1. A toolbar under the menu bar, shown at first, with a line between its groups: New, Open, Save, Save All, Close, Close All, Print | Cut, Copy, Paste | Undo, Redo | Find, Replace | Zoom In, Zoom Out | Synchronize Vertical Scrolling, Synchronize Horizontal Scrolling | Word wrap, Show All Characters, Show Indent Guide | Define your language, Document Map, Document List, Function List, Folder as Workspace | Monitoring | Start Recording, Stop Recording, Playback, Run a Macro Multiple Times, Save Current Recorded Macro.
-2. A button is its menu item: grey and pressed as it is, with its name and its first key in the hint. What isn't built yet is grey: Print, Define your language and the macros.
+2. A button is its menu item: grey and pressed as it is, with its name and its first key in the hint. What isn't built yet is grey: Define your language and the macros.
 3. A button never takes the keyboard: after a click typing goes on in the text, also when the click opened a panel.
 4. In a narrow window the buttons without room, from the end, are in the menu of a button at the right end, with their names. The toolbar never makes the window wider.
 5. A right click on it has "Show the toolbar", which is kept at once, and "Toolbar Settings...", which opens Window › Toolbar and menus.

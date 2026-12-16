@@ -26,9 +26,10 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// tab_menu.cpp 0.2.89
+// tab_menu.cpp 0.2.91
 
 // --- Version history ----------------------------------------------------
+// v0.2.91: Print
 // v0.2.89: File Manager, Terminal, Default Viewer, Rename and Move to Trash
 // v0.2.84: The same menu for several tabs
 // v0.2.83: Two texts side by side
@@ -68,7 +69,7 @@ const std::vector<Line> &lines()
         {0, Kind::Item, QT_TRANSLATE_NOOP("TabMenu", "Re&name..."), Command::Rename},
         {0, Kind::Item, QT_TRANSLATE_NOOP("TabMenu", "Move to &Trash"), Command::MoveToTrash},
         {0, Kind::Item, QT_TRANSLATE_NOOP("TabMenu", "R&eload"), Command::ReloadFromDisk},
-        {0, Kind::Item, QT_TRANSLATE_NOOP("TabMenu", "P&rint...")},
+        {0, Kind::Item, QT_TRANSLATE_NOOP("TabMenu", "P&rint..."), Command::Print},
         {0, Kind::Separator},
         {0, Kind::Item, QT_TRANSLATE_NOOP("TabMenu", "Read-Onl&y"), Command::ReadOnlyCurrent},
         {0, Kind::Item, QT_TRANSLATE_NOOP("TabMenu", "Read-Only Permiss&ion"), Command::ReadOnlyPermission},

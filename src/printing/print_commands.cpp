@@ -1,0 +1,264 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+//
+// Chrono Text, a text editor for Linux.
+// Copyright (C) 2026 Rob Vandenberg <RobVandenberg64@gmail.com>
+//
+// This program is free software: you can redistribute it and/or modify it
+// under the terms of the GNU Affero General Public License version 3 as
+// published by the Free Software Foundation.
+//
+// This program is distributed in the hope that it will be useful, but
+// WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU Affero
+// General Public License for more details.
+//
+// You should have received a copy of the GNU Affero General Public License
+// along with this program. If not, see <https://www.gnu.org/licenses/>.
+
+#include "printing/print_commands.h"
+
+#include "documents/document.h"
+#include "documents/document_tabs.h"
+#include "documents/file_commands.h"
+#include "documents/questions.h"
+
+#include <ScintillaEditBase.h>
+#include <Scintilla.h>
+
+#include <QDir>
+#include <QFile>
+#include <QFileInfo>
+#include <QLineEdit>
+#include <QPageLayout>
+#include <QPrintDialog>
+#include <QPrintEngine>
+#include <QPrinter>
+#include <QPrinterInfo>
+#include <QProgressDialog>
+#include <QRandomGenerator>
+
+#include <algorithm>
+#include <cerrno>
+#include <cstdio>
+
+#include <fcntl.h>
+#include <sys/stat.h>
+#include <unistd.h>
+
+// --- Version ------------------------------------------------------------
+// print_commands.cpp 0.2.91
+
+// --- Version history ----------------------------------------------------
+// v0.2.91: Initial release
+
+namespace chrono_text {
+
+namespace {
+
+bool askPrinter(QWidget *parent, QPrinter &printer, bool hasSelection)
+{
+    QPrintDialog dialog(&printer, parent);
+    dialog.setOption(QAbstractPrintDialog::PrintSelection, hasSelection);
+    dialog.setOption(QAbstractPrintDialog::PrintCurrentPage, false);
+    // For a file it gives a name only on X11, elsewhere only a folder.
+    if (auto *file = dialog.findChild<QLineEdit *>(QStringLiteral("filename")); file != nullptr && file->text().endsWith(QLatin1Char('/'))) {
+        const QFileInfo name(printer.docName());
+        QString base = name.completeBaseName().isEmpty() ? name.fileName() : name.completeBaseName();
+        file->setText(file->text() + base.replace(QLatin1Char('/'), QLatin1Char('_')) + QStringLiteral(".pdf"));
+    }
+    return dialog.exec() == QDialog::Accepted;
+}
+
+std::unique_ptr<QPrinter> usualPrinter()
+{
+    const QPrinterInfo info = QPrinterInfo::defaultPrinter();
+    return info.isNull() ? nullptr : std::make_unique<QPrinter>(info, QPrinter::HighResolution);
+}
+
+// Whether the print system leaves out the pages that weren't asked: then all of them have to go there, or the wrong ones are left out.
+bool isServerChoosingPages(const QPrinter &printer)
+{
+    constexpr int systemOptions = 0xfe00;  // the options for the print system, names and values by turns
+    const QStringList options = printer.printEngine()->property(static_cast<QPrintEngine::PrintEnginePropertyKey>(systemOptions)).toStringList();
+    return options.contains(QLatin1String("page-ranges"));
+}
+
+// Makes an empty file with a name of its own in the folder of `path`; empty when that isn't possible. It has the rights of the file that is
+// there, or else those of every new file of this user.
+QString newFileBeside(const QString &path)
+{
+    const QFileInfo old(path);
+    constexpr mode_t usual = 0666;  // less what the user doesn't want
+    constexpr int tries = 100;
+    for (int number = 0; number < tries; ++number) {
+        const QString name = old.dir().filePath(QStringLiteral(".chrono-text-%1.pdf").arg(QRandomGenerator::global()->generate()));
+        const int file = ::open(QFile::encodeName(name).constData(), O_WRONLY | O_CREAT | O_EXCL | O_CLOEXEC, usual);
+        if (file >= 0) {
+            ::close(file);
+            if (old.exists())
+                QFile::setPermissions(name, old.permissions());
+            return name;
+        }
+        if (errno != EEXIST)
+            break;
+    }
+    return {};
+}
+
+// Whether a PDF file was written to its end: a full disk isn't told otherwise.
+bool isComplete(const QString &path)
+{
+    QFile file(path);
+    constexpr qint64 tail = 64;
+    return file.open(QIODevice::ReadOnly) && file.size() > 0 && file.seek(std::max<qint64>(0, file.size() - tail)) && file.readAll().contains("%%EOF");
+}
+
+} // namespace
+
+PrintCommands::PrintCommands(const Parts &parts, const PrintSettings &settings)
+    : QObject(parts.window)
+    , m_parts(parts)
+    , m_settings(settings)
+    , m_printers{.ask = askPrinter, .usual = usualPrinter}
+{
+}
+
+bool PrintCommands::run(Command command)
+{
+    if (command != Command::Print && command != Command::PrintNow)
+        return false;
+    if (m_parts.tabs->current() != nullptr && !m_isPrinting)
+        command == Command::Print ? printAsked() : printNow();
+    return true;
+}
+
+void PrintCommands::tell(const QString &text, bool isError) const
+{
+    Question question;
+    question.kind = isError ? Question::Kind::Error : Question::Kind::Information;
+    question.title = tr("Print");
+    question.text = text;
+    m_parts.files->askQuestion(question);
+}
+
+bool PrintCommands::hasText() const
+{
+    if (m_parts.tabs->current()->textArea()->send(SCI_GETLENGTH) > 0)
+        return true;
+    tell(tr("\"%1\" is empty: there is nothing to print.").arg(m_parts.tabs->current()->displayName()), false);
+    return false;
+}
+
+std::vector<TextPrinter::Range> PrintCommands::selection() const
+{
+    ScintillaEditBase *area = m_parts.tabs->current()->textArea();
+    std::vector<TextPrinter::Range> ranges;
+    for (Scintilla::uptr_t index = 0; index < static_cast<Scintilla::uptr_t>(area->send(SCI_GETSELECTIONS)); ++index) {
+        const TextPrinter::Range range{area->send(SCI_GETSELECTIONNSTART, index), area->send(SCI_GETSELECTIONNEND, index)};
+        if (range.first < range.second)
+            ranges.push_back(range);
+    }
+    std::sort(ranges.begin(), ranges.end());
+    return ranges;
+}
+
+void PrintCommands::printAsked()
+{
+    if (!hasText())
+        return;
+    QPrinter printer(QPrinter::HighResolution);
+    printer.setDocName(m_parts.tabs->current()->displayName());
+    std::vector<TextPrinter::Range> selected = selection();
+    if (!m_printers.ask(m_parts.window, printer, !selected.empty()) || m_parts.tabs->current() == nullptr)
+        return;
+    if (printer.printRange() != QPrinter::Selection || selected.empty())
+        selected = {{0, m_parts.tabs->current()->textArea()->send(SCI_GETLENGTH)}};
+    print(printer, std::move(selected));
+}
+
+void PrintCommands::printNow()
+{
+    if (!hasText())
+        return;
+    const std::unique_ptr<QPrinter> printer = m_printers.usual();
+    if (printer == nullptr) {
+        tell(tr("This computer has no default printer."), false);
+        return;
+    }
+    std::vector<TextPrinter::Range> selected = selection();
+    if (selected.empty())
+        selected = {{0, m_parts.tabs->current()->textArea()->send(SCI_GETLENGTH)}};
+    print(*printer, std::move(selected));
+}
+
+void PrintCommands::print(QPrinter &printer, std::vector<TextPrinter::Range> ranges)
+{
+    const Document *document = m_parts.tabs->current();
+    const QString name = document->displayName();
+    printer.setDocName(name);
+    printer.setCreator(QStringLiteral("Chrono Text"));
+    // Those of the settings go before those of the printer and its window; never less than the printer can.
+    QPageLayout layout = printer.pageLayout();
+    layout.setUnits(QPageLayout::Millimeter);
+    const QMarginsF usual = layout.margins();
+    const QMarginsF least = layout.minimumMargins();
+    const auto marginOf = [this](std::size_t side, qreal printers, qreal smallest) {
+        return std::max(m_settings.margins[side] > 0 ? static_cast<qreal>(m_settings.margins[side]) : printers, smallest);
+    };
+    const QMarginsF margins(marginOf(0, usual.left(), least.left()), marginOf(1, usual.top(), least.top()), marginOf(2, usual.right(), least.right()),
+                            marginOf(3, usual.bottom(), least.bottom()));
+    const QSizeF paper = layout.fullRect().size();
+    constexpr qreal leastText = 20;  // millimetres
+    if (paper.width() - margins.left() - margins.right() < leastText || paper.height() - margins.top() - margins.bottom() < leastText) {
+        tell(tr("The margins leave no room for the text. You can change them in Settings › Printing."), true);
+        return;
+    }
+    printer.setPageMargins(margins, QPageLayout::Millimeter);
+
+    // A file is written beside the one that was asked, and takes its place when it is complete.
+    const QString wanted = printer.outputFileName();
+    QString written;
+    if (!wanted.isEmpty()) {
+        written = newFileBeside(wanted);
+        if (written.isEmpty()) {
+            tell(tr("\"%1\" can't be written.").arg(wanted), true);
+            return;
+        }
+        printer.setOutputFileName(written);
+    }
+
+    QProgressDialog progress(tr("Printing \"%1\"...").arg(name), tr("Cancel"), 0, TextPrinter::all, m_parts.window);
+    progress.setWindowTitle(tr("Print"));
+    progress.setWindowModality(Qt::ApplicationModal);
+    constexpr int delay = 500;  // milliseconds
+    progress.setMinimumDuration(delay);
+    progress.setAutoClose(false);
+    progress.setAutoReset(false);
+    const QPageRanges pages = printer.printRange() == QPrinter::PageRange && !isServerChoosingPages(printer) ? printer.pageRanges() : QPageRanges();
+    TextPrinter text({.area = document->textArea(),
+                      .ranges = std::move(ranges),
+                      .settings = m_settings,
+                      .variables = {.path = document->isNew() ? name : document->path(), .moment = QDateTime::currentDateTime(), .localization = m_localization},
+                      .pages = pages},
+                     [&progress](int done) {
+                         progress.setValue(done);
+                         return !progress.wasCanceled();
+                     });
+    m_isPrinting = true;
+    TextPrinter::Result result = text.print(printer);
+    m_isPrinting = false;
+    progress.close();
+    if (!written.isEmpty()) {
+        const bool isPdf = printer.outputFormat() == QPrinter::PdfFormat;
+        if (result == TextPrinter::Result::Printed && ((isPdf && !isComplete(written)) || std::rename(QFile::encodeName(written).constData(), QFile::encodeName(wanted).constData()) != 0))
+            result = TextPrinter::Result::Failed;
+        if (result != TextPrinter::Result::Printed)
+            QFile::remove(written);
+    }
+    if (result == TextPrinter::Result::Failed)
+        tell(wanted.isEmpty() ? tr("\"%1\" can't be printed.").arg(name) : tr("\"%1\" can't be written. Perhaps the disk is full.").arg(wanted), true);
+    else if (result == TextPrinter::Result::NoSuchPage)
+        tell(tr("The text has no such page: it has %1.").arg(text.pageCount()), false);
+}
+
+} // namespace chrono_text

@@ -31,9 +31,10 @@
 #include <QMenu>
 
 // --- Version ------------------------------------------------------------
-// toolbar.cpp 0.2.87
+// toolbar.cpp 0.2.91
 
 // --- Version history ----------------------------------------------------
+// v0.2.91: Print
 // v0.2.87: Initial release
 
 namespace chrono_text {
@@ -59,7 +60,7 @@ const std::vector<Definition> &definitions()
         {"save-all", Command::SaveAll},
         {"close", Command::Close},
         {"close-all", Command::CloseAll},
-        {"print", Command::None, QT_TRANSLATE_NOOP("Toolbar", "Print")},
+        {"print", Command::Print},
         {"cut", Command::Cut, nullptr, true},
         {"copy", Command::Copy},
         {"paste", Command::Paste},

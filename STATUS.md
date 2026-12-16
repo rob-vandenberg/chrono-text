@@ -1,8 +1,8 @@
 # Status of Chrono Text
 
-Version 0.2.90: the window holds documents in tabs, each with a text area that has the reference program's default
+Version 0.2.91: the window holds documents in tabs, each with a text area that has the reference program's default
 keys. New, Open, the saves and the closes of the File menu work, with their questions; the title shows the file's
-full path. The File menu shows a file in the file manager, in a terminal or in its default program, renames it and moves it to the trash. It saves and loads sessions, and Restore Previous Session brings back the tabs of last time. It keeps the recent files list, files changed or deleted by another program are noticed, and
+full path. The File menu shows a file in the file manager, in a terminal or in its default program, renames it and moves it to the trash. It prints, also to PDF, with line numbers, a header and a footer. It saves and loads sessions, and Restore Previous Session brings back the tabs of last time. It keeps the recent files list, files changed or deleted by another program are noticed, and
 files given at start (or to a second start) open in tabs. Exit keeps every tab, unsaved changes included, for the
 next start. Files are read and saved in their own encoding, which the Encoding menu shows and changes. Each tab has a language,
 recognised from the file or chosen in the Language menu and coloured by the theme. The status bar shows the
@@ -28,6 +28,6 @@ The menu Help holds About (F1), which opens the shared About box.
 Alt goes from the text to the menu bar and back, and shows the underlined letters of the menus only then.
 Ctrl+Alt++, Ctrl+Alt+- and Ctrl+Alt+0 change the UI scaling. Settings › Preferences... opens the Settings window, with
 the General section (language, theme, UI scaling and factory reset), the Localization section (which the numbers in
-the status bar follow), the sections Text area, Editing, Window, Files, Search, Languages and Printing (grey until the program prints), and the Keyboard shortcuts section, divided over
+the status bar follow), the sections Text area, Editing, Window, Files, Search, Languages and Printing, and the Keyboard shortcuts section, divided over
 sub-sections by menu. Its search field finds settings, commands and keys, and the whole window works with the keyboard
 alone. Import... and Export... there bring all settings, own themes included, to another computer or back after a factory reset. Menus and dropdown lists open inside their window when they fit there.
