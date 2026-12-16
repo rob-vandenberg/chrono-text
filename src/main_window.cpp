@@ -22,6 +22,7 @@
 #include "license_file.h"
 #include "menu_bar_keys.h"
 #include "menu_bar_view.h"
+#include "marks/mark_commands.h"
 #include "menu_builder.h"
 #include "scale_keys.h"
 #include "settings/program_scale.h"
@@ -92,9 +93,10 @@
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// main_window.cpp 0.2.92
+// main_window.cpp 0.2.94
 
 // --- Version history ----------------------------------------------------
+// v0.2.94: Mark
 // v0.2.92: Dropped files, backup in Replace in Files
 // v0.2.91: Printing
 // v0.2.90: Sessions and Restore Previous Session
@@ -238,7 +240,7 @@ MainWindow::MainWindow(QSettings *settings, const QString &backupFolder, QWidget
     };
     m_finder = new chrono_text::Finder(m_tabs, m_styler, m_settings, showResult,
                                        {actionFor(Command::Find), actionFor(Command::FindNext), actionFor(Command::FindPrevious), actionFor(Command::Replace),
-                                        actionFor(Command::FindInFiles)}, this);
+                                        actionFor(Command::FindInFiles), actionFor(Command::Mark)}, this);
     m_finder->setLocalization(m_localization);
     m_results = new chrono_text::ResultsPanel(m_tabs, m_files, m_styler, m_settings, showResult, this);
     m_finder->setResultsPanel(m_results);
@@ -251,6 +253,8 @@ MainWindow::MainWindow(QSettings *settings, const QString &backupFolder, QWidget
     showUsable();
     m_highlights = new chrono_text::TextHighlights(m_tabs, m_styler, chrono_text::keptHighlightRules(m_settings),
                                                    [this] { return m_finder->options(); }, showResult, this);
+    m_marks = new chrono_text::MarkCommands({.tabs = m_tabs, .styler = m_styler, .rules = [this] { return m_highlights->rules(); }, .showResult = showResult}, m_actions, this);
+    m_finder->setMarkColors([this] { return m_marks->palette(); });
     m_incremental = new chrono_text::IncrementalSearch(m_tabs, m_styler, m_settings, column, actionFor(Command::FindNext), actionFor(Command::FindPrevious), this);
     m_incremental->setLocalization(m_localization);
     m_languageMenu = new chrono_text::LanguageMenu(menuBar(), m_tabs);
@@ -727,6 +731,9 @@ void MainWindow::run(Command command)
     case Command::Replace:
         m_finder->open(chrono_text::FindWindow::Tab::Replace);
         return;
+    case Command::Mark:
+        m_finder->open(chrono_text::FindWindow::Tab::Mark);
+        return;
     case Command::FindInFiles:
         m_finder->open(chrono_text::FindWindow::Tab::Files);
         return;
@@ -872,7 +879,7 @@ void MainWindow::run(Command command)
         m_files->reloadFromDisk(m_tabs->current());
         return;
     default:
-        if (m_tabCommands->run(command) || m_areaCommands->run(command) || m_modes->run(command) || m_fileView->run(command) || m_disk->run(command) || m_sessions->run(command) || m_printing->run(command) || m_view->run(command) || m_completion->run(command) || m_documentCommands->run(command))
+        if (m_marks->run(command) || m_tabCommands->run(command) || m_areaCommands->run(command) || m_modes->run(command) || m_fileView->run(command) || m_disk->run(command) || m_sessions->run(command) || m_printing->run(command) || m_view->run(command) || m_completion->run(command) || m_documentCommands->run(command))
             return;
         if (const std::optional<std::ptrdiff_t> line = chrono_text::runEditCommand(textArea(), command)) {
             constexpr int moment = 8000;  // milliseconds

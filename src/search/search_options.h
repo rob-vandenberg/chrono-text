@@ -22,9 +22,10 @@
 class QSettings;
 
 // --- Version ------------------------------------------------------------
-// search_options.h 0.2.73
+// search_options.h 0.2.94
 
 // --- Version history ----------------------------------------------------
+// v0.2.94: Mark
 // v0.2.73: Find in Files
 // v0.1.66: Import and Export
 // v0.1.57: Backward with a regular expression, when Settings allows it
@@ -52,6 +53,9 @@ struct SearchOptions {
     QString folder;
     bool isInSubFolders = true;
     bool isInHiddenFolders = false;
+    // Of Mark.
+    bool hasBookmarks = false;  // the lines with a match get one
+    bool purgesMarks = false;   // the marks of before go first
     bool mayGoBackWithExpression = false;  // from Settings, not a choice of the window
     // With a regular expression this one counts only when Settings allows it,
     bool searchesBackward() const { return isBackward && (mode != SearchMode::RegularExpression || mayGoBackWithExpression); }

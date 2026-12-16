@@ -36,9 +36,10 @@ class QTabBar;
 class QToolButton;
 
 // --- Version ------------------------------------------------------------
-// find_window.h 0.2.74
+// find_window.h 0.2.94
 
 // --- Version history ----------------------------------------------------
+// v0.2.94: Mark
 // v0.2.74: Replace in Files
 // v0.2.73: Find in Files
 // v0.2.72: The list of search results
@@ -53,14 +54,14 @@ namespace chrono_text {
 
 class HistoryField;
 
-// The window of Find, Replace and Find in Files, with a tab for each. It stays open beside the text; it only asks for what
+// The window of Find, Replace, Find in Files and Mark, with a tab for each. It stays open beside the text; it only asks for what
 // the user chose, the searching is the Finder's. Its height is that of the tab, its width is the user's.
 class FindWindow : public QDialog
 {
     Q_OBJECT
 
 public:
-    enum class Tab { Find, Replace, Files };
+    enum class Tab { Find, Replace, Files, Mark };
 
     FindWindow(const SearchOptions &options, const WindowTransparency &transparency, QWidget *parent = nullptr);
 
@@ -121,6 +122,9 @@ signals:
     void replaceInAllAsked();
     void findInFilesAsked();
     void replaceInFilesAsked();
+    void markAllAsked();
+    void clearMarksAsked();
+    void copyMarksAsked();
     // Hidden by Esc, Close or its title bar.
     void closed();
 
@@ -135,6 +139,7 @@ private:
     void addSwapButton(QGridLayout *grid);
     void addFileFields(QGridLayout *grid);
     void addFileButtons(QGridLayout *grid);
+    void addMarkButtons(QGridLayout *grid);
     void chooseFolder();
     QList<HistoryField *> fields() const { return {m_text, m_replacement, m_filters, m_folder}; }
     QWidget *optionBoxes();
@@ -160,6 +165,8 @@ private:
     QString m_folderOfFile;
     QGridLayout *m_grid = nullptr;
     QWidget *m_options = nullptr;
+    QCheckBox *m_hasBookmarks;
+    QCheckBox *m_purges;
     QCheckBox *m_inSelection;
     QCheckBox *m_backward;
     QCheckBox *m_wholeWord;
@@ -178,10 +185,12 @@ private:
     QPushButton *m_replaceAll;
     QPushButton *m_findInFiles;
     QPushButton *m_replaceInFiles;
+    QPushButton *m_markAll;
     QList<QWidget *> m_ofFind;     // on that tab only
     QList<QWidget *> m_ofReplace;
     QList<QWidget *> m_ofFiles;
-    QList<QWidget *> m_ofText;     // of the two tabs that search the open text
+    QList<QWidget *> m_ofMark;
+    QList<QWidget *> m_ofText;     // of the three tabs that search the open text
     ResultLine *m_result;
     bool m_isTickedHere = false;  // "In selection", by searchInSelection()
     int m_scale;

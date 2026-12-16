@@ -20,9 +20,10 @@
 #include <QSettings>
 
 // --- Version ------------------------------------------------------------
-// search_options.cpp 0.2.73
+// search_options.cpp 0.2.94
 
 // --- Version history ----------------------------------------------------
+// v0.2.94: Mark
 // v0.2.73: Find in Files
 // v0.1.66: Import and Export
 // v0.1.50: Regular expressions
@@ -46,6 +47,8 @@ const QString folderKey = QStringLiteral("search/folder");
 const QString subFoldersKey = QStringLiteral("search/in-sub-folders");
 const QString hiddenFoldersKey = QStringLiteral("search/in-hidden-folders");
 const QString extendedMode = QStringLiteral("extended");
+const QString bookmarksKey = QStringLiteral("search/mark-with-bookmarks");
+const QString purgeKey = QStringLiteral("search/mark-purges");
 const QString regularMode = QStringLiteral("regular-expression");
 const QString normalMode = QStringLiteral("normal");
 const QString transparencyKey = QStringLiteral("search/transparency");
@@ -74,6 +77,8 @@ SearchOptions keptSearchOptions(const QSettings *settings)
     options.folder = settings->value(folderKey).toString();
     options.isInSubFolders = settings->value(subFoldersKey, options.isInSubFolders).toBool();
     options.isInHiddenFolders = settings->value(hiddenFoldersKey, options.isInHiddenFolders).toBool();
+    options.hasBookmarks = settings->value(bookmarksKey, options.hasBookmarks).toBool();
+    options.purgesMarks = settings->value(purgeKey, options.purgesMarks).toBool();
     return options;
 }
 
@@ -98,6 +103,8 @@ void keepSearchChoices(QSettings &settings, const SearchOptions &options)
     settings.setValue(dotKey, options.dotMatchesNewline);
     settings.setValue(subFoldersKey, options.isInSubFolders);
     settings.setValue(hiddenFoldersKey, options.isInHiddenFolders);
+    settings.setValue(bookmarksKey, options.hasBookmarks);
+    settings.setValue(purgeKey, options.purgesMarks);
 }
 
 WindowTransparency keptTransparency(const QSettings *settings)

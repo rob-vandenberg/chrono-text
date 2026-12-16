@@ -29,9 +29,10 @@
 class ScintillaEditBase;
 
 // --- Version ------------------------------------------------------------
-// map_picture.h 0.2.84
+// map_picture.h 0.2.94
 
 // --- Version history ----------------------------------------------------
+// v0.2.94: Mark
 // v0.2.84: Initial release
 
 namespace chrono_text {
@@ -68,16 +69,23 @@ public:
     std::optional<QImage> draw(const ScintillaEditBase *area, QSize size, const MapPlace &place, int width);
 
 private:
+    // A part of a line with a color behind it, from the end of the one before to `end`.
+    struct Mark {
+        std::ptrdiff_t end = 0;  // in bytes
+        std::optional<QRgb> color;
+    };
     struct Cell {
         char32_t character = 0;
         unsigned char style = 0;
+        std::optional<QRgb> mark = {};
     };
     struct Glyph {
         int cells = 1;
         std::vector<float> cover;  // how much of each pixel it fills
     };
 
-    static std::vector<Cell> cellsOf(const QByteArray &styled, int tabWidth);
+    static std::vector<Cell> cellsOf(const QByteArray &styled, int tabWidth, const std::vector<Mark> &marks);
+    static std::vector<Mark> marksOf(const ScintillaEditBase *area, std::ptrdiff_t from, std::ptrdiff_t to);
     static std::vector<std::size_t> rowsOf(const std::vector<Cell> &cells, int columns, int rows);
     const Glyph &glyphOf(char32_t character, int width, int height);
 

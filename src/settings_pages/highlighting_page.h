@@ -21,9 +21,10 @@
 #include "settings_pages/settings_page.h"
 
 // --- Version ------------------------------------------------------------
-// highlighting_page.h 0.2.83
+// highlighting_page.h 0.2.94
 
 // --- Version history ----------------------------------------------------
+// v0.2.94: Mark
 // v0.2.83: In the other view too
 // v0.2.71: The same word elsewhere, matching tags and links
 // v0.0.40: Initial release
@@ -52,6 +53,8 @@ public:
     QCheckBox *sameWordWholeBox() const { return m_sameWordWhole; }
     QCheckBox *sameWordAsFindBox() const { return m_sameWordAsFind; }
     QCheckBox *sameWordOtherBox() const { return m_sameWordOther; }
+    QCheckBox *marksCaseBox() const { return m_marksCase; }
+    QCheckBox *marksWholeBox() const { return m_marksWhole; }
     QCheckBox *tagsBox() const { return m_tags; }
     QCheckBox *attributesBox() const { return m_attributes; }
     QCheckBox *zonesBox() const { return m_zones; }
@@ -72,6 +75,8 @@ private:
     QCheckBox *m_sameWordWhole;
     QCheckBox *m_sameWordAsFind;
     QCheckBox *m_sameWordOther;
+    QCheckBox *m_marksCase;
+    QCheckBox *m_marksWhole;
     QCheckBox *m_tags;
     QCheckBox *m_attributes;
     QCheckBox *m_zones;

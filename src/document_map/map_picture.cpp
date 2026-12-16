@@ -16,6 +16,7 @@
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 #include "document_map/map_picture.h"
+#include "marks/text_marks.h"
 
 #include <Scintilla.h>
 #include <ScintillaEditBase.h>
@@ -30,9 +31,10 @@
 #include <cmath>
 
 // --- Version ------------------------------------------------------------
-// map_picture.cpp 0.2.84
+// map_picture.cpp 0.2.94
 
 // --- Version history ----------------------------------------------------
+// v0.2.94: Mark
 // v0.2.84: Initial release
 
 namespace chrono_text {
@@ -106,19 +108,23 @@ std::int64_t MapPlace::dragged(std::int64_t from, double distance, int height) c
     return std::clamp<std::int64_t>(from + std::llround(distance / std::max(step, least)), 0, lastFirst);
 }
 
-std::vector<MapPicture::Cell> MapPicture::cellsOf(const QByteArray &styled, int tabWidth)
+std::vector<MapPicture::Cell> MapPicture::cellsOf(const QByteArray &styled, int tabWidth, const std::vector<Mark> &marks)
 {
+    std::size_t next = 0;
     std::vector<Cell> cells;
     cells.reserve(static_cast<std::size_t>(styled.size() / 2));
     for (qsizetype at = 0; at < styled.size(); at += 2) {
         const auto byte = static_cast<unsigned char>(styled[at]);
         const auto style = static_cast<unsigned char>(styled[at + 1]);
+        while (next < marks.size() && marks[next].end <= at / 2)
+            ++next;
+        const std::optional<QRgb> mark = next < marks.size() ? marks[next].color : std::nullopt;
         if (byte == '\t') {
             do
-                cells.push_back({U' ', style});
+                cells.push_back({U' ', style, mark});
             while (cells.size() % static_cast<std::size_t>(tabWidth) != 0);
         } else if (byte < 0x80) {
-            cells.push_back({byte < U' ' ? U' ' : static_cast<char32_t>(byte), style});
+            cells.push_back({byte < U' ' ? U' ' : static_cast<char32_t>(byte), style, mark});
         } else {
             const int length = byte >= 0xF0 ? 4 : byte >= 0xE0 ? 3 : 2;
             constexpr std::array<int, 5> firstBits{0, 0, 0x1F, 0x0F, 0x07};
@@ -127,10 +133,21 @@ std::vector<MapPicture::Cell> MapPicture::cellsOf(const QByteArray &styled, int 
                 at += 2;
                 character = (character << 6) | (static_cast<unsigned char>(styled[at]) & 0x3FU);
             }
-            cells.push_back({character, style});
+            cells.push_back({character, style, mark});
         }
     }
     return cells;
+}
+
+std::vector<MapPicture::Mark> MapPicture::marksOf(const ScintillaEditBase *area, std::ptrdiff_t from, std::ptrdiff_t to)
+{
+    std::vector<Mark> marks;
+    for (std::ptrdiff_t place = from; place < to;) {
+        const text_marks::Shown shown = text_marks::shownAt(area, place);
+        place = shown.end;
+        marks.push_back({place - from, shown.color ? std::optional(colorOf(*shown.color)) : std::nullopt});
+    }
+    return marks;
 }
 
 // Where each line of the screen starts in a wrapped line: before a word, as in the text area. There it goes by pixels, here by columns.
@@ -244,7 +261,9 @@ std::optional<QImage> MapPicture::draw(const ScintillaEditBase *area, QSize size
         if (line != shownLine) {
             shownLine = line;
             lineRow = ask(area, SCI_VISIBLEFROMDOCLINE, line);
-            cells = cellsOf(styledText(area, ask(area, SCI_POSITIONFROMLINE, line), ask(area, SCI_GETLINEENDPOSITION, line)), tabWidth);
+            const sptr_t lineStart = ask(area, SCI_POSITIONFROMLINE, line);
+            const sptr_t lineEnd = ask(area, SCI_GETLINEENDPOSITION, line);
+            cells = cellsOf(styledText(area, lineStart, lineEnd), tabWidth, marksOf(area, lineStart, lineEnd));
             starts = isWrapped ? rowsOf(cells, columns, static_cast<int>(ask(area, SCI_WRAPCOUNT, line))) : std::vector<std::size_t>{static_cast<std::size_t>(firstColumn)};
         }
         const auto part = static_cast<std::size_t>(row - lineRow);
@@ -254,7 +273,9 @@ std::optional<QImage> MapPicture::draw(const ScintillaEditBase *area, QSize size
         const int y = static_cast<int>(static_cast<double>(row * height) - place.top);
         int x = 0;
         for (std::size_t at = starts[part]; at < until; ++at) {
-            const auto &[fore, back] = colorsOf(cells[at].style);
+            const auto &[fore, ownBack] = colorsOf(cells[at].style);
+            constexpr float covered = text_marks::transparency / 255.0F;
+            const QRgb back = cells[at].mark ? between(ownBack, *cells[at].mark, covered) : ownBack;
             const Glyph *glyph = cells[at].character == U' ' ? nullptr : &glyphOf(cells[at].character, width, height);
             const int wide = glyph == nullptr ? width : width * glyph->cells;
             if (glyph != nullptr || back != background) {

@@ -646,7 +646,7 @@ Open it?</source>
 <context>
     <name>Documents</name>
     <message>
-        <location filename="../src/documents/document.cpp" line="+204"/>
+        <location filename="../src/documents/document.cpp" line="+207"/>
         <source>new %1</source>
         <translation type="unfinished"></translation>
     </message>
@@ -707,7 +707,7 @@ Open it?</source>
 <context>
     <name>MainWindow</name>
     <message>
-        <location filename="../src/main_window.cpp" line="+879"/>
+        <location filename="../src/main_window.cpp" line="+886"/>
         <source>Line %1 has no number. Nothing was sorted.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1829,7 +1829,7 @@ Open it?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/menus/search_menu.cpp" line="+18"/>
+        <location filename="../src/menus/search_menu.cpp" line="+19"/>
         <source>&amp;Search</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1940,143 +1940,123 @@ Open it?</source>
     </message>
     <message>
         <location line="+2"/>
-        <source>Style &amp;All Occurrences of Token</source>
+        <source>Mark &amp;All Occurrences</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+1"/>
         <location line="+6"/>
-        <source>Using 1st Style</source>
+        <location line="+14"/>
+        <location line="+7"/>
+        <location line="+7"/>
+        <source>Color 1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-5"/>
+        <location line="-33"/>
         <location line="+6"/>
-        <source>Using 2nd Style</source>
+        <location line="+14"/>
+        <location line="+7"/>
+        <location line="+7"/>
+        <source>Color 2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-5"/>
+        <location line="-33"/>
         <location line="+6"/>
-        <source>Using 3rd Style</source>
+        <location line="+14"/>
+        <location line="+7"/>
+        <location line="+7"/>
+        <source>Color 3</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-5"/>
+        <location line="-33"/>
         <location line="+6"/>
-        <source>Using 4th Style</source>
+        <location line="+14"/>
+        <location line="+7"/>
+        <location line="+7"/>
+        <source>Color 4</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-5"/>
+        <location line="-33"/>
         <location line="+6"/>
-        <source>Using 5th Style</source>
+        <location line="+14"/>
+        <location line="+7"/>
+        <location line="+7"/>
+        <source>Color 5</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-5"/>
-        <source>Style &amp;One Token</source>
+        <location line="-33"/>
+        <source>Mark &amp;One Occurrence</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+6"/>
-        <source>Clear Style</source>
+        <source>Clear Marks</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+1"/>
-        <source>Clear 1st Style</source>
+        <source>Clear Color 1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+1"/>
-        <source>Clear 2nd Style</source>
+        <source>Clear Color 2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+1"/>
-        <source>Clear 3rd Style</source>
+        <source>Clear Color 3</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+1"/>
-        <source>Clear 4th Style</source>
+        <source>Clear Color 4</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+1"/>
-        <source>Clear 5th Style</source>
+        <source>Clear Color 5</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+1"/>
-        <source>Clear all Styles</source>
+        <location line="+2"/>
+        <source>Clear All Colors</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+7"/>
+        <location line="+7"/>
+        <location line="+8"/>
+        <source>Find Mark</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="-7"/>
+        <source>&amp;Copy Marked Text</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>All Colors</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="-20"/>
         <source>&amp;Jump Up</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+1"/>
         <location line="+7"/>
-        <location line="+7"/>
-        <source>1st Style</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location line="-13"/>
-        <location line="+7"/>
-        <location line="+7"/>
-        <source>2nd Style</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location line="-13"/>
-        <location line="+7"/>
-        <location line="+7"/>
-        <source>3rd Style</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location line="-13"/>
-        <location line="+7"/>
-        <location line="+7"/>
-        <source>4th Style</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location line="-13"/>
-        <location line="+7"/>
-        <location line="+7"/>
-        <source>5th Style</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location line="-13"/>
-        <location line="+7"/>
-        <location line="+8"/>
-        <source>Find Mark Style</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location line="-14"/>
         <source>Jump &amp;Down</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+7"/>
-        <source>&amp;Copy Styled Text</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location line="+6"/>
-        <source>All Styles</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location line="+3"/>
+        <location line="+16"/>
         <source>&amp;Bookmark</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3685,7 +3665,7 @@ Open it?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/settings_pages/highlighting_page.cpp" line="+37"/>
+        <location filename="../src/settings_pages/highlighting_page.cpp" line="+38"/>
         <source>Highlighting</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3723,7 +3703,7 @@ Open it?</source>
     </message>
     <message>
         <location line="+1"/>
-        <source>Style all occurrences</source>
+        <source>Mark all occurrences</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -11107,7 +11087,7 @@ Open it?</source>
 <context>
     <name>chrono_text::DocumentMap</name>
     <message>
-        <location filename="../src/document_map/document_map.cpp" line="+130"/>
+        <location filename="../src/document_map/document_map.cpp" line="+133"/>
         <source>The map is empty: the lines of this file are so long that drawing it would slow down typing.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -11423,7 +11403,7 @@ Keep this file in editor?</source>
 <context>
     <name>chrono_text::FindWindow</name>
     <message>
-        <location filename="../src/search/find_window.cpp" line="+149"/>
+        <location filename="../src/search/find_window.cpp" line="+154"/>
         <source>Find</source>
         <translation type="unfinished"></translation>
     </message>
@@ -11435,6 +11415,11 @@ Keep this file in editor?</source>
     <message>
         <location line="+1"/>
         <source>Find in Files</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Mark</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -11495,6 +11480,16 @@ Keep this file in editor?</source>
     </message>
     <message>
         <location line="+21"/>
+        <source>&amp;Bookmark line</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Purge fo&amp;r each search</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
         <source>In select&amp;ion</source>
         <translation type="unfinished"></translation>
     </message>
@@ -11529,7 +11524,7 @@ Keep this file in editor?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+22"/>
+        <location line="+23"/>
         <source>Search mode</source>
         <translation type="unfinished"></translation>
     </message>
@@ -11623,21 +11618,46 @@ Keep this file in editor?</source>
         <source>Replace &amp;in Files</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <location line="+18"/>
+        <source>Mark &amp;All</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Clear all mar&amp;ks</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Copy Marked &amp;Text</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>chrono_text::Finder</name>
     <message>
-        <location filename="../src/search/finder.cpp" line="+96"/>
+        <location filename="../src/search/finder.cpp" line="+99"/>
         <source>Count: This regular expression takes too long. The search was stopped.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+52"/>
+        <location line="+5"/>
+        <source>Mark: This regular expression takes too long. The search was stopped.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Mark: stopped</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+51"/>
         <source>The text is too long: only the first %1 characters were kept.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+129"/>
+        <location line="+132"/>
         <source>Find Previous</source>
         <translation type="unfinished"></translation>
     </message>
@@ -11702,7 +11722,7 @@ Keep this file in editor?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+49"/>
+        <location line="+50"/>
         <source>Find All: searching...</source>
         <translation type="unfinished"></translation>
     </message>
@@ -11717,43 +11737,48 @@ Keep this file in editor?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+35"/>
-        <source>Count: 1 match in selected text</source>
+        <location line="+31"/>
+        <source>Count: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+9"/>
+        <source>1 match in selected text</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+0"/>
-        <source>Count: %1 matches in selected text</source>
+        <source>%1 matches in selected text</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+3"/>
-        <source>Count: 1 match in entire file</source>
+        <source>1 match in entire file</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+0"/>
-        <source>Count: %1 matches in entire file</source>
+        <source>%1 matches in entire file</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+3"/>
-        <source>Count: 1 match from caret to end-of-file</source>
+        <source>1 match from caret to end-of-file</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+0"/>
-        <source>Count: %1 matches from caret to end-of-file</source>
+        <source>%1 matches from caret to end-of-file</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+3"/>
-        <source>Count: 1 match from start-of-file to caret</source>
+        <source>1 match from start-of-file to caret</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+0"/>
-        <source>Count: %1 matches from start-of-file to caret</source>
+        <source>%1 matches from start-of-file to caret</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -12034,6 +12059,16 @@ Keep this file in editor?</source>
     <message>
         <location line="+5"/>
         <source>Find in Files: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/search/finder_mark.cpp" line="+55"/>
+        <source>Mark: marking... Esc stops it.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>Mark: %1</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -12319,6 +12354,24 @@ Keep this file in editor?</source>
     <message>
         <location filename="../src/settings_pages/languages_page.cpp" line="+67"/>
         <source>Restore the default values on this page? Your own keywords and extensions of all languages go too.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>chrono_text::MarkCommands</name>
+    <message>
+        <location filename="../src/marks/mark_commands.cpp" line="+75"/>
+        <source>Mark: stopped</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+68"/>
+        <source>Mark: marking... Esc stops it.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+35"/>
+        <source>Wrap around</source>
         <translation type="unfinished"></translation>
     </message>
 </context>

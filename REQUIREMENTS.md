@@ -961,7 +961,20 @@ to 4), and the owner's decisions.
    when that is on, and opens by a double click in the program of the desktop. Signs behind it that belong to the sentence are left out. A link to a file that is a program or a script
    opens only its folder. When nothing can open a link, the status bar says so.
 4. The colors are the theme's; one that can't be seen on the background is replaced by that of the text. Only the text in view is looked at for words and links.
-5. "In the other view too" (off): also in the other area of tabs (see "Two texts side by side"). Grey until later: "Style all occurrences".
+5. "In the other view too" (off): also in the other area of tabs (see "Two texts side by side"). "Mark all occurrences": see "Mark" below.
+
+### Mark (the Search menu; description 22, version 21)
+
+1. Search › Mark... (Ctrl+M) opens the window of Find on its tab Mark, with the same text and options; new are Bookmark line (off) and Purge for each search (off), both kept. Buttons: Mark All (the default one), Clear all marks, Copy Marked Text, Close.
+2. Mark All gives every match the color "Find Mark". Purge: first the marks of Find go, and with Bookmark line also every bookmark. With Wrap around off it goes from the caret to the end, or to the start with Backward direction; with In selection only there. The bottom line says "Mark: 12 matches in entire file", with the endings that Count has. A mistake in a regular expression gives the message of Find.
+3. Clear all marks takes the marks of Find away, in the selection alone with In selection, and the bookmarks too with Bookmark line.
+4. Mark All Occurrences › Color 1 to 5 marks the selected text, else the word at the caret, everywhere in the tab. Match case (off) and Whole word only (on): Settings › Text area › Highlighting. A selection that isn't a whole word is found all the same. Mark One Occurrence marks only the selection, or the word at the caret. Both leave the selection as it is.
+5. Clear Marks: Clear Color 1 to 5, and Clear All Colors, which leaves the marks of Find.
+6. Jump Up (Ctrl+Shift+1 to 5, and 0 for Find Mark) and Jump Down (Ctrl+1 to 5 and 0) select the next mark of that color, open a folded part, and go on at the other end with "Wrap around" in the status bar. Two marks side by side stay two. Without a mark nothing happens.
+7. Copy Marked Text: Color 1 to 5, All Colors (not those of Find) or Find Mark. The pieces in the order of the text, each on a line of its own with the line ending of the file; when one has a line break in it, a line with ---- stands between them. Letters with more than one color come once. Nothing marked: the clipboard stays as it was.
+8. The colors are those of the theme ("Mark 1" to "Mark 5" and "Marked search results" in the Theme Editor), see-through; one that can't be seen on the background is replaced by that of the text. In the menu each stands in front of its name. Of several colors on a letter the last one shows; when that one is cleared, the one before it.
+9. Marks move along with the text. Text typed inside a mark belongs to it, behind its end not. They are no change of the file and no step for Undo, stay in a tab that isn't active, show in both areas with a clone and in the Document Map, and go when the file is closed or read again. They are not printed.
+10. A million matches are marked without a window that waits. Esc stops it, and what was marked until then stays. So does a change of the text meanwhile.
 
 ### Replace
 

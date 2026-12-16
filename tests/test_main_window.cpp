@@ -16,9 +16,10 @@
 #include <QtTest>
 
 // --- Version ------------------------------------------------------------
-// test_main_window.cpp 0.2.91
+// test_main_window.cpp 0.2.94
 
 // --- Version history ----------------------------------------------------
+// v0.2.94: The names of Mark
 // v0.2.91: Print works
 // v0.2.90: Load Session works
 // v0.2.89: Rename works
@@ -186,7 +187,7 @@ void TestMainWindow::itemsHaveTheShortcutsOfTheDescription_data()
     QTest::newRow("Column Editor") << QStringList{"&Edit", "Colum&n Editor..."} << QKeySequence(Qt::ALT | Qt::Key_C);
     QTest::newRow("Find Volatile Previous") << QStringList{"&Search", "Find (&Volatile) Previous"}
                                             << QKeySequence(Qt::CTRL | Qt::ALT | Qt::SHIFT | Qt::Key_F3);
-    QTest::newRow("Jump Up Find Mark Style") << QStringList{"&Search", "&Jump Up", "Find Mark Style"}
+    QTest::newRow("Jump Up Find Mark") << QStringList{"&Search", "&Jump Up", "Find Mark"}
                                              << QKeySequence(Qt::CTRL | Qt::SHIFT | Qt::Key_0);
     QTest::newRow("Next Bookmark") << QStringList{"&Search", "&Bookmark", "Next Bookmark"} << QKeySequence(Qt::Key_F2);
     QTest::newRow("Zoom In") << QStringList{"&View", "&Zoom", "Zoom &In (Ctrl+Mouse Wheel Up)"}
@@ -396,6 +397,8 @@ void TestMainWindow::onlyTheWorkingItemsAreEnabled()
                                    "Function Completion", "Word Completion", "Function Parameters Hint",
                                    "Function Parameters Previous Hint", "Function Parameters Next Hint", "Path Completion",
                                    "Character &Panel", "Clipboard &History", "&Rename...", "Load Sess&ion...", "&Print...", "Print No&w",
+                                   "Mar&k...", "Color 1", "Color 2", "Color 3", "Color 4", "Color 5", "Find Mark", "All Colors",
+                                   "Clear Color 1", "Clear Color 2", "Clear Color 3", "Clear Color 4", "Clear Color 5", "Clear All Colors",
                                    "Custom Text...", QString(QChar(0x26a0)), QString(QChar(0x2014)), "%date%"};
     // Every item of the Encoding menu works, and every language of the Language menu.
     QSet<QString> encodingItems;

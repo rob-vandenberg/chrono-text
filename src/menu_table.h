@@ -3,9 +3,10 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// menu_table.h 0.2.91
+// menu_table.h 0.2.94
 
 // --- Version history ----------------------------------------------------
+// v0.2.94: Mark
 // v0.2.91: Printing
 // v0.2.90: Sessions
 // v0.2.89: File: where the file is, Rename and Move to Trash
@@ -107,6 +108,43 @@ enum class Command {
     RemoveBookmarkedLines,
     RemoveOtherLines,
     InverseBookmarks,
+    Mark,
+    // The colors of each row stand one after the other: MarkCommands counts on it.
+    MarkAllInColor1,
+    MarkAllInColor2,
+    MarkAllInColor3,
+    MarkAllInColor4,
+    MarkAllInColor5,
+    MarkOneInColor1,
+    MarkOneInColor2,
+    MarkOneInColor3,
+    MarkOneInColor4,
+    MarkOneInColor5,
+    ClearColor1,
+    ClearColor2,
+    ClearColor3,
+    ClearColor4,
+    ClearColor5,
+    ClearAllColors,
+    JumpUpToColor1,
+    JumpUpToColor2,
+    JumpUpToColor3,
+    JumpUpToColor4,
+    JumpUpToColor5,
+    JumpUpToFindMark,
+    JumpDownToColor1,
+    JumpDownToColor2,
+    JumpDownToColor3,
+    JumpDownToColor4,
+    JumpDownToColor5,
+    JumpDownToFindMark,
+    CopyColor1,
+    CopyColor2,
+    CopyColor3,
+    CopyColor4,
+    CopyColor5,
+    CopyFindMarks,
+    CopyAllColors,
     CustomText,
     IncreaseLineIndent,
     DecreaseLineIndent,

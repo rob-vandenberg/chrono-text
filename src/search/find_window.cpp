@@ -42,9 +42,10 @@
 #include <QToolTip>
 
 // --- Version ------------------------------------------------------------
-// find_window.cpp 0.2.74
+// find_window.cpp 0.2.94
 
 // --- Version history ----------------------------------------------------
+// v0.2.94: Mark
 // v0.2.74: Replace in Files
 // v0.2.73: Find in Files
 // v0.2.72: The list of search results
@@ -92,6 +93,8 @@ FindWindow::FindWindow(const SearchOptions &options, const WindowTransparency &t
     , m_filters(new HistoryField)
     , m_folder(new HistoryField)
     , m_currentFolder(new QToolButton)
+    , m_hasBookmarks(new QCheckBox)
+    , m_purges(new QCheckBox)
     , m_inSelection(new QCheckBox)
     , m_backward(new QCheckBox)
     , m_wholeWord(new QCheckBox)
@@ -110,6 +113,7 @@ FindWindow::FindWindow(const SearchOptions &options, const WindowTransparency &t
     , m_replaceAll(new QPushButton)
     , m_findInFiles(new QPushButton)
     , m_replaceInFiles(new QPushButton)
+    , m_markAll(new QPushButton)
     , m_result(new ResultLine)
     , m_scale(programScale())
 {
@@ -123,7 +127,7 @@ FindWindow::FindWindow(const SearchOptions &options, const WindowTransparency &t
     m_tabs->setDrawBase(true);
     m_tabs->setExpanding(false);
     m_tabs->setUsesScrollButtons(false);
-    for (int tab = 0; tab <= static_cast<int>(Tab::Files); ++tab)
+    for (int tab = 0; tab <= static_cast<int>(Tab::Mark); ++tab)
         m_tabs->addTab(QString());
 
     auto *layout = new QVBoxLayout(this);
@@ -143,12 +147,14 @@ FindWindow::FindWindow(const SearchOptions &options, const WindowTransparency &t
     m_options = optionBoxes();
     addButtons(grid);
     addFileButtons(grid);
+    addMarkButtons(grid);
     grid->setColumnStretch(fieldColumn, 1);
     showTranslated(this, [this] {
         setWindowTitle(m_tabs->tabText(m_tabs->currentIndex()));
         m_tabs->setTabText(static_cast<int>(Tab::Find), tr("Find"));
         m_tabs->setTabText(static_cast<int>(Tab::Replace), tr("Replace"));
         m_tabs->setTabText(static_cast<int>(Tab::Files), tr("Find in Files"));
+        m_tabs->setTabText(static_cast<int>(Tab::Mark), tr("Mark"));
         setWindowTitle(m_tabs->tabText(m_tabs->currentIndex()));
     });
 
@@ -164,7 +170,7 @@ FindWindow::FindWindow(const SearchOptions &options, const WindowTransparency &t
         connect(field->lineEdit(), &QLineEdit::textChanged, this, &FindWindow::optionsChanged);
         connect(field, &HistoryField::cutOff, this, &FindWindow::textCutOff);
     }
-    for (QCheckBox *box : {m_inSelection, m_backward, m_wholeWord, m_matchCase, m_wrap, m_dotMatchesNewline, m_inSubFolders, m_inHiddenFolders})
+    for (QCheckBox *box : {m_hasBookmarks, m_purges, m_inSelection, m_backward, m_wholeWord, m_matchCase, m_wrap, m_dotMatchesNewline, m_inSubFolders, m_inHiddenFolders})
         connect(box, &QCheckBox::toggled, this, &FindWindow::optionsChanged);
     connect(m_inSelection, &QCheckBox::clicked, this, [this] { m_isTickedHere = false; });
     connect(m_modes, &QButtonGroup::idToggled, this, [this](int, bool isChosen) {
@@ -284,6 +290,8 @@ QWidget *FindWindow::optionBoxes()
     setScaledSpacing(rows, betweenRows);
     setScaledSpacing(boxes, betweenColumns);
     const std::pair<QCheckBox *, const char *> ticks[] = {
+        {m_hasBookmarks, QT_TR_NOOP("&Bookmark line")},
+        {m_purges, QT_TR_NOOP("Purge fo&r each search")},
         {m_inSelection, QT_TR_NOOP("In select&ion")},
         {m_backward, QT_TR_NOOP("Back&ward direction")},
         {m_wholeWord, QT_TR_NOOP("Match whole w&ord only")},
@@ -298,6 +306,7 @@ QWidget *FindWindow::optionBoxes()
     }
     m_ofText += {m_inSelection, m_backward, m_wrap};
     m_ofFiles += {m_inSubFolders, m_inHiddenFolders};
+    m_ofMark += {m_hasBookmarks, m_purges};
     m_inSelection->setEnabled(false);
     m_transparency = transparencyBox();
     boxes->addWidget(modeBox());
@@ -402,6 +411,22 @@ void FindWindow::addFileButtons(QGridLayout *grid)
     keepPlace(m_findNext);
 }
 
+void FindWindow::addMarkButtons(QGridLayout *grid)
+{
+    int row = 0;  // the places of those of Find
+    const auto add = [&row, grid, this](QPushButton *button, const char *text) {
+        showTranslated(button, [button, text] { button->setText(tr(text)); });
+        button->setSizePolicy(QSizePolicy::Minimum, QSizePolicy::Fixed);
+        grid->addWidget(button, row++, buttonColumn, Qt::AlignTop);
+        keepPlace(button);
+        m_ofMark += button;
+        return button;
+    };
+    connect(add(m_markAll, QT_TR_NOOP("Mark &All")), &QPushButton::clicked, this, &FindWindow::markAllAsked);
+    connect(add(new QPushButton, QT_TR_NOOP("Clear all mar&ks")), &QPushButton::clicked, this, &FindWindow::clearMarksAsked);
+    connect(add(new QPushButton, QT_TR_NOOP("Copy Marked &Text")), &QPushButton::clicked, this, &FindWindow::copyMarksAsked);
+}
+
 void FindWindow::showChoices(const SearchOptions &options, const WindowTransparency &transparency)
 {
     m_backward->setChecked(options.isBackward);
@@ -412,6 +437,8 @@ void FindWindow::showChoices(const SearchOptions &options, const WindowTranspare
     m_dotMatchesNewline->setChecked(options.dotMatchesNewline);
     m_inSubFolders->setChecked(options.isInSubFolders);
     m_inHiddenFolders->setChecked(options.isInHiddenFolders);
+    m_hasBookmarks->setChecked(options.hasBookmarks);
+    m_purges->setChecked(options.purgesMarks);
     showMode();
     m_transparency->setChecked(transparency.isOn);
     (transparency.isAlways ? m_always : m_onLosingFocus)->setChecked(true);
@@ -436,6 +463,8 @@ SearchOptions FindWindow::options() const
     options.folder = m_folder->text();
     options.isInSubFolders = m_inSubFolders->isChecked();
     options.isInHiddenFolders = m_inHiddenFolders->isChecked();
+    options.hasBookmarks = m_hasBookmarks->isChecked();
+    options.purgesMarks = m_purges->isChecked();
     return options;
 }
 
@@ -604,6 +633,7 @@ void FindWindow::searchInSelection(bool isLarge)
 void FindWindow::showChosen()
 {
     const bool isFiles = tab() == Tab::Files;
+    const bool isMark = tab() == Tab::Mark;
     // Filters and folder stand above the options; the other tabs have no empty place there.
     constexpr int optionsRows = 4;
     m_grid->removeWidget(m_options);
@@ -616,10 +646,11 @@ void FindWindow::showChosen()
     show(m_ofReplace, tab() == Tab::Replace);
     show(m_ofFiles, isFiles);
     show(m_ofText, !isFiles);
+    show(m_ofMark, isMark);
     if (isFiles)
         show({m_replaceLabel, m_replacement, m_swap}, true);
-    m_findNext->setVisible(!isFiles);
-    (isFiles ? m_findInFiles : m_findNext)->setDefault(true);
+    m_findNext->setVisible(!isFiles && !isMark);
+    (isFiles ? m_findInFiles : isMark ? m_markAll : m_findNext)->setDefault(true);
     setWindowTitle(m_tabs->tabText(m_tabs->currentIndex()));
 }
 
@@ -678,7 +709,7 @@ void FindWindow::changeEvent(QEvent *event)
 void FindWindow::keyPressEvent(QKeyEvent *event)
 {
     const bool isEnter = event->key() == Qt::Key_Return || event->key() == Qt::Key_Enter;
-    if (isEnter && (event->modifiers() & ~Qt::KeypadModifier) == Qt::ShiftModifier && tab() != Tab::Files) {
+    if (isEnter && (event->modifiers() & ~Qt::KeypadModifier) == Qt::ShiftModifier && tab() != Tab::Files && tab() != Tab::Mark) {
         emit findAsked(!options().searchesBackward());
         return;
     }

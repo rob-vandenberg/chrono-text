@@ -21,6 +21,7 @@
 
 #include "documents/document.h"
 #include "documents/document_tabs.h"
+#include "marks/marker.h"
 #include "search/match_background.h"
 #include "search/match_counter.h"
 #include "search/wait_cursor.h"
@@ -39,9 +40,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// finder.cpp 0.2.85
+// finder.cpp 0.2.94
 
 // --- Version history ----------------------------------------------------
+// v0.2.94: Mark
 // v0.2.85: Find in Files for a folder
 // v0.2.74: Replace in Files
 // v0.2.73: Find in Files
@@ -85,6 +87,7 @@ Finder::Finder(DocumentTabs *tabs, TextStyler *styler, QSettings *settings, std:
     , m_keys(keys)
     , m_mainWindow(mainWindow)
     , m_counter(new MatchCounter(this))
+    , m_marker(new Marker(this))
     , m_background(new MatchBackground(tabs, styler, this))
     , m_options(keptSearchOptions(settings))
     , m_findSettings(keptFindSettings(settings))
@@ -96,9 +99,16 @@ Finder::Finder(DocumentTabs *tabs, TextStyler *styler, QSettings *settings, std:
         Finder::showResult(ResultLine::Kind::Problem, tr("Count: This regular expression takes too long. The search was stopped."));
     });
     connect(m_counter, &MatchCounter::interrupted, this, &Finder::clearResult);
+    connect(m_marker, &Marker::finished, this, &Finder::showMarked);
+    connect(m_marker, &Marker::gaveUp, this, [this] {
+        Finder::showResult(ResultLine::Kind::Problem, tr("Mark: This regular expression takes too long. The search was stopped."));
+    });
+    connect(m_marker, &Marker::interrupted, this, &Finder::clearResult);
+    connect(m_marker, &Marker::stopped, this, [this] { Finder::showResult(ResultLine::Kind::Information, tr("Mark: stopped")); });
     connect(m_tabs, &DocumentTabs::currentChanged, this, [this] {
-        if (m_counter->isCounting()) {
+        if (m_counter->isCounting() || m_marker->isMarking()) {
             m_counter->stop();
+            m_marker->stop();
             clearResult();
         }
         followSelection();
@@ -150,6 +160,9 @@ void Finder::makeWindow()
     connect(m_window, &FindWindow::findAsked, this, &Finder::find);
     connect(m_window, &FindWindow::countAsked, this, &Finder::count);
     connect(m_window, &FindWindow::findAllAsked, this, &Finder::findAll);
+    connect(m_window, &FindWindow::markAllAsked, this, &Finder::markAll);
+    connect(m_window, &FindWindow::clearMarksAsked, this, &Finder::clearMarks);
+    connect(m_window, &FindWindow::copyMarksAsked, this, &Finder::copyMarks);
     connect(m_window, &FindWindow::findInFilesAsked, this, &Finder::findInFiles);
     connect(m_window, &FindWindow::replaceInFilesAsked, this, &Finder::replaceInFiles);
     connect(m_window, &FindWindow::replaceAsked, this, &Finder::replace);
@@ -462,6 +475,7 @@ void Finder::setLocalization(const CLocalization &localization)
 void Finder::stopSearching()
 {
     m_counter->stop();
+    m_marker->stop();
     if (m_findAll != nullptr)
         m_findAll->stop();
 }
@@ -533,23 +547,28 @@ QString Finder::number(qint64 value) const
 
 void Finder::showCount(qint64 matches)
 {
+    showResult(ResultLine::Kind::Information, countText(tr("Count: %1"), matches));
+}
+
+QString Finder::countText(const QString &command, qint64 matches) const
+{
     const bool isOne = matches == 1;
-    QString message;
+    QString text;
     switch (m_counted) {
     case Counted::Selection:
-        message = isOne ? tr("Count: 1 match in selected text") : tr("Count: %1 matches in selected text").arg(number(matches));
+        text = isOne ? tr("1 match in selected text") : tr("%1 matches in selected text").arg(number(matches));
         break;
     case Counted::File:
-        message = isOne ? tr("Count: 1 match in entire file") : tr("Count: %1 matches in entire file").arg(number(matches));
+        text = isOne ? tr("1 match in entire file") : tr("%1 matches in entire file").arg(number(matches));
         break;
     case Counted::ToEnd:
-        message = isOne ? tr("Count: 1 match from caret to end-of-file") : tr("Count: %1 matches from caret to end-of-file").arg(number(matches));
+        text = isOne ? tr("1 match from caret to end-of-file") : tr("%1 matches from caret to end-of-file").arg(number(matches));
         break;
     case Counted::FromStart:
-        message = isOne ? tr("Count: 1 match from start-of-file to caret") : tr("Count: %1 matches from start-of-file to caret").arg(number(matches));
+        text = isOne ? tr("1 match from start-of-file to caret") : tr("%1 matches from start-of-file to caret").arg(number(matches));
         break;
     }
-    showResult(ResultLine::Kind::Information, message);
+    return command.arg(text);
 }
 
 void Finder::showResult(ResultLine::Kind kind, const QString &message, const QString &reason)

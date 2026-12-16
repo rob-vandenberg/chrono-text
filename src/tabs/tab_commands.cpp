@@ -20,6 +20,7 @@
 #include "documents/document_tabs.h"
 #include "documents/file_commands.h"
 #include "documents/text_styler.h"
+#include "settings/color_square.h"
 #include "settings/program_scale.h"
 #include "settings/theme.h"
 #include "tabs/tab_look.h"
@@ -29,16 +30,15 @@
 
 #include <QAction>
 #include <QEvent>
-#include <QPainter>
-#include <QPixmap>
 #include <QSettings>
 
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// tab_commands.cpp 0.2.84
+// tab_commands.cpp 0.2.94
 
 // --- Version history ----------------------------------------------------
+// v0.2.94: The color squares are shared
 // v0.2.84: Tells that the colors changed
 // v0.2.83: The area of tabs in use
 // v0.2.82: Initial release
@@ -52,17 +52,6 @@ const QString columnWidthKey = QStringLiteral("tabs/column-width");
 int numberIn(Command command, Command first)
 {
     return static_cast<int>(command) - static_cast<int>(first);
-}
-
-QIcon squareOf(const QColor &color)
-{
-    constexpr int side = 16;  // pixels at 100%
-    QPixmap picture(scaledSize(side), scaledSize(side));
-    picture.fill(color);
-    QPainter painter(&picture);
-    painter.setPen(themeColour(ThemeColour::Frame));
-    painter.drawRect(picture.rect().adjusted(0, 0, -1, -1));
-    return picture;
 }
 
 } // namespace
@@ -108,7 +97,7 @@ void TabCommands::takeColors()
     m_colors = tab_look::colorsOf(m_parts.styler->theme(), usesDarkColours(), palette.color(QPalette::WindowText), palette.color(QPalette::Window));
     m_parts.tabs->setColors(m_colors);
     for (int number = 0; number < Document::tabColors; ++number)
-        m_actions.at(static_cast<Command>(static_cast<int>(Command::TabColor1) + number))->setIcon(squareOf(m_colors[static_cast<std::size_t>(number)]));
+        m_actions.at(static_cast<Command>(static_cast<int>(Command::TabColor1) + number))->setIcon(colorSquare(m_colors[static_cast<std::size_t>(number)]));
     emit colorsChanged();
 }
 

@@ -18,7 +18,7 @@ The order in which Chrono Text is built. The owner decides the order and may cha
 | 12 | The Edit menu: the missing commands | Done |
 | 13 | The View menu: the missing commands, except Text Direction and the Project Panels | Done |
 | 14 | The File menu: the missing commands, and Restore Previous Session | Done (0.2.93) |
-| 15 | Mark: marking lines that match a search, and the functions on marked lines | Not started |
+| 15 | Mark: marking lines that match a search, and the functions on marked lines | Done (0.2.94) |
 | 16 | Macros: recording, playing back and saving | Not started |
 | 17 | User Defined Languages (`userDefineLang.xml`) | Not started |
 | 18 | Compare: comparing two files, a standard function of the editor | Not started |

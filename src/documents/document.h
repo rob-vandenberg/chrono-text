@@ -35,9 +35,10 @@ class ScintillaEditBase;
 class QWidget;
 
 // --- Version ------------------------------------------------------------
-// document.h 0.2.92
+// document.h 0.2.94
 
 // --- Version history ----------------------------------------------------
+// v0.2.94: Mark
 // v0.2.92: The limits of a large file; a text larger than 2 GB
 // v0.2.89: A name the user gave a tab without a file
 // v0.2.83: A second text area with the same text
@@ -189,6 +190,8 @@ signals:
     void edited();
     // As the text area tells it, once for the document.
     void modified(Scintilla::ModificationFlags type, Scintilla::Position place, Scintilla::Position length);
+    // Pieces of the text were marked, or their marks went.
+    void marksChanged();
     // The file that could not be reached was read.
     void reached();
 

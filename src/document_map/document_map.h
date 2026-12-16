@@ -26,9 +26,10 @@
 #include <ScintillaEditBase.h>
 
 // --- Version ------------------------------------------------------------
-// document_map.h 0.2.84
+// document_map.h 0.2.94
 
 // --- Version history ----------------------------------------------------
+// v0.2.94: Mark
 // v0.2.84: Initial release
 
 namespace chrono_text {
@@ -85,6 +86,7 @@ private:
     TextStyler *m_styler;
     MapPreview *m_preview;
     QPointer<ScintillaEditBase> m_area;
+    QMetaObject::Connection m_marks;  // to the document in m_area
     MapPicture m_drawer;
     MapPlace m_place;
     QImage m_picture;

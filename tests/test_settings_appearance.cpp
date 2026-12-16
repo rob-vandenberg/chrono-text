@@ -50,9 +50,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_settings_appearance.cpp 0.2.87
+// test_settings_appearance.cpp 0.2.94
 
 // --- Version history ----------------------------------------------------
+// v0.2.94: Mark all occurrences works
 // v0.2.87: The other view works
 // v0.2.81: Distraction free works
 // v0.2.80: Word wrap, the signs to fold and Special characters work
@@ -501,7 +502,7 @@ void TestSettingsAppearance::greySettingsChangeAndKeepNothing()
     QCOMPARE(greyBoxes(3), QStringList());
     QCOMPARE(greyBoxes(4), QStringList());
     QCOMPARE(greyBoxes(5).size(), 1);   // the background beyond an edge there is not
-    QCOMPARE(greyBoxes(6).size(), 2);   // styling all occurrences
+    QCOMPARE(greyBoxes(6), QStringList());
     QCOMPARE(greyBoxes(7), QStringList());
     m_preferences->window()->setCurrentSection(5);
     QVERIFY(m_preferences->window()->restoreDefaultsButton()->isEnabled());

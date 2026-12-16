@@ -20,9 +20,10 @@
 #include <QSettings>
 
 // --- Version ------------------------------------------------------------
-// highlight_rules.cpp 0.2.83
+// highlight_rules.cpp 0.2.94
 
 // --- Version history ----------------------------------------------------
+// v0.2.94: Mark
 // v0.2.83: The same word in the other area
 // v0.2.71: Initial release
 
@@ -35,6 +36,8 @@ const QString sameWordCaseKey = QStringLiteral("editor/same-word-matches-case");
 const QString sameWordWholeKey = QStringLiteral("editor/same-word-whole");
 const QString sameWordFindKey = QStringLiteral("editor/same-word-as-in-find");
 const QString sameWordOtherKey = QStringLiteral("editor/same-word-in-other-view");
+const QString marksCaseKey = QStringLiteral("editor/mark-all-matches-case");
+const QString marksWholeKey = QStringLiteral("editor/mark-all-whole");
 const QString tagsKey = QStringLiteral("editor/matching-tags");
 const QString attributesKey = QStringLiteral("editor/matching-tags-attributes");
 const QString zonesKey = QStringLiteral("editor/matching-tags-in-zones");
@@ -56,6 +59,8 @@ HighlightRules keptHighlightRules(const QSettings *settings)
     take(sameWordWholeKey, rules.sameWordIsWhole);
     take(sameWordFindKey, rules.sameWordIsAsInFind);
     take(sameWordOtherKey, rules.sameWordIsInOther);
+    take(marksCaseKey, rules.marksMatchCase);
+    take(marksWholeKey, rules.marksWholeWords);
     take(tagsKey, rules.showsTags);
     take(attributesKey, rules.showsAttributes);
     take(zonesKey, rules.looksInZones);
@@ -73,6 +78,8 @@ void keepHighlightRules(QSettings &settings, const HighlightRules &rules)
     settings.setValue(sameWordWholeKey, rules.sameWordIsWhole);
     settings.setValue(sameWordFindKey, rules.sameWordIsAsInFind);
     settings.setValue(sameWordOtherKey, rules.sameWordIsInOther);
+    settings.setValue(marksCaseKey, rules.marksMatchCase);
+    settings.setValue(marksWholeKey, rules.marksWholeWords);
     settings.setValue(tagsKey, rules.showsTags);
     settings.setValue(attributesKey, rules.showsAttributes);
     settings.setValue(zonesKey, rules.looksInZones);

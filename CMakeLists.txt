@@ -1,10 +1,11 @@
 cmake_minimum_required(VERSION 3.16)
-project(chrono-text VERSION 0.2.93 LANGUAGES CXX)
+project(chrono-text VERSION 0.2.94 LANGUAGES CXX)
 
 # --- Version ------------------------------------------------------------
-# CMakeLists.txt 0.2.93
+# CMakeLists.txt 0.2.94
 
 # --- Version history ----------------------------------------------------
+# v0.2.94: Mark
 # v0.2.93: File types and the folder of the settings
 # v0.2.92: Backup, large files and dropped files
 # v0.2.91: Printing, with Qt PrintSupport; no test can reach a printer
@@ -136,6 +137,7 @@ add_library(chrono_text_core STATIC
     src/settings/program_scale.cpp
     src/settings/scaled_sizes.cpp
     src/settings/scaled_style.cpp
+    src/settings/color_square.cpp
     src/settings/settings_folder.cpp
     src/settings/theme.cpp
     src/settings/theme_painter.cpp
@@ -357,6 +359,7 @@ add_library(chrono_text_core STATIC
     src/highlights/text_highlights.cpp
     src/highlights/text_links.cpp
     src/highlights/view_highlight.cpp
+    src/search/finder_mark.cpp
     src/search/match_counter.cpp
     src/search/regular_expression.cpp
     src/search/result_line.cpp
@@ -389,6 +392,9 @@ add_library(chrono_text_core STATIC
     src/menus/language_menu.cpp
     src/menus/file_menu.cpp
     src/menus/edit_menu.cpp
+    src/marks/mark_commands.cpp
+    src/marks/marker.cpp
+    src/marks/text_marks.cpp
     src/menus/search_menu.cpp
     src/menus/view_menu.cpp
     src/menus/encoding_menu.cpp
@@ -710,6 +716,16 @@ target_compile_options(test_tab_areas PRIVATE -Wall -Wextra -Wpedantic)
 target_link_libraries(test_tab_areas PRIVATE chrono_text_core Qt6::Test)
 add_test(NAME test_tab_areas COMMAND test_tab_areas)
 set_tests_properties(test_tab_areas PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+add_executable(test_mark tests/test_mark.cpp)
+target_compile_options(test_mark PRIVATE -Wall -Wextra -Wpedantic)
+target_link_libraries(test_mark PRIVATE chrono_text_core Qt6::Test)
+add_test(NAME test_mark COMMAND test_mark)
+set_tests_properties(test_mark PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+add_executable(test_settings_pages tests/test_settings_pages.cpp)
+target_compile_options(test_settings_pages PRIVATE -Wall -Wextra -Wpedantic)
+target_link_libraries(test_settings_pages PRIVATE chrono_text_core Qt6::Test)
+add_test(NAME test_settings_pages COMMAND test_settings_pages)
+set_tests_properties(test_settings_pages PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_QPA_PLATFORM=offscreen:configfile=${CMAKE_SOURCE_DIR}/tests/test_popup_placement.json")
 add_executable(test_file_types tests/test_file_types.cpp)
 target_compile_options(test_file_types PRIVATE -Wall -Wextra -Wpedantic)
 target_link_libraries(test_file_types PRIVATE chrono_text_core Qt6::Test)

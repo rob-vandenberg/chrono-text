@@ -20,6 +20,7 @@
 #include "documents/bookmarks.h"
 #include "documents/changed_lines.h"
 #include "documents/column_editing.h"
+#include "marks/text_marks.h"
 #include "text_area_keys.h"
 #include "documents/text_place.h"
 
@@ -34,9 +35,10 @@
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// document.cpp 0.2.92
+// document.cpp 0.2.94
 
 // --- Version history ----------------------------------------------------
+// v0.2.94: Mark
 // v0.2.92: The limits of a large file; a text larger than 2 GB
 // v0.2.89: A name the user gave a tab without a file
 // v0.2.83: A second text area with the same text
@@ -102,6 +104,7 @@ void Document::setUp(ScintillaEditBase *textArea)
     // What lights up is marked in the text, so in both text areas; each shows only the marks that were given a look there.
     for (Scintilla::uptr_t indicator = INDICATOR_CONTAINER; indicator < INDICATOR_IME; ++indicator)
         textArea->send(SCI_INDICSETSTYLE, indicator, INDIC_HIDDEN);
+    text_marks::setUp(textArea);
     // Both tell the same: the first one counts.
     connect(textArea, &ScintillaEditBase::savePointChanged, this, [this, textArea] {
         if (textArea == m_textAreas.front())

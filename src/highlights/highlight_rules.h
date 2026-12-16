@@ -22,9 +22,10 @@
 class QSettings;
 
 // --- Version ------------------------------------------------------------
-// highlight_rules.h 0.2.83
+// highlight_rules.h 0.2.94
 
 // --- Version history ----------------------------------------------------
+// v0.2.94: Mark
 // v0.2.83: The same word in the other area
 // v0.2.71: Initial release
 
@@ -39,6 +40,8 @@ struct HighlightRules {
     bool sameWordIsWhole = true;  // else any selection within one line
     bool sameWordIsAsInFind = false;  // in place of the two above
     bool sameWordIsInOther = false;   // in the other area of tabs too
+    bool marksMatchCase = false;   // Search › Mark All Occurrences
+    bool marksWholeWords = true;
     bool showsTags = true;
     bool showsAttributes = true;
     bool looksInZones = false;  // comments, PHP and ASP

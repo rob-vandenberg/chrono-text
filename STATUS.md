@@ -1,6 +1,6 @@
 # Status of Chrono Text
 
-Version 0.2.93: the window holds documents in tabs, each with a text area that has the reference program's default
+Version 0.2.94: the window holds documents in tabs, each with a text area that has the reference program's default
 keys. New, Open, the saves and the closes of the File menu work, with their questions; the title shows the file's
 full path. The File menu shows a file in the file manager, in a terminal or in its default program, renames it and moves it to the trash. It prints, also to PDF, with line numbers, a header and a footer. It can keep the old version of a file at every save, opens files of more than 2 GB, and opens what is dropped on the window. It saves and loads sessions, and Restore Previous Session brings back the tabs of last time. It keeps the recent files list, files changed or deleted by another program are noticed, and
 files given at start (or to a second start) open in tabs. Exit keeps every tab, unsaved changes included, for the
@@ -9,7 +9,7 @@ recognised from the file or chosen in the Language menu and coloured by the them
 language, length, position or selection, line endings, encoding and typing mode. Edit › EOL Conversion converts a tab's line endings. Columns are selected with Alt and edited on every row, and Ctrl + click adds carets; Begin/End Select works in both forms, and the Column Editor inserts text or numbers on every row. Menu items without behaviour yet are greyed out. The window shows the application icon, and the program can be built into `.deb` and `.rpm` packages.
 The text shows line numbers; Settings › Theme Editor... changes the colors and fonts of a theme: click on a sample text, and every tab shows it at once. Own themes are made, renamed, imported, exported and deleted there too. Settings › Text area chooses the theme, the caret, the current line, the vertical edge and
 the space around the text. Settings › Editing chooses what typing, selecting and copying do, and the indentation, also per
-language. Settings › Languages adds keywords and file extensions of your own to a language. Settings › Files › File types chooses which kinds of files the desktop opens with the program, and the settings can be kept in another folder, such as a shared one. What does not work yet is grey there.
+language. Settings › Languages adds keywords and file extensions of your own to a language. Settings › Files › File types chooses which kinds of files the desktop opens with the program, and the settings can be kept in another folder, such as a shared one. Words and search results can be marked in six colors, to jump to, copy and clear. What does not work yet is grey there.
 A right click on the status bar chooses which of its fields show; a left click on one opens its menu, or changes INS and OVR.
 The Search menu also has Incremental Search in a bar, Select and Find, Go to..., the brackets that belong together, and characters by their number.
 Bookmarks and changed lines show in margins beside the line numbers, with commands to go to them.

@@ -39,9 +39,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_keyboard_shortcuts.cpp 0.2.83
+// test_keyboard_shortcuts.cpp 0.2.94
 
 // --- Version history ----------------------------------------------------
+// v0.2.94: Mark
 // v0.2.83: F8 is Focus on Another View now
 // v0.2.82: Another free key: Ctrl+Num+7 chooses the 7th tab
 // v0.2.76: Ctrl+K belongs to a command now
@@ -190,7 +191,8 @@ void TestKeyboardShortcuts::everyWorkingCommandIsInTheListOnce()
     QVERIFY(ids.contains("Search/Find Previous"));
     QVERIFY(ids.contains("Search/Replace..."));
     QVERIFY(ids.contains("Search/Find in Files..."));
-    QVERIFY(!ids.contains("Search/Mark..."));  // not built yet: greyed out
+    QVERIFY(ids.contains("Search/Mark..."));
+    QVERIFY(ids.contains("Search/Jump Down/Find Mark"));
 }
 
 void TestKeyboardShortcuts::noDefaultKeyIsAmbiguousOrReserved()

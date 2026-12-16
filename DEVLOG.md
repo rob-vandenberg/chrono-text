@@ -461,3 +461,7 @@ Backup at every save, the limits of large files, and dropping files and folders 
 ## 0.2.93 (16 December 2026)
 
 File types: which kinds of files the desktop opens with Chrono Text, per language. The settings can be kept in another folder; they are copied at the next start, and a folder that is gone never loses them. With this the File menu and its settings are done.
+
+## 0.2.94 (16 December 2026)
+
+Mark: a tab in the Find window, five colors for words and selections, jumping to marks, copying and clearing them. A million marks take about two seconds, and the window works meanwhile. A new test goes through all pages of the Settings window at 100% and 150%. This is the last of steps 10 to 15.

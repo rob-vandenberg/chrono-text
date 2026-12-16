@@ -18,6 +18,7 @@
 #pragma once
 
 #include "documents/questions.h"
+#include "marks/text_marks.h"
 #include "search/find_settings.h"
 #include "search/find_window.h"
 #include "search/text_replace.h"
@@ -41,9 +42,10 @@ class QSettings;
 class ScintillaEditBase;
 
 // --- Version ------------------------------------------------------------
-// finder.h 0.2.92
+// finder.h 0.2.94
 
 // --- Version history ----------------------------------------------------
+// v0.2.94: Mark
 // v0.2.92: Keeps the old version of a file
 // v0.2.85: Find in Files for a folder
 // v0.2.74: Replace in Files
@@ -65,6 +67,7 @@ class ResultsPanel;
 class DocumentTabs;
 class MatchBackground;
 class MatchCounter;
+class Marker;
 class TextStyler;
 
 // Finding in the current tab: the commands Find..., Find Next and Find Previous, and what their window asks. The search
@@ -109,6 +112,8 @@ public:
     void setLocalization(const CLocalization &localization);
     // How Find in Files recognizes encodings.
     void setDecodeRules(const DecodeRules &rules) { m_decodeRules = rules; }
+    // The colors of the theme.
+    void setMarkColors(std::function<text_marks::Palette()> colors) { m_markColors = std::move(colors); }
     // What Replace in Files does with the old version of a file.
     void setOldVersionRules(const OldVersionRules &rules) { m_oldVersion = rules; }
 
@@ -147,7 +152,11 @@ private:
     void showFilesProgress();
     void followFolder();
     void showFoundAll(int hits, int files, int searched, bool tookTooLong);
-    void stopSearching();  // Count and Find All
+    void markAll();
+    void showMarked(qint64 matches);
+    void clearMarks();
+    void copyMarks();
+    void stopSearching();  // Count, Find All and Mark All
     // What Count and Replace All work on.
     std::vector<text_search::Range> chosenRanges(ScintillaEditBase *area);
     void replace();
@@ -164,6 +173,8 @@ private:
     void showMayReplace();
     QString number(qint64 value) const;
     void showCount(qint64 matches);
+    // "12 matches in entire file", behind the name of the command.
+    QString countText(const QString &command, qint64 matches) const;
     void showResult(ResultLine::Kind kind, const QString &message, const QString &reason = {});
     void clearResult();
     static QString reasonNothingFound(const SearchOptions &options);
@@ -182,6 +193,8 @@ private:
     QWidget *m_mainWindow;
     FindWindow *m_window = nullptr;
     MatchCounter *m_counter;
+    Marker *m_marker;
+    std::function<text_marks::Palette()> m_markColors;
     ResultsPanel *m_panel = nullptr;
     FindAll *m_findAll = nullptr;
     FindInFiles *m_findInFiles = nullptr;

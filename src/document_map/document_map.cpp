@@ -38,9 +38,10 @@
 #include <map>
 
 // --- Version ------------------------------------------------------------
-// document_map.cpp 0.2.84
+// document_map.cpp 0.2.94
 
 // --- Version history ----------------------------------------------------
+// v0.2.94: Mark
 // v0.2.84: Initial release
 
 namespace chrono_text {
@@ -76,6 +77,7 @@ void DocumentMap::follow()
     m_isDragged = false;
     if (m_area != nullptr)
         disconnect(m_area, nullptr, this, nullptr);
+    disconnect(m_marks);
     m_area = isVisible() && m_tabs->current() != nullptr ? m_tabs->current()->textArea() : nullptr;
     if (m_area == nullptr)
         return;
@@ -84,6 +86,7 @@ void DocumentMap::follow()
         if (!m_isDrawing && Scintilla::FlagSet(type, ModificationFlags::InsertText | ModificationFlags::DeleteText | ModificationFlags::ChangeStyle))
             soon(afterTyping);
     });
+    m_marks = connect(m_tabs->current(), &Document::marksChanged, this, [this] { soon(afterTyping); });
     // Scrolling, folding, wrapping, the zoom and another size: all are another place.
     connect(m_area, &ScintillaEditBase::painted, this, [this] {
         if (!(MapPlace::of(m_area, m_picture.height(), m_place.rowHeight) == m_place))

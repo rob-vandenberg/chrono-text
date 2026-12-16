@@ -51,6 +51,7 @@ class TextEditing;
 class ViewCommands;
 class WindowModes;
 class TextHighlights;
+class MarkCommands;
 class TextStyler;
 class Finder;
 class IncrementalSearch;
@@ -61,9 +62,10 @@ class DocumentCommands;
 }
 
 // --- Version ------------------------------------------------------------
-// main_window.h 0.2.91
+// main_window.h 0.2.94
 
 // --- Version history ----------------------------------------------------
+// v0.2.94: Mark
 // v0.2.91: Printing
 // v0.2.90: Sessions
 // v0.2.89: Commands for the file on disk
@@ -137,6 +139,7 @@ public:
     chrono_text::Finder *finder() const;
     chrono_text::DocumentCommands *documentCommands() const { return m_documentCommands; }
     chrono_text::TextHighlights *textHighlights() const { return m_highlights; }
+    chrono_text::MarkCommands *markCommands() const { return m_marks; }
     chrono_text::AutoCompletion *autoCompletion() const { return m_completion; }
     chrono_text::WindowModes *windowModes() const { return m_modes; }
     chrono_text::FileViewCommands *fileViewCommands() const { return m_fileView; }
@@ -242,6 +245,7 @@ private:
     chrono_text::Finder *m_finder = nullptr;
     chrono_text::ResultsPanel *m_results = nullptr;
     chrono_text::TextHighlights *m_highlights = nullptr;
+    chrono_text::MarkCommands *m_marks = nullptr;
     chrono_text::CustomTexts *m_customTexts = nullptr;
     chrono_text::CustomTextInserter *m_textInserter = nullptr;
     chrono_text::DocumentCommands *m_documentCommands = nullptr;
