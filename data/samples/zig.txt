@@ -1,4 +1,4 @@
-//! Counts the birds in a garden.
+//! Counts the birds in a garden :)
 const std = @import("std");
 
 /// One kind of bird.

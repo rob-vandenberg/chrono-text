@@ -18,29 +18,41 @@
 #pragma once
 
 #include "theme_editor/edited_theme.h"
+#include "theme_editor/sample_marks.h"
+#include "theme_editor/sample_pieces.h"
 
+#include <QElapsedTimer>
 #include <QRect>
 #include <QWidget>
 
 #include <map>
+#include <memory>
 #include <optional>
 #include <vector>
 
 class ScintillaEditBase;
 
 // --- Version ------------------------------------------------------------
-// theme_sample.h 0.2.72
+// theme_sample.h 0.2.100
 
 // --- Version history ----------------------------------------------------
+// v0.2.100: The margins, indent guides and brackets of the text area in every sample, and everything else in that of All languages
 // v0.2.72: The list of search results
 // v0.1.68: Tells which parts it shows, and brings one into view
 // v0.1.64: A sample can have text of another language around it; the DOS style
 // v0.1.60: Initial release
 
+class QScrollArea;
+class QWheelEvent;
+
 namespace chrono_text {
 
+class TextStyler;
+
 // A short text in a language, colored with the theme that is edited. A click, or the caret moved by the arrow keys, chooses the
-// part of the theme that gives the place its look; that part gets a frame, and the one under the mouse a thin one.
+// part of the theme that gives the place its look; that part gets a frame, and the one under the mouse a thin one. It has the margins of the text area
+// and shows everything that a theme colors, also what the user switched off. That of a language shows all its lines; that of all languages is longer,
+// and scrolls.
 class ThemeSample : public QWidget
 {
     Q_OBJECT
@@ -51,11 +63,11 @@ public:
     ThemeSample(const QString &language, QWidget *parent = nullptr);
 
     // Shows the theme. `styles`: those of the language that can be chosen; any other text is normal text.
-    void show(const TextTheme &theme, bool hasOwnSelectionColor, const std::vector<int> &styles);
+    void show(const TextStyler &styler, const std::vector<int> &styles);
     // Gives the part its frame.
     void choose(const ThemePart &part);
 
-    // Scrolls to the first place of the part when it is out of view.
+    // Scrolls to the first place of the part when it is out of view, the sample and the page around it.
     void bringIntoView(const ThemePart &part);
 
     ScintillaEditBase *textArea() const { return m_area; }
@@ -72,20 +84,25 @@ signals:
 protected:
     bool eventFilter(QObject *watched, QEvent *event) override;
     void resizeEvent(QResizeEvent *event) override;
+    void showEvent(QShowEvent *event) override;
 
 private:
     class Frames;
 
     void load();
     void fitHeight();
+    int heightOfAll() const;
+    QScrollArea *page() const;
+    void scrollBy(const QWheelEvent &event);
     void showCaret(int position);
     bool moveCaret(int key);
     void chooseAt(const QPoint &place);
     ThemePart partOfText(int position) const;
+    ThemePart partAtCaret(int position) const;
+    std::vector<SampleSpot> spots(int caret) const;
     QString hintOf(const ThemePart &part) const;
     int styleAt(int position) const;
     int lineTop(int line) const;
-    int leftOfText() const;
     // The line with the caret: the list of search results has a color of its own for it.
     ThemePart linePart() const;
     bool isOfResults() const;
@@ -94,6 +111,10 @@ private:
     QByteArray m_resultStyles;
     ScintillaEditBase *m_area;
     Frames *m_frames;
+    SampleMarks m_marks;
+    std::unique_ptr<SamplePieces> m_pieces;  // of all languages only
+    QElapsedTimer m_wheelTurned;
+    int m_wheelRest = 0;  // what the wheel turned less than a line
     std::vector<int> m_styles;
     std::map<QString, std::vector<int>> m_others;  // those of the languages around it
     ThemePart m_chosen;

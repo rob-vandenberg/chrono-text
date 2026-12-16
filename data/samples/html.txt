@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <!-- The page ⟦about the⟧ garden -->
+  <!-- The page ⟦about the⟧ garden :) -->
   <title>My garden</title>
 </head>
 <body class='green'>
   <h1 id="top">Birds &amp; trees</h1>
-  <p>Seen today: <b>12</b> birds.</p>‸
+  <p>Seen today: <b>12</b> birds (today).</p>‸
   <img src="bird.png" width=1200 alt="A bird">
   <bird-list kind="small"></bird-list>
 </body>

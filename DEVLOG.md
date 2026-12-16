@@ -485,3 +485,7 @@ A part of the text area without a color of its own has the color of normal text.
 ## 0.2.99 (16 December 2026)
 
 Nine parts that no theme had a color for are in the Theme Editor: the bookmark sign, the arrows at hidden lines, the line below folded lines, links, the Auto-Completion list and its chosen line, the box with the parameters and its current parameter, and text typed with an input method. A theme that doesn't have them looks as before, and only a color that the user chooses comes into the theme file.
+
+## 0.2.100 (16 December 2026)
+
+The samples of the Theme Editor look as the text area does, with all margins, indent guides and brackets. That of All languages shows everything a theme colors, up to the Auto-Completion list and the parameter box, and scrolls by itself. A click on anything chooses its part.

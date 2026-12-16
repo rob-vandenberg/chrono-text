@@ -1,4 +1,4 @@
-(* Counts the birds ⟦in the⟧ garden (* one by one *) *)
+(* Counts the birds ⟦in the⟧ garden :] (* one by one *) *)
 open Printf
 
 type bird = { name : string; seen : int }

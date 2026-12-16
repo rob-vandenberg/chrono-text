@@ -1,12 +1,16 @@
-# Shows the birds ⟦in the⟧ garden
+# Shows the birds ⟦in the⟧ garden :)
 /* The film of last spring */
 [* Without its first seconds *]
-film = AviSource("birds.avi")‸
+film = AviSource("birds.avi")
 film = film.Trim(100, 2500)
 title = """My "back" garden"""
 
 function Slower(clip c, float factor) {
-    return c.AssumeFPS(c.FrameRate / factor)
+    return c.AssumeFPS(c.FrameRate / factor)‸
+}
+
+function Faster(clip c) {
+    return c.AssumeFPS(50)
 }
 
 film = Slower(film, 2.0)

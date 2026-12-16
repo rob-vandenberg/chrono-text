@@ -1,6 +1,6 @@
 <%@ Language="VBScript" %>
 <%
-' Counts the birds ⟦in the⟧ garden
+' Counts the birds ⟦in the⟧ garden :)
 Option Explicit
 Dim total, place
 total = 1200‸
@@ -10,4 +10,7 @@ If total > 0 Then
     Response.Write "Birds in " & place & ": " & total
 End If
 %>
-<p>Thank you for counting.</p>
+<p>Thank you (for counting).</p>
+<%
+    Response.Flush
+%>

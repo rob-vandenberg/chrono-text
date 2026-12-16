@@ -1,12 +1,16 @@
-' Counts the birds ⟦in the⟧ garden
+' Counts the birds ⟦in the⟧ garden :)
 #include "birds.bi"
 Const LIMIT = 2500
 Dim Shared total As Integer = 0
-Dim As Integer sky = &hFF8000, flags = &b1010‸
+Dim As Integer sky = &hFF8000, flags = &b1010
 
 Sub CountBird(ByRef who As String)
-    total += 1
+    total += 1‸
     Print "Bird: "; who
+End Sub
+
+Sub ShowBirds()
+    Print total
 End Sub
 
 nextbird:

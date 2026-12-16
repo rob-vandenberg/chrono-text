@@ -1,4 +1,4 @@
-[1mBirds ⟦in the⟧ garden[0m
+[1mBirds ⟦in the⟧ garden :)[0m
 [31mrobin[0m      12   [32mseen today[0m
 [33mwren[0m        5   [34mseen yesterday[0m‸
 [35mowl[0m         1   [36mheard at night[0m
@@ -7,3 +7,4 @@
 [37;41m fence [0m [30;42m grass   [0m
 [30;46m pond  [0m [30;47m path    [0m
 [4munderlined[0m and normal again
+    (and nothing more)

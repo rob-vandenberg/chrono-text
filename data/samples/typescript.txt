@@ -1,4 +1,4 @@
-/** Keeps the score of a game.
+/** Keeps the score of a game :)
  *  @param points the points to add
  */
 interface Score {

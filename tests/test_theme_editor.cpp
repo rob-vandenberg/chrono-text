@@ -67,9 +67,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_theme_editor.cpp 0.2.99
+// test_theme_editor.cpp 0.2.100
 
 // --- Version history ----------------------------------------------------
+// v0.2.100: The sample of the Theme Editor has margins
 // v0.2.99: The parts that only our themes have
 // v0.2.98: Braces and the marks can be changed
 // v0.2.82: The tab colors work
@@ -1256,9 +1257,11 @@ void TestThemeEditor::theDropdownOfTheParts()
     const auto [shown, others] = lists();
     // In the order of their first place in the sample; what every sample has comes last.
     QCOMPARE(shown.mid(0, 3), QStringList({"Comments", "Normal text", "Keywords"}));
-    QCOMPARE(shown.mid(shown.size() - 4), QStringList({"Line numbers", "Selected text", "Line with the caret", "Caret"}));
+    const QStringList last{"Numbers", "Line numbers", "Selected text", "Line with the caret", "Caret"};
+    for (int each = 1; each < last.size(); ++each)
+        QVERIFY2(shown.indexOf(last[each - 1]) < shown.indexOf(last[each]), qPrintable(last[each]));
     QVERIFY(shown.indexOf("Decorators") < shown.indexOf("Names of functions"));
-    QVERIFY(shown.contains("Selected text") && shown.contains("Caret") && shown.contains("Numbers"));
+    QVERIFY(shown.contains("Line numbers") && shown.contains("Selected text") && shown.contains("Caret") && shown.contains("Numbers"));
     QVERIFY(!others.isEmpty());
     for (const QString &name : others)
         QVERIFY(!shown.contains(name));
@@ -1325,14 +1328,19 @@ void TestThemeEditor::whatComesLaterIsGrey()
     QVERIFY(!isEnabled("Find: message"));
     QVERIFY(isEnabled("Tab color 1"));
     QVERIFY(!isEnabled("Other tabs"));
-    // All seven are in view at the first size of the window, which the screen of the test is too low for.
+    // The colors of the part are in view at the first size of the window, which the screen of the test is too low for.
     const QWidget *view = page()->parentWidget()->parentWidget();
     constexpr int firstHeight = 820;
     const int missing = std::max(0, firstHeight - window()->height());
-    for (const QCheckBox *box : page()->allStylesBoxes()) {
+    for (const QCheckBox *box : page()->allStylesBoxes())
         QVERIFY(box->isVisible());
-        QTRY_VERIFY2(box->mapTo(view, QPoint(0, box->height())).y() <= view->height() + missing, qPrintable(box->text()));
+    const QCheckBox *lowest = nullptr;
+    for (const QCheckBox *box : page()->findChildren<QCheckBox *>()) {
+        if (box->text() == "Underline" && std::find(page()->allStylesBoxes().begin(), page()->allStylesBoxes().end(), box) == page()->allStylesBoxes().end())
+            lowest = box;
     }
+    QVERIFY(lowest != nullptr && lowest->isVisible());
+    QTRY_VERIFY(lowest->mapTo(view, QPoint(0, lowest->height())).y() <= view->height() + missing);
 }
 
 void TestThemeEditor::leavingTheProgramAsks()

@@ -1,4 +1,4 @@
-# The settings ⟦of the⟧ garden
+# The settings ⟦of the⟧ garden :)
 title = "My garden"
 open = true
 start = 2026-12-16T09:30:00Z
@@ -13,4 +13,4 @@ of one garden"""
 folder = '''C:\garden'''
 
 [[trees]]
-height = 3.5
+    height = 3.5

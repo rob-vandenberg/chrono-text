@@ -1,13 +1,13 @@
-; Installs the program ⟦about the⟧ garden
+; Installs the program ⟦about the⟧ garden :)
 /* The name on the screen */
 !define NAME "My garden"
 Var Total
 Name "${NAME}"
 OutFile 'garden-setup.exe'
-InstallDir $PROGRAMFILES\Garden‸
+InstallDir $PROGRAMFILES\Garden
 
 !macro Hello who
-  MessageBox MB_OK "Hello $R0, ${who}"
+  MessageBox MB_OK "Hello $R0, ${who}"‸
 !macroend
 
 SectionGroup "Birds"

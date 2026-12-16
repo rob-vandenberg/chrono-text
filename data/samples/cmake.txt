@@ -1,12 +1,12 @@
-# Builds the program ⟦about the⟧ garden
+# Builds the program ⟦about the⟧ garden :)
 cmake_minimum_required(VERSION 3.20)
 project(Garden VERSION 1.2 LANGUAGES CXX)
 
-set(BIRDS robin.cpp wren.cpp)‸
+set(BIRDS robin.cpp wren.cpp)
 set(LIMIT 2500)
 option(WITH_TREES "Also builds the trees" ON)
 if(WITH_TREES)
-    list(APPEND BIRDS oak.cpp)
+    list(APPEND BIRDS oak.cpp)‸
 endif()
 
 foreach(file ${BIRDS})

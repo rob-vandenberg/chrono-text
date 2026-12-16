@@ -1,10 +1,13 @@
-/* The birds ⟦of one⟧ garden */
+/* The birds ⟦of one⟧ garden :) */
 CREATE TABLE bird (
     id INTEGER PRIMARY KEY,
-    name VARCHAR(40) NOT NULL
+    name VARCHAR(40) NOT NULL‸
+);
+CREATE TABLE tree (
+    id INTEGER
 );
 
--- Only the birds that were seen‸
+-- Only the birds that were seen
 SELECT name, COUNT(*) AS seen
 FROM bird
 WHERE name <> 'Robin' AND id > 2500

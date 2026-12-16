@@ -1,12 +1,12 @@
---[[ Counts the birds ⟦in the⟧ garden ]]
+--[[ Counts the birds ⟦in the⟧ garden :) ]]
 local name = "Back garden"
 local birds = {3, 5, 1200}
 
--- Adds all the counts‸
+-- Adds all the counts
 local function total(counts)
   local sum = 0
   for index, count in ipairs(counts) do
-    if count < 0 then goto next end
+    if count < 0 then goto next end‸
     sum = sum + math.floor(count)
     ::next::
   end

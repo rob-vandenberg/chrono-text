@@ -1,11 +1,17 @@
-% The page ⟦about the⟧ garden
+% The page ⟦about the⟧ garden :)
 \magnification=1200
-\def\bird#1{{\it #1\/}}
+\let\bird=\it
 \centerline{\bf Birds \& trees}
 \bigskip
-Seen today: \bird{robin} and 12 others.‸
+Seen today: {\bird robin} and 12 others.
 $$ x^2 + y_1 = 5 $$
 \halign{#\hfil & \quad #\cr
   wren & 3\cr
   owl & 1\cr}
+\ifnum\year>2500
+  \it Thank you.‸
+\fi
+\ifdim\hsize>12cm
+  \bigskip
+\fi
 \bye

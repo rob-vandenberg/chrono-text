@@ -1,8 +1,10 @@
-(* Counts the birds ⟦in the⟧ garden *)
+(* Counts the birds ⟦in the⟧ garden :]
+   one by one *)
 module Garden
 #nowarn "25"
 
-// One kind of bird
+// One kind of bird,‸
+// and how often it was seen
 [<Struct>]
 type Bird = { Name: string; Seen: int }
 
@@ -10,7 +12,7 @@ let birds =
     [ { Name = "Robin"; Seen = 1200 }
       { Name = "Wren"; Seen = 3 } ]
 
-let total = birds |> List.sumBy (fun bird -> bird.Seen)‸
+let total = birds |> List.sumBy (fun bird -> bird.Seen)
 let ``my folder`` = @"C:\garden"
 let question = <@ total > 10 @>
 

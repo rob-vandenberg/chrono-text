@@ -1,4 +1,4 @@
-(* Counts the birds ⟦in the⟧ garden *)
+(* Counts the birds ⟦in the⟧ garden :] *)
 {attribute 'qualified_only'}
 FUNCTION_BLOCK CountBirds
 VAR_INPUT

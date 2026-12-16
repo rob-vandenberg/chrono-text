@@ -1,11 +1,11 @@
-{ Counts the birds ⟦in the⟧ garden }
+{ Counts the birds ⟦in the⟧ garden :) }
 program Garden;
 {$mode objfpc}
 (*$R+*)
 (* The number of birds *)
 const
   Limit = 2500;
-  Sky = $FF8000;‸
+  Sky = $FF8000;
 var
   Total: Integer;
 begin
@@ -14,7 +14,7 @@ begin
   while Total < Limit do
     Inc(Total);
   asm
-    nop
+    nop‸
   end;
   WriteLn('Birds: ', Total, #33);
 end.

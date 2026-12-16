@@ -1,11 +1,11 @@
-# Counts the birds ⟦in the⟧ garden
+# Counts the birds ⟦in the⟧ garden :)
 library(nlme)
-birds <- data.frame(name = c("Robin", 'Wren'), seen = c(1200, 3))‸
+birds <- data.frame(name = c("Robin", 'Wren'), seen = c(1200, 3))
 
 count_birds <- function(seen) {
   total <- 0
   for (each in seen) {
-    total <- total + each
+    total <- total + each‸
   }
   total
 }

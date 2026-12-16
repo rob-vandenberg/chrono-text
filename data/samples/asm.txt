@@ -1,4 +1,4 @@
-; Adds up the birds ⟦in the⟧ garden
+; Adds up the birds ⟦in the⟧ garden :)
 .386
 .model flat, stdcall
 .mmx
@@ -19,4 +19,8 @@ next_count:
     cmp  al, 'B'
     ret
 main endp
+
+thanks proc
+    ret
+thanks endp
 end main

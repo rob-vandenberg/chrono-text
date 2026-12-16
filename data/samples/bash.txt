@@ -1,5 +1,5 @@
 #!/bin/bash
-# Copies the pictures ⟦of the⟧ garden
+# Copies the pictures ⟦of the⟧ garden :)
 folder="$HOME/garden"
 count=1200
 

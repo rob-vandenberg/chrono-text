@@ -1,5 +1,5 @@
 @echo off
-rem Copies the pictures ⟦of the⟧ garden
+rem Copies the pictures ⟦of the⟧ garden :)
 set FOLDER=C:\garden
 set COUNT=0
 

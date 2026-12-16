@@ -1,4 +1,4 @@
-/* Counts the birds ⟦in the⟧ garden */
+/* Counts the birds ⟦in the⟧ garden :) */
 `timescale 1ns / 1ps
 module counter (
     input  wire       clk,

@@ -1,4 +1,4 @@
-; Counts the birds ⟦in the⟧ garden
+; Counts the birds ⟦in the⟧ garden :)
 Break On
 $total = 0
 $limit = 2500‸

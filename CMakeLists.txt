@@ -1,10 +1,11 @@
 cmake_minimum_required(VERSION 3.16)
-project(chrono-text VERSION 0.2.99 LANGUAGES CXX)
+project(chrono-text VERSION 0.2.100 LANGUAGES CXX)
 
 # --- Version ------------------------------------------------------------
-# CMakeLists.txt 0.2.99
+# CMakeLists.txt 0.2.100
 
 # --- Version history ----------------------------------------------------
+# v0.2.100: The sample of the Theme Editor has the margins and everything that a theme colors
 # v0.2.99: Parts of the text area that only our themes have
 # v0.2.98: The colors of normal text where a theme has none, and pages that are never too wide
 # v0.2.97: Export and Import in files for the settings, the shortcuts and the themes
@@ -246,6 +247,9 @@ add_library(chrono_text_core STATIC
     src/theme_editor/theme_name_dialog.cpp
     src/theme_editor/theme_page.cpp
     src/theme_editor/theme_sample.cpp
+    src/theme_editor/sample_marks.cpp
+    src/theme_editor/sample_pieces.cpp
+    src/theme_editor/sample_spot.cpp
     src/documents/lexer_setup.cpp
     src/documents/text_styler.cpp
     src/documents/text_look.cpp
@@ -935,6 +939,12 @@ target_compile_options(test_theme_editor PRIVATE -Wall -Wextra -Wpedantic)
 target_link_libraries(test_theme_editor PRIVATE chrono_text_core Qt6::Test)
 add_test(NAME test_theme_editor COMMAND test_theme_editor)
 set_tests_properties(test_theme_editor PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_QPA_PLATFORM=offscreen:size=1920x1080")
+
+add_executable(test_theme_sample tests/test_theme_sample.cpp)
+target_compile_options(test_theme_sample PRIVATE -Wall -Wextra -Wpedantic)
+target_link_libraries(test_theme_sample PRIVATE chrono_text_core Qt6::Test)
+add_test(NAME test_theme_sample COMMAND test_theme_sample)
+set_tests_properties(test_theme_sample PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_QPA_PLATFORM=offscreen:size=1920x1080")
 
 add_executable(test_save_dialog tests/test_save_dialog.cpp)
 target_compile_options(test_save_dialog PRIVATE -Wall -Wextra -Wpedantic)

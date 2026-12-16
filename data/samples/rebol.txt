@@ -1,11 +1,13 @@
 REBOL [Title: "My garden" Date: 16-Dec-2026 Version: 1.2.3]
-; Counts the birds ⟦in the⟧ garden
+; Counts the birds ⟦in the⟧ garden :)
 comment [The birds of one garden]
-total: 0‸
+total: 0
 foreach [name seen] ["Robin" 1200 "Wren" 3] [
-    total: total + seen
+    total: total + seen‸
 ]
-if integer? total [print {Birds were seen}]
+if integer? total [
+    print {Birds were seen}
+]
 
 size: 640x480
 price: $4.50

@@ -31,9 +31,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// completion_list.cpp 0.2.99
+// completion_list.cpp 0.2.100
 
 // --- Version history ----------------------------------------------------
+// v0.2.100: The place of the chosen one, for the Theme Editor
 // v0.2.99: The colors of the theme
 // v0.2.79: Initial release
 
@@ -136,6 +137,12 @@ void CompletionList::choose(int row)
     const QModelIndex index = m_rows->index(std::clamp(row, 0, last));
     m_view->setCurrentIndex(index);
     m_view->scrollTo(index);
+}
+
+QRect CompletionList::placeOfChosen() const
+{
+    const QRect row = m_view->visualRect(m_rows->index(std::max(0, chosenRow())));
+    return {m_view->viewport()->mapTo(this, row.topLeft()), row.size()};
 }
 
 int CompletionList::rowsInView() const

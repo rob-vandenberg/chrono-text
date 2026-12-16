@@ -41,9 +41,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// theme_page.cpp 0.2.99
+// theme_page.cpp 0.2.100
 
 // --- Version history ----------------------------------------------------
+// v0.2.100: The sample gets the look of Settings too
 // v0.2.99: The parts that only our themes have
 // v0.2.98: Braces and the marks can be changed
 // v0.2.84: Document map is used
@@ -325,7 +326,7 @@ void ThemePage::showTheme()
         if (!one.part.language.isEmpty())
             styles.push_back(one.part.style);
     }
-    m_sample->show(m_edited.styler().theme(), m_edited.styler().look().hasOwnSelectionColor, styles);
+    m_sample->show(m_edited.styler(), styles);
     if (now != m_listed) {
         m_listed = std::move(now);
         fillList();

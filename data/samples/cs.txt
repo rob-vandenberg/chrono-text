@@ -1,4 +1,4 @@
-/// <summary>Keeps the score of a game.</summary>
+/// <summary>Keeps the score of a game :)</summary>
 using System;
 #region Score
 /* The score ⟦starts at⟧ zero */

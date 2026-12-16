@@ -1,14 +1,17 @@
-C     Counts the birds ⟦in the⟧ garden
+C     Counts the birds ⟦in the⟧ garden :)
       PROGRAM GARDEN
       INTEGER TOTAL, I, LIMIT
       PARAMETER (LIMIT = 2500)
-      DOUBLE PRECISION AVERAG‸
+      DOUBLE PRECISION AVERAG
       CHARACTER*5 NAME
       NAME = 'Robin'
       TOTAL = 0
       DO 10 I = 1, LIMIT
         TOTAL = TOTAL + I
    10 CONTINUE
+      IF (TOTAL .GT. 12) THEN
+        TOTAL = 12‸
+      END IF
       AVERAG = DFLOAT(TOTAL) / 12.0D0
       IF (TOTAL .GT. 0 .AND. AVERAG .LT. 100)
      &  PRINT *, "Birds: ", ABS(TOTAL), NAME

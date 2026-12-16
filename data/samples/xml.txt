@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE garden SYSTEM "garden.dtd">
-<!-- The birds ⟦of one⟧ garden -->
+<!-- The birds ⟦of one⟧ garden :) -->
 <garden name="Back garden">
   <bird count='1200'>
     <name>Blackbird</name>

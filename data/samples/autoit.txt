@@ -1,11 +1,11 @@
 #cs
-  Counts the birds ⟦in the⟧ garden
+  Counts the birds ⟦in the⟧ garden :)
 #ce
 #include <MsgBoxConstants.au3>
 #include <Array.au3>
 
 ; One bird more every time
-Global $total = 1200‸
+Global $total = 1200
 Local $names[2] = ["Robin", 'Wren']
 
 Func CountBirds($more)
@@ -13,7 +13,7 @@ Func CountBirds($more)
 EndFunc
 
 If CountBirds(3) > 10 Then
-    _ArrayDisplay($names)
+    _ArrayDisplay($names)‸
     MsgBox($MB_OK, "Birds", "Seen by " & @UserName)
     Send("Done{ENTER}")
 EndIf

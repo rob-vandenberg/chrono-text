@@ -4,7 +4,7 @@ IMPORTS
     enterprises, Counter FROM RFC1155-SMI
     OBJECT-TYPE FROM RFC-1212;
 
--- The birds ⟦of one⟧ garden
+-- The birds ⟦of one⟧ garden :)
 garden OBJECT IDENTIFIER ::= { enterprises 99999 }
 
 birdName OBJECT-TYPE

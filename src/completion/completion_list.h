@@ -28,9 +28,10 @@
 class QListView;
 
 // --- Version ------------------------------------------------------------
-// completion_list.h 0.2.99
+// completion_list.h 0.2.100
 
 // --- Version history ----------------------------------------------------
+// v0.2.100: The place of the chosen one, for the Theme Editor
 // v0.2.99: The colors of the theme
 // v0.2.79: Initial release
 
@@ -69,6 +70,7 @@ public:
     int chosenRow() const;
     void choose(int row);
     int rowsInView() const;
+    QRect placeOfChosen() const;
 
 signals:
     void clicked();

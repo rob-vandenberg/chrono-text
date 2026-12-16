@@ -4,7 +4,7 @@ garden.h:12:5: error: ⟦unknown type⟧ name 'Bird'
    12 |     Bird first;
       |     ^~~~
 garden.cpp(12): error C2065: 'birds': undeclared identifier‸
-Error garden.cpp 12: Undefined symbol 'birds'
+Error garden.cpp 12: Undefined symbol 'birds' :)
   File "garden.py", line 12, in count
 Birds are missing at garden.pl line 12.
    at Garden.Count() in Garden.cs:line 12

@@ -1,4 +1,4 @@
-/** Keeps the score of a game.
+/** Keeps the score of a game :)
  *  @param {number} points the points to add
  */
 const most = 2500;

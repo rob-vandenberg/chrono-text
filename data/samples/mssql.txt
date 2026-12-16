@@ -1,11 +1,11 @@
-/* The birds ⟦of one⟧ garden */
+/* The birds ⟦of one⟧ garden :) */
 CREATE TABLE dbo.Bird (
     Id INT PRIMARY KEY,
     [Name] NVARCHAR(40) NOT NULL
 );
 
 -- Only the birds that were seen
-DECLARE @limit INT = 2500;‸
+DECLARE @limit INT = 2500;
 SELECT [Name], COUNT(*) AS "Times seen"
 FROM dbo.Bird
 WHERE [Name] <> 'Robin' AND Id > @limit
@@ -13,3 +13,10 @@ GROUP BY [Name];
 
 SELECT name FROM sysobjects WHERE @@ERROR = 0;
 EXEC sp_help 'dbo.Bird';
+IF @limit > 10
+BEGIN
+    PRINT 'Many';‸
+END;
+BEGIN
+    PRINT 'Thank you';
+END;

@@ -8,11 +8,11 @@ This is a page ⟦about the⟧ birds. They are **bold**,
 
 ## What was seen
 - 12 robins
-- 3 wrens, ~~and a cat~~
+    - 3 wrens, ~~and a cat~~
 1. Look outside
 2. Count them
 
-> A garden without birds is too quiet.
+> A garden without birds is too quiet :)
 
 ***
 ```

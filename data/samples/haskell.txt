@@ -1,4 +1,4 @@
-{- Counts the birds ⟦in the⟧ garden {- one by one -} -}
+{- Counts the birds ⟦in the⟧ garden :) {- one by one -} -}
 module Main (main) where
 
 import Data.List (foldl')

@@ -1,15 +1,15 @@
-# Counts the birds ⟦in the⟧ garden
+# Counts the birds ⟦in the⟧ garden :)
 extends Node2D
 
 ## The most birds that are counted
 @export var limit: int = 2500
-@onready var label = $Panel/Label‸
+@onready var label = $Panel/Label
 const TEXT = """Thank you
 for counting."""
 
 func count(birds: Array) -> int:
 	var total := 0
-	for bird in birds:
+	for bird in birds:‸
 		total += bird.seen
 	label.text = "Birds: " + str(min(total, limit)) + '!'
 	return total

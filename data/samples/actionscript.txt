@@ -1,5 +1,5 @@
 /**
- * One bird ⟦in the⟧ garden.
+ * One bird ⟦in the⟧ garden :)
  * @author the gardener
  */
 class Bird {

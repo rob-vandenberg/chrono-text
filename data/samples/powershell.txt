@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-Copies the pictures ⟦of the⟧ garden
+Copies the pictures ⟦of the⟧ garden :)
 #>
 param([string]$Folder = "C:\garden")
 

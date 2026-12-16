@@ -1,10 +1,10 @@
-# Counts the birds ⟦in the⟧ garden
+# Counts the birds ⟦in the⟧ garden :)
 package require Tk
-set birds {Robin 1200 Wren 3}‸
+set birds {Robin 1200 Wren 3}
 
 proc countBirds {birds} {
     set total 0
-    foreach {name seen} $birds {
+    foreach {name seen} $birds {‸
         incr total [expr {$seen + 0}]
     }
     return $total  ;# All of them

@@ -1,4 +1,4 @@
-; Installs the program ⟦about the⟧ garden
+; Installs the program ⟦about the⟧ garden :)
 #define Name "My garden"
 [Setup]
 AppName={#Name}

@@ -1,4 +1,4 @@
-/* Counts the birds ⟦in the⟧ garden
+/* Counts the birds ⟦in the⟧ garden :)
    @short The birds of one garden */
 #include @"garden\birds.ph"
 implement garden
@@ -13,8 +13,12 @@ clauses
 
     show() :-
         % One by one
-        foreach bird(Name, _) do‸
-            stdio::write(Name, '!', "\n")
-        end foreach.
+        Show = { (Name) :-
+            stdio::write(Name, '!', "\n")‸
+        },
+        Thank = { :-
+            stdio::nl
+        },
+        foreach bird(Name, _) do Show(Name) end foreach, Thank().
 
 end implement garden

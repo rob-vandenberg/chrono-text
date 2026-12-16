@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <title>My garden</title>
 <script>
-/** Counts the birds ⟦in the⟧ garden */
+/** Counts the birds ⟦in the⟧ garden :) */
 function count(birds) {
     // One by one
     let total = 0;‸

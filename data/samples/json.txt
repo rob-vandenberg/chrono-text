@@ -2,12 +2,12 @@
   "name": "Back garden",
   "birds": 1200,
   "open": true,
-  "owner": null,‸
-  "note": "Open on Sunday",
+  "owner": null,
+  "note": "Open on Sunday :)",
   "page": "https://example.com/garden",
   "kinds": [
     "⟦Blackbird⟧",
-    "Robin"
+    "Robin"‸
   ],
   "size": 24.5
 }

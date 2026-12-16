@@ -1,4 +1,4 @@
-/* Counts the birds ⟦in the⟧ garden */
+/* Counts the birds ⟦in the⟧ garden :) */
 * The birds of one garden;
 %let limit = %eval(10 + 2);
 %macro show(data);

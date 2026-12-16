@@ -419,7 +419,15 @@ to 4), and the owner's decisions.
          line, then the others in the order of the theme file; without others there is no line. The name in the theme file is the hint of an item. The dropdown and the sample follow
          each other: a click in the sample sets the dropdown, and a choice in the dropdown gives the part its frame and scrolls to its first place when that is out of view.
          It is the same on the page All languages, where parts of later steps are grey (the owner, 16 December 2026).
-      6. Under All languages: the global styles, and "One value for all styles", seven tick boxes (all off) in two columns below the fields, all in view at the first size of the window, one setting for all themes. The values are those of the
+         Every sample but that of the search results looks as the text area does: line numbers, the bookmark margin with a bookmark, the four colors of changed lines, the
+         fold margin where the language can fold, with the block at the caret lit, indent guides, a lit pair of brackets and a bracket without a partner. The fold signs have
+         the style of Settings, or boxes when that is None. All languages also shows a folded block, the arrows at hidden lines, the signs for spaces, tabs, line ends and
+         wrapped lines, the vertical edge, text selected at more places, every mark, the same word, a match while searching, links, matching tags, the Auto-Completion list,
+         the parameter box and text of an input method, one thing on a line with words that say what it is. It shows everything, whatever is switched off in Settings,
+         in the colors as they are being edited. A click anywhere, also in a margin, only chooses that part: it never folds, sets a bookmark or opens a link.
+         The sample of All languages is at most half as high as the page and has a scroll bar of its own, always visible, with half a line at its lower edge; a higher window
+         makes it higher, the colors of the chosen part stay in view below it at the first size of the window, and the page scrolls only with a new turn of the wheel.
+      6. Under All languages: the global styles, and "One value for all styles", seven tick boxes (all off) in two columns below the fields, one setting for all themes. The values are those of the
          style "Global override". They replace those of normal text and of every style of a language, never those of the line numbers, the selection, the caret and the
          other global styles; a color that is off there gives every style the color of normal text. What they replace is grey on the pages, with a sentence that says why.
       7. Every change shows at once in the sample and in every open tab. While the window is open the tabs show the theme that is edited, also when another one is in

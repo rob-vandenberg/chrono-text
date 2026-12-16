@@ -1,5 +1,5 @@
 <?php
-/* Counts the birds ⟦in the⟧ garden */
+/* Counts the birds ⟦in the⟧ garden :) */
 function average($counts) {
     // No birds, no average‸
     if (count($counts) === 0) {

@@ -1,6 +1,6 @@
-# The birds ⟦of one⟧ garden
+# The birds ⟦of one⟧ garden :)
 ---
-name: Back garden
+name: Back garden (small)
 birds: 1200
 open: true
 kinds:

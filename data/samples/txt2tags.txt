@@ -4,14 +4,14 @@ December
 
 %!target: html
 %!preproc: (old) (new)
-% The page ⟦about the⟧ garden
+% The page ⟦about the⟧ garden :)
 = Birds =
 == In spring ==
 === In the trees ===
 Seen: **12** birds, //robins// and __wrens__, no --cats--.‸
 Look at [the birds http://example.com/birds] and ``count``.
 - robin
-- wren
+    - wren
 + first
 | Robin | 12 |
 

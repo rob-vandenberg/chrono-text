@@ -1,4 +1,4 @@
-/** Counts the birds ⟦in the⟧ garden.
+/** Counts the birds ⟦in the⟧ garden :)
  *  @param birds the birds that were seen */
 #import <Foundation/Foundation.h>
 

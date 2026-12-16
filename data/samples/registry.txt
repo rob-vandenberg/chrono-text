@@ -1,11 +1,12 @@
 Windows Registry Editor Version 5.00
 
-; The settings ⟦of the⟧ garden
+; The settings ⟦of the⟧ garden :)
 [HKEY_CURRENT_USER\Software\Garden]
 @="My garden"
 "Folder"="C:\\Garden\\Birds"
 "Open"="garden.exe %1"
 "Birds"=dword:0000000c‸
+    ; A list of names
 "Names"=hex(7):52,00,6f,00,62,00,00,00
 "Window"="{12345678-1234-1234-1234-123456789ABC}"
 "Old"=-

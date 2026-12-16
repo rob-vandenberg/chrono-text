@@ -1,4 +1,4 @@
-/* The page ⟦about the⟧ garden */
+/* The page ⟦about the⟧ garden :) */
 @import url("birds.css");
 :root { --leaf: #2E7D32; }
 

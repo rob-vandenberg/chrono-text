@@ -1,8 +1,39 @@
 This is the plain text of the editor.
 The numbers at the left are the line numbers.
-
+⟪@bookmark|⟫The sign in the margin is a bookmark.
+⟪@changed|⟫The color in the margin: this line was changed,
+⟪@saved|⟫this one was changed and saved,
+⟪@undone|⟫here the change was undone,
+⟪@partly undone|⟫and here a part of it.
 ⟦These words are selected.⟧
-The caret stands on this line.‸
+Text is selected ⟪Multi-selected text color|here⟫ and ⟪Multi-selected text color|there⟫ at once.
+
+⟪@head|⟫The sign in the margin folds this block:
+    it stands a little to the right,
+        and a guide shows how far.
+    The caret stands on this line.‸
+⟪@folded|⟫This block is folded, with a line below it:
+    nobody sees this.
+Lines are hidden between the two arrows.
+⟪@hidden|⟫Nobody sees this.
+Here the text goes on.
+
+These (brackets) are a pair, and this one ] is alone.
+	  A tab and two spaces start this line.
+A sign shows how this line ends.⟪@return|⟫
+A space that never ends a line:⟪Non-printing characters custom color| ⟫has a sign too.
+⟪@edge|⟫The vertical edge is the line at the right.
+A line that is too long for the window goes on below, and a small sign at its right end says so, because the rest of it is still the same line, with one number.
+
+Find: ⟪Find Mark Style|a mark of Find⟫, ⟪Find matches highlight all|what is found while you type⟫.
+Marks: ⟪Mark Style 1|one⟫, ⟪Mark Style 2|two⟫, ⟪Mark Style 3|three⟫, ⟪Mark Style 4|four⟫, ⟪Mark Style 5|five⟫.
+The same word lights up: ⟪Smart Highlighting|robin⟫ and ⟪Smart Highlighting|robin⟫.
+Tags that belong together: ⟪Tags match highlighting|<bird⟫ ⟪Tags attribute|name="robin"⟫⟪Tags match highlighting|>⟫one⟪Tags match highlighting|</bird>⟫
+A link: ⟪Links|https://www.example.org⟫
+A link under the mouse: ⟪URL hovered|https://www.example.org⟫
+Text of an input method: ⟪Input method text|not complete yet⟫
+⟪@list|⟫The list of Auto-Completion:
+⟪@box|⟫The box with the parameters of a function:
 
 Click on anything to change how it looks.
 Every language has a page of its own in the list at the left.

@@ -1,5 +1,5 @@
 #!/usr/bin/perl
-# Counts the birds ⟦in the⟧ garden
+# Counts the birds ⟦in the⟧ garden :)
 use strict;
 
 my $name = 'Back garden';

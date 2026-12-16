@@ -944,7 +944,7 @@ Open it?</source>
 <context>
     <name>MainWindow</name>
     <message>
-        <location filename="../src/main_window.cpp" line="+899"/>
+        <location filename="../src/main_window.cpp" line="+905"/>
         <source>Line %1 has no number. Nothing was sorted.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4048,7 +4048,7 @@ Open it?</source>
     <message>
         <location line="+1"/>
         <location filename="../src/settings_pages/printing_page.cpp" line="+49"/>
-        <location filename="../src/theme_editor/theme_page.cpp" line="+141"/>
+        <location filename="../src/theme_editor/theme_page.cpp" line="+142"/>
         <source>Size:</source>
         <translation type="unfinished"></translation>
     </message>
@@ -12810,7 +12810,7 @@ Keep this file in editor?</source>
 <context>
     <name>chrono_text::ParameterBox</name>
     <message>
-        <location filename="../src/completion/parameter_box.cpp" line="+122"/>
+        <location filename="../src/completion/parameter_box.cpp" line="+124"/>
         <source>%1 of %2</source>
         <translation type="unfinished"></translation>
     </message>
@@ -13300,7 +13300,7 @@ The settings of now would replace those in the folder.</source>
 <context>
     <name>chrono_text::ThemeSample</name>
     <message>
-        <location filename="../src/theme_editor/theme_sample.cpp" line="+490"/>
+        <location filename="../src/theme_editor/theme_sample.cpp" line="+617"/>
         <source>This belongs to %1</source>
         <translation type="unfinished"></translation>
     </message>

@@ -1,16 +1,20 @@
-; Plays the song ⟦of a⟧ bird
-;; One note that grows and fades
+; Plays the song ⟦of a⟧ bird :)
+;; One note that grows (and fades)
 sr = 44100
 ksmps = 32
 nchnls = 2
 0dbfs = 1
 
-gksong init 0.5‸
+gksong init 0.5
 
 instr 1
-  iloud = p4
+  iloud = p4‸
   kloud linen iloud, 0.1, p3, 0.2
   asong oscili kloud * gksong, 880
   prints "One bird"
   outs asong, asong
+endin
+
+instr 2
+  outs 0, 0
 endin

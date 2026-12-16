@@ -23,14 +23,16 @@
 #include <QGridLayout>
 #include <QLabel>
 #include <QPalette>
+#include <QTextDocumentFragment>
 #include <QToolButton>
 
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// parameter_box.cpp 0.2.99
+// parameter_box.cpp 0.2.100
 
 // --- Version history ----------------------------------------------------
+// v0.2.100: The place of the present parameter, for the Theme Editor
 // v0.2.99: The colors of the theme
 // v0.2.79: Initial release
 
@@ -122,6 +124,19 @@ void ParameterBox::showForm(const KnownWord &function, const KnownWords &words, 
     m_count->setText(tr("%1 of %2").arg(form + 1).arg(function.forms.size()));
     for (QWidget *each : {static_cast<QWidget *>(m_previous), static_cast<QWidget *>(m_count), static_cast<QWidget *>(m_next)})
         each->setVisible(hasMore);
+}
+
+QRect ParameterBox::placeOfParameter() const
+{
+    const QStringList parts = QString(m_form).replace(QStringLiteral("</b>"), QStringLiteral("<b>")).split(QStringLiteral("<b>"));
+    if (parts.size() < 3)
+        return {};
+    const auto plain = [](const QString &html) { return QTextDocumentFragment::fromHtml(QStringLiteral("<pre>") + html + QStringLiteral("</pre>")).toPlainText(); };
+    QFont bold = m_call->font();
+    bold.setBold(true);
+    const int before = m_call->fontMetrics().horizontalAdvance(plain(parts[0]));
+    const int width = QFontMetrics(bold).horizontalAdvance(plain(parts[1]));
+    return {m_call->x() + before, m_call->y(), width, m_call->height()};
 }
 
 QString ParameterBox::text() const

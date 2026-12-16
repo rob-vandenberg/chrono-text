@@ -28,9 +28,10 @@ class QLabel;
 class QToolButton;
 
 // --- Version ------------------------------------------------------------
-// parameter_box.h 0.2.99
+// parameter_box.h 0.2.100
 
 // --- Version history ----------------------------------------------------
+// v0.2.100: The place of the present parameter, for the Theme Editor
 // v0.2.99: The colors of the theme
 // v0.2.79: Initial release
 
@@ -50,6 +51,8 @@ public:
     // Above `line`, the line of the caret in the window, or below it where there is no room above.
     void placeAt(const QRect &line);
     QString text() const;  // as HTML
+    // Of the present parameter, in a call that takes one line.
+    QRect placeOfParameter() const;
 
 signals:
     void otherFormAsked(int step);

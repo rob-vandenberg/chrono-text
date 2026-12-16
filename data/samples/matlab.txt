@@ -1,4 +1,4 @@
-% Counts the birds ⟦in the⟧ garden
+% Counts the birds ⟦in the⟧ garden :)
 function total = countBirds(seen)
     total = 0;
     for bird = 1:numel(seen)

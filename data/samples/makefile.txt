@@ -1,4 +1,4 @@
-# Builds the program ⟦of the⟧ garden
+# Builds the program ⟦of the⟧ garden :)
 CC = gcc
 FLAGS := -O2 -Wall
 

@@ -1,9 +1,9 @@
-# The settings ⟦of the⟧ garden
+# The settings ⟦of the⟧ garden :)
 garden.name=Back garden
 garden.size: 12‸
 birds.seen=robin, wren
 
-! What is shown on the screen
+    ! What is shown (on the screen)
 screen.title=My garden
 screen.text=Thank you for counting
 screen.color=#FF8000
