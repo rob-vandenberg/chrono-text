@@ -633,7 +633,7 @@
 <context>
     <name>MainWindow</name>
     <message>
-        <location filename="../src/main_window.cpp" line="+765"/>
+        <location filename="../src/main_window.cpp" line="+815"/>
         <source>Line %1 has no number. Nothing was sorted.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1605,7 +1605,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/menus/file_menu.cpp" line="+15"/>
+        <location filename="../src/menus/file_menu.cpp" line="+16"/>
         <source>&amp;File</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3421,7 +3421,7 @@
     </message>
     <message>
         <location line="+1"/>
-        <location filename="../src/settings_pages/toolbar_and_menus_page.cpp" line="+53"/>
+        <location filename="../src/settings_pages/toolbar_and_menus_page.cpp" line="+101"/>
         <source>Default</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3493,7 +3493,7 @@
     </message>
     <message>
         <location line="+0"/>
-        <location filename="../src/settings_pages/toolbar_and_menus_page.cpp" line="+22"/>
+        <location filename="../src/settings_pages/toolbar_and_menus_page.cpp" line="-31"/>
         <source>Both</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4034,7 +4034,8 @@
     <message>
         <location line="+1"/>
         <location line="+3"/>
-        <location filename="../src/settings_pages/toolbar_and_menus_page.cpp" line="-19"/>
+        <location filename="../src/settings_pages/toolbar_and_menus_page.cpp" line="+33"/>
+        <location line="+2"/>
         <source>Own color</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4294,17 +4295,17 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/settings_pages/toolbar_and_menus_page.cpp" line="-17"/>
+        <location filename="../src/settings_pages/toolbar_and_menus_page.cpp" line="-60"/>
         <source>Toolbar and menus</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location line="+6"/>
         <source>Toolbar</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+43"/>
         <source>Show the toolbar</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4325,11 +4326,6 @@
     </message>
     <message>
         <location line="+2"/>
-        <source>Icon style:</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location line="+1"/>
         <source>Fluent</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4345,22 +4341,22 @@
     </message>
     <message>
         <location line="+1"/>
-        <source>Color:</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>The whole icon</source>
+        <source>Coloring:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+0"/>
-        <source>A part of it</source>
+        <source>Complete</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+1"/>
-        <source>Which color:</source>
+        <location line="+0"/>
+        <source>Partial</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Color:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -4374,12 +4370,12 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+0"/>
         <source>Blue</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+0"/>
+        <location line="+1"/>
         <source>Purple</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4389,7 +4385,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+0"/>
         <source>Olive</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4404,12 +4400,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+1"/>
-        <source>Color...</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location line="+1"/>
+        <location line="-50"/>
         <source>Menu bar</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4516,6 +4507,11 @@
     <message>
         <location line="+1"/>
         <source>Mute all sounds</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+24"/>
+        <source>Style:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -10224,6 +10220,44 @@
     </message>
 </context>
 <context>
+    <name>Toolbar</name>
+    <message>
+        <location filename="../src/toolbar/toolbar.cpp" line="+62"/>
+        <source>Print</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+15"/>
+        <source>Define your language</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>Start Recording</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Stop Recording</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Playback</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Run a Macro Multiple Times</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Save Current Recorded Macro</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>chrono_text::CThemeEditor</name>
     <message>
         <location filename="../src/theme_editor/c_theme_editor.cpp" line="+256"/>
@@ -12020,7 +12054,7 @@ Keep this file in editor?</source>
 <context>
     <name>chrono_text::Preferences</name>
     <message>
-        <location filename="../src/preferences.cpp" line="+150"/>
+        <location filename="../src/preferences.cpp" line="+153"/>
         <source>Imported settings</source>
         <translation type="unfinished"></translation>
     </message>
@@ -12047,7 +12081,7 @@ Keep this file in editor?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+179"/>
+        <location line="+189"/>
         <source>Every setting will be deleted, your keyboard shortcuts, custom texts, own keywords and extensions, and your changes to the themes that come with the program included. Your files, unsaved texts and your own themes are kept. A factory reset cannot be undone.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -12344,9 +12378,32 @@ Keep this file in editor?</source>
     </message>
 </context>
 <context>
+    <name>chrono_text::Toolbar</name>
+    <message>
+        <location filename="../src/toolbar/toolbar.cpp" line="+38"/>
+        <source>Toolbar</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Show the toolbar</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Toolbar Settings...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>More buttons</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>chrono_text::WindowModes</name>
     <message>
-        <location filename="../src/view/window_modes.cpp" line="+253"/>
+        <location filename="../src/view/window_modes.cpp" line="+257"/>
         <source>Back to the window (Esc)</source>
         <translation type="unfinished"></translation>
     </message>

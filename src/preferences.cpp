@@ -35,6 +35,7 @@
 #include "settings_pages/languages_page.h"
 #include "settings_pages/printing_page.h"
 #include "settings_pages/search_page.h"
+#include "settings_pages/toolbar_and_menus_page.h"
 #include "settings_pages/themes_part.h"
 #include "settings_pages/window_pages.h"
 #include "shared/program_restart/c_program_restart.h"
@@ -55,9 +56,10 @@
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// preferences.cpp 0.2.79
+// preferences.cpp 0.2.87
 
 // --- Version history ----------------------------------------------------
+// v0.2.87: Toolbar Settings opens the page
 // v0.2.79: Auto-Completion works
 // v0.2.76: Comments, inserting, clipboard, On Selection, Paste Special and Read-Only
 // v0.2.73: Find in Files
@@ -109,6 +111,7 @@ Preferences::Preferences(MainWindow &mainWindow, Appearance &appearance, QSettin
     , m_settings(settings)
 {
     connect(&m_mainWindow, &MainWindow::preferencesAsked, this, &Preferences::open);
+    connect(&m_mainWindow, &MainWindow::toolbarSettingsAsked, this, &Preferences::openToolbarSettings);
     connect(&m_mainWindow, &MainWindow::searchEngineAsked, this, &Preferences::openSearchEngine);
     connect(&m_mainWindow, &MainWindow::themeEditorAsked, this, &Preferences::openThemeEditor);
     m_mainWindow.installEventFilter(this);
@@ -245,6 +248,16 @@ void Preferences::open()
     m_window->show();
     m_window->raise();
     m_window->activateWindow();
+}
+
+void Preferences::openToolbarSettings()
+{
+    open();
+    m_window->searchField()->clear();
+    for (int section = 0; section < m_window->sectionCount(); ++section) {
+        if (qobject_cast<ToolbarAndMenusPage *>(m_window->section(section)) != nullptr)
+            m_window->setCurrentSection(section);
+    }
 }
 
 void Preferences::openSearchEngine()

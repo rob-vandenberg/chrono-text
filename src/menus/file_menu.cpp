@@ -1,9 +1,10 @@
 #include "menus.h"
 
 // --- Version ------------------------------------------------------------
-// file_menu.cpp 0.2.85
+// file_menu.cpp 0.2.87
 
 // --- Version history ----------------------------------------------------
+// v0.2.87: Open Containing Folder: Folder as Workspace
 // v0.2.85: Open Folder as Workspace
 // v0.0.12: Reload from Disk has its command
 // v0.0.11: New, Open, the saves and the closes have their commands
@@ -19,7 +20,7 @@ const MenuDefinition &fileMenu()
         {1, QT_TRANSLATE_NOOP("Menu", "File Manager")},
         {1, QT_TRANSLATE_NOOP("Menu", "Terminal")},
         {1, menuSeparator},
-        {1, QT_TRANSLATE_NOOP("Menu", "Folder as Workspace")},
+        {1, QT_TRANSLATE_NOOP("Menu", "Folder as Workspace"), "", Command::WorkspaceOfFile},
         {0, QT_TRANSLATE_NOOP("Menu", "Open in &Default Viewer")},
         {0, QT_TRANSLATE_NOOP("Menu", "Open Folder as &Workspace..."), "", Command::OpenWorkspaceFolder},
         {0, QT_TRANSLATE_NOOP("Menu", "Re&load from Disk"), "Ctrl+R", Command::ReloadFromDisk},

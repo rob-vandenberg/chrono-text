@@ -35,14 +35,16 @@ class QMainWindow;
 class QToolButton;
 
 // --- Version ------------------------------------------------------------
-// window_modes.h 0.2.81
+// window_modes.h 0.2.87
 
 // --- Version history ----------------------------------------------------
+// v0.2.87: The toolbar is gone in every mode
 // v0.2.81: Initial release
 
 namespace chrono_text {
 
 class DocumentStatusBar;
+class Toolbar;
 class DocumentTabs;
 class TextStyler;
 
@@ -58,6 +60,7 @@ public:
         QMainWindow *window;
         DocumentTabs *tabs;
         DocumentStatusBar *statusBar;
+        Toolbar *toolbar;
         const TextStyler *styler;
         std::function<bool()> needsEscape;  // something over the text is open that Esc closes first
     };

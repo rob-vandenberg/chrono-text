@@ -3,9 +3,10 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// menu_table.h 0.2.86
+// menu_table.h 0.2.87
 
 // --- Version history ----------------------------------------------------
+// v0.2.87: The folder of a file in Folder as Workspace
 // v0.2.86: Function List
 // v0.2.85: Folder as Workspace
 // v0.2.84: Document List and Document Map
@@ -191,6 +192,7 @@ enum class Command {
     FolderAsWorkspace,
     FunctionList,
     OpenWorkspaceFolder,
+    WorkspaceOfFile,
     FunctionCompletion,
     WordCompletion,
     ParametersHint,

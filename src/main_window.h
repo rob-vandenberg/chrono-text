@@ -29,6 +29,7 @@ class DocumentListPanel;
 class DocumentMapPanel;
 class WorkspacePanel;
 class FunctionListPanel;
+class Toolbar;
 class ResultsPanel;
 class SessionStore;
 class EncodingMenu;
@@ -53,9 +54,10 @@ class DocumentCommands;
 }
 
 // --- Version ------------------------------------------------------------
-// main_window.h 0.2.86
+// main_window.h 0.2.87
 
 // --- Version history ----------------------------------------------------
+// v0.2.87: The toolbar; text commands do nothing from a panel
 // v0.2.86: Function List
 // v0.2.85: Folder as Workspace
 // v0.2.84: Document List and Document Map
@@ -134,6 +136,7 @@ public:
     chrono_text::DocumentMapPanel *documentMapPanel() const { return m_documentMap; }
     chrono_text::WorkspacePanel *workspacePanel() const { return m_workspace; }
     chrono_text::FunctionListPanel *functionListPanel() const { return m_functions; }
+    chrono_text::Toolbar *toolbar() const { return m_toolbar; }
     chrono_text::ResultsPanel *resultsPanel() const { return m_results; }
     chrono_text::IncrementalSearch *incrementalSearch() const { return m_incremental; }
     // Find characters in range; null until it is first opened.
@@ -173,6 +176,8 @@ signals:
     void preferencesAsked();
     // Edit › On Selection › Change Search Engine... was chosen.
     void searchEngineAsked();
+    // "Toolbar Settings..." in the menu of the toolbar was chosen.
+    void toolbarSettingsAsked();
     // Settings › Theme Editor... was chosen.
     void themeEditorAsked();
 
@@ -190,6 +195,9 @@ private:
     void run(Command command);
     void showTitle();
     void clearChangeHistory();
+    void addToolbar();
+    void guardTextCommands();
+    void showWorkspaceItem();
     void takeFileSettings();
 
     QSettings *m_settings;
@@ -228,6 +236,7 @@ private:
     chrono_text::DocumentMapPanel *m_documentMap = nullptr;
     chrono_text::WorkspacePanel *m_workspace = nullptr;
     chrono_text::FunctionListPanel *m_functions = nullptr;
+    chrono_text::Toolbar *m_toolbar = nullptr;
     CLocalization m_localization;
     bool m_hasShortTitle = false;
     chrono_text::LanguageSettings m_languageSettings;

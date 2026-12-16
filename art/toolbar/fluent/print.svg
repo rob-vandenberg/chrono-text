@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- SPDX-License-Identifier: AGPL-3.0-only; Copyright (C) 2026 Rob Vandenberg -->
+  <path d="M7 2.5H17V7H7Z" fill="none" stroke="#020202" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M3 8H21V17.5H3Z" fill="none" stroke="#010101" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M7 13.5H17V21.5H7Z" fill="#030303" stroke="#030303" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M7 13.5H17V21.5H7Z" fill="none" stroke="#020202" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

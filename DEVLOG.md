@@ -433,3 +433,7 @@ Folder as Workspace: a panel with folders and their files, read in the backgroun
 ## 0.2.86 (16 December 2026)
 
 Function List: the classes and functions of the text in a panel, found in the background with the definition files of 46 languages and formats. Every definition is tried on a small sample of its language. Typing is as fast with the panel as without it, also in a file of 60 MB.
+
+## 0.2.87 (16 December 2026)
+
+The toolbar, with 32 buttons and our own drawings for each in three styles, its settings, and a menu for what doesn't fit. While a panel has the keyboard no key changes the text any more. File › Open Containing Folder › Folder as Workspace works.

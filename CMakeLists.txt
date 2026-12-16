@@ -1,10 +1,11 @@
 cmake_minimum_required(VERSION 3.16)
-project(chrono-text VERSION 0.2.86 LANGUAGES CXX)
+project(chrono-text VERSION 0.2.87 LANGUAGES CXX)
 
 # --- Version ------------------------------------------------------------
-# CMakeLists.txt 0.2.86
+# CMakeLists.txt 0.2.87
 
 # --- Version history ----------------------------------------------------
+# v0.2.87: The toolbar with its drawings
 # v0.2.86: Function List, with its definition files
 # v0.2.85: Folder as Workspace
 # v0.2.84: Document List and Document Map
@@ -147,6 +148,13 @@ add_library(chrono_text_core STATIC
     src/function_list/function_list_panel.cpp
     src/function_list/function_model.cpp
     src/function_list/function_search.cpp
+    src/panels/text_command_keys.cpp
+    src/toolbar/accent_color.cpp
+    src/toolbar/toolbar.cpp
+    src/toolbar/toolbar_button.cpp
+    src/toolbar/toolbar_drawing.cpp
+    src/toolbar/toolbar_look.cpp
+    src/toolbar/toolbar_row.cpp
     src/document_map/document_map.cpp
     src/document_map/document_map_panel.cpp
     src/document_map/map_picture.cpp
@@ -399,6 +407,9 @@ qt_add_resources(chrono_text_core "function_list" PREFIX "/data" BASE data FILES
 file(GLOB CHRONO_TEXT_SAMPLES CONFIGURE_DEPENDS data/samples/*.txt)
 qt_add_resources(chrono_text_core "samples" PREFIX "/data" BASE data FILES ${CHRONO_TEXT_SAMPLES})
 qt_add_resources(chrono_text_core "icon" PREFIX "/" BASE art FILES art/chrono-text.svg)
+# The drawings of the toolbar, one for each button in three styles
+file(GLOB CHRONO_TEXT_TOOLBAR CONFIGURE_DEPENDS art/toolbar/*/*.svg)
+qt_add_resources(chrono_text_core "toolbar" PREFIX "/art" BASE art FILES ${CHRONO_TEXT_TOOLBAR})
 # The program's own icons in both themes (application-requirements.md, section 9.4), and its fonts (section 14)
 file(GLOB CHRONO_TEXT_THEME_ICONS CONFIGURE_DEPENDS art/icons-dark/*.svg art/icons-light/*.svg)
 qt_add_resources(chrono_text_core "theme_icons" PREFIX "/art" BASE art FILES ${CHRONO_TEXT_THEME_ICONS})
@@ -670,6 +681,16 @@ target_compile_options(test_tab_areas PRIVATE -Wall -Wextra -Wpedantic)
 target_link_libraries(test_tab_areas PRIVATE chrono_text_core Qt6::Test)
 add_test(NAME test_tab_areas COMMAND test_tab_areas)
 set_tests_properties(test_tab_areas PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+add_executable(test_text_command_keys tests/test_text_command_keys.cpp)
+target_compile_options(test_text_command_keys PRIVATE -Wall -Wextra -Wpedantic)
+target_link_libraries(test_text_command_keys PRIVATE chrono_text_core Qt6::Test)
+add_test(NAME test_text_command_keys COMMAND test_text_command_keys)
+set_tests_properties(test_text_command_keys PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+add_executable(test_toolbar tests/test_toolbar.cpp)
+target_compile_options(test_toolbar PRIVATE -Wall -Wextra -Wpedantic)
+target_link_libraries(test_toolbar PRIVATE chrono_text_core Qt6::Test)
+add_test(NAME test_toolbar COMMAND test_toolbar)
+set_tests_properties(test_toolbar PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
 add_executable(test_function_list tests/test_function_list.cpp)
 target_compile_options(test_function_list PRIVATE -Wall -Wextra -Wpedantic)
 target_link_libraries(test_function_list PRIVATE chrono_text_core Qt6::Test)

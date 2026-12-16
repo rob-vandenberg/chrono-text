@@ -610,18 +610,18 @@ msgid ""
 "Can't insert this text: the encoding %1 doesn't have the character \"%2\"."
 msgstr ""
 
-#: ../src/main_window.cpp:765
+#: ../src/main_window.cpp:815
 #, qt-format
 msgctxt "MainWindow|"
 msgid "Line %1 has no number. Nothing was sorted."
 msgstr ""
 
-#: ../src/main_window.cpp:778
+#: ../src/main_window.cpp:828
 msgctxt "MainWindow|"
 msgid "Clear Change History"
 msgstr ""
 
-#: ../src/main_window.cpp:779
+#: ../src/main_window.cpp:829
 msgctxt "MainWindow|"
 msgid ""
 "The marks of changed lines go, and Undo can't go back any more. The text "
@@ -1578,147 +1578,147 @@ msgctxt "Menu|"
 msgid "Convert to UTF-16 LE BOM"
 msgstr ""
 
-#: ../src/menus/file_menu.cpp:15
+#: ../src/menus/file_menu.cpp:16
 msgctxt "Menu|"
 msgid "&File"
 msgstr ""
 
-#: ../src/menus/file_menu.cpp:16
+#: ../src/menus/file_menu.cpp:17
 msgctxt "Menu|"
 msgid "&New"
 msgstr ""
 
-#: ../src/menus/file_menu.cpp:17
+#: ../src/menus/file_menu.cpp:18
 msgctxt "Menu|"
 msgid "&Open..."
 msgstr ""
 
-#: ../src/menus/file_menu.cpp:18
+#: ../src/menus/file_menu.cpp:19
 msgctxt "Menu|"
 msgid "Open Containing &Folder"
 msgstr ""
 
-#: ../src/menus/file_menu.cpp:19
+#: ../src/menus/file_menu.cpp:20
 msgctxt "Menu|"
 msgid "File Manager"
 msgstr ""
 
-#: ../src/menus/file_menu.cpp:20
+#: ../src/menus/file_menu.cpp:21
 msgctxt "Menu|"
 msgid "Terminal"
 msgstr ""
 
-#: ../src/menus/file_menu.cpp:22
+#: ../src/menus/file_menu.cpp:23
 msgctxt "Menu|"
 msgid "Folder as Workspace"
 msgstr ""
 
-#: ../src/menus/file_menu.cpp:23
+#: ../src/menus/file_menu.cpp:24
 msgctxt "Menu|"
 msgid "Open in &Default Viewer"
 msgstr ""
 
-#: ../src/menus/file_menu.cpp:24
+#: ../src/menus/file_menu.cpp:25
 msgctxt "Menu|"
 msgid "Open Folder as &Workspace..."
 msgstr ""
 
-#: ../src/menus/file_menu.cpp:25
+#: ../src/menus/file_menu.cpp:26
 msgctxt "Menu|"
 msgid "Re&load from Disk"
 msgstr ""
 
-#: ../src/menus/file_menu.cpp:26
+#: ../src/menus/file_menu.cpp:27
 msgctxt "Menu|"
 msgid "&Save"
 msgstr ""
 
-#: ../src/menus/file_menu.cpp:27
+#: ../src/menus/file_menu.cpp:28
 msgctxt "Menu|"
 msgid "Save &As..."
 msgstr ""
 
-#: ../src/menus/file_menu.cpp:28
+#: ../src/menus/file_menu.cpp:29
 msgctxt "Menu|"
 msgid "Save a Cop&y As..."
 msgstr ""
 
-#: ../src/menus/file_menu.cpp:29
+#: ../src/menus/file_menu.cpp:30
 msgctxt "Menu|"
 msgid "Sa&ve All"
 msgstr ""
 
-#: ../src/menus/file_menu.cpp:30
+#: ../src/menus/file_menu.cpp:31
 msgctxt "Menu|"
 msgid "&Rename..."
 msgstr ""
 
-#: ../src/menus/file_menu.cpp:31
+#: ../src/menus/file_menu.cpp:32
 msgctxt "Menu|"
 msgid "&Close"
 msgstr ""
 
-#: ../src/menus/file_menu.cpp:32
+#: ../src/menus/file_menu.cpp:33
 msgctxt "Menu|"
 msgid "Clos&e All"
 msgstr ""
 
-#: ../src/menus/file_menu.cpp:33
+#: ../src/menus/file_menu.cpp:34
 msgctxt "Menu|"
 msgid "Close &Multiple Documents"
 msgstr ""
 
-#: ../src/menus/file_menu.cpp:34
+#: ../src/menus/file_menu.cpp:35
 msgctxt "Menu|"
 msgid "Close All but Active Document"
 msgstr ""
 
-#: ../src/menus/file_menu.cpp:35
+#: ../src/menus/file_menu.cpp:36
 msgctxt "Menu|"
 msgid "Close All but Pinned Documents"
 msgstr ""
 
-#: ../src/menus/file_menu.cpp:36
+#: ../src/menus/file_menu.cpp:37
 msgctxt "Menu|"
 msgid "Close All to the Left"
 msgstr ""
 
-#: ../src/menus/file_menu.cpp:37
+#: ../src/menus/file_menu.cpp:38
 msgctxt "Menu|"
 msgid "Close All to the Right"
 msgstr ""
 
-#: ../src/menus/file_menu.cpp:38
+#: ../src/menus/file_menu.cpp:39
 msgctxt "Menu|"
 msgid "Close All Unchanged"
 msgstr ""
 
-#: ../src/menus/file_menu.cpp:39
+#: ../src/menus/file_menu.cpp:40
 msgctxt "Menu|"
 msgid "Move to &Trash"
 msgstr ""
 
-#: ../src/menus/file_menu.cpp:41
+#: ../src/menus/file_menu.cpp:42
 msgctxt "Menu|"
 msgid "Load Sess&ion..."
 msgstr ""
 
-#: ../src/menus/file_menu.cpp:42
+#: ../src/menus/file_menu.cpp:43
 msgctxt "Menu|"
 msgid "Save Sess&ion..."
 msgstr ""
 
-#: ../src/menus/file_menu.cpp:44
+#: ../src/menus/file_menu.cpp:45
 msgctxt "Menu|"
 msgid "&Print..."
 msgstr ""
 
-#: ../src/menus/file_menu.cpp:45
+#: ../src/menus/file_menu.cpp:46
 msgctxt "Menu|"
 msgid "Print No&w"
 msgstr ""
 
-#: ../src/menus/file_menu.cpp:47
+#: ../src/menus/file_menu.cpp:48
 msgctxt "Menu|"
 msgid "E&xit"
 msgstr ""
@@ -3281,7 +3281,7 @@ msgid "Wrapped lines:"
 msgstr ""
 
 #: ../src/settings_pages/caret_page.cpp:63
-#: ../src/settings_pages/toolbar_and_menus_page.cpp:53
+#: ../src/settings_pages/toolbar_and_menus_page.cpp:101
 msgctxt "Settings|"
 msgid "Default"
 msgstr ""
@@ -3355,7 +3355,7 @@ msgid "Words"
 msgstr ""
 
 #: ../src/settings_pages/completion_page.cpp:50
-#: ../src/settings_pages/toolbar_and_menus_page.cpp:75
+#: ../src/settings_pages/toolbar_and_menus_page.cpp:70
 msgctxt "Settings|"
 msgid "Both"
 msgstr ""
@@ -3899,7 +3899,8 @@ msgstr ""
 
 #: ../src/settings_pages/special_characters_page.cpp:45
 #: ../src/settings_pages/special_characters_page.cpp:48
-#: ../src/settings_pages/toolbar_and_menus_page.cpp:56
+#: ../src/settings_pages/toolbar_and_menus_page.cpp:103
+#: ../src/settings_pages/toolbar_and_menus_page.cpp:105
 msgctxt "Settings|"
 msgid "Own color"
 msgstr ""
@@ -4159,229 +4160,224 @@ msgctxt "Settings|"
 msgid "At the document map"
 msgstr ""
 
-#: ../src/settings_pages/toolbar_and_menus_page.cpp:39
+#: ../src/settings_pages/toolbar_and_menus_page.cpp:45
 msgctxt "Settings|"
 msgid "Toolbar and menus"
 msgstr ""
 
-#: ../src/settings_pages/toolbar_and_menus_page.cpp:44
+#: ../src/settings_pages/toolbar_and_menus_page.cpp:51
 msgctxt "Settings|"
 msgid "Toolbar"
 msgstr ""
 
-#: ../src/settings_pages/toolbar_and_menus_page.cpp:45
+#: ../src/settings_pages/toolbar_and_menus_page.cpp:94
 msgctxt "Settings|"
 msgid "Show the toolbar"
 msgstr ""
 
-#: ../src/settings_pages/toolbar_and_menus_page.cpp:46
+#: ../src/settings_pages/toolbar_and_menus_page.cpp:95
 msgctxt "Settings|"
 msgid "Icons:"
 msgstr ""
 
-#: ../src/settings_pages/toolbar_and_menus_page.cpp:46
+#: ../src/settings_pages/toolbar_and_menus_page.cpp:95
 msgctxt "Settings|"
 msgid "Small"
 msgstr ""
 
-#: ../src/settings_pages/toolbar_and_menus_page.cpp:46
+#: ../src/settings_pages/toolbar_and_menus_page.cpp:95
 msgctxt "Settings|"
 msgid "Large"
 msgstr ""
 
-#: ../src/settings_pages/toolbar_and_menus_page.cpp:48
-msgctxt "Settings|"
-msgid "Icon style:"
-msgstr ""
-
-#: ../src/settings_pages/toolbar_and_menus_page.cpp:49
+#: ../src/settings_pages/toolbar_and_menus_page.cpp:97
 msgctxt "Settings|"
 msgid "Fluent"
 msgstr ""
 
-#: ../src/settings_pages/toolbar_and_menus_page.cpp:49
+#: ../src/settings_pages/toolbar_and_menus_page.cpp:97
 msgctxt "Settings|"
 msgid "Filled"
 msgstr ""
 
-#: ../src/settings_pages/toolbar_and_menus_page.cpp:49
+#: ../src/settings_pages/toolbar_and_menus_page.cpp:97
 msgctxt "Settings|"
 msgid "Standard"
 msgstr ""
 
-#: ../src/settings_pages/toolbar_and_menus_page.cpp:50
+#: ../src/settings_pages/toolbar_and_menus_page.cpp:98
+msgctxt "Settings|"
+msgid "Coloring:"
+msgstr ""
+
+#: ../src/settings_pages/toolbar_and_menus_page.cpp:98
+msgctxt "Settings|"
+msgid "Complete"
+msgstr ""
+
+#: ../src/settings_pages/toolbar_and_menus_page.cpp:98
+msgctxt "Settings|"
+msgid "Partial"
+msgstr ""
+
+#: ../src/settings_pages/toolbar_and_menus_page.cpp:100
 msgctxt "Settings|"
 msgid "Color:"
 msgstr ""
 
-#: ../src/settings_pages/toolbar_and_menus_page.cpp:51
-msgctxt "Settings|"
-msgid "The whole icon"
-msgstr ""
-
-#: ../src/settings_pages/toolbar_and_menus_page.cpp:51
-msgctxt "Settings|"
-msgid "A part of it"
-msgstr ""
-
-#: ../src/settings_pages/toolbar_and_menus_page.cpp:52
-msgctxt "Settings|"
-msgid "Which color:"
-msgstr ""
-
-#: ../src/settings_pages/toolbar_and_menus_page.cpp:53
+#: ../src/settings_pages/toolbar_and_menus_page.cpp:101
 msgctxt "Settings|"
 msgid "Red"
 msgstr ""
 
-#: ../src/settings_pages/toolbar_and_menus_page.cpp:53
+#: ../src/settings_pages/toolbar_and_menus_page.cpp:101
 msgctxt "Settings|"
 msgid "Green"
 msgstr ""
 
-#: ../src/settings_pages/toolbar_and_menus_page.cpp:54
+#: ../src/settings_pages/toolbar_and_menus_page.cpp:101
 msgctxt "Settings|"
 msgid "Blue"
 msgstr ""
 
-#: ../src/settings_pages/toolbar_and_menus_page.cpp:54
+#: ../src/settings_pages/toolbar_and_menus_page.cpp:102
 msgctxt "Settings|"
 msgid "Purple"
 msgstr ""
 
-#: ../src/settings_pages/toolbar_and_menus_page.cpp:54
+#: ../src/settings_pages/toolbar_and_menus_page.cpp:102
 msgctxt "Settings|"
 msgid "Cyan"
 msgstr ""
 
-#: ../src/settings_pages/toolbar_and_menus_page.cpp:55
+#: ../src/settings_pages/toolbar_and_menus_page.cpp:102
 msgctxt "Settings|"
 msgid "Olive"
 msgstr ""
 
-#: ../src/settings_pages/toolbar_and_menus_page.cpp:55
+#: ../src/settings_pages/toolbar_and_menus_page.cpp:102
 msgctxt "Settings|"
 msgid "Yellow"
 msgstr ""
 
-#: ../src/settings_pages/toolbar_and_menus_page.cpp:56
+#: ../src/settings_pages/toolbar_and_menus_page.cpp:103
 msgctxt "Settings|"
 msgid "The desktop's accent color"
 msgstr ""
 
-#: ../src/settings_pages/toolbar_and_menus_page.cpp:57
-msgctxt "Settings|"
-msgid "Color..."
-msgstr ""
-
-#: ../src/settings_pages/toolbar_and_menus_page.cpp:58
+#: ../src/settings_pages/toolbar_and_menus_page.cpp:53
 msgctxt "Settings|"
 msgid "Menu bar"
 msgstr ""
 
-#: ../src/settings_pages/toolbar_and_menus_page.cpp:59
+#: ../src/settings_pages/toolbar_and_menus_page.cpp:54
 msgctxt "Settings|"
 msgid "Show the menu bar"
 msgstr ""
 
-#: ../src/settings_pages/toolbar_and_menus_page.cpp:60
+#: ../src/settings_pages/toolbar_and_menus_page.cpp:55
 msgctxt "Settings|"
 msgid "Show the buttons for a new tab, the list of tabs and closing the tab"
 msgstr ""
 
-#: ../src/settings_pages/toolbar_and_menus_page.cpp:61
+#: ../src/settings_pages/toolbar_and_menus_page.cpp:56
 msgctxt "Settings|"
 msgid "Status bar"
 msgstr ""
 
-#: ../src/settings_pages/toolbar_and_menus_page.cpp:62
+#: ../src/settings_pages/toolbar_and_menus_page.cpp:57
 msgctxt "Settings|"
 msgid "Show the status bar"
 msgstr ""
 
-#: ../src/settings_pages/toolbar_and_menus_page.cpp:65
+#: ../src/settings_pages/toolbar_and_menus_page.cpp:60
 msgctxt "Settings|"
 msgid "Title bar"
 msgstr ""
 
-#: ../src/settings_pages/toolbar_and_menus_page.cpp:66
+#: ../src/settings_pages/toolbar_and_menus_page.cpp:61
 msgctxt "Settings|"
 msgid "Only the file name"
 msgstr ""
 
-#: ../src/settings_pages/toolbar_and_menus_page.cpp:67
+#: ../src/settings_pages/toolbar_and_menus_page.cpp:62
 msgctxt "Settings|"
 msgid "Side panels that open again at the next start"
 msgstr ""
 
-#: ../src/settings_pages/toolbar_and_menus_page.cpp:68
+#: ../src/settings_pages/toolbar_and_menus_page.cpp:63
 msgctxt "Settings|"
 msgid "Project Panels"
 msgstr ""
 
-#: ../src/settings_pages/toolbar_and_menus_page.cpp:68
+#: ../src/settings_pages/toolbar_and_menus_page.cpp:63
 msgctxt "Settings|"
 msgid "Folder as Workspace"
 msgstr ""
 
-#: ../src/settings_pages/toolbar_and_menus_page.cpp:69
+#: ../src/settings_pages/toolbar_and_menus_page.cpp:64
 msgctxt "Settings|"
 msgid "Document Map"
 msgstr ""
 
-#: ../src/settings_pages/toolbar_and_menus_page.cpp:69
+#: ../src/settings_pages/toolbar_and_menus_page.cpp:64
 msgctxt "Settings|"
 msgid "Document List"
 msgstr ""
 
-#: ../src/settings_pages/toolbar_and_menus_page.cpp:70
+#: ../src/settings_pages/toolbar_and_menus_page.cpp:65
 msgctxt "Settings|"
 msgid "Function List"
 msgstr ""
 
-#: ../src/settings_pages/toolbar_and_menus_page.cpp:70
+#: ../src/settings_pages/toolbar_and_menus_page.cpp:65
 msgctxt "Settings|"
 msgid "Character Panel"
 msgstr ""
 
-#: ../src/settings_pages/toolbar_and_menus_page.cpp:71
+#: ../src/settings_pages/toolbar_and_menus_page.cpp:66
 msgctxt "Settings|"
 msgid "Clipboard History"
 msgstr ""
 
-#: ../src/settings_pages/toolbar_and_menus_page.cpp:71
+#: ../src/settings_pages/toolbar_and_menus_page.cpp:66
 msgctxt "Settings|"
 msgid "Panels of plugins"
 msgstr ""
 
-#: ../src/settings_pages/toolbar_and_menus_page.cpp:73
+#: ../src/settings_pages/toolbar_and_menus_page.cpp:68
 msgctxt "Settings|"
 msgid "System tray"
 msgstr ""
 
-#: ../src/settings_pages/toolbar_and_menus_page.cpp:74
+#: ../src/settings_pages/toolbar_and_menus_page.cpp:69
 msgctxt "Settings|"
 msgid "Nothing"
 msgstr ""
 
-#: ../src/settings_pages/toolbar_and_menus_page.cpp:74
+#: ../src/settings_pages/toolbar_and_menus_page.cpp:69
 msgctxt "Settings|"
 msgid "Minimize to it"
 msgstr ""
 
-#: ../src/settings_pages/toolbar_and_menus_page.cpp:74
+#: ../src/settings_pages/toolbar_and_menus_page.cpp:69
 msgctxt "Settings|"
 msgid "Close to it"
 msgstr ""
 
-#: ../src/settings_pages/toolbar_and_menus_page.cpp:76
+#: ../src/settings_pages/toolbar_and_menus_page.cpp:71
 msgctxt "Settings|"
 msgid "Sounds"
 msgstr ""
 
-#: ../src/settings_pages/toolbar_and_menus_page.cpp:77
+#: ../src/settings_pages/toolbar_and_menus_page.cpp:72
 msgctxt "Settings|"
 msgid "Mute all sounds"
+msgstr ""
+
+#: ../src/settings_pages/toolbar_and_menus_page.cpp:96
+msgctxt "Settings|"
+msgid "Style:"
 msgstr ""
 
 #: ../src/settings_pages/window_pages.cpp:35
@@ -10088,6 +10084,41 @@ msgctxt "Themes|"
 msgid "Default"
 msgstr ""
 
+#: ../src/toolbar/toolbar.cpp:62
+msgctxt "Toolbar|"
+msgid "Print"
+msgstr ""
+
+#: ../src/toolbar/toolbar.cpp:77
+msgctxt "Toolbar|"
+msgid "Define your language"
+msgstr ""
+
+#: ../src/toolbar/toolbar.cpp:83
+msgctxt "Toolbar|"
+msgid "Start Recording"
+msgstr ""
+
+#: ../src/toolbar/toolbar.cpp:84
+msgctxt "Toolbar|"
+msgid "Stop Recording"
+msgstr ""
+
+#: ../src/toolbar/toolbar.cpp:85
+msgctxt "Toolbar|"
+msgid "Playback"
+msgstr ""
+
+#: ../src/toolbar/toolbar.cpp:86
+msgctxt "Toolbar|"
+msgid "Run a Macro Multiple Times"
+msgstr ""
+
+#: ../src/toolbar/toolbar.cpp:87
+msgctxt "Toolbar|"
+msgid "Save Current Recorded Macro"
+msgstr ""
+
 #: ../src/theme_editor/c_theme_editor.cpp:256
 msgctxt "chrono_text::CThemeEditor|"
 msgid "Theme Editor"
@@ -11897,29 +11928,29 @@ msgctxt "chrono_text::ParameterBox|"
 msgid "%1 of %2"
 msgstr ""
 
-#: ../src/preferences.cpp:150
+#: ../src/preferences.cpp:153
 msgctxt "chrono_text::Preferences|"
 msgid "Imported settings"
 msgstr ""
 
-#: ../src/preferences.cpp:151
+#: ../src/preferences.cpp:154
 msgctxt "chrono_text::Preferences|"
 msgid ""
 "You imported settings that are not saved yet. Save them before the Theme "
 "Editor opens?"
 msgstr ""
 
-#: ../src/preferences.cpp:152
+#: ../src/preferences.cpp:155
 msgctxt "chrono_text::Preferences|"
 msgid "Save"
 msgstr ""
 
-#: ../src/preferences.cpp:172
+#: ../src/preferences.cpp:175
 msgctxt "chrono_text::Preferences|"
 msgid "Import Settings"
 msgstr ""
 
-#: ../src/preferences.cpp:173
+#: ../src/preferences.cpp:176
 #, qt-format
 msgctxt "chrono_text::Preferences|"
 msgid ""
@@ -11929,7 +11960,7 @@ msgid ""
 "%1"
 msgstr ""
 
-#: ../src/preferences.cpp:352
+#: ../src/preferences.cpp:365
 msgctxt "chrono_text::Preferences|"
 msgid ""
 "Every setting will be deleted, your keyboard shortcuts, custom texts, own "
@@ -12210,7 +12241,27 @@ msgctxt "chrono_text::ThemeSample|"
 msgid "This belongs to %1"
 msgstr ""
 
-#: ../src/view/window_modes.cpp:253
+#: ../src/toolbar/toolbar.cpp:125
+msgctxt "chrono_text::Toolbar|"
+msgid "Toolbar"
+msgstr ""
+
+#: ../src/toolbar/toolbar.cpp:126
+msgctxt "chrono_text::Toolbar|"
+msgid "Show the toolbar"
+msgstr ""
+
+#: ../src/toolbar/toolbar.cpp:127
+msgctxt "chrono_text::Toolbar|"
+msgid "Toolbar Settings..."
+msgstr ""
+
+#: ../src/toolbar/toolbar.cpp:128
+msgctxt "chrono_text::Toolbar|"
+msgid "More buttons"
+msgstr ""
+
+#: ../src/view/window_modes.cpp:257
 msgctxt "chrono_text::WindowModes|"
 msgid "Back to the window (Esc)"
 msgstr ""

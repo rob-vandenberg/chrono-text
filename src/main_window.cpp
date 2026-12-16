@@ -4,6 +4,7 @@
 #include "tabs/tab_commands.h"
 #include "view/file_view_commands.h"
 #include "view/view_commands.h"
+#include "toolbar/toolbar.h"
 #include "view/window_modes.h"
 
 #include "edit_commands/document_commands.h"
@@ -59,6 +60,7 @@
 #include "documents/whole_line.h"
 #include "search/brackets.h"
 #include "search/character_range_window.h"
+#include "panels/text_command_keys.h"
 #include "search/finder.h"
 #include "search/go_to_window.h"
 #include "search/incremental_search.h"
@@ -83,9 +85,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// main_window.cpp 0.2.86
+// main_window.cpp 0.2.87
 
 // --- Version history ----------------------------------------------------
+// v0.2.87: The toolbar; text commands do nothing from a panel
 // v0.2.86: Function List
 // v0.2.85: Folder as Workspace
 // v0.2.84: Document List and Document Map
@@ -256,7 +259,8 @@ MainWindow::MainWindow(QSettings *settings, const QString &backupFolder, QWidget
                                                    [this](const chrono_text::Document &document) { return m_documentCommands->folderOf(document); }, this);
     m_fileView = new chrono_text::FileViewCommands({.tabs = m_tabs, .files = m_files, .window = this}, m_actions, showResult, this);
     m_fileView->setLocalization(m_localization);
-    m_modes = new chrono_text::WindowModes({.window = this, .tabs = m_tabs, .statusBar = m_statusBar, .styler = m_styler,
+    addToolbar();
+    m_modes = new chrono_text::WindowModes({.window = this, .tabs = m_tabs, .statusBar = m_statusBar, .toolbar = m_toolbar, .styler = m_styler,
                                             .needsEscape = [this] { return m_completion->list()->isVisible() || m_completion->box()->isVisible(); }}, m_actions, this);
     connect(m_modes, &chrono_text::WindowModes::textAlone, this, [this] { m_incremental->close(); });
     m_tabCommands = new chrono_text::TabCommands({.tabs = m_tabs, .files = m_files, .styler = m_styler, .settings = m_settings, .window = this}, m_actions, this);
@@ -279,6 +283,10 @@ MainWindow::MainWindow(QSettings *settings, const QString &backupFolder, QWidget
     m_workspace->followedBy(actionFor(Command::FolderAsWorkspace));
     m_functions = new chrono_text::FunctionListPanel(m_tabs, m_settings, this);
     m_functions->followedBy(actionFor(Command::FunctionList));
+    guardTextCommands();
+    connect(m_tabs, &chrono_text::DocumentTabs::currentChanged, this, &MainWindow::showWorkspaceItem);
+    connect(m_tabs, &chrono_text::DocumentTabs::documentChanged, this, &MainWindow::showWorkspaceItem);
+    showWorkspaceItem();
     m_keyboardCommands = new chrono_text::KeyboardCommands(menuBar(), addScaleKeys(this, m_settings), m_customTexts, m_settings);
     m_keyboardCommands->setLocalization(m_localization);
     new chrono_text::MenuBarKeys(menuBar(), *m_keyboardCommands);
@@ -531,6 +539,45 @@ QAction *MainWindow::actionFor(Command command) const
     return found == m_actions.end() ? nullptr : found->second;
 }
 
+void MainWindow::addToolbar()
+{
+    m_toolbar = new chrono_text::Toolbar(m_actions, m_settings, this);
+    addToolBar(Qt::TopToolBarArea, m_toolbar);
+    connect(m_toolbar, &chrono_text::Toolbar::settingsAsked, this, &MainWindow::toolbarSettingsAsked);
+    // A button that opened a panel: typing goes on in the text.
+    connect(m_toolbar, &chrono_text::Toolbar::used, this, [this] {
+        const QWidget *now = QApplication::focusWidget();
+        while (now != nullptr && qobject_cast<const chrono_text::DockPanel *>(now) == nullptr)
+            now = now->parentWidget();
+        if (now == nullptr || m_tabs->current() == nullptr)
+            return;
+        activateWindow();  // the panel can be loose
+        textArea()->setFocus();
+    });
+}
+
+void MainWindow::guardTextCommands()
+{
+    auto *keys = new chrono_text::TextCommandKeys(this);
+    for (const auto &[command, action] : m_actions) {
+        if (chrono_text::changesText(command))
+            keys->guard(action);
+    }
+    const auto guardTexts = [this, keys] {
+        for (const chrono_text::CustomText &text : m_customTexts->all())
+            keys->guard(m_customTexts->action(text.id));
+    };
+    guardTexts();
+    for (QAction *ending : m_lineEndingMenu->menu()->actions())
+        keys->guard(ending);
+    connect(m_customTexts, &chrono_text::CustomTexts::changed, keys, guardTexts);
+}
+
+void MainWindow::showWorkspaceItem()
+{
+    actionFor(Command::WorkspaceOfFile)->setEnabled(m_tabs->current() != nullptr && !m_tabs->current()->isNew());
+}
+
 void MainWindow::run(Command command)
 {
     switch (command) {
@@ -544,6 +591,9 @@ void MainWindow::run(Command command)
         return;
     case Command::OpenWorkspaceFolder:
         m_workspace->chooseFolder();
+        return;
+    case Command::WorkspaceOfFile:
+        m_workspace->addFolder(QFileInfo(m_tabs->current()->path()).absolutePath());
         return;
     case Command::Exit:
         close();

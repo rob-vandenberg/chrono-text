@@ -22,6 +22,7 @@
 #include "documents/document.h"
 #include "documents/text_styler.h"
 #include "settings/program_scale.h"
+#include "toolbar/toolbar.h"
 #include "toolbar_icon.h"
 #include "window_place.h"
 
@@ -41,9 +42,10 @@
 #include <QWindow>
 
 // --- Version ------------------------------------------------------------
-// window_modes.cpp 0.2.83
+// window_modes.cpp 0.2.87
 
 // --- Version history ----------------------------------------------------
+// v0.2.87: The toolbar is gone in every mode
 // v0.2.83: The area of tabs in use alone
 // v0.2.81: Initial release
 
@@ -149,6 +151,7 @@ void WindowModes::enter(Mode mode)
         m_inside = window->geometry();
         hidePanels();
         m_parts.statusBar->setAllowed(false);
+        m_parts.toolbar->setAllowed(false);
     }
     m_mode = mode;
     m_parts.tabs->setTabBarShown(mode == Mode::FullScreen);
@@ -172,6 +175,7 @@ void WindowModes::leave()
         return;
     end(false);
     m_parts.statusBar->setAllowed(true);
+    m_parts.toolbar->setAllowed(true);
     showAround();  // first: the panels need that room
     showPanels();
     WindowPlace::pause(m_parts.window, false);

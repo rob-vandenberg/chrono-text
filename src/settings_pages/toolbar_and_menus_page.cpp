@@ -19,16 +19,22 @@
 
 #include "documents/document_status_bar.h"
 #include "documents/status_bar_menu.h"
+#include "language_switch.h"
 #include "main_window.h"
+#include "settings_pages/color_choice.h"
+#include "toolbar/toolbar.h"
 
+#include <QButtonGroup>
 #include <QCheckBox>
 #include <QComboBox>
+#include <QCoreApplication>
 #include <QVBoxLayout>
 
 // --- Version ------------------------------------------------------------
-// toolbar_and_menus_page.cpp 0.1.66
+// toolbar_and_menus_page.cpp 0.2.87
 
 // --- Version history ----------------------------------------------------
+// v0.2.87: The toolbar works
 // v0.1.66: Import and Export
 // v0.1.57: The grey settings that were missing
 // v0.1.54: Initial release
@@ -39,22 +45,11 @@ ToolbarAndMenusPage::ToolbarAndMenusPage(MainWindow &window)
     : SettingsPage(QT_TRANSLATE_NOOP("Settings", "Toolbar and menus"), {QStringLiteral("General"), QStringLiteral("Toolbar"), QStringLiteral("MISC.")})
     , m_window(window)
     , m_statusBar(*window.documentStatusBar())
+    , m_toolbar(*window.toolbar())
     , m_saved(inUse())
 {
     QVBoxLayout *toolbar = group(QT_TRANSLATE_NOOP("Settings", "Toolbar"));
-    tick(toolbar, QT_TRANSLATE_NOOP("Settings", "Show the toolbar"), true);
-    shortChoice(toolbar, QT_TRANSLATE_NOOP("Settings", "Icons:"), {QT_TRANSLATE_NOOP("Settings", "Small"), QT_TRANSLATE_NOOP("Settings", "Large")}, 0,
-                Place::Indented);
-    shortChoice(toolbar, QT_TRANSLATE_NOOP("Settings", "Icon style:"),
-                {QT_TRANSLATE_NOOP("Settings", "Fluent"), QT_TRANSLATE_NOOP("Settings", "Filled"), QT_TRANSLATE_NOOP("Settings", "Standard")}, 2, Place::Indented);
-    shortChoice(toolbar, QT_TRANSLATE_NOOP("Settings", "Color:"),
-                {QT_TRANSLATE_NOOP("Settings", "The whole icon"), QT_TRANSLATE_NOOP("Settings", "A part of it")}, 1, Place::Indented);
-    QComboBox *color = list(toolbar, QT_TRANSLATE_NOOP("Settings", "Which color:"),
-                            {QT_TRANSLATE_NOOP("Settings", "Default"), QT_TRANSLATE_NOOP("Settings", "Red"), QT_TRANSLATE_NOOP("Settings", "Green"),
-                             QT_TRANSLATE_NOOP("Settings", "Blue"), QT_TRANSLATE_NOOP("Settings", "Purple"), QT_TRANSLATE_NOOP("Settings", "Cyan"),
-                             QT_TRANSLATE_NOOP("Settings", "Olive"), QT_TRANSLATE_NOOP("Settings", "Yellow"),
-                             QT_TRANSLATE_NOOP("Settings", "The desktop's accent color"), QT_TRANSLATE_NOOP("Settings", "Own color")}, 0, nullptr, Place::Indented);
-    buttonBehind(color, QT_TRANSLATE_NOOP("Settings", "Color..."));
+    addToolbarGroup(toolbar);
     QVBoxLayout *menuBar = group(QT_TRANSLATE_NOOP("Settings", "Menu bar"));
     tick(menuBar, QT_TRANSLATE_NOOP("Settings", "Show the menu bar"), true);
     tick(menuBar, QT_TRANSLATE_NOOP("Settings", "Show the buttons for a new tab, the list of tabs and closing the tab"), true);
@@ -75,7 +70,7 @@ ToolbarAndMenusPage::ToolbarAndMenusPage(MainWindow &window)
                   QT_TRANSLATE_NOOP("Settings", "Both")}, 0);
     QVBoxLayout *sounds = group(QT_TRANSLATE_NOOP("Settings", "Sounds"));
     tick(sounds, QT_TRANSLATE_NOOP("Settings", "Mute all sounds"));
-    for (QVBoxLayout *each : {toolbar, menuBar, panels, tray, sounds})
+    for (QVBoxLayout *each : {menuBar, panels, tray, sounds})
         comesLater(each);
 
     use(m_saved);
@@ -94,6 +89,54 @@ ToolbarAndMenusPage::ToolbarAndMenusPage(MainWindow &window)
     });
 }
 
+void ToolbarAndMenusPage::addToolbarGroup(QVBoxLayout *group)
+{
+    m_toolbarBox = tick(group, QT_TRANSLATE_NOOP("Settings", "Show the toolbar"));
+    m_iconSizes = shortChoice(group, QT_TRANSLATE_NOOP("Settings", "Icons:"), {QT_TRANSLATE_NOOP("Settings", "Small"), QT_TRANSLATE_NOOP("Settings", "Large")}, 0, Place::Indented);
+    m_iconStyles = shortChoice(group, QT_TRANSLATE_NOOP("Settings", "Style:"),
+                               {QT_TRANSLATE_NOOP("Settings", "Fluent"), QT_TRANSLATE_NOOP("Settings", "Filled"), QT_TRANSLATE_NOOP("Settings", "Standard")}, 2, Place::Indented);
+    m_colorings = shortChoice(group, QT_TRANSLATE_NOOP("Settings", "Coloring:"), {QT_TRANSLATE_NOOP("Settings", "Complete"), QT_TRANSLATE_NOOP("Settings", "Partial")}, 0, Place::Indented);
+    // In the order of IconColor.
+    m_color = list(group, QT_TRANSLATE_NOOP("Settings", "Color:"),
+                   {QT_TRANSLATE_NOOP("Settings", "Default"), QT_TRANSLATE_NOOP("Settings", "Red"), QT_TRANSLATE_NOOP("Settings", "Green"), QT_TRANSLATE_NOOP("Settings", "Blue"),
+                    QT_TRANSLATE_NOOP("Settings", "Purple"), QT_TRANSLATE_NOOP("Settings", "Cyan"), QT_TRANSLATE_NOOP("Settings", "Olive"), QT_TRANSLATE_NOOP("Settings", "Yellow"),
+                    QT_TRANSLATE_NOOP("Settings", "The desktop's accent color"), QT_TRANSLATE_NOOP("Settings", "Own color")}, 0, nullptr, Place::Indented);
+    m_ownColor = new ColorChoice;
+    showTranslated(m_ownColor, [this] { m_ownColor->setName(QCoreApplication::translate("Settings", "Own color")); });
+    auto *row = static_cast<QBoxLayout *>(m_color->parentWidget()->layout());
+    row->insertWidget(row->indexOf(m_color) + 1, m_ownColor);
+    connect(m_toolbarBox, &QCheckBox::toggled, this, &ToolbarAndMenusPage::take);
+    for (QButtonGroup *choice : {m_iconSizes, m_iconStyles, m_colorings})
+        connect(choice, &QButtonGroup::idToggled, this, &ToolbarAndMenusPage::take);
+    connect(m_color, &QComboBox::currentIndexChanged, this, &ToolbarAndMenusPage::take);
+    connect(m_ownColor, &ColorChoice::changed, this, &ToolbarAndMenusPage::take);
+    // "Show the toolbar" in the menu of the toolbar is kept at once: the box here follows, and it is no change of this page.
+    connect(&m_toolbar, &Toolbar::shownChosen, this, [this] {
+        const Values now = inUse();
+        m_saved.toolbar.isShown = now.toolbar.isShown;
+        use(now);
+    });
+}
+
+void ToolbarAndMenusPage::takeToolbar()
+{
+    ToolbarLook look = m_toolbar.look();
+    look.isShown = m_toolbarBox->isChecked();
+    look.isLarge = m_iconSizes->checkedId() == 1;
+    look.style = static_cast<IconStyle>(m_iconStyles->checkedId());
+    look.isPartial = m_colorings->checkedId() == 1;
+    look.color = static_cast<IconColor>(m_color->currentIndex());
+    look.ownColor = m_ownColor->color().value_or(look.ownColor);
+    m_toolbar.setLook(look);
+    // The drawings of Standard have colors of their own.
+    const bool takesColor = look.isShown && look.style != IconStyle::Standard;
+    setUsable(m_iconSizes, look.isShown);
+    setUsable(m_iconStyles, look.isShown);
+    setUsable(m_colorings, takesColor);
+    setUsable(m_color, takesColor);
+    m_ownColor->setEnabled(look.color == IconColor::Own);
+}
+
 ToolbarAndMenusPage::Values ToolbarAndMenusPage::inUse() const
 {
     Values values;
@@ -101,6 +144,7 @@ ToolbarAndMenusPage::Values ToolbarAndMenusPage::inUse() const
     for (const auto &[section, text] : StatusBarMenu::sections())
         values.parts.push_back(m_statusBar.boxes()->isShown(section));
     values.hasShortTitle = m_window.hasShortTitle();
+    values.toolbar = m_toolbar.look();
     return values;
 }
 
@@ -116,6 +160,7 @@ void ToolbarAndMenusPage::save()
     for (const auto &[section, text] : StatusBarMenu::sections())
         m_statusBar.boxes()->keep(section);
     m_window.keepTitle();
+    m_toolbar.keepLook();
 }
 
 void ToolbarAndMenusPage::revert()
@@ -129,6 +174,7 @@ void ToolbarAndMenusPage::write(QSettings &settings) const
     for (const auto &[section, text] : StatusBarMenu::sections())
         m_statusBar.boxes()->write(settings, section);
     m_window.writeTitle(settings);
+    writeToolbarLook(settings, m_toolbar.look());
 }
 
 void ToolbarAndMenusPage::load(const QSettings &settings)
@@ -138,6 +184,7 @@ void ToolbarAndMenusPage::load(const QSettings &settings)
     for (const auto &[section, text] : StatusBarMenu::sections())
         values.parts.push_back(StatusBarMenu::isKeptShown(settings, section));
     values.hasShortTitle = MainWindow::hasKeptShortTitle(settings);
+    values.toolbar = keptToolbarLook(settings);
     use(values);
 }
 
@@ -155,6 +202,12 @@ void ToolbarAndMenusPage::use(const Values &values)
     for (std::size_t index = 0; index < m_parts.size(); ++index)
         m_parts[index]->setChecked(values.parts[index]);
     m_title->setChecked(values.hasShortTitle);
+    m_toolbarBox->setChecked(values.toolbar.isShown);
+    m_iconSizes->button(values.toolbar.isLarge ? 1 : 0)->setChecked(true);
+    m_iconStyles->button(static_cast<int>(values.toolbar.style))->setChecked(true);
+    m_colorings->button(values.toolbar.isPartial ? 1 : 0)->setChecked(true);
+    m_color->setCurrentIndex(static_cast<int>(values.toolbar.color));
+    m_ownColor->show(values.toolbar.ownColor, true, false);
     m_isShowing = false;
     take();
 }
@@ -169,6 +222,7 @@ void ToolbarAndMenusPage::take()
         m_statusBar.boxes()->show(StatusBarMenu::sections()[index].first, m_parts[index]->isChecked());
     }
     m_window.setHasShortTitle(m_title->isChecked());
+    takeToolbar();
     emit changed();
 }
 

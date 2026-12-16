@@ -516,8 +516,8 @@ to 4), and the owner's decisions.
       existing file". The other set of state icons (off). The rest of Tab bar, Only the pin of pinned tabs, Ctrl+Tab and Preview: see "The tabs" below. Preview, At the document map: see "Document List and Document Map".
    2. Toolbar and menus. Show the status bar (on), and under it the six boxes of its right click menu, always the same in both places: a
       box ticked in that menu is kept at once, one ticked here with Apply or OK. While the status bar is hidden they are
-      grey, and a message brings it back for as long as the message shows, without moving the text. Only the file name in the title bar (off). Grey:
-      Toolbar, Menu bar, Side panels, System tray and Sounds.
+      grey, and a message brings it back for as long as the message shows, without moving the text. Only the file name in the title bar (off). Toolbar: see "The toolbar" below. Grey:
+      Menu bar, Side panels, System tray and Sounds.
 14. Files, between Window and Search, with the sub-sections Startup, Opening and saving, New files, Backup, Recent files, Large files and File types; Files
    itself has no page. The rules of item 7 hold here too. Backup, Large files and File types (Open with Chrono Text, for each language) are grey as a whole.
    1. Startup. Reopen the files of last time (on); under it Restore unsaved changes too (on) and Also show files that can't be reached (off), both
@@ -847,7 +847,7 @@ to 4), and the owner's decisions.
 ### Folder as Workspace (the View menu; description 20, version 16)
 
 1. A panel, at the left side at first, with one or more folders ("roots") and what is in them: folders first, then files, both by name, 2 before 10, hidden ones too. A root stays in the order it was added. Nothing in the panel changes, moves or deletes anything on disk.
-2. File › Open Folder as Workspace... asks for a folder, opens the panel and adds it. A folder that is inside a root already isn't added: the panel goes to it. One that contains a root isn't added either, and a message says which root.
+2. File › Open Folder as Workspace... asks for a folder, opens the panel and adds it. A folder that is inside a root already isn't added: the panel goes to it. One that contains a root isn't added either, and a message says which root. File › Open Containing Folder › Folder as Workspace does the same with the folder of the current file; it is grey for a tab without a file.
 3. A folder is read when it is unfolded, in the background: a slow or very large one never stops the window. Every two seconds the panel looks whether an unfolded folder changed, on every kind of disk: what is new, gone or renamed shows by itself, and what was chosen and unfolded stays so.
 4. Three buttons: Unfold all, Fold all and Locate the current file (grey when its file isn't in a root). Unfold all stops at 2,000 folders, and the status bar says so.
 5. Double click or Enter opens a file and goes to its text; on a folder they unfold or fold it. Delete takes a root out of the panel. Esc goes back to the text. Pointing at a root or a file shows its path. A file that went a moment ago gives a message, never the question whether to create it.
@@ -864,6 +864,20 @@ to 4), and the owner's decisions.
 5. Which classes are folded, what was searched and Sort are remembered per file while it is open.
 6. A search of more than 30 seconds is stopped, with a sentence in the panel. A language without a definition file has an empty panel with the sentence "There is no function list for this language." JavaScript (embedded) uses the one of JavaScript.
 7. The definition files say with regular expressions how functions are found; they are data of the reference program, unchanged. A user's own file in `~/.config/chrono-text/functionList/`, named as the language in langs.xml, goes before ours, and so does an own overrideMap.xml there, which points a language to another file. Reload reads them again. A damaged file, or one with a wrong expression for functions or classes, counts as no file.
+
+### The toolbar (description 20, version 17)
+
+1. A toolbar under the menu bar, shown at first, with a line between its groups: New, Open, Save, Save All, Close, Close All, Print | Cut, Copy, Paste | Undo, Redo | Find, Replace | Zoom In, Zoom Out | Synchronize Vertical Scrolling, Synchronize Horizontal Scrolling | Word wrap, Show All Characters, Show Indent Guide | Define your language, Document Map, Document List, Function List, Folder as Workspace | Monitoring | Start Recording, Stop Recording, Playback, Run a Macro Multiple Times, Save Current Recorded Macro.
+2. A button is its menu item: grey and pressed as it is, with its name and its first key in the hint. What isn't built yet is grey: Print, Define your language and the macros.
+3. A button never takes the keyboard: after a click typing goes on in the text, also when the click opened a panel.
+4. In a narrow window the buttons without room, from the end, are in the menu of a button at the right end, with their names. The toolbar never makes the window wider.
+5. A right click on it has "Show the toolbar", which is kept at once, and "Toolbar Settings...", which opens Window › Toolbar and menus.
+6. There, at once for the whole toolbar: Show the toolbar (on); Icons: Small (the first choice) or Large; Style: Fluent (thin lines), Filled (filled shapes) or Standard (several colors, the first choice); Coloring: Complete (the first choice) or Partial, which colors one part of each icon and leaves the rest in the color of the text; Color: Default (the color of the text), Red, Green, Blue, Purple, Cyan, Olive, Yellow, the desktop's accent color, or an own color. Coloring and Color are grey for Standard, and all of them while the toolbar is hidden. A desktop without an accent color gives the highlight color of the program.
+7. Full Screen, Post-It and Distraction Free Mode have no toolbar.
+
+### Keys in a panel
+
+1. While a panel at a side has the keyboard, also a loose one, no key changes the text: not the keys of the Edit menu that change it, such as Cut, Paste, Undo, Delete and the line commands, not those of bookmarked lines, line endings, completion and custom texts, and not a key the user gave one of them. A field in a panel keeps its own keys. A click in a menu or on the toolbar always works.
 
 ### Bookmarks and changed lines (the Search menu; description 17, version 2)
 

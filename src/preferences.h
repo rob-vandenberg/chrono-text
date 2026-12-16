@@ -30,9 +30,10 @@ class MainWindow;
 class QSettings;
 
 // --- Version ------------------------------------------------------------
-// preferences.h 0.2.76
+// preferences.h 0.2.87
 
 // --- Version history ----------------------------------------------------
+// v0.2.87: Toolbar Settings opens the page
 // v0.2.76: Comments, inserting, clipboard, On Selection, Paste Special and Read-Only
 // v0.1.66: Export and Import of the settings
 // v0.1.60: Opens the Theme Editor
@@ -58,6 +59,7 @@ public:
     void open();
     // Settings › Search, at the search engine.
     void openSearchEngine();
+    void openToolbarSettings();
     // The open Settings window; null when none is.
     CSettingsWindow *window() const;
     // The same for the Theme Editor, which opens at the language of the current tab.
