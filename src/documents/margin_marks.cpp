@@ -21,19 +21,25 @@
 #include "documents/changed_lines.h"
 #include "documents/text_look.h"
 #include "documents/text_theme.h"
+#include "view/hidden_lines.h"
 
 #include <ScintillaEditBase.h>
 #include <Scintilla.h>
 
 #include <QColor>
 
+#include <QImage>
+#include <QPainter>
+
 #include <algorithm>
 #include <array>
+#include <cmath>
 
 // --- Version ------------------------------------------------------------
-// margin_marks.cpp 0.2.70
+// margin_marks.cpp 0.2.80
 
 // --- Version history ----------------------------------------------------
+// v0.2.80: The marks of hidden lines, of which a click brings the lines back
 // v0.2.70: Initial release
 
 namespace chrono_text {
@@ -87,7 +93,7 @@ MarginMarks::MarginMarks(ScintillaEditBase *area)
     for (const Kind &kind : kinds)
         changes |= sptr_t(1) << kind.marker;
     m_area->send(SCI_SETMARGINTYPEN, bookmarkMargin, SC_MARGIN_COLOUR);
-    m_area->send(SCI_SETMARGINMASKN, bookmarkMargin, sptr_t(1) << bookmarks::marker);
+    m_area->send(SCI_SETMARGINMASKN, bookmarkMargin, sptr_t(1) << bookmarks::marker | sptr_t(1) << HiddenLines::beginMarker | sptr_t(1) << HiddenLines::endMarker);
     m_area->send(SCI_SETMARGINSENSITIVEN, bookmarkMargin, 1);
     m_area->send(SCI_SETMARGINTYPEN, changeMargin, SC_MARGIN_COLOUR);
     m_area->send(SCI_SETMARGINMASKN, changeMargin, changes);
@@ -95,9 +101,13 @@ MarginMarks::MarginMarks(ScintillaEditBase *area)
     m_area->send(SCI_MARKERSETBACK, bookmarks::marker, scintillaColour(QColor(bookmarkFill)));
     connect(m_area, &ScintillaEditBase::zoom, this, &MarginMarks::fit);
     connect(m_area, &ScintillaEditBase::marginClicked, this, [this](Scintilla::Position position, Scintilla::KeyMod, int margin) {
-        if (static_cast<uptr_t>(margin) == bookmarkMargin)
-            bookmarks::toggleAt(m_area, m_area->send(SCI_LINEFROMPOSITION, static_cast<uptr_t>(position)));
+        if (static_cast<uptr_t>(margin) != bookmarkMargin)
+            return;
+        const sptr_t line = m_area->send(SCI_LINEFROMPOSITION, static_cast<uptr_t>(position));
+        if (!HiddenLines::of(m_area)->showAt(line) && m_showsBookmarks)
+            bookmarks::toggleAt(m_area, line);
     });
+    connect(HiddenLines::of(m_area), &HiddenLines::changed, this, &MarginMarks::fit);
 }
 
 void MarginMarks::show(const TextTheme &theme, const MarginsLook &look)
@@ -124,8 +134,36 @@ void MarginMarks::show(const TextTheme &theme, const MarginsLook &look)
         for (const int indicator : {kind.insertion, kind.deletion})
             m_area->send(SCI_INDICSETFORE, static_cast<uptr_t>(indicator), colour);
     }
+    const ThemeStyle *fold = theme.global(QStringLiteral("Fold"));
+    m_hiddenColor = fold != nullptr && fold->foreground ? *fold->foreground : QColor(Qt::gray);
     changed_lines::showInText(m_area, look.showsChangesInText);
     fit();
+}
+
+void MarginMarks::drawHiddenMarks(int height)
+{
+    const double ratio = m_area->devicePixelRatioF();
+    const int size = std::max(8, static_cast<int>(std::lround(height * ratio)));
+    constexpr double percent = 100;
+    m_area->send(SCI_RGBAIMAGESETWIDTH, static_cast<uptr_t>(size));
+    m_area->send(SCI_RGBAIMAGESETHEIGHT, static_cast<uptr_t>(size));
+    m_area->send(SCI_RGBAIMAGESETSCALE, static_cast<uptr_t>(std::lround(ratio * percent)));
+    for (const bool isBegin : {true, false}) {
+        QImage image(size, size, QImage::Format_RGBA8888);
+        image.fill(Qt::transparent);
+        QPainter painter(&image);
+        painter.setRenderHint(QPainter::Antialiasing);
+        painter.setPen(Qt::NoPen);
+        painter.setBrush(m_hiddenColor);
+        // Both point at the lines that aren't there: down from the line above, up from the line below.
+        const double side = size * 0.3;
+        const double middle = size / 2.0;
+        const double edge = isBegin ? size - 1.0 : 1.0;
+        const double base = isBegin ? edge - side : edge + side;
+        painter.drawPolygon(QPolygonF({QPointF(middle - side, base), QPointF(middle + side, base), QPointF(middle, edge)}));
+        painter.end();
+        m_area->send(SCI_MARKERDEFINERGBAIMAGE, isBegin ? HiddenLines::beginMarker : HiddenLines::endMarker, reinterpret_cast<sptr_t>(image.constBits()));
+    }
 }
 
 void MarginMarks::fit()
@@ -135,7 +173,11 @@ void MarginMarks::fit()
         if (m_area->send(SCI_GETMARGINWIDTHN, margin) != width)
             m_area->send(SCI_SETMARGINWIDTHN, margin, width);
     };
-    set(bookmarkMargin, m_showsBookmarks ? line : 0);
+    // The arrows are the only way back: they have their margin whatever Settings says.
+    const bool hasHidden = !HiddenLines::of(m_area)->blocks().empty();
+    if (hasHidden)
+        drawHiddenMarks(line);
+    set(bookmarkMargin, m_showsBookmarks || hasHidden ? line : 0);
     set(changeMargin, m_showsChanges ? std::max(line / linesPerChange, narrowestChanges) : 0);
 }
 

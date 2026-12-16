@@ -569,7 +569,7 @@
 <context>
     <name>Documents</name>
     <message>
-        <location filename="../src/documents/document.cpp" line="+115"/>
+        <location filename="../src/documents/document.cpp" line="+116"/>
         <source>new %1</source>
         <translation type="unfinished"></translation>
     </message>
@@ -620,7 +620,7 @@
 <context>
     <name>MainWindow</name>
     <message>
-        <location filename="../src/main_window.cpp" line="+719"/>
+        <location filename="../src/main_window.cpp" line="+723"/>
         <source>Line %1 has no number. Nothing was sorted.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2044,7 +2044,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/menus/view_menu.cpp" line="+12"/>
+        <location filename="../src/menus/view_menu.cpp" line="+13"/>
         <source>&amp;View</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3313,7 +3313,7 @@
 <context>
     <name>Settings</name>
     <message>
-        <location filename="../src/settings_pages/caret_page.cpp" line="+39"/>
+        <location filename="../src/settings_pages/caret_page.cpp" line="+40"/>
         <source>Caret and lines</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3361,7 +3361,7 @@
         <location line="+2"/>
         <location filename="../src/settings_pages/indentation_page.cpp" line="+66"/>
         <location filename="../src/settings_pages/languages_page.cpp" line="+63"/>
-        <location filename="../src/settings_pages/margins_page.cpp" line="+64"/>
+        <location filename="../src/settings_pages/margins_page.cpp" line="+65"/>
         <source>None</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3382,7 +3382,7 @@
     </message>
     <message>
         <location line="+0"/>
-        <location filename="../src/settings_pages/margins_page.cpp" line="+9"/>
+        <location filename="../src/settings_pages/margins_page.cpp" line="+8"/>
         <source>px</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3469,7 +3469,7 @@
     </message>
     <message>
         <location line="+0"/>
-        <location filename="../src/settings_pages/typing_page.cpp" line="+58"/>
+        <location filename="../src/settings_pages/typing_page.cpp" line="+59"/>
         <source>Words</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3718,7 +3718,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/settings_pages/margins_page.cpp" line="-25"/>
+        <location filename="../src/settings_pages/margins_page.cpp" line="-24"/>
         <location filename="../src/settings_pages/printing_page.cpp" line="-27"/>
         <source>Margins</source>
         <translation type="unfinished"></translation>
@@ -3820,7 +3820,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+2"/>
         <source>Vertical edge</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3994,12 +3994,12 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/settings_pages/special_characters_page.cpp" line="+31"/>
+        <location filename="../src/settings_pages/special_characters_page.cpp" line="+38"/>
         <source>Special characters</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="+5"/>
         <source>Line endings</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5110,7 +5110,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/settings_pages/appearance_pages.cpp" line="+42"/>
+        <location filename="../src/settings_pages/appearance_pages.cpp" line="+43"/>
         <source>Text area</source>
         <translation type="unfinished"></translation>
     </message>
@@ -11943,7 +11943,7 @@ Keep this file in editor?</source>
 <context>
     <name>chrono_text::ThemeSample</name>
     <message>
-        <location filename="../src/theme_editor/theme_sample.cpp" line="+485"/>
+        <location filename="../src/theme_editor/theme_sample.cpp" line="+490"/>
         <source>This belongs to %1</source>
         <translation type="unfinished"></translation>
     </message>

@@ -38,9 +38,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// session_store.cpp 0.2.76
+// session_store.cpp 0.2.80
 
 // --- Version history ----------------------------------------------------
+// v0.2.80: Word wrap and the folded parts
 // v0.2.76: Comments, inserting, clipboard, On Selection, Paste Special and Read-Only
 // v0.2.70: Bookmarks and changed lines
 // v0.1.55: What comes back at the start, and leaving after the questions
@@ -64,6 +65,8 @@ TextPlace keptPlace(const QJsonObject &tab)
     place.anchor = tab.value(QStringLiteral("anchor")).toInteger(place.caret);
     if (tab.contains(QStringLiteral("firstLine")))
         place.view = TextPlace::View{tab.value(QStringLiteral("firstLine")).toInteger(), tab.value(QStringLiteral("xOffset")).toInt()};
+    for (const QJsonValue &line : tab.value(QStringLiteral("folded")).toArray())
+        place.foldedLines.push_back(static_cast<std::ptrdiff_t>(line.toInteger(-1)));
     return place;
 }
 
@@ -185,6 +188,8 @@ bool SessionStore::restore(const FileSettings &settings)
         }
         document->setPinned(tab.value(QStringLiteral("pinned")).toBool());
         document->setReadOnly(tab.value(QStringLiteral("readOnly")).toBool());
+        if (tab.contains(QStringLiteral("wordWrap")))
+            document->setWrapsLines(tab.value(QStringLiteral("wordWrap")).toBool());
         const bool isUnreachable = settings.showsUnreachable && !fromBackup && !path.isEmpty() && !isRead;
         if (isUnreachable) {
             document->setUnreachable(true);
@@ -254,6 +259,12 @@ bool SessionStore::store(bool isAnswered)
             tab.insert(QStringLiteral("firstLine"), static_cast<qint64>(place.view->firstLine));
             tab.insert(QStringLiteral("xOffset"), place.view->xOffset);
         }
+        if (document->wrapsLines().has_value())
+            tab.insert(QStringLiteral("wordWrap"), *document->wrapsLines());
+        QJsonArray folded;
+        for (const std::ptrdiff_t line : place.foldedLines)
+            folded.append(static_cast<qint64>(line));
+        tab.insert(QStringLiteral("folded"), folded);
         QJsonArray marked;
         for (const bookmarks::Line line : bookmarks::lines(document->textArea()))
             marked.append(static_cast<qint64>(line));
@@ -265,7 +276,7 @@ bool SessionStore::store(bool isAnswered)
         }
         tab.insert(QStringLiteral("namedByFirstLine"), document->isNamedByFirstLine());
         if (const auto kept = m_unreachable.find(document); kept != m_unreachable.end()) {
-            for (const char *name : {"caret", "anchor", "firstLine", "xOffset", "modified", "size", "bookmarks"})
+            for (const char *name : {"caret", "anchor", "firstLine", "xOffset", "modified", "size", "bookmarks", "folded"})
                 tab.insert(QLatin1String(name), kept->second.value(QLatin1String(name)));
         }
         tab.insert(QStringLiteral("unsaved"), unsaved);

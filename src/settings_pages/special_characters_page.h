@@ -18,22 +18,53 @@
 #pragma once
 
 #include "settings_pages/settings_page.h"
+#include "view/shown_symbols.h"
 
 // --- Version ------------------------------------------------------------
-// special_characters_page.h 0.0.40
+// special_characters_page.h 0.2.80
 
 // --- Version history ----------------------------------------------------
+// v0.2.80: The settings work
 // v0.0.40: Initial release
 
 namespace chrono_text {
 
-// Appearance › Special characters. None of its functions exists yet, so every setting is grey.
+class TextStyler;
+
+// Text area › Special characters: how the symbols of View › Show Symbol look.
 class SpecialCharactersPage : public SettingsPage
 {
     Q_OBJECT
 
 public:
-    SpecialCharactersPage();
+    SpecialCharactersPage(TextStyler &styler, QSettings &settings);
+
+    bool hasChanges() const override;
+    void save() override;
+    void revert() override;
+    void restoreDefaults() override;
+    void write(QSettings &settings) const override;
+    void load(const QSettings &settings) override;
+
+    QButtonGroup *endingsChoice() const { return m_endings; }
+    QCheckBox *endingsColorBox() const { return m_endingsColor; }
+    QButtonGroup *othersChoice() const { return m_others; }
+    QCheckBox *othersColorBox() const { return m_othersColor; }
+    QCheckBox *sameBox() const { return m_same; }
+
+private:
+    void use(const SymbolsLook &look);
+    void take();  // what the controls show
+
+    TextStyler &m_styler;
+    QSettings &m_settings;
+    SymbolsLook m_saved;
+    QButtonGroup *m_endings;
+    QCheckBox *m_endingsColor;
+    QButtonGroup *m_others;
+    QCheckBox *m_othersColor;
+    QCheckBox *m_same;
+    bool m_isShowing = false;  // the controls are being filled
 };
 
 } // namespace chrono_text

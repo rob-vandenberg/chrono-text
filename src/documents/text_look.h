@@ -17,6 +17,8 @@
 
 #pragma once
 
+#include "view/shown_symbols.h"
+
 #include <QList>
 #include <QString>
 
@@ -24,9 +26,10 @@ class QSettings;
 class ScintillaEditBase;
 
 // --- Version ------------------------------------------------------------
-// text_look.h 0.2.70
+// text_look.h 0.2.80
 
 // --- Version history ----------------------------------------------------
+// v0.2.80: Word wrap, the signs to fold and the symbols
 // v0.2.70: Bookmarks and changed lines
 // v0.0.40: Initial release
 
@@ -49,6 +52,9 @@ struct CaretLook {
     int blinkRate = 600;  // milliseconds
     int lineMark = Background;
     int frameWidth = 1;
+    enum WrapIndent { AtLeft, Aligned, Indented };  // where the rest of a wrapped line starts
+    bool wrapsNewTabs = false;
+    int wrapIndent = Aligned;
     bool operator==(const CaretLook &) const = default;
 };
 
@@ -65,6 +71,7 @@ struct MarginsLook {
     int leftSpace = 0;
     int rightSpace = 0;
     int border = 2;
+    int foldSigns = 3;  // FoldMargin::Signs
     bool operator==(const MarginsLook &) const = default;
 };
 
@@ -72,6 +79,8 @@ struct TextLook {
     bool hasOwnSelectionColor = false;  // the selected text in the theme's colour, instead of keeping its own
     CaretLook caret;
     MarginsLook margins;
+    ShownSymbols symbols;
+    SymbolsLook symbolsLook;
     bool operator==(const TextLook &) const = default;
 };
 

@@ -26,9 +26,10 @@
 
 
 // --- Version ------------------------------------------------------------
-// editing_rules.cpp 0.2.77
+// editing_rules.cpp 0.2.80
 
 // --- Version history ----------------------------------------------------
+// v0.2.80: Fold and unfold with the same command
 // v0.2.77: Several selections, automatic indent, and selecting between two characters
 // v0.2.76: Comments, inserting, clipboard, On Selection, Paste Special and Read-Only
 // v0.1.57: Control characters
@@ -52,6 +53,7 @@ const QString openingKey = QStringLiteral("editor/select-between-opening");
 const QString closingKey = QStringLiteral("editor/select-between-closing");
 const QString acrossLinesKey = QStringLiteral("editor/select-between-across-lines");
 const QString controlKey = QStringLiteral("editor/control-characters-kept-out");
+const QString foldCommandsKey = QStringLiteral("editor/fold-commands-switch");
 const QString timeFirstKey = QStringLiteral("editor/insert-time-first");
 const QString dateFormatKey = QStringLiteral("editor/insert-date-format");
 const QString automaticIndentKey = QStringLiteral("editor/automatic-indent");
@@ -120,6 +122,7 @@ TypingRules keptTypingRules(const QSettings *settings)
     rules.closingCharacter = settings->value(closingKey, rules.closingCharacter).toString().left(1);
     take(acrossLinesKey, rules.selectsAcrossLines);
     take(timeFirstKey, rules.insertsTimeFirst);
+    take(foldCommandsKey, rules.foldCommandsSwitch);
     rules.dateFormat = settings->value(dateFormatKey, rules.dateFormat).toString();
     return rules;
 }
@@ -139,6 +142,7 @@ void keepTypingRules(QSettings &settings, const TypingRules &rules)
     settings.setValue(closingKey, rules.closingCharacter);
     settings.setValue(acrossLinesKey, rules.selectsAcrossLines);
     settings.setValue(timeFirstKey, rules.insertsTimeFirst);
+    settings.setValue(foldCommandsKey, rules.foldCommandsSwitch);
     settings.setValue(dateFormatKey, rules.dateFormat);
 }
 

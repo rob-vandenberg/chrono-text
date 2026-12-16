@@ -50,9 +50,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_settings_appearance.cpp 0.2.73
+// test_settings_appearance.cpp 0.2.80
 
 // --- Version history ----------------------------------------------------
+// v0.2.80: Word wrap, the signs to fold and Special characters work
 // v0.2.73: Find in Files
 // v0.2.71: The page Highlighting works
 // v0.2.70: The margin marks work
@@ -496,23 +497,16 @@ void TestSettingsAppearance::greySettingsChangeAndKeepNothing()
         return grey;
     };
     QCOMPARE(greyBoxes(3), QStringList());
-    QCOMPARE(greyBoxes(4).size(), 4);   // word wrap
-    QCOMPARE(greyBoxes(5).size(), 6);   // folding, and the background beyond an edge there is not
+    QCOMPARE(greyBoxes(4), QStringList());
+    QCOMPARE(greyBoxes(5).size(), 1);   // the background beyond an edge there is not
     QCOMPARE(greyBoxes(6).size(), 3);   // the other view, and styling all occurrences
-    {
-        constexpr int page = 7;
-        CSettingsSection *section = m_preferences->window()->section(page);
-        QCOMPARE(greyBoxes(page).size(), section->findChildren<QAbstractButton *>().size());
-        QVERIFY(!section->hasChanges());
-        m_preferences->window()->setCurrentSection(page);
-        QVERIFY(!m_preferences->window()->restoreDefaultsButton()->isEnabled());
-    }
+    QCOMPARE(greyBoxes(7), QStringList());
     m_preferences->window()->setCurrentSection(5);
     QVERIFY(m_preferences->window()->restoreDefaultsButton()->isEnabled());
     section()->selectionBox()->click();
     m_preferences->window()->applyButton()->click();
     for (const QString &key : m_settings->allKeys())
-        QVERIFY2(!(key.contains("fold") && !key.contains("folder")) && !key.contains("wrap"), qPrintable(key));
+        QVERIFY2(!key.contains("distraction"), qPrintable(key));
 }
 
 void TestSettingsAppearance::theWheelScrollsThePage()

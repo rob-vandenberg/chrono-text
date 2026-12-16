@@ -24,9 +24,10 @@ class QSettings;
 
 
 // --- Version ------------------------------------------------------------
-// typing_page.h 0.2.77
+// typing_page.h 0.2.80
 
 // --- Version history ----------------------------------------------------
+// v0.2.80: Fold commands works
 // v0.2.77: Several selections, automatic indent, and selecting between two characters
 // v0.2.76: Comments, inserting, clipboard, On Selection, Paste Special and Read-Only
 // v0.1.66: Import and Export
@@ -64,6 +65,7 @@ public:
     QLineEdit *openingField() const { return m_opening; }
     QLineEdit *closingField() const { return m_closing; }
     QCheckBox *acrossLinesBox() const { return m_acrossLines; }
+    QCheckBox *foldCommandsBox() const { return m_foldCommands; }
     QCheckBox *timeFirstBox() const { return m_timeFirst; }
     QLineEdit *dateFormatField() const { return m_dateFormat; }
 
@@ -86,6 +88,7 @@ private:
     QLineEdit *m_opening;
     QLineEdit *m_closing;
     QCheckBox *m_acrossLines;
+    QCheckBox *m_foldCommands;
     QCheckBox *m_timeFirst;
     QLineEdit *m_dateFormat;
     bool m_isShowing = false;  // the controls are being filled

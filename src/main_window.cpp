@@ -1,5 +1,7 @@
 #include "main_window.h"
 
+#include "view/view_commands.h"
+
 #include "edit_commands/document_commands.h"
 #include "edit_commands/edit_commands.h"
 #include "highlights/text_highlights.h"
@@ -71,9 +73,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// main_window.cpp 0.2.79
+// main_window.cpp 0.2.80
 
 // --- Version history ----------------------------------------------------
+// v0.2.80: The View menu
 // v0.2.79: Auto-Completion
 // v0.2.78: The Character Panel and the Clipboard History
 // v0.2.76: Comments, inserting, clipboard, On Selection, Paste Special and Read-Only
@@ -232,6 +235,7 @@ MainWindow::MainWindow(QSettings *settings, const QString &backupFolder, QWidget
     m_documentCommands = new chrono_text::DocumentCommands({.tabs = m_tabs, .files = m_files, .editing = m_editing, .finder = m_finder}, m_actions, showResult, this);
     m_documentCommands->setLocalization(m_localization);
     connect(m_documentCommands, &chrono_text::DocumentCommands::searchEngineAsked, this, &MainWindow::searchEngineAsked);
+    m_view = new chrono_text::ViewCommands({.tabs = m_tabs, .styler = m_styler, .editing = m_editing, .settings = m_settings}, m_actions, this);
     m_completion = new chrono_text::AutoCompletion(m_tabs, chrono_text::keptCompletionRules(m_settings),
                                                    [this](const chrono_text::Document &document) { return m_documentCommands->folderOf(document); }, this);
     // Two panels at one side share it with tabs, never one above the other.
@@ -712,7 +716,7 @@ void MainWindow::run(Command command)
         m_files->reloadFromDisk(m_tabs->current());
         return;
     default:
-        if (m_completion->run(command) || m_documentCommands->run(command))
+        if (m_view->run(command) || m_completion->run(command) || m_documentCommands->run(command))
             return;
         if (const std::optional<std::ptrdiff_t> line = chrono_text::runEditCommand(textArea(), command)) {
             constexpr int moment = 8000;  // milliseconds

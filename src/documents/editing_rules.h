@@ -25,9 +25,10 @@ class QSettings;
 
 
 // --- Version ------------------------------------------------------------
-// editing_rules.h 0.2.77
+// editing_rules.h 0.2.80
 
 // --- Version history ----------------------------------------------------
+// v0.2.80: Fold and unfold with the same command
 // v0.2.77: Several selections, automatic indent, and selecting between two characters
 // v0.2.76: Comments, inserting, clipboard, On Selection, Paste Special and Read-Only
 // v0.1.57: Control characters
@@ -55,6 +56,7 @@ struct TypingRules {
     bool keepsControlCharactersOut = true;  // when typing Ctrl and a letter
     bool insertsTimeFirst = true;           // Edit › Insert: the time before the date
     QString dateFormat = QStringLiteral("yyyy-MM-dd HH:mm:ss");  // of Date Time (customized)
+    bool foldCommandsSwitch = false;  // fold and unfold with the same command
     bool operator==(const TypingRules &) const = default;
 };
 

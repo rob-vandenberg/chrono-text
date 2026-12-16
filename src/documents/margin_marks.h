@@ -17,14 +17,16 @@
 
 #pragma once
 
+#include <QColor>
 #include <QObject>
 
 class ScintillaEditBase;
 
 // --- Version ------------------------------------------------------------
-// margin_marks.h 0.2.70
+// margin_marks.h 0.2.80
 
 // --- Version history ----------------------------------------------------
+// v0.2.80: The marks of hidden lines
 // v0.2.70: Initial release
 
 namespace chrono_text {
@@ -49,10 +51,13 @@ private:
     explicit MarginMarks(ScintillaEditBase *area);
 
     void fit();
+    // Two small arrows, as high as a line of the text.
+    void drawHiddenMarks(int height);
 
     ScintillaEditBase *m_area;
     bool m_showsBookmarks = false;
     bool m_showsChanges = false;
+    QColor m_hiddenColor;
 };
 
 } // namespace chrono_text

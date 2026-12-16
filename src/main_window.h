@@ -33,6 +33,7 @@ class LineEndingMenu;
 class BeginEndSelect;
 class ColumnEditor;
 class TextEditing;
+class ViewCommands;
 class TextHighlights;
 class TextStyler;
 class Finder;
@@ -44,9 +45,10 @@ class DocumentCommands;
 }
 
 // --- Version ------------------------------------------------------------
-// main_window.h 0.2.79
+// main_window.h 0.2.80
 
 // --- Version history ----------------------------------------------------
+// v0.2.80: The View menu
 // v0.2.79: Auto-Completion
 // v0.2.78: The Character Panel and the Clipboard History
 // v0.2.76: Comments, inserting, clipboard, On Selection, Paste Special and Read-Only
@@ -193,6 +195,7 @@ private:
     chrono_text::CustomTexts *m_customTexts = nullptr;
     chrono_text::CustomTextInserter *m_textInserter = nullptr;
     chrono_text::DocumentCommands *m_documentCommands = nullptr;
+    chrono_text::ViewCommands *m_view = nullptr;
     chrono_text::AutoCompletion *m_completion = nullptr;
     chrono_text::CharacterPanel *m_characters = nullptr;
     chrono_text::ClipboardPanel *m_clipboard = nullptr;

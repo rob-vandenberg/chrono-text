@@ -1,10 +1,11 @@
 cmake_minimum_required(VERSION 3.16)
-project(chrono-text VERSION 0.2.79 LANGUAGES CXX)
+project(chrono-text VERSION 0.2.80 LANGUAGES CXX)
 
 # --- Version ------------------------------------------------------------
-# CMakeLists.txt 0.2.79
+# CMakeLists.txt 0.2.80
 
 # --- Version history ----------------------------------------------------
+# v0.2.80: The View menu: symbols, word wrap, folding and hidden lines
 # v0.2.79: Auto-Completion, with the definition files of the languages
 # v0.2.78: The Character Panel and the Clipboard History
 # v0.2.77: Several selections, automatic indent, and selecting between two characters
@@ -333,6 +334,11 @@ add_library(chrono_text_core STATIC
     src/menus/view_menu.cpp
     src/menus/encoding_menu.cpp
     src/menus/help_menu.cpp
+    src/view/fold_margin.cpp
+    src/view/folding.cpp
+    src/view/hidden_lines.cpp
+    src/view/shown_symbols.cpp
+    src/view/view_commands.cpp
 )
 target_include_directories(chrono_text_core PUBLIC src)
 # Boost.Regex only, without the rest of Boost: its unchanged source, of which the headers are all it needs
@@ -601,6 +607,12 @@ target_compile_options(test_auto_completion PRIVATE -Wall -Wextra -Wpedantic)
 target_link_libraries(test_auto_completion PRIVATE chrono_text_core Qt6::Test)
 add_test(NAME test_auto_completion COMMAND test_auto_completion)
 set_tests_properties(test_auto_completion PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+
+add_executable(test_view_text tests/test_view_text.cpp)
+target_compile_options(test_view_text PRIVATE -Wall -Wextra -Wpedantic)
+target_link_libraries(test_view_text PRIVATE chrono_text_core Qt6::Test)
+add_test(NAME test_view_text COMMAND test_view_text)
+set_tests_properties(test_view_text PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
 
 add_executable(test_file_attributes tests/test_file_attributes.cpp)
 target_compile_options(test_file_attributes PRIVATE -Wall -Wextra -Wpedantic)

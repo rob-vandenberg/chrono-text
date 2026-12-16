@@ -371,14 +371,16 @@ to 4), and the owner's decisions.
       selected text its own color, from the theme" (off).
    3. Caret and lines. Caret: the width 0, 1 (the default), 2 or 3 pixels, Block or Block after; Blink (on), from 50 to
       2500 ms in steps of 50 (600). Current line: None, Highlight the background (the default) or Frame, 1 to 6 px wide
-      (1). Grey: Word wrap.
+      (1). Word wrap: Wrap long lines in every new tab (off), also in each file that is opened; wrapped lines start at the left (Default), at the indent (Aligned, the
+      default) or one indent further (Indented).
    4. Margins. Line numbers (on), in the theme's colors, as large as the text: with "Dynamic width" (the default) as many
       digits as the largest line number on the screen has, at least 3; with "Constant width" as many as the file's last line
       number has, at least 4; and 8 pixels extra. Vertical edge: a line at each of the columns typed, separated by spaces
       (none by default); or, instead, the background beyond the first of them in the edge's color. Space around the text:
       left and right 0 to 30 px (0), and a border of 0 to 30 px (2) in the window's own background. Pixels here do not
-      follow the UI scaling, as the text does not. Grey: Margin marks, Folding and Distraction free.
-   5. Grey as a whole: Special characters. On a page that is grey as a whole Restore Defaults is grey too.
+      follow the UI scaling, as the text does not. Folding: the signs Simple, Arrow, Circle, Box (the default) or None. Grey: Distraction free.
+   5. Special characters, for the symbols of View › Show Symbol. Line endings: as a symbol (the default) or as plain text, own color (off). Non-printing characters: abbreviation (the default) or code point,
+      own color (off), the same for control characters and Unicode line ends (off). On a page that is grey as a whole Restore Defaults is grey too.
    6. In a group with labelled fields under one another the labels stand at the left and the fields start at the same
       place, whatever the language of the program (the owner, decision 77).
    7. The mouse wheel scrolls the page; it changes a number or a list only when that has the keyboard.
@@ -433,7 +435,7 @@ to 4), and the owner's decisions.
           imported, and a message names it. A theme holds only colors, fonts and words: it can make nothing run or open.
       15. "Export..." writes the theme as the window shows it, with the changes that are not saved yet, to a file. A damaged theme can't be exported or saved as new.
       16. A theme that comes or goes is at once in the lists of the page Theme and of this window.
-      17. Grey in the list: global styles of later steps (marks, folding, change history, the colors of tabs and the like). "Search result" comes with Find in Files.
+      17. Grey in the list: global styles of later steps (marks, the colors of tabs and the like). "Search result" comes with Find in Files.
 8. Keyboard shortcuts: every working command with its keys, in the sub-sections File, Edit, Search, View, Encoding,
    Language (the commands of that menu), Text area, Settings, Other and Custom (see Custom texts). A sub-section without
    commands is left out, except Custom.
@@ -487,7 +489,7 @@ to 4), and the owner's decisions.
       selected text with the mouse (on). Extra characters that count as part of a word (none): signs of ASCII only. Keep control characters out when typing (on): off,
       Ctrl with a letter that is no command's key types that control character. Inserted date and time: Time before date (on),
       and the own format (yyyy-MM-dd HH:mm:ss). Select between two characters: the opening "(" and the closing character ")",
-      and Across lines (off). Grey: Fold commands.
+      and Across lines (off). Fold commands: Fold and unfold with the same command (off).
    2. Indentation. Tabs: indent with a tab (the default) or spaces, the size 1 to 99 (4), and whether Backspace removes a whole
       indent (off). Per language: a list of the languages, in which each uses the general values or its own; Python and YAML
       start with their own 4 spaces, as `langs.xml` gives them. Behind the name of a language with its own values stands what
@@ -771,6 +773,19 @@ to 4), and the owner's decisions.
 6. Close automatically, each kind of its own: the closing sign comes behind the caret; typing it goes over it; Backspace between the two removes both. With a selection the pair goes around it, and the selection stays. A quote isn't doubled inside a word, right
    before one, or when it closes a text that is open on the line. In HTML, XML and PHP the closing tag comes after ">" of a start tag, not for a tag that needs no end, nor in a comment.
 7. With several carets or a block of columns, and in a tab that is read-only, nothing of this happens.
+
+### The View menu: how the text is shown (description 20, version 12)
+
+1. Show Symbol, for every tab and at the next start too, each with a tick: Space and Tab (dots and arrows), End of Line, Non-Printing Characters (such as a no-break space and the marks of direction), Control Characters && Unicode EOL (on at first; off,
+   they take no room), All Characters (these four together; its tick is there when all four are on), Indent Guide (on at first) and Wrap Symbol (a sign where a line goes on at the next row). The colors are the theme's, for line endings and non-printing
+   characters when Settings says so.
+2. In ErrorList and Escape Sequence (ANSI) texts the escape sequences show only with All Characters.
+3. Word wrap is of the current tab, has a tick and is kept with the open file. The line at the top of the window stays there. Settings gives it to new and opened tabs.
+4. Folding, in the languages that have parts to fold: a margin beside the text with the signs of Settings in the colors of the theme, the part around the caret in its own color. A click folds or unfolds, Ctrl+click with all parts inside. A line stands under what is folded.
+   1. Fold All, Unfold All, Fold and Unfold Current Level (the part around the caret), Fold Level and Unfold Level 1 to 8. With "Fold and unfold with the same command" each undoes what is done already.
+   2. A caret in what is folded goes to the first line of it. Searching, Go to, Undo and typing open what they need. Folding is no change of the text. What is folded stays so when the file is read again and between starts.
+5. Hide Lines: the selected lines, or that of the caret, go away between two small arrows in the margin of the bookmarks, which is there for them also when bookmarks don't show. A click on an arrow brings them back. Never the first and the last line of the text. Lines
+   beside hidden ones join them. They stay hidden when parts are folded and unfolded, come back when the caret or a search result gets there, and are kept as long as the file is open.
 
 ### Bookmarks and changed lines (the Search menu; description 17, version 2)
 

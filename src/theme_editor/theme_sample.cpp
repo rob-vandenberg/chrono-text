@@ -23,6 +23,7 @@
 #include "documents/languages.h"
 #include "documents/text_look.h"
 #include "documents/text_styler.h"
+#include "view/fold_margin.h"
 #include "theme_editor/style_names.h"
 
 #include <ScintillaEditBase.h>
@@ -42,9 +43,10 @@
 #include <cmath>
 
 // --- Version ------------------------------------------------------------
-// theme_sample.cpp 0.2.72
+// theme_sample.cpp 0.2.80
 
 // --- Version history ----------------------------------------------------
+// v0.2.80: Without the signs to fold
 // v0.2.72: The list of search results
 // v0.2.70: Bookmarks and changed lines
 // v0.2.69: What every sample has comes after the parts of the language
@@ -222,10 +224,13 @@ void ThemeSample::show(const TextTheme &theme, bool hasOwnSelectionColor, const 
     look.caret.blinks = false;
     look.caret.shape = CaretLook::Medium;
     look.margins.showsLineNumbers = !isOfResults();  // those stand in its text
+    look.margins.foldSigns = FoldMargin::None;
+    look.symbols.hasIndentGuides = false;
     look.margins.showsBookmarks = false;  // it has no marks in its margins
     look.margins.showsChangesInMargin = false;
     look.margins.leftSpace = 2 * besideWords;  // for the frame of a word at the start of a line
     applyTextLook(m_area, theme, look);
+    showEscapeSequences(m_area, true);
     if (isOfResults()) {
         result_look::showCurrentLine(m_area, theme);
         m_area->send(SCI_STARTSTYLING, 0);

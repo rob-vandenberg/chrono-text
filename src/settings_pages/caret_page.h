@@ -23,9 +23,10 @@
 class QSettings;
 
 // --- Version ------------------------------------------------------------
-// caret_page.h 0.1.66
+// caret_page.h 0.2.80
 
 // --- Version history ----------------------------------------------------
+// v0.2.80: Word wrap works
 // v0.1.66: Import and Export
 // v0.0.40: Initial release
 
@@ -52,6 +53,8 @@ public:
     QCheckBox *blinkBox() const { return m_blinks; }
     QSpinBox *blinkRateBox() const { return m_blinkRate; }
     QButtonGroup *lineChoice() const { return m_lineMark; }
+    QCheckBox *wrapBox() const { return m_wraps; }
+    QButtonGroup *wrapChoice() const { return m_wrapIndent; }
     QSpinBox *frameWidthBox() const { return m_frameWidth; }
 
 private:
@@ -66,6 +69,8 @@ private:
     QSpinBox *m_blinkRate;
     QButtonGroup *m_lineMark;
     QSpinBox *m_frameWidth;
+    QCheckBox *m_wraps;
+    QButtonGroup *m_wrapIndent;
     bool m_isShowing = false;  // the controls are being filled
 };
 

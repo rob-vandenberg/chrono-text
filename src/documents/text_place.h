@@ -21,13 +21,15 @@
 
 #include <cstdint>
 #include <optional>
+#include <vector>
 
 class ScintillaEditBase;
 
 // --- Version ------------------------------------------------------------
-// text_place.h 0.1.56
+// text_place.h 0.2.80
 
 // --- Version history ----------------------------------------------------
+// v0.2.80: The folded parts; the first line is a line of the text, whatever is folded or wrapped
 // v0.1.56: A text that is read again keeps its place
 // v0.1.49: The place that waits can be read and changed
 // v0.1.47: Initial release
@@ -37,7 +39,7 @@ namespace chrono_text {
 // Where the user is in a text: the main selection and the part in view.
 struct TextPlace
 {
-    // The first line in view and how far the text is scrolled sideways, in pixels.
+    // The first line of the text in view and how far the text is scrolled sideways, in pixels.
     struct View
     {
         std::int64_t firstLine = 0;
@@ -47,6 +49,7 @@ struct TextPlace
     std::int64_t caret = 0;
     std::int64_t anchor = 0;
     std::optional<View> view;     // none: show the caret
+    std::vector<std::ptrdiff_t> foldedLines;  // the first lines of what is folded
     bool isTextChanged = false;   // the text is another one than when the place was taken
 };
 

@@ -22,13 +22,16 @@
 #include <QObject>
 #include <QString>
 
+#include <optional>
+
 class ScintillaEditBase;
 class QWidget;
 
 // --- Version ------------------------------------------------------------
-// document.h 0.2.77
+// document.h 0.2.80
 
 // --- Version history ----------------------------------------------------
+// v0.2.80: Word wrap
 // v0.2.77: A file without write permission can be changed here; only saving it fails
 // v0.2.76: Comments, inserting, clipboard, On Selection, Paste Special and Read-Only
 // v0.2.70: Bookmarks and changed lines
@@ -73,6 +76,10 @@ public:
     // The file of last time could not be read: the tab is empty and read-only until it can.
     bool isUnreachable() const { return m_isUnreachable; }
     void setUnreachable(bool isUnreachable);
+
+    // Whether long lines go on at the next row; none until the tab got it from the settings.
+    std::optional<bool> wrapsLines() const { return m_wrapsLines; }
+    void setWrapsLines(bool wraps);
 
     // The user chose that the text can't be changed here; the file itself stays as it is.
     bool isReadOnly() const { return m_isReadOnly; }
@@ -150,6 +157,7 @@ private:
     bool m_isNamedByFirstLine = false;
     QString m_firstLine;
     bool m_isUnreachable = false;
+    std::optional<bool> m_wrapsLines;
     bool m_isReadOnly = false;
     bool m_pinned = false;
     bool m_markedUnsaved = false;

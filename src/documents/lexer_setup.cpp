@@ -22,12 +22,14 @@
 
 #include <QStringList>
 
+#include <algorithm>
 #include <map>
 
 // --- Version ------------------------------------------------------------
-// lexer_setup.cpp 0.1.65
+// lexer_setup.cpp 0.2.80
 
 // --- Version history ----------------------------------------------------
+// v0.2.80: Every language that can fold folds
 // v0.1.65: Markdown, Dart, Zig and F#
 // v0.1.64: HTML, PHP, ASP and JSP have the styles and keywords of one another and of the JavaScript inside them
 // v0.0.20: Initial release
@@ -132,7 +134,7 @@ LexerSetup lexerSetup(const QString &language)
         setup.filledStyles = {SCE_HJ_DEFAULT, SCE_HPHP_DEFAULT, SCE_HPHP_COMMENT, SCE_HBA_DEFAULT};
     } else if (language == QStringLiteral("xml")) {
         setup.keywords = {{language, "instre1", 5}};
-        setup.properties = {{"lexer.xml.allow.scripts", "0"}};
+        setup.properties = {{"lexer.xml.allow.scripts", "0"}, {"fold.html", "1"}};
     } else if (language == QStringLiteral("css")) {
         setup.keywords = {{language, "instre1", 0}, {language, "instre2", 1}, {language, "type3", 4}, {language, "type5", 6}};
     } else if (language == QStringLiteral("sql")) {
@@ -169,6 +171,10 @@ LexerSetup lexerSetup(const QString &language)
         else if (language == QStringLiteral("lua"))
             setup.substyles = {{SCE_LUA_IDENTIFIER, language, substyleLists(1, 4)}};
     }
+    static const QStringList withoutFolding{"ada", "batch", "errorlist", "escseq", "kix", "makefile", "markdown", "mmixal", "nncrontab", "smalltalk", "spice", "srec", "tehex", "txt2tags"};
+    const bool hasFold = std::any_of(setup.properties.begin(), setup.properties.end(), [](const auto &property) { return property.first == QStringLiteral("fold"); });
+    if (!hasFold && !withoutFolding.contains(setup.lexer))
+        setup.properties.insert(setup.properties.end(), {{"fold", "1"}, {"fold.compact", "0"}, {"fold.comment", "1"}, {"fold.quotes.python", "1"}});
     return setup;
 }
 

@@ -288,3 +288,6 @@ C++20, Qt 6 Widgets, built with CMake.
 112. `knownWords()` reads the definition file of a language once: the user's own, that of `data/autoCompletion/` (the reference program's data, unchanged, compiled into the program), or else the keywords of `langs.xml`. `wordsOfText()` finds the words of the text;
     `SuggestionMaker` keeps them while typing narrows the list. `callAt()` looks back from the caret for the function around it.
 113. `PairCloser`, one for each text area, closes signs and tags. It knows which closing sign came by itself, so only that one is typed over or removed.
+114. `src/view/` holds how the text is shown. `ViewCommands` runs the commands of the View menu and keeps their ticks. `ShownSymbols` and `SymbolsLook` are parts of `TextLook`, so every tab gets them through `applyTextLook()` after the theme and the language.
+115. `folding` has the fold commands; `lexer_setup.cpp` says which languages can fold, and `FoldMargin` shows their signs. `HiddenLines` keeps the blocks of hidden lines by two markers, and hides them again after the text area unfolded something by itself.
+116. `TextPlace` holds the first line in view as a line of the text, not of the screen, and the folded parts: so the session and a file that is read again bring both back.

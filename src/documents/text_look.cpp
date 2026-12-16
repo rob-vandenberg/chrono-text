@@ -20,6 +20,7 @@
 #include "documents/line_numbers.h"
 #include "documents/margin_marks.h"
 #include "documents/text_theme.h"
+#include "view/fold_margin.h"
 
 #include <ScintillaEditBase.h>
 #include <Scintilla.h>
@@ -27,10 +28,13 @@
 #include <QSettings>
 #include <QStringList>
 
+#include <array>
+
 // --- Version ------------------------------------------------------------
-// text_look.cpp 0.2.70
+// text_look.cpp 0.2.80
 
 // --- Version history ----------------------------------------------------
+// v0.2.80: Word wrap, the signs to fold and the symbols
 // v0.2.70: Bookmarks and changed lines
 // v0.1.61: Selected text keeps its color when text is selected in another window
 // v0.0.40: Initial release
@@ -47,6 +51,9 @@ const QString caretBlinksKey = QStringLiteral("editor/caret-blinks");
 const QString blinkRateKey = QStringLiteral("editor/caret-blink-rate");
 const QString lineMarkKey = QStringLiteral("editor/current-line");
 const QString frameWidthKey = QStringLiteral("editor/current-line-frame-width");
+const QString wrapsNewTabsKey = QStringLiteral("editor/word-wrap");
+const QString wrapIndentKey = QStringLiteral("editor/word-wrap-indent");
+const QString foldSignsKey = QStringLiteral("editor/fold-signs");
 const QString lineNumbersKey = QStringLiteral("editor/line-numbers");
 const QString constantWidthKey = QStringLiteral("editor/line-numbers-constant-width");
 const QString bookmarksKey = QStringLiteral("editor/bookmarks");
@@ -78,6 +85,8 @@ void applyCaret(ScintillaEditBase *area, const CaretLook &look)
         style = look.shape == CaretLook::BlockAfter ? CARETSTYLE_BLOCK | CARETSTYLE_BLOCK_AFTER : CARETSTYLE_BLOCK;
     area->send(SCI_SETCARETSTYLE, style);
     area->send(SCI_SETCARETWIDTH, static_cast<Scintilla::uptr_t>(isBlock ? CaretLook::Thin : look.shape));
+    constexpr std::array<int, 3> indents{SC_WRAPINDENT_FIXED, SC_WRAPINDENT_SAME, SC_WRAPINDENT_INDENT};
+    area->send(SCI_SETWRAPINDENTMODE, static_cast<Scintilla::uptr_t>(indents[static_cast<std::size_t>(look.wrapIndent)]));
     area->send(SCI_SETCARETPERIOD, static_cast<Scintilla::uptr_t>(look.blinks ? look.blinkRate : 0));
 }
 
@@ -136,6 +145,10 @@ TextLook keptTextLook(const QSettings *settings)
     caret.blinkRate = keptNumber(*settings, blinkRateKey, caret.blinkRate, CaretLook::fastestBlink, CaretLook::slowestBlink);
     caret.lineMark = keptNumber(*settings, lineMarkKey, caret.lineMark, CaretLook::None, CaretLook::Frame);
     caret.frameWidth = keptNumber(*settings, frameWidthKey, caret.frameWidth, 1, CaretLook::widestFrame);
+    caret.wrapsNewTabs = settings->value(wrapsNewTabsKey, caret.wrapsNewTabs).toBool();
+    caret.wrapIndent = keptNumber(*settings, wrapIndentKey, caret.wrapIndent, CaretLook::AtLeft, CaretLook::Indented);
+    look.symbols = keptShownSymbols(*settings);
+    look.symbolsLook = keptSymbolsLook(*settings);
     MarginsLook &margins = look.margins;
     margins.showsLineNumbers = settings->value(lineNumbersKey, margins.showsLineNumbers).toBool();
     margins.hasConstantWidth = settings->value(constantWidthKey, margins.hasConstantWidth).toBool();
@@ -146,6 +159,7 @@ TextLook keptTextLook(const QSettings *settings)
     margins.colorsBeyondEdge = settings->value(beyondEdgeKey, margins.colorsBeyondEdge).toBool();
     margins.leftSpace = keptNumber(*settings, leftSpaceKey, margins.leftSpace, 0, MarginsLook::widestSpace);
     margins.rightSpace = keptNumber(*settings, rightSpaceKey, margins.rightSpace, 0, MarginsLook::widestSpace);
+    margins.foldSigns = keptNumber(*settings, foldSignsKey, margins.foldSigns, FoldMargin::Simple, FoldMargin::None);
     margins.border = keptNumber(*settings, borderKey, margins.border, 0, MarginsLook::widestSpace);
     return look;
 }
@@ -162,6 +176,8 @@ void keepCaretLook(QSettings &settings, const CaretLook &look)
     settings.setValue(blinkRateKey, look.blinkRate);
     settings.setValue(lineMarkKey, look.lineMark);
     settings.setValue(frameWidthKey, look.frameWidth);
+    settings.setValue(wrapsNewTabsKey, look.wrapsNewTabs);
+    settings.setValue(wrapIndentKey, look.wrapIndent);
 }
 
 void keepMarginsLook(QSettings &settings, const MarginsLook &look)
@@ -176,6 +192,7 @@ void keepMarginsLook(QSettings &settings, const MarginsLook &look)
     settings.setValue(leftSpaceKey, look.leftSpace);
     settings.setValue(rightSpaceKey, look.rightSpace);
     settings.setValue(borderKey, look.border);
+    settings.setValue(foldSignsKey, look.foldSigns);
 }
 
 QList<int> edgeColumns(const QString &typed)
@@ -200,6 +217,8 @@ void applyTextLook(ScintillaEditBase *area, const TextTheme &theme, const TextLo
     area->send(SCI_SETMARGINRIGHT, 0, look.margins.rightSpace);
     LineNumbers::of(area)->show(look.margins.showsLineNumbers, look.margins.hasConstantWidth);
     MarginMarks::of(area)->show(theme, look.margins);
+    FoldMargin::of(area)->show(theme, look.margins.foldSigns);
+    applySymbols(area, theme, look.symbols, look.symbolsLook);
 }
 
 } // namespace chrono_text

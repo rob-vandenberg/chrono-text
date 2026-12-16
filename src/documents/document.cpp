@@ -32,9 +32,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// document.cpp 0.2.77
+// document.cpp 0.2.80
 
 // --- Version history ----------------------------------------------------
+// v0.2.80: Word wrap
 // v0.2.77: A file without write permission can be changed here; only saving it fails
 // v0.2.76: Comments, inserting, clipboard, On Selection, Paste Special and Read-Only
 // v0.2.70: Bookmarks and changed lines
@@ -171,6 +172,24 @@ void Document::setReadOnly(bool isReadOnly)
 void Document::showReadOnly()
 {
     m_textArea->send(SCI_SETREADONLY, m_isReadOnly || m_isUnreachable ? 1 : 0);
+}
+
+void Document::setWrapsLines(bool wraps)
+{
+    if (m_wrapsLines == wraps)
+        return;
+    m_wrapsLines = wraps;
+    // The line at the top of the window stays there; the text area only sees to that by itself when it starts wrapping.
+    const auto number = [](Scintilla::sptr_t value) { return static_cast<Scintilla::uptr_t>(value); };
+    const Scintilla::sptr_t top = m_textArea->send(SCI_DOCLINEFROMVISIBLE, number(m_textArea->send(SCI_GETFIRSTVISIBLELINE)));
+    m_textArea->send(SCI_SETWRAPMODE, wraps ? SC_WRAP_WORD : SC_WRAP_NONE);
+    if (!wraps) {
+        m_textArea->send(SCI_ENSUREVISIBLE, number(top));  // gives every line its one row again; this one is in view already
+        m_textArea->send(SCI_SETFIRSTVISIBLELINE, number(m_textArea->send(SCI_VISIBLEFROMDOCLINE, number(top))));
+    }
+    if (wraps)
+        m_textArea->send(SCI_SETXOFFSET, 0);
+    emit stateChanged();
 }
 
 bool Document::isPinned() const

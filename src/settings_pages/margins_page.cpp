@@ -28,9 +28,10 @@
 #include <QVBoxLayout>
 
 // --- Version ------------------------------------------------------------
-// margins_page.cpp 0.2.70
+// margins_page.cpp 0.2.80
 
 // --- Version history ----------------------------------------------------
+// v0.2.80: The signs to fold work
 // v0.2.70: Bookmarks and changed lines
 // v0.1.66: Import and Export
 // v0.0.42: "Dynamic width" and "Constant width", without a label
@@ -59,11 +60,10 @@ MarginsPage::MarginsPage(TextStyler &styler, QSettings &settings)
     m_changesInMargin = tick(marks, QT_TRANSLATE_NOOP("Settings", "Show changed lines in the margin"));
     m_changesInText = tick(marks, QT_TRANSLATE_NOOP("Settings", "Show changed lines in the text"));
     QVBoxLayout *folding = group(QT_TRANSLATE_NOOP("Settings", "Folding"));
-    choice(folding,
+    m_foldSigns = choice(folding,
            {QT_TRANSLATE_NOOP("Settings", "Simple"), QT_TRANSLATE_NOOP("Settings", "Arrow"), QT_TRANSLATE_NOOP("Settings", "Circle"),
             QT_TRANSLATE_NOOP("Settings", "Box"), QT_TRANSLATE_NOOP("Settings", "None")},
-           3);
-    comesLater(folding);
+           MarginsLook().foldSigns);
     QVBoxLayout *edge = group(QT_TRANSLATE_NOOP("Settings", "Vertical edge"));
     m_edge = field(edge, QT_TRANSLATE_NOOP("Settings", "Columns, separated by spaces:"));
     m_edge->setMaxLength(longestEdgeText);
@@ -82,6 +82,10 @@ MarginsPage::MarginsPage(TextStyler &styler, QSettings &settings)
     use(m_saved);
     connect(m_lineNumbers, &QCheckBox::toggled, this, &MarginsPage::take);
     connect(m_width, &QButtonGroup::idToggled, this, [this](int, bool isOn) {
+        if (isOn)
+            take();
+    });
+    connect(m_foldSigns, &QButtonGroup::idToggled, this, [this](int, bool isOn) {
         if (isOn)
             take();
     });
@@ -137,6 +141,7 @@ void MarginsPage::use(const MarginsLook &look)
     m_left->setValue(look.leftSpace);
     m_right->setValue(look.rightSpace);
     m_border->setValue(look.border);
+    m_foldSigns->button(look.foldSigns)->setChecked(true);
     m_isShowing = false;
     take();
 }
@@ -148,7 +153,7 @@ void MarginsPage::take()
     TextLook look = m_styler.look();
     look.margins = {m_lineNumbers->isChecked(), m_width->checkedId() == 1, m_bookmarks->isChecked(),
                     m_changesInMargin->isChecked(), m_changesInText->isChecked(), m_edge->text(), m_beyondEdge->isChecked(),
-                    m_left->value(), m_right->value(), m_border->value()};
+                    m_left->value(), m_right->value(), m_border->value(), m_foldSigns->checkedId()};
     setUsable(m_width, look.margins.showsLineNumbers);
     setUsable(m_beyondEdge, !edgeColumns(look.margins.edgeColumns).isEmpty());
     m_styler.setLook(look);

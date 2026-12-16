@@ -17,6 +17,8 @@
 
 #include "search/text_search.h"
 
+#include "view/hidden_lines.h"
+
 #include "search/extended_text.h"
 #include "search/regular_expression.h"
 
@@ -26,9 +28,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// text_search.cpp 0.2.69
+// text_search.cpp 0.2.80
 
 // --- Version history ----------------------------------------------------
+// v0.2.80: Lines of Hide Lines come back around what is selected
 // v0.2.69: A hidden line shows when a match is in it
 // v0.1.57: Backward with a regular expression
 // v0.1.50: Regular expressions
@@ -146,6 +149,7 @@ QString textOf(ScintillaEditBase *area, const Range &range)
 void select(ScintillaEditBase *area, const Range &range)
 {
     const sptr_t lastLine = area->send(SCI_LINEFROMPOSITION, number(range.end));
+    HiddenLines::of(area)->show(area->send(SCI_LINEFROMPOSITION, number(range.start)), lastLine);
     for (sptr_t line = area->send(SCI_LINEFROMPOSITION, number(range.start)); line <= lastLine; ++line) {
         area->send(SCI_ENSUREVISIBLE, number(line));
         if (area->send(SCI_GETLINEVISIBLE, number(line)) == 0)

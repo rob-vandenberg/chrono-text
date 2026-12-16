@@ -25,9 +25,10 @@
 #include "shared/sections_window/c_settings_window.h"
 
 // --- Version ------------------------------------------------------------
-// appearance_pages.cpp 0.2.71
+// appearance_pages.cpp 0.2.80
 
 // --- Version history ----------------------------------------------------
+// v0.2.80: Special characters works
 // v0.2.71: The same word elsewhere, matching tags and links
 // v0.1.60: Themes are changed in the Theme Editor
 // v0.1.59: The section is called Text area
@@ -44,7 +45,7 @@ void addAppearancePages(CSettingsWindow &window, TextStyler &styler, TextHighlig
     window.addSection(new CaretPage(styler, settings), appearance);
     window.addSection(new MarginsPage(styler, settings), appearance);
     window.addSection(new HighlightingPage(highlights, settings), appearance);
-    window.addSection(new SpecialCharactersPage, appearance);
+    window.addSection(new SpecialCharactersPage(styler, settings), appearance);
 }
 
 } // namespace chrono_text

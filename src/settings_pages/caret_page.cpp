@@ -27,9 +27,10 @@
 #include <QVBoxLayout>
 
 // --- Version ------------------------------------------------------------
-// caret_page.cpp 0.1.66
+// caret_page.cpp 0.2.80
 
 // --- Version history ----------------------------------------------------
+// v0.2.80: Word wrap works
 // v0.1.66: Import and Export
 // v0.0.40: Initial release
 
@@ -57,16 +58,20 @@ CaretPage::CaretPage(TextStyler &styler, QSettings &settings)
     m_frameWidth = number(line, QT_TRANSLATE_NOOP("Settings", "Width of the frame:"), QT_TRANSLATE_NOOP("Settings", "px"), 1,
                           CaretLook::widestFrame, defaults.frameWidth, Place::Indented);
     QVBoxLayout *wrap = group(QT_TRANSLATE_NOOP("Settings", "Word wrap"));
-    tick(wrap, QT_TRANSLATE_NOOP("Settings", "Wrap long lines in every new tab"));
-    shortChoice(wrap, QT_TRANSLATE_NOOP("Settings", "Wrapped lines:"),
-                {QT_TRANSLATE_NOOP("Settings", "Default"), QT_TRANSLATE_NOOP("Settings", "Aligned"), QT_TRANSLATE_NOOP("Settings", "Indented")}, 1);
-    comesLater(wrap);
+    m_wraps = tick(wrap, QT_TRANSLATE_NOOP("Settings", "Wrap long lines in every new tab"));
+    m_wrapIndent = shortChoice(wrap, QT_TRANSLATE_NOOP("Settings", "Wrapped lines:"),
+                {QT_TRANSLATE_NOOP("Settings", "Default"), QT_TRANSLATE_NOOP("Settings", "Aligned"), QT_TRANSLATE_NOOP("Settings", "Indented")}, defaults.wrapIndent);
 
     use(m_saved);
     connect(m_shape, &QComboBox::currentIndexChanged, this, &CaretPage::take);
     connect(m_blinks, &QCheckBox::toggled, this, &CaretPage::take);
     connect(m_blinkRate, &QSpinBox::valueChanged, this, &CaretPage::take);
     connect(m_lineMark, &QButtonGroup::idToggled, this, [this](int, bool isOn) {
+        if (isOn)
+            take();
+    });
+    connect(m_wraps, &QCheckBox::toggled, this, &CaretPage::take);
+    connect(m_wrapIndent, &QButtonGroup::idToggled, this, [this](int, bool isOn) {
         if (isOn)
             take();
     });
@@ -112,6 +117,8 @@ void CaretPage::use(const CaretLook &look)
     m_blinkRate->setValue(look.blinkRate);
     m_lineMark->button(look.lineMark)->setChecked(true);
     m_frameWidth->setValue(look.frameWidth);
+    m_wraps->setChecked(look.wrapsNewTabs);
+    m_wrapIndent->button(look.wrapIndent)->setChecked(true);
     m_isShowing = false;
     take();
 }
@@ -121,7 +128,7 @@ void CaretPage::take()
     if (m_isShowing)
         return;
     TextLook look = m_styler.look();
-    look.caret = {m_shape->currentIndex(), m_blinks->isChecked(), m_blinkRate->value(), m_lineMark->checkedId(), m_frameWidth->value()};
+    look.caret = {m_shape->currentIndex(), m_blinks->isChecked(), m_blinkRate->value(), m_lineMark->checkedId(), m_frameWidth->value(), m_wraps->isChecked(), m_wrapIndent->checkedId()};
     setUsable(m_blinkRate, look.caret.blinks);
     setUsable(m_frameWidth, look.caret.lineMark == CaretLook::Frame);
     m_styler.setLook(look);

@@ -17,6 +17,8 @@
 
 #include "documents/text_place.h"
 
+#include "view/folding.h"
+
 #include <ScintillaEditBase.h>
 #include <Scintilla.h>
 
@@ -25,9 +27,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// text_place.cpp 0.1.56
+// text_place.cpp 0.2.80
 
 // --- Version history ----------------------------------------------------
+// v0.2.80: The folded parts; the first line is a line of the text, whatever is folded or wrapped
 // v0.1.56: A text that is read again keeps its place
 // v0.1.49: The place that waits can be read and changed
 // v0.1.47: Initial release
@@ -88,7 +91,9 @@ TextPlace textPlace(const ScintillaEditBase *area)
     TextPlace place;
     place.caret = area->send(SCI_GETSELECTIONNCARET, main);
     place.anchor = area->send(SCI_GETSELECTIONNANCHOR, main);
-    place.view = TextPlace::View{area->send(SCI_GETFIRSTVISIBLELINE), static_cast<int>(area->send(SCI_GETXOFFSET))};
+    place.view = TextPlace::View{area->send(SCI_DOCLINEFROMVISIBLE, static_cast<uptr_t>(area->send(SCI_GETFIRSTVISIBLELINE))), static_cast<int>(area->send(SCI_GETXOFFSET))};
+    for (sptr_t line = area->send(SCI_CONTRACTEDFOLDNEXT, 0); line >= 0; line = area->send(SCI_CONTRACTEDFOLDNEXT, static_cast<uptr_t>(line + 1)))
+        place.foldedLines.push_back(line);
     return place;
 }
 
@@ -126,8 +131,9 @@ void TextPlaceRestorer::showView()
     // The painting that is about to start shows the result: nothing is moved on the screen before it.
     QWidget *viewport = m_area->viewport();
     viewport->setUpdatesEnabled(false);
+    folding::foldLines(m_area, m_place.foldedLines);
     if (m_place.view.has_value()) {
-        m_area->send(SCI_SETFIRSTVISIBLELINE, static_cast<uptr_t>(std::max<std::int64_t>(m_place.view->firstLine, 0)));
+        m_area->send(SCI_SETFIRSTVISIBLELINE, static_cast<uptr_t>(m_area->send(SCI_VISIBLEFROMDOCLINE, static_cast<uptr_t>(std::max<std::int64_t>(m_place.view->firstLine, 0)))));
         const int xOffset = std::max(m_place.view->xOffset, 0);
         if (!m_place.isTextChanged || isTextInView(m_area, xOffset)) {
             // The scroll bar reaches at least that far, as it did after typing there.

@@ -16,9 +16,10 @@
 #include <QtTest>
 
 // --- Version ------------------------------------------------------------
-// test_main_window.cpp 0.2.79
+// test_main_window.cpp 0.2.80
 
 // --- Version history ----------------------------------------------------
+// v0.2.80: The View menu: how the text is shown
 // v0.2.79: Auto-Completion works
 // v0.2.78: The Character Panel and the Clipboard History
 // v0.2.77: Several selections, automatic indent, and selecting between two characters
@@ -374,6 +375,12 @@ void TestMainWindow::onlyTheWorkingItemsAreEnabled()
                                    "Match Case && Whole Word",
                                    "Undo the Latest Added Multi-Select",
                                    "Skip Current && Go to Next Multi-select",
+                                   "Show Space and Tab", "Show End of Line", "Show Non-Printing Characters", "Show Control Characters && Unicode EOL",
+                                   "Show All Characters", "Show Indent Guide", "Show Wrap Symbol", "&Word wrap",
+                                   "&Hide Lines", "Fold All", "Unfold All", "Fold Current Level",
+                                   "Unfold Current Level", "1", "2", "3",
+                                   "4", "5", "6", "7",
+                                   "8",
                                    "Function Completion", "Word Completion", "Function Parameters Hint",
                                    "Function Parameters Previous Hint", "Function Parameters Next Hint", "Path Completion",
                                    "Character &Panel", "Clipboard &History",

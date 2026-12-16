@@ -18,6 +18,8 @@
 
 #include "documents/text_styler.h"
 
+#include "view/folding.h"
+
 #include "documents/document.h"
 #include "documents/document_tabs.h"
 #include "documents/languages.h"
@@ -37,9 +39,10 @@
 #include <array>
 
 // --- Version ------------------------------------------------------------
-// text_styler.cpp 0.2.72
+// text_styler.cpp 0.2.80
 
 // --- Version history ----------------------------------------------------
+// v0.2.80: Whether a language can fold
 // v0.2.72: The list of search results
 // v0.1.66: Import and Export
 // v0.1.65: The font of MS-DOS Style
@@ -166,6 +169,7 @@ void setLexer(ScintillaEditBase *area, const TextTheme &theme, const LexerSetup 
 {
     Scintilla::ILexer5 *lexer = setup.lexer.isEmpty() ? nullptr : CreateLexer(setup.lexer.toUtf8().constData());
     area->send(SCI_SETILEXER, 0, reinterpret_cast<Scintilla::sptr_t>(lexer));
+    folding::setCanFold(area, lexer != nullptr && std::any_of(setup.properties.begin(), setup.properties.end(), [](const auto &property) { return property.first == QStringLiteral("fold"); }));
     if (lexer == nullptr)
         return;
     for (const auto &[name, value] : setup.properties)

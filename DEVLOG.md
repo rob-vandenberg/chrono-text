@@ -405,3 +405,7 @@ The Character Panel and the Clipboard History, the first panels at the side: the
 ## 0.2.79 (16 December 2026)
 
 Auto-Completion: a list with functions, words or paths at the caret, the parameters of a function, and signs and tags that close by themselves, with all their settings. The Edit menu, step 12, is done.
+
+## 0.2.80 (16 December 2026)
+
+The first part of the View menu, how the text is shown: Show Symbol, Word wrap, folding with its margin, and Hide Lines, with their settings and their colors in the Theme Editor.

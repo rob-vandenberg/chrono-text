@@ -40,9 +40,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// theme_page.cpp 0.2.72
+// theme_page.cpp 0.2.80
 
 // --- Version history ----------------------------------------------------
+// v0.2.80: The styles of folding, indent guides and symbols
 // v0.2.72: The list of search results
 // v0.2.71: The same word elsewhere, matching tags and links
 // v0.2.70: Bookmarks and changed lines
@@ -80,7 +81,9 @@ bool isUsed(const QString &name)
         QStringLiteral("Line number margin"), QStringLiteral("Bookmark margin"), QStringLiteral("Change History margin"),
         QStringLiteral("Change History modified"), QStringLiteral("Change History revert modified"), QStringLiteral("Change History revert origin"),
         QStringLiteral("Change History saved"), QStringLiteral("Find matches highlight all"), QStringLiteral("Smart Highlighting"),
-        QStringLiteral("Tags match highlighting"), QStringLiteral("Tags attribute"), QStringLiteral("URL hovered"), all_styles::overrideName};
+        QStringLiteral("Tags match highlighting"), QStringLiteral("Tags attribute"), QStringLiteral("URL hovered"), QStringLiteral("Fold"), QStringLiteral("Fold active"),
+        QStringLiteral("Fold margin"), QStringLiteral("Indent guideline style"), QStringLiteral("White space symbol"), QStringLiteral("EOL custom color"),
+        QStringLiteral("Non-printing characters custom color"), all_styles::overrideName};
     return used.contains(name);
 }
 

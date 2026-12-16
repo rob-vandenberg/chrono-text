@@ -3,9 +3,10 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// menu_table.h 0.2.79
+// menu_table.h 0.2.80
 
 // --- Version history ----------------------------------------------------
+// v0.2.80: The View menu: symbols, word wrap, folding and hidden lines
 // v0.2.79: The commands of Auto-Completion
 // v0.2.78: The Character Panel and the Clipboard History
 // v0.2.77: Several selections, automatic indent, and selecting between two characters
@@ -185,6 +186,35 @@ enum class Command {
     ParametersPrevious,
     ParametersNext,
     PathCompletion,
+    ShowSpaces,
+    ShowLineEndings,
+    ShowNonPrinting,
+    ShowControl,
+    ShowAllCharacters,
+    ShowIndentGuides,
+    ShowWrapSigns,
+    WordWrap,
+    HideLines,
+    FoldAll,
+    UnfoldAll,
+    FoldCurrent,
+    UnfoldCurrent,
+    FoldLevel1,
+    FoldLevel2,
+    FoldLevel3,
+    FoldLevel4,
+    FoldLevel5,
+    FoldLevel6,
+    FoldLevel7,
+    FoldLevel8,
+    UnfoldLevel1,
+    UnfoldLevel2,
+    UnfoldLevel3,
+    UnfoldLevel4,
+    UnfoldLevel5,
+    UnfoldLevel6,
+    UnfoldLevel7,
+    UnfoldLevel8,
 };
 
 // The text of a separator line.

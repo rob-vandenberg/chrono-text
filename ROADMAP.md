@@ -16,7 +16,7 @@ The order in which Chrono Text is built. The owner decides the order and may cha
 | 10 | The Search menu: Go to and the other missing commands | Done |
 | 11 | Find and Replace in Files | Done |
 | 12 | The Edit menu: the missing commands | Done |
-| 13 | The View menu: the missing commands | Not started |
+| 13 | The View menu: the missing commands | In progress |
 | 14 | The File menu: the missing commands, and Restore Previous Session | Not started |
 | 15 | Mark: marking lines that match a search, and the functions on marked lines | Not started |
 | 16 | Macros: recording, playing back and saving | Not started |

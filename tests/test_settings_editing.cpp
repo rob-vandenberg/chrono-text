@@ -48,9 +48,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_settings_editing.cpp 0.2.79
+// test_settings_editing.cpp 0.2.80
 
 // --- Version history ----------------------------------------------------
+// v0.2.80: Fold commands works
 // v0.2.79: Auto-Completion works
 // v0.2.77: Several selections, automatic indent, and selecting between two characters
 // v0.2.76: The date and time that are inserted
@@ -323,7 +324,7 @@ void TestSettingsEditing::greySettingsChangeAndKeepNothing()
         const auto buttons = m_preferences->window()->section(page)->findChildren<QAbstractButton *>();
         return std::count_if(buttons.begin(), buttons.end(), [](const QAbstractButton *button) { return !button->isEnabled(); });
     };
-    QCOMPARE(greyBoxes(9), 1);   // the fold commands
+    QCOMPARE(greyBoxes(9), 0);
     QCOMPARE(greyBoxes(10), 3);  // the values of a language that uses the general ones
     QCOMPARE(greyBoxes(11), 0);
     CSettingsSection *completion = m_preferences->window()->section(11);
@@ -345,8 +346,6 @@ void TestSettingsEditing::greySettingsChangeAndKeepNothing()
     }
     typing()->dragBox()->click();
     m_preferences->window()->apply();
-    for (const QString &key : m_settings->allKeys())
-        QVERIFY2(!(key.contains("fold") && !key.contains("folder")), qPrintable(key));
 }
 
 void TestSettingsEditing::theFieldsOfAGroupStartAtTheSamePlace()

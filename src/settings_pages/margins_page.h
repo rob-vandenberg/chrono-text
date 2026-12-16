@@ -23,9 +23,10 @@
 class QSettings;
 
 // --- Version ------------------------------------------------------------
-// margins_page.h 0.2.70
+// margins_page.h 0.2.80
 
 // --- Version history ----------------------------------------------------
+// v0.2.80: The signs to fold work
 // v0.2.70: Bookmarks and changed lines
 // v0.1.66: Import and Export
 // v0.0.40: Initial release
@@ -59,6 +60,7 @@ public:
     QSpinBox *leftBox() const { return m_left; }
     QSpinBox *rightBox() const { return m_right; }
     QSpinBox *borderBox() const { return m_border; }
+    QButtonGroup *foldChoice() const { return m_foldSigns; }
 
 private:
     void use(const MarginsLook &look);
@@ -74,6 +76,7 @@ private:
     QCheckBox *m_changesInText;
     QLineEdit *m_edge;
     QCheckBox *m_beyondEdge;
+    QButtonGroup *m_foldSigns;
     QSpinBox *m_left;
     QSpinBox *m_right;
     QSpinBox *m_border;
