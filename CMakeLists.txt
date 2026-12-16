@@ -1,10 +1,11 @@
 cmake_minimum_required(VERSION 3.16)
-project(chrono-text VERSION 0.2.87 LANGUAGES CXX)
+project(chrono-text VERSION 0.2.88 LANGUAGES CXX)
 
 # --- Version ------------------------------------------------------------
-# CMakeLists.txt 0.2.87
+# CMakeLists.txt 0.2.88
 
 # --- Version history ----------------------------------------------------
+# v0.2.88: The menu bar can be hidden, with its buttons
 # v0.2.87: The toolbar with its drawings
 # v0.2.86: Function List, with its definition files
 # v0.2.85: Folder as Workspace
@@ -148,6 +149,8 @@ add_library(chrono_text_core STATIC
     src/function_list/function_list_panel.cpp
     src/function_list/function_model.cpp
     src/function_list/function_search.cpp
+    src/menu_bar_view.cpp
+    src/tabs/tab_buttons.cpp
     src/panels/text_command_keys.cpp
     src/toolbar/accent_color.cpp
     src/toolbar/toolbar.cpp
@@ -681,6 +684,16 @@ target_compile_options(test_tab_areas PRIVATE -Wall -Wextra -Wpedantic)
 target_link_libraries(test_tab_areas PRIVATE chrono_text_core Qt6::Test)
 add_test(NAME test_tab_areas COMMAND test_tab_areas)
 set_tests_properties(test_tab_areas PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+add_executable(test_panels_open_again tests/test_panels_open_again.cpp)
+target_compile_options(test_panels_open_again PRIVATE -Wall -Wextra -Wpedantic)
+target_link_libraries(test_panels_open_again PRIVATE chrono_text_core Qt6::Test)
+add_test(NAME test_panels_open_again COMMAND test_panels_open_again)
+set_tests_properties(test_panels_open_again PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+add_executable(test_menu_bar tests/test_menu_bar.cpp)
+target_compile_options(test_menu_bar PRIVATE -Wall -Wextra -Wpedantic)
+target_link_libraries(test_menu_bar PRIVATE chrono_text_core Qt6::Test)
+add_test(NAME test_menu_bar COMMAND test_menu_bar)
+set_tests_properties(test_menu_bar PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
 add_executable(test_text_command_keys tests/test_text_command_keys.cpp)
 target_compile_options(test_text_command_keys PRIVATE -Wall -Wextra -Wpedantic)
 target_link_libraries(test_text_command_keys PRIVATE chrono_text_core Qt6::Test)

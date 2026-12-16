@@ -45,9 +45,10 @@
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// test_document_map.cpp 0.2.84
+// test_document_map.cpp 0.2.88
 
 // --- Version history ----------------------------------------------------
+// v0.2.88: The box is measured against the height of the map
 // v0.2.84: Initial release
 
 using namespace chrono_text;
@@ -187,7 +188,7 @@ void TestDocumentMap::theBoxShowsWhatIsInView()
     const double height = map()->box().height();
     QCOMPARE(height, static_cast<double>(area()->send(SCI_LINESONSCREEN) * map()->place().rowHeight));
     scroll(1000);
-    QVERIFY(map()->box().top() > 200 && map()->box().top() < 400);
+    QVERIFY(std::abs(map()->box().center().y() - map()->height() / 2.0) < 20);  // halfway the text
     QCOMPARE(map()->place().firstRow, std::int64_t(1000));
     scroll(5000);
     QVERIFY(std::abs(map()->box().bottom() - map()->height()) <= 4);

@@ -437,3 +437,7 @@ Function List: the classes and functions of the text in a panel, found in the ba
 ## 0.2.87 (16 December 2026)
 
 The toolbar, with 32 buttons and our own drawings for each in three styles, its settings, and a menu for what doesn't fit. While a panel has the keyboard no key changes the text any more. File › Open Containing Folder › Folder as Workspace works.
+
+## 0.2.88 (16 December 2026)
+
+The menu bar can be hidden and comes back with Alt or F10; at its right end are buttons for a new tab, the list of open files and closing the tab. Side panels that were open can open again at the next start. With this the View menu is done, except Text Direction and the Project Panels.

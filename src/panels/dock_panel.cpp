@@ -35,9 +35,10 @@
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// dock_panel.cpp 0.2.85
+// dock_panel.cpp 0.2.88
 
 // --- Version history ----------------------------------------------------
+// v0.2.88: A panel can open again at the next start
 // v0.2.85: Delete belongs to the panel with the keyboard
 // v0.2.78: Panels at the same side share it with tabs; the side is remembered
 // v0.2.73: Find in Files: opening without the keyboard
@@ -62,6 +63,8 @@ DockPanel::DockPanel(const QString &key, Qt::DockWidgetAreas areas, Qt::DockWidg
     hide();
     addTitleBar();
     window->installEventFilter(this);
+    if (settings != nullptr)
+        m_reopens = isKeptReopening(*settings);
     // Another scale: the panel keeps its share of the window.
     whenScaled(this, [this] {
         const int before = std::exchange(m_scale, programScale());
@@ -216,6 +219,7 @@ void DockPanel::open(bool takesKeyboard)
         setFloating(true);
         restoreGeometry(m_settings->value(nameOf("window")).toByteArray());  // it keeps to the screens there are
     }
+    setAttribute(Qt::WA_ShowWithoutActivating, !takesKeyboard);  // a loose one is a window of its own
     show();
     const bool isShared = wasHidden && joinOthers();
     if (isNew && !isFloating() && !isShared) {
@@ -232,6 +236,40 @@ void DockPanel::open(bool takesKeyboard)
     }
     if (widget() != nullptr)
         widget()->setFocus();
+}
+
+void DockPanel::keepReopens()
+{
+    if (m_settings != nullptr)
+        writeReopens(*m_settings, m_reopens);
+}
+
+void DockPanel::writeReopens(QSettings &settings, bool reopens) const
+{
+    settings.setValue(nameOf("reopens"), reopens);
+}
+
+bool DockPanel::isKeptReopening(const QSettings &settings) const
+{
+    return settings.value(nameOf("reopens"), false).toBool();
+}
+
+void DockPanel::keepOpen(bool isOpen, bool isInFront)
+{
+    if (m_settings == nullptr)
+        return;
+    m_settings->setValue(nameOf("open"), isOpen);
+    m_settings->setValue(nameOf("in-front"), isOpen && isInFront);
+}
+
+bool DockPanel::wasOpen() const
+{
+    return m_settings != nullptr && m_reopens && m_settings->value(nameOf("open"), false).toBool();
+}
+
+bool DockPanel::wasInFront() const
+{
+    return m_settings != nullptr && m_settings->value(nameOf("in-front"), false).toBool();
 }
 
 void DockPanel::keep()

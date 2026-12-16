@@ -21,6 +21,7 @@
 #include "documents/status_bar_menu.h"
 #include "language_switch.h"
 #include "main_window.h"
+#include "panels/dock_panel.h"
 #include "settings_pages/color_choice.h"
 #include "toolbar/toolbar.h"
 
@@ -31,9 +32,10 @@
 #include <QVBoxLayout>
 
 // --- Version ------------------------------------------------------------
-// toolbar_and_menus_page.cpp 0.2.87
+// toolbar_and_menus_page.cpp 0.2.88
 
 // --- Version history ----------------------------------------------------
+// v0.2.88: The menu bar, and panels that open again
 // v0.2.87: The toolbar works
 // v0.1.66: Import and Export
 // v0.1.57: The grey settings that were missing
@@ -51,8 +53,8 @@ ToolbarAndMenusPage::ToolbarAndMenusPage(MainWindow &window)
     QVBoxLayout *toolbar = group(QT_TRANSLATE_NOOP("Settings", "Toolbar"));
     addToolbarGroup(toolbar);
     QVBoxLayout *menuBar = group(QT_TRANSLATE_NOOP("Settings", "Menu bar"));
-    tick(menuBar, QT_TRANSLATE_NOOP("Settings", "Show the menu bar"), true);
-    tick(menuBar, QT_TRANSLATE_NOOP("Settings", "Show the buttons for a new tab, the list of tabs and closing the tab"), true);
+    m_menuBarBox = tick(menuBar, QT_TRANSLATE_NOOP("Settings", "Show the menu bar"), true);
+    m_tabButtonsBox = tick(menuBar, QT_TRANSLATE_NOOP("Settings", "Show the buttons for a new tab, the list of tabs and closing the tab"), true);
     QVBoxLayout *statusBar = group(QT_TRANSLATE_NOOP("Settings", "Status bar"));
     m_statusBarBox = tick(statusBar, QT_TRANSLATE_NOOP("Settings", "Show the status bar"));
     for (const auto &[section, text] : StatusBarMenu::sections())
@@ -60,22 +62,19 @@ ToolbarAndMenusPage::ToolbarAndMenusPage(MainWindow &window)
     QVBoxLayout *title = group(QT_TRANSLATE_NOOP("Settings", "Title bar"));
     m_title = tick(title, QT_TRANSLATE_NOOP("Settings", "Only the file name"));
     QVBoxLayout *panels = group(QT_TRANSLATE_NOOP("Settings", "Side panels that open again at the next start"));
-    for (const char *panel : {QT_TRANSLATE_NOOP("Settings", "Project Panels"), QT_TRANSLATE_NOOP("Settings", "Folder as Workspace"),
-                              QT_TRANSLATE_NOOP("Settings", "Document Map"), QT_TRANSLATE_NOOP("Settings", "Document List"),
-                              QT_TRANSLATE_NOOP("Settings", "Function List"), QT_TRANSLATE_NOOP("Settings", "Character Panel"),
-                              QT_TRANSLATE_NOOP("Settings", "Clipboard History"), QT_TRANSLATE_NOOP("Settings", "Panels of plugins")})
-        tick(panels, panel);
+    addPanelsGroup(panels);
     QVBoxLayout *tray = group(QT_TRANSLATE_NOOP("Settings", "System tray"));
     choice(tray, {QT_TRANSLATE_NOOP("Settings", "Nothing"), QT_TRANSLATE_NOOP("Settings", "Minimize to it"), QT_TRANSLATE_NOOP("Settings", "Close to it"),
                   QT_TRANSLATE_NOOP("Settings", "Both")}, 0);
     QVBoxLayout *sounds = group(QT_TRANSLATE_NOOP("Settings", "Sounds"));
     tick(sounds, QT_TRANSLATE_NOOP("Settings", "Mute all sounds"));
-    for (QVBoxLayout *each : {menuBar, panels, tray, sounds})
+    for (QVBoxLayout *each : {tray, sounds})
         comesLater(each);
 
     use(m_saved);
     connect(m_statusBarBox, &QCheckBox::toggled, this, &ToolbarAndMenusPage::take);
-    connect(m_title, &QCheckBox::toggled, this, &ToolbarAndMenusPage::take);
+    for (QCheckBox *box : {m_title, m_menuBarBox, m_tabButtonsBox})
+        connect(box, &QCheckBox::toggled, this, &ToolbarAndMenusPage::take);
     for (QCheckBox *box : m_parts)
         connect(box, &QCheckBox::toggled, this, &ToolbarAndMenusPage::take);
     // What the user ticks in the right click menu is kept at once: the box here follows, and it is no change of this page.
@@ -118,6 +117,23 @@ void ToolbarAndMenusPage::addToolbarGroup(QVBoxLayout *group)
     });
 }
 
+void ToolbarAndMenusPage::addPanelsGroup(QVBoxLayout *group)
+{
+    const auto add = [this, group](const char *text) {
+        m_panels.push_back(tick(group, text));
+        connect(m_panels.back(), &QCheckBox::toggled, this, &ToolbarAndMenusPage::take);
+    };
+    // Those that aren't built yet stand between them, grey.
+    const auto addLater = [this, group](const char *text) { setUsable(tick(group, text), false); };
+    for (const char *text : {QT_TRANSLATE_NOOP("Settings", "Clipboard History"), QT_TRANSLATE_NOOP("Settings", "Document List"), QT_TRANSLATE_NOOP("Settings", "Character Panel"),
+                             QT_TRANSLATE_NOOP("Settings", "Folder as Workspace")})
+        add(text);
+    addLater(QT_TRANSLATE_NOOP("Settings", "Project Panels"));
+    add(QT_TRANSLATE_NOOP("Settings", "Document Map"));
+    add(QT_TRANSLATE_NOOP("Settings", "Function List"));
+    addLater(QT_TRANSLATE_NOOP("Settings", "Panels of plugins"));
+}
+
 void ToolbarAndMenusPage::takeToolbar()
 {
     ToolbarLook look = m_toolbar.look();
@@ -145,6 +161,9 @@ ToolbarAndMenusPage::Values ToolbarAndMenusPage::inUse() const
         values.parts.push_back(m_statusBar.boxes()->isShown(section));
     values.hasShortTitle = m_window.hasShortTitle();
     values.toolbar = m_toolbar.look();
+    values.menuBar = m_window.menuBarView()->look();
+    for (const DockPanel *panel : m_window.reopeningPanels())
+        values.panels.push_back(panel->reopens());
     return values;
 }
 
@@ -161,6 +180,9 @@ void ToolbarAndMenusPage::save()
         m_statusBar.boxes()->keep(section);
     m_window.keepTitle();
     m_toolbar.keepLook();
+    m_window.menuBarView()->keepLook();
+    for (DockPanel *panel : m_window.reopeningPanels())
+        panel->keepReopens();
 }
 
 void ToolbarAndMenusPage::revert()
@@ -175,6 +197,9 @@ void ToolbarAndMenusPage::write(QSettings &settings) const
         m_statusBar.boxes()->write(settings, section);
     m_window.writeTitle(settings);
     writeToolbarLook(settings, m_toolbar.look());
+    MenuBarView::write(settings, m_window.menuBarView()->look());
+    for (const DockPanel *panel : m_window.reopeningPanels())
+        panel->writeReopens(settings, panel->reopens());
 }
 
 void ToolbarAndMenusPage::load(const QSettings &settings)
@@ -185,6 +210,9 @@ void ToolbarAndMenusPage::load(const QSettings &settings)
         values.parts.push_back(StatusBarMenu::isKeptShown(settings, section));
     values.hasShortTitle = MainWindow::hasKeptShortTitle(settings);
     values.toolbar = keptToolbarLook(settings);
+    values.menuBar = MenuBarView::kept(settings);
+    for (const DockPanel *panel : m_window.reopeningPanels())
+        values.panels.push_back(panel->isKeptReopening(settings));
     use(values);
 }
 
@@ -192,6 +220,7 @@ void ToolbarAndMenusPage::restoreDefaults()
 {
     Values defaults;
     defaults.parts.assign(m_parts.size(), true);
+    defaults.panels.assign(m_panels.size(), false);
     use(defaults);
 }
 
@@ -202,6 +231,10 @@ void ToolbarAndMenusPage::use(const Values &values)
     for (std::size_t index = 0; index < m_parts.size(); ++index)
         m_parts[index]->setChecked(values.parts[index]);
     m_title->setChecked(values.hasShortTitle);
+    m_menuBarBox->setChecked(values.menuBar.isShown);
+    m_tabButtonsBox->setChecked(values.menuBar.hasButtons);
+    for (std::size_t index = 0; index < m_panels.size(); ++index)
+        m_panels[index]->setChecked(values.panels[index]);
     m_toolbarBox->setChecked(values.toolbar.isShown);
     m_iconSizes->button(values.toolbar.isLarge ? 1 : 0)->setChecked(true);
     m_iconStyles->button(static_cast<int>(values.toolbar.style))->setChecked(true);
@@ -223,6 +256,10 @@ void ToolbarAndMenusPage::take()
     }
     m_window.setHasShortTitle(m_title->isChecked());
     takeToolbar();
+    m_window.menuBarView()->setLook({.isShown = m_menuBarBox->isChecked(), .hasButtons = m_tabButtonsBox->isChecked()});
+    const std::vector<DockPanel *> panels = m_window.reopeningPanels();
+    for (std::size_t index = 0; index < m_panels.size(); ++index)
+        panels[index]->setReopens(m_panels[index]->isChecked());
     emit changed();
 }
 

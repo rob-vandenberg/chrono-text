@@ -516,8 +516,8 @@ to 4), and the owner's decisions.
       existing file". The other set of state icons (off). The rest of Tab bar, Only the pin of pinned tabs, Ctrl+Tab and Preview: see "The tabs" below. Preview, At the document map: see "Document List and Document Map".
    2. Toolbar and menus. Show the status bar (on), and under it the six boxes of its right click menu, always the same in both places: a
       box ticked in that menu is kept at once, one ticked here with Apply or OK. While the status bar is hidden they are
-      grey, and a message brings it back for as long as the message shows, without moving the text. Only the file name in the title bar (off). Toolbar: see "The toolbar" below. Grey:
-      Menu bar, Side panels, System tray and Sounds.
+      grey, and a message brings it back for as long as the message shows, without moving the text. Only the file name in the title bar (off). Toolbar: see "The toolbar" below. Menu bar
+      and Side panels: see "The menu bar and the panels at the start". Grey: System tray and Sounds.
 14. Files, between Window and Search, with the sub-sections Startup, Opening and saving, New files, Backup, Recent files, Large files and File types; Files
    itself has no page. The rules of item 7 hold here too. Backup, Large files and File types (Open with Chrono Text, for each language) are grey as a whole.
    1. Startup. Reopen the files of last time (on); under it Restore unsaved changes too (on) and Also show files that can't be reached (off), both
@@ -874,6 +874,13 @@ to 4), and the owner's decisions.
 5. A right click on it has "Show the toolbar", which is kept at once, and "Toolbar Settings...", which opens Window › Toolbar and menus.
 6. There, at once for the whole toolbar: Show the toolbar (on); Icons: Small (the first choice) or Large; Style: Fluent (thin lines), Filled (filled shapes) or Standard (several colors, the first choice); Coloring: Complete (the first choice) or Partial, which colors one part of each icon and leaves the rest in the color of the text; Color: Default (the color of the text), Red, Green, Blue, Purple, Cyan, Olive, Yellow, the desktop's accent color, or an own color. Coloring and Color are grey for Standard, and all of them while the toolbar is hidden. A desktop without an accent color gives the highlight color of the program.
 7. Full Screen, Post-It and Distraction Free Mode have no toolbar.
+
+### The menu bar and the panels at the start (description 20, version 17)
+
+1. Show the menu bar (on). Hidden, Alt, F10 or Alt with the letter of a menu shows it, until something is chosen or Esc; the keys of all commands keep working. The first time that Apply or OK keeps it hidden, the status bar says how to get it back. Full Screen, Post-It and Distraction Free Mode hide it in the same way.
+2. Show the buttons at the right end of the menu bar (on): + for a new tab, v for the list of the open files with a tick at the active one, and x to close the tab. They never take the keyboard. In a narrow window the menus make room for them. They are hidden along with the menu bar.
+3. Side panels that open again at the next start, one tick each, all off: Clipboard History, Document List, Character Panel, Folder as Workspace, Document Map, Function List. With its tick, a panel that was open when the program was left opens again at its place and size, also loose, and also when the program was left in Full Screen or another mode; the one that was in front of others at its side is in front again. It never takes the keyboard. Without its tick it stays closed, and opens at its last place when asked for. Grey: Project Panels and Panels of plugins.
+4. The window with the text shows first, then the panels. Search Results never opens again by itself.
 
 ### Keys in a panel
 

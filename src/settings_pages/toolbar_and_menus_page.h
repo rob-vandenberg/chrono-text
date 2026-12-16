@@ -17,6 +17,7 @@
 
 #pragma once
 
+#include "menu_bar_view.h"
 #include "settings_pages/settings_page.h"
 #include "toolbar/toolbar_look.h"
 
@@ -28,9 +29,10 @@ class QComboBox;
 class QVBoxLayout;
 
 // --- Version ------------------------------------------------------------
-// toolbar_and_menus_page.h 0.2.87
+// toolbar_and_menus_page.h 0.2.88
 
 // --- Version history ----------------------------------------------------
+// v0.2.88: The menu bar, and panels that open again
 // v0.2.87: The toolbar works
 // v0.1.66: Import and Export
 // v0.1.54: Initial release
@@ -41,7 +43,7 @@ class ColorChoice;
 class DocumentStatusBar;
 class Toolbar;
 
-// Window › Toolbar and menus: the toolbar, the status bar with its parts, and the title bar.
+// Window › Toolbar and menus: the toolbar, the menu bar, the status bar with its parts, the title bar, and the panels that open again.
 class ToolbarAndMenusPage : public SettingsPage
 {
     Q_OBJECT
@@ -60,6 +62,10 @@ public:
     // Those of the right click menu of the status bar, in its order.
     const std::vector<QCheckBox *> &partBoxes() const { return m_parts; }
     QCheckBox *titleBox() const { return m_title; }
+    QCheckBox *menuBarBox() const { return m_menuBarBox; }
+    QCheckBox *tabButtonsBox() const { return m_tabButtonsBox; }
+    // In the order of MainWindow::reopeningPanels().
+    const std::vector<QCheckBox *> &panelBoxes() const { return m_panels; }
     QCheckBox *toolbarBox() const { return m_toolbarBox; }
     QButtonGroup *iconSizes() const { return m_iconSizes; }
     QButtonGroup *iconStyles() const { return m_iconStyles; }
@@ -73,6 +79,8 @@ private:
         std::vector<bool> parts;
         bool hasShortTitle = false;
         ToolbarLook toolbar;
+        MenuBarLook menuBar;
+        std::vector<bool> panels;
         bool operator==(const Values &) const = default;
     };
     Values inUse() const;
@@ -80,6 +88,7 @@ private:
     void take();  // what the controls show
     void addToolbarGroup(QVBoxLayout *group);
     void takeToolbar();
+    void addPanelsGroup(QVBoxLayout *group);
 
     MainWindow &m_window;
     DocumentStatusBar &m_statusBar;
@@ -89,6 +98,9 @@ private:
     std::vector<QCheckBox *> m_parts;
     QCheckBox *m_title;
     QCheckBox *m_toolbarBox;
+    QCheckBox *m_menuBarBox;
+    QCheckBox *m_tabButtonsBox;
+    std::vector<QCheckBox *> m_panels;
     QButtonGroup *m_iconSizes;
     QButtonGroup *m_iconStyles;
     QButtonGroup *m_colorings;

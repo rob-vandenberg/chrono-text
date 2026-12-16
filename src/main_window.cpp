@@ -1,6 +1,7 @@
 #include "main_window.h"
 
 #include "tabs/area_commands.h"
+#include "tabs/tab_buttons.h"
 #include "tabs/tab_commands.h"
 #include "view/file_view_commands.h"
 #include "view/view_commands.h"
@@ -20,6 +21,7 @@
 #include "c_about_box.h"
 #include "license_file.h"
 #include "menu_bar_keys.h"
+#include "menu_bar_view.h"
 #include "menu_builder.h"
 #include "scale_keys.h"
 #include "settings/program_scale.h"
@@ -83,11 +85,13 @@
 #include <QVBoxLayout>
 
 #include <algorithm>
+#include <utility>
 
 // --- Version ------------------------------------------------------------
-// main_window.cpp 0.2.87
+// main_window.cpp 0.2.88
 
 // --- Version history ----------------------------------------------------
+// v0.2.88: The menu bar can be hidden; panels open again
 // v0.2.87: The toolbar; text commands do nothing from a panel
 // v0.2.86: Function List
 // v0.2.85: Folder as Workspace
@@ -260,7 +264,8 @@ MainWindow::MainWindow(QSettings *settings, const QString &backupFolder, QWidget
     m_fileView = new chrono_text::FileViewCommands({.tabs = m_tabs, .files = m_files, .window = this}, m_actions, showResult, this);
     m_fileView->setLocalization(m_localization);
     addToolbar();
-    m_modes = new chrono_text::WindowModes({.window = this, .tabs = m_tabs, .statusBar = m_statusBar, .toolbar = m_toolbar, .styler = m_styler,
+    addMenuBarView();
+    m_modes = new chrono_text::WindowModes({.window = this, .tabs = m_tabs, .statusBar = m_statusBar, .toolbar = m_toolbar, .menuBar = m_menuBarView, .styler = m_styler,
                                             .needsEscape = [this] { return m_completion->list()->isVisible() || m_completion->box()->isVisible(); }}, m_actions, this);
     connect(m_modes, &chrono_text::WindowModes::textAlone, this, [this] { m_incremental->close(); });
     m_tabCommands = new chrono_text::TabCommands({.tabs = m_tabs, .files = m_files, .styler = m_styler, .settings = m_settings, .window = this}, m_actions, this);
@@ -531,6 +536,10 @@ void MainWindow::closeEvent(QCloseEvent *event)
     } else {
         event->ignore();
     }
+    if (event->isAccepted()) {
+        for (chrono_text::DockPanel *panel : reopeningPanels())
+            panel->keepOpen(m_modes->isOpen(panel), m_modes->isInFront(panel));
+    }
 }
 
 QAction *MainWindow::actionFor(Command command) const
@@ -554,6 +563,40 @@ void MainWindow::addToolbar()
         activateWindow();  // the panel can be loose
         textArea()->setFocus();
     });
+}
+
+void MainWindow::addMenuBarView()
+{
+    m_tabButtons = new chrono_text::TabButtons(m_tabs, actionFor(Command::New), actionFor(Command::Close));
+    const auto tell = [this](const QString &message) {
+        constexpr int moment = 15000;  // milliseconds
+        statusBar()->showMessage(message, moment);
+    };
+    m_menuBarView = new chrono_text::MenuBarView(this, m_tabButtons, tell, m_settings);
+}
+
+std::vector<chrono_text::DockPanel *> MainWindow::reopeningPanels() const
+{
+    return {m_clipboard, m_documentList, m_characters, m_workspace, m_documentMap, m_functions};
+}
+
+void MainWindow::paintEvent(QPaintEvent *event)
+{
+    QMainWindow::paintEvent(event);
+    // The panels come once the window with its text is on the screen: they don't slow down the start.
+    if (!std::exchange(m_hasPainted, true))
+        QTimer::singleShot(0, this, &MainWindow::openPanelsAgain);
+}
+
+void MainWindow::openPanelsAgain()
+{
+    // Those that were behind another one first, so that the one in front is in front again.
+    for (const bool isInFront : {false, true}) {
+        for (chrono_text::DockPanel *panel : reopeningPanels()) {
+            if (panel->isHidden() && panel->wasOpen() && panel->wasInFront() == isInFront)
+                panel->open(false);
+        }
+    }
 }
 
 void MainWindow::guardTextCommands()

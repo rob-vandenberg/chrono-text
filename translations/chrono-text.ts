@@ -633,7 +633,7 @@
 <context>
     <name>MainWindow</name>
     <message>
-        <location filename="../src/main_window.cpp" line="+815"/>
+        <location filename="../src/main_window.cpp" line="+858"/>
         <source>Line %1 has no number. Nothing was sorted.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3421,7 +3421,7 @@
     </message>
     <message>
         <location line="+1"/>
-        <location filename="../src/settings_pages/toolbar_and_menus_page.cpp" line="+101"/>
+        <location filename="../src/settings_pages/toolbar_and_menus_page.cpp" line="+100"/>
         <source>Default</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3493,7 +3493,7 @@
     </message>
     <message>
         <location line="+0"/>
-        <location filename="../src/settings_pages/toolbar_and_menus_page.cpp" line="-31"/>
+        <location filename="../src/settings_pages/toolbar_and_menus_page.cpp" line="-32"/>
         <source>Both</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4034,7 +4034,7 @@
     <message>
         <location line="+1"/>
         <location line="+3"/>
-        <location filename="../src/settings_pages/toolbar_and_menus_page.cpp" line="+33"/>
+        <location filename="../src/settings_pages/toolbar_and_menus_page.cpp" line="+34"/>
         <location line="+2"/>
         <source>Own color</source>
         <translation type="unfinished"></translation>
@@ -4295,7 +4295,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/settings_pages/toolbar_and_menus_page.cpp" line="-60"/>
+        <location filename="../src/settings_pages/toolbar_and_menus_page.cpp" line="-57"/>
         <source>Toolbar and menus</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4305,7 +4305,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+43"/>
+        <location line="+40"/>
         <source>Show the toolbar</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4400,7 +4400,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-50"/>
+        <location line="-47"/>
         <source>Menu bar</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4440,47 +4440,47 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+67"/>
         <source>Project Panels</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+0"/>
+        <location line="-2"/>
         <source>Folder as Workspace</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+3"/>
         <source>Document Map</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+0"/>
+        <location line="-4"/>
         <source>Document List</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+5"/>
         <source>Function List</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+0"/>
+        <location line="-5"/>
         <source>Character Panel</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+0"/>
         <source>Clipboard History</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+0"/>
+        <location line="+6"/>
         <source>Panels of plugins</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="-68"/>
         <source>System tray</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4510,7 +4510,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+24"/>
+        <location line="+25"/>
         <source>Style:</source>
         <translation type="unfinished"></translation>
     </message>
@@ -10820,7 +10820,7 @@
 <context>
     <name>chrono_text::DockPanel</name>
     <message>
-        <location filename="../src/panels/dock_panel.cpp" line="+154"/>
+        <location filename="../src/panels/dock_panel.cpp" line="+157"/>
         <source>Put it back</source>
         <translation type="unfinished"></translation>
     </message>
@@ -12044,6 +12044,14 @@ Keep this file in editor?</source>
     </message>
 </context>
 <context>
+    <name>chrono_text::MenuBarView</name>
+    <message>
+        <location filename="../src/menu_bar_view.cpp" line="+92"/>
+        <source>The menu bar is hidden. Press Alt or F10 to use it. To get it back: Settings › Preferences..., Window › Toolbar and menus.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>chrono_text::ParameterBox</name>
     <message>
         <location filename="../src/completion/parameter_box.cpp" line="+94"/>
@@ -12329,6 +12337,14 @@ Keep this file in editor?</source>
     </message>
 </context>
 <context>
+    <name>chrono_text::TabButtons</name>
+    <message>
+        <location filename="../src/tabs/tab_buttons.cpp" line="+60"/>
+        <source>List of the open files</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>chrono_text::TextLinks</name>
     <message>
         <location filename="../src/highlights/text_links.cpp" line="+205"/>
@@ -12380,7 +12396,7 @@ Keep this file in editor?</source>
 <context>
     <name>chrono_text::Toolbar</name>
     <message>
-        <location filename="../src/toolbar/toolbar.cpp" line="+38"/>
+        <location filename="../src/toolbar/toolbar.cpp" line="+36"/>
         <source>Toolbar</source>
         <translation type="unfinished"></translation>
     </message>
@@ -12403,7 +12419,7 @@ Keep this file in editor?</source>
 <context>
     <name>chrono_text::WindowModes</name>
     <message>
-        <location filename="../src/view/window_modes.cpp" line="+257"/>
+        <location filename="../src/view/window_modes.cpp" line="+250"/>
         <source>Back to the window (Esc)</source>
         <translation type="unfinished"></translation>
     </message>

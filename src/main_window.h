@@ -8,6 +8,7 @@
 #include <QMainWindow>
 
 #include <map>
+#include <vector>
 
 class CAboutBox;
 class QAction;
@@ -30,6 +31,9 @@ class DocumentMapPanel;
 class WorkspacePanel;
 class FunctionListPanel;
 class Toolbar;
+class DockPanel;
+class MenuBarView;
+class TabButtons;
 class ResultsPanel;
 class SessionStore;
 class EncodingMenu;
@@ -54,9 +58,10 @@ class DocumentCommands;
 }
 
 // --- Version ------------------------------------------------------------
-// main_window.h 0.2.87
+// main_window.h 0.2.88
 
 // --- Version history ----------------------------------------------------
+// v0.2.88: The menu bar can be hidden; panels open again
 // v0.2.87: The toolbar; text commands do nothing from a panel
 // v0.2.86: Function List
 // v0.2.85: Folder as Workspace
@@ -136,6 +141,10 @@ public:
     chrono_text::DocumentMapPanel *documentMapPanel() const { return m_documentMap; }
     chrono_text::WorkspacePanel *workspacePanel() const { return m_workspace; }
     chrono_text::FunctionListPanel *functionListPanel() const { return m_functions; }
+    chrono_text::MenuBarView *menuBarView() const { return m_menuBarView; }
+    chrono_text::TabButtons *tabButtons() const { return m_tabButtons; }
+    // The panels that can open again at the next start, in the order of Settings.
+    std::vector<chrono_text::DockPanel *> reopeningPanels() const;
     chrono_text::Toolbar *toolbar() const { return m_toolbar; }
     chrono_text::ResultsPanel *resultsPanel() const { return m_results; }
     chrono_text::IncrementalSearch *incrementalSearch() const { return m_incremental; }
@@ -187,6 +196,7 @@ protected:
     // Keeps the tabs for the next start; when there is no backup folder, or it cannot be written, it asks about
     // unsaved documents first, and Cancel keeps the window open.
     void closeEvent(QCloseEvent *event) override;
+    void paintEvent(QPaintEvent *event) override;
     bool eventFilter(QObject *watched, QEvent *event) override;
     // The window got the focus back: another program may have changed the current file.
     void changeEvent(QEvent *event) override;
@@ -196,6 +206,8 @@ private:
     void showTitle();
     void clearChangeHistory();
     void addToolbar();
+    void addMenuBarView();
+    void openPanelsAgain();
     void guardTextCommands();
     void showWorkspaceItem();
     void takeFileSettings();
@@ -237,6 +249,9 @@ private:
     chrono_text::WorkspacePanel *m_workspace = nullptr;
     chrono_text::FunctionListPanel *m_functions = nullptr;
     chrono_text::Toolbar *m_toolbar = nullptr;
+    chrono_text::MenuBarView *m_menuBarView = nullptr;
+    chrono_text::TabButtons *m_tabButtons = nullptr;
+    bool m_hasPainted = false;
     CLocalization m_localization;
     bool m_hasShortTitle = false;
     chrono_text::LanguageSettings m_languageSettings;

@@ -35,9 +35,10 @@ class QMainWindow;
 class QToolButton;
 
 // --- Version ------------------------------------------------------------
-// window_modes.h 0.2.87
+// window_modes.h 0.2.88
 
 // --- Version history ----------------------------------------------------
+// v0.2.88: The menu bar hides itself
 // v0.2.87: The toolbar is gone in every mode
 // v0.2.81: Initial release
 
@@ -45,6 +46,7 @@ namespace chrono_text {
 
 class DocumentStatusBar;
 class Toolbar;
+class MenuBarView;
 class DocumentTabs;
 class TextStyler;
 
@@ -61,6 +63,7 @@ public:
         DocumentTabs *tabs;
         DocumentStatusBar *statusBar;
         Toolbar *toolbar;
+        MenuBarView *menuBar;
         const TextStyler *styler;
         std::function<bool()> needsEscape;  // something over the text is open that Esc closes first
     };
@@ -70,6 +73,10 @@ public:
     bool run(Command command);
     Mode mode() const { return m_mode; }
     void leave();
+    // Open now, or again after the mode.
+    bool isOpen(const QDockWidget *panel) const;
+    // Not behind another one at its side.
+    bool isInFront(const QDockWidget *panel) const;
     QToolButton *backButton() const { return m_back; }
     // Under Wayland no program can put itself above the others.
     static bool canStayOnTop();
@@ -87,15 +94,12 @@ private:
     void hidePanels();
     void showPanels();
     void showAround();     // the empty room at both sides, and the button
-    void showMenuBar();    // in a mode only while it is in use
     void setFlags(Qt::WindowFlags flags, bool isNewWindow = false);
     bool leavesWith(QObject *receiver) const;  // Esc
 
     Parts m_parts;
     QAction *m_onTop;
-    // Known here: a window that is being destroyed has them no longer, and still gets events.
-    const QWidget *m_menuBar;
-    QWidget *m_center;
+    QWidget *m_center;  // known here: a window that is being destroyed has it no longer, and still gets events
     QToolButton *m_back;
     Mode m_mode = Mode::None;
     Qt::WindowFlags m_flags;    // before the mode

@@ -27,9 +27,10 @@ class QMainWindow;
 class QSettings;
 
 // --- Version ------------------------------------------------------------
-// dock_panel.h 0.2.85
+// dock_panel.h 0.2.88
 
 // --- Version history ----------------------------------------------------
+// v0.2.88: A panel can open again at the next start
 // v0.2.85: Delete belongs to the panel with the keyboard
 // v0.2.78: Panels at the same side share it with tabs; the side is remembered
 // v0.2.73: Find in Files: opening without the keyboard
@@ -51,6 +52,18 @@ public:
     void open(bool takesKeyboard = true);
     // The menu item that opens and closes it, with a tick while it is open.
     void followedBy(QAction *item);
+
+    // Whether a panel that was open when the program was left opens again at the next start. Kept only by keepReopens().
+    bool reopens() const { return m_reopens; }
+    void setReopens(bool reopens) { m_reopens = reopens; }
+    void keepReopens();
+    void writeReopens(QSettings &settings, bool reopens) const;
+    bool isKeptReopening(const QSettings &settings) const;
+    // At the end of the program: whether it is open, and in front of others at its side.
+    void keepOpen(bool isOpen, bool isInFront);
+    // At the next start: whether it has to open again, and whether it was in front of others at its side.
+    bool wasOpen() const;
+    bool wasInFront() const;
 
     QToolButton *looseButton() const { return m_loose; }
     QToolButton *closeButton() const { return m_close; }
@@ -86,6 +99,7 @@ private:
     QToolButton *m_loose;
     QToolButton *m_close;
     bool m_isPlaced = false;
+    bool m_reopens = false;
     int m_scale = 100;  // the scale its size is for
 };
 

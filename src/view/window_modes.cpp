@@ -22,6 +22,7 @@
 #include "documents/document.h"
 #include "documents/text_styler.h"
 #include "settings/program_scale.h"
+#include "menu_bar_view.h"
 #include "toolbar/toolbar.h"
 #include "toolbar_icon.h"
 #include "window_place.h"
@@ -35,16 +36,15 @@
 #include <QKeyEvent>
 #include <QLayout>
 #include <QMainWindow>
-#include <QMenu>
-#include <QMenuBar>
 #include <QStyle>
 #include <QToolButton>
 #include <QWindow>
 
 // --- Version ------------------------------------------------------------
-// window_modes.cpp 0.2.87
+// window_modes.cpp 0.2.88
 
 // --- Version history ----------------------------------------------------
+// v0.2.88: The menu bar hides itself
 // v0.2.87: The toolbar is gone in every mode
 // v0.2.83: The area of tabs in use alone
 // v0.2.81: Initial release
@@ -67,7 +67,6 @@ WindowModes::WindowModes(const Parts &parts, const std::map<Command, QAction *> 
     : QObject(parent)
     , m_parts(parts)
     , m_onTop(actions.at(Command::AlwaysOnTop))
-    , m_menuBar(parts.window->menuBar())
     , m_center(parts.window->centralWidget())
     , m_back(new QToolButton(m_center))
 {
@@ -78,12 +77,6 @@ WindowModes::WindowModes(const Parts &parts, const std::map<Command, QAction *> 
     m_back->hide();
     connect(m_back, &QToolButton::clicked, this, &WindowModes::leave);
     connect(m_parts.styler, &TextStyler::lookChanged, this, &WindowModes::showAround);
-    for (const QAction *item : m_parts.window->menuBar()->actions()) {
-        if (const QMenu *menu = item->menu()) {
-            connect(menu, &QMenu::aboutToShow, this, [this] { m_parts.window->menuBar()->setMaximumHeight(QWIDGETSIZE_MAX); });
-            connect(menu, &QMenu::aboutToHide, this, &WindowModes::showMenuBar, Qt::QueuedConnection);
-        }
-    }
     qApp->installEventFilter(this);
 }
 
@@ -156,7 +149,7 @@ void WindowModes::enter(Mode mode)
     m_mode = mode;
     m_parts.tabs->setTabBarShown(mode == Mode::FullScreen);
     m_parts.tabs->setAlone(mode != Mode::FullScreen);
-    showMenuBar();
+    m_parts.menuBar->setAllowed(mode == Mode::None);
     if (mode == Mode::PostIt) {
         setFlags(m_flags | Qt::FramelessWindowHint | Qt::WindowStaysOnTopHint, isNewWindow);
         if (!(m_states & (Qt::WindowMaximized | Qt::WindowFullScreen)))
@@ -199,7 +192,7 @@ void WindowModes::end(bool isNewWindow)
     } else {
         window->setWindowState(m_states);
     }
-    showMenuBar();
+    m_parts.menuBar->setAllowed(true);
     m_parts.tabs->setTabBarShown(true);
     m_parts.tabs->setAlone(false);
 }
@@ -262,12 +255,14 @@ void WindowModes::showAround()
     m_back->raise();
 }
 
-void WindowModes::showMenuBar()
+bool WindowModes::isOpen(const QDockWidget *panel) const
 {
-    QMenuBar *menuBar = m_parts.window->menuBar();
-    const bool isInUse = menuBar->hasFocus() || qobject_cast<QMenu *>(QApplication::activePopupWidget()) != nullptr;
-    // Without height, not hidden: the keys of a hidden menu bar don't work.
-    menuBar->setMaximumHeight(m_mode == Mode::None || isInUse ? QWIDGETSIZE_MAX : 0);
+    return !panel->isHidden() || std::find(m_panels.begin(), m_panels.end(), panel) != m_panels.end();
+}
+
+bool WindowModes::isInFront(const QDockWidget *panel) const
+{
+    return !panel->visibleRegion().isEmpty() || std::any_of(m_front.begin(), m_front.end(), [panel](const auto &each) { return each.first == panel; });
 }
 
 bool WindowModes::leavesWith(QObject *receiver) const
@@ -294,11 +289,6 @@ bool WindowModes::eventFilter(QObject *watched, QEvent *event)
         leave();
         return true;
     }
-    case QEvent::FocusIn:
-    case QEvent::FocusOut:
-        if (watched == m_menuBar)
-            QMetaObject::invokeMethod(this, &WindowModes::showMenuBar, Qt::QueuedConnection);
-        return false;
     case QEvent::Resize:
         if (watched == m_center)
             QMetaObject::invokeMethod(this, &WindowModes::showAround, Qt::QueuedConnection);
