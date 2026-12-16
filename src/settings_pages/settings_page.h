@@ -36,9 +36,10 @@ class QPushButton;
 class QSpinBox;
 
 // --- Version ------------------------------------------------------------
-// settings_page.h 0.2.79
+// settings_page.h 0.2.98
 
 // --- Version history ----------------------------------------------------
+// v0.2.98: A field for a folder or an address takes the room in its row
 // v0.2.79: The fields of pairs() are given back
 // v0.1.68: The guard from the mouse wheel is for pages too
 // v0.1.61: A row that can never be used is not shown
@@ -55,6 +56,7 @@ class QSpinBox;
 namespace chrono_text {
 
 class ColorChoice;
+class FieldLabel;
 
 // A page of Chrono Text's own in the Settings window, with the rows its pages are made of: a tick box, a set of round
 // buttons, a number with its unit, a list and a text field. Every text is given in US English, marked with
@@ -89,6 +91,8 @@ protected:
     QComboBox *list(QBoxLayout *group, const char *label, const std::vector<const char *> &texts, int chosen, const char *unit = nullptr,
                     Place place = Place::Normal);
     QLineEdit *field(QBoxLayout *group, const char *label, Place place = Place::Normal, int width = 200);
+    // For a folder or an address: as wide as the room that is left in its row, and narrower before the page is too wide.
+    QLineEdit *wideField(QBoxLayout *group, const char *label, Place place = Place::Normal);
     ColorChoice *color(QBoxLayout *group, const char *label);
     // A sentence that explains something, as long as the page is wide.
     QLabel *note(QBoxLayout *group, const char *text);
@@ -122,15 +126,15 @@ private:
     // Shows the text now and after each change of language.
     void follow(const char *text, std::function<void(const QString &)> show, const char *context = "Settings");
 
-    struct FieldLabel {
+    struct LabelInGroup {
         const QBoxLayout *group;
-        QLabel *label;
+        chrono_text::FieldLabel *label;
         Place place;
     };
 
     const char *m_title;
     int m_laterGroups = 0;
-    std::vector<FieldLabel> m_fieldLabels;
+    std::vector<LabelInGroup> m_fieldLabels;
     struct Text {
         const char *text;
         const char *context;

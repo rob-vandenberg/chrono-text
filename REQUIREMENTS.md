@@ -281,6 +281,10 @@ to 4), and the owner's decisions.
     file order, then the global styles line numbers, brace highlight, bad brace and indent guide. Normal Text
     and a language without styles in the theme keep the Default Style everywhere; MS-DOS Style has one style of its own, with
     the font Lucida Console at 10 points when the theme gives it no font.
+    A part of the text area that the theme doesn't have, or whose color is off, has the color of normal text: its background for a background, its
+    text color for the rest. So it is with the line numbers, the margins of the bookmarks, the changes and the fold signs, the fold signs, the arrows at
+    hidden lines, and the signs for spaces, line ends and other characters. It never has a color of the desktop or of the theme before. Three keep a color that can be seen:
+    the selection, the caret and the vertical edge. The mark of a changed line without a background has its own text color, or it couldn't be seen.
     Markdown (md, markdown, mdown, mkd), Dart (dart), Zig (zig, zon) and F# (fs, fsi, fsx, fsscript) are languages as
     all others. A theme without one of them gives it the look of the matching parts of the languages it has; the shipped
     theme files stay as they are, and a language comes into the user's copy when the user changes one of its parts.
@@ -341,6 +345,9 @@ to 4), and the owner's decisions.
    ask "Save the changes you made in Settings?" (Discard, Save, Cancel) when something was not saved; Discard puts
    everything back. Restore Defaults asks first and changes only the active section. Enter never presses OK. The window scales with the UI
    scaling; it is at least 760 px wide and as high as General needs without a scroll bar. The buttons under the page always have the same room between them, at every scaling; the window is never narrower than they need.
+   No page of Preferences, Keyboard Shortcuts or the Theme Editor has a scroll bar at the bottom at the first size of its window, also with a wider font
+   or in a language with longer words: the fields for a folder or an address take the room in their row and get narrower first, down to about 120 pixels at
+   100%, and long words go on a second line.
 4. Settings › Preferences... (after Language, Ctrl+,) opens the window, or brings the open one to the front, also when it is
    minimized. Leaving the program asks about unsaved changes in it first. The window always stays above the main window, which stays
    usable, and not above other programs; it can be minimized and maximized (the owner, 15 December 2026). Of it, Find and the questions, what
@@ -352,13 +359,11 @@ to 4), and the owner's decisions.
    the only keys that move it) and, last,
    Factory reset. "Delete All Settings" asks first, in words that say what is deleted (every setting, the keyboard shortcuts, custom texts, own keywords and extensions, and the changes to the shipped themes) and what is kept (files, unsaved texts and own themes); Reset deletes the settings file and the changes to the shipped themes, and starts the program
    again, once the old one is gone. The open tabs and their unsaved changes come back.
-6. Localization, right under General. Every number the program shows follows it; the groups of values Chrono Text does not
-   show yet change nothing: Date, Time, Numbers, First day of the week, Measurement system and Temperature. A group follows the
+6. Localization, right under General: Date, Time and Numbers (the thousands separator and the decimal separator). Every number the program shows follows
+   it, and the dates and times in custom texts. What other Chrono programs have here besides (the currency, First day of the week, Measurement system,
+   Temperature) isn't shown, because Chrono Text has no use for it; values kept by an older version stay in the settings, also after Restore Defaults. A group follows the
    computer's own settings until "Follow the system" is unticked; it then starts from the computer's values.
-   Temperature has no "Follow the system", because the computer does not supply it: its default is Fahrenheit where the
-   computer's measurements are those of the United States, else Celsius. Every group but First day of the week shows
-   an example, which follows every change at once. Only the thousands separator may be empty. Two short choices behind
-   a label (Currency position: Before, After) stand in one row.
+   Every group shows an example, which follows every change at once. Only the thousands separator may be empty.
 7. Text area: how the text in the editor looks, never the program's own windows. Its sub-sections are Theme, Caret and
    lines, Margins, Highlighting and Special characters; Text area itself has no page. A change shows in every open tab
    at once.
@@ -435,7 +440,7 @@ to 4), and the owner's decisions.
           imported, and a message names it. A theme holds only colors, fonts and words: it can make nothing run or open.
       15. "Export..." writes the theme as the window shows it, with the changes that are not saved yet, to a file. A damaged theme can't be exported or saved as new.
       16. A theme that comes or goes is at once in the lists of the page Theme and of this window.
-      17. Grey in the list: global styles of later steps (marks, the other colors of tabs and the like). "Search result" comes with Find in Files.
+      17. Grey in the list: global styles of later steps (the messages of Find, the current tab and the other tabs). "Search result" comes with Find in Files.
 8. Settings › Keyboard Shortcuts... (right below Preferences..., no default key) opens a window of its own, "Keyboard Shortcuts", made as the Settings window (decision 137):
    search field, sections, page, Restore Defaults, OK, Cancel and Apply, above the main window and usable beside it. Its size and place are its own. It opens at the page
    that was open last, the first time at File. It can be open together with Preferences: each has its own search, its own Apply and its own question ("Save the changes you made in
@@ -511,7 +516,7 @@ to 4), and the owner's decisions.
       How many texts "Find what" and "Replace with" remember, 0 to 30 (10). The same for Filters and Folder.
    2. Find in Files: start in the folder of the current file (off); search the saved file, not the open tab (off); one result per line (on); keep Find open after it (off).
    3. Search on Internet, which Edit › On Selection uses: DuckDuckGo, Google (the default), Yahoo!, Stack Overflow, or an own address with $(CURRENT_WORD) for the words; the address is grey without that choice.
-13. Window, between Editing and Files, with the sub-sections Tabs, and Toolbar and menus; Window itself has no page. The rules of
+13. Window, between Editing and Files, with the sub-sections Toolbar and menus, and Tabs; Window itself has no page. The rules of
    item 7 hold here too, and a change works at once, also on the open tabs.
    1. Tabs. The active tab: a colored bar on it (on); another color for the other tabs (on); off, all tabs look as the active one.
       Buttons: the close button (on), the pin button (on), Show buttons on inactive tabs (off). A button that is off takes no room.
@@ -527,7 +532,7 @@ to 4), and the owner's decisions.
    itself has no page. The rules of item 7 hold here too. Backup, Large files and Dropping a folder: see "Backup, large files and dropped files" below. File types and Keep the settings in another folder: see "File types and the folder of the settings" below.
    1. Startup. Reopen the files of last time (on); under it Restore unsaved changes too (on) and Also show files that can't be reached (off), both
       grey without it. Always open a new file too (off): it becomes the current tab; an empty new tab that came back is used for it. Keep a copy of the
-      unsaved changes every 1 to 300 seconds (7). The folder of the copies is shown, with a button that opens it in the file manager; it can't be changed
+      unsaved changes every 1 to 300 seconds (7). The folder of the copies is shown ("Copies are kept in:"), with a button that opens it in the file manager; it can't be changed
       here.
       1. No unsaved text is ever lost by these settings. The copies are written while the program runs, whatever the settings. With one of the first
          two off, leaving the program asks about every tab with unsaved changes as Close All does, also when the desktop asks its programs at log out;

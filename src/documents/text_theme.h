@@ -26,9 +26,10 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// text_theme.h 0.1.65
+// text_theme.h 0.2.98
 
 // --- Version history ----------------------------------------------------
+// v0.2.98: What a theme gives no color has that of normal text
 // v0.1.65: Languages whose styles are derived
 // v0.1.58: The values as the file has them, for the page Styles; the own copies
 // v0.0.32: The list of themes
@@ -86,6 +87,13 @@ struct TextTheme {
     const LexerTheme *lexer(const QString &name) const;
     // A global style by its name; null when the theme has none.
     const ThemeStyle *global(const QString &name) const;
+
+    // The colours of normal text, and those of a global style. A style that the theme doesn't have, or whose colour is
+    // switched off, has the colour of normal text: never one of the text area's own, of the desktop or of another theme.
+    QColor normalText() const;
+    QColor normalBackground() const;
+    QColor textOf(const QString &name) const;
+    QColor backgroundOf(const QString &name) const;
     bool operator==(const TextTheme &) const = default;
 };
 

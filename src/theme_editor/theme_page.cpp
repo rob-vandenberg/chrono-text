@@ -40,9 +40,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// theme_page.cpp 0.2.84
+// theme_page.cpp 0.2.98
 
 // --- Version history ----------------------------------------------------
+// v0.2.98: Braces and the marks can be changed
 // v0.2.84: Document map is used
 // v0.2.82: The five tab colors
 // v0.2.80: The styles of folding, indent guides and symbols
@@ -85,7 +86,9 @@ bool isUsed(const QString &name)
         QStringLiteral("Change History saved"), QStringLiteral("Find matches highlight all"), QStringLiteral("Smart Highlighting"),
         QStringLiteral("Tags match highlighting"), QStringLiteral("Tags attribute"), QStringLiteral("URL hovered"), QStringLiteral("Fold"), QStringLiteral("Fold active"),
         QStringLiteral("Fold margin"), QStringLiteral("Indent guideline style"), QStringLiteral("White space symbol"), QStringLiteral("EOL custom color"),
-        QStringLiteral("Non-printing characters custom color"), QStringLiteral("Document map"), all_styles::overrideName};
+        QStringLiteral("Non-printing characters custom color"), QStringLiteral("Document map"), QStringLiteral("Brace highlight style"),
+        QStringLiteral("Bad brace colour"), QStringLiteral("Find Mark Style"), QStringLiteral("Mark Style 1"), QStringLiteral("Mark Style 2"),
+        QStringLiteral("Mark Style 3"), QStringLiteral("Mark Style 4"), QStringLiteral("Mark Style 5"), all_styles::overrideName};
     return used.contains(name) || name.startsWith(QLatin1String("Tab color "));
 }
 

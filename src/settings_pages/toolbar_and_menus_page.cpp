@@ -16,6 +16,7 @@
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 #include "settings_pages/toolbar_and_menus_page.h"
+#include "settings/scaled_sizes.h"
 
 #include "documents/document_status_bar.h"
 #include "documents/status_bar_menu.h"
@@ -32,9 +33,10 @@
 #include <QVBoxLayout>
 
 // --- Version ------------------------------------------------------------
-// toolbar_and_menus_page.cpp 0.2.88
+// toolbar_and_menus_page.cpp 0.2.98
 
 // --- Version history ----------------------------------------------------
+// v0.2.98: The list of colors gets narrower before the page is too wide
 // v0.2.88: The menu bar, and panels that open again
 // v0.2.87: The toolbar works
 // v0.1.66: Import and Export
@@ -100,6 +102,8 @@ void ToolbarAndMenusPage::addToolbarGroup(QVBoxLayout *group)
                    {QT_TRANSLATE_NOOP("Settings", "Default"), QT_TRANSLATE_NOOP("Settings", "Red"), QT_TRANSLATE_NOOP("Settings", "Green"), QT_TRANSLATE_NOOP("Settings", "Blue"),
                     QT_TRANSLATE_NOOP("Settings", "Purple"), QT_TRANSLATE_NOOP("Settings", "Cyan"), QT_TRANSLATE_NOOP("Settings", "Olive"), QT_TRANSLATE_NOOP("Settings", "Yellow"),
                     QT_TRANSLATE_NOOP("Settings", "The desktop's accent color"), QT_TRANSLATE_NOOP("Settings", "Own color")}, 0, nullptr, Place::Indented);
+    constexpr int leastListWidth = 120;  // before the page is too wide
+    setScaledMinimumWidth(m_color, leastListWidth);
     m_ownColor = new ColorChoice;
     showTranslated(m_ownColor, [this] { m_ownColor->setName(QCoreApplication::translate("Settings", "Own color")); });
     auto *row = static_cast<QBoxLayout *>(m_color->parentWidget()->layout());

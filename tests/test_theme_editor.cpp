@@ -24,6 +24,8 @@
 #include "documents/theme_file.h"
 #include "documents/theme_folder.h"
 #include "main_window.h"
+#include "marks/mark_commands.h"
+#include "marks/text_marks.h"
 #include "preferences.h"
 #include "settings/appearance.h"
 #include "settings_pages/color_choice.h"
@@ -59,9 +61,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_theme_editor.cpp 0.2.82
+// test_theme_editor.cpp 0.2.98
 
 // --- Version history ----------------------------------------------------
+// v0.2.98: Braces and the marks can be changed
 // v0.2.82: The tab colors work
 // v0.2.72: The list of search results
 // v0.2.69: What every sample has comes behind the parts of the language
@@ -96,6 +99,7 @@ private slots:
     void aFailedWriteLosesNothing();
     void okAndApply();
     void offTakesTheColorOfNormalText();
+    void bracesAndMarksShowAtOnce();
     void aNamedColorCannotBeOff();
     void theColorWindow();
     void aTypedSizeCountsWhenItIsComplete();
@@ -525,6 +529,35 @@ void TestThemeEditor::offTakesTheColorOfNormalText()
         QVERIFY(!each->isVisibleTo(page()));
     choose(page()->textColor(), Qt::red);
     QCOMPARE(static_cast<int>(area()->send(SCI_GETELEMENTCOLOUR, SC_ELEMENT_CARET)) & 0xFFFFFF, red);
+}
+
+// In the tab that is open already, marked before its color changes.
+void TestThemeEditor::bracesAndMarksShowAtOnce()
+{
+    window()->showLanguage({});
+    choose("Matching braces");
+    choose(page()->textColor(), Qt::red);
+    QCOMPARE(styled(SCI_STYLEGETFORE, STYLE_BRACELIGHT), red);
+    choose("Braces without a match");
+    choose(page()->backgroundColor(), Qt::red);
+    QCOMPARE(styled(SCI_STYLEGETBACK, STYLE_BRACEBAD), red);
+    page()->backgroundColor()->box()->click();
+    QCOMPARE(styled(SCI_STYLEGETBACK, STYLE_BRACEBAD), styled(SCI_STYLEGETBACK, STYLE_DEFAULT));
+
+    ScintillaEditBase *text = area();
+    text->send(SCI_SETTEXT, 0, reinterpret_cast<Scintilla::sptr_t>("one two three four five six"));
+    const text_marks::Palette before = m_window->markCommands()->palette();
+    for (int kind = 1; kind <= text_marks::kinds; ++kind)
+        text_marks::add(text, kind, {4 * (kind - 1), 4 * (kind - 1) + 3}, before);
+    const std::vector<std::pair<int, const char *>> parts{{1, "Mark 1"}, {2, "Mark 2"}, {3, "Mark 3"}, {4, "Mark 4"}, {5, "Mark 5"}, {text_marks::ofFind, "Marked search results"}};
+    int green = 100;
+    for (const auto &[kind, part] : parts) {
+        choose(part);
+        const QColor color(200, ++green, 30);
+        choose(page()->backgroundColor(), color);
+        const text_marks::Shown shown = text_marks::shownAt(text, 4 * (kind - 1) + 1);
+        QVERIFY2(shown.color == (color.red() | (color.green() << 8) | (color.blue() << 16)), part);
+    }
 }
 
 void TestThemeEditor::aNamedColorCannotBeOff()
@@ -1170,7 +1203,9 @@ void TestThemeEditor::whatComesLaterIsGrey()
     };
     QCOMPARE(parts->count(), 54);  // with the line
     QVERIFY(isEnabled("Normal text"));
-    QVERIFY(!isEnabled("Mark 1"));
+    for (const char *part : {"Matching braces", "Braces without a match", "Marked search results", "Mark 1", "Mark 2", "Mark 3", "Mark 4", "Mark 5"})
+        QVERIFY2(isEnabled(part), part);
+    QVERIFY(!isEnabled("Find: message"));
     QVERIFY(isEnabled("Tab color 1"));
     QVERIFY(!isEnabled("Other tabs"));
     // All seven are in view at the first size of the window, which the screen of the test is too low for.
@@ -1290,7 +1325,12 @@ void TestThemeEditor::theSearchFindsParts()
     window()->searchField()->setText("caret");
     QCOMPARE(found().first(), QString("All languages"));
     QVERIFY(heading().contains("caret", Qt::CaseInsensitive));
-    window()->searchField()->setText("Mark 1");
+    for (const char *part : {"Matching braces", "Braces without a match", "Marked search results", "Mark 1", "Mark 2", "Mark 3", "Mark 4", "Mark 5"}) {
+        window()->searchField()->setText(part);
+        QCOMPARE(found(), QStringList("All languages"));
+        QCOMPARE(heading(), QString(part));
+    }
+    window()->searchField()->setText("Find: message");
     QCOMPARE(list->count(), 0);
     window()->searchField()->setText("too many points");
     QCOMPARE(list->count(), 0);

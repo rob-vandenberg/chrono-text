@@ -18,6 +18,7 @@
 #include "application_setup.h"
 #include "main_window.h"
 #include "preferences.h"
+#include "settings_pages/wrapping_choice.h"
 #include "settings/appearance.h"
 #include "settings/program_scale.h"
 #include "shared/sections_window/c_page_search.h"
@@ -42,9 +43,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_settings_search.cpp 0.2.96
+// test_settings_search.cpp 0.2.98
 
 // --- Version history ----------------------------------------------------
+// v0.2.98: A wrapped tick box; Toolbar and menus stands before Tabs; no currency
 // v0.2.96: The shortcuts have a window of their own
 // v0.2.81: Distraction Free is a command too
 // v0.2.79: The commands of Auto-Completion are found
@@ -131,6 +133,7 @@ private slots:
     void theArrowsMoveBetweenTheSectionsThatAreLeft();
     void theWordsAreMarkedWhereTheyStand();
     void theMarksFollowAWrappedName();
+    void theMarksFollowAWrappedTickBox();
     void searchingKeepsUnsavedChanges();
     void aCommandIsFoundByItsNameAndByItsKeys();
     void aChangeOfThePageIsSearchedAgain();
@@ -209,9 +212,9 @@ void TestSettingsSearch::theFieldStandsAboveTheListAndIsAsWide()
 
 void TestSettingsSearch::typingLeavesTheSectionsThatMatchAndEmptyingBringsThemBack()
 {
-    const QStringList all{"General", "Localization", "Text area", "Theme", "Caret and lines", "Margins", "Highlighting", "Special characters", "Editing", "Typing and selecting", "Indentation", "Auto-Completion", "Window", "Tabs", "Toolbar and menus", "Files", "Startup", "Opening and saving", "New files", "Backup", "Recent files", "Large files", "File types", "Search", "Languages", "Printing"};
+    const QStringList all{"General", "Localization", "Text area", "Theme", "Caret and lines", "Margins", "Highlighting", "Special characters", "Editing", "Typing and selecting", "Indentation", "Auto-Completion", "Window", "Toolbar and menus", "Tabs", "Files", "Startup", "Opening and saving", "New files", "Backup", "Recent files", "Large files", "File types", "Search", "Languages", "Printing"};
     QCOMPARE(rows(*m_window), all);
-    type("cURRENCY");
+    type("tHOUSANDS");
     QCOMPARE(rows(*m_window), QStringList({"Localization"}));
     QCOMPARE(m_window->currentSection(), 1);
     type("text area");  // by its name, with nothing to mark
@@ -360,12 +363,42 @@ void TestSettingsSearch::theMarksFollowAWrappedName()
     QCOMPARE(label->grab().toImage(), before);
 }
 
+// The mark covers the word where the box draws it: marking a word changes nothing beside that word.
+void TestSettingsSearch::theMarksFollowAWrappedTickBox()
+{
+    QWidget holder;
+    auto *box = new chrono_text::WrappingChoice<QCheckBox>;
+    box->setParent(&holder);
+    box->setText("first second third");
+    const int oneLine = box->sizeHint().height();
+    const int wide = box->sizeHint().width();
+    QCOMPARE(box->heightForWidth(wide), oneLine);
+    const int narrow = wide - box->fontMetrics().horizontalAdvance("ird");
+    QCOMPARE(box->heightForWidth(narrow), oneLine + box->fontMetrics().lineSpacing());
+    box->setFixedSize(narrow, box->heightForWidth(narrow));
+    holder.show();
+    const QImage before = box->grab().toImage();
+    CPageSearch search;
+    search.mark(&holder, "third");
+    const QImage after = box->grab().toImage();
+    const int second = oneLine - 2;
+    QCOMPARE(after.copy(0, 0, narrow, second), before.copy(0, 0, narrow, second));
+    const int words = narrow - box->fontMetrics().horizontalAdvance("first second");
+    QVERIFY(after.copy(0, second, narrow, oneLine) != before.copy(0, second, narrow, oneLine));
+    const int end = words + box->fontMetrics().horizontalAdvance("third");
+    QVERIFY(end < narrow);
+    QCOMPARE(after.copy(end, 0, narrow - end, after.height()), before.copy(end, 0, narrow - end, after.height()));
+    // Its second line can be clicked too.
+    QTest::mouseClick(box, Qt::LeftButton, {}, QPoint(words, box->height() - 4));
+    QVERIFY(box->isChecked());
+}
+
 void TestSettingsSearch::searchingKeepsUnsavedChanges()
 {
     auto *general = qobject_cast<CGeneralSection *>(m_window->section(0));
     general->themeButtons()->button(1)->click();
     QVERIFY(m_window->applyButton()->isEnabled());
-    type("currency");
+    type("thousands");
     QVERIFY(m_window->applyButton()->isEnabled());
     QVERIFY(m_window->hasChanges());
     m_window->applyButton()->click();  // also of a section the search hides

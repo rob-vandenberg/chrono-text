@@ -20,9 +20,10 @@
 #include <QSettings>
 
 // --- Version ------------------------------------------------------------
-// all_styles.cpp 0.1.58
+// all_styles.cpp 0.2.98
 
 // --- Version history ----------------------------------------------------
+// v0.2.98: What a theme gives no color has that of normal text
 // v0.1.58: Initial release
 
 namespace chrono_text {
@@ -97,11 +98,7 @@ TextTheme applied(TextTheme theme, const AllStyles &styles)
         if (style.name == defaultName) {
             replace(style, by, styles, true);
         } else if (style.id != 0) {
-            // The line numbers and the like follow the Default Style as it was.
-            if (!style.foreground)
-                style.foreground = before.foreground;
-            if (!style.background)
-                style.background = before.background;
+            // The font of the line numbers and the like is that of the Default Style as it was.
             if (style.fontName.isEmpty())
                 style.fontName = before.fontName;
             if (!style.fontSize)

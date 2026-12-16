@@ -29,9 +29,10 @@
 #include <QVBoxLayout>
 
 // --- Version ------------------------------------------------------------
-// search_page.cpp 0.2.76
+// search_page.cpp 0.2.98
 
 // --- Version history ----------------------------------------------------
+// v0.2.98: The field for the address takes the room in its row
 // v0.2.76: Comments, inserting, clipboard, On Selection, Paste Special and Read-Only
 // v0.2.73: Find in Files and how much it remembers
 // v0.2.72: The list of search results
@@ -73,8 +74,7 @@ SearchPage::SearchPage(Finder &finder, QSettings &settings)
     m_staysOpen = tick(inFiles, QT_TRANSLATE_NOOP("Settings", "Keep Find open after it"));
     QVBoxLayout *internet = group(QT_TRANSLATE_NOOP("Settings", "Search on Internet"));
     m_engine = choice(internet, {"DuckDuckGo", "Google", "Yahoo!", "Stack Overflow", QT_TRANSLATE_NOOP("Settings", "Own address, with $(CURRENT_WORD) for the word")}, 1);
-    constexpr int addressWidth = 300;
-    m_address = field(internet, QT_TRANSLATE_NOOP("Settings", "Address:"), Place::Indented, addressWidth);
+    m_address = wideField(internet, QT_TRANSLATE_NOOP("Settings", "Address:"), Place::Indented);
     m_address->setPlaceholderText(QStringLiteral("https://example.com/?q=$(CURRENT_WORD)"));
 
     use(m_saved);

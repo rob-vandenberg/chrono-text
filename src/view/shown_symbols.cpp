@@ -29,9 +29,10 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// shown_symbols.cpp 0.2.80
+// shown_symbols.cpp 0.2.98
 
 // --- Version history ----------------------------------------------------
+// v0.2.98: What a theme gives no color has that of normal text
 // v0.2.80: Initial release
 
 namespace chrono_text {
@@ -82,13 +83,12 @@ QByteArray codePoint(char32_t code)
     return QStringLiteral("U+%1").arg(QString::number(static_cast<uint>(code), 16).toUpper(), 4, u'0').toLatin1();
 }
 
-// The colour of the theme, opaque; none when it has none.
+// The colour of the theme, opaque; none when it isn't wanted.
 std::optional<sptr_t> colorOf(const TextTheme &theme, const char *part, bool isWanted)
 {
-    const ThemeStyle *style = theme.global(QLatin1String(part));
-    if (!isWanted || style == nullptr || !style->foreground)
+    if (!isWanted)
         return std::nullopt;
-    const QColor &color = *style->foreground;
+    const QColor color = theme.textOf(QLatin1String(part));
     return sptr_t(color.red()) | (sptr_t(color.green()) << 8) | (sptr_t(color.blue()) << 16) | (sptr_t(0xFF) << 24);
 }
 

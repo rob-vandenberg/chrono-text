@@ -34,9 +34,10 @@
 #include <QVBoxLayout>
 
 // --- Version ------------------------------------------------------------
-// languages_page.cpp 0.1.66
+// languages_page.cpp 0.2.98
 
 // --- Version history ----------------------------------------------------
+// v0.2.98: The list gets narrower before the page is too wide
 // v0.1.66: Import and Export
 // v0.1.63: The user's own keywords and extensions of the chosen language
 // v0.1.57: The list fills the page
@@ -53,6 +54,7 @@ LanguagesPage::LanguagesPage(MainWindow &window, QSettings &settings)
     , m_fields(new LanguageFields)
 {
     constexpr int listWidth = 230;
+    constexpr int leastListWidth = 160;
     constexpr int leastListHeight = 90;
     constexpr int betweenButtons = 6;
     QVBoxLayout *menu = group(QT_TRANSLATE_NOOP("Settings", "The Language menu shows"));
@@ -62,7 +64,8 @@ LanguagesPage::LanguagesPage(MainWindow &window, QSettings &settings)
     m_all = button(buttons, QT_TRANSLATE_NOOP("Settings", "All"));
     m_none = button(buttons, QT_TRANSLATE_NOOP("Settings", "None"));
     buttons->addStretch(1);
-    setScaledFixedWidth(m_list, listWidth);
+    setScaledMinimumWidth(m_list, leastListWidth);
+    setScaledMaximumWidth(m_list, listWidth);
     whenScaled(this, [this, buttons] {
         m_list->setMinimumHeight(scaledSize(leastListHeight));
         buttons->setSpacing(scaledSize(betweenButtons));
@@ -72,6 +75,8 @@ LanguagesPage::LanguagesPage(MainWindow &window, QSettings &settings)
     addGroup(QString())->addWidget(m_fields, 1);
     QVBoxLayout *sql = group("SQL");
     m_backslash = tick(sql, QT_TRANSLATE_NOOP("Settings", "Backslash is an escape character"));
+    for (const int each : {0, 1})
+        groupHeading(each)->setWordWrap(true);  // where the page is narrow
     putSideBySide(0);  // only the list scrolls, never the page
     m_list->setTicksApart(true);
     CPageSearch::alsoFindBy(this, QStringList(QStringLiteral("Language")) + m_fields->names());

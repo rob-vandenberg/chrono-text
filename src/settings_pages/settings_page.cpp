@@ -20,6 +20,8 @@
 #include "settings/scaled_sizes.h"
 #include "settings/program_scale.h"
 #include "settings_pages/color_choice.h"
+#include "settings_pages/field_label.h"
+#include "settings_pages/wrapping_choice.h"
 #include "shared/sections_window/c_page_search.h"
 
 #include <QBoxLayout>
@@ -37,9 +39,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// settings_page.cpp 0.2.79
+// settings_page.cpp 0.2.98
 
 // --- Version history ----------------------------------------------------
+// v0.2.98: A field for a folder or an address takes the room in its row
 // v0.2.79: The fields of pairs() are given back
 // v0.1.68: The guard from the mouse wheel is for pages too
 // v0.1.61: A row that can never be used is not shown
@@ -61,6 +64,7 @@ constexpr int indentation = 22;     // at 100%: where the words of the tick box 
 constexpr int betweenParts = 6;     // a label, its control and the unit
 constexpr int betweenChoices = 14;  // round buttons in one row
 constexpr int betweenColumns = 12;
+constexpr int narrowestWide = 120;  // a field, unless it is small
 constexpr int signWidth = 40;       // a field for one character
 
 QString shown(const char *text, const char *context = "Settings")
@@ -143,7 +147,9 @@ void SettingsPage::addFieldLabel(QBoxLayout *group, QBoxLayout *row, const char 
 {
     if (text == nullptr)  // the choice above it says what it is
         return;
-    QLabel *label = addLabel(row, text);
+    auto *label = new FieldLabel;
+    follow(text, [label](const QString &words) { label->setText(words); });
+    row->addWidget(label);
     label->installEventFilter(this);
     m_fieldLabels.push_back({group, label, place});
     alignFields();
@@ -151,19 +157,18 @@ void SettingsPage::addFieldLabel(QBoxLayout *group, QBoxLayout *row, const char 
 
 void SettingsPage::alignFields()
 {
-    constexpr int measured = 2;  // a label can ask a little more than its text measures
-    const auto indentOf = [](const FieldLabel &field) { return field.place == Place::Indented ? scaledSize(indentation) : 0; };
-    for (const FieldLabel &field : m_fieldLabels) {
+    const auto indentOf = [](const LabelInGroup &field) { return field.place == Place::Indented ? scaledSize(indentation) : 0; };
+    for (const LabelInGroup &field : m_fieldLabels) {
         int widest = 0;
         int labels = 0;
-        for (const FieldLabel &other : m_fieldLabels) {
+        for (const LabelInGroup &other : m_fieldLabels) {
             if (other.group != field.group)
                 continue;
             ++labels;
-            widest = std::max(widest, indentOf(other) + other.label->fontMetrics().horizontalAdvance(other.label->text()) + measured);
+            widest = std::max(widest, indentOf(other) + other.label->wordsWidth());
         }
         if (labels > 1)
-            field.label->setMinimumWidth(widest - indentOf(field));
+            field.label->setColumnWidth(widest - indentOf(field));
     }
 }
 
@@ -177,10 +182,10 @@ bool SettingsPage::eventFilter(QObject *watched, QEvent *event)
 QCheckBox *SettingsPage::tick(QBoxLayout *group, const char *text, bool isOn, Place place, const char *context)
 {
     QBoxLayout *inside = row(group, place);
-    auto *box = new QCheckBox;
+    auto *box = new WrappingChoice<QCheckBox>;
     box->setChecked(isOn);
     follow(text, [box](const QString &words) { box->setText(words); }, context);
-    addChoice(inside, box);
+    inside->addWidget(box, 0, Qt::AlignLeft);
     inside->addStretch(1);
     return box;
 }
@@ -189,9 +194,9 @@ QButtonGroup *SettingsPage::choice(QBoxLayout *group, const std::vector<const ch
 {
     auto *buttons = new QButtonGroup(this);
     for (const char *text : texts) {
-        auto *button = new QRadioButton;
+        auto *button = new WrappingChoice<QRadioButton>;
         follow(text, [button](const QString &words) { button->setText(words); });
-        addChoice(group, button);
+        group->addWidget(button, 0, Qt::AlignLeft);
         buttons->addButton(button, static_cast<int>(buttons->buttons().size()));
     }
     buttons->button(chosen)->setChecked(true);
@@ -205,14 +210,14 @@ QButtonGroup *SettingsPage::shortChoice(QBoxLayout *group, const char *label, co
         addFieldLabel(group, inside, label, place);
     auto *buttons = new QButtonGroup(this);
     for (const char *text : texts) {
-        auto *button = new QRadioButton;
+        auto *button = new WrappingChoice<QRadioButton>;
         follow(text, [button](const QString &words) { button->setText(words); });
         if (buttons->buttons().size() > 0) {
             auto *space = new QWidget;
             setScaledFixedWidth(space, betweenChoices - 2 * betweenParts);
             inside->addWidget(space);
         }
-        addChoice(inside, button);
+        inside->addWidget(button, 0, Qt::AlignLeft);
         buttons->addButton(button, static_cast<int>(buttons->buttons().size()));
     }
     inside->addStretch(1);
@@ -260,9 +265,21 @@ QLineEdit *SettingsPage::field(QBoxLayout *group, const char *label, Place place
     QBoxLayout *inside = row(group, place);
     addFieldLabel(group, inside, label, place);
     auto *edit = new QLineEdit;
-    setScaledFixedWidth(edit, width);
-    inside->addWidget(edit);
+    setScaledMinimumWidth(edit, std::min(width, narrowestWide));
+    setScaledMaximumWidth(edit, width);
+    constexpr int beforeTheRoom = 1000;  // it gets its whole width before any room is left over
+    inside->addWidget(edit, beforeTheRoom);
     inside->addStretch(1);
+    return edit;
+}
+
+QLineEdit *SettingsPage::wideField(QBoxLayout *group, const char *label, Place place)
+{
+    QBoxLayout *inside = row(group, place);
+    addFieldLabel(group, inside, label, place);
+    auto *edit = new QLineEdit;
+    setScaledMinimumWidth(edit, narrowestWide);
+    inside->addWidget(edit, 1);
     return edit;
 }
 

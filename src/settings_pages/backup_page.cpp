@@ -24,9 +24,10 @@
 #include <QVBoxLayout>
 
 // --- Version ------------------------------------------------------------
-// backup_page.cpp 0.2.92
+// backup_page.cpp 0.2.98
 
 // --- Version history ----------------------------------------------------
+// v0.2.98: The fields for folders take the room in their row
 // v0.2.92: The settings work
 // v0.1.55: Initial release
 
@@ -35,11 +36,10 @@ namespace chrono_text {
 BackupPage::BackupPage(FileCommands &files, QSettings &settings)
     : FilesPage(QT_TRANSLATE_NOOP("Settings", "Backup"), {QStringLiteral("Backup")}, files, settings)
 {
-    constexpr int folderWidth = 300;
     QVBoxLayout *old = group(QT_TRANSLATE_NOOP("Settings", "When saving, keep the old file"));
     m_kind = choice(old, {QT_TRANSLATE_NOOP("Settings", "No"), QT_TRANSLATE_NOOP("Settings", "Simple"), QT_TRANSLATE_NOOP("Settings", "With date")}, 0);
     m_hasFolder = tick(old, QT_TRANSLATE_NOOP("Settings", "In a folder of its own"));
-    m_folder = field(old, QT_TRANSLATE_NOOP("Settings", "Folder:"), Place::Indented, folderWidth);
+    m_folder = wideField(old, QT_TRANSLATE_NOOP("Settings", "Folder:"), Place::Indented);
     m_browse = buttonBehind(m_folder, QT_TRANSLATE_NOOP("Settings", "Browse..."));
     showInUse();
     connect(m_kind, &QButtonGroup::idToggled, this, [this](int, bool isOn) {

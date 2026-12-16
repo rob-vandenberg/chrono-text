@@ -23,9 +23,10 @@
 #include "shared/sections_window/c_settings_window.h"
 
 // --- Version ------------------------------------------------------------
-// window_pages.cpp 0.1.54
+// window_pages.cpp 0.2.98
 
 // --- Version history ----------------------------------------------------
+// v0.2.98: Toolbar and menus comes first
 // v0.1.54: Initial release
 
 namespace chrono_text {
@@ -33,8 +34,8 @@ namespace chrono_text {
 void addWindowPages(CSettingsWindow &window, MainWindow &mainWindow, QSettings &settings)
 {
     const int section = window.addSection(new SettingsPage(QT_TRANSLATE_NOOP("Settings", "Window")));
-    window.addSection(new TabsPage(*mainWindow.documentTabs(), settings), section);
     window.addSection(new ToolbarAndMenusPage(mainWindow), section);
+    window.addSection(new TabsPage(*mainWindow.documentTabs(), settings), section);
 }
 
 } // namespace chrono_text

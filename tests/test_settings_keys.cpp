@@ -49,9 +49,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_settings_keys.cpp 0.2.96
+// test_settings_keys.cpp 0.2.98
 
 // --- Version history ----------------------------------------------------
+// v0.2.98: Toolbar and menus stands before Tabs
 // v0.2.96: The shortcuts have a window of their own
 // v0.2.93: The page File types works
 // v0.2.92: Backup and Large files work
@@ -247,7 +248,7 @@ QStringList TestSettingsKeys::rows() const
 
 void TestSettingsKeys::theSubSectionsStandInTheirOrder()
 {
-    QCOMPARE(rows(), QStringList({"General", "Localization", "Text area", "Theme", "Caret and lines", "Margins", "Highlighting", "Special characters", "Editing", "Typing and selecting", "Indentation", "Auto-Completion", "Window", "Tabs", "Toolbar and menus", "Files", "Startup", "Opening and saving", "New files", "Backup", "Recent files", "Large files", "File types", "Search", "Languages", "Printing"}));
+    QCOMPARE(rows(), QStringList({"General", "Localization", "Text area", "Theme", "Caret and lines", "Margins", "Highlighting", "Special characters", "Editing", "Typing and selecting", "Indentation", "Auto-Completion", "Window", "Toolbar and menus", "Tabs", "Files", "Startup", "Opening and saving", "New files", "Backup", "Recent files", "Large files", "File types", "Search", "Languages", "Printing"}));
     m_window = keysWindow();
     QCOMPARE(rows(), QStringList({"File", "Edit", "Search", "View", "Encoding", "Language", "Text area", "Settings", "Other", "Custom"}));
     QCOMPARE(m_window->section(m_window->currentSection())->title(), QString("File"));

@@ -35,9 +35,10 @@
 #include <cmath>
 
 // --- Version ------------------------------------------------------------
-// c_page_search.cpp 0.1.56
+// c_page_search.cpp 0.2.98
 
 // --- Version history ----------------------------------------------------
+// v0.2.98: Marks the words of a tick box or a round button on the line they are on
 // v0.1.56: The first item of a list that is found comes into view
 // v0.1.43: The items of a list
 // v0.0.40: alsoFindBy
@@ -128,7 +129,8 @@ QList<QRectF> places(const QWidget *control, const QString &words)
     const QRect area = textArea(control);
     const Qt::Alignment alignment = textAlignment(control);
     const auto *label = qobject_cast<const QLabel *>(control);
-    const bool wraps = label != nullptr && label->wordWrap();
+    // A tick box or a round button with a height for its width puts its words on more lines when it has no room for them.
+    const bool wraps = label != nullptr ? label->wordWrap() : control->hasHeightForWidth() && control->width() < control->sizeHint().width();
     QTextLayout layout(text, control->font());
     QTextOption option;
     option.setWrapMode(wraps ? QTextOption::WordWrap : QTextOption::NoWrap);

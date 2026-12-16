@@ -38,9 +38,10 @@
 #include <map>
 
 // --- Version ------------------------------------------------------------
-// language_fields.cpp 0.1.64
+// language_fields.cpp 0.2.98
 
 // --- Version history ----------------------------------------------------
+// v0.2.98: Its labels wrap where the page is narrow
 // v0.1.64: The name of a language comes from languages
 // v0.1.63: Initial release
 
@@ -156,7 +157,8 @@ LanguageFields::LanguageFields(QWidget *parent)
     addField(words, m_itsKeywordsLabel, m_itsKeywords, 1);
     addGap(words, this);
     addField(words, m_ownKeywordsLabel, m_ownKeywords, 1);
-    m_sameNote->setWordWrap(true);
+    for (QLabel *label : {m_itsExtensionsLabel, m_ownExtensionsLabel, m_sameNote, m_kindLabel, m_itsKeywordsLabel, m_ownKeywordsLabel})
+        label->setWordWrap(true);
     m_itsExtensions->setReadOnly(true);
     m_itsKeywords->setReadOnly(true);
     m_kind->setSizePolicy(QSizePolicy::Ignored, QSizePolicy::Fixed);  // never wider than the other fields

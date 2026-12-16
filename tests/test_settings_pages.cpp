@@ -28,6 +28,7 @@
 #include "shared/sections_window/c_search_field.h"
 #include "shared/sections_window/c_settings_window.h"
 #include "shared/sections_window/pages/c_shortcuts_window.h"
+#include "theme_editor/c_theme_editor.h"
 
 #include <QCheckBox>
 #include <QDir>
@@ -42,14 +43,16 @@
 #include <QStandardPaths>
 #include <QTemporaryDir>
 #include <QTest>
+#include <QTranslator>
 
 #include <memory>
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// test_settings_pages.cpp 0.2.96
+// test_settings_pages.cpp 0.2.98
 
 // --- Version history ----------------------------------------------------
+// v0.2.98: With a wider font and longer words too, and in the Theme Editor
 // v0.2.96: The window Keyboard Shortcuts too
 // v0.2.94: Initial release
 
@@ -147,31 +150,76 @@ void TestSettingsPages::start()
     m_preferences->open();
 }
 
+enum class Which { Preferences, KeyboardShortcuts, ThemeEditor };
+
+// A language with words that are so much longer than the English ones.
+class LongWords : public QTranslator
+{
+public:
+    explicit LongWords(int percentMore) : m_percentMore(percentMore) {}
+
+    bool isEmpty() const override { return false; }
+
+    QString translate(const char *, const char *text, const char *, int) const override
+    {
+        const QString english = QString::fromUtf8(text);
+        constexpr int all = 100;
+        const auto more = (english.size() * m_percentMore + all - 1) / all;
+        return english + QStringLiteral(" nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit sed quia consequuntur magni dolores").left(more);
+    }
+
+private:
+    int m_percentMore;
+};
+
 void TestSettingsPages::everyPageFitsInTheWindow_data()
 {
     QTest::addColumn<int>("scale");
-    QTest::addColumn<bool>("isOfShortcuts");
-    QTest::newRow("100%") << 100 << false;
-    QTest::newRow("150%") << 150 << false;
-    QTest::newRow("Keyboard Shortcuts, 100%") << 100 << true;
-    QTest::newRow("Keyboard Shortcuts, 150%") << 150 << true;
+    QTest::addColumn<Which>("which");
+    QTest::addColumn<int>("widerFont");  // percent
+    QTest::addColumn<int>("longerWords");
+    constexpr int wider = 115;
+    constexpr int longer = 40;
+    for (const auto &[name, which] : {std::pair("Preferences", Which::Preferences), std::pair("Keyboard Shortcuts", Which::KeyboardShortcuts), std::pair("Theme Editor", Which::ThemeEditor)}) {
+        QTest::addRow("%s, 100%%", name) << 100 << which << 100 << 0;
+        QTest::addRow("%s, 150%%", name) << 150 << which << 100 << 0;
+        QTest::addRow("%s, a wider font", name) << 100 << which << wider << 0;
+        QTest::addRow("%s, longer words", name) << 100 << which << 100 << longer;
+        QTest::addRow("%s, a wider font and longer words", name) << 100 << which << wider << longer;
+    }
 }
 
 void TestSettingsPages::everyPageFitsInTheWindow()
 {
     QFETCH(int, scale);
-    QFETCH(bool, isOfShortcuts);
+    QFETCH(Which, which);
+    QFETCH(int, widerFont);
+    QFETCH(int, longerWords);
+    LongWords words(longerWords);
+    if (longerWords > 0)
+        QCoreApplication::installTranslator(&words);
     setProgramScale(scale);
     write("home/.config/chrono-text/chrono-text.conf", "[appearance]\nscale=" + QByteArray::number(scale) + "\n");
     start();
     QCOMPARE(programScale(), scale);
-    if (isOfShortcuts)
+    CSectionsWindow *window = m_preferences->window();
+    if (which == Which::KeyboardShortcuts) {
         m_preferences->openShortcuts();
-    CSettingsWindow *window = isOfShortcuts ? m_preferences->shortcutsWindow() : m_preferences->window();
+        window = m_preferences->shortcutsWindow();
+    } else if (which == Which::ThemeEditor) {
+        m_preferences->openThemeEditor();
+        window = m_preferences->themeEditor();
+    }
     QTRY_VERIFY(window->isVisible());
-    constexpr int firstWidth = 840;  // at 100%
+    const int firstWidth = which == Which::ThemeEditor ? 900 : 840;  // at 100%
     constexpr int frame = 10;
-    QVERIFY(qAbs(window->width() - firstWidth * scale / 100) <= frame);
+    if (longerWords == 0)
+        QVERIFY2(qAbs(window->width() - firstWidth * scale / 100) <= frame, qPrintable(QString::number(window->width())));
+    if (widerFont != 100) {
+        QFont font = window->font();
+        font.setLetterSpacing(QFont::PercentageSpacing, widerFont);
+        window->setFont(font);
+    }
     // The list has the room for its names, and the page starts beside it.
     const auto right = [window](const QWidget *of) { return of->mapTo(window, QPoint(of->width(), 0)).x(); };
     QTRY_VERIFY(window->page(0)->mapTo(window, QPoint()).x() > right(window->sectionList()));
@@ -182,12 +230,14 @@ void TestSettingsPages::everyPageFitsInTheWindow()
         window->setCurrentSection(section);
         if (window->currentSection() != section)
             continue;  // the header of a group
+        if (widerFont != 100)
+            QCOMPARE(window->page(section)->font().letterSpacing(), double(widerFont));
         QCoreApplication::sendPostedEvents();
         QApplication::processEvents();
-        for (const QWidget *each = window->section(section); each != nullptr; each = each->parentWidget()) {
+        for (const QWidget *each = window->page(section); each != nullptr; each = each->parentWidget()) {
             if (const auto *scroll = qobject_cast<const QScrollArea *>(each)) {
                 if (scroll->horizontalScrollBar()->maximum() > 0)
-                    tooWide << QStringLiteral("%1: %2 pixels").arg(window->section(section)->title()).arg(scroll->horizontalScrollBar()->maximum());
+                    tooWide << QStringLiteral("%1: %2 pixels").arg(window->sectionList()->currentItem()->text()).arg(scroll->horizontalScrollBar()->maximum());
                 break;
             }
         }

@@ -32,9 +32,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// text_theme.cpp 0.2.93
+// text_theme.cpp 0.2.98
 
 // --- Version history ----------------------------------------------------
+// v0.2.98: What a theme gives no color has that of normal text
 // v0.2.93: The folder of the settings can be another one
 // v0.1.65: Languages whose styles are derived
 // v0.1.58: The values as the file has them, for the page Styles; the own copies
@@ -113,6 +114,30 @@ const ThemeStyle *TextTheme::global(const QString &name) const
             return &style;
     }
     return nullptr;
+}
+
+QColor TextTheme::normalText() const
+{
+    const ThemeStyle *normal = global(QStringLiteral("Default Style"));
+    return normal != nullptr && normal->foreground ? *normal->foreground : QColor(Qt::black);
+}
+
+QColor TextTheme::normalBackground() const
+{
+    const ThemeStyle *normal = global(QStringLiteral("Default Style"));
+    return normal != nullptr && normal->background ? *normal->background : QColor(Qt::white);
+}
+
+QColor TextTheme::textOf(const QString &name) const
+{
+    const ThemeStyle *style = global(name);
+    return style != nullptr && style->foreground ? *style->foreground : normalText();
+}
+
+QColor TextTheme::backgroundOf(const QString &name) const
+{
+    const ThemeStyle *style = global(name);
+    return style != nullptr && style->background ? *style->background : normalBackground();
 }
 
 namespace text_themes {

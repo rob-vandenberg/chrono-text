@@ -38,9 +38,10 @@
 #include <map>
 
 // --- Version ------------------------------------------------------------
-// document_map.cpp 0.2.94
+// document_map.cpp 0.2.98
 
 // --- Version history ----------------------------------------------------
+// v0.2.98: What a theme gives no color has that of normal text
 // v0.2.94: Mark
 // v0.2.84: Initial release
 
@@ -160,9 +161,7 @@ void DocumentMap::paintEvent(QPaintEvent *)
     constexpr int line = 160;
     // A box that hardly shows, such as black on dark, has a line in the color of the text.
     constexpr double clear = 2.2;  // contrast; black on the dark theme has 2.0, orange on white 2.4
-    const ThemeStyle *text = m_styler->theme().global(QStringLiteral("Default Style"));
-    const QColor background = text != nullptr && text->background ? *text->background : QColor(Qt::white);
-    QColor edge = tab_look::contrast(color, background) < clear ? MatchBackground::textColourIn(*m_styler, QStringLiteral("Default Style")) : color;
+    QColor edge = tab_look::contrast(color, m_styler->theme().normalBackground()) < clear ? MatchBackground::textColourIn(*m_styler, QStringLiteral("Default Style")) : color;
     edge.setAlpha(line);
     painter.setPen(QPen(edge, 1));
     color.setAlpha(filled);

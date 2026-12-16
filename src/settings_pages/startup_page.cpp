@@ -31,9 +31,10 @@
 #include <QVBoxLayout>
 
 // --- Version ------------------------------------------------------------
-// startup_page.cpp 0.2.93
+// startup_page.cpp 0.2.98
 
 // --- Version history ----------------------------------------------------
+// v0.2.98: The fields for folders take the room in their row
 // v0.2.93: The folder of the settings
 // v0.1.57: The folder of the copies; the grey settings folder
 // v0.1.55: Initial release
@@ -51,15 +52,14 @@ StartupPage::StartupPage(FileCommands &files, QSettings &settings, const QString
     QVBoxLayout *copies = group(QT_TRANSLATE_NOOP("Settings", "Unsaved changes"));
     m_seconds = number(copies, QT_TRANSLATE_NOOP("Settings", "Keep a copy every:"),
                        QT_TRANSLATE_NOOP("Settings", "seconds"), FileSettings::leastSeconds, FileSettings::mostSeconds, 1);
-    constexpr int folderWidth = 300;
-    m_copies = field(copies, QT_TRANSLATE_NOOP("Settings", "The copies are kept in:"), Place::Normal, folderWidth);
+    m_copies = wideField(copies, QT_TRANSLATE_NOOP("Settings", "Copies are kept in:"));
     m_copies->setReadOnly(true);  // to see and to copy
     m_copies->setText(QDir::toNativeSeparators(copiesFolder));
     m_copies->setCursorPosition(0);
     m_openCopies = buttonBehind(m_copies, QT_TRANSLATE_NOOP("Settings", "Open the folder"));
     QVBoxLayout *place = group(QT_TRANSLATE_NOOP("Settings", "Settings folder"));
     m_isElsewhere = tick(place, QT_TRANSLATE_NOOP("Settings", "Keep the settings in another folder"));
-    m_settingsFolder = field(place, nullptr, Place::Indented, folderWidth);
+    m_settingsFolder = wideField(place, nullptr, Place::Indented);
     m_browse = buttonBehind(m_settingsFolder, QT_TRANSLATE_NOOP("Settings", "Browse..."));
     m_savedFolder = settings_folder::chosen();
     showSettingsFolder(m_savedFolder);

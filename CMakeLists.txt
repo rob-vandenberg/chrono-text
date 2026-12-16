@@ -1,10 +1,11 @@
 cmake_minimum_required(VERSION 3.16)
-project(chrono-text VERSION 0.2.97 LANGUAGES CXX)
+project(chrono-text VERSION 0.2.98 LANGUAGES CXX)
 
 # --- Version ------------------------------------------------------------
-# CMakeLists.txt 0.2.97
+# CMakeLists.txt 0.2.98
 
 # --- Version history ----------------------------------------------------
+# v0.2.98: The colors of normal text where a theme has none, and pages that are never too wide
 # v0.2.97: Export and Import in files for the settings, the shortcuts and the themes
 # v0.2.96: Keyboard Shortcuts is a window of its own
 # v0.2.95: Brackets that belong together light up; Text Direction is gone

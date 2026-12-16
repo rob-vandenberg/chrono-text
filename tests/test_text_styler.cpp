@@ -22,9 +22,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_text_styler.cpp 0.1.65
+// test_text_styler.cpp 0.2.98
 
 // --- Version history ----------------------------------------------------
+// v0.2.98: A part without a color of its own has that of normal text
 // v0.1.65: Markdown, Dart, Zig and F#
 // v0.1.64: HTML, PHP and ASP in one text; escape sequences; Forth
 // v0.1.61: Selected text keeps its color when text is selected in another window
@@ -52,6 +53,8 @@ private slots:
     void aMissingFontBecomesNotoSansMono();
     void everyLanguagesLexerExists();
     void theNamedColoursAreApplied();
+    void aPartWithoutAColorHasThatOfNormalText_data();
+    void aPartWithoutAColorHasThatOfNormalText();
     void darkAndLightSwitchEveryTabAtOnce();
     void aWindowStartedDarkUsesTheDarkTheme();
     void theUsersOwnExtensionsComeFirst();
@@ -315,6 +318,107 @@ void TestTextStyler::theNamedColoursAreApplied()
     QCOMPARE(element(document, SC_ELEMENT_CARET_ADDITIONAL), opaque(0x404040));
     QCOMPARE(element(document, SC_ELEMENT_WHITE_SPACE), opaque(0xFFB56A));
     QCOMPARE(document->textArea()->send(SCI_STYLEGETBACK, STYLE_LINENUMBER), colour(0xE4E4E4));
+}
+
+void TestTextStyler::aPartWithoutAColorHasThatOfNormalText_data()
+{
+    QTest::addColumn<bool>("isDark");
+    QTest::addColumn<bool>("isGone");  // the whole part, or only its colors
+    QTest::newRow("light, switched off") << false << false;
+    QTest::newRow("light, not in the theme") << false << true;
+    QTest::newRow("dark, switched off") << true << false;
+    QTest::newRow("dark, not in the theme") << true << true;
+}
+
+void TestTextStyler::aPartWithoutAColorHasThatOfNormalText()
+{
+    QFETCH(bool, isDark);
+    QFETCH(bool, isGone);
+    const QStringList parts{"Line number margin", "Bookmark margin", "Change History margin", "Change History modified", "Change History revert modified",
+                            "Change History revert origin", "Change History saved", "Fold", "Fold active", "Fold margin", "White space symbol", "EOL custom color",
+                            "Non-printing characters custom color", "Brace highlight style", "Bad brace colour", "Indent guideline style"};
+    const QString name = isDark ? text_themes::darkDefault : text_themes::lightDefault;
+    const TextTheme shipped = text_themes::load(name);
+    const QColor loud(255, 0, 255);
+    const auto withColors = [&](const std::optional<QColor> &color) {
+        TextTheme theme = shipped;
+        for (ThemeStyle &style : theme.globals) {
+            if (!parts.contains(style.name))
+                continue;
+            style.writtenForeground = color;
+            style.writtenBackground = color;
+            style.countColours();
+        }
+        return theme;
+    };
+    TextTheme without = withColors(std::nullopt);
+    if (isGone)
+        std::erase_if(without.globals, [&parts](const ThemeStyle &style) { return parts.contains(style.name); });
+
+    // What a window shows after these themes, one after the other.
+    const auto pictureOf = [&](const std::vector<TextTheme> &themes) {
+        m_window = std::make_unique<MainWindow>();
+        TextStyler *styler = m_window->textStyler();
+        styler->showDark(isDark);
+        ShownSymbols symbols;
+        symbols.hasSpacesAndTabs = symbols.hasLineEndings = symbols.hasNonPrinting = symbols.hasControl = symbols.hasIndentGuides = true;
+        TextLook look = styler->look();
+        look.symbols = symbols;
+        look.symbolsLook.hasLineEndingColor = look.symbolsLook.hasOwnColor = true;
+        styler->setLook(look);
+        ScintillaEditBase *area = openWith("main.cpp", "void f()\n{\n\tif (x) {\n\t\ty = 1;\n\t}\n}\nint\u00A0z;\n")->textArea();
+        area->send(SCI_INSERTTEXT, 0, reinterpret_cast<Scintilla::sptr_t>("// changed\n"));
+        m_window->resize(700, 500);
+        m_window->show();
+        for (const TextTheme &theme : themes) {
+            styler->showChanged(name, theme);
+            QCoreApplication::processEvents();
+        }
+        area->send(SCI_SETCARETPERIOD, 0);
+        return area->viewport()->grab().toImage();
+    };
+    const auto has = [](const QImage &picture, const QColor &color, int fromX, int toX) {
+        for (int y = 0; y < picture.height(); ++y) {
+            for (int x = fromX; x < toX; ++x) {
+                if (picture.pixelColor(x, y) == color)
+                    return true;
+            }
+        }
+        return false;
+    };
+    QVERIFY(has(pictureOf({withColors(loud)}), loud, 0, 100));
+    const QImage changed = pictureOf({withColors(loud), without});
+    // Nothing is left of the theme before.
+    QVERIFY(!has(changed, loud, 0, changed.width()));
+    QCOMPARE(changed, pictureOf({without}));
+
+    const ScintillaEditBase *area = m_window->textArea();
+    int margins = 0;
+    std::vector<int> starts;
+    for (int margin = 0; margin < static_cast<int>(area->send(SCI_GETMARGINS)); ++margin) {
+        starts.push_back(margins);
+        margins += static_cast<int>(area->send(SCI_GETMARGINWIDTHN, static_cast<Scintilla::uptr_t>(margin)));
+    }
+    starts.push_back(margins);
+    QVERIFY(margins > 40);
+    for (int x = 0; x < margins; ++x)
+        QCOMPARE(changed.pixelColor(x, changed.height() - 3), shipped.normalBackground());  // below the last line
+    constexpr std::size_t changes = 2;
+    constexpr std::size_t folds = 3;
+    for (const std::size_t margin : {changes, folds})
+        QVERIFY(has(changed, shipped.normalText(), starts[margin], starts[margin + 1]));
+    const auto style = [area, this](unsigned int message, int number) { return area->send(message, static_cast<Scintilla::uptr_t>(number)); };
+    for (const int number : {STYLE_LINENUMBER, STYLE_BRACELIGHT, STYLE_BRACEBAD, STYLE_INDENTGUIDE}) {
+        QCOMPARE(style(SCI_STYLEGETBACK, number), style(SCI_STYLEGETBACK, STYLE_DEFAULT));
+        QCOMPARE(style(SCI_STYLEGETFORE, number), style(SCI_STYLEGETFORE, STYLE_DEFAULT));
+    }
+    // What has to be seen keeps a color.
+    TextTheme bare = without;
+    std::erase_if(bare.globals, [](const ThemeStyle &each) { return each.name != QLatin1String("Default Style"); });
+    m_window->textStyler()->showChanged(name, bare);
+    const quint32 background = opaque(static_cast<int>(shipped.normalBackground().rgb() & 0xFFFFFF));
+    QVERIFY(element(m_window->documentTabs()->current(), SC_ELEMENT_SELECTION_BACK) != background);
+    QVERIFY(element(m_window->documentTabs()->current(), SC_ELEMENT_CARET) != background);
 }
 
 void TestTextStyler::darkAndLightSwitchEveryTabAtOnce()

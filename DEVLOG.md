@@ -477,3 +477,7 @@ Keyboard Shortcuts is a window of its own, opened from the Settings menu between
 ## 0.2.97 (16 December 2026)
 
 Export and Import in the File menu. The settings, the shortcuts with the custom texts, and each theme have a file of their own; Preferences and Keyboard Shortcuts each write and read their own one. Files of earlier versions still count. A shortcuts file of the reference program is recognized and adds its keys. A test exports everything, deletes all settings, and gets everything back.
+
+## 0.2.98 (16 December 2026)
+
+A part of the text area without a color of its own has the color of normal text. Before, the line numbers got a gray of the desktop, and the fold signs and the marks of changed lines kept the color of the theme before. The braces, the five marks and the marked search results can be changed in the Theme Editor. Localization has only Date, Time and the two separators of numbers. No page of the settings windows gets a scroll bar at the bottom any more, also with a wider font or longer words. Window has Toolbar and menus first.

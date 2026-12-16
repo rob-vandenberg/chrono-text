@@ -51,9 +51,10 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// test_shortcuts_window.cpp 0.2.97
+// test_shortcuts_window.cpp 0.2.98
 
 // --- Version history ----------------------------------------------------
+// v0.2.98: Preferences has no currency any more
 // v0.2.97: It has Import and Export
 // v0.2.96: Initial release
 
@@ -323,7 +324,7 @@ void TestShortcutsWindow::eachWindowFindsItsOwn()
         QVERIFY2(rows(settings).isEmpty(), qPrintable(words));
     }
     QCOMPARE(window->searchField()->text(), QString("Toggle Bookmark"));
-    for (const QString &words : {QString("currency"), QString("Zenburn")}) {
+    for (const QString &words : {QString("thousands separator"), QString("Zenburn")}) {
         window->searchField()->setText(words);
         settings->searchField()->setText(words);
         QVERIFY(rows(window).isEmpty());

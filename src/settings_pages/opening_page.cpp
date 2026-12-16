@@ -27,9 +27,10 @@
 #include <QVBoxLayout>
 
 // --- Version ------------------------------------------------------------
-// opening_page.cpp 0.2.92
+// opening_page.cpp 0.2.98
 
 // --- Version history ----------------------------------------------------
+// v0.2.98: The field for the folder takes the room in its row
 // v0.2.92: Dropping a folder
 // v0.2.90: The extension of session files works
 // v0.2.85: Follow symbolic links in Folder as Workspace
@@ -41,11 +42,10 @@ namespace chrono_text {
 OpeningPage::OpeningPage(FileCommands &files, QSettings &settings)
     : FilesPage(QT_TRANSLATE_NOOP("Settings", "Opening and saving"), {QStringLiteral("Default Directory"), QStringLiteral("MISC.")}, files, settings)
 {
-    constexpr int folderWidth = 300;
     QVBoxLayout *folders = group(QT_TRANSLATE_NOOP("Settings", "Open and Save start in"));
     m_startFolder = choice(folders, {QT_TRANSLATE_NOOP("Settings", "The folder of the current file"), QT_TRANSLATE_NOOP("Settings", "The last used folder"),
                                      QT_TRANSLATE_NOOP("Settings", "This folder:")}, 0);
-    m_folder = field(folders, nullptr, Place::Indented, folderWidth);
+    m_folder = wideField(folders, nullptr, Place::Indented);
     m_browse = buttonBehind(m_folder, QT_TRANSLATE_NOOP("Settings", "Browse..."));
     QVBoxLayout *dropped = group(QT_TRANSLATE_NOOP("Settings", "Dropping a folder"));
     m_dropped = tick(dropped, QT_TRANSLATE_NOOP("Settings", "Opens its files"));

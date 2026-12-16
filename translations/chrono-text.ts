@@ -167,17 +167,17 @@
 <context>
     <name>CLocalizationSection</name>
     <message>
-        <location filename="../src/shared/sections_window/pages/c_localization_section.cpp" line="+141"/>
+        <location filename="../src/shared/sections_window/pages/c_localization_section.cpp" line="+146"/>
         <source>Localization</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+252"/>
+        <location line="+277"/>
         <source>Example: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+12"/>
+        <location line="+13"/>
         <source>Date</source>
         <translation type="unfinished"></translation>
     </message>
@@ -257,7 +257,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+3"/>
         <source>Currency</source>
         <translation type="unfinished"></translation>
     </message>
@@ -898,7 +898,7 @@ Open it?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/import_export/imported_file.cpp" line="+114"/>
+        <location filename="../src/import_export/imported_file.cpp" line="+116"/>
         <source>The file can&apos;t be read. Nothing was changed.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3716,8 +3716,8 @@ Open it?</source>
     </message>
     <message>
         <location line="+2"/>
-        <location filename="../src/settings_pages/indentation_page.cpp" line="+66"/>
-        <location filename="../src/settings_pages/languages_page.cpp" line="+63"/>
+        <location filename="../src/settings_pages/indentation_page.cpp" line="+68"/>
+        <location filename="../src/settings_pages/languages_page.cpp" line="+65"/>
         <location filename="../src/settings_pages/margins_page.cpp" line="+67"/>
         <source>None</source>
         <translation type="unfinished"></translation>
@@ -3760,7 +3760,7 @@ Open it?</source>
     </message>
     <message>
         <location line="+1"/>
-        <location filename="../src/settings_pages/toolbar_and_menus_page.cpp" line="+100"/>
+        <location filename="../src/settings_pages/toolbar_and_menus_page.cpp" line="+102"/>
         <source>Default</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4026,7 +4026,7 @@ Open it?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+12"/>
+        <location line="+13"/>
         <source>Use the general values</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4048,13 +4048,13 @@ Open it?</source>
     <message>
         <location line="+1"/>
         <location filename="../src/settings_pages/printing_page.cpp" line="+49"/>
-        <location filename="../src/theme_editor/theme_page.cpp" line="+134"/>
+        <location filename="../src/theme_editor/theme_page.cpp" line="+137"/>
         <source>Size:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+0"/>
-        <location filename="../src/settings_pages/search_page.cpp" line="+50"/>
+        <location filename="../src/settings_pages/search_page.cpp" line="+51"/>
         <location filename="../src/settings_pages/tabs_page.cpp" line="+11"/>
         <source>characters</source>
         <translation type="unfinished"></translation>
@@ -4126,12 +4126,12 @@ Open it?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/settings_pages/backup_page.cpp" line="+36"/>
+        <location filename="../src/settings_pages/backup_page.cpp" line="+37"/>
         <source>Backup</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+2"/>
         <source>When saving, keep the old file</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4347,7 +4347,7 @@ Open it?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="+1"/>
         <source>Address:</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4375,7 +4375,7 @@ Open it?</source>
         <location line="+1"/>
         <location line="+3"/>
         <location filename="../src/settings_pages/toolbar_and_menus_page.cpp" line="+34"/>
-        <location line="+2"/>
+        <location line="+4"/>
         <source>Own color</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4635,7 +4635,7 @@ Open it?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/settings_pages/toolbar_and_menus_page.cpp" line="-57"/>
+        <location filename="../src/settings_pages/toolbar_and_menus_page.cpp" line="-59"/>
         <source>Toolbar and menus</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4780,7 +4780,7 @@ Open it?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+67"/>
+        <location line="+69"/>
         <source>Project Panels</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4820,7 +4820,7 @@ Open it?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-68"/>
+        <location line="-70"/>
         <source>System tray</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4855,7 +4855,7 @@ Open it?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/settings_pages/window_pages.cpp" line="+35"/>
+        <location filename="../src/settings_pages/window_pages.cpp" line="+36"/>
         <source>Window</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4990,12 +4990,12 @@ Open it?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/settings_pages/opening_page.cpp" line="+42"/>
+        <location filename="../src/settings_pages/opening_page.cpp" line="+43"/>
         <source>Opening and saving</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+2"/>
         <source>Open and Save start in</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5163,7 +5163,7 @@ Open it?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/settings_pages/startup_page.cpp" line="-19"/>
+        <location filename="../src/settings_pages/startup_page.cpp" line="-18"/>
         <source>Startup</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5208,8 +5208,8 @@ Open it?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+2"/>
-        <source>The copies are kept in:</source>
+        <location line="+1"/>
+        <source>Copies are kept in:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -5229,12 +5229,12 @@ Open it?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/settings_pages/languages_page.cpp" line="-15"/>
+        <location filename="../src/settings_pages/languages_page.cpp" line="-16"/>
         <source>Languages</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+10"/>
+        <location line="+11"/>
         <source>The Language menu shows</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5244,7 +5244,7 @@ Open it?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+8"/>
+        <location line="+9"/>
         <source>Compact: a submenu for each letter</source>
         <translation type="unfinished"></translation>
     </message>
@@ -10561,7 +10561,7 @@ Open it?</source>
 <context>
     <name>Themes</name>
     <message>
-        <location filename="../src/documents/text_theme.cpp" line="+214"/>
+        <location filename="../src/documents/text_theme.cpp" line="+239"/>
         <source>Default</source>
         <translation type="unfinished"></translation>
     </message>
@@ -11329,7 +11329,7 @@ Open it?</source>
 <context>
     <name>chrono_text::DocumentMap</name>
     <message>
-        <location filename="../src/document_map/document_map.cpp" line="+133"/>
+        <location filename="../src/document_map/document_map.cpp" line="+134"/>
         <source>The map is empty: the lines of this file are so long that drawing it would slow down typing.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -12682,7 +12682,7 @@ Keep this file in editor?</source>
 <context>
     <name>chrono_text::LanguageFields</name>
     <message>
-        <location filename="../src/settings_pages/language_fields.cpp" line="+192"/>
+        <location filename="../src/settings_pages/language_fields.cpp" line="+194"/>
         <source>Extensions of the language:</source>
         <translation type="unfinished"></translation>
     </message>
@@ -12725,7 +12725,7 @@ Keep this file in editor?</source>
 <context>
     <name>chrono_text::LanguagesPage</name>
     <message>
-        <location filename="../src/settings_pages/languages_page.cpp" line="+67"/>
+        <location filename="../src/settings_pages/languages_page.cpp" line="+69"/>
         <source>Restore the default values on this page? Your own keywords and extensions of all languages go too.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -12767,7 +12767,7 @@ Keep this file in editor?</source>
 <context>
     <name>chrono_text::Preferences</name>
     <message>
-        <location filename="../src/preferences.cpp" line="+203"/>
+        <location filename="../src/preferences.cpp" line="+204"/>
         <source>Imported settings</source>
         <translation type="unfinished"></translation>
     </message>

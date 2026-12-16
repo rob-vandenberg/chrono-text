@@ -33,9 +33,10 @@ class QLineEdit;
 class QSettings;
 
 // --- Version ------------------------------------------------------------
-// c_localization_section.h 0.1.66
+// c_localization_section.h 0.2.98
 
 // --- Version history ----------------------------------------------------
+// v0.2.98: A program says whether it shows the currency; what is not shown keeps its values
 // v0.1.66: Import and Export
 // v0.0.35: addChoices fills any row or column
 // v0.0.33: Initial release
@@ -47,8 +48,14 @@ class CLocalizationSection : public CSettingsSection
     Q_OBJECT
 
 public:
+    // What a program shows here: the groups it uses, and whether Numbers has the currency.
+    struct Shown {
+        QList<CLocalization::Group> groups;
+        bool hasCurrency = true;
+    };
+
     // `use` puts the settings in use in the whole program, at every change.
-    CLocalizationSection(const QList<CLocalization::Group> &groups, QSettings &settings, std::function<void(const CLocalization &)> use,
+    CLocalizationSection(const Shown &shown, QSettings &settings, std::function<void(const CLocalization &)> use,
                          QWidget *parent = nullptr);
 
     QString title() const override;
@@ -61,7 +68,7 @@ public:
 
     const CLocalization &localization() const;
 
-    // The controls; null for a group the program does not use.
+    // The controls; null for a group the program does not use, and those of the currency when it isn't shown.
     QCheckBox *followSystem(CLocalization::Group group) const;  // null too when the computer does not supply it
     QLabel *example(CLocalization::Group group) const;
     QComboBox *dateOrder() const;
@@ -98,6 +105,7 @@ private:
     void showExamples();
     void showTexts();
 
+    Shown m_shown;
     QSettings &m_settings;
     std::function<void(const CLocalization &)> m_use;
     CLocalization m_localization;

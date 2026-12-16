@@ -54,9 +54,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_settings_of_window.cpp 0.2.88
+// test_settings_of_window.cpp 0.2.98
 
 // --- Version history ----------------------------------------------------
+// v0.2.98: Toolbar and menus stands before Tabs
 // v0.2.88: The menu bar and the panels that open again
 // v0.2.87: The toolbar works
 // v0.2.84: The preview at the document map
@@ -220,8 +221,8 @@ void TestSettingsOfWindow::thePagesStandUnderWindow()
     m_preferences->open();
     const CSettingsWindow *window = m_preferences->window();
     QCOMPARE(window->section(12)->title(), QString("Window"));
-    QCOMPARE(window->section(13)->title(), QString("Tabs"));
-    QCOMPARE(window->section(14)->title(), QString("Toolbar and menus"));
+    QCOMPARE(window->section(13)->title(), QString("Toolbar and menus"));
+    QCOMPARE(window->section(14)->title(), QString("Tabs"));
     QCOMPARE(window->section(15)->title(), QString("Files"));
     const auto headings = [window](int section) {
         QStringList all;
@@ -229,8 +230,8 @@ void TestSettingsOfWindow::thePagesStandUnderWindow()
             all << window->section(section)->groupHeading(group)->text();
         return all;
     };
-    QCOMPARE(headings(13), QStringList({"Tab bar", "The active tab", "Buttons", "Closing", "Ctrl+Tab", "Preview"}));
-    QCOMPARE(headings(14), QStringList({"Toolbar", "Menu bar", "Status bar", "Title bar", "Side panels that open again at the next start", "System tray", "Sounds"}));
+    QCOMPARE(headings(14), QStringList({"Tab bar", "The active tab", "Buttons", "Closing", "Ctrl+Tab", "Preview"}));
+    QCOMPARE(headings(13), QStringList({"Toolbar", "Menu bar", "Status bar", "Title bar", "Side panels that open again at the next start", "System tray", "Sounds"}));
 }
 
 void TestSettingsOfWindow::whatComesLaterIsGrey()

@@ -61,9 +61,10 @@
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// preferences.cpp 0.2.97
+// preferences.cpp 0.2.98
 
 // --- Version history ----------------------------------------------------
+// v0.2.98: Localization has only what the program uses
 // v0.2.97: Import and Export of the menu File; each window has files of its own
 // v0.2.96: Keyboard Shortcuts is a window of its own
 // v0.2.91: Printing works
@@ -306,10 +307,10 @@ std::pair<CSettingsWindow *, std::vector<const CSettingsPart *>> Preferences::ma
     const std::vector<const CSettingsPart *> themeParts = addParts(*window);
     auto *general = new CGeneralSection(*this);
     window->addSection(general);
-    // Numbers are used everywhere, dates and times in the custom texts; the other groups change nothing yet.
+    // Numbers are used everywhere, dates and times in the custom texts; the program has no use for the rest.
     using Group = CLocalization::Group;
     window->addSection(new CLocalizationSection(
-        {Group::Date, Group::Time, Group::Numbers, Group::FirstDay, Group::Measurement, Group::Temperature}, m_settings,
+        {.groups = {Group::Date, Group::Time, Group::Numbers}, .hasCurrency = false}, m_settings,
         [this](const CLocalization &localization) { m_mainWindow.setLocalization(localization); }));
     addAppearancePages(*window, *m_mainWindow.textStyler(), *m_mainWindow.textHighlights(), m_settings);
     addEditingPages(*window, *m_mainWindow.textEditing(), *m_mainWindow.autoCompletion(), m_settings);

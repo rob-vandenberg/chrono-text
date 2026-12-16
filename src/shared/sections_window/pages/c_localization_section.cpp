@@ -34,12 +34,14 @@
 #include <QTime>
 #include <QVBoxLayout>
 
+#include <array>
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// c_localization_section.cpp 0.1.66
+// c_localization_section.cpp 0.2.98
 
 // --- Version history ----------------------------------------------------
+// v0.2.98: A program says whether it shows the currency; what is not shown keeps its values
 // v0.1.66: Import and Export
 // v0.0.35: Before and After stand in one row
 // v0.0.34: The examples are no part of a search
@@ -53,6 +55,8 @@ constexpr int betweenChoices = 18;  // between two round buttons in one row
 constexpr int betweenControls = 6;
 constexpr int separatorWidth = 48;
 constexpr int currencyWidth = 72;
+constexpr std::array<Kind, 6> everyGroup{Kind::Date, Kind::Time, Kind::Numbers, Kind::FirstDay, Kind::Measurement, Kind::Temperature};
+
 constexpr int twelveHours = 12;
 constexpr int twentyFourHours = 24;
 // What the examples show (section 13.3).
@@ -64,16 +68,17 @@ constexpr double exampleTemperature = 21.0;
 
 } // namespace
 
-CLocalizationSection::CLocalizationSection(const QList<Kind> &groups, QSettings &settings, std::function<void(const CLocalization &)> use,
+CLocalizationSection::CLocalizationSection(const Shown &shown, QSettings &settings, std::function<void(const CLocalization &)> use,
                                            QWidget *parent)
     : CSettingsSection(parent)
+    , m_shown(shown)
     , m_settings(settings)
     , m_use(std::move(use))
 {
     m_localization.read(m_settings);
     m_saved = m_localization;
-    for (const Kind group : {Kind::Date, Kind::Time, Kind::Numbers, Kind::FirstDay, Kind::Measurement, Kind::Temperature}) {
-        if (!groups.contains(group))
+    for (const Kind group : everyGroup) {
+        if (!m_shown.groups.contains(group))
             continue;
         Parts parts;
         parts.frame = addGroup(QString());
@@ -148,7 +153,7 @@ bool CLocalizationSection::hasChanges() const
 
 void CLocalizationSection::save()
 {
-    m_localization.write(m_settings);
+    write(m_settings);
     m_saved = m_localization;
 }
 
@@ -159,12 +164,32 @@ void CLocalizationSection::revert()
 
 void CLocalizationSection::restoreDefaults()
 {
-    put(CLocalization());
+    CLocalization defaults;
+    // A group that isn't shown keeps its values.
+    CLocalization::Values values = m_localization.values();
+    if (m_shown.groups.contains(Kind::Temperature))
+        values.temperature = defaults.values().temperature;
+    for (const Kind group : everyGroup) {
+        if (!m_shown.groups.contains(group) && !m_localization.followsSystem(group))
+            defaults.setFollowsSystem(group, false);
+    }
+    defaults.setValues(values);
+    put(defaults);
 }
 
 void CLocalizationSection::write(QSettings &settings) const
 {
+    // Numbers that follow the computer are not kept, but the user can't see here that the currency goes with them.
+    QList<std::pair<QString, QVariant>> currency;
+    if (!m_shown.hasCurrency && m_localization.followsSystem(Kind::Numbers)) {
+        for (const QString &key : {QStringLiteral("localization/currency"), QStringLiteral("localization/currency-before"), QStringLiteral("localization/currency-space")}) {
+            if (m_settings.contains(key))
+                currency.append({key, m_settings.value(key)});
+        }
+    }
     m_localization.write(settings);
+    for (const auto &[key, value] : currency)
+        settings.setValue(key, value);
 }
 
 void CLocalizationSection::load(const QSettings &settings)
@@ -285,9 +310,12 @@ void CLocalizationSection::addNumbers(QVBoxLayout *inside)
     inside->addLayout(grid);
     CWindowLook::whenScaled(this, [grid] { grid->setSpacing(CWindowLook::scaledSize(betweenControls)); });
     grid->setColumnStretch(2, 1);
-    m_numberLabels = {addLabel(grid, 0), addLabel(grid, 1), addLabel(grid, 2), addLabel(grid, 3)};
+    m_numberLabels = {addLabel(grid, 0), addLabel(grid, 1)};
     m_thousands = addField(grid, 0, separatorWidth, &CLocalization::Values::thousands, true);
     m_decimal = addField(grid, 1, separatorWidth, &CLocalization::Values::decimal, false);
+    if (!m_shown.hasCurrency)
+        return;
+    m_numberLabels << addLabel(grid, 2) << addLabel(grid, 3);
     m_currency = addField(grid, 2, currencyWidth, &CLocalization::Values::currency, false);
     // Two short choices behind a label stand in one row.
     auto *positions = new QHBoxLayout;
@@ -376,6 +404,8 @@ void CLocalizationSection::showValues()
     if (m_thousands != nullptr) {
         m_thousands->setText(values.thousands);
         m_decimal->setText(values.decimal);
+    }
+    if (m_currency != nullptr) {
         m_currency->setText(values.currency);
         m_currencySpace->setChecked(values.currencySpace);
     }
@@ -394,7 +424,8 @@ void CLocalizationSection::showExamples()
     };
     show(Kind::Date, m_localization.date(QDate(2026, 4, 25)));
     show(Kind::Time, m_localization.time(QTime(14, 30)));
-    show(Kind::Numbers, m_localization.number(exampleNumber, exampleDecimals) + QStringLiteral("   ") + m_localization.money(exampleNumber));
+    const QString number = m_localization.number(exampleNumber, exampleDecimals);
+    show(Kind::Numbers, m_shown.hasCurrency ? number + QStringLiteral("   ") + m_localization.money(exampleNumber) : number);
     show(Kind::Measurement, m_localization.distance(exampleDistance) + QStringLiteral(", ") + m_localization.weight(exampleWeight));
     show(Kind::Temperature, m_localization.temperature(exampleTemperature));
 }
@@ -428,6 +459,8 @@ void CLocalizationSection::showTexts()
     if (m_thousands != nullptr) {
         m_numberLabels[0]->setText(tr("Thousands separator"));
         m_numberLabels[1]->setText(tr("Decimal separator"));
+    }
+    if (m_currency != nullptr) {
         m_numberLabels[2]->setText(tr("Currency"));
         m_numberLabels[3]->setText(tr("Currency position"));
         m_currencyPosition->button(0)->setText(tr("Before"));

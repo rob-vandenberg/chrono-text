@@ -27,9 +27,10 @@
 #include <array>
 
 // --- Version ------------------------------------------------------------
-// fold_margin.cpp 0.2.80
+// fold_margin.cpp 0.2.98
 
 // --- Version history ----------------------------------------------------
+// v0.2.98: What a theme gives no color has that of normal text
 // v0.2.80: Initial release
 
 namespace chrono_text {
@@ -81,24 +82,18 @@ void FoldMargin::show(const TextTheme &theme, int signs)
     m_isShown = signs != None && folding::canFold(m_area);
     if (signs != None) {
         const std::array<int, 7> &kinds = signsOf[static_cast<std::size_t>(signs)];
-        const ThemeStyle *fold = theme.global(QStringLiteral("Fold"));
-        const ThemeStyle *active = theme.global(QStringLiteral("Fold active"));
+        const sptr_t lines = scintillaColor(theme.textOf(QStringLiteral("Fold")));
+        const sptr_t inside = scintillaColor(theme.backgroundOf(QStringLiteral("Fold")));
+        const sptr_t active = scintillaColor(theme.textOf(QStringLiteral("Fold active")));
         for (std::size_t index = 0; index < kinds.size(); ++index) {
             const auto marker = static_cast<uptr_t>(firstMarker) + index;
             m_area->send(SCI_MARKERDEFINE, marker, kinds[index]);
-            if (fold == nullptr)
-                continue;
             // The signs are drawn in what the text area calls their background; the simple ones are only filled.
-            const std::optional<QColor> &lines = fold->foreground;
-            const std::optional<QColor> &inside = fold->background;
-            if (lines)
-                m_area->send(SCI_MARKERSETBACK, marker, scintillaColor(*lines));
-            if (inside)
-                m_area->send(SCI_MARKERSETFORE, marker, scintillaColor(*inside));
-            if (active != nullptr && active->foreground)
-                m_area->send(SCI_MARKERSETBACKSELECTED, marker, scintillaColor(*active->foreground));
+            m_area->send(SCI_MARKERSETBACK, marker, lines);
+            m_area->send(SCI_MARKERSETFORE, marker, inside);
+            m_area->send(SCI_MARKERSETBACKSELECTED, marker, active);
         }
-        m_area->send(SCI_MARKERENABLEHIGHLIGHT, active != nullptr && active->foreground && signs >= Circle ? 1 : 0);
+        m_area->send(SCI_MARKERENABLEHIGHLIGHT, signs >= Circle ? 1 : 0);
     }
     fit();
 }

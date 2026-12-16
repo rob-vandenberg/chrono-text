@@ -32,9 +32,10 @@
 
 
 // --- Version ------------------------------------------------------------
-// indentation_page.cpp 0.2.77
+// indentation_page.cpp 0.2.98
 
 // --- Version history ----------------------------------------------------
+// v0.2.98: The list gets narrower before the page is too wide
 // v0.2.77: Several selections, automatic indent, and selecting between two characters
 // v0.1.66: Import and Export
 // v0.1.43: Initial release
@@ -44,6 +45,7 @@ namespace chrono_text {
 namespace {
 
 constexpr int listWidth = 230;  // at 100%
+constexpr int leastListWidth = 160;
 constexpr int listHeight = 230;
 constexpr int besideList = 16;
 constexpr int betweenRows = 6;
@@ -73,7 +75,8 @@ IndentationPage::IndentationPage(TextEditing &editing, QSettings &settings)
     perLanguage->addLayout(both);
     both->addWidget(m_languages);
     both->addLayout(values, 1);
-    setScaledFixedWidth(m_languages, listWidth);
+    setScaledMinimumWidth(m_languages, leastListWidth);
+    setScaledMaximumWidth(m_languages, listWidth);
     whenScaled(this, [this, both, values] {
         m_languages->setFixedHeight(scaledSize(listHeight));
         both->setSpacing(scaledSize(besideList));

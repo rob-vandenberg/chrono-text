@@ -34,9 +34,10 @@
 #include <optional>
 
 // --- Version ------------------------------------------------------------
-// match_background.cpp 0.2.83
+// match_background.cpp 0.2.98
 
 // --- Version history ----------------------------------------------------
+// v0.2.98: What a theme gives no color has that of normal text
 // v0.2.83: The area of tabs that is not in use
 // v0.2.71: The same word elsewhere, matching tags and links
 // v0.2.69: The bar of Incremental Search has its own
@@ -64,10 +65,7 @@ bool isAlike(const QColor &left, const QColor &right)
 // The colour, or that of the text when it can't be seen on the background.
 QColor visible(const TextStyler &styler, const std::optional<QColor> &colour)
 {
-    const ThemeStyle *text = styler.theme().global(QStringLiteral("Default Style"));
-    const QColor background = text != nullptr && text->background ? *text->background : QColor(Qt::white);
-    const QColor foreground = text != nullptr && text->foreground ? *text->foreground : QColor(Qt::black);
-    return !colour || isAlike(*colour, background) ? foreground : *colour;
+    return !colour || isAlike(*colour, styler.theme().normalBackground()) ? styler.theme().normalText() : *colour;
 }
 
 } // namespace

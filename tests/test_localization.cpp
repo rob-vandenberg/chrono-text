@@ -34,9 +34,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_localization.cpp 0.0.35
+// test_localization.cpp 0.2.98
 
 // --- Version history ----------------------------------------------------
+// v0.2.98: A program without the currency, and what is not shown keeps its values
 // v0.0.35: Before and After stand in one row
 // v0.0.33: Initial release
 
@@ -59,9 +60,11 @@ private slots:
     void revertAndRestoreDefaults();
     void theSettingsAreKeptForTheNextStart();
     void aChangeOfTheComputersSettingsIsNoChangeOfTheUser();
+    void theCurrencyIsAChoiceOfTheProgram();
+    void whatIsNotShownKeepsItsValues();
 
 private:
-    void open(const QList<Group> &groups = {Group::Temperature, Group::Date, Group::Time, Group::Numbers, Group::FirstDay, Group::Measurement});
+    void open(const QList<Group> &groups = {Group::Temperature, Group::Date, Group::Time, Group::Numbers, Group::FirstDay, Group::Measurement}, bool hasCurrency = true);
     void unfollow(Group group) const { m_section->followSystem(group)->click(); }
     QString example(Group group) const { return m_section->example(group)->text(); }
 
@@ -79,10 +82,10 @@ void TestLocalization::init()
     open();
 }
 
-void TestLocalization::open(const QList<Group> &groups)
+void TestLocalization::open(const QList<Group> &groups, bool hasCurrency)
 {
     m_used.reset();
-    m_section = std::make_unique<CLocalizationSection>(groups, *m_settings, [this](const CLocalization &used) { m_used = std::make_unique<CLocalization>(used); });
+    m_section = std::make_unique<CLocalizationSection>(CLocalizationSection::Shown{groups, hasCurrency}, *m_settings, [this](const CLocalization &used) { m_used = std::make_unique<CLocalization>(used); });
 }
 
 void TestLocalization::theComputersSettingsAreRead()
@@ -276,6 +279,52 @@ void TestLocalization::aChangeOfTheComputersSettingsIsNoChangeOfTheUser()
     QEvent change(QEvent::LocaleChange);
     QCoreApplication::sendEvent(m_section.get(), &change);
     QVERIFY(!m_section->hasChanges());
+}
+
+void TestLocalization::theCurrencyIsAChoiceOfTheProgram()
+{
+    open({Group::Date, Group::Time, Group::Numbers}, false);
+    QCOMPARE(m_section->groupCount(), 3);
+    QVERIFY(m_section->currency() == nullptr && m_section->currencyPosition() == nullptr && m_section->currencySpace() == nullptr);
+    unfollow(Group::Numbers);
+    m_section->thousandsSeparator()->selectAll();
+    QTest::keyClicks(m_section->thousandsSeparator(), "_");
+    m_section->decimalSeparator()->selectAll();
+    QTest::keyClicks(m_section->decimalSeparator(), ",");
+    QCOMPARE(example(Group::Numbers), QString("Example: 1_000_000,00"));
+    QStringList words;
+    for (const QLabel *label : m_section->findChildren<QLabel *>())
+        words << label->text();
+    QVERIFY(words.contains("Decimal separator"));
+    QVERIFY(words.filter("Currency").isEmpty());
+}
+
+void TestLocalization::whatIsNotShownKeepsItsValues()
+{
+    // All of it was the user's own in a version that showed everything.
+    for (const Group group : {Group::Numbers, Group::FirstDay, Group::Measurement})
+        unfollow(group);
+    m_section->currency()->selectAll();
+    QTest::keyClicks(m_section->currency(), "kr");
+    m_section->firstDay()->button(Qt::Saturday)->click();
+    m_section->measurement()->button(1)->click();
+    m_section->temperature()->button(2)->click();
+    m_section->save();
+
+    open({Group::Date, Group::Time, Group::Numbers}, false);
+    unfollow(Group::Time);
+    m_section->save();
+    const auto isKept = [this] {
+        return m_settings->value("localization/currency").toString() == "kr" && m_settings->value("localization/first-day").toInt() == Qt::Saturday
+               && !m_settings->value("localization/metric").toBool() && m_settings->value("localization/temperature").toString() == "K";
+    };
+    QVERIFY(isKept());
+    m_section->restoreDefaults();
+    QVERIFY(m_section->followSystem(Group::Time)->isChecked() && m_section->followSystem(Group::Numbers)->isChecked());
+    m_section->save();
+    QVERIFY(isKept());
+    QVERIFY(!m_settings->contains("localization/24-hour-clock"));
+    QVERIFY(!m_settings->contains("localization/thousands-separator"));
 }
 
 QTEST_MAIN(TestLocalization)
