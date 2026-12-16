@@ -22,16 +22,18 @@
 #include "settings/scaled_style.h"
 #include "settings/theme.h"
 
-#include <QCursor>
-#include <QHoverEvent>
+#include <QEvent>
+#include <QGuiApplication>
 #include <QMouseEvent>
 #include <QPainter>
 #include <QPalette>
+#include <QStyleHints>
 
 // --- Version ------------------------------------------------------------
-// document_tab_bar.cpp 0.1.54
+// document_tab_bar.cpp 0.1.67
 
 // --- Version history ----------------------------------------------------
+// v0.1.67: Nothing follows the mouse any more; the second click of a double click on a tab that got its buttons
 // v0.1.54: The tab under the mouse; a double click closes a tab; the bar and the colour of the others can be off
 // v0.0.37: The tab in front has its own background
 // v0.0.11: Initial release
@@ -84,29 +86,19 @@ void DocumentTabBar::setSettings(const TabSettings &settings)
     update();
 }
 
-void DocumentTabBar::setPointed(int index)
+void DocumentTabBar::placeTabs()
 {
-    if (index == m_pointed)
-        return;
-    m_pointed = index;
-    emit pointedTabChanged();
+    // As for another font: Qt measures every tab again and keeps the current one in view.
+    QEvent measure(QEvent::FontChange);
+    QTabBar::changeEvent(&measure);
 }
 
-bool DocumentTabBar::event(QEvent *event)
+bool DocumentTabBar::isSecondClick(int index, const QMouseEvent *event) const
 {
-    // These come here too while the mouse is on a button of a tab.
-    if (event->type() == QEvent::HoverEnter || event->type() == QEvent::HoverMove)
-        setPointed(tabAt(static_cast<QHoverEvent *>(event)->position().toPoint()));
-    else if (event->type() == QEvent::HoverLeave)
-        setPointed(-1);
-    return QTabBar::event(event);
-}
-
-void DocumentTabBar::tabLayoutChange()
-{
-    // A tab closed or moved: another one can be under the mouse that stands still.
-    if (m_pointed >= 0)
-        setPointed(tabAt(mapFromGlobal(QCursor::pos())));
+    const QStyleHints *hints = QGuiApplication::styleHints();
+    return m_pressed.isValid() && tabData(index) == m_pressed
+           && event->timestamp() - m_pressedTime < static_cast<quint64>(hints->mouseDoubleClickInterval())
+           && (event->globalPosition() - m_pressedAt).manhattanLength() <= hints->mouseDoubleClickDistance();
 }
 
 void DocumentTabBar::tabRemoved(int index)
@@ -118,6 +110,8 @@ void DocumentTabBar::tabRemoved(int index)
 void DocumentTabBar::mousePressEvent(QMouseEvent *event)
 {
     m_pressed = tabData(tabAt(event->position().toPoint()));
+    m_pressedAt = event->globalPosition();
+    m_pressedTime = event->timestamp();
     QTabBar::mousePressEvent(event);
 }
 

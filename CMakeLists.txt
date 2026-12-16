@@ -1,10 +1,11 @@
 cmake_minimum_required(VERSION 3.16)
-project(chrono-text VERSION 0.1.66 LANGUAGES CXX)
+project(chrono-text VERSION 0.1.67 LANGUAGES CXX)
 
 # --- Version ------------------------------------------------------------
-# CMakeLists.txt 0.1.66
+# CMakeLists.txt 0.1.67
 
 # --- Version history ----------------------------------------------------
+# v0.1.67: The dot for pending changes
 # v0.1.66: Export and Import of the settings
 # v0.1.65: Markdown, Dart, Zig and F#
 # v0.1.64: Samples and plain names for all languages
@@ -119,6 +120,7 @@ add_library(chrono_text_core STATIC
     src/documents/document_file.cpp
     src/documents/document_tab_bar.cpp
     src/documents/document_tabs.cpp
+    src/documents/pending_changes_dot.cpp
     src/documents/file_commands.cpp
     src/documents/file_dialogs.cpp
     src/documents/questions.cpp

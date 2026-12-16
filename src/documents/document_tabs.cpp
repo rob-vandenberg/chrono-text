@@ -20,6 +20,7 @@
 
 #include "documents/document.h"
 #include "documents/document_tab_bar.h"
+#include "documents/pending_changes_dot.h"
 #include "settings/program_scale.h"
 #include "toolbar_icon.h"
 
@@ -28,14 +29,16 @@
 #include <QCoreApplication>
 #include <QEvent>
 #include <QHBoxLayout>
+#include <QMouseEvent>
 #include <QStackedWidget>
 #include <QToolButton>
 #include <QVBoxLayout>
 
 // --- Version ------------------------------------------------------------
-// document_tabs.cpp 0.1.57
+// document_tabs.cpp 0.1.67
 
 // --- Version history ----------------------------------------------------
+// v0.1.67: The dot for pending changes; only the active tab has room for its buttons
 // v0.1.57: The other set of state icons
 // v0.1.55: A file that cannot be reached shows as read-only
 // v0.1.54: The settings of the tabs
@@ -53,14 +56,16 @@ namespace {
 constexpr int tabIconPixels = 16;     // at 100%
 constexpr const char *pinButtonName = "pin";
 
+// Empty for no icon.
 QString stateIconName(const Document *document, bool isOther)
 {
     const QString set = isOther ? QStringLiteral("tab-other-") : QStringLiteral("tab-");
+    // Pending changes go before all else; in the first set they are the dot, and a saved file has no icon.
+    if (document->isUnsaved())
+        return isOther ? set + QStringLiteral("unsaved") : QString();
     if (document->isReadOnlyOnDisk() || document->isUnreachable())
         return set + QStringLiteral("read-only");
-    if (document->isUnsaved())
-        return set + QStringLiteral("unsaved");
-    return set + QStringLiteral("saved");
+    return isOther ? set + QStringLiteral("saved") : QString();
 }
 
 QToolButton *tabButton(QWidget *parent, const QString &objectName)
@@ -92,17 +97,16 @@ DocumentTabs::DocumentTabs(QWidget *parent)
         showButtons();
         emit currentChanged(document);
     });
-    connect(m_tabBar, &DocumentTabBar::pointedTabChanged, this, qOverload<>(&DocumentTabs::showButtons));
     connect(m_tabBar, &DocumentTabBar::tabDoubleClicked, this, [this](int index) {
         if (m_settings.doubleClickCloses)
             emit closeRequested(documentAt(index));
     });
     connect(m_tabBar, &QTabBar::tabMoved, this, &DocumentTabs::arrangementChanged);
     whenScaled(m_tabBar, [this] {
-        for (Document *document : documents())
-            showState(document);
-        // After the buttons have their new size: this places everything in the tabs again.
         m_tabBar->setIconSize(QSize(scaledSize(tabIconPixels), scaledSize(tabIconPixels)));
+        for (int index = 0; index < m_tabBar->count(); ++index)
+            showDot(index, false);  // the next one has the new size
+        showStates();
     });
 }
 
@@ -110,37 +114,64 @@ void DocumentTabs::setSettings(const TabSettings &settings)
 {
     m_settings = settings;
     m_tabBar->setSettings(settings);
+    showStates();
+}
+
+void DocumentTabs::showStates()
+{
     for (Document *document : documents())
         showState(document);
-    // The buttons can have another size: this places everything in the tabs again.
-    const QSize icons = m_tabBar->iconSize();
-    m_tabBar->setIconSize(icons + QSize(1, 1));
-    m_tabBar->setIconSize(icons);
+    m_tabBar->placeTabs();
 }
 
 void DocumentTabs::showButtons()
 {
     for (int index = 0; index < m_tabBar->count(); ++index)
         showButtons(index);
+    m_tabBar->placeTabs();
 }
 
-// The active tab and the one under the mouse have their buttons; a pinned tab always has its pin. The room of a button that does
-// not show stays, so that no tab moves; a button that is switched off takes none.
+// The active tab has its buttons, the others only when the settings say so; a pinned tab always has its pin. A button that does not show takes
+// no room.
 void DocumentTabs::showButtons(int index)
 {
     const Document *document = documentAt(index);
-    const QWidget *buttons = m_tabBar->tabButton(index, QTabBar::RightSide);
+    QWidget *buttons = m_tabBar->tabButton(index, QTabBar::RightSide);
     if (document == nullptr || buttons == nullptr)
         return;
-    const bool hasButtons = index == m_tabBar->currentIndex() || index == m_tabBar->pointedTab() || m_settings.othersHaveButtons;
+    const bool hasButtons = index == m_tabBar->currentIndex() || m_settings.othersHaveButtons;
     for (QToolButton *button : buttons->findChildren<QToolButton *>()) {
         const bool isPin = button->objectName() == QLatin1String(pinButtonName);
         const bool isOn = isPin ? m_settings.hasPinButton : m_settings.hasCloseButton;
-        QSizePolicy policy = button->sizePolicy();
-        policy.setRetainSizeWhenHidden(isOn);
-        button->setSizePolicy(policy);
         button->setVisible(isOn && (hasButtons || (isPin && document->isPinned())));
     }
+    buttons->adjustSize();  // the tab keeps the size this widget has, not the one its buttons need
+}
+
+void DocumentTabs::showDot(int index, bool isShown)
+{
+    QWidget *dot = m_tabBar->tabButton(index, QTabBar::LeftSide);
+    if (isShown == (dot != nullptr))
+        return;
+    m_tabBar->setTabButton(index, QTabBar::LeftSide, isShown ? new PendingChangesDot(m_tabBar) : nullptr);
+    delete dot;
+}
+
+// A tab that a click chose gets its buttons under the mouse: the second click of a double click belongs to the tab.
+bool DocumentTabs::eventFilter(QObject *watched, QEvent *event)
+{
+    if (event->type() == QEvent::MouseButtonPress || event->type() == QEvent::MouseButtonDblClick) {
+        for (int index = 0; index < m_tabBar->count(); ++index) {
+            const auto *mouse = static_cast<QMouseEvent *>(event);
+            if (watched->parent() != m_tabBar->tabButton(index, QTabBar::RightSide) || !m_tabBar->isSecondClick(index, mouse))
+                continue;
+            // Not now: the button that is being clicked goes with its tab.
+            if (event->type() == QEvent::MouseButtonDblClick && mouse->button() == Qt::LeftButton && m_settings.doubleClickCloses)
+                QMetaObject::invokeMethod(documentAt(index), [this, document = documentAt(index)] { emit closeRequested(document); }, Qt::QueuedConnection);
+            return true;
+        }
+    }
+    return QWidget::eventFilter(watched, event);
 }
 
 void DocumentTabs::setBorder(int pixels)
@@ -176,6 +207,8 @@ void DocumentTabs::append(Document *document)
     QToolButton *close = tabButton(buttons, QStringLiteral("close"));
     row->addWidget(pin);
     row->addWidget(close);
+    for (QToolButton *button : {pin, close})
+        button->installEventFilter(this);
     m_tabBar->setTabButton(index, QTabBar::RightSide, buttons);
     connect(pin, &QToolButton::toggled, document, [document](bool pinned) {
         if (document->isPinned() != pinned)
@@ -184,9 +217,11 @@ void DocumentTabs::append(Document *document)
     connect(close, &QToolButton::clicked, this, [this, document] { emit closeRequested(document); });
     connect(document, &Document::stateChanged, this, [this, document] {
         showState(document);
+        m_tabBar->placeTabs();
         emit documentChanged(document);
     });
     showState(document);
+    m_tabBar->placeTabs();
     // The first tab became current while it was added, before it knew its document.
     if (m_tabBar->currentIndex() == index) {
         m_stack->setCurrentWidget(document->textArea());
@@ -256,8 +291,7 @@ void DocumentTabs::changeEvent(QEvent *event)
 {
     QWidget::changeEvent(event);
     if (event->type() == QEvent::PaletteChange || event->type() == QEvent::ApplicationPaletteChange) {
-        for (Document *document : documents())
-            showState(document);
+        showStates();
     }
 }
 
@@ -269,7 +303,9 @@ void DocumentTabs::showState(Document *document)
     QString name = document->displayName();
     m_tabBar->setTabText(index, name.replace(QLatin1Char('&'), QStringLiteral("&&")));  // never a mnemonic
     m_tabBar->setTabToolTip(index, document->isNew() ? document->displayName() : document->path());
-    m_tabBar->setTabIcon(index, toolbarIcon(stateIconName(document, m_settings.hasOtherIcons)));
+    const QString icon = stateIconName(document, m_settings.hasOtherIcons);
+    m_tabBar->setTabIcon(index, icon.isEmpty() ? QIcon() : toolbarIcon(icon));
+    showDot(index, document->isUnsaved() && !m_settings.hasOtherIcons);
     QWidget *buttons = m_tabBar->tabButton(index, QTabBar::RightSide);
     if (buttons == nullptr)
         return;
@@ -287,7 +323,6 @@ void DocumentTabs::showState(Document *document)
         }
     }
     showButtons(index);
-    buttons->adjustSize();  // the tab keeps the size this widget has, not the one its buttons need
 }
 
 } // namespace chrono_text

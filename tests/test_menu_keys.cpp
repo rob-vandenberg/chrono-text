@@ -44,9 +44,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_menu_keys.cpp 0.0.38
+// test_menu_keys.cpp 0.1.67
 
 // --- Version history ----------------------------------------------------
+// v0.1.67: Every tab has its buttons for the test of their size
 // v0.0.38: The buttons of open tabs follow the UI scaling
 // v0.0.37: Initial release
 
@@ -452,6 +453,9 @@ void TestMenuKeys::theButtonsOfOpenTabsFollowTheScaling()
 {
     m_window->actionFor(Command::New)->trigger();
     auto *tabs = m_window->findChild<chrono_text::DocumentTabBar *>();
+    chrono_text::TabSettings settings;
+    settings.othersHaveButtons = true;
+    m_window->documentTabs()->setSettings(settings);
     const auto size = [tabs](int index) { return tabs->tabButton(index, QTabBar::RightSide)->size(); };
     const QSize atFull = size(0);
     for (const int scale : {200, 50, 150, 100}) {

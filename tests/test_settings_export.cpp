@@ -47,9 +47,10 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// test_settings_export.cpp 0.1.66
+// test_settings_export.cpp 0.1.67
 
 // --- Version history ----------------------------------------------------
+// v0.1.67: A damaged theme is named; room between the buttons
 // v0.1.66: Initial release
 
 using chrono_text::TextTheme;
@@ -72,6 +73,8 @@ private slots:
     void whatIsNotKnownOrNotAllowedIsSkipped();
     void aFileThatIsNoExportChangesNothing();
     void aFileThatCantBeWritten();
+    void aDamagedThemeIsNamed();
+    void theButtonsNeverTouch();
     void theThemeEditorIsAskedFirst();
     void exportFirstComesBackToTheQuestion();
 
@@ -409,6 +412,38 @@ void TestSettingsExport::aFileThatCantBeWritten()
     answer({"OK"}, [this] { window()->exportButton()->click(); });
     QCOMPARE(m_messages, QStringList("The file can't be written.\n\n" + m_exportTo));
     QVERIFY(!QFile::exists(m_exportTo));
+}
+
+void TestSettingsExport::aDamagedThemeIsNamed()
+{
+    write(folder() + "themes/Broken one.xml", "no theme");
+    write(folder() + "themes/Whole.xml", changedTheme("111111"));
+    answer({"OK"}, [this] { window()->exportButton()->click(); });
+    QCOMPARE(m_messages, QStringList("Not in the file, because their theme files are damaged: Broken one. All else is in it."));
+    const QJsonObject settings = QJsonDocument::fromJson(read(m_exportTo)).object()["settings"].toObject();
+    QVERIFY(settings.contains("themes/Whole.xml") && !settings.contains("themes/Broken one.xml"));
+}
+
+void TestSettingsExport::theButtonsNeverTouch()
+{
+    m_preferences->openThemeEditor();
+    const chrono_text::CThemeEditor *editor = m_preferences->themeEditor();
+    for (const int scale : {50, 100, 150, 200}) {
+        m_appearance->setScale(scale);
+        QTest::qWait(50);
+        const auto gap = [](const QWidget *left, const QWidget *right) {
+            return right->mapToGlobal(QPoint(0, 0)).x() - left->mapToGlobal(QPoint(left->width(), 0)).x();
+        };
+        for (QWidget *each : {static_cast<QWidget *>(window()), static_cast<QWidget *>(m_preferences->themeEditor())}) {
+            each->resize(1, 1);  // as small as it goes
+            QCoreApplication::processEvents();
+        }
+        const int between = gap(window()->importButton(), window()->exportButton());
+        QVERIFY(between > 0);
+        QVERIFY2(gap(window()->restoreDefaultsButton(), window()->okButton()) >= between, qPrintable(QString::number(scale)));
+        QVERIFY2(gap(editor->restoreDefaultsButton(), editor->okButton()) >= between, qPrintable(QString::number(scale)));
+    }
+    m_appearance->setScale(100);
 }
 
 void TestSettingsExport::theThemeEditorIsAskedFirst()

@@ -352,3 +352,8 @@ sample stands in the frame of the sample.
 
 Settings has Import... and Export... for all settings in one file, themes, own keywords and shortcuts included. An import shows at once and counts with Apply or OK. The question of Delete All
 Settings can export first.
+
+## 0.1.67 (16 December 2026)
+
+A dot marks a tab with unsaved changes, a saved file has no icon, and inactive tabs have no room for buttons they don't show. The buttons of Settings and of the Theme Editor never touch, and
+an export names the damaged themes it leaves out.

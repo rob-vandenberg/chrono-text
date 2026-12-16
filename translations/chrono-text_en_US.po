@@ -300,7 +300,7 @@ msgctxt "CSearchField|"
 msgid "Search..."
 msgstr ""
 
-#: ../src/shared/sections_window/c_sections_window.cpp:564
+#: ../src/shared/sections_window/c_sections_window.cpp:574
 msgctxt "CSectionsWindow|"
 msgid "Nothing found"
 msgstr ""
@@ -320,51 +320,52 @@ msgctxt "CSettingsButtons|"
 msgid "Cancel"
 msgstr ""
 
-#: ../src/shared/sections_window/c_settings_window.cpp:63
+#: ../src/shared/sections_window/c_settings_window.cpp:64
 msgctxt "CSettingsWindow|"
 msgid "Settings (*.json)"
 msgstr ""
 
-#: ../src/shared/sections_window/c_settings_window.cpp:63
+#: ../src/shared/sections_window/c_settings_window.cpp:64
 msgctxt "CSettingsWindow|"
 msgid "All files (*)"
 msgstr ""
 
-#: ../src/shared/sections_window/c_settings_window.cpp:70
-#: ../src/shared/sections_window/c_settings_window.cpp:258
+#: ../src/shared/sections_window/c_settings_window.cpp:71
+#: ../src/shared/sections_window/c_settings_window.cpp:267
 msgctxt "CSettingsWindow|"
 msgid "Import Settings"
 msgstr ""
 
-#: ../src/shared/sections_window/c_settings_window.cpp:73
-#: ../src/shared/sections_window/c_settings_window.cpp:248
+#: ../src/shared/sections_window/c_settings_window.cpp:74
+#: ../src/shared/sections_window/c_settings_window.cpp:249
+#: ../src/shared/sections_window/c_settings_window.cpp:257
 msgctxt "CSettingsWindow|"
 msgid "Export Settings"
 msgstr ""
 
-#: ../src/shared/sections_window/c_settings_window.cpp:200
+#: ../src/shared/sections_window/c_settings_window.cpp:201
 msgctxt "CSettingsWindow|"
 msgid "Restore defaults"
 msgstr ""
 
-#: ../src/shared/sections_window/c_settings_window.cpp:200
+#: ../src/shared/sections_window/c_settings_window.cpp:201
 msgctxt "CSettingsWindow|"
 msgid "Restore the default values on this page?"
 msgstr ""
 
-#: ../src/shared/sections_window/c_settings_window.cpp:202
-#: ../src/shared/sections_window/c_settings_window.cpp:357
+#: ../src/shared/sections_window/c_settings_window.cpp:203
+#: ../src/shared/sections_window/c_settings_window.cpp:371
 msgctxt "CSettingsWindow|"
 msgid "Restore Defaults"
 msgstr ""
 
-#: ../src/shared/sections_window/c_settings_window.cpp:240
+#: ../src/shared/sections_window/c_settings_window.cpp:241
 #, qt-format
 msgctxt "CSettingsWindow|the name of a file: program and date"
 msgid "%1 settings %2"
 msgstr ""
 
-#: ../src/shared/sections_window/c_settings_window.cpp:248
+#: ../src/shared/sections_window/c_settings_window.cpp:249
 #, qt-format
 msgctxt "CSettingsWindow|"
 msgid ""
@@ -373,7 +374,7 @@ msgid ""
 "%1"
 msgstr ""
 
-#: ../src/shared/sections_window/c_settings_window.cpp:263
+#: ../src/shared/sections_window/c_settings_window.cpp:272
 #, qt-format
 msgctxt "CSettingsWindow|"
 msgid ""
@@ -382,7 +383,7 @@ msgid ""
 "%1"
 msgstr ""
 
-#: ../src/shared/sections_window/c_settings_window.cpp:266
+#: ../src/shared/sections_window/c_settings_window.cpp:275
 #, qt-format
 msgctxt "CSettingsWindow|"
 msgid ""
@@ -391,7 +392,7 @@ msgid ""
 "%2"
 msgstr ""
 
-#: ../src/shared/sections_window/c_settings_window.cpp:269
+#: ../src/shared/sections_window/c_settings_window.cpp:278
 #, qt-format
 msgctxt "CSettingsWindow|"
 msgid ""
@@ -400,54 +401,54 @@ msgid ""
 "%3"
 msgstr ""
 
-#: ../src/shared/sections_window/c_settings_window.cpp:289
+#: ../src/shared/sections_window/c_settings_window.cpp:298
 #, qt-format
 msgctxt "CSettingsWindow|"
 msgid "Skipped settings: %1. This version of %2 doesn't know them, or their value isn't allowed."
 msgstr ""
 
-#: ../src/shared/sections_window/c_settings_window.cpp:310
+#: ../src/shared/sections_window/c_settings_window.cpp:324
 msgctxt "CSettingsWindow|"
 msgid "Unsaved changes"
 msgstr ""
 
-#: ../src/shared/sections_window/c_settings_window.cpp:310
+#: ../src/shared/sections_window/c_settings_window.cpp:324
 msgctxt "CSettingsWindow|"
 msgid "Save the changes you made in Settings?"
 msgstr ""
 
-#: ../src/shared/sections_window/c_settings_window.cpp:312
+#: ../src/shared/sections_window/c_settings_window.cpp:326
 msgctxt "CSettingsWindow|"
 msgid "Discard"
 msgstr ""
 
-#: ../src/shared/sections_window/c_settings_window.cpp:313
+#: ../src/shared/sections_window/c_settings_window.cpp:327
 msgctxt "CSettingsWindow|"
 msgid "Save"
 msgstr ""
 
-#: ../src/shared/sections_window/c_settings_window.cpp:356
+#: ../src/shared/sections_window/c_settings_window.cpp:370
 #, qt-format
 msgctxt "CSettingsWindow|"
 msgid "%1 - Settings"
 msgstr ""
 
-#: ../src/shared/sections_window/c_settings_window.cpp:358
+#: ../src/shared/sections_window/c_settings_window.cpp:372
 msgctxt "CSettingsWindow|"
 msgid "Import..."
 msgstr ""
 
-#: ../src/shared/sections_window/c_settings_window.cpp:359
+#: ../src/shared/sections_window/c_settings_window.cpp:373
 msgctxt "CSettingsWindow|"
 msgid "Export..."
 msgstr ""
 
-#: ../src/shared/sections_window/c_settings_window.cpp:360
+#: ../src/shared/sections_window/c_settings_window.cpp:374
 msgctxt "CSettingsWindow|"
 msgid "Import all settings from a file"
 msgstr ""
 
-#: ../src/shared/sections_window/c_settings_window.cpp:361
+#: ../src/shared/sections_window/c_settings_window.cpp:375
 msgctxt "CSettingsWindow|"
 msgid "Export all settings to a file"
 msgstr ""
@@ -557,17 +558,17 @@ msgctxt "Documents|"
 msgid "new %1"
 msgstr ""
 
-#: ../src/documents/document_tabs.cpp:282
+#: ../src/documents/document_tabs.cpp:318
 msgctxt "Documents|"
 msgid "Unpin"
 msgstr ""
 
-#: ../src/documents/document_tabs.cpp:283
+#: ../src/documents/document_tabs.cpp:319
 msgctxt "Documents|"
 msgid "Pin"
 msgstr ""
 
-#: ../src/documents/document_tabs.cpp:286
+#: ../src/documents/document_tabs.cpp:322
 msgctxt "Documents|"
 msgid "Close"
 msgstr ""
@@ -3470,7 +3471,7 @@ msgid "Advanced"
 msgstr ""
 
 #: ../src/settings_pages/indentation_page.cpp:67
-#: ../src/settings_pages/tabs_page.cpp:37
+#: ../src/settings_pages/tabs_page.cpp:38
 msgctxt "Settings|"
 msgid "Tabs"
 msgstr ""
@@ -3509,7 +3510,7 @@ msgstr ""
 
 #: ../src/settings_pages/indentation_page.cpp:156
 #: ../src/settings_pages/search_page.cpp:43
-#: ../src/settings_pages/tabs_page.cpp:50
+#: ../src/settings_pages/tabs_page.cpp:51
 msgctxt "Settings|"
 msgid "characters"
 msgstr ""
@@ -3969,122 +3970,122 @@ msgctxt "Settings|"
 msgid "Own format:"
 msgstr ""
 
-#: ../src/settings_pages/tabs_page.cpp:43
+#: ../src/settings_pages/tabs_page.cpp:44
 msgctxt "Settings|"
 msgid "Tab bar"
 msgstr ""
 
-#: ../src/settings_pages/tabs_page.cpp:45
+#: ../src/settings_pages/tabs_page.cpp:46
 msgctxt "Settings|"
 msgid "Hide"
 msgstr ""
 
-#: ../src/settings_pages/tabs_page.cpp:46
+#: ../src/settings_pages/tabs_page.cpp:47
 msgctxt "Settings|"
 msgid "Several rows"
 msgstr ""
 
-#: ../src/settings_pages/tabs_page.cpp:47
+#: ../src/settings_pages/tabs_page.cpp:48
 msgctxt "Settings|"
 msgid "Vertical"
 msgstr ""
 
-#: ../src/settings_pages/tabs_page.cpp:48
+#: ../src/settings_pages/tabs_page.cpp:49
 msgctxt "Settings|"
 msgid "Small tabs"
 msgstr ""
 
-#: ../src/settings_pages/tabs_page.cpp:49
+#: ../src/settings_pages/tabs_page.cpp:50
 msgctxt "Settings|"
 msgid "Lock the order"
 msgstr ""
 
-#: ../src/settings_pages/tabs_page.cpp:50
+#: ../src/settings_pages/tabs_page.cpp:51
 msgctxt "Settings|"
 msgid "Longest name, 0 is no limit:"
 msgstr ""
 
-#: ../src/settings_pages/tabs_page.cpp:53
+#: ../src/settings_pages/tabs_page.cpp:54
 msgctxt "Settings|"
 msgid "The other set of state icons"
 msgstr ""
 
-#: ../src/settings_pages/tabs_page.cpp:54
+#: ../src/settings_pages/tabs_page.cpp:55
 msgctxt "Settings|"
 msgid "The active tab"
 msgstr ""
 
-#: ../src/settings_pages/tabs_page.cpp:55
+#: ../src/settings_pages/tabs_page.cpp:56
 msgctxt "Settings|"
 msgid "Draw a colored bar on it"
 msgstr ""
 
-#: ../src/settings_pages/tabs_page.cpp:56
+#: ../src/settings_pages/tabs_page.cpp:57
 msgctxt "Settings|"
 msgid "Give the other tabs another color"
 msgstr ""
 
-#: ../src/settings_pages/tabs_page.cpp:57
+#: ../src/settings_pages/tabs_page.cpp:58
 msgctxt "Settings|"
 msgid "Buttons"
 msgstr ""
 
-#: ../src/settings_pages/tabs_page.cpp:58
+#: ../src/settings_pages/tabs_page.cpp:59
 msgctxt "Settings|"
 msgid "Close button"
 msgstr ""
 
-#: ../src/settings_pages/tabs_page.cpp:59
+#: ../src/settings_pages/tabs_page.cpp:60
 msgctxt "Settings|"
 msgid "Pin button"
 msgstr ""
 
-#: ../src/settings_pages/tabs_page.cpp:60
+#: ../src/settings_pages/tabs_page.cpp:61
 msgctxt "Settings|"
 msgid "Only the pin of pinned tabs"
 msgstr ""
 
-#: ../src/settings_pages/tabs_page.cpp:62
-msgctxt "Settings|"
-msgid "Also on inactive tabs"
-msgstr ""
-
 #: ../src/settings_pages/tabs_page.cpp:63
 msgctxt "Settings|"
-msgid "Closing"
+msgid "Show buttons on inactive tabs"
 msgstr ""
 
 #: ../src/settings_pages/tabs_page.cpp:64
 msgctxt "Settings|"
-msgid "Double click closes a tab"
+msgid "Closing"
 msgstr ""
 
 #: ../src/settings_pages/tabs_page.cpp:65
 msgctxt "Settings|"
-msgid "Closing the last tab leaves the program"
+msgid "Double click closes a tab"
 msgstr ""
 
-#: ../src/settings_pages/tabs_page.cpp:67
+#: ../src/settings_pages/tabs_page.cpp:66
 msgctxt "Settings|"
-msgid "Show a list"
+msgid "Closing the last tab leaves the program"
 msgstr ""
 
 #: ../src/settings_pages/tabs_page.cpp:68
 msgctxt "Settings|"
-msgid "Most recently used first"
+msgid "Show a list"
 msgstr ""
 
 #: ../src/settings_pages/tabs_page.cpp:69
 msgctxt "Settings|"
-msgid "Preview"
+msgid "Most recently used first"
 msgstr ""
 
 #: ../src/settings_pages/tabs_page.cpp:70
 msgctxt "Settings|"
-msgid "When pointing at a tab"
+msgid "Preview"
 msgstr ""
 
 #: ../src/settings_pages/tabs_page.cpp:71
+msgctxt "Settings|"
+msgid "When pointing at a tab"
+msgstr ""
+
+#: ../src/settings_pages/tabs_page.cpp:72
 msgctxt "Settings|"
 msgid "At the document map"
 msgstr ""
@@ -4934,7 +4935,13 @@ msgctxt "Settings|"
 msgid "Text area"
 msgstr ""
 
-#: ../src/settings_pages/themes_part.cpp:158
+#: ../src/settings_pages/themes_part.cpp:159
+#, qt-format
+msgctxt "Settings|"
+msgid "Not in the file, because their theme files are damaged: %1. All else is in it."
+msgstr ""
+
+#: ../src/settings_pages/themes_part.cpp:170
 #, qt-format
 msgctxt "Settings|"
 msgid "Your own themes that OK or Apply replaces by those in the file: %1."

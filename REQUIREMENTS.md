@@ -165,14 +165,14 @@ to 4), and the owner's decisions.
    file opens Save As, and cancelling it cancels the close. Cancel stops the whole command. After closing the
    current tab the one to its right becomes current, else the one to its left. There is always one tab: closing the
    last leaves an empty "new <n>" tab, unless Settings › Window › Tabs says that it leaves the program.
-5. Each tab shows the file name ("&" as it is) with a state icon (read-only on disk; in light mode a red floppy
-   for unsaved and a blue one for saved; in dark mode a light grey pencil for unsaved and no icon for saved, its
-   space kept so names don't shift; the icons switch at once with light and dark; Settings › Window › Tabs has another set: a green ring with a
-   check, an orange disc with "!", a grey ring with a slash), a pin button and a close
-   button. Tabs can be dragged to another place. The current tab carries a coloured bar on top and has its own background (dark
+5. Each tab shows the file name ("&" as it is), a pin button and a close button. With unsaved changes a round dot stands left of the name: #5050FF, 11 pixels across at
+   100%, the same on every tab and in light and dark (the owner, 16 December 2026). Without them there is no icon and no empty place for one; the tab gets wider when the dot comes
+   and narrower when it goes. A file that is read-only on disk or can't be reached has an icon; with unsaved changes the dot stands in its place. Settings › Window › Tabs
+   has a set of icons instead: a green ring with a check, an orange disc with "!" (which goes before read-only), a grey ring with a slash. Tabs can be dragged to another place. The current tab carries a coloured bar on top and has its own background (dark
    #33363A, light #FFFFFF, where the others are #EFF0F1); the others are
-   dimmer. Only the active tab and the one under the mouse show their buttons, and a pinned tab always its pin; the
-   room of the buttons stays, so that no tab moves (the owner, 15 December 2026). Settings › Window › Tabs changes this.
+   dimmer. Only the active tab shows its buttons, and a pinned tab always its pin; what doesn't show takes no room, and the name stands in the center
+   of what is left (the owner, 16 December 2026). Settings › Window › Tabs changes this. The second click of a double click on an inactive tab is never one on a button that
+   came under the mouse with the first.
 6. With the default settings of Settings › Files › Startup, Exit does not ask (decision 12): the open tabs are kept, unsaved changes included, and the next start shows them
    again in the same order, with the same current tab and pins, and new files keep their "new <n>" names. Every tab,
    also one that isn't shown at the start, comes back exactly as it was left: the same part in view, up and down and
@@ -340,7 +340,7 @@ to 4), and the owner's decisions.
    desktop's own order. Every change takes effect at once. Apply is greyed while nothing differs from what was saved. Cancel, Esc and the close button
    ask "Save the changes you made in Settings?" (Discard, Save, Cancel) when something was not saved; Discard puts
    everything back. Restore Defaults asks first and changes only the active section. Enter never presses OK. The window scales with the UI
-   scaling; it is at least 760 px wide and as high as General needs without a scroll bar.
+   scaling; it is at least 760 px wide and as high as General needs without a scroll bar. The buttons under the page always have the same room between them, at every scaling; the window is never narrower than they need.
 4. Settings › Preferences... (after Language, Ctrl+,) opens the window, or brings the open one to the front, also when it is
    minimized. Leaving the program asks about unsaved changes in it first. The window always stays above the main window, which stays
    usable, and not above other programs; it can be minimized and maximized (the owner, 15 December 2026). Of it, Find and the questions, what
@@ -501,7 +501,7 @@ to 4), and the owner's decisions.
 13. Window, between Editing and Files, with the sub-sections Tabs, and Toolbar and menus; Window itself has no page. The rules of
    item 7 hold here too, and a change works at once, also on the open tabs.
    1. Tabs. The active tab: a colored bar on it (on); another color for the other tabs (on); off, all tabs look as the active one.
-      Buttons: the close button (on), the pin button (on), both also on inactive tabs (off). A button that is off takes no room.
+      Buttons: the close button (on), the pin button (on), Show buttons on inactive tabs (off). A button that is off takes no room.
       Closing: a double click closes a tab (off), when both clicks were on that tab; closing the last tab leaves the program (off). Both ask
       about unsaved text as Close does. The program is left after every command to close that leaves no tab, also when the only tab
       was an empty new one; Cancel stays. It is not left when an opened file takes the place of the empty tab, or after No to "Keep non
@@ -559,7 +559,7 @@ to 4), and the owner's decisions.
    1. Export writes one JSON file with every setting as the window shows it now, saved or not: those of every section, the keyboard shortcuts, the custom texts, own keywords
       and extensions, what the Find window and the Column Editor remember of their choices, the values for all styles, the changes to the shipped themes and the
       user's own themes. Not in it: open tabs and their texts, recent files, the last searches, the places of windows and the folders used last. The proposed
-      name is "Chrono Text settings" with the date. The file window asks before it replaces a file; a write that fails gives a message and leaves the old file whole.
+      name is "Chrono Text settings" with the date. The file window asks before it replaces a file; a write that fails gives a message and leaves the old file whole. A theme file that is damaged is left out, and a message names it.
    2. Import is a change as any other in this window: everything shows at once, Apply or OK keeps it, Cancel with Discard puts everything back, the themes too. It replaces
       everything that Export writes; what the file doesn't have becomes the default. Own themes that the file doesn't have stay; a message names the own themes that
       Apply or OK replaces.

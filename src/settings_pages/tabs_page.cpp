@@ -24,9 +24,10 @@
 #include <QVBoxLayout>
 
 // --- Version ------------------------------------------------------------
-// tabs_page.cpp 0.1.66
+// tabs_page.cpp 0.1.67
 
 // --- Version history ----------------------------------------------------
+// v0.1.67: The name of "Show buttons on inactive tabs"
 // v0.1.66: Import and Export
 // v0.1.57: The other set of state icons
 // v0.1.54: Initial release
@@ -59,7 +60,7 @@ TabsPage::TabsPage(DocumentTabs &tabs, QSettings &settings)
     m_pinButton = tick(buttons, QT_TRANSLATE_NOOP("Settings", "Pin button"));
     m_onlyPinned = tick(buttons, QT_TRANSLATE_NOOP("Settings", "Only the pin of pinned tabs"), false, Place::Indented);
     setUsable(m_onlyPinned, false);  // until the tabs have a menu that can pin
-    m_otherButtons = tick(buttons, QT_TRANSLATE_NOOP("Settings", "Also on inactive tabs"));
+    m_otherButtons = tick(buttons, QT_TRANSLATE_NOOP("Settings", "Show buttons on inactive tabs"));
     QVBoxLayout *closing = group(QT_TRANSLATE_NOOP("Settings", "Closing"));
     m_doubleClick = tick(closing, QT_TRANSLATE_NOOP("Settings", "Double click closes a tab"));
     m_lastTab = tick(closing, QT_TRANSLATE_NOOP("Settings", "Closing the last tab leaves the program"));

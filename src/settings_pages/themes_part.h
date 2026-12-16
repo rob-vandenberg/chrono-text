@@ -29,9 +29,10 @@
 
 
 // --- Version ------------------------------------------------------------
-// themes_part.h 0.1.66
+// themes_part.h 0.1.67
 
 // --- Version history ----------------------------------------------------
+// v0.1.67: Names the damaged themes that an export leaves out
 // v0.1.66: Initial release
 
 namespace chrono_text {
@@ -51,6 +52,7 @@ public:
     void revert() override;
     void write(QSettings &settings) const override;
     void load(const QSettings &settings) override;
+    QString exportNote() const override;
     QString importNote() const override;
 
 private:

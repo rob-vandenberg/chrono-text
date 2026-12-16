@@ -29,9 +29,10 @@ class CSettingsPart;
 class QPushButton;
 
 // --- Version ------------------------------------------------------------
-// c_settings_window.h 0.1.66
+// c_settings_window.h 0.1.67
 
 // --- Version history ----------------------------------------------------
+// v0.1.67: A message after an export names what it left out
 // v0.1.66: Import and Export
 // v0.1.63: The three buttons are those of CSettingsButtons
 // v0.1.58: The window stays open when a section could not save
@@ -104,6 +105,7 @@ private:
     QString lastFolder() const;
     void keepFolder(const QString &path);
     void tell(const QString &title, const QString &text);
+    void note(const QString &title, const QStringList &notes);
     // Every page, and every part without one.
     std::vector<CSettingsPart *> all() const;
 

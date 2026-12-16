@@ -29,6 +29,7 @@
 
 class CSearchField;
 class QBoxLayout;
+class QSpacerItem;
 class QGridLayout;
 class QLabel;
 class QListWidget;
@@ -37,9 +38,10 @@ class QSettings;
 class QStackedWidget;
 
 // --- Version ------------------------------------------------------------
-// c_sections_window.h 0.1.62
+// c_sections_window.h 0.1.67
 
 // --- Version history ----------------------------------------------------
+// v0.1.67: The buttons under the page always have room between them
 // v0.1.62: A row above the page, right of the search field, in place of the one above it; a window can say itself what its search finds
 // v0.1.60: A place above the search field; a search of the names only
 // v0.1.57: The list has room for its scroll bar
@@ -106,7 +108,7 @@ signals:
     void currentSectionChanged(int section);
 
 protected:
-    // The smallest content on the screen at the scaling in use; never larger than the screen has room for.
+    // The smallest content on the screen at the scaling in use, as wide as the buttons need; never higher than the screen has room for.
     virtual QSize smallestContent() const;
     // Searches again when what can be found has changed; the open section stays when it still has the words.
     void queueSearch();
@@ -115,6 +117,7 @@ protected:
     // Whether the words searched for are in the name of the section itself.
     bool hasNameWith(int section, const QString &words) const;
     void showEvent(QShowEvent *event) override;
+    bool event(QEvent *event) override;
     bool eventFilter(QObject *watched, QEvent *event) override;
     // Tab: the search field, the list, the fields of the open page as they stand on the screen, and the buttons.
     bool focusNextPrevChild(bool next) override;
@@ -129,7 +132,10 @@ private:
 
     void fitScale();
     void fitSmallest();
-    void fitTo(QSize content);
+    // The smallest size is the content, but never narrower than `least`.
+    void fitTo(QSize content, int least);
+    // What the rows of buttons need, with the room between them; narrower than this they would touch, whatever the screen.
+    int leastWidth() const;
     // Whether the list shows the section: always without a search.
     bool isShown(int section) const;
     void search();
@@ -153,6 +159,8 @@ private:
     QBoxLayout *m_listButtons;
     QBoxLayout *m_pageButtons;
     QBoxLayout *m_rightButtons;
+    QBoxLayout *m_underPage;  // the last two rows and the room between them
+    QSpacerItem *m_betweenRows;
     QGridLayout *m_layout;
     QWidget *m_pageArea;
     QWidget *m_above = nullptr;  // null until abovePage()

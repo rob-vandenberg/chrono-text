@@ -54,9 +54,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_settings_of_window.cpp 0.1.60
+// test_settings_of_window.cpp 0.1.67
 
 // --- Version history ----------------------------------------------------
+// v0.1.67: Inactive tabs without room for buttons
 // v0.1.60: The page Edit theme is gone
 // v0.1.57: The sub-sections Styles and File types; the new grey settings
 // v0.1.55: The section Files
@@ -98,14 +99,15 @@ private slots:
     void whatComesLaterIsGrey();
     void onlyTheActiveTabHasItsButtons();
     void aPinnedTabKeepsItsPin();
-    void pointingAtATabShowsItsButtons();
-    void noTabMovesWhenAnotherBecomesActive();
+    void anInactiveTabHasNoRoomForButtons();
+    void theTitleStandsInTheCenter();
     void theButtonsCanBeSwitchedOff();
     void theButtonsOnEveryTab();
     void theBarAndTheColorOfTheOthers();
     void aDoubleClickCloses();
     void aDoubleClickAsksAboutUnsavedText();
     void aDoubleClickNeedsBothClicksOnTheTab();
+    void theSecondClickIsNotOneOnAButton();
     void closingTheLastTabLeaves_data();
     void closingTheLastTabLeaves();
     void cancelStaysInTheProgram();
@@ -236,7 +238,7 @@ void TestSettingsOfWindow::whatComesLaterIsGrey()
                 works << box->text() + (box->isChecked() ? " on" : " off");
         }
     }
-    QCOMPARE(works, QStringList({"The other set of state icons off", "Draw a colored bar on it on", "Give the other tabs another color on", "Close button on", "Pin button on", "Also on inactive tabs off",
+    QCOMPARE(works, QStringList({"The other set of state icons off", "Draw a colored bar on it on", "Give the other tabs another color on", "Close button on", "Pin button on", "Show buttons on inactive tabs off",
                                  "Double click closes a tab off", "Closing the last tab leaves the program off", "Show the status bar on", "Text type on",
                                  "Length on", "Position on", "Line endings on", "Encoding on", "Edit mode on", "Only the file name off"}));
 }
@@ -259,46 +261,71 @@ void TestSettingsOfWindow::aPinnedTabKeepsItsPin()
     QVERIFY(!has(1, "close"));
 }
 
-void TestSettingsOfWindow::pointingAtATabShowsItsButtons()
+void TestSettingsOfWindow::anInactiveTabHasNoRoomForButtons()
 {
     newTabs(3);
+    const auto width = [this](int tab) { return bar()->tabRect(tab).width(); };
+    const int active = width(2);
+    const int inactive = width(0);
+    const int oneButton = button(2, "pin")->sizeHint().width();
+    QVERIFY(active >= inactive + 2 * oneButton);
     pointAt(0);
-    QVERIFY(has(0, "close") && has(0, "pin") && !has(1, "close"));
-    pointAt(1);
-    QVERIFY(!has(0, "close") && has(1, "close"));
-    button(1, "close")->click();  // with one click
-    QCOMPARE(tabs()->count(), 2);
-    pointAt(-1);
-    QVERIFY(!has(0, "close"));
+    QVERIFY(!has(0, "close") && !has(0, "pin"));
+    QCOMPARE(width(0), inactive);
+    bar()->setCurrentIndex(0);
+    QCOMPARE(width(0), active);
+    QCOMPARE(width(2), inactive);
+    button(0, "pin")->click();
+    bar()->setCurrentIndex(1);
+    QVERIFY(width(0) >= inactive + oneButton && width(0) < active);  // the pin only
+    tabsPage()->otherButtonsBox()->setChecked(true);
+    QCOMPARE(QList<int>({width(0), width(1), width(2)}), QList<int>({active, active, active}));
 }
 
-void TestSettingsOfWindow::noTabMovesWhenAnotherBecomesActive()
+void TestSettingsOfWindow::theTitleStandsInTheCenter()
 {
-    newTabs(3);
-    const QList<QRect> before{bar()->tabRect(0), bar()->tabRect(1), bar()->tabRect(2)};
-    bar()->setCurrentIndex(0);
-    pointAt(1);
-    QCoreApplication::processEvents();
-    QCOMPARE(QList<QRect>({bar()->tabRect(0), bar()->tabRect(1), bar()->tabRect(2)}), before);
+    newTabs(2);
+    for (const int scale : {100, 150, 200}) {
+        chrono_text::setProgramScale(scale);
+        QCoreApplication::processEvents();
+        const QImage image = bar()->grab().toImage();
+        const QRect tab = bar()->tabRect(0).adjusted(3, 3, -3, -3);  // without its border
+        const QColor background = image.pixelColor(tab.topLeft());
+        int first = tab.right();
+        int last = tab.left();
+        for (int x = tab.left(); x <= tab.right(); ++x) {
+            for (int y = tab.top(); y <= tab.bottom(); ++y) {
+                if (std::abs(image.pixelColor(x, y).lightness() - background.lightness()) > 60) {
+                    first = std::min(first, x);
+                    last = std::max(last, x);
+                }
+            }
+        }
+        QVERIFY(first < last);
+        const int left = first - tab.left();
+        const int right = tab.right() - last;
+        QVERIFY2(std::abs(left - right) <= 2 * scale / 100, qPrintable(QString("%1%: %2 and %3").arg(scale).arg(left).arg(right)));
+    }
+    chrono_text::setProgramScale(100);
 }
 
 void TestSettingsOfWindow::theButtonsCanBeSwitchedOff()
 {
     newTabs(2);
     TabsPage *page = tabsPage();
-    const int both = bar()->tabRect(0).width();
+    const int both = bar()->tabRect(1).width();
     page->pinButtonBox()->setChecked(false);
     QVERIFY(!has(1, "pin") && has(1, "close"));
-    const int one = bar()->tabRect(0).width();
+    const int one = bar()->tabRect(1).width();
     QVERIFY(one < both);
     page->closeButtonBox()->setChecked(false);
     QVERIFY(!has(1, "pin") && !has(1, "close"));
-    QVERIFY(bar()->tabRect(0).width() < one);
+    QVERIFY(bar()->tabRect(1).width() < one);
     QVERIFY(!page->otherButtonsBox()->isEnabled());
     page->pinButtonBox()->setChecked(true);
     page->closeButtonBox()->setChecked(true);
     QVERIFY(page->otherButtonsBox()->isEnabled());
-    QCOMPARE(bar()->tabRect(0).width(), both);
+    QCOMPARE(bar()->tabRect(1).width(), both);
 }
 
 void TestSettingsOfWindow::theButtonsOnEveryTab()
@@ -363,6 +390,37 @@ void TestSettingsOfWindow::aDoubleClickNeedsBothClicksOnTheTab()
     QCOMPARE(tabs()->count(), 2);
     QTest::mouseDClick(bar(), Qt::LeftButton, {}, place);
     QCOMPARE(tabs()->count(), 2);
+}
+
+void TestSettingsOfWindow::theSecondClickIsNotOneOnAButton()
+{
+    newTabs(3);
+    // The first click makes the tab the active one: its close button comes under the mouse, which stands still.
+    const auto twice = [this](int tab) {
+        const QPointF place = bar()->mapToGlobal(QPointF(bar()->tabRect(tab).center()));
+        const auto send = [place](QWidget *to, QEvent::Type type, quint64 time) {
+            QMouseEvent event(type, to->mapFromGlobal(place), place, Qt::LeftButton, type == QEvent::MouseButtonRelease ? Qt::NoButton : Qt::LeftButton, {});
+            event.setTimestamp(time);
+            QApplication::sendEvent(to, &event);
+        };
+        constexpr quint64 now = 1'000'000;
+        send(bar(), QEvent::MouseButtonPress, now);
+        send(bar(), QEvent::MouseButtonRelease, now + 50);
+        QCOMPARE(bar()->currentIndex(), tab);
+        QToolButton *close = button(tab, "close");
+        send(close, QEvent::MouseButtonDblClick, now + 150);
+        send(close, QEvent::MouseButtonRelease, now + 200);
+        QCoreApplication::processEvents();
+    };
+    twice(1);
+    QCOMPARE(tabs()->count(), 3);
+    tabsPage()->doubleClickBox()->setChecked(true);
+    const Document *gone = tabs()->documents()[0];
+    twice(0);
+    QCOMPARE(tabs()->count(), 2);
+    QVERIFY(tabs()->documents()[0] != gone);
+    button(bar()->currentIndex(), "close")->click();  // one click of its own does
+    QCOMPARE(tabs()->count(), 1);
 }
 
 void TestSettingsOfWindow::closingTheLastTabLeaves_data()

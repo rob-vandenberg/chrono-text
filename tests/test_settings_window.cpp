@@ -18,6 +18,7 @@
 #include "application_setup.h"
 #include "c_message_box.h"
 #include "settings/program_scale.h"
+#include "settings/scaled_style.h"
 #include "shared/sections_window/c_settings_section.h"
 #include "shared/sections_window/c_settings_window.h"
 
@@ -27,6 +28,7 @@
 #include <QListWidget>
 #include <QPushButton>
 #include <QSettings>
+#include <QStyleFactory>
 #include <QSpinBox>
 #include <QTemporaryDir>
 #include <QTimer>
@@ -38,9 +40,10 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// test_settings_window.cpp 0.1.53
+// test_settings_window.cpp 0.1.67
 
 // --- Version history ----------------------------------------------------
+// v0.1.67: The style of the program, whose buttons follow the scaling
 // v0.1.53: The window is a dialog with the buttons of a window
 // v0.0.29: The window follows the UI scaling
 // v0.0.28: Initial release
@@ -368,12 +371,13 @@ void TestSettingsWindow::theSizeIsRemembered()
 
 void TestSettingsWindow::theWindowGrowsAndShrinksWithTheScaling()
 {
+    QApplication::setStyle(new chrono_text::ScaledStyle(QStyleFactory::create("Fusion")));  // as the program does
+    QCoreApplication::processEvents();
     const QSize full = m_window->size();
     for (const int percent : {50, 75, 100}) {
         chrono_text::setProgramScale(percent);
-        QCoreApplication::processEvents();
-        QVERIFY(std::abs(m_window->width() - full.width() * percent / 100) <= 1);
-        QVERIFY(std::abs(m_window->height() - full.height() * percent / 100) <= 1);
+        QTRY_VERIFY(std::abs(m_window->width() - full.width() * percent / 100) <= 1);
+        QTRY_VERIFY(std::abs(m_window->height() - full.height() * percent / 100) <= 1);
     }
 }
 

@@ -313,7 +313,7 @@
 <context>
     <name>CSectionsWindow</name>
     <message>
-        <location filename="../src/shared/sections_window/c_sections_window.cpp" line="+564"/>
+        <location filename="../src/shared/sections_window/c_sections_window.cpp" line="+574"/>
         <source>Nothing found</source>
         <translation type="unfinished"></translation>
     </message>
@@ -339,7 +339,7 @@
 <context>
     <name>CSettingsWindow</name>
     <message>
-        <location filename="../src/shared/sections_window/c_settings_window.cpp" line="+63"/>
+        <location filename="../src/shared/sections_window/c_settings_window.cpp" line="+64"/>
         <source>Settings (*.json)</source>
         <translation type="unfinished"></translation>
     </message>
@@ -350,18 +350,19 @@
     </message>
     <message>
         <location line="+7"/>
-        <location line="+188"/>
+        <location line="+196"/>
         <source>Import Settings</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-185"/>
+        <location line="-193"/>
         <location line="+175"/>
+        <location line="+8"/>
         <source>Export Settings</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-48"/>
+        <location line="-56"/>
         <source>Restore defaults</source>
         <translation type="unfinished"></translation>
     </message>
@@ -372,12 +373,12 @@
     </message>
     <message>
         <location line="+2"/>
-        <location line="+155"/>
+        <location line="+168"/>
         <source>Restore Defaults</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-117"/>
+        <location line="-130"/>
         <source>%1 settings %2</source>
         <comment>the name of a file: program and date</comment>
         <translation type="unfinished"></translation>
@@ -390,7 +391,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+15"/>
+        <location line="+23"/>
         <source>The file can&apos;t be read. Nothing was changed.
 
 %1</source>
@@ -416,7 +417,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+21"/>
+        <location line="+26"/>
         <source>Unsaved changes</source>
         <translation type="unfinished"></translation>
     </message>
@@ -573,7 +574,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/documents/document_tabs.cpp" line="+282"/>
+        <location filename="../src/documents/document_tabs.cpp" line="+318"/>
         <source>Unpin</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3622,7 +3623,7 @@
     </message>
     <message>
         <location line="+2"/>
-        <location filename="../src/settings_pages/tabs_page.cpp" line="+37"/>
+        <location filename="../src/settings_pages/tabs_page.cpp" line="+38"/>
         <source>Tabs</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4195,7 +4196,7 @@
     </message>
     <message>
         <location line="+2"/>
-        <source>Also on inactive tabs</source>
+        <source>Show buttons on inactive tabs</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -5083,7 +5084,12 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/settings_pages/themes_part.cpp" line="+158"/>
+        <location filename="../src/settings_pages/themes_part.cpp" line="+159"/>
+        <source>Not in the file, because their theme files are damaged: %1. All else is in it.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+11"/>
         <source>Your own themes that OK or Apply replaces by those in the file: %1.</source>
         <translation type="unfinished"></translation>
     </message>

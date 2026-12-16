@@ -27,9 +27,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_documents.cpp 0.1.57
+// test_documents.cpp 0.1.67
 
 // --- Version history ----------------------------------------------------
+// v0.1.67: The dot for pending changes
 // v0.1.57: The file types of the dialogs
 // v0.0.27: The tab icons follow light and dark
 // v0.0.17: An opened file replaces a lone unchanged new tab
@@ -107,7 +108,7 @@ private slots:
     void theCloseMultipleCommandsCloseTheirTabs();
     void theTitleShowsThePathAndTheUnsavedMark();
     void aTabShowsAnAmpersandAsItIs();
-    void theTabIconsFollowLightAndDark();
+    void aDotMarksUnsavedChanges();
     void exitAsksAndCancelKeepsTheWindow();
     void theRecentListHoldsClosedFilesNewestFirst();
     void theRecentListKeepsTenAndSurvivesARestart();
@@ -467,43 +468,41 @@ void TestDocuments::aTabShowsAnAmpersandAsItIs()
     QCOMPARE(tabs()->tabBar()->tabText(0), QString("a&&b.txt"));  // "&&" draws one "&", never a mnemonic
 }
 
-void TestDocuments::theTabIconsFollowLightAndDark()
+void TestDocuments::aDotMarksUnsavedChanges()
 {
-    const auto image = [](const QIcon &icon) { return icon.pixmap(16, 16).toImage(); };
-    const auto drawsNothing = [](const QImage &picture) {
-        for (int y = 0; y < picture.height(); ++y)
-            for (int x = 0; x < picture.width(); ++x)
-                if (qAlpha(picture.pixel(x, y)) != 0)
-                    return false;
-        return true;
-    };
-    writeFile(path("saved.txt"), "x");
+    for (const char *name : {"saved.txt", "locked.txt"})
+        writeFile(path(name), "x");
     files()->openPath(path("saved.txt"));
-    Document *unsaved = files()->newFile();
-    type(unsaved, "y");
-    QTabBar *bar = tabs()->tabBar();
+    files()->openPath(path("locked.txt"));
+    Document *saved = tabs()->documents()[0];
+    Document *locked = tabs()->documents()[1];
+    const QTabBar *bar = tabs()->tabBar();
+    const auto dot = [bar](int tab) { return bar->tabButton(tab, QTabBar::LeftSide); };
     const QPalette before = QApplication::palette();
-    QPalette light = before;
-    light.setColor(QPalette::Window, QColor(0xf0, 0xf0, 0xf0));
-    QApplication::setPalette(light);
-    QCoreApplication::processEvents();  // Qt tells the widgets through the event loop
-    // Light: the blue floppy for saved, the red one for unsaved.
-    QCOMPARE(image(bar->tabIcon(0)), image(QIcon(":/art/icons-light/tab-saved.svg")));
-    QCOMPARE(image(bar->tabIcon(1)), image(QIcon(":/art/icons-light/tab-unsaved.svg")));
-    QPalette dark = light;
-    dark.setColor(QPalette::Window, QColor(0x2b, 0x2b, 0x2b));
-    QApplication::setPalette(dark);
-    QCoreApplication::processEvents();
-    // Dark, at once: no picture for saved, but the icon keeps its space; the pencil for unsaved.
-    QVERIFY(!bar->tabIcon(0).isNull());
-    QVERIFY(drawsNothing(image(bar->tabIcon(0))));
-    QCOMPARE(image(bar->tabIcon(1)), image(QIcon(":/art/icons-dark/tab-unsaved.svg")));
-    QVERIFY(!drawsNothing(image(bar->tabIcon(1))));
-    QApplication::setPalette(light);
-    QCoreApplication::processEvents();  // Qt tells the widgets through the event loop
-    QCOMPARE(image(bar->tabIcon(0)), image(QIcon(":/art/icons-light/tab-saved.svg")));
+    for (const int window : {0xf0, 0x2b}) {
+        QPalette palette = before;
+        palette.setColor(QPalette::Window, QColor(window, window, window));
+        QApplication::setPalette(palette);
+        QCoreApplication::processEvents();  // Qt tells the widgets through the event loop
+        QVERIFY(dot(0) == nullptr && bar->tabIcon(0).isNull());
+        const int without = bar->tabRect(0).width();
+        type(saved, "y");
+        QCOMPARE(dot(0)->size(), QSize(11, 11));
+        QVERIFY(bar->tabRect(0).width() >= without + 11);
+        // On a tab that is not the current one, also without the color that lies over those.
+        QCOMPARE(bar->currentIndex(), 1);
+        QCOMPARE(tabs()->tabBar()->grab().toImage().pixelColor(dot(0)->geometry().center()), QColor(0x50, 0x50, 0xFF));
+        saved->textArea()->send(SCI_UNDO);
+        QVERIFY(dot(0) == nullptr);
+        QCOMPARE(bar->tabRect(0).width(), without);
+    }
     QApplication::setPalette(before);
     QCoreApplication::processEvents();
+    // A file that can't be written has its own icon, and the dot goes before it.
+    QVERIFY(QFile::setPermissions(path("locked.txt"), QFile::ReadOwner));
+    type(locked, "y");
+    QVERIFY(dot(1) != nullptr && bar->tabIcon(1).isNull());
+    locked->textArea()->send(SCI_UNDO);
 }
 
 void TestDocuments::exitAsksAndCancelKeepsTheWindow()

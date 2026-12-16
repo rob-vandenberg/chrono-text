@@ -31,9 +31,10 @@
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// themes_part.cpp 0.1.66
+// themes_part.cpp 0.1.67
 
 // --- Version history ----------------------------------------------------
+// v0.1.67: Names the damaged themes that an export leaves out
 // v0.1.66: Initial release
 
 namespace chrono_text {
@@ -145,6 +146,17 @@ void ThemesPart::revert()
     for (const auto &[name, text] : std::exchange(m_imported, {}))
         m_styler.forgetChanges(name);
     m_styler.readThemesAgain();
+}
+
+QString ThemesPart::exportNote() const
+{
+    QStringList damaged;
+    for (const QString &name : m_styler.themeNames()) {
+        if (!m_imported.contains(name) && QFileInfo::exists(text_themes::ownFile(name)) && !ownText(name))
+            damaged += text_themes::shownName(name);
+    }
+    return damaged.isEmpty() ? QString()
+                             : QCoreApplication::translate("Settings", "Not in the file, because their theme files are damaged: %1. All else is in it.").arg(damaged.join(QStringLiteral(", ")));
 }
 
 QString ThemesPart::importNote() const

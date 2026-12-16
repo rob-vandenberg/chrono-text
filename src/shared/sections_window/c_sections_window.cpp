@@ -39,9 +39,10 @@
 #include <numeric>
 
 // --- Version ------------------------------------------------------------
-// c_sections_window.cpp 0.1.62
+// c_sections_window.cpp 0.1.67
 
 // --- Version history ----------------------------------------------------
+// v0.1.67: The buttons under the page always have room between them
 // v0.1.62: A row above the page, right of the search field, in place of the one above it; a window can say itself what its search finds
 // v0.1.60: A place above the search field; a search of the names only
 // v0.1.59: A section with sub-sections is never selected in the list
@@ -151,6 +152,8 @@ CSectionsWindow::CSectionsWindow(QSettings *settings, const QString &placeKey, Q
     , m_listButtons(buttonRow())
     , m_pageButtons(buttonRow())
     , m_rightButtons(buttonRow())
+    , m_underPage(buttonRow())
+    , m_betweenRows(new QSpacerItem(0, 0, QSizePolicy::MinimumExpanding, QSizePolicy::Minimum))
     , m_layout(new QGridLayout(this))
     , m_pageArea(new QWidget(this))
     , m_smallest(smallestSize)
@@ -169,11 +172,10 @@ CSectionsWindow::CSectionsWindow(QSettings *settings, const QString &placeKey, Q
     column->addWidget(m_pages, 1);
     placePage();
     layout->addLayout(m_listButtons, ButtonsRow, 0);
-    auto *underPage = new QHBoxLayout;
-    underPage->addLayout(m_pageButtons);
-    underPage->addStretch(1);
-    underPage->addLayout(m_rightButtons);
-    layout->addLayout(underPage, ButtonsRow, 1);
+    m_underPage->addLayout(m_pageButtons);
+    m_underPage->addSpacerItem(m_betweenRows);
+    m_underPage->addLayout(m_rightButtons);
+    layout->addLayout(m_underPage, ButtonsRow, 1);
     layout->setColumnStretch(1, 1);
     layout->setRowStretch(SectionsRow, 1);
     CWindowLook::whenScaled(this, [this, layout] {
@@ -185,6 +187,8 @@ CSectionsWindow::CSectionsWindow(QSettings *settings, const QString &placeKey, Q
             layout->setRowMinimumHeight(SearchGap, CWindowLook::scaledSize(underSearch));
         for (QBoxLayout *row : {m_listButtons, m_pageButtons, m_rightButtons})
             row->setSpacing(CWindowLook::scaledSize(betweenButtons));
+        m_betweenRows->changeSize(CWindowLook::scaledSize(betweenButtons), 0, QSizePolicy::MinimumExpanding, QSizePolicy::Minimum);
+        m_underPage->invalidate();
         fitList();
         fitScale();
     });
@@ -339,6 +343,14 @@ QListWidget *CSectionsWindow::sectionList() const
     return m_list;
 }
 
+bool CSectionsWindow::event(QEvent *event)
+{
+    // The buttons measured themselves again (a change of scale or of language): the smallest width follows them.
+    if (event->type() == QEvent::LayoutRequest)
+        QMetaObject::invokeMethod(this, &CSectionsWindow::fitSmallest, Qt::QueuedConnection);
+    return QWidget::event(event);
+}
+
 bool CSectionsWindow::eventFilter(QObject *watched, QEvent *event)
 {
     // The list got the font of a new scale: its names are measured again.
@@ -368,7 +380,13 @@ bool CSectionsWindow::eventFilter(QObject *watched, QEvent *event)
 
 QSize CSectionsWindow::smallestContent() const
 {
-    return m_smallest * scaleFactor();
+    return (m_smallest * scaleFactor()).expandedTo(QSize(leastWidth(), 0));
+}
+
+int CSectionsWindow::leastWidth() const
+{
+    const int list = std::max(m_list->minimumWidth(), m_listButtons->minimumSize().width());
+    return 2 * CWindowLook::scaledSize(edge) + list + CWindowLook::scaledSize(besideList) + m_underPage->minimumSize().width();
 }
 
 void CSectionsWindow::enableSearch(const Finds &finds)
@@ -588,7 +606,7 @@ void CSectionsWindow::showMarks(bool scrollToFirst)
 
 void CSectionsWindow::showEvent(QShowEvent *event)
 {
-    setMinimumSize(smallestContent().boundedTo(screen()->availableGeometry().size()));
+    setMinimumSize(smallestContent().boundedTo(screen()->availableGeometry().size()).expandedTo(QSize(leastWidth(), 0)));
     QWidget::showEvent(event);
 }
 
@@ -604,22 +622,22 @@ void CSectionsWindow::fitScale()
         m_shownSize = size();
     }
     m_factor = factor;
-    // Without the smallest size of before: the pages have not measured themselves at the new scale yet. They tell the
-    // window when they have (eventFilter), and their smallest size is set then.
-    fitTo(CSectionsWindow::smallestContent());
+    // Without the smallest size of before: the pages and the buttons have not measured themselves at the new scale yet. They
+    // tell the window when they have (eventFilter, event), and their smallest size is set then.
+    fitTo(m_smallest * factor, 0);
 }
 
 void CSectionsWindow::fitSmallest()
 {
-    fitTo(smallestContent());
+    fitTo(smallestContent(), leastWidth());
 }
 
-void CSectionsWindow::fitTo(QSize content)
+void CSectionsWindow::fitTo(QSize content, int least)
 {
     if (!isVisible())
         return;
     const QSize room = screen()->availableGeometry().size() - (frameGeometry().size() - size());
-    const QSize smallest = content.boundedTo(room);
+    const QSize smallest = content.boundedTo(room).expandedTo(QSize(least, 0));
     // Not when the user has resized it since the last change of scale, and a maximized window stays maximized.
     const bool asScaled = size() == m_shownSize && !isMaximized();
     setMinimumSize(smallest);

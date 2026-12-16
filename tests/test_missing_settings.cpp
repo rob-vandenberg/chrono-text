@@ -77,9 +77,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_missing_settings.cpp 0.1.60
+// test_missing_settings.cpp 0.1.67
 
 // --- Version history ----------------------------------------------------
+// v0.1.67: The first set of state icons has the dot
 // v0.1.60: The page Edit theme is gone
 // v0.1.57: Initial release
 
@@ -286,7 +287,9 @@ void TestMissingSettings::otherStateIcons()
         all << icon();
         return all;
     };
-    QList<QImage> all = icons();
+    for (const QImage &image : icons())
+        QVERIFY(image.isNull());  // the first set has the dot and no more
+    QList<QImage> all;
     page<TabsPage>()->otherIconsBox()->setChecked(true);
     all += icons();
     m_appearance->setTheme(Theme::Dark);

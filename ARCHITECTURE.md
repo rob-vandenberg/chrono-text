@@ -236,3 +236,7 @@ C++20, Qt 6 Widgets, built with CMake.
 81. `CSettingsFile` reads and writes the file: JSON with the program's name, its version and the settings by their key.
 82. `ThemesPart` (`src/settings_pages/`) holds the themes of an import until the window saves; `TextStyler::showChanged()` shows them meanwhile, and `TextStyler::themeNames()` also names those
     without a file. `KeptPart` is the same for settings that only a window remembers. Parts load before the pages and are put back after them, because the page Theme chooses from the themes.
+83. `PendingChangesDot` (`src/documents/`) is the widget at the left of a tab with unsaved changes: the bar paints its color over the tabs that are not current, and a widget stays above it.
+    `DocumentTabBar::placeTabs()` measures every tab again after its dot or buttons changed. The first click of a double click brings the buttons of a tab under the mouse;
+    `DocumentTabBar::isSecondClick()` tells `DocumentTabs` that the second one belongs to the tab.
+84. `CSectionsWindow::leastWidth()` is what the two rows of buttons need with the room between them; no smallest size goes below it, not for a small screen either.

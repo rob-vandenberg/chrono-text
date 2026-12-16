@@ -27,9 +27,10 @@
 class QStackedWidget;
 
 // --- Version ------------------------------------------------------------
-// document_tabs.h 0.1.54
+// document_tabs.h 0.1.67
 
 // --- Version history ----------------------------------------------------
+// v0.1.67: The dot for pending changes; only the active tab has room for its buttons
 // v0.1.54: The settings of the tabs
 // v0.0.40: The border around the text
 // v0.0.27: The icons follow light and dark at once
@@ -84,11 +85,14 @@ signals:
 protected:
     // A switch between light and dark shows every tab's icons of the new mode.
     void changeEvent(QEvent *event) override;
+    bool eventFilter(QObject *watched, QEvent *event) override;
 
 private:
     int indexOf(const Document *document) const;
     Document *documentAt(int index) const;
     void showState(Document *document);
+    void showStates();
+    void showDot(int index, bool isShown);
     void showButtons();
     void showButtons(int index);
 

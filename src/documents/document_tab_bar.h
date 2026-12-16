@@ -24,9 +24,10 @@
 #include <QVariant>
 
 // --- Version ------------------------------------------------------------
-// document_tab_bar.h 0.1.54
+// document_tab_bar.h 0.1.67
 
 // --- Version history ----------------------------------------------------
+// v0.1.67: Nothing follows the mouse any more; the second click of a double click on a tab that got its buttons
 // v0.1.54: The tab under the mouse; a double click closes a tab; the bar and the colour of the others can be off
 // v0.0.11: Initial release
 
@@ -41,28 +42,27 @@ public:
     explicit DocumentTabBar(QWidget *parent = nullptr);
 
     void setSettings(const TabSettings &settings);
-    // The tab the mouse points at, on a button of it too; -1 without one.
-    int pointedTab() const { return m_pointed; }
+    // Places everything in the tabs again: their icons and buttons have another size.
+    void placeTabs();
+    // For a press on a button in this tab: whether it is the second click of a double click whose first one chose the tab. That click
+    // brought the buttons under the mouse, so it is none on a button.
+    bool isSecondClick(int index, const QMouseEvent *event) const;
 
 signals:
-    void pointedTabChanged();
     // Both clicks were on this tab.
     void tabDoubleClicked(int index);
 
 protected:
     void paintEvent(QPaintEvent *event) override;
-    bool event(QEvent *event) override;
     void mousePressEvent(QMouseEvent *event) override;
     void mouseDoubleClickEvent(QMouseEvent *event) override;
     void tabRemoved(int index) override;
-    void tabLayoutChange() override;
 
 private:
-    void setPointed(int index);
-
     TabSettings m_settings;
-    int m_pointed = -1;
-    QVariant m_pressed;  // the data of the tab the last click was on
+    QVariant m_pressed;  // the data of the tab the last click was on,
+    QPointF m_pressedAt;  // its place on the screen
+    quint64 m_pressedTime = 0;
 };
 
 } // namespace chrono_text

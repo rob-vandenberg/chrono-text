@@ -22,9 +22,10 @@
 class QSettings;
 
 // --- Version ------------------------------------------------------------
-// c_settings_part.h 0.1.66
+// c_settings_part.h 0.1.67
 
 // --- Version history ----------------------------------------------------
+// v0.1.67: A part can say what an export leaves out
 // v0.1.66: Initial release
 
 // Settings that the Settings window saves, puts back, exports and imports as one: a page (CSettingsSection), or data of the program that
@@ -43,6 +44,8 @@ public:
 
     // For Export: writes the values in use, saved or not. What is no setting (the last search, the place of a window) stays out.
     virtual void write(QSettings &) const {}
+    // After write(): what the file does not have and the user would expect in it, as a sentence in the language in use; empty when there is nothing.
+    virtual QString exportNote() const { return {}; }
     // For Import: puts the values in use, as when the user had chosen them; nothing is saved. A value that isn't there, or isn't allowed, is the
     // default. The window finds out by write() what was not taken, and tells the user how many.
     virtual void load(const QSettings &) {}

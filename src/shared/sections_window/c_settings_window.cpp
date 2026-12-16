@@ -38,9 +38,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// c_settings_window.cpp 0.1.66
+// c_settings_window.cpp 0.1.67
 
 // --- Version history ----------------------------------------------------
+// v0.1.67: A message after an export names what it left out
 // v0.1.66: Import and Export
 // v0.1.63: The three buttons are those of CSettingsButtons
 // v0.1.58: The window stays open when a section could not save; Restore Defaults follows the page
@@ -244,8 +245,16 @@ void CSettingsWindow::exportSettings()
     keepFolder(path);
     CPassingSettings shown;
     write(shown.settings());
-    if (!CSettingsFile::write(path, m_programName, shown.settings()))
+    if (!CSettingsFile::write(path, m_programName, shown.settings())) {
         tell(tr("Export Settings"), tr("The file can't be written.\n\n%1").arg(path));
+        return;
+    }
+    QStringList notes;
+    for (const CSettingsPart *part : all()) {
+        if (const QString left = part->exportNote(); !left.isEmpty())
+            notes.append(left);
+    }
+    note(tr("Export Settings"), notes);
 }
 
 void CSettingsWindow::importSettings()
@@ -287,6 +296,11 @@ void CSettingsWindow::importSettings()
     write(taken.settings());
     if (const int skipped = file.skipped + CSettingsFile::countMissing(given.settings(), taken.settings()); skipped > 0)
         notes.append(tr("Skipped settings: %1. This version of %2 doesn't know them, or their value isn't allowed.").arg(skipped).arg(m_programName));
+    note(title, notes);
+}
+
+void CSettingsWindow::note(const QString &title, const QStringList &notes)
+{
     if (notes.isEmpty())
         return;
     CMessageBox message(CMessageBox::Information, title, notes.join(QStringLiteral("\n\n")), CMessageBox::Ok, this);
