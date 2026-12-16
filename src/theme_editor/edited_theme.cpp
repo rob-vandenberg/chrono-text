@@ -21,15 +21,18 @@
 #include "documents/own_parts.h"
 #include "documents/text_styler.h"
 #include "documents/theme_folder.h"
+#include "search_results/found_text.h"
+#include "search_results/result_look.h"
 #include "settings_pages/colors_page.h"
 
 #include <QFile>
 #include <QFileInfo>
 
 // --- Version ------------------------------------------------------------
-// edited_theme.cpp 0.2.99
+// edited_theme.cpp 0.2.101
 
 // --- Version history ----------------------------------------------------
+// v0.2.101: Whether selected text has the color of the theme; a color that is off stays in the file
 // v0.2.99: Parts that a theme file doesn't have yet
 // v0.1.65: Languages whose styles are derived
 // v0.1.62: Rename
@@ -85,11 +88,37 @@ void takeAlong(TextTheme &theme, const TextTheme &start, const ThemeStyle &befor
     }
 }
 
+// A color that the theme never had, switched on and off again without a choice, leaves nothing behind.
+void dropUnchosen(const TextTheme &theme, const ThemeStyle *start, const ThemePart &part, ThemeStyle &style, const Color &color)
+{
+    if ((style.countedColours & color.bit) != 0 || (start != nullptr && (start->*color.written).has_value()) || !(style.*color.written).has_value()
+        || style.*color.written != colorWithout(theme, part, static_cast<part_colors::Kind>(color.bit)))
+        return;
+    (style.*color.written).reset();
+    style.countedColours |= (start == nullptr ? ThemeStyle() : *start).countedColours & color.bit;
+    style.countColours();
+}
+
 } // namespace
 
 ThemePart normalText()
 {
     return {{}, 0, QStringLiteral("Default Style")};
+}
+
+ThemePart selectedText()
+{
+    return {{}, 0, QStringLiteral("Selected text colour")};
+}
+
+std::optional<QColor> colorWithout(const TextTheme &theme, const ThemePart &part, part_colors::Kind kind)
+{
+    if (part.language.isEmpty())
+        return part_colors::without(theme, part.name, kind);
+    // The line with the caret in the search results: its letters have the colors of what they are.
+    if (part.language == result_look::language && part.style == result_style::currentLine && kind == part_colors::Text)
+        return std::nullopt;
+    return kind == part_colors::Text ? theme.normalText() : theme.normalBackground();
 }
 
 EditedTheme::EditedTheme(TextStyler &styler, QSettings &settings, QObject *parent)
@@ -151,7 +180,10 @@ void EditedTheme::change(const ThemePart &part, const std::function<void(ThemeSt
         takeAlong(changedTheme, m_changes.start(m_name), before, after, {&ThemeStyle::writtenForeground, 1});
         takeAlong(changedTheme, m_changes.start(m_name), before, after, {&ThemeStyle::writtenBackground, 2});
     }
-    if (isOurs && !after.foreground && !after.background && m_changes.start(m_name).global(part.name) == nullptr)
+    const ThemeStyle *start = find(const_cast<TextTheme &>(m_changes.start(m_name)), part);
+    dropUnchosen(changedTheme, start, part, *style, {&ThemeStyle::writtenForeground, 1});
+    dropUnchosen(changedTheme, start, part, *style, {&ThemeStyle::writtenBackground, 2});
+    if (isOurs && !style->writtenForeground && !style->writtenBackground && start == nullptr)
         std::erase_if(changedTheme.globals, [&part](const ThemeStyle &each) { return each.name == part.name; });
     derived_styles::follow(changedTheme, m_changes.start(m_name), part.language);
     m_changes.change(m_name, changedTheme);
@@ -171,17 +203,41 @@ void EditedTheme::setAllStyles(const AllStyles &styles)
 
 bool EditedTheme::hasChanges() const
 {
-    return m_changes.hasChanges() || m_styler.allStyles() != m_savedAll;
+    return m_changes.hasChanges() || m_styler.allStyles() != m_savedAll || (m_selectionBefore && *m_selectionBefore != hasSelectionColor());
+}
+
+bool EditedTheme::hasSelectionColor() const
+{
+    return m_styler.look().hasOwnSelectionColor;
+}
+
+void EditedTheme::setSelectionColor(bool isOn)
+{
+    if (isOn == hasSelectionColor())
+        return;
+    if (!m_selectionBefore)
+        m_selectionBefore = hasSelectionColor();
+    TextLook look = m_styler.look();
+    look.hasOwnSelectionColor = isOn;
+    m_styler.setLook(look);
+    emit changed();
+}
+
+void EditedTheme::keepChoices()
+{
+    m_savedAll = m_styler.allStyles();
+    all_styles::keep(m_settings, m_savedAll);
+    if (m_selectionBefore)
+        keepSelectionColor(m_settings, m_styler.look());
+    m_selectionBefore.reset();
 }
 
 QStringList EditedTheme::save()
 {
     // All or nothing: the values for all styles are not kept when the theme can't be written.
     const QStringList failed = m_changes.save();
-    if (failed.isEmpty()) {
-        m_savedAll = m_styler.allStyles();
-        all_styles::keep(m_settings, m_savedAll);
-    }
+    if (failed.isEmpty())
+        keepChoices();
     emit changed();
     return failed;
 }
@@ -190,6 +246,9 @@ void EditedTheme::revert()
 {
     m_changes.revert();
     m_styler.setAllStyles(m_savedAll);
+    if (m_selectionBefore)
+        setSelectionColor(*m_selectionBefore);
+    m_selectionBefore.reset();
     emit changed();
 }
 
@@ -214,8 +273,7 @@ bool EditedTheme::saveAs(const QString &fileName)
     const std::optional<QByteArray> written = text();
     if (!written || !theme_folder::write(text_themes::ownFile(fileName), *written))
         return false;
-    m_savedAll = m_styler.allStyles();
-    all_styles::keep(m_settings, m_savedAll);
+    keepChoices();
     openAgain(fileName);
     return true;
 }

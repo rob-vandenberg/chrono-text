@@ -27,9 +27,10 @@
 #include <QStringList>
 
 // --- Version ------------------------------------------------------------
-// matching_tags.cpp 0.2.92
+// matching_tags.cpp 0.2.101
 
 // --- Version history ----------------------------------------------------
+// v0.2.101: Not shown when the theme has its color switched off
 // v0.2.92: Not in a large file
 // v0.2.83: The same text in two areas
 // v0.2.71: Initial release
@@ -68,9 +69,10 @@ void MatchingTags::update()
         const auto number = static_cast<Scintilla::uptr_t>(indicator);
         const QColor colour = MatchBackground::colourIn(styler(), QLatin1String(part));
         const Scintilla::sptr_t wanted = colour.red() | (colour.green() << 8) | (colour.blue() << 16);
-        if (area()->send(SCI_INDICGETFORE, number) == wanted && area()->send(SCI_INDICGETSTYLE, number) == INDIC_FULLBOX)
+        const int shape = colour.isValid() ? INDIC_FULLBOX : INDIC_HIDDEN;
+        if (area()->send(SCI_INDICGETFORE, number) == wanted && area()->send(SCI_INDICGETSTYLE, number) == shape)
             continue;
-        area()->send(SCI_INDICSETSTYLE, number, INDIC_FULLBOX);
+        area()->send(SCI_INDICSETSTYLE, number, shape);
         area()->send(SCI_INDICSETFORE, number, wanted);
         area()->send(SCI_INDICSETALPHA, number, transparency);
         area()->send(SCI_INDICSETOUTLINEALPHA, number, transparency);

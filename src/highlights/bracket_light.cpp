@@ -17,6 +17,7 @@
 
 #include "highlights/bracket_light.h"
 #include "documents/document.h"
+#include "highlights/bracket_look.h"
 
 #include <ScintillaEditBase.h>
 #include <Scintilla.h>
@@ -24,9 +25,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// bracket_light.cpp 0.2.95
+// bracket_light.cpp 0.2.101
 
 // --- Version history ----------------------------------------------------
+// v0.2.101: The look of the brackets is a class of its own
 // v0.2.95: Initial release
 
 namespace chrono_text {
@@ -124,10 +126,10 @@ void BracketLight::show()
     m_isShown = true;
     if (partner) {
         m_area->send(SCI_SETHIGHLIGHTGUIDE, static_cast<uptr_t>(m_hasGuides ? guideFor(*m_place, *partner) : 0));
-        m_area->send(SCI_BRACEHIGHLIGHT, static_cast<uptr_t>(*m_place), *partner);
+        BracketLook::of(m_area)->lightPair(*m_place, *partner);
     } else {
         m_area->send(SCI_SETHIGHLIGHTGUIDE, 0);
-        m_area->send(SCI_BRACEBADLIGHT, static_cast<uptr_t>(*m_place));
+        BracketLook::of(m_area)->lightAlone(*m_place);
     }
 }
 
@@ -137,7 +139,7 @@ void BracketLight::clear()
         return;
     m_isShown = false;
     m_area->send(SCI_SETHIGHLIGHTGUIDE, 0);
-    m_area->send(SCI_BRACEBADLIGHT, static_cast<uptr_t>(-1));
+    BracketLook::of(m_area)->clear();
 }
 
 // The column of the one that stands further to the left; 0: no guide stands there.

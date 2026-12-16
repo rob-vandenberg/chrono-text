@@ -489,3 +489,7 @@ Nine parts that no theme had a color for are in the Theme Editor: the bookmark s
 ## 0.2.100 (16 December 2026)
 
 The samples of the Theme Editor look as the text area does, with all margins, indent guides and brackets. That of All languages shows everything a theme colors, up to the Auto-Completion list and the parameter box, and scrolls by itself. A click on anything chooses its part.
+
+## 0.2.101 (16 December 2026)
+
+Every color in the Theme Editor has a tick box of its own. Off means that the color isn't there: a background is transparent and shows what is behind it, such as the line with the caret behind a bracket, and the selection, the carets and the vertical edge get the standard color of the program. The color stays in the theme file for later. The button of a color has its code and a circle, and shows the resulting color while it is off. The setting for the text color of selected text went from Preferences to its box in the Theme Editor.

@@ -281,10 +281,14 @@ to 4), and the owner's decisions.
     file order, then the global styles line numbers, brace highlight, bad brace and indent guide. Normal Text
     and a language without styles in the theme keep the Default Style everywhere; MS-DOS Style has one style of its own, with
     the font Lucida Console at 10 points when the theme gives it no font.
-    A part of the text area that the theme doesn't have, or whose color is off, has the color of normal text: its background for a background, its
+    A part of the text area that the theme doesn't have has the color of normal text: its background for a background, its
     text color for the rest. So it is with the line numbers, the margins of the bookmarks, the changes and the fold signs, the fold signs, the arrows at
     hidden lines, and the signs for spaces, line ends and other characters. It never has a color of the desktop or of the theme before. Three keep a color that can be seen:
     the selection, the caret and the vertical edge. The mark of a changed line without a background has its own text color, or it couldn't be seen.
+    A color that is switched off (the owner, decision 150) doesn't exist: a background is TRANSPARENT, so that what is behind it shows, and that is not "the
+    background of normal text". A bracket on the line with the caret has the color of that line behind it, a sign or a mark of a changed line shows its margin, a margin
+    the text area, and a mark shows the mark below it. A text has the color it has without that one: a bracket, a symbol and a link under the mouse that of the letters there.
+    The selection, the carets and the vertical edge must be seen, and get the standard color of the program for a light or a dark theme. The color stays in the theme file.
     Nine parts are only in the themes of this program: the bookmark sign (edge and inside), the arrows at hidden lines, the line below folded lines,
     links, the Auto-Completion list and its chosen line, the parameter box and its current parameter, and text typed with an input method. The
     rule above isn't for them: without a color of its own the bookmark sign is blue, the arrows have the color of the fold signs, the line and the
@@ -377,8 +381,8 @@ to 4), and the owner's decisions.
       off.
    2. Theme. "Theme in light mode" and "Theme in dark mode" each choose one of the shipped themes or the
       user's own, by the name of its file; `stylers.xml` is shown as "Default" and is the default in light mode,
-      `DarkModeDefault` in dark mode. A theme whose file is gone or broken gives the default one. Selected text: "Give
-      selected text its own color, from the theme" (off).
+      `DarkModeDefault` in dark mode. A theme whose file is gone or broken gives the default one. Whether selected
+      text has a text color of its own is chosen in the Theme Editor; an imported settings file still brings that choice. Restore Defaults of this page leaves it alone.
    3. Caret and lines. Caret: the width 0, 1 (the default), 2 or 3 pixels, Block or Block after; Blink (on), from 50 to
       2500 ms in steps of 50 (600). Current line: None, Highlight the background (the default) or Frame, 1 to 6 px wide
       (1). Word wrap: Wrap long lines in every new tab (off), also in each file that is opened; wrapped lines start at the left (Default), at the indent (Aligned, the
@@ -407,10 +411,14 @@ to 4), and the owner's decisions.
          the arrow keys, Home and End move the caret, and the part at the caret is chosen. It opens with the comments chosen. Every language has a
          sample; a part that it can't show naturally stands in the dropdown only. A sample of a language with numbers has one of 4 or 5 digits, unless its numbers have another form. HTML around a script, PHP or ASP can't be chosen there; its hint says "This belongs to HTML".
          Search results come with step 11 of the roadmap. The parts have plain names, never two the same in one language; the name in the theme file is the hint in the dropdown.
-      3. Under it the part: text color and background color (a tick box and a button that opens the color window; off: the color of normal text), font, size (1 to 99),
-         bold, italic and underline. What a part can never have is not shown: a color that is always on has no tick box, and a part without a font has no font,
-         size, bold, italic and underline (the owner, 15 December 2026). Grey is what another setting or a damaged theme switches off. The text color of the selected
-         text is grey while "Give selected text its own color, from the theme" is off, with a sentence that says so, and follows that setting at once. The first choice of font and size is "Same as normal text". A typed size counts after a
+      3. Under it the part: text color and background color, font, size (1 to 99),
+         bold, italic and underline. Every color of every part has a tick box of its own, apart from all others, and a button that opens the color window; only
+         Normal text has no boxes. On: the color chosen. Off: what is there without it (item 18, Colouring), and the color chosen stays in the file and comes back with the box. The button
+         shows the code and right of it a circle of 16 px with a thin edge, which follow the UI scaling, so in the whole program. While a color is off the button is grey and
+         shows the color that the part really has now, at once when that changes; switched on without a color of its own, it starts with that one. Where that isn't one color, as for the
+         letters of selected text, it is empty. What a part can never have is not shown: a part without a font has no font,
+         size, bold, italic and underline (the owner, 15 December 2026). Grey is what another setting or a damaged theme switches off. The box of the text color of
+         selected text (off) counts for every theme, and stays when another theme is used. The first choice of font and size is "Same as normal text". A typed size counts after a
          short pause, with Enter, or when the field is left. A font that is missing stays in the list with "(not on this computer)"; the text then uses
          Noto Sans Mono, and the theme keeps the name. "For all languages" stands at the parts that every language shares.
       4. When the text or background color of Normal text changes, the styles of every language that had the same color when the theme was opened or last saved change

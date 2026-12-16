@@ -25,6 +25,7 @@
 #include "documents/languages.h"
 #include "documents/lexer_setup.h"
 #include "documents/own_parts.h"
+#include "documents/part_colors.h"
 #include "search_results/found_text.h"
 #include "search_results/result_look.h"
 
@@ -40,9 +41,10 @@
 #include <array>
 
 // --- Version ------------------------------------------------------------
-// text_styler.cpp 0.2.99
+// text_styler.cpp 0.2.101
 
 // --- Version history ----------------------------------------------------
+// v0.2.101: A color that is switched off shows what is behind it, or the standard color
 // v0.2.99: The line below folded lines and text typed with an input method have the colors of the theme
 // v0.2.98: What a theme gives no color has that of normal text
 // v0.2.92: A large file has no colors and no folding
@@ -117,6 +119,12 @@ Scintilla::sptr_t opaque(const QColor &colour)
 // fold margin and the white space symbols.
 void applyNamedColours(ScintillaEditBase *area, const TextTheme &theme)
 {
+    using part_colors::Background;
+    using part_colors::Text;
+    // What must be seen has the standard colour of the program when the user switched its own off.
+    const auto orStandard = [&theme](const ThemeStyle &style, part_colors::Kind kind) {
+        return part_colors::isOff(style, kind) ? std::optional(part_colors::standard(theme, style.name, kind)) : kind == Text ? style.foreground : style.background;
+    };
     const auto setElement = [area](int element, const std::optional<QColor> &colour) {
         if (colour)
             area->send(SCI_SETELEMENTCOLOUR, static_cast<Scintilla::uptr_t>(element), opaque(*colour));
@@ -124,7 +132,7 @@ void applyNamedColours(ScintillaEditBase *area, const TextTheme &theme)
     // The caret and the selection can always be seen: a colour the theme does not name is Scintilla's own again, never
     // that of the theme before.
     for (const int element : {SC_ELEMENT_CARET_LINE_BACK, SC_ELEMENT_SELECTION_BACK, SC_ELEMENT_SELECTION_INACTIVE_BACK,
-                              SC_ELEMENT_SELECTION_SECONDARY_BACK, SC_ELEMENT_SELECTION_ADDITIONAL_BACK, SC_ELEMENT_CARET, SC_ELEMENT_CARET_ADDITIONAL, SC_ELEMENT_FOLD_LINE})
+                              SC_ELEMENT_SELECTION_SECONDARY_BACK, SC_ELEMENT_SELECTION_ADDITIONAL_BACK, SC_ELEMENT_CARET, SC_ELEMENT_CARET_ADDITIONAL, SC_ELEMENT_FOLD_LINE, SC_ELEMENT_WHITE_SPACE})
         area->send(SCI_RESETELEMENTCOLOUR, static_cast<Scintilla::uptr_t>(element));
     if (const ThemeStyle *line = theme.global(QStringLiteral("Current line background colour"))) {
         setElement(SC_ELEMENT_CARET_LINE_BACK, line->background);
@@ -132,21 +140,24 @@ void applyNamedColours(ScintillaEditBase *area, const TextTheme &theme)
     if (const ThemeStyle *selected = theme.global(QStringLiteral("Selected text colour"))) {
         // The selected text keeps its own colour; the selection keeps its colour without the focus too, and when text was
         // selected in another window later ("secondary").
-        setElement(SC_ELEMENT_SELECTION_BACK, selected->background);
-        setElement(SC_ELEMENT_SELECTION_INACTIVE_BACK, selected->background);
-        setElement(SC_ELEMENT_SELECTION_SECONDARY_BACK, selected->background);
+        for (const int element : {SC_ELEMENT_SELECTION_BACK, SC_ELEMENT_SELECTION_INACTIVE_BACK, SC_ELEMENT_SELECTION_SECONDARY_BACK})
+            setElement(element, orStandard(*selected, Background));
     }
     if (const ThemeStyle *extra = theme.global(QStringLiteral("Multi-selected text color")))
-        setElement(SC_ELEMENT_SELECTION_ADDITIONAL_BACK, extra->background);
+        setElement(SC_ELEMENT_SELECTION_ADDITIONAL_BACK, orStandard(*extra, Background));
     if (const ThemeStyle *caret = theme.global(QStringLiteral("Caret colour")))
-        setElement(SC_ELEMENT_CARET, caret->foreground);
+        setElement(SC_ELEMENT_CARET, orStandard(*caret, Text));
     if (const ThemeStyle *carets = theme.global(QStringLiteral("Multi-edit carets color")))
-        setElement(SC_ELEMENT_CARET_ADDITIONAL, carets->foreground);
-    // The margin is drawn in two colours, and both are backgrounds.
+        setElement(SC_ELEMENT_CARET_ADDITIONAL, orStandard(*carets, Text));
+    // The margin is drawn in two colours, and both are backgrounds. Without one the text area shows there.
     const ThemeStyle *fold = theme.global(QStringLiteral("Fold margin"));
-    area->send(SCI_SETFOLDMARGINCOLOUR, 1, scintillaColour(theme.backgroundOf(QStringLiteral("Fold margin"))));
-    area->send(SCI_SETFOLDMARGINHICOLOUR, 1, scintillaColour(fold != nullptr && fold->foreground ? *fold->foreground : theme.normalBackground()));
-    setElement(SC_ELEMENT_WHITE_SPACE, theme.textOf(QStringLiteral("White space symbol")));
+    const Scintilla::sptr_t behind = area->send(SCI_STYLEGETBACK, STYLE_DEFAULT);
+    const auto orBehind = [behind](const std::optional<QColor> &colour) { return colour ? scintillaColour(*colour) : behind; };
+    area->send(SCI_SETFOLDMARGINCOLOUR, 1, orBehind(fold == nullptr ? std::nullopt : fold->background));
+    area->send(SCI_SETFOLDMARGINHICOLOUR, 1, orBehind(fold == nullptr ? std::nullopt : fold->foreground));
+    // Without a colour of their own the symbols have that of the letters.
+    if (const QString spaces = QStringLiteral("White space symbol"); !part_colors::isOff(theme, spaces, Text))
+        setElement(SC_ELEMENT_WHITE_SPACE, theme.textOf(spaces));
     setElement(SC_ELEMENT_FOLD_LINE, own_parts::ownText(theme, own_parts::foldedLine));
     for (int indicator = INDICATOR_IME; indicator <= INDICATOR_IME_MAX; ++indicator)
         area->send(SCI_INDICSETFORE, static_cast<Scintilla::uptr_t>(indicator), scintillaColour(own_parts::text(theme, own_parts::inputMethod)));
@@ -281,8 +292,9 @@ void applyThemeStyles(ScintillaEditBase *area, const TextTheme &theme, const QSt
         applyStyle(area, defaultStyle, style);
         applyStyle(area, 0, style);
     }
-    // 4: the global styles that are Scintilla styles. Scintilla gives the line numbers the background of the desktop.
-    area->send(SCI_STYLESETBACK, STYLE_LINENUMBER, scintillaColour(theme.normalBackground()));
+    // 4: the global styles that are Scintilla styles. Scintilla gives the line numbers the background of the desktop: without one of their own the
+    // text area shows behind them.
+    area->send(SCI_STYLESETBACK, STYLE_LINENUMBER, area->send(SCI_STYLEGETBACK, STYLE_DEFAULT));
     for (const ThemeStyle &style : theme.globals) {
         if (std::find(numberedGlobals.begin(), numberedGlobals.end(), style.id) != numberedGlobals.end())
             applyStyle(area, style.id, style);

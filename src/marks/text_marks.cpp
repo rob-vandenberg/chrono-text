@@ -24,9 +24,10 @@
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// text_marks.cpp 0.2.94
+// text_marks.cpp 0.2.101
 
 // --- Version history ----------------------------------------------------
+// v0.2.101: A kind without a color
 // v0.2.94: Initial release
 
 namespace chrono_text {
@@ -94,7 +95,8 @@ void showAgain(ScintillaEditBase *area, const Range &range, const std::vector<in
         int last = 0;
         int top = 0;
         for (const int kind : present) {
-            const int value = valueAt(area, indicatorOf(kind), place);
+            const bool isSeen = palette.at(static_cast<std::size_t>(kind - 1)) != noColor;
+            const int value = isSeen ? valueAt(area, indicatorOf(kind), place) : 0;
             end = std::min(end, endAt(area, indicatorOf(kind), place));
             if (value > last) {
                 last = value;
@@ -140,7 +142,8 @@ void add(ScintillaEditBase *area, int kind, const Range &range, const Palette &p
         whole.end = std::max(whole.end, endAt(area, indicator, range.end - 1));
     static int last = 0;
     fill(area, indicator, whole, ++last);
-    show(area, whole, palette.at(static_cast<std::size_t>(kind - 1)));
+    if (const int color = palette.at(static_cast<std::size_t>(kind - 1)); color != noColor)
+        show(area, whole, color);
 }
 
 void clear(ScintillaEditBase *area, int kind, const std::vector<Range> &ranges, const Palette &palette)

@@ -677,7 +677,7 @@ msgctxt "DesktopOpener|"
 msgid "No terminal was found on this computer."
 msgstr ""
 
-#: ../src/documents/document.cpp:207
+#: ../src/documents/document.cpp:210
 #, qt-format
 msgctxt "Documents|"
 msgid "new %1"
@@ -3633,19 +3633,9 @@ msgctxt "Settings|"
 msgid "Theme"
 msgstr ""
 
-#: ../src/settings_pages/colors_page.cpp:102
+#: ../src/settings_pages/colors_page.cpp:101
 msgctxt "Settings|"
 msgid "The Theme Editor is open: the tabs show the theme you edit there until you close it."
-msgstr ""
-
-#: ../src/settings_pages/colors_page.cpp:106
-msgctxt "Settings|"
-msgid "Selected text"
-msgstr ""
-
-#: ../src/settings_pages/colors_page.cpp:107
-msgctxt "Settings|"
-msgid "Give selected text its own color, from the theme"
 msgstr ""
 
 #: ../src/settings_pages/completion_page.cpp:42
@@ -3896,7 +3886,7 @@ msgstr ""
 
 #: ../src/settings_pages/indentation_page.cpp:161
 #: ../src/settings_pages/printing_page.cpp:103
-#: ../src/theme_editor/theme_page.cpp:142
+#: ../src/theme_editor/theme_page.cpp:144
 msgctxt "Settings|"
 msgid "Size:"
 msgstr ""
@@ -5230,27 +5220,27 @@ msgid "Middle:"
 msgstr ""
 
 #: ../src/settings_pages/printing_page.cpp:101
-#: ../src/theme_editor/theme_page.cpp:141
+#: ../src/theme_editor/theme_page.cpp:143
 msgctxt "Settings|"
 msgid "Font:"
 msgstr ""
 
 #: ../src/settings_pages/printing_page.cpp:103
-#: ../src/theme_editor/theme_page.cpp:142
+#: ../src/theme_editor/theme_page.cpp:144
 msgctxt "Settings|"
 msgid "points"
 msgstr ""
 
 #: ../src/settings_pages/printing_page.cpp:105
-#: ../src/theme_editor/theme_page.cpp:143
-#: ../src/theme_editor/theme_page.cpp:213
+#: ../src/theme_editor/theme_page.cpp:145
+#: ../src/theme_editor/theme_page.cpp:223
 msgctxt "Settings|"
 msgid "Bold"
 msgstr ""
 
 #: ../src/settings_pages/printing_page.cpp:106
-#: ../src/theme_editor/theme_page.cpp:144
-#: ../src/theme_editor/theme_page.cpp:213
+#: ../src/theme_editor/theme_page.cpp:146
+#: ../src/theme_editor/theme_page.cpp:223
 msgctxt "Settings|"
 msgid "Italic"
 msgstr ""
@@ -5265,73 +5255,73 @@ msgctxt "Settings|"
 msgid "Open with Chrono Text"
 msgstr ""
 
-#: ../src/theme_editor/theme_page.cpp:137
+#: ../src/theme_editor/theme_page.cpp:139
 msgctxt "Settings|"
 msgid "Text color:"
 msgstr ""
 
-#: ../src/theme_editor/theme_page.cpp:138
+#: ../src/theme_editor/theme_page.cpp:140
 msgctxt "Settings|"
 msgid "Background color:"
 msgstr ""
 
-#: ../src/theme_editor/theme_page.cpp:145
-#: ../src/theme_editor/theme_page.cpp:214
+#: ../src/theme_editor/theme_page.cpp:147
+#: ../src/theme_editor/theme_page.cpp:224
 msgctxt "Settings|"
 msgid "Underline"
 msgstr ""
 
-#: ../src/theme_editor/theme_page.cpp:198
+#: ../src/theme_editor/theme_page.cpp:208
 msgctxt "Settings|"
 msgid "One value for all styles"
 msgstr ""
 
-#: ../src/theme_editor/theme_page.cpp:119
+#: ../src/theme_editor/theme_page.cpp:121
 msgctxt "Settings|"
 msgid "Click on what you want to change"
 msgstr ""
 
-#: ../src/theme_editor/theme_page.cpp:135
+#: ../src/theme_editor/theme_page.cpp:137
 msgctxt "Settings|"
 msgid "For all languages"
 msgstr ""
 
-#: ../src/theme_editor/theme_page.cpp:139
+#: ../src/theme_editor/theme_page.cpp:141
 msgctxt "Settings|"
 msgid "Edge:"
 msgstr ""
 
-#: ../src/theme_editor/theme_page.cpp:140
+#: ../src/theme_editor/theme_page.cpp:142
 msgctxt "Settings|"
 msgid "Inside:"
 msgstr ""
 
-#: ../src/theme_editor/theme_page.cpp:199
+#: ../src/theme_editor/theme_page.cpp:209
 msgctxt "Settings|"
 msgid "The values are those of \"One value for all styles\" in the list of parts above."
 msgstr ""
 
-#: ../src/theme_editor/theme_page.cpp:212
+#: ../src/theme_editor/theme_page.cpp:222
 msgctxt "Settings|"
 msgid "Text color"
 msgstr ""
 
-#: ../src/theme_editor/theme_page.cpp:212
+#: ../src/theme_editor/theme_page.cpp:222
 msgctxt "Settings|"
 msgid "Background color"
 msgstr ""
 
-#: ../src/theme_editor/theme_page.cpp:212
+#: ../src/theme_editor/theme_page.cpp:222
 msgctxt "Settings|"
 msgid "Font"
 msgstr ""
 
-#: ../src/theme_editor/theme_page.cpp:213
+#: ../src/theme_editor/theme_page.cpp:223
 msgctxt "Settings|"
 msgid "Size"
 msgstr ""
 
-#: ../src/theme_editor/theme_page.cpp:494
+#: ../src/theme_editor/theme_page.cpp:497
 #, qt-format
 msgctxt "Settings|"
 msgid "%1 (not on this computer)"
@@ -8453,30 +8443,25 @@ msgctxt "ThemeEditor|"
 msgid "Tab color 5 in dark mode"
 msgstr ""
 
-#: ../src/theme_editor/theme_page.cpp:107
+#: ../src/theme_editor/theme_page.cpp:109
 msgctxt "ThemeEditor|"
 msgid "Same as normal text"
 msgstr ""
 
-#: ../src/theme_editor/theme_page.cpp:463
+#: ../src/theme_editor/theme_page.cpp:469
 #, qt-format
 msgctxt "ThemeEditor|"
 msgid "This theme file is damaged: %1"
 msgstr ""
 
-#: ../src/theme_editor/theme_page.cpp:468
+#: ../src/theme_editor/theme_page.cpp:474
 msgctxt "ThemeEditor|"
 msgid "This theme has no style of its own for this part."
 msgstr ""
 
-#: ../src/theme_editor/theme_page.cpp:470
+#: ../src/theme_editor/theme_page.cpp:476
 msgctxt "ThemeEditor|"
 msgid "What is grey is the same for all styles, see \"All languages\"."
-msgstr ""
-
-#: ../src/theme_editor/theme_page.cpp:472
-msgctxt "ThemeEditor|"
-msgid "Selected text keeps its own colors now. To give it this text color, switch on \"Give selected text its own color, from the theme\" in Preferences > Text area > Theme."
 msgstr ""
 
 #: ../src/theme_editor/style_names_a_to_e.cpp:82
@@ -10923,12 +10908,12 @@ msgctxt "chrono_text::ColorsPage|"
 msgid "The theme \"%1\" isn't there. The default theme is used instead."
 msgstr ""
 
-#: ../src/settings_pages/colors_page.cpp:235
+#: ../src/settings_pages/colors_page.cpp:236
 msgctxt "chrono_text::ColorsPage|"
 msgid "Theme in light mode"
 msgstr ""
 
-#: ../src/settings_pages/colors_page.cpp:236
+#: ../src/settings_pages/colors_page.cpp:237
 msgctxt "chrono_text::ColorsPage|"
 msgid "Theme in dark mode"
 msgstr ""
@@ -11180,24 +11165,24 @@ msgctxt "chrono_text::DocumentCommands|"
 msgid "The browser can't be opened."
 msgstr ""
 
-#: ../src/document_list/document_list.cpp:119
+#: ../src/document_list/document_list.cpp:120
 msgctxt "chrono_text::DocumentList|"
 msgid "Name"
 msgstr ""
 
-#: ../src/document_list/document_list.cpp:119
-#: ../src/document_list/document_list.cpp:365
+#: ../src/document_list/document_list.cpp:120
+#: ../src/document_list/document_list.cpp:367
 msgctxt "chrono_text::DocumentList|"
 msgid "Ext."
 msgstr ""
 
-#: ../src/document_list/document_list.cpp:119
-#: ../src/document_list/document_list.cpp:366
+#: ../src/document_list/document_list.cpp:120
+#: ../src/document_list/document_list.cpp:368
 msgctxt "chrono_text::DocumentList|"
 msgid "Path"
 msgstr ""
 
-#: ../src/document_list/document_list.cpp:368
+#: ../src/document_list/document_list.cpp:370
 msgctxt "chrono_text::DocumentList|"
 msgid "Group by View"
 msgstr ""
@@ -12616,17 +12601,17 @@ msgctxt "chrono_text::LanguagesPage|"
 msgid "Restore the default values on this page? Your own keywords and extensions of all languages go too."
 msgstr ""
 
-#: ../src/marks/mark_commands.cpp:75
+#: ../src/marks/mark_commands.cpp:76
 msgctxt "chrono_text::MarkCommands|"
 msgid "Mark: stopped"
 msgstr ""
 
-#: ../src/marks/mark_commands.cpp:143
+#: ../src/marks/mark_commands.cpp:144
 msgctxt "chrono_text::MarkCommands|"
 msgid "Mark: marking... Esc stops it."
 msgstr ""
 
-#: ../src/marks/mark_commands.cpp:178
+#: ../src/marks/mark_commands.cpp:179
 msgctxt "chrono_text::MarkCommands|"
 msgid "Wrap around"
 msgstr ""
@@ -13072,7 +13057,7 @@ msgctxt "chrono_text::TabButtons|"
 msgid "List of the open files"
 msgstr ""
 
-#: ../src/highlights/text_links.cpp:216
+#: ../src/highlights/text_links.cpp:221
 #, qt-format
 msgctxt "chrono_text::TextLinks|"
 msgid "The link can't be opened: \"%1\"."

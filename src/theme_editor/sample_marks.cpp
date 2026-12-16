@@ -19,6 +19,7 @@
 
 #include "documents/bookmarks.h"
 #include "documents/own_parts.h"
+#include "highlights/bracket_look.h"
 #include "view/hidden_lines.h"
 
 #include <ScintillaEditBase.h>
@@ -28,9 +29,10 @@
 #include <cmath>
 
 // --- Version ------------------------------------------------------------
-// sample_marks.cpp 0.2.100
+// sample_marks.cpp 0.2.101
 
 // --- Version history ----------------------------------------------------
+// v0.2.101: Brackets whose colors are switched off
 // v0.2.100: Initial release
 
 namespace chrono_text {
@@ -92,6 +94,7 @@ void SampleMarks::setStyle(int position, int style)
 
 void SampleMarks::clear()
 {
+    BracketLook::of(m_area)->clear();
     if (m_alone >= 0)
         setStyle(m_alone, m_styleOfAlone);
     m_alone = -1;
@@ -108,11 +111,13 @@ void SampleMarks::show(const std::pair<int, int> &selected, bool lightsFolds)
         ask(m_area, SCI_MARKERADD, m_lines.changes[index], changes[index].marker);
     }
     findBrackets(selected);
-    ask(m_area, SCI_BRACEHIGHLIGHT, m_pair.first, m_pair.second);
+    if (m_pair.first >= 0)
+        BracketLook::of(m_area)->lightPair(m_pair.first, m_pair.second);
     // The text area lights one pair or one lonely bracket, not both: this one gets the look itself.
     if (m_alone >= 0) {
         m_styleOfAlone = ask(m_area, SCI_GETSTYLEINDEXAT, m_alone);
         setStyle(m_alone, STYLE_BRACEBAD);
+        BracketLook::of(m_area)->addAlone(m_alone, m_styleOfAlone);
     }
 }
 

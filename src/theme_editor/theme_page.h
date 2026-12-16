@@ -23,9 +23,10 @@
 class QTimer;
 
 // --- Version ------------------------------------------------------------
-// theme_page.h 0.2.99
+// theme_page.h 0.2.101
 
 // --- Version history ----------------------------------------------------
+// v0.2.101: A tick box for every color
 // v0.2.99: The parts that only our themes have
 // v0.1.68: A dropdown of the parts in place of the list of More...
 // v0.1.62: Finds a part by its name
@@ -94,11 +95,9 @@ private:
     void fillList();
     void showPart();
     void followColors(ColorChoice *text, ColorChoice *background);
-    // The style of a part of our own, with the colors in use where the theme has none.
-    ThemeStyle ownPart(const ThemeStyle *found) const;
+    // `style`: what the theme that is edited has for the part, as it is written there.
+    void showColors(const ThemeStyle &style, bool isUsable, bool canBeSame);
     void showFont(const ThemeStyle &style, bool isNormalText);
-    // Selected text has no text color of its own: a setting says so.
-    bool isSelectionColorOff() const;
     // Shows the rows this part can have; those of a damaged theme are the rows of the default theme.
     void showRows(const ThemeStyle &style);
     void showNotes(bool hasStyle, bool isSameForAll);

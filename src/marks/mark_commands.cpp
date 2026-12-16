@@ -33,9 +33,10 @@
 #include <optional>
 
 // --- Version ------------------------------------------------------------
-// mark_commands.cpp 0.2.94
+// mark_commands.cpp 0.2.101
 
 // --- Version history ----------------------------------------------------
+// v0.2.101: A mark whose color is switched off in the theme
 // v0.2.94: Initial release
 
 namespace chrono_text {
@@ -81,7 +82,7 @@ void MarkCommands::takeColors()
     for (int kind = 1; kind <= text_marks::kinds; ++kind) {
         const QString part = kind == text_marks::ofFind ? QStringLiteral("Find Mark Style") : QStringLiteral("Mark Style %1").arg(kind);
         const QColor color = MatchBackground::colourIn(*m_parts.styler, part);
-        m_palette.at(static_cast<std::size_t>(kind - 1)) = color.red() | (color.green() << 8) | (color.blue() << 16);
+        m_palette.at(static_cast<std::size_t>(kind - 1)) = color.isValid() ? color.red() | (color.green() << 8) | (color.blue() << 16) : text_marks::noColor;
         const QIcon icon = colorSquare(color);
         const auto give = [this, &icon, kind](Command first) { m_actions.at(static_cast<Command>(static_cast<int>(first) + kind - 1))->setIcon(icon); };
         for (const Command first : {Command::JumpUpToColor1, Command::JumpDownToColor1, Command::CopyColor1})

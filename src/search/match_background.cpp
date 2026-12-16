@@ -22,6 +22,7 @@
 
 #include "documents/document.h"
 #include "documents/document_tabs.h"
+#include "documents/part_colors.h"
 #include "documents/text_styler.h"
 
 #include <ScintillaEditBase.h>
@@ -34,9 +35,10 @@
 #include <optional>
 
 // --- Version ------------------------------------------------------------
-// match_background.cpp 0.2.98
+// match_background.cpp 0.2.101
 
 // --- Version history ----------------------------------------------------
+// v0.2.101: No color when the theme has it switched off
 // v0.2.98: What a theme gives no color has that of normal text
 // v0.2.83: The area of tabs that is not in use
 // v0.2.71: The same word elsewhere, matching tags and links
@@ -108,6 +110,8 @@ void MatchBackground::show(const text_search::Query &query)
 QColor MatchBackground::colourIn(const TextStyler &styler, const QString &themePart)
 {
     const ThemeStyle *part = styler.theme().global(themePart);
+    if (part != nullptr && part_colors::isOff(*part, part_colors::Background))
+        return {};
     return visible(styler, part == nullptr ? std::nullopt : part->background);
 }
 
@@ -166,8 +170,9 @@ void MatchBackground::update()
         return;
     const QColor colour = colourIn(*m_styler, m_themePart);
     const Scintilla::sptr_t wanted = colour.red() | (colour.green() << 8) | (colour.blue() << 16);
-    if (m_area->send(SCI_INDICGETFORE, m_indicator) != wanted || m_area->send(SCI_INDICGETSTYLE, m_indicator) != INDIC_FULLBOX) {
-        m_area->send(SCI_INDICSETSTYLE, m_indicator, INDIC_FULLBOX);
+    const int shape = colour.isValid() ? INDIC_FULLBOX : INDIC_HIDDEN;
+    if (m_area->send(SCI_INDICGETFORE, m_indicator) != wanted || m_area->send(SCI_INDICGETSTYLE, m_indicator) != shape) {
+        m_area->send(SCI_INDICSETSTYLE, m_indicator, shape);
         m_area->send(SCI_INDICSETFORE, m_indicator, wanted);
         m_area->send(SCI_INDICSETALPHA, m_indicator, transparency);
         m_area->send(SCI_INDICSETOUTLINEALPHA, m_indicator, transparency);

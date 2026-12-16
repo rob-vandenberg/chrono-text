@@ -38,9 +38,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// document_list.cpp 0.2.84
+// document_list.cpp 0.2.101
 
 // --- Version history ----------------------------------------------------
+// v0.2.101: A tab color that the theme has switched off
 // v0.2.84: Initial release
 
 namespace chrono_text {
@@ -205,8 +206,9 @@ QTreeWidgetItem *DocumentList::addRow(const Tab &tab)
     for (int column = 0; column < Columns; ++column) {
         row->setText(column, textOf(document, column));
         row->setToolTip(column, whole);
-        if (const int color = document->tabColor(); color > 0) {
-            row->setBackground(column, m_commands->colors().at(static_cast<std::size_t>(color - 1)));
+        const int number = document->tabColor();
+        if (const QColor color = number > 0 ? m_commands->colors().at(static_cast<std::size_t>(number - 1)) : QColor(); color.isValid()) {
+            row->setBackground(column, color);
             row->setForeground(column, palette().color(QPalette::WindowText));  // what the colors are made for
         }
     }

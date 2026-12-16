@@ -22,13 +22,16 @@
 
 #include <QString>
 
+#include <optional>
+
 class QComboBox;
 class QSettings;
 
 // --- Version ------------------------------------------------------------
-// colors_page.h 0.2.97
+// colors_page.h 0.2.101
 
 // --- Version history ----------------------------------------------------
+// v0.2.101: The color of selected text is chosen in the Theme Editor
 // v0.2.97: An import says which theme it doesn't find
 // v0.1.66: Import and Export
 // v0.1.62: A theme that gets another name
@@ -65,7 +68,6 @@ public:
 
     QComboBox *lightList() const;
     QComboBox *darkList() const;
-    QCheckBox *selectionBox() const { return m_selection; }
     // Says that the tabs show another theme now, that of the Theme Editor.
     QLabel *editorNote() const { return m_editorNote; }
 
@@ -73,20 +75,20 @@ protected:
     void changeEvent(QEvent *event) override;
 
 private:
-    void use(const ModeThemes &themes, bool hasOwnSelectionColor);
-    void takeSelection();
+    void use(const ModeThemes &themes);
+    void setSelectionColor(bool isOn);
     void fillLists();
     void showTexts();
 
     TextStyler &m_styler;
     QSettings &m_settings;
     ModeThemes m_saved;
-    bool m_savedSelection;
+    // Whether selected text has the color of the theme is chosen in the Theme Editor; an import can bring it too. This is what was there before one.
+    std::optional<bool> m_selectionBefore;
     QLabel *m_editorNote;
     QStringList m_missing;  // the themes that an import names and that aren't there
     QComboBox *m_light;
     QComboBox *m_dark;
-    QCheckBox *m_selection;
 };
 
 } // namespace chrono_text

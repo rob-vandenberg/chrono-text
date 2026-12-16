@@ -24,9 +24,10 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// own_parts.h 0.2.99
+// own_parts.h 0.2.101
 
 // --- Version history ----------------------------------------------------
+// v0.2.101: The colors of a part that is switched off
 // v0.2.99: Initial release
 
 namespace chrono_text {
@@ -60,6 +61,9 @@ const Part *find(const QString &name);
 // What the theme itself gives; empty when it gives nothing.
 std::optional<QColor> ownText(const TextTheme &theme, const QString &name);
 std::optional<QColor> ownBackground(const TextTheme &theme, const QString &name);
+// What the part has without a colour of the theme.
+QColor textWithout(const TextTheme &theme, const QString &name);
+QColor backgroundWithout(const TextTheme &theme, const QString &name);
 // The colours in use.
 QColor text(const TextTheme &theme, const QString &name);
 QColor background(const TextTheme &theme, const QString &name);

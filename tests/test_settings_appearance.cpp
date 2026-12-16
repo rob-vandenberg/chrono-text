@@ -50,9 +50,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_settings_appearance.cpp 0.2.94
+// test_settings_appearance.cpp 0.2.101
 
 // --- Version history ----------------------------------------------------
+// v0.2.101: The color of selected text is chosen in the Theme Editor
 // v0.2.94: Mark all occurrences works
 // v0.2.87: The other view works
 // v0.2.81: Distraction free works
@@ -205,7 +206,7 @@ void TestSettingsAppearance::theSectionsStandInTheirOrder()
     // Appearance itself has no page.
     m_preferences->window()->setCurrentSection(2);
     QCOMPARE(m_preferences->window()->currentSection(), 3);
-    QCOMPARE(section()->groupCount(), 3);
+    QCOMPARE(section()->groupCount(), 2);
     QCOMPARE(section()->groupHeading(0)->text(), QString("Theme in light mode"));
     QCOMPARE(section()->groupHeading(1)->text(), QString("Theme in dark mode"));
 }
@@ -314,12 +315,17 @@ void TestSettingsAppearance::selectedTextCanHaveItsOwnColor()
 {
     const auto isOwn = [this] { return ask(SCI_GETELEMENTISSET, SC_ELEMENT_SELECTION_TEXT) != 0; };
     QVERIFY(!isOwn());
-    section()->selectionBox()->click();
+    const auto choose = [this](bool isOn) {
+        chrono_text::TextLook look = m_window->textStyler()->look();
+        look.hasOwnSelectionColor = isOn;
+        m_window->textStyler()->setLook(look);
+    };
+    choose(true);
     QVERIFY(isOwn());
     QCOMPARE(ask(SCI_GETELEMENTCOLOUR, SC_ELEMENT_SELECTION_TEXT) & 0xFFFFFF, colour(0, 0, 0));
     m_window->textStyler()->showDark(true);  // a theme keeps the look
     QVERIFY(isOwn());
-    section()->selectionBox()->click();
+    choose(false);
     QVERIFY(!isOwn());
 }
 
@@ -441,7 +447,6 @@ void TestSettingsAppearance::everyTabAndEveryNewTabHasTheLook()
 void TestSettingsAppearance::theLookIsKeptDiscardedAndRestored()
 {
     const auto changeAll = [this] {
-        section()->selectionBox()->click();
         caretPage()->shapeList()->setCurrentIndex(CaretLook::Block);
         caretPage()->lineChoice()->button(CaretLook::Frame)->click();
         caretPage()->frameWidthBox()->setValue(3);
@@ -506,7 +511,7 @@ void TestSettingsAppearance::greySettingsChangeAndKeepNothing()
     QCOMPARE(greyBoxes(7), QStringList());
     m_preferences->window()->setCurrentSection(5);
     QVERIFY(m_preferences->window()->restoreDefaultsButton()->isEnabled());
-    section()->selectionBox()->click();
+    marginsPage()->borderBox()->setValue(0);
     m_preferences->window()->applyButton()->click();
 }
 

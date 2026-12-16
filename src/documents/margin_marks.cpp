@@ -20,6 +20,7 @@
 #include "documents/bookmarks.h"
 #include "documents/changed_lines.h"
 #include "documents/own_parts.h"
+#include "documents/part_colors.h"
 #include "documents/text_look.h"
 #include "documents/text_theme.h"
 #include "view/hidden_lines.h"
@@ -37,9 +38,10 @@
 #include <cmath>
 
 // --- Version ------------------------------------------------------------
-// margin_marks.cpp 0.2.99
+// margin_marks.cpp 0.2.101
 
 // --- Version history ----------------------------------------------------
+// v0.2.101: A background that is switched off is transparent
 // v0.2.99: The bookmark sign and the arrows at hidden lines have the colors of the theme
 // v0.2.98: What a theme gives no color has that of normal text
 // v0.2.80: The marks of hidden lines, of which a click brings the lines back
@@ -115,15 +117,19 @@ void MarginMarks::show(const TextTheme &theme, const MarginsLook &look)
     m_area->send(SCI_MARKERDEFINE, bookmarks::marker, m_showsBookmarks ? SC_MARK_CIRCLE : SC_MARK_EMPTY);
     m_area->send(SCI_MARKERSETFORE, bookmarks::marker, scintillaColour(own_parts::text(theme, own_parts::bookmarkSign)));
     m_area->send(SCI_MARKERSETBACK, bookmarks::marker, scintillaColour(own_parts::background(theme, own_parts::bookmarkSign)));
-    m_area->send(SCI_SETMARGINBACKN, bookmarkMargin, scintillaColour(theme.backgroundOf(QStringLiteral("Bookmark margin"))));
-    m_area->send(SCI_SETMARGINBACKN, changeMargin, scintillaColour(theme.backgroundOf(QStringLiteral("Change History margin"))));
+    // Without a background of its own the text area shows behind a margin.
+    for (const auto &[margin, part] : {std::pair(bookmarkMargin, "Bookmark margin"), std::pair(changeMargin, "Change History margin")}) {
+        const ThemeStyle *own = theme.global(QLatin1String(part));
+        m_area->send(SCI_SETMARGINBACKN, margin, own != nullptr && own->background ? scintillaColour(*own->background) : m_area->send(SCI_STYLEGETBACK, STYLE_DEFAULT));
+    }
     for (const Kind &kind : kinds) {
         const auto marker = static_cast<uptr_t>(kind.marker);
-        m_area->send(SCI_MARKERDEFINE, marker, m_showsChanges ? SC_MARK_FULLRECT : SC_MARK_EMPTY);
         const ThemeStyle *style = theme.global(QLatin1String(kind.part));
+        const bool isOff = style != nullptr && part_colors::isOff(*style, part_colors::Background);
+        m_area->send(SCI_MARKERDEFINE, marker, m_showsChanges && !isOff ? SC_MARK_FULLRECT : SC_MARK_EMPTY);
         const sptr_t colour = scintillaColour(theme.textOf(QLatin1String(kind.part)));
         m_area->send(SCI_MARKERSETFORE, marker, colour);
-        // The mark is nothing but its background: without one of its own it has its text colour, or it couldn't be seen.
+        // The mark is nothing but its background: in a theme that names none it has its text colour, or it couldn't be seen.
         m_area->send(SCI_MARKERSETBACK, marker, style != nullptr && style->background ? scintillaColour(*style->background) : colour);
         for (const int indicator : {kind.insertion, kind.deletion})
             m_area->send(SCI_INDICSETFORE, static_cast<uptr_t>(indicator), colour);

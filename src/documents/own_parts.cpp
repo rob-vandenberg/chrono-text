@@ -25,9 +25,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// own_parts.cpp 0.2.99
+// own_parts.cpp 0.2.101
 
 // --- Version history ----------------------------------------------------
+// v0.2.101: The colors of a part that is switched off
 // v0.2.99: Initial release
 
 namespace chrono_text {
@@ -80,8 +81,16 @@ std::optional<QColor> ownBackground(const TextTheme &theme, const QString &name)
 
 QColor text(const TextTheme &theme, const QString &name)
 {
-    if (const std::optional<QColor> own = ownText(theme, name))
-        return *own;
+    return ownText(theme, name).value_or(textWithout(theme, name));
+}
+
+QColor background(const TextTheme &theme, const QString &name)
+{
+    return ownBackground(theme, name).value_or(backgroundWithout(theme, name));
+}
+
+QColor textWithout(const TextTheme &theme, const QString &name)
+{
     const QPalette window = QGuiApplication::palette();
     if (name == bookmarkSign)
         return QColor(0x1F, 0x5F, 0x9F);
@@ -100,10 +109,8 @@ QColor text(const TextTheme &theme, const QString &name)
     return theme.normalText();
 }
 
-QColor background(const TextTheme &theme, const QString &name)
+QColor backgroundWithout(const TextTheme &theme, const QString &name)
 {
-    if (const std::optional<QColor> own = ownBackground(theme, name))
-        return *own;
     const QPalette window = QGuiApplication::palette();
     if (name == bookmarkSign)
         return QColor(0x4A, 0x90, 0xD9);

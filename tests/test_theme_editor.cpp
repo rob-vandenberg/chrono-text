@@ -67,9 +67,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_theme_editor.cpp 0.2.100
+// test_theme_editor.cpp 0.2.101
 
 // --- Version history ----------------------------------------------------
+// v0.2.101: A tick box for every color
 // v0.2.100: The sample of the Theme Editor has margins
 // v0.2.99: The parts that only our themes have
 // v0.2.98: Braces and the marks can be changed
@@ -111,7 +112,8 @@ private slots:
     void ourOwnPartsShowAtOnce();
     void ourOwnPartsInTheFile();
     void bracesAndMarksShowAtOnce();
-    void aNamedColorCannotBeOff();
+    void everyColorHasABox();
+    void aColorThatIsOffShowsWhatIsThere();
     void theColorWindow();
     void aTypedSizeCountsWhenItIsComplete();
     void aFontThatIsMissing();
@@ -457,11 +459,11 @@ void TestThemeEditor::ourOwnPartsKeepTheirLook()
         const bool isSign = QString(look.part) == "Bookmark sign";
         ColorChoice *text = isSign ? page()->edgeColor() : page()->textColor();
         ColorChoice *background = isSign ? page()->insideColor() : page()->backgroundColor();
-        QVERIFY2(text->color() == look.text, look.part);
+        QVERIFY2(text->button()->shown() == look.text, look.part);
         QVERIFY2(text->isVisibleTo(page()) && !text->isOn(), look.part);
         QVERIFY2(background->isVisibleTo(page()) == look.background.has_value(), look.part);
         if (look.background)
-            QVERIFY2(background->color() == *look.background && !background->isOn(), look.part);
+            QVERIFY2(background->button()->shown() == *look.background && !background->isOn(), look.part);
         for (const QWidget *each : std::initializer_list<QWidget *>{isSign ? page()->textColor() : page()->edgeColor(), page()->fontList(), page()->sizeList(), page()->boldBox(), page()->partNote()})
             QVERIFY2(!each->isVisibleTo(page()), look.part);
     }
@@ -532,7 +534,8 @@ void TestThemeEditor::ourOwnPartsInTheFile()
     QCOMPARE(own_parts::text(saved, own_parts::hiddenArrows), saved.textOf("Fold"));
     // A saved one switched off looks as before it was there.
     page()->edgeColor()->box()->click();
-    QCOMPARE(page()->edgeColor()->color(), QColor(0x1F, 0x5F, 0x9F));
+    QCOMPARE(page()->edgeColor()->color(), QColor(Qt::red));
+    QCOMPARE(*page()->edgeColor()->button()->shown(), QColor(0x1F, 0x5F, 0x9F));
     window()->applyButton()->click();
     QCOMPARE(own_parts::text(text_themes::load("stylers.xml"), own_parts::bookmarkSign), QColor(0x1F, 0x5F, 0x9F));
     QVERIFY(!window()->hasChanges());
@@ -640,7 +643,6 @@ void TestThemeEditor::offTakesTheColorOfNormalText()
     QVERIFY(page()->textColor()->button()->isEnabled());
     window()->showLanguage({});
     choose("Caret");
-    QVERIFY(page()->textColor()->box()->isHidden());
     QVERIFY(page()->textColor()->button()->isVisibleTo(page()));
     // It has no other color and no font.
     for (const QWidget *each : std::initializer_list<QWidget *>{page()->backgroundColor(), page()->fontList(), page()->sizeList(), page()->boldBox()})
@@ -678,17 +680,49 @@ void TestThemeEditor::bracesAndMarksShowAtOnce()
     }
 }
 
-void TestThemeEditor::aNamedColorCannotBeOff()
+void TestThemeEditor::everyColorHasABox()
 {
-    // Some themes give it a number, which is no style of the text.
-    edit("DarkModeDefault.xml");
     window()->showLanguage({});
-    choose("Caret");
-    QVERIFY(page()->textColor()->box()->isHidden());
-    QVERIFY(page()->textColor()->button()->isEnabled());
-    choose("Line numbers");
-    QVERIFY(!page()->textColor()->box()->isHidden());
-    QVERIFY(page()->fontList()->isVisibleTo(page()));
+    for (int item = 0; item < page()->partList()->count(); ++item) {
+        const QString part = page()->partList()->itemText(item);
+        if (!page()->partList()->itemData(item).isValid())
+            continue;
+        choose(part);
+        for (ColorChoice *each : {page()->textColor(), page()->backgroundColor(), page()->edgeColor(), page()->insideColor()}) {
+            if (each->isVisibleTo(page()))
+                QVERIFY2(each->box()->isHidden() == (heading() == "Normal text"), qPrintable(part));
+        }
+    }
+}
+
+void TestThemeEditor::aColorThatIsOffShowsWhatIsThere()
+{
+    window()->showLanguage({});
+    choose("Margin of the bookmarks");
+    ColorChoice *background = page()->backgroundColor();
+    const QColor own = *background->button()->shown();
+    const auto canvas = [this] { return *text_themes::load("stylers.xml").global("Default Style")->writtenBackground; };
+    background->box()->click();
+    QVERIFY(!background->button()->isEnabled());
+    QCOMPARE(*background->button()->shown(), canvas());
+    QCOMPARE(background->button()->text(), canvas().name().toUpper());
+    QCOMPARE(styled(SCI_GETMARGINBACKN, 1), styled(SCI_STYLEGETBACK, STYLE_DEFAULT));
+    // What is behind it changes.
+    choose("Normal text");
+    choose(background, Qt::red);
+    choose("Margin of the bookmarks");
+    QCOMPARE(*background->button()->shown(), QColor(Qt::red));
+    QCOMPARE(styled(SCI_GETMARGINBACKN, 1), red);
+    // The color of its own stayed in the file.
+    window()->applyButton()->click();
+    const ThemeStyle saved = *text_themes::load("stylers.xml").global("Bookmark margin");
+    QCOMPARE(*saved.writtenBackground, own);
+    QVERIFY(!saved.background.has_value());
+    reopen();
+    choose("Margin of the bookmarks");
+    QVERIFY(!page()->backgroundColor()->isOn());
+    page()->backgroundColor()->box()->click();
+    QCOMPARE(*page()->backgroundColor()->button()->shown(), own);
 }
 
 void TestThemeEditor::theColorWindow()
@@ -1386,33 +1420,39 @@ void TestThemeEditor::selectedTextHasItsColors()
 {
     window()->showLanguage({});
     choose(style_names::ofGlobal("Selected text colour"));
-    const auto isGiven = [this](const ScintillaEditBase *area, int element, const QColor &color) {
+    const auto isGiven = [](const ScintillaEditBase *area, int element, const QColor &color) {
         return (area->send(SCI_GETELEMENTCOLOUR, static_cast<Scintilla::uptr_t>(element)) & 0xFFFFFF) == (color.red() | color.green() << 8 | color.blue() << 16);
     };
     const ScintillaEditBase *sample = page()->sample()->textArea();
     const ScintillaEditBase *tab = m_window->documentTabs()->current()->textArea();
+    const auto hasLetters = [tab] { return tab->send(SCI_GETELEMENTISSET, SC_ELEMENT_SELECTION_SECONDARY_TEXT) != 0; };
     // Also when text was selected in another window later.
     choose(page()->backgroundColor(), Qt::red);
     for (const ScintillaEditBase *area : {sample, tab})
         QVERIFY(isGiven(area, SC_ELEMENT_SELECTION_SECONDARY_BACK, Qt::red));
-    // The text color counts only with its setting, also when that is changed meanwhile.
-    QVERIFY(!page()->textColor()->button()->isEnabled());
-    QVERIFY(page()->partNote()->text().contains("Preferences > Text area > Theme"));
-    QVERIFY(!page()->partNote()->isHidden());
-    m_preferences->open();
-    QCheckBox *own = nullptr;
-    for (QCheckBox *box : m_preferences->window()->findChild<ColorsPage *>()->findChildren<QCheckBox *>())
-        own = box;
-    QVERIFY(own != nullptr);
-    own->click();
-    QVERIFY(page()->textColor()->button()->isEnabled());
+    // Without its box the letters keep their own colors, which isn't one color.
+    QVERIFY(!page()->textColor()->isOn() && !page()->textColor()->button()->isEnabled());
+    QVERIFY(page()->textColor()->button()->text().isEmpty());
+    QVERIFY(page()->textColor()->box()->isEnabled());
     QVERIFY(page()->partNote()->isHidden());
+    page()->textColor()->box()->click();
+    QVERIFY(hasLetters() && page()->textColor()->button()->isEnabled());
     choose(page()->textColor(), Qt::blue);
     for (const ScintillaEditBase *area : {sample, tab})
         QVERIFY(isGiven(area, SC_ELEMENT_SELECTION_SECONDARY_TEXT, Qt::blue));
-    own->click();
-    QVERIFY(!page()->textColor()->button()->isEnabled());
-    QCOMPARE(tab->send(SCI_GETELEMENTISSET, SC_ELEMENT_SELECTION_SECONDARY_TEXT), 0);
+    window()->applyButton()->click();
+    QVERIFY(!window()->hasChanges());
+    // The choice is that of the program: another theme keeps it, and Cancel takes a new one back.
+    edit("DarkModeDefault.xml");
+    QVERIFY(hasLetters());
+    page()->textColor()->box()->click();
+    QVERIFY(!hasLetters() && window()->hasChanges());
+    reopen();
+    QVERIFY(hasLetters());
+    QVERIFY(m_settings->value("editor/selected-text-own-color").toBool());
+    // Nothing is left of it in Preferences.
+    m_preferences->open();
+    QVERIFY(m_preferences->window()->findChild<ColorsPage *>()->findChildren<QCheckBox *>().isEmpty());
 }
 
 void TestThemeEditor::theSearchFindsParts()

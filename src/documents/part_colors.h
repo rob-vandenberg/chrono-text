@@ -1,0 +1,54 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+//
+// Chrono Text, a text editor for Linux.
+// Copyright (C) 2026 Rob Vandenberg <RobVandenberg64@gmail.com>
+//
+// This program is free software: you can redistribute it and/or modify it
+// under the terms of the GNU Affero General Public License version 3 as
+// published by the Free Software Foundation.
+//
+// This program is distributed in the hope that it will be useful, but
+// WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU Affero
+// General Public License for more details.
+//
+// You should have received a copy of the GNU Affero General Public License
+// along with this program. If not, see <https://www.gnu.org/licenses/>.
+
+#pragma once
+
+#include <QColor>
+#include <QString>
+
+#include <optional>
+
+// --- Version ------------------------------------------------------------
+// part_colors.h 0.2.101
+
+// --- Version history ----------------------------------------------------
+// v0.2.101: Initial release
+
+namespace chrono_text {
+
+struct TextTheme;
+struct ThemeStyle;
+
+// What a color of the theme is when its tick box is off: what is behind a background, the color that letters have without their own, and the
+// standard color of what must be seen. A color that a theme file doesn't name at all isn't switched off.
+namespace part_colors {
+
+enum Kind { Text = 1, Background = 2 };  // the bits of a style's counted colours
+
+// The theme names the color, and it doesn't count.
+bool isOff(const ThemeStyle &style, Kind kind);
+bool isOff(const TextTheme &theme, const QString &name, Kind kind);
+
+// The color of the program's own light or dark theme, whichever fits the background: for the selection, the carets and the vertical edge.
+QColor standard(const TextTheme &theme, const QString &name, Kind kind);
+
+// What shows in place of the color of a global style when that is off; none when it isn't the same everywhere.
+std::optional<QColor> without(const TextTheme &theme, const QString &name, Kind kind);
+
+} // namespace part_colors
+
+} // namespace chrono_text

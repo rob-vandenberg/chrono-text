@@ -27,9 +27,10 @@ class QByteArray;
 class ScintillaEditBase;
 
 // --- Version ------------------------------------------------------------
-// text_marks.h 0.2.94
+// text_marks.h 0.2.101
 
 // --- Version history ----------------------------------------------------
+// v0.2.101: A kind without a color
 // v0.2.94: Initial release
 
 namespace chrono_text {
@@ -45,8 +46,10 @@ constexpr int colors = 5;  // 1 to 5
 constexpr int ofFind = 6;
 constexpr int kinds = 6;
 
-// What each kind looks like, as the text area has its colors: red in the lowest byte.
+// What each kind looks like, as the text area has its colors: red in the lowest byte. A kind without a color shows what is behind it, also another
+// mark.
 using Palette = std::array<int, kinds>;
+constexpr int noColor = -1;
 constexpr int transparency = 100;  // of 255: the text stays readable
 
 // For every text area that shows marks.

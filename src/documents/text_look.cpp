@@ -19,7 +19,9 @@
 
 #include "documents/line_numbers.h"
 #include "documents/margin_marks.h"
+#include "documents/part_colors.h"
 #include "documents/text_theme.h"
+#include "highlights/bracket_look.h"
 #include "view/fold_margin.h"
 
 #include <ScintillaEditBase.h>
@@ -31,9 +33,10 @@
 #include <array>
 
 // --- Version ------------------------------------------------------------
-// text_look.cpp 0.2.81
+// text_look.cpp 0.2.101
 
 // --- Version history ----------------------------------------------------
+// v0.2.101: An edge that is switched off has the standard color; brackets
 // v0.2.81: The empty part of Distraction Free
 // v0.2.80: Word wrap, the signs to fold and the symbols
 // v0.2.70: Bookmarks and changed lines
@@ -118,7 +121,9 @@ void applyEdge(ScintillaEditBase *area, const TextTheme &theme, const MarginsLoo
 {
     const QList<int> columns = edgeColumns(look.edgeColumns);
     const ThemeStyle *edge = theme.global(QStringLiteral("Edge colour"));
-    const Scintilla::sptr_t colour = scintillaColour(edge != nullptr && edge->foreground ? *edge->foreground : QColor(0xC0, 0xC0, 0xC0));
+    const bool isOff = edge != nullptr && part_colors::isOff(*edge, part_colors::Text);
+    const QColor without = isOff ? part_colors::standard(theme, edge->name, part_colors::Text) : QColor(0xC0, 0xC0, 0xC0);
+    const Scintilla::sptr_t colour = scintillaColour(edge != nullptr ? edge->foreground.value_or(without) : without);
     area->send(SCI_MULTIEDGECLEARALL);
     if (columns.isEmpty()) {
         area->send(SCI_SETEDGEMODE, EDGE_NONE);
@@ -223,6 +228,7 @@ void applyTextLook(ScintillaEditBase *area, const TextTheme &theme, const TextLo
     MarginMarks::of(area)->show(theme, look.margins);
     FoldMargin::of(area)->show(theme, look.margins.foldSigns);
     applySymbols(area, theme, look.symbols, look.symbolsLook);
+    BracketLook::of(area)->show(theme);
 }
 
 } // namespace chrono_text

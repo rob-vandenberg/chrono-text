@@ -17,6 +17,7 @@
 
 #include "search_results/result_look.h"
 
+#include "documents/part_colors.h"
 #include "documents/text_styler.h"
 #include "documents/text_theme.h"
 #include "search_results/found_text.h"
@@ -30,9 +31,10 @@
 #include <array>
 
 // --- Version ------------------------------------------------------------
-// result_look.cpp 0.2.72
+// result_look.cpp 0.2.101
 
 // --- Version history ----------------------------------------------------
+// v0.2.101: A current line whose background is switched off is not marked
 // v0.2.72: Initial release
 
 namespace chrono_text {
@@ -62,6 +64,8 @@ void showCurrentLine(ScintillaEditBase *area, const TextTheme &theme)
     if (part == nullptr)
         return;
     const auto line = std::find_if(part->styles.begin(), part->styles.end(), [](const ThemeStyle &style) { return style.id == result_style::currentLine; });
+    if (line != part->styles.end() && part_colors::isOff(*line, part_colors::Background))
+        area->send(SCI_RESETELEMENTCOLOUR, SC_ELEMENT_CARET_LINE_BACK);
     if (line == part->styles.end() || !line->background)
         return;
     constexpr sptr_t opaque = sptr_t(0xFF) << 24;

@@ -18,6 +18,7 @@
 #pragma once
 
 #include "documents/all_styles.h"
+#include "documents/part_colors.h"
 #include "documents/theme_changes.h"
 
 #include <QObject>
@@ -27,9 +28,10 @@
 class QSettings;
 
 // --- Version ------------------------------------------------------------
-// edited_theme.h 0.2.99
+// edited_theme.h 0.2.101
 
 // --- Version history ----------------------------------------------------
+// v0.2.101: Whether selected text has the color of the theme; what a part looks like without its color
 // v0.2.99: Parts that a theme file doesn't have yet
 // v0.1.62: Rename
 // v0.1.61: The user's own themes
@@ -50,6 +52,10 @@ struct ThemePart {
 
 // The default style of a theme.
 ThemePart normalText();
+// Its text color counts only when the user chose so, whatever the theme is.
+ThemePart selectedText();
+// What shows in place of a color of a part when that is off; none when it isn't the same everywhere.
+std::optional<QColor> colorWithout(const TextTheme &theme, const ThemePart &part, part_colors::Kind kind);
 
 // The theme that the Theme Editor changes, with the values for all styles. Every change shows at once in all tabs.
 class EditedTheme : public QObject
@@ -76,6 +82,9 @@ public:
     void change(const ThemePart &part, const std::function<void(ThemeStyle &)> &one);
     const AllStyles &allStyles() const;
     void setAllStyles(const AllStyles &styles);
+    // Whether selected text has the text color of the theme, in every theme.
+    bool hasSelectionColor() const;
+    void setSelectionColor(bool isOn);
 
     bool hasChanges() const;
     // Gives the files that could not be written; their changes stay.
@@ -99,10 +108,13 @@ signals:
     void changed();
 
 private:
+    void keepChoices();
+
     TextStyler &m_styler;
     QSettings &m_settings;
     ThemeChanges m_changes;
     AllStyles m_savedAll;
+    std::optional<bool> m_selectionBefore;  // the choice for selected text, until this one is saved
     QString m_name;
 };
 

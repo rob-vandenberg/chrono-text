@@ -27,9 +27,10 @@
 #include <QTimer>
 
 // --- Version ------------------------------------------------------------
-// match_background.h 0.2.83
+// match_background.h 0.2.101
 
 // --- Version history ----------------------------------------------------
+// v0.2.101: No color when the theme has it switched off
 // v0.2.83: The area of tabs that is not in use
 // v0.2.71: The same word elsewhere, matching tags and links
 // v0.2.69: The bar of Incremental Search has its own
@@ -55,7 +56,8 @@ public:
     // What to show; an empty query shows nothing.
     void show(const text_search::Query &query);
 
-    // The theme's own colour for matches; when that is the colour of the background, that of the text.
+    // The theme's own colour for matches; when that is the colour of the background, that of the text. No valid one when it is switched off:
+    // then nothing shows.
     static QColor colourIn(const TextStyler &styler, const QString &themePart = QStringLiteral("Find matches highlight all"));
     // The same for a part of the theme that colours the letters.
     static QColor textColourIn(const TextStyler &styler, const QString &themePart);

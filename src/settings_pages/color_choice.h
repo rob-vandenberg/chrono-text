@@ -17,18 +17,20 @@
 
 #pragma once
 
+#include "settings_pages/color_button.h"
+
 #include <QColor>
 #include <QWidget>
 
 #include <optional>
 
 class QCheckBox;
-class QPushButton;
 
 // --- Version ------------------------------------------------------------
-// color_choice.h 0.2.99
+// color_choice.h 0.2.101
 
 // --- Version history ----------------------------------------------------
+// v0.2.101: A color that is off shows what is there without it; the button has a circle
 // v0.2.99: A color that is in use while it is off isn't grey
 // v0.1.61: No tick box for a color that is always on
 // v0.1.58: Initial release
@@ -43,13 +45,14 @@ class ColorChoice : public QWidget
 public:
     explicit ColorChoice(QWidget *parent = nullptr);
 
-    // Without a color everything is grey; a color that can't be off has no tick box.
-    // `isInUse`: switched off, it is still the color that shows in the program, so it isn't grey.
-    void show(const std::optional<QColor> &color, bool isOn, bool canBeOff, bool isInUse = false);
+    // A color that can't be off has no tick box. Switched off, the button is grey and shows `without`: the color that is there then, or nothing
+    // when that isn't one color. Switched on without a color of its own, it starts with that one, else with `start`.
+    void show(const std::optional<QColor> &color, bool isOn, bool canBeOff, const std::optional<QColor> &without = std::nullopt, const QColor &start = Qt::black);
+    // The color of its own, also while it is off.
     const std::optional<QColor> &color() const { return m_color; }
     bool isOn() const;
     QCheckBox *box() const { return m_box; }
-    QPushButton *button() const { return m_button; }
+    ColorButton *button() const { return m_button; }
     // The title of the color window, and what a screen reader says.
     void setName(const QString &name);
 
@@ -62,10 +65,11 @@ private:
     void showColor();
 
     std::optional<QColor> m_color;
-    bool m_isInUse = false;
+    std::optional<QColor> m_without;
+    QColor m_start;
     QString m_name;
     QCheckBox *m_box;
-    QPushButton *m_button;
+    ColorButton *m_button;
 };
 
 } // namespace chrono_text

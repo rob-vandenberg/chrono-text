@@ -17,6 +17,7 @@
 
 #include "view/fold_margin.h"
 
+#include "documents/part_colors.h"
 #include "documents/text_theme.h"
 #include "view/folding.h"
 
@@ -27,9 +28,10 @@
 #include <array>
 
 // --- Version ------------------------------------------------------------
-// fold_margin.cpp 0.2.98
+// fold_margin.cpp 0.2.101
 
 // --- Version history ----------------------------------------------------
+// v0.2.101: Signs without a color inside show the margin, and the block with the caret can have that of the others
 // v0.2.98: What a theme gives no color has that of normal text
 // v0.2.80: Initial release
 
@@ -84,13 +86,16 @@ void FoldMargin::show(const TextTheme &theme, int signs)
         const std::array<int, 7> &kinds = signsOf[static_cast<std::size_t>(signs)];
         const sptr_t lines = scintillaColor(theme.textOf(QStringLiteral("Fold")));
         const sptr_t inside = scintillaColor(theme.backgroundOf(QStringLiteral("Fold")));
-        const sptr_t active = scintillaColor(theme.textOf(QStringLiteral("Fold active")));
+        const QString ofCaret = QStringLiteral("Fold active");
+        const sptr_t active = part_colors::isOff(theme, ofCaret, part_colors::Text) ? lines : scintillaColor(theme.textOf(ofCaret));
+        const bool isOpen = part_colors::isOff(theme, QStringLiteral("Fold"), part_colors::Background);  // what is behind the sign shows in it
+        constexpr sptr_t opaque = sptr_t(0xFF) << 24;
         for (std::size_t index = 0; index < kinds.size(); ++index) {
             const auto marker = static_cast<uptr_t>(firstMarker) + index;
             m_area->send(SCI_MARKERDEFINE, marker, kinds[index]);
             // The signs are drawn in what the text area calls their background; the simple ones are only filled.
             m_area->send(SCI_MARKERSETBACK, marker, lines);
-            m_area->send(SCI_MARKERSETFORE, marker, inside);
+            m_area->send(SCI_MARKERSETFORETRANSLUCENT, marker, isOpen ? inside : inside | opaque);
             m_area->send(SCI_MARKERSETBACKSELECTED, marker, active);
         }
         m_area->send(SCI_MARKERENABLEHIGHLIGHT, signs >= Circle ? 1 : 0);

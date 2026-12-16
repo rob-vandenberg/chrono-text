@@ -17,15 +17,17 @@
 
 #include "tabs/tab_look.h"
 
+#include "documents/part_colors.h"
 #include "documents/text_theme.h"
 
 #include <algorithm>
 #include <cmath>
 
 // --- Version ------------------------------------------------------------
-// tab_look.cpp 0.2.82
+// tab_look.cpp 0.2.101
 
 // --- Version history ----------------------------------------------------
+// v0.2.101: No color when the theme has it switched off
 // v0.2.82: Initial release
 
 namespace chrono_text {
@@ -73,6 +75,8 @@ std::array<QColor, colors> colorsOf(const TextTheme &theme, bool isDark, const Q
     std::array<QColor, colors> all;
     for (int number = 1; number <= colors; ++number) {
         const QString name = (isDark ? QStringLiteral("Tab color dark mode %1") : QStringLiteral("Tab color %1")).arg(number);
+        if (part_colors::isOff(theme, name, part_colors::Background))
+            continue;  // the tab looks as one without a color
         QColor color;
         for (const TextTheme *from : {&theme, &defaultTheme()}) {
             const ThemeStyle *style = from->global(name);

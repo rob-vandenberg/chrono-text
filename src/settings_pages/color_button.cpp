@@ -1,0 +1,80 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+//
+// Chrono Text, a text editor for Linux.
+// Copyright (C) 2026 Rob Vandenberg <RobVandenberg64@gmail.com>
+//
+// This program is free software: you can redistribute it and/or modify it
+// under the terms of the GNU Affero General Public License version 3 as
+// published by the Free Software Foundation.
+//
+// This program is distributed in the hope that it will be useful, but
+// WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU Affero
+// General Public License for more details.
+//
+// You should have received a copy of the GNU Affero General Public License
+// along with this program. If not, see <https://www.gnu.org/licenses/>.
+
+#include "settings_pages/color_button.h"
+
+#include "settings/program_scale.h"
+#include "settings/scaled_sizes.h"
+
+#include <QStyleOptionButton>
+#include <QStylePainter>
+
+#include <utility>
+
+// --- Version ------------------------------------------------------------
+// color_button.cpp 0.2.101
+
+// --- Version history ----------------------------------------------------
+// v0.2.101: Initial release
+
+namespace chrono_text {
+
+namespace {
+
+constexpr int circleSize = 16;  // pixels at 100%
+constexpr int beforeCircle = 8;
+constexpr int buttonWidth = 110;
+
+} // namespace
+
+ColorButton::ColorButton(QWidget *parent)
+    : QPushButton(parent)
+{
+    setAutoDefault(false);
+    setScaledFixedWidth(this, buttonWidth);
+    whenScaled(this, [this] { update(); });
+}
+
+void ColorButton::show(const std::optional<QColor> &color)
+{
+    m_color = color;
+    setText(color ? color->name().toUpper() : QString());
+    update();
+}
+
+void ColorButton::paintEvent(QPaintEvent *)
+{
+    QStylePainter painter(this);
+    QStyleOptionButton option;
+    initStyleOption(&option);
+    const QString code = std::exchange(option.text, QString());
+    painter.drawControl(QStyle::CE_PushButton, option);
+    if (!m_color)
+        return;
+    const int size = scaledSize(circleSize);
+    const int between = scaledSize(beforeCircle);
+    const int letters = fontMetrics().horizontalAdvance(code);
+    const int left = (width() - letters - between - size) / 2;
+    painter.drawItemText(QRect(left, 0, letters, height()), Qt::AlignLeft | Qt::AlignVCenter | Qt::TextSingleLine, option.palette, isEnabled(), code, QPalette::ButtonText);
+    painter.setRenderHint(QPainter::Antialiasing);
+    constexpr double half = 0.5;  // the edge lies inside the circle
+    painter.setPen(QPen(QColor(0x80, 0x80, 0x80), 1));
+    painter.setBrush(*m_color);
+    painter.drawEllipse(QRectF(left + letters + between, (height() - size) / 2, size, size).adjusted(half, half, -half, -half));
+}
+
+} // namespace chrono_text

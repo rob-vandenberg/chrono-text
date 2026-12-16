@@ -23,9 +23,10 @@
 #include <QPixmap>
 
 // --- Version ------------------------------------------------------------
-// color_square.cpp 0.2.94
+// color_square.cpp 0.2.101
 
 // --- Version history ----------------------------------------------------
+// v0.2.101: Empty without a color
 // v0.2.94: Initial release
 
 namespace chrono_text {
@@ -34,7 +35,7 @@ QIcon colorSquare(const QColor &color)
 {
     constexpr int side = 16;  // pixels at 100%
     QPixmap picture(scaledSize(side), scaledSize(side));
-    picture.fill(color);
+    picture.fill(color.isValid() ? color : QColor(Qt::transparent));
     QPainter painter(&picture);
     painter.setPen(themeColour(ThemeColour::Frame));
     painter.drawRect(picture.rect().adjusted(0, 0, -1, -1));

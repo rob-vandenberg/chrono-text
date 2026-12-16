@@ -1,10 +1,11 @@
 cmake_minimum_required(VERSION 3.16)
-project(chrono-text VERSION 0.2.100 LANGUAGES CXX)
+project(chrono-text VERSION 0.2.101 LANGUAGES CXX)
 
 # --- Version ------------------------------------------------------------
-# CMakeLists.txt 0.2.100
+# CMakeLists.txt 0.2.101
 
 # --- Version history ----------------------------------------------------
+# v0.2.101: A tick box for every color of a theme
 # v0.2.100: The sample of the Theme Editor has the margins and everything that a theme colors
 # v0.2.99: Parts of the text area that only our themes have
 # v0.2.98: The colors of normal text where a theme has none, and pages that are never too wide
@@ -218,6 +219,7 @@ add_library(chrono_text_core STATIC
     src/documents/old_version.cpp
     src/documents/derived_styles.cpp
     src/documents/own_parts.cpp
+    src/documents/part_colors.cpp
     src/documents/text_theme.cpp
     src/character_panel/character_list.cpp
     src/character_panel/character_panel.cpp
@@ -363,6 +365,7 @@ add_library(chrono_text_core STATIC
     src/search_results/text_in_memory.cpp
     src/search/text_in_view.cpp
     src/highlights/bracket_light.cpp
+    src/highlights/bracket_look.cpp
     src/highlights/bracket_lights.cpp
     src/highlights/highlight_rules.cpp
     src/highlights/link_finder.cpp
@@ -396,6 +399,7 @@ add_library(chrono_text_core STATIC
     src/settings_pages/languages_page.cpp
     src/settings_pages/file_types_page.cpp
     src/settings_pages/language_list.cpp
+    src/settings_pages/color_button.cpp
     src/settings_pages/color_choice.cpp
     src/settings_pages/printing_page.cpp
     src/settings_pages/files_pages.cpp
@@ -939,6 +943,12 @@ target_compile_options(test_theme_editor PRIVATE -Wall -Wextra -Wpedantic)
 target_link_libraries(test_theme_editor PRIVATE chrono_text_core Qt6::Test)
 add_test(NAME test_theme_editor COMMAND test_theme_editor)
 set_tests_properties(test_theme_editor PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_QPA_PLATFORM=offscreen:size=1920x1080")
+
+add_executable(test_switched_off_colors tests/test_switched_off_colors.cpp)
+target_compile_options(test_switched_off_colors PRIVATE -Wall -Wextra -Wpedantic)
+target_link_libraries(test_switched_off_colors PRIVATE chrono_text_core Qt6::Test)
+add_test(NAME test_switched_off_colors COMMAND test_switched_off_colors)
+set_tests_properties(test_switched_off_colors PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_QPA_PLATFORM=offscreen:size=1920x1080")
 
 add_executable(test_theme_sample tests/test_theme_sample.cpp)
 target_compile_options(test_theme_sample PRIVATE -Wall -Wextra -Wpedantic)

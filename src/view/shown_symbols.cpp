@@ -17,6 +17,7 @@
 
 #include "view/shown_symbols.h"
 
+#include "documents/part_colors.h"
 #include "documents/text_theme.h"
 
 #include <SciLexer.h>
@@ -29,9 +30,10 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// shown_symbols.cpp 0.2.98
+// shown_symbols.cpp 0.2.101
 
 // --- Version history ----------------------------------------------------
+// v0.2.101: Symbols whose color is switched off have that of the letters
 // v0.2.98: What a theme gives no color has that of normal text
 // v0.2.80: Initial release
 
@@ -83,10 +85,10 @@ QByteArray codePoint(char32_t code)
     return QStringLiteral("U+%1").arg(QString::number(static_cast<uint>(code), 16).toUpper(), 4, u'0').toLatin1();
 }
 
-// The colour of the theme, opaque; none when it isn't wanted.
+// The colour of the theme, opaque; none when it isn't wanted or is switched off.
 std::optional<sptr_t> colorOf(const TextTheme &theme, const char *part, bool isWanted)
 {
-    if (!isWanted)
+    if (!isWanted || part_colors::isOff(theme, QLatin1String(part), part_colors::Text))
         return std::nullopt;
     const QColor color = theme.textOf(QLatin1String(part));
     return sptr_t(color.red()) | (sptr_t(color.green()) << 8) | (sptr_t(color.blue()) << 16) | (sptr_t(0xFF) << 24);

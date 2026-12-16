@@ -697,7 +697,7 @@ Open it?</source>
 <context>
     <name>Documents</name>
     <message>
-        <location filename="../src/documents/document.cpp" line="+207"/>
+        <location filename="../src/documents/document.cpp" line="+210"/>
         <source>new %1</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3785,18 +3785,8 @@ Open it?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+18"/>
+        <location line="+17"/>
         <source>The Theme Editor is open: the tabs show the theme you edit there until you close it.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location line="+4"/>
-        <source>Selected text</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>Give selected text its own color, from the theme</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -4048,7 +4038,7 @@ Open it?</source>
     <message>
         <location line="+1"/>
         <location filename="../src/settings_pages/printing_page.cpp" line="+49"/>
-        <location filename="../src/theme_editor/theme_page.cpp" line="+142"/>
+        <location filename="../src/theme_editor/theme_page.cpp" line="+144"/>
         <source>Size:</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5393,14 +5383,14 @@ Open it?</source>
     <message>
         <location line="+2"/>
         <location filename="../src/theme_editor/theme_page.cpp" line="+1"/>
-        <location line="+70"/>
+        <location line="+78"/>
         <source>Bold</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+1"/>
-        <location filename="../src/theme_editor/theme_page.cpp" line="-69"/>
-        <location line="+69"/>
+        <location filename="../src/theme_editor/theme_page.cpp" line="-77"/>
+        <location line="+77"/>
         <source>Italic</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5415,7 +5405,7 @@ Open it?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/theme_editor/theme_page.cpp" line="-76"/>
+        <location filename="../src/theme_editor/theme_page.cpp" line="-84"/>
         <source>Text color:</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5426,7 +5416,7 @@ Open it?</source>
     </message>
     <message>
         <location line="+7"/>
-        <location line="+69"/>
+        <location line="+77"/>
         <source>Underline</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5436,7 +5426,7 @@ Open it?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-79"/>
+        <location line="-87"/>
         <source>Click on what you want to change</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5456,7 +5446,7 @@ Open it?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+59"/>
+        <location line="+67"/>
         <source>The values are those of &quot;One value for all styles&quot; in the list of parts above.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5481,7 +5471,7 @@ Open it?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+281"/>
+        <location line="+274"/>
         <source>%1 (not on this computer)</source>
         <translation type="unfinished"></translation>
     </message>
@@ -8610,12 +8600,12 @@ Open it?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/theme_editor/theme_page.cpp" line="-387"/>
+        <location filename="../src/theme_editor/theme_page.cpp" line="-388"/>
         <source>Same as normal text</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+356"/>
+        <location line="+360"/>
         <source>This theme file is damaged: %1</source>
         <translation type="unfinished"></translation>
     </message>
@@ -8627,11 +8617,6 @@ Open it?</source>
     <message>
         <location line="+2"/>
         <source>What is grey is the same for all styles, see &quot;All languages&quot;.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location line="+2"/>
-        <source>Selected text keeps its own colors now. To give it this text color, switch on &quot;Give selected text its own color, from the theme&quot; in Preferences &gt; Text area &gt; Theme.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -11074,12 +11059,12 @@ Open it?</source>
 <context>
     <name>chrono_text::ColorsPage</name>
     <message>
-        <location filename="../src/settings_pages/colors_page.cpp" line="+65"/>
+        <location filename="../src/settings_pages/colors_page.cpp" line="+71"/>
         <source>The theme &quot;%1&quot; isn&apos;t there. The default theme is used instead.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+63"/>
+        <location line="+64"/>
         <source>Theme in light mode</source>
         <translation type="unfinished"></translation>
     </message>
@@ -11347,19 +11332,19 @@ Open it?</source>
 <context>
     <name>chrono_text::DocumentList</name>
     <message>
-        <location filename="../src/document_list/document_list.cpp" line="+119"/>
+        <location filename="../src/document_list/document_list.cpp" line="+120"/>
         <source>Name</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+0"/>
-        <location line="+246"/>
+        <location line="+247"/>
         <source>Ext.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-246"/>
-        <location line="+247"/>
+        <location line="-247"/>
+        <location line="+248"/>
         <source>Path</source>
         <translation type="unfinished"></translation>
     </message>
@@ -12784,7 +12769,7 @@ Keep this file in editor?</source>
 <context>
     <name>chrono_text::MarkCommands</name>
     <message>
-        <location filename="../src/marks/mark_commands.cpp" line="+75"/>
+        <location filename="../src/marks/mark_commands.cpp" line="+76"/>
         <source>Mark: stopped</source>
         <translation type="unfinished"></translation>
     </message>
@@ -13259,7 +13244,7 @@ The settings of now would replace those in the folder.</source>
 <context>
     <name>chrono_text::TextLinks</name>
     <message>
-        <location filename="../src/highlights/text_links.cpp" line="+216"/>
+        <location filename="../src/highlights/text_links.cpp" line="+221"/>
         <source>The link can&apos;t be opened: &quot;%1&quot;.</source>
         <translation type="unfinished"></translation>
     </message>

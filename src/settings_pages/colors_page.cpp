@@ -19,7 +19,6 @@
 
 #include "documents/text_theme.h"
 
-#include <QCheckBox>
 #include <QComboBox>
 #include <QEvent>
 #include <QLabel>
@@ -28,9 +27,10 @@
 #include <QVBoxLayout>
 
 // --- Version ------------------------------------------------------------
-// colors_page.cpp 0.2.97
+// colors_page.cpp 0.2.101
 
 // --- Version history ----------------------------------------------------
+// v0.2.101: The color of selected text is chosen in the Theme Editor
 // v0.2.97: An import says which theme it doesn't find
 // v0.1.66: Import and Export
 // v0.1.62: A theme that gets another name
@@ -85,7 +85,6 @@ ColorsPage::ColorsPage(TextStyler &styler, QSettings &settings)
     , m_styler(styler)
     , m_settings(settings)
     , m_saved(styler.modeThemes())
-    , m_savedSelection(styler.look().hasOwnSelectionColor)
     , m_light(new QComboBox)
     , m_dark(new QComboBox)
 {
@@ -103,12 +102,9 @@ ColorsPage::ColorsPage(TextStyler &styler, QSettings &settings)
     const auto showEditor = [this] { m_editorNote->setVisible(m_styler.isEditing()); };
     connect(&m_styler, &TextStyler::editingChanged, this, showEditor);
     showEditor();
-    m_selection = tick(group(QT_TRANSLATE_NOOP("Settings", "Selected text")),
-                       QT_TRANSLATE_NOOP("Settings", "Give selected text its own color, from the theme"));
     fillLists();
     showTexts();
-    use(m_saved, m_savedSelection);
-    connect(m_selection, &QCheckBox::toggled, this, &ColorsPage::takeSelection);
+    use(m_saved);
     connect(&m_styler, &TextStyler::themeRenamed, this, [this](const QString &from, const QString &to) {
         for (QString *each : {&m_saved.light, &m_saved.dark}) {
             if (*each == from)
@@ -141,7 +137,7 @@ void ColorsPage::fillLists()
 
 bool ColorsPage::hasChanges() const
 {
-    return m_styler.modeThemes() != m_saved || m_styler.look().hasOwnSelectionColor != m_savedSelection;
+    return m_styler.modeThemes() != m_saved || (m_selectionBefore && m_styler.look().hasOwnSelectionColor != *m_selectionBefore);
 }
 
 void ColorsPage::save()
@@ -149,13 +145,17 @@ void ColorsPage::save()
     m_saved = m_styler.modeThemes();
     m_settings.setValue(lightKey, m_saved.light);
     m_settings.setValue(darkKey, m_saved.dark);
-    m_savedSelection = m_styler.look().hasOwnSelectionColor;
-    keepSelectionColor(m_settings, m_styler.look());
+    if (m_selectionBefore)
+        keepSelectionColor(m_settings, m_styler.look());
+    m_selectionBefore.reset();
 }
 
 void ColorsPage::revert()
 {
-    use(m_saved, m_savedSelection);
+    if (m_selectionBefore)
+        setSelectionColor(*m_selectionBefore);
+    m_selectionBefore.reset();
+    use(m_saved);
 }
 
 void ColorsPage::write(QSettings &settings) const
@@ -186,12 +186,15 @@ void ColorsPage::load(const QSettings &settings)
         m_missing.append(text_themes::shownName(name));
         return byDefault;
     };
-    use({kept(lightKey, text_themes::lightDefault), kept(darkKey, text_themes::darkDefault)}, keptTextLook(&settings).hasOwnSelectionColor);
+    if (!m_selectionBefore)
+        m_selectionBefore = m_styler.look().hasOwnSelectionColor;
+    setSelectionColor(keptTextLook(&settings).hasOwnSelectionColor);
+    use({kept(lightKey, text_themes::lightDefault), kept(darkKey, text_themes::darkDefault)});
 }
 
 void ColorsPage::restoreDefaults()
 {
-    use({}, TextLook().hasOwnSelectionColor);
+    use({});
 }
 
 QComboBox *ColorsPage::lightList() const
@@ -211,23 +214,21 @@ void ColorsPage::changeEvent(QEvent *event)
         showTexts();
 }
 
-void ColorsPage::use(const ModeThemes &themes, bool hasOwnSelectionColor)
+void ColorsPage::use(const ModeThemes &themes)
 {
     m_styler.setModeThemes(themes);
     const QSignalBlocker quietLight(m_light);
     const QSignalBlocker quietDark(m_dark);
     m_light->setCurrentIndex(m_light->findData(themes.light));
     m_dark->setCurrentIndex(m_dark->findData(themes.dark));
-    m_selection->setChecked(hasOwnSelectionColor);
-    takeSelection();
+    emit changed();
 }
 
-void ColorsPage::takeSelection()
+void ColorsPage::setSelectionColor(bool isOn)
 {
     TextLook look = m_styler.look();
-    look.hasOwnSelectionColor = m_selection->isChecked();
+    look.hasOwnSelectionColor = isOn;
     m_styler.setLook(look);
-    emit changed();
 }
 
 void ColorsPage::showTexts()

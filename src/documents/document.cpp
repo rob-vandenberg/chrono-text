@@ -20,6 +20,7 @@
 #include "documents/bookmarks.h"
 #include "documents/changed_lines.h"
 #include "documents/column_editing.h"
+#include "highlights/bracket_look.h"
 #include "marks/text_marks.h"
 #include "text_area_keys.h"
 #include "documents/text_place.h"
@@ -35,9 +36,10 @@
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// document.cpp 0.2.94
+// document.cpp 0.2.101
 
 // --- Version history ----------------------------------------------------
+// v0.2.101: Each text area marks its own brackets
 // v0.2.94: Mark
 // v0.2.92: The limits of a large file; a text larger than 2 GB
 // v0.2.89: A name the user gave a tab without a file
@@ -133,6 +135,7 @@ ScintillaEditBase *Document::addTextArea(QWidget *areaParent)
     auto *added = new ScintillaEditBase(areaParent);
     added->send(SCI_SETDOCPOINTER, 0, m_textArea->send(SCI_GETDOCPOINTER));
     setUp(added);
+    BracketLook::of(added)->differFrom(*BracketLook::of(m_textArea));
     added->send(SCI_SETCHANGEHISTORY, static_cast<Scintilla::uptr_t>(m_textArea->send(SCI_GETCHANGEHISTORY)));
     added->send(SCI_SETWRAPMODE, m_wrapsLines.value_or(false) ? SC_WRAP_WORD : SC_WRAP_NONE);
     added->send(SCI_SETZOOM, static_cast<Scintilla::uptr_t>(m_textArea->send(SCI_GETZOOM)));
