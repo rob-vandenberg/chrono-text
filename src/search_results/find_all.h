@@ -27,9 +27,10 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// find_all.h 0.2.72
+// find_all.h 0.2.73
 
 // --- Version history ----------------------------------------------------
+// v0.2.73: Find in Files
 // v0.2.72: Initial release
 
 namespace chrono_text {
@@ -73,10 +74,12 @@ private:
     ResultManner m_manner;
     FoundResults m_results;
     int m_hits = 0;
+    qsizetype m_text = 0;
     bool m_tookTooLong = false;
     bool m_isSearching = false;
     QElapsedTimer m_clock;
     std::unique_ptr<Job> m_job;
+    int m_jobNumber = 0;  // of the last one
 };
 
 } // namespace chrono_text

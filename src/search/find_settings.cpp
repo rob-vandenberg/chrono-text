@@ -20,9 +20,10 @@
 #include <QSettings>
 
 // --- Version ------------------------------------------------------------
-// find_settings.cpp 0.2.72
+// find_settings.cpp 0.2.73
 
 // --- Version history ----------------------------------------------------
+// v0.2.73: Find in Files
 // v0.2.72: The list of search results
 // v0.1.57: Replacing without a question or without going on, expressions backward, and how much is remembered
 // v0.1.45: Initial release
@@ -44,6 +45,10 @@ const QString oneResultKey = QStringLiteral("search/one-result-per-line");
 const QString staysOpenKey = QStringLiteral("search/stay-open-after-find-all");
 const QString rememberedTextsKey = QStringLiteral("search/remembered-texts");
 const QString rememberedReplacementsKey = QStringLiteral("search/remembered-replacements");
+const QString rememberedFiltersKey = QStringLiteral("search/remembered-filters");
+const QString rememberedFoldersKey = QStringLiteral("search/remembered-folders");
+const QString currentFolderKey = QStringLiteral("search/start-in-current-folder");
+const QString savedFilesKey = QStringLiteral("search/search-saved-files");
 
 } // namespace
 
@@ -73,6 +78,10 @@ FindSettings keptFindSettings(const QSettings *settings)
     take(staysOpenKey, find.staysOpenAfterFindAll);
     takeBetween(rememberedTextsKey, find.rememberedTexts, 0, FindSettings::mostRemembered);
     takeBetween(rememberedReplacementsKey, find.rememberedReplacements, 0, FindSettings::mostRemembered);
+    takeBetween(rememberedFiltersKey, find.rememberedFilters, 0, FindSettings::mostRemembered);
+    takeBetween(rememberedFoldersKey, find.rememberedFolders, 0, FindSettings::mostRemembered);
+    take(currentFolderKey, find.startsInCurrentFolder);
+    take(savedFilesKey, find.searchesSavedFiles);
     return find;
 }
 
@@ -91,6 +100,10 @@ void keepFindSettings(QSettings &settings, const FindSettings &find)
     settings.setValue(staysOpenKey, find.staysOpenAfterFindAll);
     settings.setValue(rememberedTextsKey, find.rememberedTexts);
     settings.setValue(rememberedReplacementsKey, find.rememberedReplacements);
+    settings.setValue(rememberedFiltersKey, find.rememberedFilters);
+    settings.setValue(rememberedFoldersKey, find.rememberedFolders);
+    settings.setValue(currentFolderKey, find.startsInCurrentFolder);
+    settings.setValue(savedFilesKey, find.searchesSavedFiles);
 }
 
 } // namespace chrono_text

@@ -21,14 +21,15 @@
 #include "documents/encodings.h"
 
 #include <QRegularExpression>
-#include <QStringDecoder>
+#include <QUtf8StringView>
 
 #include <uchardet/uchardet.h>
 
 // --- Version ------------------------------------------------------------
-// encoding_detection.cpp 0.1.55
+// encoding_detection.cpp 0.2.73
 
 // --- Version history ----------------------------------------------------
+// v0.2.73: Find in Files: valid UTF-8 is recognized faster
 // v0.1.55: The settings of Files
 // v0.0.14: Initial release
 
@@ -80,9 +81,7 @@ QString guessedCharacterSet(const QByteArray &bytes)
 
 bool isValidUtf8(const QByteArray &bytes)
 {
-    QStringDecoder decoder(QStringConverter::Utf8, QStringConverter::Flag::Stateless);
-    const QString text = decoder.decode(bytes);
-    return !decoder.hasError();
+    return QUtf8StringView(bytes).isValidUtf8();
 }
 
 bool isAscii(const QByteArray &bytes)

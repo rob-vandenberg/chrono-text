@@ -26,9 +26,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// match_counter.h 0.1.50
+// match_counter.h 0.2.73
 
 // --- Version history ----------------------------------------------------
+// v0.2.73: The end of a count with a regular expression is never missed
 // v0.1.50: Regular expressions, in a thread of their own
 // v0.1.45: Initial release
 
@@ -74,6 +75,7 @@ private:
     bool m_isCounting = false;
     QTimer m_next;
     // A regular expression can't stop and go on: it counts in a copy of the text, beside the program.
+    int m_jobNumber = 0;  // of the last one
     std::unique_ptr<Job> m_job;
 };
 

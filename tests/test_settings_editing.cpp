@@ -48,9 +48,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_settings_editing.cpp 0.1.60
+// test_settings_editing.cpp 0.2.73
 
 // --- Version history ----------------------------------------------------
+// v0.2.73: Find in Files
 // v0.1.60: The page Edit theme is gone
 // v0.1.57: The sub-sections Styles and File types
 // v0.1.54: The section Window
@@ -343,7 +344,7 @@ void TestSettingsEditing::greySettingsChangeAndKeepNothing()
     typing()->dragBox()->click();
     m_preferences->window()->apply();
     for (const QString &key : m_settings->allKeys())
-        QVERIFY2(!key.contains("fold") && !key.contains("date-") && !key.contains("complet") && !key.contains("automatic"), qPrintable(key));
+        QVERIFY2(!(key.contains("fold") && !key.contains("folder")) && !key.contains("date-") && !key.contains("complet") && !key.contains("automatic"), qPrintable(key));
 }
 
 void TestSettingsEditing::theFieldsOfAGroupStartAtTheSamePlace()

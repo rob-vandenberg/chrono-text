@@ -1,10 +1,11 @@
 cmake_minimum_required(VERSION 3.16)
-project(chrono-text VERSION 0.2.72 LANGUAGES CXX)
+project(chrono-text VERSION 0.2.73 LANGUAGES CXX)
 
 # --- Version ------------------------------------------------------------
-# CMakeLists.txt 0.2.72
+# CMakeLists.txt 0.2.73
 
 # --- Version history ----------------------------------------------------
+# v0.2.73: Find in Files
 # v0.2.72: The list of search results
 # v0.2.71: The same word elsewhere, matching tags and links
 # v0.2.70: Bookmarks and changed lines
@@ -228,7 +229,13 @@ add_library(chrono_text_core STATIC
     src/search/match_background.cpp
     src/panels/dock_panel.cpp
     src/search_results/find_all.cpp
+    src/search_results/find_in_files.cpp
     src/search_results/found_file.cpp
+    src/search/file_filters.cpp
+    src/search/file_walk.cpp
+    src/search/finder_files.cpp
+    src/search/search_progress_window.cpp
+    src/documents/text_file.cpp
     src/search_results/found_text.cpp
     src/search_results/moving_places.cpp
     src/search_results/result_list.cpp
@@ -528,6 +535,12 @@ target_compile_options(test_search_results PRIVATE -Wall -Wextra -Wpedantic)
 target_link_libraries(test_search_results PRIVATE chrono_text_core Qt6::Test)
 add_test(NAME test_search_results COMMAND test_search_results)
 set_tests_properties(test_search_results PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+
+add_executable(test_find_in_files tests/test_find_in_files.cpp)
+target_compile_options(test_find_in_files PRIVATE -Wall -Wextra -Wpedantic)
+target_link_libraries(test_find_in_files PRIVATE chrono_text_core Qt6::Test)
+add_test(NAME test_find_in_files COMMAND test_find_in_files)
+set_tests_properties(test_find_in_files PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
 
 add_executable(test_text_place tests/test_text_place.cpp)
 target_compile_options(test_text_place PRIVATE -Wall -Wextra -Wpedantic)

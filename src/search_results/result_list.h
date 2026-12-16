@@ -30,9 +30,10 @@
 class ScintillaEditBase;
 
 // --- Version ------------------------------------------------------------
-// result_list.h 0.2.72
+// result_list.h 0.2.73
 
 // --- Version history ----------------------------------------------------
+// v0.2.73: Find in Files: how many files were skipped
 // v0.2.72: Initial release
 
 namespace chrono_text {
@@ -48,6 +49,7 @@ struct FoundResults {
     QString text;    // what was searched
     QString manner;  // "Normal: Case/Word"
     int searched = 0;  // files
+    int skipped = 0;   // files and folders
     bool isStopped = false;
     std::vector<File> files;  // those with results
 };
@@ -93,7 +95,7 @@ public:
     void clear();
 
     // "12 hits in 3 files of 40 searched".
-    static QString summary(int hits, int files, int searched, const CLocalization &localization);
+    static QString summary(int hits, int files, int searched, const CLocalization &localization, int skipped = 0);
     static QString mannerOf(const SearchOptions &options);
 
 signals:
@@ -111,6 +113,7 @@ private:
         QString text;
         QString manner;
         int searched = 0;
+        int skipped = 0;
         bool isStopped = false;
     };
     struct Row {

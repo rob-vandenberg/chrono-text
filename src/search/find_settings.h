@@ -20,9 +20,10 @@
 class QSettings;
 
 // --- Version ------------------------------------------------------------
-// find_settings.h 0.2.72
+// find_settings.h 0.2.73
 
 // --- Version history ----------------------------------------------------
+// v0.2.73: Find in Files
 // v0.2.72: The list of search results
 // v0.1.57: Replacing without a question or without going on, expressions backward, and how much is remembered
 // v0.1.45: Initial release
@@ -48,6 +49,10 @@ struct FindSettings {
     bool staysOpenAfterFindAll = false;
     int rememberedTexts = 10;         // of Find what; 0: none
     int rememberedReplacements = 10;  // of Replace with
+    int rememberedFilters = 10;
+    int rememberedFolders = 10;
+    bool startsInCurrentFolder = false;  // Find in Files: that of the current file, instead of the last one
+    bool searchesSavedFiles = false;     // never the unsaved text of a tab
     bool operator==(const FindSettings &) const = default;
 };
 

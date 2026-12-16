@@ -1,9 +1,10 @@
 #include "menus.h"
 
 // --- Version ------------------------------------------------------------
-// search_menu.cpp 0.2.72
+// search_menu.cpp 0.2.73
 
 // --- Version history ----------------------------------------------------
+// v0.2.73: Find in Files
 // v0.2.72: The list of search results
 // v0.2.70: Bookmarks and changed lines
 // v0.2.69: The commands that go to a place
@@ -16,7 +17,7 @@ const MenuDefinition &searchMenu()
 {
     static const MenuDefinition menu{QT_TRANSLATE_NOOP("Menu", "&Search"), {
         {0, QT_TRANSLATE_NOOP("Menu", "&Find..."), "Ctrl+F", Command::Find},
-        {0, QT_TRANSLATE_NOOP("Menu", "Find in Fi&les..."), "Ctrl+Shift+F"},
+        {0, QT_TRANSLATE_NOOP("Menu", "Find in Fi&les..."), "Ctrl+Shift+F", Command::FindInFiles},
         {0, QT_TRANSLATE_NOOP("Menu", "Find &Next"), "F3", Command::FindNext},
         {0, QT_TRANSLATE_NOOP("Menu", "Find &Previous"), "Shift+F3", Command::FindPrevious},
         {0, QT_TRANSLATE_NOOP("Menu", "&Select and Find Next"), "Ctrl+F3", Command::SelectAndFindNext},

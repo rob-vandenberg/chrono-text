@@ -50,9 +50,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_settings_appearance.cpp 0.2.71
+// test_settings_appearance.cpp 0.2.73
 
 // --- Version history ----------------------------------------------------
+// v0.2.73: Find in Files
 // v0.2.71: The page Highlighting works
 // v0.2.70: The margin marks work
 // v0.1.60: The page Edit theme is gone
@@ -511,7 +512,7 @@ void TestSettingsAppearance::greySettingsChangeAndKeepNothing()
     section()->selectionBox()->click();
     m_preferences->window()->applyButton()->click();
     for (const QString &key : m_settings->allKeys())
-        QVERIFY2(!key.contains("fold") && !key.contains("wrap"), qPrintable(key));
+        QVERIFY2(!(key.contains("fold") && !key.contains("folder")) && !key.contains("wrap"), qPrintable(key));
 }
 
 void TestSettingsAppearance::theWheelScrollsThePage()

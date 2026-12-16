@@ -499,8 +499,9 @@ to 4), and the owner's decisions.
       1024 characters (1 to 9999); search only in a selection from 1024 characters (1 to 9999); a monospaced font in the
       fields of Find (off); highlight all matches while Find is open (on). Ask before Replace All in All Opened Documents (on).
       Replace stays at the replaced text and doesn't look for the next match (off). Allow searching backward with a regular expression (off).
-      How many texts "Find what" and "Replace with" remember, 0 to 30 (10). Grey: the same for Filters and Folder.
-   2. Grey: Find in Files and Search on Internet.
+      How many texts "Find what" and "Replace with" remember, 0 to 30 (10). The same for Filters and Folder.
+   2. Find in Files: start in the folder of the current file (off); search the saved file, not the open tab (off); one result per line (on); keep Find open after it (off).
+   3. Grey: Search on Internet.
 13. Window, between Editing and Files, with the sub-sections Tabs, and Toolbar and menus; Window itself has no page. The rules of
    item 7 hold here too, and a change works at once, also on the open tabs.
    1. Tabs. The active tab: a colored bar on it (on); another color for the other tabs (on); off, all tabs look as the active one.
@@ -578,8 +579,8 @@ to 4), and the owner's decisions.
    window open or closed, with the last text and options, also after a restart; with no text they open the window. They
    are ordinary commands, in the sub-section Search of Keyboard shortcuts, and work in the window too.
    Each has its own direction, whatever Backward direction says.
-2. The window has the tabs Find and Replace. It is not modal and stands above the main window only. Its height is fixed and
-   the same on both tabs, its width is the user's; size and place are remembered. Esc, Close and the title bar hide it, and
+2. The window has the tabs Find, Replace and Find in Files. It is not modal and stands above the main window only. Its height is
+   fixed, and larger on Find in Files, its width is the user's; size and place are remembered. Esc, Close and the title bar hide it, and
    the text gets the focus back.
 3. Opening it from the text fills "Find what" with the selected text, or else the word at the caret; when that is too long
    or there is none, the last text stays. The field gets the focus with its text selected. Ctrl+F in the window itself
@@ -602,7 +603,7 @@ to 4), and the owner's decisions.
 11. Transparency (on): the window is see-through when it loses the focus, or always, as far as the slider says (60%; 20% to 100%).
 12. In a file of 200 MB, typing and scrolling never wait for counting or the background. A search never changes the text, its
     saved state or its undo history.
-13. Grey until their version comes: the two Find All buttons.
+13. The two Find All buttons: see "Search results".
 14. Both fields hold at most 32,767 characters. When a text is cut off, however it came in, the bottom line says so in red.
 
 ### Going to places (the rest of the Search menu; description 17)
@@ -633,7 +634,7 @@ to 4), and the owner's decisions.
 2. Find All in Current Document (with In selection: only there) and Find All in All Opened Documents put their results in the list, open the panel and give it the keyboard. The Find window
    closes, unless "Keep Find open after it" is on.
 3. The list, newest search on top: the search with its numbers, search mode and ticks; the files with their numbers, by full path or the name of a new tab; the lines with every match in
-   color. "One result per line" on: a line with two matches stands there once for each; off: once. Numbers follow Localization. Of a line longer than 300 bytes a part is shown, with "..."
+   color. "One result per line" on: a line with two matches stands there once for each; off: once. Numbers follow Localization. Of a line longer than 2,000 bytes a part is shown, with "..."
    and the match in view. The colors are those of the part Search results of the theme, which the Theme Editor has too.
 4. A double click or Enter opens a result: the tab, or the file again, with the match selected and the keyboard in the text. On a search or a file it folds. Results move along with the text
    of an open tab. In a file that was closed and changed, the same words in that line are looked for, or else the caret goes to the line. A tab or a file that is gone: the status bar says so.
@@ -642,7 +643,23 @@ to 4), and the owner's decisions.
    Pathname(s), Select all, Clear all, Open Selected Pathname(s), Word wrap long lines and Purge for every search; those two are remembered. Delete takes the selected results, files or searches
    out of the list only, and the numbers follow.
 7. Nothing found: the list and the bottom line of Find say so, and Find stays open. The list is gone after the program closes.
-8. It searches beside the window, which stays usable. Closing Find stops it. One search shows at most 1,000,000 results, then it says "(stopped)".
+8. It searches beside the window, which stays usable. Closing Find stops it. One search shows at most 1,000,000 results or 200 MB of text, then it says "(stopped)".
+
+### Find in Files (description 18, version 5)
+
+1. Search › Find in Files... (Ctrl+Shift+F) opens the Find window on its tab Find in Files, in the same way as Find...: a selected text is taken. Find what, Replace with, Filters and Directory; the last two
+   remember what was used, as many as Settings says. "..." chooses a folder, "<<" takes that of the current file. In all sub-folders (on), In hidden folders (off; those whose name starts with a dot). Match whole
+   word only, Match case and the search modes are those of Find. Buttons: Find All, Replace in Files (grey until its version comes), Close.
+2. Filters: names with * and ?, separated by spaces or semicolons; capitals don't count. Empty and "*.*" are every file. "!" in front leaves files out, "!/build" the folder at the top and "!+/build" at any depth.
+   A "?" shows these examples.
+3. The directory is the last one, or that of the current file with the setting, or when there is none yet. A directory that doesn't exist: the bottom line says so in red. "~" is the home folder.
+4. Searched is what a file holds on disk, and of a tab with unsaved changes its text, unless "Search the saved file, not the open tab" is on. The encoding is recognized as at opening. Files that aren't text (a
+   null character in the first 64 KB, and not UTF-16), files of 2 GB or more, and files and folders that may not be read are skipped and counted: "(12 hits in 3 files of 40 searched, 5 skipped)". A folder that can
+   be reached in two ways, through a link, is searched once. /proc and /sys are left out, unless the search starts there. A file deleted meanwhile is no error.
+5. It runs beside the window, one search at a time. After 0.3 seconds a small window shows the folder, the file, the hits, and a progress bar once the number of files is known. Its Cancel, Esc and x stop the
+   search; what was found goes to the list, with "(stopped)". Closing Find doesn't stop it.
+6. The results come in the list of Search results, when the search is ready. Find closes as after Find All. Who went on working in the text keeps the keyboard there. Nothing found: the bottom line of Find says so.
+7. A regular expression that takes too long in a file: that file counts as skipped, what was found in it before stays, and the search goes on. Find stays open then, and its bottom line says so in red.
 
 ### Bookmarks and changed lines (the Search menu; description 17, version 2)
 

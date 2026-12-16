@@ -23,9 +23,10 @@
 class QSettings;
 
 // --- Version ------------------------------------------------------------
-// search_page.h 0.2.72
+// search_page.h 0.2.73
 
 // --- Version history ----------------------------------------------------
+// v0.2.73: Find in Files and how much it remembers
 // v0.2.72: The list of search results
 // v0.1.66: Import and Export
 // v0.1.57: Replacing without a question or without going on, expressions backward, and how much is remembered
@@ -35,7 +36,7 @@ namespace chrono_text {
 
 class Finder;
 
-// Search: how Find starts and what it shows; Find in Files and Search on Internet are grey until they exist.
+// Search: how Find and Find in Files start and what they show; Search on Internet is grey until it exists.
 class SearchPage : public SettingsPage
 {
     Q_OBJECT
@@ -64,6 +65,10 @@ public:
     QCheckBox *staysOpenBox() const { return m_staysOpen; }
     QSpinBox *textsBox() const { return m_texts; }
     QSpinBox *replacementsBox() const { return m_replacements; }
+    QSpinBox *filtersBox() const { return m_filters; }
+    QSpinBox *foldersBox() const { return m_folders; }
+    QCheckBox *currentFolderBox() const { return m_currentFolder; }
+    QCheckBox *savedFilesBox() const { return m_savedFiles; }
 
 private:
     void use(const FindSettings &find);
@@ -81,6 +86,10 @@ private:
     QCheckBox *m_ask;
     QCheckBox *m_stay;
     QCheckBox *m_expressionsBack;
+    QSpinBox *m_filters;
+    QSpinBox *m_folders;
+    QCheckBox *m_currentFolder;
+    QCheckBox *m_savedFiles;
     QCheckBox *m_oneResult;
     QCheckBox *m_staysOpen;
     QSpinBox *m_texts;

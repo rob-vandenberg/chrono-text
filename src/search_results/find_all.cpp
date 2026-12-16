@@ -29,9 +29,10 @@
 #include <atomic>
 
 // --- Version ------------------------------------------------------------
-// find_all.cpp 0.2.72
+// find_all.cpp 0.2.73
 
 // --- Version history ----------------------------------------------------
+// v0.2.73: Find in Files
 // v0.2.72: Initial release
 
 namespace chrono_text {
@@ -85,6 +86,7 @@ void FindAll::start(const SearchOptions &options, const text_search::Query &quer
     m_results.text = options.text;
     m_results.manner = ResultList::mannerOf(options);
     m_hits = 0;
+    m_text = 0;
     m_tookTooLong = false;
     m_isSearching = true;
     m_clock.start();
@@ -114,22 +116,21 @@ void FindAll::goOn()
         m_job->ranges = m_ranges.empty() ? std::vector<text_search::Range>{{0, text.length}} : m_ranges;
         m_job->manner = m_manner;
         m_job->manner.mostHits -= m_hits;
-        m_job->thread.reset(QThread::create([job = m_job.get()] { job->search(); }));
-        QThread *thread = m_job->thread.get();
-        thread->start();
-        const auto left = std::max<qint64>(tooShortToNotice - m_clock.elapsed(), 0);
-        if (!thread->wait(static_cast<unsigned long>(left))) {
-            // Nothing is heard from a thread that is gone; one that finished in between still tells it.
-            connect(thread, &QThread::finished, this, [this, job = m_job.get()] {
-                if (m_job.get() != job || !m_job->thread->isFinished())
-                    return;
+        m_job->manner.mostText -= m_text;
+        m_job->thread.reset(QThread::create([this, job = m_job.get(), number = ++m_jobNumber] {
+            job->search();
+            QMetaObject::invokeMethod(this, [this, number] {
+                if (m_job == nullptr || number != m_jobNumber)
+                    return;  // it was taken at once, or stopped
                 take();
                 goOn();
             }, Qt::QueuedConnection);
-            if (!thread->isFinished())
-                return;
-            thread->disconnect(this);
-        }
+        }));
+        QThread *thread = m_job->thread.get();
+        thread->start();
+        const auto left = std::max<qint64>(tooShortToNotice - m_clock.elapsed(), 0);
+        if (!thread->wait(static_cast<unsigned long>(left)))
+            return;  // it tells itself when it is ready
         take();
     }
     finish();
@@ -138,11 +139,13 @@ void FindAll::goOn()
 void FindAll::take()
 {
     const std::unique_ptr<Job> job = std::move(m_job);
+    job->thread->wait();
     m_tookTooLong = m_tookTooLong || job->found.tookTooLong;
     m_results.isStopped = m_results.isStopped || job->found.isStopped;
     if (job->found.rows.empty())
         return;
     m_hits += job->found.hits();
+    m_text += job->found.text.size();
     job->file->setPlaces(std::move(job->found.places));
     job->file->shownAt = job->found.shownAt;
     m_results.files.push_back({job->file, std::move(job->found)});

@@ -27,6 +27,7 @@
 #include <QApplication>
 #include <QButtonGroup>
 #include <QCheckBox>
+#include <QFileDialog>
 #include <QGridLayout>
 #include <QGroupBox>
 #include <QKeyEvent>
@@ -38,11 +39,13 @@
 #include <QSlider>
 #include <QTabBar>
 #include <QToolButton>
+#include <QToolTip>
 
 // --- Version ------------------------------------------------------------
-// find_window.cpp 0.2.72
+// find_window.cpp 0.2.73
 
 // --- Version history ----------------------------------------------------
+// v0.2.73: Find in Files
 // v0.2.72: The list of search results
 // v0.2.69: Select and Find
 // v0.1.66: Import and Export
@@ -65,6 +68,8 @@ constexpr int sliderWidth = 110;
 constexpr int fieldColumn = 1;
 constexpr int swapColumn = 2;
 constexpr int buttonColumn = 3;
+constexpr int filtersRow = 2;
+constexpr int folderRow = 3;
 
 // A place for it on both tabs, so that nothing moves from one to the other.
 void keepPlace(QWidget *widget)
@@ -83,11 +88,16 @@ FindWindow::FindWindow(const SearchOptions &options, const WindowTransparency &t
     , m_replaceLabel(new QLabel)
     , m_replacement(new HistoryField)
     , m_swap(new QToolButton)
+    , m_filters(new HistoryField)
+    , m_folder(new HistoryField)
+    , m_currentFolder(new QToolButton)
     , m_inSelection(new QCheckBox)
     , m_backward(new QCheckBox)
     , m_wholeWord(new QCheckBox)
     , m_matchCase(new QCheckBox)
     , m_wrap(new QCheckBox)
+    , m_inSubFolders(new QCheckBox)
+    , m_inHiddenFolders(new QCheckBox)
     , m_modes(new QButtonGroup(this))
     , m_dotMatchesNewline(new QCheckBox)
     , m_transparency(nullptr)
@@ -97,6 +107,7 @@ FindWindow::FindWindow(const SearchOptions &options, const WindowTransparency &t
     , m_findNext(new QPushButton)
     , m_replace(new QPushButton)
     , m_replaceAll(new QPushButton)
+    , m_findInFiles(new QPushButton)
     , m_result(new ResultLine)
     , m_scale(programScale())
 {
@@ -104,12 +115,14 @@ FindWindow::FindWindow(const SearchOptions &options, const WindowTransparency &t
     setModal(false);
     m_text->setObjectName(QStringLiteral("findWhat"));
     m_replacement->setObjectName(QStringLiteral("replaceWith"));
+    m_filters->setObjectName(QStringLiteral("filters"));
+    m_folder->setObjectName(QStringLiteral("folder"));
     m_result->setObjectName(QStringLiteral("result"));
     m_tabs->setDrawBase(true);
     m_tabs->setExpanding(false);
     m_tabs->setUsesScrollButtons(false);
-    m_tabs->addTab(QString());
-    m_tabs->addTab(QString());
+    for (int tab = 0; tab <= static_cast<int>(Tab::Files); ++tab)
+        m_tabs->addTab(QString());
 
     auto *layout = new QVBoxLayout(this);
     auto *grid = new QGridLayout;
@@ -122,30 +135,34 @@ FindWindow::FindWindow(const SearchOptions &options, const WindowTransparency &t
         grid->setHorizontalSpacing(scaledSize(betweenColumns));
         grid->setVerticalSpacing(scaledSize(betweenRows));
     });
+    m_grid = grid;
     addFields(grid);
-    constexpr int optionsRow = 2;
-    constexpr int optionsRows = 4;
-    grid->addWidget(optionBoxes(), optionsRow, 0, optionsRows, buttonColumn);
+    addFileFields(grid);
+    m_options = optionBoxes();
     addButtons(grid);
+    addFileButtons(grid);
     grid->setColumnStretch(fieldColumn, 1);
     showTranslated(this, [this] {
         setWindowTitle(m_tabs->tabText(m_tabs->currentIndex()));
         m_tabs->setTabText(static_cast<int>(Tab::Find), tr("Find"));
         m_tabs->setTabText(static_cast<int>(Tab::Replace), tr("Replace"));
+        m_tabs->setTabText(static_cast<int>(Tab::Files), tr("Find in Files"));
         setWindowTitle(m_tabs->tabText(m_tabs->currentIndex()));
     });
 
     setText(options.text);
     m_replacement->setText(options.replacement);
+    m_filters->setText(options.filters);
+    m_folder->setText(options.folder);
     showChoices(options, transparency);
     showChosen();
 
     connect(m_tabs, &QTabBar::currentChanged, this, &FindWindow::showChosen);
-    for (const HistoryField *field : {m_text, m_replacement}) {
+    for (const HistoryField *field : fields()) {
         connect(field->lineEdit(), &QLineEdit::textChanged, this, &FindWindow::optionsChanged);
         connect(field, &HistoryField::cutOff, this, &FindWindow::textCutOff);
     }
-    for (QCheckBox *box : {m_inSelection, m_backward, m_wholeWord, m_matchCase, m_wrap, m_dotMatchesNewline})
+    for (QCheckBox *box : {m_inSelection, m_backward, m_wholeWord, m_matchCase, m_wrap, m_dotMatchesNewline, m_inSubFolders, m_inHiddenFolders})
         connect(box, &QCheckBox::toggled, this, &FindWindow::optionsChanged);
     connect(m_inSelection, &QCheckBox::clicked, this, [this] { m_isTickedHere = false; });
     connect(m_modes, &QButtonGroup::idToggled, this, [this](int, bool isChosen) {
@@ -177,6 +194,59 @@ void FindWindow::addFields(QGridLayout *grid)
     grid->addWidget(m_replacement, 1, fieldColumn);
     addSwapButton(grid);
     m_ofReplace += {m_replaceLabel, m_replacement, m_swap};
+}
+
+void FindWindow::addFileFields(QGridLayout *grid)
+{
+    auto *filtersLabel = new QLabel;
+    auto *folderLabel = new QLabel;
+    auto *hint = new QToolButton;
+    auto *choose = new QToolButton;
+    filtersLabel->setBuddy(m_filters);
+    folderLabel->setBuddy(m_folder);
+    hint->setAutoRaise(true);
+    hint->setText(QStringLiteral("?"));
+    choose->setText(QStringLiteral("..."));
+    m_currentFolder->setText(QStringLiteral("<<"));
+    m_currentFolder->setEnabled(false);
+    showTranslated(filtersLabel, [=, this] {
+        filtersLabel->setText(tr("Filte&rs:"));
+        folderLabel->setText(tr("&Directory:"));
+        choose->setToolTip(tr("Choose a folder"));
+        m_currentFolder->setToolTip(tr("The folder of the current file"));
+        hint->setToolTip(tr("The names of the files to search, separated by spaces or semicolons. Empty: every file.\n\n"
+                            "*.cpp *.h\tonly these files\n"
+                            "!test*.cpp\tnot these files\n"
+                            "!/build\tnot the folder \"build\" in this directory\n"
+                            "!+/build\tno folder \"build\" at all"));
+    });
+    connect(hint, &QToolButton::clicked, hint, [hint] { QToolTip::showText(hint->mapToGlobal(QPoint(0, hint->height())), hint->toolTip(), hint); });
+    connect(choose, &QToolButton::clicked, this, &FindWindow::chooseFolder);
+    connect(m_currentFolder, &QToolButton::clicked, this, [this] { setFolder(m_folderOfFile); });
+    auto *buttons = new QWidget;
+    auto *row = new QHBoxLayout(buttons);
+    row->setContentsMargins(0, 0, 0, 0);
+    setScaledSpacing(row, betweenRows);
+    row->addWidget(choose);
+    row->addWidget(m_currentFolder);
+    grid->addWidget(filtersLabel, filtersRow, 0);
+    grid->addWidget(m_filters, filtersRow, fieldColumn);
+    grid->addWidget(hint, filtersRow, swapColumn, Qt::AlignLeft);
+    grid->addWidget(folderLabel, folderRow, 0);
+    grid->addWidget(m_folder, folderRow, fieldColumn);
+    grid->addWidget(buttons, folderRow, swapColumn);
+    keepPlace(buttons);  // so that the fields are as wide on every tab
+    m_ofFiles += {filtersLabel, m_filters, hint, folderLabel, m_folder, buttons};
+}
+
+void FindWindow::chooseFolder()
+{
+    QFileDialog dialog(this, tr("Choose a folder"), m_folder->text().isEmpty() ? m_folderOfFile : m_folder->text());
+    dialog.setOption(QFileDialog::DontUseNativeDialog);
+    dialog.setFileMode(QFileDialog::Directory);
+    dialog.setOption(QFileDialog::ShowDirsOnly);
+    if (dialog.exec() == QDialog::Accepted && !dialog.selectedFiles().isEmpty())
+        setFolder(dialog.selectedFiles().constFirst());
 }
 
 void FindWindow::addSwapButton(QGridLayout *grid)
@@ -217,11 +287,15 @@ QWidget *FindWindow::optionBoxes()
         {m_wholeWord, QT_TR_NOOP("Match whole w&ord only")},
         {m_matchCase, QT_TR_NOOP("Match &case")},
         {m_wrap, QT_TR_NOOP("Wrap aro&und")},
+        {m_inSubFolders, QT_TR_NOOP("In all su&b-folders")},
+        {m_inHiddenFolders, QT_TR_NOOP("In &hidden folders")},
     };
     for (const auto &[box, text] : ticks) {
         showTranslated(box, [box = box, text = text] { box->setText(tr(text)); });
         rows->addWidget(box, 0, Qt::AlignLeft);
     }
+    m_ofText += {m_inSelection, m_backward, m_wrap};
+    m_ofFiles += {m_inSubFolders, m_inHiddenFolders};
     m_inSelection->setEnabled(false);
     m_transparency = transparencyBox();
     boxes->addWidget(modeBox());
@@ -307,6 +381,26 @@ void FindWindow::addButtons(QGridLayout *grid)
     }
 }
 
+void FindWindow::addFileButtons(QGridLayout *grid)
+{
+    // On the places of the first two of the other tabs.
+    auto *replaceInFiles = new QPushButton;
+    replaceInFiles->setEnabled(false);  // comes in a later version
+    int row = 0;
+    for (QPushButton *button : {m_findInFiles, replaceInFiles}) {
+        button->setSizePolicy(QSizePolicy::Minimum, QSizePolicy::Fixed);
+        grid->addWidget(button, row++, buttonColumn, Qt::AlignTop);
+        keepPlace(button);
+        m_ofFiles += button;
+    }
+    showTranslated(m_findInFiles, [this, replaceInFiles] {
+        m_findInFiles->setText(tr("Find &All"));
+        replaceInFiles->setText(tr("Replace &in Files"));
+    });
+    connect(m_findInFiles, &QPushButton::clicked, this, &FindWindow::findInFilesAsked);
+    keepPlace(m_findNext);
+}
+
 void FindWindow::showChoices(const SearchOptions &options, const WindowTransparency &transparency)
 {
     m_backward->setChecked(options.isBackward);
@@ -315,6 +409,8 @@ void FindWindow::showChoices(const SearchOptions &options, const WindowTranspare
     m_wrap->setChecked(options.wrapsAround);
     m_modes->button(static_cast<int>(options.mode))->setChecked(true);
     m_dotMatchesNewline->setChecked(options.dotMatchesNewline);
+    m_inSubFolders->setChecked(options.isInSubFolders);
+    m_inHiddenFolders->setChecked(options.isInHiddenFolders);
     showMode();
     m_transparency->setChecked(transparency.isOn);
     (transparency.isAlways ? m_always : m_onLosingFocus)->setChecked(true);
@@ -335,6 +431,10 @@ SearchOptions FindWindow::options() const
     options.wrapsAround = m_wrap->isChecked();
     options.mode = static_cast<SearchMode>(m_modes->checkedId());
     options.dotMatchesNewline = m_dotMatchesNewline->isChecked();
+    options.filters = m_filters->text();
+    options.folder = m_folder->text();
+    options.isInSubFolders = m_inSubFolders->isChecked();
+    options.isInHiddenFolders = m_inHiddenFolders->isChecked();
     return options;
 }
 
@@ -400,6 +500,48 @@ void FindWindow::rememberReplacement()
     m_replacement->remember();
 }
 
+QStringList FindWindow::filterHistory() const
+{
+    return m_filters->history();
+}
+
+void FindWindow::setFilterHistory(const QStringList &texts)
+{
+    m_filters->setHistory(texts);
+}
+
+QStringList FindWindow::folderHistory() const
+{
+    return m_folder->history();
+}
+
+void FindWindow::setFolderHistory(const QStringList &texts)
+{
+    m_folder->setHistory(texts);
+}
+
+void FindWindow::rememberFiles()
+{
+    m_filters->remember();
+    m_folder->remember();
+}
+
+void FindWindow::setFolder(const QString &folder)
+{
+    m_folder->setText(folder);
+}
+
+void FindWindow::setCurrentFolder(const QString &folder)
+{
+    m_folderOfFile = folder;
+    m_currentFolder->setEnabled(!folder.isEmpty());
+}
+
+void FindWindow::setMayFindInFiles(bool mayFind)
+{
+    m_findInFiles->setEnabled(mayFind);
+}
+
 void FindWindow::setMayReplace(bool mayReplace)
 {
     m_replace->setEnabled(mayReplace);
@@ -408,7 +550,7 @@ void FindWindow::setMayReplace(bool mayReplace)
 
 void FindWindow::setMonospaced(bool isMonospaced)
 {
-    for (HistoryField *field : {m_text, m_replacement}) {
+    for (HistoryField *field : fields()) {
         // Only the family is its own; the size follows the program's font and its scaling.
         QFont font;
         if (isMonospaced)
@@ -423,6 +565,8 @@ void FindWindow::setSettings(const FindSettings &shown, const FindSettings &kept
     setMonospaced(shown.isMonospaced);
     m_text->setLimits(shown.rememberedTexts, kept.rememberedTexts);
     m_replacement->setLimits(shown.rememberedReplacements, kept.rememberedReplacements);
+    m_filters->setLimits(shown.rememberedFilters, kept.rememberedFilters);
+    m_folder->setLimits(shown.rememberedFolders, kept.rememberedFolders);
     m_mayGoBackWithExpression = shown.searchesExpressionsBackward;
     showMode();
 }
@@ -457,11 +601,23 @@ void FindWindow::searchInSelection(bool isLarge)
 
 void FindWindow::showChosen()
 {
-    const bool isReplace = tab() == Tab::Replace;
-    for (QWidget *widget : m_ofFind)
-        widget->setVisible(!isReplace);
-    for (QWidget *widget : m_ofReplace)
-        widget->setVisible(isReplace);
+    const bool isFiles = tab() == Tab::Files;
+    // Filters and folder stand above the options; the other tabs have no empty place there.
+    constexpr int optionsRows = 4;
+    m_grid->removeWidget(m_options);
+    m_grid->addWidget(m_options, isFiles ? folderRow + 1 : filtersRow, 0, optionsRows, buttonColumn);
+    const auto show = [](const QList<QWidget *> &widgets, bool isShown) {
+        for (QWidget *widget : widgets)
+            widget->setVisible(isShown);
+    };
+    show(m_ofFind, tab() == Tab::Find);
+    show(m_ofReplace, tab() == Tab::Replace);
+    show(m_ofFiles, isFiles);
+    show(m_ofText, !isFiles);
+    if (isFiles)
+        show({m_replaceLabel, m_replacement, m_swap}, true);
+    m_findNext->setVisible(!isFiles);
+    (isFiles ? m_findInFiles : m_findNext)->setDefault(true);
     setWindowTitle(m_tabs->tabText(m_tabs->currentIndex()));
 }
 
@@ -520,7 +676,7 @@ void FindWindow::changeEvent(QEvent *event)
 void FindWindow::keyPressEvent(QKeyEvent *event)
 {
     const bool isEnter = event->key() == Qt::Key_Return || event->key() == Qt::Key_Enter;
-    if (isEnter && (event->modifiers() & ~Qt::KeypadModifier) == Qt::ShiftModifier) {
+    if (isEnter && (event->modifiers() & ~Qt::KeypadModifier) == Qt::ShiftModifier && tab() != Tab::Files) {
         emit findAsked(!options().searchesBackward());
         return;
     }

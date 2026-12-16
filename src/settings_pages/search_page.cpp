@@ -25,9 +25,10 @@
 #include <QVBoxLayout>
 
 // --- Version ------------------------------------------------------------
-// search_page.cpp 0.2.72
+// search_page.cpp 0.2.73
 
 // --- Version history ----------------------------------------------------
+// v0.2.73: Find in Files and how much it remembers
 // v0.2.72: The list of search results
 // v0.1.66: Import and Export
 // v0.1.57: Replacing without a question or without going on, expressions backward, and how much is remembered; Stack Overflow
@@ -58,11 +59,11 @@ SearchPage::SearchPage(Finder &finder, QSettings &settings)
     const FindSettings defaults;
     m_texts = number(find, QT_TRANSLATE_NOOP("Settings", "Find what, remember at most:"), searches, 0, FindSettings::mostRemembered, defaults.rememberedTexts);
     m_replacements = number(find, QT_TRANSLATE_NOOP("Settings", "Replace with, remember at most:"), searches, 0, FindSettings::mostRemembered, defaults.rememberedReplacements);
-    for (const char *label : {QT_TRANSLATE_NOOP("Settings", "Filters, remember at most:"), QT_TRANSLATE_NOOP("Settings", "Folder, remember at most:")})
-        setUsable(number(find, label, searches, 0, FindSettings::mostRemembered, defaults.rememberedTexts), false);  // of Find in Files
+    m_filters = number(find, QT_TRANSLATE_NOOP("Settings", "Filters, remember at most:"), searches, 0, FindSettings::mostRemembered, defaults.rememberedFilters);
+    m_folders = number(find, QT_TRANSLATE_NOOP("Settings", "Folder, remember at most:"), searches, 0, FindSettings::mostRemembered, defaults.rememberedFolders);
     QVBoxLayout *inFiles = group(QT_TRANSLATE_NOOP("Settings", "Find in Files"));
-    setUsable(tick(inFiles, QT_TRANSLATE_NOOP("Settings", "Start in the folder of the current file")), false);  // of Find in Files
-    setUsable(tick(inFiles, QT_TRANSLATE_NOOP("Settings", "Search the saved file, not the open tab")), false);
+    m_currentFolder = tick(inFiles, QT_TRANSLATE_NOOP("Settings", "Start in the folder of the current file"));
+    m_savedFiles = tick(inFiles, QT_TRANSLATE_NOOP("Settings", "Search the saved file, not the open tab"));
     m_oneResult = tick(inFiles, QT_TRANSLATE_NOOP("Settings", "One result per line"));
     m_staysOpen = tick(inFiles, QT_TRANSLATE_NOOP("Settings", "Keep Find open after it"));
     QVBoxLayout *internet = group(QT_TRANSLATE_NOOP("Settings", "Search on Internet"));
@@ -72,9 +73,9 @@ SearchPage::SearchPage(Finder &finder, QSettings &settings)
     comesLater(internet);
 
     use(m_saved);
-    for (QCheckBox *box : {m_selection, m_word, m_monospaced, m_matches, m_ask, m_stay, m_expressionsBack, m_oneResult, m_staysOpen})
+    for (QCheckBox *box : {m_selection, m_word, m_monospaced, m_matches, m_ask, m_stay, m_expressionsBack, m_oneResult, m_staysOpen, m_currentFolder, m_savedFiles})
         connect(box, &QCheckBox::toggled, this, &SearchPage::take);
-    for (QSpinBox *box : {m_longest, m_searchIn, m_texts, m_replacements})
+    for (QSpinBox *box : {m_longest, m_searchIn, m_texts, m_replacements, m_filters, m_folders})
         connect(box, &QSpinBox::valueChanged, this, &SearchPage::take);
 }
 
@@ -126,6 +127,10 @@ void SearchPage::use(const FindSettings &find)
     m_staysOpen->setChecked(find.staysOpenAfterFindAll);
     m_texts->setValue(find.rememberedTexts);
     m_replacements->setValue(find.rememberedReplacements);
+    m_filters->setValue(find.rememberedFilters);
+    m_folders->setValue(find.rememberedFolders);
+    m_currentFolder->setChecked(find.startsInCurrentFolder);
+    m_savedFiles->setChecked(find.searchesSavedFiles);
     m_isShowing = false;
     take();
 }
@@ -136,8 +141,8 @@ void SearchPage::take()
         return;
     m_finder.setSettings({m_selection->isChecked(), m_word->isChecked(), m_longest->value(), m_searchIn->value(), m_monospaced->isChecked(),
                           m_matches->isChecked(), m_ask->isChecked(), m_stay->isChecked(), m_expressionsBack->isChecked(), m_oneResult->isChecked(),
-                          m_staysOpen->isChecked(), m_texts->value(),
-                          m_replacements->value()});
+                          m_staysOpen->isChecked(), m_texts->value(), m_replacements->value(), m_filters->value(), m_folders->value(),
+                          m_currentFolder->isChecked(), m_savedFiles->isChecked()});
     emit changed();
 }
 

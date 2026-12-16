@@ -3,9 +3,10 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// menu_table.h 0.2.72
+// menu_table.h 0.2.73
 
 // --- Version history ----------------------------------------------------
+// v0.2.73: Find in Files
 // v0.2.72: The list of search results
 // v0.2.70: Bookmarks and changed lines
 // v0.2.69: The commands that go to a place
@@ -73,6 +74,7 @@ enum class Command {
     GoToMatchingBrace,
     SelectBetweenBraces,
     FindCharactersInRange,
+    FindInFiles,
     SearchResultsWindow,
     NextResult,
     PreviousResult,

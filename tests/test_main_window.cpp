@@ -16,9 +16,10 @@
 #include <QtTest>
 
 // --- Version ------------------------------------------------------------
-// test_main_window.cpp 0.2.70
+// test_main_window.cpp 0.2.73
 
 // --- Version history ----------------------------------------------------
+// v0.2.73: Find in Files
 // v0.2.70: Bookmarks and changed lines
 // v0.2.69: The commands of the Search menu that go to a place
 // v0.1.60: Theme Editor...
@@ -276,7 +277,7 @@ void TestMainWindow::onlyTheWorkingItemsAreEnabled()
                                    "Windows (CR LF)", "Macintosh (CR)",
                                    "Begin/End &Select", "Begin/End Select in Column Mode", "Column Mode...",
                                    "Colum&n Editor...", "&Preferences...", "&Theme Editor...",
-                                   "&Find...", "Find &Next", "Find &Previous", "&Replace...",
+                                   "&Find...", "Find in Fi&les...", "Find &Next", "Find &Previous", "&Replace...",
                                    "&Select and Find Next", "&Select and Find Previous", "Find (&Volatile) Next", "Find (&Volatile) Previous",
                                    "&Incremental Search", "&Go to...", "Go to &Matching Brace", "Select All In-betw&een {} [] or ()",
                                    "Find characters in rang&e...",

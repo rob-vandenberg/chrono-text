@@ -65,9 +65,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// main_window.cpp 0.2.72
+// main_window.cpp 0.2.73
 
 // --- Version history ----------------------------------------------------
+// v0.2.73: Find in Files
 // v0.2.72: The list of search results
 // v0.2.71: The same word elsewhere, matching tags and links
 // v0.2.70: Bookmarks and changed lines
@@ -192,7 +193,8 @@ MainWindow::MainWindow(QSettings *settings, const QString &backupFolder, QWidget
         result.isEmpty() ? statusBar()->clearMessage() : statusBar()->showMessage(result, moment);
     };
     m_finder = new chrono_text::Finder(m_tabs, m_styler, m_settings, showResult,
-                                       {actionFor(Command::Find), actionFor(Command::FindNext), actionFor(Command::FindPrevious), actionFor(Command::Replace)}, this);
+                                       {actionFor(Command::Find), actionFor(Command::FindNext), actionFor(Command::FindPrevious), actionFor(Command::Replace),
+                                        actionFor(Command::FindInFiles)}, this);
     m_finder->setLocalization(m_localization);
     m_results = new chrono_text::ResultsPanel(m_tabs, m_files, m_styler, m_settings, showResult, this);
     m_finder->setResultsPanel(m_results);
@@ -417,6 +419,7 @@ void MainWindow::takeFileSettings()
     const chrono_text::FileSettings &settings = m_files->settings();
     if (m_session != nullptr)
         m_session->setInterval(settings.backupSeconds);
+    m_finder->setDecodeRules({settings.detectsCharacterSet, settings.opensAsciiAsUtf8});
     m_recent->setMost(settings.recentFiles);
     if (m_recentMenu != nullptr)
         m_recentMenu->setLook(settings.hasRecentSubmenu, settings.recentShown, settings.recentLength);
@@ -537,6 +540,9 @@ void MainWindow::run(Command command)
         return;
     case Command::Replace:
         m_finder->open(chrono_text::FindWindow::Tab::Replace);
+        return;
+    case Command::FindInFiles:
+        m_finder->open(chrono_text::FindWindow::Tab::Files);
         return;
     case Command::FindNext:
         m_finder->findNext();

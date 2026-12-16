@@ -32,9 +32,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// result_list.cpp 0.2.72
+// result_list.cpp 0.2.73
 
 // --- Version history ----------------------------------------------------
+// v0.2.73: Find in Files: how many files were skipped
 // v0.2.72: Initial release
 
 namespace chrono_text {
@@ -177,12 +178,13 @@ QString ResultList::hitsText(int hits) const
     return hits == 1 ? tr("1 hit") : tr("%1 hits").arg(m_localization.number(hits, 0));
 }
 
-QString ResultList::summary(int hits, int files, int searched, const CLocalization &localization)
+QString ResultList::summary(int hits, int files, int searched, const CLocalization &localization, int skipped)
 {
     const auto shown = [&localization](int value) { return localization.number(value, 0); };
     const QString first = hits == 1 ? tr("1 hit") : tr("%1 hits").arg(shown(hits));
     const QString second = files == 1 ? tr("in 1 file") : tr("in %1 files").arg(shown(files));
-    return tr("%1 %2 of %3 searched", "12 hits / in 3 files / 40").arg(first, second, shown(searched));
+    const QString summary = tr("%1 %2 of %3 searched", "12 hits / in 3 files / 40").arg(first, second, shown(searched));
+    return skipped == 0 ? summary : tr("%1, %2 skipped", "12 hits in 3 files of 40 searched / 5").arg(summary, shown(skipped));
 }
 
 QString ResultList::mannerOf(const SearchOptions &options)
@@ -198,7 +200,7 @@ QString ResultList::mannerOf(const SearchOptions &options)
 
 QString ResultList::headerOf(const Search &search, int hits, int files) const
 {
-    const QString header = tr("Search \"%1\" (%2) [%3]").arg(onOneLine(search.text), summary(hits, files, search.searched, m_localization), search.manner);
+    const QString header = tr("Search \"%1\" (%2) [%3]").arg(onOneLine(search.text), summary(hits, files, search.searched, m_localization, search.skipped), search.manner);
     return search.isStopped ? header + u' ' + tr("(stopped)") : header;
 }
 
@@ -215,7 +217,7 @@ void ResultList::styleLine(int line, char style)
 
 void ResultList::add(const FoundResults &results)
 {
-    auto search = std::make_shared<Search>(Search{results.text, results.manner, results.searched, results.isStopped});
+    auto search = std::make_shared<Search>(Search{results.text, results.manner, results.searched, results.skipped, results.isStopped});
     QByteArray text;
     QByteArray styles;
     std::vector<Row> rows;

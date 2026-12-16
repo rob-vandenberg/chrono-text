@@ -1,0 +1,96 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+//
+// Chrono Text, a text editor for Linux.
+// Copyright (C) 2026 Rob Vandenberg <RobVandenberg64@gmail.com>
+//
+// This program is free software: you can redistribute it and/or modify it
+// under the terms of the GNU Affero General Public License version 3 as
+// published by the Free Software Foundation.
+//
+// This program is distributed in the hope that it will be useful, but
+// WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU Affero
+// General Public License for more details.
+//
+// You should have received a copy of the GNU Affero General Public License
+// along with this program. If not, see <https://www.gnu.org/licenses/>.
+
+#include "search/search_progress_window.h"
+
+#include "settings/program_scale.h"
+#include "settings/scaled_sizes.h"
+
+#include <QDialogButtonBox>
+#include <QGridLayout>
+#include <QLabel>
+#include <QProgressBar>
+#include <QPushButton>
+#include <QVBoxLayout>
+
+// --- Version ------------------------------------------------------------
+// search_progress_window.cpp 0.2.73
+
+// --- Version history ----------------------------------------------------
+// v0.2.73: Initial release
+
+namespace chrono_text {
+
+namespace {
+
+constexpr int textWidth = 420;  // at 100%
+
+void showShortened(QLabel *label, const QString &text)
+{
+    label->setText(label->fontMetrics().elidedText(text, Qt::ElideMiddle, scaledSize(textWidth)));
+}
+
+} // namespace
+
+SearchProgressWindow::SearchProgressWindow(QWidget *parent)
+    : FixedDialog(parent)
+    , m_folder(new QLabel)
+    , m_file(new QLabel)
+    , m_hits(new QLabel)
+    , m_bar(new QProgressBar)
+{
+    setWindowTitle(tr("Find in Files"));
+    auto *grid = new QGridLayout;
+    int row = 0;
+    for (const auto &[name, value] : {std::pair(tr("Folder:"), m_folder), std::pair(tr("File:"), m_file), std::pair(tr("Hits:"), m_hits)}) {
+        value->setTextFormat(Qt::PlainText);
+        setScaledFixedWidth(value, textWidth);
+        grid->addWidget(new QLabel(name), row, 0);
+        grid->addWidget(value, row++, 1);
+    }
+    QSizePolicy policy = m_bar->sizePolicy();
+    policy.setRetainSizeWhenHidden(true);
+    m_bar->setSizePolicy(policy);
+    m_bar->hide();
+    auto *buttons = new QDialogButtonBox(QDialogButtonBox::Cancel);
+    buttons->button(QDialogButtonBox::Cancel)->setText(tr("Cancel"));
+    connect(buttons, &QDialogButtonBox::rejected, this, &SearchProgressWindow::reject);
+    auto *rows = new QVBoxLayout(this);
+    rows->addLayout(grid);
+    rows->addWidget(m_bar);
+    rows->addWidget(buttons);
+}
+
+void SearchProgressWindow::showProgress(const QString &folder, const QString &file, const QString &hits, int done, int files)
+{
+    showShortened(m_folder, folder);
+    showShortened(m_file, file);
+    m_hits->setText(hits);
+    m_bar->setVisible(files > 0);
+    if (files > 0) {
+        m_bar->setRange(0, files);
+        m_bar->setValue(done);
+    }
+}
+
+void SearchProgressWindow::reject()
+{
+    FixedDialog::reject();
+    emit cancelled();
+}
+
+} // namespace chrono_text

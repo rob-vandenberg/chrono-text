@@ -54,9 +54,10 @@
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// preferences.cpp 0.2.71
+// preferences.cpp 0.2.73
 
 // --- Version history ----------------------------------------------------
+// v0.2.73: Find in Files
 // v0.2.71: The same word elsewhere, matching tags and links
 // v0.2.69: The tick boxes of Incremental Search
 // v0.1.66: Export and Import of the settings
@@ -89,6 +90,8 @@ SearchOptions choicesOf(SearchOptions options)
     const SearchOptions none;
     options.text = none.text;
     options.replacement = none.replacement;
+    options.filters = none.filters;
+    options.folder = none.folder;
     options.isInSelection = none.isInSelection;
     options.mayGoBackWithExpression = none.mayGoBackWithExpression;
     return options;

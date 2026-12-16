@@ -26,9 +26,10 @@
 #include <functional>
 
 // --- Version ------------------------------------------------------------
-// found_text.h 0.2.72
+// found_text.h 0.2.73
 
 // --- Version history ----------------------------------------------------
+// v0.2.73: Find in Files; more of a long line
 // v0.2.72: Initial release
 
 namespace chrono_text {
@@ -69,6 +70,7 @@ struct ResultManner {
     CLocalization localization;
     bool hasOneHitPerRow = true;
     int mostHits = 1'000'000;
+    qsizetype mostText = 200'000'000;  // bytes of the list: more would fill the memory of the computer
 };
 
 // Adds a row. `hits`: where the matches stand in `shown`, the text of the line or a part of it.

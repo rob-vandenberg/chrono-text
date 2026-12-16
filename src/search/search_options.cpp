@@ -20,9 +20,10 @@
 #include <QSettings>
 
 // --- Version ------------------------------------------------------------
-// search_options.cpp 0.1.66
+// search_options.cpp 0.2.73
 
 // --- Version history ----------------------------------------------------
+// v0.2.73: Find in Files
 // v0.1.66: Import and Export
 // v0.1.50: Regular expressions
 // v0.1.49: The text to put in
@@ -40,6 +41,10 @@ const QString matchCaseKey = QStringLiteral("search/match-case");
 const QString wrapKey = QStringLiteral("search/wrap-around");
 const QString modeKey = QStringLiteral("search/mode");
 const QString dotKey = QStringLiteral("search/dot-matches-newline");
+const QString filtersKey = QStringLiteral("search/filters");
+const QString folderKey = QStringLiteral("search/folder");
+const QString subFoldersKey = QStringLiteral("search/in-sub-folders");
+const QString hiddenFoldersKey = QStringLiteral("search/in-hidden-folders");
 const QString extendedMode = QStringLiteral("extended");
 const QString regularMode = QStringLiteral("regular-expression");
 const QString normalMode = QStringLiteral("normal");
@@ -65,6 +70,10 @@ SearchOptions keptSearchOptions(const QSettings *settings)
     else if (settings->value(modeKey).toString() == regularMode)
         options.mode = SearchMode::RegularExpression;
     options.dotMatchesNewline = settings->value(dotKey, options.dotMatchesNewline).toBool();
+    options.filters = settings->value(filtersKey).toString();
+    options.folder = settings->value(folderKey).toString();
+    options.isInSubFolders = settings->value(subFoldersKey, options.isInSubFolders).toBool();
+    options.isInHiddenFolders = settings->value(hiddenFoldersKey, options.isInHiddenFolders).toBool();
     return options;
 }
 
@@ -72,6 +81,8 @@ void keepSearchOptions(QSettings &settings, const SearchOptions &options)
 {
     settings.setValue(textKey, options.text);
     settings.setValue(replacementKey, options.replacement);
+    settings.setValue(filtersKey, options.filters);
+    settings.setValue(folderKey, options.folder);
     keepSearchChoices(settings, options);
 }
 
@@ -85,6 +96,8 @@ void keepSearchChoices(QSettings &settings, const SearchOptions &options)
                                : options.mode == SearchMode::RegularExpression ? regularMode
                                                                                : normalMode);
     settings.setValue(dotKey, options.dotMatchesNewline);
+    settings.setValue(subFoldersKey, options.isInSubFolders);
+    settings.setValue(hiddenFoldersKey, options.isInHiddenFolders);
 }
 
 WindowTransparency keptTransparency(const QSettings *settings)

@@ -55,9 +55,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_search_results.cpp 0.2.72
+// test_search_results.cpp 0.2.73
 
 // --- Version history ----------------------------------------------------
+// v0.2.73: Up to 2,000 bytes of a long line
 // v0.2.72: Initial release
 
 using namespace chrono_text;
@@ -354,15 +355,16 @@ void TestSearchResults::aLineWithTwoMatches()
 
 void TestSearchResults::aLongLineIsCut()
 {
-    write(QByteArray(1000, 'a') + " garden " + QByteArray(1000, 'b') + "\ngarden " + QByteArray(1000, 'c') + "\n");
+    write(QByteArray(3000, 'a') + " garden " + QByteArray(3000, 'b') + "\ngarden " + QByteArray(3000, 'c') + "\n" + QByteArray(1500, 'd') + " garden\n");
     findAll("garden");
     QVERIFY(rows()[2].startsWith("\tLine 1: ...aaa") && rows()[2].endsWith("bbb..."));
-    QVERIFY(rows()[2].size() < 340 && rows()[2].indexOf("garden") < 110);
+    QVERIFY(rows()[2].size() > 2000 && rows()[2].size() < 2040 && rows()[2].indexOf("garden") < 60);
     QCOMPARE(matchesIn(2), QString("garden|"));
     QVERIFY(rows()[3].startsWith("\tLine 2: garden ccc") && rows()[3].endsWith("ccc..."));
+    QCOMPARE(rows()[4], "\tLine 3: " + QString(1500, 'd') + " garden");
     goToRow(2);
     QTest::keyClick(list()->textArea(), Qt::Key_Return);
-    QCOMPARE(text_search::selection(area()), Range({1001, 1007}));
+    QCOMPARE(text_search::selection(area()), Range({3001, 3007}));
 }
 
 void TestSearchResults::nothingFoundLeavesFindOpen()

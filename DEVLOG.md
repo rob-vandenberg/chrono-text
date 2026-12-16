@@ -377,3 +377,7 @@ The same word elsewhere, matching tags and links light up by themselves, with th
 ## 0.2.72 (16 December 2026)
 
 The panel Search Results with its menu and keys, the two Find All buttons, and the docking for this and later panels.
+
+## 0.2.73 (16 December 2026)
+
+Find in Files with its filters, its small window with Cancel and its settings. The list shows up to 2,000 bytes of a long line.

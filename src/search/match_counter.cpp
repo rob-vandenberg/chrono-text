@@ -29,9 +29,10 @@
 #include <atomic>
 
 // --- Version ------------------------------------------------------------
-// match_counter.cpp 0.1.50
+// match_counter.cpp 0.2.73
 
 // --- Version history ----------------------------------------------------
+// v0.2.73: The end of a count with a regular expression is never missed
 // v0.1.50: Regular expressions, in a thread of their own
 // v0.1.45: Initial release
 
@@ -117,23 +118,25 @@ void MatchCounter::startJob()
     m_job->text = QByteArray(text.bytes, text.length);
     m_job->query = m_query;
     m_job->ranges = m_ranges;
-    m_job->thread.reset(QThread::create([job = m_job.get()] { job->count(); }));
+    m_job->thread.reset(QThread::create([this, job = m_job.get(), number = ++m_jobNumber] {
+        job->count();
+        // It tells itself that it is ready, as the last thing it does.
+        QMetaObject::invokeMethod(this, [this, number] {
+            if (number == m_jobNumber)
+                finishJob();
+        }, Qt::QueuedConnection);
+    }));
     QThread *thread = m_job->thread.get();
     thread->start();
-    if (thread->wait(firstTurn)) {
-        finishJob();
-        return;
-    }
-    // Nothing is heard from a thread that is gone; one that finished in between still tells it.
-    connect(thread, &QThread::finished, this, &MatchCounter::finishJob, Qt::QueuedConnection);
-    if (thread->isFinished())
+    if (thread->wait(firstTurn))
         finishJob();
 }
 
 void MatchCounter::finishJob()
 {
-    if (m_job == nullptr || !m_job->thread->isFinished())
-        return;
+    if (m_job == nullptr)
+        return;  // it was taken at once, or stopped
+    m_job->thread->wait();
     const qint64 matches = m_job->matches;
     const bool isGivenUp = m_job->isGivenUp;
     stop();

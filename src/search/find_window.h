@@ -36,9 +36,10 @@ class QTabBar;
 class QToolButton;
 
 // --- Version ------------------------------------------------------------
-// find_window.h 0.2.72
+// find_window.h 0.2.73
 
 // --- Version history ----------------------------------------------------
+// v0.2.73: Find in Files
 // v0.2.72: The list of search results
 // v0.2.69: Select and Find
 // v0.1.66: Import and Export
@@ -51,14 +52,14 @@ namespace chrono_text {
 
 class HistoryField;
 
-// The window of Find and Replace, with a tab for each. It stays open beside the text; it only asks for what the user
-// chose, the searching is the Finder's. Its height is fixed, its width is the user's.
+// The window of Find, Replace and Find in Files, with a tab for each. It stays open beside the text; it only asks for what
+// the user chose, the searching is the Finder's. Its height is that of the tab, its width is the user's.
 class FindWindow : public QDialog
 {
     Q_OBJECT
 
 public:
-    enum class Tab { Find, Replace };
+    enum class Tab { Find, Replace, Files };
 
     FindWindow(const SearchOptions &options, const WindowTransparency &transparency, QWidget *parent = nullptr);
 
@@ -82,6 +83,18 @@ public:
     void rememberReplacement();
     // Replace and Replace All are grey for a text that may not be changed.
     void setMayReplace(bool mayReplace);
+
+    QStringList filterHistory() const;
+    void setFilterHistory(const QStringList &texts);
+    QStringList folderHistory() const;
+    void setFolderHistory(const QStringList &texts);
+    void rememberFiles();  // the filters and the folder
+    void setFolder(const QString &folder);
+    // That of the current file, for its button; empty: it has none.
+    void setCurrentFolder(const QString &folder);
+    // False while one is running.
+    void setMayFindInFiles(bool mayFind);
+
     void setMonospaced(bool isMonospaced);
     // Takes over what Settings says: the font, how many texts the lists show, with how many are kept, and whether a regular
     // expression can go back.
@@ -105,6 +118,7 @@ signals:
     void replaceAsked();
     void replaceAllAsked();
     void replaceInAllAsked();
+    void findInFilesAsked();
     // Hidden by Esc, Close or its title bar.
     void closed();
 
@@ -117,6 +131,10 @@ protected:
 private:
     void addFields(QGridLayout *grid);
     void addSwapButton(QGridLayout *grid);
+    void addFileFields(QGridLayout *grid);
+    void addFileButtons(QGridLayout *grid);
+    void chooseFolder();
+    QList<HistoryField *> fields() const { return {m_text, m_replacement, m_filters, m_folder}; }
     QWidget *optionBoxes();
     QGroupBox *modeBox();
     QGroupBox *transparencyBox();
@@ -134,11 +152,19 @@ private:
     QLabel *m_replaceLabel;
     HistoryField *m_replacement;
     QToolButton *m_swap;
+    HistoryField *m_filters;
+    HistoryField *m_folder;
+    QToolButton *m_currentFolder;
+    QString m_folderOfFile;
+    QGridLayout *m_grid = nullptr;
+    QWidget *m_options = nullptr;
     QCheckBox *m_inSelection;
     QCheckBox *m_backward;
     QCheckBox *m_wholeWord;
     QCheckBox *m_matchCase;
     QCheckBox *m_wrap;
+    QCheckBox *m_inSubFolders;
+    QCheckBox *m_inHiddenFolders;
     QButtonGroup *m_modes;
     QCheckBox *m_dotMatchesNewline;
     QGroupBox *m_transparency;
@@ -148,8 +174,11 @@ private:
     QPushButton *m_findNext;
     QPushButton *m_replace;
     QPushButton *m_replaceAll;
+    QPushButton *m_findInFiles;
     QList<QWidget *> m_ofFind;     // on that tab only
     QList<QWidget *> m_ofReplace;
+    QList<QWidget *> m_ofFiles;
+    QList<QWidget *> m_ofText;     // of the two tabs that search the open text
     ResultLine *m_result;
     bool m_isTickedHere = false;  // "In selection", by searchInSelection()
     int m_scale;

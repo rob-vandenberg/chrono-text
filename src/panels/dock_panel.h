@@ -26,9 +26,10 @@ class QMainWindow;
 class QSettings;
 
 // --- Version ------------------------------------------------------------
-// dock_panel.h 0.2.72
+// dock_panel.h 0.2.73
 
 // --- Version history ----------------------------------------------------
+// v0.2.73: Find in Files: opening without the keyboard
 // v0.2.72: Initial release
 
 namespace chrono_text {
@@ -44,7 +45,7 @@ public:
     DockPanel(const QString &key, Qt::DockWidgetAreas areas, Qt::DockWidgetArea first, int size, QSettings *settings, QMainWindow *window);
 
     // Shows it and gives it the keyboard.
-    void open();
+    void open(bool takesKeyboard = true);
 
     QToolButton *looseButton() const { return m_loose; }
     QToolButton *closeButton() const { return m_close; }

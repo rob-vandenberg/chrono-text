@@ -30,9 +30,10 @@
 #include <QSettings>
 
 // --- Version ------------------------------------------------------------
-// dock_panel.cpp 0.2.72
+// dock_panel.cpp 0.2.73
 
 // --- Version history ----------------------------------------------------
+// v0.2.73: Find in Files: opening without the keyboard
 // v0.2.72: Initial release
 
 namespace chrono_text {
@@ -122,7 +123,7 @@ bool DockPanel::isAcross() const
     return area == Qt::BottomDockWidgetArea || area == Qt::TopDockWidgetArea;
 }
 
-void DockPanel::open()
+void DockPanel::open(bool takesKeyboard)
 {
     const bool isNew = !m_isPlaced;
     m_isPlaced = true;
@@ -135,6 +136,8 @@ void DockPanel::open()
         const int kept = m_settings == nullptr ? 0 : m_settings->value(nameOf("size"), 0).toInt();
         m_window->resizeDocks({this}, {kept > 0 ? kept : scaledSize(m_size)}, isAcross() ? Qt::Vertical : Qt::Horizontal);
     }
+    if (!takesKeyboard)
+        return;
     if (isFloating()) {
         raise();
         activateWindow();

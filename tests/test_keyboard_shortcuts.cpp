@@ -39,9 +39,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_keyboard_shortcuts.cpp 0.1.59
+// test_keyboard_shortcuts.cpp 0.2.73
 
 // --- Version history ----------------------------------------------------
+// v0.2.73: Find in Files
 // v0.1.59: The clearer names in Settings
 // v0.1.52: The sub-section Custom
 // v0.1.49: Replace... is in the list
@@ -185,7 +186,8 @@ void TestKeyboardShortcuts::everyWorkingCommandIsInTheListOnce()
     QVERIFY(ids.contains("Settings/Preferences..."));
     QVERIFY(ids.contains("Search/Find Previous"));
     QVERIFY(ids.contains("Search/Replace..."));
-    QVERIFY(!ids.contains("Search/Find in Files..."));  // not built yet: greyed out
+    QVERIFY(ids.contains("Search/Find in Files..."));
+    QVERIFY(!ids.contains("Search/Mark..."));  // not built yet: greyed out
 }
 
 void TestKeyboardShortcuts::noDefaultKeyIsAmbiguousOrReserved()

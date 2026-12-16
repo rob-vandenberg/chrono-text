@@ -31,6 +31,7 @@
 #include <ScintillaEditBase.h>
 #include <Scintilla.h>
 
+#include <QFileInfo>
 #include <QToolTip>
 #include <QAction>
 #include <QSettings>
@@ -38,9 +39,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// finder.cpp 0.2.72
+// finder.cpp 0.2.73
 
 // --- Version history ----------------------------------------------------
+// v0.2.73: Find in Files
 // v0.2.72: The list of search results
 // v0.2.69: Select and Find, and Find (Volatile)
 // v0.1.66: Import and Export
@@ -58,6 +60,8 @@ using text_search::Range;
 
 const QString historyKey = QStringLiteral("search/history");
 const QString replacementHistoryKey = QStringLiteral("search/replacement-history");
+const QString filterHistoryKey = QStringLiteral("search/filter-history");
+const QString folderHistoryKey = QStringLiteral("search/folder-history");
 
 // Whether the range holds at least so many characters, without counting more of a large one than needed.
 bool hasCharacters(ScintillaEditBase *area, const Range &range, Position characters)
@@ -96,9 +100,12 @@ Finder::Finder(DocumentTabs *tabs, TextStyler *styler, QSettings *settings, std:
             clearResult();
         }
         followSelection();
+        followFolder();
         showMayReplace();
     });
     connect(m_tabs, &DocumentTabs::documentChanged, this, &Finder::showMayReplace);
+    connect(m_tabs, &DocumentTabs::documentChanged, this, &Finder::followFolder);
+    connect(&m_progressTimer, &QTimer::timeout, this, &Finder::showFilesProgress);
 }
 
 ScintillaEditBase *Finder::area() const
@@ -121,6 +128,8 @@ void Finder::makeWindow()
         new WindowPlace(m_window, *m_settings, QStringLiteral("search/place"), first);
         m_window->setHistory(m_settings->value(historyKey).toStringList());
         m_window->setReplacementHistory(m_settings->value(replacementHistoryKey).toStringList());
+        m_window->setFilterHistory(m_settings->value(filterHistoryKey).toStringList());
+        m_window->setFolderHistory(m_settings->value(folderHistoryKey).toStringList());
     }
     connect(m_window, &FindWindow::optionsChanged, this, [this] {
         m_options = m_window->options();
@@ -139,6 +148,7 @@ void Finder::makeWindow()
     connect(m_window, &FindWindow::findAsked, this, &Finder::find);
     connect(m_window, &FindWindow::countAsked, this, &Finder::count);
     connect(m_window, &FindWindow::findAllAsked, this, &Finder::findAll);
+    connect(m_window, &FindWindow::findInFilesAsked, this, &Finder::findInFiles);
     connect(m_window, &FindWindow::replaceAsked, this, &Finder::replace);
     connect(m_window, &FindWindow::replaceAllAsked, this, &Finder::replaceAll);
     connect(m_window, &FindWindow::replaceInAllAsked, this, &Finder::replaceInAll);
@@ -158,6 +168,10 @@ void Finder::open(FindWindow::Tab tab)
     if (m_window == nullptr)
         makeWindow();
     const bool isInUse = isOpen() && m_window->isActiveWindow();
+    followFolder();
+    if (Document *document = m_tabs->current(); !isInUse && document != nullptr && !document->isNew()
+        && (m_findSettings.startsInCurrentFolder || m_options.folder.isEmpty()))
+        m_window->setFolder(QFileInfo(document->path()).absolutePath());
     if (!isInUse && area() != nullptr) {
         // Pressed in the text: the search starts with what stands there. Pressed in the window, its text stays.
         clearResult();
@@ -214,6 +228,8 @@ void Finder::showChoices(const SearchOptions &options, const WindowTransparency 
     SearchOptions shown = options;
     shown.text = m_options.text;
     shown.replacement = m_options.replacement;
+    shown.filters = m_options.filters;
+    shown.folder = m_options.folder;
     shown.isInSelection = m_options.isInSelection;
     shown.mayGoBackWithExpression = m_options.mayGoBackWithExpression;
     m_options = shown;
@@ -232,8 +248,9 @@ void Finder::keepSettings()
         m_window->setSettings(m_findSettings, m_keptSettings);
     if (m_settings == nullptr)
         return;
-    m_settings->setValue(historyKey, m_settings->value(historyKey).toStringList().mid(0, m_keptSettings.rememberedTexts));
-    m_settings->setValue(replacementHistoryKey, m_settings->value(replacementHistoryKey).toStringList().mid(0, m_keptSettings.rememberedReplacements));
+    for (const auto &[key, most] : {std::pair(historyKey, m_keptSettings.rememberedTexts), std::pair(replacementHistoryKey, m_keptSettings.rememberedReplacements),
+                                    std::pair(filterHistoryKey, m_keptSettings.rememberedFilters), std::pair(folderHistoryKey, m_keptSettings.rememberedFolders)})
+        m_settings->setValue(key, m_settings->value(key).toStringList().mid(0, most));
 }
 
 void Finder::find(bool isBackward)
@@ -420,6 +437,8 @@ void Finder::setResultsPanel(ResultsPanel *panel)
     m_panel->setLocalization(m_localization);
     m_findAll = new FindAll(panel, this);
     connect(m_findAll, &FindAll::finished, this, &Finder::showFoundAll);
+    m_findInFiles = new FindInFiles(panel, m_tabs, this);
+    connect(m_findInFiles, &FindInFiles::finished, this, &Finder::showFoundInFiles);
 }
 
 void Finder::setLocalization(const CLocalization &localization)
@@ -568,6 +587,15 @@ void Finder::remember()
     m_window->remember();
     if (m_settings != nullptr)
         m_settings->setValue(historyKey, m_window->history());
+}
+
+void Finder::rememberFiles()
+{
+    m_window->rememberFiles();
+    if (m_settings == nullptr)
+        return;
+    m_settings->setValue(filterHistoryKey, m_window->filterHistory());
+    m_settings->setValue(folderHistoryKey, m_window->folderHistory());
 }
 
 void Finder::rememberReplacement()

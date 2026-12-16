@@ -593,12 +593,12 @@ msgctxt "Documents|"
 msgid "All types (*)"
 msgstr ""
 
-#: ../src/main_window.cpp:691
+#: ../src/main_window.cpp:697
 msgctxt "MainWindow|"
 msgid "Clear Change History"
 msgstr ""
 
-#: ../src/main_window.cpp:692
+#: ../src/main_window.cpp:698
 msgctxt "MainWindow|"
 msgid ""
 "The marks of changed lines go, and Undo can't go back any more. The text "
@@ -1700,298 +1700,298 @@ msgctxt "Menu|"
 msgid "E&xit"
 msgstr ""
 
-#: ../src/menus/search_menu.cpp:17
+#: ../src/menus/search_menu.cpp:18
 msgctxt "Menu|"
 msgid "&Search"
 msgstr ""
 
-#: ../src/menus/search_menu.cpp:18
+#: ../src/menus/search_menu.cpp:19
 msgctxt "Menu|"
 msgid "&Find..."
 msgstr ""
 
-#: ../src/menus/search_menu.cpp:19
+#: ../src/menus/search_menu.cpp:20
 msgctxt "Menu|"
 msgid "Find in Fi&les..."
 msgstr ""
 
-#: ../src/menus/search_menu.cpp:20
+#: ../src/menus/search_menu.cpp:21
 msgctxt "Menu|"
 msgid "Find &Next"
 msgstr ""
 
-#: ../src/menus/search_menu.cpp:21
+#: ../src/menus/search_menu.cpp:22
 msgctxt "Menu|"
 msgid "Find &Previous"
 msgstr ""
 
-#: ../src/menus/search_menu.cpp:22
+#: ../src/menus/search_menu.cpp:23
 msgctxt "Menu|"
 msgid "&Select and Find Next"
 msgstr ""
 
-#: ../src/menus/search_menu.cpp:23
+#: ../src/menus/search_menu.cpp:24
 msgctxt "Menu|"
 msgid "&Select and Find Previous"
 msgstr ""
 
-#: ../src/menus/search_menu.cpp:24
+#: ../src/menus/search_menu.cpp:25
 msgctxt "Menu|"
 msgid "Find (&Volatile) Next"
 msgstr ""
 
-#: ../src/menus/search_menu.cpp:25
+#: ../src/menus/search_menu.cpp:26
 msgctxt "Menu|"
 msgid "Find (&Volatile) Previous"
 msgstr ""
 
-#: ../src/menus/search_menu.cpp:26
+#: ../src/menus/search_menu.cpp:27
 msgctxt "Menu|"
 msgid "&Replace..."
 msgstr ""
 
-#: ../src/menus/search_menu.cpp:27
+#: ../src/menus/search_menu.cpp:28
 msgctxt "Menu|"
 msgid "&Incremental Search"
 msgstr ""
 
-#: ../src/menus/search_menu.cpp:28
+#: ../src/menus/search_menu.cpp:29
 msgctxt "Menu|"
 msgid "Search Results &Window"
 msgstr ""
 
-#: ../src/menus/search_menu.cpp:29
+#: ../src/menus/search_menu.cpp:30
 msgctxt "Menu|"
 msgid "Next Search Resul&t"
 msgstr ""
 
-#: ../src/menus/search_menu.cpp:30
+#: ../src/menus/search_menu.cpp:31
 msgctxt "Menu|"
 msgid "Previous Search Resul&t"
 msgstr ""
 
-#: ../src/menus/search_menu.cpp:31
+#: ../src/menus/search_menu.cpp:32
 msgctxt "Menu|"
 msgid "&Go to..."
 msgstr ""
 
-#: ../src/menus/search_menu.cpp:32
+#: ../src/menus/search_menu.cpp:33
 msgctxt "Menu|"
 msgid "Go to &Matching Brace"
 msgstr ""
 
-#: ../src/menus/search_menu.cpp:33
+#: ../src/menus/search_menu.cpp:34
 msgctxt "Menu|"
 msgid "Select All In-betw&een {} [] or ()"
 msgstr ""
 
-#: ../src/menus/search_menu.cpp:34
+#: ../src/menus/search_menu.cpp:35
 msgctxt "Menu|"
 msgid "Mar&k..."
 msgstr ""
 
-#: ../src/menus/search_menu.cpp:36
+#: ../src/menus/search_menu.cpp:37
 msgctxt "Menu|"
 msgid "Change History"
 msgstr ""
 
-#: ../src/menus/search_menu.cpp:37
+#: ../src/menus/search_menu.cpp:38
 msgctxt "Menu|"
 msgid "Go to Next Change"
 msgstr ""
 
-#: ../src/menus/search_menu.cpp:38
+#: ../src/menus/search_menu.cpp:39
 msgctxt "Menu|"
 msgid "Go to Previous Change"
 msgstr ""
 
-#: ../src/menus/search_menu.cpp:39
+#: ../src/menus/search_menu.cpp:40
 msgctxt "Menu|"
 msgid "Clear Change History"
 msgstr ""
 
-#: ../src/menus/search_menu.cpp:41
+#: ../src/menus/search_menu.cpp:42
 msgctxt "Menu|"
 msgid "Style &All Occurrences of Token"
 msgstr ""
 
-#: ../src/menus/search_menu.cpp:42 ../src/menus/search_menu.cpp:48
+#: ../src/menus/search_menu.cpp:43 ../src/menus/search_menu.cpp:49
 msgctxt "Menu|"
 msgid "Using 1st Style"
 msgstr ""
 
-#: ../src/menus/search_menu.cpp:43 ../src/menus/search_menu.cpp:49
+#: ../src/menus/search_menu.cpp:44 ../src/menus/search_menu.cpp:50
 msgctxt "Menu|"
 msgid "Using 2nd Style"
 msgstr ""
 
-#: ../src/menus/search_menu.cpp:44 ../src/menus/search_menu.cpp:50
+#: ../src/menus/search_menu.cpp:45 ../src/menus/search_menu.cpp:51
 msgctxt "Menu|"
 msgid "Using 3rd Style"
 msgstr ""
 
-#: ../src/menus/search_menu.cpp:45 ../src/menus/search_menu.cpp:51
+#: ../src/menus/search_menu.cpp:46 ../src/menus/search_menu.cpp:52
 msgctxt "Menu|"
 msgid "Using 4th Style"
 msgstr ""
 
-#: ../src/menus/search_menu.cpp:46 ../src/menus/search_menu.cpp:52
+#: ../src/menus/search_menu.cpp:47 ../src/menus/search_menu.cpp:53
 msgctxt "Menu|"
 msgid "Using 5th Style"
 msgstr ""
 
-#: ../src/menus/search_menu.cpp:47
+#: ../src/menus/search_menu.cpp:48
 msgctxt "Menu|"
 msgid "Style &One Token"
 msgstr ""
 
-#: ../src/menus/search_menu.cpp:53
+#: ../src/menus/search_menu.cpp:54
 msgctxt "Menu|"
 msgid "Clear Style"
 msgstr ""
 
-#: ../src/menus/search_menu.cpp:54
+#: ../src/menus/search_menu.cpp:55
 msgctxt "Menu|"
 msgid "Clear 1st Style"
 msgstr ""
 
-#: ../src/menus/search_menu.cpp:55
+#: ../src/menus/search_menu.cpp:56
 msgctxt "Menu|"
 msgid "Clear 2nd Style"
 msgstr ""
 
-#: ../src/menus/search_menu.cpp:56
+#: ../src/menus/search_menu.cpp:57
 msgctxt "Menu|"
 msgid "Clear 3rd Style"
 msgstr ""
 
-#: ../src/menus/search_menu.cpp:57
+#: ../src/menus/search_menu.cpp:58
 msgctxt "Menu|"
 msgid "Clear 4th Style"
 msgstr ""
 
-#: ../src/menus/search_menu.cpp:58
+#: ../src/menus/search_menu.cpp:59
 msgctxt "Menu|"
 msgid "Clear 5th Style"
 msgstr ""
 
-#: ../src/menus/search_menu.cpp:59
+#: ../src/menus/search_menu.cpp:60
 msgctxt "Menu|"
 msgid "Clear all Styles"
 msgstr ""
 
-#: ../src/menus/search_menu.cpp:60
+#: ../src/menus/search_menu.cpp:61
 msgctxt "Menu|"
 msgid "&Jump Up"
-msgstr ""
-
-#: ../src/menus/search_menu.cpp:61 ../src/menus/search_menu.cpp:68
-#: ../src/menus/search_menu.cpp:75
-msgctxt "Menu|"
-msgid "1st Style"
 msgstr ""
 
 #: ../src/menus/search_menu.cpp:62 ../src/menus/search_menu.cpp:69
 #: ../src/menus/search_menu.cpp:76
 msgctxt "Menu|"
-msgid "2nd Style"
+msgid "1st Style"
 msgstr ""
 
 #: ../src/menus/search_menu.cpp:63 ../src/menus/search_menu.cpp:70
 #: ../src/menus/search_menu.cpp:77
 msgctxt "Menu|"
-msgid "3rd Style"
+msgid "2nd Style"
 msgstr ""
 
 #: ../src/menus/search_menu.cpp:64 ../src/menus/search_menu.cpp:71
 #: ../src/menus/search_menu.cpp:78
 msgctxt "Menu|"
-msgid "4th Style"
+msgid "3rd Style"
 msgstr ""
 
 #: ../src/menus/search_menu.cpp:65 ../src/menus/search_menu.cpp:72
 #: ../src/menus/search_menu.cpp:79
 msgctxt "Menu|"
-msgid "5th Style"
+msgid "4th Style"
 msgstr ""
 
 #: ../src/menus/search_menu.cpp:66 ../src/menus/search_menu.cpp:73
-#: ../src/menus/search_menu.cpp:81
+#: ../src/menus/search_menu.cpp:80
+msgctxt "Menu|"
+msgid "5th Style"
+msgstr ""
+
+#: ../src/menus/search_menu.cpp:67 ../src/menus/search_menu.cpp:74
+#: ../src/menus/search_menu.cpp:82
 msgctxt "Menu|"
 msgid "Find Mark Style"
 msgstr ""
 
-#: ../src/menus/search_menu.cpp:67
+#: ../src/menus/search_menu.cpp:68
 msgctxt "Menu|"
 msgid "Jump &Down"
 msgstr ""
 
-#: ../src/menus/search_menu.cpp:74
+#: ../src/menus/search_menu.cpp:75
 msgctxt "Menu|"
 msgid "&Copy Styled Text"
 msgstr ""
 
-#: ../src/menus/search_menu.cpp:80
+#: ../src/menus/search_menu.cpp:81
 msgctxt "Menu|"
 msgid "All Styles"
 msgstr ""
 
-#: ../src/menus/search_menu.cpp:83
+#: ../src/menus/search_menu.cpp:84
 msgctxt "Menu|"
 msgid "&Bookmark"
 msgstr ""
 
-#: ../src/menus/search_menu.cpp:84
+#: ../src/menus/search_menu.cpp:85
 msgctxt "Menu|"
 msgid "Toggle Bookmark"
 msgstr ""
 
-#: ../src/menus/search_menu.cpp:85
+#: ../src/menus/search_menu.cpp:86
 msgctxt "Menu|"
 msgid "Next Bookmark"
 msgstr ""
 
-#: ../src/menus/search_menu.cpp:86
+#: ../src/menus/search_menu.cpp:87
 msgctxt "Menu|"
 msgid "Previous Bookmark"
 msgstr ""
 
-#: ../src/menus/search_menu.cpp:87
+#: ../src/menus/search_menu.cpp:88
 msgctxt "Menu|"
 msgid "Clear All Bookmarks"
 msgstr ""
 
-#: ../src/menus/search_menu.cpp:88
+#: ../src/menus/search_menu.cpp:89
 msgctxt "Menu|"
 msgid "Cut Bookmarked Lines"
 msgstr ""
 
-#: ../src/menus/search_menu.cpp:89
+#: ../src/menus/search_menu.cpp:90
 msgctxt "Menu|"
 msgid "Copy Bookmarked Lines"
 msgstr ""
 
-#: ../src/menus/search_menu.cpp:90
+#: ../src/menus/search_menu.cpp:91
 msgctxt "Menu|"
 msgid "Paste to (Replace) Bookmarked Lines"
 msgstr ""
 
-#: ../src/menus/search_menu.cpp:91
+#: ../src/menus/search_menu.cpp:92
 msgctxt "Menu|"
 msgid "Remove Bookmarked Lines"
 msgstr ""
 
-#: ../src/menus/search_menu.cpp:92
+#: ../src/menus/search_menu.cpp:93
 msgctxt "Menu|"
 msgid "Remove Non-Bookmarked Lines"
 msgstr ""
 
-#: ../src/menus/search_menu.cpp:93
+#: ../src/menus/search_menu.cpp:94
 msgctxt "Menu|"
 msgid "Inverse Bookmarks"
 msgstr ""
 
-#: ../src/menus/search_menu.cpp:95
+#: ../src/menus/search_menu.cpp:96
 msgctxt "Menu|"
 msgid "Find characters in rang&e..."
 msgstr ""
@@ -3544,7 +3544,7 @@ msgid "Size:"
 msgstr ""
 
 #: ../src/settings_pages/indentation_page.cpp:156
-#: ../src/settings_pages/search_page.cpp:44
+#: ../src/settings_pages/search_page.cpp:45
 #: ../src/settings_pages/tabs_page.cpp:51
 msgctxt "Settings|"
 msgid "characters"
@@ -3723,123 +3723,123 @@ msgctxt "Settings|"
 msgid "of the width"
 msgstr ""
 
-#: ../src/settings_pages/search_page.cpp:39
+#: ../src/settings_pages/search_page.cpp:40
 msgctxt "Settings|"
 msgid "Search"
 msgstr ""
 
-#: ../src/settings_pages/search_page.cpp:45
+#: ../src/settings_pages/search_page.cpp:46
 msgctxt "Settings|"
 msgid "Find"
 msgstr ""
 
-#: ../src/settings_pages/search_page.cpp:46
+#: ../src/settings_pages/search_page.cpp:47
 msgctxt "Settings|"
 msgid "Start with the selected text"
 msgstr ""
 
-#: ../src/settings_pages/search_page.cpp:47
+#: ../src/settings_pages/search_page.cpp:48
 msgctxt "Settings|"
 msgid "With no selection, start with the word at the caret"
 msgstr ""
 
-#: ../src/settings_pages/search_page.cpp:48
+#: ../src/settings_pages/search_page.cpp:49
 msgctxt "Settings|"
 msgid "Start with at most:"
 msgstr ""
 
-#: ../src/settings_pages/search_page.cpp:50
+#: ../src/settings_pages/search_page.cpp:51
 msgctxt "Settings|"
 msgid "Search only in a selection from:"
 msgstr ""
 
-#: ../src/settings_pages/search_page.cpp:52
+#: ../src/settings_pages/search_page.cpp:53
 msgctxt "Settings|"
 msgid "Monospaced font in Find"
 msgstr ""
 
-#: ../src/settings_pages/search_page.cpp:53
+#: ../src/settings_pages/search_page.cpp:54
 msgctxt "Settings|"
 msgid "Highlight all matches while Find is open"
 msgstr ""
 
-#: ../src/settings_pages/search_page.cpp:54
+#: ../src/settings_pages/search_page.cpp:55
 msgctxt "Settings|"
 msgid "Ask before Replace All in All Opened Documents"
 msgstr ""
 
-#: ../src/settings_pages/search_page.cpp:55
+#: ../src/settings_pages/search_page.cpp:56
 msgctxt "Settings|"
 msgid "Replace stays at the replaced text and doesn't look for the next match"
 msgstr ""
 
-#: ../src/settings_pages/search_page.cpp:56
+#: ../src/settings_pages/search_page.cpp:57
 msgctxt "Settings|"
 msgid ""
 "Allow searching backward with a regular expression; results can be unexpected"
 msgstr ""
 
-#: ../src/settings_pages/search_page.cpp:57
+#: ../src/settings_pages/search_page.cpp:58
 msgctxt "Settings|"
 msgid "searches"
 msgstr ""
 
-#: ../src/settings_pages/search_page.cpp:59
+#: ../src/settings_pages/search_page.cpp:60
 msgctxt "Settings|"
 msgid "Find what, remember at most:"
 msgstr ""
 
-#: ../src/settings_pages/search_page.cpp:60
+#: ../src/settings_pages/search_page.cpp:61
 msgctxt "Settings|"
 msgid "Replace with, remember at most:"
 msgstr ""
 
-#: ../src/settings_pages/search_page.cpp:61
+#: ../src/settings_pages/search_page.cpp:62
 msgctxt "Settings|"
 msgid "Filters, remember at most:"
 msgstr ""
 
-#: ../src/settings_pages/search_page.cpp:61
+#: ../src/settings_pages/search_page.cpp:63
 msgctxt "Settings|"
 msgid "Folder, remember at most:"
 msgstr ""
 
-#: ../src/settings_pages/search_page.cpp:63
+#: ../src/settings_pages/search_page.cpp:64
 msgctxt "Settings|"
 msgid "Find in Files"
 msgstr ""
 
-#: ../src/settings_pages/search_page.cpp:64
+#: ../src/settings_pages/search_page.cpp:65
 msgctxt "Settings|"
 msgid "Start in the folder of the current file"
 msgstr ""
 
-#: ../src/settings_pages/search_page.cpp:65
+#: ../src/settings_pages/search_page.cpp:66
 msgctxt "Settings|"
 msgid "Search the saved file, not the open tab"
 msgstr ""
 
-#: ../src/settings_pages/search_page.cpp:66
+#: ../src/settings_pages/search_page.cpp:67
 msgctxt "Settings|"
 msgid "One result per line"
 msgstr ""
 
-#: ../src/settings_pages/search_page.cpp:67
+#: ../src/settings_pages/search_page.cpp:68
 msgctxt "Settings|"
 msgid "Keep Find open after it"
 msgstr ""
 
-#: ../src/settings_pages/search_page.cpp:68
+#: ../src/settings_pages/search_page.cpp:69
 msgctxt "Settings|"
 msgid "Search on Internet"
 msgstr ""
 
-#: ../src/settings_pages/search_page.cpp:69
+#: ../src/settings_pages/search_page.cpp:70
 msgctxt "Settings|"
 msgid "Own address, with $(CURRENT_WORD) for the word"
 msgstr ""
 
-#: ../src/settings_pages/search_page.cpp:71
+#: ../src/settings_pages/search_page.cpp:72
 msgctxt "Settings|"
 msgid "Address:"
 msgstr ""
@@ -10336,17 +10336,17 @@ msgid ""
 "Can't insert this text: the encoding %1 doesn't have the character \"%2\"."
 msgstr ""
 
-#: ../src/panels/dock_panel.cpp:85
+#: ../src/panels/dock_panel.cpp:86
 msgctxt "chrono_text::DockPanel|"
 msgid "Put it back"
 msgstr ""
 
-#: ../src/panels/dock_panel.cpp:85
+#: ../src/panels/dock_panel.cpp:86
 msgctxt "chrono_text::DockPanel|"
 msgid "Pull it loose"
 msgstr ""
 
-#: ../src/panels/dock_panel.cpp:86
+#: ../src/panels/dock_panel.cpp:87
 msgctxt "chrono_text::DockPanel|"
 msgid "Close"
 msgstr ""
@@ -10550,287 +10550,344 @@ msgid ""
 "Keep this file in editor?"
 msgstr ""
 
-#: ../src/search/find_window.cpp:133
+#: ../src/search/find_window.cpp:147
 msgctxt "chrono_text::FindWindow|"
 msgid "Find"
 msgstr ""
 
-#: ../src/search/find_window.cpp:134
+#: ../src/search/find_window.cpp:148
 msgctxt "chrono_text::FindWindow|"
 msgid "Replace"
 msgstr ""
 
-#: ../src/search/find_window.cpp:172
+#: ../src/search/find_window.cpp:149
+msgctxt "chrono_text::FindWindow|"
+msgid "Find in Files"
+msgstr ""
+
+#: ../src/search/find_window.cpp:189
 msgctxt "chrono_text::FindWindow|"
 msgid "Fi&nd what:"
 msgstr ""
 
-#: ../src/search/find_window.cpp:173
+#: ../src/search/find_window.cpp:190
 msgctxt "chrono_text::FindWindow|"
 msgid "Rep&lace with:"
 msgstr ""
 
-#: ../src/search/find_window.cpp:187
+#: ../src/search/find_window.cpp:213
 msgctxt "chrono_text::FindWindow|"
-msgid "Swap the two texts"
+msgid "Filte&rs:"
 msgstr ""
 
-#: ../src/search/find_window.cpp:193
+#: ../src/search/find_window.cpp:214
 msgctxt "chrono_text::FindWindow|"
-msgid "Copy from Find to Replace"
+msgid "&Directory:"
 msgstr ""
 
-#: ../src/search/find_window.cpp:194
+#: ../src/search/find_window.cpp:215 ../src/search/find_window.cpp:244
 msgctxt "chrono_text::FindWindow|"
-msgid "Copy from Replace to Find"
-msgstr ""
-
-#: ../src/search/find_window.cpp:215
-msgctxt "chrono_text::FindWindow|"
-msgid "In select&ion"
+msgid "Choose a folder"
 msgstr ""
 
 #: ../src/search/find_window.cpp:216
 msgctxt "chrono_text::FindWindow|"
-msgid "Back&ward direction"
+msgid "The folder of the current file"
 msgstr ""
 
 #: ../src/search/find_window.cpp:217
 msgctxt "chrono_text::FindWindow|"
-msgid "Match whole w&ord only"
+msgid ""
+"The names of the files to search, separated by spaces or semicolons. Empty: "
+"every file.\n"
+"\n"
+"*.cpp *.h\tonly these files\n"
+"!test*.cpp\tnot these files\n"
+"!/build\tnot the folder \"build\" in this directory\n"
+"!+/build\tno folder \"build\" at all"
 msgstr ""
 
-#: ../src/search/find_window.cpp:218
+#: ../src/search/find_window.cpp:257
 msgctxt "chrono_text::FindWindow|"
-msgid "Match &case"
+msgid "Swap the two texts"
 msgstr ""
 
-#: ../src/search/find_window.cpp:219
+#: ../src/search/find_window.cpp:263
 msgctxt "chrono_text::FindWindow|"
-msgid "Wrap aro&und"
+msgid "Copy from Find to Replace"
 msgstr ""
 
-#: ../src/search/find_window.cpp:239
+#: ../src/search/find_window.cpp:264
 msgctxt "chrono_text::FindWindow|"
-msgid "Search mode"
+msgid "Copy from Replace to Find"
 msgstr ""
 
-#: ../src/search/find_window.cpp:241
+#: ../src/search/find_window.cpp:285
 msgctxt "chrono_text::FindWindow|"
-msgid "Nor&mal"
-msgstr ""
-
-#: ../src/search/find_window.cpp:242
-msgctxt "chrono_text::FindWindow|"
-msgid "E&xtended (\\n, \\r, \\t, \\0, \\x...)"
-msgstr ""
-
-#: ../src/search/find_window.cpp:243
-msgctxt "chrono_text::FindWindow|"
-msgid "Re&gular expression"
-msgstr ""
-
-#: ../src/search/find_window.cpp:251
-msgctxt "chrono_text::FindWindow|"
-msgid "&. matches newline"
-msgstr ""
-
-#: ../src/search/find_window.cpp:267
-msgctxt "chrono_text::FindWindow|"
-msgid "Trans&parency"
-msgstr ""
-
-#: ../src/search/find_window.cpp:268
-msgctxt "chrono_text::FindWindow|"
-msgid "On lo&sing focus"
-msgstr ""
-
-#: ../src/search/find_window.cpp:269
-msgctxt "chrono_text::FindWindow|"
-msgid "Alwa&ys"
-msgstr ""
-
-#: ../src/search/find_window.cpp:270
-msgctxt "chrono_text::FindWindow|"
-msgid "Opacity"
-msgstr ""
-
-#: ../src/search/find_window.cpp:284
-msgctxt "chrono_text::FindWindow|"
-msgid "&Find Next"
+msgid "In select&ion"
 msgstr ""
 
 #: ../src/search/find_window.cpp:286
 msgctxt "chrono_text::FindWindow|"
-msgid "Coun&t"
+msgid "Back&ward direction"
+msgstr ""
+
+#: ../src/search/find_window.cpp:287
+msgctxt "chrono_text::FindWindow|"
+msgid "Match whole w&ord only"
 msgstr ""
 
 #: ../src/search/find_window.cpp:288
 msgctxt "chrono_text::FindWindow|"
-msgid "Find &All in Current Document"
+msgid "Match &case"
 msgstr ""
 
 #: ../src/search/find_window.cpp:289
 msgctxt "chrono_text::FindWindow|"
-msgid "Find All in All Opene&d Documents"
+msgid "Wrap aro&und"
 msgstr ""
 
 #: ../src/search/find_window.cpp:290
 msgctxt "chrono_text::FindWindow|"
+msgid "In all su&b-folders"
+msgstr ""
+
+#: ../src/search/find_window.cpp:291
+msgctxt "chrono_text::FindWindow|"
+msgid "In &hidden folders"
+msgstr ""
+
+#: ../src/search/find_window.cpp:313
+msgctxt "chrono_text::FindWindow|"
+msgid "Search mode"
+msgstr ""
+
+#: ../src/search/find_window.cpp:315
+msgctxt "chrono_text::FindWindow|"
+msgid "Nor&mal"
+msgstr ""
+
+#: ../src/search/find_window.cpp:316
+msgctxt "chrono_text::FindWindow|"
+msgid "E&xtended (\\n, \\r, \\t, \\0, \\x...)"
+msgstr ""
+
+#: ../src/search/find_window.cpp:317
+msgctxt "chrono_text::FindWindow|"
+msgid "Re&gular expression"
+msgstr ""
+
+#: ../src/search/find_window.cpp:325
+msgctxt "chrono_text::FindWindow|"
+msgid "&. matches newline"
+msgstr ""
+
+#: ../src/search/find_window.cpp:341
+msgctxt "chrono_text::FindWindow|"
+msgid "Trans&parency"
+msgstr ""
+
+#: ../src/search/find_window.cpp:342
+msgctxt "chrono_text::FindWindow|"
+msgid "On lo&sing focus"
+msgstr ""
+
+#: ../src/search/find_window.cpp:343
+msgctxt "chrono_text::FindWindow|"
+msgid "Alwa&ys"
+msgstr ""
+
+#: ../src/search/find_window.cpp:344
+msgctxt "chrono_text::FindWindow|"
+msgid "Opacity"
+msgstr ""
+
+#: ../src/search/find_window.cpp:358
+msgctxt "chrono_text::FindWindow|"
+msgid "&Find Next"
+msgstr ""
+
+#: ../src/search/find_window.cpp:360
+msgctxt "chrono_text::FindWindow|"
+msgid "Coun&t"
+msgstr ""
+
+#: ../src/search/find_window.cpp:362
+msgctxt "chrono_text::FindWindow|"
+msgid "Find &All in Current Document"
+msgstr ""
+
+#: ../src/search/find_window.cpp:363
+msgctxt "chrono_text::FindWindow|"
+msgid "Find All in All Opene&d Documents"
+msgstr ""
+
+#: ../src/search/find_window.cpp:364
+msgctxt "chrono_text::FindWindow|"
 msgid "Clos&e"
 msgstr ""
 
-#: ../src/search/find_window.cpp:295
+#: ../src/search/find_window.cpp:369
 msgctxt "chrono_text::FindWindow|"
 msgid "&Replace"
 msgstr ""
 
-#: ../src/search/find_window.cpp:296
+#: ../src/search/find_window.cpp:370
 msgctxt "chrono_text::FindWindow|"
 msgid "Replace &All"
 msgstr ""
 
-#: ../src/search/find_window.cpp:297
+#: ../src/search/find_window.cpp:371
 msgctxt "chrono_text::FindWindow|"
 msgid "Replace All in All Opene&d Documents"
 msgstr ""
 
-#: ../src/search/finder.cpp:90
+#: ../src/search/find_window.cpp:397
+msgctxt "chrono_text::FindWindow|"
+msgid "Find &All"
+msgstr ""
+
+#: ../src/search/find_window.cpp:398
+msgctxt "chrono_text::FindWindow|"
+msgid "Replace &in Files"
+msgstr ""
+
+#: ../src/search/finder.cpp:94
 msgctxt "chrono_text::Finder|"
 msgid "Count: This regular expression takes too long. The search was stopped."
 msgstr ""
 
-#: ../src/search/finder.cpp:137
+#: ../src/search/finder.cpp:146
 #, qt-format
 msgctxt "chrono_text::Finder|"
 msgid "The text is too long: only the first %1 characters were kept."
 msgstr ""
 
-#: ../src/search/finder.cpp:251
+#: ../src/search/finder.cpp:268
 msgctxt "chrono_text::Finder|"
 msgid "Find Previous"
 msgstr ""
 
-#: ../src/search/finder.cpp:252
+#: ../src/search/finder.cpp:269
 msgctxt "chrono_text::Finder|"
 msgid ""
 "Searching backward isn't possible with a regular expression, because the "
 "results could be wrong."
 msgstr ""
 
-#: ../src/search/finder.cpp:311
+#: ../src/search/finder.cpp:328
 msgctxt "chrono_text::Finder|"
 msgid "Find: This regular expression takes too long. The search was stopped."
 msgstr ""
 
-#: ../src/search/finder.cpp:315
+#: ../src/search/finder.cpp:332
 #, qt-format
 msgctxt "chrono_text::Finder|"
 msgid "Find: Can't find the text \"%1\""
 msgstr ""
 
-#: ../src/search/finder.cpp:320
+#: ../src/search/finder.cpp:337
 msgctxt "chrono_text::Finder|"
 msgid ""
 "Find: Reached document beginning, first occurrence from the bottom found."
 msgstr ""
 
-#: ../src/search/finder.cpp:321
+#: ../src/search/finder.cpp:338
 msgctxt "chrono_text::Finder|"
 msgid "Find: Reached document end, first occurrence from the top found."
 msgstr ""
 
-#: ../src/search/finder.cpp:335
+#: ../src/search/finder.cpp:352
 msgctxt "chrono_text::Finder|"
 msgid "zero length match"
 msgstr ""
 
-#: ../src/search/finder.cpp:353
+#: ../src/search/finder.cpp:370
 msgctxt "chrono_text::Finder|"
 msgid "Find: Invalid regular expression"
 msgstr ""
 
-#: ../src/search/finder.cpp:386
+#: ../src/search/finder.cpp:403
 msgctxt "chrono_text::Finder|"
 msgid "Match case is on."
 msgstr ""
 
-#: ../src/search/finder.cpp:388
+#: ../src/search/finder.cpp:405
 msgctxt "chrono_text::Finder|"
 msgid "Match whole word only is on."
 msgstr ""
 
-#: ../src/search/finder.cpp:390
+#: ../src/search/finder.cpp:407
 msgctxt "chrono_text::Finder|"
 msgid "Wrap around is off."
 msgstr ""
 
-#: ../src/search/finder.cpp:393
+#: ../src/search/finder.cpp:410
 msgctxt "chrono_text::Finder|"
 msgid "This may be the reason:"
 msgstr ""
 
-#: ../src/search/finder.cpp:413
+#: ../src/search/finder.cpp:430
 msgctxt "chrono_text::Finder|"
 msgid "Count: counting..."
 msgstr ""
 
-#: ../src/search/finder.cpp:458
+#: ../src/search/finder.cpp:477
 msgctxt "chrono_text::Finder|"
 msgid "Find All: searching..."
 msgstr ""
 
-#: ../src/search/finder.cpp:471
+#: ../src/search/finder.cpp:490
 msgctxt "chrono_text::Finder|"
 msgid ""
 "Find All: This regular expression takes too long. The search was stopped."
 msgstr ""
 
-#: ../src/search/finder.cpp:475
+#: ../src/search/finder.cpp:494
 #, qt-format
 msgctxt "chrono_text::Finder|"
 msgid "Find All: %1"
 msgstr ""
 
-#: ../src/search/finder.cpp:510
+#: ../src/search/finder.cpp:529
 msgctxt "chrono_text::Finder|"
 msgid "Count: 1 match in selected text"
 msgstr ""
 
-#: ../src/search/finder.cpp:510
+#: ../src/search/finder.cpp:529
 #, qt-format
 msgctxt "chrono_text::Finder|"
 msgid "Count: %1 matches in selected text"
 msgstr ""
 
-#: ../src/search/finder.cpp:513
+#: ../src/search/finder.cpp:532
 msgctxt "chrono_text::Finder|"
 msgid "Count: 1 match in entire file"
 msgstr ""
 
-#: ../src/search/finder.cpp:513
+#: ../src/search/finder.cpp:532
 #, qt-format
 msgctxt "chrono_text::Finder|"
 msgid "Count: %1 matches in entire file"
 msgstr ""
 
-#: ../src/search/finder.cpp:516
+#: ../src/search/finder.cpp:535
 msgctxt "chrono_text::Finder|"
 msgid "Count: 1 match from caret to end-of-file"
 msgstr ""
 
-#: ../src/search/finder.cpp:516
+#: ../src/search/finder.cpp:535
 #, qt-format
 msgctxt "chrono_text::Finder|"
 msgid "Count: %1 matches from caret to end-of-file"
 msgstr ""
 
-#: ../src/search/finder.cpp:519
+#: ../src/search/finder.cpp:538
 msgctxt "chrono_text::Finder|"
 msgid "Count: 1 match from start-of-file to caret"
 msgstr ""
 
-#: ../src/search/finder.cpp:519
+#: ../src/search/finder.cpp:538
 #, qt-format
 msgctxt "chrono_text::Finder|"
 msgid "Count: %1 matches from start-of-file to caret"
@@ -10968,6 +11025,40 @@ msgstr ""
 #, qt-format
 msgctxt "chrono_text::Finder|"
 msgid "Replace in Opened Files: %1 occurrences were replaced"
+msgstr ""
+
+#: ../src/search/finder_files.cpp:64
+msgctxt "chrono_text::Finder|"
+msgid "Find in Files: Choose the folder to search."
+msgstr ""
+
+#: ../src/search/finder_files.cpp:68
+#, qt-format
+msgctxt "chrono_text::Finder|"
+msgid "Find in Files: The folder \"%1\" doesn't exist."
+msgstr ""
+
+#: ../src/search/finder_files.cpp:72
+msgctxt "chrono_text::Finder|"
+msgid "Find in Files: searching..."
+msgstr ""
+
+#: ../src/search/finder_files.cpp:123
+msgctxt "chrono_text::Finder|"
+msgid "(stopped)"
+msgstr ""
+
+#: ../src/search/finder_files.cpp:125
+msgctxt "chrono_text::Finder|"
+msgid ""
+"Find in Files: This regular expression takes too long in some files. They "
+"count as skipped."
+msgstr ""
+
+#: ../src/search/finder_files.cpp:130
+#, qt-format
+msgctxt "chrono_text::Finder|"
+msgid "Find in Files: %1"
 msgstr ""
 
 #: ../src/search/go_to_window.cpp:49
@@ -11191,29 +11282,29 @@ msgid ""
 "all languages go too."
 msgstr ""
 
-#: ../src/preferences.cpp:143
+#: ../src/preferences.cpp:146
 msgctxt "chrono_text::Preferences|"
 msgid "Imported settings"
 msgstr ""
 
-#: ../src/preferences.cpp:144
+#: ../src/preferences.cpp:147
 msgctxt "chrono_text::Preferences|"
 msgid ""
 "You imported settings that are not saved yet. Save them before the Theme "
 "Editor opens?"
 msgstr ""
 
-#: ../src/preferences.cpp:145
+#: ../src/preferences.cpp:148
 msgctxt "chrono_text::Preferences|"
 msgid "Save"
 msgstr ""
 
-#: ../src/preferences.cpp:165
+#: ../src/preferences.cpp:168
 msgctxt "chrono_text::Preferences|"
 msgid "Import Settings"
 msgstr ""
 
-#: ../src/preferences.cpp:166
+#: ../src/preferences.cpp:169
 #, qt-format
 msgctxt "chrono_text::Preferences|"
 msgid ""
@@ -11223,7 +11314,7 @@ msgid ""
 "%1"
 msgstr ""
 
-#: ../src/preferences.cpp:332
+#: ../src/preferences.cpp:335
 msgctxt "chrono_text::Preferences|"
 msgid ""
 "Every setting will be deleted, your keyboard shortcuts, custom texts, own "
@@ -11232,68 +11323,74 @@ msgid ""
 "factory reset cannot be undone."
 msgstr ""
 
-#: ../src/search_results/result_list.cpp:177
-#: ../src/search_results/result_list.cpp:183
+#: ../src/search_results/result_list.cpp:178
+#: ../src/search_results/result_list.cpp:184
 msgctxt "chrono_text::ResultList|"
 msgid "1 hit"
 msgstr ""
 
-#: ../src/search_results/result_list.cpp:177
-#: ../src/search_results/result_list.cpp:183
+#: ../src/search_results/result_list.cpp:178
+#: ../src/search_results/result_list.cpp:184
 #, qt-format
 msgctxt "chrono_text::ResultList|"
 msgid "%1 hits"
 msgstr ""
 
-#: ../src/search_results/result_list.cpp:184
+#: ../src/search_results/result_list.cpp:185
 msgctxt "chrono_text::ResultList|"
 msgid "in 1 file"
 msgstr ""
 
-#: ../src/search_results/result_list.cpp:184
+#: ../src/search_results/result_list.cpp:185
 #, qt-format
 msgctxt "chrono_text::ResultList|"
 msgid "in %1 files"
 msgstr ""
 
-#: ../src/search_results/result_list.cpp:185
+#: ../src/search_results/result_list.cpp:186
 #, qt-format
 msgctxt "chrono_text::ResultList|12 hits / in 3 files / 40"
 msgid "%1 %2 of %3 searched"
 msgstr ""
 
-#: ../src/search_results/result_list.cpp:190
+#: ../src/search_results/result_list.cpp:187
+#, qt-format
+msgctxt "chrono_text::ResultList|12 hits in 3 files of 40 searched / 5"
+msgid "%1, %2 skipped"
+msgstr ""
+
+#: ../src/search_results/result_list.cpp:192
 msgctxt "chrono_text::ResultList|"
 msgid "Normal"
 msgstr ""
 
-#: ../src/search_results/result_list.cpp:190
+#: ../src/search_results/result_list.cpp:192
 msgctxt "chrono_text::ResultList|"
 msgid "Extended"
 msgstr ""
 
-#: ../src/search_results/result_list.cpp:190
+#: ../src/search_results/result_list.cpp:192
 msgctxt "chrono_text::ResultList|"
 msgid "Regular expression"
 msgstr ""
 
-#: ../src/search_results/result_list.cpp:193
+#: ../src/search_results/result_list.cpp:195
 msgctxt "chrono_text::ResultList|"
 msgid "Case"
 msgstr ""
 
-#: ../src/search_results/result_list.cpp:195
+#: ../src/search_results/result_list.cpp:197
 msgctxt "chrono_text::ResultList|"
 msgid "Word"
 msgstr ""
 
-#: ../src/search_results/result_list.cpp:201
+#: ../src/search_results/result_list.cpp:203
 #, qt-format
 msgctxt "chrono_text::ResultList|"
 msgid "Search \"%1\" (%2) [%3]"
 msgstr ""
 
-#: ../src/search_results/result_list.cpp:202
+#: ../src/search_results/result_list.cpp:204
 msgctxt "chrono_text::ResultList|"
 msgid "(stopped)"
 msgstr ""
@@ -11404,6 +11501,31 @@ msgstr ""
 
 #: ../src/search_results/search_in_results_window.cpp:51
 msgctxt "chrono_text::SearchInResultsWindow|"
+msgid "Cancel"
+msgstr ""
+
+#: ../src/search/search_progress_window.cpp:56
+msgctxt "chrono_text::SearchProgressWindow|"
+msgid "Find in Files"
+msgstr ""
+
+#: ../src/search/search_progress_window.cpp:59
+msgctxt "chrono_text::SearchProgressWindow|"
+msgid "Folder:"
+msgstr ""
+
+#: ../src/search/search_progress_window.cpp:59
+msgctxt "chrono_text::SearchProgressWindow|"
+msgid "File:"
+msgstr ""
+
+#: ../src/search/search_progress_window.cpp:59
+msgctxt "chrono_text::SearchProgressWindow|"
+msgid "Hits:"
+msgstr ""
+
+#: ../src/search/search_progress_window.cpp:70
+msgctxt "chrono_text::SearchProgressWindow|"
 msgid "Cancel"
 msgstr ""
 

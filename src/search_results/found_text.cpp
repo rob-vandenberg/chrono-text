@@ -21,9 +21,10 @@
 #include <cstring>
 
 // --- Version ------------------------------------------------------------
-// found_text.cpp 0.2.72
+// found_text.cpp 0.2.73
 
 // --- Version history ----------------------------------------------------
+// v0.2.73: Find in Files; more of a long line
 // v0.2.72: Initial release
 
 namespace chrono_text {
@@ -33,7 +34,8 @@ namespace {
 using text_search::Position;
 using text_search::Range;
 
-constexpr Position longestRow = 300;   // bytes of a line that are shown
+constexpr Position longestRow = 2000;   // bytes of a line that are shown
+constexpr Position keepsStart = 200;   // a match up to here is in view with the start of the line
 constexpr Position beforeMatch = 30;   // of them, before the match, when the start of the line is cut off
 
 // Goes through the lines of a text, from the top down.
@@ -120,7 +122,7 @@ FoundText findIn(TextInMemory &text, const text_search::Query &query, const std:
         const Position first = ofLine.front().start;
         Position start = lines.start();
         Position end = lines.end();
-        if (end - start > longestRow && std::min(ofLine.front().end, end) - start > longestRow)
+        if (end - start > longestRow && std::min(ofLine.front().end, end) - start > keepsStart)
             start = std::max(start, first - beforeMatch);
         end = std::min(end, start + longestRow);
         while (isInsideCharacter(text.bytes(), start))
@@ -140,7 +142,7 @@ FoundText findIn(TextInMemory &text, const text_search::Query &query, const std:
         text.findAll(query, ranges, [&](const Range &match) {
             if (manner.hasOneHitPerRow || (!ofLine.empty() && match.start > lines.end()))
                 endRow();
-            if (static_cast<int>(found.places.size() / 2) >= manner.mostHits) {
+            if (static_cast<int>(found.places.size() / 2) >= manner.mostHits || found.text.size() >= manner.mostText) {
                 found.isStopped = true;
                 return false;
             }
@@ -153,7 +155,7 @@ FoundText findIn(TextInMemory &text, const text_search::Query &query, const std:
         }, isUnwanted);
     } catch (const text_search::TakesTooLong &) {
         found.isStopped = true;
-        found.tookTooLong = true;
+        found.tookTooLong = isUnwanted == nullptr || !*isUnwanted;  // a search that was stopped ends in the same way
     }
     endRow();
     return found;

@@ -22,10 +22,13 @@
 #include "search/find_window.h"
 #include "search/text_replace.h"
 #include "search/text_search.h"
+#include "search_results/find_in_files.h"
 #include "shared/localization/c_localization.h"
 
+#include <QElapsedTimer>
 #include <QObject>
 #include <QPointer>
+#include <QTimer>
 
 #include <functional>
 #include <optional>
@@ -37,9 +40,10 @@ class QSettings;
 class ScintillaEditBase;
 
 // --- Version ------------------------------------------------------------
-// finder.h 0.2.72
+// finder.h 0.2.73
 
 // --- Version history ----------------------------------------------------
+// v0.2.73: Find in Files
 // v0.2.72: The list of search results
 // v0.2.69: Select and Find, and Find (Volatile)
 // v0.1.66: Import and Export
@@ -52,6 +56,7 @@ namespace chrono_text {
 
 class Document;
 class FindAll;
+class SearchProgressWindow;
 class ResultsPanel;
 class DocumentTabs;
 class MatchBackground;
@@ -96,6 +101,8 @@ public:
     WindowTransparency transparency() const;
     // How the numbers it shows are written.
     void setLocalization(const CLocalization &localization);
+    // How Find in Files recognizes encodings.
+    void setDecodeRules(const DecodeRules &rules) { m_decodeRules = rules; }
 
 private:
     ScintillaEditBase *area() const;
@@ -121,6 +128,10 @@ private:
     bool refusesExpression(const text_search::Query &query);
     void count();
     void findAll(bool isInAllDocuments);
+    void findInFiles();
+    void showFoundInFiles(const FindInFiles::Summary &summary);
+    void showFilesProgress();
+    void followFolder();
     void showFoundAll(int hits, int files, int searched, bool tookTooLong);
     void stopSearching();  // Count and Find All
     // What Count and Replace All work on.
@@ -144,6 +155,7 @@ private:
     void showMatches();
     void remember();
     void rememberReplacement();
+    void rememberFiles();
 
     DocumentTabs *m_tabs;
     TextStyler *m_styler;
@@ -155,6 +167,11 @@ private:
     MatchCounter *m_counter;
     ResultsPanel *m_panel = nullptr;
     FindAll *m_findAll = nullptr;
+    FindInFiles *m_findInFiles = nullptr;
+    SearchProgressWindow *m_progress = nullptr;
+    QTimer m_progressTimer;
+    QElapsedTimer m_searchedFor;
+    DecodeRules m_decodeRules;
     MatchBackground *m_background;
     SearchOptions m_options;
     std::optional<WindowTransparency> m_transparency;  // shown by showChoices(); else the kept one counts

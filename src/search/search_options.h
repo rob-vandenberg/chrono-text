@@ -22,9 +22,10 @@
 class QSettings;
 
 // --- Version ------------------------------------------------------------
-// search_options.h 0.1.66
+// search_options.h 0.2.73
 
 // --- Version history ----------------------------------------------------
+// v0.2.73: Find in Files
 // v0.1.66: Import and Export
 // v0.1.57: Backward with a regular expression, when Settings allows it
 // v0.1.50: Regular expressions
@@ -46,6 +47,11 @@ struct SearchOptions {
     bool wrapsAround = true;
     SearchMode mode = SearchMode::Normal;
     bool dotMatchesNewline = false;  // only with a regular expression
+    // Of Find in Files.
+    QString filters;
+    QString folder;
+    bool isInSubFolders = true;
+    bool isInHiddenFolders = false;
     bool mayGoBackWithExpression = false;  // from Settings, not a choice of the window
     // With a regular expression this one counts only when Settings allows it,
     bool searchesBackward() const { return isBackward && (mode != SearchMode::RegularExpression || mayGoBackWithExpression); }
@@ -68,7 +74,7 @@ struct WindowTransparency {
 // What the settings keep; a value that is missing or out of its limits is the default.
 SearchOptions keptSearchOptions(const QSettings *settings);
 void keepSearchOptions(QSettings &settings, const SearchOptions &options);
-// The same without the two texts, which are the last search and no setting.
+// The same without the texts, which are the last search and no setting.
 void keepSearchChoices(QSettings &settings, const SearchOptions &options);
 WindowTransparency keptTransparency(const QSettings *settings);
 void keepTransparency(QSettings &settings, const WindowTransparency &transparency);

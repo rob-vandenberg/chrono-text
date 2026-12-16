@@ -612,7 +612,7 @@
 <context>
     <name>MainWindow</name>
     <message>
-        <location filename="../src/main_window.cpp" line="+691"/>
+        <location filename="../src/main_window.cpp" line="+697"/>
         <source>Clear Change History</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1724,7 +1724,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/menus/search_menu.cpp" line="+17"/>
+        <location filename="../src/menus/search_menu.cpp" line="+18"/>
         <source>&amp;Search</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3679,7 +3679,7 @@
     </message>
     <message>
         <location line="+0"/>
-        <location filename="../src/settings_pages/search_page.cpp" line="+44"/>
+        <location filename="../src/settings_pages/search_page.cpp" line="+45"/>
         <location filename="../src/settings_pages/tabs_page.cpp" line="+13"/>
         <source>characters</source>
         <translation type="unfinished"></translation>
@@ -3931,12 +3931,12 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+0"/>
+        <location line="+1"/>
         <source>Folder, remember at most:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="+1"/>
         <source>Find in Files</source>
         <translation type="unfinished"></translation>
     </message>
@@ -10456,7 +10456,7 @@
 <context>
     <name>chrono_text::DockPanel</name>
     <message>
-        <location filename="../src/panels/dock_panel.cpp" line="+85"/>
+        <location filename="../src/panels/dock_panel.cpp" line="+86"/>
         <source>Put it back</source>
         <translation type="unfinished"></translation>
     </message>
@@ -10659,7 +10659,7 @@ Keep this file in editor?</source>
 <context>
     <name>chrono_text::FindWindow</name>
     <message>
-        <location filename="../src/search/find_window.cpp" line="+133"/>
+        <location filename="../src/search/find_window.cpp" line="+147"/>
         <source>Find</source>
         <translation type="unfinished"></translation>
     </message>
@@ -10669,7 +10669,12 @@ Keep this file in editor?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+38"/>
+        <location line="+1"/>
+        <source>Find in Files</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+40"/>
         <source>Fi&amp;nd what:</source>
         <translation type="unfinished"></translation>
     </message>
@@ -10679,7 +10684,38 @@ Keep this file in editor?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+14"/>
+        <location line="+23"/>
+        <source>Filte&amp;rs:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>&amp;Directory:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <location line="+29"/>
+        <source>Choose a folder</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="-28"/>
+        <source>The folder of the current file</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>The names of the files to search, separated by spaces or semicolons. Empty: every file.
+
+*.cpp *.h	only these files
+!test*.cpp	not these files
+!/build	not the folder &quot;build&quot; in this directory
+!+/build	no folder &quot;build&quot; at all</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+40"/>
         <source>Swap the two texts</source>
         <translation type="unfinished"></translation>
     </message>
@@ -10719,7 +10755,17 @@ Keep this file in editor?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+20"/>
+        <location line="+1"/>
+        <source>In all su&amp;b-folders</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>In &amp;hidden folders</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+22"/>
         <source>Search mode</source>
         <translation type="unfinished"></translation>
     </message>
@@ -10803,21 +10849,31 @@ Keep this file in editor?</source>
         <source>Replace All in All Opene&amp;d Documents</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <location line="+26"/>
+        <source>Find &amp;All</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Replace &amp;in Files</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>chrono_text::Finder</name>
     <message>
-        <location filename="../src/search/finder.cpp" line="+90"/>
+        <location filename="../src/search/finder.cpp" line="+94"/>
         <source>Count: This regular expression takes too long. The search was stopped.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+47"/>
+        <location line="+52"/>
         <source>The text is too long: only the first %1 characters were kept.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+114"/>
+        <location line="+122"/>
         <source>Find Previous</source>
         <translation type="unfinished"></translation>
     </message>
@@ -10882,7 +10938,7 @@ Keep this file in editor?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+45"/>
+        <location line="+47"/>
         <source>Find All: searching...</source>
         <translation type="unfinished"></translation>
     </message>
@@ -11055,6 +11111,36 @@ Keep this file in editor?</source>
     <message>
         <location line="+1"/>
         <source>Replace in Opened Files: %1 occurrences were replaced</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/search/finder_files.cpp" line="+64"/>
+        <source>Find in Files: Choose the folder to search.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Find in Files: The folder &quot;%1&quot; doesn&apos;t exist.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Find in Files: searching...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+51"/>
+        <source>(stopped)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Find in Files: This regular expression takes too long in some files. They count as skipped.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>Find in Files: %1</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -11300,7 +11386,7 @@ Keep this file in editor?</source>
 <context>
     <name>chrono_text::Preferences</name>
     <message>
-        <location filename="../src/preferences.cpp" line="+143"/>
+        <location filename="../src/preferences.cpp" line="+146"/>
         <source>Imported settings</source>
         <translation type="unfinished"></translation>
     </message>
@@ -11335,7 +11421,7 @@ Keep this file in editor?</source>
 <context>
     <name>chrono_text::ResultList</name>
     <message>
-        <location filename="../src/search_results/result_list.cpp" line="+177"/>
+        <location filename="../src/search_results/result_list.cpp" line="+178"/>
         <location line="+6"/>
         <source>1 hit</source>
         <translation type="unfinished"></translation>
@@ -11360,6 +11446,12 @@ Keep this file in editor?</source>
         <location line="+1"/>
         <source>%1 %2 of %3 searched</source>
         <comment>12 hits / in 3 files / 40</comment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>%1, %2 skipped</source>
+        <comment>12 hits in 3 files of 40 searched / 5</comment>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -11506,6 +11598,34 @@ Keep this file in editor?</source>
     </message>
     <message>
         <location line="+3"/>
+        <source>Cancel</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>chrono_text::SearchProgressWindow</name>
+    <message>
+        <location filename="../src/search/search_progress_window.cpp" line="+56"/>
+        <source>Find in Files</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Folder:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>File:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Hits:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+11"/>
         <source>Cancel</source>
         <translation type="unfinished"></translation>
     </message>

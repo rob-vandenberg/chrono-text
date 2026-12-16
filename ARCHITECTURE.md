@@ -260,3 +260,6 @@ C++20, Qt 6 Widgets, built with CMake.
     are those of Find. The thread makes the lines of the list with their styles; `ResultList` only puts them in. `FoundFile` follows its tab from the moment of the copy, and
     `MovingPlaces` moves all places behind a change at once.
 94. The list is a read-only text area with the styles of the theme part `searchResult`, which has no lexer: `applyThemeStyles` sets its styles, the program gives them to the text.
+95. `FindInFiles` (`src/search_results/`) runs one thread: `walkFiles()` finds the files, `readTextFile()` reads each, `findIn()` searches it. The thread touches no tab: the texts of unsaved tabs are copied
+    before it starts, and everything goes to the list at once, when it ends. The window reads its progress ten times a second, so a file never waits for the window.
+96. `FindWindow` moves its options one or two rows down on the tab Find in Files; the fields of all tabs stay in the same places.
