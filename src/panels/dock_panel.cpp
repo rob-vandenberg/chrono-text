@@ -22,17 +22,22 @@
 #include "settings/scaled_sizes.h"
 #include "toolbar_icon.h"
 
+#include <QAction>
 #include <QHBoxLayout>
 #include <QLabel>
 #include <QToolButton>
 #include <QCloseEvent>
 #include <QMainWindow>
 #include <QSettings>
+#include <QTimer>
+
+#include <utility>
 
 // --- Version ------------------------------------------------------------
-// dock_panel.cpp 0.2.73
+// dock_panel.cpp 0.2.78
 
 // --- Version history ----------------------------------------------------
+// v0.2.78: Panels at the same side share it with tabs; the side is remembered
 // v0.2.73: Find in Files: opening without the keyboard
 // v0.2.72: Initial release
 
@@ -55,6 +60,66 @@ DockPanel::DockPanel(const QString &key, Qt::DockWidgetAreas areas, Qt::DockWidg
     hide();
     addTitleBar();
     window->installEventFilter(this);
+    // Another scale: the panel keeps its share of the window.
+    whenScaled(this, [this] {
+        const int before = std::exchange(m_scale, programScale());
+        if (isVisible() && !isFloating() && before != m_scale)
+            resizeTo(shownSize() * m_scale / before);
+    });
+    // Put back, by its button or by the mouse: once the window has given it its place.
+    connect(this, &QDockWidget::topLevelChanged, this, [this](bool isLoose) {
+        if (!isLoose)
+            QTimer::singleShot(0, this, [this] { joinOthers(); });
+    });
+}
+
+void DockPanel::resizeTo(int size)
+{
+    m_window->resizeDocks({this}, {size}, isAcross() ? Qt::Vertical : Qt::Horizontal);
+}
+
+void DockPanel::followedBy(QAction *item)
+{
+    item->setCheckable(true);
+    // Also while it stands behind another one as a tab.
+    connect(toggleViewAction(), &QAction::toggled, item, &QAction::setChecked);
+    connect(item, &QAction::triggered, this, [this, item] {
+        isHidden() ? open() : static_cast<void>(close());
+        item->setChecked(!isHidden());
+    });
+}
+
+Qt::DockWidgetArea DockPanel::side() const
+{
+    return m_window->dockWidgetArea(const_cast<DockPanel *>(this));
+}
+
+bool DockPanel::joinOthers()
+{
+    if (isHidden() || isFloating())
+        return false;
+    for (DockPanel *other : m_window->findChildren<DockPanel *>(Qt::FindDirectChildrenOnly)) {
+        if (other == this || other->isHidden() || other->isFloating() || other->side() != side())
+            continue;
+        if (!m_window->tabifiedDockWidgets(other).contains(this))
+            m_window->tabifyDockWidget(other, this);
+        raise();
+        return true;
+    }
+    return false;
+}
+
+int DockPanel::shownSize() const
+{
+    const QWidget *shown = this;
+    // Behind another tab it keeps an old size.
+    for (const QDockWidget *other : m_window->tabifiedDockWidgets(const_cast<DockPanel *>(this))) {
+        if (!other->isHidden() && other->geometry().left() >= 0)
+            shown = other;
+    }
+    if (geometry().left() >= 0)
+        shown = this;
+    return isAcross() ? shown->height() : shown->width();
 }
 
 void DockPanel::addTitleBar()
@@ -66,6 +131,7 @@ void DockPanel::addTitleBar()
     setScaledMargins(row, QMargins(beside, 1, beside, 1));
     row->setSpacing(0);
     m_title->setAttribute(Qt::WA_TransparentForMouseEvents);  // the panel is dragged by its title
+    m_title->setMinimumWidth(1);  // a narrow panel cuts its title, and keeps its buttons
     row->addWidget(m_title, 1);
     for (QToolButton *button : {m_loose, m_close}) {
         constexpr int size = 16;
@@ -119,22 +185,28 @@ QString DockPanel::nameOf(const char *value) const
 
 bool DockPanel::isAcross() const
 {
-    const Qt::DockWidgetArea area = m_window->dockWidgetArea(const_cast<DockPanel *>(this));
-    return area == Qt::BottomDockWidgetArea || area == Qt::TopDockWidgetArea;
+    return side() == Qt::BottomDockWidgetArea || side() == Qt::TopDockWidgetArea;
 }
 
 void DockPanel::open(bool takesKeyboard)
 {
     const bool isNew = !m_isPlaced;
+    const bool wasHidden = isHidden();
     m_isPlaced = true;
+    if (isNew && m_settings != nullptr) {
+        const auto kept = static_cast<Qt::DockWidgetArea>(m_settings->value(nameOf("side"), 0).toInt());
+        if ((kept == Qt::LeftDockWidgetArea || kept == Qt::RightDockWidgetArea) && isAreaAllowed(kept) && kept != side())
+            m_window->addDockWidget(kept, this);
+    }
     if (isNew && m_settings != nullptr && m_settings->value(nameOf("loose"), false).toBool()) {
         setFloating(true);
         restoreGeometry(m_settings->value(nameOf("window")).toByteArray());  // it keeps to the screens there are
     }
     show();
-    if (isNew && !isFloating()) {
+    const bool isShared = wasHidden && joinOthers();
+    if (isNew && !isFloating() && !isShared) {
         const int kept = m_settings == nullptr ? 0 : m_settings->value(nameOf("size"), 0).toInt();
-        m_window->resizeDocks({this}, {kept > 0 ? kept : scaledSize(m_size)}, isAcross() ? Qt::Vertical : Qt::Horizontal);
+        resizeTo(scaledSize(kept > 0 ? kept : m_size));
     }
     if (!takesKeyboard)
         return;
@@ -150,13 +222,17 @@ void DockPanel::open(bool takesKeyboard)
 
 void DockPanel::keep()
 {
-    if (m_settings == nullptr || !m_isPlaced)
+    // A window that is being destroyed hides its panels too, and no longer knows their places.
+    const bool isClosing = qobject_cast<QMainWindow *>(static_cast<QObject *>(m_window)) == nullptr;
+    if (m_settings == nullptr || !m_isPlaced || isClosing)
         return;
     m_settings->setValue(nameOf("loose"), isFloating());
     if (isFloating())
         m_settings->setValue(nameOf("window"), saveGeometry());
     else
-        m_settings->setValue(nameOf("size"), isAcross() ? height() : width());
+        m_settings->setValue(nameOf("size"), qRound(shownSize() * 100.0 / programScale()));  // at 100%
+    if (!isAcross() && side() != Qt::NoDockWidgetArea)
+        m_settings->setValue(nameOf("side"), static_cast<int>(side()));
 }
 
 void DockPanel::hideEvent(QHideEvent *event)

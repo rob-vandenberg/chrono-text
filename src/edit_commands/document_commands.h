@@ -31,9 +31,10 @@
 class QAction;
 
 // --- Version ------------------------------------------------------------
-// document_commands.h 0.2.77
+// document_commands.h 0.2.78
 
 // --- Version history ----------------------------------------------------
+// v0.2.78: The Character Panel and the Clipboard History
 // v0.2.77: Several selections, automatic indent, and selecting between two characters
 // v0.2.76: Initial release
 
@@ -63,6 +64,10 @@ public:
 
     // False for a command of another part of the program.
     bool run(Command command);
+    // At each caret, with the line endings of the tab.
+    void insertText(const QByteArray &text) { insertSource(text); }
+    // As it is: a line feed stays one.
+    void insertCharacter(const QByteArray &text) { insert(text); }
     void setLocalization(const CLocalization &localization) { m_localization = localization; }
     void setDesktop(Desktop desktop) { m_desktop = std::move(desktop); }
 

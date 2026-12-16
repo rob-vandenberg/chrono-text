@@ -1,10 +1,11 @@
 cmake_minimum_required(VERSION 3.16)
-project(chrono-text VERSION 0.2.77 LANGUAGES CXX)
+project(chrono-text VERSION 0.2.78 LANGUAGES CXX)
 
 # --- Version ------------------------------------------------------------
-# CMakeLists.txt 0.2.77
+# CMakeLists.txt 0.2.78
 
 # --- Version history ----------------------------------------------------
+# v0.2.78: The Character Panel and the Clipboard History
 # v0.2.77: Several selections, automatic indent, and selecting between two characters
 # v0.2.76: Comments, inserting, clipboard, On Selection, Paste Special and Read-Only
 # v0.2.75: The Edit menu: Indent, Convert Case, Line Operations and Blank Operations
@@ -148,6 +149,10 @@ add_library(chrono_text_core STATIC
     src/documents/languages.cpp
     src/documents/derived_styles.cpp
     src/documents/text_theme.cpp
+    src/character_panel/character_list.cpp
+    src/character_panel/character_panel.cpp
+    src/clipboard_history/clipboard_history.cpp
+    src/clipboard_history/clipboard_panel.cpp
     src/documents/all_styles.cpp
     src/documents/theme_changes.cpp
     src/documents/theme_file.cpp
@@ -570,6 +575,12 @@ target_compile_options(test_typing_help PRIVATE -Wall -Wextra -Wpedantic)
 target_link_libraries(test_typing_help PRIVATE chrono_text_core Qt6::Test)
 add_test(NAME test_typing_help COMMAND test_typing_help)
 set_tests_properties(test_typing_help PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+
+add_executable(test_side_panels tests/test_side_panels.cpp)
+target_compile_options(test_side_panels PRIVATE -Wall -Wextra -Wpedantic)
+target_link_libraries(test_side_panels PRIVATE chrono_text_core Qt6::Test)
+add_test(NAME test_side_panels COMMAND test_side_panels)
+set_tests_properties(test_side_panels PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
 
 add_executable(test_file_attributes tests/test_file_attributes.cpp)
 target_compile_options(test_file_attributes PRIVATE -Wall -Wextra -Wpedantic)

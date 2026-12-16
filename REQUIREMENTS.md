@@ -631,7 +631,8 @@ to 4), and the owner's decisions.
 ### Search results (Find All; description 18, version 4)
 
 1. A panel is docked at a side of the window: Search Results at the bottom, over the full width, above the status bar. Its height can be dragged, its x closes it, and a button pulls it
-   loose into a window of its own and puts it back. Its height and whether it is loose are remembered. Every later panel works the same way. No panel opens by itself at a start.
+   loose into a window of its own and puts it back. Its height and whether it is loose are remembered; the size follows the scale. Every later panel works the same way; panels at one side share it with tabs, and a panel
+   that may stand at the left or the right remembers the side. No panel opens by itself at a start.
 2. Find All in Current Document (with In selection: only there) and Find All in All Opened Documents put their results in the list, open the panel and give it the keyboard. The Find window
    closes, unless "Keep Find open after it" is on.
 3. The list, newest search on top: the search with its numbers, search mode and ticks; the files with their numbers, by full path or the name of a new tab; the lines with every match in
@@ -723,7 +724,7 @@ to 4), and the owner's decisions.
 
 ### The Edit menu: several selections, automatic indent and selecting between two characters (description 19, version 9)
 
-1. Multi-select looks for the selected text; without a selection the word at the caret is selected first. Each command has four ways: no care for capitals and words, match case, whole word, both. With a block of columns nothing
+1. Multi-select looks for the selected text. Without a selection All takes the word at the caret, and the first press of Next or Skip only selects that word. Each command has four ways: no care for capitals and words, match case, whole word, both. With a block of columns nothing
    happens.
    1. Multi-select All: every place in the text becomes a selection with its own caret. The place the user had stays the main one, and the view doesn't jump. With more than 10,000 places a question says how many there are, and that typing
       is slow then.
@@ -738,6 +739,17 @@ to 4), and the owner's decisions.
       don't count. Every other language: as Basic.
 3. Ctrl + double click selects what stands between the two characters of Settings › Editing › Typing and selecting, without them; pairs inside are skipped. It looks on the line, or in the whole text with Across lines. When both characters are
    the same, such as two quotes, the nearest at both sides on the line count. No pair: the word. With one of the two fields empty it is what it was without this setting.
+
+### The Edit menu: Character Panel and Clipboard History (description 19, version 10)
+
+1. Both are panels at the right side, or at the left when dragged there, with the docking of Search Results. The menu item has a tick while the panel is open, also behind a tab, and opens and closes it. Opening gives the list the keyboard;
+   Esc goes back to the text.
+2. Character Panel: the values 0 to 255 with the columns Value, Hex, Character, HTML Name, HTML Decimal and HTML Hexadecimal. What can't be seen has a name, such as NUL, TAB and Space. Above 127 the characters of the encoding of the tab stand there
+   when each is one byte, otherwise those of Windows-1252. A double click or Enter puts what is in that column in the text at the caret, the character itself in the column Character, and the keyboard goes to the text. An empty cell puts nothing in.
+3. Clipboard History: every text that was copied or cut since the program started, in other programs too as far as the desktop tells it, the newest on top, no text twice. One line for each, long ones shortened, the beginning in the hint. A double click
+   or Enter pastes it at the caret, with the line endings of the tab.
+   1. It is only in memory: never in a file, and gone when the program closes. What a password manager marks as secret isn't taken. At most 200 texts and 50 MB together: the oldest go. One text larger than that isn't taken.
+   2. Delete removes one, Ctrl+C copies it. The menu: Copy, Delete, Clear All. The chosen text stays chosen when it moves or a new one comes on top; while the keyboard isn't in the list, the newest is chosen.
 
 ### Bookmarks and changed lines (the Search menu; description 17, version 2)
 

@@ -280,3 +280,6 @@ C++20, Qt 6 Widgets, built with CMake.
 107. `AutoIndent`, one for each text area, acts on the signal that only typing gives (`charAdded`). It opens an undo step at the press of Enter and closes it when the text area has handled the key. Comments and strings are known from the
     tags of the styles.
 108. `MouseRules` handles Ctrl + double click; `betweenCharacters()` finds the pair.
+109. `DockPanel` is the base of every panel: it remembers its size at 100%, its side and whether it is loose, joins the open panels at its side as a tab, and keeps its menu item ticked. The main window allows only tabs at a side
+    (`ForceTabbedDocks`).
+110. `ClipboardHistory` listens to the clipboard from the start and holds the texts in memory; `ClipboardPanel` shows them. `listedCharacters()` gives the 256 rows of `CharacterPanel`.

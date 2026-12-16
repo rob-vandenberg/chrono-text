@@ -4,6 +4,9 @@
 #include "edit_commands/edit_commands.h"
 #include "highlights/text_highlights.h"
 
+#include "character_panel/character_panel.h"
+#include "clipboard_history/clipboard_history.h"
+#include "clipboard_history/clipboard_panel.h"
 #include "c_about_box.h"
 #include "license_file.h"
 #include "menu_bar_keys.h"
@@ -67,9 +70,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// main_window.cpp 0.2.76
+// main_window.cpp 0.2.78
 
 // --- Version history ----------------------------------------------------
+// v0.2.78: The Character Panel and the Clipboard History
 // v0.2.76: Comments, inserting, clipboard, On Selection, Paste Special and Read-Only
 // v0.2.75: The Edit menu: Indent, Convert Case, Line Operations and Blank Operations
 // v0.2.73: Find in Files
@@ -226,6 +230,13 @@ MainWindow::MainWindow(QSettings *settings, const QString &backupFolder, QWidget
     m_documentCommands = new chrono_text::DocumentCommands({.tabs = m_tabs, .files = m_files, .editing = m_editing, .finder = m_finder}, m_actions, showResult, this);
     m_documentCommands->setLocalization(m_localization);
     connect(m_documentCommands, &chrono_text::DocumentCommands::searchEngineAsked, this, &MainWindow::searchEngineAsked);
+    // Two panels at one side share it with tabs, never one above the other.
+    setDockOptions(AnimatedDocks | AllowTabbedDocks | ForceTabbedDocks);
+    const auto insertText = [this](const QByteArray &text) { m_documentCommands->insertText(text); };
+    m_characters = new chrono_text::CharacterPanel(m_tabs, [this](const QByteArray &text) { m_documentCommands->insertCharacter(text); }, m_settings, this);
+    m_characters->followedBy(actionFor(Command::CharacterPanel));
+    m_clipboard = new chrono_text::ClipboardPanel(new chrono_text::ClipboardHistory(this), m_tabs, insertText, m_settings, this);
+    m_clipboard->followedBy(actionFor(Command::ClipboardHistory));
     m_keyboardCommands = new chrono_text::KeyboardCommands(menuBar(), addScaleKeys(this, m_settings), m_customTexts, m_settings);
     m_keyboardCommands->setLocalization(m_localization);
     new chrono_text::MenuBarKeys(menuBar(), *m_keyboardCommands);
@@ -481,6 +492,8 @@ void MainWindow::run(Command command)
 {
     switch (command) {
     case Command::None:
+    case Command::CharacterPanel:    // the panels follow their own items
+    case Command::ClipboardHistory:
         return;
     case Command::Exit:
         close();

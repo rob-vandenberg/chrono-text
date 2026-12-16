@@ -30,9 +30,10 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// encodings.cpp 0.1.52
+// encodings.cpp 0.2.78
 
 // --- Version history ----------------------------------------------------
+// v0.2.78: The last letter of a Windows-1258 text is read
 // v0.1.52: The short name of an encoding
 // v0.1.49: Whether an encoding can hold a text
 // v0.0.14: Initial release
@@ -126,6 +127,13 @@ QByteArray convert(const QByteArray &input, const char *from, const char *to)
     char *in = const_cast<char *>(input.constData());
     std::size_t inLeft = static_cast<std::size_t>(input.size());
     std::array<char, 4096> buffer{};
+    // Some sets (Windows-1258) hold a letter back until they know that no accent follows.
+    const auto takeHeldBack = [&] {
+        char *out = buffer.data();
+        std::size_t outLeft = buffer.size();
+        iconv(converter, nullptr, nullptr, &out, &outLeft);
+        output.append(buffer.data(), static_cast<qsizetype>(buffer.size() - outLeft));
+    };
     while (inLeft > 0) {
         char *out = buffer.data();
         std::size_t outLeft = buffer.size();
@@ -134,6 +142,7 @@ QByteArray convert(const QByteArray &input, const char *from, const char *to)
         if (result != static_cast<std::size_t>(-1) || errno == E2BIG)
             continue;
         // EILSEQ or EINVAL: a sequence that cannot be converted.
+        takeHeldBack();
         if (!fromUtf8Text) {
             output.append(keptByte(static_cast<unsigned char>(*in)));
             ++in;
@@ -152,6 +161,7 @@ QByteArray convert(const QByteArray &input, const char *from, const char *to)
         in += length;
         inLeft -= length;
     }
+    takeHeldBack();
     iconv_close(converter);
     return output;
 }

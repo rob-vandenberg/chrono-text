@@ -3,9 +3,10 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// menu_table.h 0.2.77
+// menu_table.h 0.2.78
 
 // --- Version history ----------------------------------------------------
+// v0.2.78: The Character Panel and the Clipboard History
 // v0.2.77: Several selections, automatic indent, and selecting between two characters
 // v0.2.76: Comments, inserting, clipboard, On Selection, Paste Special and Read-Only
 // v0.2.75: The Edit menu: Indent, Convert Case, Line Operations and Blank Operations
@@ -175,6 +176,8 @@ enum class Command {
     MultiSelectNextBoth,
     MultiSelectUndo,
     MultiSelectSkip,
+    CharacterPanel,
+    ClipboardHistory,
 };
 
 // The text of a separator line.

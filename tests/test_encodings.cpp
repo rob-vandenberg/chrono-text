@@ -19,9 +19,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_encodings.cpp 0.0.17
+// test_encodings.cpp 0.2.78
 
 // --- Version history ----------------------------------------------------
+// v0.2.78: The last letter of every character set
 // v0.0.17: A second new tab keeps the first from being replaced
 // v0.0.14: Initial release
 
@@ -74,6 +75,7 @@ private slots:
     void utf16WithoutAMarkIsRecognised();
     void aCharacterSetIsRecognised();
     void aCharacterTheEncodingCannotHoldBecomesAQuestionMark();
+    void theLastLetterIsRead();
     void oem720HasItsOwnTable();
     void aFileIsSavedInTheEncodingItWasReadIn();
     void switchingBetweenUnicodeFormsChangesOnlyTheSave();
@@ -169,6 +171,18 @@ void TestEncodings::aCharacterTheEncodingCannotHoldBecomesAQuestionMark()
 {
     QCOMPARE(encodings::fromUtf8(QString::fromUtf8("a€b").toUtf8(), QStringLiteral("ISO 8859-1")), QByteArray("a?b"));
     QCOMPARE(encodings::fromUtf8(QString::fromUtf8("a€b").toUtf8(), encodings::ansi), QByteArray("a\x80" "b"));
+}
+
+void TestEncodings::theLastLetterIsRead()
+{
+    for (const QString &encoding : encodings::characterSets()) {
+        for (const QByteArray &text : {QByteArray("A"), QByteArray("aE"), QByteArray("one\ntwO")}) {
+            QCOMPARE(encodings::toUtf8(text, encoding), text);
+            QCOMPARE(encodings::fromUtf8(text, encoding), text);
+        }
+    }
+    // Windows-1258 has no 0xD2; the letter before it keeps its place.
+    QCOMPARE(encodings::fromUtf8(encodings::toUtf8("A\xD2" "A", "Windows-1258"), "Windows-1258"), QByteArray("A\xD2" "A"));
 }
 
 void TestEncodings::oem720HasItsOwnTable()

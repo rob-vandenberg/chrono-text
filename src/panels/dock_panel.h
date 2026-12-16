@@ -19,6 +19,7 @@
 
 #include <QDockWidget>
 
+class QAction;
 class QLabel;
 class QToolButton;
 
@@ -26,9 +27,10 @@ class QMainWindow;
 class QSettings;
 
 // --- Version ------------------------------------------------------------
-// dock_panel.h 0.2.73
+// dock_panel.h 0.2.78
 
 // --- Version history ----------------------------------------------------
+// v0.2.78: Panels at the same side share it with tabs; the side is remembered
 // v0.2.73: Find in Files: opening without the keyboard
 // v0.2.72: Initial release
 
@@ -46,6 +48,8 @@ public:
 
     // Shows it and gives it the keyboard.
     void open(bool takesKeyboard = true);
+    // The menu item that opens and closes it, with a tick while it is open.
+    void followedBy(QAction *item);
 
     QToolButton *looseButton() const { return m_loose; }
     QToolButton *closeButton() const { return m_close; }
@@ -61,7 +65,12 @@ protected:
     bool eventFilter(QObject *watched, QEvent *event) override;
 
 private:
+    Qt::DockWidgetArea side() const;
     bool isAcross() const;  // at the top or the bottom
+    // With the open panels at the same side: they share it with tabs. False when there are none.
+    bool joinOthers();
+    int shownSize() const;
+    void resizeTo(int size);
     void keep();
     void addTitleBar();
     void showIcons();
@@ -75,6 +84,7 @@ private:
     QToolButton *m_loose;
     QToolButton *m_close;
     bool m_isPlaced = false;
+    int m_scale = 100;  // the scale its size is for
 };
 
 } // namespace chrono_text

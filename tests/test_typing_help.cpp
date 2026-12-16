@@ -46,9 +46,10 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// test_typing_help.cpp 0.2.77
+// test_typing_help.cpp 0.2.78
 
 // --- Version history ----------------------------------------------------
+// v0.2.78: Multi-select Next first selects the word alone
 // v0.2.77: Initial release
 
 using namespace chrono_text;
@@ -173,6 +174,8 @@ void TestTypingHelp::everyPlaceIsSelected()
 void TestTypingHelp::theNextPlaceIsAdded()
 {
     put("red Red |red bred red");
+    run(Command::MultiSelectNextWord);  // the word alone
+    QCOMPARE(selected(), QByteArray("8-11"));
     run(Command::MultiSelectNextWord);
     QCOMPARE(selected(), QByteArray("8-11 17-20"));
     run(Command::MultiSelectNextWord);  // going round
@@ -187,12 +190,14 @@ void TestTypingHelp::theNextPlaceIsAdded()
     // The new place comes into view.
     put("far|" + QByteArray("\n").repeated(400) + "far");
     run(Command::MultiSelectNextCase);
+    run(Command::MultiSelectNextCase);
     QVERIFY(area()->send(SCI_GETFIRSTVISIBLELINE) > 300);
 }
 
 void TestTypingHelp::theLatestGoesAndIsSkipped()
 {
     put("|red Red red bred");
+    run(Command::MultiSelectNextCase);
     run(Command::MultiSelectNextCase);
     QCOMPARE(selected(), QByteArray("0-3 8-11"));
     run(Command::MultiSelectSkip);  // in the way of the last time

@@ -397,3 +397,7 @@ The Edit menu: Comment/Uncomment, Insert, Copy to Clipboard, On Selection, Paste
 ## 0.2.77 (16 December 2026)
 
 The Edit menu: Multi-select, automatic indent, and selecting between two characters, with their settings. A file without write permission can be changed everywhere; only saving it fails.
+
+## 0.2.78 (16 December 2026)
+
+The Character Panel and the Clipboard History, the first panels at the side: they share it with tabs. Multi-select Next first selects the word alone. A text in Windows-1258 no longer loses its last letter when it is opened.

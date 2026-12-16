@@ -620,7 +620,7 @@
 <context>
     <name>MainWindow</name>
     <message>
-        <location filename="../src/main_window.cpp" line="+702"/>
+        <location filename="../src/main_window.cpp" line="+715"/>
         <source>Line %1 has no number. Nothing was sorted.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -638,7 +638,7 @@
 <context>
     <name>Menu</name>
     <message>
-        <location filename="../src/menus/edit_menu.cpp" line="+20"/>
+        <location filename="../src/menus/edit_menu.cpp" line="+21"/>
         <source>&amp;Edit</source>
         <translation type="unfinished"></translation>
     </message>
@@ -10237,6 +10237,44 @@
     </message>
 </context>
 <context>
+    <name>chrono_text::CharacterPanel</name>
+    <message>
+        <location filename="../src/character_panel/character_panel.cpp" line="+70"/>
+        <source>Character Panel</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Value</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Hex</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Character</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>HTML Name</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>HTML Decimal</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>HTML Hexadecimal</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>chrono_text::CharacterRangeWindow</name>
     <message>
         <location filename="../src/search/character_range_window.cpp" line="+108"/>
@@ -10321,6 +10359,29 @@
     <message>
         <location line="+1"/>
         <source>Reached end of text, continued from the top</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>chrono_text::ClipboardPanel</name>
+    <message>
+        <location filename="../src/clipboard_history/clipboard_panel.cpp" line="+87"/>
+        <source>Clipboard History</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+45"/>
+        <source>Copy</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Delete</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Clear All</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -10466,7 +10527,7 @@
 <context>
     <name>chrono_text::DockPanel</name>
     <message>
-        <location filename="../src/panels/dock_panel.cpp" line="+86"/>
+        <location filename="../src/panels/dock_panel.cpp" line="+152"/>
         <source>Put it back</source>
         <translation type="unfinished"></translation>
     </message>

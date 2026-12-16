@@ -25,9 +25,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// multi_select.cpp 0.2.77
+// multi_select.cpp 0.2.78
 
 // --- Version history ----------------------------------------------------
+// v0.2.78: Multi-select Next first selects the word alone
 // v0.2.77: Initial release
 
 namespace chrono_text {
@@ -47,15 +48,18 @@ std::vector<Range> chosen(ScintillaEditBase *area)
     return ranges;
 }
 
-// Something to search: the latest selection, or the word at the caret, which is selected then.
-bool startFromWord(ScintillaEditBase *area)
+// Whether there is something to search: the latest selection.
+bool hasText(ScintillaEditBase *area)
 {
-    if (area->send(SCI_SELECTIONISRECTANGLE) != 0)
-        return false;
+    const Range latest = chosen(area).back();
+    return area->send(SCI_SELECTIONISRECTANGLE) == 0 && latest.start != latest.end;
+}
+
+// The word at the one caret.
+bool selectWord(ScintillaEditBase *area)
+{
     const std::vector<Range> ranges = chosen(area);
-    if (ranges.back().start != ranges.back().end)
-        return true;
-    if (ranges.size() > 1)
+    if (ranges.size() > 1 || area->send(SCI_SELECTIONISRECTANGLE) != 0)
         return false;
     const auto caret = static_cast<uptr_t>(ranges.back().start);
     const Range word{area->send(SCI_WORDSTARTPOSITION, caret, 1), area->send(SCI_WORDENDPOSITION, caret, 1)};
@@ -124,7 +128,7 @@ bool MultiSelect::run(ScintillaEditBase *area, Command command)
 
 void MultiSelect::selectAll(ScintillaEditBase *area, int way)
 {
-    if (!startFromWord(area))
+    if (!hasText(area) && !selectWord(area))
         return;
     m_way = way;  // Skip and Next go on in the same way
     const Range from = chosen(area).back();
@@ -159,8 +163,10 @@ void MultiSelect::selectAll(ScintillaEditBase *area, int way)
 
 void MultiSelect::selectNext(ScintillaEditBase *area, bool isSkipping) const
 {
-    if (!startFromWord(area))
+    if (!hasText(area)) {
+        selectWord(area);  // the next time adds a place
         return;
+    }
     std::vector<Range> ranges = chosen(area);
     const Range latest = ranges.back();
     const text_search::Query query = queryOf(area, latest, m_way);

@@ -1,9 +1,10 @@
 #include "menus.h"
 
 // --- Version ------------------------------------------------------------
-// edit_menu.cpp 0.2.77
+// edit_menu.cpp 0.2.78
 
 // --- Version history ----------------------------------------------------
+// v0.2.78: The Character Panel and the Clipboard History
 // v0.2.77: Several selections, automatic indent, and selecting between two characters
 // v0.2.76: Comments, inserting, clipboard, On Selection, Paste Special and Read-Only
 // v0.2.75: The Edit menu: Indent, Convert Case, Line Operations and Blank Operations
@@ -142,8 +143,8 @@ const MenuDefinition &editMenu()
         {0, menuSeparator},
         {0, QT_TRANSLATE_NOOP("Menu", "Column Mode..."), "", Command::ColumnModeTip},
         {0, QT_TRANSLATE_NOOP("Menu", "Colum&n Editor..."), "Alt+C", Command::ColumnEditor},
-        {0, QT_TRANSLATE_NOOP("Menu", "Character &Panel")},
-        {0, QT_TRANSLATE_NOOP("Menu", "Clipboard &History")},
+        {0, QT_TRANSLATE_NOOP("Menu", "Character &Panel"), "", Command::CharacterPanel},
+        {0, QT_TRANSLATE_NOOP("Menu", "Clipboard &History"), "", Command::ClipboardHistory},
         {0, menuSeparator},
         {0, QT_TRANSLATE_NOOP("Menu", "Read-&Only in Chrono Text")},
         {1, QT_TRANSLATE_NOOP("Menu", "Read-Only on Current Document"), "", Command::ReadOnlyCurrent},
