@@ -1,9 +1,10 @@
 #include "menus.h"
 
 // --- Version ------------------------------------------------------------
-// view_menu.cpp 0.2.85
+// view_menu.cpp 0.2.86
 
 // --- Version history ----------------------------------------------------
+// v0.2.86: Function List
 // v0.2.85: Folder as Workspace
 // v0.2.84: Document List and Document Map
 // v0.2.83: Two texts side by side
@@ -109,7 +110,7 @@ const MenuDefinition &viewMenu()
         {0, QT_TRANSLATE_NOOP("Menu", "Folder as Wor&kspace"), "", Command::FolderAsWorkspace},
         {0, QT_TRANSLATE_NOOP("Menu", "&Document Map"), "", Command::DocumentMap},
         {0, QT_TRANSLATE_NOOP("Menu", "D&ocument List"), "", Command::DocumentList},
-        {0, QT_TRANSLATE_NOOP("Menu", "Function &List")},
+        {0, QT_TRANSLATE_NOOP("Menu", "Function &List"), "", Command::FunctionList},
         {0, menuSeparator},
         {0, QT_TRANSLATE_NOOP("Menu", "Sy&nchronize Vertical Scrolling"), "", Command::SynchronizeVertical},
         {0, QT_TRANSLATE_NOOP("Menu", "Syn&chronize Horizontal Scrolling"), "", Command::SynchronizeHorizontal},

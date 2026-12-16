@@ -633,7 +633,7 @@
 <context>
     <name>MainWindow</name>
     <message>
-        <location filename="../src/main_window.cpp" line="+760"/>
+        <location filename="../src/main_window.cpp" line="+765"/>
         <source>Line %1 has no number. Nothing was sorted.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2057,7 +2057,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/menus/view_menu.cpp" line="+18"/>
+        <location filename="../src/menus/view_menu.cpp" line="+19"/>
         <source>&amp;View</source>
         <translation type="unfinished"></translation>
     </message>
@@ -11721,6 +11721,52 @@ Keep this file in editor?</source>
     <message>
         <location line="+5"/>
         <source>Find in Files: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>chrono_text::FunctionList</name>
+    <message>
+        <location filename="../src/function_list/function_list.cpp" line="+127"/>
+        <source>Search</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Sort</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Reload</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Preferences</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Sort functions (A to Z) by default</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+65"/>
+        <source>There is no function list for this language.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>The function list was stopped: finding the functions of this file takes too long.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>chrono_text::FunctionListPanel</name>
+    <message>
+        <location filename="../src/function_list/function_list_panel.cpp" line="+50"/>
+        <source>Function List</source>
         <translation type="unfinished"></translation>
     </message>
 </context>

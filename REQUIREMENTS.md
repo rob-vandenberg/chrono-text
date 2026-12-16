@@ -855,6 +855,16 @@ to 4), and the owner's decisions.
 7. The roots and what was unfolded are kept between starts. A root that isn't there, such as a drive that isn't connected, stays, grey and empty, and shows again as it was when it is back. So does a folder that may not be read.
 8. Links to folders show. They can be unfolded with Settings › Files › Opening and saving › Follow symbolic links in Folder as Workspace (off). Unfold all doesn't go into a folder that is also one of those it is in.
 
+### Function List (the View menu; description 20, version 16)
+
+1. A panel, at the right side at first. At the top a search field and the buttons Sort, Reload and Preferences (one tick: Sort functions (A to Z) by default, off). Below it a tree: the file, under it the classes with their functions, then the functions without a class, as in the text or, with Sort, A to Z.
+2. Double click or Enter goes to a function: its line comes at the top of the text and is selected, the caret at its start, and the text gets the keyboard. On a class they fold or unfold it. The function the caret stands in is marked, also while the caret moves; in a folded class the class is.
+3. Search shows the functions that contain what was typed, capitals not counting. Esc empties the field, a second Esc goes to the text. Tab goes between the field and the tree.
+4. The list is made when another tab or another language is shown, after a save and at Reload, in the background: typing never waits. Meanwhile the places of the functions move along with what is typed. After more than 200 changes at once, such as Replace All, the list is made again by itself.
+5. Which classes are folded, what was searched and Sort are remembered per file while it is open.
+6. A search of more than 30 seconds is stopped, with a sentence in the panel. A language without a definition file has an empty panel with the sentence "There is no function list for this language." JavaScript (embedded) uses the one of JavaScript.
+7. The definition files say with regular expressions how functions are found; they are data of the reference program, unchanged. A user's own file in `~/.config/chrono-text/functionList/`, named as the language in langs.xml, goes before ours, and so does an own overrideMap.xml there, which points a language to another file. Reload reads them again. A damaged file, or one with a wrong expression for functions or classes, counts as no file.
+
 ### Bookmarks and changed lines (the Search menu; description 17, version 2)
 
 1. A bookmark is a blue round mark in a margin of its own between the line numbers and the text. A click there sets or clears one, and so does Toggle Bookmark for the line of the

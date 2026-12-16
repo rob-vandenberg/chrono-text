@@ -35,6 +35,7 @@
 #include "document_list/document_list_panel.h"
 #include "document_map/document_map_panel.h"
 #include "documents/document_tabs.h"
+#include "function_list/function_list_panel.h"
 #include "documents/file_commands.h"
 #include "documents/file_dialogs.h"
 #include "documents/questions.h"
@@ -82,9 +83,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// main_window.cpp 0.2.85
+// main_window.cpp 0.2.86
 
 // --- Version history ----------------------------------------------------
+// v0.2.86: Function List
 // v0.2.85: Folder as Workspace
 // v0.2.84: Document List and Document Map
 // v0.2.83: Two texts side by side
@@ -275,6 +277,8 @@ MainWindow::MainWindow(QSettings *settings, const QString &backupFolder, QWidget
     m_workspace = new chrono_text::WorkspacePanel({.tabs = m_tabs, .files = m_files, .findIn = [this](const QString &folder) { m_finder->openIn(folder); },
                                                    .showMessage = showResult}, m_settings, this);
     m_workspace->followedBy(actionFor(Command::FolderAsWorkspace));
+    m_functions = new chrono_text::FunctionListPanel(m_tabs, m_settings, this);
+    m_functions->followedBy(actionFor(Command::FunctionList));
     m_keyboardCommands = new chrono_text::KeyboardCommands(menuBar(), addScaleKeys(this, m_settings), m_customTexts, m_settings);
     m_keyboardCommands->setLocalization(m_localization);
     new chrono_text::MenuBarKeys(menuBar(), *m_keyboardCommands);
@@ -536,6 +540,7 @@ void MainWindow::run(Command command)
     case Command::DocumentList:
     case Command::DocumentMap:
     case Command::FolderAsWorkspace:
+    case Command::FunctionList:
         return;
     case Command::OpenWorkspaceFolder:
         m_workspace->chooseFolder();

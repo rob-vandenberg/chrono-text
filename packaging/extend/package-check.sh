@@ -6,9 +6,10 @@
 # Copyright (C) 2026 Rob Vandenberg
 #
 # --- Version ------------------------------------------------------------
-# package-check.sh 0.2.79
+# package-check.sh 0.2.86
 #
 # --- Version history ----------------------------------------------------
+# v0.2.86: The definition files of Function List
 # v0.2.79: The definition files of Auto-Completion
 # v0.1.50: The licence of Boost.Regex
 # v0.0.14: uchardet is found
@@ -29,5 +30,8 @@ set -u
 # The program carries them inside itself, with their names in 16 bits a character.
 for name in actionscript.xml cpp.xml vhdl.xml; do
     tr -d '\000' < /opt/chrono-text/chrono-text | grep -qaF "$name" || { echo "THE DEFINITION FILES OF AUTO-COMPLETION ARE MISSING"; exit 1; }
+done
+for name in overrideMap.xml universe_basic.xml sinumerik.xml; do
+    tr -d '\000' < /opt/chrono-text/chrono-text | grep -qaF "$name" || { echo "THE DEFINITION FILES OF FUNCTION LIST ARE MISSING"; exit 1; }
 done
 ldd /opt/chrono-text/chrono-text | grep -q 'libuchardet.so.0 => /' || { echo "UCHARDET IS MISSING"; exit 1; }

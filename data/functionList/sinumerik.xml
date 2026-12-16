@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+
+<NotepadPlus>
+	<functionList>
+		<!-- =================================================== [ Sinumerik ] -->
+		<!-- Sinumerik - Siemens Numeric Control                               -->
+
+		
+		<parser
+			displayName="Sinumerik"
+			id         ="sinumerik_function"
+			commentExpr="(?m-s:;(?!\$PATH).*?$)"
+		>
+			<function
+				mainExpr="(?m)^%_N_\K[A-Za-z_]\w*"
+			/>
+		</parser>
+	</functionList>
+</NotepadPlus>

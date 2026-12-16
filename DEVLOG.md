@@ -429,3 +429,7 @@ The fifth part of the View menu: the Document List, with a menu for several file
 ## 0.2.85 (16 December 2026)
 
 Folder as Workspace: a panel with folders and their files, read in the background, that follows what changes on disk and never changes anything there itself. The setting for links to folders works. Delete in a panel no longer reaches the text.
+
+## 0.2.86 (16 December 2026)
+
+Function List: the classes and functions of the text in a panel, found in the background with the definition files of 46 languages and formats. Every definition is tried on a small sample of its language. Typing is as fast with the panel as without it, also in a file of 60 MB.

@@ -28,6 +28,7 @@ class ClipboardPanel;
 class DocumentListPanel;
 class DocumentMapPanel;
 class WorkspacePanel;
+class FunctionListPanel;
 class ResultsPanel;
 class SessionStore;
 class EncodingMenu;
@@ -52,9 +53,10 @@ class DocumentCommands;
 }
 
 // --- Version ------------------------------------------------------------
-// main_window.h 0.2.85
+// main_window.h 0.2.86
 
 // --- Version history ----------------------------------------------------
+// v0.2.86: Function List
 // v0.2.85: Folder as Workspace
 // v0.2.84: Document List and Document Map
 // v0.2.83: Two texts side by side
@@ -131,6 +133,7 @@ public:
     chrono_text::DocumentListPanel *documentListPanel() const { return m_documentList; }
     chrono_text::DocumentMapPanel *documentMapPanel() const { return m_documentMap; }
     chrono_text::WorkspacePanel *workspacePanel() const { return m_workspace; }
+    chrono_text::FunctionListPanel *functionListPanel() const { return m_functions; }
     chrono_text::ResultsPanel *resultsPanel() const { return m_results; }
     chrono_text::IncrementalSearch *incrementalSearch() const { return m_incremental; }
     // Find characters in range; null until it is first opened.
@@ -224,6 +227,7 @@ private:
     chrono_text::DocumentListPanel *m_documentList = nullptr;
     chrono_text::DocumentMapPanel *m_documentMap = nullptr;
     chrono_text::WorkspacePanel *m_workspace = nullptr;
+    chrono_text::FunctionListPanel *m_functions = nullptr;
     CLocalization m_localization;
     bool m_hasShortTitle = false;
     chrono_text::LanguageSettings m_languageSettings;

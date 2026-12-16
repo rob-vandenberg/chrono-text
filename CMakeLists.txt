@@ -1,10 +1,11 @@
 cmake_minimum_required(VERSION 3.16)
-project(chrono-text VERSION 0.2.85 LANGUAGES CXX)
+project(chrono-text VERSION 0.2.86 LANGUAGES CXX)
 
 # --- Version ------------------------------------------------------------
-# CMakeLists.txt 0.2.85
+# CMakeLists.txt 0.2.86
 
 # --- Version history ----------------------------------------------------
+# v0.2.86: Function List, with its definition files
 # v0.2.85: Folder as Workspace
 # v0.2.84: Document List and Document Map
 # v0.2.83: Two areas of tabs and test_tab_areas
@@ -140,6 +141,12 @@ add_library(chrono_text_core STATIC
     src/workspace/folder_reader.cpp
     src/workspace/folder_tree.cpp
     src/workspace/workspace_panel.cpp
+    src/function_list/function_definition.cpp
+    src/function_list/function_finder.cpp
+    src/function_list/function_list.cpp
+    src/function_list/function_list_panel.cpp
+    src/function_list/function_model.cpp
+    src/function_list/function_search.cpp
     src/document_map/document_map.cpp
     src/document_map/document_map_panel.cpp
     src/document_map/map_picture.cpp
@@ -385,6 +392,9 @@ qt_add_resources(chrono_text_core "themes" PREFIX "/data" BASE data FILES ${CHRO
 # The functions and words of the languages for Auto-Completion, the reference program's files unchanged
 file(GLOB CHRONO_TEXT_COMPLETION CONFIGURE_DEPENDS data/autoCompletion/*.xml)
 qt_add_resources(chrono_text_core "auto_completion" PREFIX "/data" BASE data FILES ${CHRONO_TEXT_COMPLETION})
+# How the functions of a language are found for Function List, the reference program's files unchanged
+file(GLOB CHRONO_TEXT_FUNCTIONS CONFIGURE_DEPENDS data/functionList/*.xml)
+qt_add_resources(chrono_text_core "function_list" PREFIX "/data" BASE data FILES ${CHRONO_TEXT_FUNCTIONS})
 # The texts of the Theme Editor on which the user clicks, our own
 file(GLOB CHRONO_TEXT_SAMPLES CONFIGURE_DEPENDS data/samples/*.txt)
 qt_add_resources(chrono_text_core "samples" PREFIX "/data" BASE data FILES ${CHRONO_TEXT_SAMPLES})
@@ -660,6 +670,16 @@ target_compile_options(test_tab_areas PRIVATE -Wall -Wextra -Wpedantic)
 target_link_libraries(test_tab_areas PRIVATE chrono_text_core Qt6::Test)
 add_test(NAME test_tab_areas COMMAND test_tab_areas)
 set_tests_properties(test_tab_areas PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+add_executable(test_function_list tests/test_function_list.cpp)
+target_compile_options(test_function_list PRIVATE -Wall -Wextra -Wpedantic)
+target_link_libraries(test_function_list PRIVATE chrono_text_core Qt6::Test)
+add_test(NAME test_function_list COMMAND test_function_list)
+set_tests_properties(test_function_list PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+add_executable(test_function_definitions tests/test_function_definitions.cpp)
+target_compile_options(test_function_definitions PRIVATE -Wall -Wextra -Wpedantic)
+target_link_libraries(test_function_definitions PRIVATE chrono_text_core Qt6::Test)
+add_test(NAME test_function_definitions COMMAND test_function_definitions)
+set_tests_properties(test_function_definitions PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
 add_executable(test_workspace tests/test_workspace.cpp)
 target_compile_options(test_workspace PRIVATE -Wall -Wextra -Wpedantic)
 target_link_libraries(test_workspace PRIVATE chrono_text_core Qt6::Test)

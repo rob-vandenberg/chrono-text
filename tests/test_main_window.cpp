@@ -16,9 +16,10 @@
 #include <QtTest>
 
 // --- Version ------------------------------------------------------------
-// test_main_window.cpp 0.2.85
+// test_main_window.cpp 0.2.86
 
 // --- Version history ----------------------------------------------------
+// v0.2.86: Function List
 // v0.2.85: Folder as Workspace
 // v0.2.84: Document List and Document Map
 // v0.2.83: Clone to Other View
@@ -382,7 +383,7 @@ void TestMainWindow::onlyTheWorkingItemsAreEnabled()
                                    "Skip Current && Go to Next Multi-select",
                                    "Always on &Top", "To&ggle Full Screen Mode", "&Post-It", "D&istraction Free Mode", "&Summary...",
                                    "1st Tab", "2nd Tab", "3rd Tab", "4th Tab", "5th Tab", "6th Tab", "7th Tab", "8th Tab", "9th Tab", "First Tab", "Last Tab", "Next Tab", "Previous Tab",
-                                   "Move to Start", "Move to End", "Move Tab Forward", "Move Tab Backward", "&Clone to Other View", "D&ocument List", "&Document Map", "Folder as Wor&kspace", "Open Folder as &Workspace...", "Apply Color 1", "Apply Color 2", "Apply Color 3", "Apply Color 4", "Apply Color 5", "Remove Color",
+                                   "Move to Start", "Move to End", "Move Tab Forward", "Move Tab Backward", "&Clone to Other View", "D&ocument List", "&Document Map", "Folder as Wor&kspace", "Function &List", "Open Folder as &Workspace...", "Apply Color 1", "Apply Color 2", "Apply Color 3", "Apply Color 4", "Apply Color 5", "Remove Color",
                                    "Show Space and Tab", "Show End of Line", "Show Non-Printing Characters", "Show Control Characters && Unicode EOL",
                                    "Show All Characters", "Show Indent Guide", "Show Wrap Symbol", "&Word wrap",
                                    "&Hide Lines", "Fold All", "Unfold All", "Fold Current Level",
