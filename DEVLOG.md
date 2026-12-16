@@ -401,3 +401,7 @@ The Edit menu: Multi-select, automatic indent, and selecting between two charact
 ## 0.2.78 (16 December 2026)
 
 The Character Panel and the Clipboard History, the first panels at the side: they share it with tabs. Multi-select Next first selects the word alone. A text in Windows-1258 no longer loses its last letter when it is opened.
+
+## 0.2.79 (16 December 2026)
+
+Auto-Completion: a list with functions, words or paths at the caret, the parameters of a function, and signs and tags that close by themselves, with all their settings. The Edit menu, step 12, is done.

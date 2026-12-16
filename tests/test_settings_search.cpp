@@ -41,9 +41,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_settings_search.cpp 0.2.70
+// test_settings_search.cpp 0.2.79
 
 // --- Version history ----------------------------------------------------
+// v0.2.79: The commands of Auto-Completion are found
 // v0.2.70: The margin marks work
 // v0.1.60: The page Edit theme is gone
 // v0.1.59: The clearer names in Settings
@@ -231,12 +232,12 @@ void TestSettingsSearch::typingLeavesTheSectionsThatMatchAndEmptyingBringsThemBa
     QCOMPARE(rows(*m_window), QStringList({"Text area", "Margins"}));
     type("cloud & link");
     QCOMPARE(rows(*m_window), QStringList({"Text area", "Highlighting"}));
-    for (const char *words : {"auto-completion", "matched pair"}) {
-        type(words);
-        QCOMPARE(rows(*m_window), QStringList({"Editing", "Auto-Completion"}));
-    }
+    type("matched pair");
+    QCOMPARE(rows(*m_window), QStringList({"Editing", "Auto-Completion"}));
+    type("auto-completion");  // its commands have keys too
+    QCOMPARE(rows(*m_window), QStringList({"Editing", "Auto-Completion", "Keyboard shortcuts", "Edit"}));
     type("completion");
-    QCOMPARE(rows(*m_window), QStringList({"Editing", "Auto-Completion", "Files", "Large files"}));
+    QCOMPARE(rows(*m_window), QStringList({"Editing", "Auto-Completion", "Files", "Large files", "Keyboard shortcuts", "Edit"}));
     type("(spaces");  // an item of a list
     QCOMPARE(rows(*m_window), QStringList({"Editing", "Indentation"}));
 }

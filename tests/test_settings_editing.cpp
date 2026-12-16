@@ -48,9 +48,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_settings_editing.cpp 0.2.77
+// test_settings_editing.cpp 0.2.79
 
 // --- Version history ----------------------------------------------------
+// v0.2.79: Auto-Completion works
 // v0.2.77: Several selections, automatic indent, and selecting between two characters
 // v0.2.76: The date and time that are inserted
 // v0.2.73: Find in Files
@@ -324,11 +325,10 @@ void TestSettingsEditing::greySettingsChangeAndKeepNothing()
     };
     QCOMPARE(greyBoxes(9), 1);   // the fold commands
     QCOMPARE(greyBoxes(10), 3);  // the values of a language that uses the general ones
+    QCOMPARE(greyBoxes(11), 0);
     CSettingsSection *completion = m_preferences->window()->section(11);
-    QCOMPARE(greyBoxes(11), completion->findChildren<QAbstractButton *>().size());
     QList<const QLineEdit *> pairs;
     for (const QLineEdit *field : completion->findChildren<QLineEdit *>()) {
-        QVERIFY(!field->isEnabled());
         if (qobject_cast<QSpinBox *>(field->parentWidget()) == nullptr)
             pairs << field;
     }
@@ -339,14 +339,14 @@ void TestSettingsEditing::greySettingsChangeAndKeepNothing()
     }
     QVERIFY(!completion->hasChanges());
     QPushButton *restore = m_preferences->window()->restoreDefaultsButton();
-    for (const auto &[page, isUsable] : {std::pair(9, true), std::pair(10, true), std::pair(11, false), std::pair(13, true)}) {
+    for (const auto &[page, isUsable] : {std::pair(9, true), std::pair(10, true), std::pair(11, true), std::pair(13, true)}) {
         m_preferences->window()->setCurrentSection(page);
         QCOMPARE(restore->isEnabled(), isUsable);
     }
     typing()->dragBox()->click();
     m_preferences->window()->apply();
     for (const QString &key : m_settings->allKeys())
-        QVERIFY2(!(key.contains("fold") && !key.contains("folder")) && !key.contains("complet"), qPrintable(key));
+        QVERIFY2(!(key.contains("fold") && !key.contains("folder")), qPrintable(key));
 }
 
 void TestSettingsEditing::theFieldsOfAGroupStartAtTheSamePlace()

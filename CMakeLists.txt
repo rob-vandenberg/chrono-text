@@ -1,10 +1,11 @@
 cmake_minimum_required(VERSION 3.16)
-project(chrono-text VERSION 0.2.78 LANGUAGES CXX)
+project(chrono-text VERSION 0.2.79 LANGUAGES CXX)
 
 # --- Version ------------------------------------------------------------
-# CMakeLists.txt 0.2.78
+# CMakeLists.txt 0.2.79
 
 # --- Version history ----------------------------------------------------
+# v0.2.79: Auto-Completion, with the definition files of the languages
 # v0.2.78: The Character Panel and the Clipboard History
 # v0.2.77: Several selections, automatic indent, and selecting between two characters
 # v0.2.76: Comments, inserting, clipboard, On Selection, Paste Special and Read-Only
@@ -153,6 +154,16 @@ add_library(chrono_text_core STATIC
     src/character_panel/character_panel.cpp
     src/clipboard_history/clipboard_history.cpp
     src/clipboard_history/clipboard_panel.cpp
+    src/completion/auto_completion.cpp
+    src/completion/completion_list.cpp
+    src/completion/completion_rules.cpp
+    src/completion/function_call.cpp
+    src/completion/known_words.cpp
+    src/completion/pair_closer.cpp
+    src/completion/parameter_box.cpp
+    src/completion/path_finder.cpp
+    src/completion/suggestions.cpp
+    src/completion/word_finder.cpp
     src/documents/all_styles.cpp
     src/documents/theme_changes.cpp
     src/documents/theme_file.cpp
@@ -335,6 +346,9 @@ qt_add_resources(chrono_text_core "languages" PREFIX "/data" BASE data FILES dat
 # The theme files, the reference program's own without the comments that name it (decision 25)
 file(GLOB CHRONO_TEXT_THEMES CONFIGURE_DEPENDS data/themes/*.xml)
 qt_add_resources(chrono_text_core "themes" PREFIX "/data" BASE data FILES ${CHRONO_TEXT_THEMES})
+# The functions and words of the languages for Auto-Completion, the reference program's files unchanged
+file(GLOB CHRONO_TEXT_COMPLETION CONFIGURE_DEPENDS data/autoCompletion/*.xml)
+qt_add_resources(chrono_text_core "auto_completion" PREFIX "/data" BASE data FILES ${CHRONO_TEXT_COMPLETION})
 # The texts of the Theme Editor on which the user clicks, our own
 file(GLOB CHRONO_TEXT_SAMPLES CONFIGURE_DEPENDS data/samples/*.txt)
 qt_add_resources(chrono_text_core "samples" PREFIX "/data" BASE data FILES ${CHRONO_TEXT_SAMPLES})
@@ -581,6 +595,12 @@ target_compile_options(test_side_panels PRIVATE -Wall -Wextra -Wpedantic)
 target_link_libraries(test_side_panels PRIVATE chrono_text_core Qt6::Test)
 add_test(NAME test_side_panels COMMAND test_side_panels)
 set_tests_properties(test_side_panels PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+
+add_executable(test_auto_completion tests/test_auto_completion.cpp)
+target_compile_options(test_auto_completion PRIVATE -Wall -Wextra -Wpedantic)
+target_link_libraries(test_auto_completion PRIVATE chrono_text_core Qt6::Test)
+add_test(NAME test_auto_completion COMMAND test_auto_completion)
+set_tests_properties(test_auto_completion PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
 
 add_executable(test_file_attributes tests/test_file_attributes.cpp)
 target_compile_options(test_file_attributes PRIVATE -Wall -Wextra -Wpedantic)

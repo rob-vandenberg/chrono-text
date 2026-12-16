@@ -31,9 +31,10 @@
 class QAction;
 
 // --- Version ------------------------------------------------------------
-// document_commands.h 0.2.78
+// document_commands.h 0.2.79
 
 // --- Version history ----------------------------------------------------
+// v0.2.79: The folder of a file is for Auto-Completion too
 // v0.2.78: The Character Panel and the Clipboard History
 // v0.2.77: Several selections, automatic indent, and selecting between two characters
 // v0.2.76: Initial release
@@ -68,6 +69,8 @@ public:
     void insertText(const QByteArray &text) { insertSource(text); }
     // As it is: a line feed stays one.
     void insertCharacter(const QByteArray &text) { insert(text); }
+    // Where a path in the text that is no full path starts.
+    QString folderOf(const Document &document) const;
     void setLocalization(const CLocalization &localization) { m_localization = localization; }
     void setDesktop(Desktop desktop) { m_desktop = std::move(desktop); }
 
@@ -79,7 +82,6 @@ private:
     void insert(const QByteArray &text);
     void insertSource(QByteArray source);
     void copyNames(bool isPath) const;
-    QString folderOf(const Document &document) const;
     void openSelected(bool isFolder);
     void searchOnInternet();
     void redact();

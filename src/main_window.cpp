@@ -5,6 +5,7 @@
 #include "highlights/text_highlights.h"
 
 #include "character_panel/character_panel.h"
+#include "completion/auto_completion.h"
 #include "clipboard_history/clipboard_history.h"
 #include "clipboard_history/clipboard_panel.h"
 #include "c_about_box.h"
@@ -70,9 +71,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// main_window.cpp 0.2.78
+// main_window.cpp 0.2.79
 
 // --- Version history ----------------------------------------------------
+// v0.2.79: Auto-Completion
 // v0.2.78: The Character Panel and the Clipboard History
 // v0.2.76: Comments, inserting, clipboard, On Selection, Paste Special and Read-Only
 // v0.2.75: The Edit menu: Indent, Convert Case, Line Operations and Blank Operations
@@ -230,6 +232,8 @@ MainWindow::MainWindow(QSettings *settings, const QString &backupFolder, QWidget
     m_documentCommands = new chrono_text::DocumentCommands({.tabs = m_tabs, .files = m_files, .editing = m_editing, .finder = m_finder}, m_actions, showResult, this);
     m_documentCommands->setLocalization(m_localization);
     connect(m_documentCommands, &chrono_text::DocumentCommands::searchEngineAsked, this, &MainWindow::searchEngineAsked);
+    m_completion = new chrono_text::AutoCompletion(m_tabs, chrono_text::keptCompletionRules(m_settings),
+                                                   [this](const chrono_text::Document &document) { return m_documentCommands->folderOf(document); }, this);
     // Two panels at one side share it with tabs, never one above the other.
     setDockOptions(AnimatedDocks | AllowTabbedDocks | ForceTabbedDocks);
     const auto insertText = [this](const QByteArray &text) { m_documentCommands->insertText(text); };
@@ -708,7 +712,7 @@ void MainWindow::run(Command command)
         m_files->reloadFromDisk(m_tabs->current());
         return;
     default:
-        if (m_documentCommands->run(command))
+        if (m_completion->run(command) || m_documentCommands->run(command))
             return;
         if (const std::optional<std::ptrdiff_t> line = chrono_text::runEditCommand(textArea(), command)) {
             constexpr int moment = 8000;  // milliseconds

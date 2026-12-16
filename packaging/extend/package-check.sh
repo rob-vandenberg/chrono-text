@@ -6,9 +6,10 @@
 # Copyright (C) 2026 Rob Vandenberg
 #
 # --- Version ------------------------------------------------------------
-# package-check.sh 0.1.50
+# package-check.sh 0.2.79
 #
 # --- Version history ----------------------------------------------------
+# v0.2.79: The definition files of Auto-Completion
 # v0.1.50: The licence of Boost.Regex
 # v0.0.14: uchardet is found
 # v0.0.6: The fonts' licence
@@ -25,4 +26,8 @@ set -u
 [ -s /opt/chrono-text/licences/lexilla/License.txt ] || { echo "LEXILLA'S LICENCE IS MISSING"; exit 1; }
 [ -s /opt/chrono-text/licences/boost-regex/BSL-1.0.txt ] || { echo "THE LICENCE OF BOOST.REGEX IS MISSING"; exit 1; }
 [ -s /opt/chrono-text/licences/noto-fonts/OFL.txt ] || { echo "THE FONTS LICENCE IS MISSING"; exit 1; }
+# The program carries them inside itself, with their names in 16 bits a character.
+for name in actionscript.xml cpp.xml vhdl.xml; do
+    tr -d '\000' < /opt/chrono-text/chrono-text | grep -qaF "$name" || { echo "THE DEFINITION FILES OF AUTO-COMPLETION ARE MISSING"; exit 1; }
+done
 ldd /opt/chrono-text/chrono-text | grep -q 'libuchardet.so.0 => /' || { echo "UCHARDET IS MISSING"; exit 1; }

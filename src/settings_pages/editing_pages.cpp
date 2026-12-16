@@ -24,19 +24,20 @@
 
 
 // --- Version ------------------------------------------------------------
-// editing_pages.cpp 0.1.43
+// editing_pages.cpp 0.2.79
 
 // --- Version history ----------------------------------------------------
+// v0.2.79: Auto-Completion works
 // v0.1.43: Initial release
 
 namespace chrono_text {
 
-void addEditingPages(CSettingsWindow &window, TextEditing &editing, QSettings &settings)
+void addEditingPages(CSettingsWindow &window, TextEditing &editing, AutoCompletion &completion, QSettings &settings)
 {
     const int section = window.addSection(new SettingsPage(QT_TRANSLATE_NOOP("Settings", "Editing")));
     window.addSection(new TypingPage(editing, settings), section);
     window.addSection(new IndentationPage(editing, settings), section);
-    window.addSection(new CompletionPage, section);
+    window.addSection(new CompletionPage(completion, settings), section);
 }
 
 } // namespace chrono_text

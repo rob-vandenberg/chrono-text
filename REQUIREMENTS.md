@@ -492,8 +492,9 @@ to 4), and the owner's decisions.
       indent (off). Per language: a list of the languages, in which each uses the general values or its own; Python and YAML
       start with their own 4 spaces, as `langs.xml` gives them. Behind the name of a language with its own values stands what
       they are: "Python (spaces, 4)". Automatic indent: None, Basic or Advanced (the default).
-   3. Auto-Completion: grey as a whole. Its three matched pairs each have two fields for one character, in the columns Open
-      and Close.
+   3. Auto-Completion. While typing: Suggest words (on) with Functions, Words or Both (Both) and From character 1 to 9 (1), both grey while it is off; Ignore numbers
+      (on), Short list (off), Insert with Tab (on), Insert with Enter (on), which also hold for the commands of the menu; Show a function's parameters (on). Close
+      automatically, all off: ( [ { " ' and html/xml tags, and three matched pairs, each with two fields for one character, in the columns Open and Close.
    4. Columns and several carets keep working with every combination of these settings.
 12. Search, between Files and Languages. Its changes work at once.
    1. Find: start with the selected text (on); with no selection, start with the word at the caret (on); start with at most
@@ -750,6 +751,26 @@ to 4), and the owner's decisions.
    or Enter pastes it at the caret, with the line endings of the tab.
    1. It is only in memory: never in a file, and gone when the program closes. What a password manager marks as secret isn't taken. At most 200 texts and 50 MB together: the oldest go. One text larger than that isn't taken.
    2. Delete removes one, Ctrl+C copies it. The menu: Copy, Delete, Clear All. The chosen text stays chosen when it moves or a new one comes on top; while the keyboard isn't in the list, the newest is chosen.
+
+### The Edit menu: Auto-Completion (description 19, version 11)
+
+1. A list at the caret, inside the window: below the line, or above it when there isn't room. Up, Down, Page Up and Page Down choose, Tab and Enter insert, each when Settings says so, a click inserts, Esc closes. Typing on narrows it; it closes
+   when nothing fits or the caret leaves the word. The keyboard stays with the text. An icon tells functions, words, files and folders apart. What is inserted is one step for Undo.
+2. While typing, from the number of characters in Settings, at the end of a word and never inside one:
+   1. Functions: the names in the definition file of the language that begin with what was typed, also with a sign in front or inside, such as #include, font-family or Console.Write. Short list off: the whole list of the language, at that place.
+      Never in a comment or a text between quotes. A sign alone, such as "=", opens nothing.
+   2. Words: every word of the text that begins with it, but not the word at the caret. In a file above 10 MB only the words around the caret. At most 5,000 at once; typing on finds the others. Typing never waits.
+   3. Capitals count or not as the definition file says; in a language without one they count.
+   4. Enter gives a new line when the list opened by itself and what was typed is a complete word of it already, unless another row was chosen with the arrows. Tab or Enter that would change nothing does what it always does.
+3. Function Completion (Ctrl+Space) lists the functions at once. Word Completion (Ctrl+Enter) the words; a single one goes in at once. Path Completion (Ctrl+Alt+Space) the folders and files from the path before the caret, with ~, variables such as $HOME and
+   blanks in names, or from the folder of the file; hidden ones after a typed dot; a folder typed to its end shows what is in it.
+4. The definition files are in the program, one for each of 34 languages; a language without one has its keywords. A file of the user with the same name in the folder autoCompletion, in the program's settings folder, goes before it. They are read at the first
+   use of a language. A damaged file counts as no file.
+5. Function Parameters Hint: after "(" of a known function, or by command (Ctrl+Shift+Space), a box above the line, or below it when there isn't room, with the result, the name and the parameters, the present one bold, and the explanation under it. It follows the
+   commas and the caret, shows the function around it after ")", and closes at the last ")" or with Esc. With several forms it says "1 of 3" with arrows; Previous and Next Hint (Alt+Up and Alt+Down) go round.
+6. Close automatically, each kind of its own: the closing sign comes behind the caret; typing it goes over it; Backspace between the two removes both. With a selection the pair goes around it, and the selection stays. A quote isn't doubled inside a word, right
+   before one, or when it closes a text that is open on the line. In HTML, XML and PHP the closing tag comes after ">" of a start tag, not for a tag that needs no end, nor in a comment.
+7. With several carets or a block of columns, and in a tab that is read-only, nothing of this happens.
 
 ### Bookmarks and changed lines (the Search menu; description 17, version 2)
 

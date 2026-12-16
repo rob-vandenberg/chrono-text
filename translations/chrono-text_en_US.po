@@ -599,598 +599,598 @@ msgctxt "InsertText|"
 msgid "Can't insert this text: the encoding %1 doesn't have the character \"%2\"."
 msgstr ""
 
-#: ../src/main_window.cpp:715
+#: ../src/main_window.cpp:719
 #, qt-format
 msgctxt "MainWindow|"
 msgid "Line %1 has no number. Nothing was sorted."
 msgstr ""
 
-#: ../src/main_window.cpp:728
+#: ../src/main_window.cpp:732
 msgctxt "MainWindow|"
 msgid "Clear Change History"
 msgstr ""
 
-#: ../src/main_window.cpp:729
+#: ../src/main_window.cpp:733
 msgctxt "MainWindow|"
 msgid "The marks of changed lines go, and Undo can't go back any more. The text stays as it is."
 msgstr ""
 
-#: ../src/menus/edit_menu.cpp:21
+#: ../src/menus/edit_menu.cpp:22
 msgctxt "Menu|"
 msgid "&Edit"
 msgstr ""
 
-#: ../src/menus/edit_menu.cpp:22
+#: ../src/menus/edit_menu.cpp:23
 msgctxt "Menu|"
 msgid "&Undo"
 msgstr ""
 
-#: ../src/menus/edit_menu.cpp:23
+#: ../src/menus/edit_menu.cpp:24
 msgctxt "Menu|"
 msgid "&Redo"
 msgstr ""
 
-#: ../src/menus/edit_menu.cpp:25
+#: ../src/menus/edit_menu.cpp:26
 msgctxt "Menu|"
 msgid "Cu&t"
 msgstr ""
 
-#: ../src/menus/edit_menu.cpp:26
+#: ../src/menus/edit_menu.cpp:27
 msgctxt "Menu|"
 msgid "&Copy"
 msgstr ""
 
-#: ../src/menus/edit_menu.cpp:27
+#: ../src/menus/edit_menu.cpp:28
 msgctxt "Menu|"
 msgid "&Paste"
 msgstr ""
 
-#: ../src/menus/edit_menu.cpp:28
+#: ../src/menus/edit_menu.cpp:29
 msgctxt "Menu|"
 msgid "&Delete"
 msgstr ""
 
-#: ../src/menus/edit_menu.cpp:29
+#: ../src/menus/edit_menu.cpp:30
 msgctxt "Menu|"
 msgid "&Select All"
 msgstr ""
 
-#: ../src/menus/edit_menu.cpp:30
+#: ../src/menus/edit_menu.cpp:31
 msgctxt "Menu|"
 msgid "Begin/End &Select"
 msgstr ""
 
-#: ../src/menus/edit_menu.cpp:31
+#: ../src/menus/edit_menu.cpp:32
 msgctxt "Menu|"
 msgid "Begin/End Select in Column Mode"
 msgstr ""
 
-#: ../src/menus/edit_menu.cpp:33
+#: ../src/menus/edit_menu.cpp:34
 msgctxt "Menu|"
 msgid "Insert"
 msgstr ""
 
-#: ../src/menus/edit_menu.cpp:34
+#: ../src/menus/edit_menu.cpp:35
 msgctxt "Menu|"
 msgid "Date Time (short)"
 msgstr ""
 
-#: ../src/menus/edit_menu.cpp:35
+#: ../src/menus/edit_menu.cpp:36
 msgctxt "Menu|"
 msgid "Date Time (long)"
 msgstr ""
 
-#: ../src/menus/edit_menu.cpp:36
+#: ../src/menus/edit_menu.cpp:37
 msgctxt "Menu|"
 msgid "Date Time (customized)"
 msgstr ""
 
-#: ../src/menus/edit_menu.cpp:38
+#: ../src/menus/edit_menu.cpp:39
 msgctxt "Menu|"
 msgid "Custom Text..."
 msgstr ""
 
-#: ../src/menus/edit_menu.cpp:39
+#: ../src/menus/edit_menu.cpp:40
 msgctxt "Menu|"
 msgid "Cop&y to Clipboard"
 msgstr ""
 
-#: ../src/menus/edit_menu.cpp:40
+#: ../src/menus/edit_menu.cpp:41
 msgctxt "Menu|"
 msgid "Copy Current Full File path"
 msgstr ""
 
-#: ../src/menus/edit_menu.cpp:41
+#: ../src/menus/edit_menu.cpp:42
 msgctxt "Menu|"
 msgid "Copy Current Filename"
 msgstr ""
 
-#: ../src/menus/edit_menu.cpp:42
+#: ../src/menus/edit_menu.cpp:43
 msgctxt "Menu|"
 msgid "Copy Current Dir. Path"
 msgstr ""
 
-#: ../src/menus/edit_menu.cpp:44
+#: ../src/menus/edit_menu.cpp:45
 msgctxt "Menu|"
 msgid "Copy All Filenames"
 msgstr ""
 
-#: ../src/menus/edit_menu.cpp:45
+#: ../src/menus/edit_menu.cpp:46
 msgctxt "Menu|"
 msgid "Copy All File Paths"
 msgstr ""
 
-#: ../src/menus/edit_menu.cpp:46
+#: ../src/menus/edit_menu.cpp:47
 msgctxt "Menu|"
 msgid "&Indent"
 msgstr ""
 
-#: ../src/menus/edit_menu.cpp:47
+#: ../src/menus/edit_menu.cpp:48
 msgctxt "Menu|"
 msgid "Increase Line Indent"
 msgstr ""
 
-#: ../src/menus/edit_menu.cpp:48
+#: ../src/menus/edit_menu.cpp:49
 msgctxt "Menu|"
 msgid "Decrease Line Indent"
 msgstr ""
 
-#: ../src/menus/edit_menu.cpp:49
+#: ../src/menus/edit_menu.cpp:50
 msgctxt "Menu|"
 msgid "Con&vert Case to"
 msgstr ""
 
-#: ../src/menus/edit_menu.cpp:50
+#: ../src/menus/edit_menu.cpp:51
 msgctxt "Menu|"
 msgid "&UPPERCASE"
 msgstr ""
 
-#: ../src/menus/edit_menu.cpp:51
+#: ../src/menus/edit_menu.cpp:52
 msgctxt "Menu|"
 msgid "&lowercase"
 msgstr ""
 
-#: ../src/menus/edit_menu.cpp:52
+#: ../src/menus/edit_menu.cpp:53
 msgctxt "Menu|"
 msgid "&Proper Case"
 msgstr ""
 
-#: ../src/menus/edit_menu.cpp:53
+#: ../src/menus/edit_menu.cpp:54
 msgctxt "Menu|"
 msgid "Proper Case (blend)"
 msgstr ""
 
-#: ../src/menus/edit_menu.cpp:54
+#: ../src/menus/edit_menu.cpp:55
 msgctxt "Menu|"
 msgid "&Sentence case"
 msgstr ""
 
-#: ../src/menus/edit_menu.cpp:55
+#: ../src/menus/edit_menu.cpp:56
 msgctxt "Menu|"
 msgid "Sentence case (blend)"
 msgstr ""
 
-#: ../src/menus/edit_menu.cpp:56
+#: ../src/menus/edit_menu.cpp:57
 msgctxt "Menu|"
 msgid "&iNVERT cASE"
 msgstr ""
 
-#: ../src/menus/edit_menu.cpp:57
+#: ../src/menus/edit_menu.cpp:58
 msgctxt "Menu|"
 msgid "&ranDOm CasE"
 msgstr ""
 
-#: ../src/menus/edit_menu.cpp:58
+#: ../src/menus/edit_menu.cpp:59
 msgctxt "Menu|"
 msgid "&Line Operations"
 msgstr ""
 
-#: ../src/menus/edit_menu.cpp:59
+#: ../src/menus/edit_menu.cpp:60
 msgctxt "Menu|"
 msgid "Duplicate Current Line"
 msgstr ""
 
-#: ../src/menus/edit_menu.cpp:60
+#: ../src/menus/edit_menu.cpp:61
 msgctxt "Menu|"
 msgid "Remove Duplicate Lines"
 msgstr ""
 
-#: ../src/menus/edit_menu.cpp:61
+#: ../src/menus/edit_menu.cpp:62
 msgctxt "Menu|"
 msgid "Remove Consecutive Duplicate Lines"
 msgstr ""
 
-#: ../src/menus/edit_menu.cpp:62
+#: ../src/menus/edit_menu.cpp:63
 msgctxt "Menu|"
 msgid "Split Lines"
 msgstr ""
 
-#: ../src/menus/edit_menu.cpp:63
+#: ../src/menus/edit_menu.cpp:64
 msgctxt "Menu|"
 msgid "Join Lines"
 msgstr ""
 
-#: ../src/menus/edit_menu.cpp:64
+#: ../src/menus/edit_menu.cpp:65
 msgctxt "Menu|"
 msgid "Move Up Current Line"
 msgstr ""
 
-#: ../src/menus/edit_menu.cpp:65
+#: ../src/menus/edit_menu.cpp:66
 msgctxt "Menu|"
 msgid "Move Down Current Line"
 msgstr ""
 
-#: ../src/menus/edit_menu.cpp:66
+#: ../src/menus/edit_menu.cpp:67
 msgctxt "Menu|"
 msgid "Remove Empty Lines"
 msgstr ""
 
-#: ../src/menus/edit_menu.cpp:67
+#: ../src/menus/edit_menu.cpp:68
 msgctxt "Menu|"
 msgid "Remove Empty Lines (Containing Blank characters)"
 msgstr ""
 
-#: ../src/menus/edit_menu.cpp:68
+#: ../src/menus/edit_menu.cpp:69
 msgctxt "Menu|"
 msgid "Insert Blank Line Above Current"
 msgstr ""
 
-#: ../src/menus/edit_menu.cpp:69
+#: ../src/menus/edit_menu.cpp:70
 msgctxt "Menu|"
 msgid "Insert Blank Line Below Current"
 msgstr ""
 
-#: ../src/menus/edit_menu.cpp:70
+#: ../src/menus/edit_menu.cpp:71
 msgctxt "Menu|"
 msgid "Reverse Line Order"
 msgstr ""
 
-#: ../src/menus/edit_menu.cpp:71
+#: ../src/menus/edit_menu.cpp:72
 msgctxt "Menu|"
 msgid "Randomize Line Order"
 msgstr ""
 
-#: ../src/menus/edit_menu.cpp:73
+#: ../src/menus/edit_menu.cpp:74
 msgctxt "Menu|"
 msgid "Sort Lines Lexicographically Ascending"
 msgstr ""
 
-#: ../src/menus/edit_menu.cpp:74
+#: ../src/menus/edit_menu.cpp:75
 msgctxt "Menu|"
 msgid "Sort Lines Lex. Ascending Ignoring Case"
 msgstr ""
 
-#: ../src/menus/edit_menu.cpp:75
+#: ../src/menus/edit_menu.cpp:76
 msgctxt "Menu|"
 msgid "Sort Lines In Locale Order Ascending"
 msgstr ""
 
-#: ../src/menus/edit_menu.cpp:76
+#: ../src/menus/edit_menu.cpp:77
 msgctxt "Menu|"
 msgid "Sort Lines As Integers Ascending"
 msgstr ""
 
-#: ../src/menus/edit_menu.cpp:77
+#: ../src/menus/edit_menu.cpp:78
 msgctxt "Menu|"
 msgid "Sort Lines As Decimals (Comma) Ascending"
 msgstr ""
 
-#: ../src/menus/edit_menu.cpp:78
+#: ../src/menus/edit_menu.cpp:79
 msgctxt "Menu|"
 msgid "Sort Lines As Decimals (Dot) Ascending"
 msgstr ""
 
-#: ../src/menus/edit_menu.cpp:79
+#: ../src/menus/edit_menu.cpp:80
 msgctxt "Menu|"
 msgid "Sort Lines By Length Ascending"
 msgstr ""
 
-#: ../src/menus/edit_menu.cpp:81
+#: ../src/menus/edit_menu.cpp:82
 msgctxt "Menu|"
 msgid "Sort Lines Lexicographically Descending"
 msgstr ""
 
-#: ../src/menus/edit_menu.cpp:82
+#: ../src/menus/edit_menu.cpp:83
 msgctxt "Menu|"
 msgid "Sort Lines Lex. Descending Ignoring Case"
 msgstr ""
 
-#: ../src/menus/edit_menu.cpp:83
+#: ../src/menus/edit_menu.cpp:84
 msgctxt "Menu|"
 msgid "Sort Lines In Locale Order Descending"
 msgstr ""
 
-#: ../src/menus/edit_menu.cpp:84
+#: ../src/menus/edit_menu.cpp:85
 msgctxt "Menu|"
 msgid "Sort Lines As Integers Descending"
 msgstr ""
 
-#: ../src/menus/edit_menu.cpp:85
+#: ../src/menus/edit_menu.cpp:86
 msgctxt "Menu|"
 msgid "Sort Lines As Decimals (Comma) Descending"
 msgstr ""
 
-#: ../src/menus/edit_menu.cpp:86
+#: ../src/menus/edit_menu.cpp:87
 msgctxt "Menu|"
 msgid "Sort Lines As Decimals (Dot) Descending"
 msgstr ""
 
-#: ../src/menus/edit_menu.cpp:87
+#: ../src/menus/edit_menu.cpp:88
 msgctxt "Menu|"
 msgid "Sort Lines By Length Descending"
 msgstr ""
 
-#: ../src/menus/edit_menu.cpp:88
+#: ../src/menus/edit_menu.cpp:89
 msgctxt "Menu|"
 msgid "Co&mment/Uncomment"
 msgstr ""
 
-#: ../src/menus/edit_menu.cpp:89
+#: ../src/menus/edit_menu.cpp:90
 msgctxt "Menu|"
 msgid "Toggle Single Line Comment"
 msgstr ""
 
-#: ../src/menus/edit_menu.cpp:90
+#: ../src/menus/edit_menu.cpp:91
 msgctxt "Menu|"
 msgid "Single Line Comment"
 msgstr ""
 
-#: ../src/menus/edit_menu.cpp:91
+#: ../src/menus/edit_menu.cpp:92
 msgctxt "Menu|"
 msgid "Single Line Uncomment"
 msgstr ""
 
-#: ../src/menus/edit_menu.cpp:92
+#: ../src/menus/edit_menu.cpp:93
 msgctxt "Menu|"
 msgid "Block Comment"
 msgstr ""
 
-#: ../src/menus/edit_menu.cpp:93
+#: ../src/menus/edit_menu.cpp:94
 msgctxt "Menu|"
 msgid "Block Uncomment"
 msgstr ""
 
-#: ../src/menus/edit_menu.cpp:94
+#: ../src/menus/edit_menu.cpp:95
 msgctxt "Menu|"
 msgid "&Auto-Completion"
 msgstr ""
 
-#: ../src/menus/edit_menu.cpp:95
+#: ../src/menus/edit_menu.cpp:96
 msgctxt "Menu|"
 msgid "Function Completion"
 msgstr ""
 
-#: ../src/menus/edit_menu.cpp:96
+#: ../src/menus/edit_menu.cpp:97
 msgctxt "Menu|"
 msgid "Word Completion"
 msgstr ""
 
-#: ../src/menus/edit_menu.cpp:97
+#: ../src/menus/edit_menu.cpp:98
 msgctxt "Menu|"
 msgid "Function Parameters Hint"
 msgstr ""
 
-#: ../src/menus/edit_menu.cpp:98
+#: ../src/menus/edit_menu.cpp:99
 msgctxt "Menu|"
 msgid "Function Parameters Previous Hint"
 msgstr ""
 
-#: ../src/menus/edit_menu.cpp:99
+#: ../src/menus/edit_menu.cpp:100
 msgctxt "Menu|"
 msgid "Function Parameters Next Hint"
 msgstr ""
 
-#: ../src/menus/edit_menu.cpp:100
+#: ../src/menus/edit_menu.cpp:101
 msgctxt "Menu|"
 msgid "Path Completion"
 msgstr ""
 
-#: ../src/menus/edit_menu.cpp:101
+#: ../src/menus/edit_menu.cpp:102
 msgctxt "Menu|"
 msgid "&EOL Conversion"
 msgstr ""
 
-#: ../src/menus/edit_menu.cpp:102
+#: ../src/menus/edit_menu.cpp:103
 msgctxt "Menu|"
 msgid "Windows (CR LF)"
 msgstr ""
 
-#: ../src/menus/edit_menu.cpp:103
+#: ../src/menus/edit_menu.cpp:104
 msgctxt "Menu|"
 msgid "Unix (LF)"
 msgstr ""
 
-#: ../src/menus/edit_menu.cpp:104
+#: ../src/menus/edit_menu.cpp:105
 msgctxt "Menu|"
 msgid "Macintosh (CR)"
 msgstr ""
 
-#: ../src/menus/edit_menu.cpp:105
+#: ../src/menus/edit_menu.cpp:106
 msgctxt "Menu|"
 msgid "&Blank Operations"
 msgstr ""
 
-#: ../src/menus/edit_menu.cpp:106
+#: ../src/menus/edit_menu.cpp:107
 msgctxt "Menu|"
 msgid "Trim Trailing Space"
 msgstr ""
 
-#: ../src/menus/edit_menu.cpp:107
+#: ../src/menus/edit_menu.cpp:108
 msgctxt "Menu|"
 msgid "Trim Leading Space"
 msgstr ""
 
-#: ../src/menus/edit_menu.cpp:108
+#: ../src/menus/edit_menu.cpp:109
 msgctxt "Menu|"
 msgid "Trim Leading and Trailing Space"
 msgstr ""
 
-#: ../src/menus/edit_menu.cpp:109
+#: ../src/menus/edit_menu.cpp:110
 msgctxt "Menu|"
 msgid "EOL to Space"
 msgstr ""
 
-#: ../src/menus/edit_menu.cpp:110
+#: ../src/menus/edit_menu.cpp:111
 msgctxt "Menu|"
 msgid "Trim both and EOL to Space"
 msgstr ""
 
-#: ../src/menus/edit_menu.cpp:112
+#: ../src/menus/edit_menu.cpp:113
 msgctxt "Menu|"
 msgid "TAB to Space"
 msgstr ""
 
-#: ../src/menus/edit_menu.cpp:113
+#: ../src/menus/edit_menu.cpp:114
 msgctxt "Menu|"
 msgid "Space to TAB (All)"
 msgstr ""
 
-#: ../src/menus/edit_menu.cpp:114
+#: ../src/menus/edit_menu.cpp:115
 msgctxt "Menu|"
 msgid "Space to TAB (Leading)"
 msgstr ""
 
-#: ../src/menus/edit_menu.cpp:115
+#: ../src/menus/edit_menu.cpp:116
 msgctxt "Menu|"
 msgid "&Paste Special"
 msgstr ""
 
-#: ../src/menus/edit_menu.cpp:116
+#: ../src/menus/edit_menu.cpp:117
 msgctxt "Menu|"
 msgid "Paste HTML Content"
 msgstr ""
 
-#: ../src/menus/edit_menu.cpp:117
+#: ../src/menus/edit_menu.cpp:118
 msgctxt "Menu|"
 msgid "Paste RTF Content"
 msgstr ""
 
-#: ../src/menus/edit_menu.cpp:119
+#: ../src/menus/edit_menu.cpp:120
 msgctxt "Menu|"
 msgid "Copy Binary Content"
 msgstr ""
 
-#: ../src/menus/edit_menu.cpp:120
+#: ../src/menus/edit_menu.cpp:121
 msgctxt "Menu|"
 msgid "Cut Binary Content"
 msgstr ""
 
-#: ../src/menus/edit_menu.cpp:121
+#: ../src/menus/edit_menu.cpp:122
 msgctxt "Menu|"
 msgid "Paste Binary Content"
 msgstr ""
 
-#: ../src/menus/edit_menu.cpp:122
+#: ../src/menus/edit_menu.cpp:123
 msgctxt "Menu|"
 msgid "&On Selection"
 msgstr ""
 
-#: ../src/menus/edit_menu.cpp:123
+#: ../src/menus/edit_menu.cpp:124
 msgctxt "Menu|"
 msgid "Open File"
 msgstr ""
 
-#: ../src/menus/edit_menu.cpp:124
+#: ../src/menus/edit_menu.cpp:125
 msgctxt "Menu|"
 msgid "Open Containing Folder in File Manager"
 msgstr ""
 
-#: ../src/menus/edit_menu.cpp:126
+#: ../src/menus/edit_menu.cpp:127
 msgctxt "Menu|"
 msgid "&Redact Selection █ (Shift: ●)"
 msgstr ""
 
-#: ../src/menus/edit_menu.cpp:128
+#: ../src/menus/edit_menu.cpp:129
 msgctxt "Menu|"
 msgid "Search on Internet"
 msgstr ""
 
-#: ../src/menus/edit_menu.cpp:129
+#: ../src/menus/edit_menu.cpp:130
 msgctxt "Menu|"
 msgid "Change Search Engine..."
 msgstr ""
 
-#: ../src/menus/edit_menu.cpp:131
+#: ../src/menus/edit_menu.cpp:132
 msgctxt "Menu|"
 msgid "Multi-select All"
 msgstr ""
 
-#: ../src/menus/edit_menu.cpp:132 ../src/menus/edit_menu.cpp:137
+#: ../src/menus/edit_menu.cpp:133 ../src/menus/edit_menu.cpp:138
 msgctxt "Menu|"
 msgid "Ignore Case && Whole Word"
 msgstr ""
 
-#: ../src/menus/edit_menu.cpp:133 ../src/menus/edit_menu.cpp:138
+#: ../src/menus/edit_menu.cpp:134 ../src/menus/edit_menu.cpp:139
 msgctxt "Menu|"
 msgid "Match Case Only"
 msgstr ""
 
-#: ../src/menus/edit_menu.cpp:134 ../src/menus/edit_menu.cpp:139
+#: ../src/menus/edit_menu.cpp:135 ../src/menus/edit_menu.cpp:140
 msgctxt "Menu|"
 msgid "Match Whole Word Only"
 msgstr ""
 
-#: ../src/menus/edit_menu.cpp:135 ../src/menus/edit_menu.cpp:140
+#: ../src/menus/edit_menu.cpp:136 ../src/menus/edit_menu.cpp:141
 msgctxt "Menu|"
 msgid "Match Case && Whole Word"
 msgstr ""
 
-#: ../src/menus/edit_menu.cpp:136
+#: ../src/menus/edit_menu.cpp:137
 msgctxt "Menu|"
 msgid "Multi-select Next"
 msgstr ""
 
-#: ../src/menus/edit_menu.cpp:141
+#: ../src/menus/edit_menu.cpp:142
 msgctxt "Menu|"
 msgid "Undo the Latest Added Multi-Select"
 msgstr ""
 
-#: ../src/menus/edit_menu.cpp:142
+#: ../src/menus/edit_menu.cpp:143
 msgctxt "Menu|"
 msgid "Skip Current && Go to Next Multi-select"
 msgstr ""
 
-#: ../src/menus/edit_menu.cpp:144
+#: ../src/menus/edit_menu.cpp:145
 msgctxt "Menu|"
 msgid "Column Mode..."
 msgstr ""
 
-#: ../src/menus/edit_menu.cpp:145
+#: ../src/menus/edit_menu.cpp:146
 msgctxt "Menu|"
 msgid "Colum&n Editor..."
 msgstr ""
 
-#: ../src/menus/edit_menu.cpp:146
+#: ../src/menus/edit_menu.cpp:147
 msgctxt "Menu|"
 msgid "Character &Panel"
 msgstr ""
 
-#: ../src/menus/edit_menu.cpp:147
+#: ../src/menus/edit_menu.cpp:148
 msgctxt "Menu|"
 msgid "Clipboard &History"
 msgstr ""
 
-#: ../src/menus/edit_menu.cpp:149
+#: ../src/menus/edit_menu.cpp:150
 msgctxt "Menu|"
 msgid "Read-&Only in Chrono Text"
 msgstr ""
 
-#: ../src/menus/edit_menu.cpp:150
+#: ../src/menus/edit_menu.cpp:151
 msgctxt "Menu|"
 msgid "Read-Only on Current Document"
 msgstr ""
 
-#: ../src/menus/edit_menu.cpp:151
+#: ../src/menus/edit_menu.cpp:152
 msgctxt "Menu|"
 msgid "Read-Only for All Documents"
 msgstr ""
 
-#: ../src/menus/edit_menu.cpp:152
+#: ../src/menus/edit_menu.cpp:153
 msgctxt "Menu|"
 msgid "Clear Read-Only for All Documents"
 msgstr ""
 
-#: ../src/menus/edit_menu.cpp:153
+#: ../src/menus/edit_menu.cpp:154
 msgctxt "Menu|"
 msgid "Read-Only Permission"
 msgstr ""
@@ -3287,109 +3287,109 @@ msgctxt "Settings|"
 msgid "Give selected text its own color, from the theme"
 msgstr ""
 
-#: ../src/settings_pages/completion_page.cpp:33
+#: ../src/settings_pages/completion_page.cpp:42
 msgctxt "Settings|"
 msgid "Auto-Completion"
 msgstr ""
 
-#: ../src/settings_pages/completion_page.cpp:36
+#: ../src/settings_pages/completion_page.cpp:47
 msgctxt "Settings|"
 msgid "While typing"
 msgstr ""
 
-#: ../src/settings_pages/completion_page.cpp:37
+#: ../src/settings_pages/completion_page.cpp:48
 msgctxt "Settings|"
 msgid "Suggest words"
 msgstr ""
 
-#: ../src/settings_pages/completion_page.cpp:38
+#: ../src/settings_pages/completion_page.cpp:49
 msgctxt "Settings|"
 msgid "Suggest:"
 msgstr ""
 
-#: ../src/settings_pages/completion_page.cpp:39
+#: ../src/settings_pages/completion_page.cpp:50
 msgctxt "Settings|"
 msgid "Functions"
 msgstr ""
 
-#: ../src/settings_pages/completion_page.cpp:39
+#: ../src/settings_pages/completion_page.cpp:50
 #: ../src/settings_pages/typing_page.cpp:58
 msgctxt "Settings|"
 msgid "Words"
 msgstr ""
 
-#: ../src/settings_pages/completion_page.cpp:39
+#: ../src/settings_pages/completion_page.cpp:50
 #: ../src/settings_pages/toolbar_and_menus_page.cpp:75
 msgctxt "Settings|"
 msgid "Both"
 msgstr ""
 
-#: ../src/settings_pages/completion_page.cpp:41
+#: ../src/settings_pages/completion_page.cpp:52
 msgctxt "Settings|"
 msgid "From character:"
 msgstr ""
 
-#: ../src/settings_pages/completion_page.cpp:42
+#: ../src/settings_pages/completion_page.cpp:53
 msgctxt "Settings|"
 msgid "Ignore numbers"
 msgstr ""
 
-#: ../src/settings_pages/completion_page.cpp:43
+#: ../src/settings_pages/completion_page.cpp:54
 msgctxt "Settings|"
 msgid "Short list"
 msgstr ""
 
-#: ../src/settings_pages/completion_page.cpp:44
+#: ../src/settings_pages/completion_page.cpp:55
 msgctxt "Settings|"
 msgid "Insert with Tab"
 msgstr ""
 
-#: ../src/settings_pages/completion_page.cpp:45
+#: ../src/settings_pages/completion_page.cpp:56
 msgctxt "Settings|"
 msgid "Insert with Enter"
 msgstr ""
 
-#: ../src/settings_pages/completion_page.cpp:46
+#: ../src/settings_pages/completion_page.cpp:57
 msgctxt "Settings|"
 msgid "Show a function's parameters"
 msgstr ""
 
-#: ../src/settings_pages/completion_page.cpp:47
+#: ../src/settings_pages/completion_page.cpp:58
 msgctxt "Settings|"
 msgid "Close automatically"
 msgstr ""
 
-#: ../src/settings_pages/completion_page.cpp:50
+#: ../src/settings_pages/completion_page.cpp:62
 msgctxt "Settings|"
 msgid "html/xml tags"
 msgstr ""
 
-#: ../src/settings_pages/completion_page.cpp:51
+#: ../src/settings_pages/completion_page.cpp:63
 msgctxt "Settings|"
 msgid "Open"
 msgstr ""
 
-#: ../src/settings_pages/completion_page.cpp:51
+#: ../src/settings_pages/completion_page.cpp:63
 msgctxt "Settings|"
 msgid "Close"
 msgstr ""
 
-#: ../src/settings_pages/completion_page.cpp:52
+#: ../src/settings_pages/completion_page.cpp:64
 msgctxt "Settings|"
 msgid "Matched pair 1:"
 msgstr ""
 
-#: ../src/settings_pages/completion_page.cpp:52
+#: ../src/settings_pages/completion_page.cpp:64
 msgctxt "Settings|"
 msgid "Matched pair 2:"
 msgstr ""
 
-#: ../src/settings_pages/completion_page.cpp:53
+#: ../src/settings_pages/completion_page.cpp:65
 msgctxt "Settings|"
 msgid "Matched pair 3:"
 msgstr ""
 
-#: ../src/settings_pages/editing_pages.cpp:36
+#: ../src/settings_pages/editing_pages.cpp:37
 msgctxt "Settings|"
 msgid "Editing"
 msgstr ""
@@ -10217,22 +10217,22 @@ msgctxt "chrono_text::CharacterRangeWindow|"
 msgid "Reached end of text, continued from the top"
 msgstr ""
 
-#: ../src/clipboard_history/clipboard_panel.cpp:87
+#: ../src/clipboard_history/clipboard_panel.cpp:88
 msgctxt "chrono_text::ClipboardPanel|"
 msgid "Clipboard History"
 msgstr ""
 
-#: ../src/clipboard_history/clipboard_panel.cpp:132
+#: ../src/clipboard_history/clipboard_panel.cpp:139
 msgctxt "chrono_text::ClipboardPanel|"
 msgid "Copy"
 msgstr ""
 
-#: ../src/clipboard_history/clipboard_panel.cpp:133
+#: ../src/clipboard_history/clipboard_panel.cpp:140
 msgctxt "chrono_text::ClipboardPanel|"
 msgid "Delete"
 msgstr ""
 
-#: ../src/clipboard_history/clipboard_panel.cpp:135
+#: ../src/clipboard_history/clipboard_panel.cpp:142
 msgctxt "chrono_text::ClipboardPanel|"
 msgid "Clear All"
 msgstr ""
@@ -11474,27 +11474,33 @@ msgctxt "chrono_text::LanguagesPage|"
 msgid "Restore the default values on this page? Your own keywords and extensions of all languages go too."
 msgstr ""
 
-#: ../src/preferences.cpp:149
-msgctxt "chrono_text::Preferences|"
-msgid "Imported settings"
+#: ../src/completion/parameter_box.cpp:94
+#, qt-format
+msgctxt "chrono_text::ParameterBox|"
+msgid "%1 of %2"
 msgstr ""
 
 #: ../src/preferences.cpp:150
 msgctxt "chrono_text::Preferences|"
-msgid "You imported settings that are not saved yet. Save them before the Theme Editor opens?"
+msgid "Imported settings"
 msgstr ""
 
 #: ../src/preferences.cpp:151
 msgctxt "chrono_text::Preferences|"
+msgid "You imported settings that are not saved yet. Save them before the Theme Editor opens?"
+msgstr ""
+
+#: ../src/preferences.cpp:152
+msgctxt "chrono_text::Preferences|"
 msgid "Save"
 msgstr ""
 
-#: ../src/preferences.cpp:171
+#: ../src/preferences.cpp:172
 msgctxt "chrono_text::Preferences|"
 msgid "Import Settings"
 msgstr ""
 
-#: ../src/preferences.cpp:172
+#: ../src/preferences.cpp:173
 #, qt-format
 msgctxt "chrono_text::Preferences|"
 msgid ""
@@ -11503,7 +11509,7 @@ msgid ""
 "%1"
 msgstr ""
 
-#: ../src/preferences.cpp:351
+#: ../src/preferences.cpp:352
 msgctxt "chrono_text::Preferences|"
 msgid "Every setting will be deleted, your keyboard shortcuts, custom texts, own keywords and extensions, and your changes to the themes that come with the program included. Your files, unsaved texts and your own themes are kept. A factory reset cannot be undone."
 msgstr ""

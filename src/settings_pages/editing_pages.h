@@ -22,16 +22,18 @@ class QSettings;
 
 
 // --- Version ------------------------------------------------------------
-// editing_pages.h 0.1.43
+// editing_pages.h 0.2.79
 
 // --- Version history ----------------------------------------------------
+// v0.2.79: Auto-Completion works
 // v0.1.43: Initial release
 
 namespace chrono_text {
 
+class AutoCompletion;
 class TextEditing;
 
 // Adds the section Editing, what typing, selecting and copying do, with its sub-sections.
-void addEditingPages(CSettingsWindow &window, TextEditing &editing, QSettings &settings);
+void addEditingPages(CSettingsWindow &window, TextEditing &editing, AutoCompletion &completion, QSettings &settings);
 
 } // namespace chrono_text

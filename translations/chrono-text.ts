@@ -620,7 +620,7 @@
 <context>
     <name>MainWindow</name>
     <message>
-        <location filename="../src/main_window.cpp" line="+715"/>
+        <location filename="../src/main_window.cpp" line="+719"/>
         <source>Line %1 has no number. Nothing was sorted.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -638,7 +638,7 @@
 <context>
     <name>Menu</name>
     <message>
-        <location filename="../src/menus/edit_menu.cpp" line="+21"/>
+        <location filename="../src/menus/edit_menu.cpp" line="+22"/>
         <source>&amp;Edit</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3443,12 +3443,12 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/settings_pages/completion_page.cpp" line="+33"/>
+        <location filename="../src/settings_pages/completion_page.cpp" line="+42"/>
         <source>Auto-Completion</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+5"/>
         <source>While typing</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3515,7 +3515,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+4"/>
         <source>html/xml tags</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3545,7 +3545,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/settings_pages/editing_pages.cpp" line="+36"/>
+        <location filename="../src/settings_pages/editing_pages.cpp" line="+37"/>
         <source>Editing</source>
         <translation type="unfinished"></translation>
     </message>
@@ -10365,12 +10365,12 @@
 <context>
     <name>chrono_text::ClipboardPanel</name>
     <message>
-        <location filename="../src/clipboard_history/clipboard_panel.cpp" line="+87"/>
+        <location filename="../src/clipboard_history/clipboard_panel.cpp" line="+88"/>
         <source>Clipboard History</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+45"/>
+        <location line="+51"/>
         <source>Copy</source>
         <translation type="unfinished"></translation>
     </message>
@@ -11628,9 +11628,17 @@ Keep this file in editor?</source>
     </message>
 </context>
 <context>
+    <name>chrono_text::ParameterBox</name>
+    <message>
+        <location filename="../src/completion/parameter_box.cpp" line="+94"/>
+        <source>%1 of %2</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>chrono_text::Preferences</name>
     <message>
-        <location filename="../src/preferences.cpp" line="+149"/>
+        <location filename="../src/preferences.cpp" line="+150"/>
         <source>Imported settings</source>
         <translation type="unfinished"></translation>
     </message>

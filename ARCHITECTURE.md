@@ -283,3 +283,8 @@ C++20, Qt 6 Widgets, built with CMake.
 109. `DockPanel` is the base of every panel: it remembers its size at 100%, its side and whether it is loose, joins the open panels at its side as a tab, and keeps its menu item ticked. The main window allows only tabs at a side
     (`ForceTabbedDocks`).
 110. `ClipboardHistory` listens to the clipboard from the start and holds the texts in memory; `ClipboardPanel` shows them. `listedCharacters()` gives the 256 rows of `CharacterPanel`.
+111. `AutoCompletion` (`src/completion/`) serves every tab with one `CompletionList` and one `ParameterBox`. Both are children of the window, not windows of their own: they can't stick out of it or take the keyboard. Its key filter is the last one added to a text area,
+    so it runs first. A typed character only starts a timer of 0 ms, so fast typing is drawn first; a key that needs the list brings it up to date before it is used.
+112. `knownWords()` reads the definition file of a language once: the user's own, that of `data/autoCompletion/` (the reference program's data, unchanged, compiled into the program), or else the keywords of `langs.xml`. `wordsOfText()` finds the words of the text;
+    `SuggestionMaker` keeps them while typing narrows the list. `callAt()` looks back from the caret for the function around it.
+113. `PairCloser`, one for each text area, closes signs and tags. It knows which closing sign came by itself, so only that one is typed over or removed.

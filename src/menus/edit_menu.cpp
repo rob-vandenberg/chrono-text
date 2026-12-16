@@ -1,9 +1,10 @@
 #include "menus.h"
 
 // --- Version ------------------------------------------------------------
-// edit_menu.cpp 0.2.78
+// edit_menu.cpp 0.2.79
 
 // --- Version history ----------------------------------------------------
+// v0.2.79: Auto-Completion works
 // v0.2.78: The Character Panel and the Clipboard History
 // v0.2.77: Several selections, automatic indent, and selecting between two characters
 // v0.2.76: Comments, inserting, clipboard, On Selection, Paste Special and Read-Only
@@ -92,12 +93,12 @@ const MenuDefinition &editMenu()
         {1, QT_TRANSLATE_NOOP("Menu", "Block Comment"), "Ctrl+Shift+Q", Command::AddBlockComment},
         {1, QT_TRANSLATE_NOOP("Menu", "Block Uncomment"), "", Command::RemoveBlockComment},
         {0, QT_TRANSLATE_NOOP("Menu", "&Auto-Completion")},
-        {1, QT_TRANSLATE_NOOP("Menu", "Function Completion"), "Ctrl+Space"},
-        {1, QT_TRANSLATE_NOOP("Menu", "Word Completion"), "Ctrl+Return"},
-        {1, QT_TRANSLATE_NOOP("Menu", "Function Parameters Hint"), "Ctrl+Shift+Space"},
-        {1, QT_TRANSLATE_NOOP("Menu", "Function Parameters Previous Hint"), "Alt+Up"},
-        {1, QT_TRANSLATE_NOOP("Menu", "Function Parameters Next Hint"), "Alt+Down"},
-        {1, QT_TRANSLATE_NOOP("Menu", "Path Completion"), "Ctrl+Alt+Space"},
+        {1, QT_TRANSLATE_NOOP("Menu", "Function Completion"), "Ctrl+Space", Command::FunctionCompletion},
+        {1, QT_TRANSLATE_NOOP("Menu", "Word Completion"), "Ctrl+Return", Command::WordCompletion},
+        {1, QT_TRANSLATE_NOOP("Menu", "Function Parameters Hint"), "Ctrl+Shift+Space", Command::ParametersHint},
+        {1, QT_TRANSLATE_NOOP("Menu", "Function Parameters Previous Hint"), "Alt+Up", Command::ParametersPrevious},
+        {1, QT_TRANSLATE_NOOP("Menu", "Function Parameters Next Hint"), "Alt+Down", Command::ParametersNext},
+        {1, QT_TRANSLATE_NOOP("Menu", "Path Completion"), "Ctrl+Alt+Space", Command::PathCompletion},
         {0, QT_TRANSLATE_NOOP("Menu", "&EOL Conversion")},
         {1, QT_TRANSLATE_NOOP("Menu", "Windows (CR LF)")},
         {1, QT_TRANSLATE_NOOP("Menu", "Unix (LF)")},

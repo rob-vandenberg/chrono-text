@@ -1,0 +1,160 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+//
+// Chrono Text, a text editor for Linux.
+// Copyright (C) 2026 Rob Vandenberg <RobVandenberg64@gmail.com>
+//
+// This program is free software: you can redistribute it and/or modify it
+// under the terms of the GNU Affero General Public License version 3 as
+// published by the Free Software Foundation.
+//
+// This program is distributed in the hope that it will be useful, but
+// WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU Affero
+// General Public License for more details.
+//
+// You should have received a copy of the GNU Affero General Public License
+// along with this program. If not, see <https://www.gnu.org/licenses/>.
+
+#include "completion/completion_list.h"
+
+#include "settings/program_scale.h"
+#include "toolbar_icon.h"
+
+#include <QAbstractListModel>
+#include <QIcon>
+#include <QListView>
+#include <QScrollBar>
+#include <QVBoxLayout>
+
+#include <algorithm>
+
+// --- Version ------------------------------------------------------------
+// completion_list.cpp 0.2.79
+
+// --- Version history ----------------------------------------------------
+// v0.2.79: Initial release
+
+namespace chrono_text {
+
+class CompletionList::Rows : public QAbstractListModel
+{
+public:
+    explicit Rows(CompletionList *list) : QAbstractListModel(list), m_list(list) {}
+
+    int rowCount(const QModelIndex &) const override { return static_cast<int>(m_list->m_suggestions.size()); }
+    QVariant data(const QModelIndex &index, int role) const override
+    {
+        const Suggestion &one = m_list->m_suggestions[static_cast<std::size_t>(index.row())];
+        if (role == Qt::DisplayRole)
+            return one.text;
+        return role == Qt::DecorationRole ? m_icons[static_cast<std::size_t>(one.kind)] : QVariant();
+    }
+    void replace(std::vector<Suggestion> suggestions)
+    {
+        beginResetModel();
+        // Light and dark have their own.
+        m_icons = {toolbarIcon(QStringLiteral("completion-word")), toolbarIcon(QStringLiteral("completion-function")), toolbarIcon(QStringLiteral("file")), toolbarIcon(QStringLiteral("folder"))};
+        m_list->m_suggestions = std::move(suggestions);
+        endResetModel();
+    }
+
+private:
+    CompletionList *m_list;
+    std::vector<QVariant> m_icons;
+};
+
+CompletionList::CompletionList(QWidget *window)
+    : QFrame(window)
+    , m_rows(new Rows(this))
+    , m_view(new QListView)
+{
+    setObjectName(QStringLiteral("completionList"));
+    setFrameShape(QFrame::StyledPanel);
+    setAutoFillBackground(true);
+    auto *layout = new QVBoxLayout(this);
+    layout->setContentsMargins(0, 0, 0, 0);
+    layout->addWidget(m_view);
+    for (QWidget *each : {static_cast<QWidget *>(this), static_cast<QWidget *>(m_view), m_view->viewport(), static_cast<QWidget *>(m_view->verticalScrollBar())})
+        each->setFocusPolicy(Qt::NoFocus);
+    m_view->setFrameShape(QFrame::NoFrame);
+    m_view->setUniformItemSizes(true);
+    m_view->setEditTriggers(QAbstractItemView::NoEditTriggers);
+    m_view->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
+    m_view->setTextElideMode(Qt::ElideRight);
+    m_view->setModel(m_rows);
+    connect(m_view, &QListView::clicked, this, &CompletionList::clicked);
+    hide();
+}
+
+void CompletionList::showAll(std::vector<Suggestion> suggestions, int chosen)
+{
+    m_rows->replace(std::move(suggestions));
+    choose(chosen);
+    m_isNew = true;
+}
+
+const Suggestion *CompletionList::chosen() const
+{
+    const int row = chosenRow();
+    return row < 0 || row >= static_cast<int>(m_suggestions.size()) ? nullptr : &m_suggestions[static_cast<std::size_t>(row)];
+}
+
+int CompletionList::chosenRow() const
+{
+    return m_view->currentIndex().row();
+}
+
+void CompletionList::choose(int row)
+{
+    const int last = static_cast<int>(m_suggestions.size()) - 1;
+    if (last < 0)
+        return;
+    const QModelIndex index = m_rows->index(std::clamp(row, 0, last));
+    m_view->setCurrentIndex(index);
+    m_view->scrollTo(index);
+}
+
+int CompletionList::rowsInView() const
+{
+    return std::max(1, m_view->viewport()->height() / std::max(1, m_view->sizeHintForRow(0)));
+}
+
+void CompletionList::placeAt(const QRect &line, const QRect &taken)
+{
+    constexpr int mostRows = 9;
+    constexpr int iconSize = 16;
+    constexpr int widest = 420;
+    constexpr int narrowest = 120;
+    constexpr std::size_t measured = 300;  // rows: to measure thousands would take time
+    m_view->setIconSize(QSize(scaledSize(iconSize), scaledSize(iconSize)));
+    int width = 0;
+    const std::size_t first = static_cast<std::size_t>(std::max(0, chosenRow()));
+    for (std::size_t row = first; row < std::min(m_suggestions.size(), first + measured); ++row)
+        width = std::max(width, m_view->fontMetrics().horizontalAdvance(m_suggestions[row].text));
+    width += scaledSize(iconSize) * 2 + m_view->verticalScrollBar()->sizeHint().width();
+    const QRect inside = parentWidget()->rect();
+    width = std::min(std::clamp(width, scaledSize(narrowest), scaledSize(widest)), inside.width());
+
+    const int rowHeight = std::max(1, m_view->sizeHintForRow(0));
+    const int frame = 2 * frameWidth();
+    const int wanted = rowHeight * std::min(mostRows, static_cast<int>(m_suggestions.size())) + frame;
+    const int upperEnd = !taken.isEmpty() && taken.top() < line.top() ? taken.top() : line.top();
+    const int lowerStart = !taken.isEmpty() && taken.top() >= line.top() ? taken.bottom() + 1 : line.bottom() + 1;
+    const int below = inside.bottom() + 1 - lowerStart;
+    const int above = upperEnd - inside.top();
+    const bool isBelow = wanted <= below || below >= above;
+    // Whole rows, at least one.
+    const int room = std::max(isBelow ? below : above, rowHeight + frame);
+    const int height = std::min(wanted, (room - frame) / rowHeight * rowHeight + frame);
+    const int x = std::clamp(line.left(), inside.left(), std::max(inside.left(), inside.right() + 1 - width));
+    setGeometry(x, isBelow ? lowerStart : upperEnd - height, width, height);
+    show();
+    raise();
+    if (m_isNew) {
+        // The others that fit come behind it.
+        m_view->scrollTo(m_rows->index(std::max(0, chosenRow())), QAbstractItemView::PositionAtTop);
+        m_isNew = false;
+    }
+}
+
+} // namespace chrono_text

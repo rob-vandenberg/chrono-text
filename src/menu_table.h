@@ -3,9 +3,10 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// menu_table.h 0.2.78
+// menu_table.h 0.2.79
 
 // --- Version history ----------------------------------------------------
+// v0.2.79: The commands of Auto-Completion
 // v0.2.78: The Character Panel and the Clipboard History
 // v0.2.77: Several selections, automatic indent, and selecting between two characters
 // v0.2.76: Comments, inserting, clipboard, On Selection, Paste Special and Read-Only
@@ -178,6 +179,12 @@ enum class Command {
     MultiSelectSkip,
     CharacterPanel,
     ClipboardHistory,
+    FunctionCompletion,
+    WordCompletion,
+    ParametersHint,
+    ParametersPrevious,
+    ParametersNext,
+    PathCompletion,
 };
 
 // The text of a separator line.

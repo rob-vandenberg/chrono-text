@@ -55,9 +55,10 @@
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// preferences.cpp 0.2.76
+// preferences.cpp 0.2.79
 
 // --- Version history ----------------------------------------------------
+// v0.2.79: Auto-Completion works
 // v0.2.76: Comments, inserting, clipboard, On Selection, Paste Special and Read-Only
 // v0.2.73: Find in Files
 // v0.2.71: The same word elsewhere, matching tags and links
@@ -216,7 +217,7 @@ void Preferences::open()
             {Group::Date, Group::Time, Group::Numbers, Group::FirstDay, Group::Measurement, Group::Temperature}, m_settings,
             [this](const CLocalization &localization) { m_mainWindow.setLocalization(localization); }));
         addAppearancePages(*m_window, *m_mainWindow.textStyler(), *m_mainWindow.textHighlights(), m_settings);
-        addEditingPages(*m_window, *m_mainWindow.textEditing(), m_settings);
+        addEditingPages(*m_window, *m_mainWindow.textEditing(), *m_mainWindow.autoCompletion(), m_settings);
         addWindowPages(*m_window, m_mainWindow, m_settings);
         addFilesPages(*m_window, m_mainWindow, m_settings);
         m_window->addSection(new SearchPage(*m_mainWindow.finder(), m_settings));

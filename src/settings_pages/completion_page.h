@@ -17,25 +17,61 @@
 
 #pragma once
 
+#include "completion/completion_rules.h"
 #include "settings_pages/settings_page.h"
+
+#include <array>
+#include <vector>
 
 
 // --- Version ------------------------------------------------------------
-// completion_page.h 0.1.44
+// completion_page.h 0.2.79
 
 // --- Version history ----------------------------------------------------
+// v0.2.79: The settings work
 // v0.1.44: The name Auto-Completion
 // v0.1.43: Initial release
 
 namespace chrono_text {
 
-// Editing › Auto-Completion. None of its functions exists yet, so every setting is grey.
+class AutoCompletion;
+
+// Editing › Auto-Completion: the list at the caret, the parameters of a function, and what closes automatically.
 class CompletionPage : public SettingsPage
 {
     Q_OBJECT
 
 public:
-    CompletionPage();
+    CompletionPage(AutoCompletion &completion, QSettings &settings);
+
+    bool hasChanges() const override;
+    void save() override;
+    void revert() override;
+    void restoreDefaults() override;
+    void write(QSettings &settings) const override;
+    void load(const QSettings &settings) override;
+
+    // In the order of the page: Suggest words, Ignore numbers, Short list, Insert with Tab, Insert with Enter, Show a function's parameters.
+    const std::array<QCheckBox *, 6> &typingBoxes() const { return m_typing; }
+    QButtonGroup *kindChoice() const { return m_kind; }
+    QSpinBox *fromField() const { return m_from; }
+    // ( [ { " ' and html/xml tags.
+    const std::array<QCheckBox *, 6> &closingBoxes() const { return m_closing; }
+    const std::vector<PairFields> &pairFields() const { return m_pairs; }
+
+private:
+    void use(const CompletionRules &rules);
+    void take();  // what the controls show
+
+    AutoCompletion &m_completion;
+    QSettings &m_settings;
+    CompletionRules m_saved;
+    std::array<QCheckBox *, 6> m_typing{};
+    QButtonGroup *m_kind;
+    QSpinBox *m_from;
+    std::array<QCheckBox *, 6> m_closing{};
+    std::vector<PairFields> m_pairs;
+    bool m_isShowing = false;  // the controls are being filled
 };
 
 } // namespace chrono_text

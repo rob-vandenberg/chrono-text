@@ -16,9 +16,10 @@
 #include <QtTest>
 
 // --- Version ------------------------------------------------------------
-// test_main_window.cpp 0.2.78
+// test_main_window.cpp 0.2.79
 
 // --- Version history ----------------------------------------------------
+// v0.2.79: Auto-Completion works
 // v0.2.78: The Character Panel and the Clipboard History
 // v0.2.77: Several selections, automatic indent, and selecting between two characters
 // v0.2.76: The Edit menu: comments, inserting, clipboard, On Selection, Paste Special and Read-Only
@@ -373,6 +374,8 @@ void TestMainWindow::onlyTheWorkingItemsAreEnabled()
                                    "Match Case && Whole Word",
                                    "Undo the Latest Added Multi-Select",
                                    "Skip Current && Go to Next Multi-select",
+                                   "Function Completion", "Word Completion", "Function Parameters Hint",
+                                   "Function Parameters Previous Hint", "Function Parameters Next Hint", "Path Completion",
                                    "Character &Panel", "Clipboard &History",
                                    "Custom Text...", QString(QChar(0x26a0)), QString(QChar(0x2014)), "%date%"};
     // Every item of the Encoding menu works, and every language of the Language menu.

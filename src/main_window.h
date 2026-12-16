@@ -21,6 +21,7 @@ class DocumentTabs;
 class FileCommands;
 class RecentFiles;
 class RecentFilesMenu;
+class AutoCompletion;
 class CharacterPanel;
 class ClipboardPanel;
 class ResultsPanel;
@@ -43,9 +44,10 @@ class DocumentCommands;
 }
 
 // --- Version ------------------------------------------------------------
-// main_window.h 0.2.78
+// main_window.h 0.2.79
 
 // --- Version history ----------------------------------------------------
+// v0.2.79: Auto-Completion
 // v0.2.78: The Character Panel and the Clipboard History
 // v0.2.76: Comments, inserting, clipboard, On Selection, Paste Special and Read-Only
 // v0.2.72: The list of search results
@@ -106,6 +108,7 @@ public:
     chrono_text::Finder *finder() const;
     chrono_text::DocumentCommands *documentCommands() const { return m_documentCommands; }
     chrono_text::TextHighlights *textHighlights() const { return m_highlights; }
+    chrono_text::AutoCompletion *autoCompletion() const { return m_completion; }
     chrono_text::CharacterPanel *characterPanel() const { return m_characters; }
     chrono_text::ClipboardPanel *clipboardPanel() const { return m_clipboard; }
     chrono_text::ResultsPanel *resultsPanel() const { return m_results; }
@@ -190,6 +193,7 @@ private:
     chrono_text::CustomTexts *m_customTexts = nullptr;
     chrono_text::CustomTextInserter *m_textInserter = nullptr;
     chrono_text::DocumentCommands *m_documentCommands = nullptr;
+    chrono_text::AutoCompletion *m_completion = nullptr;
     chrono_text::CharacterPanel *m_characters = nullptr;
     chrono_text::ClipboardPanel *m_clipboard = nullptr;
     CLocalization m_localization;

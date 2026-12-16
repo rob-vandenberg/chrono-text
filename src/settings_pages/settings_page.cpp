@@ -37,9 +37,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// settings_page.cpp 0.1.68
+// settings_page.cpp 0.2.79
 
 // --- Version history ----------------------------------------------------
+// v0.2.79: The fields of pairs() are given back
 // v0.1.68: The guard from the mouse wheel is for pages too
 // v0.1.61: A row that can never be used is not shown
 // v0.1.58: Rows with a color, and a sentence of explanation
@@ -301,7 +302,7 @@ QPushButton *SettingsPage::buttonBehind(QWidget *control, const char *text)
     return behind;
 }
 
-void SettingsPage::pairs(QBoxLayout *group, const char *openHeading, const char *closeHeading, const std::vector<const char *> &labels)
+std::vector<SettingsPage::PairFields> SettingsPage::pairs(QBoxLayout *group, const char *openHeading, const char *closeHeading, const std::vector<const char *> &labels)
 {
     constexpr int openColumn = 1;
     constexpr int closeColumn = 2;
@@ -315,18 +316,20 @@ void SettingsPage::pairs(QBoxLayout *group, const char *openHeading, const char 
     });
     grid->addWidget(label(openHeading), 0, openColumn);
     grid->addWidget(label(closeHeading), 0, closeColumn);
+    std::vector<PairFields> fields;
     int row = 0;
     for (const char *text : labels) {
         ++row;
         grid->addWidget(label(text), row, 0);
-        for (const int column : {openColumn, closeColumn}) {
-            auto *edit = new QLineEdit;
+        fields.push_back({new QLineEdit, new QLineEdit});
+        for (const auto &[edit, column] : {std::pair(fields.back().open, openColumn), std::pair(fields.back().close, closeColumn)}) {
             edit->setMaxLength(1);
             setScaledFixedWidth(edit, signWidth);
             grid->addWidget(edit, row, column, Qt::AlignLeft);
         }
     }
     group->addWidget(widget);
+    return fields;
 }
 
 void SettingsPage::setUsable(QWidget *control, bool isUsable)

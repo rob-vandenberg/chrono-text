@@ -36,9 +36,10 @@ class QPushButton;
 class QSpinBox;
 
 // --- Version ------------------------------------------------------------
-// settings_page.h 0.1.68
+// settings_page.h 0.2.79
 
 // --- Version history ----------------------------------------------------
+// v0.2.79: The fields of pairs() are given back
 // v0.1.68: The guard from the mouse wheel is for pages too
 // v0.1.61: A row that can never be used is not shown
 // v0.1.58: Rows with a color, and a sentence of explanation
@@ -95,7 +96,11 @@ protected:
     // A button in the row of a field or a list, behind it.
     QPushButton *buttonBehind(QWidget *control, const char *text);
     // Rows of two fields for one character each, in two columns under their headings, with the labels at the left.
-    void pairs(QBoxLayout *group, const char *openHeading, const char *closeHeading, const std::vector<const char *> &labels);
+    struct PairFields {
+        QLineEdit *open;
+        QLineEdit *close;
+    };
+    std::vector<PairFields> pairs(QBoxLayout *group, const char *openHeading, const char *closeHeading, const std::vector<const char *> &labels);
     // Greys the whole row of a control: its label and unit too.
     static void setUsable(QWidget *control, bool isUsable);
     static void setUsable(QButtonGroup *choice, bool isUsable);
