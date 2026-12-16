@@ -39,9 +39,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_keyboard_shortcuts.cpp 0.2.73
+// test_keyboard_shortcuts.cpp 0.2.76
 
 // --- Version history ----------------------------------------------------
+// v0.2.76: Ctrl+K belongs to a command now
 // v0.2.73: Find in Files
 // v0.1.59: The clearer names in Settings
 // v0.1.52: The sub-section Custom
@@ -339,7 +340,7 @@ void TestKeyboardShortcuts::theTextAreaFollowsItsKeys()
     QTest::keyClick(area(), Qt::Key_L, Qt::ControlModifier | Qt::ShiftModifier);
     QCOMPARE(text(), QByteArray("one\ntwo\n"));
     for (const auto &[name, pressed, modifiers] : std::initializer_list<std::tuple<const char *, Qt::Key, Qt::KeyboardModifiers>>{
-             {"Ctrl+K", Qt::Key_K, Qt::ControlModifier},
+             {"Ctrl+Alt+K", Qt::Key_K, Qt::ControlModifier | Qt::AltModifier},
              {"F8", Qt::Key_F8, Qt::NoModifier},
              {"Meta+K", Qt::Key_K, Qt::MetaModifier},
              {"Ctrl+Num+7", Qt::Key_7, Qt::ControlModifier | Qt::KeypadModifier}}) {

@@ -34,9 +34,10 @@ class QWidget;
 #include <functional>
 
 // --- Version ------------------------------------------------------------
-// file_commands.h 0.1.57
+// file_commands.h 0.2.76
 
 // --- Version history ----------------------------------------------------
+// v0.2.76: Comments, inserting, clipboard, On Selection, Paste Special and Read-Only
 // v0.1.57: File types per language; Append extension and its setting are one
 // v0.1.55: The settings of Files
 // v0.1.54: Closing the last tab can leave the program
@@ -76,6 +77,8 @@ public:
     void openPaths(const QStringList &paths);
     // Opens one file, or makes its tab current when it is open already; null when it could not be opened.
     Document *openPath(const QString &path);
+    // Where Open starts; empty: nothing says so.
+    QString startFolder() const;
 
     // Each gives false when the document was not saved: cancelled, refused or failed.
     bool save(Document *document);
@@ -140,7 +143,6 @@ private:
     // What the file on disk asks for now. `isAsked`: the user wants it, so also a file that is not watched.
     void check(Document *document, bool isAsked = false);
     // Where Open and Save start; empty where the dialog starts by itself.
-    QString startFolder() const;
     void rememberFolder(const QString &path);
     QString suggestedPath(const Document *document) const;
 

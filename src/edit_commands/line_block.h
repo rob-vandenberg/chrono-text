@@ -26,9 +26,10 @@
 class ScintillaEditBase;
 
 // --- Version ------------------------------------------------------------
-// line_block.h 0.2.75
+// line_block.h 0.2.76
 
 // --- Version history ----------------------------------------------------
+// v0.2.76: Comments, inserting, clipboard, On Selection, Paste Special and Read-Only
 // v0.2.75: Initial release
 
 namespace chrono_text {
@@ -73,7 +74,7 @@ public:
 
     // `places`: where the anchor and the caret go; else they follow from the lines.
     void replace(std::vector<NewLine> lines, const std::optional<Places> &places = std::nullopt) const;
-    void replaceTexts(const std::vector<QByteArray> &texts) const;
+    void replaceTexts(const std::vector<QByteArray> &texts, const std::optional<Places> &places = std::nullopt) const;
     // The line at `order[n]` becomes line n.
     void reorder(const std::vector<std::ptrdiff_t> &order, const std::optional<Places> &places = std::nullopt) const;
     void keep(const std::vector<bool> &isKept) const;

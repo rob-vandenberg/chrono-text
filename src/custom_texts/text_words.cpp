@@ -26,9 +26,10 @@
 #include <QLocale>
 
 // --- Version ------------------------------------------------------------
-// text_words.cpp 0.1.52
+// text_words.cpp 0.2.76
 
 // --- Version history ----------------------------------------------------
+// v0.2.76: Comments, inserting, clipboard, On Selection, Paste Special and Read-Only
 // v0.1.52: Initial release
 
 namespace chrono_text {
@@ -46,17 +47,6 @@ constexpr Known known[] = {
     {Word::Time, "%time%"},         {Word::FileName, "%filename%"},  {Word::Folder, "%folder%"},
     {Word::Path, "%path%"},         {Word::Selection, "<selection>"}, {Word::Cursor, "<cursor>"},
 };
-
-// The names come from the language of the program, the order from Settings › Localization.
-QString inWords(const QDate &date, const CLocalization &localization)
-{
-    const QString month = QLocale(shownLanguage()).monthName(date.month());
-    const QString day = QString::number(date.day());
-    const QString year = QString::number(date.year());
-    if (localization.values().dateOrder == CLocalization::DateOrder::MonthDayYear)
-        return QStringLiteral("%1 %2, %3").arg(month, day, year);
-    return QStringLiteral("%1 %2 %3").arg(day, month, year);
-}
 
 const QByteArray *valueOf(Word word, const Values &values, const QByteArray &selection)
 {
@@ -84,6 +74,16 @@ const QByteArray *valueOf(Word word, const Values &values, const QByteArray &sel
 }
 
 } // namespace
+
+QString inWords(const QDate &date, const CLocalization &localization)
+{
+    const QString month = QLocale(shownLanguage()).monthName(date.month());
+    const QString day = QString::number(date.day());
+    const QString year = QString::number(date.year());
+    if (localization.values().dateOrder == CLocalization::DateOrder::MonthDayYear)
+        return QStringLiteral("%1 %2, %3").arg(month, day, year);
+    return QStringLiteral("%1 %2 %3").arg(day, month, year);
+}
 
 QString typed(Word word)
 {

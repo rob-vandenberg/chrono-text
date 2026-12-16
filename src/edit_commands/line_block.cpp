@@ -26,9 +26,10 @@
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// line_block.cpp 0.2.75
+// line_block.cpp 0.2.76
 
 // --- Version history ----------------------------------------------------
+// v0.2.76: Comments, inserting, clipboard, On Selection, Paste Special and Read-Only
 // v0.2.75: Initial release
 
 namespace chrono_text {
@@ -190,7 +191,7 @@ LineBlock::NewLine LineBlock::kept(std::size_t line) const
     return {m_lines[line].text, m_lines[line].ending, from, from};
 }
 
-void LineBlock::replaceTexts(const std::vector<QByteArray> &texts) const
+void LineBlock::replaceTexts(const std::vector<QByteArray> &texts, const std::optional<Places> &places) const
 {
     std::vector<NewLine> lines;
     lines.reserve(m_lines.size());
@@ -198,7 +199,7 @@ void LineBlock::replaceTexts(const std::vector<QByteArray> &texts) const
         lines.push_back(kept(line));
         lines.back().text = texts[line];
     }
-    replace(std::move(lines));
+    replace(std::move(lines), places);
 }
 
 void LineBlock::reorder(const std::vector<std::ptrdiff_t> &order, const std::optional<Places> &places) const

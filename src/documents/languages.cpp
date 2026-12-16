@@ -30,9 +30,10 @@
 #include <QXmlStreamReader>
 
 // --- Version ------------------------------------------------------------
-// languages.cpp 0.2.72
+// languages.cpp 0.2.76
 
 // --- Version history ----------------------------------------------------
+// v0.2.76: Comments, inserting, clipboard, On Selection, Paste Special and Read-Only
 // v0.2.72: The list of search results
 // v0.1.65: Markdown, Dart, Zig and F#
 // v0.1.64: The name of a language as the program shows it
@@ -252,6 +253,8 @@ std::vector<Extensions> readExtensions(const QString &file)
                 const int tabSettings = reader.attributes().value(QStringLiteral("tabSettings")).toInt(&isNumber);
                 if (isNumber)
                     result.back().tabSettings = tabSettings;
+                const auto sign = [&reader](const char *attribute) { return reader.attributes().value(QLatin1String(attribute)).toString().trimmed(); };
+                result.back().comments = {sign("commentLine"), sign("commentStart"), sign("commentEnd")};
             }
         } else if (reader.name() == QStringLiteral("Keywords") && inLanguage) {
             const QString list = reader.attributes().value(QStringLiteral("name")).toString();
@@ -299,6 +302,15 @@ std::vector<Extensions> &ownExtensions()
 void setOwnExtensions(std::vector<Extensions> extensions)
 {
     ownExtensions() = std::move(extensions);
+}
+
+CommentSigns commentsOf(const QString &language)
+{
+    for (const Extensions &each : extensionsFromFile()) {
+        if (each.name == language)
+            return each.comments;
+    }
+    return {};
 }
 
 QStringList extensionsOf(const QString &name)

@@ -1,5 +1,6 @@
 #include "main_window.h"
 
+#include "edit_commands/document_commands.h"
 #include "edit_commands/edit_commands.h"
 #include "highlights/text_highlights.h"
 
@@ -66,9 +67,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// main_window.cpp 0.2.75
+// main_window.cpp 0.2.76
 
 // --- Version history ----------------------------------------------------
+// v0.2.76: Comments, inserting, clipboard, On Selection, Paste Special and Read-Only
 // v0.2.75: The Edit menu: Indent, Convert Case, Line Operations and Blank Operations
 // v0.2.73: Find in Files
 // v0.2.72: The list of search results
@@ -221,6 +223,9 @@ MainWindow::MainWindow(QSettings *settings, const QString &backupFolder, QWidget
     m_customTexts = new chrono_text::CustomTexts(m_settings, this);
     m_textInserter = new chrono_text::CustomTextInserter(m_customTexts, m_tabs, actionFor(Command::CustomText), showResult, this);
     m_textInserter->setLocalization(m_localization);
+    m_documentCommands = new chrono_text::DocumentCommands({.tabs = m_tabs, .files = m_files, .editing = m_editing, .finder = m_finder}, m_actions, showResult, this);
+    m_documentCommands->setLocalization(m_localization);
+    connect(m_documentCommands, &chrono_text::DocumentCommands::searchEngineAsked, this, &MainWindow::searchEngineAsked);
     m_keyboardCommands = new chrono_text::KeyboardCommands(menuBar(), addScaleKeys(this, m_settings), m_customTexts, m_settings);
     m_keyboardCommands->setLocalization(m_localization);
     new chrono_text::MenuBarKeys(menuBar(), *m_keyboardCommands);
@@ -345,6 +350,7 @@ void MainWindow::setLocalization(const CLocalization &localization)
     m_incremental->setLocalization(m_localization);
     m_statusBar->setLocalization(m_localization);
     m_textInserter->setLocalization(m_localization);
+    m_documentCommands->setLocalization(m_localization);
     m_keyboardCommands->setLocalization(m_localization);
 }
 
@@ -517,7 +523,8 @@ void MainWindow::run(Command command)
         textArea()->send(SCI_SETZOOM, 0);
         return;
     case Command::Uppercase:
-        textArea()->send(SCI_UPPERCASE);
+        if (textArea()->send(SCI_GETREADONLY) == 0)  // it would change the selection
+            textArea()->send(SCI_UPPERCASE);
         return;
     case Command::About:
         showAbout();
@@ -642,7 +649,8 @@ void MainWindow::run(Command command)
         m_columnEditor->activateWindow();
         return;
     case Command::Lowercase:
-        textArea()->send(SCI_LOWERCASE);
+        if (textArea()->send(SCI_GETREADONLY) == 0)
+            textArea()->send(SCI_LOWERCASE);
         return;
     case Command::New:
         m_files->newFile();
@@ -687,6 +695,8 @@ void MainWindow::run(Command command)
         m_files->reloadFromDisk(m_tabs->current());
         return;
     default:
+        if (m_documentCommands->run(command))
+            return;
         if (const std::optional<std::ptrdiff_t> line = chrono_text::runEditCommand(textArea(), command)) {
             constexpr int moment = 8000;  // milliseconds
             statusBar()->showMessage(tr("Line %1 has no number. Nothing was sorted.").arg(m_localization.number(static_cast<double>(*line), 0)), moment);

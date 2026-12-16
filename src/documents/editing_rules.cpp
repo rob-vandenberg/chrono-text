@@ -26,9 +26,10 @@
 
 
 // --- Version ------------------------------------------------------------
-// editing_rules.cpp 0.1.57
+// editing_rules.cpp 0.2.76
 
 // --- Version history ----------------------------------------------------
+// v0.2.76: Comments, inserting, clipboard, On Selection, Paste Special and Read-Only
 // v0.1.57: Control characters
 // v0.1.43: Initial release
 
@@ -47,6 +48,8 @@ const QString rightClickKey = QStringLiteral("editor/right-click-keeps-selection
 const QString dragKey = QStringLiteral("editor/drag-selection");
 const QString wordCharactersKey = QStringLiteral("editor/extra-word-characters");
 const QString controlKey = QStringLiteral("editor/control-characters-kept-out");
+const QString timeFirstKey = QStringLiteral("editor/insert-time-first");
+const QString dateFormatKey = QStringLiteral("editor/insert-date-format");
 const QString generalIndentKey = QStringLiteral("editor/indent");
 const QString ownIndentsKey = QStringLiteral("editor/indent-per-language");
 
@@ -107,6 +110,8 @@ TypingRules keptTypingRules(const QSettings *settings)
     take(rightClickKey, rules.keepsSelectionOnRightClick);
     take(dragKey, rules.dragsSelection);
     rules.extraWordCharacters = settings->value(wordCharactersKey).toString().left(TypingRules::mostWordCharacters);
+    take(timeFirstKey, rules.insertsTimeFirst);
+    rules.dateFormat = settings->value(dateFormatKey, rules.dateFormat).toString();
     return rules;
 }
 
@@ -121,6 +126,8 @@ void keepTypingRules(QSettings &settings, const TypingRules &rules)
     settings.setValue(rightClickKey, rules.keepsSelectionOnRightClick);
     settings.setValue(dragKey, rules.dragsSelection);
     settings.setValue(wordCharactersKey, rules.extraWordCharacters);
+    settings.setValue(timeFirstKey, rules.insertsTimeFirst);
+    settings.setValue(dateFormatKey, rules.dateFormat);
 }
 
 Indentation keptIndentation(const QSettings *settings)

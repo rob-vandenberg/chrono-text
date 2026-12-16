@@ -3,9 +3,10 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// menu_table.h 0.2.75
+// menu_table.h 0.2.76
 
 // --- Version history ----------------------------------------------------
+// v0.2.76: Comments, inserting, clipboard, On Selection, Paste Special and Read-Only
 // v0.2.75: The Edit menu: Indent, Convert Case, Line Operations and Blank Operations
 // v0.2.73: Find in Files
 // v0.2.72: The list of search results
@@ -136,6 +137,33 @@ enum class Command {
     TabsToSpaces,
     SpacesToTabs,
     LeadingSpacesToTabs,
+    ToggleLineComment,
+    AddLineComment,
+    RemoveLineComment,
+    AddBlockComment,
+    RemoveBlockComment,
+    InsertShortDate,
+    InsertLongDate,
+    InsertOwnDate,
+    CopyFilePath,
+    CopyFileName,
+    CopyFolder,
+    CopyAllFileNames,
+    CopyAllFilePaths,
+    OpenSelectedFile,
+    OpenSelectedFolder,
+    RedactSelection,
+    SearchOnInternet,
+    ChangeSearchEngine,
+    PasteHtml,
+    PasteRtf,
+    CopyBinary,
+    CutBinary,
+    PasteBinary,
+    ReadOnlyCurrent,
+    ReadOnlyAll,
+    ClearReadOnlyAll,
+    ReadOnlyPermission,
 };
 
 // The text of a separator line.

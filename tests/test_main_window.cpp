@@ -16,9 +16,10 @@
 #include <QtTest>
 
 // --- Version ------------------------------------------------------------
-// test_main_window.cpp 0.2.75
+// test_main_window.cpp 0.2.76
 
 // --- Version history ----------------------------------------------------
+// v0.2.76: The Edit menu: comments, inserting, clipboard, On Selection, Paste Special and Read-Only
 // v0.2.75: The Edit menu: Indent, Convert Case, Line Operations and Blank Operations
 // v0.2.73: Find in Files
 // v0.2.70: Bookmarks and changed lines
@@ -338,6 +339,32 @@ void TestMainWindow::onlyTheWorkingItemsAreEnabled()
                                    "TAB to Space",
                                    "Space to TAB (All)",
                                    "Space to TAB (Leading)",
+                                   "Toggle Single Line Comment",
+                                   "Single Line Comment",
+                                   "Single Line Uncomment",
+                                   "Block Comment",
+                                   "Block Uncomment",
+                                   "Date Time (short)",
+                                   "Date Time (long)",
+                                   "Date Time (customized)",
+                                   "Copy Current Full File path",
+                                   "Copy Current Filename",
+                                   "Copy Current Dir. Path",
+                                   "Copy All Filenames",
+                                   "Copy All File Paths",
+                                   "Open File",
+                                   "Open Containing Folder in File Manager",
+                                   "&Redact Selection █ (Shift: ●)",
+                                   "Search on Internet",
+                                   "Change Search Engine...",
+                                   "Paste HTML Content",
+                                   "Paste RTF Content",
+                                   "Copy Binary Content",
+                                   "Cut Binary Content",
+                                   "Paste Binary Content",
+                                   "Read-Only on Current Document",
+                                   "Read-Only for All Documents",
+                                   "Clear Read-Only for All Documents",
                                    "Custom Text...", QString(QChar(0x26a0)), QString(QChar(0x2014)), "%date%"};
     // Every item of the Encoding menu works, and every language of the Language menu.
     QSet<QString> encodingItems;

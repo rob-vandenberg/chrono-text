@@ -38,9 +38,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// session_store.cpp 0.2.70
+// session_store.cpp 0.2.76
 
 // --- Version history ----------------------------------------------------
+// v0.2.76: Comments, inserting, clipboard, On Selection, Paste Special and Read-Only
 // v0.2.70: Bookmarks and changed lines
 // v0.1.55: What comes back at the start, and leaving after the questions
 // v0.1.47: Each tab keeps its selection and the part in view
@@ -183,6 +184,7 @@ bool SessionStore::restore(const FileSettings &settings)
                 document->setKnownDiskState(false, {}, -1);  // so the tab asks whether to keep it
         }
         document->setPinned(tab.value(QStringLiteral("pinned")).toBool());
+        document->setReadOnly(tab.value(QStringLiteral("readOnly")).toBool());
         const bool isUnreachable = settings.showsUnreachable && !fromBackup && !path.isEmpty() && !isRead;
         if (isUnreachable) {
             document->setUnreachable(true);
@@ -240,6 +242,7 @@ bool SessionStore::store(bool isAnswered)
         tab.insert(QStringLiteral("path"), document->path());
         tab.insert(QStringLiteral("new"), document->newNumber());
         tab.insert(QStringLiteral("pinned"), document->isPinned());
+        tab.insert(QStringLiteral("readOnly"), document->isReadOnly());
         tab.insert(QStringLiteral("encoding"), document->encoding());
         tab.insert(QStringLiteral("lineEnding"), document->lineEnding());
         tab.insert(QStringLiteral("language"), document->language());

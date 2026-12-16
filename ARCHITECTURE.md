@@ -271,3 +271,7 @@ C++20, Qt 6 Widgets, built with CMake.
     More than 10,000 separate changes go in as one, because the text area needs time for each.
 100. `LineMarks` keeps the bookmarks with their lines when lines change places. It puts two numbers in the history of Undo, around the change; the text area gives them back at Undo and Redo.
 101. `file_attributes::take()` gives the new file of a save the owner, group, permissions, access rules and other attributes of the old one, before the text is written.
+102. `DocumentCommands` runs the commands of the Edit menu that need more than the text: the language, the path, the clipboard, the settings or the desktop. `Desktop` (`src/file_manager.h`) is the way to the browser and
+    the file manager; the tests put their own in its place. The file manager is asked over D-Bus (Qt's DBus library).
+103. `changeSelected()` puts another text in the place of each selection, line by line; Convert Case and Redact Selection use it.
+104. `Document::setReadOnly()` makes the text area itself read-only, so no key and no command can pass it. Only `setTextFromFile()` goes around it: that is the file, and no change of the user.

@@ -27,9 +27,10 @@
 
 
 // --- Version ------------------------------------------------------------
-// typing_page.cpp 0.1.66
+// typing_page.cpp 0.2.76
 
 // --- Version history ----------------------------------------------------
+// v0.2.76: Comments, inserting, clipboard, On Selection, Paste Special and Read-Only
 // v0.1.66: Import and Export
 // v0.1.57: Control characters
 // v0.1.43: Initial release
@@ -69,15 +70,16 @@ TypingPage::TypingPage(TextEditing &editing, QSettings &settings)
     QVBoxLayout *folding = group(QT_TRANSLATE_NOOP("Settings", "Fold commands"));
     tick(folding, QT_TRANSLATE_NOOP("Settings", "Fold and unfold with the same command"));
     QVBoxLayout *date = group(QT_TRANSLATE_NOOP("Settings", "Inserted date and time"));
-    tick(date, QT_TRANSLATE_NOOP("Settings", "Time before date"));
-    field(date, QT_TRANSLATE_NOOP("Settings", "Own format:"))->setText(QStringLiteral("yyyy-MM-dd HH:mm:ss"));
-    for (QVBoxLayout *each : {between, folding, date})
+    m_timeFirst = tick(date, QT_TRANSLATE_NOOP("Settings", "Time before date"));
+    m_dateFormat = field(date, QT_TRANSLATE_NOOP("Settings", "Own format:"));
+    for (QVBoxLayout *each : {between, folding})
         comesLater(each);
 
     use(m_saved);
-    for (QCheckBox *box : {m_ctrlClick, m_columnCarets, m_pastLineEnd, m_pastLastLine, m_wholeLine, m_rightClick, m_drag, m_control})
+    for (QCheckBox *box : {m_ctrlClick, m_columnCarets, m_pastLineEnd, m_pastLastLine, m_wholeLine, m_rightClick, m_drag, m_control, m_timeFirst})
         connect(box, &QCheckBox::toggled, this, &TypingPage::take);
     connect(m_word, &QLineEdit::textChanged, this, &TypingPage::take);
+    connect(m_dateFormat, &QLineEdit::textChanged, this, &TypingPage::take);
 }
 
 bool TypingPage::hasChanges() const
@@ -123,6 +125,8 @@ void TypingPage::use(const TypingRules &rules)
     m_drag->setChecked(rules.dragsSelection);
     m_word->setText(rules.extraWordCharacters);
     m_control->setChecked(rules.keepsControlCharactersOut);
+    m_timeFirst->setChecked(rules.insertsTimeFirst);
+    m_dateFormat->setText(rules.dateFormat);
     m_isShowing = false;
     take();
 }
@@ -132,7 +136,8 @@ void TypingPage::take()
     if (m_isShowing)
         return;
     m_editing.setTyping({m_ctrlClick->isChecked(), m_columnCarets->isChecked(), m_pastLineEnd->isChecked(), m_pastLastLine->isChecked(),
-                         m_wholeLine->isChecked(), m_rightClick->isChecked(), m_drag->isChecked(), m_word->text(), m_control->isChecked()});
+                         m_wholeLine->isChecked(), m_rightClick->isChecked(), m_drag->isChecked(), m_word->text(), m_control->isChecked(),
+                         m_timeFirst->isChecked(), m_dateFormat->text()});
     emit changed();
 }
 

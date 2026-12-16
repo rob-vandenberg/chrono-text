@@ -24,9 +24,10 @@ class QSettings;
 
 
 // --- Version ------------------------------------------------------------
-// typing_page.h 0.1.66
+// typing_page.h 0.2.76
 
 // --- Version history ----------------------------------------------------
+// v0.2.76: Comments, inserting, clipboard, On Selection, Paste Special and Read-Only
 // v0.1.66: Import and Export
 // v0.1.57: Control characters
 // v0.1.43: Initial release
@@ -59,6 +60,8 @@ public:
     QCheckBox *dragBox() const { return m_drag; }
     QCheckBox *controlBox() const { return m_control; }
     QLineEdit *wordField() const { return m_word; }
+    QCheckBox *timeFirstBox() const { return m_timeFirst; }
+    QLineEdit *dateFormatField() const { return m_dateFormat; }
 
 private:
     void use(const TypingRules &rules);
@@ -76,6 +79,8 @@ private:
     QCheckBox *m_drag;
     QLineEdit *m_word;
     QCheckBox *m_control;
+    QCheckBox *m_timeFirst;
+    QLineEdit *m_dateFormat;
     bool m_isShowing = false;  // the controls are being filled
 };
 

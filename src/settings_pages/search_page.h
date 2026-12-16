@@ -23,9 +23,10 @@
 class QSettings;
 
 // --- Version ------------------------------------------------------------
-// search_page.h 0.2.73
+// search_page.h 0.2.76
 
 // --- Version history ----------------------------------------------------
+// v0.2.76: Comments, inserting, clipboard, On Selection, Paste Special and Read-Only
 // v0.2.73: Find in Files and how much it remembers
 // v0.2.72: The list of search results
 // v0.1.66: Import and Export
@@ -36,7 +37,7 @@ namespace chrono_text {
 
 class Finder;
 
-// Search: how Find and Find in Files start and what they show; Search on Internet is grey until it exists.
+// Search: how Find and Find in Files start and what they show, and the search engine of Search on Internet.
 class SearchPage : public SettingsPage
 {
     Q_OBJECT
@@ -69,6 +70,10 @@ public:
     QSpinBox *foldersBox() const { return m_folders; }
     QCheckBox *currentFolderBox() const { return m_currentFolder; }
     QCheckBox *savedFilesBox() const { return m_savedFiles; }
+    QButtonGroup *engineChoice() const { return m_engine; }
+    QLineEdit *addressField() const { return m_address; }
+    // Brings the search engines in view, with the keyboard on them.
+    void goToSearchEngine();
 
 private:
     void use(const FindSettings &find);
@@ -90,6 +95,8 @@ private:
     QSpinBox *m_folders;
     QCheckBox *m_currentFolder;
     QCheckBox *m_savedFiles;
+    QButtonGroup *m_engine;
+    QLineEdit *m_address;
     QCheckBox *m_oneResult;
     QCheckBox *m_staysOpen;
     QSpinBox *m_texts;

@@ -37,12 +37,14 @@ class IncrementalSearch;
 class CharacterRangeWindow;
 class CustomTexts;
 class CustomTextInserter;
+class DocumentCommands;
 }
 
 // --- Version ------------------------------------------------------------
-// main_window.h 0.2.72
+// main_window.h 0.2.76
 
 // --- Version history ----------------------------------------------------
+// v0.2.76: Comments, inserting, clipboard, On Selection, Paste Special and Read-Only
 // v0.2.72: The list of search results
 // v0.2.71: The same word elsewhere, matching tags and links
 // v0.2.70: Bookmarks and changed lines
@@ -99,6 +101,7 @@ public:
     chrono_text::TextStyler *textStyler() const;
     chrono_text::TextEditing *textEditing() const;
     chrono_text::Finder *finder() const;
+    chrono_text::DocumentCommands *documentCommands() const { return m_documentCommands; }
     chrono_text::TextHighlights *textHighlights() const { return m_highlights; }
     chrono_text::ResultsPanel *resultsPanel() const { return m_results; }
     chrono_text::IncrementalSearch *incrementalSearch() const { return m_incremental; }
@@ -137,6 +140,8 @@ public:
 signals:
     // Settings › Preferences... was chosen.
     void preferencesAsked();
+    // Edit › On Selection › Change Search Engine... was chosen.
+    void searchEngineAsked();
     // Settings › Theme Editor... was chosen.
     void themeEditorAsked();
 
@@ -179,6 +184,7 @@ private:
     chrono_text::TextHighlights *m_highlights = nullptr;
     chrono_text::CustomTexts *m_customTexts = nullptr;
     chrono_text::CustomTextInserter *m_textInserter = nullptr;
+    chrono_text::DocumentCommands *m_documentCommands = nullptr;
     CLocalization m_localization;
     bool m_hasShortTitle = false;
     chrono_text::LanguageSettings m_languageSettings;

@@ -30,9 +30,10 @@ class MainWindow;
 class QSettings;
 
 // --- Version ------------------------------------------------------------
-// preferences.h 0.1.66
+// preferences.h 0.2.76
 
 // --- Version history ----------------------------------------------------
+// v0.2.76: Comments, inserting, clipboard, On Selection, Paste Special and Read-Only
 // v0.1.66: Export and Import of the settings
 // v0.1.60: Opens the Theme Editor
 // v0.0.32: The text of the factory reset warning
@@ -55,6 +56,8 @@ public:
 
     // Opens the Settings window, or brings the open one to the front.
     void open();
+    // Settings › Search, at the search engine.
+    void openSearchEngine();
     // The open Settings window; null when none is.
     CSettingsWindow *window() const;
     // The same for the Theme Editor, which opens at the language of the current tab.

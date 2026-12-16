@@ -25,9 +25,10 @@
 class CLocalization;
 
 // --- Version ------------------------------------------------------------
-// text_words.h 0.1.52
+// text_words.h 0.2.76
 
 // --- Version history ----------------------------------------------------
+// v0.2.76: Comments, inserting, clipboard, On Selection, Paste Special and Read-Only
 // v0.1.52: Initial release
 
 namespace chrono_text {
@@ -57,6 +58,9 @@ struct Values {
     QByteArray path;
 };
 Values valuesFor(const Document &document, const QDateTime &now, const CLocalization &localization);
+
+// Such as "16 December 2026": the names in the language of the program, the order of Settings › Localization.
+QString inWords(const QDate &date, const CLocalization &localization);
 
 struct Filled {
     QByteArray text;

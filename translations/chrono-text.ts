@@ -569,12 +569,12 @@
 <context>
     <name>Documents</name>
     <message>
-        <location filename="../src/documents/document.cpp" line="+113"/>
+        <location filename="../src/documents/document.cpp" line="+114"/>
         <source>new %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/documents/document_tabs.cpp" line="+318"/>
+        <location filename="../src/documents/document_tabs.cpp" line="+319"/>
         <source>Unpin</source>
         <translation type="unfinished"></translation>
     </message>
@@ -610,9 +610,17 @@
     </message>
 </context>
 <context>
+    <name>InsertText</name>
+    <message>
+        <location filename="../src/edit_commands/insert_text.cpp" line="+76"/>
+        <source>Can&apos;t insert this text: the encoding %1 doesn&apos;t have the character &quot;%2&quot;.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>MainWindow</name>
     <message>
-        <location filename="../src/main_window.cpp" line="+692"/>
+        <location filename="../src/main_window.cpp" line="+702"/>
         <source>Line %1 has no number. Nothing was sorted.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -630,7 +638,7 @@
 <context>
     <name>Menu</name>
     <message>
-        <location filename="../src/menus/edit_menu.cpp" line="+18"/>
+        <location filename="../src/menus/edit_menu.cpp" line="+19"/>
         <source>&amp;Edit</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2484,7 +2492,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/documents/languages.cpp" line="+104"/>
+        <location filename="../src/documents/languages.cpp" line="+105"/>
         <location filename="../src/menus/language_menu.cpp" line="+1"/>
         <source>None (Normal Text)</source>
         <translation type="unfinished"></translation>
@@ -3461,7 +3469,7 @@
     </message>
     <message>
         <location line="+0"/>
-        <location filename="../src/settings_pages/typing_page.cpp" line="+56"/>
+        <location filename="../src/settings_pages/typing_page.cpp" line="+57"/>
         <source>Words</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3689,7 +3697,7 @@
     </message>
     <message>
         <location line="+0"/>
-        <location filename="../src/settings_pages/search_page.cpp" line="+45"/>
+        <location filename="../src/settings_pages/search_page.cpp" line="+50"/>
         <location filename="../src/settings_pages/tabs_page.cpp" line="+13"/>
         <source>characters</source>
         <translation type="unfinished"></translation>
@@ -10456,14 +10464,6 @@
     </message>
 </context>
 <context>
-    <name>chrono_text::CustomTextInserter</name>
-    <message>
-        <location filename="../src/custom_texts/custom_text_inserter.cpp" line="+124"/>
-        <source>Can&apos;t insert this text: the encoding %1 doesn&apos;t have the character &quot;%2&quot;.</source>
-        <translation type="unfinished"></translation>
-    </message>
-</context>
-<context>
     <name>chrono_text::DockPanel</name>
     <message>
         <location filename="../src/panels/dock_panel.cpp" line="+86"/>
@@ -10482,9 +10482,48 @@
     </message>
 </context>
 <context>
+    <name>chrono_text::DocumentCommands</name>
+    <message>
+        <location filename="../src/edit_commands/document_commands.cpp" line="+217"/>
+        <source>Open Containing Folder</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Open File</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>&quot;%1&quot; doesn&apos;t exist.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>&quot;%1&quot; can&apos;t be opened.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+11"/>
+        <location line="+2"/>
+        <source>Search on Internet</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="-2"/>
+        <source>The own address of Search on Internet must start with http:// or https://. Change it in Settings, Search.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>The browser can&apos;t be opened.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>chrono_text::EncodingCommands</name>
     <message>
-        <location filename="../src/documents/encoding_commands.cpp" line="+103"/>
+        <location filename="../src/documents/encoding_commands.cpp" line="+104"/>
         <source>You should save the current modification.
 All the saved modifications cannot be undone.
 
@@ -11520,7 +11559,7 @@ Keep this file in editor?</source>
 <context>
     <name>chrono_text::Preferences</name>
     <message>
-        <location filename="../src/preferences.cpp" line="+146"/>
+        <location filename="../src/preferences.cpp" line="+149"/>
         <source>Imported settings</source>
         <translation type="unfinished"></translation>
     </message>
@@ -11547,8 +11586,27 @@ Keep this file in editor?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+166"/>
+        <location line="+179"/>
         <source>Every setting will be deleted, your keyboard shortcuts, custom texts, own keywords and extensions, and your changes to the themes that come with the program included. Your files, unsaved texts and your own themes are kept. A factory reset cannot be undone.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>chrono_text::ReadOnlyCommands</name>
+    <message>
+        <location filename="../src/edit_commands/read_only_commands.cpp" line="+102"/>
+        <location line="+2"/>
+        <source>Read-Only Permission</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="-2"/>
+        <source>The permission of &quot;%1&quot; can&apos;t be changed: %2.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>&quot;%1&quot; still can&apos;t be written. It may be on a drive that is read-only.</source>
         <translation type="unfinished"></translation>
     </message>
 </context>

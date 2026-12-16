@@ -167,7 +167,7 @@ to 4), and the owner's decisions.
    last leaves an empty "new <n>" tab, unless Settings › Window › Tabs says that it leaves the program.
 5. Each tab shows the file name ("&" as it is), a pin button and a close button. With unsaved changes a round dot stands left of the name: #5050FF, 11 pixels across at
    100%, the same on every tab and in light and dark (the owner, 16 December 2026). Without them there is no icon and no empty place for one; the tab gets wider when the dot comes
-   and narrower when it goes. A file that is read-only on disk or can't be reached has an icon; with unsaved changes the dot stands in its place. Settings › Window › Tabs
+   and narrower when it goes. A file that is read-only on disk or in the program, or can't be reached, has an icon; with unsaved changes the dot stands in its place. Settings › Window › Tabs
    has a set of icons instead: a green ring with a check, an orange disc with "!" (which goes before read-only), a grey ring with a slash. Tabs can be dragged to another place. The current tab carries a coloured bar on top and has its own background (dark
    #33363A, light #FFFFFF, where the others are #EFF0F1); the others are
    dimmer. Only the active tab shows its buttons, and a pinned tab always its pin; what doesn't show takes no room, and the name stands in the center
@@ -485,8 +485,8 @@ to 4), and the owner's decisions.
       Copy or cut the whole line when nothing is selected (on): Paste puts such a line above the line of the caret, as a
       line of its own. Keep the selection on a right click (off); off, a right click outside it moves the caret. Drag
       selected text with the mouse (on). Extra characters that count as part of a word (none): signs of ASCII only. Keep control characters out when typing (on): off,
-      Ctrl with a letter that is no command's key types that control character. Grey:
-      Select between two characters, Fold commands, Inserted date and time.
+      Ctrl with a letter that is no command's key types that control character. Inserted date and time: Time before date (on),
+      and the own format (yyyy-MM-dd HH:mm:ss). Grey: Select between two characters, Fold commands.
    2. Indentation. Tabs: indent with a tab (the default) or spaces, the size 1 to 99 (4), and whether Backspace removes a whole
       indent (off). Per language: a list of the languages, in which each uses the general values or its own; Python and YAML
       start with their own 4 spaces, as `langs.xml` gives them. Behind the name of a language with its own values stands what
@@ -501,7 +501,7 @@ to 4), and the owner's decisions.
       Replace stays at the replaced text and doesn't look for the next match (off). Allow searching backward with a regular expression (off).
       How many texts "Find what" and "Replace with" remember, 0 to 30 (10). The same for Filters and Folder.
    2. Find in Files: start in the folder of the current file (off); search the saved file, not the open tab (off); one result per line (on); keep Find open after it (off).
-   3. Grey: Search on Internet.
+   3. Search on Internet, which Edit › On Selection uses: DuckDuckGo, Google (the default), Yahoo!, Stack Overflow, or an own address with $(CURRENT_WORD) for the words; the address is grey without that choice.
 13. Window, between Editing and Files, with the sub-sections Tabs, and Toolbar and menus; Window itself has no page. The rules of
    item 7 hold here too, and a change works at once, also on the open tabs.
    1. Tabs. The active tab: a colored bar on it (on); another color for the other tabs (on); off, all tabs look as the active one.
@@ -694,6 +694,31 @@ to 4), and the owner's decisions.
    next tab stop; Space to TAB for all blanks or those at the start, where a single space behind a word stays.
 6. A save and Replace in Files keep a file's access rules (ACLs) and its other extended attributes, with its owner and group as far as the system allows it. What can't be kept never gives anybody more rights than
    before. A drive that knows none of these: the save goes on.
+
+### The Edit menu: comments, inserting, clipboard and read-only (description 19, version 8)
+
+1. Comment/Uncomment uses the signs of the language of the tab. With a block of columns or several carets, or in a language without any sign, nothing happens. One step for Undo.
+   1. Toggle Single Line Comment: each selected line by itself, or the line of the caret. A line with the sign loses it, with one space behind it; another gets it at its text, with a space. In Fortran (fixed form) and
+      BaanC the sign stands at the start of the line. An empty line stays empty, but not in BaanC. Capitals don't count when a sign goes. Single Line Comment always adds one, Single Line Uncomment removes one.
+      A language with only block signs, such as HTML: each line gets the pair.
+   2. Block Comment puts the signs, with a space, around the selection or the text of the line of the caret; whole lines: the second sign stands at the end of the last one. Block Uncomment takes away the innermost pair
+      around the caret or the selection, or the pair that is selected. A language without block signs does both per line. The selection stays on the same text.
+2. Insert, at each caret, in the place of what is selected: Date Time (short) and (long) as Settings › Localization says, without seconds, the time first or the date first (Settings › Editing › Typing and selecting);
+   (customized) in the own format set there; an empty format puts nothing in. The names of months and days are in the program's language. A character that the encoding doesn't have: nothing comes in, and the bottom line names it.
+3. Copy to Clipboard: the path, the name or the folder of the current file; the names or the paths of all tabs, one on each line. A new tab gives its name, and as its folder the one where Open starts.
+4. On Selection uses the selected text, or the word at the caret (for a path: up to a blank, a quote, a bracket, or one of , ; = and |).
+   1. Open File opens the file here and a folder in the file manager. A path that isn't a full one starts at the folder of the current file; ~ and variables such as $HOME are filled in. Open Containing Folder in File
+      Manager shows the folder, with the file selected when the file manager can do that. What isn't there: a message with the path.
+   2. Search on Internet opens the browser of the desktop with the search engine of Settings › Search. Nothing is sent before the command is chosen. An own address without http:// or https:// gives a message.
+      Change Search Engine... opens Settings at that place.
+   3. Redact Selection: every selected character becomes █, with Shift ●; line endings stay. In an encoding without those signs: # and a full stop. It is a step of its own for Undo.
+5. Paste Special: Paste HTML Content and Paste RTF Content put the source text in, with the line endings of the tab; nothing when the clipboard has none. Copy, Cut and Paste Binary Content keep null characters and every
+   other byte, within the program; another program gets the text.
+6. Read-Only in Chrono Text, for the current tab (with a tick), for all tabs, or cleared for all: no command and no key changes the text then, its encoding or its line endings. The tab shows the read-only icon, as long as
+   it has no unsaved changes. Replace All in All Opened Documents and Replace in Files name the tab as not replaced. Saving works, and Reload from Disk reads the file again. It is kept between starts.
+   In a file that only can't be written on disk, typing and the commands of this section work: it can be saved under another name.
+7. Read-Only Permission, with a tick, takes away the permission to write the file itself, for everyone, or gives it back to those who had it (after a restart: to the owner of the file). Not allowed: a message with the
+   reason. It is grey for a tab without a file.
 
 ### Bookmarks and changed lines (the Search menu; description 17, version 2)
 

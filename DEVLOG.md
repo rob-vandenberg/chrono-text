@@ -389,3 +389,7 @@ Replace in Files. Step 11 is done.
 ## 0.2.75 (16 December 2026)
 
 The Edit menu: Indent, Convert Case, Line Operations and Blank Operations. A save keeps the access rules and the other attributes of a file.
+
+## 0.2.76 (16 December 2026)
+
+The Edit menu: Comment/Uncomment, Insert, Copy to Clipboard, On Selection, Paste Special, Read-Only and Read-Only Permission. The settings for the inserted date and for the search engine work.

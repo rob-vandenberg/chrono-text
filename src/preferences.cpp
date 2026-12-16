@@ -38,6 +38,7 @@
 #include "settings_pages/themes_part.h"
 #include "settings_pages/window_pages.h"
 #include "shared/program_restart/c_program_restart.h"
+#include "shared/sections_window/c_search_field.h"
 #include "shared/sections_window/c_settings_window.h"
 #include "shared/sections_window/pages/c_keyboard_shortcuts_section.h"
 #include "shared/sections_window/pages/c_localization_section.h"
@@ -54,9 +55,10 @@
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// preferences.cpp 0.2.73
+// preferences.cpp 0.2.76
 
 // --- Version history ----------------------------------------------------
+// v0.2.76: Comments, inserting, clipboard, On Selection, Paste Special and Read-Only
 // v0.2.73: Find in Files
 // v0.2.71: The same word elsewhere, matching tags and links
 // v0.2.69: The tick boxes of Incremental Search
@@ -106,6 +108,7 @@ Preferences::Preferences(MainWindow &mainWindow, Appearance &appearance, QSettin
     , m_settings(settings)
 {
     connect(&m_mainWindow, &MainWindow::preferencesAsked, this, &Preferences::open);
+    connect(&m_mainWindow, &MainWindow::searchEngineAsked, this, &Preferences::openSearchEngine);
     connect(&m_mainWindow, &MainWindow::themeEditorAsked, this, &Preferences::openThemeEditor);
     m_mainWindow.installEventFilter(this);
 }
@@ -241,6 +244,19 @@ void Preferences::open()
     m_window->show();
     m_window->raise();
     m_window->activateWindow();
+}
+
+void Preferences::openSearchEngine()
+{
+    open();
+    m_window->searchField()->clear();  // a search there can have hidden the page
+    for (int section = 0; section < m_window->sectionCount(); ++section) {
+        if (auto *page = qobject_cast<SearchPage *>(m_window->section(section))) {
+            m_window->setCurrentSection(section);
+            // Once the page has its place.
+            QMetaObject::invokeMethod(page, &SearchPage::goToSearchEngine, Qt::QueuedConnection);
+        }
+    }
 }
 
 CSettingsWindow *Preferences::window() const

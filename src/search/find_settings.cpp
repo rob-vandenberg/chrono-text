@@ -18,11 +18,13 @@
 #include "search/find_settings.h"
 
 #include <QSettings>
+#include <QStringList>
 
 // --- Version ------------------------------------------------------------
-// find_settings.cpp 0.2.73
+// find_settings.cpp 0.2.76
 
 // --- Version history ----------------------------------------------------
+// v0.2.76: Comments, inserting, clipboard, On Selection, Paste Special and Read-Only
 // v0.2.73: Find in Files
 // v0.2.72: The list of search results
 // v0.1.57: Replacing without a question or without going on, expressions backward, and how much is remembered
@@ -42,6 +44,9 @@ const QString asksKey = QStringLiteral("search/ask-before-replacing-in-all");
 const QString staysKey = QStringLiteral("search/stay-after-replace");
 const QString backwardKey = QStringLiteral("search/expressions-backward");
 const QString oneResultKey = QStringLiteral("search/one-result-per-line");
+const QString engineKey = QStringLiteral("search/internet-engine");
+const QString ownAddressKey = QStringLiteral("search/internet-address");
+const QStringList engineNames{QStringLiteral("duckduckgo"), QStringLiteral("google"), QStringLiteral("yahoo"), QStringLiteral("stackoverflow"), QStringLiteral("own")};
 const QString staysOpenKey = QStringLiteral("search/stay-open-after-find-all");
 const QString rememberedTextsKey = QStringLiteral("search/remembered-texts");
 const QString rememberedReplacementsKey = QStringLiteral("search/remembered-replacements");
@@ -82,6 +87,10 @@ FindSettings keptFindSettings(const QSettings *settings)
     takeBetween(rememberedFoldersKey, find.rememberedFolders, 0, FindSettings::mostRemembered);
     take(currentFolderKey, find.startsInCurrentFolder);
     take(savedFilesKey, find.searchesSavedFiles);
+    const qsizetype engine = engineNames.indexOf(settings->value(engineKey).toString());
+    if (engine >= 0)
+        find.searchEngine = static_cast<FindSettings::SearchEngine>(engine);
+    find.ownSearchAddress = settings->value(ownAddressKey).toString();
     return find;
 }
 
@@ -104,6 +113,8 @@ void keepFindSettings(QSettings &settings, const FindSettings &find)
     settings.setValue(rememberedFoldersKey, find.rememberedFolders);
     settings.setValue(currentFolderKey, find.startsInCurrentFolder);
     settings.setValue(savedFilesKey, find.searchesSavedFiles);
+    settings.setValue(engineKey, engineNames.at(static_cast<qsizetype>(find.searchEngine)));
+    settings.setValue(ownAddressKey, find.ownSearchAddress);
 }
 
 } // namespace chrono_text

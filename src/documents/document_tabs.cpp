@@ -35,9 +35,10 @@
 #include <QVBoxLayout>
 
 // --- Version ------------------------------------------------------------
-// document_tabs.cpp 0.1.67
+// document_tabs.cpp 0.2.76
 
 // --- Version history ----------------------------------------------------
+// v0.2.76: Comments, inserting, clipboard, On Selection, Paste Special and Read-Only
 // v0.1.67: The dot for pending changes; only the active tab has room for its buttons
 // v0.1.57: The other set of state icons
 // v0.1.55: A file that cannot be reached shows as read-only
@@ -63,7 +64,7 @@ QString stateIconName(const Document *document, bool isOther)
     // Pending changes go before all else; in the first set they are the dot, and a saved file has no icon.
     if (document->isUnsaved())
         return isOther ? set + QStringLiteral("unsaved") : QString();
-    if (document->isReadOnlyOnDisk() || document->isUnreachable())
+    if (document->isReadOnly() || document->isReadOnlyOnDisk() || document->isUnreachable())
         return set + QStringLiteral("read-only");
     return isOther ? set + QStringLiteral("saved") : QString();
 }

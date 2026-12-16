@@ -23,7 +23,7 @@
 #include "documents/column_editing.h"
 #include "documents/document.h"
 #include "documents/document_tabs.h"
-#include "documents/encodings.h"
+#include "edit_commands/insert_text.h"
 
 #include <ScintillaEditBase.h>
 #include <Scintilla.h>
@@ -35,39 +35,13 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// custom_text_inserter.cpp 0.1.52
+// custom_text_inserter.cpp 0.2.76
 
 // --- Version history ----------------------------------------------------
+// v0.2.76: Comments, inserting, clipboard, On Selection, Paste Special and Read-Only
 // v0.1.52: Initial release
 
 namespace chrono_text {
-
-namespace {
-
-QByteArray lineEndingOf(const Document &document)
-{
-    switch (document.lineEnding()) {
-    case SC_EOL_CRLF:
-        return "\r\n";
-    case SC_EOL_CR:
-        return "\r";
-    default:
-        return "\n";
-    }
-}
-
-// The first character that the encoding doesn't have.
-QString firstUnknown(const QByteArray &text, const QString &encoding)
-{
-    for (const char32_t character : QString::fromUtf8(text).toStdU32String()) {
-        const QString one = QString::fromUcs4(&character, 1);
-        if (!encodings::canHold(one.toUtf8(), encoding))
-            return one;
-    }
-    return {};
-}
-
-} // namespace
 
 CustomTextInserter::CustomTextInserter(CustomTexts *texts, DocumentTabs *tabs, QAction *listItem, std::function<void(const QString &)> showMessage,
                                        QWidget *window)
@@ -120,9 +94,8 @@ void CustomTextInserter::insert(const QString &id)
         const Scintilla::sptr_t length = area->send(SCI_GETSELECTIONNEND, index) - start;
         const auto *bytes = reinterpret_cast<const char *>(area->send(SCI_GETRANGEPOINTER, static_cast<Scintilla::uptr_t>(start), length));
         text_words::Filled one = text_words::fill(text, values, length > 0 ? QByteArray(bytes, length) : QByteArray());
-        if (!encodings::canHold(one.text, document->encoding())) {
-            m_showMessage(tr("Can't insert this text: the encoding %1 doesn't have the character \"%2\".")
-                              .arg(encodings::shortName(document->encoding()), firstUnknown(one.text, document->encoding())));
+        if (const QString problem = insertProblem(*document, one.text); !problem.isEmpty()) {
+            m_showMessage(problem);
             return;
         }
         filled.push_back(std::move(one.text));

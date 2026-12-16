@@ -32,9 +32,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// document.cpp 0.2.70
+// document.cpp 0.2.76
 
 // --- Version history ----------------------------------------------------
+// v0.2.76: Comments, inserting, clipboard, On Selection, Paste Special and Read-Only
 // v0.2.70: Bookmarks and changed lines
 // v0.1.55: A name from the first line; a file that cannot be reached
 // v0.1.52: mayChange
@@ -153,8 +154,22 @@ void Document::setUnreachable(bool isUnreachable)
     if (isUnreachable == m_isUnreachable)
         return;
     m_isUnreachable = isUnreachable;
-    m_textArea->send(SCI_SETREADONLY, isUnreachable ? 1 : 0);
+    showReadOnly();
     emit stateChanged();
+}
+
+void Document::setReadOnly(bool isReadOnly)
+{
+    if (isReadOnly == m_isReadOnly)
+        return;
+    m_isReadOnly = isReadOnly;
+    showReadOnly();
+    emit stateChanged();
+}
+
+void Document::showReadOnly()
+{
+    m_textArea->send(SCI_SETREADONLY, m_isReadOnly || m_isUnreachable ? 1 : 0);
 }
 
 bool Document::isPinned() const
@@ -214,9 +229,11 @@ void Document::setTextFromFile(const QByteArray &bytes)
     // Read again, the text has them on the same lines as before.
     const std::vector<bookmarks::Line> marked = bookmarks::lines(m_textArea);
     bookmarks::clear(m_textArea);
+    m_textArea->send(SCI_SETREADONLY, 0);  // this is the file itself, and no change of the user
     m_textArea->send(SCI_CLEARALL);
     m_textArea->send(SCI_APPENDTEXT, static_cast<Scintilla::uptr_t>(bytes.size()), reinterpret_cast<Scintilla::sptr_t>(bytes.constData()));
     changed_lines::restart(m_textArea);
+    showReadOnly();
     bookmarks::add(m_textArea, marked);
     m_textArea->send(SCI_GOTOPOS, 0);
     // The first line ending in the file decides what Enter inserts; a file without one keeps the default.

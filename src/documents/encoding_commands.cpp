@@ -27,9 +27,10 @@
 #include <Scintilla.h>
 
 // --- Version ------------------------------------------------------------
-// encoding_commands.cpp 0.0.14
+// encoding_commands.cpp 0.2.76
 
 // --- Version history ----------------------------------------------------
+// v0.2.76: Comments, inserting, clipboard, On Selection, Paste Special and Read-Only
 // v0.0.14: Initial release
 
 namespace chrono_text {
@@ -52,7 +53,7 @@ EncodingCommands::EncodingCommands(FileCommands *files, QObject *parent)
 
 void EncodingCommands::choose(Document *document, const QString &encoding)
 {
-    if (document == nullptr || document->encoding() == encoding)
+    if (document == nullptr || document->isReadOnly() || document->encoding() == encoding)
         return;
     const QString current = document->encoding();
     if (encodings::isCharacterSet(encoding) || encodings::isCharacterSet(current)) {
@@ -67,7 +68,7 @@ void EncodingCommands::choose(Document *document, const QString &encoding)
 
 void EncodingCommands::convertTo(Document *document, const QString &encoding)
 {
-    if (document == nullptr || document->encoding() == encoding)
+    if (document == nullptr || document->isReadOnly() || document->encoding() == encoding)
         return;
     document->setEncoding(encoding);
     document->markUnsaved();

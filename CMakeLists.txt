@@ -1,10 +1,11 @@
 cmake_minimum_required(VERSION 3.16)
-project(chrono-text VERSION 0.2.75 LANGUAGES CXX)
+project(chrono-text VERSION 0.2.76 LANGUAGES CXX)
 
 # --- Version ------------------------------------------------------------
-# CMakeLists.txt 0.2.75
+# CMakeLists.txt 0.2.76
 
 # --- Version history ----------------------------------------------------
+# v0.2.76: Comments, inserting, clipboard, On Selection, Paste Special and Read-Only
 # v0.2.75: The Edit menu: Indent, Convert Case, Line Operations and Blank Operations
 # v0.2.74: Replace in Files
 # v0.2.73: Find in Files
@@ -87,7 +88,7 @@ set(CMAKE_AUTOMOC ON)
 
 option(CHRONO_TEXT_BUILD_TESTS "Build the tests" ON)
 
-find_package(Qt6 REQUIRED COMPONENTS Core Gui Widgets Svg Network Core5Compat LinguistTools)
+find_package(Qt6 REQUIRED COMPONENTS Core Gui Widgets Svg Network DBus Core5Compat LinguistTools)
 if(CHRONO_TEXT_BUILD_TESTS)
     find_package(Qt6 REQUIRED COMPONENTS Test)
 endif()
@@ -240,6 +241,14 @@ add_library(chrono_text_core STATIC
     src/documents/text_file.cpp
     src/documents/file_attributes.cpp
     src/edit_commands/blank_operations.cpp
+    src/edit_commands/comments.cpp
+    src/edit_commands/document_commands.cpp
+    src/edit_commands/insert_text.cpp
+    src/edit_commands/read_only_commands.cpp
+    src/edit_commands/selected_path.cpp
+    src/edit_commands/selected_text.cpp
+    src/file_manager.cpp
+    src/search/internet_search.cpp
     src/edit_commands/edit_commands.cpp
     src/edit_commands/letter_case.cpp
     src/edit_commands/line_block.cpp
@@ -309,7 +318,7 @@ target_include_directories(chrono_text_core PUBLIC src)
 target_include_directories(chrono_text_core SYSTEM PRIVATE third_party/boost-regex/include)
 target_compile_definitions(chrono_text_core PUBLIC CHRONO_TEXT_VERSION="${PROJECT_VERSION}")
 target_compile_options(chrono_text_core PRIVATE -Wall -Wextra -Wpedantic)
-target_link_libraries(chrono_text_core PUBLIC Qt6::Widgets Qt6::Svg Qt6::Network scintilla_qt lexilla PkgConfig::UCHARDET)
+target_link_libraries(chrono_text_core PUBLIC Qt6::Widgets Qt6::Svg Qt6::Network Qt6::DBus scintilla_qt lexilla PkgConfig::UCHARDET)
 # The application icon: its one source is art/chrono-text.svg (G-51)
 # The languages' names and extensions, the reference program's file unchanged (decision 19)
 qt_add_resources(chrono_text_core "languages" PREFIX "/data" BASE data FILES data/langs.xml data/more_langs.xml)
@@ -544,6 +553,12 @@ target_compile_options(test_edit_menu PRIVATE -Wall -Wextra -Wpedantic)
 target_link_libraries(test_edit_menu PRIVATE chrono_text_core Qt6::Test)
 add_test(NAME test_edit_menu COMMAND test_edit_menu)
 set_tests_properties(test_edit_menu PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+
+add_executable(test_document_commands tests/test_document_commands.cpp)
+target_compile_options(test_document_commands PRIVATE -Wall -Wextra -Wpedantic)
+target_link_libraries(test_document_commands PRIVATE chrono_text_core Qt6::Test)
+add_test(NAME test_document_commands COMMAND test_document_commands)
+set_tests_properties(test_document_commands PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
 
 add_executable(test_file_attributes tests/test_file_attributes.cpp)
 target_compile_options(test_file_attributes PRIVATE -Wall -Wextra -Wpedantic)

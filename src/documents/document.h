@@ -26,9 +26,10 @@ class ScintillaEditBase;
 class QWidget;
 
 // --- Version ------------------------------------------------------------
-// document.h 0.2.70
+// document.h 0.2.76
 
 // --- Version history ----------------------------------------------------
+// v0.2.76: Comments, inserting, clipboard, On Selection, Paste Special and Read-Only
 // v0.2.70: Bookmarks and changed lines
 // v0.1.55: A name from the first line; a file that cannot be reached
 // v0.1.52: mayChange
@@ -71,6 +72,10 @@ public:
     // The file of last time could not be read: the tab is empty and read-only until it can.
     bool isUnreachable() const { return m_isUnreachable; }
     void setUnreachable(bool isUnreachable);
+
+    // The user chose that the text can't be changed here; the file itself stays as it is.
+    bool isReadOnly() const { return m_isReadOnly; }
+    void setReadOnly(bool isReadOnly);
 
     bool isPinned() const;
     void setPinned(bool pinned);
@@ -136,6 +141,7 @@ signals:
 
 private:
     void takeFirstLine();
+    void showReadOnly();
 
     ScintillaEditBase *m_textArea;
     QString m_path;
@@ -143,6 +149,7 @@ private:
     bool m_isNamedByFirstLine = false;
     QString m_firstLine;
     bool m_isUnreachable = false;
+    bool m_isReadOnly = false;
     bool m_pinned = false;
     bool m_markedUnsaved = false;
     bool m_knownMissing = false;

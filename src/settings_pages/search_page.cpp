@@ -20,14 +20,19 @@
 #include "search/finder.h"
 
 #include <QCheckBox>
+#include <QScrollArea>
+#include <QLineEdit>
+#include <QAbstractButton>
+#include <QButtonGroup>
 #include <QSettings>
 #include <QSpinBox>
 #include <QVBoxLayout>
 
 // --- Version ------------------------------------------------------------
-// search_page.cpp 0.2.73
+// search_page.cpp 0.2.76
 
 // --- Version history ----------------------------------------------------
+// v0.2.76: Comments, inserting, clipboard, On Selection, Paste Special and Read-Only
 // v0.2.73: Find in Files and how much it remembers
 // v0.2.72: The list of search results
 // v0.1.66: Import and Export
@@ -67,16 +72,29 @@ SearchPage::SearchPage(Finder &finder, QSettings &settings)
     m_oneResult = tick(inFiles, QT_TRANSLATE_NOOP("Settings", "One result per line"));
     m_staysOpen = tick(inFiles, QT_TRANSLATE_NOOP("Settings", "Keep Find open after it"));
     QVBoxLayout *internet = group(QT_TRANSLATE_NOOP("Settings", "Search on Internet"));
-    choice(internet, {"DuckDuckGo", "Google", "Yahoo!", "Stack Overflow", QT_TRANSLATE_NOOP("Settings", "Own address, with $(CURRENT_WORD) for the word")}, 1);
+    m_engine = choice(internet, {"DuckDuckGo", "Google", "Yahoo!", "Stack Overflow", QT_TRANSLATE_NOOP("Settings", "Own address, with $(CURRENT_WORD) for the word")}, 1);
     constexpr int addressWidth = 300;
-    field(internet, QT_TRANSLATE_NOOP("Settings", "Address:"), Place::Indented, addressWidth);
-    comesLater(internet);
+    m_address = field(internet, QT_TRANSLATE_NOOP("Settings", "Address:"), Place::Indented, addressWidth);
+    m_address->setPlaceholderText(QStringLiteral("https://example.com/?q=$(CURRENT_WORD)"));
 
     use(m_saved);
     for (QCheckBox *box : {m_selection, m_word, m_monospaced, m_matches, m_ask, m_stay, m_expressionsBack, m_oneResult, m_staysOpen, m_currentFolder, m_savedFiles})
         connect(box, &QCheckBox::toggled, this, &SearchPage::take);
     for (QSpinBox *box : {m_longest, m_searchIn, m_texts, m_replacements, m_filters, m_folders})
         connect(box, &QSpinBox::valueChanged, this, &SearchPage::take);
+    connect(m_engine, &QButtonGroup::idToggled, this, &SearchPage::take);
+    connect(m_address, &QLineEdit::textChanged, this, &SearchPage::take);
+}
+
+void SearchPage::goToSearchEngine()
+{
+    for (QWidget *above = parentWidget(); above != nullptr; above = above->parentWidget()) {
+        if (auto *scrolling = qobject_cast<QScrollArea *>(above)) {
+            scrolling->ensureWidgetVisible(m_address);
+            break;
+        }
+    }
+    m_engine->checkedButton()->setFocus();
 }
 
 bool SearchPage::hasChanges() const
@@ -131,6 +149,8 @@ void SearchPage::use(const FindSettings &find)
     m_folders->setValue(find.rememberedFolders);
     m_currentFolder->setChecked(find.startsInCurrentFolder);
     m_savedFiles->setChecked(find.searchesSavedFiles);
+    m_engine->button(static_cast<int>(find.searchEngine))->setChecked(true);
+    m_address->setText(find.ownSearchAddress);
     m_isShowing = false;
     take();
 }
@@ -139,10 +159,12 @@ void SearchPage::take()
 {
     if (m_isShowing)
         return;
+    const auto engine = static_cast<FindSettings::SearchEngine>(m_engine->checkedId());
+    setUsable(m_address, engine == FindSettings::SearchEngine::OwnAddress);
     m_finder.setSettings({m_selection->isChecked(), m_word->isChecked(), m_longest->value(), m_searchIn->value(), m_monospaced->isChecked(),
                           m_matches->isChecked(), m_ask->isChecked(), m_stay->isChecked(), m_expressionsBack->isChecked(), m_oneResult->isChecked(),
                           m_staysOpen->isChecked(), m_texts->value(), m_replacements->value(), m_filters->value(), m_folders->value(),
-                          m_currentFolder->isChecked(), m_savedFiles->isChecked()});
+                          m_currentFolder->isChecked(), m_savedFiles->isChecked(), engine, m_address->text()});
     emit changed();
 }
 

@@ -55,9 +55,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_find_window.cpp 0.2.73
+// test_find_window.cpp 0.2.76
 
 // --- Version history ----------------------------------------------------
+// v0.2.76: Search on Internet works
 // v0.2.73: Find in Files
 // v0.2.72: The list of search results
 // v0.1.60: The page Edit theme is gone
@@ -714,13 +715,13 @@ void TestFindWindow::theSettingsAreKeptDiscardedAndRestored()
     QCOMPARE(page()->longestBox()->value(), 50);
     page()->restoreDefaults();
     QVERIFY(m_window->finder()->settings() == FindSettings());
-    // Search on Internet is grey.
+    // Nothing is grey.
     for (int group = 1; group <= 2; ++group)
         QVERIFY(!page()->groupHeading(group)->parentWidget()->isHidden());
     int grey = 0;
     for (const QAbstractButton *each : page()->findChildren<QAbstractButton *>())
         grey += each->isEnabled() ? 0 : 1;
-    QCOMPARE(grey, 5);
+    QCOMPARE(grey, 0);
     m_settings->setValue("search/longest-start", 0);
     m_settings->setValue("search/opacity", 3);
     m_settings->sync();

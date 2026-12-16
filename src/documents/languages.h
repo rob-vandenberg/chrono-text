@@ -26,9 +26,10 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// languages.h 0.1.65
+// languages.h 0.2.76
 
 // --- Version history ----------------------------------------------------
+// v0.2.76: Comments, inserting, clipboard, On Selection, Paste Special and Read-Only
 // v0.1.65: Markdown, Dart, Zig and F#
 // v0.1.64: The name of a language as the program shows it
 // v0.1.63: The user's own keywords and extensions
@@ -60,6 +61,13 @@ QString shownName(const QString &name);
 // The status bar's long name, translated; Normal Text's for an unknown key.
 QString longName(const QString &name);
 
+// What makes a comment of the text behind it or between the two; empty where the language has none.
+struct CommentSigns {
+    QString line;
+    QString start;
+    QString end;
+};
+
 // A language and its extensions, in the order of langs.xml.
 struct Extensions {
     QString name;
@@ -68,12 +76,15 @@ struct Extensions {
     std::map<QString, QString> keywords;
     // The attribute tabSettings: the size of an indent, plus 128 when it is made of spaces; none when it has none.
     std::optional<int> tabSettings = std::nullopt;
+    CommentSigns comments = {};
 };
 // The languages of langs.xml: the user's own copy in the settings folder when it has any, else the shipped one. Those of
 // more_langs.xml that it doesn't have come after them.
 const std::vector<Extensions> &extensionsFromFile();
 // The languages of one langs.xml file; empty when it cannot be read.
 std::vector<Extensions> readExtensions(const QString &file);
+
+CommentSigns commentsOf(const QString &language);
 
 // The words of one keyword list of a language in langs.xml; empty when it has none.
 QString keywords(const QString &language, const QString &list);

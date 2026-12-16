@@ -1,9 +1,10 @@
 #include "menus.h"
 
 // --- Version ------------------------------------------------------------
-// edit_menu.cpp 0.2.75
+// edit_menu.cpp 0.2.76
 
 // --- Version history ----------------------------------------------------
+// v0.2.76: Comments, inserting, clipboard, On Selection, Paste Special and Read-Only
 // v0.2.75: The Edit menu: Indent, Convert Case, Line Operations and Blank Operations
 // v0.1.52: Custom Text...
 // v0.0.31: Undo and Redo have their second key here
@@ -28,18 +29,18 @@ const MenuDefinition &editMenu()
         {0, QT_TRANSLATE_NOOP("Menu", "Begin/End Select in Column Mode"), "Alt+Shift+B", Command::BeginEndSelectColumn},
         {0, menuSeparator},
         {0, QT_TRANSLATE_NOOP("Menu", "Insert")},
-        {1, QT_TRANSLATE_NOOP("Menu", "Date Time (short)")},
-        {1, QT_TRANSLATE_NOOP("Menu", "Date Time (long)")},
-        {1, QT_TRANSLATE_NOOP("Menu", "Date Time (customized)")},
+        {1, QT_TRANSLATE_NOOP("Menu", "Date Time (short)"), "", Command::InsertShortDate},
+        {1, QT_TRANSLATE_NOOP("Menu", "Date Time (long)"), "", Command::InsertLongDate},
+        {1, QT_TRANSLATE_NOOP("Menu", "Date Time (customized)"), "", Command::InsertOwnDate},
         {1, menuSeparator},
         {1, QT_TRANSLATE_NOOP("Menu", "Custom Text..."), "", Command::CustomText},  // the texts themselves come behind it
         {0, QT_TRANSLATE_NOOP("Menu", "Cop&y to Clipboard")},
-        {1, QT_TRANSLATE_NOOP("Menu", "Copy Current Full File path")},
-        {1, QT_TRANSLATE_NOOP("Menu", "Copy Current Filename")},
-        {1, QT_TRANSLATE_NOOP("Menu", "Copy Current Dir. Path")},
+        {1, QT_TRANSLATE_NOOP("Menu", "Copy Current Full File path"), "", Command::CopyFilePath},
+        {1, QT_TRANSLATE_NOOP("Menu", "Copy Current Filename"), "", Command::CopyFileName},
+        {1, QT_TRANSLATE_NOOP("Menu", "Copy Current Dir. Path"), "", Command::CopyFolder},
         {1, menuSeparator},
-        {1, QT_TRANSLATE_NOOP("Menu", "Copy All Filenames")},
-        {1, QT_TRANSLATE_NOOP("Menu", "Copy All File Paths")},
+        {1, QT_TRANSLATE_NOOP("Menu", "Copy All Filenames"), "", Command::CopyAllFileNames},
+        {1, QT_TRANSLATE_NOOP("Menu", "Copy All File Paths"), "", Command::CopyAllFilePaths},
         {0, QT_TRANSLATE_NOOP("Menu", "&Indent")},
         {1, QT_TRANSLATE_NOOP("Menu", "Increase Line Indent"), "", Command::IncreaseLineIndent},
         {1, QT_TRANSLATE_NOOP("Menu", "Decrease Line Indent"), "", Command::DecreaseLineIndent},
@@ -83,11 +84,11 @@ const MenuDefinition &editMenu()
         {1, QT_TRANSLATE_NOOP("Menu", "Sort Lines As Decimals (Dot) Descending"), "", Command::SortDecimalDotDescending},
         {1, QT_TRANSLATE_NOOP("Menu", "Sort Lines By Length Descending"), "", Command::SortLengthDescending},
         {0, QT_TRANSLATE_NOOP("Menu", "Co&mment/Uncomment")},
-        {1, QT_TRANSLATE_NOOP("Menu", "Toggle Single Line Comment"), "Ctrl+Q"},
-        {1, QT_TRANSLATE_NOOP("Menu", "Single Line Comment"), "Ctrl+K"},
-        {1, QT_TRANSLATE_NOOP("Menu", "Single Line Uncomment"), "Ctrl+Shift+K"},
-        {1, QT_TRANSLATE_NOOP("Menu", "Block Comment"), "Ctrl+Shift+Q"},
-        {1, QT_TRANSLATE_NOOP("Menu", "Block Uncomment")},
+        {1, QT_TRANSLATE_NOOP("Menu", "Toggle Single Line Comment"), "Ctrl+Q", Command::ToggleLineComment},
+        {1, QT_TRANSLATE_NOOP("Menu", "Single Line Comment"), "Ctrl+K", Command::AddLineComment},
+        {1, QT_TRANSLATE_NOOP("Menu", "Single Line Uncomment"), "Ctrl+Shift+K", Command::RemoveLineComment},
+        {1, QT_TRANSLATE_NOOP("Menu", "Block Comment"), "Ctrl+Shift+Q", Command::AddBlockComment},
+        {1, QT_TRANSLATE_NOOP("Menu", "Block Uncomment"), "", Command::RemoveBlockComment},
         {0, QT_TRANSLATE_NOOP("Menu", "&Auto-Completion")},
         {1, QT_TRANSLATE_NOOP("Menu", "Function Completion"), "Ctrl+Space"},
         {1, QT_TRANSLATE_NOOP("Menu", "Word Completion"), "Ctrl+Return"},
@@ -110,20 +111,20 @@ const MenuDefinition &editMenu()
         {1, QT_TRANSLATE_NOOP("Menu", "Space to TAB (All)"), "", Command::SpacesToTabs},
         {1, QT_TRANSLATE_NOOP("Menu", "Space to TAB (Leading)"), "", Command::LeadingSpacesToTabs},
         {0, QT_TRANSLATE_NOOP("Menu", "&Paste Special")},
-        {1, QT_TRANSLATE_NOOP("Menu", "Paste HTML Content")},
-        {1, QT_TRANSLATE_NOOP("Menu", "Paste RTF Content")},
+        {1, QT_TRANSLATE_NOOP("Menu", "Paste HTML Content"), "", Command::PasteHtml},
+        {1, QT_TRANSLATE_NOOP("Menu", "Paste RTF Content"), "", Command::PasteRtf},
         {1, menuSeparator},
-        {1, QT_TRANSLATE_NOOP("Menu", "Copy Binary Content")},
-        {1, QT_TRANSLATE_NOOP("Menu", "Cut Binary Content")},
-        {1, QT_TRANSLATE_NOOP("Menu", "Paste Binary Content")},
+        {1, QT_TRANSLATE_NOOP("Menu", "Copy Binary Content"), "", Command::CopyBinary},
+        {1, QT_TRANSLATE_NOOP("Menu", "Cut Binary Content"), "", Command::CutBinary},
+        {1, QT_TRANSLATE_NOOP("Menu", "Paste Binary Content"), "", Command::PasteBinary},
         {0, QT_TRANSLATE_NOOP("Menu", "&On Selection")},
-        {1, QT_TRANSLATE_NOOP("Menu", "Open File")},
-        {1, QT_TRANSLATE_NOOP("Menu", "Open Containing Folder in File Manager")},
+        {1, QT_TRANSLATE_NOOP("Menu", "Open File"), "", Command::OpenSelectedFile},
+        {1, QT_TRANSLATE_NOOP("Menu", "Open Containing Folder in File Manager"), "", Command::OpenSelectedFolder},
         {1, menuSeparator},
-        {1, QT_TRANSLATE_NOOP("Menu", "&Redact Selection █ (Shift: ●)")},
+        {1, QT_TRANSLATE_NOOP("Menu", "&Redact Selection █ (Shift: ●)"), "", Command::RedactSelection},
         {1, menuSeparator},
-        {1, QT_TRANSLATE_NOOP("Menu", "Search on Internet")},
-        {1, QT_TRANSLATE_NOOP("Menu", "Change Search Engine...")},
+        {1, QT_TRANSLATE_NOOP("Menu", "Search on Internet"), "", Command::SearchOnInternet},
+        {1, QT_TRANSLATE_NOOP("Menu", "Change Search Engine..."), "", Command::ChangeSearchEngine},
         {0, menuSeparator},
         {0, QT_TRANSLATE_NOOP("Menu", "Multi-select All")},
         {1, QT_TRANSLATE_NOOP("Menu", "Ignore Case && Whole Word")},
@@ -144,10 +145,10 @@ const MenuDefinition &editMenu()
         {0, QT_TRANSLATE_NOOP("Menu", "Clipboard &History")},
         {0, menuSeparator},
         {0, QT_TRANSLATE_NOOP("Menu", "Read-&Only in Chrono Text")},
-        {1, QT_TRANSLATE_NOOP("Menu", "Read-Only on Current Document")},
-        {1, QT_TRANSLATE_NOOP("Menu", "Read-Only for All Documents")},
-        {1, QT_TRANSLATE_NOOP("Menu", "Clear Read-Only for All Documents")},
-        {0, QT_TRANSLATE_NOOP("Menu", "Read-Only Permission")},
+        {1, QT_TRANSLATE_NOOP("Menu", "Read-Only on Current Document"), "", Command::ReadOnlyCurrent},
+        {1, QT_TRANSLATE_NOOP("Menu", "Read-Only for All Documents"), "", Command::ReadOnlyAll},
+        {1, QT_TRANSLATE_NOOP("Menu", "Clear Read-Only for All Documents"), "", Command::ClearReadOnlyAll},
+        {0, QT_TRANSLATE_NOOP("Menu", "Read-Only Permission"), "", Command::ReadOnlyPermission},
     }};
     return menu;
 }

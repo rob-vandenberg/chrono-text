@@ -25,9 +25,10 @@ class QSettings;
 
 
 // --- Version ------------------------------------------------------------
-// editing_rules.h 0.1.57
+// editing_rules.h 0.2.76
 
 // --- Version history ----------------------------------------------------
+// v0.2.76: Comments, inserting, clipboard, On Selection, Paste Special and Read-Only
 // v0.1.57: Control characters
 // v0.1.43: Initial release
 
@@ -47,6 +48,8 @@ struct TypingRules {
     bool dragsSelection = true;
     QString extraWordCharacters;
     bool keepsControlCharactersOut = true;  // when typing Ctrl and a letter
+    bool insertsTimeFirst = true;           // Edit › Insert: the time before the date
+    QString dateFormat = QStringLiteral("yyyy-MM-dd HH:mm:ss");  // of Date Time (customized)
     bool operator==(const TypingRules &) const = default;
 };
 

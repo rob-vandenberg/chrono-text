@@ -17,12 +17,15 @@
 
 #pragma once
 
+#include <QString>
+
 class QSettings;
 
 // --- Version ------------------------------------------------------------
-// find_settings.h 0.2.73
+// find_settings.h 0.2.76
 
 // --- Version history ----------------------------------------------------
+// v0.2.76: Comments, inserting, clipboard, On Selection, Paste Special and Read-Only
 // v0.2.73: Find in Files
 // v0.2.72: The list of search results
 // v0.1.57: Replacing without a question or without going on, expressions backward, and how much is remembered
@@ -53,6 +56,10 @@ struct FindSettings {
     int rememberedFolders = 10;
     bool startsInCurrentFolder = false;  // Find in Files: that of the current file, instead of the last one
     bool searchesSavedFiles = false;     // never the unsaved text of a tab
+    // Edit › On Selection › Search on Internet, in the order of the page.
+    enum class SearchEngine { DuckDuckGo, Google, Yahoo, StackOverflow, OwnAddress };
+    SearchEngine searchEngine = SearchEngine::Google;
+    QString ownSearchAddress;  // with $(CURRENT_WORD) for the words
     bool operator==(const FindSettings &) const = default;
 };
 
