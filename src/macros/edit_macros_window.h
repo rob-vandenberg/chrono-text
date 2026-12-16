@@ -26,9 +26,10 @@ class QPushButton;
 class QSettings;
 
 // --- Version ------------------------------------------------------------
-// edit_macros_window.h 0.2.109
+// edit_macros_window.h 0.2.110
 
 // --- Version history ----------------------------------------------------
+// v0.2.110: The keys stand in the list; a sentence above the buttons
 // v0.2.109: A window with sections; the last recording can be changed
 // v0.2.108: Initial release
 
@@ -36,7 +37,8 @@ namespace chrono_text {
 
 class MacroPage;
 
-// The window of Macro > Edit Macros...: each macro is a section, the last recording first, and the macros of a submenu stand under its name. OK
+// The window of Macro > Edit Macros...: each macro is a section, the last recording first, and the macros of a submenu stand under its name. The list shows
+// the key of each, with the buttons that change it. OK
 // and Apply put the changes in use and keep them.
 class EditMacrosWindow : public CSectionsWindow
 {
@@ -48,7 +50,6 @@ public:
     QPushButton *okButton() const;
     QPushButton *applyButton() const;
     QPushButton *cancelButton() const;
-    QPushButton *deleteButton() const { return m_delete; }
     // The open page; null when there is none.
     MacroPage *currentPage() const;
 
@@ -71,6 +72,12 @@ private:
     void queueTakeOver();
     void takeOver();
     void removeMacro();
+    // What stands at the right of a macro in the list.
+    CRowEnd endOf(int section);
+    // The key of a macro, or of Playback for the last recording, as it is written in the list; empty without one.
+    QString keyOf(const QString &id) const;
+    void askKey(const QString &id);
+    void removeKey(const QString &id);
     void apply();
     void check();
     QString problem() const;
@@ -79,7 +86,6 @@ private:
     KeyboardCommands &m_commands;
     EditedMacros m_edited;
     StepNames m_names;
-    QPushButton *m_delete;
     CSettingsButtons *m_buttons;
     bool m_isTakeOverQueued = false;
     bool m_asksOnClose = true;

@@ -18,6 +18,7 @@
 #pragma once
 
 #include "shared/sections_window/c_page_search.h"
+#include "shared/sections_window/c_row_ends.h"
 #include "shared/sections_window/c_section_keys.h"
 
 #include <QSize>
@@ -38,9 +39,10 @@ class QSettings;
 class QStackedWidget;
 
 // --- Version ------------------------------------------------------------
-// c_sections_window.h 0.2.109
+// c_sections_window.h 0.2.110
 
 // --- Version history ----------------------------------------------------
+// v0.2.110: A text and buttons at the right of the rows of the list; a sentence above the buttons
 // v0.2.109: A section can be taken away
 // v0.2.103: Shortcuts of two keys in a row
 // v0.2.102: The search field and the list are one: the list never takes the keyboard
@@ -102,6 +104,18 @@ public:
     void setKeys(const CSectionKeys::Keys &keys, const QList<CKeyPairs::Pair> &others = {});
     CKeyPairs *keyPairs() const;  // null without setKeys()
 
+    // Puts a text and buttons at the right of each row of the list, as `make` gives them. The list gets `share` percent of the room for the list and
+    // the page, and is no longer as wide as its longest name. A button opens its section first; the Tab key goes to those of the open section.
+    void setRowEnds(const CRowEnds::Make &make, int share);
+    // Shows the ends again: something in them changed.
+    void refreshRowEnds();
+    CRowEnds *rowEnds() const { return m_ends; }  // null without setRowEnds()
+
+    // A sentence in the room above the buttons, under the page; `hint` tells more. Nothing moves for it, and one that is too long ends in dots.
+    void setMessage(const QString &text, const QString &hint = {});
+    const QString &message() const { return m_message; }
+    QLabel *messageLine() const { return m_messageLine; }  // null before setMessage()
+
     // A row above the page, right of the search field and level with it, for what holds for every section. It stays when the page scrolls.
     QBoxLayout *abovePage();
     // The column that holds the page, as its last part. What is put before it stays too when the page scrolls.
@@ -158,6 +172,9 @@ private:
     void showMarks(bool scrollToFirst);
     void showList();
     void fitList();
+    // Once for every change of the list at the same moment.
+    void queueRowButtons();
+    void showMessage();
     // The width of the scroll bar of the list, when all sections together are higher than it.
     int scrollBarWidth() const;
     int rowOf(int section) const;
@@ -184,6 +201,11 @@ private:
     bool m_isSearchQueued = false;
     std::vector<Section> m_sections;
     int m_current = -1;
+    CRowEnds *m_ends = nullptr;
+    bool m_areButtonsQueued = false;
+    QString m_message;
+    QString m_messageHint;
+    QLabel *m_messageLine = nullptr;
     QSize m_smallest;
     QSizeF m_sizeAtFull;  // the window's size at 100%, as the user left it
     QSize m_shownSize;    // the size the last change of scale gave

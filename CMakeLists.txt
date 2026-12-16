@@ -1,10 +1,11 @@
 cmake_minimum_required(VERSION 3.16)
-project(chrono-text VERSION 0.2.109 LANGUAGES CXX)
+project(chrono-text VERSION 0.2.110 LANGUAGES CXX)
 
 # --- Version ------------------------------------------------------------
-# CMakeLists.txt 0.2.109
+# CMakeLists.txt 0.2.110
 
 # --- Version history ----------------------------------------------------
+# v0.2.110: The ends of the rows of a list of sections
 # v0.2.109: The texts of replace steps
 # v0.2.108: Edit Macros, test_edit_macros
 # v0.2.107: Macros: searches, many runs and the import, test_macro_runs
@@ -288,6 +289,7 @@ add_library(chrono_text_core STATIC
     src/shared/sections_window/c_settings_file.cpp
     src/shared/sections_window/c_settings_window.cpp
     src/shared/sections_window/c_window_look.cpp
+    src/shared/sections_window/c_row_ends.cpp
     src/shared/sections_window/c_search_field.cpp
     src/shared/sections_window/c_page_search.cpp
     src/shared/sections_window/c_key_pairs.cpp

@@ -525,3 +525,7 @@ Macro › Edit Macros... opens a window with the saved macros: the name, the key
 ## 0.2.109 (16 December 2026)
 
 Edit Macros is a window with sections, as Keyboard Shortcuts is, with a search field. The last recording stands first in it and can be changed too. The texts of searches and replacements in a macro can be changed. While a macro runs longer than a second, the status bar says so. Restore Defaults in Keyboard Shortcuts works on all pages at once. The ready-made shortcuts of another editor leave F1 with Help › About. Deleting a step in Edit Macros no longer reads a step that is gone.
+
+## 0.2.110 (16 December 2026)
+
+The list in Edit Macros is wide and shows the key of each macro, with the buttons × and +. The page has only the name, the steps and their buttons, with Delete Macro beside the name. A macro has one key: a new one takes the place of the old one, and a macro with more keys keeps the first. The search finds keys too. A sentence about a wrong name or expression stands between the steps and the buttons, where nothing moves for it.

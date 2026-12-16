@@ -37,9 +37,10 @@
 #include <tuple>
 
 // --- Version ------------------------------------------------------------
-// keyboard_commands.cpp 0.2.109
+// keyboard_commands.cpp 0.2.110
 
 // --- Version history ----------------------------------------------------
+// v0.2.110: A macro has one key
 // v0.2.109: Restore Defaults for all shortcuts at once
 // v0.2.108: Takes the changes of the window Edit Macros
 // v0.2.106: The macros; says which command was used; runs a command
@@ -333,7 +334,7 @@ void KeyboardCommands::setKeys(const Keys &keys)
 {
     for (auto each = keys.cbegin(); each != keys.cend(); ++each) {
         if (const auto found = m_byId.constFind(each.key()); found != m_byId.cend())
-            m_entries[found.value()].keys = each.value();
+            m_entries[found.value()].keys = hasOneKey(each.key()) ? each.value().first(std::min<qsizetype>(each.value().size(), 1)) : each.value();
     }
     apply();
 }
@@ -607,6 +608,8 @@ void KeyboardCommands::takeKeys(const QSettings &settings)
         for (const QKeySequence &key : fromText(settings.value(settingsKey(entry.id)).toString())) {
             if (isTaken(entry, key) || isReserved(entry, key))
                 continue;
+            if (hasOneKey(entry.id) && !entry.keys.isEmpty())
+                break;  // the first one stays
             entry.keys.append(key);
             if (entry.isInMainWindow)
                 takenInMainWindow.append(key);

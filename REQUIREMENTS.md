@@ -1157,8 +1157,11 @@ The user's own texts, each put in by a key, the menu or a list (roadmap step 4; 
    recorded, never keys, so a macro still works after a change of the shortcuts. A click or a drag with the mouse is recorded as the place or the selection it leaves. Not recorded: opening a
    file, settings, and everything that opens a window, except the searches of 7. A saved macro that is run while recording is recorded as its own steps.
 4. Playback is one step for Undo, in each file that the macro changes. A macro that has Undo or Redo in it isn't one step. A place behind the end of the text is the end.
-5. Save Current Recorded Macro... opens the window "Save Macro" with the name and the keys. OK is grey without a name, for a name that another macro has and for "Current recorded macro", which a sentence says.
+5. Save Current Recorded Macro... opens the window "Save Macro" with the name and the key. OK is grey without a name, for a name that another macro has and for "Current recorded macro", which a sentence says.
 6. Saved macros have no page in Keyboard Shortcuts, but their keys count there: a key that a macro has is named with the macro. Delete All Settings deletes them.
+   1. A macro has one key at most. + asks for a key, which takes the place of the one it has; × takes the key away and is grey without one.
+   2. A macro that has more keys, in the settings or in a file that is imported, keeps the first. A macro that has a key keeps it when a file only adds, and the message says so. Custom texts and commands can have
+      several keys.
 7. Searches are recorded with their text and every choice of the Find window: Find Next and Find Previous (by menu, key or window), Count, Find All, Replace, Replace All, those in all tabs and in files, and
    Mark. A macro searches with its own text: the texts, choices and history of the Find window stay as they are. The next step waits until a search is ready. A question, such as that of Replace in Files, is
    asked once for all runs; after No or Cancel that step is left out and the macro goes on. Select and Find, and Find (Volatile), are recorded as commands, so they take the word at the caret each time.
@@ -1166,14 +1169,14 @@ The user's own texts, each put in by a key, the menu or a list (roadmap step 4; 
    without a macro and while recording. All runs together are one step for Undo in each file.
    1. Until the end stops when the caret is on the last line (going up: the first one) as a run begins or on the empty line after it, when a run stays on its line and no line went away, when it turns
       round, and when another file is in front.
-9. Edit Macros... opens a window like Keyboard Shortcuts: each macro is a section, with its name, its keys and its steps. "Current recorded macro" stands first, then the saved ones in the order of the menu, those
-   of a submenu under its name. The search field finds names of macros and texts of steps. It is grey while recording, and without a recording and a saved macro. The main window stays usable; a recording or macro
+9. Edit Macros... opens a window like Keyboard Shortcuts: each macro is a section. The list at the left, about 45% of the window, shows its name, its key and the buttons × and +; the page at the right has its name and its steps. "Current recorded macro" stands first, then the saved ones in the order of the menu, those
+   of a submenu under its name. The recording has the key of Playback there, in grey and without buttons. The search field finds names of macros, texts of steps and keys as the list shows them. A name without room ends in dots and has the whole name in its hint. It is grey while recording, and without a recording and a saved macro. The main window stays usable; a recording or macro
    made meanwhile comes in the list. Edit Macros and Keyboard Shortcuts are never open together: the open one closes first, with its question about changes.
    1. Each step is said in plain words, such as: Type “- ”, New line, File › Save, Find the next “cat”. Change Text (or a double click, or F2) changes a typed text, or the text of a search, in its line; for a
       replacement it opens a small window with "Find what:" and "Replace with:". The text to find can't be empty, and a wrong expression is told as in the Find window. Move Up, Move Down and Delete Step
-      work on the chosen step. The last step of a macro can't be deleted, only the macro.
+      work on the chosen step. The last step of a macro can't be deleted, only the macro, with Delete Macro beside its name.
    2. OK and Apply put everything in use and keep it; Cancel brings back everything since the last Apply, deleted macros too. They are grey while a macro has no name, two have the same one, one is named
-      "Current recorded macro" or an expression is wrong, which a sentence says.
+      "Current recorded macro" or an expression is wrong, which a sentence says, in the room between the steps and the buttons. Nothing moves for it, and the list and the steps always end on the same line.
    3. A key that another command has is asked about as in Keyboard Shortcuts. The key of a deleted macro is free at once.
    4. The steps of the recording can be changed, and it can be deleted; its name and its keys, those of Playback, are grey. What is changed is played from then on, also after a new start. The window opens with it
       when the last recording wasn't saved. The next recording replaces it. An exported file holds the saved macros only.

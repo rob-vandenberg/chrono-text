@@ -21,9 +21,10 @@
 
 #include <algorithm>
 // --- Version ------------------------------------------------------------
-// edited_macros.cpp 0.2.109
+// edited_macros.cpp 0.2.110
 
 // --- Version history ----------------------------------------------------
+// v0.2.110: A macro has one key
 // v0.2.109: Finds a wrong regular expression, and holds the last recording
 // v0.2.108: Initial release
 
@@ -123,6 +124,16 @@ bool EditedMacros::takeOver()
             for (const QKeySequence &taken : m_commands.keys(other.id))
                 keys.removeIf([this, &taken](const QKeySequence &key) { return isInTheWay(key, taken); });
         }
+        // The one key of a macro that is gone so: the key that it was to replace stays, unless another got that one here.
+        if (hasOneKey(each.key()) && keys.isEmpty() && !each.value().isEmpty()) {
+            keys = m_commands.keys(each.key());
+            for (auto given = changed.cbegin(); given != changed.cend(); ++given) {
+                if (given.key() == each.key() || mayShareKey(given.key(), each.key()))
+                    continue;
+                for (const QKeySequence &taken : given.value())
+                    keys.removeIf([this, &taken](const QKeySequence &key) { return isInTheWay(key, taken); });
+            }
+        }
         const bool isThere = std::any_of(others.cbegin(), others.cend(), [&each](const Action &action) { return action.id == each.key(); });
         if (!isThere || keys == m_commands.keys(each.key()))
             m_keys.remove(each.key());
@@ -221,6 +232,11 @@ QString EditedMacros::messageTitle() const
 bool EditedMacros::isSameKey(const QKeySequence &a, const QKeySequence &b) const
 {
     return m_commands.isSameKey(a, b);
+}
+
+bool EditedMacros::hasOneKey(const QString &id) const
+{
+    return m_commands.hasOneKey(id);
 }
 
 bool EditedMacros::mayShareKey(const QString &a, const QString &b) const

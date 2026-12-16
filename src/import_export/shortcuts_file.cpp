@@ -35,9 +35,10 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// shortcuts_file.cpp 0.2.107
+// shortcuts_file.cpp 0.2.110
 
 // --- Version history ----------------------------------------------------
+// v0.2.110: A macro has one key
 // v0.2.107: How macros are added stands in merged_macros
 // v0.2.106: The part "Macros"
 // v0.2.105: An import adds to the shortcuts in use
@@ -273,6 +274,8 @@ CImportedSettings values(const Content &content, const KeyboardCommands &command
         // A key that can't be read.
         if (changes.back().fresh.size() < keys.split(QLatin1Char(' '), Qt::SkipEmptyParts).size())
             ++imported.skipped;
+        if (KeyboardCommands::isMacro(id) && changes.back().fresh.size() > 1)
+            changes.back().fresh.resize(1);  // the first one stays
     }
     const merged_keys::Result merged = choices.overwrites ? merged_keys::overwriting(commands, base, changes, names) : merged_keys::adding(commands, base, changes, names);
     for (auto each = merged.keys.cbegin(); each != merged.keys.cend(); ++each)

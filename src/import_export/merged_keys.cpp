@@ -27,9 +27,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// merged_keys.cpp 0.2.105
+// merged_keys.cpp 0.2.110
 
 // --- Version history ----------------------------------------------------
+// v0.2.110: A macro that has a key keeps it when a file only adds
 // v0.2.105: Initial release
 
 namespace chrono_text {
@@ -168,6 +169,8 @@ Result adding(const KeyboardCommands &commands, const CShortcutProgram::Keys &ba
         for (const QKeySequence &key : change.fresh) {
             if (std::any_of(own.cbegin(), own.cend(), [&](const QKeySequence &each) { return rules.isSameKey(each, key); })) {
                 hasSome = true;
+            } else if (commands.hasOneKey(change.id) && !own.isEmpty()) {
+                result.left.append(line(names, change.id, text(QT_TRANSLATE_NOOP("Import", "it has the key %1 already")).arg(CKeyQuestion::text(own.constFirst()))));
             } else if (rules.isReserved(change.id, key)) {
                 result.left.append(reservedLine(names, change.id, key));
             } else if (const QString owner = rules.ownerOf(result.keys, change.id, key); !owner.isEmpty()) {

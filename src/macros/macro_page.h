@@ -19,23 +19,23 @@
 
 #include <QWidget>
 
-class QLabel;
 class QLineEdit;
+class QPushButton;
 
 // --- Version ------------------------------------------------------------
-// macro_page.h 0.2.109
+// macro_page.h 0.2.110
 
 // --- Version history ----------------------------------------------------
+// v0.2.110: Only the name, the steps and their buttons; Delete Macro beside the name
 // v0.2.109: Initial release
 
 namespace chrono_text {
 
 class EditedMacros;
-class KeyRows;
 class KeyboardCommands;
 class StepList;
 
-// The page of one macro in Edit Macros: its name, its keys and its steps. The last recording has a fixed name, and the keys of Playback.
+// The page of one macro in Edit Macros: its name and its steps. The last recording has a fixed name.
 class MacroPage : public QWidget
 {
     Q_OBJECT
@@ -44,23 +44,19 @@ public:
     MacroPage(EditedMacros &edited, const KeyboardCommands &commands, const QString &id, QWidget *parent = nullptr);
 
     const QString &id() const { return m_id; }
-    // Shows the keys again: another page can have taken one.
-    void showKeys();
-    // What is wrong in one of the macros, with more about it in the hint; empty when all is well.
-    void tell(const QString &problem, const QString &hint);
+    QPushButton *deleteButton() const { return m_delete; }
 
 signals:
     void renamed(const QString &name);
-    void keysChanged();
     void stepsChanged();
+    void deleteAsked();
 
 private:
     EditedMacros &m_edited;
     QString m_id;
     QLineEdit *m_name;
-    KeyRows *m_keys;
     StepList *m_steps;
-    QLabel *m_problem;
+    QPushButton *m_delete;
 };
 
 } // namespace chrono_text

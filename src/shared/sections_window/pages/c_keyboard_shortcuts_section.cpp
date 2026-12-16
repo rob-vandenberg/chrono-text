@@ -33,9 +33,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// c_keyboard_shortcuts_section.cpp 0.2.109
+// c_keyboard_shortcuts_section.cpp 0.2.110
 
 // --- Version history ----------------------------------------------------
+// v0.2.110: An action can have one key only
 // v0.2.109: Restore Defaults restores the shortcuts of all pages
 // v0.2.106: Actions without a page: their keys come back with Cancel too
 // v0.2.103: Shortcuts of two keys in a row: what is in the way of a key
@@ -594,6 +595,8 @@ bool CKeyboardShortcutsSection::addKey(CShortcutProgram &program, const CShortcu
     QList<QKeySequence> own = changes.contains(action.id) ? changes.value(action.id) : program.keys(action.id);
     if (!takeFromOthers(program, action, key, changes, parent))
         return false;
+    if (program.hasOneKey(action.id))
+        own.clear();
     own.append(key);
     changes.insert(action.id, own);
     return true;
@@ -611,6 +614,8 @@ CKeyQuestion::Obstacle CKeyboardShortcutsSection::obstacle(const CShortcutProgra
         for (const QKeySequence &each : changes.contains(owner.id) ? changes.value(owner.id) : program.keys(owner.id)) {
             if (!program.isInTheWay(each, key))
                 continue;
+            if (isItself && program.hasOneKey(owner.id) && !program.isSameKey(each, key))
+                continue;  // it goes when the new one comes
             const Kind kind = !program.isSameKey(each, key) ? (isPair ? Kind::FirstTaken : Kind::StartsPairs) : isItself ? Kind::Own : Kind::Taken;
             if (kind != found.kind) {
                 if (!found.canBeTakenAway())

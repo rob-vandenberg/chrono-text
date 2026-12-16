@@ -33,9 +33,10 @@ class CSettingsWindow;
 class QPushButton;
 
 // --- Version ------------------------------------------------------------
-// c_keyboard_shortcuts_section.h 0.2.109
+// c_keyboard_shortcuts_section.h 0.2.110
 
 // --- Version history ----------------------------------------------------
+// v0.2.110: An action can have one key only
 // v0.2.109: Restore Defaults restores the shortcuts of all pages
 // v0.2.106: Actions without a page
 // v0.2.103: Shortcuts of two keys in a row: what is in the way of a key
@@ -99,6 +100,8 @@ public:
     virtual bool hasDefaultOwnActions() const { return ownActions() == defaultOwnActions(); }
     // Whether the keys of the action are the user's own, so that there is no default for them.
     virtual bool hasOwnKeys(const QString &) const { return false; }
+    // Whether the action has one key at most: a new one takes the place of the one it has.
+    virtual bool hasOneKey(const QString &) const { return false; }
 
     // The keys of every action, and the actions the user made, in other settings than those of the program, for Export and Import. load() puts
     // them in use at once; what isn't there is the default.

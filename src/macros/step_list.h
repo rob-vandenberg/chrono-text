@@ -21,13 +21,16 @@
 #include "step_names.h"
 
 #include <QWidget>
+class QGridLayout;
+class QLayout;
 class QListWidget;
 class QPushButton;
 
 // --- Version ------------------------------------------------------------
-// step_list.h 0.2.109
+// step_list.h 0.2.110
 
 // --- Version history ----------------------------------------------------
+// v0.2.110: Its buttons share their column with one above them
 // v0.2.109: The texts of searches and replacements
 // v0.2.108: Initial release
 
@@ -43,6 +46,8 @@ public:
 
     void setSteps(const MacroSteps &steps);
     QListWidget *list() const { return m_list; }
+    // Puts `field` above the list, as wide as it, with `button` above the other buttons, and `heading` under them.
+    void addAbove(QLayout *field, QPushButton *button, QWidget *heading);
 
 signals:
     // The user changed, moved or deleted one.
@@ -60,6 +65,7 @@ private:
     StepNames m_names;
     MacroSteps m_steps;
     QListWidget *m_list;
+    QGridLayout *m_grid;
     QPushButton *m_change;
     QPushButton *m_up;
     QPushButton *m_down;

@@ -36,9 +36,10 @@ class QSettings;
 class ScintillaEditBase;
 
 // --- Version ------------------------------------------------------------
-// keyboard_commands.h 0.2.109
+// keyboard_commands.h 0.2.110
 
 // --- Version history ----------------------------------------------------
+// v0.2.110: A macro has one key
 // v0.2.109: Restore Defaults for all shortcuts at once
 // v0.2.108: Takes the changes of the window Edit Macros
 // v0.2.106: The macros; says which command was used
@@ -108,6 +109,7 @@ public:
     QVariant defaultOwnActions() const override;
     bool hasDefaultOwnActions() const override;
     bool hasOwnKeys(const QString &id) const override;
+    bool hasOneKey(const QString &id) const override { return isMacro(id); }
 
     // How the window of a custom text writes its examples.
     void setLocalization(const CLocalization &localization) { m_localization = localization; }

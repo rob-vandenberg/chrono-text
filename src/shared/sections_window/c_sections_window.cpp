@@ -27,6 +27,7 @@
 #include <QLabel>
 #include <QItemSelectionModel>
 #include <QListWidget>
+#include <QPushButton>
 #include <QScrollArea>
 #include <QScrollBar>
 #include <QSettings>
@@ -39,9 +40,10 @@
 #include <numeric>
 
 // --- Version ------------------------------------------------------------
-// c_sections_window.cpp 0.2.109
+// c_sections_window.cpp 0.2.110
 
 // --- Version history ----------------------------------------------------
+// v0.2.110: A text and buttons at the right of the rows of the list; a sentence above the buttons
 // v0.2.109: A section can be taken away
 // v0.2.103: Shortcuts of two keys in a row
 // v0.2.102: The search field and the list are one: the list never takes the keyboard
@@ -73,7 +75,7 @@ constexpr int underSearch = 12;       // between the search field and the list
 // The rows of the window: the two gaps are rows of their own, because they differ.
 enum Row { SearchRow, SearchGap, SectionsRow, ButtonsGap, ButtonsRow };
 
-constexpr int subSectionRole = Qt::UserRole + 1;
+constexpr int subSectionRole = CRowEnds::isIndentedRole;
 
 // Draws a sub-section's row indented under its section.
 class IndentedRows : public QStyledItemDelegate
@@ -406,6 +408,11 @@ bool CSectionsWindow::event(QEvent *event)
 
 bool CSectionsWindow::eventFilter(QObject *watched, QEvent *event)
 {
+    if (watched == m_messageLine) {
+        if (event->type() == QEvent::Resize || event->type() == QEvent::FontChange)
+            showMessage();
+        return QWidget::eventFilter(watched, event);
+    }
     // The list got the font of a new scale: its names are measured again.
     if (watched == m_list && event->type() == QEvent::FontChange)
         QMetaObject::invokeMethod(this, &CSectionsWindow::fitList, Qt::QueuedConnection);
@@ -478,6 +485,68 @@ void CSectionsWindow::setKeys(const CSectionKeys::Keys &keys, const QList<CKeyPa
     m_keys->setKeys(keys, others);
 }
 
+void CSectionsWindow::setRowEnds(const CRowEnds::Make &make, int share)
+{
+    constexpr int all = 100;
+    m_ends = new CRowEnds(m_list, indent, make, [this](int section) {
+        if (section == m_current)
+            return;
+        takeKeyboard();  // before the page with the cursor goes away
+        setCurrentSection(section);
+    });
+    m_list->setItemDelegate(m_ends);
+    m_layout->setColumnStretch(0, share);
+    m_layout->setColumnStretch(1, all - share);
+    showList();
+}
+
+void CSectionsWindow::refreshRowEnds()
+{
+    if (m_ends == nullptr)
+        return;
+    m_ends->refresh();
+    fitList();
+}
+
+void CSectionsWindow::queueRowButtons()
+{
+    if (m_ends == nullptr || m_areButtonsQueued)
+        return;
+    m_areButtonsQueued = true;
+    QMetaObject::invokeMethod(
+        this,
+        [this] {
+            m_areButtonsQueued = false;
+            m_ends->addButtons();
+        },
+        Qt::QueuedConnection);
+}
+
+void CSectionsWindow::setMessage(const QString &text, const QString &hint)
+{
+    if (m_messageLine == nullptr) {
+        m_messageLine = new QLabel(this);
+        m_messageLine->setObjectName(QStringLiteral("message"));
+        m_messageLine->setTextFormat(Qt::PlainText);
+        m_messageLine->setSizePolicy(QSizePolicy::Ignored, QSizePolicy::Ignored);  // the room stays as it is
+        m_messageLine->installEventFilter(this);
+        m_layout->addWidget(m_messageLine, ButtonsGap, 1);
+    }
+    m_message = text;
+    m_messageHint = hint;
+    showMessage();
+}
+
+void CSectionsWindow::showMessage()
+{
+    const QString shown = m_messageLine->fontMetrics().elidedText(m_message, Qt::ElideRight, m_messageLine->width());
+    m_messageLine->setText(shown);
+    const QString whole = shown == m_message ? QString() : m_message;
+    QStringList hint{whole.toHtmlEscaped(), m_messageHint.toHtmlEscaped()};
+    hint.removeAll(QString());
+    m_messageLine->setToolTip(hint.join(QStringLiteral("<br>")));
+}
+
 CKeyPairs *CSectionsWindow::keyPairs() const
 {
     return m_keys == nullptr ? nullptr : m_keys->pairs();
@@ -521,12 +590,18 @@ bool CSectionsWindow::focusNextPrevChild(bool next)
         order.append(m_search);
     else
         order.append(m_list);
+    if (m_ends != nullptr && m_list->currentRow() >= 0) {
+        for (QPushButton *button : m_ends->buttons(m_list->currentRow())) {
+            if (button->isEnabled() || button == focusWidget())
+                order.append(button);
+        }
+    }
     if (m_above != nullptr)
         order += tabStops(m_above);
     if (m_current >= 0)
         order += tabStops(m_sections[static_cast<std::size_t>(m_current)].scroll);
     for (QWidget *button : tabStops(this)) {
-        if (!order.contains(button) && !m_pages->isAncestorOf(button))
+        if (!order.contains(button) && !m_pages->isAncestorOf(button) && !m_list->isAncestorOf(button))
             order.append(button);
     }
     const qsizetype from = order.indexOf(focusWidget());
@@ -737,7 +812,10 @@ void CSectionsWindow::showList()
         }
     }
     m_list->setCurrentRow(rowOf(m_current));
+    if (m_ends != nullptr)
+        m_ends->refresh();
     fitList();
+    queueRowButtons();
 }
 
 void CSectionsWindow::fitList()
@@ -753,7 +831,12 @@ void CSectionsWindow::fitList()
     option.initFrom(m_list);
     const int padding = 2 * (m_list->style()->pixelMetric(QStyle::PM_FocusFrameHMargin, &option, m_list) + 1);
     const int frame = 2 * m_list->frameWidth();
-    m_list->setMinimumWidth(std::max(CWindowLook::scaledSize(listWidth), longest + padding + CWindowLook::scaledSize(afterLongestName) + frame) + scrollBarWidth());
+    int least = std::max(CWindowLook::scaledSize(listWidth), longest + padding + CWindowLook::scaledSize(afterLongestName) + frame);
+    if (m_ends != nullptr) {
+        m_ends->measure(sectionCount());
+        least = CWindowLook::scaledSize(listWidth) + m_ends->width() + frame;
+    }
+    m_list->setMinimumWidth(least + scrollBarWidth());
     if (m_search != nullptr)
         m_search->setMinimumWidth(m_list->minimumWidth());
     m_layout->setColumnMinimumWidth(0, m_list->minimumWidth());
@@ -766,6 +849,8 @@ int CSectionsWindow::scrollBarWidth() const
         m_rowHeight = m_list->sizeHintForRow(0);
     const QMargins room = m_list->contentsMargins();
     const int height = m_list->height() - room.top() - room.bottom();
+    if (m_ends != nullptr)
+        return m_ends->height() > height ? m_list->verticalScrollBar()->sizeHint().width() : 0;
     return sectionCount() * m_rowHeight > height ? m_list->verticalScrollBar()->sizeHint().width() : 0;
 }
 

@@ -19,7 +19,7 @@
 
 #include "replace_texts_window.h"
 
-#include <QHBoxLayout>
+#include <QGridLayout>
 #include <QLineEdit>
 #include <QListWidget>
 #include <QPushButton>
@@ -33,9 +33,10 @@
 #include <limits>
 #include <utility>
 // --- Version ------------------------------------------------------------
-// step_list.cpp 0.2.109
+// step_list.cpp 0.2.110
 
 // --- Version history ----------------------------------------------------
+// v0.2.110: Its buttons share their column with one above them
 // v0.2.109: The texts of searches and replacements
 // v0.2.108: Initial release
 
@@ -89,12 +90,15 @@ private:
     std::function<void(int row, const QString &text)> m_change;
 };
 
+enum Row { FieldRow, HeadingRow, StepsRow };
+
 } // namespace
 
 StepList::StepList(const KeyboardCommands &commands, QWidget *parent)
     : QWidget(parent)
     , m_names(commands)
     , m_list(new QListWidget)
+    , m_grid(new QGridLayout(this))
 {
     m_list->setObjectName(QStringLiteral("steps"));
     m_list->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);  // a long step ends in dots, and its hint has it whole
@@ -113,10 +117,11 @@ StepList::StepList(const KeyboardCommands &commands, QWidget *parent)
     m_down = add(tr("Move &Down"), "stepDown");
     m_delete = add(tr("D&elete Step"), "deleteStep");
     buttons->addStretch(1);
-    auto *row = new QHBoxLayout(this);
-    row->setContentsMargins(0, 0, 0, 0);
-    row->addWidget(m_list, 1);
-    row->addLayout(buttons);
+    m_grid->setContentsMargins(0, 0, 0, 0);
+    m_grid->setColumnStretch(0, 1);
+    m_grid->setRowStretch(StepsRow, 1);
+    m_grid->addWidget(m_list, StepsRow, 0);
+    m_grid->addLayout(buttons, StepsRow, 1);
     connect(m_change, &QPushButton::clicked, this, &StepList::changeStep);
     connect(m_list, &QListWidget::itemDoubleClicked, this, &StepList::changeStep);
     connect(new QShortcut(Qt::Key_F2, m_list, nullptr, nullptr, Qt::WidgetShortcut), &QShortcut::activated, this, &StepList::changeStep);
@@ -127,6 +132,13 @@ StepList::StepList(const KeyboardCommands &commands, QWidget *parent)
     connect(m_list, &QListWidget::currentRowChanged, this, &StepList::showUsable);
     setFocusProxy(m_list);
     showUsable();
+}
+
+void StepList::addAbove(QLayout *field, QPushButton *button, QWidget *heading)
+{
+    m_grid->addLayout(field, FieldRow, 0);
+    m_grid->addWidget(button, FieldRow, 1);
+    m_grid->addWidget(heading, HeadingRow, 0);
 }
 
 void StepList::setSteps(const MacroSteps &steps)

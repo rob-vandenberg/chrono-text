@@ -51,9 +51,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_macros.cpp 0.2.109
+// test_macros.cpp 0.2.110
 
 // --- Version history ----------------------------------------------------
+// v0.2.110: One key per macro
 // v0.2.109: A recording can be saved again
 // v0.2.106: Initial release
 
@@ -481,6 +482,37 @@ void TestMacros::aNameIsThereOnce()
     name->setText("Mine too");
     QVERIFY(ok->isEnabled() && problem->text().isEmpty());
     QCOMPARE(macros().all().size(), 1);
+    // One key: another takes its place, and the button that takes it away stays, gray without one.
+    auto *rows = window.findChild<KeyRows *>();
+    window.show();
+    const auto remove = [rows] {
+        QCoreApplication::processEvents();  // the layout shows its new buttons
+        QList<QPushButton *> shown;
+        for (QPushButton *each : rows->findChildren<QPushButton *>()) {
+            if (each != rows->addButton() && !each->isHidden())
+                shown += each;
+        }
+        return shown;
+    };
+    const auto give = [rows](const QKeySequence &key) {
+        QTimer::singleShot(0, rows, [key] {
+            QWidget *asks = QApplication::activeModalWidget();
+            QTest::keyClick(asks, key[0].key(), key[0].keyboardModifiers());
+            for (QPushButton *button : asks->findChildren<QPushButton *>()) {
+                if (button->text().remove('&') == "OK")
+                    button->click();
+            }
+        });
+        rows->addButton()->click();
+    };
+    QVERIFY(remove().size() == 1 && !remove().constFirst()->isEnabled());
+    give(key("Ctrl+Alt+F8"));
+    give(key("Ctrl+Alt+F9"));
+    QCOMPARE(rows->keys().constBegin().value(), QList<QKeySequence>{key("Ctrl+Alt+F9")});
+    QVERIFY(remove().size() == 1 && remove().constFirst()->isEnabled());
+    remove().constFirst()->click();
+    QVERIFY(rows->keys().constBegin().value().isEmpty());
+    QVERIFY(remove().size() == 1 && !remove().constFirst()->isEnabled());
 }
 
 void TestMacros::aMacroInAMacro()
@@ -590,11 +622,16 @@ void TestMacros::anImportAddsMacros()
     QCOMPARE(macros().all().size(), 4);
     QCOMPARE(keysOf("Other"), QString());
     QCOMPARE(keysOf("New"), QString("Ctrl+Alt+F9"));
+    // Of more keys the first; one that has a key keeps it when the file only adds.
+    import(file("Newest", "ij", {"Ctrl+Alt+F10", "Ctrl+Alt+F11"}));
+    QCOMPARE(keysOf("Newest"), QString("Ctrl+Alt+F10"));
+    import(file("Newest", "ij", {"Ctrl+Alt+F12"}), adds);
+    QCOMPARE(keysOf("Newest"), QString("Ctrl+Alt+F10"));
     // What is damaged is left out.
     int skipped = 0;
     import(QJsonObject{{"Macros", QJsonArray{"no macro", QJsonObject{{"Name", "Empty"}, {"Steps", QJsonArray()}}}}}, {}, &skipped);
     QCOMPARE(skipped, 2);
-    QCOMPARE(macros().all().size(), 4);
+    QCOMPARE(macros().all().size(), 5);
 }
 
 QTEST_MAIN(TestMacros)

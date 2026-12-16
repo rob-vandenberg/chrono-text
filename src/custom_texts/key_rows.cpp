@@ -27,9 +27,10 @@
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// key_rows.cpp 0.2.108
+// key_rows.cpp 0.2.110
 
 // --- Version history ----------------------------------------------------
+// v0.2.110: An action with one key
 // v0.2.108: Can show the keys of another action
 // v0.2.106: Initial release
 
@@ -56,13 +57,6 @@ KeyRows::KeyRows(CShortcutProgram &program, const QString &id, std::function<QSt
     m_addKey->setObjectName(QStringLiteral("addKey"));
     m_addKey->setAutoDefault(false);
     connect(m_addKey, &QPushButton::clicked, this, &KeyRows::askKey);
-}
-
-void KeyRows::setAction(const QString &id)
-{
-    m_id = id;
-    m_keys = {{id, m_program.keys(id)}};
-    showKeys();
 }
 
 void KeyRows::askKey()
@@ -101,6 +95,15 @@ void KeyRows::showKeys()
         none->setForegroundRole(QPalette::PlaceholderText);
         m_rows->addWidget(none, 0, 0);
         m_shownKeys += none;
+        if (m_program.hasOneKey(m_id)) {
+            // The button of the one key stays, gray.
+            auto *remove = new QPushButton(QStringLiteral("\u00d7"));
+            remove->setAutoDefault(false);
+            remove->setEnabled(false);
+            setScaledFixedSize(remove, QSize(buttonSide, buttonSide));
+            m_rows->addWidget(remove, 0, 1);
+            m_shownKeys += remove;
+        }
     }
     setScaledFixedSize(m_addKey, QSize(buttonSide, buttonSide));
     m_rows->addWidget(m_addKey, 0, 2);

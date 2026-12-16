@@ -23,9 +23,10 @@
 #include <QList>
 #include <QString>
 // --- Version ------------------------------------------------------------
-// edited_macros.h 0.2.109
+// edited_macros.h 0.2.110
 
 // --- Version history ----------------------------------------------------
+// v0.2.110: A macro has one key
 // v0.2.109: Finds a wrong regular expression, and holds the last recording
 // v0.2.108: Initial release
 
@@ -67,6 +68,7 @@ public:
     QString messageTitle() const override;
     bool isSameKey(const QKeySequence &a, const QKeySequence &b) const override;
     bool mayShareKey(const QString &a, const QString &b) const override;
+    bool hasOneKey(const QString &id) const override;
 
 private:
     QList<Macro> inUse() const;

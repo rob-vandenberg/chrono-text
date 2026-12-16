@@ -22,6 +22,8 @@
 #include "macro_page.h"
 #include "search/finder.h"
 #include "shared/sections_window/c_settings_buttons.h"
+#include "shared/sections_window/pages/c_key_question.h"
+#include "shared/sections_window/pages/c_keyboard_shortcuts_section.h"
 
 #include <QBoxLayout>
 #include <QCloseEvent>
@@ -33,9 +35,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// edit_macros_window.cpp 0.2.109
+// edit_macros_window.cpp 0.2.110
 
 // --- Version history ----------------------------------------------------
+// v0.2.110: The keys stand in the list; a sentence above the buttons
 // v0.2.109: A window with sections; tells a wrong regular expression; the last recording stands first
 // v0.2.108: Initial release
 
@@ -45,6 +48,8 @@ namespace {
 
 constexpr QSize firstSize(860, 540);
 constexpr QSize smallestSize(700, 420);
+constexpr int listShare = 46;  // percent of the room for the list and the page
+const QString playback = QStringLiteral("Macro/Playback");  // its key is that of the last recording
 
 } // namespace
 
@@ -53,13 +58,10 @@ EditMacrosWindow::EditMacrosWindow(KeyboardCommands &commands, QSettings *settin
     , m_commands(commands)
     , m_edited(commands)
     , m_names(commands)
-    , m_delete(new QPushButton)
     , m_buttons(new CSettingsButtons)
 {
     enableSearch([this](int section, const QString &words) { return hasWords(section, words); });
-    m_delete->setAutoDefault(false);
-    m_delete->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Fixed);
-    listButtons()->addWidget(m_delete, 1);
+    setRowEnds([this](int section) { return endOf(section); }, listShare);
     rightButtons()->addWidget(m_buttons);
     showTexts();
     showMacros();
@@ -67,7 +69,6 @@ EditMacrosWindow::EditMacrosWindow(KeyboardCommands &commands, QSettings *settin
     if (m_edited.all().size() > 1 && EditedMacros::isRecording(m_edited.all().constFirst()) && commands.macros()->isRecordingSaved())
         setCurrentSection(1);
     connect(this, &CSectionsWindow::currentSectionChanged, this, &EditMacrosWindow::check);
-    connect(m_delete, &QPushButton::clicked, this, &EditMacrosWindow::removeMacro);
     connect(okButton(), &QPushButton::clicked, this, [this] {
         if (hasChanges())
             apply();
@@ -104,7 +105,6 @@ MacroPage *EditMacrosWindow::currentPage() const
 void EditMacrosWindow::showTexts()
 {
     setWindowTitle(tr("Chrono Text - Edit Macros"));
-    m_delete->setText(tr("De&lete Macro"));
 }
 
 void EditMacrosWindow::showMacros()
@@ -145,14 +145,49 @@ void EditMacrosWindow::addMacro(const Macro &macro, int submenu)
         }
         check();
     });
-    connect(made, &MacroPage::keysChanged, this, [this, made] {
-        for (int section = 0; section < sectionCount(); ++section) {
-            if (auto *other = qobject_cast<MacroPage *>(page(section)); other != nullptr && other != made)
-                other->showKeys();
-        }
-        check();
-    });
     connect(made, &MacroPage::stepsChanged, this, &EditMacrosWindow::check);
+    connect(made, &MacroPage::deleteAsked, this, &EditMacrosWindow::removeMacro);
+}
+
+QString EditMacrosWindow::keyOf(const QString &id) const
+{
+    const QList<QKeySequence> keys = m_edited.keys(id.isEmpty() ? playback : KeyboardCommands::macroCommand(id));
+    return keys.isEmpty() ? QString() : CKeyQuestion::text(keys.constFirst());
+}
+
+CRowEnd EditMacrosWindow::endOf(int section)
+{
+    const auto *shown = qobject_cast<MacroPage *>(page(section));
+    if (shown == nullptr)
+        return {};
+    const QString id = shown->id();
+    const bool isRecording = id.isEmpty();
+    const QString key = keyOf(id);
+    CRowEnd end;
+    end.text = key.isEmpty() ? tr("no key") : key;
+    end.isGray = isRecording || key.isEmpty();
+    if (!isRecording)
+        end.buttons = {{QStringLiteral("\u00d7"), !key.isEmpty(), [this, id] { removeKey(id); }}, {QStringLiteral("+"), true, [this, id] { askKey(id); }}};
+    return end;
+}
+
+void EditMacrosWindow::askKey(const QString &id)
+{
+    const Macro *macro = m_edited.find(id);
+    if (macro == nullptr)
+        return;
+    CShortcutProgram::Keys changes;
+    CKeyboardShortcutsSection::askKey(m_edited, {KeyboardCommands::macroCommand(id), {}, macro->name}, changes, this);
+    m_edited.setKeys(changes);
+    refreshRowEnds();
+    check();
+}
+
+void EditMacrosWindow::removeKey(const QString &id)
+{
+    m_edited.setKeys({{KeyboardCommands::macroCommand(id), {}}});
+    refreshRowEnds();
+    check();
 }
 
 void EditMacrosWindow::queueTakeOver()
@@ -170,10 +205,7 @@ void EditMacrosWindow::takeOver()
         showMacros();
         return;
     }
-    for (int section = 0; section < sectionCount(); ++section) {
-        if (auto *each = qobject_cast<MacroPage *>(page(section)); each != nullptr)
-            each->showKeys();
-    }
+    refreshRowEnds();
     check();
 }
 
@@ -185,6 +217,7 @@ void EditMacrosWindow::removeMacro()
     const Macro *macro = m_edited.find(open->id());
     const QString submenu = macro == nullptr ? QString() : macro->submenu;
     int section = currentSection();
+    const bool hadKeyboard = open->deleteButton()->hasFocus();
     m_edited.remove(open->id());
     // The last one of a submenu takes its heading along.
     const QList<Macro> &left = m_edited.all();
@@ -193,10 +226,8 @@ void EditMacrosWindow::removeMacro()
             --section;
     }
     removeSection(section);
-    for (int each = 0; each < sectionCount(); ++each) {
-        if (auto *other = qobject_cast<MacroPage *>(page(each)); other != nullptr)
-            other->showKeys();
-    }
+    if (const MacroPage *next = currentPage(); hadKeyboard && next != nullptr)
+        next->deleteButton()->setFocus();
     check();
 }
 
@@ -209,11 +240,9 @@ void EditMacrosWindow::apply()
 void EditMacrosWindow::check()
 {
     const QString wrong = problem();
-    if (MacroPage *open = currentPage(); open != nullptr)
-        open->tell(wrong, wrong.isEmpty() ? QString() : m_edited.expressionError());
+    setMessage(wrong, wrong.isEmpty() ? QString() : m_edited.expressionError());
     okButton()->setEnabled(wrong.isEmpty());
     applyButton()->setEnabled(wrong.isEmpty() && hasChanges());
-    m_delete->setEnabled(currentPage() != nullptr);
 }
 
 QString EditMacrosWindow::problem() const
@@ -240,6 +269,8 @@ bool EditMacrosWindow::hasWords(int section, const QString &words) const
         return false;
     // The macro that is being changed stays open, also when it loses the words.
     if (section == currentSection() && focusWidget() != nullptr && shown->isAncestorOf(focusWidget()))
+        return true;
+    if (keyOf(shown->id()).contains(words, Qt::CaseInsensitive))
         return true;
     const Macro *macro = m_edited.find(shown->id());
     return macro != nullptr && std::any_of(macro->steps.cbegin(), macro->steps.cend(), [this, &words](const MacroStep &step) {

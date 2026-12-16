@@ -193,24 +193,24 @@ msgctxt "CKeyQuestion|"
 msgid "%1 is the first key of %2. Press a second key."
 msgstr ""
 
-#: ../src/shared/sections_window/pages/c_keyboard_shortcuts_section.cpp:431
+#: ../src/shared/sections_window/pages/c_keyboard_shortcuts_section.cpp:432
 msgctxt "CKeyboardShortcutsSection|"
 msgid "Keyboard shortcuts"
 msgstr ""
 
-#: ../src/shared/sections_window/pages/c_keyboard_shortcuts_section.cpp:523
+#: ../src/shared/sections_window/pages/c_keyboard_shortcuts_section.cpp:524
 msgctxt "CKeyboardShortcutsSection|"
 msgid "Restore Keyboard shortcuts"
 msgstr ""
 
-#: ../src/shared/sections_window/pages/c_keyboard_shortcuts_section.cpp:528
+#: ../src/shared/sections_window/pages/c_keyboard_shortcuts_section.cpp:529
 msgctxt "CKeyboardShortcutsSection|"
 msgid ""
 "This resets ALL keyboard shortcuts to their defaults, not just those on the "
 "current page."
 msgstr ""
 
-#: ../src/shared/sections_window/pages/c_keyboard_shortcuts_section.cpp:718
+#: ../src/shared/sections_window/pages/c_keyboard_shortcuts_section.cpp:723
 msgctxt "CKeyboardShortcutsSection|"
 msgid "no key"
 msgstr ""
@@ -392,7 +392,7 @@ msgctxt "CSearchField|"
 msgid "Search..."
 msgstr ""
 
-#: ../src/shared/sections_window/c_sections_window.cpp:645
+#: ../src/shared/sections_window/c_sections_window.cpp:720
 msgctxt "CSectionsWindow|"
 msgid "Nothing found"
 msgstr ""
@@ -809,16 +809,22 @@ msgctxt "Import|"
 msgid "its key isn't known to Chrono Text"
 msgstr ""
 
-#: ../src/import_export/merged_keys.cpp:91
+#: ../src/import_export/merged_keys.cpp:92
 #, qt-format
 msgctxt "Import|"
 msgid "%1 is reserved"
 msgstr ""
 
-#: ../src/import_export/merged_keys.cpp:98
+#: ../src/import_export/merged_keys.cpp:99
 #, qt-format
 msgctxt "Import|"
 msgid "%1 is already used by %2"
+msgstr ""
+
+#: ../src/import_export/merged_keys.cpp:173
+#, qt-format
+msgctxt "Import|"
+msgid "it has the key %1 already"
 msgstr ""
 
 #: ../src/import_export/imported_shortcuts.cpp:70
@@ -11797,47 +11803,47 @@ msgstr ""
 
 #: ../src/macros/edit_macros_window.cpp:107
 msgctxt "chrono_text::EditMacrosWindow|"
-msgid "De&lete Macro"
-msgstr ""
-
-#: ../src/macros/edit_macros_window.cpp:106
-msgctxt "chrono_text::EditMacrosWindow|"
 msgid "Chrono Text - Edit Macros"
 msgstr ""
 
-#: ../src/macros/edit_macros_window.cpp:224
+#: ../src/macros/edit_macros_window.cpp:167
+msgctxt "chrono_text::EditMacrosWindow|"
+msgid "no key"
+msgstr ""
+
+#: ../src/macros/edit_macros_window.cpp:253
 msgctxt "chrono_text::EditMacrosWindow|"
 msgid "A macro has no name."
 msgstr ""
 
-#: ../src/macros/edit_macros_window.cpp:228
+#: ../src/macros/edit_macros_window.cpp:257
 #, qt-format
 msgctxt "chrono_text::EditMacrosWindow|"
 msgid "There are two macros with the name “%1”."
 msgstr ""
 
-#: ../src/macros/edit_macros_window.cpp:232
+#: ../src/macros/edit_macros_window.cpp:261
 #, qt-format
 msgctxt "chrono_text::EditMacrosWindow|"
 msgid "The name “%1” is kept for the last recording."
 msgstr ""
 
-#: ../src/macros/edit_macros_window.cpp:254
+#: ../src/macros/edit_macros_window.cpp:285
 msgctxt "chrono_text::EditMacrosWindow|"
 msgid "Unsaved changes"
 msgstr ""
 
-#: ../src/macros/edit_macros_window.cpp:254
+#: ../src/macros/edit_macros_window.cpp:285
 msgctxt "chrono_text::EditMacrosWindow|"
 msgid "Save the changes you made in Edit Macros?"
 msgstr ""
 
-#: ../src/macros/edit_macros_window.cpp:255
+#: ../src/macros/edit_macros_window.cpp:286
 msgctxt "chrono_text::EditMacrosWindow|"
 msgid "Discard"
 msgstr ""
 
-#: ../src/macros/edit_macros_window.cpp:256
+#: ../src/macros/edit_macros_window.cpp:287
 msgctxt "chrono_text::EditMacrosWindow|"
 msgid "Save"
 msgstr ""
@@ -13144,88 +13150,88 @@ msgctxt "chrono_text::IncrementalSearch|"
 msgid "Phrase not found"
 msgstr ""
 
-#: ../src/custom_texts/key_rows.cpp:100
+#: ../src/custom_texts/key_rows.cpp:94
 msgctxt "chrono_text::KeyRows|"
 msgid "no key"
 msgstr ""
 
-#: ../src/keyboard_commands.cpp:173
+#: ../src/keyboard_commands.cpp:174
 msgctxt "chrono_text::KeyboardCommands|"
 msgid "Search settings"
 msgstr ""
 
-#: ../src/keyboard_commands.cpp:174
+#: ../src/keyboard_commands.cpp:175
 msgctxt "chrono_text::KeyboardCommands|"
 msgid "Previous section"
 msgstr ""
 
-#: ../src/keyboard_commands.cpp:175
+#: ../src/keyboard_commands.cpp:176
 msgctxt "chrono_text::KeyboardCommands|"
 msgid "Next section"
 msgstr ""
 
-#: ../src/keyboard_commands.cpp:278 ../src/keyboard_commands.cpp:304
+#: ../src/keyboard_commands.cpp:279 ../src/keyboard_commands.cpp:305
 msgctxt "chrono_text::KeyboardCommands|"
 msgid "Settings"
 msgstr ""
 
-#: ../src/keyboard_commands.cpp:278
+#: ../src/keyboard_commands.cpp:279
 msgctxt "chrono_text::KeyboardCommands|"
 msgid "Settings windows"
 msgstr ""
 
-#: ../src/import_export/shortcuts_file.cpp:244
-#: ../src/keyboard_commands.cpp:283 ../src/keyboard_commands.cpp:400
+#: ../src/import_export/shortcuts_file.cpp:245
+#: ../src/keyboard_commands.cpp:284 ../src/keyboard_commands.cpp:401
 msgctxt "chrono_text::KeyboardCommands|"
 msgid "Custom"
 msgstr ""
 
-#: ../src/import_export/merged_macros.cpp:66 ../src/keyboard_commands.cpp:288
+#: ../src/import_export/merged_macros.cpp:66 ../src/keyboard_commands.cpp:289
 msgctxt "chrono_text::KeyboardCommands|"
 msgid "Macro"
 msgstr ""
 
-#: ../src/keyboard_commands.cpp:293 ../src/keyboard_commands.cpp:306
+#: ../src/keyboard_commands.cpp:294 ../src/keyboard_commands.cpp:307
 msgctxt "chrono_text::KeyboardCommands|"
 msgid "Other"
 msgstr ""
 
-#: ../src/keyboard_commands.cpp:293
+#: ../src/keyboard_commands.cpp:294
 msgctxt "chrono_text::KeyboardCommands|"
 msgid "User-interface scaling"
 msgstr ""
 
-#: ../src/keyboard_commands.cpp:294
+#: ../src/keyboard_commands.cpp:295
 msgctxt "chrono_text::KeyboardCommands|"
 msgid "Text area"
 msgstr ""
 
-#: ../src/keyboard_commands.cpp:304
+#: ../src/keyboard_commands.cpp:305
 msgctxt "chrono_text::KeyboardCommands|"
 msgid "Settings menu"
 msgstr ""
 
-#: ../src/keyboard_commands.cpp:400
+#: ../src/keyboard_commands.cpp:401
 msgctxt "chrono_text::KeyboardCommands|"
 msgid "Add Shortcut"
 msgstr ""
 
-#: ../src/keyboard_commands.cpp:400
+#: ../src/keyboard_commands.cpp:401
 msgctxt "chrono_text::KeyboardCommands|"
 msgid "Custom text"
 msgstr ""
 
-#: ../src/keyboard_commands.cpp:400
+#: ../src/keyboard_commands.cpp:401
 msgctxt "chrono_text::KeyboardCommands|"
 msgid "Change this text"
 msgstr ""
 
-#: ../src/keyboard_commands.cpp:400
+#: ../src/keyboard_commands.cpp:401
 msgctxt "chrono_text::KeyboardCommands|"
 msgid "Delete this text"
 msgstr ""
 
-#: ../src/keyboard_commands.cpp:476
+#: ../src/keyboard_commands.cpp:477
 msgctxt "chrono_text::KeyboardCommands|"
 msgid "Keyboard Shortcuts"
 msgstr ""
@@ -13280,17 +13286,17 @@ msgid ""
 "all languages go too."
 msgstr ""
 
-#: ../src/macros/macro_page.cpp:72
+#: ../src/macros/macro_page.cpp:52
+msgctxt "chrono_text::MacroPage|"
+msgid "De&lete Macro"
+msgstr ""
+
+#: ../src/macros/macro_page.cpp:64
 msgctxt "chrono_text::MacroPage|"
 msgid "&Name:"
 msgstr ""
 
-#: ../src/macros/macro_page.cpp:73
-msgctxt "chrono_text::MacroPage|"
-msgid "&Keys:"
-msgstr ""
-
-#: ../src/macros/macro_page.cpp:74
+#: ../src/macros/macro_page.cpp:65
 msgctxt "chrono_text::MacroPage|"
 msgid "&Steps:"
 msgstr ""
@@ -13860,22 +13866,22 @@ msgctxt "chrono_text::StartupPage|"
 msgid "The folder can't be opened: \"%1\"."
 msgstr ""
 
-#: ../src/macros/step_list.cpp:111
+#: ../src/macros/step_list.cpp:115
 msgctxt "chrono_text::StepList|"
 msgid "Change &Text"
 msgstr ""
 
-#: ../src/macros/step_list.cpp:112
+#: ../src/macros/step_list.cpp:116
 msgctxt "chrono_text::StepList|"
 msgid "Move &Up"
 msgstr ""
 
-#: ../src/macros/step_list.cpp:113
+#: ../src/macros/step_list.cpp:117
 msgctxt "chrono_text::StepList|"
 msgid "Move &Down"
 msgstr ""
 
-#: ../src/macros/step_list.cpp:114
+#: ../src/macros/step_list.cpp:118
 msgctxt "chrono_text::StepList|"
 msgid "D&elete Step"
 msgstr ""

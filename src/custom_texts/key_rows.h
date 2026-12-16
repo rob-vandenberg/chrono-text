@@ -29,9 +29,10 @@ class QGridLayout;
 class QPushButton;
 
 // --- Version ------------------------------------------------------------
-// key_rows.h 0.2.108
+// key_rows.h 0.2.110
 
 // --- Version history ----------------------------------------------------
+// v0.2.110: An action with one key
 // v0.2.108: Can show the keys of another action
 // v0.2.106: Initial release
 
@@ -53,8 +54,6 @@ public:
     QPushButton *addButton() const { return m_addKey; }
     // Puts the buttons behind `first` for the Tab key; gives the last.
     QWidget *orderAfter(QWidget *first) const;
-    // Shows the keys of this action from now on, as the program has them.
-    void setAction(const QString &id);
     // In the language in use.
     void showKeys();
 

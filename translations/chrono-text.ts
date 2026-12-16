@@ -193,7 +193,7 @@
 <context>
     <name>CKeyboardShortcutsSection</name>
     <message>
-        <location filename="../src/shared/sections_window/pages/c_keyboard_shortcuts_section.cpp" line="+431"/>
+        <location filename="../src/shared/sections_window/pages/c_keyboard_shortcuts_section.cpp" line="+432"/>
         <source>Keyboard shortcuts</source>
         <translation type="unfinished"></translation>
     </message>
@@ -208,7 +208,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+190"/>
+        <location line="+194"/>
         <source>no key</source>
         <translation type="unfinished"></translation>
     </message>
@@ -401,7 +401,7 @@
 <context>
     <name>CSectionsWindow</name>
     <message>
-        <location filename="../src/shared/sections_window/c_sections_window.cpp" line="+645"/>
+        <location filename="../src/shared/sections_window/c_sections_window.cpp" line="+720"/>
         <source>Nothing found</source>
         <translation type="unfinished"></translation>
     </message>
@@ -818,13 +818,18 @@ Open it?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/import_export/merged_keys.cpp" line="+91"/>
+        <location filename="../src/import_export/merged_keys.cpp" line="+92"/>
         <source>%1 is reserved</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+7"/>
         <source>%1 is already used by %2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+74"/>
+        <source>it has the key %1 already</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -11884,16 +11889,16 @@ Open it?</source>
     <name>chrono_text::EditMacrosWindow</name>
     <message>
         <location filename="../src/macros/edit_macros_window.cpp" line="+107"/>
-        <source>De&amp;lete Macro</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location line="-1"/>
         <source>Chrono Text - Edit Macros</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+118"/>
+        <location line="+60"/>
+        <source>no key</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+86"/>
         <source>A macro has no name.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -11908,7 +11913,7 @@ Open it?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+22"/>
+        <location line="+24"/>
         <source>Unsaved changes</source>
         <translation type="unfinished"></translation>
     </message>
@@ -13187,7 +13192,7 @@ Keep this file in editor?</source>
 <context>
     <name>chrono_text::KeyRows</name>
     <message>
-        <location filename="../src/custom_texts/key_rows.cpp" line="+100"/>
+        <location filename="../src/custom_texts/key_rows.cpp" line="+94"/>
         <source>no key</source>
         <translation type="unfinished"></translation>
     </message>
@@ -13195,7 +13200,7 @@ Keep this file in editor?</source>
 <context>
     <name>chrono_text::KeyboardCommands</name>
     <message>
-        <location filename="../src/keyboard_commands.cpp" line="+173"/>
+        <location filename="../src/keyboard_commands.cpp" line="+174"/>
         <source>Search settings</source>
         <translation type="unfinished"></translation>
     </message>
@@ -13221,7 +13226,7 @@ Keep this file in editor?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/import_export/shortcuts_file.cpp" line="+244"/>
+        <location filename="../src/import_export/shortcuts_file.cpp" line="+245"/>
         <location filename="../src/keyboard_commands.cpp" line="+5"/>
         <location line="+117"/>
         <source>Custom</source>
@@ -13334,13 +13339,13 @@ Keep this file in editor?</source>
 <context>
     <name>chrono_text::MacroPage</name>
     <message>
-        <location filename="../src/macros/macro_page.cpp" line="+72"/>
-        <source>&amp;Name:</source>
+        <location filename="../src/macros/macro_page.cpp" line="+52"/>
+        <source>De&amp;lete Macro</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+1"/>
-        <source>&amp;Keys:</source>
+        <location line="+12"/>
+        <source>&amp;Name:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -13933,7 +13938,7 @@ The settings of now would replace those in the folder.</source>
 <context>
     <name>chrono_text::StepList</name>
     <message>
-        <location filename="../src/macros/step_list.cpp" line="+111"/>
+        <location filename="../src/macros/step_list.cpp" line="+115"/>
         <source>Change &amp;Text</source>
         <translation type="unfinished"></translation>
     </message>

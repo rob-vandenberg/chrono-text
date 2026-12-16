@@ -28,7 +28,10 @@
 #include "menu_table.h"
 #include "preferences.h"
 #include "settings/appearance.h"
+#include "settings/program_scale.h"
+#include "settings/scaled_style.h"
 #include "shared/sections_window/c_search_field.h"
+#include "shared/sections_window/c_window_look.h"
 #include "shared/sections_window/pages/c_shortcuts_window.h"
 
 #include <QAction>
@@ -40,8 +43,10 @@
 #include <QPointer>
 #include <QPushButton>
 #include <QSettings>
+#include <QStyleFactory>
 #include <QTemporaryDir>
 #include <QTimer>
+#include <QToolTip>
 #include <QTranslator>
 #include <QtTest>
 
@@ -49,9 +54,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_edit_macros.cpp 0.2.109
+// test_edit_macros.cpp 0.2.110
 
 // --- Version history ----------------------------------------------------
+// v0.2.110: The keys in the list, and the places of the parts
 // v0.2.109: The texts of searches and replacements
 // v0.2.108: Initial release
 
@@ -86,11 +92,21 @@ private slots:
     void itIsGrayWithoutMacros();
     void stepsInPlainWords();
     void choicesStandAboveTheName();
+    void theListShowsTheKeys();
+    void aMacroHasOneKey();
+    void aLongNameEndsInDots();
+    void thePartsStandInLine();
 
 private:
     void open();
     template<typename T>
     T *part(const char *name) const { return m_edit->currentPage()->findChild<T *>(QLatin1String(name)); }
+    // One of the two buttons of the open macro in the list: the one that takes its key away, the one that asks for a key.
+    QPushButton *rowButton(int place) const
+    {
+        QCoreApplication::processEvents();
+        return m_edit->rowEnds()->buttons(m_edit->sectionList()->currentRow()).at(place);
+    }
     void click(const char *name) const { part<QPushButton>(name)->click(); }
     // A row of the list.
     void choose(int row) const { m_edit->sectionList()->setCurrentRow(row); }
@@ -175,6 +191,7 @@ void TestEditMacros::rename(const QString &name) const
 
 void TestEditMacros::pressForKey(const QKeySequence &key) const
 {
+    QPushButton *ask = rowButton(1);
     // The window that asks for a key, and then the one that asks whether another command may lose it.
     QTimer::singleShot(0, m_edit.get(), [key] {
         QWidget *asks = QApplication::activeModalWidget();
@@ -184,7 +201,7 @@ void TestEditMacros::pressForKey(const QKeySequence &key) const
                 button->click();
         }
     });
-    part<QPushButton>("addKey")->click();
+    ask->click();
 }
 
 QStringList TestEditMacros::steps() const
@@ -203,7 +220,7 @@ void TestEditMacros::cancelBringsEverythingBack()
     click("deleteStep");
     pressForKey(QKeySequence("Ctrl+Alt+F9"));
     choose(1);
-    m_edit->deleteButton()->click();
+    part<QPushButton>("deleteMacro")->click();
     QCOMPARE(sections(), QStringList{"Other"});  // without the heading of the submenu
     QVERIFY(m_edit->applyButton()->isEnabled());
     QCOMPARE(macros().all(), m_macros);
@@ -227,11 +244,11 @@ void TestEditMacros::applyKeepsTheChanges()
     QVERIFY(!m_edit->applyButton()->isEnabled());
     QCOMPARE(macros().find("1")->name, QString("Other"));
     QCOMPARE(macros().action("1")->text(), QString("Other"));
-    QCOMPARE(macros().action("1")->shortcuts(), QList<QKeySequence>({QKeySequence("Ctrl+Alt+F8"), QKeySequence("Ctrl+Alt+F9")}));
+    QCOMPARE(macros().action("1")->shortcuts(), QList<QKeySequence>{QKeySequence("Ctrl+Alt+F9")});
     // What comes after it is undone by Cancel, what was applied is not.
     choose(1);
     QCOMPARE(part<QLineEdit>("name")->text(), QString("Second"));
-    m_edit->deleteButton()->click();
+    part<QPushButton>("deleteMacro")->click();
     answer("Discard");
     m_edit->cancelButton()->click();
     QCOMPARE(Macros::kept(m_settings.get()), macros().all());
@@ -240,7 +257,7 @@ void TestEditMacros::applyKeepsTheChanges()
     // OK keeps the rest.
     open();
     choose(1);
-    m_edit->deleteButton()->click();
+    part<QPushButton>("deleteMacro")->click();
     m_edit->okButton()->click();
     QVERIFY(!m_edit->isVisible());
     QCOMPARE(Macros::kept(m_settings.get()).size(), 1);
@@ -302,7 +319,7 @@ void TestEditMacros::aSearchIsChanged()
     search.options.mode = SearchMode::RegularExpression;
     openWith(search);
     auto *list = part<QListWidget>("steps");
-    const auto *problem = part<QLabel>("problem");
+    const auto *problem = m_edit->messageLine();
     QTest::mouseClick(list->viewport(), Qt::LeftButton, {}, list->visualItemRect(list->item(0)).center());
     QTest::mouseDClick(list->viewport(), Qt::LeftButton, {}, list->visualItemRect(list->item(0)).center());
     typeInLine("c(at");
@@ -368,7 +385,7 @@ void TestEditMacros::aReplacementIsChanged()
 
 void TestEditMacros::namesMustDiffer()
 {
-    const auto *problem = part<QLabel>("problem");
+    const auto *problem = m_edit->messageLine();
     rename("Second");
     QCOMPARE(problem->text(), QString("There are two macros with the name “Second”."));
     QVERIFY(!m_edit->okButton()->isEnabled());
@@ -387,6 +404,7 @@ void TestEditMacros::aKeyGoesFromOneToAnother()
 {
     rename("Renamed");
     choose(1);
+    QPushButton *ask = rowButton(1);
     QString question;
     QTimer::singleShot(0, m_edit.get(), [&question] {
         QWidget *asks = QApplication::activeModalWidget();
@@ -408,7 +426,7 @@ void TestEditMacros::aKeyGoesFromOneToAnother()
             }
         }
     });
-    part<QPushButton>("addKey")->click();
+    ask->click();
     QVERIFY2(question.contains("Renamed"), qPrintable(question));
     QCOMPARE(keys("2"), QList<QKeySequence>());
     m_edit->okButton()->click();
@@ -418,7 +436,7 @@ void TestEditMacros::aKeyGoesFromOneToAnother()
 
 void TestEditMacros::aDeletedMacroFreesItsKey()
 {
-    m_edit->deleteButton()->click();
+    part<QPushButton>("deleteMacro")->click();
     QCOMPARE(part<QLineEdit>("name")->text(), QString("Second"));
     pressForKey(QKeySequence("Ctrl+Alt+F8"));
     m_edit->okButton()->click();
@@ -436,8 +454,8 @@ void TestEditMacros::theRecordingIsChanged()
     QCOMPARE(m_edit->currentSection(), 0);
     QCOMPARE(part<QLineEdit>("name")->text(), name);
     QVERIFY(!part<QLineEdit>("name")->isEnabled());
-    QVERIFY(!part<QPushButton>("addKey")->isEnabled());
-    QVERIFY(m_edit->deleteButton()->isEnabled());
+    QVERIFY(m_edit->rowEnds()->buttons(0).isEmpty());
+    QVERIFY(part<QPushButton>("deleteMacro")->isEnabled());
     click("deleteStep");
     answer("Discard");
     m_edit->cancelButton()->click();
@@ -446,7 +464,7 @@ void TestEditMacros::theRecordingIsChanged()
     click("deleteStep");
     QVERIFY(m_edit->applyButton()->isEnabled());
     choose(1);
-    QVERIFY(part<QLineEdit>("name")->isEnabled() && part<QPushButton>("addKey")->isEnabled());
+    QVERIFY(part<QLineEdit>("name")->isEnabled() && rowButton(1)->isEnabled());
     m_edit->applyButton()->click();
     QVERIFY(!m_edit->applyButton()->isEnabled());
     QCOMPARE(macros().recording(), MacroSteps{MacroStep::ofText("b")});
@@ -472,7 +490,7 @@ void TestEditMacros::theRecordingCanBeDeleted()
     QVERIFY(action->isEnabled());
     open();
     QCOMPARE(m_edit->sectionCount(), 1);
-    m_edit->deleteButton()->click();
+    part<QPushButton>("deleteMacro")->click();
     m_edit->okButton()->click();
     QVERIFY(macros().recording().isEmpty());
     QVERIFY(!m_window->actionFor(Command::PlayMacro)->isEnabled());
@@ -483,7 +501,7 @@ void TestEditMacros::theNameOfTheRecordingIsKept()
 {
     const QString name = QStringLiteral("Current recorded macro");
     rename(name);
-    QCOMPARE(part<QLabel>("problem")->text(), QString("The name “Current recorded macro” is kept for the last recording."));
+    QCOMPARE(m_edit->messageLine()->text(), QString("The name “Current recorded macro” is kept for the last recording."));
     QVERIFY(!m_edit->okButton()->isEnabled());
     rename("Other");
     QVERIFY(m_edit->okButton()->isEnabled());
@@ -530,7 +548,10 @@ void TestEditMacros::theSearchFindsNamesAndSteps()
     m_edit->searchField()->setText("name");  // only the label of a field
     QVERIFY(sections().isEmpty());
     QVERIFY(m_edit->currentPage() == nullptr);
-    QVERIFY(!m_edit->deleteButton()->isEnabled());
+    m_edit->searchField()->setText("alt+f8");  // a key, as it stands in the list
+    QCOMPARE(sections(), QStringList{"First"});
+    m_edit->searchField()->setText("no key");
+    QVERIFY(sections().isEmpty());
     m_edit->searchField()->setText("first");
     // The macro that is being renamed stays open.
     part<QLineEdit>("name")->setFocus();
@@ -616,10 +637,9 @@ void TestEditMacros::itIsGrayWithoutMacros()
     QVERIFY(!action->isEnabled());
     m_window->actionFor(Command::StopRecording)->trigger();
     QVERIFY(action->isEnabled());
-    m_edit->deleteButton()->click();
-    m_edit->deleteButton()->click();
+    part<QPushButton>("deleteMacro")->click();
+    part<QPushButton>("deleteMacro")->click();
     QVERIFY(m_edit->currentPage() == nullptr);
-    QVERIFY(!m_edit->deleteButton()->isEnabled());
     m_edit->okButton()->click();
     QVERIFY(!action->isEnabled());
     QVERIFY(Macros::kept(m_settings.get()).isEmpty());
@@ -670,6 +690,122 @@ void TestEditMacros::choicesStandAboveTheName()
     QCOMPARE(place(second).left(), type.left());
     QCOMPARE(place(dialog.findChild<QWidget *>("fileNameLabel")).center().y(), name.center().y());
     QVERIFY(list.height() > name.height() * 4);
+}
+
+void TestEditMacros::theListShowsTheKeys()
+{
+    m_edit.reset();
+    macros().setRecording({MacroStep::ofText("r")});
+    commands().setKeys({{"Macro/Playback", {QKeySequence("Ctrl+Alt+P")}}});
+    open();
+    const QListWidget *list = m_edit->sectionList();
+    QStringList shown;
+    QStringList grays;
+    for (int row = 0; row < list->count(); ++row) {
+        shown += list->item(row)->data(CRowEnds::textRole).toString();
+        if (list->item(row)->data(CRowEnds::isGrayRole).toBool())
+            grays += list->item(row)->text();
+    }
+    QCOMPARE(shown, QStringList({"Ctrl+Alt+P", "Ctrl+Alt+F8", "", "no key"}));
+    QCOMPARE(grays, QStringList({"Current recorded macro", "Second"}));
+    QCoreApplication::processEvents();
+    for (const int row : {0, 2})
+        QVERIFY(m_edit->rowEnds()->buttons(row).isEmpty());
+    QVERIFY(m_edit->rowEnds()->buttons(1).constFirst()->isEnabled());
+    QVERIFY(!m_edit->rowEnds()->buttons(3).constFirst()->isEnabled());
+    // A click on a button opens its macro too.
+    QCOMPARE(m_edit->currentSection(), 0);
+    QTest::mouseClick(m_edit->rowEnds()->buttons(1).constFirst(), Qt::LeftButton);
+    QCOMPARE(part<QLineEdit>("name")->text(), QString("First"));
+    QCOMPARE(list->item(1)->data(CRowEnds::textRole).toString(), QString("no key"));
+    QVERIFY(!rowButton(0)->isEnabled());
+    // A gray one is still the row of its macro.
+    const QPushButton *gray = m_edit->rowEnds()->buttons(3).constFirst();
+    QTest::mouseClick(m_edit->windowHandle(), Qt::LeftButton, {}, gray->mapTo(m_edit.get(), gray->rect().center()));
+    QCOMPARE(part<QLineEdit>("name")->text(), QString("Second"));
+    QCOMPARE(keys("1").size(), 1);
+    m_edit->okButton()->click();
+    QVERIFY(keys("1").isEmpty());
+}
+
+void TestEditMacros::aMacroHasOneKey()
+{
+    pressForKey(QKeySequence("Ctrl+Alt+F9"));
+    QCOMPARE(m_edit->sectionList()->item(0)->data(CRowEnds::textRole).toString(), QString("Ctrl+Alt+F9"));
+    // The key that it had is free.
+    choose(1);
+    pressForKey(QKeySequence("Ctrl+Alt+F8"));
+    m_edit->okButton()->click();
+    QCOMPARE(keys("1"), QList<QKeySequence>{QKeySequence("Ctrl+Alt+F9")});
+    QCOMPARE(keys("2"), QList<QKeySequence>{QKeySequence("Ctrl+Alt+F8")});
+    // One that has more from before keeps the first.
+    const QString place = KeyboardCommands::settingsKey(KeyboardCommands::macroCommand("1"));
+    m_settings->setValue(place, "Ctrl+Alt+F10 Ctrl+Alt+F9");
+    m_edit.reset();
+    m_window = std::make_unique<MainWindow>(m_settings.get(), QString());
+    QCOMPARE(keys("1"), QList<QKeySequence>{QKeySequence("Ctrl+Alt+F10")});
+    commands().setKeys({{"File/Save", {QKeySequence("Ctrl+S"), QKeySequence("F9")}}});
+    QCOMPARE(commands().keys("File/Save").size(), 2);
+}
+
+void TestEditMacros::aLongNameEndsInDots()
+{
+    const int width = m_edit->sectionList()->width();
+    rename(QString(60, 'm'));
+    QCoreApplication::processEvents();
+    QCOMPARE(m_edit->sectionList()->width(), width);
+    QListWidget *list = m_edit->sectionList();
+    const auto hintOf = [list](int row) {
+        const QPoint place = list->visualItemRect(list->item(row)).center();
+        QHelpEvent asks(QEvent::ToolTip, place, list->viewport()->mapToGlobal(place));
+        QToolTip::hideText();
+        QCoreApplication::sendEvent(list->viewport(), &asks);
+        return QToolTip::text();
+    };
+    QCOMPARE(hintOf(0), QString(60, 'm'));
+    QToolTip::hideText();
+    QTRY_VERIFY(!QToolTip::isVisible());
+    QCOMPARE(hintOf(2), QString());
+}
+
+void TestEditMacros::thePartsStandInLine()
+{
+    QApplication::setStyle(new ScaledStyle(QStyleFactory::create("Fusion")));  // as the program does
+    const auto place = [this](const QWidget *widget) { return QRect(widget->mapTo(m_edit.get(), QPoint()), widget->size()); };
+    const auto check = [&](const QSize &size) {
+        m_edit->resize(size);
+        QCoreApplication::processEvents();
+        const QRect list = place(m_edit->sectionList());
+        const QRect steps = place(part<QListWidget>("steps"));
+        const QRect ok = place(m_edit->okButton());
+        QCOMPARE(list.bottom(), steps.bottom());
+        QCOMPARE(ok.top() - steps.bottom() - 1, CWindowLook::scaledSize(24));
+        QCOMPARE(place(part<QLineEdit>("name")).right(), steps.right());
+        const QRect remove = place(part<QPushButton>("deleteMacro"));
+        for (const char *name : {"changeStep", "stepUp", "stepDown", "deleteStep"}) {
+            QCOMPARE(place(part<QPushButton>(name)).left(), remove.left());
+            QCOMPARE(place(part<QPushButton>(name)).width(), remove.width());
+        }
+        QVERIFY(remove.bottom() < place(part<QPushButton>("changeStep")).top());
+        if (!m_edit->message().isEmpty()) {
+            const QRect message = place(m_edit->messageLine());
+            QCOMPARE(message.left(), steps.left());
+            QVERIFY(message.top() > steps.bottom() && message.bottom() < ok.top());
+        }
+    };
+    for (const int percent : {100, 50, 150, 100}) {
+        setProgramScale(percent);
+        QTest::qWait(50);
+        for (const char *name : {"First", "Second"}) {  // without a message, and with one
+            rename(name);
+            QCOMPARE(m_edit->message().isEmpty(), QByteArray(name) == "First");
+            for (const QSize &size : {QSize(700, 420), QSize(863, 541), QSize(1200, 777)})
+                check(size * percent / 100);
+            const double share = double(m_edit->sectionList()->width()) / m_edit->width();
+            QVERIFY2(share > 0.42 && share < 0.48, qPrintable(QString::number(share)));
+        }
+        rename("First");
+    }
 }
 
 QTEST_MAIN(TestEditMacros)
