@@ -28,9 +28,10 @@ class ScintillaEditBase;
 class QWidget;
 
 // --- Version ------------------------------------------------------------
-// document.h 0.2.81
+// document.h 0.2.82
 
 // --- Version history ----------------------------------------------------
+// v0.2.82: The color of its tab
 // v0.2.81: The tab that follows its file
 // v0.2.80: Word wrap
 // v0.2.77: A file without write permission can be changed here; only saving it fails
@@ -95,6 +96,11 @@ public:
     bool isPinned() const;
     void setPinned(bool pinned);
 
+    // The color of its tab, 1 to 5; 0 is none.
+    static constexpr int tabColors = 5;
+    int tabColor() const { return m_tabColor; }
+    void setTabColor(int color);
+
     // Whether the text differs from the file, or was marked so.
     bool isUnsaved() const;
     // Marks the text as differing from the file although it has not been edited (a file changed on disk).
@@ -147,7 +153,7 @@ public:
     void setBackupName(const QString &name);
 
 signals:
-    // The name, the path, the pin or the unsaved state changed.
+    // The name, the path, the pin, the color or the unsaved state changed.
     void stateChanged();
     // Text was typed, deleted or replaced.
     void edited();
@@ -168,6 +174,7 @@ private:
     bool m_isReadOnly = false;
     bool m_isFollowing = false;
     bool m_pinned = false;
+    int m_tabColor = 0;
     bool m_markedUnsaved = false;
     bool m_knownMissing = false;
     QDateTime m_knownModified;

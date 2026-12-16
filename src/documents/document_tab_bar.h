@@ -20,13 +20,17 @@
 
 #include "documents/tab_settings.h"
 
+#include <QStyleOptionTab>
 #include <QTabBar>
 #include <QVariant>
 
+#include <functional>
+
 // --- Version ------------------------------------------------------------
-// document_tab_bar.h 0.1.67
+// document_tab_bar.h 0.2.82
 
 // --- Version history ----------------------------------------------------
+// v0.2.82: Colors, large tabs, a menu, a middle click and what is under the mouse; what a tab looks like, for the board
 // v0.1.67: Nothing follows the mouse any more; the second click of a double click on a tab that got its buttons
 // v0.1.54: The tab under the mouse; a double click closes a tab; the bar and the colour of the others can be off
 // v0.0.11: Initial release
@@ -47,22 +51,55 @@ public:
     // For a press on a button in this tab: whether it is the second click of a double click whose first one chose the tab. That click
     // brought the buttons under the mouse, so it is none on a button.
     bool isSecondClick(int index, const QMouseEvent *event) const;
+    // Shift+F10; for the menu key Qt sends the event of a menu itself.
+    static bool isMenuKey(const QKeyEvent &key);
+    void rememberPress(int index, const QMouseEvent *event);
+    // The color of each tab; an invalid one is none.
+    void setColors(std::function<QColor(int index)> colorOf);
+
+    // For the board, which draws the same tabs at other places.
+    QStyleOptionTab lookOf(int index) const;
+    QSize sizeOf(int index) const;
+    // Whether the hint with the path shows there: not where the preview says it.
+    bool hintsAt(int index) const { return !m_settings.hasPreviews || index == currentIndex(); }
+    // The shape in the tab's color, with the name when `hasLabel`.
+    void drawTab(QPainter &painter, const QStyleOptionTab &look, int index, bool hasLabel) const;
+    // The bar of the current tab and the veil over the others, over the drawn tab.
+    void drawOver(QPainter &painter, const QRect &tab, int index, Qt::Edge barSide) const;
 
 signals:
     // Both clicks were on this tab.
     void tabDoubleClicked(int index);
+    void tabMiddleClicked(int index);
+    // Beside the tabs.
+    void emptyDoubleClicked();
+    void menuAsked(int index, const QPoint &place);
+    // Another tab is under the mouse, at this place on the screen; -1 is none.
+    void pointedAt(int index, const QRect &place);
+    // Every tab was placed again.
+    void placed();
 
 protected:
     void paintEvent(QPaintEvent *event) override;
     void mousePressEvent(QMouseEvent *event) override;
     void mouseDoubleClickEvent(QMouseEvent *event) override;
+    void keyPressEvent(QKeyEvent *event) override;
+    void mouseReleaseEvent(QMouseEvent *event) override;
+    void contextMenuEvent(QContextMenuEvent *event) override;
+    bool event(QEvent *event) override;
     void tabRemoved(int index) override;
+    QSize tabSizeHint(int index) const override;
+    void initStyleOption(QStyleOptionTab *option, int index) const override;
 
 private:
     TabSettings m_settings;
     QVariant m_pressed;  // the data of the tab the last click was on,
     QPointF m_pressedAt;  // its place on the screen
     quint64 m_pressedTime = 0;
+    std::function<QColor(int)> m_colorOf;
+    mutable int m_drawn = -1;  // the tab whose shape is drawn next
+    int m_middle = -1;         // the tab the middle button went down on
+    int m_pointed = -1;
 };
 
 } // namespace chrono_text

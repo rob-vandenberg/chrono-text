@@ -23,9 +23,10 @@
 class QSettings;
 
 // --- Version ------------------------------------------------------------
-// tabs_page.h 0.1.66
+// tabs_page.h 0.2.82
 
 // --- Version history ----------------------------------------------------
+// v0.2.82: Every setting of the tabs works, except the preview at the document map
 // v0.1.66: Import and Export
 // v0.1.57: The other set of state icons
 // v0.1.54: Initial release
@@ -58,6 +59,15 @@ public:
     QCheckBox *doubleClickBox() const { return m_doubleClick; }
     QCheckBox *lastTabBox() const { return m_lastTab; }
     QCheckBox *otherIconsBox() const { return m_otherIcons; }
+    QCheckBox *hiddenBox() const { return m_hidden; }
+    QCheckBox *rowsBox() const { return m_rows; }
+    QCheckBox *verticalBox() const { return m_vertical; }
+    QCheckBox *smallBox() const { return m_small; }
+    QCheckBox *lockedBox() const { return m_locked; }
+    QSpinBox *longestField() const { return m_longest; }
+    QCheckBox *listBox() const { return m_list; }
+    QCheckBox *recentBox() const { return m_recent; }
+    QCheckBox *previewBox() const { return m_preview; }
 
 private:
     void use(const TabSettings &tabs);
@@ -75,6 +85,15 @@ private:
     QCheckBox *m_doubleClick;
     QCheckBox *m_lastTab;
     QCheckBox *m_otherIcons;
+    QCheckBox *m_hidden;
+    QCheckBox *m_rows;
+    QCheckBox *m_vertical;
+    QCheckBox *m_small;
+    QCheckBox *m_locked;
+    QSpinBox *m_longest;
+    QCheckBox *m_list;
+    QCheckBox *m_recent;
+    QCheckBox *m_preview;
     bool m_isShowing = false;  // the controls are being filled
 };
 

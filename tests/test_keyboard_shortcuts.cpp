@@ -39,9 +39,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_keyboard_shortcuts.cpp 0.2.76
+// test_keyboard_shortcuts.cpp 0.2.82
 
 // --- Version history ----------------------------------------------------
+// v0.2.82: Another free key: Ctrl+Num+7 chooses the 7th tab
 // v0.2.76: Ctrl+K belongs to a command now
 // v0.2.73: Find in Files
 // v0.1.59: The clearer names in Settings
@@ -343,7 +344,7 @@ void TestKeyboardShortcuts::theTextAreaFollowsItsKeys()
              {"Ctrl+Alt+K", Qt::Key_K, Qt::ControlModifier | Qt::AltModifier},
              {"F8", Qt::Key_F8, Qt::NoModifier},
              {"Meta+K", Qt::Key_K, Qt::MetaModifier},
-             {"Ctrl+Num+7", Qt::Key_7, Qt::ControlModifier | Qt::KeypadModifier}}) {
+             {"Ctrl+Num+0", Qt::Key_0, Qt::ControlModifier | Qt::KeypadModifier}}) {
         m_section->assign(deleteLine, key(name));
         fill();
         QTest::keyClick(area(), pressed, modifiers);

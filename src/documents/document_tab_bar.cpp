@@ -21,18 +21,28 @@
 #include "settings/program_scale.h"
 #include "settings/scaled_style.h"
 #include "settings/theme.h"
+#include "tabs/tab_look.h"
 
+#include <QApplication>
+#include <QContextMenuEvent>
 #include <QEvent>
 #include <QGuiApplication>
+#include <QHelpEvent>
+#include <QHoverEvent>
+#include <QKeyEvent>
 #include <QMouseEvent>
 #include <QPainter>
 #include <QPalette>
+#include <QStyle>
 #include <QStyleHints>
 
+#include <utility>
+
 // --- Version ------------------------------------------------------------
-// document_tab_bar.cpp 0.1.67
+// document_tab_bar.cpp 0.2.82
 
 // --- Version history ----------------------------------------------------
+// v0.2.82: Colors, large tabs, a menu, a middle click and what is under the mouse
 // v0.1.67: Nothing follows the mouse any more; the second click of a double click on a tab that got its buttons
 // v0.1.54: The tab under the mouse; a double click closes a tab; the bar and the colour of the others can be off
 // v0.0.37: The tab in front has its own background
@@ -43,6 +53,8 @@ namespace chrono_text {
 namespace {
 
 constexpr int barHeight = 3;       // pixels at 100%
+constexpr int largeExtra = 6;      // a large tab is this much higher
+constexpr double largeText = 1.15;
 constexpr int dimmedAlpha = 90;    // of 255: how much of the window colour lies over a tab that is not current
 
 } // namespace
@@ -51,6 +63,7 @@ DocumentTabBar::DocumentTabBar(QWidget *parent)
     : QTabBar(parent)
 {
     setMovable(true);
+    setAttribute(Qt::WA_Hover);
     setDocumentMode(true);
     setExpanding(false);
     setUsesScrollButtons(true);
@@ -59,6 +72,10 @@ DocumentTabBar::DocumentTabBar(QWidget *parent)
     // The tab in front stands out (the owner, decisions 64 and 65).
     setTabColour(this, [this](bool isSelected) {
         const bool isChosen = isSelected || !m_settings.othersAreDimmed;
+        if (const QColor color = m_colorOf && m_drawn >= 0 ? m_colorOf(m_drawn) : QColor(); color.isValid()) {
+            constexpr double half = 0.5;  // a color is there on the other tabs too, less strong
+            return isChosen ? color : tab_look::mixed(color, themeColour(usesDarkColours() ? ThemeColour::Window : ThemeColour::Base), half);
+        }
         if (usesDarkColours())
             return isChosen ? themeColour(ThemeColour::Midlight) : QColor();
         return themeColour(isChosen ? ThemeColour::Base : ThemeColour::Window);
@@ -69,20 +86,73 @@ void DocumentTabBar::paintEvent(QPaintEvent *event)
 {
     QTabBar::paintEvent(event);
     QPainter painter(this);
+    for (int index = 0; index < count(); ++index)
+        drawOver(painter, tabRect(index), index, Qt::TopEdge);
+}
+
+void DocumentTabBar::drawOver(QPainter &painter, const QRect &tab, int index, Qt::Edge barSide) const
+{
+    if (index == currentIndex()) {
+        const int width = scaledSize(barHeight);
+        if (m_settings.hasBar)
+            painter.fillRect(barSide == Qt::TopEdge ? QRect(tab.left(), tab.top(), tab.width(), width) : QRect(tab.left(), tab.top(), width, tab.height()), palette().color(QPalette::Highlight));
+        return;
+    }
+    // Not over a color: its name would be hard to read.
+    if (!m_settings.othersAreDimmed || (m_colorOf && m_colorOf(index).isValid()))
+        return;
     QColor dimmed = palette().color(QPalette::Window);
     dimmed.setAlpha(dimmedAlpha);
-    for (int index = 0; index < count(); ++index) {
-        const QRect tab = tabRect(index);
-        if (index == currentIndex() && m_settings.hasBar)
-            painter.fillRect(QRect(tab.left(), tab.top(), tab.width(), scaledSize(barHeight)), palette().color(QPalette::Highlight));
-        else if (index != currentIndex() && m_settings.othersAreDimmed)
-            painter.fillRect(tab, dimmed);
-    }
+    painter.fillRect(tab, dimmed);
+}
+
+void DocumentTabBar::setColors(std::function<QColor(int)> colorOf)
+{
+    m_colorOf = std::move(colorOf);
+    update();
+}
+
+void DocumentTabBar::initStyleOption(QStyleOptionTab *option, int index) const
+{
+    QTabBar::initStyleOption(option, index);
+    m_drawn = index;  // the bar draws a tab right after it asked how
+}
+
+QSize DocumentTabBar::tabSizeHint(int index) const
+{
+    const QSize size = QTabBar::tabSizeHint(index);
+    return m_settings.isSmall ? size : size + QSize(0, scaledSize(largeExtra));
+}
+
+QStyleOptionTab DocumentTabBar::lookOf(int index) const
+{
+    QStyleOptionTab look;
+    initStyleOption(&look, index);
+    return look;
+}
+
+QSize DocumentTabBar::sizeOf(int index) const
+{
+    return tabSizeHint(index);
+}
+
+void DocumentTabBar::drawTab(QPainter &painter, const QStyleOptionTab &look, int index, bool hasLabel) const
+{
+    m_drawn = index;
+    painter.setFont(font());
+    style()->drawControl(hasLabel ? QStyle::CE_TabBarTab : QStyle::CE_TabBarTabShape, &look, &painter, this);
 }
 
 void DocumentTabBar::setSettings(const TabSettings &settings)
 {
     m_settings = settings;
+    setMovable(!settings.isLocked);
+    QFont larger = QApplication::font(this);
+    if (larger.pointSizeF() > 0)
+        larger.setPointSizeF(larger.pointSizeF() * largeText);
+    else
+        larger.setPixelSize(qRound(larger.pixelSize() * largeText));
+    setFont(settings.isSmall ? QFont() : larger);
     update();
 }
 
@@ -91,6 +161,7 @@ void DocumentTabBar::placeTabs()
     // As for another font: Qt measures every tab again and keeps the current one in view.
     QEvent measure(QEvent::FontChange);
     QTabBar::changeEvent(&measure);
+    emit placed();
 }
 
 bool DocumentTabBar::isSecondClick(int index, const QMouseEvent *event) const
@@ -109,10 +180,61 @@ void DocumentTabBar::tabRemoved(int index)
 
 void DocumentTabBar::mousePressEvent(QMouseEvent *event)
 {
-    m_pressed = tabData(tabAt(event->position().toPoint()));
+    const int index = tabAt(event->position().toPoint());
+    rememberPress(index, event);
+    m_middle = event->button() == Qt::MiddleButton ? index : -1;
+    emit pointedAt(-1, {});
+    QTabBar::mousePressEvent(event);
+}
+
+void DocumentTabBar::rememberPress(int index, const QMouseEvent *event)
+{
+    m_pressed = tabData(index);
     m_pressedAt = event->globalPosition();
     m_pressedTime = event->timestamp();
-    QTabBar::mousePressEvent(event);
+}
+
+void DocumentTabBar::mouseReleaseEvent(QMouseEvent *event)
+{
+    QTabBar::mouseReleaseEvent(event);
+    const int middle = std::exchange(m_middle, -1);
+    if (event->button() == Qt::MiddleButton && middle >= 0 && tabAt(event->position().toPoint()) == middle)
+        emit tabMiddleClicked(middle);
+}
+
+bool DocumentTabBar::isMenuKey(const QKeyEvent &key)
+{
+    return key.key() == Qt::Key_F10 && key.modifiers() == Qt::ShiftModifier;
+}
+
+void DocumentTabBar::keyPressEvent(QKeyEvent *event)
+{
+    if (isMenuKey(*event) && currentIndex() >= 0)
+        emit menuAsked(currentIndex(), mapToGlobal(tabRect(currentIndex()).bottomLeft()));
+    else
+        QTabBar::keyPressEvent(event);
+}
+
+void DocumentTabBar::contextMenuEvent(QContextMenuEvent *event)
+{
+    const bool isByKey = event->reason() == QContextMenuEvent::Keyboard;
+    const int index = isByKey ? currentIndex() : tabAt(event->pos());
+    if (index >= 0)
+        emit menuAsked(index, isByKey ? mapToGlobal(tabRect(index).bottomLeft()) : event->globalPos());
+}
+
+bool DocumentTabBar::event(QEvent *event)
+{
+    if (event->type() == QEvent::HoverMove || event->type() == QEvent::HoverLeave || event->type() == QEvent::Hide) {
+        const int index = event->type() == QEvent::HoverMove ? tabAt(static_cast<QHoverEvent *>(event)->position().toPoint()) : -1;
+        if (index != m_pointed) {
+            m_pointed = index;
+            emit pointedAt(index, index < 0 ? QRect() : QRect(mapToGlobal(tabRect(index).topLeft()), tabRect(index).size()));
+        }
+    }
+    if (event->type() == QEvent::ToolTip && !hintsAt(tabAt(static_cast<QHelpEvent *>(event)->pos())))
+        return true;
+    return QTabBar::event(event);
 }
 
 void DocumentTabBar::mouseDoubleClickEvent(QMouseEvent *event)
@@ -123,6 +245,8 @@ void DocumentTabBar::mouseDoubleClickEvent(QMouseEvent *event)
     QTabBar::mouseDoubleClickEvent(event);
     if (event->button() == Qt::LeftButton && isSameTab)
         emit tabDoubleClicked(index);
+    if (event->button() == Qt::LeftButton && index < 0 && !m_pressed.isValid())
+        emit emptyDoubleClicked();
 }
 
 } // namespace chrono_text

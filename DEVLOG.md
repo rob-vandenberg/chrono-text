@@ -413,3 +413,7 @@ The first part of the View menu, how the text is shown: Show Symbol, Word wrap, 
 ## 0.2.81 (16 December 2026)
 
 The second part of the View menu: Full Screen, Post-It, Distraction Free, Always on Top, View Current File in, Summary and Monitoring. Text Direction stays grey: the text area can't do it on Linux. Tried with a window manager under X11 and Wayland.
+
+## 0.2.82 (16 December 2026)
+
+The third part of the View menu, the tabs: the submenu Tab with five colors, the menu of a tab, several rows, a column at the side, hidden and large tabs, the longest name, the list of Ctrl+Tab, and the small picture of another tab's text.

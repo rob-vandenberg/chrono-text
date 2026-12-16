@@ -32,9 +32,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// document.cpp 0.2.81
+// document.cpp 0.2.82
 
 // --- Version history ----------------------------------------------------
+// v0.2.82: The color of its tab
 // v0.2.81: The tab that follows its file
 // v0.2.80: Word wrap
 // v0.2.77: A file without write permission can be changed here; only saving it fails
@@ -196,6 +197,12 @@ void Document::setWrapsLines(bool wraps)
 bool Document::isPinned() const
 {
     return m_pinned;
+}
+
+void Document::setTabColor(int color)
+{
+    m_tabColor = std::clamp(color, 0, tabColors);
+    emit stateChanged();
 }
 
 void Document::setPinned(bool pinned)

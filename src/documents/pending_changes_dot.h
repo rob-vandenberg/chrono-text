@@ -17,12 +17,14 @@
 
 #pragma once
 
+#include <QColor>
 #include <QWidget>
 
 // --- Version ------------------------------------------------------------
-// pending_changes_dot.h 0.1.67
+// pending_changes_dot.h 0.2.82
 
 // --- Version history ----------------------------------------------------
+// v0.2.82: A ring around it on a tab with a color
 // v0.1.67: Initial release
 
 namespace chrono_text {
@@ -35,9 +37,16 @@ class PendingChangesDot : public QWidget
 
 public:
     explicit PendingChangesDot(QWidget *parent = nullptr);
+    static QColor color();
+    void draw(QPainter &painter, const QRect &place) const;
+    // Around the dot, so that it can be seen on every color of a tab; an invalid color is no ring.
+    void setRing(const QColor &color);
 
 protected:
     void paintEvent(QPaintEvent *event) override;
+
+private:
+    QColor m_ring;
 };
 
 } // namespace chrono_text

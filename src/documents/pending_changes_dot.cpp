@@ -22,9 +22,10 @@
 #include <QPainter>
 
 // --- Version ------------------------------------------------------------
-// pending_changes_dot.cpp 0.1.67
+// pending_changes_dot.cpp 0.2.82
 
 // --- Version history ----------------------------------------------------
+// v0.2.82: A ring around it on a tab with a color
 // v0.1.67: Initial release
 
 namespace chrono_text {
@@ -32,6 +33,7 @@ namespace chrono_text {
 namespace {
 
 constexpr int dotSize = 11;  // pixels at 100%
+constexpr int ringWidth = 2;
 constexpr QColor dotColor(0x50, 0x50, 0xFF);
 
 } // namespace
@@ -40,16 +42,39 @@ PendingChangesDot::PendingChangesDot(QWidget *parent)
     : QWidget(parent)
 {
     setAttribute(Qt::WA_TransparentForMouseEvents);  // a click on it is one on the tab
-    resize(scaledSize(dotSize), scaledSize(dotSize));
+    setRing({});
+}
+
+QColor PendingChangesDot::color()
+{
+    return dotColor;
+}
+
+void PendingChangesDot::setRing(const QColor &color)
+{
+    m_ring = color;
+    const int side = scaledSize(dotSize) + (color.isValid() ? 2 * scaledSize(ringWidth) : 0);
+    resize(side, side);
+    update();
 }
 
 void PendingChangesDot::paintEvent(QPaintEvent *)
 {
     QPainter painter(this);
+    draw(painter, rect());
+}
+
+void PendingChangesDot::draw(QPainter &painter, const QRect &place) const
+{
     painter.setRenderHint(QPainter::Antialiasing);
     painter.setPen(Qt::NoPen);
+    if (m_ring.isValid()) {
+        painter.setBrush(m_ring);
+        painter.drawEllipse(QRectF(place));
+    }
+    const int ring = m_ring.isValid() ? scaledSize(ringWidth) : 0;
     painter.setBrush(dotColor);
-    painter.drawEllipse(QRectF(rect()));
+    painter.drawEllipse(QRectF(place).adjusted(ring, ring, -ring, -ring));
 }
 
 } // namespace chrono_text

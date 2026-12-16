@@ -20,9 +20,10 @@
 class QSettings;
 
 // --- Version ------------------------------------------------------------
-// tab_settings.h 0.1.57
+// tab_settings.h 0.2.82
 
 // --- Version history ----------------------------------------------------
+// v0.2.82: Hidden, several rows, vertical, large, locked, the longest name, Ctrl+Tab and the preview
 // v0.1.57: The other set of state icons
 // v0.1.54: Initial release
 
@@ -38,6 +39,17 @@ struct TabSettings {
     bool doubleClickCloses = false;
     bool closingTheLastLeaves = false;  // the program, instead of making a new tab
     bool hasOtherIcons = false;         // the other set of icons for saved, unsaved and read-only
+    bool isHidden = false;
+    bool hasRows = false;               // as many rows as the tabs need
+    bool isVertical = false;            // one below the other, at the left side; goes before several rows
+    bool isSmall = true;
+    bool isLocked = false;              // a tab can't be dragged to another place
+    bool onlyPinnedHavePins = false;
+    bool switchesWithList = true;       // Ctrl+Tab
+    bool switchesToRecent = true;       // in the order they were used; else in the order of the tabs
+    bool hasPreviews = false;
+    int longestName = 0;                // in characters; 0 is no limit
+    static constexpr int longestLimit = 1000;
     bool operator==(const TabSettings &) const = default;
 };
 

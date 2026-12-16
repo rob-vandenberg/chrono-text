@@ -1,9 +1,10 @@
 #include "menus.h"
 
 // --- Version ------------------------------------------------------------
-// view_menu.cpp 0.2.81
+// view_menu.cpp 0.2.82
 
 // --- Version history ----------------------------------------------------
+// v0.2.82: The submenu Tab
 // v0.2.81: The modes of the window, the browsers, Summary and Monitoring
 // v0.2.80: How the text is shown: symbols, word wrap, folding and hidden lines
 // v0.0.5: Every text is marked for translation
@@ -43,32 +44,32 @@ const MenuDefinition &viewMenu()
         {1, QT_TRANSLATE_NOOP("Menu", "Mo&ve to New Instance")},
         {1, QT_TRANSLATE_NOOP("Menu", "&Open in New Instance")},
         {0, QT_TRANSLATE_NOOP("Menu", "Ta&b")},
-        {1, QT_TRANSLATE_NOOP("Menu", "1st Tab"), "Ctrl+Num+1"},
-        {1, QT_TRANSLATE_NOOP("Menu", "2nd Tab"), "Ctrl+Num+2"},
-        {1, QT_TRANSLATE_NOOP("Menu", "3rd Tab"), "Ctrl+Num+3"},
-        {1, QT_TRANSLATE_NOOP("Menu", "4th Tab"), "Ctrl+Num+4"},
-        {1, QT_TRANSLATE_NOOP("Menu", "5th Tab"), "Ctrl+Num+5"},
-        {1, QT_TRANSLATE_NOOP("Menu", "6th Tab"), "Ctrl+Num+6"},
-        {1, QT_TRANSLATE_NOOP("Menu", "7th Tab"), "Ctrl+Num+7"},
-        {1, QT_TRANSLATE_NOOP("Menu", "8th Tab"), "Ctrl+Num+8"},
-        {1, QT_TRANSLATE_NOOP("Menu", "9th Tab"), "Ctrl+Num+9"},
+        {1, QT_TRANSLATE_NOOP("Menu", "1st Tab"), "Ctrl+Num+1", Command::Tab1},
+        {1, QT_TRANSLATE_NOOP("Menu", "2nd Tab"), "Ctrl+Num+2", Command::Tab2},
+        {1, QT_TRANSLATE_NOOP("Menu", "3rd Tab"), "Ctrl+Num+3", Command::Tab3},
+        {1, QT_TRANSLATE_NOOP("Menu", "4th Tab"), "Ctrl+Num+4", Command::Tab4},
+        {1, QT_TRANSLATE_NOOP("Menu", "5th Tab"), "Ctrl+Num+5", Command::Tab5},
+        {1, QT_TRANSLATE_NOOP("Menu", "6th Tab"), "Ctrl+Num+6", Command::Tab6},
+        {1, QT_TRANSLATE_NOOP("Menu", "7th Tab"), "Ctrl+Num+7", Command::Tab7},
+        {1, QT_TRANSLATE_NOOP("Menu", "8th Tab"), "Ctrl+Num+8", Command::Tab8},
+        {1, QT_TRANSLATE_NOOP("Menu", "9th Tab"), "Ctrl+Num+9", Command::Tab9},
         {1, menuSeparator},
-        {1, QT_TRANSLATE_NOOP("Menu", "First Tab")},
-        {1, QT_TRANSLATE_NOOP("Menu", "Last Tab")},
-        {1, QT_TRANSLATE_NOOP("Menu", "Next Tab"), "Ctrl+PgDown"},
-        {1, QT_TRANSLATE_NOOP("Menu", "Previous Tab"), "Ctrl+PgUp"},
+        {1, QT_TRANSLATE_NOOP("Menu", "First Tab"), "", Command::FirstTab},
+        {1, QT_TRANSLATE_NOOP("Menu", "Last Tab"), "", Command::LastTab},
+        {1, QT_TRANSLATE_NOOP("Menu", "Next Tab"), "Ctrl+PgDown", Command::NextTab},
+        {1, QT_TRANSLATE_NOOP("Menu", "Previous Tab"), "Ctrl+PgUp", Command::PreviousTab},
         {1, menuSeparator},
-        {1, QT_TRANSLATE_NOOP("Menu", "Move to Start")},
-        {1, QT_TRANSLATE_NOOP("Menu", "Move to End")},
-        {1, QT_TRANSLATE_NOOP("Menu", "Move Tab Forward"), "Ctrl+Shift+PgDown"},
-        {1, QT_TRANSLATE_NOOP("Menu", "Move Tab Backward"), "Ctrl+Shift+PgUp"},
+        {1, QT_TRANSLATE_NOOP("Menu", "Move to Start"), "", Command::MoveTabToStart},
+        {1, QT_TRANSLATE_NOOP("Menu", "Move to End"), "", Command::MoveTabToEnd},
+        {1, QT_TRANSLATE_NOOP("Menu", "Move Tab Forward"), "Ctrl+Shift+PgDown", Command::MoveTabForward},
+        {1, QT_TRANSLATE_NOOP("Menu", "Move Tab Backward"), "Ctrl+Shift+PgUp", Command::MoveTabBackward},
         {1, menuSeparator},
-        {1, QT_TRANSLATE_NOOP("Menu", "Apply Color 1")},
-        {1, QT_TRANSLATE_NOOP("Menu", "Apply Color 2")},
-        {1, QT_TRANSLATE_NOOP("Menu", "Apply Color 3")},
-        {1, QT_TRANSLATE_NOOP("Menu", "Apply Color 4")},
-        {1, QT_TRANSLATE_NOOP("Menu", "Apply Color 5")},
-        {1, QT_TRANSLATE_NOOP("Menu", "Remove Color")},
+        {1, QT_TRANSLATE_NOOP("Menu", "Apply Color 1"), "", Command::TabColor1},
+        {1, QT_TRANSLATE_NOOP("Menu", "Apply Color 2"), "", Command::TabColor2},
+        {1, QT_TRANSLATE_NOOP("Menu", "Apply Color 3"), "", Command::TabColor3},
+        {1, QT_TRANSLATE_NOOP("Menu", "Apply Color 4"), "", Command::TabColor4},
+        {1, QT_TRANSLATE_NOOP("Menu", "Apply Color 5"), "", Command::TabColor5},
+        {1, QT_TRANSLATE_NOOP("Menu", "Remove Color"), "", Command::RemoveTabColor},
         {0, QT_TRANSLATE_NOOP("Menu", "&Word wrap"), "", Command::WordWrap},
         {0, QT_TRANSLATE_NOOP("Menu", "Focus on &Another View"), "F8"},
         {0, QT_TRANSLATE_NOOP("Menu", "&Hide Lines"), "Alt+H", Command::HideLines},

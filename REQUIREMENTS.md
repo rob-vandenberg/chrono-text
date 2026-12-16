@@ -435,7 +435,7 @@ to 4), and the owner's decisions.
           imported, and a message names it. A theme holds only colors, fonts and words: it can make nothing run or open.
       15. "Export..." writes the theme as the window shows it, with the changes that are not saved yet, to a file. A damaged theme can't be exported or saved as new.
       16. A theme that comes or goes is at once in the lists of the page Theme and of this window.
-      17. Grey in the list: global styles of later steps (marks, the colors of tabs and the like). "Search result" comes with Find in Files.
+      17. Grey in the list: global styles of later steps (marks, the other colors of tabs and the like). "Search result" comes with Find in Files.
 8. Keyboard shortcuts: every working command with its keys, in the sub-sections File, Edit, Search, View, Encoding,
    Language (the commands of that menu), Text area, Settings, Other and Custom (see Custom texts). A sub-section without
    commands is left out, except Custom.
@@ -513,7 +513,7 @@ to 4), and the owner's decisions.
       Closing: a double click closes a tab (off), when both clicks were on that tab; closing the last tab leaves the program (off). Both ask
       about unsaved text as Close does. The program is left after every command to close that leaves no tab, also when the only tab
       was an empty new one; Cancel stays. It is not left when an opened file takes the place of the empty tab, or after No to "Keep non
-      existing file". The other set of state icons (off). Grey: the rest of Tab bar, Only the pin of pinned tabs (until the tabs have a menu that can pin), Ctrl+Tab and Preview.
+      existing file". The other set of state icons (off). The rest of Tab bar, Only the pin of pinned tabs, Ctrl+Tab and Preview: see "The tabs" below. Grey: the preview at the document map.
    2. Toolbar and menus. Show the status bar (on), and under it the six boxes of its right click menu, always the same in both places: a
       box ticked in that menu is kept at once, one ticked here with Apply or OK. While the status bar is hidden they are
       grey, and a message brings it back for as long as the message shows, without moving the text. Only the file name in the title bar (off). Grey:
@@ -801,6 +801,26 @@ to 4), and the owner's decisions.
    2. A file that became shorter, or that is a new file with the same name, is read from its start. It stops when the file is gone, with a message in the status bar, and when the tab gets another file name. A next start of the program doesn't go on with it.
    3. Once something was added, Undo no longer goes back to before it.
 6. Text Direction RTL and LTR are grey: the text area can't do that on Linux.
+
+### The tabs (the View menu and Settings › Window › Tabs; description 20)
+
+1. View › Tab chooses the 1st to the 9th tab, the first, last, next and previous one (round), and moves the current tab to the start, the end, forward or backward. Apply Color 1 to 5 and Remove Color: the color is in front of each item.
+   A colored tab shows its color when it isn't the active one too, less strong. The color is kept with the open file. The five colors are those of the theme, for light and dark; a theme without them has those of the default theme.
+   A color on which the name can't be read well is moved towards the plain tab. Where the dot for unsaved changes can't be seen well on a color, it has a ring around it.
+2. The menu of a tab (right click; that tab becomes the active one; or the menu key or Shift+F10 on the tabs): Close, Close Multiple Tabs, Pin or Unpin, Save, Save As..., Open into, Rename..., Move to Trash, Reload, Print..., Read-Only,
+   Read-Only Permission, Copy to Clipboard, Move Document and Apply Color to Tab. What doesn't work yet is grey. A right click beside the tabs opens no menu, a double click there makes a new tab, and a middle click on a tab closes it.
+3. Settings › Window › Tabs, all off unless said:
+   1. Hide: no tabs; the title of the window names the file.
+   2. Several rows: as many rows as the tabs need, at most half of the window; then they scroll.
+   3. Vertical: the tabs stand one below the other at the left side. The width can be dragged, and is kept. It goes before Several rows, which is grey then.
+   4. Small tabs (on): off makes the tabs higher, with larger text.
+   5. Lock the order: a tab can't be dragged. The commands that move it still do.
+   6. Longest name, 0 is no limit: a longer name is cut in the middle with "...", so that the extension stays; the hint has the whole path.
+   7. Only the pin of pinned tabs: the other tabs have no pin button.
+   The dot, and no room for buttons on inactive tabs, are the same in every form.
+4. Ctrl+Tab and Ctrl+Shift+Tab. Show a list (on): the open files in the middle of the window as long as Ctrl is held, with the sign of their state, name and folder. Tab, the arrows and the mouse choose; letting go of Ctrl or a click opens, Esc leaves it.
+   Without the list each press goes to another tab at once. Most recently used first (on): the order in which the tabs were used, else that of the tabs. A key the user gave to a command goes before it.
+5. Preview, When pointing at a tab: after half a second a small picture of that tab's text, with its path in place of the hint; never for the active tab.
 
 ### Bookmarks and changed lines (the Search menu; description 17, version 2)
 

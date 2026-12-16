@@ -20,12 +20,14 @@
 #include <QSettings>
 #include <QString>
 
+#include <algorithm>
 #include <array>
 
 // --- Version ------------------------------------------------------------
-// tab_settings.cpp 0.1.57
+// tab_settings.cpp 0.2.82
 
 // --- Version history ----------------------------------------------------
+// v0.2.82: The settings of the tab bar, Ctrl+Tab and the preview
 // v0.1.57: The other set of state icons
 // v0.1.54: Initial release
 
@@ -37,14 +39,24 @@ struct Kept {
     const char *key;
     bool TabSettings::*value;
 };
-constexpr std::array<Kept, 8> all{{{"tabs/bar-on-active", &TabSettings::hasBar},
+constexpr std::array<Kept, 17> all{{{"tabs/bar-on-active", &TabSettings::hasBar},
                                    {"tabs/others-dimmed", &TabSettings::othersAreDimmed},
                                    {"tabs/close-button", &TabSettings::hasCloseButton},
                                    {"tabs/pin-button", &TabSettings::hasPinButton},
                                    {"tabs/buttons-on-others", &TabSettings::othersHaveButtons},
                                    {"tabs/double-click-closes", &TabSettings::doubleClickCloses},
                                    {"tabs/closing-last-leaves", &TabSettings::closingTheLastLeaves},
-                                   {"tabs/other-icons", &TabSettings::hasOtherIcons}}};
+                                   {"tabs/other-icons", &TabSettings::hasOtherIcons},
+                                   {"tabs/hidden", &TabSettings::isHidden},
+                                   {"tabs/several-rows", &TabSettings::hasRows},
+                                   {"tabs/vertical", &TabSettings::isVertical},
+                                   {"tabs/small", &TabSettings::isSmall},
+                                   {"tabs/locked", &TabSettings::isLocked},
+                                   {"tabs/only-pinned-have-pins", &TabSettings::onlyPinnedHavePins},
+                                   {"tabs/switch-with-list", &TabSettings::switchesWithList},
+                                   {"tabs/switch-to-recent", &TabSettings::switchesToRecent},
+                                   {"tabs/previews", &TabSettings::hasPreviews}}};
+const QString longestKey = QStringLiteral("tabs/longest-name");
 
 } // namespace
 
@@ -55,6 +67,7 @@ TabSettings keptTabSettings(const QSettings *settings)
         return tabs;
     for (const Kept &each : all)
         tabs.*each.value = settings->value(QLatin1String(each.key), tabs.*each.value).toBool();
+    tabs.longestName = std::clamp(settings->value(longestKey, tabs.longestName).toInt(), 0, TabSettings::longestLimit);
     return tabs;
 }
 
@@ -62,6 +75,7 @@ void keepTabSettings(QSettings &settings, const TabSettings &tabs)
 {
     for (const Kept &each : all)
         settings.setValue(QLatin1String(each.key), tabs.*each.value);
+    settings.setValue(longestKey, tabs.longestName);
 }
 
 } // namespace chrono_text

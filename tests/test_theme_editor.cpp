@@ -59,9 +59,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_theme_editor.cpp 0.2.72
+// test_theme_editor.cpp 0.2.82
 
 // --- Version history ----------------------------------------------------
+// v0.2.82: The tab colors work
 // v0.2.72: The list of search results
 // v0.2.69: What every sample has comes behind the parts of the language
 // v0.1.68: The dropdown of the parts; larger numbers in the samples
@@ -1170,7 +1171,8 @@ void TestThemeEditor::whatComesLaterIsGrey()
     QCOMPARE(parts->count(), 54);  // with the line
     QVERIFY(isEnabled("Normal text"));
     QVERIFY(!isEnabled("Mark 1"));
-    QVERIFY(!isEnabled("Tab color 1"));
+    QVERIFY(isEnabled("Tab color 1"));
+    QVERIFY(!isEnabled("Other tabs"));
     // All seven are in view at the first size of the window, which the screen of the test is too low for.
     const QWidget *view = page()->parentWidget()->parentWidget();
     constexpr int firstHeight = 820;

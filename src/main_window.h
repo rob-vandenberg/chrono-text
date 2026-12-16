@@ -33,6 +33,7 @@ class LanguageMenu;
 class LineEndingMenu;
 class BeginEndSelect;
 class ColumnEditor;
+class TabCommands;
 class TextEditing;
 class ViewCommands;
 class WindowModes;
@@ -47,9 +48,10 @@ class DocumentCommands;
 }
 
 // --- Version ------------------------------------------------------------
-// main_window.h 0.2.81
+// main_window.h 0.2.82
 
 // --- Version history ----------------------------------------------------
+// v0.2.82: The submenu Tab, Ctrl+Tab and the preview
 // v0.2.81: The modes of the window, the browsers, Summary and Monitoring
 // v0.2.80: The View menu
 // v0.2.79: Auto-Completion
@@ -116,6 +118,7 @@ public:
     chrono_text::AutoCompletion *autoCompletion() const { return m_completion; }
     chrono_text::WindowModes *windowModes() const { return m_modes; }
     chrono_text::FileViewCommands *fileViewCommands() const { return m_fileView; }
+    chrono_text::TabCommands *tabCommands() const { return m_tabCommands; }
     chrono_text::CharacterPanel *characterPanel() const { return m_characters; }
     chrono_text::ClipboardPanel *clipboardPanel() const { return m_clipboard; }
     chrono_text::ResultsPanel *resultsPanel() const { return m_results; }
@@ -203,6 +206,7 @@ private:
     chrono_text::ViewCommands *m_view = nullptr;
     chrono_text::FileViewCommands *m_fileView = nullptr;
     chrono_text::WindowModes *m_modes = nullptr;
+    chrono_text::TabCommands *m_tabCommands = nullptr;
     chrono_text::AutoCompletion *m_completion = nullptr;
     chrono_text::CharacterPanel *m_characters = nullptr;
     chrono_text::ClipboardPanel *m_clipboard = nullptr;

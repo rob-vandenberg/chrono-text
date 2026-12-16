@@ -38,9 +38,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// session_store.cpp 0.2.80
+// session_store.cpp 0.2.82
 
 // --- Version history ----------------------------------------------------
+// v0.2.82: The color of a tab
 // v0.2.80: Word wrap and the folded parts
 // v0.2.76: Comments, inserting, clipboard, On Selection, Paste Special and Read-Only
 // v0.2.70: Bookmarks and changed lines
@@ -187,6 +188,7 @@ bool SessionStore::restore(const FileSettings &settings)
                 document->setKnownDiskState(false, {}, -1);  // so the tab asks whether to keep it
         }
         document->setPinned(tab.value(QStringLiteral("pinned")).toBool());
+        document->setTabColor(tab.value(QStringLiteral("tabColor")).toInt());
         document->setReadOnly(tab.value(QStringLiteral("readOnly")).toBool());
         if (tab.contains(QStringLiteral("wordWrap")))
             document->setWrapsLines(tab.value(QStringLiteral("wordWrap")).toBool());
@@ -247,6 +249,8 @@ bool SessionStore::store(bool isAnswered)
         tab.insert(QStringLiteral("path"), document->path());
         tab.insert(QStringLiteral("new"), document->newNumber());
         tab.insert(QStringLiteral("pinned"), document->isPinned());
+        if (document->tabColor() > 0)
+            tab.insert(QStringLiteral("tabColor"), document->tabColor());
         tab.insert(QStringLiteral("readOnly"), document->isReadOnly());
         tab.insert(QStringLiteral("encoding"), document->encoding());
         tab.insert(QStringLiteral("lineEnding"), document->lineEnding());

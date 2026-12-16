@@ -3,9 +3,10 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// menu_table.h 0.2.81
+// menu_table.h 0.2.82
 
 // --- Version history ----------------------------------------------------
+// v0.2.82: The submenu Tab
 // v0.2.81: The modes of the window, the browsers, Summary and Monitoring
 // v0.2.80: The View menu: symbols, word wrap, folding and hidden lines
 // v0.2.79: The commands of Auto-Completion
@@ -225,6 +226,29 @@ enum class Command {
     UnfoldLevel6,
     UnfoldLevel7,
     UnfoldLevel8,
+    Tab1,
+    Tab2,
+    Tab3,
+    Tab4,
+    Tab5,
+    Tab6,
+    Tab7,
+    Tab8,
+    Tab9,
+    FirstTab,
+    LastTab,
+    NextTab,
+    PreviousTab,
+    MoveTabToStart,
+    MoveTabToEnd,
+    MoveTabForward,
+    MoveTabBackward,
+    TabColor1,
+    TabColor2,
+    TabColor3,
+    TabColor4,
+    TabColor5,
+    RemoveTabColor,
 };
 
 // The text of a separator line.

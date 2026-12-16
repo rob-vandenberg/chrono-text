@@ -1,10 +1,11 @@
 cmake_minimum_required(VERSION 3.16)
-project(chrono-text VERSION 0.2.81 LANGUAGES CXX)
+project(chrono-text VERSION 0.2.82 LANGUAGES CXX)
 
 # --- Version ------------------------------------------------------------
-# CMakeLists.txt 0.2.81
+# CMakeLists.txt 0.2.82
 
 # --- Version history ----------------------------------------------------
+# v0.2.82: The folder src/tabs and test_tabs
 # v0.2.81: The View menu: the modes of the window, the browsers, Summary and Monitoring
 # v0.2.80: The View menu: symbols, word wrap, folding and hidden lines
 # v0.2.79: Auto-Completion, with the definition files of the languages
@@ -335,6 +336,12 @@ add_library(chrono_text_core STATIC
     src/menus/view_menu.cpp
     src/menus/encoding_menu.cpp
     src/menus/help_menu.cpp
+    src/tabs/tab_board.cpp
+    src/tabs/tab_commands.cpp
+    src/tabs/tab_look.cpp
+    src/tabs/tab_menu.cpp
+    src/tabs/tab_preview.cpp
+    src/tabs/tab_switcher.cpp
     src/view/browsers.cpp
     src/view/file_monitor.cpp
     src/view/file_view_commands.cpp
@@ -626,6 +633,12 @@ target_compile_options(test_view_window PRIVATE -Wall -Wextra -Wpedantic)
 target_link_libraries(test_view_window PRIVATE chrono_text_core Qt6::Test)
 add_test(NAME test_view_window COMMAND test_view_window)
 set_tests_properties(test_view_window PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+
+add_executable(test_tabs tests/test_tabs.cpp)
+target_compile_options(test_tabs PRIVATE -Wall -Wextra -Wpedantic)
+target_link_libraries(test_tabs PRIVATE chrono_text_core Qt6::Test)
+add_test(NAME test_tabs COMMAND test_tabs)
+set_tests_properties(test_tabs PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
 
 add_executable(test_file_attributes tests/test_file_attributes.cpp)
 target_compile_options(test_file_attributes PRIVATE -Wall -Wextra -Wpedantic)
