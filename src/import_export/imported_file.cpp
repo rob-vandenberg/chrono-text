@@ -1,0 +1,187 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+//
+// Chrono Text, a text editor for Linux.
+// Copyright (C) 2026 Rob Vandenberg <RobVandenberg64@gmail.com>
+//
+// This program is free software: you can redistribute it and/or modify it
+// under the terms of the GNU Affero General Public License version 3 as
+// published by the Free Software Foundation.
+//
+// This program is distributed in the hope that it will be useful, but
+// WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU Affero
+// General Public License for more details.
+//
+// You should have received a copy of the GNU Affero General Public License
+// along with this program. If not, see <https://www.gnu.org/licenses/>.
+
+#include "import_export/imported_file.h"
+
+#include "documents/theme_folder.h"
+#include "import_export/added_shortcuts.h"
+#include "import_export/shortcuts_file.h"
+#include "settings_pages/themes_part.h"
+
+#include <QCoreApplication>
+#include <QFile>
+#include <QFileInfo>
+
+#include <algorithm>
+
+// --- Version ------------------------------------------------------------
+// imported_file.cpp 0.2.97
+
+// --- Version history ----------------------------------------------------
+// v0.2.97: Initial release
+
+namespace chrono_text {
+
+namespace {
+
+constexpr qint64 largestFile = 100 * 1024 * 1024;  // bytes; a file with many themes is a few percent of this
+
+constexpr qsizetype largestStart = 1000;  // bytes; XML starts with a <, JSON with a {
+
+const QString programName = QStringLiteral("Chrono Text");
+
+QString text(const char *sentence)
+{
+    return QCoreApplication::translate("Import", sentence);
+}
+
+void findJson(ImportedFile &found, const QByteArray &bytes, const KeyboardCommands &commands)
+{
+    const CSettingsFile::Content content = CSettingsFile::parse(bytes, programName);
+    if (content.problem != CSettingsFile::Problem::None) {
+        found.problem = content.problem == CSettingsFile::Problem::OtherProgram ? ImportedFile::Problem::OtherProgram : ImportedFile::Problem::Nothing;
+        found.program = content.program;
+        return;
+    }
+    const auto add = [&](ImportedPart::Kind kind, std::function<CImportedSettings()> values) {
+        found.parts.push_back({kind, found.path, content.created, std::move(values), {}, {}});
+    };
+    if (content.parts.value(CSettingsFile::settingsPart).isObject()) {
+        CImportedSettings settings;
+        settings.values = CSettingsFile::values(content.parts.value(CSettingsFile::settingsPart).toObject(), settings.skipped);
+        CImportedSettings shortcuts;
+        if (content.isOld) {  // all settings together
+            for (auto each = settings.values.begin(); each != settings.values.end();) {
+                const bool isTheme = ThemesPart::isTheme(each.key());
+                if (isTheme) {
+                    if (const auto theme = ThemesPart::themeFile(each.key(), each.value().toString()))
+                        found.parts.push_back({ImportedPart::Kind::Theme, found.path, {}, {}, theme->first, theme->second});
+                    else
+                        ++settings.skipped;
+                }
+                const bool isShortcut = shortcuts_file::isOne(each.key());
+                if (isShortcut)
+                    shortcuts.values.insert(each.key(), each.value());
+                each = isTheme || isShortcut ? settings.values.erase(each) : std::next(each);
+            }
+        }
+        add(ImportedPart::Kind::Settings, [settings] { return settings; });
+        if (!shortcuts.values.isEmpty())
+            add(ImportedPart::Kind::Shortcuts, [shortcuts] { return shortcuts; });
+    }
+    if (content.parts.value(shortcuts_file::shortcutsPart).isObject() || content.parts.value(shortcuts_file::customTextsPart).isArray())
+        add(ImportedPart::Kind::Shortcuts, [parts = content.parts, &commands] { return shortcuts_file::read(parts, commands); });
+    // Settings, shortcuts, themes: the order in which they are shown.
+    std::stable_sort(found.parts.begin(), found.parts.end(), [](const ImportedPart &a, const ImportedPart &b) { return a.kind < b.kind; });
+    if (found.parts.empty())
+        found.problem = ImportedFile::Problem::Nothing;
+}
+
+void findXml(ImportedFile &found, const QByteArray &bytes, const KeyboardCommands &commands)
+{
+    if (theme_folder::themeIn(bytes)) {
+        const QString name = QFileInfo(found.path).completeBaseName();
+        const QString taken = theme_folder::taken(name);
+        if (taken.isEmpty() && theme_folder::problemOf(name) != theme_folder::NameProblem::None)
+            found.problem = ImportedFile::Problem::ThemeName;
+        else
+            found.parts.push_back({ImportedPart::Kind::Theme, found.path, {}, {}, taken.isEmpty() ? theme_folder::fileOf(name) : taken, bytes});
+        return;
+    }
+    if (const std::optional<AddedShortcuts> added = readAddedShortcuts(bytes))
+        found.parts.push_back({ImportedPart::Kind::Shortcuts, found.path, {}, [added = *added, &commands] { return withAdded(added, commands); }, {}, {}});
+    else
+        found.problem = ImportedFile::Problem::Nothing;
+}
+
+// Why a window can't import the file: what it holds, and where that goes. `none`: the sentence for a file with nothing for the window.
+QString refusalOf(const ImportedFile &found, const QString &none)
+{
+    QString sentence = none;
+    if (found.problem == ImportedFile::Problem::Unreadable)
+        sentence = text(QT_TRANSLATE_NOOP("Import", "The file can't be read. Nothing was changed."));
+    else if (found.problem == ImportedFile::Problem::OtherProgram)
+        sentence = text(QT_TRANSLATE_NOOP("Import", "This file has the settings of %1, not those of Chrono Text. Nothing was changed.")).arg(found.program);
+    else if (found.part(ImportedPart::Kind::Settings) != nullptr)
+        sentence = text(QT_TRANSLATE_NOOP("Import", "This file has settings. Import it in Preferences, or with File › Import...."));
+    else if (found.part(ImportedPart::Kind::Shortcuts) != nullptr)
+        sentence = text(QT_TRANSLATE_NOOP("Import", "This file has keyboard shortcuts. Import it in Keyboard Shortcuts, or with File › Import...."));
+    else if (found.part(ImportedPart::Kind::Theme) != nullptr || found.problem == ImportedFile::Problem::ThemeName)
+        sentence = text(QT_TRANSLATE_NOOP("Import", "This file has a theme. Import it in the Theme Editor, or with File › Import...."));
+    return sentence + QStringLiteral("\n\n") + found.path;
+}
+
+} // namespace
+
+const ImportedPart *ImportedFile::part(ImportedPart::Kind kind) const
+{
+    const auto found = std::find_if(parts.begin(), parts.end(), [kind](const ImportedPart &each) { return each.kind == kind; });
+    return found == parts.end() ? nullptr : &*found;
+}
+
+ImportedFile findParts(const QString &path, const KeyboardCommands &commands)
+{
+    ImportedFile found;
+    found.path = path;
+    QFile file(path);
+    // A folder or a device is no file to read.
+    if (!QFileInfo(path).isFile() || !file.open(QIODevice::ReadOnly)) {
+        found.problem = ImportedFile::Problem::Unreadable;
+        return found;
+    }
+    if (file.size() > largestFile) {
+        found.problem = ImportedFile::Problem::Nothing;
+        return found;
+    }
+    const QByteArray bytes = file.readAll();
+    if (file.error() != QFileDevice::NoError)
+        found.problem = ImportedFile::Problem::Unreadable;
+    else if (bytes.left(largestStart).contains('<') && !bytes.left(bytes.indexOf('<')).contains('{'))
+        findXml(found, bytes, commands);
+    else
+        findJson(found, bytes, commands);
+    return found;
+}
+
+CImportedSettings readForPreferences(const QString &path, const KeyboardCommands &commands)
+{
+    const ImportedFile found = findParts(path, commands);
+    const ImportedPart *settings = found.part(ImportedPart::Kind::Settings);
+    if (settings == nullptr) {
+        CImportedSettings refused;
+        refused.refusal = refusalOf(found, text(QT_TRANSLATE_NOOP("Import", "This file has no settings of Chrono Text, or it is damaged. Nothing was changed.")));
+        return refused;
+    }
+    CImportedSettings imported = settings->content();
+    for (const ImportedPart &each : found.parts) {
+        if (each.kind == ImportedPart::Kind::Theme)
+            imported.values.insert(ThemesPart::settingsKey(each.theme), ThemesPart::settingsText(each.text));
+    }
+    return imported;
+}
+
+CImportedSettings readForShortcuts(const QString &path, const KeyboardCommands &commands)
+{
+    const ImportedFile found = findParts(path, commands);
+    if (const ImportedPart *shortcuts = found.part(ImportedPart::Kind::Shortcuts); shortcuts != nullptr)
+        return shortcuts->content();
+    CImportedSettings refused;
+    refused.refusal = refusalOf(found, text(QT_TRANSLATE_NOOP("Import", "This file has no keyboard shortcuts of Chrono Text, or it is damaged. Nothing was changed.")));
+    return refused;
+}
+
+} // namespace chrono_text

@@ -16,16 +16,21 @@
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 #include "shared/sections_window/pages/c_shortcuts_window.h"
+#include "shared/sections_window/c_settings_file.h"
 #include "shared/sections_window/c_window_look.h"
 #include "shared/sections_window/pages/c_keyboard_shortcuts_section.h"
 
 #include <QCloseEvent>
+#include <QDate>
 #include <QSettings>
 
+#include <utility>
+
 // --- Version ------------------------------------------------------------
-// c_shortcuts_window.cpp 0.2.96
+// c_shortcuts_window.cpp 0.2.97
 
 // --- Version history ----------------------------------------------------
+// v0.2.97: It has Import and Export when the program writes and reads its file
 // v0.2.96: Initial release
 
 namespace {
@@ -35,9 +40,14 @@ const QString pageKey = QStringLiteral("shortcuts-window/page");
 
 } // namespace
 
-CShortcutsWindow::CShortcutsWindow(const QString &programName, QSettings *settings, CShortcutProgram &program, QSize firstSize, QWidget *parent)
-    : CSettingsWindow(programName, settings, QStringLiteral("shortcuts-window/place"), firstSize, Files::None, parent)
+CShortcutsWindow::CShortcutsWindow(const QString &programName, QSettings *settings, CShortcutProgram &program, File file, QSize firstSize, QWidget *parent)
+    : CSettingsWindow(programName, settings, QStringLiteral("shortcuts-window/place"), firstSize,
+                      file.parts && file.read ? Files::ImportAndExport : Files::None, parent)
+    , m_programName(programName)
+    , m_file(std::move(file))
 {
+    if (m_file.read)
+        setFileReader(m_file.read);
     CKeyboardShortcutsSection::addPagesTo(*this, program);
     showTexts();
     openLastPage();
@@ -68,6 +78,18 @@ QString CShortcutsWindow::titleText() const
 QString CShortcutsWindow::closeQuestion() const
 {
     return tr("Save the changes you made in Keyboard Shortcuts?");
+}
+
+CSettingsWindow::FileTexts CShortcutsWindow::fileTexts(int skipped) const
+{
+    return {.importTitle = tr("Import Keyboard Shortcuts"),
+            .exportTitle = tr("Export Keyboard Shortcuts"),
+            .importTip = tr("Import all keyboard shortcuts from a file"),
+            .exportTip = tr("Export all keyboard shortcuts to a file"),
+            .fileName = tr("%1 shortcuts %2", "the name of a file: program and date").arg(m_programName, QDate::currentDate().toString(Qt::ISODate)),
+            .importFilter = tr("Keyboard shortcuts (*.json *.xml)"),
+            .exportFilter = tr("Keyboard shortcuts (*.json)"),
+            .skipped = tr("Skipped shortcuts: %1. This version of %2 doesn't know them, or their key isn't allowed.").arg(skipped).arg(m_programName)};
 }
 
 int CShortcutsWindow::smallestPageHeight() const

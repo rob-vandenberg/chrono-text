@@ -93,9 +93,10 @@
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// main_window.cpp 0.2.96
+// main_window.cpp 0.2.97
 
 // --- Version history ----------------------------------------------------
+// v0.2.97: Import... and Export... in the menu File
 // v0.2.96: Keyboard Shortcuts...
 // v0.2.94: Mark
 // v0.2.92: Dropped files, backup in Replace in Files
@@ -728,6 +729,12 @@ void MainWindow::run(Command command)
         return;
     case Command::ThemeEditor:
         emit themeEditorAsked();
+        return;
+    case Command::Import:
+        emit importAsked();
+        return;
+    case Command::Export:
+        emit exportAsked();
         return;
     case Command::Find:
         m_finder->open();

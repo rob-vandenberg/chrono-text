@@ -23,6 +23,8 @@
 #include <QPointer>
 
 #include <functional>
+#include <memory>
+#include <utility>
 #include <vector>
 
 class CSettingsPart;
@@ -32,9 +34,10 @@ class MainWindow;
 class QSettings;
 
 // --- Version ------------------------------------------------------------
-// preferences.h 0.2.96
+// preferences.h 0.2.97
 
 // --- Version history ----------------------------------------------------
+// v0.2.97: Import and Export of the menu File; each window has files of its own
 // v0.2.96: Keyboard Shortcuts is a window of its own
 // v0.2.87: Toolbar Settings opens the page
 // v0.2.76: Comments, inserting, clipboard, On Selection, Paste Special and Read-Only
@@ -48,6 +51,7 @@ namespace chrono_text {
 class Appearance;
 enum class Theme;
 class CThemeEditor;
+class ImportAndExport;
 
 // Settings › Preferences...: opens the Settings window with Chrono Text's sections, and hands the program's language,
 // theme and UI scaling to its General section. Settings › Keyboard Shortcuts... and Settings › Theme Editor... open their own windows.
@@ -57,6 +61,7 @@ class Preferences : public QObject, public CGeneralProgram
 
 public:
     Preferences(MainWindow &mainWindow, Appearance &appearance, QSettings &settings);
+    ~Preferences() override;
 
     // Opens the Settings window, or brings the open one to the front.
     void open();
@@ -72,6 +77,9 @@ public:
     void openThemeEditor();
     CThemeEditor *themeEditor() const;
 
+    // File › Import... and File › Export....
+    ImportAndExport &importAndExport() { return *m_importAndExport; }
+
     QList<Language> languages() const override;
     QString language() const override;
     QString defaultLanguage() const override;
@@ -86,16 +94,22 @@ public:
     QString factoryResetText() const override;
     // Deletes the settings file only: the open tabs and their unsaved changes come back after the restart.
     void factoryReset() override;
+    bool exportFirst(QWidget *parent) override;
 
 protected:
     bool eventFilter(QObject *watched, QEvent *event) override;
 
 private:
     static Theme themeOf(chrono_text::Theme theme);
-    // What Export and Import take along besides the pages.
-    void addParts();
-    // An import shows other themes and shortcuts, which the windows with unsaved changes in them would hide: they close, after their question.
-    bool closeOtherWindows();
+    // The second: its parts about themes, for settleImported().
+    std::pair<CSettingsWindow *, std::vector<const CSettingsPart *>> makeWindow();
+    CShortcutsWindow *makeShortcuts();
+    // What Export and Import take along besides the pages. Returns those about themes.
+    std::vector<const CSettingsPart *> addParts(CSettingsWindow &window);
+    // An import shows other themes, which the Theme Editor would hide: it closes, after its question about unsaved changes.
+    bool closeThemeEditor();
+    // Asks about the unsaved changes in every open window, before File › Import... puts others in their place.
+    bool settleAll();
     // The window works on what Import brought: that is saved first, after a question. False when the user doesn't want to.
     bool settleImported(const std::vector<const CSettingsPart *> &parts, const QString &question);
     // The keys to the search field and the sections, and those of the UI scaling, are the user's, and a change counts at once.
@@ -108,7 +122,7 @@ private:
     QPointer<CShortcutsWindow> m_shortcuts;
     QPointer<CThemeEditor> m_themeEditor;
     std::vector<const CSettingsPart *> m_themeParts;  // of the open Settings window
-    const CSettingsPart *m_shortcutsPart = nullptr;
+    std::unique_ptr<ImportAndExport> m_importAndExport;
     bool m_resetting = false;
 };
 

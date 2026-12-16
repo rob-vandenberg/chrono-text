@@ -38,9 +38,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// c_settings_window.cpp 0.2.96
+// c_settings_window.cpp 0.2.97
 
 // --- Version history ----------------------------------------------------
+// v0.2.97: Other windows can have files of their own; unsaved changes can be settled without closing the window
 // v0.2.96: A window with other settings can be made of it
 // v0.1.67: A message after an export names what it left out
 // v0.1.66: Import and Export
@@ -60,26 +61,11 @@ constexpr int edge = 12;
 constexpr int aboveButtons = 24;
 const QString folderKey = QStringLiteral("settings-window/last-used-folder");
 
-QString settingsFiles()
-{
-    return CSettingsWindow::tr("Settings (*.json)") + QStringLiteral(";;") + CSettingsWindow::tr("All files (*)");
-}
+const QString extension = QStringLiteral(".json");
 
-CSettingsFileDialogs standardDialogs()
+QString withAllFiles(const QString &filter)
 {
-    CSettingsFileDialogs dialogs;
-    dialogs.chooseImport = [](QWidget *parent, const QString &folder) {
-        return QFileDialog::getOpenFileName(parent, CSettingsWindow::tr("Import Settings"), folder, settingsFiles(), nullptr, QFileDialog::DontUseNativeDialog);
-    };
-    dialogs.chooseExport = [](QWidget *parent, const QString &proposed) {
-        QFileDialog dialog(parent, CSettingsWindow::tr("Export Settings"), QString(), settingsFiles());
-        dialog.setOption(QFileDialog::DontUseNativeDialog);
-        dialog.setAcceptMode(QFileDialog::AcceptSave);
-        dialog.setDefaultSuffix(QStringLiteral("json"));
-        dialog.selectFile(proposed);
-        return dialog.exec() == QDialog::Accepted ? dialog.selectedFiles().value(0) : QString();
-    };
-    return dialogs;
+    return filter + QStringLiteral(";;") + CSettingsWindow::tr("All files (*)");
 }
 
 } // namespace
@@ -93,12 +79,25 @@ CSettingsWindow::CSettingsWindow(const QString &programName, QSettings *settings
     : CSectionsWindow(settings, placeKey, firstSize, QSize(smallestContentWidth, 0), parent)
     , m_programName(programName)
     , m_settings(settings)
-    , m_dialogs(standardDialogs())
     , m_import(new QPushButton)
     , m_export(new QPushButton)
     , m_restoreDefaults(new QPushButton)
     , m_buttons(new CSettingsButtons)
 {
+    m_dialogs.chooseImport = [this](QWidget *owner, const QString &folder) {
+        const FileTexts texts = fileTexts();
+        return QFileDialog::getOpenFileName(owner, texts.importTitle, folder, withAllFiles(texts.importFilter), nullptr, QFileDialog::DontUseNativeDialog);
+    };
+    m_dialogs.chooseExport = [this](QWidget *owner, const QString &proposed) {
+        const FileTexts texts = fileTexts();
+        QFileDialog dialog(owner, texts.exportTitle, QString(), withAllFiles(texts.exportFilter));
+        dialog.setOption(QFileDialog::DontUseNativeDialog);
+        dialog.setAcceptMode(QFileDialog::AcceptSave);
+        dialog.setDefaultSuffix(extension.mid(1));
+        dialog.selectFile(proposed);
+        return dialog.exec() == QDialog::Accepted ? dialog.selectedFiles().value(0) : QString();
+    };
+    m_reader = [this](const QString &path) { return readOwnFile(path); };
     // Enter never presses a button here; Restore Defaults is never the default.
     m_restoreDefaults->setAutoDefault(false);
     m_restoreDefaults->setDefault(false);
@@ -218,16 +217,16 @@ void CSettingsWindow::restoreDefaults()
     showApply();
 }
 
-QString CSettingsWindow::lastFolder() const
+QString CSettingsWindow::lastFolder(const QSettings *settings)
 {
-    const QString kept = m_settings == nullptr ? QString() : m_settings->value(folderKey).toString();
+    const QString kept = settings == nullptr ? QString() : settings->value(folderKey).toString();
     return !kept.isEmpty() && QFileInfo(kept).isDir() ? kept : QStandardPaths::writableLocation(QStandardPaths::DocumentsLocation);
 }
 
-void CSettingsWindow::keepFolder(const QString &path)
+void CSettingsWindow::keepFolder(QSettings *settings, const QString &folder)
 {
-    if (m_settings != nullptr)
-        m_settings->setValue(folderKey, QFileInfo(path).absolutePath());
+    if (settings != nullptr)
+        settings->setValue(folderKey, folder);
 }
 
 void CSettingsWindow::tell(const QString &title, const QString &text)
@@ -245,15 +244,13 @@ void CSettingsWindow::write(QSettings &settings) const
 
 void CSettingsWindow::exportSettings()
 {
-    const QString name = tr("%1 settings %2", "the name of a file: program and date").arg(m_programName, QDate::currentDate().toString(Qt::ISODate));
-    const QString path = m_dialogs.chooseExport(this, lastFolder() + QLatin1Char('/') + name + QStringLiteral(".json"));
+    const QString title = fileTexts().exportTitle;
+    const QString path = m_dialogs.chooseExport(this, lastFolder(m_settings) + QLatin1Char('/') + proposedFileName());
     if (path.isEmpty())
         return;
-    keepFolder(path);
-    CPassingSettings shown;
-    write(shown.settings());
-    if (!CSettingsFile::write(path, m_programName, shown.settings())) {
-        tell(tr("Export Settings"), tr("The file can't be written.\n\n%1").arg(path));
+    keepFolder(m_settings, QFileInfo(path).absolutePath());
+    if (!CSettingsFile::write(path, CSettingsFile::text(m_programName, fileParts())).isEmpty()) {
+        tell(title, tr("The file can't be written.\n\n%1").arg(path));
         return;
     }
     QStringList notes;
@@ -261,49 +258,96 @@ void CSettingsWindow::exportSettings()
         if (const QString left = part->exportNote(); !left.isEmpty())
             notes.append(left);
     }
-    note(tr("Export Settings"), notes);
+    note(title, notes);
+}
+
+QJsonObject CSettingsWindow::fileParts() const
+{
+    CPassingSettings shown;
+    for (const CSettingsPart *part : all()) {
+        if (part->isExported())
+            part->write(shown.settings());
+    }
+    return {{CSettingsFile::settingsPart, CSettingsFile::part(shown.settings())}};
+}
+
+QString CSettingsWindow::proposedFileName() const
+{
+    return fileTexts().fileName + extension;
 }
 
 void CSettingsWindow::importSettings()
 {
-    const QString path = m_dialogs.chooseImport(this, lastFolder());
+    const QString path = m_dialogs.chooseImport(this, lastFolder(m_settings));
     if (path.isEmpty())
         return;
-    keepFolder(path);
-    const CSettingsFile::Content file = CSettingsFile::read(path, m_programName);
-    const QString title = tr("Import Settings");
-    switch (file.problem) {
-    case CSettingsFile::Problem::None:
-        break;
-    case CSettingsFile::Problem::Unreadable:
-        tell(title, tr("The file can't be read. Nothing was changed.\n\n%1").arg(path));
-        return;
-    case CSettingsFile::Problem::NoSettings:
-        tell(title, tr("This file has no settings of %1, or it is damaged. Nothing was changed.\n\n%2").arg(m_programName, path));
-        return;
-    case CSettingsFile::Problem::OtherProgram:
-        tell(title, tr("This file has the settings of %1, not those of %2. Nothing was changed.\n\n%3").arg(file.program, m_programName, path));
+    keepFolder(m_settings, QFileInfo(path).absolutePath());
+    const QString title = fileTexts().importTitle;
+    const CImportedSettings file = m_reader(path);
+    if (!file.refusal.isEmpty()) {
+        tell(title, file.refusal);
         return;
     }
     if (m_mayImport && !m_mayImport())
         return;
+    note(title, use(file));
+}
+
+CImportedSettings CSettingsWindow::readOwnFile(const QString &path) const
+{
+    const CSettingsFile::Content file = CSettingsFile::read(path, m_programName);
+    CImportedSettings imported;
+    switch (file.problem) {
+    case CSettingsFile::Problem::None:
+        if (file.parts.value(CSettingsFile::settingsPart).isObject()) {
+            imported.values = CSettingsFile::values(file.parts.value(CSettingsFile::settingsPart).toObject(), imported.skipped);
+            break;
+        }
+        [[fallthrough]];
+    case CSettingsFile::Problem::NoSettings:
+        imported.refusal = tr("This file has no settings of %1, or it is damaged. Nothing was changed.\n\n%2").arg(m_programName, path);
+        break;
+    case CSettingsFile::Problem::Unreadable:
+        imported.refusal = tr("The file can't be read. Nothing was changed.\n\n%1").arg(path);
+        break;
+    case CSettingsFile::Problem::OtherProgram:
+        imported.refusal = tr("This file has the settings of %1, not those of %2. Nothing was changed.\n\n%3").arg(file.program, m_programName, path);
+        break;
+    }
+    return imported;
+}
+
+CImportedSettings CSettingsWindow::inUse() const
+{
+    CPassingSettings shown;
+    write(shown.settings());
+    CImportedSettings all;
+    for (const QString &key : shown.settings().allKeys())
+        all.values.insert(key, shown.settings().value(key));
+    return all;
+}
+
+QStringList CSettingsWindow::use(const CImportedSettings &file)
+{
     CPassingSettings given;
     for (auto each = file.values.begin(); each != file.values.end(); ++each)
         given.settings().setValue(each.key(), each.value());
-    QStringList notes;
+    QStringList notes = file.notes;
+    int told = 0;
     for (CSettingsPart *part : all()) {
         part->load(given.settings());
         if (const QString note = part->importNote(); !note.isEmpty())
             notes.append(note);
+        told += part->importNoteSettings();
     }
     showApply();
     showRestoreDefaults();
     // What is in use now and differs from the file was not taken.
     CPassingSettings taken;
     write(taken.settings());
-    if (const int skipped = file.skipped + CSettingsFile::countMissing(given.settings(), taken.settings()); skipped > 0)
-        notes.append(tr("Skipped settings: %1. This version of %2 doesn't know them, or their value isn't allowed.").arg(skipped).arg(m_programName));
-    note(title, notes);
+    if (const int skipped = file.skipped + CSettingsFile::countMissing(given.settings(), taken.settings()) - told; skipped > 0)
+        notes.append(fileTexts(skipped).skipped);
+    return notes;
 }
 
 void CSettingsWindow::note(const QString &title, const QStringList &notes)
@@ -324,10 +368,13 @@ void CSettingsWindow::closeWithoutAsking()
 
 void CSettingsWindow::closeEvent(QCloseEvent *event)
 {
-    if (!m_asksOnClose || !hasChanges()) {
-        event->accept();
-        return;
-    }
+    event->setAccepted(!m_asksOnClose || settleChanges());  // else the window stays open with every change as it was
+}
+
+bool CSettingsWindow::settleChanges()
+{
+    if (!hasChanges())
+        return true;
     CMessageBox ask(CMessageBox::Question, tr("Unsaved changes"), closeQuestion(), CMessageBox::NoButton, this);
     QPushButton *discard = ask.addButton(tr("Discard"), CMessageBox::ResetRole);  // aligned left
     QPushButton *save = ask.addButton(tr("Save"), CMessageBox::AcceptRole);
@@ -342,12 +389,9 @@ void CSettingsWindow::closeEvent(QCloseEvent *event)
         for (CSettingsPart *part : parts)
             part->revert();
         showApply();
-        event->accept();
-    } else if (ask.clickedButton() == save) {
-        event->setAccepted(saved());
-    } else {
-        event->ignore();  // the window stays open with every change as it was
+        return true;
     }
+    return ask.clickedButton() == save && saved();
 }
 
 void CSettingsWindow::keyPressEvent(QKeyEvent *event)
@@ -381,6 +425,19 @@ QString CSettingsWindow::closeQuestion() const
     return tr("Save the changes you made in Settings?");
 }
 
+CSettingsWindow::FileTexts CSettingsWindow::fileTexts(int skipped) const
+{
+    const QString filter = tr("Settings (*.json)");
+    return {.importTitle = tr("Import Settings"),
+            .exportTitle = tr("Export Settings"),
+            .importTip = tr("Import all settings from a file"),
+            .exportTip = tr("Export all settings to a file"),
+            .fileName = tr("%1 settings %2", "the name of a file: program and date").arg(m_programName, QDate::currentDate().toString(Qt::ISODate)),
+            .importFilter = filter,
+            .exportFilter = filter,
+            .skipped = tr("Skipped settings: %1. This version of %2 doesn't know them, or their value isn't allowed.").arg(skipped).arg(m_programName)};
+}
+
 int CSettingsWindow::smallestPageHeight() const
 {
     return m_sections.front()->sizeHint().height();
@@ -392,8 +449,9 @@ void CSettingsWindow::showTexts()
     m_restoreDefaults->setText(tr("Restore Defaults"));
     m_import->setText(tr("Import..."));
     m_export->setText(tr("Export..."));
-    m_import->setToolTip(tr("Import all settings from a file"));
-    m_export->setToolTip(tr("Export all settings to a file"));
+    const FileTexts texts = fileTexts();
+    m_import->setToolTip(texts.importTip);
+    m_export->setToolTip(texts.exportTip);
     for (int index = 0; index < static_cast<int>(m_sections.size()); ++index)
         setSectionName(index, m_sections[static_cast<std::size_t>(index)]->title());
 }

@@ -16,9 +16,10 @@
 #include <QtTest>
 
 // --- Version ------------------------------------------------------------
-// test_main_window.cpp 0.2.96
+// test_main_window.cpp 0.2.97
 
 // --- Version history ----------------------------------------------------
+// v0.2.97: Import... and Export...
 // v0.2.96: Keyboard Shortcuts...
 // v0.2.95: Text Direction is gone
 // v0.2.94: The names of Mark
@@ -396,7 +397,7 @@ void TestMainWindow::onlyTheWorkingItemsAreEnabled()
                                    "8",
                                    "Function Completion", "Word Completion", "Function Parameters Hint",
                                    "Function Parameters Previous Hint", "Function Parameters Next Hint", "Path Completion",
-                                   "Character &Panel", "Clipboard &History", "&Rename...", "Load Sess&ion...", "&Print...", "Print No&w",
+                                   "Character &Panel", "Clipboard &History", "&Rename...", "Load Sess&ion...", "Import...", "Export...", "&Print...", "Print No&w",
                                    "Mar&k...", "Color 1", "Color 2", "Color 3", "Color 4", "Color 5", "Find Mark", "All Colors",
                                    "Clear Color 1", "Clear Color 2", "Clear Color 3", "Clear Color 4", "Clear Color 5", "Clear All Colors",
                                    "Custom Text...", QString(QChar(0x26a0)), QString(QChar(0x2014)), "%date%"};

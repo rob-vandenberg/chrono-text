@@ -30,17 +30,24 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// c_settings_file.cpp 0.1.66
+// c_settings_file.cpp 0.2.97
 
 // --- Version history ----------------------------------------------------
+// v0.2.97: The file tells the program, its version and the time under Application and Backup; files of older versions still count
 // v0.1.66: Initial release
 
 namespace {
 
 constexpr qint64 largestFile = 100 * 1024 * 1024;  // bytes; a file with many themes is a few percent of this
-const QString programField = QStringLiteral("program");
-const QString versionField = QStringLiteral("version");
-const QString settingsField = QStringLiteral("settings");
+const QString applicationField = QStringLiteral("Application");
+const QString nameField = QStringLiteral("Name");
+const QString versionField = QStringLiteral("Version");
+const QString backupField = QStringLiteral("Backup");
+const QString createdField = QStringLiteral("Created");
+
+// At the top of a file of an older version.
+const QString oldProgramField = QStringLiteral("program");
+const QString oldSettingsField = QStringLiteral("settings");
 
 // The same for a number, for yes and no, and for their text.
 QStringList comparable(const QVariant &value)
@@ -55,52 +62,87 @@ CPassingSettings::CPassingSettings()
 {
 }
 
+const QString CSettingsFile::settingsPart = QStringLiteral("Settings");
+
 CSettingsFile::Content CSettingsFile::read(const QString &path, const QString &programName)
 {
     QFile file(path);
     if (!file.open(QIODevice::ReadOnly))
-        return {Problem::Unreadable, {}, {}, 0};
+        return {Problem::Unreadable, {}, {}, false, {}};
     if (file.size() > largestFile)
-        return {Problem::NoSettings, {}, {}, 0};
+        return {Problem::NoSettings, {}, {}, false, {}};
     const QByteArray text = file.readAll();
     if (file.error() != QFileDevice::NoError)
-        return {Problem::Unreadable, {}, {}, 0};
-    const QJsonObject all = QJsonDocument::fromJson(text).object();
-    const QString program = all.value(programField).toString();
+        return {Problem::Unreadable, {}, {}, false, {}};
+    return parse(text, programName);
+}
+
+CSettingsFile::Content CSettingsFile::parse(const QByteArray &text, const QString &programName)
+{
+    // An editor can have saved the file with a byte order mark, which the reader of JSON doesn't know.
+    const QByteArray mark("\xEF\xBB\xBF");
+    QJsonObject all = QJsonDocument::fromJson(text.startsWith(mark) ? text.mid(mark.size()) : text).object();
+    const bool isOld = !all.contains(applicationField);
+    const QString program = isOld ? all.value(oldProgramField).toString() : all.value(applicationField).toObject().value(nameField).toString();
+    Content content;
+    content.isOld = isOld;
+    content.program = program;
+    content.created = QDateTime::fromString(all.value(backupField).toObject().value(createdField).toString(), Qt::ISODate);
+    if (isOld && all.value(oldSettingsField).isObject())
+        content.parts = {{settingsPart, all.value(oldSettingsField)}};
+    if (!isOld) {
+        all.remove(applicationField);
+        all.remove(backupField);
+        content.parts = all;
+    }
     // The name is shown to the user: something else than a name is none.
     static const QRegularExpression name(QStringLiteral("^[\\w .+-]{1,60}$"), QRegularExpression::UseUnicodePropertiesOption);
-    if (!name.match(program).hasMatch() || !all.value(settingsField).isObject())
-        return {Problem::NoSettings, {}, {}, 0};
-    Content content;
-    content.program = program;
-    if (program != programName) {
+    if (!name.match(program).hasMatch() || content.parts.isEmpty())
+        return {Problem::NoSettings, {}, {}, false, {}};
+    if (program != programName)
         content.problem = Problem::OtherProgram;
-        return content;
-    }
-    const QJsonObject settings = all.value(settingsField).toObject();
-    for (auto each = settings.begin(); each != settings.end(); ++each) {
+    return content;
+}
+
+QVariantMap CSettingsFile::values(const QJsonObject &part, int &skipped)
+{
+    QVariantMap values;
+    for (auto each = part.begin(); each != part.end(); ++each) {
         const QJsonValue value = each.value();
         const auto isText = [](const QJsonValue &one) { return one.isString(); };
         const QJsonArray list = value.toArray();
         if (each.key().isEmpty() || value.isNull() || value.isObject() || (value.isArray() && !std::all_of(list.begin(), list.end(), isText)))
-            ++content.skipped;
+            ++skipped;
         else if (value.isArray())
-            content.values.insert(each.key(), value.toVariant().toStringList());
+            values.insert(each.key(), value.toVariant().toStringList());
         else
-            content.values.insert(each.key(), value.toVariant());
+            values.insert(each.key(), value.toVariant());
     }
-    return content;
+    return values;
 }
 
-bool CSettingsFile::write(const QString &path, const QString &programName, const QSettings &settings)
+QJsonObject CSettingsFile::part(const QSettings &settings)
 {
     QJsonObject values;
     for (const QString &key : settings.allKeys())
         values.insert(key, QJsonValue::fromVariant(settings.value(key)));
-    const QJsonObject all{{programField, programName}, {versionField, QCoreApplication::applicationVersion()}, {settingsField, values}};
-    const QByteArray text = QJsonDocument(all).toJson();
+    return values;
+}
+
+QByteArray CSettingsFile::text(const QString &programName, const QJsonObject &parts)
+{
+    QJsonObject all = parts;
+    all.insert(applicationField, QJsonObject{{nameField, programName}, {versionField, QCoreApplication::applicationVersion()}});
+    const QDateTime now = QDateTime::currentDateTime();
+    all.insert(backupField, QJsonObject{{createdField, now.toOffsetFromUtc(now.offsetFromUtc()).toString(Qt::ISODate)}});
+    return QJsonDocument(all).toJson();
+}
+
+QString CSettingsFile::write(const QString &path, const QByteArray &text)
+{
     QSaveFile file(path);
-    return file.open(QIODevice::WriteOnly) && file.write(text) == text.size() && file.commit();
+    const bool isWritten = file.open(QIODevice::WriteOnly) && file.write(text) == text.size() && file.commit();
+    return isWritten ? QString() : file.errorString();
 }
 
 int CSettingsFile::countMissing(const QSettings &given, const QSettings &taken)

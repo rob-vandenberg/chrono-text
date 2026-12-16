@@ -25,9 +25,10 @@
 #include <QPushButton>
 
 // --- Version ------------------------------------------------------------
-// c_key_question.cpp 0.0.31
+// c_key_question.cpp 0.2.97
 
 // --- Version history ----------------------------------------------------
+// v0.2.97: A program names the messages as its window
 // v0.0.31: Initial release
 
 namespace {
@@ -112,18 +113,19 @@ QKeySequence CKeyQuestion::newKey(QWidget *parent, const QString &action)
     return catcher.key();
 }
 
-bool CKeyQuestion::reassign(QWidget *parent, const QKeySequence &key, const QString &owner, const QString &action)
+bool CKeyQuestion::reassign(QWidget *parent, const QKeySequence &key, const QString &owner, const QString &action, const QString &title)
 {
-    CMessageBox box(CMessageBox::Question, tr("Keyboard shortcuts"), tr("This key has already been assigned"),
+    CMessageBox box(CMessageBox::Question, title.isEmpty() ? tr("Keyboard shortcuts") : title, tr("This key has already been assigned"),
                     CMessageBox::Ok | CMessageBox::Cancel, parent);
     box.setInformativeText(tr("%1 is assigned to \"%2\". Reassign it to \"%3\"?").arg(text(key), owner, action));
     box.setDefaultButton(CMessageBox::Cancel);
     return box.exec() == CMessageBox::Ok;
 }
 
-void CKeyQuestion::tellReserved(QWidget *parent, const QKeySequence &key)
+void CKeyQuestion::tellReserved(QWidget *parent, const QKeySequence &key, const QString &title)
 {
-    CMessageBox(CMessageBox::Warning, tr("Keyboard shortcuts"), tr("The %1 key is reserved and cannot be assigned.").arg(text(key)),
+    CMessageBox(CMessageBox::Warning, title.isEmpty() ? tr("Keyboard shortcuts") : title,
+                tr("The %1 key is reserved and cannot be assigned.").arg(text(key)),
                 CMessageBox::Ok, parent)
         .exec();
 }

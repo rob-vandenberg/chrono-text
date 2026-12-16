@@ -39,9 +39,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_keyboard_shortcuts.cpp 0.2.96
+// test_keyboard_shortcuts.cpp 0.2.97
 
 // --- Version history ----------------------------------------------------
+// v0.2.97: The title of the messages
 // v0.2.96: The shortcuts have a window of their own
 // v0.2.94: Mark
 // v0.2.83: F8 is Focus on Another View now
@@ -285,7 +286,7 @@ void TestKeyboardShortcuts::aKeyInUseIsReassignedOnlyWhenAsked()
     Seen seen;
     answerNextBox(this, seen, 0, {}, "Cancel");
     m_section->assign(saveCopy, key("Ctrl+D"));
-    QCOMPARE(seen.title, QString("Keyboard shortcuts"));
+    QCOMPARE(seen.title, QString("Keyboard Shortcuts"));
     QCOMPARE(seen.text, QString("This key has already been assigned"));
     QCOMPARE(seen.more, QString("Ctrl+D is assigned to \"Duplicate the selection or the line\". Reassign it to \"Save a Copy As...\"?"));
     QCOMPARE(seen.defaultButton, QString("Cancel"));
@@ -315,7 +316,7 @@ void TestKeyboardShortcuts::aReservedKeyIsRefused()
     Seen seen;
     answerNextBox(this, seen, 0, {}, "OK");
     m_section->assign(saveCopy, QKeySequence(pressed, QKeySequence::PortableText));
-    QCOMPARE(seen.title, QString("Keyboard shortcuts"));
+    QCOMPARE(seen.title, QString("Keyboard Shortcuts"));
     QCOMPARE(seen.text, QString("The %1 key is reserved and cannot be assigned.").arg(pressed));
     QVERIFY(!m_section->hasChanges());
 }

@@ -26,9 +26,10 @@ class QComboBox;
 class QSettings;
 
 // --- Version ------------------------------------------------------------
-// colors_page.h 0.1.66
+// colors_page.h 0.2.97
 
 // --- Version history ----------------------------------------------------
+// v0.2.97: An import says which theme it doesn't find
 // v0.1.66: Import and Export
 // v0.1.62: A theme that gets another name
 // v0.1.61: The lists follow the themes there are
@@ -58,6 +59,8 @@ public:
     void revert() override;
     void restoreDefaults() override;
     void write(QSettings &settings) const override;
+    QString importNote() const override;
+    int importNoteSettings() const override { return static_cast<int>(m_missing.size()); }
     void load(const QSettings &settings) override;
 
     QComboBox *lightList() const;
@@ -80,6 +83,7 @@ private:
     ModeThemes m_saved;
     bool m_savedSelection;
     QLabel *m_editorNote;
+    QStringList m_missing;  // the themes that an import names and that aren't there
     QComboBox *m_light;
     QComboBox *m_dark;
     QCheckBox *m_selection;

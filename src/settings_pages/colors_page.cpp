@@ -28,9 +28,10 @@
 #include <QVBoxLayout>
 
 // --- Version ------------------------------------------------------------
-// colors_page.cpp 0.1.66
+// colors_page.cpp 0.2.97
 
 // --- Version history ----------------------------------------------------
+// v0.2.97: An import says which theme it doesn't find
 // v0.1.66: Import and Export
 // v0.1.62: A theme that gets another name
 // v0.1.61: The lists follow the themes there are
@@ -164,12 +165,26 @@ void ColorsPage::write(QSettings &settings) const
     keepSelectionColor(settings, m_styler.look());
 }
 
+QString ColorsPage::importNote() const
+{
+    QStringList sentences;
+    for (const QString &name : m_missing) {
+        if (const QString sentence = tr("The theme \"%1\" isn't there. The default theme is used instead.").arg(name); !sentences.contains(sentence))
+            sentences.append(sentence);
+    }
+    return sentences.join(QLatin1Char('\n'));
+}
+
 void ColorsPage::load(const QSettings &settings)
 {
     const QStringList names = m_styler.themeNames();  // with those of an import that is not saved yet
+    m_missing.clear();
     const auto kept = [&](const QString &key, const QString &byDefault) {
         const QString name = settings.value(key, byDefault).toString();
-        return names.contains(name) ? name : byDefault;
+        if (names.contains(name))
+            return name;
+        m_missing.append(text_themes::shownName(name));
+        return byDefault;
     };
     use({kept(lightKey, text_themes::lightDefault), kept(darkKey, text_themes::darkDefault)}, keptTextLook(&settings).hasOwnSelectionColor);
 }

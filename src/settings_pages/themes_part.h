@@ -26,12 +26,14 @@
 #include <functional>
 #include <map>
 #include <optional>
+#include <utility>
 
 
 // --- Version ------------------------------------------------------------
-// themes_part.h 0.1.67
+// themes_part.h 0.2.97
 
 // --- Version history ----------------------------------------------------
+// v0.2.97: The themes are in the files of older versions only, and an import adds them
 // v0.1.67: Names the damaged themes that an export leaves out
 // v0.1.66: Initial release
 
@@ -39,8 +41,8 @@ namespace chrono_text {
 
 class TextStyler;
 
-// The theme files in Export and Import: the user's own themes and the changes to those that came with the program. Imported ones are shown at
-// once, and written when the Settings window saves.
+// The theme files in the files of Export of older versions: the user's own themes and the changes to those that came with the program. An import
+// adds them. They are shown at once, and written when the Settings window saves.
 class ThemesPart : public CSettingsPart
 {
 public:
@@ -52,8 +54,15 @@ public:
     void revert() override;
     void write(QSettings &settings) const override;
     void load(const QSettings &settings) override;
-    QString exportNote() const override;
+    bool isExported() const override { return false; }
     QString importNote() const override;
+
+    // How such a file names and writes a theme.
+    static bool isTheme(const QString &key);
+    static QString settingsKey(const QString &themeFile);
+    static QString settingsText(const QByteArray &text);
+    // The name of the theme's file and its text; nothing when it is no theme or no name.
+    static std::optional<std::pair<QString, QByteArray>> themeFile(const QString &key, const QString &value);
 
 private:
     // The text of the user's own file of this theme as it is now; nothing when there is none.
@@ -61,7 +70,7 @@ private:
 
     TextStyler &m_styler;
     std::function<void(const QStringList &files)> m_tellFailed;
-    std::map<QString, std::optional<QByteArray>> m_imported;  // without a text: as it came with the program
+    std::map<QString, QByteArray> m_imported;
 };
 
 } // namespace chrono_text

@@ -1,0 +1,71 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+//
+// Chrono Text, a text editor for Linux.
+// Copyright (C) 2026 Rob Vandenberg <RobVandenberg64@gmail.com>
+//
+// This program is free software: you can redistribute it and/or modify it
+// under the terms of the GNU Affero General Public License version 3 as
+// published by the Free Software Foundation.
+//
+// This program is distributed in the hope that it will be useful, but
+// WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU Affero
+// General Public License for more details.
+//
+// You should have received a copy of the GNU Affero General Public License
+// along with this program. If not, see <https://www.gnu.org/licenses/>.
+
+#pragma once
+
+#include "shared/sections_window/c_settings_file.h"
+
+#include <QByteArray>
+#include <QKeySequence>
+#include <QList>
+#include <QString>
+
+#include <optional>
+#include <vector>
+
+// --- Version ------------------------------------------------------------
+// added_shortcuts.h 0.2.97
+
+// --- Version history ----------------------------------------------------
+// v0.2.97: Initial release
+
+namespace chrono_text {
+
+class KeyboardCommands;
+
+// What the shortcuts file of the reference program holds: only the keys that the user changed there. So Import adds them: the commands in it
+// get their new keys, and every other command and the custom texts stay as they are.
+struct AddedShortcuts {
+    // A key of one command; none when the key was taken away there, or when it isn't known.
+    struct Key {
+        std::optional<QKeySequence> key;
+        bool isKnown = true;
+    };
+    struct MenuKey {
+        int command = 0;
+        int place = 0;  // which of the default keys it changes
+        Key key;
+    };
+    struct TextAreaKeys {
+        int command = 0;
+        int menuItem = 0;  // not 0: it belongs to that menu item
+        QList<Key> keys;   // all of them
+    };
+    std::vector<MenuKey> menuKeys;
+    std::vector<TextAreaKeys> textAreaKeys;
+    int macros = 0;
+    int ownCommands = 0;
+    int plugins = 0;
+};
+
+// None when the bytes are no such file, or a damaged one.
+std::optional<AddedShortcuts> readAddedShortcuts(const QByteArray &bytes);
+// The keys in use with those of the file, as the values that the commands load, and a note about what was taken over and what wasn't. The checks of
+// the window count: no two commands of the same window share a key, and a reserved key is never given.
+CImportedSettings withAdded(const AddedShortcuts &added, const KeyboardCommands &commands);
+
+} // namespace chrono_text

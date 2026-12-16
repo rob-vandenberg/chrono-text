@@ -23,6 +23,9 @@
 #include "documents/text_styler.h"
 #include "documents/text_theme.h"
 #include "keyboard_commands.h"
+#include "import_export/imported_file.h"
+#include "import_export/import_and_export.h"
+#include "import_export/shortcuts_file.h"
 #include "main_window.h"
 #include "search/finder.h"
 #include "search/incremental_search.h"
@@ -35,12 +38,12 @@
 #include "settings_pages/languages_page.h"
 #include "settings_pages/printing_page.h"
 #include "settings_pages/search_page.h"
-#include "settings_pages/shortcuts_part.h"
 #include "settings_pages/toolbar_and_menus_page.h"
 #include "settings_pages/themes_part.h"
 #include "settings_pages/window_pages.h"
 #include "shared/program_restart/c_program_restart.h"
 #include "shared/sections_window/c_search_field.h"
+#include "shared/sections_window/c_settings_file.h"
 #include "shared/sections_window/c_settings_window.h"
 #include "shared/sections_window/pages/c_localization_section.h"
 #include "shared/sections_window/pages/c_shortcuts_window.h"
@@ -54,12 +57,14 @@
 #include <QShortcut>
 
 #include <algorithm>
+#include <tuple>
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// preferences.cpp 0.2.96
+// preferences.cpp 0.2.97
 
 // --- Version history ----------------------------------------------------
+// v0.2.97: Import and Export of the menu File; each window has files of its own
 // v0.2.96: Keyboard Shortcuts is a window of its own
 // v0.2.91: Printing works
 // v0.2.87: Toolbar Settings opens the page
@@ -130,7 +135,31 @@ Preferences::Preferences(MainWindow &mainWindow, Appearance &appearance, QSettin
     connect(&m_mainWindow, &MainWindow::searchEngineAsked, this, &Preferences::openSearchEngine);
     connect(&m_mainWindow, &MainWindow::themeEditorAsked, this, &Preferences::openThemeEditor);
     m_mainWindow.installEventFilter(this);
+
+    // One that is made for the moment is never shown, and gone at the end.
+    const auto settingsWindow = [this](const std::function<void(CSettingsWindow &)> &action) {
+        if (m_window != nullptr) {
+            action(*m_window);
+            return;
+        }
+        const std::unique_ptr<CSettingsWindow> made(makeWindow().first);
+        action(*made);
+    };
+    const auto shortcuts = [this](const std::function<void(CSettingsWindow &)> &action) {
+        if (m_shortcuts != nullptr) {
+            action(*m_shortcuts);
+            return;
+        }
+        const std::unique_ptr<CShortcutsWindow> made(makeShortcuts());
+        action(*made);
+    };
+    m_importAndExport = std::make_unique<ImportAndExport>(m_settings, m_mainWindow.keyboardCommands(), *m_mainWindow.textStyler(),
+                                                         ImportAndExport::Windows{settingsWindow, shortcuts, [this] { return settleAll(); }});
+    connect(&m_mainWindow, &MainWindow::importAsked, this, [this] { m_importAndExport->importFiles(&m_mainWindow); });
+    connect(&m_mainWindow, &MainWindow::exportAsked, this, [this] { m_importAndExport->exportFiles(&m_mainWindow); });
 }
+
+Preferences::~Preferences() = default;
 
 void Preferences::openThemeEditor()
 {
@@ -150,9 +179,18 @@ void Preferences::openThemeEditor()
     bringForward(m_themeEditor);
 }
 
-bool Preferences::closeOtherWindows()
+bool Preferences::closeThemeEditor()
 {
-    return (m_shortcuts == nullptr || m_shortcuts->close()) && (m_themeEditor == nullptr || m_themeEditor->close());
+    return m_themeEditor == nullptr || m_themeEditor->close();
+}
+
+bool Preferences::settleAll()
+{
+    for (CSettingsWindow *window : {m_window.data(), static_cast<CSettingsWindow *>(m_shortcuts.data())}) {
+        if (window != nullptr && !window->settleChanges())
+            return false;
+    }
+    return closeThemeEditor();
 }
 
 bool Preferences::settleImported(const std::vector<const CSettingsPart *> &parts, const QString &question)
@@ -179,7 +217,7 @@ CThemeEditor *Preferences::themeEditor() const
     return m_themeEditor;
 }
 
-void Preferences::addParts()
+std::vector<const CSettingsPart *> Preferences::addParts(CSettingsWindow &window)
 {
     // The themes come first: the choice of a theme needs them.
     auto *themes = new ThemesPart(*m_mainWindow.textStyler(), [this](const QStringList &files) {
@@ -190,16 +228,12 @@ void Preferences::addParts()
     });
     auto *allStyles = new KeptPart<AllStyles>(m_settings, {.kept = all_styles::kept, .keep = all_styles::keep,
         .show = [styler = m_mainWindow.textStyler()](const AllStyles &styles) { styler->setAllStyles(styles); }, .shown = {}});
-    m_themeParts = {themes, allStyles};
-    m_window->addPart(themes);
-    m_window->addPart(allStyles);
-    auto *shortcuts = new ShortcutsPart(m_mainWindow.keyboardCommands());
-    m_shortcutsPart = shortcuts;
-    m_window->addPart(shortcuts);
-    m_window->addPart(new KeptPart<ColumnChoices>(m_settings, {.kept = keptColumnChoices, .keep = keepColumnChoices, .show = {}, .shown = {}}));
+    window.addPart(themes);
+    window.addPart(allStyles);
+    window.addPart(new KeptPart<ColumnChoices>(m_settings, {.kept = keptColumnChoices, .keep = keepColumnChoices, .show = {}, .shown = {}}));
     // The choices in the Find window, without the texts: those are the last search.
     using FindChoices = std::pair<SearchOptions, WindowTransparency>;
-    m_window->addPart(new KeptPart<FindChoices>(m_settings, {
+    window.addPart(new KeptPart<FindChoices>(m_settings, {
         .kept = [](const QSettings *settings) { return FindChoices(choicesOf(keptSearchOptions(settings)), keptTransparency(settings)); },
         .keep = [](QSettings &settings, const FindChoices &choices) {
             keepSearchChoices(settings, choices.first);
@@ -208,7 +242,7 @@ void Preferences::addParts()
         .show = [finder = m_mainWindow.finder()](const FindChoices &choices) { finder->showChoices(choices.first, choices.second); },
         .shown = [finder = m_mainWindow.finder()] { return FindChoices(choicesOf(finder->options()), finder->transparency()); },
     }));
-    m_window->addPart(new KeptPart<IncrementalOptions>(m_settings, {
+    window.addPart(new KeptPart<IncrementalOptions>(m_settings, {
         .kept = keptIncrementalOptions, .keep = keepIncrementalOptions,
         .show = [bar = m_mainWindow.incrementalSearch()->bar()](const IncrementalOptions &options) {
             const QSignalBlocker quiet(bar);  // its changes are kept at once, these are not
@@ -216,7 +250,9 @@ void Preferences::addParts()
         },
         .shown = [bar = m_mainWindow.incrementalSearch()->bar()] { return bar->options(); },
     }));
-    m_window->setMayImport([this] { return closeOtherWindows(); });
+    window.setMayImport([this] { return closeThemeEditor(); });
+    window.setFileReader([&commands = m_mainWindow.keyboardCommands()](const QString &path) { return readForPreferences(path, commands); });
+    return {themes, allStyles};
 }
 
 void Preferences::giveKeys(CSettingsWindow &window, const std::function<void(int)> &stepScale)
@@ -238,13 +274,20 @@ void Preferences::giveKeys(CSettingsWindow &window, const std::function<void(int
     takeKeys();
 }
 
+CShortcutsWindow *Preferences::makeShortcuts()
+{
+    KeyboardCommands &commands = m_mainWindow.keyboardCommands();
+    return new CShortcutsWindow(QStringLiteral("Chrono Text"), &m_settings, commands,
+                                {[&commands] { return shortcuts_file::parts(commands); },
+                                 [&commands](const QString &path) { return readForShortcuts(path, commands); }},
+                                firstSize, &m_mainWindow);
+}
+
 void Preferences::openShortcuts()
 {
     if (m_shortcuts == nullptr) {
-        if (!settleImported({m_shortcutsPart}, tr("You imported settings that are not saved yet. Save them before Keyboard Shortcuts opens?")))
-            return;
         KeyboardCommands &commands = m_mainWindow.keyboardCommands();
-        m_shortcuts = new CShortcutsWindow(QStringLiteral("Chrono Text"), &m_settings, commands, firstSize, &m_mainWindow);
+        m_shortcuts = makeShortcuts();
         m_shortcuts->setAttribute(Qt::WA_DeleteOnClose);
         // It has no setting for the scaling, so a key there counts for good, as in the main window.
         giveKeys(*m_shortcuts, [&commands](int direction) { commands.stepScale(direction); });
@@ -257,27 +300,33 @@ CShortcutsWindow *Preferences::shortcutsWindow() const
     return m_shortcuts;
 }
 
+std::pair<CSettingsWindow *, std::vector<const CSettingsPart *>> Preferences::makeWindow()
+{
+    auto *window = new CSettingsWindow(QStringLiteral("Chrono Text"), &m_settings, firstSize, &m_mainWindow);
+    const std::vector<const CSettingsPart *> themeParts = addParts(*window);
+    auto *general = new CGeneralSection(*this);
+    window->addSection(general);
+    // Numbers are used everywhere, dates and times in the custom texts; the other groups change nothing yet.
+    using Group = CLocalization::Group;
+    window->addSection(new CLocalizationSection(
+        {Group::Date, Group::Time, Group::Numbers, Group::FirstDay, Group::Measurement, Group::Temperature}, m_settings,
+        [this](const CLocalization &localization) { m_mainWindow.setLocalization(localization); }));
+    addAppearancePages(*window, *m_mainWindow.textStyler(), *m_mainWindow.textHighlights(), m_settings);
+    addEditingPages(*window, *m_mainWindow.textEditing(), *m_mainWindow.autoCompletion(), m_settings);
+    addWindowPages(*window, m_mainWindow, m_settings);
+    addFilesPages(*window, m_mainWindow, m_settings);
+    window->addSection(new SearchPage(*m_mainWindow.finder(), m_settings));
+    window->addSection(new LanguagesPage(m_mainWindow, m_settings));
+    window->addSection(new PrintingPage(*m_mainWindow.printCommands(), m_settings));
+    giveKeys(*window, [general](int direction) { general->stepScale(direction); });
+    return {window, themeParts};
+}
+
 void Preferences::open()
 {
     if (m_window == nullptr) {
-        m_window = new CSettingsWindow(QStringLiteral("Chrono Text"), &m_settings, firstSize, &m_mainWindow);
+        std::tie(m_window, m_themeParts) = makeWindow();
         m_window->setAttribute(Qt::WA_DeleteOnClose);
-        addParts();
-        auto *general = new CGeneralSection(*this);
-        m_window->addSection(general);
-        // Numbers are used everywhere, dates and times in the custom texts; the other groups change nothing yet.
-        using Group = CLocalization::Group;
-        m_window->addSection(new CLocalizationSection(
-            {Group::Date, Group::Time, Group::Numbers, Group::FirstDay, Group::Measurement, Group::Temperature}, m_settings,
-            [this](const CLocalization &localization) { m_mainWindow.setLocalization(localization); }));
-        addAppearancePages(*m_window, *m_mainWindow.textStyler(), *m_mainWindow.textHighlights(), m_settings);
-        addEditingPages(*m_window, *m_mainWindow.textEditing(), *m_mainWindow.autoCompletion(), m_settings);
-        addWindowPages(*m_window, m_mainWindow, m_settings);
-        addFilesPages(*m_window, m_mainWindow, m_settings);
-        m_window->addSection(new SearchPage(*m_mainWindow.finder(), m_settings));
-        m_window->addSection(new LanguagesPage(m_mainWindow, m_settings));
-        m_window->addSection(new PrintingPage(*m_mainWindow.printCommands(), m_settings));
-        giveKeys(*m_window, [general](int direction) { general->stepScale(direction); });
     }
     bringForward(m_window);
 }
@@ -421,6 +470,12 @@ void Preferences::factoryReset()
         m_themeEditor->closeWithoutAsking();
     CProgramRestart::ask(QStringList(m_settings.fileName()) + text_themes::changedShipped());
     QApplication::quit();
+}
+
+bool Preferences::exportFirst(QWidget *parent)
+{
+    m_importAndExport->exportBeforeDeleting(parent->window());
+    return true;
 }
 
 bool Preferences::eventFilter(QObject *watched, QEvent *event)

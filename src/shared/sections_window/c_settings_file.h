@@ -17,15 +17,18 @@
 
 #pragma once
 
+#include <QDateTime>
+#include <QJsonObject>
 #include <QSettings>
 #include <QString>
 #include <QTemporaryDir>
 #include <QVariantMap>
 
 // --- Version ------------------------------------------------------------
-// c_settings_file.h 0.1.66
+// c_settings_file.h 0.2.97
 
 // --- Version history ----------------------------------------------------
+// v0.2.97: The file tells the program, its version and the time under Application and Backup; files of older versions still count
 // v0.1.66: Initial release
 
 // Settings that exist for a moment only, never those of the program: what Export writes, and what Import read.
@@ -40,7 +43,16 @@ private:
     QSettings m_settings;
 };
 
-// The file of Export and Import: the settings of one program, as JSON text. It holds values only; nothing in it can make a program do something.
+// What Import takes out of a file for one window.
+struct CImportedSettings {
+    QString refusal;      // why nothing is taken, as a sentence for the user; empty when something is
+    QVariantMap values;   // as CSettingsPart::load() knows them
+    int skipped = 0;      // what the file has and nothing can use
+    QStringList notes;    // what the user has to know, each a paragraph
+};
+
+// The files of Export and Import: a part of the settings of one program, as JSON text. They hold values only; nothing in them can make a program do
+// something. At the top stand Application, Backup and the parts, such as Settings; a file of an older version has all settings under "settings".
 namespace CSettingsFile {
 
 enum class Problem { None, Unreadable, NoSettings, OtherProgram };
@@ -48,13 +60,24 @@ enum class Problem { None, Unreadable, NoSettings, OtherProgram };
 struct Content {
     Problem problem = Problem::None;
     QString program;     // whose settings they are
-    QVariantMap values;  // texts, lists of texts, numbers, and yes or no, by their key
-    int skipped = 0;     // values of another kind
+    QDateTime created;   // not valid in a file of an older version
+    bool isOld = false;  // by an older version: all settings are under settingsPart
+    QJsonObject parts;   // by their names
 };
 
+extern const QString settingsPart;
+
 Content read(const QString &path, const QString &programName);
-// The new file replaces an old one when it is whole; false when it can't be written, and the old one stays.
-bool write(const QString &path, const QString &programName, const QSettings &settings);
+// The same from the text of a file.
+Content parse(const QByteArray &text, const QString &programName);
+// The values of one part: texts, lists of texts, numbers, and yes or no. Adds to `skipped` the values of another kind.
+QVariantMap values(const QJsonObject &part, int &skipped);
+// The other way around.
+QJsonObject part(const QSettings &settings);
+// The text of a file with these parts, made now.
+QByteArray text(const QString &programName, const QJsonObject &parts);
+// The new file replaces an old one when it is whole. Returns why it can't be written, and then the old one stays; empty when it is.
+QString write(const QString &path, const QByteArray &text);
 // How many of the settings `given` are not, or not with that value, in `taken`.
 int countMissing(const QSettings &given, const QSettings &taken);
 

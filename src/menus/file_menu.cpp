@@ -1,9 +1,10 @@
 #include "menus.h"
 
 // --- Version ------------------------------------------------------------
-// file_menu.cpp 0.2.91
+// file_menu.cpp 0.2.97
 
 // --- Version history ----------------------------------------------------
+// v0.2.97: Import... and Export...
 // v0.2.91: Printing
 // v0.2.90: Sessions and Restore Previous Session
 // v0.2.89: File Manager, Terminal, Default Viewer, Rename and Move to Trash
@@ -45,6 +46,9 @@ const MenuDefinition &fileMenu()
         {0, QT_TRANSLATE_NOOP("Menu", "Load Sess&ion..."), "", Command::LoadSession},
         {0, QT_TRANSLATE_NOOP("Menu", "Save Sess&ion..."), "", Command::SaveSession},
         {0, QT_TRANSLATE_NOOP("Menu", "Restore Previous Sess&ion"), "", Command::RestorePreviousSession},
+        {0, menuSeparator},
+        {0, QT_TRANSLATE_NOOP("Menu", "Import..."), "", Command::Import},
+        {0, QT_TRANSLATE_NOOP("Menu", "Export..."), "", Command::Export},
         {0, menuSeparator},
         {0, QT_TRANSLATE_NOOP("Menu", "&Print..."), "Ctrl+P", Command::Print},
         {0, QT_TRANSLATE_NOOP("Menu", "Print No&w"), "", Command::PrintNow},

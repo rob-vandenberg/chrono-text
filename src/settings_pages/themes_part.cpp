@@ -22,7 +22,6 @@
 #include "documents/theme_folder.h"
 
 #include <QCoreApplication>
-#include <QFile>
 #include <QFileInfo>
 #include <QSettings>
 #include <QUrl>
@@ -31,9 +30,10 @@
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// themes_part.cpp 0.1.67
+// themes_part.cpp 0.2.97
 
 // --- Version history ----------------------------------------------------
+// v0.2.97: The themes are in the files of older versions only, and an import adds them
 // v0.1.67: Names the damaged themes that an export leaves out
 // v0.1.66: Initial release
 
@@ -41,18 +41,12 @@ namespace chrono_text {
 
 namespace {
 
-const QString group = QStringLiteral("themes");
+const QString group = QStringLiteral("themes/");
 const QString inOtherBytes = QStringLiteral("base64:");  // before a text that is no UTF-8
 
 bool isShipped(const QString &name)
 {
     return QFileInfo::exists(text_themes::shippedFile(name));
-}
-
-QString toText(const QByteArray &file)
-{
-    const QString text = QString::fromUtf8(file);
-    return text.toUtf8() == file ? text : inOtherBytes + QString::fromLatin1(file.toBase64());
 }
 
 QByteArray fromText(const QString &text)
@@ -82,39 +76,55 @@ std::optional<QByteArray> ThemesPart::ownText(const QString &name) const
     return own.problem == theme_folder::FileProblem::None ? std::optional(own.text) : std::nullopt;
 }
 
+bool ThemesPart::isTheme(const QString &key)
+{
+    return key.startsWith(group);
+}
+
+QString ThemesPart::settingsKey(const QString &themeFile)
+{
+    return group + QString::fromLatin1(QUrl::toPercentEncoding(themeFile, " "));
+}
+
+QString ThemesPart::settingsText(const QByteArray &file)
+{
+    const QString text = QString::fromUtf8(file);
+    return text.toUtf8() == file ? text : inOtherBytes + QString::fromLatin1(file.toBase64());
+}
+
+std::optional<std::pair<QString, QByteArray>> ThemesPart::themeFile(const QString &key, const QString &value)
+{
+    const QString name = QUrl::fromPercentEncoding(key.mid(group.size()).toLatin1());
+    const QByteArray text = fromText(value);
+    return isTheme(key) && isThemeFile(name) && theme_folder::themeIn(text) ? std::optional(std::pair(name, text)) : std::nullopt;
+}
+
 void ThemesPart::write(QSettings &settings) const
 {
     for (const QString &name : m_styler.themeNames()) {
         const auto imported = m_imported.find(name);
-        const std::optional<QByteArray> text = imported != m_imported.end() ? imported->second : ownText(name);
+        const std::optional<QByteArray> text = imported != m_imported.end() ? std::optional(imported->second) : ownText(name);
         if (text)
-            settings.setValue(group + QLatin1Char('/') + QString::fromLatin1(QUrl::toPercentEncoding(name, " ")), toText(*text));
+            settings.setValue(settingsKey(name), settingsText(*text));
     }
 }
 
 void ThemesPart::load(const QSettings &settings)
 {
-    std::map<QString, std::optional<QByteArray>> imported;
+    std::map<QString, QByteArray> imported;
     for (const QString &key : settings.allKeys()) {
-        if (!key.startsWith(group + QLatin1Char('/')))
-            continue;
-        const QString name = QUrl::fromPercentEncoding(key.mid(group.size() + 1).toLatin1());
-        const QByteArray text = fromText(settings.value(key).toString());
-        if (isThemeFile(name) && theme_folder::themeIn(text))
-            imported[name] = text;
+        if (const auto theme = themeFile(key, settings.value(key).toString()); theme && theme->second != ownText(theme->first))
+            imported.insert(*theme);
     }
-    for (const QString &name : text_themes::names()) {
-        if (isShipped(name) && QFileInfo::exists(text_themes::ownFile(name)))
-            imported.try_emplace(name, std::nullopt);
-    }
-    std::erase_if(imported, [this](const auto &each) { return each.second && each.second == ownText(each.first); });
+    if (imported.empty() && m_imported.empty())
+        return;
     const auto before = std::exchange(m_imported, std::move(imported));
     for (const auto &[name, text] : before) {
         if (!m_imported.contains(name))
             m_styler.forgetChanges(name);
     }
     for (const auto &[name, text] : m_imported)
-        m_styler.showChanged(name, (text ? theme_folder::themeIn(*text) : text_themes::read(text_themes::shippedFile(name))).value_or(TextTheme()));
+        m_styler.showChanged(name, theme_folder::themeIn(text).value_or(TextTheme()));
     m_styler.readThemesAgain();
 }
 
@@ -126,7 +136,7 @@ void ThemesPart::save()
     for (auto each = m_imported.begin(); each != m_imported.end();) {
         const auto &[name, text] = *each;
         const QString file = text_themes::ownFile(name);
-        if (text ? theme_folder::write(file, *text) : !QFileInfo::exists(file) || QFile::remove(file)) {
+        if (theme_folder::write(file, text)) {
             m_styler.forgetChanges(name);
             each = m_imported.erase(each);
         } else {
@@ -146,17 +156,6 @@ void ThemesPart::revert()
     for (const auto &[name, text] : std::exchange(m_imported, {}))
         m_styler.forgetChanges(name);
     m_styler.readThemesAgain();
-}
-
-QString ThemesPart::exportNote() const
-{
-    QStringList damaged;
-    for (const QString &name : m_styler.themeNames()) {
-        if (!m_imported.contains(name) && QFileInfo::exists(text_themes::ownFile(name)) && !ownText(name))
-            damaged += text_themes::shownName(name);
-    }
-    return damaged.isEmpty() ? QString()
-                             : QCoreApplication::translate("Settings", "Not in the file, because their theme files are damaged: %1. All else is in it.").arg(damaged.join(QStringLiteral(", ")));
 }
 
 QString ThemesPart::importNote() const

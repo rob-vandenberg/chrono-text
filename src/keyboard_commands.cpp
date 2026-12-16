@@ -33,9 +33,10 @@
 #include <tuple>
 
 // --- Version ------------------------------------------------------------
-// keyboard_commands.cpp 0.2.96
+// keyboard_commands.cpp 0.2.97
 
 // --- Version history ----------------------------------------------------
+// v0.2.97: Says how keys and custom texts are named in settings; its messages have the name of the window
 // v0.2.96: The keys of the Settings window work in the window Keyboard Shortcuts too
 // v0.1.66: Import and Export
 // v0.1.59: The group User-interface scaling
@@ -73,19 +74,6 @@ const QString standardScale = QStringLiteral("Back to 100%");
 const QString searchSettings = QStringLiteral("Settings window/Search settings");
 const QString previousSection = QStringLiteral("Settings window/Previous section");
 const QString nextSection = QStringLiteral("Settings window/Next section");
-
-QString settingsKey(const QString &id)
-{
-    return settingsGroup + QString::fromLatin1(QUrl::toPercentEncoding(id));
-}
-
-QString toText(const QList<QKeySequence> &keys)
-{
-    QStringList texts;
-    for (const QKeySequence &key : keys)
-        texts.append(key.toString(QKeySequence::PortableText));
-    return texts.join(QLatin1Char(' '));
-}
 
 QList<QKeySequence> fromText(const QString &text)
 {
@@ -270,7 +258,7 @@ void KeyboardCommands::saveKeys()
     // Only what differs from the default, so a default that changes later reaches everyone who left it.
     for (const Entry &entry : m_entries) {
         if (entry.keys != entry.defaults)
-            m_settings->setValue(settingsKey(entry.id), toText(entry.keys));
+            m_settings->setValue(settingsKey(entry.id), keysText(entry.keys));
     }
 }
 
@@ -344,6 +332,34 @@ QVariant packed(const QList<CustomText> &texts)
 }
 
 } // namespace
+
+QString KeyboardCommands::settingsKey(const QString &id)
+{
+    return settingsGroup + QString::fromLatin1(QUrl::toPercentEncoding(id));
+}
+
+QString KeyboardCommands::keysText(const QList<QKeySequence> &keys)
+{
+    QStringList texts;
+    for (const QKeySequence &key : keys)
+        texts.append(key.toString(QKeySequence::PortableText));
+    return texts.join(QLatin1Char(' '));
+}
+
+QString KeyboardCommands::customTextCommand(const QString &textId)
+{
+    return customGroup + textId;
+}
+
+bool KeyboardCommands::isCustomText(const QString &id)
+{
+    return id.startsWith(customGroup);
+}
+
+QString KeyboardCommands::messageTitle() const
+{
+    return tr("Keyboard Shortcuts");
+}
 
 QVariant KeyboardCommands::ownActions() const
 {
@@ -427,7 +443,7 @@ void KeyboardCommands::write(QSettings &settings) const
     m_texts->save(settings);
     // Of every command, so that an import gives the same keys in a version with other defaults.
     for (const Entry &entry : m_entries)
-        settings.setValue(settingsKey(entry.id), toText(entry.keys));
+        settings.setValue(settingsKey(entry.id), keysText(entry.keys));
 }
 
 void KeyboardCommands::load(const QSettings &settings)

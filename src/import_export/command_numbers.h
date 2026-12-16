@@ -15,48 +15,26 @@
 // You should have received a copy of the GNU Affero General Public License
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 
-#include "settings_pages/shortcuts_part.h"
+#pragma once
+
+#include <QString>
 
 // --- Version ------------------------------------------------------------
-// shortcuts_part.cpp 0.2.96
+// command_numbers.h 0.2.97
 
 // --- Version history ----------------------------------------------------
-// v0.2.96: Initial release
+// v0.2.97: Initial release
 
 namespace chrono_text {
 
-ShortcutsPart::Shortcuts ShortcutsPart::inUse() const
-{
-    Shortcuts shortcuts{{}, m_program.ownActions()};
-    for (const CShortcutProgram::Action &action : m_program.actions())
-        shortcuts.keys.insert(action.id, m_program.keys(action.id));
-    return shortcuts;
-}
+// The numbers of commands in the shortcuts file of the reference program, and the commands of Chrono Text with the same work.
+namespace command_numbers {
 
-void ShortcutsPart::load(const QSettings &settings)
-{
-    if (!m_before)
-        m_before = inUse();
-    m_program.load(settings);
-    // The same ones are no import to save or take back: the window Keyboard Shortcuts may open and change them.
-    if (*m_before == inUse())
-        m_before.reset();
-}
+// The command of a menu item there; empty when Chrono Text has none.
+QString ofMenuItem(int number);
+// The same for a command of the text area, which can be a menu item here.
+QString ofTextArea(int number);
 
-void ShortcutsPart::save()
-{
-    if (m_before)
-        m_program.saveKeys();
-    m_before.reset();
-}
-
-void ShortcutsPart::revert()
-{
-    if (!m_before)
-        return;
-    m_program.setOwnActions(m_before->own);
-    m_program.setKeys(m_before->keys);
-    m_before.reset();
-}
+} // namespace command_numbers
 
 } // namespace chrono_text

@@ -32,9 +32,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// c_keyboard_shortcuts_section.cpp 0.2.96
+// c_keyboard_shortcuts_section.cpp 0.2.97
 
 // --- Version history ----------------------------------------------------
+// v0.2.97: A program names the messages as its window
 // v0.2.96: Its pages can stand in a window of their own
 // v0.1.66: Import and Export
 // v0.1.53: The button that deletes a row stands in front of its name
@@ -487,7 +488,7 @@ bool CKeyboardShortcutsSection::takeFromOthers(CShortcutProgram &program, const 
         QList<QKeySequence> keys = changes.contains(other.id) ? changes.value(other.id) : program.keys(other.id);
         if (std::none_of(keys.cbegin(), keys.cend(), isKey))
             continue;
-        if (!CKeyQuestion::reassign(parent, key, other.name, action.name))
+        if (!CKeyQuestion::reassign(parent, key, other.name, action.name, program.messageTitle()))
             return false;
         keys.removeIf(isKey);
         changes.insert(other.id, keys);
@@ -539,7 +540,7 @@ bool CKeyboardShortcutsSection::addKey(CShortcutProgram &program, const CShortcu
     if (key.isEmpty())
         return false;
     if (program.isReserved(action.id, key)) {
-        CKeyQuestion::tellReserved(parent, key);
+        CKeyQuestion::tellReserved(parent, key, program.messageTitle());
         return false;
     }
     QList<QKeySequence> own = changes.contains(action.id) ? changes.value(action.id) : program.keys(action.id);

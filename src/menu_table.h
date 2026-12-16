@@ -3,9 +3,10 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// menu_table.h 0.2.96
+// menu_table.h 0.2.97
 
 // --- Version history ----------------------------------------------------
+// v0.2.97: Import... and Export... in the menu File
 // v0.2.96: Keyboard Shortcuts...
 // v0.2.94: Mark
 // v0.2.91: Printing
@@ -244,6 +245,8 @@ enum class Command {
     LoadSession,
     SaveSession,
     RestorePreviousSession,
+    Import,
+    Export,
     Print,
     PrintNow,
     FunctionCompletion,

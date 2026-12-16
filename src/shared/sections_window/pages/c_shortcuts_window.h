@@ -20,11 +20,13 @@
 #include "shared/sections_window/c_settings_window.h"
 
 class CShortcutProgram;
+struct CImportedSettings;
 
 // --- Version ------------------------------------------------------------
-// c_shortcuts_window.h 0.2.96
+// c_shortcuts_window.h 0.2.97
 
 // --- Version history ----------------------------------------------------
+// v0.2.97: It has Import and Export when the program writes and reads its file
 // v0.2.96: Initial release
 
 // The keyboard shortcuts in a window of their own, with their pages as its sections and no section above them. A program has either this window or
@@ -34,16 +36,26 @@ class CShortcutsWindow : public CSettingsWindow
     Q_OBJECT
 
 public:
-    CShortcutsWindow(const QString &programName, QSettings *settings, CShortcutProgram &program, QSize firstSize, QWidget *parent = nullptr);
+    // Its own file of Export and Import, which the program writes and reads; without them the window has no Import and Export.
+    struct File {
+        std::function<QJsonObject()> parts;
+        FileReader read;
+    };
+    CShortcutsWindow(const QString &programName, QSettings *settings, CShortcutProgram &program, File file, QSize firstSize, QWidget *parent = nullptr);
+
+    QJsonObject fileParts() const override { return m_file.parts ? m_file.parts() : QJsonObject(); }
 
 protected:
     QString titleText() const override;
     QString closeQuestion() const override;
+    FileTexts fileTexts(int skipped = 0) const override;
     int smallestPageHeight() const override;
     void closeEvent(QCloseEvent *event) override;
 
 private:
     void openLastPage();
 
+    QString m_programName;
+    File m_file;
     QString m_lastPage;
 };

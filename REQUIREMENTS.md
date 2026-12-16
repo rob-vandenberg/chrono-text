@@ -569,20 +569,41 @@ to 4), and the owner's decisions.
 16. Printing, after Languages: see Printing for what they do.
       1. Pages: Print line numbers (on), A form feed starts a new page (off). Colors: As on screen, Inverted, Black on white, No background color (the one at first). Margins: Left, Top, Right and Bottom in mm (0).
       2. Header and Footer, each: Left, Middle and Right (empty), Font (Noto Sans Mono), Size (9 points), Bold and Italic. Insert puts the chosen variable in the field of the two that had the keyboard last, at the caret.
-17. "Import..." and "Export..." stand below the list of sections on every page, together as wide as the list, and work on all settings of the program. They are in
-   the shared code, which needs of a program only its name and the data that has no page.
-   1. Export writes one JSON file with every setting as the window shows it now, saved or not: those of every section, the keyboard shortcuts, the custom texts, own keywords
-      and extensions, what the Find window and the Column Editor remember of their choices, the values for all styles, the changes to the shipped themes and the
-      user's own themes. Not in it: open tabs and their texts, recent files, the last searches, the places of windows and the folders used last. The proposed
-      name is "Chrono Text settings" with the date. The file window asks before it replaces a file; a write that fails gives a message and leaves the old file whole. A theme file that is damaged is left out, and a message names it.
-   2. Import is a change as any other in this window: everything shows at once, Apply or OK keeps it, Cancel with Discard puts everything back, the themes too. It replaces
-      everything that Export writes; what the file doesn't have becomes the default. Own themes that the file doesn't have stay; a message names the own themes that
-      Apply or OK replaces.
-   3. A setting that this version doesn't know, or with a value that isn't allowed, is skipped or gets its default, and a message says how many there were. A file that
-      is damaged, isn't an export, or comes from another Chrono program (which the message names) changes nothing.
-   4. A file holds values only: nothing in it can make the program run or open something, and a theme in it gets no other place than the folder of the themes.
-   5. The Theme Editor and Keyboard Shortcuts ask about their unsaved changes before an import, and close. They open again only when the imported settings are saved, which they offer.
-   6. The question of Delete All Settings has "Export First...", which exports and comes back to the question.
+17. "Import..." and "Export..." stand below the list of sections on every page of this window and of Keyboard Shortcuts, together as wide as the list, and work on the
+   settings of that window. See Import and Export.
+
+### Import and Export (the File menu, Preferences and Keyboard Shortcuts; description 23)
+
+1. The files. Settings: "Chrono Text settings 2026-12-16.json". Keyboard shortcuts with the custom texts: "Chrono Text shortcuts 2026-12-16.json". Themes: one .xml for each, as Export in
+   the Theme Editor writes it. The JSON files have headings that sort in this order: "Application" (Name, Version), "Backup" (Created: the local time with its difference from UTC), and then
+   "Settings", or "Custom texts" and "Shortcuts".
+   1. The settings file has every setting of Preferences: those of every section, own keywords and extensions, what the Find window and the Column Editor remember of their choices, the
+      values for all styles, and the names of the themes in use. Not in it: shortcuts, custom texts, themes, open tabs and their texts, recent files, the last searches, the places of windows and the
+      folders used last.
+   2. The shortcuts file has the commands whose keys differ from the default, each with a list of keys (empty: no key), and every custom text with its keys. A command is found again in another language and
+      in a later version.
+   3. Files of earlier versions, with everything in one, still count with all that is in them.
+   4. A file holds values only: nothing in it can make the program run or open something, and a theme gets no other place than the folder of the themes.
+2. Export... in Preferences and in Keyboard Shortcuts writes the file of that window, with the values as it shows them, saved or not. The file window asks before it replaces a file; a write
+   that fails gives a message and leaves the old file whole.
+3. Import... in those windows is a change as any other: everything shows at once, Apply or OK keeps it, Cancel with Discard puts everything back. It replaces everything that the
+   file of that window holds; what the file doesn't have becomes the default.
+   1. A file with something else gives one sentence: what it holds and where it can be imported. A file that is damaged or comes from another Chrono program (which the message names) changes nothing.
+   2. Of a file of an earlier version each window takes its own part, and Preferences the themes too. Imported themes are added: own themes and changes that the file doesn't have stay. A message names the own themes
+      that Apply or OK replaces.
+   3. What this version doesn't know, or whose value isn't allowed, is skipped or gets its default, and a message says how many there were. A theme in use that isn't there: the default theme, and a sentence.
+   4. An import in Preferences asks about unsaved changes in the Theme Editor first, and closes it. That opens again only when the imported settings are saved, which it offers.
+4. File › Export... opens the window "Export": tick boxes for Settings, Keyboard shortcuts and Themes (own ones and those that were changed), all ticked at first; a folder (the documents, later the last one used);
+   and the names of the files that will be written. Without themes of one's own that box is grey. Export is grey when nothing is ticked or the folder isn't there. Files that exist are named in one question, with
+   Cancel as the default. Each file is written completely or not at all; one that can't be is named with the reason, and the window stays. A theme file that is damaged is left out and named.
+5. Delete All Settings has "Export First...", which opens the same window as "Export Before Deleting" and comes back to the question. Nothing is deleted before its button is pressed.
+6. File › Import... takes one or more files and recognizes each by what is in it, never by its name. The window "Import" has a tick box for each part found with the name of its file, all ticked; a theme that replaces an
+   own one says so. Below them: what can't be imported, and why. Of two files with the same part only one can be ticked, at first the newest by Created. Import does the ticked parts at once and keeps them; Cancel changes
+   nothing. Unsaved changes in Preferences, Keyboard Shortcuts or the Theme Editor are asked about first. When a part fails, the others still count and a message names it; a part is taken over completely or not at all.
+7. The shortcuts file of the reference program is taken by File › Import... and by Keyboard Shortcuts. It holds only what was changed there, so it adds: those commands get their new keys, every other command
+   and the custom texts stay. It is recognized by itself, and nothing on the screen names the program.
+   1. The checks of Keyboard Shortcuts count, for the result of the whole file: a key that another command has, a reserved key and a key that types text aren't taken over. Such a command keeps the keys it had.
+   2. A message says how many shortcuts were taken over, and which weren't with the reason, at most 15. Commands that Chrono Text doesn't have, plugins, own commands and macros: only their number.
 
 ### Find
 

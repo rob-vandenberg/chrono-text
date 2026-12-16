@@ -32,9 +32,10 @@ class CSettingsWindow;
 class QPushButton;
 
 // --- Version ------------------------------------------------------------
-// c_keyboard_shortcuts_section.h 0.2.96
+// c_keyboard_shortcuts_section.h 0.2.97
 
 // --- Version history ----------------------------------------------------
+// v0.2.97: A program names the messages as its window
 // v0.2.96: Its pages can stand in a window of their own
 // v0.1.66: Import and Export
 // v0.1.53: Other words by which the search finds the own sub-section
@@ -92,6 +93,8 @@ public:
     // The keys of every action, and the actions the user made, in other settings than those of the program, for Export and Import. load() puts
     // them in use at once; what isn't there is the default.
     virtual void write(QSettings &) const {}
+    // Above its messages, in the language in use: the name of the window with the shortcuts. Empty in a program with the section of that name.
+    virtual QString messageTitle() const { return {}; }
     virtual void load(const QSettings &) {}
 };
 

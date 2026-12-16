@@ -19,6 +19,8 @@
 
 #include "shared/sections_window/c_sections_window.h"
 
+#include <QJsonObject>
+#include <QStringList>
 #include <functional>
 #include <memory>
 #include <utility>
@@ -26,12 +28,14 @@
 
 class CSettingsButtons;
 class CSettingsPart;
+struct CImportedSettings;
 class QPushButton;
 
 // --- Version ------------------------------------------------------------
-// c_settings_window.h 0.2.96
+// c_settings_window.h 0.2.97
 
 // --- Version history ----------------------------------------------------
+// v0.2.97: Other windows can have files of their own; unsaved changes can be settled without closing the window
 // v0.2.96: A window with other settings can be made of it
 // v0.1.67: A message after an export names what it left out
 // v0.1.66: Import and Export
@@ -53,7 +57,7 @@ struct CSettingsFileDialogs {
 // The Settings window (application-requirements.md, sections 2.2, 3 and 5): sections added by the program, General
 // first, and the buttons Restore Defaults, OK, Apply and Cancel with their rules. Every change takes effect at once;
 // OK and Apply save, Cancel puts back what was not saved, after asking when there is something. Import and Export, below the sections,
-// are for all settings of the program in one file; an import is a change like any other.
+// are for all settings of the window in one file; an import is a change like any other.
 class CSettingsWindow : public CSectionsWindow
 {
     Q_OBJECT
@@ -80,6 +84,22 @@ public:
     QPushButton *importButton() const { return m_import; }
     QPushButton *exportButton() const { return m_export; }
     void setFileDialogs(CSettingsFileDialogs dialogs) { m_dialogs = std::move(dialogs); }
+    // Takes out of a file what is for this window. Without one, the window reads the files that it writes itself.
+    using FileReader = std::function<CImportedSettings(const QString &path)>;
+    void setFileReader(FileReader reader) { m_reader = std::move(reader); }
+    // The values in use, saved or not, as the parts of a file.
+    virtual QJsonObject fileParts() const;
+    // The name that Export proposes, with its extension.
+    QString proposedFileName() const;
+    // Puts these in use as Import does, without saving them; returns what the user has to know.
+    QStringList use(const CImportedSettings &given);
+    // Everything that use() can put back.
+    CImportedSettings inUse() const;
+    // The folder in which Import and Export start: the last one used, else that of the documents.
+    static QString lastFolder(const QSettings *settings);
+    static void keepFolder(QSettings *settings, const QString &folder);
+    // Asks what to do with unsaved changes, and does it; false when the user wants to go on as it was.
+    bool settleChanges();
     // Asked when the user has chosen a file that can be imported: false when the program can't have other settings now.
     void setMayImport(std::function<bool()> mayImport) { m_mayImport = std::move(mayImport); }
 
@@ -90,12 +110,23 @@ public:
 
 protected:
     // For a window with a part of the settings of the program: its place has a key of its own, and Import and Export stay away when the files
-    // of the Settings window hold its settings. It calls showTexts() once it is made.
+    // of the Settings window hold its settings, or nothing writes and reads its own. It calls showTexts() once it is made.
     enum class Files { ImportAndExport, None };
     CSettingsWindow(const QString &programName, QSettings *settings, const QString &placeKey, QSize firstSize, Files files, QWidget *parent);
     // In the language in use.
     virtual QString titleText() const;
     virtual QString closeQuestion() const;
+    struct FileTexts {
+        QString importTitle;
+        QString exportTitle;
+        QString importTip;
+        QString exportTip;
+        QString fileName;      // without its extension
+        QString importFilter;  // of the window that asks for a file
+        QString exportFilter;
+        QString skipped;       // the sentence about what the program doesn't know
+    };
+    virtual FileTexts fileTexts(int skipped = 0) const;
     // That every page keeps in the smallest window, in pixels on the screen.
     virtual int smallestPageHeight() const;
     void showTexts();
@@ -116,8 +147,7 @@ private:
     void exportSettings();
     // Writes everything that Export writes.
     void write(QSettings &settings) const;
-    QString lastFolder() const;
-    void keepFolder(const QString &path);
+    CImportedSettings readOwnFile(const QString &path) const;
     void tell(const QString &title, const QString &text);
     void note(const QString &title, const QStringList &notes);
     // Every page, and every part without one.
@@ -128,6 +158,7 @@ private:
     std::vector<CSettingsSection *> m_sections;
     std::vector<std::unique_ptr<CSettingsPart>> m_parts;
     CSettingsFileDialogs m_dialogs;
+    FileReader m_reader;
     std::function<bool()> m_mayImport;
     QPushButton *m_import;
     QPushButton *m_export;

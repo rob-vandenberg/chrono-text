@@ -1,10 +1,11 @@
 cmake_minimum_required(VERSION 3.16)
-project(chrono-text VERSION 0.2.96 LANGUAGES CXX)
+project(chrono-text VERSION 0.2.97 LANGUAGES CXX)
 
 # --- Version ------------------------------------------------------------
-# CMakeLists.txt 0.2.96
+# CMakeLists.txt 0.2.97
 
 # --- Version history ----------------------------------------------------
+# v0.2.97: Export and Import in files for the settings, the shortcuts and the themes
 # v0.2.96: Keyboard Shortcuts is a window of its own
 # v0.2.95: Brackets that belong together light up; Text Direction is gone
 # v0.2.94: Mark
@@ -372,7 +373,14 @@ add_library(chrono_text_core STATIC
     src/search/search_options.cpp
     src/search/text_search.cpp
     src/settings_pages/search_page.cpp
-    src/settings_pages/shortcuts_part.cpp
+    src/import_export/added_shortcuts.cpp
+    src/import_export/command_numbers.cpp
+    src/import_export/export_window.cpp
+    src/import_export/imported_file.cpp
+    src/import_export/import_and_export.cpp
+    src/import_export/import_window.cpp
+    src/import_export/part_tick.cpp
+    src/import_export/shortcuts_file.cpp
     src/settings_pages/tabs_page.cpp
     src/settings_pages/toolbar_and_menus_page.cpp
     src/settings_pages/window_pages.cpp
@@ -723,6 +731,12 @@ target_compile_options(test_tab_areas PRIVATE -Wall -Wextra -Wpedantic)
 target_link_libraries(test_tab_areas PRIVATE chrono_text_core Qt6::Test)
 add_test(NAME test_tab_areas COMMAND test_tab_areas)
 set_tests_properties(test_tab_areas PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+add_executable(test_import_export tests/test_import_export.cpp)
+target_compile_options(test_import_export PRIVATE -Wall -Wextra -Wpedantic)
+target_link_libraries(test_import_export PRIVATE chrono_text_core Qt6::Test)
+add_test(NAME test_import_export COMMAND test_import_export)
+set_tests_properties(test_import_export PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+target_compile_definitions(test_import_export PRIVATE TEST_FOLDER="${CMAKE_SOURCE_DIR}/tests")
 add_executable(test_shortcuts_window tests/test_shortcuts_window.cpp)
 target_compile_options(test_shortcuts_window PRIVATE -Wall -Wextra -Wpedantic)
 target_link_libraries(test_shortcuts_window PRIVATE chrono_text_core Qt6::Test)

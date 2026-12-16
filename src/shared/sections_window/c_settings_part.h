@@ -22,9 +22,10 @@
 class QSettings;
 
 // --- Version ------------------------------------------------------------
-// c_settings_part.h 0.1.67
+// c_settings_part.h 0.2.97
 
 // --- Version history ----------------------------------------------------
+// v0.2.97: A part can say that only older files have it, and which settings its note is about
 // v0.1.67: A part can say what an export leaves out
 // v0.1.66: Initial release
 
@@ -46,9 +47,13 @@ public:
     virtual void write(QSettings &) const {}
     // After write(): what the file does not have and the user would expect in it, as a sentence in the language in use; empty when there is nothing.
     virtual QString exportNote() const { return {}; }
+    // Whether Export writes it; false for what only the files of an older version have.
+    virtual bool isExported() const { return true; }
     // For Import: puts the values in use, as when the user had chosen them; nothing is saved. A value that isn't there, or isn't allowed, is the
     // default. The window finds out by write() what was not taken, and tells the user how many.
     virtual void load(const QSettings &) {}
     // After load(): what the user has to know before he saves, as a sentence in the language in use; empty when there is nothing.
     virtual QString importNote() const { return {}; }
+    // How many settings that note is about: the window doesn't count them as skipped.
+    virtual int importNoteSettings() const { return 0; }
 };

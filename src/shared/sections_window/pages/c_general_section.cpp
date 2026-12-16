@@ -36,9 +36,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// c_general_section.cpp 0.1.66
+// c_general_section.cpp 0.2.97
 
 // --- Version history ----------------------------------------------------
+// v0.2.97: A program can have its own window for Export First...
 // v0.1.66: Export First before the factory reset
 // v0.1.59: User-interface theme and User-interface scaling
 // v0.0.37: stepScale
@@ -297,7 +298,8 @@ void CGeneralSection::askFactoryReset()
         ask.setEscapeButton(cancel);
         ask.exec();
         if (ask.clickedButton() == first) {
-            emit exportAsked();
+            if (!m_program.exportFirst(this))
+                emit exportAsked();
             continue;
         }
         if (ask.clickedButton() == reset)

@@ -1,0 +1,191 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+//
+// Chrono Text, a text editor for Linux.
+// Copyright (C) 2026 Rob Vandenberg <RobVandenberg64@gmail.com>
+//
+// This program is free software: you can redistribute it and/or modify it
+// under the terms of the GNU Affero General Public License version 3 as
+// published by the Free Software Foundation.
+//
+// This program is distributed in the hope that it will be useful, but
+// WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU Affero
+// General Public License for more details.
+//
+// You should have received a copy of the GNU Affero General Public License
+// along with this program. If not, see <https://www.gnu.org/licenses/>.
+
+#include "import_export/import_and_export.h"
+
+#include "c_message_box.h"
+#include "documents/text_styler.h"
+#include "documents/text_theme.h"
+#include "documents/theme_folder.h"
+#include "import_export/export_window.h"
+#include "import_export/imported_file.h"
+#include "import_export/import_window.h"
+#include "keyboard_commands.h"
+#include "shared/sections_window/c_settings_file.h"
+#include "shared/sections_window/c_settings_window.h"
+
+#include <QCoreApplication>
+#include <QFileDialog>
+#include <QFileInfo>
+#include <QSettings>
+
+#include <optional>
+
+// --- Version ------------------------------------------------------------
+// import_and_export.cpp 0.2.97
+
+// --- Version history ----------------------------------------------------
+// v0.2.97: Initial release
+
+namespace chrono_text {
+
+namespace {
+
+QString text(const char *sentence)
+{
+    return QCoreApplication::translate("Import", sentence);
+}
+
+void tell(QWidget *parent, CMessageBox::Icon icon, const QString &title, const QString &sentence)
+{
+    CMessageBox message(icon, title, sentence, CMessageBox::Ok, parent);
+    message.setTextFormat(Qt::PlainText);
+    message.exec();
+}
+
+} // namespace
+
+ImportAndExport::ImportAndExport(QSettings &settings, KeyboardCommands &commands, TextStyler &styler, Windows windows)
+    : m_settings(settings)
+    , m_commands(commands)
+    , m_styler(styler)
+    , m_windows(std::move(windows))
+    , m_chooseFiles([](QWidget *parent, const QString &folder) {
+        const QString filter = text(QT_TRANSLATE_NOOP("Import", "Files of Export (*.json *.xml)")) + QStringLiteral(";;") + text(QT_TRANSLATE_NOOP("Import", "All files (*)"));
+        return QFileDialog::getOpenFileNames(parent, text(QT_TRANSLATE_NOOP("Import", "Import")), folder, filter, nullptr, QFileDialog::DontUseNativeDialog);
+    })
+{
+}
+
+void ImportAndExport::exportFiles(QWidget *parent)
+{
+    openExport(text(QT_TRANSLATE_NOOP("Import", "Export")), text(QT_TRANSLATE_NOOP("Import", "Choose what you want to export.")), parent);
+}
+
+void ImportAndExport::exportBeforeDeleting(QWidget *parent)
+{
+    openExport(text(QT_TRANSLATE_NOOP("Import", "Export Before Deleting")),
+               text(QT_TRANSLATE_NOOP("Import", "Choose what to keep in a file before all settings are deleted.")), parent);
+}
+
+void ImportAndExport::openExport(const QString &title, const QString &sentence, QWidget *parent)
+{
+    const auto fileOf = [](const WithWindow &with) {
+        std::vector<ExportedFile> files;
+        with([&files](CSettingsWindow &window) {
+            files.push_back({window.proposedFileName(), CSettingsFile::text(QStringLiteral("Chrono Text"), window.fileParts())});
+        });
+        return files;
+    };
+    std::vector<ExportedFile> themes;
+    QStringList damaged;
+    for (const QString &name : text_themes::names()) {
+        const QString file = text_themes::ownFile(name);
+        if (!QFileInfo::exists(file))
+            continue;
+        if (const theme_folder::ThemeFile own = theme_folder::read(file); own.problem == theme_folder::FileProblem::None)
+            themes.push_back({theme_folder::fileOf(text_themes::shownName(name)), own.text});
+        else
+            damaged.append(text_themes::shownName(name));
+    }
+    const QString aboutThemes = themes.empty() ? text(QT_TRANSLATE_NOOP("Import", "You have no themes of your own"))
+                                               : text(QT_TRANSLATE_NOOP("Import", "Your own themes, and the themes you changed"));
+    ExportWindow window({title, sentence},
+                        {{text(QT_TRANSLATE_NOOP("Import", "Settings")), text(QT_TRANSLATE_NOOP("Import", "With your own keywords and extensions")), fileOf(m_windows.settings)},
+                         {text(QT_TRANSLATE_NOOP("Import", "Keyboard shortcuts")), text(QT_TRANSLATE_NOOP("Import", "With your custom texts")), fileOf(m_windows.shortcuts)},
+                         {text(QT_TRANSLATE_NOOP("Import", "Themes")), aboutThemes, std::move(themes)}},
+                        CSettingsWindow::lastFolder(&m_settings), parent);
+    if (window.exec() != QDialog::Accepted)
+        return;
+    CSettingsWindow::keepFolder(&m_settings, window.folder());
+    if (!damaged.isEmpty()) {
+        tell(parent, CMessageBox::Information, title,
+             text(QT_TRANSLATE_NOOP("Import", "Not exported, because their theme files are damaged: %1.")).arg(damaged.join(QStringLiteral(", "))));
+    }
+}
+
+void ImportAndExport::importFiles(QWidget *parent)
+{
+    const QStringList paths = m_chooseFiles(parent, CSettingsWindow::lastFolder(&m_settings));
+    if (paths.isEmpty())
+        return;
+    CSettingsWindow::keepFolder(&m_settings, QFileInfo(paths.first()).absolutePath());
+    std::vector<ImportedFile> files;
+    for (const QString &path : paths)
+        files.push_back(findParts(path, m_commands));
+    ImportWindow window(std::move(files), parent);
+    window.setImporter([this, &window](const std::vector<const ImportedPart *> &parts) {
+        if (!m_windows.settle())
+            return false;
+        import(parts, &window);
+        return true;
+    });
+    window.exec();
+}
+
+void ImportAndExport::import(const std::vector<const ImportedPart *> &parts, QWidget *parent)
+{
+    QStringList failed;
+    QStringList notes;
+    // The themes first: the settings can choose one of them.
+    bool hasTheme = false;
+    for (const ImportedPart *part : parts) {
+        if (part->kind != ImportedPart::Kind::Theme)
+            continue;
+        if (theme_folder::write(text_themes::ownFile(part->theme), part->text))
+            hasTheme = true;
+        else
+            failed.append(text(QT_TRANSLATE_NOOP("Import", "Theme \"%1\": the file %2 can't be written")).arg(text_themes::shownName(part->theme), text_themes::ownFile(part->theme)));
+    }
+    if (hasTheme)
+        m_styler.readThemesAgain();
+    for (const ImportedPart *part : parts) {
+        if (part->kind == ImportedPart::Kind::Settings)
+            notes += keep(m_windows.settings, *part, text(QT_TRANSLATE_NOOP("Import", "Settings")), failed);
+        else if (part->kind == ImportedPart::Kind::Shortcuts)
+            notes += keep(m_windows.shortcuts, *part, text(QT_TRANSLATE_NOOP("Import", "Keyboard shortcuts")), failed);
+    }
+    if (!failed.isEmpty())
+        notes.prepend(text(QT_TRANSLATE_NOOP("Import", "Not imported:")) + QLatin1Char('\n') + failed.join(QLatin1Char('\n')));
+    if (!notes.isEmpty())
+        tell(parent, failed.isEmpty() ? CMessageBox::Information : CMessageBox::Critical, text(QT_TRANSLATE_NOOP("Import", "Import")), notes.join(QStringLiteral("\n\n")));
+}
+
+QStringList ImportAndExport::keep(const WithWindow &with, const ImportedPart &part, const QString &name, QStringList &failed)
+{
+    QStringList notes;
+    bool isKept = m_settings.isWritable();
+    if (isKept) {
+        with([&](CSettingsWindow &window) {
+            const CImportedSettings before = window.inUse();
+            notes = window.use(part.content());
+            window.apply();
+            m_settings.sync();
+            isKept = m_settings.status() == QSettings::NoError;
+            if (!isKept) {  // the disk is full, for example
+                window.use(before);
+                window.apply();
+            }
+        });
+    }
+    if (isKept)
+        return notes;
+    failed.append(text(QT_TRANSLATE_NOOP("Import", "%1: the file %2 can't be written")).arg(name, m_settings.fileName()));
+    return {};
+}
+
+} // namespace chrono_text

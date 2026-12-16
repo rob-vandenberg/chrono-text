@@ -51,9 +51,10 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// test_shortcuts_window.cpp 0.2.96
+// test_shortcuts_window.cpp 0.2.97
 
 // --- Version history ----------------------------------------------------
+// v0.2.97: It has Import and Export
 // v0.2.96: Initial release
 
 using namespace chrono_text;
@@ -75,8 +76,6 @@ private slots:
     void theScalingKeysWorkThere();
     void eachWindowSavesAndAsksForItself();
     void leavingTheProgramAsksForBoth();
-    void anImportInPreferences();
-    void anImportOfTheSameShortcuts();
     void aFactoryResetAsksFirst();
 
 private:
@@ -230,7 +229,7 @@ void TestShortcutsWindow::theMenuOpensIt()
     QVERIFY(m_preferences->window() == nullptr);
     QCOMPARE(rows(window), QStringList({"File", "Edit", "Search", "View", "Encoding", "Language", "Text area", "Settings", "Other", "Custom"}));
     QCOMPARE(window->section(window->currentSection())->title(), QString("File"));
-    QVERIFY(window->importButton()->isHidden() && window->exportButton()->isHidden());
+    QVERIFY(window->importButton()->isVisible() && window->exportButton()->isVisible());
     // Once more: the same window.
     item->trigger();
     QCOMPARE(m_preferences->shortcutsWindow(), window);
@@ -415,79 +414,6 @@ void TestShortcutsWindow::leavingTheProgramAsksForBoth()
     answer("Save", seen);
     QVERIFY(m_window->close());
     QCOMPARE(m_settings->value("keyboard-shortcuts/File%2FSave").toString(), QString("Ctrl+S F9"));
-}
-
-// The file of Preferences still holds the shortcuts.
-void TestShortcutsWindow::anImportInPreferences()
-{
-    start();
-    const auto open = [this] {
-        m_preferences->open();
-        m_preferences->window()->setFileDialogs({[this](QWidget *, const QString &) { return at("a.json"); }, [this](QWidget *, const QString &) { return at("a.json"); }});
-        return m_preferences->window();
-    };
-    m_window->keyboardCommands().setKeys({{save, {key("F9")}}});
-    m_window->customTexts()->set({"mine", "Kind regards"});
-    open()->exportButton()->click();
-    QVERIFY(read("a.json").contains("Kind regards"));
-    m_window->keyboardCommands().setKeys({{save, {key("F10")}}});
-    m_window->customTexts()->remove("mine");
-    m_window->keyboardCommands().saveKeys();
-    // Open with a change: it is asked about, and nothing happens on Cancel.
-    shortcuts();
-    page("File")->assign("File/New", key("F9"));
-    QStringList seen;
-    answer("Cancel", seen);
-    open()->importButton()->click();
-    QCOMPARE(seen, QStringList({"Save the changes you made in Keyboard Shortcuts?"}));
-    QCOMPARE(keys(save), QList<QKeySequence>({key("F10")}));
-    answer("Discard", seen);
-    open()->importButton()->click();
-    QCOMPARE(keys(save), QList<QKeySequence>({key("F9")}));
-    QCOMPARE(m_window->customTexts()->text("mine"), QString("Kind regards"));
-    QVERIFY(m_preferences->window()->hasChanges());
-    QTRY_VERIFY(m_preferences->shortcutsWindow() == nullptr);
-    // The window doesn't open on what isn't saved.
-    answer("Cancel", seen);
-    m_preferences->openShortcuts();
-    QCOMPARE(seen.last(), QString("You imported settings that are not saved yet. Save them before Keyboard Shortcuts opens?"));
-    QVERIFY(m_preferences->shortcutsWindow() == nullptr);
-    answer("Discard", seen);
-    m_preferences->window()->close();
-    QCOMPARE(keys(save), QList<QKeySequence>({key("F10")}));
-    QVERIFY(m_window->customTexts()->text("mine").isEmpty());
-    QTRY_VERIFY(m_preferences->window() == nullptr);
-    open()->importButton()->click();
-    answer("Save", seen);
-    m_preferences->openShortcuts();
-    QVERIFY(m_preferences->shortcutsWindow() != nullptr && !m_preferences->shortcutsWindow()->hasChanges());
-    QCOMPARE(m_settings->value("keyboard-shortcuts/File%2FSave").toString(), QString("F9"));
-}
-
-// Then the keys belong to the window Keyboard Shortcuts alone: neither Cancel nor Apply in Preferences touches them.
-void TestShortcutsWindow::anImportOfTheSameShortcuts()
-{
-    start();
-    m_preferences->open();
-    CSettingsWindow *settings = m_preferences->window();
-    settings->setFileDialogs({[this](QWidget *, const QString &) { return at("a.json"); }, [this](QWidget *, const QString &) { return at("a.json"); }});
-    settings->exportButton()->click();
-    m_appearance->setTheme(Theme::Dark);  // so that the import changes something else
-    settings->apply();
-    settings->importButton()->click();
-    QCOMPARE(m_appearance->theme(), Theme::Light);
-    QVERIFY(settings->hasChanges());
-    shortcuts();
-    page("File")->assign(save, key("F9"));
-    QStringList seen;
-    answer("Discard", seen);
-    settings->close();
-    QCOMPARE(seen, QStringList({"Save the changes you made in Settings?"}));
-    QCOMPARE(m_appearance->theme(), Theme::Dark);
-    QCOMPARE(keys(save), QList<QKeySequence>({key("Ctrl+S"), key("F9")}));
-    QVERIFY(m_preferences->shortcutsWindow()->hasChanges());
-    QVERIFY(!m_settings->contains("keyboard-shortcuts/File%2FSave"));
-    m_preferences->shortcutsWindow()->closeWithoutAsking();
 }
 
 void TestShortcutsWindow::aFactoryResetAsksFirst()

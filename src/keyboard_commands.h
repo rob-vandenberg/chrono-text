@@ -33,9 +33,10 @@ class QMenuBar;
 class QSettings;
 
 // --- Version ------------------------------------------------------------
-// keyboard_commands.h 0.2.96
+// keyboard_commands.h 0.2.97
 
 // --- Version history ----------------------------------------------------
+// v0.2.97: Says how keys and custom texts are named in settings; its messages have the name of the window
 // v0.2.96: The keys of the Settings window work in the window Keyboard Shortcuts too
 // v0.1.66: Import and Export
 // v0.1.52: Custom texts
@@ -72,6 +73,13 @@ public:
     // Keys that type text, and Alt with the letter of a menu in the menu bar; for a command that works in the Settings
     // window the keys that window needs.
     bool isReserved(const QString &id, const QKeySequence &key) const override;
+    QString messageTitle() const override;
+    // How write() and load() name the keys of a command, and write the keys themselves.
+    static QString settingsKey(const QString &id);
+    static QString keysText(const QList<QKeySequence> &keys);
+    // The command of a custom text, and whether a command is one.
+    static QString customTextCommand(const QString &textId);
+    static bool isCustomText(const QString &id);
     bool isSameKey(const QKeySequence &a, const QKeySequence &b) const override;
     bool mayShareKey(const QString &a, const QString &b) const override;
 

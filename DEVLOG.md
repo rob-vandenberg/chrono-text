@@ -473,3 +473,7 @@ A bracket at the caret and its partner light up, with the indent guide between t
 ## 0.2.96 (16 December 2026)
 
 Keyboard Shortcuts is a window of its own, opened from the Settings menu between Preferences and the Theme Editor. All keys and custom texts stay as they were. Both windows can be open together, and each searches, saves and asks for itself. The list of sections is now exactly as wide as Import and Export below it when those need more room.
+
+## 0.2.97 (16 December 2026)
+
+Export and Import in the File menu. The settings, the shortcuts with the custom texts, and each theme have a file of their own; Preferences and Keyboard Shortcuts each write and read their own one. Files of earlier versions still count. A shortcuts file of the reference program is recognized and adds its keys. A test exports everything, deletes all settings, and gets everything back.

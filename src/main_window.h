@@ -62,9 +62,10 @@ class DocumentCommands;
 }
 
 // --- Version ------------------------------------------------------------
-// main_window.h 0.2.96
+// main_window.h 0.2.97
 
 // --- Version history ----------------------------------------------------
+// v0.2.97: Import... and Export... in the menu File
 // v0.2.96: Keyboard Shortcuts...
 // v0.2.94: Mark
 // v0.2.91: Printing
@@ -198,6 +199,8 @@ signals:
     void preferencesAsked();
     // Settings › Keyboard Shortcuts... was chosen.
     void keyboardShortcutsAsked();
+    void importAsked();
+    void exportAsked();
     // Edit › On Selection › Change Search Engine... was chosen.
     void searchEngineAsked();
     // "Toolbar Settings..." in the menu of the toolbar was chosen.

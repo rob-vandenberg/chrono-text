@@ -29,9 +29,10 @@ class QPushButton;
 class QSlider;
 
 // --- Version ------------------------------------------------------------
-// c_general_section.h 0.1.66
+// c_general_section.h 0.2.97
 
 // --- Version history ----------------------------------------------------
+// v0.2.97: A program can have its own window for Export First...
 // v0.1.66: Import and Export; Export First before the factory reset
 // v0.0.37: stepScale
 // v0.0.32: Each program hands in the text of its factory reset warning
@@ -73,6 +74,8 @@ public:
     };
     virtual void write(QSettings &) const {}
     virtual Values read(const QSettings &) const { return {language(), theme(), scale()}; }
+    // Lets the user export before a reset, with a window of the program's own; false when it has none, and the Settings window exports.
+    virtual bool exportFirst(QWidget *) { return false; }
     // The user chose Reset: deletes the settings and starts the program again.
     virtual void factoryReset() = 0;
 };
