@@ -24,9 +24,10 @@
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// text_command_keys.cpp 0.2.89
+// text_command_keys.cpp 0.2.106
 
 // --- Version history ----------------------------------------------------
+// v0.2.106: Playback of a macro
 // v0.2.89: Only from the text, whatever field has the keyboard
 // v0.2.87: Initial release
 
@@ -107,6 +108,7 @@ bool changesText(Command command)
     case Command::FunctionCompletion:
     case Command::WordCompletion:
     case Command::PathCompletion:
+    case Command::PlayMacro:
         return true;
     default:
         return false;

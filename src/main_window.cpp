@@ -19,7 +19,10 @@
 #include "clipboard_history/clipboard_history.h"
 #include "clipboard_history/clipboard_panel.h"
 #include "c_about_box.h"
+#include "language_switch.h"
 #include "license_file.h"
+#include "macros/macro_commands.h"
+#include "macros/macros.h"
 #include "menu_bar_keys.h"
 #include "menu_bar_view.h"
 #include "marks/mark_commands.h"
@@ -95,9 +98,10 @@
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// main_window.cpp 0.2.103
+// main_window.cpp 0.2.106
 
 // --- Version history ----------------------------------------------------
+// v0.2.106: The menu Macro
 // v0.2.103: The status bar says that a second key is waited for
 // v0.2.99: The list and the box of Auto-Completion have the colors of the theme; a window that is open hides before it goes
 // v0.2.97: Import... and Export... in the menu File
@@ -224,7 +228,7 @@ MainWindow::MainWindow(QSettings *settings, const QString &backupFolder, QWidget
         empty == open.end() ? static_cast<void>(m_files->newFile()) : m_tabs->setCurrent(*empty);
     }
 
-    for (const MenuDefinition *definition : {&fileMenu(), &editMenu(), &searchMenu(), &viewMenu(), &encodingMenu(), &languageMenu(), &settingsMenu(), &helpMenu()}) {
+    for (const MenuDefinition *definition : {&fileMenu(), &editMenu(), &searchMenu(), &viewMenu(), &encodingMenu(), &languageMenu(), &settingsMenu(), &macroMenu(), &helpMenu()}) {
         for (const auto &[command, action] : addMenu(menuBar(), *definition)) {
             m_actions[command] = action;
             connect(action, &QAction::triggered, this, [this, command = command] { run(command); });
@@ -314,12 +318,24 @@ MainWindow::MainWindow(QSettings *settings, const QString &backupFolder, QWidget
     new chrono_text::FileDrops({.tabs = m_tabs, .files = m_files, .window = this});
     m_functions = new chrono_text::FunctionListPanel(m_tabs, m_settings, this);
     m_functions->followedBy(actionFor(Command::FunctionList));
+    m_macros = new chrono_text::Macros(m_settings, this);
     guardTextCommands();
     connect(m_tabs, &chrono_text::DocumentTabs::currentChanged, this, &MainWindow::showWorkspaceItem);
     connect(m_tabs, &chrono_text::DocumentTabs::documentChanged, this, &MainWindow::showWorkspaceItem);
     showWorkspaceItem();
-    m_keyboardCommands = new chrono_text::KeyboardCommands(menuBar(), addScaleKeys(this, m_settings), m_customTexts, m_settings);
+    auto *startOrStop = new QAction(this);
+    startOrStop->setData(QStringLiteral("Start or Stop Recording"));
+    showTranslated(this, [startOrStop] { startOrStop->setText(tr("Start or Stop Recording")); });
+    addAction(startOrStop);
+    m_keyboardCommands = new chrono_text::KeyboardCommands(menuBar(), addScaleKeys(this, m_settings), m_customTexts, {m_macros, startOrStop}, m_settings);
     m_keyboardCommands->setLocalization(m_localization);
+    m_macroCommands = new chrono_text::MacroCommands({.tabs = m_tabs, .commands = m_keyboardCommands, .completion = m_completion, .statusBar = m_statusBar,
+                                                      .startOrStop = startOrStop,
+                                                      .hasShift = [this](const QString &command) {
+                                                          return m_keyboardCommands->action(command) == actionFor(Command::RedactSelection) && m_documentCommands->redactsWithDots();
+                                                      },
+                                                      .setShift = [this](std::optional<bool> hasShift) { m_documentCommands->setShift(hasShift); },
+                                                      .window = this}, m_actions);
     new chrono_text::MenuBarKeys(menuBar(), *m_keyboardCommands);
     tellWaiting(*m_keyboardCommands->pairs());
     connect(m_tabs, &chrono_text::DocumentTabs::currentChanged, m_keyboardCommands->pairs(), &CKeyPairs::end);
@@ -575,6 +591,7 @@ void MainWindow::closeEvent(QCloseEvent *event)
         event->ignore();
     }
     if (event->isAccepted()) {
+        m_macroCommands->run(Command::StopRecording);  // the recording is there again at the next start
         for (chrono_text::DockPanel *panel : reopeningPanels())
             panel->keepOpen(m_modes->isOpen(panel), m_modes->isInFront(panel));
     }
@@ -649,11 +666,14 @@ void MainWindow::guardTextCommands()
     const auto guardTexts = [this, keys] {
         for (const chrono_text::CustomText &text : m_customTexts->all())
             keys->guard(m_customTexts->action(text.id));
+        for (const chrono_text::Macro &macro : m_macros->all())
+            keys->guard(m_macros->action(macro.id));
     };
     guardTexts();
     for (QAction *ending : m_lineEndingMenu->menu()->actions())
         keys->guard(ending);
     connect(m_customTexts, &chrono_text::CustomTexts::changed, keys, guardTexts);
+    connect(m_macros, &chrono_text::Macros::changed, keys, guardTexts);
 }
 
 void MainWindow::showWorkspaceItem()
@@ -903,7 +923,7 @@ void MainWindow::run(Command command)
         m_files->reloadFromDisk(m_tabs->current());
         return;
     default:
-        if (m_marks->run(command) || m_tabCommands->run(command) || m_areaCommands->run(command) || m_modes->run(command) || m_fileView->run(command) || m_disk->run(command) || m_sessions->run(command) || m_printing->run(command) || m_view->run(command) || m_completion->run(command) || m_documentCommands->run(command))
+        if (m_macroCommands->run(command) || m_marks->run(command) || m_tabCommands->run(command) || m_areaCommands->run(command) || m_modes->run(command) || m_fileView->run(command) || m_disk->run(command) || m_sessions->run(command) || m_printing->run(command) || m_view->run(command) || m_completion->run(command) || m_documentCommands->run(command))
             return;
         if (const std::optional<std::ptrdiff_t> line = chrono_text::runEditCommand(textArea(), command)) {
             constexpr int moment = 8000;  // milliseconds

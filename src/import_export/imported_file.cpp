@@ -32,9 +32,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// imported_file.cpp 0.2.105
+// imported_file.cpp 0.2.106
 
 // --- Version history ----------------------------------------------------
+// v0.2.106: The part "Macros"
 // v0.2.105: The choices of an import of shortcuts
 // v0.2.104: The shortcuts of another editor
 // v0.2.97: Initial release
@@ -89,7 +90,8 @@ void findJson(ImportedFile &found, const QByteArray &bytes, const KeyboardComman
             add(ImportedPart::Kind::Shortcuts, [own = shortcuts_file::read(shortcuts), &commands](ImportChoices choices) { return shortcuts_file::values(own, commands, choices); });
         }
     }
-    if (content.parts.value(shortcuts_file::shortcutsPart).isObject() || content.parts.value(shortcuts_file::customTextsPart).isArray())
+    if (content.parts.value(shortcuts_file::shortcutsPart).isObject() || content.parts.value(shortcuts_file::customTextsPart).isArray()
+        || content.parts.value(shortcuts_file::macrosPart).isArray())
         add(ImportedPart::Kind::Shortcuts, [own = shortcuts_file::read(content.parts), &commands](ImportChoices choices) { return shortcuts_file::values(own, commands, choices); });
     // Settings, shortcuts, themes: the order in which they are shown.
     std::stable_sort(found.parts.begin(), found.parts.end(), [](const ImportedPart &a, const ImportedPart &b) { return a.kind < b.kind; });
@@ -199,8 +201,12 @@ CImportedSettings readForPreferences(const QString &path, const KeyboardCommands
 
 CImportedSettings shortcutsOf(const ImportedPart &part, KeyboardCommands &commands, ImportChoices choices)
 {
-    if (choices.clears)
-        commands.load(CPassingSettings().settings());  // without any, all are the defaults
+    if (choices.clears) {
+        // Without any, all are the defaults; but no macro goes with its keys.
+        CPassingSettings defaults;
+        Macros::write(defaults.settings(), commands.macros()->all());
+        commands.load(defaults.settings());
+    }
     return part.content(choices);
 }
 

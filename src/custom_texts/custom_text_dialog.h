@@ -17,6 +17,7 @@
 
 #pragma once
 
+#include "custom_texts/key_rows.h"
 #include "shared/localization/c_localization.h"
 #include "shared/sections_window/pages/c_keyboard_shortcuts_section.h"
 
@@ -26,13 +27,13 @@
 #include <QPlainTextEdit>
 #include <QString>
 
-class QGridLayout;
 class QPushButton;
 
 // --- Version ------------------------------------------------------------
-// custom_text_dialog.h 0.1.52
+// custom_text_dialog.h 0.2.106
 
 // --- Version history ----------------------------------------------------
+// v0.2.106: The rows with the keys are a part of their own
 // v0.1.52: Initial release
 
 namespace chrono_text {
@@ -75,7 +76,7 @@ public:
 
     QString text() const { return m_field->text(); }
     // The keys of the text, and of every command that gave one to it.
-    const CShortcutProgram::Keys &keys() const { return m_keys; }
+    const CShortcutProgram::Keys &keys() const { return m_keyRows->keys(); }
 
 protected:
     void showEvent(QShowEvent *event) override;
@@ -84,21 +85,15 @@ private:
     WordLinks *words(const QString &name, const QString &list);
     void insertWord(const QString &typed);
     void showHelp(const QString &typed);
-    void askKey();
-    void showKeys();
+    void orderForTab();
 
-    CShortcutProgram &m_program;
-    QString m_id;
     CLocalization m_localization;
-    CShortcutProgram::Keys m_keys;
     TextField *m_field;
     WordLinks *m_variables = nullptr;
     WordLinks *m_positions = nullptr;
-    QGridLayout *m_keyRows;
-    QPushButton *m_addKey;
+    KeyRows *m_keyRows;
     QPushButton *m_ok = nullptr;
     QPushButton *m_cancel = nullptr;
-    QList<QWidget *> m_shownKeys;
 };
 
 } // namespace chrono_text

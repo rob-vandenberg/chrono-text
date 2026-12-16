@@ -39,9 +39,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_keyboard_shortcuts.cpp 0.2.103
+// test_keyboard_shortcuts.cpp 0.2.106
 
 // --- Version history ----------------------------------------------------
+// v0.2.106: The menu Macro
 // v0.2.103: The window that asks for the key has OK
 // v0.2.97: The title of the messages
 // v0.2.96: The shortcuts have a window of their own
@@ -208,7 +209,7 @@ void TestKeyboardShortcuts::everyWorkingCommandIsInTheListOnce()
             subSections << action.subSection;
     }
     QCOMPARE(subSections, QStringList({"File", "Edit", "Search", "View", "Encoding", "Language", "Text area", "Settings", "Other", "Custom"}));
-    QCOMPARE(groups, QStringList({"File", "Edit", "Search", "View", "Encoding", "Language", "Text area", "Settings menu", "Settings windows", "Help", "User-interface scaling", "Custom"}));
+    QCOMPARE(groups, QStringList({"File", "Edit", "Search", "View", "Encoding", "Language", "Text area", "Settings menu", "Settings windows", "Macro", "Help", "User-interface scaling", "Custom"}));
     QCOMPARE(names.value(save), QString("Save"));
     QCOMPARE(names.value("Edit/Convert Case to/UPPERCASE"), QString::fromUtf8("Convert Case to › UPPERCASE"));
     QCOMPARE(names.value(duplicate), QString("Duplicate the selection or the line"));

@@ -92,7 +92,7 @@ The detailed features are worked out with the owner in brainstorms, and added he
 
 ### Menus
 
-1. The menu bar holds File, Edit, Search, View, Encoding, Language, Settings and Help, in that order. Each menu holds the items of the reference
+1. The menu bar holds File, Edit, Search, View, Encoding, Language, Settings, Macro and Help, in that order. Each menu holds the items of the reference
    program's menu of the same name in its default English form: the same texts, underlined letters, separators,
    submenus, order and default shortcuts.
 2. The items that only make sense on Windows are replaced (the owner, 14 December 2026): "Explorer" becomes "File
@@ -618,12 +618,12 @@ to 4), and the owner's decisions.
 
 1. The files. Settings: "Chrono Text settings 2026-12-16.json". Keyboard shortcuts with the custom texts: "Chrono Text shortcuts 2026-12-16.json". Themes: one .xml for each, as Export in
    the Theme Editor writes it. The JSON files have headings that sort in this order: "Application" (Name, Version), "Backup" (Created: the local time with its difference from UTC), and then
-   "Settings", or "Custom texts" and "Shortcuts".
+   "Settings", or "Custom texts", "Macros" and "Shortcuts".
    1. The settings file has every setting of Preferences: those of every section, own keywords and extensions, what the Find window and the Column Editor remember of their choices, the
       values for all styles, and the names of the themes in use. Not in it: shortcuts, custom texts, themes, open tabs and their texts, recent files, the last searches, the places of windows and the
       folders used last.
    2. The shortcuts file has the commands whose keys differ from the default, each with a list of keys (empty: no key), and every custom text with its keys. A command is found again in another language and
-      in a later version.
+      in a later version. Every macro is in it too, with its name, keys, steps and submenu; a step that is a custom text holds the text itself.
    3. Files of earlier versions, with everything in one, still count with all that is in them.
    4. A file holds values only: nothing in it can make the program run or open something, and a theme gets no other place than the folder of the themes.
 2. Export... in Preferences and in Keyboard Shortcuts writes the file of that window, with the values as it shows them, saved or not. The file window asks before it replaces a file; a write
@@ -647,6 +647,8 @@ to 4), and the owner's decisions.
       Off: no command loses a key; a key of the file only comes in when it is free, beside those the command has, and a command without keys in the file stays as it is.
    2. "Clear existing shortcuts before import" (off). On: all shortcuts and custom texts go back to how they were installed, and then the file is imported; the other box is on and grey, and comes back as it was.
    3. The custom texts of the file are added. One that is here already isn't doubled and gets its keys by 1. With 2 on exactly those of the file are there.
+      The macros of the file are added as well, and no macro is ever deleted. The same one (name and steps) isn't doubled and gets its keys by 1; another one with a name that is there comes as "Name (2)", and
+      in the menu a macro keeps its submenu. With 2 on, the macros that were here lose their keys only.
    4. Commands that aren't in the file stay as they are. The keys in use are those that the window shows, also when they aren't applied yet. Cancel brings everything back.
    5. After every import of shortcuts a message says how many were taken over, then "Not taken over:" with the reasons, and "Lost their key:" with each command that lost keys to another one, or to a key
       that does nothing now, and those keys. At most 15 lines for each list, then "and 8 more"; an empty list isn't there. With 2 on, what was lost is compared with the shortcuts as installed.
@@ -1007,7 +1009,7 @@ to 4), and the owner's decisions.
 ### The toolbar (description 20, version 17)
 
 1. A toolbar under the menu bar, shown at first, with a line between its groups: New, Open, Save, Save All, Close, Close All, Print | Cut, Copy, Paste | Undo, Redo | Find, Replace | Zoom In, Zoom Out | Synchronize Vertical Scrolling, Synchronize Horizontal Scrolling | Word wrap, Show All Characters, Show Indent Guide | Define your language, Document Map, Document List, Function List, Folder as Workspace | Monitoring | Start Recording, Stop Recording, Playback, Run a Macro Multiple Times, Save Current Recorded Macro.
-2. A button is its menu item: grey and pressed as it is, with its name and its first key in the hint. What isn't built yet is grey: Define your language and the macros.
+2. A button is its menu item: grey and pressed as it is, with its name and its first key in the hint. What isn't built yet is grey: Define your language and Run a Macro Multiple Times.
 3. A button never takes the keyboard: after a click typing goes on in the text, also when the click opened a panel.
 4. In a narrow window the buttons without room, from the end, are in the menu of a button at the right end, with their names. The toolbar never makes the window wider.
 5. A right click on it has "Show the toolbar", which is kept at once, and "Toolbar Settings...", which opens Window › Toolbar and menus.
@@ -1138,6 +1140,21 @@ The user's own texts, each put in by a key, the menu or a list (roadmap step 4; 
 8. Edit › Insert has, under a line, Custom Text... (without a default key) and then every text with its key. Custom Text... opens a list of the texts at the
    caret: the arrows and Enter, a click, or typing the first letters choose one; Esc closes it. Without any text it is grey.
 9. The texts are kept with the settings, exactly as typed.
+
+### Macros (the menu Macro; description 24)
+
+1. The menu: Start Recording, Stop Recording, Playback (Ctrl+Shift+P), Save Current Recorded Macro... and Run a Macro Multiple Times... (grey, not built yet), and under a line the saved macros, each with its
+   key; macros with a submenu stand in it. The first five have buttons in the toolbar. Keyboard Shortcuts › Other also has Start or Stop Recording, one command for both.
+   1. Start is grey while recording, and Stop while not. Playback and Save are grey while recording and without a recording; Save also once the recording is saved.
+   2. Start throws the last recording away without a question. The last recording stays until the next one, also after Chrono Text is closed.
+2. While recording, the mouse pointer over the text is the arrow turned round, and the status bar says "Recording" in red, also when it is hidden otherwise; a click on it stops. While a macro is recorded or
+   played, Auto-Completion shows nothing and nothing closes by itself.
+3. Recorded: what is typed, every key of the text area, and the commands of the menus that work on the text, the marks, the folding and the tabs, with Save, Close, Reload and the custom texts. Commands are
+   recorded, never keys, so a macro still works after a change of the shortcuts. A click or a drag with the mouse is recorded as the place or the selection it leaves. Not recorded: searches (yet), opening a
+   file, settings, and everything that opens a window. A saved macro that is run while recording is recorded as its own steps.
+4. Playback is one step for Undo, in each file that the macro changes. A macro that has Undo or Redo in it isn't one step. A place behind the end of the text is the end.
+5. Save Current Recorded Macro... opens the window "Save Macro" with the name and the keys. OK is grey without a name and for a name that another macro has, which a sentence says.
+6. Saved macros have no page in Keyboard Shortcuts, but their keys count there: a key that a macro has is named with the macro. Delete All Settings deletes them.
 
 ### Keys of the text area
 

@@ -33,9 +33,10 @@ class QSettings;
 class QStatusBar;
 
 // --- Version ------------------------------------------------------------
-// document_status_bar.h 0.2.83
+// document_status_bar.h 0.2.106
 
 // --- Version history ----------------------------------------------------
+// v0.2.106: Says that a macro is recorded
 // v0.2.83: Documents with two text areas
 // v0.2.81: setAllowed(), for the modes without it
 // v0.2.69: A click on the position asks for Go to...
@@ -52,6 +53,7 @@ namespace chrono_text {
 
 class Document;
 class DocumentTabs;
+class RecordingSign;
 class StatusBarMenu;
 
 // The six fields of the status bar for the current tab (description 02a section 12), left to right: the language,
@@ -74,6 +76,8 @@ public:
     void setShown(bool isShown);
     // Off: only a message brings it up, whatever the setting says.
     void setAllowed(bool isAllowed);
+    // Comes up for as long as a macro is recorded, and says so.
+    void setRecording(bool isRecording);
     void keepShown();
     void writeShown(QSettings &settings) const;
     static bool isKeptShown(const QSettings &settings);
@@ -89,9 +93,12 @@ protected:
 
 signals:
     void goToAsked();
+    // A click on "Recording".
+    void stopAsked();
 
 private:
     void follow(Document *document);
+    bool isWanted() const { return (m_isShown && m_isAllowed) || m_isRecording; }
     QString number(qint64 value) const;
     void showAll();
     void showLanguage();
@@ -107,10 +114,12 @@ private:
     QPointer<ScintillaEditBase> m_area;  // its text area that is followed
     StatusBarSections *m_sections;
     StatusBarMenu *m_boxes;
+    RecordingSign *m_recording;
     QStatusBar *m_statusBar;
     QSettings *m_settings;
     bool m_isShown = true;
     bool m_isAllowed = true;
+    bool m_isRecording = false;
     std::array<QMenu *, StatusBarSections::sectionCount> m_menus{};
     CLocalization m_localization;
 };

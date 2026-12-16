@@ -22,6 +22,7 @@
 #include "documents/document.h"
 #include "documents/document_tabs.h"
 #include "documents/languages.h"
+#include "documents/recording_sign.h"
 #include "documents/status_bar_menu.h"
 
 #include <ScintillaEditBase.h>
@@ -39,9 +40,10 @@
 #include <functional>
 
 // --- Version ------------------------------------------------------------
-// document_status_bar.cpp 0.2.83
+// document_status_bar.cpp 0.2.106
 
 // --- Version history ----------------------------------------------------
+// v0.2.106: Says that a macro is recorded
 // v0.2.83: Documents with two text areas
 // v0.2.81: setAllowed(), for the modes without it
 // v0.2.69: A click on the position asks for Go to...
@@ -134,15 +136,19 @@ DocumentStatusBar::DocumentStatusBar(QStatusBar *statusBar, DocumentTabs *tabs, 
     , m_tabs(tabs)
     , m_sections(new StatusBarSections(statusBar))
     , m_boxes(new StatusBarMenu(m_sections, settings))
+    , m_recording(new RecordingSign)
     , m_statusBar(statusBar)
     , m_settings(settings)
 {
     if (m_settings != nullptr)
         setShown(isKeptShown(*m_settings));
-    connect(m_statusBar, &QStatusBar::messageChanged, this, [this](const QString &message) { m_statusBar->setVisible((m_isShown && m_isAllowed) || !message.isEmpty()); });
+    connect(m_statusBar, &QStatusBar::messageChanged, this, [this](const QString &message) { m_statusBar->setVisible(isWanted() || !message.isEmpty()); });
     statusBar->installEventFilter(this);
     connect(m_sections, &StatusBarSections::clicked, this, &DocumentStatusBar::sectionClicked);
     statusBar->addWidget(m_sections, 1);
+    statusBar->addPermanentWidget(m_recording);
+    m_recording->hide();
+    connect(m_recording, &RecordingSign::clicked, this, &DocumentStatusBar::stopAsked);
     m_sections->installEventFilter(this);
     connect(m_tabs, &DocumentTabs::currentChanged, this, &DocumentStatusBar::follow);
     connect(m_tabs, &DocumentTabs::documentChanged, this, [this](Document *document) {
@@ -158,7 +164,14 @@ DocumentStatusBar::DocumentStatusBar(QStatusBar *statusBar, DocumentTabs *tabs, 
 void DocumentStatusBar::setShown(bool isShown)
 {
     m_isShown = isShown;
-    m_statusBar->setVisible((isShown && m_isAllowed) || !m_statusBar->currentMessage().isEmpty());
+    m_statusBar->setVisible(isWanted() || !m_statusBar->currentMessage().isEmpty());
+}
+
+void DocumentStatusBar::setRecording(bool isRecording)
+{
+    m_isRecording = isRecording;
+    m_recording->setVisible(isRecording);
+    setShown(m_isShown);
 }
 
 void DocumentStatusBar::setAllowed(bool isAllowed)

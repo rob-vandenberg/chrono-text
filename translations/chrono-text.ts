@@ -193,12 +193,12 @@
 <context>
     <name>CKeyboardShortcutsSection</name>
     <message>
-        <location filename="../src/shared/sections_window/pages/c_keyboard_shortcuts_section.cpp" line="+425"/>
+        <location filename="../src/shared/sections_window/pages/c_keyboard_shortcuts_section.cpp" line="+426"/>
         <source>Keyboard shortcuts</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+239"/>
+        <location line="+260"/>
         <source>no key</source>
         <translation type="unfinished"></translation>
     </message>
@@ -863,7 +863,7 @@ Open it?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/import_export/import_and_export.cpp" line="+71"/>
+        <location filename="../src/import_export/import_and_export.cpp" line="+72"/>
         <source>Files of Export (*.json *.xml)</source>
         <translation type="unfinished"></translation>
     </message>
@@ -927,7 +927,7 @@ Open it?</source>
     </message>
     <message>
         <location line="-55"/>
-        <source>With your custom texts</source>
+        <source>With your custom texts and macros</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -956,7 +956,7 @@ Open it?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/import_export/imported_file.cpp" line="+137"/>
+        <location filename="../src/import_export/imported_file.cpp" line="+139"/>
         <source>The file can&apos;t be read. Nothing was changed.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -986,7 +986,7 @@ Open it?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+29"/>
+        <location line="+33"/>
         <source>This file has no keyboard shortcuts of Chrono Text, or it is damaged. Nothing was changed.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1057,7 +1057,12 @@ Open it?</source>
 <context>
     <name>MainWindow</name>
     <message>
-        <location filename="../src/main_window.cpp" line="+910"/>
+        <location filename="../src/main_window.cpp" line="+328"/>
+        <source>Start or Stop Recording</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+602"/>
         <source>Line %1 has no number. Nothing was sorted.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3647,6 +3652,36 @@ Open it?</source>
     <message>
         <location line="+1"/>
         <source>&amp;Theme Editor...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/menus/macro_menu.cpp" line="+29"/>
+        <source>&amp;Macro</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Start &amp;Recording</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>S&amp;top Recording</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>&amp;Playback</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>&amp;Save Current Recorded Macro...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Run a Macro &amp;Multiple Times...</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -6376,7 +6411,7 @@ Open it?</source>
 <context>
     <name>TextArea</name>
     <message>
-        <location filename="../src/text_area_keys.cpp" line="+27"/>
+        <location filename="../src/text_area_keys.cpp" line="+28"/>
         <source>New line</source>
         <translation type="unfinished"></translation>
     </message>
@@ -10728,7 +10763,7 @@ Open it?</source>
 <context>
     <name>Toolbar</name>
     <message>
-        <location filename="../src/toolbar/toolbar.cpp" line="+78"/>
+        <location filename="../src/toolbar/toolbar.cpp" line="+79"/>
         <source>Define your language</source>
         <translation type="unfinished"></translation>
     </message>
@@ -11288,7 +11323,7 @@ Open it?</source>
 <context>
     <name>chrono_text::CustomTextDialog</name>
     <message>
-        <location filename="../src/custom_texts/custom_text_dialog.cpp" line="+154"/>
+        <location filename="../src/custom_texts/custom_text_dialog.cpp" line="+146"/>
         <source>Custom text</source>
         <translation type="unfinished"></translation>
     </message>
@@ -11315,11 +11350,6 @@ Open it?</source>
     <message>
         <location line="+1"/>
         <source>&amp;Cancel</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location line="+71"/>
-        <source>no key</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -11406,7 +11436,7 @@ Open it?</source>
 <context>
     <name>chrono_text::DocumentCommands</name>
     <message>
-        <location filename="../src/edit_commands/document_commands.cpp" line="+217"/>
+        <location filename="../src/edit_commands/document_commands.cpp" line="+218"/>
         <source>Multi-select All</source>
         <translation type="unfinished"></translation>
     </message>
@@ -12758,9 +12788,17 @@ Keep this file in editor?</source>
     </message>
 </context>
 <context>
+    <name>chrono_text::KeyRows</name>
+    <message>
+        <location filename="../src/custom_texts/key_rows.cpp" line="+92"/>
+        <source>no key</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>chrono_text::KeyboardCommands</name>
     <message>
-        <location filename="../src/keyboard_commands.cpp" line="+154"/>
+        <location filename="../src/keyboard_commands.cpp" line="+171"/>
         <source>Search settings</source>
         <translation type="unfinished"></translation>
     </message>
@@ -12775,25 +12813,31 @@ Keep this file in editor?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+70"/>
-        <location line="+21"/>
+        <location line="+103"/>
+        <location line="+26"/>
         <source>Settings</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-21"/>
+        <location line="-26"/>
         <source>Settings windows</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/import_export/shortcuts_file.cpp" line="+168"/>
+        <location filename="../src/import_export/shortcuts_file.cpp" line="+250"/>
         <location filename="../src/keyboard_commands.cpp" line="+5"/>
-        <location line="+102"/>
+        <location line="+111"/>
         <source>Custom</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/keyboard_commands.cpp" line="-97"/>
+        <location line="+26"/>
+        <location filename="../src/keyboard_commands.cpp" line="-106"/>
+        <source>Macro</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/keyboard_commands.cpp" line="+5"/>
         <location line="+13"/>
         <source>Other</source>
         <translation type="unfinished"></translation>
@@ -12814,7 +12858,7 @@ Keep this file in editor?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+86"/>
+        <location line="+90"/>
         <source>Add Shortcut</source>
         <translation type="unfinished"></translation>
     </message>
@@ -12834,7 +12878,7 @@ Keep this file in editor?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+63"/>
+        <location line="+76"/>
         <source>Keyboard Shortcuts</source>
         <translation type="unfinished"></translation>
     </message>
@@ -12927,7 +12971,7 @@ Keep this file in editor?</source>
 <context>
     <name>chrono_text::Preferences</name>
     <message>
-        <location filename="../src/preferences.cpp" line="+209"/>
+        <location filename="../src/preferences.cpp" line="+210"/>
         <source>Imported settings</source>
         <translation type="unfinished"></translation>
     </message>
@@ -12955,7 +12999,7 @@ Keep this file in editor?</source>
     </message>
     <message>
         <location line="+234"/>
-        <source>Every setting will be deleted, your keyboard shortcuts, custom texts, own keywords and extensions, and your changes to the themes that come with the program included. Your files, unsaved texts and your own themes are kept. A factory reset cannot be undone.</source>
+        <source>Every setting will be deleted, your keyboard shortcuts, custom texts, macros, own keywords and extensions, and your changes to the themes that come with the program included. Your files, unsaved texts and your own themes are kept. A factory reset cannot be undone.</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -13029,6 +13073,14 @@ Keep this file in editor?</source>
     <message>
         <location line="+2"/>
         <source>&quot;%1&quot; still can&apos;t be written. It may be on a drive that is read-only.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>chrono_text::RecordingSign</name>
+    <message>
+        <location filename="../src/documents/recording_sign.cpp" line="+42"/>
+        <source>Recording</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -13203,6 +13255,39 @@ Keep this file in editor?</source>
     <message>
         <location line="+1"/>
         <source>Purge for every search</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>chrono_text::SaveMacroWindow</name>
+    <message>
+        <location filename="../src/macros/save_macro_window.cpp" line="+53"/>
+        <source>Save Macro</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>&amp;Name:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>&amp;Keys:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+12"/>
+        <source>&amp;OK</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>&amp;Cancel</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+29"/>
+        <source>There is already a macro with this name.</source>
         <translation type="unfinished"></translation>
     </message>
 </context>

@@ -37,9 +37,10 @@
 #include <optional>
 
 // --- Version ------------------------------------------------------------
-// import_and_export.cpp 0.2.105
+// import_and_export.cpp 0.2.106
 
 // --- Version history ----------------------------------------------------
+// v0.2.106: The shortcuts come with the macros
 // v0.2.105: The choices of an import of shortcuts
 // v0.2.104: A file can ask a question before it is imported
 // v0.2.97: Initial release
@@ -113,7 +114,7 @@ void ImportAndExport::openExport(const QString &title, const QString &sentence, 
                                                : text(QT_TRANSLATE_NOOP("Import", "Your own themes, and the themes you changed"));
     ExportWindow window({title, sentence},
                         {{text(QT_TRANSLATE_NOOP("Import", "Settings")), text(QT_TRANSLATE_NOOP("Import", "With your own keywords and extensions")), fileOf(m_windows.settings)},
-                         {text(QT_TRANSLATE_NOOP("Import", "Keyboard shortcuts")), text(QT_TRANSLATE_NOOP("Import", "With your custom texts")), fileOf(m_windows.shortcuts)},
+                         {text(QT_TRANSLATE_NOOP("Import", "Keyboard shortcuts")), text(QT_TRANSLATE_NOOP("Import", "With your custom texts and macros")), fileOf(m_windows.shortcuts)},
                          {text(QT_TRANSLATE_NOOP("Import", "Themes")), aboutThemes, std::move(themes)}},
                         CSettingsWindow::lastFolder(&m_settings), parent);
     if (window.exec() != QDialog::Accepted)

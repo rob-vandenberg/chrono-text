@@ -10,9 +10,10 @@
 #include <optional>
 
 // --- Version ------------------------------------------------------------
-// text_area_keys.cpp 0.2.104
+// text_area_keys.cpp 0.2.106
 
 // --- Version history ----------------------------------------------------
+// v0.2.106: Says which command a key runs, and runs a command in a given text area
 // v0.2.104: Every sign with Shift works for a command of the text area
 // v0.2.103: Shortcuts of two keys in a row
 // v0.0.31: The keys can be changed, to any key
@@ -163,6 +164,20 @@ int shifted(int key)
     return place < 0 ? 0 : with[place];
 }
 
+// The key of the number pad and Shift+Tab have names of their own in Qt.
+Qt::Key withOneName(Qt::Key key)
+{
+    return key == Qt::Key_Enter ? Qt::Key_Return : key == Qt::Key_Backtab ? Qt::Key_Tab : key;
+}
+
+// As Scintilla's table names a key with what is held.
+int inTable(int key, Qt::KeyboardModifiers modifiers)
+{
+    const int held = (modifiers.testFlag(Qt::ShiftModifier) ? SCMOD_SHIFT : 0) | (modifiers.testFlag(Qt::ControlModifier) ? SCMOD_CTRL : 0)
+                     | (modifiers.testFlag(Qt::AltModifier) ? SCMOD_ALT : 0);
+    return key + (held << 16);
+}
+
 // Runs the keys that Scintilla's own table cannot hold: function keys, keys with Meta and keys of the number pad.
 class OtherKeys : public QObject
 {
@@ -174,8 +189,26 @@ public:
         textArea->installEventFilter(this);
     }
 
-    void clear() { m_commands.clear(); }
+    void clear()
+    {
+        m_commands.clear();
+        m_inTable.clear();
+    }
     void add(QKeyCombination key, int message) { m_commands[key.toCombined()] = message; }
+    // One that Scintilla's own table has; only to know it.
+    void addInTable(int key, int message) { m_inTable[key] = message; }
+    int commandOf(const QKeyEvent &press) const
+    {
+        if (m_coming)
+            return *m_coming;
+        if (const auto found = m_commands.find(press.keyCombination().toCombined()); found != m_commands.end())
+            return found->second;
+        const std::optional<int> key = press.key() == Qt::Key_Escape ? SCK_ESCAPE : scintillaKey(withOneName(static_cast<Qt::Key>(press.key())));
+        if (!key || press.modifiers().testFlag(Qt::MetaModifier))
+            return 0;
+        const auto found = m_inTable.find(inTable(*key, press.modifiers()));
+        return found == m_inTable.end() ? 0 : found->second;
+    }
     // Those that look at the keys of the text area get this one too.
     void run(QKeyCombination key, int message)
     {
@@ -206,20 +239,26 @@ protected:
 private:
     ScintillaEditBase *m_textArea;
     std::map<int, int> m_commands;
+    std::map<int, int> m_inTable;
     std::optional<int> m_coming;  // the command of the press that is sent now
 };
 
-// Those of the text area with the focus; null when none has it.
-OtherKeys *withFocus()
+// Null for another widget.
+OtherKeys *keysOf(const QWidget *textArea)
 {
-    const QWidget *focused = QApplication::focusWidget();
-    if (focused == nullptr)
+    if (textArea == nullptr)
         return nullptr;
-    for (QObject *child : focused->children()) {
+    for (QObject *child : textArea->children()) {
         if (auto *own = dynamic_cast<OtherKeys *>(child); own != nullptr)
             return own;
     }
     return nullptr;
+}
+
+// Those of the text area with the focus; null when none has it.
+OtherKeys *withFocus()
+{
+    return keysOf(QApplication::focusWidget());
 }
 
 void assign(ScintillaEditBase *textArea, OtherKeys *others)
@@ -227,6 +266,7 @@ void assign(ScintillaEditBase *textArea, OtherKeys *others)
     textArea->send(SCI_CLEARALLCMDKEYS);
     textArea->send(SCI_ASSIGNCMDKEY, SCK_ESCAPE, SCI_CANCEL);
     others->clear();
+    others->addInTable(SCK_ESCAPE, SCI_CANCEL);
     for (const auto &[message, keys] : inUse()) {
         for (const QKeySequence &sequence : keys) {
             if (sequence.count() != 1)
@@ -238,11 +278,13 @@ void assign(ScintillaEditBase *textArea, OtherKeys *others)
                 others->add(key, message);
                 continue;
             }
-            const int held = (modifiers.testFlag(Qt::ShiftModifier) ? SCMOD_SHIFT : 0) | (modifiers.testFlag(Qt::ControlModifier) ? SCMOD_CTRL : 0)
-                             | (modifiers.testFlag(Qt::AltModifier) ? SCMOD_ALT : 0);
-            textArea->send(SCI_ASSIGNCMDKEY, static_cast<uptr_t>(*own + (held << 16)), message);
+            const auto give = [&](int named) {
+                textArea->send(SCI_ASSIGNCMDKEY, static_cast<uptr_t>(inTable(named, modifiers)), message);
+                others->addInTable(inTable(named, modifiers), message);
+            };
+            give(*own);
             if (const int second = shifted(*own); second != 0 && modifiers.testFlag(Qt::ShiftModifier))
-                textArea->send(SCI_ASSIGNCMDKEY, static_cast<uptr_t>(second + (held << 16)), message);
+                give(second);
         }
     }
 }
@@ -278,6 +320,25 @@ void run(int message, QKeyCombination first)
 {
     if (OtherKeys *keys = withFocus(); keys != nullptr)
         keys->run(first, message);
+}
+
+int commandOf(ScintillaEditBase *textArea, const QKeyEvent &press)
+{
+    const OtherKeys *keys = keysOf(textArea);
+    return keys == nullptr ? 0 : keys->commandOf(press);
+}
+
+void runIn(ScintillaEditBase *textArea, int message)
+{
+    OtherKeys *keys = keysOf(textArea);
+    if (keys == nullptr)
+        return;
+    QKeyCombination key(Qt::Key_Escape);
+    for (const Command &command : commands()) {
+        if (command.message == message)
+            key = QKeySequence::listFromString(QString::fromLatin1(command.defaultKeys).section(QLatin1Char(' '), 0, 0), QKeySequence::PortableText).constFirst()[0];
+    }
+    keys->run(key, message);
 }
 
 } // namespace text_area_keys

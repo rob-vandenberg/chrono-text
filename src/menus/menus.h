@@ -5,9 +5,10 @@
 #include <QtGlobal>
 
 // --- Version ------------------------------------------------------------
-// menus.h 0.0.29
+// menus.h 0.2.106
 
 // --- Version history ----------------------------------------------------
+// v0.2.106: The menu Macro
 // v0.0.29: The Settings menu
 // v0.0.16: The Language menu
 // v0.0.8: The menu "?"
@@ -22,4 +23,5 @@ const MenuDefinition &viewMenu();
 const MenuDefinition &encodingMenu();
 const MenuDefinition &languageMenu();
 const MenuDefinition &settingsMenu();
+const MenuDefinition &macroMenu();
 const MenuDefinition &helpMenu();

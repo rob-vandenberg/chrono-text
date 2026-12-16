@@ -16,9 +16,10 @@
 #include <QtTest>
 
 // --- Version ------------------------------------------------------------
-// test_main_window.cpp 0.2.97
+// test_main_window.cpp 0.2.106
 
 // --- Version history ----------------------------------------------------
+// v0.2.106: The menu Macro
 // v0.2.97: Import... and Export...
 // v0.2.96: Keyboard Shortcuts...
 // v0.2.95: Text Direction is gone
@@ -169,7 +170,7 @@ void TestMainWindow::theMenuBarHoldsTheSixMenusInOrder()
     QStringList titles;
     for (QAction *action : topMenus(window))
         titles << action->text();
-    QCOMPARE(titles, QStringList({"&File", "&Edit", "&Search", "&View", "E&ncoding", "&Language", "Se&ttings", "Help"}));
+    QCOMPARE(titles, QStringList({"&File", "&Edit", "&Search", "&View", "E&ncoding", "&Language", "Se&ttings", "&Macro", "Help"}));
     QCOMPARE(window.windowTitle(), QStringLiteral("new 1 - Chrono Text"));
 }
 
@@ -227,6 +228,7 @@ void TestMainWindow::eachMenuStartsAndEndsAsTheDescriptionSays()
         {"ANSI", "Convert to UTF-16 LE BOM"},
         {"None (Normal Text)", "User-Defined"},
         {"&Preferences...", "&Theme Editor..."},
+        {"Start &Recording", "Run a Macro &Multiple Times..."},
         {"About", "About"},
     };
     QCOMPARE(topMenus(window).size(), expected.size());
@@ -400,7 +402,7 @@ void TestMainWindow::onlyTheWorkingItemsAreEnabled()
                                    "Character &Panel", "Clipboard &History", "&Rename...", "Load Sess&ion...", "Import...", "Export...", "&Print...", "Print No&w",
                                    "Mar&k...", "Color 1", "Color 2", "Color 3", "Color 4", "Color 5", "Find Mark", "All Colors",
                                    "Clear Color 1", "Clear Color 2", "Clear Color 3", "Clear Color 4", "Clear Color 5", "Clear All Colors",
-                                   "Custom Text...", QString(QChar(0x26a0)), QString(QChar(0x2014)), "%date%"};
+                                   "Start &Recording", "Custom Text...", QString(QChar(0x26a0)), QString(QChar(0x2014)), "%date%"};
     // Every item of the Encoding menu works, and every language of the Language menu.
     QSet<QString> encodingItems;
     for (QAction *top : topMenus(window)) {

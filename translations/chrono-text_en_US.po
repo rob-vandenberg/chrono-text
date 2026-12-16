@@ -191,12 +191,12 @@ msgctxt "CKeyQuestion|"
 msgid "%1 is the first key of %2. Press a second key."
 msgstr ""
 
-#: ../src/shared/sections_window/pages/c_keyboard_shortcuts_section.cpp:425
+#: ../src/shared/sections_window/pages/c_keyboard_shortcuts_section.cpp:426
 msgctxt "CKeyboardShortcutsSection|"
 msgid "Keyboard shortcuts"
 msgstr ""
 
-#: ../src/shared/sections_window/pages/c_keyboard_shortcuts_section.cpp:664
+#: ../src/shared/sections_window/pages/c_keyboard_shortcuts_section.cpp:686
 msgctxt "CKeyboardShortcutsSection|"
 msgid "no key"
 msgstr ""
@@ -854,134 +854,134 @@ msgctxt "Import|"
 msgid "Also not taken over:"
 msgstr ""
 
-#: ../src/import_export/import_and_export.cpp:71
+#: ../src/import_export/import_and_export.cpp:72
 msgctxt "Import|"
 msgid "Files of Export (*.json *.xml)"
 msgstr ""
 
-#: ../src/import_export/import_and_export.cpp:71
+#: ../src/import_export/import_and_export.cpp:72
 msgctxt "Import|"
 msgid "All files (*)"
 msgstr ""
 
-#: ../src/import_export/import_and_export.cpp:72
-#: ../src/import_export/import_and_export.cpp:176
+#: ../src/import_export/import_and_export.cpp:73
+#: ../src/import_export/import_and_export.cpp:177
 msgctxt "Import|"
 msgid "Import"
 msgstr ""
 
-#: ../src/import_export/import_and_export.cpp:83
+#: ../src/import_export/import_and_export.cpp:84
 msgctxt "Import|"
 msgid "Export"
 msgstr ""
 
-#: ../src/import_export/import_and_export.cpp:83
+#: ../src/import_export/import_and_export.cpp:84
 msgctxt "Import|"
 msgid "Choose what you want to export."
 msgstr ""
 
-#: ../src/import_export/import_and_export.cpp:88
+#: ../src/import_export/import_and_export.cpp:89
 msgctxt "Import|"
 msgid "Export Before Deleting"
 msgstr ""
 
-#: ../src/import_export/import_and_export.cpp:89
+#: ../src/import_export/import_and_export.cpp:90
 msgctxt "Import|"
 msgid "Choose what to keep in a file before all settings are deleted."
 msgstr ""
 
-#: ../src/import_export/import_and_export.cpp:112
+#: ../src/import_export/import_and_export.cpp:113
 msgctxt "Import|"
 msgid "You have no themes of your own"
 msgstr ""
 
-#: ../src/import_export/import_and_export.cpp:113
+#: ../src/import_export/import_and_export.cpp:114
 msgctxt "Import|"
 msgid "Your own themes, and the themes you changed"
 msgstr ""
 
-#: ../src/import_export/import_and_export.cpp:115
-#: ../src/import_export/import_and_export.cpp:169
+#: ../src/import_export/import_and_export.cpp:116
+#: ../src/import_export/import_and_export.cpp:170
 msgctxt "Import|"
 msgid "Settings"
 msgstr ""
 
-#: ../src/import_export/import_and_export.cpp:115
+#: ../src/import_export/import_and_export.cpp:116
 msgctxt "Import|"
 msgid "With your own keywords and extensions"
 msgstr ""
 
-#: ../src/import_export/import_and_export.cpp:116
-#: ../src/import_export/import_and_export.cpp:171
+#: ../src/import_export/import_and_export.cpp:117
+#: ../src/import_export/import_and_export.cpp:172
 msgctxt "Import|"
 msgid "Keyboard shortcuts"
 msgstr ""
 
-#: ../src/import_export/import_and_export.cpp:116
+#: ../src/import_export/import_and_export.cpp:117
 msgctxt "Import|"
-msgid "With your custom texts"
+msgid "With your custom texts and macros"
 msgstr ""
 
-#: ../src/import_export/import_and_export.cpp:117
+#: ../src/import_export/import_and_export.cpp:118
 msgctxt "Import|"
 msgid "Themes"
 msgstr ""
 
-#: ../src/import_export/import_and_export.cpp:124
+#: ../src/import_export/import_and_export.cpp:125
 #, qt-format
 msgctxt "Import|"
 msgid "Not exported, because their theme files are damaged: %1."
 msgstr ""
 
-#: ../src/import_export/import_and_export.cpp:163
+#: ../src/import_export/import_and_export.cpp:164
 #, qt-format
 msgctxt "Import|"
 msgid "Theme \"%1\": the file %2 can't be written"
 msgstr ""
 
-#: ../src/import_export/import_and_export.cpp:174
+#: ../src/import_export/import_and_export.cpp:175
 msgctxt "Import|"
 msgid "Not imported:"
 msgstr ""
 
-#: ../src/import_export/import_and_export.cpp:198
+#: ../src/import_export/import_and_export.cpp:199
 #, qt-format
 msgctxt "Import|"
 msgid "%1: the file %2 can't be written"
 msgstr ""
 
-#: ../src/import_export/imported_file.cpp:137
+#: ../src/import_export/imported_file.cpp:139
 msgctxt "Import|"
 msgid "The file can't be read. Nothing was changed."
 msgstr ""
 
-#: ../src/import_export/imported_file.cpp:139
+#: ../src/import_export/imported_file.cpp:141
 #, qt-format
 msgctxt "Import|"
 msgid "This file has the settings of %1, not those of Chrono Text. Nothing was changed."
 msgstr ""
 
-#: ../src/import_export/imported_file.cpp:141
+#: ../src/import_export/imported_file.cpp:143
 msgctxt "Import|"
 msgid "This file has settings. Import it in Preferences, or with File › Import...."
 msgstr ""
 
-#: ../src/import_export/imported_file.cpp:143
+#: ../src/import_export/imported_file.cpp:145
 msgctxt "Import|"
 msgid "This file has keyboard shortcuts. Import it in Keyboard Shortcuts, or with File › Import...."
 msgstr ""
 
-#: ../src/import_export/imported_file.cpp:145
+#: ../src/import_export/imported_file.cpp:147
 msgctxt "Import|"
 msgid "This file has a theme. Import it in the Theme Editor, or with File › Import...."
 msgstr ""
 
-#: ../src/import_export/imported_file.cpp:189
+#: ../src/import_export/imported_file.cpp:191
 msgctxt "Import|"
 msgid "This file has no settings of Chrono Text, or it is damaged. Nothing was changed."
 msgstr ""
 
-#: ../src/import_export/imported_file.cpp:218
+#: ../src/import_export/imported_file.cpp:224
 msgctxt "Import|"
 msgid "This file has no keyboard shortcuts of Chrono Text, or it is damaged. Nothing was changed."
 msgstr ""
@@ -1052,29 +1052,34 @@ msgctxt "InsertText|"
 msgid "Can't insert this text: the encoding %1 doesn't have the character \"%2\"."
 msgstr ""
 
-#: ../src/main_window.cpp:910
+#: ../src/main_window.cpp:328
+msgctxt "MainWindow|"
+msgid "Start or Stop Recording"
+msgstr ""
+
+#: ../src/main_window.cpp:930
 #, qt-format
 msgctxt "MainWindow|"
 msgid "Line %1 has no number. Nothing was sorted."
 msgstr ""
 
-#: ../src/main_window.cpp:923
+#: ../src/main_window.cpp:943
 msgctxt "MainWindow|"
 msgid "Clear Change History"
 msgstr ""
 
-#: ../src/main_window.cpp:924
+#: ../src/main_window.cpp:944
 msgctxt "MainWindow|"
 msgid "The marks of changed lines go, and Undo can't go back any more. The text stays as it is."
 msgstr ""
 
-#: ../src/main_window.cpp:961
+#: ../src/main_window.cpp:981
 #, qt-format
 msgctxt "MainWindow|"
 msgid "%1 was pressed. Waiting for the second key..."
 msgstr ""
 
-#: ../src/main_window.cpp:966
+#: ../src/main_window.cpp:986
 #, qt-format
 msgctxt "MainWindow|"
 msgid "%1 is no shortcut"
@@ -3522,6 +3527,36 @@ msgstr ""
 #: ../src/menus/settings_menu.cpp:17
 msgctxt "Menu|"
 msgid "&Theme Editor..."
+msgstr ""
+
+#: ../src/menus/macro_menu.cpp:29
+msgctxt "Menu|"
+msgid "&Macro"
+msgstr ""
+
+#: ../src/menus/macro_menu.cpp:30
+msgctxt "Menu|"
+msgid "Start &Recording"
+msgstr ""
+
+#: ../src/menus/macro_menu.cpp:31
+msgctxt "Menu|"
+msgid "S&top Recording"
+msgstr ""
+
+#: ../src/menus/macro_menu.cpp:32
+msgctxt "Menu|"
+msgid "&Playback"
+msgstr ""
+
+#: ../src/menus/macro_menu.cpp:33
+msgctxt "Menu|"
+msgid "&Save Current Recorded Macro..."
+msgstr ""
+
+#: ../src/menus/macro_menu.cpp:34
+msgctxt "Menu|"
+msgid "Run a Macro &Multiple Times..."
 msgstr ""
 
 #: ../src/c_message_box.cpp:91
@@ -6227,292 +6262,292 @@ msgctxt "TabMenu|"
 msgid "&Pin"
 msgstr ""
 
-#: ../src/text_area_keys.cpp:27
+#: ../src/text_area_keys.cpp:28
 msgctxt "TextArea|"
 msgid "New line"
 msgstr ""
 
-#: ../src/text_area_keys.cpp:28
+#: ../src/text_area_keys.cpp:29
 msgctxt "TextArea|"
 msgid "Insert a tab, or indent the selected lines"
 msgstr ""
 
-#: ../src/text_area_keys.cpp:29
+#: ../src/text_area_keys.cpp:30
 msgctxt "TextArea|"
 msgid "Indent less"
 msgstr ""
 
-#: ../src/text_area_keys.cpp:30
+#: ../src/text_area_keys.cpp:31
 msgctxt "TextArea|"
 msgid "Switch between inserting and overtyping"
 msgstr ""
 
-#: ../src/text_area_keys.cpp:31
+#: ../src/text_area_keys.cpp:32
 msgctxt "TextArea|"
 msgid "Delete the character before the caret"
 msgstr ""
 
-#: ../src/text_area_keys.cpp:32
+#: ../src/text_area_keys.cpp:33
 msgctxt "TextArea|"
 msgid "Delete to the start of the word"
 msgstr ""
 
-#: ../src/text_area_keys.cpp:33
+#: ../src/text_area_keys.cpp:34
 msgctxt "TextArea|"
 msgid "Delete to the start of the next word"
 msgstr ""
 
-#: ../src/text_area_keys.cpp:34
+#: ../src/text_area_keys.cpp:35
 msgctxt "TextArea|"
 msgid "Delete to the start of the line"
 msgstr ""
 
-#: ../src/text_area_keys.cpp:35
+#: ../src/text_area_keys.cpp:36
 msgctxt "TextArea|"
 msgid "Delete to the end of the line"
 msgstr ""
 
-#: ../src/text_area_keys.cpp:36
+#: ../src/text_area_keys.cpp:37
 msgctxt "TextArea|"
 msgid "Duplicate the selection or the line"
 msgstr ""
 
-#: ../src/text_area_keys.cpp:37
+#: ../src/text_area_keys.cpp:38
 msgctxt "TextArea|"
 msgid "Cut the line"
 msgstr ""
 
-#: ../src/text_area_keys.cpp:38
+#: ../src/text_area_keys.cpp:39
 msgctxt "TextArea|"
 msgid "Delete the line"
 msgstr ""
 
-#: ../src/text_area_keys.cpp:39
+#: ../src/text_area_keys.cpp:40
 msgctxt "TextArea|"
 msgid "Swap the line with the one above"
 msgstr ""
 
-#: ../src/text_area_keys.cpp:40
+#: ../src/text_area_keys.cpp:41
 msgctxt "TextArea|"
 msgid "Copy the line"
 msgstr ""
 
-#: ../src/text_area_keys.cpp:41
+#: ../src/text_area_keys.cpp:42
 msgctxt "TextArea|"
 msgid "Move one line down"
 msgstr ""
 
-#: ../src/text_area_keys.cpp:42
+#: ../src/text_area_keys.cpp:43
 msgctxt "TextArea|"
 msgid "Select one line down"
 msgstr ""
 
-#: ../src/text_area_keys.cpp:43
+#: ../src/text_area_keys.cpp:44
 msgctxt "TextArea|"
 msgid "Select a column one line down"
 msgstr ""
 
-#: ../src/text_area_keys.cpp:44
+#: ../src/text_area_keys.cpp:45
 msgctxt "TextArea|"
 msgid "Move one line up"
 msgstr ""
 
-#: ../src/text_area_keys.cpp:45
+#: ../src/text_area_keys.cpp:46
 msgctxt "TextArea|"
 msgid "Select one line up"
 msgstr ""
 
-#: ../src/text_area_keys.cpp:46
+#: ../src/text_area_keys.cpp:47
 msgctxt "TextArea|"
 msgid "Select a column one line up"
 msgstr ""
 
-#: ../src/text_area_keys.cpp:47
+#: ../src/text_area_keys.cpp:48
 msgctxt "TextArea|"
 msgid "Move one character left"
 msgstr ""
 
-#: ../src/text_area_keys.cpp:48
+#: ../src/text_area_keys.cpp:49
 msgctxt "TextArea|"
 msgid "Select one character left"
 msgstr ""
 
-#: ../src/text_area_keys.cpp:49
+#: ../src/text_area_keys.cpp:50
 msgctxt "TextArea|"
 msgid "Select a column one character left"
 msgstr ""
 
-#: ../src/text_area_keys.cpp:50
+#: ../src/text_area_keys.cpp:51
 msgctxt "TextArea|"
 msgid "Move one character right"
 msgstr ""
 
-#: ../src/text_area_keys.cpp:51
+#: ../src/text_area_keys.cpp:52
 msgctxt "TextArea|"
 msgid "Select one character right"
 msgstr ""
 
-#: ../src/text_area_keys.cpp:52
+#: ../src/text_area_keys.cpp:53
 msgctxt "TextArea|"
 msgid "Select a column one character right"
 msgstr ""
 
-#: ../src/text_area_keys.cpp:53
+#: ../src/text_area_keys.cpp:54
 msgctxt "TextArea|"
 msgid "Scroll one line down"
 msgstr ""
 
-#: ../src/text_area_keys.cpp:54
+#: ../src/text_area_keys.cpp:55
 msgctxt "TextArea|"
 msgid "Scroll one line up"
 msgstr ""
 
-#: ../src/text_area_keys.cpp:55
+#: ../src/text_area_keys.cpp:56
 msgctxt "TextArea|"
 msgid "Move to the next paragraph"
 msgstr ""
 
-#: ../src/text_area_keys.cpp:56
+#: ../src/text_area_keys.cpp:57
 msgctxt "TextArea|"
 msgid "Select to the next paragraph"
 msgstr ""
 
-#: ../src/text_area_keys.cpp:57
+#: ../src/text_area_keys.cpp:58
 msgctxt "TextArea|"
 msgid "Move to the previous paragraph"
 msgstr ""
 
-#: ../src/text_area_keys.cpp:58
+#: ../src/text_area_keys.cpp:59
 msgctxt "TextArea|"
 msgid "Select to the previous paragraph"
 msgstr ""
 
-#: ../src/text_area_keys.cpp:59
+#: ../src/text_area_keys.cpp:60
 msgctxt "TextArea|"
 msgid "Move one word left"
 msgstr ""
 
-#: ../src/text_area_keys.cpp:60
+#: ../src/text_area_keys.cpp:61
 msgctxt "TextArea|"
 msgid "Select one word left"
 msgstr ""
 
-#: ../src/text_area_keys.cpp:61
+#: ../src/text_area_keys.cpp:62
 msgctxt "TextArea|"
 msgid "Move one word right"
 msgstr ""
 
-#: ../src/text_area_keys.cpp:62
+#: ../src/text_area_keys.cpp:63
 msgctxt "TextArea|"
 msgid "Select to the end of the word"
 msgstr ""
 
-#: ../src/text_area_keys.cpp:63
+#: ../src/text_area_keys.cpp:64
 msgctxt "TextArea|"
 msgid "Move one part of a word left"
 msgstr ""
 
-#: ../src/text_area_keys.cpp:64
+#: ../src/text_area_keys.cpp:65
 msgctxt "TextArea|"
 msgid "Select one part of a word left"
 msgstr ""
 
-#: ../src/text_area_keys.cpp:65
+#: ../src/text_area_keys.cpp:66
 msgctxt "TextArea|"
 msgid "Move one part of a word right"
 msgstr ""
 
-#: ../src/text_area_keys.cpp:66
+#: ../src/text_area_keys.cpp:67
 msgctxt "TextArea|"
 msgid "Select one part of a word right"
 msgstr ""
 
-#: ../src/text_area_keys.cpp:67
+#: ../src/text_area_keys.cpp:68
 msgctxt "TextArea|"
 msgid "Move to the start of the line"
 msgstr ""
 
-#: ../src/text_area_keys.cpp:68
+#: ../src/text_area_keys.cpp:69
 msgctxt "TextArea|"
 msgid "Select to the start of the line"
 msgstr ""
 
-#: ../src/text_area_keys.cpp:69
+#: ../src/text_area_keys.cpp:70
 msgctxt "TextArea|"
 msgid "Select a column to the start of the line"
 msgstr ""
 
-#: ../src/text_area_keys.cpp:70
+#: ../src/text_area_keys.cpp:71
 msgctxt "TextArea|"
 msgid "Move to the start of the line on the screen"
 msgstr ""
 
-#: ../src/text_area_keys.cpp:71
+#: ../src/text_area_keys.cpp:72
 msgctxt "TextArea|"
 msgid "Move to the end of the line"
 msgstr ""
 
-#: ../src/text_area_keys.cpp:72
+#: ../src/text_area_keys.cpp:73
 msgctxt "TextArea|"
 msgid "Select to the end of the line"
 msgstr ""
 
-#: ../src/text_area_keys.cpp:73
+#: ../src/text_area_keys.cpp:74
 msgctxt "TextArea|"
 msgid "Select a column to the end of the line"
 msgstr ""
 
-#: ../src/text_area_keys.cpp:74
+#: ../src/text_area_keys.cpp:75
 msgctxt "TextArea|"
 msgid "Move to the end of the line on the screen"
 msgstr ""
 
-#: ../src/text_area_keys.cpp:75
+#: ../src/text_area_keys.cpp:76
 msgctxt "TextArea|"
 msgid "Move to the start of the document"
 msgstr ""
 
-#: ../src/text_area_keys.cpp:76
+#: ../src/text_area_keys.cpp:77
 msgctxt "TextArea|"
 msgid "Select to the start of the document"
 msgstr ""
 
-#: ../src/text_area_keys.cpp:77
+#: ../src/text_area_keys.cpp:78
 msgctxt "TextArea|"
 msgid "Move to the end of the document"
 msgstr ""
 
-#: ../src/text_area_keys.cpp:78
+#: ../src/text_area_keys.cpp:79
 msgctxt "TextArea|"
 msgid "Select to the end of the document"
 msgstr ""
 
-#: ../src/text_area_keys.cpp:79
+#: ../src/text_area_keys.cpp:80
 msgctxt "TextArea|"
 msgid "Move one page up"
 msgstr ""
 
-#: ../src/text_area_keys.cpp:80
+#: ../src/text_area_keys.cpp:81
 msgctxt "TextArea|"
 msgid "Select one page up"
 msgstr ""
 
-#: ../src/text_area_keys.cpp:81
+#: ../src/text_area_keys.cpp:82
 msgctxt "TextArea|"
 msgid "Select a column one page up"
 msgstr ""
 
-#: ../src/text_area_keys.cpp:82
+#: ../src/text_area_keys.cpp:83
 msgctxt "TextArea|"
 msgid "Move one page down"
 msgstr ""
 
-#: ../src/text_area_keys.cpp:83
+#: ../src/text_area_keys.cpp:84
 msgctxt "TextArea|"
 msgid "Select one page down"
 msgstr ""
 
-#: ../src/text_area_keys.cpp:84
+#: ../src/text_area_keys.cpp:85
 msgctxt "TextArea|"
 msgid "Select a column one page down"
 msgstr ""
@@ -10578,32 +10613,32 @@ msgctxt "Themes|"
 msgid "Default"
 msgstr ""
 
-#: ../src/toolbar/toolbar.cpp:78
+#: ../src/toolbar/toolbar.cpp:79
 msgctxt "Toolbar|"
 msgid "Define your language"
 msgstr ""
 
-#: ../src/toolbar/toolbar.cpp:84
+#: ../src/toolbar/toolbar.cpp:85
 msgctxt "Toolbar|"
 msgid "Start Recording"
 msgstr ""
 
-#: ../src/toolbar/toolbar.cpp:85
+#: ../src/toolbar/toolbar.cpp:86
 msgctxt "Toolbar|"
 msgid "Stop Recording"
 msgstr ""
 
-#: ../src/toolbar/toolbar.cpp:86
+#: ../src/toolbar/toolbar.cpp:87
 msgctxt "Toolbar|"
 msgid "Playback"
 msgstr ""
 
-#: ../src/toolbar/toolbar.cpp:87
+#: ../src/toolbar/toolbar.cpp:88
 msgctxt "Toolbar|"
 msgid "Run a Macro Multiple Times"
 msgstr ""
 
-#: ../src/toolbar/toolbar.cpp:88
+#: ../src/toolbar/toolbar.cpp:89
 msgctxt "Toolbar|"
 msgid "Save Current Recorded Macro"
 msgstr ""
@@ -11137,39 +11172,34 @@ msgctxt "chrono_text::ColumnEditor|"
 msgid "Cancel"
 msgstr ""
 
-#: ../src/custom_texts/custom_text_dialog.cpp:154
+#: ../src/custom_texts/custom_text_dialog.cpp:146
 msgctxt "chrono_text::CustomTextDialog|"
 msgid "Custom text"
 msgstr ""
 
-#: ../src/custom_texts/custom_text_dialog.cpp:155
+#: ../src/custom_texts/custom_text_dialog.cpp:147
 msgctxt "chrono_text::CustomTextDialog|"
 msgid "&Variables:"
 msgstr ""
 
-#: ../src/custom_texts/custom_text_dialog.cpp:156
+#: ../src/custom_texts/custom_text_dialog.cpp:148
 msgctxt "chrono_text::CustomTextDialog|"
 msgid "&Positions:"
 msgstr ""
 
-#: ../src/custom_texts/custom_text_dialog.cpp:157
+#: ../src/custom_texts/custom_text_dialog.cpp:149
 msgctxt "chrono_text::CustomTextDialog|"
 msgid "&Keys:"
 msgstr ""
 
-#: ../src/custom_texts/custom_text_dialog.cpp:158
+#: ../src/custom_texts/custom_text_dialog.cpp:150
 msgctxt "chrono_text::CustomTextDialog|"
 msgid "&OK"
 msgstr ""
 
-#: ../src/custom_texts/custom_text_dialog.cpp:159
+#: ../src/custom_texts/custom_text_dialog.cpp:151
 msgctxt "chrono_text::CustomTextDialog|"
 msgid "&Cancel"
-msgstr ""
-
-#: ../src/custom_texts/custom_text_dialog.cpp:230
-msgctxt "chrono_text::CustomTextDialog|"
-msgid "no key"
 msgstr ""
 
 #: ../src/files_on_disk/disk_commands.cpp:111
@@ -11250,51 +11280,51 @@ msgctxt "chrono_text::DockPanel|"
 msgid "Close"
 msgstr ""
 
-#: ../src/edit_commands/document_commands.cpp:217
+#: ../src/edit_commands/document_commands.cpp:218
 msgctxt "chrono_text::DocumentCommands|"
 msgid "Multi-select All"
 msgstr ""
 
-#: ../src/edit_commands/document_commands.cpp:218
+#: ../src/edit_commands/document_commands.cpp:219
 #, qt-format
 msgctxt "chrono_text::DocumentCommands|"
 msgid "There are %1 places. Typing at so many places at once is slow. Do you want to select them all?"
 msgstr ""
 
-#: ../src/edit_commands/document_commands.cpp:230
+#: ../src/edit_commands/document_commands.cpp:231
 msgctxt "chrono_text::DocumentCommands|"
 msgid "Open Containing Folder"
 msgstr ""
 
-#: ../src/edit_commands/document_commands.cpp:230
+#: ../src/edit_commands/document_commands.cpp:231
 msgctxt "chrono_text::DocumentCommands|"
 msgid "Open File"
 msgstr ""
 
-#: ../src/edit_commands/document_commands.cpp:234
+#: ../src/edit_commands/document_commands.cpp:235
 #, qt-format
 msgctxt "chrono_text::DocumentCommands|"
 msgid "\"%1\" doesn't exist."
 msgstr ""
 
-#: ../src/edit_commands/document_commands.cpp:240
+#: ../src/edit_commands/document_commands.cpp:241
 #, qt-format
 msgctxt "chrono_text::DocumentCommands|"
 msgid "\"%1\" can't be opened."
 msgstr ""
 
-#: ../src/edit_commands/document_commands.cpp:251
-#: ../src/edit_commands/document_commands.cpp:253
+#: ../src/edit_commands/document_commands.cpp:252
+#: ../src/edit_commands/document_commands.cpp:254
 msgctxt "chrono_text::DocumentCommands|"
 msgid "Search on Internet"
 msgstr ""
 
-#: ../src/edit_commands/document_commands.cpp:251
+#: ../src/edit_commands/document_commands.cpp:252
 msgctxt "chrono_text::DocumentCommands|"
 msgid "The own address of Search on Internet must start with http:// or https://. Change it in Settings, Search."
 msgstr ""
 
-#: ../src/edit_commands/document_commands.cpp:253
+#: ../src/edit_commands/document_commands.cpp:254
 msgctxt "chrono_text::DocumentCommands|"
 msgid "The browser can't be opened."
 msgstr ""
@@ -12614,78 +12644,88 @@ msgctxt "chrono_text::IncrementalSearch|"
 msgid "Phrase not found"
 msgstr ""
 
-#: ../src/keyboard_commands.cpp:154
+#: ../src/custom_texts/key_rows.cpp:92
+msgctxt "chrono_text::KeyRows|"
+msgid "no key"
+msgstr ""
+
+#: ../src/keyboard_commands.cpp:171
 msgctxt "chrono_text::KeyboardCommands|"
 msgid "Search settings"
 msgstr ""
 
-#: ../src/keyboard_commands.cpp:155
+#: ../src/keyboard_commands.cpp:172
 msgctxt "chrono_text::KeyboardCommands|"
 msgid "Previous section"
 msgstr ""
 
-#: ../src/keyboard_commands.cpp:156
+#: ../src/keyboard_commands.cpp:173
 msgctxt "chrono_text::KeyboardCommands|"
 msgid "Next section"
 msgstr ""
 
-#: ../src/keyboard_commands.cpp:226 ../src/keyboard_commands.cpp:247
+#: ../src/keyboard_commands.cpp:276 ../src/keyboard_commands.cpp:302
 msgctxt "chrono_text::KeyboardCommands|"
 msgid "Settings"
 msgstr ""
 
-#: ../src/keyboard_commands.cpp:226
+#: ../src/keyboard_commands.cpp:276
 msgctxt "chrono_text::KeyboardCommands|"
 msgid "Settings windows"
 msgstr ""
 
-#: ../src/import_export/shortcuts_file.cpp:168 ../src/keyboard_commands.cpp:231
-#: ../src/keyboard_commands.cpp:333
+#: ../src/import_export/shortcuts_file.cpp:250 ../src/keyboard_commands.cpp:281
+#: ../src/keyboard_commands.cpp:392
 msgctxt "chrono_text::KeyboardCommands|"
 msgid "Custom"
 msgstr ""
 
-#: ../src/keyboard_commands.cpp:236 ../src/keyboard_commands.cpp:249
+#: ../src/import_export/shortcuts_file.cpp:276 ../src/keyboard_commands.cpp:286
+msgctxt "chrono_text::KeyboardCommands|"
+msgid "Macro"
+msgstr ""
+
+#: ../src/keyboard_commands.cpp:291 ../src/keyboard_commands.cpp:304
 msgctxt "chrono_text::KeyboardCommands|"
 msgid "Other"
 msgstr ""
 
-#: ../src/keyboard_commands.cpp:236
+#: ../src/keyboard_commands.cpp:291
 msgctxt "chrono_text::KeyboardCommands|"
 msgid "User-interface scaling"
 msgstr ""
 
-#: ../src/keyboard_commands.cpp:237
+#: ../src/keyboard_commands.cpp:292
 msgctxt "chrono_text::KeyboardCommands|"
 msgid "Text area"
 msgstr ""
 
-#: ../src/keyboard_commands.cpp:247
+#: ../src/keyboard_commands.cpp:302
 msgctxt "chrono_text::KeyboardCommands|"
 msgid "Settings menu"
 msgstr ""
 
-#: ../src/keyboard_commands.cpp:333
+#: ../src/keyboard_commands.cpp:392
 msgctxt "chrono_text::KeyboardCommands|"
 msgid "Add Shortcut"
 msgstr ""
 
-#: ../src/keyboard_commands.cpp:333
+#: ../src/keyboard_commands.cpp:392
 msgctxt "chrono_text::KeyboardCommands|"
 msgid "Custom text"
 msgstr ""
 
-#: ../src/keyboard_commands.cpp:333
+#: ../src/keyboard_commands.cpp:392
 msgctxt "chrono_text::KeyboardCommands|"
 msgid "Change this text"
 msgstr ""
 
-#: ../src/keyboard_commands.cpp:333
+#: ../src/keyboard_commands.cpp:392
 msgctxt "chrono_text::KeyboardCommands|"
 msgid "Delete this text"
 msgstr ""
 
-#: ../src/keyboard_commands.cpp:396
+#: ../src/keyboard_commands.cpp:468
 msgctxt "chrono_text::KeyboardCommands|"
 msgid "Keyboard Shortcuts"
 msgstr ""
@@ -12762,27 +12802,27 @@ msgctxt "chrono_text::ParameterBox|"
 msgid "%1 of %2"
 msgstr ""
 
-#: ../src/preferences.cpp:209
+#: ../src/preferences.cpp:210
 msgctxt "chrono_text::Preferences|"
 msgid "Imported settings"
 msgstr ""
 
-#: ../src/preferences.cpp:172
+#: ../src/preferences.cpp:173
 msgctxt "chrono_text::Preferences|"
 msgid "You imported settings that are not saved yet. Save them before the Theme Editor opens?"
 msgstr ""
 
-#: ../src/preferences.cpp:210
+#: ../src/preferences.cpp:211
 msgctxt "chrono_text::Preferences|"
 msgid "Save"
 msgstr ""
 
-#: ../src/preferences.cpp:230
+#: ../src/preferences.cpp:231
 msgctxt "chrono_text::Preferences|"
 msgid "Import Settings"
 msgstr ""
 
-#: ../src/preferences.cpp:231
+#: ../src/preferences.cpp:232
 #, qt-format
 msgctxt "chrono_text::Preferences|"
 msgid ""
@@ -12791,9 +12831,9 @@ msgid ""
 "%1"
 msgstr ""
 
-#: ../src/preferences.cpp:465
+#: ../src/preferences.cpp:466
 msgctxt "chrono_text::Preferences|"
-msgid "Every setting will be deleted, your keyboard shortcuts, custom texts, own keywords and extensions, and your changes to the themes that come with the program included. Your files, unsaved texts and your own themes are kept. A factory reset cannot be undone."
+msgid "Every setting will be deleted, your keyboard shortcuts, custom texts, macros, own keywords and extensions, and your changes to the themes that come with the program included. Your files, unsaved texts and your own themes are kept. A factory reset cannot be undone."
 msgstr ""
 
 #: ../src/printing/print_commands.cpp:139
@@ -12869,6 +12909,11 @@ msgstr ""
 #, qt-format
 msgctxt "chrono_text::ReadOnlyCommands|"
 msgid "\"%1\" still can't be written. It may be on a drive that is read-only."
+msgstr ""
+
+#: ../src/documents/recording_sign.cpp:42
+msgctxt "chrono_text::RecordingSign|"
+msgid "Recording"
 msgstr ""
 
 #: ../src/files_on_disk/rename_window.cpp:46
@@ -13040,6 +13085,36 @@ msgstr ""
 #: ../src/search_results/results_panel.cpp:235
 msgctxt "chrono_text::ResultsPanel|"
 msgid "Purge for every search"
+msgstr ""
+
+#: ../src/macros/save_macro_window.cpp:53
+msgctxt "chrono_text::SaveMacroWindow|"
+msgid "Save Macro"
+msgstr ""
+
+#: ../src/macros/save_macro_window.cpp:57
+msgctxt "chrono_text::SaveMacroWindow|"
+msgid "&Name:"
+msgstr ""
+
+#: ../src/macros/save_macro_window.cpp:58
+msgctxt "chrono_text::SaveMacroWindow|"
+msgid "&Keys:"
+msgstr ""
+
+#: ../src/macros/save_macro_window.cpp:70
+msgctxt "chrono_text::SaveMacroWindow|"
+msgid "&OK"
+msgstr ""
+
+#: ../src/macros/save_macro_window.cpp:73
+msgctxt "chrono_text::SaveMacroWindow|"
+msgid "&Cancel"
+msgstr ""
+
+#: ../src/macros/save_macro_window.cpp:102
+msgctxt "chrono_text::SaveMacroWindow|"
+msgid "There is already a macro with this name."
 msgstr ""
 
 #: ../src/search_results/search_in_results_window.cpp:38
@@ -13234,22 +13309,22 @@ msgctxt "chrono_text::ThemeSample|"
 msgid "This belongs to %1"
 msgstr ""
 
-#: ../src/toolbar/toolbar.cpp:124
+#: ../src/toolbar/toolbar.cpp:125
 msgctxt "chrono_text::Toolbar|"
 msgid "Toolbar"
 msgstr ""
 
-#: ../src/toolbar/toolbar.cpp:125
+#: ../src/toolbar/toolbar.cpp:126
 msgctxt "chrono_text::Toolbar|"
 msgid "Show the toolbar"
 msgstr ""
 
-#: ../src/toolbar/toolbar.cpp:126
+#: ../src/toolbar/toolbar.cpp:127
 msgctxt "chrono_text::Toolbar|"
 msgid "Toolbar Settings..."
 msgstr ""
 
-#: ../src/toolbar/toolbar.cpp:127
+#: ../src/toolbar/toolbar.cpp:128
 msgctxt "chrono_text::Toolbar|"
 msgid "More buttons"
 msgstr ""

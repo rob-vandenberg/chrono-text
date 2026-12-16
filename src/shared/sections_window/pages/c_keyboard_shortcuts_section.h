@@ -33,9 +33,10 @@ class CSettingsWindow;
 class QPushButton;
 
 // --- Version ------------------------------------------------------------
-// c_keyboard_shortcuts_section.h 0.2.103
+// c_keyboard_shortcuts_section.h 0.2.106
 
 // --- Version history ----------------------------------------------------
+// v0.2.106: Actions without a page
 // v0.2.103: Shortcuts of two keys in a row: what is in the way of a key
 // v0.2.97: A program names the messages as its window
 // v0.2.96: Its pages can stand in a window of their own
@@ -54,6 +55,7 @@ public:
         QString group;  // the heading it stands under; actions of one group stand together
         QString name;
         QString subSection = {};  // the sub-section it stands in; empty in a program with one list
+        bool isHidden = false;    // on no page, but its key is in use: another action that gets it, asks
     };
     using Keys = QHash<QString, QList<QKeySequence>>;  // the keys of an action, by its id
 
@@ -173,6 +175,7 @@ private:
 
     // Its own actions, as the program names them now.
     QList<CShortcutProgram::Action> ownActions() const;
+    QList<CShortcutProgram::Action> hiddenActions() const;
     CShortcutProgram::Keys inUse() const;
     // Takes the key out of `changes`, or out of use there, for every other action it would be ambiguous with, each after
     // a question; false when the user keeps it.

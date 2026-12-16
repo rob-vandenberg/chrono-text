@@ -70,9 +70,10 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// test_import_export.cpp 0.2.105
+// test_import_export.cpp 0.2.106
 
 // --- Version history ----------------------------------------------------
+// v0.2.106: The part "Macros"
 // v0.2.105: The two tick boxes of an import of shortcuts
 // v0.2.104: Import in Keyboard Shortcuts has a menu
 // v0.2.97: Initial release
@@ -316,12 +317,12 @@ void TestImportExport::theShortcutsFile()
     const QByteArray text = read("a.json");
     // The headings in this order, with capitals.
     qsizetype before = -1;
-    for (const char *heading : {"\n    \"Application\"", "\n    \"Backup\"", "\n    \"Custom texts\"", "\n    \"Shortcuts\""}) {
+    for (const char *heading : {"\n    \"Application\"", "\n    \"Backup\"", "\n    \"Custom texts\"", "\n    \"Macros\"", "\n    \"Shortcuts\""}) {
         QVERIFY2(text.indexOf(heading) > before, heading);
         before = text.indexOf(heading);
     }
     const QJsonObject all = QJsonDocument::fromJson(text).object();
-    QCOMPARE(all.size(), 4);
+    QCOMPARE(all.size(), 5);
     QCOMPARE(all["Application"].toObject().keys(), QStringList({"Name", "Version"}));
     const QDateTime created = QDateTime::fromString(all["Backup"].toObject()["Created"].toString(), Qt::ISODate);
     QVERIFY(created.isValid() && std::abs(created.secsTo(QDateTime::currentDateTime())) < 60);

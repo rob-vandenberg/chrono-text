@@ -57,9 +57,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_custom_texts.cpp 0.2.103
+// test_custom_texts.cpp 0.2.106
 
 // --- Version history ----------------------------------------------------
+// v0.2.106: Delete All Settings names the macros
 // v0.2.103: The window that asks for the key has OK
 // v0.2.96: The shortcuts have a window of their own
 // v0.1.64: Delete All Settings names more of what goes
@@ -816,7 +817,7 @@ void TestCustomTexts::theSearchFindsAText()
 
 void TestCustomTexts::theWarningOfTheFactoryReset()
 {
-    QVERIFY(m_preferences->factoryResetText().contains("Every setting will be deleted, your keyboard shortcuts, custom texts, own keywords and extensions, and your changes to the themes that come with the program included."));
+    QVERIFY(m_preferences->factoryResetText().contains("Every setting will be deleted, your keyboard shortcuts, custom texts, macros, own keywords and extensions, and your changes to the themes that come with the program included."));
 }
 
 QTEST_MAIN(TestCustomTexts)

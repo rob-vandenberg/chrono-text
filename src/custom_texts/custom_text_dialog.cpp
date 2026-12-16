@@ -22,7 +22,6 @@
 #include "fixed_dialog.h"
 #include "language_switch.h"
 #include "settings/scaled_sizes.h"
-#include "shared/sections_window/pages/c_key_question.h"
 
 #include <QCursor>
 #include <QDialogButtonBox>
@@ -35,9 +34,10 @@
 #include <QVBoxLayout>
 
 // --- Version ------------------------------------------------------------
-// custom_text_dialog.cpp 0.1.52
+// custom_text_dialog.cpp 0.2.106
 
 // --- Version history ----------------------------------------------------
+// v0.2.106: The rows with the keys are a part of their own
 // v0.1.52: Initial release
 
 namespace chrono_text {
@@ -46,7 +46,6 @@ namespace {
 
 constexpr int edge = 12;
 constexpr int betweenRows = 8;
-constexpr int betweenColumns = 6;
 constexpr int buttonSide = 24;
 constexpr QSize fieldSize(440, 130);
 
@@ -93,16 +92,11 @@ void WordLinks::focusInEvent(QFocusEvent *event)
 
 CustomTextDialog::CustomTextDialog(CShortcutProgram &program, const QString &id, const QString &text, const CLocalization &localization, QWidget *parent)
     : QDialog(parent)
-    , m_program(program)
-    , m_id(id)
     , m_localization(localization)
-    , m_keys({{id, program.keys(id)}})
     , m_field(new TextField)
-    , m_keyRows(new QGridLayout)
-    , m_addKey(new QPushButton(QStringLiteral("+")))
+    , m_keyRows(new KeyRows(program, id, [this] { return m_field->document()->isEmpty() ? windowTitle() : CustomTexts::name(this->text()); }))
 {
     m_field->setObjectName(QStringLiteral("text"));
-    m_addKey->setObjectName(QStringLiteral("addKey"));
     QFont font;
     font.setFamilies({QStringLiteral("Noto Sans Mono")});
     font.setResolveMask(QFont::FamiliesResolved);  // its size follows the program's font and scaling
@@ -120,17 +114,16 @@ CustomTextDialog::CustomTextDialog(CShortcutProgram &program, const QString &id,
     m_positions = words(QStringLiteral("positions"), links(text_words::positions()));
     variablesName->setBuddy(m_variables);
     positionsName->setBuddy(m_positions);
-    keysName->setBuddy(m_addKey);
+    keysName->setBuddy(m_keyRows->addButton());
     setScaledMinimumHeight(keysName, buttonSide);  // level with the first key
     grid->addWidget(variablesName, 0, 0, Qt::AlignTop);
     grid->addWidget(m_variables, 0, 1);
     grid->addWidget(positionsName, 1, 0, Qt::AlignTop);
     grid->addWidget(m_positions, 1, 1);
     grid->addWidget(keysName, 2, 0, Qt::AlignTop);
-    grid->addLayout(m_keyRows, 2, 1, Qt::AlignLeft);
+    grid->addWidget(m_keyRows, 2, 1, Qt::AlignLeft);
     grid->setColumnStretch(1, 1);
-    m_addKey->setAutoDefault(false);
-    connect(m_addKey, &QPushButton::clicked, this, &CustomTextDialog::askKey);
+    connect(m_keyRows, &KeyRows::shown, this, &CustomTextDialog::orderForTab);
 
     auto *buttons = new QDialogButtonBox;
     m_ok = buttons->addButton(QString(), QDialogButtonBox::AcceptRole);
@@ -149,7 +142,6 @@ CustomTextDialog::CustomTextDialog(CShortcutProgram &program, const QString &id,
     setScaledMargins(layout, QMargins(edge, edge, edge, edge));
     setScaledSpacing(layout, betweenRows);
     setScaledSpacing(grid, betweenRows);
-    setScaledSpacing(m_keyRows, betweenColumns);
     showTranslated(this, [this, variablesName, positionsName, keysName] {
         setWindowTitle(tr("Custom text"));
         variablesName->setText(tr("&Variables:"));
@@ -157,7 +149,7 @@ CustomTextDialog::CustomTextDialog(CShortcutProgram &program, const QString &id,
         keysName->setText(tr("&Keys:"));
         m_ok->setText(tr("&OK"));
         m_cancel->setText(tr("&Cancel"));
-        showKeys();
+        m_keyRows->showKeys();
     });
 }
 
@@ -194,58 +186,12 @@ void CustomTextDialog::showHelp(const QString &typed)
     QToolTip::hideText();
 }
 
-void CustomTextDialog::askKey()
+// Tab follows the window from top to bottom.
+void CustomTextDialog::orderForTab()
 {
-    const QString name = m_field->document()->isEmpty() ? windowTitle() : CustomTexts::name(text());
-    CKeyboardShortcutsSection::askKey(m_program, {m_id, {}, name}, m_keys, this);
-    showKeys();
-    m_addKey->setFocus();
-}
-
-void CustomTextDialog::showKeys()
-{
-    for (QWidget *each : std::as_const(m_shownKeys)) {
-        // Later: a button may be handling its own click.
-        m_keyRows->removeWidget(each);
-        each->hide();
-        each->deleteLater();
-    }
-    m_shownKeys.clear();
-    const QList<QKeySequence> keys = m_keys.value(m_id);
-    for (int row = 0; row < keys.size(); ++row) {
-        auto *key = new QLabel(CKeyQuestion::text(keys[row]));
-        auto *remove = new QPushButton(QStringLiteral("\u00d7"));
-        remove->setAutoDefault(false);
-        setScaledFixedSize(remove, QSize(buttonSide, buttonSide));
-        m_keyRows->addWidget(key, row, 0);
-        m_keyRows->addWidget(remove, row, 1);
-        connect(remove, &QPushButton::clicked, this, [this, row] {
-            m_keys[m_id].removeAt(row);
-            showKeys();
-            m_addKey->setFocus();
-        });
-        m_shownKeys += {key, remove};
-    }
-    if (keys.isEmpty()) {
-        auto *none = new QLabel(tr("no key"));
-        none->setForegroundRole(QPalette::PlaceholderText);
-        m_keyRows->addWidget(none, 0, 0);
-        m_shownKeys += none;
-    }
-    setScaledFixedSize(m_addKey, QSize(buttonSide, buttonSide));
-    m_keyRows->addWidget(m_addKey, 0, 2);
-    // Tab follows the window from top to bottom.
     setTabOrder(m_field, m_variables);
     setTabOrder(m_variables, m_positions);
-    QWidget *last = m_positions;
-    for (QWidget *each : std::as_const(m_shownKeys)) {
-        if (qobject_cast<QPushButton *>(each) == nullptr)
-            continue;
-        setTabOrder(last, each);
-        last = each;
-    }
-    setTabOrder(last, m_addKey);
-    setTabOrder(m_addKey, m_ok);
+    setTabOrder(m_keyRows->orderAfter(m_positions), m_ok);
     setTabOrder(m_ok, m_cancel);
 }
 

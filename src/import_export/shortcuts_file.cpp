@@ -25,17 +25,20 @@
 #include <QCoreApplication>
 #include <QHash>
 #include <QJsonArray>
+#include <QRegularExpression>
 #include <QStringList>
 #include <QUrl>
 
 #include <algorithm>
 #include <optional>
+#include <utility>
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// shortcuts_file.cpp 0.2.105
+// shortcuts_file.cpp 0.2.106
 
 // --- Version history ----------------------------------------------------
+// v0.2.106: The part "Macros"
 // v0.2.105: An import adds to the shortcuts in use
 // v0.2.103: Shortcuts of two keys in a row
 // v0.2.97: Initial release
@@ -47,6 +50,10 @@ namespace {
 const QString keysField = QStringLiteral("Keys");
 const QString textField = QStringLiteral("Text");
 const QString keysGroup = QStringLiteral("keyboard-shortcuts/");
+const QString nameField = QStringLiteral("Name");
+const QString submenuField = QStringLiteral("Submenu");
+const QString stepsField = QStringLiteral("Steps");
+const QString customTextField = QStringLiteral("Custom text");
 const QString textsGroup = QStringLiteral("custom-texts/");
 
 QJsonArray keysOf(const KeyboardCommands &commands, const QString &id)
@@ -71,26 +78,88 @@ std::optional<QString> keysIn(const QJsonValue &value)
     return keys.join(QLatin1Char(' '));
 }
 
+// A custom text has another id on another computer: the file has the text itself.
+QJsonObject written(const MacroStep &step, const QList<CustomText> &texts)
+{
+    for (const CustomText &each : texts) {
+        if (step.command == KeyboardCommands::customTextCommand(each.id))
+            return {{customTextField, each.text}};
+    }
+    return step.toJson();
+}
+
+std::optional<MacroStep> stepIn(const QJsonObject &object)
+{
+    if (const QString text = object.value(customTextField).toString(); !text.isEmpty())
+        return MacroStep::ofCommand(KeyboardCommands::customTextCommand(text));
+    return MacroStep::fromJson(object);
+}
+
+// With the ids of the custom texts. One that isn't there is left out; gives how many.
+int findTexts(MacroSteps &steps, const QList<QStringList> &texts)
+{
+    MacroSteps found;
+    for (MacroStep step : std::as_const(steps)) {
+        if (KeyboardCommands::isCustomText(step.command)) {
+            const auto same = std::find_if(texts.cbegin(), texts.cend(), [&step](const QStringList &one) {
+                return step.command == KeyboardCommands::customTextCommand(one.value(1)) || step.command == KeyboardCommands::customTextCommand(one.value(0));
+            });
+            if (same == texts.cend())
+                continue;
+            step.command = KeyboardCommands::customTextCommand(same->value(0));
+        }
+        found.append(step);
+    }
+    const auto missing = static_cast<int>(steps.size() - found.size());
+    steps = found;
+    return missing;
+}
+
+// Whether it has this name, or the one it got because another macro had it.
+bool isNamed(const Macro &macro, const QString &name)
+{
+    static const QRegularExpression number(QStringLiteral("^ \\(\\d+\\)$"));
+    return macro.name == name || (macro.name.startsWith(name) && number.match(macro.name.sliced(name.size())).hasMatch());
+}
+
+QList<QStringList> asLists(const QList<CustomText> &texts)
+{
+    QList<QStringList> lists;
+    for (const CustomText &text : texts)
+        lists.append({text.id, text.text});
+    return lists;
+}
+
 } // namespace
 
 namespace shortcuts_file {
 
 const QString shortcutsPart = QStringLiteral("Shortcuts");
 const QString customTextsPart = QStringLiteral("Custom texts");
+const QString macrosPart = QStringLiteral("Macros");
 
 QJsonObject parts(const KeyboardCommands &commands)
 {
     QJsonObject shortcuts;
     for (const CShortcutProgram::Action &action : commands.actions()) {
-        if (!KeyboardCommands::isCustomText(action.id) && commands.keys(action.id) != commands.defaultKeys(action.id))
+        if (!KeyboardCommands::isCustomText(action.id) && !KeyboardCommands::isMacro(action.id) && commands.keys(action.id) != commands.defaultKeys(action.id))
             shortcuts.insert(action.id, keysOf(commands, action.id));
     }
     QJsonArray texts;
-    for (const QVariant &each : commands.ownActions().toList()) {
-        const QStringList text = each.toStringList();
-        texts.append(QJsonObject{{keysField, keysOf(commands, KeyboardCommands::customTextCommand(text.value(0)))}, {textField, text.value(1)}});
+    const QList<CustomText> &customTexts = commands.customTexts()->all();
+    for (const CustomText &text : customTexts)
+        texts.append(QJsonObject{{keysField, keysOf(commands, KeyboardCommands::customTextCommand(text.id))}, {textField, text.text}});
+    QJsonArray macros;
+    for (const Macro &macro : commands.macros()->all()) {
+        QJsonArray steps;
+        for (const MacroStep &step : macro.steps)
+            steps.append(written(step, customTexts));
+        QJsonObject object{{nameField, macro.name}, {keysField, keysOf(commands, KeyboardCommands::macroCommand(macro.id))}, {stepsField, steps}};
+        if (!macro.submenu.isEmpty())
+            object.insert(submenuField, macro.submenu);
+        macros.append(object);
     }
-    return {{customTextsPart, texts}, {shortcutsPart, shortcuts}};
+    return {{customTextsPart, texts}, {macrosPart, macros}, {shortcutsPart, shortcuts}};
 }
 
 Content read(const QJsonObject &parts)
@@ -98,7 +167,7 @@ Content read(const QJsonObject &parts)
     Content content;
     const QJsonObject shortcuts = parts.value(shortcutsPart).toObject();
     for (auto each = shortcuts.begin(); each != shortcuts.end(); ++each) {
-        if (const std::optional<QString> keys = keysIn(each.value()); keys && !KeyboardCommands::isCustomText(each.key()))
+        if (const std::optional<QString> keys = keysIn(each.value()); keys && !KeyboardCommands::isCustomText(each.key()) && !KeyboardCommands::isMacro(each.key()))
             content.commands.append({each.key(), *keys});
         else
             ++content.skipped;
@@ -108,6 +177,21 @@ Content read(const QJsonObject &parts)
         const QString text = each.toObject().value(textField).toString();
         if (const std::optional<QString> keys = keysIn(each.toObject().value(keysField)); keys && !text.isEmpty())
             content.texts.append({text, *keys});
+        else
+            ++content.skipped;
+    }
+    for (const QJsonValue &each : parts.value(macrosPart).toArray()) {
+        const QJsonObject object = each.toObject();
+        Macro macro{{}, object.value(nameField).toString().trimmed(), object.value(submenuField).toString(), {}};
+        for (const QJsonValue &one : object.value(stepsField).toArray()) {
+            if (const std::optional<MacroStep> step = stepIn(one.toObject()))
+                macro.steps.append(*step);
+            else
+                ++content.skipped;
+        }
+        const std::optional<QString> keys = object.contains(keysField) ? keysIn(object.value(keysField)) : QString();
+        if (keys && !macro.name.isEmpty() && !macro.steps.isEmpty())
+            content.macros.append({macro, *keys});
         else
             ++content.skipped;
     }
@@ -142,15 +226,13 @@ CImportedSettings values(const Content &content, const KeyboardCommands &command
     CShortcutProgram::Keys base = merged_keys::inUse(commands);
     QList<std::pair<QString, QString>> given = content.commands;
     // The custom texts in use: the name and the text. With Clear those of the file are all there are.
-    QList<QStringList> texts;
-    for (const QVariant &each : commands.ownActions().toList())
-        texts.append(each.toStringList());
+    QList<QStringList> texts = asLists(commands.customTexts()->all());
     if (content.hasTexts) {
         // The file has no names for the texts: one that is here already, or is one of the first three, stays that one.
         QList<QStringList> known = texts;
-        for (const QVariant &each : commands.defaultOwnActions().toList()) {
-            if (!known.contains(each.toStringList()))
-                known.append(each.toStringList());
+        for (const QStringList &each : asLists(commands.customTexts()->withDefaults())) {
+            if (!known.contains(each))
+                known.append(each);
         }
         if (choices.clears) {
             for (const QStringList &each : std::as_const(texts))
@@ -171,6 +253,30 @@ CImportedSettings values(const Content &content, const KeyboardCommands &command
     }
     CImportedSettings imported;
     imported.skipped = content.skipped;
+    QList<Macro> macros = commands.macros()->all();
+    if (choices.clears) {
+        for (const Macro &each : std::as_const(macros))
+            base[KeyboardCommands::macroCommand(each.id)].clear();
+    }
+    for (const Content::ImportedMacro &each : content.macros) {
+        Macro macro = each.macro;
+        imported.skipped += findTexts(macro.steps, texts);
+        if (macro.steps.isEmpty())
+            continue;
+        const auto same = std::find_if(macros.cbegin(), macros.cend(), [&macro](const Macro &one) { return isNamed(one, macro.name) && one.steps == macro.steps; });
+        const bool isHere = same != macros.cend();
+        if (isHere) {
+            macro = *same;
+        } else {
+            macro.id = Macros::newId();
+            macro.name = Macros::freeName(macro.name, macros);
+            macros.append(macro);
+        }
+        const QString command = KeyboardCommands::macroCommand(macro.id);
+        names.insert(command, QCoreApplication::translate("chrono_text::KeyboardCommands", "Macro") + QStringLiteral(" \u203a ") + macro.name);
+        if (isHere || !each.keys.isEmpty())
+            given.append({command, each.keys});
+    }
     std::vector<merged_keys::Change> changes;
     for (const auto &[id, keys] : std::as_const(given)) {
         if (!names.contains(id)) {
@@ -192,6 +298,10 @@ CImportedSettings values(const Content &content, const KeyboardCommands &command
         imported.values.insert(group + QStringLiteral("/text"), texts[place].value(1));
     }
     imported.values.insert(textsGroup + QStringLiteral("size"), static_cast<int>(texts.size()));
+    CPassingSettings kept;
+    Macros::write(kept.settings(), macros);
+    for (const QString &key : kept.settings().allKeys())
+        imported.values.insert(key, kept.settings().value(key));
     return imported;
 }
 

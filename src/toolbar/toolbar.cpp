@@ -31,9 +31,10 @@
 #include <QMenu>
 
 // --- Version ------------------------------------------------------------
-// toolbar.cpp 0.2.91
+// toolbar.cpp 0.2.106
 
 // --- Version history ----------------------------------------------------
+// v0.2.106: The buttons of the macros
 // v0.2.91: Print
 // v0.2.87: Initial release
 
@@ -81,11 +82,11 @@ const std::vector<Definition> &definitions()
         {"function-list", Command::FunctionList},
         {"folder-as-workspace", Command::FolderAsWorkspace},
         {"monitoring", Command::Monitoring, nullptr, true},
-        {"start-recording", Command::None, QT_TRANSLATE_NOOP("Toolbar", "Start Recording"), true},
-        {"stop-recording", Command::None, QT_TRANSLATE_NOOP("Toolbar", "Stop Recording")},
-        {"playback", Command::None, QT_TRANSLATE_NOOP("Toolbar", "Playback")},
+        {"start-recording", Command::StartRecording, QT_TRANSLATE_NOOP("Toolbar", "Start Recording"), true},
+        {"stop-recording", Command::StopRecording, QT_TRANSLATE_NOOP("Toolbar", "Stop Recording")},
+        {"playback", Command::PlayMacro, QT_TRANSLATE_NOOP("Toolbar", "Playback")},
         {"playback-multiple", Command::None, QT_TRANSLATE_NOOP("Toolbar", "Run a Macro Multiple Times")},
-        {"save-macro", Command::None, QT_TRANSLATE_NOOP("Toolbar", "Save Current Recorded Macro")},
+        {"save-macro", Command::SaveMacro, QT_TRANSLATE_NOOP("Toolbar", "Save Current Recorded Macro")},
     };
     return all;
 }

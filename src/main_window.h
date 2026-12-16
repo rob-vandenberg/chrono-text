@@ -19,6 +19,8 @@ class ScintillaEditBase;
 
 namespace chrono_text {
 class KeyboardCommands;
+class MacroCommands;
+class Macros;
 class DocumentTabs;
 class FileCommands;
 class FileViewCommands;
@@ -63,9 +65,10 @@ class DocumentCommands;
 }
 
 // --- Version ------------------------------------------------------------
-// main_window.h 0.2.103
+// main_window.h 0.2.106
 
 // --- Version history ----------------------------------------------------
+// v0.2.106: The menu Macro
 // v0.2.103: The status bar says that a second key is waited for
 // v0.2.99: Hides itself before it goes
 // v0.2.97: Import... and Export... in the menu File
@@ -260,6 +263,8 @@ private:
     chrono_text::MarkCommands *m_marks = nullptr;
     chrono_text::CustomTexts *m_customTexts = nullptr;
     chrono_text::CustomTextInserter *m_textInserter = nullptr;
+    chrono_text::Macros *m_macros = nullptr;
+    chrono_text::MacroCommands *m_macroCommands = nullptr;
     chrono_text::DocumentCommands *m_documentCommands = nullptr;
     chrono_text::ViewCommands *m_view = nullptr;
     chrono_text::FileViewCommands *m_fileView = nullptr;

@@ -17,6 +17,7 @@
 
 #pragma once
 
+#include "macros/macros.h"
 #include "shared/localization/c_localization.h"
 #include "shared/sections_window/c_key_pairs.h"
 #include "shared/sections_window/c_section_keys.h"
@@ -32,11 +33,13 @@ class QAction;
 class QMenu;
 class QMenuBar;
 class QSettings;
+class ScintillaEditBase;
 
 // --- Version ------------------------------------------------------------
-// keyboard_commands.h 0.2.105
+// keyboard_commands.h 0.2.106
 
 // --- Version history ----------------------------------------------------
+// v0.2.106: The macros; says which command was used
 // v0.2.105: Reads keys from a text
 // v0.2.103: Shortcuts of two keys in a row
 // v0.2.97: Says how keys and custom texts are named in settings; its messages have the name of the window
@@ -63,8 +66,13 @@ class KeyboardCommands : public QObject, public CShortcutProgram
     Q_OBJECT
 
 public:
+    // The macros, whose keys stand on no page, and the command of the menu Macro that no menu has.
+    struct MacroActions {
+        Macros *macros = nullptr;
+        QAction *startOrStop = nullptr;
+    };
     // The custom texts are commands too, in the sub-section Custom.
-    KeyboardCommands(QMenuBar *menuBar, const QList<QAction *> &scaleActions, CustomTexts *texts, QSettings *settings);
+    KeyboardCommands(QMenuBar *menuBar, const QList<QAction *> &scaleActions, CustomTexts *texts, const MacroActions &macros, QSettings *settings);
 
     QList<Action> actions() const override;
     QList<QKeySequence> keys(const QString &id) const override;
@@ -85,6 +93,8 @@ public:
     // The command of a custom text, and whether a command is one.
     static QString customTextCommand(const QString &textId);
     static bool isCustomText(const QString &id);
+    static QString macroCommand(const QString &macroId);
+    static bool isMacro(const QString &id);
     bool isSameKey(const QKeySequence &a, const QKeySequence &b) const override;
     bool mayShareKey(const QString &a, const QString &b) const override;
 
@@ -114,9 +124,20 @@ public:
     // Whether a command of the main window has the key, also as the first of two.
     bool isUsedInMainWindow(const QKeySequence &key) const;
 
+    const CustomTexts *customTexts() const { return m_texts; }
+    Macros *macros() const { return m_macros; }
+    // Puts a new macro in use with these keys, of which another command may have lost one, and keeps them. Nothing else is kept with it: what is
+    // changed in the window Keyboard Shortcuts waits there for its own buttons.
+    void addMacro(const Macro &macro, const Keys &keys);
+    // Runs a command as its menu item or its key does; nothing when it is gray or not there.
+    void run(const QString &id, ScintillaEditBase *textArea);
+    QAction *action(const QString &id) const;
+
 signals:
     // Other keys are in use.
     void keysChanged();
+    // A command of a menu, a custom text or a macro has done its work.
+    void used(const QString &id);
 
 private:
     struct Entry {
@@ -139,6 +160,11 @@ private:
     void collect(QMenu *menu, QList<QMenu *> menus, const QString &path);
     void add(Entry entry);
     void takeTexts();
+    void takeMacros();
+    CShortcutProgram::Keys allKeys() const;
+    void addTexts();
+    void addMacros();
+    void tellUsed();
     void sortEntries();
     bool isReserved(const Entry &entry, const QKeySequence &key) const;
     void takeKeys(const QSettings &settings);
@@ -147,6 +173,8 @@ private:
 
     QMenuBar *m_menuBar;
     CustomTexts *m_texts;
+    Macros *m_macros;
+    QList<Macro> m_keptMacros;  // as the settings have them: an import counts at Apply or OK
     QSettings *m_settings;
     CLocalization m_localization;
     CKeyPairs *m_pairs;

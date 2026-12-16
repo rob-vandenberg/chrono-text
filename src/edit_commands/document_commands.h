@@ -27,13 +27,15 @@
 
 #include <functional>
 #include <map>
+#include <optional>
 
 class QAction;
 
 // --- Version ------------------------------------------------------------
-// document_commands.h 0.2.79
+// document_commands.h 0.2.106
 
 // --- Version history ----------------------------------------------------
+// v0.2.106: Redact Selection in a macro
 // v0.2.79: The folder of a file is for Auto-Completion too
 // v0.2.78: The Character Panel and the Clipboard History
 // v0.2.77: Several selections, automatic indent, and selecting between two characters
@@ -65,6 +67,9 @@ public:
 
     // False for a command of another part of the program.
     bool run(Command command);
+    // Whether Redact Selection puts dots now: Shift is held. A macro says it itself, whatever the keyboard says.
+    bool redactsWithDots() const;
+    void setShift(std::optional<bool> hasShift) { m_hasShift = hasShift; }
     // At each caret, with the line endings of the tab.
     void insertText(const QByteArray &text) { insertSource(text); }
     // As it is: a line feed stays one.
@@ -94,6 +99,7 @@ private:
     std::function<void(const QString &)> m_showMessage;
     MultiSelect m_multiSelect;
     QAction *m_redact;
+    std::optional<bool> m_hasShift;
     ReadOnlyCommands *m_readOnly;
     CLocalization m_localization;
     Desktop m_desktop;

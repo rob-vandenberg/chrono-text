@@ -31,9 +31,10 @@ struct NotificationData;
 }
 
 // --- Version ------------------------------------------------------------
-// pair_closer.h 0.2.79
+// pair_closer.h 0.2.106
 
 // --- Version history ----------------------------------------------------
+// v0.2.106: Forgets what it closed
 // v0.2.79: Initial release
 
 namespace chrono_text {
@@ -48,6 +49,8 @@ public:
     static PairCloser *of(ScintillaEditBase *area);
 
     void set(const CompletionRules &rules);
+    // What it closed before is text like any other.
+    void forget() { m_pairs.clear(); }
 
 protected:
     bool eventFilter(QObject *watched, QEvent *event) override;

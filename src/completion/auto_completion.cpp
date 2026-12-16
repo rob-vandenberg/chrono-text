@@ -38,9 +38,10 @@
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// auto_completion.cpp 0.2.99
+// auto_completion.cpp 0.2.106
 
 // --- Version history ----------------------------------------------------
+// v0.2.106: Rests while a macro is recorded or played
 // v0.2.99: The colors of the theme
 // v0.2.92: Not in a large file
 // v0.2.83: Documents with two text areas
@@ -107,7 +108,7 @@ void AutoCompletion::followTheme(TextStyler *styler)
 void AutoCompletion::add(Document *document)
 {
     ScintillaEditBase *added = document->textArea();
-    PairCloser::of(added)->set(m_rules);
+    giveRules(added);
     added->installEventFilter(this);  // last, so the list gets its keys first
     connect(added, &ScintillaEditBase::charAdded, this, [this, added](int character) {
         if (added != area())
@@ -126,7 +127,29 @@ void AutoCompletion::setRules(const CompletionRules &rules)
     close();
     for (const Document *document : m_tabs->documents()) {
         for (ScintillaEditBase *textArea : document->textAreas())
-            PairCloser::of(textArea)->set(m_rules);
+            giveRules(textArea);
+    }
+}
+
+void AutoCompletion::giveRules(ScintillaEditBase *textArea) const
+{
+    PairCloser *closer = PairCloser::of(textArea);
+    closer->set(m_isPaused ? CompletionRules() : m_rules);
+    if (m_isPaused)
+        closer->forget();
+}
+
+void AutoCompletion::setPaused(bool isPaused)
+{
+    if (isPaused == m_isPaused)
+        return;
+    m_isPaused = isPaused;
+    m_later.stop();
+    m_typed = 0;
+    close();
+    for (const Document *document : m_tabs->documents()) {
+        for (ScintillaEditBase *textArea : document->textAreas())
+            giveRules(textArea);
     }
 }
 
@@ -161,7 +184,7 @@ void AutoCompletion::notice(ScintillaEditBase *text, const Scintilla::Notificati
 
 void AutoCompletion::schedule()
 {
-    if (!m_later.isActive())
+    if (!m_later.isActive() && !m_isPaused)
         m_later.start();
 }
 
@@ -321,7 +344,7 @@ bool AutoCompletion::run(Command command)
         return false;
     }
     refresh();
-    if (!mayAct())
+    if (!mayAct() || m_isPaused)
         return true;
     area()->setFocus();
     if (command == Command::ParametersHint) {

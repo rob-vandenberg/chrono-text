@@ -21,6 +21,8 @@
 #include "custom_texts/custom_texts.h"
 #include "text_area_keys.h"
 
+#include <Scintilla.h>
+
 #include <QAction>
 #include <QCoreApplication>
 #include <QMenu>
@@ -35,9 +37,10 @@
 #include <tuple>
 
 // --- Version ------------------------------------------------------------
-// keyboard_commands.cpp 0.2.105
+// keyboard_commands.cpp 0.2.106
 
 // --- Version history ----------------------------------------------------
+// v0.2.106: The macros; says which command was used; runs a command
 // v0.2.105: Reads keys from a text
 // v0.2.103: Shortcuts of two keys in a row
 // v0.2.97: Says how keys and custom texts are named in settings; its messages have the name of the window
@@ -67,10 +70,12 @@ QString plain(QString text)
 // The menus with a sub-section of their own, by their untranslated names; then come the other sub-sections.
 const QStringList menuPlaces{QStringLiteral("File"), QStringLiteral("Edit"), QStringLiteral("Search"),
                              QStringLiteral("View"), QStringLiteral("Encoding"), QStringLiteral("Language")};
-enum OtherPlace { TextAreaPlace = 6, SettingsPlace, RemainingPlace, CustomPlace };
+enum OtherPlace { TextAreaPlace = 6, SettingsPlace, RemainingPlace, CustomPlace, MacroPlace };
 
 const QString settingsMenuName = QStringLiteral("Settings");
 const QString customGroup = QStringLiteral("Custom text/");
+const QString macroGroup = QStringLiteral("Macro/Saved/");
+const QString textAreaGroup = QStringLiteral("Text area/");
 const QString scalingGroup = QStringLiteral("UI scaling/");
 const QString largerScale = QStringLiteral("Larger");
 const QString smallerScale = QStringLiteral("Smaller");
@@ -129,16 +134,28 @@ void markWorking(QAction *action, const QString &source)
         action->setData(source);
 }
 
-KeyboardCommands::KeyboardCommands(QMenuBar *menuBar, const QList<QAction *> &scaleActions, CustomTexts *texts, QSettings *settings)
+KeyboardCommands::KeyboardCommands(QMenuBar *menuBar, const QList<QAction *> &scaleActions, CustomTexts *texts, const MacroActions &macros, QSettings *settings)
     : QObject(menuBar)
     , m_menuBar(menuBar)
     , m_texts(texts)
+    , m_macros(macros.macros)
+    , m_keptMacros(macros.macros == nullptr ? QList<Macro>() : macros.macros->all())
     , m_settings(settings)
     , m_pairs(new CKeyPairs(menuBar->window(), CKeyPairs::First::Field))
 {
     for (const QAction *top : menuBar->actions()) {
-        if (top->menu() != nullptr)
-            collect(top->menu(), {top->menu()}, plain(top->data().toString()));
+        if (top->menu() == nullptr)
+            continue;
+        const QString name = plain(top->data().toString());
+        collect(top->menu(), {top->menu()}, name);
+        if (macros.startOrStop != nullptr && name == QLatin1String("Macro")) {
+            Entry entry;
+            entry.id = name + QLatin1Char('/') + macros.startOrStop->data().toString();
+            entry.action = macros.startOrStop;
+            entry.menus = {top->menu()};
+            entry.place = RemainingPlace;
+            add(entry);
+        }
     }
     for (QAction *action : scaleActions) {
         Entry entry;
@@ -165,26 +182,22 @@ KeyboardCommands::KeyboardCommands(QMenuBar *menuBar, const QList<QAction *> &sc
     }
     for (const text_area_keys::Command &command : text_area_keys::commands()) {
         Entry entry;
-        entry.id = QStringLiteral("Text area/") + QLatin1String(command.id);
+        entry.id = textAreaGroup + QLatin1String(command.id);
         entry.message = command.message;
         entry.name = command.name;
         entry.defaults = fromText(QLatin1String(command.defaultKeys));
         entry.place = TextAreaPlace;
         add(entry);
     }
-    for (const CustomText &text : m_texts->all()) {
-        Entry entry;
-        entry.id = customGroup + text.id;
-        entry.action = m_texts->action(text.id);
-        entry.defaults = CustomTexts::defaultKeys(text.id);
-        entry.place = CustomPlace;
-        add(entry);
-    }
+    addTexts();
+    addMacros();
     sortEntries();
     if (m_settings != nullptr)
         takeKeys(*m_settings);
     apply();
     connect(m_texts, &CustomTexts::changed, this, &KeyboardCommands::takeTexts);
+    if (m_macros != nullptr)
+        connect(m_macros, &Macros::changed, this, &KeyboardCommands::takeMacros);
 }
 
 void KeyboardCommands::sortEntries()
@@ -195,15 +208,16 @@ void KeyboardCommands::sortEntries()
         m_byId.insert(m_entries[index].id, index);
 }
 
-void KeyboardCommands::takeTexts()
+CShortcutProgram::Keys KeyboardCommands::allKeys() const
 {
-    const Keys before = [this] {
-        Keys keys;
-        for (const Entry &entry : m_entries)
-            keys.insert(entry.id, entry.keys);
-        return keys;
-    }();
-    std::erase_if(m_entries, [](const Entry &entry) { return entry.place == CustomPlace; });
+    Keys keys;
+    for (const Entry &entry : m_entries)
+        keys.insert(entry.id, entry.keys);
+    return keys;
+}
+
+void KeyboardCommands::addTexts()
+{
     for (const CustomText &text : m_texts->all()) {
         Entry entry;
         entry.id = customGroup + text.id;
@@ -211,8 +225,44 @@ void KeyboardCommands::takeTexts()
         entry.defaults = CustomTexts::defaultKeys(text.id);
         entry.place = CustomPlace;
         add(entry);
-        // A new one gets its keys later, when it is sure that no other command has them.
-        m_entries.back().keys = before.value(entry.id);
+    }
+}
+
+void KeyboardCommands::addMacros()
+{
+    if (m_macros == nullptr)
+        return;
+    for (const Macro &macro : m_macros->all()) {
+        Entry entry;
+        entry.id = macroCommand(macro.id);
+        entry.action = m_macros->action(macro.id);
+        entry.place = MacroPlace;
+        add(entry);
+    }
+}
+
+// A new text or macro gets its keys later, when it is sure that no other command has them.
+void KeyboardCommands::takeTexts()
+{
+    const Keys before = allKeys();
+    std::erase_if(m_entries, [](const Entry &entry) { return entry.place == CustomPlace; });
+    addTexts();
+    for (Entry &entry : m_entries) {
+        if (entry.place == CustomPlace)
+            entry.keys = before.value(entry.id);
+    }
+    sortEntries();
+    apply();
+}
+
+void KeyboardCommands::takeMacros()
+{
+    const Keys before = allKeys();
+    std::erase_if(m_entries, [](const Entry &entry) { return entry.place == MacroPlace; });
+    addMacros();
+    for (Entry &entry : m_entries) {
+        if (entry.place == MacroPlace)
+            entry.keys = before.value(entry.id);
     }
     sortEntries();
     apply();
@@ -229,6 +279,11 @@ QList<CShortcutProgram::Action> KeyboardCommands::actions() const
         if (entry.place == CustomPlace) {
             const QString name = CustomTexts::name(m_texts->text(entry.id.sliced(customGroup.size())));
             all.append({entry.id, tr("Custom"), name, tr("Custom")});
+            continue;
+        }
+        if (entry.place == MacroPlace) {
+            const Macro *macro = m_macros->find(entry.id.sliced(macroGroup.size()));
+            all.append({entry.id, tr("Macro"), macro == nullptr ? QString() : macro->name, tr("Macro"), true});
             continue;
         }
         if (entry.menus.isEmpty()) {
@@ -262,8 +317,8 @@ QList<QKeySequence> KeyboardCommands::defaultKeys(const QString &id) const
     const Entry *entry = find(id);
     if (entry == nullptr)
         return {};
-    // The keys of a text the user made are his own: Restore Defaults leaves them.
-    return entry->place == CustomPlace && entry->defaults.isEmpty() ? entry->keys : entry->defaults;
+    // The keys of a text or a macro the user made are his own: Restore Defaults leaves them.
+    return (entry->place == CustomPlace || entry->place == MacroPlace) && entry->defaults.isEmpty() ? entry->keys : entry->defaults;
 }
 
 void KeyboardCommands::setKeys(const Keys &keys)
@@ -280,6 +335,10 @@ void KeyboardCommands::saveKeys()
     if (m_settings == nullptr)
         return;
     m_texts->save(*m_settings);
+    if (m_macros != nullptr) {
+        m_keptMacros = m_macros->all();
+        Macros::write(*m_settings, m_keptMacros);
+    }
     m_settings->remove(settingsGroup.chopped(1));
     // Only what differs from the default, so a default that changes later reaches everyone who left it.
     for (const Entry &entry : m_entries) {
@@ -352,6 +411,9 @@ void KeyboardCommands::removeOwn(const QString &id)
 
 namespace {
 
+const QString textsPart = QStringLiteral("texts");
+const QString newMacrosPart = QStringLiteral("hasNewMacros");
+
 QVariant packed(const QList<CustomText> &texts)
 {
     QVariantList all;
@@ -391,6 +453,16 @@ bool KeyboardCommands::isCustomText(const QString &id)
     return id.startsWith(customGroup);
 }
 
+QString KeyboardCommands::macroCommand(const QString &macroId)
+{
+    return macroGroup + macroId;
+}
+
+bool KeyboardCommands::isMacro(const QString &id)
+{
+    return id.startsWith(macroGroup);
+}
+
 QString KeyboardCommands::messageTitle() const
 {
     return tr("Keyboard Shortcuts");
@@ -398,13 +470,16 @@ QString KeyboardCommands::messageTitle() const
 
 QVariant KeyboardCommands::ownActions() const
 {
-    return packed(m_texts->all());
+    return QVariantMap{{textsPart, packed(m_texts->all())}, {newMacrosPart, m_macros != nullptr && m_macros->all() != m_keptMacros}};
 }
 
 void KeyboardCommands::setOwnActions(const QVariant &actions)
 {
     QList<CustomText> texts;
-    for (const QVariant &each : actions.toList()) {
+    const QVariantMap parts = actions.toMap();
+    if (m_macros != nullptr && parts.contains(newMacrosPart))
+        m_macros->setAll(m_keptMacros);  // those of an import that the user cancels
+    for (const QVariant &each : parts.value(textsPart).toList()) {
         const QStringList text = each.toStringList();
         texts.append({text.value(0), text.value(1)});
     }
@@ -413,7 +488,7 @@ void KeyboardCommands::setOwnActions(const QVariant &actions)
 
 QVariant KeyboardCommands::defaultOwnActions() const
 {
-    return packed(m_texts->withDefaults());
+    return QVariantMap{{textsPart, packed(m_texts->withDefaults())}};
 }
 
 CSectionKeys::Keys KeyboardCommands::settingsWindowKeys() const
@@ -471,6 +546,8 @@ void KeyboardCommands::collect(QMenu *menu, QList<QMenu *> menus, const QString 
 
 void KeyboardCommands::add(Entry entry)
 {
+    if (entry.action != nullptr)
+        connect(entry.action, &QAction::triggered, this, &KeyboardCommands::tellUsed, Qt::UniqueConnection);
     entry.defaults.removeIf([](const QKeySequence &key) { return key.isEmpty(); });
     entry.keys = entry.defaults;
     m_entries.push_back(std::move(entry));
@@ -479,6 +556,8 @@ void KeyboardCommands::add(Entry entry)
 void KeyboardCommands::write(QSettings &settings) const
 {
     m_texts->save(settings);
+    if (m_macros != nullptr)
+        Macros::write(settings, m_macros->all());
     // Of every command, so that an import gives the same keys in a version with other defaults.
     for (const Entry &entry : m_entries)
         settings.setValue(settingsKey(entry.id), keysText(entry.keys));
@@ -487,6 +566,8 @@ void KeyboardCommands::write(QSettings &settings) const
 void KeyboardCommands::load(const QSettings &settings)
 {
     m_texts->setAll(CustomTexts::kept(&settings));
+    if (m_macros != nullptr)
+        m_macros->setAll(Macros::kept(&settings));
     for (Entry &entry : m_entries)
         entry.keys = entry.defaults;
     takeKeys(settings);
@@ -569,19 +650,60 @@ void KeyboardCommands::apply()
     emit keysChanged();
 }
 
+void KeyboardCommands::tellUsed()
+{
+    const auto found = std::find_if(m_entries.cbegin(), m_entries.cend(), [this](const Entry &entry) { return entry.action != nullptr && entry.action == sender(); });
+    if (found != m_entries.cend())
+        emit used(QString(found->id));  // the commands can change while it is told
+}
+
+void KeyboardCommands::addMacro(const Macro &macro, const Keys &keys)
+{
+    m_macros->setAll(m_macros->all() + QList<Macro>{macro});
+    setKeys(keys);
+    m_keptMacros.append(macro);
+    if (m_settings == nullptr)
+        return;
+    Macros::write(*m_settings, m_keptMacros);
+    for (auto each = keys.cbegin(); each != keys.cend(); ++each)
+        m_settings->setValue(settingsKey(each.key()), keysText(each.value()));
+}
+
+QAction *KeyboardCommands::action(const QString &id) const
+{
+    const auto found = m_byId.constFind(id);
+    return found == m_byId.cend() ? nullptr : m_entries[found.value()].action;
+}
+
+void KeyboardCommands::run(const QString &id, ScintillaEditBase *textArea)
+{
+    if (id == textAreaGroup + QLatin1String(text_area_keys::cancelId)) {
+        m_pairs->letThrough([textArea] { text_area_keys::runIn(textArea, SCI_CANCEL); });
+        return;
+    }
+    const auto found = m_byId.constFind(id);
+    if (found == m_byId.cend())
+        return;
+    const Entry &entry = m_entries[found.value()];
+    if (entry.action != nullptr)
+        entry.action->trigger();  // does nothing when it is gray
+    else if (entry.message != 0)
+        m_pairs->letThrough([textArea, message = entry.message] { text_area_keys::runIn(textArea, message); });
+}
+
 const KeyboardCommands::Entry *KeyboardCommands::find(const QString &id) const
 {
     const auto found = m_byId.constFind(id);
     if (found != m_byId.cend())
         return &m_entries[found.value()];
-    // A text that is still being made already follows the rules of the others.
+    // A text or a macro that is still being made already follows the rules of the others.
     static const Entry newText = [] {
         Entry entry;
         entry.id = customGroup;
         entry.place = CustomPlace;
         return entry;
     }();
-    return id.startsWith(customGroup) ? &newText : nullptr;
+    return isCustomText(id) || isMacro(id) ? &newText : nullptr;
 }
 
 } // namespace chrono_text

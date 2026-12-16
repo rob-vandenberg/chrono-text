@@ -34,9 +34,10 @@ struct NotificationData;
 }
 
 // --- Version ------------------------------------------------------------
-// auto_completion.h 0.2.99
+// auto_completion.h 0.2.106
 
 // --- Version history ----------------------------------------------------
+// v0.2.106: Rests while a macro is recorded or played
 // v0.2.99: The colors of the theme
 // v0.2.79: Initial release
 
@@ -62,6 +63,8 @@ public:
     void followTheme(TextStyler *styler);
     const CompletionRules &rules() const { return m_rules; }
     void setRules(const CompletionRules &rules);
+    // No list, no box, and nothing closes by itself.
+    void setPaused(bool isPaused);
     // False for a command of another part of the program.
     bool run(Command command);
 
@@ -72,6 +75,7 @@ protected:
     bool eventFilter(QObject *watched, QEvent *event) override;
 
 private:
+    void giveRules(ScintillaEditBase *textArea) const;
     enum class Asked { Nothing, Typing, Functions, Words, Paths };
 
     void add(Document *document);
@@ -99,6 +103,7 @@ private:
 
     DocumentTabs *m_tabs;
     CompletionRules m_rules;
+    bool m_isPaused = false;
     std::function<QString(const Document &)> m_folderOf;
     QWidget *m_window;
     CompletionList *m_list;

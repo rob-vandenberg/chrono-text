@@ -1,10 +1,11 @@
 cmake_minimum_required(VERSION 3.16)
-project(chrono-text VERSION 0.2.105 LANGUAGES CXX)
+project(chrono-text VERSION 0.2.106 LANGUAGES CXX)
 
 # --- Version ------------------------------------------------------------
-# CMakeLists.txt 0.2.105
+# CMakeLists.txt 0.2.106
 
 # --- Version history ----------------------------------------------------
+# v0.2.106: Macros, test_macros
 # v0.2.105: The choices of an import of shortcuts
 # v0.2.104: The shortcuts of another editor, test_vs_code_shortcuts
 # v0.2.103: Shortcuts of two keys in a row, test_key_pairs and test_theme_editor_parts
@@ -296,6 +297,16 @@ add_library(chrono_text_core STATIC
     src/shared/sections_window/pages/c_keyboard_shortcuts_section.cpp
     src/keyboard_commands.cpp
     src/custom_texts/custom_text_dialog.cpp
+    src/custom_texts/key_rows.cpp
+    src/macros/macro_commands.cpp
+    src/macros/macro_player.cpp
+    src/macros/macro_recorder.cpp
+    src/macros/macro_step.cpp
+    src/macros/macros.cpp
+    src/macros/recordable_commands.cpp
+    src/macros/save_macro_window.cpp
+    src/macros/text_places.cpp
+    src/documents/recording_sign.cpp
     src/custom_texts/custom_text_inserter.cpp
     src/custom_texts/custom_text_list.cpp
     src/custom_texts/custom_texts.cpp
@@ -427,6 +438,7 @@ add_library(chrono_text_core STATIC
     src/documents/save_dialog.cpp
     src/documents/language_settings.cpp
     src/menus/settings_menu.cpp
+    src/menus/macro_menu.cpp
     src/menus/language_menu.cpp
     src/menus/file_menu.cpp
     src/menus/edit_menu.cpp
@@ -627,6 +639,12 @@ target_compile_options(test_key_pairs PRIVATE -Wall -Wextra -Wpedantic)
 target_link_libraries(test_key_pairs PRIVATE chrono_text_core Qt6::Test)
 add_test(NAME test_key_pairs COMMAND test_key_pairs)
 set_tests_properties(test_key_pairs PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+
+add_executable(test_macros tests/test_macros.cpp)
+target_compile_options(test_macros PRIVATE -Wall -Wextra -Wpedantic)
+target_link_libraries(test_macros PRIVATE chrono_text_core Qt6::Test)
+add_test(NAME test_macros COMMAND test_macros)
+set_tests_properties(test_macros PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
 
 add_executable(test_settings_appearance tests/test_settings_appearance.cpp)
 target_compile_options(test_settings_appearance PRIVATE -Wall -Wextra -Wpedantic)

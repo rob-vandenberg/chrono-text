@@ -3,9 +3,10 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// menu_table.h 0.2.97
+// menu_table.h 0.2.106
 
 // --- Version history ----------------------------------------------------
+// v0.2.106: The menu Macro
 // v0.2.97: Import... and Export... in the menu File
 // v0.2.96: Keyboard Shortcuts...
 // v0.2.94: Mark
@@ -322,6 +323,10 @@ enum class Command {
     SynchronizeVertical,
     SynchronizeHorizontal,
     SynchronizeZoom,
+    StartRecording,
+    StopRecording,
+    PlayMacro,
+    SaveMacro,
 };
 
 // The text of a separator line.

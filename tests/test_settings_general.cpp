@@ -60,9 +60,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_settings_general.cpp 0.2.102
+// test_settings_general.cpp 0.2.106
 
 // --- Version history ----------------------------------------------------
+// v0.2.106: Delete All Settings names the macros
 // v0.2.102: The search field has the focus after PgUp and PgDn
 // v0.2.96: The shortcuts have a window of their own
 // v0.1.64: Delete All Settings names more of what goes
@@ -499,7 +500,7 @@ void TestSettingsGeneral::aFactoryResetDeletesTheSettingsAndKeepsTheOpenTabs()
     Seen seen;
     answerNextBox(this, "Reset", seen);
     general()->factoryResetButton()->click();
-    QCOMPARE(seen.text, QString("Every setting will be deleted, your keyboard shortcuts, custom texts, own keywords and extensions, and your changes to the themes "
+    QCOMPARE(seen.text, QString("Every setting will be deleted, your keyboard shortcuts, custom texts, macros, own keywords and extensions, and your changes to the themes "
                                 "that come with the program included. Your files, unsaved texts and your own themes are kept. A factory reset cannot be undone."));
     QVERIFY(!m_mainWindow->isVisible());
     QVERIFY(CProgramRestart::isAsked());

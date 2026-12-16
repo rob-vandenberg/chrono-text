@@ -33,9 +33,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// c_keyboard_shortcuts_section.cpp 0.2.103
+// c_keyboard_shortcuts_section.cpp 0.2.106
 
 // --- Version history ----------------------------------------------------
+// v0.2.106: Actions without a page: their keys come back with Cancel too
 // v0.2.103: Shortcuts of two keys in a row: what is in the way of a key
 // v0.2.97: A program names the messages as its window
 // v0.2.96: Its pages can stand in a window of their own
@@ -291,7 +292,7 @@ void CKeyboardShortcutsSection::addPages(CSettingsWindow &window, CShortcutProgr
     std::vector<SubSection> division;
     const QString own = program.ownSubSection().name;
     for (const CShortcutProgram::Action &action : program.actions()) {
-        if (!own.isEmpty() && action.subSection == own)
+        if (action.isHidden || (!own.isEmpty() && action.subSection == own))
             continue;
         if (division.empty() || division.back().name != action.subSection)
             division.push_back({action.subSection, {}});
@@ -437,7 +438,15 @@ bool CKeyboardShortcutsSection::isPage(const QString &id) const
 
 bool CKeyboardShortcutsSection::hasChanges() const
 {
-    return inUse() != m_saved || (m_kind == Kind::Own && m_program.ownActions() != m_savedActions);
+    if (m_kind == Kind::Own && m_program.ownActions() != m_savedActions)
+        return true;
+    const CShortcutProgram::Keys now = inUse();
+    const QList<CShortcutProgram::Action> hidden = hiddenActions();
+    return std::any_of(now.keyBegin(), now.keyEnd(), [&](const QString &id) {
+        // A hidden one that came since then was made and kept elsewhere.
+        const bool isNew = !m_saved.contains(id) && std::any_of(hidden.cbegin(), hidden.cend(), [&id](const CShortcutProgram::Action &each) { return each.id == id; });
+        return !isNew && now.value(id) != m_saved.value(id);
+    });
 }
 
 void CKeyboardShortcutsSection::save()
@@ -617,6 +626,7 @@ void CKeyboardShortcutsSection::changeEvent(QEvent *event)
 QList<CShortcutProgram::Action> CKeyboardShortcutsSection::ownActions() const
 {
     QList<CShortcutProgram::Action> own = m_program.actions();
+    own.removeIf([](const CShortcutProgram::Action &action) { return action.isHidden; });
     if (m_kind == Kind::Own) {
         const QString name = m_program.ownSubSection().name;
         own.removeIf([&name](const CShortcutProgram::Action &action) { return action.subSection != name; });
@@ -631,7 +641,19 @@ CShortcutProgram::Keys CKeyboardShortcutsSection::inUse() const
     CShortcutProgram::Keys keys;
     for (const CShortcutProgram::Action &action : m_actions)
         keys.insert(action.id, m_program.keys(action.id));
+    for (const CShortcutProgram::Action &action : hiddenActions())
+        keys.insert(action.id, m_program.keys(action.id));
     return keys;
+}
+
+// The page that is always there looks after the keys of the hidden actions.
+QList<CShortcutProgram::Action> CKeyboardShortcutsSection::hiddenActions() const
+{
+    if (m_kind == Kind::SubSection)
+        return {};
+    QList<CShortcutProgram::Action> hidden = m_program.actions();
+    hidden.removeIf([](const CShortcutProgram::Action &action) { return !action.isHidden; });
+    return hidden;
 }
 
 void CKeyboardShortcutsSection::use(const CShortcutProgram::Keys &keys)

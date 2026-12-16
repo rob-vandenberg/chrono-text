@@ -62,9 +62,10 @@
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// preferences.cpp 0.2.105
+// preferences.cpp 0.2.106
 
 // --- Version history ----------------------------------------------------
+// v0.2.106: Delete All Settings names the macros
 // v0.2.105: The choices of an import of shortcuts
 // v0.2.104: The ready-made shortcuts of another editor
 // v0.2.103: Shortcuts of two keys in a row
@@ -462,7 +463,7 @@ CGeneralProgram::Values Preferences::read(const QSettings &settings) const
 
 QString Preferences::factoryResetText() const
 {
-    return tr("Every setting will be deleted, your keyboard shortcuts, custom texts, own keywords and extensions, and your changes to the themes that come with the program included. "
+    return tr("Every setting will be deleted, your keyboard shortcuts, custom texts, macros, own keywords and extensions, and your changes to the themes that come with the program included. "
               "Your files, unsaved texts and your own themes are kept. "
               "A factory reset cannot be undone.");
 }

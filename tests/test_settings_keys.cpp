@@ -49,9 +49,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_settings_keys.cpp 0.2.103
+// test_settings_keys.cpp 0.2.106
 
 // --- Version history ----------------------------------------------------
+// v0.2.106: The menu Macro
 // v0.2.103: A reserved key is refused in the window that asks for it
 // v0.2.102: The search field and the list are one
 // v0.2.98: Toolbar and menus stands before Tabs
@@ -276,7 +277,7 @@ void TestSettingsKeys::theSubSectionsStandInTheirOrder()
     QCOMPARE(headings("File"), QStringList());
     QCOMPARE(headings("Text area"), QStringList());
     QCOMPARE(headings("Settings"), QStringList({"Settings menu", "Settings windows"}));
-    QCOMPARE(headings("Other"), QStringList({"Help", "User-interface scaling"}));
+    QCOMPARE(headings("Other"), QStringList({"Macro", "Help", "User-interface scaling"}));
     // A name that changes with the language of the menus.
     m_mainWindow->menuBar()->actions().first()->menu()->setTitle("&Datei");
     QEvent language(QEvent::LanguageChange);

@@ -6,12 +6,14 @@
 #include <map>
 #include <vector>
 
+class QKeyEvent;
 class ScintillaEditBase;
 
 // --- Version ------------------------------------------------------------
-// text_area_keys.h 0.2.103
+// text_area_keys.h 0.2.106
 
 // --- Version history ----------------------------------------------------
+// v0.2.106: Says which command a key runs, and runs a command in a given text area
 // v0.2.103: Shortcuts of two keys in a row
 // v0.0.31: The keys can be changed; Undo, Redo, Delete and Select All have all their keys in the menu
 
@@ -24,6 +26,9 @@ struct Command {
     const char *name;         // translated in the context "TextArea"
     const char *defaultKeys;  // in Qt's portable form, a space between two
 };
+
+// The name of Esc, which stands on no page, as the steps of a macro write it.
+inline constexpr const char *cancelId = "CANCEL";
 
 // The commands with the reference program's default keys (REQUIREMENTS.md, Keys of the text area).
 const std::vector<Command> &commands();
@@ -42,5 +47,10 @@ void follow(ScintillaEditBase *textArea);
 // focus, as if `first` was its only key.
 bool hasFocus();
 void run(int message, QKeyCombination first);
+
+// For the macros. The command that this key runs in the text area; 0: none. Esc is SCI_CANCEL.
+int commandOf(ScintillaEditBase *textArea, const QKeyEvent &press);
+// Does what the command's default key does there, whatever keys are in use.
+void runIn(ScintillaEditBase *textArea, int message);
 
 } // namespace text_area_keys
