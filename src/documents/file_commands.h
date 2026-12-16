@@ -26,6 +26,7 @@
 #include <QString>
 #include <QStringList>
 
+#include <utility>
 #include <vector>
 
 class QSettings;
@@ -34,9 +35,10 @@ class QWidget;
 #include <functional>
 
 // --- Version ------------------------------------------------------------
-// file_commands.h 0.2.83
+// file_commands.h 0.2.84
 
 // --- Version history ----------------------------------------------------
+// v0.2.84: Closes several chosen tabs
 // v0.2.83: Two areas of tabs: a document with two tabs
 // v0.2.76: Comments, inserting, clipboard, On Selection, Paste Special and Read-Only
 // v0.1.57: File types per language; Append extension and its setting are one
@@ -95,6 +97,8 @@ public:
     bool closeAllToLeft();
     bool closeAllToRight();
     bool closeAllUnchanged();
+    // Chosen tabs with their area. A document that keeps a tab in the other area stays open there.
+    bool closeTabs(const std::vector<std::pair<Document *, int>> &tabs);
     // The window got the focus: checks the files that are watched, as checkCurrentOnDisk() does the current one. A file that
     // could not be reached is read as soon as it can be, watched or not.
     void checkWatchedOnDisk();

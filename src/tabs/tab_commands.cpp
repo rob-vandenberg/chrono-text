@@ -36,9 +36,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// tab_commands.cpp 0.2.83
+// tab_commands.cpp 0.2.84
 
 // --- Version history ----------------------------------------------------
+// v0.2.84: Tells that the colors changed
 // v0.2.83: The area of tabs in use
 // v0.2.82: Initial release
 
@@ -82,13 +83,16 @@ TabCommands::TabCommands(const Parts &parts, const std::map<Command, QAction *> 
     }
     connect(m_switcher, &TabSwitcher::started, m_preview, &TabPreview::leave);
     connect(tabs, &DocumentTabs::newRequested, this, [this] { m_parts.files->newFile(); });
-    connect(tabs, &DocumentTabs::menuAsked, this, [this](const QPoint &place) {
-        openTabMenu({.window = m_parts.window, .document = m_parts.tabs->current(), .actions = m_actions, .place = place});
-    });
+    connect(tabs, &DocumentTabs::menuAsked, this, [this](const QPoint &place) { openMenu(place); });
     connect(m_parts.styler, &TextStyler::themeChanged, this, &TabCommands::takeColors);
     tabs->installEventFilter(this);
     whenScaled(tabs, [this] { takeColors(); });
     takeColors();
+}
+
+void TabCommands::openMenu(const QPoint &place, std::optional<SeveralTabs> several)
+{
+    openTabMenu({.window = m_parts.window, .document = m_parts.tabs->current(), .actions = m_actions, .place = place, .several = std::move(several)});
 }
 
 bool TabCommands::eventFilter(QObject *watched, QEvent *event)
@@ -105,6 +109,7 @@ void TabCommands::takeColors()
     m_parts.tabs->setColors(m_colors);
     for (int number = 0; number < Document::tabColors; ++number)
         m_actions.at(static_cast<Command>(static_cast<int>(Command::TabColor1) + number))->setIcon(squareOf(m_colors[static_cast<std::size_t>(number)]));
+    emit colorsChanged();
 }
 
 bool TabCommands::run(Command command)

@@ -513,7 +513,7 @@ to 4), and the owner's decisions.
       Closing: a double click closes a tab (off), when both clicks were on that tab; closing the last tab leaves the program (off). Both ask
       about unsaved text as Close does. The program is left after every command to close that leaves no tab, also when the only tab
       was an empty new one; Cancel stays. It is not left when an opened file takes the place of the empty tab, or after No to "Keep non
-      existing file". The other set of state icons (off). The rest of Tab bar, Only the pin of pinned tabs, Ctrl+Tab and Preview: see "The tabs" below. Grey: the preview at the document map.
+      existing file". The other set of state icons (off). The rest of Tab bar, Only the pin of pinned tabs, Ctrl+Tab and Preview: see "The tabs" below. Preview, At the document map: see "Document List and Document Map".
    2. Toolbar and menus. Show the status bar (on), and under it the six boxes of its right click menu, always the same in both places: a
       box ticked in that menu is kept at once, one ticked here with Apply or OK. While the status bar is hidden they are
       grey, and a message brings it back for as long as the message shows, without moving the text. Only the file name in the title bar (off). Grey:
@@ -832,6 +832,17 @@ to 4), and the owner's decisions.
 6. Synchronize Vertical Scrolling and Synchronize Horizontal Scrolling: both areas move the same number of lines or columns, from where they stood when it was switched on; another tab in one of them starts from where it stands then. Zoom › Synchronize Across Views: both have the same zoom. The three are grey, and off, without a second area, and a start begins with them off.
 7. Post-It and Distraction Free Mode show only the area in use; Full Screen shows both.
 8. The areas, which tab stands where, the clones and their places are kept for the next start, unsaved changes included, also after a crash. A list of tabs of an older version opens as before, in one area.
+
+### Document List and Document Map (the View menu; description 20, version 15)
+
+1. Document List: a panel, at the left side at first, with the open files: the sign of their state, name, extension and folder. The file in use is chosen, and always in view. Colors of tabs show here too. Pointing at a row shows the whole path. With two areas both show, with a line between them; a clone has a row in each.
+2. A click or Enter opens a file and goes to its text; Esc goes back to the text. A middle click closes it, with the question of always. A double click on the empty room makes a new tab.
+3. A click on the head of a column sorts by it: up, down, and back to the order of the tabs, which itself doesn't change. A right click on the head has three ticks: "Ext.", "Path" and "Group by View" (all on). Without the group there is one list, with a clone once. Without "Ext." the name has its extension. The ticks and the widths of the columns are remembered.
+4. A right click on a row opens that file and shows the menu of a tab. Ctrl and Shift choose several rows; the menu then works on all of them, and they stay chosen. Copied names, paths and folders come one per line. Close All but This keeps the chosen ones. Close All to the Left and to the Right are grey then.
+5. Document Map: a panel, at the right side at first, with the text of the tab in use very small, in its colors, and a see-through box in the theme's color "Document map" around what is in view; where that color hardly shows, the line around the box has the color of the text. A long text moves along. It follows word wrap, folding, hidden lines, the zoom and scrolling sideways.
+6. A click brings that place to the middle of the text; dragging and the wheel move the text. With the focus in the map Up and Down move one line, Page Up and Page Down one page. The caret stays where it is. Esc goes back to the text.
+7. Typing never waits for the map: it follows a tenth of a second later. With very long lines (more than 400,000 bytes in the part it would show) it is empty, with a sentence that says why.
+8. Settings › Window › Tabs › Preview, At the document map (off): pointing at a place in the map shows that part of the text in its normal size beside the map, after a moment; it goes on with the mouse.
 
 ### Bookmarks and changed lines (the Search menu; description 17, version 2)
 

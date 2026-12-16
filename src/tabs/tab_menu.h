@@ -21,21 +21,33 @@
 
 #include <QPoint>
 
+#include <functional>
 #include <map>
+#include <optional>
 
 class QAction;
 class QMenu;
 class QWidget;
 
 // --- Version ------------------------------------------------------------
-// tab_menu.h 0.2.82
+// tab_menu.h 0.2.84
 
 // --- Version history ----------------------------------------------------
+// v0.2.84: The same menu for several tabs
 // v0.2.82: Initial release
 
 namespace chrono_text {
 
 class Document;
+
+// What the menu does when more than one tab is chosen.
+struct SeveralTabs {
+    std::function<bool(Command)> isUsable;
+    std::function<bool(Command)> isTicked;
+    std::function<void(Command)> run;
+    bool isPinned = false;  // every one of them
+    std::function<void(bool)> pin;
+};
 
 // The menu of a tab: what the main menus can do with the current document. An item is usable when that of the main menu is.
 struct TabMenuParts {
@@ -43,6 +55,8 @@ struct TabMenuParts {
     Document *document;
     const std::map<Command, QAction *> &actions;
     QPoint place;  // on the screen
+    // Set: the menu works on several tabs. What it doesn't know is as for one.
+    std::optional<SeveralTabs> several;
 };
 // It deletes itself when it closes.
 QMenu *openTabMenu(const TabMenuParts &parts);

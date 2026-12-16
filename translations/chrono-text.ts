@@ -633,7 +633,7 @@
 <context>
     <name>MainWindow</name>
     <message>
-        <location filename="../src/main_window.cpp" line="+740"/>
+        <location filename="../src/main_window.cpp" line="+751"/>
         <source>Line %1 has no number. Nothing was sorted.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2057,7 +2057,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/menus/view_menu.cpp" line="+16"/>
+        <location filename="../src/menus/view_menu.cpp" line="+17"/>
         <source>&amp;View</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3677,7 +3677,7 @@
     </message>
     <message>
         <location line="+1"/>
-        <location filename="../src/settings_pages/tabs_page.cpp" line="+39"/>
+        <location filename="../src/settings_pages/tabs_page.cpp" line="+40"/>
         <source>Tabs</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3709,7 +3709,7 @@
     <message>
         <location line="+1"/>
         <location filename="../src/settings_pages/printing_page.cpp" line="+30"/>
-        <location filename="../src/theme_editor/theme_page.cpp" line="+133"/>
+        <location filename="../src/theme_editor/theme_page.cpp" line="+134"/>
         <source>Size:</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5722,7 +5722,7 @@
 <context>
     <name>TabMenu</name>
     <message>
-        <location filename="../src/tabs/tab_menu.cpp" line="+51"/>
+        <location filename="../src/tabs/tab_menu.cpp" line="+52"/>
         <source>&amp;Close</source>
         <translation type="unfinished"></translation>
     </message>
@@ -10851,6 +10851,55 @@
     </message>
 </context>
 <context>
+    <name>chrono_text::DocumentList</name>
+    <message>
+        <location filename="../src/document_list/document_list.cpp" line="+119"/>
+        <source>Name</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <location line="+245"/>
+        <source>Ext.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="-245"/>
+        <location line="+246"/>
+        <source>Path</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Group by View</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>chrono_text::DocumentListPanel</name>
+    <message>
+        <location filename="../src/document_list/document_list_panel.cpp" line="+50"/>
+        <source>Document List</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>chrono_text::DocumentMap</name>
+    <message>
+        <location filename="../src/document_map/document_map.cpp" line="+129"/>
+        <source>The map is empty: the lines of this file are so long that drawing it would slow down typing.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>chrono_text::DocumentMapPanel</name>
+    <message>
+        <location filename="../src/document_map/document_map_panel.cpp" line="+48"/>
+        <source>Document Map</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>chrono_text::EncodingCommands</name>
     <message>
         <location filename="../src/documents/encoding_commands.cpp" line="+105"/>
@@ -10884,7 +10933,7 @@ Continue?</source>
 <context>
     <name>chrono_text::FileCommands</name>
     <message>
-        <location filename="../src/documents/file_commands.cpp" line="+242"/>
+        <location filename="../src/documents/file_commands.cpp" line="+243"/>
         <source>Amount of files to open is too large</source>
         <translation type="unfinished"></translation>
     </message>
@@ -10925,20 +10974,20 @@ Folder &quot;%2&quot; doesn&apos;t exist.</source>
         <location line="+6"/>
         <location line="+72"/>
         <location line="+34"/>
-        <location line="+231"/>
+        <location line="+252"/>
         <location line="+113"/>
         <source>ERROR</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-450"/>
-        <location line="+337"/>
+        <location line="-471"/>
+        <location line="+358"/>
         <location line="+113"/>
         <source>Cannot open file &quot;%1&quot;.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-423"/>
+        <location line="-444"/>
         <location line="+4"/>
         <source>Save failed</source>
         <translation type="unfinished"></translation>
@@ -11003,7 +11052,7 @@ Please remove read-only then save your file.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+136"/>
+        <location line="+157"/>
         <source>Reload</source>
         <translation type="unfinished"></translation>
     </message>

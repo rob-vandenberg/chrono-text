@@ -3,9 +3,10 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// menu_table.h 0.2.83
+// menu_table.h 0.2.84
 
 // --- Version history ----------------------------------------------------
+// v0.2.84: Document List and Document Map
 // v0.2.83: Two texts side by side
 // v0.2.82: The submenu Tab
 // v0.2.81: The modes of the window, the browsers, Summary and Monitoring
@@ -183,6 +184,8 @@ enum class Command {
     MultiSelectSkip,
     CharacterPanel,
     ClipboardHistory,
+    DocumentList,
+    DocumentMap,
     FunctionCompletion,
     WordCompletion,
     ParametersHint,

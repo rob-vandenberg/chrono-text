@@ -19,6 +19,7 @@
 #include "documents/bookmarks.h"
 #include "documents/document.h"
 #include "documents/document_tab_bar.h"
+#include "documents/document_status_bar.h"
 #include "documents/document_tabs.h"
 #include "documents/file_commands.h"
 #include "documents/questions.h"
@@ -26,6 +27,13 @@
 #include "highlights/same_word.h"
 #include "highlights/text_highlights.h"
 #include "main_window.h"
+#include "search/find_window.h"
+#include "search/finder.h"
+#include "search/go_to_window.h"
+#include "search/history_field.h"
+#include "search/result_line.h"
+#include "search_results/result_list.h"
+#include "search_results/results_panel.h"
 #include "settings/appearance.h"
 #include "settings/theme.h"
 #include "tabs/area_splitter.h"
@@ -39,6 +47,7 @@
 #include <QFile>
 #include <QJsonDocument>
 #include <QJsonObject>
+#include <QLineEdit>
 #include <QMenu>
 #include <QSettings>
 #include <QTemporaryDir>
@@ -49,9 +58,10 @@
 #include <optional>
 
 // --- Version ------------------------------------------------------------
-// test_tab_areas.cpp 0.2.83
+// test_tab_areas.cpp 0.2.84
 
 // --- Version history ----------------------------------------------------
+// v0.2.84: Searching, replacing, Go to, the status bar, read-only and monitoring with two areas
 // v0.2.83: Initial release
 
 using namespace chrono_text;
@@ -86,6 +96,12 @@ private slots:
     void anOlderSessionOpens();
     void savedFilesOnlyAfterTheAnswers();
     void theSecondAreaWithoutTheFirst();
+    void replacingInAllTakesACloneOnce();
+    void findingInAllListsACloneOnce();
+    void findAndReplaceFollowTheFocus();
+    void goToAndTheStatusBarFollowTheFocus();
+    void readOnlyForAllWithAClone();
+    void monitoringAClone();
 
 private:
     DocumentTabs *tabs() const { return m_window->documentTabs(); }
@@ -99,6 +115,7 @@ private:
     QString names(int which) const;  // the letters of its tabs; the current one is a capital
     static QByteArray text(const ScintillaEditBase *area);
     static void type(const ScintillaEditBase *area, const char *typed) { area->send(SCI_REPLACESEL, 0, reinterpret_cast<Scintilla::sptr_t>(typed)); }
+    FindWindow *find(const QString &what, const QString &with = {}) const;
     QString path(const QString &name) const { return m_folder->filePath(name); }
 
     std::unique_ptr<QTemporaryDir> m_folder;
@@ -720,6 +737,193 @@ void TestTabAreas::theSecondAreaWithoutTheFirst()
     start();
     QCOMPARE(names(0), QString("B"));
     QVERIFY(!tabs()->isSplit());
+}
+
+FindWindow *TestTabAreas::find(const QString &what, const QString &with) const
+{
+    m_window->actionFor(Command::Replace)->trigger();
+    FindWindow *window = m_window->finder()->window();
+    window->findChild<HistoryField *>("findWhat")->setText(what);
+    window->findChild<HistoryField *>("replaceWith")->setText(with);
+    return window;
+}
+
+void TestTabAreas::replacingInAllTakesACloneOnce()
+{
+    open(3, 4);
+    run(Command::MoveToOtherView);          // c
+    tabs()->setCurrent(named('b'), 0);
+    run(Command::CloneToOtherView);
+    const QByteArray before = text(area(1));
+    m_window->finder()->setAsker([](QWidget *, const Question &) { return Answer::Yes; });
+    FindWindow *window = find("word", "word word");
+    emit window->replaceInAllAsked();
+    const QByteArray after = QByteArray("word word of line\n").repeated(4);
+    for (const char letter : {'a', 'b', 'c'})
+        QCOMPARE(named(letter)->bytes(), after);
+    QVERIFY2(window->result()->message().contains("12"), qPrintable(window->result()->message()));
+    QCOMPARE(text(tabs()->textAreaOf(named('b'), 0)), after);
+    window->close();
+    tabs()->setCurrent(named('b'), 1);
+    run(Command::Undo);
+    QCOMPARE(named('b')->bytes(), before);
+    QCOMPARE(text(tabs()->textAreaOf(named('b'), 0)), before);
+    QVERIFY(!named('b')->isUnsaved() && named('a')->isUnsaved() && named('c')->isUnsaved());
+    QCOMPARE(named('b')->textArea()->send(SCI_CANUNDO), Scintilla::sptr_t(0));
+}
+
+void TestTabAreas::findingInAllListsACloneOnce()
+{
+    open(3, 4);
+    run(Command::MoveToOtherView);
+    tabs()->setCurrent(named('b'), 0);
+    run(Command::CloneToOtherView);
+    FindWindow *window = find("word");
+    emit window->findAllAsked(true);
+    const ResultList *list = m_window->resultsPanel()->list();
+    QTRY_VERIFY(list->hasResults());
+    const QByteArray rows = text(list->textArea());
+    QVERIFY2(rows.contains("12 hits in 3 files of 3 searched"), rows.constData());
+    QCOMPARE(rows.count("b.txt"), qsizetype(1));
+    // A result opens in the area in use when the file is there, and goes on following both.
+    tabs()->setCurrent(named('b'), 0);
+    type(area(0), "\n\n");
+    list->textArea()->send(SCI_GOTOLINE, static_cast<Scintilla::uptr_t>(rows.left(rows.indexOf("b.txt")).count('\n') + 1));
+    QTest::keyClick(list->textArea(), Qt::Key_Return);
+    QCOMPARE(tabs()->areaInUse(), 0);
+    QCOMPARE(tabs()->current(), named('b'));
+    QCOMPARE(area(0)->send(SCI_LINEFROMPOSITION, static_cast<Scintilla::uptr_t>(area(0)->send(SCI_GETCURRENTPOS))), Scintilla::sptr_t(2));
+    QCOMPARE(area(0)->send(SCI_GETSELECTIONEND) - area(0)->send(SCI_GETSELECTIONSTART), Scintilla::sptr_t(4));
+}
+
+void TestTabAreas::findAndReplaceFollowTheFocus()
+{
+    open(2, 10);
+    run(Command::CloneToOtherView);
+    const auto line = [this](int which) { return static_cast<int>(area(which)->send(SCI_LINEFROMPOSITION, static_cast<Scintilla::uptr_t>(area(which)->send(SCI_GETCURRENTPOS)))); };
+    area(0)->send(SCI_GOTOLINE, 2);
+    area(1)->send(SCI_GOTOLINE, 6);
+    FindWindow *window = find("word", "term");
+    emit window->findAsked(false);
+    QCOMPARE(line(1), 6);
+    QVERIFY(area(1)->send(SCI_GETSELECTIONEMPTY) == 0);
+    QCOMPARE(line(0), 2);
+    QVERIFY(area(0)->send(SCI_GETSELECTIONEMPTY) != 0);
+    // With the window open, in the other area.
+    tabs()->useArea(0);
+    emit window->findAsked(false);
+    QCOMPARE(line(0), 2);
+    QVERIFY(area(0)->send(SCI_GETSELECTIONEMPTY) == 0);
+    emit window->replaceAsked();
+    const QByteArrayList lines = text(area(1)).split('\n');
+    QCOMPARE(lines[2], QByteArray("term of line"));
+    QCOMPARE(lines[6], QByteArray("word of line"));
+    emit window->replaceAllAsked();
+    QVERIFY(!named('b')->bytes().contains("word"));
+    QVERIFY(named('a')->bytes().contains("word"));
+    // The matches light up where the search is.
+    emit window->findAsked(false);
+    window->close();
+    tabs()->setCurrent(named('a'), 0);
+    tabs()->useArea(1);
+    area(1)->send(SCI_GOTOLINE, 0);
+    run(Command::FindNext);
+    QCOMPARE(tabs()->areaInUse(), 1);
+}
+
+void TestTabAreas::goToAndTheStatusBarFollowTheFocus()
+{
+    open(2, 50);
+    run(Command::CloneToOtherView);
+    const auto place = [this] { return m_window->documentStatusBar()->fieldTexts().join(' '); };
+    const auto goToLine = [this](const QString &line) {
+        m_window->actionFor(Command::GoTo)->trigger();
+        GoToWindow *window = nullptr;
+        for (GoToWindow *each : m_window->findChildren<GoToWindow *>())
+            window = each;
+        window->findChild<QLineEdit *>("wanted")->setText(line);
+        QTest::keyClick(window->findChild<QLineEdit *>("wanted"), Qt::Key_Return);
+        QCoreApplication::sendPostedEvents(nullptr, QEvent::DeferredDelete);
+        QCoreApplication::processEvents();
+    };
+    goToLine("31");
+    QTRY_VERIFY2(place().contains("Ln: 31"), qPrintable(place()));
+    QCOMPARE(area(0)->send(SCI_GETCURRENTPOS), Scintilla::sptr_t(0));
+    run(Command::FocusOtherView);
+    QTRY_VERIFY2(place().contains("Ln: 1 "), qPrintable(place()));
+    goToLine("12");
+    QTRY_VERIFY2(place().contains("Ln: 12"), qPrintable(place()));
+    run(Command::FocusOtherView);
+    QTRY_VERIFY2(place().contains("Ln: 31"), qPrintable(place()));
+    // The area that isn't in use says nothing there.
+    area(0)->send(SCI_GOTOLINE, 40);
+    area(0)->grab();
+    QTest::qWait(100);
+    QVERIFY2(place().contains("Ln: 31"), qPrintable(place()));
+    // Insert and overtype are each area's own.
+    QTest::keyClick(area(1), Qt::Key_Insert);
+    QTRY_VERIFY2(place().contains("OVR"), qPrintable(place()));
+    run(Command::FocusOtherView);
+    QTRY_VERIFY2(place().contains("INS"), qPrintable(place()));
+    // Another text in the same area, and back.
+    tabs()->setCurrent(named('a'));
+    QTRY_VERIFY2(place().contains("Ln: 1 "), qPrintable(place()));
+}
+
+void TestTabAreas::readOnlyForAllWithAClone()
+{
+    open(3, 5);
+    run(Command::MoveToOtherView);
+    tabs()->setCurrent(named('b'), 0);
+    run(Command::CloneToOtherView);
+    run(Command::ReadOnlyAll);
+    for (const Document *document : tabs()->documents()) {
+        QVERIFY(document->isReadOnly());
+        for (const ScintillaEditBase *each : document->textAreas())
+            QVERIFY(each->send(SCI_GETREADONLY) != 0);
+    }
+    for (int which = 0; which < 2; ++which)
+        QTest::keyClicks(area(which), "x");
+    QVERIFY(!named('b')->isUnsaved());
+    run(Command::ClearReadOnlyAll);
+    for (int which = 0; which < 2; ++which) {
+        QVERIFY(area(which)->send(SCI_GETREADONLY) == 0);
+        QTest::keyClicks(area(which), "x");
+    }
+    QCOMPARE(named('b')->bytes().count('x'), qsizetype(2));
+}
+
+void TestTabAreas::monitoringAClone()
+{
+    open(2, 300);
+    run(Command::CloneToOtherView);
+    area(0)->send(SCI_GOTOLINE, 100);
+    const auto caret = area(0)->send(SCI_GETCURRENTPOS);
+    const auto view = area(0)->send(SCI_GETFIRSTVISIBLELINE);
+    run(Command::Monitoring);
+    const auto add = [this](const char *line) {
+        QFile file(path("b.txt"));
+        QVERIFY(file.open(QIODevice::Append));
+        file.write(line);
+    };
+    add("added one\n");
+    QTRY_VERIFY(text(area(0)).endsWith("added one\n") && text(area(1)).endsWith("added one\n"));
+    QCOMPARE(area(1)->send(SCI_GETCURRENTPOS), area(1)->send(SCI_GETLENGTH));
+    QCOMPARE(area(0)->send(SCI_GETCURRENTPOS), caret);
+    QCOMPARE(area(0)->send(SCI_GETFIRSTVISIBLELINE), view);
+    for (int which = 0; which < 2; ++which)
+        QTest::keyClicks(area(which), "x");
+    QVERIFY(!named('b')->isUnsaved());
+    // It goes on when the clone it was started in closes.
+    tabs()->useArea(1);
+    run(Command::Close);
+    QVERIFY(!tabs()->isSplit());
+    QVERIFY(m_questions.isEmpty());
+    add("added two\n");
+    QTRY_VERIFY(text(area(0)).endsWith("added two\n"));
+    QVERIFY(action(Command::Monitoring)->isChecked());
+    run(Command::Monitoring);
+    QVERIFY(named('b')->mayChange());
 }
 
 QTEST_MAIN(TestTabAreas)

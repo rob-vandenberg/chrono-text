@@ -40,9 +40,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// theme_page.cpp 0.2.82
+// theme_page.cpp 0.2.84
 
 // --- Version history ----------------------------------------------------
+// v0.2.84: Document map is used
 // v0.2.82: The five tab colors
 // v0.2.80: The styles of folding, indent guides and symbols
 // v0.2.72: The list of search results
@@ -84,7 +85,7 @@ bool isUsed(const QString &name)
         QStringLiteral("Change History saved"), QStringLiteral("Find matches highlight all"), QStringLiteral("Smart Highlighting"),
         QStringLiteral("Tags match highlighting"), QStringLiteral("Tags attribute"), QStringLiteral("URL hovered"), QStringLiteral("Fold"), QStringLiteral("Fold active"),
         QStringLiteral("Fold margin"), QStringLiteral("Indent guideline style"), QStringLiteral("White space symbol"), QStringLiteral("EOL custom color"),
-        QStringLiteral("Non-printing characters custom color"), all_styles::overrideName};
+        QStringLiteral("Non-printing characters custom color"), QStringLiteral("Document map"), all_styles::overrideName};
     return used.contains(name) || name.startsWith(QLatin1String("Tab color "));
 }
 

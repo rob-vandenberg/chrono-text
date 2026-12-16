@@ -23,9 +23,10 @@
 class QSettings;
 
 // --- Version ------------------------------------------------------------
-// tabs_page.h 0.2.82
+// tabs_page.h 0.2.84
 
 // --- Version history ----------------------------------------------------
+// v0.2.84: The preview at the document map
 // v0.2.82: Every setting of the tabs works, except the preview at the document map
 // v0.1.66: Import and Export
 // v0.1.57: The other set of state icons
@@ -68,6 +69,7 @@ public:
     QCheckBox *listBox() const { return m_list; }
     QCheckBox *recentBox() const { return m_recent; }
     QCheckBox *previewBox() const { return m_preview; }
+    QCheckBox *mapPreviewBox() const { return m_mapPreview; }
 
 private:
     void use(const TabSettings &tabs);
@@ -94,6 +96,7 @@ private:
     QCheckBox *m_list;
     QCheckBox *m_recent;
     QCheckBox *m_preview;
+    QCheckBox *m_mapPreview;
     bool m_isShowing = false;  // the controls are being filled
 };
 

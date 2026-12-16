@@ -38,9 +38,10 @@
 #include <set>
 
 // --- Version ------------------------------------------------------------
-// file_commands.cpp 0.2.83
+// file_commands.cpp 0.2.84
 
 // --- Version history ----------------------------------------------------
+// v0.2.84: Closes several chosen tabs
 // v0.2.83: Two areas of tabs: a document with two tabs
 // v0.2.81: A tab that follows its file is not read again or asked about
 // v0.1.57: File types per language; Append extension and its setting are one
@@ -555,6 +556,27 @@ bool FileCommands::closeHere(const std::vector<Document *> &documents)
         return false;
     for (Document *document : clones)
         m_tabs->closeClone(document);
+    return true;
+}
+
+bool FileCommands::closeTabs(const std::vector<std::pair<Document *, int>> &tabs)
+{
+    std::vector<std::pair<Document *, int>> clones;
+    std::vector<Document *> whole;
+    for (const auto &[document, area] : tabs) {
+        const auto chosen = std::count_if(tabs.begin(), tabs.end(), [&document = document](const auto &each) { return each.first == document; });
+        if (m_tabs->isCloned(document) && chosen == 1)
+            clones.emplace_back(document, area);
+        else if (std::find(whole.begin(), whole.end(), document) == whole.end())
+            whole.push_back(document);
+    }
+    if (whole.size() == 1 && m_tabs->count() == 1 && whole.front()->isEmptyUnchangedNew())
+        return keepOnlyTab();
+    if (!whole.empty() && !closeDocuments(whole, false))
+        return false;
+    for (const auto &[document, area] : clones)
+        m_tabs->closeClone(document, area);
+    m_tabs->current()->textArea()->setFocus();
     return true;
 }
 

@@ -1,9 +1,10 @@
 #include "menus.h"
 
 // --- Version ------------------------------------------------------------
-// view_menu.cpp 0.2.83
+// view_menu.cpp 0.2.84
 
 // --- Version history ----------------------------------------------------
+// v0.2.84: Document List and Document Map
 // v0.2.83: Two texts side by side
 // v0.2.82: The submenu Tab
 // v0.2.81: The modes of the window, the browsers, Summary and Monitoring
@@ -105,8 +106,8 @@ const MenuDefinition &viewMenu()
         {1, QT_TRANSLATE_NOOP("Menu", "Project Panel &2")},
         {1, QT_TRANSLATE_NOOP("Menu", "Project Panel &3")},
         {0, QT_TRANSLATE_NOOP("Menu", "Folder as Wor&kspace")},
-        {0, QT_TRANSLATE_NOOP("Menu", "&Document Map")},
-        {0, QT_TRANSLATE_NOOP("Menu", "D&ocument List")},
+        {0, QT_TRANSLATE_NOOP("Menu", "&Document Map"), "", Command::DocumentMap},
+        {0, QT_TRANSLATE_NOOP("Menu", "D&ocument List"), "", Command::DocumentList},
         {0, QT_TRANSLATE_NOOP("Menu", "Function &List")},
         {0, menuSeparator},
         {0, QT_TRANSLATE_NOOP("Menu", "Sy&nchronize Vertical Scrolling"), "", Command::SynchronizeVertical},

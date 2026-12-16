@@ -1,0 +1,58 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+//
+// Chrono Text, a text editor for Linux.
+// Copyright (C) 2026 Rob Vandenberg <RobVandenberg64@gmail.com>
+//
+// This program is free software: you can redistribute it and/or modify it
+// under the terms of the GNU Affero General Public License version 3 as
+// published by the Free Software Foundation.
+//
+// This program is distributed in the hope that it will be useful, but
+// WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU Affero
+// General Public License for more details.
+//
+// You should have received a copy of the GNU Affero General Public License
+// along with this program. If not, see <https://www.gnu.org/licenses/>.
+
+#include "document_map/document_map_panel.h"
+
+#include "documents/document.h"
+#include "documents/document_tabs.h"
+#include "language_switch.h"
+#include "settings/scaled_sizes.h"
+
+// --- Version ------------------------------------------------------------
+// document_map_panel.cpp 0.2.84
+
+// --- Version history ----------------------------------------------------
+// v0.2.84: Initial release
+
+namespace chrono_text {
+
+namespace {
+
+constexpr int smallestWidth = 60;
+constexpr int smallestHeight = 40;
+constexpr int firstWidth = 180;
+
+} // namespace
+
+DocumentMapPanel::DocumentMapPanel(DocumentTabs *tabs, TextStyler *styler, QSettings *settings, QMainWindow *window)
+    : DockPanel(QStringLiteral("document-map"), Qt::LeftDockWidgetArea | Qt::RightDockWidgetArea, Qt::RightDockWidgetArea, firstWidth, settings, window)
+    , m_map(new DocumentMap(tabs, styler))
+{
+    setScaledMinimumWidth(m_map, smallestWidth);
+    setScaledMinimumHeight(m_map, smallestHeight);
+    setWidget(m_map);
+    showTranslated(this, [this] { setWindowTitle(tr("Document Map")); });
+    const auto toText = [tabs] {
+        ScintillaEditBase *text = tabs->current()->textArea();
+        text->window()->activateWindow();  // the panel can be loose
+        text->setFocus();
+    };
+    connect(m_map, &DocumentMap::left, this, toText);
+    connect(this, &DockPanel::closed, this, toText);
+}
+
+} // namespace chrono_text

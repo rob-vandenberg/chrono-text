@@ -25,6 +25,8 @@ class RecentFilesMenu;
 class AutoCompletion;
 class CharacterPanel;
 class ClipboardPanel;
+class DocumentListPanel;
+class DocumentMapPanel;
 class ResultsPanel;
 class SessionStore;
 class EncodingMenu;
@@ -49,9 +51,10 @@ class DocumentCommands;
 }
 
 // --- Version ------------------------------------------------------------
-// main_window.h 0.2.83
+// main_window.h 0.2.84
 
 // --- Version history ----------------------------------------------------
+// v0.2.84: Document List and Document Map
 // v0.2.83: Two texts side by side
 // v0.2.82: The submenu Tab, Ctrl+Tab and the preview
 // v0.2.81: The modes of the window, the browsers, Summary and Monitoring
@@ -123,6 +126,8 @@ public:
     chrono_text::TabCommands *tabCommands() const { return m_tabCommands; }
     chrono_text::CharacterPanel *characterPanel() const { return m_characters; }
     chrono_text::ClipboardPanel *clipboardPanel() const { return m_clipboard; }
+    chrono_text::DocumentListPanel *documentListPanel() const { return m_documentList; }
+    chrono_text::DocumentMapPanel *documentMapPanel() const { return m_documentMap; }
     chrono_text::ResultsPanel *resultsPanel() const { return m_results; }
     chrono_text::IncrementalSearch *incrementalSearch() const { return m_incremental; }
     // Find characters in range; null until it is first opened.
@@ -213,6 +218,8 @@ private:
     chrono_text::AutoCompletion *m_completion = nullptr;
     chrono_text::CharacterPanel *m_characters = nullptr;
     chrono_text::ClipboardPanel *m_clipboard = nullptr;
+    chrono_text::DocumentListPanel *m_documentList = nullptr;
+    chrono_text::DocumentMapPanel *m_documentMap = nullptr;
     CLocalization m_localization;
     bool m_hasShortTitle = false;
     chrono_text::LanguageSettings m_languageSettings;

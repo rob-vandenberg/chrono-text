@@ -19,6 +19,7 @@
 
 #include "documents/document.h"
 #include "menu_table.h"
+#include "tabs/tab_menu.h"
 
 #include <QColor>
 #include <QObject>
@@ -31,9 +32,10 @@ class QSettings;
 class QWidget;
 
 // --- Version ------------------------------------------------------------
-// tab_commands.h 0.2.82
+// tab_commands.h 0.2.84
 
 // --- Version history ----------------------------------------------------
+// v0.2.84: Tells that the colors changed
 // v0.2.82: Initial release
 
 namespace chrono_text {
@@ -63,6 +65,11 @@ public:
     const std::array<QColor, Document::tabColors> &colors() const { return m_colors; }
     TabSwitcher *switcher() const { return m_switcher; }
     TabPreview *preview() const { return m_preview; }
+    // Of the current tab, or of several.
+    void openMenu(const QPoint &place, std::optional<SeveralTabs> several = std::nullopt);
+
+signals:
+    void colorsChanged();
 
 protected:
     bool eventFilter(QObject *watched, QEvent *event) override;

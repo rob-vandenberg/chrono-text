@@ -1,10 +1,11 @@
 cmake_minimum_required(VERSION 3.16)
-project(chrono-text VERSION 0.2.83 LANGUAGES CXX)
+project(chrono-text VERSION 0.2.84 LANGUAGES CXX)
 
 # --- Version ------------------------------------------------------------
-# CMakeLists.txt 0.2.83
+# CMakeLists.txt 0.2.84
 
 # --- Version history ----------------------------------------------------
+# v0.2.84: Document List and Document Map
 # v0.2.83: Two areas of tabs and test_tab_areas
 # v0.2.82: The folder src/tabs and test_tabs
 # v0.2.81: The View menu: the modes of the window, the browsers, Summary and Monitoring
@@ -132,6 +133,13 @@ add_library(chrono_text_core STATIC
     src/menu_builder.cpp
     src/scale_keys.cpp
     src/text_area_keys.cpp
+    src/document_list/chosen_tabs.cpp
+    src/document_list/document_list.cpp
+    src/document_list/document_list_panel.cpp
+    src/document_map/document_map.cpp
+    src/document_map/document_map_panel.cpp
+    src/document_map/map_picture.cpp
+    src/document_map/map_preview.cpp
     src/documents/document.cpp
     src/documents/document_file.cpp
     src/documents/document_tab_bar.cpp
@@ -648,6 +656,16 @@ target_compile_options(test_tab_areas PRIVATE -Wall -Wextra -Wpedantic)
 target_link_libraries(test_tab_areas PRIVATE chrono_text_core Qt6::Test)
 add_test(NAME test_tab_areas COMMAND test_tab_areas)
 set_tests_properties(test_tab_areas PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+add_executable(test_document_list tests/test_document_list.cpp)
+target_compile_options(test_document_list PRIVATE -Wall -Wextra -Wpedantic)
+target_link_libraries(test_document_list PRIVATE chrono_text_core Qt6::Test)
+add_test(NAME test_document_list COMMAND test_document_list)
+set_tests_properties(test_document_list PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+add_executable(test_document_map tests/test_document_map.cpp)
+target_compile_options(test_document_map PRIVATE -Wall -Wextra -Wpedantic)
+target_link_libraries(test_document_map PRIVATE chrono_text_core Qt6::Test)
+add_test(NAME test_document_map COMMAND test_document_map)
+set_tests_properties(test_document_map PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
 
 add_executable(test_file_attributes tests/test_file_attributes.cpp)
 target_compile_options(test_file_attributes PRIVATE -Wall -Wextra -Wpedantic)

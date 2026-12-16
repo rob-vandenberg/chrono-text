@@ -20,9 +20,10 @@
 class QSettings;
 
 // --- Version ------------------------------------------------------------
-// tab_settings.h 0.2.82
+// tab_settings.h 0.2.84
 
 // --- Version history ----------------------------------------------------
+// v0.2.84: The preview at the document map
 // v0.2.82: Hidden, several rows, vertical, large, locked, the longest name, Ctrl+Tab and the preview
 // v0.1.57: The other set of state icons
 // v0.1.54: Initial release
@@ -48,6 +49,7 @@ struct TabSettings {
     bool switchesWithList = true;       // Ctrl+Tab
     bool switchesToRecent = true;       // in the order they were used; else in the order of the tabs
     bool hasPreviews = false;
+    bool hasMapPreviews = false;        // when pointing at a place in the Document Map
     int longestName = 0;                // in characters; 0 is no limit
     static constexpr int longestLimit = 1000;
     bool operator==(const TabSettings &) const = default;

@@ -26,9 +26,10 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// tab_menu.cpp 0.2.83
+// tab_menu.cpp 0.2.84
 
 // --- Version history ----------------------------------------------------
+// v0.2.84: The same menu for several tabs
 // v0.2.83: Two texts side by side
 // v0.2.82: Initial release
 
@@ -115,8 +116,12 @@ QMenu *openTabMenu(const TabMenuParts &parts)
             submenu = menu->addMenu(translated(line.text));
             break;
         case Kind::Pin: {
-            const bool isPinned = parts.document->isPinned();
+            const bool isPinned = parts.several ? parts.several->isPinned : parts.document->isPinned();
             QAction *pin = place->addAction(isPinned ? translated(QT_TRANSLATE_NOOP("TabMenu", "&Unpin")) : translated(QT_TRANSLATE_NOOP("TabMenu", "&Pin")));
+            if (parts.several) {
+                QObject::connect(pin, &QAction::triggered, parts.window, [pin = parts.several->pin, isPinned] { pin(!isPinned); });
+                break;
+            }
             QObject::connect(pin, &QAction::triggered, parts.document, [document = parts.document, isPinned] { document->setPinned(!isPinned); });
             break;
         }
@@ -129,10 +134,14 @@ QMenu *openTabMenu(const TabMenuParts &parts)
             }
             QAction *main = found->second;
             item->setIcon(main->icon());
-            item->setEnabled(main->isEnabled());
+            item->setEnabled(parts.several ? parts.several->isUsable(line.command) : main->isEnabled());
             if (main->isCheckable()) {
                 item->setCheckable(true);
-                item->setChecked(main->isChecked());
+                item->setChecked(parts.several ? parts.several->isTicked(line.command) : main->isChecked());
+            }
+            if (parts.several) {
+                QObject::connect(item, &QAction::triggered, parts.window, [run = parts.several->run, command = line.command] { run(command); });
+                break;
             }
             QObject::connect(item, &QAction::triggered, main, &QAction::trigger);
             break;

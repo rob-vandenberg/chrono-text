@@ -24,9 +24,10 @@
 #include <QVBoxLayout>
 
 // --- Version ------------------------------------------------------------
-// tabs_page.cpp 0.2.82
+// tabs_page.cpp 0.2.84
 
 // --- Version history ----------------------------------------------------
+// v0.2.84: The preview at the document map
 // v0.2.82: Every setting of the tabs works, except the preview at the document map
 // v0.1.67: The name of "Show buttons on inactive tabs"
 // v0.1.66: Import and Export
@@ -65,11 +66,11 @@ TabsPage::TabsPage(DocumentTabs &tabs, QSettings &settings)
     m_recent = tick(switching, QT_TRANSLATE_NOOP("Settings", "Most recently used first"), true);
     QVBoxLayout *preview = group(QT_TRANSLATE_NOOP("Settings", "Preview"));
     m_preview = tick(preview, QT_TRANSLATE_NOOP("Settings", "When pointing at a tab"));
-    setUsable(tick(preview, QT_TRANSLATE_NOOP("Settings", "At the document map")), false);  // until there is one
+    m_mapPreview = tick(preview, QT_TRANSLATE_NOOP("Settings", "At the document map"));
 
     use(m_saved);
     for (QCheckBox *box : {m_bar, m_dimmed, m_closeButton, m_pinButton, m_otherButtons, m_doubleClick, m_lastTab, m_otherIcons, m_hidden, m_rows, m_vertical, m_small, m_locked,
-                           m_onlyPinned, m_list, m_recent, m_preview})
+                           m_onlyPinned, m_list, m_recent, m_preview, m_mapPreview})
         connect(box, &QCheckBox::toggled, this, &TabsPage::take);
     connect(m_longest, &QSpinBox::valueChanged, this, &TabsPage::take);
 }
@@ -125,6 +126,7 @@ void TabsPage::use(const TabSettings &tabs)
     m_list->setChecked(tabs.switchesWithList);
     m_recent->setChecked(tabs.switchesToRecent);
     m_preview->setChecked(tabs.hasPreviews);
+    m_mapPreview->setChecked(tabs.hasMapPreviews);
     m_longest->setValue(tabs.longestName);
     m_isShowing = false;
     take();
@@ -142,7 +144,7 @@ void TabsPage::take()
                         .closingTheLastLeaves = m_lastTab->isChecked(), .hasOtherIcons = m_otherIcons->isChecked(), .isHidden = m_hidden->isChecked(),
                         .hasRows = m_rows->isChecked(), .isVertical = m_vertical->isChecked(), .isSmall = m_small->isChecked(), .isLocked = m_locked->isChecked(),
                         .onlyPinnedHavePins = m_onlyPinned->isChecked(), .switchesWithList = m_list->isChecked(), .switchesToRecent = m_recent->isChecked(),
-                        .hasPreviews = m_preview->isChecked(), .longestName = m_longest->value()});
+                        .hasPreviews = m_preview->isChecked(), .hasMapPreviews = m_mapPreview->isChecked(), .longestName = m_longest->value()});
     emit changed();
 }
 

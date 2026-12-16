@@ -24,9 +24,10 @@
 #include <array>
 
 // --- Version ------------------------------------------------------------
-// tab_settings.cpp 0.2.82
+// tab_settings.cpp 0.2.84
 
 // --- Version history ----------------------------------------------------
+// v0.2.84: The preview at the document map
 // v0.2.82: The settings of the tab bar, Ctrl+Tab and the preview
 // v0.1.57: The other set of state icons
 // v0.1.54: Initial release
@@ -39,7 +40,7 @@ struct Kept {
     const char *key;
     bool TabSettings::*value;
 };
-constexpr std::array<Kept, 17> all{{{"tabs/bar-on-active", &TabSettings::hasBar},
+constexpr std::array<Kept, 18> all{{{"tabs/bar-on-active", &TabSettings::hasBar},
                                    {"tabs/others-dimmed", &TabSettings::othersAreDimmed},
                                    {"tabs/close-button", &TabSettings::hasCloseButton},
                                    {"tabs/pin-button", &TabSettings::hasPinButton},
@@ -55,7 +56,8 @@ constexpr std::array<Kept, 17> all{{{"tabs/bar-on-active", &TabSettings::hasBar}
                                    {"tabs/only-pinned-have-pins", &TabSettings::onlyPinnedHavePins},
                                    {"tabs/switch-with-list", &TabSettings::switchesWithList},
                                    {"tabs/switch-to-recent", &TabSettings::switchesToRecent},
-                                   {"tabs/previews", &TabSettings::hasPreviews}}};
+                                   {"tabs/previews", &TabSettings::hasPreviews},
+                                   {"tabs/previews-at-map", &TabSettings::hasMapPreviews}}};
 const QString longestKey = QStringLiteral("tabs/longest-name");
 
 } // namespace

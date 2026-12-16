@@ -421,3 +421,7 @@ The third part of the View menu, the tabs: the submenu Tab with five colors, the
 ## 0.2.83 (16 December 2026)
 
 The fourth part of the View menu, two texts side by side: a second area of tabs, the same text in both, a line between them that can be dragged and turned, scrolling and zooming together, and both areas back at the next start.
+
+## 0.2.84 (16 December 2026)
+
+The fifth part of the View menu: the Document List, with a menu for several files at once, and the Document Map, with its preview. Typing is as fast with the map as without it, also in a file of 60 MB. More tests with two areas: searching, replacing, Go to, the status bar, read-only and monitoring.
