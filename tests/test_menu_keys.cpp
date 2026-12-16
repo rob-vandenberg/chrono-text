@@ -16,6 +16,7 @@
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 #include "application_setup.h"
+#include "c_message_box.h"
 #include "documents/column_editor.h"
 #include "documents/document.h"
 #include "documents/document_tab_bar.h"
@@ -26,27 +27,38 @@
 #include "menu_table.h"
 #include "settings/appearance.h"
 #include "settings/program_scale.h"
+#include "settings/underlined_letters.h"
+#include "settings_pages/wrapping_choice.h"
 
 #include <Scintilla.h>
 #include <ScintillaEditBase.h>
 
 #include <QAction>
 #include <QApplication>
+#include <QCheckBox>
+#include <QGroupBox>
+#include <QLabel>
+#include <QLineEdit>
 #include <QMenu>
 #include <QMenuBar>
+#include <QPushButton>
 #include <QRadioButton>
 #include <QSettings>
+#include <QSignalSpy>
 #include <QStyle>
+#include <QTabBar>
 #include <QTemporaryDir>
+#include <QVBoxLayout>
 #include <QWheelEvent>
 #include <QtTest>
 
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_menu_keys.cpp 0.2.83
+// test_menu_keys.cpp 0.2.112
 
 // --- Version history ----------------------------------------------------
+// v0.2.112: The letters of windows show with Alt only
 // v0.2.83: The tab bar in use
 // v0.1.67: Every tab has its buttons for the test of their size
 // v0.0.38: The buttons of open tabs follow the UI scaling
@@ -74,7 +86,8 @@ private slots:
     void anotherWindowEndsIt();
     void aShortcutRunsFromTheMenuBar();
     void f10DoesTheSameUnlessACommandHasIt();
-    void dialogsKeepTheirLetters();
+    void theLettersOfAWindowShowWithAltOnly();
+    void aLetterAloneAnswersAMessage();
     void theMenuIsNamedHelpAndAboutKeepsItsKeys();
     void theTabInFrontHasItsOwnBackground_data();
     void theTabInFrontHasItsOwnBackground();
@@ -400,12 +413,94 @@ void TestMenuKeys::f10DoesTheSameUnlessACommandHasIt()
     commands.setKeys({{"File/New", before}});
 }
 
-void TestMenuKeys::dialogsKeepTheirLetters()
+void TestMenuKeys::theLettersOfAWindowShowWithAltOnly()
 {
-    const QRadioButton button("&Text");
-    QCOMPARE(button.style()->styleHint(QStyle::SH_UnderlineShortcut, nullptr, &button), 1);
-    const QImage with = QRadioButton("&Text").grab().toImage();
-    QVERIFY(with != QRadioButton("Text").grab().toImage());
+    QWidget window;
+    auto *rows = new QVBoxLayout(&window);
+    auto *button = new QPushButton("&Button");
+    auto *field = new QLineEdit;
+    auto *label = new QLabel("&Field");
+    label->setBuddy(field);
+    auto *wrapping = new chrono_text::WrappingChoice<QCheckBox>;
+    wrapping->setText("&Words that need more lines than one, because this window is narrow");
+    auto *box = new QGroupBox("&Group");
+    auto *tabs = new QTabBar;
+    tabs->addTab("&Page");
+    const QList<QWidget *> all{button, new QCheckBox("&Tick"), new QRadioButton("&Round"), wrapping, label, box, tabs};
+    for (QWidget *each : all)
+        rows->addWidget(each);
+    rows->addWidget(field);
+    window.setFixedWidth(260);
+    window.show();
+    window.activateWindow();
+    QVERIFY(QTest::qWaitForWindowActive(&window));
+    field->setFocus();
+    const auto pictures = [&all] {
+        QCoreApplication::processEvents();
+        QList<QImage> seen;
+        for (QWidget *each : all)
+            seen.append(each->grab().toImage());
+        return seen;
+    };
+    const QList<QImage> hidden = pictures();
+    const auto isShown = [&] {
+        const QList<QImage> now = pictures();
+        int shown = 0;
+        for (qsizetype each = 0; each < now.size(); ++each) {
+            if (now[each].size() != hidden[each].size())
+                return QString("a size changed");
+            shown += now[each] != hidden[each] ? 1 : 0;
+        }
+        return QString::number(shown);
+    };
+    QTest::keyPress(window.windowHandle(), Qt::Key_Alt);
+    QCOMPARE(isShown(), QString::number(all.size()));
+    QVERIFY(!chrono_text::UnderlinedLetters::showIn(m_window.get()));  // in the window in use only
+    QTest::keyRelease(window.windowHandle(), Qt::Key_Alt);
+    QCOMPARE(isShown(), QString("0"));
+    // Another window comes while Alt is held.
+    QTest::keyPress(window.windowHandle(), Qt::Key_Alt);
+    QCOMPARE(isShown(), QString::number(all.size()));
+    m_window->activateWindow();
+    QVERIFY(QTest::qWaitForWindowActive(m_window.get()));
+    field->clearFocus();
+    QVERIFY(!chrono_text::UnderlinedLetters::showIn(button));
+    window.activateWindow();
+    QVERIFY(QTest::qWaitForWindowActive(&window));
+    field->setFocus();
+    // The desktop kept the release for itself.
+    QTest::keyPress(window.windowHandle(), Qt::Key_Alt);
+    QVERIFY(chrono_text::UnderlinedLetters::showIn(button));
+    QTest::mouseMove(window.windowHandle(), QPoint(20, 20));
+    QCoreApplication::processEvents();
+    QVERIFY(!chrono_text::UnderlinedLetters::showIn(button));
+    // The letter works, also when nothing shows it.
+    QSignalSpy clicked(button, &QPushButton::clicked);
+    QTest::keyClick(window.windowHandle(), Qt::Key_B, Qt::AltModifier);
+    QTRY_COMPARE(clicked.count(), 1);
+    button->setFocus();
+    QTest::keyClick(window.windowHandle(), Qt::Key_F, Qt::AltModifier);
+    QVERIFY(field->hasFocus());
+}
+
+void TestMenuKeys::aLetterAloneAnswersAMessage()
+{
+    CMessageBox box(CMessageBox::Question, "Title", "A question", CMessageBox::Yes | CMessageBox::No, m_window.get());
+    box.show();
+    QVERIFY(QTest::qWaitForWindowActive(&box));
+    QPushButton *no = nullptr;
+    for (QAbstractButton *each : box.buttons()) {
+        if (each->text().remove('&') == "No")
+            no = qobject_cast<QPushButton *>(each);
+    }
+    QVERIFY(no != nullptr && no->text().contains('&'));
+    QCOMPARE(no->style()->styleHint(QStyle::SH_UnderlineShortcut, nullptr, no), 0);
+    QTest::keyPress(box.windowHandle(), Qt::Key_Alt);
+    QCOMPARE(no->style()->styleHint(QStyle::SH_UnderlineShortcut, nullptr, no), 1);
+    QTest::keyRelease(box.windowHandle(), Qt::Key_Alt);
+    QTest::keyClick(box.windowHandle(), no->shortcut()[0].key());
+    QTRY_VERIFY(!box.isVisible());
+    QCOMPARE(box.clickedButton(), no);
 }
 
 void TestMenuKeys::theMenuIsNamedHelpAndAboutKeepsItsKeys()

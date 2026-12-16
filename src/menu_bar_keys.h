@@ -25,9 +25,10 @@ class QKeyEvent;
 class QMenuBar;
 
 // --- Version ------------------------------------------------------------
-// menu_bar_keys.h 0.0.37
+// menu_bar_keys.h 0.2.112
 
 // --- Version history ----------------------------------------------------
+// v0.2.112: Only the comment: the letters of the windows show with Alt too
 // v0.0.37: Initial release
 
 namespace chrono_text {
@@ -36,7 +37,7 @@ class KeyboardCommands;
 
 // Alt, or F10 when no command has it, between the text and the menu bar, and the underlined letters of the menus, which
 // show only then (the owner, decision 66). Qt's menu bar does the moving itself; when it does, and when the letters show,
-// is decided here. Dialogs and their buttons keep their underlined letters.
+// is decided here. Those of buttons, boxes and labels: UnderlinedLetters.
 class MenuBarKeys : public QObject
 {
     Q_OBJECT

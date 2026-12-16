@@ -533,3 +533,7 @@ The list in Edit Macros is wide and shows the key of each macro, with the button
 ## 0.2.111 (17 December 2026)
 
 A key in use can always be re-assigned: also when the first of two keys is in use, and when one key starts other shortcuts. One wide question with a warning triangle names every action that loses its key, with its menu. Save Macro says "Key:".
+
+## 0.2.112 (17 December 2026)
+
+The underlined letters on buttons, boxes and labels show only while Alt is held, in the window in use. The letters work all the time. The menu bar and the menus stay as they were.

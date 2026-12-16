@@ -23,6 +23,7 @@
 #include "settings/exact_font.h"
 #include "settings/program_scale.h"
 #include "settings/theme_painter.h"
+#include "settings/underlined_letters.h"
 
 #include <QCoreApplication>
 #include <QEvent>
@@ -38,9 +39,10 @@
 #include <QWidget>
 
 // --- Version ------------------------------------------------------------
-// scaled_style.cpp 0.1.56
+// scaled_style.cpp 0.2.112
 
 // --- Version history ----------------------------------------------------
+// v0.2.112: The underlined letters show only while Alt is held
 // v0.1.56: A menu can scroll instead of breaking into columns
 // v0.1.45: The frame of a group box stays whole at every scale
 // v0.0.37: setStyleHintAnswer and setTabColour
@@ -670,6 +672,9 @@ int ScaledStyle::styleHint(StyleHint hint, const QStyleOption* option, const QWi
         if (const std::optional<int> answer = hintAnswer()(hint, widget)) {
             return *answer;
         }
+    }
+    if (hint == SH_UnderlineShortcut) {
+        return UnderlinedLetters::showIn(widget) ? 1 : 0;
     }
     return QProxyStyle::styleHint(hint, option, widget, returnData);
 }

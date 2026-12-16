@@ -113,7 +113,10 @@ The detailed features are worked out with the owner in brainstorms, and added he
    opens the shared Chrono About box with the program's name, version, icon and licence; it shows no repository link
    and no Check for Update until the GitHub repository exists. It keeps its size and place.
 7. The underlined letters of the menus show only while the keyboard uses the menus (the owner, decision 66); those of
-   dialogs and their buttons always show.
+   every window, page, question and message, on buttons, boxes and labels, only while Alt is held (the owner, decision
+   180). They go when Alt is released or the window loses the focus, and nothing moves or changes size. Alt with the
+   letter works all the time, also when nothing shows it, and so does a letter that works alone in a message. Windows
+   that the desktop draws are its own. The menu bar:
    1. Alt shows them in the menu bar. Alt released, with no other key, mouse button or wheel used in between, gives the
       menu bar the focus with File highlighted and not opened; moving the mouse does not matter.
    2. Then Left and Right choose a menu, going round; Down, Up or Enter opens it; a letter opens the menu that has it. A

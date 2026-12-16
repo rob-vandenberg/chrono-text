@@ -28,9 +28,10 @@
 #include <type_traits>
 
 // --- Version ------------------------------------------------------------
-// wrapping_choice.h 0.2.98
+// wrapping_choice.h 0.2.112
 
 // --- Version history ----------------------------------------------------
+// v0.2.112: The underlined letters show only while Alt is held
 // v0.2.98: Initial release
 
 namespace chrono_text {
@@ -77,7 +78,8 @@ protected:
         sign.rect = this->style()->subElementRect(isRound ? QStyle::SE_RadioButtonIndicator : QStyle::SE_CheckBoxIndicator, &option, this);
         painter.drawPrimitive(isRound ? QStyle::PE_IndicatorRadioButton : QStyle::PE_IndicatorCheckBox, sign);
         const QRect words = wordsAt(this->width());
-        this->style()->drawItemText(&painter, words, flags, this->palette(), this->isEnabled(), this->text(), QPalette::WindowText);
+        const bool showsLetter = this->style()->styleHint(QStyle::SH_UnderlineShortcut, &option, this) != 0;
+        this->style()->drawItemText(&painter, words, showsLetter ? flags : flags | Qt::TextHideMnemonic, this->palette(), this->isEnabled(), this->text(), QPalette::WindowText);
         if (this->hasFocus() && (option.state & QStyle::State_KeyboardFocusChange) != 0) {
             QStyleOptionFocusRect focus;
             focus.QStyleOption::operator=(option);

@@ -21,6 +21,7 @@
 #include "language_switch.h"
 #include "settings/program_scale.h"
 #include "settings/scaled_style.h"
+#include "settings/underlined_letters.h"
 
 #include <QApplication>
 #include <QEvent>
@@ -36,9 +37,10 @@
 #include <iterator>
 
 // --- Version ------------------------------------------------------------
-// appearance.cpp 0.1.66
+// appearance.cpp 0.2.112
 
 // --- Version history ----------------------------------------------------
+// v0.2.112: The underlined letters show only while Alt is held
 // v0.1.66: Import and Export
 // v0.0.35: CHANGED FROM THE SHARED COPY: the program's font and style hold for every widget, whatever the desktop sets
 // v0.0.30: CHANGED FROM THE SHARED COPY: only the languages this version has a translation of are shown or chosen
@@ -70,6 +72,7 @@ Appearance::Appearance(QSettings& settings, std::optional<Theme> asked, QObject*
     , m_language(languageOf(settings))
 {
     useProgramStyle();
+    UnderlinedLetters::follow();
     // A value that is not a number gives the standard size, never the smallest.
     bool isNumber = false;
     const int scale = keptValue(settings, scaleField, standardScale).toInt(&isNumber);

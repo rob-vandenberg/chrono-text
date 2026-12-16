@@ -1,10 +1,11 @@
 cmake_minimum_required(VERSION 3.16)
-project(chrono-text VERSION 0.2.111 LANGUAGES CXX)
+project(chrono-text VERSION 0.2.112 LANGUAGES CXX)
 
 # --- Version ------------------------------------------------------------
-# CMakeLists.txt 0.2.111
+# CMakeLists.txt 0.2.112
 
 # --- Version history ----------------------------------------------------
+# v0.2.112: The underlined letters
 # v0.2.111: The question about a key in use
 # v0.2.110: The ends of the rows of a list of sections
 # v0.2.109: The texts of replace steps
@@ -154,6 +155,7 @@ add_library(chrono_text_core STATIC
     src/settings/program_scale.cpp
     src/settings/scaled_sizes.cpp
     src/settings/scaled_style.cpp
+    src/settings/underlined_letters.cpp
     src/settings/color_square.cpp
     src/settings/settings_folder.cpp
     src/settings/theme.cpp
