@@ -25,9 +25,10 @@ class QLineEdit;
 class QPushButton;
 
 // --- Version ------------------------------------------------------------
-// opening_page.h 0.2.85
+// opening_page.h 0.2.90
 
 // --- Version history ----------------------------------------------------
+// v0.2.90: The extension of session files works
 // v0.2.85: Follow symbolic links in Folder as Workspace
 // v0.1.57: Save As starts with All types
 // v0.1.55: Initial release
@@ -51,6 +52,7 @@ public:
     QCheckBox *detectBox() const { return m_detect; }
     QCheckBox *allTypesBox() const { return m_allTypes; }
     QCheckBox *linksBox() const { return m_links; }
+    QLineEdit *sessionField() const { return m_session; }
     QCheckBox *saveAllBox() const { return m_saveAll; }
 
 protected:
@@ -72,6 +74,7 @@ private:
     QCheckBox *m_saveAll;
     QCheckBox *m_allTypes;
     QCheckBox *m_links;
+    QLineEdit *m_session;
 };
 
 } // namespace chrono_text

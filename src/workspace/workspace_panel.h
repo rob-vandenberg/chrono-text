@@ -28,9 +28,10 @@ class QToolButton;
 class QTreeWidgetItem;
 
 // --- Version ------------------------------------------------------------
-// workspace_panel.h 0.2.89
+// workspace_panel.h 0.2.90
 
 // --- Version history ----------------------------------------------------
+// v0.2.90: Sessions
 // v0.2.89: Open in Terminal
 // v0.2.87: addFolder() is for the File menu too
 // v0.2.85: Initial release
@@ -65,8 +66,8 @@ public:
 
     // File › Open Folder as Workspace..., and Add... in the panel.
     void chooseFolder();
-    // Opens the panel with the folder in it.
-    void addFolder(const QString &folder);
+    // Opens the panel with the folder in it, and these in it unfolded.
+    void addFolder(const QString &folder, const QStringList &unfolded = {});
     // The menu of a row, or of the empty room (null).
     QMenu *showMenu(QTreeWidgetItem *row, const QPoint &place);
 

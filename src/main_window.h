@@ -31,6 +31,7 @@ class DocumentMapPanel;
 class WorkspacePanel;
 class FunctionListPanel;
 class DiskCommands;
+class SessionCommands;
 class Toolbar;
 class DockPanel;
 class MenuBarView;
@@ -59,9 +60,10 @@ class DocumentCommands;
 }
 
 // --- Version ------------------------------------------------------------
-// main_window.h 0.2.89
+// main_window.h 0.2.90
 
 // --- Version history ----------------------------------------------------
+// v0.2.90: Sessions
 // v0.2.89: Commands for the file on disk
 // v0.2.88: The menu bar can be hidden; panels open again
 // v0.2.87: The toolbar; text commands do nothing from a panel
@@ -148,6 +150,7 @@ public:
     // The panels that can open again at the next start, in the order of Settings.
     std::vector<chrono_text::DockPanel *> reopeningPanels() const;
     chrono_text::DiskCommands *diskCommands() const { return m_disk; }
+    chrono_text::SessionCommands *sessionCommands() const { return m_sessions; }
     chrono_text::Toolbar *toolbar() const { return m_toolbar; }
     chrono_text::ResultsPanel *resultsPanel() const { return m_results; }
     chrono_text::IncrementalSearch *incrementalSearch() const { return m_incremental; }
@@ -253,6 +256,7 @@ private:
     chrono_text::FunctionListPanel *m_functions = nullptr;
     chrono_text::Toolbar *m_toolbar = nullptr;
     chrono_text::DiskCommands *m_disk = nullptr;
+    chrono_text::SessionCommands *m_sessions = nullptr;
     chrono_text::MenuBarView *m_menuBarView = nullptr;
     chrono_text::TabButtons *m_tabButtons = nullptr;
     bool m_hasPainted = false;

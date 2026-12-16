@@ -35,9 +35,10 @@ class QWidget;
 #include <functional>
 
 // --- Version ------------------------------------------------------------
-// file_commands.h 0.2.89
+// file_commands.h 0.2.90
 
 // --- Version history ----------------------------------------------------
+// v0.2.90: Sessions
 // v0.2.89: Renamed and trashed files
 // v0.2.84: Closes several chosen tabs
 // v0.2.83: Two areas of tabs: a document with two tabs
@@ -81,6 +82,20 @@ public:
     void openPaths(const QStringList &paths);
     // Opens one file, or makes its tab current when it is open already; null when it could not be opened.
     Document *openPath(const QString &path);
+    // Reads a file into a document that has no tab yet; null when it can't be read. Without an encoding the file tells it.
+    Document *read(const QString &file, const QString &encoding = {}) const;
+    // That with this file; null when no tab has it.
+    Document *openDocument(const QString &path) const { return documentWithPath(path); }
+    // A file came in a tab in another way than by the commands here.
+    void tellOpened(const QString &path) { emit fileOpened(path); }
+    // Opens a file that the settings make a session, instead of showing its text: those of open(), the command line and of dropping.
+    struct Sessions {
+        std::function<bool(const QString &path)> isSession;
+        std::function<void(const QString &path)> load;
+    };
+    void setSessions(Sessions sessions) { m_sessions = std::move(sessions); }
+    // Where Open and Save start, when they start in the folder used last.
+    void rememberFolder(const QString &path);
     // Where Open starts; empty: nothing says so.
     QString startFolder() const;
 
@@ -156,8 +171,6 @@ private:
     bool readUnreachable(Document *document);
     // What the file on disk asks for now. `isAsked`: the user wants it, so also a file that is not watched.
     void check(Document *document, bool isAsked = false);
-    // Where Open and Save start; empty where the dialog starts by itself.
-    void rememberFolder(const QString &path);
     QString suggestedPath(const Document *document) const;
 
     DocumentTabs *m_tabs;
@@ -166,6 +179,7 @@ private:
     FileDialogs m_dialogs;
     QSettings *m_settingsFile = nullptr;
     FileSettings m_settings;
+    Sessions m_sessions;
     QStringList m_hiddenLanguages;
     bool m_checkingDisk = false;  // a question about the disk is open: it does not ask again
 };

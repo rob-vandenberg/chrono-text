@@ -57,9 +57,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_settings_of_files.cpp 0.2.85
+// test_settings_of_files.cpp 0.2.90
 
 // --- Version history ----------------------------------------------------
+// v0.2.90: The extension of session files
 // v0.2.85: Follow symbolic links in Folder as Workspace
 // v0.1.60: The page Edit theme is gone
 // v0.1.57: The sub-sections Styles and File types
@@ -92,6 +93,7 @@ private slots:
     void anUnreachableTabIsKeptForTheNextStart();
     void aNewFileAtEveryStart();
     void whereOpenAndSaveStart();
+    void theExtensionOfSessions();
     void watchingAllFilesOrNone();
     void reloadingWithoutAsking();
     void theEncodingOfOpenedFiles();
@@ -522,6 +524,15 @@ void TestSettingsOfFiles::whereOpenAndSaveStart()
     opening->folderField()->setText(path("not there"));
     files()->saveAs(tabs()->documents()[0]);
     QCOMPARE(m_suggested, path("one/a.txt"));
+}
+
+void TestSettingsOfFiles::theExtensionOfSessions()
+{
+    OpeningPage *opening = page<OpeningPage>();
+    QVERIFY(opening->sessionField()->isEnabled());
+    QCOMPARE(opening->sessionField()->text(), QString());
+    opening->sessionField()->setText("ses");
+    QCOMPARE(files()->settings().sessionExtension, QString("ses"));
 }
 
 void TestSettingsOfFiles::watchingAllFilesOrNone()

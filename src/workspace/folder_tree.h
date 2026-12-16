@@ -30,9 +30,10 @@
 class QSettings;
 
 // --- Version ------------------------------------------------------------
-// folder_tree.h 0.2.85
+// folder_tree.h 0.2.90
 
 // --- Version history ----------------------------------------------------
+// v0.2.90: Sessions
 // v0.2.85: Initial release
 
 namespace chrono_text {
@@ -54,6 +55,10 @@ public:
     // Adds a root and goes to it. A folder inside a root is not added: the tree goes to it. One that holds a root is not added either:
     // gives that root; else it gives nothing.
     QString add(const QString &folder);
+    // What is unfolded inside a root.
+    QStringList unfoldedIn(const QString &root) const;
+    // These are unfolded as soon as they show.
+    void unfoldLater(const QStringList &folders);
     // Out of the panel; on disk nothing changes.
     void removeRoot(const QTreeWidgetItem *row);
     void removeAll();

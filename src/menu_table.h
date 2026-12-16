@@ -3,9 +3,10 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// menu_table.h 0.2.89
+// menu_table.h 0.2.90
 
 // --- Version history ----------------------------------------------------
+// v0.2.90: Sessions
 // v0.2.89: File: where the file is, Rename and Move to Trash
 // v0.2.87: The folder of a file in Folder as Workspace
 // v0.2.86: Function List
@@ -199,6 +200,9 @@ enum class Command {
     OpenInDefaultViewer,
     Rename,
     MoveToTrash,
+    LoadSession,
+    SaveSession,
+    RestorePreviousSession,
     FunctionCompletion,
     WordCompletion,
     ParametersHint,

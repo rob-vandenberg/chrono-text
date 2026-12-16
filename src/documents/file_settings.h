@@ -22,9 +22,10 @@
 class QSettings;
 
 // --- Version ------------------------------------------------------------
-// file_settings.h 0.2.85
+// file_settings.h 0.2.90
 
 // --- Version history ----------------------------------------------------
+// v0.2.90: The extension of session files
 // v0.2.85: Links to folders in Folder as Workspace
 // v0.1.57: Append extension
 // v0.1.55: Initial release
@@ -58,6 +59,7 @@ struct FileSettings {
     bool detectsCharacterSet = true;
     bool asksBeforeSaveAll = true;
     bool followsWorkspaceLinks = false;
+    QString sessionExtension;  // a file with it opens as a session; empty: none does
     bool appendsExtension = true;  // of the language type Save As starts with; off: it starts with All types
     // New files
     LineEnding lineEnding = LineEnding::Unix;

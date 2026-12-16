@@ -39,6 +39,7 @@
 #include "document_map/document_map_panel.h"
 #include "documents/document_tabs.h"
 #include "files_on_disk/disk_commands.h"
+#include "sessions/session_commands.h"
 #include "function_list/function_list_panel.h"
 #include "documents/file_commands.h"
 #include "documents/file_dialogs.h"
@@ -89,9 +90,10 @@
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// main_window.cpp 0.2.89
+// main_window.cpp 0.2.90
 
 // --- Version history ----------------------------------------------------
+// v0.2.90: Sessions and Restore Previous Session
 // v0.2.89: Commands for the file on disk; the bar of Incremental Search keeps its keys
 // v0.2.88: The menu bar can be hidden; panels open again
 // v0.2.87: The toolbar; text commands do nothing from a panel
@@ -289,6 +291,8 @@ MainWindow::MainWindow(QSettings *settings, const QString &backupFolder, QWidget
     m_workspace = new chrono_text::WorkspacePanel({.tabs = m_tabs, .files = m_files, .findIn = [this](const QString &folder) { m_finder->openIn(folder); },
                                                    .showMessage = showResult}, m_settings, this);
     m_workspace->followedBy(actionFor(Command::FolderAsWorkspace));
+    m_sessions = new chrono_text::SessionCommands({.tabs = m_tabs, .files = m_files, .workspace = m_workspace, .store = m_session, .window = this}, m_actions);
+    m_files->setSessions({.isSession = [this](const QString &path) { return m_sessions->isSession(path); }, .load = [this](const QString &path) { m_sessions->load(path); }});
     m_functions = new chrono_text::FunctionListPanel(m_tabs, m_settings, this);
     m_functions->followedBy(actionFor(Command::FunctionList));
     guardTextCommands();
@@ -533,8 +537,10 @@ void MainWindow::closeEvent(QCloseEvent *event)
         event->accept();
     } else if (isAnswered || m_files->closeForExit()) {
         // The user has answered for every tab: what was kept of them before must not come back at the next start.
-        if (m_session != nullptr && !(isStored && settings.reopensFiles && m_session->storeAnswered()))
+        if (m_session != nullptr && !(isStored && settings.reopensFiles && m_session->storeAnswered())) {
+            m_session->keepAsPrevious();  // for Restore Previous Session
             m_session->forget();
+        }
         event->accept();
     } else {
         event->ignore();
@@ -856,7 +862,7 @@ void MainWindow::run(Command command)
         m_files->reloadFromDisk(m_tabs->current());
         return;
     default:
-        if (m_tabCommands->run(command) || m_areaCommands->run(command) || m_modes->run(command) || m_fileView->run(command) || m_disk->run(command) || m_view->run(command) || m_completion->run(command) || m_documentCommands->run(command))
+        if (m_tabCommands->run(command) || m_areaCommands->run(command) || m_modes->run(command) || m_fileView->run(command) || m_disk->run(command) || m_sessions->run(command) || m_view->run(command) || m_completion->run(command) || m_documentCommands->run(command))
             return;
         if (const std::optional<std::ptrdiff_t> line = chrono_text::runEditCommand(textArea(), command)) {
             constexpr int moment = 8000;  // milliseconds

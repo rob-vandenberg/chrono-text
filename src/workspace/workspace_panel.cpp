@@ -37,9 +37,10 @@
 #include <QVBoxLayout>
 
 // --- Version ------------------------------------------------------------
-// workspace_panel.cpp 0.2.89
+// workspace_panel.cpp 0.2.90
 
 // --- Version history ----------------------------------------------------
+// v0.2.90: Sessions
 // v0.2.89: Open in Terminal
 // v0.2.85: Initial release
 
@@ -151,9 +152,10 @@ void WorkspacePanel::chooseFolder()
         addFolder(folder);
 }
 
-void WorkspacePanel::addFolder(const QString &folder)
+void WorkspacePanel::addFolder(const QString &folder, const QStringList &unfolded)
 {
     open();
+    m_tree->unfoldLater(unfolded);
     const QString inTheWay = m_tree->add(folder);
     if (inTheWay.isEmpty())
         return;

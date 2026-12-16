@@ -445,3 +445,7 @@ The menu bar can be hidden and comes back with Alt or F10; at its right end are 
 ## 0.2.89 (16 December 2026)
 
 The File menu, first part: a file in the file manager, a terminal or its default program, Rename and Move to Trash. A renaming can never replace a file, because the disk itself refuses it. The bar of Incremental Search now has the same protection as the panels: no key there changes the text.
+
+## 0.2.90 (16 December 2026)
+
+Sessions: Load Session, Save Session, the extension for session files, and Restore Previous Session, which also works when the files of last time aren't reopened at the start. No tab that is open changes by any of them.

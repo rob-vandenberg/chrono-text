@@ -672,6 +672,11 @@ Open it?</source>
         <source>All types (*)</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <location filename="../src/documents/session_store.cpp" line="+188"/>
+        <source>%1 (previous)</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>InsertText</name>
@@ -684,7 +689,7 @@ Open it?</source>
 <context>
     <name>MainWindow</name>
     <message>
-        <location filename="../src/main_window.cpp" line="+863"/>
+        <location filename="../src/main_window.cpp" line="+869"/>
         <source>Line %1 has no number. Nothing was sorted.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1656,7 +1661,7 @@ Open it?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/menus/file_menu.cpp" line="+17"/>
+        <location filename="../src/menus/file_menu.cpp" line="+18"/>
         <source>&amp;File</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1783,6 +1788,11 @@ Open it?</source>
     <message>
         <location line="+1"/>
         <source>Save Sess&amp;ion...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Restore Previous Sess&amp;ion</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -3380,6 +3390,34 @@ Open it?</source>
     </message>
 </context>
 <context>
+    <name>Sessions</name>
+    <message>
+        <location filename="../src/sessions/session_dialogs.cpp" line="+46"/>
+        <source>All types (*)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Session files</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>Load Session</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+8"/>
+        <source>Save Session</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>Save Folder as Workspace too</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>Settings</name>
     <message>
         <location filename="../src/settings_pages/caret_page.cpp" line="+40"/>
@@ -4696,7 +4734,7 @@ Open it?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/settings_pages/opening_page.cpp" line="+41"/>
+        <location filename="../src/settings_pages/opening_page.cpp" line="+42"/>
         <source>Opening and saving</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4717,12 +4755,12 @@ Open it?</source>
     </message>
     <message>
         <location line="+1"/>
-        <location line="+76"/>
+        <location line="+79"/>
         <source>This folder:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-74"/>
+        <location line="-77"/>
         <location filename="../src/settings_pages/startup_page.cpp" line="+59"/>
         <source>Browse...</source>
         <translation type="unfinished"></translation>
@@ -4808,12 +4846,12 @@ Open it?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+0"/>
+        <location line="+1"/>
         <source>Extension of workspace files:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="+1"/>
         <source>Follow symbolic links in Folder as Workspace</source>
         <translation type="unfinished"></translation>
     </message>
@@ -11080,7 +11118,7 @@ Continue?</source>
 <context>
     <name>chrono_text::FileCommands</name>
     <message>
-        <location filename="../src/documents/file_commands.cpp" line="+244"/>
+        <location filename="../src/documents/file_commands.cpp" line="+247"/>
         <source>Amount of files to open is too large</source>
         <translation type="unfinished"></translation>
     </message>
@@ -11091,7 +11129,7 @@ Are you sure to open them?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+22"/>
+        <location line="+37"/>
         <source>Cannot open file</source>
         <translation type="unfinished"></translation>
     </message>
@@ -11118,8 +11156,8 @@ Folder &quot;%2&quot; doesn&apos;t exist.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+6"/>
-        <location line="+72"/>
+        <location line="+8"/>
+        <location line="+63"/>
         <location line="+34"/>
         <location line="+270"/>
         <location line="+113"/>
@@ -11127,8 +11165,8 @@ Folder &quot;%2&quot; doesn&apos;t exist.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-489"/>
-        <location line="+376"/>
+        <location line="-480"/>
+        <location line="+367"/>
         <location line="+113"/>
         <source>Cannot open file &quot;%1&quot;.</source>
         <translation type="unfinished"></translation>
@@ -12452,6 +12490,59 @@ Keep this file in editor?</source>
     </message>
 </context>
 <context>
+    <name>chrono_text::SessionCommands</name>
+    <message>
+        <location filename="../src/sessions/session_commands.cpp" line="+65"/>
+        <source>and %1 more</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+74"/>
+        <source>These files can&apos;t be opened, or aren&apos;t there any more:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+34"/>
+        <source>Load Session</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>&quot;%1&quot; can&apos;t be opened.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>&quot;%1&quot; isn&apos;t a session file, or it is damaged.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+109"/>
+        <source>Save Session</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+9"/>
+        <source>The session is saved without these tabs, because they have no file:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>The disk is full: the session is not saved.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>&quot;%1&quot; can&apos;t be written: the session is not saved.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+17"/>
+        <source>Restore Previous Session</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>chrono_text::StartupPage</name>
     <message>
         <location filename="../src/settings_pages/startup_page.cpp" line="+16"/>
@@ -12563,19 +12654,19 @@ Keep this file in editor?</source>
 <context>
     <name>chrono_text::WorkspacePanel</name>
     <message>
-        <location filename="../src/workspace/workspace_panel.cpp" line="+56"/>
+        <location filename="../src/workspace/workspace_panel.cpp" line="+57"/>
         <source>Choose a folder</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+40"/>
-        <location line="+66"/>
+        <location line="+67"/>
         <location line="+21"/>
         <source>Folder as Workspace</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-86"/>
+        <location line="-87"/>
         <source>Unfold all</source>
         <translation type="unfinished"></translation>
     </message>
@@ -12595,7 +12686,7 @@ Keep this file in editor?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+54"/>
+        <location line="+55"/>
         <source>&quot;%1&quot; can&apos;t be added: it contains &quot;%2&quot;, which is in the panel already. Remove that one first.</source>
         <translation type="unfinished"></translation>
     </message>

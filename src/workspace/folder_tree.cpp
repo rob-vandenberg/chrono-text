@@ -30,9 +30,10 @@
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// folder_tree.cpp 0.2.85
+// folder_tree.cpp 0.2.90
 
 // --- Version history ----------------------------------------------------
+// v0.2.90: Sessions
 // v0.2.85: Initial release
 
 namespace chrono_text {
@@ -193,6 +194,22 @@ QString FolderTree::add(const QString &folder)
     m_keeps.start(0);
     emit rootsChanged();
     return {};
+}
+
+QStringList FolderTree::unfoldedIn(const QString &root) const
+{
+    QStringList folders;
+    for (const QString &each : m_unfolded) {
+        if (isInside(each, root) && each != root)
+            folders << each;
+    }
+    return folders;
+}
+
+void FolderTree::unfoldLater(const QStringList &folders)
+{
+    for (const QString &each : folders)
+        m_unfolded.insert(QDir::cleanPath(each));
 }
 
 void FolderTree::removeRoot(const QTreeWidgetItem *row)

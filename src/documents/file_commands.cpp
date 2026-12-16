@@ -38,9 +38,10 @@
 #include <set>
 
 // --- Version ------------------------------------------------------------
-// file_commands.cpp 0.2.89
+// file_commands.cpp 0.2.90
 
 // --- Version history ----------------------------------------------------
+// v0.2.90: Sessions
 // v0.2.89: Renamed and trashed files
 // v0.2.84: Closes several chosen tabs
 // v0.2.83: Two areas of tabs: a document with two tabs
@@ -227,6 +228,8 @@ void FileCommands::openPaths(const QStringList &paths)
     for (const QString &path : paths) {
         if (QFileInfo(path).isDir())
             openFolder(path);
+        else if (m_sessions.isSession && m_sessions.isSession(path))
+            m_sessions.load(fullPath(path));
         else
             openPath(path);
     }
@@ -251,6 +254,21 @@ bool FileCommands::openFolder(const QString &folder)
     for (const QString &file : files)
         openPath(file);
     return true;
+}
+
+Document *FileCommands::read(const QString &file, const QString &encoding) const
+{
+    QByteArray bytes;
+    if (QFileInfo(file).isDir() || !readWholeFile(file, bytes))
+        return nullptr;
+    Document *document = m_tabs->createDocument();
+    document->setPath(file);
+    const DecodedFile decoded = encoding.isEmpty() ? decodeFile(bytes, {m_settings.detectsCharacterSet, m_settings.opensAsciiAsUtf8}) : decodeFileAs(bytes, encoding);
+    document->setTextFromFile(decoded.text);
+    document->setEncoding(decoded.encoding);
+    document->setLanguage(languages::recognise(file, decoded.text));
+    document->rememberDiskState();
+    return document;
 }
 
 Document *FileCommands::openPath(const QString &path)
@@ -281,20 +299,13 @@ Document *FileCommands::openPath(const QString &path)
             return nullptr;
         }
     }
-    QByteArray bytes;
-    if (!readWholeFile(file, bytes)) {
+    // When the only tab is an unchanged new tab, the opened file takes its place (description 02a section 2.10).
+    Document *replaced = m_tabs->count() == 1 && m_tabs->current()->isEmptyUnchangedNew() ? m_tabs->current() : nullptr;
+    Document *document = read(file);
+    if (document == nullptr) {
         showError(tr("ERROR"), tr("Cannot open file \"%1\".").arg(file));
         return nullptr;
     }
-    // When the only tab is an unchanged new tab, the opened file takes its place (description 02a section 2.10).
-    Document *replaced = m_tabs->count() == 1 && m_tabs->current()->isEmptyUnchangedNew() ? m_tabs->current() : nullptr;
-    Document *document = m_tabs->createDocument();
-    document->setPath(file);
-    const DecodedFile decoded = decodeFile(bytes, {m_settings.detectsCharacterSet, m_settings.opensAsciiAsUtf8});
-    document->setTextFromFile(decoded.text);
-    document->setEncoding(decoded.encoding);
-    document->setLanguage(languages::recognise(file, decoded.text));
-    document->rememberDiskState();
     m_tabs->append(document);
     m_tabs->setCurrent(document);
     if (replaced != nullptr)

@@ -20,18 +20,23 @@
 
 #include "documents/file_settings.h"
 
+#include <QByteArray>
 #include <QJsonObject>
 #include <QObject>
+#include <QPointer>
 #include <QString>
+#include <QStringList>
 #include <QTimer>
 
 #include <map>
+#include <optional>
 #include <set>
 
 // --- Version ------------------------------------------------------------
-// session_store.h 0.2.83
+// session_store.h 0.2.90
 
 // --- Version history ----------------------------------------------------
+// v0.2.90: Restore Previous Session
 // v0.2.83: The second area of tabs
 // v0.1.55: What comes back at the start, and leaving after the questions
 // v0.0.13: Initial release
@@ -57,6 +62,20 @@ public:
     // Shows the tabs kept at the last Exit or the last backup; false when none came back. Unsaved texts always come back,
     // whatever the settings: they are there only when nobody was asked about them.
     bool restore(const FileSettings &settings = {});
+
+    // The session of before this start: it stays what it is while the program runs, and leaving without any file doesn't replace it.
+    // Whether something of it isn't here now.
+    bool hasPrevious() const;
+    struct Restored {
+        int count = 0;        // of the tabs that came
+        QStringList paths;    // the files that came
+        QStringList missing;  // those that are gone or can't be read
+    };
+    // Adds what isn't here. A tab that is open stays as it is: an unsaved text kept for its file comes in a tab of its own.
+    Restored restorePrevious();
+    // After the user answered for every unsaved text, and before forget(): the files that are open are the previous session of the next start.
+    void keepAsPrevious();
+
     // Writes the tabs now; false when they could not be written (a full disk, a folder that cannot be made).
     bool storeNow();
     // After the user answered for every unsaved text: the next start shows the saved files only. No more is written after it.
@@ -68,7 +87,14 @@ public:
 
 private:
     void watch(Document *document);
-    bool store(bool isAnswered);
+    bool store(const QString &folder, bool isAnswered);
+    // A tab of a list, with the text kept for it, or else its file. `isAtStart`: it has its own copy of the text, and a file that is gone shows empty.
+    Document *make(const QJsonObject &tab, const std::optional<QByteArray> &keptText, const FileSettings &settings, bool isAtStart);
+    static std::optional<QByteArray> keptText(const QString &folder, const QJsonObject &tab);
+    // Copies the list of the last time and its texts, before this start changes them.
+    void copyAsPrevious(const QByteArray &listBytes, const QJsonObject &list) const;
+    bool isHere(int index, const QJsonObject &tab) const;
+    Document *documentOf(const QString &path) const;
     void show(const QJsonObject &list, const std::map<int, Document *> &opened);
     void keepSecondArea(QJsonObject &list, const std::map<const Document *, int> &places) const;
     // The document's text area in an area of tabs, or the only one it has.
@@ -77,6 +103,9 @@ private:
     DocumentTabs *m_tabs;
     QString m_folder;
     QTimer m_timer;
+    QString m_previousFolder;
+    QJsonObject m_previous;                       // the list of before this start
+    std::map<int, QPointer<Document>> m_came;     // the tabs that came of it, by their place in the list
     bool m_changed = false;
     std::map<Document *, QJsonObject> m_unreachable;  // what was kept of a tab whose file could not be read
     std::set<Document *> m_edited;  // documents whose text changed since their last backup

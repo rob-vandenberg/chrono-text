@@ -1,9 +1,10 @@
 #include "menus.h"
 
 // --- Version ------------------------------------------------------------
-// file_menu.cpp 0.2.89
+// file_menu.cpp 0.2.90
 
 // --- Version history ----------------------------------------------------
+// v0.2.90: Sessions and Restore Previous Session
 // v0.2.89: File Manager, Terminal, Default Viewer, Rename and Move to Trash
 // v0.2.87: Open Containing Folder: Folder as Workspace
 // v0.2.85: Open Folder as Workspace
@@ -40,8 +41,9 @@ const MenuDefinition &fileMenu()
         {1, QT_TRANSLATE_NOOP("Menu", "Close All Unchanged"), "", Command::CloseAllUnchanged},
         {0, QT_TRANSLATE_NOOP("Menu", "Move to &Trash"), "", Command::MoveToTrash},
         {0, menuSeparator},
-        {0, QT_TRANSLATE_NOOP("Menu", "Load Sess&ion...")},
-        {0, QT_TRANSLATE_NOOP("Menu", "Save Sess&ion...")},
+        {0, QT_TRANSLATE_NOOP("Menu", "Load Sess&ion..."), "", Command::LoadSession},
+        {0, QT_TRANSLATE_NOOP("Menu", "Save Sess&ion..."), "", Command::SaveSession},
+        {0, QT_TRANSLATE_NOOP("Menu", "Restore Previous Sess&ion"), "", Command::RestorePreviousSession},
         {0, menuSeparator},
         {0, QT_TRANSLATE_NOOP("Menu", "&Print..."), "Ctrl+P"},
         {0, QT_TRANSLATE_NOOP("Menu", "Print No&w")},

@@ -535,7 +535,7 @@ to 4), and the owner's decisions.
       exist, as by default. Save As of a file follows it too. Changed by another program: watch the current file (the default), all open files (when the window
       gets the focus, one question at a time, and then back to the tab the user was in), or none; Reload without asking (off), never for a tab with
       unsaved changes or a deleted file; Go to the last line after it (off). Detect the encoding (on); off, a BOM, a declaration and valid UTF-8
-      still count, and anything else is ANSI. Save As starts with All types (off), see Documents, item 3a. Ask before Save All (on). Follow symbolic links in Folder as Workspace (off), see there. Grey: Dropping a folder, and the extensions of session and workspace files.
+      still count, and anything else is ANSI. Save As starts with All types (off), see Documents, item 3a. Ask before Save All (on). Follow symbolic links in Folder as Workspace (off), see there. Extension of session files (empty): a file with it opens as a session, see Sessions. Grey: Dropping a folder, and the extension of workspace files.
    3. New files. Line ending (Unix), encoding (UTF-8) and language (Normal Text) of new tabs, not of open ones. Saved under a name that tells no
       language, the file keeps it. The first line becomes the tab's name (off): for new files until they are saved, at most 60 characters,
       also as the name Save As starts with; without text in the first line it is "new <n>". Open ANSI files as UTF-8 (on): off, a file with only
@@ -863,6 +863,15 @@ to 4), and the owner's decisions.
 4. For a tab without a file Rename... changes only the name of the tab; it can't be empty or the name of another tab. The name is kept between starts and offered at the first save.
 5. Move to Trash asks, with Cancel as default; with unsaved changes the question says that they are lost. The file goes to the trash of the desktop, from which it can be put back, and its tabs close. When that isn't possible, a sentence says so and the file stays: it is never deleted for good.
 6. All this is for the active tab, also in the menu of a tab. A tab without a file has only Rename... With several tabs chosen in the Document List they are grey.
+
+### Sessions (the File menu; description 21, version 18)
+
+1. Save Session... writes the tabs with a file to a session file, in the XML format of the reference program, so that such files go both ways: of every tab the path, the area it is in, selection and view, language, character set, Read-Only, pin, color, word wrap, bookmarks and folded lines. The tick "Save Folder as Workspace too" (off; grey without folders there) adds the folders of that panel with what is unfolded. Tabs with text but without a file are named in one message after it. Without any tab with a file the item is grey.
+2. Load Session... adds the files of a session to the tabs. A tab that is open stays as it is, with its unsaved changes, color and place. Files that are gone or can't be read, and paths of Windows, are named in one message. A file that isn't a session, or is damaged, gives a sentence and nothing changes. Folders come in Folder as Workspace, beside those that are there. A language other than the file's own counts as chosen by hand.
+3. With Settings › Files › Opening and saving › Extension of session files, a file with that extension opens as a session from Open... and the command line; from the recent files and the panels it opens as text.
+4. Restore Previous Session brings back the tabs of when the program was last left, as the start does with Reopen the files of last time, also when that setting is off. It is grey when they are all here. What is open stays. Files that are gone are named in one message. It works more than once: a tab that came back and was closed comes back again, with the unsaved text it had then.
+5. An unsaved text that was kept for a file that is open again comes in a tab of its own, without a file, named as "notes (previous).txt".
+6. Leaving the program without any file or unsaved text keeps the session of before. With Reopen the files of last time off, the files that were open when the program was left are kept, and no unsaved text, because leaving has asked about it.
 
 ### Function List (the View menu; description 20, version 16)
 

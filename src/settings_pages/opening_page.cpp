@@ -28,9 +28,10 @@
 #include <QVBoxLayout>
 
 // --- Version ------------------------------------------------------------
-// opening_page.cpp 0.2.85
+// opening_page.cpp 0.2.90
 
 // --- Version history ----------------------------------------------------
+// v0.2.90: The extension of session files works
 // v0.2.85: Follow symbolic links in Folder as Workspace
 // v0.1.57: Save As starts with All types
 // v0.1.55: Initial release
@@ -61,8 +62,8 @@ OpeningPage::OpeningPage(FileCommands &files, QSettings &settings)
     m_saveAll = tick(saving, QT_TRANSLATE_NOOP("Settings", "Ask before Save All"));
     QVBoxLayout *sessions = group(QT_TRANSLATE_NOOP("Settings", "Sessions and workspaces"));
     constexpr int extensionWidth = 80;
-    for (const char *label : {QT_TRANSLATE_NOOP("Settings", "Extension of session files:"), QT_TRANSLATE_NOOP("Settings", "Extension of workspace files:")})
-        setUsable(field(sessions, label, Place::Normal, extensionWidth), false);  // come later
+    m_session = field(sessions, QT_TRANSLATE_NOOP("Settings", "Extension of session files:"), Place::Normal, extensionWidth);
+    setUsable(field(sessions, QT_TRANSLATE_NOOP("Settings", "Extension of workspace files:"), Place::Normal, extensionWidth), false);  // comes later
     m_links = tick(sessions, QT_TRANSLATE_NOOP("Settings", "Follow symbolic links in Folder as Workspace"));
     comesLater(dropped);
 
@@ -73,7 +74,8 @@ OpeningPage::OpeningPage(FileCommands &files, QSettings &settings)
                 take();
         });
     }
-    connect(m_folder, &QLineEdit::textChanged, this, &OpeningPage::take);
+    for (QLineEdit *each : {m_folder, m_session})
+        connect(each, &QLineEdit::textChanged, this, &OpeningPage::take);
     connect(m_browse, &QPushButton::clicked, this, &OpeningPage::browse);
     for (QCheckBox *box : {m_reload, m_lastLine, m_detect, m_saveAll, m_allTypes, m_links})
         connect(box, &QCheckBox::toggled, this, &OpeningPage::take);
@@ -93,6 +95,7 @@ void OpeningPage::show(const FileSettings &files)
     m_saveAll->setChecked(files.asksBeforeSaveAll);
     m_allTypes->setChecked(!files.appendsExtension);
     m_links->setChecked(files.followsWorkspaceLinks);
+    m_session->setText(files.sessionExtension);
 }
 
 void OpeningPage::read(FileSettings &files) const
@@ -106,6 +109,7 @@ void OpeningPage::read(FileSettings &files) const
     files.asksBeforeSaveAll = m_saveAll->isChecked();
     files.appendsExtension = !m_allTypes->isChecked();
     files.followsWorkspaceLinks = m_links->isChecked();
+    files.sessionExtension = m_session->text();
 }
 
 void OpeningPage::showUsable()
