@@ -1,10 +1,11 @@
 cmake_minimum_required(VERSION 3.16)
-project(chrono-text VERSION 0.2.74 LANGUAGES CXX)
+project(chrono-text VERSION 0.2.75 LANGUAGES CXX)
 
 # --- Version ------------------------------------------------------------
-# CMakeLists.txt 0.2.74
+# CMakeLists.txt 0.2.75
 
 # --- Version history ----------------------------------------------------
+# v0.2.75: The Edit menu: Indent, Convert Case, Line Operations and Blank Operations
 # v0.2.74: Replace in Files
 # v0.2.73: Find in Files
 # v0.2.72: The list of search results
@@ -237,6 +238,15 @@ add_library(chrono_text_core STATIC
     src/search/finder_files.cpp
     src/search/search_progress_window.cpp
     src/documents/text_file.cpp
+    src/documents/file_attributes.cpp
+    src/edit_commands/blank_operations.cpp
+    src/edit_commands/edit_commands.cpp
+    src/edit_commands/letter_case.cpp
+    src/edit_commands/line_block.cpp
+    src/edit_commands/line_marks.cpp
+    src/edit_commands/line_operations.cpp
+    src/edit_commands/line_order.cpp
+    src/edit_commands/split_lines.cpp
     src/documents/file_identity.cpp
     src/search_results/files_run.cpp
     src/search_results/replace_in_files.cpp
@@ -528,6 +538,18 @@ target_compile_options(test_bookmarks PRIVATE -Wall -Wextra -Wpedantic)
 target_link_libraries(test_bookmarks PRIVATE chrono_text_core Qt6::Test)
 add_test(NAME test_bookmarks COMMAND test_bookmarks)
 set_tests_properties(test_bookmarks PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+
+add_executable(test_edit_menu tests/test_edit_menu.cpp)
+target_compile_options(test_edit_menu PRIVATE -Wall -Wextra -Wpedantic)
+target_link_libraries(test_edit_menu PRIVATE chrono_text_core Qt6::Test)
+add_test(NAME test_edit_menu COMMAND test_edit_menu)
+set_tests_properties(test_edit_menu PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+
+add_executable(test_file_attributes tests/test_file_attributes.cpp)
+target_compile_options(test_file_attributes PRIVATE -Wall -Wextra -Wpedantic)
+target_link_libraries(test_file_attributes PRIVATE chrono_text_core Qt6::Test)
+add_test(NAME test_file_attributes COMMAND test_file_attributes)
+set_tests_properties(test_file_attributes PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
 
 add_executable(test_highlights tests/test_highlights.cpp)
 target_compile_options(test_highlights PRIVATE -Wall -Wextra -Wpedantic)

@@ -3,9 +3,10 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// menu_table.h 0.2.73
+// menu_table.h 0.2.75
 
 // --- Version history ----------------------------------------------------
+// v0.2.75: The Edit menu: Indent, Convert Case, Line Operations and Blank Operations
 // v0.2.73: Find in Files
 // v0.2.72: The list of search results
 // v0.2.70: Bookmarks and changed lines
@@ -92,6 +93,49 @@ enum class Command {
     RemoveOtherLines,
     InverseBookmarks,
     CustomText,
+    IncreaseLineIndent,
+    DecreaseLineIndent,
+    ProperCase,
+    ProperCaseBlend,
+    SentenceCase,
+    SentenceCaseBlend,
+    InvertCase,
+    RandomCase,
+    DuplicateLine,
+    RemoveDuplicateLines,
+    RemoveConsecutiveDuplicateLines,
+    SplitLines,
+    JoinLines,
+    MoveLineUp,
+    MoveLineDown,
+    RemoveEmptyLines,
+    RemoveBlankLines,
+    InsertLineAbove,
+    InsertLineBelow,
+    ReverseLines,
+    RandomizeLines,
+    SortCharacterAscending,
+    SortCharacterIgnoringCaseAscending,
+    SortLocaleAscending,
+    SortIntegersAscending,
+    SortDecimalCommaAscending,
+    SortDecimalDotAscending,
+    SortLengthAscending,
+    SortCharacterDescending,
+    SortCharacterIgnoringCaseDescending,
+    SortLocaleDescending,
+    SortIntegersDescending,
+    SortDecimalCommaDescending,
+    SortDecimalDotDescending,
+    SortLengthDescending,
+    TrimTrailing,
+    TrimLeading,
+    TrimBoth,
+    EndingsToSpaces,
+    TrimBothAndEndingsToSpaces,
+    TabsToSpaces,
+    SpacesToTabs,
+    LeadingSpacesToTabs,
 };
 
 // The text of a separator line.

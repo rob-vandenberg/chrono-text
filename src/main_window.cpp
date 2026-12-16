@@ -1,5 +1,6 @@
 #include "main_window.h"
 
+#include "edit_commands/edit_commands.h"
 #include "highlights/text_highlights.h"
 
 #include "c_about_box.h"
@@ -65,9 +66,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// main_window.cpp 0.2.73
+// main_window.cpp 0.2.75
 
 // --- Version history ----------------------------------------------------
+// v0.2.75: The Edit menu: Indent, Convert Case, Line Operations and Blank Operations
 // v0.2.73: Find in Files
 // v0.2.72: The list of search results
 // v0.2.71: The same word elsewhere, matching tags and links
@@ -683,6 +685,12 @@ void MainWindow::run(Command command)
         return;
     case Command::ReloadFromDisk:
         m_files->reloadFromDisk(m_tabs->current());
+        return;
+    default:
+        if (const std::optional<std::ptrdiff_t> line = chrono_text::runEditCommand(textArea(), command)) {
+            constexpr int moment = 8000;  // milliseconds
+            statusBar()->showMessage(tr("Line %1 has no number. Nothing was sorted.").arg(m_localization.number(static_cast<double>(*line), 0)), moment);
+        }
         return;
     }
 }

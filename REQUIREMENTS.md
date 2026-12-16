@@ -673,6 +673,28 @@ to 4), and the owner's decisions.
    the encoding can't hold the new text or doesn't fit the bytes, changed by another program, the disk is full, not writable, too large, a regular expression that takes too long. It names 15, and the number of the others.
 6. Cancel stops between two files; what was replaced stays, and the line says how much, with "(stopped)". Tabs are not changed after Cancel.
 
+### The Edit menu: lines, blanks, indent and case (description 19, version 7)
+
+1. The commands of Indent, Line Operations and Blank Operations work on the selected lines. A line that is partly selected counts whole; one where the selection only ends at its start doesn't. Without a selection
+   they work on the line of the caret or on the whole text. Each is one step for Undo. Nothing to change: no unsaved change, and the selection stays. Afterwards the selection covers the changed lines, the view stays,
+   and bookmarks stay with their lines, also with Undo and Redo. With a block of columns or several carets nothing happens, but for Convert Case and the sorts. A million lines take at most seconds.
+2. Indent: the line of the caret or the selected lines, one indent of the language more or less. An empty line among others stays empty.
+3. Convert Case, for what is selected, also a block or several selections: Proper Case and Sentence case, each also as blend, where the other letters stay; iNVERT and ranDOm. An apostrophe inside a word starts no new
+   word. A sentence starts at the beginning, after . ! ? with a blank behind it, and after an empty line.
+4. Line Operations:
+   1. Duplicate Current Line puts the copy below; the caret stays. Remove Duplicate Lines keeps the first of each; Remove Consecutive Duplicate Lines only looks at the line above. Capitals and blanks count.
+   2. Split Lines splits between words, at the last edge column or else at the width of the window. A word that is wider stays whole. The blank stays at the end of the line, so Join Lines gives the same line again.
+      Join Lines: two selected lines or more become one, with one space between them where there is none.
+   3. Move Up and Move Down change places with the line next to them. Insert Blank Line Above and Below: the caret goes to the new line. Remove Empty Lines, also with the lines of only spaces and tabs.
+   4. Reverse, Randomize and fourteen sorts; equal lines keep their order. With a block selected, its columns decide. By character, ignoring case, in the order of the desktop's language, as integers (numbers inside the
+      text count as numbers; a minus counts at the start or behind a blank), as decimals with a comma or a dot (the number each line starts with; empty lines come first, also descending; a line without a number stops the
+      sort and the status bar names it), and by length in characters.
+   5. What stands behind the last line ending is no line. The last line keeps having no line ending when it had none.
+5. Blank Operations: trim spaces and tabs at the end, the start or both; EOL to Space: the lines become one, with a space for each line ending between them, and the ending of the last one stays; TAB to Space up to the
+   next tab stop; Space to TAB for all blanks or those at the start, where a single space behind a word stays.
+6. A save and Replace in Files keep a file's access rules (ACLs) and its other extended attributes, with its owner and group as far as the system allows it. What can't be kept never gives anybody more rights than
+   before. A drive that knows none of these: the save goes on.
+
 ### Bookmarks and changed lines (the Search menu; description 17, version 2)
 
 1. A bookmark is a blue round mark in a margin of its own between the line numbers and the text. A click there sets or clears one, and so does Toggle Bookmark for the line of the

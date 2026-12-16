@@ -15,7 +15,7 @@ The order in which Chrono Text is built. The owner decides the order and may cha
 | 9 | The Theme Editor: a window of its own to make and change themes, with a sample and live in the text; own keywords and extensions per language; export and import of the settings | Done |
 | 10 | The Search menu: Go to and the other missing commands | Done |
 | 11 | Find and Replace in Files | Done |
-| 12 | The Edit menu: the missing commands | Not started |
+| 12 | The Edit menu: the missing commands | In progress |
 | 13 | The View menu: the missing commands | Not started |
 | 14 | The File menu: the missing commands, and Restore Previous Session | Not started |
 | 15 | Mark: marking lines that match a search, and the functions on marked lines | Not started |

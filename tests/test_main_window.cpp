@@ -16,9 +16,10 @@
 #include <QtTest>
 
 // --- Version ------------------------------------------------------------
-// test_main_window.cpp 0.2.73
+// test_main_window.cpp 0.2.75
 
 // --- Version history ----------------------------------------------------
+// v0.2.75: The Edit menu: Indent, Convert Case, Line Operations and Blank Operations
 // v0.2.73: Find in Files
 // v0.2.70: Bookmarks and changed lines
 // v0.2.69: The commands of the Search menu that go to a place
@@ -294,6 +295,49 @@ void TestMainWindow::onlyTheWorkingItemsAreEnabled()
                                    "Remove Bookmarked Lines",
                                    "Remove Non-Bookmarked Lines",
                                    "Inverse Bookmarks",
+                                   "Increase Line Indent",
+                                   "Decrease Line Indent",
+                                   "&Proper Case",
+                                   "Proper Case (blend)",
+                                   "&Sentence case",
+                                   "Sentence case (blend)",
+                                   "&iNVERT cASE",
+                                   "&ranDOm CasE",
+                                   "Duplicate Current Line",
+                                   "Remove Duplicate Lines",
+                                   "Remove Consecutive Duplicate Lines",
+                                   "Split Lines",
+                                   "Join Lines",
+                                   "Move Up Current Line",
+                                   "Move Down Current Line",
+                                   "Remove Empty Lines",
+                                   "Remove Empty Lines (Containing Blank characters)",
+                                   "Insert Blank Line Above Current",
+                                   "Insert Blank Line Below Current",
+                                   "Reverse Line Order",
+                                   "Randomize Line Order",
+                                   "Sort Lines Lexicographically Ascending",
+                                   "Sort Lines Lex. Ascending Ignoring Case",
+                                   "Sort Lines In Locale Order Ascending",
+                                   "Sort Lines As Integers Ascending",
+                                   "Sort Lines As Decimals (Comma) Ascending",
+                                   "Sort Lines As Decimals (Dot) Ascending",
+                                   "Sort Lines By Length Ascending",
+                                   "Sort Lines Lexicographically Descending",
+                                   "Sort Lines Lex. Descending Ignoring Case",
+                                   "Sort Lines In Locale Order Descending",
+                                   "Sort Lines As Integers Descending",
+                                   "Sort Lines As Decimals (Comma) Descending",
+                                   "Sort Lines As Decimals (Dot) Descending",
+                                   "Sort Lines By Length Descending",
+                                   "Trim Trailing Space",
+                                   "Trim Leading Space",
+                                   "Trim Leading and Trailing Space",
+                                   "EOL to Space",
+                                   "Trim both and EOL to Space",
+                                   "TAB to Space",
+                                   "Space to TAB (All)",
+                                   "Space to TAB (Leading)",
                                    "Custom Text...", QString(QChar(0x26a0)), QString(QChar(0x2014)), "%date%"};
     // Every item of the Encoding menu works, and every language of the Language menu.
     QSet<QString> encodingItems;

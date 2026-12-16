@@ -267,3 +267,7 @@ C++20, Qt 6 Widgets, built with CMake.
     same pieces give the old bytes; else the file isn't written. `replaceWholeFile()` writes a new file beside the old one, compares the old one once more with what was read, by its bytes and its `FileIdentity`,
     and only then puts the new one in its place. It never writes into the old file.
 98. `ReplaceInFiles` leaves files that are open to the Finder, which replaces in the tabs as Replace All in All Opened Documents does.
+99. `src/edit_commands/`: `runEditCommand()` runs a command of the Edit menu. `LineBlock` reads the lines a command works on, and puts others in their place: it finds what differs, and sets the selection and the view.
+    More than 10,000 separate changes go in as one, because the text area needs time for each.
+100. `LineMarks` keeps the bookmarks with their lines when lines change places. It puts two numbers in the history of Undo, around the change; the text area gives them back at Undo and Redo.
+101. `file_attributes::take()` gives the new file of a save the owner, group, permissions, access rules and other attributes of the old one, before the text is written.

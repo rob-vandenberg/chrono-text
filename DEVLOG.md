@@ -385,3 +385,7 @@ Find in Files with its filters, its small window with Cancel and its settings. T
 ## 0.2.74 (16 December 2026)
 
 Replace in Files. Step 11 is done.
+
+## 0.2.75 (16 December 2026)
+
+The Edit menu: Indent, Convert Case, Line Operations and Blank Operations. A save keeps the access rules and the other attributes of a file.

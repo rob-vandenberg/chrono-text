@@ -612,7 +612,12 @@
 <context>
     <name>MainWindow</name>
     <message>
-        <location filename="../src/main_window.cpp" line="+697"/>
+        <location filename="../src/main_window.cpp" line="+692"/>
+        <source>Line %1 has no number. Nothing was sorted.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+13"/>
         <source>Clear Change History</source>
         <translation type="unfinished"></translation>
     </message>
@@ -625,7 +630,7 @@
 <context>
     <name>Menu</name>
     <message>
-        <location filename="../src/menus/edit_menu.cpp" line="+17"/>
+        <location filename="../src/menus/edit_menu.cpp" line="+18"/>
         <source>&amp;Edit</source>
         <translation type="unfinished"></translation>
     </message>

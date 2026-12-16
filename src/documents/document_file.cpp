@@ -18,20 +18,17 @@
 
 #include "documents/document_file.h"
 
+#include "documents/file_attributes.h"
 #include <QFile>
 #include <QFileInfo>
 #include <QSaveFile>
 #include <QStorageInfo>
 
-#include <sys/stat.h>
-#include <unistd.h>
-
-#include <cerrno>
-
 // --- Version ------------------------------------------------------------
-// document_file.cpp 0.2.74
+// document_file.cpp 0.2.75
 
 // --- Version history ----------------------------------------------------
+// v0.2.75: A file keeps its access rules and its other attributes
 // v0.2.74: Replace in Files
 // v0.0.11: Initial release
 
@@ -62,8 +59,12 @@ WriteResult writeWholeFile(const QString &path, const QByteArray &bytes)
     QSaveFile file(path);
     // A folder that takes no new file still lets a writable file in it be saved.
     file.setDirectWriteFallback(true);
-    if (file.open(QIODevice::WriteOnly) && file.write(bytes) == bytes.size() && file.commit())
-        return WriteResult::Written;
+    if (file.open(QIODevice::WriteOnly)) {
+        // A drive that doesn't know them doesn't keep the text from being saved.
+        static_cast<void>(file_attributes::take(file, path));
+        if (file.write(bytes) == bytes.size() && file.commit())
+            return WriteResult::Written;
+    }
     file.cancelWriting();
     return hasRoomFor(path, bytes) ? WriteResult::Failed : WriteResult::DiskFull;
 }
@@ -79,18 +80,14 @@ ReplaceResult replaceWholeFile(const QString &path, const QByteArray &bytes, con
     const auto failed = [&] { return hasRoomFor(path, bytes) ? ReplaceResult::Failed : ReplaceResult::DiskFull; };
     if (!file.open(QIODevice::WriteOnly))
         return failed();
+    if (!file_attributes::take(file, path)) {
+        file.cancelWriting();
+        return ReplaceResult::Failed;
+    }
     if (file.write(bytes) != bytes.size() || !file.flush()) {
         const ReplaceResult result = failed();
         file.cancelWriting();
         return result;
-    }
-    // Somebody else's file keeps its owner where the system allows it, and its group; the permissions come last, as these can take some away.
-    if (fchown(file.handle(), before.identity.owner, before.identity.group) != 0 && fchown(file.handle(), static_cast<uid_t>(-1), before.identity.group) != 0)
-        errno = 0;
-    constexpr mode_t permissions = 07777;
-    if (fchmod(file.handle(), before.identity.mode & permissions) != 0) {
-        file.cancelWriting();
-        return ReplaceResult::Failed;
     }
     if (isUnwanted) {
         file.cancelWriting();
