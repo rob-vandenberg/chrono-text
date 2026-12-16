@@ -41,9 +41,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_settings_search.cpp 0.1.60
+// test_settings_search.cpp 0.2.70
 
 // --- Version history ----------------------------------------------------
+// v0.2.70: The margin marks work
 // v0.1.60: The page Edit theme is gone
 // v0.1.59: The clearer names in Settings
 // v0.1.58: The page Styles lists the themes too
@@ -220,7 +221,11 @@ void TestSettingsSearch::typingLeavesTheSectionsThatMatchAndEmptyingBringsThemBa
     m_window->searchField()->clear();
     QCOMPARE(rows(*m_window), all);
     QCOMPARE(m_window->currentSection(), 3);  // the open one stays open
-    type("bookmarks");  // a grey setting
+    type("show bookmarks");
+    QCOMPARE(rows(*m_window), QStringList({"Text area", "Margins"}));
+    type("bookmarks");  // the commands too
+    QCOMPARE(rows(*m_window), QStringList({"Text area", "Margins", "Keyboard shortcuts", "Search"}));
+    type("distraction free");  // a grey setting
     QCOMPARE(rows(*m_window), QStringList({"Text area", "Margins"}));
     type("margins/border");  // the name of the reference program's page
     QCOMPARE(rows(*m_window), QStringList({"Text area", "Margins"}));

@@ -246,3 +246,7 @@ C++20, Qt 6 Widgets, built with CMake.
     `ShortcutOverride`. Its background has an indicator of its own, so that it and Find don't clear each other's. The number of a match is counted in two turns: up to the match, then the rest.
 87. `brackets` lets Scintilla color the whole text before it looks for a partner: in text without colors every bracket would count. `findCharacter()` reads the text with the iterator of the
     regular expressions, so that a character of several bytes is one.
+88. Bookmarks are marker 20 of Scintilla; `bookmarks` holds everything about them, and `SessionStore` keeps their lines. Scintilla gives the bookmark of a line that goes to the line above, so
+    the commands that remove lines clear the bookmarks first.
+89. `changed_lines` uses the change history of Scintilla, which can only begin when there is nothing to undo: `Document` begins it when a text is read. Its markers are always on, because the
+    commands find the lines by them; `MarginMarks` makes them invisible when the margin is off, or they would color the whole line.

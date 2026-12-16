@@ -50,9 +50,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_settings_appearance.cpp 0.1.60
+// test_settings_appearance.cpp 0.2.70
 
 // --- Version history ----------------------------------------------------
+// v0.2.70: The margin marks work
 // v0.1.60: The page Edit theme is gone
 // v0.1.59: The clearer names in Settings
 // v0.1.57: The sub-sections Styles and File types
@@ -494,7 +495,7 @@ void TestSettingsAppearance::greySettingsChangeAndKeepNothing()
     };
     QCOMPARE(greyBoxes(3), QStringList());
     QCOMPARE(greyBoxes(4).size(), 4);   // word wrap
-    QCOMPARE(greyBoxes(5).size(), 9);   // margin marks, folding, and the background beyond an edge there is not
+    QCOMPARE(greyBoxes(5).size(), 6);   // folding, and the background beyond an edge there is not
     for (int page = 6; page <= 7; ++page) {
         CSettingsSection *section = m_preferences->window()->section(page);
         QCOMPARE(greyBoxes(page).size(), section->findChildren<QAbstractButton *>().size());
@@ -507,7 +508,7 @@ void TestSettingsAppearance::greySettingsChangeAndKeepNothing()
     section()->selectionBox()->click();
     m_preferences->window()->applyButton()->click();
     for (const QString &key : m_settings->allKeys())
-        QVERIFY2(!key.contains("bookmark") && !key.contains("fold") && !key.contains("wrap") && !key.contains("/link"), qPrintable(key));
+        QVERIFY2(!key.contains("fold") && !key.contains("wrap") && !key.contains("/link"), qPrintable(key));
 }
 
 void TestSettingsAppearance::theWheelScrollsThePage()

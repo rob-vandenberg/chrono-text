@@ -26,9 +26,10 @@ class ScintillaEditBase;
 class QWidget;
 
 // --- Version ------------------------------------------------------------
-// document.h 0.1.55
+// document.h 0.2.70
 
 // --- Version history ----------------------------------------------------
+// v0.2.70: Bookmarks and changed lines
 // v0.1.55: A name from the first line; a file that cannot be reached
 // v0.1.52: mayChange
 // v0.0.23: Setting the line ending
@@ -90,6 +91,8 @@ public:
     // Puts the file's text in the text area: no undo history, and no unsaved changes. Enter then inserts the file's
     // first line ending.
     void setTextFromFile(const QByteArray &bytes);
+    // The marks of changed lines go, with what Undo could bring back; the text and its state stay.
+    void clearChangeHistory();
     // After a save: the text equals the file.
     void markSaved();
 

@@ -626,6 +626,22 @@ to 4), and the owner's decisions.
    (down), and Wrap around (off). It selects the next whole character whose number is in the range; a line ending of two characters is found as one. Wrong numbers, nothing found and
    going round are told at the bottom of the window.
 
+### Bookmarks and changed lines (the Search menu; description 17, version 2)
+
+1. A bookmark is a blue round mark in a margin of its own between the line numbers and the text. A click there sets or clears one, and so does Toggle Bookmark for the line of the
+   caret, or for each selected line. It moves along with its line. Bookmarks are kept with the open files between starts; when a file is closed they are gone. A file that is read again
+   keeps them on the same line numbers.
+2. Next and Previous Bookmark go to the start of that line, go round, and open a folded or hidden line. Clear All Bookmarks and Inverse Bookmarks work on the whole text.
+3. Cut, Copy and Remove Bookmarked Lines take whole lines with their line endings, in the order of the text. Remove Non-Bookmarked Lines keeps the others. Paste to (Replace)
+   Bookmarked Lines puts the text of the clipboard in the place of each bookmarked line, whose own line ending stays. Each is one step for Undo, which brings back the text and not the
+   bookmarks of removed lines. Without a bookmark nothing happens, and the clipboard stays as it was.
+4. Changed lines have a thin color at the left of the text: changed and not saved, saved since, changed back to the original, changed back to an earlier change. The colors are the
+   theme's. It begins when a file is opened, also at the next start.
+5. Go to Next and Previous Change go to the next block of changed lines, and go round. Clear Change History asks first, with Cancel as the default, because Undo can't go back after
+   it; unsaved changes stay unsaved.
+6. Settings › Text area › Margins: Show bookmarks (on), Show changed lines in the margin (on), in the text (off). What isn't shown is kept, and the commands work.
+7. In a file of 200 MB typing doesn't wait for any of it.
+
 ### Replace
 
 1. Search › Replace... (Ctrl+H) opens the window of Find on its tab Replace, in the same way as Find.... It is an ordinary command

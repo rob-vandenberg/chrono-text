@@ -18,6 +18,7 @@
 
 #include "documents/session_store.h"
 
+#include "documents/bookmarks.h"
 #include "documents/document.h"
 #include "documents/document_file.h"
 #include "documents/document_tabs.h"
@@ -37,9 +38,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// session_store.cpp 0.1.55
+// session_store.cpp 0.2.70
 
 // --- Version history ----------------------------------------------------
+// v0.2.70: Bookmarks and changed lines
 // v0.1.55: What comes back at the start, and leaving after the questions
 // v0.1.47: Each tab keeps its selection and the part in view
 // v0.0.23: Each tab keeps its line ending
@@ -62,6 +64,15 @@ TextPlace keptPlace(const QJsonObject &tab)
     if (tab.contains(QStringLiteral("firstLine")))
         place.view = TextPlace::View{tab.value(QStringLiteral("firstLine")).toInteger(), tab.value(QStringLiteral("xOffset")).toInt()};
     return place;
+}
+
+// The lines with a bookmark; a list older than the bookmarks has none.
+std::vector<bookmarks::Line> keptBookmarks(const QJsonObject &tab)
+{
+    std::vector<bookmarks::Line> lines;
+    for (const QJsonValue &line : tab.value(QStringLiteral("bookmarks")).toArray())
+        lines.push_back(static_cast<bookmarks::Line>(line.toInteger(-1)));
+    return lines;
 }
 
 } // namespace
@@ -98,6 +109,10 @@ void SessionStore::watch(Document *document)
         m_edited.insert(document);
         m_changed = true;
     });
+    connect(document->textArea(), &ScintillaEditBase::modified, this, [this](Scintilla::ModificationFlags type) {
+        if (Scintilla::FlagSet(type, Scintilla::ModificationFlags::ChangeMarker))
+            m_changed = true;  // a bookmark
+    });
     connect(document, &QObject::destroyed, this, [this, document] {
         m_edited.erase(document);
         m_unreachable.erase(document);
@@ -105,6 +120,7 @@ void SessionStore::watch(Document *document)
     connect(document, &Document::reached, this, [this, document] {
         if (const auto kept = m_unreachable.find(document); kept != m_unreachable.end()) {
             new TextPlaceRestorer(document->textArea(), keptPlace(kept->second));
+            bookmarks::add(document->textArea(), keptBookmarks(kept->second));
             document->textArea()->viewport()->update();
             m_unreachable.erase(kept);
         }
@@ -177,8 +193,10 @@ bool SessionStore::restore(const FileSettings &settings)
         place.isTextChanged = !fromBackup && !path.isEmpty()
             && (tab.value(QStringLiteral("modified")).toString() != document->knownModified().toString(Qt::ISODateWithMs)
                 || tab.value(QStringLiteral("size")).toInteger(-1) != document->knownSize());
-        if (!isUnreachable)
+        if (!isUnreachable) {
             new TextPlaceRestorer(document->textArea(), place);  // the text area owns it
+            bookmarks::add(document->textArea(), keptBookmarks(tab));
+        }
         m_tabs->append(document);
         if (index == list.value(QStringLiteral("current")).toInt())
             current = document;
@@ -233,6 +251,10 @@ bool SessionStore::store(bool isAnswered)
             tab.insert(QStringLiteral("firstLine"), static_cast<qint64>(place.view->firstLine));
             tab.insert(QStringLiteral("xOffset"), place.view->xOffset);
         }
+        QJsonArray marked;
+        for (const bookmarks::Line line : bookmarks::lines(document->textArea()))
+            marked.append(static_cast<qint64>(line));
+        tab.insert(QStringLiteral("bookmarks"), marked);
         // The file the place belongs to. Without it the next start takes the text for a changed one.
         if (!isThrownAway && (unsaved || !place.isTextChanged)) {
             tab.insert(QStringLiteral("modified"), document->knownModified().toString(Qt::ISODateWithMs));
@@ -240,7 +262,7 @@ bool SessionStore::store(bool isAnswered)
         }
         tab.insert(QStringLiteral("namedByFirstLine"), document->isNamedByFirstLine());
         if (const auto kept = m_unreachable.find(document); kept != m_unreachable.end()) {
-            for (const char *name : {"caret", "anchor", "firstLine", "xOffset", "modified", "size"})
+            for (const char *name : {"caret", "anchor", "firstLine", "xOffset", "modified", "size", "bookmarks"})
                 tab.insert(QLatin1String(name), kept->second.value(QLatin1String(name)));
         }
         tab.insert(QStringLiteral("unsaved"), unsaved);

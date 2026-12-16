@@ -17,6 +17,8 @@
 
 #include "documents/document.h"
 
+#include "documents/bookmarks.h"
+#include "documents/changed_lines.h"
 #include "documents/column_editing.h"
 #include "text_area_keys.h"
 
@@ -30,9 +32,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// document.cpp 0.1.55
+// document.cpp 0.2.70
 
 // --- Version history ----------------------------------------------------
+// v0.2.70: Bookmarks and changed lines
 // v0.1.55: A name from the first line; a file that cannot be reached
 // v0.1.52: mayChange
 // v0.0.31: The text area follows the keys in use
@@ -54,6 +57,7 @@ Document::Document(QWidget *areaParent, QObject *parent)
     m_textArea->send(SCI_SETEOLMODE, SC_EOL_LF);  // a new file has the system's line endings
     text_area_keys::follow(m_textArea);
     column_editing::setUp(m_textArea);
+    changed_lines::restart(m_textArea);
     connect(m_textArea, &ScintillaEditBase::savePointChanged, this, [this] { emit stateChanged(); });
     connect(m_textArea, &ScintillaEditBase::modified, this, [this](Scintilla::ModificationFlags type) {
         if (Scintilla::FlagSet(type, Scintilla::ModificationFlags::InsertText | Scintilla::ModificationFlags::DeleteText)) {
@@ -207,9 +211,13 @@ QByteArray Document::bytes() const
 
 void Document::setTextFromFile(const QByteArray &bytes)
 {
+    // Read again, the text has them on the same lines as before.
+    const std::vector<bookmarks::Line> marked = bookmarks::lines(m_textArea);
+    bookmarks::clear(m_textArea);
     m_textArea->send(SCI_CLEARALL);
     m_textArea->send(SCI_APPENDTEXT, static_cast<Scintilla::uptr_t>(bytes.size()), reinterpret_cast<Scintilla::sptr_t>(bytes.constData()));
-    m_textArea->send(SCI_EMPTYUNDOBUFFER);
+    changed_lines::restart(m_textArea);
+    bookmarks::add(m_textArea, marked);
     m_textArea->send(SCI_GOTOPOS, 0);
     // The first line ending in the file decides what Enter inserts; a file without one keeps the default.
     const qsizetype end = bytes.indexOf('\n');
@@ -219,6 +227,14 @@ void Document::setTextFromFile(const QByteArray &bytes)
     else if (end >= 0)
         m_textArea->send(SCI_SETEOLMODE, SC_EOL_LF);
     markSaved();
+}
+
+void Document::clearChangeHistory()
+{
+    const bool wasUnsaved = isUnsaved();
+    changed_lines::restart(m_textArea);  // it takes the text of now for the saved one
+    if (wasUnsaved)
+        markUnsaved();
 }
 
 void Document::markSaved()

@@ -39,9 +39,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// theme_page.cpp 0.2.69
+// theme_page.cpp 0.2.70
 
 // --- Version history ----------------------------------------------------
+// v0.2.70: Bookmarks and changed lines
 // v0.2.69: The tick boxes of all styles in two columns
 // v0.1.68: A dropdown of the parts in place of the list of More...
 // v0.1.65: MS-DOS Style shows its own font; the sentence stands in the frame of the sample
@@ -73,7 +74,9 @@ bool isUsed(const QString &name)
 {
     static const QStringList used{normalText().name, QStringLiteral("Current line background colour"), QStringLiteral("Selected text colour"),
         QStringLiteral("Multi-selected text color"), QStringLiteral("Caret colour"), QStringLiteral("Multi-edit carets color"), QStringLiteral("Edge colour"),
-        QStringLiteral("Line number margin"), QStringLiteral("Find matches highlight all"), all_styles::overrideName};
+        QStringLiteral("Line number margin"), QStringLiteral("Bookmark margin"), QStringLiteral("Change History margin"),
+        QStringLiteral("Change History modified"), QStringLiteral("Change History revert modified"), QStringLiteral("Change History revert origin"),
+        QStringLiteral("Change History saved"), QStringLiteral("Find matches highlight all"), all_styles::overrideName};
     return used.contains(name);
 }
 

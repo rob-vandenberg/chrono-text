@@ -24,6 +24,8 @@
 #include "documents/session_store.h"
 #include "documents/encoding_commands.h"
 #include "documents/begin_end_select.h"
+#include "documents/bookmarks.h"
+#include "documents/changed_lines.h"
 #include "documents/column_editing.h"
 #include "documents/column_editor.h"
 #include "documents/column_mode_tip.h"
@@ -60,9 +62,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// main_window.cpp 0.2.69
+// main_window.cpp 0.2.70
 
 // --- Version history ----------------------------------------------------
+// v0.2.70: Bookmarks and changed lines
 // v0.2.69: Select and Find, Find (Volatile), Incremental Search, Go to..., brackets and characters in range
 // v0.1.66: Import and Export
 // v0.1.63: The user's own keywords and extensions
@@ -556,6 +559,45 @@ void MainWindow::run(Command command)
         m_characterRange->raise();
         m_characterRange->activateWindow();
         return;
+    case Command::NextChange:
+        chrono_text::changed_lines::goToNext(textArea());
+        return;
+    case Command::PreviousChange:
+        chrono_text::changed_lines::goToPrevious(textArea());
+        return;
+    case Command::ToggleBookmark:
+        chrono_text::bookmarks::toggle(textArea());
+        return;
+    case Command::NextBookmark:
+        chrono_text::bookmarks::goToNext(textArea());
+        return;
+    case Command::PreviousBookmark:
+        chrono_text::bookmarks::goToPrevious(textArea());
+        return;
+    case Command::ClearBookmarks:
+        chrono_text::bookmarks::clear(textArea());
+        return;
+    case Command::CutBookmarkedLines:
+        chrono_text::bookmarks::cutLines(textArea());
+        return;
+    case Command::CopyBookmarkedLines:
+        chrono_text::bookmarks::copyLines(textArea());
+        return;
+    case Command::ReplaceBookmarkedLines:
+        chrono_text::bookmarks::replaceLines(textArea());
+        return;
+    case Command::RemoveBookmarkedLines:
+        chrono_text::bookmarks::removeLines(textArea());
+        return;
+    case Command::RemoveOtherLines:
+        chrono_text::bookmarks::removeOtherLines(textArea());
+        return;
+    case Command::InverseBookmarks:
+        chrono_text::bookmarks::invert(textArea());
+        return;
+    case Command::ClearChanges:
+        clearChangeHistory();
+        return;
     case Command::CustomText:
         m_textInserter->showList();
         return;
@@ -612,6 +654,21 @@ void MainWindow::run(Command command)
         m_files->reloadFromDisk(m_tabs->current());
         return;
     }
+}
+
+void MainWindow::clearChangeHistory()
+{
+    const bool hasUndo = textArea()->send(SCI_CANUNDO) != 0 || textArea()->send(SCI_CANREDO) != 0;
+    if (!hasUndo && !chrono_text::changed_lines::hasAny(textArea()))
+        return;
+    chrono_text::Question question;
+    question.kind = chrono_text::Question::Kind::Warning;
+    question.title = tr("Clear Change History");
+    question.text = tr("The marks of changed lines go, and Undo can't go back any more. The text stays as it is.");
+    question.answers = {chrono_text::Answer::Clear, chrono_text::Answer::Cancel};
+    question.defaultAnswer = chrono_text::Answer::Cancel;
+    if (m_files->askQuestion(question) == chrono_text::Answer::Clear)
+        m_tabs->current()->clearChangeHistory();
 }
 
 CAboutBox *MainWindow::showAbout()

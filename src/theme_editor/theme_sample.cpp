@@ -40,9 +40,10 @@
 #include <cmath>
 
 // --- Version ------------------------------------------------------------
-// theme_sample.cpp 0.2.69
+// theme_sample.cpp 0.2.70
 
 // --- Version history ----------------------------------------------------
+// v0.2.70: Bookmarks and changed lines
 // v0.2.69: What every sample has comes after the parts of the language
 // v0.1.68: Tells which parts it shows, and brings one into view
 // v0.1.64: A sample can have text of another language around it; the DOS style
@@ -209,6 +210,8 @@ void ThemeSample::show(const TextTheme &theme, bool hasOwnSelectionColor, const 
     look.hasOwnSelectionColor = hasOwnSelectionColor;
     look.caret.blinks = false;
     look.caret.shape = CaretLook::Medium;
+    look.margins.showsBookmarks = false;  // it has no marks in its margins
+    look.margins.showsChangesInMargin = false;
     look.margins.leftSpace = 2 * besideWords;  // for the frame of a word at the start of a line
     applyTextLook(m_area, theme, look);
     // The selected words are an extra selection, so that the caret can stand elsewhere.

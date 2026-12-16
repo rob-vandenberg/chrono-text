@@ -24,9 +24,10 @@ class QSettings;
 class ScintillaEditBase;
 
 // --- Version ------------------------------------------------------------
-// text_look.h 0.0.40
+// text_look.h 0.2.70
 
 // --- Version history ----------------------------------------------------
+// v0.2.70: Bookmarks and changed lines
 // v0.0.40: Initial release
 
 namespace chrono_text {
@@ -56,6 +57,9 @@ struct MarginsLook {
 
     bool showsLineNumbers = true;
     bool hasConstantWidth = false;
+    bool showsBookmarks = true;  // their margin; without it they are kept too
+    bool showsChangesInMargin = true;
+    bool showsChangesInText = false;
     QString edgeColumns;  // as the user typed them, separated by spaces
     bool colorsBeyondEdge = false;
     int leftSpace = 0;

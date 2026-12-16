@@ -569,7 +569,7 @@
 <context>
     <name>Documents</name>
     <message>
-        <location filename="../src/documents/document.cpp" line="+109"/>
+        <location filename="../src/documents/document.cpp" line="+113"/>
         <source>new %1</source>
         <translation type="unfinished"></translation>
     </message>
@@ -606,6 +606,19 @@
     <message>
         <location filename="../src/documents/file_types.cpp" line="+39"/>
         <source>All types (*)</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>MainWindow</name>
+    <message>
+        <location filename="../src/main_window.cpp" line="+666"/>
+        <source>Clear Change History</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>The marks of changed lines go, and Undo can&apos;t go back any more. The text stays as it is.</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -1711,7 +1724,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/menus/search_menu.cpp" line="+15"/>
+        <location filename="../src/menus/search_menu.cpp" line="+16"/>
         <source>&amp;Search</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3213,7 +3226,7 @@
 <context>
     <name>Questions</name>
     <message>
-        <location filename="../src/documents/questions.cpp" line="+42"/>
+        <location filename="../src/documents/questions.cpp" line="+43"/>
         <source>OK</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3245,6 +3258,11 @@
     <message>
         <location line="+2"/>
         <source>&amp;Always Yes</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>C&amp;lear</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -3655,7 +3673,7 @@
     <message>
         <location line="+1"/>
         <location filename="../src/settings_pages/printing_page.cpp" line="+30"/>
-        <location filename="../src/theme_editor/theme_page.cpp" line="+122"/>
+        <location filename="../src/theme_editor/theme_page.cpp" line="+125"/>
         <source>Size:</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3682,7 +3700,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/settings_pages/margins_page.cpp" line="-26"/>
+        <location filename="../src/settings_pages/margins_page.cpp" line="-25"/>
         <location filename="../src/settings_pages/printing_page.cpp" line="-27"/>
         <source>Margins</source>
         <translation type="unfinished"></translation>
@@ -3728,7 +3746,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="+1"/>
         <source>Folding</source>
         <translation type="unfinished"></translation>
     </message>
@@ -11298,7 +11316,7 @@ Keep this file in editor?</source>
 <context>
     <name>chrono_text::ThemeSample</name>
     <message>
-        <location filename="../src/theme_editor/theme_sample.cpp" line="+451"/>
+        <location filename="../src/theme_editor/theme_sample.cpp" line="+454"/>
         <source>This belongs to %1</source>
         <translation type="unfinished"></translation>
     </message>

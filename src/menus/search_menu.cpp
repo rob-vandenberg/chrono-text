@@ -1,9 +1,10 @@
 #include "menus.h"
 
 // --- Version ------------------------------------------------------------
-// search_menu.cpp 0.2.69
+// search_menu.cpp 0.2.70
 
 // --- Version history ----------------------------------------------------
+// v0.2.70: Bookmarks and changed lines
 // v0.2.69: The commands that go to a place
 // v0.1.49: Replace works
 // v0.1.45: Find..., Find Next and Find Previous work
@@ -32,9 +33,9 @@ const MenuDefinition &searchMenu()
         {0, QT_TRANSLATE_NOOP("Menu", "Mar&k..."), "Ctrl+M"},
         {0, menuSeparator},
         {0, QT_TRANSLATE_NOOP("Menu", "Change History")},
-        {1, QT_TRANSLATE_NOOP("Menu", "Go to Next Change")},
-        {1, QT_TRANSLATE_NOOP("Menu", "Go to Previous Change")},
-        {1, QT_TRANSLATE_NOOP("Menu", "Clear Change History")},
+        {1, QT_TRANSLATE_NOOP("Menu", "Go to Next Change"), "", Command::NextChange},
+        {1, QT_TRANSLATE_NOOP("Menu", "Go to Previous Change"), "", Command::PreviousChange},
+        {1, QT_TRANSLATE_NOOP("Menu", "Clear Change History"), "", Command::ClearChanges},
         {0, menuSeparator},
         {0, QT_TRANSLATE_NOOP("Menu", "Style &All Occurrences of Token")},
         {1, QT_TRANSLATE_NOOP("Menu", "Using 1st Style")},
@@ -79,16 +80,16 @@ const MenuDefinition &searchMenu()
         {1, QT_TRANSLATE_NOOP("Menu", "Find Mark Style")},
         {0, menuSeparator},
         {0, QT_TRANSLATE_NOOP("Menu", "&Bookmark")},
-        {1, QT_TRANSLATE_NOOP("Menu", "Toggle Bookmark"), "Ctrl+F2"},
-        {1, QT_TRANSLATE_NOOP("Menu", "Next Bookmark"), "F2"},
-        {1, QT_TRANSLATE_NOOP("Menu", "Previous Bookmark"), "Shift+F2"},
-        {1, QT_TRANSLATE_NOOP("Menu", "Clear All Bookmarks")},
-        {1, QT_TRANSLATE_NOOP("Menu", "Cut Bookmarked Lines")},
-        {1, QT_TRANSLATE_NOOP("Menu", "Copy Bookmarked Lines")},
-        {1, QT_TRANSLATE_NOOP("Menu", "Paste to (Replace) Bookmarked Lines")},
-        {1, QT_TRANSLATE_NOOP("Menu", "Remove Bookmarked Lines")},
-        {1, QT_TRANSLATE_NOOP("Menu", "Remove Non-Bookmarked Lines")},
-        {1, QT_TRANSLATE_NOOP("Menu", "Inverse Bookmarks")},
+        {1, QT_TRANSLATE_NOOP("Menu", "Toggle Bookmark"), "Ctrl+F2", Command::ToggleBookmark},
+        {1, QT_TRANSLATE_NOOP("Menu", "Next Bookmark"), "F2", Command::NextBookmark},
+        {1, QT_TRANSLATE_NOOP("Menu", "Previous Bookmark"), "Shift+F2", Command::PreviousBookmark},
+        {1, QT_TRANSLATE_NOOP("Menu", "Clear All Bookmarks"), "", Command::ClearBookmarks},
+        {1, QT_TRANSLATE_NOOP("Menu", "Cut Bookmarked Lines"), "", Command::CutBookmarkedLines},
+        {1, QT_TRANSLATE_NOOP("Menu", "Copy Bookmarked Lines"), "", Command::CopyBookmarkedLines},
+        {1, QT_TRANSLATE_NOOP("Menu", "Paste to (Replace) Bookmarked Lines"), "", Command::ReplaceBookmarkedLines},
+        {1, QT_TRANSLATE_NOOP("Menu", "Remove Bookmarked Lines"), "", Command::RemoveBookmarkedLines},
+        {1, QT_TRANSLATE_NOOP("Menu", "Remove Non-Bookmarked Lines"), "", Command::RemoveOtherLines},
+        {1, QT_TRANSLATE_NOOP("Menu", "Inverse Bookmarks"), "", Command::InverseBookmarks},
         {0, menuSeparator},
         {0, QT_TRANSLATE_NOOP("Menu", "Find characters in rang&e..."), "", Command::FindCharactersInRange},
     }};

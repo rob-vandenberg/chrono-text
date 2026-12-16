@@ -3,9 +3,10 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// menu_table.h 0.2.69
+// menu_table.h 0.2.70
 
 // --- Version history ----------------------------------------------------
+// v0.2.70: Bookmarks and changed lines
 // v0.2.69: The commands that go to a place
 // v0.1.60: The Theme Editor
 // v0.1.52: Custom Text...
@@ -71,6 +72,19 @@ enum class Command {
     GoToMatchingBrace,
     SelectBetweenBraces,
     FindCharactersInRange,
+    NextChange,
+    PreviousChange,
+    ClearChanges,
+    ToggleBookmark,
+    NextBookmark,
+    PreviousBookmark,
+    ClearBookmarks,
+    CutBookmarkedLines,
+    CopyBookmarkedLines,
+    ReplaceBookmarkedLines,
+    RemoveBookmarkedLines,
+    RemoveOtherLines,
+    InverseBookmarks,
     CustomText,
 };
 

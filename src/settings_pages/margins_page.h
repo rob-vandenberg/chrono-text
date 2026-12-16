@@ -23,9 +23,10 @@
 class QSettings;
 
 // --- Version ------------------------------------------------------------
-// margins_page.h 0.1.66
+// margins_page.h 0.2.70
 
 // --- Version history ----------------------------------------------------
+// v0.2.70: Bookmarks and changed lines
 // v0.1.66: Import and Export
 // v0.0.40: Initial release
 
@@ -50,6 +51,9 @@ public:
 
     QCheckBox *lineNumbersBox() const { return m_lineNumbers; }
     QButtonGroup *widthChoice() const { return m_width; }  // 0 dynamic, 1 constant
+    QCheckBox *bookmarksBox() const { return m_bookmarks; }
+    QCheckBox *changesInMarginBox() const { return m_changesInMargin; }
+    QCheckBox *changesInTextBox() const { return m_changesInText; }
     QLineEdit *edgeField() const { return m_edge; }
     QCheckBox *beyondEdgeBox() const { return m_beyondEdge; }
     QSpinBox *leftBox() const { return m_left; }
@@ -65,6 +69,9 @@ private:
     MarginsLook m_saved;
     QCheckBox *m_lineNumbers;
     QButtonGroup *m_width;
+    QCheckBox *m_bookmarks;
+    QCheckBox *m_changesInMargin;
+    QCheckBox *m_changesInText;
     QLineEdit *m_edge;
     QCheckBox *m_beyondEdge;
     QSpinBox *m_left;

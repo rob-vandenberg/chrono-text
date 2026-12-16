@@ -365,3 +365,7 @@ In the Theme Editor a dropdown above the look of a part holds every part of the 
 ## 0.2.69 (16 December 2026)
 
 The first part of the Search menu: Select and Find, Find (Volatile), Incremental Search, Go to..., the two commands of the brackets, and Find characters in range. In the Theme Editor what every sample has stands behind the parts of the language, and the tick boxes of all styles have two columns.
+
+## 0.2.70 (16 December 2026)
+
+Bookmarks with their commands and margin, and the marks of changed lines in the margin or in the text.

@@ -1,10 +1,11 @@
 cmake_minimum_required(VERSION 3.16)
-project(chrono-text VERSION 0.2.69 LANGUAGES CXX)
+project(chrono-text VERSION 0.2.70 LANGUAGES CXX)
 
 # --- Version ------------------------------------------------------------
-# CMakeLists.txt 0.2.69
+# CMakeLists.txt 0.2.70
 
 # --- Version history ----------------------------------------------------
+# v0.2.70: Bookmarks and changed lines
 # v0.2.69: The search commands that go to a place
 # v0.1.68: A dropdown of the parts in the Theme Editor
 # v0.1.67: The dot for pending changes
@@ -167,6 +168,9 @@ add_library(chrono_text_core STATIC
     src/documents/column_editing.cpp
     src/documents/control_characters.cpp
     src/documents/begin_end_select.cpp
+    src/documents/bookmarks.cpp
+    src/documents/changed_lines.cpp
+    src/documents/margin_marks.cpp
     src/documents/column_mode_tip.cpp
     src/documents/column_numbers.cpp
     src/documents/column_editor.cpp
@@ -485,6 +489,12 @@ target_compile_options(test_search_menu PRIVATE -Wall -Wextra -Wpedantic)
 target_link_libraries(test_search_menu PRIVATE chrono_text_core Qt6::Test)
 add_test(NAME test_search_menu COMMAND test_search_menu)
 set_tests_properties(test_search_menu PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+
+add_executable(test_bookmarks tests/test_bookmarks.cpp)
+target_compile_options(test_bookmarks PRIVATE -Wall -Wextra -Wpedantic)
+target_link_libraries(test_bookmarks PRIVATE chrono_text_core Qt6::Test)
+add_test(NAME test_bookmarks COMMAND test_bookmarks)
+set_tests_properties(test_bookmarks PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
 
 add_executable(test_text_place tests/test_text_place.cpp)
 target_compile_options(test_text_place PRIVATE -Wall -Wextra -Wpedantic)

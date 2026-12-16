@@ -18,6 +18,7 @@
 #include "documents/text_look.h"
 
 #include "documents/line_numbers.h"
+#include "documents/margin_marks.h"
 #include "documents/text_theme.h"
 
 #include <ScintillaEditBase.h>
@@ -27,9 +28,10 @@
 #include <QStringList>
 
 // --- Version ------------------------------------------------------------
-// text_look.cpp 0.1.61
+// text_look.cpp 0.2.70
 
 // --- Version history ----------------------------------------------------
+// v0.2.70: Bookmarks and changed lines
 // v0.1.61: Selected text keeps its color when text is selected in another window
 // v0.0.40: Initial release
 
@@ -47,6 +49,9 @@ const QString lineMarkKey = QStringLiteral("editor/current-line");
 const QString frameWidthKey = QStringLiteral("editor/current-line-frame-width");
 const QString lineNumbersKey = QStringLiteral("editor/line-numbers");
 const QString constantWidthKey = QStringLiteral("editor/line-numbers-constant-width");
+const QString bookmarksKey = QStringLiteral("editor/bookmarks");
+const QString changesInMarginKey = QStringLiteral("editor/changed-lines-in-margin");
+const QString changesInTextKey = QStringLiteral("editor/changed-lines-in-text");
 const QString edgeColumnsKey = QStringLiteral("editor/edge-columns");
 const QString beyondEdgeKey = QStringLiteral("editor/edge-background");
 const QString leftSpaceKey = QStringLiteral("editor/space-left");
@@ -134,6 +139,9 @@ TextLook keptTextLook(const QSettings *settings)
     MarginsLook &margins = look.margins;
     margins.showsLineNumbers = settings->value(lineNumbersKey, margins.showsLineNumbers).toBool();
     margins.hasConstantWidth = settings->value(constantWidthKey, margins.hasConstantWidth).toBool();
+    margins.showsBookmarks = settings->value(bookmarksKey, margins.showsBookmarks).toBool();
+    margins.showsChangesInMargin = settings->value(changesInMarginKey, margins.showsChangesInMargin).toBool();
+    margins.showsChangesInText = settings->value(changesInTextKey, margins.showsChangesInText).toBool();
     margins.edgeColumns = settings->value(edgeColumnsKey, margins.edgeColumns).toString();
     margins.colorsBeyondEdge = settings->value(beyondEdgeKey, margins.colorsBeyondEdge).toBool();
     margins.leftSpace = keptNumber(*settings, leftSpaceKey, margins.leftSpace, 0, MarginsLook::widestSpace);
@@ -160,6 +168,9 @@ void keepMarginsLook(QSettings &settings, const MarginsLook &look)
 {
     settings.setValue(lineNumbersKey, look.showsLineNumbers);
     settings.setValue(constantWidthKey, look.hasConstantWidth);
+    settings.setValue(bookmarksKey, look.showsBookmarks);
+    settings.setValue(changesInMarginKey, look.showsChangesInMargin);
+    settings.setValue(changesInTextKey, look.showsChangesInText);
     settings.setValue(edgeColumnsKey, look.edgeColumns);
     settings.setValue(beyondEdgeKey, look.colorsBeyondEdge);
     settings.setValue(leftSpaceKey, look.leftSpace);
@@ -188,6 +199,7 @@ void applyTextLook(ScintillaEditBase *area, const TextTheme &theme, const TextLo
     area->send(SCI_SETMARGINLEFT, 0, look.margins.leftSpace);
     area->send(SCI_SETMARGINRIGHT, 0, look.margins.rightSpace);
     LineNumbers::of(area)->show(look.margins.showsLineNumbers, look.margins.hasConstantWidth);
+    MarginMarks::of(area)->show(theme, look.margins);
 }
 
 } // namespace chrono_text

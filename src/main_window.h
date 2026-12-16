@@ -37,9 +37,10 @@ class CustomTextInserter;
 }
 
 // --- Version ------------------------------------------------------------
-// main_window.h 0.2.69
+// main_window.h 0.2.70
 
 // --- Version history ----------------------------------------------------
+// v0.2.70: Bookmarks and changed lines
 // v0.2.69: Select and Find, Find (Volatile), Incremental Search, Go to..., brackets and characters in range
 // v0.1.66: Import and Export
 // v0.1.63: The user's own keywords and extensions
@@ -143,6 +144,7 @@ protected:
 private:
     void run(Command command);
     void showTitle();
+    void clearChangeHistory();
     void takeFileSettings();
 
     QSettings *m_settings;

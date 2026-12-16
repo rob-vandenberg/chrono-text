@@ -16,9 +16,10 @@
 #include <QtTest>
 
 // --- Version ------------------------------------------------------------
-// test_main_window.cpp 0.2.69
+// test_main_window.cpp 0.2.70
 
 // --- Version history ----------------------------------------------------
+// v0.2.70: Bookmarks and changed lines
 // v0.2.69: The commands of the Search menu that go to a place
 // v0.1.60: Theme Editor...
 // v0.1.52: Custom Text... and the first custom texts
@@ -279,6 +280,19 @@ void TestMainWindow::onlyTheWorkingItemsAreEnabled()
                                    "&Select and Find Next", "&Select and Find Previous", "Find (&Volatile) Next", "Find (&Volatile) Previous",
                                    "&Incremental Search", "&Go to...", "Go to &Matching Brace", "Select All In-betw&een {} [] or ()",
                                    "Find characters in rang&e...",
+                                   "Go to Next Change",
+                                   "Go to Previous Change",
+                                   "Clear Change History",
+                                   "Toggle Bookmark",
+                                   "Next Bookmark",
+                                   "Previous Bookmark",
+                                   "Clear All Bookmarks",
+                                   "Cut Bookmarked Lines",
+                                   "Copy Bookmarked Lines",
+                                   "Paste to (Replace) Bookmarked Lines",
+                                   "Remove Bookmarked Lines",
+                                   "Remove Non-Bookmarked Lines",
+                                   "Inverse Bookmarks",
                                    "Custom Text...", QString(QChar(0x26a0)), QString(QChar(0x2014)), "%date%"};
     // Every item of the Encoding menu works, and every language of the Language menu.
     QSet<QString> encodingItems;
