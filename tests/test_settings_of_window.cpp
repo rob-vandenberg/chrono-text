@@ -54,9 +54,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_settings_of_window.cpp 0.2.117
+// test_settings_of_window.cpp 0.2.125
 
 // --- Version history ----------------------------------------------------
+// v0.2.125: Mute all sounds works
 // v0.2.117: Localization stands between Search and Languages
 // v0.2.116: The boxes of the status bar work at once
 // v0.2.98: Toolbar and menus stands before Tabs
@@ -247,7 +248,7 @@ void TestSettingsOfWindow::whatComesLaterIsGrey()
     }
     QCOMPARE(works, QStringList({"Hide off", "Several rows off", "Vertical off", "Small tabs on", "Lock the order off", "The other set of state icons off", "Draw a colored bar on it on", "Give the other tabs another color on", "Close button on", "Pin button on", "Only the pin of pinned tabs off", "Show buttons on inactive tabs off",
                                  "Double click closes a tab off", "Closing the last tab leaves the program off", "Show a list on", "Most recently used first on", "When pointing at a tab off", "At the document map off", "Show the toolbar on", "Show the menu bar on", "Show the buttons for a new tab, the list of tabs and closing the tab on", "Show the status bar on", "Text type on",
-                                 "Length on", "Position on", "Line endings on", "Encoding on", "Edit mode on", "Only the file name off", "Clipboard History off", "Document List off", "Character Panel off", "Folder as Workspace off", "Document Map off", "Function List off"}));
+                                 "Length on", "Position on", "Line endings on", "Encoding on", "Edit mode on", "Only the file name off", "Clipboard History off", "Document List off", "Character Panel off", "Folder as Workspace off", "Document Map off", "Function List off", "Mute all sounds off"}));
 }
 
 void TestSettingsOfWindow::onlyTheActiveTabHasItsButtons()

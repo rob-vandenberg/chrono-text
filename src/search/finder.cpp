@@ -27,6 +27,7 @@
 #include "search/wait_cursor.h"
 #include "search_results/find_all.h"
 #include "search_results/results_panel.h"
+#include "sounds.h"
 #include "window_place.h"
 
 #include <ScintillaEditBase.h>
@@ -34,15 +35,17 @@
 
 #include <QFileInfo>
 #include <QToolTip>
+
 #include <QAction>
 #include <QSettings>
 
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// finder.cpp 0.2.109
+// finder.cpp 0.2.125
 
 // --- Version history ----------------------------------------------------
+// v0.2.125: A beep when nothing is found
 // v0.2.109: The message for a wrong regular expression
 // v0.2.107: Searches of a macro are recorded and played
 // v0.2.94: Mark
@@ -356,6 +359,7 @@ void Finder::search(const SearchOptions &options, bool isBackward)
     }
     if (!match) {
         showResult(ResultLine::Kind::Problem, tr("Find: Can't find the text \"%1\"").arg(options.text), reasonNothingFound(options));
+        sounds::beep();
         return;
     }
     showMatch(text, *match);

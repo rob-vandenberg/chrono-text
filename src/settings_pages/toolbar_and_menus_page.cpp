@@ -23,6 +23,7 @@
 #include "language_switch.h"
 #include "main_window.h"
 #include "panels/dock_panel.h"
+#include "sounds.h"
 #include "settings_pages/color_choice.h"
 #include "toolbar/toolbar.h"
 
@@ -33,9 +34,10 @@
 #include <QVBoxLayout>
 
 // --- Version ------------------------------------------------------------
-// toolbar_and_menus_page.cpp 0.2.98
+// toolbar_and_menus_page.cpp 0.2.125
 
 // --- Version history ----------------------------------------------------
+// v0.2.125: The system tray and the sounds work
 // v0.2.98: The list of colors gets narrower before the page is too wide
 // v0.2.88: The menu bar, and panels that open again
 // v0.2.87: The toolbar works
@@ -66,16 +68,18 @@ ToolbarAndMenusPage::ToolbarAndMenusPage(MainWindow &window)
     QVBoxLayout *panels = group(QT_TRANSLATE_NOOP("Settings", "Side panels that open again at the next start"));
     addPanelsGroup(panels);
     QVBoxLayout *tray = group(QT_TRANSLATE_NOOP("Settings", "System tray"));
-    choice(tray, {QT_TRANSLATE_NOOP("Settings", "Nothing"), QT_TRANSLATE_NOOP("Settings", "Minimize to it"), QT_TRANSLATE_NOOP("Settings", "Close to it"),
-                  QT_TRANSLATE_NOOP("Settings", "Both")}, 0);
+    m_tray = choice(tray, {QT_TRANSLATE_NOOP("Settings", "Nothing"), QT_TRANSLATE_NOOP("Settings", "Minimize to the tray"), QT_TRANSLATE_NOOP("Settings", "Close to the tray"),
+                           QT_TRANSLATE_NOOP("Settings", "Both")}, 0);
+    // A desktop without a system tray: the choice could never work, so it isn't shown.
+    if (!SystemTray::isAvailable())
+        hideGroup(groupCount() - 1);
     QVBoxLayout *sounds = group(QT_TRANSLATE_NOOP("Settings", "Sounds"));
-    tick(sounds, QT_TRANSLATE_NOOP("Settings", "Mute all sounds"));
-    for (QVBoxLayout *each : {tray, sounds})
-        comesLater(each);
+    m_muteBox = tick(sounds, QT_TRANSLATE_NOOP("Settings", "Mute all sounds"));
 
     use(m_saved);
     connect(m_statusBarBox, &QCheckBox::toggled, this, &ToolbarAndMenusPage::take);
-    for (QCheckBox *box : {m_title, m_menuBarBox, m_tabButtonsBox})
+    connect(m_tray, &QButtonGroup::idToggled, this, &ToolbarAndMenusPage::take);
+    for (QCheckBox *box : {m_title, m_menuBarBox, m_tabButtonsBox, m_muteBox})
         connect(box, &QCheckBox::toggled, this, &ToolbarAndMenusPage::take);
     for (QCheckBox *box : m_parts)
         connect(box, &QCheckBox::toggled, this, &ToolbarAndMenusPage::take);
@@ -168,6 +172,8 @@ ToolbarAndMenusPage::Values ToolbarAndMenusPage::inUse() const
     values.menuBar = m_window.menuBarView()->look();
     for (const DockPanel *panel : m_window.reopeningPanels())
         values.panels.push_back(panel->reopens());
+    values.tray = m_window.systemTray()->use();
+    values.isMuted = sounds::isMuted();
     return values;
 }
 
@@ -187,6 +193,8 @@ void ToolbarAndMenusPage::save()
     m_window.menuBarView()->keepLook();
     for (DockPanel *panel : m_window.reopeningPanels())
         panel->keepReopens();
+    m_window.systemTray()->keepUse();
+    m_window.keepMuted();
 }
 
 void ToolbarAndMenusPage::revert()
@@ -204,6 +212,8 @@ void ToolbarAndMenusPage::write(QSettings &settings) const
     MenuBarView::write(settings, m_window.menuBarView()->look());
     for (const DockPanel *panel : m_window.reopeningPanels())
         panel->writeReopens(settings, panel->reopens());
+    SystemTray::writeUse(settings, m_window.systemTray()->use());
+    sounds::writeMuted(settings, sounds::isMuted());
 }
 
 void ToolbarAndMenusPage::load(const QSettings &settings)
@@ -217,6 +227,8 @@ void ToolbarAndMenusPage::load(const QSettings &settings)
     values.menuBar = MenuBarView::kept(settings);
     for (const DockPanel *panel : m_window.reopeningPanels())
         values.panels.push_back(panel->isKeptReopening(settings));
+    values.tray = SystemTray::keptUse(settings);
+    values.isMuted = sounds::isKeptMuted(settings);
     use(values);
 }
 
@@ -245,6 +257,8 @@ void ToolbarAndMenusPage::use(const Values &values)
     m_colorings->button(values.toolbar.isPartial ? 1 : 0)->setChecked(true);
     m_color->setCurrentIndex(static_cast<int>(values.toolbar.color));
     m_ownColor->show(values.toolbar.ownColor, true, false);
+    m_tray->button(static_cast<int>(values.tray))->setChecked(true);
+    m_muteBox->setChecked(values.isMuted);
     m_isShowing = false;
     take();
 }
@@ -264,6 +278,8 @@ void ToolbarAndMenusPage::take()
     const std::vector<DockPanel *> panels = m_window.reopeningPanels();
     for (std::size_t index = 0; index < m_panels.size(); ++index)
         panels[index]->setReopens(m_panels[index]->isChecked());
+    m_window.systemTray()->setUse(static_cast<TrayUse>(m_tray->checkedId()));
+    sounds::setMuted(m_muteBox->isChecked());
     emit changed();
 }
 

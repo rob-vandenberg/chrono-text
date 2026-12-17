@@ -18,6 +18,7 @@
 #pragma once
 
 #include "menu_bar_view.h"
+#include "system_tray.h"
 #include "settings_pages/settings_page.h"
 #include "toolbar/toolbar_look.h"
 
@@ -29,9 +30,10 @@ class QComboBox;
 class QVBoxLayout;
 
 // --- Version ------------------------------------------------------------
-// toolbar_and_menus_page.h 0.2.88
+// toolbar_and_menus_page.h 0.2.125
 
 // --- Version history ----------------------------------------------------
+// v0.2.125: The system tray and the sounds work
 // v0.2.88: The menu bar, and panels that open again
 // v0.2.87: The toolbar works
 // v0.1.66: Import and Export
@@ -43,7 +45,8 @@ class ColorChoice;
 class DocumentStatusBar;
 class Toolbar;
 
-// Window › Toolbar and menus: the toolbar, the menu bar, the status bar with its parts, the title bar, and the panels that open again.
+// Window › Toolbar and menus: the toolbar, the menu bar, the status bar with its parts, the title bar, the panels that open again, the system
+// tray and the sounds.
 class ToolbarAndMenusPage : public SettingsPage
 {
     Q_OBJECT
@@ -72,6 +75,9 @@ public:
     QButtonGroup *colorings() const { return m_colorings; }
     QComboBox *colorList() const { return m_color; }
     ColorChoice *ownColor() const { return m_ownColor; }
+    // In the order of TrayUse.
+    QButtonGroup *trayChoice() const { return m_tray; }
+    QCheckBox *muteBox() const { return m_muteBox; }
 
 private:
     struct Values {
@@ -81,6 +87,8 @@ private:
         ToolbarLook toolbar;
         MenuBarLook menuBar;
         std::vector<bool> panels;
+        TrayUse tray = TrayUse::Nothing;
+        bool isMuted = false;
         bool operator==(const Values &) const = default;
     };
     Values inUse() const;
@@ -106,6 +114,8 @@ private:
     QButtonGroup *m_colorings;
     QComboBox *m_color;
     ColorChoice *m_ownColor;
+    QButtonGroup *m_tray;
+    QCheckBox *m_muteBox;
     bool m_isShowing = false;  // the controls are being filled
 };
 

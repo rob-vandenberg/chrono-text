@@ -30,9 +30,10 @@
 #include <initializer_list>
 
 // --- Version ------------------------------------------------------------
-// c_settings_section.cpp 0.1.68
+// c_settings_section.cpp 0.2.125
 
 // --- Version history ----------------------------------------------------
+// v0.2.125: A whole group can be left out
 // v0.1.68: A group can have a dropdown as its heading
 // v0.1.63: Two groups can stand side by side
 // v0.1.57: A group can fill the page
@@ -177,6 +178,15 @@ void CSettingsSection::hideGroupHeading(int index)
         return;
     m_list[static_cast<std::size_t>(index)].heading->hide();
     m_list[static_cast<std::size_t>(index)].spaceBetween->hide();
+}
+
+void CSettingsSection::hideGroup(int index)
+{
+    if (index < 0 || index >= groupCount())
+        return;
+    const Group &group = m_list[static_cast<std::size_t>(index)];
+    for (QWidget *part : std::initializer_list<QWidget *>{group.spaceAbove, group.heading, group.spaceBetween, group.frame})
+        part->hide();
 }
 
 void CSettingsSection::fitSpaces()

@@ -23,9 +23,10 @@
 #include <Scintilla.h>
 
 // --- Version ------------------------------------------------------------
-// changed_lines.cpp 0.2.92
+// changed_lines.cpp 0.2.125
 
 // --- Version history ----------------------------------------------------
+// v0.2.125: goToNext and goToPrevious tell whether they found one
 // v0.2.92: Text that comes from the file
 // v0.2.70: Initial release
 
@@ -93,7 +94,7 @@ void showInText(ScintillaEditBase *area, bool isShown)
     area->send(SCI_SETCHANGEHISTORY, always | (isShown ? SC_CHANGE_HISTORY_INDICATORS : 0));
 }
 
-void goToNext(ScintillaEditBase *area)
+bool goToNext(ScintillaEditBase *area)
 {
     const sptr_t count = area->send(SCI_GETLINECOUNT);
     const sptr_t here = lineOfCaret(area);
@@ -101,12 +102,13 @@ void goToNext(ScintillaEditBase *area)
         const sptr_t line = (here + step) % count;
         if (startsBlock(area, line)) {
             goTo(area, line);
-            return;
+            return true;
         }
     }
+    return false;
 }
 
-void goToPrevious(ScintillaEditBase *area)
+bool goToPrevious(ScintillaEditBase *area)
 {
     const sptr_t count = area->send(SCI_GETLINECOUNT);
     sptr_t here = lineOfCaret(area);
@@ -117,9 +119,10 @@ void goToPrevious(ScintillaEditBase *area)
         const sptr_t line = (here - step + count) % count;
         if (startsBlock(area, line)) {
             goTo(area, line);
-            return;
+            return true;
         }
     }
+    return false;
 }
 
 bool hasAny(ScintillaEditBase *area)

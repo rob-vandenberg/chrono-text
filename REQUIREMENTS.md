@@ -621,7 +621,7 @@ to 4), and the owner's decisions.
    2. Toolbar and menus. Show the status bar (on), and under it the six boxes of its right click menu, always the same in both places: a
       box ticked in that menu is kept at once; one ticked here shows at once, is kept with Apply or OK, and Cancel takes it back. While the status bar is hidden they are
       grey, and a message brings it back for as long as the message shows, without moving the text. Only the file name in the title bar (off). Toolbar: see "The toolbar" below. Menu bar
-      and Side panels: see "The menu bar and the panels at the start". Grey: System tray and Sounds.
+      and Side panels: see "The menu bar and the panels at the start". System tray and Sounds: see "The system tray and the sounds".
 14. Files, between Window and Search, with the sub-sections Startup, Opening and saving, New files, Backup, Recent files, Large files and File types; Files
    itself has no page. The rules of item 7 hold here too. Backup, Large files and Dropping a folder: see "Backup, large files and dropped files" below. File types and Keep the settings in another folder: see "File types and the folder of the settings" below.
    1. Startup. Reopen the files of last time (on); under it Restore unsaved changes too (on) and Also show files that can't be reached (off), both
@@ -1081,6 +1081,22 @@ to 4), and the owner's decisions.
 2. Show the buttons at the right end of the menu bar (on): + for a new tab, v for the list of the open files with a tick at the active one, and x to close the tab. They never take the keyboard. In a narrow window the menus make room for them. They are hidden along with the menu bar.
 3. Side panels that open again at the next start, one tick each, all off: Clipboard History, Document List, Character Panel, Folder as Workspace, Document Map, Function List. With its tick, a panel that was open when the program was left opens again at its place and size, also loose, and also when the program was left in Full Screen or another mode; the one that was in front of others at its side is in front again. It never takes the keyboard. Without its tick it stays closed, and opens at its last place when asked for. Grey: Project Panels and Panels of plugins.
 4. The window with the text shows first, then the panels. Search Results never opens again by itself.
+
+### The system tray and the sounds (Settings › Window › Toolbar and menus)
+
+1. System tray: Nothing (the default), Minimize to the tray, Close to the tray, or Both. Minimizing or closing the window, as chosen, hides it
+   and shows Chrono Text's icon in the system tray. File › Exit, and closing the last tab where that leaves the program, always end the program.
+2. A left click on the icon shows the window again, maximized when it was, and the icon goes. A middle click is New and Paste. A right click
+   opens its menu: Activate (shows the window), New (shows the window with a new tab), New and Paste, Open... (shows the window, then the Open
+   window), and Close Tray Icon.
+3. New and Paste shows the window, opens a new tab unless the current tab is a new one that is still empty, and pastes the clipboard there.
+4. Close Tray Icon takes the icon away. When the window is hidden, Chrono Text then closes the normal way, with the question about unsaved
+   text; when the user keeps it open there, the window shows again, so the program never runs unseen.
+5. Started with `-systemtray`, Chrono Text starts with its window hidden and its icon in the system tray. The icon then stays when the window
+   shows again, until Close Tray Icon or until the program ends.
+6. On a desktop without a system tray, the group System tray is not shown, `-systemtray` shows the window as usual, and the choice does nothing.
+7. Sounds: Mute all sounds (off). The program beeps (the desktop's beep) only when Find finds nothing, and when Go to Next or Previous Change
+   finds no change. Muted, it never beeps. A change of the tick works at once.
 
 ### Keys in a panel
 

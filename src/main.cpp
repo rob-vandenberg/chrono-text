@@ -10,6 +10,7 @@
 #include "settings/appearance.h"
 #include "settings/settings_folder.h"
 #include "single_instance.h"
+#include "system_tray.h"
 #include "window_place.h"
 
 #include <QApplication>
@@ -20,9 +21,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// main.cpp 0.2.93
+// main.cpp 0.2.125
 
 // --- Version history ----------------------------------------------------
+// v0.2.125: -systemtray starts in the system tray; Close Tray Icon can end the program
 // v0.2.93: The folder of the settings can be another one
 // v0.0.29: The Settings window, and the restart after a factory reset
 // v0.0.21: The text area follows light or dark
@@ -71,7 +73,12 @@ static int run(int argc, char *argv[])
     constexpr int firstWidth = 1000;
     constexpr int firstHeight = 700;
     new chrono_text::WindowPlace(&window, settings, QStringLiteral("main-window/place"), QSize(firstWidth, firstHeight));
-    window.show();
+    // -systemtray: only the icon in the system tray, where the desktop has one; else the window as always.
+    if (trayAsked(arguments) && chrono_text::SystemTray::isAvailable())
+        window.systemTray()->startInTray();
+    else
+        window.show();
+    QObject::connect(window.systemTray(), &chrono_text::SystemTray::exited, &application, &QApplication::quit);
     if (const QString sentence = settingsProblemText(problem); !sentence.isEmpty())
         QTimer::singleShot(0, &window, [&window, sentence] { window.fileCommands()->askQuestion({.kind = chrono_text::Question::Kind::Warning, .title = QStringLiteral("Chrono Text"), .text = sentence}); });
     // The files given at start (decision 20), through Open's own rules.

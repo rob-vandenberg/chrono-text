@@ -28,6 +28,8 @@
 #include "marks/mark_commands.h"
 #include "menu_builder.h"
 #include "scale_keys.h"
+#include "sounds.h"
+#include "system_tray.h"
 #include "settings/installed_fonts.h"
 #include "settings/program_scale.h"
 #include "settings/theme.h"
@@ -99,9 +101,10 @@
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// main_window.cpp 0.2.121
+// main_window.cpp 0.2.125
 
 // --- Version history ----------------------------------------------------
+// v0.2.125: The system tray: minimizing and closing to it, and Exit that always ends the program; the beep when there is no next or previous change, and the sounds muted at the start
 // v0.2.121: The level of text area scaling comes back at the start and is kept at once
 // v0.2.116: Whether the lists of fonts show only monospaced ones
 // v0.2.115: The font, size and line height of Settings
@@ -204,8 +207,11 @@ MainWindow::MainWindow(QSettings *settings, const QString &backupFolder, QWidget
         m_recent->removeMissing();
     if (m_settings != nullptr)
         m_hasShortTitle = hasKeptShortTitle(*m_settings);
+    m_tray = new chrono_text::SystemTray(*this, m_settings);
+    if (m_settings != nullptr)
+        chrono_text::sounds::setMuted(chrono_text::sounds::isKeptMuted(*m_settings));
     // Queued: the click on the button of the tab that closed is still being answered.
-    connect(m_files, &chrono_text::FileCommands::leaveAsked, this, &MainWindow::close, Qt::QueuedConnection);
+    connect(m_files, &chrono_text::FileCommands::leaveAsked, this, &MainWindow::exit, Qt::QueuedConnection);
     connect(m_tabs, &chrono_text::DocumentTabs::currentChanged, this, [this] { showTitle(); });
     connect(m_tabs, &chrono_text::DocumentTabs::documentChanged, this, [this] { showTitle(); });
     // A tab that becomes current shows whether another program changed its file, once the switch is done.
@@ -497,6 +503,13 @@ void MainWindow::changeEvent(QEvent *event)
     }
     if (event->type() == QEvent::ActivationChange && isActiveWindow())
         QTimer::singleShot(0, m_files, &chrono_text::FileCommands::checkWatchedOnDisk);
+    // Minimized into the system tray, once the desktop has done minimizing.
+    if (event->type() == QEvent::WindowStateChange && isMinimized() && m_tray->minimizesToTray()) {
+        QTimer::singleShot(0, m_tray, [this] {
+            if (isMinimized() && isVisible())
+                m_tray->hideWindow();
+        });
+    }
 }
 
 void MainWindow::setHasShortTitle(bool isShort)
@@ -509,6 +522,12 @@ void MainWindow::keepTitle()
 {
     if (m_settings != nullptr)
         writeTitle(*m_settings);
+}
+
+void MainWindow::keepMuted()
+{
+    if (m_settings != nullptr)
+        chrono_text::sounds::writeMuted(*m_settings, chrono_text::sounds::isMuted());
 }
 
 void MainWindow::writeTitle(QSettings &settings) const
@@ -581,11 +600,30 @@ bool MainWindow::eventFilter(QObject *watched, QEvent *event)
         m_isQuitting = true;
         QTimer::singleShot(0, this, [this] { m_isQuitting = false; });
     }
+    // The program is told to quit: the window closes for good, never into the system tray.
+    if (watched == qApp && event->type() == QEvent::Quit) {
+        m_isExiting = true;
+        QTimer::singleShot(0, this, [this] { m_isExiting = false; });
+    }
     return QMainWindow::eventFilter(watched, event);
+}
+
+bool MainWindow::exit()
+{
+    m_isExiting = true;
+    const bool isClosed = close();
+    m_isExiting = false;
+    return isClosed;
 }
 
 void MainWindow::closeEvent(QCloseEvent *event)
 {
+    // Closing the window, not Exit: into the system tray when the settings say so.
+    if (!m_isExiting && m_tray->closesToTray()) {
+        event->ignore();
+        m_tray->hideWindow();
+        return;
+    }
     const chrono_text::FileSettings &settings = m_files->settings();
     // Written in any case, so that the texts come back when the computer stops while a question is open.
     const bool isStored = m_session != nullptr && m_session->storeNow();
@@ -608,6 +646,7 @@ void MainWindow::closeEvent(QCloseEvent *event)
         m_macroCommands->run(Command::StopRecording);  // the recording is there again at the next start
         for (chrono_text::DockPanel *panel : reopeningPanels())
             panel->keepOpen(m_modes->isOpen(panel), m_modes->isInFront(panel));
+        m_tray->removeIcon();  // the program ends with its window
     }
 }
 
@@ -713,7 +752,7 @@ void MainWindow::run(Command command)
         m_workspace->addFolder(QFileInfo(m_tabs->current()->path()).absolutePath());
         return;
     case Command::Exit:
-        close();
+        exit();
         return;
     case Command::Undo:
         textArea()->send(SCI_UNDO);
@@ -836,10 +875,12 @@ void MainWindow::run(Command command)
         m_characterRange->activateWindow();
         return;
     case Command::NextChange:
-        chrono_text::changed_lines::goToNext(textArea());
+        if (!chrono_text::changed_lines::goToNext(textArea()))
+            chrono_text::sounds::beep();
         return;
     case Command::PreviousChange:
-        chrono_text::changed_lines::goToPrevious(textArea());
+        if (!chrono_text::changed_lines::goToPrevious(textArea()))
+            chrono_text::sounds::beep();
         return;
     case Command::ToggleBookmark:
         chrono_text::bookmarks::toggle(textArea());

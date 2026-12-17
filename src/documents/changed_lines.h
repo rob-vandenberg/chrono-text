@@ -22,9 +22,10 @@
 class ScintillaEditBase;
 
 // --- Version ------------------------------------------------------------
-// changed_lines.h 0.2.92
+// changed_lines.h 0.2.125
 
 // --- Version history ----------------------------------------------------
+// v0.2.125: goToNext and goToPrevious tell whether they found one
 // v0.2.92: Text that comes from the file
 // v0.2.70: Initial release
 
@@ -39,9 +40,9 @@ void restart(ScintillaEditBase *area);
 void takeFromFile(ScintillaEditBase *area, const std::function<void()> &change);
 // How they show in the text; they are kept in any case.
 void showInText(ScintillaEditBase *area, bool isShown);
-// The next or previous block of lines that changed, and on from the other side.
-void goToNext(ScintillaEditBase *area);
-void goToPrevious(ScintillaEditBase *area);
+// The next or previous block of lines that changed, and on from the other side. False when there is none.
+bool goToNext(ScintillaEditBase *area);
+bool goToPrevious(ScintillaEditBase *area);
 bool hasAny(ScintillaEditBase *area);
 
 } // namespace changed_lines

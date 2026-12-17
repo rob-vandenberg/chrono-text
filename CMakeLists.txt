@@ -1,10 +1,11 @@
 cmake_minimum_required(VERSION 3.16)
-project(chrono-text VERSION 0.2.124 LANGUAGES CXX)
+project(chrono-text VERSION 0.2.125 LANGUAGES CXX)
 
 # --- Version ------------------------------------------------------------
-# CMakeLists.txt 0.2.124
+# CMakeLists.txt 0.2.125
 
 # --- Version history ----------------------------------------------------
+# v0.2.125: The system tray and the sounds; test_system_tray
 # v0.2.124: The version
 # v0.2.123: The version
 # v0.2.122: The version
@@ -162,6 +163,8 @@ add_library(chrono_text_core STATIC
     src/single_instance.cpp
     src/toolbar_icon.cpp
     src/window_place.cpp
+    src/system_tray.cpp
+    src/sounds.cpp
     src/settings/appearance.cpp
     src/settings/exact_font.cpp
     src/settings/installed_fonts.cpp
@@ -1019,6 +1022,13 @@ target_compile_options(test_settings_of_window PRIVATE -Wall -Wextra -Wpedantic)
 target_link_libraries(test_settings_of_window PRIVATE chrono_text_core Qt6::Test)
 add_test(NAME test_settings_of_window COMMAND test_settings_of_window)
 set_tests_properties(test_settings_of_window PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_QPA_PLATFORM=offscreen:size=1920x1080")
+
+# No icon of a test ever reaches the desktop's system tray.
+add_executable(test_system_tray tests/test_system_tray.cpp)
+target_compile_options(test_system_tray PRIVATE -Wall -Wextra -Wpedantic)
+target_link_libraries(test_system_tray PRIVATE chrono_text_core Qt6::Test)
+add_test(NAME test_system_tray COMMAND test_system_tray)
+set_tests_properties(test_system_tray PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_QPA_PLATFORM=offscreen:size=1920x1080;DBUS_SESSION_BUS_ADDRESS=unix:path=/nonexistent")
 
 add_executable(test_settings_of_files tests/test_settings_of_files.cpp)
 target_compile_options(test_settings_of_files PRIVATE -Wall -Wextra -Wpedantic)

@@ -16,9 +16,10 @@
 #include <QTranslator>
 
 // --- Version ------------------------------------------------------------
-// application_setup.cpp 0.2.116
+// application_setup.cpp 0.2.125
 
 // --- Version history ----------------------------------------------------
+// v0.2.125: trayAsked: -systemtray
 // v0.2.116: The fonts Source Code Pro and Roboto Mono
 // v0.2.114: The fonts Cascadia Code and Cascadia Mono
 // v0.2.93: What to say about the folder of the settings
@@ -122,6 +123,11 @@ std::optional<chrono_text::Theme> themeAsked(const QStringList &arguments)
             asked = chrono_text::Theme::Light;
     }
     return asked;
+}
+
+bool trayAsked(const QStringList &arguments)
+{
+    return arguments.mid(1).contains(QStringLiteral("-systemtray"));
 }
 
 QStringList filesAsked(const QStringList &arguments)

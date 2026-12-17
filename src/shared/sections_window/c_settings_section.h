@@ -29,9 +29,10 @@ class QLabel;
 class QVBoxLayout;
 
 // --- Version ------------------------------------------------------------
-// c_settings_section.h 0.2.109
+// c_settings_section.h 0.2.125
 
 // --- Version history ----------------------------------------------------
+// v0.2.125: A whole group can be left out
 // v0.2.109: The title of the question before Restore Defaults
 // v0.1.68: A group can have a dropdown as its heading
 // v0.1.66: Pages are parts; a page can ask for an export
@@ -81,6 +82,8 @@ public:
     void setGroupHeading(const QWidget *control, const QString &heading);
     // Leaves the heading of group `index` out, with its room.
     void hideGroupHeading(int index);
+    // Leaves group `index` out altogether: its heading, its frame and the room around them.
+    void hideGroup(int index);
     // Puts a widget in the place of the heading, such as a dropdown that chooses what the group shows.
     void replaceGroupHeading(int index, QWidget *widget);
 

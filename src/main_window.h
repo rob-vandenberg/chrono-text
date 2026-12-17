@@ -62,12 +62,14 @@ class CharacterRangeWindow;
 class CustomTexts;
 class CustomTextInserter;
 class DocumentCommands;
+class SystemTray;
 }
 
 // --- Version ------------------------------------------------------------
-// main_window.h 0.2.108
+// main_window.h 0.2.125
 
 // --- Version history ----------------------------------------------------
+// v0.2.125: The system tray, exit() and keepMuted()
 // v0.2.108: Asks for the window Edit Macros
 // v0.2.106: The menu Macro
 // v0.2.103: The status bar says that a second key is waited for
@@ -162,6 +164,7 @@ public:
     chrono_text::FunctionListPanel *functionListPanel() const { return m_functions; }
     chrono_text::MenuBarView *menuBarView() const { return m_menuBarView; }
     chrono_text::TabButtons *tabButtons() const { return m_tabButtons; }
+    chrono_text::SystemTray *systemTray() const { return m_tray; }
     // The panels that can open again at the next start, in the order of Settings.
     std::vector<chrono_text::DockPanel *> reopeningPanels() const;
     chrono_text::DiskCommands *diskCommands() const { return m_disk; }
@@ -190,8 +193,13 @@ public:
     void keepTitle();
     void writeTitle(QSettings &settings) const;
     static bool hasKeptShortTitle(const QSettings &settings);
+    // Keeps whether the sounds are muted (chrono_text::sounds) for the next start.
+    void keepMuted();
     // The action of a menu item with a command; null for a command no menu item has.
     QAction *actionFor(Command command) const;
+
+    // File › Exit: closes the window for good, never into the system tray. False when the user keeps it open.
+    bool exit();
 
     // A second start asked this window to come to the front; the token, when there is one, lets Wayland allow it.
     void comeToFront(const QByteArray &activationToken = {});
@@ -293,6 +301,8 @@ private:
     chrono_text::LanguageSettings m_languageSettings;
     bool m_hasAnsweredLogOut = false;  // the program will be told to quit next
     bool m_isQuitting = false;
+    bool m_isExiting = false;  // Exit, or the program quits: the window doesn't close into the system tray
+    chrono_text::SystemTray *m_tray = nullptr;
     CAboutBox *m_about = nullptr;
     std::map<Command, QAction *> m_actions;
 };
