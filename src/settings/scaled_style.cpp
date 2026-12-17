@@ -24,12 +24,14 @@
 #include "settings/program_scale.h"
 #include "settings/theme_painter.h"
 #include "settings/underlined_letters.h"
+#include "shared/sections_window/pages/c_key_question.h"
 
 #include <QCoreApplication>
 #include <QEvent>
 #include <QMenu>
 #include <QApplication>
 #include <QHash>
+#include <QKeySequence>
 #include <QPainter>
 #include <QStyleHints>
 #include <QStyleOption>
@@ -39,9 +41,10 @@
 #include <QWidget>
 
 // --- Version ------------------------------------------------------------
-// scaled_style.cpp 0.2.112
+// scaled_style.cpp 0.2.120
 
 // --- Version history ----------------------------------------------------
+// v0.2.120: A menu names a key of the number pad as everywhere else
 // v0.2.112: The underlined letters show only while Alt is held
 // v0.1.56: A menu can scroll instead of breaking into columns
 // v0.1.45: The frame of a group box stays whole at every scale
@@ -372,6 +375,23 @@ bool isPlacedDirectly(QStyle::SubElement element)
 
 namespace {
 
+// A menu names the key of an item as every other place does: Qt names one of the number pad "Ctrl+Num++".
+const QStyleOption* withKeyName(const QStyleOption* option, QStyleOptionMenuItem* named)
+{
+    const auto* item = qstyleoption_cast<const QStyleOptionMenuItem*>(option);
+    const qsizetype tab = item == nullptr ? -1 : item->text.indexOf(QLatin1Char('\t'));
+    if (tab < 0 || !item->text.mid(tab + 1).contains(QLatin1String("Num"))) {
+        return option;
+    }
+    const QKeySequence key(item->text.mid(tab + 1), QKeySequence::NativeText);
+    if (key.isEmpty()) {
+        return option;
+    }
+    *named = *item;
+    named->text = item->text.left(tab + 1) + CKeyQuestion::text(key);
+    return named;
+}
+
 // A button of a toolbar's own, not the one that shows what does not fit.
 bool isToolbarButton(const QWidget* widget)
 {
@@ -437,6 +457,10 @@ int ScaledStyle::layoutSpacing(QSizePolicy::ControlType first, QSizePolicy::Cont
 QSize ScaledStyle::sizeFromContents(ContentsType type, const QStyleOption* option, const QSize& contents,
                                     const QWidget* widget) const
 {
+    QStyleOptionMenuItem named;
+    if (type == CT_MenuItem) {
+        option = withKeyName(option, &named);
+    }
     const QSize size = scaledSizeFromContents(type, option, contents, widget);
     if (const auto* slider = qstyleoption_cast<const QStyleOptionSlider*>(option); type == CT_Slider && slider != nullptr) {
         return roomForTheHandle(*slider, size, widget);
@@ -701,6 +725,10 @@ void ScaledStyle::drawControl(ControlElement element, const QStyleOption* option
 {
     // The name chosen with the keyboard looks as that of an open menu: the style itself shows only the open one. In a
     // program that decides the hints of its menus itself.
+    QStyleOptionMenuItem named;
+    if (element == CE_MenuItem) {
+        option = withKeyName(option, &named);
+    }
     QStyleOptionMenuItem chosen;
     if (const auto* name = qstyleoption_cast<const QStyleOptionMenuItem*>(option);
         element == CE_MenuBarItem && name != nullptr && hintAnswer() && widget != nullptr && widget->hasFocus()

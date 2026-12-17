@@ -522,7 +522,11 @@ to 4), and the owner's decisions.
       the way of the keys. OK is grey for a reserved key and for a key the command has already. With any other key that is in use, OK works and the question of 8.9 follows: also when
       the first of two keys is the key of a command, and when one key is the first of other shortcuts (the window names three of them, and how many more there are).
    7. Two keys in a row, such as Ctrl+K, Ctrl+T, are a shortcut for every command in this window; never more than two. The rules of a single key count for the first one;
-      the second can be any key but Esc. No default shortcut has two keys. A key is never a shortcut itself and the first key of another one in the same window.
+      the second can be any key but Esc. Only Search › Mark... has two keys by default (Ctrl+M, Ctrl+M). A key is never a shortcut itself and the first key of another one in the same window.
+      A digit or sign of the number pad is a key of its own: Ctrl+Num+ runs only the command that has Ctrl+Num+, never that of Ctrl++ on the main row, and the other
+      way round, also as the second of two keys; without Ctrl or Alt it types. Wherever a key is shown (menus, Keyboard Shortcuts, the window that asks for a key, Save
+      Macro, Edit Macros, the tooltips of the toolbar) it has one name: Ctrl+Num+, Ctrl+Num-, Ctrl+Num/, Ctrl+Num1; a "+" after a key always means "together with". The
+      settings file keeps Qt's way of writing (Ctrl+Num++), so files of earlier versions still read (the owner, 17 December 2026).
    8. After the first key the status bar of the main window says "Ctrl+K was pressed. Waiting for the second key...", without a time limit. The next key does nothing
       else and types nothing. When the two are no shortcut, the status bar says "Ctrl+K, Ctrl+Z is no shortcut" for 5 seconds. Esc, a click, another window or another tab
       ends the waiting. A key that is held down counts once. Two keys work wherever a single shortcut of the command does. A key that starts no shortcut never waits.
@@ -1235,7 +1239,7 @@ it. Commands are named by their Scintilla names.
    Ctrl+Shift+Del DELLINERIGHT.
 2. Lines: Ctrl+D SELECTIONDUPLICATE; Ctrl+L LINECUT; Ctrl+Shift+L LINEDELETE; Ctrl+T LINETRANSPOSE; Ctrl+Shift+X
    LINECOPY. Edit › Line Operations › Duplicate Current Line (LINEDUPLICATE) has no key.
-3. Zoom: Ctrl+Num + ZOOMIN; Ctrl+Num - ZOOMOUT; Ctrl+Num / SETZOOM back to 0. These work as the shortcuts of
+3. Zoom: Ctrl+Num+ ZOOMIN; Ctrl+Num- ZOOMOUT; Ctrl+Num/ SETZOOM back to 0. These work as the shortcuts of
    View › Zoom; the same keys on the main keyboard do not zoom.
 4. Moving the caret, where Shift extends the selection and Alt+Shift makes a column selection:
    1. Down, Up, Left, Right: LINEDOWN, LINEUP, CHARLEFT, CHARRIGHT, each with its EXTEND and RECTEXTEND forms.

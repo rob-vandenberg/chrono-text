@@ -550,6 +550,10 @@ The Theme Editor has a line height for the whole text, from 100 to 200%. The up 
 
 Settings › Text area › Theme has a group for the font of the text area: Font family, Font size, Line height and "Allow themes to override these settings". With the box ticked a theme's own font wins; without it every theme uses the font, size and line height of Settings, and the Theme Editor shows those three gray.
 
+## 0.2.120 (17 December 2026)
+
+Keys of the number pad work: Qt on X11 never runs a shortcut of the number pad itself, it only matches the key of the main row, so Chrono Text runs them itself. Ctrl+Num+, Ctrl+Num-, Ctrl+Num/ and Ctrl+Num1 to Ctrl+Num9 reach their own commands, never those of the main row, and the other way round. Such a key has one name wherever it is shown, as Ctrl+Num+ in place of Qt's Ctrl+Num++; the settings file keeps Qt's way of writing.
+
 ## 0.2.119 (17 December 2026)
 
 The lists of fonts in Settings and the Theme Editor are a fixed 180 px wide when closed and 300 px when open. The lists of sizes hold 5 to 16, 18, 20, 22, 24, 28, 36 and 48; other sizes can still be typed. Save Macro fills in the first free key of Ctrl+M, 1 to Ctrl+M, 9, and Search › Mark... has Ctrl+M, Ctrl+M as its default. ROADMAP steps 26 and 27 moved to right after step 22.

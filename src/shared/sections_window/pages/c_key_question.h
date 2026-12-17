@@ -27,9 +27,10 @@
 class QWidget;
 
 // --- Version ------------------------------------------------------------
-// c_key_question.h 0.2.113
+// c_key_question.h 0.2.120
 
 // --- Version history ----------------------------------------------------
+// v0.2.120: A key of the number pad has one name, as Ctrl+Num+ and Ctrl+Num1
 // v0.2.113: withBreaks(), so that a long word can go on at the next line
 // v0.2.111: A key in use can always be re-assigned, with one question that names every action that loses its key
 // v0.2.103: The new key stands in a window with OK, and can be two keys in a row; what is in the way of it
@@ -69,7 +70,7 @@ public:
     // A text whose long words may go on at the next line, at places that show nothing.
     static constexpr QChar breakHere{0x200b};
     static QString withBreaks(const QString &text);
-    // The key as it is shown.
+    // The key as it is shown; one of the number pad as "Ctrl+Num+", never Qt's "Ctrl+Num++": a "+" after a key means "together with".
     static QString text(const QKeySequence &key);
     // Says what is in the way; empty when nothing is.
     static QString text(const Obstacle &obstacle, const QKeySequence &key);

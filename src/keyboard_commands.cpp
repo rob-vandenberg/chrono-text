@@ -37,9 +37,10 @@
 #include <tuple>
 
 // --- Version ------------------------------------------------------------
-// keyboard_commands.cpp 0.2.111
+// keyboard_commands.cpp 0.2.120
 
 // --- Version history ----------------------------------------------------
+// v0.2.120: A command runs with its own key of the number pad
 // v0.2.111: The name of a command with its menu
 // v0.2.110: A macro has one key
 // v0.2.109: Restore Defaults for all shortcuts at once
@@ -650,7 +651,9 @@ void KeyboardCommands::apply()
         else
             textArea[entry.message] = entry.keys;
         for (const QKeySequence &key : entry.keys) {
-            if (!CKeyPairs::isPair(key))
+            // Qt never runs a key of the number pad itself; the text area runs its own.
+            const bool isNumberPadKey = key.count() == 1 && CKeyPairs::isNumberPadKey(key[0]) && entry.action != nullptr;
+            if (!CKeyPairs::isPair(key) && !isNumberPadKey)
                 continue;
             if (entry.action != nullptr)
                 pairs.append({key, [action = entry.action, key] {

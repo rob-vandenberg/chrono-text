@@ -24,9 +24,10 @@
 #include <QCoreApplication>
 
 // --- Version ------------------------------------------------------------
-// c_key_question.cpp 0.2.113
+// c_key_question.cpp 0.2.120
 
 // --- Version history ----------------------------------------------------
+// v0.2.120: A key of the number pad has one name, as Ctrl+Num+ and Ctrl+Num1
 // v0.2.113: withBreaks(), so that a long word can go on at the next line
 // v0.2.111: A key in use can always be re-assigned, with one question that names every action that loses its key
 // v0.2.103: The new key stands in a window with OK, and can be two keys in a row; what is in the way of it
@@ -72,7 +73,18 @@ QString CKeyQuestion::withBreaks(const QString &text)
 
 QString CKeyQuestion::text(const QKeySequence &key)
 {
-    return key.toString(QKeySequence::NativeText);
+    QStringList keys;
+    for (int place = 0; place < key.count(); ++place) {
+        const QKeyCombination each = key[place];
+        if (!CKeyPairs::isNumberPadKey(each)) {
+            keys.append(QKeySequence(each).toString(QKeySequence::NativeText));
+            continue;
+        }
+        const QString withHeld = QKeySequence(QKeyCombination(each.keyboardModifiers() & ~Qt::KeypadModifier, each.key())).toString(QKeySequence::NativeText);
+        const QString alone = QKeySequence(each.key()).toString(QKeySequence::NativeText);
+        keys.append(withHeld.chopped(alone.size()) + QStringLiteral("Num") + alone);
+    }
+    return keys.join(QStringLiteral(", "));
 }
 
 QString CKeyQuestion::text(const Obstacle &obstacle, const QKeySequence &key)

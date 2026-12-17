@@ -40,9 +40,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_keyboard_shortcuts.cpp 0.2.119
+// test_keyboard_shortcuts.cpp 0.2.120
 
 // --- Version history ----------------------------------------------------
+// v0.2.120: A key of the number pad is named Num5
 // v0.2.119: A default can be a pair of keys, never in the way of another
 // v0.2.111: The question about a key in use is a window of its own
 // v0.2.106: The menu Macro
@@ -359,7 +360,7 @@ void TestKeyboardShortcuts::aReservedKeyIsRefused()
     answerKeyWindow(this, seen, {reserved[0]}, "Cancel");
     m_section->addButton(saveCopy)->click();
     QCOMPARE(seen.buttons, QStringList({"Cancel"}));
-    QCOMPARE(seen.more, QString("The %1 key is reserved and cannot be assigned.").arg(pressed));
+    QCOMPARE(seen.more, QString("The %1 key is reserved and cannot be assigned.").arg(QString(pressed).replace("Num+", "Num")));
     QVERIFY(!m_section->hasChanges());
 }
 

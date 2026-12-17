@@ -1,5 +1,7 @@
 #include "text_area_keys.h"
 
+#include "shared/sections_window/c_key_pairs.h"
+
 #include <Scintilla.h>
 #include <ScintillaEditBase.h>
 
@@ -10,9 +12,10 @@
 #include <optional>
 
 // --- Version ------------------------------------------------------------
-// text_area_keys.cpp 0.2.106
+// text_area_keys.cpp 0.2.120
 
 // --- Version history ----------------------------------------------------
+// v0.2.120: A key of the number pad never runs the command of the key of the main row
 // v0.2.106: Says which command a key runs, and runs a command in a given text area
 // v0.2.104: Every sign with Shift works for a command of the text area
 // v0.2.103: Shortcuts of two keys in a row
@@ -203,6 +206,8 @@ public:
             return *m_coming;
         if (const auto found = m_commands.find(press.keyCombination().toCombined()); found != m_commands.end())
             return found->second;
+        if (CKeyPairs::isNumberPadKey(press.keyCombination()) && press.modifiers() != Qt::KeypadModifier)
+            return 0;  // a key of its own, never that of the main row; without Ctrl or Alt it types
         const std::optional<int> key = press.key() == Qt::Key_Escape ? SCK_ESCAPE : scintillaKey(withOneName(static_cast<Qt::Key>(press.key())));
         if (!key || press.modifiers().testFlag(Qt::MetaModifier))
             return 0;

@@ -50,9 +50,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_settings_keys.cpp 0.2.117
+// test_settings_keys.cpp 0.2.120
 
 // --- Version history ----------------------------------------------------
+// v0.2.120: A key of the number pad is named Num5
 // v0.2.117: Localization stands between Search and Languages
 // v0.2.111: The question about a key in use is a window of its own
 // v0.2.109: Restore Defaults restores the shortcuts of all pages
@@ -467,7 +468,7 @@ void TestSettingsKeys::aKeyTheSettingsWindowNeedsIsRefused()
     const CKeyQuestion::Obstacle obstacle = CKeyboardShortcutsSection::obstacle(m_mainWindow->keyboardCommands(), {toNext, {}, {}}, key, {});
     QVERIFY(!obstacle.canBeTakenAway());
     shortcuts("Settings")->assign(toNext, key);
-    QCOMPARE(CKeyQuestion::text(obstacle, key), QString("The %1 key is reserved and cannot be assigned.").arg(pressed));
+    QCOMPARE(CKeyQuestion::text(obstacle, key), QString("The %1 key is reserved and cannot be assigned.").arg(QString(pressed).replace("Num+", "Num")));
     QCOMPARE(shortcuts("Settings")->shownKeys(toNext), QStringList({"PgDown"}));
 }
 

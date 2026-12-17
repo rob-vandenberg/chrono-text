@@ -27,9 +27,10 @@
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// c_key_pairs.cpp 0.2.103
+// c_key_pairs.cpp 0.2.120
 
 // --- Version history ----------------------------------------------------
+// v0.2.120: A key of the number pad is a key of its own, also as a single key, which Qt cannot run itself
 // v0.2.103: Initial release
 
 namespace {
@@ -37,12 +38,12 @@ namespace {
 constexpr Qt::KeyboardModifiers modifiersOfAKey =
     Qt::ShiftModifier | Qt::ControlModifier | Qt::AltModifier | Qt::MetaModifier | Qt::KeypadModifier;
 
-// The ways in which a shortcut can name this key, the exact one first: a key of the number pad is also the key itself, and Shift is already part of
-// a character such as "+".
+// The ways in which a shortcut can name this key, the exact one first: Shift is already part of a character such as "+", and an arrow or Enter of
+// the number pad is also the key itself. A digit or sign of the number pad is only itself.
 QList<QKeyCombination> waysToWrite(QKeyCombination key)
 {
     QList<QKeyCombination> ways{key};
-    if (key.keyboardModifiers().testFlag(Qt::KeypadModifier))
+    if (key.keyboardModifiers().testFlag(Qt::KeypadModifier) && !CKeyPairs::isNumberPadKey(key))
         ways.append(QKeyCombination(key.keyboardModifiers() & ~Qt::KeypadModifier, key.key()));
     const bool isSign = key.key() > Qt::Key_Space && key.key() < Qt::Key_Escape && !QChar::isLetter(static_cast<char32_t>(key.key()));
     if (isSign && key.keyboardModifiers().testFlag(Qt::ShiftModifier))
@@ -107,6 +108,23 @@ QKeySequence CKeyPairs::firstOf(const QKeySequence &keys)
     return keys.isEmpty() ? QKeySequence() : QKeySequence(keys[0]);
 }
 
+bool CKeyPairs::isNumberPadKey(QKeyCombination key)
+{
+    if (!key.keyboardModifiers().testFlag(Qt::KeypadModifier))
+        return false;
+    switch (key.key()) {
+    case Qt::Key_Plus:
+    case Qt::Key_Minus:
+    case Qt::Key_Asterisk:
+    case Qt::Key_Slash:
+    case Qt::Key_Period:
+    case Qt::Key_Comma:
+        return true;
+    default:
+        return key.key() >= Qt::Key_0 && key.key() <= Qt::Key_9;
+    }
+}
+
 QKeyCombination CKeyPairs::pressed(const QKeyEvent &press)
 {
     // Shift+Tab has a name of its own in Qt.
@@ -156,7 +174,9 @@ bool CKeyPairs::eventFilter(QObject *watched, QEvent *event)
         }
         if (!press.isAutoRepeat() && event->type() == QEvent::ShortcutOverride)
             m_held = 0;
-        return isWaiting() ? takeWhileWaiting(event) : takeBefore(watched, event);
+        if (isWaiting())
+            return takeWhileWaiting(event);
+        return isNumberPadKey(pressed(press)) && startOf(press).isEmpty() ? takeNumberPadKey(watched, event) : takeBefore(watched, event);
     }
     case QEvent::KeyRelease:
         if (const auto &release = *static_cast<QKeyEvent *>(event); !release.isAutoRepeat() && release.key() == m_held)
@@ -203,6 +223,28 @@ bool CKeyPairs::takeBefore(QObject *watched, QEvent *event)
     comeFirst();
     event->accept();
     emit waiting(first);
+    return true;
+}
+
+bool CKeyPairs::takeNumberPadKey(QObject *watched, QEvent *event)
+{
+    QWidget *window = ownWindow(watched);
+    if (window == nullptr)
+        return false;
+    const auto &press = *static_cast<QKeyEvent *>(event);
+    if (event->type() == QEvent::ShortcutOverride) {
+        // Qt itself would run the shortcut of the key of the main row; the press comes next, to this filter first.
+        event->accept();
+        return true;
+    }
+    const QKeySequence key(pressed(press));
+    const auto found = std::find_if(m_pairs.cbegin(), m_pairs.cend(),
+                                    [&key](const Pair &each) { return each.keys == key && (!each.isHere || each.isHere()); });
+    if (found == m_pairs.cend() || (m_whoIsFirst == First::Field && isWantedByField(watched, window, press)))
+        return false;  // typed as it is
+    const std::function<void()> run = found->run;  // it can change the pairs
+    event->accept();
+    run();
     return true;
 }
 
@@ -260,7 +302,7 @@ QKeySequence CKeyPairs::startOf(const QKeyEvent &press) const
     for (const QKeyCombination each : waysToWrite(pressed(press))) {
         const QKeySequence first(each);
         if (std::any_of(m_pairs.cbegin(), m_pairs.cend(),
-                        [&first](const Pair &pair) { return firstOf(pair.keys) == first && (!pair.isHere || pair.isHere()); }))
+                        [&first](const Pair &pair) { return isPair(pair.keys) && firstOf(pair.keys) == first && (!pair.isHere || pair.isHere()); }))
             return first;
     }
     return {};

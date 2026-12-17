@@ -18,15 +18,17 @@
 #include "toolbar/toolbar_button.h"
 
 #include "language_switch.h"
+#include "shared/sections_window/pages/c_key_question.h"
 
 #include <QAction>
 #include <QCoreApplication>
 #include <QRegularExpression>
 
 // --- Version ------------------------------------------------------------
-// toolbar_button.cpp 0.2.87
+// toolbar_button.cpp 0.2.120
 
 // --- Version history ----------------------------------------------------
+// v0.2.120: A key of the number pad has one name, as Ctrl+Num+ and Ctrl+Num1
 // v0.2.87: Initial release
 
 namespace chrono_text {
@@ -62,7 +64,7 @@ QString ToolbarButton::name() const
 void ToolbarButton::follow()
 {
     const QKeySequence key = m_item == nullptr ? QKeySequence() : m_item->shortcut();
-    setToolTip(key.isEmpty() ? name() : QStringLiteral("%1 (%2)").arg(name(), key.toString(QKeySequence::NativeText)));
+    setToolTip(key.isEmpty() ? name() : QStringLiteral("%1 (%2)").arg(name(), CKeyQuestion::text(key)));
     setAccessibleName(name());
     setEnabled(m_item != nullptr && m_item->isEnabled());
     setCheckable(m_item != nullptr && m_item->isCheckable());

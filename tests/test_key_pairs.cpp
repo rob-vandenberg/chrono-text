@@ -26,6 +26,7 @@
 #include "preferences.h"
 #include "search/incremental_bar.h"
 #include "settings/appearance.h"
+#include "settings/scaled_style.h"
 #include "shared/sections_window/c_search_field.h"
 #include "shared/sections_window/c_settings_window.h"
 #include "shared/sections_window/c_window_look.h"
@@ -42,11 +43,15 @@
 #include <QLabel>
 #include <QLineEdit>
 #include <QListWidget>
+#include <QPainter>
+#include <QProxyStyle>
 #include <QPushButton>
 #include <QScrollArea>
 #include <QScrollBar>
 #include <QSettings>
 #include <QSignalSpy>
+#include <QStyleFactory>
+#include <QStyleOptionMenuItem>
 #include <QStatusBar>
 #include <QTemporaryDir>
 #include <QScopeGuard>
@@ -59,9 +64,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_key_pairs.cpp 0.2.113
+// test_key_pairs.cpp 0.2.120
 
 // --- Version history ----------------------------------------------------
+// v0.2.120: Keys of the number pad: their own commands and their names
 // v0.2.113: The width of the question, and the colours in the window that asks for a key
 // v0.2.111: A key in use can always be re-assigned; the question
 // v0.2.109: Restore Defaults asks nothing about keys
@@ -115,6 +121,8 @@ private slots:
     void theSearchBarTakesThePairOfFindNext();
     void anInputMethodTypesNothingWhileItWaits();
     void theWindowsOfTheSettingsHavePairsToo();
+    void aKeyOfTheNumberPadRunsItsOwnCommand();
+    void aKeyOfTheNumberPadHasOneName();
 
     void theWindowShowsTheKeysPressed();
     void enterIsAKeyOnlyWhenNothingStandsThere();
@@ -402,6 +410,89 @@ void TestKeyPairs::anInputMethodTypesNothingWhileItWaits()
     QVERIFY(!commands().pairs()->isWaiting());
     typeText("n");
     QCOMPARE(text(), QByteArray("n"));
+}
+
+void TestKeyPairs::aKeyOfTheNumberPadRunsItsOwnCommand()
+{
+    const auto zoom = [this] { return static_cast<int>(area()->send(SCI_GETZOOM)); };
+    const auto pad = [this](Qt::Key key, Qt::KeyboardModifiers held = Qt::ControlModifier) { QTest::keyClick(area(), key, held | Qt::KeypadModifier); };
+    // The keys of the main row run another command.
+    give(uppercase, {key("Ctrl++")});
+    give(deleteLine, {key("Ctrl+-")});
+    fill("ab\ncd\n");
+    area()->send(SCI_SETSEL, 0, 2);
+    const int before = zoom();
+    pad(Qt::Key_Plus);
+    QCOMPARE(zoom(), before + 1);
+    QCOMPARE(text(), QByteArray("ab\ncd\n"));
+    pad(Qt::Key_Minus);
+    pad(Qt::Key_Minus);
+    QCOMPARE(zoom(), before - 1);
+    QCOMPARE(text(), QByteArray("ab\ncd\n"));
+    pad(Qt::Key_Slash);
+    QCOMPARE(zoom(), 0);
+    // And the other way round.
+    QTest::keyClick(area(), Qt::Key_Plus, Qt::ControlModifier);
+    QCOMPARE(text(), QByteArray("AB\ncd\n"));
+    QTest::keyClick(area(), Qt::Key_Minus, Qt::ControlModifier);
+    QCOMPARE(text(), QByteArray("cd\n"));
+    QCOMPARE(zoom(), 0);
+    // The tabs, and a key that the user gives.
+    action(Command::New)->trigger();
+    QCOMPARE(m_window->documentTabs()->current(), m_window->documentTabs()->documents()[1]);
+    area()->setFocus();
+    pad(Qt::Key_1);
+    QCOMPARE(m_window->documentTabs()->current(), m_window->documentTabs()->documents()[0]);
+    give(uppercase, {key("Alt+Num+5")});
+    fill("ef");
+    area()->send(SCI_SETSEL, 0, 2);
+    pad(Qt::Key_5, Qt::AltModifier);
+    QCOMPARE(text(), QByteArray("EF"));
+    // Without Ctrl or Alt it types.
+    area()->send(SCI_GOTOPOS, 2);
+    pad(Qt::Key_5, Qt::NoModifier);
+    pad(Qt::Key_Plus, Qt::NoModifier);
+    QCOMPARE(text(), QByteArray("EF5+"));
+}
+
+void TestKeyPairs::aKeyOfTheNumberPadHasOneName()
+{
+    const QList<std::pair<const char *, const char *>> names{{"Ctrl+Num++", "Ctrl+Num+"}, {"Ctrl+Num+-", "Ctrl+Num-"}, {"Ctrl+Num+/", "Ctrl+Num/"},
+                                                             {"Ctrl+Num+1", "Ctrl+Num1"}, {"Num+5", "Num5"}, {"Ctrl+Alt+Num+*", "Ctrl+Alt+Num*"},
+                                                             {"Ctrl+M, Ctrl+Num+1", "Ctrl+M, Ctrl+Num1"}, {"Ctrl++", "Ctrl++"}, {"Num+Enter", "Num+Enter"}};
+    for (const auto &[stored, shown] : names)
+        QCOMPARE(CKeyQuestion::text(key(stored)), QString(shown));
+    // The settings keep Qt's way of writing.
+    QCOMPARE(KeyboardCommands::keysText({key("Ctrl+Num++")}), QString("Ctrl+Num++"));
+    // The window that asks for a key.
+    CKeyDialog asks(QStringLiteral("Zoom In"), [](const QKeySequence &) { return CKeyQuestion::Obstacle{}; }, nullptr);
+    asks.show();
+    QTest::keyClick(&asks, Qt::Key_Plus, Qt::ControlModifier | Qt::KeypadModifier);
+    QCOMPARE(asks.findChild<QLabel *>("keys")->text(), QString("Ctrl+Num+"));
+    // A menu.
+    class Seen : public QProxyStyle
+    {
+    public:
+        Seen() : QProxyStyle(QStyleFactory::create("Fusion")) {}
+        void drawControl(ControlElement element, const QStyleOption *option, QPainter *painter, const QWidget *widget) const override
+        {
+            if (const auto *item = qstyleoption_cast<const QStyleOptionMenuItem *>(option); element == CE_MenuItem && item != nullptr)
+                texts.append(item->text);
+            QProxyStyle::drawControl(element, option, painter, widget);
+        }
+        mutable QStringList texts;
+    };
+    auto *seen = new Seen;
+    ScaledStyle style(seen);
+    QStyleOptionMenuItem item;
+    item.menuItemType = QStyleOptionMenuItem::Normal;
+    item.rect = QRect(0, 0, 300, 30);
+    item.text = QStringLiteral("Zoom &In\tCtrl+Num++");
+    QImage picture(300, 30, QImage::Format_ARGB32);
+    QPainter painter(&picture);
+    style.drawControl(QStyle::CE_MenuItem, &item, &painter, nullptr);
+    QCOMPARE(seen->texts, QStringList{"Zoom &In\tCtrl+Num+"});
+    QCOMPARE(action(Command::ZoomIn)->shortcut(), key("Ctrl+Num++"));
 }
 
 void TestKeyPairs::theWindowsOfTheSettingsHavePairsToo()

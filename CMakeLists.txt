@@ -1,10 +1,11 @@
 cmake_minimum_required(VERSION 3.16)
-project(chrono-text VERSION 0.2.119 LANGUAGES CXX)
+project(chrono-text VERSION 0.2.120 LANGUAGES CXX)
 
 # --- Version ------------------------------------------------------------
-# CMakeLists.txt 0.2.119
+# CMakeLists.txt 0.2.120
 
 # --- Version history ----------------------------------------------------
+# v0.2.120: The version
 # v0.2.119: The version
 # v0.2.118: The version
 # v0.2.117: The version
