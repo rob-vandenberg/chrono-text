@@ -21,15 +21,17 @@
 #include "documents/text_font.h"
 #include "menu_table.h"
 #include "printing/print_styles.h"
+#include "settings/installed_fonts.h"
 #include "settings_pages/font_size_list.h"
 
 #include <QSpinBox>
 #include <QWheelEvent>
 
 // --- Version ------------------------------------------------------------
-// test_text_font.cpp 0.2.115
+// test_text_font.cpp 0.2.116
 
 // --- Version history ----------------------------------------------------
+// v0.2.116: Cascadia Mono at first, steps of 5, the font group works at once
 // v0.2.115: Initial release
 
 // The size list of the Theme Editor, the line height, and Font family, Font size and Line height in Settings › Text area › Theme.
@@ -55,6 +57,8 @@ private slots:
     void theThemeEditorGreysWhatSettingsDecides();
     void paperHasTheFontOfTheScreen();
     void theValuesAreKeptExportedAndRestored();
+    void theFontGroupWorksAtOnceAndCancelBringsItBack();
+    void aFontOfTheThemeThatIsMissingIsThatOfSettings();
 
 private:
     ColorsPage *settingsPage();
@@ -146,7 +150,7 @@ void TestTextFont::theLineHeightShowsAtNormalTextOnly()
     window()->showLanguage({});
     QVERIFY(page()->lineHeightBox()->isVisibleTo(page()));
     QCOMPARE(page()->lineHeightBox()->value(), 100);
-    QCOMPARE(page()->lineHeightBox()->singleStep(), 10);
+    QCOMPARE(page()->lineHeightBox()->singleStep(), 5);
     QCOMPARE(page()->lineHeightBox()->minimum(), 100);
     QCOMPARE(page()->lineHeightBox()->maximum(), 200);
     choose("Bookmark sign");
@@ -209,11 +213,11 @@ void TestTextFont::aLineHeightOutOfItsLimitsIsNone()
 void TestTextFont::theGroupStartsWithItsFirstValues()
 {
     ColorsPage *page = settingsPage();
-    QCOMPARE(page->familyList()->currentText(), QString("Noto Sans Mono"));
+    QCOMPARE(page->familyList()->currentText(), QString("Cascadia Mono"));
     QCOMPARE(page->sizeList()->currentText(), QString("10"));
     QCOMPARE(page->sizeList()->itemText(0), QString("5"));  // no "Same as normal text" here
     QCOMPARE(page->lineHeightBox()->value(), 100);
-    QCOMPARE(page->lineHeightBox()->singleStep(), 10);
+    QCOMPARE(page->lineHeightBox()->singleStep(), 5);
     QVERIFY(page->themesDecideBox()->isChecked());
     QCOMPARE(page->familyList()->findText("Noto Sans 950u"), -1);
     // The size list walks as that of the Theme Editor.
@@ -249,15 +253,15 @@ void TestTextFont::aThemeWithoutAFontTakesThatOfSettings()
     QVERIFY(plain >= 0);
     page->lightList()->setCurrentIndex(plain);
     emit page->lightList()->activated(plain);
-    QCOMPARE(font(STYLE_DEFAULT), QByteArray("Noto Sans Mono"));
+    QCOMPARE(font(STYLE_DEFAULT), QByteArray("Cascadia Mono"));
     QCOMPARE(size(STYLE_DEFAULT), 10);
     page->familyList()->setCurrentIndex(page->familyList()->findText("Cascadia Code"));
     emit page->familyList()->activated(page->familyList()->currentIndex());
     key(page->sizeList(), Qt::Key_Down);
-    // Only after Apply.
-    QCOMPARE(size(STYLE_DEFAULT), 10);
-    applySettings();
+    // At once, and Apply keeps it.
     QCOMPARE(font(STYLE_DEFAULT), QByteArray("Cascadia Code"));
+    QCOMPARE(size(STYLE_DEFAULT), 11);
+    applySettings();
     QCOMPARE(size(STYLE_DEFAULT), 11);
     QCOMPARE(font(cppWord), QByteArray("Cascadia Code"));
 }
@@ -275,7 +279,7 @@ void TestTextFont::withoutThemesEveryPartHasTheFontOfSettings()
     emit page->sizeList()->lineEdit()->editingFinished();
     page->lineHeightBox()->setValue(120);
     page->themesDecideBox()->setChecked(false);
-    QCOMPARE(font(cppWord), QByteArray("Noto Sans Mono"));  // not before Apply
+    QCOMPARE(font(cppWord), QByteArray("Cascadia Mono"));  // at once
     applySettings();
     for (const int style : {STYLE_DEFAULT, cppWord, STYLE_LINENUMBER, 1, 6}) {
         QCOMPARE(font(style), QByteArray("Cascadia Mono"));
@@ -303,9 +307,9 @@ void TestTextFont::theThemeEditorGreysWhatSettingsDecides()
         QVERIFY(!field->isEnabled());
     QVERIFY(page()->boldBox()->isEnabled());
     // They show what is in use, not the Courier New of the theme.
-    QCOMPARE(page()->fontList()->currentText(), QString("Noto Sans Mono"));
+    QCOMPARE(page()->fontList()->currentText(), QString("Cascadia Mono"));
     window()->showLanguage("cpp");
-    QCOMPARE(page()->fontList()->currentText(), QString("Noto Sans Mono"));
+    QCOMPARE(page()->fontList()->currentText(), QString("Cascadia Mono"));
     QCOMPARE(page()->sizeList()->currentText(), QString("10"));
     QVERIFY(!page()->fontList()->isEnabled());
     QVERIFY(!page()->sizeList()->isEnabled());
@@ -345,7 +349,7 @@ void TestTextFont::theValuesAreKeptExportedAndRestored()
     applySettings();
     QCOMPARE(m_settings->value("editor/line-height").toInt(), 130);
     QCOMPARE(m_settings->value("editor/font-size").toInt(), 11);
-    QCOMPARE(m_settings->value("editor/font-family").toString(), QString("Noto Sans Mono"));
+    QCOMPARE(m_settings->value("editor/font-family").toString(), QString("Cascadia Mono"));
     QCOMPARE(m_settings->value("editor/themes-choose-font").toBool(), false);
     // Export and import.
     QSettings exported(m_folder->filePath("exported.ini"), QSettings::IniFormat);
@@ -369,6 +373,55 @@ void TestTextFont::theValuesAreKeptExportedAndRestored()
     QCOMPARE(page->lineHeightBox()->value(), 100);
     QCOMPARE(page->sizeList()->currentText(), QString("10"));
     QVERIFY(page->themesDecideBox()->isChecked());
+}
+
+void TestTextFont::theFontGroupWorksAtOnceAndCancelBringsItBack()
+{
+    window()->closeWithoutAsking();
+    const QByteArray before = font(cppWord);
+    const auto extra = area()->send(SCI_GETEXTRADESCENT);
+    ColorsPage *page = settingsPage();
+    page->familyList()->setCurrentIndex(page->familyList()->findText("Source Code Pro"));
+    emit page->familyList()->activated(page->familyList()->currentIndex());
+    page->themesDecideBox()->setChecked(false);
+    key(page->sizeList(), Qt::Key_Down);
+    page->lineHeightBox()->setValue(150);
+    // In the tabs at once, before Apply or OK.
+    QCOMPARE(font(cppWord), QByteArray("Source Code Pro"));
+    QCOMPARE(size(cppWord), 11);
+    QVERIFY(area()->send(SCI_GETEXTRADESCENT) > extra);
+    QVERIFY(page->hasChanges());
+    // The question whether to discard the changes.
+    QTimer::singleShot(0, m_preferences->window(), [] {
+        QWidget *question = QApplication::activeModalWidget();
+        QVERIFY(question != nullptr);
+        for (QPushButton *button : question->findChildren<QPushButton *>()) {
+            if (button->text().remove('&') == "Discard")
+                button->click();
+        }
+    });
+    m_preferences->window()->cancelButton()->click();
+    QCOMPARE(font(cppWord), before);
+    QCOMPARE(size(cppWord), 10);
+    QCOMPARE(area()->send(SCI_GETEXTRADESCENT), extra);
+    QVERIFY(!m_settings->contains("editor/font-family"));
+}
+
+void TestTextFont::aFontOfTheThemeThatIsMissingIsThatOfSettings()
+{
+    window()->closeWithoutAsking();
+    // The default theme names Courier New, which isn't on the computer of the tests.
+    QVERIFY(!InstalledFonts::instance().isInstalled("Courier New"));
+    QCOMPARE(font(STYLE_DEFAULT), QByteArray("Cascadia Mono"));
+    ColorsPage *page = settingsPage();
+    page->familyList()->setCurrentIndex(page->familyList()->findText("Roboto Mono"));
+    emit page->familyList()->activated(page->familyList()->currentIndex());
+    QVERIFY(page->themesDecideBox()->isChecked());
+    for (const int style : {STYLE_DEFAULT, cppWord})
+        QCOMPARE(font(style), QByteArray("Roboto Mono"));
+    // A font the computer has stays the theme's.
+    QCOMPARE(text_font::applied(TextTheme{.globals = {ThemeStyle{.name = "Default Style", .fontName = "Source Code Pro"}}}, {}).globals[0].fontName,
+             QString("Source Code Pro"));
 }
 
 QTEST_MAIN(TestTextFont)

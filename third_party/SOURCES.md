@@ -26,3 +26,12 @@ The fonts in `fonts/cascadia/` are unchanged files from the folder `ttf/static` 
 | Cascadia Code and Cascadia Mono | 2407.24 | https://github.com/microsoft/cascadia-code/releases/download/v2407.24/CascadiaCode-2407.24.zip | e67a68ee3386db63f48b9054bd196ea752bc6a4ebb4df35adce6733da50c8474 |
 
 Their licence is the SIL Open Font License 1.1, in `fonts/cascadia/OFL.txt`.
+
+The fonts in `fonts/source-code-pro/` and `fonts/roboto-mono/` are unchanged files, the regular, bold, italic and bold italic of each, downloaded on 17 December 2026.
+
+| Fonts | Version | Downloaded from | SHA-256 |
+|---|---|---|---|
+| Source Code Pro | 2.042R-u (upright), 1.062R-i (italic) | https://github.com/adobe-fonts/source-code-pro/releases/download/2.042R-u/1.062R-i/1.026R-vf/TTF-source-code-pro-2.042R-u_1.062R-i.zip, folder `TTF` | archive: 0c85bac90d15c040b82939aa92bc8404420fccc02e37bbcb9c93a7f21abb52c6 |
+| Roboto Mono | commit 111eb14e367888c9374da4da0b018e72cf8ac46d of 31 March 2025 | https://github.com/googlefonts/RobotoMono, folder `fonts/ttf` | Regular af0bff7599c3df3831755c16e39b3c496df74b8c8d8a1161b14dc8461be17cb4, Bold a0f16567447311eaf42a35f6c50eb64b911694b42f1b01038e3b7e92c20f131d, Italic 4549325cd2d10938d37d63eba2aaca7c2e16e48322dc767576eab45e512b6ad2, Bold Italic 3ecf35e5e87accc7578b605d1f5f0bc30d88b195d6807bec8a0c57f6aa95c4db |
+
+Their licence is the SIL Open Font License 1.1, in `fonts/source-code-pro/LICENSE.md` and `fonts/roboto-mono/OFL.txt`.

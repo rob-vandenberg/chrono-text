@@ -19,13 +19,16 @@
 
 #include "settings/installed_fonts.h"
 
+#include <QCheckBox>
 #include <QDateTime>
 #include <QFile>
+#include <QSet>
 
 // --- Version ------------------------------------------------------------
-// test_installed_fonts.cpp 0.2.115
+// test_installed_fonts.cpp 0.2.116
 
 // --- Version history ----------------------------------------------------
+// v0.2.116: One entry for each font, which are monospaced, the box Only monospaced and the width of the list
 // v0.2.115: Initial release
 
 // A font installed or removed while the program runs works at the next opening of Settings or the Theme Editor. The program sees only a font folder
@@ -70,6 +73,10 @@ private slots:
     void cleanup() { finish(); }
 
     void aFontWorksAtTheNextOpening();
+    void aFontHasOneEntry();
+    void theListHasTheFontsOfTheProgram();
+    void onlyMonospacedFontsAtFirst();
+    void theBoxIsTheSameInBothWindowsAndKept();
 
 private:
     QByteArray font() const;
@@ -93,7 +100,7 @@ void TestInstalledFonts::aFontWorksAtTheNextOpening()
     m_settings->setValue("editor/themes-choose-font", false);
     open();
     m_preferences->open();
-    QCOMPARE(font(), QByteArray("Noto Sans Mono"));
+    QCOMPARE(font(), QByteArray("Cascadia Mono"));
     QCOMPARE(settingsPage()->familyList()->currentText(), QString("Cascadia Test (not on this computer)"));
     QCOMPARE(page()->fontList()->findText("Cascadia Test"), -1);
     // Installed.
@@ -114,9 +121,97 @@ void TestInstalledFonts::aFontWorksAtTheNextOpening()
     QVERIFY(QFile::remove(fontFolder + "/CascadiaTest.ttf"));
     m_preferences->openThemeEditor();
     QCOMPARE(page()->fontList()->findText("Cascadia Test"), -1);
-    QCOMPARE(font(), QByteArray("Noto Sans Mono"));
+    QCOMPARE(font(), QByteArray("Cascadia Mono"));
     m_preferences->open();
     QCOMPARE(settingsPage()->familyList()->currentText(), QString("Cascadia Test (not on this computer)"));
+}
+
+void TestInstalledFonts::aFontHasOneEntry()
+{
+    start();
+    using font_names::mainFont;
+    QCOMPARE(font_names::withoutMaker("Nimbus Sans [urw]"), QString("Nimbus Sans"));
+    QCOMPARE(font_names::withoutMaker("Nimbus Sans"), QString("Nimbus Sans"));
+    const QSet<QString> all{"IBM Plex Sans", "Nimbus Sans", "Cascadia Code", "Noto Sans CJK JP", "Noto Sans CJK KR"};
+    for (const char *weight : {"IBM Plex Sans Medm", "IBM Plex Sans SmBld", "IBM Plex Sans Text", "IBM Plex Sans Light", "IBM Plex Sans Thin",
+                               "IBM Plex Sans Var", "IBM Plex Sans Condensed", "IBM Plex Sans Condensed SemiBold"})
+        QCOMPARE(mainFont(weight, all, "JP"), QString("IBM Plex Sans"));
+    QCOMPARE(mainFont("Cascadia Code NF", all, "JP"), QString("Cascadia Code"));
+    QCOMPARE(mainFont("Cascadia Code PL", all, "JP"), QString("Cascadia Code"));
+    QCOMPARE(mainFont("Noto Sans CJK KR", all, "JP"), QString("Noto Sans CJK JP"));
+    QCOMPARE(mainFont("Noto Sans CJK JP", all, "KR"), QString("Noto Sans CJK KR"));
+    // Without the font it belongs to, it stays itself; Narrow is a font of its own.
+    QCOMPARE(mainFont("Source Sans Light", all, "JP"), QString("Source Sans Light"));
+    QCOMPARE(mainFont("Nimbus Sans Narrow", all, "JP"), QString("Nimbus Sans Narrow"));
+    QCOMPARE(mainFont("Noto Sans CJK TC", {"Noto Sans CJK TC"}, "JP"), QString("Noto Sans CJK TC"));
+}
+
+void TestInstalledFonts::theListHasTheFontsOfTheProgram()
+{
+    start();
+    InstalledFonts &fonts = InstalledFonts::instance();
+    for (const char *family : {"Cascadia Code", "Cascadia Mono", "Source Code Pro", "Roboto Mono", "Noto Sans Mono", "Noto Sans"}) {
+        QVERIFY2(fonts.families().contains(family), family);
+        QVERIFY(fonts.isInstalled(QString(family).toUpper()));
+    }
+    for (const char *family : {"Cascadia Code", "Cascadia Mono", "Source Code Pro", "Roboto Mono", "Noto Sans Mono"})
+        QVERIFY2(fonts.isMonospaced(family), family);
+    QVERIFY(!fonts.isMonospaced("Noto Sans"));
+    QVERIFY(!fonts.isInstalled("Consolas"));
+    QVERIFY(std::is_sorted(fonts.families().cbegin(), fonts.families().cend(), [](const QString &one, const QString &other) {
+        return QString::compare(one, other, Qt::CaseInsensitive) < 0;
+    }));
+}
+
+void TestInstalledFonts::onlyMonospacedFontsAtFirst()
+{
+    start();
+    m_preferences->open();
+    ColorsPage *settings = settingsPage();
+    QComboBox *list = settings->familyList();
+    QVERIFY(settings->onlyMonospacedBox()->isChecked());
+    QCOMPARE(list->findText("Noto Sans"), -1);
+    QVERIFY(list->findText("Source Code Pro") >= 0);
+    const int width = list->width();
+    QVERIFY(width >= list->fontMetrics().horizontalAdvance("Noto Sans Mono"));
+    settings->onlyMonospacedBox()->setChecked(false);
+    QVERIFY(list->findText("Noto Sans") >= 0);
+    QCOMPARE(list->width(), width);  // the list doesn't change its width
+    // A font that is chosen stays, also when it isn't monospaced.
+    list->setCurrentIndex(list->findText("Noto Sans"));
+    emit list->activated(list->currentIndex());
+    settings->onlyMonospacedBox()->setChecked(true);
+    QCOMPARE(list->currentText(), QString("Noto Sans"));
+    QCOMPARE(list->findText("Noto Sans Mono") >= 0, true);
+    QCOMPARE(font(), QByteArray("Noto Sans"));
+    m_preferences->window()->okButton()->click();
+}
+
+void TestInstalledFonts::theBoxIsTheSameInBothWindowsAndKept()
+{
+    start();
+    m_preferences->open();
+    m_preferences->openThemeEditor();
+    window()->showLanguage({});
+    QVERIFY(page()->onlyMonospacedBox()->isChecked());
+    QCOMPARE(page()->fontList()->findText("Noto Sans"), -1);
+    page()->onlyMonospacedBox()->setChecked(false);
+    QVERIFY(page()->fontList()->findText("Noto Sans") >= 0);
+    QVERIFY(!settingsPage()->onlyMonospacedBox()->isChecked());
+    QVERIFY(settingsPage()->familyList()->findText("Noto Sans") >= 0);
+    QCOMPARE(m_settings->value("editor/only-monospaced-fonts").toBool(), false);
+    // Export, import and Restore Defaults.
+    QSettings exported(m_folder->filePath("exported.ini"), QSettings::IniFormat);
+    settingsPage()->write(exported);
+    QCOMPARE(exported.value("editor/only-monospaced-fonts").toBool(), false);
+    exported.setValue("editor/only-monospaced-fonts", true);
+    settingsPage()->load(exported);
+    QVERIFY(page()->onlyMonospacedBox()->isChecked());
+    settingsPage()->onlyMonospacedBox()->setChecked(false);
+    settingsPage()->restoreDefaults();
+    QVERIFY(settingsPage()->onlyMonospacedBox()->isChecked());
+    QVERIFY(m_settings->value("editor/only-monospaced-fonts").toBool());
+    InstalledFonts::instance().setOnlyMonospaced(true);
 }
 
 int main(int argc, char **argv)

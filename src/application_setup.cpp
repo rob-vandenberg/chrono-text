@@ -16,9 +16,10 @@
 #include <QTranslator>
 
 // --- Version ------------------------------------------------------------
-// application_setup.cpp 0.2.114
+// application_setup.cpp 0.2.116
 
 // --- Version history ----------------------------------------------------
+// v0.2.116: The fonts Source Code Pro and Roboto Mono
 // v0.2.114: The fonts Cascadia Code and Cascadia Mono
 // v0.2.93: What to say about the folder of the settings
 // v0.1.48: Menus and lists open inside the window
@@ -42,7 +43,11 @@ void setUpApplication()
                              ":/fonts/cascadia/CascadiaCode-Regular.ttf", ":/fonts/cascadia/CascadiaCode-Bold.ttf",
                              ":/fonts/cascadia/CascadiaCode-Italic.ttf", ":/fonts/cascadia/CascadiaCode-BoldItalic.ttf",
                              ":/fonts/cascadia/CascadiaMono-Regular.ttf", ":/fonts/cascadia/CascadiaMono-Bold.ttf",
-                             ":/fonts/cascadia/CascadiaMono-Italic.ttf", ":/fonts/cascadia/CascadiaMono-BoldItalic.ttf"})
+                             ":/fonts/cascadia/CascadiaMono-Italic.ttf", ":/fonts/cascadia/CascadiaMono-BoldItalic.ttf",
+                             ":/fonts/source-code-pro/SourceCodePro-Regular.ttf", ":/fonts/source-code-pro/SourceCodePro-Bold.ttf",
+                             ":/fonts/source-code-pro/SourceCodePro-It.ttf", ":/fonts/source-code-pro/SourceCodePro-BoldIt.ttf",
+                             ":/fonts/roboto-mono/RobotoMono-Regular.ttf", ":/fonts/roboto-mono/RobotoMono-Bold.ttf",
+                             ":/fonts/roboto-mono/RobotoMono-Italic.ttf", ":/fonts/roboto-mono/RobotoMono-BoldItalic.ttf"})
         QFontDatabase::addApplicationFont(QLatin1String(file));
     QFont font = QApplication::font();
     font.setFamily(QStringLiteral("Noto Sans"));

@@ -59,9 +59,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_settings_of_files.cpp 0.2.93
+// test_settings_of_files.cpp 0.2.116
 
 // --- Version history ----------------------------------------------------
+// v0.2.116: Recent files: the most works at once, Cancel takes it back
 // v0.2.93: The folder of the settings
 // v0.2.92: Backup, large files and dropped folders
 // v0.2.90: The extension of session files
@@ -107,6 +108,7 @@ private slots:
     void howANewFileStarts();
     void theFirstLineNamesTheTab();
     void theRecentFilesFollow();
+    void theMostRecentFilesWorksAtOnce();
     void aLowerNumberOfRecentFilesCanBeTakenBack();
     void aPathIsShortened_data();
     void aPathIsShortened();
@@ -740,6 +742,34 @@ void TestSettingsOfFiles::theFirstLineNamesTheTab()
     m_chosen = path("saved.txt");
     QVERIFY(files()->saveAs(document));
     QCOMPARE(document->displayName(), QString("saved.txt"));
+}
+
+void TestSettingsOfFiles::theMostRecentFilesWorksAtOnce()
+{
+    for (int number = 1; number <= 12; ++number)
+        m_window->recentFiles()->add(QString("/some/folder/%1.txt").arg(number));
+    const RecentFilesMenu *menu = m_window->recentFilesMenu();
+    QCOMPARE(menu->entryTexts().size(), 10);
+    RecentFilesPage *recent = page<RecentFilesPage>();
+    recent->countBox()->setValue(5);
+    QCOMPARE(menu->entryTexts().size(), 5);
+    // Cancel: the files are all still there.
+    QTimer::singleShot(0, m_preferences->window(), [] {
+        QWidget *question = QApplication::activeModalWidget();
+        QVERIFY(question != nullptr);
+        for (QPushButton *button : question->findChildren<QPushButton *>()) {
+            if (button->text().remove('&') == "Discard")
+                button->click();
+        }
+    });
+    m_preferences->window()->cancelButton()->click();
+    QCOMPARE(menu->entryTexts().size(), 10);
+    // Apply forgets them.
+    recent = page<RecentFilesPage>();
+    recent->countBox()->setValue(5);
+    applySettings();
+    recent->countBox()->setValue(10);
+    QCOMPARE(menu->entryTexts().size(), 5);
 }
 
 void TestSettingsOfFiles::theRecentFilesFollow()

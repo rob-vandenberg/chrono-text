@@ -32,9 +32,10 @@
 class ScintillaEditBase;
 
 // --- Version ------------------------------------------------------------
-// text_styler.h 0.2.115
+// text_styler.h 0.2.116
 
 // --- Version history ----------------------------------------------------
+// v0.2.116: A font that is missing becomes the one given, at last Cascadia Mono
 // v0.2.115: The font, size and line height of Settings
 // v0.2.114: Fonts that were installed while the program runs
 // v0.2.83: Documents with two text areas
@@ -64,7 +65,7 @@ void applyTextTheme(ScintillaEditBase *area, const TextTheme &theme, const QStri
 // Only its colours and fonts, for a text that has the lexer and the words of the theme already.
 void applyThemeStyles(ScintillaEditBase *area, const TextTheme &theme, const QString &language);
 // The font a theme names, or the program's own monospaced font when the system does not have it. A Cascadia with more signs becomes the plain one.
-QString availableFont(const QString &name);
+QString availableFont(const QString &name, const QString &instead = QStringLiteral("Cascadia Mono"));
 // The style as it is used: that of MS-DOS Style has a font of its own when the theme gives it none.
 ThemeStyle withFont(const QString &language, ThemeStyle style);
 

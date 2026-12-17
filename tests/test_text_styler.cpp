@@ -2,6 +2,7 @@
 #include "documents/document_tabs.h"
 #include "documents/file_commands.h"
 #include "documents/languages.h"
+#include "settings/installed_fonts.h"
 #include "documents/lexer_setup.h"
 #include "documents/text_styler.h"
 #include "main_window.h"
@@ -22,9 +23,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_text_styler.cpp 0.2.98
+// test_text_styler.cpp 0.2.116
 
 // --- Version history ----------------------------------------------------
+// v0.2.116: A missing font becomes the one given, at last Cascadia Mono
 // v0.2.98: A part without a color of its own has that of normal text
 // v0.1.65: Markdown, Dart, Zig and F#
 // v0.1.64: HTML, PHP and ASP in one text; escape sequences; Forth
@@ -50,7 +52,7 @@ private slots:
     void normalTextHasTheDefaultStyleEverywhere();
     void choosingALanguageColoursAtOnce();
     void theDarkThemeColoursEveryTab();
-    void aMissingFontBecomesNotoSansMono();
+    void aMissingFontBecomesCascadiaMono();
     void everyLanguagesLexerExists();
     void theNamedColoursAreApplied();
     void aPartWithoutAColorHasThatOfNormalText_data();
@@ -274,9 +276,12 @@ void TestTextStyler::theDarkThemeColoursEveryTab()
     }
 }
 
-void TestTextStyler::aMissingFontBecomesNotoSansMono()
+void TestTextStyler::aMissingFontBecomesCascadiaMono()
 {
-    QCOMPARE(availableFont("No Such Font Anywhere"), QString("Noto Sans Mono"));
+    QCOMPARE(availableFont("No Such Font Anywhere"), QString("Cascadia Mono"));
+    const QString installed = InstalledFonts::instance().families().value(0);
+    QCOMPARE(availableFont("No Such Font Anywhere", installed), installed);
+    QCOMPARE(availableFont("No Such Font Anywhere", "Not Here Either"), QString("Cascadia Mono"));
 }
 
 void TestTextStyler::everyLanguagesLexerExists()

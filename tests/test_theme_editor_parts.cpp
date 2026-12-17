@@ -18,9 +18,10 @@
 #include "theme_editor_fixture.h"
 
 // --- Version ------------------------------------------------------------
-// test_theme_editor_parts.cpp 0.2.105
+// test_theme_editor_parts.cpp 0.2.116
 
 // --- Version history ----------------------------------------------------
+// v0.2.116: Settings › Theme has the box Only monospaced too
 // v0.2.105: Every part that a sample shows is in view at the first width
 // v0.2.103: Initial release (before this version in test_theme_editor.cpp)
 
@@ -558,9 +559,9 @@ void TestThemeEditorParts::selectedTextHasItsColors()
     reopen();
     QVERIFY(hasLetters());
     QVERIFY(m_settings->value("editor/selected-text-own-color").toBool());
-    // Nothing is left of it in Preferences: its one tick box is that of the fonts.
+    // Nothing is left of it in Preferences: its tick boxes are those of the fonts.
     m_preferences->open();
-    QCOMPARE(m_preferences->window()->findChild<ColorsPage *>()->findChildren<QCheckBox *>().size(), 1);
+    QCOMPARE(m_preferences->window()->findChild<ColorsPage *>()->findChildren<QCheckBox *>().size(), 2);
 }
 
 void TestThemeEditorParts::theSearchFindsParts()

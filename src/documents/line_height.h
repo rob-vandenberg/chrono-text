@@ -22,9 +22,10 @@
 class ScintillaEditBase;
 
 // --- Version ------------------------------------------------------------
-// line_height.h 0.2.114
+// line_height.h 0.2.116
 
 // --- Version history ----------------------------------------------------
+// v0.2.116: Steps of 5
 // v0.2.114: Initial release
 
 namespace chrono_text {
@@ -34,7 +35,7 @@ namespace line_height {
 
 constexpr int least = 100;
 constexpr int most = 200;
-constexpr int step = 10;
+constexpr int step = 5;
 
 // Gives a text area lines of this height, also after a change of the zoom.
 void set(ScintillaEditBase *area, int percent);

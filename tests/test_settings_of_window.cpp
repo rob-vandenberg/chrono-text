@@ -54,9 +54,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_settings_of_window.cpp 0.2.98
+// test_settings_of_window.cpp 0.2.116
 
 // --- Version history ----------------------------------------------------
+// v0.2.116: The boxes of the status bar work at once
 // v0.2.98: Toolbar and menus stands before Tabs
 // v0.2.88: The menu bar and the panels that open again
 // v0.2.87: The toolbar works
@@ -520,9 +521,10 @@ void TestSettingsOfWindow::theBoxesAreThoseOfTheStatusBarMenu()
     QVERIFY(!page->hasChanges());
     QCOMPARE(m_settings->value("status-bar/length").toBool(), false);
     menu->close();
-    // From the page to the menu: kept by Apply.
+    // From the page to the menu and the status bar at once; kept by Apply.
     page->partBoxes()[4]->setChecked(false);
     QVERIFY(!menu->actions()[4]->isChecked());
+    QVERIFY(!menu->isShown(StatusBarMenu::sections()[4].first));
     QVERIFY(page->hasChanges());
     QVERIFY(m_settings->value("status-bar/encoding", true).toBool());
     page->revert();

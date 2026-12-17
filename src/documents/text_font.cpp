@@ -18,13 +18,15 @@
 #include "documents/text_font.h"
 
 #include "documents/line_height.h"
+#include "documents/text_styler.h"
 
 #include <QSettings>
 
 // --- Version ------------------------------------------------------------
-// text_font.cpp 0.2.115
+// text_font.cpp 0.2.116
 
 // --- Version history ----------------------------------------------------
+// v0.2.116: Cascadia Mono at first; a font of the theme that is missing becomes that of Settings; whether the lists show only monospaced fonts
 // v0.2.115: Initial release
 
 namespace chrono_text {
@@ -35,6 +37,7 @@ const QString familyKey = QStringLiteral("editor/font-family");
 const QString sizeKey = QStringLiteral("editor/font-size");
 const QString lineHeightKey = QStringLiteral("editor/line-height");
 const QString themesDecideKey = QStringLiteral("editor/themes-choose-font");
+const QString onlyMonospacedKey = QStringLiteral("editor/only-monospaced-fonts");
 constexpr int smallestSize = 1;
 constexpr int largestSize = 99;
 const QString defaultName = QStringLiteral("Default Style");
@@ -67,10 +70,26 @@ void keep(QSettings &settings, const TextFont &font)
     settings.setValue(themesDecideKey, font.themesDecide);
 }
 
+bool onlyMonospaced(const QSettings *settings)
+{
+    return settings == nullptr || settings->value(onlyMonospacedKey, true).toBool();
+}
+
+void keepOnlyMonospaced(QSettings &settings, bool isOn)
+{
+    settings.setValue(onlyMonospacedKey, isOn);
+}
+
 TextTheme applied(TextTheme theme, const TextFont &font)
 {
     if (font.themesDecide) {
+        // A font that isn't on this computer, as Consolas, is that of Settings.
+        const auto present = [&font](ThemeStyle &style) {
+            if (!style.fontName.isEmpty())
+                style.fontName = availableFont(style.fontName, font.family);
+        };
         for (ThemeStyle &style : theme.globals) {
+            present(style);
             if (style.name != defaultName)
                 continue;
             if (style.fontName.isEmpty())
@@ -79,6 +98,10 @@ TextTheme applied(TextTheme theme, const TextFont &font)
                 style.fontSize = font.size;
             if (!style.lineHeight)
                 style.lineHeight = font.lineHeight;
+        }
+        for (LexerTheme &lexer : theme.lexers) {
+            for (ThemeStyle &style : lexer.styles)
+                present(style);
         }
         return theme;
     }

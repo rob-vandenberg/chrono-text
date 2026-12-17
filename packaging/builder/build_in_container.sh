@@ -6,9 +6,10 @@
 # Copyright (C) 2026 Rob Vandenberg
 #
 # --- Version ------------------------------------------------------------
-# build_in_container.sh 0.2.114
+# build_in_container.sh 0.2.116
 #
 # --- Version history ----------------------------------------------------
+# v0.2.116: The licences of Source Code Pro and Roboto Mono
 # v0.2.114: The licence of the fonts of Cascadia
 # v0.2.91: Qt's plugin that finds the printers
 # v0.1.50: Boost.Regex: its headers and its licence
@@ -129,6 +130,8 @@ licence lexilla /work/third_party/lexilla/License.txt
 licence boost-regex /work/packaging/licences/BSL-1.0.txt
 licence noto-fonts /work/fonts/OFL.txt
 licence cascadia-fonts /work/fonts/cascadia/OFL.txt
+licence source-code-pro-fonts /work/fonts/source-code-pro/LICENSE.md
+licence roboto-mono-fonts /work/fonts/roboto-mono/OFL.txt
 find "$LICENCES" -type f -exec chmod 0644 {} +
 
 # The program starts here, with no screen, and keeps running: a first check before the packages.

@@ -28,6 +28,7 @@
 #include "marks/mark_commands.h"
 #include "menu_builder.h"
 #include "scale_keys.h"
+#include "settings/installed_fonts.h"
 #include "settings/program_scale.h"
 #include "settings/theme.h"
 #include "settings_pages/colors_page.h"
@@ -98,9 +99,10 @@
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// main_window.cpp 0.2.115
+// main_window.cpp 0.2.116
 
 // --- Version history ----------------------------------------------------
+// v0.2.116: Whether the lists of fonts show only monospaced ones
 // v0.2.115: The font, size and line height of Settings
 // v0.2.108: Asks for the window Edit Macros
 // v0.2.107: Macros with searches
@@ -214,6 +216,7 @@ MainWindow::MainWindow(QSettings *settings, const QString &backupFolder, QWidget
     m_styler = new chrono_text::TextStyler(m_tabs, chrono_text::usesDarkColours(), chrono_text::keptModeThemes(settings),
                                             chrono_text::keptTextLook(settings), chrono_text::all_styles::kept(settings),
                                             chrono_text::text_font::kept(settings));
+    chrono_text::InstalledFonts::instance().setOnlyMonospaced(chrono_text::text_font::onlyMonospaced(settings));
     m_editing = new chrono_text::TextEditing(m_tabs, chrono_text::keptTypingRules(settings), chrono_text::keptIndentation(settings));
     // Before the tabs of the last time come back.
     const chrono_text::LanguageSettings languages = chrono_text::keptLanguageSettings(settings);

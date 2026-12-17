@@ -549,3 +549,7 @@ The Theme Editor has a line height for the whole text, from 100 to 200%. The up 
 ## 0.2.115 (17 December 2026)
 
 Settings › Text area › Theme has a group for the font of the text area: Font family, Font size, Line height and "Allow themes to override these settings". With the box ticked a theme's own font wins; without it every theme uses the font, size and line height of Settings, and the Theme Editor shows those three gray.
+
+## 0.2.116 (17 December 2026)
+
+Cascadia Mono is the first font of the text area, and a font a theme names that isn't on the computer shows in the font of Settings. Source Code Pro and Roboto Mono ship with the program. The lists of fonts in Settings and the Theme Editor have one entry for each font, leave out fonts without Latin letters and fonts of signs, and have the tick box "Only monospaced". The line height goes in steps of 5%. The font group, the boxes of the status bar, the number of recent files and the own extensions of a language work at once, and Cancel takes them back.

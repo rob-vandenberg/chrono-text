@@ -29,9 +29,10 @@ class QComboBox;
 class QSettings;
 
 // --- Version ------------------------------------------------------------
-// colors_page.h 0.2.115
+// colors_page.h 0.2.116
 
 // --- Version history ----------------------------------------------------
+// v0.2.116: The font group works at once; the list of fonts is a FontFamilyList, with Only monospaced
 // v0.2.115: Font family, Font size, Line height and whether themes may override them
 // v0.2.101: The color of selected text is chosen in the Theme Editor
 // v0.2.97: An import says which theme it doesn't find
@@ -47,6 +48,7 @@ class QSpinBox;
 
 namespace chrono_text {
 
+class FontFamilyList;
 class FontSizeList;
 
 // The themes the settings keep for light and dark mode; the defaults when there are none.
@@ -79,6 +81,7 @@ public:
     QComboBox *sizeList() const { return m_size; }
     QSpinBox *lineHeightBox() const { return m_lineHeight; }
     QCheckBox *themesDecideBox() const { return m_themesDecide; }
+    QCheckBox *onlyMonospacedBox() const { return m_onlyMonospaced; }
     // Says that the tabs show another theme now, that of the Theme Editor.
     QLabel *editorNote() const { return m_editorNote; }
 
@@ -91,8 +94,9 @@ private:
     void fillLists();
     void showTexts();
     void addFontGroup();
+    // Shows it, and the tabs have it at once.
     void showFont(const TextFont &font);
-    void fillFamilies();
+    void takeFont();
 
     TextStyler &m_styler;
     QSettings &m_settings;
@@ -103,8 +107,11 @@ private:
     QStringList m_missing;  // the themes that an import names and that aren't there
     QComboBox *m_light;
     QComboBox *m_dark;
-    TextFont m_shown;  // counts after Apply or OK
+    TextFont m_shown;  // in the tabs at once
+    TextFont m_savedFont;  // until Apply or OK
     QComboBox *m_family;
+    FontFamilyList *m_families;
+    QCheckBox *m_onlyMonospaced;
     QComboBox *m_size;
     FontSizeList *m_sizes;
     QSpinBox *m_lineHeight;

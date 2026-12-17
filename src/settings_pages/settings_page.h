@@ -36,9 +36,10 @@ class QPushButton;
 class QSpinBox;
 
 // --- Version ------------------------------------------------------------
-// settings_page.h 0.2.98
+// settings_page.h 0.2.116
 
 // --- Version history ----------------------------------------------------
+// v0.2.116: A tick box in the row of a field
 // v0.2.98: A field for a folder or an address takes the room in its row
 // v0.2.79: The fields of pairs() are given back
 // v0.1.68: The guard from the mouse wheel is for pages too
@@ -83,6 +84,8 @@ protected:
 
     QVBoxLayout *group(const char *heading);
     QCheckBox *tick(QBoxLayout *group, const char *text, bool isOn = false, Place place = Place::Normal, const char *context = "Settings");
+    // A tick box right of a field, in its row.
+    QCheckBox *tickBeside(QWidget *field, const char *text, bool isOn);
     // Round buttons under each other, numbered from 0.
     QButtonGroup *choice(QBoxLayout *group, const std::vector<const char *> &texts, int chosen);
     // A few short round buttons in one row, behind a label (which counts as that of a field) or, with none, at the left.

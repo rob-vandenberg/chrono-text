@@ -24,7 +24,7 @@ all decided by the owner:
    2. Everything else (the window, menus, panels, the Settings window) follows the Chrono palette, with Light, Dark
       and Follow the system.
    3. Colouring the whole interface from a theme file is not required.
-3. Fonts: Noto Sans, Noto Sans Mono, Cascadia Code and Cascadia Mono are shipped, but the editor allows any font, including the font a theme file
+3. Fonts: Noto Sans, Noto Sans Mono, Cascadia Code, Cascadia Mono, Source Code Pro and Roboto Mono are shipped, but the editor allows any font, including the font a theme file
    names.
 4. The main window's title shows the open file's full path followed by the program name, "/home/user/notes.txt -
    Chrono Text"; with unsaved changes an asterisk goes in front, without a space; a new, unnamed file is "new 1",
@@ -81,7 +81,7 @@ The detailed features are worked out with the owner in brainstorms, and added he
    own colours.
 2. `--dark` and `--light` choose the theme of one run; the stored theme does not change.
 3. The program's font is its own Noto Sans at 10pt, in every part of it, the menus included; the desktop's font is
-   never used, also when it changes while the program runs. Noto Sans and Noto Sans Mono ship with it; Cascadia Code and Cascadia Mono too, for the editing area alone. The editing area keeps
+   never used, also when it changes while the program runs. Noto Sans and Noto Sans Mono ship with it; Cascadia Code, Cascadia Mono, Source Code Pro and Roboto Mono too (regular, bold, italic and bold italic), for the editing area alone. The editing area keeps
    its own font.
 4. The whole program is drawn at the UI scaling (50% to 200%, in steps of 5%, default 100%); the editing area's own
    size stays with View › Zoom. Until the Settings window exists, the theme is only read from the stored settings.
@@ -303,7 +303,7 @@ to 4), and the owner's decisions.
     HTML, PHP, ASP and JSP have the styles and keywords of html, the JavaScript inside it, php and asp together. In an
     Escape Sequence or ErrorList text the sequences color the text after them. Objective-C uses the C++ lexer
     with lists 0 to 3. A font the system lacks (the default theme's Courier New, the dark theme's Consolas) becomes
-    Noto Sans Mono, and Cascadia Code or Cascadia Mono with "PL" or "NF" behind its name the plain one that ships with the program; sizes are points, and Zoom scales on top. The lexer colours the text as it is drawn, so a very
+    the font of Settings › Text area › Theme (Cascadia Mono at first; the owner, 17 December 2026), and Cascadia Code or Cascadia Mono with "PL" or "NF" behind its name the plain one that ships with the program; sizes are points, and Zoom scales on top. The lexer colours the text as it is drawn, so a very
     large file opens without a wait.
 19. The named global colours (03 section 5), all fully opaque: the current line's background (the current line is
     shown, as in the reference program), the selection's background (the selected text keeps its colour; also
@@ -387,12 +387,18 @@ to 4), and the owner's decisions.
       `DarkModeDefault` in dark mode. A theme whose file is gone or broken gives the default one. Whether selected
       text has a text color of its own is chosen in the Theme Editor; an imported settings file still brings that choice. Restore Defaults of this page leaves it alone.
       Below them a group sets the font of the text area: "Font family" (the fonts on this computer, read anew at every
-      opening), "Font size" (the same list as Size in the Theme Editor, without "Same as normal text"), "Line height"
-      (100 to 200%, steps of 10) and "Allow themes to override these settings"; at first Noto Sans Mono, 10, 100% and
-      ticked. Ticked, a theme's own font, size and line height win, and where a theme has none these are used. Not
+      opening), with the tick box "Only monospaced" beside it, "Font size" (the same list as Size in the Theme Editor, without "Same as normal text"), "Line height"
+      (100 to 200%, steps of 5) and "Allow themes to override these settings"; at first Cascadia Mono, 10, 100% and
+      ticked. The list of fonts has one entry for each font: not one for each maker ("[urw]"), each weight or width whose font is there too (Light, Medium,
+      SemiBold, Text, Condensed and the like), Cascadia with "NF" or "PL", or each region of the fonts for Chinese, Japanese and Korean (the one of the
+      computer's language, else JP); fonts without Latin letters and fonts of signs and icons are left out. A font of its own, as Nimbus Sans Narrow, keeps
+      its entry. "Only monospaced" (ticked at first) shows only the fonts whose letters are all equally wide; it is one setting with the box beside Font in the
+      Theme Editor, kept at once, with the settings, and Restore Defaults ticks it. The font in use always stays in the list, also when it isn't monospaced or the
+      list would leave it out, and with "(not on this computer)" when it is missing. The list is at least as wide as the longest font of the whole list, so
+      ticking the box never makes it narrower (the owner, 17 December 2026). Ticked, a theme's own font, size and line height win, and where a theme has none these are used. Not
       ticked, every part of every theme uses these three, and the Theme Editor shows Font, Size and Line height gray
       with the values in use; bold, italic, underline and the colors stay the theme's, and the theme files are not
-      changed. A change shows in every tab after OK or Apply; the zoom works on top of the size. The four are kept
+      changed. A change shows in every tab at once, and Cancel brings back what was there; the zoom works on top of the size. The four are kept
       with the settings, go with Export and Import, and Restore Defaults brings back the first values. Printing
       keeps its own fonts for the Header and Footer; the text on paper follows the screen (the owner, 17 December 2026).
    3. Caret and lines. Caret: the width 0, 1 (the default), 2 or 3 pixels, Block or Block after; Blink (on), from 50 to
@@ -432,10 +438,10 @@ to 4), and the owner's decisions.
          size, bold, italic and underline (the owner, 15 December 2026). Grey is what another setting or a damaged theme switches off. The box of the text color of
          selected text (off) counts for every theme, and stays when another theme is used. The first choice of font and size is "Same as normal text". A typed size counts after a
          short pause, with Enter, or when the field is left. A font that is missing stays in the list with "(not on this computer)"; the text then uses
-         Noto Sans Mono, and the theme keeps the name. The up and down keys and the mouse wheel go through the list of sizes one by one, with the list open or closed; a typed size
+         the font of Settings › Text area › Theme, and the theme keeps the name. The list of fonts is that of Settings, with the same tick box "Only monospaced" beside it. The up and down keys and the mouse wheel go through the list of sizes one by one, with the list open or closed; a typed size
          that isn't in the list stands between its neighbors there while it is in use. Every opening of the Theme Editor and of Settings looks which fonts are on the computer: one that was installed while the
          program runs works at once, in the lists, the sample and the text. "For all languages" stands at the parts that every language shares.
-         Line height stands under Size, 100 to 200%, in steps of 10 (100, any whole number can be typed), only at Normal text of "All languages": it counts for the whole text in every language, not on
+         Line height stands under Size, 100 to 200%, in steps of 5 (100, any whole number can be typed), only at Normal text of "All languages": it counts for the whole text in every language, not on
          paper. The extra room is divided above and below the letters, with an odd pixel below, and follows the zoom; the signs in the margins keep the size of the letters. The theme file keeps it as
          `lineHeight` at the style of normal text; without it, or with a value outside 100 to 200, the lines are as high as the font asks (the owner, 17 December 2026).
       4. When the text or background color of Normal text changes, the styles of every language that had the same color when the theme was opened or last saved change
@@ -591,7 +597,7 @@ to 4), and the owner's decisions.
       was an empty new one; Cancel stays. It is not left when an opened file takes the place of the empty tab, or after No to "Keep non
       existing file". The other set of state icons (off). The rest of Tab bar, Only the pin of pinned tabs, Ctrl+Tab and Preview: see "The tabs" below. Preview, At the document map: see "Document List and Document Map".
    2. Toolbar and menus. Show the status bar (on), and under it the six boxes of its right click menu, always the same in both places: a
-      box ticked in that menu is kept at once, one ticked here with Apply or OK. While the status bar is hidden they are
+      box ticked in that menu is kept at once; one ticked here shows at once, is kept with Apply or OK, and Cancel takes it back. While the status bar is hidden they are
       grey, and a message brings it back for as long as the message shows, without moving the text. Only the file name in the title bar (off). Toolbar: see "The toolbar" below. Menu bar
       and Side panels: see "The menu bar and the panels at the start". Grey: System tray and Sounds.
 14. Files, between Window and Search, with the sub-sections Startup, Opening and saving, New files, Backup, Recent files, Large files and File types; Files
@@ -616,7 +622,7 @@ to 4), and the owner's decisions.
       language, the file keeps it. The first line becomes the tab's name (off): for new files until they are saved, at most 60 characters,
       also as the name Save As starts with; without text in the first line it is "new <n>". Open ANSI files as UTF-8 (on): off, a file with only
       plain ASCII opens as ANSI.
-   4. Recent files. At most 0 to 30 (10); a lower number forgets files only at Apply or OK. In a submenu (off): "Recent Files", with the files and
+   4. Recent files. At most 0 to 30 (10), at once in the File menu; a lower number forgets files only at Apply or OK, and Cancel brings the number back. In a submenu (off): "Recent Files", with the files and
       their commands, which keep their keys. Show only the name, the full path (the default), or at most 1 to 259 characters (60): the path loses its
       beginning, "...folder/notes.txt"; a file name that just fits stands alone, and of a longer one the middle gives way; at least its first character stays. Check at the start
       whether they exist (off): those that don't are forgotten.
@@ -631,7 +637,7 @@ to 4), and the owner's decisions.
    4. Beside the list stand the fields of one language, under its name. A click on a name in the list chooses the language; a click on a tick box only switches that. The
       page opens at the language of the current tab.
       1. Extensions of the language, to read, and Your own extensions: separated by spaces, commas or semicolons; an asterisk is dropped, and of one with a dot inside the last part counts (`html.erb` is `erb`). The own ones come before those of
-         all languages. They count at Apply or OK, also for open tabs whose language the user didn't choose, and in the file types of Open and Save As. When another language has the
+         all languages. They count at once, also for open tabs whose language the user didn't choose, and in the file types of Open and Save As; Cancel takes them back. When another language has the
          same own extension, a sentence names it, and the language where it was added last wins.
       2. Kind of keyword, with the plain names of the Theme Editor; Keywords of the language, to read; and Your own keywords, separated by spaces or lines. They show in the tabs at once.
          Where a language makes no difference between capitals and small letters, neither do the own keywords. A language whose keywords can't be added to has no such fields.

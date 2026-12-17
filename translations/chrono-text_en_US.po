@@ -7,13 +7,13 @@ msgstr ""
 "X-Language: en_US\n"
 "X-Qt-Contexts: true\n"
 
-#: ../src/application_setup.cpp:103
+#: ../src/application_setup.cpp:108
 #, qt-format
 msgctxt "Application|"
 msgid "The folder of the settings, \"%1\", can't be reached: Chrono Text uses the settings of this computer until the next start, and doesn't keep changes to them."
 msgstr ""
 
-#: ../src/application_setup.cpp:105
+#: ../src/application_setup.cpp:110
 #, qt-format
 msgctxt "Application|"
 msgid "The settings could not be moved to \"%1\", so they stay where they were."
@@ -1144,34 +1144,34 @@ msgctxt "InsertText|"
 msgid "Can't insert this text: the encoding %1 doesn't have the character \"%2\"."
 msgstr ""
 
-#: ../src/main_window.cpp:332
+#: ../src/main_window.cpp:335
 msgctxt "MainWindow|"
 msgid "Start or Stop Recording"
 msgstr ""
 
-#: ../src/main_window.cpp:937
+#: ../src/main_window.cpp:940
 #, qt-format
 msgctxt "MainWindow|"
 msgid "Line %1 has no number. Nothing was sorted."
 msgstr ""
 
-#: ../src/main_window.cpp:950
+#: ../src/main_window.cpp:953
 msgctxt "MainWindow|"
 msgid "Clear Change History"
 msgstr ""
 
-#: ../src/main_window.cpp:951
+#: ../src/main_window.cpp:954
 msgctxt "MainWindow|"
 msgid "The marks of changed lines go, and Undo can't go back any more. The text stays as it is."
 msgstr ""
 
-#: ../src/main_window.cpp:988
+#: ../src/main_window.cpp:991
 #, qt-format
 msgctxt "MainWindow|"
 msgid "%1 was pressed. Waiting for the second key..."
 msgstr ""
 
-#: ../src/main_window.cpp:993
+#: ../src/main_window.cpp:996
 #, qt-format
 msgctxt "MainWindow|"
 msgid "%1 is no shortcut"
@@ -3831,7 +3831,7 @@ msgstr ""
 
 #: ../src/settings_pages/caret_page.cpp:55
 #: ../src/settings_pages/indentation_page.cpp:68
-#: ../src/settings_pages/languages_page.cpp:65
+#: ../src/settings_pages/languages_page.cpp:66
 #: ../src/settings_pages/margins_page.cpp:67
 msgctxt "Settings|"
 msgid "None"
@@ -3894,27 +3894,33 @@ msgctxt "Settings|"
 msgid "Colors"
 msgstr ""
 
-#: ../src/settings_pages/colors_page.cpp:93
+#: ../src/settings_pages/colors_page.cpp:94
 msgctxt "Settings|"
 msgid "Theme"
 msgstr ""
 
-#: ../src/settings_pages/colors_page.cpp:110
+#: ../src/settings_pages/colors_page.cpp:111
 msgctxt "Settings|"
 msgid "The Theme Editor is open: the tabs show the theme you edit there until you close it."
 msgstr ""
 
-#: ../src/settings_pages/colors_page.cpp:151
+#: ../src/settings_pages/colors_page.cpp:152
 msgctxt "Settings|"
 msgid "Font family:"
 msgstr ""
 
 #: ../src/settings_pages/colors_page.cpp:154
+#: ../src/theme_editor/theme_page.cpp:172
+msgctxt "Settings|"
+msgid "Only monospaced"
+msgstr ""
+
+#: ../src/settings_pages/colors_page.cpp:156
 msgctxt "Settings|"
 msgid "Font size:"
 msgstr ""
 
-#: ../src/settings_pages/colors_page.cpp:158
+#: ../src/settings_pages/colors_page.cpp:160
 msgctxt "Settings|"
 msgid "Allow themes to override these settings"
 msgstr ""
@@ -4167,7 +4173,7 @@ msgstr ""
 
 #: ../src/settings_pages/indentation_page.cpp:161
 #: ../src/settings_pages/printing_page.cpp:106
-#: ../src/theme_editor/theme_page.cpp:164
+#: ../src/theme_editor/theme_page.cpp:165
 msgctxt "Settings|"
 msgid "Size:"
 msgstr ""
@@ -5350,27 +5356,27 @@ msgctxt "Settings|"
 msgid "Keep the settings in another folder"
 msgstr ""
 
-#: ../src/settings_pages/languages_page.cpp:49
+#: ../src/settings_pages/languages_page.cpp:50
 msgctxt "Settings|"
 msgid "Languages"
 msgstr ""
 
-#: ../src/settings_pages/languages_page.cpp:60
+#: ../src/settings_pages/languages_page.cpp:61
 msgctxt "Settings|"
 msgid "The Language menu shows"
 msgstr ""
 
-#: ../src/settings_pages/languages_page.cpp:64
+#: ../src/settings_pages/languages_page.cpp:65
 msgctxt "Settings|"
 msgid "All"
 msgstr ""
 
-#: ../src/settings_pages/languages_page.cpp:73
+#: ../src/settings_pages/languages_page.cpp:74
 msgctxt "Settings|"
 msgid "Compact: a submenu for each letter"
 msgstr ""
 
-#: ../src/settings_pages/languages_page.cpp:77
+#: ../src/settings_pages/languages_page.cpp:78
 msgctxt "Settings|"
 msgid "Backslash is an escape character"
 msgstr ""
@@ -5501,28 +5507,28 @@ msgid "Middle:"
 msgstr ""
 
 #: ../src/settings_pages/printing_page.cpp:103
-#: ../src/theme_editor/theme_page.cpp:163
+#: ../src/theme_editor/theme_page.cpp:164
 msgctxt "Settings|"
 msgid "Font:"
 msgstr ""
 
-#: ../src/settings_pages/colors_page.cpp:154
+#: ../src/settings_pages/colors_page.cpp:156
 #: ../src/settings_pages/printing_page.cpp:106
-#: ../src/theme_editor/theme_page.cpp:164
+#: ../src/theme_editor/theme_page.cpp:165
 msgctxt "Settings|"
 msgid "points"
 msgstr ""
 
 #: ../src/settings_pages/printing_page.cpp:108
-#: ../src/theme_editor/theme_page.cpp:167
-#: ../src/theme_editor/theme_page.cpp:245
+#: ../src/theme_editor/theme_page.cpp:168
+#: ../src/theme_editor/theme_page.cpp:247
 msgctxt "Settings|"
 msgid "Bold"
 msgstr ""
 
 #: ../src/settings_pages/printing_page.cpp:109
-#: ../src/theme_editor/theme_page.cpp:168
-#: ../src/theme_editor/theme_page.cpp:245
+#: ../src/theme_editor/theme_page.cpp:169
+#: ../src/theme_editor/theme_page.cpp:247
 msgctxt "Settings|"
 msgid "Italic"
 msgstr ""
@@ -5537,80 +5543,79 @@ msgctxt "Settings|"
 msgid "Open with Chrono Text"
 msgstr ""
 
-#: ../src/theme_editor/theme_page.cpp:159
+#: ../src/theme_editor/theme_page.cpp:160
 msgctxt "Settings|"
 msgid "Text color:"
 msgstr ""
 
-#: ../src/theme_editor/theme_page.cpp:160
+#: ../src/theme_editor/theme_page.cpp:161
 msgctxt "Settings|"
 msgid "Background color:"
 msgstr ""
 
-#: ../src/theme_editor/theme_page.cpp:169
-#: ../src/theme_editor/theme_page.cpp:246
+#: ../src/theme_editor/theme_page.cpp:170
+#: ../src/theme_editor/theme_page.cpp:248
 msgctxt "Settings|"
 msgid "Underline"
 msgstr ""
 
-#: ../src/theme_editor/theme_page.cpp:230
+#: ../src/theme_editor/theme_page.cpp:232
 msgctxt "Settings|"
 msgid "One value for all styles"
 msgstr ""
 
-#: ../src/theme_editor/theme_page.cpp:141
+#: ../src/theme_editor/theme_page.cpp:142
 msgctxt "Settings|"
 msgid "Click on what you want to change"
 msgstr ""
 
-#: ../src/settings_pages/colors_page.cpp:156
-#: ../src/theme_editor/theme_page.cpp:125
+#: ../src/settings_pages/colors_page.cpp:158
+#: ../src/theme_editor/theme_page.cpp:126
 msgctxt "Settings|"
 msgid "Line height:"
 msgstr ""
 
-#: ../src/theme_editor/theme_page.cpp:157
+#: ../src/theme_editor/theme_page.cpp:158
 msgctxt "Settings|"
 msgid "For all languages"
 msgstr ""
 
-#: ../src/theme_editor/theme_page.cpp:161
+#: ../src/theme_editor/theme_page.cpp:162
 msgctxt "Settings|"
 msgid "Edge:"
 msgstr ""
 
-#: ../src/theme_editor/theme_page.cpp:162
+#: ../src/theme_editor/theme_page.cpp:163
 msgctxt "Settings|"
 msgid "Inside:"
 msgstr ""
 
-#: ../src/theme_editor/theme_page.cpp:231
+#: ../src/theme_editor/theme_page.cpp:233
 msgctxt "Settings|"
 msgid "The values are those of \"One value for all styles\" in the list of parts above."
 msgstr ""
 
-#: ../src/theme_editor/theme_page.cpp:244
+#: ../src/theme_editor/theme_page.cpp:246
 msgctxt "Settings|"
 msgid "Text color"
 msgstr ""
 
-#: ../src/theme_editor/theme_page.cpp:244
+#: ../src/theme_editor/theme_page.cpp:246
 msgctxt "Settings|"
 msgid "Background color"
 msgstr ""
 
-#: ../src/theme_editor/theme_page.cpp:244
+#: ../src/theme_editor/theme_page.cpp:246
 msgctxt "Settings|"
 msgid "Font"
 msgstr ""
 
-#: ../src/theme_editor/theme_page.cpp:245
+#: ../src/theme_editor/theme_page.cpp:247
 msgctxt "Settings|"
 msgid "Size"
 msgstr ""
 
-#: ../src/settings_pages/colors_page.cpp:203
-#: ../src/theme_editor/theme_page.cpp:528
+#: ../src/settings_pages/font_family_list.cpp:91
 #, qt-format
 msgctxt "Settings|"
 msgid "%1 (not on this computer)"
@@ -9028,23 +9033,23 @@ msgctxt "ThemeEditor|"
 msgid "Tab color 5 in dark mode"
 msgstr ""
 
-#: ../src/theme_editor/theme_page.cpp:129
+#: ../src/theme_editor/theme_page.cpp:130
 msgctxt "ThemeEditor|"
 msgid "Same as normal text"
 msgstr ""
 
-#: ../src/theme_editor/theme_page.cpp:498
+#: ../src/theme_editor/theme_page.cpp:500
 #, qt-format
 msgctxt "ThemeEditor|"
 msgid "This theme file is damaged: %1"
 msgstr ""
 
-#: ../src/theme_editor/theme_page.cpp:503
+#: ../src/theme_editor/theme_page.cpp:505
 msgctxt "ThemeEditor|"
 msgid "This theme has no style of its own for this part."
 msgstr ""
 
-#: ../src/theme_editor/theme_page.cpp:505
+#: ../src/theme_editor/theme_page.cpp:507
 msgctxt "ThemeEditor|"
 msgid "What is grey is the same for all styles, see \"All languages\"."
 msgstr ""
@@ -11487,18 +11492,18 @@ msgctxt "chrono_text::ClipboardPanel|"
 msgid "Clear All"
 msgstr ""
 
-#: ../src/settings_pages/colors_page.cpp:246
+#: ../src/settings_pages/colors_page.cpp:242
 #, qt-format
 msgctxt "chrono_text::ColorsPage|"
 msgid "The theme \"%1\" isn't there. The default theme is used instead."
 msgstr ""
 
-#: ../src/settings_pages/colors_page.cpp:314
+#: ../src/settings_pages/colors_page.cpp:312
 msgctxt "chrono_text::ColorsPage|"
 msgid "Theme in light mode"
 msgstr ""
 
-#: ../src/settings_pages/colors_page.cpp:315
+#: ../src/settings_pages/colors_page.cpp:313
 msgctxt "chrono_text::ColorsPage|"
 msgid "Theme in dark mode"
 msgstr ""

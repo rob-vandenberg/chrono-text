@@ -23,9 +23,10 @@
 class QTimer;
 
 // --- Version ------------------------------------------------------------
-// theme_page.h 0.2.115
+// theme_page.h 0.2.116
 
 // --- Version history ----------------------------------------------------
+// v0.2.116: The list of fonts is a FontFamilyList, with Only monospaced
 // v0.2.115: The list of sizes is a FontSizeList; Font, Size and Line height are grey while Settings decides
 // v0.2.114: The height of the lines; the keys walk through the list of sizes
 // v0.2.101: A tick box for every color
@@ -40,6 +41,7 @@ class QTimer;
 
 namespace chrono_text {
 
+class FontFamilyList;
 class FontSizeList;
 class ThemeSample;
 
@@ -71,6 +73,7 @@ public:
     ColorChoice *edgeColor() const { return m_edge; }
     ColorChoice *insideColor() const { return m_inside; }
     QComboBox *fontList() const { return m_font; }
+    QCheckBox *onlyMonospacedBox() const { return m_onlyMonospaced; }
     QComboBox *sizeList() const { return m_size; }
     // Of normal text on the page of all languages alone.
     QSpinBox *lineHeightBox() const { return m_lineHeight; }
@@ -126,6 +129,8 @@ private:
     ColorChoice *m_edge;
     ColorChoice *m_inside;
     QComboBox *m_font;
+    FontFamilyList *m_fonts;
+    QCheckBox *m_onlyMonospaced;
     QComboBox *m_size;
     QSpinBox *m_lineHeight;
     FontSizeList *m_sizes;

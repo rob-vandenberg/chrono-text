@@ -6,9 +6,10 @@
 # Copyright (C) 2026 Rob Vandenberg
 #
 # --- Version ------------------------------------------------------------
-# package-check.sh 0.2.114
+# package-check.sh 0.2.116
 #
 # --- Version history ----------------------------------------------------
+# v0.2.116: The fonts Source Code Pro and Roboto Mono and their licences
 # v0.2.114: The fonts of Cascadia and their licence
 # v0.2.91: The plugin that finds the printers
 # v0.2.87: The drawings of the toolbar
@@ -32,6 +33,8 @@ grep -qx "Exec=chrono-text %F" /usr/share/applications/chrono-text.desktop || { 
 [ -s /opt/chrono-text/licences/boost-regex/BSL-1.0.txt ] || { echo "THE LICENCE OF BOOST.REGEX IS MISSING"; exit 1; }
 [ -s /opt/chrono-text/licences/noto-fonts/OFL.txt ] || { echo "THE FONTS LICENCE IS MISSING"; exit 1; }
 [ -s /opt/chrono-text/licences/cascadia-fonts/OFL.txt ] || { echo "THE LICENCE OF CASCADIA IS MISSING"; exit 1; }
+[ -s /opt/chrono-text/licences/source-code-pro-fonts/LICENSE.md ] || { echo "THE LICENCE OF SOURCE CODE PRO IS MISSING"; exit 1; }
+[ -s /opt/chrono-text/licences/roboto-mono-fonts/OFL.txt ] || { echo "THE LICENCE OF ROBOTO MONO IS MISSING"; exit 1; }
 # The program carries them inside itself, with their names in 16 bits a character.
 for name in actionscript.xml cpp.xml vhdl.xml; do
     tr -d '\000' < /opt/chrono-text/chrono-text | grep -qaF "$name" || { echo "THE DEFINITION FILES OF AUTO-COMPLETION ARE MISSING"; exit 1; }
@@ -44,6 +47,9 @@ for name in synchronize-vertical.svg playback-multiple.svg; do
 done
 for name in CascadiaCode-Regular.ttf CascadiaMono-BoldItalic.ttf; do
     tr -d '\000' < /opt/chrono-text/chrono-text | grep -qaF "$name" || { echo "THE FONTS OF CASCADIA ARE MISSING"; exit 1; }
+done
+for name in SourceCodePro-Regular.ttf SourceCodePro-BoldIt.ttf RobotoMono-Regular.ttf RobotoMono-BoldItalic.ttf; do
+    tr -d '\000' < /opt/chrono-text/chrono-text | grep -qaF "$name" || { echo "THE FONTS SOURCE CODE PRO AND ROBOTO MONO ARE MISSING"; exit 1; }
 done
 ldd /opt/chrono-text/chrono-text | grep -q 'libuchardet.so.0 => /' || { echo "UCHARDET IS MISSING"; exit 1; }
 PRINTERS=/opt/chrono-text/plugins/printsupport/libcupsprintersupport.so

@@ -63,9 +63,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_settings_of_languages.cpp 0.2.96
+// test_settings_of_languages.cpp 0.2.116
 
 // --- Version history ----------------------------------------------------
+// v0.2.116: Your own extensions count at once
 // v0.2.96: The shortcuts have a window of their own
 // v0.2.91: Printing works
 // v0.1.65: Markdown, Dart, Zig and F#
@@ -104,6 +105,7 @@ private slots:
     void ownKeywordsColorAtOnce();
     void capitalsDoNotMatter();
     void ownExtensions();
+    void cancelTakesOwnExtensionsBack();
     void theSameOwnExtension();
     void whatTheUserTypes();
     void restoreDefaultsAsksForTheWords();
@@ -559,6 +561,31 @@ void TestSettingsOfLanguages::capitalsDoNotMatter()
     QCOMPARE(styleAt(python, 5), SCE_P_IDENTIFIER);
 }
 
+void TestSettingsOfLanguages::cancelTakesOwnExtensionsBack()
+{
+    write("a.zork", "x = 1");
+    Document *document = files()->openPath(path("a.zork"));
+    LanguagesPage *languages = page();
+    choose(languages, "python");
+    languages->fields()->ownExtensionsField()->setFocus();
+    QTest::keyClicks(languages->fields()->ownExtensionsField(), "zork");
+    QCOMPARE(document->language(), QString("python"));
+    QVERIFY(languages::extensionsOf("python").contains("zork"));
+    // The question whether to discard the changes.
+    QTimer::singleShot(0, m_preferences->window(), [] {
+        QWidget *question = QApplication::activeModalWidget();
+        QVERIFY(question != nullptr);
+        for (QPushButton *button : question->findChildren<QPushButton *>()) {
+            if (button->text().remove('&') == "Discard")
+                button->click();
+        }
+    });
+    m_preferences->window()->cancelButton()->click();
+    QCOMPARE(document->language(), QString("normal"));
+    QVERIFY(!languages::extensionsOf("python").contains("zork"));
+    QVERIFY(!m_settings->contains("languages/own-extensions"));
+}
+
 void TestSettingsOfLanguages::ownExtensions()
 {
     write("a.zork", "x = 1");
@@ -573,8 +600,8 @@ void TestSettingsOfLanguages::ownExtensions()
     choose(languages, "python");
     languages->fields()->ownExtensionsField()->setFocus();
     QTest::keyClicks(languages->fields()->ownExtensionsField(), "*.ZORK");
-    // They count at Apply or OK, and not for a tab whose language the user chose.
-    QCOMPARE(document->language(), QString("normal"));
+    // They count at once, and not for a tab whose language the user chose.
+    QCOMPARE(document->language(), QString("python"));
     applySettings();
     QCOMPARE(document->language(), QString("python"));
     QCOMPARE(chosen->language(), QString("ruby"));

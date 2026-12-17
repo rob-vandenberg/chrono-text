@@ -25,6 +25,7 @@
 #include "settings/installed_fonts.h"
 #include "settings/program_scale.h"
 #include "settings/scaled_sizes.h"
+#include "settings_pages/font_family_list.h"
 #include "settings_pages/font_size_list.h"
 #include "settings_pages/color_choice.h"
 #include "theme_editor/style_names.h"
@@ -45,9 +46,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// theme_page.cpp 0.2.115
+// theme_page.cpp 0.2.116
 
 // --- Version history ----------------------------------------------------
+// v0.2.116: The list of fonts is a FontFamilyList, with Only monospaced
 // v0.2.115: The list of sizes is a FontSizeList; Font, Size and Line height are grey while Settings decides, and show its values where the theme has none or while it decides
 // v0.2.114: The height of the lines; the keys and the wheel walk through the list of sizes; fonts that were installed while the program runs
 // v0.2.105: One color for the margin of the signs to fold
@@ -76,7 +78,6 @@ namespace chrono_text {
 namespace {
 
 constexpr int partRole = Qt::UserRole + 1;  // the place of the part in the order of the theme file
-constexpr int listWidth = 300;
 constexpr int betweenColumns = 24;
 constexpr int betweenBoxes = 6;
 constexpr int shownItems = 20;  // before a list needs a scroll bar
@@ -167,8 +168,9 @@ ThemePage::ThemePage(EditedTheme &edited, const QString &language)
     m_bold = tick(look, QT_TRANSLATE_NOOP("Settings", "Bold"));
     m_italic = tick(look, QT_TRANSLATE_NOOP("Settings", "Italic"));
     m_underline = tick(look, QT_TRANSLATE_NOOP("Settings", "Underline"));
-    setScaledFixedWidth(m_font, listWidth);
     m_font->setMaxVisibleItems(shownItems);
+    m_onlyMonospaced = tickBeside(m_font, QT_TRANSLATE_NOOP("Settings", "Only monospaced"), true);
+    m_fonts = new FontFamilyList(m_font, m_onlyMonospaced, m_edited.settings());
     m_sizes = new FontSizeList(m_size, asNormalText);
     if (m_language.isEmpty())
         addAllStyles();
@@ -176,7 +178,7 @@ ThemePage::ThemePage(EditedTheme &edited, const QString &language)
     followColors(m_foreground, m_background);
     followColors(m_edge, m_inside);
     connect(m_font, &QComboBox::activated, this, [this] {
-        change([this](ThemeStyle &style) { style.fontName = m_font->currentData().toString(); });
+        change([this](ThemeStyle &style) { style.fontName = m_fonts->chosen(); });
     });
     connect(m_sizes, &FontSizeList::taken, this, &ThemePage::takeSize);
     connect(m_sizes, &FontSizeList::typingEnded, this, &ThemePage::showPart);  // something that is no size is not taken: the size in use comes back
@@ -512,22 +514,11 @@ void ThemePage::showFont(const ThemeStyle &style, bool isNormalText)
     // MS-DOS Style has a font of its own, never that of normal text.
     const bool canFollow = !isNormalText && m_part.language != QLatin1String("nfo");
     const ThemeStyle *base = m_edited.style(normalText());
-    const QSignalBlocker quietFont(m_font);
-    m_font->clear();
-    if (canFollow)
-        m_font->addItem(asNormalText(), QString());
-    for (const QString &family : InstalledFonts::instance().families())
-        m_font->addItem(family, family);
     // Where the theme has none, normal text has those of Settings; while Settings decides, every part shows those in use.
     const TextFont &settings = m_edited.styler().textFont();
     const bool fromSettings = !settings.themesDecide;
     const QString family = fromSettings || (isNormalText && style.fontName.isEmpty()) ? availableFont(settings.family) : style.fontName;
-    int font = m_font->findData(family, Qt::UserRole, Qt::MatchFixedString);
-    if (font < 0) {
-        font = canFollow ? 1 : 0;
-        m_font->insertItem(font, QCoreApplication::translate("Settings", "%1 (not on this computer)").arg(family), family);
-    }
-    m_font->setCurrentIndex(font);
+    m_fonts->show(family, canFollow ? asNormalText() : QString());
     const int size = fromSettings ? settings.size : style.fontSize.value_or(0);
     m_sizes->show(size > 0 ? std::optional(size) : isNormalText ? std::optional(settings.size) : std::nullopt, canFollow);
     if (const int percent = fromSettings ? settings.lineHeight : style.lineHeight.value_or(settings.lineHeight); isNormalText && m_lineHeight->value() != percent) {

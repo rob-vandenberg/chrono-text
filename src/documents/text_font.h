@@ -24,16 +24,17 @@
 class QSettings;
 
 // --- Version ------------------------------------------------------------
-// text_font.h 0.2.115
+// text_font.h 0.2.116
 
 // --- Version history ----------------------------------------------------
+// v0.2.116: Cascadia Mono at first; a font of the theme that is missing becomes that of Settings; whether the lists show only monospaced fonts
 // v0.2.115: Initial release
 
 namespace chrono_text {
 
 // Settings › Text area › Theme: the font, size and line height of the text, and whether a theme may have its own.
 struct TextFont {
-    QString family = QStringLiteral("Noto Sans Mono");
+    QString family = QStringLiteral("Cascadia Mono");  // it comes with the program
     int size = 10;  // points, as Default Style of the themes that come with the program
     int lineHeight = 100;  // percent
     bool themesDecide = true;
@@ -46,7 +47,10 @@ namespace text_font {
 // A value that is missing or out of its limits is the first one.
 TextFont kept(const QSettings *settings);
 void keep(QSettings &settings, const TextFont &font);
-// Themes decide: what Default Style lacks is taken from here. Else every style has this font and size, and the text this line height; the rest stays the theme's.
+// Whether the lists of fonts show only those that are monospaced (at first they do).
+bool onlyMonospaced(const QSettings *settings);
+void keepOnlyMonospaced(QSettings &settings, bool isOn);
+// Themes decide: what Default Style lacks is taken from here, and a font that isn't on this computer becomes this one. Else every style has this font and size, and the text this line height; the rest stays the theme's.
 TextTheme applied(TextTheme theme, const TextFont &font);
 
 } // namespace text_font

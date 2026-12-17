@@ -39,9 +39,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// settings_page.cpp 0.2.98
+// settings_page.cpp 0.2.116
 
 // --- Version history ----------------------------------------------------
+// v0.2.116: A tick box in the row of a field
 // v0.2.98: A field for a folder or an address takes the room in its row
 // v0.2.79: The fields of pairs() are given back
 // v0.1.68: The guard from the mouse wheel is for pages too
@@ -187,6 +188,25 @@ QCheckBox *SettingsPage::tick(QBoxLayout *group, const char *text, bool isOn, Pl
     follow(text, [box](const QString &words) { box->setText(words); }, context);
     inside->addWidget(box, 0, Qt::AlignLeft);
     inside->addStretch(1);
+    return box;
+}
+
+QCheckBox *SettingsPage::tickBeside(QWidget *field, const char *text, bool isOn)
+{
+    auto *box = new WrappingChoice<QCheckBox>;  // in a narrow window its text goes to a second line
+    box->setChecked(isOn);
+    follow(text, [box](const QString &words) { box->setText(words); });
+    for (QBoxLayout *inside : findChildren<QBoxLayout *>()) {
+        if (const int place = inside->indexOf(field); place >= 0) {
+            // After the field and what stands behind it, before the room that is left.
+            int after = place + 1;
+            while (after < inside->count() && inside->itemAt(after)->widget() != nullptr)
+                ++after;
+            inside->insertSpacing(after, field->fontMetrics().averageCharWidth() * 2);
+            inside->insertWidget(after + 1, box);
+            break;
+        }
+    }
     return box;
 }
 

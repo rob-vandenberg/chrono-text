@@ -28,9 +28,10 @@
 class QSettings;
 
 // --- Version ------------------------------------------------------------
-// edited_theme.h 0.2.101
+// edited_theme.h 0.2.116
 
 // --- Version history ----------------------------------------------------
+// v0.2.116: The settings, for the lists of fonts
 // v0.2.101: Whether selected text has the color of the theme; what a part looks like without its color
 // v0.2.99: Parts that a theme file doesn't have yet
 // v0.1.62: Rename
@@ -72,6 +73,7 @@ public:
     const QString &name() const { return m_name; }
     const TextTheme &theme();
     TextStyler &styler() const { return m_styler; }
+    QSettings &settings() const { return m_settings; }
     bool isDamaged();
 
     // The style of a part; null when the theme has none.

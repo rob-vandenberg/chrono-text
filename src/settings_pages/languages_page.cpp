@@ -34,9 +34,10 @@
 #include <QVBoxLayout>
 
 // --- Version ------------------------------------------------------------
-// languages_page.cpp 0.2.98
+// languages_page.cpp 0.2.116
 
 // --- Version history ----------------------------------------------------
+// v0.2.116: Your own extensions count at once
 // v0.2.98: The list gets narrower before the page is too wide
 // v0.1.66: Import and Export
 // v0.1.63: The user's own keywords and extensions of the chosen language
@@ -116,7 +117,6 @@ void LanguagesPage::save()
 {
     m_saved = m_window.languageSettings();
     keepLanguageSettings(m_settings, m_saved);
-    m_window.useOwnExtensions();
 }
 
 void LanguagesPage::revert()
@@ -194,6 +194,8 @@ void LanguagesPage::take()
     languages.extensions = m_fields->extensions();
     languages.keywords = m_fields->keywords();
     m_window.setLanguageSettings(languages);
+    // The own extensions count at once, also in open tabs and in Open and Save As.
+    m_window.useOwnExtensions();
     emit changed();
 }
 

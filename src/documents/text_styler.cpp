@@ -43,9 +43,10 @@
 #include <array>
 
 // --- Version ------------------------------------------------------------
-// text_styler.cpp 0.2.115
+// text_styler.cpp 0.2.116
 
 // --- Version history ----------------------------------------------------
+// v0.2.116: A font that is missing becomes the one given, at last Cascadia Mono
 // v0.2.115: The font, size and line height of Settings
 // v0.2.114: The height of the lines; fonts that were installed while the program runs; the plain Cascadia in place of one with more signs
 // v0.2.101: A color that is switched off shows what is behind it, or the standard color
@@ -236,15 +237,16 @@ bool looksSame(const TextTheme &one, const TextTheme &other, const QString &lang
 
 } // namespace
 
-QString availableFont(const QString &name)
+QString availableFont(const QString &name, const QString &instead)
 {
-    const QStringList &families = InstalledFonts::instance().families();
-    if (families.contains(name, Qt::CaseInsensitive))
+    InstalledFonts &fonts = InstalledFonts::instance();
+    if (fonts.isInstalled(name))
         return name;
     static const QRegularExpression withMoreSigns(QStringLiteral("^(Cascadia (?:Code|Mono)) (?:PL|NF)$"), QRegularExpression::CaseInsensitiveOption);
-    if (const QString plain = withMoreSigns.match(name).captured(1); !plain.isEmpty() && families.contains(plain, Qt::CaseInsensitive))
+    if (const QString plain = withMoreSigns.match(name).captured(1); !plain.isEmpty() && fonts.isInstalled(plain))
         return plain;
-    return QStringLiteral("Noto Sans Mono");
+    // Cascadia Mono comes with the program.
+    return fonts.isInstalled(instead) ? instead : QStringLiteral("Cascadia Mono");
 }
 
 ThemeStyle withFont(const QString &language, ThemeStyle style)

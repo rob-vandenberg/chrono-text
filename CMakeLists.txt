@@ -1,10 +1,11 @@
 cmake_minimum_required(VERSION 3.16)
-project(chrono-text VERSION 0.2.115 LANGUAGES CXX)
+project(chrono-text VERSION 0.2.116 LANGUAGES CXX)
 
 # --- Version ------------------------------------------------------------
-# CMakeLists.txt 0.2.115
+# CMakeLists.txt 0.2.116
 
 # --- Version history ----------------------------------------------------
+# v0.2.116: The fonts Source Code Pro and Roboto Mono; the list of fonts
 # v0.2.115: The font, size and line height of Settings; test_text_font and test_installed_fonts
 # v0.2.114: The height of the lines, the installed fonts and the fonts of Cascadia
 # v0.2.113: The question about a key in use is as wide as its text
@@ -337,6 +338,7 @@ add_library(chrono_text_core STATIC
     src/settings_pages/indentation_page.cpp
     src/settings_pages/typing_page.cpp
     src/settings_pages/colors_page.cpp
+    src/settings_pages/font_family_list.cpp
     src/settings_pages/font_size_list.cpp
     src/settings_pages/caret_page.cpp
     src/settings_pages/margins_page.cpp
@@ -532,7 +534,9 @@ qt_add_resources(chrono_text_core "theme_icons" PREFIX "/art" BASE art FILES ${C
 qt_add_resources(chrono_text_core "fonts" PREFIX "/fonts" BASE fonts
     FILES fonts/NotoSans-Regular.ttf fonts/NotoSans-Bold.ttf fonts/NotoSansMono-Regular.ttf
     fonts/cascadia/CascadiaCode-Regular.ttf fonts/cascadia/CascadiaCode-Bold.ttf fonts/cascadia/CascadiaCode-Italic.ttf fonts/cascadia/CascadiaCode-BoldItalic.ttf
-    fonts/cascadia/CascadiaMono-Regular.ttf fonts/cascadia/CascadiaMono-Bold.ttf fonts/cascadia/CascadiaMono-Italic.ttf fonts/cascadia/CascadiaMono-BoldItalic.ttf)
+    fonts/cascadia/CascadiaMono-Regular.ttf fonts/cascadia/CascadiaMono-Bold.ttf fonts/cascadia/CascadiaMono-Italic.ttf fonts/cascadia/CascadiaMono-BoldItalic.ttf
+    fonts/source-code-pro/SourceCodePro-Regular.ttf fonts/source-code-pro/SourceCodePro-Bold.ttf fonts/source-code-pro/SourceCodePro-It.ttf fonts/source-code-pro/SourceCodePro-BoldIt.ttf
+    fonts/roboto-mono/RobotoMono-Regular.ttf fonts/roboto-mono/RobotoMono-Bold.ttf fonts/roboto-mono/RobotoMono-Italic.ttf fonts/roboto-mono/RobotoMono-BoldItalic.ttf)
 # The translations inside the library, so the program and the tests run with the same US English plural forms
 chrono_text_add_translations(chrono_text_core)
 
