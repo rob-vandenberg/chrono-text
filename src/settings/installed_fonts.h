@@ -23,9 +23,10 @@
 #include <QStringList>
 
 // --- Version ------------------------------------------------------------
-// installed_fonts.h 0.2.116
+// installed_fonts.h 0.2.117
 
 // --- Version history ----------------------------------------------------
+// v0.2.117: A font for one writing system of a listed font has no entry of its own
 // v0.2.116: One entry for each font, only those with Latin letters; which are monospaced; the choice to show only those
 // v0.2.114: Initial release
 
@@ -38,6 +39,10 @@ QString withoutMaker(const QString &family);
 // The font of which `family` is a weight, a width, a version with more signs or a region (`region`: JP, KR, SC, TC or HK), when `all` has
 // it; else `family` itself.
 QString mainFont(const QString &family, const QSet<QString> &all, const QString &region);
+
+// Whether `family` is a font in `listed` with the name of a writing system behind it, as "IBM Plex Sans Thai Looped" or
+// "Noto Serif Bengali": the font in the list stands for it.
+bool isForAWritingSystem(const QString &family, const QStringList &listed);
 
 } // namespace font_names
 

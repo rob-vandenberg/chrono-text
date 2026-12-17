@@ -64,9 +64,10 @@
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// preferences.cpp 0.2.114
+// preferences.cpp 0.2.117
 
 // --- Version history ----------------------------------------------------
+// v0.2.117: Localization stands between Search and Languages
 // v0.2.114: The windows with lists of fonts look for new ones when they open
 // v0.2.109: Edit Macros is a window like the others
 // v0.2.108: Opens Edit Macros, after it closed Keyboard Shortcuts
@@ -355,16 +356,16 @@ std::pair<CSettingsWindow *, std::vector<const CSettingsPart *>> Preferences::ma
     const std::vector<const CSettingsPart *> themeParts = addParts(*window);
     auto *general = new CGeneralSection(*this);
     window->addSection(general);
-    // Numbers are used everywhere, dates and times in the custom texts; the program has no use for the rest.
-    using Group = CLocalization::Group;
-    window->addSection(new CLocalizationSection(
-        {.groups = {Group::Date, Group::Time, Group::Numbers}, .hasCurrency = false}, m_settings,
-        [this](const CLocalization &localization) { m_mainWindow.setLocalization(localization); }));
     addAppearancePages(*window, *m_mainWindow.textStyler(), *m_mainWindow.textHighlights(), m_settings);
     addEditingPages(*window, *m_mainWindow.textEditing(), *m_mainWindow.autoCompletion(), m_settings);
     addWindowPages(*window, m_mainWindow, m_settings);
     addFilesPages(*window, m_mainWindow, m_settings);
     window->addSection(new SearchPage(*m_mainWindow.finder(), m_settings));
+    // Numbers are used everywhere, dates and times in the custom texts; the program has no use for the rest.
+    using Group = CLocalization::Group;
+    window->addSection(new CLocalizationSection(
+        {.groups = {Group::Date, Group::Time, Group::Numbers}, .hasCurrency = false}, m_settings,
+        [this](const CLocalization &localization) { m_mainWindow.setLocalization(localization); }));
     window->addSection(new LanguagesPage(m_mainWindow, m_settings));
     window->addSection(new PrintingPage(*m_mainWindow.printCommands(), m_settings));
     giveKeys(*window, [general](int direction) { general->stepScale(direction); });

@@ -51,9 +51,10 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// test_shortcuts_window.cpp 0.2.98
+// test_shortcuts_window.cpp 0.2.117
 
 // --- Version history ----------------------------------------------------
+// v0.2.117: Localization stands between Search and Languages
 // v0.2.98: Preferences has no currency any more
 // v0.2.97: It has Import and Export
 // v0.2.96: Initial release
@@ -348,13 +349,13 @@ void TestShortcutsWindow::aKeyCountsInBothWindows()
         each->activateWindow();
         QTRY_COMPARE(QApplication::activeWindow(), each);
         QTest::keyClick(each->sectionList(), Qt::Key_F8, Qt::ControlModifier);
-        QCOMPARE(each->currentSection(), 1);
+        QCOMPARE(each->currentSection(), each == settings ? 2 : 1);  // Settings passes the row of Text area
         QTest::keyClick(each->sectionList(), Qt::Key_F, Qt::ControlModifier);
         QVERIFY2(each->focusWidget() == each->searchField(), qPrintable(each->windowTitle()));
     }
     page("Settings")->revert();
     QTest::keyClick(settings->sectionList(), Qt::Key_F8, Qt::ControlModifier);
-    QCOMPARE(settings->currentSection(), 1);
+    QCOMPARE(settings->currentSection(), 2);
 }
 
 void TestShortcutsWindow::theScalingKeysWorkThere()

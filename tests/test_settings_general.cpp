@@ -60,9 +60,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_settings_general.cpp 0.2.106
+// test_settings_general.cpp 0.2.117
 
 // --- Version history ----------------------------------------------------
+// v0.2.117: Localization stands between Search and Languages
 // v0.2.106: Delete All Settings names the macros
 // v0.2.102: The search field has the focus after PgUp and PgDn
 // v0.2.96: The shortcuts have a window of their own
@@ -301,7 +302,7 @@ void TestSettingsGeneral::pageUpAndPageDownChangeTheSectionFromEveryField()
     m_preferences->open();
     CSettingsWindow *window = m_preferences->window();
     // The fields of a group that follows the system are grey, and a grey field has no keyboard.
-    for (QCheckBox *follow : window->page(1)->findChildren<QCheckBox *>()) {
+    for (QCheckBox *follow : window->page(23)->findChildren<QCheckBox *>()) {
         if (follow->isChecked())
             follow->click();
     }
@@ -315,8 +316,8 @@ void TestSettingsGeneral::pageUpAndPageDownChangeTheSectionFromEveryField()
             QTest::keyClick(field, isFirst ? Qt::Key_PageDown : Qt::Key_PageUp);
             const bool keepsKeys = qobject_cast<QComboBox *>(field) != nullptr || qobject_cast<QAbstractSpinBox *>(field) != nullptr;
             // Moving passes over the row of a section that has sub-sections: Appearance, Editing, Window and Files.
-            const int above = section - 1 == 2 || section - 1 == 8 || section - 1 == 12 || section - 1 == 15 ? section - 2 : section - 1;
-            const int expected = keepsKeys ? section : isFirst ? 1 : above;
+            const int above = section - 1 == 1 || section - 1 == 7 || section - 1 == 11 || section - 1 == 14 ? section - 2 : section - 1;
+            const int expected = keepsKeys ? section : isFirst ? 2 : above;
             QVERIFY2(window->currentSection() == expected, qPrintable(QString("%1 in section %2").arg(field->metaObject()->className()).arg(section)));
             if (!keepsKeys)
                 QCOMPARE(window->focusWidget(), window->searchField());
@@ -443,7 +444,7 @@ void TestSettingsGeneral::theStatusBarFollowsLocalization()
     QCOMPARE(size(), QString("length: %1    lines: 1").arg(computers));
     m_preferences->open();
     CSettingsWindow *window = m_preferences->window();
-    auto *localization = qobject_cast<CLocalizationSection *>(window->section(1));
+    auto *localization = qobject_cast<CLocalizationSection *>(window->section(23));
     localization->followSystem(CLocalization::Group::Numbers)->click();
     const auto choose = [localization](const QString &separator) {
         localization->thousandsSeparator()->setText(separator);
@@ -471,7 +472,7 @@ void TestSettingsGeneral::theStatusBarFollowsLocalization()
     m_mainWindow->textArea()->send(SCI_ADDTEXT, static_cast<Scintilla::uptr_t>(text.size()), reinterpret_cast<Scintilla::sptr_t>(text.constData()));
     QCOMPARE(size(), QString("length: 12_345    lines: 1"));
     m_preferences->open();
-    m_preferences->window()->section(1)->restoreDefaults();
+    m_preferences->window()->section(23)->restoreDefaults();
     QCOMPARE(m_mainWindow->documentStatusBar()->fieldTexts()[1], QString("length: %1    lines: 1").arg(computers));
 }
 

@@ -50,9 +50,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_settings_appearance.cpp 0.2.101
+// test_settings_appearance.cpp 0.2.117
 
 // --- Version history ----------------------------------------------------
+// v0.2.117: Localization stands between Search and Languages
 // v0.2.101: The color of selected text is chosen in the Theme Editor
 // v0.2.94: Mark all occurrences works
 // v0.2.87: The other view works
@@ -121,11 +122,11 @@ private:
     void endProgram();
     QString ownThemes() const;
     void writeTheme(const QString &name, const QByteArray &text) const;
-    ColorsPage *section() const { return qobject_cast<ColorsPage *>(m_preferences->window()->section(3)); }
+    ColorsPage *section() const { return qobject_cast<ColorsPage *>(m_preferences->window()->section(2)); }
     Scintilla::sptr_t background() const { return m_window->textArea()->send(SCI_STYLEGETBACK, STYLE_DEFAULT); }
     void choose(QComboBox *list, const QString &name) const;
-    CaretPage *caretPage() const { return qobject_cast<CaretPage *>(m_preferences->window()->section(4)); }
-    MarginsPage *marginsPage() const { return qobject_cast<MarginsPage *>(m_preferences->window()->section(5)); }
+    CaretPage *caretPage() const { return qobject_cast<CaretPage *>(m_preferences->window()->section(3)); }
+    MarginsPage *marginsPage() const { return qobject_cast<MarginsPage *>(m_preferences->window()->section(4)); }
     Scintilla::sptr_t ask(unsigned int message, Scintilla::uptr_t number = 0) const { return m_window->textArea()->send(message, number); }
 
     std::unique_ptr<QTemporaryDir> m_folder;
@@ -198,14 +199,14 @@ void TestSettingsAppearance::choose(QComboBox *list, const QString &name) const
 void TestSettingsAppearance::theSectionsStandInTheirOrder()
 {
     QCOMPARE(m_preferences->window()->section(0)->title(), QString("General"));
-    QCOMPARE(m_preferences->window()->section(1)->title(), QString("Localization"));
-    QCOMPARE(m_preferences->window()->section(2)->title(), QString("Text area"));
+    QCOMPARE(m_preferences->window()->section(1)->title(), QString("Text area"));
+    QCOMPARE(m_preferences->window()->section(23)->title(), QString("Localization"));
     const QStringList pages{"Theme", "Caret and lines", "Margins", "Highlighting", "Special characters", "Editing"};
     for (int page = 0; page < pages.size(); ++page)
-        QCOMPARE(m_preferences->window()->section(3 + page)->title(), pages[page]);
+        QCOMPARE(m_preferences->window()->section(2 + page)->title(), pages[page]);
     // Appearance itself has no page.
-    m_preferences->window()->setCurrentSection(2);
-    QCOMPARE(m_preferences->window()->currentSection(), 3);
+    m_preferences->window()->setCurrentSection(1);
+    QCOMPARE(m_preferences->window()->currentSection(), 2);
     QCOMPARE(section()->groupCount(), 3);
     QCOMPARE(section()->groupHeading(0)->text(), QString("Theme in light mode"));
     QCOMPARE(section()->groupHeading(1)->text(), QString("Theme in dark mode"));
@@ -504,12 +505,12 @@ void TestSettingsAppearance::greySettingsChangeAndKeepNothing()
         }
         return grey;
     };
+    QCOMPARE(greyBoxes(2), QStringList());
     QCOMPARE(greyBoxes(3), QStringList());
-    QCOMPARE(greyBoxes(4), QStringList());
-    QCOMPARE(greyBoxes(5).size(), 1);   // the background beyond an edge there is not
+    QCOMPARE(greyBoxes(4).size(), 1);   // the background beyond an edge there is not
+    QCOMPARE(greyBoxes(5), QStringList());
     QCOMPARE(greyBoxes(6), QStringList());
-    QCOMPARE(greyBoxes(7), QStringList());
-    m_preferences->window()->setCurrentSection(5);
+    m_preferences->window()->setCurrentSection(4);
     QVERIFY(m_preferences->window()->restoreDefaultsButton()->isEnabled());
     marginsPage()->borderBox()->setValue(0);
     m_preferences->window()->applyButton()->click();
@@ -517,7 +518,7 @@ void TestSettingsAppearance::greySettingsChangeAndKeepNothing()
 
 void TestSettingsAppearance::theWheelScrollsThePage()
 {
-    m_preferences->window()->setCurrentSection(5);
+    m_preferences->window()->setCurrentSection(4);
     QSpinBox *border = marginsPage()->borderBox();
     const auto turn = [border] {
         const QPointF middle(border->rect().center());
@@ -551,7 +552,7 @@ void TestSettingsAppearance::theFieldsOfAGroupStartAtTheSamePlace()
         QCOMPARE(margins->rightBox()->width(), margins->leftBox()->width());
         QCOMPARE(margins->borderBox()->width(), margins->leftBox()->width());
     };
-    m_preferences->window()->setCurrentSection(5);
+    m_preferences->window()->setCurrentSection(4);
     for (const int scale : {100, 150, 200}) {
         m_appearance->setScale(scale);
         check();
@@ -566,7 +567,7 @@ void TestSettingsAppearance::theFieldsOfAGroupStartAtTheSamePlace()
     QCoreApplication::removeTranslator(&longWord);
     check();
     QCOMPARE(left(marginsPage()->leftBox(), marginsPage()), before);
-    m_preferences->window()->setCurrentSection(4);
+    m_preferences->window()->setCurrentSection(3);
     QCoreApplication::processEvents();
     QCOMPARE(left(caretPage()->shapeList(), caretPage()), left(caretPage()->blinkRateBox(), caretPage()));
 }

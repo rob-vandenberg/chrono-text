@@ -25,9 +25,10 @@
 #include <QRegularExpression>
 
 // --- Version ------------------------------------------------------------
-// installed_fonts.cpp 0.2.116
+// installed_fonts.cpp 0.2.117
 
 // --- Version history ----------------------------------------------------
+// v0.2.117: A font for one writing system of a listed font has no entry of its own
 // v0.2.116: One entry for each font, only those with Latin letters; which are monospaced; the choice to show only those
 // v0.2.114: Initial release
 
@@ -80,6 +81,26 @@ QString ownRegion()
 }
 
 } // namespace
+
+bool font_names::isForAWritingSystem(const QString &family, const QStringList &listed)
+{
+    static const QStringList systems{QStringLiteral("Arabic"),    QStringLiteral("Armenian"),  QStringLiteral("Bengali"),  QStringLiteral("Cherokee"),
+                                     QStringLiteral("Cyrillic"),  QStringLiteral("Devanagari"), QStringLiteral("Ethiopic"), QStringLiteral("Georgian"),
+                                     QStringLiteral("Greek"),     QStringLiteral("Gujarati"),  QStringLiteral("Gurmukhi"), QStringLiteral("Hebrew"),
+                                     QStringLiteral("Japanese"),  QStringLiteral("Kannada"),   QStringLiteral("Khmer"),    QStringLiteral("Korean"),
+                                     QStringLiteral("Lao"),       QStringLiteral("Malayalam"), QStringLiteral("Myanmar"),  QStringLiteral("Oriya"),
+                                     QStringLiteral("Sinhala"),   QStringLiteral("Syriac"),    QStringLiteral("Tamil"),    QStringLiteral("Telugu"),
+                                     QStringLiteral("Thaana"),    QStringLiteral("Thai"),      QStringLiteral("Tibetan"),  QStringLiteral("Vietnamese")};
+    for (const QString &system : systems) {
+        // The name of the system, alone or with more words behind it ("Thai Looped", "Arabic UI").
+        for (qsizetype at = family.indexOf(QLatin1Char(' ') + system); at > 0; at = family.indexOf(QLatin1Char(' ') + system, at + 1)) {
+            const qsizetype end = at + 1 + system.size();
+            if ((end == family.size() || family.at(end) == QLatin1Char(' ')) && listed.contains(family.left(at)))
+                return true;
+        }
+    }
+    return false;
+}
 
 QString font_names::mainFont(const QString &family, const QSet<QString> &all, const QString &region)
 {
@@ -166,6 +187,8 @@ void InstalledFonts::read()
         if (const QString main = font_names::mainFont(name, all, region); !m_families.contains(main))
             m_families.append(main);
     }
+    const QStringList listed = m_families;
+    m_families.removeIf([&listed](const QString &family) { return font_names::isForAWritingSystem(family, listed); });
     m_families.sort(Qt::CaseInsensitive);
 }
 

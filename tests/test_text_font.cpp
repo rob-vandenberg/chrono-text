@@ -28,9 +28,10 @@
 #include <QWheelEvent>
 
 // --- Version ------------------------------------------------------------
-// test_text_font.cpp 0.2.116
+// test_text_font.cpp 0.2.117
 
 // --- Version history ----------------------------------------------------
+// v0.2.117: The theme of the last test is made without warnings
 // v0.2.116: Cascadia Mono at first, steps of 5, the font group works at once
 // v0.2.115: Initial release
 
@@ -420,8 +421,12 @@ void TestTextFont::aFontOfTheThemeThatIsMissingIsThatOfSettings()
     for (const int style : {STYLE_DEFAULT, cppWord})
         QCOMPARE(font(style), QByteArray("Roboto Mono"));
     // A font the computer has stays the theme's.
-    QCOMPARE(text_font::applied(TextTheme{.globals = {ThemeStyle{.name = "Default Style", .fontName = "Source Code Pro"}}}, {}).globals[0].fontName,
-             QString("Source Code Pro"));
+    ThemeStyle own;
+    own.name = "Default Style";
+    own.fontName = "Source Code Pro";
+    TextTheme theme;
+    theme.globals.push_back(own);
+    QCOMPARE(text_font::applied(theme, {}).globals[0].fontName, QString("Source Code Pro"));
 }
 
 QTEST_MAIN(TestTextFont)

@@ -63,9 +63,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_settings_of_languages.cpp 0.2.116
+// test_settings_of_languages.cpp 0.2.117
 
 // --- Version history ----------------------------------------------------
+// v0.2.117: Localization stands between Search and Languages
 // v0.2.116: Your own extensions count at once
 // v0.2.96: The shortcuts have a window of their own
 // v0.2.91: Printing works
@@ -210,7 +211,8 @@ void TestSettingsOfLanguages::thePagesStandAfterSearch()
 {
     const LanguagesPage *languages = page();
     const CSettingsWindow *window = m_preferences->window();
-    QCOMPARE(window->section(23)->title(), QString("Search"));
+    QCOMPARE(window->section(22)->title(), QString("Search"));
+    QCOMPARE(window->section(23)->title(), QString("Localization"));
     QCOMPARE(window->section(24)->title(), QString("Languages"));
     QCOMPARE(window->section(25)->title(), QString("Printing"));
     QCOMPARE(window->sectionCount(), 26);

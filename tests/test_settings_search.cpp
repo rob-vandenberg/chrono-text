@@ -43,9 +43,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_settings_search.cpp 0.2.98
+// test_settings_search.cpp 0.2.117
 
 // --- Version history ----------------------------------------------------
+// v0.2.117: Localization stands between Search and Languages
 // v0.2.98: A wrapped tick box; Toolbar and menus stands before Tabs; no currency
 // v0.2.96: The shortcuts have a window of their own
 // v0.2.81: Distraction Free is a command too
@@ -212,20 +213,20 @@ void TestSettingsSearch::theFieldStandsAboveTheListAndIsAsWide()
 
 void TestSettingsSearch::typingLeavesTheSectionsThatMatchAndEmptyingBringsThemBack()
 {
-    const QStringList all{"General", "Localization", "Text area", "Theme", "Caret and lines", "Margins", "Highlighting", "Special characters", "Editing", "Typing and selecting", "Indentation", "Auto-Completion", "Window", "Toolbar and menus", "Tabs", "Files", "Startup", "Opening and saving", "New files", "Backup", "Recent files", "Large files", "File types", "Search", "Languages", "Printing"};
+    const QStringList all{"General", "Text area", "Theme", "Caret and lines", "Margins", "Highlighting", "Special characters", "Editing", "Typing and selecting", "Indentation", "Auto-Completion", "Window", "Toolbar and menus", "Tabs", "Files", "Startup", "Opening and saving", "New files", "Backup", "Recent files", "Large files", "File types", "Search", "Localization", "Languages", "Printing"};
     QCOMPARE(rows(*m_window), all);
     type("tHOUSANDS");
     QCOMPARE(rows(*m_window), QStringList({"Localization"}));
-    QCOMPARE(m_window->currentSection(), 1);
+    QCOMPARE(m_window->currentSection(), 23);
     type("text area");  // by its name, with nothing to mark
     QCOMPARE(rows(*m_window), QStringList({"Text area", "Theme", "Caret and lines", "Margins", "Highlighting", "Special characters"}));
-    QCOMPARE(m_window->currentSection(), 3);
+    QCOMPARE(m_window->currentSection(), 2);
     type("Zenburn");  // an item of a dropdown
     QCOMPARE(rows(*m_window), QStringList({"Text area", "Theme"}));
-    QCOMPARE(m_window->currentSection(), 3);
+    QCOMPARE(m_window->currentSection(), 2);
     m_window->searchField()->clear();
     QCOMPARE(rows(*m_window), all);
-    QCOMPARE(m_window->currentSection(), 3);  // the open one stays open
+    QCOMPARE(m_window->currentSection(), 2);  // the open one stays open
     type("show bookmarks");
     QCOMPARE(rows(*m_window), QStringList({"Text area", "Margins"}));
     type("bookmarks");  // not the commands: those have a window of their own
@@ -302,9 +303,9 @@ void TestSettingsSearch::theArrowsMoveBetweenTheSectionsThatAreLeft()
     QCOMPARE(rows(*m_window), QStringList({"General", "Localization"}));
     QCOMPARE(m_window->currentSection(), 0);
     QTest::keyClick(m_window->searchField(), Qt::Key_Down);
-    QCOMPARE(m_window->currentSection(), 1);
+    QCOMPARE(m_window->currentSection(), 23);
     QTest::keyClick(m_window->searchField(), Qt::Key_PageDown);
-    QCOMPARE(m_window->currentSection(), 1);
+    QCOMPARE(m_window->currentSection(), 23);
     QTest::keyClick(m_window->searchField(), Qt::Key_PageUp);
     QCOMPARE(m_window->currentSection(), 0);
     QCOMPARE(m_window->searchField()->text(), QString("follow the system"));

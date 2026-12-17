@@ -48,9 +48,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_auto_completion.cpp 0.2.79
+// test_auto_completion.cpp 0.2.117
 
 // --- Version history ----------------------------------------------------
+// v0.2.117: Localization stands between Search and Languages
 // v0.2.79: Initial release
 
 using namespace chrono_text;
@@ -619,7 +620,7 @@ void TestAutoCompletion::theSettings()
     Appearance appearance(*m_settings, Theme::Light);
     Preferences preferences(*m_window, appearance, *m_settings);
     preferences.open();
-    auto *page = qobject_cast<CompletionPage *>(preferences.window()->section(11));
+    auto *page = qobject_cast<CompletionPage *>(preferences.window()->section(10));
     QVERIFY(page != nullptr && !page->hasChanges());
     page->typingBoxes()[2]->click();
     page->kindChoice()->button(1)->click();

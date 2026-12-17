@@ -371,7 +371,8 @@ to 4), and the owner's decisions.
    the only keys that move it) and, last,
    Factory reset. "Delete All Settings" asks first, in words that say what is deleted (every setting, the keyboard shortcuts, custom texts, own keywords and extensions, and the changes to the shipped themes) and what is kept (files, unsaved texts and own themes); Reset deletes the settings file and the changes to the shipped themes, and starts the program
    again, once the old one is gone. The open tabs and their unsaved changes come back.
-6. Localization, right under General: Date, Time and Numbers (the thousands separator and the decimal separator). Every number the program shows follows
+6. Localization, between Search and Languages (the sidebar: General, Text area, Editing, Window, Files, Search, Localization, Languages,
+   Printing; the owner, 17 December 2026): Date, Time and Numbers (the thousands separator and the decimal separator). Every number the program shows follows
    it, and the dates and times in custom texts. What other Chrono programs have here besides (the currency, First day of the week, Measurement system,
    Temperature) isn't shown, because Chrono Text has no use for it; values kept by an older version stay in the settings, also after Restore Defaults. A group follows the
    computer's own settings until "Follow the system" is unticked; it then starts from the computer's values.
@@ -391,7 +392,8 @@ to 4), and the owner's decisions.
       (100 to 200%, steps of 5) and "Allow themes to override these settings"; at first Cascadia Mono, 10, 100% and
       ticked. The list of fonts has one entry for each font: not one for each maker ("[urw]"), each weight or width whose font is there too (Light, Medium,
       SemiBold, Text, Condensed and the like), Cascadia with "NF" or "PL", or each region of the fonts for Chinese, Japanese and Korean (the one of the
-      computer's language, else JP); fonts without Latin letters and fonts of signs and icons are left out. A font of its own, as Nimbus Sans Narrow, keeps
+      computer's language, else JP); fonts without Latin letters and fonts of signs and icons are left out, and so is a font whose name is that of
+      another font in the list with the name of a writing system behind it (IBM Plex Sans Thai Looped, Noto Serif Bengali): the font in the list covers it. A font of its own, as Nimbus Sans Narrow, keeps
       its entry. "Only monospaced" (ticked at first) shows only the fonts whose letters are all equally wide; it is one setting with the box beside Font in the
       Theme Editor, kept at once, with the settings, and Restore Defaults ticks it. The font in use always stays in the list, also when it isn't monospaced or the
       list would leave it out, and with "(not on this computer)" when it is missing. The list is at least as wide as the longest font of the whole list, so
@@ -580,7 +582,7 @@ to 4), and the owner's decisions.
       (on), Short list (off), Insert with Tab (on), Insert with Enter (on), which also hold for the commands of the menu; Show a function's parameters (on). Close
       automatically, all off: ( [ { " ' and html/xml tags, and three matched pairs, each with two fields for one character, in the columns Open and Close.
    4. Columns and several carets keep working with every combination of these settings.
-12. Search, between Files and Languages. Its changes work at once.
+12. Search, between Files and Localization. Its changes work at once.
    1. Find: start with the selected text (on); with no selection, start with the word at the caret (on); start with at most
       1024 characters (1 to 9999); search only in a selection from 1024 characters (1 to 9999); a monospaced font in the
       fields of Find (off); highlight all matches while Find is open (on). Ask before Replace All in All Opened Documents (on).
@@ -626,7 +628,7 @@ to 4), and the owner's decisions.
       their commands, which keep their keys. Show only the name, the full path (the default), or at most 1 to 259 characters (60): the path loses its
       beginning, "...folder/notes.txt"; a file name that just fits stands alone, and of a longer one the middle gives way; at least its first character stays. Check at the start
       whether they exist (off): those that don't are forgotten.
-15. Languages, after Search. Its changes work at once.
+15. Languages, after Localization. Its changes work at once.
    1. The Language menu shows: a list of the languages with tick boxes (all on), with the buttons All and None. The list fills the height of the
       page, and only the list scrolls. A language that is off only leaves
       the menu, also the one the status bar opens, and the file types of Open and Save As: its files are still recognised and coloured, and its key still works. Normal Text can't be switched

@@ -25,9 +25,10 @@
 #include <QSet>
 
 // --- Version ------------------------------------------------------------
-// test_installed_fonts.cpp 0.2.116
+// test_installed_fonts.cpp 0.2.117
 
 // --- Version history ----------------------------------------------------
+// v0.2.117: A font for one writing system of a listed font has no entry of its own
 // v0.2.116: One entry for each font, which are monospaced, the box Only monospaced and the width of the list
 // v0.2.115: Initial release
 
@@ -74,6 +75,7 @@ private slots:
 
     void aFontWorksAtTheNextOpening();
     void aFontHasOneEntry();
+    void aFontForOneWritingSystemHasNoEntry();
     void theListHasTheFontsOfTheProgram();
     void onlyMonospacedFontsAtFirst();
     void theBoxIsTheSameInBothWindowsAndKept();
@@ -144,6 +146,19 @@ void TestInstalledFonts::aFontHasOneEntry()
     QCOMPARE(mainFont("Source Sans Light", all, "JP"), QString("Source Sans Light"));
     QCOMPARE(mainFont("Nimbus Sans Narrow", all, "JP"), QString("Nimbus Sans Narrow"));
     QCOMPARE(mainFont("Noto Sans CJK TC", {"Noto Sans CJK TC"}, "JP"), QString("Noto Sans CJK TC"));
+}
+
+void TestInstalledFonts::aFontForOneWritingSystemHasNoEntry()
+{
+    start();
+    using font_names::isForAWritingSystem;
+    const QStringList listed{"IBM Plex Sans", "Noto Sans", "Noto Serif", "Noto Sans Mono"};
+    for (const char *family : {"IBM Plex Sans Arabic", "IBM Plex Sans Devanagari", "IBM Plex Sans Hebrew", "IBM Plex Sans Thai",
+                               "IBM Plex Sans Thai Looped", "Noto Sans Hebrew", "Noto Serif Bengali", "Noto Sans Arabic UI"})
+        QVERIFY2(isForAWritingSystem(family, listed), family);
+    // Without its font in the list, or with another word behind it, it stays.
+    for (const char *family : {"Source Sans Thai", "Noto Sans Mono", "Noto Sans Display", "Noto Sans Thaiish", "Noto Sans", "Thai"})
+        QVERIFY2(!isForAWritingSystem(family, listed), family);
 }
 
 void TestInstalledFonts::theListHasTheFontsOfTheProgram()

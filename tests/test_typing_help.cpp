@@ -46,9 +46,10 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// test_typing_help.cpp 0.2.78
+// test_typing_help.cpp 0.2.117
 
 // --- Version history ----------------------------------------------------
+// v0.2.117: Localization stands between Search and Languages
 // v0.2.78: Multi-select Next first selects the word alone
 // v0.2.77: Initial release
 
@@ -403,8 +404,8 @@ void TestTypingHelp::theSettingsAreKept()
     Appearance appearance(*m_settings, Theme::Light);
     Preferences preferences(*m_window, appearance, *m_settings);
     preferences.open();
-    auto *typing = qobject_cast<TypingPage *>(preferences.window()->section(9));
-    auto *indentation = qobject_cast<IndentationPage *>(preferences.window()->section(10));
+    auto *typing = qobject_cast<TypingPage *>(preferences.window()->section(8));
+    auto *indentation = qobject_cast<IndentationPage *>(preferences.window()->section(9));
     QVERIFY(typing != nullptr && indentation != nullptr);
     QCOMPARE(typing->openingField()->text() + typing->closingField()->text(), QString("()"));
     QCOMPARE(indentation->automaticChoice()->checkedId(), 2);
