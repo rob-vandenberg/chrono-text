@@ -270,13 +270,16 @@ to 4), and the owner's decisions.
     TeX); then a file name such as `Makefile`, `CMakeLists.txt`, `SConstruct`, `Rakefile` or `PKGBUILD`; then the
     first line (`#!` with `sh`, `python`, `perl`, `php`, `ruby` or `node`; `<?xml`, `<?php`, `<html`,
     `<!DOCTYPE html`, other `<?`). A new file is Normal Text.
-17. Themes (description 03; decisions 24 and 25). The program ships the reference program's 23 theme files, with
-    only the comments that name it taken out (everything else byte for byte), and reads their format: per language
+17. Themes (description 03; decisions 24 and 25). The program ships 25 theme files: the reference program's 23, with
+    only the comments that name it taken out (everything else byte for byte), two of them renamed `classic-light.xml`
+    and `classic-dark.xml`, and Chrono Light (`chrono-light.xml`) and Chrono Dark (`chrono-dark.xml`, with Chrono
+    Light's fonts) (the owner, 17 December 2026). It reads their format: per language
     the styles (number, colours with `colorStyle`, font, font style, size, keyword list and the user's extra words)
-    and the user's extra extensions, and the global styles. A user's own `stylers.xml` in `~/.config/chrono-text/`,
-    and own themes in `~/.config/chrono-text/themes/`, win over the shipped files of the same name; a file that
-    cannot be read falls back to the shipped one. The light-mode theme is `stylers.xml`, the dark-mode theme
-    `DarkModeDefault.xml`.
+    and the user's extra extensions, and the global styles. The user's own copy of any theme, and own themes, are in
+    `~/.config/chrono-text/themes/` and win over the shipped files of the same name; a file that cannot be read falls
+    back to the shipped one. The light-mode theme is `chrono-light.xml`, the dark-mode theme `chrono-dark.xml`. A
+    saved choice of the old defaults, `stylers.xml` or `DarkModeDefault.xml`, is read as Chrono Light or Chrono Dark;
+    in an imported settings file the user's copies of those two are Classic Light and Classic Dark.
 18. Colouring (description 03 sections 3, 4 and 6). Every tab is coloured by the theme when it is added and whenever
     its language changes: the Default Style (colours, font, size, font style), every style reset to it, then the
     language's Lexilla lexer with its keyword lists (02b section 5 and 03 section 4.2, each with the theme's extra
@@ -310,7 +313,7 @@ to 4), and the owner's decisions.
     without the focus), the extra selections, the caret, the extra carets, the fold margin and the white space
     symbols. The line-ending and non-printing marks get their colours with View › Show Symbol.
 20. Chrono's Light, Dark or Follow the system decides which of the two chosen themes colours the text: the one for
-    light mode (`stylers.xml` by default) or for dark mode (`DarkModeDefault.xml`). Switching recolours every tab at
+    light mode (`chrono-light.xml` by default) or for dark mode (`chrono-dark.xml`). Switching recolours every tab at
     once.
 21. EOL conversion (description 04). Edit › EOL Conversion's three items, Windows (CR LF), Unix (LF) and Macintosh
     (CR), without default shortcuts, convert every line ending in the current tab, mixed ones included, to the chosen
@@ -384,8 +387,9 @@ to 4), and the owner's decisions.
       not stored. A setting that counts only while another is on stands indented under it, and is grey while that one is
       off.
    2. Theme. "Theme in light mode" and "Theme in dark mode" each choose one of the shipped themes or the
-      user's own, by the name of its file; `stylers.xml` is shown as "Default" and is the default in light mode,
-      `DarkModeDefault` in dark mode. A theme whose file is gone or broken gives the default one. Whether selected
+      user's own, by the name of its file, without ".xml"; the program's four themes have their own names: "Chrono
+      Light" (`chrono-light.xml`, the default in light mode and first in the list), "Chrono Dark" (`chrono-dark.xml`,
+      the default in dark mode), "Classic Light" (`classic-light.xml`) and "Classic Dark" (`classic-dark.xml`). A theme whose file is gone or broken gives the default one. Whether selected
       text has a text color of its own is chosen in the Theme Editor; an imported settings file still brings that choice. Restore Defaults of this page leaves it alone.
       Below them a group sets the font of the text area: "Font family" (the fonts on this computer, read anew at every
       opening), with the tick box "Only monospaced" beside it, "Font size" (the same list as Size in the Theme Editor, without "Same as normal text"), "Line height"
@@ -481,7 +485,7 @@ to 4), and the owner's decisions.
          other global styles; a color that is off there gives every style the color of normal text. What they replace is grey on the pages, with a sentence that says why.
       7. Every change shows at once in the sample and in every open tab. While the window is open the tabs show the theme that is edited, also when another one is in
          use or is chosen; the page Theme then says so. When it closes they show the theme in use again.
-      8. The buttons are those of the Settings window: OK, Apply and Cancel. Apply writes the whole theme, the window stays, and it is grey without changes. OK writes it and closes; without changes it only closes. Changes go to the user's own copy of the theme, `stylers.xml` or a file in `themes` in the folder
+      8. The buttons are those of the Settings window: OK, Apply and Cancel. Apply writes the whole theme, the window stays, and it is grey without changes. OK writes it and closes; without changes it only closes. Changes go to the user's own copy of the theme, a file in `themes` in the folder
          of the settings; the shipped themes never change. In the copy only the changed values differ, also from what another program changed in it meanwhile. A crash
          or a full disk leaves the old file. When it can't be written, a message names it, nothing is saved, and the window stays with the changes, after OK too.
       9. Cancel, Esc and the X of the window undo everything since the last Apply and close. With unsaved changes they ask first: Save, Discard or Cancel. So do choosing
