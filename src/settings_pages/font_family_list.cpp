@@ -19,28 +19,38 @@
 
 #include "documents/text_font.h"
 #include "settings/installed_fonts.h"
+#include "settings/program_scale.h"
+#include "settings/scaled_sizes.h"
 
 #include <QCheckBox>
 #include <QComboBox>
 #include <QCoreApplication>
 #include <QSettings>
+#include <QAbstractItemView>
 #include <QSignalBlocker>
-#include <QStyle>
-#include <QStyleOptionComboBox>
-
-#include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// font_family_list.cpp 0.2.116
+// font_family_list.cpp 0.2.119
 
 // --- Version history ----------------------------------------------------
+// v0.2.119: The closed list is a fixed 180 px wide, the open list 300 px
 // v0.2.116: Initial release
 
 namespace chrono_text {
 
+namespace {
+
+constexpr int closedWidth = 180;  // pixels; a longer name is cut off
+constexpr int openWidth = 300;
+
+} // namespace
+
 FontFamilyList::FontFamilyList(QComboBox *list, QCheckBox *onlyMonospaced, QSettings &settings)
     : QObject(list), m_list(list), m_onlyMonospaced(onlyMonospaced)
 {
+    m_list->setSizeAdjustPolicy(QComboBox::AdjustToMinimumContentsLengthWithIcon);
+    setScaledFixedWidth(m_list, closedWidth);
+    whenScaled(m_list, [list] { list->view()->setFixedWidth(scaledSize(openWidth)); });
     InstalledFonts &fonts = InstalledFonts::instance();
     m_onlyMonospaced->setChecked(fonts.onlyMonospaced());
     connect(m_onlyMonospaced, &QCheckBox::toggled, this, [&settings](bool isOn) {
@@ -91,20 +101,6 @@ void FontFamilyList::fill()
         m_list->insertItem(place, isThere ? m_family : QCoreApplication::translate("Settings", "%1 (not on this computer)").arg(m_family), m_family);
     }
     m_list->setCurrentIndex(place);
-    fitWidth();
-}
-
-void FontFamilyList::fitWidth()
-{
-    // At least as wide as the longest of all fonts, also while only the monospaced ones are shown, so it never gets narrower; wider for a
-    // font that isn't on this computer, when there is room.
-    const QFontMetrics metrics = m_list->fontMetrics();
-    int widest = metrics.horizontalAdvance(m_first);
-    for (const QString &family : InstalledFonts::instance().families())
-        widest = std::max(widest, metrics.horizontalAdvance(family));
-    QStyleOptionComboBox option;
-    option.initFrom(m_list);
-    m_list->setMinimumWidth(m_list->style()->sizeFromContents(QStyle::CT_ComboBox, &option, QSize(widest, metrics.height()), m_list).width());
 }
 
 } // namespace chrono_text

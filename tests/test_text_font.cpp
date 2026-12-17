@@ -22,15 +22,19 @@
 #include "menu_table.h"
 #include "printing/print_styles.h"
 #include "settings/installed_fonts.h"
+#include "settings/program_scale.h"
 #include "settings_pages/font_size_list.h"
 
 #include <QSpinBox>
 #include <QWheelEvent>
 
+#include <tuple>
+
 // --- Version ------------------------------------------------------------
-// test_text_font.cpp 0.2.117
+// test_text_font.cpp 0.2.119
 
 // --- Version history ----------------------------------------------------
+// v0.2.119: Tests for the fixed widths of the font lists and the new list of sizes
 // v0.2.117: The theme of the last test is made without warnings
 // v0.2.116: Cascadia Mono at first, steps of 5, the font group works at once
 // v0.2.115: Initial release
@@ -60,6 +64,7 @@ private slots:
     void theValuesAreKeptExportedAndRestored();
     void theFontGroupWorksAtOnceAndCancelBringsItBack();
     void aFontOfTheThemeThatIsMissingIsThatOfSettings();
+    void theListsHaveFixedWidthsAndTheirSizes();
 
 private:
     ColorsPage *settingsPage();
@@ -121,29 +126,29 @@ void TestTextFont::aTypedSizeGoesToItsNeighbours()
 {
     window()->showLanguage({});
     QComboBox *sizes = page()->sizeList();
-    // Down at once after typing: from 13, not from the size before.
+    // Down at once after typing: from 17, not from the size before.
     sizes->lineEdit()->clear();
-    QTest::keyClicks(sizes->lineEdit(), "13");
+    QTest::keyClicks(sizes->lineEdit(), "17");
     key(sizes, Qt::Key_Down);
-    QCOMPARE(sizes->currentText(), QString("14"));
-    QCOMPARE(size(STYLE_DEFAULT), 14);
+    QCOMPARE(sizes->currentText(), QString("18"));
+    QCOMPARE(size(STYLE_DEFAULT), 18);
     // After the pause it counts, and stands between its neighbours.
     sizes->lineEdit()->clear();
-    QTest::keyClicks(sizes->lineEdit(), "13");
-    QTRY_COMPARE(size(STYLE_DEFAULT), 13);
-    const int place = sizes->findText("13");
+    QTest::keyClicks(sizes->lineEdit(), "17");
+    QTRY_COMPARE(size(STYLE_DEFAULT), 17);
+    const int place = sizes->findText("17");
     QVERIFY(place > 0);
-    QCOMPARE(sizes->itemText(place - 1), QString("12"));
-    QCOMPARE(sizes->itemText(place + 1), QString("14"));
+    QCOMPARE(sizes->itemText(place - 1), QString("16"));
+    QCOMPARE(sizes->itemText(place + 1), QString("18"));
     QCOMPARE(sizes->currentIndex(), place);
     key(sizes, Qt::Key_Up);
-    QCOMPARE(sizes->currentText(), QString("12"));
+    QCOMPARE(sizes->currentText(), QString("16"));
     // What is no size isn't taken: the size in use comes back.
     sizes->lineEdit()->setText("x");
     sizes->lineEdit()->setModified(true);
     emit sizes->lineEdit()->editingFinished();
-    QCOMPARE(sizes->currentText(), QString("12"));
-    QCOMPARE(size(STYLE_DEFAULT), 12);
+    QCOMPARE(sizes->currentText(), QString("16"));
+    QCOMPARE(size(STYLE_DEFAULT), 16);
 }
 
 void TestTextFont::theLineHeightShowsAtNormalTextOnly()
@@ -427,6 +432,39 @@ void TestTextFont::aFontOfTheThemeThatIsMissingIsThatOfSettings()
     TextTheme theme;
     theme.globals.push_back(own);
     QCOMPARE(text_font::applied(theme, {}).globals[0].fontName, QString("Source Code Pro"));
+}
+
+void TestTextFont::theListsHaveFixedWidthsAndTheirSizes()
+{
+    const QStringList sizes{"5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15", "16", "18", "20", "22", "24", "28", "36", "48"};
+    const auto check = [&sizes](QComboBox *fonts, QComboBox *sizeList) {
+        fonts->window()->show();
+        QVERIFY(QTest::qWaitForWindowExposed(fonts->window()));
+        QCOMPARE(fonts->width(), scaledSize(180));
+        fonts->showPopup();
+        QTRY_VERIFY(fonts->view()->isVisible());
+        QCOMPARE(fonts->view()->width(), scaledSize(300));
+        fonts->hidePopup();
+        QStringList shown;
+        for (int item = sizeList->itemText(0).toInt() > 0 ? 0 : 1; item < sizeList->count(); ++item)
+            shown << sizeList->itemText(item);
+        QCOMPARE(shown, sizes);
+    };
+    window()->showLanguage({});
+    check(page()->fontList(), page()->sizeList());
+    // A size that the list doesn't have, as that of a theme, stands at its place.
+    for (const auto &[typed, before, after] : {std::tuple{"26", "24", "28"}, std::tuple{"72", "48", ""}}) {
+        QComboBox *list = page()->sizeList();
+        list->lineEdit()->clear();
+        QTest::keyClicks(list->lineEdit(), typed);
+        QTRY_COMPARE(size(STYLE_DEFAULT), QString(typed).toInt());
+        const int place = list->findText(typed);
+        QCOMPARE(list->itemText(place - 1), QString(before));
+        QCOMPARE(list->itemText(place + 1), QString(after));
+    }
+    window()->closeWithoutAsking();
+    ColorsPage *settings = settingsPage();
+    check(settings->familyList(), settings->sizeList());
 }
 
 QTEST_MAIN(TestTextFont)

@@ -20,6 +20,7 @@
 #include "custom_texts/key_rows.h"
 #include "fixed_dialog.h"
 
+#include <QKeySequence>
 #include <QString>
 
 class QLabel;
@@ -27,9 +28,10 @@ class QLineEdit;
 class QPushButton;
 
 // --- Version ------------------------------------------------------------
-// save_macro_window.h 0.2.106
+// save_macro_window.h 0.2.119
 
 // --- Version history ----------------------------------------------------
+// v0.2.119: Fills in the first free key of Ctrl+M, 1 to Ctrl+M, 9
 // v0.2.106: Initial release
 
 namespace chrono_text {
@@ -45,6 +47,8 @@ public:
     SaveMacroWindow(KeyboardCommands &commands, const QString &id, QWidget *parent);
 
     QString name() const;
+    // The first of Ctrl+M, 1 to Ctrl+M, 9 that nothing else uses, for the macro `id`; empty when all are in use.
+    static QKeySequence firstFreeKey(const KeyboardCommands &commands, const QString &id);
     // The keys of the macro, and of every command that gave one to it.
     const CShortcutProgram::Keys &keys() const { return m_keys->keys(); }
 

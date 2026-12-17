@@ -27,9 +27,10 @@
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// key_rows.cpp 0.2.110
+// key_rows.cpp 0.2.119
 
 // --- Version history ----------------------------------------------------
+// v0.2.119: Can start with a key that was offered
 // v0.2.110: An action with one key
 // v0.2.108: Can show the keys of another action
 // v0.2.106: Initial release
@@ -108,6 +109,12 @@ void KeyRows::showKeys()
     setScaledFixedSize(m_addKey, QSize(buttonSide, buttonSide));
     m_rows->addWidget(m_addKey, 0, 2);
     emit shown();
+}
+
+void KeyRows::offer(const QKeySequence &key)
+{
+    m_keys[m_id] = {key};
+    showKeys();
 }
 
 QWidget *KeyRows::orderAfter(QWidget *first) const

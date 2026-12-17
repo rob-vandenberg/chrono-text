@@ -24,9 +24,10 @@
 #include <QTimer>
 
 // --- Version ------------------------------------------------------------
-// font_size_list.cpp 0.2.115
+// font_size_list.cpp 0.2.119
 
 // --- Version history ----------------------------------------------------
+// v0.2.119: The list holds 5 to 16, 18 to 24 in steps of 2, 28, 36 and 48
 // v0.2.115: Initial release
 
 namespace chrono_text {
@@ -68,7 +69,7 @@ void FontSizeList::show(std::optional<int> size, bool hasFirst)
     m_box->clear();
     if (hasFirst)
         m_box->addItem(m_first());
-    for (const int each : {5, 6, 7, 8, 9, 10, 11, 12, 14, 16, 18, 20, 22, 24, 26, 28})
+    for (const int each : {5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 18, 20, 22, 24, 28, 36, 48})
         m_box->addItem(QString::number(each));
     // The keys and the wheel start from the place of the size in the list, so a typed one gets its place there too.
     int place = size ? m_box->findText(QString::number(*size)) : 0;

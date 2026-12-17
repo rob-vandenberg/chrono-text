@@ -51,9 +51,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_macros.cpp 0.2.110
+// test_macros.cpp 0.2.119
 
 // --- Version history ----------------------------------------------------
+// v0.2.119: Tests for the keys Ctrl+M, 1 to Ctrl+M, 9 and the key pair of Mark
 // v0.2.110: One key per macro
 // v0.2.109: A recording can be saved again
 // v0.2.106: Initial release
@@ -92,6 +93,9 @@ private slots:
 
     void saveGivesANameAndAKey();
     void aNameIsThereOnce();
+    void aNewMacroGetsTheFirstFreeNumber();
+    void theNumberedKeysRunTheirMacro();
+    void markHasAPairOfKeys();
     void aMacroInAMacro();
     void aKeyOfAMacroIsInUse();
     void theFileHoldsTheMacros();
@@ -484,6 +488,7 @@ void TestMacros::aNameIsThereOnce()
     QCOMPARE(macros().all().size(), 1);
     // One key: another takes its place, and the button that takes it away stays, gray without one.
     auto *rows = window.findChild<KeyRows *>();
+    QCOMPARE(rows->keys().constBegin().value(), QList<QKeySequence>{key("Ctrl+M, 2")});  // "Mine" has Ctrl+M, 1
     window.show();
     const auto remove = [rows] {
         QCoreApplication::processEvents();  // the layout shows its new buttons
@@ -505,6 +510,9 @@ void TestMacros::aNameIsThereOnce()
         });
         rows->addButton()->click();
     };
+    QVERIFY(remove().size() == 1 && remove().constFirst()->isEnabled());
+    remove().constFirst()->click();
+    QVERIFY(rows->keys().constBegin().value().isEmpty());
     QVERIFY(remove().size() == 1 && !remove().constFirst()->isEnabled());
     give(key("Ctrl+Alt+F8"));
     give(key("Ctrl+Alt+F9"));
@@ -513,6 +521,73 @@ void TestMacros::aNameIsThereOnce()
     remove().constFirst()->click();
     QVERIFY(rows->keys().constBegin().value().isEmpty());
     QVERIFY(remove().size() == 1 && !remove().constFirst()->isEnabled());
+}
+
+void TestMacros::aNewMacroGetsTheFirstFreeNumber()
+{
+    use(Command::StartRecording);
+    type("ab");
+    use(Command::StopRecording);
+    const auto keyOf = [this](const QString &name) {
+        for (const Macro &each : macros().all()) {
+            if (each.name == name)
+                return commands().keys(KeyboardCommands::macroCommand(each.id));
+        }
+        return QList<QKeySequence>{key("Ctrl+Alt+F12")};
+    };
+    for (const char *name : {"A", "B", "C"})
+        save(name);
+    QCOMPARE(keyOf("A"), QList<QKeySequence>{key("Ctrl+M, 1")});
+    QCOMPARE(keyOf("B"), QList<QKeySequence>{key("Ctrl+M, 2")});
+    QCOMPARE(keyOf("C"), QList<QKeySequence>{key("Ctrl+M, 3")});
+    // B goes: C keeps its number, and the next new macro gets that of B.
+    QList<Macro> kept = macros().all();
+    kept.removeIf([](const Macro &each) { return each.name == "B"; });
+    commands().changeMacros(kept, {});
+    QCOMPARE(keyOf("C"), QList<QKeySequence>{key("Ctrl+M, 3")});
+    save("D");
+    QCOMPARE(keyOf("D"), QList<QKeySequence>{key("Ctrl+M, 2")});
+    // A key the user gives instead leaves the number free.
+    save("E", key("Ctrl+Alt+F8"));
+    QCOMPARE(keyOf("E"), QList<QKeySequence>{key("Ctrl+Alt+F8")});
+    for (const char *name : {"F", "G", "H", "I", "J", "K"})
+        save(name);
+    QCOMPARE(keyOf("F"), QList<QKeySequence>{key("Ctrl+M, 4")});
+    QCOMPARE(keyOf("K"), QList<QKeySequence>{key("Ctrl+M, 9")});
+    // The tenth numbered macro: no key.
+    save("L");
+    QVERIFY(keyOf("L").isEmpty());
+    // All nine are in use.
+    QVERIFY(SaveMacroWindow::firstFreeKey(commands(), KeyboardCommands::macroCommand(Macros::newId())).isEmpty());
+}
+
+void TestMacros::theNumberedKeysRunTheirMacro()
+{
+    use(Command::StartRecording);
+    type("ab");
+    use(Command::StopRecording);
+    save("First");
+    fill("");
+    use(Command::StartRecording);
+    type("cd");
+    use(Command::StopRecording);
+    save("Second");
+    m_window->activateWindow();
+    QVERIFY(QTest::qWaitForWindowActive(m_window.get()));
+    fill("");
+    press(Qt::Key_M, Qt::ControlModifier);
+    press(Qt::Key_2);
+    QCOMPARE(text(), QByteArray("cd"));
+    press(Qt::Key_M, Qt::ControlModifier);
+    press(Qt::Key_1);
+    QCOMPARE(text(), QByteArray("cdab"));
+}
+
+void TestMacros::markHasAPairOfKeys()
+{
+    QCOMPARE(commands().defaultKeys("Search/Mark..."), QList<QKeySequence>{key("Ctrl+M, Ctrl+M")});
+    QCOMPARE(commands().keys("Search/Mark..."), QList<QKeySequence>{key("Ctrl+M, Ctrl+M")});
+    QVERIFY(!commands().isUsedInMainWindow(key("Ctrl+Shift+M")));
 }
 
 void TestMacros::aMacroInAMacro()

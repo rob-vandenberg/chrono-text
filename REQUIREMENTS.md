@@ -398,8 +398,8 @@ to 4), and the owner's decisions.
       Nimbus Sans Narrow, Noto Mono or P052, keeps
       its entry. "Only monospaced" (ticked at first) shows only the fonts whose letters are all equally wide; it is one setting with the box beside Font in the
       Theme Editor, kept at once, with the settings, and Restore Defaults ticks it. The font in use always stays in the list, also when it isn't monospaced or the
-      list would leave it out, and with "(not on this computer)" when it is missing. The list is at least as wide as the longest font of the whole list, so
-      ticking the box never makes it narrower (the owner, 17 December 2026). Ticked, a theme's own font, size and line height win, and where a theme has none these are used. Not
+      list would leave it out, and with "(not on this computer)" when it is missing. Closed the list is 180 px wide and open 300 px, also Font in the Theme
+      Editor; a longer name is cut off (the owner, 17 December 2026). Ticked, a theme's own font, size and line height win, and where a theme has none these are used. Not
       ticked, every part of every theme uses these three, and the Theme Editor shows Font, Size and Line height gray
       with the values in use; bold, italic, underline and the colors stay the theme's, and the theme files are not
       changed. A change shows in every tab at once, and Cancel brings back what was there; the zoom works on top of the size. The four are kept
@@ -442,7 +442,8 @@ to 4), and the owner's decisions.
          size, bold, italic and underline (the owner, 15 December 2026). Grey is what another setting or a damaged theme switches off. The box of the text color of
          selected text (off) counts for every theme, and stays when another theme is used. The first choice of font and size is "Same as normal text". A typed size counts after a
          short pause, with Enter, or when the field is left. A font that is missing stays in the list with "(not on this computer)"; the text then uses
-         the font of Settings › Text area › Theme, and the theme keeps the name. The list of fonts is that of Settings, with the same tick box "Only monospaced" beside it. The up and down keys and the mouse wheel go through the list of sizes one by one, with the list open or closed; a typed size
+         the font of Settings › Text area › Theme, and the theme keeps the name. The list of fonts is that of Settings, with the same tick box "Only monospaced" beside it. The list of sizes, also Font size in Settings, is 5 to 16, 18, 20, 22, 24, 28, 36 and 48 (the owner, 17 December 2026); any other size from 1 to 99 can be typed, and a theme's
+         own size, as 26 or 72, keeps working. The up and down keys and the mouse wheel go through the list of sizes one by one, with the list open or closed; a typed size
          that isn't in the list stands between its neighbors there while it is in use. Every opening of the Theme Editor and of Settings looks which fonts are on the computer: one that was installed while the
          program runs works at once, in the lists, the sample and the text. "For all languages" stands at the parts that every language shares.
          Line height stands under Size, 100 to 200%, in steps of 5 (100, any whole number can be typed), only at Normal text of "All languages": it counts for the whole text in every language, not on
@@ -1099,7 +1100,7 @@ to 4), and the owner's decisions.
 
 ### Mark (the Search menu; description 22, version 21)
 
-1. Search › Mark... (Ctrl+M) opens the window of Find on its tab Mark, with the same text and options; new are Bookmark line (off) and Purge for each search (off), both kept. Buttons: Mark All (the default one), Clear all marks, Copy Marked Text, Close.
+1. Search › Mark... (Ctrl+M, Ctrl+M; Ctrl+Shift+M stays free; the owner, 17 December 2026) opens the window of Find on its tab Mark, with the same text and options; new are Bookmark line (off) and Purge for each search (off), both kept. Buttons: Mark All (the default one), Clear all marks, Copy Marked Text, Close.
 2. Mark All gives every match the color "Find Mark". Purge: first the marks of Find go, and with Bookmark line also every bookmark. With Wrap around off it goes from the caret to the end, or to the start with Backward direction; with In selection only there. The bottom line says "Mark: 12 matches in entire file", with the endings that Count has. A mistake in a regular expression gives the message of Find.
 3. Clear all marks takes the marks of Find away, in the selection alone with In selection, and the bookmarks too with Bookmark line.
 4. Mark All Occurrences › Color 1 to 5 marks the selected text, else the word at the caret, everywhere in the tab. Match case (off) and Whole word only (on): Settings › Text area › Highlighting. A selection that isn't a whole word is found all the same. Mark One Occurrence marks only the selection, or the word at the caret. Both leave the selection as it is.
@@ -1195,7 +1196,9 @@ The user's own texts, each put in by a key, the menu or a list (roadmap step 4; 
    recorded, never keys, so a macro still works after a change of the shortcuts. A click or a drag with the mouse is recorded as the place or the selection it leaves. Not recorded: opening a
    file, settings, and everything that opens a window, except the searches of 7. A saved macro that is run while recording is recorded as its own steps.
 4. Playback is one step for Undo, in each file that the macro changes. A macro that has Undo or Redo in it isn't one step. A place behind the end of the text is the end.
-5. Save Current Recorded Macro... opens the window "Save Macro" with the name and the key. OK is grey without a name, for a name that another macro has and for "Current recorded macro", which a sentence says.
+5. Save Current Recorded Macro... opens the window "Save Macro" with the name and the key. The key is filled in with the first of Ctrl+M, 1 to Ctrl+M, 9 that no command
+   uses; with all nine in use there is none. The user can change it or take it away. A number stays with its macro when another macro is deleted, and a freed
+   number goes to the next new macro (the owner, 17 December 2026). OK is grey without a name, for a name that another macro has and for "Current recorded macro", which a sentence says.
 6. Saved macros have no page in Keyboard Shortcuts, but their keys count there: a key that a macro has is named with the macro. Delete All Settings deletes them.
    1. A macro has one key at most. + asks for a key, which takes the place of the one it has; × takes the key away and is grey without one.
    2. A macro that has more keys, in the settings or in a file that is imported, keeps the first. A macro that has a key keeps it when a file only adds, and the message says so. Custom texts and commands can have

@@ -28,9 +28,10 @@
 #include <QVBoxLayout>
 
 // --- Version ------------------------------------------------------------
-// save_macro_window.cpp 0.2.111
+// save_macro_window.cpp 0.2.119
 
 // --- Version history ----------------------------------------------------
+// v0.2.119: Fills in the first free key of Ctrl+M, 1 to Ctrl+M, 9
 // v0.2.111: "Key:", because a macro has one key
 // v0.2.109: No macro gets the name of the last recording
 // v0.2.106: Initial release
@@ -42,6 +43,7 @@ namespace {
 constexpr int fieldWidth = 280;
 constexpr int buttonSide = 24;
 constexpr int mostCharacters = 100;
+constexpr int mostNumberedKeys = 9;  // Ctrl+M, 1 to Ctrl+M, 9
 
 } // namespace
 
@@ -88,7 +90,11 @@ SaveMacroWindow::SaveMacroWindow(KeyboardCommands &commands, const QString &id, 
             setFixedSize(sizeHint());  // another row
         }
     });
-    m_keys->showKeys();
+    const QKeySequence free = firstFreeKey(commands, id);
+    if (free.isEmpty())
+        m_keys->showKeys();
+    else
+        m_keys->offer(free);
     check();
     m_name->setFocus();
 }
@@ -96,6 +102,16 @@ SaveMacroWindow::SaveMacroWindow(KeyboardCommands &commands, const QString &id, 
 QString SaveMacroWindow::name() const
 {
     return m_name->text().trimmed();
+}
+
+QKeySequence SaveMacroWindow::firstFreeKey(const KeyboardCommands &commands, const QString &id)
+{
+    for (int number = 1; number <= mostNumberedKeys; ++number) {
+        const QKeySequence key(QKeyCombination(Qt::ControlModifier, Qt::Key_M), QKeyCombination(Qt::Key(Qt::Key_0 + number)));
+        if (CKeyboardShortcutsSection::obstacle(commands, {id, {}, {}}, key, {}).kind == CKeyQuestion::Obstacle::Kind::None)
+            return key;
+    }
+    return {};
 }
 
 void SaveMacroWindow::check()

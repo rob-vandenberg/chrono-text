@@ -25,15 +25,16 @@ class QComboBox;
 class QSettings;
 
 // --- Version ------------------------------------------------------------
-// font_family_list.h 0.2.116
+// font_family_list.h 0.2.119
 
 // --- Version history ----------------------------------------------------
+// v0.2.119: The list is a fixed width
 // v0.2.116: Initial release
 
 namespace chrono_text {
 
 // A list of fonts to choose from (Settings › Text area › Theme and the Theme Editor): one entry for each font, only those that are
-// monospaced while that box is ticked, and at least as wide as its longest font. The font in use is always there.
+// monospaced while that box is ticked, 180 pixels wide when closed and 300 when open. The font in use is always there.
 class FontFamilyList : public QObject
 {
     Q_OBJECT
@@ -49,7 +50,6 @@ public:
 
 private:
     void fill();
-    void fitWidth();
 
     QComboBox *m_list;
     QCheckBox *m_onlyMonospaced;

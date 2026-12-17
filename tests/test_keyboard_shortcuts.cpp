@@ -40,9 +40,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_keyboard_shortcuts.cpp 0.2.111
+// test_keyboard_shortcuts.cpp 0.2.119
 
 // --- Version history ----------------------------------------------------
+// v0.2.119: A default can be a pair of keys, never in the way of another
 // v0.2.111: The question about a key in use is a window of its own
 // v0.2.106: The menu Macro
 // v0.2.103: The window that asks for the key has OK
@@ -240,10 +241,10 @@ void TestKeyboardShortcuts::noDefaultKeyIsAmbiguousOrReserved()
     QList<std::pair<QKeySequence, QString>> seen;
     for (const CShortcutProgram::Action &action : commands().actions()) {
         for (const QKeySequence &each : commands().defaultKeys(action.id)) {
-            QCOMPARE(each.count(), 1);
+            QVERIFY(each.count() == 1 || CKeyPairs::isPair(each));  // a pair: Mark...
             QVERIFY2(!commands().isReserved(action.id, each), qPrintable(each.toString()));
             for (const auto &[other, owner] : seen)
-                QVERIFY2(!commands().isSameKey(each, other) || commands().mayShareKey(action.id, owner), qPrintable(each.toString() + ": " + action.id + ", " + owner));
+                QVERIFY2(!commands().isInTheWay(each, other) || commands().mayShareKey(action.id, owner), qPrintable(each.toString() + ": " + action.id + ", " + owner));
             seen.append({each, action.id});
         }
     }

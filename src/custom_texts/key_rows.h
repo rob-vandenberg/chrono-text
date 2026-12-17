@@ -29,9 +29,10 @@ class QGridLayout;
 class QPushButton;
 
 // --- Version ------------------------------------------------------------
-// key_rows.h 0.2.110
+// key_rows.h 0.2.119
 
 // --- Version history ----------------------------------------------------
+// v0.2.119: Can start with a key that was offered
 // v0.2.110: An action with one key
 // v0.2.108: Can show the keys of another action
 // v0.2.106: Initial release
@@ -56,6 +57,8 @@ public:
     QWidget *orderAfter(QWidget *first) const;
     // In the language in use.
     void showKeys();
+    // The action starts with this key in place of its own; the user can still change or remove it.
+    void offer(const QKeySequence &key);
 
 signals:
     // Other rows: the order for the Tab key must be made again.

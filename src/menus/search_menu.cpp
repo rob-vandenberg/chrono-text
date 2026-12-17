@@ -1,9 +1,10 @@
 #include "menus.h"
 
 // --- Version ------------------------------------------------------------
-// search_menu.cpp 0.2.94
+// search_menu.cpp 0.2.119
 
 // --- Version history ----------------------------------------------------
+// v0.2.119: Mark... has Ctrl+M, Ctrl+M as its default
 // v0.2.94: Mark
 // v0.2.73: Find in Files
 // v0.2.72: The list of search results
@@ -33,7 +34,7 @@ const MenuDefinition &searchMenu()
         {0, QT_TRANSLATE_NOOP("Menu", "&Go to..."), "Ctrl+G", Command::GoTo},
         {0, QT_TRANSLATE_NOOP("Menu", "Go to &Matching Brace"), "Ctrl+B", Command::GoToMatchingBrace},
         {0, QT_TRANSLATE_NOOP("Menu", "Select All In-betw&een {} [] or ()"), "Ctrl+Alt+B", Command::SelectBetweenBraces},
-        {0, QT_TRANSLATE_NOOP("Menu", "Mar&k..."), "Ctrl+M", Command::Mark},
+        {0, QT_TRANSLATE_NOOP("Menu", "Mar&k..."), "Ctrl+M, Ctrl+M", Command::Mark},
         {0, menuSeparator},
         {0, QT_TRANSLATE_NOOP("Menu", "Change History")},
         {1, QT_TRANSLATE_NOOP("Menu", "Go to Next Change"), "", Command::NextChange},
