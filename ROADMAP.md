@@ -24,7 +24,7 @@ The rows stand in the order of building; a number only names a step.
 | 24 | Improvements: lit brackets, Keyboard Shortcuts as a window of its own, export and import of everything, and the Theme Editor with a sample of every part and a tick box for every color | Done (0.2.101) |
 | 25 | Shortcuts: a search field that is always ready, two keys in a row, and the shortcuts of VS Code | Done (0.2.104) |
 | 16 | Macros: recording, playing back and saving | Done (0.2.108) |
-| 20 | The system tray icon and sounds, with their settings | Not started |
+| 20 | The system tray icon and sounds, with their settings | Done |
 | 22 | Other window fonts, UI color themes, and more than one Chrono Text at the same time | Not started |
 | 26 | Themes of our own, Chrono Dark and Chrono Light, with standard colors that all languages follow. All color themes that come with the program are made new, from a list of their basic colors. Import of themes of another editor, as it exports them. Each theme file says whether it is light or dark, and the choice of the light or dark theme lists only that kind | Not started |
 | 27 | Three sets of shortcuts to choose from: those of the reference program, those of VS Code, and a set of our own in which the easiest keys go to what is used most | Not started |

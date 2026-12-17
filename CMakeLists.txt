@@ -1,10 +1,11 @@
 cmake_minimum_required(VERSION 3.16)
-project(chrono-text VERSION 0.2.125 LANGUAGES CXX)
+project(chrono-text VERSION 0.3.126 LANGUAGES CXX)
 
 # --- Version ------------------------------------------------------------
-# CMakeLists.txt 0.2.125
+# CMakeLists.txt 0.3.126
 
 # --- Version history ----------------------------------------------------
+# v0.3.126: More than one instance; test_more_instances
 # v0.2.125: The system tray and the sounds; test_system_tray
 # v0.2.124: The version
 # v0.2.123: The version
@@ -161,6 +162,7 @@ add_library(chrono_text_core STATIC
     src/language_switch.cpp
     src/license_file.cpp
     src/single_instance.cpp
+    src/instance_start.cpp
     src/toolbar_icon.cpp
     src/window_place.cpp
     src/system_tray.cpp
@@ -1029,6 +1031,12 @@ target_compile_options(test_system_tray PRIVATE -Wall -Wextra -Wpedantic)
 target_link_libraries(test_system_tray PRIVATE chrono_text_core Qt6::Test)
 add_test(NAME test_system_tray COMMAND test_system_tray)
 set_tests_properties(test_system_tray PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_QPA_PLATFORM=offscreen:size=1920x1080;DBUS_SESSION_BUS_ADDRESS=unix:path=/nonexistent")
+
+add_executable(test_more_instances tests/test_more_instances.cpp)
+target_compile_options(test_more_instances PRIVATE -Wall -Wextra -Wpedantic)
+target_link_libraries(test_more_instances PRIVATE chrono_text_core Qt6::Test)
+add_test(NAME test_more_instances COMMAND test_more_instances)
+set_tests_properties(test_more_instances PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_QPA_PLATFORM=offscreen:size=1920x1080;DBUS_SESSION_BUS_ADDRESS=unix:path=/nonexistent")
 
 add_executable(test_settings_of_files tests/test_settings_of_files.cpp)
 target_compile_options(test_settings_of_files PRIVATE -Wall -Wextra -Wpedantic)

@@ -21,6 +21,7 @@
 #include "documents/questions.h"
 #include "settings/settings_folder.h"
 
+#include <QButtonGroup>
 #include <QDesktopServices>
 #include <QDir>
 #include <QLineEdit>
@@ -31,9 +32,10 @@
 #include <QVBoxLayout>
 
 // --- Version ------------------------------------------------------------
-// startup_page.cpp 0.2.98
+// startup_page.cpp 0.3.126
 
 // --- Version history ----------------------------------------------------
+// v0.3.126: More than one instance
 // v0.2.98: The fields for folders take the room in their row
 // v0.2.93: The folder of the settings
 // v0.1.57: The folder of the copies; the grey settings folder
@@ -63,11 +65,18 @@ StartupPage::StartupPage(FileCommands &files, QSettings &settings, const QString
     m_browse = buttonBehind(m_settingsFolder, QT_TRANSLATE_NOOP("Settings", "Browse..."));
     m_savedFolder = settings_folder::chosen();
     showSettingsFolder(m_savedFolder);
+    QVBoxLayout *instances = group(QT_TRANSLATE_NOOP("Settings", "More than one instance"));
+    m_instances = choice(instances, {QT_TRANSLATE_NOOP("Settings", "One instance"), QT_TRANSLATE_NOOP("Settings", "Always a new instance"),
+                                     QT_TRANSLATE_NOOP("Settings", "Open a session in a new instance (and save the session automatically on exit)")}, 0);
 
     showInUse();
     for (QCheckBox *box : {m_reopen, m_restore, m_unreachable, m_newFile})
         connect(box, &QCheckBox::toggled, this, &StartupPage::take);
     connect(m_seconds, &QSpinBox::valueChanged, this, &StartupPage::take);
+    connect(m_instances, &QButtonGroup::idToggled, this, [this](int, bool isOn) {
+        if (isOn)
+            take();
+    });
     const auto showWanted = [this] {
         showUsable();
         emit changed();
@@ -173,6 +182,7 @@ void StartupPage::show(const FileSettings &files)
     m_seconds->setValue(files.backupSeconds);
     m_unreachable->setChecked(files.showsUnreachable);
     m_newFile->setChecked(files.opensNewFile);
+    m_instances->button(static_cast<int>(files.instances))->setChecked(true);
 }
 
 void StartupPage::read(FileSettings &files) const
@@ -182,6 +192,7 @@ void StartupPage::read(FileSettings &files) const
     files.backupSeconds = m_seconds->value();
     files.showsUnreachable = m_unreachable->isChecked();
     files.opensNewFile = m_newFile->isChecked();
+    files.instances = static_cast<FileSettings::Instances>(m_instances->checkedId());
 }
 
 void StartupPage::showUsable()

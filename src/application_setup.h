@@ -8,9 +8,10 @@
 #include <optional>
 
 // --- Version ------------------------------------------------------------
-// application_setup.h 0.2.125
+// application_setup.h 0.3.126
 
 // --- Version history ----------------------------------------------------
+// v0.3.126: multiInstanceAsked: -multiInst
 // v0.2.125: trayAsked: -systemtray
 // v0.2.93: What to say about the folder of the settings
 // v0.0.12: filesAsked: the files given at start
@@ -33,6 +34,9 @@ std::optional<chrono_text::Theme> themeAsked(const QStringList &arguments);
 
 // Whether -systemtray was given: the program starts in the system tray.
 bool trayAsked(const QStringList &arguments);
+
+// Whether -multiInst was given: this start has a window of its own, whatever the settings say.
+bool multiInstanceAsked(const QStringList &arguments);
 
 // The files and folders given at start, as full paths: every argument after the program's name that is not an option
 // (an option starts with "-").

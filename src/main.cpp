@@ -9,6 +9,8 @@
 #include "settings/theme.h"
 #include "settings/appearance.h"
 #include "settings/settings_folder.h"
+#include "documents/file_settings.h"
+#include "instance_start.h"
 #include "single_instance.h"
 #include "system_tray.h"
 #include "window_place.h"
@@ -21,9 +23,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// main.cpp 0.2.125
+// main.cpp 0.3.126
 
 // --- Version history ----------------------------------------------------
+// v0.3.126: More than one instance: the setting, -multiInst, and a session in a window of its own
 // v0.2.125: -systemtray starts in the system tray; Close Tray Icon can end the program
 // v0.2.93: The folder of the settings can be another one
 // v0.0.29: The Settings window, and the restart after a factory reset
@@ -45,12 +48,20 @@ static int run(int argc, char *argv[])
     int qtArgumentCount = static_cast<int>(qtArguments.size()) - 1;
     QApplication application(qtArgumentCount, qtArguments.data());
     setUpApplication();
-    // Runs once per person: a second start brings the first to the front and ends (application-requirements.md,
-    // section 17).
+    // Once per person: a later start brings the first to the front and ends (application-requirements.md, section 17), unless
+    // Settings › Files › Startup › More than one instance or -multiInst give it a window of its own.
     const QByteArray activationToken = qgetenv("XDG_ACTIVATION_TOKEN");
+    const chrono_text::InstanceStart start = chrono_text::instanceStart(
+        chrono_text::keptFileSettings(chrono_text::settings_folder::settingsAtStart().get()), filesAsked(arguments), multiInstanceAsked(arguments));
     chrono_text::SingleInstance single;
-    if (!single.becomeTheOnlyOne(activationToken, filesAsked(arguments)))
-        return 0;
+    bool isFirst = false;  // only the first window keeps the tabs between starts: a later one never replaces them
+    if (!start.hasOwnWindow) {
+        if (!single.becomeTheOnlyOne(activationToken, filesAsked(arguments)))
+            return 0;
+        isFirst = true;
+    } else if (start.session.isEmpty()) {
+        isFirst = single.runAlongside();
+    }  // the window of a session never listens: the files of later starts go elsewhere
     const chrono_text::settings_folder::Problem problem = chrono_text::settings_folder::begin();
     const std::unique_ptr<QSettings> settingsInUse = chrono_text::settings_folder::settings();
     QSettings &settings = *settingsInUse;
@@ -60,8 +71,11 @@ static int run(int argc, char *argv[])
     showLanguage(appearance.language());
 
     // The open tabs and their unsaved changes between starts (decision 12).
-    MainWindow window(&settings, QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation)
-                                     + QStringLiteral("/chrono-text/backup"));
+    const QString backupFolder = QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation) + QStringLiteral("/chrono-text/backup");
+    MainWindow window(&settings, isFirst ? backupFolder : QString());
+    window.showBackupFolder(backupFolder);
+    if (!start.session.isEmpty())
+        window.saveSessionAtClose(start.session);
     QObject::connect(&single, &chrono_text::SingleInstance::openRequested, &window,
                      [&window](const QStringList &files) { window.fileCommands()->openPaths(files); });
     QObject::connect(&single, &chrono_text::SingleInstance::showRequested, &window, &MainWindow::comeToFront);

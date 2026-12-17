@@ -101,9 +101,10 @@
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// main_window.cpp 0.2.125
+// main_window.cpp 0.3.126
 
 // --- Version history ----------------------------------------------------
+// v0.3.126: The window of a session of its own saves its tabs in the session file when it closes
 // v0.2.125: The system tray: minimizing and closing to it, and Exit that always ends the program; the beep when there is no next or previous change, and the sounds muted at the start
 // v0.2.121: The level of text area scaling comes back at the start and is kept at once
 // v0.2.116: Whether the lists of fonts show only monospaced ones
@@ -625,6 +626,8 @@ void MainWindow::closeEvent(QCloseEvent *event)
         return;
     }
     const chrono_text::FileSettings &settings = m_files->settings();
+    // The tabs before the questions close them; a new tab has no place in a session.
+    const QByteArray sessionAtClose = m_sessionAtClose.isEmpty() ? QByteArray() : m_sessions->bytesNow();
     // Written in any case, so that the texts come back when the computer stops while a question is open.
     const bool isStored = m_session != nullptr && m_session->storeNow();
     const bool isAnswered = m_hasAnsweredLogOut && m_isQuitting;
@@ -647,6 +650,9 @@ void MainWindow::closeEvent(QCloseEvent *event)
         for (chrono_text::DockPanel *panel : reopeningPanels())
             panel->keepOpen(m_modes->isOpen(panel), m_modes->isInFront(panel));
         m_tray->removeIcon();  // the program ends with its window
+        // A session that could not be read at the start is never written over: the user may still save what was in it.
+        if (!m_sessionAtClose.isEmpty() && m_sessions->hasLoaded(m_sessionAtClose))
+            m_sessions->writeAtClose(m_sessionAtClose, sessionAtClose);
     }
 }
 

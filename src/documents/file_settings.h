@@ -24,9 +24,10 @@
 class QSettings;
 
 // --- Version ------------------------------------------------------------
-// file_settings.h 0.2.92
+// file_settings.h 0.3.126
 
 // --- Version history ----------------------------------------------------
+// v0.3.126: More than one instance
 // v0.2.92: Backup, large files and dropped folders
 // v0.2.90: The extension of session files
 // v0.2.85: Links to folders in Folder as Workspace
@@ -41,6 +42,9 @@ struct FileSettings {
     enum class Watch { CurrentFile, AllFiles, None };
     enum class LineEnding { Windows, Unix, Macintosh };
     enum class RecentShown { FileName, FullPath, Shortened };
+    // One: a later start hands its files to the window that runs. AlwaysNew: every start has a window of its own. SessionInNew: a session file
+    // opens in a window of its own, which saves it when it closes.
+    enum class Instances { One, AlwaysNew, SessionInNew };
     static constexpr int leastSeconds = 1;
     static constexpr int mostSeconds = 300;
     static constexpr int mostRecentFiles = 30;
@@ -53,6 +57,7 @@ struct FileSettings {
     int backupSeconds = 7;
     bool showsUnreachable = false;
     bool opensNewFile = false;
+    Instances instances = Instances::One;
     // Opening and saving
     StartFolder startFolder = StartFolder::OfCurrentFile;
     QString folder;

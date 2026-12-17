@@ -19,15 +19,17 @@
 
 #include "sessions/code_pages.h"
 
+#include <QFileInfo>
 #include <QXmlStreamReader>
 #include <QXmlStreamWriter>
 
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// session_file.cpp 0.2.90
+// session_file.cpp 0.3.126
 
 // --- Version history ----------------------------------------------------
+// v0.3.126: sessionExtensionOf and isSessionPath, for a start that has no window yet
 // v0.2.90: Initial release
 
 namespace chrono_text {
@@ -222,6 +224,20 @@ std::optional<SessionFile> readSession(const QByteArray &bytes)
         }
     }
     return xml.hasError() ? std::nullopt : session;
+}
+
+QString sessionExtensionOf(const QString &written)
+{
+    QString extension = written.trimmed();
+    while (extension.startsWith(QLatin1Char('*')) || extension.startsWith(QLatin1Char('.')))
+        extension.remove(0, 1);
+    return extension;
+}
+
+bool isSessionPath(const QString &path, const QString &written)
+{
+    const QString wanted = sessionExtensionOf(written);
+    return !wanted.isEmpty() && path.endsWith(QLatin1Char('.') + wanted, Qt::CaseInsensitive) && QFileInfo(path).isFile();
 }
 
 } // namespace chrono_text

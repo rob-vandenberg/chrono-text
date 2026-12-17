@@ -30,9 +30,10 @@
 
 
 // --- Version ------------------------------------------------------------
-// settings_folder.cpp 0.2.123
+// settings_folder.cpp 0.3.126
 
 // --- Version history ----------------------------------------------------
+// v0.3.126: settingsAtStart: what a later start reads before it hands over
 // v0.2.123: The new default themes, Chrono Light and Chrono Dark
 // v0.2.93: Initial release
 
@@ -214,6 +215,14 @@ Problem begin()
 std::unique_ptr<QSettings> settings()
 {
     return std::make_unique<QSettings>(fileIn(folder()), QSettings::NativeFormat);
+}
+
+std::unique_ptr<QSettings> settingsAtStart()
+{
+    const Choice choice = keptChoice();
+    // A new folder that takes a copy gets the settings of the one before.
+    const QString wanted = choice.isNew && choice.takesCopy ? choice.before : choice.folder;
+    return std::make_unique<QSettings>(fileIn(isReachable(wanted) ? pathOf(wanted) : home()), QSettings::NativeFormat);
 }
 
 bool isAway()

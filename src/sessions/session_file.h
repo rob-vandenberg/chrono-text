@@ -29,9 +29,10 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// session_file.h 0.2.90
+// session_file.h 0.3.126
 
 // --- Version history ----------------------------------------------------
+// v0.3.126: sessionExtensionOf and isSessionPath, for a start that has no window yet
 // v0.2.90: Initial release
 
 namespace chrono_text {
@@ -70,5 +71,10 @@ QByteArray sessionBytes(const SessionFile &session);
 
 // None when the bytes are no session, or a damaged one. What is not known in it is left out.
 std::optional<SessionFile> readSession(const QByteArray &bytes);
+
+// The extension of session files in Settings › Files › Opening and saving, however it was typed ("ses", ".ses" or "*.ses"), without its dot.
+QString sessionExtensionOf(const QString &written);
+// Whether a file is a session by its name: it has that extension and is there.
+bool isSessionPath(const QString &path, const QString &written);
 
 } // namespace chrono_text

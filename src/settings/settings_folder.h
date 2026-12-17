@@ -23,9 +23,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// settings_folder.h 0.2.93
+// settings_folder.h 0.3.126
 
 // --- Version history ----------------------------------------------------
+// v0.3.126: settingsAtStart: what a later start reads before it hands over
 // v0.2.93: Initial release
 
 namespace chrono_text {
@@ -61,6 +62,9 @@ struct Problem {
 Problem begin();
 // The settings in use.
 std::unique_ptr<QSettings> settings();
+// The settings begin() would take, to read only, without moving or copying anything: what a start must know before it hands its files to a
+// window that runs.
+std::unique_ptr<QSettings> settingsAtStart();
 // Whether the folder can't be reached in this run.
 bool isAway();
 // Forgets what begin() chose; for the tests.

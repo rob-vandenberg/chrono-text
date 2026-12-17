@@ -66,9 +66,10 @@ class SystemTray;
 }
 
 // --- Version ------------------------------------------------------------
-// main_window.h 0.2.125
+// main_window.h 0.3.126
 
 // --- Version history ----------------------------------------------------
+// v0.3.126: A window of its own: the folder of the copies it shows, and the session it saves when it closes
 // v0.2.125: The system tray, exit() and keepMuted()
 // v0.2.108: Asks for the window Edit Macros
 // v0.2.106: The menu Macro
@@ -185,6 +186,10 @@ public:
     void useOwnExtensions();
     // Where the open tabs and their unsaved changes are kept; empty when they are not.
     const QString &backupFolder() const { return m_backupFolder; }
+    // A later window keeps no tabs between starts, but shows where the first one keeps them (Settings › Files › Startup).
+    void showBackupFolder(const QString &folder) { m_backupFolder = folder; }
+    // The window of a session of its own: it saves its tabs in this session file when it closes.
+    void saveSessionAtClose(const QString &path) { m_sessionAtClose = path; }
     // The desktop logs out: false when the user wants to stay.
     bool askBeforeLogOut();
     // Whether the title names the file without its folder. Kept only by keepTitle().
@@ -252,6 +257,7 @@ private:
 
     QSettings *m_settings;
     QString m_backupFolder;
+    QString m_sessionAtClose;
     chrono_text::DocumentTabs *m_tabs;
     chrono_text::FileCommands *m_files;
     chrono_text::RecentFiles *m_recent;

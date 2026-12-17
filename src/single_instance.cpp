@@ -25,9 +25,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// single_instance.cpp 0.0.12
+// single_instance.cpp 0.3.126
 
 // --- Version history ----------------------------------------------------
+// v0.3.126: runAlongside: a window of its own, next to one that runs
 // v0.0.12: A later start hands over the files it was given, one line each, before "show"
 // v0.0.7: Copied from Chrono IP Scanner 0.0.2
 
@@ -80,6 +81,28 @@ QString SingleInstance::defaultName()
            + QString::fromLatin1(QCryptographicHash::hash(home, QCryptographicHash::Sha256).toHex().left(16));
 }
 
+bool SingleInstance::runAlongside()
+{
+    QLocalSocket other;
+    other.connectToServer(m_name);
+    if (other.waitForConnected(waitMilliseconds)) {
+        // Hanging up without a word: the running one opens nothing and stays where it is.
+        other.disconnectFromServer();
+        return false;
+    }
+    listen();
+    return true;
+}
+
+void SingleInstance::listen()
+{
+    // Nobody answered: a name left behind by one that crashed is cleared, so it never blocks a start.
+    QLocalServer::removeServer(m_name);
+    m_server->setSocketOptions(QLocalServer::UserAccessOption);
+    // If listening fails all the same, this start still goes on: a second window is better than none.
+    m_server->listen(m_name);
+}
+
 bool SingleInstance::becomeTheOnlyOne(const QByteArray& activationToken, const QStringList& files)
 {
     QLocalSocket other;
@@ -95,11 +118,7 @@ bool SingleInstance::becomeTheOnlyOne(const QByteArray& activationToken, const Q
         }
         return false;
     }
-    // Nobody answered: a name left behind by one that crashed is cleared, so it never blocks a start.
-    QLocalServer::removeServer(m_name);
-    m_server->setSocketOptions(QLocalServer::UserAccessOption);
-    // If listening fails all the same, this start still goes on: a second window is better than none.
-    m_server->listen(m_name);
+    listen();
     return true;
 }
 

@@ -16,9 +16,10 @@
 #include <QTranslator>
 
 // --- Version ------------------------------------------------------------
-// application_setup.cpp 0.2.125
+// application_setup.cpp 0.3.126
 
 // --- Version history ----------------------------------------------------
+// v0.3.126: multiInstanceAsked: -multiInst
 // v0.2.125: trayAsked: -systemtray
 // v0.2.116: The fonts Source Code Pro and Roboto Mono
 // v0.2.114: The fonts Cascadia Code and Cascadia Mono
@@ -128,6 +129,11 @@ std::optional<chrono_text::Theme> themeAsked(const QStringList &arguments)
 bool trayAsked(const QStringList &arguments)
 {
     return arguments.mid(1).contains(QStringLiteral("-systemtray"));
+}
+
+bool multiInstanceAsked(const QStringList &arguments)
+{
+    return arguments.mid(1).contains(QStringLiteral("-multiInst"));
 }
 
 QStringList filesAsked(const QStringList &arguments)

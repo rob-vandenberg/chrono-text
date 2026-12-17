@@ -21,7 +21,9 @@
 #include "sessions/session_dialogs.h"
 #include "sessions/session_file.h"
 
+#include <QDir>
 #include <QObject>
+#include <QSet>
 #include <QStringList>
 
 #include <map>
@@ -31,9 +33,10 @@ class QAction;
 class QWidget;
 
 // --- Version ------------------------------------------------------------
-// session_commands.h 0.2.90
+// session_commands.h 0.3.126
 
 // --- Version history ----------------------------------------------------
+// v0.3.126: The session of now, and writing it when the window closes
 // v0.2.90: Initial release
 
 namespace chrono_text {
@@ -67,6 +70,12 @@ public:
     bool isSession(const QString &path) const;
     // Adds the files of a session to the tabs.
     void load(const QString &path);
+    // The tabs of now, with the folders of Folder as Workspace when it has any, as the bytes of a session file.
+    QByteArray bytesNow() const;
+    // Whether this session file was read without fault since the window opened: only then may its window write over it at close.
+    bool hasLoaded(const QString &path) const { return m_loaded.contains(QDir::cleanPath(path)); }
+    // Writes them to the session of a window of its own, when it closes; tells the user when they can't be written.
+    void writeAtClose(const QString &path, const QByteArray &bytes) const;
 
 private:
     void showUsable();
@@ -84,6 +93,7 @@ private:
     Parts m_parts;
     std::map<Command, QAction *> m_actions;
     SessionDialogs m_dialogs;
+    QSet<QString> m_loaded;  // the session files that were read without fault
 };
 
 } // namespace chrono_text

@@ -26,9 +26,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// file_settings.cpp 0.2.92
+// file_settings.cpp 0.3.126
 
 // --- Version history ----------------------------------------------------
+// v0.3.126: More than one instance
 // v0.2.92: Backup, large files and dropped folders
 // v0.2.90: The extension of session files
 // v0.2.85: Links to folders in Folder as Workspace
@@ -54,6 +55,7 @@ void forEach(Settings &files, One one)
     one("backup-seconds", files.backupSeconds, Files::leastSeconds, Files::mostSeconds);
     one("show-unreachable", files.showsUnreachable);
     one("open-new", files.opensNewFile);
+    one("instances", files.instances, 2);
     one("start-place", files.startFolder, 2);
     one("start-in", files.folder);
     one("watch", files.watch, 2);

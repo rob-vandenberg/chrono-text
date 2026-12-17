@@ -40,9 +40,10 @@
 #include <set>
 
 // --- Version ------------------------------------------------------------
-// session_commands.cpp 0.2.92
+// session_commands.cpp 0.3.126
 
 // --- Version history ----------------------------------------------------
+// v0.3.126: The session of now, and writing it when the window closes; the extension through session_file
 // v0.2.92: Large files
 // v0.2.90: Initial release
 
@@ -112,17 +113,12 @@ bool SessionCommands::run(Command command)
 
 QString SessionCommands::extension() const
 {
-    // However it was typed: "ses", ".ses" or "*.ses".
-    QString written = m_parts.files->settings().sessionExtension.trimmed();
-    while (written.startsWith(QLatin1Char('*')) || written.startsWith(QLatin1Char('.')))
-        written.remove(0, 1);
-    return written;
+    return sessionExtensionOf(m_parts.files->settings().sessionExtension);
 }
 
 bool SessionCommands::isSession(const QString &path) const
 {
-    const QString wanted = extension();
-    return !wanted.isEmpty() && path.endsWith(QLatin1Char('.') + wanted, Qt::CaseInsensitive) && QFileInfo(path).isFile();
+    return isSessionPath(path, m_parts.files->settings().sessionExtension);
 }
 
 void SessionCommands::tell(const QString &title, const QString &text, bool isError) const
@@ -182,6 +178,7 @@ void SessionCommands::load(const QString &path)
         tell(title, tr("\"%1\" isn't a session file, or it is damaged.").arg(path), true);
         return;
     }
+    m_loaded.insert(QDir::cleanPath(path));
     DocumentTabs *tabs = m_parts.tabs;
     Document *blank = tabs->count() == 1 && tabs->current()->isEmptyUnchangedNew() ? tabs->current() : nullptr;
     QStringList missing;
@@ -309,6 +306,27 @@ void SessionCommands::save()
         return;
     case WriteResult::Failed:
         tell(title, tr("\"%1\" can't be written: the session is not saved.").arg(choice.path), true);
+        return;
+    }
+}
+
+QByteArray SessionCommands::bytesNow() const
+{
+    QStringList left;  // new tabs: a session has files only
+    return sessionBytes(sessionNow(!m_parts.workspace->tree()->roots().isEmpty(), left));
+}
+
+void SessionCommands::writeAtClose(const QString &path, const QByteArray &bytes) const
+{
+    const QString title = tr("Save Session");
+    switch (writeWholeFile(path, bytes)) {
+    case WriteResult::Written:
+        return;
+    case WriteResult::DiskFull:
+        tell(title, tr("The disk is full: the session is not saved."), true);
+        return;
+    case WriteResult::Failed:
+        tell(title, tr("\"%1\" can't be written: the session is not saved.").arg(path), true);
         return;
     }
 }

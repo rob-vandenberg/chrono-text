@@ -64,7 +64,8 @@ The detailed features are worked out with the owner in brainstorms, and added he
    maximized again when it was closed maximized. The first time it opens at 1000 x 700 at 100%, centred on the
    desktop. Its content is never smaller than 320 x 180 at 100%. Every window that remembers its place opens exactly
    there, however often it is closed and opened.
-4. Only one Chrono Text runs per person: a second start brings the running window to the front and ends.
+4. By default only one Chrono Text runs per person: a second start brings the running window to the front and ends. Settings › Files ›
+   Startup › More than one instance and `-multiInst` can give a start a window of its own ("More than one instance" below).
 
 ### Languages
 
@@ -202,7 +203,7 @@ to 4), and the owner's decisions.
    reload keeps the lines in view and the caret with its selection at their line and place in it, as far as the new text
    has them, unless Settings says to go to the last line.
 9. Files and folders given at start open as Open opens them (decision 20); a second start hands them to the running
-   window, which opens them and comes to the front. Arguments that start with "-" are options, not files.
+   window, which opens them and comes to the front, unless that start has a window of its own ("More than one instance" below). Arguments that start with "-" are options, not files.
 10. Encodings (02a section 10; decisions 13 and 15). The text is held as Unicode; the encoding says how the file's
     bytes are read and written. On opening: a BOM decides (UTF-8-BOM, UTF-16 BE BOM, UTF-16 LE BOM); then an XML
     or HTML declaration; plain ASCII, an empty file and valid UTF-8 are UTF-8; then the character set the library
@@ -1288,3 +1289,21 @@ it. Commands are named by their Scintilla names.
    File › Restore Recent Closed File, which works while the recent files list is not empty. While Move Up and Move
    Down are not built, their keys do nothing.
 7. The user can change these keys (Settings › Keyboard Shortcuts...), except Esc; the table is the default.
+
+### More than one instance (Settings › Files › Startup)
+
+1. The group "More than one instance" has three choices: One instance (the default), Always a new instance, and Open a session in a new
+   instance (and save the session automatically on exit).
+2. One instance: a later start hands its files to the running window, which comes to the front, and ends.
+3. Always a new instance: every start opens a window of its own.
+4. Open a session in a new instance: a start whose files include a session file (by the extension of session files in Settings › Files ›
+   Opening and saving) opens a window of its own with that session. When that window closes, it saves its tabs in that session file, with the
+   folders of Folder as Workspace when it has any; a new tab without a file has no place in it. When the closing is cancelled, nothing is
+   saved. When the file can't be written, one sentence says so. A start without a session file goes as with One instance. The window of a
+   session never takes the files of a later start.
+5. `-multiInst` gives that one start a window of its own, whatever the setting.
+6. Only the first window, started when no other one ran, keeps the open tabs and their unsaved changes between starts and offers Restore
+   Previous Session; a later window never replaces what the first one keeps, and asks about its own unsaved text when it closes.
+7. All windows share the settings file, the recent files and the session of last time; the last one to save a setting wins. A setting
+   changed in one window counts for the windows opened afterwards; windows that are open keep theirs. Two windows writing at the same
+   time never damage the settings file.
