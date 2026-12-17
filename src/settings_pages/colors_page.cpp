@@ -23,7 +23,6 @@
 #include "settings/scaled_sizes.h"
 #include "settings_pages/font_family_list.h"
 #include "settings_pages/font_size_list.h"
-#include "settings_pages/scaling_slider.h"
 
 #include <QCheckBox>
 #include <QComboBox>
@@ -36,9 +35,10 @@
 #include <QVBoxLayout>
 
 // --- Version ------------------------------------------------------------
-// colors_page.cpp 0.2.121
+// colors_page.cpp 0.2.122
 
 // --- Version history ----------------------------------------------------
+// v0.2.122: Text area scaling has the slider of User-interface scaling
 // v0.2.121: The group Text area scaling, under the font group
 // v0.2.116: The font group works at once; the list of fonts is a FontFamilyList, with Only monospaced
 // v0.2.115: Font family, Font size, Line height and whether themes may override them
@@ -186,13 +186,17 @@ void ColorsPage::addFontGroup()
 
 void ColorsPage::addScalingGroup()
 {
-    m_scaling = new ScalingSlider;
+    m_scaling = new CScaleSlider(text_scaling::least, text_scaling::most, 1, [](int level) {
+        const QString number = level > 0 ? QStringLiteral("+%1").arg(level) : level < 0 ? QStringLiteral("\u2212%1").arg(-level) : QStringLiteral("0");
+        return QCoreApplication::translate("Settings", "%1 points").arg(number);
+    });
+    m_scaling->slider()->setLargerTick(0);
     guardFromWheel(m_scaling->slider());
     group(QT_TRANSLATE_NOOP("Settings", "Text area scaling"))->addWidget(m_scaling);
     TextScaling &scaling = m_styler.scaling();
     m_savedLevel = scaling.level();
-    m_scaling->setLevel(m_savedLevel);
-    connect(m_scaling, &ScalingSlider::valueChanged, this, [this](int level) {
+    showOnSlider(m_savedLevel);
+    connect(m_scaling->slider(), &QSlider::valueChanged, this, [this](int level) {
         m_isSliding = true;
         m_styler.scaling().setLevel(level);
         m_isSliding = false;
@@ -202,7 +206,7 @@ void ColorsPage::addScalingGroup()
     connect(&scaling, &TextScaling::levelChanged, this, [this](int level) {
         if (m_isSliding)
             return;
-        m_scaling->setLevel(level);
+        showOnSlider(level);
         m_savedLevel = level;
         emit changed();
     });
@@ -210,10 +214,17 @@ void ColorsPage::addScalingGroup()
 
 void ColorsPage::showLevel(int level)
 {
-    m_scaling->setLevel(level);
+    showOnSlider(level);
     m_isSliding = true;
     m_styler.scaling().setLevel(level);
     m_isSliding = false;
+}
+
+void ColorsPage::showOnSlider(int level)
+{
+    const QSignalBlocker quiet(m_scaling->slider());
+    m_scaling->slider()->setValue(level);
+    m_scaling->showValue();
 }
 
 void ColorsPage::takeFont()
@@ -237,7 +248,7 @@ void ColorsPage::showFont(const TextFont &font)
 
 bool ColorsPage::hasChanges() const
 {
-    return m_shown != m_savedFont || m_scaling->value() != m_savedLevel || m_styler.modeThemes() != m_saved || (m_selectionBefore && m_styler.look().hasOwnSelectionColor != *m_selectionBefore);
+    return m_shown != m_savedFont || m_scaling->slider()->value() != m_savedLevel || m_styler.modeThemes() != m_saved || (m_selectionBefore && m_styler.look().hasOwnSelectionColor != *m_selectionBefore);
 }
 
 void ColorsPage::save()
@@ -250,7 +261,7 @@ void ColorsPage::save()
     m_selectionBefore.reset();
     m_savedFont = m_shown;
     text_font::keep(m_settings, m_shown);
-    m_savedLevel = m_scaling->value();
+    m_savedLevel = m_scaling->slider()->value();
     text_scaling::keep(m_settings, m_savedLevel);
 }
 
@@ -271,7 +282,7 @@ void ColorsPage::write(QSettings &settings) const
     keepSelectionColor(settings, m_styler.look());
     text_font::keep(settings, m_shown);
     text_font::keepOnlyMonospaced(settings, m_onlyMonospaced->isChecked());
-    text_scaling::keep(settings, m_scaling->value());
+    text_scaling::keep(settings, m_scaling->slider()->value());
 }
 
 QString ColorsPage::importNote() const

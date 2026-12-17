@@ -18,7 +18,7 @@
 #include "shared/sections_window/pages/c_general_section.h"
 
 #include "c_message_box.h"
-#include "shared/sections_window/c_page_search.h"
+#include "shared/sections_window/c_scale_slider.h"
 #include "shared/sections_window/c_window_look.h"
 
 #include <QButtonGroup>
@@ -36,9 +36,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// c_general_section.cpp 0.2.97
+// c_general_section.cpp 0.2.122
 
 // --- Version history ----------------------------------------------------
+// v0.2.122: The slider of User-interface scaling is a CScaleSlider, shared with Text area scaling
 // v0.2.97: A program can have its own window for Export First...
 // v0.1.66: Export First before the factory reset
 // v0.1.59: User-interface theme and User-interface scaling
@@ -55,7 +56,6 @@ constexpr int smallestScale = 50;
 constexpr int largestScale = 200;
 constexpr int standardScale = 100;
 constexpr int betweenTicks = 25;
-constexpr int sliderToPercentage = 12;
 constexpr int languagesShown = 20;
 
 QString percentage(int percent)
@@ -63,39 +63,6 @@ QString percentage(int percent)
     return QStringLiteral("%1%").arg(percent);
 }
 
-// Always as wide as the widest percentage in its own font, so the slider keeps its length.
-class PercentageLabel : public QLabel
-{
-public:
-    QSize minimumSizeHint() const override { return sizeHint(); }
-    QSize sizeHint() const override
-    {
-        return {fontMetrics().horizontalAdvance(percentage(largestScale)), QLabel::sizeHint().height()};
-    }
-};
-
-
-// Only the arrow keys move it; PgUp and PgDn are left to the window, for its sections.
-class ArrowSlider : public QSlider
-{
-public:
-    using QSlider::QSlider;
-
-protected:
-    void keyPressEvent(QKeyEvent *event) override
-    {
-        switch (event->key()) {
-        case Qt::Key_Left:
-        case Qt::Key_Right:
-        case Qt::Key_Up:
-        case Qt::Key_Down:
-            QSlider::keyPressEvent(event);
-            return;
-        default:
-            event->ignore();
-        }
-    }
-};
 } // namespace
 
 CGeneralSection::CGeneralSection(CGeneralProgram &program, QWidget *parent)
@@ -104,8 +71,9 @@ CGeneralSection::CGeneralSection(CGeneralProgram &program, QWidget *parent)
     , m_saved(inUse())
     , m_language(new QComboBox)
     , m_theme(new QButtonGroup(this))
-    , m_scale(new ArrowSlider(Qt::Horizontal))
-    , m_percentage(new PercentageLabel)
+    , m_scaleRow(new CScaleSlider(smallestScale / step, largestScale / step, betweenTicks / step, [](int value) { return percentage(value * step); }))
+    , m_scale(m_scaleRow->slider())
+    , m_percentage(m_scaleRow->valueLabel())
     , m_reset(new QPushButton)
 {
     m_language->setSizeAdjustPolicy(QComboBox::AdjustToContents);
@@ -119,18 +87,9 @@ CGeneralSection::CGeneralSection(CGeneralProgram &program, QWidget *parent)
         addChoice(themes, button);
     }
 
-    m_scale->setRange(smallestScale / step, largestScale / step);
-    m_scale->setSingleStep(1);
-    m_scale->setPageStep(betweenTicks / step);
-    m_scale->setTickInterval(betweenTicks / step);
-    m_scale->setTickPosition(QSlider::TicksAbove);
     // Nothing is scaled while the slider is dragged: the value changes when it is released.
     m_scale->setTracking(false);
-    auto *scaling = new QHBoxLayout;
-    scaling->addWidget(m_scale, 1);
-    scaling->addWidget(m_percentage);
-    CPageSearch::leaveOut(m_percentage);
-    addGroup(QString())->addLayout(scaling);
+    addGroup(QString())->addWidget(m_scaleRow);
 
     m_reset->setAutoDefault(false);
     addGroup(QString())->addWidget(m_reset, 0, Qt::AlignLeft);
@@ -144,7 +103,6 @@ CGeneralSection::CGeneralSection(CGeneralProgram &program, QWidget *parent)
         m_program.setTheme(static_cast<CGeneralProgram::Theme>(id));
         emit changed();
     });
-    connect(m_scale, &QSlider::sliderMoved, this, [this](int value) { m_percentage->setText(percentage(value * step)); });
     connect(m_scale, &QSlider::valueChanged, this, [this](int value) {
         Values values = inUse();
         values.scale = value * step;
@@ -152,8 +110,7 @@ CGeneralSection::CGeneralSection(CGeneralProgram &program, QWidget *parent)
         emit changed();
     });
     connect(m_reset, &QPushButton::clicked, this, &CGeneralSection::askFactoryReset);
-    CWindowLook::whenScaled(this, [this, scaling] {
-        scaling->setSpacing(CWindowLook::scaledSize(sliderToPercentage));
+    CWindowLook::whenScaled(this, [this] {
         // The program changed the scale itself (its own keys, which keep it at once): nothing to save or put back.
         if (!m_scaling)
             m_saved.scale = m_program.scale();
@@ -270,7 +227,7 @@ void CGeneralSection::showValues()
     if (QAbstractButton *button = m_theme->button(static_cast<int>(m_program.theme())); button != nullptr)
         button->setChecked(true);
     m_scale->setValue(m_program.scale() / step);
-    m_percentage->setText(percentage(m_program.scale()));
+    m_scaleRow->showValue();
 }
 
 void CGeneralSection::showTexts()

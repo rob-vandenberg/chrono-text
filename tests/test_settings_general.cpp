@@ -60,9 +60,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_settings_general.cpp 0.2.117
+// test_settings_general.cpp 0.2.122
 
 // --- Version history ----------------------------------------------------
+// v0.2.122: The slider of the scale is a CArrowSlider
 // v0.2.117: Localization stands between Search and Languages
 // v0.2.106: Delete All Settings names the macros
 // v0.2.102: The search field has the focus after PgUp and PgDn
@@ -324,7 +325,7 @@ void TestSettingsGeneral::pageUpAndPageDownChangeTheSectionFromEveryField()
             kinds << field->metaObject()->className();
         }
     }
-    QVERIFY2(kinds.contains("QLineEdit") && kinds.contains("QSlider") && kinds.contains("QComboBox") && kinds.contains("QPushButton"),
+    QVERIFY2(kinds.contains("QLineEdit") && kinds.contains("CArrowSlider") && kinds.contains("QComboBox") && kinds.contains("QPushButton"),
              qPrintable(QStringList(kinds.values()).join(' ')));
 }
 

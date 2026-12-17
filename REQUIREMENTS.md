@@ -405,7 +405,8 @@ to 4), and the owner's decisions.
       changed. A change shows in every tab at once, and Cancel brings back what was there; the zoom works on top of the size. The four are kept
       with the settings, go with Export and Import, and Restore Defaults brings back the first values. Printing
       keeps its own fonts for the Header and Footer; the text on paper follows the screen (the owner, 17 December 2026).
-      Under the font group, the group "Text area scaling": a horizontal slider from −9 to +9 points in steps of 1, minus left and plus right, with a tick mark at every
+      Under the font group, the group "Text area scaling": the same slider as User-interface scaling on the page General, identical in look, length (the
+      width of its group), tick marks above and keys, with its value at the right edge (the owner, 17 December 2026), from −9 to +9 points in steps of 1, minus left and plus right, with a tick mark at every
       stop and a larger one at 0 in the middle, and at its right the value with sign and unit: "+2 points", "0 points", "−3 points". The number is added to the
       font size of every part of the text. It is one level for every tab and both text areas at once, also a new, moved or cloned tab; it is not a font size, so a
       theme's own size never overrules it. View › Zoom › Zoom In and Zoom Out move it one step, up to +9 and down to −9, and Restore Default Zoom sets it to 0,

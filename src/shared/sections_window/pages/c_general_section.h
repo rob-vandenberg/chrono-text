@@ -27,11 +27,13 @@ class QComboBox;
 class QLabel;
 class QPushButton;
 class QSlider;
+class CScaleSlider;
 
 // --- Version ------------------------------------------------------------
-// c_general_section.h 0.2.97
+// c_general_section.h 0.2.122
 
 // --- Version history ----------------------------------------------------
+// v0.2.122: The slider of User-interface scaling is a CScaleSlider
 // v0.2.97: A program can have its own window for Export First...
 // v0.1.66: Import and Export; Export First before the factory reset
 // v0.0.37: stepScale
@@ -123,6 +125,7 @@ private:
     Values m_saved;
     QComboBox *m_language;
     QButtonGroup *m_theme;
+    CScaleSlider *m_scaleRow;
     QSlider *m_scale;
     QLabel *m_percentage;
     QPushButton *m_reset;

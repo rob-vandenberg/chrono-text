@@ -550,6 +550,10 @@ The Theme Editor has a line height for the whole text, from 100 to 200%. The up 
 
 Settings › Text area › Theme has a group for the font of the text area: Font family, Font size, Line height and "Allow themes to override these settings". With the box ticked a theme's own font wins; without it every theme uses the font, size and line height of Settings, and the Theme Editor shows those three gray.
 
+## 0.2.122 (17 December 2026)
+
+Text area scaling has the same slider as User-interface scaling: the slider of Settings › General became the shared class CScaleSlider, with ticks above and the value at the right edge; Text area scaling adds a tick at every stop and a larger one at 0. The slider of 0.2.121 is gone.
+
 ## 0.2.121 (17 December 2026)
 
 Text area scaling: the zoom is one level for every tab and both text areas, a number of points from −9 to +9 added to the size of every part of the text (decision 204). Settings › Text area › Theme has the group "Text area scaling" under the font group: a slider with a tick mark at every stop, a larger one at 0, and the value at its right, as "+2 points". View › Zoom › Zoom In, Zoom Out and Restore Default Zoom, their keys and Ctrl with the mouse wheel move the same level and keep it at once; it comes back at the next start and goes with Export and Import. Synchronize Across Views is gone from View › Zoom: with one level there is nothing left to synchronize. Importing the reference program's main settings file is left for a later version that imports it as a whole.

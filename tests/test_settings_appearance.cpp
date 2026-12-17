@@ -27,7 +27,8 @@
 #include "settings_pages/caret_page.h"
 #include "settings_pages/colors_page.h"
 #include "settings_pages/margins_page.h"
-#include "settings_pages/scaling_slider.h"
+#include "shared/sections_window/c_scale_slider.h"
+#include "shared/sections_window/pages/c_general_section.h"
 #include "shared/sections_window/c_settings_window.h"
 
 #include <ScintillaEditBase.h>
@@ -53,9 +54,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_settings_appearance.cpp 0.2.121
+// test_settings_appearance.cpp 0.2.122
 
 // --- Version history ----------------------------------------------------
+// v0.2.122: Text area scaling has the same slider as User-interface scaling
 // v0.2.121: Text area scaling: one level for every tab, the zoom commands, the next start, Export and Import
 // v0.2.117: Localization stands between Search and Languages
 // v0.2.101: The color of selected text is chosen in the Theme Editor
@@ -79,7 +81,6 @@ using chrono_text::CaretLook;
 using chrono_text::CaretPage;
 using chrono_text::ColorsPage;
 using chrono_text::MarginsPage;
-using chrono_text::ScalingSlider;
 namespace text_scaling = chrono_text::text_scaling;
 namespace text_themes = chrono_text::text_themes;
 
@@ -185,7 +186,13 @@ void TestSettingsAppearance::theScalingIsOneLevelForEveryTab()
             each.append(document->textArea()->send(SCI_GETZOOM));
         return each;
     };
-    ScalingSlider *scaling = section()->scalingSlider();
+    CScaleSlider *scaling = section()->scalingSlider();
+    // The same slider as User-interface scaling, on the page General.
+    auto *general = m_preferences->window()->findChild<CGeneralSection *>();
+    QVERIFY(general != nullptr);
+    QVERIFY(qobject_cast<CScaleSlider *>(general->scaleSlider()->parentWidget()) != nullptr);
+    QCOMPARE(general->scaleSlider()->metaObject(), scaling->slider()->metaObject());
+    QCOMPARE(scaling->slider()->tickPosition(), QSlider::TicksAbove);
     QCOMPARE(scaling->slider()->minimum(), -9);
     QCOMPARE(scaling->slider()->maximum(), 9);
     QCOMPARE(scaling->valueLabel()->text(), QString("0 points"));
@@ -198,7 +205,7 @@ void TestSettingsAppearance::theScalingIsOneLevelForEveryTab()
     QCOMPARE(scaling->valueLabel()->text(), QString::fromUtf8("\u22123 points"));
     QCOMPARE(zooms(), (QList<Scintilla::sptr_t>{-3, -3}));
     section()->revert();
-    QCOMPARE(scaling->value(), 0);
+    QCOMPARE(scaling->slider()->value(), 0);
     QCOMPARE(zooms(), (QList<Scintilla::sptr_t>{0, 0}));
     QVERIFY(!section()->hasChanges());
     scaling->slider()->setValue(2);
@@ -208,34 +215,34 @@ void TestSettingsAppearance::theScalingIsOneLevelForEveryTab()
     m_window->actionFor(Command::New)->trigger();
     QCOMPARE(zooms(), (QList<Scintilla::sptr_t>{2, 2, 2}));
     section()->restoreDefaults();
-    QCOMPARE(scaling->value(), 0);
+    QCOMPARE(scaling->slider()->value(), 0);
     QCOMPARE(zooms(), (QList<Scintilla::sptr_t>{0, 0, 0}));
 }
 
 void TestSettingsAppearance::theZoomCommandsMoveTheLevel()
 {
-    ScalingSlider *scaling = section()->scalingSlider();
+    CScaleSlider *scaling = section()->scalingSlider();
     m_window->actionFor(Command::New)->trigger();
     ScintillaEditBase *other = m_window->documentTabs()->documents().front()->textArea();
     for (int step = 0; step < 12; ++step)
         m_window->actionFor(Command::ZoomIn)->trigger();
     QCOMPARE(m_window->textArea()->send(SCI_GETZOOM), Scintilla::sptr_t(9));
     QCOMPARE(other->send(SCI_GETZOOM), Scintilla::sptr_t(9));
-    QCOMPARE(scaling->value(), 9);
+    QCOMPARE(scaling->slider()->value(), 9);
     QCOMPARE(text_scaling::kept(*m_settings), 9);
     QVERIFY(!section()->hasChanges());
     m_window->actionFor(Command::ZoomOut)->trigger();
-    QCOMPARE(scaling->value(), 8);
+    QCOMPARE(scaling->slider()->value(), 8);
     m_window->actionFor(Command::RestoreDefaultZoom)->trigger();
-    QCOMPARE(scaling->value(), 0);
+    QCOMPARE(scaling->slider()->value(), 0);
     QCOMPARE(other->send(SCI_GETZOOM), Scintilla::sptr_t(0));
     for (int step = 0; step < 12; ++step)
         m_window->actionFor(Command::ZoomOut)->trigger();
-    QCOMPARE(scaling->value(), -9);
+    QCOMPARE(scaling->slider()->value(), -9);
     // A text area that zooms itself, as with Ctrl and the mouse wheel.
     other->send(SCI_ZOOMIN);
     QCOMPARE(m_window->textArea()->send(SCI_GETZOOM), Scintilla::sptr_t(-8));
-    QCOMPARE(scaling->value(), -8);
+    QCOMPARE(scaling->slider()->value(), -8);
     QCOMPARE(text_scaling::kept(*m_settings), -8);
 }
 
@@ -245,7 +252,7 @@ void TestSettingsAppearance::theLevelIsKeptForTheNextStartAndGoesWithExportAndIm
     m_window->actionFor(Command::ZoomIn)->trigger();
     startProgram();
     QCOMPARE(m_window->textArea()->send(SCI_GETZOOM), Scintilla::sptr_t(2));
-    QCOMPARE(section()->scalingSlider()->value(), 2);
+    QCOMPARE(section()->scalingSlider()->slider()->value(), 2);
     QSettings exported(m_folder->filePath("exported.conf"), QSettings::IniFormat);
     section()->write(exported);
     QCOMPARE(text_scaling::kept(exported), 2);
@@ -258,7 +265,7 @@ void TestSettingsAppearance::theLevelIsKeptForTheNextStartAndGoesWithExportAndIm
     for (const QVariant &wrong : {QVariant(12), QVariant("big")}) {
         imported.setValue("text-area/scaling", wrong);
         section()->load(imported);
-        QCOMPARE(section()->scalingSlider()->value(), 0);
+        QCOMPARE(section()->scalingSlider()->slider()->value(), 0);
     }
 }
 

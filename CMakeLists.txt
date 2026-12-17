@@ -1,10 +1,11 @@
 cmake_minimum_required(VERSION 3.16)
-project(chrono-text VERSION 0.2.121 LANGUAGES CXX)
+project(chrono-text VERSION 0.2.122 LANGUAGES CXX)
 
 # --- Version ------------------------------------------------------------
-# CMakeLists.txt 0.2.121
+# CMakeLists.txt 0.2.122
 
 # --- Version history ----------------------------------------------------
+# v0.2.122: The version
 # v0.2.121: The version
 # v0.2.120: The version
 # v0.2.119: The version
@@ -310,6 +311,7 @@ add_library(chrono_text_core STATIC
     src/shared/sections_window/c_page_search.cpp
     src/shared/sections_window/c_key_pairs.cpp
     src/shared/sections_window/c_section_keys.cpp
+    src/shared/sections_window/c_scale_slider.cpp
     src/shared/sections_window/pages/c_general_section.cpp
     src/shared/program_restart/c_program_restart.cpp
     src/shared/popup_placement/c_popup_placement.cpp
@@ -344,7 +346,6 @@ add_library(chrono_text_core STATIC
     src/settings_pages/indentation_page.cpp
     src/settings_pages/typing_page.cpp
     src/settings_pages/colors_page.cpp
-    src/settings_pages/scaling_slider.cpp
     src/settings_pages/font_family_list.cpp
     src/settings_pages/font_size_list.cpp
     src/settings_pages/caret_page.cpp
