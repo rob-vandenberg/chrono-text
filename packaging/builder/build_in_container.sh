@@ -6,9 +6,10 @@
 # Copyright (C) 2026 Rob Vandenberg
 #
 # --- Version ------------------------------------------------------------
-# build_in_container.sh 0.2.91
+# build_in_container.sh 0.2.114
 #
 # --- Version history ----------------------------------------------------
+# v0.2.114: The licence of the fonts of Cascadia
 # v0.2.91: Qt's plugin that finds the printers
 # v0.1.50: Boost.Regex: its headers and its licence
 # v0.0.18: The data folder with langs.xml, which the program carries inside itself
@@ -127,6 +128,7 @@ licence scintilla /work/third_party/scintilla/License.txt
 licence lexilla /work/third_party/lexilla/License.txt
 licence boost-regex /work/packaging/licences/BSL-1.0.txt
 licence noto-fonts /work/fonts/OFL.txt
+licence cascadia-fonts /work/fonts/cascadia/OFL.txt
 find "$LICENCES" -type f -exec chmod 0644 {} +
 
 # The program starts here, with no screen, and keeps running: a first check before the packages.

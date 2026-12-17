@@ -18,9 +18,11 @@
 #include "search_results/result_look.h"
 #include "theme_editor/theme_page.h"
 
+#include "documents/line_height.h"
 #include "documents/own_parts.h"
 #include "documents/part_colors.h"
 #include "documents/text_styler.h"
+#include "settings/installed_fonts.h"
 #include "settings/program_scale.h"
 #include "settings/scaled_sizes.h"
 #include "settings_pages/color_choice.h"
@@ -32,19 +34,21 @@
 #include <QCheckBox>
 #include <QComboBox>
 #include <QEvent>
-#include <QFontDatabase>
+#include <QKeyEvent>
 #include <QLabel>
 #include <QLineEdit>
 #include <QSignalBlocker>
+#include <QSpinBox>
 #include <QTimer>
 #include <QVBoxLayout>
 
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// theme_page.cpp 0.2.105
+// theme_page.cpp 0.2.114
 
 // --- Version history ----------------------------------------------------
+// v0.2.114: The height of the lines; the keys and the wheel walk through the list of sizes; fonts that were installed while the program runs
 // v0.2.105: One color for the margin of the signs to fold
 // v0.2.101: A tick box for every color; a color that is off shows what is there without it
 // v0.2.100: The sample gets the look of Settings too
@@ -120,6 +124,8 @@ std::optional<QColor> foldMarginColor(const ThemeStyle &style)
     return usesOther || !style.writtenBackground ? style.writtenForeground : style.writtenBackground;
 }
 
+const char *const lineHeightLabel = QT_TRANSLATE_NOOP("Settings", "Line height:");
+
 QString asNormalText()
 {
     return QCoreApplication::translate("ThemeEditor", "Same as normal text");
@@ -158,6 +164,8 @@ ThemePage::ThemePage(EditedTheme &edited, const QString &language)
     m_inside = color(look, QT_TRANSLATE_NOOP("Settings", "Inside:"));
     m_font = list(look, QT_TRANSLATE_NOOP("Settings", "Font:"), {}, -1);
     m_size = list(look, QT_TRANSLATE_NOOP("Settings", "Size:"), {}, -1, QT_TRANSLATE_NOOP("Settings", "points"));
+    m_lineHeight = number(look, lineHeightLabel, "%", line_height::least, line_height::most, line_height::least);
+    m_lineHeight->setSingleStep(line_height::step);
     m_bold = tick(look, QT_TRANSLATE_NOOP("Settings", "Bold"));
     m_italic = tick(look, QT_TRANSLATE_NOOP("Settings", "Italic"));
     m_underline = tick(look, QT_TRANSLATE_NOOP("Settings", "Underline"));
@@ -166,6 +174,7 @@ ThemePage::ThemePage(EditedTheme &edited, const QString &language)
     m_size->setEditable(true);
     m_size->setInsertPolicy(QComboBox::NoInsert);
     m_size->setCompleter(nullptr);
+    m_size->installEventFilter(this);
     if (m_language.isEmpty())
         addAllStyles();
 
@@ -185,6 +194,9 @@ ThemePage::ThemePage(EditedTheme &edited, const QString &language)
         if (m_size->lineEdit()->isModified())
             takeSize();
         showPart();  // something that is no size is not taken: the size in use comes back
+    });
+    connect(m_lineHeight, &QSpinBox::valueChanged, this, [this](int percent) {
+        change([percent](ThemeStyle &style) { style.lineHeight = percent == line_height::least ? std::nullopt : std::optional(percent); });
     });
     connect(m_bold, &QCheckBox::toggled, this, [this](bool isOn) { takeBits(boldBit, isOn); });
     connect(m_italic, &QCheckBox::toggled, this, [this](bool isOn) { takeBits(italicBit, isOn); });
@@ -402,6 +414,9 @@ std::optional<ThemePart> ThemePage::find(EditedTheme &edited, const QString &lan
                 found = part;
         }
     }
+    // The line height is no part, but a setting of normal text alone.
+    if (!found && lexer == nullptr && QCoreApplication::translate("Settings", lineHeightLabel).contains(words, Qt::CaseInsensitive))
+        return normalText();
     return found;
 }
 
@@ -461,6 +476,7 @@ void ThemePage::showPart()
     showFont(style, isNormalText);
     setUsable(m_font, style.hasFont && isOwn(all.hasFont));
     setUsable(m_size, style.hasFont && isOwn(all.hasSize));
+    setUsable(m_lineHeight, found != nullptr);
     setUsable(m_bold, style.hasFont && isOwn(all.isBold));
     setUsable(m_italic, style.hasFont && isOwn(all.isItalic));
     setUsable(m_underline, style.hasFont && isOwn(all.isUnderlined));
@@ -487,6 +503,7 @@ void ThemePage::showRows(const ThemeStyle &style)
     setShown(m_inside, isSign);
     for (QWidget *each : std::initializer_list<QWidget *>{m_font, m_size, m_bold, m_italic, m_underline})
         setShown(each, rows->hasFont || style.hasFont);
+    setShown(m_lineHeight, m_language.isEmpty() && m_part == normalText());
 }
 
 void ThemePage::showNotes(bool hasStyle, bool isSameForAll)
@@ -511,11 +528,10 @@ void ThemePage::showFont(const ThemeStyle &style, bool isNormalText)
     const ThemeStyle *base = m_edited.style(normalText());
     const QSignalBlocker quietFont(m_font);
     const QSignalBlocker quietSize(m_size);
-    static const QStringList families = QFontDatabase::families();
     m_font->clear();
     if (canFollow)
         m_font->addItem(asNormalText(), QString());
-    for (const QString &family : families)
+    for (const QString &family : InstalledFonts::instance().families())
         m_font->addItem(family, family);
     int font = m_font->findData(isNormalText && style.fontName.isEmpty() ? availableFont({}) : style.fontName, Qt::UserRole, Qt::MatchFixedString);
     if (font < 0) {
@@ -531,7 +547,20 @@ void ThemePage::showFont(const ThemeStyle &style, bool isNormalText)
             m_size->addItem(QString::number(size));
         constexpr int usualSize = 10;
         const int size = style.fontSize.value_or(0);
-        m_size->setCurrentText(size > 0 ? QString::number(size) : isNormalText ? QString::number(usualSize) : asNormalText());
+        const int number = size > 0 ? size : isNormalText ? usualSize : 0;
+        // The keys and the wheel start from the place of the size in the list, so a typed one gets its place there too.
+        int place = number > 0 ? m_size->findText(QString::number(number)) : 0;
+        if (place < 0) {
+            place = canFollow ? 1 : 0;
+            while (place < m_size->count() && m_size->itemText(place).toInt() < number)
+                ++place;
+            m_size->insertItem(place, QString::number(number));
+        }
+        m_size->setCurrentIndex(place);
+    }
+    if (const int percent = style.lineHeight.value_or(line_height::least); isNormalText && m_lineHeight->value() != percent) {
+        const QSignalBlocker quiet(m_lineHeight);
+        m_lineHeight->setValue(percent);
     }
     const int bits = style.fontStyle.value_or(base == nullptr ? 0 : base->fontStyle.value_or(0));
     for (const auto &[box, bit] : {std::pair(m_bold, boldBit), std::pair(m_italic, italicBit), std::pair(m_underline, underlineBit)}) {
@@ -584,6 +613,17 @@ void ThemePage::takeAll()
 {
     const auto isOn = [this](std::size_t index) { return m_all[index]->isChecked(); };
     m_edited.setAllStyles({isOn(0), isOn(1), isOn(2), isOn(3), isOn(4), isOn(5), isOn(6)});
+}
+
+bool ThemePage::eventFilter(QObject *watched, QEvent *event)
+{
+    if (watched == m_size && m_sizeTyped->isActive()) {
+        // What goes through the list, or opens it, starts from the size that was just typed.
+        const int key = event->type() == QEvent::KeyPress ? static_cast<QKeyEvent *>(event)->key() : 0;
+        if (key == Qt::Key_Up || key == Qt::Key_Down || key == Qt::Key_F4 || event->type() == QEvent::Wheel || event->type() == QEvent::MouseButtonPress)
+            takeSize();
+    }
+    return SettingsPage::eventFilter(watched, event);
 }
 
 void ThemePage::changeEvent(QEvent *event)

@@ -31,9 +31,10 @@ class QSettings;
 class QSpinBox;
 
 // --- Version ------------------------------------------------------------
-// printing_page.h 0.2.91
+// printing_page.h 0.2.114
 
 // --- Version history ----------------------------------------------------
+// v0.2.114: Fonts that were installed while the program runs
 // v0.2.91: Printing works
 // v0.1.56: Initial release
 
@@ -77,6 +78,8 @@ protected:
     bool eventFilter(QObject *watched, QEvent *event) override;
 
 private:
+    // Keeps the font that is chosen.
+    static void fillFonts(QComboBox *list);
     LineFields addLine(const char *heading);
     // Puts the variable in the field that had the keyboard last.
     void insertVariable();

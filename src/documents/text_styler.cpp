@@ -24,26 +24,29 @@
 #include "documents/document_tabs.h"
 #include "documents/languages.h"
 #include "documents/lexer_setup.h"
+#include "documents/line_height.h"
 #include "documents/own_parts.h"
 #include "documents/part_colors.h"
 #include "search_results/found_text.h"
 #include "search_results/result_look.h"
+#include "settings/installed_fonts.h"
 
 #include <ILexer.h>
 #include <Lexilla.h>
 #include <ScintillaEditBase.h>
 #include <Scintilla.h>
 
-#include <QFontDatabase>
+#include <QRegularExpression>
 
 #include <algorithm>
 #include <map>
 #include <array>
 
 // --- Version ------------------------------------------------------------
-// text_styler.cpp 0.2.101
+// text_styler.cpp 0.2.114
 
 // --- Version history ----------------------------------------------------
+// v0.2.114: The height of the lines; fonts that were installed while the program runs; the plain Cascadia in place of one with more signs
 // v0.2.101: A color that is switched off shows what is behind it, or the standard color
 // v0.2.99: The line below folded lines and text typed with an input method have the colors of the theme
 // v0.2.98: What a theme gives no color has that of normal text
@@ -234,8 +237,13 @@ bool looksSame(const TextTheme &one, const TextTheme &other, const QString &lang
 
 QString availableFont(const QString &name)
 {
-    static const QStringList families = QFontDatabase::families();
-    return families.contains(name, Qt::CaseInsensitive) ? name : QStringLiteral("Noto Sans Mono");
+    const QStringList &families = InstalledFonts::instance().families();
+    if (families.contains(name, Qt::CaseInsensitive))
+        return name;
+    static const QRegularExpression withMoreSigns(QStringLiteral("^(Cascadia (?:Code|Mono)) (?:PL|NF)$"), QRegularExpression::CaseInsensitiveOption);
+    if (const QString plain = withMoreSigns.match(name).captured(1); !plain.isEmpty() && families.contains(plain, Qt::CaseInsensitive))
+        return plain;
+    return QStringLiteral("Noto Sans Mono");
 }
 
 ThemeStyle withFont(const QString &language, ThemeStyle style)
@@ -301,6 +309,8 @@ void applyThemeStyles(ScintillaEditBase *area, const TextTheme &theme, const QSt
     }
     // 5: the named global colours.
     applyNamedColours(area, theme);
+    // 6: the height of the lines, which follows the fonts above.
+    line_height::set(area, theme.lineHeight());
 }
 
 void applyTextTheme(ScintillaEditBase *area, const TextTheme &theme, const QString &language)
@@ -338,8 +348,21 @@ TextStyler::TextStyler(DocumentTabs *tabs, bool dark, ModeThemes themes, TextLoo
         const std::vector<Document *> open = m_tabs->documents();
         std::erase_if(m_applied, [&open](const auto &entry) { return std::find(open.begin(), open.end(), entry.first) == open.end(); });
     });
+    connect(&InstalledFonts::instance(), &InstalledFonts::changed, this, &TextStyler::showFontsAgain);
     for (Document *document : m_tabs->documents())
         style(document);
+}
+
+void TextStyler::showFontsAgain()
+{
+    for (const Document *document : m_tabs->documents()) {
+        for (ScintillaEditBase *textArea : document->textAreas()) {
+            applyThemeStyles(textArea, m_theme, document->shownLanguage());
+            applyTextLook(textArea, m_theme, m_look);
+        }
+    }
+    emit themeChanged();
+    emit lookChanged();
 }
 
 const TextTheme &TextStyler::theme() const

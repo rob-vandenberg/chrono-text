@@ -17,15 +17,18 @@
 
 #include "documents/theme_file.h"
 
+#include "documents/line_height.h"
+
 #include <algorithm>
 #include <map>
 #include <tuple>
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// theme_file.cpp 0.2.99
+// theme_file.cpp 0.2.114
 
 // --- Version history ----------------------------------------------------
+// v0.2.114: Writes the height of the lines
 // v0.2.99: Writes global styles that the file doesn't have yet
 // v0.1.65: A language that the file doesn't have is added to it
 // v0.1.58: Initial release
@@ -81,6 +84,8 @@ Values differences(const ThemeStyle &from, const ThemeStyle &to)
         values.emplace_back("fontStyle", written(to.fontStyle));
     if (from.fontSize != to.fontSize)
         values.emplace_back("fontSize", written(to.fontSize));
+    if (from.lineHeight != to.lineHeight)
+        values.emplace_back("lineHeight", QByteArray::number(to.lineHeight.value_or(line_height::least)));
     return values;
 }
 

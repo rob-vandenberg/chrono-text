@@ -19,6 +19,7 @@
 
 #include "documents/bookmarks.h"
 #include "documents/changed_lines.h"
+#include "documents/line_height.h"
 #include "documents/own_parts.h"
 #include "documents/part_colors.h"
 #include "documents/text_look.h"
@@ -38,9 +39,10 @@
 #include <cmath>
 
 // --- Version ------------------------------------------------------------
-// margin_marks.cpp 0.2.101
+// margin_marks.cpp 0.2.114
 
 // --- Version history ----------------------------------------------------
+// v0.2.114: Higher lines
 // v0.2.101: A background that is switched off is transparent
 // v0.2.99: The bookmark sign and the arrows at hidden lines have the colors of the theme
 // v0.2.98: What a theme gives no color has that of normal text
@@ -139,16 +141,17 @@ void MarginMarks::show(const TextTheme &theme, const MarginsLook &look)
     fit();
 }
 
-void MarginMarks::drawHiddenMarks(int height)
+void MarginMarks::drawHiddenMarks(int width, int height)
 {
     const double ratio = m_area->devicePixelRatioF();
-    const int size = std::max(8, static_cast<int>(std::lround(height * ratio)));
+    const int size = std::max(8, static_cast<int>(std::lround(width * ratio)));
+    const int line = std::max(size, static_cast<int>(std::lround(height * ratio)));
     constexpr double percent = 100;
     m_area->send(SCI_RGBAIMAGESETWIDTH, static_cast<uptr_t>(size));
-    m_area->send(SCI_RGBAIMAGESETHEIGHT, static_cast<uptr_t>(size));
+    m_area->send(SCI_RGBAIMAGESETHEIGHT, static_cast<uptr_t>(line));
     m_area->send(SCI_RGBAIMAGESETSCALE, static_cast<uptr_t>(std::lround(ratio * percent)));
     for (const bool isBegin : {true, false}) {
-        QImage image(size, size, QImage::Format_RGBA8888);
+        QImage image(size, line, QImage::Format_RGBA8888);
         image.fill(Qt::transparent);
         QPainter painter(&image);
         painter.setRenderHint(QPainter::Antialiasing);
@@ -157,7 +160,7 @@ void MarginMarks::drawHiddenMarks(int height)
         // Both point at the lines that aren't there: down from the line above, up from the line below.
         const double side = size * 0.3;
         const double middle = size / 2.0;
-        const double edge = isBegin ? size - 1.0 : 1.0;
+        const double edge = isBegin ? line - 1.0 : 1.0;
         const double base = isBegin ? edge - side : edge + side;
         painter.drawPolygon(QPolygonF({QPointF(middle - side, base), QPointF(middle + side, base), QPointF(middle, edge)}));
         painter.end();
@@ -167,7 +170,7 @@ void MarginMarks::drawHiddenMarks(int height)
 
 void MarginMarks::fit()
 {
-    const auto line = static_cast<int>(m_area->send(SCI_TEXTHEIGHT));
+    const int line = line_height::ofText(m_area);  // the signs are as large as the letters, also in higher lines
     const auto set = [this](uptr_t margin, int width) {
         if (m_area->send(SCI_GETMARGINWIDTHN, margin) != width)
             m_area->send(SCI_SETMARGINWIDTHN, margin, width);
@@ -175,7 +178,7 @@ void MarginMarks::fit()
     // The arrows are the only way back: they have their margin whatever Settings says.
     const bool hasHidden = !HiddenLines::of(m_area)->blocks().empty();
     if (hasHidden)
-        drawHiddenMarks(line);
+        drawHiddenMarks(line, line_height::ofLine(m_area));
     set(bookmarkMargin, m_showsBookmarks || hasHidden ? line : 0);
     set(changeMargin, m_showsChanges ? std::max(line / linesPerChange, narrowestChanges) : 0);
 }

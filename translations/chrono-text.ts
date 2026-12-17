@@ -4,7 +4,7 @@
 <context>
     <name>Application</name>
     <message>
-        <location filename="../src/application_setup.cpp" line="+97"/>
+        <location filename="../src/application_setup.cpp" line="+103"/>
         <source>The folder of the settings, &quot;%1&quot;, can&apos;t be reached: Chrono Text uses the settings of this computer until the next start, and doesn&apos;t keep changes to them.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4028,7 +4028,7 @@ Open it?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/settings_pages/printing_page.cpp" line="+54"/>
+        <location filename="../src/settings_pages/printing_page.cpp" line="+56"/>
         <source>Colors</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4290,8 +4290,8 @@ Open it?</source>
     </message>
     <message>
         <location line="+1"/>
-        <location filename="../src/settings_pages/printing_page.cpp" line="+49"/>
-        <location filename="../src/theme_editor/theme_page.cpp" line="+160"/>
+        <location filename="../src/settings_pages/printing_page.cpp" line="+50"/>
+        <location filename="../src/theme_editor/theme_page.cpp" line="+166"/>
         <source>Size:</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4319,7 +4319,7 @@ Open it?</source>
     </message>
     <message>
         <location filename="../src/settings_pages/margins_page.cpp" line="-24"/>
-        <location filename="../src/settings_pages/printing_page.cpp" line="-46"/>
+        <location filename="../src/settings_pages/printing_page.cpp" line="-47"/>
         <source>Margins</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5628,22 +5628,22 @@ Open it?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="+3"/>
         <location filename="../src/theme_editor/theme_page.cpp" line="+1"/>
         <source>points</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+2"/>
-        <location filename="../src/theme_editor/theme_page.cpp" line="+1"/>
-        <location line="+87"/>
+        <location filename="../src/theme_editor/theme_page.cpp" line="+3"/>
+        <location line="+91"/>
         <source>Bold</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+1"/>
-        <location filename="../src/theme_editor/theme_page.cpp" line="-86"/>
-        <location line="+86"/>
+        <location filename="../src/theme_editor/theme_page.cpp" line="-90"/>
+        <location line="+90"/>
         <source>Italic</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5658,7 +5658,7 @@ Open it?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/theme_editor/theme_page.cpp" line="-93"/>
+        <location filename="../src/theme_editor/theme_page.cpp" line="-99"/>
         <source>Text color:</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5668,8 +5668,8 @@ Open it?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+7"/>
-        <location line="+86"/>
+        <location line="+9"/>
+        <location line="+90"/>
         <source>Underline</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5679,12 +5679,17 @@ Open it?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-96"/>
+        <location line="-102"/>
         <source>Click on what you want to change</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+16"/>
+        <location line="-16"/>
+        <source>Line height:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+32"/>
         <source>For all languages</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5699,7 +5704,7 @@ Open it?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+76"/>
+        <location line="+82"/>
         <source>The values are those of &quot;One value for all styles&quot; in the list of parts above.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5724,7 +5729,7 @@ Open it?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+275"/>
+        <location line="+279"/>
         <source>%1 (not on this computer)</source>
         <translation type="unfinished"></translation>
     </message>
@@ -9136,12 +9141,12 @@ Open it?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/theme_editor/theme_page.cpp" line="-398"/>
+        <location filename="../src/theme_editor/theme_page.cpp" line="-408"/>
         <source>Same as normal text</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+370"/>
+        <location line="+381"/>
         <source>This theme file is damaged: %1</source>
         <translation type="unfinished"></translation>
     </message>
@@ -11133,7 +11138,7 @@ Open it?</source>
 <context>
     <name>Themes</name>
     <message>
-        <location filename="../src/documents/text_theme.cpp" line="+239"/>
+        <location filename="../src/documents/text_theme.cpp" line="+249"/>
         <source>Default</source>
         <translation type="unfinished"></translation>
     </message>
@@ -13423,7 +13428,7 @@ Keep this file in editor?</source>
 <context>
     <name>chrono_text::Preferences</name>
     <message>
-        <location filename="../src/preferences.cpp" line="+214"/>
+        <location filename="../src/preferences.cpp" line="+217"/>
         <source>Imported settings</source>
         <translation type="unfinished"></translation>
     </message>
@@ -13450,7 +13455,7 @@ Keep this file in editor?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+256"/>
+        <location line="+257"/>
         <source>Every setting will be deleted, your keyboard shortcuts, custom texts, macros, own keywords and extensions, and your changes to the themes that come with the program included. Your files, unsaved texts and your own themes are kept. A factory reset cannot be undone.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -13595,7 +13600,7 @@ Keep this file in editor?</source>
 <context>
     <name>chrono_text::ResultList</name>
     <message>
-        <location filename="../src/search_results/result_list.cpp" line="+178"/>
+        <location filename="../src/search_results/result_list.cpp" line="+180"/>
         <location line="+6"/>
         <source>1 hit</source>
         <translation type="unfinished"></translation>

@@ -541,3 +541,7 @@ The underlined letters on buttons, boxes and labels show only while Alt is held,
 ## 0.2.113 (17 December 2026)
 
 The question about a key in use is as wide as its text. In the window that asks for a key, what is in the way is bold, orange or red, and a command is named with its menu.
+
+## 0.2.114 (17 December 2026)
+
+The Theme Editor has a line height for the whole text, from 100 to 200%. The up and down keys and the mouse wheel go through the list of sizes one by one. Fonts that are installed while the program runs work at the next opening of the Theme Editor or Settings. Cascadia Code and Cascadia Mono ship with the program.

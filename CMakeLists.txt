@@ -1,10 +1,11 @@
 cmake_minimum_required(VERSION 3.16)
-project(chrono-text VERSION 0.2.113 LANGUAGES CXX)
+project(chrono-text VERSION 0.2.114 LANGUAGES CXX)
 
 # --- Version ------------------------------------------------------------
-# CMakeLists.txt 0.2.113
+# CMakeLists.txt 0.2.114
 
 # --- Version history ----------------------------------------------------
+# v0.2.114: The height of the lines, the installed fonts and the fonts of Cascadia
 # v0.2.113: The question about a key in use is as wide as its text
 # v0.2.112: The underlined letters
 # v0.2.111: The question about a key in use
@@ -153,6 +154,7 @@ add_library(chrono_text_core STATIC
     src/window_place.cpp
     src/settings/appearance.cpp
     src/settings/exact_font.cpp
+    src/settings/installed_fonts.cpp
     src/settings/program_scale.cpp
     src/settings/scaled_sizes.cpp
     src/settings/scaled_style.cpp
@@ -267,6 +269,7 @@ add_library(chrono_text_core STATIC
     src/theme_editor/sample_spot.cpp
     src/documents/lexer_setup.cpp
     src/documents/text_styler.cpp
+    src/documents/line_height.cpp
     src/documents/text_look.cpp
     src/documents/line_numbers.cpp
     src/documents/editing_rules.cpp
@@ -524,7 +527,9 @@ qt_add_resources(chrono_text_core "toolbar" PREFIX "/art" BASE art FILES ${CHRON
 file(GLOB CHRONO_TEXT_THEME_ICONS CONFIGURE_DEPENDS art/icons-dark/*.svg art/icons-light/*.svg)
 qt_add_resources(chrono_text_core "theme_icons" PREFIX "/art" BASE art FILES ${CHRONO_TEXT_THEME_ICONS})
 qt_add_resources(chrono_text_core "fonts" PREFIX "/fonts" BASE fonts
-    FILES fonts/NotoSans-Regular.ttf fonts/NotoSans-Bold.ttf fonts/NotoSansMono-Regular.ttf)
+    FILES fonts/NotoSans-Regular.ttf fonts/NotoSans-Bold.ttf fonts/NotoSansMono-Regular.ttf
+    fonts/cascadia/CascadiaCode-Regular.ttf fonts/cascadia/CascadiaCode-Bold.ttf fonts/cascadia/CascadiaCode-Italic.ttf fonts/cascadia/CascadiaCode-BoldItalic.ttf
+    fonts/cascadia/CascadiaMono-Regular.ttf fonts/cascadia/CascadiaMono-Bold.ttf fonts/cascadia/CascadiaMono-Italic.ttf fonts/cascadia/CascadiaMono-BoldItalic.ttf)
 # The translations inside the library, so the program and the tests run with the same US English plural forms
 chrono_text_add_translations(chrono_text_core)
 

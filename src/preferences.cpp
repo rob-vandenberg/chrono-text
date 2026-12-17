@@ -32,6 +32,7 @@
 #include "search/finder.h"
 #include "search/incremental_search.h"
 #include "search/search_options.h"
+#include "settings/installed_fonts.h"
 #include "settings/appearance.h"
 #include "settings_pages/appearance_pages.h"
 #include "settings_pages/editing_pages.h"
@@ -63,9 +64,10 @@
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// preferences.cpp 0.2.109
+// preferences.cpp 0.2.114
 
 // --- Version history ----------------------------------------------------
+// v0.2.114: The windows with lists of fonts look for new ones when they open
 // v0.2.109: Edit Macros is a window like the others
 // v0.2.108: Opens Edit Macros, after it closed Keyboard Shortcuts
 // v0.2.106: Delete All Settings names the macros
@@ -173,6 +175,7 @@ Preferences::~Preferences() = default;
 
 void Preferences::openThemeEditor()
 {
+    InstalledFonts::instance().readAgain();
     if (m_themeEditor == nullptr) {
         if (!settleImported(m_themeParts, tr("You imported settings that are not saved yet. Save them before the Theme Editor opens?")))
             return;
@@ -370,6 +373,7 @@ std::pair<CSettingsWindow *, std::vector<const CSettingsPart *>> Preferences::ma
 
 void Preferences::open()
 {
+    InstalledFonts::instance().readAgain();
     if (m_window == nullptr) {
         std::tie(m_window, m_themeParts) = makeWindow();
         m_window->setAttribute(Qt::WA_DeleteOnClose);

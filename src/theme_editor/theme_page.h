@@ -23,9 +23,10 @@
 class QTimer;
 
 // --- Version ------------------------------------------------------------
-// theme_page.h 0.2.101
+// theme_page.h 0.2.114
 
 // --- Version history ----------------------------------------------------
+// v0.2.114: The height of the lines; the keys walk through the list of sizes
 // v0.2.101: A tick box for every color
 // v0.2.99: The parts that only our themes have
 // v0.1.68: A dropdown of the parts in place of the list of More...
@@ -69,6 +70,8 @@ public:
     ColorChoice *insideColor() const { return m_inside; }
     QComboBox *fontList() const { return m_font; }
     QComboBox *sizeList() const { return m_size; }
+    // Of normal text on the page of all languages alone.
+    QSpinBox *lineHeightBox() const { return m_lineHeight; }
     QCheckBox *boldBox() const { return m_bold; }
     QCheckBox *italicBox() const { return m_italic; }
     QCheckBox *underlineBox() const { return m_underline; }
@@ -78,6 +81,7 @@ public:
 
 protected:
     void changeEvent(QEvent *event) override;
+    bool eventFilter(QObject *watched, QEvent *event) override;
 
 private:
     struct Listed {
@@ -122,6 +126,7 @@ private:
     ColorChoice *m_inside;
     QComboBox *m_font;
     QComboBox *m_size;
+    QSpinBox *m_lineHeight;
     QTimer *m_sizeTyped;
     QCheckBox *m_bold;
     QCheckBox *m_italic;

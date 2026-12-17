@@ -18,3 +18,11 @@ the rest of Boost (its standalone mode).
 | Boost.Regex | 1.93.0 | https://github.com/boostorg/regex, tag boost-1.93.0 | a640597d6e118bf76ca2067b629fa1336f58409a | 822158368d20bc8f6872c14f5b861d7be3a92fe4869e5e7c880b511fdfaabeee |
 
 Its licence is the Boost Software License 1.0. The release holds no copy of the text; it is in `packaging/licences/BSL-1.0.txt`.
+
+The fonts in `fonts/cascadia/` are unchanged files from the folder `ttf/static` of the official release, downloaded on 17 December 2026.
+
+| Fonts | Version | Downloaded from | SHA-256 of the archive |
+|---|---|---|---|
+| Cascadia Code and Cascadia Mono | 2407.24 | https://github.com/microsoft/cascadia-code/releases/download/v2407.24/CascadiaCode-2407.24.zip | e67a68ee3386db63f48b9054bd196ea752bc6a4ebb4df35adce6733da50c8474 |
+
+Their licence is the SIL Open Font License 1.1, in `fonts/cascadia/OFL.txt`.

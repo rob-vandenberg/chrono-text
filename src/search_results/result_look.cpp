@@ -17,6 +17,7 @@
 
 #include "search_results/result_look.h"
 
+#include "documents/line_height.h"
 #include "documents/part_colors.h"
 #include "documents/text_styler.h"
 #include "documents/text_theme.h"
@@ -31,9 +32,10 @@
 #include <array>
 
 // --- Version ------------------------------------------------------------
-// result_look.cpp 0.2.101
+// result_look.cpp 0.2.114
 
 // --- Version history ----------------------------------------------------
+// v0.2.114: The margin is as wide as the letters ask for when the lines are higher
 // v0.2.101: A current line whose background is switched off is not marked
 // v0.2.72: Initial release
 
@@ -87,7 +89,7 @@ void show(ScintillaEditBase *area, const TextTheme &theme)
     }
     area->send(SCI_SETFOLDMARGINCOLOUR, 1, background);
     area->send(SCI_SETFOLDMARGINHICOLOUR, 1, background);
-    area->send(SCI_SETMARGINWIDTHN, foldMargin, area->send(SCI_TEXTHEIGHT));
+    area->send(SCI_SETMARGINWIDTHN, foldMargin, line_height::ofText(area));
 }
 
 QByteArray takeMatches(const QByteArray &sample, QByteArray &styles)

@@ -23,9 +23,10 @@
 class ScintillaEditBase;
 
 // --- Version ------------------------------------------------------------
-// margin_marks.h 0.2.80
+// margin_marks.h 0.2.114
 
 // --- Version history ----------------------------------------------------
+// v0.2.114: Higher lines
 // v0.2.80: The marks of hidden lines
 // v0.2.70: Initial release
 
@@ -52,7 +53,7 @@ private:
 
     void fit();
     // Two small arrows, as high as a line of the text.
-    void drawHiddenMarks(int height);
+    void drawHiddenMarks(int width, int height);
 
     ScintillaEditBase *m_area;
     bool m_showsBookmarks = false;

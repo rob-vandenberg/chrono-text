@@ -21,6 +21,7 @@
 #include "settings/settings_folder.h"
 
 #include "documents/derived_styles.h"
+#include "documents/line_height.h"
 
 #include <QCoreApplication>
 #include <QDir>
@@ -32,9 +33,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// text_theme.cpp 0.2.98
+// text_theme.cpp 0.2.114
 
 // --- Version history ----------------------------------------------------
+// v0.2.114: The height of the lines
 // v0.2.98: What a theme gives no color has that of normal text
 // v0.2.93: The folder of the settings can be another one
 // v0.1.65: Languages whose styles are derived
@@ -80,6 +82,8 @@ ThemeStyle style(QXmlStreamReader &reader)
     style.fontName = attributes.value(QStringLiteral("fontName")).toString();
     style.fontStyle = number(attributes, QStringLiteral("fontStyle"));
     style.fontSize = number(attributes, QStringLiteral("fontSize"));
+    if (const int height = number(attributes, QStringLiteral("lineHeight")).value_or(line_height::least); height > line_height::least && height <= line_height::most)
+        style.lineHeight = height;
     style.keywordClass = attributes.value(QStringLiteral("keywordClass")).toString();
     style.extraWords = reader.readElementText(QXmlStreamReader::SkipChildElements).simplified();
     return style;
@@ -138,6 +142,12 @@ QColor TextTheme::backgroundOf(const QString &name) const
 {
     const ThemeStyle *style = global(name);
     return style != nullptr && style->background ? *style->background : normalBackground();
+}
+
+int TextTheme::lineHeight() const
+{
+    const ThemeStyle *normal = global(QStringLiteral("Default Style"));
+    return normal == nullptr ? line_height::least : normal->lineHeight.value_or(line_height::least);
 }
 
 namespace text_themes {

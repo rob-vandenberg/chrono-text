@@ -19,24 +19,26 @@
 
 #include "printing/print_commands.h"
 #include "printing/print_variables.h"
+#include "settings/installed_fonts.h"
 
 #include <QButtonGroup>
 #include <QCheckBox>
 #include <QComboBox>
 #include <QEvent>
-#include <QFontDatabase>
 #include <QLineEdit>
 #include <QPushButton>
 #include <QSettings>
+#include <QSignalBlocker>
 #include <QSpinBox>
 #include <QVBoxLayout>
 
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// printing_page.cpp 0.2.91
+// printing_page.cpp 0.2.114
 
 // --- Version history ----------------------------------------------------
+// v0.2.114: Fonts that were installed while the program runs
 // v0.2.91: Printing works
 // v0.1.56: Initial release
 
@@ -99,12 +101,24 @@ PrintingPage::LineFields PrintingPage::addLine(const char *heading)
         fields.texts[part]->installEventFilter(this);
     }
     fields.font = list(line, QT_TRANSLATE_NOOP("Settings", "Font:"), {}, -1);
-    fields.font->addItems(QFontDatabase::families());
+    fillFonts(fields.font);
+    connect(&InstalledFonts::instance(), &InstalledFonts::changed, fields.font, [list = fields.font] { fillFonts(list); });
     fields.size = number(line, QT_TRANSLATE_NOOP("Settings", "Size:"), QT_TRANSLATE_NOOP("Settings", "points"), PrintSettings::leastSize, PrintSettings::mostSize,
                          PrintSettings::Line().size);
     fields.bold = tick(line, QT_TRANSLATE_NOOP("Settings", "Bold"));
     fields.italic = tick(line, QT_TRANSLATE_NOOP("Settings", "Italic"));
     return fields;
+}
+
+void PrintingPage::fillFonts(QComboBox *list)
+{
+    const QSignalBlocker quiet(list);
+    const QString chosen = list->currentText();
+    list->clear();
+    list->addItems(InstalledFonts::instance().families());
+    if (!chosen.isEmpty() && list->findText(chosen) < 0)
+        list->addItem(chosen);
+    list->setCurrentIndex(list->findText(chosen));
 }
 
 bool PrintingPage::eventFilter(QObject *watched, QEvent *event)

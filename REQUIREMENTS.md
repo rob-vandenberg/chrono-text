@@ -24,7 +24,7 @@ all decided by the owner:
    2. Everything else (the window, menus, panels, the Settings window) follows the Chrono palette, with Light, Dark
       and Follow the system.
    3. Colouring the whole interface from a theme file is not required.
-3. Fonts: Noto Sans and Noto Sans Mono are shipped, but the editor allows any font, including the font a theme file
+3. Fonts: Noto Sans, Noto Sans Mono, Cascadia Code and Cascadia Mono are shipped, but the editor allows any font, including the font a theme file
    names.
 4. The main window's title shows the open file's full path followed by the program name, "/home/user/notes.txt -
    Chrono Text"; with unsaved changes an asterisk goes in front, without a space; a new, unnamed file is "new 1",
@@ -81,7 +81,7 @@ The detailed features are worked out with the owner in brainstorms, and added he
    own colours.
 2. `--dark` and `--light` choose the theme of one run; the stored theme does not change.
 3. The program's font is its own Noto Sans at 10pt, in every part of it, the menus included; the desktop's font is
-   never used, also when it changes while the program runs. Noto Sans and Noto Sans Mono ship with it. The editing area keeps
+   never used, also when it changes while the program runs. Noto Sans and Noto Sans Mono ship with it; Cascadia Code and Cascadia Mono too, for the editing area alone. The editing area keeps
    its own font.
 4. The whole program is drawn at the UI scaling (50% to 200%, in steps of 5%, default 100%); the editing area's own
    size stays with View › Zoom. Until the Settings window exists, the theme is only read from the stored settings.
@@ -303,7 +303,7 @@ to 4), and the owner's decisions.
     HTML, PHP, ASP and JSP have the styles and keywords of html, the JavaScript inside it, php and asp together. In an
     Escape Sequence or ErrorList text the sequences color the text after them. Objective-C uses the C++ lexer
     with lists 0 to 3. A font the system lacks (the default theme's Courier New, the dark theme's Consolas) becomes
-    Noto Sans Mono; sizes are points, and Zoom scales on top. The lexer colours the text as it is drawn, so a very
+    Noto Sans Mono, and Cascadia Code or Cascadia Mono with "PL" or "NF" behind its name the plain one that ships with the program; sizes are points, and Zoom scales on top. The lexer colours the text as it is drawn, so a very
     large file opens without a wait.
 19. The named global colours (03 section 5), all fully opaque: the current line's background (the current line is
     shown, as in the reference program), the selection's background (the selected text keeps its colour; also
@@ -423,7 +423,12 @@ to 4), and the owner's decisions.
          size, bold, italic and underline (the owner, 15 December 2026). Grey is what another setting or a damaged theme switches off. The box of the text color of
          selected text (off) counts for every theme, and stays when another theme is used. The first choice of font and size is "Same as normal text". A typed size counts after a
          short pause, with Enter, or when the field is left. A font that is missing stays in the list with "(not on this computer)"; the text then uses
-         Noto Sans Mono, and the theme keeps the name. "For all languages" stands at the parts that every language shares.
+         Noto Sans Mono, and the theme keeps the name. The up and down keys and the mouse wheel go through the list of sizes one by one, with the list open or closed; a typed size
+         that isn't in the list stands between its neighbors there while it is in use. Every opening of the Theme Editor and of Settings looks which fonts are on the computer: one that was installed while the
+         program runs works at once, in the lists, the sample and the text. "For all languages" stands at the parts that every language shares.
+         Line height stands under Size, 100 to 200%, in steps of 10 (100, any whole number can be typed), only at Normal text of "All languages": it counts for the whole text in every language, not on
+         paper. The extra room is divided above and below the letters, with an odd pixel below, and follows the zoom; the signs in the margins keep the size of the letters. The theme file keeps it as
+         `lineHeight` at the style of normal text; without it, or with a value outside 100 to 200, the lines are as high as the font asks (the owner, 17 December 2026).
       4. When the text or background color of Normal text changes, the styles of every language that had the same color when the theme was opened or last saved change
          along, unless the user gave them another one since.
       5. Above the frame with the look of the part stands a dropdown with every part, with its plain name: first those the sample shows, in the order of their first place in it, with the line numbers, the line with the caret, the selected text and the caret behind them, then a

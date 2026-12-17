@@ -31,9 +31,10 @@
 class ScintillaEditBase;
 
 // --- Version ------------------------------------------------------------
-// text_styler.h 0.2.83
+// text_styler.h 0.2.114
 
 // --- Version history ----------------------------------------------------
+// v0.2.114: Fonts that were installed while the program runs
 // v0.2.83: Documents with two text areas
 // v0.1.66: Import and Export
 // v0.1.65: The font of MS-DOS Style
@@ -60,7 +61,7 @@ class DocumentTabs;
 void applyTextTheme(ScintillaEditBase *area, const TextTheme &theme, const QString &language);
 // Only its colours and fonts, for a text that has the lexer and the words of the theme already.
 void applyThemeStyles(ScintillaEditBase *area, const TextTheme &theme, const QString &language);
-// The font a theme names, or the program's own monospaced font when the system does not have it.
+// The font a theme names, or the program's own monospaced font when the system does not have it. A Cascadia with more signs becomes the plain one.
 QString availableFont(const QString &name);
 // The style as it is used: that of MS-DOS Style has a font of its own when the theme gives it none.
 ThemeStyle withFont(const QString &language, ThemeStyle style);
@@ -135,6 +136,8 @@ private:
     void style(Document *document);
     void styleOther(ScintillaEditBase *textArea, const Document *document) const;
     void useOwnExtensions() const;
+    // Other fonts are on this computer than before.
+    void showFontsAgain();
     void styleBackslash(const Document *document) const;
 
     DocumentTabs *m_tabs;

@@ -5,7 +5,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "X-Qt-Contexts: true\n"
 
-#: ../src/application_setup.cpp:97
+#: ../src/application_setup.cpp:103
 #, qt-format
 msgctxt "Application|"
 msgid ""
@@ -14,7 +14,7 @@ msgid ""
 "them."
 msgstr ""
 
-#: ../src/application_setup.cpp:99
+#: ../src/application_setup.cpp:105
 #, qt-format
 msgctxt "Application|"
 msgid ""
@@ -3933,7 +3933,7 @@ msgctxt "Settings|"
 msgid "Indented"
 msgstr ""
 
-#: ../src/settings_pages/printing_page.cpp:54
+#: ../src/settings_pages/printing_page.cpp:56
 msgctxt "Settings|"
 msgid "Colors"
 msgstr ""
@@ -4197,8 +4197,8 @@ msgid "Spaces"
 msgstr ""
 
 #: ../src/settings_pages/indentation_page.cpp:161
-#: ../src/settings_pages/printing_page.cpp:103
-#: ../src/theme_editor/theme_page.cpp:160
+#: ../src/settings_pages/printing_page.cpp:106
+#: ../src/theme_editor/theme_page.cpp:166
 msgctxt "Settings|"
 msgid "Size:"
 msgstr ""
@@ -4228,7 +4228,7 @@ msgid "%1 (tab, %2)"
 msgstr ""
 
 #: ../src/settings_pages/margins_page.cpp:51
-#: ../src/settings_pages/printing_page.cpp:57
+#: ../src/settings_pages/printing_page.cpp:59
 msgctxt "Settings|"
 msgid "Margins"
 msgstr ""
@@ -4351,15 +4351,15 @@ msgid "Space around the text"
 msgstr ""
 
 #: ../src/settings_pages/margins_page.cpp:76
-#: ../src/settings_pages/printing_page.cpp:58
-#: ../src/settings_pages/printing_page.cpp:96
+#: ../src/settings_pages/printing_page.cpp:60
+#: ../src/settings_pages/printing_page.cpp:98
 msgctxt "Settings|"
 msgid "Left:"
 msgstr ""
 
 #: ../src/settings_pages/margins_page.cpp:77
-#: ../src/settings_pages/printing_page.cpp:58
-#: ../src/settings_pages/printing_page.cpp:96
+#: ../src/settings_pages/printing_page.cpp:60
+#: ../src/settings_pages/printing_page.cpp:98
 msgctxt "Settings|"
 msgid "Right:"
 msgstr ""
@@ -5407,153 +5407,153 @@ msgctxt "Settings|"
 msgid "Backslash is an escape character"
 msgstr ""
 
-#: ../src/settings_pages/printing_page.cpp:46
+#: ../src/settings_pages/printing_page.cpp:48
 msgctxt "Settings|"
 msgid "Printing"
 msgstr ""
 
-#: ../src/settings_pages/printing_page.cpp:51
+#: ../src/settings_pages/printing_page.cpp:53
 msgctxt "Settings|"
 msgid "Pages"
 msgstr ""
 
-#: ../src/settings_pages/printing_page.cpp:52
+#: ../src/settings_pages/printing_page.cpp:54
 msgctxt "Settings|"
 msgid "Print line numbers"
 msgstr ""
 
-#: ../src/settings_pages/printing_page.cpp:53
+#: ../src/settings_pages/printing_page.cpp:55
 msgctxt "Settings|"
 msgid "A form feed starts a new page"
 msgstr ""
 
-#: ../src/settings_pages/printing_page.cpp:55
+#: ../src/settings_pages/printing_page.cpp:57
 msgctxt "Settings|"
 msgid "As on screen"
 msgstr ""
 
-#: ../src/settings_pages/printing_page.cpp:55
+#: ../src/settings_pages/printing_page.cpp:57
 msgctxt "Settings|"
 msgid "Inverted"
 msgstr ""
 
-#: ../src/settings_pages/printing_page.cpp:55
+#: ../src/settings_pages/printing_page.cpp:57
 msgctxt "Settings|"
 msgid "Black on white"
 msgstr ""
 
-#: ../src/settings_pages/printing_page.cpp:56
+#: ../src/settings_pages/printing_page.cpp:58
 msgctxt "Settings|"
 msgid "No background color"
 msgstr ""
 
-#: ../src/settings_pages/printing_page.cpp:58
+#: ../src/settings_pages/printing_page.cpp:60
 msgctxt "Settings|"
 msgid "Top:"
 msgstr ""
 
-#: ../src/settings_pages/printing_page.cpp:59
+#: ../src/settings_pages/printing_page.cpp:61
 msgctxt "Settings|"
 msgid "Bottom:"
 msgstr ""
 
-#: ../src/settings_pages/printing_page.cpp:61
+#: ../src/settings_pages/printing_page.cpp:63
 msgctxt "Settings|"
 msgid "mm"
 msgstr ""
 
-#: ../src/settings_pages/printing_page.cpp:62
+#: ../src/settings_pages/printing_page.cpp:64
 msgctxt "Settings|"
 msgid "0 is the margin of the printer."
 msgstr ""
 
-#: ../src/settings_pages/printing_page.cpp:63
+#: ../src/settings_pages/printing_page.cpp:65
 msgctxt "Settings|"
 msgid "Header"
 msgstr ""
 
-#: ../src/settings_pages/printing_page.cpp:64
+#: ../src/settings_pages/printing_page.cpp:66
 msgctxt "Settings|"
 msgid "Footer"
 msgstr ""
 
-#: ../src/settings_pages/printing_page.cpp:65
+#: ../src/settings_pages/printing_page.cpp:67
 msgctxt "Settings|"
 msgid "Variables for the header and the footer"
 msgstr ""
 
-#: ../src/settings_pages/printing_page.cpp:66
+#: ../src/settings_pages/printing_page.cpp:68
 msgctxt "Settings|"
 msgid "Variable:"
 msgstr ""
 
-#: ../src/settings_pages/printing_page.cpp:67
+#: ../src/settings_pages/printing_page.cpp:69
 msgctxt "Settings|"
 msgid "Full file name path"
 msgstr ""
 
-#: ../src/settings_pages/printing_page.cpp:67
+#: ../src/settings_pages/printing_page.cpp:69
 msgctxt "Settings|"
 msgid "File name"
 msgstr ""
 
-#: ../src/settings_pages/printing_page.cpp:68
+#: ../src/settings_pages/printing_page.cpp:70
 msgctxt "Settings|"
 msgid "File directory"
 msgstr ""
 
-#: ../src/settings_pages/printing_page.cpp:68
+#: ../src/settings_pages/printing_page.cpp:70
 msgctxt "Settings|"
 msgid "Page"
 msgstr ""
 
-#: ../src/settings_pages/printing_page.cpp:69
+#: ../src/settings_pages/printing_page.cpp:71
 msgctxt "Settings|"
 msgid "Short date format"
 msgstr ""
 
-#: ../src/settings_pages/printing_page.cpp:69
+#: ../src/settings_pages/printing_page.cpp:71
 msgctxt "Settings|"
 msgid "Long date format"
 msgstr ""
 
-#: ../src/settings_pages/printing_page.cpp:70
+#: ../src/settings_pages/printing_page.cpp:72
 msgctxt "Settings|"
 msgid "Time"
 msgstr ""
 
-#: ../src/settings_pages/printing_page.cpp:71
+#: ../src/settings_pages/printing_page.cpp:73
 msgctxt "Settings|"
 msgid "Insert"
 msgstr ""
 
-#: ../src/settings_pages/printing_page.cpp:96
+#: ../src/settings_pages/printing_page.cpp:98
 msgctxt "Settings|"
 msgid "Middle:"
 msgstr ""
 
-#: ../src/settings_pages/printing_page.cpp:101
-#: ../src/theme_editor/theme_page.cpp:159
+#: ../src/settings_pages/printing_page.cpp:103
+#: ../src/theme_editor/theme_page.cpp:165
 msgctxt "Settings|"
 msgid "Font:"
 msgstr ""
 
-#: ../src/settings_pages/printing_page.cpp:103
-#: ../src/theme_editor/theme_page.cpp:160
+#: ../src/settings_pages/printing_page.cpp:106
+#: ../src/theme_editor/theme_page.cpp:166
 msgctxt "Settings|"
 msgid "points"
 msgstr ""
 
-#: ../src/settings_pages/printing_page.cpp:105
-#: ../src/theme_editor/theme_page.cpp:161
-#: ../src/theme_editor/theme_page.cpp:248
+#: ../src/settings_pages/printing_page.cpp:108
+#: ../src/theme_editor/theme_page.cpp:169
+#: ../src/theme_editor/theme_page.cpp:260
 msgctxt "Settings|"
 msgid "Bold"
 msgstr ""
 
-#: ../src/settings_pages/printing_page.cpp:106
-#: ../src/theme_editor/theme_page.cpp:162
-#: ../src/theme_editor/theme_page.cpp:248
+#: ../src/settings_pages/printing_page.cpp:109
+#: ../src/theme_editor/theme_page.cpp:170
+#: ../src/theme_editor/theme_page.cpp:260
 msgctxt "Settings|"
 msgid "Italic"
 msgstr ""
@@ -5568,75 +5568,80 @@ msgctxt "Settings|"
 msgid "Open with Chrono Text"
 msgstr ""
 
-#: ../src/theme_editor/theme_page.cpp:155
+#: ../src/theme_editor/theme_page.cpp:161
 msgctxt "Settings|"
 msgid "Text color:"
 msgstr ""
 
-#: ../src/theme_editor/theme_page.cpp:156
+#: ../src/theme_editor/theme_page.cpp:162
 msgctxt "Settings|"
 msgid "Background color:"
 msgstr ""
 
-#: ../src/theme_editor/theme_page.cpp:163
-#: ../src/theme_editor/theme_page.cpp:249
+#: ../src/theme_editor/theme_page.cpp:171
+#: ../src/theme_editor/theme_page.cpp:261
 msgctxt "Settings|"
 msgid "Underline"
 msgstr ""
 
-#: ../src/theme_editor/theme_page.cpp:233
+#: ../src/theme_editor/theme_page.cpp:245
 msgctxt "Settings|"
 msgid "One value for all styles"
 msgstr ""
 
-#: ../src/theme_editor/theme_page.cpp:137
+#: ../src/theme_editor/theme_page.cpp:143
 msgctxt "Settings|"
 msgid "Click on what you want to change"
 msgstr ""
 
-#: ../src/theme_editor/theme_page.cpp:153
+#: ../src/theme_editor/theme_page.cpp:127
+msgctxt "Settings|"
+msgid "Line height:"
+msgstr ""
+
+#: ../src/theme_editor/theme_page.cpp:159
 msgctxt "Settings|"
 msgid "For all languages"
 msgstr ""
 
-#: ../src/theme_editor/theme_page.cpp:157
+#: ../src/theme_editor/theme_page.cpp:163
 msgctxt "Settings|"
 msgid "Edge:"
 msgstr ""
 
-#: ../src/theme_editor/theme_page.cpp:158
+#: ../src/theme_editor/theme_page.cpp:164
 msgctxt "Settings|"
 msgid "Inside:"
 msgstr ""
 
-#: ../src/theme_editor/theme_page.cpp:234
+#: ../src/theme_editor/theme_page.cpp:246
 msgctxt "Settings|"
 msgid ""
 "The values are those of \"One value for all styles\" in the list of parts "
 "above."
 msgstr ""
 
-#: ../src/theme_editor/theme_page.cpp:247
+#: ../src/theme_editor/theme_page.cpp:259
 msgctxt "Settings|"
 msgid "Text color"
 msgstr ""
 
-#: ../src/theme_editor/theme_page.cpp:247
+#: ../src/theme_editor/theme_page.cpp:259
 msgctxt "Settings|"
 msgid "Background color"
 msgstr ""
 
-#: ../src/theme_editor/theme_page.cpp:247
+#: ../src/theme_editor/theme_page.cpp:259
 msgctxt "Settings|"
 msgid "Font"
 msgstr ""
 
-#: ../src/theme_editor/theme_page.cpp:248
+#: ../src/theme_editor/theme_page.cpp:260
 msgctxt "Settings|"
 msgid "Size"
 msgstr ""
 
-#: ../src/theme_editor/theme_page.cpp:523
+#: ../src/theme_editor/theme_page.cpp:539
 #, qt-format
 msgctxt "Settings|"
 msgid "%1 (not on this computer)"
@@ -9054,23 +9059,23 @@ msgctxt "ThemeEditor|"
 msgid "Tab color 5 in dark mode"
 msgstr ""
 
-#: ../src/theme_editor/theme_page.cpp:125
+#: ../src/theme_editor/theme_page.cpp:131
 msgctxt "ThemeEditor|"
 msgid "Same as normal text"
 msgstr ""
 
-#: ../src/theme_editor/theme_page.cpp:495
+#: ../src/theme_editor/theme_page.cpp:512
 #, qt-format
 msgctxt "ThemeEditor|"
 msgid "This theme file is damaged: %1"
 msgstr ""
 
-#: ../src/theme_editor/theme_page.cpp:500
+#: ../src/theme_editor/theme_page.cpp:517
 msgctxt "ThemeEditor|"
 msgid "This theme has no style of its own for this part."
 msgstr ""
 
-#: ../src/theme_editor/theme_page.cpp:502
+#: ../src/theme_editor/theme_page.cpp:519
 msgctxt "ThemeEditor|"
 msgid "What is grey is the same for all styles, see \"All languages\"."
 msgstr ""
@@ -11050,7 +11055,7 @@ msgctxt "ThemeEditor|"
 msgid "Search results"
 msgstr ""
 
-#: ../src/documents/text_theme.cpp:239
+#: ../src/documents/text_theme.cpp:249
 msgctxt "Themes|"
 msgid "Default"
 msgstr ""
@@ -13357,29 +13362,29 @@ msgctxt "chrono_text::ParameterBox|"
 msgid "%1 of %2"
 msgstr ""
 
-#: ../src/preferences.cpp:214
+#: ../src/preferences.cpp:217
 msgctxt "chrono_text::Preferences|"
 msgid "Imported settings"
 msgstr ""
 
-#: ../src/preferences.cpp:177
+#: ../src/preferences.cpp:180
 msgctxt "chrono_text::Preferences|"
 msgid ""
 "You imported settings that are not saved yet. Save them before the Theme "
 "Editor opens?"
 msgstr ""
 
-#: ../src/preferences.cpp:215
+#: ../src/preferences.cpp:218
 msgctxt "chrono_text::Preferences|"
 msgid "Save"
 msgstr ""
 
-#: ../src/preferences.cpp:235
+#: ../src/preferences.cpp:238
 msgctxt "chrono_text::Preferences|"
 msgid "Import Settings"
 msgstr ""
 
-#: ../src/preferences.cpp:236
+#: ../src/preferences.cpp:239
 #, qt-format
 msgctxt "chrono_text::Preferences|"
 msgid ""
@@ -13389,7 +13394,7 @@ msgid ""
 "%1"
 msgstr ""
 
-#: ../src/preferences.cpp:492
+#: ../src/preferences.cpp:496
 msgctxt "chrono_text::Preferences|"
 msgid ""
 "Every setting will be deleted, your keyboard shortcuts, custom texts, "
@@ -13530,74 +13535,74 @@ msgctxt "chrono_text::ReplaceTextsWindow|"
 msgid "&Cancel"
 msgstr ""
 
-#: ../src/search_results/result_list.cpp:178
-#: ../src/search_results/result_list.cpp:184
+#: ../src/search_results/result_list.cpp:180
+#: ../src/search_results/result_list.cpp:186
 msgctxt "chrono_text::ResultList|"
 msgid "1 hit"
 msgstr ""
 
-#: ../src/search_results/result_list.cpp:178
-#: ../src/search_results/result_list.cpp:184
+#: ../src/search_results/result_list.cpp:180
+#: ../src/search_results/result_list.cpp:186
 #, qt-format
 msgctxt "chrono_text::ResultList|"
 msgid "%1 hits"
 msgstr ""
 
-#: ../src/search_results/result_list.cpp:185
+#: ../src/search_results/result_list.cpp:187
 msgctxt "chrono_text::ResultList|"
 msgid "in 1 file"
 msgstr ""
 
-#: ../src/search_results/result_list.cpp:185
+#: ../src/search_results/result_list.cpp:187
 #, qt-format
 msgctxt "chrono_text::ResultList|"
 msgid "in %1 files"
 msgstr ""
 
-#: ../src/search_results/result_list.cpp:186
+#: ../src/search_results/result_list.cpp:188
 #, qt-format
 msgctxt "chrono_text::ResultList|12 hits / in 3 files / 40"
 msgid "%1 %2 of %3 searched"
 msgstr ""
 
-#: ../src/search_results/result_list.cpp:187
+#: ../src/search_results/result_list.cpp:189
 #, qt-format
 msgctxt "chrono_text::ResultList|12 hits in 3 files of 40 searched / 5"
 msgid "%1, %2 skipped"
 msgstr ""
 
-#: ../src/search_results/result_list.cpp:192
+#: ../src/search_results/result_list.cpp:194
 msgctxt "chrono_text::ResultList|"
 msgid "Normal"
 msgstr ""
 
-#: ../src/search_results/result_list.cpp:192
+#: ../src/search_results/result_list.cpp:194
 msgctxt "chrono_text::ResultList|"
 msgid "Extended"
 msgstr ""
 
-#: ../src/search_results/result_list.cpp:192
+#: ../src/search_results/result_list.cpp:194
 msgctxt "chrono_text::ResultList|"
 msgid "Regular expression"
 msgstr ""
 
-#: ../src/search_results/result_list.cpp:195
+#: ../src/search_results/result_list.cpp:197
 msgctxt "chrono_text::ResultList|"
 msgid "Case"
 msgstr ""
 
-#: ../src/search_results/result_list.cpp:197
+#: ../src/search_results/result_list.cpp:199
 msgctxt "chrono_text::ResultList|"
 msgid "Word"
 msgstr ""
 
-#: ../src/search_results/result_list.cpp:203
+#: ../src/search_results/result_list.cpp:205
 #, qt-format
 msgctxt "chrono_text::ResultList|"
 msgid "Search \"%1\" (%2) [%3]"
 msgstr ""
 
-#: ../src/search_results/result_list.cpp:204
+#: ../src/search_results/result_list.cpp:206
 msgctxt "chrono_text::ResultList|"
 msgid "(stopped)"
 msgstr ""

@@ -16,9 +16,10 @@
 #include <QTranslator>
 
 // --- Version ------------------------------------------------------------
-// application_setup.cpp 0.2.93
+// application_setup.cpp 0.2.114
 
 // --- Version history ----------------------------------------------------
+// v0.2.114: The fonts Cascadia Code and Cascadia Mono
 // v0.2.93: What to say about the folder of the settings
 // v0.1.48: Menus and lists open inside the window
 // v0.0.29: Hands the look to the windows with sections
@@ -36,7 +37,12 @@ void setUpApplication()
     // The program's text is Noto Sans 10pt, never the desktop's font or size (application-requirements.md, sections
     // 10.1 item 4 and 14); the editing area chooses its own font.
     for (const char *file : {":/fonts/NotoSans-Regular.ttf", ":/fonts/NotoSans-Bold.ttf",
-                             ":/fonts/NotoSansMono-Regular.ttf"})
+                             ":/fonts/NotoSansMono-Regular.ttf",
+                             // Only for the editing area, where a theme can name them.
+                             ":/fonts/cascadia/CascadiaCode-Regular.ttf", ":/fonts/cascadia/CascadiaCode-Bold.ttf",
+                             ":/fonts/cascadia/CascadiaCode-Italic.ttf", ":/fonts/cascadia/CascadiaCode-BoldItalic.ttf",
+                             ":/fonts/cascadia/CascadiaMono-Regular.ttf", ":/fonts/cascadia/CascadiaMono-Bold.ttf",
+                             ":/fonts/cascadia/CascadiaMono-Italic.ttf", ":/fonts/cascadia/CascadiaMono-BoldItalic.ttf"})
         QFontDatabase::addApplicationFont(QLatin1String(file));
     QFont font = QApplication::font();
     font.setFamily(QStringLiteral("Noto Sans"));
