@@ -22,6 +22,7 @@
 #include "documents/all_styles.h"
 #include "documents/text_font.h"
 #include "documents/text_look.h"
+#include "documents/text_scaling.h"
 #include "documents/text_theme.h"
 
 #include <QObject>
@@ -32,9 +33,10 @@
 class ScintillaEditBase;
 
 // --- Version ------------------------------------------------------------
-// text_styler.h 0.2.116
+// text_styler.h 0.2.121
 
 // --- Version history ----------------------------------------------------
+// v0.2.121: One level of text area scaling for every tab
 // v0.2.116: A font that is missing becomes the one given, at last Cascadia Mono
 // v0.2.115: The font, size and line height of Settings
 // v0.2.114: Fonts that were installed while the program runs
@@ -120,6 +122,8 @@ public:
     void setOwnKeywords(const own_words::Keywords &keywords);
     // Colours every tab with another theme.
     void setTheme(const QString &themeName);
+    // The level of text area scaling, the same in every tab.
+    TextScaling &scaling() const { return *m_scaling; }
 
 signals:
     // Every tab has the colours of another theme.
@@ -157,6 +161,7 @@ private:
     TextTheme m_theme;
     TextLook m_look;
     std::map<Document *, QString> m_applied;
+    TextScaling *m_scaling;
 };
 
 } // namespace chrono_text

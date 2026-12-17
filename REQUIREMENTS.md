@@ -405,6 +405,14 @@ to 4), and the owner's decisions.
       changed. A change shows in every tab at once, and Cancel brings back what was there; the zoom works on top of the size. The four are kept
       with the settings, go with Export and Import, and Restore Defaults brings back the first values. Printing
       keeps its own fonts for the Header and Footer; the text on paper follows the screen (the owner, 17 December 2026).
+      Under the font group, the group "Text area scaling": a horizontal slider from −9 to +9 points in steps of 1, minus left and plus right, with a tick mark at every
+      stop and a larger one at 0 in the middle, and at its right the value with sign and unit: "+2 points", "0 points", "−3 points". The number is added to the
+      font size of every part of the text. It is one level for every tab and both text areas at once, also a new, moved or cloned tab; it is not a font size, so a
+      theme's own size never overrules it. View › Zoom › Zoom In and Zoom Out move it one step, up to +9 and down to −9, and Restore Default Zoom sets it to 0,
+      through the menu, their keys (Ctrl+Num+, Ctrl+Num-, Ctrl+Num/ or what the user assigns in Keyboard Shortcuts) and Ctrl with the mouse wheel; these keep it
+      at once, and an open Settings window follows. The slider shows its level in every tab at once, and Cancel brings back what was there. The level is kept with
+      the settings and comes back at the next start, goes with Export and Import, and Restore Defaults and a factory reset give 0 (the owner, 17 December 2026,
+      decision 204).
    3. Caret and lines. Caret: the width 0, 1 (the default), 2 or 3 pixels, Block or Block after; Blink (on), from 50 to
       2500 ms in steps of 50 (600). Current line: None, Highlight the background (the default) or Frame, 1 to 6 px wide
       (1). Word wrap: Wrap long lines in every new tab (off), also in each file that is opened; wrapped lines start at the left (Default), at the indent (Aligned, the
@@ -966,11 +974,11 @@ to 4), and the owner's decisions.
 ### Two texts side by side (the View menu; description 20, version 14)
 
 1. Move to Other View takes the tab to a second area with its own tab bar beside the first; Clone to Other View shows the same text in both. Both are in the View menu and in the menu of a tab. The last tab of the first area can't be moved away: the item is grey. The second area closes with its last tab; when the first one loses its last tab by closing, the second takes its place.
-2. A clone is one document: a change shows at once in both, with one Undo, one state of changes, one set of bookmarks, the same hidden lines, and the same word wrap. The caret, scrolling, folding and zoom are each area's own. A cloned tab has no second clone. Moving it to the other area closes it here.
+2. A clone is one document: a change shows at once in both, with one Undo, one state of changes, one set of bookmarks, the same hidden lines, and the same word wrap. The caret, scrolling and folding are each area's own; the zoom is the one level of text area scaling. A cloned tab has no second clone. Moving it to the other area closes it here.
 3. The line between the two can be dragged; a double click makes both equal; a right click on it offers Rotate to Right and Rotate to Left, which put the areas beside or below each other. Place and direction are remembered. A tab can be dragged from one tab bar to the other, not when the order is locked.
 4. Every command works on the area that had the focus last: the bar on its active tab is blue, that in the other area grey. Focus on Another View (F8) goes to the other one. A new tab opens there, and View › Tab, Close All to the Left and Close All to the Right count only its tabs. A file that is open in either area is shown there, not opened again.
 5. Closing one of two clones never asks and loses nothing; closing the last one asks as always. Save All, Close All, Find All in All Opened Documents, Replace All in All Opened Documents and the number of files count a clone once. Close All But Active Document leaves only the active tab.
-6. Synchronize Vertical Scrolling and Synchronize Horizontal Scrolling: both areas move the same number of lines or columns, from where they stood when it was switched on; another tab in one of them starts from where it stands then. Zoom › Synchronize Across Views: both have the same zoom. The three are grey, and off, without a second area, and a start begins with them off.
+6. Synchronize Vertical Scrolling and Synchronize Horizontal Scrolling: both areas move the same number of lines or columns, from where they stood when it was switched on; another tab in one of them starts from where it stands then. The two are grey, and off, without a second area, and a start begins with them off.
 7. Post-It and Distraction Free Mode show only the area in use; Full Screen shows both.
 8. The areas, which tab stands where, the clones and their places are kept for the next start, unsaved changes included, also after a crash. A list of tabs of an older version opens as before, in one area.
 

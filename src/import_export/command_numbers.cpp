@@ -26,9 +26,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// command_numbers.cpp 0.2.97
+// command_numbers.cpp 0.2.121
 
 // --- Version history ----------------------------------------------------
+// v0.2.121: Synchronize Across Views of Zoom has no command here
 // v0.2.97: Initial release
 
 namespace chrono_text {
@@ -240,7 +241,6 @@ QString ofMenuItem(int number)
         {44024, "View/Zoom/Zoom Out (Ctrl+Mouse Wheel Down)"},
         {44025, "View/Show Symbol/Show Space and Tab"},
         {44026, "View/Show Symbol/Show End of Line"},
-        {44027, "View/Zoom/Synchronize Across Views"},
         {44029, "View/Unfold All"},
         {44030, "View/Fold Current Level"},
         {44031, "View/Unfold Current Level"},

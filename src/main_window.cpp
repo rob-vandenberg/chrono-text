@@ -99,9 +99,10 @@
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// main_window.cpp 0.2.116
+// main_window.cpp 0.2.121
 
 // --- Version history ----------------------------------------------------
+// v0.2.121: The level of text area scaling comes back at the start and is kept at once
 // v0.2.116: Whether the lists of fonts show only monospaced ones
 // v0.2.115: The font, size and line height of Settings
 // v0.2.108: Asks for the window Edit Macros
@@ -217,6 +218,12 @@ MainWindow::MainWindow(QSettings *settings, const QString &backupFolder, QWidget
                                             chrono_text::keptTextLook(settings), chrono_text::all_styles::kept(settings),
                                             chrono_text::text_font::kept(settings));
     chrono_text::InstalledFonts::instance().setOnlyMonospaced(chrono_text::text_font::onlyMonospaced(settings));
+    if (settings != nullptr)
+        m_styler->scaling().setLevel(chrono_text::text_scaling::kept(*settings));
+    connect(&m_styler->scaling(), &chrono_text::TextScaling::levelChanged, this, [this](int level) {
+        if (m_settings != nullptr)
+            chrono_text::text_scaling::keep(*m_settings, level);
+    });
     m_editing = new chrono_text::TextEditing(m_tabs, chrono_text::keptTypingRules(settings), chrono_text::keptIndentation(settings));
     // Before the tabs of the last time come back.
     const chrono_text::LanguageSettings languages = chrono_text::keptLanguageSettings(settings);

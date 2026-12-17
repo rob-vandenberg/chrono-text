@@ -1,9 +1,10 @@
 #include "menus.h"
 
 // --- Version ------------------------------------------------------------
-// view_menu.cpp 0.2.95
+// view_menu.cpp 0.2.121
 
 // --- Version history ----------------------------------------------------
+// v0.2.121: Synchronize Across Views is gone from Zoom: there is one level for all
 // v0.2.95: Text Direction is gone
 // v0.2.86: Function List
 // v0.2.85: Folder as Workspace
@@ -41,8 +42,6 @@ const MenuDefinition &viewMenu()
         {1, QT_TRANSLATE_NOOP("Menu", "Zoom &In (Ctrl+Mouse Wheel Up)"), "Ctrl+Num++", Command::ZoomIn},
         {1, QT_TRANSLATE_NOOP("Menu", "Zoom &Out (Ctrl+Mouse Wheel Down)"), "Ctrl+Num+-", Command::ZoomOut},
         {1, QT_TRANSLATE_NOOP("Menu", "&Restore Default Zoom"), "Ctrl+Num+/", Command::RestoreDefaultZoom},
-        {1, menuSeparator},
-        {1, QT_TRANSLATE_NOOP("Menu", "&Synchronize Across Views"), "", Command::SynchronizeZoom},
         {0, QT_TRANSLATE_NOOP("Menu", "&Move/Clone Current Document")},
         {1, QT_TRANSLATE_NOOP("Menu", "&Move to Other View"), "", Command::MoveToOtherView},
         {1, QT_TRANSLATE_NOOP("Menu", "&Clone to Other View"), "", Command::CloneToOtherView},

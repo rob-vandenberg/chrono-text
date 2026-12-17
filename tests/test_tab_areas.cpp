@@ -58,9 +58,10 @@
 #include <optional>
 
 // --- Version ------------------------------------------------------------
-// test_tab_areas.cpp 0.2.84
+// test_tab_areas.cpp 0.2.121
 
 // --- Version history ----------------------------------------------------
+// v0.2.121: One zoom for both areas; Synchronize Zoom is gone
 // v0.2.84: Searching, replacing, Go to, the status bar, read-only and monitoring with two areas
 // v0.2.83: Initial release
 
@@ -211,7 +212,7 @@ void TestTabAreas::aTabMovesAndComesBack()
 {
     open(1);
     QVERIFY(!action(Command::MoveToOtherView)->isEnabled());  // the only tab
-    for (const Command command : {Command::FocusOtherView, Command::SynchronizeVertical, Command::SynchronizeHorizontal, Command::SynchronizeZoom})
+    for (const Command command : {Command::FocusOtherView, Command::SynchronizeVertical, Command::SynchronizeHorizontal})
         QVERIFY(!action(command)->isEnabled());
     open(3);
     Document *moved = named('c');
@@ -269,9 +270,9 @@ void TestTabAreas::aCloneSharesTheText()
     run(Command::Undo);
     QVERIFY(!text(area(1)).endsWith("typed here"));
     QVERIFY(!document->isUnsaved());
-    // Each its own zoom and folding; wrapping is the document's.
+    // Each its own folding; wrapping is the document's, the zoom of all.
     area(1)->send(SCI_SETZOOM, 5);
-    QCOMPARE(area(0)->send(SCI_GETZOOM), Scintilla::sptr_t(0));
+    QCOMPARE(area(0)->send(SCI_GETZOOM), Scintilla::sptr_t(5));
     run(Command::WordWrap);
     QCOMPARE(area(0)->send(SCI_GETWRAPMODE), area(1)->send(SCI_GETWRAPMODE));
     QCOMPARE(area(1)->send(SCI_GETWRAPMODE), Scintilla::sptr_t(SC_WRAP_WORD));
@@ -357,7 +358,7 @@ void TestTabAreas::theCommandsFollowTheFocus()
     run(Command::ToggleBookmark);
     QCOMPARE(bookmarks::lines(area(0)), (std::vector<bookmarks::Line>{20, 50}));
     run(Command::ZoomIn);
-    QCOMPARE(area(0)->send(SCI_GETZOOM), Scintilla::sptr_t(0));
+    QCOMPARE(area(0)->send(SCI_GETZOOM), Scintilla::sptr_t(1));
     QCOMPARE(area(1)->send(SCI_GETZOOM), Scintilla::sptr_t(1));
     // A new tab and the tabs' own commands are of the area in use.
     run(Command::New);
@@ -571,8 +572,6 @@ void TestTabAreas::zoomingTogether()
     open(2);
     run(Command::MoveToOtherView);
     run(Command::ZoomIn);
-    QCOMPARE(area(0)->send(SCI_GETZOOM), Scintilla::sptr_t(0));
-    run(Command::SynchronizeZoom);
     QCOMPARE(area(0)->send(SCI_GETZOOM), Scintilla::sptr_t(1));
     tabs()->useArea(0);
     run(Command::ZoomIn);

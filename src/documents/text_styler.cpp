@@ -43,9 +43,10 @@
 #include <array>
 
 // --- Version ------------------------------------------------------------
-// text_styler.cpp 0.2.116
+// text_styler.cpp 0.2.121
 
 // --- Version history ----------------------------------------------------
+// v0.2.121: One level of text area scaling for every tab
 // v0.2.116: A font that is missing becomes the one given, at last Cascadia Mono
 // v0.2.115: The font, size and line height of Settings
 // v0.2.114: The height of the lines; fonts that were installed while the program runs; the plain Cascadia in place of one with more signs
@@ -333,6 +334,7 @@ TextStyler::TextStyler(DocumentTabs *tabs, bool dark, ModeThemes themes, TextLoo
     , m_written(text_themes::load(themeInUse(), dark ? text_themes::darkDefault : text_themes::lightDefault))
     , m_theme(text_font::applied(all_styles::applied(m_written, m_allStyles), m_textFont))
     , m_look(std::move(look))
+    , m_scaling(new TextScaling(tabs))
 {
     m_tabs->setBorder(m_look.margins.border);
     useOwnExtensions();

@@ -16,6 +16,7 @@
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 #include "application_setup.h"
+#include "documents/document.h"
 #include "documents/document_tabs.h"
 #include "documents/text_styler.h"
 #include "documents/text_theme.h"
@@ -26,6 +27,7 @@
 #include "settings_pages/caret_page.h"
 #include "settings_pages/colors_page.h"
 #include "settings_pages/margins_page.h"
+#include "settings_pages/scaling_slider.h"
 #include "shared/sections_window/c_settings_window.h"
 
 #include <ScintillaEditBase.h>
@@ -40,6 +42,7 @@
 #include <QLabel>
 #include <QLineEdit>
 #include <QPushButton>
+#include <QSlider>
 #include <QSettings>
 #include <QSpinBox>
 #include <QStandardPaths>
@@ -50,9 +53,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_settings_appearance.cpp 0.2.117
+// test_settings_appearance.cpp 0.2.121
 
 // --- Version history ----------------------------------------------------
+// v0.2.121: Text area scaling: one level for every tab, the zoom commands, the next start, Export and Import
 // v0.2.117: Localization stands between Search and Languages
 // v0.2.101: The color of selected text is chosen in the Theme Editor
 // v0.2.94: Mark all occurrences works
@@ -75,6 +79,8 @@ using chrono_text::CaretLook;
 using chrono_text::CaretPage;
 using chrono_text::ColorsPage;
 using chrono_text::MarginsPage;
+using chrono_text::ScalingSlider;
+namespace text_scaling = chrono_text::text_scaling;
 namespace text_themes = chrono_text::text_themes;
 
 namespace {
@@ -116,6 +122,9 @@ private slots:
     void greySettingsChangeAndKeepNothing();
     void theWheelScrollsThePage();
     void theFieldsOfAGroupStartAtTheSamePlace();
+    void theScalingIsOneLevelForEveryTab();
+    void theZoomCommandsMoveTheLevel();
+    void theLevelIsKeptForTheNextStartAndGoesWithExportAndImport();
 
 private:
     void startProgram();
@@ -168,6 +177,91 @@ void TestSettingsAppearance::writeTheme(const QString &name, const QByteArray &t
     file.write(text);
 }
 
+void TestSettingsAppearance::theScalingIsOneLevelForEveryTab()
+{
+    const auto zooms = [this] {
+        QList<Scintilla::sptr_t> each;
+        for (const chrono_text::Document *document : m_window->documentTabs()->documents())
+            each.append(document->textArea()->send(SCI_GETZOOM));
+        return each;
+    };
+    ScalingSlider *scaling = section()->scalingSlider();
+    QCOMPARE(scaling->slider()->minimum(), -9);
+    QCOMPARE(scaling->slider()->maximum(), 9);
+    QCOMPARE(scaling->valueLabel()->text(), QString("0 points"));
+    m_window->actionFor(Command::New)->trigger();
+    scaling->slider()->setValue(2);
+    QCOMPARE(scaling->valueLabel()->text(), QString("+2 points"));
+    QCOMPARE(zooms(), (QList<Scintilla::sptr_t>{2, 2}));
+    QVERIFY(section()->hasChanges());
+    scaling->slider()->setValue(-3);
+    QCOMPARE(scaling->valueLabel()->text(), QString::fromUtf8("\u22123 points"));
+    QCOMPARE(zooms(), (QList<Scintilla::sptr_t>{-3, -3}));
+    section()->revert();
+    QCOMPARE(scaling->value(), 0);
+    QCOMPARE(zooms(), (QList<Scintilla::sptr_t>{0, 0}));
+    QVERIFY(!section()->hasChanges());
+    scaling->slider()->setValue(2);
+    section()->save();
+    QCOMPARE(text_scaling::kept(*m_settings), 2);
+    // A new tab has it at once.
+    m_window->actionFor(Command::New)->trigger();
+    QCOMPARE(zooms(), (QList<Scintilla::sptr_t>{2, 2, 2}));
+    section()->restoreDefaults();
+    QCOMPARE(scaling->value(), 0);
+    QCOMPARE(zooms(), (QList<Scintilla::sptr_t>{0, 0, 0}));
+}
+
+void TestSettingsAppearance::theZoomCommandsMoveTheLevel()
+{
+    ScalingSlider *scaling = section()->scalingSlider();
+    m_window->actionFor(Command::New)->trigger();
+    ScintillaEditBase *other = m_window->documentTabs()->documents().front()->textArea();
+    for (int step = 0; step < 12; ++step)
+        m_window->actionFor(Command::ZoomIn)->trigger();
+    QCOMPARE(m_window->textArea()->send(SCI_GETZOOM), Scintilla::sptr_t(9));
+    QCOMPARE(other->send(SCI_GETZOOM), Scintilla::sptr_t(9));
+    QCOMPARE(scaling->value(), 9);
+    QCOMPARE(text_scaling::kept(*m_settings), 9);
+    QVERIFY(!section()->hasChanges());
+    m_window->actionFor(Command::ZoomOut)->trigger();
+    QCOMPARE(scaling->value(), 8);
+    m_window->actionFor(Command::RestoreDefaultZoom)->trigger();
+    QCOMPARE(scaling->value(), 0);
+    QCOMPARE(other->send(SCI_GETZOOM), Scintilla::sptr_t(0));
+    for (int step = 0; step < 12; ++step)
+        m_window->actionFor(Command::ZoomOut)->trigger();
+    QCOMPARE(scaling->value(), -9);
+    // A text area that zooms itself, as with Ctrl and the mouse wheel.
+    other->send(SCI_ZOOMIN);
+    QCOMPARE(m_window->textArea()->send(SCI_GETZOOM), Scintilla::sptr_t(-8));
+    QCOMPARE(scaling->value(), -8);
+    QCOMPARE(text_scaling::kept(*m_settings), -8);
+}
+
+void TestSettingsAppearance::theLevelIsKeptForTheNextStartAndGoesWithExportAndImport()
+{
+    m_window->actionFor(Command::ZoomIn)->trigger();
+    m_window->actionFor(Command::ZoomIn)->trigger();
+    startProgram();
+    QCOMPARE(m_window->textArea()->send(SCI_GETZOOM), Scintilla::sptr_t(2));
+    QCOMPARE(section()->scalingSlider()->value(), 2);
+    QSettings exported(m_folder->filePath("exported.conf"), QSettings::IniFormat);
+    section()->write(exported);
+    QCOMPARE(text_scaling::kept(exported), 2);
+    QSettings imported(m_folder->filePath("imported.conf"), QSettings::IniFormat);
+    text_scaling::keep(imported, -4);
+    section()->load(imported);
+    QCOMPARE(m_window->textArea()->send(SCI_GETZOOM), Scintilla::sptr_t(-4));
+    QVERIFY(section()->hasChanges());
+    // A level beyond the limits, or no number, is 0.
+    for (const QVariant &wrong : {QVariant(12), QVariant("big")}) {
+        imported.setValue("text-area/scaling", wrong);
+        section()->load(imported);
+        QCOMPARE(section()->scalingSlider()->value(), 0);
+    }
+}
+
 void TestSettingsAppearance::startProgram()
 {
     endProgram();
@@ -207,9 +301,10 @@ void TestSettingsAppearance::theSectionsStandInTheirOrder()
     // Appearance itself has no page.
     m_preferences->window()->setCurrentSection(1);
     QCOMPARE(m_preferences->window()->currentSection(), 2);
-    QCOMPARE(section()->groupCount(), 3);
+    QCOMPARE(section()->groupCount(), 4);
     QCOMPARE(section()->groupHeading(0)->text(), QString("Theme in light mode"));
     QCOMPARE(section()->groupHeading(1)->text(), QString("Theme in dark mode"));
+    QCOMPARE(section()->groupHeading(3)->text(), QString("Text area scaling"));
 }
 
 void TestSettingsAppearance::theListsHoldEveryTheme()

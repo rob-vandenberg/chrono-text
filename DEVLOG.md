@@ -550,6 +550,10 @@ The Theme Editor has a line height for the whole text, from 100 to 200%. The up 
 
 Settings › Text area › Theme has a group for the font of the text area: Font family, Font size, Line height and "Allow themes to override these settings". With the box ticked a theme's own font wins; without it every theme uses the font, size and line height of Settings, and the Theme Editor shows those three gray.
 
+## 0.2.121 (17 December 2026)
+
+Text area scaling: the zoom is one level for every tab and both text areas, a number of points from −9 to +9 added to the size of every part of the text (decision 204). Settings › Text area › Theme has the group "Text area scaling" under the font group: a slider with a tick mark at every stop, a larger one at 0, and the value at its right, as "+2 points". View › Zoom › Zoom In, Zoom Out and Restore Default Zoom, their keys and Ctrl with the mouse wheel move the same level and keep it at once; it comes back at the next start and goes with Export and Import. Synchronize Across Views is gone from View › Zoom: with one level there is nothing left to synchronize. Importing the reference program's main settings file is left for a later version that imports it as a whole.
+
 ## 0.2.120 (17 December 2026)
 
 Keys of the number pad work: Qt on X11 never runs a shortcut of the number pad itself, it only matches the key of the main row, so Chrono Text runs them itself. Ctrl+Num+, Ctrl+Num-, Ctrl+Num/ and Ctrl+Num1 to Ctrl+Num9 reach their own commands, never those of the main row, and the other way round. Such a key has one name wherever it is shown, as Ctrl+Num+ in place of Qt's Ctrl+Num++; the settings file keeps Qt's way of writing.

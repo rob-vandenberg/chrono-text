@@ -29,9 +29,10 @@
 #include <cmath>
 
 // --- Version ------------------------------------------------------------
-// area_commands.cpp 0.2.83
+// area_commands.cpp 0.2.121
 
 // --- Version history ----------------------------------------------------
+// v0.2.121: Synchronize Zoom is gone: the zoom is one level for all
 // v0.2.83: Initial release
 
 namespace chrono_text {
@@ -49,7 +50,7 @@ AreaCommands::AreaCommands(DocumentTabs *tabs, QSettings *settings, const std::m
     , m_settings(settings)
     , m_actions(actions)
 {
-    for (const Command command : {Command::SynchronizeVertical, Command::SynchronizeHorizontal, Command::SynchronizeZoom})
+    for (const Command command : {Command::SynchronizeVertical, Command::SynchronizeHorizontal})
         m_actions.at(command)->setCheckable(true);
     if (m_settings != nullptr) {
         m_tabs->setTurn(m_settings->value(turnKey, m_tabs->turn()).toInt());
@@ -76,7 +77,7 @@ void AreaCommands::showUsable()
     m_actions.at(Command::MoveToOtherView)->setEnabled(m_tabs->mayMove());
     m_actions.at(Command::CloneToOtherView)->setEnabled(m_tabs->current() != nullptr && !m_tabs->isCloned(m_tabs->current()));
     m_actions.at(Command::FocusOtherView)->setEnabled(isSplit);
-    for (const Command command : {Command::SynchronizeVertical, Command::SynchronizeHorizontal, Command::SynchronizeZoom}) {
+    for (const Command command : {Command::SynchronizeVertical, Command::SynchronizeHorizontal}) {
         m_actions.at(command)->setEnabled(isSplit);
         if (!isSplit)
             m_actions.at(command)->setChecked(false);
@@ -99,7 +100,6 @@ void AreaCommands::follow()
         if (text == nullptr)
             continue;
         connect(text, &ScintillaEditBase::updateUi, this, [this, area](Scintilla::Update updated) { scrolled(area, updated); });
-        connect(text, &ScintillaEditBase::zoom, this, [this, area] { zoomed(area); });
     }
     if (isOther)
         measure();
@@ -155,15 +155,6 @@ void AreaCommands::scrolled(int area, Scintilla::Update updated)
     }
 }
 
-void AreaCommands::zoomed(int area)
-{
-    if (m_isZooming || !isOn(Command::SynchronizeZoom) || m_texts[0] == nullptr || m_texts[1] == nullptr)
-        return;
-    m_isZooming = true;
-    m_texts.at(static_cast<std::size_t>(1 - area))->send(SCI_SETZOOM, static_cast<Scintilla::uptr_t>(m_texts.at(static_cast<std::size_t>(area))->send(SCI_GETZOOM)));
-    m_isZooming = false;
-}
-
 bool AreaCommands::run(Command command)
 {
     switch (command) {
@@ -180,9 +171,6 @@ bool AreaCommands::run(Command command)
     case Command::SynchronizeVertical:
     case Command::SynchronizeHorizontal:
         measure();
-        return true;
-    case Command::SynchronizeZoom:
-        zoomed(m_tabs->areaInUse());
         return true;
     default:
         return false;

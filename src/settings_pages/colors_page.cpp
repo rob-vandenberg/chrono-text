@@ -23,6 +23,7 @@
 #include "settings/scaled_sizes.h"
 #include "settings_pages/font_family_list.h"
 #include "settings_pages/font_size_list.h"
+#include "settings_pages/scaling_slider.h"
 
 #include <QCheckBox>
 #include <QComboBox>
@@ -35,9 +36,10 @@
 #include <QVBoxLayout>
 
 // --- Version ------------------------------------------------------------
-// colors_page.cpp 0.2.116
+// colors_page.cpp 0.2.121
 
 // --- Version history ----------------------------------------------------
+// v0.2.121: The group Text area scaling, under the font group
 // v0.2.116: The font group works at once; the list of fonts is a FontFamilyList, with Only monospaced
 // v0.2.115: Font family, Font size, Line height and whether themes may override them
 // v0.2.101: The color of selected text is chosen in the Theme Editor
@@ -116,6 +118,7 @@ ColorsPage::ColorsPage(TextStyler &styler, QSettings &settings)
     showTexts();
     use(m_saved);
     addFontGroup();
+    addScalingGroup();
     connect(&m_styler, &TextStyler::themeRenamed, this, [this](const QString &from, const QString &to) {
         for (QString *each : {&m_saved.light, &m_saved.dark}) {
             if (*each == from)
@@ -181,6 +184,38 @@ void ColorsPage::addFontGroup()
     showFont(m_savedFont);
 }
 
+void ColorsPage::addScalingGroup()
+{
+    m_scaling = new ScalingSlider;
+    guardFromWheel(m_scaling->slider());
+    group(QT_TRANSLATE_NOOP("Settings", "Text area scaling"))->addWidget(m_scaling);
+    TextScaling &scaling = m_styler.scaling();
+    m_savedLevel = scaling.level();
+    m_scaling->setLevel(m_savedLevel);
+    connect(m_scaling, &ScalingSlider::valueChanged, this, [this](int level) {
+        m_isSliding = true;
+        m_styler.scaling().setLevel(level);
+        m_isSliding = false;
+        emit changed();
+    });
+    // Zoom In, Zoom Out and Restore Default Zoom keep the level at once: the window shows it as saved.
+    connect(&scaling, &TextScaling::levelChanged, this, [this](int level) {
+        if (m_isSliding)
+            return;
+        m_scaling->setLevel(level);
+        m_savedLevel = level;
+        emit changed();
+    });
+}
+
+void ColorsPage::showLevel(int level)
+{
+    m_scaling->setLevel(level);
+    m_isSliding = true;
+    m_styler.scaling().setLevel(level);
+    m_isSliding = false;
+}
+
 void ColorsPage::takeFont()
 {
     m_styler.setTextFont(m_shown);
@@ -202,7 +237,7 @@ void ColorsPage::showFont(const TextFont &font)
 
 bool ColorsPage::hasChanges() const
 {
-    return m_shown != m_savedFont || m_styler.modeThemes() != m_saved || (m_selectionBefore && m_styler.look().hasOwnSelectionColor != *m_selectionBefore);
+    return m_shown != m_savedFont || m_scaling->value() != m_savedLevel || m_styler.modeThemes() != m_saved || (m_selectionBefore && m_styler.look().hasOwnSelectionColor != *m_selectionBefore);
 }
 
 void ColorsPage::save()
@@ -215,6 +250,8 @@ void ColorsPage::save()
     m_selectionBefore.reset();
     m_savedFont = m_shown;
     text_font::keep(m_settings, m_shown);
+    m_savedLevel = m_scaling->value();
+    text_scaling::keep(m_settings, m_savedLevel);
 }
 
 void ColorsPage::revert()
@@ -224,6 +261,7 @@ void ColorsPage::revert()
     m_selectionBefore.reset();
     use(m_saved);
     showFont(m_savedFont);
+    showLevel(m_savedLevel);
 }
 
 void ColorsPage::write(QSettings &settings) const
@@ -233,6 +271,7 @@ void ColorsPage::write(QSettings &settings) const
     keepSelectionColor(settings, m_styler.look());
     text_font::keep(settings, m_shown);
     text_font::keepOnlyMonospaced(settings, m_onlyMonospaced->isChecked());
+    text_scaling::keep(settings, m_scaling->value());
 }
 
 QString ColorsPage::importNote() const
@@ -262,6 +301,7 @@ void ColorsPage::load(const QSettings &settings)
     use({kept(lightKey, text_themes::lightDefault), kept(darkKey, text_themes::darkDefault)});
     showFont(text_font::kept(&settings));
     m_onlyMonospaced->setChecked(text_font::onlyMonospaced(&settings));
+    showLevel(text_scaling::kept(settings));
     emit changed();
 }
 
@@ -270,6 +310,7 @@ void ColorsPage::restoreDefaults()
     use({});
     showFont({});
     m_onlyMonospaced->setChecked(true);
+    showLevel(0);
     emit changed();
 }
 

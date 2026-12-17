@@ -29,9 +29,10 @@ class QComboBox;
 class QSettings;
 
 // --- Version ------------------------------------------------------------
-// colors_page.h 0.2.116
+// colors_page.h 0.2.121
 
 // --- Version history ----------------------------------------------------
+// v0.2.121: The group Text area scaling, under the font group
 // v0.2.116: The font group works at once; the list of fonts is a FontFamilyList, with Only monospaced
 // v0.2.115: Font family, Font size, Line height and whether themes may override them
 // v0.2.101: The color of selected text is chosen in the Theme Editor
@@ -50,6 +51,7 @@ namespace chrono_text {
 
 class FontFamilyList;
 class FontSizeList;
+class ScalingSlider;
 
 // The themes the settings keep for light and dark mode; the defaults when there are none.
 ModeThemes keptModeThemes(const QSettings *settings);
@@ -82,6 +84,7 @@ public:
     QSpinBox *lineHeightBox() const { return m_lineHeight; }
     QCheckBox *themesDecideBox() const { return m_themesDecide; }
     QCheckBox *onlyMonospacedBox() const { return m_onlyMonospaced; }
+    ScalingSlider *scalingSlider() const { return m_scaling; }
     // Says that the tabs show another theme now, that of the Theme Editor.
     QLabel *editorNote() const { return m_editorNote; }
 
@@ -97,6 +100,9 @@ private:
     // Shows it, and the tabs have it at once.
     void showFont(const TextFont &font);
     void takeFont();
+    void addScalingGroup();
+    // Shows it, and the tabs have it at once, as when the user chose it.
+    void showLevel(int level);
 
     TextStyler &m_styler;
     QSettings &m_settings;
@@ -116,6 +122,9 @@ private:
     FontSizeList *m_sizes;
     QSpinBox *m_lineHeight;
     QCheckBox *m_themesDecide;
+    ScalingSlider *m_scaling;
+    int m_savedLevel = 0;  // until Apply or OK
+    bool m_isSliding = false;
 };
 
 } // namespace chrono_text

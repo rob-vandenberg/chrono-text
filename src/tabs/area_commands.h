@@ -31,9 +31,10 @@ class QAction;
 class QSettings;
 
 // --- Version ------------------------------------------------------------
-// area_commands.h 0.2.83
+// area_commands.h 0.2.121
 
 // --- Version history ----------------------------------------------------
+// v0.2.121: Synchronize Zoom is gone: the zoom is one level for all
 // v0.2.83: Initial release
 
 namespace chrono_text {
@@ -58,7 +59,6 @@ private:
     // Where the two stand now is what stays the same from now on.
     void measure();
     void scrolled(int area, Scintilla::Update updated);
-    void zoomed(int area);
     long long placeOf(int area, bool isVertical) const;
     void moveTo(int area, bool isVertical, long long place);
 
@@ -72,7 +72,6 @@ private:
     };
     Axis m_vertical;
     Axis m_horizontal;
-    bool m_isZooming = false;
 };
 
 } // namespace chrono_text

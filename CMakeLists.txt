@@ -1,10 +1,11 @@
 cmake_minimum_required(VERSION 3.16)
-project(chrono-text VERSION 0.2.120 LANGUAGES CXX)
+project(chrono-text VERSION 0.2.121 LANGUAGES CXX)
 
 # --- Version ------------------------------------------------------------
-# CMakeLists.txt 0.2.120
+# CMakeLists.txt 0.2.121
 
 # --- Version history ----------------------------------------------------
+# v0.2.121: The version
 # v0.2.120: The version
 # v0.2.119: The version
 # v0.2.118: The version
@@ -277,6 +278,7 @@ add_library(chrono_text_core STATIC
     src/documents/text_styler.cpp
     src/documents/line_height.cpp
     src/documents/text_font.cpp
+    src/documents/text_scaling.cpp
     src/documents/text_look.cpp
     src/documents/line_numbers.cpp
     src/documents/editing_rules.cpp
@@ -342,6 +344,7 @@ add_library(chrono_text_core STATIC
     src/settings_pages/indentation_page.cpp
     src/settings_pages/typing_page.cpp
     src/settings_pages/colors_page.cpp
+    src/settings_pages/scaling_slider.cpp
     src/settings_pages/font_family_list.cpp
     src/settings_pages/font_size_list.cpp
     src/settings_pages/caret_page.cpp
