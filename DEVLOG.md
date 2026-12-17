@@ -550,6 +550,10 @@ The Theme Editor has a line height for the whole text, from 100 to 200%. The up 
 
 Settings › Text area › Theme has a group for the font of the text area: Font family, Font size, Line height and "Allow themes to override these settings". With the box ticked a theme's own font wins; without it every theme uses the font, size and line height of Settings, and the Theme Editor shows those three gray.
 
+## 0.2.118 (17 December 2026)
+
+The lists of fonts also leave out the fonts for Chinese, Japanese and Korean of a listed font (Noto Sans CJK JP, Noto Sans Mono CJK JP, Noto Serif CJK JP) and its Display fonts (Noto Sans Display, Noto Serif Display). On the development computer the list went from 47 entries to 42.
+
 ## 0.2.117 (17 December 2026)
 
 The lists of fonts in Settings and the Theme Editor leave out a font whose name is another font of the list with the name of a writing system behind it, such as IBM Plex Sans Thai or Noto Serif Bengali; on the development computer the list went from 58 entries to 47. Localization moved in the sidebar of Settings to between Search and Languages.

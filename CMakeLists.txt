@@ -1,10 +1,11 @@
 cmake_minimum_required(VERSION 3.16)
-project(chrono-text VERSION 0.2.117 LANGUAGES CXX)
+project(chrono-text VERSION 0.2.118 LANGUAGES CXX)
 
 # --- Version ------------------------------------------------------------
-# CMakeLists.txt 0.2.117
+# CMakeLists.txt 0.2.118
 
 # --- Version history ----------------------------------------------------
+# v0.2.118: The version
 # v0.2.117: The version
 # v0.2.116: The fonts Source Code Pro and Roboto Mono; the list of fonts
 # v0.2.115: The font, size and line height of Settings; test_text_font and test_installed_fonts

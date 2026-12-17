@@ -393,7 +393,9 @@ to 4), and the owner's decisions.
       ticked. The list of fonts has one entry for each font: not one for each maker ("[urw]"), each weight or width whose font is there too (Light, Medium,
       SemiBold, Text, Condensed and the like), Cascadia with "NF" or "PL", or each region of the fonts for Chinese, Japanese and Korean (the one of the
       computer's language, else JP); fonts without Latin letters and fonts of signs and icons are left out, and so is a font whose name is that of
-      another font in the list with the name of a writing system behind it (IBM Plex Sans Thai Looped, Noto Serif Bengali): the font in the list covers it. A font of its own, as Nimbus Sans Narrow, keeps
+      another font in the list with the name of a writing system behind it (IBM Plex Sans Thai Looped, Noto Serif Bengali; "CJK", alone or with a
+      region, counts as one: Noto Sans Mono CJK JP), or with "Display" (Noto Sans Display): the font in the list covers it. A font of its own, as
+      Nimbus Sans Narrow, Noto Mono or P052, keeps
       its entry. "Only monospaced" (ticked at first) shows only the fonts whose letters are all equally wide; it is one setting with the box beside Font in the
       Theme Editor, kept at once, with the settings, and Restore Defaults ticks it. The font in use always stays in the list, also when it isn't monospaced or the
       list would leave it out, and with "(not on this computer)" when it is missing. The list is at least as wide as the longest font of the whole list, so
