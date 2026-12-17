@@ -18,9 +18,10 @@
 #include "theme_editor_fixture.h"
 
 // --- Version ------------------------------------------------------------
-// test_theme_editor_parts.cpp 0.2.116
+// test_theme_editor_parts.cpp 0.2.123
 
 // --- Version history ----------------------------------------------------
+// v0.2.123: The new default themes, Chrono Light and Chrono Dark
 // v0.2.116: Settings › Theme has the box Only monospaced too
 // v0.2.105: Every part that a sample shows is in view at the first width
 // v0.2.103: Initial release (before this version in test_theme_editor.cpp)
@@ -204,8 +205,8 @@ void TestThemeEditorParts::everySampleShowsItsLanguage()
 
 void TestThemeEditorParts::aDerivedLanguageComesIntoTheFileWhenItChanges()
 {
-    const QString file = folder() + "stylers.xml";
-    const QByteArray shipped = read(":/data/themes/stylers.xml");
+    const QString file = folder() + "themes/chrono-light.xml";
+    const QByteArray shipped = read(":/data/themes/chrono-light.xml");
     const auto colorOf = [this](const QString &language, int style) { return m_window->textStyler()->theme().lexer(language)->styles[static_cast<std::size_t>(style)].foreground; };
     // It follows the language it comes from.
     window()->showLanguage("cpp");
@@ -224,7 +225,7 @@ void TestThemeEditorParts::aDerivedLanguageComesIntoTheFileWhenItChanges()
     QVERIFY(written.contains("<LexerType name=\"dart\" desc=\"Dart\" ext=\"\">"));
     QVERIFY(!written.contains("\"zig\""));
     QCOMPARE(written.count("<LexerType "), shipped.count("<LexerType ") + 1);
-    QCOMPARE(text_themes::load("stylers.xml").lexer("dart")->styles[3].foreground, QColor(Qt::blue));
+    QCOMPARE(text_themes::load("chrono-light.xml").lexer("dart")->styles[3].foreground, QColor(Qt::blue));
     // From now on it is the user's own.
     window()->showLanguage("cpp");
     page()->choose({"cpp", 1, {}});
@@ -291,7 +292,7 @@ void TestThemeEditorParts::aNewThemeSaysWhatItCopies()
         ask->reject();
     });
     window()->newButton()->click();
-    QVERIFY2(sentences.contains("Starts as a copy of Default."), qPrintable(sentences.join('|')));
+    QVERIFY2(sentences.contains("Starts as a copy of Chrono Light."), qPrintable(sentences.join('|')));
 }
 
 void TestThemeEditorParts::everyPartHasItsOwnName()
@@ -495,13 +496,13 @@ void TestThemeEditorParts::leavingTheProgramAsks()
     QVERIFY(window()->isVisible());
     answer("Save", [this] { m_window->close(); });
     QVERIFY(!m_window->isVisible());
-    QCOMPARE(text_themes::load("stylers.xml").lexer("cpp")->styles[2].foreground, QColor(Qt::red));
+    QCOMPARE(text_themes::load("chrono-light.xml").lexer("cpp")->styles[2].foreground, QColor(Qt::red));
 }
 
 void TestThemeEditorParts::theFactoryReset()
 {
     // The changes to a theme of the user's own are asked about, because that theme stays.
-    write(folder() + "themes/Mine.xml", read(":/data/themes/stylers.xml"));
+    write(folder() + "themes/Mine.xml", read(":/data/themes/chrono-light.xml"));
     reopen();
     edit("Mine.xml");
     choose(keywords);
@@ -516,12 +517,12 @@ void TestThemeEditorParts::theFactoryReset()
 void TestThemeEditorParts::theFactoryResetNamesTheCopies()
 {
     QVERIFY(text_themes::changedShipped().isEmpty());
-    write(folder() + "stylers.xml", "x");
+    write(folder() + "themes/chrono-light.xml", "x");
     write(folder() + "themes/Monokai.xml", "x");
     write(folder() + "themes/Mine.xml", "x");
     QStringList files = text_themes::changedShipped();
     files.sort();
-    QCOMPARE(files, QStringList({folder() + "stylers.xml", folder() + "themes/Monokai.xml"}));
+    QCOMPARE(files, QStringList({folder() + "themes/Monokai.xml", folder() + "themes/chrono-light.xml"}));
     QVERIFY(m_preferences->factoryResetText().contains("your changes to the themes"));
 }
 
@@ -552,7 +553,7 @@ void TestThemeEditorParts::selectedTextHasItsColors()
     window()->applyButton()->click();
     QVERIFY(!window()->hasChanges());
     // The choice is that of the program: another theme keeps it, and Cancel takes a new one back.
-    edit("DarkModeDefault.xml");
+    edit("chrono-dark.xml");
     QVERIFY(hasLetters());
     page()->textColor()->box()->click();
     QVERIFY(!hasLetters() && window()->hasChanges());
@@ -646,7 +647,7 @@ void TestThemeEditorParts::renaming()
     write(folder() + "themes/Mine.xml", read(":/data/themes/Monokai.xml"));
     write(folder() + "themes/Other.xml", read(":/data/themes/Monokai.xml"));
     m_settings->setValue("editor/light-mode-colors", "Mine.xml");
-    m_window->textStyler()->setModeThemes({"Mine.xml", "DarkModeDefault.xml"});
+    m_window->textStyler()->setModeThemes({"Mine.xml", "chrono-dark.xml"});
     reopen();
     m_preferences->open();
     const auto *themes = m_preferences->window()->findChild<ColorsPage *>();
@@ -726,14 +727,14 @@ void TestThemeEditorParts::saveAsNewTheme()
     QVERIFY(!window()->hasChanges());
     QVERIFY(window()->deleteButton()->isEnabled());
     QCOMPARE(text_themes::load("My theme.xml").lexer("cpp")->styles[2].foreground, QColor(Qt::red));
-    QCOMPARE(read(folder() + "stylers.xml"), QByteArray("none"));
-    QCOMPARE(m_window->textStyler()->themeInUse(), QString("stylers.xml"));
+    QCOMPARE(read(folder() + "themes/chrono-light.xml"), QByteArray("none"));
+    QCOMPARE(m_window->textStyler()->themeInUse(), QString("chrono-light.xml"));
     // Where to choose it stands there, and it can be chosen at once.
     QVERIFY(!window()->newThemeNote()->isHidden());
     QVERIFY(window()->newThemeNote()->text().contains("Preferences > Text area > Theme"));
     const int index = themes->lightList()->findText("My theme");
     QVERIFY(index > 0);
-    QCOMPARE(themes->lightList()->currentText(), QString("Default"));
+    QCOMPARE(themes->lightList()->currentText(), QString("Chrono Light"));
     themes->lightList()->setCurrentIndex(index);
     emit themes->lightList()->activated(index);
     QCOMPARE(m_window->textStyler()->themeInUse(), QString("My theme.xml"));
@@ -749,9 +750,9 @@ void TestThemeEditorParts::namesThatCannotBeUsed()
     QCOMPARE(problem("a/b"), QString("A name can't start with a dot or have a / in it."));
     QCOMPARE(problem(".hidden"), QString("A name can't start with a dot or have a / in it."));
     QCOMPARE(problem(QString(130, QChar(0xE9))), QString("This name is too long."));
-    for (const char *taken : {"monokai", "Default", "stylers"})
+    for (const char *taken : {"monokai", "Chrono Light", "chrono-dark", "Classic Dark"})
         QCOMPARE(problem(taken), QString("There is already a theme with this name."));
-    QCOMPARE(theme_folder::freeName("Default"), QString("Default 2"));
+    QCOMPARE(theme_folder::freeName("Chrono Light"), QString("Chrono Light 2"));
     QVERIFY(QDir(folder() + "themes").entryList(QDir::Files).isEmpty());
     // A folder that can't be written in: nothing is lost.
     choose(keywords);
@@ -806,16 +807,16 @@ void TestThemeEditorParts::importingATakenName()
 {
     // The name of the theme that is edited, which came with the program.
     const QByteArray text = read(":/data/themes/Monokai.xml");
-    write(m_folder->filePath("default.xml"), text);
-    choosesFiles({m_folder->filePath("default.xml")});
+    write(m_folder->filePath("chrono light.xml"), text);
+    choosesFiles({m_folder->filePath("chrono light.xml")});
     const QString question = answer("Cancel", [this] { window()->importButton()->click(); });
-    QVERIFY(question.contains("\"Default\""));
+    QVERIFY(question.contains("\"Chrono Light\""));
     QVERIFY(question.contains("Restore Defaults"));
     QVERIFY(question.contains("Delete All Settings"));
-    QCOMPARE(read(folder() + "stylers.xml"), QByteArray("none"));
+    QCOMPARE(read(folder() + "themes/chrono-light.xml"), QByteArray("none"));
     answer("Replace", [this] { window()->importButton()->click(); });
-    QCOMPARE(read(folder() + "stylers.xml"), text);
-    QCOMPARE(window()->themeList()->currentText(), QString("Default (in use now)"));
+    QCOMPARE(read(folder() + "themes/chrono-light.xml"), text);
+    QCOMPARE(window()->themeList()->currentText(), QString("Chrono Light (in use now)"));
     QVERIFY(window()->newThemeNote()->isHidden());  // it is in use already
     QVERIFY(window()->restoreDefaultsButton()->isEnabled());
     const QColor back = *text_themes::load("Monokai.xml").global("Default Style")->background;
@@ -823,7 +824,7 @@ void TestThemeEditorParts::importingATakenName()
     QCOMPARE(styled(SCI_STYLEGETBACK, STYLE_DEFAULT), shown);
     answer("Restore Defaults", [this] { window()->restoreDefaultsButton()->click(); });
     window()->applyButton()->click();
-    QCOMPARE(read(folder() + "stylers.xml"), QByteArray("none"));
+    QCOMPARE(read(folder() + "themes/chrono-light.xml"), QByteArray("none"));
     QVERIFY(styled(SCI_STYLEGETBACK, STYLE_DEFAULT) != shown);
     // Another name, for one of the user's own.
     write(folder() + "themes/Sea.xml", text);
@@ -861,7 +862,7 @@ void TestThemeEditorParts::importingSeveral()
     QVERIFY(told.contains("Three.xml: is no theme"));
     QVERIFY(!told.contains("One.xml"));
     // The edited theme stays, with its changes.
-    QCOMPARE(window()->themeList()->currentText(), QString("Default (in use now)"));
+    QCOMPARE(window()->themeList()->currentText(), QString("Chrono Light (in use now)"));
     QVERIFY(window()->hasChanges());
     QCOMPARE(styled(SCI_STYLEGETFORE, cppWord), red);
     QVERIFY(window()->themeList()->findData("One.xml") > 0);
@@ -911,14 +912,14 @@ void TestThemeEditorParts::exporting()
     const QString file = m_folder->filePath("Out.xml");
     choosesFiles({}, file);
     window()->exportButton()->click();
-    QCOMPARE(read(file), read(":/data/themes/stylers.xml"));
+    QCOMPARE(read(file), read(":/data/themes/chrono-light.xml"));
     // With what isn't saved yet, which stays so.
     choose(keywords);
     choose(page()->textColor(), Qt::red);
     window()->exportButton()->click();
     QCOMPARE(text_themes::read(file)->lexer("cpp")->styles[2].foreground, QColor(Qt::red));
     QVERIFY(window()->hasChanges());
-    QCOMPARE(read(folder() + "stylers.xml"), QByteArray("none"));
+    QCOMPARE(read(folder() + "themes/chrono-light.xml"), QByteArray("none"));
     choosesFiles({}, "/proc/Out.xml");
     QVERIFY(answer("OK", [this] { window()->exportButton()->click(); }).contains("/proc/Out.xml"));
 }
@@ -943,17 +944,17 @@ void TestThemeEditorParts::deletingATheme()
     QVERIFY(QFileInfo::exists(folder() + "themes/Mine.xml"));
     answer("Delete Theme", [this] { window()->deleteButton()->click(); });
     QVERIFY(!QFileInfo::exists(folder() + "themes/Mine.xml"));
-    QCOMPARE(m_window->textStyler()->modeThemes().light, QString("stylers.xml"));
+    QCOMPARE(m_window->textStyler()->modeThemes().light, QString("chrono-light.xml"));
     QCOMPARE(m_window->textStyler()->modeThemes().dark, QString("Other.xml"));
     QVERIFY(!m_settings->contains("editor/light-mode-colors"));
     QCOMPARE(m_settings->value("editor/dark-mode-colors").toString(), QString("Other.xml"));
-    QCOMPARE(window()->themeList()->currentText(), QString("Default (in use now)"));
+    QCOMPARE(window()->themeList()->currentText(), QString("Chrono Light (in use now)"));
     QCOMPARE(window()->themeList()->findData("Mine.xml"), -1);
     QVERIFY(!window()->hasChanges());
     QCOMPARE(styled(SCI_STYLEGETBACK, STYLE_DEFAULT), 0xFFFFFF);
     // The page Theme, open meanwhile.
     QCOMPARE(themes->lightList()->findText("Mine"), -1);
-    QCOMPARE(themes->lightList()->currentText(), QString("Default"));
+    QCOMPARE(themes->lightList()->currentText(), QString("Chrono Light"));
     QCOMPARE(themes->darkList()->currentText(), QString("Other"));
     QVERIFY(!themes->hasChanges());
 }

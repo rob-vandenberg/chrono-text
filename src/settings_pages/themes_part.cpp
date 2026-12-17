@@ -30,9 +30,10 @@
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// themes_part.cpp 0.2.97
+// themes_part.cpp 0.2.123
 
 // --- Version history ----------------------------------------------------
+// v0.2.123: The new default themes, Chrono Light and Chrono Dark
 // v0.2.97: The themes are in the files of older versions only, and an import adds them
 // v0.1.67: Names the damaged themes that an export leaves out
 // v0.1.66: Initial release
@@ -94,7 +95,7 @@ QString ThemesPart::settingsText(const QByteArray &file)
 
 std::optional<std::pair<QString, QByteArray>> ThemesPart::themeFile(const QString &key, const QString &value)
 {
-    const QString name = QUrl::fromPercentEncoding(key.mid(group.size()).toLatin1());
+    const QString name = text_themes::renamedFile(QUrl::fromPercentEncoding(key.mid(group.size()).toLatin1()));
     const QByteArray text = fromText(value);
     return isTheme(key) && isThemeFile(name) && theme_folder::themeIn(text) ? std::optional(std::pair(name, text)) : std::nullopt;
 }

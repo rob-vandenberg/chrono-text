@@ -46,9 +46,10 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// test_settings_export.cpp 0.2.97
+// test_settings_export.cpp 0.2.123
 
 // --- Version history ----------------------------------------------------
+// v0.2.123: The new default themes, Chrono Light and Chrono Dark
 // v0.2.97: The files of 0.2.97, and those of older versions
 // v0.2.96: Waits for the layout
 // v0.1.67: A damaged theme is named; room between the buttons
@@ -272,7 +273,7 @@ void TestSettingsExport::aRoundTripOfEverySection()
     for (const auto &[key, value] : chosen)
         other[key] = value;
     write(folder() + "themes/My own.xml", changedTheme("123456"));
-    write(folder() + "stylers.xml", changedTheme("654321"));
+    write(folder() + "themes/chrono-light.xml", changedTheme("654321"));
     import(other);  // nothing is skipped
     window()->applyButton()->click();
     QVERIFY(!window()->hasChanges());
@@ -323,7 +324,7 @@ void TestSettingsExport::importedThemesAreShownAndWrittenAtApply()
 {
     write(folder() + "themes/Mine.xml", changedTheme("111111"));
     write(folder() + "themes/Stays.xml", changedTheme("222222"));
-    write(folder() + "stylers.xml", changedTheme("333333"));
+    write(folder() + "themes/chrono-light.xml", changedTheme("333333"));
     QJsonObject other = exported();
     other["themes/Mine.xml"] = QString::fromUtf8(changedTheme("444444"));
     other["themes/New one.xml"] = QString::fromUtf8(changedTheme("555555"));
@@ -336,14 +337,14 @@ void TestSettingsExport::importedThemesAreShownAndWrittenAtApply()
     answer({"Discard"}, [this] { window()->cancelButton()->click(); });
     QCOMPARE(m_mainWindow->textStyler()->modeThemes().light, text_themes::lightDefault);
     QVERIFY(!m_mainWindow->textStyler()->themeNames().contains("New one.xml"));
-    QCOMPARE(read(folder() + "stylers.xml"), changedTheme("333333"));
+    QCOMPARE(read(folder() + "themes/chrono-light.xml"), changedTheme("333333"));
     openSettings();
     answer({"OK"}, [this] { window()->importButton()->click(); });
     window()->applyButton()->click();
     QCOMPARE(read(folder() + "themes/Mine.xml"), changedTheme("444444"));
     QCOMPARE(read(folder() + "themes/New one.xml"), changedTheme("555555"));
     QCOMPARE(read(folder() + "themes/Stays.xml"), changedTheme("222222"));
-    QCOMPARE(read(folder() + "stylers.xml"), changedTheme("333333"));  // an import adds themes, and takes none away
+    QCOMPARE(read(folder() + "themes/chrono-light.xml"), changedTheme("333333"));  // an import adds themes, and takes none away
     QCOMPARE(m_settings->value("editor/light-mode-colors").toString(), QString("New one.xml"));
 }
 

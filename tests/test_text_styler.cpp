@@ -23,9 +23,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_text_styler.cpp 0.2.116
+// test_text_styler.cpp 0.2.123
 
 // --- Version history ----------------------------------------------------
+// v0.2.123: The new default themes, Chrono Light and Chrono Dark
 // v0.2.116: A missing font becomes the one given, at last Cascadia Mono
 // v0.2.98: A part without a color of its own has that of normal text
 // v0.1.65: Markdown, Dart, Zig and F#
@@ -178,6 +179,7 @@ void TestTextStyler::init()
 {
     m_folder = std::make_unique<QTemporaryDir>();
     m_window = std::make_unique<MainWindow>();
+    m_window->textStyler()->setModeThemes({"classic-light.xml", "classic-dark.xml"});  // the colours these tests know
     m_window->textStyler()->showDark(false);
 }
 
@@ -185,7 +187,7 @@ void TestTextStyler::cleanup()
 {
     m_window.reset();
     m_folder.reset();
-    QFile::remove(QStandardPaths::writableLocation(QStandardPaths::GenericConfigLocation) + "/chrono-text/stylers.xml");
+    QFile::remove(QStandardPaths::writableLocation(QStandardPaths::GenericConfigLocation) + "/chrono-text/themes/classic-light.xml");
 }
 
 Document *TestTextStyler::openWith(const QString &name, const QByteArray &text)
@@ -221,8 +223,8 @@ void TestTextStyler::keywordsGetTheirStyles()
 
 void TestTextStyler::theThemesExtraWordsAndSubstylesCount()
 {
-    // The user's own stylers.xml: the shipped one with extra words for INSTRUCTION WORD and USER KEYWORDS 1.
-    QFile shipped(":/data/themes/stylers.xml");
+    // The user's own classic-light.xml: the shipped one with extra words for INSTRUCTION WORD and USER KEYWORDS 1.
+    QFile shipped(":/data/themes/classic-light.xml");
     QVERIFY(shipped.open(QIODevice::ReadOnly));
     QByteArray theme = shipped.readAll();
     const QByteArray instruction = R"(fontStyle="1" fontSize="" keywordClass="instre1" />)";
@@ -237,11 +239,12 @@ void TestTextStyler::theThemesExtraWordsAndSubstylesCount()
     theme.replace(second, userWords.size(), R"(styleID="128" fgColor="0000FF" bgColor="FFFFFF" fontName="" fontStyle="1" fontSize="" keywordClass="substyle1">blorp</WordsStyle>)");
     const QString folder = QStandardPaths::writableLocation(QStandardPaths::GenericConfigLocation) + "/chrono-text";
     QDir().mkpath(folder);
-    QFile own(folder + "/stylers.xml");
+    QDir().mkpath(folder + "/themes");
+    QFile own(folder + "/themes/classic-light.xml");
     QVERIFY(own.open(QIODevice::WriteOnly));
     own.write(theme);
     own.close();
-    m_window->textStyler()->setTheme("stylers.xml");
+    m_window->textStyler()->setTheme("classic-light.xml");
     Document *document = openWith("main.cpp", "zork blorp other\n");
     QCOMPARE(styleAt(document, 0), SCE_C_WORD);
     QCOMPARE(styleAt(document, 5), 128);
@@ -269,7 +272,7 @@ void TestTextStyler::theDarkThemeColoursEveryTab()
 {
     Document *cpp = openWith("main.cpp", "int x;\n");
     Document *plain = m_window->documentTabs()->documents().front();
-    m_window->textStyler()->setTheme("DarkModeDefault.xml");
+    m_window->textStyler()->setTheme("classic-dark.xml");
     for (Document *document : {cpp, plain}) {
         QCOMPARE(document->textArea()->send(SCI_STYLEGETBACK, STYLE_DEFAULT), colour(0x3F3F3F));
         QCOMPARE(document->textArea()->send(SCI_STYLEGETFORE, STYLE_DEFAULT), colour(0xDCDCCC));
@@ -447,13 +450,13 @@ void TestTextStyler::aWindowStartedDarkUsesTheDarkTheme()
     useDarkColours(true);
     MainWindow dark;
     useDarkColours(before);
-    QCOMPARE(dark.textArea()->send(SCI_STYLEGETBACK, STYLE_DEFAULT), colour(0x3F3F3F));
+    QCOMPARE(dark.textArea()->send(SCI_STYLEGETBACK, STYLE_DEFAULT), colour(0x101010));  // Chrono Dark
 }
 
 void TestTextStyler::theUsersOwnExtensionsComeFirst()
 {
-    // The user's own stylers.xml gives Python the extensions "h" and "pyx2".
-    QFile shipped(":/data/themes/stylers.xml");
+    // The user's own classic-light.xml gives Python the extensions "h" and "pyx2".
+    QFile shipped(":/data/themes/classic-light.xml");
     QVERIFY(shipped.open(QIODevice::ReadOnly));
     QByteArray theme = shipped.readAll();
     const QByteArray python = R"(<LexerType name="python" desc="Python" ext="")";
@@ -461,11 +464,12 @@ void TestTextStyler::theUsersOwnExtensionsComeFirst()
     theme.replace(python, R"(<LexerType name="python" desc="Python" ext="h PYX2")");
     const QString folder = QStandardPaths::writableLocation(QStandardPaths::GenericConfigLocation) + "/chrono-text";
     QDir().mkpath(folder);
-    QFile own(folder + "/stylers.xml");
+    QDir().mkpath(folder + "/themes");
+    QFile own(folder + "/themes/classic-light.xml");
     QVERIFY(own.open(QIODevice::WriteOnly));
     own.write(theme);
     own.close();
-    m_window->textStyler()->setTheme("stylers.xml");
+    m_window->textStyler()->setTheme("classic-light.xml");
     QCOMPARE(openWith("header.h", "x\n")->language(), QString("python"));  // before langs.xml's C++
     QCOMPARE(openWith("tool.pyx2", "x\n")->language(), QString("python"));
     QCOMPARE(openWith("main.cpp", "x\n")->language(), QString("cpp"));

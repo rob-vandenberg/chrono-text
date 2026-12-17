@@ -33,9 +33,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// text_theme.cpp 0.2.115
+// text_theme.cpp 0.2.123
 
 // --- Version history ----------------------------------------------------
+// v0.2.123: The new default themes, Chrono Light and Chrono Dark
 // v0.2.115: A line height of 100 that a theme names counts as its own
 // v0.2.114: The height of the lines
 // v0.2.98: What a theme gives no color has that of normal text
@@ -192,9 +193,23 @@ std::optional<TextTheme> parse(const QByteArray &text)
     return theme;
 }
 
+QString savedName(const QString &name)
+{
+    if (name == QStringLiteral("stylers.xml"))
+        return lightDefault;
+    return name == QStringLiteral("DarkModeDefault.xml") ? darkDefault : name;
+}
+
+QString renamedFile(const QString &name)
+{
+    if (name == QStringLiteral("stylers.xml"))
+        return QStringLiteral("classic-light.xml");
+    return name == QStringLiteral("DarkModeDefault.xml") ? QStringLiteral("classic-dark.xml") : name;
+}
+
 QString ownFile(const QString &name)
 {
-    return name == lightDefault ? settingsFolder() + name : settingsFolder() + QStringLiteral("themes/") + name;
+    return settingsFolder() + QStringLiteral("themes/") + name;
 }
 
 QString shippedFile(const QString &name)
@@ -247,7 +262,13 @@ QStringList names()
 QString shownName(const QString &name)
 {
     if (name == lightDefault)
-        return QCoreApplication::translate("Themes", "Default");
+        return QCoreApplication::translate("Themes", "Chrono Light");
+    if (name == darkDefault)
+        return QCoreApplication::translate("Themes", "Chrono Dark");
+    if (name == QStringLiteral("classic-light.xml"))
+        return QCoreApplication::translate("Themes", "Classic Light");
+    if (name == QStringLiteral("classic-dark.xml"))
+        return QCoreApplication::translate("Themes", "Classic Dark");
     return QFileInfo(name).completeBaseName();
 }
 

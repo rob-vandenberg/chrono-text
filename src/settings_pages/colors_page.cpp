@@ -35,9 +35,10 @@
 #include <QVBoxLayout>
 
 // --- Version ------------------------------------------------------------
-// colors_page.cpp 0.2.122
+// colors_page.cpp 0.2.123
 
 // --- Version history ----------------------------------------------------
+// v0.2.123: The new default themes, Chrono Light and Chrono Dark
 // v0.2.122: Text area scaling has the slider of User-interface scaling
 // v0.2.121: The group Text area scaling, under the font group
 // v0.2.116: The font group works at once; the list of fonts is a FontFamilyList, with Only monospaced
@@ -63,7 +64,7 @@ const QString darkKey = QStringLiteral("editor/dark-mode-colors");
 // The kept theme, or the default one when its file is gone.
 QString keptTheme(const QSettings &settings, const QString &key, const QString &byDefault)
 {
-    const QString kept = settings.value(key, byDefault).toString();
+    const QString kept = text_themes::savedName(settings.value(key, byDefault).toString());
     return text_themes::names().contains(kept) ? kept : byDefault;
 }
 
@@ -300,7 +301,7 @@ void ColorsPage::load(const QSettings &settings)
     const QStringList names = m_styler.themeNames();  // with those of an import that is not saved yet
     m_missing.clear();
     const auto kept = [&](const QString &key, const QString &byDefault) {
-        const QString name = settings.value(key, byDefault).toString();
+        const QString name = text_themes::savedName(settings.value(key, byDefault).toString());
         if (names.contains(name))
             return name;
         m_missing.append(text_themes::shownName(name));

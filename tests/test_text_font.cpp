@@ -31,9 +31,10 @@
 #include <tuple>
 
 // --- Version ------------------------------------------------------------
-// test_text_font.cpp 0.2.119
+// test_text_font.cpp 0.2.123
 
 // --- Version history ----------------------------------------------------
+// v0.2.123: The new default themes, Chrono Light and Chrono Dark
 // v0.2.119: Tests for the fixed widths of the font lists and the new list of sizes
 // v0.2.117: The theme of the last test is made without warnings
 // v0.2.116: Cascadia Mono at first, steps of 5, the font group works at once
@@ -183,10 +184,10 @@ void TestTextFont::theLineHeightIsAppliedSavedAndRead()
     // Typed as it is.
     page()->lineHeightBox()->setValue(115);
     window()->applyButton()->click();
-    const QByteArray saved = read(folder() + "stylers.xml");
+    const QByteArray saved = read(folder() + "themes/chrono-light.xml");
     const qsizetype start = saved.indexOf("name=\"Default Style\"");
     QVERIFY(saved.mid(start, saved.indexOf("/>", start) - start).contains("lineHeight=\"115\""));
-    QCOMPARE(text_themes::load("stylers.xml").lineHeight(), 115);
+    QCOMPARE(text_themes::load("chrono-light.xml").lineHeight(), 115);
     reopen();
     window()->showLanguage({});
     QCOMPARE(page()->lineHeightBox()->value(), 115);
@@ -250,7 +251,7 @@ void TestTextFont::themesThatDecideKeepTheirOwnFont()
 void TestTextFont::aThemeWithoutAFontTakesThatOfSettings()
 {
     window()->closeWithoutAsking();
-    QByteArray theme = read(":/data/themes/stylers.xml");
+    QByteArray theme = read(":/data/themes/chrono-light.xml");
     theme.replace("fontName=\"Courier New\" fontStyle=\"0\" fontSize=\"10\"", "fontStyle=\"0\"");
     write(folder() + "themes/Plain.xml", theme);
     m_window->textStyler()->readThemesAgain();
@@ -300,7 +301,7 @@ void TestTextFont::withoutThemesEveryPartHasTheFontOfSettings()
     page->themesDecideBox()->setChecked(true);
     applySettings();
     QCOMPARE(size(STYLE_DEFAULT), 10);
-    QCOMPARE(read(folder() + "stylers.xml"), QByteArray("none"));  // the theme file isn't changed
+    QCOMPARE(read(folder() + "themes/chrono-light.xml"), QByteArray("none"));  // the theme file isn't changed
 }
 
 void TestTextFont::theThemeEditorGreysWhatSettingsDecides()

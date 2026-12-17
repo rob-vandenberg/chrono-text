@@ -70,9 +70,10 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// test_import_export.cpp 0.2.108
+// test_import_export.cpp 0.2.123
 
 // --- Version history ----------------------------------------------------
+// v0.2.123: The new default themes, Chrono Light and Chrono Dark
 // v0.2.108: The tick boxes stand above the name of the file
 // v0.2.107: Macros of the reference program
 // v0.2.106: The part "Macros"
@@ -448,7 +449,7 @@ void TestImportExport::aFileOfTheVersionBefore()
                    QVERIFY(tick->box()->isChecked());
                    QCOMPARE(tick->note()->text(), QString("export_of_0.2.96.json"));
                }
-               QCOMPARE(names, QStringList({"Settings", "Keyboard shortcuts", "Theme \"My own\"", "Theme \"Default\""}));
+               QCOMPARE(names, QStringList({"Settings", "Keyboard shortcuts", "Theme \"My own\"", "Theme \"Classic Light\""}));
                QVERIFY(importing->problems() == nullptr);
                importing->importButton()->click();
            },
@@ -465,7 +466,7 @@ void TestImportExport::aFileOfTheVersionBefore()
     const QString textName = now.settings().value("custom-texts/1/id").toString();
     QVERIFY(!textName.isEmpty());
     for (auto each = given.begin(); each != given.end(); ++each) {
-        if (each.key() == "custom-texts/1/id")
+        if (each.key() == "custom-texts/1/id" || each.key() == "themes/stylers.xml")  // that theme is classic-light.xml now, below
             continue;
         if (each.key() == "keyboard-shortcuts/Custom%20text%2Fone") {
             QCOMPARE(now.settings().value(KeyboardCommands::settingsKey(KeyboardCommands::customTextCommand(textName))).toString(), each.value().toString());
@@ -476,7 +477,7 @@ void TestImportExport::aFileOfTheVersionBefore()
                         : now.settings().value(each.key()).toString() == each.value().toString(), qPrintable(each.key()));
     }
     QCOMPARE(read(configuration + "themes/My own.xml"), given["themes/My own.xml"].toByteArray());
-    QCOMPARE(read(configuration + "stylers.xml"), given["themes/stylers.xml"].toByteArray());
+    QCOMPARE(read(configuration + "themes/classic-light.xml"), given["themes/stylers.xml"].toByteArray());
 }
 
 void TestImportExport::aFileOfTheVersionBeforeInTheWindows()

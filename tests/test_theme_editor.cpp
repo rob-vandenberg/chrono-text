@@ -18,9 +18,10 @@
 #include "theme_editor_fixture.h"
 
 // --- Version ------------------------------------------------------------
-// test_theme_editor.cpp 0.2.105
+// test_theme_editor.cpp 0.2.123
 
 // --- Version history ----------------------------------------------------
+// v0.2.123: The new default themes, Chrono Light and Chrono Dark
 // v0.2.105: One color for the margin of the signs to fold
 // v0.2.103: Its parts and files stand in test_theme_editor_parts.cpp
 // v0.2.102: Tab goes from the search field to the dropdown of the themes
@@ -81,7 +82,7 @@ private slots:
 
 void TestThemeEditor::onlyTheChangedValuesDiffer()
 {
-    const QByteArray before = read(":/data/themes/stylers.xml");
+    const QByteArray before = read(":/data/themes/classic-light.xml");
     const TextTheme from = *text_themes::parse(before);
     TextTheme to = from;
     ThemeStyle &word = to.lexers[12].styles[2];
@@ -153,7 +154,7 @@ void TestThemeEditor::aChangeShowsAtOnceAndCancelTakesItBack()
     QVERIFY(window()->applyButton()->isEnabled());
     // Cancel asks; its own Cancel changes nothing.
     const QString text = answer("Cancel", [this] { window()->cancelButton()->click(); });
-    QVERIFY(text.contains("Default"));
+    QVERIFY(text.contains("Chrono Light"));
     QVERIFY(window()->isVisible());
     QCOMPARE(styled(SCI_STYLEGETFORE, cppWord), red);
     // What was saved stays.
@@ -181,7 +182,7 @@ void TestThemeEditor::ourOwnPartsKeepTheirLook()
         QColor text;
         std::optional<QColor> background;
     };
-    const TextTheme theme = text_themes::load("stylers.xml");
+    const TextTheme theme = text_themes::load("chrono-light.xml");
     const std::vector<Look> looks{
         {"Bookmark sign", QColor(0x1F, 0x5F, 0x9F), QColor(0x4A, 0x90, 0xD9)},
         {"Arrows at hidden lines", theme.textOf("Fold"), {}},
@@ -246,7 +247,7 @@ void TestThemeEditor::ourOwnPartsShowAtOnce()
 
 void TestThemeEditor::ourOwnPartsInTheFile()
 {
-    const QByteArray shipped = read(":/data/themes/stylers.xml");
+    const QByteArray shipped = read(":/data/themes/chrono-light.xml");
     window()->showLanguage({});
     choose("Bookmark sign");
     page()->edgeColor()->box()->click();
@@ -256,7 +257,7 @@ void TestThemeEditor::ourOwnPartsInTheFile()
     page()->edgeColor()->box()->click();
     choose(page()->edgeColor(), Qt::red);
     window()->applyButton()->click();
-    const QByteArray own = read(folder() + "stylers.xml");
+    const QByteArray own = read(folder() + "themes/chrono-light.xml");
     // One line more, and all others as they were.
     QByteArray line;
     QList<QByteArray> lines = own.split('\n');
@@ -267,7 +268,7 @@ void TestThemeEditor::ourOwnPartsInTheFile()
     QCOMPARE(lines.join('\n'), shipped);
     QVERIFY2(line.contains("<WidgetStyle name=\"Bookmark sign\" styleID=\"0\" fgColor=\"FF0000\""), line.constData());
     QVERIFY2(!line.contains("bgColor"), line.constData());  // only what the user chose
-    const TextTheme saved = text_themes::load("stylers.xml");
+    const TextTheme saved = text_themes::load("chrono-light.xml");
     QCOMPARE(own_parts::text(saved, own_parts::bookmarkSign), QColor(Qt::red));
     QCOMPARE(own_parts::background(saved, own_parts::bookmarkSign), QColor(0x4A, 0x90, 0xD9));
     QCOMPARE(own_parts::text(saved, own_parts::hiddenArrows), saved.textOf("Fold"));
@@ -276,25 +277,25 @@ void TestThemeEditor::ourOwnPartsInTheFile()
     QCOMPARE(page()->edgeColor()->color(), QColor(Qt::red));
     QCOMPARE(*page()->edgeColor()->button()->shown(), QColor(0x1F, 0x5F, 0x9F));
     window()->applyButton()->click();
-    QCOMPARE(own_parts::text(text_themes::load("stylers.xml"), own_parts::bookmarkSign), QColor(0x1F, 0x5F, 0x9F));
+    QCOMPARE(own_parts::text(text_themes::load("chrono-light.xml"), own_parts::bookmarkSign), QColor(0x1F, 0x5F, 0x9F));
     QVERIFY(!window()->hasChanges());
 }
 
 void TestThemeEditor::savingMakesACopy()
 {
-    const QByteArray shipped = read(":/data/themes/stylers.xml");
+    const QByteArray shipped = read(":/data/themes/chrono-light.xml");
     choose(keywords);
     choose(page()->textColor(), Qt::red);
     window()->applyButton()->click();
-    const QByteArray own = read(folder() + "stylers.xml");
+    const QByteArray own = read(folder() + "themes/chrono-light.xml");
     QCOMPARE(own.size(), shipped.size());
-    QCOMPARE(text_themes::load("stylers.xml").lexer("cpp")->styles[2].foreground, QColor(Qt::red));
+    QCOMPARE(text_themes::load("chrono-light.xml").lexer("cpp")->styles[2].foreground, QColor(Qt::red));
     QCOMPARE(heading(), keywords);
     QCOMPARE(page()->textColor()->color(), QColor(Qt::red));
     // Also after the next start.
     cleanup();
     init();
-    write(folder() + "stylers.xml", own);
+    write(folder() + "themes/chrono-light.xml", own);
     window()->closeWithoutAsking();
     m_window.reset();
     m_preferences.release();  // went with its window
@@ -304,38 +305,40 @@ void TestThemeEditor::savingMakesACopy()
 
 void TestThemeEditor::whatAnotherProgramChangedStays()
 {
-    write(folder() + "stylers.xml", read(":/data/themes/stylers.xml"));
+    write(folder() + "themes/chrono-light.xml", read(":/data/themes/chrono-light.xml"));
     choose(keywords);
     choose(page()->textColor(), Qt::red);
-    write(folder() + "stylers.xml", read(":/data/themes/stylers.xml").replace("<LexerType name=\"cpp\" desc=\"C++\" ext=\"\">", "<!-- mine --><LexerType name=\"cpp\" desc=\"C++\" ext=\"zz\">"));
+    write(folder() + "themes/chrono-light.xml", read(":/data/themes/chrono-light.xml").replace("<LexerType name=\"cpp\" desc=\"C++\" ext=\"\">", "<!-- mine --><LexerType name=\"cpp\" desc=\"C++\" ext=\"zz\">"));
     window()->applyButton()->click();
-    const QByteArray own = read(folder() + "stylers.xml");
+    const QByteArray own = read(folder() + "themes/chrono-light.xml");
     QVERIFY(own.contains("<!-- mine --><LexerType name=\"cpp\" desc=\"C++\" ext=\"zz\">"));
-    QCOMPARE(text_themes::load("stylers.xml").lexer("cpp")->styles[2].foreground, QColor(Qt::red));
+    QCOMPARE(text_themes::load("chrono-light.xml").lexer("cpp")->styles[2].foreground, QColor(Qt::red));
 }
 
 void TestThemeEditor::aFailedWriteLosesNothing()
 {
-    const QByteArray before = read(":/data/themes/stylers.xml") + "\n";
-    write(folder() + "stylers.xml", before);
+    const QByteArray before = read(":/data/themes/chrono-light.xml") + "\n";
+    write(folder() + "themes/chrono-light.xml", before);
     QVERIFY(QFile::setPermissions(folder(), QFile::ReadOwner | QFile::ExeOwner));
-    if (QFile(folder() + "probe").open(QIODevice::WriteOnly))
+    QVERIFY(QFile::setPermissions(folder() + "themes", QFile::ReadOwner | QFile::ExeOwner));
+    if (QFile(folder() + "themes/probe").open(QIODevice::WriteOnly))
         QSKIP("this user can write everywhere");
     choose(keywords);
     choose(page()->textColor(), Qt::red);
     m_window->textStyler()->setAllStyles({.isItalic = true});
     const QString text = answer("OK", [this] { window()->applyButton()->click(); });
-    QVERIFY(text.contains(folder() + "stylers.xml"));
+    QVERIFY(text.contains(folder() + "themes/chrono-light.xml"));
     QVERIFY(!all_styles::kept(m_settings.get()).isItalic);
     QVERIFY(window()->applyButton()->isEnabled());
-    QCOMPARE(read(folder() + "stylers.xml"), before);
+    QCOMPARE(read(folder() + "themes/chrono-light.xml"), before);
     QCOMPARE(page()->textColor()->color(), QColor(Qt::red));
     QCOMPARE(styled(SCI_STYLEGETFORE, cppWord), red);
     QVERIFY(QFile::setPermissions(folder(), QFile::ReadOwner | QFile::WriteOwner | QFile::ExeOwner));
+    QVERIFY(QFile::setPermissions(folder() + "themes", QFile::ReadOwner | QFile::WriteOwner | QFile::ExeOwner));
     answer("Save", [this] { window()->close(); });
     QTRY_VERIFY(window() == nullptr);
     QVERIFY(all_styles::kept(m_settings.get()).isItalic);
-    QCOMPARE(text_themes::load("stylers.xml").lexer("cpp")->styles[2].foreground, QColor(Qt::red));
+    QCOMPARE(text_themes::load("chrono-light.xml").lexer("cpp")->styles[2].foreground, QColor(Qt::red));
 }
 
 void TestThemeEditor::okAndApply()
@@ -346,26 +349,26 @@ void TestThemeEditor::okAndApply()
     // Without changes OK only closes.
     window()->okButton()->click();
     QTRY_VERIFY(window() == nullptr);
-    QCOMPARE(read(folder() + "stylers.xml"), QByteArray("none"));
+    QCOMPARE(read(folder() + "themes/chrono-light.xml"), QByteArray("none"));
     m_preferences->openThemeEditor();
     choose(keywords);
     choose(page()->textColor(), Qt::red);
     window()->applyButton()->click();
     QVERIFY(window()->isVisible());
-    QCOMPARE(text_themes::load("stylers.xml").lexer("cpp")->styles[2].foreground, QColor(Qt::red));
+    QCOMPARE(text_themes::load("chrono-light.xml").lexer("cpp")->styles[2].foreground, QColor(Qt::red));
     choose(page()->textColor(), Qt::blue);
     // A file that can't be written: the window stays, with the changes.
     const auto locked = QFile::ReadOwner | QFile::ExeOwner;
-    QVERIFY(QFile::setPermissions(folder(), locked));
-    if (!QFile(folder() + "probe").open(QIODevice::WriteOnly)) {
+    QVERIFY(QFile::setPermissions(folder() + "themes", locked));
+    if (!QFile(folder() + "themes/probe").open(QIODevice::WriteOnly)) {
         answer("OK", [this] { window()->okButton()->click(); });
         QVERIFY(window()->isVisible());
         QVERIFY(window()->hasChanges());
     }
-    QVERIFY(QFile::setPermissions(folder(), locked | QFile::WriteOwner));
+    QVERIFY(QFile::setPermissions(folder() + "themes", locked | QFile::WriteOwner));
     window()->okButton()->click();
     QTRY_VERIFY(window() == nullptr);
-    QCOMPARE(text_themes::load("stylers.xml").lexer("cpp")->styles[2].foreground, QColor(Qt::blue));
+    QCOMPARE(text_themes::load("chrono-light.xml").lexer("cpp")->styles[2].foreground, QColor(Qt::blue));
 }
 
 void TestThemeEditor::offTakesTheColorOfNormalText()
@@ -440,7 +443,7 @@ void TestThemeEditor::aColorThatIsOffShowsWhatIsThere()
     choose("Margin of the bookmarks");
     ColorChoice *background = page()->backgroundColor();
     const QColor own = *background->button()->shown();
-    const auto canvas = [this] { return *text_themes::load("stylers.xml").global("Default Style")->writtenBackground; };
+    const auto canvas = [this] { return *text_themes::load("chrono-light.xml").global("Default Style")->writtenBackground; };
     background->box()->click();
     QVERIFY(!background->button()->isEnabled());
     QCOMPARE(*background->button()->shown(), canvas());
@@ -454,7 +457,7 @@ void TestThemeEditor::aColorThatIsOffShowsWhatIsThere()
     QCOMPARE(styled(SCI_GETMARGINBACKN, 1), red);
     // The color of its own stayed in the file.
     window()->applyButton()->click();
-    const ThemeStyle saved = *text_themes::load("stylers.xml").global("Bookmark margin");
+    const ThemeStyle saved = *text_themes::load("chrono-light.xml").global("Bookmark margin");
     QCOMPARE(*saved.writtenBackground, own);
     QVERIFY(!saved.background.has_value());
     reopen();
@@ -468,8 +471,10 @@ void TestThemeEditor::theMarginOfTheSignsToFoldHasOneColor()
 {
     const auto saved = [this] {
         window()->applyButton()->click();
-        return *text_themes::load("stylers.xml").global("Fold margin");
+        return *text_themes::load("classic-light.xml").global("Fold margin");
     };
+    m_window->textStyler()->setModeThemes({"classic-light.xml", text_themes::darkDefault});  // a theme with two colors there
+    reopen();
     window()->showLanguage({});
     choose("Margin of the signs to fold");
     ColorChoice *background = page()->backgroundColor();
@@ -549,7 +554,7 @@ void TestThemeEditor::aTypedSizeCountsWhenItIsComplete()
 
 void TestThemeEditor::aFontThatIsMissing()
 {
-    write(folder() + "themes/Mine.xml", read(":/data/themes/stylers.xml").replace("fontName=\"Courier New\"", "fontName=\"No Such Font\""));
+    write(folder() + "themes/Mine.xml", read(":/data/themes/chrono-light.xml").replace("fontName=\"Courier New\"", "fontName=\"No Such Font\""));
     reopen();
     edit("Mine.xml");
     choose("Normal text");
@@ -563,11 +568,11 @@ void TestThemeEditor::aFontThatIsMissing()
 void TestThemeEditor::theTabsShowTheEditedTheme()
 {
     const int inUse = styled(SCI_STYLEGETBACK, STYLE_DEFAULT);
-    QCOMPARE(window()->themeList()->currentText(), QString("Default (in use now)"));
+    QCOMPARE(window()->themeList()->currentText(), QString("Chrono Light (in use now)"));
     edit("Monokai.xml");
     const int edited = styled(SCI_STYLEGETBACK, STYLE_DEFAULT);
     QVERIFY(edited != inUse);
-    QCOMPARE(m_window->textStyler()->themeInUse(), QString("stylers.xml"));
+    QCOMPARE(m_window->textStyler()->themeInUse(), QString("chrono-light.xml"));
     // Another theme in use, and dark: the tabs go on with the one that is edited, and the page Theme says so.
     m_preferences->open();
     const auto *themes = m_preferences->window()->findChild<ColorsPage *>();
@@ -590,15 +595,15 @@ void TestThemeEditor::anotherThemeToEdit()
     choose(keywords);
     choose(page()->textColor(), Qt::red);
     answer("Cancel", [this] { edit("Monokai.xml"); });
-    QCOMPARE(window()->themeList()->currentText(), QString("Default (in use now)"));
+    QCOMPARE(window()->themeList()->currentText(), QString("Chrono Light (in use now)"));
     QCOMPARE(styled(SCI_STYLEGETFORE, cppWord), red);
     answer("Discard", [this] { edit("Monokai.xml"); });
     QCOMPARE(window()->themeList()->currentText(), QString("Monokai"));
     QCOMPARE(heading(), keywords);  // the same part, of this theme
     QVERIFY(page()->textColor()->color() != QColor(Qt::red));
-    QCOMPARE(read(folder() + "stylers.xml"), QByteArray("none"));
+    QCOMPARE(read(folder() + "themes/chrono-light.xml"), QByteArray("none"));
     choose(page()->textColor(), Qt::red);
-    answer("Save", [this] { edit("stylers.xml"); });
+    answer("Save", [this] { edit("chrono-light.xml"); });
     QCOMPARE(text_themes::load("Monokai.xml").lexer("cpp")->styles[2].foreground, QColor(Qt::red));
     QVERIFY(styled(SCI_STYLEGETFORE, cppWord) != red);
     QVERIFY(!window()->hasChanges());
@@ -611,20 +616,20 @@ void TestThemeEditor::restoreDefaults()
     choose(page()->textColor(), Qt::red);
     QVERIFY(window()->restoreDefaultsButton()->isEnabled());
     window()->applyButton()->click();
-    const QByteArray own = read(folder() + "stylers.xml");
+    const QByteArray own = read(folder() + "themes/chrono-light.xml");
     const QString text = answer("Restore Defaults", [this] { window()->restoreDefaultsButton()->click(); });
-    QVERIFY(text.contains("Default"));
+    QVERIFY(text.contains("Chrono Light"));
     QVERIFY(text.contains("keywords and extensions"));
     QVERIFY(styled(SCI_STYLEGETFORE, cppWord) != red);
     QVERIFY(!window()->restoreDefaultsButton()->isEnabled());
-    QCOMPARE(read(folder() + "stylers.xml"), own);  // until Save
+    QCOMPARE(read(folder() + "themes/chrono-light.xml"), own);  // until Save
     answer("Discard", [this] { window()->close(); });
     QTRY_VERIFY(window() == nullptr);
     QCOMPARE(styled(SCI_STYLEGETFORE, cppWord), red);
     m_preferences->openThemeEditor();
     answer("Restore Defaults", [this] { window()->restoreDefaultsButton()->click(); });
     window()->applyButton()->click();
-    QCOMPARE(read(folder() + "stylers.xml"), QByteArray("none"));
+    QCOMPARE(read(folder() + "themes/chrono-light.xml"), QByteArray("none"));
     QVERIFY(styled(SCI_STYLEGETFORE, cppWord) != red);
 }
 
@@ -642,11 +647,11 @@ void TestThemeEditor::aThemeOfTheUserHasNoDefault()
 
 void TestThemeEditor::aDamagedFileIsNotWrittenOver()
 {
-    const QByteArray damaged = read(":/data/themes/stylers.xml").left(90000);
-    write(folder() + "stylers.xml", damaged);
+    const QByteArray damaged = read(":/data/themes/chrono-light.xml").left(90000);
+    write(folder() + "themes/chrono-light.xml", damaged);
     reopen();
     QVERIFY(!page()->damagedNote()->isHidden());
-    QCOMPARE(page()->damagedNote()->text(), "This theme file is damaged: " + folder() + "stylers.xml");
+    QCOMPARE(page()->damagedNote()->text(), "This theme file is damaged: " + folder() + "themes/chrono-light.xml");
     for (const QWidget *each : std::initializer_list<QWidget *>{page()->textColor()->button(), page()->backgroundColor()->button(), page()->fontList(),
                                                               page()->sizeList(), page()->boldBox(), window()->applyButton()})
         QVERIFY(!each->isEnabled());
@@ -657,9 +662,9 @@ void TestThemeEditor::aDamagedFileIsNotWrittenOver()
     answer("Restore Defaults", [this] { window()->restoreDefaultsButton()->click(); });
     QVERIFY(page()->damagedNote()->isHidden());
     QVERIFY(page()->fontList()->isEnabled());
-    QCOMPARE(read(folder() + "stylers.xml"), damaged);
+    QCOMPARE(read(folder() + "themes/chrono-light.xml"), damaged);
     window()->applyButton()->click();
-    QCOMPARE(read(folder() + "stylers.xml"), QByteArray("none"));
+    QCOMPARE(read(folder() + "themes/chrono-light.xml"), QByteArray("none"));
 }
 
 void TestThemeEditor::oneValueForAllStyles()
@@ -729,9 +734,9 @@ void TestThemeEditor::theColorsOfNormalTextTakeOthersAlong()
     choose("Normal text");
     choose(page()->backgroundColor(), Qt::yellow);
     window()->applyButton()->click();
-    QCOMPARE(text_themes::load("stylers.xml").lexer("html")->styles[0].background, QColor(Qt::yellow));
+    QCOMPARE(text_themes::load("chrono-light.xml").lexer("html")->styles[0].background, QColor(Qt::yellow));
     // From here a style with another color keeps it.
-    QCOMPARE(text_themes::load("stylers.xml").lexer("cpp")->styles[2].background, QColor(Qt::red));
+    QCOMPARE(text_themes::load("chrono-light.xml").lexer("cpp")->styles[2].background, QColor(Qt::red));
 }
 
 QTEST_MAIN(TestThemeEditor)

@@ -54,9 +54,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_settings_appearance.cpp 0.2.122
+// test_settings_appearance.cpp 0.2.123
 
 // --- Version history ----------------------------------------------------
+// v0.2.123: The new default themes, Chrono Light and Chrono Dark
 // v0.2.122: Text area scaling has the same slider as User-interface scaling
 // v0.2.121: Text area scaling: one level for every tab, the zoom commands, the next start, Export and Import
 // v0.2.117: Localization stands between Search and Languages
@@ -316,17 +317,17 @@ void TestSettingsAppearance::theSectionsStandInTheirOrder()
 
 void TestSettingsAppearance::theListsHoldEveryTheme()
 {
-    QCOMPARE(section()->lightList()->count(), 23);
-    QCOMPARE(section()->darkList()->count(), 23);
-    QCOMPARE(section()->lightList()->itemText(0), QString("Default"));
-    QCOMPARE(section()->lightList()->currentText(), QString("Default"));
-    QCOMPARE(section()->darkList()->currentText(), QString("DarkModeDefault"));
+    QCOMPARE(section()->lightList()->count(), 25);
+    QCOMPARE(section()->darkList()->count(), 25);
+    QCOMPARE(section()->lightList()->itemText(0), QString("Chrono Light"));
+    QCOMPARE(section()->lightList()->currentText(), QString("Chrono Light"));
+    QCOMPARE(section()->darkList()->currentText(), QString("Chrono Dark"));
     QVERIFY(section()->lightList()->findText("Solarized-light") > 0);
     // The user's own, also one that replaces a shipped one, once.
     writeTheme("My own.xml", "<x/>");
     writeTheme("Zenburn.xml", "<x/>");
     const QStringList names = text_themes::names();
-    QCOMPARE(names.size(), 24);
+    QCOMPARE(names.size(), 26);
     QVERIFY(names.contains("My own.xml"));
 }
 
@@ -343,7 +344,7 @@ void TestSettingsAppearance::aChoiceColoursEveryTabAtOnceAndRevertPutsItBack()
     QVERIFY(m_preferences->window()->applyButton()->isEnabled());
     section()->revert();
     QCOMPARE(background(), colour(0xFF, 0xFF, 0xFF));
-    QCOMPARE(section()->lightList()->currentText(), QString("Default"));
+    QCOMPARE(section()->lightList()->currentText(), QString("Chrono Light"));
     QVERIFY(!section()->hasChanges());
 }
 
@@ -363,8 +364,8 @@ void TestSettingsAppearance::restoreDefaultsChoosesTheDefaultThemes()
     choose(section()->darkList(), "Zenburn");
     section()->save();
     section()->restoreDefaults();
-    QCOMPARE(section()->lightList()->currentText(), QString("Default"));
-    QCOMPARE(section()->darkList()->currentText(), QString("DarkModeDefault"));
+    QCOMPARE(section()->lightList()->currentText(), QString("Chrono Light"));
+    QCOMPARE(section()->darkList()->currentText(), QString("Chrono Dark"));
     QCOMPARE(background(), colour(0xFF, 0xFF, 0xFF));
     QVERIFY(section()->hasChanges());
 }
@@ -387,7 +388,7 @@ void TestSettingsAppearance::aThemeFileThatIsGoneOrBrokenGivesTheDefault()
     m_settings->setValue("editor/dark-mode-colors", "broken.xml");
     writeTheme("broken.xml", "<NotATheme");
     startProgram();
-    QCOMPARE(section()->lightList()->currentText(), QString("Default"));
+    QCOMPARE(section()->lightList()->currentText(), QString("Chrono Light"));
     QCOMPARE(background(), colour(0xFF, 0xFF, 0xFF));
     m_window->textStyler()->showDark(true);
     const auto dark = background();
@@ -514,7 +515,7 @@ void TestSettingsAppearance::theVerticalEdgeFollowsItsColumns()
     marginsPage()->beyondEdgeBox()->click();
     QCOMPARE(ask(SCI_GETEDGEMODE), EDGE_BACKGROUND);
     QCOMPARE(ask(SCI_GETEDGECOLUMN), 80);
-    QCOMPARE(ask(SCI_GETEDGECOLOUR), colour(0x80, 0xFF, 0xFF));
+    QCOMPARE(ask(SCI_GETEDGECOLOUR), colour(0xD3, 0xD3, 0xD3));  // Chrono Light's
     marginsPage()->edgeField()->clear();
     QCOMPARE(ask(SCI_GETEDGEMODE), EDGE_NONE);
 }

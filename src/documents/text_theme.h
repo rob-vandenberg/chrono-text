@@ -26,9 +26,10 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// text_theme.h 0.2.114
+// text_theme.h 0.2.123
 
 // --- Version history ----------------------------------------------------
+// v0.2.123: The new default themes, Chrono Light and Chrono Dark
 // v0.2.114: The height of the lines
 // v0.2.98: What a theme gives no color has that of normal text
 // v0.1.65: Languages whose styles are derived
@@ -104,14 +105,18 @@ struct TextTheme {
 
 namespace text_themes {
 
-inline const QString lightDefault = QStringLiteral("stylers.xml");
-inline const QString darkDefault = QStringLiteral("DarkModeDefault.xml");
+inline const QString lightDefault = QStringLiteral("chrono-light.xml");
+inline const QString darkDefault = QStringLiteral("chrono-dark.xml");
+
+// The theme a saved setting names: the defaults of before 0.2.123 are the new defaults.
+QString savedName(const QString &name);
+// The theme file a settings file names: the default themes of before 0.2.123 are now the classic ones.
+QString renamedFile(const QString &name);
 
 // Reads one theme file; empty when it cannot be read.
 std::optional<TextTheme> read(const QString &file);
 std::optional<TextTheme> parse(const QByteArray &text);
-// The file of the user's own theme of this name, whether it exists or not: stylers.xml in the program's settings folder,
-// other themes in its themes folder.
+// The file of the user's own theme of this name, whether it exists or not, in the themes folder of the program's settings.
 QString ownFile(const QString &name);
 // The shipped file of this name, whether it exists or not.
 QString shippedFile(const QString &name);
@@ -124,7 +129,7 @@ TextTheme load(const QString &name, const QString &otherwise = lightDefault);
 // Every theme there is, shipped or the user's own, by the name of its file: the default theme first, then in the order
 // of the names.
 QStringList names();
-// A theme's name as it is shown: its file's without ".xml"; the default theme is "Default".
+// A theme's name as it is shown: its file's without ".xml"; the four themes of the program have their own name.
 QString shownName(const QString &name);
 
 } // namespace text_themes

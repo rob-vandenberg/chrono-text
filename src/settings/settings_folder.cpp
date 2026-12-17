@@ -30,9 +30,10 @@
 
 
 // --- Version ------------------------------------------------------------
-// settings_folder.cpp 0.2.93
+// settings_folder.cpp 0.2.123
 
 // --- Version history ----------------------------------------------------
+// v0.2.123: The new default themes, Chrono Light and Chrono Dark
 // v0.2.93: Initial release
 
 namespace chrono_text {
@@ -128,7 +129,7 @@ bool copySettings(const QString &from, const QString &to)
                 return false;
         }
     }
-    for (const QString &name : {QStringLiteral("stylers.xml"), QStringLiteral("langs.xml"), fileName}) {
+    for (const QString &name : {QStringLiteral("langs.xml"), fileName}) {
         if (QFileInfo::exists(from + name) && !copyFile(from + name, to + name))
             return false;
     }
