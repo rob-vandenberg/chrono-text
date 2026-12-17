@@ -1147,7 +1147,7 @@ Open it?</source>
 <context>
     <name>MainWindow</name>
     <message>
-        <location filename="../src/main_window.cpp" line="+330"/>
+        <location filename="../src/main_window.cpp" line="+332"/>
         <source>Start or Stop Recording</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4033,13 +4033,28 @@ Open it?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/settings_pages/colors_page.cpp" line="+84"/>
+        <location filename="../src/settings_pages/colors_page.cpp" line="+93"/>
         <source>Theme</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+17"/>
         <source>The Theme Editor is open: the tabs show the theme you edit there until you close it.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+41"/>
+        <source>Font family:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Font size:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Allow themes to override these settings</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -4291,7 +4306,7 @@ Open it?</source>
     <message>
         <location line="+1"/>
         <location filename="../src/settings_pages/printing_page.cpp" line="+50"/>
-        <location filename="../src/theme_editor/theme_page.cpp" line="+166"/>
+        <location filename="../src/theme_editor/theme_page.cpp" line="+164"/>
         <source>Size:</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5628,22 +5643,23 @@ Open it?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location filename="../src/settings_pages/colors_page.cpp" line="-4"/>
+        <location filename="../src/settings_pages/printing_page.cpp" line="+3"/>
         <location filename="../src/theme_editor/theme_page.cpp" line="+1"/>
         <source>points</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location filename="../src/settings_pages/printing_page.cpp" line="+2"/>
         <location filename="../src/theme_editor/theme_page.cpp" line="+3"/>
-        <location line="+91"/>
+        <location line="+78"/>
         <source>Bold</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+1"/>
-        <location filename="../src/theme_editor/theme_page.cpp" line="-90"/>
-        <location line="+90"/>
+        <location filename="../src/theme_editor/theme_page.cpp" line="-77"/>
+        <location line="+77"/>
         <source>Italic</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5658,7 +5674,7 @@ Open it?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/theme_editor/theme_page.cpp" line="-99"/>
+        <location filename="../src/theme_editor/theme_page.cpp" line="-86"/>
         <source>Text color:</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5669,7 +5685,7 @@ Open it?</source>
     </message>
     <message>
         <location line="+9"/>
-        <location line="+90"/>
+        <location line="+77"/>
         <source>Underline</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5679,17 +5695,18 @@ Open it?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-102"/>
+        <location line="-89"/>
         <source>Click on what you want to change</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-16"/>
+        <location filename="../src/settings_pages/colors_page.cpp" line="+2"/>
+        <location filename="../src/theme_editor/theme_page.cpp" line="-16"/>
         <source>Line height:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+32"/>
+        <location filename="../src/theme_editor/theme_page.cpp" line="+32"/>
         <source>For all languages</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5704,7 +5721,7 @@ Open it?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+82"/>
+        <location line="+69"/>
         <source>The values are those of &quot;One value for all styles&quot; in the list of parts above.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5729,7 +5746,8 @@ Open it?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+279"/>
+        <location filename="../src/settings_pages/colors_page.cpp" line="+47"/>
+        <location filename="../src/theme_editor/theme_page.cpp" line="+283"/>
         <source>%1 (not on this computer)</source>
         <translation type="unfinished"></translation>
     </message>
@@ -9141,12 +9159,12 @@ Open it?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/theme_editor/theme_page.cpp" line="-408"/>
+        <location filename="../src/theme_editor/theme_page.cpp" line="-399"/>
         <source>Same as normal text</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+381"/>
+        <location line="+369"/>
         <source>This theme file is damaged: %1</source>
         <translation type="unfinished"></translation>
     </message>
@@ -11138,7 +11156,7 @@ Open it?</source>
 <context>
     <name>Themes</name>
     <message>
-        <location filename="../src/documents/text_theme.cpp" line="+249"/>
+        <location filename="../src/documents/text_theme.cpp" line="+250"/>
         <source>Default</source>
         <translation type="unfinished"></translation>
     </message>
@@ -11600,12 +11618,12 @@ Open it?</source>
 <context>
     <name>chrono_text::ColorsPage</name>
     <message>
-        <location filename="../src/settings_pages/colors_page.cpp" line="+71"/>
+        <location filename="../src/settings_pages/colors_page.cpp" line="+43"/>
         <source>The theme &quot;%1&quot; isn&apos;t there. The default theme is used instead.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+64"/>
+        <location line="+68"/>
         <source>Theme in light mode</source>
         <translation type="unfinished"></translation>
     </message>

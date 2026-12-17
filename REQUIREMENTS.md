@@ -386,6 +386,15 @@ to 4), and the owner's decisions.
       user's own, by the name of its file; `stylers.xml` is shown as "Default" and is the default in light mode,
       `DarkModeDefault` in dark mode. A theme whose file is gone or broken gives the default one. Whether selected
       text has a text color of its own is chosen in the Theme Editor; an imported settings file still brings that choice. Restore Defaults of this page leaves it alone.
+      Below them a group sets the font of the text area: "Font family" (the fonts on this computer, read anew at every
+      opening), "Font size" (the same list as Size in the Theme Editor, without "Same as normal text"), "Line height"
+      (100 to 200%, steps of 10) and "Allow themes to override these settings"; at first Noto Sans Mono, 10, 100% and
+      ticked. Ticked, a theme's own font, size and line height win, and where a theme has none these are used. Not
+      ticked, every part of every theme uses these three, and the Theme Editor shows Font, Size and Line height gray
+      with the values in use; bold, italic, underline and the colors stay the theme's, and the theme files are not
+      changed. A change shows in every tab after OK or Apply; the zoom works on top of the size. The four are kept
+      with the settings, go with Export and Import, and Restore Defaults brings back the first values. Printing
+      keeps its own fonts for the Header and Footer; the text on paper follows the screen (the owner, 17 December 2026).
    3. Caret and lines. Caret: the width 0, 1 (the default), 2 or 3 pixels, Block or Block after; Blink (on), from 50 to
       2500 ms in steps of 50 (600). Current line: None, Highlight the background (the default) or Frame, 1 to 6 px wide
       (1). Word wrap: Wrap long lines in every new tab (off), also in each file that is opened; wrapped lines start at the left (Default), at the indent (Aligned, the
@@ -1012,7 +1021,7 @@ to 4), and the owner's decisions.
 ### Printing (the File menu; description 21, version 19)
 
 1. Print... (Ctrl+P, also in the menu of a tab and on the toolbar) opens the print window, with every printer of the computer and Print to File (PDF), and with Selection when there is one. Print Now prints at once on the default printer: the selection, or else the whole text. Without a default printer a sentence says so, and so it does for an empty text.
-2. On paper: the text in the fonts and sizes of the theme, whatever the zoom on the screen, wrapped at the edge of the page, with the colors of its language. Folded and hidden lines are printed too. Of several selected parts each one starts on a new line. Line numbers are those of the text; a line that goes on at the next row has one number.
+2. On paper: the text in the fonts and sizes in use on the screen (those of the theme, or those of Settings › Text area › Theme when themes may not override them; the owner, 17 December 2026), whatever the zoom on the screen, wrapped at the edge of the page, with the colors of its language. Folded and hidden lines are printed too. Of several selected parts each one starts on a new line. Line numbers are those of the text; a line that goes on at the next row has one number.
 3. Colors: As on screen, with the background of the theme behind the text (the margins, the header and the footer stay white); Inverted, light for dark; Black on white; No background color: the colors of the theme on white, and of a dark theme made dark enough to read.
 4. Margins go before those of the print window; 0 is that of the printer, and none is smaller than the printer can. Margins that leave no room for text give a sentence.
 5. The header and the footer stand on every page when one of their three texts has something in it, with a line under the header and above the footer. Variables: $(FULL_CURRENT_PATH), $(FILE_NAME), $(CURRENT_DIRECTORY), $(CURRENT_PRINTING_PAGE), $(SHORT_DATE), $(LONG_DATE) and $(TIME); dates and the time follow Localization. A text that would run into another one is cut in the middle, as far as needed.

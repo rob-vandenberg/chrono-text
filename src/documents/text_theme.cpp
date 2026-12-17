@@ -33,9 +33,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// text_theme.cpp 0.2.114
+// text_theme.cpp 0.2.115
 
 // --- Version history ----------------------------------------------------
+// v0.2.115: A line height of 100 that a theme names counts as its own
 // v0.2.114: The height of the lines
 // v0.2.98: What a theme gives no color has that of normal text
 // v0.2.93: The folder of the settings can be another one
@@ -82,7 +83,7 @@ ThemeStyle style(QXmlStreamReader &reader)
     style.fontName = attributes.value(QStringLiteral("fontName")).toString();
     style.fontStyle = number(attributes, QStringLiteral("fontStyle"));
     style.fontSize = number(attributes, QStringLiteral("fontSize"));
-    if (const int height = number(attributes, QStringLiteral("lineHeight")).value_or(line_height::least); height > line_height::least && height <= line_height::most)
+    if (const std::optional<int> height = number(attributes, QStringLiteral("lineHeight")); height && *height >= line_height::least && *height <= line_height::most)
         style.lineHeight = height;
     style.keywordClass = attributes.value(QStringLiteral("keywordClass")).toString();
     style.extraWords = reader.readElementText(QXmlStreamReader::SkipChildElements).simplified();

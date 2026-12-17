@@ -20,6 +20,7 @@
 
 #include "documents/own_words.h"
 #include "documents/all_styles.h"
+#include "documents/text_font.h"
 #include "documents/text_look.h"
 #include "documents/text_theme.h"
 
@@ -31,9 +32,10 @@
 class ScintillaEditBase;
 
 // --- Version ------------------------------------------------------------
-// text_styler.h 0.2.114
+// text_styler.h 0.2.115
 
 // --- Version history ----------------------------------------------------
+// v0.2.115: The font, size and line height of Settings
 // v0.2.114: Fonts that were installed while the program runs
 // v0.2.83: Documents with two text areas
 // v0.1.66: Import and Export
@@ -80,7 +82,7 @@ class TextStyler : public QObject
     Q_OBJECT
 
 public:
-    TextStyler(DocumentTabs *tabs, bool dark, ModeThemes themes = {}, TextLook look = {}, AllStyles allStyles = {});
+    TextStyler(DocumentTabs *tabs, bool dark, ModeThemes themes = {}, TextLook look = {}, AllStyles allStyles = {}, TextFont textFont = {});
 
     // The theme as it is shown, with the values for all styles.
     const TextTheme &theme() const;
@@ -101,6 +103,8 @@ public:
     QString currentLanguage() const;
     const AllStyles &allStyles() const;
     void setAllStyles(const AllStyles &styles);
+    const TextFont &textFont() const;
+    void setTextFont(const TextFont &font);
     // Uses the dark-mode or the light-mode theme, and colours every tab with it at once.
     void showDark(bool dark);
     const ModeThemes &modeThemes() const;
@@ -147,6 +151,7 @@ private:
     std::optional<QString> m_edited;
     std::map<QString, TextTheme> m_changed;
     AllStyles m_allStyles;
+    TextFont m_textFont;
     TextTheme m_written;  // the theme without the values for all styles
     TextTheme m_theme;
     TextLook m_look;

@@ -23,9 +23,10 @@
 class QTimer;
 
 // --- Version ------------------------------------------------------------
-// theme_page.h 0.2.114
+// theme_page.h 0.2.115
 
 // --- Version history ----------------------------------------------------
+// v0.2.115: The list of sizes is a FontSizeList; Font, Size and Line height are grey while Settings decides
 // v0.2.114: The height of the lines; the keys walk through the list of sizes
 // v0.2.101: A tick box for every color
 // v0.2.99: The parts that only our themes have
@@ -39,6 +40,7 @@ class QTimer;
 
 namespace chrono_text {
 
+class FontSizeList;
 class ThemeSample;
 
 // A page of the Theme Editor, for one language or for all of them: a sample on which the user clicks what to change, a dropdown of every
@@ -81,7 +83,6 @@ public:
 
 protected:
     void changeEvent(QEvent *event) override;
-    bool eventFilter(QObject *watched, QEvent *event) override;
 
 private:
     struct Listed {
@@ -107,7 +108,7 @@ private:
     void showNotes(bool hasStyle, bool isSameForAll);
     void showAll();
     void change(const std::function<void(ThemeStyle &)> &one);
-    void takeSize();
+    void takeSize(std::optional<int> size);
     void takeBits(int bit, bool isOn);
     void takeAll();
 
@@ -127,7 +128,7 @@ private:
     QComboBox *m_font;
     QComboBox *m_size;
     QSpinBox *m_lineHeight;
-    QTimer *m_sizeTyped;
+    FontSizeList *m_sizes;
     QCheckBox *m_bold;
     QCheckBox *m_italic;
     QCheckBox *m_underline;

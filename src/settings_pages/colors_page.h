@@ -17,6 +17,7 @@
 
 #pragma once
 
+#include "documents/text_font.h"
 #include "documents/text_styler.h"
 #include "settings_pages/settings_page.h"
 
@@ -28,9 +29,10 @@ class QComboBox;
 class QSettings;
 
 // --- Version ------------------------------------------------------------
-// colors_page.h 0.2.101
+// colors_page.h 0.2.115
 
 // --- Version history ----------------------------------------------------
+// v0.2.115: Font family, Font size, Line height and whether themes may override them
 // v0.2.101: The color of selected text is chosen in the Theme Editor
 // v0.2.97: An import says which theme it doesn't find
 // v0.1.66: Import and Export
@@ -40,7 +42,12 @@ class QSettings;
 // v0.0.40: The page Colors, a sub-section of Appearance; the color of selected text
 // v0.0.32: Initial release
 
+class QCheckBox;
+class QSpinBox;
+
 namespace chrono_text {
+
+class FontSizeList;
 
 // The themes the settings keep for light and dark mode; the defaults when there are none.
 ModeThemes keptModeThemes(const QSettings *settings);
@@ -68,6 +75,10 @@ public:
 
     QComboBox *lightList() const;
     QComboBox *darkList() const;
+    QComboBox *familyList() const { return m_family; }
+    QComboBox *sizeList() const { return m_size; }
+    QSpinBox *lineHeightBox() const { return m_lineHeight; }
+    QCheckBox *themesDecideBox() const { return m_themesDecide; }
     // Says that the tabs show another theme now, that of the Theme Editor.
     QLabel *editorNote() const { return m_editorNote; }
 
@@ -79,6 +90,9 @@ private:
     void setSelectionColor(bool isOn);
     void fillLists();
     void showTexts();
+    void addFontGroup();
+    void showFont(const TextFont &font);
+    void fillFamilies();
 
     TextStyler &m_styler;
     QSettings &m_settings;
@@ -89,6 +103,12 @@ private:
     QStringList m_missing;  // the themes that an import names and that aren't there
     QComboBox *m_light;
     QComboBox *m_dark;
+    TextFont m_shown;  // counts after Apply or OK
+    QComboBox *m_family;
+    QComboBox *m_size;
+    FontSizeList *m_sizes;
+    QSpinBox *m_lineHeight;
+    QCheckBox *m_themesDecide;
 };
 
 } // namespace chrono_text

@@ -43,9 +43,10 @@
 #include <array>
 
 // --- Version ------------------------------------------------------------
-// text_styler.cpp 0.2.114
+// text_styler.cpp 0.2.115
 
 // --- Version history ----------------------------------------------------
+// v0.2.115: The font, size and line height of Settings
 // v0.2.114: The height of the lines; fonts that were installed while the program runs; the plain Cascadia in place of one with more signs
 // v0.2.101: A color that is switched off shows what is behind it, or the standard color
 // v0.2.99: The line below folded lines and text typed with an input method have the colors of the theme
@@ -320,14 +321,15 @@ void applyTextTheme(ScintillaEditBase *area, const TextTheme &theme, const QStri
     applyThemeStyles(area, theme, language);
 }
 
-TextStyler::TextStyler(DocumentTabs *tabs, bool dark, ModeThemes themes, TextLook look, AllStyles allStyles)
+TextStyler::TextStyler(DocumentTabs *tabs, bool dark, ModeThemes themes, TextLook look, AllStyles allStyles, TextFont textFont)
     : QObject(tabs)
     , m_tabs(tabs)
     , m_dark(dark)
     , m_themes(std::move(themes))
     , m_allStyles(allStyles)
+    , m_textFont(std::move(textFont))
     , m_written(text_themes::load(themeInUse(), dark ? text_themes::darkDefault : text_themes::lightDefault))
-    , m_theme(all_styles::applied(m_written, m_allStyles))
+    , m_theme(text_font::applied(all_styles::applied(m_written, m_allStyles), m_textFont))
     , m_look(std::move(look))
 {
     m_tabs->setBorder(m_look.margins.border);
@@ -444,7 +446,7 @@ void TextStyler::use(const TextTheme &theme)
 {
     const TextTheme before = std::move(m_theme);
     m_written = theme;
-    m_theme = all_styles::applied(m_written, m_allStyles);
+    m_theme = text_font::applied(all_styles::applied(m_written, m_allStyles), m_textFont);
     if (m_theme == before)
         return;
     useOwnExtensions();
@@ -541,6 +543,20 @@ void TextStyler::setAllStyles(const AllStyles &styles)
         return;
     m_allStyles = styles;
     use(TextTheme(m_written));
+}
+
+const TextFont &TextStyler::textFont() const
+{
+    return m_textFont;
+}
+
+void TextStyler::setTextFont(const TextFont &font)
+{
+    if (font == m_textFont)
+        return;
+    m_textFont = font;
+    use(TextTheme(m_written));
+    emit lookChanged();  // the Theme Editor greys or frees its fields
 }
 
 void TextStyler::setOwnKeywords(const own_words::Keywords &keywords)

@@ -545,3 +545,7 @@ The question about a key in use is as wide as its text. In the window that asks 
 ## 0.2.114 (17 December 2026)
 
 The Theme Editor has a line height for the whole text, from 100 to 200%. The up and down keys and the mouse wheel go through the list of sizes one by one. Fonts that are installed while the program runs work at the next opening of the Theme Editor or Settings. Cascadia Code and Cascadia Mono ship with the program.
+
+## 0.2.115 (17 December 2026)
+
+Settings › Text area › Theme has a group for the font of the text area: Font family, Font size, Line height and "Allow themes to override these settings". With the box ticked a theme's own font wins; without it every theme uses the font, size and line height of Settings, and the Theme Editor shows those three gray.

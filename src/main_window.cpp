@@ -98,9 +98,10 @@
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// main_window.cpp 0.2.108
+// main_window.cpp 0.2.115
 
 // --- Version history ----------------------------------------------------
+// v0.2.115: The font, size and line height of Settings
 // v0.2.108: Asks for the window Edit Macros
 // v0.2.107: Macros with searches
 // v0.2.106: The menu Macro
@@ -211,7 +212,8 @@ MainWindow::MainWindow(QSettings *settings, const QString &backupFolder, QWidget
     connect(m_files, &chrono_text::FileCommands::fileOpened, m_recent, &chrono_text::RecentFiles::remove);
     // Every tab is coloured by the theme, from its first moment.
     m_styler = new chrono_text::TextStyler(m_tabs, chrono_text::usesDarkColours(), chrono_text::keptModeThemes(settings),
-                                            chrono_text::keptTextLook(settings), chrono_text::all_styles::kept(settings));
+                                            chrono_text::keptTextLook(settings), chrono_text::all_styles::kept(settings),
+                                            chrono_text::text_font::kept(settings));
     m_editing = new chrono_text::TextEditing(m_tabs, chrono_text::keptTypingRules(settings), chrono_text::keptIndentation(settings));
     // Before the tabs of the last time come back.
     const chrono_text::LanguageSettings languages = chrono_text::keptLanguageSettings(settings);

@@ -25,6 +25,7 @@
 #include "settings/installed_fonts.h"
 #include "settings/program_scale.h"
 #include "settings/scaled_sizes.h"
+#include "settings_pages/font_size_list.h"
 #include "settings_pages/color_choice.h"
 #include "theme_editor/style_names.h"
 #include "theme_editor/theme_sample.h"
@@ -34,7 +35,6 @@
 #include <QCheckBox>
 #include <QComboBox>
 #include <QEvent>
-#include <QKeyEvent>
 #include <QLabel>
 #include <QLineEdit>
 #include <QSignalBlocker>
@@ -45,9 +45,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// theme_page.cpp 0.2.114
+// theme_page.cpp 0.2.115
 
 // --- Version history ----------------------------------------------------
+// v0.2.115: The list of sizes is a FontSizeList; Font, Size and Line height are grey while Settings decides, and show its values where the theme has none or while it decides
 // v0.2.114: The height of the lines; the keys and the wheel walk through the list of sizes; fonts that were installed while the program runs
 // v0.2.105: One color for the margin of the signs to fold
 // v0.2.101: A tick box for every color; a color that is off shows what is there without it
@@ -79,12 +80,9 @@ constexpr int listWidth = 300;
 constexpr int betweenColumns = 24;
 constexpr int betweenBoxes = 6;
 constexpr int shownItems = 20;  // before a list needs a scroll bar
-constexpr int smallestSize = 1;
-constexpr int largestSize = 99;
 constexpr int boldBit = 1;
 constexpr int italicBit = 2;
 constexpr int underlineBit = 4;
-constexpr int typingPause = 600;  // milliseconds after which a typed size counts
 
 // The global styles that the program uses; the others come with later steps.
 bool isUsed(const QString &name)
@@ -171,32 +169,19 @@ ThemePage::ThemePage(EditedTheme &edited, const QString &language)
     m_underline = tick(look, QT_TRANSLATE_NOOP("Settings", "Underline"));
     setScaledFixedWidth(m_font, listWidth);
     m_font->setMaxVisibleItems(shownItems);
-    m_size->setEditable(true);
-    m_size->setInsertPolicy(QComboBox::NoInsert);
-    m_size->setCompleter(nullptr);
-    m_size->installEventFilter(this);
+    m_sizes = new FontSizeList(m_size, asNormalText);
     if (m_language.isEmpty())
         addAllStyles();
 
-    m_sizeTyped = new QTimer(this);
-    m_sizeTyped->setSingleShot(true);
-    m_sizeTyped->setInterval(typingPause);
     followColors(m_foreground, m_background);
     followColors(m_edge, m_inside);
     connect(m_font, &QComboBox::activated, this, [this] {
         change([this](ThemeStyle &style) { style.fontName = m_font->currentData().toString(); });
     });
-    // A typed size counts when the number is complete: after a pause, with Enter, or when the user leaves the field.
-    connect(m_size, &QComboBox::activated, this, &ThemePage::takeSize);
-    connect(m_size->lineEdit(), &QLineEdit::textEdited, m_sizeTyped, qOverload<>(&QTimer::start));
-    connect(m_sizeTyped, &QTimer::timeout, this, &ThemePage::takeSize);
-    connect(m_size->lineEdit(), &QLineEdit::editingFinished, this, [this] {
-        if (m_size->lineEdit()->isModified())
-            takeSize();
-        showPart();  // something that is no size is not taken: the size in use comes back
-    });
+    connect(m_sizes, &FontSizeList::taken, this, &ThemePage::takeSize);
+    connect(m_sizes, &FontSizeList::typingEnded, this, &ThemePage::showPart);  // something that is no size is not taken: the size in use comes back
     connect(m_lineHeight, &QSpinBox::valueChanged, this, [this](int percent) {
-        change([percent](ThemeStyle &style) { style.lineHeight = percent == line_height::least ? std::nullopt : std::optional(percent); });
+        change([percent](ThemeStyle &style) { style.lineHeight = percent; });
     });
     connect(m_bold, &QCheckBox::toggled, this, [this](bool isOn) { takeBits(boldBit, isOn); });
     connect(m_italic, &QCheckBox::toggled, this, [this](bool isOn) { takeBits(italicBit, isOn); });
@@ -422,8 +407,7 @@ std::optional<ThemePart> ThemePage::find(EditedTheme &edited, const QString &lan
 
 void ThemePage::choose(const ThemePart &part)
 {
-    if (m_sizeTyped->isActive())
-        takeSize();  // of the part before
+    m_sizes->takeTyped();  // of the part before
     m_part = part;
     showPart();
 }
@@ -474,9 +458,11 @@ void ThemePage::showPart()
     showColors(style, (found != nullptr || isOurs) && !m_edited.isDamaged(), canBeSame);
     showRows(style);
     showFont(style, isNormalText);
-    setUsable(m_font, style.hasFont && isOwn(all.hasFont));
-    setUsable(m_size, style.hasFont && isOwn(all.hasSize));
-    setUsable(m_lineHeight, found != nullptr);
+    // Settings › Text area › Theme can give every part its own font, size and line height.
+    const bool themesDecide = m_edited.styler().textFont().themesDecide;
+    setUsable(m_font, style.hasFont && isOwn(all.hasFont) && themesDecide);
+    setUsable(m_size, style.hasFont && isOwn(all.hasSize) && themesDecide);
+    setUsable(m_lineHeight, found != nullptr && themesDecide);
     setUsable(m_bold, style.hasFont && isOwn(all.isBold));
     setUsable(m_italic, style.hasFont && isOwn(all.isItalic));
     setUsable(m_underline, style.hasFont && isOwn(all.isUnderlined));
@@ -527,38 +513,24 @@ void ThemePage::showFont(const ThemeStyle &style, bool isNormalText)
     const bool canFollow = !isNormalText && m_part.language != QLatin1String("nfo");
     const ThemeStyle *base = m_edited.style(normalText());
     const QSignalBlocker quietFont(m_font);
-    const QSignalBlocker quietSize(m_size);
     m_font->clear();
     if (canFollow)
         m_font->addItem(asNormalText(), QString());
     for (const QString &family : InstalledFonts::instance().families())
         m_font->addItem(family, family);
-    int font = m_font->findData(isNormalText && style.fontName.isEmpty() ? availableFont({}) : style.fontName, Qt::UserRole, Qt::MatchFixedString);
+    // Where the theme has none, normal text has those of Settings; while Settings decides, every part shows those in use.
+    const TextFont &settings = m_edited.styler().textFont();
+    const bool fromSettings = !settings.themesDecide;
+    const QString family = fromSettings || (isNormalText && style.fontName.isEmpty()) ? availableFont(settings.family) : style.fontName;
+    int font = m_font->findData(family, Qt::UserRole, Qt::MatchFixedString);
     if (font < 0) {
         font = canFollow ? 1 : 0;
-        m_font->insertItem(font, QCoreApplication::translate("Settings", "%1 (not on this computer)").arg(style.fontName), style.fontName);
+        m_font->insertItem(font, QCoreApplication::translate("Settings", "%1 (not on this computer)").arg(family), family);
     }
     m_font->setCurrentIndex(font);
-    if (!m_sizeTyped->isActive()) {  // else the user is typing it
-        m_size->clear();
-        if (canFollow)
-            m_size->addItem(asNormalText());
-        for (const int size : {5, 6, 7, 8, 9, 10, 11, 12, 14, 16, 18, 20, 22, 24, 26, 28})
-            m_size->addItem(QString::number(size));
-        constexpr int usualSize = 10;
-        const int size = style.fontSize.value_or(0);
-        const int number = size > 0 ? size : isNormalText ? usualSize : 0;
-        // The keys and the wheel start from the place of the size in the list, so a typed one gets its place there too.
-        int place = number > 0 ? m_size->findText(QString::number(number)) : 0;
-        if (place < 0) {
-            place = canFollow ? 1 : 0;
-            while (place < m_size->count() && m_size->itemText(place).toInt() < number)
-                ++place;
-            m_size->insertItem(place, QString::number(number));
-        }
-        m_size->setCurrentIndex(place);
-    }
-    if (const int percent = style.lineHeight.value_or(line_height::least); isNormalText && m_lineHeight->value() != percent) {
+    const int size = fromSettings ? settings.size : style.fontSize.value_or(0);
+    m_sizes->show(size > 0 ? std::optional(size) : isNormalText ? std::optional(settings.size) : std::nullopt, canFollow);
+    if (const int percent = fromSettings ? settings.lineHeight : style.lineHeight.value_or(settings.lineHeight); isNormalText && m_lineHeight->value() != percent) {
         const QSignalBlocker quiet(m_lineHeight);
         m_lineHeight->setValue(percent);
     }
@@ -574,18 +546,11 @@ void ThemePage::change(const std::function<void(ThemeStyle &)> &one)
     m_edited.change(m_part, one);
 }
 
-void ThemePage::takeSize()
+void ThemePage::takeSize(std::optional<int> size)
 {
-    m_sizeTyped->stop();
-    const QString typed = m_size->currentText();
-    bool isNumber = false;
-    const int size = typed.trimmed().toInt(&isNumber);
-    if (isNumber ? size < smallestSize || size > largestSize : typed != asNormalText())
-        return;
     const ThemeStyle *style = m_edited.style(m_part);
-    const std::optional<int> taken = isNumber ? std::optional<int>(size) : std::nullopt;
-    if (style != nullptr && style->fontSize != taken)
-        change([&](ThemeStyle &changed) { changed.fontSize = taken; });
+    if (style != nullptr && style->fontSize != size)
+        change([&](ThemeStyle &changed) { changed.fontSize = size; });
 }
 
 void ThemePage::takeBits(int bit, bool isOn)
@@ -613,17 +578,6 @@ void ThemePage::takeAll()
 {
     const auto isOn = [this](std::size_t index) { return m_all[index]->isChecked(); };
     m_edited.setAllStyles({isOn(0), isOn(1), isOn(2), isOn(3), isOn(4), isOn(5), isOn(6)});
-}
-
-bool ThemePage::eventFilter(QObject *watched, QEvent *event)
-{
-    if (watched == m_size && m_sizeTyped->isActive()) {
-        // What goes through the list, or opens it, starts from the size that was just typed.
-        const int key = event->type() == QEvent::KeyPress ? static_cast<QKeyEvent *>(event)->key() : 0;
-        if (key == Qt::Key_Up || key == Qt::Key_Down || key == Qt::Key_F4 || event->type() == QEvent::Wheel || event->type() == QEvent::MouseButtonPress)
-            takeSize();
-    }
-    return SettingsPage::eventFilter(watched, event);
 }
 
 void ThemePage::changeEvent(QEvent *event)

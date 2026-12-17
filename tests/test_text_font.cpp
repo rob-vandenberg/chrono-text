@@ -1,0 +1,375 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+//
+// Chrono Text, a text editor for Linux.
+// Copyright (C) 2026 Rob Vandenberg <RobVandenberg64@gmail.com>
+//
+// This program is free software: you can redistribute it and/or modify it
+// under the terms of the GNU Affero General Public License version 3 as
+// published by the Free Software Foundation.
+//
+// This program is distributed in the hope that it will be useful, but
+// WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU Affero
+// General Public License for more details.
+//
+// You should have received a copy of the GNU Affero General Public License
+// along with this program. If not, see <https://www.gnu.org/licenses/>.
+
+#include "theme_editor_fixture.h"
+
+#include "documents/line_height.h"
+#include "documents/text_font.h"
+#include "menu_table.h"
+#include "printing/print_styles.h"
+#include "settings_pages/font_size_list.h"
+
+#include <QSpinBox>
+#include <QWheelEvent>
+
+// --- Version ------------------------------------------------------------
+// test_text_font.cpp 0.2.115
+
+// --- Version history ----------------------------------------------------
+// v0.2.115: Initial release
+
+// The size list of the Theme Editor, the line height, and Font family, Font size and Line height in Settings › Text area › Theme.
+
+class TestTextFont : public ThemeEditorFixture
+{
+    Q_OBJECT
+
+private slots:
+    void initTestCase() { setUpProgram(); }
+    void init() { start(); }
+    void cleanup() { finish(); }
+
+    void theKeysAndTheWheelWalkThroughTheSizes();
+    void aTypedSizeGoesToItsNeighbours();
+    void theLineHeightShowsAtNormalTextOnly();
+    void theLineHeightIsAppliedSavedAndRead();
+    void aLineHeightOutOfItsLimitsIsNone();
+    void theGroupStartsWithItsFirstValues();
+    void themesThatDecideKeepTheirOwnFont();
+    void aThemeWithoutAFontTakesThatOfSettings();
+    void withoutThemesEveryPartHasTheFontOfSettings();
+    void theThemeEditorGreysWhatSettingsDecides();
+    void paperHasTheFontOfTheScreen();
+    void theValuesAreKeptExportedAndRestored();
+
+private:
+    ColorsPage *settingsPage();
+    void applySettings();
+    int size(int style) const { return styled(SCI_STYLEGETSIZE, style); }
+    QByteArray font(int style) const;
+    void key(QWidget *widget, Qt::Key key) const { QTest::keyClick(widget, key); }
+};
+
+ColorsPage *TestTextFont::settingsPage()
+{
+    if (m_preferences->window() == nullptr || !m_preferences->window()->isVisible())
+        m_preferences->open();
+    return m_preferences->window()->findChild<ColorsPage *>();
+}
+
+void TestTextFont::applySettings()
+{
+    m_preferences->window()->applyButton()->click();
+}
+
+QByteArray TestTextFont::font(int style) const
+{
+    QByteArray name(100, '\0');
+    area()->send(SCI_STYLEGETFONT, static_cast<Scintilla::uptr_t>(style), reinterpret_cast<Scintilla::sptr_t>(name.data()));
+    return name.left(name.indexOf('\0'));
+}
+
+void TestTextFont::theKeysAndTheWheelWalkThroughTheSizes()
+{
+    window()->showLanguage({});
+    QComboBox *sizes = page()->sizeList();
+    QCOMPARE(sizes->currentText(), QString("10"));
+    key(sizes, Qt::Key_Down);
+    QCOMPARE(sizes->currentText(), QString("11"));
+    QCOMPARE(size(STYLE_DEFAULT), 11);
+    key(sizes, Qt::Key_Down);
+    QCOMPARE(sizes->currentText(), QString("12"));
+    key(sizes, Qt::Key_Up);
+    key(sizes, Qt::Key_Up);
+    key(sizes, Qt::Key_Up);
+    QCOMPARE(sizes->currentText(), QString("9"));
+    QCOMPARE(size(STYLE_DEFAULT), 9);
+    // The wheel, with the focus in the list.
+    window()->activateWindow();
+    sizes->setFocus();
+    QTRY_VERIFY(sizes->hasFocus());
+    QWheelEvent down(QPointF(5, 5), sizes->mapToGlobal(QPointF(5, 5)), {}, QPoint(0, -120), Qt::NoButton, Qt::NoModifier, Qt::NoScrollPhase, false);
+    QApplication::sendEvent(sizes, &down);
+    QCOMPARE(sizes->currentText(), QString("10"));
+    QCOMPARE(size(STYLE_DEFAULT), 10);
+    // A part that can follow normal text has that first.
+    choose("Bookmark sign");
+    window()->showLanguage("cpp");
+    QCOMPARE(page()->sizeList()->itemText(0), QString("Same as normal text"));
+}
+
+void TestTextFont::aTypedSizeGoesToItsNeighbours()
+{
+    window()->showLanguage({});
+    QComboBox *sizes = page()->sizeList();
+    // Down at once after typing: from 13, not from the size before.
+    sizes->lineEdit()->clear();
+    QTest::keyClicks(sizes->lineEdit(), "13");
+    key(sizes, Qt::Key_Down);
+    QCOMPARE(sizes->currentText(), QString("14"));
+    QCOMPARE(size(STYLE_DEFAULT), 14);
+    // After the pause it counts, and stands between its neighbours.
+    sizes->lineEdit()->clear();
+    QTest::keyClicks(sizes->lineEdit(), "13");
+    QTRY_COMPARE(size(STYLE_DEFAULT), 13);
+    const int place = sizes->findText("13");
+    QVERIFY(place > 0);
+    QCOMPARE(sizes->itemText(place - 1), QString("12"));
+    QCOMPARE(sizes->itemText(place + 1), QString("14"));
+    QCOMPARE(sizes->currentIndex(), place);
+    key(sizes, Qt::Key_Up);
+    QCOMPARE(sizes->currentText(), QString("12"));
+    // What is no size isn't taken: the size in use comes back.
+    sizes->lineEdit()->setText("x");
+    sizes->lineEdit()->setModified(true);
+    emit sizes->lineEdit()->editingFinished();
+    QCOMPARE(sizes->currentText(), QString("12"));
+    QCOMPARE(size(STYLE_DEFAULT), 12);
+}
+
+void TestTextFont::theLineHeightShowsAtNormalTextOnly()
+{
+    window()->showLanguage({});
+    QVERIFY(page()->lineHeightBox()->isVisibleTo(page()));
+    QCOMPARE(page()->lineHeightBox()->value(), 100);
+    QCOMPARE(page()->lineHeightBox()->singleStep(), 10);
+    QCOMPARE(page()->lineHeightBox()->minimum(), 100);
+    QCOMPARE(page()->lineHeightBox()->maximum(), 200);
+    choose("Bookmark sign");
+    QVERIFY(!page()->lineHeightBox()->isVisibleTo(page()));
+    window()->showLanguage("cpp");
+    QVERIFY(!page()->lineHeightBox()->isVisibleTo(page()));
+}
+
+void TestTextFont::theLineHeightIsAppliedSavedAndRead()
+{
+    window()->showLanguage({});
+    const int text = static_cast<int>(area()->send(SCI_TEXTHEIGHT));
+    page()->lineHeightBox()->setValue(150);
+    const int above = static_cast<int>(area()->send(SCI_GETEXTRAASCENT));
+    const int below = static_cast<int>(area()->send(SCI_GETEXTRADESCENT));
+    QCOMPARE(above + below, static_cast<int>(std::lround(text * 0.5)));
+    QVERIFY(below == above || below == above + 1);  // an odd pixel below
+    QCOMPARE(static_cast<int>(area()->send(SCI_TEXTHEIGHT)), text + above + below);
+    // It follows the zoom.
+    area()->send(SCI_SETZOOM, 4);
+    QCOMPARE(static_cast<int>(area()->send(SCI_GETEXTRAASCENT) + area()->send(SCI_GETEXTRADESCENT)),
+             static_cast<int>(std::lround(line_height::ofText(area()) * 0.5)));
+    area()->send(SCI_SETZOOM, 0);
+    // Typed as it is.
+    page()->lineHeightBox()->setValue(115);
+    window()->applyButton()->click();
+    const QByteArray saved = read(folder() + "stylers.xml");
+    const qsizetype start = saved.indexOf("name=\"Default Style\"");
+    QVERIFY(saved.mid(start, saved.indexOf("/>", start) - start).contains("lineHeight=\"115\""));
+    QCOMPARE(text_themes::load("stylers.xml").lineHeight(), 115);
+    reopen();
+    window()->showLanguage({});
+    QCOMPARE(page()->lineHeightBox()->value(), 115);
+    QVERIFY(area()->send(SCI_GETEXTRADESCENT) > 0);
+    // Cancel brings it back.
+    const auto extra = area()->send(SCI_GETEXTRADESCENT);
+    page()->lineHeightBox()->setValue(200);
+    QVERIFY(area()->send(SCI_GETEXTRADESCENT) > extra);
+    answer("Discard", [this] { QTest::keyClick(window(), Qt::Key_Escape); });
+    QTRY_VERIFY(window() == nullptr);
+    QCOMPARE(area()->send(SCI_GETEXTRADESCENT), extra);
+}
+
+void TestTextFont::aLineHeightOutOfItsLimitsIsNone()
+{
+    const auto read = [](const QByteArray &value) {
+        const QByteArray text = "<NotepadPlus><GlobalStyles><WidgetStyle name=\"Default Style\" styleID=\"32\" fgColor=\"000000\" bgColor=\"FFFFFF\""
+                                + value + " /></GlobalStyles></NotepadPlus>";
+        const std::optional<TextTheme> theme = text_themes::parse(text);
+        return theme ? theme->global("Default Style")->lineHeight : std::optional<int>(-1);
+    };
+    QCOMPARE(read(""), std::optional<int>());
+    QCOMPARE(read(" lineHeight=\"99\""), std::optional<int>());
+    QCOMPARE(read(" lineHeight=\"201\""), std::optional<int>());
+    QCOMPARE(read(" lineHeight=\"x\""), std::optional<int>());
+    QCOMPARE(read(" lineHeight=\"100\""), std::optional<int>(100));
+    QCOMPARE(read(" lineHeight=\"200\""), std::optional<int>(200));
+}
+
+void TestTextFont::theGroupStartsWithItsFirstValues()
+{
+    ColorsPage *page = settingsPage();
+    QCOMPARE(page->familyList()->currentText(), QString("Noto Sans Mono"));
+    QCOMPARE(page->sizeList()->currentText(), QString("10"));
+    QCOMPARE(page->sizeList()->itemText(0), QString("5"));  // no "Same as normal text" here
+    QCOMPARE(page->lineHeightBox()->value(), 100);
+    QCOMPARE(page->lineHeightBox()->singleStep(), 10);
+    QVERIFY(page->themesDecideBox()->isChecked());
+    QCOMPARE(page->familyList()->findText("Noto Sans 950u"), -1);
+    // The size list walks as that of the Theme Editor.
+    key(page->sizeList(), Qt::Key_Down);
+    QCOMPARE(page->sizeList()->currentText(), QString("11"));
+    QVERIFY(page->hasChanges());
+}
+
+void TestTextFont::themesThatDecideKeepTheirOwnFont()
+{
+    window()->closeWithoutAsking();
+    const QByteArray before = font(STYLE_DEFAULT);
+    ColorsPage *page = settingsPage();
+    page->familyList()->setCurrentIndex(page->familyList()->findText("Cascadia Mono"));
+    emit page->familyList()->activated(page->familyList()->currentIndex());
+    page->lineHeightBox()->setValue(150);
+    applySettings();
+    // The default theme has Courier New at 10 points and no line height: only that comes from Settings.
+    QCOMPARE(font(STYLE_DEFAULT), before);
+    QCOMPARE(size(STYLE_DEFAULT), 10);
+    QVERIFY(area()->send(SCI_GETEXTRADESCENT) > 0);
+}
+
+void TestTextFont::aThemeWithoutAFontTakesThatOfSettings()
+{
+    window()->closeWithoutAsking();
+    QByteArray theme = read(":/data/themes/stylers.xml");
+    theme.replace("fontName=\"Courier New\" fontStyle=\"0\" fontSize=\"10\"", "fontStyle=\"0\"");
+    write(folder() + "themes/Plain.xml", theme);
+    m_window->textStyler()->readThemesAgain();
+    ColorsPage *page = settingsPage();
+    const int plain = page->lightList()->findData("Plain.xml");
+    QVERIFY(plain >= 0);
+    page->lightList()->setCurrentIndex(plain);
+    emit page->lightList()->activated(plain);
+    QCOMPARE(font(STYLE_DEFAULT), QByteArray("Noto Sans Mono"));
+    QCOMPARE(size(STYLE_DEFAULT), 10);
+    page->familyList()->setCurrentIndex(page->familyList()->findText("Cascadia Code"));
+    emit page->familyList()->activated(page->familyList()->currentIndex());
+    key(page->sizeList(), Qt::Key_Down);
+    // Only after Apply.
+    QCOMPARE(size(STYLE_DEFAULT), 10);
+    applySettings();
+    QCOMPARE(font(STYLE_DEFAULT), QByteArray("Cascadia Code"));
+    QCOMPARE(size(STYLE_DEFAULT), 11);
+    QCOMPARE(font(cppWord), QByteArray("Cascadia Code"));
+}
+
+void TestTextFont::withoutThemesEveryPartHasTheFontOfSettings()
+{
+    window()->closeWithoutAsking();
+    const bool wasBold = area()->send(SCI_STYLEGETBOLD, cppWord) != 0;
+    const auto foreground = area()->send(SCI_STYLEGETFORE, cppWord);
+    ColorsPage *page = settingsPage();
+    page->familyList()->setCurrentIndex(page->familyList()->findText("Cascadia Mono"));
+    emit page->familyList()->activated(page->familyList()->currentIndex());
+    page->sizeList()->lineEdit()->setText("14");
+    page->sizeList()->lineEdit()->setModified(true);
+    emit page->sizeList()->lineEdit()->editingFinished();
+    page->lineHeightBox()->setValue(120);
+    page->themesDecideBox()->setChecked(false);
+    QCOMPARE(font(cppWord), QByteArray("Noto Sans Mono"));  // not before Apply
+    applySettings();
+    for (const int style : {STYLE_DEFAULT, cppWord, STYLE_LINENUMBER, 1, 6}) {
+        QCOMPARE(font(style), QByteArray("Cascadia Mono"));
+        QCOMPARE(size(style), 14);
+    }
+    QVERIFY(area()->send(SCI_GETEXTRADESCENT) > 0);
+    QCOMPARE(area()->send(SCI_STYLEGETBOLD, cppWord) != 0, wasBold);
+    QCOMPARE(area()->send(SCI_STYLEGETFORE, cppWord), foreground);
+    // A new tab too; and on again, the theme's own come back.
+    m_window->actionFor(Command::New)->trigger();
+    QCOMPARE(font(STYLE_DEFAULT), QByteArray("Cascadia Mono"));
+    page->themesDecideBox()->setChecked(true);
+    applySettings();
+    QCOMPARE(size(STYLE_DEFAULT), 10);
+    QCOMPARE(read(folder() + "stylers.xml"), QByteArray("none"));  // the theme file isn't changed
+}
+
+void TestTextFont::theThemeEditorGreysWhatSettingsDecides()
+{
+    ColorsPage *settings = settingsPage();
+    settings->themesDecideBox()->setChecked(false);
+    applySettings();
+    window()->showLanguage({});
+    for (QWidget *field : std::initializer_list<QWidget *>{page()->fontList(), page()->sizeList(), page()->lineHeightBox()})
+        QVERIFY(!field->isEnabled());
+    QVERIFY(page()->boldBox()->isEnabled());
+    // They show what is in use, not the Courier New of the theme.
+    QCOMPARE(page()->fontList()->currentText(), QString("Noto Sans Mono"));
+    window()->showLanguage("cpp");
+    QCOMPARE(page()->fontList()->currentText(), QString("Noto Sans Mono"));
+    QCOMPARE(page()->sizeList()->currentText(), QString("10"));
+    QVERIFY(!page()->fontList()->isEnabled());
+    QVERIFY(!page()->sizeList()->isEnabled());
+    QVERIFY(page()->boldBox()->isEnabled());
+    settings->themesDecideBox()->setChecked(true);
+    applySettings();
+    QVERIFY(page()->fontList()->isEnabled());
+}
+
+void TestTextFont::paperHasTheFontOfTheScreen()
+{
+    window()->closeWithoutAsking();
+    constexpr int resolution = 72;  // a point is a dot
+    QCOMPARE(PrintStyles(area(), PrintSettings::Colors::AsOnScreen, resolution).format(cppWord).font().family(), QString::fromUtf8(font(cppWord)));
+    ColorsPage *page = settingsPage();
+    page->familyList()->setCurrentIndex(page->familyList()->findText("Cascadia Mono"));
+    emit page->familyList()->activated(page->familyList()->currentIndex());
+    key(page->sizeList(), Qt::Key_Down);
+    page->themesDecideBox()->setChecked(false);
+    applySettings();
+    area()->send(SCI_SETZOOM, 3);  // the zoom stays on the screen
+    const PrintStyles paper(area(), PrintSettings::Colors::AsOnScreen, resolution);
+    for (const int style : {STYLE_DEFAULT, cppWord}) {
+        QCOMPARE(paper.format(style).font().family(), QString("Cascadia Mono"));
+        QCOMPARE(paper.format(style).font().pixelSize(), 11);
+    }
+    QCOMPARE(paper.format(cppWord).font().bold(), area()->send(SCI_STYLEGETBOLD, cppWord) != 0);
+}
+
+void TestTextFont::theValuesAreKeptExportedAndRestored()
+{
+    window()->closeWithoutAsking();
+    ColorsPage *page = settingsPage();
+    page->lineHeightBox()->setValue(130);
+    page->themesDecideBox()->setChecked(false);
+    key(page->sizeList(), Qt::Key_Down);
+    applySettings();
+    QCOMPARE(m_settings->value("editor/line-height").toInt(), 130);
+    QCOMPARE(m_settings->value("editor/font-size").toInt(), 11);
+    QCOMPARE(m_settings->value("editor/font-family").toString(), QString("Noto Sans Mono"));
+    QCOMPARE(m_settings->value("editor/themes-choose-font").toBool(), false);
+    // Export and import.
+    QSettings exported(m_folder->filePath("exported.ini"), QSettings::IniFormat);
+    page->write(exported);
+    QCOMPARE(exported.value("editor/line-height").toInt(), 130);
+    exported.setValue("editor/font-size", 16);
+    exported.setValue("editor/themes-choose-font", true);
+    page->load(exported);
+    QCOMPARE(page->sizeList()->currentText(), QString("16"));
+    QVERIFY(page->themesDecideBox()->isChecked());
+    QVERIFY(page->hasChanges());
+    // Values out of their limits, and a factory reset, are the first values.
+    QSettings wrong(m_folder->filePath("wrong.ini"), QSettings::IniFormat);
+    wrong.setValue("editor/font-size", 0);
+    wrong.setValue("editor/line-height", 250);
+    wrong.setValue("editor/font-family", "");
+    QCOMPARE(text_font::kept(&wrong), TextFont());
+    QSettings empty(m_folder->filePath("empty.ini"), QSettings::IniFormat);
+    QCOMPARE(text_font::kept(&empty), TextFont());
+    page->restoreDefaults();
+    QCOMPARE(page->lineHeightBox()->value(), 100);
+    QCOMPARE(page->sizeList()->currentText(), QString("10"));
+    QVERIFY(page->themesDecideBox()->isChecked());
+}
+
+QTEST_MAIN(TestTextFont)
+#include "test_text_font.moc"

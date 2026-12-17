@@ -206,7 +206,7 @@ void TestSettingsAppearance::theSectionsStandInTheirOrder()
     // Appearance itself has no page.
     m_preferences->window()->setCurrentSection(2);
     QCOMPARE(m_preferences->window()->currentSection(), 3);
-    QCOMPARE(section()->groupCount(), 2);
+    QCOMPARE(section()->groupCount(), 3);
     QCOMPARE(section()->groupHeading(0)->text(), QString("Theme in light mode"));
     QCOMPARE(section()->groupHeading(1)->text(), QString("Theme in dark mode"));
 }

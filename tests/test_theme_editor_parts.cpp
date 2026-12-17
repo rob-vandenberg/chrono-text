@@ -558,9 +558,9 @@ void TestThemeEditorParts::selectedTextHasItsColors()
     reopen();
     QVERIFY(hasLetters());
     QVERIFY(m_settings->value("editor/selected-text-own-color").toBool());
-    // Nothing is left of it in Preferences.
+    // Nothing is left of it in Preferences: its one tick box is that of the fonts.
     m_preferences->open();
-    QVERIFY(m_preferences->window()->findChild<ColorsPage *>()->findChildren<QCheckBox *>().isEmpty());
+    QCOMPARE(m_preferences->window()->findChild<ColorsPage *>()->findChildren<QCheckBox *>().size(), 1);
 }
 
 void TestThemeEditorParts::theSearchFindsParts()

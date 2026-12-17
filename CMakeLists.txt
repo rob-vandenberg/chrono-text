@@ -1,10 +1,11 @@
 cmake_minimum_required(VERSION 3.16)
-project(chrono-text VERSION 0.2.114 LANGUAGES CXX)
+project(chrono-text VERSION 0.2.115 LANGUAGES CXX)
 
 # --- Version ------------------------------------------------------------
-# CMakeLists.txt 0.2.114
+# CMakeLists.txt 0.2.115
 
 # --- Version history ----------------------------------------------------
+# v0.2.115: The font, size and line height of Settings; test_text_font and test_installed_fonts
 # v0.2.114: The height of the lines, the installed fonts and the fonts of Cascadia
 # v0.2.113: The question about a key in use is as wide as its text
 # v0.2.112: The underlined letters
@@ -270,6 +271,7 @@ add_library(chrono_text_core STATIC
     src/documents/lexer_setup.cpp
     src/documents/text_styler.cpp
     src/documents/line_height.cpp
+    src/documents/text_font.cpp
     src/documents/text_look.cpp
     src/documents/line_numbers.cpp
     src/documents/editing_rules.cpp
@@ -335,6 +337,7 @@ add_library(chrono_text_core STATIC
     src/settings_pages/indentation_page.cpp
     src/settings_pages/typing_page.cpp
     src/settings_pages/colors_page.cpp
+    src/settings_pages/font_size_list.cpp
     src/settings_pages/caret_page.cpp
     src/settings_pages/margins_page.cpp
     src/settings_pages/highlighting_page.cpp
@@ -1026,6 +1029,16 @@ target_compile_options(test_theme_editor PRIVATE -Wall -Wextra -Wpedantic)
 target_link_libraries(test_theme_editor PRIVATE chrono_text_core Qt6::Test)
 add_test(NAME test_theme_editor COMMAND test_theme_editor)
 set_tests_properties(test_theme_editor PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_QPA_PLATFORM=offscreen:size=1920x1080")
+add_executable(test_text_font tests/test_text_font.cpp tests/theme_editor_fixture.cpp)
+target_compile_options(test_text_font PRIVATE -Wall -Wextra -Wpedantic)
+target_link_libraries(test_text_font PRIVATE chrono_text_core Qt6::Test)
+add_test(NAME test_text_font COMMAND test_text_font)
+set_tests_properties(test_text_font PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_QPA_PLATFORM=offscreen:size=1920x1080")
+add_executable(test_installed_fonts tests/test_installed_fonts.cpp tests/theme_editor_fixture.cpp)
+target_compile_options(test_installed_fonts PRIVATE -Wall -Wextra -Wpedantic)
+target_link_libraries(test_installed_fonts PRIVATE chrono_text_core Qt6::Test)
+add_test(NAME test_installed_fonts COMMAND test_installed_fonts)
+set_tests_properties(test_installed_fonts PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_QPA_PLATFORM=offscreen:size=1920x1080")
 add_executable(test_theme_editor_parts tests/test_theme_editor_parts.cpp tests/theme_editor_fixture.cpp)
 target_compile_options(test_theme_editor_parts PRIVATE -Wall -Wextra -Wpedantic)
 target_link_libraries(test_theme_editor_parts PRIVATE chrono_text_core Qt6::Test)

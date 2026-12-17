@@ -17,19 +17,27 @@
 
 #include "settings_pages/colors_page.h"
 
+#include "documents/line_height.h"
 #include "documents/text_theme.h"
+#include "settings/installed_fonts.h"
+#include "settings/scaled_sizes.h"
+#include "settings_pages/font_size_list.h"
 
+#include <QCheckBox>
 #include <QComboBox>
+#include <QCoreApplication>
 #include <QEvent>
 #include <QLabel>
 #include <QSettings>
 #include <QSignalBlocker>
+#include <QSpinBox>
 #include <QVBoxLayout>
 
 // --- Version ------------------------------------------------------------
-// colors_page.cpp 0.2.101
+// colors_page.cpp 0.2.115
 
 // --- Version history ----------------------------------------------------
+// v0.2.115: Font family, Font size, Line height and whether themes may override them
 // v0.2.101: The color of selected text is chosen in the Theme Editor
 // v0.2.97: An import says which theme it doesn't find
 // v0.1.66: Import and Export
@@ -44,6 +52,7 @@ namespace chrono_text {
 
 namespace {
 
+constexpr int familyWidth = 300;
 constexpr int themesShown = 20;  // before the list needs a scroll bar, as the language list
 const QString lightKey = QStringLiteral("editor/light-mode-colors");
 const QString darkKey = QStringLiteral("editor/dark-mode-colors");
@@ -105,6 +114,7 @@ ColorsPage::ColorsPage(TextStyler &styler, QSettings &settings)
     fillLists();
     showTexts();
     use(m_saved);
+    addFontGroup();
     connect(&m_styler, &TextStyler::themeRenamed, this, [this](const QString &from, const QString &to) {
         for (QString *each : {&m_saved.light, &m_saved.dark}) {
             if (*each == from)
@@ -135,9 +145,69 @@ void ColorsPage::fillLists()
     }
 }
 
+void ColorsPage::addFontGroup()
+{
+    QVBoxLayout *fonts = addGroup(QString());
+    m_family = list(fonts, QT_TRANSLATE_NOOP("Settings", "Font family:"), {}, -1);
+    setScaledFixedWidth(m_family, familyWidth);
+    m_family->setMaxVisibleItems(themesShown);
+    m_size = list(fonts, QT_TRANSLATE_NOOP("Settings", "Font size:"), {}, -1, QT_TRANSLATE_NOOP("Settings", "points"));
+    m_sizes = new FontSizeList(m_size);
+    m_lineHeight = number(fonts, QT_TRANSLATE_NOOP("Settings", "Line height:"), "%", line_height::least, line_height::most, line_height::least);
+    m_lineHeight->setSingleStep(line_height::step);
+    m_themesDecide = tick(fonts, QT_TRANSLATE_NOOP("Settings", "Allow themes to override these settings"), true);
+    connect(m_family, &QComboBox::activated, this, [this] {
+        m_shown.family = m_family->currentData().toString();
+        emit changed();
+    });
+    connect(m_sizes, &FontSizeList::taken, this, [this](std::optional<int> size) {
+        if (size && *size != m_shown.size) {
+            m_shown.size = *size;
+            emit changed();
+        }
+    });
+    connect(m_sizes, &FontSizeList::typingEnded, this, [this] { m_sizes->show(m_shown.size, false); });
+    connect(m_lineHeight, &QSpinBox::valueChanged, this, [this](int percent) {
+        m_shown.lineHeight = percent;
+        emit changed();
+    });
+    connect(m_themesDecide, &QCheckBox::toggled, this, [this](bool isOn) {
+        m_shown.themesDecide = isOn;
+        emit changed();
+    });
+    // Fonts installed since the start: Settings looks for them every time it opens.
+    connect(&InstalledFonts::instance(), &InstalledFonts::changed, this, &ColorsPage::fillFamilies);
+    showFont(m_styler.textFont());
+}
+
+void ColorsPage::showFont(const TextFont &font)
+{
+    m_shown = font;
+    fillFamilies();
+    m_sizes->show(font.size, false);
+    const QSignalBlocker quietHeight(m_lineHeight);
+    m_lineHeight->setValue(font.lineHeight);
+    const QSignalBlocker quietTick(m_themesDecide);
+    m_themesDecide->setChecked(font.themesDecide);
+}
+
+void ColorsPage::fillFamilies()
+{
+    const QSignalBlocker quiet(m_family);
+    m_family->clear();
+    for (const QString &family : InstalledFonts::instance().families())
+        m_family->addItem(family, family);
+    int place = m_family->findData(m_shown.family, Qt::UserRole, Qt::MatchFixedString);
+    if (place < 0) {
+        place = 0;
+        m_family->insertItem(place, QCoreApplication::translate("Settings", "%1 (not on this computer)").arg(m_shown.family), m_shown.family);
+    }
+    m_family->setCurrentIndex(place);
+}
+
 bool ColorsPage::hasChanges() const
 {
-    return m_styler.modeThemes() != m_saved || (m_selectionBefore && m_styler.look().hasOwnSelectionColor != *m_selectionBefore);
+    return m_shown != m_styler.textFont() || m_styler.modeThemes() != m_saved || (m_selectionBefore && m_styler.look().hasOwnSelectionColor != *m_selectionBefore);
 }
 
 void ColorsPage::save()
@@ -148,6 +218,8 @@ void ColorsPage::save()
     if (m_selectionBefore)
         keepSelectionColor(m_settings, m_styler.look());
     m_selectionBefore.reset();
+    m_styler.setTextFont(m_shown);
+    text_font::keep(m_settings, m_shown);
 }
 
 void ColorsPage::revert()
@@ -156,6 +228,7 @@ void ColorsPage::revert()
         setSelectionColor(*m_selectionBefore);
     m_selectionBefore.reset();
     use(m_saved);
+    showFont(m_styler.textFont());
 }
 
 void ColorsPage::write(QSettings &settings) const
@@ -163,6 +236,7 @@ void ColorsPage::write(QSettings &settings) const
     settings.setValue(lightKey, m_styler.modeThemes().light);
     settings.setValue(darkKey, m_styler.modeThemes().dark);
     keepSelectionColor(settings, m_styler.look());
+    text_font::keep(settings, m_shown);
 }
 
 QString ColorsPage::importNote() const
@@ -190,11 +264,15 @@ void ColorsPage::load(const QSettings &settings)
         m_selectionBefore = m_styler.look().hasOwnSelectionColor;
     setSelectionColor(keptTextLook(&settings).hasOwnSelectionColor);
     use({kept(lightKey, text_themes::lightDefault), kept(darkKey, text_themes::darkDefault)});
+    showFont(text_font::kept(&settings));
+    emit changed();
 }
 
 void ColorsPage::restoreDefaults()
 {
     use({});
+    showFont({});
+    emit changed();
 }
 
 QComboBox *ColorsPage::lightList() const

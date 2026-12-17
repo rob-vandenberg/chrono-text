@@ -1,0 +1,54 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+//
+// Chrono Text, a text editor for Linux.
+// Copyright (C) 2026 Rob Vandenberg <RobVandenberg64@gmail.com>
+//
+// This program is free software: you can redistribute it and/or modify it
+// under the terms of the GNU Affero General Public License version 3 as
+// published by the Free Software Foundation.
+//
+// This program is distributed in the hope that it will be useful, but
+// WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU Affero
+// General Public License for more details.
+//
+// You should have received a copy of the GNU Affero General Public License
+// along with this program. If not, see <https://www.gnu.org/licenses/>.
+
+#pragma once
+
+#include "documents/text_theme.h"
+
+#include <QString>
+
+class QSettings;
+
+// --- Version ------------------------------------------------------------
+// text_font.h 0.2.115
+
+// --- Version history ----------------------------------------------------
+// v0.2.115: Initial release
+
+namespace chrono_text {
+
+// Settings › Text area › Theme: the font, size and line height of the text, and whether a theme may have its own.
+struct TextFont {
+    QString family = QStringLiteral("Noto Sans Mono");
+    int size = 10;  // points, as Default Style of the themes that come with the program
+    int lineHeight = 100;  // percent
+    bool themesDecide = true;
+
+    bool operator==(const TextFont &) const = default;
+};
+
+namespace text_font {
+
+// A value that is missing or out of its limits is the first one.
+TextFont kept(const QSettings *settings);
+void keep(QSettings &settings, const TextFont &font);
+// Themes decide: what Default Style lacks is taken from here. Else every style has this font and size, and the text this line height; the rest stays the theme's.
+TextTheme applied(TextTheme theme, const TextFont &font);
+
+} // namespace text_font
+
+} // namespace chrono_text
