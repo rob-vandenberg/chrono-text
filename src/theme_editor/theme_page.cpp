@@ -23,8 +23,9 @@
 #include "documents/part_colors.h"
 #include "documents/text_styler.h"
 #include "settings/installed_fonts.h"
-#include "settings/program_scale.h"
-#include "settings/scaled_sizes.h"
+#include "chrono/look/program_scale.h"
+#include "chrono_library.h"
+#include "chrono/look/scaled_sizes.h"
 #include "settings_pages/font_family_list.h"
 #include "settings_pages/font_size_list.h"
 #include "settings_pages/color_choice.h"
@@ -46,9 +47,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// theme_page.cpp 0.2.116
+// theme_page.cpp 1.0.133
 
 // --- Version history ----------------------------------------------------
+// v1.0.133: Uses the Chrono C++ library
 // v0.2.116: The list of fonts is a FontFamilyList, with Only monospaced
 // v0.2.115: The list of sizes is a FontSizeList; Font, Size and Line height are grey while Settings decides, and show its values where the theme has none or while it decides
 // v0.2.114: The height of the lines; the keys and the wheel walk through the list of sizes; fonts that were installed while the program runs

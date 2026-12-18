@@ -19,8 +19,9 @@
 
 #include "documents/text_theme.h"
 #include "import_export/part_tick.h"
-#include "settings/scaled_sizes.h"
-#include "shared/sections_window/c_window_look.h"
+#include "chrono/look/scaled_sizes.h"
+#include "chrono_library.h"
+#include "chrono/sections_window/c_window_look.h"
 
 #include <QCheckBox>
 #include <QDialogButtonBox>
@@ -34,9 +35,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// import_window.cpp 0.2.97
+// import_window.cpp 1.0.133
 
 // --- Version history ----------------------------------------------------
+// v1.0.133: Uses the Chrono C++ library
 // v0.2.97: Initial release
 
 namespace chrono_text {

@@ -18,16 +18,18 @@
 #include "recording_sign.h"
 
 #include "language_switch.h"
-#include "settings/scaled_sizes.h"
-#include "settings/theme.h"
+#include "chrono/look/scaled_sizes.h"
+#include "chrono_library.h"
+#include "chrono/look/theme.h"
 
 #include <QMouseEvent>
 #include <QPainter>
 
 // --- Version ------------------------------------------------------------
-// recording_sign.cpp 0.2.109
+// recording_sign.cpp 1.0.133
 
 // --- Version history ----------------------------------------------------
+// v1.0.133: Uses the Chrono C++ library
 // v0.2.109: Also says that a macro runs
 // v0.2.106: Initial release
 

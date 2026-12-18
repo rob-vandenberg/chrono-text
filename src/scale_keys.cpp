@@ -1,7 +1,8 @@
 #include "scale_keys.h"
 
 #include "language_switch.h"
-#include "settings/program_scale.h"
+#include "chrono/look/program_scale.h"
+#include "chrono_library.h"
 
 #include <QAction>
 #include <QCoreApplication>
@@ -10,9 +11,10 @@
 #include <QWidget>
 
 // --- Version ------------------------------------------------------------
-// scale_keys.cpp 0.0.31
+// scale_keys.cpp 1.0.133
 
 // --- Version history ----------------------------------------------------
+// v1.0.133: Uses the Chrono C++ library
 // v0.0.31: The actions have names; their keys can be changed
 // v0.0.10: Initial release: Ctrl+Alt++, Ctrl+Alt+- and Ctrl+Alt+0 change the UI scaling (the owner)
 

@@ -15,7 +15,7 @@
 // You should have received a copy of the GNU Affero General Public License
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 
-#include "c_message_box.h"
+#include "chrono/message_box/c_message_box.h"
 #include "documents/column_mode_tip.h"
 #include "documents/document.h"
 #include "documents/document_tabs.h"
@@ -35,9 +35,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_column_editing.cpp 0.0.25
+// test_column_editing.cpp 1.0.133
 
 // --- Version history ----------------------------------------------------
+// v1.0.133: Uses the Chrono C++ library
 // v0.0.25: Begin/End Select, in Column Mode, and the Column Mode Tip
 // v0.0.24: Initial release
 

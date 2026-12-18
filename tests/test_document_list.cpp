@@ -23,8 +23,9 @@
 #include "documents/questions.h"
 #include "main_window.h"
 #include "settings/appearance.h"
-#include "settings/program_scale.h"
-#include "settings/theme.h"
+#include "chrono/look/program_scale.h"
+#include "chrono_library.h"
+#include "chrono/look/theme.h"
 #include "tabs/tab_commands.h"
 
 #include <ScintillaEditBase.h>
@@ -46,9 +47,10 @@
 #include <optional>
 
 // --- Version ------------------------------------------------------------
-// test_document_list.cpp 0.2.85
+// test_document_list.cpp 1.0.133
 
 // --- Version history ----------------------------------------------------
+// v1.0.133: Uses the Chrono C++ library
 // v0.2.85: Delete in the list
 // v0.2.84: Initial release
 

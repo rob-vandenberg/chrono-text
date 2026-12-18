@@ -20,11 +20,12 @@
 #include "documents/languages.h"
 #include "documents/text_styler.h"
 #include "main_window.h"
-#include "settings/program_scale.h"
-#include "settings/scaled_sizes.h"
+#include "chrono/look/program_scale.h"
+#include "chrono_library.h"
+#include "chrono/look/scaled_sizes.h"
 #include "settings_pages/language_fields.h"
 #include "settings_pages/language_list.h"
-#include "shared/sections_window/c_page_search.h"
+#include "chrono/sections_window/c_page_search.h"
 
 #include <QCheckBox>
 #include <QHBoxLayout>
@@ -34,9 +35,10 @@
 #include <QVBoxLayout>
 
 // --- Version ------------------------------------------------------------
-// languages_page.cpp 0.2.116
+// languages_page.cpp 1.0.133
 
 // --- Version history ----------------------------------------------------
+// v1.0.133: Uses the Chrono C++ library
 // v0.2.116: Your own extensions count at once
 // v0.2.98: The list gets narrower before the page is too wide
 // v0.1.66: Import and Export

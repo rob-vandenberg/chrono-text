@@ -27,10 +27,11 @@
 #include "menu_bar_view.h"
 #include "preferences.h"
 #include "settings/appearance.h"
-#include "settings/program_scale.h"
-#include "settings/theme.h"
+#include "chrono/look/program_scale.h"
+#include "chrono_library.h"
+#include "chrono/look/theme.h"
 #include "settings_pages/toolbar_and_menus_page.h"
-#include "shared/sections_window/c_settings_window.h"
+#include "chrono/sections_window/c_settings_window.h"
 #include "view/window_modes.h"
 
 #include <ScintillaEditBase.h>
@@ -52,9 +53,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_panels_open_again.cpp 0.2.88
+// test_panels_open_again.cpp 1.0.133
 
 // --- Version history ----------------------------------------------------
+// v1.0.133: Uses the Chrono C++ library
 // v0.2.88: Initial release
 
 using namespace chrono_text;

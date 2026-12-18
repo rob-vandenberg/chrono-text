@@ -1,7 +1,8 @@
 #include "main_window.h"
-#include "settings/program_scale.h"
+#include "chrono/look/program_scale.h"
+#include "chrono_library.h"
 #include "single_instance.h"
-#include "window_place.h"
+#include "chrono/look/window_place.h"
 
 #include <QCoreApplication>
 #include <QSettings>
@@ -11,9 +12,10 @@
 #include <QtTest>
 
 // --- Version ------------------------------------------------------------
-// test_window_place.cpp 0.1.54
+// test_window_place.cpp 1.0.133
 
 // --- Version history ----------------------------------------------------
+// v1.0.133: Uses the Chrono C++ library
 // v0.1.54: A window that opens ten times stays where it was
 // v0.0.12: A second start hands over its files
 // v0.0.7: Initial release: the main window's size and place, maximized, its smallest size, and one copy per person

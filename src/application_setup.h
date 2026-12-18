@@ -1,7 +1,8 @@
 #pragma once
 
 #include "settings/settings_folder.h"
-#include "settings/theme.h"
+#include "chrono/look/theme.h"
+#include "chrono_library.h"
 
 #include <QPoint>
 #include <QStringList>
@@ -9,9 +10,10 @@
 #include <optional>
 
 // --- Version ------------------------------------------------------------
-// application_setup.h 0.3.128
+// application_setup.h 1.0.133
 
 // --- Version history ----------------------------------------------------
+// v1.0.133: Uses the Chrono C++ library
 // v0.3.128: movedTabAsked: -movedTab=<list>
 // v0.3.127: positionAsked: -position=X,Y
 // v0.3.126: multiInstanceAsked: -multiInst

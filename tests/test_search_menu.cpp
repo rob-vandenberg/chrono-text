@@ -31,7 +31,8 @@
 #include "search/result_line.h"
 #include "search/text_search.h"
 #include "settings/appearance.h"
-#include "settings/program_scale.h"
+#include "chrono/look/program_scale.h"
+#include "chrono_library.h"
 
 #include <ScintillaEditBase.h>
 #include <Scintilla.h>
@@ -53,9 +54,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_search_menu.cpp 0.2.69
+// test_search_menu.cpp 1.0.133
 
 // --- Version history ----------------------------------------------------
+// v1.0.133: Uses the Chrono C++ library
 // v0.2.69: Initial release
 
 using namespace chrono_text;

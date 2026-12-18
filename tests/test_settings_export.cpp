@@ -17,7 +17,7 @@
 
 
 #include "application_setup.h"
-#include "c_message_box.h"
+#include "chrono/message_box/c_message_box.h"
 #include "documents/document_tabs.h"
 #include "documents/text_styler.h"
 #include "documents/text_theme.h"
@@ -25,7 +25,7 @@
 #include "preferences.h"
 #include "search/finder.h"
 #include "settings/appearance.h"
-#include "shared/sections_window/c_settings_window.h"
+#include "chrono/sections_window/c_settings_window.h"
 #include "theme_editor/c_theme_editor.h"
 
 #include <QApplication>
@@ -46,9 +46,10 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// test_settings_export.cpp 0.2.123
+// test_settings_export.cpp 1.0.133
 
 // --- Version history ----------------------------------------------------
+// v1.0.133: Uses the Chrono C++ library
 // v0.2.123: The new default themes, Chrono Light and Chrono Dark
 // v0.2.97: The files of 0.2.97, and those of older versions
 // v0.2.96: Waits for the layout

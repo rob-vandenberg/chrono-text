@@ -3,7 +3,7 @@
 #include "documents/language_settings.h"
 #include "menu_table.h"
 
-#include "shared/localization/c_localization.h"
+#include "chrono/localization/c_localization.h"
 
 #include <QMainWindow>
 
@@ -67,9 +67,10 @@ class SystemTray;
 }
 
 // --- Version ------------------------------------------------------------
-// main_window.h 0.3.128
+// main_window.h 1.0.133
 
 // --- Version history ----------------------------------------------------
+// v1.0.133: Uses the Chrono C++ library
 // v0.3.128: The tabs that go to another instance know the folder of the copies
 // v0.3.127: Tabs that go to another instance
 // v0.3.126: A window of its own: the folder of the copies it shows, and the session it saves when it closes

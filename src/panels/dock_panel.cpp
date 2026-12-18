@@ -18,9 +18,10 @@
 #include "panels/dock_panel.h"
 
 #include "language_switch.h"
-#include "settings/program_scale.h"
-#include "settings/scaled_sizes.h"
-#include "toolbar_icon.h"
+#include "chrono/look/program_scale.h"
+#include "chrono_library.h"
+#include "chrono/look/scaled_sizes.h"
+#include "chrono/look/toolbar_icon.h"
 
 #include <QAction>
 #include <QHBoxLayout>
@@ -35,9 +36,10 @@
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// dock_panel.cpp 0.2.88
+// dock_panel.cpp 1.0.133
 
 // --- Version history ----------------------------------------------------
+// v1.0.133: Uses the Chrono C++ library
 // v0.2.88: A panel can open again at the next start
 // v0.2.85: Delete belongs to the panel with the keyboard
 // v0.2.78: Panels at the same side share it with tabs; the side is remembered

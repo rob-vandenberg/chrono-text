@@ -27,9 +27,9 @@
 #include "settings_pages/caret_page.h"
 #include "settings_pages/colors_page.h"
 #include "settings_pages/margins_page.h"
-#include "shared/sections_window/c_scale_slider.h"
-#include "shared/sections_window/pages/c_general_section.h"
-#include "shared/sections_window/c_settings_window.h"
+#include "chrono/sections_window/c_scale_slider.h"
+#include "chrono/sections_window/pages/c_general_section.h"
+#include "chrono/sections_window/c_settings_window.h"
 
 #include <ScintillaEditBase.h>
 #include <Scintilla.h>
@@ -54,9 +54,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_settings_appearance.cpp 0.2.123
+// test_settings_appearance.cpp 1.0.133
 
 // --- Version history ----------------------------------------------------
+// v1.0.133: Uses the Chrono C++ library; Localization is section 24, after the Multi-instance page
 // v0.2.123: The new default themes, Chrono Light and Chrono Dark
 // v0.2.122: Text area scaling has the same slider as User-interface scaling
 // v0.2.121: Text area scaling: one level for every tab, the zoom commands, the next start, Export and Import
@@ -302,7 +303,7 @@ void TestSettingsAppearance::theSectionsStandInTheirOrder()
 {
     QCOMPARE(m_preferences->window()->section(0)->title(), QString("General"));
     QCOMPARE(m_preferences->window()->section(1)->title(), QString("Text area"));
-    QCOMPARE(m_preferences->window()->section(23)->title(), QString("Localization"));
+    QCOMPARE(m_preferences->window()->section(24)->title(), QString("Localization"));
     const QStringList pages{"Theme", "Caret and lines", "Margins", "Highlighting", "Special characters", "Editing"};
     for (int page = 0; page < pages.size(); ++page)
         QCOMPARE(m_preferences->window()->section(2 + page)->title(), pages[page]);

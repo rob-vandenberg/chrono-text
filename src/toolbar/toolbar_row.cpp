@@ -17,7 +17,8 @@
 
 #include "toolbar/toolbar_row.h"
 
-#include "settings/program_scale.h"
+#include "chrono/look/program_scale.h"
+#include "chrono_library.h"
 #include "toolbar/toolbar_button.h"
 
 #include <QMenu>
@@ -26,9 +27,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// toolbar_row.cpp 0.2.87
+// toolbar_row.cpp 1.0.133
 
 // --- Version history ----------------------------------------------------
+// v1.0.133: Uses the Chrono C++ library
 // v0.2.87: Initial release
 
 namespace chrono_text {

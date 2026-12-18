@@ -26,15 +26,16 @@
 #include "menu_table.h"
 #include "preferences.h"
 #include "settings/appearance.h"
-#include "settings/program_scale.h"
-#include "settings/theme.h"
+#include "chrono/look/program_scale.h"
+#include "chrono_library.h"
+#include "chrono/look/theme.h"
 #include "settings_pages/new_files_page.h"
 #include "settings_pages/opening_page.h"
 #include "settings_pages/recent_files_page.h"
 #include "settings_pages/backup_page.h"
 #include "settings_pages/large_files_page.h"
 #include "settings_pages/startup_page.h"
-#include "shared/sections_window/c_settings_window.h"
+#include "chrono/sections_window/c_settings_window.h"
 
 #include <ScintillaEditBase.h>
 #include <Scintilla.h>
@@ -59,9 +60,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_settings_of_files.cpp 0.3.128
+// test_settings_of_files.cpp 1.0.133
 
 // --- Version history ----------------------------------------------------
+// v1.0.133: Uses the Chrono C++ library
 // v0.3.128: The pages under Files stand one further, after Multi-instance
 // v0.2.117: Localization stands between Search and Languages
 // v0.2.116: Recent files: the most works at once, Cancel takes it back

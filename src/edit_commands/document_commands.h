@@ -20,7 +20,7 @@
 #include "file_manager.h"
 #include "menu_table.h"
 #include "search/multi_select.h"
-#include "shared/localization/c_localization.h"
+#include "chrono/localization/c_localization.h"
 
 #include <QObject>
 #include <QString>
@@ -32,9 +32,10 @@
 class QAction;
 
 // --- Version ------------------------------------------------------------
-// document_commands.h 0.2.106
+// document_commands.h 1.0.133
 
 // --- Version history ----------------------------------------------------
+// v1.0.133: Uses the Chrono C++ library
 // v0.2.106: Redact Selection in a macro
 // v0.2.79: The folder of a file is for Auto-Completion too
 // v0.2.78: The Character Panel and the Clipboard History

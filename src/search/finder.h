@@ -26,7 +26,7 @@
 #include "search/text_search.h"
 #include "search_results/find_in_files.h"
 #include "search_results/replace_in_files.h"
-#include "shared/localization/c_localization.h"
+#include "chrono/localization/c_localization.h"
 
 #include <QElapsedTimer>
 #include <QHash>
@@ -44,9 +44,10 @@ class QSettings;
 class ScintillaEditBase;
 
 // --- Version ------------------------------------------------------------
-// finder.h 0.2.109
+// finder.h 1.0.133
 
 // --- Version history ----------------------------------------------------
+// v1.0.133: Uses the Chrono C++ library
 // v0.2.109: The message for a wrong regular expression
 // v0.2.107: Searches of a macro are recorded and played
 // v0.2.94: Mark

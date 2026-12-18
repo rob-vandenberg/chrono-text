@@ -19,13 +19,14 @@
 
 #include "macros/macros.h"
 
-#include "shared/sections_window/c_settings_file.h"
+#include "chrono/sections_window/c_settings_file.h"
 #include <QList>
 #include <QString>
 // --- Version ------------------------------------------------------------
-// merged_macros.h 0.2.107
+// merged_macros.h 1.0.133
 
 // --- Version history ----------------------------------------------------
+// v1.0.133: Uses the Chrono C++ library
 // v0.2.107: Initial release
 
 namespace chrono_text {

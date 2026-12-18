@@ -18,8 +18,8 @@
 #pragma once
 
 #include "custom_texts/key_rows.h"
-#include "shared/localization/c_localization.h"
-#include "shared/sections_window/pages/c_keyboard_shortcuts_section.h"
+#include "chrono/localization/c_localization.h"
+#include "chrono/sections_window/pages/c_keyboard_shortcuts_section.h"
 
 #include <QDialog>
 #include <QLabel>
@@ -30,9 +30,10 @@
 class QPushButton;
 
 // --- Version ------------------------------------------------------------
-// custom_text_dialog.h 0.2.106
+// custom_text_dialog.h 1.0.133
 
 // --- Version history ----------------------------------------------------
+// v1.0.133: Uses the Chrono C++ library
 // v0.2.106: The rows with the keys are a part of their own
 // v0.1.52: Initial release
 

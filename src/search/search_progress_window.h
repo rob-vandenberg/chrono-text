@@ -17,15 +17,17 @@
 
 #pragma once
 
-#include "fixed_dialog.h"
+#include "chrono/look/fixed_dialog.h"
+#include "chrono_library.h"
 
 class QLabel;
 class QProgressBar;
 
 // --- Version ------------------------------------------------------------
-// search_progress_window.h 0.2.74
+// search_progress_window.h 1.0.133
 
 // --- Version history ----------------------------------------------------
+// v1.0.133: Uses the Chrono C++ library
 // v0.2.74: Replace in Files
 // v0.2.73: Initial release
 

@@ -24,7 +24,8 @@
 #include "documents/document_tabs.h"
 #include "documents/encodings.h"
 #include "main_window.h"
-#include "settings/program_scale.h"
+#include "chrono/look/program_scale.h"
+#include "chrono_library.h"
 
 #include <ScintillaEditBase.h>
 #include <Scintilla.h>
@@ -47,9 +48,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_side_panels.cpp 0.2.78
+// test_side_panels.cpp 1.0.133
 
 // --- Version history ----------------------------------------------------
+// v1.0.133: Uses the Chrono C++ library
 // v0.2.78: Initial release
 
 using namespace chrono_text;

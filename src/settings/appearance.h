@@ -18,16 +18,18 @@
 
 #pragma once
 
-#include "settings/theme.h"
+#include "chrono/look/theme.h"
+#include "chrono_library.h"
 
 #include <QObject>
 
 #include <optional>
 
 // --- Version ------------------------------------------------------------
-// appearance.h 0.1.66
+// appearance.h 1.0.133
 
 // --- Version history ----------------------------------------------------
+// v1.0.133: Uses the Chrono C++ library
 // v0.1.66: Import and Export
 // v0.0.35: CHANGED FROM THE SHARED COPY: keeps the program's font and style when the desktop sets its own
 // v0.0.30: CHANGED FROM THE SHARED COPY: the languages this version has a translation of

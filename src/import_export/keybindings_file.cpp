@@ -17,7 +17,7 @@
 
 #include "import_export/keybindings_file.h"
 
-#include "c_message_box.h"
+#include "chrono/message_box/c_message_box.h"
 #include "import_export/imported_shortcuts.h"
 #include "import_export/keybinding_keys.h"
 #include "import_export/merged_keys.h"
@@ -37,9 +37,10 @@
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// keybindings_file.cpp 0.2.105
+// keybindings_file.cpp 1.0.133
 
 // --- Version history ----------------------------------------------------
+// v1.0.133: Uses the Chrono C++ library
 // v0.2.105: Its keys win, or come in only when they are free; no text on the screen names the other editor
 // v0.2.104: Initial release
 

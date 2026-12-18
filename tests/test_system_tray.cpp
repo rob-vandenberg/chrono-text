@@ -16,7 +16,7 @@
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 #include "application_setup.h"
-#include "c_message_box.h"
+#include "chrono/message_box/c_message_box.h"
 #include "documents/document.h"
 #include "documents/document_tabs.h"
 #include "main_window.h"
@@ -25,12 +25,13 @@
 #include "search/find_window.h"
 #include "search/finder.h"
 #include "settings/appearance.h"
-#include "settings/program_scale.h"
-#include "settings/theme.h"
+#include "chrono/look/program_scale.h"
+#include "chrono_library.h"
+#include "chrono/look/theme.h"
 #include "settings_pages/multi_instance_page.h"
 #include "settings_pages/search_page.h"
-#include "shared/sections_window/c_search_field.h"
-#include "shared/sections_window/c_settings_window.h"
+#include "chrono/sections_window/c_search_field.h"
+#include "chrono/sections_window/c_settings_window.h"
 #include "sounds.h"
 #include "system_tray.h"
 
@@ -56,9 +57,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_system_tray.cpp 0.3.130
+// test_system_tray.cpp 1.0.133
 
 // --- Version history ----------------------------------------------------
+// v1.0.133: Uses the Chrono C++ library
 // v0.3.130: Find in Files in the tray menu, and its lines
 // v0.3.128: The system tray is on Window › Multi-instance, the sounds on Search
 // v0.2.125: Initial release

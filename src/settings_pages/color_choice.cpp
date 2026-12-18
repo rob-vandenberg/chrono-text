@@ -17,7 +17,8 @@
 
 #include "settings_pages/color_choice.h"
 
-#include "settings/scaled_sizes.h"
+#include "chrono/look/scaled_sizes.h"
+#include "chrono_library.h"
 
 #include <QCheckBox>
 #include <QColorDialog>
@@ -25,9 +26,10 @@
 #include <QSignalBlocker>
 
 // --- Version ------------------------------------------------------------
-// color_choice.cpp 0.2.101
+// color_choice.cpp 1.0.133
 
 // --- Version history ----------------------------------------------------
+// v1.0.133: Uses the Chrono C++ library
 // v0.2.101: A color that is off shows what is there without it; the button has a circle
 // v0.2.99: A color that is in use while it is off isn't grey
 // v0.1.61: No tick box for a color that is always on

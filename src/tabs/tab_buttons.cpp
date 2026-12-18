@@ -20,9 +20,10 @@
 #include "documents/document.h"
 #include "documents/document_tabs.h"
 #include "language_switch.h"
-#include "settings/scaled_sizes.h"
+#include "chrono/look/scaled_sizes.h"
+#include "chrono_library.h"
 #include "toolbar/toolbar_button.h"
-#include "toolbar_icon.h"
+#include "chrono/look/toolbar_icon.h"
 
 #include <QEvent>
 #include <QHBoxLayout>
@@ -32,9 +33,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// tab_buttons.cpp 0.2.88
+// tab_buttons.cpp 1.0.133
 
 // --- Version history ----------------------------------------------------
+// v1.0.133: Uses the Chrono C++ library
 // v0.2.88: Initial release
 
 namespace chrono_text {

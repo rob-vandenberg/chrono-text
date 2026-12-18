@@ -32,8 +32,8 @@
 #include "search/internet_search.h"
 #include "settings/appearance.h"
 #include "settings_pages/search_page.h"
-#include "shared/localization/c_localization.h"
-#include "shared/sections_window/c_settings_window.h"
+#include "chrono/localization/c_localization.h"
+#include "chrono/sections_window/c_settings_window.h"
 
 #include <ScintillaEditBase.h>
 #include <Scintilla.h>
@@ -59,9 +59,10 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// test_document_commands.cpp 0.2.76
+// test_document_commands.cpp 1.0.133
 
 // --- Version history ----------------------------------------------------
+// v1.0.133: Uses the Chrono C++ library
 // v0.2.76: Initial release
 
 using namespace chrono_text;

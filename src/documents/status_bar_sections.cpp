@@ -1,7 +1,8 @@
 #include "documents/status_bar_sections.h"
 
-#include "settings/program_scale.h"
-#include "settings/theme.h"
+#include "chrono/look/program_scale.h"
+#include "chrono_library.h"
+#include "chrono/look/theme.h"
 
 #include <QEvent>
 #include <QLabel>
@@ -13,9 +14,10 @@
 #include <cmath>
 
 // --- Version ------------------------------------------------------------
-// status_bar_sections.cpp 0.1.46
+// status_bar_sections.cpp 1.0.133
 
 // --- Version history ----------------------------------------------------
+// v1.0.133: Uses the Chrono C++ library
 // v0.1.46: Sections the user switches off; clicks; a help text
 // v0.1.43: The lines in a stronger color
 // v0.0.42: A line between the sections

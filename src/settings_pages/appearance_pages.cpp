@@ -22,12 +22,13 @@
 #include "settings_pages/highlighting_page.h"
 #include "settings_pages/margins_page.h"
 #include "settings_pages/special_characters_page.h"
-#include "shared/sections_window/c_settings_window.h"
+#include "chrono/sections_window/c_settings_window.h"
 
 // --- Version ------------------------------------------------------------
-// appearance_pages.cpp 0.2.80
+// appearance_pages.cpp 1.0.133
 
 // --- Version history ----------------------------------------------------
+// v1.0.133: Uses the Chrono C++ library
 // v0.2.80: Special characters works
 // v0.2.71: The same word elsewhere, matching tags and links
 // v0.1.60: Themes are changed in the Theme Editor

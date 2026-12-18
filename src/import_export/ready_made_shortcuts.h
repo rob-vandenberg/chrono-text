@@ -17,14 +17,15 @@
 
 #pragma once
 
-#include "shared/sections_window/pages/c_keyboard_shortcuts_section.h"
+#include "chrono/sections_window/pages/c_keyboard_shortcuts_section.h"
 
 #include <QString>
 
 // --- Version ------------------------------------------------------------
-// ready_made_shortcuts.h 0.2.105
+// ready_made_shortcuts.h 1.0.133
 
 // --- Version history ----------------------------------------------------
+// v1.0.133: Uses the Chrono C++ library
 // v0.2.105: Reached only by an import
 // v0.2.104: Initial release
 

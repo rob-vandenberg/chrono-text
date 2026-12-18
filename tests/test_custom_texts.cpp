@@ -16,7 +16,7 @@
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 #include "application_setup.h"
-#include "c_message_box.h"
+#include "chrono/message_box/c_message_box.h"
 #include "custom_texts/custom_text_dialog.h"
 #include "custom_texts/custom_text_inserter.h"
 #include "custom_texts/custom_text_list.h"
@@ -29,12 +29,12 @@
 #include "menu_table.h"
 #include "preferences.h"
 #include "settings/appearance.h"
-#include "shared/localization/c_localization.h"
-#include "shared/sections_window/c_search_field.h"
-#include "shared/sections_window/c_settings_window.h"
-#include "shared/sections_window/pages/c_keyboard_shortcuts_section.h"
-#include "shared/sections_window/pages/c_reassign_question.h"
-#include "shared/sections_window/pages/c_shortcuts_window.h"
+#include "chrono/localization/c_localization.h"
+#include "chrono/sections_window/c_search_field.h"
+#include "chrono/sections_window/c_settings_window.h"
+#include "chrono/sections_window/pages/c_keyboard_shortcuts_section.h"
+#include "chrono/sections_window/pages/c_reassign_question.h"
+#include "chrono/sections_window/pages/c_shortcuts_window.h"
 
 #include <ScintillaEditBase.h>
 #include <Scintilla.h>
@@ -58,9 +58,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_custom_texts.cpp 0.2.111
+// test_custom_texts.cpp 1.0.133
 
 // --- Version history ----------------------------------------------------
+// v1.0.133: Uses the Chrono C++ library
 // v0.2.111: The question about a key in use is a window of its own
 // v0.2.109: Restore Defaults asks nothing about keys
 // v0.2.106: Delete All Settings names the macros

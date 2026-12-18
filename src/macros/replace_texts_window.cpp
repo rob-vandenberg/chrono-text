@@ -19,7 +19,8 @@
 
 #include "search/finder.h"
 #include "search/result_line.h"
-#include "settings/scaled_sizes.h"
+#include "chrono/look/scaled_sizes.h"
+#include "chrono_library.h"
 
 #include <QDialogButtonBox>
 #include <QFormLayout>
@@ -31,9 +32,10 @@
 #include <limits>
 
 // --- Version ------------------------------------------------------------
-// replace_texts_window.cpp 0.2.109
+// replace_texts_window.cpp 1.0.133
 
 // --- Version history ----------------------------------------------------
+// v1.0.133: Uses the Chrono C++ library
 // v0.2.109: Initial release
 
 namespace chrono_text {

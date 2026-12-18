@@ -17,7 +17,7 @@
 
 #pragma once
 
-#include "shared/sections_window/c_settings_file.h"
+#include "chrono/sections_window/c_settings_file.h"
 
 #include "import_export/added_macros.h"
 #include "import_export/import_choices.h"
@@ -31,9 +31,10 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// added_shortcuts.h 0.2.107
+// added_shortcuts.h 1.0.133
 
 // --- Version history ----------------------------------------------------
+// v1.0.133: Uses the Chrono C++ library
 // v0.2.107: The macros of the file
 // v0.2.105: Its keys win, or come in only when they are free
 // v0.2.97: Initial release

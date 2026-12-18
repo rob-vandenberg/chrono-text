@@ -16,7 +16,8 @@
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 #include "settings_pages/toolbar_and_menus_page.h"
-#include "settings/scaled_sizes.h"
+#include "chrono/look/scaled_sizes.h"
+#include "chrono_library.h"
 
 #include "documents/document_status_bar.h"
 #include "documents/status_bar_menu.h"
@@ -33,9 +34,10 @@
 #include <QVBoxLayout>
 
 // --- Version ------------------------------------------------------------
-// toolbar_and_menus_page.cpp 0.3.128
+// toolbar_and_menus_page.cpp 1.0.133
 
 // --- Version history ----------------------------------------------------
+// v1.0.133: Uses the Chrono C++ library
 // v0.3.128: The system tray went to Multi-instance, the sounds to Search
 // v0.2.125: The system tray and the sounds work
 // v0.2.98: The list of colors gets narrower before the page is too wide

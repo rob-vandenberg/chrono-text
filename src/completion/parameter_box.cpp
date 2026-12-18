@@ -17,8 +17,9 @@
 
 #include "completion/parameter_box.h"
 
-#include "settings/program_scale.h"
-#include "settings/scaled_sizes.h"
+#include "chrono/look/program_scale.h"
+#include "chrono_library.h"
+#include "chrono/look/scaled_sizes.h"
 
 #include <QGridLayout>
 #include <QLabel>
@@ -29,9 +30,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// parameter_box.cpp 0.2.100
+// parameter_box.cpp 1.0.133
 
 // --- Version history ----------------------------------------------------
+// v1.0.133: Uses the Chrono C++ library
 // v0.2.100: The place of the present parameter, for the Theme Editor
 // v0.2.99: The colors of the theme
 // v0.2.79: Initial release

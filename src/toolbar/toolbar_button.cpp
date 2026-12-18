@@ -18,16 +18,17 @@
 #include "toolbar/toolbar_button.h"
 
 #include "language_switch.h"
-#include "shared/sections_window/pages/c_key_question.h"
+#include "chrono/sections_window/pages/c_key_question.h"
 
 #include <QAction>
 #include <QCoreApplication>
 #include <QRegularExpression>
 
 // --- Version ------------------------------------------------------------
-// toolbar_button.cpp 0.2.120
+// toolbar_button.cpp 1.0.133
 
 // --- Version history ----------------------------------------------------
+// v1.0.133: Uses the Chrono C++ library
 // v0.2.120: A key of the number pad has one name, as Ctrl+Num+ and Ctrl+Num1
 // v0.2.87: Initial release
 

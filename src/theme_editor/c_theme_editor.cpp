@@ -18,13 +18,14 @@
 #include "theme_editor/c_theme_editor.h"
 
 #include "documents/languages.h"
-#include "c_message_box.h"
+#include "chrono/message_box/c_message_box.h"
 #include "documents/text_styler.h"
 #include "documents/theme_folder.h"
-#include "settings/scaled_sizes.h"
-#include "shared/sections_window/c_search_field.h"
-#include "shared/sections_window/c_settings_buttons.h"
-#include "shared/sections_window/c_window_look.h"
+#include "chrono/look/scaled_sizes.h"
+#include "chrono_library.h"
+#include "chrono/sections_window/c_search_field.h"
+#include "chrono/sections_window/c_settings_buttons.h"
+#include "chrono/sections_window/c_window_look.h"
 #include "theme_editor/theme_name_dialog.h"
 #include "theme_editor/theme_page.h"
 
@@ -44,9 +45,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// c_theme_editor.cpp 0.3.132
+// c_theme_editor.cpp 1.0.133
 
 // --- Version history ----------------------------------------------------
+// v1.0.133: Uses the Chrono C++ library
 // v0.3.132: It starts at 840 x 790 and goes no smaller than 760 x 600
 // v0.2.72: The list of search results
 // v0.1.68: The list of More... is gone

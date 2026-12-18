@@ -17,7 +17,7 @@
 
 #pragma once
 
-#include "shared/sections_window/pages/c_keyboard_shortcuts_section.h"
+#include "chrono/sections_window/pages/c_keyboard_shortcuts_section.h"
 
 #include <QHash>
 #include <QKeySequence>
@@ -29,9 +29,10 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// merged_keys.h 0.2.105
+// merged_keys.h 1.0.133
 
 // --- Version history ----------------------------------------------------
+// v1.0.133: Uses the Chrono C++ library
 // v0.2.105: Initial release
 
 namespace chrono_text {

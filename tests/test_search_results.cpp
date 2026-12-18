@@ -34,7 +34,7 @@
 #include "search_results/search_in_results_window.h"
 #include "settings/appearance.h"
 #include "settings_pages/search_page.h"
-#include "shared/sections_window/c_settings_window.h"
+#include "chrono/sections_window/c_settings_window.h"
 
 #include <ScintillaEditBase.h>
 #include <Scintilla.h>
@@ -55,9 +55,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_search_results.cpp 0.2.73
+// test_search_results.cpp 1.0.133
 
 // --- Version history ----------------------------------------------------
+// v1.0.133: Uses the Chrono C++ library
 // v0.2.73: Up to 2,000 bytes of a long line
 // v0.2.72: Initial release
 

@@ -18,14 +18,15 @@
 #pragma once
 
 #include "macros.h"
-#include "shared/sections_window/pages/c_keyboard_shortcuts_section.h"
+#include "chrono/sections_window/pages/c_keyboard_shortcuts_section.h"
 
 #include <QList>
 #include <QString>
 // --- Version ------------------------------------------------------------
-// edited_macros.h 0.2.111
+// edited_macros.h 1.0.133
 
 // --- Version history ----------------------------------------------------
+// v1.0.133: Uses the Chrono C++ library
 // v0.2.111: The name of a command with its menu
 // v0.2.110: A macro has one key
 // v0.2.109: Finds a wrong regular expression, and holds the last recording

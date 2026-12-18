@@ -28,7 +28,7 @@
 #include "settings_pages/caret_page.h"
 #include "settings_pages/margins_page.h"
 #include "settings_pages/special_characters_page.h"
-#include "shared/sections_window/c_settings_window.h"
+#include "chrono/sections_window/c_settings_window.h"
 #include "view/fold_margin.h"
 #include "view/folding.h"
 #include "view/hidden_lines.h"
@@ -49,9 +49,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_view_text.cpp 0.2.81
+// test_view_text.cpp 1.0.133
 
 // --- Version history ----------------------------------------------------
+// v1.0.133: Uses the Chrono C++ library
 // v0.2.81: The empty part of Distraction Free
 // v0.2.80: Initial release
 

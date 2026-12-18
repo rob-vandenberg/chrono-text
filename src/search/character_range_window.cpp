@@ -21,7 +21,8 @@
 #include "search/character_range.h"
 #include "search/result_line.h"
 #include "search/wait_cursor.h"
-#include "settings/scaled_sizes.h"
+#include "chrono/look/scaled_sizes.h"
+#include "chrono_library.h"
 
 #include <ScintillaEditBase.h>
 #include <Scintilla.h>
@@ -37,9 +38,10 @@
 #include <QVBoxLayout>
 
 // --- Version ------------------------------------------------------------
-// character_range_window.cpp 0.2.69
+// character_range_window.cpp 1.0.133
 
 // --- Version history ----------------------------------------------------
+// v1.0.133: Uses the Chrono C++ library
 // v0.2.69: Initial release
 
 namespace chrono_text {

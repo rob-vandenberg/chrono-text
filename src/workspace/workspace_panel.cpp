@@ -21,8 +21,9 @@
 #include "documents/document_tabs.h"
 #include "documents/file_commands.h"
 #include "language_switch.h"
-#include "settings/scaled_sizes.h"
-#include "toolbar_icon.h"
+#include "chrono/look/scaled_sizes.h"
+#include "chrono_library.h"
+#include "chrono/look/toolbar_icon.h"
 #include "workspace/folder_tree.h"
 
 #include <ScintillaEditBase.h>
@@ -37,9 +38,10 @@
 #include <QVBoxLayout>
 
 // --- Version ------------------------------------------------------------
-// workspace_panel.cpp 0.2.90
+// workspace_panel.cpp 1.0.133
 
 // --- Version history ----------------------------------------------------
+// v1.0.133: Uses the Chrono C++ library
 // v0.2.90: Sessions
 // v0.2.89: Open in Terminal
 // v0.2.85: Initial release

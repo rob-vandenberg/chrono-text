@@ -16,18 +16,19 @@
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 #include "application_setup.h"
-#include "c_message_box.h"
+#include "chrono/message_box/c_message_box.h"
 #include "keyboard_commands.h"
 #include "main_window.h"
 #include "preferences.h"
 #include "settings/appearance.h"
-#include "settings/program_scale.h"
-#include "shared/sections_window/c_search_field.h"
-#include "shared/sections_window/c_settings_window.h"
-#include "shared/sections_window/pages/c_general_section.h"
-#include "shared/sections_window/pages/c_reassign_question.h"
-#include "shared/sections_window/pages/c_keyboard_shortcuts_section.h"
-#include "shared/sections_window/pages/c_shortcuts_window.h"
+#include "chrono/look/program_scale.h"
+#include "chrono_library.h"
+#include "chrono/sections_window/c_search_field.h"
+#include "chrono/sections_window/c_settings_window.h"
+#include "chrono/sections_window/pages/c_general_section.h"
+#include "chrono/sections_window/pages/c_reassign_question.h"
+#include "chrono/sections_window/pages/c_keyboard_shortcuts_section.h"
+#include "chrono/sections_window/pages/c_shortcuts_window.h"
 
 #include <QAction>
 #include <QApplication>
@@ -51,9 +52,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_settings_keys.cpp 0.3.131
+// test_settings_keys.cpp 1.0.133
 
 // --- Version history ----------------------------------------------------
+// v1.0.133: Uses the Chrono C++ library
 // v0.3.131: The smallest size is handed in
 // v0.3.129: Multi-instance among the sections; the search word is "instance", found on every desktop
 // v0.2.120: A key of the number pad is named Num5

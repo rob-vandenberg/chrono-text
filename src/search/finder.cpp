@@ -28,7 +28,8 @@
 #include "search_results/find_all.h"
 #include "search_results/results_panel.h"
 #include "sounds.h"
-#include "window_place.h"
+#include "chrono/look/window_place.h"
+#include "chrono_library.h"
 
 #include <ScintillaEditBase.h>
 #include <Scintilla.h>
@@ -42,9 +43,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// finder.cpp 0.2.125
+// finder.cpp 1.0.133
 
 // --- Version history ----------------------------------------------------
+// v1.0.133: Uses the Chrono C++ library
 // v0.2.125: A beep when nothing is found
 // v0.2.109: The message for a wrong regular expression
 // v0.2.107: Searches of a macro are recorded and played

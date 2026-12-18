@@ -19,8 +19,9 @@
 
 #include "documents/languages.h"
 #include "documents/text_editing.h"
-#include "settings/program_scale.h"
-#include "settings/scaled_sizes.h"
+#include "chrono/look/program_scale.h"
+#include "chrono_library.h"
+#include "chrono/look/scaled_sizes.h"
 
 #include <QButtonGroup>
 #include <QCheckBox>
@@ -32,9 +33,10 @@
 
 
 // --- Version ------------------------------------------------------------
-// indentation_page.cpp 0.3.129
+// indentation_page.cpp 1.0.133
 
 // --- Version history ----------------------------------------------------
+// v1.0.133: Uses the Chrono C++ library
 // v0.3.129: The language list fills the height left on the page, at least 150 px wide
 // v0.2.98: The list gets narrower before the page is too wide
 // v0.2.77: Several selections, automatic indent, and selecting between two characters

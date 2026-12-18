@@ -16,7 +16,7 @@
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 #include "application_setup.h"
-#include "c_message_box.h"
+#include "chrono/message_box/c_message_box.h"
 #include "custom_texts/custom_texts.h"
 #include "documents/file_commands.h"
 #include "keyboard_commands.h"
@@ -30,15 +30,16 @@
 #include "menu_table.h"
 #include "preferences.h"
 #include "settings/appearance.h"
-#include "settings/program_scale.h"
+#include "chrono/look/program_scale.h"
+#include "chrono_library.h"
 #include "settings/settings_folder.h"
-#include "settings/theme.h"
-#include "shared/sections_window/c_search_field.h"
-#include "shared/sections_window/c_settings_file.h"
-#include "shared/sections_window/c_settings_window.h"
-#include "shared/sections_window/pages/c_general_section.h"
-#include "shared/sections_window/pages/c_keyboard_shortcuts_section.h"
-#include "shared/sections_window/pages/c_shortcuts_window.h"
+#include "chrono/look/theme.h"
+#include "chrono/sections_window/c_search_field.h"
+#include "chrono/sections_window/c_settings_file.h"
+#include "chrono/sections_window/c_settings_window.h"
+#include "chrono/sections_window/pages/c_general_section.h"
+#include "chrono/sections_window/pages/c_keyboard_shortcuts_section.h"
+#include "chrono/sections_window/pages/c_shortcuts_window.h"
 
 #include <QAbstractButton>
 #include <QAction>
@@ -70,9 +71,10 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// test_import_export.cpp 0.2.123
+// test_import_export.cpp 1.0.133
 
 // --- Version history ----------------------------------------------------
+// v1.0.133: Uses the Chrono C++ library
 // v0.2.123: The new default themes, Chrono Light and Chrono Dark
 // v0.2.108: The tick boxes stand above the name of the file
 // v0.2.107: Macros of the reference program

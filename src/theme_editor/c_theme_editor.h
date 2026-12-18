@@ -17,7 +17,7 @@
 
 #pragma once
 
-#include "shared/sections_window/c_sections_window.h"
+#include "chrono/sections_window/c_sections_window.h"
 #include "theme_editor/edited_theme.h"
 
 #include <functional>
@@ -27,9 +27,10 @@ class QPushButton;
 class QToolButton;
 
 // --- Version ------------------------------------------------------------
-// c_theme_editor.h 0.1.68
+// c_theme_editor.h 1.0.133
 
 // --- Version history ----------------------------------------------------
+// v1.0.133: Uses the Chrono C++ library
 // v0.1.68: The list of More... is gone
 // v0.1.64: The languages have their names of the Language menu; a new theme says what it is a copy of
 // v0.1.63: OK, Apply and Cancel, as in the Settings window

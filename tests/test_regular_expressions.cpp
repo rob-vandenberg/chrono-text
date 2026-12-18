@@ -29,7 +29,8 @@
 #include "search/regular_expression.h"
 #include "search/text_replace.h"
 #include "settings/appearance.h"
-#include "settings/program_scale.h"
+#include "chrono/look/program_scale.h"
+#include "chrono_library.h"
 
 #include <ScintillaEditBase.h>
 #include <Scintilla.h>
@@ -48,9 +49,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_regular_expressions.cpp 0.1.51
+// test_regular_expressions.cpp 1.0.133
 
 // --- Version history ----------------------------------------------------
+// v1.0.133: Uses the Chrono C++ library
 // v0.1.51: Groups and conditions in the replacement
 // v0.1.50: Initial release
 

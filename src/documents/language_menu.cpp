@@ -23,7 +23,8 @@
 #include "documents/document.h"
 #include "documents/document_tabs.h"
 #include "documents/languages.h"
-#include "settings/scaled_style.h"
+#include "chrono/look/scaled_style.h"
+#include "chrono_library.h"
 
 #include <QAction>
 #include <QActionGroup>
@@ -33,9 +34,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// language_menu.cpp 0.1.56
+// language_menu.cpp 1.0.133
 
 // --- Version history ----------------------------------------------------
+// v1.0.133: Uses the Chrono C++ library
 // v0.1.56: The languages it shows, in submenus or in one list
 // v0.1.46: Gives its menu
 // v0.0.31: Marks the items that work, for the Keyboard shortcuts section

@@ -20,13 +20,14 @@
 #include "settings_pages/completion_page.h"
 #include "settings_pages/indentation_page.h"
 #include "settings_pages/typing_page.h"
-#include "shared/sections_window/c_settings_window.h"
+#include "chrono/sections_window/c_settings_window.h"
 
 
 // --- Version ------------------------------------------------------------
-// editing_pages.cpp 0.2.79
+// editing_pages.cpp 1.0.133
 
 // --- Version history ----------------------------------------------------
+// v1.0.133: Uses the Chrono C++ library
 // v0.2.79: Auto-Completion works
 // v0.1.43: Initial release
 

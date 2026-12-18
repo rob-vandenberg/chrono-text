@@ -22,7 +22,8 @@
 #include "marks/marker.h"
 #include "search/match_background.h"
 #include "settings/color_square.h"
-#include "settings/program_scale.h"
+#include "chrono/look/program_scale.h"
+#include "chrono_library.h"
 
 #include <ScintillaEditBase.h>
 #include <Scintilla.h>
@@ -33,9 +34,10 @@
 #include <optional>
 
 // --- Version ------------------------------------------------------------
-// mark_commands.cpp 0.2.101
+// mark_commands.cpp 1.0.133
 
 // --- Version history ----------------------------------------------------
+// v1.0.133: Uses the Chrono C++ library
 // v0.2.101: A mark whose color is switched off in the theme
 // v0.2.94: Initial release
 

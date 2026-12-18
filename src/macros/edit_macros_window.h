@@ -18,7 +18,7 @@
 #pragma once
 
 #include "edited_macros.h"
-#include "shared/sections_window/c_sections_window.h"
+#include "chrono/sections_window/c_sections_window.h"
 #include "step_names.h"
 
 class CSettingsButtons;
@@ -26,9 +26,10 @@ class QPushButton;
 class QSettings;
 
 // --- Version ------------------------------------------------------------
-// edit_macros_window.h 0.2.110
+// edit_macros_window.h 1.0.133
 
 // --- Version history ----------------------------------------------------
+// v1.0.133: Uses the Chrono C++ library
 // v0.2.110: The keys stand in the list; a sentence above the buttons
 // v0.2.109: A window with sections; the last recording can be changed
 // v0.2.108: Initial release

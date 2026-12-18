@@ -27,7 +27,7 @@
 #include "preferences.h"
 #include "settings/appearance.h"
 #include "settings_pages/completion_page.h"
-#include "shared/sections_window/c_settings_window.h"
+#include "chrono/sections_window/c_settings_window.h"
 
 #include <ScintillaEditBase.h>
 #include <Scintilla.h>
@@ -48,9 +48,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_auto_completion.cpp 0.2.117
+// test_auto_completion.cpp 1.0.133
 
 // --- Version history ----------------------------------------------------
+// v1.0.133: Uses the Chrono C++ library
 // v0.2.117: Localization stands between Search and Languages
 // v0.2.79: Initial release
 

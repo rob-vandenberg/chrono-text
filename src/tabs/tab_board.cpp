@@ -19,7 +19,8 @@
 
 #include "documents/document_tab_bar.h"
 #include "documents/pending_changes_dot.h"
-#include "settings/program_scale.h"
+#include "chrono/look/program_scale.h"
+#include "chrono_library.h"
 
 #include <QApplication>
 #include <QContextMenuEvent>
@@ -39,9 +40,10 @@
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// tab_board.cpp 0.3.127
+// tab_board.cpp 1.0.133
 
 // --- Version history ----------------------------------------------------
+// v1.0.133: Uses the Chrono C++ library
 // v0.3.127: A tab dragged out of the window can go to another instance
 // v0.2.83: A tab dragged away
 // v0.2.82: Initial release

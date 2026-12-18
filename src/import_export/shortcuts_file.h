@@ -19,7 +19,7 @@
 
 #include "import_export/import_choices.h"
 #include "macros/macros.h"
-#include "shared/sections_window/c_settings_file.h"
+#include "chrono/sections_window/c_settings_file.h"
 
 #include <QJsonObject>
 #include <QList>
@@ -29,9 +29,10 @@
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// shortcuts_file.h 0.2.106
+// shortcuts_file.h 1.0.133
 
 // --- Version history ----------------------------------------------------
+// v1.0.133: Uses the Chrono C++ library
 // v0.2.106: The part "Macros"
 // v0.2.105: An import adds to the shortcuts in use
 // v0.2.97: Initial release

@@ -17,7 +17,9 @@
 
 #pragma once
 
-#include "shared/sections_window/pages/c_general_section.h"
+#include "chrono/look/theme.h"
+#include "chrono_library.h"
+#include "chrono/sections_window/pages/c_general_section.h"
 
 #include <QObject>
 #include <QPointer>
@@ -35,9 +37,10 @@ class MainWindow;
 class QSettings;
 
 // --- Version ------------------------------------------------------------
-// preferences.h 0.2.109
+// preferences.h 1.0.133
 
 // --- Version history ----------------------------------------------------
+// v1.0.133: Uses the Chrono C++ library
 // v0.2.109: Edit Macros is a window like the others
 // v0.2.108: Opens Edit Macros
 // v0.2.97: Import and Export of the menu File; each window has files of its own
@@ -52,7 +55,6 @@ class QSettings;
 namespace chrono_text {
 
 class Appearance;
-enum class Theme;
 class CThemeEditor;
 class EditMacrosWindow;
 class ImportAndExport;

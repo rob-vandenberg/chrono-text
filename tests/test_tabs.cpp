@@ -21,7 +21,8 @@
 #include "documents/document_tabs.h"
 #include "main_window.h"
 #include "settings/appearance.h"
-#include "settings/theme.h"
+#include "chrono/look/theme.h"
+#include "chrono_library.h"
 #include "tabs/tab_board.h"
 #include "tabs/tab_commands.h"
 #include "tabs/tab_look.h"
@@ -49,9 +50,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_tabs.cpp 0.2.91
+// test_tabs.cpp 1.0.133
 
 // --- Version history ----------------------------------------------------
+// v1.0.133: Uses the Chrono C++ library
 // v0.2.91: Print works
 // v0.2.89: Rename works
 // v0.2.82: Initial release

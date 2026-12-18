@@ -19,7 +19,7 @@
 #include "completion/parameter_box.h"
 #include "clipboard_history/clipboard_history.h"
 #include "clipboard_history/clipboard_panel.h"
-#include "c_about_box.h"
+#include "chrono/about_box/c_about_box.h"
 #include "language_switch.h"
 #include "license_file.h"
 #include "macros/macro_commands.h"
@@ -32,12 +32,13 @@
 #include "sounds.h"
 #include "system_tray.h"
 #include "settings/installed_fonts.h"
-#include "settings/program_scale.h"
-#include "settings/theme.h"
+#include "chrono/look/program_scale.h"
+#include "chrono_library.h"
+#include "chrono/look/theme.h"
 #include "settings_pages/colors_page.h"
-#include "window_place.h"
+#include "chrono/look/window_place.h"
 #include "workspace/workspace_panel.h"
-#include "settings/scaled_sizes.h"
+#include "chrono/look/scaled_sizes.h"
 #include "menus/menus.h"
 #include "custom_texts/custom_text_inserter.h"
 #include "custom_texts/custom_texts.h"
@@ -69,8 +70,8 @@
 #include "documents/document_status_bar.h"
 #include "documents/language_menu.h"
 #include "keyboard_commands.h"
-#include "shared/sections_window/c_key_pairs.h"
-#include "shared/sections_window/pages/c_key_question.h"
+#include "chrono/sections_window/c_key_pairs.h"
+#include "chrono/sections_window/pages/c_key_question.h"
 #include "documents/text_editing.h"
 #include "documents/text_styler.h"
 #include "documents/whole_line.h"
@@ -102,9 +103,10 @@
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// main_window.cpp 0.3.128
+// main_window.cpp 1.0.133
 
 // --- Version history ----------------------------------------------------
+// v1.0.133: Uses the Chrono C++ library
 // v0.3.128: The tabs that go to another instance know the folder of the copies
 // v0.3.127: Tabs that go to another instance: Move to New Instance, Open in New Instance, and a tab dragged out of the window
 // v0.3.126: The window of a session of its own saves its tabs in the session file when it closes

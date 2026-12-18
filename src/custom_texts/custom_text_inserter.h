@@ -17,7 +17,7 @@
 
 #pragma once
 
-#include "shared/localization/c_localization.h"
+#include "chrono/localization/c_localization.h"
 
 #include <QObject>
 #include <QPointer>
@@ -30,9 +30,10 @@ class QMenu;
 class QWidget;
 
 // --- Version ------------------------------------------------------------
-// custom_text_inserter.h 0.1.52
+// custom_text_inserter.h 1.0.133
 
 // --- Version history ----------------------------------------------------
+// v1.0.133: Uses the Chrono C++ library
 // v0.1.52: Initial release
 
 namespace chrono_text {

@@ -16,7 +16,7 @@
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 #include "application_setup.h"
-#include "c_message_box.h"
+#include "chrono/message_box/c_message_box.h"
 #include "custom_texts/custom_texts.h"
 #include "import_export/import_and_export.h"
 #include "import_export/import_window.h"
@@ -29,7 +29,7 @@
 #include "preferences.h"
 #include "settings/appearance.h"
 #include "settings/settings_folder.h"
-#include "shared/sections_window/pages/c_shortcuts_window.h"
+#include "chrono/sections_window/pages/c_shortcuts_window.h"
 
 #include <ScintillaEditBase.h>
 
@@ -51,9 +51,10 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// test_vs_code_shortcuts.cpp 0.2.109
+// test_vs_code_shortcuts.cpp 1.0.133
 
 // --- Version history ----------------------------------------------------
+// v1.0.133: Uses the Chrono C++ library
 // v0.2.109: F1 stays with About
 // v0.2.105: No menu at Import, the choices of an import
 // v0.2.104: Initial release

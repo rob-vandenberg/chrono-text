@@ -18,8 +18,9 @@
 #include "theme_editor/theme_name_dialog.h"
 
 #include "documents/theme_folder.h"
-#include "settings/scaled_sizes.h"
-#include "shared/sections_window/c_window_look.h"
+#include "chrono/look/scaled_sizes.h"
+#include "chrono_library.h"
+#include "chrono/sections_window/c_window_look.h"
 
 #include <QDialogButtonBox>
 #include <QLabel>
@@ -28,9 +29,10 @@
 #include <QVBoxLayout>
 
 // --- Version ------------------------------------------------------------
-// theme_name_dialog.cpp 0.1.64
+// theme_name_dialog.cpp 1.0.133
 
 // --- Version history ----------------------------------------------------
+// v1.0.133: Uses the Chrono C++ library
 // v0.1.64: A sentence below the name
 // v0.1.62: Also for another name of a theme
 // v0.1.61: Initial release

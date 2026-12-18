@@ -24,8 +24,9 @@
 #include "search/find_window.h"
 #include "search/finder.h"
 #include "settings/appearance.h"
-#include "settings/program_scale.h"
-#include "shared/sections_window/c_settings_window.h"
+#include "chrono/look/program_scale.h"
+#include "chrono_library.h"
+#include "chrono/sections_window/c_settings_window.h"
 
 #include <ScintillaEditBase.h>
 
@@ -49,9 +50,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_popup_placement.cpp 0.1.57
+// test_popup_placement.cpp 1.0.133
 
 // --- Version history ----------------------------------------------------
+// v1.0.133: Uses the Chrono C++ library
 // v0.1.57: The sub-sections Styles and File types
 // v0.1.56: The sections Languages and Printing
 // v0.1.55: The section Files

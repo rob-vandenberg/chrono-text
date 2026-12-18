@@ -19,7 +19,7 @@
 
 #include "documents/text_font.h"
 #include "documents/text_styler.h"
-#include "shared/sections_window/c_scale_slider.h"
+#include "chrono/sections_window/c_scale_slider.h"
 #include "settings_pages/settings_page.h"
 
 #include <QString>
@@ -30,9 +30,10 @@ class QComboBox;
 class QSettings;
 
 // --- Version ------------------------------------------------------------
-// colors_page.h 0.2.122
+// colors_page.h 1.0.133
 
 // --- Version history ----------------------------------------------------
+// v1.0.133: Uses the Chrono C++ library
 // v0.2.122: Text area scaling has the slider of User-interface scaling
 // v0.2.121: The group Text area scaling, under the font group
 // v0.2.116: The font group works at once; the list of fonts is a FontFamilyList, with Only monospaced

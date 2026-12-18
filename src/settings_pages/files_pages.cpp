@@ -27,12 +27,13 @@
 #include "settings_pages/opening_page.h"
 #include "settings_pages/recent_files_page.h"
 #include "settings_pages/startup_page.h"
-#include "shared/sections_window/c_settings_window.h"
+#include "chrono/sections_window/c_settings_window.h"
 
 // --- Version ------------------------------------------------------------
-// files_pages.cpp 0.2.93
+// files_pages.cpp 1.0.133
 
 // --- Version history ----------------------------------------------------
+// v1.0.133: Uses the Chrono C++ library
 // v0.2.93: File types work
 // v0.2.92: Backup and Large files work
 // v0.1.57: The sub-section File types; the folder of the copies

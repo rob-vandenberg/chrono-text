@@ -1,12 +1,14 @@
 #include "application_setup.h"
 
-#include "c_message_box.h"
-#include "settings/program_scale.h"
-#include "toolbar_icon.h"
-#include "window_place.h"
-#include "shared/popup_placement/c_popup_placement.h"
-#include "shared/sections_window/c_window_look.h"
-#include "settings/theme.h"
+#include "chrono/look/library_look.h"
+#include "chrono/message_box/c_message_box.h"
+#include "chrono/look/program_scale.h"
+#include "chrono_library.h"
+#include "chrono/look/toolbar_icon.h"
+#include "chrono/look/window_place.h"
+#include "chrono/popup_placement/c_popup_placement.h"
+#include "chrono/sections_window/c_window_look.h"
+#include "chrono/look/theme.h"
 
 #include <QApplication>
 #include <QDir>
@@ -16,9 +18,10 @@
 #include <QTranslator>
 
 // --- Version ------------------------------------------------------------
-// application_setup.cpp 0.3.128
+// application_setup.cpp 1.0.133
 
 // --- Version history ----------------------------------------------------
+// v1.0.133: The library's look in one call
 // v0.3.128: movedTabAsked: -movedTab=<list>
 // v0.3.127: positionAsked: -position=X,Y
 // v0.3.126: multiInstanceAsked: -multiInst
@@ -39,12 +42,9 @@ void setUpApplication()
     QApplication::setApplicationName(QStringLiteral("chrono-text"));
     QApplication::setApplicationVersion(QStringLiteral(CHRONO_TEXT_VERSION));
     QApplication::setDesktopFileName(QStringLiteral("chrono-text"));
-    // The program's text is Noto Sans 10pt, never the desktop's font or size (application-requirements.md, sections
-    // 10.1 item 4 and 14); the editing area chooses its own font.
-    for (const char *file : {":/fonts/NotoSans-Regular.ttf", ":/fonts/NotoSans-Bold.ttf",
-                             ":/fonts/NotoSansMono-Regular.ttf",
-                             // Only for the editing area, where a theme can name them.
-                             ":/fonts/cascadia/CascadiaCode-Regular.ttf", ":/fonts/cascadia/CascadiaCode-Bold.ttf",
+    // The fonts only for the editing area, where a theme can name them; Noto Sans, the program's text, comes with the
+    // library.
+    for (const char *file : {":/fonts/cascadia/CascadiaCode-Regular.ttf", ":/fonts/cascadia/CascadiaCode-Bold.ttf",
                              ":/fonts/cascadia/CascadiaCode-Italic.ttf", ":/fonts/cascadia/CascadiaCode-BoldItalic.ttf",
                              ":/fonts/cascadia/CascadiaMono-Regular.ttf", ":/fonts/cascadia/CascadiaMono-Bold.ttf",
                              ":/fonts/cascadia/CascadiaMono-Italic.ttf", ":/fonts/cascadia/CascadiaMono-BoldItalic.ttf",
@@ -53,43 +53,12 @@ void setUpApplication()
                              ":/fonts/roboto-mono/RobotoMono-Regular.ttf", ":/fonts/roboto-mono/RobotoMono-Bold.ttf",
                              ":/fonts/roboto-mono/RobotoMono-Italic.ttf", ":/fonts/roboto-mono/RobotoMono-BoldItalic.ttf"})
         QFontDatabase::addApplicationFont(QLatin1String(file));
-    QFont font = QApplication::font();
-    font.setFamily(QStringLiteral("Noto Sans"));
-    constexpr double programPoints = 10.0;
-    font.setPointSizeF(programPoints);
-    QApplication::setFont(font);
+    // The library's look: the program's text in Noto Sans 10pt, never the desktop's font or size
+    // (application-requirements.md, sections 10.1 item 4 and 14); the message boxes and the windows with sections drawn
+    // at the program's UI scaling with its own icons (section 2.1); every menu and dropdown list inside its window.
+    chrono::useLibraryLook();
     // US English is the primary language: the code holds its words, and its file holds the singular and plural of
     // every count. Another language is installed after it and goes first.
-    // The program's own message boxes, drawn at its UI scaling with its own icons (application-requirements.md,
-    // section 2.1).
-    CMessageBox::setScaling([](int pixels) { return chrono_text::scaledSize(pixels); });
-    CMessageBox::setIcons([](CMessageBox::Icon icon) {
-        switch (icon) {
-        case CMessageBox::Information:
-            return chrono_text::toolbarIcon(QStringLiteral("message-information"));
-        case CMessageBox::Warning:
-            return chrono_text::toolbarIcon(QStringLiteral("message-warning"));
-        case CMessageBox::Critical:
-            return chrono_text::toolbarIcon(QStringLiteral("message-critical"));
-        case CMessageBox::Question:
-            return chrono_text::toolbarIcon(QStringLiteral("message-question"));
-        case CMessageBox::NoIcon:
-            break;
-        }
-        return QIcon();
-    });
-    // The same for the windows with sections, such as Settings.
-    CWindowLook::setParts({
-        .scaledSize = [](double size) { return chrono_text::scaledSize(size); },
-        .whenScaled = [](QObject *owner, const std::function<void()> &apply) { chrono_text::whenScaled(owner, apply); },
-        .frameColour = [] { return chrono_text::themeColour(chrono_text::ThemeColour::Frame); },
-        .icon = [](const QString &name) { return chrono_text::toolbarIcon(name); },
-        .keepPlace = [](QWidget *window, QSettings &settings, const QString &key, QSize first, QSize smallest) {
-            new chrono_text::WindowPlace(window, settings, key, first, smallest);
-        },
-    });
-    // Every menu and dropdown list opens inside its window when it fits there.
-    CPopupPlacement::install();
     static QTranslator usEnglish;
     if (usEnglish.isEmpty() && usEnglish.load(QStringLiteral(":/i18n/chrono-text_en_US")))
         QApplication::installTranslator(&usEnglish);

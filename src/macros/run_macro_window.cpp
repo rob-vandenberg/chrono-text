@@ -19,7 +19,8 @@
 
 #include "language_switch.h"
 #include "macros.h"
-#include "settings/scaled_sizes.h"
+#include "chrono/look/scaled_sizes.h"
+#include "chrono_library.h"
 
 #include <QComboBox>
 #include <QDialogButtonBox>
@@ -33,9 +34,10 @@
 
 #include <algorithm>
 // --- Version ------------------------------------------------------------
-// run_macro_window.cpp 0.2.109
+// run_macro_window.cpp 1.0.133
 
 // --- Version history ----------------------------------------------------
+// v1.0.133: Uses the Chrono C++ library
 // v0.2.109: The name of the last recording stands in one place
 // v0.2.107: Initial release
 

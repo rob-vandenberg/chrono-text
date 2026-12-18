@@ -22,7 +22,8 @@
 #include "menu_table.h"
 #include "printing/print_styles.h"
 #include "settings/installed_fonts.h"
-#include "settings/program_scale.h"
+#include "chrono/look/program_scale.h"
+#include "chrono_library.h"
 #include "settings_pages/font_size_list.h"
 
 #include <QSpinBox>
@@ -31,9 +32,10 @@
 #include <tuple>
 
 // --- Version ------------------------------------------------------------
-// test_text_font.cpp 0.2.123
+// test_text_font.cpp 1.0.133
 
 // --- Version history ----------------------------------------------------
+// v1.0.133: Uses the Chrono C++ library
 // v0.2.123: The new default themes, Chrono Light and Chrono Dark
 // v0.2.119: Tests for the fixed widths of the font lists and the new list of sizes
 // v0.2.117: The theme of the last test is made without warnings

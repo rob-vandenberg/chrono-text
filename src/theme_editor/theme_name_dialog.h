@@ -17,16 +17,18 @@
 
 #pragma once
 
-#include "fixed_dialog.h"
+#include "chrono/look/fixed_dialog.h"
+#include "chrono_library.h"
 
 class QLabel;
 class QLineEdit;
 class QPushButton;
 
 // --- Version ------------------------------------------------------------
-// theme_name_dialog.h 0.1.64
+// theme_name_dialog.h 1.0.133
 
 // --- Version history ----------------------------------------------------
+// v1.0.133: Uses the Chrono C++ library
 // v0.1.64: A sentence below the name
 // v0.1.62: Also for another name of a theme
 // v0.1.61: Initial release

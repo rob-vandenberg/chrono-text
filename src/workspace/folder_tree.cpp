@@ -17,8 +17,9 @@
 
 #include "workspace/folder_tree.h"
 
-#include "settings/program_scale.h"
-#include "toolbar_icon.h"
+#include "chrono/look/program_scale.h"
+#include "chrono_library.h"
+#include "chrono/look/toolbar_icon.h"
 
 #include <QContextMenuEvent>
 #include <QDir>
@@ -30,9 +31,10 @@
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// folder_tree.cpp 0.2.90
+// folder_tree.cpp 1.0.133
 
 // --- Version history ----------------------------------------------------
+// v1.0.133: Uses the Chrono C++ library
 // v0.2.90: Sessions
 // v0.2.85: Initial release
 

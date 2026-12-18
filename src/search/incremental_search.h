@@ -19,7 +19,7 @@
 
 #include "search/incremental_bar.h"
 #include "search/text_search.h"
-#include "shared/localization/c_localization.h"
+#include "chrono/localization/c_localization.h"
 
 #include <QObject>
 #include <QPointer>
@@ -30,9 +30,10 @@ class QVBoxLayout;
 class ScintillaEditBase;
 
 // --- Version ------------------------------------------------------------
-// incremental_search.h 0.2.69
+// incremental_search.h 1.0.133
 
 // --- Version history ----------------------------------------------------
+// v1.0.133: Uses the Chrono C++ library
 // v0.2.69: Initial release
 
 namespace chrono_text {

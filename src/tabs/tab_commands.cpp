@@ -21,8 +21,9 @@
 #include "documents/file_commands.h"
 #include "documents/text_styler.h"
 #include "settings/color_square.h"
-#include "settings/program_scale.h"
-#include "settings/theme.h"
+#include "chrono/look/program_scale.h"
+#include "chrono_library.h"
+#include "chrono/look/theme.h"
 #include "tabs/tab_look.h"
 #include "tabs/tab_menu.h"
 #include "tabs/tab_preview.h"
@@ -35,9 +36,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// tab_commands.cpp 0.2.94
+// tab_commands.cpp 1.0.133
 
 // --- Version history ----------------------------------------------------
+// v1.0.133: Uses the Chrono C++ library
 // v0.2.94: The color squares are shared
 // v0.2.84: Tells that the colors changed
 // v0.2.83: The area of tabs in use

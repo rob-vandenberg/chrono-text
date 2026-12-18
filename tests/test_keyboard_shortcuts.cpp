@@ -16,14 +16,14 @@
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 #include "application_setup.h"
-#include "c_message_box.h"
+#include "chrono/message_box/c_message_box.h"
 #include "documents/document.h"
 #include "documents/document_tabs.h"
 #include "keyboard_commands.h"
 #include "main_window.h"
 #include "menu_table.h"
-#include "shared/sections_window/pages/c_keyboard_shortcuts_section.h"
-#include "shared/sections_window/pages/c_reassign_question.h"
+#include "chrono/sections_window/pages/c_keyboard_shortcuts_section.h"
+#include "chrono/sections_window/pages/c_reassign_question.h"
 
 #include <ScintillaEditBase.h>
 #include <Scintilla.h>
@@ -40,9 +40,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_keyboard_shortcuts.cpp 0.2.120
+// test_keyboard_shortcuts.cpp 1.0.133
 
 // --- Version history ----------------------------------------------------
+// v1.0.133: Uses the Chrono C++ library
 // v0.2.120: A key of the number pad is named Num5
 // v0.2.119: A default can be a pair of keys, never in the way of another
 // v0.2.111: The question about a key in use is a window of its own

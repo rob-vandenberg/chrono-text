@@ -29,8 +29,9 @@
 #include "text_area_keys.h"
 #include "documents/text_editing.h"
 #include "settings/appearance.h"
-#include "settings/program_scale.h"
-#include "settings/theme.h"
+#include "chrono/look/program_scale.h"
+#include "chrono_library.h"
+#include "chrono/look/theme.h"
 #include "documents/languages.h"
 #include "search/find_window.h"
 #include "search/finder.h"
@@ -43,8 +44,8 @@
 #include "settings_pages/tabs_page.h"
 #include "settings_pages/typing_page.h"
 #include "settings_pages/opening_page.h"
-#include "shared/sections_window/c_search_field.h"
-#include "shared/sections_window/c_settings_window.h"
+#include "chrono/sections_window/c_search_field.h"
+#include "chrono/sections_window/c_settings_window.h"
 
 #include <ScintillaEditBase.h>
 #include <Scintilla.h>
@@ -77,9 +78,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_missing_settings.cpp 0.3.128
+// test_missing_settings.cpp 1.0.133
 
 // --- Version history ----------------------------------------------------
+// v1.0.133: Uses the Chrono C++ library
 // v0.3.128: Languages is section 25, after Multi-instance
 // v0.2.96: The list with many names is one of the test itself
 // v0.1.67: The first set of state icons has the dot

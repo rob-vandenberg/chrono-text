@@ -17,12 +17,13 @@
 
 #include "settings_pages/settings_page.h"
 
-#include "settings/scaled_sizes.h"
-#include "settings/program_scale.h"
+#include "chrono/look/scaled_sizes.h"
+#include "chrono_library.h"
+#include "chrono/look/program_scale.h"
 #include "settings_pages/color_choice.h"
 #include "settings_pages/field_label.h"
 #include "settings_pages/wrapping_choice.h"
-#include "shared/sections_window/c_page_search.h"
+#include "chrono/sections_window/c_page_search.h"
 
 #include <QBoxLayout>
 #include <QButtonGroup>
@@ -39,9 +40,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// settings_page.cpp 0.2.116
+// settings_page.cpp 1.0.133
 
 // --- Version history ----------------------------------------------------
+// v1.0.133: Uses the Chrono C++ library
 // v0.2.116: A tick box in the row of a field
 // v0.2.98: A field for a folder or an address takes the room in its row
 // v0.2.79: The fields of pairs() are given back

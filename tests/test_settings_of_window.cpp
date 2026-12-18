@@ -16,7 +16,7 @@
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 #include "application_setup.h"
-#include "c_message_box.h"
+#include "chrono/message_box/c_message_box.h"
 #include "documents/document.h"
 #include "documents/document_status_bar.h"
 #include "documents/document_tab_bar.h"
@@ -28,11 +28,12 @@
 #include "preferences.h"
 #include "search/finder.h"
 #include "settings/appearance.h"
-#include "settings/program_scale.h"
-#include "settings/theme.h"
+#include "chrono/look/program_scale.h"
+#include "chrono_library.h"
+#include "chrono/look/theme.h"
 #include "settings_pages/tabs_page.h"
 #include "settings_pages/toolbar_and_menus_page.h"
-#include "shared/sections_window/c_settings_window.h"
+#include "chrono/sections_window/c_settings_window.h"
 
 #include <ScintillaEditBase.h>
 #include <Scintilla.h>
@@ -54,9 +55,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_settings_of_window.cpp 0.3.128
+// test_settings_of_window.cpp 1.0.133
 
 // --- Version history ----------------------------------------------------
+// v1.0.133: Uses the Chrono C++ library
 // v0.3.128: Multi-instance after Tabs; the tray and sounds moved away
 // v0.2.125: Mute all sounds works
 // v0.2.117: Localization stands between Search and Languages

@@ -19,9 +19,10 @@
 
 #include "custom_texts/custom_texts.h"
 #include "custom_texts/text_words.h"
-#include "fixed_dialog.h"
+#include "chrono/look/fixed_dialog.h"
+#include "chrono_library.h"
 #include "language_switch.h"
-#include "settings/scaled_sizes.h"
+#include "chrono/look/scaled_sizes.h"
 
 #include <QCursor>
 #include <QDialogButtonBox>
@@ -34,9 +35,10 @@
 #include <QVBoxLayout>
 
 // --- Version ------------------------------------------------------------
-// custom_text_dialog.cpp 0.2.106
+// custom_text_dialog.cpp 1.0.133
 
 // --- Version history ----------------------------------------------------
+// v1.0.133: Uses the Chrono C++ library
 // v0.2.106: The rows with the keys are a part of their own
 // v0.1.52: Initial release
 

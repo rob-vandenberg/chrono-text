@@ -18,7 +18,7 @@
 #pragma once
 
 #include "menu_table.h"
-#include "shared/localization/c_localization.h"
+#include "chrono/localization/c_localization.h"
 #include "view/browsers.h"
 
 #include <QObject>
@@ -30,9 +30,10 @@ class QAction;
 class QWidget;
 
 // --- Version ------------------------------------------------------------
-// file_view_commands.h 0.2.81
+// file_view_commands.h 1.0.133
 
 // --- Version history ----------------------------------------------------
+// v1.0.133: Uses the Chrono C++ library
 // v0.2.81: Initial release
 
 namespace chrono_text {

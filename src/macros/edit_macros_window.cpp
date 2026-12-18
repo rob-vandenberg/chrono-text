@@ -17,13 +17,13 @@
 
 #include "edit_macros_window.h"
 
-#include "c_message_box.h"
+#include "chrono/message_box/c_message_box.h"
 #include "keyboard_commands.h"
 #include "macro_page.h"
 #include "search/finder.h"
-#include "shared/sections_window/c_settings_buttons.h"
-#include "shared/sections_window/pages/c_key_question.h"
-#include "shared/sections_window/pages/c_keyboard_shortcuts_section.h"
+#include "chrono/sections_window/c_settings_buttons.h"
+#include "chrono/sections_window/pages/c_key_question.h"
+#include "chrono/sections_window/pages/c_keyboard_shortcuts_section.h"
 
 #include <QBoxLayout>
 #include <QCloseEvent>
@@ -35,9 +35,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// edit_macros_window.cpp 0.2.110
+// edit_macros_window.cpp 1.0.133
 
 // --- Version history ----------------------------------------------------
+// v1.0.133: Uses the Chrono C++ library
 // v0.2.110: The keys stand in the list; a sentence above the buttons
 // v0.2.109: A window with sections; tells a wrong regular expression; the last recording stands first
 // v0.2.108: Initial release

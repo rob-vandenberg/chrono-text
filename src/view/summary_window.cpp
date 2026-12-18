@@ -17,7 +17,8 @@
 
 #include "view/summary_window.h"
 
-#include "settings/scaled_sizes.h"
+#include "chrono/look/scaled_sizes.h"
+#include "chrono_library.h"
 
 #include <QDialogButtonBox>
 #include <QPlainTextEdit>
@@ -25,9 +26,10 @@
 #include <QVBoxLayout>
 
 // --- Version ------------------------------------------------------------
-// summary_window.cpp 0.2.81
+// summary_window.cpp 1.0.133
 
 // --- Version history ----------------------------------------------------
+// v1.0.133: Uses the Chrono C++ library
 // v0.2.81: Initial release
 
 namespace chrono_text {

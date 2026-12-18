@@ -16,16 +16,18 @@
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 #include "settings/color_square.h"
-#include "settings/program_scale.h"
-#include "settings/theme.h"
+#include "chrono/look/program_scale.h"
+#include "chrono_library.h"
+#include "chrono/look/theme.h"
 
 #include <QPainter>
 #include <QPixmap>
 
 // --- Version ------------------------------------------------------------
-// color_square.cpp 0.2.101
+// color_square.cpp 1.0.133
 
 // --- Version history ----------------------------------------------------
+// v1.0.133: Uses the Chrono C++ library
 // v0.2.101: Empty without a color
 // v0.2.94: Initial release
 

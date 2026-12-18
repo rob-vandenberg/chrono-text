@@ -25,8 +25,9 @@
 #include "files_on_disk/terminal.h"
 #include "main_window.h"
 #include "settings/appearance.h"
-#include "settings/program_scale.h"
-#include "settings/theme.h"
+#include "chrono/look/program_scale.h"
+#include "chrono_library.h"
+#include "chrono/look/theme.h"
 
 #include <ScintillaEditBase.h>
 #include <Scintilla.h>
@@ -47,9 +48,10 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// test_files_on_disk.cpp 0.2.89
+// test_files_on_disk.cpp 1.0.133
 
 // --- Version history ----------------------------------------------------
+// v1.0.133: Uses the Chrono C++ library
 // v0.2.89: Initial release
 
 using namespace chrono_text;

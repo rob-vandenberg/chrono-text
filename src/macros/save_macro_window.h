@@ -18,7 +18,8 @@
 #pragma once
 
 #include "custom_texts/key_rows.h"
-#include "fixed_dialog.h"
+#include "chrono/look/fixed_dialog.h"
+#include "chrono_library.h"
 
 #include <QKeySequence>
 #include <QString>
@@ -28,9 +29,10 @@ class QLineEdit;
 class QPushButton;
 
 // --- Version ------------------------------------------------------------
-// save_macro_window.h 0.2.119
+// save_macro_window.h 1.0.133
 
 // --- Version history ----------------------------------------------------
+// v1.0.133: Uses the Chrono C++ library
 // v0.2.119: Fills in the first free key of Ctrl+M, 1 to Ctrl+M, 9
 // v0.2.106: Initial release
 

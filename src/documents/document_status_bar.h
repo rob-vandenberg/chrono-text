@@ -19,7 +19,7 @@
 #pragma once
 
 #include "documents/status_bar_sections.h"
-#include "shared/localization/c_localization.h"
+#include "chrono/localization/c_localization.h"
 
 #include <QObject>
 #include <QPointer>
@@ -33,9 +33,10 @@ class QSettings;
 class QStatusBar;
 
 // --- Version ------------------------------------------------------------
-// document_status_bar.h 0.2.109
+// document_status_bar.h 1.0.133
 
 // --- Version history ----------------------------------------------------
+// v1.0.133: Uses the Chrono C++ library
 // v0.2.109: Says that a macro runs
 // v0.2.106: Says that a macro is recorded
 // v0.2.83: Documents with two text areas

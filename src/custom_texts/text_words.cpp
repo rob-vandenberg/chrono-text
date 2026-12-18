@@ -19,16 +19,17 @@
 
 #include "documents/document.h"
 #include "language_switch.h"
-#include "shared/localization/c_localization.h"
+#include "chrono/localization/c_localization.h"
 
 #include <QCoreApplication>
 #include <QFileInfo>
 #include <QLocale>
 
 // --- Version ------------------------------------------------------------
-// text_words.cpp 0.2.76
+// text_words.cpp 1.0.133
 
 // --- Version history ----------------------------------------------------
+// v1.0.133: Uses the Chrono C++ library
 // v0.2.76: Comments, inserting, clipboard, On Selection, Paste Special and Read-Only
 // v0.1.52: Initial release
 

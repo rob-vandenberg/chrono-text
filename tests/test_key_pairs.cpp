@@ -16,7 +16,7 @@
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 #include "application_setup.h"
-#include "c_message_box.h"
+#include "chrono/message_box/c_message_box.h"
 #include "documents/document.h"
 #include "documents/document_tabs.h"
 #include "import_export/shortcuts_file.h"
@@ -26,14 +26,15 @@
 #include "preferences.h"
 #include "search/incremental_bar.h"
 #include "settings/appearance.h"
-#include "settings/scaled_style.h"
-#include "shared/sections_window/c_search_field.h"
-#include "shared/sections_window/c_settings_window.h"
-#include "shared/sections_window/c_window_look.h"
-#include "shared/sections_window/pages/c_key_dialog.h"
-#include "shared/sections_window/pages/c_reassign_question.h"
-#include "shared/sections_window/pages/c_keyboard_shortcuts_section.h"
-#include "shared/sections_window/pages/c_shortcuts_window.h"
+#include "chrono/look/scaled_style.h"
+#include "chrono_library.h"
+#include "chrono/sections_window/c_search_field.h"
+#include "chrono/sections_window/c_settings_window.h"
+#include "chrono/sections_window/c_window_look.h"
+#include "chrono/sections_window/pages/c_key_dialog.h"
+#include "chrono/sections_window/pages/c_reassign_question.h"
+#include "chrono/sections_window/pages/c_keyboard_shortcuts_section.h"
+#include "chrono/sections_window/pages/c_shortcuts_window.h"
 
 #include <Scintilla.h>
 #include <ScintillaEditBase.h>
@@ -64,9 +65,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_key_pairs.cpp 0.3.132
+// test_key_pairs.cpp 1.0.133
 
 // --- Version history ----------------------------------------------------
+// v1.0.133: Uses the Chrono C++ library
 // v0.3.132: The smallest size of Keyboard Shortcuts is handed in
 // v0.2.120: Keys of the number pad: their own commands and their names
 // v0.2.113: The width of the question, and the colours in the window that asks for a key

@@ -17,8 +17,9 @@
 
 #include "completion/completion_list.h"
 
-#include "settings/program_scale.h"
-#include "toolbar_icon.h"
+#include "chrono/look/program_scale.h"
+#include "chrono_library.h"
+#include "chrono/look/toolbar_icon.h"
 
 #include <QAbstractListModel>
 #include <QIcon>
@@ -31,9 +32,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// completion_list.cpp 0.2.100
+// completion_list.cpp 1.0.133
 
 // --- Version history ----------------------------------------------------
+// v1.0.133: Uses the Chrono C++ library
 // v0.2.100: The place of the chosen one, for the Theme Editor
 // v0.2.99: The colors of the theme
 // v0.2.79: Initial release

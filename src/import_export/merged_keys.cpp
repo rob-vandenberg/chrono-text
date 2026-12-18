@@ -18,8 +18,8 @@
 #include "import_export/merged_keys.h"
 
 #include "keyboard_commands.h"
-#include "shared/sections_window/c_key_pairs.h"
-#include "shared/sections_window/pages/c_key_question.h"
+#include "chrono/sections_window/c_key_pairs.h"
+#include "chrono/sections_window/pages/c_key_question.h"
 
 #include <QCoreApplication>
 #include <QHash>
@@ -27,9 +27,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// merged_keys.cpp 0.2.110
+// merged_keys.cpp 1.0.133
 
 // --- Version history ----------------------------------------------------
+// v1.0.133: Uses the Chrono C++ library
 // v0.2.110: A macro that has a key keeps it when a file only adds
 // v0.2.105: Initial release
 

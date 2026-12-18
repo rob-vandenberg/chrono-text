@@ -18,7 +18,8 @@
 #include "save_macro_window.h"
 
 #include "keyboard_commands.h"
-#include "settings/scaled_sizes.h"
+#include "chrono/look/scaled_sizes.h"
+#include "chrono_library.h"
 
 #include <QDialogButtonBox>
 #include <QFormLayout>
@@ -28,9 +29,10 @@
 #include <QVBoxLayout>
 
 // --- Version ------------------------------------------------------------
-// save_macro_window.cpp 0.2.119
+// save_macro_window.cpp 1.0.133
 
 // --- Version history ----------------------------------------------------
+// v1.0.133: Uses the Chrono C++ library
 // v0.2.119: Fills in the first free key of Ctrl+M, 1 to Ctrl+M, 9
 // v0.2.111: "Key:", because a macro has one key
 // v0.2.109: No macro gets the name of the last recording

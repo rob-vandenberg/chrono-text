@@ -23,7 +23,8 @@
 #include "documents/text_styler.h"
 #include "language_switch.h"
 #include "search/match_background.h"
-#include "settings/program_scale.h"
+#include "chrono/look/program_scale.h"
+#include "chrono_library.h"
 #include "tabs/tab_look.h"
 
 #include <Scintilla.h>
@@ -38,9 +39,10 @@
 #include <map>
 
 // --- Version ------------------------------------------------------------
-// document_map.cpp 0.2.98
+// document_map.cpp 1.0.133
 
 // --- Version history ----------------------------------------------------
+// v1.0.133: Uses the Chrono C++ library
 // v0.2.98: What a theme gives no color has that of normal text
 // v0.2.94: Mark
 // v0.2.84: Initial release

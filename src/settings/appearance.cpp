@@ -19,9 +19,10 @@
 #include "settings/appearance.h"
 
 #include "language_switch.h"
-#include "settings/program_scale.h"
-#include "settings/scaled_style.h"
-#include "settings/underlined_letters.h"
+#include "chrono/look/program_scale.h"
+#include "chrono_library.h"
+#include "chrono/look/scaled_style.h"
+#include "chrono/look/underlined_letters.h"
 
 #include <QApplication>
 #include <QEvent>
@@ -37,9 +38,10 @@
 #include <iterator>
 
 // --- Version ------------------------------------------------------------
-// appearance.cpp 0.2.112
+// appearance.cpp 1.0.133
 
 // --- Version history ----------------------------------------------------
+// v1.0.133: Uses the Chrono C++ library
 // v0.2.112: The underlined letters show only while Alt is held
 // v0.1.66: Import and Export
 // v0.0.35: CHANGED FROM THE SHARED COPY: the program's font and style hold for every widget, whatever the desktop sets

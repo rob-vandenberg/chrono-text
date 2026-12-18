@@ -16,7 +16,7 @@
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 #include "application_setup.h"
-#include "c_message_box.h"
+#include "chrono/message_box/c_message_box.h"
 #include "custom_texts/custom_texts.h"
 #include "documents/file_commands.h"
 #include "keyboard_commands.h"
@@ -24,13 +24,14 @@
 #include "menu_table.h"
 #include "preferences.h"
 #include "settings/appearance.h"
-#include "settings/program_scale.h"
+#include "chrono/look/program_scale.h"
+#include "chrono_library.h"
 #include "settings/settings_folder.h"
-#include "settings/theme.h"
-#include "shared/sections_window/c_search_field.h"
-#include "shared/sections_window/c_settings_window.h"
-#include "shared/sections_window/pages/c_keyboard_shortcuts_section.h"
-#include "shared/sections_window/pages/c_shortcuts_window.h"
+#include "chrono/look/theme.h"
+#include "chrono/sections_window/c_search_field.h"
+#include "chrono/sections_window/c_settings_window.h"
+#include "chrono/sections_window/pages/c_keyboard_shortcuts_section.h"
+#include "chrono/sections_window/pages/c_shortcuts_window.h"
 
 #include <QAbstractButton>
 #include <QAction>
@@ -51,9 +52,10 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// test_shortcuts_window.cpp 0.2.117
+// test_shortcuts_window.cpp 1.0.133
 
 // --- Version history ----------------------------------------------------
+// v1.0.133: Uses the Chrono C++ library; the size it keeps is above its smallest, 760 x 600
 // v0.2.117: Localization stands between Search and Languages
 // v0.2.98: Preferences has no currency any more
 // v0.2.97: It has Import and Export
@@ -302,13 +304,13 @@ void TestShortcutsWindow::itOpensAtTheLastPage()
     }
     // Not the empty page of a search without a match, and the window has its size again.
     CShortcutsWindow *window = shortcuts();
-    window->resize(780, 560);
+    window->resize(780, 640);
     window->searchField()->setText("qqq");
     QCOMPARE(window->currentSection(), -1);
     window->close();
     start();
     QCOMPARE(shown(), QString("Text area"));
-    QTRY_COMPARE(shortcuts()->size(), QSize(780, 560));
+    QTRY_COMPARE(shortcuts()->size(), QSize(780, 640));
 }
 
 void TestShortcutsWindow::eachWindowFindsItsOwn()

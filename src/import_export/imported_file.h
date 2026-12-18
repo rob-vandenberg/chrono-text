@@ -18,7 +18,7 @@
 #pragma once
 
 #include "import_export/import_choices.h"
-#include "shared/sections_window/c_settings_file.h"
+#include "chrono/sections_window/c_settings_file.h"
 
 #include <QByteArray>
 #include <QDateTime>
@@ -30,9 +30,10 @@
 class QWidget;
 
 // --- Version ------------------------------------------------------------
-// imported_file.h 0.2.105
+// imported_file.h 1.0.133
 
 // --- Version history ----------------------------------------------------
+// v1.0.133: Uses the Chrono C++ library
 // v0.2.105: The choices of an import of shortcuts
 // v0.2.104: The shortcuts of another editor, which can ask a question first
 // v0.2.97: Initial release

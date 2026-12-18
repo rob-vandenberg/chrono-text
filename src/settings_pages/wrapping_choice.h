@@ -17,7 +17,8 @@
 
 #pragma once
 
-#include "settings/program_scale.h"
+#include "chrono/look/program_scale.h"
+#include "chrono_library.h"
 
 #include <QCheckBox>
 #include <QRadioButton>
@@ -28,9 +29,10 @@
 #include <type_traits>
 
 // --- Version ------------------------------------------------------------
-// wrapping_choice.h 0.2.112
+// wrapping_choice.h 1.0.133
 
 // --- Version history ----------------------------------------------------
+// v1.0.133: Uses the Chrono C++ library
 // v0.2.112: The underlined letters show only while Alt is held
 // v0.2.98: Initial release
 

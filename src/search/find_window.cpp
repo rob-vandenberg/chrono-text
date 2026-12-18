@@ -17,12 +17,13 @@
 
 #include "search/find_window.h"
 
-#include "fixed_dialog.h"
+#include "chrono/look/fixed_dialog.h"
+#include "chrono_library.h"
 #include "language_switch.h"
 #include "search/history_field.h"
-#include "settings/program_scale.h"
-#include "settings/scaled_sizes.h"
-#include "toolbar_icon.h"
+#include "chrono/look/program_scale.h"
+#include "chrono/look/scaled_sizes.h"
+#include "chrono/look/toolbar_icon.h"
 
 #include <QApplication>
 #include <QButtonGroup>
@@ -42,9 +43,10 @@
 #include <QToolTip>
 
 // --- Version ------------------------------------------------------------
-// find_window.cpp 0.2.94
+// find_window.cpp 1.0.133
 
 // --- Version history ----------------------------------------------------
+// v1.0.133: Uses the Chrono C++ library
 // v0.2.94: Mark
 // v0.2.74: Replace in Files
 // v0.2.73: Find in Files

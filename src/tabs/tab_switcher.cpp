@@ -19,7 +19,8 @@
 
 #include "documents/document.h"
 #include "documents/document_tabs.h"
-#include "settings/program_scale.h"
+#include "chrono/look/program_scale.h"
+#include "chrono_library.h"
 
 #include <QApplication>
 #include <QDir>
@@ -35,9 +36,10 @@
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// tab_switcher.cpp 0.2.82
+// tab_switcher.cpp 1.0.133
 
 // --- Version history ----------------------------------------------------
+// v1.0.133: Uses the Chrono C++ library
 // v0.2.82: Initial release
 
 namespace chrono_text {

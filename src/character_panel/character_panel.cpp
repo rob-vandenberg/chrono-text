@@ -21,7 +21,8 @@
 #include "documents/document.h"
 #include "documents/document_tabs.h"
 #include "language_switch.h"
-#include "settings/scaled_sizes.h"
+#include "chrono/look/scaled_sizes.h"
+#include "chrono_library.h"
 
 #include <ScintillaEditBase.h>
 
@@ -30,9 +31,10 @@
 #include <QTreeWidget>
 
 // --- Version ------------------------------------------------------------
-// character_panel.cpp 0.2.78
+// character_panel.cpp 1.0.133
 
 // --- Version history ----------------------------------------------------
+// v1.0.133: Uses the Chrono C++ library
 // v0.2.78: Initial release
 
 namespace chrono_text {

@@ -25,8 +25,9 @@
 #include "main_window.h"
 #include "search_results/results_panel.h"
 #include "settings/appearance.h"
-#include "settings/program_scale.h"
-#include "settings/theme.h"
+#include "chrono/look/program_scale.h"
+#include "chrono_library.h"
+#include "chrono/look/theme.h"
 #include "workspace/folder_tree.h"
 #include "workspace/workspace_panel.h"
 
@@ -50,9 +51,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_text_command_keys.cpp 0.2.89
+// test_text_command_keys.cpp 1.0.133
 
 // --- Version history ----------------------------------------------------
+// v1.0.133: Uses the Chrono C++ library
 // v0.2.89: The bar of Incremental Search
 // v0.2.87: Initial release
 

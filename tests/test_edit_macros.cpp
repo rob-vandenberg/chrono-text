@@ -28,12 +28,13 @@
 #include "menu_table.h"
 #include "preferences.h"
 #include "settings/appearance.h"
-#include "settings/program_scale.h"
-#include "settings/scaled_style.h"
-#include "shared/sections_window/c_search_field.h"
-#include "shared/sections_window/c_window_look.h"
-#include "shared/sections_window/pages/c_reassign_question.h"
-#include "shared/sections_window/pages/c_shortcuts_window.h"
+#include "chrono/look/program_scale.h"
+#include "chrono_library.h"
+#include "chrono/look/scaled_style.h"
+#include "chrono/sections_window/c_search_field.h"
+#include "chrono/sections_window/c_window_look.h"
+#include "chrono/sections_window/pages/c_reassign_question.h"
+#include "chrono/sections_window/pages/c_shortcuts_window.h"
 
 #include <QAction>
 #include <QCheckBox>
@@ -55,9 +56,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_edit_macros.cpp 0.2.111
+// test_edit_macros.cpp 1.0.133
 
 // --- Version history ----------------------------------------------------
+// v1.0.133: Uses the Chrono C++ library
 // v0.2.111: The first of two keys can be taken from a command
 // v0.2.110: The keys in the list, and the places of the parts
 // v0.2.109: The texts of searches and replacements

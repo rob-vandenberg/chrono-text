@@ -17,14 +17,16 @@
 
 #include "documents/pending_changes_dot.h"
 
-#include "settings/program_scale.h"
+#include "chrono/look/program_scale.h"
+#include "chrono_library.h"
 
 #include <QPainter>
 
 // --- Version ------------------------------------------------------------
-// pending_changes_dot.cpp 0.2.82
+// pending_changes_dot.cpp 1.0.133
 
 // --- Version history ----------------------------------------------------
+// v1.0.133: Uses the Chrono C++ library
 // v0.2.82: A ring around it on a tab with a color
 // v0.1.67: Initial release
 

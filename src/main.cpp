@@ -5,8 +5,9 @@
 #include "documents/text_styler.h"
 #include "main_window.h"
 #include "preferences.h"
-#include "shared/program_restart/c_program_restart.h"
-#include "settings/theme.h"
+#include "chrono/program_restart/c_program_restart.h"
+#include "chrono/look/theme.h"
+#include "chrono_library.h"
 #include "settings/appearance.h"
 #include "settings/settings_folder.h"
 #include "documents/file_settings.h"
@@ -14,7 +15,7 @@
 #include "single_instance.h"
 #include "tabs/instance_tabs.h"
 #include "system_tray.h"
-#include "window_place.h"
+#include "chrono/look/window_place.h"
 
 #include <QApplication>
 #include <QSettings>
@@ -24,9 +25,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// main.cpp 0.3.128
+// main.cpp 1.0.133
 
 // --- Version history ----------------------------------------------------
+// v1.0.133: Uses the Chrono C++ library
 // v0.3.128: A tab with unsaved changes that comes from another instance
 // v0.3.127: A window of a tab dragged out of another opens where it was let go (-position)
 // v0.3.126: More than one instance: the setting, -multiInst, and a session in a window of its own

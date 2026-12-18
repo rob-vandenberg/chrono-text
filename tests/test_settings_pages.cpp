@@ -21,13 +21,14 @@
 #include "main_window.h"
 #include "preferences.h"
 #include "settings/appearance.h"
-#include "settings/program_scale.h"
+#include "chrono/look/program_scale.h"
+#include "chrono_library.h"
 #include "settings/settings_folder.h"
-#include "settings/theme.h"
+#include "chrono/look/theme.h"
 #include "settings_pages/startup_page.h"
-#include "shared/sections_window/c_search_field.h"
-#include "shared/sections_window/c_settings_window.h"
-#include "shared/sections_window/pages/c_shortcuts_window.h"
+#include "chrono/sections_window/c_search_field.h"
+#include "chrono/sections_window/c_settings_window.h"
+#include "chrono/sections_window/pages/c_shortcuts_window.h"
 #include "theme_editor/c_theme_editor.h"
 
 #include <QCheckBox>
@@ -50,9 +51,10 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// test_settings_pages.cpp 0.3.132
+// test_settings_pages.cpp 1.0.133
 
 // --- Version history ----------------------------------------------------
+// v1.0.133: Uses the Chrono C++ library
 // v0.3.132: Keyboard Shortcuts starts at 760, the Theme Editor at 840
 // v0.3.131: The Settings window starts at 760; with a wider font and longer words a page may scroll sideways there
 // v0.3.129: Indentation gets no vertical scroll bar of its own at the first size, and its list fills its group

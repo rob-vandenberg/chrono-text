@@ -1,14 +1,15 @@
 # --- Version ------------------------------------------------------------
-# translations.cmake 0.0.5
+# translations.cmake 1.0.133
 
 # --- Version history ----------------------------------------------------
+# v1.0.133: The texts of the Chrono C++ library are gathered too
 # v0.0.5: Initial release, adapted from Chrono IP Scanner
 
 # Translations with Poedit (application-requirements.md, section 8.3). US English is written in the code; every
 # language is a .po file in translations/, made in Poedit from the template translations/chrono-text.pot.
 #
 #   cmake --build build --target update_translations
-#       gathers every text of the code into translations/chrono-text.ts (Qt's own format) and from that writes
+#       gathers every text of the code, the Chrono C++ library's included, into translations/chrono-text.ts (Qt's own format) and from that writes
 #       translations/chrono-text.pot, the template Poedit opens.
 #
 # Every translations/chrono-text_<language>.po is compiled at build time and carried inside the program, under
@@ -19,7 +20,7 @@ set(CHRONO_TEXT_TRANSLATIONS_DIR "${PROJECT_SOURCE_DIR}/translations")
 
 add_custom_target(update_translations
     COMMAND Qt6::lupdate -silent -locations relative -extensions cpp,h
-            "${PROJECT_SOURCE_DIR}/src"
+            "${PROJECT_SOURCE_DIR}/src" "${CHRONO_CPP_LIBRARY}/src"
             -ts "${CHRONO_TEXT_TRANSLATIONS_DIR}/chrono-text.ts"
     COMMAND Qt6::lconvert -i "${CHRONO_TEXT_TRANSLATIONS_DIR}/chrono-text.ts"
             -o "${CHRONO_TEXT_TRANSLATIONS_DIR}/chrono-text.pot" -of pot

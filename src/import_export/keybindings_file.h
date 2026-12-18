@@ -18,7 +18,7 @@
 #pragma once
 
 #include "import_export/import_choices.h"
-#include "shared/sections_window/c_settings_file.h"
+#include "chrono/sections_window/c_settings_file.h"
 
 #include <QByteArray>
 #include <QString>
@@ -29,9 +29,10 @@
 class QWidget;
 
 // --- Version ------------------------------------------------------------
-// keybindings_file.h 0.2.105
+// keybindings_file.h 1.0.133
 
 // --- Version history ----------------------------------------------------
+// v1.0.133: Uses the Chrono C++ library
 // v0.2.105: Its keys win, or come in only when they are free; no text on the screen names the other editor
 // v0.2.104: Initial release
 

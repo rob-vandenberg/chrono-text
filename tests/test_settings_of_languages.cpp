@@ -25,16 +25,17 @@
 #include "menu_table.h"
 #include "preferences.h"
 #include "settings/appearance.h"
-#include "settings/program_scale.h"
-#include "settings/theme.h"
+#include "chrono/look/program_scale.h"
+#include "chrono_library.h"
+#include "chrono/look/theme.h"
 #include "documents/language_menu.h"
 #include "documents/languages.h"
 #include "documents/text_styler.h"
 #include "settings_pages/language_fields.h"
 #include "settings_pages/languages_page.h"
 #include "settings_pages/opening_page.h"
-#include "shared/sections_window/c_search_field.h"
-#include "shared/sections_window/c_settings_window.h"
+#include "chrono/sections_window/c_search_field.h"
+#include "chrono/sections_window/c_settings_window.h"
 
 #include <ScintillaEditBase.h>
 #include <Scintilla.h>
@@ -63,9 +64,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_settings_of_languages.cpp 0.2.117
+// test_settings_of_languages.cpp 1.0.133
 
 // --- Version history ----------------------------------------------------
+// v1.0.133: Uses the Chrono C++ library
 // v0.2.117: Localization stands between Search and Languages
 // v0.2.116: Your own extensions count at once
 // v0.2.96: The shortcuts have a window of their own

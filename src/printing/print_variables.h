@@ -17,7 +17,7 @@
 
 #pragma once
 
-#include "shared/localization/c_localization.h"
+#include "chrono/localization/c_localization.h"
 
 #include <QDateTime>
 #include <QString>
@@ -25,9 +25,10 @@
 #include <array>
 
 // --- Version ------------------------------------------------------------
-// print_variables.h 0.2.91
+// print_variables.h 1.0.133
 
 // --- Version history ----------------------------------------------------
+// v1.0.133: Uses the Chrono C++ library
 // v0.2.91: Initial release
 
 namespace chrono_text {

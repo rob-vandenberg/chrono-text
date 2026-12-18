@@ -24,8 +24,9 @@
 #include "search/find_window.h"
 #include "search/finder.h"
 #include "settings/appearance.h"
-#include "settings/program_scale.h"
-#include "settings/theme.h"
+#include "chrono/look/program_scale.h"
+#include "chrono_library.h"
+#include "chrono/look/theme.h"
 #include "workspace/folder_tree.h"
 #include "workspace/workspace_panel.h"
 
@@ -52,9 +53,10 @@
 #include <optional>
 
 // --- Version ------------------------------------------------------------
-// test_workspace.cpp 0.2.89
+// test_workspace.cpp 1.0.133
 
 // --- Version history ----------------------------------------------------
+// v1.0.133: Uses the Chrono C++ library
 // v0.2.89: Open in Terminal works
 // v0.2.85: Initial release
 

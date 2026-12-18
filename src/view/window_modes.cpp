@@ -21,11 +21,12 @@
 #include "documents/document_tabs.h"
 #include "documents/document.h"
 #include "documents/text_styler.h"
-#include "settings/program_scale.h"
+#include "chrono/look/program_scale.h"
+#include "chrono_library.h"
 #include "menu_bar_view.h"
 #include "toolbar/toolbar.h"
-#include "toolbar_icon.h"
-#include "window_place.h"
+#include "chrono/look/toolbar_icon.h"
+#include "chrono/look/window_place.h"
 
 #include <ScintillaEditBase.h>
 #include <Scintilla.h>
@@ -41,9 +42,10 @@
 #include <QWindow>
 
 // --- Version ------------------------------------------------------------
-// window_modes.cpp 0.2.88
+// window_modes.cpp 1.0.133
 
 // --- Version history ----------------------------------------------------
+// v1.0.133: Uses the Chrono C++ library
 // v0.2.88: The menu bar hides itself
 // v0.2.87: The toolbar is gone in every mode
 // v0.2.83: The area of tabs in use alone

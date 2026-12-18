@@ -23,11 +23,12 @@
 #include "documents/questions.h"
 #include "main_window.h"
 #include "menu_table.h"
-#include "settings/program_scale.h"
+#include "chrono/look/program_scale.h"
+#include "chrono_library.h"
 #include "settings/settings_folder.h"
 #include "tabs/instance_tabs.h"
 #include "tabs/tab_menu.h"
-#include "window_place.h"
+#include "chrono/look/window_place.h"
 
 #include <ScintillaEditBase.h>
 
@@ -50,9 +51,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_tabs_between_instances.cpp 0.3.128
+// test_tabs_between_instances.cpp 1.0.133
 
 // --- Version history ----------------------------------------------------
+// v1.0.133: Uses the Chrono C++ library
 // v0.3.128: Unsaved and new tabs go too
 // v0.3.127: Initial release
 

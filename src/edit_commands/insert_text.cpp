@@ -22,7 +22,7 @@
 #include "documents/document.h"
 #include "documents/encodings.h"
 #include "language_switch.h"
-#include "shared/localization/c_localization.h"
+#include "chrono/localization/c_localization.h"
 
 #include <ScintillaEditBase.h>
 #include <Scintilla.h>
@@ -35,9 +35,10 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// insert_text.cpp 0.2.77
+// insert_text.cpp 1.0.133
 
 // --- Version history ----------------------------------------------------
+// v1.0.133: Uses the Chrono C++ library
 // v0.2.77: A file without write permission can be changed here; only saving it fails
 // v0.2.76: Initial release
 

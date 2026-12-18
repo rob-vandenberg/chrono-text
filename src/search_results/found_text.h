@@ -19,16 +19,17 @@
 
 #include "search_results/text_in_memory.h"
 
-#include "shared/localization/c_localization.h"
+#include "chrono/localization/c_localization.h"
 
 #include <QString>
 
 #include <functional>
 
 // --- Version ------------------------------------------------------------
-// found_text.h 0.2.73
+// found_text.h 1.0.133
 
 // --- Version history ----------------------------------------------------
+// v1.0.133: Uses the Chrono C++ library
 // v0.2.73: Find in Files; more of a long line
 // v0.2.72: Initial release
 

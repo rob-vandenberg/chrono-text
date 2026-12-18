@@ -17,16 +17,17 @@
 
 #pragma once
 
-#include "shared/sections_window/c_settings_file.h"
-#include "shared/sections_window/pages/c_keyboard_shortcuts_section.h"
+#include "chrono/sections_window/c_settings_file.h"
+#include "chrono/sections_window/pages/c_keyboard_shortcuts_section.h"
 
 #include <QString>
 #include <QStringList>
 
 // --- Version ------------------------------------------------------------
-// imported_shortcuts.h 0.2.107
+// imported_shortcuts.h 1.0.133
 
 // --- Version history ----------------------------------------------------
+// v1.0.133: Uses the Chrono C++ library
 // v0.2.107: Steps left out of macros
 // v0.2.105: The note names the keys that commands lost
 // v0.2.104: Initial release

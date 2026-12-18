@@ -1,10 +1,11 @@
 cmake_minimum_required(VERSION 3.16)
-project(chrono-text VERSION 0.3.132 LANGUAGES CXX)
+project(chrono-text VERSION 1.0.133 LANGUAGES CXX)
 
 # --- Version ------------------------------------------------------------
-# CMakeLists.txt 0.3.132
+# CMakeLists.txt 1.0.133
 
 # --- Version history ----------------------------------------------------
+# v1.0.133: The shared code comes from the Chrono C++ library
 # v0.3.132: Keyboard Shortcuts 760 x 600, the Theme Editor 840 x 790; a shorter All languages sample
 # v0.3.131: The Settings window starts at 760 x 600 and goes no smaller
 # v0.3.130: Find in Files in the tray menu
@@ -157,34 +158,26 @@ find_package(PkgConfig REQUIRED)
 pkg_check_modules(UCHARDET REQUIRED IMPORTED_TARGET uchardet)
 
 # The program's own code, shared by the program and its tests
+# The Chrono C++ library, beside the project folder: the windows with sections, the message box, the About box, the
+# look and scaling, pop-up placement, localization and restart (its README.md).
+set(CHRONO_CPP_LIBRARY "${CMAKE_SOURCE_DIR}/../chrono-cpp-library" CACHE PATH "The Chrono C++ library")
+add_subdirectory("${CHRONO_CPP_LIBRARY}" chrono-cpp-library)
+
 add_library(chrono_text_core STATIC
     src/application_arguments.cpp
     src/application_setup.cpp
-    src/c_about_box.cpp
-    src/c_message_box.cpp
-    src/fixed_dialog.cpp
     src/fixed_places.cpp
-    src/indented_menu_style.cpp
     src/language_switch.cpp
     src/license_file.cpp
     src/single_instance.cpp
     src/instance_start.cpp
     src/tabs/instance_tabs.cpp
-    src/toolbar_icon.cpp
-    src/window_place.cpp
     src/system_tray.cpp
     src/sounds.cpp
     src/settings/appearance.cpp
-    src/settings/exact_font.cpp
     src/settings/installed_fonts.cpp
-    src/settings/program_scale.cpp
-    src/settings/scaled_sizes.cpp
-    src/settings/scaled_style.cpp
-    src/settings/underlined_letters.cpp
     src/settings/color_square.cpp
     src/settings/settings_folder.cpp
-    src/settings/theme.cpp
-    src/settings/theme_painter.cpp
     src/main_window.cpp
     src/menu_builder.cpp
     src/scale_keys.cpp
@@ -314,25 +307,6 @@ add_library(chrono_text_core STATIC
     src/documents/column_mode_tip.cpp
     src/documents/column_numbers.cpp
     src/documents/column_editor.cpp
-    src/shared/sections_window/c_sections_window.cpp
-    src/shared/sections_window/c_settings_section.cpp
-    src/shared/sections_window/c_settings_buttons.cpp
-    src/shared/sections_window/c_settings_file.cpp
-    src/shared/sections_window/c_settings_window.cpp
-    src/shared/sections_window/c_window_look.cpp
-    src/shared/sections_window/c_row_ends.cpp
-    src/shared/sections_window/c_search_field.cpp
-    src/shared/sections_window/c_page_search.cpp
-    src/shared/sections_window/c_key_pairs.cpp
-    src/shared/sections_window/c_section_keys.cpp
-    src/shared/sections_window/c_scale_slider.cpp
-    src/shared/sections_window/pages/c_general_section.cpp
-    src/shared/program_restart/c_program_restart.cpp
-    src/shared/popup_placement/c_popup_placement.cpp
-    src/shared/sections_window/pages/c_key_dialog.cpp
-    src/shared/sections_window/pages/c_reassign_question.cpp
-    src/shared/sections_window/pages/c_key_question.cpp
-    src/shared/sections_window/pages/c_keyboard_shortcuts_section.cpp
     src/keyboard_commands.cpp
     src/custom_texts/custom_text_dialog.cpp
     src/custom_texts/key_rows.cpp
@@ -350,9 +324,6 @@ add_library(chrono_text_core STATIC
     src/custom_texts/custom_texts.cpp
     src/custom_texts/text_words.cpp
     src/menu_bar_keys.cpp
-    src/shared/localization/c_localization.cpp
-    src/shared/sections_window/pages/c_localization_section.cpp
-    src/shared/sections_window/pages/c_shortcuts_window.cpp
     src/settings_pages/settings_page.cpp
     src/settings_pages/appearance_pages.cpp
     src/settings_pages/completion_page.cpp
@@ -531,7 +502,7 @@ target_include_directories(chrono_text_core PUBLIC src)
 target_include_directories(chrono_text_core SYSTEM PRIVATE third_party/boost-regex/include)
 target_compile_definitions(chrono_text_core PUBLIC CHRONO_TEXT_VERSION="${PROJECT_VERSION}")
 target_compile_options(chrono_text_core PRIVATE -Wall -Wextra -Wpedantic)
-target_link_libraries(chrono_text_core PUBLIC Qt6::Widgets Qt6::PrintSupport Qt6::Svg Qt6::Network Qt6::DBus scintilla_qt lexilla PkgConfig::UCHARDET)
+target_link_libraries(chrono_text_core PUBLIC chrono_cpp Qt6::Widgets Qt6::PrintSupport Qt6::Svg Qt6::Network Qt6::DBus scintilla_qt lexilla PkgConfig::UCHARDET)
 # The application icon: its one source is art/chrono-text.svg (G-51)
 # The languages' names and extensions, the reference program's file unchanged (decision 19)
 qt_add_resources(chrono_text_core "languages" PREFIX "/data" BASE data FILES data/langs.xml data/more_langs.xml)
@@ -555,8 +526,7 @@ qt_add_resources(chrono_text_core "toolbar" PREFIX "/art" BASE art FILES ${CHRON
 file(GLOB CHRONO_TEXT_THEME_ICONS CONFIGURE_DEPENDS art/icons-dark/*.svg art/icons-light/*.svg)
 qt_add_resources(chrono_text_core "theme_icons" PREFIX "/art" BASE art FILES ${CHRONO_TEXT_THEME_ICONS})
 qt_add_resources(chrono_text_core "fonts" PREFIX "/fonts" BASE fonts
-    FILES fonts/NotoSans-Regular.ttf fonts/NotoSans-Bold.ttf fonts/NotoSansMono-Regular.ttf
-    fonts/cascadia/CascadiaCode-Regular.ttf fonts/cascadia/CascadiaCode-Bold.ttf fonts/cascadia/CascadiaCode-Italic.ttf fonts/cascadia/CascadiaCode-BoldItalic.ttf
+    FILES fonts/cascadia/CascadiaCode-Regular.ttf fonts/cascadia/CascadiaCode-Bold.ttf fonts/cascadia/CascadiaCode-Italic.ttf fonts/cascadia/CascadiaCode-BoldItalic.ttf
     fonts/cascadia/CascadiaMono-Regular.ttf fonts/cascadia/CascadiaMono-Bold.ttf fonts/cascadia/CascadiaMono-Italic.ttf fonts/cascadia/CascadiaMono-BoldItalic.ttf
     fonts/source-code-pro/SourceCodePro-Regular.ttf fonts/source-code-pro/SourceCodePro-Bold.ttf fonts/source-code-pro/SourceCodePro-It.ttf fonts/source-code-pro/SourceCodePro-BoldIt.ttf
     fonts/roboto-mono/RobotoMono-Regular.ttf fonts/roboto-mono/RobotoMono-Bold.ttf fonts/roboto-mono/RobotoMono-Italic.ttf fonts/roboto-mono/RobotoMono-BoldItalic.ttf)
@@ -671,11 +641,6 @@ target_link_libraries(test_column_editor PRIVATE chrono_text_core Qt6::Test)
 add_test(NAME test_column_editor COMMAND test_column_editor)
 set_tests_properties(test_column_editor PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
 
-add_executable(test_settings_window tests/test_settings_window.cpp)
-target_compile_options(test_settings_window PRIVATE -Wall -Wextra -Wpedantic)
-target_link_libraries(test_settings_window PRIVATE chrono_text_core Qt6::Test)
-add_test(NAME test_settings_window COMMAND test_settings_window)
-set_tests_properties(test_settings_window PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
 
 add_executable(test_settings_export tests/test_settings_export.cpp)
 target_compile_options(test_settings_export PRIVATE -Wall -Wextra -Wpedantic)
@@ -734,11 +699,6 @@ target_link_libraries(test_settings_editing PRIVATE chrono_text_core Qt6::Test)
 add_test(NAME test_settings_editing COMMAND test_settings_editing)
 set_tests_properties(test_settings_editing PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
 
-add_executable(test_localization tests/test_localization.cpp)
-target_compile_options(test_localization PRIVATE -Wall -Wextra -Wpedantic)
-target_link_libraries(test_localization PRIVATE chrono_text_core Qt6::Test)
-add_test(NAME test_localization COMMAND test_localization)
-set_tests_properties(test_localization PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
 
 add_executable(test_settings_search tests/test_settings_search.cpp)
 target_compile_options(test_settings_search PRIVATE -Wall -Wextra -Wpedantic)

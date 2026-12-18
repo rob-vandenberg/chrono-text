@@ -31,7 +31,8 @@
 #include "view/file_view_commands.h"
 #include "view/summary_window.h"
 #include "view/window_modes.h"
-#include "window_place.h"
+#include "chrono/look/window_place.h"
+#include "chrono_library.h"
 
 #include <ScintillaEditBase.h>
 #include <Scintilla.h>
@@ -54,9 +55,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_view_window.cpp 0.2.83
+// test_view_window.cpp 1.0.133
 
 // --- Version history ----------------------------------------------------
+// v1.0.133: Uses the Chrono C++ library
 // v0.2.83: The tab bar in use
 // v0.2.81: Initial release
 

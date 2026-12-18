@@ -19,8 +19,9 @@
 
 #include "documents/text_font.h"
 #include "settings/installed_fonts.h"
-#include "settings/program_scale.h"
-#include "settings/scaled_sizes.h"
+#include "chrono/look/program_scale.h"
+#include "chrono_library.h"
+#include "chrono/look/scaled_sizes.h"
 
 #include <QCheckBox>
 #include <QComboBox>
@@ -30,9 +31,10 @@
 #include <QSignalBlocker>
 
 // --- Version ------------------------------------------------------------
-// font_family_list.cpp 0.2.119
+// font_family_list.cpp 1.0.133
 
 // --- Version history ----------------------------------------------------
+// v1.0.133: Uses the Chrono C++ library
 // v0.2.119: The closed list is a fixed 180 px wide, the open list 300 px
 // v0.2.116: Initial release
 

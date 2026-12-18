@@ -17,9 +17,10 @@
 
 #include "settings_pages/color_button.h"
 
-#include "settings/exact_font.h"
-#include "settings/program_scale.h"
-#include "settings/scaled_sizes.h"
+#include "chrono/look/exact_font.h"
+#include "chrono_library.h"
+#include "chrono/look/program_scale.h"
+#include "chrono/look/scaled_sizes.h"
 
 #include <QFontDatabase>
 #include <QStyleOptionButton>
@@ -28,9 +29,10 @@
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// color_button.cpp 0.2.108
+// color_button.cpp 1.0.133
 
 // --- Version history ----------------------------------------------------
+// v1.0.133: Uses the Chrono C++ library
 // v0.2.108: The code of the color in Noto Sans Mono
 // v0.2.105: The circle is 20 pixels
 // v0.2.101: Initial release

@@ -22,10 +22,11 @@
 #include "function_list/function_list_panel.h"
 #include "main_window.h"
 #include "preferences.h"
-#include "shared/sections_window/c_settings_window.h"
+#include "chrono/sections_window/c_settings_window.h"
 #include "settings/appearance.h"
-#include "settings/program_scale.h"
-#include "settings/theme.h"
+#include "chrono/look/program_scale.h"
+#include "chrono_library.h"
+#include "chrono/look/theme.h"
 #include "settings_pages/color_choice.h"
 #include "settings_pages/toolbar_and_menus_page.h"
 #include "toolbar/toolbar.h"
@@ -55,9 +56,10 @@
 #include <set>
 
 // --- Version ------------------------------------------------------------
-// test_toolbar.cpp 0.2.106
+// test_toolbar.cpp 1.0.133
 
 // --- Version history ----------------------------------------------------
+// v1.0.133: Uses the Chrono C++ library
 // v0.2.106: The buttons of the macros
 // v0.2.91: Print works
 // v0.2.87: Initial release

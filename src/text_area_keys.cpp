@@ -1,6 +1,6 @@
 #include "text_area_keys.h"
 
-#include "shared/sections_window/c_key_pairs.h"
+#include "chrono/sections_window/c_key_pairs.h"
 
 #include <Scintilla.h>
 #include <ScintillaEditBase.h>
@@ -12,9 +12,10 @@
 #include <optional>
 
 // --- Version ------------------------------------------------------------
-// text_area_keys.cpp 0.2.120
+// text_area_keys.cpp 1.0.133
 
 // --- Version history ----------------------------------------------------
+// v1.0.133: Uses the Chrono C++ library
 // v0.2.120: A key of the number pad never runs the command of the key of the main row
 // v0.2.106: Says which command a key runs, and runs a command in a given text area
 // v0.2.104: Every sign with Shift works for a command of the text area

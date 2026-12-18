@@ -34,7 +34,7 @@
 #include "search_results/results_panel.h"
 #include "settings/appearance.h"
 #include "settings_pages/search_page.h"
-#include "shared/sections_window/c_settings_window.h"
+#include "chrono/sections_window/c_settings_window.h"
 
 #include <ScintillaEditBase.h>
 #include <Scintilla.h>
@@ -59,9 +59,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_find_in_files.cpp 0.2.74
+// test_find_in_files.cpp 1.0.133
 
 // --- Version history ----------------------------------------------------
+// v1.0.133: Uses the Chrono C++ library
 // v0.2.74: Replace in Files
 // v0.2.73: Initial release
 

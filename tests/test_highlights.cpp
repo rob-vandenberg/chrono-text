@@ -32,7 +32,7 @@
 #include "search/finder.h"
 #include "settings/appearance.h"
 #include "settings_pages/highlighting_page.h"
-#include "shared/sections_window/c_settings_window.h"
+#include "chrono/sections_window/c_settings_window.h"
 
 #include <ScintillaEditBase.h>
 #include <Scintilla.h>
@@ -49,9 +49,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_highlights.cpp 0.2.71
+// test_highlights.cpp 1.0.133
 
 // --- Version history ----------------------------------------------------
+// v1.0.133: Uses the Chrono C++ library
 // v0.2.71: Initial release
 
 using namespace chrono_text;

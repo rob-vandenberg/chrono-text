@@ -18,8 +18,9 @@
 #include "application_setup.h"
 #include "main_window.h"
 #include "settings/appearance.h"
-#include "settings/program_scale.h"
-#include "settings/scaled_style.h"
+#include "chrono/look/program_scale.h"
+#include "chrono_library.h"
+#include "chrono/look/scaled_style.h"
 
 #include <QtTest>
 #include <QtWidgets>
@@ -33,9 +34,10 @@
 #include <qpa/qwindowsysteminterface.h>
 
 // --- Version ------------------------------------------------------------
-// test_desktop_fonts.cpp 0.0.35
+// test_desktop_fonts.cpp 1.0.133
 
 // --- Version history ----------------------------------------------------
+// v1.0.133: Uses the Chrono C++ library
 // v0.0.35: Initial release
 
 // Stands in for a desktop that has a font of its own for every kind of widget.

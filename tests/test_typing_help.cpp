@@ -26,7 +26,7 @@
 #include "settings/appearance.h"
 #include "settings_pages/indentation_page.h"
 #include "settings_pages/typing_page.h"
-#include "shared/sections_window/c_settings_window.h"
+#include "chrono/sections_window/c_settings_window.h"
 
 #include <ScintillaEditBase.h>
 #include <Scintilla.h>
@@ -46,9 +46,10 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// test_typing_help.cpp 0.2.117
+// test_typing_help.cpp 1.0.133
 
 // --- Version history ----------------------------------------------------
+// v1.0.133: Uses the Chrono C++ library
 // v0.2.117: Localization stands between Search and Languages
 // v0.2.78: Multi-select Next first selects the word alone
 // v0.2.77: Initial release

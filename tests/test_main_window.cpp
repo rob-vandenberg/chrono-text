@@ -1,5 +1,5 @@
 #include "application_arguments.h"
-#include "c_about_box.h"
+#include "chrono/about_box/c_about_box.h"
 #include "license_file.h"
 #include "documents/languages.h"
 #include "main_window.h"
@@ -16,9 +16,10 @@
 #include <QtTest>
 
 // --- Version ------------------------------------------------------------
-// test_main_window.cpp 0.2.108
+// test_main_window.cpp 1.0.133
 
 // --- Version history ----------------------------------------------------
+// v1.0.133: Uses the Chrono C++ library
 // v0.2.108: Edit Macros
 // v0.2.106: The menu Macro
 // v0.2.97: Import... and Export...

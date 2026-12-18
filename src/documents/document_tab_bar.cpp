@@ -18,9 +18,10 @@
 
 #include "documents/document_tab_bar.h"
 
-#include "settings/program_scale.h"
-#include "settings/scaled_style.h"
-#include "settings/theme.h"
+#include "chrono/look/program_scale.h"
+#include "chrono_library.h"
+#include "chrono/look/scaled_style.h"
+#include "chrono/look/theme.h"
 #include "tabs/tab_look.h"
 
 #include <QApplication>
@@ -39,9 +40,10 @@
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// document_tab_bar.cpp 0.3.127
+// document_tab_bar.cpp 1.0.133
 
 // --- Version history ----------------------------------------------------
+// v1.0.133: Uses the Chrono C++ library
 // v0.3.127: A tab dragged out of the window can go to another instance
 // v0.2.83: Whether its area is in use, and a tab dragged away
 // v0.2.82: Colors, large tabs, a menu, a middle click and what is under the mouse

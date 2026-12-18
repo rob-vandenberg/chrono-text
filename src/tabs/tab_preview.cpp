@@ -19,7 +19,8 @@
 
 #include "documents/document.h"
 #include "documents/document_tabs.h"
-#include "settings/program_scale.h"
+#include "chrono/look/program_scale.h"
+#include "chrono_library.h"
 
 #include <ScintillaEditBase.h>
 
@@ -31,9 +32,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// tab_preview.cpp 0.2.83
+// tab_preview.cpp 1.0.133
 
 // --- Version history ----------------------------------------------------
+// v1.0.133: Uses the Chrono C++ library
 // v0.2.83: Two areas of tabs
 // v0.2.82: Initial release
 

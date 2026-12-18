@@ -21,8 +21,9 @@
 #include "documents/file_commands.h"
 #include "main_window.h"
 #include "settings/appearance.h"
-#include "settings/program_scale.h"
-#include "settings/theme.h"
+#include "chrono/look/program_scale.h"
+#include "chrono_library.h"
+#include "chrono/look/theme.h"
 #include "sessions/session_commands.h"
 #include "workspace/folder_tree.h"
 #include "workspace/workspace_panel.h"
@@ -47,9 +48,10 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// test_file_drops.cpp 0.2.92
+// test_file_drops.cpp 1.0.133
 
 // --- Version history ----------------------------------------------------
+// v1.0.133: Uses the Chrono C++ library
 // v0.2.92: Initial release
 
 using namespace chrono_text;

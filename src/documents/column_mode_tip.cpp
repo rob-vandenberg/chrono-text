@@ -17,14 +17,15 @@
 
 #include "documents/column_mode_tip.h"
 
-#include "c_message_box.h"
+#include "chrono/message_box/c_message_box.h"
 
 #include <QCoreApplication>
 
 // --- Version ------------------------------------------------------------
-// column_mode_tip.cpp 0.0.25
+// column_mode_tip.cpp 1.0.133
 
 // --- Version history ----------------------------------------------------
+// v1.0.133: Uses the Chrono C++ library
 // v0.0.25: Initial release
 
 namespace chrono_text {

@@ -17,7 +17,7 @@
 
 #pragma once
 
-#include "shared/sections_window/c_settings_section.h"
+#include "chrono/sections_window/c_settings_section.h"
 
 #include <QCoreApplication>
 #include <QStringList>
@@ -36,9 +36,10 @@ class QPushButton;
 class QSpinBox;
 
 // --- Version ------------------------------------------------------------
-// settings_page.h 0.2.116
+// settings_page.h 1.0.133
 
 // --- Version history ----------------------------------------------------
+// v1.0.133: Uses the Chrono C++ library
 // v0.2.116: A tick box in the row of a field
 // v0.2.98: A field for a folder or an address takes the room in its row
 // v0.2.79: The fields of pairs() are given back

@@ -17,7 +17,8 @@
 
 #pragma once
 
-#include "fixed_dialog.h"
+#include "chrono/look/fixed_dialog.h"
+#include "chrono_library.h"
 
 #include <QStringList>
 
@@ -32,9 +33,10 @@ class QSettings;
 class ScintillaEditBase;
 
 // --- Version ------------------------------------------------------------
-// column_editor.h 0.1.66
+// column_editor.h 1.0.133
 
 // --- Version history ----------------------------------------------------
+// v1.0.133: Uses the Chrono C++ library
 // v0.1.66: Import and Export
 // v0.0.26: Initial release
 

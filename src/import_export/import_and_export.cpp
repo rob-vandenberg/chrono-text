@@ -17,7 +17,7 @@
 
 #include "import_export/import_and_export.h"
 
-#include "c_message_box.h"
+#include "chrono/message_box/c_message_box.h"
 #include "documents/text_styler.h"
 #include "documents/text_theme.h"
 #include "documents/theme_folder.h"
@@ -25,8 +25,8 @@
 #include "import_export/imported_file.h"
 #include "import_export/import_window.h"
 #include "keyboard_commands.h"
-#include "shared/sections_window/c_settings_file.h"
-#include "shared/sections_window/c_settings_window.h"
+#include "chrono/sections_window/c_settings_file.h"
+#include "chrono/sections_window/c_settings_window.h"
 
 #include <QCoreApplication>
 #include <QFileDialog>
@@ -37,9 +37,10 @@
 #include <optional>
 
 // --- Version ------------------------------------------------------------
-// import_and_export.cpp 0.2.106
+// import_and_export.cpp 1.0.133
 
 // --- Version history ----------------------------------------------------
+// v1.0.133: Uses the Chrono C++ library
 // v0.2.106: The shortcuts come with the macros
 // v0.2.105: The choices of an import of shortcuts
 // v0.2.104: A file can ask a question before it is imported

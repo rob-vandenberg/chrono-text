@@ -10,8 +10,9 @@
 #include "documents/file_commands.h"
 #include "documents/status_bar_sections.h"
 #include "main_window.h"
-#include "settings/program_scale.h"
-#include "settings/theme.h"
+#include "chrono/look/program_scale.h"
+#include "chrono_library.h"
+#include "chrono/look/theme.h"
 
 #include <ScintillaEditBase.h>
 #include <Scintilla.h>
@@ -30,9 +31,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_status_bar.cpp 0.1.46
+// test_status_bar.cpp 1.0.133
 
 // --- Version history ----------------------------------------------------
+// v1.0.133: Uses the Chrono C++ library
 // v0.1.46: The tick boxes, and clicking the sections
 // v0.1.43: The lines in a stronger color; the column of a caret past the end of its line
 // v0.0.42: The lines between the sections

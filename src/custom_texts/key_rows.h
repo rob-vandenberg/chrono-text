@@ -17,7 +17,7 @@
 
 #pragma once
 
-#include "shared/sections_window/pages/c_keyboard_shortcuts_section.h"
+#include "chrono/sections_window/pages/c_keyboard_shortcuts_section.h"
 
 #include <QList>
 #include <QString>
@@ -29,9 +29,10 @@ class QGridLayout;
 class QPushButton;
 
 // --- Version ------------------------------------------------------------
-// key_rows.h 0.2.119
+// key_rows.h 1.0.133
 
 // --- Version history ----------------------------------------------------
+// v1.0.133: Uses the Chrono C++ library
 // v0.2.119: Can start with a key that was offered
 // v0.2.110: An action with one key
 // v0.2.108: Can show the keys of another action

@@ -20,7 +20,8 @@
 #include "documents/line_height.h"
 #include "documents/text_theme.h"
 #include "settings/installed_fonts.h"
-#include "settings/scaled_sizes.h"
+#include "chrono/look/scaled_sizes.h"
+#include "chrono_library.h"
 #include "settings_pages/font_family_list.h"
 #include "settings_pages/font_size_list.h"
 
@@ -35,9 +36,10 @@
 #include <QVBoxLayout>
 
 // --- Version ------------------------------------------------------------
-// colors_page.cpp 0.2.123
+// colors_page.cpp 1.0.133
 
 // --- Version history ----------------------------------------------------
+// v1.0.133: Uses the Chrono C++ library
 // v0.2.123: The new default themes, Chrono Light and Chrono Dark
 // v0.2.122: Text area scaling has the slider of User-interface scaling
 // v0.2.121: The group Text area scaling, under the font group

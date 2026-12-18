@@ -17,16 +17,18 @@
 
 #pragma once
 
-#include "settings/program_scale.h"
+#include "chrono/look/program_scale.h"
+#include "chrono_library.h"
 
 #include <QLabel>
 
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// field_label.h 0.2.98
+// field_label.h 1.0.133
 
 // --- Version history ----------------------------------------------------
+// v1.0.133: Uses the Chrono C++ library
 // v0.2.98: Initial release
 
 namespace chrono_text {

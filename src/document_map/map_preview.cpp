@@ -21,7 +21,8 @@
 #include "documents/document_tabs.h"
 #include "documents/text_look.h"
 #include "documents/text_styler.h"
-#include "settings/program_scale.h"
+#include "chrono/look/program_scale.h"
+#include "chrono_library.h"
 
 #include <Scintilla.h>
 
@@ -31,9 +32,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// map_preview.cpp 0.2.84
+// map_preview.cpp 1.0.133
 
 // --- Version history ----------------------------------------------------
+// v1.0.133: Uses the Chrono C++ library
 // v0.2.84: Initial release
 
 namespace chrono_text {

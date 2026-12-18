@@ -20,13 +20,14 @@
 #include "preferences.h"
 #include "settings_pages/wrapping_choice.h"
 #include "settings/appearance.h"
-#include "settings/program_scale.h"
-#include "shared/sections_window/c_page_search.h"
-#include "shared/sections_window/c_search_field.h"
-#include "shared/sections_window/c_settings_window.h"
-#include "shared/sections_window/pages/c_general_section.h"
-#include "shared/sections_window/pages/c_keyboard_shortcuts_section.h"
-#include "shared/sections_window/pages/c_shortcuts_window.h"
+#include "chrono/look/program_scale.h"
+#include "chrono_library.h"
+#include "chrono/sections_window/c_page_search.h"
+#include "chrono/sections_window/c_search_field.h"
+#include "chrono/sections_window/c_settings_window.h"
+#include "chrono/sections_window/pages/c_general_section.h"
+#include "chrono/sections_window/pages/c_keyboard_shortcuts_section.h"
+#include "chrono/sections_window/pages/c_shortcuts_window.h"
 
 #include <QButtonGroup>
 #include <QComboBox>
@@ -43,9 +44,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_settings_search.cpp 0.3.128
+// test_settings_search.cpp 1.0.133
 
 // --- Version history ----------------------------------------------------
+// v1.0.133: Uses the Chrono C++ library
 // v0.3.128: Multi-instance after Tabs; the moved groups are found on their new pages
 // v0.2.117: Localization stands between Search and Languages
 // v0.2.98: A wrapped tick box; Toolbar and menus stands before Tabs; no currency

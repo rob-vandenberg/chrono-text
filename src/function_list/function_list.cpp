@@ -21,9 +21,10 @@
 #include "documents/document_tabs.h"
 #include "language_switch.h"
 #include "search/text_search.h"
-#include "settings/program_scale.h"
-#include "settings/scaled_sizes.h"
-#include "toolbar_icon.h"
+#include "chrono/look/program_scale.h"
+#include "chrono_library.h"
+#include "chrono/look/scaled_sizes.h"
+#include "chrono/look/toolbar_icon.h"
 
 #include <ScintillaEditBase.h>
 #include <Scintilla.h>
@@ -44,9 +45,10 @@
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// function_list.cpp 0.2.86
+// function_list.cpp 1.0.133
 
 // --- Version history ----------------------------------------------------
+// v1.0.133: Uses the Chrono C++ library
 // v0.2.86: Initial release
 
 namespace chrono_text {

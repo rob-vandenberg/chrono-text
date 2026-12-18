@@ -25,8 +25,9 @@
 #include "printing/print_line.h"
 #include "printing/print_styles.h"
 #include "settings/appearance.h"
-#include "settings/program_scale.h"
-#include "settings/theme.h"
+#include "chrono/look/program_scale.h"
+#include "chrono_library.h"
+#include "chrono/look/theme.h"
 #include "settings_pages/printing_page.h"
 
 #include <ScintillaEditBase.h>
@@ -61,9 +62,10 @@
 #include <sys/stat.h>
 
 // --- Version ------------------------------------------------------------
-// test_printing.cpp 0.2.91
+// test_printing.cpp 1.0.133
 
 // --- Version history ----------------------------------------------------
+// v1.0.133: Uses the Chrono C++ library
 // v0.2.91: Initial release
 
 using namespace chrono_text;

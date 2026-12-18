@@ -17,7 +17,8 @@
 
 #pragma once
 
-#include "fixed_dialog.h"
+#include "chrono/look/fixed_dialog.h"
+#include "chrono_library.h"
 #include "import_export/imported_file.h"
 
 #include <functional>
@@ -28,9 +29,10 @@ class QLabel;
 class QPushButton;
 
 // --- Version ------------------------------------------------------------
-// import_window.h 0.2.97
+// import_window.h 1.0.133
 
 // --- Version history ----------------------------------------------------
+// v1.0.133: Uses the Chrono C++ library
 // v0.2.97: Initial release
 
 namespace chrono_text {

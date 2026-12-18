@@ -18,12 +18,13 @@
 #include "toolbar/toolbar.h"
 
 #include "language_switch.h"
-#include "settings/program_scale.h"
-#include "settings/scaled_sizes.h"
+#include "chrono/look/program_scale.h"
+#include "chrono_library.h"
+#include "chrono/look/scaled_sizes.h"
 #include "toolbar/toolbar_button.h"
 #include "toolbar/toolbar_drawing.h"
 #include "toolbar/toolbar_row.h"
-#include "toolbar_icon.h"
+#include "chrono/look/toolbar_icon.h"
 
 #include <QApplication>
 #include <QContextMenuEvent>
@@ -31,9 +32,10 @@
 #include <QMenu>
 
 // --- Version ------------------------------------------------------------
-// toolbar.cpp 0.2.107
+// toolbar.cpp 1.0.133
 
 // --- Version history ----------------------------------------------------
+// v1.0.133: Uses the Chrono C++ library
 // v0.2.107: Run a Macro Multiple Times
 // v0.2.106: The buttons of the macros
 // v0.2.91: Print

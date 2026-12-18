@@ -17,7 +17,7 @@
 
 #include "preferences.h"
 
-#include "c_message_box.h"
+#include "chrono/message_box/c_message_box.h"
 #include "documents/all_styles.h"
 #include "documents/column_editor.h"
 #include "documents/text_styler.h"
@@ -44,12 +44,12 @@
 #include "settings_pages/toolbar_and_menus_page.h"
 #include "settings_pages/themes_part.h"
 #include "settings_pages/window_pages.h"
-#include "shared/program_restart/c_program_restart.h"
-#include "shared/sections_window/c_search_field.h"
-#include "shared/sections_window/c_settings_file.h"
-#include "shared/sections_window/c_settings_window.h"
-#include "shared/sections_window/pages/c_localization_section.h"
-#include "shared/sections_window/pages/c_shortcuts_window.h"
+#include "chrono/program_restart/c_program_restart.h"
+#include "chrono/sections_window/c_search_field.h"
+#include "chrono/sections_window/c_settings_file.h"
+#include "chrono/sections_window/c_settings_window.h"
+#include "chrono/sections_window/pages/c_localization_section.h"
+#include "chrono/sections_window/pages/c_shortcuts_window.h"
 #include "theme_editor/c_theme_editor.h"
 
 #include <QApplication>
@@ -64,9 +64,10 @@
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// preferences.cpp 0.3.132
+// preferences.cpp 1.0.133
 
 // --- Version history ----------------------------------------------------
+// v1.0.133: Uses the Chrono C++ library
 // v0.3.132: Keyboard Shortcuts also starts at 760 x 600 and goes no smaller
 // v0.3.131: The Settings window starts at 760 x 600 and goes no smaller
 // v0.2.117: Localization stands between Search and Languages

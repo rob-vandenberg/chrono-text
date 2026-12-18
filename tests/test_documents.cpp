@@ -8,7 +8,8 @@
 #include "documents/session_store.h"
 #include "application_setup.h"
 #include "main_window.h"
-#include "toolbar_icon.h"
+#include "chrono/look/toolbar_icon.h"
+#include "chrono_library.h"
 
 #include <ScintillaEditBase.h>
 #include <Scintilla.h>
@@ -27,9 +28,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_documents.cpp 0.1.67
+// test_documents.cpp 1.0.133
 
 // --- Version history ----------------------------------------------------
+// v1.0.133: Uses the Chrono C++ library
 // v0.1.67: The dot for pending changes
 // v0.1.57: The file types of the dialogs
 // v0.0.27: The tab icons follow light and dark

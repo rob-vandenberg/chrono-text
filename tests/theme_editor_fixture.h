@@ -42,8 +42,8 @@
 #include "theme_editor/theme_name_dialog.h"
 #include "theme_editor/theme_page.h"
 #include "theme_editor/theme_sample.h"
-#include "shared/sections_window/c_search_field.h"
-#include "shared/sections_window/c_settings_window.h"
+#include "chrono/sections_window/c_search_field.h"
+#include "chrono/sections_window/c_settings_window.h"
 
 #include <ScintillaEditBase.h>
 #include <Scintilla.h>
@@ -69,9 +69,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// theme_editor_fixture.h 0.2.103
+// theme_editor_fixture.h 1.0.133
 
 // --- Version history ----------------------------------------------------
+// v1.0.133: Uses the Chrono C++ library
 // v0.2.103: Initial release (before this version in test_theme_editor.cpp)
 
 using namespace chrono_text;

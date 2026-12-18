@@ -19,10 +19,11 @@
 
 #include "documents/document_tab_bar.h"
 #include "documents/pending_changes_dot.h"
-#include "settings/program_scale.h"
+#include "chrono/look/program_scale.h"
+#include "chrono_library.h"
 #include "tabs/tab_board.h"
 #include "tabs/tab_look.h"
-#include "toolbar_icon.h"
+#include "chrono/look/toolbar_icon.h"
 
 #include <ScintillaEditBase.h>
 
@@ -40,9 +41,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// tab_area.cpp 0.3.127
+// tab_area.cpp 1.0.133
 
 // --- Version history ----------------------------------------------------
+// v1.0.133: Uses the Chrono C++ library
 // v0.3.127: A tab dragged out of the window can go to another instance
 // v0.2.92: A large file says so in its hint
 // v0.2.83: Initial release

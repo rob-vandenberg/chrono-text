@@ -1,7 +1,8 @@
 #include "application_setup.h"
 #include "main_window.h"
 #include "settings/appearance.h"
-#include "settings/program_scale.h"
+#include "chrono/look/program_scale.h"
+#include "chrono_library.h"
 
 #include <ScintillaEditBase.h>
 
@@ -20,9 +21,10 @@
 #include <QtTest>
 
 // --- Version ------------------------------------------------------------
-// test_appearance.cpp 0.0.30
+// test_appearance.cpp 1.0.133
 
 // --- Version history ----------------------------------------------------
+// v1.0.133: Uses the Chrono C++ library
 // v0.0.30: The outlines at every scale; the default language
 // v0.0.10: Ctrl+Alt++, Ctrl+Alt+= and Ctrl+Alt+- change the scale by a step, Ctrl+Alt+0 resets it, and it is stored
 // v0.0.9: The menu bar and a menu row are half and double their size at 50% and 200%, within 1 pixel

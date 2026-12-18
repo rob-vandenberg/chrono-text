@@ -17,15 +17,17 @@
 
 #include "fixed_places.h"
 
-#include "settings/program_scale.h"
+#include "chrono/look/program_scale.h"
+#include "chrono_library.h"
 
 #include <QEvent>
 #include <QPainter>
 
 // --- Version ------------------------------------------------------------
-// fixed_places.cpp 0.0.6
+// fixed_places.cpp 1.0.133
 
 // --- Version history ----------------------------------------------------
+// v1.0.133: Uses the Chrono C++ library
 // v0.0.6: Copied from Chrono IP Scanner 0.0.3
 
 namespace chrono_text {

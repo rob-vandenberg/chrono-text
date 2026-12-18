@@ -17,7 +17,8 @@
 
 #include "settings_pages/file_types_page.h"
 
-#include "settings/scaled_sizes.h"
+#include "chrono/look/scaled_sizes.h"
+#include "chrono_library.h"
 #include "settings_pages/language_list.h"
 
 #include "documents/file_commands.h"
@@ -31,9 +32,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// file_types_page.cpp 0.2.93
+// file_types_page.cpp 1.0.133
 
 // --- Version history ----------------------------------------------------
+// v1.0.133: Uses the Chrono C++ library
 // v0.2.93: The settings work
 // v0.1.57: Initial release
 

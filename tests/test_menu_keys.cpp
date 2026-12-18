@@ -16,7 +16,7 @@
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 #include "application_setup.h"
-#include "c_message_box.h"
+#include "chrono/message_box/c_message_box.h"
 #include "documents/column_editor.h"
 #include "documents/document.h"
 #include "documents/document_tab_bar.h"
@@ -26,8 +26,9 @@
 #include "menu_bar_keys.h"
 #include "menu_table.h"
 #include "settings/appearance.h"
-#include "settings/program_scale.h"
-#include "settings/underlined_letters.h"
+#include "chrono/look/program_scale.h"
+#include "chrono_library.h"
+#include "chrono/look/underlined_letters.h"
 #include "settings_pages/wrapping_choice.h"
 
 #include <Scintilla.h>
@@ -55,9 +56,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_menu_keys.cpp 0.2.112
+// test_menu_keys.cpp 1.0.133
 
 // --- Version history ----------------------------------------------------
+// v1.0.133: Uses the Chrono C++ library
 // v0.2.112: The letters of windows show with Alt only
 // v0.2.83: The tab bar in use
 // v0.1.67: Every tab has its buttons for the test of their size

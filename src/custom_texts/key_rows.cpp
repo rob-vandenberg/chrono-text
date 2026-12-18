@@ -17,8 +17,9 @@
 
 #include "custom_texts/key_rows.h"
 
-#include "settings/scaled_sizes.h"
-#include "shared/sections_window/pages/c_key_question.h"
+#include "chrono/look/scaled_sizes.h"
+#include "chrono_library.h"
+#include "chrono/sections_window/pages/c_key_question.h"
 
 #include <QGridLayout>
 #include <QLabel>
@@ -27,9 +28,10 @@
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// key_rows.cpp 0.2.119
+// key_rows.cpp 1.0.133
 
 // --- Version history ----------------------------------------------------
+// v1.0.133: Uses the Chrono C++ library
 // v0.2.119: Can start with a key that was offered
 // v0.2.110: An action with one key
 // v0.2.108: Can show the keys of another action

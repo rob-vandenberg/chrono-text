@@ -18,10 +18,10 @@
 #pragma once
 
 #include "macros/macros.h"
-#include "shared/localization/c_localization.h"
-#include "shared/sections_window/c_key_pairs.h"
-#include "shared/sections_window/c_section_keys.h"
-#include "shared/sections_window/pages/c_keyboard_shortcuts_section.h"
+#include "chrono/localization/c_localization.h"
+#include "chrono/sections_window/c_key_pairs.h"
+#include "chrono/sections_window/c_section_keys.h"
+#include "chrono/sections_window/pages/c_keyboard_shortcuts_section.h"
 
 #include <QHash>
 #include <QObject>
@@ -36,9 +36,10 @@ class QSettings;
 class ScintillaEditBase;
 
 // --- Version ------------------------------------------------------------
-// keyboard_commands.h 0.2.111
+// keyboard_commands.h 1.0.133
 
 // --- Version history ----------------------------------------------------
+// v1.0.133: Uses the Chrono C++ library
 // v0.2.111: The name of a command with its menu
 // v0.2.110: A macro has one key
 // v0.2.109: Restore Defaults for all shortcuts at once

@@ -18,10 +18,11 @@
 #include "search/incremental_bar.h"
 
 #include "language_switch.h"
-#include "settings/program_scale.h"
-#include "settings/scaled_sizes.h"
-#include "shared/sections_window/c_key_pairs.h"
-#include "toolbar_icon.h"
+#include "chrono/look/program_scale.h"
+#include "chrono_library.h"
+#include "chrono/look/scaled_sizes.h"
+#include "chrono/sections_window/c_key_pairs.h"
+#include "chrono/look/toolbar_icon.h"
 
 #include <QAction>
 #include <QBoxLayout>
@@ -35,9 +36,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// incremental_bar.cpp 0.2.103
+// incremental_bar.cpp 1.0.133
 
 // --- Version history ----------------------------------------------------
+// v1.0.133: Uses the Chrono C++ library
 // v0.2.103: Shortcuts of two keys in a row
 // v0.2.69: Initial release
 

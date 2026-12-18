@@ -17,11 +17,12 @@
 
 #include "import_export/export_window.h"
 
-#include "c_message_box.h"
+#include "chrono/message_box/c_message_box.h"
 #include "import_export/part_tick.h"
-#include "settings/scaled_sizes.h"
-#include "shared/sections_window/c_settings_file.h"
-#include "shared/sections_window/c_window_look.h"
+#include "chrono/look/scaled_sizes.h"
+#include "chrono_library.h"
+#include "chrono/sections_window/c_settings_file.h"
+#include "chrono/sections_window/c_window_look.h"
 
 #include <QCheckBox>
 #include <QDialogButtonBox>
@@ -38,9 +39,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// export_window.cpp 0.2.97
+// export_window.cpp 1.0.133
 
 // --- Version history ----------------------------------------------------
+// v1.0.133: Uses the Chrono C++ library
 // v0.2.97: Initial release
 
 namespace chrono_text {

@@ -20,7 +20,7 @@
 #include "menu_table.h"
 #include "printing/print_settings.h"
 #include "printing/text_printer.h"
-#include "shared/localization/c_localization.h"
+#include "chrono/localization/c_localization.h"
 
 #include <QObject>
 
@@ -35,9 +35,10 @@ class QPrinter;
 class QWidget;
 
 // --- Version ------------------------------------------------------------
-// print_commands.h 0.2.91
+// print_commands.h 1.0.133
 
 // --- Version history ----------------------------------------------------
+// v1.0.133: Uses the Chrono C++ library
 // v0.2.91: Initial release
 
 namespace chrono_text {

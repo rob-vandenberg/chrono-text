@@ -17,7 +17,7 @@
 
 #pragma once
 
-#include "shared/sections_window/c_settings_part.h"
+#include "chrono/sections_window/c_settings_part.h"
 
 #include <QByteArray>
 #include <QString>
@@ -30,9 +30,10 @@
 
 
 // --- Version ------------------------------------------------------------
-// themes_part.h 0.2.97
+// themes_part.h 1.0.133
 
 // --- Version history ----------------------------------------------------
+// v1.0.133: Uses the Chrono C++ library
 // v0.2.97: The themes are in the files of older versions only, and an import adds them
 // v0.1.67: Names the damaged themes that an export leaves out
 // v0.1.66: Initial release

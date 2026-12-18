@@ -16,7 +16,7 @@
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 #include "application_setup.h"
-#include "c_message_box.h"
+#include "chrono/message_box/c_message_box.h"
 #include "documents/document.h"
 #include "documents/document_status_bar.h"
 #include "documents/document_tabs.h"
@@ -24,12 +24,13 @@
 #include "menu_table.h"
 #include "preferences.h"
 #include "settings/appearance.h"
-#include "settings/program_scale.h"
-#include "shared/program_restart/c_program_restart.h"
-#include "shared/sections_window/c_search_field.h"
-#include "shared/sections_window/c_settings_window.h"
-#include "shared/sections_window/pages/c_general_section.h"
-#include "shared/sections_window/pages/c_localization_section.h"
+#include "chrono/look/program_scale.h"
+#include "chrono_library.h"
+#include "chrono/program_restart/c_program_restart.h"
+#include "chrono/sections_window/c_search_field.h"
+#include "chrono/sections_window/c_settings_window.h"
+#include "chrono/sections_window/pages/c_general_section.h"
+#include "chrono/sections_window/pages/c_localization_section.h"
 
 #include <ScintillaEditBase.h>
 #include <Scintilla.h>
@@ -60,9 +61,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_settings_general.cpp 0.3.131
+// test_settings_general.cpp 1.0.133
 
 // --- Version history ----------------------------------------------------
+// v1.0.133: Uses the Chrono C++ library
 // v0.3.131: The section numbers after Multi-instance; the Settings window goes no smaller than 760 x 600
 // v0.2.122: The slider of the scale is a CArrowSlider
 // v0.2.117: Localization stands between Search and Languages

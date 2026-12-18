@@ -35,7 +35,8 @@
 #include "search_results/result_list.h"
 #include "search_results/results_panel.h"
 #include "settings/appearance.h"
-#include "settings/theme.h"
+#include "chrono/look/theme.h"
+#include "chrono_library.h"
 #include "tabs/area_splitter.h"
 #include "tabs/tab_board.h"
 
@@ -58,9 +59,10 @@
 #include <optional>
 
 // --- Version ------------------------------------------------------------
-// test_tab_areas.cpp 0.2.121
+// test_tab_areas.cpp 1.0.133
 
 // --- Version history ----------------------------------------------------
+// v1.0.133: Uses the Chrono C++ library
 // v0.2.121: One zoom for both areas; Synchronize Zoom is gone
 // v0.2.84: Searching, replacing, Go to, the status bar, read-only and monitoring with two areas
 // v0.2.83: Initial release

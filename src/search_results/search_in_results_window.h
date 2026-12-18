@@ -17,7 +17,8 @@
 
 #pragma once
 
-#include "fixed_dialog.h"
+#include "chrono/look/fixed_dialog.h"
+#include "chrono_library.h"
 #include "search/search_options.h"
 
 class QCheckBox;
@@ -25,9 +26,10 @@ class QLineEdit;
 class QPushButton;
 
 // --- Version ------------------------------------------------------------
-// search_in_results_window.h 0.2.72
+// search_in_results_window.h 1.0.133
 
 // --- Version history ----------------------------------------------------
+// v1.0.133: Uses the Chrono C++ library
 // v0.2.72: Initial release
 
 namespace chrono_text {

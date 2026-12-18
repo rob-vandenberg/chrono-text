@@ -22,7 +22,8 @@
 #include "documents/document_tabs.h"
 #include "documents/file_commands.h"
 #include "language_switch.h"
-#include "settings/program_scale.h"
+#include "chrono/look/program_scale.h"
+#include "chrono_library.h"
 #include "tabs/tab_commands.h"
 
 #include <QCollator>
@@ -38,9 +39,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// document_list.cpp 0.2.101
+// document_list.cpp 1.0.133
 
 // --- Version history ----------------------------------------------------
+// v1.0.133: Uses the Chrono C++ library
 // v0.2.101: A tab color that the theme has switched off
 // v0.2.84: Initial release
 

@@ -21,12 +21,13 @@
 #include "settings_pages/multi_instance_page.h"
 #include "settings_pages/tabs_page.h"
 #include "settings_pages/toolbar_and_menus_page.h"
-#include "shared/sections_window/c_settings_window.h"
+#include "chrono/sections_window/c_settings_window.h"
 
 // --- Version ------------------------------------------------------------
-// window_pages.cpp 0.3.128
+// window_pages.cpp 1.0.133
 
 // --- Version history ----------------------------------------------------
+// v1.0.133: Uses the Chrono C++ library
 // v0.3.128: Multi-instance, after Tabs
 // v0.2.98: Toolbar and menus comes first
 // v0.1.54: Initial release

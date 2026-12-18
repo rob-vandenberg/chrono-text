@@ -18,7 +18,8 @@
 #include "menu_bar_keys.h"
 
 #include "keyboard_commands.h"
-#include "settings/scaled_style.h"
+#include "chrono/look/scaled_style.h"
+#include "chrono_library.h"
 
 #include <QApplication>
 #include <QFocusEvent>
@@ -29,9 +30,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// menu_bar_keys.cpp 0.0.37
+// menu_bar_keys.cpp 1.0.133
 
 // --- Version history ----------------------------------------------------
+// v1.0.133: Uses the Chrono C++ library
 // v0.0.37: Initial release
 
 namespace chrono_text {

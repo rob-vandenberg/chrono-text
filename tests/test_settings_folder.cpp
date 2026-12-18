@@ -21,11 +21,12 @@
 #include "main_window.h"
 #include "preferences.h"
 #include "settings/appearance.h"
-#include "settings/program_scale.h"
+#include "chrono/look/program_scale.h"
+#include "chrono_library.h"
 #include "settings/settings_folder.h"
-#include "settings/theme.h"
+#include "chrono/look/theme.h"
 #include "settings_pages/startup_page.h"
-#include "shared/sections_window/c_settings_window.h"
+#include "chrono/sections_window/c_settings_window.h"
 
 #include <QCheckBox>
 #include <QDir>
@@ -42,9 +43,10 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// test_settings_folder.cpp 0.2.93
+// test_settings_folder.cpp 1.0.133
 
 // --- Version history ----------------------------------------------------
+// v1.0.133: Uses the Chrono C++ library
 // v0.2.93: Initial release
 
 using namespace chrono_text;

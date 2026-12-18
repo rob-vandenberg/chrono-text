@@ -25,7 +25,7 @@
 #include "preferences.h"
 #include "settings/appearance.h"
 #include "settings_pages/opening_page.h"
-#include "shared/sections_window/c_settings_window.h"
+#include "chrono/sections_window/c_settings_window.h"
 
 #include <QAbstractItemModel>
 #include <QCheckBox>
@@ -44,9 +44,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_save_dialog.cpp 0.2.74
+// test_save_dialog.cpp 1.0.133
 
 // --- Version history ----------------------------------------------------
+// v1.0.133: Uses the Chrono C++ library
 // v0.2.74: The last type is Zig, since that language was added
 // v0.1.57: Initial release
 

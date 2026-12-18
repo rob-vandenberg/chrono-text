@@ -17,16 +17,17 @@
 
 #pragma once
 
-#include "shared/localization/c_localization.h"
+#include "chrono/localization/c_localization.h"
 
 #include <QString>
 
 class ScintillaEditBase;
 
 // --- Version ------------------------------------------------------------
-// text_summary.h 0.2.81
+// text_summary.h 1.0.133
 
 // --- Version history ----------------------------------------------------
+// v1.0.133: Uses the Chrono C++ library
 // v0.2.81: Initial release
 
 namespace chrono_text {

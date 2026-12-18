@@ -19,7 +19,8 @@
 #include "documents/document_tabs.h"
 
 #include "documents/document_tab_bar.h"
-#include "settings/program_scale.h"
+#include "chrono/look/program_scale.h"
+#include "chrono_library.h"
 #include "tabs/area_splitter.h"
 #include "tabs/tab_area.h"
 
@@ -33,9 +34,10 @@
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// document_tabs.cpp 0.3.127
+// document_tabs.cpp 1.0.133
 
 // --- Version history ----------------------------------------------------
+// v1.0.133: Uses the Chrono C++ library
 // v0.3.127: A tab dragged out of the window can go to another instance
 // v0.2.92: Where a file is dropped; a text larger than 2 GB
 // v0.2.83: Two areas of tabs; one area is TabArea

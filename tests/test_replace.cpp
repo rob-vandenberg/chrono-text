@@ -27,7 +27,8 @@
 #include "search/history_field.h"
 #include "search/text_replace.h"
 #include "settings/appearance.h"
-#include "settings/program_scale.h"
+#include "chrono/look/program_scale.h"
+#include "chrono_library.h"
 
 #include <ScintillaEditBase.h>
 #include <Scintilla.h>
@@ -46,9 +47,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_replace.cpp 0.2.77
+// test_replace.cpp 1.0.133
 
 // --- Version history ----------------------------------------------------
+// v1.0.133: Uses the Chrono C++ library
 // v0.2.77: A file without write permission can be changed here
 // v0.1.50: A selected match counts without Wrap around
 // v0.1.49: Initial release

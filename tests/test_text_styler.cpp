@@ -6,7 +6,8 @@
 #include "documents/lexer_setup.h"
 #include "documents/text_styler.h"
 #include "main_window.h"
-#include "settings/theme.h"
+#include "chrono/look/theme.h"
+#include "chrono_library.h"
 
 #include <ILexer.h>
 #include <Lexilla.h>
@@ -23,9 +24,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_text_styler.cpp 0.2.123
+// test_text_styler.cpp 1.0.133
 
 // --- Version history ----------------------------------------------------
+// v1.0.133: Uses the Chrono C++ library
 // v0.2.123: The new default themes, Chrono Light and Chrono Dark
 // v0.2.116: A missing font becomes the one given, at last Cascadia Mono
 // v0.2.98: A part without a color of its own has that of normal text
