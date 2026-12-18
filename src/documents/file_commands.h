@@ -35,9 +35,10 @@ class QWidget;
 #include <functional>
 
 // --- Version ------------------------------------------------------------
-// file_commands.h 0.2.92
+// file_commands.h 0.3.128
 
 // --- Version history ----------------------------------------------------
+// v0.3.128: A tab that came from another instance, and one that went there
 // v0.2.92: Backup, large files and dropped files
 // v0.2.90: Sessions
 // v0.2.89: Renamed and trashed files
@@ -141,6 +142,11 @@ public:
     void takeRenamed(Document *document, const QString &path);
     // Its file is in the trash: the tab goes, without a question.
     void removeTrashed(Document *document);
+    // A tab that came from another instance, not yet shown: in the place of its file's tab, which has no changes, or of the only tab when that
+    // is new, empty and unchanged; else after the others. A new tab keeps its number, or takes the next free one.
+    void showArrived(Document *document);
+    // Its text went to another instance: the tab goes, without a question.
+    void closeMoved(Document *document);
 
     // Before the program ends: asks about every unsaved document, closes nothing; false when cancelled.
     bool closeForExit();

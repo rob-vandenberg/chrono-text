@@ -27,7 +27,9 @@
 #include "settings/appearance.h"
 #include "settings/program_scale.h"
 #include "settings/theme.h"
-#include "settings_pages/toolbar_and_menus_page.h"
+#include "settings_pages/multi_instance_page.h"
+#include "settings_pages/search_page.h"
+#include "shared/sections_window/c_search_field.h"
 #include "shared/sections_window/c_settings_window.h"
 #include "sounds.h"
 #include "system_tray.h"
@@ -41,6 +43,7 @@
 #include <QButtonGroup>
 #include <QCheckBox>
 #include <QClipboard>
+#include <QListWidget>
 #include <QMenu>
 #include <QPushButton>
 #include <QSettings>
@@ -53,9 +56,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_system_tray.cpp 0.2.125
+// test_system_tray.cpp 0.3.128
 
 // --- Version history ----------------------------------------------------
+// v0.3.128: The system tray is on Window › Multi-instance, the sounds on Search
 // v0.2.125: Initial release
 
 using namespace chrono_text;
@@ -116,7 +120,8 @@ private slots:
 private:
     void startProgram(bool hasBackup = true);
     void endProgram();
-    ToolbarAndMenusPage *page();
+    MultiInstancePage *page();
+    SearchPage *soundsPage();
     void choose(TrayUse use);
     SystemTray *tray() const { return m_window->systemTray(); }
     DocumentTabs *tabs() const { return m_window->documentTabs(); }
@@ -175,10 +180,16 @@ void TestSystemTray::endProgram()
     setProgramScale(100);
 }
 
-ToolbarAndMenusPage *TestSystemTray::page()
+MultiInstancePage *TestSystemTray::page()
 {
     m_preferences->open();
-    return m_preferences->window()->findChild<ToolbarAndMenusPage *>();
+    return m_preferences->window()->findChild<MultiInstancePage *>();
+}
+
+SearchPage *TestSystemTray::soundsPage()
+{
+    m_preferences->open();
+    return m_preferences->window()->findChild<SearchPage *>();
 }
 
 void TestSystemTray::choose(TrayUse use)
@@ -196,9 +207,20 @@ void TestSystemTray::theChoicesAndTheirDefault()
     QCOMPARE(page()->trayChoice()->checkedId(), 0);
     QVERIFY(page()->trayChoice()->button(0)->isVisibleTo(page()));
     QVERIFY(page()->trayChoice()->button(0)->isEnabledTo(page()));
-    QCOMPARE(page()->muteBox()->text(), QString("Mute all sounds"));
-    QVERIFY(!page()->muteBox()->isChecked());
-    QVERIFY(page()->muteBox()->isEnabledTo(page()));
+    // The Settings search finds the tray on its page.
+    page();
+    CSettingsWindow *window = m_preferences->window();
+    for (const char *words : {"System tray", "Minimize to the tray"}) {
+        window->searchField()->setText(words);
+        QStringList rows;
+        for (int row = 0; row < window->sectionList()->count(); ++row)
+            rows << window->sectionList()->item(row)->text();
+        QCOMPARE(rows, QStringList({"Window", "Multi-instance"}));
+    }
+    window->searchField()->clear();
+    QCOMPARE(soundsPage()->muteBox()->text(), QString("Mute all sounds"));
+    QVERIFY(!soundsPage()->muteBox()->isChecked());
+    QVERIFY(soundsPage()->muteBox()->isEnabledTo(soundsPage()));
 }
 
 void TestSystemTray::withoutATrayTheGroupIsNotShownAndDoesNothing()
@@ -206,7 +228,7 @@ void TestSystemTray::withoutATrayTheGroupIsNotShownAndDoesNothing()
     hasTray = false;
     startProgram();
     QVERIFY(!page()->trayChoice()->button(0)->isVisibleTo(page()));
-    QVERIFY(page()->muteBox()->isVisibleTo(page()));
+    QVERIFY(soundsPage()->muteBox()->isVisibleTo(soundsPage()));
     SystemTray::writeUse(*m_settings, TrayUse::Both);
     startProgram();
     m_window->showMinimized();
@@ -393,14 +415,15 @@ void TestSystemTray::theOptionIsRead()
 void TestSystemTray::theChoicesAreKeptForTheNextStart()
 {
     page()->trayChoice()->button(static_cast<int>(TrayUse::Both))->click();
-    page()->muteBox()->setChecked(true);
+    soundsPage()->muteBox()->setChecked(true);
     m_preferences->window()->okButton()->click();
     startProgram();
     QCOMPARE(tray()->use(), TrayUse::Both);
     QVERIFY(sounds::isMuted());
     QCOMPARE(page()->trayChoice()->checkedId(), static_cast<int>(TrayUse::Both));
-    QVERIFY(page()->muteBox()->isChecked());
+    QVERIFY(soundsPage()->muteBox()->isChecked());
     QVERIFY(!page()->hasChanges());
+    QVERIFY(!soundsPage()->hasChanges());
 }
 
 void TestSystemTray::findingNothingBeeps()
@@ -429,14 +452,14 @@ void TestSystemTray::noChangeToGoToBeeps()
 
 void TestSystemTray::muteSilencesEveryBeep()
 {
-    page()->muteBox()->setChecked(true);  // at once, before OK
+    soundsPage()->muteBox()->setChecked(true);  // at once, before OK
     m_window->actionFor(Command::NextChange)->trigger();
     m_window->textArea()->send(SCI_INSERTTEXT, 0, reinterpret_cast<Scintilla::sptr_t>("dog"));
     m_window->actionFor(Command::Find)->trigger();
     m_window->finder()->window()->setText("cat");
     m_window->finder()->findNext();
     QCOMPARE(m_beeps, 0);
-    page()->muteBox()->setChecked(false);
+    soundsPage()->muteBox()->setChecked(false);
     m_window->actionFor(Command::NextChange)->trigger();
     QCOMPARE(m_beeps, 0);  // the text changed: there is a change to go to
     m_window->finder()->findNext();
@@ -446,8 +469,9 @@ void TestSystemTray::muteSilencesEveryBeep()
 void TestSystemTray::restoreDefaults()
 {
     page()->trayChoice()->button(static_cast<int>(TrayUse::Both))->click();
-    page()->muteBox()->setChecked(true);
+    soundsPage()->muteBox()->setChecked(true);
     page()->restoreDefaults();
+    soundsPage()->restoreDefaults();
     QCOMPARE(tray()->use(), TrayUse::Nothing);
     QVERIFY(!sounds::isMuted());
     QVERIFY(!page()->hasChanges());

@@ -9,9 +9,10 @@
 #include <optional>
 
 // --- Version ------------------------------------------------------------
-// application_setup.h 0.3.127
+// application_setup.h 0.3.128
 
 // --- Version history ----------------------------------------------------
+// v0.3.128: movedTabAsked: -movedTab=<list>
 // v0.3.127: positionAsked: -position=X,Y
 // v0.3.126: multiInstanceAsked: -multiInst
 // v0.2.125: trayAsked: -systemtray
@@ -39,6 +40,8 @@ bool trayAsked(const QStringList &arguments);
 
 // Where the window opens, from -position=X,Y: the place on the screen a tab was dragged to. None when it wasn't given.
 std::optional<QPoint> positionAsked(const QStringList &arguments);
+// -movedTab=<list>: a tab with unsaved changes, or a new one, that comes from another instance; empty when none.
+QString movedTabAsked(const QStringList &arguments);
 
 // Whether -multiInst was given: this start has a window of its own, whatever the settings say.
 bool multiInstanceAsked(const QStringList &arguments);

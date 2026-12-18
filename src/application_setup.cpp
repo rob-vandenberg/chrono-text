@@ -16,9 +16,10 @@
 #include <QTranslator>
 
 // --- Version ------------------------------------------------------------
-// application_setup.cpp 0.3.127
+// application_setup.cpp 0.3.128
 
 // --- Version history ----------------------------------------------------
+// v0.3.128: movedTabAsked: -movedTab=<list>
 // v0.3.127: positionAsked: -position=X,Y
 // v0.3.126: multiInstanceAsked: -multiInst
 // v0.2.125: trayAsked: -systemtray
@@ -152,6 +153,16 @@ std::optional<QPoint> positionAsked(const QStringList &arguments)
 bool multiInstanceAsked(const QStringList &arguments)
 {
     return arguments.mid(1).contains(QStringLiteral("-multiInst"));
+}
+
+QString movedTabAsked(const QStringList &arguments)
+{
+    const QString option = QStringLiteral("-movedTab=");
+    for (const QString &each : arguments.mid(1)) {
+        if (each.startsWith(option))
+            return each.mid(option.size());
+    }
+    return {};
 }
 
 QStringList filesAsked(const QStringList &arguments)

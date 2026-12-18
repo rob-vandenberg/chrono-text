@@ -18,14 +18,16 @@
 #include "settings_pages/window_pages.h"
 
 #include "main_window.h"
+#include "settings_pages/multi_instance_page.h"
 #include "settings_pages/tabs_page.h"
 #include "settings_pages/toolbar_and_menus_page.h"
 #include "shared/sections_window/c_settings_window.h"
 
 // --- Version ------------------------------------------------------------
-// window_pages.cpp 0.2.98
+// window_pages.cpp 0.3.128
 
 // --- Version history ----------------------------------------------------
+// v0.3.128: Multi-instance, after Tabs
 // v0.2.98: Toolbar and menus comes first
 // v0.1.54: Initial release
 
@@ -36,6 +38,7 @@ void addWindowPages(CSettingsWindow &window, MainWindow &mainWindow, QSettings &
     const int section = window.addSection(new SettingsPage(QT_TRANSLATE_NOOP("Settings", "Window")));
     window.addSection(new ToolbarAndMenusPage(mainWindow), section);
     window.addSection(new TabsPage(*mainWindow.documentTabs(), settings), section);
+    window.addSection(new MultiInstancePage(*mainWindow.fileCommands(), settings, mainWindow), section);
 }
 
 } // namespace chrono_text

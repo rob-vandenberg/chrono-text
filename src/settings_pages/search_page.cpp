@@ -18,6 +18,7 @@
 #include "settings_pages/search_page.h"
 
 #include "search/finder.h"
+#include "sounds.h"
 
 #include <QCheckBox>
 #include <QScrollArea>
@@ -29,9 +30,10 @@
 #include <QVBoxLayout>
 
 // --- Version ------------------------------------------------------------
-// search_page.cpp 0.2.98
+// search_page.cpp 0.3.128
 
 // --- Version history ----------------------------------------------------
+// v0.3.128: Sounds: Mute all sounds
 // v0.2.98: The field for the address takes the room in its row
 // v0.2.76: Comments, inserting, clipboard, On Selection, Paste Special and Read-Only
 // v0.2.73: Find in Files and how much it remembers
@@ -47,6 +49,7 @@ SearchPage::SearchPage(Finder &finder, QSettings &settings)
     , m_finder(finder)
     , m_settings(settings)
     , m_saved(finder.settings())
+    , m_savedMuted(sounds::isMuted())
 {
     const char *characters = QT_TRANSLATE_NOOP("Settings", "characters");
     QVBoxLayout *find = group(QT_TRANSLATE_NOOP("Settings", "Find"));
@@ -76,6 +79,9 @@ SearchPage::SearchPage(Finder &finder, QSettings &settings)
     m_engine = choice(internet, {"DuckDuckGo", "Google", "Yahoo!", "Stack Overflow", QT_TRANSLATE_NOOP("Settings", "Own address, with $(CURRENT_WORD) for the word")}, 1);
     m_address = wideField(internet, QT_TRANSLATE_NOOP("Settings", "Address:"), Place::Indented);
     m_address->setPlaceholderText(QStringLiteral("https://example.com/?q=$(CURRENT_WORD)"));
+    QVBoxLayout *sounds = group(QT_TRANSLATE_NOOP("Settings", "Sounds"));
+    m_muteBox = tick(sounds, QT_TRANSLATE_NOOP("Settings", "Mute all sounds"));
+    m_muteBox->setChecked(m_savedMuted);
 
     use(m_saved);
     for (QCheckBox *box : {m_selection, m_word, m_monospaced, m_matches, m_ask, m_stay, m_expressionsBack, m_oneResult, m_staysOpen, m_currentFolder, m_savedFiles})
@@ -84,6 +90,10 @@ SearchPage::SearchPage(Finder &finder, QSettings &settings)
         connect(box, &QSpinBox::valueChanged, this, &SearchPage::take);
     connect(m_engine, &QButtonGroup::idToggled, this, &SearchPage::take);
     connect(m_address, &QLineEdit::textChanged, this, &SearchPage::take);
+    connect(m_muteBox, &QCheckBox::toggled, this, [this](bool isMuted) {
+        sounds::setMuted(isMuted);
+        emit changed();
+    });
 }
 
 void SearchPage::goToSearchEngine()
@@ -99,7 +109,7 @@ void SearchPage::goToSearchEngine()
 
 bool SearchPage::hasChanges() const
 {
-    return m_finder.settings() != m_saved;
+    return m_finder.settings() != m_saved || sounds::isMuted() != m_savedMuted;
 }
 
 void SearchPage::save()
@@ -107,26 +117,38 @@ void SearchPage::save()
     m_saved = m_finder.settings();
     keepFindSettings(m_settings, m_saved);
     m_finder.keepSettings();
+    m_savedMuted = sounds::isMuted();
+    sounds::writeMuted(m_settings, m_savedMuted);
 }
 
 void SearchPage::revert()
 {
     use(m_saved);
+    showMuted(m_savedMuted);
 }
 
 void SearchPage::write(QSettings &settings) const
 {
     keepFindSettings(settings, m_finder.settings());
+    sounds::writeMuted(settings, sounds::isMuted());
 }
 
 void SearchPage::load(const QSettings &settings)
 {
     use(keptFindSettings(&settings));
+    showMuted(sounds::isKeptMuted(settings));
 }
 
 void SearchPage::restoreDefaults()
 {
     use({});
+    showMuted(false);
+}
+
+void SearchPage::showMuted(bool isMuted)
+{
+    m_muteBox->setChecked(isMuted);
+    sounds::setMuted(isMuted);
 }
 
 void SearchPage::use(const FindSettings &find)

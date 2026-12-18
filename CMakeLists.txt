@@ -1,10 +1,11 @@
 cmake_minimum_required(VERSION 3.16)
-project(chrono-text VERSION 0.3.127 LANGUAGES CXX)
+project(chrono-text VERSION 0.3.128 LANGUAGES CXX)
 
 # --- Version ------------------------------------------------------------
-# CMakeLists.txt 0.3.127
+# CMakeLists.txt 0.3.128
 
 # --- Version history ----------------------------------------------------
+# v0.3.128: Settings › Window › Multi-instance; unsaved tabs between instances
 # v0.3.127: Tabs between instances; test_tabs_between_instances
 # v0.3.126: More than one instance; test_more_instances
 # v0.2.125: The system tray and the sounds; test_system_tray
@@ -466,6 +467,7 @@ add_library(chrono_text_core STATIC
     src/import_export/shortcuts_file.cpp
     src/settings_pages/tabs_page.cpp
     src/settings_pages/toolbar_and_menus_page.cpp
+    src/settings_pages/multi_instance_page.cpp
     src/settings_pages/window_pages.cpp
     src/settings_pages/files_page.cpp
     src/settings_pages/language_fields.cpp

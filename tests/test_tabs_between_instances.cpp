@@ -35,6 +35,7 @@
 #include <QApplication>
 #include <QDrag>
 #include <QDropEvent>
+#include <QDir>
 #include <QFile>
 #include <QMenu>
 #include <QMimeData>
@@ -44,13 +45,15 @@
 #include <QTemporaryDir>
 #include <QtTest>
 
+#include <cstring>
 #include <deque>
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_tabs_between_instances.cpp 0.3.127
+// test_tabs_between_instances.cpp 0.3.128
 
 // --- Version history ----------------------------------------------------
+// v0.3.128: Unsaved and new tabs go too
 // v0.3.127: Initial release
 
 
@@ -69,7 +72,7 @@ private slots:
     void cleanup();
 
     void bothCommandsAreInTheViewMenuAndTheTabMenu();
-    void theyAreGreyForANewOrChangedFile();
+    void theyAreUsableForANewOrChangedFileToo();
     void openInNewInstanceKeepsTheTab();
     void moveToNewInstanceTakesTheTabAway();
     void movingTheLastTabClosesTheWindow();
@@ -78,16 +81,35 @@ private slots:
     void withCtrlTheDraggedTabStaysToo();
     void aTabTakenByAnotherWindowLeavesOrStays();
     void anEscapedDragChangesNothing();
-    void onlyASavedTabUnchangedIsDraggedOut();
+    void aNewTabIsDraggedOutToo();
     void aTabFromAnotherInstanceOpensHere();
     void thePlaceOfTheNewWindowIsAnOption();
     void theNewWindowOpensWhereTheTabWasLetGo();
+    void anUnsavedTabGoesToANewInstanceWithItsText();
+    void aNewTabTakesTheNextFreeNumberThere();
+    void withCtrlBothWindowsHoldTheUnsavedText();
+    void anUnsavedTabDroppedOnAnotherWindowMovesThere();
+    void itTakesThePlaceOfItsFileUnchangedThere();
+    void itIsRefusedWhereItsFileHasChangesOfItsOwn();
+    void aMoveThatFailsKeepsTheTabAndItsText();
+    void theOtherWindowReadsTheTabAfterTheDragHasReturned();
+    void aCopyThatCantBeReadIsRefusedFromTheStart();
 
 private:
     std::unique_ptr<MainWindow> startWindow();
     QString path(const QString &name) const { return m_folder->filePath(name); }
     Document *open(MainWindow &window, const QString &name);
     QStringList names(const MainWindow &window) const;
+    QString copies() const { return path(QStringLiteral("home/.local/share/chrono-text/backup")); }
+    // The lists of tabs on their way to another instance.
+    QStringList moving() const { return QDir(copies() + QStringLiteral("/moving")).entryList(QDir::Files); }
+    static void type(MainWindow &window, Document *document, const char *text);
+    static QByteArray textOf(MainWindow &window, Document *document);
+    // The list of the last new instance that was started.
+    QString movedList() const;
+    // The window's drag is let go on `target`, which gets the drop as Qt would bring it.
+    // The test platform proposes Copy whenever the drag offers it: a move offers only Move here, where a real drag offers both.
+    void dropOn(MainWindow &window, MainWindow &target, Qt::DropActions possible = Qt::MoveAction);
     // The window's drag ends as `end` says, without a drag.
     void dragEndsWith(MainWindow &window, const InstanceTabs::DragEnd &end);
 
@@ -133,6 +155,7 @@ void TestTabsBetweenInstances::cleanup()
 std::unique_ptr<MainWindow> TestTabsBetweenInstances::startWindow()
 {
     auto window = std::make_unique<MainWindow>(m_settings.get(), QString());
+    window->showBackupFolder(copies());  // a later window: it keeps no tabs, but has the folder of the copies
     window->fileCommands()->setAsker([this](QWidget *, const Question &question) {
         m_asked.push_back(question);
         if (m_answers.empty()) {
@@ -179,9 +202,8 @@ void TestTabsBetweenInstances::dragEndsWith(MainWindow &window, const InstanceTa
 {
     window.instanceTabs()->setDragger([this, end](QDrag *drag) {
         ++m_drags;
-        // What the drag carries: the full path of the file.
-        const QByteArray carried = drag->mimeData()->data(InstanceTabs::mimeType());
-        if (carried.isEmpty())
+        // What the drag carries: the full path of the file, or the list of its copy.
+        if (drag->mimeData()->data(InstanceTabs::mimeType()).isEmpty() && drag->mimeData()->data(InstanceTabs::movedMimeType()).isEmpty())
             qWarning() << "the drag carries no file";
         return end;
     });
@@ -231,30 +253,20 @@ void TestTabsBetweenInstances::bothCommandsAreInTheViewMenuAndTheTabMenu()
     menu->close();
 }
 
-void TestTabsBetweenInstances::theyAreGreyForANewOrChangedFile()
+void TestTabsBetweenInstances::theyAreUsableForANewOrChangedFileToo()
 {
     const std::unique_ptr<MainWindow> window = startWindow();
     QAction *move = window->actionFor(Command::MoveToNewInstance);
     QAction *openThere = window->actionFor(Command::OpenInNewInstance);
     // A new file, never saved.
     QVERIFY(window->documentTabs()->current()->isNew());
-    QVERIFY(!move->isEnabled());
-    QVERIFY(!openThere->isEnabled());
-    Document *document = open(*window, QStringLiteral("a.txt"));
     QVERIFY(move->isEnabled());
     QVERIFY(openThere->isEnabled());
-    // Changed: grey, and the command does nothing.
-    window->documentTabs()->textAreaOf(document, window->documentTabs()->areaInUse())->send(SCI_APPENDTEXT, 1, reinterpret_cast<sptr_t>("x"));
+    Document *document = open(*window, QStringLiteral("a.txt"));
+    type(*window, document, "x");
     QVERIFY(document->isUnsaved());
-    QVERIFY(!move->isEnabled());
-    QVERIFY(!openThere->isEnabled());
-    window->actionFor(Command::MoveToNewInstance)->trigger();
-    QVERIFY(m_started.empty());
-    QCOMPARE(window->documentTabs()->current(), document);
-    // Saved again: usable.
-    window->actionFor(Command::Save)->trigger();
-    QVERIFY(!document->isUnsaved());
     QVERIFY(move->isEnabled());
+    QVERIFY(openThere->isEnabled());
 }
 
 void TestTabsBetweenInstances::openInNewInstanceKeepsTheTab()
@@ -365,7 +377,7 @@ void TestTabsBetweenInstances::anEscapedDragChangesNothing()
     QCOMPARE(names(*window), (QStringList{QStringLiteral("a.txt"), QStringLiteral("b.txt")}));
 }
 
-void TestTabsBetweenInstances::onlyASavedTabUnchangedIsDraggedOut()
+void TestTabsBetweenInstances::aNewTabIsDraggedOutToo()
 {
     const std::unique_ptr<MainWindow> window = startWindow();
     Document *saved = open(*window, QStringLiteral("a.txt"));
@@ -390,13 +402,14 @@ void TestTabsBetweenInstances::onlyASavedTabUnchangedIsDraggedOut()
         QApplication::sendEvent(bar, &release);
         QCoreApplication::processEvents();
     };
-    // The new file, never saved: no drag to another instance.
+    // The new file, never saved, goes as a drag too.
     dragOut(1);
-    QCOMPARE(m_drags, 0);
+    QCOMPARE(m_drags, 1);
+    QVERIFY(moving().isEmpty());  // the drag was cancelled: its copy is gone
     // The saved file goes as a drag that carries its path.
     QCOMPARE(window->documentTabs()->documents().front(), saved);
     dragOut(0);
-    QCOMPARE(m_drags, 1);
+    QCOMPARE(m_drags, 2);
 }
 
 void TestTabsBetweenInstances::aTabFromAnotherInstanceOpensHere()
@@ -428,6 +441,9 @@ void TestTabsBetweenInstances::thePlaceOfTheNewWindowIsAnOption()
 {
     QCOMPARE(positionAsked({QStringLiteral("chrono-text"), QStringLiteral("-multiInst"), QStringLiteral("-position=120,-40"), QStringLiteral("a.txt")}), std::optional<QPoint>(QPoint(120, -40)));
     QCOMPARE(positionAsked({QStringLiteral("chrono-text"), QStringLiteral("a.txt")}), std::nullopt);
+    QCOMPARE(movedTabAsked({QStringLiteral("chrono-text"), QStringLiteral("-multiInst"), QStringLiteral("-movedTab=/copies/moving/x.json")}), QStringLiteral("/copies/moving/x.json"));
+    QCOMPARE(movedTabAsked({QStringLiteral("chrono-text"), QStringLiteral("a.txt")}), QString());
+    QCOMPARE(filesAsked({QStringLiteral("chrono-text"), QStringLiteral("-movedTab=/copies/moving/x.json")}), QStringList());
     QCOMPARE(positionAsked({QStringLiteral("chrono-text"), QStringLiteral("-position=12")}), std::nullopt);
     QCOMPARE(positionAsked({QStringLiteral("chrono-text"), QStringLiteral("-position=a,b")}), std::nullopt);
 }
@@ -447,6 +463,242 @@ void TestTabsBetweenInstances::theNewWindowOpensWhereTheTabWasLetGo()
     placeNearEdge.setPlace(QPoint(1900, 1070));
     nearEdge.show();
     QVERIFY2(nearEdge.screen()->availableGeometry().contains(nearEdge.frameGeometry()), qPrintable(QStringLiteral("%1,%2 %3x%4").arg(nearEdge.frameGeometry().x()).arg(nearEdge.frameGeometry().y()).arg(nearEdge.frameGeometry().width()).arg(nearEdge.frameGeometry().height())));
+}
+
+void TestTabsBetweenInstances::type(MainWindow &window, Document *document, const char *text)
+{
+    window.documentTabs()->textAreaOf(document, window.documentTabs()->areaInUse())->send(SCI_APPENDTEXT, std::strlen(text), reinterpret_cast<sptr_t>(text));
+}
+
+QByteArray TestTabsBetweenInstances::textOf(MainWindow &window, Document *document)
+{
+    ScintillaEditBase *area = window.documentTabs()->textAreaOf(document, window.documentTabs()->areaInUse());
+    const auto length = area->send(SCI_GETLENGTH);
+    QByteArray text(static_cast<qsizetype>(length) + 1, '\0');
+    area->send(SCI_GETTEXT, length + 1, reinterpret_cast<sptr_t>(text.data()));
+    text.chop(1);
+    return text;
+}
+
+QString TestTabsBetweenInstances::movedList() const
+{
+    if (m_started.empty())
+        return {};
+    for (const QString &each : m_started.back()) {
+        if (each.startsWith(InstanceTabs::movedOption()))
+            return each.mid(InstanceTabs::movedOption().size());
+    }
+    return {};
+}
+
+void TestTabsBetweenInstances::dropOn(MainWindow &window, MainWindow &target, Qt::DropActions possible)
+{
+    window.instanceTabs()->setDragger([this, &target, possible](QDrag *drag) {
+        ++m_drags;
+        QWidget *area = target.documentTabs()->current()->textArea();
+        // As a drag brings it: first it enters the window.
+        QDragEnterEvent enter(QPoint(50, 50), possible, drag->mimeData(), Qt::LeftButton, Qt::NoModifier);
+        QApplication::sendEvent(area, &enter);
+        QDropEvent drop(QPointF(50, 50), possible, drag->mimeData(), Qt::LeftButton, Qt::NoModifier);
+        QApplication::sendEvent(area, &drop);
+        return InstanceTabs::DragEnd{.action = drop.isAccepted() ? drop.dropAction() : Qt::IgnoreAction, .isCancelled = false,
+                                     .isCtrlHeld = false, .place = {1500, 700}};
+    });
+}
+
+void TestTabsBetweenInstances::theOtherWindowReadsTheTabAfterTheDragHasReturned()
+{
+    // As on X11: the drag returns in the window it left before the other window has the drop.
+    const std::unique_ptr<MainWindow> window = startWindow();
+    open(*window, QStringLiteral("a.txt"));
+    Document *document = open(*window, QStringLiteral("b.txt"));
+    type(*window, document, "!");
+    const std::unique_ptr<MainWindow> there = startWindow();
+    open(*there, QStringLiteral("c.txt"));
+    QPointer<QDrag> left;
+    window->instanceTabs()->setDragger([&left](QDrag *drag) {
+        left = drag;
+        return InstanceTabs::DragEnd{.action = Qt::MoveAction, .isCancelled = false, .isCtrlHeld = false, .place = {1500, 700}};
+    });
+    emit window->documentTabs()->draggedOut(document, 0);
+    QTRY_COMPARE(names(*window), QStringList{QStringLiteral("a.txt")});
+    QCoreApplication::processEvents();
+    QVERIFY(left != nullptr);  // its data is still there for the other window
+    QCOMPARE(moving().size(), 2);
+    QWidget *area = there->documentTabs()->current()->textArea();
+    QDragEnterEvent enter(QPoint(50, 50), Qt::MoveAction, left->mimeData(), Qt::LeftButton, Qt::NoModifier);
+    QApplication::sendEvent(area, &enter);
+    QDropEvent drop(QPointF(50, 50), Qt::MoveAction, left->mimeData(), Qt::LeftButton, Qt::NoModifier);
+    QApplication::sendEvent(area, &drop);
+    QVERIFY(drop.isAccepted());
+    QTRY_COMPARE(names(*there), (QStringList{QStringLiteral("c.txt"), QStringLiteral("b.txt")}));
+    QCOMPARE(textOf(*there, there->documentTabs()->current()), QByteArray("text of b.txt!"));
+    QVERIFY(moving().isEmpty());  // the window that took it removed the copy
+    delete left;
+}
+
+void TestTabsBetweenInstances::aCopyThatCantBeReadIsRefusedFromTheStart()
+{
+    const std::unique_ptr<MainWindow> window = startWindow();
+    open(*window, QStringLiteral("c.txt"));
+    QMimeData data;
+    data.setData(InstanceTabs::movedMimeType(), (copies() + QStringLiteral("/moving/gone.json")).toUtf8());
+    QDragEnterEvent enter(QPoint(50, 50), Qt::MoveAction, &data, Qt::LeftButton, Qt::NoModifier);
+    QApplication::sendEvent(window->documentTabs()->current()->textArea(), &enter);
+    QVERIFY(!enter.isAccepted());
+    QCOMPARE(names(*window), QStringList{QStringLiteral("c.txt")});
+}
+
+void TestTabsBetweenInstances::anUnsavedTabGoesToANewInstanceWithItsText()
+{
+    const std::unique_ptr<MainWindow> window = startWindow();
+    open(*window, QStringLiteral("a.txt"));
+    Document *document = open(*window, QStringLiteral("b.txt"));
+    type(*window, document, "\nmore");
+    document->setLanguage(QStringLiteral("python"), true);
+    document->setLineEnding(SC_EOL_CRLF);
+    window->documentTabs()->textAreaOf(document, 0)->send(SCI_GOTOPOS, 4);
+    const QString encoding = document->encoding();
+    window->actionFor(Command::MoveToNewInstance)->trigger();
+    // The new instance gets the list of the copy, not the file: the file has only what was saved.
+    QCOMPARE(m_started.size(), std::size_t(1));
+    QVERIFY(!m_started.back().contains(path("b.txt")));
+    const QString list = movedList();
+    QVERIFY(!list.isEmpty());
+    QCOMPARE(moving().size(), 2);  // the list and the copy of the text
+    QCOMPARE(names(*window), QStringList{QStringLiteral("a.txt")});
+    QVERIFY(m_asked.empty());  // it left without a question
+    // The new instance: its only tab, new and empty, gives way.
+    const std::unique_ptr<MainWindow> there = startWindow();
+    there->instanceTabs()->takeMoved(list);
+    QCOMPARE(names(*there), QStringList{QStringLiteral("b.txt")});
+    Document *arrived = there->documentTabs()->current();
+    QCOMPARE(arrived->path(), path("b.txt"));
+    QVERIFY(arrived->isUnsaved());
+    QCOMPARE(textOf(*there, arrived), QByteArray("text of b.txt\nmore"));
+    QCOMPARE(arrived->language(), QStringLiteral("python"));
+    QVERIFY(arrived->isLanguageChosen());
+    QCOMPARE(arrived->lineEnding(), SC_EOL_CRLF);
+    QCOMPARE(arrived->encoding(), encoding);
+    QTRY_COMPARE(there->documentTabs()->textAreaOf(arrived, 0)->send(SCI_GETCURRENTPOS), 4);
+    QVERIFY(moving().isEmpty());  // taken: the copy is gone
+}
+
+void TestTabsBetweenInstances::aNewTabTakesTheNextFreeNumberThere()
+{
+    const std::unique_ptr<MainWindow> window = startWindow();
+    type(*window, window->documentTabs()->current(), "hello");
+    window->actionFor(Command::MoveToNewInstance)->trigger();
+    const QString first = movedList();
+    // The last tab left: the window closes, as for a saved tab.
+    QTRY_VERIFY(!window->isVisible());
+    const std::unique_ptr<MainWindow> there = startWindow();
+    type(*there, there->documentTabs()->current(), "own text");
+    there->instanceTabs()->takeMoved(first);
+    QCOMPARE(names(*there), (QStringList{QStringLiteral("new 1"), QStringLiteral("new 2")}));
+    QCOMPARE(textOf(*there, there->documentTabs()->current()), QByteArray("hello"));
+    QVERIFY(there->documentTabs()->current()->isUnsaved());
+}
+
+void TestTabsBetweenInstances::withCtrlBothWindowsHoldTheUnsavedText()
+{
+    const std::unique_ptr<MainWindow> window = startWindow();
+    open(*window, QStringLiteral("a.txt"));
+    Document *document = open(*window, QStringLiteral("b.txt"));
+    type(*window, document, "!");
+    dragEndsWith(*window, {.action = Qt::IgnoreAction, .isCancelled = false, .isCtrlHeld = true, .place = {1500, 700}});
+    emit window->documentTabs()->draggedOut(document, 0);
+    QCoreApplication::processEvents();
+    QCOMPARE(names(*window), (QStringList{QStringLiteral("a.txt"), QStringLiteral("b.txt")}));
+    QVERIFY(document->isUnsaved());
+    const std::unique_ptr<MainWindow> there = startWindow();
+    there->instanceTabs()->takeMoved(movedList());
+    QVERIFY(there->documentTabs()->current()->isUnsaved());
+    QCOMPARE(textOf(*there, there->documentTabs()->current()), QByteArray("text of b.txt!"));
+    // Each window asks about it on its own close.
+    m_answers = {Answer::No};
+    QVERIFY(there->fileCommands()->closeAll());
+    QCOMPARE(m_asked.size(), std::size_t(1));
+    QVERIFY(document->isUnsaved());
+}
+
+void TestTabsBetweenInstances::anUnsavedTabDroppedOnAnotherWindowMovesThere()
+{
+    const std::unique_ptr<MainWindow> window = startWindow();
+    open(*window, QStringLiteral("a.txt"));
+    Document *document = open(*window, QStringLiteral("b.txt"));
+    type(*window, document, "!");
+    const std::unique_ptr<MainWindow> there = startWindow();
+    open(*there, QStringLiteral("c.txt"));
+    dropOn(*window, *there);
+    emit window->documentTabs()->draggedOut(document, 0);
+    QTRY_COMPARE(names(*there), (QStringList{QStringLiteral("c.txt"), QStringLiteral("b.txt")}));
+    QTRY_COMPARE(names(*window), QStringList{QStringLiteral("a.txt")});
+    QVERIFY(there->documentTabs()->current()->isUnsaved());
+    QCOMPARE(textOf(*there, there->documentTabs()->current()), QByteArray("text of b.txt!"));
+    QVERIFY(m_started.empty());
+    QVERIFY(m_asked.empty());
+    QTRY_VERIFY(moving().isEmpty());
+}
+
+void TestTabsBetweenInstances::itTakesThePlaceOfItsFileUnchangedThere()
+{
+    const std::unique_ptr<MainWindow> window = startWindow();
+    open(*window, QStringLiteral("a.txt"));
+    Document *document = open(*window, QStringLiteral("b.txt"));
+    type(*window, document, "!");
+    const std::unique_ptr<MainWindow> there = startWindow();
+    there->fileCommands()->openPaths({path("b.txt")});
+    open(*there, QStringLiteral("c.txt"));
+    dropOn(*window, *there);
+    emit window->documentTabs()->draggedOut(document, 0);
+    QTRY_COMPARE(names(*window), QStringList{QStringLiteral("a.txt")});
+    QCOMPARE(names(*there), (QStringList{QStringLiteral("b.txt"), QStringLiteral("c.txt")}));
+    Document *arrived = there->documentTabs()->documents().front();
+    QVERIFY(arrived->isUnsaved());
+    QCOMPARE(there->documentTabs()->current(), arrived);
+    QCOMPARE(textOf(*there, arrived), QByteArray("text of b.txt!"));
+}
+
+void TestTabsBetweenInstances::itIsRefusedWhereItsFileHasChangesOfItsOwn()
+{
+    const std::unique_ptr<MainWindow> window = startWindow();
+    open(*window, QStringLiteral("a.txt"));
+    Document *document = open(*window, QStringLiteral("b.txt"));
+    type(*window, document, "!");
+    const std::unique_ptr<MainWindow> there = startWindow();
+    there->fileCommands()->openPaths({path("b.txt")});
+    Document *own = there->documentTabs()->current();
+    type(*there, own, "?");
+    m_answers = {Answer::Ok};
+    dropOn(*window, *there, Qt::MoveAction | Qt::CopyAction);
+    emit window->documentTabs()->draggedOut(document, 0);
+    QTRY_COMPARE(m_asked.size(), std::size_t(1));
+    QCOMPARE(m_asked.front().text, QStringLiteral("b.txt is open here with changes of its own."));
+    QCOMPARE(m_asked.front().kind, Question::Kind::Warning);
+    // The tab stays in its own window, with its text; nothing starts.
+    QCOMPARE(names(*window), (QStringList{QStringLiteral("a.txt"), QStringLiteral("b.txt")}));
+    QVERIFY(document->isUnsaved());
+    QCOMPARE(textOf(*there, own), QByteArray("text of b.txt?"));
+    QVERIFY(m_started.empty());
+    QTRY_VERIFY(moving().isEmpty());
+}
+
+void TestTabsBetweenInstances::aMoveThatFailsKeepsTheTabAndItsText()
+{
+    const std::unique_ptr<MainWindow> window = startWindow();
+    open(*window, QStringLiteral("a.txt"));
+    Document *document = open(*window, QStringLiteral("b.txt"));
+    type(*window, document, "!");
+    m_canStart = false;
+    m_answers = {Answer::Ok};
+    window->actionFor(Command::MoveToNewInstance)->trigger();
+    QCOMPARE(m_asked.size(), std::size_t(1));
+    QCOMPARE(m_asked.front().text, QStringLiteral("A new instance of Chrono Text can't be started."));
+    QCOMPARE(names(*window), (QStringList{QStringLiteral("a.txt"), QStringLiteral("b.txt")}));
+    QVERIFY(document->isUnsaved());
+    QCOMPARE(textOf(*window, document), QByteArray("text of b.txt!"));
+    QVERIFY(moving().isEmpty());
 }
 
 QTEST_MAIN(TestTabsBetweenInstances)

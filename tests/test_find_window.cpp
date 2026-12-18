@@ -55,9 +55,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_find_window.cpp 0.2.117
+// test_find_window.cpp 0.3.128
 
 // --- Version history ----------------------------------------------------
+// v0.3.128: The Search page is section 23, after Multi-instance
 // v0.2.117: Localization stands between Search and Languages
 // v0.2.76: Search on Internet works
 // v0.2.73: Find in Files
@@ -129,7 +130,7 @@ private:
     }
     void press(const QString &text) const { button<QPushButton>(text)->click(); }
     void tick(const QString &text, bool isOn) const { button<QCheckBox>(text)->setChecked(isOn); }
-    SearchPage *page() const { return qobject_cast<SearchPage *>(m_preferences->window()->section(22)); }
+    SearchPage *page() const { return qobject_cast<SearchPage *>(m_preferences->window()->section(23)); }
 
     std::unique_ptr<QTemporaryDir> m_folder;
     std::unique_ptr<QSettings> m_settings;

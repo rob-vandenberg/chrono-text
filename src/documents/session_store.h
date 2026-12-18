@@ -33,9 +33,10 @@
 #include <set>
 
 // --- Version ------------------------------------------------------------
-// session_store.h 0.2.92
+// session_store.h 0.3.128
 
 // --- Version history ----------------------------------------------------
+// v0.3.128: A tab with unsaved changes goes to another instance through a copy
 // v0.2.92: Large files
 // v0.2.90: Restore Previous Session
 // v0.2.83: The second area of tabs
@@ -87,11 +88,28 @@ public:
     // Writes the tabs when something changed since the last time.
     void storeIfChanged();
 
+    // A tab that goes to another instance with its unsaved text, or new: a list of its own with a copy of its text, in "moving" in the folder
+    // of the copies. `area`: that of its caret and scroll. The path of the list; empty when it can't be written.
+    static QString handOver(const DocumentTabs *tabs, Document *document, int area, const QString &folder);
+    struct HandedOver {
+        QJsonObject tab;
+        QByteArray text;
+    };
+    // Such a list with its text; none when it can't be read, or it isn't in "moving" of `folder`.
+    static std::optional<HandedOver> readHandedOver(const QString &list, const QString &folder);
+    // Its tab, not yet shown. `settings`: those in use, which a large text needs.
+    static Document *takeOver(DocumentTabs *tabs, const HandedOver &handed, const FileSettings &settings);
+    // Removes the list and its copy, once its tab is taken, or when it never goes.
+    static void forgetHandedOver(const QString &list, const QString &folder);
+
 private:
     void watch(Document *document);
     bool store(const QString &folder, bool isAnswered);
     // A tab of a list, with the text kept for it, or else its file. `isAtStart`: it has its own copy of the text, and a file that is gone shows empty.
     Document *make(const QJsonObject &tab, const std::optional<QByteArray> &keptText, const FileSettings &settings, bool isAtStart);
+    // The same in `tabs`; `unreachable` keeps what was kept of a tab whose file could not be read.
+    static Document *makeIn(DocumentTabs *tabs, std::map<Document *, QJsonObject> *unreachable, const QJsonObject &tab,
+                            const std::optional<QByteArray> &keptText, const FileSettings &settings, bool isAtStart);
     static std::optional<QByteArray> keptText(const QString &folder, const QJsonObject &tab);
     // Copies the list of the last time and its texts, before this start changes them.
     void copyAsPrevious(const QByteArray &listBytes, const QJsonObject &list) const;

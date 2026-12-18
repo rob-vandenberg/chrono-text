@@ -64,8 +64,8 @@ The detailed features are worked out with the owner in brainstorms, and added he
    maximized again when it was closed maximized. The first time it opens at 1000 x 700 at 100%, centred on the
    desktop. Its content is never smaller than 320 x 180 at 100%. Every window that remembers its place opens exactly
    there, however often it is closed and opened.
-4. By default only one Chrono Text runs per person: a second start brings the running window to the front and ends. Settings › Files ›
-   Startup › More than one instance and `-multiInst` can give a start a window of its own ("More than one instance" below).
+4. By default only one Chrono Text runs per person: a second start brings the running window to the front and ends. Settings › Window ›
+   Multi-instance › More than one instance and `-multiInst` can give a start a window of its own ("More than one instance" below).
 
 ### Languages
 
@@ -611,7 +611,8 @@ to 4), and the owner's decisions.
       How many texts "Find what" and "Replace with" remember, 0 to 30 (10). The same for Filters and Folder.
    2. Find in Files: start in the folder of the current file (off); search the saved file, not the open tab (off); one result per line (on); keep Find open after it (off).
    3. Search on Internet, which Edit › On Selection uses: DuckDuckGo, Google (the default), Yahoo!, Stack Overflow, or an own address with $(CURRENT_WORD) for the words; the address is grey without that choice.
-13. Window, between Editing and Files, with the sub-sections Toolbar and menus, and Tabs; Window itself has no page. The rules of
+   4. Sounds, last on the page: see "The system tray and the sounds".
+13. Window, between Editing and Files, with the sub-sections Toolbar and menus, Tabs, and Multi-instance; Window itself has no page. The rules of
    item 7 hold here too, and a change works at once, also on the open tabs.
    1. Tabs. The active tab: a colored bar on it (on); another color for the other tabs (on); off, all tabs look as the active one.
       Buttons: the close button (on), the pin button (on), Show buttons on inactive tabs (off). A button that is off takes no room.
@@ -622,7 +623,9 @@ to 4), and the owner's decisions.
    2. Toolbar and menus. Show the status bar (on), and under it the six boxes of its right click menu, always the same in both places: a
       box ticked in that menu is kept at once; one ticked here shows at once, is kept with Apply or OK, and Cancel takes it back. While the status bar is hidden they are
       grey, and a message brings it back for as long as the message shows, without moving the text. Only the file name in the title bar (off). Toolbar: see "The toolbar" below. Menu bar
-      and Side panels: see "The menu bar and the panels at the start". System tray and Sounds: see "The system tray and the sounds".
+      and Side panels: see "The menu bar and the panels at the start".
+   3. Multi-instance, after Tabs: the groups More than one instance (see "More than one instance") and System tray (see "The system tray
+      and the sounds"). They keep their saved settings, and the Settings search finds them on this page.
 14. Files, between Window and Search, with the sub-sections Startup, Opening and saving, New files, Backup, Recent files, Large files and File types; Files
    itself has no page. The rules of item 7 hold here too. Backup, Large files and Dropping a folder: see "Backup, large files and dropped files" below. File types and Keep the settings in another folder: see "File types and the folder of the settings" below.
    1. Startup. Reopen the files of last time (on); under it Restore unsaved changes too (on) and Also show files that can't be reached (off), both
@@ -1083,7 +1086,7 @@ to 4), and the owner's decisions.
 3. Side panels that open again at the next start, one tick each, all off: Clipboard History, Document List, Character Panel, Folder as Workspace, Document Map, Function List. With its tick, a panel that was open when the program was left opens again at its place and size, also loose, and also when the program was left in Full Screen or another mode; the one that was in front of others at its side is in front again. It never takes the keyboard. Without its tick it stays closed, and opens at its last place when asked for. Grey: Project Panels and Panels of plugins.
 4. The window with the text shows first, then the panels. Search Results never opens again by itself.
 
-### The system tray and the sounds (Settings › Window › Toolbar and menus)
+### The system tray and the sounds (Settings › Window › Multi-instance, and Settings › Search)
 
 1. System tray: Nothing (the default), Minimize to the tray, Close to the tray, or Both. Minimizing or closing the window, as chosen, hides it
    and shows Chrono Text's icon in the system tray. File › Exit, and closing the last tab where that leaves the program, always end the program.
@@ -1096,7 +1099,7 @@ to 4), and the owner's decisions.
 5. Started with `-systemtray`, Chrono Text starts with its window hidden and its icon in the system tray. The icon then stays when the window
    shows again, until Close Tray Icon or until the program ends.
 6. On a desktop without a system tray, the group System tray is not shown, `-systemtray` shows the window as usual, and the choice does nothing.
-7. Sounds: Mute all sounds (off). The program beeps (the desktop's beep) only when Find finds nothing, and when Go to Next or Previous Change
+7. Sounds, on Settings › Search: Mute all sounds (off). The program beeps (the desktop's beep) only when Find finds nothing, and when Go to Next or Previous Change
    finds no change. Muted, it never beeps. A change of the tick works at once.
 
 ### Keys in a panel
@@ -1290,7 +1293,7 @@ it. Commands are named by their Scintilla names.
    Down are not built, their keys do nothing.
 7. The user can change these keys (Settings › Keyboard Shortcuts...), except Esc; the table is the default.
 
-### More than one instance (Settings › Files › Startup)
+### More than one instance (Settings › Window › Multi-instance)
 
 1. The group "More than one instance" has three choices: One instance (the default), Always a new instance, and Open a session in a new
    instance (and save the session automatically on exit).
@@ -1313,13 +1316,20 @@ it. Commands are named by their Scintilla names.
 1. View › Move/Clone Current Document and the menu of a tab (Move Document) have Move to New Instance and Open in New Instance, after
    Clone to Other View. Both start a new window of Chrono Text with the file of the current tab, as `-multiInst` does, whatever the
    setting of More than one instance. Move takes the tab out of this window; Open keeps it here too.
-2. Both are grey for a file that was never saved or has unsaved changes, and when more than one tab is chosen.
+2. Both are grey when more than one tab is chosen.
 3. A tab dragged out of the window and let go where no window of Chrono Text is starts a new window with its file, and leaves this one.
    With Ctrl held when it is let go, it stays here too.
 4. Let go on another window of Chrono Text, the tab moves there; with Ctrl, it is in both. This works between separate programs, on X11 and
    on Wayland. Let go on its own window, or ended with Escape, nothing changes.
-5. A tab of a file that was never saved or has unsaved changes is not dragged out to another window: its drag stays within this window as
-   before.
+5. A tab with unsaved changes, and a new file that was never saved, go to another window too, by every way above. It arrives with its
+   text, its file name (or "new 1"), its changed mark, language, encoding, line endings, caret and scroll position; not with its undo
+   history. The unsaved text goes through the copies of unsaved changes (Settings › Files › Startup); when the move fails, the tab stays
+   where it was and nothing is lost.
+   1. A new file there takes the next free number, as a new tab does: "new 2" when "new 1" is open.
+   2. When its file is open there without changes, the arriving tab takes its place, with the changed mark.
+   3. When its file is open there with changes of its own, the drop is refused: the tab stays in its window, and the other window says
+      "notes.txt is open here with changes of its own."
+   4. With Ctrl both windows hold the unsaved text, and each asks about saving it when it closes.
 6. When a moved tab was the last one, the window closes.
 7. On X11 the new window opens where the tab was let go, whole on that screen; on Wayland the desktop places it.
 8. When the new window can't be started, one sentence says so and the tab stays.

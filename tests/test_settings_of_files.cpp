@@ -59,9 +59,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_settings_of_files.cpp 0.2.117
+// test_settings_of_files.cpp 0.3.128
 
 // --- Version history ----------------------------------------------------
+// v0.3.128: The pages under Files stand one further, after Multi-instance
 // v0.2.117: Localization stands between Search and Languages
 // v0.2.116: Recent files: the most works at once, Cancel takes it back
 // v0.2.93: The folder of the settings
@@ -235,7 +236,7 @@ void TestSettingsOfFiles::thePagesStandUnderFiles()
     m_preferences->open();
     const CSettingsWindow *window = m_preferences->window();
     QStringList titles;
-    for (int section = 14; section < 23; ++section)
+    for (int section = 15; section < 24; ++section)
         titles << window->section(section)->title();
     QCOMPARE(titles, QStringList({"Files", "Startup", "Opening and saving", "New files", "Backup", "Recent files", "Large files", "File types", "Search"}));
 }
@@ -245,7 +246,7 @@ void TestSettingsOfFiles::whatComesLaterIsGrey()
     m_preferences->open();
     const CSettingsWindow *window = m_preferences->window();
     QStringList works;
-    for (int section = 15; section < 22; ++section) {
+    for (int section = 16; section < 23; ++section) {
         for (const QCheckBox *box : window->section(section)->findChildren<QCheckBox *>()) {
             if (box->isEnabledTo(window->section(section)))
                 works << box->text() + (box->isChecked() ? " on" : " off");
@@ -256,9 +257,9 @@ void TestSettingsOfFiles::whatComesLaterIsGrey()
                                  "Save As starts with All types off", "Ask before Save All on", "Follow symbolic links in Folder as Workspace off", "The first line becomes the tab's name off", "Open ANSI files as UTF-8 on", "In a submenu off",
                                  "Check at the start whether they exist off", "Limit what large files do on", "Turn word wrap off on", "Matching brackets off", "Completion off",
                                  "Highlighting the same word off", "Links off", "Open them without a warning off"}));
-    QVERIFY(window->section(18)->canRestoreDefaults());
-    QVERIFY(window->section(20)->canRestoreDefaults());
-    QVERIFY(!window->section(21)->canRestoreDefaults());
+    QVERIFY(window->section(19)->canRestoreDefaults());
+    QVERIFY(window->section(21)->canRestoreDefaults());
+    QVERIFY(!window->section(22)->canRestoreDefaults());
     QCOMPARE(page<StartupPage>()->secondsBox()->value(), 7);
     QCOMPARE(page<RecentFilesPage>()->countBox()->value(), 10);
     QCOMPARE(page<RecentFilesPage>()->lengthBox()->value(), 60);

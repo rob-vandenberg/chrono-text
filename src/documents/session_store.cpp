@@ -36,13 +36,15 @@
 #include <QJsonArray>
 #include <QJsonDocument>
 #include <QJsonObject>
+#include <QUuid>
 
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// session_store.cpp 0.2.92
+// session_store.cpp 0.3.128
 
 // --- Version history ----------------------------------------------------
+// v0.3.128: A tab with unsaved changes goes to another instance through a copy
 // v0.2.92: Large files
 // v0.2.90: Restore Previous Session
 // v0.2.89: The name the user gave a tab without a file
@@ -63,6 +65,7 @@ namespace chrono_text {
 namespace {
 
 const QString listName = QStringLiteral("session.json");
+const QString movingName = QStringLiteral("moving");  // the tabs that go to another instance
 
 // The place kept for a tab; a list older than a value has none of it.
 TextPlace keptPlace(const QJsonObject &tab)
@@ -99,6 +102,32 @@ void keepPlace(QJsonObject &tab, const TextPlace &place)
     for (const std::ptrdiff_t line : place.foldedLines)
         folded.append(static_cast<qint64>(line));
     tab.insert(QStringLiteral("folded"), folded);
+}
+
+// What is kept of every tab: its file or new number, its look, its place and its bookmarks.
+QJsonObject tabValues(const Document *document, const TextPlace &place)
+{
+    QJsonObject tab;
+    tab.insert(QStringLiteral("path"), document->path());
+    tab.insert(QStringLiteral("new"), document->newNumber());
+    if (!document->givenName().isEmpty())
+        tab.insert(QStringLiteral("name"), document->givenName());
+    tab.insert(QStringLiteral("pinned"), document->isPinned());
+    if (document->tabColor() > 0)
+        tab.insert(QStringLiteral("tabColor"), document->tabColor());
+    tab.insert(QStringLiteral("readOnly"), document->isReadOnly());
+    tab.insert(QStringLiteral("encoding"), document->encoding());
+    tab.insert(QStringLiteral("lineEnding"), document->lineEnding());
+    tab.insert(QStringLiteral("language"), document->language());
+    tab.insert(QStringLiteral("languageChosen"), document->isLanguageChosen());
+    keepPlace(tab, place);
+    if (document->wrapsLines().has_value())
+        tab.insert(QStringLiteral("wordWrap"), *document->wrapsLines());
+    QJsonArray marked;
+    for (const bookmarks::Line line : bookmarks::lines(document->textArea()))
+        marked.append(static_cast<qint64>(line));
+    tab.insert(QStringLiteral("bookmarks"), marked);
+    return tab;
 }
 
 // The copies of texts that the list in a folder doesn't name any more.
@@ -202,6 +231,12 @@ std::optional<QByteArray> SessionStore::keptText(const QString &folder, const QJ
 
 Document *SessionStore::make(const QJsonObject &tab, const std::optional<QByteArray> &keptText, const FileSettings &settings, bool isAtStart)
 {
+    return makeIn(m_tabs, &m_unreachable, tab, keptText, settings, isAtStart);
+}
+
+Document *SessionStore::makeIn(DocumentTabs *tabs, std::map<Document *, QJsonObject> *unreachable, const QJsonObject &tab,
+                               const std::optional<QByteArray> &keptText, const FileSettings &settings, bool isAtStart)
+{
     const QString path = tab.value(QStringLiteral("path")).toString();
     const bool fromBackup = keptText.has_value();
     QByteArray text = keptText.value_or(QByteArray());
@@ -214,7 +249,7 @@ Document *SessionStore::make(const QJsonObject &tab, const std::optional<QByteAr
         text = decoded.text;
         encoding = decoded.encoding;
     }  // a file that is gone shows empty, and asks "Keep non existing file"
-    Document *document = m_tabs->createDocument(text.size() >= large_files::forLargeText);
+    Document *document = tabs->createDocument(text.size() >= large_files::forLargeText);
     if (path.isEmpty())
         document->setNewNumber(qMax(1, tab.value(QStringLiteral("new")).toInt()));
     else
@@ -235,7 +270,8 @@ Document *SessionStore::make(const QJsonObject &tab, const std::optional<QByteAr
         document->setLanguage(languages::recognise(path, document->bytes()));
     if (const QString backup = tab.value(QStringLiteral("backup")).toString(); isAtStart && !backup.isEmpty())
         document->setBackupName(backup);
-    if (fromBackup) {
+    // A new tab that goes to another instance unchanged has a copy too, and stays unchanged.
+    if (fromBackup && tab.value(QStringLiteral("unsaved")).toBool(true)) {
         document->markUnsaved();
         document->setKnownDiskState(tab.value(QStringLiteral("missing")).toBool(),
                                     QDateTime::fromString(tab.value(QStringLiteral("modified")).toString(), Qt::ISODateWithMs),
@@ -256,7 +292,8 @@ Document *SessionStore::make(const QJsonObject &tab, const std::optional<QByteAr
     if (isUnreachable) {
         document->setUnreachable(true);
         document->rememberDiskState();
-        m_unreachable[document] = tab;
+        if (unreachable != nullptr)
+            (*unreachable)[document] = tab;
     }
     TextPlace place = keptPlace(tab);
     place.isTextChanged = !fromBackup && !path.isEmpty()
@@ -524,28 +561,9 @@ bool SessionStore::store(const QString &folderPath, bool isAnswered)
         const bool isThrownAway = isAnswered && document->isUnsaved();
         if (isAnswered && (document->isNew() || (isThrownAway && document->knownMissing())))
             continue;
-        QJsonObject tab;
-        tab.insert(QStringLiteral("path"), document->path());
-        tab.insert(QStringLiteral("new"), document->newNumber());
-        if (!document->givenName().isEmpty())
-            tab.insert(QStringLiteral("name"), document->givenName());
-        tab.insert(QStringLiteral("pinned"), document->isPinned());
-        if (document->tabColor() > 0)
-            tab.insert(QStringLiteral("tabColor"), document->tabColor());
-        tab.insert(QStringLiteral("readOnly"), document->isReadOnly());
-        tab.insert(QStringLiteral("encoding"), document->encoding());
-        tab.insert(QStringLiteral("lineEnding"), document->lineEnding());
-        tab.insert(QStringLiteral("language"), document->language());
-        tab.insert(QStringLiteral("languageChosen"), document->isLanguageChosen());
         // That in the first area when it has two.
         const TextPlace place = textPlace(areaIn(document, 0));
-        keepPlace(tab, place);
-        if (document->wrapsLines().has_value())
-            tab.insert(QStringLiteral("wordWrap"), *document->wrapsLines());
-        QJsonArray marked;
-        for (const bookmarks::Line line : bookmarks::lines(document->textArea()))
-            marked.append(static_cast<qint64>(line));
-        tab.insert(QStringLiteral("bookmarks"), marked);
+        QJsonObject tab = tabValues(document, place);
         // The file the place belongs to. Without it the next start takes the text for a changed one.
         if (!isThrownAway && (unsaved || !place.isTextChanged)) {
             tab.insert(QStringLiteral("modified"), document->knownModified().toString(Qt::ISODateWithMs));
@@ -597,6 +615,72 @@ void SessionStore::storeIfChanged()
 {
     if (m_changed)
         storeNow();
+}
+
+QString SessionStore::handOver(const DocumentTabs *tabs, Document *document, int area, const QString &folder)
+{
+    if (folder.isEmpty())
+        return {};
+    const QDir moving(QDir(folder).filePath(movingName));
+    if (!QDir().mkpath(moving.path()))
+        return {};
+    const QString name = QUuid::createUuid().toString(QUuid::WithoutBraces);
+    QJsonObject tab = tabValues(document, textPlace(tabs->textAreaOf(document, area)));
+    tab.insert(QStringLiteral("modified"), document->knownModified().toString(Qt::ISODateWithMs));
+    tab.insert(QStringLiteral("size"), document->knownSize());
+    tab.insert(QStringLiteral("namedByFirstLine"), document->isNamedByFirstLine());
+    tab.insert(QStringLiteral("unsaved"), document->isUnsaved());
+    tab.insert(QStringLiteral("backup"), name + QStringLiteral(".txt"));
+    tab.insert(QStringLiteral("missing"), document->knownMissing());
+    const QString text = moving.filePath(name + QStringLiteral(".txt"));
+    const QString list = moving.filePath(name + QStringLiteral(".json"));
+    if (writeWholeFile(text, document->bytes()) != WriteResult::Written || writeWholeFile(list, QJsonDocument(tab).toJson()) != WriteResult::Written) {
+        QFile::remove(text);
+        QFile::remove(list);
+        return {};
+    }
+    return list;
+}
+
+namespace {
+
+// The list, when it is one of "moving" in the folder of the copies: another program can't make this one read or remove its files.
+bool isHandedOver(const QString &list, const QString &folder)
+{
+    const QFileInfo file(list);
+    return !folder.isEmpty() && file.suffix() == QLatin1String("json")
+        && QDir::cleanPath(file.absolutePath()) == QDir::cleanPath(QDir(folder).filePath(movingName));
+}
+
+} // namespace
+
+std::optional<SessionStore::HandedOver> SessionStore::readHandedOver(const QString &list, const QString &folder)
+{
+    QByteArray bytes;
+    if (!isHandedOver(list, folder) || !readWholeFile(list, bytes))
+        return std::nullopt;
+    QJsonParseError fault;
+    const QJsonDocument read = QJsonDocument::fromJson(bytes, &fault);
+    if (fault.error != QJsonParseError::NoError || !read.isObject())
+        return std::nullopt;
+    HandedOver handed{read.object(), {}};
+    const QString name = handed.tab.value(QStringLiteral("backup")).toString();
+    if (name.isEmpty() || name.contains(QLatin1Char('/')) || !readWholeFile(QFileInfo(list).dir().filePath(name), handed.text))
+        return std::nullopt;
+    return handed;
+}
+
+Document *SessionStore::takeOver(DocumentTabs *tabs, const HandedOver &handed, const FileSettings &settings)
+{
+    return makeIn(tabs, nullptr, handed.tab, handed.text, settings, false);
+}
+
+void SessionStore::forgetHandedOver(const QString &list, const QString &folder)
+{
+    if (!isHandedOver(list, folder))
+        return;
+    QFile::remove(QFileInfo(list).dir().filePath(QFileInfo(list).completeBaseName() + QStringLiteral(".txt")));
+    QFile::remove(list);
 }
 
 } // namespace chrono_text

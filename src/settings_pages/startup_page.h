@@ -24,9 +24,10 @@ class QCheckBox;
 class QSpinBox;
 
 // --- Version ------------------------------------------------------------
-// startup_page.h 0.3.126
+// startup_page.h 0.3.128
 
 // --- Version history ----------------------------------------------------
+// v0.3.128: More than one instance went to Window › Multi-instance
 // v0.3.126: More than one instance
 // v0.2.93: The folder of the settings
 // v0.1.57: The folder of the copies
@@ -49,7 +50,6 @@ public:
     QPushButton *openCopiesButton() const { return m_openCopies; }
     QCheckBox *unreachableBox() const { return m_unreachable; }
     QCheckBox *newFileBox() const { return m_newFile; }
-    QButtonGroup *instancesChoice() const { return m_instances; }
     QCheckBox *otherFolderBox() const { return m_isElsewhere; }
     QLineEdit *settingsFolderField() const { return m_settingsFolder; }
 
@@ -76,7 +76,6 @@ private:
     QSpinBox *m_seconds;
     QLineEdit *m_copies;
     QPushButton *m_openCopies;
-    QButtonGroup *m_instances;
     QCheckBox *m_unreachable;
     QCheckBox *m_newFile;
     QCheckBox *m_isElsewhere;

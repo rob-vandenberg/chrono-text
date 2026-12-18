@@ -12,6 +12,7 @@
 #include "documents/file_settings.h"
 #include "instance_start.h"
 #include "single_instance.h"
+#include "tabs/instance_tabs.h"
 #include "system_tray.h"
 #include "window_place.h"
 
@@ -23,9 +24,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// main.cpp 0.3.127
+// main.cpp 0.3.128
 
 // --- Version history ----------------------------------------------------
+// v0.3.128: A tab with unsaved changes that comes from another instance
 // v0.3.127: A window of a tab dragged out of another opens where it was let go (-position)
 // v0.3.126: More than one instance: the setting, -multiInst, and a session in a window of its own
 // v0.2.125: -systemtray starts in the system tray; Close Tray Icon can end the program
@@ -100,6 +102,9 @@ static int run(int argc, char *argv[])
         QTimer::singleShot(0, &window, [&window, sentence] { window.fileCommands()->askQuestion({.kind = chrono_text::Question::Kind::Warning, .title = QStringLiteral("Chrono Text"), .text = sentence}); });
     // The files given at start (decision 20), through Open's own rules.
     window.fileCommands()->openPaths(filesAsked(arguments));
+    // A tab that another instance moved here with its unsaved text.
+    if (const QString moved = movedTabAsked(arguments); !moved.isEmpty())
+        window.instanceTabs()->takeMoved(moved);
     return QApplication::exec();
 }
 

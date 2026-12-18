@@ -67,9 +67,10 @@ class SystemTray;
 }
 
 // --- Version ------------------------------------------------------------
-// main_window.h 0.3.127
+// main_window.h 0.3.128
 
 // --- Version history ----------------------------------------------------
+// v0.3.128: The tabs that go to another instance know the folder of the copies
 // v0.3.127: Tabs that go to another instance
 // v0.3.126: A window of its own: the folder of the copies it shows, and the session it saves when it closes
 // v0.2.125: The system tray, exit() and keepMuted()
@@ -190,7 +191,7 @@ public:
     // Where the open tabs and their unsaved changes are kept; empty when they are not.
     const QString &backupFolder() const { return m_backupFolder; }
     // A later window keeps no tabs between starts, but shows where the first one keeps them (Settings › Files › Startup).
-    void showBackupFolder(const QString &folder) { m_backupFolder = folder; }
+    void showBackupFolder(const QString &folder);
     // The window of a session of its own: it saves its tabs in this session file when it closes.
     void saveSessionAtClose(const QString &path) { m_sessionAtClose = path; }
     // The desktop logs out: false when the user wants to stay.

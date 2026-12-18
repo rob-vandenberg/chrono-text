@@ -43,9 +43,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_settings_search.cpp 0.2.117
+// test_settings_search.cpp 0.3.128
 
 // --- Version history ----------------------------------------------------
+// v0.3.128: Multi-instance after Tabs; the moved groups are found on their new pages
 // v0.2.117: Localization stands between Search and Languages
 // v0.2.98: A wrapped tick box; Toolbar and menus stands before Tabs; no currency
 // v0.2.96: The shortcuts have a window of their own
@@ -138,6 +139,7 @@ private slots:
     void searchingKeepsUnsavedChanges();
     void aCommandIsFoundByItsNameAndByItsKeys();
     void aChangeOfThePageIsSearchedAgain();
+    void theMovedGroupsAreFoundOnTheirNewPages();
 
 private:
     void type(const QString &words) const;
@@ -171,6 +173,20 @@ void TestSettingsSearch::cleanup()
     m_settings.reset();
     m_folder.reset();
     chrono_text::setProgramScale(100);
+}
+
+void TestSettingsSearch::theMovedGroupsAreFoundOnTheirNewPages()
+{
+    const QStringList all = rows(*m_window);
+    const qsizetype tabs = all.indexOf("Tabs");
+    QCOMPARE(all.mid(tabs - 1, 3), QStringList({"Toolbar and menus", "Tabs", "Multi-instance"}));
+    type("More than one instance");
+    QCOMPARE(rows(*m_window), QStringList({"Window", "Multi-instance"}));
+    type("Always a new instance");
+    QCOMPARE(rows(*m_window), QStringList({"Window", "Multi-instance"}));
+    // The system tray is found there too where the desktop has one: TestSystemTray.
+    type("Mute all sounds");
+    QCOMPARE(rows(*m_window), QStringList({"Search"}));
 }
 
 void TestSettingsSearch::type(const QString &words) const
@@ -213,11 +229,11 @@ void TestSettingsSearch::theFieldStandsAboveTheListAndIsAsWide()
 
 void TestSettingsSearch::typingLeavesTheSectionsThatMatchAndEmptyingBringsThemBack()
 {
-    const QStringList all{"General", "Text area", "Theme", "Caret and lines", "Margins", "Highlighting", "Special characters", "Editing", "Typing and selecting", "Indentation", "Auto-Completion", "Window", "Toolbar and menus", "Tabs", "Files", "Startup", "Opening and saving", "New files", "Backup", "Recent files", "Large files", "File types", "Search", "Localization", "Languages", "Printing"};
+    const QStringList all{"General", "Text area", "Theme", "Caret and lines", "Margins", "Highlighting", "Special characters", "Editing", "Typing and selecting", "Indentation", "Auto-Completion", "Window", "Toolbar and menus", "Tabs", "Multi-instance", "Files", "Startup", "Opening and saving", "New files", "Backup", "Recent files", "Large files", "File types", "Search", "Localization", "Languages", "Printing"};
     QCOMPARE(rows(*m_window), all);
     type("tHOUSANDS");
     QCOMPARE(rows(*m_window), QStringList({"Localization"}));
-    QCOMPARE(m_window->currentSection(), 23);
+    QCOMPARE(m_window->currentSection(), 24);
     type("text area");  // by its name, with nothing to mark
     QCOMPARE(rows(*m_window), QStringList({"Text area", "Theme", "Caret and lines", "Margins", "Highlighting", "Special characters"}));
     QCOMPARE(m_window->currentSection(), 2);
@@ -303,9 +319,9 @@ void TestSettingsSearch::theArrowsMoveBetweenTheSectionsThatAreLeft()
     QCOMPARE(rows(*m_window), QStringList({"General", "Localization"}));
     QCOMPARE(m_window->currentSection(), 0);
     QTest::keyClick(m_window->searchField(), Qt::Key_Down);
-    QCOMPARE(m_window->currentSection(), 23);
+    QCOMPARE(m_window->currentSection(), 24);
     QTest::keyClick(m_window->searchField(), Qt::Key_PageDown);
-    QCOMPARE(m_window->currentSection(), 23);
+    QCOMPARE(m_window->currentSection(), 24);
     QTest::keyClick(m_window->searchField(), Qt::Key_PageUp);
     QCOMPARE(m_window->currentSection(), 0);
     QCOMPARE(m_window->searchField()->text(), QString("follow the system"));

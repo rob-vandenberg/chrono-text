@@ -77,9 +77,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_missing_settings.cpp 0.2.96
+// test_missing_settings.cpp 0.3.128
 
 // --- Version history ----------------------------------------------------
+// v0.3.128: Languages is section 25, after Multi-instance
 // v0.2.96: The list with many names is one of the test itself
 // v0.1.67: The first set of state icons has the dot
 // v0.1.60: The page Edit theme is gone
@@ -561,7 +562,7 @@ void TestMissingSettings::theLanguageListFillsThePage()
 {
     LanguagesPage *languages = page<LanguagesPage>();
     CSettingsWindow *settings = m_preferences->window();
-    settings->setCurrentSection(24);
+    settings->setCurrentSection(25);
     const auto *scroll = qobject_cast<const QScrollArea *>(languages->parentWidget()->parentWidget());
     QVERIFY(scroll != nullptr);
     for (const int scale : {100, 200}) {

@@ -42,9 +42,10 @@
 #include <set>
 
 // --- Version ------------------------------------------------------------
-// file_commands.cpp 0.2.92
+// file_commands.cpp 0.3.128
 
 // --- Version history ----------------------------------------------------
+// v0.3.128: A tab that came from another instance, and one that went there
 // v0.2.92: Backup, large files and dropped files
 // v0.2.90: Sessions
 // v0.2.89: Renamed and trashed files
@@ -577,6 +578,51 @@ void FileCommands::takeRenamed(Document *document, const QString &path)
 void FileCommands::removeTrashed(Document *document)
 {
     m_tabs->remove(document);
+    if (m_tabs->count() == 0) {
+        newFile();
+        keepOnlyTab();
+    }
+    m_tabs->current()->textArea()->setFocus();
+}
+
+void FileCommands::showArrived(Document *document)
+{
+    Document *replaced = document->isNew() ? nullptr : documentWithPath(document->path());
+    if (replaced == nullptr && m_tabs->count() == 1 && m_tabs->current()->isEmptyUnchangedNew())
+        replaced = m_tabs->current();
+    if (document->isNew()) {
+        std::set<int> used;
+        for (const Document *each : m_tabs->documents()) {
+            if (each != replaced && each->isNew())
+                used.insert(each->newNumber());
+        }
+        int number = document->newNumber();
+        while (used.count(number) != 0)
+            ++number;
+        document->setNewNumber(number);
+    }
+    int index = -1;
+    for (int area = 0; replaced != nullptr && area < 2 && index < 0; ++area) {
+        const std::vector<Document *> here = m_tabs->documentsIn(area);
+        if (const auto found = std::find(here.begin(), here.end(), replaced); found != here.end()) {
+            m_tabs->useArea(area);
+            index = static_cast<int>(found - here.begin());
+        }
+    }
+    m_tabs->append(document);
+    if (index >= 0)
+        m_tabs->move(document, index);
+    m_tabs->setCurrent(document);
+    if (replaced != nullptr)
+        m_tabs->remove(replaced);
+    document->textArea()->setFocus();
+    if (!document->isNew())
+        emit fileOpened(document->path());
+}
+
+void FileCommands::closeMoved(Document *document)
+{
+    removeDocument(document);
     if (m_tabs->count() == 0) {
         newFile();
         keepOnlyTab();

@@ -30,7 +30,7 @@
 #include "settings/program_scale.h"
 #include "settings/settings_folder.h"
 #include "settings/theme.h"
-#include "settings_pages/startup_page.h"
+#include "settings_pages/multi_instance_page.h"
 #include "shared/sections_window/c_settings_window.h"
 #include "single_instance.h"
 
@@ -52,9 +52,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_more_instances.cpp 0.3.126
+// test_more_instances.cpp 0.3.128
 
 // --- Version history ----------------------------------------------------
+// v0.3.128: The choice is on Window › Multi-instance
 // v0.3.126: Initial release
 
 using namespace chrono_text;
@@ -69,7 +70,7 @@ private slots:
     void init();
     void cleanup();
 
-    void theChoiceIsOnTheStartupPage();
+    void theChoiceIsOnTheMultiInstancePage();
     void howAStartGoesOn_data();
     void howAStartGoesOn();
     void multiInstIsAnOptionAndNoFile();
@@ -164,14 +165,14 @@ QString TestMoreInstances::uniqueName() const
     return QStringLiteral("chrono-text-test-instances-%1-%2").arg(QCoreApplication::applicationPid()).arg(const_cast<int &>(m_names)++);
 }
 
-void TestMoreInstances::theChoiceIsOnTheStartupPage()
+void TestMoreInstances::theChoiceIsOnTheMultiInstancePage()
 {
     {
         const std::unique_ptr<MainWindow> window = startWindow(false);
         Appearance appearance(*m_settings, Theme::Light);
         Preferences preferences(*window, appearance, *m_settings);
         preferences.open();
-        auto *page = preferences.window()->findChild<StartupPage *>();
+        auto *page = preferences.window()->findChild<MultiInstancePage *>();
         QVERIFY(page != nullptr);
         QStringList texts;
         for (const QAbstractButton *button : page->instancesChoice()->buttons())
@@ -189,7 +190,7 @@ void TestMoreInstances::theChoiceIsOnTheStartupPage()
     Appearance appearance(*m_settings, Theme::Light);
     Preferences preferences(*window, appearance, *m_settings);
     preferences.open();
-    QCOMPARE(preferences.window()->findChild<StartupPage *>()->instancesChoice()->checkedId(), 2);
+    QCOMPARE(preferences.window()->findChild<MultiInstancePage *>()->instancesChoice()->checkedId(), 2);
     preferences.window()->closeWithoutAsking();
 }
 

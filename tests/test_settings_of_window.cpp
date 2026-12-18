@@ -54,9 +54,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_settings_of_window.cpp 0.2.125
+// test_settings_of_window.cpp 0.3.128
 
 // --- Version history ----------------------------------------------------
+// v0.3.128: Multi-instance after Tabs; the tray and sounds moved away
 // v0.2.125: Mute all sounds works
 // v0.2.117: Localization stands between Search and Languages
 // v0.2.116: The boxes of the status bar work at once
@@ -226,7 +227,8 @@ void TestSettingsOfWindow::thePagesStandUnderWindow()
     QCOMPARE(window->section(11)->title(), QString("Window"));
     QCOMPARE(window->section(12)->title(), QString("Toolbar and menus"));
     QCOMPARE(window->section(13)->title(), QString("Tabs"));
-    QCOMPARE(window->section(14)->title(), QString("Files"));
+    QCOMPARE(window->section(14)->title(), QString("Multi-instance"));
+    QCOMPARE(window->section(15)->title(), QString("Files"));
     const auto headings = [window](int section) {
         QStringList all;
         for (int group = 0; group < window->section(section)->groupCount(); ++group)
@@ -234,7 +236,8 @@ void TestSettingsOfWindow::thePagesStandUnderWindow()
         return all;
     };
     QCOMPARE(headings(13), QStringList({"Tab bar", "The active tab", "Buttons", "Closing", "Ctrl+Tab", "Preview"}));
-    QCOMPARE(headings(12), QStringList({"Toolbar", "Menu bar", "Status bar", "Title bar", "Side panels that open again at the next start", "System tray", "Sounds"}));
+    QCOMPARE(headings(12), QStringList({"Toolbar", "Menu bar", "Status bar", "Title bar", "Side panels that open again at the next start"}));
+    QCOMPARE(headings(14), QStringList({"More than one instance", "System tray"}));
 }
 
 void TestSettingsOfWindow::whatComesLaterIsGrey()
@@ -248,7 +251,7 @@ void TestSettingsOfWindow::whatComesLaterIsGrey()
     }
     QCOMPARE(works, QStringList({"Hide off", "Several rows off", "Vertical off", "Small tabs on", "Lock the order off", "The other set of state icons off", "Draw a colored bar on it on", "Give the other tabs another color on", "Close button on", "Pin button on", "Only the pin of pinned tabs off", "Show buttons on inactive tabs off",
                                  "Double click closes a tab off", "Closing the last tab leaves the program off", "Show a list on", "Most recently used first on", "When pointing at a tab off", "At the document map off", "Show the toolbar on", "Show the menu bar on", "Show the buttons for a new tab, the list of tabs and closing the tab on", "Show the status bar on", "Text type on",
-                                 "Length on", "Position on", "Line endings on", "Encoding on", "Edit mode on", "Only the file name off", "Clipboard History off", "Document List off", "Character Panel off", "Folder as Workspace off", "Document Map off", "Function List off", "Mute all sounds off"}));
+                                 "Length on", "Position on", "Line endings on", "Encoding on", "Edit mode on", "Only the file name off", "Clipboard History off", "Document List off", "Character Panel off", "Folder as Workspace off", "Document Map off", "Function List off"}));
 }
 
 void TestSettingsOfWindow::onlyTheActiveTabHasItsButtons()

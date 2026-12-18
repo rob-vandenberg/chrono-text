@@ -23,9 +23,10 @@
 class QSettings;
 
 // --- Version ------------------------------------------------------------
-// search_page.h 0.2.76
+// search_page.h 0.3.128
 
 // --- Version history ----------------------------------------------------
+// v0.3.128: Sounds: Mute all sounds
 // v0.2.76: Comments, inserting, clipboard, On Selection, Paste Special and Read-Only
 // v0.2.73: Find in Files and how much it remembers
 // v0.2.72: The list of search results
@@ -37,7 +38,7 @@ namespace chrono_text {
 
 class Finder;
 
-// Search: how Find and Find in Files start and what they show, and the search engine of Search on Internet.
+// Search: how Find and Find in Files start and what they show, the search engine of Search on Internet, and the sounds.
 class SearchPage : public SettingsPage
 {
     Q_OBJECT
@@ -72,16 +73,21 @@ public:
     QCheckBox *savedFilesBox() const { return m_savedFiles; }
     QButtonGroup *engineChoice() const { return m_engine; }
     QLineEdit *addressField() const { return m_address; }
+    QCheckBox *muteBox() const { return m_muteBox; }
     // Brings the search engines in view, with the keyboard on them.
     void goToSearchEngine();
 
 private:
     void use(const FindSettings &find);
     void take();
+    // The sounds are no find setting: the page keeps them itself.
+    void showMuted(bool isMuted);
 
     Finder &m_finder;
     QSettings &m_settings;
     FindSettings m_saved;
+    bool m_savedMuted;
+    QCheckBox *m_muteBox;
     QCheckBox *m_selection;
     QCheckBox *m_word;
     QSpinBox *m_longest;
