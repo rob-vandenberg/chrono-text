@@ -32,9 +32,10 @@
 
 
 // --- Version ------------------------------------------------------------
-// indentation_page.cpp 0.2.98
+// indentation_page.cpp 0.3.129
 
 // --- Version history ----------------------------------------------------
+// v0.3.129: The language list fills the height left on the page, at least 150 px wide
 // v0.2.98: The list gets narrower before the page is too wide
 // v0.2.77: Several selections, automatic indent, and selecting between two characters
 // v0.1.66: Import and Export
@@ -45,8 +46,7 @@ namespace chrono_text {
 namespace {
 
 constexpr int listWidth = 230;  // at 100%
-constexpr int leastListWidth = 160;
-constexpr int listHeight = 230;
+constexpr int leastListWidth = 150;
 constexpr int besideList = 16;
 constexpr int betweenRows = 6;
 
@@ -77,8 +77,9 @@ IndentationPage::IndentationPage(TextEditing &editing, QSettings &settings)
     both->addLayout(values, 1);
     setScaledMinimumWidth(m_languages, leastListWidth);
     setScaledMaximumWidth(m_languages, listWidth);
-    whenScaled(this, [this, both, values] {
-        m_languages->setFixedHeight(scaledSize(listHeight));
+    // The list reaches down to the bottom of its group, never shorter than the values beside it.
+    letGroupGrow(groupCount() - 1);
+    whenScaled(this, [both, values] {
         both->setSpacing(scaledSize(besideList));
         values->setSpacing(scaledSize(betweenRows));
     });

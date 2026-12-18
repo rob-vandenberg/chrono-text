@@ -35,6 +35,7 @@
 #include <QFile>
 #include <QFileInfo>
 #include <QLabel>
+#include <QLayout>
 #include <QLineEdit>
 #include <QListWidget>
 #include <QScrollArea>
@@ -49,9 +50,10 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// test_settings_pages.cpp 0.2.98
+// test_settings_pages.cpp 0.3.129
 
 // --- Version history ----------------------------------------------------
+// v0.3.129: Indentation gets no vertical scroll bar of its own at the first size, and its list fills its group
 // v0.2.98: With a wider font and longer words too, and in the Theme Editor
 // v0.2.96: The window Keyboard Shortcuts too
 // v0.2.94: Initial release
@@ -226,6 +228,8 @@ void TestSettingsPages::everyPageFitsInTheWindow()
     QVERIFY(window->sectionList()->width() >= window->sectionList()->minimumWidth());
     QCOMPARE(right(window->searchField()), right(window->sectionList()));
     QStringList tooWide;
+    // Indentation, with its long list of languages: the list scrolls, the page doesn't.
+    bool hasSeenIndentation = false;
     for (int section = 0; section < window->sectionCount(); ++section) {
         window->setCurrentSection(section);
         if (window->currentSection() != section)
@@ -238,11 +242,26 @@ void TestSettingsPages::everyPageFitsInTheWindow()
             if (const auto *scroll = qobject_cast<const QScrollArea *>(each)) {
                 if (scroll->horizontalScrollBar()->maximum() > 0)
                     tooWide << QStringLiteral("%1: %2 pixels").arg(window->sectionList()->currentItem()->text()).arg(scroll->horizontalScrollBar()->maximum());
+                if (which == Which::Preferences && widerFont == 100 && longerWords == 0
+                    && window->sectionList()->currentItem()->text() == QStringLiteral("Indentation")) {
+                    QCOMPARE(scroll->verticalScrollBar()->maximum(), 0);
+                    // The list reaches down to the bottom of its group.
+                    const auto *list = window->page(section)->findChild<QListWidget *>();
+                    const QWidget *group = list->parentWidget();
+                    const int below = group->height() - (list->geometry().y() + list->height());
+                    QVERIFY2(below <= group->layout()->contentsMargins().bottom(), qPrintable(QString::number(below)));
+                    // And never shorter than the values beside it.
+                    for (const QCheckBox *tick : group->findChildren<QCheckBox *>())
+                        QVERIFY(tick->mapTo(group, QPoint(0, tick->height())).y() <= list->geometry().y() + list->height());
+                    hasSeenIndentation = true;
+                }
                 break;
             }
         }
     }
     QVERIFY2(tooWide.isEmpty(), qPrintable(QStringLiteral("window %1; ").arg(window->width()) + tooWide.join(", ")));
+    if (which == Which::Preferences && widerFont == 100 && longerWords == 0)
+        QVERIFY(hasSeenIndentation);
 }
 
 int main(int argc, char *argv[])

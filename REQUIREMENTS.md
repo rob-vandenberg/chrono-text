@@ -598,7 +598,9 @@ to 4), and the owner's decisions.
    2. Indentation. Tabs: indent with a tab (the default) or spaces, the size 1 to 99 (4), and whether Backspace removes a whole
       indent (off). Per language: a list of the languages, in which each uses the general values or its own; Python and YAML
       start with their own 4 spaces, as `langs.xml` gives them. Behind the name of a language with its own values stands what
-      they are: "Python (spaces, 4)". Automatic indent: None, Basic or Advanced (the default).
+      they are: "Python (spaces, 4)". The list reaches down to the bottom of the Per language group, never shorter than the
+      values beside it, and scrolls on its own: the page gets a vertical scroll bar only when those values don't fit. It is
+      at least 150 pixels wide. Automatic indent: None, Basic or Advanced (the default).
    3. Auto-Completion. While typing: Suggest words (on) with Functions, Words or Both (Both) and From character 1 to 9 (1), both grey while it is off; Ignore numbers
       (on), Short list (off), Insert with Tab (on), Insert with Enter (on), which also hold for the commands of the menu; Show a function's parameters (on). Close
       automatically, all off: ( [ { " ' and html/xml tags, and three matched pairs, each with two fields for one character, in the columns Open and Close.
