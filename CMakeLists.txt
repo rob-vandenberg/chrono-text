@@ -1,10 +1,11 @@
 cmake_minimum_required(VERSION 3.16)
-project(chrono-text VERSION 1.0.135 LANGUAGES CXX)
+project(chrono-text VERSION 1.0.136 LANGUAGES CXX)
 
 # --- Version ------------------------------------------------------------
-# CMakeLists.txt 1.0.135
+# CMakeLists.txt 1.0.136
 
 # --- Version history ----------------------------------------------------
+# v1.0.136: Version bump to test the update
 # v1.0.135: The library 1.1.0, with the update; main_window_updates.cpp
 # v1.0.134: The Chrono C++ library through FetchContent, from its tag on GitHub or the folder beside the project
 # v1.0.133: The shared code comes from the Chrono C++ library
