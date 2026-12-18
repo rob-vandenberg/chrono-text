@@ -1,10 +1,11 @@
 cmake_minimum_required(VERSION 3.16)
-project(chrono-text VERSION 1.0.140 LANGUAGES CXX)
+project(chrono-text VERSION 1.0.141 LANGUAGES CXX)
 
 # --- Version ------------------------------------------------------------
-# CMakeLists.txt 1.0.140
+# CMakeLists.txt 1.0.141
 
 # --- Version history ----------------------------------------------------
+# v1.0.141: Chrono Dark: the four margins are 1E1E1E
 # v1.0.140: Regional Formats in the comment on the library
 # v1.0.139: The library 2.0.2: Localization is called Regional Formats
 # v1.0.138: The library 1.1.1; version bump to test the update
