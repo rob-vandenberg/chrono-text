@@ -30,9 +30,10 @@ class QComboBox;
 class QSettings;
 
 // --- Version ------------------------------------------------------------
-// colors_page.h 1.0.147
+// colors_page.h 1.0.148
 
 // --- Version history ----------------------------------------------------
+// v1.0.148: Line spacing; showFontFields
 // v1.0.147: Font size is a number field
 // v1.0.133: Uses the Chrono C++ library
 // v0.2.122: Text area scaling has the slider of User-interface scaling
@@ -83,7 +84,7 @@ public:
     QComboBox *darkList() const;
     QComboBox *familyList() const { return m_family; }
     QSpinBox *sizeBox() const { return m_size; }
-    QSpinBox *lineHeightBox() const { return m_lineHeight; }
+    QSpinBox *lineSpacingBox() const { return m_lineSpacing; }
     QCheckBox *themesDecideBox() const { return m_themesDecide; }
     QCheckBox *onlyMonospacedBox() const { return m_onlyMonospaced; }
     CScaleSlider *scalingSlider() const { return m_scaling; }
@@ -101,6 +102,8 @@ private:
     void addFontGroup();
     // Shows it, and the tabs have it at once.
     void showFont(const TextFont &font);
+    // Each field shows the value in use: grey with that of the theme where the theme sets it while themes decide, else Settings' own.
+    void showFontFields();
     void takeFont();
     void addScalingGroup();
     // Shows it, and the tabs have it at once, as when the user chose it.
@@ -123,7 +126,7 @@ private:
     FontFamilyList *m_families;
     QCheckBox *m_onlyMonospaced;
     QSpinBox *m_size;
-    QSpinBox *m_lineHeight;
+    QSpinBox *m_lineSpacing;
     QCheckBox *m_themesDecide;
     CScaleSlider *m_scaling;
     int m_savedLevel = 0;  // until Apply or OK

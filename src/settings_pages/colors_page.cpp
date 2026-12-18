@@ -17,7 +17,7 @@
 
 #include "settings_pages/colors_page.h"
 
-#include "documents/line_height.h"
+#include "documents/line_spacing.h"
 #include "documents/text_theme.h"
 #include "settings/installed_fonts.h"
 #include "chrono/look/scaled_sizes.h"
@@ -35,10 +35,13 @@
 #include <QSpinBox>
 #include <QVBoxLayout>
 
+#include <tuple>
+
 // --- Version ------------------------------------------------------------
-// colors_page.cpp 1.0.147
+// colors_page.cpp 1.0.148
 
 // --- Version history ----------------------------------------------------
+// v1.0.148: Line spacing, 0 to 20; Font family, Font size and Line spacing are grey with the theme's value where the theme in use sets it
 // v1.0.147: Font size is a number field like Line height, 4 to 72 points as on the Printing page; a change shows at once
 // v1.0.137: Restore Defaults sets the text area scaling to the standard level, +1
 // v1.0.133: Uses the Chrono C++ library
@@ -163,8 +166,8 @@ void ColorsPage::addFontGroup()
     m_families = new FontFamilyList(m_family, m_onlyMonospaced, m_settings);
     m_size = number(fonts, QT_TRANSLATE_NOOP("Settings", "Font size:"), QT_TRANSLATE_NOOP("Settings", "points"), PrintSettings::leastSize,
                     PrintSettings::mostSize, PrintSettings::leastSize);
-    m_lineHeight = number(fonts, QT_TRANSLATE_NOOP("Settings", "Line height:"), "%", line_height::least, line_height::most, line_height::least);
-    m_lineHeight->setSingleStep(line_height::step);
+    m_lineSpacing = number(fonts, QT_TRANSLATE_NOOP("Settings", "Line spacing:"), nullptr, line_spacing::least, line_spacing::most, line_spacing::least);
+    m_lineSpacing->setSingleStep(line_spacing::step);
     m_themesDecide = tick(fonts, QT_TRANSLATE_NOOP("Settings", "Allow themes to override these settings"), true);
     connect(m_family, &QComboBox::activated, this, [this] {
         m_shown.family = m_families->chosen();
@@ -174,14 +177,17 @@ void ColorsPage::addFontGroup()
         m_shown.size = size;
         takeFont();
     });
-    connect(m_lineHeight, &QSpinBox::valueChanged, this, [this](int percent) {
-        m_shown.lineHeight = percent;
+    connect(m_lineSpacing, &QSpinBox::valueChanged, this, [this](int pixels) {
+        m_shown.lineSpacing = pixels;
         takeFont();
     });
     connect(m_themesDecide, &QCheckBox::toggled, this, [this](bool isOn) {
         m_shown.themesDecide = isOn;
         takeFont();
+        showFontFields();
     });
+    // Another theme, or a change of it in the Theme Editor, can set other values.
+    connect(&m_styler, &TextStyler::themeChanged, this, &ColorsPage::showFontFields);
     m_savedFont = m_styler.textFont();
     showFont(m_savedFont);
 }
@@ -238,15 +244,30 @@ void ColorsPage::takeFont()
 void ColorsPage::showFont(const TextFont &font)
 {
     m_shown = font;
-    m_families->show(font.family);
-    const QSignalBlocker quietSize(m_size);
-    m_size->setValue(font.size);
-    const QSignalBlocker quietHeight(m_lineHeight);
-    m_lineHeight->setValue(font.lineHeight);
-    const QSignalBlocker quietTick(m_themesDecide);
-    m_themesDecide->setChecked(font.themesDecide);
+    {
+        const QSignalBlocker quietTick(m_themesDecide);
+        m_themesDecide->setChecked(font.themesDecide);
+    }
     if (m_styler.textFont() != font)
         m_styler.setTextFont(font);
+    showFontFields();
+}
+
+void ColorsPage::showFontFields()
+{
+    // While themes decide, what the theme in use sets itself is shown grey: Settings' value doesn't count there.
+    const text_font::ThemeValues theme = m_shown.themesDecide ? text_font::ofTheme(m_styler.ownTheme()) : text_font::ThemeValues();
+    const QString family = theme.family.value_or(m_shown.family);
+    if (m_family->currentData().toString() != family)
+        m_families->show(family);
+    setUsable(m_family, !theme.family);
+    // Only what differs is set: setting a field again rewrites its text, and would undo a number being typed.
+    for (const auto &[box, own, value] : {std::tuple(m_size, theme.size, m_shown.size), std::tuple(m_lineSpacing, theme.lineSpacing, m_shown.lineSpacing)}) {
+        const QSignalBlocker quiet(box);
+        if (const int shown = own.value_or(value); box->value() != shown)
+            box->setValue(shown);
+        setUsable(box, !own);
+    }
 }
 
 bool ColorsPage::hasChanges() const

@@ -22,45 +22,47 @@
 class ScintillaEditBase;
 
 // --- Version ------------------------------------------------------------
-// line_height.h 0.2.116
+// line_spacing.h 1.0.148
 
 // --- Version history ----------------------------------------------------
+// v1.0.148: Line spacing: 0 to 20 pixels added at the normal zoom, in place of a line height in percent
 // v0.2.116: Steps of 5
 // v0.2.114: Initial release
 
 namespace chrono_text {
 
-// How high the lines of a text are, in percent of the height that the font asks for. The extra room comes above and below the letters.
-namespace line_height {
+// The room between the lines of a text: pixels added to every line at the normal zoom, half above and half below the
+// letters. Zooming scales them with the text, so 4 at 11 points are 8 at 22 points.
+namespace line_spacing {
 
-constexpr int least = 100;
-constexpr int most = 200;
-constexpr int step = 5;
+constexpr int least = 0;
+constexpr int most = 20;
+constexpr int step = 1;
 
-// Gives a text area lines of this height, also after a change of the zoom.
-void set(ScintillaEditBase *area, int percent);
+// Gives a text area this room between its lines, also after a change of the zoom.
+void set(ScintillaEditBase *area, int pixels);
 // The height of a line without the extra room, for what is as large as the letters.
 int ofText(const ScintillaEditBase *area);
 // The height of the whole line, right also while the zoom changes.
 int ofLine(ScintillaEditBase *area);
 
-} // namespace line_height
+} // namespace line_spacing
 
-// Belongs to a text area whose lines are higher.
-class LineHeight : public QObject
+// Belongs to a text area with room between its lines.
+class LineSpacing : public QObject
 {
     Q_OBJECT
 
 public:
-    static LineHeight *find(const ScintillaEditBase *area);
-    explicit LineHeight(ScintillaEditBase *area);
+    static LineSpacing *find(const ScintillaEditBase *area);
+    explicit LineSpacing(ScintillaEditBase *area);
 
-    void setPercent(int percent);
+    void setPixels(int pixels);
     void fit();
 
 private:
     ScintillaEditBase *m_area;
-    int m_percent = line_height::least;
+    int m_pixels = line_spacing::least;
 };
 
 } // namespace chrono_text

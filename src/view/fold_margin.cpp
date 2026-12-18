@@ -17,7 +17,7 @@
 
 #include "view/fold_margin.h"
 
-#include "documents/line_height.h"
+#include "documents/line_spacing.h"
 #include "documents/part_colors.h"
 #include "documents/text_theme.h"
 #include "view/folding.h"
@@ -29,9 +29,10 @@
 #include <array>
 
 // --- Version ------------------------------------------------------------
-// fold_margin.cpp 0.2.114
+// fold_margin.cpp 1.0.148
 
 // --- Version history ----------------------------------------------------
+// v1.0.148: Uses line_spacing in place of line_height
 // v0.2.114: As wide as the letters ask for when the lines are higher
 // v0.2.101: Signs without a color inside show the margin, and the block with the caret can have that of the others
 // v0.2.98: What a theme gives no color has that of normal text
@@ -109,7 +110,7 @@ void FoldMargin::fit()
 {
     constexpr int narrowest = 9;
     constexpr double ofLine = 0.8;
-    const int width = m_isShown ? std::max(narrowest, static_cast<int>(static_cast<double>(line_height::ofText(m_area)) * ofLine)) : 0;
+    const int width = m_isShown ? std::max(narrowest, static_cast<int>(static_cast<double>(line_spacing::ofText(m_area)) * ofLine)) : 0;
     if (m_area->send(SCI_GETMARGINWIDTHN, margin) != width)
         m_area->send(SCI_SETMARGINWIDTHN, margin, width);
 }

@@ -24,7 +24,7 @@
 #include "documents/document_tabs.h"
 #include "documents/languages.h"
 #include "documents/lexer_setup.h"
-#include "documents/line_height.h"
+#include "documents/line_spacing.h"
 #include "documents/own_parts.h"
 #include "documents/part_colors.h"
 #include "printing/print_settings.h"
@@ -44,9 +44,10 @@
 #include <array>
 
 // --- Version ------------------------------------------------------------
-// text_styler.cpp 1.0.147
+// text_styler.cpp 1.0.148
 
 // --- Version history ----------------------------------------------------
+// v1.0.148: Line spacing in place of line height; installedFont; ownTheme
 // v1.0.147: A theme's font size is used within 4 to 72 points, those of the Size field
 // v1.0.142: A margin without a background of its own has that of the margin in the program's own theme
 // v0.2.121: One level of text area scaling for every tab
@@ -248,16 +249,25 @@ bool looksSame(const TextTheme &one, const TextTheme &other, const QString &lang
 
 } // namespace
 
-QString availableFont(const QString &name, const QString &instead)
+QString installedFont(const QString &name)
 {
     InstalledFonts &fonts = InstalledFonts::instance();
+    if (name.isEmpty())
+        return {};
     if (fonts.isInstalled(name))
         return name;
     static const QRegularExpression withMoreSigns(QStringLiteral("^(Cascadia (?:Code|Mono)) (?:PL|NF)$"), QRegularExpression::CaseInsensitiveOption);
     if (const QString plain = withMoreSigns.match(name).captured(1); !plain.isEmpty() && fonts.isInstalled(plain))
         return plain;
+    return {};
+}
+
+QString availableFont(const QString &name, const QString &instead)
+{
+    if (const QString installed = installedFont(name); !installed.isEmpty())
+        return installed;
     // Cascadia Mono comes with the program.
-    return fonts.isInstalled(instead) ? instead : QStringLiteral("Cascadia Mono");
+    return InstalledFonts::instance().isInstalled(instead) ? instead : QStringLiteral("Cascadia Mono");
 }
 
 ThemeStyle withFont(const QString &language, ThemeStyle style)
@@ -324,7 +334,7 @@ void applyThemeStyles(ScintillaEditBase *area, const TextTheme &theme, const QSt
     // 5: the named global colours.
     applyNamedColours(area, theme);
     // 6: the height of the lines, which follows the fonts above.
-    line_height::set(area, theme.lineHeight());
+    line_spacing::set(area, theme.lineSpacing());
 }
 
 void applyTextTheme(ScintillaEditBase *area, const TextTheme &theme, const QString &language)
@@ -384,6 +394,11 @@ void TextStyler::showFontsAgain()
 const TextTheme &TextStyler::theme() const
 {
     return m_theme;
+}
+
+TextTheme TextStyler::ownTheme() const
+{
+    return all_styles::applied(m_written, m_allStyles);
 }
 
 void TextStyler::showDark(bool dark)

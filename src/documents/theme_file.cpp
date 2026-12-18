@@ -17,7 +17,7 @@
 
 #include "documents/theme_file.h"
 
-#include "documents/line_height.h"
+#include "documents/line_spacing.h"
 
 #include <algorithm>
 #include <map>
@@ -25,9 +25,10 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// theme_file.cpp 0.2.114
+// theme_file.cpp 1.0.148
 
 // --- Version history ----------------------------------------------------
+// v1.0.148: Writes lineSpacing in place of lineHeight
 // v0.2.114: Writes the height of the lines
 // v0.2.99: Writes global styles that the file doesn't have yet
 // v0.1.65: A language that the file doesn't have is added to it
@@ -84,8 +85,8 @@ Values differences(const ThemeStyle &from, const ThemeStyle &to)
         values.emplace_back("fontStyle", written(to.fontStyle));
     if (from.fontSize != to.fontSize)
         values.emplace_back("fontSize", written(to.fontSize));
-    if (from.lineHeight != to.lineHeight)
-        values.emplace_back("lineHeight", QByteArray::number(to.lineHeight.value_or(line_height::least)));
+    if (from.lineSpacing != to.lineSpacing)
+        values.emplace_back("lineSpacing", QByteArray::number(to.lineSpacing.value_or(line_spacing::least)));
     return values;
 }
 

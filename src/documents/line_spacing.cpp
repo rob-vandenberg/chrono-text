@@ -15,7 +15,7 @@
 // You should have received a copy of the GNU Affero General Public License
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 
-#include "documents/line_height.h"
+#include "documents/line_spacing.h"
 
 #include <ScintillaEditBase.h>
 #include <Scintilla.h>
@@ -24,24 +24,25 @@
 #include <cmath>
 
 // --- Version ------------------------------------------------------------
-// line_height.cpp 0.2.114
+// line_spacing.cpp 1.0.148
 
 // --- Version history ----------------------------------------------------
+// v1.0.148: Line spacing: pixels added at the normal zoom, scaled with the text when it is zoomed
 // v0.2.114: Initial release
 
 namespace chrono_text {
 
-namespace line_height {
+namespace line_spacing {
 
-void set(ScintillaEditBase *area, int percent)
+void set(ScintillaEditBase *area, int pixels)
 {
-    LineHeight *own = LineHeight::find(area);
+    LineSpacing *own = LineSpacing::find(area);
     if (own == nullptr) {
-        if (percent == least)
+        if (pixels == least)
             return;
-        own = new LineHeight(area);
+        own = new LineSpacing(area);
     }
-    own->setPercent(percent);
+    own->setPixels(pixels);
 }
 
 int ofText(const ScintillaEditBase *area)
@@ -51,35 +52,39 @@ int ofText(const ScintillaEditBase *area)
 
 int ofLine(ScintillaEditBase *area)
 {
-    if (LineHeight *own = LineHeight::find(area); own != nullptr)
+    if (LineSpacing *own = LineSpacing::find(area); own != nullptr)
         own->fit();
     return static_cast<int>(area->send(SCI_TEXTHEIGHT));
 }
 
-} // namespace line_height
+} // namespace line_spacing
 
-LineHeight *LineHeight::find(const ScintillaEditBase *area)
+LineSpacing *LineSpacing::find(const ScintillaEditBase *area)
 {
-    return area->findChild<LineHeight *>(Qt::FindDirectChildrenOnly);
+    return area->findChild<LineSpacing *>(Qt::FindDirectChildrenOnly);
 }
 
-LineHeight::LineHeight(ScintillaEditBase *area)
+LineSpacing::LineSpacing(ScintillaEditBase *area)
     : QObject(area)
     , m_area(area)
 {
-    connect(area, &ScintillaEditBase::zoom, this, &LineHeight::fit);
+    connect(area, &ScintillaEditBase::zoom, this, &LineSpacing::fit);
 }
 
-void LineHeight::setPercent(int percent)
+void LineSpacing::setPixels(int pixels)
 {
-    m_percent = std::clamp(percent, line_height::least, line_height::most);
+    m_pixels = std::clamp(pixels, line_spacing::least, line_spacing::most);
     fit();
 }
 
-void LineHeight::fit()
+void LineSpacing::fit()
 {
-    constexpr double whole = 100;
-    const int extra = static_cast<int>(std::lround(line_height::ofText(m_area) * (m_percent - whole) / whole));
+    // The zoom adds whole points to every size, never below one point, as Scintilla does: the room grows with the letters.
+    constexpr double perPoint = SC_FONT_SIZE_MULTIPLIER;
+    constexpr double leastZoomed = 1;  // points
+    const double normal = static_cast<double>(m_area->send(SCI_STYLEGETSIZEFRACTIONAL, STYLE_DEFAULT)) / perPoint;
+    const double zoomed = std::max(normal + static_cast<double>(m_area->send(SCI_GETZOOM)), leastZoomed);
+    const int extra = normal > 0 ? static_cast<int>(std::lround(m_pixels * zoomed / normal)) : m_pixels;
     const int above = extra / 2;
     const int below = extra - above;
     if (m_area->send(SCI_GETEXTRAASCENT) != above)

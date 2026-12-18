@@ -17,26 +17,30 @@
 
 #pragma once
 
+#include "documents/line_spacing.h"
 #include "documents/text_theme.h"
 
 #include <QString>
 
+#include <optional>
+
 class QSettings;
 
 // --- Version ------------------------------------------------------------
-// text_font.h 0.2.116
+// text_font.h 1.0.148
 
 // --- Version history ----------------------------------------------------
+// v1.0.148: Line spacing in place of line height; ThemeValues and ofTheme
 // v0.2.116: Cascadia Mono at first; a font of the theme that is missing becomes that of Settings; whether the lists show only monospaced fonts
 // v0.2.115: Initial release
 
 namespace chrono_text {
 
-// Settings › Text area › Theme: the font, size and line height of the text, and whether a theme may have its own.
+// Settings › Text area › Theme: the font, size and line spacing of the text, and whether a theme may have its own.
 struct TextFont {
     QString family = QStringLiteral("Cascadia Mono");  // it comes with the program
     int size = 10;  // points, as Default Style of the themes that come with the program
-    int lineHeight = 100;  // percent
+    int lineSpacing = line_spacing::least;  // pixels at the normal zoom
     bool themesDecide = true;
 
     bool operator==(const TextFont &) const = default;
@@ -50,8 +54,17 @@ void keep(QSettings &settings, const TextFont &font);
 // Whether the lists of fonts show only those that are monospaced (at first they do).
 bool onlyMonospaced(const QSettings *settings);
 void keepOnlyMonospaced(QSettings &settings, bool isOn);
-// Themes decide: what Default Style lacks is taken from here, and a font that isn't on this computer becomes this one. Else every style has this font and size, and the text this line height; the rest stays the theme's.
+// Themes decide: what Default Style lacks is taken from here, and a font that isn't on this computer becomes this one. Else every style has this font and size, and the text this line spacing; the rest stays the theme's.
 TextTheme applied(TextTheme theme, const TextFont &font);
+
+// What the Default Style of a theme sets itself, and so wins over Settings while themes decide; empty where Settings
+// counts. A font that isn't on this computer is not set: Settings' font is used in its place.
+struct ThemeValues {
+    std::optional<QString> family;
+    std::optional<int> size;
+    std::optional<int> lineSpacing;
+};
+ThemeValues ofTheme(const TextTheme &theme);
 
 } // namespace text_font
 

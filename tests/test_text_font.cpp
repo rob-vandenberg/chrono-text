@@ -17,7 +17,7 @@
 
 #include "theme_editor_fixture.h"
 
-#include "documents/line_height.h"
+#include "documents/line_spacing.h"
 #include "documents/text_font.h"
 #include "menu_table.h"
 #include "printing/print_settings.h"
@@ -33,9 +33,10 @@
 
 
 // --- Version ------------------------------------------------------------
-// test_text_font.cpp 1.0.147
+// test_text_font.cpp 1.0.148
 
 // --- Version history ----------------------------------------------------
+// v1.0.148: Line spacing: every step changes the line, the zoom scales it, Settings greys what the theme sets
 // v1.0.147: The font sizes are number fields: up raises the size, at once; a size outside 4 to 72 is the nearest
 // v1.0.133: Uses the Chrono C++ library
 // v0.2.123: The new default themes, Chrono Light and Chrono Dark
@@ -56,9 +57,10 @@ private slots:
     void cleanup() { finish(); }
 
     void upRaisesTheSizeAndItShowsAtOnce();
-    void theLineHeightShowsAtNormalTextOnly();
-    void theLineHeightIsAppliedSavedAndRead();
-    void aLineHeightOutOfItsLimitsIsNone();
+    void theLineSpacingShowsAtNormalTextOnly();
+    void theLineSpacingIsAppliedSavedAndRead();
+    void theZoomScalesTheLineSpacing();
+    void aLineSpacingOutOfItsLimitsIsNone();
     void theGroupStartsWithItsFirstValues();
     void themesThatDecideKeepTheirOwnFont();
     void aThemeWithoutAFontTakesThatOfSettings();
@@ -70,6 +72,7 @@ private slots:
     void aFontOfTheThemeThatIsMissingIsThatOfSettings();
     void theFontListsHaveFixedWidths();
     void aSizeOutsideTheLimitsIsTheNearest();
+    void settingsGreysWhatTheThemeSets();
 
 private:
     ColorsPage *settingsPage();
@@ -119,69 +122,87 @@ void TestTextFont::upRaisesTheSizeAndItShowsAtOnce()
     QCOMPARE(size(STYLE_DEFAULT), 17);
 }
 
-void TestTextFont::theLineHeightShowsAtNormalTextOnly()
+void TestTextFont::theLineSpacingShowsAtNormalTextOnly()
 {
     window()->showLanguage({});
-    QVERIFY(page()->lineHeightBox()->isVisibleTo(page()));
-    QCOMPARE(page()->lineHeightBox()->value(), 100);
-    QCOMPARE(page()->lineHeightBox()->singleStep(), 5);
-    QCOMPARE(page()->lineHeightBox()->minimum(), 100);
-    QCOMPARE(page()->lineHeightBox()->maximum(), 200);
+    QVERIFY(page()->lineSpacingBox()->isVisibleTo(page()));
+    QCOMPARE(page()->lineSpacingBox()->value(), line_spacing::least);
+    QCOMPARE(page()->lineSpacingBox()->singleStep(), line_spacing::step);
+    QCOMPARE(page()->lineSpacingBox()->minimum(), line_spacing::least);
+    QCOMPARE(page()->lineSpacingBox()->maximum(), line_spacing::most);
+    QVERIFY(page()->lineSpacingBox()->suffix().isEmpty());
     choose("Bookmark sign");
-    QVERIFY(!page()->lineHeightBox()->isVisibleTo(page()));
+    QVERIFY(!page()->lineSpacingBox()->isVisibleTo(page()));
     window()->showLanguage("cpp");
-    QVERIFY(!page()->lineHeightBox()->isVisibleTo(page()));
+    QVERIFY(!page()->lineSpacingBox()->isVisibleTo(page()));
 }
 
-void TestTextFont::theLineHeightIsAppliedSavedAndRead()
+void TestTextFont::theLineSpacingIsAppliedSavedAndRead()
 {
     window()->showLanguage({});
+    area()->send(SCI_SETZOOM, 0);  // the value is the number of pixels at the normal zoom
     const int text = static_cast<int>(area()->send(SCI_TEXTHEIGHT));
-    page()->lineHeightBox()->setValue(150);
-    const int above = static_cast<int>(area()->send(SCI_GETEXTRAASCENT));
-    const int below = static_cast<int>(area()->send(SCI_GETEXTRADESCENT));
-    QCOMPARE(above + below, static_cast<int>(std::lround(text * 0.5)));
-    QVERIFY(below == above || below == above + 1);  // an odd pixel below
-    QCOMPARE(static_cast<int>(area()->send(SCI_TEXTHEIGHT)), text + above + below);
-    // It follows the zoom.
-    area()->send(SCI_SETZOOM, 4);
-    QCOMPARE(static_cast<int>(area()->send(SCI_GETEXTRAASCENT) + area()->send(SCI_GETEXTRADESCENT)),
-             static_cast<int>(std::lround(line_height::ofText(area()) * 0.5)));
-    area()->send(SCI_SETZOOM, 0);
+    // Every step changes the line: by one pixel at the normal zoom.
+    for (int pixels = line_spacing::least; pixels <= line_spacing::most; pixels += line_spacing::step) {
+        page()->lineSpacingBox()->setValue(pixels);
+        QCOMPARE(static_cast<int>(area()->send(SCI_TEXTHEIGHT)), text + pixels);
+    }
+    page()->lineSpacingBox()->setValue(5);
+    QCOMPARE(area()->send(SCI_GETEXTRAASCENT), 2);
+    QCOMPARE(area()->send(SCI_GETEXTRADESCENT), 3);  // an odd pixel below
     // Typed as it is.
-    page()->lineHeightBox()->setValue(115);
+    page()->lineSpacingBox()->setValue(4);
     window()->applyButton()->click();
     const QByteArray saved = read(folder() + "themes/chrono-light.xml");
     const qsizetype start = saved.indexOf("name=\"Default Style\"");
-    QVERIFY(saved.mid(start, saved.indexOf("/>", start) - start).contains("lineHeight=\"115\""));
-    QCOMPARE(text_themes::load("chrono-light.xml").lineHeight(), 115);
+    QVERIFY(saved.mid(start, saved.indexOf("/>", start) - start).contains("lineSpacing=\"4\""));
+    QCOMPARE(text_themes::load("chrono-light.xml").lineSpacing(), 4);
     reopen();
     window()->showLanguage({});
-    QCOMPARE(page()->lineHeightBox()->value(), 115);
-    QVERIFY(area()->send(SCI_GETEXTRADESCENT) > 0);
+    QCOMPARE(page()->lineSpacingBox()->value(), 4);
+    QCOMPARE(static_cast<int>(area()->send(SCI_TEXTHEIGHT)), text + 4);
     // Cancel brings it back.
-    const auto extra = area()->send(SCI_GETEXTRADESCENT);
-    page()->lineHeightBox()->setValue(200);
-    QVERIFY(area()->send(SCI_GETEXTRADESCENT) > extra);
+    page()->lineSpacingBox()->setValue(line_spacing::most);
+    QCOMPARE(static_cast<int>(area()->send(SCI_TEXTHEIGHT)), text + line_spacing::most);
     answer("Discard", [this] { QTest::keyClick(window(), Qt::Key_Escape); });
     QTRY_VERIFY(window() == nullptr);
-    QCOMPARE(area()->send(SCI_GETEXTRADESCENT), extra);
+    QCOMPARE(static_cast<int>(area()->send(SCI_TEXTHEIGHT)), text + 4);
 }
 
-void TestTextFont::aLineHeightOutOfItsLimitsIsNone()
+void TestTextFont::theZoomScalesTheLineSpacing()
+{
+    window()->showLanguage({});
+    area()->send(SCI_SETZOOM, 0);
+    page()->lineSpacingBox()->setValue(4);
+    const auto added = [this] { return static_cast<int>(area()->send(SCI_GETEXTRAASCENT) + area()->send(SCI_GETEXTRADESCENT)); };
+    QCOMPARE(added(), 4);
+    // Normal text has 10 points: twice as large, twice the room; and back.
+    area()->send(SCI_SETZOOM, 10);
+    QCOMPARE(added(), 8);
+    area()->send(SCI_SETZOOM, 5);
+    QCOMPARE(added(), 6);
+    area()->send(SCI_SETZOOM, -5);
+    QCOMPARE(added(), 2);
+    area()->send(SCI_SETZOOM, 0);
+    QCOMPARE(added(), 4);
+}
+
+void TestTextFont::aLineSpacingOutOfItsLimitsIsNone()
 {
     const auto read = [](const QByteArray &value) {
         const QByteArray text = "<NotepadPlus><GlobalStyles><WidgetStyle name=\"Default Style\" styleID=\"32\" fgColor=\"000000\" bgColor=\"FFFFFF\""
                                 + value + " /></GlobalStyles></NotepadPlus>";
         const std::optional<TextTheme> theme = text_themes::parse(text);
-        return theme ? theme->global("Default Style")->lineHeight : std::optional<int>(-1);
+        return theme ? theme->global("Default Style")->lineSpacing : std::optional<int>(-1);
     };
     QCOMPARE(read(""), std::optional<int>());
-    QCOMPARE(read(" lineHeight=\"99\""), std::optional<int>());
-    QCOMPARE(read(" lineHeight=\"201\""), std::optional<int>());
-    QCOMPARE(read(" lineHeight=\"x\""), std::optional<int>());
-    QCOMPARE(read(" lineHeight=\"100\""), std::optional<int>(100));
-    QCOMPARE(read(" lineHeight=\"200\""), std::optional<int>(200));
+    QCOMPARE(read(" lineSpacing=\"-1\""), std::optional<int>());
+    QCOMPARE(read(" lineSpacing=\"21\""), std::optional<int>());
+    QCOMPARE(read(" lineSpacing=\"x\""), std::optional<int>());
+    QCOMPARE(read(" lineSpacing=\"0\""), std::optional<int>(line_spacing::least));
+    QCOMPARE(read(" lineSpacing=\"20\""), std::optional<int>(line_spacing::most));
+    // The line height of before is not read.
+    QCOMPARE(read(" lineHeight=\"150\""), std::optional<int>());
 }
 
 void TestTextFont::theGroupStartsWithItsFirstValues()
@@ -192,11 +213,14 @@ void TestTextFont::theGroupStartsWithItsFirstValues()
     QCOMPARE(page->sizeBox()->minimum(), PrintSettings::leastSize);
     QCOMPARE(page->sizeBox()->maximum(), PrintSettings::mostSize);
     QVERIFY(page->sizeBox()->specialValueText().isEmpty());  // no "Same as normal text" here
-    QCOMPARE(page->lineHeightBox()->value(), 100);
-    QCOMPARE(page->lineHeightBox()->singleStep(), 5);
+    QCOMPARE(page->lineSpacingBox()->value(), line_spacing::least);
+    QCOMPARE(page->lineSpacingBox()->singleStep(), line_spacing::step);
+    QCOMPARE(page->lineSpacingBox()->minimum(), line_spacing::least);
+    QCOMPARE(page->lineSpacingBox()->maximum(), line_spacing::most);
     QVERIFY(page->themesDecideBox()->isChecked());
     QCOMPARE(page->familyList()->findText("Noto Sans 950u"), -1);
-    // Up raises the size, as in the Theme Editor.
+    // Up raises the size, as in the Theme Editor; the default theme sets a size, so only without themes.
+    page->themesDecideBox()->setChecked(false);
     key(page->sizeBox(), Qt::Key_Up);
     QCOMPARE(page->sizeBox()->value(), 11);
     QVERIFY(page->hasChanges());
@@ -209,9 +233,9 @@ void TestTextFont::themesThatDecideKeepTheirOwnFont()
     ColorsPage *page = settingsPage();
     page->familyList()->setCurrentIndex(page->familyList()->findText("Cascadia Mono"));
     emit page->familyList()->activated(page->familyList()->currentIndex());
-    page->lineHeightBox()->setValue(150);
+    page->lineSpacingBox()->setValue(4);
     applySettings();
-    // The default theme has Courier New at 10 points and no line height: only that comes from Settings.
+    // The default theme has Courier New at 10 points and no line spacing: only that comes from Settings.
     QCOMPARE(font(STYLE_DEFAULT), before);
     QCOMPARE(size(STYLE_DEFAULT), 10);
     QVERIFY(area()->send(SCI_GETEXTRADESCENT) > 0);
@@ -248,12 +272,12 @@ void TestTextFont::withoutThemesEveryPartHasTheFontOfSettings()
     const bool wasBold = area()->send(SCI_STYLEGETBOLD, cppWord) != 0;
     const auto foreground = area()->send(SCI_STYLEGETFORE, cppWord);
     ColorsPage *page = settingsPage();
+    page->themesDecideBox()->setChecked(false);
     page->familyList()->setCurrentIndex(page->familyList()->findText("Cascadia Mono"));
     emit page->familyList()->activated(page->familyList()->currentIndex());
     page->sizeBox()->selectAll();
     QTest::keyClicks(page->sizeBox(), "14");
-    page->lineHeightBox()->setValue(120);
-    page->themesDecideBox()->setChecked(false);
+    page->lineSpacingBox()->setValue(3);
     QCOMPARE(font(cppWord), QByteArray("Cascadia Mono"));  // at once
     applySettings();
     for (const int style : {STYLE_DEFAULT, cppWord, STYLE_LINENUMBER, 1, 6}) {
@@ -278,7 +302,7 @@ void TestTextFont::theThemeEditorGreysWhatSettingsDecides()
     settings->themesDecideBox()->setChecked(false);
     applySettings();
     window()->showLanguage({});
-    for (QWidget *field : std::initializer_list<QWidget *>{page()->fontList(), page()->sizeBox(), page()->lineHeightBox()})
+    for (QWidget *field : std::initializer_list<QWidget *>{page()->fontList(), page()->sizeBox(), page()->lineSpacingBox()})
         QVERIFY(!field->isEnabled());
     QVERIFY(page()->boldBox()->isEnabled());
     // They show what is in use, not the Courier New of the theme.
@@ -302,8 +326,8 @@ void TestTextFont::paperHasTheFontOfTheScreen()
     ColorsPage *page = settingsPage();
     page->familyList()->setCurrentIndex(page->familyList()->findText("Cascadia Mono"));
     emit page->familyList()->activated(page->familyList()->currentIndex());
-    key(page->sizeBox(), Qt::Key_Up);
     page->themesDecideBox()->setChecked(false);
+    key(page->sizeBox(), Qt::Key_Up);
     applySettings();
     area()->send(SCI_SETZOOM, 3);  // the zoom stays on the screen
     const PrintStyles paper(area(), PrintSettings::Colors::AsOnScreen, resolution);
@@ -318,34 +342,43 @@ void TestTextFont::theValuesAreKeptExportedAndRestored()
 {
     window()->closeWithoutAsking();
     ColorsPage *page = settingsPage();
-    page->lineHeightBox()->setValue(130);
+    page->lineSpacingBox()->setValue(7);
     page->themesDecideBox()->setChecked(false);
     key(page->sizeBox(), Qt::Key_Up);
     applySettings();
-    QCOMPARE(m_settings->value("editor/line-height").toInt(), 130);
+    QCOMPARE(m_settings->value("editor/line-spacing").toInt(), 7);
     QCOMPARE(m_settings->value("editor/font-size").toInt(), 11);
     QCOMPARE(m_settings->value("editor/font-family").toString(), QString("Cascadia Mono"));
     QCOMPARE(m_settings->value("editor/themes-choose-font").toBool(), false);
     // Export and import.
     QSettings exported(m_folder->filePath("exported.ini"), QSettings::IniFormat);
     page->write(exported);
-    QCOMPARE(exported.value("editor/line-height").toInt(), 130);
+    QCOMPARE(exported.value("editor/line-spacing").toInt(), 7);
     exported.setValue("editor/font-size", 16);
-    exported.setValue("editor/themes-choose-font", true);
     page->load(exported);
     QCOMPARE(page->sizeBox()->value(), 16);
+    QVERIFY(!page->themesDecideBox()->isChecked());
+    // With themes, the field shows the size the default theme sets.
+    exported.setValue("editor/themes-choose-font", true);
+    page->load(exported);
+    QCOMPARE(page->sizeBox()->value(), 10);
+    QVERIFY(!page->sizeBox()->isEnabled());
     QVERIFY(page->themesDecideBox()->isChecked());
     QVERIFY(page->hasChanges());
     // Values out of their limits, and a factory reset, are the first values.
     QSettings wrong(m_folder->filePath("wrong.ini"), QSettings::IniFormat);
     wrong.setValue("editor/font-size", 0);
-    wrong.setValue("editor/line-height", 250);
+    wrong.setValue("editor/line-spacing", line_spacing::most + 1);
     wrong.setValue("editor/font-family", "");
     QCOMPARE(text_font::kept(&wrong), TextFont());
     QSettings empty(m_folder->filePath("empty.ini"), QSettings::IniFormat);
     QCOMPARE(text_font::kept(&empty), TextFont());
+    // The line height of before is not read.
+    QSettings before(m_folder->filePath("before.ini"), QSettings::IniFormat);
+    before.setValue("editor/line-height", 150);
+    QCOMPARE(text_font::kept(&before).lineSpacing, line_spacing::least);
     page->restoreDefaults();
-    QCOMPARE(page->lineHeightBox()->value(), 100);
+    QCOMPARE(page->lineSpacingBox()->value(), line_spacing::least);
     QCOMPARE(page->sizeBox()->value(), 10);
     QVERIFY(page->themesDecideBox()->isChecked());
 }
@@ -360,7 +393,7 @@ void TestTextFont::theFontGroupWorksAtOnceAndCancelBringsItBack()
     emit page->familyList()->activated(page->familyList()->currentIndex());
     page->themesDecideBox()->setChecked(false);
     key(page->sizeBox(), Qt::Key_Up);
-    page->lineHeightBox()->setValue(150);
+    page->lineSpacingBox()->setValue(6);
     // In the tabs at once, before Apply or OK.
     QCOMPARE(font(cppWord), QByteArray("Source Code Pro"));
     QCOMPARE(size(cppWord), 11);
@@ -454,6 +487,59 @@ void TestTextFont::aSizeOutsideTheLimitsIsTheNearest()
         window()->showLanguage({});
         QCOMPARE(page()->sizeBox()->value(), used);
     }
+}
+
+void TestTextFont::settingsGreysWhatTheThemeSets()
+{
+    window()->closeWithoutAsking();
+    const QByteArray normal = "fontName=\"Courier New\" fontStyle=\"0\" fontSize=\"10\"";
+    QByteArray own = read(":/data/themes/chrono-light.xml");
+    own.replace(normal, "fontName=\"Source Code Pro\" fontStyle=\"0\" fontSize=\"12\" lineSpacing=\"3\"");
+    write(folder() + "themes/Own.xml", own);
+    QByteArray plain = read(":/data/themes/chrono-light.xml");
+    plain.replace(normal, "fontStyle=\"0\"");
+    write(folder() + "themes/Plain.xml", plain);
+    m_window->textStyler()->readThemesAgain();
+    area()->send(SCI_SETZOOM, 0);
+    ColorsPage *page = settingsPage();
+    const auto isFree = [page](bool family, bool size, bool spacing) {
+        return page->familyList()->isEnabled() == family && page->sizeBox()->isEnabled() == size && page->lineSpacingBox()->isEnabled() == spacing;
+    };
+    const auto shows = [page](const QString &family, int size, int spacing) {
+        return page->familyList()->currentText() == family && page->sizeBox()->value() == size && page->lineSpacingBox()->value() == spacing;
+    };
+    const auto added = [this] { return static_cast<int>(area()->send(SCI_GETEXTRAASCENT) + area()->send(SCI_GETEXTRADESCENT)); };
+    const auto useTheme = [page](const QString &name) {
+        const int index = page->lightList()->findData(name);
+        QVERIFY(index >= 0);
+        page->lightList()->setCurrentIndex(index);
+        emit page->lightList()->activated(index);
+    };
+    // The default theme sets only its size: its Courier New isn't on this computer, so Settings' font is used.
+    QVERIFY(isFree(true, false, true));
+    QVERIFY(shows("Cascadia Mono", 10, line_spacing::least));
+    page->lineSpacingBox()->setValue(2);
+    QCOMPARE(added(), 2);
+    // A theme that sets all three: grey with its values, at once.
+    useTheme("Own.xml");
+    QVERIFY(isFree(false, false, false));
+    QVERIFY(shows("Source Code Pro", 12, 3));
+    QCOMPARE(font(STYLE_DEFAULT), QByteArray("Source Code Pro"));
+    QCOMPARE(size(STYLE_DEFAULT), 12);
+    QCOMPARE(added(), 3);
+    // Unticked, all three are free with Settings' values; ticked again, grey again.
+    page->themesDecideBox()->setChecked(false);
+    QVERIFY(isFree(true, true, true));
+    QVERIFY(shows("Cascadia Mono", 10, 2));
+    QCOMPARE(added(), 2);
+    page->themesDecideBox()->setChecked(true);
+    QVERIFY(isFree(false, false, false));
+    QVERIFY(shows("Source Code Pro", 12, 3));
+    // A theme that sets none of them: all free.
+    useTheme("Plain.xml");
+    QVERIFY(isFree(true, true, true));
+    QVERIFY(shows("Cascadia Mono", 10, 2));
+    QCOMPARE(added(), 2);
 }
 
 QTEST_MAIN(TestTextFont)

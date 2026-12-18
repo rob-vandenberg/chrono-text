@@ -21,7 +21,7 @@
 #include "settings/settings_folder.h"
 
 #include "documents/derived_styles.h"
-#include "documents/line_height.h"
+#include "documents/line_spacing.h"
 
 #include <QCoreApplication>
 #include <QDir>
@@ -33,9 +33,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// text_theme.cpp 0.2.123
+// text_theme.cpp 1.0.148
 
 // --- Version history ----------------------------------------------------
+// v1.0.148: lineSpacing in place of lineHeight; a lineHeight of before is not read
 // v0.2.123: The new default themes, Chrono Light and Chrono Dark
 // v0.2.115: A line height of 100 that a theme names counts as its own
 // v0.2.114: The height of the lines
@@ -84,8 +85,9 @@ ThemeStyle style(QXmlStreamReader &reader)
     style.fontName = attributes.value(QStringLiteral("fontName")).toString();
     style.fontStyle = number(attributes, QStringLiteral("fontStyle"));
     style.fontSize = number(attributes, QStringLiteral("fontSize"));
-    if (const std::optional<int> height = number(attributes, QStringLiteral("lineHeight")); height && *height >= line_height::least && *height <= line_height::most)
-        style.lineHeight = height;
+    // A lineHeight of before is not read.
+    if (const std::optional<int> spacing = number(attributes, QStringLiteral("lineSpacing")); spacing && *spacing >= line_spacing::least && *spacing <= line_spacing::most)
+        style.lineSpacing = spacing;
     style.keywordClass = attributes.value(QStringLiteral("keywordClass")).toString();
     style.extraWords = reader.readElementText(QXmlStreamReader::SkipChildElements).simplified();
     return style;
@@ -146,10 +148,10 @@ QColor TextTheme::backgroundOf(const QString &name) const
     return style != nullptr && style->background ? *style->background : normalBackground();
 }
 
-int TextTheme::lineHeight() const
+int TextTheme::lineSpacing() const
 {
     const ThemeStyle *normal = global(QStringLiteral("Default Style"));
-    return normal == nullptr ? line_height::least : normal->lineHeight.value_or(line_height::least);
+    return normal == nullptr ? line_spacing::least : normal->lineSpacing.value_or(line_spacing::least);
 }
 
 namespace text_themes {

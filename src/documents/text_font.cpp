@@ -17,7 +17,7 @@
 
 #include "documents/text_font.h"
 
-#include "documents/line_height.h"
+#include "documents/line_spacing.h"
 #include "documents/text_styler.h"
 #include "printing/print_settings.h"
 
@@ -26,9 +26,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// text_font.cpp 1.0.147
+// text_font.cpp 1.0.148
 
 // --- Version history ----------------------------------------------------
+// v1.0.148: Line spacing (editor/line-spacing) in place of line height; ofTheme says what the theme in use sets itself
 // v1.0.147: A kept size is limited to 4 to 72 points, those of the Font size field
 // v0.2.116: Cascadia Mono at first; a font of the theme that is missing becomes that of Settings; whether the lists show only monospaced fonts
 // v0.2.115: Initial release
@@ -39,7 +40,7 @@ namespace {
 
 const QString familyKey = QStringLiteral("editor/font-family");
 const QString sizeKey = QStringLiteral("editor/font-size");
-const QString lineHeightKey = QStringLiteral("editor/line-height");
+const QString lineSpacingKey = QStringLiteral("editor/line-spacing");  // editor/line-height of before is not read
 const QString themesDecideKey = QStringLiteral("editor/themes-choose-font");
 const QString onlyMonospacedKey = QStringLiteral("editor/only-monospaced-fonts");
 const QString defaultName = QStringLiteral("Default Style");
@@ -59,8 +60,8 @@ TextFont kept(const QSettings *settings)
     // A size of before, outside the limits of the field, becomes the nearest one: the field always shows the size in use.
     if (const int size = settings->value(sizeKey).toInt(&isNumber); isNumber && size > 0)
         font.size = std::clamp(size, PrintSettings::leastSize, PrintSettings::mostSize);
-    if (const int percent = settings->value(lineHeightKey).toInt(&isNumber); isNumber && percent >= line_height::least && percent <= line_height::most)
-        font.lineHeight = percent;
+    if (const int pixels = settings->value(lineSpacingKey).toInt(&isNumber); isNumber && pixels >= line_spacing::least && pixels <= line_spacing::most)
+        font.lineSpacing = pixels;
     font.themesDecide = settings->value(themesDecideKey, font.themesDecide).toBool();
     return font;
 }
@@ -69,7 +70,7 @@ void keep(QSettings &settings, const TextFont &font)
 {
     settings.setValue(familyKey, font.family);
     settings.setValue(sizeKey, font.size);
-    settings.setValue(lineHeightKey, font.lineHeight);
+    settings.setValue(lineSpacingKey, font.lineSpacing);
     settings.setValue(themesDecideKey, font.themesDecide);
 }
 
@@ -99,8 +100,8 @@ TextTheme applied(TextTheme theme, const TextFont &font)
                 style.fontName = font.family;
             if (style.fontSize.value_or(0) <= 0)
                 style.fontSize = font.size;
-            if (!style.lineHeight)
-                style.lineHeight = font.lineHeight;
+            if (!style.lineSpacing)
+                style.lineSpacing = font.lineSpacing;
         }
         for (LexerTheme &lexer : theme.lexers) {
             for (ThemeStyle &style : lexer.styles)
@@ -115,13 +116,27 @@ TextTheme applied(TextTheme theme, const TextFont &font)
     for (ThemeStyle &style : theme.globals) {
         take(style);
         if (style.name == defaultName)
-            style.lineHeight = font.lineHeight;
+            style.lineSpacing = font.lineSpacing;
     }
     for (LexerTheme &lexer : theme.lexers) {
         for (ThemeStyle &style : lexer.styles)
             take(style);
     }
     return theme;
+}
+
+ThemeValues ofTheme(const TextTheme &theme)
+{
+    ThemeValues values;
+    const ThemeStyle *normal = theme.global(defaultName);
+    if (normal == nullptr)
+        return values;
+    if (const QString installed = installedFont(normal->fontName); !installed.isEmpty())
+        values.family = installed;
+    if (normal->fontSize.value_or(0) > 0)
+        values.size = std::clamp(*normal->fontSize, PrintSettings::leastSize, PrintSettings::mostSize);
+    values.lineSpacing = normal->lineSpacing;
+    return values;
 }
 
 } // namespace text_font

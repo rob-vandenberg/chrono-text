@@ -26,9 +26,10 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// text_theme.h 0.2.123
+// text_theme.h 1.0.148
 
 // --- Version history ----------------------------------------------------
+// v1.0.148: lineSpacing in place of lineHeight
 // v0.2.123: The new default themes, Chrono Light and Chrono Dark
 // v0.2.114: The height of the lines
 // v0.2.98: What a theme gives no color has that of normal text
@@ -61,8 +62,8 @@ struct ThemeStyle {
     // The langs.xml list the style belongs to, and the user's own extra words for it.
     QString keywordClass;
     QString extraWords;
-    // Only of the Default Style, and only in this program's themes: the height of the lines, in percent. Empty: 100.
-    std::optional<int> lineHeight;
+    // Only of the Default Style, and only in this program's themes: the room between the lines, line_spacing. Empty: none.
+    std::optional<int> lineSpacing;
 
     bool operator==(const ThemeStyle &) const = default;
     // Sets foreground and background again after a change of the written ones.
@@ -98,8 +99,8 @@ struct TextTheme {
     QColor normalBackground() const;
     QColor textOf(const QString &name) const;
     QColor backgroundOf(const QString &name) const;
-    // Of the whole text, in percent.
-    int lineHeight() const;
+    // Of the whole text: the room between the lines, line_spacing.
+    int lineSpacing() const;
     bool operator==(const TextTheme &) const = default;
 };
 

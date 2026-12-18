@@ -33,9 +33,10 @@
 class ScintillaEditBase;
 
 // --- Version ------------------------------------------------------------
-// text_styler.h 0.2.121
+// text_styler.h 1.0.148
 
 // --- Version history ----------------------------------------------------
+// v1.0.148: installedFont and ownTheme
 // v0.2.121: One level of text area scaling for every tab
 // v0.2.116: A font that is missing becomes the one given, at last Cascadia Mono
 // v0.2.115: The font, size and line height of Settings
@@ -68,6 +69,8 @@ void applyTextTheme(ScintillaEditBase *area, const TextTheme &theme, const QStri
 void applyThemeStyles(ScintillaEditBase *area, const TextTheme &theme, const QString &language);
 // The font a theme names, or the program's own monospaced font when the system does not have it. A Cascadia with more signs becomes the plain one.
 QString availableFont(const QString &name, const QString &instead = QStringLiteral("Cascadia Mono"));
+// The font a theme names as this computer has it, a Cascadia with more signs as the plain one; empty when it has none.
+QString installedFont(const QString &name);
 // The style as it is used: that of MS-DOS Style has a font of its own when the theme gives it none.
 ThemeStyle withFont(const QString &language, ThemeStyle style);
 
@@ -89,6 +92,8 @@ public:
 
     // The theme as it is shown, with the values for all styles.
     const TextTheme &theme() const;
+    // The theme in use with the values for all styles, before Settings › Text area › Theme gives it its font, size and line spacing.
+    TextTheme ownTheme() const;
     const QString &themeInUse() const;
     // Uses this in place of the file of that theme, which is not changed, until forgetChanges().
     void showChanged(const QString &themeName, const TextTheme &theme);

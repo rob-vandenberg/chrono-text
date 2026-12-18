@@ -23,9 +23,10 @@
 class QTimer;
 
 // --- Version ------------------------------------------------------------
-// theme_page.h 1.0.147
+// theme_page.h 1.0.148
 
 // --- Version history ----------------------------------------------------
+// v1.0.148: Line spacing in place of Line height
 // v1.0.147: Size is a number field; its lowest step is "Same as normal text"
 // v0.2.116: The list of fonts is a FontFamilyList, with Only monospaced
 // v0.2.115: The list of sizes is a FontSizeList; Font, Size and Line height are grey while Settings decides
@@ -76,7 +77,7 @@ public:
     QCheckBox *onlyMonospacedBox() const { return m_onlyMonospaced; }
     QSpinBox *sizeBox() const { return m_size; }
     // Of normal text on the page of all languages alone.
-    QSpinBox *lineHeightBox() const { return m_lineHeight; }
+    QSpinBox *lineSpacingBox() const { return m_lineSpacing; }
     QCheckBox *boldBox() const { return m_bold; }
     QCheckBox *italicBox() const { return m_italic; }
     QCheckBox *underlineBox() const { return m_underline; }
@@ -132,7 +133,7 @@ private:
     FontFamilyList *m_fonts;
     QCheckBox *m_onlyMonospaced;
     QSpinBox *m_size;
-    QSpinBox *m_lineHeight;
+    QSpinBox *m_lineSpacing;
     QCheckBox *m_bold;
     QCheckBox *m_italic;
     QCheckBox *m_underline;

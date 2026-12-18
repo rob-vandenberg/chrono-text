@@ -5945,7 +5945,7 @@ msgstr ""
 #: ../src/settings_pages/colors_page.cpp:165
 #: ../src/theme_editor/theme_page.cpp:128
 msgctxt "Settings|"
-msgid "Line height:"
+msgid "Line spacing:"
 msgstr ""
 
 #: ../src/theme_editor/theme_page.cpp:160

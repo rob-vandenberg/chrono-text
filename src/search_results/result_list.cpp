@@ -17,7 +17,7 @@
 
 #include "search_results/result_list.h"
 
-#include "documents/line_height.h"
+#include "documents/line_spacing.h"
 #include "documents/text_theme.h"
 #include "search/text_search.h"
 #include "search_results/result_look.h"
@@ -33,9 +33,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// result_list.cpp 1.0.139
+// result_list.cpp 1.0.148
 
 // --- Version history ----------------------------------------------------
+// v1.0.148: Uses line_spacing in place of line_height
 // v1.0.139: Localization is called Regional Formats
 // v0.2.114: The margin is as wide as the letters ask for when the lines are higher
 // v0.2.73: Find in Files: how many files were skipped
@@ -123,7 +124,7 @@ ResultList::ResultList(QWidget *parent)
     text_area_keys::follow(m_area);
     m_area->installEventFilter(this);
     m_area->viewport()->installEventFilter(this);
-    connect(m_area, &ScintillaEditBase::zoom, this, [this] { m_area->send(SCI_SETMARGINWIDTHN, foldMargin, line_height::ofText(m_area)); });
+    connect(m_area, &ScintillaEditBase::zoom, this, [this] { m_area->send(SCI_SETMARGINWIDTHN, foldMargin, line_spacing::ofText(m_area)); });
     connect(m_area, &ScintillaEditBase::doubleClick, this, [this](Position place) {
         if (place >= 0)
             choose(place);

@@ -18,7 +18,7 @@
 #include "search_results/result_look.h"
 #include "theme_editor/theme_page.h"
 
-#include "documents/line_height.h"
+#include "documents/line_spacing.h"
 #include "documents/own_parts.h"
 #include "documents/part_colors.h"
 #include "documents/text_styler.h"
@@ -45,9 +45,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// theme_page.cpp 1.0.147
+// theme_page.cpp 1.0.148
 
 // --- Version history ----------------------------------------------------
+// v1.0.148: Line spacing, 0 to 20 without a unit, in place of Line height
 // v1.0.147: Size is a number field of 4 to 72 points, applied at once; its lowest step is "Same as normal text"
 // v1.0.133: Uses the Chrono C++ library
 // v0.2.116: The list of fonts is a FontFamilyList, with Only monospaced
@@ -124,7 +125,7 @@ std::optional<QColor> foldMarginColor(const ThemeStyle &style)
     return usesOther || !style.writtenBackground ? style.writtenForeground : style.writtenBackground;
 }
 
-const char *const lineHeightLabel = QT_TRANSLATE_NOOP("Settings", "Line height:");
+const char *const lineSpacingLabel = QT_TRANSLATE_NOOP("Settings", "Line spacing:");
 
 QString asNormalText()
 {
@@ -168,8 +169,8 @@ ThemePage::ThemePage(EditedTheme &edited, const QString &language)
     m_font = list(look, QT_TRANSLATE_NOOP("Settings", "Font:"), {}, -1);
     m_size = number(look, QT_TRANSLATE_NOOP("Settings", "Size:"), QT_TRANSLATE_NOOP("Settings", "points"), PrintSettings::leastSize,
                     PrintSettings::mostSize, PrintSettings::leastSize);
-    m_lineHeight = number(look, lineHeightLabel, "%", line_height::least, line_height::most, line_height::least);
-    m_lineHeight->setSingleStep(line_height::step);
+    m_lineSpacing = number(look, lineSpacingLabel, nullptr, line_spacing::least, line_spacing::most, line_spacing::least);
+    m_lineSpacing->setSingleStep(line_spacing::step);
     m_bold = tick(look, QT_TRANSLATE_NOOP("Settings", "Bold"));
     m_italic = tick(look, QT_TRANSLATE_NOOP("Settings", "Italic"));
     m_underline = tick(look, QT_TRANSLATE_NOOP("Settings", "Underline"));
@@ -185,8 +186,8 @@ ThemePage::ThemePage(EditedTheme &edited, const QString &language)
         change([this](ThemeStyle &style) { style.fontName = m_fonts->chosen(); });
     });
     connect(m_size, &QSpinBox::valueChanged, this, &ThemePage::takeSize);
-    connect(m_lineHeight, &QSpinBox::valueChanged, this, [this](int percent) {
-        change([percent](ThemeStyle &style) { style.lineHeight = percent; });
+    connect(m_lineSpacing, &QSpinBox::valueChanged, this, [this](int pixels) {
+        change([pixels](ThemeStyle &style) { style.lineSpacing = pixels; });
     });
     connect(m_bold, &QCheckBox::toggled, this, [this](bool isOn) { takeBits(boldBit, isOn); });
     connect(m_italic, &QCheckBox::toggled, this, [this](bool isOn) { takeBits(italicBit, isOn); });
@@ -404,8 +405,8 @@ std::optional<ThemePart> ThemePage::find(EditedTheme &edited, const QString &lan
                 found = part;
         }
     }
-    // The line height is no part, but a setting of normal text alone.
-    if (!found && lexer == nullptr && QCoreApplication::translate("Settings", lineHeightLabel).contains(words, Qt::CaseInsensitive))
+    // The line spacing is no part, but a setting of normal text alone.
+    if (!found && lexer == nullptr && QCoreApplication::translate("Settings", lineSpacingLabel).contains(words, Qt::CaseInsensitive))
         return normalText();
     return found;
 }
@@ -462,11 +463,11 @@ void ThemePage::showPart()
     showColors(style, (found != nullptr || isOurs) && !m_edited.isDamaged(), canBeSame);
     showRows(style);
     showFont(style, isNormalText);
-    // Settings › Text area › Theme can give every part its own font, size and line height.
+    // Settings › Text area › Theme can give every part its own font, size and line spacing.
     const bool themesDecide = m_edited.styler().textFont().themesDecide;
     setUsable(m_font, style.hasFont && isOwn(all.hasFont) && themesDecide);
     setUsable(m_size, style.hasFont && isOwn(all.hasSize) && themesDecide);
-    setUsable(m_lineHeight, found != nullptr && themesDecide);
+    setUsable(m_lineSpacing, found != nullptr && themesDecide);
     setUsable(m_bold, style.hasFont && isOwn(all.isBold));
     setUsable(m_italic, style.hasFont && isOwn(all.isItalic));
     setUsable(m_underline, style.hasFont && isOwn(all.isUnderlined));
@@ -493,7 +494,7 @@ void ThemePage::showRows(const ThemeStyle &style)
     setShown(m_inside, isSign);
     for (QWidget *each : std::initializer_list<QWidget *>{m_font, m_size, m_bold, m_italic, m_underline})
         setShown(each, rows->hasFont || style.hasFont);
-    setShown(m_lineHeight, m_language.isEmpty() && m_part == normalText());
+    setShown(m_lineSpacing, m_language.isEmpty() && m_part == normalText());
 }
 
 void ThemePage::showNotes(bool hasStyle, bool isSameForAll)
@@ -533,9 +534,9 @@ void ThemePage::showFont(const ThemeStyle &style, bool isNormalText)
         if (m_size->value() != shown)
             m_size->setValue(shown);
     }
-    if (const int percent = fromSettings ? settings.lineHeight : style.lineHeight.value_or(settings.lineHeight); isNormalText && m_lineHeight->value() != percent) {
-        const QSignalBlocker quiet(m_lineHeight);
-        m_lineHeight->setValue(percent);
+    if (const int pixels = fromSettings ? settings.lineSpacing : style.lineSpacing.value_or(settings.lineSpacing); isNormalText && m_lineSpacing->value() != pixels) {
+        const QSignalBlocker quiet(m_lineSpacing);
+        m_lineSpacing->setValue(pixels);
     }
     const int bits = style.fontStyle.value_or(base == nullptr ? 0 : base->fontStyle.value_or(0));
     for (const auto &[box, bit] : {std::pair(m_bold, boldBit), std::pair(m_italic, italicBit), std::pair(m_underline, underlineBit)}) {

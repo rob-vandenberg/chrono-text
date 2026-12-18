@@ -1,10 +1,11 @@
 cmake_minimum_required(VERSION 3.16)
-project(chrono-text VERSION 1.0.147 LANGUAGES CXX)
+project(chrono-text VERSION 1.0.148 LANGUAGES CXX)
 
 # --- Version ------------------------------------------------------------
-# CMakeLists.txt 1.0.147
+# CMakeLists.txt 1.0.148
 
 # --- Version history ----------------------------------------------------
+# v1.0.148: line_height becomes line_spacing
 # v1.0.147: Font size (Settings) and Size (Theme Editor) are number fields of 4 to 72 points, applied at once; FontSizeList
 #           is gone
 # v1.0.146: The library 2.2.8: the names of days and months follow the program's language; the date together at the top,
@@ -313,7 +314,7 @@ add_library(chrono_text_core STATIC
     src/theme_editor/sample_spot.cpp
     src/documents/lexer_setup.cpp
     src/documents/text_styler.cpp
-    src/documents/line_height.cpp
+    src/documents/line_spacing.cpp
     src/documents/text_font.cpp
     src/documents/text_scaling.cpp
     src/documents/text_look.cpp

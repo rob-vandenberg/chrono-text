@@ -19,7 +19,7 @@
 
 #include "documents/bookmarks.h"
 #include "documents/changed_lines.h"
-#include "documents/line_height.h"
+#include "documents/line_spacing.h"
 #include "documents/own_parts.h"
 #include "documents/part_colors.h"
 #include "documents/text_look.h"
@@ -39,9 +39,10 @@
 #include <cmath>
 
 // --- Version ------------------------------------------------------------
-// margin_marks.cpp 1.0.142
+// margin_marks.cpp 1.0.148
 
 // --- Version history ----------------------------------------------------
+// v1.0.148: Uses line_spacing in place of line_height
 // v1.0.142: A margin without a background of its own has that of the margin in the program's own theme
 // v0.2.114: Higher lines
 // v0.2.101: A background that is switched off is transparent
@@ -176,7 +177,7 @@ void MarginMarks::drawHiddenMarks(int width, int height)
 
 void MarginMarks::fit()
 {
-    const int line = line_height::ofText(m_area);  // the signs are as large as the letters, also in higher lines
+    const int line = line_spacing::ofText(m_area);  // the signs are as large as the letters, also in higher lines
     const auto set = [this](uptr_t margin, int width) {
         if (m_area->send(SCI_GETMARGINWIDTHN, margin) != width)
             m_area->send(SCI_SETMARGINWIDTHN, margin, width);
@@ -184,7 +185,7 @@ void MarginMarks::fit()
     // The arrows are the only way back: they have their margin whatever Settings says.
     const bool hasHidden = !HiddenLines::of(m_area)->blocks().empty();
     if (hasHidden)
-        drawHiddenMarks(line, line_height::ofLine(m_area));
+        drawHiddenMarks(line, line_spacing::ofLine(m_area));
     set(bookmarkMargin, m_showsBookmarks || hasHidden ? line : 0);
     set(changeMargin, m_showsChanges ? std::max(line / linesPerChange, narrowestChanges) : 0);
 }

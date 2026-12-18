@@ -394,8 +394,8 @@ to 4), and the owner's decisions.
       the default in dark mode), "Classic Light" (`classic-light.xml`) and "Classic Dark" (`classic-dark.xml`). A theme whose file is gone or broken gives the default one. Whether selected
       text has a text color of its own is chosen in the Theme Editor; an imported settings file still brings that choice. Restore Defaults of this page leaves it alone.
       Below them a group sets the font of the text area: "Font family" (the fonts on this computer, read anew at every
-      opening), with the tick box "Only monospaced" beside it, "Font size" (the same number field as Size in the Theme Editor, without "Same as normal text"), "Line height"
-      (100 to 200%, steps of 5) and "Allow themes to override these settings"; at first Cascadia Mono, 10, 100% and
+      opening), with the tick box "Only monospaced" beside it, "Font size" (the same number field as Size in the Theme Editor, without "Same as normal text"), "Line spacing"
+      (a plain value 0 to 20, steps of 1, without a unit behind it) and "Allow themes to override these settings"; at first Cascadia Mono, 10, 0 and
       ticked. The list of fonts has one entry for each font: not one for each maker ("[urw]"), each weight or width whose font is there too (Light, Medium,
       SemiBold, Text, Condensed and the like), Cascadia with "NF" or "PL", or each region of the fonts for Chinese, Japanese and Korean (the one of the
       computer's language, else JP); fonts without Latin letters and fonts of signs and icons are left out, and so is a font whose name is that of
@@ -405,8 +405,11 @@ to 4), and the owner's decisions.
       its entry. "Only monospaced" (ticked at first) shows only the fonts whose letters are all equally wide; it is one setting with the box beside Font in the
       Theme Editor, kept at once, with the settings, and Restore Defaults ticks it. The font in use always stays in the list, also when it isn't monospaced or the
       list would leave it out, and with "(not on this computer)" when it is missing. Closed the list is 180 px wide and open 300 px, also Font in the Theme
-      Editor; a longer name is cut off (the owner, 17 December 2026). Ticked, a theme's own font, size and line height win, and where a theme has none these are used. Not
-      ticked, every part of every theme uses these three, and the Theme Editor shows Font, Size and Line height gray
+      Editor; a longer name is cut off (the owner, 17 December 2026). Ticked, a theme's own font, size and line spacing win, and where a theme has none these are used:
+      Font family, Font size and Line spacing are each gray, showing the theme's value, where the theme in use sets that value itself at its normal text
+      (a font only when the computer has it, because otherwise this font is used), and the others stay free; this follows at once on ticking or
+      unticking and on a change of theme (the owner, 18 December 2026). Not
+      ticked, all three are free, every part of every theme uses these three, and the Theme Editor shows Font, Size and Line spacing gray
       with the values in use; bold, italic, underline and the colors stay the theme's, and the theme files are not
       changed. A change shows in every tab at once, and Cancel brings back what was there; the zoom works on top of the size. The four are kept
       with the settings, go with Export and Import, and Restore Defaults brings back the first values. Printing
@@ -460,9 +463,10 @@ to 4), and the owner's decisions.
          size on the Printing page (the owner, 18 December 2026): up raises the size, and every change, typed or stepped, shows in the text at once. A size of a
          theme or of Settings outside 4 to 72 is used as the nearest limit, and the field shows that size; the theme file stays as it is. Every opening of the Theme Editor and of Settings looks which fonts are on the computer: one that was installed while the
          program runs works at once, in the lists, the sample and the text. "For all languages" stands at the parts that every language shares.
-         Line height stands under Size, 100 to 200%, in steps of 5 (100, any whole number can be typed), only at Normal text of "All languages": it counts for the whole text in every language, not on
-         paper. The extra room is divided above and below the letters, with an odd pixel below, and follows the zoom; the signs in the margins keep the size of the letters. The theme file keeps it as
-         `lineHeight` at the style of normal text; without it, or with a value outside 100 to 200, the lines are as high as the font asks (the owner, 17 December 2026).
+         Line spacing stands under Size, a plain value 0 to 20 in steps of 1 without a unit behind it, only at Normal text of "All languages": it counts for the whole text in every language, not on
+         paper. It is the number of pixels added to every line at the normal zoom, divided above and below the letters with an odd pixel below, so every step changes the
+         line; zooming the text scales them in proportion to the text, rounded to whole pixels (4 at 11 points are 8 at 22 points); the signs in the margins keep the size of the letters. The theme file keeps it as
+         `lineSpacing` at the style of normal text; without it, or with a value outside 0 to 20, there is none. A `lineHeight` of before, in a theme or in the settings, is not read (the owner, 18 December 2026).
       4. When the text or background color of Normal text changes, the styles of every language that had the same color when the theme was opened or last saved change
          along, unless the user gave them another one since.
       5. Above the frame with the look of the part stands a dropdown with every part, with its plain name: first those the sample shows, in the order of their first place in it, with the line numbers, the line with the caret, the selected text and the caret behind them, then a
