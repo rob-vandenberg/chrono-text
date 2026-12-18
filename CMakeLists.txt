@@ -1,10 +1,11 @@
 cmake_minimum_required(VERSION 3.16)
-project(chrono-text VERSION 1.0.139 LANGUAGES CXX)
+project(chrono-text VERSION 1.0.140 LANGUAGES CXX)
 
 # --- Version ------------------------------------------------------------
-# CMakeLists.txt 1.0.139
+# CMakeLists.txt 1.0.140
 
 # --- Version history ----------------------------------------------------
+# v1.0.140: Regional Formats in the comment on the library
 # v1.0.139: The library 2.0.2: Localization is called Regional Formats
 # v1.0.138: The library 1.1.1; version bump to test the update
 # v1.0.137: TLS for the update; first window 1000 x 800; text area scaling starts at +1
@@ -163,7 +164,7 @@ find_package(PkgConfig REQUIRED)
 pkg_check_modules(UCHARDET REQUIRED IMPORTED_TARGET uchardet)
 
 # The Chrono C++ library: the windows with sections, the message box, the About box, the look and scaling, pop-up
-# placement, localization and restart (its README.md).
+# placement, Regional Formats and restart (its README.md).
 # It comes from its own repository at the version below, by itself: one clone of Chrono Text is enough to build it.
 # Where the library's own folder stands beside the project folder, that folder is used instead, without a download.
 include(FetchContent)

@@ -64,9 +64,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_settings_of_languages.cpp 1.0.139
+// test_settings_of_languages.cpp 1.0.140
 
 // --- Version history ----------------------------------------------------
+// v1.0.140: The section numbers of the sections added in 0.3.128
 // v1.0.139: Localization is called Regional Formats
 // v1.0.133: Uses the Chrono C++ library
 // v0.2.117: Localization stands between Search and Languages
@@ -214,11 +215,11 @@ void TestSettingsOfLanguages::thePagesStandAfterSearch()
 {
     const LanguagesPage *languages = page();
     const CSettingsWindow *window = m_preferences->window();
-    QCOMPARE(window->section(22)->title(), QString("Search"));
-    QCOMPARE(window->section(23)->title(), QString("Regional Formats"));
-    QCOMPARE(window->section(24)->title(), QString("Languages"));
-    QCOMPARE(window->section(25)->title(), QString("Printing"));
-    QCOMPARE(window->sectionCount(), 26);
+    QCOMPARE(window->section(23)->title(), QString("Search"));
+    QCOMPARE(window->section(24)->title(), QString("Regional Formats"));
+    QCOMPARE(window->section(25)->title(), QString("Languages"));
+    QCOMPARE(window->section(26)->title(), QString("Printing"));
+    QCOMPARE(window->sectionCount(), 27);
     QCOMPARE(languages->languageList()->count(), static_cast<int>(languages::all().size()));
     for (int row = 1; row < languages->languageList()->count(); ++row)
         QCOMPARE(languages->languageList()->item(row)->checkState(), Qt::Checked);
@@ -230,7 +231,7 @@ void TestSettingsOfLanguages::thePagesStandAfterSearch()
 void TestSettingsOfLanguages::allOfPrintingWorks()
 {
     m_preferences->open();
-    const CSettingsSection *printing = m_preferences->window()->section(25);
+    const CSettingsSection *printing = m_preferences->window()->section(26);
     QVERIFY(printing->canRestoreDefaults());
     for (const QWidget *control : printing->findChildren<QWidget *>()) {
         if (control->focusPolicy() != Qt::NoFocus && control->window() == m_preferences->window())  // not the open list of a dropdown
@@ -332,7 +333,7 @@ void TestSettingsOfLanguages::theListWorksWithTheKeyboard()
 {
     LanguagesPage *languages = page();
     QListWidget *list = languages->languageList();
-    m_preferences->window()->setCurrentSection(24);
+    m_preferences->window()->setCurrentSection(25);
     QCOMPARE(list->currentRow(), 0);  // of the current tab
     list->setCurrentRow(1);
     QTest::keyClick(list, Qt::Key_Space);
@@ -347,13 +348,13 @@ void TestSettingsOfLanguages::theListWorksWithTheKeyboard()
 void TestSettingsOfLanguages::theSearchShowsTheLanguage()
 {
     LanguagesPage *languages = page();
-    m_preferences->window()->setCurrentSection(24);
+    m_preferences->window()->setCurrentSection(25);
     QCoreApplication::processEvents();
     const QListWidget *list = languages->languageList();
     const QListWidgetItem *yaml = item(languages, "yaml");
     QVERIFY(!list->viewport()->rect().contains(list->visualItemRect(yaml)));
     QTest::keyClicks(m_preferences->window()->searchField(), "yaml");
-    m_preferences->window()->setCurrentSection(24);
+    m_preferences->window()->setCurrentSection(25);
     QVERIFY(list->viewport()->rect().contains(list->visualItemRect(yaml)));
 }
 
@@ -427,7 +428,7 @@ void TestSettingsOfLanguages::theFieldsOfALanguage()
     files()->openPath(path("a.cpp"));
     // It opens at the language of the current tab.
     LanguagesPage *languages = page();
-    m_preferences->window()->setCurrentSection(24);
+    m_preferences->window()->setCurrentSection(25);
     const LanguageFields *fields = languages->fields();
     QCOMPARE(languages->languageList()->currentItem()->text(), QString("C++"));
     QCOMPARE(languages->groupHeading(1)->text(), QString("C++"));
@@ -463,7 +464,7 @@ void TestSettingsOfLanguages::theFieldsOfALanguage()
 void TestSettingsOfLanguages::theMouseOnTheTickBox()
 {
     LanguagesPage *languages = page();
-    m_preferences->window()->setCurrentSection(24);
+    m_preferences->window()->setCurrentSection(25);
     LanguageList *list = languages->languageList();
     QListWidgetItem *ada = item(languages, "ada");
     const QPoint box = list->tickBox(ada).center();
@@ -633,7 +634,7 @@ void TestSettingsOfLanguages::ownExtensions()
 void TestSettingsOfLanguages::theSameOwnExtension()
 {
     LanguagesPage *languages = page();
-    m_preferences->window()->setCurrentSection(24);
+    m_preferences->window()->setCurrentSection(25);
     const LanguageFields *fields = languages->fields();
     choose(languages, "python");
     QTest::keyClicks(fields->ownExtensionsField(), "blorp zork");
@@ -686,7 +687,7 @@ void TestSettingsOfLanguages::theSearchFindsTheFields()
     for (const char *words : {"own keywords", "kind of keyword", "own extensions"}) {
         window->searchField()->setText(words);
         QCOMPARE(window->sectionList()->count(), 1);
-        QCOMPARE(window->currentSection(), 24);
+        QCOMPARE(window->currentSection(), 25);
     }
 }
 
