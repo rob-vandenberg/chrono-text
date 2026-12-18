@@ -1,5 +1,7 @@
 #include "language_switch.h"
 
+#include "chrono/regional_formats/c_regional_formats.h"
+
 #include <QApplication>
 #include <QFile>
 #include <QEvent>
@@ -10,9 +12,10 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// language_switch.cpp 0.1.52
+// language_switch.cpp 1.0.146
 
 // --- Version history ----------------------------------------------------
+// v1.0.146: The names of days and months in Regional Formats follow the program's language (library 2.2.8)
 // v0.1.52: shownLanguage
 // v0.0.30: Whether a language is carried
 // v0.0.5: Initial release, copied from Chrono IP Scanner
@@ -64,6 +67,9 @@ void showLanguage(const QString &code)
 {
     static QTranslator program;
     static QTranslator qtTexts;
+    // Also at the start in US English, which installs nothing here: else the names follow the computer's language.
+    // Before the texts change, which makes Regional Formats show its legend and examples again.
+    CRegionalFormats::setProgramLanguage(code);
     if (code == shownCode())
         return;
     shownCode() = code;

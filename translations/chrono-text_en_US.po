@@ -275,12 +275,12 @@ msgctxt "CReassignQuestion|"
 msgid "Cancel"
 msgstr ""
 
-#: ../../chrono-cpp-library/src/chrono/regional_formats/c_regional_formats.cpp:395
+#: ../../chrono-cpp-library/src/chrono/regional_formats/c_regional_formats.cpp:413
 msgctxt "CRegionalFormats|"
 msgid "AM"
 msgstr ""
 
-#: ../../chrono-cpp-library/src/chrono/regional_formats/c_regional_formats.cpp:395
+#: ../../chrono-cpp-library/src/chrono/regional_formats/c_regional_formats.cpp:413
 msgctxt "CRegionalFormats|"
 msgid "PM"
 msgstr ""
@@ -290,174 +290,174 @@ msgctxt "CRegionalFormatsSection|"
 msgid "Regional Formats"
 msgstr ""
 
-#: ../../chrono-cpp-library/src/chrono/sections_window/pages/c_regional_formats_section.cpp:562
+#: ../../chrono-cpp-library/src/chrono/sections_window/pages/c_regional_formats_section.cpp:571
 #, qt-format
 msgctxt "CRegionalFormatsSection|"
 msgid "Example: %1"
 msgstr ""
 
-#: ../../chrono-cpp-library/src/chrono/sections_window/pages/c_regional_formats_section.cpp:576
+#: ../../chrono-cpp-library/src/chrono/sections_window/pages/c_regional_formats_section.cpp:585
 msgctxt "CRegionalFormatsSection|"
 msgid "Date"
 msgstr ""
 
-#: ../../chrono-cpp-library/src/chrono/sections_window/pages/c_regional_formats_section.cpp:577
+#: ../../chrono-cpp-library/src/chrono/sections_window/pages/c_regional_formats_section.cpp:586
 msgctxt "CRegionalFormatsSection|"
 msgid "Time"
 msgstr ""
 
-#: ../../chrono-cpp-library/src/chrono/sections_window/pages/c_regional_formats_section.cpp:578
+#: ../../chrono-cpp-library/src/chrono/sections_window/pages/c_regional_formats_section.cpp:587
 msgctxt "CRegionalFormatsSection|"
 msgid "Numbers"
 msgstr ""
 
-#: ../../chrono-cpp-library/src/chrono/sections_window/pages/c_regional_formats_section.cpp:579
+#: ../../chrono-cpp-library/src/chrono/sections_window/pages/c_regional_formats_section.cpp:588
 msgctxt "CRegionalFormatsSection|"
 msgid "First day of the week"
 msgstr ""
 
-#: ../../chrono-cpp-library/src/chrono/sections_window/pages/c_regional_formats_section.cpp:580
+#: ../../chrono-cpp-library/src/chrono/sections_window/pages/c_regional_formats_section.cpp:589
 msgctxt "CRegionalFormatsSection|"
 msgid "Measurement system"
 msgstr ""
 
-#: ../../chrono-cpp-library/src/chrono/sections_window/pages/c_regional_formats_section.cpp:581
+#: ../../chrono-cpp-library/src/chrono/sections_window/pages/c_regional_formats_section.cpp:590
 msgctxt "CRegionalFormatsSection|"
 msgid "Temperature"
 msgstr ""
 
-#: ../../chrono-cpp-library/src/chrono/sections_window/pages/c_regional_formats_section.cpp:587
+#: ../../chrono-cpp-library/src/chrono/sections_window/pages/c_regional_formats_section.cpp:596
 msgctxt "CRegionalFormatsSection|"
 msgid "Follow the system"
 msgstr ""
 
-#: ../../chrono-cpp-library/src/chrono/sections_window/pages/c_regional_formats_section.cpp:590
+#: ../../chrono-cpp-library/src/chrono/sections_window/pages/c_regional_formats_section.cpp:599
 msgctxt "CRegionalFormatsSection|"
 msgid "Order"
 msgstr ""
 
-#: ../../chrono-cpp-library/src/chrono/sections_window/pages/c_regional_formats_section.cpp:591
+#: ../../chrono-cpp-library/src/chrono/sections_window/pages/c_regional_formats_section.cpp:600
 msgctxt "CRegionalFormatsSection|"
 msgid "Separator"
 msgstr ""
 
-#: ../../chrono-cpp-library/src/chrono/sections_window/pages/c_regional_formats_section.cpp:592
+#: ../../chrono-cpp-library/src/chrono/sections_window/pages/c_regional_formats_section.cpp:601
 msgctxt "CRegionalFormatsSection|"
 msgid "DD-MM-YYYY"
 msgstr ""
 
-#: ../../chrono-cpp-library/src/chrono/sections_window/pages/c_regional_formats_section.cpp:593
+#: ../../chrono-cpp-library/src/chrono/sections_window/pages/c_regional_formats_section.cpp:602
 msgctxt "CRegionalFormatsSection|"
 msgid "MM-DD-YYYY"
 msgstr ""
 
-#: ../../chrono-cpp-library/src/chrono/sections_window/pages/c_regional_formats_section.cpp:594
+#: ../../chrono-cpp-library/src/chrono/sections_window/pages/c_regional_formats_section.cpp:603
 msgctxt "CRegionalFormatsSection|"
 msgid "YYYY-MM-DD"
 msgstr ""
 
-#: ../../chrono-cpp-library/src/chrono/sections_window/pages/c_regional_formats_section.cpp:595
+#: ../../chrono-cpp-library/src/chrono/sections_window/pages/c_regional_formats_section.cpp:604
 msgctxt "CRegionalFormatsSection|"
 msgid "Custom"
 msgstr ""
 
-#: ../../chrono-cpp-library/src/chrono/sections_window/pages/c_regional_formats_section.cpp:596
-#: ../../chrono-cpp-library/src/chrono/sections_window/pages/c_regional_formats_section.cpp:608
+#: ../../chrono-cpp-library/src/chrono/sections_window/pages/c_regional_formats_section.cpp:605
+#: ../../chrono-cpp-library/src/chrono/sections_window/pages/c_regional_formats_section.cpp:617
 msgctxt "CRegionalFormatsSection|"
 msgid "Format"
 msgstr ""
 
-#: ../../chrono-cpp-library/src/chrono/sections_window/pages/c_regional_formats_section.cpp:605
+#: ../../chrono-cpp-library/src/chrono/sections_window/pages/c_regional_formats_section.cpp:614
 msgctxt "CRegionalFormatsSection|"
 msgid "Short date"
 msgstr ""
 
-#: ../../chrono-cpp-library/src/chrono/sections_window/pages/c_regional_formats_section.cpp:607
+#: ../../chrono-cpp-library/src/chrono/sections_window/pages/c_regional_formats_section.cpp:616
 msgctxt "CRegionalFormatsSection|"
 msgid "Long date"
 msgstr ""
 
-#: ../../chrono-cpp-library/src/chrono/sections_window/pages/c_regional_formats_section.cpp:611
+#: ../../chrono-cpp-library/src/chrono/sections_window/pages/c_regional_formats_section.cpp:620
 msgctxt "CRegionalFormatsSection|"
 msgid "12-hour clock"
 msgstr ""
 
-#: ../../chrono-cpp-library/src/chrono/sections_window/pages/c_regional_formats_section.cpp:612
+#: ../../chrono-cpp-library/src/chrono/sections_window/pages/c_regional_formats_section.cpp:621
 msgctxt "CRegionalFormatsSection|"
 msgid "24-hour clock"
 msgstr ""
 
-#: ../../chrono-cpp-library/src/chrono/sections_window/pages/c_regional_formats_section.cpp:615
+#: ../../chrono-cpp-library/src/chrono/sections_window/pages/c_regional_formats_section.cpp:624
 msgctxt "CRegionalFormatsSection|"
 msgid "Thousands separator"
 msgstr ""
 
-#: ../../chrono-cpp-library/src/chrono/sections_window/pages/c_regional_formats_section.cpp:616
+#: ../../chrono-cpp-library/src/chrono/sections_window/pages/c_regional_formats_section.cpp:625
 msgctxt "CRegionalFormatsSection|"
 msgid "Decimal separator"
 msgstr ""
 
-#: ../../chrono-cpp-library/src/chrono/sections_window/pages/c_regional_formats_section.cpp:619
+#: ../../chrono-cpp-library/src/chrono/sections_window/pages/c_regional_formats_section.cpp:628
 msgctxt "CRegionalFormatsSection|"
 msgid "Currency"
 msgstr ""
 
-#: ../../chrono-cpp-library/src/chrono/sections_window/pages/c_regional_formats_section.cpp:620
+#: ../../chrono-cpp-library/src/chrono/sections_window/pages/c_regional_formats_section.cpp:629
 msgctxt "CRegionalFormatsSection|"
 msgid "Currency position"
 msgstr ""
 
-#: ../../chrono-cpp-library/src/chrono/sections_window/pages/c_regional_formats_section.cpp:621
+#: ../../chrono-cpp-library/src/chrono/sections_window/pages/c_regional_formats_section.cpp:630
 msgctxt "CRegionalFormatsSection|"
 msgid "Before"
 msgstr ""
 
-#: ../../chrono-cpp-library/src/chrono/sections_window/pages/c_regional_formats_section.cpp:622
+#: ../../chrono-cpp-library/src/chrono/sections_window/pages/c_regional_formats_section.cpp:631
 msgctxt "CRegionalFormatsSection|"
 msgid "After"
 msgstr ""
 
-#: ../../chrono-cpp-library/src/chrono/sections_window/pages/c_regional_formats_section.cpp:623
+#: ../../chrono-cpp-library/src/chrono/sections_window/pages/c_regional_formats_section.cpp:632
 msgctxt "CRegionalFormatsSection|"
 msgid "Space between currency and number"
 msgstr ""
 
-#: ../../chrono-cpp-library/src/chrono/sections_window/pages/c_regional_formats_section.cpp:626
+#: ../../chrono-cpp-library/src/chrono/sections_window/pages/c_regional_formats_section.cpp:635
 msgctxt "CRegionalFormatsSection|"
 msgid "Saturday"
 msgstr ""
 
-#: ../../chrono-cpp-library/src/chrono/sections_window/pages/c_regional_formats_section.cpp:627
+#: ../../chrono-cpp-library/src/chrono/sections_window/pages/c_regional_formats_section.cpp:636
 msgctxt "CRegionalFormatsSection|"
 msgid "Sunday"
 msgstr ""
 
-#: ../../chrono-cpp-library/src/chrono/sections_window/pages/c_regional_formats_section.cpp:628
+#: ../../chrono-cpp-library/src/chrono/sections_window/pages/c_regional_formats_section.cpp:637
 msgctxt "CRegionalFormatsSection|"
 msgid "Monday"
 msgstr ""
 
-#: ../../chrono-cpp-library/src/chrono/sections_window/pages/c_regional_formats_section.cpp:631
+#: ../../chrono-cpp-library/src/chrono/sections_window/pages/c_regional_formats_section.cpp:640
 msgctxt "CRegionalFormatsSection|"
 msgid "Metric system"
 msgstr ""
 
-#: ../../chrono-cpp-library/src/chrono/sections_window/pages/c_regional_formats_section.cpp:632
+#: ../../chrono-cpp-library/src/chrono/sections_window/pages/c_regional_formats_section.cpp:641
 msgctxt "CRegionalFormatsSection|"
 msgid "Imperial system"
 msgstr ""
 
-#: ../../chrono-cpp-library/src/chrono/sections_window/pages/c_regional_formats_section.cpp:635
+#: ../../chrono-cpp-library/src/chrono/sections_window/pages/c_regional_formats_section.cpp:644
 msgctxt "CRegionalFormatsSection|"
 msgid "Celsius"
 msgstr ""
 
-#: ../../chrono-cpp-library/src/chrono/sections_window/pages/c_regional_formats_section.cpp:636
+#: ../../chrono-cpp-library/src/chrono/sections_window/pages/c_regional_formats_section.cpp:645
 msgctxt "CRegionalFormatsSection|"
 msgid "Fahrenheit"
 msgstr ""
 
-#: ../../chrono-cpp-library/src/chrono/sections_window/pages/c_regional_formats_section.cpp:637
+#: ../../chrono-cpp-library/src/chrono/sections_window/pages/c_regional_formats_section.cpp:646
 msgctxt "CRegionalFormatsSection|"
 msgid "Kelvin"
 msgstr ""

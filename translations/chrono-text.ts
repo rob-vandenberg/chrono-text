@@ -275,7 +275,7 @@
 <context>
     <name>CRegionalFormats</name>
     <message>
-        <location filename="../../chrono-cpp-library/src/chrono/regional_formats/c_regional_formats.cpp" line="+395"/>
+        <location filename="../../chrono-cpp-library/src/chrono/regional_formats/c_regional_formats.cpp" line="+413"/>
         <source>AM</source>
         <translation type="unfinished"></translation>
     </message>
@@ -293,7 +293,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+387"/>
+        <location line="+396"/>
         <source>Example: %1</source>
         <translation type="unfinished"></translation>
     </message>

@@ -1,10 +1,12 @@
 cmake_minimum_required(VERSION 3.16)
-project(chrono-text VERSION 1.0.145 LANGUAGES CXX)
+project(chrono-text VERSION 1.0.146 LANGUAGES CXX)
 
 # --- Version ------------------------------------------------------------
-# CMakeLists.txt 1.0.145
+# CMakeLists.txt 1.0.146
 
 # --- Version history ----------------------------------------------------
+# v1.0.146: The library 2.2.8: the names of days and months follow the program's language; the date together at the top,
+#           the legend at the right edge, the heading Short date
 # v1.0.145: The library 2.1.4: the short date can have a format of the user's own (Custom)
 # v1.0.144: The grey button of the own toolbar color shows the color that is chosen
 # v1.0.143: Export takes the themes for light and dark mode; a factory reset keeps the own themes; the library 2.0.3
@@ -177,8 +179,8 @@ if(POLICY CMP0135)
     cmake_policy(SET CMP0135 NEW)  # the files of the archive get the time of the download
 endif()
 FetchContent_Declare(chrono_cpp_library
-    URL https://github.com/rob-vandenberg/chrono-cpp-library/archive/refs/tags/2.1.4.tar.gz
-    URL_HASH SHA256=4391f26b18f62020604ac7987074e4fe92cfc2cbab2d2f6b2c2a21d458647b0d)
+    URL https://github.com/rob-vandenberg/chrono-cpp-library/archive/refs/tags/2.2.8.tar.gz
+    URL_HASH SHA256=69efeedb359d1e8e47162fb528445802acb64a285ee33860709975c382e32744)
 if(NOT DEFINED FETCHCONTENT_SOURCE_DIR_CHRONO_CPP_LIBRARY AND EXISTS "${CMAKE_SOURCE_DIR}/../chrono-cpp-library/CMakeLists.txt")
     set(FETCHCONTENT_SOURCE_DIR_CHRONO_CPP_LIBRARY "${CMAKE_SOURCE_DIR}/../chrono-cpp-library")
 endif()
