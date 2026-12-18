@@ -4,7 +4,9 @@
 #include "documents/languages.h"
 #include "settings/installed_fonts.h"
 #include "documents/lexer_setup.h"
+#include "documents/part_colors.h"
 #include "documents/text_styler.h"
+#include "documents/text_theme.h"
 #include "main_window.h"
 #include "chrono/look/theme.h"
 #include "chrono_library.h"
@@ -16,6 +18,7 @@
 #include <SciLexer.h>
 
 #include <QDir>
+#include <QRegularExpression>
 #include <QFile>
 #include <QStandardPaths>
 #include <QTemporaryDir>
@@ -24,9 +27,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_text_styler.cpp 1.0.133
+// test_text_styler.cpp 1.0.142
 
 // --- Version history ----------------------------------------------------
+// v1.0.142: A margin without its background has that of the margin in Chrono Dark or Chrono Light
 // v1.0.133: Uses the Chrono C++ library
 // v0.2.123: The new default themes, Chrono Light and Chrono Dark
 // v0.2.116: A missing font becomes the one given, at last Cascadia Mono
@@ -63,6 +67,7 @@ private slots:
     void darkAndLightSwitchEveryTabAtOnce();
     void aWindowStartedDarkUsesTheDarkTheme();
     void theUsersOwnExtensionsComeFirst();
+    void aMarginWithoutItsBackgroundHasThatOfTheStandardTheme();
 
     void htmlWithItsScripts();
     void escapeSequencesColorTheText();
@@ -411,15 +416,25 @@ void TestTextStyler::aPartWithoutAColorHasThatOfNormalText()
     }
     starts.push_back(margins);
     QVERIFY(margins > 40);
-    for (int x = 0; x < margins; ++x)
-        QCOMPARE(changed.pixelColor(x, changed.height() - 3), shipped.normalBackground());  // below the last line
+    // Below the last line: each margin has the background of that margin in the program's own theme.
+    const QStringList marginNames{"Line number margin", "Bookmark margin", "Change History margin", "Fold margin"};
+    for (int margin = 0; margin < static_cast<int>(marginNames.size()); ++margin) {
+        for (int x = starts[margin]; x < starts[margin + 1]; ++x)
+            QCOMPARE(changed.pixelColor(x, changed.height() - 3), part_colors::marginBackground(marginNames[margin], shipped.normalBackground(), shipped.normalText()));
+    }
     constexpr std::size_t changes = 2;
     constexpr std::size_t folds = 3;
     for (const std::size_t margin : {changes, folds})
         QVERIFY(has(changed, shipped.normalText(), starts[margin], starts[margin + 1]));
     const auto style = [area, this](unsigned int message, int number) { return area->send(message, static_cast<Scintilla::uptr_t>(number)); };
     for (const int number : {STYLE_LINENUMBER, STYLE_BRACELIGHT, STYLE_BRACEBAD, STYLE_INDENTGUIDE}) {
-        QCOMPARE(style(SCI_STYLEGETBACK, number), style(SCI_STYLEGETBACK, STYLE_DEFAULT));
+        // The line numbers are a margin: they have the background of that margin in the program's own theme.
+        if (number == STYLE_LINENUMBER) {
+            const QColor margin = part_colors::marginBackground("Line number margin", shipped.normalBackground(), shipped.normalText());
+            QCOMPARE(style(SCI_STYLEGETBACK, number), colour(static_cast<int>(margin.rgb() & 0xFFFFFF)));
+        } else {
+            QCOMPARE(style(SCI_STYLEGETBACK, number), style(SCI_STYLEGETBACK, STYLE_DEFAULT));
+        }
         QCOMPARE(style(SCI_STYLEGETFORE, number), style(SCI_STYLEGETFORE, STYLE_DEFAULT));
     }
     // What has to be seen keeps a color.
@@ -475,6 +490,50 @@ void TestTextStyler::theUsersOwnExtensionsComeFirst()
     QCOMPARE(openWith("header.h", "x\n")->language(), QString("python"));  // before langs.xml's C++
     QCOMPARE(openWith("tool.pyx2", "x\n")->language(), QString("python"));
     QCOMPARE(openWith("main.cpp", "x\n")->language(), QString("cpp"));
+}
+
+void TestTextStyler::aMarginWithoutItsBackgroundHasThatOfTheStandardTheme()
+{
+    // Chrono Dark and Chrono Light with the background tick box of the four margins off.
+    const QStringList margins{"Line number margin", "Bookmark margin", "Change History margin", "Fold margin"};
+    const QString folder = QStandardPaths::writableLocation(QStandardPaths::GenericConfigLocation) + "/chrono-text/themes";
+    QDir().mkpath(folder);
+    for (const QString &name : {QString("chrono-dark.xml"), QString("chrono-light.xml")}) {
+        QFile shipped(":/data/themes/" + name);
+        QVERIFY(shipped.open(QIODevice::ReadOnly));
+        QString theme = QString::fromUtf8(shipped.readAll());
+        for (const QString &margin : margins) {
+            const QRegularExpression line("<WidgetStyle name=\"" + margin + "\"[^>]*/>");
+            const QRegularExpressionMatch found = line.match(theme);
+            QVERIFY(found.hasMatch());
+            QString off = found.captured();
+            off.remove(QRegularExpression(" colorStyle=\"\\d\""));
+            off.replace("/>", "colorStyle=\"1\" />");
+            theme.replace(found.capturedStart(), found.capturedLength(), off);
+        }
+        QFile own(folder + "/off-" + name);
+        QVERIFY(own.open(QIODevice::WriteOnly));
+        own.write(theme.toUtf8());
+    }
+    m_window->textStyler()->setModeThemes({"off-chrono-light.xml", "off-chrono-dark.xml"});
+    Document *document = openWith("main.cpp", "int x;\n");
+    ScintillaEditBase *area = document->textArea();
+    for (const bool dark : {true, false}) {
+        m_window->textStyler()->showDark(dark);
+        const int expected = dark ? 0x1E1E1E : 0xFFFFFF;
+        QCOMPARE(area->send(SCI_STYLEGETBACK, STYLE_DEFAULT), colour(dark ? 0x101010 : 0xFFFFFF));
+        QCOMPARE(area->send(SCI_STYLEGETBACK, STYLE_LINENUMBER), colour(expected));
+        QCOMPARE(area->send(SCI_GETMARGINBACKN, 1), colour(expected));  // bookmarks
+        QCOMPARE(area->send(SCI_GETMARGINBACKN, 2), colour(expected));  // change history
+        // Scintilla gives no way to read the fold margin's colour back: the Theme Editor shows it from this.
+        const std::optional<TextTheme> theme = text_themes::read(folder + (dark ? "/off-chrono-dark.xml" : "/off-chrono-light.xml"));
+        QVERIFY(theme.has_value());
+        for (const QString &margin : margins)
+            QVERIFY2(part_colors::isOff(*theme, margin, part_colors::Background), qPrintable(margin));
+        QCOMPARE(part_colors::without(*theme, "Fold margin", part_colors::Background), std::optional(QColor(expected)));
+    }
+    QFile::remove(folder + "/off-chrono-dark.xml");
+    QFile::remove(folder + "/off-chrono-light.xml");
 }
 
 QTEST_MAIN(TestTextStyler)

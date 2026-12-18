@@ -39,9 +39,10 @@
 #include <cmath>
 
 // --- Version ------------------------------------------------------------
-// margin_marks.cpp 0.2.114
+// margin_marks.cpp 1.0.142
 
 // --- Version history ----------------------------------------------------
+// v1.0.142: A margin without a background of its own has that of the margin in the program's own theme
 // v0.2.114: Higher lines
 // v0.2.101: A background that is switched off is transparent
 // v0.2.99: The bookmark sign and the arrows at hidden lines have the colors of the theme
@@ -119,10 +120,15 @@ void MarginMarks::show(const TextTheme &theme, const MarginsLook &look)
     m_area->send(SCI_MARKERDEFINE, bookmarks::marker, m_showsBookmarks ? SC_MARK_CIRCLE : SC_MARK_EMPTY);
     m_area->send(SCI_MARKERSETFORE, bookmarks::marker, scintillaColour(own_parts::text(theme, own_parts::bookmarkSign)));
     m_area->send(SCI_MARKERSETBACK, bookmarks::marker, scintillaColour(own_parts::background(theme, own_parts::bookmarkSign)));
-    // Without a background of its own the text area shows behind a margin.
+    // Without a background of its own a margin has that of every margin without one (part_colors::marginBackground).
+    const auto behind = static_cast<QRgb>(m_area->send(SCI_STYLEGETBACK, STYLE_DEFAULT));
+    const QColor textBackground(qBlue(behind), qGreen(behind), qRed(behind));
+    const auto letters = static_cast<QRgb>(m_area->send(SCI_STYLEGETFORE, STYLE_DEFAULT));
+    const QColor textColor(qBlue(letters), qGreen(letters), qRed(letters));
     for (const auto &[margin, part] : {std::pair(bookmarkMargin, "Bookmark margin"), std::pair(changeMargin, "Change History margin")}) {
         const ThemeStyle *own = theme.global(QLatin1String(part));
-        m_area->send(SCI_SETMARGINBACKN, margin, own != nullptr && own->background ? scintillaColour(*own->background) : m_area->send(SCI_STYLEGETBACK, STYLE_DEFAULT));
+        m_area->send(SCI_SETMARGINBACKN, margin,
+                     scintillaColour(own != nullptr && own->background ? *own->background : part_colors::marginBackground(QLatin1String(part), textBackground, textColor)));
     }
     for (const Kind &kind : kinds) {
         const auto marker = static_cast<uptr_t>(kind.marker);

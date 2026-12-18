@@ -23,9 +23,10 @@
 #include <optional>
 
 // --- Version ------------------------------------------------------------
-// part_colors.h 0.2.101
+// part_colors.h 1.0.142
 
 // --- Version history ----------------------------------------------------
+// v1.0.142: A margin without a background of its own has that of the margin in the program's own theme
 // v0.2.101: Initial release
 
 namespace chrono_text {
@@ -45,6 +46,14 @@ bool isOff(const TextTheme &theme, const QString &name, Kind kind);
 
 // The color of the program's own light or dark theme, whichever fits the background: for the selection, the carets and the vertical edge.
 QColor standard(const TextTheme &theme, const QString &name, Kind kind);
+
+// Whether text is dark: its background is darker than its letters. Which of the program's own themes fits it.
+bool isDark(const QColor &background, const QColor &text);
+
+// What a margin (line numbers, bookmarks, change history, folding) shows without a background of its own: the background
+// of that margin in the program's own theme that fits the text (isDark), or the text background where that theme has
+// none. The fold margin's second color (Text), also a background, the same way.
+QColor marginBackground(const QString &margin, const QColor &textBackground, const QColor &textColor, Kind kind = Background);
 
 // What shows in place of the color of a global style when that is off; none when it isn't the same everywhere.
 std::optional<QColor> without(const TextTheme &theme, const QString &name, Kind kind);

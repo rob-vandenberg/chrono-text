@@ -22,9 +22,10 @@
 #include <QStringList>
 
 // --- Version ------------------------------------------------------------
-// part_colors.cpp 0.2.101
+// part_colors.cpp 1.0.142
 
 // --- Version history ----------------------------------------------------
+// v1.0.142: A margin without a background of its own has that of the margin in the program's own theme
 // v0.2.101: Initial release
 
 namespace chrono_text {
@@ -75,7 +76,7 @@ std::optional<QColor> textWithout(const TextTheme &theme, const QString &name)
         return own_parts::text(theme, own_parts::links);
     // The second color of the margin, which is a background.
     if (name == QLatin1String("Fold margin"))
-        return theme.normalBackground();
+        return marginBackground(name, theme.normalBackground(), theme.normalText(), Text);
     return theme.normalText();
 }
 
@@ -93,10 +94,24 @@ std::optional<QColor> backgroundWithout(const TextTheme &theme, const QString &n
     }
     if (name.startsWith(QLatin1String("Change History ")) && name != QLatin1String("Change History margin"))
         return shown(theme, QStringLiteral("Change History margin"), Background);
+    static const QStringList margins{QStringLiteral("Line number margin"), QStringLiteral("Bookmark margin"), QStringLiteral("Change History margin"),
+                                     QStringLiteral("Fold margin")};
+    if (margins.contains(name))
+        return marginBackground(name, theme.normalBackground(), theme.normalText());
     return theme.normalBackground();
 }
 
 } // namespace
+
+bool isDark(const QColor &background, const QColor &text)
+{
+    return background.lightnessF() < text.lightnessF();
+}
+
+QColor marginBackground(const QString &margin, const QColor &textBackground, const QColor &textColor, Kind kind)
+{
+    return colorIn(standardTheme(isDark(textBackground, textColor)), margin, kind).value_or(textBackground);
+}
 
 bool isOff(const ThemeStyle &style, Kind kind)
 {
@@ -111,7 +126,7 @@ bool isOff(const TextTheme &theme, const QString &name, Kind kind)
 
 QColor standard(const TextTheme &theme, const QString &name, Kind kind)
 {
-    const TextTheme &from = standardTheme(theme.normalBackground().lightnessF() < theme.normalText().lightnessF());
+    const TextTheme &from = standardTheme(isDark(theme.normalBackground(), theme.normalText()));
     return colorIn(from, name, kind).value_or(theme.normalText());
 }
 

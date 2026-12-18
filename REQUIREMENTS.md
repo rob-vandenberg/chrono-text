@@ -292,6 +292,7 @@ to 4), and the owner's decisions.
     text color for the rest. So it is with the line numbers, the margins of the bookmarks, the changes and the fold signs, the fold signs, the arrows at
     hidden lines, and the signs for spaces, line ends and other characters. It never has a color of the desktop or of the theme before. Three keep a color that can be seen:
     the selection, the caret and the vertical edge. The mark of a changed line without a background has its own text color, or it couldn't be seen.
+    The line numbers and the margins of the bookmarks, the changes and the fold signs are the exception (decision 252): without a background of their own, switched off or not in the theme, they have that of the same margin in Chrono Dark when the text is dark (its background darker than its letters), in Chrono Light when it is light.
     A color that is switched off (the owner, decision 150) doesn't exist: a background is TRANSPARENT, so that what is behind it shows, and that is not "the
     background of normal text". A bracket on the line with the caret has the color of that line behind it, a sign or a mark of a changed line shows its margin, a margin
     the text area, and a mark shows the mark below it. A text has the color it has without that one: a bracket, a symbol and a link under the mouse that of the letters there.
@@ -477,7 +478,7 @@ to 4), and the owner's decisions.
          in the colors as they are being edited. A click anywhere, also in a margin, only chooses that part: it never folds, sets a bookmark or opens a link.
          In the margin of the fold signs a click on a sign chooses the signs, and anywhere else that margin. The bar of the changed lines looks as narrow as in the text area, but for the mouse and
          its frame it is 2 px wider at both sides (8 px at 100%), except where a bookmark or a fold sign stands.
-         The margin of the fold signs has one color, "Background color". The theme file has two for it: the color chosen goes into both, and off makes the whole margin transparent. A theme with two
+         The margin of the fold signs has one color, "Background color". The theme file has two for it: the color chosen goes into both, and off gives the whole margin that background (decision 252). A theme with two
          different colors keeps its pattern until another color is chosen.
          The sample of All languages is at most half as high as the page and has a scroll bar of its own, always visible, with half a line at its lower edge; a higher window
          makes it higher, the colors of the chosen part stay in view below it at the first size of the window, and the page scrolls only with a new turn of the wheel.

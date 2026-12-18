@@ -17,10 +17,13 @@
 
 #include "theme_editor_fixture.h"
 
+#include "documents/part_colors.h"
+
 // --- Version ------------------------------------------------------------
-// test_theme_editor.cpp 0.2.123
+// test_theme_editor.cpp 1.0.142
 
 // --- Version history ----------------------------------------------------
+// v1.0.142: A margin that is off has the margin of the program's own theme
 // v0.2.123: The new default themes, Chrono Light and Chrono Dark
 // v0.2.105: One color for the margin of the signs to fold
 // v0.2.103: Its parts and files stand in test_theme_editor_parts.cpp
@@ -449,12 +452,15 @@ void TestThemeEditor::aColorThatIsOffShowsWhatIsThere()
     QCOMPARE(*background->button()->shown(), canvas());
     QCOMPARE(background->button()->text(), canvas().name().toUpper());
     QCOMPARE(styled(SCI_GETMARGINBACKN, 1), styled(SCI_STYLEGETBACK, STYLE_DEFAULT));
-    // What is behind it changes.
+    // What is behind it changes, and the margin keeps that of the program's own theme for that text.
+    const QColor darkRed(0x40, 0, 0);
     choose("Normal text");
-    choose(background, Qt::red);
+    choose(background, darkRed);
     choose("Margin of the bookmarks");
-    QCOMPARE(*background->button()->shown(), QColor(Qt::red));
-    QCOMPARE(styled(SCI_GETMARGINBACKN, 1), red);
+    const QColor margin = part_colors::marginBackground("Bookmark margin", darkRed, text_themes::load("chrono-light.xml").normalText());
+    QVERIFY(margin != darkRed);
+    QCOMPARE(*background->button()->shown(), margin);
+    QCOMPARE(styled(SCI_GETMARGINBACKN, 1), margin.red() | margin.green() << 8 | margin.blue() << 16);
     // The color of its own stayed in the file.
     window()->applyButton()->click();
     const ThemeStyle saved = *text_themes::load("chrono-light.xml").global("Bookmark margin");

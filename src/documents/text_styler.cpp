@@ -43,9 +43,10 @@
 #include <array>
 
 // --- Version ------------------------------------------------------------
-// text_styler.cpp 0.2.121
+// text_styler.cpp 1.0.142
 
 // --- Version history ----------------------------------------------------
+// v1.0.142: A margin without a background of its own has that of the margin in the program's own theme
 // v0.2.121: One level of text area scaling for every tab
 // v0.2.116: A font that is missing becomes the one given, at last Cascadia Mono
 // v0.2.115: The font, size and line height of Settings
@@ -115,6 +116,14 @@ void applyStyle(ScintillaEditBase *area, int id, const ThemeStyle &style)
         area->send(SCI_STYLESETSIZE, number, std::min(*style.fontSize, largestSize));
 }
 
+// What a margin without a background of its own shows behind the text area's background (part_colors::marginBackground).
+QColor marginBehind(ScintillaEditBase *area, const QString &margin, part_colors::Kind kind = part_colors::Background)
+{
+    const auto behind = static_cast<QRgb>(area->send(SCI_STYLEGETBACK, STYLE_DEFAULT));
+    const auto letters = static_cast<QRgb>(area->send(SCI_STYLEGETFORE, STYLE_DEFAULT));
+    return part_colors::marginBackground(margin, QColor(qBlue(behind), qGreen(behind), qRed(behind)), QColor(qBlue(letters), qGreen(letters), qRed(letters)), kind);
+}
+
 // A colour Scintilla draws fully opaque (03 section 5).
 Scintilla::sptr_t opaque(const QColor &colour)
 {
@@ -155,12 +164,12 @@ void applyNamedColours(ScintillaEditBase *area, const TextTheme &theme)
         setElement(SC_ELEMENT_CARET, orStandard(*caret, Text));
     if (const ThemeStyle *carets = theme.global(QStringLiteral("Multi-edit carets color")))
         setElement(SC_ELEMENT_CARET_ADDITIONAL, orStandard(*carets, Text));
-    // The margin is drawn in two colours, and both are backgrounds. Without one the text area shows there.
-    const ThemeStyle *fold = theme.global(QStringLiteral("Fold margin"));
-    const Scintilla::sptr_t behind = area->send(SCI_STYLEGETBACK, STYLE_DEFAULT);
-    const auto orBehind = [behind](const std::optional<QColor> &colour) { return colour ? scintillaColour(*colour) : behind; };
-    area->send(SCI_SETFOLDMARGINCOLOUR, 1, orBehind(fold == nullptr ? std::nullopt : fold->background));
-    area->send(SCI_SETFOLDMARGINHICOLOUR, 1, orBehind(fold == nullptr ? std::nullopt : fold->foreground));
+    // The margin is drawn in two colours, and both are backgrounds. Without one of its own it has that of the margin
+    // in the program's own theme (part_colors::marginBackground).
+    const QString foldName = QStringLiteral("Fold margin");
+    const ThemeStyle *fold = theme.global(foldName);
+    area->send(SCI_SETFOLDMARGINCOLOUR, 1, scintillaColour(fold != nullptr && fold->background ? *fold->background : marginBehind(area, foldName)));
+    area->send(SCI_SETFOLDMARGINHICOLOUR, 1, scintillaColour(fold != nullptr && fold->foreground ? *fold->foreground : marginBehind(area, foldName, Text)));
     // Without a colour of their own the symbols have that of the letters.
     if (const QString spaces = QStringLiteral("White space symbol"); !part_colors::isOff(theme, spaces, Text))
         setElement(SC_ELEMENT_WHITE_SPACE, theme.textOf(spaces));
@@ -304,9 +313,9 @@ void applyThemeStyles(ScintillaEditBase *area, const TextTheme &theme, const QSt
         applyStyle(area, defaultStyle, style);
         applyStyle(area, 0, style);
     }
-    // 4: the global styles that are Scintilla styles. Scintilla gives the line numbers the background of the desktop: without one of their own the
-    // text area shows behind them.
-    area->send(SCI_STYLESETBACK, STYLE_LINENUMBER, area->send(SCI_STYLEGETBACK, STYLE_DEFAULT));
+    // 4: the global styles that are Scintilla styles. Scintilla gives the line numbers the background of the desktop: without one of their own they
+    // have that of every margin without one.
+    area->send(SCI_STYLESETBACK, STYLE_LINENUMBER, scintillaColour(marginBehind(area, QStringLiteral("Line number margin"))));
     for (const ThemeStyle &style : theme.globals) {
         if (std::find(numberedGlobals.begin(), numberedGlobals.end(), style.id) != numberedGlobals.end())
             applyStyle(area, style.id, style);
