@@ -3,7 +3,7 @@
 #include "documents/language_settings.h"
 #include "menu_table.h"
 
-#include "chrono/localization/c_localization.h"
+#include "chrono/regional_formats/c_regional_formats.h"
 
 #include <QMainWindow>
 
@@ -69,9 +69,10 @@ class SystemTray;
 }
 
 // --- Version ------------------------------------------------------------
-// main_window.h 1.0.135
+// main_window.h 1.0.139
 
 // --- Version history ----------------------------------------------------
+// v1.0.139: Localization is called Regional Formats
 // v1.0.135: The update: its updater and window, Check for Update in the About box, the restart through Exit
 // v1.0.133: Uses the Chrono C++ library
 // v0.3.128: The tabs that go to another instance know the folder of the copies
@@ -187,7 +188,7 @@ public:
     chrono_text::CustomTexts *customTexts() const;
     chrono_text::CustomTextInserter *customTextInserter() const;
     // How the numbers the program shows are written; the settings hold it at the start.
-    void setLocalization(const CLocalization &localization);
+    void setRegionalFormats(const CRegionalFormats &regionalFormats);
     const chrono_text::LanguageSettings &languageSettings() const { return m_languageSettings; }
     void setLanguageSettings(const chrono_text::LanguageSettings &settings);
     // The user's own extensions count from now on: for files that are opened, and for the tabs whose language the user didn't choose.
@@ -317,7 +318,7 @@ private:
     chrono_text::MenuBarView *m_menuBarView = nullptr;
     chrono_text::TabButtons *m_tabButtons = nullptr;
     bool m_hasPainted = false;
-    CLocalization m_localization;
+    CRegionalFormats m_regionalFormats;
     bool m_hasShortTitle = false;
     chrono_text::LanguageSettings m_languageSettings;
     bool m_hasAnsweredLogOut = false;  // the program will be told to quit next

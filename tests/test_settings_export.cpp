@@ -46,9 +46,10 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// test_settings_export.cpp 1.0.133
+// test_settings_export.cpp 1.0.139
 
 // --- Version history ----------------------------------------------------
+// v1.0.139: Localization is called Regional Formats
 // v1.0.133: Uses the Chrono C++ library
 // v0.2.123: The new default themes, Chrono Light and Chrono Dark
 // v0.2.97: The files of 0.2.97, and those of older versions
@@ -267,7 +268,7 @@ void TestSettingsExport::aRoundTripOfEverySection()
     }
     const std::vector<std::pair<QString, QJsonValue>> chosen = {
         {"appearance/theme", "dark"}, {"appearance/scale", 120}, {"editor/dark-mode-colors", "My own.xml"},
-        {"editor/light-mode-colors", "Zenburn.xml"}, {"localization/date-order", "YMD"}, {"localization/date-separator", "-"}, {"localization/date-follows-system", false}, {"search/mode", "extended"}, {"languages/hidden", QJsonArray{"ada", "asm"}},
+        {"editor/light-mode-colors", "Zenburn.xml"}, {"regional-formats/date-order", "YMD"}, {"regional-formats/date-separator", "-"}, {"regional-formats/date-follows-system", false}, {"search/mode", "extended"}, {"languages/hidden", QJsonArray{"ada", "asm"}},
         {"languages/own-extensions", QJsonArray{"mine python"}}, {"languages/own-keywords/python-instre1", "chronos kairos"},
         {"files/recent-files", 3}, {"editor/caret-blink-rate", 900},
         {"search/opacity", 45}, {"ColumnEditor/numbers", true}, {"ColumnEditor/initial", "7"}, {"ColumnEditor/format", 2}};

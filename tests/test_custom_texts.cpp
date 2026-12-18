@@ -29,7 +29,7 @@
 #include "menu_table.h"
 #include "preferences.h"
 #include "settings/appearance.h"
-#include "chrono/localization/c_localization.h"
+#include "chrono/regional_formats/c_regional_formats.h"
 #include "chrono/sections_window/c_search_field.h"
 #include "chrono/sections_window/c_settings_window.h"
 #include "chrono/sections_window/pages/c_keyboard_shortcuts_section.h"
@@ -58,9 +58,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_custom_texts.cpp 1.0.133
+// test_custom_texts.cpp 1.0.139
 
 // --- Version history ----------------------------------------------------
+// v1.0.139: Localization is called Regional Formats
 // v1.0.133: Uses the Chrono C++ library
 // v0.2.111: The question about a key in use is a window of its own
 // v0.2.109: Restore Defaults asks nothing about keys
@@ -308,16 +309,16 @@ void TestCustomTexts::theFirstCursorCounts()
 void TestCustomTexts::theLongDateFollowsTheOrder()
 {
     const QDateTime now(QDate(2026, 12, 16), QTime(9, 5));
-    CLocalization::Values order = CLocalization().values();
-    order.dateOrder = CLocalization::DateOrder::DayMonthYear;
-    CLocalization dayFirst;
-    dayFirst.setFollowsSystem(CLocalization::Group::Date, false);
+    CRegionalFormats::Values order = CRegionalFormats().values();
+    order.dateOrder = CRegionalFormats::DateOrder::DayMonthYear;
+    CRegionalFormats dayFirst;
+    dayFirst.setFollowsSystem(CRegionalFormats::Group::Date, false);
     dayFirst.setValues(order);
     QCOMPARE(text_words::valuesFor(*document(), now, dayFirst).longDate, QByteArray("16 December 2026"));
     QCOMPARE(text_words::help(text_words::Word::LongDate, dayFirst), QString("Today's date in words, such as 16 December 2026"));
-    order.dateOrder = CLocalization::DateOrder::MonthDayYear;
-    CLocalization monthFirst;
-    monthFirst.setFollowsSystem(CLocalization::Group::Date, false);
+    order.dateOrder = CRegionalFormats::DateOrder::MonthDayYear;
+    CRegionalFormats monthFirst;
+    monthFirst.setFollowsSystem(CRegionalFormats::Group::Date, false);
     monthFirst.setValues(order);
     QCOMPARE(text_words::valuesFor(*document(), now, monthFirst).longDate, QByteArray("December 16, 2026"));
     QCOMPARE(text_words::help(text_words::Word::LongDate, monthFirst), QString("Today's date in words, such as December 16, 2026"));

@@ -20,7 +20,7 @@
 #include "file_manager.h"
 #include "menu_table.h"
 #include "search/multi_select.h"
-#include "chrono/localization/c_localization.h"
+#include "chrono/regional_formats/c_regional_formats.h"
 
 #include <QObject>
 #include <QString>
@@ -32,9 +32,10 @@
 class QAction;
 
 // --- Version ------------------------------------------------------------
-// document_commands.h 1.0.133
+// document_commands.h 1.0.139
 
 // --- Version history ----------------------------------------------------
+// v1.0.139: Localization is called Regional Formats
 // v1.0.133: Uses the Chrono C++ library
 // v0.2.106: Redact Selection in a macro
 // v0.2.79: The folder of a file is for Auto-Completion too
@@ -77,7 +78,7 @@ public:
     void insertCharacter(const QByteArray &text) { insert(text); }
     // Where a path in the text that is no full path starts.
     QString folderOf(const Document &document) const;
-    void setLocalization(const CLocalization &localization) { m_localization = localization; }
+    void setRegionalFormats(const CRegionalFormats &regionalFormats) { m_regionalFormats = regionalFormats; }
     void setDesktop(Desktop desktop) { m_desktop = std::move(desktop); }
 
 signals:
@@ -102,7 +103,7 @@ private:
     QAction *m_redact;
     std::optional<bool> m_hasShift;
     ReadOnlyCommands *m_readOnly;
-    CLocalization m_localization;
+    CRegionalFormats m_regionalFormats;
     Desktop m_desktop;
 };
 

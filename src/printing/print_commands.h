@@ -20,7 +20,7 @@
 #include "menu_table.h"
 #include "printing/print_settings.h"
 #include "printing/text_printer.h"
-#include "chrono/localization/c_localization.h"
+#include "chrono/regional_formats/c_regional_formats.h"
 
 #include <QObject>
 
@@ -35,9 +35,10 @@ class QPrinter;
 class QWidget;
 
 // --- Version ------------------------------------------------------------
-// print_commands.h 1.0.133
+// print_commands.h 1.0.139
 
 // --- Version history ----------------------------------------------------
+// v1.0.139: Localization is called Regional Formats
 // v1.0.133: Uses the Chrono C++ library
 // v0.2.91: Initial release
 
@@ -71,7 +72,7 @@ public:
     bool run(Command command);
     const PrintSettings &settings() const { return m_settings; }
     void setSettings(const PrintSettings &settings) { m_settings = settings; }
-    void setLocalization(const CLocalization &localization) { m_localization = localization; }
+    void setRegionalFormats(const CRegionalFormats &regionalFormats) { m_regionalFormats = regionalFormats; }
     void setPrinters(PrinterChoice printers) { m_printers = std::move(printers); }
 
 private:
@@ -84,7 +85,7 @@ private:
 
     Parts m_parts;
     PrintSettings m_settings;
-    CLocalization m_localization;
+    CRegionalFormats m_regionalFormats;
     PrinterChoice m_printers;
     bool m_isPrinting = false;
 };

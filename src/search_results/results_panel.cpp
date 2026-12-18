@@ -39,9 +39,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// results_panel.cpp 0.2.72
+// results_panel.cpp 1.0.139
 
 // --- Version history ----------------------------------------------------
+// v1.0.139: Localization is called Regional Formats
 // v0.2.72: Initial release
 
 namespace chrono_text {
@@ -108,17 +109,17 @@ bool ResultsPanel::isOn(const QString &key) const
     return m_settings != nullptr && m_settings->value(key, false).toBool();
 }
 
-void ResultsPanel::setLocalization(const CLocalization &localization)
+void ResultsPanel::setRegionalFormats(const CRegionalFormats &regionalFormats)
 {
-    m_localization = localization;
-    m_list->setLocalization(localization);
+    m_regionalFormats = regionalFormats;
+    m_list->setRegionalFormats(regionalFormats);
 }
 
 ResultManner ResultsPanel::manner() const
 {
     ResultManner manner;
     manner.lineLabel = tr("Line %1:");
-    manner.localization = m_localization;
+    manner.regionalFormats = m_regionalFormats;
     manner.hasOneHitPerRow = m_hasOneHitPerRow;
     return manner;
 }

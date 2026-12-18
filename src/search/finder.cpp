@@ -43,9 +43,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// finder.cpp 1.0.133
+// finder.cpp 1.0.139
 
 // --- Version history ----------------------------------------------------
+// v1.0.139: Localization is called Regional Formats
 // v1.0.133: Uses the Chrono C++ library
 // v0.2.125: A beep when nothing is found
 // v0.2.109: The message for a wrong regular expression
@@ -472,7 +473,7 @@ void Finder::setResultsPanel(ResultsPanel *panel)
 {
     m_panel = panel;
     m_panel->setOneHitPerRow(m_findSettings.hasOneResultPerRow);
-    m_panel->setLocalization(m_localization);
+    m_panel->setRegionalFormats(m_regionalFormats);
     m_findAll = new FindAll(panel, this);
     connect(m_findAll, &FindAll::finished, this, &Finder::showFoundAll);
     m_findInFiles = new FindInFiles(panel, m_tabs, this);
@@ -481,11 +482,11 @@ void Finder::setResultsPanel(ResultsPanel *panel)
     connect(m_replaceInFiles, &ReplaceInFiles::finished, this, &Finder::showReplacedInFiles);
 }
 
-void Finder::setLocalization(const CLocalization &localization)
+void Finder::setRegionalFormats(const CRegionalFormats &regionalFormats)
 {
-    m_localization = localization;
+    m_regionalFormats = regionalFormats;
     if (m_panel != nullptr)
-        m_panel->setLocalization(localization);
+        m_panel->setRegionalFormats(regionalFormats);
 }
 
 void Finder::stopSearching()
@@ -534,7 +535,7 @@ void Finder::showFoundAll(int hits, int files, int searched, bool tookTooLong)
         return;
     }
     showResult(hits == 0 ? ResultLine::Kind::Problem : ResultLine::Kind::Information,
-               tr("Find All: %1").arg(ResultList::summary(hits, files, searched, m_localization)), hits == 0 ? reasonNothingFound(m_options) : QString());
+               tr("Find All: %1").arg(ResultList::summary(hits, files, searched, m_regionalFormats)), hits == 0 ? reasonNothingFound(m_options) : QString());
 }
 
 std::vector<Range> Finder::chosenRanges(ScintillaEditBase *text)
@@ -560,7 +561,7 @@ std::vector<Range> Finder::chosenRanges(ScintillaEditBase *text)
 
 QString Finder::number(qint64 value) const
 {
-    return m_localization.number(static_cast<double>(value), 0);
+    return m_regionalFormats.number(static_cast<double>(value), 0);
 }
 
 void Finder::showCount(qint64 matches)

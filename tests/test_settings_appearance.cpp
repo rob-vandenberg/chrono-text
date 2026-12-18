@@ -54,9 +54,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_settings_appearance.cpp 1.0.137
+// test_settings_appearance.cpp 1.0.139
 
 // --- Version history ----------------------------------------------------
+// v1.0.139: Localization is called Regional Formats
 // v1.0.137: The standard text area scaling is +1
 // v1.0.133: Uses the Chrono C++ library; Localization is section 24, after the Multi-instance page
 // v0.2.123: The new default themes, Chrono Light and Chrono Dark
@@ -304,7 +305,7 @@ void TestSettingsAppearance::theSectionsStandInTheirOrder()
 {
     QCOMPARE(m_preferences->window()->section(0)->title(), QString("General"));
     QCOMPARE(m_preferences->window()->section(1)->title(), QString("Text area"));
-    QCOMPARE(m_preferences->window()->section(24)->title(), QString("Localization"));
+    QCOMPARE(m_preferences->window()->section(24)->title(), QString("Regional Formats"));
     const QStringList pages{"Theme", "Caret and lines", "Margins", "Highlighting", "Special characters", "Editing"};
     for (int page = 0; page < pages.size(); ++page)
         QCOMPARE(m_preferences->window()->section(2 + page)->title(), pages[page]);

@@ -46,9 +46,10 @@
 #include <unistd.h>
 
 // --- Version ------------------------------------------------------------
-// print_commands.cpp 0.2.91
+// print_commands.cpp 1.0.139
 
 // --- Version history ----------------------------------------------------
+// v1.0.139: Localization is called Regional Formats
 // v0.2.91: Initial release
 
 namespace chrono_text {
@@ -238,7 +239,7 @@ void PrintCommands::print(QPrinter &printer, std::vector<TextPrinter::Range> ran
     TextPrinter text({.area = document->textArea(),
                       .ranges = std::move(ranges),
                       .settings = m_settings,
-                      .variables = {.path = document->isNew() ? name : document->path(), .moment = QDateTime::currentDateTime(), .localization = m_localization},
+                      .variables = {.path = document->isNew() ? name : document->path(), .moment = QDateTime::currentDateTime(), .regionalFormats = m_regionalFormats},
                       .pages = pages},
                      [&progress](int done) {
                          progress.setValue(done);

@@ -26,7 +26,7 @@
 #include "search/text_search.h"
 #include "search_results/find_in_files.h"
 #include "search_results/replace_in_files.h"
-#include "chrono/localization/c_localization.h"
+#include "chrono/regional_formats/c_regional_formats.h"
 
 #include <QElapsedTimer>
 #include <QHash>
@@ -44,9 +44,10 @@ class QSettings;
 class ScintillaEditBase;
 
 // --- Version ------------------------------------------------------------
-// finder.h 1.0.133
+// finder.h 1.0.139
 
 // --- Version history ----------------------------------------------------
+// v1.0.139: Localization is called Regional Formats
 // v1.0.133: Uses the Chrono C++ library
 // v0.2.109: The message for a wrong regular expression
 // v0.2.107: Searches of a macro are recorded and played
@@ -114,7 +115,7 @@ public:
     const SearchOptions &options() const { return m_ownOptions ? *m_ownOptions : m_options; }
     WindowTransparency transparency() const;
     // How the numbers it shows are written.
-    void setLocalization(const CLocalization &localization);
+    void setRegionalFormats(const CRegionalFormats &regionalFormats);
     // How Find in Files recognizes encodings.
     void setDecodeRules(const DecodeRules &rules) { m_decodeRules = rules; }
     // The colors of the theme.
@@ -238,7 +239,7 @@ private:
     FindSettings m_findSettings;
     FindSettings m_keptSettings;
     Asker m_asker = askWithMessageBox;
-    CLocalization m_localization;
+    CRegionalFormats m_regionalFormats;
     enum class Counted { Selection, File, ToEnd, FromStart } m_counted = Counted::File;
     QPointer<ScintillaEditBase> m_followed;
     QPointer<ScintillaEditBase> m_emptyMatchArea;  // where an empty match was found last, and

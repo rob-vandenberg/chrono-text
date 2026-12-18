@@ -22,7 +22,7 @@
 #include "documents/document.h"
 #include "documents/encodings.h"
 #include "language_switch.h"
-#include "chrono/localization/c_localization.h"
+#include "chrono/regional_formats/c_regional_formats.h"
 
 #include <ScintillaEditBase.h>
 #include <Scintilla.h>
@@ -35,9 +35,10 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// insert_text.cpp 1.0.133
+// insert_text.cpp 1.0.139
 
 // --- Version history ----------------------------------------------------
+// v1.0.139: Localization is called Regional Formats
 // v1.0.133: Uses the Chrono C++ library
 // v0.2.77: A file without write permission can be changed here; only saving it fails
 // v0.2.76: Initial release
@@ -93,10 +94,10 @@ QString insertAtCarets(const Document &document, const QByteArray &text)
     return {};
 }
 
-QString dateAndTime(const QDateTime &moment, const CLocalization &localization, bool isLong, bool isTimeFirst)
+QString dateAndTime(const QDateTime &moment, const CRegionalFormats &regionalFormats, bool isLong, bool isTimeFirst)
 {
-    const QString date = isLong ? text_words::inWords(moment.date(), localization) : localization.date(moment.date());
-    const QString time = localization.time(moment.time());
+    const QString date = isLong ? text_words::inWords(moment.date(), regionalFormats) : regionalFormats.date(moment.date());
+    const QString time = regionalFormats.time(moment.time());
     return isTimeFirst ? time + u' ' + date : date + u' ' + time;
 }
 

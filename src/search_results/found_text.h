@@ -19,16 +19,17 @@
 
 #include "search_results/text_in_memory.h"
 
-#include "chrono/localization/c_localization.h"
+#include "chrono/regional_formats/c_regional_formats.h"
 
 #include <QString>
 
 #include <functional>
 
 // --- Version ------------------------------------------------------------
-// found_text.h 1.0.133
+// found_text.h 1.0.139
 
 // --- Version history ----------------------------------------------------
+// v1.0.139: Localization is called Regional Formats
 // v1.0.133: Uses the Chrono C++ library
 // v0.2.73: Find in Files; more of a long line
 // v0.2.72: Initial release
@@ -68,7 +69,7 @@ struct FoundText {
 // How the lines look.
 struct ResultManner {
     QString lineLabel;  // "Line %1:"
-    CLocalization localization;
+    CRegionalFormats regionalFormats;
     bool hasOneHitPerRow = true;
     int mostHits = 1'000'000;
     qsizetype mostText = 200'000'000;  // bytes of the list: more would fill the memory of the computer

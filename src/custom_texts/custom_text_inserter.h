@@ -17,7 +17,7 @@
 
 #pragma once
 
-#include "chrono/localization/c_localization.h"
+#include "chrono/regional_formats/c_regional_formats.h"
 
 #include <QObject>
 #include <QPointer>
@@ -30,9 +30,10 @@ class QMenu;
 class QWidget;
 
 // --- Version ------------------------------------------------------------
-// custom_text_inserter.h 1.0.133
+// custom_text_inserter.h 1.0.139
 
 // --- Version history ----------------------------------------------------
+// v1.0.139: Localization is called Regional Formats
 // v1.0.133: Uses the Chrono C++ library
 // v0.1.52: Initial release
 
@@ -50,7 +51,7 @@ public:
     // `listItem` is the menu item "Custom Text...", behind which the texts come. `showMessage` tells why nothing was put in.
     CustomTextInserter(CustomTexts *texts, DocumentTabs *tabs, QAction *listItem, std::function<void(const QString &)> showMessage, QWidget *window);
 
-    void setLocalization(const CLocalization &localization) { m_localization = localization; }
+    void setRegionalFormats(const CRegionalFormats &regionalFormats) { m_regionalFormats = regionalFormats; }
     void insert(const QString &id);
     // The list of all texts, at the caret.
     void showList();
@@ -66,7 +67,7 @@ private:
     QMenu *m_menu;  // the one with the menu item
     std::function<void(const QString &)> m_showMessage;
     QWidget *m_window;
-    CLocalization m_localization;
+    CRegionalFormats m_regionalFormats;
     QPointer<QMenu> m_list;
 };
 

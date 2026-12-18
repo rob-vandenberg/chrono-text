@@ -19,7 +19,7 @@
 #pragma once
 
 #include "documents/status_bar_sections.h"
-#include "chrono/localization/c_localization.h"
+#include "chrono/regional_formats/c_regional_formats.h"
 
 #include <QObject>
 #include <QPointer>
@@ -33,9 +33,10 @@ class QSettings;
 class QStatusBar;
 
 // --- Version ------------------------------------------------------------
-// document_status_bar.h 1.0.133
+// document_status_bar.h 1.0.139
 
 // --- Version history ----------------------------------------------------
+// v1.0.139: Localization is called Regional Formats
 // v1.0.133: Uses the Chrono C++ library
 // v0.2.109: Says that a macro runs
 // v0.2.106: Says that a macro is recorded
@@ -87,7 +88,7 @@ public:
     static bool isKeptShown(const QSettings &settings);
 
     // How its numbers are written; shown at once. At the start, as the computer writes them.
-    void setLocalization(const CLocalization &localization);
+    void setRegionalFormats(const CRegionalFormats &regionalFormats);
 
     // The fields' whole texts, left to right, whatever form is on screen.
     QStringList fieldTexts() const;
@@ -127,7 +128,7 @@ private:
     bool m_isRecording = false;
     bool m_isRunning = false;
     std::array<QMenu *, StatusBarSections::sectionCount> m_menus{};
-    CLocalization m_localization;
+    CRegionalFormats m_regionalFormats;
 };
 
 } // namespace chrono_text

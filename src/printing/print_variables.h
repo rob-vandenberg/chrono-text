@@ -17,7 +17,7 @@
 
 #pragma once
 
-#include "chrono/localization/c_localization.h"
+#include "chrono/regional_formats/c_regional_formats.h"
 
 #include <QDateTime>
 #include <QString>
@@ -25,9 +25,10 @@
 #include <array>
 
 // --- Version ------------------------------------------------------------
-// print_variables.h 1.0.133
+// print_variables.h 1.0.139
 
 // --- Version history ----------------------------------------------------
+// v1.0.139: Localization is called Regional Formats
 // v1.0.133: Uses the Chrono C++ library
 // v0.2.91: Initial release
 
@@ -37,7 +38,7 @@ namespace chrono_text {
 struct PrintVariables {
     QString path;  // of the file; the name of the tab when it has none
     QDateTime moment;
-    CLocalization localization;
+    CRegionalFormats regionalFormats;
 
     QString replacedIn(QString text, int page) const;
 };

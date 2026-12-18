@@ -44,9 +44,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_settings_search.cpp 1.0.133
+// test_settings_search.cpp 1.0.139
 
 // --- Version history ----------------------------------------------------
+// v1.0.139: Localization is called Regional Formats
 // v1.0.133: Uses the Chrono C++ library
 // v0.3.128: Multi-instance after Tabs; the moved groups are found on their new pages
 // v0.2.117: Localization stands between Search and Languages
@@ -231,10 +232,10 @@ void TestSettingsSearch::theFieldStandsAboveTheListAndIsAsWide()
 
 void TestSettingsSearch::typingLeavesTheSectionsThatMatchAndEmptyingBringsThemBack()
 {
-    const QStringList all{"General", "Text area", "Theme", "Caret and lines", "Margins", "Highlighting", "Special characters", "Editing", "Typing and selecting", "Indentation", "Auto-Completion", "Window", "Toolbar and menus", "Tabs", "Multi-instance", "Files", "Startup", "Opening and saving", "New files", "Backup", "Recent files", "Large files", "File types", "Search", "Localization", "Languages", "Printing"};
+    const QStringList all{"General", "Text area", "Theme", "Caret and lines", "Margins", "Highlighting", "Special characters", "Editing", "Typing and selecting", "Indentation", "Auto-Completion", "Window", "Toolbar and menus", "Tabs", "Multi-instance", "Files", "Startup", "Opening and saving", "New files", "Backup", "Recent files", "Large files", "File types", "Search", "Regional Formats", "Languages", "Printing"};
     QCOMPARE(rows(*m_window), all);
     type("tHOUSANDS");
-    QCOMPARE(rows(*m_window), QStringList({"Localization"}));
+    QCOMPARE(rows(*m_window), QStringList({"Regional Formats"}));
     QCOMPARE(m_window->currentSection(), 24);
     type("text area");  // by its name, with nothing to mark
     QCOMPARE(rows(*m_window), QStringList({"Text area", "Theme", "Caret and lines", "Margins", "Highlighting", "Special characters"}));
@@ -317,8 +318,8 @@ void TestSettingsSearch::escEmptiesTheFieldAndThenClosesTheWindow()
 
 void TestSettingsSearch::theArrowsMoveBetweenTheSectionsThatAreLeft()
 {
-    type("follow the system");  // General and Localization
-    QCOMPARE(rows(*m_window), QStringList({"General", "Localization"}));
+    type("follow the system");  // General and Regional Formats
+    QCOMPARE(rows(*m_window), QStringList({"General", "Regional Formats"}));
     QCOMPARE(m_window->currentSection(), 0);
     QTest::keyClick(m_window->searchField(), Qt::Key_Down);
     QCOMPARE(m_window->currentSection(), 24);

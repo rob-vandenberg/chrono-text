@@ -229,7 +229,7 @@ to 4), and the owner's decisions.
     (Insert switches it). With a selection Pos becomes "Sel: <characters> | <lines>"; a column selection shows
     "Sel: <rows>x<widest row>" with " = <characters>" when every row is as long, else " -> <characters>"; several
     selections show "Sel <count> : <characters> | <lines>", with "..." for the lines above 99 selections. Numbers have
-    the thousands separator of Settings › Localization, also in the short forms and the tooltips, and follow it at once.
+    the thousands separator of Settings › Regional Formats, also in the short forms and the tooltips, and follow it at once.
     The column of a caret past the end of its line is the one it stands in.
     1. No field has a fixed width, because the length of a text depends on the language of the program. One routine
        measures the texts shown and gives every field its own text's width plus an equal share of the room that is left,
@@ -375,7 +375,7 @@ to 4), and the owner's decisions.
    the only keys that move it) and, last,
    Factory reset. "Delete All Settings" asks first, in words that say what is deleted (every setting, the keyboard shortcuts, custom texts, own keywords and extensions, and the changes to the shipped themes) and what is kept (files, unsaved texts and own themes); Reset deletes the settings file and the changes to the shipped themes, and starts the program
    again, once the old one is gone. The open tabs and their unsaved changes come back.
-6. Localization, between Search and Languages (the sidebar: General, Text area, Editing, Window, Files, Search, Localization, Languages,
+6. Regional Formats, between Search and Languages (the sidebar: General, Text area, Editing, Window, Files, Search, Regional Formats, Languages,
    Printing; the owner, 17 December 2026): Date, Time and Numbers (the thousands separator and the decimal separator). Every number the program shows follows
    it, and the dates and times in custom texts. What other Chrono programs have here besides (the currency, First day of the week, Measurement system,
    Temperature) isn't shown, because Chrono Text has no use for it; values kept by an older version stay in the settings, also after Restore Defaults. A group follows the
@@ -605,7 +605,7 @@ to 4), and the owner's decisions.
       (on), Short list (off), Insert with Tab (on), Insert with Enter (on), which also hold for the commands of the menu; Show a function's parameters (on). Close
       automatically, all off: ( [ { " ' and html/xml tags, and three matched pairs, each with two fields for one character, in the columns Open and Close.
    4. Columns and several carets keep working with every combination of these settings.
-12. Search, between Files and Localization. Its changes work at once.
+12. Search, between Files and Regional Formats. Its changes work at once.
    1. Find: start with the selected text (on); with no selection, start with the word at the caret (on); start with at most
       1024 characters (1 to 9999); search only in a selection from 1024 characters (1 to 9999); a monospaced font in the
       fields of Find (off); highlight all matches while Find is open (on). Ask before Replace All in All Opened Documents (on).
@@ -654,7 +654,7 @@ to 4), and the owner's decisions.
       their commands, which keep their keys. Show only the name, the full path (the default), or at most 1 to 259 characters (60): the path loses its
       beginning, "...folder/notes.txt"; a file name that just fits stands alone, and of a longer one the middle gives way; at least its first character stays. Check at the start
       whether they exist (off): those that don't are forgotten.
-15. Languages, after Localization. Its changes work at once.
+15. Languages, after Regional Formats. Its changes work at once.
    1. The Language menu shows: a list of the languages with tick boxes (all on), with the buttons All and None. The list fills the height of the
       page, and only the list scrolls. A language that is off only leaves
       the menu, also the one the status bar opens, and the file types of Open and Save As: its files are still recognised and coloured, and its key still works. Normal Text can't be switched
@@ -758,7 +758,7 @@ to 4), and the owner's decisions.
    its tooltip names the options that may be the reason), or the count (blue). The next action clears it. While the window is closed,
    the status bar shows it for 5 seconds.
 9. Count counts in the selection with In selection, else in the entire file with Wrap around, else from the caret to the end
-   or, backward, from the start to the caret; with a selection, such as a match that was just found, the selection belongs to it. Its number follows Localization.
+   or, backward, from the start to the caret; with a selection, such as a match that was just found, the selection belongs to it. Its number follows Regional Formats.
 10. While the window is open, all matches in view have a background in the theme's colour; where a theme gives the colour of the
     text's own background, the colour of the text is used, so that it can be seen. The selected match keeps the colour of a selection.
 11. Transparency (on): the window is see-through when it loses the focus, or always, as far as the slider says (60%; 20% to 100%).
@@ -777,7 +777,7 @@ to 4), and the owner's decisions.
    1. It opens with the selected text, of one line, and with the focus in the field. The command again gives the field the focus; with the focus there, it goes to the next match.
    2. Typing searches at once from the start of the present match. Enter and F3 go to the next match, Shift+Enter and Shift+F3 to the previous one (or the keys chosen for those commands). It goes round.
    3. The result: "3/17" with Count on, "Phrase not found" (the text in the field gets that color too), "Reached end of text, continued from the top", "Reached top of text,
-      continued from the end". Numbers follow Localization. A change of the text clears it.
+      continued from the end". Numbers follow Regional Formats. A change of the text clears it.
    4. Highlight all gives every match in view the color of "All matches while searching". Esc, in the bar, and the cross close it: the colors go, the text gets the focus, and the match stays selected.
    5. The tick boxes (off) are remembered and go into an export of the settings.
 4. Go to... asks for a line or an offset in a small window, with where the caret is and the furthest place. An offset counts as Pos in the status bar, from 1. More than there is goes to
@@ -800,7 +800,7 @@ to 4), and the owner's decisions.
 2. Find All in Current Document (with In selection: only there) and Find All in All Opened Documents put their results in the list, open the panel and give it the keyboard. The Find window
    closes, unless "Keep Find open after it" is on.
 3. The list, newest search on top: the search with its numbers, search mode and ticks; the files with their numbers, by full path or the name of a new tab; the lines with every match in
-   color. "One result per line" on: a line with two matches stands there once for each; off: once. Numbers follow Localization. Of a line longer than 2,000 bytes a part is shown, with "..."
+   color. "One result per line" on: a line with two matches stands there once for each; off: once. Numbers follow Regional Formats. Of a line longer than 2,000 bytes a part is shown, with "..."
    and the match in view. The colors are those of the part Search results of the theme, which the Theme Editor has too.
 4. A double click or Enter opens a result: the tab, or the file again, with the match selected and the keyboard in the text. On a search or a file it folds. Results move along with the text
    of an open tab. In a file that was closed and changed, the same words in that line are looked for, or else the caret goes to the line. A tab or a file that is gone: the status bar says so.
@@ -869,7 +869,7 @@ to 4), and the owner's decisions.
       A language with only block signs, such as HTML: each line gets the pair.
    2. Block Comment puts the signs, with a space, around the selection or the text of the line of the caret; whole lines: the second sign stands at the end of the last one. Block Uncomment takes away the innermost pair
       around the caret or the selection, or the pair that is selected. A language without block signs does both per line. The selection stays on the same text.
-2. Insert, at each caret, in the place of what is selected: Date Time (short) and (long) as Settings › Localization says, without seconds, the time first or the date first (Settings › Editing › Typing and selecting);
+2. Insert, at each caret, in the place of what is selected: Date Time (short) and (long) as Settings › Regional Formats says, without seconds, the time first or the date first (Settings › Editing › Typing and selecting);
    (customized) in the own format set there; an empty format puts nothing in. The names of months and days are in the program's language. A character that the encoding doesn't have: nothing comes in, and the bottom line names it.
 3. Copy to Clipboard: the path, the name or the folder of the current file; the names or the paths of all tabs, one on each line. A new tab gives its name, and as its folder the one where Open starts.
 4. On Selection uses the selected text, or the word at the caret (for a path: up to a blank, a quote, a bracket, or one of , ; = and |).
@@ -956,7 +956,7 @@ to 4), and the owner's decisions.
    2. A start is never in one of them, also after a crash.
 2. Always on Top, with a tick, until the program closes. Under Wayland a program can't do that: it is grey there, and a Post-It is not above the other windows.
 3. View Current File in: Default Browser, and Firefox and Chrome (or Chromium) when installed. Grey for a tab without a file. The browser shows the file on disk, without unsaved changes.
-4. Summary... shows path, created (when the disk keeps it), modified, characters without line endings, words (between white space), lines, length in bytes (as in the status bar), and the selected characters, bytes and ranges, as Localization says. The text can be selected and copied.
+4. Summary... shows path, created (when the disk keeps it), modified, characters without line endings, words (between white space), lines, length in bytes (as in the status bar), and the selected characters, bytes and ranges, as Regional Formats says. The text can be selected and copied.
 5. Monitoring (tail -f): the tab follows its file. What is added on disk appears within a moment, and the caret goes to the end. The tab is read-only meanwhile and shows an eye; the menu has a tick. Only what is new is read, and the window stays usable when it is much.
    1. It never changes the file. With unsaved changes it doesn't start, and says: Save the changes first, then start monitoring. Grey for a tab without a file.
    2. A file that became shorter, or that is a new file with the same name, is read from its start. It stops when the file is gone, with a message in the status bar, and when the tab gets another file name. A next start of the program doesn't go on with it.
@@ -1058,7 +1058,7 @@ to 4), and the owner's decisions.
 2. On paper: the text in the fonts and sizes in use on the screen (those of the theme, or those of Settings › Text area › Theme when themes may not override them; the owner, 17 December 2026), whatever the zoom on the screen, wrapped at the edge of the page, with the colors of its language. Folded and hidden lines are printed too. Of several selected parts each one starts on a new line. Line numbers are those of the text; a line that goes on at the next row has one number.
 3. Colors: As on screen, with the background of the theme behind the text (the margins, the header and the footer stay white); Inverted, light for dark; Black on white; No background color: the colors of the theme on white, and of a dark theme made dark enough to read.
 4. Margins go before those of the print window; 0 is that of the printer, and none is smaller than the printer can. Margins that leave no room for text give a sentence.
-5. The header and the footer stand on every page when one of their three texts has something in it, with a line under the header and above the footer. Variables: $(FULL_CURRENT_PATH), $(FILE_NAME), $(CURRENT_DIRECTORY), $(CURRENT_PRINTING_PAGE), $(SHORT_DATE), $(LONG_DATE) and $(TIME); dates and the time follow Localization. A text that would run into another one is cut in the middle, as far as needed.
+5. The header and the footer stand on every page when one of their three texts has something in it, with a line under the header and above the footer. Variables: $(FULL_CURRENT_PATH), $(FILE_NAME), $(CURRENT_DIRECTORY), $(CURRENT_PRINTING_PAGE), $(SHORT_DATE), $(LONG_DATE) and $(TIME); dates and the time follow Regional Formats. A text that would run into another one is cut in the middle, as far as needed.
 6. After half a second a progress shows, with Cancel. The window keeps reacting, and a long text, also one of a single line, takes no more memory. A PDF file takes the place of the one that was there, with its rights, only when it is complete: after Cancel, or on a full disk, the old one stays. After Cancel nothing at all comes out of a printer.
 
 ### Function List (the View menu; description 20, version 16)
@@ -1209,7 +1209,7 @@ The user's own texts, each put in by a key, the menu or a list (roadmap step 4; 
 3. The window "Custom text" has a field of several lines in the editor's font (Enter makes a new line, Tab a tab; Shift+Tab and the
    underlined letters leave it), the words below, each with a help text, the keys of the text, OK and Cancel. A word that is clicked, or chosen with Tab and
    Enter, comes at the cursor in place of a selection. OK is grey while the text is empty. Cancel changes nothing, keys included.
-4. Variables, filled in when the text is put in: %date% and %time% in the format of Settings › Localization; %date_long% (16 December 2026, or December 16, 2026
+4. Variables, filled in when the text is put in: %date% and %time% in the format of Settings › Regional Formats; %date_long% (16 December 2026, or December 16, 2026
    when the month comes first there) and %weekday% in the language of the program; %filename%, %folder% and %path% of the current file. In a file
    that was never saved %filename% and %path% give the name of the tab and %folder% nothing.
 5. Positions: <selection> becomes the text that was selected, as often as it occurs; at the first <cursor> the caret ends up, the others

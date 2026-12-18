@@ -35,9 +35,10 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// custom_text_inserter.cpp 0.2.76
+// custom_text_inserter.cpp 1.0.139
 
 // --- Version history ----------------------------------------------------
+// v1.0.139: Localization is called Regional Formats
 // v0.2.76: Comments, inserting, clipboard, On Selection, Paste Special and Read-Only
 // v0.1.52: Initial release
 
@@ -85,7 +86,7 @@ void CustomTextInserter::insert(const QString &id)
     if (document == nullptr || !document->mayChange() || text.isEmpty())
         return;
     ScintillaEditBase *area = document->textArea();
-    const text_words::Values values = text_words::valuesFor(*document, QDateTime::currentDateTime(), m_localization);
+    const text_words::Values values = text_words::valuesFor(*document, QDateTime::currentDateTime(), m_regionalFormats);
     const auto count = static_cast<std::size_t>(area->send(SCI_GETSELECTIONS));
     std::vector<QByteArray> filled;
     std::vector<qsizetype> cursors;

@@ -32,7 +32,7 @@
 #include "search/internet_search.h"
 #include "settings/appearance.h"
 #include "settings_pages/search_page.h"
-#include "chrono/localization/c_localization.h"
+#include "chrono/regional_formats/c_regional_formats.h"
 #include "chrono/sections_window/c_settings_window.h"
 
 #include <ScintillaEditBase.h>
@@ -59,9 +59,10 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// test_document_commands.cpp 1.0.133
+// test_document_commands.cpp 1.0.139
 
 // --- Version history ----------------------------------------------------
+// v1.0.139: Localization is called Regional Formats
 // v1.0.133: Uses the Chrono C++ library
 // v0.2.76: Initial release
 
@@ -257,10 +258,10 @@ void TestDocumentCommands::severalCaretsGetNoComment()
 void TestDocumentCommands::theDate()
 {
     const QDateTime moment(QDate(2026, 12, 6), QTime(9, 5, 7));
-    CLocalization localization(QLocale("nl_NL"));
-    QCOMPARE(dateAndTime(moment, localization, false, true), QString("09:05 ") + localization.date(moment.date()));
-    QCOMPARE(dateAndTime(moment, localization, false, false), localization.date(moment.date()) + " 09:05");
-    QCOMPARE(dateAndTime(moment, localization, true, true), QString("09:05 6 December 2026"));
+    CRegionalFormats regionalFormats(QLocale("nl_NL"));
+    QCOMPARE(dateAndTime(moment, regionalFormats, false, true), QString("09:05 ") + regionalFormats.date(moment.date()));
+    QCOMPARE(dateAndTime(moment, regionalFormats, false, false), regionalFormats.date(moment.date()) + " 09:05");
+    QCOMPARE(dateAndTime(moment, regionalFormats, true, true), QString("09:05 6 December 2026"));
     QCOMPARE(dateAndTime(moment, "dddd d MMMM yyyy, HH:mm:ss"), QString("Sunday 6 December 2026, 09:05:07"));
 
     QCOMPARE(m_window->textEditing()->typing().dateFormat, QString("yyyy-MM-dd HH:mm:ss"));

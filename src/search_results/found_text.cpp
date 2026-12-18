@@ -21,9 +21,10 @@
 #include <cstring>
 
 // --- Version ------------------------------------------------------------
-// found_text.cpp 0.2.73
+// found_text.cpp 1.0.139
 
 // --- Version history ----------------------------------------------------
+// v1.0.139: Localization is called Regional Formats
 // v0.2.73: Find in Files; more of a long line
 // v0.2.72: Initial release
 
@@ -88,7 +89,7 @@ bool isInsideCharacter(const QByteArray &text, Position place)
 
 void addRow(FoundText &found, const ResultManner &manner, int line, const QByteArray &shown, const std::vector<Range> &hits)
 {
-    const QByteArray label = manner.lineLabel.arg(manner.localization.number(line, 0)).toUtf8();
+    const QByteArray label = manner.lineLabel.arg(manner.regionalFormats.number(line, 0)).toUtf8();
     FoundText::Row row;
     row.firstHit = found.hits();
     row.hits = static_cast<int>(hits.size());

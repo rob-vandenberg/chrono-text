@@ -19,7 +19,7 @@
 
 #include "chrono/look/fixed_dialog.h"
 #include "chrono_library.h"
-#include "chrono/localization/c_localization.h"
+#include "chrono/regional_formats/c_regional_formats.h"
 
 class QLabel;
 class QLineEdit;
@@ -28,9 +28,10 @@ class QRadioButton;
 class ScintillaEditBase;
 
 // --- Version ------------------------------------------------------------
-// go_to_window.h 1.0.133
+// go_to_window.h 1.0.139
 
 // --- Version history ----------------------------------------------------
+// v1.0.139: Localization is called Regional Formats
 // v1.0.133: Uses the Chrono C++ library
 // v0.2.69: Initial release
 
@@ -42,7 +43,7 @@ class GoToWindow : public FixedDialog
     Q_OBJECT
 
 public:
-    GoToWindow(ScintillaEditBase *area, const CLocalization &localization, QWidget *parent);
+    GoToWindow(ScintillaEditBase *area, const CRegionalFormats &regionalFormats, QWidget *parent);
 
 private:
     void accept() override;
@@ -51,7 +52,7 @@ private:
     qint64 last() const;
 
     ScintillaEditBase *m_area;
-    CLocalization m_localization;
+    CRegionalFormats m_regionalFormats;
     QRadioButton *m_line;
     QRadioButton *m_offset;
     QLabel *m_here;

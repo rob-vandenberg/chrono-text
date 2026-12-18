@@ -47,9 +47,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// document_commands.cpp 0.2.106
+// document_commands.cpp 1.0.139
 
 // --- Version history ----------------------------------------------------
+// v1.0.139: Localization is called Regional Formats
 // v0.2.106: Redact Selection in a macro
 // v0.2.103: Redact: Shift can be in the second key of its shortcut
 // v0.2.77: Several selections, automatic indent, and selecting between two characters
@@ -105,10 +106,10 @@ bool DocumentCommands::run(Command command)
         comments::removeBlock(area, document->language());
         return true;
     case Command::InsertShortDate:
-        insert(dateAndTime(QDateTime::currentDateTime(), m_localization, false, rules.insertsTimeFirst).toUtf8());
+        insert(dateAndTime(QDateTime::currentDateTime(), m_regionalFormats, false, rules.insertsTimeFirst).toUtf8());
         return true;
     case Command::InsertLongDate:
-        insert(dateAndTime(QDateTime::currentDateTime(), m_localization, true, rules.insertsTimeFirst).toUtf8());
+        insert(dateAndTime(QDateTime::currentDateTime(), m_regionalFormats, true, rules.insertsTimeFirst).toUtf8());
         return true;
     case Command::InsertOwnDate:
         insert(dateAndTime(QDateTime::currentDateTime(), rules.dateFormat).toUtf8());
@@ -216,7 +217,7 @@ bool DocumentCommands::mayBeSoMany(qint64 count) const
 {
     const Question question{.kind = Question::Kind::Question,
                             .title = tr("Multi-select All"),
-                            .text = tr("There are %1 places. Typing at so many places at once is slow. Do you want to select them all?").arg(m_localization.number(static_cast<double>(count), 0)),
+                            .text = tr("There are %1 places. Typing at so many places at once is slow. Do you want to select them all?").arg(m_regionalFormats.number(static_cast<double>(count), 0)),
                             .answers = {Answer::Yes, Answer::No},
                             .defaultAnswer = Answer::No};
     return m_parts.files->askQuestion(question) == Answer::Yes;

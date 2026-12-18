@@ -32,9 +32,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// incremental_search.cpp 0.2.69
+// incremental_search.cpp 1.0.139
 
 // --- Version history ----------------------------------------------------
+// v1.0.139: Localization is called Regional Formats
 // v0.2.69: Initial release
 
 namespace chrono_text {
@@ -224,7 +225,7 @@ void IncrementalSearch::showCount(qint64 matches)
         m_counter->start(area(), query(), {{text_search::selection(area()).end, area()->send(SCI_GETLENGTH)}});
         return;
     }
-    const auto number = [this](qint64 value) { return m_localization.number(static_cast<double>(value), 0); };
+    const auto number = [this](qint64 value) { return m_regionalFormats.number(static_cast<double>(value), 0); };
     const QString count = QStringLiteral("%1/%2").arg(number(m_upToMatch), number(m_upToMatch + matches));
     if (m_around.isEmpty())
         m_bar->showResult(ResultLine::Kind::Information, count);

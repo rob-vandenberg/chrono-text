@@ -55,9 +55,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_view_window.cpp 1.0.133
+// test_view_window.cpp 1.0.139
 
 // --- Version history ----------------------------------------------------
+// v1.0.139: Localization is called Regional Formats
 // v1.0.133: Uses the Chrono C++ library
 // v0.2.83: The tab bar in use
 // v0.2.81: Initial release
@@ -401,13 +402,13 @@ void TestViewWindow::theCommandOfABrowser()
 
 void TestViewWindow::summary()
 {
-    CLocalization::Values values;
+    CRegionalFormats::Values values;
     values.thousands = ".";
-    CLocalization localization;
-    for (const auto group : {CLocalization::Group::Numbers, CLocalization::Group::Date, CLocalization::Group::Time})
-        localization.setFollowsSystem(group, false);
-    localization.setValues(values);
-    m_window->setLocalization(localization);
+    CRegionalFormats regionalFormats;
+    for (const auto group : {CRegionalFormats::Group::Numbers, CRegionalFormats::Group::Date, CRegionalFormats::Group::Time})
+        regionalFormats.setFollowsSystem(group, false);
+    regionalFormats.setValues(values);
+    m_window->setRegionalFormats(regionalFormats);
     const QString path = write("text.txt", "één two\r\nthree\r\n" + QByteArray(2000, 'x'));
     QVERIFY(m_window->fileCommands()->openPath(path) != nullptr);
     area()->send(SCI_SETSELECTION, 5, 0);
@@ -419,7 +420,7 @@ void TestViewWindow::summary()
     QVERIFY2(text.contains("Path: " + path) && text.contains("Characters (without line endings): 2.012\n") && text.contains("Words: 4\n") && text.contains("Lines: 3\n")
                  && text.contains("Length in bytes: 2.018\n") && text.contains("Selected characters: 5\n") && text.contains("Selected bytes: 7\n") && text.endsWith("Selected ranges: 2"),
              qPrintable(text));
-    QVERIFY(text.contains("Modified: " + localization.date(QDate::currentDate())));
+    QVERIFY(text.contains("Modified: " + regionalFormats.date(QDate::currentDate())));
     window->field()->selectAll();
     window->field()->copy();
     QTest::keyClick(window, Qt::Key_Escape);

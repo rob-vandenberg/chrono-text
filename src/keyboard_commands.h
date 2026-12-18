@@ -18,7 +18,7 @@
 #pragma once
 
 #include "macros/macros.h"
-#include "chrono/localization/c_localization.h"
+#include "chrono/regional_formats/c_regional_formats.h"
 #include "chrono/sections_window/c_key_pairs.h"
 #include "chrono/sections_window/c_section_keys.h"
 #include "chrono/sections_window/pages/c_keyboard_shortcuts_section.h"
@@ -36,9 +36,10 @@ class QSettings;
 class ScintillaEditBase;
 
 // --- Version ------------------------------------------------------------
-// keyboard_commands.h 1.0.133
+// keyboard_commands.h 1.0.139
 
 // --- Version history ----------------------------------------------------
+// v1.0.139: Localization is called Regional Formats
 // v1.0.133: Uses the Chrono C++ library
 // v0.2.111: The name of a command with its menu
 // v0.2.110: A macro has one key
@@ -115,7 +116,7 @@ public:
     bool hasOneKey(const QString &id) const override { return isMacro(id); }
 
     // How the window of a custom text writes its examples.
-    void setLocalization(const CLocalization &localization) { m_localization = localization; }
+    void setRegionalFormats(const CRegionalFormats &regionalFormats) { m_regionalFormats = regionalFormats; }
 
     // What the Settings window works with.
     CSectionKeys::Keys settingsWindowKeys() const;
@@ -187,7 +188,7 @@ private:
     Macros *m_macros;
     QList<Macro> m_keptMacros;  // as the settings have them: an import counts at Apply or OK
     QSettings *m_settings;
-    CLocalization m_localization;
+    CRegionalFormats m_regionalFormats;
     CKeyPairs *m_pairs;
     std::vector<Entry> m_entries;
     QHash<QString, std::size_t> m_byId;

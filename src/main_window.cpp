@@ -105,9 +105,10 @@
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// main_window.cpp 1.0.137
+// main_window.cpp 1.0.139
 
 // --- Version history ----------------------------------------------------
+// v1.0.139: Localization is called Regional Formats
 // v1.0.137: Restore Default Zoom goes back to the standard level, +1
 // v1.0.135: The About box has the repository and Check for Update
 // v1.0.133: Uses the Chrono C++ library
@@ -270,8 +271,8 @@ MainWindow::MainWindow(QSettings *settings, const QString &backupFolder, QWidget
     }
     m_statusBar = new chrono_text::DocumentStatusBar(statusBar(), m_tabs, m_settings);
     if (m_settings != nullptr)
-        m_localization.read(*m_settings);
-    m_statusBar->setLocalization(m_localization);
+        m_regionalFormats.read(*m_settings);
+    m_statusBar->setRegionalFormats(m_regionalFormats);
     connect(m_statusBar, &chrono_text::DocumentStatusBar::goToAsked, actionFor(Command::GoTo), &QAction::trigger);
     // A result while the Find window is closed, and why a custom text was not put in, show in the status bar for a moment.
     const auto showResult = [this](const QString &result) {
@@ -281,7 +282,7 @@ MainWindow::MainWindow(QSettings *settings, const QString &backupFolder, QWidget
     m_finder = new chrono_text::Finder(m_tabs, m_styler, m_settings, showResult,
                                        {actionFor(Command::Find), actionFor(Command::FindNext), actionFor(Command::FindPrevious), actionFor(Command::Replace),
                                         actionFor(Command::FindInFiles), actionFor(Command::Mark)}, this);
-    m_finder->setLocalization(m_localization);
+    m_finder->setRegionalFormats(m_regionalFormats);
     m_results = new chrono_text::ResultsPanel(m_tabs, m_files, m_styler, m_settings, showResult, this);
     m_finder->setResultsPanel(m_results);
     const auto showUsable = [this] {
@@ -296,7 +297,7 @@ MainWindow::MainWindow(QSettings *settings, const QString &backupFolder, QWidget
     m_marks = new chrono_text::MarkCommands({.tabs = m_tabs, .styler = m_styler, .rules = [this] { return m_highlights->rules(); }, .showResult = showResult}, m_actions, this);
     m_finder->setMarkColors([this] { return m_marks->palette(); });
     m_incremental = new chrono_text::IncrementalSearch(m_tabs, m_styler, m_settings, column, actionFor(Command::FindNext), actionFor(Command::FindPrevious), this);
-    m_incremental->setLocalization(m_localization);
+    m_incremental->setRegionalFormats(m_regionalFormats);
     m_languageMenu = new chrono_text::LanguageMenu(menuBar(), m_tabs);
     m_lineEndingMenu = new chrono_text::LineEndingMenu(menuBar(), m_tabs);
     m_beginEndSelect = new chrono_text::BeginEndSelect(m_tabs, actionFor(Command::BeginEndSelect), actionFor(Command::BeginEndSelectColumn), this);
@@ -306,11 +307,11 @@ MainWindow::MainWindow(QSettings *settings, const QString &backupFolder, QWidget
     m_statusBar->setMenu(chrono_text::StatusBarSections::Encoding, m_encodingMenu->menu());
     m_customTexts = new chrono_text::CustomTexts(m_settings, this);
     m_textInserter = new chrono_text::CustomTextInserter(m_customTexts, m_tabs, actionFor(Command::CustomText), showResult, this);
-    m_textInserter->setLocalization(m_localization);
+    m_textInserter->setRegionalFormats(m_regionalFormats);
     m_documentCommands = new chrono_text::DocumentCommands({.tabs = m_tabs, .files = m_files, .editing = m_editing, .finder = m_finder}, m_actions, showResult, this);
-    m_documentCommands->setLocalization(m_localization);
+    m_documentCommands->setRegionalFormats(m_regionalFormats);
     m_printing = new chrono_text::PrintCommands({.tabs = m_tabs, .files = m_files, .window = this}, chrono_text::keptPrintSettings(m_settings));
-    m_printing->setLocalization(m_localization);
+    m_printing->setRegionalFormats(m_regionalFormats);
     m_disk = new chrono_text::DiskCommands({.tabs = m_tabs, .files = m_files, .window = this}, m_actions);
     connect(m_documentCommands, &chrono_text::DocumentCommands::searchEngineAsked, this, &MainWindow::searchEngineAsked);
     m_view = new chrono_text::ViewCommands({.tabs = m_tabs, .styler = m_styler, .editing = m_editing, .settings = m_settings}, m_actions, this);
@@ -318,7 +319,7 @@ MainWindow::MainWindow(QSettings *settings, const QString &backupFolder, QWidget
                                                    [this](const chrono_text::Document &document) { return m_documentCommands->folderOf(document); }, this);
     m_completion->followTheme(m_styler);
     m_fileView = new chrono_text::FileViewCommands({.tabs = m_tabs, .files = m_files, .window = this}, m_actions, showResult, this);
-    m_fileView->setLocalization(m_localization);
+    m_fileView->setRegionalFormats(m_regionalFormats);
     addToolbar();
     addMenuBarView();
     m_modes = new chrono_text::WindowModes({.window = this, .tabs = m_tabs, .statusBar = m_statusBar, .toolbar = m_toolbar, .menuBar = m_menuBarView, .styler = m_styler,
@@ -360,7 +361,7 @@ MainWindow::MainWindow(QSettings *settings, const QString &backupFolder, QWidget
     showTranslated(this, [startOrStop] { startOrStop->setText(tr("Start or Stop Recording")); });
     addAction(startOrStop);
     m_keyboardCommands = new chrono_text::KeyboardCommands(menuBar(), addScaleKeys(this, m_settings), m_customTexts, {m_macros, startOrStop}, m_settings);
-    m_keyboardCommands->setLocalization(m_localization);
+    m_keyboardCommands->setRegionalFormats(m_regionalFormats);
     m_macroCommands = new chrono_text::MacroCommands({.tabs = m_tabs, .commands = m_keyboardCommands, .finder = m_finder, .completion = m_completion, .statusBar = m_statusBar,
                                                       .startOrStop = startOrStop,
                                                       .hasShift = [this](const QString &command) {
@@ -491,17 +492,17 @@ chrono_text::Finder *MainWindow::finder() const
     return m_finder;
 }
 
-void MainWindow::setLocalization(const CLocalization &localization)
+void MainWindow::setRegionalFormats(const CRegionalFormats &regionalFormats)
 {
-    m_localization = localization;
-    m_printing->setLocalization(localization);
-    m_finder->setLocalization(m_localization);
-    m_incremental->setLocalization(m_localization);
-    m_statusBar->setLocalization(m_localization);
-    m_textInserter->setLocalization(m_localization);
-    m_documentCommands->setLocalization(m_localization);
-    m_fileView->setLocalization(m_localization);
-    m_keyboardCommands->setLocalization(m_localization);
+    m_regionalFormats = regionalFormats;
+    m_printing->setRegionalFormats(regionalFormats);
+    m_finder->setRegionalFormats(m_regionalFormats);
+    m_incremental->setRegionalFormats(m_regionalFormats);
+    m_statusBar->setRegionalFormats(m_regionalFormats);
+    m_textInserter->setRegionalFormats(m_regionalFormats);
+    m_documentCommands->setRegionalFormats(m_regionalFormats);
+    m_fileView->setRegionalFormats(m_regionalFormats);
+    m_keyboardCommands->setRegionalFormats(m_regionalFormats);
 }
 
 void MainWindow::changeEvent(QEvent *event)
@@ -509,9 +510,9 @@ void MainWindow::changeEvent(QEvent *event)
     QMainWindow::changeEvent(event);
     if (event->type() == QEvent::LocaleChange && m_statusBar != nullptr) {
         // The computer's own formats have changed.
-        CLocalization localization = m_localization;
-        localization.takeSystem();
-        setLocalization(localization);
+        CRegionalFormats regionalFormats = m_regionalFormats;
+        regionalFormats.takeSystem();
+        setRegionalFormats(regionalFormats);
     }
     if (event->type() == QEvent::ActivationChange && isActiveWindow())
         QTimer::singleShot(0, m_files, &chrono_text::FileCommands::checkWatchedOnDisk);
@@ -882,7 +883,7 @@ void MainWindow::run(Command command)
         m_incremental->use();
         return;
     case Command::GoTo:
-        (new chrono_text::GoToWindow(textArea(), m_localization, this))->show();  // it deletes itself
+        (new chrono_text::GoToWindow(textArea(), m_regionalFormats, this))->show();  // it deletes itself
         return;
     case Command::GoToMatchingBrace:
         chrono_text::brackets::goToPartner(textArea());
@@ -1008,7 +1009,7 @@ void MainWindow::run(Command command)
             return;
         if (const std::optional<std::ptrdiff_t> line = chrono_text::runEditCommand(textArea(), command)) {
             constexpr int moment = 8000;  // milliseconds
-            statusBar()->showMessage(tr("Line %1 has no number. Nothing was sorted.").arg(m_localization.number(static_cast<double>(*line), 0)), moment);
+            statusBar()->showMessage(tr("Line %1 has no number. Nothing was sorted.").arg(m_regionalFormats.number(static_cast<double>(*line), 0)), moment);
         }
         return;
     }

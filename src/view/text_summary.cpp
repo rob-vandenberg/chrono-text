@@ -28,9 +28,10 @@
 #include <QStringList>
 
 // --- Version ------------------------------------------------------------
-// text_summary.cpp 0.2.81
+// text_summary.cpp 1.0.139
 
 // --- Version history ----------------------------------------------------
+// v1.0.139: Localization is called Regional Formats
 // v0.2.81: Initial release
 
 namespace chrono_text {
@@ -69,11 +70,11 @@ TextSummary summaryOf(const ScintillaEditBase *area)
     return summary;
 }
 
-QString summaryText(const Document &document, const CLocalization &localization)
+QString summaryText(const Document &document, const CRegionalFormats &regionalFormats)
 {
     const auto translated = [](const char *text) { return QCoreApplication::translate("Summary", text); };
-    const auto number = [&](qint64 value) { return localization.number(static_cast<double>(value), 0); };
-    const auto moment = [&](const QDateTime &time) { return localization.date(time.date()) + QLatin1Char(' ') + localization.time(time.time()); };
+    const auto number = [&](qint64 value) { return regionalFormats.number(static_cast<double>(value), 0); };
+    const auto moment = [&](const QDateTime &time) { return regionalFormats.date(time.date()) + QLatin1Char(' ') + regionalFormats.time(time.time()); };
     QStringList lines;
     const auto add = [&](const char *name, const QString &value) { lines << translated(name) + QLatin1Char(' ') + value; };
     if (!document.isNew()) {

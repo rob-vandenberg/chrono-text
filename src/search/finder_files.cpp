@@ -29,9 +29,10 @@
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// finder_files.cpp 0.2.107
+// finder_files.cpp 1.0.139
 
 // --- Version history ----------------------------------------------------
+// v1.0.139: Localization is called Regional Formats
 // v0.2.107: Searches in files of a macro are recorded and played
 // v0.2.92: Keeps the old version of a file
 // v0.2.74: Replace in Files
@@ -175,7 +176,7 @@ void Finder::showFoundInFiles(const FindInFiles::Summary &summary)
         m_window->activateWindow();
     SearchOptions options = m_options;
     options.wrapsAround = true;  // it doesn't count here
-    QString result = ResultList::summary(summary.hits, summary.files, summary.searched, m_localization, summary.skipped);
+    QString result = ResultList::summary(summary.hits, summary.files, summary.searched, m_regionalFormats, summary.skipped);
     if (summary.isStopped)
         result += u' ' + tr("(stopped)");
     if (summary.tookTooLong) {

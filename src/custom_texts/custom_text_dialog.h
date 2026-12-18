@@ -18,7 +18,7 @@
 #pragma once
 
 #include "custom_texts/key_rows.h"
-#include "chrono/localization/c_localization.h"
+#include "chrono/regional_formats/c_regional_formats.h"
 #include "chrono/sections_window/pages/c_keyboard_shortcuts_section.h"
 
 #include <QDialog>
@@ -30,9 +30,10 @@
 class QPushButton;
 
 // --- Version ------------------------------------------------------------
-// custom_text_dialog.h 1.0.133
+// custom_text_dialog.h 1.0.139
 
 // --- Version history ----------------------------------------------------
+// v1.0.139: Localization is called Regional Formats
 // v1.0.133: Uses the Chrono C++ library
 // v0.2.106: The rows with the keys are a part of their own
 // v0.1.52: Initial release
@@ -73,7 +74,7 @@ class CustomTextDialog : public QDialog
 
 public:
     // `id` is that of the text in `program`, or a new one.
-    CustomTextDialog(CShortcutProgram &program, const QString &id, const QString &text, const CLocalization &localization, QWidget *parent);
+    CustomTextDialog(CShortcutProgram &program, const QString &id, const QString &text, const CRegionalFormats &regionalFormats, QWidget *parent);
 
     QString text() const { return m_field->text(); }
     // The keys of the text, and of every command that gave one to it.
@@ -88,7 +89,7 @@ private:
     void showHelp(const QString &typed);
     void orderForTab();
 
-    CLocalization m_localization;
+    CRegionalFormats m_regionalFormats;
     TextField *m_field;
     WordLinks *m_variables = nullptr;
     WordLinks *m_positions = nullptr;

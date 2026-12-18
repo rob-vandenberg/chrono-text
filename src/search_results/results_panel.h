@@ -25,9 +25,10 @@
 class QMenu;
 
 // --- Version ------------------------------------------------------------
-// results_panel.h 0.2.72
+// results_panel.h 1.0.139
 
 // --- Version history ----------------------------------------------------
+// v1.0.139: Localization is called Regional Formats
 // v0.2.72: Initial release
 
 namespace chrono_text {
@@ -46,7 +47,7 @@ public:
                  QMainWindow *window);
 
     ResultList *list() const { return m_list; }
-    void setLocalization(const CLocalization &localization);
+    void setRegionalFormats(const CRegionalFormats &regionalFormats);
     // Whether a line with several matches stands in the list once for each.
     void setOneHitPerRow(bool hasOneHitPerRow) { m_hasOneHitPerRow = hasOneHitPerRow; }
     ResultManner manner() const;
@@ -76,7 +77,7 @@ private:
     QSettings *m_settings;
     std::function<void(const QString &)> m_showProblem;
     ResultList *m_list;
-    CLocalization m_localization;
+    CRegionalFormats m_regionalFormats;
     bool m_hasOneHitPerRow = true;
     bool m_wraps = false;
     bool m_purges = false;

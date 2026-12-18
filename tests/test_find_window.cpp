@@ -56,9 +56,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_find_window.cpp 1.0.133
+// test_find_window.cpp 1.0.139
 
 // --- Version history ----------------------------------------------------
+// v1.0.139: Localization is called Regional Formats
 // v1.0.133: Uses the Chrono C++ library
 // v0.3.128: The Search page is section 23, after Multi-instance
 // v0.2.117: Localization stands between Search and Languages
@@ -328,12 +329,12 @@ void TestFindWindow::countTellsWhere()
     write(QByteArray("cat ").repeated(1234));
     tick("Wrap around", true);
     window()->setText("cat");
-    CLocalization localization;
-    localization.setFollowsSystem(CLocalization::Group::Numbers, false);
-    CLocalization::Values values = localization.values();
+    CRegionalFormats regionalFormats;
+    regionalFormats.setFollowsSystem(CRegionalFormats::Group::Numbers, false);
+    CRegionalFormats::Values values = regionalFormats.values();
     values.thousands = '.';
-    localization.setValues(values);
-    m_window->setLocalization(localization);
+    regionalFormats.setValues(values);
+    m_window->setRegionalFormats(regionalFormats);
     press("Count");
     QCOMPARE(message(), QString("Count: 1.234 matches in entire file"));
 }

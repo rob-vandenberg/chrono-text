@@ -54,9 +54,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_search_menu.cpp 1.0.133
+// test_search_menu.cpp 1.0.139
 
 // --- Version history ----------------------------------------------------
+// v1.0.139: Localization is called Regional Formats
 // v1.0.133: Uses the Chrono C++ library
 // v0.2.69: Initial release
 
@@ -318,18 +319,18 @@ void TestSearchMenu::theBarCountsAndHighlights()
     QVERIFY(isHighlighted());
     QTest::keyClick(field(), Qt::Key_Escape);
     QVERIFY(!isHighlighted());
-    // Numbers as Localization writes them.
+    // Numbers as Regional Formats writes them.
     QByteArray many;
     for (int index = 0; index < 1200; ++index)
         many += "one ";
     write(many);
-    CLocalization localization;
-    localization.setFollowsSystem(CLocalization::Group::Numbers, false);
-    m_window->setLocalization(localization);
+    CRegionalFormats regionalFormats;
+    regionalFormats.setFollowsSystem(CRegionalFormats::Group::Numbers, false);
+    m_window->setRegionalFormats(regionalFormats);
     select(0, 3);
     run(Command::IncrementalSearch);
     QTest::keyClick(field(), Qt::Key_Return);
-    QTRY_COMPARE(bar()->result()->message(), QStringLiteral("2/") + localization.number(1200, 0));
+    QTRY_COMPARE(bar()->result()->message(), QStringLiteral("2/") + regionalFormats.number(1200, 0));
 }
 
 void TestSearchMenu::theBarIsRemembered()

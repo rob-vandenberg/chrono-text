@@ -30,7 +30,7 @@
 #include "chrono/sections_window/c_search_field.h"
 #include "chrono/sections_window/c_settings_window.h"
 #include "chrono/sections_window/pages/c_general_section.h"
-#include "chrono/sections_window/pages/c_localization_section.h"
+#include "chrono/sections_window/pages/c_regional_formats_section.h"
 
 #include <ScintillaEditBase.h>
 #include <Scintilla.h>
@@ -61,9 +61,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_settings_general.cpp 1.0.133
+// test_settings_general.cpp 1.0.139
 
 // --- Version history ----------------------------------------------------
+// v1.0.139: Localization is called Regional Formats
 // v1.0.133: Uses the Chrono C++ library
 // v0.3.131: The section numbers after Multi-instance; the Settings window goes no smaller than 760 x 600
 // v0.2.122: The slider of the scale is a CArrowSlider
@@ -164,7 +165,7 @@ private slots:
     void preferencesOpensOneSettingsWindow();
     void applyKeepsTheChoicesForTheNextStart();
     void discardPutsTheProgramBack();
-    void theStatusBarFollowsLocalization();
+    void theStatusBarFollowsRegionalFormats();
     void leavingTheProgramAsksAboutUnsavedSettings();
     void aFactoryResetDeletesTheSettingsAndKeepsTheOpenTabs();
     void theNewProgramStartsOnceTheOldOneIsGone();
@@ -434,7 +435,7 @@ void TestSettingsGeneral::discardPutsTheProgramBack()
     QCOMPARE(m_appearance->theme(), chrono_text::Theme::System);
 }
 
-void TestSettingsGeneral::theStatusBarFollowsLocalization()
+void TestSettingsGeneral::theStatusBarFollowsRegionalFormats()
 {
     startProgram();
     const auto size = [this] {
@@ -444,15 +445,15 @@ void TestSettingsGeneral::theStatusBarFollowsLocalization()
     const auto position = [this] { return m_mainWindow->documentStatusBar()->fieldTexts()[2]; };
     const QByteArray text(12345, 'x');
     m_mainWindow->textArea()->send(SCI_ADDTEXT, static_cast<Scintilla::uptr_t>(text.size()), reinterpret_cast<Scintilla::sptr_t>(text.constData()));
-    const QString computers = CLocalization().number(12345, 0);
+    const QString computers = CRegionalFormats().number(12345, 0);
     QCOMPARE(size(), QString("length: %1    lines: 1").arg(computers));
     m_preferences->open();
     CSettingsWindow *window = m_preferences->window();
-    auto *localization = qobject_cast<CLocalizationSection *>(window->section(24));
-    localization->followSystem(CLocalization::Group::Numbers)->click();
-    const auto choose = [localization](const QString &separator) {
-        localization->thousandsSeparator()->setText(separator);
-        emit localization->thousandsSeparator()->textEdited(separator);
+    auto *regionalFormats = qobject_cast<CRegionalFormatsSection *>(window->section(24));
+    regionalFormats->followSystem(CRegionalFormats::Group::Numbers)->click();
+    const auto choose = [regionalFormats](const QString &separator) {
+        regionalFormats->thousandsSeparator()->setText(separator);
+        emit regionalFormats->thousandsSeparator()->textEdited(separator);
     };
     choose("'");
     QCOMPARE(size(), QString("length: 12'345    lines: 1"));
@@ -466,9 +467,9 @@ void TestSettingsGeneral::theStatusBarFollowsLocalization()
     QVERIFY2(shown.contains("12'345 / 1") && shown.contains("length: 12'345    lines: 1"), qPrintable(shown.join('|')));
     choose("");
     QCOMPARE(size(), QString("length: 12345    lines: 1"));
-    localization->revert();  // Discard
+    regionalFormats->revert();  // Discard
     QCOMPARE(size(), QString("length: %1    lines: 1").arg(computers));
-    localization->followSystem(CLocalization::Group::Numbers)->click();
+    regionalFormats->followSystem(CRegionalFormats::Group::Numbers)->click();
     choose("_");
     window->apply();
     endProgram();

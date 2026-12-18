@@ -62,9 +62,10 @@
 #include <sys/stat.h>
 
 // --- Version ------------------------------------------------------------
-// test_printing.cpp 1.0.133
+// test_printing.cpp 1.0.139
 
 // --- Version history ----------------------------------------------------
+// v1.0.139: Localization is called Regional Formats
 // v1.0.133: Uses the Chrono C++ library
 // v0.2.91: Initial release
 
@@ -243,13 +244,13 @@ void TestPrinting::headerAndFooter()
     print();
     const QStringList all = pages();
     QVERIFY(all.size() >= 2);
-    const QString date = CLocalization().date(QDate::currentDate());
+    const QString date = CRegionalFormats().date(QDate::currentDate());
     for (int page = 0; page < all.size(); ++page) {
         const QStringList lines = all[page].trimmed().split('\n', Qt::SkipEmptyParts);
         QCOMPARE(lines.first().simplified(), QString("notes.txt page %1").arg(page + 1));
         QCOMPARE(lines.last().simplified(), date + " $(WHAT)");
     }
-    PrintVariables variables{"/a/$(TIME).txt", QDateTime(QDate(2026, 12, 16), QTime(9, 5)), CLocalization()};
+    PrintVariables variables{"/a/$(TIME).txt", QDateTime(QDate(2026, 12, 16), QTime(9, 5)), CRegionalFormats()};
     QCOMPARE(variables.replacedIn("$(FULL_CURRENT_PATH)|$(CURRENT_DIRECTORY)|$(FILE_NAME)", 1), QString("/a/$(TIME).txt|/a|$(TIME).txt"));
 }
 

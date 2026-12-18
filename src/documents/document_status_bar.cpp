@@ -40,9 +40,10 @@
 #include <functional>
 
 // --- Version ------------------------------------------------------------
-// document_status_bar.cpp 0.2.109
+// document_status_bar.cpp 1.0.139
 
 // --- Version history ----------------------------------------------------
+// v1.0.139: Localization is called Regional Formats
 // v0.2.109: Says that a macro runs
 // v0.2.106: Says that a macro is recorded
 // v0.2.83: Documents with two text areas
@@ -221,18 +222,18 @@ bool DocumentStatusBar::eventFilter(QObject *watched, QEvent *event)
     return QObject::eventFilter(watched, event);
 }
 
-void DocumentStatusBar::setLocalization(const CLocalization &localization)
+void DocumentStatusBar::setRegionalFormats(const CRegionalFormats &regionalFormats)
 {
-    if (localization == m_localization)
+    if (regionalFormats == m_regionalFormats)
         return;
-    m_localization = localization;
+    m_regionalFormats = regionalFormats;
     if (m_document != nullptr)
         showAll();
 }
 
 QString DocumentStatusBar::number(qint64 value) const
 {
-    return m_localization.number(static_cast<double>(value), 0);
+    return m_regionalFormats.number(static_cast<double>(value), 0);
 }
 
 QStringList DocumentStatusBar::fieldTexts() const

@@ -31,9 +31,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_status_bar.cpp 1.0.133
+// test_status_bar.cpp 1.0.139
 
 // --- Version history ----------------------------------------------------
+// v1.0.139: Localization is called Regional Formats
 // v1.0.133: Uses the Chrono C++ library
 // v0.1.46: The tick boxes, and clicking the sections
 // v0.1.43: The lines in a stronger color; the column of a caret past the end of its line
@@ -192,17 +193,17 @@ void TestStatusBar::numbersHaveTheSystemsSeparators()
 {
     const QByteArray many(1500, 'x');
     area()->send(SCI_ADDTEXT, static_cast<Scintilla::uptr_t>(many.size()), reinterpret_cast<Scintilla::sptr_t>(many.constData()));
-    QCOMPARE(fields()[1], QString("length: %1    lines: 1").arg(CLocalization().number(1500, 0)));
+    QCOMPARE(fields()[1], QString("length: %1    lines: 1").arg(CRegionalFormats().number(1500, 0)));
     // The computer's own formats change while the numbers follow it.
-    CLocalization other(QLocale("de_DE"));
-    m_window->setLocalization(other);
+    CRegionalFormats other(QLocale("de_DE"));
+    m_window->setRegionalFormats(other);
     QCOMPARE(fields()[1], QString("length: 1.500    lines: 1"));
     QEvent change(QEvent::LocaleChange);
     QCoreApplication::sendEvent(m_window.get(), &change);
-    QCOMPARE(fields()[1], QString("length: %1    lines: 1").arg(CLocalization().number(1500, 0)));
+    QCOMPARE(fields()[1], QString("length: %1    lines: 1").arg(CRegionalFormats().number(1500, 0)));
     // A user's own separator stays.
-    other.setFollowsSystem(CLocalization::Group::Numbers, false);
-    m_window->setLocalization(other);
+    other.setFollowsSystem(CRegionalFormats::Group::Numbers, false);
+    m_window->setRegionalFormats(other);
     QCoreApplication::sendEvent(m_window.get(), &change);
     QCOMPARE(fields()[1], QString("length: 1.500    lines: 1"));
 }

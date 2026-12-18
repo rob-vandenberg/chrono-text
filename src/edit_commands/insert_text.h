@@ -20,14 +20,15 @@
 #include <QByteArray>
 #include <QString>
 
-class CLocalization;
+class CRegionalFormats;
 class QDateTime;
 class QMimeData;
 
 // --- Version ------------------------------------------------------------
-// insert_text.h 0.2.76
+// insert_text.h 1.0.139
 
 // --- Version history ----------------------------------------------------
+// v1.0.139: Localization is called Regional Formats
 // v0.2.76: Initial release
 
 namespace chrono_text {
@@ -42,8 +43,8 @@ QByteArray lineEndingOf(const Document &document);
 // stays as it is.
 QString insertAtCarets(const Document &document, const QByteArray &text);
 
-// The date and time as Settings › Localization says.
-QString dateAndTime(const QDateTime &moment, const CLocalization &localization, bool isLong, bool isTimeFirst);
+// The date and time as Settings › Regional Formats says.
+QString dateAndTime(const QDateTime &moment, const CRegionalFormats &regionalFormats, bool isLong, bool isTimeFirst);
 // In an own format such as "yyyy-MM-dd HH:mm:ss", with the names in the language of the program.
 QString dateAndTime(const QDateTime &moment, const QString &format);
 

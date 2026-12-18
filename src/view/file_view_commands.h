@@ -18,7 +18,7 @@
 #pragma once
 
 #include "menu_table.h"
-#include "chrono/localization/c_localization.h"
+#include "chrono/regional_formats/c_regional_formats.h"
 #include "view/browsers.h"
 
 #include <QObject>
@@ -30,9 +30,10 @@ class QAction;
 class QWidget;
 
 // --- Version ------------------------------------------------------------
-// file_view_commands.h 1.0.133
+// file_view_commands.h 1.0.139
 
 // --- Version history ----------------------------------------------------
+// v1.0.139: Localization is called Regional Formats
 // v1.0.133: Uses the Chrono C++ library
 // v0.2.81: Initial release
 
@@ -57,7 +58,7 @@ public:
 
     // False for a command of another part of the program.
     bool run(Command command);
-    void setLocalization(const CLocalization &localization) { m_localization = localization; }
+    void setRegionalFormats(const CRegionalFormats &regionalFormats) { m_regionalFormats = regionalFormats; }
     void setBrowsers(Browsers browsers);
 
 private:
@@ -69,7 +70,7 @@ private:
     Parts m_parts;
     std::map<Command, QAction *> m_actions;
     std::function<void(const QString &)> m_showMessage;
-    CLocalization m_localization;
+    CRegionalFormats m_regionalFormats;
     Browsers m_browsers;
 };
 

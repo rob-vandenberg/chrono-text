@@ -37,9 +37,10 @@
 #include <tuple>
 
 // --- Version ------------------------------------------------------------
-// keyboard_commands.cpp 0.2.120
+// keyboard_commands.cpp 1.0.139
 
 // --- Version history ----------------------------------------------------
+// v1.0.139: Localization is called Regional Formats
 // v0.2.120: A command runs with its own key of the number pad
 // v0.2.111: The name of a command with its menu
 // v0.2.110: A macro has one key
@@ -407,7 +408,7 @@ bool KeyboardCommands::editOwn(QWidget *parent, const QString &id)
 {
     const QString own = id.isEmpty() ? customGroup + CustomTexts::newId() : id;
     const QString textId = own.sliced(customGroup.size());
-    CustomTextDialog dialog(*this, own, m_texts->text(textId), m_localization, parent);
+    CustomTextDialog dialog(*this, own, m_texts->text(textId), m_regionalFormats, parent);
     if (dialog.exec() != QDialog::Accepted)
         return false;
     m_texts->set({textId, dialog.text()});

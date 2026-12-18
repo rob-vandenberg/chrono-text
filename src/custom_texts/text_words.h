@@ -22,12 +22,13 @@
 #include <QList>
 #include <QString>
 
-class CLocalization;
+class CRegionalFormats;
 
 // --- Version ------------------------------------------------------------
-// text_words.h 0.2.76
+// text_words.h 1.0.139
 
 // --- Version history ----------------------------------------------------
+// v1.0.139: Localization is called Regional Formats
 // v0.2.76: Comments, inserting, clipboard, On Selection, Paste Special and Read-Only
 // v0.1.52: Initial release
 
@@ -45,7 +46,7 @@ QString typed(Word word);
 const QList<Word> &variables();
 const QList<Word> &positions();
 // What the user is told about it, in the language in use.
-QString help(Word word, const CLocalization &localization);
+QString help(Word word, const CRegionalFormats &regionalFormats);
 
 // What the variables stand for at one moment, as UTF-8.
 struct Values {
@@ -57,10 +58,10 @@ struct Values {
     QByteArray folder;
     QByteArray path;
 };
-Values valuesFor(const Document &document, const QDateTime &now, const CLocalization &localization);
+Values valuesFor(const Document &document, const QDateTime &now, const CRegionalFormats &regionalFormats);
 
-// Such as "16 December 2026": the names in the language of the program, the order of Settings › Localization.
-QString inWords(const QDate &date, const CLocalization &localization);
+// Such as "16 December 2026": the names in the language of the program, the order of Settings › Regional Formats.
+QString inWords(const QDate &date, const CRegionalFormats &regionalFormats);
 
 struct Filled {
     QByteArray text;

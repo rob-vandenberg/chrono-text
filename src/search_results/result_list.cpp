@@ -33,9 +33,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// result_list.cpp 0.2.114
+// result_list.cpp 1.0.139
 
 // --- Version history ----------------------------------------------------
+// v1.0.139: Localization is called Regional Formats
 // v0.2.114: The margin is as wide as the letters ask for when the lines are higher
 // v0.2.73: Find in Files: how many files were skipped
 // v0.2.72: Initial release
@@ -177,12 +178,12 @@ bool ResultList::newestHasResults() const
 
 QString ResultList::hitsText(int hits) const
 {
-    return hits == 1 ? tr("1 hit") : tr("%1 hits").arg(m_localization.number(hits, 0));
+    return hits == 1 ? tr("1 hit") : tr("%1 hits").arg(m_regionalFormats.number(hits, 0));
 }
 
-QString ResultList::summary(int hits, int files, int searched, const CLocalization &localization, int skipped)
+QString ResultList::summary(int hits, int files, int searched, const CRegionalFormats &regionalFormats, int skipped)
 {
-    const auto shown = [&localization](int value) { return localization.number(value, 0); };
+    const auto shown = [&regionalFormats](int value) { return regionalFormats.number(value, 0); };
     const QString first = hits == 1 ? tr("1 hit") : tr("%1 hits").arg(shown(hits));
     const QString second = files == 1 ? tr("in 1 file") : tr("in %1 files").arg(shown(files));
     const QString summary = tr("%1 %2 of %3 searched", "12 hits / in 3 files / 40").arg(first, second, shown(searched));
@@ -202,7 +203,7 @@ QString ResultList::mannerOf(const SearchOptions &options)
 
 QString ResultList::headerOf(const Search &search, int hits, int files) const
 {
-    const QString header = tr("Search \"%1\" (%2) [%3]").arg(onOneLine(search.text), summary(hits, files, search.searched, m_localization, search.skipped), search.manner);
+    const QString header = tr("Search \"%1\" (%2) [%3]").arg(onOneLine(search.text), summary(hits, files, search.searched, m_regionalFormats, search.skipped), search.manner);
     return search.isStopped ? header + u' ' + tr("(stopped)") : header;
 }
 

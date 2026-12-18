@@ -29,9 +29,10 @@
 #include <QMenu>
 
 // --- Version ------------------------------------------------------------
-// file_view_commands.cpp 0.2.81
+// file_view_commands.cpp 1.0.139
 
 // --- Version history ----------------------------------------------------
+// v1.0.139: Localization is called Regional Formats
 // v0.2.81: Initial release
 
 namespace chrono_text {
@@ -111,7 +112,7 @@ void FileViewCommands::open(Browser browser)
 void FileViewCommands::showSummary()
 {
     if (const Document *document = m_parts.tabs->current(); document != nullptr)
-        (new SummaryWindow(summaryText(*document, m_localization), m_parts.window))->show();
+        (new SummaryWindow(summaryText(*document, m_regionalFormats), m_parts.window))->show();
 }
 
 void FileViewCommands::monitor()

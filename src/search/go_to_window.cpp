@@ -35,17 +35,18 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// go_to_window.cpp 0.2.69
+// go_to_window.cpp 1.0.139
 
 // --- Version history ----------------------------------------------------
+// v1.0.139: Localization is called Regional Formats
 // v0.2.69: Initial release
 
 namespace chrono_text {
 
-GoToWindow::GoToWindow(ScintillaEditBase *area, const CLocalization &localization, QWidget *parent)
+GoToWindow::GoToWindow(ScintillaEditBase *area, const CRegionalFormats &regionalFormats, QWidget *parent)
     : FixedDialog(parent)
     , m_area(area)
-    , m_localization(localization)
+    , m_regionalFormats(regionalFormats)
     , m_line(new QRadioButton(tr("&Line")))
     , m_offset(new QRadioButton(tr("&Offset")))
     , m_here(new QLabel)
@@ -101,7 +102,7 @@ qint64 GoToWindow::last() const
 
 void GoToWindow::showPlace()
 {
-    const auto number = [this](qint64 value) { return m_localization.number(static_cast<double>(value), 0); };
+    const auto number = [this](qint64 value) { return m_regionalFormats.number(static_cast<double>(value), 0); };
     m_here->setText(number(here()));
     m_last->setText(number(last()));
     m_go->setEnabled(!m_wanted->text().isEmpty());

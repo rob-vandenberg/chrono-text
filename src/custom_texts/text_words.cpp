@@ -19,16 +19,17 @@
 
 #include "documents/document.h"
 #include "language_switch.h"
-#include "chrono/localization/c_localization.h"
+#include "chrono/regional_formats/c_regional_formats.h"
 
 #include <QCoreApplication>
 #include <QFileInfo>
 #include <QLocale>
 
 // --- Version ------------------------------------------------------------
-// text_words.cpp 1.0.133
+// text_words.cpp 1.0.139
 
 // --- Version history ----------------------------------------------------
+// v1.0.139: Localization is called Regional Formats
 // v1.0.133: Uses the Chrono C++ library
 // v0.2.76: Comments, inserting, clipboard, On Selection, Paste Special and Read-Only
 // v0.1.52: Initial release
@@ -76,12 +77,12 @@ const QByteArray *valueOf(Word word, const Values &values, const QByteArray &sel
 
 } // namespace
 
-QString inWords(const QDate &date, const CLocalization &localization)
+QString inWords(const QDate &date, const CRegionalFormats &regionalFormats)
 {
     const QString month = QLocale(shownLanguage()).monthName(date.month());
     const QString day = QString::number(date.day());
     const QString year = QString::number(date.year());
-    if (localization.values().dateOrder == CLocalization::DateOrder::MonthDayYear)
+    if (regionalFormats.values().dateOrder == CRegionalFormats::DateOrder::MonthDayYear)
         return QStringLiteral("%1 %2, %3").arg(month, day, year);
     return QStringLiteral("%1 %2 %3").arg(day, month, year);
 }
@@ -107,18 +108,18 @@ const QList<Word> &positions()
     return all;
 }
 
-QString help(Word word, const CLocalization &localization)
+QString help(Word word, const CRegionalFormats &regionalFormats)
 {
     const auto shown = [](const char *text) { return QCoreApplication::translate("CustomTexts", text); };
     switch (word) {
     case Word::Date:
-        return shown(QT_TRANSLATE_NOOP("CustomTexts", "Today's date, in the format set in Localization"));
+        return shown(QT_TRANSLATE_NOOP("CustomTexts", "Today's date, in the format set in Regional Formats"));
     case Word::LongDate:
-        return shown(QT_TRANSLATE_NOOP("CustomTexts", "Today's date in words, such as %1")).arg(inWords(QDate(2026, 12, 16), localization));
+        return shown(QT_TRANSLATE_NOOP("CustomTexts", "Today's date in words, such as %1")).arg(inWords(QDate(2026, 12, 16), regionalFormats));
     case Word::Weekday:
         return shown(QT_TRANSLATE_NOOP("CustomTexts", "The day of the week, such as %1")).arg(QLocale(shownLanguage()).dayName(Qt::Wednesday));
     case Word::Time:
-        return shown(QT_TRANSLATE_NOOP("CustomTexts", "The time, in the format set in Localization"));
+        return shown(QT_TRANSLATE_NOOP("CustomTexts", "The time, in the format set in Regional Formats"));
     case Word::FileName:
         return shown(QT_TRANSLATE_NOOP("CustomTexts", "The name of the current file"));
     case Word::Folder:
@@ -133,13 +134,13 @@ QString help(Word word, const CLocalization &localization)
     return {};
 }
 
-Values valuesFor(const Document &document, const QDateTime &now, const CLocalization &localization)
+Values valuesFor(const Document &document, const QDateTime &now, const CRegionalFormats &regionalFormats)
 {
     Values values;
-    values.date = localization.date(now.date()).toUtf8();
-    values.longDate = inWords(now.date(), localization).toUtf8();
+    values.date = regionalFormats.date(now.date()).toUtf8();
+    values.longDate = inWords(now.date(), regionalFormats).toUtf8();
     values.weekday = QLocale(shownLanguage()).dayName(now.date().dayOfWeek()).toUtf8();
-    values.time = localization.time(now.time()).toUtf8();
+    values.time = regionalFormats.time(now.time()).toUtf8();
     values.fileName = document.displayName().toUtf8();
     // A file that was never saved has no folder; its name is that of its tab.
     if (!document.isNew())

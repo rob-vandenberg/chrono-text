@@ -113,8 +113,8 @@ C++20, Qt 6 Widgets, built with CMake.
     gives every text area the keys in use; keys Scintilla's own table cannot hold run through an event filter.
 32. `src/settings_pages/colors_page.*` is Chrono Text's own section of the Settings window; `TextStyler` keeps the themes for
     light and dark mode.
-33. `src/shared/localization/c_localization.*` holds how dates, numbers and the like are written, reads the computer's
-    settings and keeps the user's; `pages/c_localization_section.*` is its page. It needs no other shared class.
+33. The library's `src/chrono/regional_formats/c_regional_formats.*` holds how dates, numbers and the like are written, reads the computer's
+    settings and keeps the user's; `sections_window/pages/c_regional_formats_section.*` is its page. It needs no other shared class.
 34. `src/shared/sections_window/c_search_field.*` is the search field of a window with sections, switched on with
     `CSectionsWindow::enableSearch()`; the window keeps the list to the sections that match. `c_page_search.*` finds the
     words on a page and marks them; a page keeps a control out of it with `CPageSearch::leaveOut()`. A program that
@@ -139,7 +139,7 @@ C++20, Qt 6 Widgets, built with CMake.
     more, and a right click that keeps the selection. `src/documents/whole_line.*` copies, cuts and pastes a whole line; a
     mark next to the text on the clipboard says that it is one. The pages are `typing_page.*`, `indentation_page.*` and
     `completion_page.*` in `src/settings_pages/`, added by `addEditingPages()`.
-40. The main window holds the `CLocalization` in use: from the settings at the start, from the Localization page at every
+40. The main window holds the `CRegionalFormats` in use: from the settings at the start, from the Regional Formats page at every
     change, and from the computer when its formats change. `DocumentStatusBar` writes its numbers with it.
 41. `src/search/` finds. `Finder` holds the options, runs the commands and tells the results; `FindWindow` only shows the
     choices and asks. `text_search` does the searching in a text area, with Scintilla's own search. `MatchCounter` counts in
@@ -352,7 +352,7 @@ C++20, Qt 6 Widgets, built with CMake.
 172. `tests/export_of_0.2.96.json` was written by 0.2.96 itself. It stays as it is.
 173. `TextTheme::textOf()` and `backgroundOf()` are the one place that says which color a part of the text area has when the theme gives none: that of normal text. Who draws a part asks them, and never leaves a color of the text library in place. `test_text_styler` compares the picture after a change of theme with that of a window that never had the theme before.
 174. The pages of Settings are never wider than their window because of three things: `SettingsPage::wideField()` takes the room in its row, `WrappingChoice` is a tick box or round button that can put its words on more lines, and `FieldLabel` does that for the label of a field. With enough room they look like ordinary ones.
-175. `CLocalizationSection::Shown` says which groups a program shows and whether Numbers has the currency. What isn't shown keeps its values in the settings, also when the page saves or restores the defaults.
+175. `CRegionalFormatsSection::Shown` says which groups a program shows and whether Numbers has the currency. What isn't shown keeps its values in the settings, also when the page saves or restores the defaults.
 176. `own_parts` has the parts that only the themes of this program know, with the color each has without a theme: item 173 doesn't count for them. Their names in the theme file never change. `EditedTheme::change()` adds such a part with its first color and takes it out again when it has none left, and `theme_file::changed()` writes it as a new line, so the rest of the file stays as it was.
 177. `SampleMarks` gives every sample of the Theme Editor its bookmark, changed lines, guides and brackets; `SamplePieces` gives that of All languages the rest. Both return `SampleSpot`s, the places with their part, which `ThemeSample` uses for a click, a frame and the dropdown alike. In `data/samples/normal.txt`, `⟪name|words⟫` gives the words the look of a part of the theme, and a name that starts with `@` is for the line. The Auto-Completion list and the parameter box are the real ones, over empty annotation lines, and let the mouse through. A new sample needs a pair of brackets, one bracket alone, an indented line and, where the language can fold, a block beside the one with the caret; `test_theme_sample` checks that.
 178. `part_colors` is the one place that knows what a color of the theme is when it is switched off; item 173 is for a color that the theme doesn't name at all. `isOff()` is for who draws: a background that is off must not be drawn, so ask the text area for what is behind it, never `normalBackground()`. `without()` is for who shows the color, as the Theme Editor does. The colors of `MatchBackground::colourIn()` are then invalid, and `text_marks::noColor` stands in a palette.

@@ -49,7 +49,7 @@
 #include "chrono/sections_window/c_search_field.h"
 #include "chrono/sections_window/c_settings_file.h"
 #include "chrono/sections_window/c_settings_window.h"
-#include "chrono/sections_window/pages/c_localization_section.h"
+#include "chrono/sections_window/pages/c_regional_formats_section.h"
 #include "chrono/sections_window/pages/c_shortcuts_window.h"
 #include "theme_editor/c_theme_editor.h"
 
@@ -65,9 +65,10 @@
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// preferences.cpp 1.0.135
+// preferences.cpp 1.0.139
 
 // --- Version history ----------------------------------------------------
+// v1.0.139: Localization is called Regional Formats
 // v1.0.135: Check for updates in General: the updater, and how often in Export and Import
 // v1.0.133: Uses the Chrono C++ library
 // v0.3.132: Keyboard Shortcuts also starts at 760 x 600 and goes no smaller
@@ -367,10 +368,10 @@ std::pair<CSettingsWindow *, std::vector<const CSettingsPart *>> Preferences::ma
     addFilesPages(*window, m_mainWindow, m_settings);
     window->addSection(new SearchPage(*m_mainWindow.finder(), m_settings));
     // Numbers are used everywhere, dates and times in the custom texts; the program has no use for the rest.
-    using Group = CLocalization::Group;
-    window->addSection(new CLocalizationSection(
+    using Group = CRegionalFormats::Group;
+    window->addSection(new CRegionalFormatsSection(
         {.groups = {Group::Date, Group::Time, Group::Numbers}, .hasCurrency = false}, m_settings,
-        [this](const CLocalization &localization) { m_mainWindow.setLocalization(localization); }));
+        [this](const CRegionalFormats &regionalFormats) { m_mainWindow.setRegionalFormats(regionalFormats); }));
     window->addSection(new LanguagesPage(m_mainWindow, m_settings));
     window->addSection(new PrintingPage(*m_mainWindow.printCommands(), m_settings));
     giveKeys(*window, [general](int direction) { general->stepScale(direction); });

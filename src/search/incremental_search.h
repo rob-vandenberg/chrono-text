@@ -19,7 +19,7 @@
 
 #include "search/incremental_bar.h"
 #include "search/text_search.h"
-#include "chrono/localization/c_localization.h"
+#include "chrono/regional_formats/c_regional_formats.h"
 
 #include <QObject>
 #include <QPointer>
@@ -30,9 +30,10 @@ class QVBoxLayout;
 class ScintillaEditBase;
 
 // --- Version ------------------------------------------------------------
-// incremental_search.h 1.0.133
+// incremental_search.h 1.0.139
 
 // --- Version history ----------------------------------------------------
+// v1.0.139: Localization is called Regional Formats
 // v1.0.133: Uses the Chrono C++ library
 // v0.2.69: Initial release
 
@@ -56,7 +57,7 @@ public:
     void use();
     void close();
     IncrementalBar *bar() const { return m_bar; }
-    void setLocalization(const CLocalization &localization) { m_localization = localization; }
+    void setRegionalFormats(const CRegionalFormats &regionalFormats) { m_regionalFormats = regionalFormats; }
 
 private:
     ScintillaEditBase *area() const;
@@ -78,7 +79,7 @@ private:
     IncrementalBar *m_bar;
     MatchCounter *m_counter;
     MatchBackground *m_background;
-    CLocalization m_localization;
+    CRegionalFormats m_regionalFormats;
     QPointer<ScintillaEditBase> m_followed;
     bool m_isAtTop = false;
     QString m_around;         // the message that stands with the count

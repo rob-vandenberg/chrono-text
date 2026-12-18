@@ -35,9 +35,10 @@
 #include <QVBoxLayout>
 
 // --- Version ------------------------------------------------------------
-// custom_text_dialog.cpp 1.0.133
+// custom_text_dialog.cpp 1.0.139
 
 // --- Version history ----------------------------------------------------
+// v1.0.139: Localization is called Regional Formats
 // v1.0.133: Uses the Chrono C++ library
 // v0.2.106: The rows with the keys are a part of their own
 // v0.1.52: Initial release
@@ -92,9 +93,9 @@ void WordLinks::focusInEvent(QFocusEvent *event)
         focusNextPrevChild(false);
 }
 
-CustomTextDialog::CustomTextDialog(CShortcutProgram &program, const QString &id, const QString &text, const CLocalization &localization, QWidget *parent)
+CustomTextDialog::CustomTextDialog(CShortcutProgram &program, const QString &id, const QString &text, const CRegionalFormats &regionalFormats, QWidget *parent)
     : QDialog(parent)
-    , m_localization(localization)
+    , m_regionalFormats(regionalFormats)
     , m_field(new TextField)
     , m_keyRows(new KeyRows(program, id, [this] { return m_field->document()->isEmpty() ? windowTitle() : CustomTexts::name(this->text()); }))
 {
@@ -180,7 +181,7 @@ void CustomTextDialog::showHelp(const QString &typed)
     for (const QList<text_words::Word> &all : {text_words::variables(), text_words::positions()}) {
         for (const text_words::Word word : all) {
             if (text_words::typed(word) == typed) {
-                QToolTip::showText(QCursor::pos(), text_words::help(word, m_localization), this);
+                QToolTip::showText(QCursor::pos(), text_words::help(word, m_regionalFormats), this);
                 return;
             }
         }

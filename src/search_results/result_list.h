@@ -30,9 +30,10 @@
 class ScintillaEditBase;
 
 // --- Version ------------------------------------------------------------
-// result_list.h 0.2.73
+// result_list.h 1.0.139
 
 // --- Version history ----------------------------------------------------
+// v1.0.139: Localization is called Regional Formats
 // v0.2.73: Find in Files: how many files were skipped
 // v0.2.72: Initial release
 
@@ -72,7 +73,7 @@ public:
     };
 
     ScintillaEditBase *textArea() const { return m_area; }
-    void setLocalization(const CLocalization &localization) { m_localization = localization; }
+    void setRegionalFormats(const CRegionalFormats &regionalFormats) { m_regionalFormats = regionalFormats; }
     void showTheme(const TextTheme &theme);
     void setWrapsLines(bool wraps);
 
@@ -95,7 +96,7 @@ public:
     void clear();
 
     // "12 hits in 3 files of 40 searched".
-    static QString summary(int hits, int files, int searched, const CLocalization &localization, int skipped = 0);
+    static QString summary(int hits, int files, int searched, const CRegionalFormats &regionalFormats, int skipped = 0);
     static QString mannerOf(const SearchOptions &options);
 
 signals:
@@ -150,7 +151,7 @@ private:
     void goTo(int line, int hit);
 
     ScintillaEditBase *m_area;
-    CLocalization m_localization;
+    CRegionalFormats m_regionalFormats;
     std::vector<Row> m_rows;  // one for each line of the list
     int m_hitRow = -1;  // where next() was last, and
     int m_hitInRow = 0;  // at which match there

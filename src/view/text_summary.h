@@ -17,16 +17,17 @@
 
 #pragma once
 
-#include "chrono/localization/c_localization.h"
+#include "chrono/regional_formats/c_regional_formats.h"
 
 #include <QString>
 
 class ScintillaEditBase;
 
 // --- Version ------------------------------------------------------------
-// text_summary.h 1.0.133
+// text_summary.h 1.0.139
 
 // --- Version history ----------------------------------------------------
+// v1.0.139: Localization is called Regional Formats
 // v1.0.133: Uses the Chrono C++ library
 // v0.2.81: Initial release
 
@@ -47,6 +48,6 @@ struct TextSummary {
 TextSummary summaryOf(const ScintillaEditBase *area);
 
 // What View › Summary... shows, one line for each number.
-QString summaryText(const Document &document, const CLocalization &localization);
+QString summaryText(const Document &document, const CRegionalFormats &regionalFormats);
 
 } // namespace chrono_text

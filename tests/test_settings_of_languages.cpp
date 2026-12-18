@@ -64,9 +64,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_settings_of_languages.cpp 1.0.133
+// test_settings_of_languages.cpp 1.0.139
 
 // --- Version history ----------------------------------------------------
+// v1.0.139: Localization is called Regional Formats
 // v1.0.133: Uses the Chrono C++ library
 // v0.2.117: Localization stands between Search and Languages
 // v0.2.116: Your own extensions count at once
@@ -214,7 +215,7 @@ void TestSettingsOfLanguages::thePagesStandAfterSearch()
     const LanguagesPage *languages = page();
     const CSettingsWindow *window = m_preferences->window();
     QCOMPARE(window->section(22)->title(), QString("Search"));
-    QCOMPARE(window->section(23)->title(), QString("Localization"));
+    QCOMPARE(window->section(23)->title(), QString("Regional Formats"));
     QCOMPARE(window->section(24)->title(), QString("Languages"));
     QCOMPARE(window->section(25)->title(), QString("Printing"));
     QCOMPARE(window->sectionCount(), 26);
