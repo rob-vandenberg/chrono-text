@@ -71,9 +71,10 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// test_import_export.cpp 1.0.133
+// test_import_export.cpp 1.0.143
 
 // --- Version history ----------------------------------------------------
+// v1.0.143: Export takes the themes for light and dark mode
 // v1.0.133: Uses the Chrono C++ library
 // v0.2.123: The new default themes, Chrono Light and Chrono Dark
 // v0.2.108: The tick boxes stand above the name of the file
@@ -101,6 +102,7 @@ private slots:
     void aFileOfTheVersionBeforeInTheWindows();
     void eachWindowRefusesTheOther();
     void theWindowExport();
+    void exportTakesTheThemesOfLightAndDarkMode();
     void aFolderThatCantBeWritten();
     void exportBeforeDeleting();
     void whatCantBeImported();
@@ -399,7 +401,7 @@ void TestImportExport::exportDeleteImport()
     m_window->keyboardCommands().saveKeys();
     exportAll();
     const QStringList files = QDir(at("out")).entryList(QDir::Files, QDir::Name);
-    QCOMPARE(files.size(), 6);  // the settings, the shortcuts and four themes
+    QCOMPARE(files.size(), 4);  // the settings, the shortcuts and the themes for light and dark mode
     QHash<QString, QByteArray> before;
     for (const QString &file : files)
         before.insert(file, read("out/" + file));
@@ -474,9 +476,13 @@ void TestImportExport::aFileOfTheVersionBefore()
             QCOMPARE(now.settings().value(KeyboardCommands::settingsKey(KeyboardCommands::customTextCommand(textName))).toString(), each.value().toString());
             continue;
         }
+        // The regional formats were called localization in the file's version.
+        QString key = each.key();
+        if (key.startsWith("localization/"))
+            key.replace(0, QString("localization/").size(), "regional-formats/");
         const bool isList = each.value().typeId() == QMetaType::QVariantList;
-        QVERIFY2(isList ? now.settings().value(each.key()).toStringList() == each.value().toStringList()
-                        : now.settings().value(each.key()).toString() == each.value().toString(), qPrintable(each.key()));
+        QVERIFY2(isList ? now.settings().value(key).toStringList() == each.value().toStringList()
+                        : now.settings().value(key).toString() == each.value().toString(), qPrintable(key));
     }
     QCOMPARE(read(configuration + "themes/My own.xml"), given["themes/My own.xml"].toByteArray());
     QCOMPARE(read(configuration + "themes/classic-light.xml"), given["themes/stylers.xml"].toByteArray());
@@ -530,12 +536,13 @@ void TestImportExport::theWindowExport()
                QCOMPARE(exporting->windowTitle(), QString("Export"));
                QCOMPARE(exporting->folder(), QStandardPaths::writableLocation(QStandardPaths::DocumentsLocation));
                QCOMPARE(exporting->ticks().size(), 3U);
-               const PartTick *themes = exporting->ticks()[2];
-               QVERIFY(!themes->isEnabled() && !themes->box()->isChecked());
-               QCOMPARE(themes->note()->text(), QString("You have no themes of your own"));
+               PartTick *themes = exporting->ticks()[2];
+               QVERIFY(themes->isEnabled() && themes->box()->isChecked());
+               QCOMPARE(themes->note()->text(), QString("The themes for light and dark mode"));
                exporting->setFolderChooser([this](QWidget *, const QString &) { return at("out"); });
                exporting->browseButton()->click();
-               QCOMPARE(exporting->fileNames(), QStringList({today("settings"), today("shortcuts")}));
+               QCOMPARE(exporting->fileNames(), QStringList({today("settings"), today("shortcuts"), "Chrono Light.xml", "Chrono Dark.xml"}));
+               themes->box()->setChecked(false);
                QVERIFY(exporting->exportButton()->isEnabled());
                exporting->ticks()[0]->box()->setChecked(false);
                QCOMPARE(exporting->fileList()->text(), today("shortcuts"));
@@ -552,14 +559,18 @@ void TestImportExport::theWindowExport()
            [this] { m_window->actionFor(Command::Export)->trigger(); });
     QCOMPARE(QDir(at("out")).entryList(QDir::Files), QStringList(today("shortcuts")));
 
-    // Once more, with themes: the folder is the last one, and a file that is there is asked about.
+    // Once more, with themes of the user's own for light and dark mode, and one that is in neither: the folder is the
+    // last one, and a file that is there is asked about.
     write(configuration + "themes/Mine.xml", theme("123456"));
     write(configuration + "themes/Broken one.xml", "no theme");
+    write(configuration + "themes/Other.xml", theme("654321"));
+    m_window->textStyler()->readThemesAgain();
+    m_window->textStyler()->setModeThemes({"Mine.xml", "Broken one.xml"});
     write("out/" + today("shortcuts"), "an older one");
     during({[this](QWidget *window) {
                auto *exporting = qobject_cast<ExportWindow *>(window);
                QCOMPARE(exporting->folder(), at("out"));
-               QCOMPARE(exporting->ticks()[2]->note()->text(), QString("Your own themes, and the themes you changed"));
+               QCOMPARE(exporting->ticks()[2]->note()->text(), QString("The themes for light and dark mode"));
                QCOMPARE(exporting->fileNames(), QStringList({today("settings"), today("shortcuts"), "Mine.xml"}));
                exporting->exportButton()->click();  // and Cancel
                QCOMPARE(read("out/" + today("shortcuts")), QByteArray("an older one"));
@@ -575,7 +586,43 @@ void TestImportExport::theWindowExport()
     QCOMPARE(m_messages.value(0), "These files are there already. Replace them?\n\n" + today("shortcuts"));
     QCOMPARE(m_messages.last(), QString("Not exported, because their theme files are damaged: Broken one."));
     QCOMPARE(read("out/Mine.xml"), theme("123456"));
+    QVERIFY(!QFile::exists(at("out/Other.xml")));
     QVERIFY(read("out/" + today("shortcuts")).contains("Application"));
+}
+
+void TestImportExport::exportTakesTheThemesOfLightAndDarkMode()
+{
+    // A changed shipped theme for light mode is exported as it is now; the same theme for both modes is one file.
+    write(configuration + "themes/chrono-light.xml", theme("ABCDEF"));
+    m_window->textStyler()->readThemesAgain();
+    m_window->textStyler()->setModeThemes({"chrono-light.xml", "chrono-light.xml"});
+    during({[this](QWidget *window) {
+               auto *exporting = qobject_cast<ExportWindow *>(window);
+               exporting->ticks()[0]->box()->setChecked(false);
+               exporting->ticks()[1]->box()->setChecked(false);
+               QCOMPARE(exporting->fileNames(), QStringList({"Chrono Light.xml"}));
+               exporting->folderField()->setText(at("out"));
+               exporting->exportButton()->click();
+           }},
+           [this] { m_window->actionFor(Command::Export)->trigger(); });
+    QCOMPARE(QDir(at("out")).entryList(QDir::Files), QStringList("Chrono Light.xml"));
+    QCOMPARE(read("out/Chrono Light.xml"), theme("ABCDEF"));
+
+    // An unchanged shipped theme for dark mode is exported as it comes with the program.
+    m_window->textStyler()->setModeThemes({"chrono-light.xml", "chrono-dark.xml"});
+    QVERIFY(QDir().mkpath(at("out2")));
+    during({[this](QWidget *window) {
+               auto *exporting = qobject_cast<ExportWindow *>(window);
+               exporting->ticks()[0]->box()->setChecked(false);
+               exporting->ticks()[1]->box()->setChecked(false);
+               QCOMPARE(exporting->fileNames(), QStringList({"Chrono Light.xml", "Chrono Dark.xml"}));
+               exporting->folderField()->setText(at("out2"));
+               exporting->exportButton()->click();
+           }},
+           [this] { m_window->actionFor(Command::Export)->trigger(); });
+    QFile shipped(text_themes::shippedFile(text_themes::darkDefault));
+    QVERIFY(shipped.open(QIODevice::ReadOnly));
+    QCOMPARE(read("out2/Chrono Dark.xml"), shipped.readAll());
 }
 
 void TestImportExport::aFolderThatCantBeWritten()
@@ -610,7 +657,7 @@ void TestImportExport::exportBeforeDeleting()
     during({press("Export First..."), exporting, press("Export First..."), cancelling, press("Cancel")}, [general] { general->factoryResetButton()->click(); });
     QCOMPARE(m_messages.size(), 3);
     QCOMPARE(m_messages[0], m_messages[2]);
-    QCOMPARE(QDir(at("out")).entryList(QDir::Files).size(), 2);
+    QCOMPARE(QDir(at("out")).entryList(QDir::Files).size(), 4);  // the settings, the shortcuts and the themes for light and dark mode
     QVERIFY(m_window->isVisible() && m_preferences->window()->isVisible());
 }
 

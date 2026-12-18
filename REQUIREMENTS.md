@@ -699,8 +699,8 @@ to 4), and the owner's decisions.
       that Apply or OK replaces.
    3. What this version doesn't know, or whose value isn't allowed, is skipped or gets its default, and a message says how many there were. A theme in use that isn't there: the default theme, and a sentence.
    4. An import in Preferences asks about unsaved changes in the Theme Editor first, and closes it. That opens again only when the imported settings are saved, which it offers.
-4. File › Export... opens the window "Export": tick boxes for Settings, Keyboard shortcuts and Themes (own ones and those that were changed), all ticked at first; a folder (the documents, later the last one used);
-   and the names of the files that will be written. Without themes of one's own that box is grey. Export is grey when nothing is ticked or the folder isn't there. Files that exist are named in one question, with
+4. File › Export... opens the window "Export": tick boxes for Settings, Keyboard shortcuts and Themes (the two of Settings › Text area › Theme, "Theme in light mode" and "Theme in dark mode", whatever they are; one file when they are the same; a factory reset keeps the own themes, so these are all that need keeping, decision 255), all ticked at first; a folder (the documents, later the last one used);
+   and the names of the files that will be written. Export is grey when nothing is ticked or the folder isn't there. Files that exist are named in one question, with
    Cancel as the default. Each file is written completely or not at all; one that can't be is named with the reason, and the window stays. A theme file that is damaged is left out and named.
 5. Delete All Settings has "Export First...", which opens the same window as "Export Before Deleting" and comes back to the question. Nothing is deleted before its button is pressed.
 6. File › Import... takes one or more files and recognizes each by what is in it, never by its name. The window "Import" has a tick box for each part found with the name of its file, all ticked; a theme that replaces an

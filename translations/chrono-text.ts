@@ -275,7 +275,7 @@
 <context>
     <name>CRegionalFormats</name>
     <message>
-        <location filename="../../chrono-cpp-library/src/chrono/regional_formats/c_regional_formats.cpp" line="+309"/>
+        <location filename="../../chrono-cpp-library/src/chrono/regional_formats/c_regional_formats.cpp" line="+323"/>
         <source>AM</source>
         <translation type="unfinished"></translation>
     </message>
@@ -288,12 +288,12 @@
 <context>
     <name>CRegionalFormatsSection</name>
     <message>
-        <location filename="../../chrono-cpp-library/src/chrono/sections_window/pages/c_regional_formats_section.cpp" line="+148"/>
+        <location filename="../../chrono-cpp-library/src/chrono/sections_window/pages/c_regional_formats_section.cpp" line="+150"/>
         <source>Regional Formats</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+277"/>
+        <location line="+285"/>
         <source>Example: %1</source>
         <translation type="unfinished"></translation>
     </message>
@@ -930,7 +930,7 @@ Restart to use the new version.</source>
 <context>
     <name>CustomTexts</name>
     <message>
-        <location filename="../src/custom_texts/text_words.cpp" line="+117"/>
+        <location filename="../src/custom_texts/text_words.cpp" line="+118"/>
         <source>Today&apos;s date in words, such as %1</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1159,7 +1159,7 @@ Open it?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/import_export/import_and_export.cpp" line="+73"/>
+        <location filename="../src/import_export/import_and_export.cpp" line="+74"/>
         <source>Files of Export (*.json *.xml)</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1170,12 +1170,12 @@ Open it?</source>
     </message>
     <message>
         <location line="+1"/>
-        <location line="+104"/>
+        <location line="+110"/>
         <source>Import</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-93"/>
+        <location line="-99"/>
         <source>Export</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1195,13 +1195,8 @@ Open it?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+23"/>
-        <source>You have no themes of your own</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>Your own themes, and the themes you changed</source>
+        <location line="+30"/>
+        <source>The themes for light and dark mode</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -1385,7 +1380,7 @@ Open it?</source>
 <context>
     <name>InsertText</name>
     <message>
-        <location filename="../src/edit_commands/insert_text.cpp" line="+78"/>
+        <location filename="../src/edit_commands/insert_text.cpp" line="+79"/>
         <source>Can&apos;t insert this text: the encoding %1 doesn&apos;t have the character &quot;%2&quot;.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1393,7 +1388,7 @@ Open it?</source>
 <context>
     <name>MainWindow</name>
     <message>
-        <location filename="../src/main_window.cpp" line="+360"/>
+        <location filename="../src/main_window.cpp" line="+361"/>
         <source>Start or Stop Recording</source>
         <translation type="unfinished"></translation>
     </message>
@@ -6677,7 +6672,7 @@ Open it?</source>
 <context>
     <name>Summary</name>
     <message>
-        <location filename="../src/view/text_summary.cpp" line="+81"/>
+        <location filename="../src/view/text_summary.cpp" line="+82"/>
         <source>Path:</source>
         <translation type="unfinished"></translation>
     </message>
@@ -12063,7 +12058,7 @@ Open it?</source>
 <context>
     <name>chrono_text::CustomTextDialog</name>
     <message>
-        <location filename="../src/custom_texts/custom_text_dialog.cpp" line="+148"/>
+        <location filename="../src/custom_texts/custom_text_dialog.cpp" line="+149"/>
         <source>Custom text</source>
         <translation type="unfinished"></translation>
     </message>
@@ -12176,7 +12171,7 @@ Open it?</source>
 <context>
     <name>chrono_text::DocumentCommands</name>
     <message>
-        <location filename="../src/edit_commands/document_commands.cpp" line="+218"/>
+        <location filename="../src/edit_commands/document_commands.cpp" line="+219"/>
         <source>Multi-select All</source>
         <translation type="unfinished"></translation>
     </message>
@@ -12651,7 +12646,7 @@ Keep this file in editor?</source>
 <context>
     <name>chrono_text::FileViewCommands</name>
     <message>
-        <location filename="../src/view/file_view_commands.cpp" line="+108"/>
+        <location filename="../src/view/file_view_commands.cpp" line="+109"/>
         <source>The browser can&apos;t be started.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -12913,7 +12908,7 @@ Keep this file in editor?</source>
 <context>
     <name>chrono_text::Finder</name>
     <message>
-        <location filename="../src/search/finder.cpp" line="+106"/>
+        <location filename="../src/search/finder.cpp" line="+107"/>
         <source>Count: This regular expression takes too long. The search was stopped.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -13144,7 +13139,7 @@ Keep this file in editor?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/search/finder_files.cpp" line="+55"/>
+        <location filename="../src/search/finder_files.cpp" line="+56"/>
         <source>%1: Choose the folder to search.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -13397,7 +13392,7 @@ Keep this file in editor?</source>
 <context>
     <name>chrono_text::GoToWindow</name>
     <message>
-        <location filename="../src/search/go_to_window.cpp" line="+49"/>
+        <location filename="../src/search/go_to_window.cpp" line="+50"/>
         <source>&amp;Line</source>
         <translation type="unfinished"></translation>
     </message>
@@ -13559,7 +13554,7 @@ Keep this file in editor?</source>
 <context>
     <name>chrono_text::IncrementalSearch</name>
     <message>
-        <location filename="../src/search/incremental_search.cpp" line="+176"/>
+        <location filename="../src/search/incremental_search.cpp" line="+177"/>
         <location line="+21"/>
         <source>Reached end of text, continued from the top</source>
         <translation type="unfinished"></translation>
@@ -13599,7 +13594,7 @@ Keep this file in editor?</source>
 <context>
     <name>chrono_text::KeyboardCommands</name>
     <message>
-        <location filename="../src/keyboard_commands.cpp" line="+176"/>
+        <location filename="../src/keyboard_commands.cpp" line="+177"/>
         <source>Search settings</source>
         <translation type="unfinished"></translation>
     </message>
@@ -13798,7 +13793,7 @@ Keep this file in editor?</source>
 <context>
     <name>chrono_text::Preferences</name>
     <message>
-        <location filename="../src/preferences.cpp" line="+223"/>
+        <location filename="../src/preferences.cpp" line="+224"/>
         <source>Imported settings</source>
         <translation type="unfinished"></translation>
     </message>
@@ -13833,7 +13828,7 @@ Keep this file in editor?</source>
 <context>
     <name>chrono_text::PrintCommands</name>
     <message>
-        <location filename="../src/printing/print_commands.cpp" line="+139"/>
+        <location filename="../src/printing/print_commands.cpp" line="+140"/>
         <location line="+92"/>
         <source>Print</source>
         <translation type="unfinished"></translation>
@@ -13970,7 +13965,7 @@ Keep this file in editor?</source>
 <context>
     <name>chrono_text::ResultList</name>
     <message>
-        <location filename="../src/search_results/result_list.cpp" line="+180"/>
+        <location filename="../src/search_results/result_list.cpp" line="+181"/>
         <location line="+6"/>
         <source>1 hit</source>
         <translation type="unfinished"></translation>
@@ -14042,7 +14037,7 @@ Keep this file in editor?</source>
 <context>
     <name>chrono_text::ResultsPanel</name>
     <message>
-        <location filename="../src/search_results/results_panel.cpp" line="+95"/>
+        <location filename="../src/search_results/results_panel.cpp" line="+96"/>
         <source>Search Results</source>
         <translation type="unfinished"></translation>
     </message>

@@ -37,9 +37,10 @@
 #include <optional>
 
 // --- Version ------------------------------------------------------------
-// import_and_export.cpp 1.0.133
+// import_and_export.cpp 1.0.143
 
 // --- Version history ----------------------------------------------------
+// v1.0.143: Export takes the themes for light and dark mode
 // v1.0.133: Uses the Chrono C++ library
 // v0.2.106: The shortcuts come with the macros
 // v0.2.105: The choices of an import of shortcuts
@@ -100,19 +101,25 @@ void ImportAndExport::openExport(const QString &title, const QString &sentence, 
         });
         return files;
     };
+    // The themes of Settings › Text area › Theme, "Theme in light mode" and "Theme in dark mode", as they are now: the
+    // user's own file, or the shipped one when it is unchanged. One file when both are the same. A factory reset keeps
+    // the user's own themes, so these are all that need keeping.
     std::vector<ExportedFile> themes;
     QStringList damaged;
-    for (const QString &name : text_themes::names()) {
-        const QString file = text_themes::ownFile(name);
+    const ModeThemes &modes = m_styler.modeThemes();
+    QStringList names{modes.light};
+    if (modes.dark != modes.light)
+        names.append(modes.dark);
+    for (const QString &name : names) {
+        const QString file = text_themes::find(name);
         if (!QFileInfo::exists(file))
             continue;
-        if (const theme_folder::ThemeFile own = theme_folder::read(file); own.problem == theme_folder::FileProblem::None)
-            themes.push_back({theme_folder::fileOf(text_themes::shownName(name)), own.text});
+        if (const theme_folder::ThemeFile theme = theme_folder::read(file); theme.problem == theme_folder::FileProblem::None)
+            themes.push_back({theme_folder::fileOf(text_themes::shownName(name)), theme.text});
         else
             damaged.append(text_themes::shownName(name));
     }
-    const QString aboutThemes = themes.empty() ? text(QT_TRANSLATE_NOOP("Import", "You have no themes of your own"))
-                                               : text(QT_TRANSLATE_NOOP("Import", "Your own themes, and the themes you changed"));
+    const QString aboutThemes = text(QT_TRANSLATE_NOOP("Import", "The themes for light and dark mode"));
     ExportWindow window({title, sentence},
                         {{text(QT_TRANSLATE_NOOP("Import", "Settings")), text(QT_TRANSLATE_NOOP("Import", "With your own keywords and extensions")), fileOf(m_windows.settings)},
                          {text(QT_TRANSLATE_NOOP("Import", "Keyboard shortcuts")), text(QT_TRANSLATE_NOOP("Import", "With your custom texts and macros")), fileOf(m_windows.shortcuts)},
