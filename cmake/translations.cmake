@@ -1,7 +1,8 @@
 # --- Version ------------------------------------------------------------
-# translations.cmake 1.0.133
+# translations.cmake 1.0.134
 
 # --- Version history ----------------------------------------------------
+# v1.0.134: The library's texts from where FetchContent put it
 # v1.0.133: The texts of the Chrono C++ library are gathered too
 # v0.0.5: Initial release, adapted from Chrono IP Scanner
 
@@ -20,7 +21,7 @@ set(CHRONO_TEXT_TRANSLATIONS_DIR "${PROJECT_SOURCE_DIR}/translations")
 
 add_custom_target(update_translations
     COMMAND Qt6::lupdate -silent -locations relative -extensions cpp,h
-            "${PROJECT_SOURCE_DIR}/src" "${CHRONO_CPP_LIBRARY}/src"
+            "${PROJECT_SOURCE_DIR}/src" "${chrono_cpp_library_SOURCE_DIR}/src"
             -ts "${CHRONO_TEXT_TRANSLATIONS_DIR}/chrono-text.ts"
     COMMAND Qt6::lconvert -i "${CHRONO_TEXT_TRANSLATIONS_DIR}/chrono-text.ts"
             -o "${CHRONO_TEXT_TRANSLATIONS_DIR}/chrono-text.pot" -of pot

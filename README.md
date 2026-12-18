@@ -26,6 +26,21 @@ sudo dnf install ./chrono-text-<version>-x86_64.rpm
 On openSUSE, use `sudo zypper install` instead of `sudo dnf install`. After installing, Chrono Text is in the
 application menu.
 
+## Building from source
+
+You need CMake 3.16 or newer, a C++20 compiler, Qt 6 with its Widgets, PrintSupport, Svg, Network, DBus, Core5Compat
+and LinguistTools modules, and uchardet. Then:
+
+```bash
+git clone https://github.com/rob-vandenberg/chrono-text.git
+cd chrono-text
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DCHRONO_TEXT_BUILD_TESTS=OFF
+cmake --build build
+```
+
+The program is `build/chrono-text`. The Chrono C++ library, which Chrono Text shares with the other Chrono programs,
+comes along by itself: CMake downloads it during the first step.
+
 ## Building the packages
 
 The Linux packages are made in a container from `packaging/`, with podman and nfpm. The first build makes the

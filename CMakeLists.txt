@@ -1,10 +1,11 @@
 cmake_minimum_required(VERSION 3.16)
-project(chrono-text VERSION 1.0.133 LANGUAGES CXX)
+project(chrono-text VERSION 1.0.134 LANGUAGES CXX)
 
 # --- Version ------------------------------------------------------------
-# CMakeLists.txt 1.0.133
+# CMakeLists.txt 1.0.134
 
 # --- Version history ----------------------------------------------------
+# v1.0.134: The Chrono C++ library through FetchContent, from its tag on GitHub or the folder beside the project
 # v1.0.133: The shared code comes from the Chrono C++ library
 # v0.3.132: Keyboard Shortcuts 760 x 600, the Theme Editor 840 x 790; a shorter All languages sample
 # v0.3.131: The Settings window starts at 760 x 600 and goes no smaller
@@ -152,17 +153,29 @@ endif()
 
 include(cmake/scintilla.cmake)
 include(cmake/lexilla.cmake)
-include(cmake/translations.cmake)
 # uchardet recognises a file's character set (decision 13); the system's own library
 find_package(PkgConfig REQUIRED)
 pkg_check_modules(UCHARDET REQUIRED IMPORTED_TARGET uchardet)
 
-# The program's own code, shared by the program and its tests
-# The Chrono C++ library, beside the project folder: the windows with sections, the message box, the About box, the
-# look and scaling, pop-up placement, localization and restart (its README.md).
-set(CHRONO_CPP_LIBRARY "${CMAKE_SOURCE_DIR}/../chrono-cpp-library" CACHE PATH "The Chrono C++ library")
-add_subdirectory("${CHRONO_CPP_LIBRARY}" chrono-cpp-library)
+# The Chrono C++ library: the windows with sections, the message box, the About box, the look and scaling, pop-up
+# placement, localization and restart (its README.md).
+# It comes from its own repository at the version below, by itself: one clone of Chrono Text is enough to build it.
+# Where the library's own folder stands beside the project folder, that folder is used instead, without a download.
+include(FetchContent)
+if(POLICY CMP0135)
+    cmake_policy(SET CMP0135 NEW)  # the files of the archive get the time of the download
+endif()
+FetchContent_Declare(chrono_cpp_library
+    URL https://github.com/rob-vandenberg/chrono-cpp-library/archive/refs/tags/1.0.0.tar.gz
+    URL_HASH SHA256=7a0326601153cd23c46a26a3efedaacb7eeb00e3eb312814483c0bd362d00691)
+if(NOT DEFINED FETCHCONTENT_SOURCE_DIR_CHRONO_CPP_LIBRARY AND EXISTS "${CMAKE_SOURCE_DIR}/../chrono-cpp-library/CMakeLists.txt")
+    set(FETCHCONTENT_SOURCE_DIR_CHRONO_CPP_LIBRARY "${CMAKE_SOURCE_DIR}/../chrono-cpp-library")
+endif()
+FetchContent_MakeAvailable(chrono_cpp_library)
+# After the library, whose texts it gathers too
+include(cmake/translations.cmake)
 
+# The program's own code, shared by the program and its tests
 add_library(chrono_text_core STATIC
     src/application_arguments.cpp
     src/application_setup.cpp
