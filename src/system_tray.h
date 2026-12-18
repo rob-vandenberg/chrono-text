@@ -28,9 +28,10 @@ class QMenu;
 class QSettings;
 
 // --- Version ------------------------------------------------------------
-// system_tray.h 0.2.125
+// system_tray.h 0.3.130
 
 // --- Version history ----------------------------------------------------
+// v0.3.130: Find in Files
 // v0.2.125: Initial release
 
 namespace chrono_text {
@@ -75,6 +76,7 @@ public:
     void newTab();
     void newAndPaste();
     void open();
+    void findInFiles();
     void closeIcon();
     QMenu *menu() const { return m_menu; }
     // Null until the icon was first shown.

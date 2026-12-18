@@ -30,9 +30,10 @@
 #include <QTimer>
 
 // --- Version ------------------------------------------------------------
-// system_tray.cpp 0.2.125
+// system_tray.cpp 0.3.130
 
 // --- Version history ----------------------------------------------------
+// v0.3.130: Find in Files in the menu, and a line below Activate
 // v0.2.125: Initial release
 
 namespace chrono_text {
@@ -58,9 +59,11 @@ SystemTray::SystemTray(MainWindow &window, QSettings *settings)
     if (m_settings != nullptr)
         m_use = keptUse(*m_settings);
     QAction *activate = m_menu->addAction(QString(), this, &SystemTray::activate);
+    m_menu->addSeparator();
     QAction *newTab = m_menu->addAction(QString(), this, &SystemTray::newTab);
     QAction *newAndPaste = m_menu->addAction(QString(), this, &SystemTray::newAndPaste);
     QAction *open = m_menu->addAction(QString(), this, &SystemTray::open);
+    QAction *findInFiles = m_menu->addAction(QString(), this, &SystemTray::findInFiles);
     m_menu->addSeparator();
     QAction *close = m_menu->addAction(QString(), this, &SystemTray::closeIcon);
     showTranslated(m_menu, [=] {
@@ -68,6 +71,7 @@ SystemTray::SystemTray(MainWindow &window, QSettings *settings)
         newTab->setText(QCoreApplication::translate("SystemTray", "New"));
         newAndPaste->setText(QCoreApplication::translate("SystemTray", "New and Paste"));
         open->setText(QCoreApplication::translate("SystemTray", "Open..."));
+        findInFiles->setText(QCoreApplication::translate("SystemTray", "Find in Files..."));
         close->setText(QCoreApplication::translate("SystemTray", "Close Tray Icon"));
     });
     m_window.installEventFilter(this);
@@ -199,6 +203,13 @@ void SystemTray::open()
     showWindow();
     // After the menu has closed.
     QTimer::singleShot(0, this, [this] { m_window.actionFor(Command::Open)->trigger(); });
+}
+
+void SystemTray::findInFiles()
+{
+    showWindow();
+    // After the menu has closed.
+    QTimer::singleShot(0, this, [this] { m_window.actionFor(Command::FindInFiles)->trigger(); });
 }
 
 void SystemTray::closeIcon()

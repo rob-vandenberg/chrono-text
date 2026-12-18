@@ -43,9 +43,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_bookmarks.cpp 0.2.70
+// test_bookmarks.cpp 0.3.130
 
 // --- Version history ----------------------------------------------------
+// v0.3.130: A changed line has the change colour of Chrono Light
 // v0.2.70: Initial release
 
 using namespace chrono_text;
@@ -376,7 +377,7 @@ void TestBookmarks::theColoursFollowSavingAndUndo()
     write("a\nb\n");
     QVERIFY(!hasMark(1, SC_MARKNUM_HISTORY_REVERTED_TO_ORIGIN));
     // The colour is the theme's.
-    QCOMPARE(ask(SCI_INDICGETFORE, INDICATOR_HISTORY_MODIFIED_INSERTION), 0x0080FF);  // red, green and blue the other way round
+    QCOMPARE(ask(SCI_INDICGETFORE, INDICATOR_HISTORY_MODIFIED_INSERTION), 0xD39020);  // red, green and blue the other way round
 }
 
 void TestBookmarks::clearingAsksAndKeepsTheStateRight()

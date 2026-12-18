@@ -1093,8 +1093,8 @@ to 4), and the owner's decisions.
 1. System tray: Nothing (the default), Minimize to the tray, Close to the tray, or Both. Minimizing or closing the window, as chosen, hides it
    and shows Chrono Text's icon in the system tray. File › Exit, and closing the last tab where that leaves the program, always end the program.
 2. A left click on the icon shows the window again, maximized when it was, and the icon goes. A middle click is New and Paste. A right click
-   opens its menu: Activate (shows the window), New (shows the window with a new tab), New and Paste, Open... (shows the window, then the Open
-   window), and Close Tray Icon.
+   opens its menu: Activate (shows the window), a line, New (shows the window with a new tab), New and Paste, Open... (shows the window, then
+   the Open window), Find in Files... (shows the window, then Find in Files), a line, and Close Tray Icon.
 3. New and Paste shows the window, opens a new tab unless the current tab is a new one that is still empty, and pastes the clipboard there.
 4. Close Tray Icon takes the icon away. When the window is hidden, Chrono Text then closes the normal way, with the question about unsaved
    text; when the user keeps it open there, the window shows again, so the program never runs unseen.

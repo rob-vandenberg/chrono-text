@@ -1,10 +1,11 @@
 cmake_minimum_required(VERSION 3.16)
-project(chrono-text VERSION 0.3.129 LANGUAGES CXX)
+project(chrono-text VERSION 0.3.130 LANGUAGES CXX)
 
 # --- Version ------------------------------------------------------------
-# CMakeLists.txt 0.3.129
+# CMakeLists.txt 0.3.130
 
 # --- Version history ----------------------------------------------------
+# v0.3.130: Find in Files in the tray menu
 # v0.3.129: The language list of Indentation fills its group
 # v0.3.128: Settings › Window › Multi-instance; unsaved tabs between instances
 # v0.3.127: Tabs between instances; test_tabs_between_instances

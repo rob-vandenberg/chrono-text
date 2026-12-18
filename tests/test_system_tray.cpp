@@ -56,9 +56,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_system_tray.cpp 0.3.128
+// test_system_tray.cpp 0.3.130
 
 // --- Version history ----------------------------------------------------
+// v0.3.130: Find in Files in the tray menu, and its lines
 // v0.3.128: The system tray is on Window › Multi-instance, the sounds on Search
 // v0.2.125: Initial release
 
@@ -103,6 +104,7 @@ private slots:
     void nothingKeepsTheUsualWindow();
     void aClickShowsTheWindowAndTheIconGoes();
     void theMenu();
+    void findInFilesFromTheTray();
     void newTabFromTheTray();
     void newAndPasteUsesAnEmptyNewTab();
     void newAndPasteOpensATabForText();
@@ -299,13 +301,25 @@ void TestSystemTray::theMenu()
     QVERIFY(tray()->icon()->contextMenu() == tray()->menu());
     QStringList texts;
     for (const QAction *action : tray()->menu()->actions()) {
-        if (!action->isSeparator())
-            texts << action->text();
+        texts << (action->isSeparator() ? QStringLiteral("-") : action->text());
     }
-    QCOMPARE(texts, QStringList({"Activate", "New", "New and Paste", "Open...", "Close Tray Icon"}));
+    QCOMPARE(texts, QStringList({"Activate", "-", "New", "New and Paste", "Open...", "Find in Files...", "-", "Close Tray Icon"}));
     tray()->menu()->actions().constFirst()->trigger();  // Activate
     QVERIFY(m_window->isVisible());
     QVERIFY(!tray()->isIconShown());
+}
+
+void TestSystemTray::findInFilesFromTheTray()
+{
+    choose(TrayUse::Close);
+    m_window->close();
+    tray()->findInFiles();
+    QVERIFY(m_window->isVisible());
+    QVERIFY(!tray()->isIconShown());
+    FindWindow *find = nullptr;
+    QTRY_VERIFY((find = m_window->findChild<FindWindow *>()) != nullptr && find->isVisible());
+    QCOMPARE(find->tab(), FindWindow::Tab::Files);
+    find->close();
 }
 
 void TestSystemTray::newTabFromTheTray()
