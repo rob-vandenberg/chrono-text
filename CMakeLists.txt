@@ -1,10 +1,11 @@
 cmake_minimum_required(VERSION 3.16)
-project(chrono-text VERSION 1.0.148 LANGUAGES CXX)
+project(chrono-text VERSION 1.0.149 LANGUAGES CXX)
 
 # --- Version ------------------------------------------------------------
-# CMakeLists.txt 1.0.148
+# CMakeLists.txt 1.0.149
 
 # --- Version history ----------------------------------------------------
+# v1.0.149: The Theme Editor has tick boxes for Font family and Font size; a ticked value starts from what it showed grey
 # v1.0.148: line_height becomes line_spacing
 # v1.0.147: Font size (Settings) and Size (Theme Editor) are number fields of 4 to 72 points, applied at once; FontSizeList
 #           is gone

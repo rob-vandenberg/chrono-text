@@ -26,6 +26,7 @@
 #include "chrono/look/program_scale.h"
 #include "chrono_library.h"
 
+#include <QLabel>
 #include <QSpinBox>
 
 #include <array>
@@ -33,9 +34,10 @@
 
 
 // --- Version ------------------------------------------------------------
-// test_text_font.cpp 1.0.148
+// test_text_font.cpp 1.0.149
 
 // --- Version history ----------------------------------------------------
+// v1.0.149: The Theme Editor greys the font of a part until it is ticked; its labels are those of Settings
 // v1.0.148: Line spacing: every step changes the line, the zoom scales it, Settings greys what the theme sets
 // v1.0.147: The font sizes are number fields: up raises the size, at once; a size outside 4 to 72 is the nearest
 // v1.0.133: Uses the Chrono C++ library
@@ -315,7 +317,13 @@ void TestTextFont::theThemeEditorGreysWhatSettingsDecides()
     QVERIFY(page()->boldBox()->isEnabled());
     settings->themesDecideBox()->setChecked(true);
     applySettings();
+    QVERIFY(page()->ownFontBox()->isEnabled());  // a part of a language without a font of its own: grey until ticked
+    window()->showLanguage({});
     QVERIFY(page()->fontList()->isEnabled());
+    // The labels of the Theme Editor are those of Settings.
+    for (const auto &[field, mine] : {std::pair<QWidget *, QWidget *>(settings->familyList(), page()->fontList()), std::pair<QWidget *, QWidget *>(settings->sizeBox(), page()->sizeBox()),
+                                      std::pair<QWidget *, QWidget *>(settings->lineSpacingBox(), page()->lineSpacingBox())})
+        QCOMPARE(mine->parentWidget()->findChild<QLabel *>()->text(), field->parentWidget()->findChild<QLabel *>()->text());
 }
 
 void TestTextFont::paperHasTheFontOfTheScreen()

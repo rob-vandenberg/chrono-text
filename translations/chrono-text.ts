@@ -4290,7 +4290,7 @@ Open it?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/settings_pages/colors_page.cpp" line="+103"/>
+        <location filename="../src/settings_pages/colors_page.cpp" line="+104"/>
         <source>Theme</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4301,23 +4301,25 @@ Open it?</source>
     </message>
     <message>
         <location line="+42"/>
+        <location filename="../src/theme_editor/theme_page.cpp" line="+163"/>
         <source>Font family:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+2"/>
-        <location filename="../src/theme_editor/theme_page.cpp" line="+177"/>
+        <location filename="../src/theme_editor/theme_page.cpp" line="+11"/>
         <source>Only monospaced</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+2"/>
+        <location filename="../src/theme_editor/theme_page.cpp" line="-9"/>
         <source>Font size:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+2"/>
-        <location filename="../src/theme_editor/theme_page.cpp" line="-50"/>
+        <location filename="../src/theme_editor/theme_page.cpp" line="-35"/>
         <source>Line spacing:</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4585,7 +4587,6 @@ Open it?</source>
     <message>
         <location line="+1"/>
         <location filename="../src/settings_pages/printing_page.cpp" line="+50"/>
-        <location filename="../src/theme_editor/theme_page.cpp" line="+42"/>
         <source>Size:</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5942,28 +5943,27 @@ Open it?</source>
     </message>
     <message>
         <location line="+5"/>
-        <location filename="../src/theme_editor/theme_page.cpp" line="-1"/>
         <source>Font:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/settings_pages/colors_page.cpp" line="-36"/>
         <location filename="../src/settings_pages/printing_page.cpp" line="+3"/>
-        <location filename="../src/theme_editor/theme_page.cpp" line="+1"/>
+        <location filename="../src/theme_editor/theme_page.cpp" line="+35"/>
         <source>points</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/settings_pages/printing_page.cpp" line="+2"/>
-        <location filename="../src/theme_editor/theme_page.cpp" line="+4"/>
-        <location line="+77"/>
+        <location filename="../src/theme_editor/theme_page.cpp" line="+5"/>
+        <location line="+86"/>
         <source>Bold</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+1"/>
-        <location filename="../src/theme_editor/theme_page.cpp" line="-76"/>
-        <location line="+76"/>
+        <location filename="../src/theme_editor/theme_page.cpp" line="-85"/>
+        <location line="+85"/>
         <source>Italic</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5978,7 +5978,7 @@ Open it?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/theme_editor/theme_page.cpp" line="-86"/>
+        <location filename="../src/theme_editor/theme_page.cpp" line="-97"/>
         <source>Text color:</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5988,8 +5988,8 @@ Open it?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+10"/>
-        <location line="+76"/>
+        <location line="+12"/>
+        <location line="+85"/>
         <source>Underline</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5999,7 +5999,7 @@ Open it?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-89"/>
+        <location line="-100"/>
         <source>Click on what you want to change</source>
         <translation type="unfinished"></translation>
     </message>
@@ -6019,7 +6019,7 @@ Open it?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+69"/>
+        <location line="+80"/>
         <source>The values are those of &quot;One value for all styles&quot; in the list of parts above.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -9499,12 +9499,7 @@ Open it?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/theme_editor/theme_page.cpp" line="-119"/>
-        <source>Same as normal text</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location line="+371"/>
+        <location filename="../src/theme_editor/theme_page.cpp" line="+252"/>
         <source>This theme file is damaged: %1</source>
         <translation type="unfinished"></translation>
     </message>
@@ -11496,7 +11491,7 @@ Open it?</source>
 <context>
     <name>Themes</name>
     <message>
-        <location filename="../src/documents/text_theme.cpp" line="+266"/>
+        <location filename="../src/documents/text_theme.cpp" line="+267"/>
         <source>Chrono Light</source>
         <translation type="unfinished"></translation>
     </message>
@@ -13986,7 +13981,7 @@ Keep this file in editor?</source>
 <context>
     <name>chrono_text::ResultList</name>
     <message>
-        <location filename="../src/search_results/result_list.cpp" line="+181"/>
+        <location filename="../src/search_results/result_list.cpp" line="+182"/>
         <location line="+6"/>
         <source>1 hit</source>
         <translation type="unfinished"></translation>

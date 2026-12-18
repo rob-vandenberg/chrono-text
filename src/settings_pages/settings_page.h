@@ -36,9 +36,10 @@ class QPushButton;
 class QSpinBox;
 
 // --- Version ------------------------------------------------------------
-// settings_page.h 1.0.133
+// settings_page.h 1.0.149
 
 // --- Version history ----------------------------------------------------
+// v1.0.149: A tick box without text in front of a field
 // v1.0.133: Uses the Chrono C++ library
 // v0.2.116: A tick box in the row of a field
 // v0.2.98: A field for a folder or an address takes the room in its row
@@ -87,6 +88,8 @@ protected:
     QCheckBox *tick(QBoxLayout *group, const char *text, bool isOn = false, Place place = Place::Normal, const char *context = "Settings");
     // A tick box right of a field, in its row.
     QCheckBox *tickBeside(QWidget *field, const char *text, bool isOn);
+    // A tick box without text in front of a field, as that of a color: whether the field counts.
+    QCheckBox *tickBefore(QWidget *field);
     // Round buttons under each other, numbered from 0.
     QButtonGroup *choice(QBoxLayout *group, const std::vector<const char *> &texts, int chosen);
     // A few short round buttons in one row, behind a label (which counts as that of a field) or, with none, at the left.

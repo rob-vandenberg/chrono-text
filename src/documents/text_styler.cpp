@@ -44,9 +44,10 @@
 #include <array>
 
 // --- Version ------------------------------------------------------------
-// text_styler.cpp 1.0.148
+// text_styler.cpp 1.0.149
 
 // --- Version history ----------------------------------------------------
+// v1.0.149: MS-DOS Style keeps 10 points while it has no size of its own, also with a font of its own
 // v1.0.148: Line spacing in place of line height; installedFont; ownTheme
 // v1.0.147: A theme's font size is used within 4 to 72 points, those of the Size field
 // v1.0.142: A margin without a background of its own has that of the margin in the program's own theme
@@ -275,12 +276,12 @@ ThemeStyle withFont(const QString &language, ThemeStyle style)
     if (language != QLatin1String("nfo"))
         return style;
     style.hasFont = true;
-    if (style.fontName.isEmpty()) {
-        constexpr int itsSize = 10;
+    // Its font and its size each count until the theme gives one of its own.
+    constexpr int itsSize = 10;
+    if (style.fontName.isEmpty())
         style.fontName = QStringLiteral("Lucida Console");
-        if (style.fontSize.value_or(0) <= 0)
-            style.fontSize = itsSize;
-    }
+    if (style.fontSize.value_or(0) <= 0)
+        style.fontSize = itsSize;
     return style;
 }
 

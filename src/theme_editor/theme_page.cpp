@@ -43,11 +43,13 @@
 #include <QVBoxLayout>
 
 #include <algorithm>
+#include <tuple>
 
 // --- Version ------------------------------------------------------------
-// theme_page.cpp 1.0.148
+// theme_page.cpp 1.0.149
 
 // --- Version history ----------------------------------------------------
+// v1.0.149: Font family and Font size, each with a tick box; unticked they show those of normal text
 // v1.0.148: Line spacing, 0 to 20 without a unit, in place of Line height
 // v1.0.147: Size is a number field of 4 to 72 points, applied at once; its lowest step is "Same as normal text"
 // v1.0.133: Uses the Chrono C++ library
@@ -127,14 +129,6 @@ std::optional<QColor> foldMarginColor(const ThemeStyle &style)
 
 const char *const lineSpacingLabel = QT_TRANSLATE_NOOP("Settings", "Line spacing:");
 
-QString asNormalText()
-{
-    return QCoreApplication::translate("ThemeEditor", "Same as normal text");
-}
-
-// The step below the smallest size: no size of its own, that of normal text.
-constexpr int sameAsNormalText = PrintSettings::leastSize - 1;
-
 } // namespace
 
 ThemePage::ThemePage(EditedTheme &edited, const QString &language)
@@ -166,9 +160,11 @@ ThemePage::ThemePage(EditedTheme &edited, const QString &language)
     m_background = color(look, QT_TRANSLATE_NOOP("Settings", "Background color:"));
     m_edge = color(look, QT_TRANSLATE_NOOP("Settings", "Edge:"));
     m_inside = color(look, QT_TRANSLATE_NOOP("Settings", "Inside:"));
-    m_font = list(look, QT_TRANSLATE_NOOP("Settings", "Font:"), {}, -1);
-    m_size = number(look, QT_TRANSLATE_NOOP("Settings", "Size:"), QT_TRANSLATE_NOOP("Settings", "points"), PrintSettings::leastSize,
+    m_font = list(look, QT_TRANSLATE_NOOP("Settings", "Font family:"), {}, -1);
+    m_ownFont = tickBefore(m_font);
+    m_size = number(look, QT_TRANSLATE_NOOP("Settings", "Font size:"), QT_TRANSLATE_NOOP("Settings", "points"), PrintSettings::leastSize,
                     PrintSettings::mostSize, PrintSettings::leastSize);
+    m_ownSize = tickBefore(m_size);
     m_lineSpacing = number(look, lineSpacingLabel, nullptr, line_spacing::least, line_spacing::most, line_spacing::least);
     m_lineSpacing->setSingleStep(line_spacing::step);
     m_bold = tick(look, QT_TRANSLATE_NOOP("Settings", "Bold"));
@@ -186,6 +182,15 @@ ThemePage::ThemePage(EditedTheme &edited, const QString &language)
         change([this](ThemeStyle &style) { style.fontName = m_fonts->chosen(); });
     });
     connect(m_size, &QSpinBox::valueChanged, this, &ThemePage::takeSize);
+    // Ticked, a part starts from the value it showed grey, so ticking alone changes nothing on screen; unticked, it has none of its own.
+    connect(m_ownFont, &QCheckBox::toggled, this, [this](bool isOn) {
+        const QString family = isOn ? m_fonts->chosen() : QString();
+        change([&family](ThemeStyle &style) { style.fontName = family; });
+    });
+    connect(m_ownSize, &QCheckBox::toggled, this, [this](bool isOn) {
+        const std::optional<int> size = isOn ? std::optional(m_size->value()) : std::nullopt;
+        change([&size](ThemeStyle &style) { style.fontSize = size; });
+    });
     connect(m_lineSpacing, &QSpinBox::valueChanged, this, [this](int pixels) {
         change([pixels](ThemeStyle &style) { style.lineSpacing = pixels; });
     });
@@ -514,30 +519,48 @@ void ThemePage::showNotes(bool hasStyle, bool isSameForAll)
 
 void ThemePage::showFont(const ThemeStyle &style, bool isNormalText)
 {
-    // MS-DOS Style has a font of its own, never that of normal text.
-    const bool canFollow = !isNormalText && m_part.language != QLatin1String("nfo");
-    const ThemeStyle *base = m_edited.style(normalText());
     // Where the theme has none, normal text has those of Settings; while Settings decides, every part shows those in use.
     const TextFont &settings = m_edited.styler().textFont();
     const bool fromSettings = !settings.themesDecide;
-    const QString family = fromSettings || (isNormalText && style.fontName.isEmpty()) ? availableFont(settings.family) : style.fontName;
-    m_fonts->show(family, canFollow ? asNormalText() : QString());
-    const int size = fromSettings ? settings.size : style.fontSize.value_or(0);
+    // A part without a font or size of its own has those of normal text as the tabs show it; MS-DOS Style has its own.
+    const ThemeStyle *inUse = m_edited.isDamaged() ? nullptr : m_edited.style(normalText());
+    // As the theme file has it: an empty value is none of its own.
+    const ThemeStyle *written = m_edited.isDamaged() ? nullptr : m_edited.style(m_part);
+    // The rule of the text itself, so the grey value is what the part really has (MS-DOS Style's own size only while it has no font of its own).
+    const ThemeStyle unset = withFont(m_part.language, written == nullptr ? ThemeStyle() : *written);
+    const QString normalFamily = !unset.fontName.isEmpty() ? unset.fontName : inUse != nullptr && !inUse->fontName.isEmpty() ? inUse->fontName : availableFont(settings.family);
+    const int normalSize = unset.fontSize.value_or(0) > 0 ? *unset.fontSize : inUse != nullptr && inUse->fontSize.value_or(0) > 0 ? *inUse->fontSize : settings.size;
+    const bool hasOwnFamily = written != nullptr && !written->fontName.isEmpty();
+    const bool hasOwnSize = written != nullptr && written->fontSize.value_or(0) > 0;
+    QString family = hasOwnFamily ? written->fontName : normalFamily;
+    int size = hasOwnSize ? *written->fontSize : normalSize;
+    if (isNormalText) {
+        family = style.fontName.isEmpty() ? availableFont(settings.family) : style.fontName;
+        size = style.fontSize.value_or(0) > 0 ? *style.fontSize : settings.size;
+    }
+    if (fromSettings) {
+        family = availableFont(settings.family);
+        size = settings.size;
+    }
+    m_fonts->show(family);
     {
-        // Only what differs is set: setting the field again rewrites its text, and would undo a size being typed, as the 3 of 36.
+        // Only what differs is set: setting the field again rewrites its text, and would undo a size being typed.
         const QSignalBlocker quiet(m_size);
-        if (const QString special = canFollow ? asNormalText() : QString(); m_size->specialValueText() != special)
-            m_size->setSpecialValueText(special);
-        if (const int least = canFollow ? sameAsNormalText : PrintSettings::leastSize; m_size->minimum() != least)
-            m_size->setMinimum(least);
-        const int shown = size > 0 ? std::clamp(size, PrintSettings::leastSize, PrintSettings::mostSize) : canFollow ? sameAsNormalText : base != nullptr && base->fontSize ? *base->fontSize : settings.size;
-        if (m_size->value() != shown)
+        if (const int shown = std::clamp(size, PrintSettings::leastSize, PrintSettings::mostSize); m_size->value() != shown)
             m_size->setValue(shown);
+    }
+    // Normal text has no tick boxes, as its colors: its font and size are always its own.
+    for (const auto &[box, field, isOwn] : {std::tuple<QCheckBox *, QWidget *, bool>(m_ownFont, m_font, hasOwnFamily), std::tuple<QCheckBox *, QWidget *, bool>(m_ownSize, m_size, hasOwnSize)}) {
+        const QSignalBlocker quiet(box);
+        box->setChecked(isNormalText || isOwn);
+        box->setVisible(!isNormalText);
+        field->setEnabled(isNormalText || isOwn);
     }
     if (const int pixels = fromSettings ? settings.lineSpacing : style.lineSpacing.value_or(settings.lineSpacing); isNormalText && m_lineSpacing->value() != pixels) {
         const QSignalBlocker quiet(m_lineSpacing);
         m_lineSpacing->setValue(pixels);
     }
+    const ThemeStyle *base = m_edited.style(normalText());
     const int bits = style.fontStyle.value_or(base == nullptr ? 0 : base->fontStyle.value_or(0));
     for (const auto &[box, bit] : {std::pair(m_bold, boldBit), std::pair(m_italic, italicBit), std::pair(m_underline, underlineBit)}) {
         const QSignalBlocker quiet(box);
@@ -552,7 +575,7 @@ void ThemePage::change(const std::function<void(ThemeStyle &)> &one)
 
 void ThemePage::takeSize(int shown)
 {
-    const std::optional<int> size = shown == sameAsNormalText ? std::nullopt : std::optional(shown);
+    const std::optional<int> size = shown;
     const ThemeStyle *style = m_edited.style(m_part);
     if (style != nullptr && style->fontSize != size)
         change([&](ThemeStyle &changed) { changed.fontSize = size; });

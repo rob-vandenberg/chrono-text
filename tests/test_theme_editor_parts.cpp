@@ -17,6 +17,7 @@
 
 #include "theme_editor_fixture.h"
 
+#include "documents/text_font.h"
 #include "printing/print_settings.h"
 
 #include <QAbstractScrollArea>
@@ -24,9 +25,10 @@
 #include <QScrollBar>
 
 // --- Version ------------------------------------------------------------
-// test_theme_editor_parts.cpp 1.0.147
+// test_theme_editor_parts.cpp 1.0.149
 
 // --- Version history ----------------------------------------------------
+// v1.0.149: MS-DOS Style shows its own font grey until it is ticked; its 10 points stay with a font of its own
 // v1.0.147: MS-DOS Style's size is a number field; a size no theme has is at most 72 points
 // v0.3.132: The Theme Editor starts at 840 x 790; the colors are measured with the page at the top, as it opens; Tab from the sample
 // v0.2.123: The new default themes, Chrono Light and Chrono Dark
@@ -51,6 +53,7 @@ private slots:
     void htmlAroundAScript();
     void aDerivedLanguageComesIntoTheFileWhenItChanges();
     void msDosStyleShowsItsOwnFont();
+    void msDosStyleKeepsItsSizeWithAFontOfItsOwn();
     void namesOfTheLanguageMenu();
     void aNewThemeSaysWhatItCopies();
     void aPartThatTheThemeDoesNotHave();
@@ -244,11 +247,38 @@ void TestThemeEditorParts::aDerivedLanguageComesIntoTheFileWhenItChanges()
 void TestThemeEditorParts::msDosStyleShowsItsOwnFont()
 {
     window()->showLanguage("nfo");
-    QVERIFY(!page()->fontList()->isHidden() && page()->fontList()->isEnabled());
+    // Without a font of its own in the theme it shows its own grey, and ticked it starts from it.
+    QVERIFY(!page()->fontList()->isHidden() && !page()->fontList()->isEnabled());
     QVERIFY(page()->fontList()->currentText().startsWith("Lucida Console"));
     QCOMPARE(page()->sizeBox()->value(), 10);
-    QVERIFY(page()->sizeBox()->specialValueText().isEmpty());
+    page()->ownFontBox()->click();
+    QVERIFY(page()->fontList()->isEnabled());
+    QVERIFY(page()->fontList()->currentText().startsWith("Lucida Console"));
+    // Its 10 points stay while it has no size of its own, also with a font of its own.
+    QVERIFY(!page()->sizeBox()->isEnabled());
+    QCOMPARE(page()->sizeBox()->value(), 10);
     QVERIFY(page()->fontList()->findText("Same as normal text") < 0);
+}
+
+void TestThemeEditorParts::msDosStyleKeepsItsSizeWithAFontOfItsOwn()
+{
+    // Normal text at 14 points, decided by the theme.
+    write(folder() + "themes/Mine.xml", read(":/data/themes/chrono-light.xml").replace("fontName=\"Courier New\" fontStyle=\"0\" fontSize=\"10\"", "fontName=\"Courier New\" fontStyle=\"0\" fontSize=\"14\""));
+    reopen();
+    edit("Mine.xml");
+    TextFont decided = m_window->textStyler()->textFont();
+    decided.themesDecide = true;
+    m_window->textStyler()->setTextFont(decided);
+    // The text area shows an MS-DOS file, so its text has MS-DOS Style.
+    m_window->documentTabs()->current()->setLanguage("nfo");
+    window()->showLanguage("nfo");
+    QCOMPARE(page()->sizeBox()->value(), 10);
+    QCOMPARE(styled(SCI_STYLEGETSIZE, STYLE_DEFAULT), 10);
+    // Ticking a font of its own changes nothing on screen: the text and the grey size stay 10.
+    page()->ownFontBox()->click();
+    QCOMPARE(page()->sizeBox()->value(), 10);
+    QVERIFY(!page()->sizeBox()->isEnabled());
+    QCOMPARE(styled(SCI_STYLEGETSIZE, STYLE_DEFAULT), 10);
 }
 
 void TestThemeEditorParts::htmlAroundAScript()

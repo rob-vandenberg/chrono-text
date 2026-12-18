@@ -4225,52 +4225,54 @@ msgctxt "Settings|"
 msgid "Colors"
 msgstr ""
 
-#: ../src/settings_pages/colors_page.cpp:103
+#: ../src/settings_pages/colors_page.cpp:104
 msgctxt "Settings|"
 msgid "Theme"
 msgstr ""
 
-#: ../src/settings_pages/colors_page.cpp:120
+#: ../src/settings_pages/colors_page.cpp:121
 msgctxt "Settings|"
 msgid ""
 "The Theme Editor is open: the tabs show the theme you edit there until you "
 "close it."
 msgstr ""
 
-#: ../src/settings_pages/colors_page.cpp:162
+#: ../src/settings_pages/colors_page.cpp:163
+#: ../src/theme_editor/theme_page.cpp:163
 msgctxt "Settings|"
 msgid "Font family:"
 msgstr ""
 
-#: ../src/settings_pages/colors_page.cpp:164
-#: ../src/theme_editor/theme_page.cpp:177
+#: ../src/settings_pages/colors_page.cpp:165
+#: ../src/theme_editor/theme_page.cpp:174
 msgctxt "Settings|"
 msgid "Only monospaced"
 msgstr ""
 
-#: ../src/settings_pages/colors_page.cpp:166
+#: ../src/settings_pages/colors_page.cpp:167
+#: ../src/theme_editor/theme_page.cpp:165
 msgctxt "Settings|"
 msgid "Font size:"
 msgstr ""
 
-#: ../src/settings_pages/colors_page.cpp:168
-#: ../src/theme_editor/theme_page.cpp:127
+#: ../src/settings_pages/colors_page.cpp:169
+#: ../src/theme_editor/theme_page.cpp:130
 msgctxt "Settings|"
 msgid "Line spacing:"
 msgstr ""
 
-#: ../src/settings_pages/colors_page.cpp:170
+#: ../src/settings_pages/colors_page.cpp:171
 msgctxt "Settings|"
 msgid "Allow themes to override these settings"
 msgstr ""
 
-#: ../src/settings_pages/colors_page.cpp:198
+#: ../src/settings_pages/colors_page.cpp:199
 #, qt-format
 msgctxt "Settings|"
 msgid "%1 points"
 msgstr ""
 
-#: ../src/settings_pages/colors_page.cpp:202
+#: ../src/settings_pages/colors_page.cpp:203
 msgctxt "Settings|"
 msgid "Text area scaling"
 msgstr ""
@@ -4523,7 +4525,6 @@ msgstr ""
 
 #: ../src/settings_pages/indentation_page.cpp:164
 #: ../src/settings_pages/printing_page.cpp:106
-#: ../src/theme_editor/theme_page.cpp:169
 msgctxt "Settings|"
 msgid "Size:"
 msgstr ""
@@ -5884,28 +5885,27 @@ msgid "Middle:"
 msgstr ""
 
 #: ../src/settings_pages/printing_page.cpp:103
-#: ../src/theme_editor/theme_page.cpp:168
 msgctxt "Settings|"
 msgid "Font:"
 msgstr ""
 
-#: ../src/settings_pages/colors_page.cpp:166
+#: ../src/settings_pages/colors_page.cpp:167
 #: ../src/settings_pages/printing_page.cpp:106
-#: ../src/theme_editor/theme_page.cpp:169
+#: ../src/theme_editor/theme_page.cpp:165
 msgctxt "Settings|"
 msgid "points"
 msgstr ""
 
 #: ../src/settings_pages/printing_page.cpp:108
-#: ../src/theme_editor/theme_page.cpp:173
-#: ../src/theme_editor/theme_page.cpp:250
+#: ../src/theme_editor/theme_page.cpp:170
+#: ../src/theme_editor/theme_page.cpp:256
 msgctxt "Settings|"
 msgid "Bold"
 msgstr ""
 
 #: ../src/settings_pages/printing_page.cpp:109
-#: ../src/theme_editor/theme_page.cpp:174
-#: ../src/theme_editor/theme_page.cpp:250
+#: ../src/theme_editor/theme_page.cpp:171
+#: ../src/theme_editor/theme_page.cpp:256
 msgctxt "Settings|"
 msgid "Italic"
 msgstr ""
@@ -5920,70 +5920,70 @@ msgctxt "Settings|"
 msgid "Open with Chrono Text"
 msgstr ""
 
-#: ../src/theme_editor/theme_page.cpp:164
+#: ../src/theme_editor/theme_page.cpp:159
 msgctxt "Settings|"
 msgid "Text color:"
 msgstr ""
 
-#: ../src/theme_editor/theme_page.cpp:165
+#: ../src/theme_editor/theme_page.cpp:160
 msgctxt "Settings|"
 msgid "Background color:"
 msgstr ""
 
-#: ../src/theme_editor/theme_page.cpp:175
-#: ../src/theme_editor/theme_page.cpp:251
+#: ../src/theme_editor/theme_page.cpp:172
+#: ../src/theme_editor/theme_page.cpp:257
 msgctxt "Settings|"
 msgid "Underline"
 msgstr ""
 
-#: ../src/theme_editor/theme_page.cpp:235
+#: ../src/theme_editor/theme_page.cpp:241
 msgctxt "Settings|"
 msgid "One value for all styles"
 msgstr ""
 
-#: ../src/theme_editor/theme_page.cpp:146
+#: ../src/theme_editor/theme_page.cpp:141
 msgctxt "Settings|"
 msgid "Click on what you want to change"
 msgstr ""
 
-#: ../src/theme_editor/theme_page.cpp:162
+#: ../src/theme_editor/theme_page.cpp:157
 msgctxt "Settings|"
 msgid "For all languages"
 msgstr ""
 
-#: ../src/theme_editor/theme_page.cpp:166
+#: ../src/theme_editor/theme_page.cpp:161
 msgctxt "Settings|"
 msgid "Edge:"
 msgstr ""
 
-#: ../src/theme_editor/theme_page.cpp:167
+#: ../src/theme_editor/theme_page.cpp:162
 msgctxt "Settings|"
 msgid "Inside:"
 msgstr ""
 
-#: ../src/theme_editor/theme_page.cpp:236
+#: ../src/theme_editor/theme_page.cpp:242
 msgctxt "Settings|"
 msgid ""
 "The values are those of \"One value for all styles\" in the list of parts "
 "above."
 msgstr ""
 
-#: ../src/theme_editor/theme_page.cpp:249
+#: ../src/theme_editor/theme_page.cpp:255
 msgctxt "Settings|"
 msgid "Text color"
 msgstr ""
 
-#: ../src/theme_editor/theme_page.cpp:249
+#: ../src/theme_editor/theme_page.cpp:255
 msgctxt "Settings|"
 msgid "Background color"
 msgstr ""
 
-#: ../src/theme_editor/theme_page.cpp:249
+#: ../src/theme_editor/theme_page.cpp:255
 msgctxt "Settings|"
 msgid "Font"
 msgstr ""
 
-#: ../src/theme_editor/theme_page.cpp:250
+#: ../src/theme_editor/theme_page.cpp:256
 msgctxt "Settings|"
 msgid "Size"
 msgstr ""
@@ -9446,23 +9446,18 @@ msgctxt "ThemeEditor|"
 msgid "Tab color 5 in dark mode"
 msgstr ""
 
-#: ../src/theme_editor/theme_page.cpp:131
-msgctxt "ThemeEditor|"
-msgid "Same as normal text"
-msgstr ""
-
-#: ../src/theme_editor/theme_page.cpp:502
+#: ../src/theme_editor/theme_page.cpp:508
 #, qt-format
 msgctxt "ThemeEditor|"
 msgid "This theme file is damaged: %1"
 msgstr ""
 
-#: ../src/theme_editor/theme_page.cpp:507
+#: ../src/theme_editor/theme_page.cpp:513
 msgctxt "ThemeEditor|"
 msgid "This theme has no style of its own for this part."
 msgstr ""
 
-#: ../src/theme_editor/theme_page.cpp:509
+#: ../src/theme_editor/theme_page.cpp:515
 msgctxt "ThemeEditor|"
 msgid "What is grey is the same for all styles, see \"All languages\"."
 msgstr ""
@@ -11442,22 +11437,22 @@ msgctxt "ThemeEditor|"
 msgid "Search results"
 msgstr ""
 
-#: ../src/documents/text_theme.cpp:266
+#: ../src/documents/text_theme.cpp:267
 msgctxt "Themes|"
 msgid "Chrono Light"
 msgstr ""
 
-#: ../src/documents/text_theme.cpp:268
+#: ../src/documents/text_theme.cpp:269
 msgctxt "Themes|"
 msgid "Chrono Dark"
 msgstr ""
 
-#: ../src/documents/text_theme.cpp:270
+#: ../src/documents/text_theme.cpp:271
 msgctxt "Themes|"
 msgid "Classic Light"
 msgstr ""
 
-#: ../src/documents/text_theme.cpp:272
+#: ../src/documents/text_theme.cpp:273
 msgctxt "Themes|"
 msgid "Classic Dark"
 msgstr ""
@@ -11926,18 +11921,18 @@ msgctxt "chrono_text::ClipboardPanel|"
 msgid "Clear All"
 msgstr ""
 
-#: ../src/settings_pages/colors_page.cpp:315
+#: ../src/settings_pages/colors_page.cpp:316
 #, qt-format
 msgctxt "chrono_text::ColorsPage|"
 msgid "The theme \"%1\" isn't there. The default theme is used instead."
 msgstr ""
 
-#: ../src/settings_pages/colors_page.cpp:387
+#: ../src/settings_pages/colors_page.cpp:388
 msgctxt "chrono_text::ColorsPage|"
 msgid "Theme in light mode"
 msgstr ""
 
-#: ../src/settings_pages/colors_page.cpp:388
+#: ../src/settings_pages/colors_page.cpp:389
 msgctxt "chrono_text::ColorsPage|"
 msgid "Theme in dark mode"
 msgstr ""
@@ -13948,74 +13943,74 @@ msgctxt "chrono_text::ReplaceTextsWindow|"
 msgid "&Cancel"
 msgstr ""
 
-#: ../src/search_results/result_list.cpp:181
-#: ../src/search_results/result_list.cpp:187
+#: ../src/search_results/result_list.cpp:182
+#: ../src/search_results/result_list.cpp:188
 msgctxt "chrono_text::ResultList|"
 msgid "1 hit"
 msgstr ""
 
-#: ../src/search_results/result_list.cpp:181
-#: ../src/search_results/result_list.cpp:187
+#: ../src/search_results/result_list.cpp:182
+#: ../src/search_results/result_list.cpp:188
 #, qt-format
 msgctxt "chrono_text::ResultList|"
 msgid "%1 hits"
 msgstr ""
 
-#: ../src/search_results/result_list.cpp:188
+#: ../src/search_results/result_list.cpp:189
 msgctxt "chrono_text::ResultList|"
 msgid "in 1 file"
 msgstr ""
 
-#: ../src/search_results/result_list.cpp:188
+#: ../src/search_results/result_list.cpp:189
 #, qt-format
 msgctxt "chrono_text::ResultList|"
 msgid "in %1 files"
 msgstr ""
 
-#: ../src/search_results/result_list.cpp:189
+#: ../src/search_results/result_list.cpp:190
 #, qt-format
 msgctxt "chrono_text::ResultList|12 hits / in 3 files / 40"
 msgid "%1 %2 of %3 searched"
 msgstr ""
 
-#: ../src/search_results/result_list.cpp:190
+#: ../src/search_results/result_list.cpp:191
 #, qt-format
 msgctxt "chrono_text::ResultList|12 hits in 3 files of 40 searched / 5"
 msgid "%1, %2 skipped"
 msgstr ""
 
-#: ../src/search_results/result_list.cpp:195
+#: ../src/search_results/result_list.cpp:196
 msgctxt "chrono_text::ResultList|"
 msgid "Normal"
 msgstr ""
 
-#: ../src/search_results/result_list.cpp:195
+#: ../src/search_results/result_list.cpp:196
 msgctxt "chrono_text::ResultList|"
 msgid "Extended"
 msgstr ""
 
-#: ../src/search_results/result_list.cpp:195
+#: ../src/search_results/result_list.cpp:196
 msgctxt "chrono_text::ResultList|"
 msgid "Regular expression"
 msgstr ""
 
-#: ../src/search_results/result_list.cpp:198
+#: ../src/search_results/result_list.cpp:199
 msgctxt "chrono_text::ResultList|"
 msgid "Case"
 msgstr ""
 
-#: ../src/search_results/result_list.cpp:200
+#: ../src/search_results/result_list.cpp:201
 msgctxt "chrono_text::ResultList|"
 msgid "Word"
 msgstr ""
 
-#: ../src/search_results/result_list.cpp:206
+#: ../src/search_results/result_list.cpp:207
 #, qt-format
 msgctxt "chrono_text::ResultList|"
 msgid "Search \"%1\" (%2) [%3]"
 msgstr ""
 
-#: ../src/search_results/result_list.cpp:207
+#: ../src/search_results/result_list.cpp:208
 msgctxt "chrono_text::ResultList|"
 msgid "(stopped)"
 msgstr ""

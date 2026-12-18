@@ -287,7 +287,7 @@ to 4), and the owner's decisions.
     words), its sub-styles (the theme's style 128 the first) and its lexer properties, then the language's styles in
     file order, then the global styles line numbers, brace highlight, bad brace and indent guide. Normal Text
     and a language without styles in the theme keep the Default Style everywhere; MS-DOS Style has one style of its own, with
-    the font Lucida Console at 10 points when the theme gives it no font.
+    the font Lucida Console when the theme gives it no font, and 10 points when it gives no size (the owner, 18 December 2026).
     A part of the text area that the theme doesn't have has the color of normal text: its background for a background, its
     text color for the rest. So it is with the line numbers, the margins of the bookmarks, the changes and the fold signs, the fold signs, the arrows at
     hidden lines, and the signs for spaces, line ends and other characters. It never has a color of the desktop or of the theme before. Three keep a color that can be seen:
@@ -394,7 +394,7 @@ to 4), and the owner's decisions.
       the default in dark mode), "Classic Light" (`classic-light.xml`) and "Classic Dark" (`classic-dark.xml`). A theme whose file is gone or broken gives the default one. Whether selected
       text has a text color of its own is chosen in the Theme Editor; an imported settings file still brings that choice. Restore Defaults of this page leaves it alone.
       Below them a group sets the font of the text area: "Font family" (the fonts on this computer, read anew at every
-      opening), with the tick box "Only monospaced" beside it, "Font size" (the same number field as Size in the Theme Editor, without "Same as normal text"), "Line spacing"
+      opening), with the tick box "Only monospaced" beside it, "Font size" (the same number field as Font size in the Theme Editor), "Line spacing"
       (a plain value 0 to 20, steps of 1, without a unit behind it) and "Allow themes to override these settings"; at first Cascadia Mono, 10, 0 and
       ticked. The list of fonts has one entry for each font: not one for each maker ("[urw]"), each weight or width whose font is there too (Light, Medium,
       SemiBold, Text, Condensed and the like), Cascadia with "NF" or "PL", or each region of the fonts for Chinese, Japanese and Korean (the one of the
@@ -409,7 +409,7 @@ to 4), and the owner's decisions.
       Font family, Font size and Line spacing are each gray, showing the theme's value, where the theme in use sets that value itself at its normal text
       (a font only when the computer has it, because otherwise this font is used), and the others stay free; this follows at once on ticking or
       unticking and on a change of theme (the owner, 18 December 2026). Not
-      ticked, all three are free, every part of every theme uses these three, and the Theme Editor shows Font, Size and Line spacing gray
+      ticked, all three are free, every part of every theme uses these three, and the Theme Editor shows Font family, Font size and Line spacing gray
       with the values in use; bold, italic, underline and the colors stay the theme's, and the theme files are not
       changed. A change shows in every tab at once, and Cancel brings back what was there; the zoom works on top of the size. The four are kept
       with the settings, go with Export and Import, and Restore Defaults brings back the first values. Printing
@@ -453,17 +453,17 @@ to 4), and the owner's decisions.
          Search results come with step 11 of the roadmap. The parts have plain names, never two the same in one language; the name in the theme file is the hint in the dropdown.
       3. Under it the part: text color and background color, font, size (1 to 99),
          bold, italic and underline. Every color of every part has a tick box of its own, apart from all others, and a button that opens the color window, with the code of the color in Noto Sans Mono; only
-         Normal text has no boxes. On: the color chosen. Off: what is there without it (item 18, Colouring), and the color chosen stays in the file and comes back with the box. The button
+         Normal text has no boxes. On: the color chosen. Off: what is there without it (item 18, Colouring), and the color chosen stays in the file while the box is off; switched on again, the box starts from what it showed grey. The button
          shows the code and right of it a circle of 20 px with a thin edge, which follow the UI scaling, so in the whole program. While a color is off the button is grey and
-         shows the color that the part really has now, at once when that changes; switched on without a color of its own, it starts with that one. Where that isn't one color, as for the
+         shows the color that the part really has now, at once when that changes; switched on, it starts with that one, so ticking alone changes nothing on screen (the owner, 18 December 2026). Where that isn't one color, as for the
          letters of selected text, it is empty. What a part can never have is not shown: a part without a font has no font,
          size, bold, italic and underline (the owner, 15 December 2026). Grey is what another setting or a damaged theme switches off. The box of the text color of
-         selected text (off) counts for every theme, and stays when another theme is used. The first choice of font is "Same as normal text", and so is the lowest step of Size. A font that is missing stays in the list with "(not on this computer)"; the text then uses
-         the font of Settings › Text area › Theme, and the theme keeps the name. The list of fonts is that of Settings, with the same tick box "Only monospaced" beside it. Size, also Font size in Settings, is a number field like Line height, of 4 to 72 points, the limits of the
+         selected text (off) counts for every theme, and stays when another theme is used. Font family and Font size, labelled as in Settings, have a tick box in front of the field like the colors, at every part but Normal text. Unticked, the field is grey and shows the value of normal text, the value it gets when ticked; ticked, the part has a value of its own, which ticking starts from what was shown grey. The theme file keeps an unticked value as `fontName=""` / `fontSize=""`, which is "not set" in the reference format; any value read is ticked, also one equal to that of normal text (the owner, 18 December 2026). MS-DOS Style shows its own font, Lucida Console at 10 points, while unticked. A font that is missing stays in the list with "(not on this computer)"; the text then uses
+         the font of Settings › Text area › Theme, and the theme keeps the name, and its box stays ticked. The list of fonts is that of Settings, with the same tick box "Only monospaced" beside it. Font size, in Settings as here, is a plain number field of 4 to 72 points with "points" behind it, the limits of the
          size on the Printing page (the owner, 18 December 2026): up raises the size, and every change, typed or stepped, shows in the text at once. A size of a
          theme or of Settings outside 4 to 72 is used as the nearest limit, and the field shows that size; the theme file stays as it is. Every opening of the Theme Editor and of Settings looks which fonts are on the computer: one that was installed while the
          program runs works at once, in the lists, the sample and the text. "For all languages" stands at the parts that every language shares.
-         Line spacing stands under Size, a plain value 0 to 20 in steps of 1 without a unit behind it, only at Normal text of "All languages": it counts for the whole text in every language, not on
+         Line spacing stands under Font size, a plain value 0 to 20 in steps of 1 without a unit behind it, only at Normal text of "All languages": it counts for the whole text in every language, not on
          paper. It is the number of pixels added to every line at the normal zoom, divided above and below the letters with an odd pixel below, so every step changes the
          line; zooming the text scales them in proportion to the text, rounded to whole pixels (4 at 11 points are 8 at 22 points); the signs in the margins keep the size of the letters. The theme file keeps it as
          `lineSpacing` at the style of normal text; without it, or with a value outside 0 to 20, there is none. A `lineHeight` of before, in a theme or in the settings, is not read (the owner, 18 December 2026).

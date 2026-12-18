@@ -40,9 +40,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// settings_page.cpp 1.0.133
+// settings_page.cpp 1.0.149
 
 // --- Version history ----------------------------------------------------
+// v1.0.149: A tick box without text in front of a field
 // v1.0.133: Uses the Chrono C++ library
 // v0.2.116: A tick box in the row of a field
 // v0.2.98: A field for a folder or an address takes the room in its row
@@ -206,6 +207,18 @@ QCheckBox *SettingsPage::tickBeside(QWidget *field, const char *text, bool isOn)
                 ++after;
             inside->insertSpacing(after, field->fontMetrics().averageCharWidth() * 2);
             inside->insertWidget(after + 1, box);
+            break;
+        }
+    }
+    return box;
+}
+
+QCheckBox *SettingsPage::tickBefore(QWidget *field)
+{
+    auto *box = new QCheckBox;
+    for (QBoxLayout *inside : findChildren<QBoxLayout *>()) {
+        if (const int place = inside->indexOf(field); place >= 0) {
+            inside->insertWidget(place, box);
             break;
         }
     }

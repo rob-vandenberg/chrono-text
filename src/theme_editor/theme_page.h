@@ -23,9 +23,10 @@
 class QTimer;
 
 // --- Version ------------------------------------------------------------
-// theme_page.h 1.0.148
+// theme_page.h 1.0.149
 
 // --- Version history ----------------------------------------------------
+// v1.0.149: Tick boxes for the font family and the font size
 // v1.0.148: Line spacing in place of Line height
 // v1.0.147: Size is a number field; its lowest step is "Same as normal text"
 // v0.2.116: The list of fonts is a FontFamilyList, with Only monospaced
@@ -76,6 +77,9 @@ public:
     QComboBox *fontList() const { return m_font; }
     QCheckBox *onlyMonospacedBox() const { return m_onlyMonospaced; }
     QSpinBox *sizeBox() const { return m_size; }
+    // Whether the part has a font family and a font size of its own; normal text has none of these boxes.
+    QCheckBox *ownFontBox() const { return m_ownFont; }
+    QCheckBox *ownSizeBox() const { return m_ownSize; }
     // Of normal text on the page of all languages alone.
     QSpinBox *lineSpacingBox() const { return m_lineSpacing; }
     QCheckBox *boldBox() const { return m_bold; }
@@ -133,6 +137,8 @@ private:
     FontFamilyList *m_fonts;
     QCheckBox *m_onlyMonospaced;
     QSpinBox *m_size;
+    QCheckBox *m_ownFont;
+    QCheckBox *m_ownSize;
     QSpinBox *m_lineSpacing;
     QCheckBox *m_bold;
     QCheckBox *m_italic;

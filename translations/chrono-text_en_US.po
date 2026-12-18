@@ -9448,11 +9448,6 @@ msgctxt "ThemeEditor|"
 msgid "Tab color 5 in dark mode"
 msgstr ""
 
-#: ../src/theme_editor/theme_page.cpp:132
-msgctxt "ThemeEditor|"
-msgid "Same as normal text"
-msgstr ""
-
 #: ../src/theme_editor/theme_page.cpp:502
 #, qt-format
 msgctxt "ThemeEditor|"

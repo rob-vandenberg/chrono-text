@@ -18,14 +18,17 @@
 #include "theme_editor_fixture.h"
 
 #include "documents/part_colors.h"
+#include "documents/text_font.h"
 #include "printing/print_settings.h"
 
+#include <QLabel>
 #include <QSpinBox>
 
 // --- Version ------------------------------------------------------------
-// test_theme_editor.cpp 1.0.147
+// test_theme_editor.cpp 1.0.149
 
 // --- Version history ----------------------------------------------------
+// v1.0.149: Font family and Font size have tick boxes; a ticked color starts from its grey color
 // v1.0.147: Size is a number field: at once, its lowest step is "Same as normal text"
 // v1.0.142: A margin that is off has the margin of the program's own theme
 // v0.2.123: The new default themes, Chrono Light and Chrono Dark
@@ -76,7 +79,7 @@ private slots:
     void aColorThatIsOffShowsWhatIsThere();
     void theMarginOfTheSignsToFoldHasOneColor();
     void theColorWindow();
-    void theSizeCountsAtOnceAndItsLowestStepIsSameAsNormalText();
+    void theFontAndSizeHaveTickBoxesThatChangeNothingOnScreen();
     void aFontThatIsMissing();
     void theTabsShowTheEditedTheme();
     void anotherThemeToEdit();
@@ -384,9 +387,12 @@ void TestThemeEditor::offTakesTheColorOfNormalText()
     page()->textColor()->box()->click();
     QCOMPARE(styled(SCI_STYLEGETFORE, cppWord), styled(SCI_STYLEGETFORE, STYLE_DEFAULT));
     QVERIFY(!page()->textColor()->button()->isEnabled());
+    // On again, it starts from the color it showed grey: the tick alone changes nothing on screen.
+    const QColor grey = *page()->textColor()->button()->shown();
     page()->textColor()->box()->click();
-    QVERIFY(styled(SCI_STYLEGETFORE, cppWord) != styled(SCI_STYLEGETFORE, STYLE_DEFAULT));
-    QVERIFY(!window()->hasChanges());
+    QCOMPARE(styled(SCI_STYLEGETFORE, cppWord), styled(SCI_STYLEGETFORE, STYLE_DEFAULT));
+    QCOMPARE(*page()->textColor()->button()->shown(), grey);
+    QVERIFY(page()->textColor()->button()->isEnabled());
     choose("Normal text");
     QVERIFY(page()->textColor()->box()->isHidden());  // always on
     QVERIFY(page()->textColor()->button()->isEnabled());
@@ -500,10 +506,12 @@ void TestThemeEditor::theMarginOfTheSignsToFoldHasOneColor()
     window()->showLanguage({});
     choose("Margin of the signs to fold");
     QVERIFY(!page()->backgroundColor()->isOn());
+    // On again, it starts from the color it showed grey, for both.
     page()->backgroundColor()->box()->click();
+    QCOMPARE(*page()->backgroundColor()->button()->shown(), QColor(Qt::white));
     style = saved();
     QCOMPARE(*style.foreground, QColor(Qt::white));
-    QCOMPARE(*style.background, QColor(0xE9, 0xE9, 0xE9));
+    QCOMPARE(*style.background, QColor(Qt::white));
     // Another color is for both.
     choose(page()->backgroundColor(), Qt::red);
     style = saved();
@@ -526,39 +534,63 @@ void TestThemeEditor::theColorWindow()
     QVERIFY(!window()->hasChanges());
 }
 
-void TestThemeEditor::theSizeCountsAtOnceAndItsLowestStepIsSameAsNormalText()
+void TestThemeEditor::theFontAndSizeHaveTickBoxesThatChangeNothingOnScreen()
 {
+    const QByteArray original = read(":/data/themes/chrono-light.xml");
+    write(folder() + "themes/Mine.xml", original);
+    reopen();
+    edit("Mine.xml");
+    // The theme decides the font, as the theme designer sees it.
+    TextFont decided = m_window->textStyler()->textFont();
+    decided.themesDecide = true;
+    m_window->textStyler()->setTextFont(decided);
+    // The labels are those of Settings.
+    QCOMPARE(page()->fontList()->parentWidget()->findChild<QLabel *>()->text(), QString("Font family:"));
+    QCOMPARE(page()->sizeBox()->parentWidget()->findChild<QLabel *>()->text(), QString("Font size:"));
+    // Normal text has no tick boxes: its font and size are always its own.
+    window()->showLanguage({});
+    choose("Normal text");
+    QVERIFY(page()->ownFontBox()->isHidden() && page()->ownSizeBox()->isHidden());
+    QVERIFY(page()->fontList()->isEnabled() && page()->sizeBox()->isEnabled());
+    // Unticked, a part shows grey what normal text has, the value it gets when ticked.
+    window()->showLanguage("cpp");
     choose(keywords);
     QSpinBox *size = page()->sizeBox();
-    QCOMPARE(size->text(), QString("Same as normal text"));
+    QVERIFY(!page()->ownFontBox()->isHidden() && !page()->ownFontBox()->isChecked() && !page()->ownSizeBox()->isChecked());
+    QVERIFY(!page()->fontList()->isEnabled() && !size->isEnabled());
+    QVERIFY(page()->fontList()->currentText().startsWith("Courier New"));
+    QCOMPARE(size->value(), 10);
+    QCOMPARE(size->minimum(), PrintSettings::leastSize);
     QCOMPARE(size->maximum(), PrintSettings::mostSize);
-    // Up from "Same as normal text" is the smallest size, at once.
-    QTest::keyClick(size, Qt::Key_Up);
-    QCOMPARE(size->value(), PrintSettings::leastSize);
-    QCOMPARE(styled(SCI_STYLEGETSIZE, cppWord), PrintSettings::leastSize);
-    // A typed size counts at once, and stays when another part is chosen.
-    size->selectAll();
-    QTest::keyClicks(size, "36");  // its 3 is the step "Same as normal text" for a moment
-    QCOMPARE(size->value(), 36);
-    QCOMPARE(styled(SCI_STYLEGETSIZE, cppWord), 36);
-    size->selectAll();
-    QTest::keyClicks(size, "21");
-    QCOMPARE(styled(SCI_STYLEGETSIZE, cppWord), 21);
-    choose("Numbers");
-    QCOMPARE(styled(SCI_STYLEGETSIZE, cppWord), 21);
-    QCOMPARE(size->text(), QString("Same as normal text"));
-    // Down to the lowest step: no size of its own, that of normal text again.
+    QVERIFY(size->specialValueText().isEmpty());
+    QCOMPARE(page()->fontList()->findText("Same as normal text"), -1);
+    // Ticking alone changes nothing on screen.
+    const int shownSize = styled(SCI_STYLEGETSIZE, cppWord);
+    page()->ownFontBox()->click();
+    page()->ownSizeBox()->click();
+    QVERIFY(page()->fontList()->isEnabled() && size->isEnabled());
+    QVERIFY(page()->fontList()->currentText().startsWith("Courier New"));
+    QCOMPARE(size->value(), 10);
+    QCOMPARE(styled(SCI_STYLEGETSIZE, cppWord), shownSize);
+    // Ticked writes the value, even one equal to that of normal text, and reading it back it stays ticked.
+    window()->applyButton()->click();
+    QVERIFY(read(folder() + "themes/Mine.xml").contains("styleID=\"5\" fgColor=\"0000FF\" bgColor=\"FFFFFF\" fontName=\"Courier New\" fontStyle=\"0\" fontSize=\"10\""));
+    reopen();
+    edit("Mine.xml");
+    window()->showLanguage("cpp");
     choose(keywords);
-    QCOMPARE(size->value(), 21);
-    size->setValue(PrintSettings::leastSize);
-    QTest::keyClick(size, Qt::Key_Down);
-    QCOMPARE(size->text(), QString("Same as normal text"));
+    QVERIFY(page()->ownFontBox()->isChecked() && page()->ownSizeBox()->isChecked());
+    // A size of its own counts at once.
+    size = page()->sizeBox();  // that of the window opened again
+    size->selectAll();
+    QTest::keyClicks(size, "36");
+    QCOMPARE(styled(SCI_STYLEGETSIZE, cppWord), 36);
+    // Unticked writes the empty value: the theme is again exactly as it came.
+    page()->ownFontBox()->click();
+    page()->ownSizeBox()->click();
     QCOMPARE(styled(SCI_STYLEGETSIZE, cppWord), styled(SCI_STYLEGETSIZE, STYLE_DEFAULT));
-    QVERIFY(!window()->hasChanges());
-    // Normal text has no such step.
-    window()->showLanguage({});
-    QVERIFY(page()->sizeBox()->specialValueText().isEmpty());
-    QCOMPARE(page()->sizeBox()->minimum(), PrintSettings::leastSize);
+    window()->applyButton()->click();
+    QCOMPARE(read(folder() + "themes/Mine.xml"), original);
 }
 
 void TestThemeEditor::aFontThatIsMissing()

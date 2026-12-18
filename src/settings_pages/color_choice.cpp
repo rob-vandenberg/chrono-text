@@ -26,9 +26,10 @@
 #include <QSignalBlocker>
 
 // --- Version ------------------------------------------------------------
-// color_choice.cpp 1.0.133
+// color_choice.cpp 1.0.149
 
 // --- Version history ----------------------------------------------------
+// v1.0.149: Switched on, a color starts from the color it showed grey
 // v1.0.133: Uses the Chrono C++ library
 // v0.2.101: A color that is off shows what is there without it; the button has a circle
 // v0.2.99: A color that is in use while it is off isn't grey
@@ -54,7 +55,10 @@ ColorChoice::ColorChoice(QWidget *parent)
     row->addWidget(m_box);
     row->addWidget(m_button);
     connect(m_button, &QPushButton::clicked, this, &ColorChoice::choose);
-    connect(m_box, &QCheckBox::toggled, this, [this] {
+    connect(m_box, &QCheckBox::toggled, this, [this](bool isOn) {
+        // Switched on, it starts from the color it showed grey, so the tick alone changes nothing on screen.
+        if (isOn && m_without)
+            m_color = m_without;
         showColor();
         emit changed();
     });
