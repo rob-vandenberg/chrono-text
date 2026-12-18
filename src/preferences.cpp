@@ -64,9 +64,10 @@
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// preferences.cpp 0.2.117
+// preferences.cpp 0.3.131
 
 // --- Version history ----------------------------------------------------
+// v0.3.131: The Settings window starts at 760 x 600 and goes no smaller
 // v0.2.117: Localization stands between Search and Languages
 // v0.2.114: The windows with lists of fonts look for new ones when they open
 // v0.2.109: Edit Macros is a window like the others
@@ -123,6 +124,7 @@ SearchOptions choicesOf(SearchOptions options)
 }
 
 constexpr QSize firstSize(840, 600);  // of the windows with sections
+constexpr QSize settingsSize(760, 600);  // the first and the smallest of the Settings window
 
 // Opens the window, or brings the open one to the front.
 void bringForward(QWidget *window)
@@ -352,7 +354,7 @@ CShortcutsWindow *Preferences::shortcutsWindow() const
 
 std::pair<CSettingsWindow *, std::vector<const CSettingsPart *>> Preferences::makeWindow()
 {
-    auto *window = new CSettingsWindow(QStringLiteral("Chrono Text"), &m_settings, firstSize, &m_mainWindow);
+    auto *window = new CSettingsWindow(QStringLiteral("Chrono Text"), &m_settings, settingsSize, settingsSize, &m_mainWindow);
     const std::vector<const CSettingsPart *> themeParts = addParts(*window);
     auto *general = new CGeneralSection(*this);
     window->addSection(general);

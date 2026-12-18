@@ -33,9 +33,10 @@ class QFileDialog;
 class QPushButton;
 
 // --- Version ------------------------------------------------------------
-// c_settings_window.h 0.2.109
+// c_settings_window.h 0.3.131
 
 // --- Version history ----------------------------------------------------
+// v0.3.131: The Settings window can have a smallest height of its own
 // v0.2.109: Restore Defaults for all pages at once
 // v0.2.105: Import opens the window for a file at once; a program can add something to that window
 // v0.2.104: Import can have a menu, with ready-made settings
@@ -69,7 +70,8 @@ class CSettingsWindow : public CSectionsWindow
 public:
     // `programName` goes into the title, "<program> - Settings"; `settings` keeps the window's size and place.
     // Its keys (CSectionsWindow::setKeys) are those of CSectionKeys::Keys until the program hands in others.
-    CSettingsWindow(const QString &programName, QSettings *settings, QSize firstSize, QWidget *parent = nullptr);
+    // `smallestSize` is the smallest content at 100%; its width is never under 760.
+    CSettingsWindow(const QString &programName, QSettings *settings, QSize firstSize, QSize smallestSize, QWidget *parent = nullptr);
 
     int addSection(CSettingsSection *section, int parentSection = -1);
     // The section that shows now; null while a search finds nothing.
@@ -143,10 +145,12 @@ protected:
     void closeEvent(QCloseEvent *event) override;
     void keyPressEvent(QKeyEvent *event) override;
     void changeEvent(QEvent *event) override;
-    // 760 px wide, and as high as the first section, General, needs without a scroll bar.
+    // The smallest size, never lower than the first section, General, needs without a scroll bar.
     QSize smallestContent() const override;
 
 private:
+    CSettingsWindow(const QString &programName, QSettings *settings, const QString &placeKey, QSize firstSize, QSize smallestSize, Files files,
+                    QWidget *parent);
     void showApply();
     void showRestoreDefaults();
     CSettingsSection *restorer() const;

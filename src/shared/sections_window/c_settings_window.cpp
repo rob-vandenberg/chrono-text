@@ -38,9 +38,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// c_settings_window.cpp 0.2.109
+// c_settings_window.cpp 0.3.131
 
 // --- Version history ----------------------------------------------------
+// v0.3.131: The Settings window can have a smallest height of its own
 // v0.2.109: Restore Defaults for all pages at once
 // v0.2.105: Import opens the window for a file at once; a program can add something to that window
 // v0.2.104: Import can have a menu, with ready-made settings
@@ -73,13 +74,19 @@ QString withAllFiles(const QString &filter)
 
 } // namespace
 
-CSettingsWindow::CSettingsWindow(const QString &programName, QSettings *settings, QSize firstSize, QWidget *parent)
-    : CSettingsWindow(programName, settings, QStringLiteral("settings-window/place"), firstSize, Files::ImportAndExport, parent)
+CSettingsWindow::CSettingsWindow(const QString &programName, QSettings *settings, QSize firstSize, QSize smallestSize, QWidget *parent)
+    : CSettingsWindow(programName, settings, QStringLiteral("settings-window/place"), firstSize, smallestSize, Files::ImportAndExport, parent)
 {
 }
 
 CSettingsWindow::CSettingsWindow(const QString &programName, QSettings *settings, const QString &placeKey, QSize firstSize, Files files, QWidget *parent)
-    : CSectionsWindow(settings, placeKey, firstSize, QSize(smallestContentWidth, 0), parent)
+    : CSettingsWindow(programName, settings, placeKey, firstSize, QSize(smallestContentWidth, 0), files, parent)
+{
+}
+
+CSettingsWindow::CSettingsWindow(const QString &programName, QSettings *settings, const QString &placeKey, QSize firstSize, QSize smallestSize,
+                                 Files files, QWidget *parent)
+    : CSectionsWindow(settings, placeKey, firstSize, smallestSize.expandedTo(QSize(smallestContentWidth, 0)), parent)
     , m_programName(programName)
     , m_settings(settings)
     , m_import(new QPushButton)

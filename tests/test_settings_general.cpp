@@ -303,7 +303,7 @@ void TestSettingsGeneral::pageUpAndPageDownChangeTheSectionFromEveryField()
     m_preferences->open();
     CSettingsWindow *window = m_preferences->window();
     // The fields of a group that follows the system are grey, and a grey field has no keyboard.
-    for (QCheckBox *follow : window->page(23)->findChildren<QCheckBox *>()) {
+    for (QCheckBox *follow : window->page(24)->findChildren<QCheckBox *>()) {
         if (follow->isChecked())
             follow->click();
     }
@@ -317,7 +317,7 @@ void TestSettingsGeneral::pageUpAndPageDownChangeTheSectionFromEveryField()
             QTest::keyClick(field, isFirst ? Qt::Key_PageDown : Qt::Key_PageUp);
             const bool keepsKeys = qobject_cast<QComboBox *>(field) != nullptr || qobject_cast<QAbstractSpinBox *>(field) != nullptr;
             // Moving passes over the row of a section that has sub-sections: Appearance, Editing, Window and Files.
-            const int above = section - 1 == 1 || section - 1 == 7 || section - 1 == 11 || section - 1 == 14 ? section - 2 : section - 1;
+            const int above = section - 1 == 1 || section - 1 == 7 || section - 1 == 11 || section - 1 == 15 ? section - 2 : section - 1;
             const int expected = keepsKeys ? section : isFirst ? 2 : above;
             QVERIFY2(window->currentSection() == expected, qPrintable(QString("%1 in section %2").arg(field->metaObject()->className()).arg(section)));
             if (!keepsKeys)
@@ -394,11 +394,11 @@ void TestSettingsGeneral::preferencesOpensOneSettingsWindow()
     const QWidget *page = window->page(0);
     for (const int percent : {50, 100}) {
         general()->scaleSlider()->setValue(percent / 5);
-        // Made as small as it goes, until it has taken the new scale: the page then fits its place exactly.
+        // Made as small as it goes, until it has taken the new scale: 760 x 600, and the page fills its place without a scroll bar.
         const auto fits = [window, page, percent] {
             window->resize(window->minimumSize());
-            return std::abs(window->minimumWidth() - 760 * percent / 100) <= 1 && page->height() == page->parentWidget()->height()
-                   && std::abs(page->height() - page->sizeHint().height()) <= 2;
+            return std::abs(window->minimumWidth() - 760 * percent / 100) <= 1 && std::abs(window->minimumHeight() - 600 * percent / 100) <= 1
+                   && page->height() == page->parentWidget()->height() && page->height() >= page->sizeHint().height() - 2;
         };
         QTRY_VERIFY(fits());
     }
@@ -445,7 +445,7 @@ void TestSettingsGeneral::theStatusBarFollowsLocalization()
     QCOMPARE(size(), QString("length: %1    lines: 1").arg(computers));
     m_preferences->open();
     CSettingsWindow *window = m_preferences->window();
-    auto *localization = qobject_cast<CLocalizationSection *>(window->section(23));
+    auto *localization = qobject_cast<CLocalizationSection *>(window->section(24));
     localization->followSystem(CLocalization::Group::Numbers)->click();
     const auto choose = [localization](const QString &separator) {
         localization->thousandsSeparator()->setText(separator);
@@ -473,7 +473,7 @@ void TestSettingsGeneral::theStatusBarFollowsLocalization()
     m_mainWindow->textArea()->send(SCI_ADDTEXT, static_cast<Scintilla::uptr_t>(text.size()), reinterpret_cast<Scintilla::sptr_t>(text.constData()));
     QCOMPARE(size(), QString("length: 12_345    lines: 1"));
     m_preferences->open();
-    m_preferences->window()->section(23)->restoreDefaults();
+    m_preferences->window()->section(24)->restoreDefaults();
     QCOMPARE(m_mainWindow->documentStatusBar()->fieldTexts()[1], QString("length: %1    lines: 1").arg(computers));
 }
 

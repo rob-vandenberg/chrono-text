@@ -213,7 +213,7 @@ void TestSettingsPages::everyPageFitsInTheWindow()
         window = m_preferences->themeEditor();
     }
     QTRY_VERIFY(window->isVisible());
-    const int firstWidth = which == Which::ThemeEditor ? 900 : 840;  // at 100%
+    const int firstWidth = which == Which::ThemeEditor ? 900 : which == Which::Preferences ? 760 : 840;  // at 100%
     constexpr int frame = 10;
     if (longerWords == 0)
         QVERIFY2(qAbs(window->width() - firstWidth * scale / 100) <= frame, qPrintable(QString::number(window->width())));
@@ -259,7 +259,9 @@ void TestSettingsPages::everyPageFitsInTheWindow()
             }
         }
     }
-    QVERIFY2(tooWide.isEmpty(), qPrintable(QStringLiteral("window %1; ").arg(window->width()) + tooWide.join(", ")));
+    // The Settings window starts at 760: with a wider font and longer words, a page may scroll sideways there (the owner, Q115).
+    const bool mayScrollSideways = which == Which::Preferences && widerFont != 100 && longerWords > 0;
+    QVERIFY2(mayScrollSideways || tooWide.isEmpty(), qPrintable(QStringLiteral("window %1; ").arg(window->width()) + tooWide.join(", ")));
     if (which == Which::Preferences && widerFont == 100 && longerWords == 0)
         QVERIFY(hasSeenIndentation);
 }

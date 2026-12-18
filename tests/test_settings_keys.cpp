@@ -304,7 +304,7 @@ void TestSettingsKeys::theSubSectionsStandInTheirOrder()
 void TestSettingsKeys::aProgramWithoutADivisionHasOneList()
 {
     OneList program;
-    CSettingsWindow window("Test", nullptr, QSize(800, 400));
+    CSettingsWindow window("Test", nullptr, QSize(800, 400), QSize(760, 0));
     CKeyboardShortcutsSection::addTo(window, program);
     QCOMPARE(window.sectionCount(), 1);
     QCOMPARE(window.section(0)->title(), QString("Keyboard shortcuts"));

@@ -161,7 +161,7 @@ void TestSettingsWindow::init()
     m_settings = std::make_unique<QSettings>(m_folder->filePath("settings.conf"), QSettings::IniFormat);
     m_general = false;
     m_other = false;
-    m_window = std::make_unique<CSettingsWindow>("Program", m_settings.get(), QSize(800, 500));
+    m_window = std::make_unique<CSettingsWindow>("Program", m_settings.get(), QSize(800, 500), QSize(760, 0));
     m_generalPage = new TickSection("General", m_general);
     m_otherPage = new TickSection("Other", m_other);
     m_window->addSection(m_generalPage);
@@ -406,7 +406,7 @@ void TestSettingsWindow::theSizeIsRemembered()
     m_window->resize(780, 640);  // fits the offscreen screen, which bounds a remembered size
     const QSize shown = m_window->size();
     m_window->close();
-    m_window = std::make_unique<CSettingsWindow>("Program", m_settings.get(), QSize(800, 500));
+    m_window = std::make_unique<CSettingsWindow>("Program", m_settings.get(), QSize(800, 500), QSize(760, 0));
     bool unused = false;
     m_window->addSection(new TickSection("General", unused));
     m_window->show();
