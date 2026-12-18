@@ -34,9 +34,10 @@
 #include <QVBoxLayout>
 
 // --- Version ------------------------------------------------------------
-// toolbar_and_menus_page.cpp 1.0.133
+// toolbar_and_menus_page.cpp 1.0.144
 
 // --- Version history ----------------------------------------------------
+// v1.0.144: The grey button of the own color shows the color that is chosen
 // v1.0.133: Uses the Chrono C++ library
 // v0.3.128: The system tray went to Multi-instance, the sounds to Search
 // v0.2.125: The system tray and the sounds work
@@ -151,7 +152,10 @@ void ToolbarAndMenusPage::takeToolbar()
     setUsable(m_iconStyles, look.isShown);
     setUsable(m_colorings, takesColor);
     setUsable(m_color, takesColor);
-    m_ownColor->setEnabled(look.color == IconColor::Own);
+    // With a named color the button is grey and shows that one; the own color stays for when it is chosen again.
+    const bool isOwn = look.color == IconColor::Own;
+    m_ownColor->setEnabled(isOwn);
+    m_ownColor->button()->show(isOwn ? m_ownColor->color() : m_toolbar.chosenColor());
 }
 
 ToolbarAndMenusPage::Values ToolbarAndMenusPage::inUse() const

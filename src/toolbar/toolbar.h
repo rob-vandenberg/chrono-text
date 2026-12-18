@@ -29,9 +29,10 @@
 class QToolButton;
 
 // --- Version ------------------------------------------------------------
-// toolbar.h 0.2.87
+// toolbar.h 1.0.144
 
 // --- Version history ----------------------------------------------------
+// v1.0.144: chosenColor: the color of the icons
 // v0.2.87: Initial release
 
 namespace chrono_text {
@@ -49,6 +50,8 @@ public:
 
     const ToolbarLook &look() const { return m_look; }
     void setLook(const ToolbarLook &look);
+    // The color the icons have now: the named one, the desktop's accent color, the own color, or with Default the color of the text.
+    QColor chosenColor() const;
     void keepLook();
     // Off: it doesn't show, whatever the setting says.
     void setAllowed(bool isAllowed);

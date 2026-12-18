@@ -1,10 +1,11 @@
 cmake_minimum_required(VERSION 3.16)
-project(chrono-text VERSION 1.0.143 LANGUAGES CXX)
+project(chrono-text VERSION 1.0.144 LANGUAGES CXX)
 
 # --- Version ------------------------------------------------------------
 # CMakeLists.txt 1.0.142
 
 # --- Version history ----------------------------------------------------
+# v1.0.144: The grey button of the own toolbar color shows the color that is chosen
 # v1.0.143: Export takes the themes for light and dark mode; a factory reset keeps the own themes; the library 2.0.3
 # v1.0.142: A margin without its background has that of the margin in Chrono Dark or Chrono Light
 # v1.0.141: Chrono Dark: the four margins are 1E1E1E

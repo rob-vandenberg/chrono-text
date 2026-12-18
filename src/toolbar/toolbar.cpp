@@ -32,9 +32,10 @@
 #include <QMenu>
 
 // --- Version ------------------------------------------------------------
-// toolbar.cpp 1.0.133
+// toolbar.cpp 1.0.144
 
 // --- Version history ----------------------------------------------------
+// v1.0.144: chosenColor: the color of the icons, also for the Settings window
 // v1.0.133: Uses the Chrono C++ library
 // v0.2.107: Run a Macro Multiple Times
 // v0.2.106: The buttons of the macros
@@ -177,19 +178,24 @@ void Toolbar::showLook()
     showIcons();
 }
 
-void Toolbar::showIcons()
+QColor Toolbar::chosenColor() const
 {
     const QPalette palette = QApplication::palette();
-    const QColor text = palette.color(QPalette::WindowText);
     constexpr int middle = 128;
     const bool isDark = palette.color(QPalette::Window).lightness() < middle;
-    QColor chosen = text;
     if (m_look.color == IconColor::Own)
-        chosen = m_look.ownColor;
-    else if (m_look.color == IconColor::Accent)
-        chosen = m_accent->color().isValid() ? m_accent->color() : palette.color(QPalette::Highlight);
-    else if (m_look.color != IconColor::Default)
-        chosen = iconColor(m_look.color, isDark);
+        return m_look.ownColor;
+    if (m_look.color == IconColor::Accent)
+        return m_accent != nullptr && m_accent->color().isValid() ? m_accent->color() : palette.color(QPalette::Highlight);
+    if (m_look.color != IconColor::Default)
+        return iconColor(m_look.color, isDark);
+    return palette.color(QPalette::WindowText);
+}
+
+void Toolbar::showIcons()
+{
+    const QColor text = QApplication::palette().color(QPalette::WindowText);
+    const QColor chosen = chosenColor();
     for (ToolbarButton *button : m_row->buttons())
         button->setIcon(toolbarDrawing(button->drawing(), m_look.style, {.body = m_look.isPartial ? text : chosen, .part = chosen}));
     m_row->moreButton()->setIcon(toolbarIcon(QStringLiteral("toolbar-more")));

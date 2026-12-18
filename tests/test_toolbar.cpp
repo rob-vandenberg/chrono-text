@@ -27,6 +27,7 @@
 #include "chrono/look/program_scale.h"
 #include "chrono_library.h"
 #include "chrono/look/theme.h"
+#include "settings_pages/color_button.h"
 #include "settings_pages/color_choice.h"
 #include "settings_pages/toolbar_and_menus_page.h"
 #include "toolbar/toolbar.h"
@@ -56,9 +57,10 @@
 #include <set>
 
 // --- Version ------------------------------------------------------------
-// test_toolbar.cpp 1.0.133
+// test_toolbar.cpp 1.0.144
 
 // --- Version history ----------------------------------------------------
+// v1.0.144: The grey button of the own color shows the chosen color, not faded
 // v1.0.133: Uses the Chrono C++ library
 // v0.2.106: The buttons of the macros
 // v0.2.91: Print works
@@ -323,8 +325,18 @@ void TestToolbar::itsSettings()
     QCOMPARE(page->colorings()->checkedButton()->text(), QString("Complete"));
     page->iconStyles()->button(1)->setChecked(true);
     QVERIFY(page->colorList()->isEnabled() && !page->ownColor()->isEnabled());
+    // A named color: the grey button shows it, its code and its circle at full strength; the own color stays.
+    const std::optional<QColor> own = page->ownColor()->color();
+    page->colorList()->setCurrentIndex(static_cast<int>(IconColor::Olive));
+    const QColor olive = bar()->chosenColor();
+    QCOMPARE(page->ownColor()->button()->shown(), std::optional<QColor>(olive));
+    QCOMPARE(page->ownColor()->button()->text(), olive.name().toUpper());
+    QVERIFY(!page->ownColor()->button()->isEnabled());
+    QVERIFY(colorsOf(page->ownColor()->button()->grab().toImage()).contains(plain(olive)));
     page->colorList()->setCurrentIndex(static_cast<int>(IconColor::Own));
     QVERIFY(page->ownColor()->isEnabled());
+    QCOMPARE(page->ownColor()->color(), own);
+    QCOMPARE(page->ownColor()->button()->shown(), own);
     page->iconSizes()->button(1)->setChecked(true);
     page->colorings()->button(1)->setChecked(true);
     const ToolbarLook look = bar()->look();
