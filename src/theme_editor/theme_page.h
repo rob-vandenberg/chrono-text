@@ -23,9 +23,10 @@
 class QTimer;
 
 // --- Version ------------------------------------------------------------
-// theme_page.h 0.2.116
+// theme_page.h 1.0.147
 
 // --- Version history ----------------------------------------------------
+// v1.0.147: Size is a number field; its lowest step is "Same as normal text"
 // v0.2.116: The list of fonts is a FontFamilyList, with Only monospaced
 // v0.2.115: The list of sizes is a FontSizeList; Font, Size and Line height are grey while Settings decides
 // v0.2.114: The height of the lines; the keys walk through the list of sizes
@@ -42,7 +43,6 @@ class QTimer;
 namespace chrono_text {
 
 class FontFamilyList;
-class FontSizeList;
 class ThemeSample;
 
 // A page of the Theme Editor, for one language or for all of them: a sample on which the user clicks what to change, a dropdown of every
@@ -74,7 +74,7 @@ public:
     ColorChoice *insideColor() const { return m_inside; }
     QComboBox *fontList() const { return m_font; }
     QCheckBox *onlyMonospacedBox() const { return m_onlyMonospaced; }
-    QComboBox *sizeList() const { return m_size; }
+    QSpinBox *sizeBox() const { return m_size; }
     // Of normal text on the page of all languages alone.
     QSpinBox *lineHeightBox() const { return m_lineHeight; }
     QCheckBox *boldBox() const { return m_bold; }
@@ -111,7 +111,7 @@ private:
     void showNotes(bool hasStyle, bool isSameForAll);
     void showAll();
     void change(const std::function<void(ThemeStyle &)> &one);
-    void takeSize(std::optional<int> size);
+    void takeSize(int size);
     void takeBits(int bit, bool isOn);
     void takeAll();
 
@@ -131,9 +131,8 @@ private:
     QComboBox *m_font;
     FontFamilyList *m_fonts;
     QCheckBox *m_onlyMonospaced;
-    QComboBox *m_size;
+    QSpinBox *m_size;
     QSpinBox *m_lineHeight;
-    FontSizeList *m_sizes;
     QCheckBox *m_bold;
     QCheckBox *m_italic;
     QCheckBox *m_underline;

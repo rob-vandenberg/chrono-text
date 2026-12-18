@@ -19,13 +19,17 @@
 
 #include "documents/line_height.h"
 #include "documents/text_styler.h"
+#include "printing/print_settings.h"
 
 #include <QSettings>
 
+#include <algorithm>
+
 // --- Version ------------------------------------------------------------
-// text_font.cpp 0.2.116
+// text_font.cpp 1.0.147
 
 // --- Version history ----------------------------------------------------
+// v1.0.147: A kept size is limited to 4 to 72 points, those of the Font size field
 // v0.2.116: Cascadia Mono at first; a font of the theme that is missing becomes that of Settings; whether the lists show only monospaced fonts
 // v0.2.115: Initial release
 
@@ -38,8 +42,6 @@ const QString sizeKey = QStringLiteral("editor/font-size");
 const QString lineHeightKey = QStringLiteral("editor/line-height");
 const QString themesDecideKey = QStringLiteral("editor/themes-choose-font");
 const QString onlyMonospacedKey = QStringLiteral("editor/only-monospaced-fonts");
-constexpr int smallestSize = 1;
-constexpr int largestSize = 99;
 const QString defaultName = QStringLiteral("Default Style");
 
 } // namespace
@@ -54,8 +56,9 @@ TextFont kept(const QSettings *settings)
     if (const QString family = settings->value(familyKey).toString().trimmed(); !family.isEmpty())
         font.family = family;
     bool isNumber = false;
-    if (const int size = settings->value(sizeKey).toInt(&isNumber); isNumber && size >= smallestSize && size <= largestSize)
-        font.size = size;
+    // A size of before, outside the limits of the field, becomes the nearest one: the field always shows the size in use.
+    if (const int size = settings->value(sizeKey).toInt(&isNumber); isNumber && size > 0)
+        font.size = std::clamp(size, PrintSettings::leastSize, PrintSettings::mostSize);
     if (const int percent = settings->value(lineHeightKey).toInt(&isNumber); isNumber && percent >= line_height::least && percent <= line_height::most)
         font.lineHeight = percent;
     font.themesDecide = settings->value(themesDecideKey, font.themesDecide).toBool();

@@ -30,9 +30,10 @@ class QComboBox;
 class QSettings;
 
 // --- Version ------------------------------------------------------------
-// colors_page.h 1.0.133
+// colors_page.h 1.0.147
 
 // --- Version history ----------------------------------------------------
+// v1.0.147: Font size is a number field
 // v1.0.133: Uses the Chrono C++ library
 // v0.2.122: Text area scaling has the slider of User-interface scaling
 // v0.2.121: The group Text area scaling, under the font group
@@ -53,7 +54,6 @@ class QSpinBox;
 namespace chrono_text {
 
 class FontFamilyList;
-class FontSizeList;
 
 // The themes the settings keep for light and dark mode; the defaults when there are none.
 ModeThemes keptModeThemes(const QSettings *settings);
@@ -82,7 +82,7 @@ public:
     QComboBox *lightList() const;
     QComboBox *darkList() const;
     QComboBox *familyList() const { return m_family; }
-    QComboBox *sizeList() const { return m_size; }
+    QSpinBox *sizeBox() const { return m_size; }
     QSpinBox *lineHeightBox() const { return m_lineHeight; }
     QCheckBox *themesDecideBox() const { return m_themesDecide; }
     QCheckBox *onlyMonospacedBox() const { return m_onlyMonospaced; }
@@ -122,8 +122,7 @@ private:
     QComboBox *m_family;
     FontFamilyList *m_families;
     QCheckBox *m_onlyMonospaced;
-    QComboBox *m_size;
-    FontSizeList *m_sizes;
+    QSpinBox *m_size;
     QSpinBox *m_lineHeight;
     QCheckBox *m_themesDecide;
     CScaleSlider *m_scaling;

@@ -18,11 +18,15 @@
 #include "theme_editor_fixture.h"
 
 #include "documents/part_colors.h"
+#include "printing/print_settings.h"
+
+#include <QSpinBox>
 
 // --- Version ------------------------------------------------------------
-// test_theme_editor.cpp 1.0.142
+// test_theme_editor.cpp 1.0.147
 
 // --- Version history ----------------------------------------------------
+// v1.0.147: Size is a number field: at once, its lowest step is "Same as normal text"
 // v1.0.142: A margin that is off has the margin of the program's own theme
 // v0.2.123: The new default themes, Chrono Light and Chrono Dark
 // v0.2.105: One color for the margin of the signs to fold
@@ -72,7 +76,7 @@ private slots:
     void aColorThatIsOffShowsWhatIsThere();
     void theMarginOfTheSignsToFoldHasOneColor();
     void theColorWindow();
-    void aTypedSizeCountsWhenItIsComplete();
+    void theSizeCountsAtOnceAndItsLowestStepIsSameAsNormalText();
     void aFontThatIsMissing();
     void theTabsShowTheEditedTheme();
     void anotherThemeToEdit();
@@ -207,7 +211,7 @@ void TestThemeEditor::ourOwnPartsKeepTheirLook()
         QVERIFY2(background->isVisibleTo(page()) == look.background.has_value(), look.part);
         if (look.background)
             QVERIFY2(background->button()->shown() == *look.background && !background->isOn(), look.part);
-        for (const QWidget *each : std::initializer_list<QWidget *>{isSign ? page()->textColor() : page()->edgeColor(), page()->fontList(), page()->sizeList(), page()->boldBox(), page()->partNote()})
+        for (const QWidget *each : std::initializer_list<QWidget *>{isSign ? page()->textColor() : page()->edgeColor(), page()->fontList(), page()->sizeBox(), page()->boldBox(), page()->partNote()})
             QVERIFY2(!each->isVisibleTo(page()), look.part);
     }
     QVERIFY(!window()->hasChanges());
@@ -390,7 +394,7 @@ void TestThemeEditor::offTakesTheColorOfNormalText()
     choose("Caret");
     QVERIFY(page()->textColor()->button()->isVisibleTo(page()));
     // It has no other color and no font.
-    for (const QWidget *each : std::initializer_list<QWidget *>{page()->backgroundColor(), page()->fontList(), page()->sizeList(), page()->boldBox()})
+    for (const QWidget *each : std::initializer_list<QWidget *>{page()->backgroundColor(), page()->fontList(), page()->sizeBox(), page()->boldBox()})
         QVERIFY(!each->isVisibleTo(page()));
     choose(page()->textColor(), Qt::red);
     QCOMPARE(static_cast<int>(area()->send(SCI_GETELEMENTCOLOUR, SC_ELEMENT_CARET)) & 0xFFFFFF, red);
@@ -522,40 +526,39 @@ void TestThemeEditor::theColorWindow()
     QVERIFY(!window()->hasChanges());
 }
 
-void TestThemeEditor::aTypedSizeCountsWhenItIsComplete()
+void TestThemeEditor::theSizeCountsAtOnceAndItsLowestStepIsSameAsNormalText()
 {
     choose(keywords);
-    QLineEdit *size = page()->sizeList()->lineEdit();
+    QSpinBox *size = page()->sizeBox();
     QCOMPARE(size->text(), QString("Same as normal text"));
-    const int before = styled(SCI_STYLEGETSIZE, cppWord);
+    QCOMPARE(size->maximum(), PrintSettings::mostSize);
+    // Up from "Same as normal text" is the smallest size, at once.
+    QTest::keyClick(size, Qt::Key_Up);
+    QCOMPARE(size->value(), PrintSettings::leastSize);
+    QCOMPARE(styled(SCI_STYLEGETSIZE, cppWord), PrintSettings::leastSize);
+    // A typed size counts at once, and stays when another part is chosen.
     size->selectAll();
-    QTest::keyClicks(size, "3");
-    QCOMPARE(styled(SCI_STYLEGETSIZE, cppWord), before);
-    QTest::keyClicks(size, "3");
-    QTRY_COMPARE(styled(SCI_STYLEGETSIZE, cppWord), 33);
-    for (const char *typed : {"12", "13"}) {  // in the list, and not in it
-        size->selectAll();
-        QTest::keyClicks(size, typed);
-        QTest::keyClick(size, Qt::Key_Return);
-        QCOMPARE(size->text(), QString(typed));
-        QCOMPARE(styled(SCI_STYLEGETSIZE, cppWord), QByteArray(typed).toInt());
-        QVERIFY(window()->isVisible());
-    }
-    size->selectAll();
-    QTest::keyClicks(size, "133");
-    QTest::keyClick(size, Qt::Key_Return);  // is none: the last one comes back
-    QCOMPARE(size->text(), QString("13"));
-    // Typed, and at once another part: it is of the part before.
+    QTest::keyClicks(size, "36");  // its 3 is the step "Same as normal text" for a moment
+    QCOMPARE(size->value(), 36);
+    QCOMPARE(styled(SCI_STYLEGETSIZE, cppWord), 36);
     size->selectAll();
     QTest::keyClicks(size, "21");
+    QCOMPARE(styled(SCI_STYLEGETSIZE, cppWord), 21);
     choose("Numbers");
     QCOMPARE(styled(SCI_STYLEGETSIZE, cppWord), 21);
     QCOMPARE(size->text(), QString("Same as normal text"));
+    // Down to the lowest step: no size of its own, that of normal text again.
     choose(keywords);
-    page()->sizeList()->setCurrentIndex(0);
-    emit page()->sizeList()->activated(0);
+    QCOMPARE(size->value(), 21);
+    size->setValue(PrintSettings::leastSize);
+    QTest::keyClick(size, Qt::Key_Down);
+    QCOMPARE(size->text(), QString("Same as normal text"));
     QCOMPARE(styled(SCI_STYLEGETSIZE, cppWord), styled(SCI_STYLEGETSIZE, STYLE_DEFAULT));
     QVERIFY(!window()->hasChanges());
+    // Normal text has no such step.
+    window()->showLanguage({});
+    QVERIFY(page()->sizeBox()->specialValueText().isEmpty());
+    QCOMPARE(page()->sizeBox()->minimum(), PrintSettings::leastSize);
 }
 
 void TestThemeEditor::aFontThatIsMissing()
@@ -659,7 +662,7 @@ void TestThemeEditor::aDamagedFileIsNotWrittenOver()
     QVERIFY(!page()->damagedNote()->isHidden());
     QCOMPARE(page()->damagedNote()->text(), "This theme file is damaged: " + folder() + "themes/chrono-light.xml");
     for (const QWidget *each : std::initializer_list<QWidget *>{page()->textColor()->button(), page()->backgroundColor()->button(), page()->fontList(),
-                                                              page()->sizeList(), page()->boldBox(), window()->applyButton()})
+                                                              page()->sizeBox(), page()->boldBox(), window()->applyButton()})
         QVERIFY(!each->isEnabled());
     QVERIFY(page()->fontList()->isVisibleTo(page()));
     QVERIFY(page()->textColor()->isVisibleTo(page()));
@@ -685,8 +688,7 @@ void TestThemeEditor::oneValueForAllStyles()
     QCOMPARE(styled(SCI_STYLEGETBACK, cppWord), red);
     QCOMPARE(styled(SCI_STYLEGETBACK, STYLE_DEFAULT), red);
     QVERIFY(page()->backgroundColor()->button()->isEnabled());  // its own value can be changed
-    page()->sizeList()->setCurrentText("22");
-    emit page()->sizeList()->activated(0);
+    page()->sizeBox()->setValue(22);
     page()->allStylesBoxes()[3]->setChecked(true);
     QCOMPARE(styled(SCI_STYLEGETSIZE, cppWord), 22);
     QCOMPARE(styled(SCI_STYLEGETFORE, STYLE_LINENUMBER), lineNumbers);
@@ -695,7 +697,7 @@ void TestThemeEditor::oneValueForAllStyles()
     window()->showLanguage("cpp");
     choose(keywords);
     QVERIFY(!page()->backgroundColor()->button()->isEnabled());
-    QVERIFY(!page()->sizeList()->isEnabled());
+    QVERIFY(!page()->sizeBox()->isEnabled());
     QVERIFY(page()->textColor()->button()->isEnabled());
     QCOMPARE(page()->partNote()->text(), QString("What is grey is the same for all styles, see \"All languages\"."));
     QVERIFY(!page()->partNote()->isHidden());

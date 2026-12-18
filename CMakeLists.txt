@@ -1,10 +1,12 @@
 cmake_minimum_required(VERSION 3.16)
-project(chrono-text VERSION 1.0.146 LANGUAGES CXX)
+project(chrono-text VERSION 1.0.147 LANGUAGES CXX)
 
 # --- Version ------------------------------------------------------------
-# CMakeLists.txt 1.0.146
+# CMakeLists.txt 1.0.147
 
 # --- Version history ----------------------------------------------------
+# v1.0.147: Font size (Settings) and Size (Theme Editor) are number fields of 4 to 72 points, applied at once; FontSizeList
+#           is gone
 # v1.0.146: The library 2.2.8: the names of days and months follow the program's language; the date together at the top,
 #           the legend at the right edge, the heading Short date
 # v1.0.145: The library 2.1.4: the short date can have a format of the user's own (Custom)
@@ -359,7 +361,6 @@ add_library(chrono_text_core STATIC
     src/settings_pages/typing_page.cpp
     src/settings_pages/colors_page.cpp
     src/settings_pages/font_family_list.cpp
-    src/settings_pages/font_size_list.cpp
     src/settings_pages/caret_page.cpp
     src/settings_pages/margins_page.cpp
     src/settings_pages/highlighting_page.cpp

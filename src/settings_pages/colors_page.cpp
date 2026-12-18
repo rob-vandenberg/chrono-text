@@ -23,7 +23,7 @@
 #include "chrono/look/scaled_sizes.h"
 #include "chrono_library.h"
 #include "settings_pages/font_family_list.h"
-#include "settings_pages/font_size_list.h"
+#include "printing/print_settings.h"
 
 #include <QCheckBox>
 #include <QComboBox>
@@ -36,9 +36,10 @@
 #include <QVBoxLayout>
 
 // --- Version ------------------------------------------------------------
-// colors_page.cpp 1.0.137
+// colors_page.cpp 1.0.147
 
 // --- Version history ----------------------------------------------------
+// v1.0.147: Font size is a number field like Line height, 4 to 72 points as on the Printing page; a change shows at once
 // v1.0.137: Restore Defaults sets the text area scaling to the standard level, +1
 // v1.0.133: Uses the Chrono C++ library
 // v0.2.123: The new default themes, Chrono Light and Chrono Dark
@@ -160,8 +161,8 @@ void ColorsPage::addFontGroup()
     m_family->setMaxVisibleItems(themesShown);
     m_onlyMonospaced = tickBeside(m_family, QT_TRANSLATE_NOOP("Settings", "Only monospaced"), true);
     m_families = new FontFamilyList(m_family, m_onlyMonospaced, m_settings);
-    m_size = list(fonts, QT_TRANSLATE_NOOP("Settings", "Font size:"), {}, -1, QT_TRANSLATE_NOOP("Settings", "points"));
-    m_sizes = new FontSizeList(m_size);
+    m_size = number(fonts, QT_TRANSLATE_NOOP("Settings", "Font size:"), QT_TRANSLATE_NOOP("Settings", "points"), PrintSettings::leastSize,
+                    PrintSettings::mostSize, PrintSettings::leastSize);
     m_lineHeight = number(fonts, QT_TRANSLATE_NOOP("Settings", "Line height:"), "%", line_height::least, line_height::most, line_height::least);
     m_lineHeight->setSingleStep(line_height::step);
     m_themesDecide = tick(fonts, QT_TRANSLATE_NOOP("Settings", "Allow themes to override these settings"), true);
@@ -169,13 +170,10 @@ void ColorsPage::addFontGroup()
         m_shown.family = m_families->chosen();
         takeFont();
     });
-    connect(m_sizes, &FontSizeList::taken, this, [this](std::optional<int> size) {
-        if (size && *size != m_shown.size) {
-            m_shown.size = *size;
-            takeFont();
-        }
+    connect(m_size, &QSpinBox::valueChanged, this, [this](int size) {
+        m_shown.size = size;
+        takeFont();
     });
-    connect(m_sizes, &FontSizeList::typingEnded, this, [this] { m_sizes->show(m_shown.size, false); });
     connect(m_lineHeight, &QSpinBox::valueChanged, this, [this](int percent) {
         m_shown.lineHeight = percent;
         takeFont();
@@ -241,7 +239,8 @@ void ColorsPage::showFont(const TextFont &font)
 {
     m_shown = font;
     m_families->show(font.family);
-    m_sizes->show(font.size, false);
+    const QSignalBlocker quietSize(m_size);
+    m_size->setValue(font.size);
     const QSignalBlocker quietHeight(m_lineHeight);
     m_lineHeight->setValue(font.lineHeight);
     const QSignalBlocker quietTick(m_themesDecide);

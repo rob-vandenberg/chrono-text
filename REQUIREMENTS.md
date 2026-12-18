@@ -394,7 +394,7 @@ to 4), and the owner's decisions.
       the default in dark mode), "Classic Light" (`classic-light.xml`) and "Classic Dark" (`classic-dark.xml`). A theme whose file is gone or broken gives the default one. Whether selected
       text has a text color of its own is chosen in the Theme Editor; an imported settings file still brings that choice. Restore Defaults of this page leaves it alone.
       Below them a group sets the font of the text area: "Font family" (the fonts on this computer, read anew at every
-      opening), with the tick box "Only monospaced" beside it, "Font size" (the same list as Size in the Theme Editor, without "Same as normal text"), "Line height"
+      opening), with the tick box "Only monospaced" beside it, "Font size" (the same number field as Size in the Theme Editor, without "Same as normal text"), "Line height"
       (100 to 200%, steps of 5) and "Allow themes to override these settings"; at first Cascadia Mono, 10, 100% and
       ticked. The list of fonts has one entry for each font: not one for each maker ("[urw]"), each weight or width whose font is there too (Light, Medium,
       SemiBold, Text, Condensed and the like), Cascadia with "NF" or "PL", or each region of the fonts for Chinese, Japanese and Korean (the one of the
@@ -455,11 +455,10 @@ to 4), and the owner's decisions.
          shows the color that the part really has now, at once when that changes; switched on without a color of its own, it starts with that one. Where that isn't one color, as for the
          letters of selected text, it is empty. What a part can never have is not shown: a part without a font has no font,
          size, bold, italic and underline (the owner, 15 December 2026). Grey is what another setting or a damaged theme switches off. The box of the text color of
-         selected text (off) counts for every theme, and stays when another theme is used. The first choice of font and size is "Same as normal text". A typed size counts after a
-         short pause, with Enter, or when the field is left. A font that is missing stays in the list with "(not on this computer)"; the text then uses
-         the font of Settings › Text area › Theme, and the theme keeps the name. The list of fonts is that of Settings, with the same tick box "Only monospaced" beside it. The list of sizes, also Font size in Settings, is 5 to 16, 18, 20, 22, 24, 28, 36 and 48 (the owner, 17 December 2026); any other size from 1 to 99 can be typed, and a theme's
-         own size, as 26 or 72, keeps working. The up and down keys and the mouse wheel go through the list of sizes one by one, with the list open or closed; a typed size
-         that isn't in the list stands between its neighbors there while it is in use. Every opening of the Theme Editor and of Settings looks which fonts are on the computer: one that was installed while the
+         selected text (off) counts for every theme, and stays when another theme is used. The first choice of font is "Same as normal text", and so is the lowest step of Size. A font that is missing stays in the list with "(not on this computer)"; the text then uses
+         the font of Settings › Text area › Theme, and the theme keeps the name. The list of fonts is that of Settings, with the same tick box "Only monospaced" beside it. Size, also Font size in Settings, is a number field like Line height, of 4 to 72 points, the limits of the
+         size on the Printing page (the owner, 18 December 2026): up raises the size, and every change, typed or stepped, shows in the text at once. A size of a
+         theme or of Settings outside 4 to 72 is used as the nearest limit, and the field shows that size; the theme file stays as it is. Every opening of the Theme Editor and of Settings looks which fonts are on the computer: one that was installed while the
          program runs works at once, in the lists, the sample and the text. "For all languages" stands at the parts that every language shares.
          Line height stands under Size, 100 to 200%, in steps of 5 (100, any whole number can be typed), only at Normal text of "All languages": it counts for the whole text in every language, not on
          paper. The extra room is divided above and below the letters, with an odd pixel below, and follows the zoom; the signs in the margins keep the size of the letters. The theme file keeps it as

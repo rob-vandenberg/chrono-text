@@ -27,6 +27,7 @@
 #include "documents/line_height.h"
 #include "documents/own_parts.h"
 #include "documents/part_colors.h"
+#include "printing/print_settings.h"
 #include "search_results/found_text.h"
 #include "search_results/result_look.h"
 #include "settings/installed_fonts.h"
@@ -43,9 +44,10 @@
 #include <array>
 
 // --- Version ------------------------------------------------------------
-// text_styler.cpp 1.0.142
+// text_styler.cpp 1.0.147
 
 // --- Version history ----------------------------------------------------
+// v1.0.147: A theme's font size is used within 4 to 72 points, those of the Size field
 // v1.0.142: A margin without a background of its own has that of the margin in the program's own theme
 // v0.2.121: One level of text area scaling for every tab
 // v0.2.116: A font that is missing becomes the one given, at last Cascadia Mono
@@ -85,7 +87,6 @@ constexpr std::array<int, 4> numberedGlobals{STYLE_LINENUMBER, STYLE_BRACELIGHT,
 constexpr int boldBit = 1;
 constexpr int italicBit = 2;
 constexpr int underlineBit = 4;
-constexpr int largestSize = 99;  // of a font, in points
 
 // Scintilla wants blue-green-red.
 Scintilla::sptr_t scintillaColour(const QColor &colour)
@@ -113,7 +114,7 @@ void applyStyle(ScintillaEditBase *area, int id, const ThemeStyle &style)
         area->send(SCI_STYLESETUNDERLINE, number, (*style.fontStyle & underlineBit) != 0);
     }
     if (style.fontSize && *style.fontSize > 0)
-        area->send(SCI_STYLESETSIZE, number, std::min(*style.fontSize, largestSize));
+        area->send(SCI_STYLESETSIZE, number, std::clamp(*style.fontSize, PrintSettings::leastSize, PrintSettings::mostSize));
 }
 
 // What a margin without a background of its own shows behind the text area's background (part_colors::marginBackground).

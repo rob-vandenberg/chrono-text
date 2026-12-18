@@ -20,21 +20,23 @@
 #include "documents/line_height.h"
 #include "documents/text_font.h"
 #include "menu_table.h"
+#include "printing/print_settings.h"
 #include "printing/print_styles.h"
 #include "settings/installed_fonts.h"
 #include "chrono/look/program_scale.h"
 #include "chrono_library.h"
-#include "settings_pages/font_size_list.h"
 
 #include <QSpinBox>
-#include <QWheelEvent>
 
-#include <tuple>
+#include <array>
+#include <utility>
+
 
 // --- Version ------------------------------------------------------------
-// test_text_font.cpp 1.0.133
+// test_text_font.cpp 1.0.147
 
 // --- Version history ----------------------------------------------------
+// v1.0.147: The font sizes are number fields: up raises the size, at once; a size outside 4 to 72 is the nearest
 // v1.0.133: Uses the Chrono C++ library
 // v0.2.123: The new default themes, Chrono Light and Chrono Dark
 // v0.2.119: Tests for the fixed widths of the font lists and the new list of sizes
@@ -53,8 +55,7 @@ private slots:
     void init() { start(); }
     void cleanup() { finish(); }
 
-    void theKeysAndTheWheelWalkThroughTheSizes();
-    void aTypedSizeGoesToItsNeighbours();
+    void upRaisesTheSizeAndItShowsAtOnce();
     void theLineHeightShowsAtNormalTextOnly();
     void theLineHeightIsAppliedSavedAndRead();
     void aLineHeightOutOfItsLimitsIsNone();
@@ -67,7 +68,8 @@ private slots:
     void theValuesAreKeptExportedAndRestored();
     void theFontGroupWorksAtOnceAndCancelBringsItBack();
     void aFontOfTheThemeThatIsMissingIsThatOfSettings();
-    void theListsHaveFixedWidthsAndTheirSizes();
+    void theFontListsHaveFixedWidths();
+    void aSizeOutsideTheLimitsIsTheNearest();
 
 private:
     ColorsPage *settingsPage();
@@ -96,62 +98,25 @@ QByteArray TestTextFont::font(int style) const
     return name.left(name.indexOf('\0'));
 }
 
-void TestTextFont::theKeysAndTheWheelWalkThroughTheSizes()
+void TestTextFont::upRaisesTheSizeAndItShowsAtOnce()
 {
     window()->showLanguage({});
-    QComboBox *sizes = page()->sizeList();
-    QCOMPARE(sizes->currentText(), QString("10"));
-    key(sizes, Qt::Key_Down);
-    QCOMPARE(sizes->currentText(), QString("11"));
+    QSpinBox *sizes = page()->sizeBox();
+    QCOMPARE(sizes->value(), 10);
+    QCOMPARE(sizes->minimum(), PrintSettings::leastSize);
+    QCOMPARE(sizes->maximum(), PrintSettings::mostSize);
+    QVERIFY(sizes->specialValueText().isEmpty());  // normal text has a size of its own
+    key(sizes, Qt::Key_Up);
+    QCOMPARE(sizes->value(), 11);
     QCOMPARE(size(STYLE_DEFAULT), 11);
     key(sizes, Qt::Key_Down);
-    QCOMPARE(sizes->currentText(), QString("12"));
-    key(sizes, Qt::Key_Up);
-    key(sizes, Qt::Key_Up);
-    key(sizes, Qt::Key_Up);
-    QCOMPARE(sizes->currentText(), QString("9"));
-    QCOMPARE(size(STYLE_DEFAULT), 9);
-    // The wheel, with the focus in the list.
-    window()->activateWindow();
-    sizes->setFocus();
-    QTRY_VERIFY(sizes->hasFocus());
-    QWheelEvent down(QPointF(5, 5), sizes->mapToGlobal(QPointF(5, 5)), {}, QPoint(0, -120), Qt::NoButton, Qt::NoModifier, Qt::NoScrollPhase, false);
-    QApplication::sendEvent(sizes, &down);
-    QCOMPARE(sizes->currentText(), QString("10"));
-    QCOMPARE(size(STYLE_DEFAULT), 10);
-    // A part that can follow normal text has that first.
-    choose("Bookmark sign");
-    window()->showLanguage("cpp");
-    QCOMPARE(page()->sizeList()->itemText(0), QString("Same as normal text"));
-}
-
-void TestTextFont::aTypedSizeGoesToItsNeighbours()
-{
-    window()->showLanguage({});
-    QComboBox *sizes = page()->sizeList();
-    // Down at once after typing: from 17, not from the size before.
-    sizes->lineEdit()->clear();
-    QTest::keyClicks(sizes->lineEdit(), "17");
     key(sizes, Qt::Key_Down);
-    QCOMPARE(sizes->currentText(), QString("18"));
-    QCOMPARE(size(STYLE_DEFAULT), 18);
-    // After the pause it counts, and stands between its neighbours.
-    sizes->lineEdit()->clear();
-    QTest::keyClicks(sizes->lineEdit(), "17");
-    QTRY_COMPARE(size(STYLE_DEFAULT), 17);
-    const int place = sizes->findText("17");
-    QVERIFY(place > 0);
-    QCOMPARE(sizes->itemText(place - 1), QString("16"));
-    QCOMPARE(sizes->itemText(place + 1), QString("18"));
-    QCOMPARE(sizes->currentIndex(), place);
-    key(sizes, Qt::Key_Up);
-    QCOMPARE(sizes->currentText(), QString("16"));
-    // What is no size isn't taken: the size in use comes back.
-    sizes->lineEdit()->setText("x");
-    sizes->lineEdit()->setModified(true);
-    emit sizes->lineEdit()->editingFinished();
-    QCOMPARE(sizes->currentText(), QString("16"));
-    QCOMPARE(size(STYLE_DEFAULT), 16);
+    QCOMPARE(sizes->value(), 9);
+    QCOMPARE(size(STYLE_DEFAULT), 9);
+    // A typed size counts at once.
+    sizes->selectAll();
+    QTest::keyClicks(sizes, "17");
+    QCOMPARE(size(STYLE_DEFAULT), 17);
 }
 
 void TestTextFont::theLineHeightShowsAtNormalTextOnly()
@@ -223,15 +188,17 @@ void TestTextFont::theGroupStartsWithItsFirstValues()
 {
     ColorsPage *page = settingsPage();
     QCOMPARE(page->familyList()->currentText(), QString("Cascadia Mono"));
-    QCOMPARE(page->sizeList()->currentText(), QString("10"));
-    QCOMPARE(page->sizeList()->itemText(0), QString("5"));  // no "Same as normal text" here
+    QCOMPARE(page->sizeBox()->value(), 10);
+    QCOMPARE(page->sizeBox()->minimum(), PrintSettings::leastSize);
+    QCOMPARE(page->sizeBox()->maximum(), PrintSettings::mostSize);
+    QVERIFY(page->sizeBox()->specialValueText().isEmpty());  // no "Same as normal text" here
     QCOMPARE(page->lineHeightBox()->value(), 100);
     QCOMPARE(page->lineHeightBox()->singleStep(), 5);
     QVERIFY(page->themesDecideBox()->isChecked());
     QCOMPARE(page->familyList()->findText("Noto Sans 950u"), -1);
-    // The size list walks as that of the Theme Editor.
-    key(page->sizeList(), Qt::Key_Down);
-    QCOMPARE(page->sizeList()->currentText(), QString("11"));
+    // Up raises the size, as in the Theme Editor.
+    key(page->sizeBox(), Qt::Key_Up);
+    QCOMPARE(page->sizeBox()->value(), 11);
     QVERIFY(page->hasChanges());
 }
 
@@ -266,7 +233,7 @@ void TestTextFont::aThemeWithoutAFontTakesThatOfSettings()
     QCOMPARE(size(STYLE_DEFAULT), 10);
     page->familyList()->setCurrentIndex(page->familyList()->findText("Cascadia Code"));
     emit page->familyList()->activated(page->familyList()->currentIndex());
-    key(page->sizeList(), Qt::Key_Down);
+    key(page->sizeBox(), Qt::Key_Up);
     // At once, and Apply keeps it.
     QCOMPARE(font(STYLE_DEFAULT), QByteArray("Cascadia Code"));
     QCOMPARE(size(STYLE_DEFAULT), 11);
@@ -283,9 +250,8 @@ void TestTextFont::withoutThemesEveryPartHasTheFontOfSettings()
     ColorsPage *page = settingsPage();
     page->familyList()->setCurrentIndex(page->familyList()->findText("Cascadia Mono"));
     emit page->familyList()->activated(page->familyList()->currentIndex());
-    page->sizeList()->lineEdit()->setText("14");
-    page->sizeList()->lineEdit()->setModified(true);
-    emit page->sizeList()->lineEdit()->editingFinished();
+    page->sizeBox()->selectAll();
+    QTest::keyClicks(page->sizeBox(), "14");
     page->lineHeightBox()->setValue(120);
     page->themesDecideBox()->setChecked(false);
     QCOMPARE(font(cppWord), QByteArray("Cascadia Mono"));  // at once
@@ -312,16 +278,16 @@ void TestTextFont::theThemeEditorGreysWhatSettingsDecides()
     settings->themesDecideBox()->setChecked(false);
     applySettings();
     window()->showLanguage({});
-    for (QWidget *field : std::initializer_list<QWidget *>{page()->fontList(), page()->sizeList(), page()->lineHeightBox()})
+    for (QWidget *field : std::initializer_list<QWidget *>{page()->fontList(), page()->sizeBox(), page()->lineHeightBox()})
         QVERIFY(!field->isEnabled());
     QVERIFY(page()->boldBox()->isEnabled());
     // They show what is in use, not the Courier New of the theme.
     QCOMPARE(page()->fontList()->currentText(), QString("Cascadia Mono"));
     window()->showLanguage("cpp");
     QCOMPARE(page()->fontList()->currentText(), QString("Cascadia Mono"));
-    QCOMPARE(page()->sizeList()->currentText(), QString("10"));
+    QCOMPARE(page()->sizeBox()->value(), 10);
     QVERIFY(!page()->fontList()->isEnabled());
-    QVERIFY(!page()->sizeList()->isEnabled());
+    QVERIFY(!page()->sizeBox()->isEnabled());
     QVERIFY(page()->boldBox()->isEnabled());
     settings->themesDecideBox()->setChecked(true);
     applySettings();
@@ -336,7 +302,7 @@ void TestTextFont::paperHasTheFontOfTheScreen()
     ColorsPage *page = settingsPage();
     page->familyList()->setCurrentIndex(page->familyList()->findText("Cascadia Mono"));
     emit page->familyList()->activated(page->familyList()->currentIndex());
-    key(page->sizeList(), Qt::Key_Down);
+    key(page->sizeBox(), Qt::Key_Up);
     page->themesDecideBox()->setChecked(false);
     applySettings();
     area()->send(SCI_SETZOOM, 3);  // the zoom stays on the screen
@@ -354,7 +320,7 @@ void TestTextFont::theValuesAreKeptExportedAndRestored()
     ColorsPage *page = settingsPage();
     page->lineHeightBox()->setValue(130);
     page->themesDecideBox()->setChecked(false);
-    key(page->sizeList(), Qt::Key_Down);
+    key(page->sizeBox(), Qt::Key_Up);
     applySettings();
     QCOMPARE(m_settings->value("editor/line-height").toInt(), 130);
     QCOMPARE(m_settings->value("editor/font-size").toInt(), 11);
@@ -367,7 +333,7 @@ void TestTextFont::theValuesAreKeptExportedAndRestored()
     exported.setValue("editor/font-size", 16);
     exported.setValue("editor/themes-choose-font", true);
     page->load(exported);
-    QCOMPARE(page->sizeList()->currentText(), QString("16"));
+    QCOMPARE(page->sizeBox()->value(), 16);
     QVERIFY(page->themesDecideBox()->isChecked());
     QVERIFY(page->hasChanges());
     // Values out of their limits, and a factory reset, are the first values.
@@ -380,7 +346,7 @@ void TestTextFont::theValuesAreKeptExportedAndRestored()
     QCOMPARE(text_font::kept(&empty), TextFont());
     page->restoreDefaults();
     QCOMPARE(page->lineHeightBox()->value(), 100);
-    QCOMPARE(page->sizeList()->currentText(), QString("10"));
+    QCOMPARE(page->sizeBox()->value(), 10);
     QVERIFY(page->themesDecideBox()->isChecked());
 }
 
@@ -393,7 +359,7 @@ void TestTextFont::theFontGroupWorksAtOnceAndCancelBringsItBack()
     page->familyList()->setCurrentIndex(page->familyList()->findText("Source Code Pro"));
     emit page->familyList()->activated(page->familyList()->currentIndex());
     page->themesDecideBox()->setChecked(false);
-    key(page->sizeList(), Qt::Key_Down);
+    key(page->sizeBox(), Qt::Key_Up);
     page->lineHeightBox()->setValue(150);
     // In the tabs at once, before Apply or OK.
     QCOMPARE(font(cppWord), QByteArray("Source Code Pro"));
@@ -437,10 +403,9 @@ void TestTextFont::aFontOfTheThemeThatIsMissingIsThatOfSettings()
     QCOMPARE(text_font::applied(theme, {}).globals[0].fontName, QString("Source Code Pro"));
 }
 
-void TestTextFont::theListsHaveFixedWidthsAndTheirSizes()
+void TestTextFont::theFontListsHaveFixedWidths()
 {
-    const QStringList sizes{"5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15", "16", "18", "20", "22", "24", "28", "36", "48"};
-    const auto check = [&sizes](QComboBox *fonts, QComboBox *sizeList) {
+    const auto check = [](QComboBox *fonts) {
         fonts->window()->show();
         QVERIFY(QTest::qWaitForWindowExposed(fonts->window()));
         QCOMPARE(fonts->width(), scaledSize(180));
@@ -448,26 +413,47 @@ void TestTextFont::theListsHaveFixedWidthsAndTheirSizes()
         QTRY_VERIFY(fonts->view()->isVisible());
         QCOMPARE(fonts->view()->width(), scaledSize(300));
         fonts->hidePopup();
-        QStringList shown;
-        for (int item = sizeList->itemText(0).toInt() > 0 ? 0 : 1; item < sizeList->count(); ++item)
-            shown << sizeList->itemText(item);
-        QCOMPARE(shown, sizes);
     };
     window()->showLanguage({});
-    check(page()->fontList(), page()->sizeList());
-    // A size that the list doesn't have, as that of a theme, stands at its place.
-    for (const auto &[typed, before, after] : {std::tuple{"26", "24", "28"}, std::tuple{"72", "48", ""}}) {
-        QComboBox *list = page()->sizeList();
-        list->lineEdit()->clear();
-        QTest::keyClicks(list->lineEdit(), typed);
-        QTRY_COMPARE(size(STYLE_DEFAULT), QString(typed).toInt());
-        const int place = list->findText(typed);
-        QCOMPARE(list->itemText(place - 1), QString(before));
-        QCOMPARE(list->itemText(place + 1), QString(after));
-    }
+    check(page()->fontList());
     window()->closeWithoutAsking();
-    ColorsPage *settings = settingsPage();
-    check(settings->familyList(), settings->sizeList());
+    check(settingsPage()->familyList());
+}
+
+void TestTextFont::aSizeOutsideTheLimitsIsTheNearest()
+{
+    // Settings: one below and one above.
+    QSettings below(m_folder->filePath("below.ini"), QSettings::IniFormat);
+    below.setValue("editor/font-size", 2);
+    QCOMPARE(text_font::kept(&below).size, PrintSettings::leastSize);
+    QSettings above(m_folder->filePath("above.ini"), QSettings::IniFormat);
+    above.setValue("editor/font-size", 90);
+    QCOMPARE(text_font::kept(&above).size, PrintSettings::mostSize);
+    // A theme: the text and the field show the same size; the theme file stays as it is.
+    window()->closeWithoutAsking();
+    const std::array<std::pair<const char *, int>, 2> sizes{std::pair{"2", PrintSettings::leastSize}, std::pair{"90", PrintSettings::mostSize}};
+    for (const auto &[written, used] : sizes) {
+        QByteArray theme = read(":/data/themes/chrono-light.xml");
+        theme.replace("fontName=\"Courier New\" fontStyle=\"0\" fontSize=\"10\"", QByteArray("fontName=\"Courier New\" fontStyle=\"0\" fontSize=\"") + written + "\"");
+        write(folder() + "themes/Size" + written + ".xml", theme);
+    }
+    m_window->textStyler()->readThemesAgain();
+    for (const auto &[written, used] : sizes) {
+        const QString name = QStringLiteral("Size%1.xml").arg(written);
+        ColorsPage *settings = settingsPage();
+        const int index = settings->lightList()->findData(name);
+        QVERIFY(index >= 0);
+        settings->lightList()->setCurrentIndex(index);
+        emit settings->lightList()->activated(index);
+        QCOMPARE(size(STYLE_DEFAULT), used);
+        applySettings();
+        QVERIFY(read(folder() + "themes/" + name).contains(QByteArray("fontSize=\"") + written + "\""));
+    }
+    for (const auto &[written, used] : sizes) {
+        edit(QStringLiteral("Size%1.xml").arg(written));
+        window()->showLanguage({});
+        QCOMPARE(page()->sizeBox()->value(), used);
+    }
 }
 
 QTEST_MAIN(TestTextFont)

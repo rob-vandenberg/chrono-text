@@ -17,13 +17,17 @@
 
 #include "theme_editor_fixture.h"
 
+#include "printing/print_settings.h"
+
 #include <QAbstractScrollArea>
+#include <QSpinBox>
 #include <QScrollBar>
 
 // --- Version ------------------------------------------------------------
-// test_theme_editor_parts.cpp 0.3.132
+// test_theme_editor_parts.cpp 1.0.147
 
 // --- Version history ----------------------------------------------------
+// v1.0.147: MS-DOS Style's size is a number field; a size no theme has is at most 72 points
 // v0.3.132: The Theme Editor starts at 840 x 790; the colors are measured with the page at the top, as it opens; Tab from the sample
 // v0.2.123: The new default themes, Chrono Light and Chrono Dark
 // v0.2.116: Settings › Theme has the box Only monospaced too
@@ -242,7 +246,8 @@ void TestThemeEditorParts::msDosStyleShowsItsOwnFont()
     window()->showLanguage("nfo");
     QVERIFY(!page()->fontList()->isHidden() && page()->fontList()->isEnabled());
     QVERIFY(page()->fontList()->currentText().startsWith("Lucida Console"));
-    QCOMPARE(page()->sizeList()->currentText(), QString("10"));
+    QCOMPARE(page()->sizeBox()->value(), 10);
+    QVERIFY(page()->sizeBox()->specialValueText().isEmpty());
     QVERIFY(page()->fontList()->findText("Same as normal text") < 0);
 }
 
@@ -908,7 +913,7 @@ void TestThemeEditorParts::aThemeFromElsewhereDoesNoHarm()
     window()->importButton()->click();
     QCOMPARE(window()->themeList()->currentText(), QString("Odd"));
     QCOMPARE(styled(SCI_STYLEGETFORE, cppWord), red);
-    QCOMPARE(styled(SCI_STYLEGETSIZE, cppWord), 99);
+    QCOMPARE(styled(SCI_STYLEGETSIZE, cppWord), PrintSettings::mostSize);
     m_window->grab();
     window()->grab();
 }

@@ -22,12 +22,12 @@
 #include "documents/own_parts.h"
 #include "documents/part_colors.h"
 #include "documents/text_styler.h"
+#include "printing/print_settings.h"
 #include "settings/installed_fonts.h"
 #include "chrono/look/program_scale.h"
 #include "chrono_library.h"
 #include "chrono/look/scaled_sizes.h"
 #include "settings_pages/font_family_list.h"
-#include "settings_pages/font_size_list.h"
 #include "settings_pages/color_choice.h"
 #include "theme_editor/style_names.h"
 #include "theme_editor/theme_sample.h"
@@ -38,18 +38,17 @@
 #include <QComboBox>
 #include <QEvent>
 #include <QLabel>
-#include <QLineEdit>
 #include <QSignalBlocker>
 #include <QSpinBox>
-#include <QTimer>
 #include <QVBoxLayout>
 
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// theme_page.cpp 1.0.133
+// theme_page.cpp 1.0.147
 
 // --- Version history ----------------------------------------------------
+// v1.0.147: Size is a number field of 4 to 72 points, applied at once; its lowest step is "Same as normal text"
 // v1.0.133: Uses the Chrono C++ library
 // v0.2.116: The list of fonts is a FontFamilyList, with Only monospaced
 // v0.2.115: The list of sizes is a FontSizeList; Font, Size and Line height are grey while Settings decides, and show its values where the theme has none or while it decides
@@ -132,6 +131,9 @@ QString asNormalText()
     return QCoreApplication::translate("ThemeEditor", "Same as normal text");
 }
 
+// The step below the smallest size: no size of its own, that of normal text.
+constexpr int sameAsNormalText = PrintSettings::leastSize - 1;
+
 } // namespace
 
 ThemePage::ThemePage(EditedTheme &edited, const QString &language)
@@ -164,7 +166,8 @@ ThemePage::ThemePage(EditedTheme &edited, const QString &language)
     m_edge = color(look, QT_TRANSLATE_NOOP("Settings", "Edge:"));
     m_inside = color(look, QT_TRANSLATE_NOOP("Settings", "Inside:"));
     m_font = list(look, QT_TRANSLATE_NOOP("Settings", "Font:"), {}, -1);
-    m_size = list(look, QT_TRANSLATE_NOOP("Settings", "Size:"), {}, -1, QT_TRANSLATE_NOOP("Settings", "points"));
+    m_size = number(look, QT_TRANSLATE_NOOP("Settings", "Size:"), QT_TRANSLATE_NOOP("Settings", "points"), PrintSettings::leastSize,
+                    PrintSettings::mostSize, PrintSettings::leastSize);
     m_lineHeight = number(look, lineHeightLabel, "%", line_height::least, line_height::most, line_height::least);
     m_lineHeight->setSingleStep(line_height::step);
     m_bold = tick(look, QT_TRANSLATE_NOOP("Settings", "Bold"));
@@ -173,7 +176,6 @@ ThemePage::ThemePage(EditedTheme &edited, const QString &language)
     m_font->setMaxVisibleItems(shownItems);
     m_onlyMonospaced = tickBeside(m_font, QT_TRANSLATE_NOOP("Settings", "Only monospaced"), true);
     m_fonts = new FontFamilyList(m_font, m_onlyMonospaced, m_edited.settings());
-    m_sizes = new FontSizeList(m_size, asNormalText);
     if (m_language.isEmpty())
         addAllStyles();
 
@@ -182,8 +184,7 @@ ThemePage::ThemePage(EditedTheme &edited, const QString &language)
     connect(m_font, &QComboBox::activated, this, [this] {
         change([this](ThemeStyle &style) { style.fontName = m_fonts->chosen(); });
     });
-    connect(m_sizes, &FontSizeList::taken, this, &ThemePage::takeSize);
-    connect(m_sizes, &FontSizeList::typingEnded, this, &ThemePage::showPart);  // something that is no size is not taken: the size in use comes back
+    connect(m_size, &QSpinBox::valueChanged, this, &ThemePage::takeSize);
     connect(m_lineHeight, &QSpinBox::valueChanged, this, [this](int percent) {
         change([percent](ThemeStyle &style) { style.lineHeight = percent; });
     });
@@ -411,7 +412,6 @@ std::optional<ThemePart> ThemePage::find(EditedTheme &edited, const QString &lan
 
 void ThemePage::choose(const ThemePart &part)
 {
-    m_sizes->takeTyped();  // of the part before
     m_part = part;
     showPart();
 }
@@ -522,7 +522,17 @@ void ThemePage::showFont(const ThemeStyle &style, bool isNormalText)
     const QString family = fromSettings || (isNormalText && style.fontName.isEmpty()) ? availableFont(settings.family) : style.fontName;
     m_fonts->show(family, canFollow ? asNormalText() : QString());
     const int size = fromSettings ? settings.size : style.fontSize.value_or(0);
-    m_sizes->show(size > 0 ? std::optional(size) : isNormalText ? std::optional(settings.size) : std::nullopt, canFollow);
+    {
+        // Only what differs is set: setting the field again rewrites its text, and would undo a size being typed, as the 3 of 36.
+        const QSignalBlocker quiet(m_size);
+        if (const QString special = canFollow ? asNormalText() : QString(); m_size->specialValueText() != special)
+            m_size->setSpecialValueText(special);
+        if (const int least = canFollow ? sameAsNormalText : PrintSettings::leastSize; m_size->minimum() != least)
+            m_size->setMinimum(least);
+        const int shown = size > 0 ? std::clamp(size, PrintSettings::leastSize, PrintSettings::mostSize) : canFollow ? sameAsNormalText : base != nullptr && base->fontSize ? *base->fontSize : settings.size;
+        if (m_size->value() != shown)
+            m_size->setValue(shown);
+    }
     if (const int percent = fromSettings ? settings.lineHeight : style.lineHeight.value_or(settings.lineHeight); isNormalText && m_lineHeight->value() != percent) {
         const QSignalBlocker quiet(m_lineHeight);
         m_lineHeight->setValue(percent);
@@ -539,8 +549,9 @@ void ThemePage::change(const std::function<void(ThemeStyle &)> &one)
     m_edited.change(m_part, one);
 }
 
-void ThemePage::takeSize(std::optional<int> size)
+void ThemePage::takeSize(int shown)
 {
+    const std::optional<int> size = shown == sameAsNormalText ? std::nullopt : std::optional(shown);
     const ThemeStyle *style = m_edited.style(m_part);
     if (style != nullptr && style->fontSize != size)
         change([&](ThemeStyle &changed) { changed.fontSize = size; });
