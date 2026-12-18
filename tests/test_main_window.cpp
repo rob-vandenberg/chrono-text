@@ -16,9 +16,10 @@
 #include <QtTest>
 
 // --- Version ------------------------------------------------------------
-// test_main_window.cpp 1.0.133
+// test_main_window.cpp 1.0.137
 
 // --- Version history ----------------------------------------------------
+// v1.0.137: The standard text area scaling is +1
 // v1.0.133: Uses the Chrono C++ library
 // v0.2.108: Edit Macros
 // v0.2.106: The menu Macro
@@ -462,9 +463,10 @@ void TestMainWindow::theEditItemsActOnTheTextArea()
     window.actionFor(Command::Delete)->trigger();
     QCOMPARE(textOf(textArea), QByteArray(""));
     window.actionFor(Command::ZoomIn)->trigger();
-    QCOMPARE(textArea->send(SCI_GETZOOM), sptr_t(1));
+    window.actionFor(Command::ZoomIn)->trigger();
+    QCOMPARE(textArea->send(SCI_GETZOOM), sptr_t(2));
     window.actionFor(Command::RestoreDefaultZoom)->trigger();
-    QCOMPARE(textArea->send(SCI_GETZOOM), sptr_t(0));
+    QCOMPARE(textArea->send(SCI_GETZOOM), sptr_t(1));
 }
 
 void TestMainWindow::cutCopyAndPasteHaveTheirSecondShortcuts()

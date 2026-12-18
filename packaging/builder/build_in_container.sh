@@ -6,9 +6,10 @@
 # Copyright (C) 2026 Rob Vandenberg
 #
 # --- Version ------------------------------------------------------------
-# build_in_container.sh 0.2.116
+# build_in_container.sh 1.0.137
 #
 # --- Version history ----------------------------------------------------
+# v1.0.137: Qt's tls plugins, so the update reaches GitHub
 # v0.2.116: The licences of Source Code Pro and Roboto Mono
 # v0.2.114: The licence of the fonts of Cascadia
 # v0.2.91: Qt's plugin that finds the printers
@@ -65,6 +66,7 @@ copy_plugins() {
         cp -a "$QT/plugins/$kind/"$wanted "$OUT/plugins/$kind/"
     done
 }
+copy_plugins tls '*.so'
 copy_plugins platforms 'libqxcb.so' 'libqwayland*.so' 'libqoffscreen.so'
 copy_plugins platforminputcontexts '*.so'
 copy_plugins platformthemes 'libqxdgdesktopportal.so'

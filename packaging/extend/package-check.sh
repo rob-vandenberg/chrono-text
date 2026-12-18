@@ -6,9 +6,10 @@
 # Copyright (C) 2026 Rob Vandenberg
 #
 # --- Version ------------------------------------------------------------
-# package-check.sh 0.2.116
+# package-check.sh 1.0.137
 #
 # --- Version history ----------------------------------------------------
+# v1.0.137: The TLS plugin and OpenSSL, so the update reaches GitHub
 # v0.2.116: The fonts Source Code Pro and Roboto Mono and their licences
 # v0.2.114: The fonts of Cascadia and their licence
 # v0.2.91: The plugin that finds the printers
@@ -55,3 +56,9 @@ ldd /opt/chrono-text/chrono-text | grep -q 'libuchardet.so.0 => /' || { echo "UC
 PRINTERS=/opt/chrono-text/plugins/printsupport/libcupsprintersupport.so
 [ -s "$PRINTERS" ] || { echo "THE PLUGIN THAT FINDS THE PRINTERS IS MISSING"; exit 1; }
 ldd "$PRINTERS" | grep -q 'libcups.so.2 => /' || { echo "THE LIBRARY OF THE PRINT SYSTEM IS MISSING"; exit 1; }
+TLS=/opt/chrono-text/plugins/tls/libqopensslbackend.so
+[ -s "$TLS" ] || { echo "THE TLS PLUGIN IS MISSING, SO THE UPDATE CANNOT REACH GITHUB"; exit 1; }
+# Qt's TLS plugin loads OpenSSL only when the program runs, so it is looked for on the system, where the package's
+# dependency put it.
+[ -e /usr/lib/x86_64-linux-gnu/libssl.so.3 ] || [ -e /usr/lib64/libssl.so.3 ] || [ -e /lib64/libssl.so.3 ] \
+    || { echo "OPENSSL IS MISSING, SO THE UPDATE CANNOT REACH GITHUB"; exit 1; }

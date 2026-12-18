@@ -4,9 +4,10 @@
 # Copyright (C) 2026 Rob Vandenberg
 #
 # --- Version ------------------------------------------------------------
-# nfpm.yaml 0.2.91
+# nfpm.yaml 1.0.137
 #
 # --- Version history ----------------------------------------------------
+# v1.0.137: ca-certificates and OpenSSL, for the update
 # v0.2.91: The print system, for the list of printers
 # v0.0.14: uchardet, from each system
 # v0.0.4: Initial release
@@ -48,6 +49,8 @@ contents:
 overrides:
   deb:
     depends:
+      - ca-certificates
+      - libssl3 | libssl3t64
       - libgssapi-krb5-2
       - libglib2.0-0 | libglib2.0-0t64
       - libfontconfig1
@@ -83,6 +86,8 @@ overrides:
       - libcups2 | libcups2t64
   rpm:
     depends:
+      - ca-certificates
+      - libssl.so.3()(64bit)
       - libgssapi_krb5.so.2()(64bit)
       - libglib-2.0.so.0()(64bit)
       - libgthread-2.0.so.0()(64bit)

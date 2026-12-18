@@ -2,6 +2,7 @@
 
 #include "tabs/area_commands.h"
 #include "chrono/updates/c_update_dialog.h"
+#include "documents/text_scaling.h"
 #include "tabs/instance_tabs.h"
 #include "tabs/tab_buttons.h"
 #include "tabs/tab_commands.h"
@@ -104,9 +105,10 @@
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// main_window.cpp 1.0.135
+// main_window.cpp 1.0.137
 
 // --- Version history ----------------------------------------------------
+// v1.0.137: Restore Default Zoom goes back to the standard level, +1
 // v1.0.135: The About box has the repository and Check for Update
 // v1.0.133: Uses the Chrono C++ library
 // v0.3.128: The tabs that go to another instance know the folder of the copies
@@ -810,7 +812,7 @@ void MainWindow::run(Command command)
         textArea()->send(SCI_ZOOMOUT);
         return;
     case Command::RestoreDefaultZoom:
-        textArea()->send(SCI_SETZOOM, 0);
+        textArea()->send(SCI_SETZOOM, chrono_text::text_scaling::standard);
         return;
     case Command::Uppercase:
         if (textArea()->send(SCI_GETREADONLY) == 0)  // it would change the selection

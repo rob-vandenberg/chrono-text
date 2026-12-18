@@ -36,9 +36,10 @@
 #include <QVBoxLayout>
 
 // --- Version ------------------------------------------------------------
-// colors_page.cpp 1.0.133
+// colors_page.cpp 1.0.137
 
 // --- Version history ----------------------------------------------------
+// v1.0.137: Restore Defaults sets the text area scaling to the standard level, +1
 // v1.0.133: Uses the Chrono C++ library
 // v0.2.123: The new default themes, Chrono Light and Chrono Dark
 // v0.2.122: Text area scaling has the slider of User-interface scaling
@@ -324,7 +325,7 @@ void ColorsPage::restoreDefaults()
     use({});
     showFont({});
     m_onlyMonospaced->setChecked(true);
-    showLevel(0);
+    showLevel(text_scaling::standard);
     emit changed();
 }
 

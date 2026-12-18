@@ -65,9 +65,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_key_pairs.cpp 1.0.133
+// test_key_pairs.cpp 1.0.137
 
 // --- Version history ----------------------------------------------------
+// v1.0.137: The standard text area scaling is +1
 // v1.0.133: Uses the Chrono C++ library
 // v0.3.132: The smallest size of Keyboard Shortcuts is handed in
 // v0.2.120: Keys of the number pad: their own commands and their names
@@ -433,13 +434,13 @@ void TestKeyPairs::aKeyOfTheNumberPadRunsItsOwnCommand()
     QCOMPARE(zoom(), before - 1);
     QCOMPARE(text(), QByteArray("ab\ncd\n"));
     pad(Qt::Key_Slash);
-    QCOMPARE(zoom(), 0);
+    QCOMPARE(zoom(), 1);
     // And the other way round.
     QTest::keyClick(area(), Qt::Key_Plus, Qt::ControlModifier);
     QCOMPARE(text(), QByteArray("AB\ncd\n"));
     QTest::keyClick(area(), Qt::Key_Minus, Qt::ControlModifier);
     QCOMPARE(text(), QByteArray("cd\n"));
-    QCOMPARE(zoom(), 0);
+    QCOMPARE(zoom(), 1);
     // The tabs, and a key that the user gives.
     action(Command::New)->trigger();
     QCOMPARE(m_window->documentTabs()->current(), m_window->documentTabs()->documents()[1]);

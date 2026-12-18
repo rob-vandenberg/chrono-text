@@ -25,9 +25,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// main.cpp 1.0.135
+// main.cpp 1.0.137
 
 // --- Version history ----------------------------------------------------
+// v1.0.137: The main window first opens at 1000 x 800
 // v1.0.135: The update starts with the main window; its restart runs last
 // v1.0.133: Uses the Chrono C++ library
 // v0.3.128: A tab with unsaved changes that comes from another instance
@@ -90,9 +91,9 @@ static int run(int argc, char *argv[])
     QObject::connect(&appearance, &chrono_text::Appearance::themeChanged, &window,
                      [&window] { window.textStyler()->showDark(chrono_text::usesDarkColours()); });
     chrono_text::Preferences preferences(window, appearance, settings);
-    // Its size and place at 100% (section 2.3); the first time 1000 x 700 at 100%, centred on the desktop.
+    // Its size and place at 100% (section 2.3); the first time 1000 x 800 at 100%, centred on the desktop.
     constexpr int firstWidth = 1000;
-    constexpr int firstHeight = 700;
+    constexpr int firstHeight = 800;
     auto *place = new chrono_text::WindowPlace(&window, settings, QStringLiteral("main-window/place"), QSize(firstWidth, firstHeight));
     if (const std::optional<QPoint> where = positionAsked(arguments); where.has_value())
         place->setPlace(*where);

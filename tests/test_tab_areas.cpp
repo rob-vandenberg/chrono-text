@@ -59,9 +59,10 @@
 #include <optional>
 
 // --- Version ------------------------------------------------------------
-// test_tab_areas.cpp 1.0.133
+// test_tab_areas.cpp 1.0.137
 
 // --- Version history ----------------------------------------------------
+// v1.0.137: The standard text area scaling is +1
 // v1.0.133: Uses the Chrono C++ library
 // v0.2.121: One zoom for both areas; Synchronize Zoom is gone
 // v0.2.84: Searching, replacing, Go to, the status bar, read-only and monitoring with two areas
@@ -360,8 +361,8 @@ void TestTabAreas::theCommandsFollowTheFocus()
     run(Command::ToggleBookmark);
     QCOMPARE(bookmarks::lines(area(0)), (std::vector<bookmarks::Line>{20, 50}));
     run(Command::ZoomIn);
-    QCOMPARE(area(0)->send(SCI_GETZOOM), Scintilla::sptr_t(1));
-    QCOMPARE(area(1)->send(SCI_GETZOOM), Scintilla::sptr_t(1));
+    QCOMPARE(area(0)->send(SCI_GETZOOM), Scintilla::sptr_t(2));
+    QCOMPARE(area(1)->send(SCI_GETZOOM), Scintilla::sptr_t(2));
     // A new tab and the tabs' own commands are of the area in use.
     run(Command::New);
     QCOMPARE(names(1), QString("bN"));
@@ -574,12 +575,12 @@ void TestTabAreas::zoomingTogether()
     open(2);
     run(Command::MoveToOtherView);
     run(Command::ZoomIn);
-    QCOMPARE(area(0)->send(SCI_GETZOOM), Scintilla::sptr_t(1));
+    QCOMPARE(area(0)->send(SCI_GETZOOM), Scintilla::sptr_t(2));
     tabs()->useArea(0);
     run(Command::ZoomIn);
-    QCOMPARE(area(1)->send(SCI_GETZOOM), Scintilla::sptr_t(2));
+    QCOMPARE(area(1)->send(SCI_GETZOOM), Scintilla::sptr_t(3));
     run(Command::RestoreDefaultZoom);
-    QCOMPARE(area(1)->send(SCI_GETZOOM), Scintilla::sptr_t(0));
+    QCOMPARE(area(1)->send(SCI_GETZOOM), Scintilla::sptr_t(1));
 }
 
 void TestTabAreas::sameWordInTheOtherArea()

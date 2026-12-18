@@ -24,9 +24,10 @@ class QSettings;
 class ScintillaEditBase;
 
 // --- Version ------------------------------------------------------------
-// text_scaling.h 0.2.121
+// text_scaling.h 1.0.137
 
 // --- Version history ----------------------------------------------------
+// v1.0.137: The standard level is +1
 // v0.2.121: Initial release
 
 namespace chrono_text {
@@ -37,7 +38,9 @@ class DocumentTabs;
 namespace text_scaling {
 inline constexpr int least = -9;
 inline constexpr int most = 9;
-// The level kept with the settings; 0 when there is none or it isn't a whole number from least to most.
+// The level of a first start and of View › Restore Default Zoom.
+inline constexpr int standard = 1;
+// The level kept with the settings; the standard level when there is none or it isn't a whole number from least to most.
 int kept(const QSettings &settings);
 void keep(QSettings &settings, int level);
 } // namespace text_scaling

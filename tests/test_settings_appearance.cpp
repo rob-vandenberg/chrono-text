@@ -54,9 +54,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_settings_appearance.cpp 1.0.133
+// test_settings_appearance.cpp 1.0.137
 
 // --- Version history ----------------------------------------------------
+// v1.0.137: The standard text area scaling is +1
 // v1.0.133: Uses the Chrono C++ library; Localization is section 24, after the Multi-instance page
 // v0.2.123: The new default themes, Chrono Light and Chrono Dark
 // v0.2.122: Text area scaling has the same slider as User-interface scaling
@@ -197,7 +198,7 @@ void TestSettingsAppearance::theScalingIsOneLevelForEveryTab()
     QCOMPARE(scaling->slider()->tickPosition(), QSlider::TicksAbove);
     QCOMPARE(scaling->slider()->minimum(), -9);
     QCOMPARE(scaling->slider()->maximum(), 9);
-    QCOMPARE(scaling->valueLabel()->text(), QString("0 points"));
+    QCOMPARE(scaling->valueLabel()->text(), QString("+1 points"));
     m_window->actionFor(Command::New)->trigger();
     scaling->slider()->setValue(2);
     QCOMPARE(scaling->valueLabel()->text(), QString("+2 points"));
@@ -207,8 +208,8 @@ void TestSettingsAppearance::theScalingIsOneLevelForEveryTab()
     QCOMPARE(scaling->valueLabel()->text(), QString::fromUtf8("\u22123 points"));
     QCOMPARE(zooms(), (QList<Scintilla::sptr_t>{-3, -3}));
     section()->revert();
-    QCOMPARE(scaling->slider()->value(), 0);
-    QCOMPARE(zooms(), (QList<Scintilla::sptr_t>{0, 0}));
+    QCOMPARE(scaling->slider()->value(), 1);
+    QCOMPARE(zooms(), (QList<Scintilla::sptr_t>{1, 1}));
     QVERIFY(!section()->hasChanges());
     scaling->slider()->setValue(2);
     section()->save();
@@ -217,8 +218,8 @@ void TestSettingsAppearance::theScalingIsOneLevelForEveryTab()
     m_window->actionFor(Command::New)->trigger();
     QCOMPARE(zooms(), (QList<Scintilla::sptr_t>{2, 2, 2}));
     section()->restoreDefaults();
-    QCOMPARE(scaling->slider()->value(), 0);
-    QCOMPARE(zooms(), (QList<Scintilla::sptr_t>{0, 0, 0}));
+    QCOMPARE(scaling->slider()->value(), 1);
+    QCOMPARE(zooms(), (QList<Scintilla::sptr_t>{1, 1, 1}));
 }
 
 void TestSettingsAppearance::theZoomCommandsMoveTheLevel()
@@ -236,8 +237,8 @@ void TestSettingsAppearance::theZoomCommandsMoveTheLevel()
     m_window->actionFor(Command::ZoomOut)->trigger();
     QCOMPARE(scaling->slider()->value(), 8);
     m_window->actionFor(Command::RestoreDefaultZoom)->trigger();
-    QCOMPARE(scaling->slider()->value(), 0);
-    QCOMPARE(other->send(SCI_GETZOOM), Scintilla::sptr_t(0));
+    QCOMPARE(scaling->slider()->value(), 1);
+    QCOMPARE(other->send(SCI_GETZOOM), Scintilla::sptr_t(1));
     for (int step = 0; step < 12; ++step)
         m_window->actionFor(Command::ZoomOut)->trigger();
     QCOMPARE(scaling->slider()->value(), -9);
@@ -253,21 +254,21 @@ void TestSettingsAppearance::theLevelIsKeptForTheNextStartAndGoesWithExportAndIm
     m_window->actionFor(Command::ZoomIn)->trigger();
     m_window->actionFor(Command::ZoomIn)->trigger();
     startProgram();
-    QCOMPARE(m_window->textArea()->send(SCI_GETZOOM), Scintilla::sptr_t(2));
-    QCOMPARE(section()->scalingSlider()->slider()->value(), 2);
+    QCOMPARE(m_window->textArea()->send(SCI_GETZOOM), Scintilla::sptr_t(3));
+    QCOMPARE(section()->scalingSlider()->slider()->value(), 3);
     QSettings exported(m_folder->filePath("exported.conf"), QSettings::IniFormat);
     section()->write(exported);
-    QCOMPARE(text_scaling::kept(exported), 2);
+    QCOMPARE(text_scaling::kept(exported), 3);
     QSettings imported(m_folder->filePath("imported.conf"), QSettings::IniFormat);
     text_scaling::keep(imported, -4);
     section()->load(imported);
     QCOMPARE(m_window->textArea()->send(SCI_GETZOOM), Scintilla::sptr_t(-4));
     QVERIFY(section()->hasChanges());
-    // A level beyond the limits, or no number, is 0.
+    // A level beyond the limits, or no number, is the standard level, +1.
     for (const QVariant &wrong : {QVariant(12), QVariant("big")}) {
         imported.setValue("text-area/scaling", wrong);
         section()->load(imported);
-        QCOMPARE(section()->scalingSlider()->slider()->value(), 0);
+        QCOMPARE(section()->scalingSlider()->slider()->value(), 1);
     }
 }
 

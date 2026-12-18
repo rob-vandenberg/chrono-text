@@ -28,9 +28,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// text_scaling.cpp 0.2.121
+// text_scaling.cpp 1.0.137
 
 // --- Version history ----------------------------------------------------
+// v1.0.137: No level kept starts at the standard level, +1
 // v0.2.121: Initial release
 
 namespace chrono_text {
@@ -44,8 +45,8 @@ const QString levelKey = QStringLiteral("text-area/scaling");
 int text_scaling::kept(const QSettings &settings)
 {
     bool isNumber = false;
-    const int level = settings.value(levelKey, 0).toInt(&isNumber);
-    return isNumber && level >= least && level <= most ? level : 0;
+    const int level = settings.value(levelKey, standard).toInt(&isNumber);
+    return isNumber && level >= least && level <= most ? level : standard;
 }
 
 void text_scaling::keep(QSettings &settings, int level)
