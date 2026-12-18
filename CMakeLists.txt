@@ -1,10 +1,11 @@
 cmake_minimum_required(VERSION 3.16)
-project(chrono-text VERSION 1.0.137 LANGUAGES CXX)
+project(chrono-text VERSION 1.0.138 LANGUAGES CXX)
 
 # --- Version ------------------------------------------------------------
-# CMakeLists.txt 1.0.137
+# CMakeLists.txt 1.0.138
 
 # --- Version history ----------------------------------------------------
+# v1.0.138: The library 1.1.1; version bump to test the update
 # v1.0.137: TLS for the update; first window 1000 x 800; text area scaling starts at +1
 # v1.0.136: Version bump to test the update
 # v1.0.135: The library 1.1.0, with the update; main_window_updates.cpp
@@ -169,8 +170,8 @@ if(POLICY CMP0135)
     cmake_policy(SET CMP0135 NEW)  # the files of the archive get the time of the download
 endif()
 FetchContent_Declare(chrono_cpp_library
-    URL https://github.com/rob-vandenberg/chrono-cpp-library/archive/refs/tags/1.1.0.tar.gz
-    URL_HASH SHA256=7b7f8efed33eee3d9381f046e3e0326f206c651d221476171c1467a822e59b4a)
+    URL https://github.com/rob-vandenberg/chrono-cpp-library/archive/refs/tags/1.1.1.tar.gz
+    URL_HASH SHA256=02d0e9597dbe31094064ab36403cfa6df42ac74212530fbb8c6d028bff35bc5e)
 if(NOT DEFINED FETCHCONTENT_SOURCE_DIR_CHRONO_CPP_LIBRARY AND EXISTS "${CMAKE_SOURCE_DIR}/../chrono-cpp-library/CMakeLists.txt")
     set(FETCHCONTENT_SOURCE_DIR_CHRONO_CPP_LIBRARY "${CMAKE_SOURCE_DIR}/../chrono-cpp-library")
 endif()
