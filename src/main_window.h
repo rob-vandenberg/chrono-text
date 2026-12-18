@@ -49,6 +49,7 @@ class LineEndingMenu;
 class BeginEndSelect;
 class ColumnEditor;
 class AreaCommands;
+class InstanceTabs;
 class TabCommands;
 class TextEditing;
 class ViewCommands;
@@ -66,9 +67,10 @@ class SystemTray;
 }
 
 // --- Version ------------------------------------------------------------
-// main_window.h 0.3.126
+// main_window.h 0.3.127
 
 // --- Version history ----------------------------------------------------
+// v0.3.127: Tabs that go to another instance
 // v0.3.126: A window of its own: the folder of the copies it shows, and the session it saves when it closes
 // v0.2.125: The system tray, exit() and keepMuted()
 // v0.2.108: Asks for the window Edit Macros
@@ -170,6 +172,7 @@ public:
     std::vector<chrono_text::DockPanel *> reopeningPanels() const;
     chrono_text::DiskCommands *diskCommands() const { return m_disk; }
     chrono_text::SessionCommands *sessionCommands() const { return m_sessions; }
+    chrono_text::InstanceTabs *instanceTabs() const { return m_instanceTabs; }
     chrono_text::PrintCommands *printCommands() const { return m_printing; }
     chrono_text::Toolbar *toolbar() const { return m_toolbar; }
     chrono_text::ResultsPanel *resultsPanel() const { return m_results; }
@@ -288,6 +291,7 @@ private:
     chrono_text::WindowModes *m_modes = nullptr;
     chrono_text::TabCommands *m_tabCommands = nullptr;
     chrono_text::AreaCommands *m_areaCommands = nullptr;
+    chrono_text::InstanceTabs *m_instanceTabs = nullptr;
     chrono_text::AutoCompletion *m_completion = nullptr;
     chrono_text::CharacterPanel *m_characters = nullptr;
     chrono_text::ClipboardPanel *m_clipboard = nullptr;

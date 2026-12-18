@@ -23,9 +23,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// main.cpp 0.3.126
+// main.cpp 0.3.127
 
 // --- Version history ----------------------------------------------------
+// v0.3.127: A window of a tab dragged out of another opens where it was let go (-position)
 // v0.3.126: More than one instance: the setting, -multiInst, and a session in a window of its own
 // v0.2.125: -systemtray starts in the system tray; Close Tray Icon can end the program
 // v0.2.93: The folder of the settings can be another one
@@ -86,7 +87,9 @@ static int run(int argc, char *argv[])
     // Its size and place at 100% (section 2.3); the first time 1000 x 700 at 100%, centred on the desktop.
     constexpr int firstWidth = 1000;
     constexpr int firstHeight = 700;
-    new chrono_text::WindowPlace(&window, settings, QStringLiteral("main-window/place"), QSize(firstWidth, firstHeight));
+    auto *place = new chrono_text::WindowPlace(&window, settings, QStringLiteral("main-window/place"), QSize(firstWidth, firstHeight));
+    if (const std::optional<QPoint> where = positionAsked(arguments); where.has_value())
+        place->setPlace(*where);
     // -systemtray: only the icon in the system tray, where the desktop has one; else the window as always.
     if (trayAsked(arguments) && chrono_text::SystemTray::isAvailable())
         window.systemTray()->startInTray();

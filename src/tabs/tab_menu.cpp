@@ -26,9 +26,10 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// tab_menu.cpp 0.2.91
+// tab_menu.cpp 0.3.127
 
 // --- Version history ----------------------------------------------------
+// v0.3.127: Move to New Instance and Open in New Instance
 // v0.2.91: Print
 // v0.2.89: File Manager, Terminal, Default Viewer, Rename and Move to Trash
 // v0.2.84: The same menu for several tabs
@@ -84,6 +85,8 @@ const std::vector<Line> &lines()
         {1, Kind::Separator},
         {1, Kind::Item, QT_TRANSLATE_NOOP("TabMenu", "Move to Other &View"), Command::MoveToOtherView},
         {1, Kind::Item, QT_TRANSLATE_NOOP("TabMenu", "&Clone to Other View"), Command::CloneToOtherView},
+        {1, Kind::Item, QT_TRANSLATE_NOOP("TabMenu", "Move to New &Instance"), Command::MoveToNewInstance},
+        {1, Kind::Item, QT_TRANSLATE_NOOP("TabMenu", "&Open in New Instance"), Command::OpenInNewInstance},
         {0, Kind::Submenu, QT_TRANSLATE_NOOP("TabMenu", "App&ly Color to Tab")},
         {1, Kind::Item, QT_TRANSLATE_NOOP("TabMenu", "Apply Color &1"), Command::TabColor1},
         {1, Kind::Item, QT_TRANSLATE_NOOP("TabMenu", "Apply Color &2"), Command::TabColor2},

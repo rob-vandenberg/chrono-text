@@ -30,9 +30,10 @@
 #include <ranges>
 
 // --- Version ------------------------------------------------------------
-// chosen_tabs.cpp 0.2.91
+// chosen_tabs.cpp 0.3.127
 
 // --- Version history ----------------------------------------------------
+// v0.3.127: Move to New Instance and Open in New Instance are for one tab
 // v0.2.91: Print is for one tab
 // v0.2.89: Commands for one file only
 // v0.2.84: Initial release
@@ -90,6 +91,8 @@ bool ChosenTabs::isUsable(Command command) const
     case Command::Rename:
     case Command::MoveToTrash:
     case Command::Print:
+    case Command::MoveToNewInstance:
+    case Command::OpenInNewInstance:
         return false;  // of which one?
     case Command::ReloadFromDisk:
     case Command::ReadOnlyPermission: {

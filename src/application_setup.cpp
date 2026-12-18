@@ -16,9 +16,10 @@
 #include <QTranslator>
 
 // --- Version ------------------------------------------------------------
-// application_setup.cpp 0.3.126
+// application_setup.cpp 0.3.127
 
 // --- Version history ----------------------------------------------------
+// v0.3.127: positionAsked: -position=X,Y
 // v0.3.126: multiInstanceAsked: -multiInst
 // v0.2.125: trayAsked: -systemtray
 // v0.2.116: The fonts Source Code Pro and Roboto Mono
@@ -129,6 +130,23 @@ std::optional<chrono_text::Theme> themeAsked(const QStringList &arguments)
 bool trayAsked(const QStringList &arguments)
 {
     return arguments.mid(1).contains(QStringLiteral("-systemtray"));
+}
+
+std::optional<QPoint> positionAsked(const QStringList &arguments)
+{
+    const QString option = QStringLiteral("-position=");
+    for (const QString &each : arguments.mid(1)) {
+        if (!each.startsWith(option))
+            continue;
+        const QStringList numbers = each.mid(option.size()).split(QLatin1Char(','));
+        bool isX = false;
+        bool isY = false;
+        const int x = numbers.size() == 2 ? numbers[0].toInt(&isX) : 0;
+        const int y = numbers.size() == 2 ? numbers[1].toInt(&isY) : 0;
+        if (isX && isY)
+            return QPoint(x, y);
+    }
+    return std::nullopt;
 }
 
 bool multiInstanceAsked(const QStringList &arguments)

@@ -1307,3 +1307,19 @@ it. Commands are named by their Scintilla names.
 7. All windows share the settings file, the recent files and the session of last time; the last one to save a setting wins. A setting
    changed in one window counts for the windows opened afterwards; windows that are open keep theirs. Two windows writing at the same
    time never damage the settings file.
+
+### Tabs between windows
+
+1. View › Move/Clone Current Document and the menu of a tab (Move Document) have Move to New Instance and Open in New Instance, after
+   Clone to Other View. Both start a new window of Chrono Text with the file of the current tab, as `-multiInst` does, whatever the
+   setting of More than one instance. Move takes the tab out of this window; Open keeps it here too.
+2. Both are grey for a file that was never saved or has unsaved changes, and when more than one tab is chosen.
+3. A tab dragged out of the window and let go where no window of Chrono Text is starts a new window with its file, and leaves this one.
+   With Ctrl held when it is let go, it stays here too.
+4. Let go on another window of Chrono Text, the tab moves there; with Ctrl, it is in both. This works between separate programs, on X11 and
+   on Wayland. Let go on its own window, or ended with Escape, nothing changes.
+5. A tab of a file that was never saved or has unsaved changes is not dragged out to another window: its drag stays within this window as
+   before.
+6. When a moved tab was the last one, the window closes.
+7. On X11 the new window opens where the tab was let go, whole on that screen; on Wayland the desktop places it.
+8. When the new window can't be started, one sentence says so and the tab stays.

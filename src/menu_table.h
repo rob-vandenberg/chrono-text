@@ -3,9 +3,10 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// menu_table.h 0.2.121
+// menu_table.h 0.3.127
 
 // --- Version history ----------------------------------------------------
+// v0.3.127: Move to New Instance and Open in New Instance
 // v0.2.121: Synchronize Zoom is gone
 // v0.2.108: Edit Macros
 // v0.2.107: Run a Macro Multiple Times
@@ -331,6 +332,8 @@ enum class Command {
     SaveMacro,
     RunMacro,
     EditMacros,
+    MoveToNewInstance,
+    OpenInNewInstance,
 };
 
 // The text of a separator line.

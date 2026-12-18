@@ -40,9 +40,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// tab_area.cpp 0.2.92
+// tab_area.cpp 0.3.127
 
 // --- Version history ----------------------------------------------------
+// v0.3.127: A tab dragged out of the window can go to another instance
 // v0.2.92: A large file says so in its hint
 // v0.2.83: Initial release
 
@@ -125,6 +126,7 @@ TabArea::TabArea(QWidget *parent)
     connect(m_tabBar, &QTabBar::tabMoved, this, &TabArea::arrangementChanged);
     connect(m_tabBar, &DocumentTabBar::pressed, this, &TabArea::used);
     connect(m_tabBar, &DocumentTabBar::letGo, this, [this](int index, const QPoint &place) { emit letGo(documentAt(index), place); });
+    connect(m_tabBar, &DocumentTabBar::draggedOut, this, [this](int index) { emit draggedOut(documentAt(index)); });
     whenScaled(m_tabBar, [this] {
         m_tabBar->setIconSize(QSize(scaledSize(tabIconPixels), scaledSize(tabIconPixels)));
         for (int index = 0; index < m_tabBar->count(); ++index)
@@ -399,6 +401,14 @@ void TabArea::setCurrent(Document *document)
 int TabArea::count() const
 {
     return m_tabBar->count();
+}
+
+void TabArea::setMayLeave(const std::function<bool(const Document *)> &mayLeave)
+{
+    m_tabBar->setMayLeave([this, mayLeave](int index) {
+        const Document *document = documentAt(index);
+        return document != nullptr && mayLeave(document);
+    });
 }
 
 DocumentTabBar *TabArea::tabBar() const

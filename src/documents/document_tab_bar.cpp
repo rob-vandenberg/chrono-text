@@ -39,9 +39,10 @@
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// document_tab_bar.cpp 0.2.83
+// document_tab_bar.cpp 0.3.127
 
 // --- Version history ----------------------------------------------------
+// v0.3.127: A tab dragged out of the window can go to another instance
 // v0.2.83: Whether its area is in use, and a tab dragged away
 // v0.2.82: Colors, large tabs, a menu, a middle click and what is under the mouse
 // v0.1.67: Nothing follows the mouse any more; the second click of a double click on a tab that got its buttons
@@ -120,12 +121,24 @@ void DocumentTabBar::setTakesDrop(std::function<bool(const QPoint &)> takesDrop)
     m_takesDrop = std::move(takesDrop);
 }
 
-void DocumentTabBar::showDrop(QWidget *shown, const QPoint &place) const
+void DocumentTabBar::setMayLeave(std::function<bool(int)> mayLeave)
 {
+    m_mayLeave = std::move(mayLeave);
+}
+
+bool DocumentTabBar::showDrop(QWidget *shown, const QPoint &place)
+{
+    // Out of the window with its title bar and frame: a slip onto the title bar while the tabs are put in order stays a drag here.
+    if (m_mayLeave && !window()->frameGeometry().contains(place) && m_mayLeave(currentIndex())) {
+        shown->unsetCursor();
+        emit draggedOut(currentIndex());
+        return true;
+    }
     if (m_takesDrop && m_takesDrop(place))
         shown->setCursor(Qt::DragMoveCursor);
     else
         shown->unsetCursor();
+    return false;
 }
 
 void DocumentTabBar::setColors(std::function<QColor(int)> colorOf)
@@ -224,8 +237,13 @@ void DocumentTabBar::mouseMoveEvent(QMouseEvent *event)
     if (!event->buttons().testFlag(Qt::LeftButton) || !m_pressed.isValid() || !isMovable())
         return;
     m_isDragged = m_isDragged || (event->globalPosition() - m_pressedAt).manhattanLength() >= QApplication::startDragDistance();
-    if (m_isDragged)
-        showDrop(this, event->globalPosition().toPoint());
+    if (m_isDragged && showDrop(this, event->globalPosition().toPoint())) {
+        // The drag to another instance had the mouse until it was let go: Qt's own moving of the tab ends as at a release.
+        m_isDragged = false;
+        m_pressed.clear();
+        QMouseEvent release(QEvent::MouseButtonRelease, event->position(), event->globalPosition(), Qt::LeftButton, Qt::NoButton, event->modifiers());
+        QTabBar::mouseReleaseEvent(&release);
+    }
 }
 
 void DocumentTabBar::mouseReleaseEvent(QMouseEvent *event)

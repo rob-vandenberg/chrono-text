@@ -1,9 +1,10 @@
 #include "menus.h"
 
 // --- Version ------------------------------------------------------------
-// view_menu.cpp 0.2.121
+// view_menu.cpp 0.3.127
 
 // --- Version history ----------------------------------------------------
+// v0.3.127: Move to New Instance and Open in New Instance work
 // v0.2.121: Synchronize Across Views is gone from Zoom: there is one level for all
 // v0.2.95: Text Direction is gone
 // v0.2.86: Function List
@@ -45,8 +46,8 @@ const MenuDefinition &viewMenu()
         {0, QT_TRANSLATE_NOOP("Menu", "&Move/Clone Current Document")},
         {1, QT_TRANSLATE_NOOP("Menu", "&Move to Other View"), "", Command::MoveToOtherView},
         {1, QT_TRANSLATE_NOOP("Menu", "&Clone to Other View"), "", Command::CloneToOtherView},
-        {1, QT_TRANSLATE_NOOP("Menu", "Mo&ve to New Instance")},
-        {1, QT_TRANSLATE_NOOP("Menu", "&Open in New Instance")},
+        {1, QT_TRANSLATE_NOOP("Menu", "Mo&ve to New Instance"), "", Command::MoveToNewInstance},
+        {1, QT_TRANSLATE_NOOP("Menu", "&Open in New Instance"), "", Command::OpenInNewInstance},
         {0, QT_TRANSLATE_NOOP("Menu", "Ta&b")},
         {1, QT_TRANSLATE_NOOP("Menu", "1st Tab"), "Ctrl+Num+1", Command::Tab1},
         {1, QT_TRANSLATE_NOOP("Menu", "2nd Tab"), "Ctrl+Num+2", Command::Tab2},

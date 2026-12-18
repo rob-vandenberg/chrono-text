@@ -32,9 +32,10 @@
 class ScintillaEditBase;
 
 // --- Version ------------------------------------------------------------
-// document_tabs.h 0.2.92
+// document_tabs.h 0.3.127
 
 // --- Version history ----------------------------------------------------
+// v0.3.127: A tab dragged out of the window can go to another instance
 // v0.2.92: Where a file is dropped; a text larger than 2 GB
 // v0.2.83: Two areas of tabs; one area is TabArea
 // v0.2.82: Rows, a column and no tabs; colors, the menu of a tab, and what moves them
@@ -108,6 +109,8 @@ public:
     void addClone(Document *document, int index = -1);
     // Closes one tab of a document that has two. Without an area: that in use.
     void closeClone(Document *document, int area = -1);
+    // Whether a document's tab may be dragged out of the window to another instance.
+    void setMayLeave(const std::function<bool(const Document *)> &mayLeave);
 
     // How the areas stand: each turn is a quarter to the right, from the first at the left of the second.
     int turn() const { return m_turn; }
@@ -147,6 +150,8 @@ signals:
     void documentChanged(chrono_text::Document *document);
     // A tab was added, removed or moved.
     void arrangementChanged();
+    // The tab was dragged out of the window, from this area: the drag to another instance runs, and is over when this returns.
+    void draggedOut(chrono_text::Document *document, int area);
     // The tab's close button was clicked, or the tab double-clicked where that closes it. It is the only tab of the document.
     void closeRequested(chrono_text::Document *document);
     // Beside the tabs was double-clicked.

@@ -27,9 +27,10 @@
 #include <functional>
 
 // --- Version ------------------------------------------------------------
-// document_tab_bar.h 0.2.83
+// document_tab_bar.h 0.3.127
 
 // --- Version history ----------------------------------------------------
+// v0.3.127: A tab dragged out of the window can go to another instance
 // v0.2.83: Whether its area is in use, and a tab dragged away
 // v0.2.82: Colors, large tabs, a menu, a middle click and what is under the mouse; what a tab looks like, for the board
 // v0.1.67: Nothing follows the mouse any more; the second click of a double click on a tab that got its buttons
@@ -59,8 +60,11 @@ public:
     void setIsInUse(bool isInUse);
     // Whether a tab may be let go at a place on the screen that is not on these tabs: the mouse shows it.
     void setTakesDrop(std::function<bool(const QPoint &place)> takesDrop);
-    // While a tab is dragged.
-    void showDrop(QWidget *shown, const QPoint &place) const;
+    // Whether the tab at an index may leave the window for another instance of Chrono Text.
+    void setMayLeave(std::function<bool(int index)> mayLeave);
+    // While a tab is dragged. True when it left the window and its drag went on as a drag to another instance, which is over now: the
+    // caller's own dragging ends.
+    bool showDrop(QWidget *shown, const QPoint &place);
     // The color of each tab; an invalid one is none.
     void setColors(std::function<QColor(int index)> colorOf);
 
@@ -77,6 +81,8 @@ public:
 signals:
     // Any button, on a tab or beside the tabs.
     void pressed();
+    // The tab was dragged out of the window, and may leave it: the drag to another instance runs, and is over when this returns.
+    void draggedOut(int index);
     // The tab was dragged away from these tabs, and let go there.
     void letGo(int index, const QPoint &place);
     // Both clicks were on this tab.
@@ -115,6 +121,7 @@ private:
     bool m_isInUse = true;
     bool m_isDragged = false;
     std::function<bool(const QPoint &)> m_takesDrop;
+    std::function<bool(int)> m_mayLeave;
 };
 
 } // namespace chrono_text

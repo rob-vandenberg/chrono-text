@@ -39,9 +39,10 @@
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// tab_board.cpp 0.2.83
+// tab_board.cpp 0.3.127
 
 // --- Version history ----------------------------------------------------
+// v0.3.127: A tab dragged out of the window can go to another instance
 // v0.2.83: A tab dragged away
 // v0.2.82: Initial release
 
@@ -308,8 +309,13 @@ void TabBoard::mouseMoveEvent(QMouseEvent *event)
     if (m_pressedTab < 0 || !m_tabs->isMovable())
         return;
     m_isDragged = m_isDragged || (place - m_pressedAt).manhattanLength() >= QApplication::startDragDistance();
-    if (m_isDragged)
-        m_tabs->showDrop(viewport(), event->globalPosition().toPoint());
+    if (m_isDragged && m_tabs->showDrop(viewport(), event->globalPosition().toPoint())) {
+        // The drag to another instance had the mouse until it was let go.
+        m_isDragged = false;
+        m_pressedTab = -1;
+        viewport()->update();
+        return;
+    }
     if (!m_isDragged || index < 0 || index == m_pressedTab)
         return;
     // Past the middle of the other tab: else two tabs of different widths would change places all the time.

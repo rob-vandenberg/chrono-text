@@ -18,13 +18,17 @@
 #pragma once
 
 #include <QObject>
+#include <QPoint>
 #include <QSize>
 #include <QString>
 
+#include <optional>
+
 // --- Version ------------------------------------------------------------
-// window_place.h 0.2.81
+// window_place.h 0.3.127
 
 // --- Version history ----------------------------------------------------
+// v0.3.127: setPlace: a window of a tab dragged out of another opens where it was let go
 // v0.2.81: pause(), for a window that fills the screen for a while
 // v0.1.54: The size and the place apart
 // v0.0.7: Copied from Chrono IP Scanner 1.5.148
@@ -44,6 +48,8 @@ public:
 
     // The place of now is kept, and from then on none until the pause ends: for a mode of the window that isn't kept.
     static void pause(QWidget* window, bool isPaused);
+    // This run opens with the frame's corner here, not maximized, and whole on the screen there, in place of the kept place.
+    void setPlace(const QPoint& where) { m_wanted = where; }
 
 protected:
     bool eventFilter(QObject* watched, QEvent* event) override;
@@ -58,6 +64,7 @@ private:
     QSize m_first;
     QSize m_smallest;
     bool m_placed = false;
+    std::optional<QPoint> m_wanted;
 };
 
 // A size and place kept the old way, as Qt's geometry in screen pixels under `oldKey`, becomes the size at 100% and the

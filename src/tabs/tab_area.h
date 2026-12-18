@@ -24,6 +24,8 @@
 #include <QIcon>
 #include <QWidget>
 
+#include <functional>
+
 #include <array>
 #include <vector>
 
@@ -32,9 +34,10 @@ class QStackedWidget;
 class ScintillaEditBase;
 
 // --- Version ------------------------------------------------------------
-// tab_area.h 0.2.83
+// tab_area.h 0.3.127
 
 // --- Version history ----------------------------------------------------
+// v0.3.127: A tab dragged out of the window can go to another instance
 // v0.2.83: Initial release
 
 namespace chrono_text {
@@ -72,6 +75,8 @@ public:
     void setCurrent(Document *document);
     int count() const;
     DocumentTabBar *tabBar() const;
+    // Whether a document's tab may leave the window for another instance.
+    void setMayLeave(const std::function<bool(const Document *)> &mayLeave);
     const TabSettings &settings() const { return m_settings; }
     void setSettings(const TabSettings &settings);
     void setTabBarShown(bool isShown);
@@ -94,6 +99,8 @@ signals:
     void used();
     // A tab was dragged away from the tabs and let go at this place on the screen.
     void letGo(chrono_text::Document *document, const QPoint &place);
+    // Dragged out of the window: the drag to another instance runs, and is over when this returns.
+    void draggedOut(chrono_text::Document *document);
     // A tab was moved.
     void arrangementChanged();
     // The tab's close button was clicked, or the tab double-clicked where that closes it.

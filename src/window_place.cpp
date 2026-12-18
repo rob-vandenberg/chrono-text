@@ -27,10 +27,13 @@
 #include <QWidget>
 #include <QWindow>
 
+#include <algorithm>
+
 // --- Version ------------------------------------------------------------
-// window_place.cpp 0.2.81
+// window_place.cpp 0.3.127
 
 // --- Version history ----------------------------------------------------
+// v0.3.127: setPlace: a window of a tab dragged out of another opens where it was let go
 // v0.2.81: pause(), for a window that fills the screen for a while
 // v0.1.54: A window opens where it was left: its place is given once, before it is on the screen
 // v0.0.7: A maximized window keeps its normal size and place, and opens maximized again; copied from Chrono IP Scanner 1.5.148
@@ -135,6 +138,21 @@ void WindowPlace::fitSize()
 
 void WindowPlace::place()
 {
+    if (m_wanted.has_value()) {
+        QPoint where = *m_wanted;
+        const QScreen* screen = QGuiApplication::screenAt(where);
+        if (screen == nullptr)
+            screen = m_window->screen();
+        if (screen != nullptr) {
+            const QRect room = screen->availableGeometry();
+            const QSize size = (m_window->size() + frameAround(m_window)).boundedTo(room.size());
+            where.setX(std::clamp(where.x(), room.left(), room.right() + 1 - size.width()));
+            where.setY(std::clamp(where.y(), room.top(), room.bottom() + 1 - size.height()));
+        }
+        m_window->move(where);
+        m_window->windowHandle()->setFramePosition(where);
+        return;
+    }
     const QPoint where = m_settings.value(m_key + QStringLiteral("-position")).toPoint();
     if (m_settings.contains(m_key + QStringLiteral("-position")) && QGuiApplication::screenAt(where + QPoint(1, 1)) != nullptr) {
         m_window->move(where);

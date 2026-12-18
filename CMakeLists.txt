@@ -1,10 +1,11 @@
 cmake_minimum_required(VERSION 3.16)
-project(chrono-text VERSION 0.3.126 LANGUAGES CXX)
+project(chrono-text VERSION 0.3.127 LANGUAGES CXX)
 
 # --- Version ------------------------------------------------------------
-# CMakeLists.txt 0.3.126
+# CMakeLists.txt 0.3.127
 
 # --- Version history ----------------------------------------------------
+# v0.3.127: Tabs between instances; test_tabs_between_instances
 # v0.3.126: More than one instance; test_more_instances
 # v0.2.125: The system tray and the sounds; test_system_tray
 # v0.2.124: The version
@@ -163,6 +164,7 @@ add_library(chrono_text_core STATIC
     src/license_file.cpp
     src/single_instance.cpp
     src/instance_start.cpp
+    src/tabs/instance_tabs.cpp
     src/toolbar_icon.cpp
     src/window_place.cpp
     src/system_tray.cpp
@@ -1037,6 +1039,12 @@ target_compile_options(test_more_instances PRIVATE -Wall -Wextra -Wpedantic)
 target_link_libraries(test_more_instances PRIVATE chrono_text_core Qt6::Test)
 add_test(NAME test_more_instances COMMAND test_more_instances)
 set_tests_properties(test_more_instances PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_QPA_PLATFORM=offscreen:size=1920x1080;DBUS_SESSION_BUS_ADDRESS=unix:path=/nonexistent")
+
+add_executable(test_tabs_between_instances tests/test_tabs_between_instances.cpp)
+target_compile_options(test_tabs_between_instances PRIVATE -Wall -Wextra -Wpedantic)
+target_link_libraries(test_tabs_between_instances PRIVATE chrono_text_core Qt6::Test)
+add_test(NAME test_tabs_between_instances COMMAND test_tabs_between_instances)
+set_tests_properties(test_tabs_between_instances PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_QPA_PLATFORM=offscreen:size=1920x1080;DBUS_SESSION_BUS_ADDRESS=unix:path=/nonexistent")
 
 add_executable(test_settings_of_files tests/test_settings_of_files.cpp)
 target_compile_options(test_settings_of_files PRIVATE -Wall -Wextra -Wpedantic)

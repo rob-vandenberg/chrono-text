@@ -1,6 +1,7 @@
 #include "main_window.h"
 
 #include "tabs/area_commands.h"
+#include "tabs/instance_tabs.h"
 #include "tabs/tab_buttons.h"
 #include "tabs/tab_commands.h"
 #include "view/file_view_commands.h"
@@ -101,9 +102,10 @@
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// main_window.cpp 0.3.126
+// main_window.cpp 0.3.127
 
 // --- Version history ----------------------------------------------------
+// v0.3.127: Tabs that go to another instance: Move to New Instance, Open in New Instance, and a tab dragged out of the window
 // v0.3.126: The window of a session of its own saves its tabs in the session file when it closes
 // v0.2.125: The system tray: minimizing and closing to it, and Exit that always ends the program; the beep when there is no next or previous change, and the sounds muted at the start
 // v0.2.121: The level of text area scaling comes back at the start and is kept at once
@@ -317,6 +319,7 @@ MainWindow::MainWindow(QSettings *settings, const QString &backupFolder, QWidget
     connect(m_modes, &chrono_text::WindowModes::textAlone, this, [this] { m_incremental->close(); });
     m_tabCommands = new chrono_text::TabCommands({.tabs = m_tabs, .files = m_files, .styler = m_styler, .settings = m_settings, .window = this}, m_actions, this);
     m_areaCommands = new chrono_text::AreaCommands(m_tabs, m_settings, m_actions, this);
+    m_instanceTabs = new chrono_text::InstanceTabs({.tabs = m_tabs, .files = m_files, .window = this, .leave = [this] { exit(); }}, m_actions);
     // Two panels at one side share it with tabs, never one above the other.
     setDockOptions(AnimatedDocks | AllowTabbedDocks | ForceTabbedDocks);
     const auto insertText = [this](const QByteArray &text) { m_documentCommands->insertText(text); };
@@ -987,7 +990,7 @@ void MainWindow::run(Command command)
         m_files->reloadFromDisk(m_tabs->current());
         return;
     default:
-        if (m_macroCommands->run(command) || m_marks->run(command) || m_tabCommands->run(command) || m_areaCommands->run(command) || m_modes->run(command) || m_fileView->run(command) || m_disk->run(command) || m_sessions->run(command) || m_printing->run(command) || m_view->run(command) || m_completion->run(command) || m_documentCommands->run(command))
+        if (m_macroCommands->run(command) || m_marks->run(command) || m_tabCommands->run(command) || m_areaCommands->run(command) || m_instanceTabs->run(command) || m_modes->run(command) || m_fileView->run(command) || m_disk->run(command) || m_sessions->run(command) || m_printing->run(command) || m_view->run(command) || m_completion->run(command) || m_documentCommands->run(command))
             return;
         if (const std::optional<std::ptrdiff_t> line = chrono_text::runEditCommand(textArea(), command)) {
             constexpr int moment = 8000;  // milliseconds

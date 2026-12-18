@@ -33,9 +33,10 @@
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// document_tabs.cpp 0.2.92
+// document_tabs.cpp 0.3.127
 
 // --- Version history ----------------------------------------------------
+// v0.3.127: A tab dragged out of the window can go to another instance
 // v0.2.92: Where a file is dropped; a text larger than 2 GB
 // v0.2.83: Two areas of tabs; one area is TabArea
 // v0.2.82: Rows, a column and no tabs; colors, the longest name, the pin of pinned tabs, and the menu of a tab
@@ -87,6 +88,7 @@ DocumentTabs::DocumentTabs(QWidget *parent)
                 emit closeRequested(document);
         });
         connect(area, &TabArea::newRequested, this, &DocumentTabs::newRequested);
+        connect(area, &TabArea::draggedOut, this, [this, area](Document *document) { emit draggedOut(document, areaOf(area)); });
         connect(area, &TabArea::menuAsked, this, &DocumentTabs::menuAsked);
         connect(area, &TabArea::pointedAt, this, &DocumentTabs::pointedAt);
         connect(area, &TabArea::columnWidthChanged, this, [this, area] {
@@ -252,6 +254,12 @@ std::vector<Document *> DocumentTabs::documents() const
 std::vector<Document *> DocumentTabs::documentsIn(int area) const
 {
     return m_areas.at(static_cast<std::size_t>(area))->documents();
+}
+
+void DocumentTabs::setMayLeave(const std::function<bool(const Document *)> &mayLeave)
+{
+    for (TabArea *area : m_areas)
+        area->setMayLeave(mayLeave);
 }
 
 int DocumentTabs::count() const
