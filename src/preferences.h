@@ -37,9 +37,10 @@ class MainWindow;
 class QSettings;
 
 // --- Version ------------------------------------------------------------
-// preferences.h 1.0.133
+// preferences.h 1.0.135
 
 // --- Version history ----------------------------------------------------
+// v1.0.135: Check for updates in General: the main window's updater
 // v1.0.133: Uses the Chrono C++ library
 // v0.2.109: Edit Macros is a window like the others
 // v0.2.108: Opens Edit Macros
@@ -104,6 +105,7 @@ public:
     // Deletes the settings file only: the open tabs and their unsaved changes come back after the restart.
     void factoryReset() override;
     bool exportFirst(QWidget *parent) override;
+    CUpdater *updater() const override;
 
 protected:
     bool eventFilter(QObject *watched, QEvent *event) override;

@@ -25,9 +25,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// main.cpp 1.0.133
+// main.cpp 1.0.135
 
 // --- Version history ----------------------------------------------------
+// v1.0.135: The update starts with the main window; its restart runs last
 // v1.0.133: Uses the Chrono C++ library
 // v0.3.128: A tab with unsaved changes that comes from another instance
 // v0.3.127: A window of a tab dragged out of another opens where it was let go (-position)
@@ -78,6 +79,7 @@ static int run(int argc, char *argv[])
     // The open tabs and their unsaved changes between starts (decision 12).
     const QString backupFolder = QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation) + QStringLiteral("/chrono-text/backup");
     MainWindow window(&settings, isFirst ? backupFolder : QString());
+    window.makeUpdates();
     window.showBackupFolder(backupFolder);
     if (!start.session.isEmpty())
         window.saveSessionAtClose(start.session);
@@ -114,7 +116,7 @@ int main(int argc, char *argv[])
 {
     const int result = run(argc, argv);
     // After a factory reset: deletes the settings file and starts the program again (application-requirements.md,
-    // section 12.2).
+    // section 12.2); after an update's Restart, starts the installed new version (section 11.5).
     CProgramRestart::run();
     return result;
 }

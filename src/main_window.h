@@ -11,6 +11,8 @@
 #include <vector>
 
 class CAboutBox;
+class CUpdateDialog;
+class CUpdater;
 class CKeyPairs;
 class QAction;
 class QMenu;
@@ -67,9 +69,10 @@ class SystemTray;
 }
 
 // --- Version ------------------------------------------------------------
-// main_window.h 1.0.133
+// main_window.h 1.0.135
 
 // --- Version history ----------------------------------------------------
+// v1.0.135: The update: its updater and window, Check for Update in the About box, the restart through Exit
 // v1.0.133: Uses the Chrono C++ library
 // v0.3.128: The tabs that go to another instance know the folder of the copies
 // v0.3.127: Tabs that go to another instance
@@ -217,6 +220,12 @@ public:
     // Opens the About box, or brings it to the front when it is open already.
     CAboutBox *showAbout();
 
+    // The update (application-requirements.md, section 11), kept in the settings: made by the program, never by a
+    // test, so no test reaches the network. Its Restart leaves as Exit does, which keeps the open tabs and their
+    // unsaved changes in the backup, or asks about them, and then starts the installed new version.
+    void makeUpdates();
+    CUpdater *updater() const { return m_updater; }
+
     // Every working command and its keys.
     chrono_text::KeyboardCommands &keyboardCommands() const;
     // The status bar says when these wait for the second key of a shortcut, also those of another window.
@@ -316,5 +325,7 @@ private:
     bool m_isExiting = false;  // Exit, or the program quits: the window doesn't close into the system tray
     chrono_text::SystemTray *m_tray = nullptr;
     CAboutBox *m_about = nullptr;
+    CUpdater *m_updater = nullptr;
+    CUpdateDialog *m_updateDialog = nullptr;
     std::map<Command, QAction *> m_actions;
 };

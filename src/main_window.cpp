@@ -1,6 +1,7 @@
 #include "main_window.h"
 
 #include "tabs/area_commands.h"
+#include "chrono/updates/c_update_dialog.h"
 #include "tabs/instance_tabs.h"
 #include "tabs/tab_buttons.h"
 #include "tabs/tab_commands.h"
@@ -103,9 +104,10 @@
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// main_window.cpp 1.0.133
+// main_window.cpp 1.0.135
 
 // --- Version history ----------------------------------------------------
+// v1.0.135: The About box has the repository and Check for Update
 // v1.0.133: Uses the Chrono C++ library
 // v0.3.128: The tabs that go to another instance know the folder of the copies
 // v0.3.127: Tabs that go to another instance: Move to New Instance, Open in New Instance, and a tab dragged out of the window
@@ -1029,7 +1031,7 @@ CAboutBox *MainWindow::showAbout()
 {
     if (m_about == nullptr) {
         // The shared About window (application-requirements.md, chapter 16): the program's scaling and the theme's
-        // frame colour; no repository yet, so no link and no Check for Update.
+        // frame colour, the repository's link and Check for Update.
         CAboutBox::setScaling([](int pixelsAtFullSize) { return chrono_text::scaledSize(pixelsAtFullSize); });
         CAboutBox::setFrameColour([] { return chrono_text::themeColour(chrono_text::ThemeColour::Frame); });
         CAboutBox::Program program;
@@ -1039,7 +1041,10 @@ CAboutBox *MainWindow::showAbout()
         program.firstReleaseYear = firstReleaseYear;
         program.icon = windowIcon();
         program.licenseFile = licenseFilePath();
+        program.repositoryUrl = QStringLiteral("https://github.com/rob-vandenberg/chrono-text");
         m_about = new CAboutBox(program, this);
+        if (m_updateDialog != nullptr)
+            m_updateDialog->serve(m_about);
         m_about->setAttribute(Qt::WA_DeleteOnClose);
         connect(m_about, &QObject::destroyed, this, [this] { m_about = nullptr; });
         chrono_text::whenScaled(m_about, [about = m_about] { about->rescale(); });

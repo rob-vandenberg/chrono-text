@@ -18,6 +18,7 @@
 #include "preferences.h"
 
 #include "chrono/message_box/c_message_box.h"
+#include "chrono/updates/c_updater.h"
 #include "documents/all_styles.h"
 #include "documents/column_editor.h"
 #include "documents/text_styler.h"
@@ -64,9 +65,10 @@
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// preferences.cpp 1.0.133
+// preferences.cpp 1.0.135
 
 // --- Version history ----------------------------------------------------
+// v1.0.135: Check for updates in General: the updater, and how often in Export and Import
 // v1.0.133: Uses the Chrono C++ library
 // v0.3.132: Keyboard Shortcuts also starts at 760 x 600 and goes no smaller
 // v0.3.131: The Settings window starts at 760 x 600 and goes no smaller
@@ -487,12 +489,22 @@ void Preferences::save()
 void Preferences::write(QSettings &settings) const
 {
     m_appearance.write(settings);
+    if (const CUpdater *update = updater(); update != nullptr)
+        settings.setValue(QStringLiteral("update/how_often_to_check"), CUpdateCheck::nameOf(update->howOften()));
 }
 
 CGeneralProgram::Values Preferences::read(const QSettings &settings) const
 {
     const Appearance::Values kept = Appearance::kept(settings);
-    return {kept.language, themeOf(kept.theme), kept.scale};
+    const CUpdater *update = updater();
+    const CUpdateCheck::HowOften now = update != nullptr ? update->howOften() : CUpdateCheck::HowOften::Daily;
+    return {kept.language, themeOf(kept.theme), kept.scale,
+            CUpdateCheck::howOftenFromName(settings.value(QStringLiteral("update/how_often_to_check")).toString(), now)};
+}
+
+CUpdater *Preferences::updater() const
+{
+    return m_mainWindow.updater();
 }
 
 QString Preferences::factoryResetText() const
