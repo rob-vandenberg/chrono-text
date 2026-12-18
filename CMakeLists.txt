@@ -1,10 +1,11 @@
 cmake_minimum_required(VERSION 3.16)
-project(chrono-text VERSION 1.0.149 LANGUAGES CXX)
+project(chrono-text VERSION 1.0.150 LANGUAGES CXX)
 
 # --- Version ------------------------------------------------------------
-# CMakeLists.txt 1.0.149
+# CMakeLists.txt 1.0.150
 
 # --- Version history ----------------------------------------------------
+# v1.0.150: The chrono-cpp-library 2.2.10: the rows of the Settings list scale exactly with the window
 # v1.0.149: The Theme Editor has tick boxes for Font family and Font size; a ticked value starts from what it showed grey
 # v1.0.148: line_height becomes line_spacing
 # v1.0.147: Font size (Settings) and Size (Theme Editor) are number fields of 4 to 72 points, applied at once; FontSizeList
@@ -183,8 +184,8 @@ if(POLICY CMP0135)
     cmake_policy(SET CMP0135 NEW)  # the files of the archive get the time of the download
 endif()
 FetchContent_Declare(chrono_cpp_library
-    URL https://github.com/rob-vandenberg/chrono-cpp-library/archive/refs/tags/2.2.8.tar.gz
-    URL_HASH SHA256=69efeedb359d1e8e47162fb528445802acb64a285ee33860709975c382e32744)
+    URL https://github.com/rob-vandenberg/chrono-cpp-library/archive/refs/tags/2.2.10.tar.gz
+    URL_HASH SHA256=12f521c08573b5df20037ca9d72e9e25149ced0f63724da28f3f7ec7e882007d)
 if(NOT DEFINED FETCHCONTENT_SOURCE_DIR_CHRONO_CPP_LIBRARY AND EXISTS "${CMAKE_SOURCE_DIR}/../chrono-cpp-library/CMakeLists.txt")
     set(FETCHCONTENT_SOURCE_DIR_CHRONO_CPP_LIBRARY "${CMAKE_SOURCE_DIR}/../chrono-cpp-library")
 endif()
