@@ -275,7 +275,7 @@
 <context>
     <name>CRegionalFormats</name>
     <message>
-        <location filename="../../chrono-cpp-library/src/chrono/regional_formats/c_regional_formats.cpp" line="+323"/>
+        <location filename="../../chrono-cpp-library/src/chrono/regional_formats/c_regional_formats.cpp" line="+395"/>
         <source>AM</source>
         <translation type="unfinished"></translation>
     </message>
@@ -288,17 +288,17 @@
 <context>
     <name>CRegionalFormatsSection</name>
     <message>
-        <location filename="../../chrono-cpp-library/src/chrono/sections_window/pages/c_regional_formats_section.cpp" line="+150"/>
+        <location filename="../../chrono-cpp-library/src/chrono/sections_window/pages/c_regional_formats_section.cpp" line="+175"/>
         <source>Regional Formats</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+285"/>
+        <location line="+387"/>
         <source>Example: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+13"/>
+        <location line="+14"/>
         <source>Date</source>
         <translation type="unfinished"></translation>
     </message>
@@ -328,7 +328,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location line="+6"/>
         <source>Follow the system</source>
         <translation type="unfinished"></translation>
     </message>
@@ -358,7 +358,28 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+1"/>
+        <source>Custom</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <location line="+12"/>
+        <source>Format</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="-3"/>
+        <source>Short date</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Long date</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+4"/>
         <source>12-hour clock</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4249,7 +4270,7 @@ Open it?</source>
     </message>
     <message>
         <location line="+1"/>
-        <location filename="../src/settings_pages/toolbar_and_menus_page.cpp" line="+99"/>
+        <location filename="../src/settings_pages/toolbar_and_menus_page.cpp" line="+100"/>
         <source>Default</source>
         <translation type="unfinished"></translation>
     </message>
@@ -11498,7 +11519,7 @@ Open it?</source>
 <context>
     <name>Toolbar</name>
     <message>
-        <location filename="../src/toolbar/toolbar.cpp" line="+82"/>
+        <location filename="../src/toolbar/toolbar.cpp" line="+83"/>
         <source>Define your language</source>
         <translation type="unfinished"></translation>
     </message>
