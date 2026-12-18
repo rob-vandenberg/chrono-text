@@ -50,9 +50,11 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// test_settings_pages.cpp 0.3.129
+// test_settings_pages.cpp 0.3.132
 
 // --- Version history ----------------------------------------------------
+// v0.3.132: Keyboard Shortcuts starts at 760, the Theme Editor at 840
+// v0.3.131: The Settings window starts at 760; with a wider font and longer words a page may scroll sideways there
 // v0.3.129: Indentation gets no vertical scroll bar of its own at the first size, and its list fills its group
 // v0.2.98: With a wider font and longer words too, and in the Theme Editor
 // v0.2.96: The window Keyboard Shortcuts too
@@ -213,7 +215,7 @@ void TestSettingsPages::everyPageFitsInTheWindow()
         window = m_preferences->themeEditor();
     }
     QTRY_VERIFY(window->isVisible());
-    const int firstWidth = which == Which::ThemeEditor ? 900 : which == Which::Preferences ? 760 : 840;  // at 100%
+    const int firstWidth = which == Which::ThemeEditor ? 840 : 760;  // at 100%
     constexpr int frame = 10;
     if (longerWords == 0)
         QVERIFY2(qAbs(window->width() - firstWidth * scale / 100) <= frame, qPrintable(QString::number(window->width())));

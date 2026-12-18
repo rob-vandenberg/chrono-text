@@ -64,9 +64,10 @@
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// preferences.cpp 0.3.131
+// preferences.cpp 0.3.132
 
 // --- Version history ----------------------------------------------------
+// v0.3.132: Keyboard Shortcuts also starts at 760 x 600 and goes no smaller
 // v0.3.131: The Settings window starts at 760 x 600 and goes no smaller
 // v0.2.117: Localization stands between Search and Languages
 // v0.2.114: The windows with lists of fonts look for new ones when they open
@@ -123,8 +124,7 @@ SearchOptions choicesOf(SearchOptions options)
     return options;
 }
 
-constexpr QSize firstSize(840, 600);  // of the windows with sections
-constexpr QSize settingsSize(760, 600);  // the first and the smallest of the Settings window
+constexpr QSize settingsSize(760, 600);  // the first and the smallest of the Settings window and of Keyboard Shortcuts
 
 // Opens the window, or brings the open one to the front.
 void bringForward(QWidget *window)
@@ -308,7 +308,7 @@ CShortcutsWindow *Preferences::makeShortcuts()
     auto *window = new CShortcutsWindow(QStringLiteral("Chrono Text"), &m_settings, commands,
                                 {[&commands] { return shortcuts_file::parts(commands); },
                                  [this, &commands, choices](const QString &path) { return readForShortcuts(path, commands, *choices, m_shortcuts); }},
-                                firstSize, &m_mainWindow);
+                                settingsSize, settingsSize, &m_mainWindow);
     window->setImportDialogSetup([choices](QFileDialog &dialog) { addImportChoices(dialog, *choices); });
     return window;
 }

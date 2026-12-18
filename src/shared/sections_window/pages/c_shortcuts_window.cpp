@@ -27,9 +27,10 @@
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// c_shortcuts_window.cpp 0.2.104
+// c_shortcuts_window.cpp 0.3.132
 
 // --- Version history ----------------------------------------------------
+// v0.3.132: A smallest size of its own
 // v0.2.104: Import is no longer only from a file
 // v0.2.97: It has Import and Export when the program writes and reads its file
 // v0.2.96: Initial release
@@ -41,8 +42,9 @@ const QString pageKey = QStringLiteral("shortcuts-window/page");
 
 } // namespace
 
-CShortcutsWindow::CShortcutsWindow(const QString &programName, QSettings *settings, CShortcutProgram &program, File file, QSize firstSize, QWidget *parent)
-    : CSettingsWindow(programName, settings, QStringLiteral("shortcuts-window/place"), firstSize,
+CShortcutsWindow::CShortcutsWindow(const QString &programName, QSettings *settings, CShortcutProgram &program, File file, QSize firstSize, QSize smallestSize,
+                                   QWidget *parent)
+    : CSettingsWindow(programName, settings, QStringLiteral("shortcuts-window/place"), firstSize, smallestSize,
                       file.parts && file.read ? Files::ImportAndExport : Files::None, parent)
     , m_programName(programName)
     , m_file(std::move(file))

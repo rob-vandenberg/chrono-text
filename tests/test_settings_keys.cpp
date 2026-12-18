@@ -51,9 +51,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_settings_keys.cpp 0.3.129
+// test_settings_keys.cpp 0.3.131
 
 // --- Version history ----------------------------------------------------
+// v0.3.131: The smallest size is handed in
 // v0.3.129: Multi-instance among the sections; the search word is "instance", found on every desktop
 // v0.2.120: A key of the number pad is named Num5
 // v0.2.117: Localization stands between Search and Languages

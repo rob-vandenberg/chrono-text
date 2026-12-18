@@ -42,9 +42,10 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// test_settings_window.cpp 0.2.109
+// test_settings_window.cpp 0.3.131
 
 // --- Version history ----------------------------------------------------
+// v0.3.131: The smallest size is handed in
 // v0.2.109: A section can be taken away
 // v0.1.67: The style of the program, whose buttons follow the scaling
 // v0.1.53: The window is a dialog with the buttons of a window

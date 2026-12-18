@@ -40,9 +40,10 @@
 #include <numeric>
 
 // --- Version ------------------------------------------------------------
-// c_sections_window.cpp 0.2.110
+// c_sections_window.cpp 0.3.132
 
 // --- Version history ----------------------------------------------------
+// v0.3.132: Tab goes by the part of a field that shows, not by the part that its scroll area hides
 // v0.2.110: A text and buttons at the right of the rows of the list; a sentence above the buttons
 // v0.2.109: A section can be taken away
 // v0.2.103: Shortcuts of two keys in a row
@@ -564,8 +565,12 @@ QList<QWidget *> CSectionsWindow::tabStops(const QWidget *part) const
             continue;  // a dropdown's list
         // The field with the focus also when it was just hidden or greyed: Tab goes on from its place.
         const bool isStop = (field->focusPolicy() & Qt::TabFocus) != 0 && field->focusProxy() == nullptr && field->isEnabled() && field->isVisibleTo(this);
-        if (isStop || field == focusWidget())
-            stops.push_back({field, QRect(field->mapTo(this, QPoint()), field->size())});
+        if (isStop || field == focusWidget()) {
+            // Where it shows: a field partly scrolled out of its area takes its place by what is seen of it.
+            const QRect seen = field->visibleRegion().boundingRect();
+            const QRect place = seen.isEmpty() ? field->rect() : seen;
+            stops.push_back({field, QRect(field->mapTo(this, place.topLeft()), place.size())});
+        }
     }
     std::stable_sort(stops.begin(), stops.end(), [](const Stop &a, const Stop &b) { return a.place.top() < b.place.top(); });
     // Fields beside each other may differ in height: a line holds those whose middle is in the height of its first.

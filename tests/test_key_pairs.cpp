@@ -64,9 +64,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_key_pairs.cpp 0.2.120
+// test_key_pairs.cpp 0.3.132
 
 // --- Version history ----------------------------------------------------
+// v0.3.132: The smallest size of Keyboard Shortcuts is handed in
 // v0.2.120: Keys of the number pad: their own commands and their names
 // v0.2.113: The width of the question, and the colours in the window that asks for a key
 // v0.2.111: A key in use can always be re-assigned; the question
@@ -796,7 +797,7 @@ void TestKeyPairs::menusHintsAndPagesShowThePair()
 {
     give(fresh, {key("Ctrl+K, Ctrl+N")});
     QCOMPARE(action(Command::New)->shortcut().toString(QKeySequence::NativeText), QString("Ctrl+K, Ctrl+N"));
-    CShortcutsWindow window("Chrono Text", nullptr, commands(), {}, QSize(900, 600));
+    CShortcutsWindow window("Chrono Text", nullptr, commands(), {}, QSize(900, 600), QSize(760, 0));
     auto *page = qobject_cast<CKeyboardShortcutsSection *>(window.section(0));
     QCOMPARE(page->shownKeys(fresh), QStringList({"Ctrl+K, Ctrl+N"}));
     window.searchField()->setText("ctrl+k, ctrl+n");

@@ -23,9 +23,10 @@ class CShortcutProgram;
 struct CImportedSettings;
 
 // --- Version ------------------------------------------------------------
-// c_shortcuts_window.h 0.2.97
+// c_shortcuts_window.h 0.3.132
 
 // --- Version history ----------------------------------------------------
+// v0.3.132: A smallest size of its own
 // v0.2.97: It has Import and Export when the program writes and reads its file
 // v0.2.96: Initial release
 
@@ -41,7 +42,8 @@ public:
         std::function<QJsonObject()> parts;
         FileReader read;
     };
-    CShortcutsWindow(const QString &programName, QSettings *settings, CShortcutProgram &program, File file, QSize firstSize, QWidget *parent = nullptr);
+    CShortcutsWindow(const QString &programName, QSettings *settings, CShortcutProgram &program, File file, QSize firstSize, QSize smallestSize,
+                     QWidget *parent = nullptr);
 
     QJsonObject fileParts() const override { return m_file.parts ? m_file.parts() : QJsonObject(); }
 

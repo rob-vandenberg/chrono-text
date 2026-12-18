@@ -44,9 +44,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// c_theme_editor.cpp 0.2.72
+// c_theme_editor.cpp 0.3.132
 
 // --- Version history ----------------------------------------------------
+// v0.3.132: It starts at 840 x 790 and goes no smaller than 760 x 600
 // v0.2.72: The list of search results
 // v0.1.68: The list of More... is gone
 // v0.1.64: The languages have their names of the Language menu; a new theme says what it is a copy of
@@ -59,8 +60,8 @@ namespace chrono_text {
 
 namespace {
 
-constexpr QSize firstSize(900, 820);
-constexpr QSize smallestSize(840, 480);
+constexpr QSize firstSize(840, 790);
+constexpr QSize smallestSize(760, 600);
 constexpr int shownItems = 20;  // before the list needs a scroll bar
 constexpr int widestThemeList = 320;
 constexpr int smallButton = 28;

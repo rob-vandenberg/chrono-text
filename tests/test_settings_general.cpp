@@ -60,9 +60,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_settings_general.cpp 0.2.122
+// test_settings_general.cpp 0.3.131
 
 // --- Version history ----------------------------------------------------
+// v0.3.131: The section numbers after Multi-instance; the Settings window goes no smaller than 760 x 600
 // v0.2.122: The slider of the scale is a CArrowSlider
 // v0.2.117: Localization stands between Search and Languages
 // v0.2.106: Delete All Settings names the macros

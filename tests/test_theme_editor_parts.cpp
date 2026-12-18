@@ -17,10 +17,14 @@
 
 #include "theme_editor_fixture.h"
 
+#include <QAbstractScrollArea>
+#include <QScrollBar>
+
 // --- Version ------------------------------------------------------------
-// test_theme_editor_parts.cpp 0.2.123
+// test_theme_editor_parts.cpp 0.3.132
 
 // --- Version history ----------------------------------------------------
+// v0.3.132: The Theme Editor starts at 840 x 790; the colors are measured with the page at the top, as it opens; Tab from the sample
 // v0.2.123: The new default themes, Chrono Light and Chrono Dark
 // v0.2.116: Settings › Theme has the box Only monospaced too
 // v0.2.105: Every part that a sample shows is in view at the first width
@@ -474,7 +478,7 @@ void TestThemeEditorParts::whatComesLaterIsGrey()
     QVERIFY(!isEnabled("Other tabs"));
     // The colors of the part are in view at the first size of the window, which the screen of the test is too low for.
     const QWidget *view = page()->parentWidget()->parentWidget();
-    constexpr int firstHeight = 820;
+    constexpr int firstHeight = 790;
     const int missing = std::max(0, firstHeight - window()->height());
     for (const QCheckBox *box : page()->allStylesBoxes())
         QVERIFY(box->isVisible());
@@ -484,6 +488,8 @@ void TestThemeEditorParts::whatComesLaterIsGrey()
             lowest = box;
     }
     QVERIFY(lowest != nullptr && lowest->isVisible());
+    // With the page at the top, as the window opens.
+    qobject_cast<QAbstractScrollArea *>(view->parentWidget())->verticalScrollBar()->setValue(0);
     QTRY_VERIFY(lowest->mapTo(view, QPoint(0, lowest->height())).y() <= view->height() + missing);
 }
 

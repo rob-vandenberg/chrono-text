@@ -1,10 +1,11 @@
 cmake_minimum_required(VERSION 3.16)
-project(chrono-text VERSION 0.3.131 LANGUAGES CXX)
+project(chrono-text VERSION 0.3.132 LANGUAGES CXX)
 
 # --- Version ------------------------------------------------------------
-# CMakeLists.txt 0.3.131
+# CMakeLists.txt 0.3.132
 
 # --- Version history ----------------------------------------------------
+# v0.3.132: Keyboard Shortcuts 760 x 600, the Theme Editor 840 x 790; a shorter All languages sample
 # v0.3.131: The Settings window starts at 760 x 600 and goes no smaller
 # v0.3.130: Find in Files in the tray menu
 # v0.3.129: The language list of Indentation fills its group

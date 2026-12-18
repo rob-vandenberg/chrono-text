@@ -360,10 +360,10 @@ to 4), and the owner's decisions.
    desktop's own order. Every change takes effect at once. Apply is greyed while nothing differs from what was saved. Cancel, Esc and the close button
    ask "Save the changes you made in Settings?" (Discard, Save, Cancel) when something was not saved; Discard puts
    everything back. Restore Defaults asks first and changes only the active section. Enter never presses OK. The window scales with the UI
-   scaling; it is at least 760 px wide and as high as General needs without a scroll bar. The buttons under the page always have the same room between them, at every scaling; the window is never narrower than they need.
+   scaling; at 100% its content opens at 760 x 600 and is never smaller, and never lower than General needs without a scroll bar. Keyboard Shortcuts opens at 760 x 600 and is never smaller; the Theme Editor opens at 840 x 790 and is never smaller than 760 x 600. A size the person gave a window earlier is kept; only the smallest size applies to it. The buttons under the page always have the same room between them, at every scaling; the window is never narrower than they need.
    No page of Preferences, Keyboard Shortcuts or the Theme Editor has a scroll bar at the bottom at the first size of its window, also with a wider font
    or in a language with longer words: the fields for a folder or an address take the room in their row and get narrower first, down to about 120 pixels at
-   100%, and long words go on a second line.
+   100%, and long words go on a second line. The one exception: in the Settings window at its first width of 760, with both a wider font and longer words, a page may scroll sideways (the owner, Q115).
 4. Settings › Preferences... (after Language, Ctrl+,) opens the window, or brings the open one to the front, also when it is
    minimized. Leaving the program asks about unsaved changes in it first. The window always stays above the main window, which stays
    usable, and not above other programs; it can be minimized and maximized (the owner, 15 December 2026). Of it, Find and the questions, what
@@ -473,7 +473,7 @@ to 4), and the owner's decisions.
          fold margin where the language can fold, with the block at the caret lit, indent guides, a lit pair of brackets and a bracket without a partner. The fold signs have
          the style of Settings, or boxes when that is None. All languages also shows a folded block, the arrows at hidden lines, the signs for spaces, tabs, line ends and
          wrapped lines, the vertical edge, text selected at more places, every mark, the same word, a match while searching, links, matching tags, the Auto-Completion list,
-         the parameter box and text of an input method, one thing on a line with words that say what it is. It shows everything, whatever is switched off in Settings,
+         the parameter box and text of an input method, in 16 lines, each with words that say what it shows. It shows everything, whatever is switched off in Settings,
          in the colors as they are being edited. A click anywhere, also in a margin, only chooses that part: it never folds, sets a bookmark or opens a link.
          In the margin of the fold signs a click on a sign chooses the signs, and anywhere else that margin. The bar of the changed lines looks as narrow as in the text area, but for the mouse and
          its frame it is 2 px wider at both sides (8 px at 100%), except where a bookmark or a fold sign stands.

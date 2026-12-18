@@ -33,9 +33,10 @@ class QFileDialog;
 class QPushButton;
 
 // --- Version ------------------------------------------------------------
-// c_settings_window.h 0.3.131
+// c_settings_window.h 0.3.132
 
 // --- Version history ----------------------------------------------------
+// v0.3.132: The window of a part of the settings has a smallest size of its own
 // v0.3.131: The Settings window can have a smallest height of its own
 // v0.2.109: Restore Defaults for all pages at once
 // v0.2.105: Import opens the window for a file at once; a program can add something to that window
@@ -122,7 +123,8 @@ protected:
     // For a window with a part of the settings of the program: its place has a key of its own, and Import and Export stay away when the files
     // of the Settings window hold its settings, or nothing writes and reads its own. It calls showTexts() once it is made.
     enum class Files { ImportAndExport, None };
-    CSettingsWindow(const QString &programName, QSettings *settings, const QString &placeKey, QSize firstSize, Files files, QWidget *parent);
+    CSettingsWindow(const QString &programName, QSettings *settings, const QString &placeKey, QSize firstSize, QSize smallestSize, Files files,
+                    QWidget *parent);
     // In the language in use.
     virtual QString titleText() const;
     virtual QString closeQuestion() const;
@@ -149,8 +151,6 @@ protected:
     QSize smallestContent() const override;
 
 private:
-    CSettingsWindow(const QString &programName, QSettings *settings, const QString &placeKey, QSize firstSize, QSize smallestSize, Files files,
-                    QWidget *parent);
     void showApply();
     void showRestoreDefaults();
     CSettingsSection *restorer() const;
