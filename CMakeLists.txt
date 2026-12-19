@@ -1,10 +1,11 @@
 cmake_minimum_required(VERSION 3.16)
-project(chrono-text VERSION 1.0.150 LANGUAGES CXX)
+project(chrono-text VERSION 1.0.151 LANGUAGES CXX)
 
 # --- Version ------------------------------------------------------------
-# CMakeLists.txt 1.0.150
+# CMakeLists.txt 1.0.151
 
 # --- Version history ----------------------------------------------------
+# v1.0.151: The chrono-cpp-library 2.2.11: one loop draws every tick mark; list rows divide their room (decision 270); test_list_room
 # v1.0.150: The chrono-cpp-library 2.2.10: the rows of the Settings list scale exactly with the window
 # v1.0.149: The Theme Editor has tick boxes for Font family and Font size; a ticked value starts from what it showed grey
 # v1.0.148: line_height becomes line_spacing
@@ -184,8 +185,8 @@ if(POLICY CMP0135)
     cmake_policy(SET CMP0135 NEW)  # the files of the archive get the time of the download
 endif()
 FetchContent_Declare(chrono_cpp_library
-    URL https://github.com/rob-vandenberg/chrono-cpp-library/archive/refs/tags/2.2.10.tar.gz
-    URL_HASH SHA256=12f521c08573b5df20037ca9d72e9e25149ced0f63724da28f3f7ec7e882007d)
+    URL https://github.com/rob-vandenberg/chrono-cpp-library/archive/refs/tags/2.2.11.tar.gz
+    URL_HASH SHA256=14486f570a6a6894baa635fb28fd589e17769efa93345e0b75a3ac64627d449f)
 if(NOT DEFINED FETCHCONTENT_SOURCE_DIR_CHRONO_CPP_LIBRARY AND EXISTS "${CMAKE_SOURCE_DIR}/../chrono-cpp-library/CMakeLists.txt")
     set(FETCHCONTENT_SOURCE_DIR_CHRONO_CPP_LIBRARY "${CMAKE_SOURCE_DIR}/../chrono-cpp-library")
 endif()
@@ -872,6 +873,12 @@ target_compile_options(test_settings_pages PRIVATE -Wall -Wextra -Wpedantic)
 target_link_libraries(test_settings_pages PRIVATE chrono_text_core Qt6::Test)
 add_test(NAME test_settings_pages COMMAND test_settings_pages)
 set_tests_properties(test_settings_pages PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_QPA_PLATFORM=offscreen:configfile=${CMAKE_SOURCE_DIR}/tests/test_popup_placement.json")
+add_executable(test_list_room tests/test_list_room.cpp)
+target_compile_options(test_list_room PRIVATE -Wall -Wextra -Wpedantic)
+target_link_libraries(test_list_room PRIVATE chrono_text_core Qt6::Test)
+add_test(NAME test_list_room COMMAND test_list_room)
+# A screen of 2560 x 1440, so the windows fit at 200% and are not bounded by it
+set_tests_properties(test_list_room PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_QPA_PLATFORM=offscreen:configfile=${CMAKE_SOURCE_DIR}/tests/test_list_room.json")
 add_executable(test_file_types tests/test_file_types.cpp)
 target_compile_options(test_file_types PRIVATE -Wall -Wextra -Wpedantic)
 target_link_libraries(test_file_types PRIVATE chrono_text_core Qt6::Test)
