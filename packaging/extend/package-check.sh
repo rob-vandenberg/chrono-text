@@ -6,9 +6,10 @@
 # Copyright (C) 2026 Rob Vandenberg
 #
 # --- Version ------------------------------------------------------------
-# package-check.sh 1.0.137
+# package-check.sh 1.1.152
 #
 # --- Version history ----------------------------------------------------
+# v1.1.152: The desktop entry names the file types, text/plain among them, for Open With
 # v1.0.137: The TLS plugin and OpenSSL, so the update reaches GitHub
 # v0.2.116: The fonts Source Code Pro and Roboto Mono and their licences
 # v0.2.114: The fonts of Cascadia and their licence
@@ -27,6 +28,7 @@ set -u
 
 [ -s /usr/share/applications/chrono-text.desktop ] || { echo "THE DESKTOP ENTRY IS MISSING"; exit 1; }
 grep -qx "Exec=chrono-text %F" /usr/share/applications/chrono-text.desktop || { echo "THE DESKTOP ENTRY DOES NOT TAKE FILES"; exit 1; }
+grep -q "^MimeType=.*text/plain;" /usr/share/applications/chrono-text.desktop || { echo "THE DESKTOP ENTRY NAMES NO FILE TYPES"; exit 1; }
 [ -s /usr/share/icons/hicolor/scalable/apps/chrono-text.svg ] || { echo "THE APPLICATION ICON IS MISSING"; exit 1; }
 [ -s /usr/share/metainfo/io.github.rob_vandenberg.chrono_text.metainfo.xml ] || { echo "THE APP DESCRIPTION IS MISSING"; exit 1; }
 [ -s /opt/chrono-text/licences/scintilla/License.txt ] || { echo "SCINTILLA'S LICENCE IS MISSING"; exit 1; }

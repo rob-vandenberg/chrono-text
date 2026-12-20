@@ -20,3 +20,6 @@ third_party/boost-regex/example/
 third_party/boost-regex/performance/
 third_party/boost-regex/test/
 third_party/boost-regex/tools/
+
+# Local test images of the package tests: private, built on this computer only
+packaging/test-images/

@@ -1,10 +1,11 @@
 cmake_minimum_required(VERSION 3.16)
-project(chrono-text VERSION 1.0.151 LANGUAGES CXX)
+project(chrono-text VERSION 1.1.152 LANGUAGES CXX)
 
 # --- Version ------------------------------------------------------------
-# CMakeLists.txt 1.0.151
+# CMakeLists.txt 1.1.152
 
 # --- Version history ----------------------------------------------------
+# v1.1.152: The desktop entry names every text file type, for Open With (decision 273); test_desktop_file_types
 # v1.0.151: The chrono-cpp-library 2.2.11: one loop draws every tick mark; list rows divide their room (decision 270); test_list_room
 # v1.0.150: The chrono-cpp-library 2.2.10: the rows of the Settings list scale exactly with the window
 # v1.0.149: The Theme Editor has tick boxes for Font family and Font size; a ticked value starts from what it showed grey
@@ -873,6 +874,12 @@ target_compile_options(test_settings_pages PRIVATE -Wall -Wextra -Wpedantic)
 target_link_libraries(test_settings_pages PRIVATE chrono_text_core Qt6::Test)
 add_test(NAME test_settings_pages COMMAND test_settings_pages)
 set_tests_properties(test_settings_pages PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_QPA_PLATFORM=offscreen:configfile=${CMAKE_SOURCE_DIR}/tests/test_popup_placement.json")
+add_executable(test_desktop_file_types tests/test_desktop_file_types.cpp)
+target_compile_options(test_desktop_file_types PRIVATE -Wall -Wextra -Wpedantic)
+target_compile_definitions(test_desktop_file_types PRIVATE LAUNCHER_PATH="${CMAKE_SOURCE_DIR}/packaging/chrono-text.desktop")
+target_link_libraries(test_desktop_file_types PRIVATE chrono_text_core Qt6::Test)
+add_test(NAME test_desktop_file_types COMMAND test_desktop_file_types)
+set_tests_properties(test_desktop_file_types PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
 add_executable(test_list_room tests/test_list_room.cpp)
 target_compile_options(test_list_room PRIVATE -Wall -Wextra -Wpedantic)
 target_link_libraries(test_list_room PRIVATE chrono_text_core Qt6::Test)
