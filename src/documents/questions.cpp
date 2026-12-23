@@ -22,9 +22,10 @@
 #include <QCoreApplication>
 
 // --- Version ------------------------------------------------------------
-// questions.cpp 1.2.156
+// questions.cpp 1.2.163
 
 // --- Version history ----------------------------------------------------
+// v1.2.163: Icons on OK, Cancel, Yes and No
 // v1.2.156: The shared CDialogBox
 // v1.0.133: Uses the Chrono C++ library
 // v0.2.93: Which settings to keep
@@ -37,21 +38,22 @@ namespace chrono_text {
 
 namespace {
 
-QString buttonText(Answer answer)
+// With the icon of the predefined button, where there is one.
+CDialogBox::Button buttonOf(Answer answer)
 {
     switch (answer) {
     case Answer::Ok:
-        return QCoreApplication::translate("Questions", "OK");
+        return {CDialogBox::Ok, QCoreApplication::translate("Questions", "OK")};
     case Answer::Yes:
-        return QCoreApplication::translate("Questions", "&Yes");
+        return {CDialogBox::Yes, QCoreApplication::translate("Questions", "&Yes")};
     case Answer::No:
-        return QCoreApplication::translate("Questions", "&No");
+        return {CDialogBox::No, QCoreApplication::translate("Questions", "&No")};
     case Answer::Cancel:
-        return QCoreApplication::translate("Questions", "&Cancel");
+        return {CDialogBox::Cancel, QCoreApplication::translate("Questions", "&Cancel")};
     case Answer::YesToAll:
-        return QCoreApplication::translate("Questions", "Yes to &all");
+        return {CDialogBox::YesToAll, QCoreApplication::translate("Questions", "Yes to &all")};
     case Answer::NoToAll:
-        return QCoreApplication::translate("Questions", "N&o to all");
+        return {CDialogBox::NoToAll, QCoreApplication::translate("Questions", "N&o to all")};
     case Answer::AlwaysYes:
         return QCoreApplication::translate("Questions", "&Always Yes");
     case Answer::Clear:
@@ -87,17 +89,17 @@ Answer askWithMessageBox(QWidget *parent, const Question &question)
 {
     CDialogBox::Buttons::Group buttons;
     for (Answer answer : question.answers)
-        buttons.append(buttonText(answer));
+        buttons.append(buttonOf(answer));
     CDialogBox box(question.title, question.text, typeOf(question.kind), {{}, buttons}, parent);
-    box.setDefaultButton(buttonText(question.defaultAnswer));
+    box.setDefaultButton(buttonOf(question.defaultAnswer));
     // Esc and the close button: Cancel, else No, else the only button.
     for (Answer answer : {Answer::No, Answer::Cancel}) {
-        if (box.pushButton(buttonText(answer)) != nullptr)
-            box.setEscapeButton(buttonText(answer));
+        if (box.pushButton(buttonOf(answer)) != nullptr)
+            box.setEscapeButton(buttonOf(answer));
     }
     const CDialogBox::Button clicked = box.ask();
     for (Answer answer : question.answers) {
-        if (clicked == buttonText(answer))
+        if (clicked == buttonOf(answer))
             return answer;
     }
     for (Answer answer : question.answers) {

@@ -1,10 +1,11 @@
 cmake_minimum_required(VERSION 3.16)
-project(chrono-text VERSION 1.2.162 LANGUAGES CXX)
+project(chrono-text VERSION 1.2.163 LANGUAGES CXX)
 
 # --- Version ------------------------------------------------------------
-# CMakeLists.txt 1.2.162
+# CMakeLists.txt 1.2.163
 
 # --- Version history ----------------------------------------------------
+# v1.2.163: Only the version
 # v1.2.162: chrono-cpp-library 7.0.86
 # v1.2.161: src/ui-themes; test_colors_in_code; chrono-cpp-library 7.0.84
 # v1.2.160: src/editor_themes, the sections of Settings, desktop_programs, the test files in tests/data; chrono-cpp-library 7.0.83

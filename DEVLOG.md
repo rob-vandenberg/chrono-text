@@ -755,3 +755,7 @@ The window with the settings is called Preferences, in its title, its questions 
 OK and Cancel have their icons in every window, and between the last field and the buttons is 24 pixels everywhere: a message stands in that room (`CDialogWindow::setMessageLine`) and no longer keeps room of its own.
 In the Theme Editor "From ... in All languages" stands to the right of its own color, and 22 samples are 20 lines at most, with the same parts in them, so that no page of a language needs a scroll bar at 840 x 790.
 Cancel of the progress of printing has its icon too. The Chrono C++ library is 7.0.86.
+
+## 1.2.163 (23 December 2026)
+
+OK, Cancel, Yes and No have their icons in the questions about documents too, such as the one about saving a file.

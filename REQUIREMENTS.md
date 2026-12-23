@@ -112,7 +112,7 @@ The detailed features are worked out with the owner in brainstorms, and added he
    6. What is blocked gets no keys and no mouse, can't be closed by its close button, and goes on working: it can be moved, minimized and
       maximized. A dialog stands above this program only, never above another.
    7. The desktop makes the title bar, and KDE gives buttons that a window doesn't ask for: on Wayland a minimize button to every window, and everywhere a
-      maximize button to every window that can be resized. On X11 none of these windows has a minimize button in KDE either, nor has a window for files, colours or printing; they are not in
+      maximize button to every window that can be resized. So Find, whose height stays the same however it is resized, gets one too in KDE, and is as large as the screen while it is maximized. On X11 none of these windows has a minimize button in KDE either, nor has a window for files, colours or printing; they are not in
       Alt+Tab there (the owner, 23 December 2026). Only one that opens while the main window is minimized or in the system tray still gets the button there.
 
 ### Menus

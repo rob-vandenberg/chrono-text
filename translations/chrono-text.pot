@@ -694,102 +694,102 @@ msgid ""
 "isn't allowed."
 msgstr ""
 
-#: ../../chrono-cpp-library/src/chrono/updates/c_update_steps.cpp:123
+#: ../../chrono-cpp-library/src/chrono/updates/c_update_steps.cpp:124
 #, qt-format
 msgctxt "CUpdateSteps|"
 msgid "What is new in version %1 (on GitHub)"
 msgstr ""
 
-#: ../../chrono-cpp-library/src/chrono/updates/c_update_steps.cpp:125
+#: ../../chrono-cpp-library/src/chrono/updates/c_update_steps.cpp:126
 #, qt-format
 msgctxt "CUpdateSteps|"
 msgid "Saved in %1"
 msgstr ""
 
-#: ../../chrono-cpp-library/src/chrono/updates/c_update_steps.cpp:365
+#: ../../chrono-cpp-library/src/chrono/updates/c_update_steps.cpp:366
 msgctxt "CUpdateSteps|"
 msgid "Downloading update"
 msgstr ""
 
-#: ../../chrono-cpp-library/src/chrono/updates/c_update_steps.cpp:365
+#: ../../chrono-cpp-library/src/chrono/updates/c_update_steps.cpp:366
 msgctxt "CUpdateSteps|"
 msgid "Stop"
 msgstr ""
 
-#: ../../chrono-cpp-library/src/chrono/updates/c_update_steps.cpp:369
+#: ../../chrono-cpp-library/src/chrono/updates/c_update_steps.cpp:370
 msgctxt "CUpdateSteps|"
 msgid "Update downloaded"
 msgstr ""
 
-#: ../../chrono-cpp-library/src/chrono/updates/c_update_steps.cpp:369
+#: ../../chrono-cpp-library/src/chrono/updates/c_update_steps.cpp:370
 msgctxt "CUpdateSteps|"
 msgid "Install"
 msgstr ""
 
-#: ../../chrono-cpp-library/src/chrono/updates/c_update_steps.cpp:370
-#: ../../chrono-cpp-library/src/chrono/updates/c_update_steps.cpp:388
+#: ../../chrono-cpp-library/src/chrono/updates/c_update_steps.cpp:371
+#: ../../chrono-cpp-library/src/chrono/updates/c_update_steps.cpp:389
 msgctxt "CUpdateSteps|"
 msgid "Close"
 msgstr ""
 
-#: ../../chrono-cpp-library/src/chrono/updates/c_update_steps.cpp:374
+#: ../../chrono-cpp-library/src/chrono/updates/c_update_steps.cpp:375
 msgctxt "CUpdateSteps|"
 msgid "Installing update"
 msgstr ""
 
-#: ../../chrono-cpp-library/src/chrono/updates/c_update_steps.cpp:374
+#: ../../chrono-cpp-library/src/chrono/updates/c_update_steps.cpp:375
 msgctxt "CUpdateSteps|"
 msgid "Cancel"
 msgstr ""
 
-#: ../../chrono-cpp-library/src/chrono/updates/c_update_steps.cpp:380
+#: ../../chrono-cpp-library/src/chrono/updates/c_update_steps.cpp:381
 msgctxt "CUpdateSteps|"
 msgid "Update complete"
 msgstr ""
 
-#: ../../chrono-cpp-library/src/chrono/updates/c_update_steps.cpp:380
+#: ../../chrono-cpp-library/src/chrono/updates/c_update_steps.cpp:381
 msgctxt "CUpdateSteps|"
 msgid "Restart"
 msgstr ""
 
-#: ../../chrono-cpp-library/src/chrono/updates/c_update_steps.cpp:381
+#: ../../chrono-cpp-library/src/chrono/updates/c_update_steps.cpp:382
 msgctxt "CUpdateSteps|"
 msgid "Later"
 msgstr ""
 
-#: ../../chrono-cpp-library/src/chrono/updates/c_update_steps.cpp:386
+#: ../../chrono-cpp-library/src/chrono/updates/c_update_steps.cpp:387
 msgctxt "CUpdateSteps|"
 msgid "Update available"
 msgstr ""
 
-#: ../../chrono-cpp-library/src/chrono/updates/c_update_steps.cpp:386
+#: ../../chrono-cpp-library/src/chrono/updates/c_update_steps.cpp:387
 msgctxt "CUpdateSteps|"
 msgid "Skip This Update"
 msgstr ""
 
-#: ../../chrono-cpp-library/src/chrono/updates/c_update_steps.cpp:387
+#: ../../chrono-cpp-library/src/chrono/updates/c_update_steps.cpp:388
 msgctxt "CUpdateSteps|"
 msgid "Update"
 msgstr ""
 
-#: ../../chrono-cpp-library/src/chrono/updates/c_update_steps.cpp:429
+#: ../../chrono-cpp-library/src/chrono/updates/c_update_steps.cpp:430
 msgctxt "CUpdateSteps|"
 msgid "Download stopped"
 msgstr ""
 
-#: ../../chrono-cpp-library/src/chrono/updates/c_update_steps.cpp:429
+#: ../../chrono-cpp-library/src/chrono/updates/c_update_steps.cpp:430
 msgctxt "CUpdateSteps|"
 msgid ""
 "The download has been stopped.\n"
 "The partially downloaded file has been removed."
 msgstr ""
 
-#: ../../chrono-cpp-library/src/chrono/updates/c_update_steps.cpp:439
+#: ../../chrono-cpp-library/src/chrono/updates/c_update_steps.cpp:440
 msgctxt "CUpdateSteps|"
 msgid "Installation cancelled"
 msgstr ""
 
-#: ../../chrono-cpp-library/src/chrono/updates/c_update_steps.cpp:439
+#: ../../chrono-cpp-library/src/chrono/updates/c_update_steps.cpp:440
 msgctxt "CUpdateSteps|"
 msgid ""
 "The installation has been cancelled.\n"
@@ -4040,57 +4040,57 @@ msgctxt "QMessageBox|"
 msgid "About Qt"
 msgstr ""
 
-#: ../src/documents/questions.cpp:44
+#: ../src/documents/questions.cpp:46
 msgctxt "Questions|"
 msgid "OK"
 msgstr ""
 
-#: ../src/documents/questions.cpp:46
+#: ../src/documents/questions.cpp:48
 msgctxt "Questions|"
 msgid "&Yes"
 msgstr ""
 
-#: ../src/documents/questions.cpp:48
+#: ../src/documents/questions.cpp:50
 msgctxt "Questions|"
 msgid "&No"
 msgstr ""
 
-#: ../src/documents/questions.cpp:50
+#: ../src/documents/questions.cpp:52
 msgctxt "Questions|"
 msgid "&Cancel"
 msgstr ""
 
-#: ../src/documents/questions.cpp:52
+#: ../src/documents/questions.cpp:54
 msgctxt "Questions|"
 msgid "Yes to &all"
 msgstr ""
 
-#: ../src/documents/questions.cpp:54
+#: ../src/documents/questions.cpp:56
 msgctxt "Questions|"
 msgid "N&o to all"
 msgstr ""
 
-#: ../src/documents/questions.cpp:56
+#: ../src/documents/questions.cpp:58
 msgctxt "Questions|"
 msgid "&Always Yes"
 msgstr ""
 
-#: ../src/documents/questions.cpp:58
+#: ../src/documents/questions.cpp:60
 msgctxt "Questions|"
 msgid "C&lear"
 msgstr ""
 
-#: ../src/documents/questions.cpp:60
+#: ../src/documents/questions.cpp:62
 msgctxt "Questions|"
 msgid "&Replace"
 msgstr ""
 
-#: ../src/documents/questions.cpp:62
+#: ../src/documents/questions.cpp:64
 msgctxt "Questions|"
 msgid "&The settings of now"
 msgstr ""
 
-#: ../src/documents/questions.cpp:64
+#: ../src/documents/questions.cpp:66
 msgctxt "Questions|"
 msgid "Those in the &folder"
 msgstr ""

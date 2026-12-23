@@ -703,7 +703,7 @@
 <context>
     <name>CUpdateSteps</name>
     <message>
-        <location filename="../../chrono-cpp-library/src/chrono/updates/c_update_steps.cpp" line="+123"/>
+        <location filename="../../chrono-cpp-library/src/chrono/updates/c_update_steps.cpp" line="+124"/>
         <source>What is new in version %1 (on GitHub)</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4096,7 +4096,7 @@ Open it?</source>
 <context>
     <name>Questions</name>
     <message>
-        <location filename="../src/documents/questions.cpp" line="+44"/>
+        <location filename="../src/documents/questions.cpp" line="+46"/>
         <source>OK</source>
         <translation type="unfinished"></translation>
     </message>
