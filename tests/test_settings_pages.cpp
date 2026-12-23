@@ -29,7 +29,7 @@
 #include "chrono/sections_window/c_search_field.h"
 #include "chrono/sections_window/c_settings_window.h"
 #include "chrono/sections_window/pages/c_shortcuts_window.h"
-#include "theme_editor/c_theme_editor.h"
+#include "theme_editor/theme_editor_window.h"
 
 #include <QCheckBox>
 #include <QDir>
@@ -51,9 +51,10 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// test_settings_pages.cpp 1.0.133
+// test_settings_pages.cpp 1.2.159
 
 // --- Version history ----------------------------------------------------
+// v1.2.159: The Theme Editor is ThemeEditorWindow
 // v1.0.133: Uses the Chrono C++ library
 // v0.3.132: Keyboard Shortcuts starts at 760, the Theme Editor at 840
 // v0.3.131: The Settings window starts at 760; with a wider font and longer words a page may scroll sideways there

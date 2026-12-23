@@ -49,10 +49,10 @@
 #include "chrono/program_restart/c_program_restart.h"
 #include "chrono/sections_window/c_search_field.h"
 #include "chrono/sections_window/c_settings_file.h"
-#include "chrono/sections_window/c_settings_window.h"
+#include "chrono/sections_window/c_preferences_window.h"
 #include "chrono/sections_window/pages/c_regional_formats_section.h"
 #include "chrono/sections_window/pages/c_shortcuts_window.h"
-#include "theme_editor/c_theme_editor.h"
+#include "theme_editor/theme_editor_window.h"
 
 #include <QApplication>
 #include <QEvent>
@@ -66,9 +66,10 @@
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// preferences.cpp 1.2.156
+// preferences.cpp 1.2.159
 
 // --- Version history ----------------------------------------------------
+// v1.2.159: The window Settings is a CPreferencesWindow; the names of the classes say what they are
 // v1.2.156: The shared CDialogBox
 // v1.0.139: Localization is called Regional Formats
 // v1.0.135: Check for updates in General: the updater, and how often in Export and Import
@@ -189,7 +190,7 @@ void Preferences::openThemeEditor()
         if (!settleImported(m_themeParts, tr("You imported settings that are not saved yet. Save them before the Theme Editor opens?")))
             return;
         TextStyler &styler = *m_mainWindow.textStyler();
-        m_themeEditor = new CThemeEditor(styler, m_settings, &m_mainWindow);
+        m_themeEditor = new ThemeEditorWindow(styler, m_settings, &m_mainWindow);
         m_themeEditor->setAttribute(Qt::WA_DeleteOnClose);
         m_themeEditor->showLanguage(styler.currentLanguage());
         // The keys to the search field and the sections, as in the Settings window.
@@ -230,7 +231,7 @@ bool Preferences::settleImported(const std::vector<const CSettingsPart *> &parts
     return !isWaiting();
 }
 
-CThemeEditor *Preferences::themeEditor() const
+ThemeEditorWindow *Preferences::themeEditor() const
 {
     return m_themeEditor;
 }
@@ -356,7 +357,7 @@ CShortcutsWindow *Preferences::shortcutsWindow() const
 
 std::pair<CSettingsWindow *, std::vector<const CSettingsPart *>> Preferences::makeWindow()
 {
-    auto *window = new CSettingsWindow(QStringLiteral("Chrono Text"), &m_settings, settingsSize, settingsSize, &m_mainWindow);
+    auto *window = new CPreferencesWindow(QStringLiteral("Chrono Text"), &m_settings, settingsSize, settingsSize, &m_mainWindow);
     const std::vector<const CSettingsPart *> themeParts = addParts(*window);
     auto *general = new CGeneralSection(*this);
     window->addSection(general);

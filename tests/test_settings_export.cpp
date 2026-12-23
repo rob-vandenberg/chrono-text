@@ -31,7 +31,7 @@
 #include "search/finder.h"
 #include "settings/appearance.h"
 #include "chrono/sections_window/c_settings_window.h"
-#include "theme_editor/c_theme_editor.h"
+#include "theme_editor/theme_editor_window.h"
 
 #include <QApplication>
 #include <QDate>
@@ -51,9 +51,10 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// test_settings_export.cpp 1.2.156
+// test_settings_export.cpp 1.2.159
 
 // --- Version history ----------------------------------------------------
+// v1.2.159: The Theme Editor is ThemeEditorWindow
 // v1.2.156: The boxes are a CDialogBox
 // v1.2.155: The themes are JSON files; settings files of older versions can still hold XML ones
 // v1.0.139: Localization is called Regional Formats
@@ -431,7 +432,7 @@ void TestSettingsExport::aThemeThatIsNotThere()
 void TestSettingsExport::theButtonsNeverTouch()
 {
     m_preferences->openThemeEditor();
-    const chrono_text::CThemeEditor *editor = m_preferences->themeEditor();
+    const chrono_text::ThemeEditorWindow *editor = m_preferences->themeEditor();
     for (const int scale : {50, 100, 150, 200}) {
         m_appearance->setScale(scale);
         QTest::qWait(50);

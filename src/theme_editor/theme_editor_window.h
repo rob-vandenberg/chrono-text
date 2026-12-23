@@ -27,9 +27,10 @@ class QPushButton;
 class QToolButton;
 
 // --- Version ------------------------------------------------------------
-// c_theme_editor.h 1.2.155
+// theme_editor_window.h 1.2.159
 
 // --- Version history ----------------------------------------------------
+// v1.2.159: ThemeEditorWindow, before this c_theme_editor.h
 // v1.2.155: Exports a theme for this program or for others
 // v1.0.133: Uses the Chrono C++ library
 // v0.1.68: The list of More... is gone
@@ -61,12 +62,12 @@ struct ThemeFileDialogs {
 
 // Settings › Theme Editor...: makes and changes themes. The languages stand in the sidebar, "All languages" first; the theme to
 // edit above them. While it is open all tabs show that theme. Save writes it; Cancel undoes everything since the last Save.
-class CThemeEditor : public CSectionsWindow
+class ThemeEditorWindow : public CSectionsWindow
 {
     Q_OBJECT
 
 public:
-    CThemeEditor(TextStyler &styler, QSettings &settings, QWidget *parent = nullptr);
+    ThemeEditorWindow(TextStyler &styler, QSettings &settings, QWidget *parent = nullptr);
 
     EditedTheme &edited() { return m_edited; }
     bool hasChanges() const { return m_edited.hasChanges(); }

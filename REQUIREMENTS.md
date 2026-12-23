@@ -91,7 +91,8 @@ The detailed features are worked out with the owner in brainstorms, and added he
    once, and it is stored at once, so the program opens at it next time.
 6. Beside the main window there are three kinds of windows, all in the program's colours, icons and scale. None has a minimize button.
    1. A dialog box (the shared CDialogBox): the messages, the questions and Summary. It blocks what is behind it, can't be resized, and is as
-      large as its contents. The progress of Find in Files looks the same, and blocks nothing.
+      large as its contents, but at least 420 wide at 100%. Its title is always shown in full; only a too narrow screen may cut it (the owner,
+      23 December 2026). The progress of Find in Files looks the same, and blocks nothing.
    2. A window with fields (the shared CDialogWindow): Rename, Go to..., Find in these search results, Save Macro, Change Text, the window for
       the name of a theme, Import, Export and the window of a custom text. It blocks what is behind it, can be resized, has no maximize
       button and remembers nothing.
@@ -106,6 +107,9 @@ The detailed features are worked out with the owner in brainstorms, and added he
       Import and Export scroll: the list of what can be imported once it is higher than 360 at 100%, and the names of the files that Export writes.
    6. What is blocked gets no keys and no mouse, can't be closed by its close button, and goes on working: it can be moved, minimized and
       maximized. A dialog stands above this program only, never above another.
+   7. The desktop makes the title bar, and KDE gives buttons that a window doesn't ask for: on Wayland a minimize button to every window, and everywhere a
+      maximize button to every window that can be resized. On X11 none of these windows has a minimize button in KDE either, nor has a window for files, colours or printing; they are not in
+      Alt+Tab there (the owner, 23 December 2026). Only one that opens while the main window is minimized or in the system tray still gets the button there.
 
 ### Menus
 
@@ -378,7 +382,7 @@ to 4), and the owner's decisions.
 2. CSectionsWindow: a resizable window with the section list, wide enough for every name also with its scroll bar, the page of the chosen section, which scrolls, and a
    row of buttons with three places; its size and place are remembered. Sub-sections stand indented, and their
    section is only their header: it is never selected. A click on it is a click on its first sub-section, and the keys pass over it, up and down.
-3. CSettingsWindow: "<Program> - Settings", with Restore Defaults left, and OK, Apply and Cancel right, in the
+3. CPreferencesWindow: "<Program> - Settings", with Restore Defaults left, and OK, Apply and Cancel right, in the
    desktop's own order. Every change takes effect at once. Apply is greyed while nothing differs from what was saved. Cancel, Esc and the close button
    ask "Save the changes you made in Settings?" (Discard, Save, Cancel) when something was not saved; Discard puts
    everything back. Restore Defaults asks first and changes only the active section. Enter never presses OK. The window scales with the UI

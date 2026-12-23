@@ -1,10 +1,11 @@
 cmake_minimum_required(VERSION 3.16)
-project(chrono-text VERSION 1.2.158 LANGUAGES CXX)
+project(chrono-text VERSION 1.2.159 LANGUAGES CXX)
 
 # --- Version ------------------------------------------------------------
-# CMakeLists.txt 1.2.158
+# CMakeLists.txt 1.2.159
 
 # --- Version history ----------------------------------------------------
+# v1.2.159: The chrono-cpp-library 6.0.82: no minimize button in the title bar of anything on top; test_title_bars
 # v1.2.158: The title Text area font on Settings > Text area > Theme
 # v1.2.157: The documents brought up to date; no code changed
 # v1.2.156: The chrono-cpp-library 5.1.80: its dialog boxes and windows, and our own modal; test_dialog_boxes
@@ -192,8 +193,8 @@ if(POLICY CMP0135)
     cmake_policy(SET CMP0135 NEW)  # the files of the archive get the time of the download
 endif()
 FetchContent_Declare(chrono_cpp_library
-    URL https://github.com/rob-vandenberg/chrono-cpp-library/archive/refs/tags/5.1.80.tar.gz
-    URL_HASH SHA256=29d4f7e12d5c114d4340991f225e335bbefc23d116cd3936a1e7409b9b5d7069)
+    URL https://github.com/rob-vandenberg/chrono-cpp-library/archive/refs/tags/6.0.82.tar.gz
+    URL_HASH SHA256=acefe1122e0d7fbc08f2a9cb9e53f5b023409c40ccc2e5eda806eae2fe1e3922)
 if(NOT DEFINED FETCHCONTENT_SOURCE_DIR_CHRONO_CPP_LIBRARY AND EXISTS "${CMAKE_SOURCE_DIR}/../chrono-cpp-library/CMakeLists.txt")
     set(FETCHCONTENT_SOURCE_DIR_CHRONO_CPP_LIBRARY "${CMAKE_SOURCE_DIR}/../chrono-cpp-library")
 endif()
@@ -317,7 +318,7 @@ add_library(chrono_text_core STATIC
     src/documents/theme_file.cpp
     src/documents/own_words.cpp
     src/documents/theme_folder.cpp
-    src/theme_editor/c_theme_editor.cpp
+    src/theme_editor/theme_editor_window.cpp
     src/theme_editor/edited_theme.cpp
     src/theme_editor/style_names_a_to_e.cpp
     src/theme_editor/style_names_f_to_o.cpp
@@ -1133,6 +1134,21 @@ target_compile_options(test_dialog_boxes PRIVATE -Wall -Wextra -Wpedantic)
 target_link_libraries(test_dialog_boxes PRIVATE chrono_text_core Qt6::Test)
 add_test(NAME test_dialog_boxes COMMAND test_dialog_boxes)
 set_tests_properties(test_dialog_boxes PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_QPA_PLATFORM=offscreen:size=1920x1080")
+
+# The windows on top under a real KWin on a closed screen of its own, on X11 and on Wayland, with the tools of the library; skipped
+# where KWin isn't installed.
+if(UNIX AND NOT APPLE)
+    find_package(Qt6 REQUIRED COMPONENTS DBus)
+    set(library_tests ${chrono_cpp_library_SOURCE_DIR}/tests)
+    add_executable(test_title_bars tests/test_title_bars.cpp tests/theme_editor_fixture.cpp ${library_tests}/window_manager.cpp ${library_tests}/window_manager.h)
+    target_include_directories(test_title_bars PRIVATE ${library_tests})
+    target_compile_options(test_title_bars PRIVATE -Wall -Wextra -Wpedantic)
+    target_link_libraries(test_title_bars PRIVATE chrono_text_core Qt6::Test Qt6::DBus)
+    foreach(kind x11 wayland)
+        add_test(NAME test_title_bars_${kind} COMMAND ${library_tests}/under_kwin.sh ${kind} $<TARGET_FILE:test_title_bars>)
+        set_tests_properties(test_title_bars_${kind} PROPERTIES TIMEOUT 60 SKIP_RETURN_CODE 77)
+    endforeach()
+endif()
 
 add_executable(test_theme_editor_parts tests/test_theme_editor_parts.cpp tests/theme_editor_fixture.cpp)
 target_compile_options(test_theme_editor_parts PRIVATE -Wall -Wextra -Wpedantic)

@@ -17,6 +17,7 @@
 
 #include "printing/print_commands.h"
 #include "chrono/dialog/c_window_blocker.h"
+#include "chrono/dialog/title_bar_buttons.h"
 
 #include "documents/document.h"
 #include "documents/document_tabs.h"
@@ -46,11 +47,13 @@
 #include <fcntl.h>
 #include <sys/stat.h>
 #include <unistd.h>
+#include <utility>
 
 // --- Version ------------------------------------------------------------
-// print_commands.cpp 1.2.156
+// print_commands.cpp 1.2.159
 
 // --- Version history ----------------------------------------------------
+// v1.2.159: The progress has no minimize button under KDE on X11 either
 // v1.2.156: Our own modal in place of Qt's
 // v1.0.139: Localization is called Regional Formats
 // v0.2.91: Initial release
@@ -233,6 +236,7 @@ void PrintCommands::print(QPrinter &printer, std::vector<TextPrinter::Range> ran
 
     QProgressDialog progress(tr("Printing \"%1\"...").arg(name), tr("Cancel"), 0, TextPrinter::all, m_parts.window);
     progress.setWindowTitle(tr("Print"));
+    chrono::leaveOutMinimizeButton(&progress);
     constexpr int delay = 500;  // milliseconds
     progress.setMinimumDuration(delay);
     progress.setAutoClose(false);
@@ -243,11 +247,12 @@ void PrintCommands::print(QPrinter &printer, std::vector<TextPrinter::Range> ran
                       .settings = m_settings,
                       .variables = {.path = document->isNew() ? name : document->path(), .moment = QDateTime::currentDateTime(), .regionalFormats = m_regionalFormats},
                       .pages = pages},
-                     [&progress](int done) {
+                     [&progress, isShown = false](int done) mutable {
                          progress.setValue(done);
                          // It shows itself after a while, and blocks from then on. Only a window that is modal for Qt handles its own clicks.
                          if (progress.isVisible()) {
-                             CWindowBlocker::begin(&progress);
+                             if (!std::exchange(isShown, true))
+                                 CWindowBlocker::show(&progress);  // with the keyboard, so that Esc stops it
                              QCoreApplication::processEvents();
                          }
                          return !progress.wasCanceled();

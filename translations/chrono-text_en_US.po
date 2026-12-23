@@ -494,7 +494,7 @@ msgid "Cancel"
 msgstr ""
 
 #: ../../chrono-cpp-library/src/chrono/sections_window/c_settings_window.cpp:455
-msgctxt "CSettingsWindow|"
+msgctxt "CPreferencesWindow|"
 msgid "Settings (*.json)"
 msgstr ""
 
@@ -504,12 +504,12 @@ msgid "All files (*)"
 msgstr ""
 
 #: ../../chrono-cpp-library/src/chrono/sections_window/c_settings_window.cpp:456
-msgctxt "CSettingsWindow|"
+msgctxt "CPreferencesWindow|"
 msgid "Import Settings"
 msgstr ""
 
 #: ../../chrono-cpp-library/src/chrono/sections_window/c_settings_window.cpp:457
-msgctxt "CSettingsWindow|"
+msgctxt "CPreferencesWindow|"
 msgid "Export Settings"
 msgstr ""
 
@@ -531,7 +531,7 @@ msgstr ""
 
 #: ../../chrono-cpp-library/src/chrono/sections_window/c_settings_window.cpp:460
 #, qt-format
-msgctxt "CSettingsWindow|the name of a file: program and date"
+msgctxt "CPreferencesWindow|the name of a file: program and date"
 msgid "%1 settings %2"
 msgstr ""
 
@@ -546,7 +546,7 @@ msgstr ""
 
 #: ../../chrono-cpp-library/src/chrono/sections_window/c_settings_window.cpp:336
 #, qt-format
-msgctxt "CSettingsWindow|"
+msgctxt "CPreferencesWindow|"
 msgid ""
 "The file can't be read. Nothing was changed.\n"
 "\n"
@@ -555,7 +555,7 @@ msgstr ""
 
 #: ../../chrono-cpp-library/src/chrono/sections_window/c_settings_window.cpp:333
 #, qt-format
-msgctxt "CSettingsWindow|"
+msgctxt "CPreferencesWindow|"
 msgid ""
 "This file has no settings of %1, or it is damaged. Nothing was changed.\n"
 "\n"
@@ -564,7 +564,7 @@ msgstr ""
 
 #: ../../chrono-cpp-library/src/chrono/sections_window/c_settings_window.cpp:339
 #, qt-format
-msgctxt "CSettingsWindow|"
+msgctxt "CPreferencesWindow|"
 msgid ""
 "This file has the settings of %1, not those of %2. Nothing was changed.\n"
 "\n"
@@ -573,7 +573,7 @@ msgstr ""
 
 #: ../../chrono-cpp-library/src/chrono/sections_window/c_settings_window.cpp:463
 #, qt-format
-msgctxt "CSettingsWindow|"
+msgctxt "CPreferencesWindow|"
 msgid ""
 "Skipped settings: %1. This version of %2 doesn't know them, or their value "
 "isn't allowed."
@@ -585,7 +585,7 @@ msgid "Unsaved changes"
 msgstr ""
 
 #: ../../chrono-cpp-library/src/chrono/sections_window/c_settings_window.cpp:450
-msgctxt "CSettingsWindow|"
+msgctxt "CPreferencesWindow|"
 msgid "Save the changes you made in Settings?"
 msgstr ""
 
@@ -601,7 +601,7 @@ msgstr ""
 
 #: ../../chrono-cpp-library/src/chrono/sections_window/c_settings_window.cpp:445
 #, qt-format
-msgctxt "CSettingsWindow|"
+msgctxt "CPreferencesWindow|"
 msgid "%1 - Settings"
 msgstr ""
 
@@ -616,12 +616,12 @@ msgid "Export..."
 msgstr ""
 
 #: ../../chrono-cpp-library/src/chrono/sections_window/c_settings_window.cpp:458
-msgctxt "CSettingsWindow|"
+msgctxt "CPreferencesWindow|"
 msgid "Import all settings from a file"
 msgstr ""
 
 #: ../../chrono-cpp-library/src/chrono/sections_window/c_settings_window.cpp:459
-msgctxt "CSettingsWindow|"
+msgctxt "CPreferencesWindow|"
 msgid "Export all settings to a file"
 msgstr ""
 
@@ -11489,297 +11489,297 @@ msgctxt "Toolbar|"
 msgid "Save Current Recorded Macro"
 msgstr ""
 
-#: ../src/theme_editor/c_theme_editor.cpp:259
-msgctxt "chrono_text::CThemeEditor|"
+#: ../src/theme_editor/theme_editor_window.cpp:259
+msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "Theme Editor"
 msgstr ""
 
-#: ../src/theme_editor/c_theme_editor.cpp:259
-#: ../src/theme_editor/c_theme_editor.cpp:305
+#: ../src/theme_editor/theme_editor_window.cpp:259
+#: ../src/theme_editor/theme_editor_window.cpp:305
 #, qt-format
-msgctxt "chrono_text::CThemeEditor|"
+msgctxt "chrono_text::ThemeEditorWindow|"
 msgid ""
 "The theme file can't be written. Your changes are still in the window.\n"
 "\n"
 "%1"
 msgstr ""
 
-#: ../src/theme_editor/c_theme_editor.cpp:282
-#: ../src/theme_editor/c_theme_editor.cpp:291
-msgctxt "chrono_text::CThemeEditor|"
+#: ../src/theme_editor/theme_editor_window.cpp:282
+#: ../src/theme_editor/theme_editor_window.cpp:291
+msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "Rename Theme"
 msgstr ""
 
-#: ../src/theme_editor/c_theme_editor.cpp:282
-msgctxt "chrono_text::CThemeEditor|"
+#: ../src/theme_editor/theme_editor_window.cpp:282
+msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "Rename"
 msgstr ""
 
-#: ../src/theme_editor/c_theme_editor.cpp:291
+#: ../src/theme_editor/theme_editor_window.cpp:291
 #, qt-format
-msgctxt "chrono_text::CThemeEditor|"
+msgctxt "chrono_text::ThemeEditorWindow|"
 msgid ""
 "The theme file can't be renamed.\n"
 "\n"
 "%1"
 msgstr ""
 
-#: ../src/theme_editor/c_theme_editor.cpp:297
-#: ../src/theme_editor/c_theme_editor.cpp:305
-msgctxt "chrono_text::CThemeEditor|"
+#: ../src/theme_editor/theme_editor_window.cpp:297
+#: ../src/theme_editor/theme_editor_window.cpp:305
+msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "New Theme"
 msgstr ""
 
-#: ../src/theme_editor/c_theme_editor.cpp:297
-msgctxt "chrono_text::CThemeEditor|"
+#: ../src/theme_editor/theme_editor_window.cpp:297
+msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "Create"
 msgstr ""
 
-#: ../src/theme_editor/c_theme_editor.cpp:425
-msgctxt "chrono_text::CThemeEditor|"
+#: ../src/theme_editor/theme_editor_window.cpp:425
+msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "Unsaved changes"
 msgstr ""
 
-#: ../src/theme_editor/c_theme_editor.cpp:426
+#: ../src/theme_editor/theme_editor_window.cpp:426
 #, qt-format
-msgctxt "chrono_text::CThemeEditor|"
+msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "Save the changes you made to the theme \"%1\"?"
 msgstr ""
 
-#: ../src/theme_editor/c_theme_editor.cpp:427
-msgctxt "chrono_text::CThemeEditor|"
+#: ../src/theme_editor/theme_editor_window.cpp:427
+msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "Discard"
 msgstr ""
 
-#: ../src/theme_editor/c_theme_editor.cpp:428
-msgctxt "chrono_text::CThemeEditor|"
+#: ../src/theme_editor/theme_editor_window.cpp:428
+msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "Save"
 msgstr ""
 
-#: ../src/theme_editor/c_theme_editor.cpp:76
+#: ../src/theme_editor/theme_editor_window.cpp:76
 msgctxt "chrono_text::CThemeEditor|"
 msgid "Themes (*.xml)"
 msgstr ""
 
-#: ../src/theme_editor/c_theme_editor.cpp:76
-msgctxt "chrono_text::CThemeEditor|"
+#: ../src/theme_editor/theme_editor_window.cpp:76
+msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "All files (*)"
 msgstr ""
 
-#: ../src/theme_editor/c_theme_editor.cpp:83
-#: ../src/theme_editor/c_theme_editor.cpp:353
-#: ../src/theme_editor/c_theme_editor.cpp:365
-#: ../src/theme_editor/c_theme_editor.cpp:407
-msgctxt "chrono_text::CThemeEditor|"
+#: ../src/theme_editor/theme_editor_window.cpp:83
+#: ../src/theme_editor/theme_editor_window.cpp:353
+#: ../src/theme_editor/theme_editor_window.cpp:365
+#: ../src/theme_editor/theme_editor_window.cpp:407
+msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "Import Themes"
 msgstr ""
 
-#: ../src/theme_editor/c_theme_editor.cpp:86
-#: ../src/theme_editor/c_theme_editor.cpp:418
-msgctxt "chrono_text::CThemeEditor|"
+#: ../src/theme_editor/theme_editor_window.cpp:86
+#: ../src/theme_editor/theme_editor_window.cpp:418
+msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "Export Theme"
 msgstr ""
 
-#: ../src/theme_editor/c_theme_editor.cpp:298
+#: ../src/theme_editor/theme_editor_window.cpp:298
 #, qt-format
 msgctxt "chrono_text::CThemeEditor|"
 msgid "Starts as a copy of %1."
 msgstr ""
 
-#: ../src/theme_editor/c_theme_editor.cpp:318
+#: ../src/theme_editor/theme_editor_window.cpp:318
 #, qt-format
-msgctxt "chrono_text::CThemeEditor|"
+msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "Delete the theme \"%1\"? This can't be undone."
 msgstr ""
 
-#: ../src/theme_editor/c_theme_editor.cpp:320
+#: ../src/theme_editor/theme_editor_window.cpp:320
 #, qt-format
-msgctxt "chrono_text::CThemeEditor|"
+msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "It is the theme in light mode. That becomes \"%1\" again."
 msgstr ""
 
-#: ../src/theme_editor/c_theme_editor.cpp:322
+#: ../src/theme_editor/theme_editor_window.cpp:322
 #, qt-format
-msgctxt "chrono_text::CThemeEditor|"
+msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "It is the theme in dark mode. That becomes \"%1\" again."
 msgstr ""
 
-#: ../src/theme_editor/c_theme_editor.cpp:323
-#: ../src/theme_editor/c_theme_editor.cpp:333
-msgctxt "chrono_text::CThemeEditor|"
+#: ../src/theme_editor/theme_editor_window.cpp:323
+#: ../src/theme_editor/theme_editor_window.cpp:333
+msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "Delete theme"
 msgstr ""
 
-#: ../src/theme_editor/c_theme_editor.cpp:324
-msgctxt "chrono_text::CThemeEditor|"
+#: ../src/theme_editor/theme_editor_window.cpp:324
+msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "Delete Theme"
 msgstr ""
 
-#: ../src/theme_editor/c_theme_editor.cpp:333
+#: ../src/theme_editor/theme_editor_window.cpp:333
 #, qt-format
-msgctxt "chrono_text::CThemeEditor|"
+msgctxt "chrono_text::ThemeEditorWindow|"
 msgid ""
 "The theme file can't be deleted.\n"
 "\n"
 "%1"
 msgstr ""
 
-#: ../src/theme_editor/c_theme_editor.cpp:348
+#: ../src/theme_editor/theme_editor_window.cpp:348
 #, qt-format
-msgctxt "chrono_text::CThemeEditor|"
+msgctxt "chrono_text::ThemeEditorWindow|"
 msgid ""
 "There is already a theme with the name \"%1\". Replace it with the one you "
 "import?"
 msgstr ""
 
-#: ../src/theme_editor/c_theme_editor.cpp:350
+#: ../src/theme_editor/theme_editor_window.cpp:350
 #, qt-format
-msgctxt "chrono_text::CThemeEditor|"
+msgctxt "chrono_text::ThemeEditorWindow|"
 msgid ""
 "\"%1\" came with Chrono Text. It comes back, and the one you import goes, "
 "with Restore Defaults and with Delete All Settings."
 msgstr ""
 
-#: ../src/theme_editor/c_theme_editor.cpp:354
-msgctxt "chrono_text::CThemeEditor|"
+#: ../src/theme_editor/theme_editor_window.cpp:354
+msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "Replace"
 msgstr ""
 
-#: ../src/theme_editor/c_theme_editor.cpp:355
-msgctxt "chrono_text::CThemeEditor|"
+#: ../src/theme_editor/theme_editor_window.cpp:355
+msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "Other Name..."
 msgstr ""
 
-#: ../src/theme_editor/c_theme_editor.cpp:365
-msgctxt "chrono_text::CThemeEditor|"
+#: ../src/theme_editor/theme_editor_window.cpp:365
+msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "Import"
 msgstr ""
 
-#: ../src/theme_editor/c_theme_editor.cpp:382
-msgctxt "chrono_text::CThemeEditor|"
+#: ../src/theme_editor/theme_editor_window.cpp:382
+msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "can't be read"
 msgstr ""
 
-#: ../src/theme_editor/c_theme_editor.cpp:383
-msgctxt "chrono_text::CThemeEditor|"
+#: ../src/theme_editor/theme_editor_window.cpp:383
+msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "is too large for a theme"
 msgstr ""
 
-#: ../src/theme_editor/c_theme_editor.cpp:384
-msgctxt "chrono_text::CThemeEditor|"
+#: ../src/theme_editor/theme_editor_window.cpp:384
+msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "is no theme"
 msgstr ""
 
-#: ../src/theme_editor/c_theme_editor.cpp:393
-msgctxt "chrono_text::CThemeEditor|"
+#: ../src/theme_editor/theme_editor_window.cpp:393
+msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "can't be written"
 msgstr ""
 
-#: ../src/theme_editor/c_theme_editor.cpp:407
+#: ../src/theme_editor/theme_editor_window.cpp:407
 #, qt-format
-msgctxt "chrono_text::CThemeEditor|"
+msgctxt "chrono_text::ThemeEditorWindow|"
 msgid ""
 "Not imported:\n"
 "\n"
 "%1"
 msgstr ""
 
-#: ../src/theme_editor/c_theme_editor.cpp:418
+#: ../src/theme_editor/theme_editor_window.cpp:418
 #, qt-format
-msgctxt "chrono_text::CThemeEditor|"
+msgctxt "chrono_text::ThemeEditorWindow|"
 msgid ""
 "The theme file can't be written.\n"
 "\n"
 "%1"
 msgstr ""
 
-#: ../src/theme_editor/c_theme_editor.cpp:443
-msgctxt "chrono_text::CThemeEditor|"
+#: ../src/theme_editor/theme_editor_window.cpp:443
+msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "Restore defaults"
 msgstr ""
 
-#: ../src/theme_editor/c_theme_editor.cpp:444
+#: ../src/theme_editor/theme_editor_window.cpp:444
 #, qt-format
-msgctxt "chrono_text::CThemeEditor|"
+msgctxt "chrono_text::ThemeEditorWindow|"
 msgid ""
 "Restore the theme \"%1\"? All your changes to it go: its colors, fonts, own "
 "keywords and extensions."
 msgstr ""
 
-#: ../src/theme_editor/c_theme_editor.cpp:447
-#: ../src/theme_editor/c_theme_editor.cpp:500
-msgctxt "chrono_text::CThemeEditor|"
+#: ../src/theme_editor/theme_editor_window.cpp:447
+#: ../src/theme_editor/theme_editor_window.cpp:500
+msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "Restore Defaults"
 msgstr ""
 
-#: ../src/theme_editor/c_theme_editor.cpp:498
-msgctxt "chrono_text::CThemeEditor|"
+#: ../src/theme_editor/theme_editor_window.cpp:498
+msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "Chrono Text - Theme Editor"
 msgstr ""
 
-#: ../src/theme_editor/c_theme_editor.cpp:499
-msgctxt "chrono_text::CThemeEditor|"
+#: ../src/theme_editor/theme_editor_window.cpp:499
+msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "Theme:"
 msgstr ""
 
-#: ../src/theme_editor/c_theme_editor.cpp:538
-msgctxt "chrono_text::CThemeEditor|"
+#: ../src/theme_editor/theme_editor_window.cpp:538
+msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "New theme"
 msgstr ""
 
-#: ../src/theme_editor/c_theme_editor.cpp:538
-msgctxt "chrono_text::CThemeEditor|"
+#: ../src/theme_editor/theme_editor_window.cpp:538
+msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "A damaged theme can't be copied"
 msgstr ""
 
-#: ../src/theme_editor/c_theme_editor.cpp:538
+#: ../src/theme_editor/theme_editor_window.cpp:538
 msgctxt "chrono_text::CThemeEditor|"
 msgid "New theme, a copy of this one"
 msgstr ""
 
-#: ../src/theme_editor/c_theme_editor.cpp:539
-msgctxt "chrono_text::CThemeEditor|"
+#: ../src/theme_editor/theme_editor_window.cpp:539
+msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "Rename the theme"
 msgstr ""
 
-#: ../src/theme_editor/c_theme_editor.cpp:539
-msgctxt "chrono_text::CThemeEditor|"
+#: ../src/theme_editor/theme_editor_window.cpp:539
+msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "This theme came with Chrono Text and can't be renamed"
 msgstr ""
 
-#: ../src/theme_editor/c_theme_editor.cpp:540
-msgctxt "chrono_text::CThemeEditor|"
+#: ../src/theme_editor/theme_editor_window.cpp:540
+msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "Delete the theme"
 msgstr ""
 
-#: ../src/theme_editor/c_theme_editor.cpp:540
-msgctxt "chrono_text::CThemeEditor|"
+#: ../src/theme_editor/theme_editor_window.cpp:540
+msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "This theme came with Chrono Text and can't be deleted"
 msgstr ""
 
-#: ../src/theme_editor/c_theme_editor.cpp:501
-msgctxt "chrono_text::CThemeEditor|"
+#: ../src/theme_editor/theme_editor_window.cpp:501
+msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "Import..."
 msgstr ""
 
-#: ../src/theme_editor/c_theme_editor.cpp:502
-msgctxt "chrono_text::CThemeEditor|"
+#: ../src/theme_editor/theme_editor_window.cpp:502
+msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "Export..."
 msgstr ""
 
-#: ../src/theme_editor/c_theme_editor.cpp:503
-msgctxt "chrono_text::CThemeEditor|"
+#: ../src/theme_editor/theme_editor_window.cpp:503
+msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "To use this theme, choose it in Preferences > Text area > Theme."
 msgstr ""
 
-#: ../src/theme_editor/c_theme_editor.cpp:504
-msgctxt "chrono_text::CThemeEditor|"
+#: ../src/theme_editor/theme_editor_window.cpp:504
+msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "All languages"
 msgstr ""
 
-#: ../src/theme_editor/c_theme_editor.cpp:517
+#: ../src/theme_editor/theme_editor_window.cpp:517
 #, qt-format
-msgctxt "chrono_text::CThemeEditor|"
+msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "%1 (in use now)"
 msgstr ""
 

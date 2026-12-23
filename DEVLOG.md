@@ -609,3 +609,9 @@ Documents only. ARCHITECTURE.md named the shared parts by the folders they had b
 ## 1.2.158 (23 December 2026)
 
 On Settings › Text area › Theme the group with the font, its size and the line spacing has the title "Text area font" (decision 596).
+
+## 1.2.159 (23 December 2026)
+
+No dialog box and no window on top has a minimize button under KDE on X11 any more, as long as the main window is on the screen: 1.2.156 only asked for it, and KDE ignored that. The windows that Qt opens from its own print window still have it. A dialog box is at least 420 pixels wide
+and shows its whole title, such as "Installing update". Both come from the Chrono C++ library 6.0.82. The class names say what each window is: Settings is a `CPreferencesWindow`,
+the Theme Editor is `ThemeEditorWindow`. New test: `test_title_bars`, under a real KWin.

@@ -207,7 +207,7 @@ C++20, Qt 6 Widgets, built with CMake.
 64. `RowSelection` in `c_sections_window.cpp`: the list of sections selects a row after it made it the current one, so a header is replaced by its first
     sub-section in the selection model itself, for the mouse, the keys and letters alike.
 65. `TextStyler::showEdited()` shows the theme that is edited in every tab, whichever is in use, until it gets nothing. `themeInUse()` stays what the settings say.
-66. `src/theme_editor/`: `CThemeEditor` is the window (a `CSectionsWindow`), `EditedTheme` the theme with its changes and the one way to change it, `ThemePage` the page of a
+66. `src/theme_editor/`: `ThemeEditorWindow` is the window (a `CSectionsWindow`), `EditedTheme` the theme with its changes and the one way to change it, `ThemePage` the page of a
     language, made when it is opened for the first time, and `ThemeSample` the text on which the user clicks. The sample handles the mouse and the keys itself and draws its
     frames over the text; the selected words are an extra selection, so that the caret can stand elsewhere. `style_names` gives the plain names; the tables stand in `style_names.cpp` and `style_names_*.cpp`.
 67. `data/samples/<language>.txt` are the samples. `⟦` and `⟧` stand around the selected words, `‸` at the caret; they are taken out when the text is read.
@@ -230,7 +230,7 @@ C++20, Qt 6 Widgets, built with CMake.
 78. `data/more_langs.xml` has the languages that the shipped `langs.xml` doesn't have (Markdown, Dart, Zig, F#), in the same format; they come behind those of `langs.xml`, the user's own one included.
 79. `derived_styles` gives every theme that is read the styles of those languages, from a table that names for each part a part of another language. Since the themes have layers this counts for XML themes that are converted,
     and for the fonts of these languages; their colours are the standard ones.
-80. Export and Import of the settings stand in `CSettingsWindow`. `CSettingsPart` is what saves, puts back, writes and loads as one: every page (`CSettingsSection`) is one, and
+80. Export and Import of the settings stand in `CSettingsWindow`, which Settings (`CPreferencesWindow`) and Keyboard Shortcuts (`CShortcutsWindow`) share. `CSettingsPart` is what saves, puts back, writes and loads as one: every page (`CSettingsSection`) is one, and
     `addPart()` adds data without a page. `write()` gives the values in use to other settings, `load()` puts those of other settings in use; pages do it with the functions that read and
     keep the settings file. The values pass through `CPassingSettings`, a settings file that exists for a moment. After an import everything is written once more:
     what differs from the file was skipped, so no page has to count.
@@ -397,3 +397,6 @@ C++20, Qt 6 Widgets, built with CMake.
 218. A dragged tab carries, beside its data, the name of a local connection (`CDropSender`, `chrono::drop_answer` of the library). The window it is dropped on says "taken" or "refused" over it, and gets "yours" back before it opens the tab. `InstanceTabs::drag()` knows three results: taken (the tab leaves), refused (it stays) and nobody (a new instance starts). What the drag itself reports counts for nothing: on X11 it comes before the other window has the drop, on Wayland a refusal comes back as a copy, and another program can report every action. So only a window of Chrono Text refuses, and every other program is nobody. `InstanceTabs` also refuses for the windows that were opened from the main window, such as Settings and Find.
 219. `src/main_window_updates.cpp` makes the update of the library, `CUpdater` with `CUpdateSteps`: the check by itself, the dialog box of each step, and Restart, which
     leaves through Exit. The page General shows it through `CGeneralProgram::updater()`.
+220. No window on top has a minimize button under KDE on X11: the library gives every `CDialog` the window type "utility" there, because KWin ignores the buttons a window asks for.
+    `test_title_bars` opens the real windows under a KWin of its own, on X11 and on Wayland, with the library's `tests/under_kwin.sh` and `tests/window_manager.*`, and reads the
+    buttons KWin gave them. With the variable PICTURES, a folder, it saves each window with its title bar.

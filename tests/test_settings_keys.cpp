@@ -26,7 +26,7 @@
 #include "chrono/look/program_scale.h"
 #include "chrono_library.h"
 #include "chrono/sections_window/c_search_field.h"
-#include "chrono/sections_window/c_settings_window.h"
+#include "chrono/sections_window/c_preferences_window.h"
 #include "chrono/sections_window/pages/c_general_section.h"
 #include "chrono/sections_window/pages/c_keyboard_shortcuts_section.h"
 #include "chrono/sections_window/pages/c_shortcuts_window.h"
@@ -53,9 +53,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_settings_keys.cpp 1.2.156
+// test_settings_keys.cpp 1.2.159
 
 // --- Version history ----------------------------------------------------
+// v1.2.159: The window Settings is a CPreferencesWindow
 // v1.2.156: The boxes are a CDialogBox
 // v1.0.139: Localization is called Regional Formats
 // v1.0.133: Uses the Chrono C++ library
@@ -301,7 +302,7 @@ void TestSettingsKeys::theSubSectionsStandInTheirOrder()
 void TestSettingsKeys::aProgramWithoutADivisionHasOneList()
 {
     OneList program;
-    CSettingsWindow window("Test", nullptr, QSize(800, 400), QSize(760, 0));
+    CPreferencesWindow window("Test", nullptr, QSize(800, 400), QSize(760, 0));
     CKeyboardShortcutsSection::addTo(window, program);
     QCOMPARE(window.sectionCount(), 1);
     QCOMPARE(window.section(0)->title(), QString("Keyboard shortcuts"));

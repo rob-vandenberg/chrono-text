@@ -15,7 +15,7 @@
 // You should have received a copy of the GNU Affero General Public License
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 
-#include "theme_editor/c_theme_editor.h"
+#include "theme_editor/theme_editor_window.h"
 #include "chrono/dialog/c_save_file_dialog.h"
 #include "chrono/dialog/c_window_blocker.h"
 
@@ -52,9 +52,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// c_theme_editor.cpp 1.2.156
+// theme_editor_window.cpp 1.2.159
 
 // --- Version history ----------------------------------------------------
+// v1.2.159: ThemeEditorWindow, before this c_theme_editor.cpp
 // v1.2.156: The shared CDialogBox
 // v1.2.155: Themes are JSON files; exports a theme for this program or for others; it starts at 840 x 830; a new theme with every box off, or a copy
 // v1.0.133: Uses the Chrono C++ library
@@ -82,22 +83,22 @@ const QString folderKey = QStringLiteral("theme-editor/last-used-folder");
 
 QString themeFiles()
 {
-    return CThemeEditor::tr("Themes (*.json *.xml)") + QStringLiteral(";;") + CThemeEditor::tr("All files (*)");
+    return ThemeEditorWindow::tr("Themes (*.json *.xml)") + QStringLiteral(";;") + ThemeEditorWindow::tr("All files (*)");
 }
 
 ThemeFileDialogs standardDialogs()
 {
     ThemeFileDialogs dialogs;
     dialogs.chooseImports = [](QWidget *parent, const QString &folder) {
-        QFileDialog dialog(parent, CThemeEditor::tr("Import Themes"), folder, themeFiles());
+        QFileDialog dialog(parent, ThemeEditorWindow::tr("Import Themes"), folder, themeFiles());
         dialog.setOption(QFileDialog::DontUseNativeDialog);
         dialog.setFileMode(QFileDialog::ExistingFiles);
         return CWindowBlocker::ask(&dialog) == QDialog::Accepted ? dialog.selectedFiles() : QStringList();
     };
     dialogs.chooseExport = [](QWidget *parent, const QString &proposed) {
-        const QString ours = CThemeEditor::tr("Chrono Text theme (*.json)");
-        const QString forOthers = CThemeEditor::tr("Theme for other programs (*.xml)");
-        CSaveFileDialog dialog(parent, CThemeEditor::tr("Export Theme"));
+        const QString ours = ThemeEditorWindow::tr("Chrono Text theme (*.json)");
+        const QString forOthers = ThemeEditorWindow::tr("Theme for other programs (*.xml)");
+        CSaveFileDialog dialog(parent, ThemeEditorWindow::tr("Export Theme"));
         dialog.setNameFilters({ours, forOthers});
         const auto suffixOf = [forOthers](const QString &filter) { return filter == forOthers ? QStringLiteral("xml") : QStringLiteral("json"); };
         dialog.setDefaultSuffix(suffixOf(ours));
@@ -122,7 +123,7 @@ ThemeFileDialogs standardDialogs()
 
 } // namespace
 
-CThemeEditor::CThemeEditor(TextStyler &styler, QSettings &settings, QWidget *parent)
+ThemeEditorWindow::ThemeEditorWindow(TextStyler &styler, QSettings &settings, QWidget *parent)
     : CSectionsWindow(&settings, QStringLiteral("theme-editor/place"), firstSize, smallestSize, parent)
     , m_settings(settings)
     , m_edited(styler, settings, nullptr)
@@ -178,7 +179,7 @@ CThemeEditor::CThemeEditor(TextStyler &styler, QSettings &settings, QWidget *par
         showPage();
         showFoundPart();
     });
-    connect(searchField(), &QLineEdit::textChanged, this, &CThemeEditor::showFoundPart);  // after the search itself
+    connect(searchField(), &QLineEdit::textChanged, this, &ThemeEditorWindow::showFoundPart);  // after the search itself
     connect(&m_edited, &EditedTheme::changed, this, [this] {
         if (m_themes->currentData().toString() != m_edited.name())
             showThemes();
@@ -186,39 +187,39 @@ CThemeEditor::CThemeEditor(TextStyler &styler, QSettings &settings, QWidget *par
         showButtons();
         queueSearch();  // another theme has other parts
     });
-    connect(&styler, &TextStyler::themeInUseChanged, this, &CThemeEditor::showThemes);
-    connect(&styler, &TextStyler::themesChanged, this, &CThemeEditor::showThemes);
-    connect(m_themes, &QComboBox::activated, this, &CThemeEditor::openTheme);
-    connect(m_restoreDefaults, &QPushButton::clicked, this, &CThemeEditor::restoreDefaults);
+    connect(&styler, &TextStyler::themeInUseChanged, this, &ThemeEditorWindow::showThemes);
+    connect(&styler, &TextStyler::themesChanged, this, &ThemeEditorWindow::showThemes);
+    connect(m_themes, &QComboBox::activated, this, &ThemeEditorWindow::openTheme);
+    connect(m_restoreDefaults, &QPushButton::clicked, this, &ThemeEditorWindow::restoreDefaults);
     connect(okButton(), &QPushButton::clicked, this, [this] {
         if (!hasChanges() || save())
             close();
     });
-    connect(applyButton(), &QPushButton::clicked, this, &CThemeEditor::save);
-    connect(m_new, &QToolButton::clicked, this, &CThemeEditor::makeNewTheme);
-    connect(m_rename, &QToolButton::clicked, this, &CThemeEditor::renameTheme);
-    connect(m_delete, &QToolButton::clicked, this, &CThemeEditor::deleteTheme);
-    connect(m_import, &QPushButton::clicked, this, &CThemeEditor::importThemes);
-    connect(m_export, &QPushButton::clicked, this, &CThemeEditor::exportTheme);
+    connect(applyButton(), &QPushButton::clicked, this, &ThemeEditorWindow::save);
+    connect(m_new, &QToolButton::clicked, this, &ThemeEditorWindow::makeNewTheme);
+    connect(m_rename, &QToolButton::clicked, this, &ThemeEditorWindow::renameTheme);
+    connect(m_delete, &QToolButton::clicked, this, &ThemeEditorWindow::deleteTheme);
+    connect(m_import, &QPushButton::clicked, this, &ThemeEditorWindow::importThemes);
+    connect(m_export, &QPushButton::clicked, this, &ThemeEditorWindow::exportTheme);
     connect(cancelButton(), &QPushButton::clicked, this, &QWidget::close);
 }
 
-QPushButton *CThemeEditor::okButton() const
+QPushButton *ThemeEditorWindow::okButton() const
 {
     return m_buttons->okButton();
 }
 
-QPushButton *CThemeEditor::applyButton() const
+QPushButton *ThemeEditorWindow::applyButton() const
 {
     return m_buttons->applyButton();
 }
 
-QPushButton *CThemeEditor::cancelButton() const
+QPushButton *ThemeEditorWindow::cancelButton() const
 {
     return m_buttons->cancelButton();
 }
 
-void CThemeEditor::addLanguages()
+void ThemeEditorWindow::addLanguages()
 {
     // A page is built when it is opened for the first time.
     const auto add = [this](const QString &shown, const QString &name) {
@@ -242,12 +243,12 @@ void CThemeEditor::addLanguages()
         add(shown, name);
 }
 
-void CThemeEditor::showLanguage(const QString &name)
+void ThemeEditorWindow::showLanguage(const QString &name)
 {
     setCurrentSection(std::max(0, static_cast<int>(m_languages.indexOf(name))));
 }
 
-ThemePage *CThemeEditor::currentPage()
+ThemePage *ThemeEditorWindow::currentPage()
 {
     const int section = currentSection();
     if (section < 0)
@@ -260,7 +261,7 @@ ThemePage *CThemeEditor::currentPage()
     return built;
 }
 
-void CThemeEditor::showPage()
+void ThemeEditorWindow::showPage()
 {
     ThemePage *current = currentPage();
     if (current == nullptr)
@@ -268,7 +269,7 @@ void CThemeEditor::showPage()
     current->showTheme();
 }
 
-void CThemeEditor::openTheme(int index)
+void ThemeEditorWindow::openTheme(int index)
 {
     const QString name = m_themes->itemData(index).toString();
     if (name == m_edited.name())
@@ -278,7 +279,7 @@ void CThemeEditor::openTheme(int index)
     showThemes();
 }
 
-bool CThemeEditor::save()
+bool ThemeEditorWindow::save()
 {
     const QStringList failed = m_edited.save();
     if (failed.isEmpty())
@@ -287,12 +288,12 @@ bool CThemeEditor::save()
     return false;
 }
 
-void CThemeEditor::tell(const QString &title, const QString &text)
+void ThemeEditorWindow::tell(const QString &title, const QString &text)
 {
     CDialogBox::ask(title, text, CDialogBox::Type::Critical, CDialogBox::Ok, this);
 }
 
-void CThemeEditor::showFoundPart()
+void ThemeEditorWindow::showFoundPart()
 {
     ThemePage *current = searched().isEmpty() ? nullptr : currentPage();
     // A language that was found by its own name keeps its part.
@@ -302,7 +303,7 @@ void CThemeEditor::showFoundPart()
         current->choose(*part);
 }
 
-void CThemeEditor::renameTheme()
+void ThemeEditorWindow::renameTheme()
 {
     const QString before = m_edited.name();
     ThemeNameDialog ask(tr("Rename Theme"), tr("Rename"), text_themes::shownName(before), this, before);
@@ -318,7 +319,7 @@ void CThemeEditor::renameTheme()
     showThemes();
 }
 
-void CThemeEditor::makeNewTheme()
+void ThemeEditorWindow::makeNewTheme()
 {
     ThemeNameDialog ask(tr("New Theme"), tr("Create"), theme_folder::freeName(text_themes::shownName(m_edited.name())), this);
     ask.askForStart(text_themes::shownName(m_edited.name()), m_edited.layers().isDark);
@@ -336,13 +337,13 @@ void CThemeEditor::makeNewTheme()
         tell(tr("New Theme"), tr("The theme file can't be written. Your changes are still in the window.\n\n%1").arg(text_themes::ownFile(file)));
 }
 
-void CThemeEditor::showNewTheme(const QString &name)
+void ThemeEditorWindow::showNewTheme(const QString &name)
 {
     m_newTheme = name;
     showThemes();
 }
 
-void CThemeEditor::deleteTheme()
+void ThemeEditorWindow::deleteTheme()
 {
     const QString name = text_themes::shownName(m_edited.name());
     const ModeThemes &modes = m_edited.styler().modeThemes();
@@ -359,13 +360,13 @@ void CThemeEditor::deleteTheme()
         tell(tr("Delete theme"), tr("The theme file can't be deleted.\n\n%1").arg(file));
 }
 
-QString CThemeEditor::lastFolder() const
+QString ThemeEditorWindow::lastFolder() const
 {
     const QString folder = m_settings.value(folderKey).toString();
     return folder.isEmpty() || !QFileInfo(folder).isDir() ? QDir::homePath() : folder;
 }
 
-QString CThemeEditor::importedName(const QString &name)
+QString ThemeEditorWindow::importedName(const QString &name)
 {
     const QString file = theme_folder::taken(name);
     if (file.isEmpty() && theme_folder::problemOf(name) == theme_folder::NameProblem::None)
@@ -389,7 +390,7 @@ QString CThemeEditor::importedName(const QString &name)
     return ask.exec() == QDialog::Accepted ? theme_folder::fileOf(ask.name()) : QString();
 }
 
-void CThemeEditor::importThemes()
+void ThemeEditorWindow::importThemes()
 {
     const QStringList paths = m_dialogs.chooseImports(this, lastFolder());
     if (paths.isEmpty())
@@ -431,7 +432,7 @@ void CThemeEditor::importThemes()
         tell(tr("Import Themes"), tr("Not imported:\n\n%1").arg(refused.join(QLatin1Char('\n'))));
 }
 
-void CThemeEditor::exportTheme()
+void ThemeEditorWindow::exportTheme()
 {
     const ThemeExport chosen = m_dialogs.chooseExport(this, lastFolder() + QLatin1Char('/') + theme_folder::fileOf(text_themes::shownName(m_edited.name())));
     if (chosen.path.isEmpty())
@@ -442,7 +443,7 @@ void CThemeEditor::exportTheme()
         tell(tr("Export Theme"), tr("The theme file can't be written.\n\n%1").arg(chosen.path));
 }
 
-bool CThemeEditor::settleChanges()
+bool ThemeEditorWindow::settleChanges()
 {
     if (!hasChanges())
         return true;
@@ -459,7 +460,7 @@ bool CThemeEditor::settleChanges()
     return true;
 }
 
-void CThemeEditor::restoreDefaults()
+void ThemeEditorWindow::restoreDefaults()
 {
     const CDialogBox::Button restore(tr("Restore Defaults"));
     if (CDialogBox::ask(tr("Restore defaults"),
@@ -469,14 +470,14 @@ void CThemeEditor::restoreDefaults()
         m_edited.restore();
 }
 
-void CThemeEditor::closeWithoutAsking()
+void ThemeEditorWindow::closeWithoutAsking()
 {
     m_asksOnClose = false;
     m_edited.revert();
     close();
 }
 
-void CThemeEditor::closeEvent(QCloseEvent *event)
+void ThemeEditorWindow::closeEvent(QCloseEvent *event)
 {
     if (m_asksOnClose && !settleChanges()) {
         event->ignore();
@@ -486,7 +487,7 @@ void CThemeEditor::closeEvent(QCloseEvent *event)
     event->accept();
 }
 
-void CThemeEditor::keyPressEvent(QKeyEvent *event)
+void ThemeEditorWindow::keyPressEvent(QKeyEvent *event)
 {
     switch (event->key()) {
     case Qt::Key_Escape:
@@ -500,7 +501,7 @@ void CThemeEditor::keyPressEvent(QKeyEvent *event)
     }
 }
 
-void CThemeEditor::changeEvent(QEvent *event)
+void ThemeEditorWindow::changeEvent(QEvent *event)
 {
     CSectionsWindow::changeEvent(event);
     if (event->type() == QEvent::LanguageChange)
@@ -509,7 +510,7 @@ void CThemeEditor::changeEvent(QEvent *event)
         showIcons();
 }
 
-void CThemeEditor::showTexts()
+void ThemeEditorWindow::showTexts()
 {
     setWindowTitle(tr("Chrono Text - Theme Editor"));
     m_label->setText(tr("Theme:"));
@@ -524,7 +525,7 @@ void CThemeEditor::showTexts()
     showButtons();
 }
 
-void CThemeEditor::showThemes()
+void ThemeEditorWindow::showThemes()
 {
     const QSignalBlocker quiet(m_themes);
     m_themes->clear();
@@ -539,7 +540,7 @@ void CThemeEditor::showThemes()
     m_newThemeNote->setVisible(!m_newTheme.isEmpty());
 }
 
-void CThemeEditor::showButtons()
+void ThemeEditorWindow::showButtons()
 {
     applyButton()->setEnabled(hasChanges());
     m_restoreDefaults->setEnabled(m_edited.canBeRestored());
@@ -557,7 +558,7 @@ void CThemeEditor::showButtons()
     m_export->setEnabled(!m_edited.isDamaged());
 }
 
-void CThemeEditor::showIcons()
+void ThemeEditorWindow::showIcons()
 {
     m_new->setIcon(CWindowLook::icon(QStringLiteral("add")));
     m_rename->setIcon(CWindowLook::icon(QStringLiteral("rename")));

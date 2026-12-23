@@ -37,7 +37,7 @@
 #include "settings/appearance.h"
 #include "settings_pages/color_choice.h"
 #include "settings_pages/colors_page.h"
-#include "theme_editor/c_theme_editor.h"
+#include "theme_editor/theme_editor_window.h"
 #include "theme_editor/style_names.h"
 #include "theme_editor/theme_name_dialog.h"
 #include "theme_editor/theme_page.h"
@@ -70,9 +70,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// theme_editor_fixture.h 1.2.156
+// theme_editor_fixture.h 1.2.159
 
 // --- Version history ----------------------------------------------------
+// v1.2.159: The Theme Editor is ThemeEditorWindow
 // v1.2.156: A theme file is compared without the version of the program that wrote it
 // v1.2.155: A color whose box is off is ticked before another one is chosen
 // v1.0.133: Uses the Chrono C++ library
@@ -88,7 +89,7 @@ protected:
     void start();
     void finish();
 
-    CThemeEditor *window() const { return m_preferences->themeEditor(); }
+    ThemeEditorWindow *window() const { return m_preferences->themeEditor(); }
     ThemePage *page() const { return window()->currentPage(); }
     QString folder() const { return m_folder->filePath("chrono-text/"); }
     QByteArray read(const QString &file) const;

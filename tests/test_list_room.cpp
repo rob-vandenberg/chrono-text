@@ -26,7 +26,7 @@
 #include "chrono/look/theme.h"
 #include "chrono/sections_window/c_settings_window.h"
 #include "chrono/sections_window/pages/c_shortcuts_window.h"
-#include "theme_editor/c_theme_editor.h"
+#include "theme_editor/theme_editor_window.h"
 
 #include <QDir>
 #include <QListWidget>
@@ -40,9 +40,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_list_room.cpp 1.0.151
+// test_list_room.cpp 1.2.159
 
 // --- Version history ----------------------------------------------------
+// v1.2.159: The Theme Editor is ThemeEditorWindow
 // v1.0.151: Initial release: the lists of the Settings window, the Theme Editor and Keyboard Shortcuts divide their room at all 31
 //           scales, also dragged taller (decision 270)
 

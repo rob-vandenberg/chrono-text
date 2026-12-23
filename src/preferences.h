@@ -37,9 +37,10 @@ class MainWindow;
 class QSettings;
 
 // --- Version ------------------------------------------------------------
-// preferences.h 1.0.135
+// preferences.h 1.2.159
 
 // --- Version history ----------------------------------------------------
+// v1.2.159: The Theme Editor is ThemeEditorWindow
 // v1.0.135: Check for updates in General: the main window's updater
 // v1.0.133: Uses the Chrono C++ library
 // v0.2.109: Edit Macros is a window like the others
@@ -56,7 +57,7 @@ class QSettings;
 namespace chrono_text {
 
 class Appearance;
-class CThemeEditor;
+class ThemeEditorWindow;
 class EditMacrosWindow;
 class ImportAndExport;
 
@@ -85,7 +86,7 @@ public:
     CShortcutsWindow *shortcutsWindow() const;
     // The same for the Theme Editor, which opens at the language of the current tab.
     void openThemeEditor();
-    CThemeEditor *themeEditor() const;
+    ThemeEditorWindow *themeEditor() const;
 
     // File › Import... and File › Export....
     ImportAndExport &importAndExport() { return *m_importAndExport; }
@@ -131,7 +132,7 @@ private:
     QSettings &m_settings;
     QPointer<CSettingsWindow> m_window;
     QPointer<CShortcutsWindow> m_shortcuts;
-    QPointer<CThemeEditor> m_themeEditor;
+    QPointer<ThemeEditorWindow> m_themeEditor;
     QPointer<EditMacrosWindow> m_macros;
     std::vector<const CSettingsPart *> m_themeParts;  // of the open Settings window
     std::unique_ptr<ImportAndExport> m_importAndExport;
