@@ -1,10 +1,11 @@
 cmake_minimum_required(VERSION 3.16)
-project(chrono-text VERSION 1.2.165 LANGUAGES CXX)
+project(chrono-text VERSION 1.2.166 LANGUAGES CXX)
 
 # --- Version ------------------------------------------------------------
-# CMakeLists.txt 1.2.165
+# CMakeLists.txt 1.2.166
 
 # --- Version history ----------------------------------------------------
+# v1.2.166: Only the version
 # v1.2.165: Only the version
 # v1.2.164: chrono-cpp-library 7.0.87
 # v1.2.163: Only the version
@@ -1171,7 +1172,8 @@ add_executable(test_theme_editor_parts tests/test_theme_editor_parts.cpp tests/t
 target_compile_options(test_theme_editor_parts PRIVATE -Wall -Wextra -Wpedantic)
 target_link_libraries(test_theme_editor_parts PRIVATE chrono_text_core Qt6::Test)
 add_test(NAME test_theme_editor_parts COMMAND test_theme_editor_parts)
-set_tests_properties(test_theme_editor_parts PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_QPA_PLATFORM=offscreen:configfile=${CMAKE_SOURCE_DIR}/tests/data/screen_1920x1080.json")
+# It looks at every part of every language, about 17 seconds: a limit of its own.
+set_tests_properties(test_theme_editor_parts PROPERTIES TIMEOUT 60 ENVIRONMENT "QT_QPA_PLATFORM=offscreen:configfile=${CMAKE_SOURCE_DIR}/tests/data/screen_1920x1080.json")
 # The theme files of before version 1.2.155, with which these tests compare
 foreach(test test_text_theme test_layered_themes test_older_themes test_text_styler test_theme_editor test_text_font test_theme_editor_parts)
     target_compile_definitions(${test} PRIVATE CHRONO_TEXT_OLD_THEMES="${CMAKE_CURRENT_SOURCE_DIR}/tests/data/xml-editor-themes")

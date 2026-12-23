@@ -771,3 +771,7 @@ sign of a second block to fold or an indent guide, and have it again. The Chrono
 
 The sample of "All languages" in the Theme Editor keeps its height too while something has one value for all styles: the sentence that then stands at Normal text is counted. The page is measured only after the
 layouts inside it are up to date, so the sample doesn't jump for a moment when another part is chosen.
+
+## 1.2.166 (23 December 2026)
+
+The room for that sentence is always kept free, so the sample keeps its height also when a box of "One value for all styles" is ticked while another part than Normal text is chosen.

@@ -31,9 +31,10 @@
 #include <QScrollBar>
 
 // --- Version ------------------------------------------------------------
-// test_theme_editor_parts.cpp 1.2.165
+// test_theme_editor_parts.cpp 1.2.166
 
 // --- Version history ----------------------------------------------------
+// v1.2.166: The sample of all languages keeps its height when a box is ticked too
 // v1.2.165: The sample of all languages keeps its height with one value for all styles too
 // v1.2.164: The page of all languages needs no scroll bar either
 // v1.2.162: No page of a language needs a scroll bar at the first size
@@ -689,26 +690,31 @@ void TestThemeEditorParts::theSampleOfAllLanguagesKeepsItsHeight()
     window()->resize(840, 790);
     window()->showLanguage({});
     QComboBox *parts = page()->partList();
-    const auto heights = [this, parts] {
-        std::set<int> all;
-        for (const char *name : {"Normal text", "Comments", "Bookmark sign", "Selected text", "Links", "Normal text"}) {
-            const int item = parts->findText(name, Qt::MatchExactly);
-            if (item < 0)
-                return std::set<int>{-1};
-            parts->setCurrentIndex(item);
-            emit parts->activated(item);
-            QCoreApplication::processEvents();
-            all.insert(page()->findChild<ThemeSample *>()->height());
-        }
-        return all;
+    const auto choose = [parts](const QString &name) {
+        const int item = parts->findText(name, Qt::MatchExactly);
+        parts->setCurrentIndex(item);
+        emit parts->activated(item);
+        QCoreApplication::processEvents();
+        return item >= 0;
     };
-    QCOMPARE(heights().size(), std::size_t(1));
-    QVERIFY(!heights().contains(-1));
-    // With one value for all styles a sentence stands at Normal text.
-    page()->allStylesBoxes().front()->click();
-    QCoreApplication::processEvents();
-    QCOMPARE(heights().size(), std::size_t(1));
-    page()->allStylesBoxes().front()->click();
+    const ThemeSample *sample = page()->findChild<ThemeSample *>();
+    QVERIFY(choose("Normal text"));
+    const int height = sample->height();
+    QCheckBox *forAll = page()->allStylesBoxes().front();
+    // With one value for all styles a sentence stands at Normal text. The box is ticked and cleared at each of the parts.
+    for (const QString &ticksAt : {QString("Comments"), QString("Normal text")}) {
+        for (int time = 0; time < 2; ++time) {
+            QVERIFY(choose(ticksAt));
+            forAll->click();
+            QCoreApplication::processEvents();
+            QCOMPARE(sample->height(), height);
+            for (const QString &name : {QString("Normal text"), QString("Bookmark sign"), QString("Comments")}) {
+                QVERIFY2(choose(name), qPrintable(name));
+                QVERIFY2(sample->height() == height, qPrintable(ticksAt + ", " + name));
+            }
+        }
+    }
+    QVERIFY(!forAll->isChecked());
 }
 
 void TestThemeEditorParts::whatComesLaterIsGrey()

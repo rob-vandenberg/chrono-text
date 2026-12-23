@@ -49,9 +49,10 @@
 #include <tuple>
 
 // --- Version ------------------------------------------------------------
-// theme_page.cpp 1.2.165
+// theme_page.cpp 1.2.166
 
 // --- Version history ----------------------------------------------------
+// v1.2.166: The sample of all languages keeps its height when a box is ticked too
 // v1.2.165: The sample of all languages keeps its height with one value for all styles too
 // v1.2.164: The page of all languages needs no scroll bar; no color stands in the code
 // v1.2.162: Where a color comes from stands to the right of it
@@ -560,8 +561,8 @@ int ThemePage::heightOfMissingRows() const
         if (!each->parentWidget()->isHidden())
             add(each, -1);
     }
-    // The sentence that stands at Normal text while something has one value for all styles.
-    if (m_note->isHidden() && !m_edited.isDamaged() && m_edited.allStyles() != AllStyles())
+    // The sentence that stands at Normal text while something has one value for all styles: its room is always free, so a tick changes nothing either.
+    if (m_note->isHidden())
         height += m_note->heightForWidth(m_sample->width()) + m_note->parentWidget()->layout()->spacing();
     return height;
 }
