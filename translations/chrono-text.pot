@@ -4250,12 +4250,12 @@ msgctxt "Settings|"
 msgid "Colors"
 msgstr ""
 
-#: ../src/settings_pages/colors_page.cpp:113
+#: ../src/settings_pages/colors_page.cpp:114
 msgctxt "Settings|"
 msgid "Theme"
 msgstr ""
 
-#: ../src/settings_pages/colors_page.cpp:130
+#: ../src/settings_pages/colors_page.cpp:131
 msgctxt "Settings|"
 msgid ""
 "The Theme Editor is open: the tabs show the theme you edit there until you "
@@ -4263,41 +4263,46 @@ msgid ""
 msgstr ""
 
 #: ../src/settings_pages/colors_page.cpp:172
+msgctxt "Settings|"
+msgid "Text area font"
+msgstr ""
+
+#: ../src/settings_pages/colors_page.cpp:173
 #: ../src/theme_editor/theme_page.cpp:186
 msgctxt "Settings|"
 msgid "Font family:"
 msgstr ""
 
-#: ../src/settings_pages/colors_page.cpp:174
+#: ../src/settings_pages/colors_page.cpp:175
 #: ../src/theme_editor/theme_page.cpp:197
 msgctxt "Settings|"
 msgid "Only monospaced"
 msgstr ""
 
-#: ../src/settings_pages/colors_page.cpp:176
+#: ../src/settings_pages/colors_page.cpp:177
 #: ../src/theme_editor/theme_page.cpp:188
 msgctxt "Settings|"
 msgid "Font size:"
 msgstr ""
 
-#: ../src/settings_pages/colors_page.cpp:178
+#: ../src/settings_pages/colors_page.cpp:179
 #: ../src/theme_editor/theme_page.cpp:143
 msgctxt "Settings|"
 msgid "Line spacing:"
 msgstr ""
 
-#: ../src/settings_pages/colors_page.cpp:180
+#: ../src/settings_pages/colors_page.cpp:181
 msgctxt "Settings|"
 msgid "Allow themes to override these settings"
 msgstr ""
 
-#: ../src/settings_pages/colors_page.cpp:208
+#: ../src/settings_pages/colors_page.cpp:209
 #, qt-format
 msgctxt "Settings|"
 msgid "%1 points"
 msgstr ""
 
-#: ../src/settings_pages/colors_page.cpp:212
+#: ../src/settings_pages/colors_page.cpp:213
 msgctxt "Settings|"
 msgid "Text area scaling"
 msgstr ""
@@ -5914,7 +5919,7 @@ msgctxt "Settings|"
 msgid "Font:"
 msgstr ""
 
-#: ../src/settings_pages/colors_page.cpp:176
+#: ../src/settings_pages/colors_page.cpp:177
 #: ../src/settings_pages/printing_page.cpp:106
 #: ../src/theme_editor/theme_page.cpp:188
 msgctxt "Settings|"
@@ -12024,18 +12029,18 @@ msgctxt "chrono_text::ClipboardPanel|"
 msgid "Clear All"
 msgstr ""
 
-#: ../src/settings_pages/colors_page.cpp:325
+#: ../src/settings_pages/colors_page.cpp:326
 #, qt-format
 msgctxt "chrono_text::ColorsPage|"
 msgid "The theme \"%1\" isn't there. The default theme is used instead."
 msgstr ""
 
-#: ../src/settings_pages/colors_page.cpp:394
+#: ../src/settings_pages/colors_page.cpp:395
 msgctxt "chrono_text::ColorsPage|"
 msgid "Theme in light mode"
 msgstr ""
 
-#: ../src/settings_pages/colors_page.cpp:395
+#: ../src/settings_pages/colors_page.cpp:396
 msgctxt "chrono_text::ColorsPage|"
 msgid "Theme in dark mode"
 msgstr ""

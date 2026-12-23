@@ -1,10 +1,11 @@
 cmake_minimum_required(VERSION 3.16)
-project(chrono-text VERSION 1.2.157 LANGUAGES CXX)
+project(chrono-text VERSION 1.2.158 LANGUAGES CXX)
 
 # --- Version ------------------------------------------------------------
-# CMakeLists.txt 1.2.157
+# CMakeLists.txt 1.2.158
 
 # --- Version history ----------------------------------------------------
+# v1.2.158: The title Text area font on Settings > Text area > Theme
 # v1.2.157: The documents brought up to date; no code changed
 # v1.2.156: The chrono-cpp-library 5.1.80: its dialog boxes and windows, and our own modal; test_dialog_boxes
 # v1.2.155: The program uses the themes with layers; the theme files of before are only with the tests; test_escape_sequences

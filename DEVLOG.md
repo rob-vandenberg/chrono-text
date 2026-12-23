@@ -605,3 +605,7 @@ An update has a box for each step, with an icon and a width of its own. In the d
 ## 1.2.157 (23 December 2026)
 
 Documents only. ARCHITECTURE.md named the shared parts by the folders they had before the Chrono C++ library; now by those of the library. ROADMAP.md: the update check is done, and so are parts 1, 2, 4 and 5 of the UI theme. REQUIREMENTS.md and STATUS.md tell about the update check.
+
+## 1.2.158 (23 December 2026)
+
+On Settings › Text area › Theme the group with the font, its size and the line spacing has the title "Text area font" (decision 596).

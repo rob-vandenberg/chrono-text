@@ -38,9 +38,10 @@
 #include <tuple>
 
 // --- Version ------------------------------------------------------------
-// colors_page.cpp 1.2.155
+// colors_page.cpp 1.2.158
 
 // --- Version history ----------------------------------------------------
+// v1.2.158: The group with the font has the title Text area font
 // v1.2.155: Each mode has its own themes to choose from
 // v1.0.148: Line spacing, 0 to 20; Font family, Font size and Line spacing are grey with the theme's value where the theme in use sets it
 // v1.0.147: Font size is a number field like Line height, 4 to 72 points as on the Printing page; a change shows at once
@@ -168,7 +169,7 @@ void ColorsPage::fillLists()
 
 void ColorsPage::addFontGroup()
 {
-    QVBoxLayout *fonts = addGroup(QString());
+    QVBoxLayout *fonts = group(QT_TRANSLATE_NOOP("Settings", "Text area font"));
     m_family = list(fonts, QT_TRANSLATE_NOOP("Settings", "Font family:"), {}, -1);
     m_family->setMaxVisibleItems(themesShown);
     m_onlyMonospaced = tickBeside(m_family, QT_TRANSLATE_NOOP("Settings", "Only monospaced"), true);

@@ -29,6 +29,7 @@
 #include "settings_pages/margins_page.h"
 #include "chrono/sections_window/c_scale_slider.h"
 #include "chrono/sections_window/pages/c_general_section.h"
+#include "chrono/sections_window/c_search_field.h"
 #include "chrono/sections_window/c_settings_window.h"
 
 #include <ScintillaEditBase.h>
@@ -43,6 +44,7 @@
 #include <QLabel>
 #include <QLineEdit>
 #include <QPushButton>
+#include <QRegularExpression>
 #include <QSlider>
 #include <QSettings>
 #include <QSpinBox>
@@ -54,9 +56,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_settings_appearance.cpp 1.2.155
+// test_settings_appearance.cpp 1.2.158
 
 // --- Version history ----------------------------------------------------
+// v1.2.158: The title of the group with the font
 // v1.2.155: The themes are JSON files, and each mode has its own list
 // v1.0.139: Localization is called Regional Formats
 // v1.0.137: The standard text area scaling is +1
@@ -109,6 +112,7 @@ private slots:
     void cleanup();
 
     void theSectionsStandInTheirOrder();
+    void theTitleOfTheFontFollowsTheLanguageAndIsFound();
     void theListsHoldEveryTheme();
     void aChoiceColoursEveryTabAtOnceAndRevertPutsItBack();
     void theChoiceForTheOtherModeWaitsForThatMode();
@@ -316,7 +320,32 @@ void TestSettingsAppearance::theSectionsStandInTheirOrder()
     QCOMPARE(section()->groupCount(), 4);
     QCOMPARE(section()->groupHeading(0)->text(), QString("Theme in light mode"));
     QCOMPARE(section()->groupHeading(1)->text(), QString("Theme in dark mode"));
+    QCOMPARE(section()->groupHeading(2)->text(), QString("Text area font"));
     QCOMPARE(section()->groupHeading(3)->text(), QString("Text area scaling"));
+}
+
+void TestSettingsAppearance::theTitleOfTheFontFollowsTheLanguageAndIsFound()
+{
+    class OneTitle : public QTranslator
+    {
+    public:
+        bool isEmpty() const override { return false; }
+        QString translate(const char *context, const char *source, const char *, int) const override
+        {
+            return qstrcmp(context, "Settings") == 0 && qstrcmp(source, "Text area font") == 0 ? QString("Lettertype") : QString();
+        }
+    };
+    m_preferences->window()->searchField()->setText("Text area font");
+    QCOMPARE(m_preferences->window()->currentSection(), 2);
+    QCOMPARE(section()->groupHeading(2)->text().remove(QRegularExpression("<[^>]*>")), QString("Text area font"));
+    m_preferences->window()->searchField()->clear();
+    OneTitle oneTitle;
+    QVERIFY(QCoreApplication::installTranslator(&oneTitle));
+    QCoreApplication::processEvents();
+    QCOMPARE(section()->groupHeading(2)->text(), QString("Lettertype"));
+    QCoreApplication::removeTranslator(&oneTitle);
+    QCoreApplication::processEvents();
+    QCOMPARE(section()->groupHeading(2)->text(), QString("Text area font"));
 }
 
 void TestSettingsAppearance::theListsHoldEveryTheme()

@@ -4315,7 +4315,7 @@ Open it?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/settings_pages/colors_page.cpp" line="+113"/>
+        <location filename="../src/settings_pages/colors_page.cpp" line="+114"/>
         <source>Theme</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4325,7 +4325,12 @@ Open it?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+42"/>
+        <location line="+41"/>
+        <source>Text area font</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
         <location filename="../src/theme_editor/theme_page.cpp" line="+186"/>
         <source>Font family:</source>
         <translation type="unfinished"></translation>

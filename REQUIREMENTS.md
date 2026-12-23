@@ -417,7 +417,7 @@ to 4), and the owner's decisions.
       Light" (`chrono-light.json`, the default in light mode and first in the list), "Chrono Dark" (`chrono-dark.json`,
       the default in dark mode), "Classic Light" (`classic-light.json`) and "Classic Dark" (`classic-dark.json`). A theme whose file is gone or broken gives the default one. Whether selected
       text has a text color of its own is chosen in the Theme Editor; an imported settings file still brings that choice. Restore Defaults of this page leaves it alone.
-      Below them a group sets the font of the text area: "Font family" (the fonts on this computer, read anew at every
+      Below them the group "Text area font" (the owner, decision 596) sets the font of the text area: "Font family" (the fonts on this computer, read anew at every
       opening), with the tick box "Only monospaced" beside it, "Font size" (the same number field as Font size in the Theme Editor), "Line spacing"
       (a plain value 0 to 20, steps of 1, without a unit behind it) and "Allow themes to override these settings"; at first Cascadia Mono, 10, 0 and
       ticked. The list of fonts has one entry for each font: not one for each maker ("[urw]"), each weight or width whose font is there too (Light, Medium,
@@ -438,7 +438,7 @@ to 4), and the owner's decisions.
       changed. A change shows in every tab at once, and Cancel brings back what was there; the zoom works on top of the size. The four are kept
       with the settings, go with Export and Import, and Restore Defaults brings back the first values. Printing
       keeps its own fonts for the Header and Footer; the text on paper follows the screen (the owner, 17 December 2026).
-      Under the font group, the group "Text area scaling": the same slider as User-interface scaling on the page General, identical in look, length (the
+      Under it, the group "Text area scaling": the same slider as User-interface scaling on the page General, identical in look, length (the
       width of its group), tick marks above and keys, with its value at the right edge (the owner, 17 December 2026), from −9 to +9 points in steps of 1, minus left and plus right, with a tick mark at every
       stop and a larger one at 0 in the middle, and at its right the value with sign and unit: "+2 points", "0 points", "−3 points". The number is added to the
       font size of every part of the text. It is one level for every tab and both text areas at once, also a new, moved or cloned tab; it is not a font size, so a
