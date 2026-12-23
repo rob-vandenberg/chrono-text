@@ -601,3 +601,7 @@ In the window Import only the list of the parts scrolls now, and only when it is
 A tab dragged to another window on Wayland stayed in the first one too, always: the window that takes it went by the action that Qt proposes, which is a copy between two programs there. It goes by the Ctrl key now; found with two running windows and a real mouse on closed test screens, on X11 and on Wayland. The dragged data has new names, so a window of an older version that is still open after an update leaves the tab alone, and it opens in a new window.
 
 An update has a box for each step, with an icon and a width of its own. In the dark theme the list of sections in Settings and the windows like it is darker. The tests that compare a theme file leave out the version of the program that wrote it, and the test of the tab colors follows the theme in use.
+
+## 1.2.157 (23 December 2026)
+
+Documents only. ARCHITECTURE.md named the shared parts by the folders they had before the Chrono C++ library; now by those of the library. ROADMAP.md: the update check is done, and so are parts 1, 2, 4 and 5 of the UI theme. REQUIREMENTS.md and STATUS.md tell about the update check.

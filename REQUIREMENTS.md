@@ -394,8 +394,10 @@ to 4), and the owner's decisions.
    the default is the computer's language when it is one of them, else US English, and a kept language without a
    translation counts as US English), User-interface theme (Light, Dark, Follow
    the system), User-interface scaling (50% to 200% in steps of 5%, applied when the slider is released or by an arrow key,
-   the only keys that move it) and, last,
-   Factory reset. "Delete All Settings" asks first, in words that say what is deleted (every setting, the keyboard shortcuts, custom texts, own keywords and extensions, and the changes to the shipped themes) and what is kept (files, unsaved texts and own themes); Reset deletes the settings file and the changes to the shipped themes, and starts the program
+   the only keys that move it), Check for updates (Daily, Weekly, Monthly, Quarterly or Never, Daily at first; Check Now looks at once) and, last,
+   Factory reset. The first look by itself comes a few seconds after the start, so the window never waits for it. A new version is
+   offered in a box, which can also skip it; downloading, installing and Restart each have a box of their own, and Restart leaves as Exit
+   does (application-requirements.md, section 11). "Delete All Settings" asks first, in words that say what is deleted (every setting, the keyboard shortcuts, custom texts, own keywords and extensions, and the changes to the shipped themes) and what is kept (files, unsaved texts and own themes); Reset deletes the settings file and the changes to the shipped themes, and starts the program
    again, once the old one is gone. The open tabs and their unsaved changes come back.
 6. Regional Formats, between Search and Languages (the sidebar: General, Text area, Editing, Window, Files, Search, Regional Formats, Languages,
    Printing; the owner, 17 December 2026): Date, Time and Numbers (the thousands separator and the decimal separator). Every number the program shows follows

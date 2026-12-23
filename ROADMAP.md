@@ -26,12 +26,12 @@ The rows stand in the order of building; a number only names a step.
 | 16 | Macros: recording, playing back and saving | Done (0.2.108) |
 | 20 | The system tray icon and sounds, with their settings | Done |
 | 22 | More than one Chrono Text at the same time | Done (0.3.127) |
-| 37 | The UI theme: the UI colour table, per-window colours, UI theme files, the UI Editor program and a high-contrast UI theme | In progress (library 3.1.x) |
+| 37 | The UI theme: the UI colour table, per-window colours, UI theme files, the UI Editor program and a high-contrast UI theme | In progress: 37.1, 37.2, 37.4 and 37.5 are done |
 | 38 | A Windows twin of Chrono Text, the testbed for the library's Windows twin (decision 300). Known: on Windows the print window opens with its own exec(), not through CWindowBlocker::ask(): it never appeared that way (cause not proven) | Not started |
 | 39 | The class tree says what each window is (decision 593): CSettingsWindow with what windows of settings share, and on it CPreferencesWindow (Settings) and CShortcutsWindow; CThemeEditor becomes ThemeEditorWindow. After 1.2.156, with a changelist of its own; the user notices nothing | Not started |
 | 26 | Themes of our own, Chrono Dark and Chrono Light, with standard colors that all languages follow. All color themes that come with the program are made new, from a list of their basic colors. Import of themes of another editor, as it exports them. Each theme file says whether it is light or dark, and the choice of the light or dark theme lists only that kind | In progress |
 | 27 | Three sets of shortcuts to choose from: those of the reference program, those of VS Code, and a set of our own in which the easiest keys go to what is used most | Not started |
-| 28 | Check for updates and install them, as code shared by every Chrono program | Not started |
+| 28 | Check for updates and install them, as code shared by every Chrono program | Done (1.0.135; a box for each step in 1.2.156) |
 | 17 | User Defined Languages (`userDefineLang.xml`) | Not started |
 | 18 | Compare: comparing two files, a standard function of the editor | Not started |
 | 19 | Plugins: a way for other developers to add functions | Not started |
@@ -40,7 +40,7 @@ The rows stand in the order of building; a number only names a step.
 
 ## Step 37 in detail: the UI theme and the UI Editor
 
-The UI theme is the table of (currently) 51 colours that define the colours of the user interface (decision 274). It
+The UI theme is the table that defines the colours of the user interface (decision 274): 27 base colours and 109 roles in library 5.1.80. It
 is a sub-project of its own, completely separate from the editor theme of step 26; the two meet only at the end, in
 import and export, where both can be merged into one file (decision 277). It lives in the shared library, in
 the library's own project folder, so every Chrono program gets it; the full plan, with the table proposal and the
@@ -59,7 +59,7 @@ The rules (the owner):
 
 The parts:
 
-37.1. **The owner judges the plan** in `UI-COLOURS-AND-UI-EDITOR.md`, the proposed new table (16 base colours, about
+37.1. **Done.** **The owner judges the plan** in `UI-COLOURS-AND-UI-EDITOR.md`, the proposed new table (16 base colours, about
       63 roles in 18 groups) included.
 37.2. **Done (library 3.0.12).** **The new table in the library:** groups, roles, marked shades, base colours. A theme or the user changes a base
       colour (every role on it follows) or one role alone. Per-window colours: each window's style has its own table,
@@ -67,7 +67,7 @@ The parts:
 37.3. **The colours written into the code go to the table**, in the library and in Chrono Text: the Settings search
       marks, the key dialog's orange and red, the About box frame copy (P51), the toolbar icon tints, the search
       results colours, the Theme Editor sample marker and the colour button border (decision 271).
-37.4. **UI theme files with Load and Save.** Each file says which program and version saved it and whether it is dark
+37.4. **Done in the library.** **UI theme files with Load and Save.** Each file says which program and version saved it and whether it is dark
       or light (decision 272). It has a section name of its own, so it can later share a file with an editor theme
       (decision 274). The built-in dark and light UI themes become two such files. Open: a "Created" date and time
       (Q370).
@@ -107,7 +107,7 @@ editor theme only; the UI theme is step 37 (decision 277). The full description 
 the description of the layers, a private document. Each part below gets its own changelist, "Proceed" and release, so
 the owner can stop after any part. The first part raises y in the version: 1.2.x (decision 236).
 
-State (1.2.155): the program uses the layered themes. Done: the root themes and the layers of 26.1 for colours, 26.2, 26.5,
+State (1.2.156): the program uses the layered themes. Done: the root themes and the layers of 26.1 for colours, 26.2, 26.5,
 and of 26.8 the reference program's format in both directions. The themes in the user's folder are converted once. Still
 to do: 26.3, 26.4 (with MS-DOS Style's font), 26.7, VS Code's format of 26.8, and 26.9.
 

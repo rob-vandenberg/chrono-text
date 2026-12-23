@@ -23,20 +23,18 @@ C++20, Qt 6 Widgets, built with CMake.
    change (`showTranslated`). `cmake/translations.cmake` gives the target `update_translations`, which gathers the
    texts into `translations/chrono-text.pot`, and builds every `translations/chrono-text_<code>.po` into the program
    under `:/i18n`. Only US English is carried now.
-10. Theme and scaling, copied whole from Chrono IP Scanner (namespace `chrono_text`): `src/settings/theme.*` (the 51
-    colours), `theme_painter.*` (the parts Fusion would shade itself), `appearance.*` (theme, scale and language from
-    the settings group `appearance`), and the UI scaling `program_scale.*`, `scaled_style.*`, `scaled_sizes.*`,
-    `exact_font.*`, with `src/fixed_places.*`, `src/indented_menu_style.*` and `src/toolbar_icon.*` (the icons of
-    `art/icons-dark/` and `art/icons-light/`). The fonts in `fonts/` and the icons are built into the program.
-    `scaled_style.cpp` differs from the shared copy since 0.0.9: the room around menu bar items and menu rows is
-    measured at 100% and scaled once (see its version history), so menus scale like every other control.
+10. Theme and scaling come from the Chrono C++ library, `src/chrono/look/` there (`src/chrono_library.h` makes its names part of
+    `chrono_text`): the colour table and its built-in UI themes, `theme_painter.*` (the parts Fusion would shade itself), the UI scaling and
+    the icons of the shared windows. `useLibraryLook()` in `src/application_setup.cpp` puts it in use, Noto Sans included. `src/settings/appearance.*`
+    keeps the theme, scale and language in the settings group `appearance`. Chrono Text's own icons are in `art/icons-dark/` and
+    `art/icons-light/`, and the fonts for the text area in `fonts/`; both are built into the program.
 11. Dialog boxes are the CDialogBox of the Chrono C++ library, every other window beside the main window its CDialogWindow: with
     `setBlocking(true)` a window with fields, without it a normal window on top, with `keepPlace()`. No window is modal for Qt: the library's
     `CWindowBlocker` blocks. So `QApplication::activeModalWidget()` is `CWindowBlocker::current()`, a dialog of Qt's own is asked with
     `CWindowBlocker::ask(&dialog)` in place of `exec()`, and the program closes a window that can be blocked with `CWindowBlocker::close()`.
-12. `src/window_place.*` keeps a window's size (at 100%), place and maximized state in the settings;
-    `src/single_instance.*` keeps one copy per person through a local connection. Both copied from Chrono IP Scanner.
-13. `src/c_about_box.*` is the shared CAboutBox, copied unchanged; `src/license_file.*` finds the LICENSE it shows.
+12. `look/window_place.*` of the library keeps a window's size (at 100%), place and maximized state in the settings;
+    `src/single_instance.*` finds the copy that runs already, through a local connection, and `src/instance_start.*` decides how a start goes on.
+13. The About box is the CAboutBox of the library; `src/license_file.*` finds the LICENSE it shows.
     `LICENSE` is the shared licence file of the Chrono programs, unchanged: one line per paragraph, for the About box;
     `src/menus/help_menu.cpp` is the menu Help; the settings keep its keys under its first name, "?" (`MenuDefinition::savedName`).
 14. `src/scale_keys.*` gives the main window the keys of the UI scaling, and stores the scale in `appearance/scale`.
@@ -98,13 +96,13 @@ C++20, Qt 6 Widgets, built with CMake.
     balloon text, the sequence with repeat, width and padding); `src/documents/column_editor.*` is the dialog, made
     by MainWindow on first use, which inserts through `column_editing::replaceEachSelection` or line by line, and
     keeps its values in the program's settings under "ColumnEditor".
-29. The shared Settings window, `src/shared/sections_window/`: `c_sections_window.*` (the ancestor: list, pages,
+29. The shared Settings window, `src/chrono/sections_window/` of the library: `c_sections_window.*` (the ancestor: list, pages,
     button places, size and place), `c_settings_section.*` (a page: groups, save, revert, restore defaults, the
     signal changed), `c_settings_buttons.*` (OK, Apply and Cancel, also for the Theme Editor) and `c_settings_window.*` (their rules). Nothing in it names Chrono Text or
     includes one of its headers: `c_window_look.*` holds what a program hands in (scaling, frame colour, icons, window
-    place), set in `application_setup.cpp`. It needs the dialog box of the library, `dialog/c_dialog_box.*`.
+    place), set by `useLibraryLook()`. It needs the dialog box of the library, `dialog/c_dialog_box.*`.
 30. `pages/c_general_section.*` there is the General section; a program implements `CGeneralProgram`. Chrono Text does
-    in `src/preferences.*`, which also opens the window. `src/shared/program_restart/c_program_restart.*` deletes files
+    in `src/preferences.*`, which also opens the window. `program_restart/c_program_restart.*` of the library deletes files
     and starts the program again; `main()` calls it last, after its windows and settings are gone.
     `c_scale_slider.*` there is the slider of a scale with its value at its right edge (`CScaleSlider`, `CArrowSlider`),
     used by User-interface scaling and by Text area scaling.
@@ -117,16 +115,16 @@ C++20, Qt 6 Widgets, built with CMake.
     light and dark mode.
 33. The library's `src/chrono/regional_formats/c_regional_formats.*` holds how dates, numbers and the like are written, reads the computer's
     settings and keeps the user's; `sections_window/pages/c_regional_formats_section.*` is its page. It needs no other shared class.
-34. `src/shared/sections_window/c_search_field.*` is the search field of a window with sections, switched on with
+34. `sections_window/c_search_field.*` of the library is the search field of a window with sections, switched on with
     `CSectionsWindow::enableSearch()`; the window keeps the list to the sections that match. `c_page_search.*` finds the
     words on a page and marks them; a page keeps a control out of it with `CPageSearch::leaveOut()`. A program that
     copies the Settings window also needs the icon `search.svg` for light and dark.
-35. `src/shared/sections_window/c_section_keys.*` holds the keys to the search field and to the previous and next
+35. `sections_window/c_section_keys.*` of the library holds the keys to the search field and to the previous and next
     section: an event filter of the whole program, because a key goes to the field with the focus first. The program
     hands in others with `CSectionsWindow::setKeys()`; Chrono Text does in `src/preferences.cpp`. The order of Tab is made
     from the places on the screen, in `CSectionsWindow::focusNextPrevChild()`.
 36. `src/menu_bar_keys.*` decides when Alt and F10 go to the menu bar and when the menus' letters are underlined; Qt's
-    menu bar moves the focus. It answers two hints of the style with `setStyleHintAnswer()` (`src/settings/scaled_style.*`),
+    menu bar moves the focus. It answers two hints of the style with `setStyleHintAnswer()` (`look/scaled_style.*` of the library),
     which also takes the colours of the tabs (`setTabColour()`). A program that sets neither sees no change.
 37. `src/documents/text_look.*` holds how the text area looks apart from its theme (`TextLook`), reads and keeps it in the
     settings, and gives it to a text area. `TextStyler` applies it to every tab after the theme, so a new theme keeps it.
@@ -155,8 +153,8 @@ C++20, Qt 6 Widgets, built with CMake.
 43. `src/documents/text_place.*` takes and puts back the place in a text: the selection and the part in view. A text area has
     its real size only when it is painted for the first time, so `TextPlaceRestorer` sets the part in view just before that
     painting. Until then `textPlace` gives the place that waits, so a tab that was never shown keeps it at Exit.
-44. `src/shared/popup_placement/c_popup_placement.*` opens every menu and dropdown list inside its window. One event filter on the
-    application, installed in `setUpApplication`, moves a `QMenu` or the list of a `QComboBox` at its Show event: Qt has chosen
+44. `popup_placement/c_popup_placement.*` of the library opens every menu and dropdown list inside its window. One event filter on the
+    application, installed by `useLibraryLook()`, moves a `QMenu` or the list of a `QComboBox` at its Show event: Qt has chosen
     the place and size then, and nothing is on the screen yet. No menu or list does anything for it itself. On Wayland the
     compositor gets the moved place relative to the window, so the same code works there and on X11.
 45. Replacing: `src/search/text_replace.*` replaces in one text area, as one step for Undo; it finds the next match before it changes the
@@ -191,7 +189,7 @@ C++20, Qt 6 Widgets, built with CMake.
     answer is remembered only for that. Elsewhere the desktop closes the window, or the copies bring the texts back.
 54. Settings › Languages: `LanguageSettings`, held by the main window. `LanguageMenu::setLook()` takes the language actions out of the menu and puts back
     those that show, in the order the menu was made with. An action that does not show is an action of the main window, because a shortcut
-    works only while its action belongs to a widget. `letScroll()` (`src/settings/scaled_style.h`) makes a menu scroll.
+    works only while its action belongs to a widget. `letScroll()` (`look/scaled_style.h` of the library) makes a menu scroll.
 55. `ReloadPlace` (`text_place.h`) holds the caret, the selection and the view by line while a file is read again, and puts them back with a
     `TextPlaceRestorer`.
 56. `SaveDialog`: Qt changes the extension of the name when a type is chosen, and adds the default suffix in `selectedFiles()`, which its own question before
@@ -397,3 +395,5 @@ C++20, Qt 6 Widgets, built with CMake.
 216. The files of the themes: `theme_files` is the one way to read, save, convert and compare them, the user's own or shipped; `theme_file` writes the XML for other programs, every colour resolved. `older_themes::convert()`, called once at the start, converts the XML files in the user's folder and remembers their names in `.converted-themes.json` there; a damaged file is remembered too, one that couldn't be written isn't. The root themes also have colours for parts of no kind that make no sense as normal text (terminals, with bold where a terminal has it, changed lines, search results), and none for "Global override", because off means normal text there.
 217. In the Theme Editor `EditedTheme` changes the layered theme and makes the whole one again for the tabs and the sample. `layered_theme::above()` gives the colour that shows while a box is off, and `layered_theme` also says which layer it comes from, for the line on the page of a language. A language has a page when it has a sample in `data/samples/`.
 218. A dragged tab carries, beside its data, the name of a local connection (`CDropSender`, `chrono::drop_answer` of the library). The window it is dropped on says "taken" or "refused" over it, and gets "yours" back before it opens the tab. `InstanceTabs::drag()` knows three results: taken (the tab leaves), refused (it stays) and nobody (a new instance starts). What the drag itself reports counts for nothing: on X11 it comes before the other window has the drop, on Wayland a refusal comes back as a copy, and another program can report every action. So only a window of Chrono Text refuses, and every other program is nobody. `InstanceTabs` also refuses for the windows that were opened from the main window, such as Settings and Find.
+219. `src/main_window_updates.cpp` makes the update of the library, `CUpdater` with `CUpdateSteps`: the check by itself, the dialog box of each step, and Restart, which
+    leaves through Exit. The page General shows it through `CGeneralProgram::updater()`.
