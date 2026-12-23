@@ -22,7 +22,6 @@
 #include "chrono/look/scaled_sizes.h"
 #include "chrono_library.h"
 
-#include <QDialogButtonBox>
 #include <QFormLayout>
 #include <QLabel>
 #include <QLineEdit>
@@ -32,9 +31,10 @@
 #include <limits>
 
 // --- Version ------------------------------------------------------------
-// replace_texts_window.cpp 1.0.133
+// replace_texts_window.cpp 1.2.156
 
 // --- Version history ----------------------------------------------------
+// v1.2.156: On the shared CDialogWindow
 // v1.0.133: Uses the Chrono C++ library
 // v0.2.109: Initial release
 
@@ -42,41 +42,38 @@ namespace chrono_text {
 
 namespace {
 
-constexpr int fieldWidth = 340;
+constexpr int firstWidth = 420;
 
 } // namespace
 
 ReplaceTextsWindow::ReplaceTextsWindow(const SearchStep &step, QWidget *parent)
-    : FixedDialog(parent)
+    : CDialogWindow(parent)
     , m_step(step)
     , m_text(new QLineEdit)
     , m_replacement(new QLineEdit)
     , m_problem(new ResultLine)
 {
     setWindowTitle(tr("Change Text"));
+    setBlocking(true);
     m_text->setObjectName(QStringLiteral("findWhat"));
     m_replacement->setObjectName(QStringLiteral("replaceWith"));
     m_problem->setObjectName(QStringLiteral("problem"));
-    for (QLineEdit *field : {m_text, m_replacement}) {
+    m_problem->setWrapping();
+    for (QLineEdit *field : {m_text, m_replacement})
         field->setMaxLength(std::numeric_limits<int>::max());
-        setScaledFixedWidth(field, fieldWidth);
-    }
     m_text->setText(step.options.text);
     m_replacement->setText(step.options.replacement);
     auto *form = new QFormLayout;
     form->addRow(tr("&Find what:"), m_text);
     form->addRow(tr("Rep&lace with:"), m_replacement);
-    auto *buttons = new QDialogButtonBox;
-    m_ok = buttons->addButton(tr("&OK"), QDialogButtonBox::AcceptRole);
-    m_ok->setObjectName(QStringLiteral("ok"));
-    m_ok->setDefault(true);
-    buttons->addButton(tr("&Cancel"), QDialogButtonBox::RejectRole)->setObjectName(QStringLiteral("cancel"));
-    auto *column = new QVBoxLayout(this);
+    auto *column = new QVBoxLayout;
     column->addLayout(form);
     column->addWidget(m_problem);
-    column->addWidget(buttons);
-    connect(buttons, &QDialogButtonBox::accepted, this, &QDialog::accept);
-    connect(buttons, &QDialogButtonBox::rejected, this, &QDialog::reject);
+    setContents(column, {tr("&OK"), tr("&Cancel")});
+    setFirstSize(QSize(firstWidth, 0));
+    m_ok = pushButton(defaultButton());
+    m_ok->setObjectName(QStringLiteral("ok"));
+    pushButton(escapeButton())->setObjectName(QStringLiteral("cancel"));
     connect(m_text, &QLineEdit::textChanged, this, &ReplaceTextsWindow::check);
     check();
     m_text->selectAll();

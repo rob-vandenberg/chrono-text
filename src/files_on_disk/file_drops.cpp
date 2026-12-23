@@ -16,6 +16,7 @@
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 #include "files_on_disk/file_drops.h"
+#include "chrono/dialog/c_window_blocker.h"
 
 #include "documents/document_tabs.h"
 #include "documents/file_commands.h"
@@ -28,9 +29,10 @@
 #include <QWidget>
 
 // --- Version ------------------------------------------------------------
-// file_drops.cpp 0.2.92
+// file_drops.cpp 1.2.156
 
 // --- Version history ----------------------------------------------------
+// v1.2.156: Our own modal in place of Qt's
 // v0.2.92: Initial release
 
 namespace chrono_text {
@@ -68,7 +70,7 @@ bool FileDrops::eventFilter(QObject *watched, QEvent *event)
         return false;
     // Never a move: the file manager would remove the files.
     const Qt::DropActions possible = drop->possibleActions();
-    const bool isPossible = (possible & (Qt::CopyAction | Qt::LinkAction)) != 0 && QApplication::activeModalWidget() == nullptr;
+    const bool isPossible = (possible & (Qt::CopyAction | Qt::LinkAction)) != 0 && CWindowBlocker::current() == nullptr;
     if (!isPossible) {
         drop->ignore();
         return true;

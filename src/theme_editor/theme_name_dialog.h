@@ -17,7 +17,7 @@
 
 #pragma once
 
-#include "chrono/look/fixed_dialog.h"
+#include "chrono/dialog/c_dialog_window.h"
 #include "chrono_library.h"
 
 class QLabel;
@@ -27,9 +27,10 @@ class QLineEdit;
 class QPushButton;
 
 // --- Version ------------------------------------------------------------
-// theme_name_dialog.h 1.2.155
+// theme_name_dialog.h 1.2.156
 
 // --- Version history ----------------------------------------------------
+// v1.2.156: On the shared CDialogWindow
 // v1.2.155: A new theme with every box off, or a copy, for dark or light mode
 // v1.0.133: Uses the Chrono C++ library
 // v0.1.64: A sentence below the name
@@ -39,7 +40,7 @@ class QPushButton;
 namespace chrono_text {
 
 // Asks for the name of a theme, and for a new one also what it starts with. A name that can't be used gets a sentence that says why, and the window stays.
-class ThemeNameDialog : public FixedDialog
+class ThemeNameDialog : public CDialogWindow
 {
     Q_OBJECT
 

@@ -15,15 +15,16 @@
 // You should have received a copy of the GNU Affero General Public License
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 
+#include "chrono/dialog/c_window_blocker.h"
 #include "application_setup.h"
-#include "chrono/message_box/c_message_box.h"
+#include "chrono/dialog/c_dialog_box.h"
+#include "dialog_boxes.h"
 #include "documents/document.h"
 #include "documents/document_tabs.h"
 #include "keyboard_commands.h"
 #include "main_window.h"
 #include "menu_table.h"
 #include "chrono/sections_window/pages/c_keyboard_shortcuts_section.h"
-#include "chrono/sections_window/pages/c_reassign_question.h"
 
 #include <ScintillaEditBase.h>
 #include <Scintilla.h>
@@ -40,9 +41,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_keyboard_shortcuts.cpp 1.0.133
+// test_keyboard_shortcuts.cpp 1.2.156
 
 // --- Version history ----------------------------------------------------
+// v1.2.156: The boxes are a CDialogBox
 // v1.0.133: Uses the Chrono C++ library
 // v0.2.120: A key of the number pad is named Num5
 // v0.2.119: A default can be a pair of keys, never in the way of another
@@ -89,26 +91,16 @@ struct Seen {
 void answerNextBox(QObject *context, Seen &seen, int press, Qt::KeyboardModifiers modifiers = Qt::NoModifier, const QString &button = QString())
 {
     QTimer::singleShot(0, context, [&seen, press, modifiers, button] {
-        if (auto *question = qobject_cast<CReassignQuestion *>(QApplication::activeModalWidget()); question != nullptr) {
-            seen = {question->windowTitle(), question->text(), {}, {}, {}};
-            for (QPushButton *each : question->findChildren<QPushButton *>()) {
-                if (each->isDefault())
-                    seen.defaultButton = each->text();
-                if (each->text() == button)
-                    QTimer::singleShot(0, each, &QPushButton::click);
-            }
-            return;
-        }
-        auto *box = qobject_cast<CMessageBox *>(QApplication::activeModalWidget());
+        auto *box = qobject_cast<CDialogBox *>(CWindowBlocker::current());
         QVERIFY(box != nullptr);
-        seen = {box->windowTitle(), box->text(), box->informativeText(),
-                box->defaultButton() != nullptr ? box->defaultButton()->text().remove('&') : QString(), {}};
-        for (QAbstractButton *each : box->buttons())
+        const QPushButton *usual = box->pushButton(box->defaultButton());
+        seen = {box->windowTitle(), box->text(), {}, usual != nullptr ? usual->text().remove('&') : QString(), {}};
+        for (QPushButton *each : buttonsOf(*box))
             seen.buttons << each->text().remove('&');
         if (press != 0) {
-            QTest::keyClick(box->buttons().constFirst(), static_cast<Qt::Key>(press), modifiers);
+            QTest::keyClick(buttonsOf(*box).constFirst(), static_cast<Qt::Key>(press), modifiers);
         } else {
-            for (QAbstractButton *each : box->buttons()) {
+            for (QPushButton *each : buttonsOf(*box)) {
                 if (each->text().remove('&') == button)
                     each->click();
             }
@@ -124,11 +116,11 @@ void answerNextBox(QObject *context, Seen &seen, int press, Qt::KeyboardModifier
 void answerKeyWindow(QObject *context, Seen &seen, const QList<QKeyCombination> &pressed, const QString &button)
 {
     QTimer::singleShot(0, context, [&seen, pressed, button] {
-        auto *window = qobject_cast<QDialog *>(QApplication::activeModalWidget());
+        auto *window = qobject_cast<CDialogBox *>(CWindowBlocker::current());
         QVERIFY(window != nullptr);
         for (const QKeyCombination each : pressed)
             QTest::keyClick(window, each.key(), each.keyboardModifiers());
-        seen = {window->windowTitle(), window->findChild<QLabel *>()->text(), window->findChild<QLabel *>("problem")->text(), {}, {}};
+        seen = {window->windowTitle(), window->text(), window->findChild<QLabel *>("problem")->text(), {}, {}};
         for (QPushButton *each : window->findChildren<QPushButton *>()) {
             if (each->isEnabled())
                 seen.buttons << each->text();
@@ -319,7 +311,7 @@ void TestKeyboardShortcuts::escCancelsTheQuestion()
     answerKeyWindow(this, seen, {Qt::CTRL | Qt::Key_F9}, "Cancel");
     m_section->addButton(saveCopy)->click();
     QVERIFY(m_section->shownKeys(saveCopy).isEmpty());
-    QTimer::singleShot(0, this, [] { QTest::keyClick(QApplication::activeModalWidget(), Qt::Key_Escape); });
+    QTimer::singleShot(0, this, [] { QTest::keyClick(CWindowBlocker::current(), Qt::Key_Escape); });
     m_section->addButton(saveCopy)->click();
     QVERIFY(m_section->shownKeys(saveCopy).isEmpty());
     QVERIFY(!m_section->hasChanges());

@@ -16,6 +16,7 @@
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 #include "play_guard.h"
+#include "chrono/dialog/c_window_blocker.h"
 
 #include "search/search_progress_window.h"
 
@@ -23,9 +24,10 @@
 #include <QKeyEvent>
 #include <QWidget>
 // --- Version ------------------------------------------------------------
-// play_guard.cpp 0.2.107
+// play_guard.cpp 1.2.156
 
 // --- Version history ----------------------------------------------------
+// v1.2.156: Our own modal in place of Qt's
 // v0.2.107: Initial release
 
 namespace chrono_text {
@@ -79,7 +81,7 @@ bool PlayGuard::eventFilter(QObject *watched, QEvent *event)
     if (!event->spontaneous() || !isFromUser(event->type()))
         return false;
     const auto *widget = qobject_cast<QWidget *>(watched);
-    if (widget == nullptr || QApplication::activeModalWidget() != nullptr || qobject_cast<SearchProgressWindow *>(widget->window()) != nullptr)
+    if (widget == nullptr || CWindowBlocker::current() != nullptr || qobject_cast<SearchProgressWindow *>(widget->window()) != nullptr)
         return false;
     const auto type = event->type();
     if ((type == QEvent::KeyPress || type == QEvent::ShortcutOverride) && static_cast<QKeyEvent *>(event)->key() == Qt::Key_Escape)

@@ -16,7 +16,10 @@
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 #include "application_setup.h"
-#include "chrono/message_box/c_message_box.h"
+#include "chrono/dialog/c_dialog_box.h"
+#include "chrono/look/window_colours.h"
+#include "chrono_library.h"
+#include "dialog_boxes.h"
 #include "documents/column_editor.h"
 #include "documents/document.h"
 #include "documents/document_tab_bar.h"
@@ -56,9 +59,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_menu_keys.cpp 1.0.133
+// test_menu_keys.cpp 1.2.156
 
 // --- Version history ----------------------------------------------------
+// v1.2.156: The boxes are a CDialogBox; the tabs have the colours of the theme in use
 // v1.0.133: Uses the Chrono C++ library
 // v0.2.112: The letters of windows show with Alt only
 // v0.2.83: The tab bar in use
@@ -487,14 +491,10 @@ void TestMenuKeys::theLettersOfAWindowShowWithAltOnly()
 
 void TestMenuKeys::aLetterAloneAnswersAMessage()
 {
-    CMessageBox box(CMessageBox::Question, "Title", "A question", CMessageBox::Yes | CMessageBox::No, m_window.get());
+    CDialogBox box("Title", "A question", CDialogBox::Type::Confirmation, {CDialogBox::Yes, CDialogBox::No}, m_window.get());
     box.show();
     QVERIFY(QTest::qWaitForWindowActive(&box));
-    QPushButton *no = nullptr;
-    for (QAbstractButton *each : box.buttons()) {
-        if (each->text().remove('&') == "No")
-            no = qobject_cast<QPushButton *>(each);
-    }
+    QPushButton *no = box.pushButton(CDialogBox::No);
     QVERIFY(no != nullptr && no->text().contains('&'));
     QCOMPARE(no->style()->styleHint(QStyle::SH_UnderlineShortcut, nullptr, no), 0);
     QTest::keyPress(box.windowHandle(), Qt::Key_Alt);
@@ -502,7 +502,7 @@ void TestMenuKeys::aLetterAloneAnswersAMessage()
     QTest::keyRelease(box.windowHandle(), Qt::Key_Alt);
     QTest::keyClick(box.windowHandle(), no->shortcut()[0].key());
     QTRY_VERIFY(!box.isVisible());
-    QCOMPARE(box.clickedButton(), no);
+    QVERIFY(box.clickedButton() == CDialogBox::No);
 }
 
 void TestMenuKeys::theMenuIsNamedHelpAndAboutKeepsItsKeys()
@@ -536,15 +536,17 @@ void TestMenuKeys::theTabInFrontHasItsOwnBackground()
         const QRect tab = tabs->tabRect(index);
         return tabs->grab().toImage().pixelColor(tab.left() + chrono_text::scaledSize(8), tab.center().y()).name().toUpper();
     };
-    tabs->setCurrentIndex(0);
-    QCOMPARE(colour(0), QString("#FFFFFF"));
-    QCOMPARE(colour(1), QString("#EFF0F1"));
-    m_appearance->setTheme(chrono_text::Theme::Dark);
-    QCOMPARE(colour(0), QString("#33363A"));
-    const QString other = colour(1);
-    QVERIFY2(other == "#1E2124" || other == "#1F2225", qPrintable(other));
-    tabs->setCurrentIndex(1);
-    QCOMPARE(colour(1), QString("#33363A"));
+    // The colours of the theme in use.
+    const auto themes = [tabs](chrono_text::ColourRole role) { return chrono_text::coloursOf(tabs).colour(role).name().toUpper(); };
+    for (const chrono_text::Theme theme : {chrono_text::Theme::Light, chrono_text::Theme::Dark}) {
+        m_appearance->setTheme(theme);
+        for (const int inFront : {0, 1}) {
+            tabs->setCurrentIndex(inFront);
+            QCOMPARE(colour(inFront), themes(chrono_text::ColourRole::SelectedTab));
+            QCOMPARE(colour(1 - inFront), themes(chrono_text::ColourRole::Tab));
+        }
+        QVERIFY(themes(chrono_text::ColourRole::SelectedTab) != themes(chrono_text::ColourRole::Tab));
+    }
 }
 
 void TestMenuKeys::theButtonsOfOpenTabsFollowTheScaling()

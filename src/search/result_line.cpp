@@ -23,9 +23,10 @@
 #include <QEvent>
 
 // --- Version ------------------------------------------------------------
-// result_line.cpp 1.1.153
+// result_line.cpp 1.2.156
 
 // --- Version history ----------------------------------------------------
+// v1.2.156: A message can wrap, in a window with fields
 // v1.1.153: Light or dark from the colour table of the library
 // v1.0.133: Uses the Chrono C++ library
 // v0.1.45: Initial release
@@ -52,8 +53,9 @@ QColor colourOf(ResultLine::Kind kind)
 } // namespace
 
 ResultLine::ResultLine(QWidget *parent)
-    : QLabel(parent)
+    : CWrappedLabel(parent)
 {
+    setWordWrap(false);
     setTextFormat(Qt::PlainText);  // the message can hold any text the user searches
     showColour();
 }
@@ -75,21 +77,29 @@ void ResultLine::clearMessage()
     show(Kind::Information, QString());
 }
 
+void ResultLine::setWrapping()
+{
+    setWordWrap(true);
+    fit();
+}
+
 QSize ResultLine::minimumSizeHint() const
 {
+    if (wordWrap())
+        return {CWrappedLabel::minimumSizeHint().width(), fontMetrics().height()};
     // As high with a message as without, and as narrow as the window.
     return {0, fontMetrics().height()};
 }
 
 void ResultLine::resizeEvent(QResizeEvent *event)
 {
-    QLabel::resizeEvent(event);
+    CWrappedLabel::resizeEvent(event);
     fit();
 }
 
 void ResultLine::changeEvent(QEvent *event)
 {
-    QLabel::changeEvent(event);
+    CWrappedLabel::changeEvent(event);
     if (event->type() == QEvent::FontChange)
         fit();
     if ((event->type() == QEvent::PaletteChange || event->type() == QEvent::StyleChange) && !m_isColouring)
@@ -98,7 +108,7 @@ void ResultLine::changeEvent(QEvent *event)
 
 void ResultLine::fit()
 {
-    const QString shown = fontMetrics().elidedText(m_message, Qt::ElideRight, width());
+    const QString shown = wordWrap() ? m_message : fontMetrics().elidedText(m_message, Qt::ElideRight, width());
     setText(shown);
     // Plain text in the tooltip too, whatever the user searches.
     const QString tip = !m_reason.isEmpty() ? m_reason : shown != m_message ? m_message : QString();

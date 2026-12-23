@@ -17,25 +17,26 @@
 
 #pragma once
 
+#include "chrono/dialog/c_save_file_dialog.h"
 #include "documents/file_dialogs.h"
 
-#include <QFileDialog>
 
 class QCheckBox;
 class QComboBox;
 class QLineEdit;
 
 // --- Version ------------------------------------------------------------
-// save_dialog.h 0.1.57
+// save_dialog.h 1.2.156
 
 // --- Version history ----------------------------------------------------
+// v1.2.156: On CSaveFileDialog
 // v0.1.57: Initial release
 
 namespace chrono_text {
 
 // Save As and Save a Copy As: Qt's own dialog with the file types and the tick box "Append extension". While it is on, a name
 // without an extension gets the first one of the chosen type when it is saved, before Qt asks about a file that exists.
-class SaveDialog : public QFileDialog
+class SaveDialog : public CSaveFileDialog
 {
     Q_OBJECT
 

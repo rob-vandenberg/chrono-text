@@ -17,18 +17,19 @@
 
 #pragma once
 
-#include <QLabel>
+#include "chrono/dialog/c_wrapped_label.h"
 
 // --- Version ------------------------------------------------------------
-// result_line.h 0.1.45
+// result_line.h 1.2.156
 
 // --- Version history ----------------------------------------------------
+// v1.2.156: A message can wrap, in a window with fields
 // v0.1.45: Initial release
 
 namespace chrono_text {
 
 // The bottom line of Find and Replace: the result of the last action, shortened when it doesn't fit.
-class ResultLine : public QLabel
+class ResultLine : public CWrappedLabel
 {
     Q_OBJECT
 
@@ -40,6 +41,8 @@ public:
     // `reason` is the tooltip; without one, a shortened message has its whole text there.
     void show(Kind kind, const QString &message, const QString &reason = {});
     void clearMessage();
+    // The whole message, on as many lines as it needs, in place of a shortened one.
+    void setWrapping();
     const QString &message() const { return m_message; }
 
     QSize minimumSizeHint() const override;

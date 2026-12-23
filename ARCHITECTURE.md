@@ -30,10 +30,12 @@ C++20, Qt 6 Widgets, built with CMake.
     `art/icons-dark/` and `art/icons-light/`). The fonts in `fonts/` and the icons are built into the program.
     `scaled_style.cpp` differs from the shared copy since 0.0.9: the room around menu bar items and menu rows is
     measured at 100% and scaled once (see its version history), so menus scale like every other control.
-11. `src/c_message_box.*` is the shared CMessageBox, copied unchanged.
+11. Dialog boxes are the CDialogBox of the Chrono C++ library, every other window beside the main window its CDialogWindow: with
+    `setBlocking(true)` a window with fields, without it a normal window on top, with `keepPlace()`. No window is modal for Qt: the library's
+    `CWindowBlocker` blocks. So `QApplication::activeModalWidget()` is `CWindowBlocker::current()`, a dialog of Qt's own is asked with
+    `CWindowBlocker::ask(&dialog)` in place of `exec()`, and the program closes a window that can be blocked with `CWindowBlocker::close()`.
 12. `src/window_place.*` keeps a window's size (at 100%), place and maximized state in the settings;
-    `src/fixed_dialog.*` is the base of dialog boxes; `src/single_instance.*` keeps one copy per person through a
-    local connection. All three copied from Chrono IP Scanner.
+    `src/single_instance.*` keeps one copy per person through a local connection. Both copied from Chrono IP Scanner.
 13. `src/c_about_box.*` is the shared CAboutBox, copied unchanged; `src/license_file.*` finds the LICENSE it shows.
     `LICENSE` is the shared licence file of the Chrono programs, unchanged: one line per paragraph, for the About box;
     `src/menus/help_menu.cpp` is the menu Help; the settings keep its keys under its first name, "?" (`MenuDefinition::savedName`).
@@ -43,7 +45,7 @@ C++20, Qt 6 Widgets, built with CMake.
     their text areas; `file_commands.*` does the File menu's New, Open, saves and closes with their questions;
     `file_dialogs.*` the open and save dialogs (`save_dialog.*` with "Append extension", `file_types.*` the types per language); `document_file.*` reads and writes whole files (QSaveFile, so a
     failed write leaves the old file whole where the folder allows); `questions.*` shows a question through
-    CMessageBox. The questions and the file dialogs are functions the tests replace, so the tests answer without
+    CDialogBox. The questions and the file dialogs are functions the tests replace, so the tests answer without
     windows.
 16. `src/documents/recent_files.*` keeps the recent files list in the settings (`recent-files/list`);
     `recent_files_menu.*` shows it in the File menu above Exit. A document remembers its file's time and size on
@@ -100,7 +102,7 @@ C++20, Qt 6 Widgets, built with CMake.
     button places, size and place), `c_settings_section.*` (a page: groups, save, revert, restore defaults, the
     signal changed), `c_settings_buttons.*` (OK, Apply and Cancel, also for the Theme Editor) and `c_settings_window.*` (their rules). Nothing in it names Chrono Text or
     includes one of its headers: `c_window_look.*` holds what a program hands in (scaling, frame colour, icons, window
-    place), set in `application_setup.cpp`. It needs one other shared class, `c_message_box.*`.
+    place), set in `application_setup.cpp`. It needs the dialog box of the library, `dialog/c_dialog_box.*`.
 30. `pages/c_general_section.*` there is the General section; a program implements `CGeneralProgram`. Chrono Text does
     in `src/preferences.*`, which also opens the window. `src/shared/program_restart/c_program_restart.*` deletes files
     and starts the program again; `main()` calls it last, after its windows and settings are gone.
@@ -382,7 +384,7 @@ C++20, Qt 6 Widgets, built with CMake.
 203. `MacroPlayer::takesLong` comes from a timer whose signal arrives where the player lets events through: between steps, or while a search or a question is open.
 204. `CSectionsWindow::setRowEnds()` puts a text and buttons at the right of the rows of its list, for a window that asks for it. `CRowEnds` draws the rows and holds the buttons; the list is made again at every change, and the buttons come once after it. `setMessage()` puts a sentence in the gap above the buttons, which has its height without it too.
 205. `CShortcutProgram::hasOneKey()` says whether an action has one key at most. Macros do: `KeyboardCommands` keeps the first key wherever keys come in, and `CKeyboardShortcutsSection::addKey()` replaces the one that is there.
-206. `CKeyboardShortcutsSection::takeFromOwners()` collects every key in the way of a new one, also of the action itself, and asks once. `CReassignQuestion` is that question; it isn't a `CMessageBox`, because its list scrolls and a name that doesn't fit goes to a line of its own; it is as wide as its longest line. `CShortcutProgram::fullName()` gives the name of an action with its menu.
+206. `CKeyboardShortcutsSection::takeFromOwners()` collects every key in the way of a new one, also of the action itself, and asks once. `CReassignWords` is the part of the box that asks it, because its list scrolls and a name that doesn't fit goes to a line of its own; it is as wide as its longest line. `CShortcutProgram::fullName()` gives the name of an action with its menu.
 207. `UnderlinedLetters` follows Alt for the whole program and knows the window where the underlines show. `ScaledStyle` asks it for the hint of Qt that hides them, after `MenuBarKeys`, which answers for the menus. Code that paints a text with a letter itself asks the style for that hint, as `WrappingChoice` does.
 208. `LineSpacing` (`src/documents/line_spacing.*`) gives a text area its extra room: the pixels of the line spacing at the normal zoom, scaled by the zoomed size of normal text over its own size (Scintilla adds the zoom in whole points, at least one point), and fits it again at every zoom. `line_spacing::ofText()` is the height without that room, for the margins and signs that are as large as the letters; `ofLine()` is the whole line.
 209. `InstalledFonts` (`src/settings/installed_fonts.*`) is the one list of the fonts. `readAgain()` asks the font library of the system (fontconfig, which Qt loads already) whether anything changed, lets it look again, and makes Qt forget its list by taking one of the program's own fonts away; then `changed()` tells the texts and the lists.
@@ -394,3 +396,4 @@ C++20, Qt 6 Widgets, built with CMake.
 215. Editor themes with layers: `LayeredTheme` (`documents/layered_theme`) holds only what a theme gives itself. `layered_theme::complete()` makes the flat `TextTheme` of it that the rest of the program uses; text and background each come from the first layer that has them: the language, the standard colour of the part, normal text, each with the root theme (`data/root-themes/`) behind it. `theme_parts` is the table of every part of every language (`data/theme-parts.json`: number, name, list of words, standard colour), `standard_colors` the 19 standard colours, `theme_json` reads and writes the files, `theme_conversion` makes a layered theme of a theme file of the reference program. A changed copy of a shipped theme holds only its changes (`changes()`, `withChanges()`): `null` in the file is a box that the copy switches off. The shipped themes are `data/editor-themes/`; they came out of the conversion, after the parts of Chrono Dark with the colour of another part were corrected. `tests/test_layered_themes.cpp` compares every colour of them with the old theme files in `tests/data/themes/`, as the text area shows it.
 216. The files of the themes: `theme_files` is the one way to read, save, convert and compare them, the user's own or shipped; `theme_file` writes the XML for other programs, every colour resolved. `older_themes::convert()`, called once at the start, converts the XML files in the user's folder and remembers their names in `.converted-themes.json` there; a damaged file is remembered too, one that couldn't be written isn't. The root themes also have colours for parts of no kind that make no sense as normal text (terminals, with bold where a terminal has it, changed lines, search results), and none for "Global override", because off means normal text there.
 217. In the Theme Editor `EditedTheme` changes the layered theme and makes the whole one again for the tabs and the sample. `layered_theme::above()` gives the colour that shows while a box is off, and `layered_theme` also says which layer it comes from, for the line on the page of a language. A language has a page when it has a sample in `data/samples/`.
+218. A dragged tab carries, beside its data, the name of a local connection (`CDropSender`, `chrono::drop_answer` of the library). The window it is dropped on says "taken" or "refused" over it, and gets "yours" back before it opens the tab. `InstanceTabs::drag()` knows three results: taken (the tab leaves), refused (it stays) and nobody (a new instance starts). What the drag itself reports counts for nothing: on X11 it comes before the other window has the drop, on Wayland a refusal comes back as a copy, and another program can report every action. So only a window of Chrono Text refuses, and every other program is nobody. `InstanceTabs` also refuses for the windows that were opened from the main window, such as Settings and Find.

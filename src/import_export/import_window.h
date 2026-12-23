@@ -17,7 +17,7 @@
 
 #pragma once
 
-#include "chrono/look/fixed_dialog.h"
+#include "chrono/dialog/c_dialog_window.h"
 #include "chrono_library.h"
 #include "import_export/imported_file.h"
 
@@ -29,9 +29,10 @@ class QLabel;
 class QPushButton;
 
 // --- Version ------------------------------------------------------------
-// import_window.h 1.0.133
+// import_window.h 1.2.156
 
 // --- Version history ----------------------------------------------------
+// v1.2.156: On the shared CDialogWindow
 // v1.0.133: Uses the Chrono C++ library
 // v0.2.97: Initial release
 
@@ -41,7 +42,7 @@ class PartTick;
 
 // The window Import: a tick box for every part of the files that were chosen, and why something can't be imported. Of two files with the same part
 // only one can be ticked, and that is the newest at first.
-class ImportWindow : public FixedDialog
+class ImportWindow : public CDialogWindow
 {
     Q_OBJECT
 
@@ -59,6 +60,7 @@ public:
     QPushButton *cancelButton() const { return m_cancel; }
 
 private:
+    void accept() override;
     void tickNewest();
     void untickOthers(std::size_t part);
     void showImport();

@@ -18,7 +18,7 @@
 #pragma once
 
 #include "custom_texts/key_rows.h"
-#include "chrono/look/fixed_dialog.h"
+#include "chrono/dialog/c_dialog_window.h"
 #include "chrono_library.h"
 
 #include <QKeySequence>
@@ -29,9 +29,10 @@ class QLineEdit;
 class QPushButton;
 
 // --- Version ------------------------------------------------------------
-// save_macro_window.h 1.0.133
+// save_macro_window.h 1.2.156
 
 // --- Version history ----------------------------------------------------
+// v1.2.156: On the shared CDialogWindow
 // v1.0.133: Uses the Chrono C++ library
 // v0.2.119: Fills in the first free key of Ctrl+M, 1 to Ctrl+M, 9
 // v0.2.106: Initial release
@@ -41,7 +42,7 @@ namespace chrono_text {
 class KeyboardCommands;
 
 // The window "Save Macro": the name and the keys of the last recording. Nothing of it is in use before the caller takes it.
-class SaveMacroWindow : public FixedDialog
+class SaveMacroWindow : public CDialogWindow
 {
     Q_OBJECT
 
@@ -61,7 +62,7 @@ private:
     QLineEdit *m_name;
     KeyRows *m_keys;
     QLabel *m_problem;
-    QPushButton *m_ok = nullptr;
+    QPushButton *m_ok;
 };
 
 } // namespace chrono_text

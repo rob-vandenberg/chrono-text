@@ -17,17 +17,15 @@
 
 #include "documents/questions.h"
 
-#include "chrono/message_box/c_message_box.h"
+#include "chrono/dialog/c_dialog_box.h"
 
 #include <QCoreApplication>
-#include <QPushButton>
-
-#include <map>
 
 // --- Version ------------------------------------------------------------
-// questions.cpp 1.0.133
+// questions.cpp 1.2.156
 
 // --- Version history ----------------------------------------------------
+// v1.2.156: The shared CDialogBox
 // v1.0.133: Uses the Chrono C++ library
 // v0.2.93: Which settings to keep
 // v0.2.74: Replace in Files
@@ -68,61 +66,40 @@ QString buttonText(Answer answer)
     return {};
 }
 
-CMessageBox::ButtonRole roleOf(Answer answer)
-{
-    switch (answer) {
-    case Answer::Ok:
-    case Answer::Clear:
-    case Answer::Replace:
-    case Answer::ThoseOfNow:
-    case Answer::ThoseInFolder:
-        return CMessageBox::AcceptRole;
-    case Answer::Yes:
-    case Answer::YesToAll:
-    case Answer::AlwaysYes:
-        return CMessageBox::YesRole;
-    case Answer::No:
-    case Answer::NoToAll:
-        return CMessageBox::NoRole;
-    case Answer::Cancel:
-        return CMessageBox::RejectRole;
-    }
-    return CMessageBox::InvalidRole;
-}
-
-CMessageBox::Icon iconOf(Question::Kind kind)
+CDialogBox::Type typeOf(Question::Kind kind)
 {
     switch (kind) {
     case Question::Kind::Information:
-        return CMessageBox::Information;
+        return CDialogBox::Type::Information;
     case Question::Kind::Question:
-        return CMessageBox::Question;
+        return CDialogBox::Type::Confirmation;
     case Question::Kind::Warning:
-        return CMessageBox::Warning;
+        return CDialogBox::Type::Warning;
     case Question::Kind::Error:
-        return CMessageBox::Critical;
+        return CDialogBox::Type::Critical;
     }
-    return CMessageBox::NoIcon;
+    return CDialogBox::Type::Generic;
 }
 
 } // namespace
 
 Answer askWithMessageBox(QWidget *parent, const Question &question)
 {
-    CMessageBox box(iconOf(question.kind), question.title, question.text, CMessageBox::NoButton, parent);
-    std::map<QAbstractButton *, Answer> answerOf;
-    for (Answer answer : question.answers) {
-        QPushButton *button = box.addButton(buttonText(answer), roleOf(answer));
-        answerOf[button] = answer;
-        if (answer == question.defaultAnswer)
-            box.setDefaultButton(button);
-        if (answer == Answer::Cancel)
-            box.setEscapeButton(button);
+    CDialogBox::Buttons::Group buttons;
+    for (Answer answer : question.answers)
+        buttons.append(buttonText(answer));
+    CDialogBox box(question.title, question.text, typeOf(question.kind), {{}, buttons}, parent);
+    box.setDefaultButton(buttonText(question.defaultAnswer));
+    // Esc and the close button: Cancel, else No, else the only button.
+    for (Answer answer : {Answer::No, Answer::Cancel}) {
+        if (box.pushButton(buttonText(answer)) != nullptr)
+            box.setEscapeButton(buttonText(answer));
     }
-    box.exec();
-    const auto clicked = answerOf.find(box.clickedButton());
-    if (clicked != answerOf.end())
-        return clicked->second;
+    const CDialogBox::Button clicked = box.ask();
+    for (Answer answer : question.answers) {
+        if (clicked == buttonText(answer))
+            return answer;
+    }
     for (Answer answer : question.answers) {
         if (answer == Answer::Cancel)
             return Answer::Cancel;

@@ -15,8 +15,10 @@
 // You should have received a copy of the GNU Affero General Public License
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 
+#include "chrono/dialog/c_window_blocker.h"
 #include "application_setup.h"
-#include "chrono/message_box/c_message_box.h"
+#include "chrono/dialog/c_dialog_box.h"
+#include "dialog_boxes.h"
 #include "custom_texts/custom_text_dialog.h"
 #include "custom_texts/custom_text_inserter.h"
 #include "custom_texts/custom_text_list.h"
@@ -33,7 +35,6 @@
 #include "chrono/sections_window/c_search_field.h"
 #include "chrono/sections_window/c_settings_window.h"
 #include "chrono/sections_window/pages/c_keyboard_shortcuts_section.h"
-#include "chrono/sections_window/pages/c_reassign_question.h"
 #include "chrono/sections_window/pages/c_shortcuts_window.h"
 
 #include <ScintillaEditBase.h>
@@ -58,9 +59,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_custom_texts.cpp 1.0.139
+// test_custom_texts.cpp 1.2.156
 
 // --- Version history ----------------------------------------------------
+// v1.2.156: The boxes are a CDialogBox
 // v1.0.139: Localization is called Regional Formats
 // v1.0.133: Uses the Chrono C++ library
 // v0.2.111: The question about a key in use is a window of its own
@@ -90,7 +92,7 @@ QKeySequence key(const char *text)
 void answer(QObject *context, QList<std::function<void(QWidget *)>> answers, const QList<QWidget *> &before = {})
 {
     QTimer::singleShot(0, context, [context, answers, before]() mutable {
-        QWidget *open = QApplication::activeModalWidget();
+        QWidget *open = CWindowBlocker::current();
         if (open == nullptr || before.contains(open)) {
             answer(context, answers, before);  // the window is still coming
             return;
@@ -100,7 +102,7 @@ void answer(QObject *context, QList<std::function<void(QWidget *)>> answers, con
             answer(context, answers, before + QList<QWidget *>{open});
         first(open);
         if (QTest::currentTestFailed()) {
-            while (auto *left = qobject_cast<QDialog *>(QApplication::activeModalWidget()))
+            while (auto *left = qobject_cast<QDialog *>(CWindowBlocker::current()))
                 left->reject();  // a failure leaves no window waiting
         }
     });
@@ -700,7 +702,7 @@ void TestCustomTexts::aKeyInUseIsAsked()
                       clickButton(window, "OK");
                   },
                   [&question](QWidget *window) {
-                      question = qobject_cast<CReassignQuestion *>(window)->text();
+                      question = qobject_cast<CDialogBox *>(window)->text();
                       clickButton(window, "OK");
                   }});
     custom->addRowButton()->click();

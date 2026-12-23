@@ -17,22 +17,23 @@
 
 #pragma once
 
-#include "chrono/look/fixed_dialog.h"
+#include "chrono/dialog/c_dialog_box.h"
 #include "chrono_library.h"
 
 class QPlainTextEdit;
 
 // --- Version ------------------------------------------------------------
-// summary_window.h 1.0.133
+// summary_window.h 1.2.156
 
 // --- Version history ----------------------------------------------------
+// v1.2.156: The shared CDialogBox
 // v1.0.133: Uses the Chrono C++ library
 // v0.2.81: Initial release
 
 namespace chrono_text {
 
 // View › Summary...: the numbers of the text, which can be selected and copied.
-class SummaryWindow : public FixedDialog
+class SummaryWindow : public CDialogBox
 {
     Q_OBJECT
 

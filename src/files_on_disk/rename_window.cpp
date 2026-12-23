@@ -17,10 +17,10 @@
 
 #include "files_on_disk/rename_window.h"
 
+#include "chrono/dialog/c_wrapped_label.h"
 #include "chrono/look/scaled_sizes.h"
 #include "chrono_library.h"
 
-#include <QDialogButtonBox>
 #include <QLabel>
 #include <QLineEdit>
 #include <QPushButton>
@@ -29,44 +29,39 @@
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// rename_window.cpp 1.0.133
+// rename_window.cpp 1.2.156
 
 // --- Version history ----------------------------------------------------
+// v1.2.156: On the shared CDialogWindow
 // v1.0.133: Uses the Chrono C++ library
 // v0.2.89: Initial release
 
 namespace chrono_text {
 
 RenameWindow::RenameWindow(const QString &name, int selected, Check problemWith, Check rename, QWidget *parent)
-    : FixedDialog(parent)
+    : CDialogWindow(parent)
     , m_before(name)
     , m_problemWith(std::move(problemWith))
     , m_rename(std::move(rename))
     , m_field(new QLineEdit(name))
-    , m_problem(new QLabel)
+    , m_problem(new CWrappedLabel)
 {
     setWindowTitle(tr("Rename"));
-    setModal(true);
+    setBlocking(true);
     setAttribute(Qt::WA_DeleteOnClose);
     auto *label = new QLabel(tr("New &name:"));
     label->setBuddy(m_field);
-    constexpr int width = 380;
-    setScaledMinimumWidth(m_field, width);
-    m_problem->setWordWrap(true);
     m_problem->setTextFormat(Qt::PlainText);
-    setScaledMinimumHeight(m_problem, 34);  // two lines, so that the window stays the same
+    setScaledMinimumHeight(m_problem, 34);  // two lines, so that the window stays the same with most messages
     m_problem->setAlignment(Qt::AlignTop | Qt::AlignLeft);
-    auto *buttons = new QDialogButtonBox;
-    m_ok = buttons->addButton(tr("OK"), QDialogButtonBox::AcceptRole);
-    m_ok->setDefault(true);
-    buttons->addButton(tr("Cancel"), QDialogButtonBox::RejectRole);
-    auto *rows = new QVBoxLayout(this);
+    auto *rows = new QVBoxLayout;
     rows->addWidget(label);
     rows->addWidget(m_field);
     rows->addWidget(m_problem);
-    rows->addWidget(buttons);
-    connect(buttons, &QDialogButtonBox::accepted, this, &RenameWindow::accept);
-    connect(buttons, &QDialogButtonBox::rejected, this, &RenameWindow::reject);
+    setContents(rows, {tr("OK"), tr("Cancel")});
+    constexpr int width = 420;
+    setFirstSize(QSize(width, 0));
+    m_ok = pushButton(defaultButton());
     connect(m_field, &QLineEdit::textChanged, this, &RenameWindow::check);
     m_field->setFocus();
     m_field->setSelection(0, selected);
@@ -91,7 +86,7 @@ void RenameWindow::accept()
             return;
         }
     }
-    FixedDialog::accept();
+    CDialogWindow::accept();
 }
 
 } // namespace chrono_text

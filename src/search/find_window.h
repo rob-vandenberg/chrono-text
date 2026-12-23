@@ -17,11 +17,11 @@
 
 #pragma once
 
+#include "chrono/dialog/c_dialog_window.h"
 #include "search/find_settings.h"
 #include "search/result_line.h"
 #include "search/search_options.h"
 
-#include <QDialog>
 
 class QAbstractButton;
 class QButtonGroup;
@@ -36,9 +36,10 @@ class QTabBar;
 class QToolButton;
 
 // --- Version ------------------------------------------------------------
-// find_window.h 0.2.94
+// find_window.h 1.2.156
 
 // --- Version history ----------------------------------------------------
+// v1.2.156: On the shared CDialogWindow
 // v0.2.94: Mark
 // v0.2.74: Replace in Files
 // v0.2.73: Find in Files
@@ -56,7 +57,7 @@ class HistoryField;
 
 // The window of Find, Replace, Find in Files and Mark, with a tab for each. It stays open beside the text; it only asks for what
 // the user chose, the searching is the Finder's. Its height is that of the tab, its width is the user's.
-class FindWindow : public QDialog
+class FindWindow : public CDialogWindow
 {
     Q_OBJECT
 

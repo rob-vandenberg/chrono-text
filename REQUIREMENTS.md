@@ -89,7 +89,23 @@ The detailed features are worked out with the owner in brainstorms, and added he
 5. Keys of the UI scaling (the owner, 14 December 2026): Ctrl+Alt++ (also Ctrl+Alt+=) one step of 5% larger, up to
    200%; Ctrl+Alt+- one step smaller, down to 50%; Ctrl+Alt+0 back to 100%. The whole program shows the new scale at
    once, and it is stored at once, so the program opens at it next time.
-6. Message boxes are the shared CMessageBox, in the program's colours, icons and scale.
+6. Beside the main window there are three kinds of windows, all in the program's colours, icons and scale. None has a minimize button.
+   1. A dialog box (the shared CDialogBox): the messages, the questions and Summary. It blocks what is behind it, can't be resized, and is as
+      large as its contents. The progress of Find in Files looks the same, and blocks nothing.
+   2. A window with fields (the shared CDialogWindow): Rename, Go to..., Find in these search results, Save Macro, Change Text, the window for
+      the name of a theme, Import, Export and the window of a custom text. It blocks what is behind it, can be resized, has no maximize
+      button and remembers nothing.
+   3. A normal window on top (the same class): Settings, Keyboard Shortcuts, Theme Editor, Edit Macros, About, Find, Find Characters in
+      Range, Column / Multi-Selection Editor and Run a Macro Multiple Times. It blocks nothing: the user can select and copy text in the main
+      window meanwhile. It can be maximized, except Find, whose height is fixed. It opens in the middle the first time, and after that where
+      and as large as it was left.
+   4. A dialog box and a window with fields open in the middle of the main window every time, also from another window of the program, or of
+      the screen while the main window is not visible. Their buttons stand in the same order on every desktop.
+   5. A window with fields is never smaller than what shows everything, and has no largest size. A message in it goes on over more lines, also
+      in a word that is too long, and the window becomes as high as that needs, also while the user makes it narrower. Only the lists in
+      Import and Export scroll: the list of what can be imported once it is higher than 360 at 100%, and the names of the files that Export writes.
+   6. What is blocked gets no keys and no mouse, can't be closed by its close button, and goes on working: it can be moved, minimized and
+      maximized. A dialog stands above this program only, never above another.
 
 ### Menus
 
@@ -370,9 +386,9 @@ to 4), and the owner's decisions.
    No page of Preferences, Keyboard Shortcuts or the Theme Editor has a scroll bar at the bottom at the first size of its window, also with a wider font
    or in a language with longer words: the fields for a folder or an address take the room in their row and get narrower first, down to about 120 pixels at
    100%, and long words go on a second line. The one exception: in the Settings window at its first width of 760, with both a wider font and longer words, a page may scroll sideways (the owner, Q115).
-4. Settings › Preferences... (after Language, Ctrl+,) opens the window, or brings the open one to the front, also when it is
-   minimized. Leaving the program asks about unsaved changes in it first. The window always stays above the main window, which stays
-   usable, and not above other programs; it can be minimized and maximized (the owner, 15 December 2026). Of it, Find and the questions, what
+4. Settings › Preferences... (after Language, Ctrl+,) opens the window, or brings the open one to the front.
+   Leaving the program asks about unsaved changes in it first. The window always stays above the main window, which stays
+   usable, and not above other programs; it can be maximized, not minimized (the owner, 23 December 2026). Of it, Find and the questions, what
    opened last is in front.
 5. General: Language (US English and the languages this version has a translation of, by name, the one in use first;
    the default is the computer's language when it is one of them, else US English, and a kept language without a
@@ -719,7 +735,7 @@ to 4), and the owner's decisions.
    Cancel as the default. Each file is written completely or not at all; one that can't be is named with the reason, and the window stays. A theme file that is damaged is left out and named.
 5. Delete All Settings has "Export First...", which opens the same window as "Export Before Deleting" and comes back to the question. Nothing is deleted before its button is pressed.
 6. File › Import... takes one or more files and recognizes each by what is in it, never by its name. The window "Import" has a tick box for each part found with the name of its file, all ticked; a theme that replaces an
-   own one says so. A theme in the reference program's format is converted, as in the Theme Editor. Below them: what can't be imported, and why. Of two files with the same part only one can be ticked, at first the newest by Created. Import does the ticked parts at once and keeps them; Cancel changes
+   own one says so. A theme in the reference program's format is converted, as in the Theme Editor. Below them: what can't be imported, and why; with more than 4 such files the first 4 and "and 12 more". Of two files with the same part only one can be ticked, at first the newest by Created. Import does the ticked parts at once and keeps them; Cancel changes
    nothing. Unsaved changes in Preferences, Keyboard Shortcuts or the Theme Editor are asked about first. When a part fails, the others still count and a message names it; a part is taken over completely or not at all.
    The file window of File › Import... and that of Keyboard Shortcuts have two tick boxes between the list of files and "File name:", for the shortcuts in the file only. In every file window the tick boxes stand there, also in those of Save As and Save Session. They are as at first every time the window opens.
    1. "Overwrite existing keys" (on). On: a command in the file gets the keys of the file, none when the file says so, and every other command that has one of them loses it, also as the first of two keys.
@@ -1351,3 +1367,7 @@ it. Commands are named by their Scintilla names.
 6. When a moved tab was the last one, the window closes.
 7. On X11 the new window opens where the tab was let go, whole on that screen; on Wayland the desktop places it.
 8. When the new window can't be started, one sentence says so and the tab stays.
+9. A window of Chrono Text that can't take a tab refuses it, whatever the reason: a dialog box or a window with fields is open there, a tab
+   with unsaved changes whose file is open there with changes of its own, or its text can't be read. Its other windows, such as Settings and Find, take no tab and refuse it too. On another program, as on the desktop, a tab always opens a new window. The refused tab stays where it was and no new window starts. A tab leaves its window
+   only when the other window has said that it has it. While a dialog box or a window with fields is open, files dropped on the main window
+   are refused too; text or a folder can still be dropped on a field of the open window.

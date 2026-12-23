@@ -42,9 +42,10 @@
 #include <set>
 
 // --- Version ------------------------------------------------------------
-// file_commands.cpp 0.3.128
+// file_commands.cpp 1.2.156
 
 // --- Version history ----------------------------------------------------
+// v1.2.156: The order of the buttons of Save with several files is written out
 // v0.3.128: A tab that came from another instance, and one that went there
 // v0.2.92: Backup, large files and dropped files
 // v0.2.90: Sessions
@@ -664,7 +665,7 @@ bool FileCommands::closeDocuments(const std::vector<Document *> &documents, bool
                 Question question;
                 question.title = tr("Save");
                 question.text = tr("Save file \"%1\" ?").arg(document->isNew() ? document->displayName() : document->path());
-                question.answers = several ? std::vector<Answer>{Answer::Yes, Answer::No, Answer::Cancel, Answer::YesToAll, Answer::NoToAll}
+                question.answers = several ? std::vector<Answer>{Answer::Yes, Answer::YesToAll, Answer::No, Answer::NoToAll, Answer::Cancel}
                                            : std::vector<Answer>{Answer::Yes, Answer::No, Answer::Cancel};
                 question.defaultAnswer = Answer::Yes;
                 answer = ask(question);

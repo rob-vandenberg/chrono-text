@@ -16,11 +16,13 @@
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 
+#include "chrono/dialog/c_window_blocker.h"
 #include "documents/layered_theme.h"
 #include "documents/theme_json.h"
 #include "documents/theme_files.h"
 #include "application_setup.h"
-#include "chrono/message_box/c_message_box.h"
+#include "chrono/dialog/c_dialog_box.h"
+#include "dialog_boxes.h"
 #include "documents/document_tabs.h"
 #include "documents/text_styler.h"
 #include "documents/text_theme.h"
@@ -49,9 +51,10 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// test_settings_export.cpp 1.2.155
+// test_settings_export.cpp 1.2.156
 
 // --- Version history ----------------------------------------------------
+// v1.2.156: The boxes are a CDialogBox
 // v1.2.155: The themes are JSON files; settings files of older versions can still hold XML ones
 // v1.0.139: Localization is called Regional Formats
 // v1.0.133: Uses the Chrono C++ library
@@ -198,12 +201,12 @@ void TestSettingsExport::answer(const QStringList &buttons, const std::function<
     QTimer timer;
     timer.setInterval(0);
     connect(&timer, &QTimer::timeout, this, [&] {
-        auto *box = qobject_cast<CMessageBox *>(QApplication::activeModalWidget());
+        auto *box = qobject_cast<CDialogBox *>(CWindowBlocker::current());
         if (box == nullptr || !box->isVisible())
             return;
         m_messages += box->text();
         const QString wanted = left.isEmpty() ? QString() : left.takeFirst();
-        for (QAbstractButton *each : box->buttons()) {
+        for (QPushButton *each : buttonsOf(*box)) {
             if (each->text().remove('&') == wanted) {
                 each->click();
                 return;

@@ -21,7 +21,6 @@
 #include "chrono_library.h"
 #include "chrono/look/scaled_sizes.h"
 
-#include <QDialogButtonBox>
 #include <QGridLayout>
 #include <QLabel>
 #include <QProgressBar>
@@ -29,9 +28,10 @@
 #include <QVBoxLayout>
 
 // --- Version ------------------------------------------------------------
-// search_progress_window.cpp 1.0.133
+// search_progress_window.cpp 1.2.156
 
 // --- Version history ----------------------------------------------------
+// v1.2.156: The shared CDialogBox
 // v1.0.133: Uses the Chrono C++ library
 // v0.2.74: Replace in Files
 // v0.2.73: Initial release
@@ -50,13 +50,14 @@ void showShortened(QLabel *label, const QString &text)
 } // namespace
 
 SearchProgressWindow::SearchProgressWindow(const QString &title, const QString &hitsLabel, QWidget *parent)
-    : FixedDialog(parent)
+    : CDialogBox(title, {}, Type::Generic, Cancel, parent)
     , m_folder(new QLabel)
     , m_file(new QLabel)
     , m_hits(new QLabel)
     , m_bar(new QProgressBar)
 {
-    setWindowTitle(title);
+    setBlocking(false);  // it stands beside the text
+    setTextVisible(false);
     auto *grid = new QGridLayout;
     int row = 0;
     for (const auto &[name, value] : {std::pair(tr("Folder:"), m_folder), std::pair(tr("File:"), m_file), std::pair(hitsLabel, m_hits)}) {
@@ -69,13 +70,15 @@ SearchProgressWindow::SearchProgressWindow(const QString &title, const QString &
     policy.setRetainSizeWhenHidden(true);
     m_bar->setSizePolicy(policy);
     m_bar->hide();
-    auto *buttons = new QDialogButtonBox(QDialogButtonBox::Cancel);
-    buttons->button(QDialogButtonBox::Cancel)->setText(tr("Cancel"));
-    connect(buttons, &QDialogButtonBox::rejected, this, &SearchProgressWindow::reject);
-    auto *rows = new QVBoxLayout(this);
+    pushButton(Cancel)->setText(tr("Cancel"));
+    auto *part = new QWidget;
+    auto *rows = new QVBoxLayout(part);
+    rows->setContentsMargins(0, 0, 0, 0);
     rows->addLayout(grid);
     rows->addWidget(m_bar);
-    rows->addWidget(buttons);
+    part->setSizePolicy(QSizePolicy::Minimum, QSizePolicy::Minimum);  // never smaller than its contents ask for
+    setPart(part);
+    connect(this, &QDialog::finished, this, &SearchProgressWindow::cancelled);  // by Cancel, Esc or the close button
 }
 
 void SearchProgressWindow::showProgress(const QString &folder, const QString &file, const QString &hits, int done, int files)
@@ -88,12 +91,6 @@ void SearchProgressWindow::showProgress(const QString &folder, const QString &fi
         m_bar->setRange(0, files);
         m_bar->setValue(done);
     }
-}
-
-void SearchProgressWindow::reject()
-{
-    FixedDialog::reject();
-    emit cancelled();
 }
 
 } // namespace chrono_text

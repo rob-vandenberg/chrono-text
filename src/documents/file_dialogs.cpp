@@ -17,6 +17,7 @@
 
 
 #include "documents/file_dialogs.h"
+#include "chrono/dialog/c_window_blocker.h"
 
 #include "documents/save_dialog.h"
 
@@ -24,9 +25,10 @@
 #include <QFileDialog>
 
 // --- Version ------------------------------------------------------------
-// file_dialogs.cpp 0.1.57
+// file_dialogs.cpp 1.2.156
 
 // --- Version history ----------------------------------------------------
+// v1.2.156: Our own modal in place of Qt's
 // v0.1.57: File types per language; Append extension and its setting are one
 // v0.0.11: Initial release
 
@@ -40,7 +42,7 @@ QStringList chooseFilesToOpen(QWidget *parent, const QString &folder, const std:
     dialog.setOption(QFileDialog::DontUseNativeDialog);
     dialog.setFileMode(QFileDialog::ExistingFiles);
     setFileTypes(dialog, types);
-    if (dialog.exec() != QDialog::Accepted)
+    if (CWindowBlocker::ask(&dialog) != QDialog::Accepted)
         return {};
     return dialog.selectedFiles();
 }
@@ -48,7 +50,7 @@ QStringList chooseFilesToOpen(QWidget *parent, const QString &folder, const std:
 SaveChoice chooseSavePath(QWidget *parent, const QString &title, const QString &suggestedPath, bool isCopy, const SaveTypes &types)
 {
     SaveDialog dialog(parent, title, suggestedPath, isCopy, types);
-    dialog.exec();
+    CWindowBlocker::ask(&dialog);
     return dialog.choice();
 }
 

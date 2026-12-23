@@ -16,6 +16,7 @@
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 #include "workspace/workspace_panel.h"
+#include "chrono/dialog/c_window_blocker.h"
 
 #include "documents/document.h"
 #include "documents/document_tabs.h"
@@ -38,9 +39,10 @@
 #include <QVBoxLayout>
 
 // --- Version ------------------------------------------------------------
-// workspace_panel.cpp 1.0.133
+// workspace_panel.cpp 1.2.156
 
 // --- Version history ----------------------------------------------------
+// v1.2.156: Our own modal in place of Qt's
 // v1.0.133: Uses the Chrono C++ library
 // v0.2.90: Sessions
 // v0.2.89: Open in Terminal
@@ -60,7 +62,7 @@ QString askFolder(QWidget *parent, const QString &start)
     dialog.setOption(QFileDialog::DontUseNativeDialog);
     dialog.setFileMode(QFileDialog::Directory);
     dialog.setOption(QFileDialog::ShowDirsOnly);
-    return dialog.exec() == QDialog::Accepted ? dialog.selectedFiles().value(0) : QString();
+    return CWindowBlocker::ask(&dialog) == QDialog::Accepted ? dialog.selectedFiles().value(0) : QString();
 }
 
 } // namespace

@@ -17,11 +17,11 @@
 
 #include "save_macro_window.h"
 
+#include "chrono/dialog/c_wrapped_label.h"
 #include "keyboard_commands.h"
 #include "chrono/look/scaled_sizes.h"
 #include "chrono_library.h"
 
-#include <QDialogButtonBox>
 #include <QFormLayout>
 #include <QLabel>
 #include <QLineEdit>
@@ -29,9 +29,10 @@
 #include <QVBoxLayout>
 
 // --- Version ------------------------------------------------------------
-// save_macro_window.cpp 1.0.133
+// save_macro_window.cpp 1.2.156
 
 // --- Version history ----------------------------------------------------
+// v1.2.156: On the shared CDialogWindow
 // v1.0.133: Uses the Chrono C++ library
 // v0.2.119: Fills in the first free key of Ctrl+M, 1 to Ctrl+M, 9
 // v0.2.111: "Key:", because a macro has one key
@@ -42,7 +43,7 @@ namespace chrono_text {
 
 namespace {
 
-constexpr int fieldWidth = 280;
+constexpr int firstWidth = 420;
 constexpr int buttonSide = 24;
 constexpr int mostCharacters = 100;
 constexpr int mostNumberedKeys = 9;  // Ctrl+M, 1 to Ctrl+M, 9
@@ -50,47 +51,39 @@ constexpr int mostNumberedKeys = 9;  // Ctrl+M, 1 to Ctrl+M, 9
 } // namespace
 
 SaveMacroWindow::SaveMacroWindow(KeyboardCommands &commands, const QString &id, QWidget *parent)
-    : FixedDialog(parent)
+    : CDialogWindow(parent)
     , m_commands(commands)
     , m_name(new QLineEdit)
     , m_keys(new KeyRows(commands, id, [this] { return name().isEmpty() ? windowTitle() : name(); }))
-    , m_problem(new QLabel)
+    , m_problem(new CWrappedLabel)
 {
     setWindowTitle(tr("Save Macro"));
+    setBlocking(true);
     m_name->setObjectName(QStringLiteral("name"));
     m_name->setMaxLength(mostCharacters);
-    setScaledFixedWidth(m_name, fieldWidth);
     auto *nameLabel = new QLabel(tr("&Name:"));
     auto *keysLabel = new QLabel(tr("&Key:"));
     nameLabel->setBuddy(m_name);
     keysLabel->setBuddy(m_keys->addButton());
     setScaledMinimumHeight(keysLabel, buttonSide);  // level with the first key
     auto *form = new QFormLayout;
-    form->setFieldGrowthPolicy(QFormLayout::FieldsStayAtSizeHint);
+    form->setFieldGrowthPolicy(QFormLayout::ExpandingFieldsGrow);
     form->setFormAlignment(Qt::AlignLeft | Qt::AlignTop);
     form->addRow(nameLabel, m_name);
     form->addRow(keysLabel, m_keys);
     m_problem->setObjectName(QStringLiteral("problem"));
     m_problem->setMinimumHeight(m_problem->fontMetrics().height());  // the window keeps its size when the sentence comes
-    auto *buttons = new QDialogButtonBox;
-    m_ok = buttons->addButton(tr("&OK"), QDialogButtonBox::AcceptRole);
-    m_ok->setObjectName(QStringLiteral("ok"));
-    m_ok->setDefault(true);
-    auto *cancel = buttons->addButton(tr("&Cancel"), QDialogButtonBox::RejectRole);
-    auto *column = new QVBoxLayout(this);
+    auto *column = new QVBoxLayout;
     column->addLayout(form);
     column->addWidget(m_problem);
-    column->addWidget(buttons);
-    connect(buttons, &QDialogButtonBox::accepted, this, &QDialog::accept);
-    connect(buttons, &QDialogButtonBox::rejected, this, &QDialog::reject);
+    setContents(column, {tr("&OK"), tr("&Cancel")});
+    setFirstSize(QSize(firstWidth, 0));
+    m_ok = pushButton(defaultButton());
+    m_ok->setObjectName(QStringLiteral("ok"));
     connect(m_name, &QLineEdit::textChanged, this, &SaveMacroWindow::check);
-    connect(m_keys, &KeyRows::shown, this, [this, cancel] {
+    connect(m_keys, &KeyRows::shown, this, [this] {
         setTabOrder(m_keys->orderAfter(m_name), m_ok);
-        setTabOrder(m_ok, cancel);
-        if (isVisible()) {
-            layout()->activate();
-            setFixedSize(sizeHint());  // another row
-        }
+        setTabOrder(m_ok, pushButton(escapeButton()));
     });
     const QKeySequence free = firstFreeKey(commands, id);
     if (free.isEmpty())

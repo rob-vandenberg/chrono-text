@@ -37,7 +37,7 @@
 <context>
     <name>CAboutBox</name>
     <message>
-        <location filename="../../chrono-cpp-library/src/chrono/about_box/c_about_box.cpp" line="+357"/>
+        <location filename="../../chrono-cpp-library/src/chrono/about_box/c_about_box.cpp" line="+355"/>
         <source>About %1</source>
         <translation type="unfinished"></translation>
     </message>
@@ -55,7 +55,7 @@
 <context>
     <name>CGeneralSection</name>
     <message>
-        <location filename="../../chrono-cpp-library/src/chrono/sections_window/pages/c_general_section.cpp" line="+220"/>
+        <location filename="../../chrono-cpp-library/src/chrono/sections_window/pages/c_general_section.cpp" line="+221"/>
         <source>General</source>
         <translation type="unfinished"></translation>
     </message>
@@ -76,12 +76,12 @@
     </message>
     <message>
         <location line="+1"/>
-        <location line="+22"/>
+        <location line="+24"/>
         <source>Factory reset</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-20"/>
+        <location line="-22"/>
         <source>Check for updates</source>
         <translation type="unfinished"></translation>
     </message>
@@ -136,7 +136,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+9"/>
+        <location line="+7"/>
         <source>Reset</source>
         <translation type="unfinished"></translation>
     </message>
@@ -147,14 +147,14 @@
     </message>
 </context>
 <context>
-    <name>CKeyDialog</name>
+    <name>CKeyCatcher</name>
     <message>
-        <location filename="../../chrono-cpp-library/src/chrono/sections_window/pages/c_key_dialog.cpp" line="+75"/>
-        <source>Press the new key</source>
+        <location filename="../../chrono-cpp-library/src/chrono/sections_window/pages/c_key_catcher.cpp" line="+88"/>
+        <source>You can also press two keys in a row.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+12"/>
+        <location filename="../../chrono-cpp-library/src/chrono/sections_window/pages/c_key_question.cpp" line="+63"/>
         <source>OK</source>
         <translation type="unfinished"></translation>
     </message>
@@ -164,25 +164,25 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+11"/>
-        <source>Press a key for &quot;%1&quot;</source>
+        <location line="+1"/>
+        <source>Press the new key</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+2"/>
-        <source>You can also press two keys in a row.</source>
+        <location line="+0"/>
+        <source>Press a key for &quot;%1&quot;</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
     <name>CKeyQuestion</name>
     <message>
-        <location filename="../../chrono-cpp-library/src/chrono/sections_window/pages/c_key_question.cpp" line="+58"/>
+        <location line="+17"/>
         <source>Keyboard shortcuts</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+44"/>
+        <location line="+49"/>
         <location line="+6"/>
         <source>%1 is already used by %2.</source>
         <translation type="unfinished"></translation>
@@ -241,14 +241,24 @@
     </message>
 </context>
 <context>
-    <name>CReassignQuestion</name>
+    <name>CReassignWords</name>
     <message>
-        <location filename="../../chrono-cpp-library/src/chrono/sections_window/pages/c_reassign_question.cpp" line="+88"/>
+        <location filename="../../chrono-cpp-library/src/chrono/sections_window/pages/c_key_question.cpp" line="-63"/>
+        <source>OK</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Cancel</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../chrono-cpp-library/src/chrono/sections_window/pages/c_reassign_words.cpp" line="+81"/>
         <source>Are you sure you want to re-assign it to %1?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+13"/>
+        <location line="+11"/>
         <source>This key has already been assigned to %1!</source>
         <translation type="unfinished"></translation>
     </message>
@@ -275,16 +285,6 @@
     <message>
         <location line="+2"/>
         <source>Are you sure you want to re-assign %1 to %2?</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location line="+15"/>
-        <source>OK</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>Cancel</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -497,7 +497,7 @@
 <context>
     <name>CSectionsWindow</name>
     <message>
-        <location filename="../../chrono-cpp-library/src/chrono/sections_window/c_sections_window.cpp" line="+746"/>
+        <location filename="../../chrono-cpp-library/src/chrono/sections_window/c_sections_window.cpp" line="+808"/>
         <source>Nothing found</source>
         <translation type="unfinished"></translation>
     </message>
@@ -523,17 +523,17 @@
 <context>
     <name>CSettingsWindow</name>
     <message>
-        <location filename="../../chrono-cpp-library/src/chrono/sections_window/c_settings_window.cpp" line="+470"/>
+        <location filename="../../chrono-cpp-library/src/chrono/sections_window/c_settings_window.cpp" line="+468"/>
         <source>Settings (*.json)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-395"/>
+        <location line="-388"/>
         <source>All files (*)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+396"/>
+        <location line="+389"/>
         <source>Import Settings</source>
         <translation type="unfinished"></translation>
     </message>
@@ -543,7 +543,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-242"/>
+        <location line="-234"/>
         <source>Restore defaults</source>
         <translation type="unfinished"></translation>
     </message>
@@ -553,8 +553,8 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+2"/>
-        <location line="+257"/>
+        <location line="-2"/>
+        <location line="+253"/>
         <source>Restore Defaults</source>
         <translation type="unfinished"></translation>
     </message>
@@ -565,7 +565,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-182"/>
+        <location line="-179"/>
         <source>The file can&apos;t be written.
 
 %1</source>
@@ -593,22 +593,22 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+124"/>
+        <location line="+121"/>
         <source>Skipped settings: %1. This version of %2 doesn&apos;t know them, or their value isn&apos;t allowed.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-60"/>
+        <location line="-55"/>
         <source>Unsaved changes</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+47"/>
+        <location line="+42"/>
         <source>Save the changes you made in Settings?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-46"/>
+        <location line="-44"/>
         <source>Discard</source>
         <translation type="unfinished"></translation>
     </message>
@@ -618,7 +618,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+40"/>
+        <location line="+38"/>
         <source>%1 - Settings</source>
         <translation type="unfinished"></translation>
     </message>
@@ -698,9 +698,75 @@
     </message>
 </context>
 <context>
-    <name>CUpdateDialog</name>
+    <name>CUpdateSteps</name>
     <message>
-        <location filename="../../chrono-cpp-library/src/chrono/updates/c_update_dialog.cpp" line="+208"/>
+        <location filename="../../chrono-cpp-library/src/chrono/updates/c_update_steps.cpp" line="+123"/>
+        <source>What is new in version %1 (on GitHub)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Saved in %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+240"/>
+        <source>Downloading update</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Stop</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Update downloaded</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Install</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <location line="+18"/>
+        <source>Close</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="-14"/>
+        <source>Installing update</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Cancel</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>Update complete</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Restart</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Later</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>Update available</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
         <source>Skip This Update</source>
         <translation type="unfinished"></translation>
     </message>
@@ -710,83 +776,23 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+1"/>
-        <source>Stop</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>Install</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>Restart</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>Cancel</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location line="+24"/>
-        <source>Update complete</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>Installing update</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>Update downloaded</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>Update available</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location line="+3"/>
-        <source>What is new in version %1 (on GitHub)</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location line="+3"/>
-        <source>Saved in %1</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location line="+16"/>
-        <source>Later</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location line="+0"/>
-        <source>Close</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location line="+93"/>
+        <location line="+42"/>
         <source>Download stopped</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+0"/>
         <source>The download has been stopped.
 The partially downloaded file has been removed.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+12"/>
+        <location line="+10"/>
         <source>Installation cancelled</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+0"/>
         <source>The installation has been cancelled.
 The update has not been installed.</source>
         <translation type="unfinished"></translation>
@@ -795,7 +801,7 @@ The update has not been installed.</source>
 <context>
     <name>CUpdater</name>
     <message>
-        <location filename="../../chrono-cpp-library/src/chrono/updates/c_updater.cpp" line="+183"/>
+        <location filename="../../chrono-cpp-library/src/chrono/updates/c_updater.cpp" line="+184"/>
         <source>Version %1 is available. You have version %2.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -838,21 +844,23 @@ The update has not been installed.</source>
     </message>
     <message>
         <location line="+7"/>
+        <location line="+77"/>
         <source>Downloading version %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+47"/>
+        <location line="-30"/>
         <source>The download did not complete: the update could not be written, so check the free space in your Downloads folder. Nothing was installed. Choose Update to try again.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+2"/>
+        <location line="+36"/>
         <source>The download did not complete. Nothing was installed. Choose Update to try again.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+9"/>
+        <location line="-27"/>
         <source>The downloaded file does not match GitHub&apos;s fingerprint, so it was not kept and nothing was installed.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -862,7 +870,7 @@ The update has not been installed.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+29"/>
+        <location line="+42"/>
         <source>The update has changed since it was checked, so it was not installed. Choose Update to download it again.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -872,7 +880,7 @@ The update has not been installed.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location line="+6"/>
         <source>The program closes so that the setup of version %1 can install it…</source>
         <translation type="unfinished"></translation>
     </message>
@@ -883,11 +891,12 @@ The update has not been installed.</source>
     </message>
     <message>
         <location line="+12"/>
+        <location line="+123"/>
         <source>Installing version %1.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+58"/>
+        <location line="-55"/>
         <source>The update was not installed. Choose Install to try again.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -903,7 +912,7 @@ Restart to use the new version.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+49"/>
+        <location line="+84"/>
         <source>This copy was not installed from a package, so it cannot update itself. It is version %1.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -944,7 +953,7 @@ Restart to use the new version.</source>
 <context>
     <name>ColumnModeTip</name>
     <message>
-        <location filename="../src/documents/column_mode_tip.cpp" line="+35"/>
+        <location filename="../src/documents/column_mode_tip.cpp" line="+36"/>
         <source>Column Mode Tip</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1091,12 +1100,12 @@ Open it?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/documents/file_dialogs.cpp" line="+39"/>
+        <location filename="../src/documents/file_dialogs.cpp" line="+41"/>
         <source>Open</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/documents/save_dialog.cpp" line="+53"/>
+        <location filename="../src/documents/save_dialog.cpp" line="+51"/>
         <source>Append extension</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1176,7 +1185,7 @@ Open it?</source>
     </message>
     <message>
         <location line="+18"/>
-        <location filename="../src/import_export/keybindings_file.cpp" line="+198"/>
+        <location filename="../src/import_export/keybindings_file.cpp" line="+199"/>
         <source>Commands that Chrono Text doesn&apos;t have: %1.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1196,7 +1205,7 @@ Open it?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/import_export/import_and_export.cpp" line="+77"/>
+        <location filename="../src/import_export/import_and_export.cpp" line="+79"/>
         <source>Files of Export (*.json *.xml)</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1344,7 +1353,7 @@ Open it?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+64"/>
+        <location line="+65"/>
         <source>Import Keyboard Shortcuts</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1425,12 +1434,12 @@ Open it?</source>
 <context>
     <name>MainWindow</name>
     <message>
-        <location filename="../src/main_window.cpp" line="+362"/>
+        <location filename="../src/main_window.cpp" line="+364"/>
         <source>Start or Stop Recording</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+651"/>
+        <location line="+656"/>
         <source>Line %1 has no number. Nothing was sorted.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4084,7 +4093,7 @@ Open it?</source>
 <context>
     <name>Questions</name>
     <message>
-        <location filename="../src/documents/questions.cpp" line="+46"/>
+        <location filename="../src/documents/questions.cpp" line="+44"/>
         <source>OK</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4168,7 +4177,7 @@ Open it?</source>
 <context>
     <name>Sessions</name>
     <message>
-        <location filename="../src/sessions/session_dialogs.cpp" line="+48"/>
+        <location filename="../src/sessions/session_dialogs.cpp" line="+51"/>
         <source>All types (*)</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4188,7 +4197,7 @@ Open it?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+6"/>
+        <location line="+4"/>
         <source>Save Folder as Workspace too</source>
         <translation type="unfinished"></translation>
     </message>
@@ -11639,13 +11648,13 @@ Open it?</source>
 <context>
     <name>chrono_text::CThemeEditor</name>
     <message>
-        <location filename="../src/theme_editor/c_theme_editor.cpp" line="+281"/>
+        <location filename="../src/theme_editor/c_theme_editor.cpp" line="+286"/>
         <source>Theme Editor</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+0"/>
-        <location line="+51"/>
+        <location line="+50"/>
         <source>The theme file can&apos;t be written. Your changes are still in the window.
 
 %1</source>
@@ -11682,17 +11691,17 @@ Open it?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+134"/>
+        <location line="+129"/>
         <source>Unsaved changes</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+0"/>
         <source>Save the changes you made to the theme &quot;%1&quot;?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="-3"/>
         <source>Discard</source>
         <translation type="unfinished"></translation>
     </message>
@@ -11702,7 +11711,7 @@ Open it?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-374"/>
+        <location line="-365"/>
         <source>All files (*)</source>
         <translation type="unfinished"></translation>
     </message>
@@ -11713,14 +11722,14 @@ Open it?</source>
     </message>
     <message>
         <location line="+7"/>
-        <location line="+291"/>
-        <location line="+12"/>
+        <location line="+290"/>
+        <location line="+6"/>
         <location line="+43"/>
         <source>Import Themes</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-343"/>
+        <location line="-333"/>
         <source>Chrono Text theme (*.json)</source>
         <translation type="unfinished"></translation>
     </message>
@@ -11731,12 +11740,12 @@ Open it?</source>
     </message>
     <message>
         <location line="+1"/>
-        <location line="+352"/>
+        <location line="+342"/>
         <source>Export Theme</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-101"/>
+        <location line="-93"/>
         <source>Delete the theme &quot;%1&quot;? This can&apos;t be undone.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -11751,18 +11760,18 @@ Open it?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+1"/>
-        <location line="+10"/>
+        <location line="+2"/>
+        <location line="+4"/>
         <source>Delete theme</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-9"/>
+        <location line="-5"/>
         <source>Delete Theme</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+9"/>
+        <location line="+5"/>
         <source>The theme file can&apos;t be deleted.
 
 %1</source>
@@ -11779,7 +11788,7 @@ Open it?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="+3"/>
         <source>Replace</source>
         <translation type="unfinished"></translation>
     </message>
@@ -11789,7 +11798,7 @@ Open it?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+10"/>
+        <location line="+8"/>
         <source>Import</source>
         <translation type="unfinished"></translation>
     </message>
@@ -11821,15 +11830,15 @@ Open it?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-105"/>
-        <location line="+116"/>
+        <location line="-97"/>
+        <location line="+108"/>
         <source>The theme file can&apos;t be written.
 
 %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+25"/>
+        <location line="+23"/>
         <source>Restore defaults</source>
         <translation type="unfinished"></translation>
     </message>
@@ -11839,8 +11848,8 @@ Open it?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+3"/>
-        <location line="+53"/>
+        <location line="-2"/>
+        <location line="+52"/>
         <source>Restore Defaults</source>
         <translation type="unfinished"></translation>
     </message>
@@ -11951,7 +11960,7 @@ Open it?</source>
 <context>
     <name>chrono_text::CharacterRangeWindow</name>
     <message>
-        <location filename="../src/search/character_range_window.cpp" line="+110"/>
+        <location filename="../src/search/character_range_window.cpp" line="+107"/>
         <source>Find Characters in Range</source>
         <translation type="unfinished"></translation>
     </message>
@@ -12016,7 +12025,7 @@ Open it?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+32"/>
+        <location line="+35"/>
         <source>Type numbers from 0 to 255, the smaller one first.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -12100,7 +12109,7 @@ Open it?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+10"/>
+        <location line="+9"/>
         <source>None</source>
         <translation type="unfinished"></translation>
     </message>
@@ -12155,12 +12164,12 @@ Open it?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="+8"/>
         <source>OK</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+0"/>
         <source>Cancel</source>
         <translation type="unfinished"></translation>
     </message>
@@ -12168,7 +12177,7 @@ Open it?</source>
 <context>
     <name>chrono_text::CustomTextDialog</name>
     <message>
-        <location filename="../src/custom_texts/custom_text_dialog.cpp" line="+149"/>
+        <location filename="../src/custom_texts/custom_text_dialog.cpp" line="+142"/>
         <source>Custom text</source>
         <translation type="unfinished"></translation>
     </message>
@@ -12379,7 +12388,7 @@ Open it?</source>
 <context>
     <name>chrono_text::EditMacrosWindow</name>
     <message>
-        <location filename="../src/macros/edit_macros_window.cpp" line="+108"/>
+        <location filename="../src/macros/edit_macros_window.cpp" line="+109"/>
         <source>Chrono Text - Edit Macros</source>
         <translation type="unfinished"></translation>
     </message>
@@ -12404,7 +12413,7 @@ Open it?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+24"/>
+        <location line="+26"/>
         <source>Unsaved changes</source>
         <translation type="unfinished"></translation>
     </message>
@@ -12414,7 +12423,7 @@ Open it?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="-2"/>
         <source>Discard</source>
         <translation type="unfinished"></translation>
     </message>
@@ -12458,17 +12467,17 @@ Continue?</source>
 <context>
     <name>chrono_text::ExportWindow</name>
     <message>
-        <location filename="../src/import_export/export_window.cpp" line="+63"/>
+        <location filename="../src/import_export/export_window.cpp" line="+66"/>
         <source>Folder</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+7"/>
         <source>Browse...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+16"/>
+        <location line="+17"/>
         <source>Folder:</source>
         <translation type="unfinished"></translation>
     </message>
@@ -12478,34 +12487,34 @@ Continue?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+11"/>
+        <location line="+10"/>
         <source>Export</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+0"/>
         <source>Cancel</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+59"/>
+        <location line="+60"/>
         <source>and %1 more</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+2"/>
         <source>These files are there already. Replace them?
 
 %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="-1"/>
         <source>Replace</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+23"/>
+        <location line="+22"/>
         <source>These files can&apos;t be written.
 
 %1</source>
@@ -12515,7 +12524,7 @@ Continue?</source>
 <context>
     <name>chrono_text::FileCommands</name>
     <message>
-        <location filename="../src/documents/file_commands.cpp" line="+309"/>
+        <location filename="../src/documents/file_commands.cpp" line="+310"/>
         <source>Amount of files to open is too large</source>
         <translation type="unfinished"></translation>
     </message>
@@ -12784,7 +12793,7 @@ Keep this file in editor?</source>
 <context>
     <name>chrono_text::FindWindow</name>
     <message>
-        <location filename="../src/search/find_window.cpp" line="+156"/>
+        <location filename="../src/search/find_window.cpp" line="+157"/>
         <source>Find</source>
         <translation type="unfinished"></translation>
     </message>
@@ -13018,7 +13027,7 @@ Keep this file in editor?</source>
 <context>
     <name>chrono_text::Finder</name>
     <message>
-        <location filename="../src/search/finder.cpp" line="+107"/>
+        <location filename="../src/search/finder.cpp" line="+109"/>
         <source>Count: This regular expression takes too long. The search was stopped.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -13249,7 +13258,7 @@ Keep this file in editor?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/search/finder_files.cpp" line="+56"/>
+        <location filename="../src/search/finder_files.cpp" line="+58"/>
         <source>%1: Choose the folder to search.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -13532,12 +13541,12 @@ Keep this file in editor?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="+4"/>
         <source>&amp;Go</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="+0"/>
         <source>Cancel</source>
         <translation type="unfinished"></translation>
     </message>
@@ -13545,7 +13554,7 @@ Keep this file in editor?</source>
 <context>
     <name>chrono_text::ImportWindow</name>
     <message>
-        <location filename="../src/import_export/import_window.cpp" line="+56"/>
+        <location filename="../src/import_export/import_window.cpp" line="+60"/>
         <source>Settings</source>
         <translation type="unfinished"></translation>
     </message>
@@ -13591,22 +13600,27 @@ Keep this file in editor?</source>
     </message>
     <message>
         <location line="+16"/>
-        <location line="+40"/>
+        <location line="+36"/>
         <source>Import</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-28"/>
+        <location line="-25"/>
         <source>Choose what you want to import.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+7"/>
+        <location line="+16"/>
+        <source>and %1 more</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
         <source>Can&apos;t be imported:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+24"/>
+        <location line="+8"/>
         <source>Cancel</source>
         <translation type="unfinished"></translation>
     </message>
@@ -13683,12 +13697,12 @@ Keep this file in editor?</source>
 <context>
     <name>chrono_text::InstanceTabs</name>
     <message>
-        <location filename="../src/tabs/instance_tabs.cpp" line="+234"/>
+        <location filename="../src/tabs/instance_tabs.cpp" line="+251"/>
         <source>A new instance of Chrono Text can&apos;t be started.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+98"/>
+        <location line="+146"/>
         <source>%1 is open here with changes of its own.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -13903,22 +13917,22 @@ Keep this file in editor?</source>
 <context>
     <name>chrono_text::Preferences</name>
     <message>
-        <location filename="../src/preferences.cpp" line="+224"/>
+        <location filename="../src/preferences.cpp" line="+227"/>
         <source>Imported settings</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-37"/>
+        <location line="-38"/>
         <source>You imported settings that are not saved yet. Save them before the Theme Editor opens?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+38"/>
+        <location line="+37"/>
         <source>Save</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+20"/>
+        <location line="+16"/>
         <source>Import Settings</source>
         <translation type="unfinished"></translation>
     </message>
@@ -13930,7 +13944,7 @@ Keep this file in editor?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+267"/>
+        <location line="+268"/>
         <source>Every setting will be deleted, your keyboard shortcuts, custom texts, macros, own keywords and extensions, and your changes to the themes that come with the program included. Your files, unsaved texts and your own themes are kept. A factory reset cannot be undone.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -13938,7 +13952,7 @@ Keep this file in editor?</source>
 <context>
     <name>chrono_text::PrintCommands</name>
     <message>
-        <location filename="../src/printing/print_commands.cpp" line="+140"/>
+        <location filename="../src/printing/print_commands.cpp" line="+143"/>
         <location line="+92"/>
         <source>Print</source>
         <translation type="unfinished"></translation>
@@ -13974,7 +13988,7 @@ Keep this file in editor?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+29"/>
+        <location line="+33"/>
         <source>&quot;%1&quot; can&apos;t be printed.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -14024,7 +14038,7 @@ Keep this file in editor?</source>
 <context>
     <name>chrono_text::RenameWindow</name>
     <message>
-        <location filename="../src/files_on_disk/rename_window.cpp" line="+48"/>
+        <location filename="../src/files_on_disk/rename_window.cpp" line="+49"/>
         <source>Rename</source>
         <translation type="unfinished"></translation>
     </message>
@@ -14039,7 +14053,7 @@ Keep this file in editor?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="+0"/>
         <source>Cancel</source>
         <translation type="unfinished"></translation>
     </message>
@@ -14062,12 +14076,12 @@ Keep this file in editor?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="+4"/>
         <source>&amp;OK</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+0"/>
         <source>&amp;Cancel</source>
         <translation type="unfinished"></translation>
     </message>
@@ -14271,7 +14285,7 @@ Keep this file in editor?</source>
 <context>
     <name>chrono_text::SaveMacroWindow</name>
     <message>
-        <location filename="../src/macros/save_macro_window.cpp" line="+59"/>
+        <location filename="../src/macros/save_macro_window.cpp" line="+60"/>
         <source>Save Macro</source>
         <translation type="unfinished"></translation>
     </message>
@@ -14286,17 +14300,17 @@ Keep this file in editor?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+12"/>
+        <location line="+14"/>
         <source>&amp;OK</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+0"/>
         <source>&amp;Cancel</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+43"/>
+        <location line="+36"/>
         <source>There is already a macro with this name.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -14324,12 +14338,12 @@ Keep this file in editor?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="+5"/>
         <source>Find &amp;All</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+0"/>
         <source>Cancel</source>
         <translation type="unfinished"></translation>
     </message>
@@ -14337,7 +14351,7 @@ Keep this file in editor?</source>
 <context>
     <name>chrono_text::SearchProgressWindow</name>
     <message>
-        <location filename="../src/search/search_progress_window.cpp" line="+62"/>
+        <location filename="../src/search/search_progress_window.cpp" line="+63"/>
         <source>Folder:</source>
         <translation type="unfinished"></translation>
     </message>
@@ -14347,7 +14361,7 @@ Keep this file in editor?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+11"/>
+        <location line="+10"/>
         <source>Cancel</source>
         <translation type="unfinished"></translation>
     </message>
@@ -14468,12 +14482,12 @@ The settings of now would replace those in the folder.</source>
 <context>
     <name>chrono_text::SummaryWindow</name>
     <message>
-        <location filename="../src/view/summary_window.cpp" line="+49"/>
+        <location filename="../src/view/summary_window.cpp" line="+46"/>
         <source>Summary</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+9"/>
+        <location line="+0"/>
         <source>OK</source>
         <translation type="unfinished"></translation>
     </message>
@@ -14497,22 +14511,22 @@ The settings of now would replace those in the folder.</source>
 <context>
     <name>chrono_text::ThemeNameDialog</name>
     <message>
-        <location filename="../src/theme_editor/theme_name_dialog.cpp" line="+56"/>
+        <location filename="../src/theme_editor/theme_name_dialog.cpp" line="+57"/>
         <source>Name of the theme:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+15"/>
+        <location line="+14"/>
         <source>Cancel</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+17"/>
+        <location line="+13"/>
         <source>Name:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+10"/>
+        <location line="+9"/>
         <source>New theme</source>
         <translation type="unfinished"></translation>
     </message>
@@ -14599,7 +14613,7 @@ The settings of now would replace those in the folder.</source>
 <context>
     <name>chrono_text::WorkspacePanel</name>
     <message>
-        <location filename="../src/workspace/workspace_panel.cpp" line="+59"/>
+        <location filename="../src/workspace/workspace_panel.cpp" line="+61"/>
         <source>Choose a folder</source>
         <translation type="unfinished"></translation>
     </message>

@@ -17,7 +17,7 @@
 
 #pragma once
 
-#include "chrono/look/fixed_dialog.h"
+#include "chrono/dialog/c_dialog_window.h"
 #include "chrono_library.h"
 
 #include <QString>
@@ -29,16 +29,17 @@ class QLineEdit;
 class QPushButton;
 
 // --- Version ------------------------------------------------------------
-// rename_window.h 1.0.133
+// rename_window.h 1.2.156
 
 // --- Version history ----------------------------------------------------
+// v1.2.156: On the shared CDialogWindow
 // v1.0.133: Uses the Chrono C++ library
 // v0.2.89: Initial release
 
 namespace chrono_text {
 
 // File › Rename...: asks for a name. A name that can't be is told under the field, and can't be chosen.
-class RenameWindow : public FixedDialog
+class RenameWindow : public CDialogWindow
 {
     Q_OBJECT
 

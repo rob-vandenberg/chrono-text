@@ -1,7 +1,6 @@
 #include "application_setup.h"
 
 #include "chrono/look/library_look.h"
-#include "chrono/message_box/c_message_box.h"
 #include "chrono/look/program_scale.h"
 #include "chrono_library.h"
 #include "chrono/look/toolbar_icon.h"
@@ -18,9 +17,10 @@
 #include <QTranslator>
 
 // --- Version ------------------------------------------------------------
-// application_setup.cpp 1.2.155
+// application_setup.cpp 1.2.156
 
 // --- Version history ----------------------------------------------------
+// v1.2.156: Without the header of CMessageBox, which it did not use
 // v1.2.155: The message about older themes
 // v1.0.133: The library's look in one call
 // v0.3.128: movedTabAsked: -movedTab=<list>

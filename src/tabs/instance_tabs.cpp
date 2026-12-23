@@ -16,6 +16,8 @@
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 #include "tabs/instance_tabs.h"
+#include "chrono/dialog/c_window_blocker.h"
+#include "chrono/dialog/drop_answer.h"
 
 #include "documents/document.h"
 #include "documents/document_tabs.h"
@@ -37,11 +39,15 @@
 #include <QProcess>
 #include <QTimer>
 #include <QWidget>
+#include <QWindow>
+
+#include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// instance_tabs.cpp 0.3.128
+// instance_tabs.cpp 1.2.156
 
 // --- Version history ----------------------------------------------------
+// v1.2.156: One refusal of a drop, which the other window learns of (decisions 230 and 584); our own modal in place of Qt's
 // v0.3.128: Unsaved and new tabs go too, through a copy
 // v0.3.127: Initial release
 
@@ -74,7 +80,7 @@ InstanceTabs::DragEnd runDrag(QDrag *drag)
     // loop runs. The timer goes with the watch when the drag ends at once.
     QTimer::singleShot(0, &escape, [&escape] { qApp->installEventFilter(&escape); });
     InstanceTabs::DragEnd end;
-    end.action = drag->exec(Qt::MoveAction | Qt::CopyAction, Qt::MoveAction);
+    end.action = drag->exec(Qt::MoveAction | Qt::CopyAction | CDropSender::refusal, Qt::MoveAction);
     qApp->removeEventFilter(&escape);
     end.place = QCursor::pos();
     end.isCtrlHeld = QGuiApplication::queryKeyboardModifiers().testFlag(Qt::ControlModifier);
@@ -100,14 +106,16 @@ InstanceTabs::InstanceTabs(const Parts &parts, const std::map<Command, QAction *
     showUsable();
 }
 
+// The 2: since 1.2.156 the window that takes a tab says so. An older window that is still open after an update knows neither name and
+// leaves the tab alone, where it would take it without a word.
 QString InstanceTabs::mimeType()
 {
-    return QStringLiteral("application/x-chrono-text-tab");
+    return QStringLiteral("application/x-chrono-text-tab-2");
 }
 
 QString InstanceTabs::movedMimeType()
 {
-    return QStringLiteral("application/x-chrono-text-moved-tab");
+    return QStringLiteral("application/x-chrono-text-moved-tab-2");
 }
 
 QString InstanceTabs::movedOption()
@@ -189,26 +197,35 @@ void InstanceTabs::drag(Document *document, int area)
         data->setData(movedMimeType(), list.toUtf8());
     const QPointer<QDrag> drag = new QDrag(m_parts.window);
     drag->setMimeData(data);
+    CDropSender sender;  // the window that takes the tab, or refuses it, tells this one
+    sender.attach(drag);
     m_isDroppedHome = false;
     // Qt deletes the drag once the other program has had its data: on X11 that is after exec has returned.
     const DragEnd end = m_dragger(drag);
+    if (end.isCancelled || m_isDroppedHome) {
+        forget(list);
+        return;
+    }
+    const CDropSender::Result result = sender.result();
     // Let go on its own title bar or frame, which take no drop: as on the window itself. Only X11 knows where on the screen it was.
-    const bool isOnFrame = end.action == Qt::IgnoreAction && QGuiApplication::platformName() == QLatin1String("xcb")
+    const bool isOnFrame = result == CDropSender::Result::Nobody && QGuiApplication::platformName() == QLatin1String("xcb")
         && m_parts.window->frameGeometry().contains(end.place);
-    if (end.isCancelled || m_isDroppedHome || isOnFrame) {
+    // Refused, whatever the reason: the tab stays, and its copy goes.
+    if (result == CDropSender::Result::Refused || isOnFrame) {
         forget(list);
         return;
     }
     // Once the tab bar is done with the mouse; the tab can be gone by then. The window or the instance that takes the copy
-    // removes it: on X11 the other window reads it only after exec has returned.
+    // removes it.
     const QPointer<Document> dragged = document;
     const QString argument = list.isEmpty() ? document->path() : movedOption() + list;
-    QTimer::singleShot(0, this, [this, dragged, area, end, argument, list] {
-        if (end.action == Qt::MoveAction && dragged != nullptr)
-            remove(dragged, area);
-        else if (end.action == Qt::IgnoreAction && !startNew(argument, end.place))
+    const bool isTaken = result == CDropSender::Result::Taken;
+    // What another program reports doesn't count: there only the key tells whether it is a copy.
+    const bool stays = isTaken ? end.action == Qt::CopyAction || (end.action != Qt::MoveAction && end.isCtrlHeld) : end.isCtrlHeld;
+    QTimer::singleShot(0, this, [this, dragged, area, end, argument, list, isTaken, stays] {
+        if (!isTaken && !startNew(argument, end.place))
             forget(list);
-        else if (end.action == Qt::IgnoreAction && !end.isCtrlHeld && dragged != nullptr)
+        else if (!stays && dragged != nullptr)
             remove(dragged, area);
     });
 }
@@ -252,13 +269,54 @@ void InstanceTabs::remove(Document *document, int area)
     });
 }
 
+namespace {
+
+// The window that a drag is over. Qt tells the window itself first, and nothing inside it when nothing there takes drops.
+const QWidget *windowUnder(const QObject *watched)
+{
+    if (const auto *widget = qobject_cast<const QWidget *>(watched))
+        return widget->window();
+    const QWidgetList all = QApplication::topLevelWidgets();
+    const auto found = std::find_if(all.begin(), all.end(), [watched](const QWidget *each) { return static_cast<const QObject *>(each->windowHandle()) == watched; });
+    return found == all.end() ? nullptr : *found;
+}
+
+bool wasOpenedFrom(const QWidget *window, const QWidget *main)
+{
+    const QWidget *each = window == nullptr ? nullptr : window->parentWidget();
+    while (each != nullptr && each != main)
+        each = each->parentWidget();
+    return each != nullptr;
+}
+
+} // namespace
+
 bool InstanceTabs::eventFilter(QObject *watched, QEvent *event)
 {
-    if (event->type() != QEvent::DragEnter && event->type() != QEvent::DragMove && event->type() != QEvent::Drop)
+    const bool isLeaving = event->type() == QEvent::DragLeave;
+    if (event->type() != QEvent::DragEnter && event->type() != QEvent::DragMove && event->type() != QEvent::Drop && !isLeaving)
         return false;
+    // Settings, Find and the other windows of the program take no tab: refused, so that no new instance starts.
+    if (const QWidget *under = windowUnder(watched); wasOpenedFrom(under, m_parts.window)) {
+        if (isLeaving) {
+            chrono::drop_answer::left();
+            return false;
+        }
+        auto *over = static_cast<QDropEvent *>(event);
+        if (over->mimeData() == nullptr || (!over->mimeData()->hasFormat(mimeType()) && !over->mimeData()->hasFormat(movedMimeType())))
+            return false;
+        if (event->type() == QEvent::DragEnter)
+            chrono::drop_answer::noticed(over->mimeData());
+        chrono::drop_answer::refuse(over);
+        return true;
+    }
     const auto *widget = qobject_cast<const QWidget *>(watched);
     if (widget == nullptr || widget->window() != m_parts.window)
         return false;
+    if (isLeaving) {
+        chrono::drop_answer::left();
+        return false;
+    }
     auto *drop = static_cast<QDropEvent *>(event);
     if (drop->mimeData() == nullptr || (!drop->mimeData()->hasFormat(mimeType()) && !drop->mimeData()->hasFormat(movedMimeType())))
         return false;
@@ -270,40 +328,41 @@ bool InstanceTabs::eventFilter(QObject *watched, QEvent *event)
             m_isDroppedHome = true;
         return true;
     }
+    if (event->type() == QEvent::DragEnter)
+        chrono::drop_answer::noticed(drop->mimeData());
     const QString path = QString::fromUtf8(drop->mimeData()->data(mimeType()));
     const QString list = QString::fromUtf8(drop->mimeData()->data(movedMimeType()));
-    if ((path.isEmpty() && list.isEmpty()) || QApplication::activeModalWidget() != nullptr) {
-        drop->ignore();
+    if ((path.isEmpty() && list.isEmpty()) || CWindowBlocker::current() != nullptr) {
+        chrono::drop_answer::refuse(drop);
         return true;
     }
-    // A copy this window can't read is refused from the start: on X11 the other window goes by the answers during the drag.
+    // A copy this window can't read is refused from the start.
     std::optional<SessionStore::HandedOver> handed;
     if (!list.isEmpty() && (event->type() == QEvent::DragEnter || event->type() == QEvent::Drop)) {
         handed = SessionStore::readHandedOver(list, m_parts.copiesFolder ? m_parts.copiesFolder() : QString());
         if (!handed.has_value()) {
-            drop->ignore();
+            chrono::drop_answer::refuse(drop);
             return true;
         }
     }
     if (handed.has_value() && event->type() == QEvent::Drop) {
-        // Refused: as a copy, the tab stays in its own window, with its text; this window removes the copy.
+        // Refused: the tab stays in its own window, with its text; that window removes the copy.
         if (!mayCome(handed->tab)) {
-            drop->setDropAction(Qt::CopyAction);
-            drop->accept();
-            forget(list);
+            chrono::drop_answer::refuse(drop);
             const QString file = handed->tab.value(QStringLiteral("path")).toString();
             QTimer::singleShot(0, this, [this, file] { tellOpenWithChanges(file); });
             return true;
         }
     }
-    // Ctrl: a copy; else the tab moves here.
-    const bool isCopy = drop->proposedAction() == Qt::CopyAction || drop->modifiers().testFlag(Qt::ControlModifier);
+    // Ctrl: a copy; else the tab moves here. Not by what Qt proposes: between two programs on Wayland that is always a copy. There the
+    // desktop itself makes it one while Ctrl is held, and tells the window that the tab comes from.
+    const bool isCopy = drop->modifiers().testFlag(Qt::ControlModifier);
     drop->setDropAction(isCopy || !drop->possibleActions().testFlag(Qt::MoveAction) ? Qt::CopyAction : Qt::MoveAction);
     drop->accept();
     if (event->type() != QEvent::Drop)
         return true;
     const int area = m_parts.tabs->areaAt(widget->mapToGlobal(drop->position().toPoint()));
-    QTimer::singleShot(0, this, [this, path, list, area, handed] {
+    const auto keep = [this, path, list, area, handed] {
         m_parts.window->activateWindow();
         if (area >= 0)
             m_parts.tabs->useArea(area);
@@ -313,6 +372,12 @@ bool InstanceTabs::eventFilter(QObject *watched, QEvent *event)
         } else {
             m_parts.files->openPaths({path});
         }
+    };
+    // Only once the other window knows it: so the tab is never lost and never in two windows.
+    const QPointer<InstanceTabs> here = this;
+    chrono::drop_answer::take(drop, [here, keep] {
+        if (here != nullptr)
+            QTimer::singleShot(0, here, keep);
     });
     return true;
 }

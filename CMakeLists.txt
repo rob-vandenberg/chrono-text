@@ -1,10 +1,11 @@
 cmake_minimum_required(VERSION 3.16)
-project(chrono-text VERSION 1.2.155 LANGUAGES CXX)
+project(chrono-text VERSION 1.2.156 LANGUAGES CXX)
 
 # --- Version ------------------------------------------------------------
-# CMakeLists.txt 1.2.155
+# CMakeLists.txt 1.2.156
 
 # --- Version history ----------------------------------------------------
+# v1.2.156: The chrono-cpp-library 5.1.80: its dialog boxes and windows, and our own modal; test_dialog_boxes
 # v1.2.155: The program uses the themes with layers; the theme files of before are only with the tests; test_escape_sequences
 # v1.2.154: Editor themes with layers: the table of all parts, the root themes and the shipped themes as JSON; the theme files of before are with the tests
 # v1.1.153: The chrono-cpp-library 5.0.72: the windows take the colours of its new built-in themes
@@ -180,7 +181,7 @@ include(cmake/lexilla.cmake)
 find_package(PkgConfig REQUIRED)
 pkg_check_modules(UCHARDET REQUIRED IMPORTED_TARGET uchardet)
 
-# The Chrono C++ library: the windows with sections, the message box, the About box, the look and scaling, pop-up
+# The Chrono C++ library: the windows with sections, the dialog box, the About box, the look and scaling, pop-up
 # placement, Regional Formats and restart (its README.md).
 # It comes from its own repository at the version below, by itself: one clone of Chrono Text is enough to build it.
 # Where the library's own folder stands beside the project folder, that folder is used instead, without a download.
@@ -189,8 +190,8 @@ if(POLICY CMP0135)
     cmake_policy(SET CMP0135 NEW)  # the files of the archive get the time of the download
 endif()
 FetchContent_Declare(chrono_cpp_library
-    URL https://github.com/rob-vandenberg/chrono-cpp-library/archive/refs/tags/5.0.72.tar.gz
-    URL_HASH SHA256=5c3cf47202f20c1f713e1f9accbceb8defedaa70c3faf14e5df92c23905eeff0)
+    URL https://github.com/rob-vandenberg/chrono-cpp-library/archive/refs/tags/5.1.80.tar.gz
+    URL_HASH SHA256=29d4f7e12d5c114d4340991f225e335bbefc23d116cd3936a1e7409b9b5d7069)
 if(NOT DEFINED FETCHCONTENT_SOURCE_DIR_CHRONO_CPP_LIBRARY AND EXISTS "${CMAKE_SOURCE_DIR}/../chrono-cpp-library/CMakeLists.txt")
     set(FETCHCONTENT_SOURCE_DIR_CHRONO_CPP_LIBRARY "${CMAKE_SOURCE_DIR}/../chrono-cpp-library")
 endif()
@@ -477,6 +478,7 @@ add_library(chrono_text_core STATIC
     src/import_export/imported_shortcuts.cpp
     src/import_export/import_and_export.cpp
     src/import_export/import_choices.cpp
+    src/import_export/fitting_list.cpp
     src/import_export/import_window.cpp
     src/import_export/merged_keys.cpp
     src/import_export/keybinding_keys.cpp
@@ -1124,6 +1126,12 @@ target_compile_options(test_installed_fonts PRIVATE -Wall -Wextra -Wpedantic)
 target_link_libraries(test_installed_fonts PRIVATE chrono_text_core Qt6::Test)
 add_test(NAME test_installed_fonts COMMAND test_installed_fonts)
 set_tests_properties(test_installed_fonts PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_QPA_PLATFORM=offscreen:size=1920x1080")
+add_executable(test_dialog_boxes tests/test_dialog_boxes.cpp tests/theme_editor_fixture.cpp)
+target_compile_options(test_dialog_boxes PRIVATE -Wall -Wextra -Wpedantic)
+target_link_libraries(test_dialog_boxes PRIVATE chrono_text_core Qt6::Test)
+add_test(NAME test_dialog_boxes COMMAND test_dialog_boxes)
+set_tests_properties(test_dialog_boxes PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_QPA_PLATFORM=offscreen:size=1920x1080")
+
 add_executable(test_theme_editor_parts tests/test_theme_editor_parts.cpp tests/theme_editor_fixture.cpp)
 target_compile_options(test_theme_editor_parts PRIVATE -Wall -Wextra -Wpedantic)
 target_link_libraries(test_theme_editor_parts PRIVATE chrono_text_core Qt6::Test)

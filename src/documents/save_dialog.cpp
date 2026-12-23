@@ -29,22 +29,20 @@
 #include <QSignalBlocker>
 
 // --- Version ------------------------------------------------------------
-// save_dialog.cpp 0.2.108
+// save_dialog.cpp 1.2.156
 
 // --- Version history ----------------------------------------------------
+// v1.2.156: On CSaveFileDialog
 // v0.2.108: The tick boxes above the name
 // v0.1.57: Initial release
 
 namespace chrono_text {
 
 SaveDialog::SaveDialog(QWidget *parent, const QString &title, const QString &suggestedPath, bool isCopy, const SaveTypes &types)
-    : QFileDialog(parent, title)
+    : CSaveFileDialog(parent, title)
     , m_types(types.all)
     , m_lastLanguage(types.ofLanguage)
 {
-    setOption(QFileDialog::DontUseNativeDialog);
-    setAcceptMode(QFileDialog::AcceptSave);
-    setFileMode(QFileDialog::AnyFile);
     m_list = findChild<QComboBox *>(QStringLiteral("fileTypeCombo"));
     m_name = findChild<QLineEdit *>(QStringLiteral("fileNameEdit"));
     setFileTypes(*this, m_types);
@@ -81,19 +79,19 @@ SaveChoice SaveDialog::choice() const
 
 void SaveDialog::accept()
 {
-    // Qt adds it to a name without one, and then asks about the file with that name when it exists. The name of a folder
+    // Qt adds it to a name without one, before the question about a file with that name (done()). The name of a folder
     // goes into that folder.
     const bool isFolder = QFileInfo(directory().absoluteFilePath(m_name->text())).isDir();
     const QStringList &extensions = m_types[static_cast<std::size_t>(m_type)].extensions;
     setDefaultSuffix(m_append->isChecked() && !isFolder && !extensions.isEmpty() ? extensions.constFirst() : QString());
-    QFileDialog::accept();
+    CSaveFileDialog::accept();
 }
 
 bool SaveDialog::eventFilter(QObject *watched, QEvent *event)
 {
     if (watched == m_list && (event->type() == QEvent::MouseButtonPress || event->type() == QEvent::KeyPress || event->type() == QEvent::Wheel))
         m_nameBefore = m_name->text();
-    return QFileDialog::eventFilter(watched, event);
+    return CSaveFileDialog::eventFilter(watched, event);
 }
 
 void SaveDialog::takeType(int index)

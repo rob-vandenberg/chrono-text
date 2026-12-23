@@ -17,7 +17,7 @@
 
 #pragma once
 
-#include "chrono/look/fixed_dialog.h"
+#include "chrono/dialog/c_dialog_window.h"
 #include "chrono_library.h"
 
 #include <QStringList>
@@ -33,9 +33,10 @@ class QSettings;
 class ScintillaEditBase;
 
 // --- Version ------------------------------------------------------------
-// column_editor.h 1.0.133
+// column_editor.h 1.2.156
 
 // --- Version history ----------------------------------------------------
+// v1.2.156: On the shared CDialogWindow
 // v1.0.133: Uses the Chrono C++ library
 // v0.1.66: Import and Export
 // v0.0.26: Initial release
@@ -60,7 +61,7 @@ struct ColumnChoices {
 ColumnChoices keptColumnChoices(const QSettings *settings);
 void keepColumnChoices(QSettings &settings, const ColumnChoices &choices);
 
-class ColumnEditor : public FixedDialog
+class ColumnEditor : public CDialogWindow
 {
     Q_OBJECT
 

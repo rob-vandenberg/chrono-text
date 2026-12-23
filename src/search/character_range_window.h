@@ -17,7 +17,7 @@
 
 #pragma once
 
-#include "chrono/look/fixed_dialog.h"
+#include "chrono/dialog/c_dialog_window.h"
 #include "chrono_library.h"
 
 #include <functional>
@@ -28,10 +28,13 @@ class QLineEdit;
 class QRadioButton;
 class ScintillaEditBase;
 
+class QSettings;
+
 // --- Version ------------------------------------------------------------
-// character_range_window.h 1.0.133
+// character_range_window.h 1.2.156
 
 // --- Version history ----------------------------------------------------
+// v1.2.156: On the shared CDialogWindow
 // v1.0.133: Uses the Chrono C++ library
 // v0.2.69: Initial release
 
@@ -42,17 +45,18 @@ struct CharacterRange;
 
 // Search › Find characters in range...: finds the next character with a number in the chosen range. It stays open beside
 // the text and works in the text area `target` gives at that moment.
-class CharacterRangeWindow : public FixedDialog
+class CharacterRangeWindow : public CDialogWindow
 {
     Q_OBJECT
 
 public:
-    CharacterRangeWindow(std::function<ScintillaEditBase *()> target, QWidget *parent);
+    CharacterRangeWindow(std::function<ScintillaEditBase *()> target, QSettings *settings, QWidget *parent);
 
     void find();
     ResultLine *result() const { return m_result; }
 
 private:
+    void accept() override;
     // Nothing when the numbers are wrong.
     std::optional<CharacterRange> range() const;
 

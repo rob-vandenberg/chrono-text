@@ -15,12 +15,14 @@
 // You should have received a copy of the GNU Affero General Public License
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 
+#include "chrono/dialog/c_window_blocker.h"
 #include "theme_editor_fixture.h"
 
 // --- Version ------------------------------------------------------------
-// theme_editor_fixture.cpp 1.2.155
+// theme_editor_fixture.cpp 1.2.156
 
 // --- Version history ----------------------------------------------------
+// v1.2.156: A theme file is compared without the version of the program that wrote it
 // v1.2.155: A color whose box is off is ticked before another one is chosen
 // v0.2.103: Initial release (before this version in test_theme_editor.cpp)
 
@@ -77,6 +79,12 @@ void ThemeEditorFixture::write(const QString &file, const QByteArray &bytes) con
     output.write(bytes);
 }
 
+QString ThemeEditorFixture::withoutVersion(const QByteArray &theme)
+{
+    static const QRegularExpression version(QStringLiteral(R"("version": "[\d.]+",)"));
+    return QString::fromUtf8(theme).remove(version);
+}
+
 void ThemeEditorFixture::choose(const QString &part) const
 {
     QComboBox *parts = page()->partList();
@@ -119,7 +127,7 @@ QString ThemeEditorFixture::name(const QString &typed, const std::function<void(
 {
     QString sentence;
     QTimer::singleShot(0, window(), [&] {
-        auto *ask = qobject_cast<ThemeNameDialog *>(QApplication::activeModalWidget());
+        auto *ask = qobject_cast<ThemeNameDialog *>(CWindowBlocker::current());
         QVERIFY(ask != nullptr);
         ask->field()->setText(typed);
         if (isCopy)
@@ -145,7 +153,7 @@ void ThemeEditorFixture::choose(ColorChoice *choice, const QColor &color) const
     if (!choice->isOn())
         choice->box()->click();
     QTimer::singleShot(0, choice, [color] {
-        auto *dialog = qobject_cast<QColorDialog *>(QApplication::activeModalWidget());
+        auto *dialog = qobject_cast<QColorDialog *>(CWindowBlocker::current());
         QVERIFY(dialog != nullptr);
         dialog->setCurrentColor(color);
         dialog->accept();
@@ -157,7 +165,7 @@ QString ThemeEditorFixture::answer(const QString &button, const std::function<vo
 {
     QString text;
     QTimer::singleShot(0, window(), [&] {
-        QWidget *message = QApplication::activeModalWidget();
+        QWidget *message = CWindowBlocker::current();
         QVERIFY(message != nullptr);
         for (const QLabel *label : message->findChildren<QLabel *>())
             text += label->text() + '\n';

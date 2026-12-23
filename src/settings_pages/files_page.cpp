@@ -16,6 +16,7 @@
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 #include "settings_pages/files_page.h"
+#include "chrono/dialog/c_window_blocker.h"
 
 #include "documents/file_commands.h"
 
@@ -23,9 +24,10 @@
 #include <QFileDialog>
 
 // --- Version ------------------------------------------------------------
-// files_page.cpp 0.2.92
+// files_page.cpp 1.2.156
 
 // --- Version history ----------------------------------------------------
+// v1.2.156: Our own modal in place of Qt's
 // v0.2.92: Choosing a folder
 // v0.1.66: Import and Export
 // v0.1.55: Initial release
@@ -94,7 +96,7 @@ QString FilesPage::chooseFolder(const char *title, const QString &start)
     dialog.setOption(QFileDialog::DontUseNativeDialog);
     dialog.setFileMode(QFileDialog::Directory);
     dialog.setOption(QFileDialog::ShowDirsOnly);
-    return dialog.exec() == QDialog::Accepted ? dialog.selectedFiles().value(0) : QString();
+    return CWindowBlocker::ask(&dialog) == QDialog::Accepted ? dialog.selectedFiles().value(0) : QString();
 }
 
 void FilesPage::use(const FileSettings &files)

@@ -17,7 +17,7 @@
 
 #include "edit_macros_window.h"
 
-#include "chrono/message_box/c_message_box.h"
+#include "chrono/dialog/c_dialog_box.h"
 #include "keyboard_commands.h"
 #include "macro_page.h"
 #include "search/finder.h"
@@ -35,9 +35,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// edit_macros_window.cpp 1.0.133
+// edit_macros_window.cpp 1.2.156
 
 // --- Version history ----------------------------------------------------
+// v1.2.156: The shared CDialogBox
 // v1.0.133: Uses the Chrono C++ library
 // v0.2.110: The keys stand in the list; a sentence above the buttons
 // v0.2.109: A window with sections; tells a wrong regular expression; the last recording stands first
@@ -283,14 +284,12 @@ bool EditMacrosWindow::settleChanges()
 {
     if (!hasChanges())
         return true;
-    CMessageBox ask(CMessageBox::Question, tr("Unsaved changes"), tr("Save the changes you made in Edit Macros?"), CMessageBox::NoButton, this);
-    QPushButton *discard = ask.addButton(tr("Discard"), CMessageBox::ResetRole);  // aligned left
-    QPushButton *save = ask.addButton(tr("Save"), CMessageBox::AcceptRole);
-    QPushButton *cancel = ask.addButton(CMessageBox::Cancel);
-    save->setEnabled(problem().isEmpty());
-    ask.setDefaultButton(cancel);
-    ask.setEscapeButton(cancel);
-    ask.exec();
+    const CDialogBox::Button discard(tr("Discard"));
+    const CDialogBox::Button save(tr("Save"));
+    CDialogBox ask(tr("Unsaved changes"), tr("Save the changes you made in Edit Macros?"), CDialogBox::Type::Confirmation, {{discard}, {save, CDialogBox::Cancel}}, this);
+    ask.pushButton(save)->setEnabled(problem().isEmpty());
+    ask.setDefaultButton(CDialogBox::Cancel);
+    ask.ask();
     if (ask.clickedButton() == save) {
         apply();
         return true;

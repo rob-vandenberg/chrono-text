@@ -17,16 +17,17 @@
 
 #pragma once
 
-#include "chrono/look/fixed_dialog.h"
+#include "chrono/dialog/c_dialog_box.h"
 #include "chrono_library.h"
 
 class QLabel;
 class QProgressBar;
 
 // --- Version ------------------------------------------------------------
-// search_progress_window.h 1.0.133
+// search_progress_window.h 1.2.156
 
 // --- Version history ----------------------------------------------------
+// v1.2.156: The shared CDialogBox
 // v1.0.133: Uses the Chrono C++ library
 // v0.2.74: Replace in Files
 // v0.2.73: Initial release
@@ -34,7 +35,7 @@ class QProgressBar;
 namespace chrono_text {
 
 // The small window of a search through files that takes a while: where it is, how much it found, and Cancel.
-class SearchProgressWindow : public FixedDialog
+class SearchProgressWindow : public CDialogBox
 {
     Q_OBJECT
 
@@ -49,8 +50,6 @@ signals:
     void cancelled();
 
 private:
-    void reject() override;
-
     QLabel *m_folder;
     QLabel *m_file;
     QLabel *m_hits;

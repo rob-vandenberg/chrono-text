@@ -16,9 +16,11 @@
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 #include "theme_editor/c_theme_editor.h"
+#include "chrono/dialog/c_save_file_dialog.h"
+#include "chrono/dialog/c_window_blocker.h"
 
 #include "documents/languages.h"
-#include "chrono/message_box/c_message_box.h"
+#include "chrono/dialog/c_dialog_box.h"
 #include "documents/text_styler.h"
 #include "documents/theme_file.h"
 #include "documents/theme_files.h"
@@ -50,9 +52,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// c_theme_editor.cpp 1.2.155
+// c_theme_editor.cpp 1.2.156
 
 // --- Version history ----------------------------------------------------
+// v1.2.156: The shared CDialogBox
 // v1.2.155: Themes are JSON files; exports a theme for this program or for others; it starts at 840 x 830; a new theme with every box off, or a copy
 // v1.0.133: Uses the Chrono C++ library
 // v0.3.132: It starts at 840 x 790 and goes no smaller than 760 x 600
@@ -86,14 +89,16 @@ ThemeFileDialogs standardDialogs()
 {
     ThemeFileDialogs dialogs;
     dialogs.chooseImports = [](QWidget *parent, const QString &folder) {
-        return QFileDialog::getOpenFileNames(parent, CThemeEditor::tr("Import Themes"), folder, themeFiles(), nullptr, QFileDialog::DontUseNativeDialog);
+        QFileDialog dialog(parent, CThemeEditor::tr("Import Themes"), folder, themeFiles());
+        dialog.setOption(QFileDialog::DontUseNativeDialog);
+        dialog.setFileMode(QFileDialog::ExistingFiles);
+        return CWindowBlocker::ask(&dialog) == QDialog::Accepted ? dialog.selectedFiles() : QStringList();
     };
     dialogs.chooseExport = [](QWidget *parent, const QString &proposed) {
         const QString ours = CThemeEditor::tr("Chrono Text theme (*.json)");
         const QString forOthers = CThemeEditor::tr("Theme for other programs (*.xml)");
-        QFileDialog dialog(parent, CThemeEditor::tr("Export Theme"), QString(), ours + QStringLiteral(";;") + forOthers);
-        dialog.setOption(QFileDialog::DontUseNativeDialog);
-        dialog.setAcceptMode(QFileDialog::AcceptSave);
+        CSaveFileDialog dialog(parent, CThemeEditor::tr("Export Theme"));
+        dialog.setNameFilters({ours, forOthers});
         const auto suffixOf = [forOthers](const QString &filter) { return filter == forOthers ? QStringLiteral("xml") : QStringLiteral("json"); };
         dialog.setDefaultSuffix(suffixOf(ours));
         // The name in the field goes along with the kind.
@@ -105,7 +110,7 @@ ThemeFileDialogs standardDialogs()
                 dialog.selectFile(file.chopped(other.size()) + QLatin1Char('.') + suffixOf(filter));
         });
         dialog.selectFile(proposed);
-        if (dialog.exec() != QDialog::Accepted)
+        if (CWindowBlocker::ask(&dialog) != QDialog::Accepted)
             return ThemeExport();
         ThemeExport chosen(dialog.selectedFiles().value(0));
         if (!chosen.isForOthers && !chosen.path.endsWith(QLatin1String(".json"), Qt::CaseInsensitive))
@@ -284,8 +289,7 @@ bool CThemeEditor::save()
 
 void CThemeEditor::tell(const QString &title, const QString &text)
 {
-    CMessageBox message(CMessageBox::Critical, title, text, CMessageBox::Ok, this);
-    message.exec();
+    CDialogBox::ask(title, text, CDialogBox::Type::Critical, CDialogBox::Ok, this);
 }
 
 void CThemeEditor::showFoundPart()
@@ -347,13 +351,8 @@ void CThemeEditor::deleteTheme()
         text += QStringLiteral("\n\n") + tr("It is the theme in light mode. That becomes \"%1\" again.").arg(text_themes::shownName(text_themes::lightDefault));
     if (modes.dark == m_edited.name())
         text += QStringLiteral("\n\n") + tr("It is the theme in dark mode. That becomes \"%1\" again.").arg(text_themes::shownName(text_themes::darkDefault));
-    CMessageBox ask(CMessageBox::Question, tr("Delete theme"), text, CMessageBox::NoButton, this);
-    QPushButton *remove = ask.addButton(tr("Delete Theme"), CMessageBox::ResetRole);
-    QPushButton *cancel = ask.addButton(CMessageBox::Cancel);
-    ask.setDefaultButton(cancel);
-    ask.setEscapeButton(cancel);
-    ask.exec();
-    if (ask.clickedButton() != remove)
+    const CDialogBox::Button remove(tr("Delete Theme"));
+    if (CDialogBox::ask(tr("Delete theme"), text, CDialogBox::Type::Confirmation, {{remove}, {CDialogBox::Cancel}}, this, CDialogBox::Cancel) != remove)
         return;
     const QString file = text_themes::ownFile(m_edited.name());
     if (!m_edited.remove())
@@ -377,16 +376,13 @@ QString CThemeEditor::importedName(const QString &name)
             text += QStringLiteral("\n\n") + tr("\"%1\" came with Chrono Text. It comes back, and the one you import goes, with Restore Defaults and with Delete All Settings.")
                                              .arg(text_themes::shownName(file));
         }
-        CMessageBox ask(CMessageBox::Question, tr("Import Themes"), text, CMessageBox::NoButton, this);
-        QPushButton *replace = ask.addButton(tr("Replace"), CMessageBox::ResetRole);
-        QPushButton *other = ask.addButton(tr("Other Name..."), CMessageBox::AcceptRole);
-        QPushButton *cancel = ask.addButton(CMessageBox::Cancel);
-        ask.setDefaultButton(cancel);
-        ask.setEscapeButton(cancel);
-        ask.exec();
-        if (ask.clickedButton() == replace)
+        const CDialogBox::Button replace(tr("Replace"));
+        const CDialogBox::Button other(tr("Other Name..."));
+        const CDialogBox::Button clicked =
+            CDialogBox::ask(tr("Import Themes"), text, CDialogBox::Type::Confirmation, {{replace}, {other, CDialogBox::Cancel}}, this, CDialogBox::Cancel);
+        if (clicked == replace)
             return file;
-        if (ask.clickedButton() != other)
+        if (clicked != other)
             return {};
     }
     ThemeNameDialog ask(tr("Import Themes"), tr("Import"), file.isEmpty() ? name : theme_folder::freeName(text_themes::shownName(file)), this);
@@ -450,17 +446,14 @@ bool CThemeEditor::settleChanges()
 {
     if (!hasChanges())
         return true;
-    CMessageBox ask(CMessageBox::Question, tr("Unsaved changes"),
-                    tr("Save the changes you made to the theme \"%1\"?").arg(text_themes::shownName(m_edited.name())), CMessageBox::NoButton, this);
-    QPushButton *discard = ask.addButton(tr("Discard"), CMessageBox::ResetRole);  // aligned left
-    QPushButton *keep = ask.addButton(tr("Save"), CMessageBox::AcceptRole);
-    QPushButton *cancel = ask.addButton(CMessageBox::Cancel);
-    ask.setDefaultButton(cancel);
-    ask.setEscapeButton(cancel);
-    ask.exec();
-    if (ask.clickedButton() == keep)
+    const CDialogBox::Button discard(tr("Discard"));
+    const CDialogBox::Button keep(tr("Save"));
+    const CDialogBox::Button clicked =
+        CDialogBox::ask(tr("Unsaved changes"), tr("Save the changes you made to the theme \"%1\"?").arg(text_themes::shownName(m_edited.name())),
+                        CDialogBox::Type::Confirmation, {{discard}, {keep, CDialogBox::Cancel}}, this, CDialogBox::Cancel);
+    if (clicked == keep)
         return save();
-    if (ask.clickedButton() != discard)
+    if (clicked != discard)
         return false;
     m_edited.revert();
     return true;
@@ -468,16 +461,11 @@ bool CThemeEditor::settleChanges()
 
 void CThemeEditor::restoreDefaults()
 {
-    CMessageBox ask(CMessageBox::NoIcon, tr("Restore defaults"),
-                    tr("Restore the theme \"%1\"? All your changes to it go: its colors, fonts, own keywords and extensions.")
-                        .arg(text_themes::shownName(m_edited.name())),
-                    CMessageBox::NoButton, this);
-    QPushButton *restore = ask.addButton(tr("Restore Defaults"), CMessageBox::ResetRole);
-    QPushButton *cancel = ask.addButton(CMessageBox::Cancel);
-    ask.setDefaultButton(cancel);
-    ask.setEscapeButton(cancel);
-    ask.exec();
-    if (ask.clickedButton() == restore)
+    const CDialogBox::Button restore(tr("Restore Defaults"));
+    if (CDialogBox::ask(tr("Restore defaults"),
+                        tr("Restore the theme \"%1\"? All your changes to it go: its colors, fonts, own keywords and extensions.")
+                            .arg(text_themes::shownName(m_edited.name())),
+                        CDialogBox::Type::Generic, {{restore}, {CDialogBox::Cancel}}, this, CDialogBox::Cancel) == restore)
         m_edited.restore();
 }
 

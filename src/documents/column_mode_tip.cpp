@@ -17,14 +17,15 @@
 
 #include "documents/column_mode_tip.h"
 
-#include "chrono/message_box/c_message_box.h"
+#include "chrono/dialog/c_dialog_box.h"
 
 #include <QCoreApplication>
 
 // --- Version ------------------------------------------------------------
-// column_mode_tip.cpp 1.0.133
+// column_mode_tip.cpp 1.2.156
 
 // --- Version history ----------------------------------------------------
+// v1.2.156: The shared CDialogBox
 // v1.0.133: Uses the Chrono C++ library
 // v0.0.25: Initial release
 
@@ -53,7 +54,7 @@ QString columnModeTipText()
 
 void showColumnModeTip(QWidget *parent)
 {
-    CMessageBox::information(parent, columnModeTipTitle(), columnModeTipText());
+    CDialogBox::ask(columnModeTipTitle(), columnModeTipText(), CDialogBox::Type::Information, CDialogBox::Ok, parent);
 }
 
 } // namespace chrono_text

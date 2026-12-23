@@ -28,7 +28,6 @@
 #include <Scintilla.h>
 
 #include <QCheckBox>
-#include <QDialogButtonBox>
 #include <QGroupBox>
 #include <QHBoxLayout>
 #include <QLabel>
@@ -38,9 +37,10 @@
 #include <QVBoxLayout>
 
 // --- Version ------------------------------------------------------------
-// character_range_window.cpp 1.0.133
+// character_range_window.cpp 1.2.156
 
 // --- Version history ----------------------------------------------------
+// v1.2.156: On the shared CDialogWindow
 // v1.0.133: Uses the Chrono C++ library
 // v0.2.69: Initial release
 
@@ -56,8 +56,8 @@ constexpr char32_t lastOfAll = 0x10FFFF;
 
 } // namespace
 
-CharacterRangeWindow::CharacterRangeWindow(std::function<ScintillaEditBase *()> target, QWidget *parent)
-    : FixedDialog(parent)
+CharacterRangeWindow::CharacterRangeWindow(std::function<ScintillaEditBase *()> target, QSettings *settings, QWidget *parent)
+    : CDialogWindow(parent)
     , m_target(std::move(target))
     , m_nonAscii(new QRadioButton)
     , m_ascii(new QRadioButton)
@@ -69,7 +69,6 @@ CharacterRangeWindow::CharacterRangeWindow(std::function<ScintillaEditBase *()> 
     , m_wrap(new QCheckBox)
     , m_result(new ResultLine)
 {
-    setModal(false);
     m_first->setObjectName(QStringLiteral("first"));
     m_last->setObjectName(QStringLiteral("last"));
     for (QLineEdit *field : {m_first, m_last}) {
@@ -95,18 +94,16 @@ CharacterRangeWindow::CharacterRangeWindow(std::function<ScintillaEditBase *()> 
     ways->addWidget(m_up);
     ways->addWidget(m_down);
     ways->addStretch(1);
-    auto *buttons = new QDialogButtonBox;
-    QPushButton *find = buttons->addButton(QString(), QDialogButtonBox::AcceptRole);
-    QPushButton *close = buttons->addButton(QString(), QDialogButtonBox::RejectRole);
-    find->setDefault(true);
-    auto *rows = new QVBoxLayout(this);
+    auto *rows = new QVBoxLayout;
     rows->addWidget(characters);
     rows->addWidget(direction);
     rows->addWidget(m_wrap);
-    rows->addWidget(buttons);
     rows->addWidget(m_result);
+    setContents(rows, {QStringLiteral("find"), QStringLiteral("close")});  // their texts follow the language
+    if (settings != nullptr)
+        keepPlace(*settings, QStringLiteral("character-range/place"));
 
-    showTranslated(this, [this, characters, direction, find, close] {
+    showTranslated(this, [this, characters, direction] {
         setWindowTitle(tr("Find Characters in Range"));
         characters->setTitle(tr("Characters"));
         m_nonAscii->setText(tr("&Non-ASCII characters"));
@@ -118,8 +115,8 @@ CharacterRangeWindow::CharacterRangeWindow(std::function<ScintillaEditBase *()> 
         m_up->setText(tr("&Up"));
         m_down->setText(tr("&Down"));
         m_wrap->setText(tr("&Wrap around"));
-        find->setText(tr("&Find"));
-        close->setText(tr("&Close"));
+        pushButton(defaultButton())->setText(tr("&Find"));
+        pushButton(escapeButton())->setText(tr("&Close"));
     });
     connect(m_custom, &QRadioButton::toggled, this, [this](bool isChosen) {
         m_first->setEnabled(isChosen);
@@ -127,8 +124,11 @@ CharacterRangeWindow::CharacterRangeWindow(std::function<ScintillaEditBase *()> 
         if (isChosen)
             m_first->setFocus();
     });
-    connect(buttons, &QDialogButtonBox::accepted, this, &CharacterRangeWindow::find);
-    connect(buttons, &QDialogButtonBox::rejected, this, &CharacterRangeWindow::reject);
+}
+
+void CharacterRangeWindow::accept()
+{
+    find();  // the window stays
 }
 
 std::optional<CharacterRange> CharacterRangeWindow::range() const

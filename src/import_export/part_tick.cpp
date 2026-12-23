@@ -17,15 +17,18 @@
 
 #include "import_export/part_tick.h"
 
+#include "chrono/dialog/c_wrapped_label.h"
+
 #include <QCheckBox>
-#include <QLabel>
+#include <QHBoxLayout>
 #include <QStyle>
 #include <QVBoxLayout>
 
 // --- Version ------------------------------------------------------------
-// part_tick.cpp 0.2.97
+// part_tick.cpp 1.2.156
 
 // --- Version history ----------------------------------------------------
+// v1.2.156: A long word in the note wraps too
 // v0.2.97: Initial release
 
 namespace chrono_text {
@@ -33,7 +36,7 @@ namespace chrono_text {
 PartTick::PartTick(const QString &name, const QString &note, QWidget *parent)
     : QWidget(parent)
     , m_box(new QCheckBox(QString(name).replace(QLatin1Char('&'), QStringLiteral("&&"))))
-    , m_note(new QLabel(note))
+    , m_note(new CWrappedLabel(note))
 {
     constexpr double smaller = 0.9;
     QFont font = m_note->font();
@@ -44,15 +47,16 @@ PartTick::PartTick(const QString &name, const QString &note, QWidget *parent)
     m_note->setFont(font);
     m_note->setForegroundRole(QPalette::PlaceholderText);
     m_note->setTextFormat(Qt::PlainText);
-    m_note->setWordWrap(true);
     // Under the text of the box.
     const int indent = style()->pixelMetric(QStyle::PM_IndicatorWidth, nullptr, m_box) + style()->pixelMetric(QStyle::PM_CheckBoxLabelSpacing, nullptr, m_box);
-    m_note->setContentsMargins(indent, 0, 0, 0);
+    auto *below = new QHBoxLayout;
+    below->setContentsMargins(indent, 0, 0, 0);
+    below->addWidget(m_note);
     auto *column = new QVBoxLayout(this);
     column->setContentsMargins(0, 0, 0, 0);
     column->setSpacing(0);
     column->addWidget(m_box);
-    column->addWidget(m_note);
+    column->addLayout(below);
 }
 
 } // namespace chrono_text

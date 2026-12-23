@@ -15,8 +15,10 @@
 // You should have received a copy of the GNU Affero General Public License
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 
+#include "chrono/dialog/c_window_blocker.h"
 #include "application_setup.h"
-#include "chrono/message_box/c_message_box.h"
+#include "chrono/dialog/c_dialog_box.h"
+#include "dialog_boxes.h"
 #include "documents/document.h"
 #include "documents/document_status_bar.h"
 #include "documents/document_tab_bar.h"
@@ -55,9 +57,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_settings_of_window.cpp 1.0.133
+// test_settings_of_window.cpp 1.2.156
 
 // --- Version history ----------------------------------------------------
+// v1.2.156: The boxes are a CDialogBox
 // v1.0.133: Uses the Chrono C++ library
 // v0.3.128: Multi-instance after Tabs; the tray and sounds moved away
 // v0.2.125: Mute all sounds works
@@ -82,9 +85,9 @@ namespace {
 void answerNext(QObject *context, const QString &button)
 {
     QTimer::singleShot(0, context, [button] {
-        auto *box = qobject_cast<CMessageBox *>(QApplication::activeModalWidget());
+        auto *box = qobject_cast<CDialogBox *>(CWindowBlocker::current());
         QVERIFY(box != nullptr);
-        for (QAbstractButton *each : box->buttons()) {
+        for (QPushButton *each : buttonsOf(*box)) {
             if (each->text().remove('&') == button) {
                 each->click();
                 return;

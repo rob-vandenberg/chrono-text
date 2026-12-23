@@ -17,11 +17,11 @@
 
 #pragma once
 
+#include "chrono/dialog/c_dialog_window.h"
 #include "custom_texts/key_rows.h"
 #include "chrono/regional_formats/c_regional_formats.h"
 #include "chrono/sections_window/pages/c_keyboard_shortcuts_section.h"
 
-#include <QDialog>
 #include <QLabel>
 #include <QList>
 #include <QPlainTextEdit>
@@ -30,9 +30,10 @@
 class QPushButton;
 
 // --- Version ------------------------------------------------------------
-// custom_text_dialog.h 1.0.139
+// custom_text_dialog.h 1.2.156
 
 // --- Version history ----------------------------------------------------
+// v1.2.156: On the shared CDialogWindow
 // v1.0.139: Localization is called Regional Formats
 // v1.0.133: Uses the Chrono C++ library
 // v0.2.106: The rows with the keys are a part of their own
@@ -68,7 +69,7 @@ protected:
 };
 
 // The window "Custom text": a text with its words and its keys. Nothing of it is in use before the caller takes it.
-class CustomTextDialog : public QDialog
+class CustomTextDialog : public CDialogWindow
 {
     Q_OBJECT
 
@@ -79,9 +80,6 @@ public:
     QString text() const { return m_field->text(); }
     // The keys of the text, and of every command that gave one to it.
     const CShortcutProgram::Keys &keys() const { return m_keyRows->keys(); }
-
-protected:
-    void showEvent(QShowEvent *event) override;
 
 private:
     WordLinks *words(const QString &name, const QString &list);

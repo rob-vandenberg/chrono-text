@@ -25,7 +25,6 @@
 
 #include <QButtonGroup>
 #include <QComboBox>
-#include <QDialogButtonBox>
 #include <QFormLayout>
 #include <QGridLayout>
 #include <QGroupBox>
@@ -42,9 +41,10 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// column_editor.cpp 0.1.66
+// column_editor.cpp 1.2.156
 
 // --- Version history ----------------------------------------------------
+// v1.2.156: On the shared CDialogWindow
 // v0.1.66: Import and Export
 // v0.0.26: Initial release
 
@@ -82,7 +82,7 @@ void keepColumnChoices(QSettings &settings, const ColumnChoices &choices)
 }
 
 ColumnEditor::ColumnEditor(QSettings *settings, std::function<ScintillaEditBase *()> target, QWidget *parent)
-    : FixedDialog(parent)
+    : CDialogWindow(parent)
     , m_settings(settings)
     , m_target(std::move(target))
     , m_textMode(new QRadioButton(tr("&Text to Insert")))
@@ -97,7 +97,6 @@ ColumnEditor::ColumnEditor(QSettings *settings, std::function<ScintillaEditBase 
     , m_letters(new QComboBox)
 {
     setWindowTitle(tr("Column / Multi-Selection Editor"));
-    setModal(false);
     m_textMode->setObjectName(QStringLiteral("textMode"));
     m_numberMode->setObjectName(QStringLiteral("numberMode"));
     m_text->setObjectName(QStringLiteral("text"));
@@ -137,20 +136,15 @@ ColumnEditor::ColumnEditor(QSettings *settings, std::function<ScintillaEditBase 
     addRow(tr("&Leading:"), m_leading);
     numbers->addRow(m_format);
 
-    auto *buttons = new QDialogButtonBox;
-    QPushButton *ok = buttons->addButton(tr("OK"), QDialogButtonBox::AcceptRole);
-    buttons->addButton(tr("Cancel"), QDialogButtonBox::RejectRole);
-    ok->setDefault(true);
-    ok->setObjectName(QStringLiteral("ok"));
-    connect(buttons, &QDialogButtonBox::accepted, this, &ColumnEditor::accept);
-    connect(buttons, &QDialogButtonBox::rejected, this, &ColumnEditor::reject);
-
-    auto *layout = new QVBoxLayout(this);
+    auto *layout = new QVBoxLayout;
     layout->addWidget(m_textMode);
     layout->addWidget(m_text);
     layout->addWidget(m_numberMode);
     layout->addLayout(numbers);
-    layout->addWidget(buttons);
+    setContents(layout, {tr("OK"), tr("Cancel")});
+    pushButton(defaultButton())->setObjectName(QStringLiteral("ok"));
+    if (settings != nullptr)
+        keepPlace(*settings, QStringLiteral("column-editor/place"));
 
     connect(m_textMode, &QRadioButton::toggled, this, &ColumnEditor::showChosen);
     connect(m_formats, &QButtonGroup::idToggled, this, &ColumnEditor::showChosen);
@@ -237,7 +231,7 @@ void ColumnEditor::accept()
     m_balloonText.clear();
     m_balloonField = nullptr;
     save();
-    FixedDialog::accept();
+    CDialogWindow::accept();
 }
 
 void ColumnEditor::insertAtEachRow(ScintillaEditBase *textArea, const std::function<QStringList(int count)> &textsFor)

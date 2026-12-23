@@ -15,11 +15,13 @@
 // You should have received a copy of the GNU Affero General Public License
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 
+#include "chrono/dialog/c_window_blocker.h"
 #include "documents/layered_theme.h"
 #include "documents/theme_json.h"
 #include "documents/theme_files.h"
 #include "application_setup.h"
-#include "chrono/message_box/c_message_box.h"
+#include "chrono/dialog/c_dialog_box.h"
+#include "dialog_boxes.h"
 #include "custom_texts/custom_texts.h"
 #include "documents/file_commands.h"
 #include "keyboard_commands.h"
@@ -74,9 +76,10 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// test_import_export.cpp 1.2.155
+// test_import_export.cpp 1.2.156
 
 // --- Version history ----------------------------------------------------
+// v1.2.156: The boxes are a CDialogBox
 // v1.2.155: The themes are JSON files; XML ones are converted
 // v1.0.143: Export takes the themes for light and dark mode
 // v1.0.133: Uses the Chrono C++ library
@@ -143,6 +146,7 @@ private:
     QString today(const QString &kind) const { return QString("Chrono Text %1 %2.json").arg(kind, QDate::currentDate().toString(Qt::ISODate)); }
 
     QStringList m_messages;
+    QList<CDialogBox::Type> m_types;  // of the same messages
     std::unique_ptr<QTemporaryDir> m_folder;
     std::unique_ptr<QSettings> m_settings;
     std::unique_ptr<Appearance> m_appearance;
@@ -230,7 +234,7 @@ void TestImportExport::during(const std::vector<Step> &steps, const std::functio
     // A timer of its own for each look: a step can open the window of the next one, and a timer never runs inside itself.
     const std::function<void()> look = [&] {
         QTimer::singleShot(1, &running, look);
-        QWidget *window = QApplication::activeModalWidget();
+        QWidget *window = CWindowBlocker::current();
         if (window == nullptr || !window->isVisible() || seen.contains(window))
             return;
         seen.append(window);
@@ -250,10 +254,11 @@ void TestImportExport::during(const std::vector<Step> &steps, const std::functio
 TestImportExport::Step TestImportExport::press(const QString &button)
 {
     return [this, button](QWidget *window) {
-        auto *box = qobject_cast<CMessageBox *>(window);
+        auto *box = qobject_cast<CDialogBox *>(window);
         QVERIFY(box != nullptr);
         m_messages << box->text();
-        for (QAbstractButton *each : box->buttons()) {
+        m_types << box->type();
+        for (QPushButton *each : buttonsOf(*box)) {
             if (each->text().remove('&') == button) {
                 each->click();
                 return;
@@ -591,13 +596,14 @@ void TestImportExport::theWindowExport()
                QTimer::singleShot(0, exporting->exportButton(), &QPushButton::click);
            },
             [this](QWidget *window) {
-                QCOMPARE(qobject_cast<CMessageBox *>(window)->defaultButton()->text().remove('&'), QString("Cancel"));
+                QVERIFY(qobject_cast<CDialogBox *>(window)->defaultButton() == CDialogBox::Cancel);
                 press("Cancel")(window);
             },
             press("Replace"), press("OK")},
            [this] { m_window->actionFor(Command::Export)->trigger(); });
     QCOMPARE(m_messages.value(0), "These files are there already. Replace them?\n\n" + today("shortcuts"));
     QCOMPARE(m_messages.last(), QString("Not exported, because their theme files are damaged: Broken one."));
+    QCOMPARE(m_types.last(), CDialogBox::Type::Information);
     QCOMPARE(read("out/Mine.json"), theme("123456"));
     QVERIFY(!QFile::exists(at("out/Other.json")));
     QVERIFY(read("out/" + today("shortcuts")).contains("Application"));
@@ -635,7 +641,9 @@ void TestImportExport::exportTakesTheThemesOfLightAndDarkMode()
            [this] { m_window->actionFor(Command::Export)->trigger(); });
     QFile shipped(text_themes::shippedFile(text_themes::darkDefault));
     QVERIFY(shipped.open(QIODevice::ReadOnly));
-    QCOMPARE(read("out2/Chrono Dark.json"), shipped.readAll());
+    // As it came, but for the version of the program that wrote it.
+    const auto withoutVersion = [](QByteArray text) { return QString::fromUtf8(text).remove(QRegularExpression(R"("version": "[\d.]+",)")); };
+    QCOMPARE(withoutVersion(read("out2/Chrono Dark.json")), withoutVersion(shipped.readAll()));
 }
 
 void TestImportExport::aFolderThatCantBeWritten()

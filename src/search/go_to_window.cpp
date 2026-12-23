@@ -22,7 +22,6 @@
 #include <ScintillaEditBase.h>
 #include <Scintilla.h>
 
-#include <QDialogButtonBox>
 #include <QFormLayout>
 #include <QHBoxLayout>
 #include <QLabel>
@@ -35,16 +34,17 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// go_to_window.cpp 1.0.139
+// go_to_window.cpp 1.2.156
 
 // --- Version history ----------------------------------------------------
+// v1.2.156: On the shared CDialogWindow
 // v1.0.139: Localization is called Regional Formats
 // v0.2.69: Initial release
 
 namespace chrono_text {
 
 GoToWindow::GoToWindow(ScintillaEditBase *area, const CRegionalFormats &regionalFormats, QWidget *parent)
-    : FixedDialog(parent)
+    : CDialogWindow(parent)
     , m_area(area)
     , m_regionalFormats(regionalFormats)
     , m_line(new QRadioButton(tr("&Line")))
@@ -54,7 +54,7 @@ GoToWindow::GoToWindow(ScintillaEditBase *area, const CRegionalFormats &regional
     , m_last(new QLabel)
 {
     setWindowTitle(tr("Go to..."));
-    setModal(true);
+    setBlocking(true);
     setAttribute(Qt::WA_DeleteOnClose);
     m_line->setObjectName(QStringLiteral("line"));
     m_offset->setObjectName(QStringLiteral("offset"));
@@ -72,17 +72,12 @@ GoToWindow::GoToWindow(ScintillaEditBase *area, const CRegionalFormats &regional
     places->addRow(tr("You are here:"), m_here);
     places->addRow(tr("You &want to go to:"), m_wanted);
     places->addRow(tr("You can't go further than:"), m_last);
-    auto *buttons = new QDialogButtonBox;
-    m_go = buttons->addButton(tr("&Go"), QDialogButtonBox::AcceptRole);
-    m_go->setDefault(true);
-    buttons->addButton(tr("Cancel"), QDialogButtonBox::RejectRole);
-    auto *rows = new QVBoxLayout(this);
+    auto *rows = new QVBoxLayout;
     rows->addLayout(kinds);
     rows->addLayout(places);
-    rows->addWidget(buttons);
+    setContents(rows, {tr("&Go"), tr("Cancel")});
+    m_go = pushButton(defaultButton());
 
-    connect(buttons, &QDialogButtonBox::accepted, this, &GoToWindow::accept);
-    connect(buttons, &QDialogButtonBox::rejected, this, &GoToWindow::reject);
     connect(m_line, &QRadioButton::toggled, this, &GoToWindow::showPlace);
     connect(m_wanted, &QLineEdit::textChanged, this, &GoToWindow::showPlace);
     showPlace();
@@ -122,7 +117,7 @@ void GoToWindow::accept()
         place = m_area->send(SCI_POSITIONBEFORE, static_cast<Scintilla::uptr_t>(behind));
     }
     text_search::select(m_area, {place, place});
-    FixedDialog::accept();
+    CDialogWindow::accept();
 }
 
 } // namespace chrono_text

@@ -15,8 +15,10 @@
 // You should have received a copy of the GNU Affero General Public License
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 
+#include "chrono/dialog/c_window_blocker.h"
 #include "application_setup.h"
-#include "chrono/message_box/c_message_box.h"
+#include "chrono/dialog/c_dialog_box.h"
+#include "dialog_boxes.h"
 #include "documents/document.h"
 #include "documents/document_tabs.h"
 #include "import_export/shortcuts_file.h"
@@ -31,8 +33,8 @@
 #include "chrono/sections_window/c_search_field.h"
 #include "chrono/sections_window/c_settings_window.h"
 #include "chrono/sections_window/c_window_look.h"
-#include "chrono/sections_window/pages/c_key_dialog.h"
-#include "chrono/sections_window/pages/c_reassign_question.h"
+#include "chrono/sections_window/pages/c_key_catcher.h"
+#include "chrono/sections_window/pages/c_reassign_words.h"
 #include "chrono/sections_window/pages/c_keyboard_shortcuts_section.h"
 #include "chrono/sections_window/pages/c_shortcuts_window.h"
 
@@ -65,9 +67,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_key_pairs.cpp 1.0.137
+// test_key_pairs.cpp 1.2.156
 
 // --- Version history ----------------------------------------------------
+// v1.2.156: The boxes are a CDialogBox
 // v1.0.137: The standard text area scaling is +1
 // v1.0.133: Uses the Chrono C++ library
 // v0.3.132: The smallest size of Keyboard Shortcuts is handed in
@@ -104,6 +107,46 @@ QPushButton *buttonOf(const QWidget &window, const QString &text)
     }
     return nullptr;
 }
+
+// The box that CKeyQuestion::newKey() shows.
+class KeyBox : public CDialogBox
+{
+public:
+    KeyBox(const QString &action, CKeyQuestion::Judge judge, QWidget *parent)
+        : CDialogBox("Press the new key", QString("Press a key for \"%1\"").arg(action), Type::Generic, {QString("OK"), QString("Cancel")}, parent)
+    {
+        setTextVisible(false);
+        for (const Button &each : buttons())
+            pushButton(each)->setFocusPolicy(Qt::NoFocus);
+        setDefaultButton(QString("OK"));
+        setEscapeButton(QString("Cancel"));
+        m_catcher = new CKeyCatcher(*this, QString("OK"), std::move(judge));
+    }
+    QKeySequence keys() const { return m_catcher->keys(); }
+
+private:
+    CKeyCatcher *m_catcher;
+};
+
+// The box that CKeyQuestion::reassign() shows.
+class ReassignBox : public CDialogBox
+{
+public:
+    ReassignBox(const QKeySequence &key, const QList<CKeyQuestion::Owner> &owners, const QString &action)
+        : ReassignBox(new CReassignWords(key, owners, action))
+    {
+    }
+
+private:
+    explicit ReassignBox(CReassignWords *words)
+        : CDialogBox("Title", words->text(), Type::Warning, {QString("OK"), QString("Cancel")}, nullptr)
+    {
+        setTextVisible(false);
+        setPart(words);
+        setDefaultButton(QString("Cancel"));
+        setEscapeButton(QString("Cancel"));
+    }
+};
 
 } // namespace
 
@@ -469,7 +512,7 @@ void TestKeyPairs::aKeyOfTheNumberPadHasOneName()
     // The settings keep Qt's way of writing.
     QCOMPARE(KeyboardCommands::keysText({key("Ctrl+Num++")}), QString("Ctrl+Num++"));
     // The window that asks for a key.
-    CKeyDialog asks(QStringLiteral("Zoom In"), [](const QKeySequence &) { return CKeyQuestion::Obstacle{}; }, nullptr);
+    KeyBox asks(QStringLiteral("Zoom In"), [](const QKeySequence &) { return CKeyQuestion::Obstacle{}; }, nullptr);
     asks.show();
     QTest::keyClick(&asks, Qt::Key_Plus, Qt::ControlModifier | Qt::KeypadModifier);
     QCOMPARE(asks.findChild<QLabel *>("keys")->text(), QString("Ctrl+Num+"));
@@ -532,7 +575,7 @@ void TestKeyPairs::theWindowsOfTheSettingsHavePairsToo()
 
 void TestKeyPairs::theWindowShowsTheKeysPressed()
 {
-    CKeyDialog window("New", [](const QKeySequence &) { return CKeyQuestion::Obstacle(); }, m_window.get());
+    KeyBox window("New", [](const QKeySequence &) { return CKeyQuestion::Obstacle(); }, m_window.get());
     window.show();
     const auto *shown = window.findChild<QLabel *>("keys");
     QPushButton *ok = buttonOf(window, "OK");
@@ -551,10 +594,10 @@ void TestKeyPairs::theWindowShowsTheKeysPressed()
     QCOMPARE(window.keys(), key("Space, Ctrl+K"));
     pressKeys(key("Esc"), &window);
     QVERIFY(!window.isVisible());
-    QCOMPARE(window.result(), static_cast<int>(QDialog::Rejected));
+    QVERIFY(window.clickedButton() != KeyBox::Button(QString("OK")));
     // Very long names: the window grows, and nothing is cut off.
     const QString name = QString("A very long name of a command").repeated(5);
-    CKeyDialog full("New", [&name](const QKeySequence &) { return CKeyQuestion::Obstacle{CKeyQuestion::Obstacle::Kind::StartsPairs, {name, name, name}}; },
+    KeyBox full("New", [&name](const QKeySequence &) { return CKeyQuestion::Obstacle{CKeyQuestion::Obstacle::Kind::StartsPairs, {name, name, name}}; },
                     m_window.get());
     full.show();
     pressKeys(key("Ctrl+K"), &full);
@@ -566,7 +609,7 @@ void TestKeyPairs::theWindowShowsTheKeysPressed()
 void TestKeyPairs::enterIsAKeyOnlyWhenNothingStandsThere()
 {
     using Kind = CKeyQuestion::Obstacle::Kind;
-    CKeyDialog window("New", [](const QKeySequence &pressed) { return CKeyQuestion::Obstacle{pressed.count() == 1 ? Kind::Reserved : Kind::None, {}}; },
+    KeyBox window("New", [](const QKeySequence &pressed) { return CKeyQuestion::Obstacle{pressed.count() == 1 ? Kind::Reserved : Kind::None, {}}; },
                       m_window.get());
     window.show();
     pressKeys(key("Return"), &window);
@@ -578,7 +621,7 @@ void TestKeyPairs::enterIsAKeyOnlyWhenNothingStandsThere()
     QCOMPARE(window.keys(), key("Return, Ctrl+Return"));
     pressKeys(key("Enter"), &window);
     QVERIFY(!window.isVisible());
-    QCOMPARE(window.result(), static_cast<int>(QDialog::Accepted));
+    QVERIFY(window.clickedButton() == KeyBox::Button(QString("OK")));
 }
 
 void TestKeyPairs::whatIsInTheWayIsSaidAtOnce()
@@ -613,10 +656,10 @@ void TestKeyPairs::aTakenPairIsAskedFor()
     QString question;
     for (const QString &answer : {QStringLiteral("Cancel"), QStringLiteral("OK")}) {
         QTimer::singleShot(0, this, [this, &question, answer] {
-            QWidget *asking = QApplication::activeModalWidget();
+            QWidget *asking = CWindowBlocker::current();
             pressKeys(key("Ctrl+K, A"), asking);
             QTimer::singleShot(0, this, [&question, answer] {
-                auto *box = qobject_cast<CReassignQuestion *>(QApplication::activeModalWidget());
+                auto *box = qobject_cast<CDialogBox *>(CWindowBlocker::current());
                 QVERIFY(box != nullptr);
                 question = box->text();
                 buttonOf(*box, answer)->click();
@@ -637,7 +680,7 @@ void TestKeyPairs::theFirstKeyOfTwoCanBeTakenAway()
     const auto ask = [&](const char *pressed, const QString &answer) {
         question.clear();
         QTimer::singleShot(0, this, [&question, answer] {
-            auto *box = qobject_cast<CReassignQuestion *>(QApplication::activeModalWidget());
+            auto *box = qobject_cast<CDialogBox *>(CWindowBlocker::current());
             QVERIFY(box != nullptr);
             question = box->text();
             buttonOf(*box, answer)->click();
@@ -675,20 +718,20 @@ void TestKeyPairs::theQuestionHasRoomForEveryName()
 {
     const QKeySequence one = key("Ctrl+M");
     const QString longName = QString("A name that needs a whole line ").repeated(2).trimmed();
-    const auto ask = [&](const QString &owner, const QString &action) { return CReassignQuestion(one, {{owner, one}}, action, "Title", nullptr).text(); };
+    const auto ask = [&](const QString &owner, const QString &action) { return ReassignBox(one, {{owner, one}}, action).text(); };
     const QString longLine = QString("\"%1\"").arg(longName);
     QCOMPARE(ask("A", "B"), QString("This key has already been assigned to \"A\"!\nAre you sure you want to re-assign it to \"B\"?"));
     QCOMPARE(ask(longName, "B"), QString("This key has already been assigned to\n%1!\nAre you sure you want to re-assign it to \"B\"?").arg(longLine));
     QCOMPARE(ask("A", longName), QString("This key has already been assigned to \"A\"!\nAre you sure you want to re-assign it to\n%1?").arg(longLine));
     QCOMPARE(ask(longName, longName), QString("This key has already been assigned to\n%1!\nAre you sure you want to re-assign it to\n%1?").arg(longLine));
     // A very long list scrolls, and a name of one long word doesn't make the window wider.
-    CReassignQuestion usual(one, {{"A", one}}, "B", "Title", nullptr);
+    ReassignBox usual(one, {{"A", one}}, "B");
     usual.show();
     QList<CKeyQuestion::Owner> many;
     for (int each = 0; each < 60; ++each)
         many.append({QString("x").repeated(150), key("Ctrl+M, 1")});
     many.append({"last", key("Ctrl+M, 2")});
-    CReassignQuestion full(one, many, QString("y").repeated(1000), "Title", nullptr);
+    ReassignBox full(one, many, QString("y").repeated(1000));
     full.show();
     QVERIFY(full.width() > usual.width() && full.width() < CWindowLook::scaledSize(660));
     QVERIFY2(full.height() < 500, qPrintable(QString::number(full.height())));
@@ -697,7 +740,7 @@ void TestKeyPairs::theQuestionHasRoomForEveryName()
     // Enter keeps everything as it is.
     QTest::keyClick(&full, Qt::Key_Return);
     QVERIFY(!full.isVisible());
-    QCOMPARE(full.result(), static_cast<int>(QDialog::Rejected));
+    QVERIFY(full.clickedButton() == KeyBox::Button(QString("Cancel")));
 }
 
 void TestKeyPairs::theQuestionIsAsWideAsItsText()
@@ -705,7 +748,7 @@ void TestKeyPairs::theQuestionIsAsWideAsItsText()
     const QKeySequence one = key("Ctrl+M");
     // The room at the right of the longest line: the margin, and the pixel that a text is rounded to.
     const int margin = CWindowLook::scaledSize(12) + 1;
-    const auto roomAtTheRight = [](const CReassignQuestion &question) {
+    const auto roomAtTheRight = [](const ReassignBox &question) {
         int right = 0;
         for (const char *name : {"has", "list", "question"}) {
             const auto *label = question.findChild<QLabel *>(name);
@@ -716,19 +759,19 @@ void TestKeyPairs::theQuestionIsAsWideAsItsText()
         }
         return question.width() - right;
     };
-    const auto show = [](CReassignQuestion &question) {
+    const auto show = [](ReassignBox &question) {
         question.show();
         return question.width();
     };
     const QString longName = QString("A name that needs a whole line ").repeated(2).trimmed();
-    CReassignQuestion usual(one, {{"Search > Mark...", one}}, "Temp", "Title", nullptr);
+    ReassignBox usual(one, {{"Search > Mark...", one}}, "Temp");
     const int width = show(usual);
     QCOMPARE(roomAtTheRight(usual), margin);
     QVERIFY(width < CWindowLook::scaledSize(480));
-    CReassignQuestion wide(one, {{longName, one}}, longName, "Title", nullptr);
+    ReassignBox wide(one, {{longName, one}}, longName);
     QVERIFY(show(wide) > width);
     QCOMPARE(roomAtTheRight(wide), margin);
-    CReassignQuestion list(one, {{"A", key("Ctrl+M, 1")}, {"B", key("Ctrl+M, 2")}}, "Temp", "Title", nullptr);
+    ReassignBox list(one, {{"A", key("Ctrl+M, 1")}, {"B", key("Ctrl+M, 2")}}, "Temp");
     show(list);
     QCOMPARE(roomAtTheRight(list), margin);
     QCOMPARE(list.findChild<QScrollArea *>()->verticalScrollBar()->maximum(), 0);
@@ -736,7 +779,7 @@ void TestKeyPairs::theQuestionIsAsWideAsItsText()
     QList<CKeyQuestion::Owner> many;
     for (int each = 1; each < 13; ++each)
         many.append({longName, QKeySequence(one[0], QKeySequence("Ctrl+F12")[0])});
-    CReassignQuestion scrolls(one, many, "Temp", "Title", nullptr);
+    ReassignBox scrolls(one, many, "Temp");
     show(scrolls);
     const auto *names = scrolls.findChild<QLabel *>("list");
     const auto *bar = scrolls.findChild<QScrollArea *>()->verticalScrollBar();
@@ -758,7 +801,7 @@ void TestKeyPairs::whatIsInTheWayStandsOut()
     // The window is open before the look changes.
     Appearance appearance(*m_settings, theme == Theme::Light ? Theme::Dark : Theme::Light);
     const auto back = qScopeGuard([&appearance] { appearance.setTheme(Theme::Light); });
-    CKeyDialog window("Temp", [this](const QKeySequence &pressed) {
+    KeyBox window("Temp", [this](const QKeySequence &pressed) {
         return CKeyboardShortcutsSection::obstacle(commands(), {saveCopy, {}, "Save a Copy As..."}, pressed, {});
     }, m_window.get());
     window.show();

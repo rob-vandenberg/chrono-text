@@ -17,7 +17,7 @@
 
 #include "import_export/keybindings_file.h"
 
-#include "chrono/message_box/c_message_box.h"
+#include "chrono/dialog/c_dialog_box.h"
 #include "import_export/imported_shortcuts.h"
 #include "import_export/keybinding_keys.h"
 #include "import_export/merged_keys.h"
@@ -37,9 +37,10 @@
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// keybindings_file.cpp 1.0.133
+// keybindings_file.cpp 1.2.156
 
 // --- Version history ----------------------------------------------------
+// v1.2.156: The shared CDialogBox
 // v1.0.133: Uses the Chrono C++ library
 // v0.2.105: Its keys win, or come in only when they are free; no text on the screen names the other editor
 // v0.2.104: Initial release
@@ -261,19 +262,15 @@ std::optional<Base> askBase(const KeyboardCommands &commands, ImportChoices choi
 {
     if (!choices.clears && ready_made_shortcuts::isInUse(commands))
         return Base::ReadyMade;
-    CMessageBox ask(CMessageBox::Question, text(QT_TRANSLATE_NOOP("Import", "Import Keyboard Shortcuts")),
-                    text(QT_TRANSLATE_NOOP("Import", "This file holds only the shortcuts that were changed. Load the default shortcuts of that program first?")),
-                    CMessageBox::Yes | CMessageBox::No | CMessageBox::Cancel, parent);
-    ask.setDefaultButton(CMessageBox::Yes);
-    ask.setEscapeButton(CMessageBox::Cancel);
-    switch (ask.exec()) {
-    case CMessageBox::Yes:
+    const CDialogBox::Button clicked =
+        CDialogBox::ask(text(QT_TRANSLATE_NOOP("Import", "Import Keyboard Shortcuts")),
+                        text(QT_TRANSLATE_NOOP("Import", "This file holds only the shortcuts that were changed. Load the default shortcuts of that program first?")),
+                        CDialogBox::Type::Confirmation, {CDialogBox::Yes, CDialogBox::No, CDialogBox::Cancel}, parent, CDialogBox::Yes);
+    if (clicked == CDialogBox::Yes)
         return Base::ReadyMade;
-    case CMessageBox::No:
+    if (clicked == CDialogBox::No)
         return Base::InUse;
-    default:
-        return std::nullopt;
-    }
+    return std::nullopt;
 }
 
 } // namespace keybindings_file

@@ -1,7 +1,8 @@
+#include "chrono/dialog/c_window_blocker.h"
 #include "main_window.h"
 
 #include "tabs/area_commands.h"
-#include "chrono/updates/c_update_dialog.h"
+#include "chrono/updates/c_update_steps.h"
 #include "documents/text_scaling.h"
 #include "tabs/instance_tabs.h"
 #include "tabs/tab_buttons.h"
@@ -105,9 +106,10 @@
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// main_window.cpp 1.1.153
+// main_window.cpp 1.2.156
 
 // --- Version history ----------------------------------------------------
+// v1.2.156: A dialog box for each step of an update; the About box keeps its place by itself; our own modal in place of Qt's
 // v1.1.153: Light or dark from the colour table of the library, which also gives the About box its frame colour
 // v1.0.139: Localization is called Regional Formats
 // v1.0.137: Restore Default Zoom goes back to the standard level, +1
@@ -369,7 +371,7 @@ MainWindow::MainWindow(QSettings *settings, const QString &backupFolder, QWidget
                                                           return m_keyboardCommands->action(command) == actionFor(Command::RedactSelection) && m_documentCommands->redactsWithDots();
                                                       },
                                                       .setShift = [this](std::optional<bool> hasShift) { m_documentCommands->setShift(hasShift); },
-                                                      .window = this}, m_actions);
+                                                      .window = this, .settings = m_settings}, m_actions);
     new chrono_text::MenuBarKeys(menuBar(), *m_keyboardCommands);
     tellWaiting(*m_keyboardCommands->pairs());
     connect(m_tabs, &chrono_text::DocumentTabs::currentChanged, m_keyboardCommands->pairs(), &CKeyPairs::end);
@@ -515,8 +517,13 @@ void MainWindow::changeEvent(QEvent *event)
         regionalFormats.takeSystem();
         setRegionalFormats(regionalFormats);
     }
-    if (event->type() == QEvent::ActivationChange && isActiveWindow())
-        QTimer::singleShot(0, m_files, &chrono_text::FileCommands::checkWatchedOnDisk);
+    // Not behind a dialog: the desktop can give a blocked window the keyboard for a moment. It is active again once the dialog closes.
+    if (event->type() == QEvent::ActivationChange && isActiveWindow()) {
+        QTimer::singleShot(0, m_files, [this] {
+            if (CWindowBlocker::current() == nullptr)
+                m_files->checkWatchedOnDisk();
+        });
+    }
     // Minimized into the system tray, once the desktop has done minimizing.
     if (event->type() == QEvent::WindowStateChange && isMinimized() && m_tray->minimizesToTray()) {
         QTimer::singleShot(0, m_tray, [this] {
@@ -631,7 +638,7 @@ bool MainWindow::eventFilter(QObject *watched, QEvent *event)
 bool MainWindow::exit()
 {
     m_isExiting = true;
-    const bool isClosed = close();
+    const bool isClosed = CWindowBlocker::close(this);  // also from the tray while a dialog is open
     m_isExiting = false;
     return isClosed;
 }
@@ -894,7 +901,7 @@ void MainWindow::run(Command command)
         return;
     case Command::FindCharactersInRange:
         if (m_characterRange == nullptr)
-            m_characterRange = new chrono_text::CharacterRangeWindow([this] { return textArea(); }, this);
+            m_characterRange = new chrono_text::CharacterRangeWindow([this] { return textArea(); }, m_settings, this);
         m_characterRange->show();
         m_characterRange->raise();
         m_characterRange->activateWindow();
@@ -1046,13 +1053,13 @@ CAboutBox *MainWindow::showAbout()
         program.licenseFile = licenseFilePath();
         program.repositoryUrl = QStringLiteral("https://github.com/rob-vandenberg/chrono-text");
         m_about = new CAboutBox(program, this);
-        if (m_updateDialog != nullptr)
-            m_updateDialog->serve(m_about);
+        if (m_updateSteps != nullptr)
+            m_updateSteps->serve(m_about);
         m_about->setAttribute(Qt::WA_DeleteOnClose);
         connect(m_about, &QObject::destroyed, this, [this] { m_about = nullptr; });
         chrono_text::whenScaled(m_about, [about = m_about] { about->rescale(); });
         if (m_settings != nullptr)
-            new chrono_text::WindowPlace(m_about, *m_settings, QStringLiteral("about/place"));
+            m_about->keepPlace(*m_settings, QStringLiteral("about/place"));
         m_about->show();
     }
     m_about->raise();

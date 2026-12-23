@@ -15,7 +15,9 @@
 // You should have received a copy of the GNU Affero General Public License
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 
-#include "chrono/message_box/c_message_box.h"
+#include "chrono/dialog/c_window_blocker.h"
+#include "chrono/dialog/c_dialog_box.h"
+#include "dialog_boxes.h"
 #include "documents/column_mode_tip.h"
 #include "documents/document.h"
 #include "documents/document_tabs.h"
@@ -35,9 +37,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_column_editing.cpp 1.0.133
+// test_column_editing.cpp 1.2.156
 
 // --- Version history ----------------------------------------------------
+// v1.2.156: The boxes are a CDialogBox
 // v1.0.133: Uses the Chrono C++ library
 // v0.0.25: Begin/End Select, in Column Mode, and the Column Mode Tip
 // v0.0.24: Initial release
@@ -385,7 +388,7 @@ void TestColumnEditing::columnModeShowsTheTip()
     QString title;
     QString message;
     QTimer::singleShot(0, this, [&] {
-        auto *box = qobject_cast<CMessageBox *>(QApplication::activeModalWidget());
+        auto *box = qobject_cast<CDialogBox *>(CWindowBlocker::current());
         QVERIFY(box != nullptr);
         title = box->windowTitle();
         message = box->text();

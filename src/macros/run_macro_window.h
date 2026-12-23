@@ -17,7 +17,7 @@
 
 #pragma once
 
-#include "chrono/look/fixed_dialog.h"
+#include "chrono/dialog/c_dialog_window.h"
 #include "chrono_library.h"
 #include "macro_runs.h"
 
@@ -28,10 +28,13 @@ class QLabel;
 class QPushButton;
 class QRadioButton;
 class QSpinBox;
+class QSettings;
+
 // --- Version ------------------------------------------------------------
-// run_macro_window.h 1.0.133
+// run_macro_window.h 1.2.156
 
 // --- Version history ----------------------------------------------------
+// v1.2.156: On the shared CDialogWindow
 // v1.0.133: Uses the Chrono C++ library
 // v0.2.107: Initial release
 
@@ -40,12 +43,12 @@ namespace chrono_text {
 class Macros;
 
 // Macro › Run a Macro Multiple Times...: which macro, and how often. It stays open.
-class RunMacroWindow : public FixedDialog
+class RunMacroWindow : public CDialogWindow
 {
     Q_OBJECT
 
 public:
-    RunMacroWindow(const Macros &macros, QWidget *parent);
+    RunMacroWindow(const Macros &macros, QSettings *settings, QWidget *parent);
 
     // Nothing can run while a macro is recorded.
     void setRecording(bool isRecording);
@@ -55,6 +58,7 @@ signals:
     void runAsked(const QString &id, const MacroRuns &runs);
 
 private:
+    void accept() override;
     void showMacros();
     void showUsable();
     void setTexts();
@@ -67,8 +71,7 @@ private:
     QSpinBox *m_times;
     QLabel *m_timesLabel;
     QRadioButton *m_untilEnd;
-    QPushButton *m_run = nullptr;
-    QPushButton *m_cancel = nullptr;
+    QPushButton *m_run;
 };
 
 } // namespace chrono_text

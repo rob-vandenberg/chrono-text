@@ -15,6 +15,7 @@
 // You should have received a copy of the GNU Affero General Public License
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 
+#include "chrono/dialog/c_window_blocker.h"
 #include "application_setup.h"
 #include "documents/document.h"
 #include "documents/document_tabs.h"
@@ -60,9 +61,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_settings_of_files.cpp 1.0.133
+// test_settings_of_files.cpp 1.2.156
 
 // --- Version history ----------------------------------------------------
+// v1.2.156: Our own modal in place of Qt's
 // v1.0.133: Uses the Chrono C++ library
 // v0.3.128: The pages under Files stand one further, after Multi-instance
 // v0.2.117: Localization stands between Search and Languages
@@ -759,7 +761,7 @@ void TestSettingsOfFiles::theMostRecentFilesWorksAtOnce()
     QCOMPARE(menu->entryTexts().size(), 5);
     // Cancel: the files are all still there.
     QTimer::singleShot(0, m_preferences->window(), [] {
-        QWidget *question = QApplication::activeModalWidget();
+        QWidget *question = CWindowBlocker::current();
         QVERIFY(question != nullptr);
         for (QPushButton *button : question->findChildren<QPushButton *>()) {
             if (button->text().remove('&') == "Discard")

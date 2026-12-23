@@ -16,8 +16,11 @@
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 #include "import_export/export_window.h"
+#include "chrono/dialog/c_window_blocker.h"
 
-#include "chrono/message_box/c_message_box.h"
+#include "chrono/dialog/c_dialog_box.h"
+#include "chrono/dialog/c_wrapped_label.h"
+#include "chrono/dialog/c_dialog_box.h"
 #include "import_export/part_tick.h"
 #include "chrono/look/scaled_sizes.h"
 #include "chrono_library.h"
@@ -25,7 +28,6 @@
 #include "chrono/sections_window/c_window_look.h"
 
 #include <QCheckBox>
-#include <QDialogButtonBox>
 #include <QDir>
 #include <QFileDialog>
 #include <QFileInfo>
@@ -39,9 +41,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// export_window.cpp 1.0.133
+// export_window.cpp 1.2.156
 
 // --- Version history ----------------------------------------------------
+// v1.2.156: On the shared CDialogWindow
 // v1.0.133: Uses the Chrono C++ library
 // v0.2.97: Initial release
 
@@ -50,25 +53,30 @@ namespace chrono_text {
 namespace {
 
 constexpr int windowWidth = 460;
-constexpr int listHeight = 110;  // of the names of the files; more get a scroll bar
+constexpr int listHeight = 110;  // of the names of the files at least; more get a scroll bar
 constexpr int betweenParts = 8;
 constexpr int mostNames = 15;    // in the question about files that are there already
 
 } // namespace
 
 ExportWindow::ExportWindow(const Texts &texts, std::vector<ExportPart> parts, const QString &folder, QWidget *parent)
-    : FixedDialog(parent)
+    : CDialogWindow(parent)
     , m_parts(std::move(parts))
     , m_chooseFolder([](QWidget *owner, const QString &from) {
-        return QFileDialog::getExistingDirectory(owner, tr("Folder"), from, QFileDialog::ShowDirsOnly | QFileDialog::DontUseNativeDialog);
+        QFileDialog dialog(owner, tr("Folder"), from);
+        dialog.setOption(QFileDialog::DontUseNativeDialog);
+        dialog.setOption(QFileDialog::ShowDirsOnly);
+        dialog.setFileMode(QFileDialog::Directory);
+        return CWindowBlocker::ask(&dialog) == QDialog::Accepted ? dialog.selectedFiles().value(0) : QString();
     })
     , m_folder(new QLineEdit(QDir::toNativeSeparators(folder)))
     , m_browse(new QPushButton(tr("Browse...")))
     , m_files(new QLabel)
 {
     setWindowTitle(texts.title);
-    auto *column = new QVBoxLayout(this);
-    column->addWidget(new QLabel(texts.sentence));
+    setBlocking(true);
+    auto *column = new QVBoxLayout;
+    column->addWidget(new CWrappedLabel(texts.sentence));
     addScaledSpacing(column, betweenParts);
     for (const ExportPart &part : m_parts) {
         auto *tick = new PartTick(part.name, part.note);
@@ -94,20 +102,17 @@ ExportWindow::ExportWindow(const Texts &texts, std::vector<ExportPart> parts, co
     auto *list = new QScrollArea;
     list->setWidgetResizable(true);
     list->setWidget(m_files);
-    setScaledFixedSize(list, QSize(windowWidth, listHeight));
-    column->addWidget(list);
+    setScaledMinimumHeight(list, listHeight);
+    column->addWidget(list, 1);
 
-    auto *buttons = new QDialogButtonBox;
-    m_export = buttons->addButton(tr("Export"), QDialogButtonBox::AcceptRole);
+    setContents(column, {tr("Export"), tr("Cancel")});
+    setFirstSize(QSize(windowWidth, 0));
+    m_export = pushButton(defaultButton());
+    m_cancel = pushButton(escapeButton());
     m_export->setIcon(CWindowLook::icon(QStringLiteral("ok")));
-    m_export->setDefault(true);
-    m_cancel = buttons->addButton(tr("Cancel"), QDialogButtonBox::RejectRole);
     m_cancel->setIcon(CWindowLook::icon(QStringLiteral("cancel")));
-    column->addWidget(buttons);
     m_browse->setAutoDefault(false);
 
-    connect(buttons, &QDialogButtonBox::accepted, this, &ExportWindow::writeFiles);
-    connect(buttons, &QDialogButtonBox::rejected, this, &ExportWindow::reject);
     connect(m_folder, &QLineEdit::textChanged, this, &ExportWindow::showFiles);
     connect(m_browse, &QPushButton::clicked, this, [this] {
         if (const QString chosenFolder = m_chooseFolder(this, ExportWindow::folder()); !chosenFolder.isEmpty())
@@ -161,17 +166,14 @@ bool ExportWindow::mayReplace(const std::vector<const ExportedFile *> &files)
     QStringList shown = there.mid(0, mostNames);
     if (there.size() > mostNames)
         shown.append(tr("and %1 more").arg(there.size() - mostNames));
-    CMessageBox ask(CMessageBox::Question, windowTitle(), tr("These files are there already. Replace them?\n\n%1").arg(shown.join(QLatin1Char('\n'))), CMessageBox::NoButton, this);
+    const Button replace(tr("Replace"));
+    CDialogBox ask(windowTitle(), tr("These files are there already. Replace them?\n\n%1").arg(shown.join(QLatin1Char('\n'))), CDialogBox::Type::Confirmation, {{replace}, {Cancel}}, this);
     ask.setTextFormat(Qt::PlainText);
-    QPushButton *replace = ask.addButton(tr("Replace"), CMessageBox::ResetRole);
-    QPushButton *cancel = ask.addButton(CMessageBox::Cancel);
-    ask.setDefaultButton(cancel);
-    ask.setEscapeButton(cancel);
-    ask.exec();
-    return ask.clickedButton() == replace;
+    ask.setDefaultButton(Cancel);
+    return ask.ask() == replace;
 }
 
-void ExportWindow::writeFiles()
+void ExportWindow::accept()
 {
     const std::vector<const ExportedFile *> files = chosen();
     if (!mayReplace(files))
@@ -183,12 +185,12 @@ void ExportWindow::writeFiles()
             failed.append(QStringLiteral("%1: %2").arg(path, reason));
     }
     if (failed.isEmpty()) {
-        accept();
+        CDialogWindow::accept();
         return;
     }
-    CMessageBox message(CMessageBox::Critical, windowTitle(), tr("These files can't be written.\n\n%1").arg(failed.mid(0, mostNames).join(QLatin1Char('\n'))), CMessageBox::Ok, this);
+    CDialogBox message(windowTitle(), tr("These files can't be written.\n\n%1").arg(failed.mid(0, mostNames).join(QLatin1Char('\n'))), CDialogBox::Type::Critical, Ok, this);
     message.setTextFormat(Qt::PlainText);
-    message.exec();
+    message.ask();
 }
 
 } // namespace chrono_text

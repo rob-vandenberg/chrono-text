@@ -70,9 +70,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// theme_editor_fixture.h 1.2.155
+// theme_editor_fixture.h 1.2.156
 
 // --- Version history ----------------------------------------------------
+// v1.2.156: A theme file is compared without the version of the program that wrote it
 // v1.2.155: A color whose box is off is ticked before another one is chosen
 // v1.0.133: Uses the Chrono C++ library
 // v0.2.103: Initial release (before this version in test_theme_editor.cpp)
@@ -92,6 +93,8 @@ protected:
     QString folder() const { return m_folder->filePath("chrono-text/"); }
     QByteArray read(const QString &file) const;
     void write(const QString &file, const QByteArray &bytes) const;
+    // A theme file, but for the version of the program that wrote it.
+    static QString withoutVersion(const QByteArray &theme);
     ScintillaEditBase *area() const { return m_window->documentTabs()->current()->textArea(); }
     int styled(int message, int style) const { return static_cast<int>(area()->send(message, static_cast<Scintilla::uptr_t>(style))); }
     void open();

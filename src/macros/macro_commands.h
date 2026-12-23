@@ -31,12 +31,14 @@
 
 class QAction;
 class QMenu;
+class QSettings;
 class QWidget;
 
 // --- Version ------------------------------------------------------------
-// macro_commands.h 0.2.107
+// macro_commands.h 1.2.156
 
 // --- Version history ----------------------------------------------------
+// v1.2.156: Run a Macro Multiple Times keeps its place
 // v0.2.107: Run a Macro Multiple Times, and searches
 // v0.2.106: Initial release
 
@@ -68,6 +70,7 @@ public:
         std::function<bool(const QString &command)> hasShift;
         std::function<void(std::optional<bool> hasShift)> setShift;
         QWidget *window;
+        QSettings *settings;  // null: nothing is kept
     };
     MacroCommands(Parts parts, const std::map<Command, QAction *> &actions);
 

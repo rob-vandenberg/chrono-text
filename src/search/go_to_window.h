@@ -17,7 +17,7 @@
 
 #pragma once
 
-#include "chrono/look/fixed_dialog.h"
+#include "chrono/dialog/c_dialog_window.h"
 #include "chrono_library.h"
 #include "chrono/regional_formats/c_regional_formats.h"
 
@@ -28,9 +28,10 @@ class QRadioButton;
 class ScintillaEditBase;
 
 // --- Version ------------------------------------------------------------
-// go_to_window.h 1.0.139
+// go_to_window.h 1.2.156
 
 // --- Version history ----------------------------------------------------
+// v1.2.156: On the shared CDialogWindow
 // v1.0.139: Localization is called Regional Formats
 // v1.0.133: Uses the Chrono C++ library
 // v0.2.69: Initial release
@@ -38,7 +39,7 @@ class ScintillaEditBase;
 namespace chrono_text {
 
 // Search › Go to...: asks for a line or a position, counted as in the status bar, and puts the caret there.
-class GoToWindow : public FixedDialog
+class GoToWindow : public CDialogWindow
 {
     Q_OBJECT
 

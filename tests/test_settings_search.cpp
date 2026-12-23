@@ -44,9 +44,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_settings_search.cpp 1.0.139
+// test_settings_search.cpp 1.2.156
 
 // --- Version history ----------------------------------------------------
+// v1.2.156: It waits until the width of the list has settled
 // v1.0.139: Localization is called Regional Formats
 // v1.0.133: Uses the Chrono C++ library
 // v0.3.128: Multi-instance after Tabs; the moved groups are found on their new pages
@@ -218,11 +219,15 @@ void TestSettingsSearch::theFieldStandsAboveTheListAndIsAsWide()
         QCOMPARE(field->x(), list->x());
         QTRY_COMPARE(list->y() - field->geometry().bottom() - 1, chrono_text::scaledSize(12));
         QCOMPARE(field->y(), chrono_text::scaledSize(12));
-        // The list measures its names once it has the new font and its new height.
-        int width = 0;
-        while (width != list->width()) {
-            width = list->width();
-            QTest::qWait(50);
+        // The list measures its names once it has the new font and its new height, and the buttons below it themselves: several rounds of
+        // events. It is done when ten rounds in a row changed nothing.
+        int width = list->width();
+        for (int same = 0; same < 10; ++same) {
+            QTest::qWait(20);
+            if (list->width() != width) {
+                width = list->width();
+                same = -1;
+            }
         }
         type("Theme");  // the longest name is hidden now
         QCOMPARE(list->width(), width);

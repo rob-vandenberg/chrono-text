@@ -15,6 +15,8 @@
 // You should have received a copy of the GNU Affero General Public License
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 
+#include "chrono/dialog/c_dialog_box.h"
+#include "chrono/dialog/c_window_blocker.h"
 #include "application_setup.h"
 #include "documents/document.h"
 #include "documents/document_tabs.h"
@@ -32,7 +34,6 @@
 #include <QComboBox>
 #include <QLineEdit>
 #include <QListView>
-#include <QMessageBox>
 #include <QPushButton>
 #include <QSettings>
 #include <QStandardPaths>
@@ -44,9 +45,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_save_dialog.cpp 1.0.133
+// test_save_dialog.cpp 1.2.156
 
 // --- Version history ----------------------------------------------------
+// v1.2.156: Our own modal in place of Qt's
 // v1.0.133: Uses the Chrono C++ library
 // v0.2.74: The last type is Zig, since that language was added
 // v0.1.57: Initial release
@@ -158,13 +160,13 @@ void TestSaveDialog::saveAs(const std::function<void(SaveDialog &)> &use, bool r
     QTimer answer;
     bool isUsed = false;
     connect(&answer, &QTimer::timeout, this, [&] {
-        if (auto *question = qobject_cast<QMessageBox *>(QApplication::activeModalWidget()); question != nullptr) {
+        if (auto *question = qobject_cast<CDialogBox *>(CWindowBlocker::current()); question != nullptr) {
             m_questions += question->text();
-            question->button(replaces ? QMessageBox::Yes : QMessageBox::No)->click();
+            question->pushButton(replaces ? CDialogBox::Yes : CDialogBox::No)->click();
         }
     });
     connect(&look, &QTimer::timeout, this, [&] {
-        auto *dialog = qobject_cast<SaveDialog *>(QApplication::activeModalWidget());
+        auto *dialog = qobject_cast<SaveDialog *>(CWindowBlocker::current());
         if (dialog == nullptr)
             return;
         if (isUsed) {
@@ -437,7 +439,7 @@ void TestSaveDialog::openStartsWithAllTypes()
     m_window->setLanguageSettings(languages);
     bool isSeen = false;
     QTimer::singleShot(50, this, [&] {
-        auto *dialog = qobject_cast<QFileDialog *>(QApplication::activeModalWidget());
+        auto *dialog = qobject_cast<QFileDialog *>(CWindowBlocker::current());
         QVERIFY(dialog != nullptr);
         QCOMPARE(types(*dialog)->currentText(), QString("All types (*)"));
         QVERIFY(types(*dialog)->findText("Ruby file (*.rb;*.rbw)") > 0);

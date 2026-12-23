@@ -16,8 +16,8 @@
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 #include "search/find_window.h"
+#include "chrono/dialog/c_window_blocker.h"
 
-#include "chrono/look/fixed_dialog.h"
 #include "chrono_library.h"
 #include "language_switch.h"
 #include "search/history_field.h"
@@ -43,9 +43,10 @@
 #include <QToolTip>
 
 // --- Version ------------------------------------------------------------
-// find_window.cpp 1.0.133
+// find_window.cpp 1.2.156
 
 // --- Version history ----------------------------------------------------
+// v1.2.156: On the shared CDialogWindow
 // v1.0.133: Uses the Chrono C++ library
 // v0.2.94: Mark
 // v0.2.74: Replace in Files
@@ -76,7 +77,7 @@ constexpr int filtersRow = 2;
 constexpr int folderRow = 3;
 
 // A place for it on both tabs, so that nothing moves from one to the other.
-void keepPlace(QWidget *widget)
+void keepItsRoom(QWidget *widget)
 {
     QSizePolicy policy = widget->sizePolicy();
     policy.setRetainSizeWhenHidden(true);
@@ -86,7 +87,7 @@ void keepPlace(QWidget *widget)
 } // namespace
 
 FindWindow::FindWindow(const SearchOptions &options, const WindowTransparency &transparency, QWidget *parent)
-    : QDialog(parent)
+    : CDialogWindow(parent)
     , m_tabs(new QTabBar)
     , m_text(new HistoryField)
     , m_replaceLabel(new QLabel)
@@ -119,8 +120,8 @@ FindWindow::FindWindow(const SearchOptions &options, const WindowTransparency &t
     , m_result(new ResultLine)
     , m_scale(programScale())
 {
+    // Its height is fixed, so it has nothing to maximize.
     setWindowFlags(Qt::Dialog | Qt::CustomizeWindowHint | Qt::WindowTitleHint | Qt::WindowCloseButtonHint);
-    setModal(false);
     m_text->setObjectName(QStringLiteral("findWhat"));
     m_replacement->setObjectName(QStringLiteral("replaceWith"));
     m_filters->setObjectName(QStringLiteral("filters"));
@@ -245,7 +246,7 @@ void FindWindow::addFileFields(QGridLayout *grid)
     grid->addWidget(folderLabel, folderRow, 0);
     grid->addWidget(m_folder, folderRow, fieldColumn);
     grid->addWidget(buttons, folderRow, swapColumn);
-    keepPlace(buttons);  // so that the fields are as wide on every tab
+    keepItsRoom(buttons);  // so that the fields are as wide on every tab
     m_ofFiles += {filtersLabel, m_filters, hint, folderLabel, m_folder, buttons};
 }
 
@@ -255,7 +256,7 @@ void FindWindow::chooseFolder()
     dialog.setOption(QFileDialog::DontUseNativeDialog);
     dialog.setFileMode(QFileDialog::Directory);
     dialog.setOption(QFileDialog::ShowDirsOnly);
-    if (dialog.exec() == QDialog::Accepted && !dialog.selectedFiles().isEmpty())
+    if (CWindowBlocker::ask(&dialog) == QDialog::Accepted && !dialog.selectedFiles().isEmpty())
         setFolder(dialog.selectedFiles().constFirst());
 }
 
@@ -390,7 +391,7 @@ void FindWindow::addButtons(QGridLayout *grid)
     connect(inAll, &QPushButton::clicked, this, [this] { emit findAllAsked(true); });
     for (const QList<QWidget *> &each : {m_ofFind, m_ofReplace}) {
         for (QWidget *widget : each)
-            keepPlace(widget);
+            keepItsRoom(widget);
     }
 }
 
@@ -401,7 +402,7 @@ void FindWindow::addFileButtons(QGridLayout *grid)
     for (QPushButton *button : {m_findInFiles, m_replaceInFiles}) {
         button->setSizePolicy(QSizePolicy::Minimum, QSizePolicy::Fixed);
         grid->addWidget(button, row++, buttonColumn, Qt::AlignTop);
-        keepPlace(button);
+        keepItsRoom(button);
         m_ofFiles += button;
     }
     showTranslated(m_findInFiles, [this] {
@@ -410,7 +411,7 @@ void FindWindow::addFileButtons(QGridLayout *grid)
     });
     connect(m_findInFiles, &QPushButton::clicked, this, &FindWindow::findInFilesAsked);
     connect(m_replaceInFiles, &QPushButton::clicked, this, &FindWindow::replaceInFilesAsked);
-    keepPlace(m_findNext);
+    keepItsRoom(m_findNext);
 }
 
 void FindWindow::addMarkButtons(QGridLayout *grid)
@@ -420,7 +421,7 @@ void FindWindow::addMarkButtons(QGridLayout *grid)
         showTranslated(button, [button, text] { button->setText(tr(text)); });
         button->setSizePolicy(QSizePolicy::Minimum, QSizePolicy::Fixed);
         grid->addWidget(button, row++, buttonColumn, Qt::AlignTop);
-        keepPlace(button);
+        keepItsRoom(button);
         m_ofMark += button;
         return button;
     };
@@ -691,7 +692,7 @@ void FindWindow::takeWidth()
 
 bool FindWindow::event(QEvent *event)
 {
-    const bool isTaken = QDialog::event(event);
+    const bool isTaken = CDialogWindow::event(event);
     if (event->type() == QEvent::LayoutRequest || event->type() == QEvent::Show)
         setFixedHeight(sizeHint().height());
     if (event->type() == QEvent::Show)
@@ -701,7 +702,7 @@ bool FindWindow::event(QEvent *event)
 
 void FindWindow::changeEvent(QEvent *event)
 {
-    QDialog::changeEvent(event);
+    CDialogWindow::changeEvent(event);
     if (event->type() == QEvent::ActivationChange)
         showOpacity();
     if (event->type() == QEvent::PaletteChange || event->type() == QEvent::ApplicationPaletteChange)
@@ -715,12 +716,12 @@ void FindWindow::keyPressEvent(QKeyEvent *event)
         emit findAsked(!options().searchesBackward());
         return;
     }
-    QDialog::keyPressEvent(event);
+    CDialogWindow::keyPressEvent(event);
 }
 
 void FindWindow::done(int result)
 {
-    QDialog::done(result);
+    CDialogWindow::done(result);
     emit closed();
 }
 

@@ -15,8 +15,10 @@
 // You should have received a copy of the GNU Affero General Public License
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 
+#include "chrono/dialog/c_window_blocker.h"
 #include "application_setup.h"
-#include "chrono/message_box/c_message_box.h"
+#include "chrono/dialog/c_dialog_box.h"
+#include "dialog_boxes.h"
 #include "custom_texts/custom_texts.h"
 #include "documents/file_commands.h"
 #include "keyboard_commands.h"
@@ -52,9 +54,10 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// test_shortcuts_window.cpp 1.0.133
+// test_shortcuts_window.cpp 1.2.156
 
 // --- Version history ----------------------------------------------------
+// v1.2.156: The boxes are a CDialogBox
 // v1.0.133: Uses the Chrono C++ library; the size it keeps is above its smallest, 760 x 600
 // v0.2.117: Localization stands between Search and Languages
 // v0.2.98: Preferences has no currency any more
@@ -204,10 +207,10 @@ QStringList TestShortcutsWindow::rows(const CSettingsWindow *window)
 void TestShortcutsWindow::answer(const QString &button, QStringList &seen)
 {
     QTimer::singleShot(0, this, [&seen, button] {
-        auto *box = qobject_cast<CMessageBox *>(QApplication::activeModalWidget());
+        auto *box = qobject_cast<CDialogBox *>(CWindowBlocker::current());
         QVERIFY(box != nullptr);
-        seen << box->text() + box->informativeText();
-        for (QAbstractButton *each : box->buttons()) {
+        seen << box->text();
+        for (QPushButton *each : buttonsOf(*box)) {
             if (each->text().remove('&') == button) {
                 each->click();
                 return;

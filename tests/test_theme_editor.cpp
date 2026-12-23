@@ -15,6 +15,7 @@
 // You should have received a copy of the GNU Affero General Public License
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 
+#include "chrono/dialog/c_window_blocker.h"
 #include "theme_editor_fixture.h"
 
 #include "documents/layered_theme.h"
@@ -29,9 +30,10 @@
 #include <QSpinBox>
 
 // --- Version ------------------------------------------------------------
-// test_theme_editor.cpp 1.2.155
+// test_theme_editor.cpp 1.2.156
 
 // --- Version history ----------------------------------------------------
+// v1.2.156: A theme file is compared without the version of the program
 // v1.2.155: The themes with layers: only the changes are in the file, what is off comes from the layer above, and the file for other programs
 // v1.1.153: The parameter box has the colours of a tooltip where the theme gives none
 // v1.0.149: Font family and Font size have tick boxes; a ticked color starts from its grey color
@@ -547,7 +549,7 @@ void TestThemeEditor::theColorWindow()
     window()->showLanguage({});
     choose(keywords);
     QTimer::singleShot(0, this, [] {
-        auto *dialog = qobject_cast<QColorDialog *>(QApplication::activeModalWidget());
+        auto *dialog = qobject_cast<QColorDialog *>(CWindowBlocker::current());
         QVERIFY(dialog != nullptr);
         QCOMPARE(dialog->windowTitle(), QString("Text color"));
         QCOMPARE(dialog->currentColor(), QColor(Qt::blue));
@@ -616,7 +618,7 @@ void TestThemeEditor::theFontAndSizeHaveTickBoxesThatChangeNothingOnScreen()
     page()->ownSizeBox()->click();
     QCOMPARE(styled(SCI_STYLEGETSIZE, cppWord), styled(SCI_STYLEGETSIZE, STYLE_DEFAULT));
     window()->applyButton()->click();
-    QCOMPARE(read(folder() + "themes/Mine.json"), original);
+    QCOMPARE(withoutVersion(read(folder() + "themes/Mine.json")), withoutVersion(original));
 }
 
 void TestThemeEditor::aFontThatIsMissing()

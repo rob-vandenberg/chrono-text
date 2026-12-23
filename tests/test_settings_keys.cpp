@@ -15,8 +15,10 @@
 // You should have received a copy of the GNU Affero General Public License
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 
+#include "chrono/dialog/c_window_blocker.h"
 #include "application_setup.h"
-#include "chrono/message_box/c_message_box.h"
+#include "chrono/dialog/c_dialog_box.h"
+#include "dialog_boxes.h"
 #include "keyboard_commands.h"
 #include "main_window.h"
 #include "preferences.h"
@@ -26,7 +28,6 @@
 #include "chrono/sections_window/c_search_field.h"
 #include "chrono/sections_window/c_settings_window.h"
 #include "chrono/sections_window/pages/c_general_section.h"
-#include "chrono/sections_window/pages/c_reassign_question.h"
 #include "chrono/sections_window/pages/c_keyboard_shortcuts_section.h"
 #include "chrono/sections_window/pages/c_shortcuts_window.h"
 
@@ -52,9 +53,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_settings_keys.cpp 1.0.139
+// test_settings_keys.cpp 1.2.156
 
 // --- Version history ----------------------------------------------------
+// v1.2.156: The boxes are a CDialogBox
 // v1.0.139: Localization is called Regional Formats
 // v1.0.133: Uses the Chrono C++ library
 // v0.3.131: The smallest size is handed in
@@ -108,19 +110,10 @@ QKeySequence key(const char *text)
 void answerNextBox(QObject *context, const QString &button, QString &seen)
 {
     QTimer::singleShot(0, context, [&seen, button] {
-        if (auto *question = qobject_cast<CReassignQuestion *>(QApplication::activeModalWidget()); question != nullptr) {
-            seen = question->text();
-            for (QPushButton *each : question->findChildren<QPushButton *>()) {
-                if (each->text() == button)
-                    each->click();
-            }
-            QVERIFY(!question->isVisible());
-            return;
-        }
-        auto *box = qobject_cast<CMessageBox *>(QApplication::activeModalWidget());
+        auto *box = qobject_cast<CDialogBox *>(CWindowBlocker::current());
         QVERIFY(box != nullptr);
-        seen = box->informativeText().isEmpty() ? box->text() : box->informativeText();
-        for (QAbstractButton *each : box->buttons()) {
+        seen = box->text();
+        for (QPushButton *each : buttonsOf(*box)) {
             if (each->text().remove('&') == button) {
                 each->click();
                 return;
@@ -380,7 +373,7 @@ void TestSettingsKeys::restoreDefaultsWorksOnAllPages()
     QString text;
     for (const char *answer : {"Cancel", "Restore Defaults"}) {
         QTimer::singleShot(0, this, [&, answer] {
-            QWidget *box = QApplication::activeModalWidget();
+            QWidget *box = CWindowBlocker::current();
             title = box->windowTitle();
             text.clear();
             for (const QLabel *label : box->findChildren<QLabel *>())
@@ -613,10 +606,10 @@ void TestSettingsKeys::searchSettingsWorksFromEverywhere()
     m_window->cancelButton()->setFocus();
     QString seen;
     QTimer::singleShot(0, this, [] {
-        QWidget *box = QApplication::activeModalWidget();
+        QWidget *box = CWindowBlocker::current();
         QTest::keyClick(box, Qt::Key_F3);
     });
-    QTimer::singleShot(1, this, [] { QApplication::activeModalWidget()->close(); });
+    QTimer::singleShot(1, this, [] { CWindowBlocker::current()->close(); });
     m_window->restoreDefaultsButton()->click();
     QVERIFY(field() != m_window->searchField());
 }

@@ -17,27 +17,28 @@
 
 #include "import_export/import_window.h"
 
+#include "chrono/dialog/c_wrapped_label.h"
+#include "chrono/look/program_scale.h"
 #include "documents/text_theme.h"
+#include "import_export/fitting_list.h"
 #include "import_export/part_tick.h"
 #include "chrono/look/scaled_sizes.h"
 #include "chrono_library.h"
 #include "chrono/sections_window/c_window_look.h"
 
 #include <QCheckBox>
-#include <QDialogButtonBox>
 #include <QFileInfo>
 #include <QLabel>
 #include <QPushButton>
-#include <QScrollArea>
-#include <QScrollBar>
 #include <QVBoxLayout>
 
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// import_window.cpp 1.0.133
+// import_window.cpp 1.2.156
 
 // --- Version history ----------------------------------------------------
+// v1.2.156: On the shared CDialogWindow; only the list of the parts scrolls
 // v1.0.133: Uses the Chrono C++ library
 // v0.2.97: Initial release
 
@@ -47,7 +48,10 @@ namespace {
 
 constexpr int windowWidth = 460;
 constexpr int mostHeight = 360;  // of the list; a longer one gets a scroll bar
+constexpr int leastWidth = 240;
 constexpr int betweenParts = 8;
+constexpr int mostProblems = 4;  // files named that can't be imported
+constexpr int growing = 1000;  // the list takes the room of a higher window first, as far as it needs it
 
 QString nameOf(const ImportedPart &part)
 {
@@ -97,13 +101,12 @@ bool isSame(const ImportedPart &a, const ImportedPart &b)
 } // namespace
 
 ImportWindow::ImportWindow(std::vector<ImportedFile> files, QWidget *parent)
-    : FixedDialog(parent)
+    : CDialogWindow(parent)
     , m_files(std::move(files))
 {
     setWindowTitle(tr("Import"));
-    auto *content = new QWidget;
-    auto *list = new QVBoxLayout(content);
-    list->setContentsMargins(0, 0, 0, 0);
+    setBlocking(true);
+    auto *column = new QVBoxLayout;
     QStringList problems;
     for (const ImportedFile &file : m_files) {
         for (const ImportedPart &part : file.parts)
@@ -111,42 +114,38 @@ ImportWindow::ImportWindow(std::vector<ImportedFile> files, QWidget *parent)
         if (const QString problem = problemOf(file); !problem.isEmpty())
             problems.append(QStringLiteral("%1: %2").arg(QFileInfo(file.path).fileName(), problem));
     }
-    if (!m_parts.empty())
-        list->addWidget(new QLabel(tr("Choose what you want to import.")));
-    for (const ImportedPart *part : m_parts) {
-        auto *tick = new PartTick(nameOf(*part), noteOf(*part));
-        m_ticks.push_back(tick);
-        list->addWidget(tick);
+    if (!m_parts.empty()) {
+        column->addWidget(new CWrappedLabel(tr("Choose what you want to import.")));
+        auto *content = new QWidget;
+        auto *list = new QVBoxLayout(content);
+        list->setContentsMargins(0, 0, 0, 0);
+        for (const ImportedPart *part : m_parts) {
+            auto *tick = new PartTick(nameOf(*part), noteOf(*part));
+            m_ticks.push_back(tick);
+            list->addWidget(tick);
+        }
+        // Only the parts scroll, and only when there are many; what is said above and below them is always whole.
+        auto *area = new FittingList(content, leastWidth, mostHeight);
+        column->addWidget(area, growing);
     }
     if (!problems.isEmpty()) {
-        m_problems = new QLabel(tr("Can't be imported:") + QLatin1Char('\n') + problems.join(QLatin1Char('\n')));
+        // A whole folder can be chosen, and the window has to fit on the screen.
+        if (const qsizetype more = problems.size() - mostProblems; more > 0)
+            problems = problems.mid(0, mostProblems) << tr("and %1 more").arg(more);
+        m_problems = new CWrappedLabel(tr("Can't be imported:") + QLatin1Char('\n') + problems.join(QLatin1Char('\n')));
         m_problems->setTextFormat(Qt::PlainText);
-        m_problems->setWordWrap(true);
         if (!m_parts.empty())
-            addScaledSpacing(list, betweenParts);
-        list->addWidget(m_problems);
+            addScaledSpacing(column, betweenParts);
+        column->addWidget(m_problems);
     }
-    list->addStretch();
+    column->addStretch(1);
 
-    auto *area = new QScrollArea;
-    area->setFrameShape(QFrame::NoFrame);
-    area->setWidgetResizable(true);
-    area->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
-    area->setWidget(content);
-    const int width = CWindowLook::scaledSize(windowWidth);
-    const int needed = content->heightForWidth(width - area->verticalScrollBar()->sizeHint().width());
-    area->setFixedSize(width, std::min(needed, CWindowLook::scaledSize(mostHeight)));
-    auto *column = new QVBoxLayout(this);
-    column->addWidget(area);
-
-    auto *buttons = new QDialogButtonBox;
-    m_import = buttons->addButton(tr("Import"), QDialogButtonBox::AcceptRole);
+    setContents(column, {tr("Import"), tr("Cancel")});
+    setFirstSize(QSize(windowWidth, 0));
+    m_import = pushButton(defaultButton());
+    m_cancel = pushButton(escapeButton());
     m_import->setIcon(CWindowLook::icon(QStringLiteral("ok")));
-    m_import->setDefault(true);
-    m_cancel = buttons->addButton(tr("Cancel"), QDialogButtonBox::RejectRole);
     m_cancel->setIcon(CWindowLook::icon(QStringLiteral("cancel")));
-    addScaledSpacing(column, betweenParts);
-    column->addWidget(buttons);
 
     tickNewest();
     for (std::size_t part = 0; part < m_ticks.size(); ++part) {
@@ -157,16 +156,17 @@ ImportWindow::ImportWindow(std::vector<ImportedFile> files, QWidget *parent)
         });
     }
     showImport();
-    connect(buttons, &QDialogButtonBox::rejected, this, &ImportWindow::reject);
-    connect(buttons, &QDialogButtonBox::accepted, this, [this] {
-        std::vector<const ImportedPart *> chosen;
-        for (std::size_t part = 0; part < m_parts.size(); ++part) {
-            if (m_ticks[part]->box()->isChecked())
-                chosen.push_back(m_parts[part]);
-        }
-        if (!m_importer || m_importer(chosen))
-            accept();
-    });
+}
+
+void ImportWindow::accept()
+{
+    std::vector<const ImportedPart *> chosen;
+    for (std::size_t part = 0; part < m_parts.size(); ++part) {
+        if (m_ticks[part]->box()->isChecked())
+            chosen.push_back(m_parts[part]);
+    }
+    if (!m_importer || m_importer(chosen))
+        CDialogWindow::accept();
 }
 
 void ImportWindow::tickNewest()

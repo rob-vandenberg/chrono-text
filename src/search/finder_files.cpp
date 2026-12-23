@@ -17,6 +17,7 @@
 
 #include "search/finder.h"
 
+#include "chrono/dialog/c_window_blocker.h"
 #include "documents/document.h"
 #include "documents/document_tabs.h"
 #include "search/search_progress_window.h"
@@ -29,9 +30,10 @@
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// finder_files.cpp 1.0.139
+// finder_files.cpp 1.2.156
 
 // --- Version history ----------------------------------------------------
+// v1.2.156: Our own modal in place of Qt's
 // v1.0.139: Localization is called Regional Formats
 // v0.2.107: Searches in files of a macro are recorded and played
 // v0.2.92: Keeps the old version of a file
@@ -170,7 +172,7 @@ void Finder::showFoundInFiles(const FindInFiles::Summary &summary)
     m_isRunStopped = summary.isStopped;
     const bool staysOpen = isOpen() && (summary.hits == 0 || summary.tookTooLong || m_findSettings.staysOpenAfterFindAll);
     if (!staysOpen && isOpen())
-        m_window->close();
+        CWindowBlocker::close(m_window);  // also while a dialog is open
     m_panel->open(isWaitedFor);
     if (staysOpen && isWaitedFor)
         m_window->activateWindow();

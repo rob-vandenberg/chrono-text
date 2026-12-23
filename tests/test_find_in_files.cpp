@@ -34,6 +34,8 @@
 #include "search_results/results_panel.h"
 #include "settings/appearance.h"
 #include "settings_pages/search_page.h"
+#include "chrono/dialog/c_dialog_box.h"
+#include "chrono/dialog/c_window_blocker.h"
 #include "chrono/sections_window/c_settings_window.h"
 
 #include <ScintillaEditBase.h>
@@ -59,9 +61,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_find_in_files.cpp 1.0.133
+// test_find_in_files.cpp 1.2.156
 
 // --- Version history ----------------------------------------------------
+// v1.2.156: Find closes while a dialog is open
 // v1.0.133: Uses the Chrono C++ library
 // v0.2.74: Replace in Files
 // v0.2.73: Initial release
@@ -98,6 +101,7 @@ private slots:
     void theFolderOfTheFileHasAButton();
     void aLongSearchShowsItsPlace();
     void cancelKeepsWhatWasFound();
+    void itClosesWhileADialogIsOpen();
     void cancelDuringAnExpressionIsNotTooLong();
     void anExpressionThatTakesTooLongIsTold();
     void whoWorksOnKeepsTheKeyboard();
@@ -538,6 +542,19 @@ void TestFindInFiles::cancelKeepsWhatWasFound()
     QTRY_VERIFY(!list()->isEmpty());
     QVERIFY(rows().first().startsWith("Search \"needle\" (1 hit in 1 file of ") && rows().first().endsWith("[Normal] (stopped)"));
     QVERIFY(!window()->isVisible());
+}
+
+void TestFindInFiles::itClosesWhileADialogIsOpen()
+{
+    write("a.txt", "needle\n");
+    setUp("needle");
+    CDialogBox box("A question", "Yes?", CDialogBox::Type::Confirmation, {CDialogBox::Ok, CDialogBox::Cancel}, m_window.get());
+    button("Find All")->click();
+    box.open();
+    QVERIFY(CWindowBlocker::isBlocked(window()));
+    QTRY_VERIFY(!list()->isEmpty());
+    QVERIFY(!window()->isVisible());
+    QVERIFY(box.isVisible());
 }
 
 void TestFindInFiles::cancelDuringAnExpressionIsNotTooLong()

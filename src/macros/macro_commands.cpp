@@ -33,9 +33,10 @@
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// macro_commands.cpp 0.2.109
+// macro_commands.cpp 1.2.156
 
 // --- Version history ----------------------------------------------------
+// v1.2.156: Run a Macro Multiple Times keeps its place
 // v0.2.109: The status bar says that a macro runs; a recording can be saved again, and changed in Edit Macros
 // v0.2.108: Edit Macros is gray without a saved macro and while recording
 // v0.2.107: Run a Macro Multiple Times, and searches
@@ -124,7 +125,7 @@ void MacroCommands::save()
 void MacroCommands::openRuns()
 {
     if (m_runs == nullptr) {
-        m_runs = new RunMacroWindow(*m_macros, m_parts.window);
+        m_runs = new RunMacroWindow(*m_macros, m_parts.settings, m_parts.window);
         m_runs->setRecording(m_recorder->isRecording());
         connect(m_runs, &RunMacroWindow::runAsked, this, &MacroCommands::runMany);
     }

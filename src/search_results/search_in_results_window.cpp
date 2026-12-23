@@ -18,45 +18,42 @@
 #include "search_results/search_in_results_window.h"
 
 #include <QCheckBox>
-#include <QDialogButtonBox>
 #include <QFormLayout>
 #include <QLineEdit>
 #include <QPushButton>
 #include <QVBoxLayout>
 
 // --- Version ------------------------------------------------------------
-// search_in_results_window.cpp 0.2.72
+// search_in_results_window.cpp 1.2.156
 
 // --- Version history ----------------------------------------------------
+// v1.2.156: On the shared CDialogWindow
 // v0.2.72: Initial release
 
 namespace chrono_text {
 
 SearchInResultsWindow::SearchInResultsWindow(QWidget *parent)
-    : FixedDialog(parent)
+    : CDialogWindow(parent)
     , m_text(new QLineEdit)
     , m_wholeWord(new QCheckBox(tr("Match whole w&ord only")))
     , m_matchCase(new QCheckBox(tr("Match &case")))
 {
     setWindowTitle(tr("Find in these search results"));
-    setModal(true);
+    setBlocking(true);
     setAttribute(Qt::WA_DeleteOnClose);
     m_text->setObjectName(QStringLiteral("findWhat"));
     auto *fields = new QFormLayout;
     fields->addRow(tr("Fi&nd what:"), m_text);
-    auto *buttons = new QDialogButtonBox;
-    m_find = buttons->addButton(tr("Find &All"), QDialogButtonBox::AcceptRole);
-    m_find->setDefault(true);
-    m_find->setEnabled(false);
-    buttons->addButton(tr("Cancel"), QDialogButtonBox::RejectRole);
-    auto *rows = new QVBoxLayout(this);
+    auto *rows = new QVBoxLayout;
     rows->addLayout(fields);
     rows->addWidget(m_wholeWord);
     rows->addWidget(m_matchCase);
-    rows->addWidget(buttons);
+    setContents(rows, {tr("Find &All"), tr("Cancel")});
+    constexpr int width = 420;
+    setFirstSize(QSize(width, 0));
+    m_find = pushButton(defaultButton());
+    m_find->setEnabled(false);
     connect(m_text, &QLineEdit::textChanged, this, [this](const QString &text) { m_find->setEnabled(!text.isEmpty()); });
-    connect(buttons, &QDialogButtonBox::accepted, this, &SearchInResultsWindow::accept);
-    connect(buttons, &QDialogButtonBox::rejected, this, &SearchInResultsWindow::reject);
     m_text->setFocus();
 }
 
@@ -69,7 +66,7 @@ void SearchInResultsWindow::accept()
     options.isWholeWord = m_wholeWord->isChecked();
     options.matchesCase = m_matchCase->isChecked();
     emit asked(options);
-    FixedDialog::accept();
+    CDialogWindow::accept();
 }
 
 } // namespace chrono_text

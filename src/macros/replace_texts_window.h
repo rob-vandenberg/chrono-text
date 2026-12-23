@@ -17,7 +17,7 @@
 
 #pragma once
 
-#include "chrono/look/fixed_dialog.h"
+#include "chrono/dialog/c_dialog_window.h"
 #include "chrono_library.h"
 #include "search/search_step.h"
 
@@ -25,9 +25,10 @@ class QLineEdit;
 class QPushButton;
 
 // --- Version ------------------------------------------------------------
-// replace_texts_window.h 1.0.133
+// replace_texts_window.h 1.2.156
 
 // --- Version history ----------------------------------------------------
+// v1.2.156: On the shared CDialogWindow
 // v1.0.133: Uses the Chrono C++ library
 // v0.2.109: Initial release
 
@@ -36,7 +37,7 @@ namespace chrono_text {
 class ResultLine;
 
 // The two texts of a step that replaces. Nothing else of the step changes.
-class ReplaceTextsWindow : public FixedDialog
+class ReplaceTextsWindow : public CDialogWindow
 {
     Q_OBJECT
 

@@ -16,6 +16,7 @@
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 #include "settings_pages/color_choice.h"
+#include "chrono/dialog/c_window_blocker.h"
 
 #include "chrono/look/scaled_sizes.h"
 #include "chrono_library.h"
@@ -26,9 +27,10 @@
 #include <QSignalBlocker>
 
 // --- Version ------------------------------------------------------------
-// color_choice.cpp 1.0.149
+// color_choice.cpp 1.2.156
 
 // --- Version history ----------------------------------------------------
+// v1.2.156: Our own modal in place of Qt's
 // v1.0.149: Switched on, a color starts from the color it showed grey
 // v1.0.133: Uses the Chrono C++ library
 // v0.2.101: A color that is off shows what is there without it; the button has a circle
@@ -92,7 +94,7 @@ void ColorChoice::choose()
     QColorDialog dialog(m_color.value_or(QColor(Qt::black)), window());
     dialog.setOption(QColorDialog::DontUseNativeDialog);
     dialog.setWindowTitle(m_name);
-    if (dialog.exec() != QDialog::Accepted || dialog.currentColor().rgb() == m_color.value_or(QColor()).rgb())
+    if (CWindowBlocker::ask(&dialog) != QDialog::Accepted || dialog.currentColor().rgb() == m_color.value_or(QColor()).rgb())
         return;
     m_color = QColor(dialog.currentColor().rgb());
     showColor();

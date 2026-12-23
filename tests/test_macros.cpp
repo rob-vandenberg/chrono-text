@@ -15,6 +15,7 @@
 // You should have received a copy of the GNU Affero General Public License
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 
+#include "chrono/dialog/c_window_blocker.h"
 #include "application_setup.h"
 #include "custom_texts/custom_texts.h"
 #include "documents/document.h"
@@ -51,9 +52,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_macros.cpp 0.2.119
+// test_macros.cpp 1.2.156
 
 // --- Version history ----------------------------------------------------
+// v1.2.156: Our own modal in place of Qt's
 // v0.2.119: Tests for the keys Ctrl+M, 1 to Ctrl+M, 9 and the key pair of Mark
 // v0.2.110: One key per macro
 // v0.2.109: A recording can be saved again
@@ -156,12 +158,12 @@ void TestMacros::fill(const char *text) const
 void TestMacros::save(const QString &name, const QKeySequence &key)
 {
     QTimer::singleShot(0, this, [name, key] {
-        auto *window = qobject_cast<SaveMacroWindow *>(QApplication::activeModalWidget());
+        auto *window = qobject_cast<SaveMacroWindow *>(CWindowBlocker::current());
         QVERIFY(window != nullptr);
         window->findChild<QLineEdit *>("name")->setText(name);
         if (!key.isEmpty()) {
             QTimer::singleShot(0, window, [key] {
-                QWidget *asks = QApplication::activeModalWidget();
+                QWidget *asks = CWindowBlocker::current();
                 QTest::keyClick(asks, key[0].key(), key[0].keyboardModifiers());
                 for (QPushButton *button : asks->findChildren<QPushButton *>()) {
                     if (button->text().remove('&') == "OK")
@@ -501,7 +503,7 @@ void TestMacros::aNameIsThereOnce()
     };
     const auto give = [rows](const QKeySequence &key) {
         QTimer::singleShot(0, rows, [key] {
-            QWidget *asks = QApplication::activeModalWidget();
+            QWidget *asks = CWindowBlocker::current();
             QTest::keyClick(asks, key[0].key(), key[0].keyboardModifiers());
             for (QPushButton *button : asks->findChildren<QPushButton *>()) {
                 if (button->text().remove('&') == "OK")

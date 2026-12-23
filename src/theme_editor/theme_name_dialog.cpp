@@ -17,6 +17,7 @@
 
 #include "theme_editor/theme_name_dialog.h"
 
+#include "chrono/dialog/c_wrapped_label.h"
 #include "documents/theme_folder.h"
 #include "chrono/look/scaled_sizes.h"
 #include "chrono_library.h"
@@ -24,7 +25,6 @@
 #include "settings_pages/wrapping_choice.h"
 
 #include <QButtonGroup>
-#include <QDialogButtonBox>
 #include <QLabel>
 #include <QLineEdit>
 #include <QPushButton>
@@ -32,9 +32,10 @@
 #include <QVBoxLayout>
 
 // --- Version ------------------------------------------------------------
-// theme_name_dialog.cpp 1.2.155
+// theme_name_dialog.cpp 1.2.156
 
 // --- Version history ----------------------------------------------------
+// v1.2.156: On the shared CDialogWindow
 // v1.2.155: A new theme with every box off, or a copy, for dark or light mode
 // v1.0.133: Uses the Chrono C++ library
 // v0.1.64: A sentence below the name
@@ -45,39 +46,34 @@ namespace chrono_text {
 
 namespace {
 
-constexpr int fieldWidth = 320;
+constexpr int firstWidth = 420;
 constexpr int aboveFor = 8;
 
 } // namespace
 
 ThemeNameDialog::ThemeNameDialog(const QString &title, const QString &button, const QString &proposed, QWidget *parent, const QString &renamed)
-    : FixedDialog(parent)
+    : CDialogWindow(parent)
     , m_renamed(renamed)
     , m_label(new QLabel(tr("Name of the theme:")))
     , m_field(new QLineEdit(proposed))
-    , m_problem(new QLabel)
+    , m_problem(new CWrappedLabel)
     , m_start(new QVBoxLayout)
 {
     setWindowTitle(title);
+    setBlocking(true);
     m_label->setBuddy(m_field);
-    setScaledFixedWidth(m_field, fieldWidth);
-    setScaledFixedWidth(m_problem, fieldWidth);
-    m_problem->setWordWrap(true);
     m_problem->setMinimumHeight(m_problem->fontMetrics().height());  // the window keeps its size when the sentence comes
-    auto *buttons = new QDialogButtonBox;
-    m_ok = buttons->addButton(button, QDialogButtonBox::AcceptRole);
-    m_ok->setIcon(CWindowLook::icon(QStringLiteral("ok")));
-    m_ok->setDefault(true);
-    m_cancel = buttons->addButton(tr("Cancel"), QDialogButtonBox::RejectRole);
-    m_cancel->setIcon(CWindowLook::icon(QStringLiteral("cancel")));
-    auto *column = new QVBoxLayout(this);
+    auto *column = new QVBoxLayout;
     column->addWidget(m_label);
     column->addWidget(m_field);
     column->addWidget(m_problem);
     column->addLayout(m_start);
-    column->addWidget(buttons);
-    connect(buttons, &QDialogButtonBox::accepted, this, &ThemeNameDialog::accept);
-    connect(buttons, &QDialogButtonBox::rejected, this, &ThemeNameDialog::reject);
+    setContents(column, {button, tr("Cancel")});
+    setFirstSize(QSize(firstWidth, 0));
+    m_ok = pushButton(defaultButton());
+    m_cancel = pushButton(escapeButton());
+    m_ok->setIcon(CWindowLook::icon(QStringLiteral("ok")));
+    m_cancel->setIcon(CWindowLook::icon(QStringLiteral("cancel")));
     connect(m_field, &QLineEdit::textEdited, m_problem, &QLabel::clear);
     m_field->selectAll();
     m_field->setFocus();
@@ -89,7 +85,6 @@ void ThemeNameDialog::askForStart(const QString &copied, bool isDark)
     const auto choice = [this](const QString &words, QButtonGroup *group) {
         auto *button = new WrappingChoice<QRadioButton>;  // the name of a theme can be long
         button->setText(words);
-        setScaledFixedWidth(button, fieldWidth);
         group->addButton(button);
         m_start->addWidget(button);
         return button;
@@ -141,7 +136,7 @@ QString ThemeNameDialog::name() const
 void ThemeNameDialog::accept()
 {
     if (theme_folder::problemOf(name(), m_renamed) == theme_folder::NameProblem::None) {
-        FixedDialog::accept();
+        CDialogWindow::accept();
         return;
     }
     showProblem();

@@ -16,8 +16,9 @@
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 #include "preferences.h"
+#include "chrono/dialog/c_window_blocker.h"
 
-#include "chrono/message_box/c_message_box.h"
+#include "chrono/dialog/c_dialog_box.h"
 #include "chrono/updates/c_updater.h"
 #include "documents/all_styles.h"
 #include "documents/column_editor.h"
@@ -65,9 +66,10 @@
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// preferences.cpp 1.0.139
+// preferences.cpp 1.2.156
 
 // --- Version history ----------------------------------------------------
+// v1.2.156: The shared CDialogBox
 // v1.0.139: Localization is called Regional Formats
 // v1.0.135: Check for updates in General: the updater, and how often in Export and Import
 // v1.0.133: Uses the Chrono C++ library
@@ -202,7 +204,7 @@ void Preferences::openThemeEditor()
 
 bool Preferences::closeThemeEditor()
 {
-    return m_themeEditor == nullptr || m_themeEditor->close();
+    return m_themeEditor == nullptr || CWindowBlocker::close(m_themeEditor);
 }
 
 bool Preferences::settleAll()
@@ -221,13 +223,8 @@ bool Preferences::settleImported(const std::vector<const CSettingsPart *> &parts
     };
     if (!isWaiting())
         return true;
-    CMessageBox ask(CMessageBox::Question, tr("Imported settings"), question, CMessageBox::NoButton, m_window);
-    QPushButton *save = ask.addButton(tr("Save"), CMessageBox::AcceptRole);
-    QPushButton *cancel = ask.addButton(CMessageBox::Cancel);
-    ask.setDefaultButton(cancel);
-    ask.setEscapeButton(cancel);
-    ask.exec();
-    if (ask.clickedButton() != save)
+    const CDialogBox::Button save(tr("Save"));
+    if (CDialogBox::ask(tr("Imported settings"), question, CDialogBox::Type::Confirmation, {save, CDialogBox::Cancel}, m_window, CDialogBox::Cancel) != save)
         return false;
     m_window->apply();
     return !isWaiting();
@@ -242,10 +239,11 @@ std::vector<const CSettingsPart *> Preferences::addParts(CSettingsWindow &window
 {
     // The themes come first: the choice of a theme needs them.
     auto *themes = new ThemesPart(*m_mainWindow.textStyler(), [this](const QStringList &files) {
-        CMessageBox message(CMessageBox::Critical, tr("Import Settings"),
-                            tr("These theme files can't be written. The themes are still shown, but not saved.\n\n%1").arg(files.join(QLatin1Char('\n'))), CMessageBox::Ok, m_window);
+        CDialogBox message(tr("Import Settings"),
+                           tr("These theme files can't be written. The themes are still shown, but not saved.\n\n%1").arg(files.join(QLatin1Char('\n'))),
+                           CDialogBox::Type::Critical, CDialogBox::Ok, m_window);
         message.setTextFormat(Qt::PlainText);
-        message.exec();
+        message.ask();
     });
     auto *allStyles = new KeptPart<AllStyles>(m_settings, {.kept = all_styles::kept, .keep = all_styles::keep,
         .show = [styler = m_mainWindow.textStyler()](const AllStyles &styles) { styler->setAllStyles(styles); }, .shown = {}});
@@ -321,7 +319,7 @@ void Preferences::openShortcuts()
 {
     if (m_shortcuts == nullptr) {
         // Both change the keys of the macros. It asks about its own changes first.
-        if (m_macros != nullptr && !m_macros->close())
+        if (m_macros != nullptr && !CWindowBlocker::close(m_macros))
             return;
         KeyboardCommands &commands = m_mainWindow.keyboardCommands();
         m_shortcuts = makeShortcuts();
@@ -335,7 +333,7 @@ void Preferences::openShortcuts()
 void Preferences::openMacros()
 {
     // Both change the keys of the macros. It asks about its own changes first.
-    if (m_shortcuts != nullptr && !m_shortcuts->close())
+    if (m_shortcuts != nullptr && !CWindowBlocker::close(m_shortcuts))
         return;
     if (m_macros == nullptr) {
         KeyboardCommands &commands = m_mainWindow.keyboardCommands();
@@ -517,7 +515,7 @@ QString Preferences::factoryResetText() const
 
 void Preferences::factoryReset()
 {
-    if (m_shortcuts != nullptr && m_shortcuts->hasChanges() && !m_shortcuts->close())
+    if (m_shortcuts != nullptr && m_shortcuts->hasChanges() && !CWindowBlocker::close(m_shortcuts))
         return;
     if (m_macros != nullptr && !m_macros->settleChanges())
         return;
@@ -527,7 +525,7 @@ void Preferences::factoryReset()
     // The main window closes first, and keeps its tabs and unsaved changes as at every Exit. When it stays open
     // (they could not be kept), nothing is reset.
     m_resetting = true;
-    const bool closed = m_mainWindow.close();
+    const bool closed = CWindowBlocker::close(&m_mainWindow);
     m_resetting = false;
     if (!closed)
         return;
@@ -556,7 +554,7 @@ bool Preferences::eventFilter(QObject *watched, QEvent *event)
     if (watched == &m_mainWindow && event->type() == QEvent::Close && !m_resetting) {
         for (QWidget *window : {static_cast<QWidget *>(m_window.data()), static_cast<QWidget *>(m_shortcuts.data()), static_cast<QWidget *>(m_themeEditor.data()),
                                 static_cast<QWidget *>(m_macros.data())}) {
-            if (window != nullptr && !window->close()) {
+            if (window != nullptr && !CWindowBlocker::close(window)) {
                 event->ignore();
                 return true;
             }

@@ -25,9 +25,10 @@
 class QWidget;
 
 // --- Version ------------------------------------------------------------
-// questions.h 0.2.93
+// questions.h 1.2.156
 
 // --- Version history ----------------------------------------------------
+// v1.2.156: The shared CDialogBox
 // v0.2.93: Which settings to keep
 // v0.2.74: Replace in Files
 // v0.2.70: Bookmarks and changed lines
@@ -53,7 +54,7 @@ struct Question {
 // last answer offered. The tests put their own in its place, which answers without a window.
 using Asker = std::function<Answer(QWidget *parent, const Question &question)>;
 
-// The Asker of the program: the shared CMessageBox.
+// The Asker of the program: the shared CDialogBox.
 Answer askWithMessageBox(QWidget *parent, const Question &question);
 
 } // namespace chrono_text

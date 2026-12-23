@@ -16,6 +16,7 @@
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 #include "printing/print_commands.h"
+#include "chrono/dialog/c_window_blocker.h"
 
 #include "documents/document.h"
 #include "documents/document_tabs.h"
@@ -25,6 +26,7 @@
 #include <ScintillaEditBase.h>
 #include <Scintilla.h>
 
+#include <QCoreApplication>
 #include <QDir>
 #include <QFile>
 #include <QFileInfo>
@@ -46,9 +48,10 @@
 #include <unistd.h>
 
 // --- Version ------------------------------------------------------------
-// print_commands.cpp 1.0.139
+// print_commands.cpp 1.2.156
 
 // --- Version history ----------------------------------------------------
+// v1.2.156: Our own modal in place of Qt's
 // v1.0.139: Localization is called Regional Formats
 // v0.2.91: Initial release
 
@@ -67,7 +70,7 @@ bool askPrinter(QWidget *parent, QPrinter &printer, bool hasSelection)
         QString base = name.completeBaseName().isEmpty() ? name.fileName() : name.completeBaseName();
         file->setText(file->text() + base.replace(QLatin1Char('/'), QLatin1Char('_')) + QStringLiteral(".pdf"));
     }
-    return dialog.exec() == QDialog::Accepted;
+    return CWindowBlocker::ask(&dialog) == QDialog::Accepted;
 }
 
 std::unique_ptr<QPrinter> usualPrinter()
@@ -230,7 +233,6 @@ void PrintCommands::print(QPrinter &printer, std::vector<TextPrinter::Range> ran
 
     QProgressDialog progress(tr("Printing \"%1\"...").arg(name), tr("Cancel"), 0, TextPrinter::all, m_parts.window);
     progress.setWindowTitle(tr("Print"));
-    progress.setWindowModality(Qt::ApplicationModal);
     constexpr int delay = 500;  // milliseconds
     progress.setMinimumDuration(delay);
     progress.setAutoClose(false);
@@ -243,6 +245,11 @@ void PrintCommands::print(QPrinter &printer, std::vector<TextPrinter::Range> ran
                       .pages = pages},
                      [&progress](int done) {
                          progress.setValue(done);
+                         // It shows itself after a while, and blocks from then on. Only a window that is modal for Qt handles its own clicks.
+                         if (progress.isVisible()) {
+                             CWindowBlocker::begin(&progress);
+                             QCoreApplication::processEvents();
+                         }
                          return !progress.wasCanceled();
                      });
     m_isPrinting = true;

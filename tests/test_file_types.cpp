@@ -15,6 +15,7 @@
 // You should have received a copy of the GNU Affero General Public License
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 
+#include "chrono/dialog/c_window_blocker.h"
 #include "application_setup.h"
 #include "documents/file_commands.h"
 #include "documents/questions.h"
@@ -46,9 +47,10 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// test_file_types.cpp 1.0.133
+// test_file_types.cpp 1.2.156
 
 // --- Version history ----------------------------------------------------
+// v1.2.156: Our own modal in place of Qt's
 // v1.0.133: Uses the Chrono C++ library
 // v0.2.93: Initial release
 
@@ -229,7 +231,7 @@ void TestFileTypes::cancelChangesNothing()
     start();
     tick("python", Qt::Checked);
     QTimer::singleShot(0, this, [] {
-        for (QPushButton *button : QApplication::activeModalWidget()->findChildren<QPushButton *>()) {
+        for (QPushButton *button : CWindowBlocker::current()->findChildren<QPushButton *>()) {
             if (button->text() == "Discard")
                 button->click();
         }

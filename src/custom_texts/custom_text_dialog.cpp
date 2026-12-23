@@ -19,13 +19,11 @@
 
 #include "custom_texts/custom_texts.h"
 #include "custom_texts/text_words.h"
-#include "chrono/look/fixed_dialog.h"
 #include "chrono_library.h"
 #include "language_switch.h"
 #include "chrono/look/scaled_sizes.h"
 
 #include <QCursor>
-#include <QDialogButtonBox>
 #include <QFocusEvent>
 #include <QGridLayout>
 #include <QKeyEvent>
@@ -35,9 +33,10 @@
 #include <QVBoxLayout>
 
 // --- Version ------------------------------------------------------------
-// custom_text_dialog.cpp 1.0.139
+// custom_text_dialog.cpp 1.2.156
 
 // --- Version history ----------------------------------------------------
+// v1.2.156: On the shared CDialogWindow
 // v1.0.139: Localization is called Regional Formats
 // v1.0.133: Uses the Chrono C++ library
 // v0.2.106: The rows with the keys are a part of their own
@@ -47,7 +46,6 @@ namespace chrono_text {
 
 namespace {
 
-constexpr int edge = 12;
 constexpr int betweenRows = 8;
 constexpr int buttonSide = 24;
 constexpr QSize fieldSize(440, 130);
@@ -94,11 +92,12 @@ void WordLinks::focusInEvent(QFocusEvent *event)
 }
 
 CustomTextDialog::CustomTextDialog(CShortcutProgram &program, const QString &id, const QString &text, const CRegionalFormats &regionalFormats, QWidget *parent)
-    : QDialog(parent)
+    : CDialogWindow(parent)
     , m_regionalFormats(regionalFormats)
     , m_field(new TextField)
     , m_keyRows(new KeyRows(program, id, [this] { return m_field->document()->isEmpty() ? windowTitle() : CustomTexts::name(this->text()); }))
 {
+    setBlocking(true);
     m_field->setObjectName(QStringLiteral("text"));
     QFont font;
     font.setFamilies({QStringLiteral("Noto Sans Mono")});
@@ -106,7 +105,6 @@ CustomTextDialog::CustomTextDialog(CShortcutProgram &program, const QString &id,
     m_field->setFont(font);
     m_field->setPlainText(text);
     m_field->moveCursor(QTextCursor::End);
-    setScaledMinimumWidth(m_field, fieldSize.width());
     setScaledMinimumHeight(m_field, fieldSize.height());
 
     auto *grid = new QGridLayout;
@@ -128,23 +126,18 @@ CustomTextDialog::CustomTextDialog(CShortcutProgram &program, const QString &id,
     grid->setColumnStretch(1, 1);
     connect(m_keyRows, &KeyRows::shown, this, &CustomTextDialog::orderForTab);
 
-    auto *buttons = new QDialogButtonBox;
-    m_ok = buttons->addButton(QString(), QDialogButtonBox::AcceptRole);
-    m_cancel = buttons->addButton(QString(), QDialogButtonBox::RejectRole);
-    m_ok->setDefault(true);
-    m_ok->setObjectName(QStringLiteral("ok"));
-    connect(buttons, &QDialogButtonBox::accepted, this, &QDialog::accept);
-    connect(buttons, &QDialogButtonBox::rejected, this, &QDialog::reject);
-    connect(m_field, &QPlainTextEdit::textChanged, this, [this] { m_ok->setEnabled(!m_field->document()->isEmpty()); });
-    m_ok->setEnabled(!m_field->document()->isEmpty());
-
-    auto *layout = new QVBoxLayout(this);
+    auto *layout = new QVBoxLayout;
     layout->addWidget(m_field, 1);
     layout->addLayout(grid);
-    layout->addWidget(buttons);
-    setScaledMargins(layout, QMargins(edge, edge, edge, edge));
     setScaledSpacing(layout, betweenRows);
     setScaledSpacing(grid, betweenRows);
+    setContents(layout, {QStringLiteral("ok"), QStringLiteral("cancel")});  // their texts follow the language
+    setFirstSize(QSize(fieldSize.width(), 0));
+    m_ok = pushButton(defaultButton());
+    m_cancel = pushButton(escapeButton());
+    m_ok->setObjectName(QStringLiteral("ok"));
+    connect(m_field, &QPlainTextEdit::textChanged, this, [this] { m_ok->setEnabled(!m_field->document()->isEmpty()); });
+    m_ok->setEnabled(!m_field->document()->isEmpty());
     showTranslated(this, [this, variablesName, positionsName, keysName] {
         setWindowTitle(tr("Custom text"));
         variablesName->setText(tr("&Variables:"));
@@ -154,6 +147,7 @@ CustomTextDialog::CustomTextDialog(CShortcutProgram &program, const QString &id,
         m_cancel->setText(tr("&Cancel"));
         m_keyRows->showKeys();
     });
+    m_field->setFocus();
 }
 
 WordLinks *CustomTextDialog::words(const QString &name, const QString &list)
@@ -196,18 +190,6 @@ void CustomTextDialog::orderForTab()
     setTabOrder(m_variables, m_positions);
     setTabOrder(m_keyRows->orderAfter(m_positions), m_ok);
     setTabOrder(m_ok, m_cancel);
-}
-
-void CustomTextDialog::showEvent(QShowEvent *event)
-{
-    if (!event->spontaneous()) {
-        // As high as the words need at this width; adjustSize() would stay below it on a small screen.
-        const int width = sizeHint().width();
-        resize(width, layout()->totalHeightForWidth(width));
-        centreOnMainWindow(this);
-        m_field->setFocus();
-    }
-    QDialog::showEvent(event);
 }
 
 } // namespace chrono_text

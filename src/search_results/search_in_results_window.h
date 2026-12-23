@@ -17,7 +17,7 @@
 
 #pragma once
 
-#include "chrono/look/fixed_dialog.h"
+#include "chrono/dialog/c_dialog_window.h"
 #include "chrono_library.h"
 #include "search/search_options.h"
 
@@ -26,16 +26,17 @@ class QLineEdit;
 class QPushButton;
 
 // --- Version ------------------------------------------------------------
-// search_in_results_window.h 1.0.133
+// search_in_results_window.h 1.2.156
 
 // --- Version history ----------------------------------------------------
+// v1.2.156: On the shared CDialogWindow
 // v1.0.133: Uses the Chrono C++ library
 // v0.2.72: Initial release
 
 namespace chrono_text {
 
 // "Find in these search results...": asks for the text that the result lines must hold.
-class SearchInResultsWindow : public FixedDialog
+class SearchInResultsWindow : public CDialogWindow
 {
     Q_OBJECT
 

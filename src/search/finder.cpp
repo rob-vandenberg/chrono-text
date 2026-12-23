@@ -29,6 +29,7 @@
 #include "search_results/results_panel.h"
 #include "sounds.h"
 #include "chrono/look/window_place.h"
+#include "chrono/dialog/c_window_blocker.h"
 #include "chrono_library.h"
 
 #include <ScintillaEditBase.h>
@@ -43,9 +44,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// finder.cpp 1.0.139
+// finder.cpp 1.2.156
 
 // --- Version history ----------------------------------------------------
+// v1.2.156: Our own modal in place of Qt's
 // v1.0.139: Localization is called Regional Formats
 // v1.0.133: Uses the Chrono C++ library
 // v0.2.125: A beep when nothing is found
@@ -524,7 +526,7 @@ void Finder::showFoundAll(int hits, int files, int searched, bool tookTooLong)
 {
     const bool staysOpen = hits == 0 || tookTooLong || m_findSettings.staysOpenAfterFindAll;
     if (!staysOpen && isOpen())
-        m_window->close();
+        CWindowBlocker::close(m_window);  // also while a dialog is open
     m_panel->open();
     if (!staysOpen)
         return;

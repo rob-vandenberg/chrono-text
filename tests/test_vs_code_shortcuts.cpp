@@ -15,8 +15,10 @@
 // You should have received a copy of the GNU Affero General Public License
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 
+#include "chrono/dialog/c_window_blocker.h"
 #include "application_setup.h"
-#include "chrono/message_box/c_message_box.h"
+#include "chrono/dialog/c_dialog_box.h"
+#include "dialog_boxes.h"
 #include "custom_texts/custom_texts.h"
 #include "import_export/import_and_export.h"
 #include "import_export/import_window.h"
@@ -51,9 +53,10 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// test_vs_code_shortcuts.cpp 1.0.133
+// test_vs_code_shortcuts.cpp 1.2.156
 
 // --- Version history ----------------------------------------------------
+// v1.2.156: The boxes are a CDialogBox
 // v1.0.133: Uses the Chrono C++ library
 // v0.2.109: F1 stays with About
 // v0.2.105: No menu at Import, the choices of an import
@@ -178,7 +181,7 @@ void TestVsCodeShortcuts::during(const std::vector<Step> &steps, const std::func
     // A timer of its own for each look: a step can open the window of the next one, and a timer never runs inside itself.
     const std::function<void()> look = [&] {
         QTimer::singleShot(1, &running, look);
-        QWidget *window = QApplication::activeModalWidget();
+        QWidget *window = CWindowBlocker::current();
         if (window == nullptr || !window->isVisible() || seen.contains(window))
             return;
         seen.append(window);
@@ -198,10 +201,10 @@ void TestVsCodeShortcuts::during(const std::vector<Step> &steps, const std::func
 TestVsCodeShortcuts::Step TestVsCodeShortcuts::press(const QString &button)
 {
     return [this, button](QWidget *window) {
-        auto *box = qobject_cast<CMessageBox *>(window);
+        auto *box = qobject_cast<CDialogBox *>(window);
         QVERIFY(box != nullptr);
         m_messages << box->text();
-        for (QAbstractButton *each : box->buttons()) {
+        for (QPushButton *each : buttonsOf(*box)) {
             if (each->text().remove('&') == button) {
                 each->click();
                 return;

@@ -15,6 +15,9 @@
 // You should have received a copy of the GNU Affero General Public License
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 
+#include "chrono/dialog/c_dialog_window.h"
+#include "chrono/dialog/drop_answer.h"
+#include "view/summary_window.h"
 #include "application_setup.h"
 #include "documents/document.h"
 #include "documents/document_tab_bar.h"
@@ -44,6 +47,8 @@
 #include <QPointer>
 #include <QSettings>
 #include <QTemporaryDir>
+#include <QTimer>
+#include <QWindow>
 #include <QtTest>
 
 #include <cstring>
@@ -51,9 +56,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_tabs_between_instances.cpp 1.0.133
+// test_tabs_between_instances.cpp 1.2.156
 
 // --- Version history ----------------------------------------------------
+// v1.2.156: One refusal of a drop, and the word of the other window
 // v1.0.133: Uses the Chrono C++ library
 // v0.3.128: Unsaved and new tabs go too
 // v0.3.127: Initial release
@@ -82,6 +88,10 @@ private slots:
     void aTabDraggedWhereNoWindowIsStartsANewInstance();
     void withCtrlTheDraggedTabStaysToo();
     void aTabTakenByAnotherWindowLeavesOrStays();
+    void aTabIsRefusedWhileADialogIsOpenThere();
+    void theOtherWindowsOfTheProgramRefuseATab();
+    void whatQtProposesIsNoCopy();
+    void aTabOnAnotherProgramGoesToANewWindow();
     void anEscapedDragChangesNothing();
     void aNewTabIsDraggedOutToo();
     void aTabFromAnotherInstanceOpensHere();
@@ -111,7 +121,7 @@ private:
     QString movedList() const;
     // The window's drag is let go on `target`, which gets the drop as Qt would bring it.
     // The test platform proposes Copy whenever the drag offers it: a move offers only Move here, where a real drag offers both.
-    void dropOn(MainWindow &window, MainWindow &target, Qt::DropActions possible = Qt::MoveAction);
+    void dropOn(MainWindow &window, MainWindow &target, Qt::DropActions possible = Qt::MoveAction, Qt::KeyboardModifiers held = Qt::NoModifier);
     // The window's drag ends as `end` says, without a drag.
     void dragEndsWith(MainWindow &window, const InstanceTabs::DragEnd &end);
 
@@ -120,6 +130,7 @@ private:
     std::vector<QStringList> m_started;
     bool m_canStart = true;
     int m_drags = 0;
+    Qt::DropAction m_reported = Qt::IgnoreAction;  // what the last drop on a window gave
     std::deque<Answer> m_answers;
     std::vector<Question> m_asked;
 };
@@ -353,18 +364,112 @@ void TestTabsBetweenInstances::aTabTakenByAnotherWindowLeavesOrStays()
     const std::unique_ptr<MainWindow> window = startWindow();
     open(*window, QStringLiteral("a.txt"));
     Document *dragged = open(*window, QStringLiteral("b.txt"));
+    const std::unique_ptr<MainWindow> there = startWindow();
+    open(*there, QStringLiteral("c.txt"));
     // Copied there, with Ctrl: it stays here too.
-    dragEndsWith(*window, {.action = Qt::CopyAction, .isCancelled = false, .isCtrlHeld = true, .place = {1500, 700}});
+    dropOn(*window, *there, Qt::MoveAction | Qt::CopyAction, Qt::ControlModifier);
     emit window->documentTabs()->draggedOut(dragged, 0);
+    QTRY_COMPARE(names(*there), (QStringList{QStringLiteral("c.txt"), QStringLiteral("b.txt")}));
     QCoreApplication::processEvents();
     QCOMPARE(names(*window), (QStringList{QStringLiteral("a.txt"), QStringLiteral("b.txt")}));
     // Moved there: it leaves. No instance is started for either.
-    dragEndsWith(*window, {.action = Qt::MoveAction, .isCancelled = false, .isCtrlHeld = false, .place = {1500, 700}});
+    dropOn(*window, *there);
     emit window->documentTabs()->draggedOut(dragged, 0);
-    QCoreApplication::processEvents();
-    QCOMPARE(names(*window), QStringList{QStringLiteral("a.txt")});
+    QTRY_COMPARE(names(*window), QStringList{QStringLiteral("a.txt")});
     QVERIFY(m_started.empty());
     QVERIFY(window->isVisible());
+}
+
+void TestTabsBetweenInstances::aTabIsRefusedWhileADialogIsOpenThere()
+{
+    const std::unique_ptr<MainWindow> window = startWindow();
+    open(*window, QStringLiteral("a.txt"));
+    Document *saved = open(*window, QStringLiteral("b.txt"));
+    const std::unique_ptr<MainWindow> there = startWindow();
+    open(*there, QStringLiteral("c.txt"));
+    SummaryWindow box(QStringLiteral("Lines: 1"), there.get());
+    box.setAttribute(Qt::WA_DeleteOnClose, false);
+    box.show();
+    const QStringList both{QStringLiteral("a.txt"), QStringLiteral("b.txt")};
+    // A saved file, and then one with changes, which goes with a copy.
+    for (const bool isChanged : {false, true}) {
+        if (isChanged)
+            type(*window, saved, "!");
+        dropOn(*window, *there);
+        emit window->documentTabs()->draggedOut(saved, 0);
+        QCoreApplication::processEvents();
+        QCOMPARE(m_reported, CDropSender::refusal);
+        QCOMPARE(names(*window), both);
+        QCOMPARE(names(*there), QStringList{QStringLiteral("c.txt")});
+        QVERIFY(m_started.empty());
+        QVERIFY(m_asked.empty());
+        QVERIFY(moving().isEmpty());
+    }
+    // The dialog is closed: the same tab goes.
+    box.close();
+    dropOn(*window, *there);
+    emit window->documentTabs()->draggedOut(saved, 0);
+    QTRY_COMPARE(names(*window), QStringList{QStringLiteral("a.txt")});
+    QCOMPARE(textOf(*there, there->documentTabs()->current()), QByteArray("text of b.txt!"));
+}
+
+void TestTabsBetweenInstances::whatQtProposesIsNoCopy()
+{
+    const std::unique_ptr<MainWindow> window = startWindow();
+    open(*window, QStringLiteral("a.txt"));
+    QMimeData data;
+    data.setData(InstanceTabs::mimeType(), path("b.txt").toUtf8());
+    for (const Qt::KeyboardModifiers held : {Qt::KeyboardModifiers(Qt::NoModifier), Qt::KeyboardModifiers(Qt::ControlModifier)}) {
+        // As from another program on Wayland: both are possible, and Qt proposes the copy.
+        QDragEnterEvent enter(QPoint(50, 50), Qt::MoveAction | Qt::CopyAction, &data, Qt::LeftButton, held);
+        QCOMPARE(enter.proposedAction(), Qt::CopyAction);
+        QApplication::sendEvent(window->documentTabs()->current()->textArea()->viewport(), &enter);
+        QCOMPARE(enter.dropAction(), held == Qt::NoModifier ? Qt::MoveAction : Qt::CopyAction);
+    }
+}
+
+void TestTabsBetweenInstances::theOtherWindowsOfTheProgramRefuseATab()
+{
+    const std::unique_ptr<MainWindow> window = startWindow();
+    open(*window, QStringLiteral("a.txt"));
+    Document *dragged = open(*window, QStringLiteral("b.txt"));
+    const std::unique_ptr<MainWindow> there = startWindow();
+    // Beside the other window, and beside its own.
+    for (MainWindow *each : {there.get(), window.get()}) {
+        CDialogWindow beside(each);
+        beside.show();
+        window->instanceTabs()->setDragger([this, &beside](QDrag *drag) {
+            const Qt::DropActions possible = Qt::MoveAction | Qt::CopyAction | CDropSender::refusal;
+            // Qt tells the window itself: nothing in it takes drops.
+            QDragEnterEvent enter(QPoint(5, 5), possible, drag->mimeData(), Qt::LeftButton, Qt::NoModifier);
+            QApplication::sendEvent(beside.windowHandle(), &enter);
+            QDropEvent drop(QPointF(5, 5), possible, drag->mimeData(), Qt::LeftButton, Qt::NoModifier);
+            QApplication::sendEvent(beside.windowHandle(), &drop);
+            m_reported = drop.isAccepted() ? drop.dropAction() : Qt::IgnoreAction;
+            return InstanceTabs::DragEnd{.action = m_reported, .isCancelled = false, .isCtrlHeld = false, .place = {1500, 700}};
+        });
+        emit window->documentTabs()->draggedOut(dragged, 0);
+        QCoreApplication::processEvents();
+        QCOMPARE(m_reported, CDropSender::refusal);
+        QCOMPARE(names(*window), (QStringList{QStringLiteral("a.txt"), QStringLiteral("b.txt")}));
+        QVERIFY(m_started.empty());
+    }
+}
+
+void TestTabsBetweenInstances::aTabOnAnotherProgramGoesToANewWindow()
+{
+    // Another program can report every action; no window of ours says that it has the tab.
+    for (const Qt::DropAction reported : {Qt::MoveAction, Qt::CopyAction, Qt::LinkAction}) {
+        m_started.clear();
+        const std::unique_ptr<MainWindow> window = startWindow();
+        open(*window, QStringLiteral("a.txt"));
+        Document *dragged = open(*window, QStringLiteral("b.txt"));
+        dragEndsWith(*window, {.action = reported, .isCancelled = false, .isCtrlHeld = false, .place = {1500, 700}});
+        emit window->documentTabs()->draggedOut(dragged, 0);
+        QCoreApplication::processEvents();
+        QCOMPARE(m_started.size(), 1);
+        QCOMPARE(names(*window), QStringList{QStringLiteral("a.txt")});
+    }
 }
 
 void TestTabsBetweenInstances::anEscapedDragChangesNothing()
@@ -493,18 +598,19 @@ QString TestTabsBetweenInstances::movedList() const
     return {};
 }
 
-void TestTabsBetweenInstances::dropOn(MainWindow &window, MainWindow &target, Qt::DropActions possible)
+void TestTabsBetweenInstances::dropOn(MainWindow &window, MainWindow &target, Qt::DropActions possible, Qt::KeyboardModifiers held)
 {
-    window.instanceTabs()->setDragger([this, &target, possible](QDrag *drag) {
+    window.instanceTabs()->setDragger([this, &target, possible, held](QDrag *drag) {
         ++m_drags;
         QWidget *area = target.documentTabs()->current()->textArea();
         // As a drag brings it: first it enters the window.
-        QDragEnterEvent enter(QPoint(50, 50), possible, drag->mimeData(), Qt::LeftButton, Qt::NoModifier);
+        QDragEnterEvent enter(QPoint(50, 50), possible | CDropSender::refusal, drag->mimeData(), Qt::LeftButton, held);
         QApplication::sendEvent(area, &enter);
-        QDropEvent drop(QPointF(50, 50), possible, drag->mimeData(), Qt::LeftButton, Qt::NoModifier);
+        QDropEvent drop(QPointF(50, 50), possible | CDropSender::refusal, drag->mimeData(), Qt::LeftButton, held);
         QApplication::sendEvent(area, &drop);
-        return InstanceTabs::DragEnd{.action = drop.isAccepted() ? drop.dropAction() : Qt::IgnoreAction, .isCancelled = false,
-                                     .isCtrlHeld = false, .place = {1500, 700}};
+        m_reported = drop.isAccepted() ? drop.dropAction() : Qt::IgnoreAction;
+        return InstanceTabs::DragEnd{.action = m_reported, .isCancelled = false,
+                                     .isCtrlHeld = held.testFlag(Qt::ControlModifier), .place = {1500, 700}};
     });
 }
 
@@ -518,21 +624,23 @@ void TestTabsBetweenInstances::theOtherWindowReadsTheTabAfterTheDragHasReturned(
     const std::unique_ptr<MainWindow> there = startWindow();
     open(*there, QStringLiteral("c.txt"));
     QPointer<QDrag> left;
-    window->instanceTabs()->setDragger([&left](QDrag *drag) {
+    window->instanceTabs()->setDragger([this, &left, &there](QDrag *drag) {
         left = drag;
+        QTimer::singleShot(100, there.get(), [this, &left, &there] {
+            QVERIFY(left != nullptr);  // its data is still there for the other window
+            QCOMPARE(moving().size(), 2);
+            QWidget *area = there->documentTabs()->current()->textArea();
+            const Qt::DropActions possible = Qt::MoveAction | CDropSender::refusal;
+            QDragEnterEvent enter(QPoint(50, 50), possible, left->mimeData(), Qt::LeftButton, Qt::NoModifier);
+            QApplication::sendEvent(area, &enter);
+            QDropEvent drop(QPointF(50, 50), possible, left->mimeData(), Qt::LeftButton, Qt::NoModifier);
+            QApplication::sendEvent(area, &drop);
+            QVERIFY(drop.isAccepted());
+        });
         return InstanceTabs::DragEnd{.action = Qt::MoveAction, .isCancelled = false, .isCtrlHeld = false, .place = {1500, 700}};
     });
     emit window->documentTabs()->draggedOut(document, 0);
     QTRY_COMPARE(names(*window), QStringList{QStringLiteral("a.txt")});
-    QCoreApplication::processEvents();
-    QVERIFY(left != nullptr);  // its data is still there for the other window
-    QCOMPARE(moving().size(), 2);
-    QWidget *area = there->documentTabs()->current()->textArea();
-    QDragEnterEvent enter(QPoint(50, 50), Qt::MoveAction, left->mimeData(), Qt::LeftButton, Qt::NoModifier);
-    QApplication::sendEvent(area, &enter);
-    QDropEvent drop(QPointF(50, 50), Qt::MoveAction, left->mimeData(), Qt::LeftButton, Qt::NoModifier);
-    QApplication::sendEvent(area, &drop);
-    QVERIFY(drop.isAccepted());
     QTRY_COMPARE(names(*there), (QStringList{QStringLiteral("c.txt"), QStringLiteral("b.txt")}));
     QCOMPARE(textOf(*there, there->documentTabs()->current()), QByteArray("text of b.txt!"));
     QVERIFY(moving().isEmpty());  // the window that took it removed the copy

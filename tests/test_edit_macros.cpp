@@ -15,6 +15,8 @@
 // You should have received a copy of the GNU Affero General Public License
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 
+#include "chrono/dialog/c_window_blocker.h"
+#include "dialog_boxes.h"
 #include "application_setup.h"
 #include "documents/document.h"
 #include "documents/document_tabs.h"
@@ -33,7 +35,6 @@
 #include "chrono/look/scaled_style.h"
 #include "chrono/sections_window/c_search_field.h"
 #include "chrono/sections_window/c_window_look.h"
-#include "chrono/sections_window/pages/c_reassign_question.h"
 #include "chrono/sections_window/pages/c_shortcuts_window.h"
 
 #include <QAction>
@@ -56,9 +57,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_edit_macros.cpp 1.0.133
+// test_edit_macros.cpp 1.2.156
 
 // --- Version history ----------------------------------------------------
+// v1.2.156: The boxes are a CDialogBox
 // v1.0.133: Uses the Chrono C++ library
 // v0.2.111: The first of two keys can be taken from a command
 // v0.2.110: The keys in the list, and the places of the parts
@@ -176,13 +178,13 @@ QStringList TestEditMacros::sections() const
 void TestEditMacros::answer(const QString &button) const
 {
     QTimer::singleShot(0, m_edit.get(), [button] {
-        for (QPushButton *each : QApplication::activeModalWidget()->findChildren<QPushButton *>()) {
+        for (QPushButton *each : CWindowBlocker::current()->findChildren<QPushButton *>()) {
             if (each->text().remove('&') == button) {
                 each->click();
                 return;
             }
         }
-        QApplication::activeModalWidget()->close();
+        CWindowBlocker::current()->close();
         QFAIL("no such button");
     });
 }
@@ -199,7 +201,7 @@ void TestEditMacros::pressForKey(const QKeySequence &key) const
     QPushButton *ask = rowButton(1);
     // The window that asks for a key, and then the one that asks whether another command may lose it.
     QTimer::singleShot(0, m_edit.get(), [key] {
-        QWidget *asks = QApplication::activeModalWidget();
+        QWidget *asks = CWindowBlocker::current();
         QTest::keyClick(asks, key[0].key(), key[0].keyboardModifiers());
         for (QPushButton *button : asks->findChildren<QPushButton *>()) {
             if (button->text().remove('&') == "OK")
@@ -355,7 +357,7 @@ void TestEditMacros::aReplacementIsChanged()
     search.options.mode = SearchMode::RegularExpression;
     openWith(search);
     auto *list = part<QListWidget>("steps");
-    const auto during = [this](const std::function<void(QWidget *)> &step) { QTimer::singleShot(0, m_edit.get(), [step] { step(QApplication::activeModalWidget()); }); };
+    const auto during = [this](const std::function<void(QWidget *)> &step) { QTimer::singleShot(0, m_edit.get(), [step] { step(CWindowBlocker::current()); }); };
     const auto set = [](QWidget *window, const char *name, const QString &text) { window->findChild<QLineEdit *>(QLatin1String(name))->setText(text); };
     const auto button = [](QWidget *window, const char *name) { return window->findChild<QPushButton *>(QLatin1String(name)); };
     during([&](QWidget *window) {
@@ -412,14 +414,14 @@ void TestEditMacros::aKeyGoesFromOneToAnother()
     QPushButton *ask = rowButton(1);
     QString question;
     QTimer::singleShot(0, m_edit.get(), [&question] {
-        QWidget *asks = QApplication::activeModalWidget();
+        QWidget *asks = CWindowBlocker::current();
         QTest::keyClick(asks, Qt::Key_F8, Qt::ControlModifier | Qt::AltModifier);
         for (const QLabel *label : asks->findChildren<QLabel *>())
             question += label->text();
         for (QPushButton *button : asks->findChildren<QPushButton *>()) {
             if (button->text().remove('&') == "OK") {
                 QTimer::singleShot(0, qApp, [] {
-                    for (QPushButton *each : QApplication::activeModalWidget()->findChildren<QPushButton *>()) {
+                    for (QPushButton *each : CWindowBlocker::current()->findChildren<QPushButton *>()) {
                         if (each->text().remove('&') != "Cancel") {
                             each->click();
                             return;
@@ -760,14 +762,14 @@ void TestEditMacros::theFirstKeyOfTwoIsTakenFromACommand()
     QString question;
     QPushButton *ask = rowButton(1);
     QTimer::singleShot(0, m_edit.get(), [this, &question] {
-        QWidget *asks = QApplication::activeModalWidget();
+        QWidget *asks = CWindowBlocker::current();
         QTest::keyClick(asks, Qt::Key_S, Qt::ControlModifier);
         QTest::keyClick(asks, Qt::Key_1);
         QTimer::singleShot(0, m_edit.get(), [&question] {
-            auto *box = qobject_cast<CReassignQuestion *>(QApplication::activeModalWidget());
+            auto *box = qobject_cast<CDialogBox *>(CWindowBlocker::current());
             QVERIFY(box != nullptr);
             question = box->text();
-            box->accept();
+            buttonNamed(*box, "OK")->click();
         });
         for (QPushButton *button : asks->findChildren<QPushButton *>()) {
             if (button->text() == "OK")

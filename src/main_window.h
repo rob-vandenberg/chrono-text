@@ -11,7 +11,7 @@
 #include <vector>
 
 class CAboutBox;
-class CUpdateDialog;
+class CUpdateSteps;
 class CUpdater;
 class CKeyPairs;
 class QAction;
@@ -69,9 +69,10 @@ class SystemTray;
 }
 
 // --- Version ------------------------------------------------------------
-// main_window.h 1.0.139
+// main_window.h 1.2.156
 
 // --- Version history ----------------------------------------------------
+// v1.2.156: A dialog box for each step of an update
 // v1.0.139: Localization is called Regional Formats
 // v1.0.135: The update: its updater and window, Check for Update in the About box, the restart through Exit
 // v1.0.133: Uses the Chrono C++ library
@@ -327,6 +328,6 @@ private:
     chrono_text::SystemTray *m_tray = nullptr;
     CAboutBox *m_about = nullptr;
     CUpdater *m_updater = nullptr;
-    CUpdateDialog *m_updateDialog = nullptr;
+    CUpdateSteps *m_updateSteps = nullptr;
     std::map<Command, QAction *> m_actions;
 };

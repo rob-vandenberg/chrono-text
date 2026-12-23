@@ -16,6 +16,7 @@
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 #include "tabs/tab_switcher.h"
+#include "chrono/dialog/c_window_blocker.h"
 
 #include "documents/document.h"
 #include "documents/document_tabs.h"
@@ -36,9 +37,10 @@
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// tab_switcher.cpp 1.1.153
+// tab_switcher.cpp 1.2.156
 
 // --- Version history ----------------------------------------------------
+// v1.2.156: Our own modal in place of Qt's
 // v1.1.153: The chosen tab shows as chosen while the text has the focus
 // v1.0.133: Uses the Chrono C++ library
 // v0.2.82: Initial release
@@ -117,7 +119,7 @@ bool TabSwitcher::eventFilter(QObject *watched, QEvent *event)
         return false;
     const auto *widget = qobject_cast<const QWidget *>(watched);
     const bool isHere = watched == m_window->windowHandle() || (widget != nullptr && widget->window() == m_window);
-    if (!isHere || QApplication::activePopupWidget() != nullptr || QApplication::activeModalWidget() != nullptr)
+    if (!isHere || QApplication::activePopupWidget() != nullptr || CWindowBlocker::current() != nullptr)
         return false;
     const auto &key = *static_cast<QKeyEvent *>(event);
     if (type == QEvent::ShortcutOverride) {

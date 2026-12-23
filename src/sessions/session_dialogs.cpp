@@ -16,6 +16,8 @@
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 #include "sessions/session_dialogs.h"
+#include "chrono/dialog/c_save_file_dialog.h"
+#include "chrono/dialog/c_window_blocker.h"
 
 #include "documents/file_window_choices.h"
 
@@ -25,9 +27,10 @@
 #include <QFileDialog>
 
 // --- Version ------------------------------------------------------------
-// session_dialogs.cpp 0.2.108
+// session_dialogs.cpp 1.2.156
 
 // --- Version history ----------------------------------------------------
+// v1.2.156: Our own modal in place of Qt's
 // v0.2.108: The tick box above the name
 // v0.2.90: Initial release
 
@@ -56,21 +59,19 @@ QString chooseToLoad(QWidget *parent, const QString &folder, const QString &exte
     QFileDialog dialog(parent, translated(QT_TRANSLATE_NOOP("Sessions", "Load Session")));
     setUp(dialog, folder, extension);
     dialog.setFileMode(QFileDialog::ExistingFile);
-    return dialog.exec() == QDialog::Accepted ? dialog.selectedFiles().value(0) : QString();
+    return CWindowBlocker::ask(&dialog) == QDialog::Accepted ? dialog.selectedFiles().value(0) : QString();
 }
 
 SessionSaveChoice chooseToSave(QWidget *parent, const QString &folder, const QString &extension, bool hasFolders)
 {
-    QFileDialog dialog(parent, translated(QT_TRANSLATE_NOOP("Sessions", "Save Session")));
+    CSaveFileDialog dialog(parent, translated(QT_TRANSLATE_NOOP("Sessions", "Save Session")));
     setUp(dialog, folder, extension);
-    dialog.setAcceptMode(QFileDialog::AcceptSave);
-    dialog.setFileMode(QFileDialog::AnyFile);
     dialog.setDefaultSuffix(extension.isEmpty() ? QStringLiteral("xml") : extension);
     dialog.selectFile(QStringLiteral("session.") + dialog.defaultSuffix());
     auto *folders = new QCheckBox(translated(QT_TRANSLATE_NOOP("Sessions", "Save Folder as Workspace too")), &dialog);
     folders->setEnabled(hasFolders);
     addChoice(dialog, folders);
-    if (dialog.exec() != QDialog::Accepted)
+    if (CWindowBlocker::ask(&dialog) != QDialog::Accepted)
         return {};
     return {.path = dialog.selectedFiles().value(0), .withFolders = folders->isChecked()};
 }

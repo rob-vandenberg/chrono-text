@@ -15,6 +15,7 @@
 // You should have received a copy of the GNU Affero General Public License
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 
+#include "chrono/dialog/c_window_blocker.h"
 #include "theme_editor_fixture.h"
 
 #include "documents/text_font.h"
@@ -30,9 +31,10 @@
 #include <QScrollBar>
 
 // --- Version ------------------------------------------------------------
-// test_theme_editor_parts.cpp 1.2.155
+// test_theme_editor_parts.cpp 1.2.156
 
 // --- Version history ----------------------------------------------------
+// v1.2.156: A theme file is compared without the version of the program that wrote it
 // v1.2.155: The themes are JSON files; XML ones are converted when they are imported; two kinds of export; the window for a new theme
 // v1.0.149: MS-DOS Style shows its own font grey until it is ticked; its 10 points stay with a font of its own
 // v1.0.147: MS-DOS Style's size is a number field; a size no theme has is at most 72 points
@@ -343,7 +345,7 @@ void TestThemeEditorParts::theWindowForANewTheme()
     int asked = 0;
     const auto look = [this, &asked](const QString &copied, bool isDark) {
         QTimer::singleShot(0, window(), [&asked, copied, isDark] {
-            auto *ask = qobject_cast<ThemeNameDialog *>(QApplication::activeModalWidget());
+            auto *ask = qobject_cast<ThemeNameDialog *>(CWindowBlocker::current());
             QVERIFY(ask != nullptr);
             ++asked;
             QCOMPARE(ask->windowTitle(), QString("New Theme"));
@@ -387,10 +389,10 @@ void TestThemeEditorParts::theWindowForANewTheme()
     if (!QFile(folder() + "themes/probe").open(QIODevice::WriteOnly)) {
         QString told;
         QTimer::singleShot(0, window(), [&] {
-            auto *ask = qobject_cast<ThemeNameDialog *>(QApplication::activeModalWidget());
+            auto *ask = qobject_cast<ThemeNameDialog *>(CWindowBlocker::current());
             QVERIFY(ask != nullptr);
             QTimer::singleShot(0, window(), [&] {
-                auto *message = qobject_cast<QDialog *>(QApplication::activeModalWidget());
+                auto *message = qobject_cast<QDialog *>(CWindowBlocker::current());
                 QVERIFY(message != nullptr);
                 for (const QLabel *label : message->findChildren<QLabel *>())
                     told += label->text();
@@ -408,7 +410,7 @@ void TestThemeEditorParts::theWindowForANewTheme()
     reopen();
     edit("Mine.json");
     QTimer::singleShot(0, window(), [&asked] {
-        auto *ask = qobject_cast<ThemeNameDialog *>(QApplication::activeModalWidget());
+        auto *ask = qobject_cast<ThemeNameDialog *>(CWindowBlocker::current());
         QVERIFY(ask != nullptr);
         ++asked;
         QVERIFY(ask->findChildren<QRadioButton *>().isEmpty());
@@ -422,7 +424,7 @@ void TestThemeEditorParts::aNewThemeHasEveryBoxOff()
 {
     const auto make = [this](const QString &name, bool isDark) {
         QTimer::singleShot(0, window(), [name, isDark] {
-            auto *ask = qobject_cast<ThemeNameDialog *>(QApplication::activeModalWidget());
+            auto *ask = qobject_cast<ThemeNameDialog *>(CWindowBlocker::current());
             QVERIFY(ask != nullptr);
             ask->field()->setText(name);
             (isDark ? ask->darkChoice() : ask->lightChoice())->click();
@@ -458,11 +460,11 @@ void TestThemeEditorParts::aNewThemeAsksAboutChanges()
 {
     const auto make = [this](const QString &button) {
         QTimer::singleShot(0, window(), [this, button] {
-            auto *ask = qobject_cast<ThemeNameDialog *>(QApplication::activeModalWidget());
+            auto *ask = qobject_cast<ThemeNameDialog *>(CWindowBlocker::current());
             QVERIFY(ask != nullptr);
             ask->field()->setText("Empty");
             QTimer::singleShot(0, window(), [button] {
-                const QWidget *message = QApplication::activeModalWidget();
+                const QWidget *message = CWindowBlocker::current();
                 QVERIFY(message != nullptr);
                 QCOMPARE(message->windowTitle(), QString("Unsaved changes"));
                 for (QPushButton *each : message->findChildren<QPushButton *>()) {
@@ -877,11 +879,11 @@ void TestThemeEditorParts::renaming()
     QVERIFY(QFile::remove(folder() + "themes/Newer.json"));
     QString told;
     QTimer::singleShot(0, window(), [&] {
-        auto *ask = qobject_cast<ThemeNameDialog *>(QApplication::activeModalWidget());
+        auto *ask = qobject_cast<ThemeNameDialog *>(CWindowBlocker::current());
         QVERIFY(ask != nullptr);
         ask->field()->setText("Newest");
         QTimer::singleShot(0, window(), [&] {
-            auto *message = qobject_cast<QDialog *>(QApplication::activeModalWidget());
+            auto *message = qobject_cast<QDialog *>(CWindowBlocker::current());
             for (const QLabel *label : message->findChildren<QLabel *>())
                 told += label->text();
             message->reject();
@@ -955,12 +957,12 @@ void TestThemeEditorParts::namesThatCannotBeUsed()
     if (!QFile(folder() + "themes/probe").open(QIODevice::WriteOnly)) {
         QString told;
         QTimer::singleShot(0, window(), [&] {
-            auto *ask = qobject_cast<ThemeNameDialog *>(QApplication::activeModalWidget());
+            auto *ask = qobject_cast<ThemeNameDialog *>(CWindowBlocker::current());
             QVERIFY(ask != nullptr);
             ask->field()->setText("New");
             ask->copyChoice()->click();
             QTimer::singleShot(0, window(), [&] {
-                auto *message = qobject_cast<QDialog *>(QApplication::activeModalWidget());
+                auto *message = qobject_cast<QDialog *>(CWindowBlocker::current());
                 for (const QLabel *label : message->findChildren<QLabel *>())
                     told += label->text();
                 message->reject();
@@ -987,7 +989,7 @@ void TestThemeEditorParts::importingOneTheme()
     QVERIFY(window()->hasChanges());
     QVERIFY(!text_themes::names().contains("Sea.json"));
     answer("Discard", [this] { window()->importButton()->click(); });
-    QCOMPARE(read(folder() + "themes/Sea.json"), read(":/data/editor-themes/Monokai.json"));  // converted
+    QCOMPARE(withoutVersion(read(folder() + "themes/Sea.json")), withoutVersion(read(":/data/editor-themes/Monokai.json")));  // converted
     QCOMPARE(window()->themeList()->currentText(), QString("Sea"));
     QVERIFY(!window()->newThemeNote()->isHidden());
     const QColor back = *text_themes::load("Monokai.json").global("Default Style")->background;
@@ -1029,10 +1031,10 @@ void TestThemeEditorParts::importingATakenName()
     write(m_folder->filePath("Sea.xml"), read(CHRONO_TEXT_OLD_THEMES "/Zenburn.xml"));
     choosesFiles({m_folder->filePath("Sea.xml")});
     QTimer::singleShot(0, window(), [this] {
-        QWidget *message = QApplication::activeModalWidget();
+        QWidget *message = CWindowBlocker::current();
         QVERIFY(message != nullptr);
         QTimer::singleShot(0, window(), [] {
-            auto *ask = qobject_cast<ThemeNameDialog *>(QApplication::activeModalWidget());
+            auto *ask = qobject_cast<ThemeNameDialog *>(CWindowBlocker::current());
             QVERIFY(ask != nullptr);
             QCOMPARE(ask->name(), QString("Sea 2"));
             ask->okButton()->click();
@@ -1043,8 +1045,8 @@ void TestThemeEditorParts::importingATakenName()
         }
     });
     window()->importButton()->click();
-    QCOMPARE(read(folder() + "themes/Sea.json"), read(":/data/editor-themes/Monokai.json"));
-    QCOMPARE(read(folder() + "themes/Sea 2.json"), read(":/data/editor-themes/Zenburn.json"));
+    QCOMPARE(withoutVersion(read(folder() + "themes/Sea.json")), withoutVersion(read(":/data/editor-themes/Monokai.json")));
+    QCOMPARE(withoutVersion(read(folder() + "themes/Sea 2.json")), withoutVersion(read(":/data/editor-themes/Zenburn.json")));
     QCOMPARE(window()->themeList()->currentText(), QString("Sea 2"));
 }
 
@@ -1114,7 +1116,7 @@ void TestThemeEditorParts::theFileNameGoesAlongWithTheKind()
     m_settings->setValue("theme-editor/last-used-folder", m_folder->path());
     bool isSeen = false;
     QTimer::singleShot(0, this, [&isSeen] {
-        auto *dialog = qobject_cast<QFileDialog *>(QApplication::activeModalWidget());
+        auto *dialog = qobject_cast<QFileDialog *>(CWindowBlocker::current());
         QVERIFY(dialog != nullptr);
         auto *kinds = dialog->findChild<QComboBox *>("fileTypeCombo");
         auto *name = dialog->findChild<QLineEdit *>("fileNameEdit");
@@ -1139,7 +1141,7 @@ void TestThemeEditorParts::exporting()
     const QString file = m_folder->filePath("Out.json");
     choosesFiles({}, file);
     window()->exportButton()->click();
-    QCOMPARE(read(file), read(":/data/editor-themes/chrono-light.json"));
+    QCOMPARE(withoutVersion(read(file)), withoutVersion(read(":/data/editor-themes/chrono-light.json")));
     // The other kind has every color, for programs that know no layers.
     window()->setFileDialogs({[](QWidget *, const QString &) { return QStringList(); }, [this](QWidget *, const QString &) { return ThemeExport(m_folder->filePath("Out.xml")); }});
     window()->exportButton()->click();

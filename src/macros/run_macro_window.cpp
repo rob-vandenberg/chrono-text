@@ -23,7 +23,6 @@
 #include "chrono_library.h"
 
 #include <QComboBox>
-#include <QDialogButtonBox>
 #include <QHBoxLayout>
 #include <QLabel>
 #include <QPushButton>
@@ -34,9 +33,10 @@
 
 #include <algorithm>
 // --- Version ------------------------------------------------------------
-// run_macro_window.cpp 1.0.133
+// run_macro_window.cpp 1.2.156
 
 // --- Version history ----------------------------------------------------
+// v1.2.156: On the shared CDialogWindow
 // v1.0.133: Uses the Chrono C++ library
 // v0.2.109: The name of the last recording stands in one place
 // v0.2.107: Initial release
@@ -50,8 +50,8 @@ constexpr int mostTimes = 9999;
 
 } // namespace
 
-RunMacroWindow::RunMacroWindow(const Macros &macros, QWidget *parent)
-    : FixedDialog(parent)
+RunMacroWindow::RunMacroWindow(const Macros &macros, QSettings *settings, QWidget *parent)
+    : CDialogWindow(parent)
     , m_macros(macros)
     , m_macroLabel(new QLabel)
     , m_macro(new QComboBox)
@@ -65,39 +65,39 @@ RunMacroWindow::RunMacroWindow(const Macros &macros, QWidget *parent)
     m_times->setObjectName(QStringLiteral("times"));
     m_untilEnd->setObjectName(QStringLiteral("untilEnd"));
     m_macroLabel->setBuddy(m_macro);
-    setScaledFixedWidth(m_macro, listWidth);
+    setScaledMinimumWidth(m_macro, listWidth);
     m_times->setRange(1, mostTimes);
     m_byNumber->setChecked(true);
 
     auto *choice = new QHBoxLayout;
     choice->addWidget(m_macroLabel);
-    choice->addWidget(m_macro);
-    choice->addStretch(1);
+    choice->addWidget(m_macro, 1);
     auto *number = new QHBoxLayout;
     number->addWidget(m_byNumber);
     number->addWidget(m_times);
     number->addWidget(m_timesLabel);
     number->addStretch(1);
-    auto *buttons = new QDialogButtonBox;
-    m_run = buttons->addButton(QString(), QDialogButtonBox::AcceptRole);
-    m_run->setObjectName(QStringLiteral("run"));
-    m_run->setDefault(true);
-    m_cancel = buttons->addButton(QString(), QDialogButtonBox::RejectRole);
-    auto *rows = new QVBoxLayout(this);
+    auto *rows = new QVBoxLayout;
     rows->addLayout(choice);
     rows->addLayout(number);
     rows->addWidget(m_untilEnd);
-    rows->addWidget(buttons);
+    setContents(rows, {QStringLiteral("run"), QStringLiteral("cancel")});  // their texts follow the language
+    m_run = pushButton(defaultButton());
+    m_run->setObjectName(QStringLiteral("run"));
 
     connect(m_times, &QSpinBox::valueChanged, m_byNumber, [this] { m_byNumber->setChecked(true); });
-    connect(buttons, &QDialogButtonBox::accepted, this, [this] {
-        emit runAsked(m_macro->currentData().toString(), {.times = m_times->value(), .isUntilEnd = m_untilEnd->isChecked()});
-    });
-    connect(buttons, &QDialogButtonBox::rejected, this, &QDialog::reject);
     connect(&m_macros, &Macros::changed, this, &RunMacroWindow::showMacros);
     connect(&m_macros, &Macros::recordingChanged, this, &RunMacroWindow::showMacros);
     showTranslated(this, [this] { setTexts(); });
+    if (settings != nullptr)
+        keepPlace(*settings, QStringLiteral("run-macro/place"));
     m_macro->setFocus();
+}
+
+void RunMacroWindow::accept()
+{
+    // The window stays.
+    emit runAsked(m_macro->currentData().toString(), {.times = m_times->value(), .isUntilEnd = m_untilEnd->isChecked()});
 }
 
 void RunMacroWindow::setTexts()
@@ -109,7 +109,7 @@ void RunMacroWindow::setTexts()
     m_timesLabel->setText(tr("times", "Run 5 times"));
     m_untilEnd->setText(tr("Run until the &end of file"));
     m_run->setText(tr("&Run"));
-    m_cancel->setText(tr("&Cancel"));
+    pushButton(escapeButton())->setText(tr("&Cancel"));
     showMacros();
 }
 

@@ -16,8 +16,9 @@
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 #include "import_export/import_and_export.h"
+#include "chrono/dialog/c_window_blocker.h"
 
-#include "chrono/message_box/c_message_box.h"
+#include "chrono/dialog/c_dialog_box.h"
 #include "documents/text_styler.h"
 #include "documents/text_theme.h"
 #include "documents/theme_files.h"
@@ -39,9 +40,10 @@
 #include <optional>
 
 // --- Version ------------------------------------------------------------
-// import_and_export.cpp 1.2.155
+// import_and_export.cpp 1.2.156
 
 // --- Version history ----------------------------------------------------
+// v1.2.156: The shared CDialogBox
 // v1.2.155: Themes are JSON files, each a whole theme
 // v1.0.143: Export takes the themes for light and dark mode
 // v1.0.133: Uses the Chrono C++ library
@@ -59,11 +61,11 @@ QString text(const char *sentence)
     return QCoreApplication::translate("Import", sentence);
 }
 
-void tell(QWidget *parent, CMessageBox::Icon icon, const QString &title, const QString &sentence)
+void tell(QWidget *parent, CDialogBox::Type type, const QString &title, const QString &sentence)
 {
-    CMessageBox message(icon, title, sentence, CMessageBox::Ok, parent);
+    CDialogBox message(title, sentence, type, CDialogBox::Ok, parent);
     message.setTextFormat(Qt::PlainText);
-    message.exec();
+    message.ask();
 }
 
 } // namespace
@@ -79,7 +81,7 @@ ImportAndExport::ImportAndExport(QSettings &settings, KeyboardCommands &commands
         dialog.setOption(QFileDialog::DontUseNativeDialog);
         dialog.setFileMode(QFileDialog::ExistingFiles);
         addImportChoices(dialog, choices);
-        return dialog.exec() == QDialog::Accepted ? dialog.selectedFiles() : QStringList();
+        return CWindowBlocker::ask(&dialog) == QDialog::Accepted ? dialog.selectedFiles() : QStringList();
     })
 {
 }
@@ -133,7 +135,7 @@ void ImportAndExport::openExport(const QString &title, const QString &sentence, 
         return;
     CSettingsWindow::keepFolder(&m_settings, window.folder());
     if (!damaged.isEmpty()) {
-        tell(parent, CMessageBox::Information, title,
+        tell(parent, CDialogBox::Type::Information, title,
              text(QT_TRANSLATE_NOOP("Import", "Not exported, because their theme files are damaged: %1.")).arg(damaged.join(QStringLiteral(", "))));
     }
 }
@@ -186,7 +188,7 @@ void ImportAndExport::import(const std::vector<const ImportedPart *> &parts, Imp
     if (!failed.isEmpty())
         notes.prepend(text(QT_TRANSLATE_NOOP("Import", "Not imported:")) + QLatin1Char('\n') + failed.join(QLatin1Char('\n')));
     if (!notes.isEmpty())
-        tell(parent, failed.isEmpty() ? CMessageBox::Information : CMessageBox::Critical, text(QT_TRANSLATE_NOOP("Import", "Import")), notes.join(QStringLiteral("\n\n")));
+        tell(parent, failed.isEmpty() ? CDialogBox::Type::Information : CDialogBox::Type::Critical, text(QT_TRANSLATE_NOOP("Import", "Import")), notes.join(QStringLiteral("\n\n")));
 }
 
 QStringList ImportAndExport::keep(const WithWindow &with, const ImportedPart &part, ImportChoices choices, const QString &name, QStringList &failed)

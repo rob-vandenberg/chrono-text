@@ -17,7 +17,7 @@
 
 #pragma once
 
-#include "chrono/look/fixed_dialog.h"
+#include "chrono/dialog/c_dialog_window.h"
 #include "chrono_library.h"
 
 #include <QByteArray>
@@ -33,9 +33,10 @@ class QLineEdit;
 class QPushButton;
 
 // --- Version ------------------------------------------------------------
-// export_window.h 1.0.133
+// export_window.h 1.2.156
 
 // --- Version history ----------------------------------------------------
+// v1.2.156: On the shared CDialogWindow
 // v1.0.133: Uses the Chrono C++ library
 // v0.2.97: Initial release
 
@@ -56,7 +57,7 @@ struct ExportPart {
 };
 
 // The window Export: what goes into files, and the folder for them. It writes them itself, and is accepted when all are written.
-class ExportWindow : public FixedDialog
+class ExportWindow : public CDialogWindow
 {
     Q_OBJECT
 
@@ -81,10 +82,10 @@ public:
     void setFolderChooser(FolderChooser chooser) { m_chooseFolder = std::move(chooser); }
 
 private:
+    void accept() override;
     std::vector<const ExportedFile *> chosen() const;
     void showFiles();
     bool mayReplace(const std::vector<const ExportedFile *> &files);
-    void writeFiles();
 
     std::vector<ExportPart> m_parts;
     std::vector<PartTick *> m_ticks;
