@@ -780,3 +780,8 @@ The room for that sentence is always kept free, so the sample keeps its height a
 
 The long date is set in Preferences › Regional Formats, with one "Follow the system" for the short and the long date (D-003; chrono-cpp-library 7.0.88). Edit › Insert › Date Time (long),
 $(LONG_DATE) and %date_long% write it; `text_words::inWords` is gone. Who changed nothing gets the computer's long date there now.
+
+## 1.2.168 (24 December 2026)
+
+Preferences › Regional Formats (chrono-cpp-library 7.0.90): the fields of the short and the long date start at the same place, and the frame around them keeps its height with
+or without "Follow the system".
