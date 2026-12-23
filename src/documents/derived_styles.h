@@ -21,9 +21,10 @@
 
 
 // --- Version ------------------------------------------------------------
-// derived_styles.h 0.1.65
+// derived_styles.h 1.2.154
 
 // --- Version history ----------------------------------------------------
+// v1.2.154: The fonts of these languages, for a theme with layers
 // v0.1.65: Initial release
 
 namespace chrono_text {
@@ -37,6 +38,10 @@ void add(TextTheme &theme);
 // After a change of one language in a theme: the derived languages follow the others, and the changed one is the user's own
 // from now on, unless it looks as derived again. `start` is the theme as it was opened.
 void follow(TextTheme &theme, const TextTheme &start, const QString &changedLanguage);
+// Whether it is one of these languages.
+bool has(const QString &language);
+// Gives their styles the font, the size, bold and italic of the matching parts, where they have none of their own.
+void giveFonts(TextTheme &theme);
 
 } // namespace derived_styles
 

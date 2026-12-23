@@ -1,0 +1,1729 @@
+{
+  "editor-theme": {
+    "theme": "dark",
+    "program": "Chrono Text",
+    "version": "1.2.154",
+    "format": 1,
+    "general": {
+      "Normal text": {"text": "#E0E2E4", "background": "#293134", "font": "Courier New", "size": 10, "style": "plain"},
+      "Indent guideline style": {"text": "#394448", "background": "#293134", "style": "plain"},
+      "Brace highlight style": {"text": "#F3DB2E", "background": "#293134", "style": "bold"},
+      "Bad brace colour": {"text": "#FB0000", "background": "#293134", "style": "plain"},
+      "Current line background colour": {"background": "#2F393C"},
+      "Selected text colour": {"text": "#C00000", "background": "#404E51"},
+      "Multi-selected text color": {"background": "#404E51"},
+      "Caret colour": {"text": "#C1CBD2"},
+      "Multi-edit carets color": {"text": "#C1CBD2"},
+      "Edge colour": {"text": "#445257"},
+      "Line number margin": {"text": "#81969A", "background": "#3F4B4E", "style": "plain"},
+      "Bookmark margin": {"background": "#3F4B4E"},
+      "Change History margin": {"background": "#3F4B4E"},
+      "Change History modified": {"text": "#FF8000", "background": "#FF8000"},
+      "Change History revert modified": {"text": "#A0C000", "background": "#A0C000"},
+      "Change History revert origin": {"text": "#40A0BF", "background": "#40A0BF"},
+      "Change History saved": {"text": "#00A000", "background": "#00A000"},
+      "Fold": {"text": "#6A8088", "background": "#2F383C"},
+      "Fold active": {"text": "#6A8088"},
+      "Fold margin": {"text": "#343F41", "background": "#343F41"},
+      "White space symbol": {"text": "#343F43"},
+      "Smart Highlighting": {"background": "#56676D"},
+      "Find Mark Style": {"background": "#6B8189"},
+      "Find status: Not found": {"text": "#FF0000"},
+      "Find status: Message": {"text": "#0000FF"},
+      "Find status: Search end reached": {"text": "#008000"},
+      "Mark Style 1": {"background": "#00659B"},
+      "Mark Style 2": {"background": "#00880B"},
+      "Mark Style 3": {"background": "#A6AA00"},
+      "Mark Style 4": {"background": "#8A0B0B"},
+      "Mark Style 5": {"background": "#44116F"},
+      "Find matches highlight all": {"background": "#0080FF"},
+      "Tags match highlighting": {"background": "#4D5C62"},
+      "Tags attribute": {"background": "#93975E"},
+      "Active tab focused indicator": {"text": "#FAAA3C"},
+      "Active tab unfocused indicator": {"text": "#FFCAB0"},
+      "Active tab text": {"text": "#000000"},
+      "Inactive tabs": {"text": "#808080", "background": "#C0C0C0"},
+      "Tab color 1": {"background": "#F3F0CB"},
+      "Tab color 2": {"background": "#DBF3CB"},
+      "Tab color 3": {"background": "#CBDBF3"},
+      "Tab color 4": {"background": "#F3DBCB"},
+      "Tab color 5": {"background": "#F3CBEE"},
+      "Tab color dark mode 1": {"background": "#807848"},
+      "Tab color dark mode 2": {"background": "#568048"},
+      "Tab color dark mode 3": {"background": "#507094"},
+      "Tab color dark mode 4": {"background": "#804849"},
+      "Tab color dark mode 5": {"background": "#754880"},
+      "URL hovered": {"text": "#FFFFFF"},
+      "Document map": {"text": "#E0E2E4", "background": "#293134"},
+      "EOL custom color": {"text": "#808080"},
+      "Non-printing characters custom color": {"text": "#343F43"},
+      "Global override": {"text": "#E0E2E4", "background": "#293134", "font": "Courier New", "style": "plain"}
+    },
+    "standard": {
+      "comments": {"text": "#66747B"},
+      "documentation-comments": {"text": "#6C788C"},
+      "keywords": {"text": "#93C763"},
+      "types": {"text": "#678CB1"},
+      "numbers": {"text": "#FFCD22"},
+      "strings": {"text": "#EC7600"},
+      "characters": {"text": "#FF8409"},
+      "escape-sequences": {"text": "#BBBBBB"},
+      "regular-expressions": {"text": "#D39745"},
+      "operators": {"text": "#E8E2B7"},
+      "functions": {"text": "#678CB1"},
+      "classes": {"text": "#A082BD"},
+      "variables": {"text": "#678CB1"},
+      "labels": {"text": "#E0E2E4"},
+      "preprocessor": {"text": "#A082BD"},
+      "tags": {"text": "#8CBBAD"},
+      "attributes": {"text": "#678CB1"},
+      "headings": {"text": "#E0E2E4"},
+      "errors": {"text": "#E0E2E4"}
+    },
+    "languages": {
+      "actionscript": {
+        "parts": {
+          "5": {"name": "INSTRUCTION WORD", "style": "bold"},
+          "7": {"name": "CHARACTER", "text": "#FF8409"},
+          "13": {"name": "VERBATIM", "text": "#E0E2E4", "style": "bold"},
+          "17": {"name": "COMMENT DOC KEYWORD", "style": "bold"},
+          "18": {"name": "COMMENT DOC KEYWORD ERROR", "style": "bold"},
+          "20": {"name": "FUNCTION", "text": "#E0E2E4"},
+          "23": {"name": "PREPROCESSOR COMMENT", "text": "#E0E2E4"},
+          "24": {"name": "PREPROCESSOR COMMENT DOC", "text": "#E0E2E4"},
+          "128": {"name": "USER KEYWORDS 1", "text": "#93C763", "style": "bold"},
+          "129": {"name": "USER KEYWORDS 2", "text": "#93C763", "style": "bold"},
+          "130": {"name": "USER KEYWORDS 3", "text": "#93C763", "style": "bold"},
+          "131": {"name": "USER KEYWORDS 4", "text": "#93C763", "style": "bold"},
+          "132": {"name": "USER KEYWORDS 5", "text": "#93C763", "style": "bold"},
+          "133": {"name": "USER KEYWORDS 6", "text": "#93C763", "style": "bold"},
+          "134": {"name": "USER KEYWORDS 7", "text": "#93C763", "style": "bold"},
+          "135": {"name": "USER KEYWORDS 8", "text": "#93C763", "style": "bold"}
+        }
+      },
+      "ada": {
+        "parts": {
+          "1": {"name": "INSTRUCTION WORD", "style": "bold"},
+          "6": {"name": "CHARACTER EOL", "text": "#E0E2E4"},
+          "8": {"name": "STRING EOL", "text": "#E0E2E4"},
+          "9": {"name": "LABEL", "style": "bold"}
+        }
+      },
+      "asm": {
+        "parts": {
+          "6": {"name": "CPU INSTRUCTION", "style": "bold"},
+          "7": {"name": "MATH INSTRUCTION", "style": "bold"},
+          "8": {"name": "REGISTER", "text": "#D39745"},
+          "10": {"name": "DIRECTIVE OPERAND", "text": "#D2C5E0"},
+          "13": {"name": "STRINGEOL", "text": "#E0E2E4"},
+          "14": {"name": "EXT INSTRUCTION", "style": "bold"}
+        }
+      },
+      "asn1": {
+        "parts": {
+          "1": {"name": "COMMENT", "text": "#E0E2E4"},
+          "2": {"name": "IDENTIFIERS", "style": "bold"},
+          "3": {"name": "DOUBLE QUOTED STRING", "text": "#E0E2E4"},
+          "4": {"name": "NUMERIC OID DEFINITION", "text": "#E0E2E4", "style": "bold"},
+          "5": {"name": "NON OID NUMBERS", "text": "#E0E2E4"},
+          "6": {"name": "KEYWORDS", "text": "#E0E2E4"},
+          "7": {"name": "ATTRIBUTES", "text": "#E0E2E4"},
+          "8": {"name": "DESCRIPTORS", "text": "#E0E2E4"},
+          "9": {"name": "TYPES", "text": "#E0E2E4"},
+          "10": {"name": "OPERATORS", "text": "#E0E2E4"}
+        }
+      },
+      "asp": {
+        "extensions": "asp",
+        "parts": {
+          "15": {"name": "ASP SYMBOL", "text": "#D955C1", "style": "bold"},
+          "16": {"name": "SCRIPT TYPE", "text": "#D955C1"},
+          "84": {"name": "WORD", "style": "bold"},
+          "87": {"name": "STRINGEOL", "text": "#E0E2E4"},
+          "216": {"name": "USER KEYWORDS 1", "text": "#93C763", "style": "bold"},
+          "217": {"name": "USER KEYWORDS 2", "text": "#93C763", "style": "bold"},
+          "218": {"name": "USER KEYWORDS 3", "text": "#93C763", "style": "bold"},
+          "219": {"name": "USER KEYWORDS 4", "text": "#93C763", "style": "bold"},
+          "220": {"name": "USER KEYWORDS 5", "text": "#93C763", "style": "bold"},
+          "221": {"name": "USER KEYWORDS 6", "text": "#93C763", "style": "bold"},
+          "222": {"name": "USER KEYWORDS 7", "text": "#93C763", "style": "bold"},
+          "223": {"name": "USER KEYWORDS 8", "text": "#93C763", "style": "bold"}
+        }
+      },
+      "autoit": {
+        "parts": {
+          "4": {"name": "FUNCTION", "text": "#E0E2E4"},
+          "5": {"name": "INSTRUCTION WORD", "style": "bold"},
+          "6": {"name": "MACRO", "text": "#D39745"},
+          "10": {"name": "SENT", "text": "#E0E2E4"},
+          "12": {"name": "SPECIAL", "text": "#E0E2E4"},
+          "13": {"name": "EXPAND", "text": "#E0E2E4"},
+          "14": {"name": "COMOBJ", "text": "#E0E2E4"}
+        }
+      },
+      "avs": {
+        "parts": {
+          "1": {"name": "COMMENT: /* */", "text": "#E0E2E4"},
+          "2": {"name": "COMMENT: [* *]", "text": "#E0E2E4"},
+          "3": {"name": "LINE COMMENT: #", "text": "#E0E2E4"},
+          "4": {"name": "NUMBER", "text": "#E0E2E4"},
+          "5": {"name": "OPERATORS", "text": "#E0E2E4"},
+          "7": {"name": "DOUBLE QUOTED STRING", "text": "#E0E2E4"},
+          "8": {"name": "STRING WITH THREE DOUBLE QUOTES", "text": "#E0E2E4"},
+          "9": {"name": "KEYWORD", "text": "#E0E2E4", "style": "bold"},
+          "10": {"name": "FILTER", "text": "#E0E2E4", "style": "bold"},
+          "11": {"name": "PLUGIN", "text": "#E0E2E4", "style": "bold"},
+          "12": {"name": "FUNCTION", "text": "#E0E2E4"},
+          "13": {"name": "CLIP PROPERTIES", "text": "#E0E2E4"},
+          "14": {"name": "USER DEFINED", "text": "#E0E2E4"}
+        }
+      },
+      "baanc": {
+        "parts": {
+          "1": {"name": "COMMENT", "text": "#E0E2E4", "style": "bold italic"},
+          "2": {"name": "COMMENT DOC", "text": "#E0E2E4", "style": "bold italic"},
+          "3": {"name": "NUMBER", "text": "#E0E2E4", "style": "bold"},
+          "4": {"name": "KEYWORDS", "text": "#E0E2E4", "style": "bold"},
+          "5": {"name": "STRING", "text": "#E0E2E4", "style": "bold"},
+          "6": {"name": "PREPROCESSOR", "text": "#E0E2E4", "style": "bold"},
+          "7": {"name": "OPERATOR", "text": "#E0E2E4", "style": "bold"},
+          "9": {"name": "STRING EOL NC", "text": "#E0E2E4", "style": "bold italic"},
+          "10": {"name": "FUNCTIONS", "text": "#E0E2E4", "style": "bold"},
+          "11": {"name": "FUNCTIONS ABRIDGED", "text": "#E0E2E4", "style": "bold"},
+          "12": {"name": "SUB SECTIONS", "style": "bold"},
+          "13": {"name": "MAIN SECTIONS", "style": "bold"},
+          "14": {"name": "PREDEFINED VARIABLE", "text": "#E0E2E4", "style": "bold"},
+          "15": {"name": "PREDEFINED ATTRIBUTES", "text": "#E0E2E4", "style": "bold"},
+          "16": {"name": "ENUM DOMAINS", "text": "#E0E2E4", "style": "bold"},
+          "17": {"name": "USER DEFINED", "text": "#E0E2E4", "style": "bold"},
+          "18": {"name": "TABLE DEFINITIONS", "text": "#E0E2E4", "style": "bold underline"},
+          "19": {"name": "TABLE SQL", "text": "#E0E2E4", "style": "bold"},
+          "20": {"name": "DLL FUNCTIONS", "text": "#E0E2E4", "style": "bold"},
+          "21": {"name": "DOMAIN DEFINITIONS", "text": "#E0E2E4", "style": "bold underline"},
+          "22": {"name": "FUNCTION DEFINITIONS", "text": "#E0E2E4", "style": "bold underline"},
+          "23": {"name": "OBJECT DEFINITIONS", "text": "#E0E2E4", "style": "bold underline"},
+          "24": {"name": "PREPROC DEFINITIONS", "text": "#E0E2E4", "style": "bold underline"}
+        }
+      },
+      "bash": {
+        "parts": {
+          "1": {"name": "ERROR", "text": "#FFC6C6"},
+          "4": {"name": "INSTRUCTION WORD", "style": "bold"},
+          "6": {"name": "CHARACTER", "text": "#FF8409"},
+          "8": {"name": "IDENTIFIER", "text": "#678CB1"},
+          "9": {"name": "SCALAR", "text": "#B7C8D9"},
+          "10": {"name": "PARAM", "text": "#A082BD"},
+          "11": {"name": "BACKTICKS", "text": "#D39745"},
+          "12": {"name": "HERE DELIM", "text": "#FF8409", "style": "bold"},
+          "128": {"name": "USER KEYWORDS 1", "text": "#93C763", "style": "bold"},
+          "129": {"name": "USER KEYWORDS 2", "text": "#93C763", "style": "bold"},
+          "130": {"name": "USER KEYWORDS 3", "text": "#93C763", "style": "bold"},
+          "131": {"name": "USER KEYWORDS 4", "text": "#93C763", "style": "bold"},
+          "132": {"name": "USER SCALAR 1", "text": "#B7C8D9"},
+          "133": {"name": "USER SCALAR 2", "text": "#B7C8D9"},
+          "134": {"name": "USER SCALAR 3", "text": "#B7C8D9"},
+          "135": {"name": "USER SCALAR 4", "text": "#B7C8D9"}
+        }
+      },
+      "batch": {
+        "parts": {
+          "2": {"name": "KEYWORDS", "style": "bold"},
+          "3": {"name": "LABEL", "text": "#C29F56"},
+          "4": {"name": "HIDE SYMBOL", "text": "#D3DA50"},
+          "5": {"name": "COMMAND", "text": "#FFCD22"}
+        }
+      },
+      "blitzbasic": {
+        "parts": {
+          "1": {"name": "COMMENT", "text": "#E0E2E4"},
+          "2": {"name": "NUMBER", "text": "#E0E2E4"},
+          "3": {"name": "KEYWORD1", "text": "#E0E2E4"},
+          "4": {"name": "STRING", "text": "#E0E2E4"},
+          "6": {"name": "OPERATOR", "text": "#E0E2E4"},
+          "10": {"name": "KEYWORD2", "text": "#E0E2E4"},
+          "11": {"name": "KEYWORD3", "text": "#E0E2E4"},
+          "12": {"name": "KEYWORD4", "text": "#E0E2E4"},
+          "17": {"name": "HEXNUMBER", "text": "#E0E2E4"},
+          "18": {"name": "BINNUMBER", "text": "#E0E2E4"}
+        }
+      },
+      "c": {
+        "parts": {
+          "5": {"name": "INSTRUCTION WORD", "style": "bold"},
+          "13": {"name": "VERBATIM", "text": "#E0E2E4"},
+          "17": {"name": "COMMENT DOC KEYWORD", "style": "bold"},
+          "18": {"name": "COMMENT DOC KEYWORD ERROR", "style": "bold"},
+          "23": {"name": "PREPROCESSOR COMMENT", "text": "#E0E2E4"},
+          "24": {"name": "PREPROCESSOR COMMENT DOC", "text": "#E0E2E4"},
+          "128": {"name": "USER KEYWORDS 1", "text": "#93C763", "style": "bold"},
+          "129": {"name": "USER KEYWORDS 2", "text": "#93C763", "style": "bold"},
+          "130": {"name": "USER KEYWORDS 3", "text": "#93C763", "style": "bold"},
+          "131": {"name": "USER KEYWORDS 4", "text": "#93C763", "style": "bold"},
+          "132": {"name": "USER KEYWORDS 5", "text": "#93C763", "style": "bold"},
+          "133": {"name": "USER KEYWORDS 6", "text": "#93C763", "style": "bold"},
+          "134": {"name": "USER KEYWORDS 7", "text": "#93C763", "style": "bold"},
+          "135": {"name": "USER KEYWORDS 8", "text": "#93C763", "style": "bold"}
+        }
+      },
+      "caml": {
+        "parts": {
+          "2": {"name": "TAGNAME", "text": "#E0E2E4"},
+          "3": {"name": "INSTRUCTION WORD", "style": "bold"},
+          "4": {"name": "BUILIN FUNC & TYPE", "text": "#A082BD"},
+          "6": {"name": "LINENUM", "text": "#E0E2E4"}
+        }
+      },
+      "cmake": {
+        "extensions": "cmake",
+        "parts": {
+          "2": {"name": "STRING D", "text": "#E0E2E4"},
+          "3": {"name": "STRING L", "text": "#E0E2E4"},
+          "4": {"name": "STRING R", "text": "#E0E2E4"},
+          "5": {"name": "COMMAND", "text": "#93C763"},
+          "6": {"name": "PARAMETER", "text": "#E0E2E4"},
+          "8": {"name": "USER DEFINED", "text": "#A082BD"},
+          "9": {"name": "WHILEDEF", "text": "#D0D2B5", "style": "bold"},
+          "10": {"name": "FOREACHDEF", "text": "#D0D2B5", "style": "bold"},
+          "11": {"name": "IFDEF", "text": "#D0D2B5", "style": "bold"},
+          "12": {"name": "MACRODEF", "text": "#D0D2B5", "style": "bold"},
+          "13": {"name": "STRING VARIABLE", "text": "#EC7600", "style": "bold"},
+          "14": {"name": "NUMBER", "style": "bold"}
+        }
+      },
+      "cobol": {
+        "parts": {
+          "1": {"name": "COMMENT", "text": "#E0E2E4"},
+          "2": {"name": "COMMENT LINE", "text": "#E0E2E4"},
+          "3": {"name": "COMMENT DOC", "text": "#E0E2E4"},
+          "4": {"name": "NUMBER", "text": "#E0E2E4"},
+          "5": {"name": "DECLARATION", "text": "#E0E2E4", "style": "bold"},
+          "6": {"name": "STRING", "text": "#E0E2E4"},
+          "7": {"name": "CHARACTER", "text": "#E0E2E4"},
+          "8": {"name": "KEYWORD", "text": "#E0E2E4"},
+          "9": {"name": "PREPROCESSOR", "text": "#E0E2E4"},
+          "10": {"name": "OPERATOR", "text": "#E0E2E4", "style": "bold"},
+          "15": {"name": "COMMENT LINE DOC", "text": "#E0E2E4"},
+          "16": {"name": "INSTRUCTION WORD", "text": "#E0E2E4", "style": "bold"},
+          "17": {"name": "COMMENT DOC KEYWORD", "text": "#E0E2E4", "style": "bold"},
+          "18": {"name": "COMMENT DOC KEYWORD ERROR", "text": "#E0E2E4"}
+        }
+      },
+      "coffeescript": {
+        "parts": {
+          "1": {"name": "COMMENT", "text": "#E0E2E4"},
+          "2": {"name": "COMMENT LINE", "text": "#E0E2E4"},
+          "3": {"name": "COMMENT DOC", "text": "#E0E2E4"},
+          "4": {"name": "NUMBER", "text": "#E0E2E4"},
+          "5": {"name": "INSTRUCTION WORD", "text": "#E0E2E4", "style": "bold"},
+          "6": {"name": "STRING", "text": "#E0E2E4"},
+          "7": {"name": "CHARACTER", "text": "#E0E2E4"},
+          "9": {"name": "PREPROCESSOR", "text": "#E0E2E4"},
+          "10": {"name": "OPERATOR", "text": "#E0E2E4", "style": "bold"},
+          "13": {"name": "VERBATIM", "text": "#E0E2E4"},
+          "14": {"name": "REGEX", "text": "#E0E2E4", "style": "bold"},
+          "15": {"name": "COMMENT LINE DOC", "text": "#E0E2E4"},
+          "16": {"name": "TYPE WORD", "text": "#E0E2E4"},
+          "17": {"name": "COMMENT DOC KEYWORD", "text": "#E0E2E4", "style": "bold"},
+          "18": {"name": "COMMENT DOC KEYWORD ERROR", "text": "#E0E2E4"},
+          "19": {"name": "PREDEFINED CONSTANT", "text": "#E0E2E4", "style": "bold"},
+          "22": {"name": "COMMENT BLOCK", "text": "#E0E2E4"},
+          "23": {"name": "VERBOSE REGEX", "text": "#E0E2E4", "style": "bold italic"},
+          "24": {"name": "VERBOSE REGEX COMMENT", "text": "#E0E2E4"}
+        }
+      },
+      "cpp": {
+        "parts": {
+          "5": {"name": "INSTRUCTION WORD", "style": "bold"},
+          "13": {"name": "VERBATIM", "text": "#E0E2E4"},
+          "17": {"name": "COMMENT DOC KEYWORD", "style": "bold"},
+          "18": {"name": "COMMENT DOC KEYWORD ERROR", "style": "bold"},
+          "23": {"name": "PREPROCESSOR COMMENT", "text": "#E0E2E4"},
+          "24": {"name": "PREPROCESSOR COMMENT DOC", "text": "#E0E2E4"},
+          "25": {"name": "USERLITERAL", "text": "#F7D253"},
+          "128": {"name": "USER KEYWORDS 1", "text": "#93C763", "style": "bold"},
+          "129": {"name": "USER KEYWORDS 2", "text": "#93C763", "style": "bold"},
+          "130": {"name": "USER KEYWORDS 3", "text": "#93C763", "style": "bold"},
+          "131": {"name": "USER KEYWORDS 4", "text": "#93C763", "style": "bold"},
+          "132": {"name": "USER KEYWORDS 5", "text": "#93C763", "style": "bold"},
+          "133": {"name": "USER KEYWORDS 6", "text": "#93C763", "style": "bold"},
+          "134": {"name": "USER KEYWORDS 7", "text": "#93C763", "style": "bold"},
+          "135": {"name": "USER KEYWORDS 8", "text": "#93C763", "style": "bold"}
+        }
+      },
+      "cs": {
+        "parts": {
+          "5": {"name": "INSTRUCTION WORD", "style": "bold"},
+          "13": {"name": "VERBATIM", "text": "#E0E2E4"},
+          "17": {"name": "COMMENT DOC KEYWORD", "style": "bold"},
+          "18": {"name": "COMMENT DOC KEYWORD ERROR", "style": "bold"},
+          "23": {"name": "PREPROCESSOR COMMENT", "text": "#E0E2E4"},
+          "24": {"name": "PREPROCESSOR COMMENT DOC", "text": "#E0E2E4"},
+          "128": {"name": "USER KEYWORDS 1", "text": "#93C763", "style": "bold"},
+          "129": {"name": "USER KEYWORDS 2", "text": "#93C763", "style": "bold"},
+          "130": {"name": "USER KEYWORDS 3", "text": "#93C763", "style": "bold"},
+          "131": {"name": "USER KEYWORDS 4", "text": "#93C763", "style": "bold"},
+          "132": {"name": "USER KEYWORDS 5", "text": "#93C763", "style": "bold"},
+          "133": {"name": "USER KEYWORDS 6", "text": "#93C763", "style": "bold"},
+          "134": {"name": "USER KEYWORDS 7", "text": "#93C763", "style": "bold"},
+          "135": {"name": "USER KEYWORDS 8", "text": "#93C763", "style": "bold"}
+        }
+      },
+      "csound": {
+        "parts": {
+          "1": {"name": "COMMENT", "text": "#E0E2E4"},
+          "2": {"name": "NUMBER", "text": "#E0E2E4"},
+          "3": {"name": "OPERATOR", "text": "#E0E2E4"},
+          "4": {"name": "INSTR", "text": "#E0E2E4"},
+          "6": {"name": "OPCODE", "text": "#E0E2E4", "style": "bold"},
+          "7": {"name": "HEADER STATEMENT", "text": "#E0E2E4"},
+          "8": {"name": "USER KEYWORDS", "text": "#E0E2E4"},
+          "9": {"name": "COMMENT BLOCK", "text": "#E0E2E4"},
+          "10": {"name": "PARAMETER", "text": "#E0E2E4", "style": "bold"},
+          "11": {"name": "A-RATE VARIABLE", "text": "#E0E2E4"},
+          "12": {"name": "K-RATE VARIABLE", "text": "#E0E2E4"},
+          "13": {"name": "I-RATE VARIABLE", "text": "#E0E2E4"},
+          "14": {"name": "GLOBAL VARIABLE", "text": "#E0E2E4"},
+          "15": {"name": "END OF LINE WHERE STRING IS NOT CLOSED", "text": "#E0E2E4"}
+        }
+      },
+      "css": {
+        "parts": {
+          "1": {"name": "TAG", "text": "#D0D2B5"},
+          "2": {"name": "CLASS", "text": "#93C763"},
+          "3": {"name": "PSEUDOCLASS", "text": "#A082BD"},
+          "4": {"name": "UNKNOWN PSEUDOCLASS", "text": "#A082BD"},
+          "5": {"name": "OPERATOR", "text": "#9CB4AA"},
+          "7": {"name": "UNKNOWN IDENTIFIER", "text": "#678CB1"},
+          "8": {"name": "VALUE", "text": "#F0F0F0"},
+          "10": {"name": "ID", "text": "#D5AB55"},
+          "11": {"name": "IMPORTANT", "text": "#F3DB2E"},
+          "13": {"name": "DOUBLE STRING", "text": "#E0E2E4"},
+          "14": {"name": "SINGLE STRING", "text": "#E0E2E4"},
+          "16": {"name": "ATTRIBUTE", "text": "#E0E2E4"},
+          "18": {"name": "PSEUDOELEMENT", "text": "#E0E2E4"},
+          "20": {"name": "LEGACY PSEUDOELEMENT", "text": "#E0E2E4"},
+          "22": {"name": "MEDIA", "text": "#E0E2E4", "style": "bold"},
+          "23": {"name": "VARIABLE", "text": "#E0E2E4"}
+        }
+      },
+      "d": {
+        "parts": {
+          "1": {"name": "COMMENT", "text": "#E0E2E4"},
+          "2": {"name": "COMMENT LINE", "text": "#E0E2E4"},
+          "3": {"name": "COMMENT DOC", "text": "#E0E2E4"},
+          "4": {"name": "COMMENT NESTED", "text": "#E0E2E4"},
+          "5": {"name": "NUMBER", "text": "#E0E2E4"},
+          "6": {"name": "INSTRUCTION WORD", "text": "#E0E2E4", "style": "bold"},
+          "7": {"name": "KEYWORD1", "text": "#E0E2E4"},
+          "8": {"name": "KEYWORD2", "text": "#E0E2E4"},
+          "9": {"name": "KEYWORD3", "text": "#E0E2E4"},
+          "10": {"name": "STRING", "text": "#E0E2E4"},
+          "12": {"name": "CHARACTER", "text": "#E0E2E4"},
+          "13": {"name": "OPERATOR", "text": "#E0E2E4", "style": "bold"},
+          "15": {"name": "COMMENT LINE DOC", "text": "#E0E2E4"},
+          "16": {"name": "COMMENT DOC KEYWORD", "text": "#E0E2E4", "style": "bold"},
+          "17": {"name": "COMMENT DOC KEYWORD ERROR", "text": "#E0E2E4"},
+          "18": {"name": "STRING B", "text": "#E0E2E4"},
+          "19": {"name": "STRING R", "text": "#E0E2E4"},
+          "20": {"name": "KEYWORD4", "text": "#E0E2E4"},
+          "21": {"name": "KEYWORD5", "text": "#E0E2E4"},
+          "22": {"name": "KEYWORD6", "text": "#E0E2E4"}
+        }
+      },
+      "diff": {
+        "parts": {
+          "1": {"name": "COMMENT", "text": "#E0E2E4"},
+          "2": {"name": "COMMAND", "text": "#E0E2E4", "style": "bold"},
+          "4": {"name": "POSITION", "text": "#0080C0"},
+          "5": {"name": "DELETED", "text": "#FF8080"},
+          "6": {"name": "ADDED", "text": "#00FF40"}
+        }
+      },
+      "erlang": {
+        "parts": {
+          "1": {"name": "DEFAULT COMMENT", "text": "#E0E2E4"},
+          "2": {"name": "VARIABLE", "text": "#E0E2E4"},
+          "3": {"name": "NUMBER", "text": "#E0E2E4"},
+          "4": {"name": "RESERVED WORDS", "text": "#E0E2E4", "style": "bold"},
+          "5": {"name": "STRING", "text": "#E0E2E4"},
+          "6": {"name": "OPERATORS", "text": "#E0E2E4"},
+          "8": {"name": "FUNCTION NAME", "text": "#E0E2E4"},
+          "9": {"name": "CHARACTER", "text": "#E0E2E4"},
+          "10": {"name": "MACRO", "text": "#E0E2E4"},
+          "11": {"name": "RECORD", "text": "#E0E2E4", "style": "bold"},
+          "12": {"name": "PREPROCESSOR", "text": "#E0E2E4"},
+          "13": {"name": "NODE NAME", "text": "#E0E2E4"},
+          "14": {"name": "FUNCTION COMMENT", "text": "#E0E2E4"},
+          "15": {"name": "MODULE COMMENT", "text": "#E0E2E4"},
+          "16": {"name": "DOCUMENTATION HELPER IN COMMENT", "text": "#E0E2E4", "style": "bold"},
+          "17": {"name": "DOCUMENTATION MACRO IN COMMENT", "text": "#E0E2E4", "style": "bold italic"},
+          "19": {"name": "MACRO QUOTED", "text": "#E0E2E4"},
+          "20": {"name": "RECORD QUOTED", "text": "#E0E2E4", "style": "bold"},
+          "21": {"name": "NODE NAME QUOTED", "text": "#E0E2E4"},
+          "22": {"name": "BUILT-IN FUNCTIONS", "text": "#E0E2E4", "style": "bold"},
+          "23": {"name": "MODULE NAME", "text": "#E0E2E4"},
+          "24": {"name": "MODULE ATTRIBUTES", "text": "#E0E2E4"}
+        }
+      },
+      "errorlist": {
+        "parts": {
+          "1": {"name": "PYTHON Error", "text": "#FF0000"},
+          "2": {"name": "GCC Error", "text": "#FF0000"},
+          "3": {"name": "MS Error", "text": "#FF0000"},
+          "4": {"name": "CMD Error", "text": "#FF0000"},
+          "5": {"name": "BORLAND Error", "text": "#FF0000"},
+          "6": {"name": "PERL Error", "text": "#FF0000"},
+          "7": {"name": "NET Error", "text": "#FF0000"},
+          "8": {"name": "LUA Error", "text": "#FF0000"},
+          "9": {"name": "CTAG Error", "text": "#FF0000"},
+          "10": {"name": "DIFF Changed", "text": "#FF0080"},
+          "11": {"name": "DIFF Addition", "text": "#13A10E"},
+          "12": {"name": "DIFF Deletion", "text": "#CC0000"},
+          "13": {"name": "DIFF Message", "text": "#3A96DD"},
+          "14": {"name": "PHP Error", "text": "#FF0000"},
+          "15": {"name": "ELF Error", "text": "#FF0000"},
+          "16": {"name": "IFC Error", "text": "#FF0000"},
+          "17": {"name": "IFORT Error", "text": "#FF0000"},
+          "18": {"name": "ABSF Error", "text": "#FF0000"},
+          "19": {"name": "TIDY Error", "text": "#FF0000"},
+          "20": {"name": "JAVA Stack Error", "text": "#FF0000"},
+          "21": {"name": "VALUE Error", "text": "#FF0000"},
+          "22": {"name": "GCC Included-From Error", "text": "#FF0000"},
+          "23": {"name": "Escape Sequence", "text": "#C0C0C0"},
+          "24": {"name": "Unknown Escape Sequence", "text": "#FFFF78"},
+          "25": {"name": "GCC Excerpt Error", "text": "#FF0000"},
+          "26": {"name": "BASH Error", "text": "#FF0000"},
+          "40": {"name": "ANSI COLOR BLACK", "text": "#000000"},
+          "41": {"name": "ANSI COLOR RED", "text": "#CD0000"},
+          "42": {"name": "ANSI COLOR GREEN", "text": "#00CD00"},
+          "43": {"name": "ANSI COLOR BROWN", "text": "#AA5500"},
+          "44": {"name": "ANSI COLOR BLUE", "text": "#0000FF"},
+          "45": {"name": "ANSI COLOR MAGENTA", "text": "#CD00CD"},
+          "46": {"name": "ANSI COLOR CYAN", "text": "#008888"},
+          "47": {"name": "ANSI COLOR GRAY", "text": "#E5E5E5"},
+          "48": {"name": "ANSI COLOR DARK GRAY", "text": "#7F7F7F"},
+          "49": {"name": "ANSI COLOR BRIGHT RED", "text": "#FF0000"},
+          "50": {"name": "ANSI COLOR BRIGHT GREEN", "text": "#00FC00"},
+          "51": {"name": "ANSI COLOR YELLOW", "text": "#CCCC00"},
+          "52": {"name": "ANSI COLOR BRIGHT BLUE", "text": "#3B78FF"},
+          "53": {"name": "ANSI COLOR BRIGHT MAGENTA", "text": "#FF00FF"},
+          "54": {"name": "ANSI COLOR BRIGHT CYAN", "text": "#00CDCD"},
+          "55": {"name": "ANSI COLOR WHITE", "text": "#FFFFFF"}
+        }
+      },
+      "escript": {
+        "parts": {
+          "1": {"name": "COMMENT", "text": "#E0E2E4"},
+          "2": {"name": "LINE COMMENT", "text": "#E0E2E4"},
+          "3": {"name": "DOC COMMENT", "text": "#E0E2E4"},
+          "4": {"name": "NUMBER", "text": "#E0E2E4"},
+          "5": {"name": "KEYWORD", "text": "#E0E2E4"},
+          "6": {"name": "DOUBLE QUOTED STRING", "text": "#E0E2E4"},
+          "7": {"name": "OPERATORS", "text": "#E0E2E4"},
+          "9": {"name": "BRACES", "text": "#E0E2E4"},
+          "10": {"name": "KEYWORDS2", "text": "#E0E2E4"},
+          "11": {"name": "KEYWORDS3", "text": "#E0E2E4"}
+        }
+      },
+      "escseq": {
+        "parts": {
+          "1": {"name": "BLACK on DEFAULT", "text": "#000000"},
+          "2": {"name": "RED on DEFAULT", "text": "#CD0000"},
+          "3": {"name": "GREEN on DEFAULT", "text": "#00CD00"},
+          "4": {"name": "YELLOW on DEFAULT", "text": "#AA5500"},
+          "5": {"name": "BLUE on DEFAULT", "text": "#0000FF"},
+          "6": {"name": "MAGENTA on DEFAULT", "text": "#CD00CD"},
+          "7": {"name": "CYAN on DEFAULT", "text": "#008888"},
+          "8": {"name": "WHITE on DEFAULT", "text": "#E5E5E5"},
+          "9": {"name": "DEFAULT on BLACK", "background": "#000000"},
+          "10": {"name": "BLACK on BLACK", "text": "#000000", "background": "#000000"},
+          "11": {"name": "RED on BLACK", "text": "#CD0000", "background": "#000000"},
+          "12": {"name": "GREEN on BLACK", "text": "#00CD00", "background": "#000000"},
+          "13": {"name": "YELLOW on BLACK", "text": "#AA5500", "background": "#000000"},
+          "14": {"name": "BLUE on BLACK", "text": "#0000FF", "background": "#000000"},
+          "15": {"name": "MAGENTA on BLACK", "text": "#CD00CD", "background": "#000000"},
+          "16": {"name": "CYAN on BLACK", "text": "#008888", "background": "#000000"},
+          "17": {"name": "WHITE on BLACK", "text": "#E5E5E5", "background": "#000000"},
+          "18": {"name": "DEFAULT on RED", "background": "#CD0000"},
+          "19": {"name": "BLACK on RED", "text": "#000000", "background": "#CD0000"},
+          "20": {"name": "RED on RED", "text": "#CD0000", "background": "#CD0000"},
+          "21": {"name": "GREEN on RED", "text": "#00CD00", "background": "#CD0000"},
+          "22": {"name": "YELLOW on RED", "text": "#AA5500", "background": "#CD0000"},
+          "23": {"name": "BLUE on RED", "text": "#0000FF", "background": "#CD0000"},
+          "24": {"name": "MAGENTA on RED", "text": "#CD00CD", "background": "#CD0000"},
+          "25": {"name": "CYAN on RED", "text": "#008888", "background": "#CD0000"},
+          "26": {"name": "WHITE on RED", "text": "#E5E5E5", "background": "#CD0000"},
+          "27": {"name": "DEFAULT on GREEN", "background": "#00CD00"},
+          "28": {"name": "BLACK on GREEN", "text": "#000000", "background": "#00CD00"},
+          "29": {"name": "RED on GREEN", "text": "#CD0000", "background": "#00CD00"},
+          "30": {"name": "GREEN on GREEN", "text": "#00CD00", "background": "#00CD00"},
+          "40": {"name": "YELLOW on GREEN", "text": "#AA5500", "background": "#00CD00"},
+          "41": {"name": "BLUE on GREEN", "text": "#0000FF", "background": "#00CD00"},
+          "42": {"name": "MAGENTA on GREEN", "text": "#CD00CD", "background": "#00CD00"},
+          "43": {"name": "CYAN on GREEN", "text": "#008888", "background": "#00CD00"},
+          "44": {"name": "WHITE on GREEN", "text": "#E5E5E5", "background": "#00CD00"},
+          "45": {"name": "DEFAULT on YELLOW", "background": "#AA5500"},
+          "46": {"name": "BLACK on YELLOW", "text": "#000000", "background": "#AA5500"},
+          "47": {"name": "RED on YELLOW", "text": "#CD0000", "background": "#AA5500"},
+          "48": {"name": "GREEN on YELLOW", "text": "#00CD00", "background": "#AA5500"},
+          "49": {"name": "YELLOW on YELLOW", "text": "#AA5500", "background": "#AA5500"},
+          "50": {"name": "BLUE on YELLOW", "text": "#0000FF", "background": "#AA5500"},
+          "51": {"name": "MAGENTA on YELLOW", "text": "#CD00CD", "background": "#AA5500"},
+          "52": {"name": "CYAN on YELLOW", "text": "#008888", "background": "#AA5500"},
+          "53": {"name": "WHITE on YELLOW", "text": "#E5E5E5", "background": "#AA5500"},
+          "54": {"name": "DEFAULT on BLUE", "background": "#0000FF"},
+          "55": {"name": "BLACK on BLUE", "text": "#000000", "background": "#0000FF"},
+          "56": {"name": "RED on BLUE", "text": "#CD0000", "background": "#0000FF"},
+          "57": {"name": "GREEN on BLUE", "text": "#00CD00", "background": "#0000FF"},
+          "58": {"name": "YELLOW on BLUE", "text": "#AA5500", "background": "#0000FF"},
+          "59": {"name": "BLUE on BLUE", "text": "#0000FF", "background": "#0000FF"},
+          "60": {"name": "MAGENTA on BLUE", "text": "#CD00CD", "background": "#0000FF"},
+          "61": {"name": "CYAN on BLUE", "text": "#008888", "background": "#0000FF"},
+          "62": {"name": "WHITE on BLUE", "text": "#E5E5E5", "background": "#0000FF"},
+          "63": {"name": "DEFAULT on MAGENTA", "background": "#CD00CD"},
+          "64": {"name": "BLACK on MAGENTA", "text": "#000000", "background": "#CD00CD"},
+          "65": {"name": "RED on MAGENTA", "text": "#CD0000", "background": "#CD00CD"},
+          "66": {"name": "GREEN on MAGENTA", "text": "#00CD00", "background": "#CD00CD"},
+          "67": {"name": "YELLOW on MAGENTA", "text": "#AA5500", "background": "#CD00CD"},
+          "68": {"name": "BLUE on MAGENTA", "text": "#0000FF", "background": "#CD00CD"},
+          "69": {"name": "MAGENTA on MAGENTA", "text": "#CD00CD", "background": "#CD00CD"},
+          "70": {"name": "CYAN on MAGENTA", "text": "#008888", "background": "#CD00CD"},
+          "71": {"name": "WHITE on MAGENTA", "text": "#E5E5E5", "background": "#CD00CD"},
+          "72": {"name": "DEFAULT on CYAN", "background": "#008888"},
+          "73": {"name": "BLACK on CYAN", "text": "#000000", "background": "#008888"},
+          "74": {"name": "RED on CYAN", "text": "#CD0000", "background": "#008888"},
+          "75": {"name": "GREEN on CYAN", "text": "#00CD00", "background": "#008888"},
+          "76": {"name": "YELLOW on CYAN", "text": "#AA5500", "background": "#008888"},
+          "77": {"name": "BLUE on CYAN", "text": "#0000FF", "background": "#008888"},
+          "78": {"name": "MAGENTA on CYAN", "text": "#CD00CD", "background": "#008888"},
+          "79": {"name": "CYAN on CYAN", "text": "#008888", "background": "#008888"},
+          "80": {"name": "WHITE on CYAN", "text": "#E5E5E5", "background": "#008888"},
+          "81": {"name": "DEFAULT on WHITE", "background": "#FFFFFF"},
+          "82": {"name": "BLACK on WHITE", "text": "#000000", "background": "#FFFFFF"},
+          "83": {"name": "RED on WHITE", "text": "#CD0000", "background": "#FFFFFF"},
+          "84": {"name": "GREEN on WHITE", "text": "#00CD00", "background": "#FFFFFF"},
+          "85": {"name": "YELLOW on WHITE", "text": "#AA5500", "background": "#FFFFFF"},
+          "86": {"name": "BLUE on WHITE", "text": "#0000FF", "background": "#FFFFFF"},
+          "87": {"name": "MAGENTA on WHITE", "text": "#CD00CD", "background": "#FFFFFF"},
+          "88": {"name": "CYAN on WHITE", "text": "#008888", "background": "#FFFFFF"},
+          "89": {"name": "WHITE on WHITE", "text": "#E5E5E5", "background": "#FFFFFF"},
+          "90": {"name": "BOLD DEFAULT on DEFAULT", "style": "bold"},
+          "91": {"name": "BOLD BLACK on DEFAULT", "text": "#000000", "style": "bold"},
+          "92": {"name": "BOLD RED on DEFAULT", "text": "#CD0000", "style": "bold"},
+          "93": {"name": "BOLD GREEN on DEFAULT", "text": "#00CD00", "style": "bold"},
+          "94": {"name": "BOLD YELLOW on DEFAULT", "text": "#AA5500", "style": "bold"},
+          "95": {"name": "BOLD BLUE on DEFAULT", "text": "#0000FF", "style": "bold"},
+          "96": {"name": "BOLD MAGENTA on DEFAULT", "text": "#CD00CD", "style": "bold"},
+          "97": {"name": "BOLD CYAN on DEFAULT", "text": "#008888", "style": "bold"},
+          "98": {"name": "BOLD WHITE on DEFAULT", "text": "#E5E5E5", "style": "bold"},
+          "99": {"name": "BOLD DEFAULT on BLACK", "background": "#000000", "style": "bold"},
+          "100": {"name": "BOLD BLACK on BLACK", "text": "#000000", "background": "#000000", "style": "bold"},
+          "101": {"name": "BOLD RED on BLACK", "text": "#CD0000", "background": "#000000", "style": "bold"},
+          "102": {"name": "BOLD GREEN on BLACK", "text": "#00CD00", "background": "#000000", "style": "bold"},
+          "103": {"name": "BOLD YELLOW on BLACK", "text": "#AA5500", "background": "#000000", "style": "bold"},
+          "104": {"name": "BOLD BLUE on BLACK", "text": "#0000FF", "background": "#000000", "style": "bold"},
+          "105": {"name": "BOLD MAGENTA on BLACK", "text": "#CD00CD", "background": "#000000", "style": "bold"},
+          "106": {"name": "BOLD CYAN on BLACK", "text": "#008888", "background": "#000000", "style": "bold"},
+          "107": {"name": "BOLD WHITE on BLACK", "text": "#E5E5E5", "background": "#000000", "style": "bold"},
+          "108": {"name": "BOLD DEFAULT on RED", "background": "#CD0000", "style": "bold"},
+          "109": {"name": "BOLD BLACK on RED", "text": "#000000", "background": "#CD0000", "style": "bold"},
+          "110": {"name": "BOLD RED on RED", "text": "#CD0000", "background": "#CD0000", "style": "bold"},
+          "111": {"name": "BOLD GREEN on RED", "text": "#00CD00", "background": "#CD0000", "style": "bold"},
+          "112": {"name": "BOLD YELLOW on RED", "text": "#AA5500", "background": "#CD0000", "style": "bold"},
+          "113": {"name": "BOLD BLUE on RED", "text": "#0000FF", "background": "#CD0000", "style": "bold"},
+          "114": {"name": "BOLD MAGENTA on RED", "text": "#CD00CD", "background": "#CD0000", "style": "bold"},
+          "115": {"name": "BOLD CYAN on RED", "text": "#008888", "background": "#CD0000", "style": "bold"},
+          "116": {"name": "BOLD WHITE on RED", "text": "#E5E5E5", "background": "#CD0000", "style": "bold"},
+          "117": {"name": "BOLD DEFAULT on GREEN", "background": "#00CD00", "style": "bold"},
+          "118": {"name": "BOLD BLACK on GREEN", "text": "#000000", "background": "#00CD00", "style": "bold"},
+          "119": {"name": "BOLD RED on GREEN", "text": "#CD0000", "background": "#00CD00", "style": "bold"},
+          "120": {"name": "BOLD GREEN on GREEN", "text": "#00CD00", "background": "#00CD00", "style": "bold"},
+          "121": {"name": "BOLD YELLOW on GREEN", "text": "#AA5500", "background": "#00CD00", "style": "bold"},
+          "122": {"name": "BOLD BLUE on GREEN", "text": "#0000FF", "background": "#00CD00", "style": "bold"},
+          "123": {"name": "BOLD MAGENTA on GREEN", "text": "#CD00CD", "background": "#00CD00", "style": "bold"},
+          "124": {"name": "BOLD CYAN on GREEN", "text": "#008888", "background": "#00CD00", "style": "bold"},
+          "125": {"name": "BOLD WHITE on GREEN", "text": "#E5E5E5", "background": "#00CD00", "style": "bold"},
+          "126": {"name": "BOLD DEFAULT on YELLOW", "background": "#AA5500", "style": "bold"},
+          "127": {"name": "BOLD BLACK on YELLOW", "text": "#000000", "background": "#AA5500", "style": "bold"},
+          "128": {"name": "BOLD RED on YELLOW", "text": "#CD0000", "background": "#AA5500", "style": "bold"},
+          "129": {"name": "BOLD GREEN on YELLOW", "text": "#00CD00", "background": "#AA5500", "style": "bold"},
+          "130": {"name": "BOLD YELLOW on YELLOW", "text": "#AA5500", "background": "#AA5500", "style": "bold"},
+          "131": {"name": "BOLD BLUE on YELLOW", "text": "#0000FF", "background": "#AA5500", "style": "bold"},
+          "132": {"name": "BOLD MAGENTA on YELLOW", "text": "#CD00CD", "background": "#AA5500", "style": "bold"},
+          "133": {"name": "BOLD CYAN on YELLOW", "text": "#008888", "background": "#AA5500", "style": "bold"},
+          "134": {"name": "BOLD WHITE on YELLOW", "text": "#E5E5E5", "background": "#AA5500", "style": "bold"},
+          "135": {"name": "BOLD DEFAULT on BLUE", "background": "#0000FF", "style": "bold"},
+          "136": {"name": "BOLD BLACK on BLUE", "text": "#000000", "background": "#0000FF", "style": "bold"},
+          "137": {"name": "BOLD RED on BLUE", "text": "#CD0000", "background": "#0000FF", "style": "bold"},
+          "138": {"name": "BOLD GREEN on BLUE", "text": "#00CD00", "background": "#0000FF", "style": "bold"},
+          "139": {"name": "BOLD YELLOW on BLUE", "text": "#AA5500", "background": "#0000FF", "style": "bold"},
+          "140": {"name": "BOLD BLUE on BLUE", "text": "#0000FF", "background": "#0000FF", "style": "bold"},
+          "141": {"name": "BOLD MAGENTA on BLUE", "text": "#CD00CD", "background": "#0000FF", "style": "bold"},
+          "142": {"name": "BOLD CYAN on BLUE", "text": "#008888", "background": "#0000FF", "style": "bold"},
+          "143": {"name": "BOLD WHITE on BLUE", "text": "#E5E5E5", "background": "#0000FF", "style": "bold"},
+          "144": {"name": "BOLD DEFAULT on MAGENTA", "background": "#CD00CD", "style": "bold"},
+          "145": {"name": "BOLD BLACK on MAGENTA", "text": "#000000", "background": "#CD00CD", "style": "bold"},
+          "146": {"name": "BOLD RED on MAGENTA", "text": "#CD0000", "background": "#CD00CD", "style": "bold"},
+          "147": {"name": "BOLD GREEN on MAGENTA", "text": "#00CD00", "background": "#CD00CD", "style": "bold"},
+          "148": {"name": "BOLD YELLOW on MAGENTA", "text": "#AA5500", "background": "#CD00CD", "style": "bold"},
+          "149": {"name": "BOLD BLUE on MAGENTA", "text": "#0000FF", "background": "#CD00CD", "style": "bold"},
+          "150": {"name": "BOLD MAGENTA on MAGENTA", "text": "#CD00CD", "background": "#CD00CD", "style": "bold"},
+          "151": {"name": "BOLD CYAN on MAGENTA", "text": "#008888", "background": "#CD00CD", "style": "bold"},
+          "152": {"name": "BOLD WHITE on MAGENTA", "text": "#E5E5E5", "background": "#CD00CD", "style": "bold"},
+          "153": {"name": "BOLD DEFAULT on CYAN", "background": "#008888", "style": "bold"},
+          "154": {"name": "BOLD BLACK on CYAN", "text": "#000000", "background": "#008888", "style": "bold"},
+          "155": {"name": "BOLD RED on CYAN", "text": "#CD0000", "background": "#008888", "style": "bold"},
+          "156": {"name": "BOLD GREEN on CYAN", "text": "#00CD00", "background": "#008888", "style": "bold"},
+          "157": {"name": "BOLD YELLOW on CYAN", "text": "#AA5500", "background": "#008888", "style": "bold"},
+          "158": {"name": "BOLD BLUE on CYAN", "text": "#0000FF", "background": "#008888", "style": "bold"},
+          "159": {"name": "BOLD MAGENTA on CYAN", "text": "#CD00CD", "background": "#008888", "style": "bold"},
+          "160": {"name": "BOLD CYAN on CYAN", "text": "#008888", "background": "#008888", "style": "bold"},
+          "161": {"name": "BOLD WHITE on CYAN", "text": "#E5E5E5", "background": "#008888", "style": "bold"},
+          "162": {"name": "BOLD DEFAULT on WHITE", "background": "#FFFFFF", "style": "bold"},
+          "163": {"name": "BOLD BLACK on WHITE", "text": "#000000", "background": "#FFFFFF", "style": "bold"},
+          "164": {"name": "BOLD RED on WHITE", "text": "#CD0000", "background": "#FFFFFF", "style": "bold"},
+          "165": {"name": "BOLD GREEN on WHITE", "text": "#00CD00", "background": "#FFFFFF", "style": "bold"},
+          "166": {"name": "BOLD YELLOW on WHITE", "text": "#AA5500", "background": "#FFFFFF", "style": "bold"},
+          "167": {"name": "BOLD BLUE on WHITE", "text": "#0000FF", "background": "#FFFFFF", "style": "bold"},
+          "168": {"name": "BOLD MAGENTA on WHITE", "text": "#CD00CD", "background": "#FFFFFF", "style": "bold"},
+          "169": {"name": "BOLD CYAN on WHITE", "text": "#008888", "background": "#FFFFFF", "style": "bold"},
+          "170": {"name": "BOLD WHITE on WHITE", "text": "#E5E5E5", "background": "#FFFFFF", "style": "bold"},
+          "171": {"name": "Sequence Identifier", "text": "#C0C0C0"},
+          "172": {"name": "Sequence Unknown", "text": "#FFFF78"}
+        }
+      },
+      "fcST": {
+        "parts": {
+          "1": {"name": "COMMENT", "text": "#E0E2E4"},
+          "2": {"name": "COMMENT LINE", "text": "#E0E2E4"},
+          "3": {"name": "KEYWORD", "text": "#E0E2E4", "style": "bold"},
+          "4": {"name": "TYPE", "text": "#E0E2E4"},
+          "5": {"name": "FUNCTION", "text": "#E0E2E4"},
+          "6": {"name": "FUNCTION BLOCK", "text": "#E0E2E4", "style": "bold"},
+          "7": {"name": "NUMBER", "text": "#E0E2E4"},
+          "8": {"name": "HEX NUMBER", "text": "#E0E2E4"},
+          "9": {"name": "PRAGMA", "text": "#E0E2E4"},
+          "10": {"name": "OPERATOR", "text": "#E0E2E4", "style": "bold"},
+          "11": {"name": "CHARACTER", "text": "#E0E2E4"},
+          "12": {"name": "STRING", "text": "#E0E2E4"},
+          "13": {"name": "DOUBLE-QUOTED STRING", "text": "#E0E2E4"},
+          "14": {"name": "STRING EOL", "text": "#E0E2E4", "style": "bold"},
+          "16": {"name": "DATE AND TIME", "text": "#E0E2E4"},
+          "17": {"name": "VARIABLE", "text": "#E0E2E4"},
+          "18": {"name": "PRAGMA KEYWORD", "text": "#E0E2E4"}
+        }
+      },
+      "forth": {
+        "parts": {
+          "1": {"name": "COMMENT", "text": "#E0E2E4"},
+          "2": {"name": "ML COMMENT", "text": "#E0E2E4"},
+          "3": {"name": "IDENTIFIER", "style": "bold"},
+          "4": {"name": "CONTROL", "text": "#E0E2E4", "style": "bold"},
+          "5": {"name": "KEYWORDS", "text": "#E0E2E4", "style": "bold"},
+          "6": {"name": "DEFWORDS", "text": "#E0E2E4", "style": "bold"},
+          "7": {"name": "PREWORD1", "text": "#E0E2E4", "style": "bold"},
+          "8": {"name": "PREWORD2", "text": "#E0E2E4", "style": "bold"},
+          "9": {"name": "NUMBER", "text": "#E0E2E4"},
+          "10": {"name": "DOUBLE QUOTED STRING", "text": "#E0E2E4"},
+          "11": {"name": "LOCALE", "text": "#E0E2E4"}
+        }
+      },
+      "fortran": {
+        "parts": {
+          "4": {"name": "STRING2", "text": "#FF8409"},
+          "5": {"name": "STRINGEOL", "text": "#E0E2E4"},
+          "8": {"name": "INSTRUCTION WORD", "style": "bold"},
+          "9": {"name": "FUNCTION1", "text": "#E0E2E4"},
+          "10": {"name": "FUNCTION2", "text": "#E0E2E4"},
+          "13": {"name": "LABEL", "text": "#678CB1"},
+          "14": {"name": "CONTINUATION", "text": "#9FAC95"}
+        }
+      },
+      "fortran77": {
+        "parts": {
+          "4": {"name": "STRING2", "text": "#FF8409"},
+          "5": {"name": "STRINGEOL", "text": "#E0E2E4"},
+          "8": {"name": "INSTRUCTION WORD", "style": "bold"},
+          "9": {"name": "FUNCTION1", "text": "#E0E2E4"},
+          "10": {"name": "FUNCTION2", "text": "#E0E2E4"},
+          "13": {"name": "LABEL", "text": "#678CB1"},
+          "14": {"name": "CONTINUATION", "text": "#9FAC95"}
+        }
+      },
+      "freebasic": {
+        "parts": {
+          "1": {"name": "COMMENT", "text": "#E0E2E4"},
+          "2": {"name": "NUMBER", "text": "#E0E2E4"},
+          "3": {"name": "KEYWORD1", "text": "#E0E2E4", "style": "bold"},
+          "4": {"name": "STRING", "text": "#E0E2E4"},
+          "5": {"name": "PREPROCESSOR", "text": "#E0E2E4"},
+          "6": {"name": "OPERATOR", "text": "#E0E2E4"},
+          "10": {"name": "KEYWORD2", "text": "#E0E2E4"},
+          "11": {"name": "KEYWORD3", "text": "#E0E2E4"},
+          "12": {"name": "KEYWORD4", "text": "#E0E2E4"},
+          "17": {"name": "HEXNUMBER", "text": "#E0E2E4"},
+          "18": {"name": "BINNUMBER", "text": "#E0E2E4"}
+        }
+      },
+      "gdscript": {
+        "parts": {
+          "1": {"name": "COMMENT LINE", "text": "#E0E2E4"},
+          "2": {"name": "NUMBER", "text": "#E0E2E4"},
+          "3": {"name": "STRING", "text": "#E0E2E4"},
+          "4": {"name": "CHARACTER", "text": "#E0E2E4"},
+          "5": {"name": "WORD", "text": "#E0E2E4", "style": "bold"},
+          "6": {"name": "TRIPLE", "text": "#E0E2E4"},
+          "7": {"name": "TRIPLE DOUBLE", "text": "#E0E2E4"},
+          "8": {"name": "CLASS NAME", "text": "#E0E2E4", "style": "bold"},
+          "9": {"name": "FUNC NAME", "text": "#E0E2E4"},
+          "10": {"name": "OPERATOR", "text": "#E0E2E4", "style": "bold"},
+          "12": {"name": "COMMENT BLOCK", "text": "#E0E2E4"},
+          "13": {"name": "STRING EOL", "text": "#E0E2E4", "style": "bold"},
+          "14": {"name": "WORD2", "text": "#E0E2E4", "style": "bold"},
+          "15": {"name": "ANNOTATION", "text": "#E0E2E4"},
+          "16": {"name": "NODEPATH", "text": "#E0E2E4", "style": "bold"},
+          "128": {"name": "USER KEYWORDS 1", "text": "#E0E2E4", "style": "bold"},
+          "129": {"name": "USER KEYWORDS 2", "text": "#E0E2E4", "style": "bold"},
+          "130": {"name": "USER KEYWORDS 3", "text": "#E0E2E4", "style": "bold"},
+          "131": {"name": "USER KEYWORDS 4", "text": "#E0E2E4", "style": "bold"},
+          "132": {"name": "USER KEYWORDS 5", "text": "#E0E2E4", "style": "bold"},
+          "133": {"name": "USER KEYWORDS 6", "text": "#E0E2E4", "style": "bold"},
+          "134": {"name": "USER KEYWORDS 7", "text": "#E0E2E4", "style": "bold"},
+          "135": {"name": "USER KEYWORDS 8", "text": "#E0E2E4", "style": "bold"}
+        }
+      },
+      "go": {
+        "parts": {
+          "5": {"name": "INSTRUCTION WORD", "style": "bold"},
+          "13": {"name": "VERBATIM", "text": "#E0E2E4"},
+          "17": {"name": "COMMENT DOC KEYWORD", "style": "bold"},
+          "18": {"name": "COMMENT DOC KEYWORD ERROR", "style": "bold"},
+          "19": {"name": "PREDECLARED IDENTIFIERS", "text": "#678C67"},
+          "23": {"name": "PREPROCESSOR COMMENT", "text": "#E0E2E4"},
+          "24": {"name": "PREPROCESSOR COMMENT DOC", "text": "#E0E2E4"},
+          "128": {"name": "USER KEYWORDS 1", "text": "#93C763", "style": "bold"},
+          "129": {"name": "USER KEYWORDS 2", "text": "#93C763", "style": "bold"},
+          "130": {"name": "USER KEYWORDS 3", "text": "#93C763", "style": "bold"},
+          "131": {"name": "USER KEYWORDS 4", "text": "#93C763", "style": "bold"},
+          "132": {"name": "USER KEYWORDS 5", "text": "#93C763", "style": "bold"},
+          "133": {"name": "USER KEYWORDS 6", "text": "#93C763", "style": "bold"},
+          "134": {"name": "USER KEYWORDS 7", "text": "#93C763", "style": "bold"},
+          "135": {"name": "USER KEYWORDS 8", "text": "#93C763", "style": "bold"}
+        }
+      },
+      "gui4cli": {
+        "parts": {
+          "1": {"name": "COMMENT LINE", "text": "#E0E2E4"},
+          "2": {"name": "COMMENT", "text": "#E0E2E4"},
+          "3": {"name": "GLOBAL", "text": "#E0E2E4", "style": "bold"},
+          "4": {"name": "EVENT", "text": "#E0E2E4", "style": "bold"},
+          "5": {"name": "ATTRIBUTE", "text": "#E0E2E4"},
+          "6": {"name": "CONTROL", "text": "#E0E2E4"},
+          "7": {"name": "COMMAND", "text": "#E0E2E4"},
+          "8": {"name": "STRING", "text": "#E0E2E4"},
+          "9": {"name": "OPERATOR", "text": "#E0E2E4", "style": "bold"}
+        }
+      },
+      "haskell": {
+        "parts": {
+          "2": {"name": "KEYWORD", "style": "bold"},
+          "6": {"name": "CLASS", "text": "#E0E2E4"},
+          "7": {"name": "MODULE", "text": "#E0E2E4"},
+          "8": {"name": "CAPITAL", "text": "#E0E2E4"},
+          "9": {"name": "DATA", "text": "#E0E2E4"},
+          "10": {"name": "IMPORT", "text": "#E0E2E4"},
+          "12": {"name": "INSTANCE", "text": "#E0E2E4"}
+        }
+      },
+      "hollywood": {
+        "parts": {
+          "1": {"name": "COMMENT", "text": "#E0E2E4"},
+          "2": {"name": "COMMENT BLOCK", "text": "#E0E2E4"},
+          "3": {"name": "NUMBER", "text": "#E0E2E4"},
+          "4": {"name": "KEYWORD", "text": "#E0E2E4", "style": "bold"},
+          "5": {"name": "CORE API", "text": "#E0E2E4", "style": "bold"},
+          "6": {"name": "PLUGIN API", "text": "#E0E2E4", "style": "bold"},
+          "7": {"name": "PLUGIN METHOD", "text": "#E0E2E4", "style": "bold"},
+          "8": {"name": "STRING", "text": "#E0E2E4"},
+          "9": {"name": "STRING BLOCK", "text": "#E0E2E4"},
+          "10": {"name": "PREPROCESSOR", "text": "#E0E2E4", "style": "bold"},
+          "11": {"name": "OPERATOR", "text": "#E0E2E4"},
+          "13": {"name": "CONSTANT", "text": "#E0E2E4"},
+          "14": {"name": "HEXNUMBER", "text": "#E0E2E4"}
+        }
+      },
+      "html": {
+        "parts": {
+          "1": {"name": "TAG", "style": "bold"},
+          "2": {"name": "TAG UNKNOWN", "style": "bold"},
+          "3": {"name": "ATTRIBUTE", "text": "#B3B689", "style": "bold"},
+          "4": {"name": "ATTRIBUTE UNKNOWN", "text": "#B3B689", "style": "bold"},
+          "6": {"name": "DOUBLE STRING", "text": "#E1E2CF"},
+          "7": {"name": "SINGLE STRING", "text": "#E1E2CF"},
+          "11": {"name": "TAG END", "style": "bold"},
+          "17": {"name": "CDATA", "text": "#D0D2B5"},
+          "19": {"name": "VALUE", "text": "#FF8000"},
+          "20": {"name": "COMMENT XC", "text": "#EC7600"},
+          "21": {"name": "SGML DEFAULT", "text": "#ABBFD3", "background": "#181818"},
+          "22": {"name": "SGML COMMAND", "text": "#8CBBAD", "background": "#222222", "style": "bold"},
+          "23": {"name": "SGML 1ST PARAM", "text": "#B3B689", "background": "#222222"},
+          "24": {"name": "SGML DOUBLESTRING", "text": "#E1E2CF", "background": "#222222"},
+          "25": {"name": "SGML SIMPLESTRING", "text": "#E1E2CF", "background": "#222222"},
+          "31": {"name": "SGML BLOCK DEFAULT", "text": "#000000", "background": "#000000"},
+          "192": {"name": "USER TAGS1", "text": "#8CBBAD", "style": "bold"},
+          "193": {"name": "USER TAGS2", "text": "#8CBBAD", "style": "bold"},
+          "194": {"name": "USER TAGS3", "text": "#8CBBAD", "style": "bold"},
+          "195": {"name": "USER TAGS4", "text": "#8CBBAD", "style": "bold"},
+          "196": {"name": "USER ATTRIBUTES1", "text": "#B3B689", "style": "bold"},
+          "197": {"name": "USER ATTRIBUTES2", "text": "#B3B689", "style": "bold"},
+          "198": {"name": "USER ATTRIBUTES3", "text": "#B3B689", "style": "bold"},
+          "199": {"name": "USER ATTRIBUTES4", "text": "#B3B689", "style": "bold"}
+        }
+      },
+      "ihex": {
+        "parts": {
+          "3": {"name": "RECTYPE_UNKNOWN", "style": "italic"},
+          "10": {"name": "ADDRESSFIELD_UNKNOWN", "style": "italic"},
+          "12": {"name": "DATA_ODD", "style": "bold"},
+          "14": {"name": "DATA_UNKNOWN", "style": "italic"},
+          "18": {"name": "GARBAGE", "style": "italic"}
+        }
+      },
+      "ini": {
+        "parts": {
+          "2": {"name": "SECTION", "text": "#A082BD", "style": "bold"},
+          "4": {"name": "DEFVAL", "text": "#FFCD22"},
+          "5": {"name": "KEY", "text": "#E0E2E4", "style": "italic"}
+        }
+      },
+      "inno": {
+        "parts": {
+          "2": {"name": "KEYWORD", "style": "bold"},
+          "3": {"name": "PARAMETER", "text": "#E0E2E4"},
+          "5": {"name": "PREPROCESSOR", "text": "#E0E2E4"},
+          "6": {"name": "PREPROCESSOR INLINE", "text": "#E0E2E4"},
+          "9": {"name": "KEYWORD USER", "text": "#E0E2E4"},
+          "11": {"name": "STRING SINGLE", "text": "#FF8409"}
+        }
+      },
+      "java": {
+        "parts": {
+          "5": {"name": "INSTRUCTION WORD", "style": "bold"},
+          "13": {"name": "VERBATIM", "text": "#E0E2E4"},
+          "17": {"name": "COMMENT DOC KEYWORD", "style": "bold"},
+          "18": {"name": "COMMENT DOC KEYWORD ERROR", "style": "bold"},
+          "128": {"name": "USER KEYWORDS 1", "text": "#93C763", "style": "bold"},
+          "129": {"name": "USER KEYWORDS 2", "text": "#93C763", "style": "bold"},
+          "130": {"name": "USER KEYWORDS 3", "text": "#93C763", "style": "bold"},
+          "131": {"name": "USER KEYWORDS 4", "text": "#93C763", "style": "bold"},
+          "132": {"name": "USER KEYWORDS 5", "text": "#93C763", "style": "bold"},
+          "133": {"name": "USER KEYWORDS 6", "text": "#93C763", "style": "bold"},
+          "134": {"name": "USER KEYWORDS 7", "text": "#93C763", "style": "bold"},
+          "135": {"name": "USER KEYWORDS 8", "text": "#93C763", "style": "bold"}
+        }
+      },
+      "javascript": {
+        "parts": {
+          "42": {"name": "COMMENT", "text": "#818E96"},
+          "43": {"name": "COMMENT LINE", "text": "#818E96"},
+          "47": {"name": "KEYWORD", "style": "bold"},
+          "51": {"name": "STRINGEOL", "text": "#E0E2E4"},
+          "200": {"name": "USER KEYWORDS 1", "text": "#93C763", "style": "bold"},
+          "201": {"name": "USER KEYWORDS 2", "text": "#93C763", "style": "bold"},
+          "202": {"name": "USER KEYWORDS 3", "text": "#93C763", "style": "bold"},
+          "203": {"name": "USER KEYWORDS 4", "text": "#93C763", "style": "bold"},
+          "204": {"name": "USER KEYWORDS 5", "text": "#93C763", "style": "bold"},
+          "205": {"name": "USER KEYWORDS 6", "text": "#93C763", "style": "bold"},
+          "206": {"name": "USER KEYWORDS 7", "text": "#93C763", "style": "bold"},
+          "207": {"name": "USER KEYWORDS 8", "text": "#93C763", "style": "bold"}
+        }
+      },
+      "javascript.js": {
+        "parts": {
+          "1": {"name": "COMMENT", "text": "#818E96"},
+          "2": {"name": "COMMENT LINE", "text": "#818E96"},
+          "5": {"name": "INSTRUCTION WORD", "style": "bold"},
+          "6": {"name": "STRING", "text": "#E0E2E4"},
+          "10": {"name": "OPERATOR", "style": "bold"},
+          "14": {"name": "REGEX", "style": "bold"},
+          "16": {"name": "TYPE WORD", "text": "#93C763"},
+          "17": {"name": "COMMENT DOC KEYWORD", "style": "bold"},
+          "19": {"name": "WINDOW INSTRUCTION", "text": "#E0E2E4", "style": "bold"},
+          "20": {"name": "STRING RAW", "style": "bold italic"},
+          "128": {"name": "USER KEYWORDS 1", "text": "#93C763", "style": "bold"},
+          "129": {"name": "USER KEYWORDS 2", "text": "#93C763", "style": "bold"},
+          "130": {"name": "USER KEYWORDS 3", "text": "#93C763", "style": "bold"},
+          "131": {"name": "USER KEYWORDS 4", "text": "#93C763", "style": "bold"},
+          "132": {"name": "USER KEYWORDS 5", "text": "#93C763", "style": "bold"},
+          "133": {"name": "USER KEYWORDS 6", "text": "#93C763", "style": "bold"},
+          "134": {"name": "USER KEYWORDS 7", "text": "#93C763", "style": "bold"},
+          "135": {"name": "USER KEYWORDS 8", "text": "#93C763", "style": "bold"}
+        }
+      },
+      "json": {
+        "parts": {
+          "3": {"name": "STRING EOL", "text": "#808080"},
+          "5": {"name": "ESCAPE SEQUENCE", "text": "#FF8409", "style": "bold"},
+          "6": {"name": "LINE COMMENT", "text": "#008000"},
+          "7": {"name": "BLOCK COMMENT", "text": "#008000"},
+          "10": {"name": "COMPACT IRI", "text": "#0000A0", "style": "bold"},
+          "11": {"name": "KEYWORD", "style": "bold"},
+          "12": {"name": "LD KEYWORD", "text": "#FF0000"},
+          "13": {"name": "ERROR", "text": "#D03565"}
+        }
+      },
+      "kix": {
+        "parts": {
+          "3": {"name": "STRING2", "text": "#FF8409"},
+          "6": {"name": "MACRO", "text": "#E0E2E4"},
+          "7": {"name": "INSTRUCTION WORD", "style": "bold"},
+          "8": {"name": "FUNCTION", "text": "#E0E2E4"}
+        }
+      },
+      "latex": {
+        "parts": {
+          "1": {"name": "COMMAND", "text": "#E0E2E4", "style": "bold"},
+          "2": {"name": "TAG OPENING", "text": "#E0E2E4", "style": "bold"},
+          "3": {"name": "MATH INLINE", "text": "#E0E2E4"},
+          "4": {"name": "COMMENT", "text": "#E0E2E4"},
+          "5": {"name": "TAG CLOSING", "text": "#E0E2E4", "style": "bold"},
+          "6": {"name": "MATH BLOCK", "text": "#E0E2E4"},
+          "7": {"name": "COMMENT BLOCK", "text": "#E0E2E4"},
+          "8": {"name": "VERBATIM SEGMENT", "text": "#E0E2E4"},
+          "9": {"name": "SHORT COMMAND", "text": "#E0E2E4", "style": "bold"},
+          "10": {"name": "SPECIAL CHAR", "text": "#E0E2E4"},
+          "11": {"name": "COMMAND OPTIONAL ARGUMENT", "text": "#E0E2E4"}
+        }
+      },
+      "lisp": {
+        "parts": {
+          "3": {"name": "FUNCTION WORD", "style": "bold"},
+          "4": {"name": "FUNCTION WORD2", "text": "#E0E2E4", "style": "bold"},
+          "8": {"name": "STRINGEOL", "text": "#E0E2E4"},
+          "11": {"name": "SPECIAL", "text": "#E0E2E4"}
+        }
+      },
+      "lua": {
+        "parts": {
+          "5": {"name": "INSTRUCTION WORD", "style": "bold"},
+          "7": {"name": "CHARACTER", "text": "#FF8409"},
+          "8": {"name": "LITERAL STRING", "text": "#C29F56"},
+          "20": {"name": "LABEL", "style": "bold"},
+          "128": {"name": "USER KEYWORDS 5", "text": "#93C763", "style": "bold"},
+          "129": {"name": "USER KEYWORDS 6", "text": "#93C763", "style": "bold"},
+          "130": {"name": "USER KEYWORDS 7", "text": "#93C763", "style": "bold"},
+          "131": {"name": "USER KEYWORDS 8", "text": "#93C763", "style": "bold"}
+        }
+      },
+      "makefile": {
+        "parts": {
+          "5": {"name": "TARGET", "text": "#93C763"},
+          "9": {"name": "IDEOL", "text": "#D39745"}
+        }
+      },
+      "matlab": {
+        "words": {
+          "instre1": "endfunction endif"
+        },
+        "parts": {
+          "2": {"name": "COMMAND", "text": "#E0E2E4"},
+          "4": {"name": "INSTRUCTION WORD", "style": "bold"},
+          "5": {"name": "STRING", "text": "#FF8409"}
+        }
+      },
+      "mmixal": {
+        "parts": {
+          "1": {"name": "COMMENT", "text": "#E0E2E4"},
+          "3": {"name": "OPCODE", "text": "#E0E2E4"},
+          "5": {"name": "VALID OPCODE", "text": "#E0E2E4", "style": "bold"},
+          "9": {"name": "NUMBER", "text": "#E0E2E4"},
+          "11": {"name": "CHAR", "text": "#E0E2E4"},
+          "12": {"name": "STRING", "text": "#E0E2E4"},
+          "13": {"name": "REGISTER", "text": "#E0E2E4"},
+          "14": {"name": "HEXADECIMAL NUMBER", "text": "#E0E2E4"},
+          "15": {"name": "OPERATOR", "text": "#E0E2E4", "style": "bold"},
+          "16": {"name": "SYMBOL", "text": "#E0E2E4"},
+          "17": {"name": "COMMENT OTHERWISE", "text": "#E0E2E4"}
+        }
+      },
+      "mssql": {
+        "parts": {
+          "1": {"name": "COMMENT", "text": "#E0E2E4", "style": "italic"},
+          "2": {"name": "COMMENT LINE", "text": "#E0E2E4", "style": "italic"},
+          "3": {"name": "NUMBER", "text": "#E0E2E4"},
+          "4": {"name": "STRING", "text": "#E0E2E4", "style": "italic"},
+          "5": {"name": "OPERATOR", "text": "#E0E2E4", "style": "bold"},
+          "7": {"name": "VARIABLE", "text": "#E0E2E4"},
+          "8": {"name": "COL NAME", "text": "#E0E2E4"},
+          "9": {"name": "STATEMENT", "text": "#E0E2E4", "style": "bold"},
+          "10": {"name": "DATA TYPE", "text": "#E0E2E4"},
+          "11": {"name": "SYSTEM TABLE", "text": "#E0E2E4"},
+          "12": {"name": "GLOBAL", "text": "#E0E2E4"},
+          "13": {"name": "FUNCTION", "text": "#E0E2E4"},
+          "14": {"name": "SYSTEM STORED PROC", "text": "#E0E2E4"},
+          "16": {"name": "COL NAME IN []'s", "text": "#E0E2E4", "style": "italic"}
+        }
+      },
+      "nim": {
+        "parts": {
+          "1": {"name": "COMMENT", "text": "#E0E2E4"},
+          "2": {"name": "NUMBER", "text": "#E0E2E4"},
+          "3": {"name": "STRING", "text": "#E0E2E4"},
+          "4": {"name": "SINGLE QUOTED STRING", "text": "#E0E2E4"},
+          "5": {"name": "KEYWORD", "text": "#E0E2E4", "style": "bold"},
+          "6": {"name": "TRIPLE QUOTES", "text": "#E0E2E4"},
+          "7": {"name": "TRIPLE DOUBLE QUOTES", "text": "#E0E2E4"},
+          "8": {"name": "CLASS NAME DEFINITION", "text": "#E0E2E4", "style": "bold"},
+          "9": {"name": "FUNCTION OR METHOD NAME DEFINITION", "text": "#E0E2E4", "style": "bold"},
+          "10": {"name": "OPERATORS", "text": "#E0E2E4", "style": "bold"},
+          "12": {"name": "COMMENT-BLOCKS", "text": "#E0E2E4"},
+          "13": {"name": "END OF LINE WHERE STRING IS NOT CLOSED", "text": "#E0E2E4"},
+          "14": {"name": "HIGHLIGHTED IDENTIFIERS", "text": "#E0E2E4"},
+          "15": {"name": "DECORATORS", "text": "#E0E2E4"}
+        }
+      },
+      "nncrontab": {
+        "parts": {
+          "1": {"name": "COMMENT", "text": "#E0E2E4"},
+          "2": {"name": "TASK START/END", "text": "#E0E2E4"},
+          "3": {"name": "SECTION KEYWORDS", "style": "bold"},
+          "4": {"name": "KEYWORDS", "text": "#E0E2E4", "style": "bold"},
+          "5": {"name": "MODIFICATORS", "text": "#E0E2E4", "style": "italic"},
+          "6": {"name": "ASTERISK", "text": "#E0E2E4", "style": "bold"},
+          "7": {"name": "NUMBER", "text": "#E0E2E4"},
+          "8": {"name": "DOUBLE QUOTED STRING", "text": "#E0E2E4"},
+          "9": {"name": "ENVIRONMENT VARIABLE", "text": "#E0E2E4"}
+        }
+      },
+      "nsis": {
+        "parts": {
+          "3": {"name": "STRING LEFT QUOTE", "text": "#E0E2E4"},
+          "4": {"name": "STRING RIGHT QUOTE", "text": "#E0E2E4"},
+          "5": {"name": "FUNCTION", "text": "#93C763", "style": "bold"},
+          "7": {"name": "LABEL", "text": "#D39745"},
+          "8": {"name": "USER DEFINED", "text": "#E0E2E4"},
+          "9": {"name": "SECTION", "text": "#D955C1"},
+          "10": {"name": "SUBSECTION", "text": "#E0E2E4"},
+          "11": {"name": "IF DEFINE", "text": "#E0E2E4"},
+          "12": {"name": "MACRO", "text": "#E0E2E4"},
+          "13": {"name": "STRING VAR", "text": "#E0E2E4"},
+          "15": {"name": "SECTION GROUP", "text": "#E0E2E4"},
+          "16": {"name": "PAGE EX", "text": "#E0E2E4"},
+          "17": {"name": "FUNCTION DEFINITIONS", "text": "#A082BD", "style": "bold"},
+          "18": {"name": "COMMENT", "text": "#6C788C"}
+        }
+      },
+      "objc": {
+        "parts": {
+          "5": {"name": "INSTRUCTION WORD", "style": "bold"},
+          "13": {"name": "VERBATIM", "text": "#E0E2E4"},
+          "17": {"name": "COMMENT DOC KEYWORD", "style": "bold"},
+          "18": {"name": "COMMENT DOC KEYWORD ERROR", "style": "bold"},
+          "19": {"name": "DIRECTIVE", "text": "#E0E2E4"},
+          "20": {"name": "QUALIFIER", "text": "#ABBFD3"}
+        }
+      },
+      "oscript": {
+        "parts": {
+          "1": {"name": "SINGLE-LINE COMMENT", "text": "#E0E2E4"},
+          "2": {"name": "MULTI-LINE COMMENT", "text": "#E0E2E4"},
+          "3": {"name": "#IFDEF DOC AND #ENDIF", "text": "#E0E2E4"},
+          "4": {"name": "PREPROCESSOR DIRECTIVE", "text": "#E0E2E4"},
+          "5": {"name": "NUMBER", "text": "#E0E2E4"},
+          "6": {"name": "STRING SINGLE QUOTES", "text": "#E0E2E4"},
+          "7": {"name": "STRING DOUBLE QUOTES", "text": "#E0E2E4"},
+          "8": {"name": "CONSTANT LITERAL", "text": "#E0E2E4"},
+          "10": {"name": "SERVER-GLOBAL VARIABLE (PREFIXED BY $)", "text": "#E0E2E4"},
+          "11": {"name": "LANGUAGE NATIVE KEYWORD OR RESERVED WORD", "text": "#E0E2E4", "style": "bold"},
+          "12": {"name": "OPERATOR; EITHER SYMBOLIC OR LITERAL", "text": "#E0E2E4", "style": "bold"},
+          "14": {"name": "TYPE", "text": "#E0E2E4"},
+          "15": {"name": "FUNCTION", "text": "#E0E2E4"},
+          "16": {"name": "STATIC BUILT-IN OBJECT", "text": "#E0E2E4"},
+          "17": {"name": "OBJECT PROPERTY", "text": "#E0E2E4"},
+          "18": {"name": "OBJECT METHOD", "text": "#E0E2E4"}
+        }
+      },
+      "pascal": {
+        "parts": {
+          "6": {"name": "PREPROCESSOR2", "text": "#9473B5"},
+          "9": {"name": "INSTRUCTION WORD", "style": "bold"},
+          "12": {"name": "CHARACTER", "text": "#E0E2E4"},
+          "14": {"name": "ASM", "text": "#D39745"}
+        }
+      },
+      "perl": {
+        "parts": {
+          "3": {"name": "POD", "text": "#E0E2E4"},
+          "7": {"name": "STRING SINGLEQUOTE", "text": "#FF8409"},
+          "11": {"name": "IDENTIFIER", "style": "bold"},
+          "13": {"name": "ARRAY", "text": "#5899C0"},
+          "14": {"name": "HASH", "text": "#5AB9BE"},
+          "15": {"name": "SYMBOL TABLE", "text": "#E0E2E4"},
+          "18": {"name": "REGEX SUBSTITUTION", "text": "#E0E2E4"},
+          "20": {"name": "STRING BACKTICKS", "text": "#E0E2E4"},
+          "21": {"name": "DATA SECTION", "text": "#E0E2E4"},
+          "22": {"name": "HEREDOC DELIMITER", "text": "#E0E2E4", "style": "bold"},
+          "23": {"name": "HEREDOC SINGLEQUOTE", "text": "#E0E2E4", "style": "italic"},
+          "24": {"name": "HEREDOC DOUBLEQUOTE", "text": "#E0E2E4"},
+          "25": {"name": "HEREDOC BACKTICK", "text": "#E0E2E4"},
+          "26": {"name": "STRING Q", "text": "#E0E2E4", "style": "italic"},
+          "27": {"name": "STRING QQ", "text": "#E0E2E4"},
+          "28": {"name": "STRING QX", "text": "#E0E2E4"},
+          "29": {"name": "STRING QR", "text": "#E0E2E4"},
+          "30": {"name": "STRING QW", "text": "#E0E2E4"},
+          "31": {"name": "POD VERBATIM", "text": "#E0E2E4"},
+          "40": {"name": "PROTOTYPE", "text": "#E0E2E4", "style": "bold"},
+          "41": {"name": "FORMAT IDENTIFIER", "text": "#E0E2E4", "style": "italic"},
+          "42": {"name": "FORMAT BODY", "text": "#E0E2E4"},
+          "43": {"name": "VAR IN STRING", "text": "#E0E2E4", "style": "bold italic"},
+          "44": {"name": "TRANSLATION", "text": "#E0E2E4"},
+          "54": {"name": "VAR IN REGEX", "text": "#E0E2E4", "style": "bold italic"},
+          "55": {"name": "VAR IN REGEX SUBSTITUTION", "text": "#E0E2E4", "style": "bold italic"},
+          "57": {"name": "VAR IN BACKTICKS", "text": "#E0E2E4", "style": "bold italic"},
+          "61": {"name": "VAR IN HEREDOC DOUBLEQUOTE", "text": "#E0E2E4", "style": "bold italic"},
+          "62": {"name": "VAR IN HEREDOC BACKTICK", "text": "#E0E2E4", "style": "bold italic"},
+          "64": {"name": "VAR IN STRING QQ", "text": "#E0E2E4", "style": "bold italic"},
+          "65": {"name": "VAR IN STRING QX", "text": "#E0E2E4", "style": "bold italic"},
+          "66": {"name": "VAR IN STRING QR", "text": "#E0E2E4", "style": "bold italic"}
+        }
+      },
+      "php": {
+        "parts": {
+          "18": {"name": "QUESTION MARK", "text": "#D955C1", "style": "bold"},
+          "104": {"name": "COMPLEX VARIABLE", "text": "#E0E2E4", "style": "bold"},
+          "120": {"name": "SIMPLE STRING", "text": "#FF8409"},
+          "121": {"name": "KEYWORDS", "style": "bold"},
+          "126": {"name": "STRING VARIABLE", "text": "#D39745"},
+          "208": {"name": "USER KEYWORDS 1", "text": "#93C763", "style": "bold"},
+          "209": {"name": "USER KEYWORDS 2", "text": "#93C763", "style": "bold"},
+          "210": {"name": "USER KEYWORDS 3", "text": "#93C763", "style": "bold"},
+          "211": {"name": "USER KEYWORDS 4", "text": "#93C763", "style": "bold"},
+          "212": {"name": "USER KEYWORDS 5", "text": "#93C763", "style": "bold"},
+          "213": {"name": "PREDEFINED", "text": "#93C763", "style": "bold"},
+          "214": {"name": "FUNCS AND METHODS 1", "text": "#93C763", "style": "bold"},
+          "215": {"name": "FUNCS AND METHODS 2", "text": "#93C763", "style": "bold"}
+        }
+      },
+      "postscript": {
+        "parts": {
+          "2": {"name": "DSC COMMENT", "text": "#E0E2E4"},
+          "3": {"name": "DSC VALUE", "text": "#E0E2E4"},
+          "6": {"name": "INSTRUCTION", "style": "bold"},
+          "7": {"name": "LITERAL", "text": "#E0E2E4"},
+          "8": {"name": "IMMEVAL", "text": "#E0E2E4"},
+          "9": {"name": "PAREN ARRAY", "text": "#E0E2E4"},
+          "10": {"name": "PAREN DICT", "text": "#E0E2E4"},
+          "11": {"name": "PAREN PROC", "text": "#E0E2E4"},
+          "13": {"name": "HEX STRING", "text": "#E0E2E4"},
+          "14": {"name": "BASE85 STRING", "text": "#E0E2E4"}
+        }
+      },
+      "powershell": {
+        "parts": {
+          "1": {"name": "COMMENT", "text": "#7D8C93"},
+          "5": {"name": "VARIABLE", "style": "bold"},
+          "6": {"name": "OPERATOR", "style": "bold"},
+          "8": {"name": "INSTRUCTION WORD", "text": "#E0E2E4", "style": "bold"},
+          "9": {"name": "CMDLET", "text": "#E0E2E4"},
+          "10": {"name": "ALIAS", "text": "#E0E2E4"},
+          "11": {"name": "FUNCTION", "text": "#E0E2E4"},
+          "12": {"name": "USER KEYWORDS", "text": "#E0E2E4"},
+          "13": {"name": "COMMENT STREAM", "text": "#E0E2E4"},
+          "14": {"name": "HERE STRING", "text": "#E0E2E4"},
+          "15": {"name": "HERE CHARACTER", "text": "#E0E2E4"},
+          "16": {"name": "COMMENT DOC KEYWORD", "text": "#E0E2E4", "style": "bold"}
+        }
+      },
+      "props": {
+        "parts": {
+          "2": {"name": "SECTION", "text": "#A082BD"},
+          "4": {"name": "DEFVAL", "text": "#E0E2E4"},
+          "5": {"name": "KEY", "text": "#E0E2E4", "style": "italic"}
+        }
+      },
+      "purebasic": {
+        "parts": {
+          "1": {"name": "COMMENT", "text": "#E0E2E4"},
+          "2": {"name": "NUMBER", "text": "#E0E2E4"},
+          "3": {"name": "KEYWORD1", "text": "#E0E2E4"},
+          "4": {"name": "STRING", "text": "#E0E2E4"},
+          "6": {"name": "OPERATOR", "text": "#E0E2E4"},
+          "10": {"name": "KEYWORD2", "text": "#E0E2E4"},
+          "11": {"name": "KEYWORD3", "text": "#E0E2E4"},
+          "12": {"name": "KEYWORD4", "text": "#E0E2E4"},
+          "13": {"name": "CONSTANT", "text": "#E0E2E4"},
+          "17": {"name": "HEXNUMBER", "text": "#E0E2E4"},
+          "18": {"name": "BINNUMBER", "text": "#E0E2E4"}
+        }
+      },
+      "python": {
+        "words": {
+          "instre1": "True False"
+        },
+        "parts": {
+          "4": {"name": "CHARACTER", "text": "#FF8409"},
+          "5": {"name": "KEYWORDS", "style": "bold"},
+          "6": {"name": "TRIPLE", "text": "#66747B"},
+          "7": {"name": "TRIPLE DOUBLE", "text": "#66747B"},
+          "8": {"name": "CLASS NAME", "style": "bold"},
+          "9": {"name": "DEF NAME", "style": "bold"},
+          "13": {"name": "STRINGEOL", "text": "#E0E2E4"},
+          "14": {"name": "BUILTINS", "text": "#E0E2E4"},
+          "15": {"name": "DECORATOR", "text": "#E0E2E4", "style": "italic"},
+          "17": {"name": "F CHARACTER", "text": "#FF8409"},
+          "18": {"name": "F TRIPLE", "text": "#66747B"},
+          "19": {"name": "F TRIPLEDOUBLE", "text": "#66747B"},
+          "20": {"name": "ATTRIBUTE", "text": "#E0E2E4", "style": "italic"},
+          "128": {"name": "USER KEYWORDS 1", "text": "#E0E2E4", "style": "bold"},
+          "129": {"name": "USER KEYWORDS 2", "text": "#E0E2E4", "style": "bold"},
+          "130": {"name": "USER KEYWORDS 3", "text": "#E0E2E4", "style": "bold"},
+          "131": {"name": "USER KEYWORDS 4", "text": "#E0E2E4", "style": "bold"},
+          "132": {"name": "USER KEYWORDS 5", "text": "#E0E2E4", "style": "bold"},
+          "133": {"name": "USER KEYWORDS 6", "text": "#E0E2E4", "style": "bold"},
+          "134": {"name": "USER KEYWORDS 7", "text": "#E0E2E4", "style": "bold"},
+          "135": {"name": "USER KEYWORDS 8", "text": "#E0E2E4", "style": "bold"}
+        }
+      },
+      "r": {
+        "parts": {
+          "2": {"name": "KEYWORD", "style": "bold"},
+          "4": {"name": "REC PKG FUNCTION", "text": "#A082BD"},
+          "8": {"name": "OPERATOR", "style": "bold"},
+          "10": {"name": "INFIX", "text": "#D955C1"},
+          "11": {"name": "INFIXEOL", "text": "#FF0000"},
+          "12": {"name": "BACKTICKS", "text": "#E0E2E4"},
+          "15": {"name": "ESCAPESEQUENCE", "text": "#EBD6EB"},
+          "128": {"name": "BUILTIN OBJECTS", "text": "#F7D253"},
+          "129": {"name": "USER OBJECTS", "text": "#F7D253"},
+          "130": {"name": "USER FUNCTIONS 1", "text": "#D39745"},
+          "131": {"name": "USER FUNCTIONS 2", "text": "#D39745"},
+          "132": {"name": "USER FUNCTIONS 3", "text": "#D39745"},
+          "133": {"name": "USER FUNCTIONS 4", "text": "#D39745"},
+          "134": {"name": "USER FUNCTIONS 5", "text": "#D39745"},
+          "135": {"name": "USER FUNCTIONS 6", "text": "#D39745"}
+        }
+      },
+      "raku": {
+        "parts": {
+          "4": {"name": "POD", "text": "#E0E2E4"},
+          "5": {"name": "CHARACTER", "text": "#FF8409"},
+          "6": {"name": "HEREDOC Q", "text": "#E0E2E4", "style": "italic"},
+          "7": {"name": "HEREDOC QQ", "text": "#E0E2E4"},
+          "9": {"name": "STRING Q", "text": "#E0E2E4", "style": "italic"},
+          "10": {"name": "STRING QQ", "text": "#E0E2E4"},
+          "11": {"name": "STRING Q_LANG", "text": "#E0E2E4"},
+          "12": {"name": "STRING VAR", "text": "#E0E2E4", "style": "bold italic"},
+          "14": {"name": "REGEX VAR", "text": "#E0E2E4", "style": "bold italic"},
+          "15": {"name": "ADVERB", "text": "#A082BD"},
+          "20": {"name": "FUNCTION", "text": "#93C763"},
+          "21": {"name": "IDENTIFIER", "style": "bold"},
+          "22": {"name": "TYPEDEF", "text": "#93C763"},
+          "23": {"name": "MU", "text": "#EC7600"},
+          "24": {"name": "POSITIONAL", "text": "#E0E2E4"},
+          "25": {"name": "ASSOCIATIVE", "text": "#E0E2E4"},
+          "26": {"name": "CALLABLE", "text": "#E0E2E4", "style": "bold"}
+        }
+      },
+      "rc": {
+        "parts": {
+          "5": {"name": "INSTRUCTION WORD", "style": "bold"},
+          "13": {"name": "VERBATIM", "text": "#E0E2E4"},
+          "17": {"name": "COMMENT DOC KEYWORD", "style": "bold"},
+          "18": {"name": "COMMENT DOC KEYWORD ERROR", "style": "bold"},
+          "23": {"name": "PREPROCESSOR COMMENT", "text": "#E0E2E4"},
+          "24": {"name": "PREPROCESSOR COMMENT DOC", "text": "#E0E2E4"},
+          "128": {"name": "USER KEYWORDS 1", "text": "#93C763", "style": "bold"},
+          "129": {"name": "USER KEYWORDS 2", "text": "#93C763", "style": "bold"},
+          "130": {"name": "USER KEYWORDS 3", "text": "#93C763", "style": "bold"},
+          "131": {"name": "USER KEYWORDS 4", "text": "#93C763", "style": "bold"},
+          "132": {"name": "USER KEYWORDS 5", "text": "#93C763", "style": "bold"},
+          "133": {"name": "USER KEYWORDS 6", "text": "#93C763", "style": "bold"},
+          "134": {"name": "USER KEYWORDS 7", "text": "#93C763", "style": "bold"},
+          "135": {"name": "USER KEYWORDS 8", "text": "#93C763", "style": "bold"}
+        }
+      },
+      "rebol": {
+        "parts": {
+          "0": {"name": "ANY OTHER TEXT", "style": "bold"},
+          "1": {"name": "LINE COMMENT", "text": "#E0E2E4"},
+          "2": {"name": "BLOCK COMMENT", "text": "#E0E2E4"},
+          "3": {"name": "PREFACE", "style": "bold"},
+          "4": {"name": "OPERATORS", "text": "#E0E2E4", "style": "bold"},
+          "5": {"name": "CHARACTERS", "text": "#E0E2E4"},
+          "6": {"name": "STRING WITH QUOTES", "text": "#E0E2E4"},
+          "7": {"name": "STRING WITH BRACES", "text": "#E0E2E4"},
+          "8": {"name": "NUMBER", "text": "#E0E2E4"},
+          "9": {"name": "PAIR ( 800X600 )", "text": "#E0E2E4"},
+          "10": {"name": "TUPLE ( 127.0.0.1 )", "text": "#E0E2E4"},
+          "11": {"name": "BINARY ( 16#{1A803F59} )", "text": "#E0E2E4"},
+          "12": {"name": "MONEY", "text": "#E0E2E4"},
+          "13": {"name": "ISSUE { #123-CD-456 }", "text": "#E0E2E4"},
+          "14": {"name": "TAG { <TITLE HEIGHT=100> }", "text": "#E0E2E4"},
+          "15": {"name": "FILE { %/C/WINNT/SOME.DLL }", "text": "#E0E2E4"},
+          "16": {"name": "EMAIL { JOE@MAIL.DOM }", "text": "#E0E2E4"},
+          "17": {"name": "URL { FTP://THERE.DOM }", "text": "#E0E2E4"},
+          "18": {"name": "DATE { 17-FEB-2004 1/3/99 }", "text": "#E0E2E4"},
+          "19": {"name": "TIME { 12:30 11:22:59 01:59:59.123 }", "text": "#E0E2E4"},
+          "21": {"name": "KEYWORD (ALL)", "text": "#E0E2E4", "style": "bold"},
+          "22": {"name": "KEYWORD (TEST FUNCTIONS)", "text": "#E0E2E4", "style": "bold"},
+          "23": {"name": "KEYWORD (DATATYPES)", "text": "#E0E2E4", "style": "bold"},
+          "24": {"name": "KEYWORD 4", "text": "#E0E2E4"},
+          "25": {"name": "KEYWORD 5", "text": "#E0E2E4"},
+          "26": {"name": "KEYWORD 6", "text": "#E0E2E4"},
+          "27": {"name": "KEYWORD 7", "text": "#E0E2E4"}
+        }
+      },
+      "registry": {
+        "parts": {
+          "1": {"name": "COMMENT", "text": "#E0E2E4"},
+          "2": {"name": "VALUE NAME", "text": "#E0E2E4"},
+          "3": {"name": "STRING", "text": "#E0E2E4"},
+          "4": {"name": "HEX DIGIT", "text": "#E0E2E4"},
+          "5": {"name": "VALUE TYPE", "text": "#E0E2E4", "style": "bold"},
+          "8": {"name": "ESCAPED CHARACTERS IN STRINGS", "text": "#E0E2E4", "style": "bold"},
+          "9": {"name": "GUID IN KEY PATH", "text": "#E0E2E4"},
+          "10": {"name": "GUID IN STRING", "text": "#E0E2E4"},
+          "11": {"name": "PARAMETER", "text": "#E0E2E4"},
+          "12": {"name": "OPERATORS", "text": "#E0E2E4", "style": "bold"}
+        }
+      },
+      "ruby": {
+        "words": {
+          "instre1": "if else for while"
+        },
+        "parts": {
+          "3": {"name": "POD", "text": "#E0E2E4"},
+          "5": {"name": "INSTRUCTION", "style": "bold"},
+          "7": {"name": "CHARACTER", "text": "#FF8409"},
+          "8": {"name": "CLASS NAME", "style": "bold"},
+          "9": {"name": "DEF NAME", "style": "bold"},
+          "13": {"name": "GLOBAL", "text": "#E0E2E4"},
+          "14": {"name": "SYMBOL", "text": "#E0E2E4"},
+          "15": {"name": "MODULE NAME", "text": "#E0E2E4"},
+          "16": {"name": "INSTANCE VAR", "text": "#B6C8DA"},
+          "17": {"name": "CLASS VAR", "text": "#E0E2E4"},
+          "18": {"name": "BACKTICKS", "text": "#E0E2E4"},
+          "19": {"name": "DATA SECTION", "text": "#E0E2E4"},
+          "24": {"name": "STRING Q", "text": "#E0E2E4"}
+        }
+      },
+      "rust": {
+        "parts": {
+          "0": {"name": "WHITESPACE", "text": "#DCDCCC"},
+          "1": {"name": "BLOCK COMMENT", "text": "#818E96"},
+          "2": {"name": "LINE COMMENT", "text": "#818E96"},
+          "3": {"name": "BLOCK DOC COMMENT", "text": "#818E96"},
+          "4": {"name": "LINE DOC COMMENT", "text": "#818E96"},
+          "6": {"name": "KEYWORDS 1", "style": "bold"},
+          "7": {"name": "KEYWORDS 2", "text": "#93C763", "style": "bold"},
+          "8": {"name": "KEYWORDS 3", "text": "#93C763"},
+          "9": {"name": "KEYWORDS 4", "text": "#93C763"},
+          "10": {"name": "KEYWORDS 5", "text": "#93C763"},
+          "11": {"name": "KEYWORDS 6", "text": "#93C763", "style": "bold italic"},
+          "12": {"name": "KEYWORDS 7", "text": "#93C763", "style": "bold italic"},
+          "15": {"name": "CHARACTER", "text": "#D39745"},
+          "16": {"name": "OPERATOR", "style": "bold"},
+          "18": {"name": "LIFETIME", "text": "#E0E2E4"},
+          "19": {"name": "MACRO", "text": "#93C763"},
+          "20": {"name": "LEXICAL ERROR", "text": "#EBD6EB"},
+          "21": {"name": "BYTE STRING", "style": "bold italic"},
+          "22": {"name": "RAW BYTE STRING", "style": "bold italic"},
+          "23": {"name": "BYTE CHARACTER", "text": "#D39745"},
+          "25": {"name": "RAW C STRING", "style": "bold italic"}
+        }
+      },
+      "sas": {
+        "parts": {
+          "6": {"name": "IDENTIFIER", "style": "bold"},
+          "7": {"name": "STRING", "text": "#E0E2E4"},
+          "11": {"name": "MACRO", "text": "#5AB9BE"},
+          "12": {"name": "MACRO KEYWORD", "text": "#5899C0"},
+          "13": {"name": "FUNCTION", "text": "#E0E2E4", "style": "bold"},
+          "14": {"name": "MACRO FUNCTION", "text": "#E0E2E4", "style": "italic"}
+        }
+      },
+      "scheme": {
+        "parts": {
+          "3": {"name": "FUNCTION WORD", "style": "bold"},
+          "4": {"name": "FUNCTION WORD2", "text": "#E0E2E4", "style": "bold"},
+          "5": {"name": "SYMBOL", "text": "#B3B689", "style": "bold"},
+          "10": {"name": "OPERATOR", "text": "#B3B689", "style": "bold"},
+          "11": {"name": "SPECIAL", "text": "#678CB1"}
+        }
+      },
+      "searchResult": {
+        "parts": {
+          "1": {"name": "Search Header", "text": "#A6ABB3", "background": "#3A4649", "style": "bold"},
+          "2": {"name": "File Header", "text": "#78838B", "background": "#2F383C", "style": "bold"},
+          "3": {"name": "Line Number", "text": "#FFCD22"},
+          "4": {"name": "Hit Word", "text": "#678CB1", "style": "bold underline"},
+          "5": {"name": "Selected Line", "text": "#FF8409", "background": "#2F393C", "style": "bold"},
+          "6": {"name": "Current line background colour", "background": "#2F393C"}
+        }
+      },
+      "smalltalk": {
+        "parts": {
+          "4": {"name": "SYMBOL", "text": "#E0E2E4"},
+          "6": {"name": "BOOL", "text": "#E0E2E4"},
+          "7": {"name": "SELF", "text": "#E0E2E4"},
+          "8": {"name": "SUPER", "text": "#E0E2E4"},
+          "9": {"name": "NIL", "text": "#E0E2E4"},
+          "10": {"name": "GLOBAL", "text": "#E0E2E4"},
+          "11": {"name": "RETURN", "text": "#E0E2E4"},
+          "12": {"name": "SPECIAL", "text": "#E0E2E4"},
+          "13": {"name": "KWS END", "text": "#E0E2E4"},
+          "16": {"name": "SPECIAL SELECTOR", "text": "#E0E2E4"}
+        }
+      },
+      "spice": {
+        "parts": {
+          "2": {"name": "KEYWORD", "text": "#E0E2E4"},
+          "3": {"name": "KEYWORD2", "text": "#E0E2E4", "style": "bold"},
+          "4": {"name": "KEYWORD3", "text": "#E0E2E4"},
+          "5": {"name": "NUMBER", "text": "#E0E2E4"},
+          "6": {"name": "OPERATORS (DELIMITERS)", "text": "#E0E2E4", "style": "bold"},
+          "7": {"name": "VALUE", "text": "#E0E2E4"},
+          "8": {"name": "COMMENT", "text": "#E0E2E4"}
+        }
+      },
+      "sql": {
+        "parts": {
+          "3": {"name": "COMMENT DOC", "text": "#66747B"},
+          "5": {"name": "KEYWORD", "style": "bold"},
+          "16": {"name": "USER1", "text": "#93C763", "style": "bold"},
+          "19": {"name": "KEYWORD2", "text": "#007FFF", "style": "bold"},
+          "24": {"name": "Q OPERATOR", "text": "#EC7600"}
+        }
+      },
+      "srec": {
+        "parts": {
+          "3": {"name": "RECTYPE_UNKNOWN", "style": "italic"},
+          "10": {"name": "ADDRESSFIELD_UNKNOWN", "style": "italic"},
+          "12": {"name": "DATA_ODD", "style": "bold"},
+          "14": {"name": "DATA_UNKNOWN", "style": "italic"},
+          "18": {"name": "GARBAGE", "style": "italic"}
+        }
+      },
+      "swift": {
+        "parts": {
+          "1": {"name": "COMMENT", "text": "#E0E2E4"},
+          "2": {"name": "COMMENT LINE", "text": "#E0E2E4"},
+          "3": {"name": "COMMENT DOC", "text": "#E0E2E4"},
+          "4": {"name": "NUMBER", "text": "#E0E2E4"},
+          "5": {"name": "INSTRUCTION WORD", "text": "#E0E2E4", "style": "bold"},
+          "6": {"name": "STRING", "text": "#E0E2E4"},
+          "7": {"name": "CHARACTER", "text": "#E0E2E4"},
+          "9": {"name": "PREPROCESSOR", "text": "#E0E2E4"},
+          "10": {"name": "OPERATOR", "text": "#E0E2E4", "style": "bold"},
+          "13": {"name": "VERBATIM", "text": "#E0E2E4"},
+          "14": {"name": "REGEX", "text": "#E0E2E4", "style": "bold"},
+          "15": {"name": "COMMENT LINE DOC", "text": "#E0E2E4"},
+          "16": {"name": "TYPE WORD", "text": "#E0E2E4"},
+          "17": {"name": "COMMENT DOC KEYWORD", "text": "#E0E2E4", "style": "bold"},
+          "18": {"name": "COMMENT DOC KEYWORD ERROR", "text": "#E0E2E4"},
+          "23": {"name": "PREPROCESSOR COMMENT", "text": "#E0E2E4"},
+          "24": {"name": "PREPROCESSOR COMMENT DOC", "text": "#E0E2E4"},
+          "128": {"name": "USER KEYWORDS 1", "text": "#E0E2E4", "style": "bold"},
+          "129": {"name": "USER KEYWORDS 2", "text": "#E0E2E4", "style": "bold"},
+          "130": {"name": "USER KEYWORDS 3", "text": "#E0E2E4", "style": "bold"},
+          "131": {"name": "USER KEYWORDS 4", "text": "#E0E2E4", "style": "bold"},
+          "132": {"name": "USER KEYWORDS 5", "text": "#E0E2E4", "style": "bold"},
+          "133": {"name": "USER KEYWORDS 6", "text": "#E0E2E4", "style": "bold"},
+          "134": {"name": "USER KEYWORDS 7", "text": "#E0E2E4", "style": "bold"},
+          "135": {"name": "USER KEYWORDS 8", "text": "#E0E2E4", "style": "bold"}
+        }
+      },
+      "tcl": {
+        "parts": {
+          "4": {"name": "WORD IN QUOTE", "style": "bold"},
+          "6": {"name": "OPERATOR", "text": "#EC7600"},
+          "7": {"name": "IDENTIFIER", "text": "#FF8409"},
+          "8": {"name": "SUBSTITUTION", "text": "#E0E2E4"},
+          "9": {"name": "SUB BRACE", "text": "#A082BD"},
+          "11": {"name": "EXPAND", "text": "#E0E2E4"},
+          "13": {"name": "iTCL KEYWORD", "text": "#93C763", "style": "bold"},
+          "14": {"name": "TK KEYWORD", "text": "#93C763"},
+          "15": {"name": "TK COMMAND", "text": "#93C763", "style": "bold"},
+          "16": {"name": "USER1", "text": "#93C763", "style": "bold"},
+          "17": {"name": "USER2", "text": "#93C763", "style": "bold"},
+          "18": {"name": "USER3", "text": "#93C763", "style": "bold"},
+          "19": {"name": "USER4", "text": "#93C763", "style": "bold"},
+          "20": {"name": "COMMENT BOX", "style": "bold"},
+          "21": {"name": "BLOCK COMMENT", "style": "bold"}
+        }
+      },
+      "tehex": {
+        "parts": {
+          "3": {"name": "RECTYPE_UNKNOWN", "style": "italic"},
+          "10": {"name": "ADDRESSFIELD_UNKNOWN", "style": "italic"},
+          "12": {"name": "DATA_ODD", "style": "bold"},
+          "18": {"name": "GARBAGE", "style": "italic"}
+        }
+      },
+      "tex": {
+        "parts": {
+          "1": {"name": "SPECIAL", "text": "#E0E2E4"},
+          "2": {"name": "GROUP", "text": "#678CB1"},
+          "4": {"name": "COMMAND", "style": "bold"}
+        }
+      },
+      "toml": {
+        "parts": {
+          "0": {"name": "DEFAULT", "text": "#FF0000"},
+          "1": {"name": "COMMENT", "text": "#69B45C", "style": "italic"},
+          "2": {"name": "IDENTIFIER", "text": "#C0C0C0"},
+          "3": {"name": "KEYWORD", "text": "#B76FFF", "style": "bold"},
+          "4": {"name": "NUMBER", "text": "#FF8000"},
+          "5": {"name": "TABLE", "text": "#FED750", "style": "bold"},
+          "6": {"name": "KEY", "text": "#8CC6FF", "style": "bold"},
+          "7": {"name": "ERROR", "text": "#FF0000", "style": "underline"},
+          "8": {"name": "OPERATOR", "text": "#C0C0C0", "style": "bold"},
+          "9": {"name": "STRING SQ", "text": "#CE9B9B", "style": "bold"},
+          "10": {"name": "STRING DQ", "text": "#CE9B9B", "style": "bold"},
+          "11": {"name": "TRIPLE STRING SQ", "text": "#CE9B9B", "style": "bold"},
+          "12": {"name": "TRIPLE STRING DQ", "text": "#CE9B9B", "style": "bold"},
+          "13": {"name": "ESCAPE CHAR", "text": "#00FF00"},
+          "14": {"name": "DATETIME", "text": "#A0FAC7", "style": "bold"}
+        }
+      },
+      "txt2tags": {
+        "parts": {
+          "2": {"name": "STRONG", "style": "bold"},
+          "4": {"name": "EM1 (ITALIC)", "style": "italic"},
+          "6": {"name": "H1", "style": "bold"},
+          "7": {"name": "H2", "style": "bold"},
+          "8": {"name": "H3", "style": "bold"},
+          "9": {"name": "H4", "style": "bold"},
+          "10": {"name": "H5", "style": "bold"},
+          "11": {"name": "H6", "style": "bold"},
+          "12": {"name": "PRECHAR (NOT USED)", "style": "bold"},
+          "13": {"name": "ULIST", "text": "#E0E2E4"},
+          "14": {"name": "OLIST", "text": "#E0E2E4"},
+          "15": {"name": "BLOCKQUOTE", "text": "#E0E2E4"},
+          "17": {"name": "HRULE", "text": "#E0E2E4"},
+          "18": {"name": "LINK", "text": "#E0E2E4", "style": "italic"},
+          "19": {"name": "CODE", "text": "#E0E2E4"},
+          "20": {"name": "CODE2", "text": "#E0E2E4"},
+          "21": {"name": "CODEBLOCK", "text": "#E0E2E4"},
+          "22": {"name": "COMMENT", "text": "#E0E2E4"},
+          "23": {"name": "OPTION", "text": "#E0E2E4"},
+          "24": {"name": "PREPROC", "text": "#E0E2E4"},
+          "25": {"name": "POSTPROC", "text": "#E0E2E4"}
+        }
+      },
+      "typescript": {
+        "parts": {
+          "1": {"name": "COMMENT", "text": "#E0E2E4"},
+          "2": {"name": "COMMENT LINE", "text": "#E0E2E4"},
+          "3": {"name": "COMMENT DOC", "text": "#E0E2E4"},
+          "4": {"name": "NUMBER", "text": "#E0E2E4"},
+          "5": {"name": "INSTRUCTION WORD", "text": "#E0E2E4", "style": "bold"},
+          "6": {"name": "STRING", "text": "#E0E2E4"},
+          "7": {"name": "CHARACTER", "text": "#E0E2E4"},
+          "10": {"name": "OPERATOR", "text": "#E0E2E4", "style": "bold"},
+          "13": {"name": "VERBATIM", "text": "#E0E2E4"},
+          "14": {"name": "REGEX", "text": "#E0E2E4", "style": "bold"},
+          "15": {"name": "COMMENT LINE DOC", "text": "#E0E2E4"},
+          "16": {"name": "TYPE WORD", "text": "#E0E2E4"},
+          "17": {"name": "COMMENT DOC KEYWORD", "text": "#E0E2E4", "style": "bold"},
+          "18": {"name": "COMMENT DOC KEYWORD ERROR", "text": "#E0E2E4"},
+          "19": {"name": "WINDOW INSTRUCTION", "text": "#E0E2E4", "style": "bold"},
+          "20": {"name": "STRING RAW", "text": "#E0E2E4"},
+          "128": {"name": "USER KEYWORDS 1", "text": "#E0E2E4", "style": "bold"},
+          "129": {"name": "USER KEYWORDS 2", "text": "#E0E2E4", "style": "bold"},
+          "130": {"name": "USER KEYWORDS 3", "text": "#E0E2E4", "style": "bold"},
+          "131": {"name": "USER KEYWORDS 4", "text": "#E0E2E4", "style": "bold"},
+          "132": {"name": "USER KEYWORDS 5", "text": "#E0E2E4", "style": "bold"},
+          "133": {"name": "USER KEYWORDS 6", "text": "#E0E2E4", "style": "bold"},
+          "134": {"name": "USER KEYWORDS 7", "text": "#E0E2E4", "style": "bold"},
+          "135": {"name": "USER KEYWORDS 8", "text": "#E0E2E4", "style": "bold"}
+        }
+      },
+      "vb": {
+        "parts": {
+          "3": {"name": "WORD", "style": "bold"},
+          "8": {"name": "DATE", "text": "#E0E2E4"}
+        }
+      },
+      "verilog": {
+        "parts": {
+          "5": {"name": "INSTRUCTION WORD", "style": "bold"},
+          "7": {"name": "KEYWORD", "text": "#E0E2E4"},
+          "12": {"name": "STRING EOL", "text": "#E0E2E4", "style": "bold"},
+          "19": {"name": "USER", "text": "#E0E2E4"}
+        }
+      },
+      "vhdl": {
+        "parts": {
+          "7": {"name": "STRING EOL", "text": "#E0E2E4"},
+          "8": {"name": "INSTRUCTION", "style": "bold"},
+          "9": {"name": "STD OPERATOR", "text": "#E0E2E4"},
+          "10": {"name": "ATTRIBUTE", "text": "#E0E2E4"},
+          "11": {"name": "STD FUNCTION", "text": "#E0E2E4"},
+          "12": {"name": "STD PACKAGE", "text": "#E0E2E4"},
+          "13": {"name": "STD TYPE", "text": "#E0E2E4"},
+          "14": {"name": "USER DEFINE", "text": "#E0E2E4"},
+          "15": {"name": "COMMENT BLOCK", "text": "#E0E2E4"}
+        }
+      },
+      "visualprolog": {
+        "parts": {
+          "1": {"name": "MAJOR", "text": "#E0E2E4"},
+          "2": {"name": "MINOR", "text": "#E0E2E4"},
+          "3": {"name": "DIRECTIVE", "text": "#E0E2E4"},
+          "4": {"name": "COMMENT BLOCK", "text": "#E0E2E4"},
+          "5": {"name": "COMMENT LINE", "text": "#E0E2E4"},
+          "6": {"name": "COMMENT KEY", "text": "#E0E2E4"},
+          "7": {"name": "COMMENT KEY ERROR", "text": "#E0E2E4"},
+          "9": {"name": "VARIABLE", "text": "#E0E2E4"},
+          "10": {"name": "ANONYMOUS", "text": "#E0E2E4"},
+          "11": {"name": "NUMBER", "text": "#E0E2E4"},
+          "12": {"name": "OPERATOR", "text": "#E0E2E4"},
+          "13": {"name": "CHARACTER", "text": "#E0E2E4"},
+          "16": {"name": "STRING", "text": "#E0E2E4"},
+          "17": {"name": "STRING ESCAPE", "text": "#E0E2E4"},
+          "19": {"name": "STRING EOL OPEN", "text": "#E0E2E4"},
+          "20": {"name": "STRING VERBATIM", "text": "#E0E2E4"},
+          "21": {"name": "STRING VERBATIM SPECIAL", "text": "#E0E2E4"},
+          "22": {"name": "STRING VERBATIM EOL", "text": "#E0E2E4"}
+        }
+      },
+      "xml": {
+        "parts": {
+          "1": {"name": "TAG", "text": "#678CB1", "style": "bold"},
+          "2": {"name": "TAG UNKNOWN", "text": "#678CB1", "style": "bold"},
+          "3": {"name": "ATTRIBUTE", "text": "#B3B689", "style": "bold"},
+          "4": {"name": "ATTRIBUTE UNKNOWN", "text": "#B3B689", "style": "bold"},
+          "6": {"name": "DOUBLE STRING", "text": "#E1E2CF"},
+          "7": {"name": "SINGLE STRING", "text": "#E1E2CF"},
+          "11": {"name": "TAG END", "text": "#678CB1", "style": "bold"},
+          "12": {"name": "XML START", "text": "#ABBFD3", "style": "bold"},
+          "13": {"name": "XML END", "text": "#ABBFD3", "style": "bold"},
+          "17": {"name": "CDATA", "text": "#D5E6F0"},
+          "21": {"name": "SGML DEFAULT", "text": "#ABBFD3", "background": "#181818"},
+          "22": {"name": "SGML COMMAND", "text": "#8CBBAD", "background": "#222222", "style": "bold"},
+          "23": {"name": "SGML 1ST PARAM", "text": "#B3B689", "background": "#222222"},
+          "24": {"name": "SGML DOUBLESTRING", "text": "#E1E2CF", "background": "#222222"},
+          "25": {"name": "SGML SIMPLESTRING", "text": "#E1E2CF", "background": "#222222"},
+          "31": {"name": "SGML BLOCK DEFAULT", "text": "#000000", "background": "#000000"},
+          "192": {"name": "USER ATTRIBUTES 1", "text": "#B3B689", "style": "bold"},
+          "193": {"name": "USER ATTRIBUTES 2", "text": "#B3B689", "style": "bold"},
+          "194": {"name": "USER ATTRIBUTES 3", "text": "#B3B689", "style": "bold"},
+          "195": {"name": "USER ATTRIBUTES 4", "text": "#B3B689", "style": "bold"},
+          "196": {"name": "USER ATTRIBUTES 5", "text": "#B3B689", "style": "bold"},
+          "197": {"name": "USER ATTRIBUTES 6", "text": "#B3B689", "style": "bold"},
+          "198": {"name": "USER ATTRIBUTES 7", "text": "#B3B689", "style": "bold"},
+          "199": {"name": "USER ATTRIBUTES 8", "text": "#B3B689", "style": "bold"}
+        }
+      },
+      "yaml": {
+        "parts": {
+          "2": {"name": "IDENTIFIER", "style": "bold"},
+          "3": {"name": "INSTRUCTION WORD", "style": "bold"},
+          "5": {"name": "REFERENCE", "text": "#A082BD"},
+          "7": {"name": "TEXT", "text": "#E0E2E4"}
+        }
+      }
+    }
+  }
+}

@@ -6,9 +6,10 @@
 # Copyright (C) 2026 Rob Vandenberg
 #
 # --- Version ------------------------------------------------------------
-# build_in_container.sh 1.0.137
+# build_in_container.sh 1.2.154
 #
 # --- Version history ----------------------------------------------------
+# v1.2.154: The theme files, which stand with the tests now
 # v1.0.137: Qt's tls plugins, so the update reaches GitHub
 # v0.2.116: The licences of Source Code Pro and Roboto Mono
 # v0.2.114: The licence of the fonts of Cascadia
@@ -41,7 +42,7 @@ stop() {
 # Only what a build needs is copied in, never the whole folder: of Scintilla, Lexilla and Boost.Regex only their code and licence.
 rm -rf /work
 mkdir -p /work
-tar -C /src -cf - CMakeLists.txt LICENSE cmake src art data fonts packaging translations \
+tar -C /src -cf - CMakeLists.txt LICENSE cmake src art data fonts packaging translations tests/data/themes \
     third_party/scintilla/License.txt third_party/scintilla/include third_party/scintilla/src \
     third_party/scintilla/qt/ScintillaEditBase \
     third_party/lexilla/License.txt third_party/lexilla/include third_party/lexilla/src third_party/lexilla/lexlib \

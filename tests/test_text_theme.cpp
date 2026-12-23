@@ -9,9 +9,10 @@
 #include <QtTest>
 
 // --- Version ------------------------------------------------------------
-// test_text_theme.cpp 0.2.123
+// test_text_theme.cpp 1.2.154
 
 // --- Version history ----------------------------------------------------
+// v1.2.154: The theme files stand with the tests
 // v0.2.123: The new default themes, Chrono Light and Chrono Dark
 // v0.0.19: Initial release
 
@@ -148,8 +149,8 @@ void TestTextTheme::theShippedDataHoldsNoForbiddenName()
     }
     QVERIFY(!names.isEmpty());
     QStringList files{QStringLiteral(CHRONO_TEXT_DATA "/langs.xml")};
-    for (const QString &name : QDir(QStringLiteral(CHRONO_TEXT_DATA "/themes")).entryList({"*.xml"}))
-        files.append(QStringLiteral(CHRONO_TEXT_DATA "/themes/") + name);
+    for (const QString &name : QDir(QStringLiteral(CHRONO_TEXT_OLD_THEMES)).entryList({"*.xml"}))
+        files.append(QStringLiteral(CHRONO_TEXT_OLD_THEMES "/") + name);
     QCOMPARE(files.size(), 26);
     for (const QString &path : files) {
         QFile file(path);

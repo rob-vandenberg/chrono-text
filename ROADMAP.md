@@ -106,6 +106,10 @@ editor theme only; the UI theme is step 37 (decision 277). The full description 
 the description of the layers, a private document. Each part below gets its own changelist, "Proceed" and release, so
 the owner can stop after any part. The first part raises y in the version: 1.2.x (decision 236).
 
+State (1.2.154): the base is there as code with tests, and the program doesn't use it yet: the root themes and the
+layers of 26.1, the table and the standard colours of 26.2, the file format of 26.5 with light or dark, program and
+version, the conversion that 26.6 and 26.8 need, and the 25 shipped themes in the new form.
+
 26.1. **The root layer.** A built-in theme inside the program, not a file, with a dark set and a light set, chosen by
       the brightness of the theme's background; without any theme file the program is still usable (decision 151.2,
       Q192; points 1, 2, 14, 15). A colour whose box is off takes that of the layer above; a background that is off in

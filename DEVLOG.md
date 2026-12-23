@@ -581,3 +581,7 @@ Cascadia Mono is the first font of the text area, and a font a theme names that 
 ## 1.1.153 (23 December 2026)
 
 The program uses the shared library 5.0.72 (before: 2.2.11), and its windows have the colours of the library's new built-in themes. The parts it draws itself take their colours from the library's table: the document tabs, the toolbar's lines, the status bar, the document list, and the completion list and parameter box where the theme of the text gives none. How the program works did not change, except that the file windows of Import and Export in Settings remember their place and size.
+
+## 1.2.154 (23 December 2026)
+
+The base of the layered editor themes, not used by the program yet: nothing on the screen changed. New are the table of every part of every language with its standard colour, the root themes for dark and light, the layers, the program's own theme files in JSON, changed copies that hold only their changes, and the conversion of theme files of the reference program. The 25 shipped themes are there in the new form. A test compares all their colours with the old files: every part that a theme names looks the same, except the parts of Chrono Dark that had the colour of another part (in Pascal, TCL, Gui4Cli, Python, VHDL and YAML, and two marks). Parts that a theme left out have their standard colour now, and Dart, F#, Markdown and Zig follow the standard colours, as does JSON5, which no theme colours today. The old theme files moved to the tests.

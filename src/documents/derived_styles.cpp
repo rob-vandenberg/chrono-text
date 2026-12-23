@@ -22,9 +22,10 @@
 
 
 // --- Version ------------------------------------------------------------
-// derived_styles.cpp 0.1.65
+// derived_styles.cpp 1.2.154
 
 // --- Version history ----------------------------------------------------
+// v1.2.154: The fonts of these languages, for a theme with layers
 // v0.1.65: Initial release
 
 namespace chrono_text {
@@ -213,6 +214,32 @@ void follow(TextTheme &theme, const TextTheme &start, const QString &changedLang
             *found = std::move(fresh);
         else
             found->isDerived = found->styles == fresh.styles;
+    }
+}
+
+bool has(const QString &language)
+{
+    return std::any_of(languagesToDerive().begin(), languagesToDerive().end(), [&language](const DerivedLanguage &each) { return each.name == language; });
+}
+
+void giveFonts(TextTheme &theme)
+{
+    for (const DerivedLanguage &language : languagesToDerive()) {
+        const auto lexer = std::find_if(theme.lexers.begin(), theme.lexers.end(), [&language](const LexerTheme &each) { return each.name == language.name; });
+        if (lexer == theme.lexers.end())
+            continue;
+        const LexerTheme matching = derived(theme, language);
+        for (ThemeStyle &style : lexer->styles) {
+            const auto from = std::find_if(matching.styles.begin(), matching.styles.end(), [&style](const ThemeStyle &each) { return each.id == style.id; });
+            if (from == matching.styles.end())
+                continue;
+            if (style.fontName.isEmpty())
+                style.fontName = from->fontName;
+            if (!style.fontSize)
+                style.fontSize = from->fontSize;
+            if (!style.fontStyle)
+                style.fontStyle = from->fontStyle;
+        }
     }
 }
 
