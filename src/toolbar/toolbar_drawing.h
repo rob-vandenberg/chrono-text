@@ -22,9 +22,10 @@
 #include <QIcon>
 
 // --- Version ------------------------------------------------------------
-// toolbar_drawing.h 0.2.87
+// toolbar_drawing.h 1.2.161
 
 // --- Version history ----------------------------------------------------
+// v1.2.161: No color of the interface in the code: from src/ui-themes and the base colours
 // v0.2.87: Initial release
 
 namespace chrono_text {
@@ -38,7 +39,7 @@ struct DrawingColors {
 // A button's icon from art/toolbar/<style>/<name>.svg, sharp at every size, with its own gray form.
 QIcon toolbarDrawing(const QString &name, IconStyle style, const DrawingColors &colors);
 
-// A named color, readable on the light or the dark toolbar; not for Default, Accent and Own.
-QColor iconColor(IconColor color, bool isDark);
+// A named color, readable on the toolbar of the theme in use; not for Default, Accent and Own.
+QColor iconColor(IconColor color);
 
 } // namespace chrono_text

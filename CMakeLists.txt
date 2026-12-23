@@ -1,10 +1,11 @@
 cmake_minimum_required(VERSION 3.16)
-project(chrono-text VERSION 1.2.160 LANGUAGES CXX)
+project(chrono-text VERSION 1.2.161 LANGUAGES CXX)
 
 # --- Version ------------------------------------------------------------
-# CMakeLists.txt 1.2.160
+# CMakeLists.txt 1.2.161
 
 # --- Version history ----------------------------------------------------
+# v1.2.161: src/ui-themes; test_colors_in_code; chrono-cpp-library 7.0.84
 # v1.2.160: src/editor_themes, the sections of Settings, desktop_programs, the test files in tests/data; chrono-cpp-library 7.0.83
 # v1.2.159: The chrono-cpp-library 6.0.82: no minimize button in the title bar of anything on top; test_title_bars
 # v1.2.158: The title Text area font on Settings > Text area > Theme
@@ -194,8 +195,8 @@ if(POLICY CMP0135)
     cmake_policy(SET CMP0135 NEW)  # the files of the archive get the time of the download
 endif()
 FetchContent_Declare(chrono_cpp_library
-    URL https://github.com/rob-vandenberg/chrono-cpp-library/archive/refs/tags/7.0.83.tar.gz
-    URL_HASH SHA256=db5b3bfeae6914b37476ada0ed50930b3fbba1a4603957092216456ae7a7f139)
+    URL https://github.com/rob-vandenberg/chrono-cpp-library/archive/refs/tags/7.0.84.tar.gz
+    URL_HASH SHA256=e82e527516457e1a814c0792160bc0ec7125b10beae3af4fe5c0c553e779d9fe)
 if(NOT DEFINED FETCHCONTENT_SOURCE_DIR_CHRONO_CPP_LIBRARY AND EXISTS "${CMAKE_SOURCE_DIR}/../chrono-cpp-library/CMakeLists.txt")
     set(FETCHCONTENT_SOURCE_DIR_CHRONO_CPP_LIBRARY "${CMAKE_SOURCE_DIR}/../chrono-cpp-library")
 endif()
@@ -217,6 +218,7 @@ add_library(chrono_text_core STATIC
     src/sounds.cpp
     src/settings/appearance.cpp
     src/settings/installed_fonts.cpp
+    src/settings/application_color.cpp
     src/settings/color_square.cpp
     src/settings/settings_folder.cpp
     src/main_window.cpp
@@ -556,6 +558,8 @@ target_link_libraries(chrono_text_core PUBLIC chrono_cpp Qt6::Widgets Qt6::Print
 # The application icon: its one source is art/chrono-text.svg (G-51)
 # The languages' names and extensions, the reference program's file unchanged (decision 19)
 qt_add_resources(chrono_text_core "languages" PREFIX "/data" BASE data FILES data/langs.xml data/more_langs.xml)
+# The colors of the interface that only Chrono Text has, for a dark and a light UI theme
+qt_add_resources(chrono_text_core "ui_themes" PREFIX "/ui-themes" BASE src/ui-themes FILES src/ui-themes/ui-theme-dark.json src/ui-themes/ui-theme-light.json)
 # The themes with layers: the root theme for dark and for light themes, the shipped themes, and the table of every part they can color
 file(GLOB CHRONO_TEXT_LAYERED_THEMES CONFIGURE_DEPENDS data/root-themes/*.json data/editor-themes/*.json)
 qt_add_resources(chrono_text_core "layered_themes" PREFIX "/data" BASE data FILES data/editor-theme-parts.json ${CHRONO_TEXT_LAYERED_THEMES})
@@ -1135,6 +1139,14 @@ target_compile_options(test_dialog_boxes PRIVATE -Wall -Wextra -Wpedantic)
 target_link_libraries(test_dialog_boxes PRIVATE chrono_text_core Qt6::Test)
 add_test(NAME test_dialog_boxes COMMAND test_dialog_boxes)
 set_tests_properties(test_dialog_boxes PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_QPA_PLATFORM=offscreen:size=1920x1080")
+
+add_executable(test_colors_in_code tests/test_colors_in_code.cpp)
+target_include_directories(test_colors_in_code PRIVATE ${chrono_cpp_library_SOURCE_DIR}/tests)
+target_compile_definitions(test_colors_in_code PRIVATE SOURCE_FOLDER="${CMAKE_CURRENT_SOURCE_DIR}/src")
+target_compile_options(test_colors_in_code PRIVATE -Wall -Wextra -Wpedantic)
+target_link_libraries(test_colors_in_code PRIVATE chrono_text_core Qt6::Test)
+add_test(NAME test_colors_in_code COMMAND test_colors_in_code)
+set_tests_properties(test_colors_in_code PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_QPA_PLATFORM=offscreen:size=1920x1080")
 
 # The windows on top under a real KWin on a closed screen of its own, on X11 and on Wayland, with the tools of the library; skipped
 # where KWin isn't installed.

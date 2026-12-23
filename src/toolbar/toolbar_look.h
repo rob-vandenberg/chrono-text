@@ -17,14 +17,17 @@
 
 #pragma once
 
+#include "settings/application_color.h"
+
 #include <QColor>
 
 #include <QSettings>
 
 // --- Version ------------------------------------------------------------
-// toolbar_look.h 0.2.87
+// toolbar_look.h 1.2.161
 
 // --- Version history ----------------------------------------------------
+// v1.2.161: No color of the interface in the code: from src/ui-themes and the base colours
 // v0.2.87: Initial release
 
 namespace chrono_text {
@@ -40,7 +43,7 @@ struct ToolbarLook {
     IconStyle style = IconStyle::Standard;
     bool isPartial = false;  // the color is only for one part of each icon
     IconColor color = IconColor::Default;
-    QColor ownColor = QColor(0x3c, 0x82, 0xcc);
+    QColor ownColor = applicationColor("toolbar_own");
 
     bool operator==(const ToolbarLook &) const = default;
 };

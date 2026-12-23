@@ -31,9 +31,10 @@
 #include <QScrollBar>
 
 // --- Version ------------------------------------------------------------
-// test_theme_editor_parts.cpp 1.2.160
+// test_theme_editor_parts.cpp 1.2.161
 
 // --- Version history ----------------------------------------------------
+// v1.2.161: The first size is 840 x 790
 // v1.2.160: Files with clear names and places
 // v1.2.156: A theme file is compared without the version of the program that wrote it
 // v1.2.155: The themes are JSON files; XML ones are converted when they are imported; two kinds of export; the window for a new theme
@@ -667,7 +668,7 @@ void TestThemeEditorParts::whatComesLaterIsGrey()
     QVERIFY(!isEnabled("Other tabs"));
     // The colors of the part are in view at the first size of the window, which the screen of the test is too low for.
     const QWidget *view = page()->parentWidget()->parentWidget();
-    constexpr int firstHeight = 830;
+    constexpr int firstHeight = 790;
     const int missing = std::max(0, firstHeight - window()->height());
     for (const QCheckBox *box : page()->allStylesBoxes())
         QVERIFY(box->isVisible());

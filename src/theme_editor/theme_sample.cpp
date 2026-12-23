@@ -22,6 +22,7 @@
 #include "documents/lexer_setup.h"
 #include "documents/languages.h"
 #include "editor_themes/standard_colors.h"
+#include "settings/application_color.h"
 #include "documents/text_look.h"
 #include "documents/text_styler.h"
 #include "view/fold_margin.h"
@@ -49,9 +50,10 @@
 #include <limits>
 
 // --- Version ------------------------------------------------------------
-// theme_sample.cpp 1.2.160
+// theme_sample.cpp 1.2.161
 
 // --- Version history ----------------------------------------------------
+// v1.2.161: No color of the interface in the code: from src/ui-themes and the base colours
 // v1.2.160: Files with clear names and places
 // v1.2.155: The standard colors stand below normal text in the list of parts; the box of the parameters fits below the sample of all languages
 // v1.1.153: The frame of the focus in the focus colour
@@ -136,7 +138,7 @@ protected:
         const auto back = static_cast<int>(m_sample->m_area->send(SCI_STYLEGETBACK, STYLE_DEFAULT));
         const QColor shown(back & 0xFF, (back >> 8) & 0xFF, (back >> 16) & 0xFF);
         constexpr int middle = 140;
-        const QColor color = qGray(shown.rgb()) > middle ? QColor(0xD0, 0x10, 0x10) : QColor(0xFF, 0xD0, 0x20);
+        const QColor color = qGray(shown.rgb()) > middle ? applicationColor("sample_frame_on_light") : applicationColor("sample_frame_on_dark");
         if (m_sample->m_pieces != nullptr) {
             for (const QRect &caret : m_sample->m_pieces->carets())
                 painter.fillRect(caret, m_sample->m_pieces->caretColor());

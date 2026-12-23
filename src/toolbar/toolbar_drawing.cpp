@@ -16,6 +16,7 @@
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 #include "toolbar/toolbar_drawing.h"
+#include "settings/application_color.h"
 
 #include <QFile>
 #include <QIconEngine>
@@ -26,9 +27,10 @@
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// toolbar_drawing.cpp 0.2.87
+// toolbar_drawing.cpp 1.2.161
 
 // --- Version history ----------------------------------------------------
+// v1.2.161: No color of the interface in the code: from src/ui-themes and the base colours
 // v0.2.87: Initial release
 
 namespace chrono_text {
@@ -122,23 +124,23 @@ QIcon toolbarDrawing(const QString &name, IconStyle style, const DrawingColors &
     return QIcon(new Drawing(key, pieces));
 }
 
-QColor iconColor(IconColor color, bool isDark)
+QColor iconColor(IconColor color)
 {
     switch (color) {
     case IconColor::Red:
-        return isDark ? QColor(0xff, 0x7b, 0x7b) : QColor(0xc6, 0x28, 0x28);
+        return applicationColor("toolbar_red");
     case IconColor::Green:
-        return isDark ? QColor(0x6f, 0xcf, 0x74) : QColor(0x2e, 0x7d, 0x32);
+        return applicationColor("toolbar_green");
     case IconColor::Blue:
-        return isDark ? QColor(0x6b, 0xb3, 0xff) : QColor(0x15, 0x65, 0xc0);
+        return applicationColor("toolbar_blue");
     case IconColor::Purple:
-        return isDark ? QColor(0xc9, 0x94, 0xf0) : QColor(0x7b, 0x2f, 0xa8);
+        return applicationColor("toolbar_purple");
     case IconColor::Cyan:
-        return isDark ? QColor(0x4f, 0xd3, 0xe2) : QColor(0x00, 0x7c, 0x8c);
+        return applicationColor("toolbar_cyan");
     case IconColor::Olive:
-        return isDark ? QColor(0xbf, 0xbf, 0x55) : QColor(0x75, 0x75, 0x00);
+        return applicationColor("toolbar_olive");
     case IconColor::Yellow:
-        return isDark ? QColor(0xff, 0xd5, 0x4a) : QColor(0xb8, 0x86, 0x00);
+        return applicationColor("toolbar_yellow");
     default:
         return {};
     }

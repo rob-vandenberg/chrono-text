@@ -23,9 +23,10 @@
 #include <QEvent>
 
 // --- Version ------------------------------------------------------------
-// result_line.cpp 1.2.156
+// result_line.cpp 1.2.161
 
 // --- Version history ----------------------------------------------------
+// v1.2.161: No color of the interface in the code: from src/ui-themes and the base colours
 // v1.2.156: A message can wrap, in a window with fields
 // v1.1.153: Light or dark from the colour table of the library
 // v1.0.133: Uses the Chrono C++ library
@@ -37,17 +38,16 @@ namespace {
 
 QColor colourOf(ResultLine::Kind kind)
 {
-    // Each can be read on the window of its own theme.
-    const bool isDark = coloursOf(nullptr).isDark();
+    const ColourTable &colours = coloursOf(nullptr);
     switch (kind) {
     case ResultLine::Kind::Wrapped:
-        return isDark ? QColor(0x6f, 0xcf, 0x7f) : QColor(0x1a, 0x6b, 0x2a);
+        return colours.base(chrono::BaseColour::Success);
     case ResultLine::Kind::Problem:
-        return isDark ? QColor(0xff, 0x8a, 0x80) : QColor(0xb7, 0x1c, 0x1c);
+        return colours.base(chrono::BaseColour::Critical);
     case ResultLine::Kind::Information:
         break;
     }
-    return isDark ? QColor(0x7a, 0xb8, 0xff) : QColor(0x0b, 0x50, 0xa8);
+    return colours.base(chrono::BaseColour::Information);
 }
 
 } // namespace

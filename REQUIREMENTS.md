@@ -23,7 +23,9 @@ all decided by the owner:
       chosen theme: a file of the program's own (item 17). Themes in the reference program's format can be imported and exported.
    2. Everything else (the window, menus, panels, the Settings window) follows the Chrono palette, with Light, Dark
       and Follow the system.
-   3. Colouring the whole interface from a theme file is not required.
+   3. Every colour of the interface comes from the UI theme, none is written in the program (the owner, 23 December 2026). The colours that only
+      Chrono Text has, such as the seven of the toolbar, stand in its own `ui-theme-dark.json` and `ui-theme-light.json`; a UI theme can give them
+      others. The text on paper, and the text itself, have the colours of the editor theme.
 3. Fonts: Noto Sans, Noto Sans Mono, Cascadia Code, Cascadia Mono, Source Code Pro and Roboto Mono are shipped, but the editor allows any font, including the font a theme file
    names.
 4. The main window's title shows the open file's full path followed by the program name, "/home/user/notes.txt -
@@ -61,7 +63,7 @@ The detailed features are worked out with the owner in brainstorms, and added he
    leave out the folder: "*notes.txt - Chrono Text".
 2. The window and the taskbar show the application icon, `art/chrono-text.svg`.
 3. The window remembers its size and position, kept at 100% so it opens right at every UI scaling, and opens
-   maximized again when it was closed maximized. The first time it opens at 1000 x 700 at 100%, centred on the
+   maximized again when it was closed maximized. The first time it opens at 1000 x 800 at 100%, centred on the
    desktop. Its content is never smaller than 320 x 180 at 100%. Every window that remembers its place opens exactly
    there, however often it is closed and opened.
 4. By default only one Chrono Text runs per person: a second start brings the running window to the front and ends. Settings › Window ›
@@ -85,7 +87,7 @@ The detailed features are worked out with the owner in brainstorms, and added he
    never used, also when it changes while the program runs. Noto Sans and Noto Sans Mono ship with it; Cascadia Code, Cascadia Mono, Source Code Pro and Roboto Mono too (regular, bold, italic and bold italic), for the editing area alone. The editing area keeps
    its own font.
 4. The whole program is drawn at the UI scaling (50% to 200%, in steps of 5%, default 100%); the editing area's own
-   size stays with View › Zoom. Until the Settings window exists, the theme is only read from the stored settings.
+   size stays with View › Zoom.
 5. Keys of the UI scaling (the owner, 14 December 2026): Ctrl+Alt++ (also Ctrl+Alt+=) one step of 5% larger, up to
    200%; Ctrl+Alt+- one step smaller, down to 50%; Ctrl+Alt+0 back to 100%. The whole program shows the new scale at
    once, and it is stored at once, so the program opens at it next time.
@@ -124,9 +126,7 @@ The detailed features are worked out with the owner in brainstorms, and added he
 3. The recent files list and its commands are in the File menu just above Exit, while the list is not empty (see
    Documents and tabs).
 4. An item whose behaviour is not built yet is shown greyed out (the owner, 14 December 2026). An item whose behaviour
-   already works is enabled (the owner, 14 December 2026): File › Exit, and the items the text area already does by
-   itself: Edit › Undo, Redo, Cut, Copy, Paste, Delete, Select All, Convert Case to › UPPERCASE and lowercase, and
-   View › Zoom › Zoom In, Zoom Out and Restore Default Zoom.
+   already works is enabled (the owner, 14 December 2026).
 5. Edit › Cut, Copy and Paste also work with Shift+Del, Ctrl+Insert and Shift+Insert; the menu shows only the first
    shortcut. The items of View › Fold Level and Unfold Level are exactly "1" to "8".
 6. The last menu, Help, has no underlined letter (Alt+H is View › Hide Lines) and ends with About, with F1 (the owner); its
@@ -190,7 +190,7 @@ to 4), and the owner's decisions.
    current tab the one to its right becomes current, else the one to its left. There is always one tab: closing the
    last leaves an empty "new <n>" tab, unless Settings › Window › Tabs says that it leaves the program.
 5. Each tab shows the file name ("&" as it is), a pin button and a close button. With unsaved changes a round dot stands left of the name: #5050FF, 11 pixels across at
-   100%, the same on every tab and in light and dark (the owner, 16 December 2026). Without them there is no icon and no empty place for one; the tab gets wider when the dot comes
+   100%, the same on every tab and in the two UI themes that come with the program (the owner, 16 December 2026). Without them there is no icon and no empty place for one; the tab gets wider when the dot comes
    and narrower when it goes. A file that is read-only on disk or in the program, or can't be reached, has an icon; with unsaved changes the dot stands in its place. Settings › Window › Tabs
    has a set of icons instead: a green ring with a check, an orange disc with "!" (which goes before read-only), a grey ring with a slash. Tabs can be dragged to another place. The current tab carries a coloured bar on top and has its own background (the theme's
    color of a selected tab, where the others have its color of a tab); the names of the others are
@@ -243,7 +243,7 @@ to 4), and the owner's decisions.
 12. Line endings (02a section 11): the first line ending in the file decides what Enter inserts (Windows CR LF,
     Macintosh CR, Unix LF); a file without one, and a new file, gets Unix (LF). Mixed line endings stay as they are.
 13. The status bar (02a section 12) shows six fields for the current tab, left to right: the language's long name
-    ("Normal text file" until the languages come), "length: <n>    lines: <n>" (the length in bytes of the text as
+    ("Normal text file" for Normal Text), "length: <n>    lines: <n>" (the length in bytes of the text as
     UTF-8), "Ln: <n>    Col: <n>    Pos: <n>" (Col counts a tab as the columns it takes; Pos is the byte position plus
     1), the line endings ("Windows (CR LF)", "Unix (LF)" or "Macintosh (CR)"), the encoding, and "INS" or "OVR"
     (Insert switches it). With a selection Pos becomes "Sel: <characters> | <lines>"; a column selection shows
@@ -378,7 +378,7 @@ to 4), and the owner's decisions.
 ### The Settings window
 
 1. The Settings window follows `application-requirements.md` sections 2 to 7, 10, 12 and 19 (decision 27), built as
-   shared code in `src/shared/sections_window/` that names nothing of Chrono Text.
+   shared code in the Chrono C++ library (`src/chrono/sections_window/`) that names nothing of Chrono Text.
 2. CSectionsWindow: a resizable window with the section list, wide enough for every name also with its scroll bar, the page of the chosen section, which scrolls, and a
    row of buttons with three places; its size and place are remembered. Sub-sections stand indented, and their
    section is only their header: it is never selected. A click on it is a click on its first sub-section, and the keys pass over it, up and down.
@@ -386,7 +386,7 @@ to 4), and the owner's decisions.
    desktop's own order. Every change takes effect at once. Apply is greyed while nothing differs from what was saved. Cancel, Esc and the close button
    ask "Save the changes you made in Settings?" (Discard, Save, Cancel) when something was not saved; Discard puts
    everything back. Restore Defaults asks first and changes only the active section. Enter never presses OK. The window scales with the UI
-   scaling; at 100% its content opens at 760 x 600 and is never smaller, and never lower than General needs without a scroll bar. Keyboard Shortcuts opens at 760 x 600 and is never smaller; the Theme Editor opens at 840 x 830 and is never smaller than 760 x 600. A size the person gave a window earlier is kept; only the smallest size applies to it. The buttons under the page always have the same room between them, at every scaling; the window is never narrower than they need.
+   scaling; at 100% its content opens at 760 x 600 and is never smaller, and never lower than General needs without a scroll bar. Keyboard Shortcuts opens at 760 x 600 and is never smaller; the Theme Editor opens at 840 x 790 and is never smaller than 760 x 600. A size the person gave a window earlier is kept; only the smallest size applies to it. The buttons under the page always have the same room between them, at every scaling; the window is never narrower than they need.
    No page of Preferences, Keyboard Shortcuts or the Theme Editor has a scroll bar at the bottom at the first size of its window, also with a wider font
    or in a language with longer words: the fields for a folder or an address take the room in their row and get narrower first, down to about 120 pixels at
    100%, and long words go on a second line. The one exception: in the Settings window at its first width of 760, with both a wider font and longer words, a page may scroll sideways (the owner, Q115).
@@ -446,11 +446,11 @@ to 4), and the owner's decisions.
       width of its group), tick marks above and keys, with its value at the right edge (the owner, 17 December 2026), from −9 to +9 points in steps of 1, minus left and plus right, with a tick mark at every
       stop and a larger one at 0 in the middle, and at its right the value with sign and unit: "+2 points", "0 points", "−3 points". The number is added to the
       font size of every part of the text. It is one level for every tab and both text areas at once, also a new, moved or cloned tab; it is not a font size, so a
-      theme's own size never overrules it. View › Zoom › Zoom In and Zoom Out move it one step, up to +9 and down to −9, and Restore Default Zoom sets it to 0,
+      theme's own size never overrules it. View › Zoom › Zoom In and Zoom Out move it one step, up to +9 and down to −9, and Restore Default Zoom sets it to +1, the level it starts with,
       through the menu, their keys (Ctrl+Num+, Ctrl+Num-, Ctrl+Num/ or what the user assigns in Keyboard Shortcuts) and Ctrl with the mouse wheel; these keep it
       at once, and an open Settings window follows. The slider shows its level in every tab at once, and Cancel brings back what was there. The level is kept with
-      the settings and comes back at the next start, goes with Export and Import, and Restore Defaults and a factory reset give 0 (the owner, 17 December 2026,
-      decision 204).
+      the settings and comes back at the next start, goes with Export and Import, and Restore Defaults and a factory reset give +1 (the owner, 17 December 2026,
+      decision 204, and 18 December 2026, decision 242).
    3. Caret and lines. Caret: the width 0, 1 (the default), 2 or 3 pixels, Block or Block after; Blink (on), from 50 to
       2500 ms in steps of 50 (600). Current line: None, Highlight the background (the default) or Frame, 1 to 6 px wide
       (1). Word wrap: Wrap long lines in every new tab (off), also in each file that is opened; wrapped lines start at the left (Default), at the indent (Aligned, the
@@ -478,7 +478,7 @@ to 4), and the owner's decisions.
          selected words, the caret (with a few pixels beside it) and the line with the caret are parts too; any other empty place is "Normal text". With the keyboard
          the arrow keys, Home and End move the caret, and the part at the caret is chosen. It opens with the comments chosen. Every language has a
          sample; a part that it can't show naturally stands in the dropdown only. A sample of a language with numbers has one of 4 or 5 digits, unless its numbers have another form. Every part that a sample shows, and that number, is in view at the first width of the window. HTML around a script, PHP or ASP can't be chosen there; its hint says "This belongs to HTML".
-         Search results come with step 11 of the roadmap. The parts have plain names, never two the same in one language; the name in the theme file is the hint in the dropdown.
+         The parts have plain names, never two the same in one language; the name in the theme file is the hint in the dropdown.
       3. Under it the part: text color and background color, font, size (1 to 99),
          bold, italic and underline. Every color of every part, Normal text too, has a tick box of its own, apart from all others, and a button that opens the color window, with the code of the color in Noto Sans Mono.
          On: the color chosen. Off: that of the layer above (item 17), or what is there without it (item 18, Colouring). Only the colors that are on are saved: a color that was switched off comes back when its
@@ -545,7 +545,7 @@ to 4), and the owner's decisions.
           other programs (*.xml)", in which every part of every language has its colors, whatever layer they come from. Markdown, Dart, Zig and F# are in it only when the theme has something of its own for them, such as a color or bold.
           An exported JSON theme is always whole, also a changed copy, so it looks the same on another computer. A damaged theme can't be exported or saved as new.
       16. A theme that comes or goes is at once in the lists of the page Theme and of this window.
-      17. Grey in the list: global styles of later steps (the messages of Find, the current tab and the other tabs). "Search result" comes with Find in Files.
+      17. Grey in the list: global styles that Chrono Text doesn't use: the messages of Find, the current tab and the other tabs, which have the colors of the UI theme.
 8. Settings › Keyboard Shortcuts... (right below Preferences..., no default key) opens a window of its own, "Keyboard Shortcuts", made as the Settings window (decision 137):
    search field, sections, page, Restore Defaults, OK, Cancel and Apply, above the main window and usable beside it. Its size and place are its own. It opens at the page
    that was open last, the first time at File. It can be open together with Preferences: each has its own search, its own Apply and its own question ("Save the changes you made in
@@ -1084,7 +1084,7 @@ to 4), and the owner's decisions.
 ### File types and the folder of the settings (Settings › Files; description 21, version 20)
 
 1. File types: a list of the languages with ticks. A ticked language: its kinds of files open with Chrono Text in the desktop, for this user. The list shows what the desktop says now, again each time the page comes up; a half tick: some of its kinds. Beside it, for the chosen language: its extensions, and the programs that open them now.
-2. Apply changes only the kinds that were ticked or unticked. Unticked, the program that had the kind before gets it back, else the desktop chooses: KDE then takes the program of the kind it descends from, so Java follows C there. The rest of the user's file types stays as it is, and nothing is changed by installing or starting the program. A kind that belongs to several languages, such as that of .h, changes for all of them. The page has no Restore Defaults.
+2. Apply changes only the kinds that were ticked or unticked. Unticked, the program that had the kind before gets it back, else the desktop chooses: KDE then takes the program of the kind it descends from, so Java follows C there. The rest of the user's file types stays as it is, and nothing is changed by starting the program. Installed, Chrono Text is in the desktop's list "Open With" for every kind of text file (decision 273). A kind that belongs to several languages, such as that of .h, changes for all of them. The page has no Restore Defaults.
 3. An extension without a kind of its own in the desktop is named as not possible. A kind for something else is never taken: .ts is a video in the desktop as well as a text, and only the text opens here. A language without any possible extension has no tick. Where Chrono Text isn't installed, nothing can be ticked, and a sentence says why.
 4. Startup › Keep the settings in another folder: an empty folder gets a copy of the settings, the own themes and the own definition files. A folder that holds settings of Chrono Text asks which to use: the settings of now, which replace those, or those in the folder; or Cancel. It works from the next start on, with everything as the program left it, and a sentence says so. The old folder stays as it is. Without the tick the settings come back to this computer in the same way.
 5. The choice of the folder, unsaved texts, the copies and the session stay on this computer. A factory reset deletes the settings in the folder in use, and leaves the choice of the folder.
@@ -1329,8 +1329,7 @@ it. Commands are named by their Scintilla names.
 5. The bracket, slash and backslash keys are those of the US layout; with Shift they work whichever character the
    key then gives.
 6. Ctrl+Shift+Up and Ctrl+Shift+Down belong to the menu (Move Up and Move Down Current Line); Ctrl+Shift+T belongs to
-   File › Restore Recent Closed File, which works while the recent files list is not empty. While Move Up and Move
-   Down are not built, their keys do nothing.
+   File › Restore Recent Closed File, which works while the recent files list is not empty.
 7. The user can change these keys (Settings › Keyboard Shortcuts...), except Esc; the table is the default.
 
 ### More than one instance (Settings › Window › Multi-instance)

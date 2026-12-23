@@ -21,6 +21,7 @@
 #include "chrono_library.h"
 #include "chrono/look/program_scale.h"
 #include "chrono/look/scaled_sizes.h"
+#include "chrono/look/window_colours.h"
 
 #include <QFontDatabase>
 #include <QStyleOptionButton>
@@ -29,9 +30,10 @@
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// color_button.cpp 1.0.133
+// color_button.cpp 1.2.161
 
 // --- Version history ----------------------------------------------------
+// v1.2.161: No color of the interface in the code: from src/ui-themes and the base colours
 // v1.0.133: Uses the Chrono C++ library
 // v0.2.108: The code of the color in Noto Sans Mono
 // v0.2.105: The circle is 20 pixels
@@ -82,7 +84,7 @@ void ColorButton::paintEvent(QPaintEvent *)
     painter.drawItemText(QRect(left, 0, letters, height()), Qt::AlignLeft | Qt::AlignVCenter | Qt::TextSingleLine, option.palette, isEnabled(), code, QPalette::ButtonText);
     painter.setRenderHint(QPainter::Antialiasing);
     constexpr double half = 0.5;  // the edge lies inside the circle
-    painter.setPen(QPen(QColor(0x80, 0x80, 0x80), 1));
+    painter.setPen(QPen(coloursOf(this).colour(ColourRole::GroupBorder), 1));
     painter.setBrush(*m_color);
     painter.drawEllipse(QRectF(left + letters + between, (height() - size) / 2, size, size).adjusted(half, half, -half, -half));
 }

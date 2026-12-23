@@ -578,6 +578,126 @@ The lists of fonts in Settings and the Theme Editor leave out a font whose name 
 
 Cascadia Mono is the first font of the text area, and a font a theme names that isn't on the computer shows in the font of Settings. Source Code Pro and Roboto Mono ship with the program. The lists of fonts in Settings and the Theme Editor have one entry for each font, leave out fonts without Latin letters and fonts of signs, and have the tick box "Only monospaced". The line height goes in steps of 5%. The font group, the boxes of the status bar, the number of recent files and the own extensions of a language work at once, and Cancel takes them back.
 
+## 0.2.123 (17 December 2026)
+
+New default themes Chrono Light and Chrono Dark; the old ones are Classic Light and Classic Dark.
+
+## 0.2.124 (17 December 2026)
+
+The requirements describe the new default themes.
+
+## 0.2.125 (17 December 2026)
+
+The system tray and the sounds.
+
+## 0.3.126 (18 December 2026)
+
+More than one instance.
+
+## 0.3.127 (18 December 2026)
+
+Tabs between instances: Move to New Instance, Open in New Instance, and a tab dragged to another window or out of every window.
+
+## 0.3.128 (18 December 2026)
+
+Settings > Window > Multi-instance page (More than one instance, System tray), Sounds on Settings > Search; unsaved and new tabs move to another instance through a copy of their text.
+
+## 0.3.129 (18 December 2026)
+
+The language list of Settings > Editing > Indentation fills its group and is at least 150 px wide; the page scrolls only when the values beside it don't fit.
+
+## 0.3.130 (18 December 2026)
+
+Find in Files in the tray menu, with lines below Activate and above Close Tray Icon; test_bookmarks expects Chrono Light's change colour.
+
+## 0.3.131 (18 December 2026)
+
+The Settings window starts at 760 x 600 and goes no smaller; Keyboard Shortcuts keeps its size; test_settings_general follows the Multi-instance page.
+
+## 0.3.132 (18 December 2026)
+
+Keyboard Shortcuts opens at 760 x 600, the Theme Editor at 840 x 790, both no smaller than 760 x 600; a shorter All languages sample; Tab goes by the part of a field that shows.
+
+## 1.0.133 (18 December 2026)
+
+Chrono Text builds the shared windows, the look and scaling, pop-up placement, localization and restart from the Chrono C++ library.
+
+## 1.0.134 (18 December 2026)
+
+The Chrono C++ library through FetchContent: one clone of Chrono Text is enough to build it.
+
+## 1.0.135 (18 December 2026)
+
+The update from the Chrono C++ library 1.1.0: Check for updates in Settings > General, Check for Update in About, the update window, and Restart through Exit with the backup.
+
+## 1.0.136 (18 December 2026)
+
+Version bump to test the update.
+
+## 1.0.137 (18 December 2026)
+
+The update reaches GitHub (TLS plugins, ca-certificates and OpenSSL in the package); the window first opens at 1000 x 800; text area scaling starts at +1.
+
+## 1.0.138 (18 December 2026)
+
+The library 1.1.1; version bump to test the update.
+
+## 1.0.139 (18 December 2026)
+
+Localization is called Regional Formats; the library 2.0.2.
+
+## 1.0.140 (18 December 2026)
+
+The section numbers of test_settings_of_languages; Regional Formats in a CMake comment.
+
+## 1.0.141 (18 December 2026)
+
+Chrono Dark: the line number, bookmark, change history and fold margins are 1E1E1E.
+
+## 1.0.142 (18 December 2026)
+
+A margin without a background of its own has that of the margin in Chrono Dark or Chrono Light.
+
+## 1.0.143 (18 December 2026)
+
+Export takes the themes for light and dark mode; the library 2.0.3.
+
+## 1.0.144 (18 December 2026)
+
+The grey button of the own toolbar color shows the color that is chosen.
+
+## 1.0.145 (18 December 2026)
+
+Library 2.1.4: the short date can have a format of the user's own (Custom).
+
+## 1.0.146 (18 December 2026)
+
+The library 2.2.8: the names of days and months in Regional Formats follow the program's language; the date together at the top, the legend against the right edge, the heading Short date.
+
+## 1.0.147 (18 December 2026)
+
+Font size (Settings) and Size (Theme Editor) are number fields of 4 to 72 points, up raises the size and every change shows at once; the Theme Editor's lowest step is Same as normal text; sizes outside 4 to 72 are used as the nearest; FontSizeList removed.
+
+## 1.0.148 (18 December 2026)
+
+Line height becomes Line spacing, a plain value 0 to 20 of pixels added at the normal zoom and scaled with the zoom; lineSpacing in settings and themes, lineHeight no longer read; Settings greys Font family, Font size and Line spacing where the theme in use sets them while themes may override.
+
+## 1.0.149 (18 December 2026)
+
+The Theme Editor has tick boxes for Font family and Font size; unticked they show normal text's value grey and write an empty value; a ticked color or font starts from what it showed grey; MS-DOS Style keeps Lucida Console and 10 points each until it has its own.
+
+## 1.0.150 (18 December 2026)
+
+The chrono-cpp-library 2.2.10: the rows of the Settings list scale exactly with the window, so it has no scroll bar above 100%.
+
+## 1.0.151 (19 December 2026)
+
+The chrono-cpp-library 2.2.11: one loop draws every tick mark, and list rows divide the room their window states, so the Settings list has no scroll bar at any scale.
+
+## 1.1.152 (20 December 2026)
+
+The desktop offers Chrono Text in Open With for every text file type and every language's extensions, never for a kind that isn't text (decision 273).
+
 ## 1.1.153 (23 December 2026)
 
 The program uses the shared library 5.0.72 (before: 2.2.11), and its windows have the colours of the library's new built-in themes. The parts it draws itself take their colours from the library's table: the document tabs, the toolbar's lines, the status bar, the document list, and the completion list and parameter box where the theme of the text gives none. How the program works did not change, except that the file windows of Import and Export in Settings remember their place and size.
@@ -622,3 +742,9 @@ Files whose names and places say what they are; nothing on the screen changed. T
 there. `file_manager` is `files_on_disk/desktop_programs`; in `src/settings_pages/` the files that add a section are `*_section`, and `colors_page` is `theme_choice_page`. The two root themes are
 `editor-theme-dark.json` and `editor-theme-light.json`, their parts `data/editor-theme-parts.json`. What only tests read stands in `tests/data/`. Two old icons are gone from `art/`. The Chrono C++ library is
 7.0.83, which also leaves the minimize button out of the windows that Qt opens from its own print window.
+
+## 1.2.161 (23 December 2026)
+
+No colour of the interface is written in the code any more. The colours that only Chrono Text has stand in two UI theme files of its own, for dark and light; the seven colours of the toolbar look as before. The
+messages of the Find window have the theme's colours for success, an error and information, and what a search in Settings finds is marked in the theme's colour for a warning. The Theme Editor opens at 840 x 790.
+A test fails on a colour in the code. The Chrono C++ library is 7.0.84. Every document of the project was read against the code; this log got the entries of 0.2.123 to 1.1.152, which were missing, from their commits.

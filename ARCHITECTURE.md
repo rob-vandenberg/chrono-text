@@ -7,7 +7,7 @@ C++20, Qt 6 Widgets, built with CMake.
 2. `src/main_window.*` is the window: the menu bar and the text area, and what each working menu item does.
 3. `src/menu_table.h` holds the format of a menu definition: one line per item, with its level, text, shortcut and
    command. `src/menu_builder.*` turns a definition into a Qt menu, greyed out where an item has no command.
-4. `src/menus/` holds one file per menu: File, Edit, Search, View and Encoding. Every text is marked with
+4. `src/menus/` holds one file per menu. Every text is marked with
    `QT_TRANSLATE_NOOP("Menu", ...)` and translated where it is shown.
 5. `third_party/scintilla` and `third_party/lexilla` hold the unchanged library sources (`third_party/SOURCES.md`);
    `cmake/scintilla.cmake` builds Scintilla's own Qt widget and `cmake/lexilla.cmake` builds Lexilla.
@@ -213,7 +213,7 @@ C++20, Qt 6 Widgets, built with CMake.
 67. `data/samples/<language>.txt` are the samples. `⟦` and `⟧` stand around the selected words, `‸` at the caret; they are taken out when the text is read.
 68. `CSectionsWindow::abovePage()` is a row right of the search field, and `pageColumn()` takes what stays above the page. `enableSearch()` can get a function that says what
     is found besides the names of the sections; the Theme Editor hands in `ThemePage::find()`, which needs no page. `TextStyler::renameTheme()` tells who used a theme its new name.
-69. `theme_folder` (`src/documents/`) knows the names of new themes, reads files from elsewhere (size, XML, styles) and writes theme files. `TextStyler::readThemesAgain()`
+69. `theme_folder` (`src/editor_themes/`) knows the names of new themes, reads files from elsewhere (size, XML, styles) and writes theme files. `TextStyler::readThemesAgain()`
     follows every file that came or went, and tells the pages with `themesChanged()`. The numbers of styles and the sizes in a theme are limited where they are
     used, in `applyStyle()`, so that a theme from elsewhere can't make the text area ask for endless memory.
 70. `ThemeFileDialogs` holds the two file windows of the Theme Editor; the tests put their own in their place.
@@ -336,7 +336,7 @@ C++20, Qt 6 Widgets, built with CMake.
 157. `keepOldVersion()` runs in the thread of Replace in Files too: no texts and no questions in it.
 158. `settings_folder::folder()` is the only place that says where the settings and the user's own files are. `begin()` chooses it once, before anything is read; the choice is in the data folder of this computer (`settings-folder.json`). A new choice is copied at the next start, because the program still writes its settings while it ends.
 159. A chosen folder holds the file `.chrono-text-settings`. Without it the folder counts as one that can't be reached: the place of a disk that isn't there is often an empty folder. The run then works with a temporary copy of the settings of this computer.
-160. `file_associations` changes the user's `mimeapps.list` line by line, and one for a single desktop (`kde-mimeapps.list`) only where that says something about the kind. The program that had a kind stays behind ours in the line; so there is nothing else to remember. The desktop entry has no `MimeType`, so that installing changes nothing; it has `%F`, or the desktop passes no files.
+160. `file_associations` changes the user's `mimeapps.list` line by line, and one for a single desktop (`kde-mimeapps.list`) only where that says something about the kind. The program that had a kind stays behind ours in the line; so there is nothing else to remember. The desktop entry names every kind of text file in `MimeType`, for "Open With"; `packaging/desktop-file-types.py` writes that line and `test_desktop_file_types` fails while it is out of date. It has `%F`, or the desktop passes no files.
 161. Marks are indicators of the text library, so they move along by themselves (`src/marks/text_marks.*`). Each color has one that isn't seen, whose value is another number for every piece: two pieces side by side stay two, and the highest number at a place is the last mark there. One more indicator carries the color that shows. It is the only one with a look, set for every text area, so a clone and the map need nothing of their own.
 162. `Marker` searches in a copy of the text beside the program and marks in turns of 10 ms. Esc reaches it through a filter on the application that is only there while it works, so that the Find window doesn't close on it.
 163. The commands of one row of colors stand one after the other in `Command`: `MarkCommands` counts on it.
@@ -400,3 +400,6 @@ C++20, Qt 6 Widgets, built with CMake.
 220. No window on top has a minimize button under KDE on X11: the library gives every `CDialog` the window type "utility" there, because KWin ignores the buttons a window asks for.
     `test_title_bars` opens the real windows under a KWin of its own, on X11 and on Wayland, with the library's `tests/under_kwin.sh` and `tests/window_manager.*`, and reads the
     buttons KWin gave them. With the variable PICTURES, a folder, it saves each window with its title bar.
+221. The colours that only Chrono Text has stand in `src/ui-themes/ui-theme-dark.json` and `ui-theme-light.json`, under its own name in "applications" (D-002). `applicationColor("toolbar_red")`
+    (`src/settings/application_color.*`) gives one of the table in use; its first call hands the two files to the library. `test_colors_in_code` fails on a colour in the code; what is no colour of
+    the interface (paper, masks, the text's own colours) is named there with its reason.

@@ -58,9 +58,10 @@
 #include <set>
 
 // --- Version ------------------------------------------------------------
-// test_toolbar.cpp 1.1.153
+// test_toolbar.cpp 1.2.161
 
 // --- Version history ----------------------------------------------------
+// v1.2.161: No color of the interface in the code: from src/ui-themes and the base colours
 // v1.1.153: The background and the lines in the colours of the theme
 // v1.0.144: The grey button of the own color shows the chosen color, not faded
 // v1.0.133: Uses the Chrono C++ library
@@ -319,13 +320,13 @@ void TestToolbar::itsLook()
     look.style = IconStyle::Filled;
     look.color = IconColor::Red;
     bar()->setLook(look);
-    QCOMPARE(colorsOf(picture("open")), std::set<QRgb>{plain(iconColor(IconColor::Red, false))});
+    QCOMPARE(colorsOf(picture("open")), std::set<QRgb>{plain(iconColor(IconColor::Red))});
     look.isPartial = true;
     bar()->setLook(look);
     const std::set<QRgb> partial = colorsOf(picture("open"));
-    QVERIFY(partial.contains(plain(iconColor(IconColor::Red, false))) && partial.contains(plain(QApplication::palette().color(QPalette::WindowText))));
+    QVERIFY(partial.contains(plain(iconColor(IconColor::Red))) && partial.contains(plain(QApplication::palette().color(QPalette::WindowText))));
     m_appearance->setTheme(Theme::Dark);
-    QTRY_VERIFY(colorsOf(picture("open")).contains(plain(iconColor(IconColor::Red, true))));
+    QTRY_VERIFY(colorsOf(picture("open")).contains(plain(iconColor(IconColor::Red))));
     look.color = IconColor::Own;
     look.ownColor = QColor(1, 2, 250);
     bar()->setLook(look);

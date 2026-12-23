@@ -32,9 +32,10 @@
 #include <QMenu>
 
 // --- Version ------------------------------------------------------------
-// toolbar.cpp 1.0.144
+// toolbar.cpp 1.2.161
 
 // --- Version history ----------------------------------------------------
+// v1.2.161: No color of the interface in the code: from src/ui-themes and the base colours
 // v1.0.144: chosenColor: the color of the icons, also for the Settings window
 // v1.0.133: Uses the Chrono C++ library
 // v0.2.107: Run a Macro Multiple Times
@@ -181,14 +182,12 @@ void Toolbar::showLook()
 QColor Toolbar::chosenColor() const
 {
     const QPalette palette = QApplication::palette();
-    constexpr int middle = 128;
-    const bool isDark = palette.color(QPalette::Window).lightness() < middle;
     if (m_look.color == IconColor::Own)
         return m_look.ownColor;
     if (m_look.color == IconColor::Accent)
         return m_accent != nullptr && m_accent->color().isValid() ? m_accent->color() : palette.color(QPalette::Highlight);
     if (m_look.color != IconColor::Default)
-        return iconColor(m_look.color, isDark);
+        return iconColor(m_look.color);
     return palette.color(QPalette::WindowText);
 }
 
