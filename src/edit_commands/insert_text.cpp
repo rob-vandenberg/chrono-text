@@ -17,7 +17,6 @@
 
 #include "edit_commands/insert_text.h"
 
-#include "custom_texts/text_words.h"
 #include "documents/column_editing.h"
 #include "documents/document.h"
 #include "documents/encodings.h"
@@ -35,9 +34,10 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// insert_text.cpp 1.0.139
+// insert_text.cpp 1.2.167
 
 // --- Version history ----------------------------------------------------
+// v1.2.167: The long date of Regional Formats
 // v1.0.139: Localization is called Regional Formats
 // v1.0.133: Uses the Chrono C++ library
 // v0.2.77: A file without write permission can be changed here; only saving it fails
@@ -96,7 +96,7 @@ QString insertAtCarets(const Document &document, const QByteArray &text)
 
 QString dateAndTime(const QDateTime &moment, const CRegionalFormats &regionalFormats, bool isLong, bool isTimeFirst)
 {
-    const QString date = isLong ? text_words::inWords(moment.date(), regionalFormats) : regionalFormats.date(moment.date());
+    const QString date = isLong ? regionalFormats.longDate(moment.date()) : regionalFormats.date(moment.date());
     const QString time = regionalFormats.time(moment.time());
     return isTimeFirst ? time + u' ' + date : date + u' ' + time;
 }

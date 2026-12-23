@@ -25,9 +25,10 @@
 class CRegionalFormats;
 
 // --- Version ------------------------------------------------------------
-// text_words.h 1.2.162
+// text_words.h 1.2.167
 
 // --- Version history ----------------------------------------------------
+// v1.2.167: The long date of Regional Formats
 // v1.2.162: Comment: the window is called Preferences
 // v1.0.139: Localization is called Regional Formats
 // v0.2.76: Comments, inserting, clipboard, On Selection, Paste Special and Read-Only
@@ -60,9 +61,6 @@ struct Values {
     QByteArray path;
 };
 Values valuesFor(const Document &document, const QDateTime &now, const CRegionalFormats &regionalFormats);
-
-// Such as "16 December 2026": the names in the language of the program, the order of Preferences › Regional Formats.
-QString inWords(const QDate &date, const CRegionalFormats &regionalFormats);
 
 struct Filled {
     QByteArray text;

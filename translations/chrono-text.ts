@@ -361,7 +361,7 @@
 <context>
     <name>CRegionalFormats</name>
     <message>
-        <location filename="../../chrono-cpp-library/src/chrono/regional_formats/c_regional_formats.cpp" line="+413"/>
+        <location filename="../../chrono-cpp-library/src/chrono/regional_formats/c_regional_formats.cpp" line="+425"/>
         <source>AM</source>
         <translation type="unfinished"></translation>
     </message>
@@ -374,12 +374,12 @@
 <context>
     <name>CRegionalFormatsSection</name>
     <message>
-        <location filename="../../chrono-cpp-library/src/chrono/sections_window/pages/c_regional_formats_section.cpp" line="+176"/>
+        <location filename="../../chrono-cpp-library/src/chrono/sections_window/pages/c_regional_formats_section.cpp" line="+180"/>
         <source>Regional Formats</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+396"/>
+        <location line="+393"/>
         <source>Example: %1</source>
         <translation type="unfinished"></translation>
     </message>
@@ -979,12 +979,7 @@ Restart to use the new version.</source>
 <context>
     <name>CustomTexts</name>
     <message>
-        <location filename="../src/custom_texts/text_words.cpp" line="+118"/>
-        <source>Today&apos;s date in words, such as %1</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location line="+2"/>
+        <location filename="../src/custom_texts/text_words.cpp" line="+111"/>
         <source>The day of the week, such as %1</source>
         <translation type="unfinished"></translation>
     </message>
@@ -994,7 +989,12 @@ Restart to use the new version.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+6"/>
+        <location line="+2"/>
+        <source>Today&apos;s long date, in the format set in Regional Formats, such as %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+4"/>
         <source>The time, in the format set in Regional Formats</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4334,7 +4334,7 @@ Open it?</source>
     </message>
     <message>
         <location line="+1"/>
-        <location filename="../src/theme_editor/theme_page.cpp" line="+181"/>
+        <location filename="../src/theme_editor/theme_page.cpp" line="+183"/>
         <source>Font family:</source>
         <translation type="unfinished"></translation>
     </message>
@@ -9607,7 +9607,7 @@ Open it?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+70"/>
+        <location line="+73"/>
         <source>This theme file is damaged: %1</source>
         <translation type="unfinished"></translation>
     </message>
@@ -13633,7 +13633,7 @@ Keep this file in editor?</source>
 <context>
     <name>chrono_text::Preferences</name>
     <message>
-        <location filename="../src/preferences.cpp" line="+230"/>
+        <location filename="../src/preferences.cpp" line="+231"/>
         <source>Imported settings</source>
         <translation type="unfinished"></translation>
     </message>
@@ -14582,7 +14582,7 @@ The settings of now would replace those in the folder.</source>
 <context>
     <name>chrono_text::ThemeSample</name>
     <message>
-        <location filename="../src/theme_editor/theme_sample.cpp" line="+642"/>
+        <location filename="../src/theme_editor/theme_sample.cpp" line="+649"/>
         <source>This belongs to %1</source>
         <translation type="unfinished"></translation>
     </message>

@@ -775,3 +775,8 @@ layouts inside it are up to date, so the sample doesn't jump for a moment when a
 ## 1.2.166 (23 December 2026)
 
 The room for that sentence is always kept free, so the sample keeps its height also when a box of "One value for all styles" is ticked while another part than Normal text is chosen.
+
+## 1.2.167 (24 December 2026)
+
+The long date is set in Preferences › Regional Formats, with one "Follow the system" for the short and the long date (D-003; chrono-cpp-library 7.0.88). Edit › Insert › Date Time (long),
+$(LONG_DATE) and %date_long% write it; `text_words::inWords` is gone. Who changed nothing gets the computer's long date there now.

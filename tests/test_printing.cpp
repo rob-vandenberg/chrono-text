@@ -62,9 +62,10 @@
 #include <sys/stat.h>
 
 // --- Version ------------------------------------------------------------
-// test_printing.cpp 1.0.139
+// test_printing.cpp 1.2.167
 
 // --- Version history ----------------------------------------------------
+// v1.2.167: The long date of Regional Formats
 // v1.0.139: Localization is called Regional Formats
 // v1.0.133: Uses the Chrono C++ library
 // v0.2.91: Initial release
@@ -252,6 +253,11 @@ void TestPrinting::headerAndFooter()
     }
     PrintVariables variables{"/a/$(TIME).txt", QDateTime(QDate(2026, 12, 16), QTime(9, 5)), CRegionalFormats()};
     QCOMPARE(variables.replacedIn("$(FULL_CURRENT_PATH)|$(CURRENT_DIRECTORY)|$(FILE_NAME)", 1), QString("/a/$(TIME).txt|/a|$(TIME).txt"));
+    variables.regionalFormats.setFollowsSystem(CRegionalFormats::Group::Date, false);
+    CRegionalFormats::Values own = variables.regionalFormats.values();
+    own.longDateFormat = "yyyy, d.m";
+    variables.regionalFormats.setValues(own);
+    QCOMPARE(variables.replacedIn("$(LONG_DATE)", 1), QString("2026, 16.12"));
 }
 
 void TestPrinting::roomInTheHeader()

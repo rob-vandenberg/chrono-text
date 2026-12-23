@@ -26,9 +26,10 @@
 #include <QLocale>
 
 // --- Version ------------------------------------------------------------
-// text_words.cpp 1.0.139
+// text_words.cpp 1.2.167
 
 // --- Version history ----------------------------------------------------
+// v1.2.167: The long date of Regional Formats
 // v1.0.139: Localization is called Regional Formats
 // v1.0.133: Uses the Chrono C++ library
 // v0.2.76: Comments, inserting, clipboard, On Selection, Paste Special and Read-Only
@@ -77,16 +78,6 @@ const QByteArray *valueOf(Word word, const Values &values, const QByteArray &sel
 
 } // namespace
 
-QString inWords(const QDate &date, const CRegionalFormats &regionalFormats)
-{
-    const QString month = QLocale(shownLanguage()).monthName(date.month());
-    const QString day = QString::number(date.day());
-    const QString year = QString::number(date.year());
-    if (regionalFormats.values().dateOrder == CRegionalFormats::DateOrder::MonthDayYear)
-        return QStringLiteral("%1 %2, %3").arg(month, day, year);
-    return QStringLiteral("%1 %2 %3").arg(day, month, year);
-}
-
 QString typed(Word word)
 {
     for (const Known &each : known) {
@@ -115,7 +106,7 @@ QString help(Word word, const CRegionalFormats &regionalFormats)
     case Word::Date:
         return shown(QT_TRANSLATE_NOOP("CustomTexts", "Today's date, in the format set in Regional Formats"));
     case Word::LongDate:
-        return shown(QT_TRANSLATE_NOOP("CustomTexts", "Today's date in words, such as %1")).arg(inWords(QDate(2026, 12, 16), regionalFormats));
+        return shown(QT_TRANSLATE_NOOP("CustomTexts", "Today's long date, in the format set in Regional Formats, such as %1")).arg(regionalFormats.longDate(QDate(2026, 12, 16)));
     case Word::Weekday:
         return shown(QT_TRANSLATE_NOOP("CustomTexts", "The day of the week, such as %1")).arg(QLocale(shownLanguage()).dayName(Qt::Wednesday));
     case Word::Time:
@@ -138,7 +129,7 @@ Values valuesFor(const Document &document, const QDateTime &now, const CRegional
 {
     Values values;
     values.date = regionalFormats.date(now.date()).toUtf8();
-    values.longDate = inWords(now.date(), regionalFormats).toUtf8();
+    values.longDate = regionalFormats.longDate(now.date()).toUtf8();
     values.weekday = QLocale(shownLanguage()).dayName(now.date().dayOfWeek()).toUtf8();
     values.time = regionalFormats.time(now.time()).toUtf8();
     values.fileName = document.displayName().toUtf8();

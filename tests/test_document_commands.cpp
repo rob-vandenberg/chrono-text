@@ -59,9 +59,10 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// test_document_commands.cpp 1.0.139
+// test_document_commands.cpp 1.2.167
 
 // --- Version history ----------------------------------------------------
+// v1.2.167: The long date of Regional Formats
 // v1.0.139: Localization is called Regional Formats
 // v1.0.133: Uses the Chrono C++ library
 // v0.2.76: Initial release
@@ -261,7 +262,10 @@ void TestDocumentCommands::theDate()
     CRegionalFormats regionalFormats(QLocale("nl_NL"));
     QCOMPARE(dateAndTime(moment, regionalFormats, false, true), QString("09:05 ") + regionalFormats.date(moment.date()));
     QCOMPARE(dateAndTime(moment, regionalFormats, false, false), regionalFormats.date(moment.date()) + " 09:05");
-    QCOMPARE(dateAndTime(moment, regionalFormats, true, true), QString("09:05 6 December 2026"));
+    // The computer's long date, with the names in the language of the program.
+    CRegionalFormats::setProgramLanguage("en_US");
+    QCOMPARE(dateAndTime(moment, regionalFormats, true, true), QString("09:05 Sunday 6 December 2026"));
+    CRegionalFormats::setProgramLanguage(QString());
     QCOMPARE(dateAndTime(moment, "dddd d MMMM yyyy, HH:mm:ss"), QString("Sunday 6 December 2026, 09:05:07"));
 
     QCOMPARE(m_window->textEditing()->typing().dateFormat, QString("yyyy-MM-dd HH:mm:ss"));
@@ -603,8 +607,15 @@ void TestDocumentCommands::thePermissionToWrite()
     QCOMPARE(document()->bytes(), QByteArray());
     run(Command::PasteBinary);
     QCOMPARE(document()->bytes(), QByteArray("a"));
+    // The long date of Regional Formats.
+    CRegionalFormats formats;
+    formats.setFollowsSystem(CRegionalFormats::Group::Date, false);
+    CRegionalFormats::Values own = formats.values();
+    own.longDateFormat = "'the year' yyyy";
+    formats.setValues(own);
+    m_window->setRegionalFormats(formats);
     run(Command::InsertLongDate);
-    QVERIFY(document()->bytes().size() > 10);
+    QVERIFY2(document()->bytes().contains("the year 20"), document()->bytes().constData());
     item->trigger();
     QCOMPARE(mode(), 0664U);
     QVERIFY(!item->isChecked() && m_asked.empty());

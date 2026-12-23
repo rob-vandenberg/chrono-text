@@ -406,8 +406,8 @@ to 4), and the owner's decisions.
    does (cpp-application-requirements.md, section 11). "Delete All Settings" asks first, in words that say what is deleted (every setting, the keyboard shortcuts, custom texts, own keywords and extensions, and the changes to the shipped themes) and what is kept (files, unsaved texts and own themes); Reset deletes the settings file and the changes to the shipped themes, and starts the program
    again, once the old one is gone. The open tabs and their unsaved changes come back.
 6. Regional Formats, between Search and Languages (the sidebar: General, Text area, Editing, Window, Files, Search, Regional Formats, Languages,
-   Printing; the owner, 17 December 2026): Date, Time and Numbers (the thousands separator and the decimal separator). Every number the program shows follows
-   it, and the dates and times in custom texts. What other Chrono programs have here besides (the currency, First day of the week, Measurement system,
+   Printing; the owner, 17 December 2026): Date (the short and the long date, with one "Follow the system" for both; the owner, 24 December 2026), Time and Numbers (the thousands separator and the decimal separator). Every number the program shows follows
+   it, and so do the dates and times of Edit › Insert, custom texts and printing. What other Chrono programs have here besides (the currency, First day of the week, Measurement system,
    Temperature) isn't shown, because Chrono Text has no use for it; values kept by an older version stay in the settings, also after Restore Defaults. A group follows the
    computer's own settings until "Follow the system" is unticked; it then starts from the computer's values.
    Every group shows an example, which follows every change at once. Only the thousands separator may be empty.
@@ -1249,8 +1249,8 @@ The user's own texts, each put in by a key, the menu or a list (roadmap step 4; 
 3. The window "Custom text" has a field of several lines in the editor's font (Enter makes a new line, Tab a tab; Shift+Tab and the
    underlined letters leave it), the words below, each with a help text, the keys of the text, OK and Cancel. A word that is clicked, or chosen with Tab and
    Enter, comes at the cursor in place of a selection. OK is grey while the text is empty. Cancel changes nothing, keys included.
-4. Variables, filled in when the text is put in: %date% and %time% in the format of Preferences › Regional Formats; %date_long% (16 December 2026, or December 16, 2026
-   when the month comes first there) and %weekday% in the language of the program; %filename%, %folder% and %path% of the current file. In a file
+4. Variables, filled in when the text is put in: %date% and %time% in the format of Preferences › Regional Formats; %date_long%, the long date set there, and
+   %weekday%, with the names of days and months in the language of the program; %filename%, %folder% and %path% of the current file. In a file
    that was never saved %filename% and %path% give the name of the tab and %folder% nothing.
 5. Positions: <selection> becomes the text that was selected, as often as it occurs; at the first <cursor> the caret ends up, the others
    disappear. Without <cursor> the caret stands behind the text.

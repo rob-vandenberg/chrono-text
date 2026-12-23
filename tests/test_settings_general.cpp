@@ -63,9 +63,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_settings_general.cpp 1.2.162
+// test_settings_general.cpp 1.2.167
 
 // --- Version history ----------------------------------------------------
+// v1.2.167: The long date of Regional Formats
 // v1.2.162: The title says Preferences
 // v1.2.156: The boxes are a CDialogBox
 // v1.0.139: Localization is called Regional Formats
@@ -454,6 +455,7 @@ void TestSettingsGeneral::theStatusBarFollowsRegionalFormats()
     m_preferences->open();
     CSettingsWindow *window = m_preferences->window();
     auto *regionalFormats = qobject_cast<CRegionalFormatsSection *>(window->section(24));
+    QVERIFY(regionalFormats->longDateFormat() != nullptr);
     regionalFormats->followSystem(CRegionalFormats::Group::Numbers)->click();
     const auto choose = [regionalFormats](const QString &separator) {
         regionalFormats->thousandsSeparator()->setText(separator);

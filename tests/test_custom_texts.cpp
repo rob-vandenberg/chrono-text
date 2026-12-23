@@ -59,9 +59,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_custom_texts.cpp 1.2.156
+// test_custom_texts.cpp 1.2.167
 
 // --- Version history ----------------------------------------------------
+// v1.2.167: The long date of Regional Formats
 // v1.2.156: The boxes are a CDialogBox
 // v1.0.139: Localization is called Regional Formats
 // v1.0.133: Uses the Chrono C++ library
@@ -136,7 +137,7 @@ private slots:
     void otherWordsStay();
     void whatComesInIsNotReadAgain();
     void theFirstCursorCounts();
-    void theLongDateFollowsTheOrder();
+    void theDatesFollowRegionalFormats();
     void aNewFileAndASavedOne();
     void theNameIsTheStart_data();
     void theNameIsTheStart();
@@ -308,25 +309,26 @@ void TestCustomTexts::theFirstCursorCounts()
     QCOMPARE(filled.cursor, qsizetype(1));
 }
 
-void TestCustomTexts::theLongDateFollowsTheOrder()
+void TestCustomTexts::theDatesFollowRegionalFormats()
 {
+    // The names in the language of the program.
+    const auto back = qScopeGuard([] { CRegionalFormats::setProgramLanguage(QString()); });
+    CRegionalFormats::setProgramLanguage("en_US");
     const QDateTime now(QDate(2026, 12, 16), QTime(9, 5));
-    CRegionalFormats::Values order = CRegionalFormats().values();
-    order.dateOrder = CRegionalFormats::DateOrder::DayMonthYear;
-    CRegionalFormats dayFirst;
-    dayFirst.setFollowsSystem(CRegionalFormats::Group::Date, false);
-    dayFirst.setValues(order);
-    QCOMPARE(text_words::valuesFor(*document(), now, dayFirst).longDate, QByteArray("16 December 2026"));
-    QCOMPARE(text_words::help(text_words::Word::LongDate, dayFirst), QString("Today's date in words, such as 16 December 2026"));
-    order.dateOrder = CRegionalFormats::DateOrder::MonthDayYear;
-    CRegionalFormats monthFirst;
-    monthFirst.setFollowsSystem(CRegionalFormats::Group::Date, false);
-    monthFirst.setValues(order);
-    QCOMPARE(text_words::valuesFor(*document(), now, monthFirst).longDate, QByteArray("December 16, 2026"));
-    QCOMPARE(text_words::help(text_words::Word::LongDate, monthFirst), QString("Today's date in words, such as December 16, 2026"));
-    QCOMPARE(text_words::valuesFor(*document(), now, monthFirst).weekday, QByteArray("Wednesday"));
-    QCOMPARE(text_words::valuesFor(*document(), now, monthFirst).date, monthFirst.date(now.date()).toUtf8());
-    QCOMPARE(text_words::valuesFor(*document(), now, monthFirst).time, monthFirst.time(now.time()).toUtf8());
+    CRegionalFormats formats;
+    QCOMPARE(text_words::valuesFor(*document(), now, formats).longDate, formats.longDate(now.date()).toUtf8());
+    formats.setFollowsSystem(CRegionalFormats::Group::Date, false);
+    CRegionalFormats::Values own = formats.values();
+    own.dateOrder = CRegionalFormats::DateOrder::MonthDayYear;
+    own.longDateFormat = "dddd d mmmm yyyy";
+    formats.setValues(own);
+    const text_words::Values values = text_words::valuesFor(*document(), now, formats);
+    QCOMPARE(values.longDate, QByteArray("Wednesday 16 December 2026"));
+    QCOMPARE(text_words::help(text_words::Word::LongDate, formats),
+             QString("Today's long date, in the format set in Regional Formats, such as Wednesday 16 December 2026"));
+    QCOMPARE(values.weekday, QByteArray("Wednesday"));
+    QCOMPARE(values.date, formats.date(now.date()).toUtf8());
+    QCOMPARE(values.time, formats.time(now.time()).toUtf8());
 }
 
 void TestCustomTexts::aNewFileAndASavedOne()

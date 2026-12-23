@@ -66,9 +66,10 @@
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// preferences.cpp 1.2.162
+// preferences.cpp 1.2.167
 
 // --- Version history ----------------------------------------------------
+// v1.2.167: The long date of Regional Formats
 // v1.2.162: Comment: the window is called Preferences
 // v1.2.160: Files with clear names and places
 // v1.2.159: The window Settings is a CPreferencesWindow; the names of the classes say what they are
@@ -368,10 +369,10 @@ std::pair<CSettingsWindow *, std::vector<const CSettingsPart *>> Preferences::ma
     addWindowPages(*window, m_mainWindow, m_settings);
     addFilesPages(*window, m_mainWindow, m_settings);
     window->addSection(new SearchPage(*m_mainWindow.finder(), m_settings));
-    // Numbers are used everywhere, dates and times in the custom texts; the program has no use for the rest.
+    // Numbers are used everywhere, dates and times in Edit > Insert, the custom texts and printing; the program has no use for the rest.
     using Group = CRegionalFormats::Group;
     window->addSection(new CRegionalFormatsSection(
-        {.groups = {Group::Date, Group::Time, Group::Numbers}, .hasCurrency = false}, m_settings,
+        {.groups = {Group::Date, Group::Time, Group::Numbers}, .hasCurrency = false, .hasLongDate = true}, m_settings,
         [this](const CRegionalFormats &regionalFormats) { m_mainWindow.setRegionalFormats(regionalFormats); }));
     window->addSection(new LanguagesPage(m_mainWindow, m_settings));
     window->addSection(new PrintingPage(*m_mainWindow.printCommands(), m_settings));

@@ -17,14 +17,13 @@
 
 #include "printing/print_variables.h"
 
-#include "custom_texts/text_words.h"
-
 #include <QFileInfo>
 
 // --- Version ------------------------------------------------------------
-// print_variables.cpp 1.0.139
+// print_variables.cpp 1.2.167
 
 // --- Version history ----------------------------------------------------
+// v1.2.167: The long date of Regional Formats
 // v1.0.139: Localization is called Regional Formats
 // v0.2.91: Initial release
 
@@ -34,7 +33,7 @@ QString PrintVariables::replacedIn(QString text, int page) const
 {
     const QFileInfo file(path);
     const std::array<QString, 7> values{path, file.fileName(), path.contains(QLatin1Char('/')) ? file.absolutePath() : QString(), QString::number(page),
-                                        regionalFormats.date(moment.date()), text_words::inWords(moment.date(), regionalFormats), regionalFormats.time(moment.time())};
+                                        regionalFormats.date(moment.date()), regionalFormats.longDate(moment.date()), regionalFormats.time(moment.time())};
     // From the left on, so that a name of a file that looks like a variable stays as it is.
     for (qsizetype place = text.indexOf(QLatin1String("$(")); place >= 0; place = text.indexOf(QLatin1String("$("), place)) {
         qsizetype length = 1;
