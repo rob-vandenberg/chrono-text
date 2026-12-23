@@ -26,7 +26,7 @@
 #include "completion/word_finder.h"
 #include "documents/document.h"
 #include "documents/document_tabs.h"
-#include "documents/own_parts.h"
+#include "editor_themes/own_parts.h"
 #include "documents/text_styler.h"
 
 #include <ScintillaEditBase.h>
@@ -38,9 +38,10 @@
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// auto_completion.cpp 0.2.106
+// auto_completion.cpp 1.2.160
 
 // --- Version history ----------------------------------------------------
+// v1.2.160: Files with clear names and places
 // v0.2.106: Rests while a macro is recorded or played
 // v0.2.99: The colors of the theme
 // v0.2.92: Not in a large file

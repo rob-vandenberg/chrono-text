@@ -17,12 +17,12 @@
 
 #include "theme_editor/edited_theme.h"
 
-#include "documents/standard_colors.h"
+#include "editor_themes/standard_colors.h"
 #include "documents/text_styler.h"
-#include "documents/theme_files.h"
+#include "editor_themes/theme_files.h"
 #include "search_results/found_text.h"
 #include "search_results/result_look.h"
-#include "settings_pages/colors_page.h"
+#include "settings_pages/theme_choice_page.h"
 
 #include <QFile>
 #include <QFileInfo>
@@ -31,9 +31,10 @@
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// edited_theme.cpp 1.2.155
+// edited_theme.cpp 1.2.160
 
 // --- Version history ----------------------------------------------------
+// v1.2.160: Files with clear names and places
 // v1.2.155: Changes what the theme itself gives; a color that was switched off comes back until the theme is saved
 // v0.2.101: Whether selected text has the color of the theme; a color that is off stays in the file
 // v0.2.99: Parts that a theme file doesn't have yet

@@ -1208,7 +1208,7 @@ Open it?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/import_export/import_and_export.cpp" line="+79"/>
+        <location filename="../src/import_export/import_and_export.cpp" line="+80"/>
         <source>Files of Export (*.json *.xml)</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1296,7 +1296,7 @@ Open it?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/import_export/imported_file.cpp" line="+153"/>
+        <location filename="../src/import_export/imported_file.cpp" line="+154"/>
         <source>The file can&apos;t be read. Nothing was changed.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1437,7 +1437,7 @@ Open it?</source>
 <context>
     <name>MainWindow</name>
     <message>
-        <location filename="../src/main_window.cpp" line="+364"/>
+        <location filename="../src/main_window.cpp" line="+365"/>
         <source>Start or Stop Recording</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4318,7 +4318,7 @@ Open it?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/settings_pages/colors_page.cpp" line="+114"/>
+        <location filename="../src/settings_pages/theme_choice_page.cpp" line="+115"/>
         <source>Theme</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4334,7 +4334,7 @@ Open it?</source>
     </message>
     <message>
         <location line="+1"/>
-        <location filename="../src/theme_editor/theme_page.cpp" line="+186"/>
+        <location filename="../src/theme_editor/theme_page.cpp" line="+187"/>
         <source>Font family:</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4474,7 +4474,7 @@ Open it?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/settings_pages/editing_pages.cpp" line="+38"/>
+        <location filename="../src/settings_pages/editing_section.cpp" line="+39"/>
         <source>Editing</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5451,12 +5451,12 @@ Open it?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/settings_pages/window_pages.cpp" line="+39"/>
+        <location filename="../src/settings_pages/window_section.cpp" line="+40"/>
         <source>Window</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/settings_pages/files_pages.cpp" line="+47"/>
+        <location filename="../src/settings_pages/files_section.cpp" line="+48"/>
         <source>Files</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5980,14 +5980,14 @@ Open it?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/settings_pages/colors_page.cpp" line="-36"/>
-        <location filename="../src/settings_pages/printing_page.cpp" line="+3"/>
+        <location line="+3"/>
+        <location filename="../src/settings_pages/theme_choice_page.cpp" line="-36"/>
         <location filename="../src/theme_editor/theme_page.cpp" line="+45"/>
         <source>points</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/settings_pages/printing_page.cpp" line="+2"/>
+        <location line="+2"/>
         <location filename="../src/theme_editor/theme_page.cpp" line="+5"/>
         <location line="+90"/>
         <source>Bold</source>
@@ -6082,12 +6082,12 @@ Open it?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/settings_pages/appearance_pages.cpp" line="+44"/>
+        <location filename="../src/settings_pages/appearance_section.cpp" line="+45"/>
         <source>Text area</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/settings_pages/themes_part.cpp" line="+174"/>
+        <location filename="../src/settings_pages/themes_part.cpp" line="+175"/>
         <source>Your own themes that OK or Apply replaces by those in the file: %1.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -11600,7 +11600,7 @@ Open it?</source>
 <context>
     <name>Themes</name>
     <message>
-        <location filename="../src/documents/text_theme.cpp" line="+296"/>
+        <location filename="../src/editor_themes/text_theme.cpp" line="+297"/>
         <source>Chrono Light</source>
         <translation type="unfinished"></translation>
     </message>
@@ -11799,24 +11799,6 @@ Open it?</source>
     <message>
         <location line="+2"/>
         <source>Clear All</source>
-        <translation type="unfinished"></translation>
-    </message>
-</context>
-<context>
-    <name>chrono_text::ColorsPage</name>
-    <message>
-        <location filename="../src/settings_pages/colors_page.cpp" line="+149"/>
-        <source>The theme &quot;%1&quot; isn&apos;t there. The default theme is used instead.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location line="+69"/>
-        <source>Theme in light mode</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>Theme in dark mode</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -13288,7 +13270,7 @@ Keep this file in editor?</source>
 <context>
     <name>chrono_text::ImportWindow</name>
     <message>
-        <location filename="../src/import_export/import_window.cpp" line="+60"/>
+        <location filename="../src/import_export/import_window.cpp" line="+61"/>
         <source>Settings</source>
         <translation type="unfinished"></translation>
     </message>
@@ -13431,7 +13413,7 @@ Keep this file in editor?</source>
 <context>
     <name>chrono_text::InstanceTabs</name>
     <message>
-        <location filename="../src/tabs/instance_tabs.cpp" line="+251"/>
+        <location filename="../src/tabs/instance_tabs.cpp" line="+252"/>
         <source>A new instance of Chrono Text can&apos;t be started.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -13540,7 +13522,7 @@ Keep this file in editor?</source>
 <context>
     <name>chrono_text::LanguageFields</name>
     <message>
-        <location filename="../src/settings_pages/language_fields.cpp" line="+196"/>
+        <location filename="../src/settings_pages/language_fields.cpp" line="+197"/>
         <source>Extensions of the language:</source>
         <translation type="unfinished"></translation>
     </message>
@@ -13651,7 +13633,7 @@ Keep this file in editor?</source>
 <context>
     <name>chrono_text::Preferences</name>
     <message>
-        <location filename="../src/preferences.cpp" line="+228"/>
+        <location filename="../src/preferences.cpp" line="+229"/>
         <source>Imported settings</source>
         <translation type="unfinished"></translation>
     </message>
@@ -13823,7 +13805,7 @@ Keep this file in editor?</source>
 <context>
     <name>chrono_text::ResultList</name>
     <message>
-        <location filename="../src/search_results/result_list.cpp" line="+182"/>
+        <location filename="../src/search_results/result_list.cpp" line="+183"/>
         <location line="+6"/>
         <source>1 hit</source>
         <translation type="unfinished"></translation>
@@ -14237,15 +14219,33 @@ The settings of now would replace those in the folder.</source>
 <context>
     <name>chrono_text::TextLinks</name>
     <message>
-        <location filename="../src/highlights/text_links.cpp" line="+221"/>
+        <location filename="../src/highlights/text_links.cpp" line="+222"/>
         <source>The link can&apos;t be opened: &quot;%1&quot;.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>chrono_text::ThemeChoicePage</name>
+    <message>
+        <location filename="../src/settings_pages/theme_choice_page.cpp" line="+149"/>
+        <source>The theme &quot;%1&quot; isn&apos;t there. The default theme is used instead.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+69"/>
+        <source>Theme in light mode</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Theme in dark mode</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
     <name>chrono_text::ThemeEditorWindow</name>
     <message>
-        <location filename="../src/theme_editor/theme_editor_window.cpp" line="+86"/>
+        <location filename="../src/theme_editor/theme_editor_window.cpp" line="+87"/>
         <source>Themes (*.json *.xml)</source>
         <translation type="unfinished"></translation>
     </message>
@@ -14519,7 +14519,7 @@ The settings of now would replace those in the folder.</source>
 <context>
     <name>chrono_text::ThemeNameDialog</name>
     <message>
-        <location filename="../src/theme_editor/theme_name_dialog.cpp" line="+57"/>
+        <location filename="../src/theme_editor/theme_name_dialog.cpp" line="+58"/>
         <source>Name of the theme:</source>
         <translation type="unfinished"></translation>
     </message>
@@ -14582,7 +14582,7 @@ The settings of now would replace those in the folder.</source>
 <context>
     <name>chrono_text::ThemeSample</name>
     <message>
-        <location filename="../src/theme_editor/theme_sample.cpp" line="+623"/>
+        <location filename="../src/theme_editor/theme_sample.cpp" line="+624"/>
         <source>This belongs to %1</source>
         <translation type="unfinished"></translation>
     </message>

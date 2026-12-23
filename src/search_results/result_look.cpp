@@ -18,9 +18,9 @@
 #include "search_results/result_look.h"
 
 #include "documents/line_spacing.h"
-#include "documents/part_colors.h"
+#include "editor_themes/part_colors.h"
 #include "documents/text_styler.h"
-#include "documents/text_theme.h"
+#include "editor_themes/text_theme.h"
 #include "search_results/found_text.h"
 
 #include <ScintillaEditBase.h>
@@ -32,9 +32,10 @@
 #include <array>
 
 // --- Version ------------------------------------------------------------
-// result_look.cpp 1.0.148
+// result_look.cpp 1.2.160
 
 // --- Version history ----------------------------------------------------
+// v1.2.160: Files with clear names and places
 // v1.0.148: Uses line_spacing in place of line_height
 // v0.2.114: The margin is as wide as the letters ask for when the lines are higher
 // v0.2.101: A current line whose background is switched off is not marked

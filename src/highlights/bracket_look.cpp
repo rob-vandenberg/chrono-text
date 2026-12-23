@@ -17,8 +17,8 @@
 
 #include "highlights/bracket_look.h"
 
-#include "documents/part_colors.h"
-#include "documents/text_theme.h"
+#include "editor_themes/part_colors.h"
+#include "editor_themes/text_theme.h"
 
 #include <ScintillaEditBase.h>
 #include <Scintilla.h>
@@ -26,9 +26,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// bracket_look.cpp 0.2.101
+// bracket_look.cpp 1.2.160
 
 // --- Version history ----------------------------------------------------
+// v1.2.160: Files with clear names and places
 // v0.2.101: Initial release
 
 namespace chrono_text {

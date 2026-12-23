@@ -20,10 +20,10 @@
 #include "documents/bookmarks.h"
 #include "documents/changed_lines.h"
 #include "documents/line_spacing.h"
-#include "documents/own_parts.h"
-#include "documents/part_colors.h"
+#include "editor_themes/own_parts.h"
+#include "editor_themes/part_colors.h"
 #include "documents/text_look.h"
-#include "documents/text_theme.h"
+#include "editor_themes/text_theme.h"
 #include "view/hidden_lines.h"
 
 #include <ScintillaEditBase.h>
@@ -39,9 +39,10 @@
 #include <cmath>
 
 // --- Version ------------------------------------------------------------
-// margin_marks.cpp 1.0.148
+// margin_marks.cpp 1.2.160
 
 // --- Version history ----------------------------------------------------
+// v1.2.160: Files with clear names and places
 // v1.0.148: Uses line_spacing in place of line_height
 // v1.0.142: A margin without a background of its own has that of the margin in the program's own theme
 // v0.2.114: Higher lines

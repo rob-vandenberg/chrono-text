@@ -17,9 +17,9 @@
 
 #pragma once
 
-#include "documents/all_styles.h"
-#include "documents/part_colors.h"
-#include "documents/theme_changes.h"
+#include "editor_themes/all_styles.h"
+#include "editor_themes/part_colors.h"
+#include "editor_themes/theme_changes.h"
 
 #include <QObject>
 
@@ -30,9 +30,10 @@
 class QSettings;
 
 // --- Version ------------------------------------------------------------
-// edited_theme.h 1.2.155
+// edited_theme.h 1.2.160
 
 // --- Version history ----------------------------------------------------
+// v1.2.160: Files with clear names and places
 // v1.2.155: A new theme that gives nothing itself
 // v1.2.155: Changes what the theme itself gives; a color that was switched off comes back until the theme is saved
 // v0.2.116: The settings, for the lists of fonts

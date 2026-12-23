@@ -18,7 +18,7 @@
 #include "settings_pages/language_fields.h"
 
 #include "documents/languages.h"
-#include "documents/text_theme.h"
+#include "editor_themes/text_theme.h"
 #include "chrono/look/program_scale.h"
 #include "chrono_library.h"
 #include "chrono/look/scaled_sizes.h"
@@ -39,9 +39,10 @@
 #include <map>
 
 // --- Version ------------------------------------------------------------
-// language_fields.cpp 1.0.133
+// language_fields.cpp 1.2.160
 
 // --- Version history ----------------------------------------------------
+// v1.2.160: Files with clear names and places
 // v1.0.133: Uses the Chrono C++ library
 // v0.2.98: Its labels wrap where the page is narrow
 // v0.1.64: The name of a language comes from languages

@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 //
-// Tests of the shortcuts of two keys in a row.
+// Tests of the runs of a macro.
 // Copyright (C) 2026 Rob Vandenberg <RobVandenberg64@gmail.com>
 //
 // This program is free software: you can redistribute it and/or modify it
@@ -47,9 +47,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_macro_runs.cpp 0.2.109
+// test_macro_runs.cpp 1.2.160
 
 // --- Version history ----------------------------------------------------
+// v1.2.160: Files with clear names and places
 // v0.2.109: The status bar says that a macro runs
 // v0.2.107: Initial release
 

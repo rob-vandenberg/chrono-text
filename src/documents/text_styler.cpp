@@ -26,8 +26,8 @@
 #include "documents/languages.h"
 #include "documents/lexer_setup.h"
 #include "documents/line_spacing.h"
-#include "documents/own_parts.h"
-#include "documents/part_colors.h"
+#include "editor_themes/own_parts.h"
+#include "editor_themes/part_colors.h"
 #include "printing/print_settings.h"
 #include "search_results/found_text.h"
 #include "search_results/result_look.h"
@@ -45,9 +45,10 @@
 #include <array>
 
 // --- Version ------------------------------------------------------------
-// text_styler.cpp 1.2.155
+// text_styler.cpp 1.2.160
 
 // --- Version history ----------------------------------------------------
+// v1.2.160: Files with clear names and places
 // v1.2.155: The themes for the dark or for the light mode; a line without escape sequences is normal text
 // v1.0.149: MS-DOS Style keeps 10 points while it has no size of its own, also with a font of its own
 // v1.0.148: Line spacing in place of line height; installedFont; ownTheme

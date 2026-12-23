@@ -16,7 +16,7 @@
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 #include "chrono/dialog/c_window_blocker.h"
-#include "documents/theme_json.h"
+#include "editor_themes/theme_json.h"
 #include "theme_editor_fixture.h"
 
 #include "documents/line_spacing.h"
@@ -36,9 +36,10 @@
 
 
 // --- Version ------------------------------------------------------------
-// test_text_font.cpp 1.2.156
+// test_text_font.cpp 1.2.160
 
 // --- Version history ----------------------------------------------------
+// v1.2.160: Files with clear names and places
 // v1.2.156: Our own modal in place of Qt's
 // v1.2.155: The themes are JSON files
 // v1.0.149: The Theme Editor greys the font of a part until it is ticked; its labels are those of Settings
@@ -81,18 +82,18 @@ private slots:
     void settingsGreysWhatTheThemeSets();
 
 private:
-    ColorsPage *settingsPage();
+    ThemeChoicePage *settingsPage();
     void applySettings();
     int size(int style) const { return styled(SCI_STYLEGETSIZE, style); }
     QByteArray font(int style) const;
     void key(QWidget *widget, Qt::Key key) const { QTest::keyClick(widget, key); }
 };
 
-ColorsPage *TestTextFont::settingsPage()
+ThemeChoicePage *TestTextFont::settingsPage()
 {
     if (m_preferences->window() == nullptr || !m_preferences->window()->isVisible())
         m_preferences->open();
-    return m_preferences->window()->findChild<ColorsPage *>();
+    return m_preferences->window()->findChild<ThemeChoicePage *>();
 }
 
 void TestTextFont::applySettings()
@@ -212,7 +213,7 @@ void TestTextFont::aLineSpacingOutOfItsLimitsIsNone()
 
 void TestTextFont::theGroupStartsWithItsFirstValues()
 {
-    ColorsPage *page = settingsPage();
+    ThemeChoicePage *page = settingsPage();
     QCOMPARE(page->familyList()->currentText(), QString("Cascadia Mono"));
     QCOMPARE(page->sizeBox()->value(), 10);
     QCOMPARE(page->sizeBox()->minimum(), PrintSettings::leastSize);
@@ -235,7 +236,7 @@ void TestTextFont::themesThatDecideKeepTheirOwnFont()
 {
     window()->closeWithoutAsking();
     const QByteArray before = font(STYLE_DEFAULT);
-    ColorsPage *page = settingsPage();
+    ThemeChoicePage *page = settingsPage();
     page->familyList()->setCurrentIndex(page->familyList()->findText("Cascadia Mono"));
     emit page->familyList()->activated(page->familyList()->currentIndex());
     page->lineSpacingBox()->setValue(4);
@@ -253,7 +254,7 @@ void TestTextFont::aThemeWithoutAFontTakesThatOfSettings()
     theme.replace("\"font\": \"Courier New\", \"size\": 10, ", "");
     write(folder() + "themes/Plain.json", theme);
     m_window->textStyler()->readThemesAgain();
-    ColorsPage *page = settingsPage();
+    ThemeChoicePage *page = settingsPage();
     const int plain = page->lightList()->findData("Plain.json");
     QVERIFY(plain >= 0);
     page->lightList()->setCurrentIndex(plain);
@@ -276,7 +277,7 @@ void TestTextFont::withoutThemesEveryPartHasTheFontOfSettings()
     window()->closeWithoutAsking();
     const bool wasBold = area()->send(SCI_STYLEGETBOLD, cppWord) != 0;
     const auto foreground = area()->send(SCI_STYLEGETFORE, cppWord);
-    ColorsPage *page = settingsPage();
+    ThemeChoicePage *page = settingsPage();
     page->themesDecideBox()->setChecked(false);
     page->familyList()->setCurrentIndex(page->familyList()->findText("Cascadia Mono"));
     emit page->familyList()->activated(page->familyList()->currentIndex());
@@ -303,7 +304,7 @@ void TestTextFont::withoutThemesEveryPartHasTheFontOfSettings()
 
 void TestTextFont::theThemeEditorGreysWhatSettingsDecides()
 {
-    ColorsPage *settings = settingsPage();
+    ThemeChoicePage *settings = settingsPage();
     settings->themesDecideBox()->setChecked(false);
     applySettings();
     window()->showLanguage({});
@@ -334,7 +335,7 @@ void TestTextFont::paperHasTheFontOfTheScreen()
     window()->closeWithoutAsking();
     constexpr int resolution = 72;  // a point is a dot
     QCOMPARE(PrintStyles(area(), PrintSettings::Colors::AsOnScreen, resolution).format(cppWord).font().family(), QString::fromUtf8(font(cppWord)));
-    ColorsPage *page = settingsPage();
+    ThemeChoicePage *page = settingsPage();
     page->familyList()->setCurrentIndex(page->familyList()->findText("Cascadia Mono"));
     emit page->familyList()->activated(page->familyList()->currentIndex());
     page->themesDecideBox()->setChecked(false);
@@ -352,7 +353,7 @@ void TestTextFont::paperHasTheFontOfTheScreen()
 void TestTextFont::theValuesAreKeptExportedAndRestored()
 {
     window()->closeWithoutAsking();
-    ColorsPage *page = settingsPage();
+    ThemeChoicePage *page = settingsPage();
     page->lineSpacingBox()->setValue(7);
     page->themesDecideBox()->setChecked(false);
     key(page->sizeBox(), Qt::Key_Up);
@@ -399,7 +400,7 @@ void TestTextFont::theFontGroupWorksAtOnceAndCancelBringsItBack()
     window()->closeWithoutAsking();
     const QByteArray before = font(cppWord);
     const auto extra = area()->send(SCI_GETEXTRADESCENT);
-    ColorsPage *page = settingsPage();
+    ThemeChoicePage *page = settingsPage();
     page->familyList()->setCurrentIndex(page->familyList()->findText("Source Code Pro"));
     emit page->familyList()->activated(page->familyList()->currentIndex());
     page->themesDecideBox()->setChecked(false);
@@ -432,7 +433,7 @@ void TestTextFont::aFontOfTheThemeThatIsMissingIsThatOfSettings()
     // The default theme names Courier New, which isn't on the computer of the tests.
     QVERIFY(!InstalledFonts::instance().isInstalled("Courier New"));
     QCOMPARE(font(STYLE_DEFAULT), QByteArray("Cascadia Mono"));
-    ColorsPage *page = settingsPage();
+    ThemeChoicePage *page = settingsPage();
     page->familyList()->setCurrentIndex(page->familyList()->findText("Roboto Mono"));
     emit page->familyList()->activated(page->familyList()->currentIndex());
     QVERIFY(page->themesDecideBox()->isChecked());
@@ -484,7 +485,7 @@ void TestTextFont::aSizeOutsideTheLimitsIsTheNearest()
     m_window->textStyler()->readThemesAgain();
     for (const auto &[written, used] : sizes) {
         const QString name = QStringLiteral("Size%1.json").arg(written);
-        ColorsPage *settings = settingsPage();
+        ThemeChoicePage *settings = settingsPage();
         const int index = settings->lightList()->findData(name);
         QVERIFY(index >= 0);
         settings->lightList()->setCurrentIndex(index);
@@ -512,7 +513,7 @@ void TestTextFont::settingsGreysWhatTheThemeSets()
     write(folder() + "themes/Plain.json", plain);
     m_window->textStyler()->readThemesAgain();
     area()->send(SCI_SETZOOM, 0);
-    ColorsPage *page = settingsPage();
+    ThemeChoicePage *page = settingsPage();
     const auto isFree = [page](bool family, bool size, bool spacing) {
         return page->familyList()->isEnabled() == family && page->sizeBox()->isEnabled() == size && page->lineSpacingBox()->isEnabled() == spacing;
     };

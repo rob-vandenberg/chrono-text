@@ -16,9 +16,9 @@
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 #include "chrono/dialog/c_window_blocker.h"
-#include "documents/layered_theme.h"
-#include "documents/theme_json.h"
-#include "documents/theme_files.h"
+#include "editor_themes/layered_theme.h"
+#include "editor_themes/theme_json.h"
+#include "editor_themes/theme_files.h"
 #include "application_setup.h"
 #include "chrono/dialog/c_dialog_box.h"
 #include "dialog_boxes.h"
@@ -26,7 +26,7 @@
 #include "documents/file_commands.h"
 #include "keyboard_commands.h"
 #include "documents/text_styler.h"
-#include "documents/text_theme.h"
+#include "editor_themes/text_theme.h"
 #include "import_export/export_window.h"
 #include "import_export/import_and_export.h"
 #include "import_export/import_window.h"
@@ -76,9 +76,10 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// test_import_export.cpp 1.2.156
+// test_import_export.cpp 1.2.160
 
 // --- Version history ----------------------------------------------------
+// v1.2.160: Files with clear names and places
 // v1.2.156: The boxes are a CDialogBox
 // v1.2.155: The themes are JSON files; XML ones are converted
 // v1.0.143: Export takes the themes for light and dark mode
@@ -404,7 +405,7 @@ void TestImportExport::exportDeleteImport()
     QVERIFY(theme_files::save("Zenburn.json", zenburn));
     m_window->textStyler()->readThemesAgain();
     // Every setting of 0.2.96 that differs from the default, with its own shortcuts and custom text.
-    write("old.json", read(QStringLiteral(TEST_FOLDER "/export_of_0.2.96.json")));
+    write("old.json", read(QStringLiteral(TEST_FOLDER "/data/export_of_0.2.96.json")));
     importAll({"old.json"}, {press("OK")}, {.overwrites = true, .clears = true});
     setKeys("Text area/LINEDELETE", {key("Ctrl+Alt+F5")});
     m_window->customTexts()->set({"mine", "Two\nlines"});
@@ -447,7 +448,7 @@ void TestImportExport::exportDeleteImport()
 // The file was made by 0.2.96 itself, with every tick the other way around.
 void TestImportExport::aFileOfTheVersionBefore()
 {
-    const QString file = QStringLiteral(TEST_FOLDER "/export_of_0.2.96.json");
+    const QString file = QStringLiteral(TEST_FOLDER "/data/export_of_0.2.96.json");
     QFile old(file);
     QVERIFY(old.open(QIODevice::ReadOnly));
     const QVariantMap given = QJsonDocument::fromJson(old.readAll()).object()["settings"].toObject().toVariantMap();
@@ -508,7 +509,7 @@ void TestImportExport::aFileOfTheVersionBefore()
 
 void TestImportExport::aFileOfTheVersionBeforeInTheWindows()
 {
-    const QString file = QStringLiteral(TEST_FOLDER "/export_of_0.2.96.json");
+    const QString file = QStringLiteral(TEST_FOLDER "/data/export_of_0.2.96.json");
     const CSettingsFileDialogs dialogs{[file](QWidget *, const QString &) { return file; }, {}};
     m_preferences->open();
     m_preferences->window()->setFileDialogs(dialogs);

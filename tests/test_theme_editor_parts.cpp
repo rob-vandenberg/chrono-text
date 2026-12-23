@@ -21,8 +21,8 @@
 #include "documents/text_font.h"
 #include "printing/print_settings.h"
 
-#include "documents/theme_files.h"
-#include "documents/theme_json.h"
+#include "editor_themes/theme_files.h"
+#include "editor_themes/theme_json.h"
 
 #include <QDialogButtonBox>
 #include <QFileDialog>
@@ -31,9 +31,10 @@
 #include <QScrollBar>
 
 // --- Version ------------------------------------------------------------
-// test_theme_editor_parts.cpp 1.2.156
+// test_theme_editor_parts.cpp 1.2.160
 
 // --- Version history ----------------------------------------------------
+// v1.2.160: Files with clear names and places
 // v1.2.156: A theme file is compared without the version of the program that wrote it
 // v1.2.155: The themes are JSON files; XML ones are converted when they are imported; two kinds of export; the window for a new theme
 // v1.0.149: MS-DOS Style shows its own font grey until it is ticked; its 10 points stay with a font of its own
@@ -451,7 +452,7 @@ void TestThemeEditorParts::aNewThemeHasEveryBoxOff()
     }
     // It is in the list of its own mode.
     m_preferences->open();
-    const auto *themes = m_preferences->window()->findChild<ColorsPage *>();
+    const auto *themes = m_preferences->window()->findChild<ThemeChoicePage *>();
     QVERIFY(themes->darkList()->findText("Night") >= 0 && themes->darkList()->findText("Day") < 0);
     QVERIFY(themes->lightList()->findText("Day") >= 0 && themes->lightList()->findText("Night") < 0);
 }
@@ -757,7 +758,7 @@ void TestThemeEditorParts::selectedTextHasItsColors()
     QVERIFY(m_settings->value("editor/selected-text-own-color").toBool());
     // Nothing is left of it in Preferences: its tick boxes are those of the fonts.
     m_preferences->open();
-    QCOMPARE(m_preferences->window()->findChild<ColorsPage *>()->findChildren<QCheckBox *>().size(), 2);
+    QCOMPARE(m_preferences->window()->findChild<ThemeChoicePage *>()->findChildren<QCheckBox *>().size(), 2);
 }
 
 void TestThemeEditorParts::theSearchFindsParts()
@@ -846,7 +847,7 @@ void TestThemeEditorParts::renaming()
     m_window->textStyler()->setModeThemes({"Mine.json", "chrono-dark.json"});
     reopen();
     m_preferences->open();
-    const auto *themes = m_preferences->window()->findChild<ColorsPage *>();
+    const auto *themes = m_preferences->window()->findChild<ThemeChoicePage *>();
     edit("Mine.json");
     choose(keywords);
     choose(page()->textColor(), Qt::red);
@@ -911,7 +912,7 @@ void TestThemeEditorParts::renamingADamagedTheme()
 void TestThemeEditorParts::saveAsNewTheme()
 {
     m_preferences->open();
-    const auto *themes = m_preferences->window()->findChild<ColorsPage *>();
+    const auto *themes = m_preferences->window()->findChild<ThemeChoicePage *>();
     QVERIFY(window()->newThemeNote()->isHidden());
     QVERIFY(!window()->deleteButton()->isEnabled());  // a shipped theme
     choose(keywords);
@@ -1168,7 +1169,7 @@ void TestThemeEditorParts::deletingATheme()
     m_window->textStyler()->setModeThemes({"Mine.json", "Other.json"});
     reopen();
     m_preferences->open();
-    const auto *themes = m_preferences->window()->findChild<ColorsPage *>();
+    const auto *themes = m_preferences->window()->findChild<ThemeChoicePage *>();
     edit("Mine.json");
     choose(keywords);
     choose(page()->textColor(), Qt::red);

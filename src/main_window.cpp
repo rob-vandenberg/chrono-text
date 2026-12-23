@@ -38,7 +38,7 @@
 #include "chrono/look/program_scale.h"
 #include "chrono_library.h"
 #include "chrono/look/window_colours.h"
-#include "settings_pages/colors_page.h"
+#include "settings_pages/theme_choice_page.h"
 #include "chrono/look/window_place.h"
 #include "workspace/workspace_panel.h"
 #include "chrono/look/scaled_sizes.h"
@@ -106,9 +106,10 @@
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// main_window.cpp 1.2.156
+// main_window.cpp 1.2.160
 
 // --- Version history ----------------------------------------------------
+// v1.2.160: Files with clear names and places
 // v1.2.156: A dialog box for each step of an update; the About box keeps its place by itself; our own modal in place of Qt's
 // v1.1.153: Light or dark from the colour table of the library, which also gives the About box its frame colour
 // v1.0.139: Localization is called Regional Formats

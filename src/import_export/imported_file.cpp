@@ -17,14 +17,14 @@
 
 #include "import_export/imported_file.h"
 
-#include "documents/theme_files.h"
-#include "documents/theme_folder.h"
-#include "documents/theme_json.h"
+#include "editor_themes/theme_files.h"
+#include "editor_themes/theme_folder.h"
+#include "editor_themes/theme_json.h"
 #include "import_export/added_shortcuts.h"
 #include "import_export/keybindings_file.h"
 #include "import_export/shortcuts_file.h"
 #include "keyboard_commands.h"
-#include "settings_pages/colors_page.h"
+#include "settings_pages/theme_choice_page.h"
 #include "settings_pages/themes_part.h"
 
 #include <QCoreApplication>
@@ -35,9 +35,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// imported_file.cpp 1.2.155
+// imported_file.cpp 1.2.160
 
 // --- Version history ----------------------------------------------------
+// v1.2.160: Files with clear names and places
 // v1.2.155: Themes in JSON files
 // v0.2.106: The part "Macros"
 // v0.2.105: The choices of an import of shortcuts

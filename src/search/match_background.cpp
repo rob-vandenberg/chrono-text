@@ -22,7 +22,7 @@
 
 #include "documents/document.h"
 #include "documents/document_tabs.h"
-#include "documents/part_colors.h"
+#include "editor_themes/part_colors.h"
 #include "documents/text_styler.h"
 
 #include <ScintillaEditBase.h>
@@ -35,9 +35,10 @@
 #include <optional>
 
 // --- Version ------------------------------------------------------------
-// match_background.cpp 0.2.101
+// match_background.cpp 1.2.160
 
 // --- Version history ----------------------------------------------------
+// v1.2.160: Files with clear names and places
 // v0.2.101: No color when the theme has it switched off
 // v0.2.98: What a theme gives no color has that of normal text
 // v0.2.83: The area of tabs that is not in use

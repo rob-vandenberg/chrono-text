@@ -1,15 +1,16 @@
-#include "documents/layered_theme.h"
-#include "documents/text_theme.h"
-#include "documents/theme_json.h"
+#include "editor_themes/layered_theme.h"
+#include "editor_themes/text_theme.h"
+#include "editor_themes/theme_json.h"
 
 #include <QDir>
 #include <QFile>
 #include <QTest>
 
 // --- Version ------------------------------------------------------------
-// test_theme_json.cpp 1.2.154
+// test_theme_json.cpp 1.2.160
 
 // --- Version history ----------------------------------------------------
+// v1.2.160: Files with clear names and places
 // v1.2.154: Initial release
 
 using namespace chrono_text;

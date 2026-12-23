@@ -25,9 +25,10 @@
 #include <QSet>
 
 // --- Version ------------------------------------------------------------
-// test_installed_fonts.cpp 0.2.118
+// test_installed_fonts.cpp 1.2.160
 
 // --- Version history ----------------------------------------------------
+// v1.2.160: Files with clear names and places
 // v0.2.118: Fonts for Chinese, Japanese and Korean and Display fonts of a listed font have no entry of their own
 // v0.2.117: A font for one writing system of a listed font has no entry of its own
 // v0.2.116: One entry for each font, which are monospaced, the box Only monospaced and the width of the list
@@ -83,7 +84,7 @@ private slots:
 
 private:
     QByteArray font() const;
-    ColorsPage *settingsPage() const { return m_preferences->window()->findChild<ColorsPage *>(); }
+    ThemeChoicePage *settingsPage() const { return m_preferences->window()->findChild<ThemeChoicePage *>(); }
 };
 
 QByteArray TestInstalledFonts::font() const
@@ -186,7 +187,7 @@ void TestInstalledFonts::onlyMonospacedFontsAtFirst()
 {
     start();
     m_preferences->open();
-    ColorsPage *settings = settingsPage();
+    ThemeChoicePage *settings = settingsPage();
     QComboBox *list = settings->familyList();
     QVERIFY(settings->onlyMonospacedBox()->isChecked());
     QCOMPARE(list->findText("Noto Sans"), -1);

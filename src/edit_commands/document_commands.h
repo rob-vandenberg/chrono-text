@@ -17,7 +17,7 @@
 
 #pragma once
 
-#include "file_manager.h"
+#include "files_on_disk/desktop_programs.h"
 #include "menu_table.h"
 #include "search/multi_select.h"
 #include "chrono/regional_formats/c_regional_formats.h"
@@ -32,9 +32,10 @@
 class QAction;
 
 // --- Version ------------------------------------------------------------
-// document_commands.h 1.0.139
+// document_commands.h 1.2.160
 
 // --- Version history ----------------------------------------------------
+// v1.2.160: Files with clear names and places
 // v1.0.139: Localization is called Regional Formats
 // v1.0.133: Uses the Chrono C++ library
 // v0.2.106: Redact Selection in a macro

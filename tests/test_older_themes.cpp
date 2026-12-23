@@ -1,8 +1,8 @@
-#include "documents/layered_theme.h"
-#include "documents/older_themes.h"
-#include "documents/text_theme.h"
-#include "documents/theme_files.h"
-#include "documents/theme_json.h"
+#include "editor_themes/layered_theme.h"
+#include "editor_themes/older_themes.h"
+#include "editor_themes/text_theme.h"
+#include "editor_themes/theme_files.h"
+#include "editor_themes/theme_json.h"
 
 #include <QDir>
 #include <QFile>
@@ -13,9 +13,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_older_themes.cpp 1.2.155
+// test_older_themes.cpp 1.2.160
 
 // --- Version history ----------------------------------------------------
+// v1.2.160: Files with clear names and places
 // v1.2.155: Initial release
 
 using namespace chrono_text;

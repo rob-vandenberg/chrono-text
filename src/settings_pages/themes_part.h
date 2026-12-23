@@ -18,7 +18,7 @@
 #pragma once
 
 #include "chrono/sections_window/c_settings_part.h"
-#include "documents/layered_theme.h"
+#include "editor_themes/layered_theme.h"
 
 #include <QByteArray>
 #include <QString>
@@ -31,9 +31,10 @@
 
 
 // --- Version ------------------------------------------------------------
-// themes_part.h 1.2.155
+// themes_part.h 1.2.160
 
 // --- Version history ----------------------------------------------------
+// v1.2.160: Files with clear names and places
 // v1.2.155: The themes become JSON files
 // v1.0.133: Uses the Chrono C++ library
 // v0.2.97: The themes are in the files of older versions only, and an import adds them

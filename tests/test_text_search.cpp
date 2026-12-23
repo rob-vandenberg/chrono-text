@@ -19,7 +19,7 @@
 #include "documents/document.h"
 #include "documents/document_tabs.h"
 #include "documents/text_styler.h"
-#include "documents/text_theme.h"
+#include "editor_themes/text_theme.h"
 #include "search/extended_text.h"
 #include "search/match_background.h"
 #include "search/match_counter.h"
@@ -35,9 +35,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_text_search.cpp 0.1.45
+// test_text_search.cpp 1.2.160
 
 // --- Version history ----------------------------------------------------
+// v1.2.160: Files with clear names and places
 // v0.1.45: Initial release
 
 using namespace chrono_text;

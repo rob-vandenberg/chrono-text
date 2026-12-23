@@ -18,7 +18,7 @@
 #pragma once
 
 #include "documents/line_spacing.h"
-#include "documents/text_theme.h"
+#include "editor_themes/text_theme.h"
 
 #include <QString>
 
@@ -27,9 +27,10 @@
 class QSettings;
 
 // --- Version ------------------------------------------------------------
-// text_font.h 1.0.148
+// text_font.h 1.2.160
 
 // --- Version history ----------------------------------------------------
+// v1.2.160: Files with clear names and places
 // v1.0.148: Line spacing in place of line height; ThemeValues and ofTheme
 // v0.2.116: Cascadia Mono at first; a font of the theme that is missing becomes that of Settings; whether the lists show only monospaced fonts
 // v0.2.115: Initial release

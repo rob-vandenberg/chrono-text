@@ -17,8 +17,8 @@
 
 #include "view/shown_symbols.h"
 
-#include "documents/part_colors.h"
-#include "documents/text_theme.h"
+#include "editor_themes/part_colors.h"
+#include "editor_themes/text_theme.h"
 
 #include <SciLexer.h>
 #include <ScintillaEditBase.h>
@@ -30,9 +30,10 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// shown_symbols.cpp 0.2.101
+// shown_symbols.cpp 1.2.160
 
 // --- Version history ----------------------------------------------------
+// v1.2.160: Files with clear names and places
 // v0.2.101: Symbols whose color is switched off have that of the letters
 // v0.2.98: What a theme gives no color has that of normal text
 // v0.2.80: Initial release

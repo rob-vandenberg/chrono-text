@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 //
-// Tests of the shortcuts of two keys in a row.
+// Tests of the dialog boxes and of the kind of each window.
 // Copyright (C) 2026 Rob Vandenberg <RobVandenberg64@gmail.com>
 //
 // This program is free software: you can redistribute it and/or modify it
@@ -45,9 +45,10 @@
 #include <QPlainTextEdit>
 
 // --- Version ------------------------------------------------------------
-// test_dialog_boxes.cpp 1.2.156
+// test_dialog_boxes.cpp 1.2.160
 
 // --- Version history ----------------------------------------------------
+// v1.2.160: Files with clear names and places
 // v1.2.156: Initial release
 
 using Type = CDialogBox::Type;

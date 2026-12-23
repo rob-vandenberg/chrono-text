@@ -20,10 +20,10 @@
 
 #include "chrono/dialog/c_dialog_box.h"
 #include "documents/text_styler.h"
-#include "documents/text_theme.h"
-#include "documents/theme_files.h"
-#include "documents/theme_folder.h"
-#include "documents/theme_json.h"
+#include "editor_themes/text_theme.h"
+#include "editor_themes/theme_files.h"
+#include "editor_themes/theme_folder.h"
+#include "editor_themes/theme_json.h"
 #include "import_export/export_window.h"
 #include "import_export/imported_file.h"
 #include "import_export/import_window.h"
@@ -40,9 +40,10 @@
 #include <optional>
 
 // --- Version ------------------------------------------------------------
-// import_and_export.cpp 1.2.156
+// import_and_export.cpp 1.2.160
 
 // --- Version history ----------------------------------------------------
+// v1.2.160: Files with clear names and places
 // v1.2.156: The shared CDialogBox
 // v1.2.155: Themes are JSON files, each a whole theme
 // v1.0.143: Export takes the themes for light and dark mode

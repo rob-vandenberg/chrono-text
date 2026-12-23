@@ -1,10 +1,11 @@
 cmake_minimum_required(VERSION 3.16)
-project(chrono-text VERSION 1.2.159 LANGUAGES CXX)
+project(chrono-text VERSION 1.2.160 LANGUAGES CXX)
 
 # --- Version ------------------------------------------------------------
-# CMakeLists.txt 1.2.159
+# CMakeLists.txt 1.2.160
 
 # --- Version history ----------------------------------------------------
+# v1.2.160: src/editor_themes, the sections of Settings, desktop_programs, the test files in tests/data; chrono-cpp-library 7.0.83
 # v1.2.159: The chrono-cpp-library 6.0.82: no minimize button in the title bar of anything on top; test_title_bars
 # v1.2.158: The title Text area font on Settings > Text area > Theme
 # v1.2.157: The documents brought up to date; no code changed
@@ -193,8 +194,8 @@ if(POLICY CMP0135)
     cmake_policy(SET CMP0135 NEW)  # the files of the archive get the time of the download
 endif()
 FetchContent_Declare(chrono_cpp_library
-    URL https://github.com/rob-vandenberg/chrono-cpp-library/archive/refs/tags/6.0.82.tar.gz
-    URL_HASH SHA256=acefe1122e0d7fbc08f2a9cb9e53f5b023409c40ccc2e5eda806eae2fe1e3922)
+    URL https://github.com/rob-vandenberg/chrono-cpp-library/archive/refs/tags/7.0.83.tar.gz
+    URL_HASH SHA256=db5b3bfeae6914b37476ada0ed50930b3fbba1a4603957092216456ae7a7f139)
 if(NOT DEFINED FETCHCONTENT_SOURCE_DIR_CHRONO_CPP_LIBRARY AND EXISTS "${CMAKE_SOURCE_DIR}/../chrono-cpp-library/CMakeLists.txt")
     set(FETCHCONTENT_SOURCE_DIR_CHRONO_CPP_LIBRARY "${CMAKE_SOURCE_DIR}/../chrono-cpp-library")
 endif()
@@ -288,17 +289,17 @@ add_library(chrono_text_core STATIC
     src/documents/languages.cpp
     src/documents/large_files.cpp
     src/documents/old_version.cpp
-    src/documents/derived_styles.cpp
-    src/documents/layered_theme.cpp
-    src/documents/older_themes.cpp
-    src/documents/theme_files.cpp
-    src/documents/standard_colors.cpp
-    src/documents/theme_conversion.cpp
-    src/documents/theme_json.cpp
-    src/documents/theme_parts.cpp
-    src/documents/own_parts.cpp
-    src/documents/part_colors.cpp
-    src/documents/text_theme.cpp
+    src/editor_themes/derived_styles.cpp
+    src/editor_themes/layered_theme.cpp
+    src/editor_themes/older_themes.cpp
+    src/editor_themes/theme_files.cpp
+    src/editor_themes/standard_colors.cpp
+    src/editor_themes/theme_conversion.cpp
+    src/editor_themes/theme_json.cpp
+    src/editor_themes/theme_parts.cpp
+    src/editor_themes/own_parts.cpp
+    src/editor_themes/part_colors.cpp
+    src/editor_themes/text_theme.cpp
     src/character_panel/character_list.cpp
     src/character_panel/character_panel.cpp
     src/clipboard_history/clipboard_history.cpp
@@ -313,11 +314,11 @@ add_library(chrono_text_core STATIC
     src/completion/path_finder.cpp
     src/completion/suggestions.cpp
     src/completion/word_finder.cpp
-    src/documents/all_styles.cpp
-    src/documents/theme_changes.cpp
-    src/documents/theme_file.cpp
+    src/editor_themes/all_styles.cpp
+    src/editor_themes/theme_changes.cpp
+    src/editor_themes/theme_export.cpp
     src/documents/own_words.cpp
-    src/documents/theme_folder.cpp
+    src/editor_themes/theme_folder.cpp
     src/theme_editor/theme_editor_window.cpp
     src/theme_editor/edited_theme.cpp
     src/theme_editor/style_names_a_to_e.cpp
@@ -374,12 +375,12 @@ add_library(chrono_text_core STATIC
     src/custom_texts/text_words.cpp
     src/menu_bar_keys.cpp
     src/settings_pages/settings_page.cpp
-    src/settings_pages/appearance_pages.cpp
+    src/settings_pages/appearance_section.cpp
     src/settings_pages/completion_page.cpp
-    src/settings_pages/editing_pages.cpp
+    src/settings_pages/editing_section.cpp
     src/settings_pages/indentation_page.cpp
     src/settings_pages/typing_page.cpp
-    src/settings_pages/colors_page.cpp
+    src/settings_pages/theme_choice_page.cpp
     src/settings_pages/font_family_list.cpp
     src/settings_pages/caret_page.cpp
     src/settings_pages/margins_page.cpp
@@ -418,7 +419,7 @@ add_library(chrono_text_core STATIC
     src/edit_commands/read_only_commands.cpp
     src/edit_commands/selected_path.cpp
     src/edit_commands/selected_text.cpp
-    src/file_manager.cpp
+    src/files_on_disk/desktop_programs.cpp
     src/search/internet_search.cpp
     src/search/multi_select.cpp
     src/edit_commands/edit_commands.cpp
@@ -492,7 +493,7 @@ add_library(chrono_text_core STATIC
     src/settings_pages/tabs_page.cpp
     src/settings_pages/toolbar_and_menus_page.cpp
     src/settings_pages/multi_instance_page.cpp
-    src/settings_pages/window_pages.cpp
+    src/settings_pages/window_section.cpp
     src/settings_pages/files_page.cpp
     src/settings_pages/language_fields.cpp
     src/settings_pages/languages_page.cpp
@@ -501,7 +502,7 @@ add_library(chrono_text_core STATIC
     src/settings_pages/color_button.cpp
     src/settings_pages/color_choice.cpp
     src/settings_pages/printing_page.cpp
-    src/settings_pages/files_pages.cpp
+    src/settings_pages/files_section.cpp
     src/settings_pages/startup_page.cpp
     src/settings_pages/opening_page.cpp
     src/settings_pages/new_files_page.cpp
@@ -557,7 +558,7 @@ target_link_libraries(chrono_text_core PUBLIC chrono_cpp Qt6::Widgets Qt6::Print
 qt_add_resources(chrono_text_core "languages" PREFIX "/data" BASE data FILES data/langs.xml data/more_langs.xml)
 # The themes with layers: the root theme for dark and for light themes, the shipped themes, and the table of every part they can color
 file(GLOB CHRONO_TEXT_LAYERED_THEMES CONFIGURE_DEPENDS data/root-themes/*.json data/editor-themes/*.json)
-qt_add_resources(chrono_text_core "layered_themes" PREFIX "/data" BASE data FILES data/theme-parts.json ${CHRONO_TEXT_LAYERED_THEMES})
+qt_add_resources(chrono_text_core "layered_themes" PREFIX "/data" BASE data FILES data/editor-theme-parts.json ${CHRONO_TEXT_LAYERED_THEMES})
 # The functions and words of the languages for Auto-Completion, the reference program's files unchanged
 file(GLOB CHRONO_TEXT_COMPLETION CONFIGURE_DEPENDS data/autoCompletion/*.xml)
 qt_add_resources(chrono_text_core "auto_completion" PREFIX "/data" BASE data FILES ${CHRONO_TEXT_COMPLETION})
@@ -841,17 +842,17 @@ target_link_libraries(test_document_commands PRIVATE chrono_text_core Qt6::Test)
 add_test(NAME test_document_commands COMMAND test_document_commands)
 set_tests_properties(test_document_commands PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
 
-add_executable(test_typing_help tests/test_typing_help.cpp)
-target_compile_options(test_typing_help PRIVATE -Wall -Wextra -Wpedantic)
-target_link_libraries(test_typing_help PRIVATE chrono_text_core Qt6::Test)
-add_test(NAME test_typing_help COMMAND test_typing_help)
-set_tests_properties(test_typing_help PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+add_executable(test_multi_select_and_indent tests/test_multi_select_and_indent.cpp)
+target_compile_options(test_multi_select_and_indent PRIVATE -Wall -Wextra -Wpedantic)
+target_link_libraries(test_multi_select_and_indent PRIVATE chrono_text_core Qt6::Test)
+add_test(NAME test_multi_select_and_indent COMMAND test_multi_select_and_indent)
+set_tests_properties(test_multi_select_and_indent PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
 
-add_executable(test_side_panels tests/test_side_panels.cpp)
-target_compile_options(test_side_panels PRIVATE -Wall -Wextra -Wpedantic)
-target_link_libraries(test_side_panels PRIVATE chrono_text_core Qt6::Test)
-add_test(NAME test_side_panels COMMAND test_side_panels)
-set_tests_properties(test_side_panels PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+add_executable(test_character_and_clipboard_panels tests/test_character_and_clipboard_panels.cpp)
+target_compile_options(test_character_and_clipboard_panels PRIVATE -Wall -Wextra -Wpedantic)
+target_link_libraries(test_character_and_clipboard_panels PRIVATE chrono_text_core Qt6::Test)
+add_test(NAME test_character_and_clipboard_panels COMMAND test_character_and_clipboard_panels)
+set_tests_properties(test_character_and_clipboard_panels PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
 
 add_executable(test_auto_completion tests/test_auto_completion.cpp)
 target_compile_options(test_auto_completion PRIVATE -Wall -Wextra -Wpedantic)
@@ -912,7 +913,7 @@ add_executable(test_settings_pages tests/test_settings_pages.cpp)
 target_compile_options(test_settings_pages PRIVATE -Wall -Wextra -Wpedantic)
 target_link_libraries(test_settings_pages PRIVATE chrono_text_core Qt6::Test)
 add_test(NAME test_settings_pages COMMAND test_settings_pages)
-set_tests_properties(test_settings_pages PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_QPA_PLATFORM=offscreen:configfile=${CMAKE_SOURCE_DIR}/tests/test_popup_placement.json")
+set_tests_properties(test_settings_pages PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_QPA_PLATFORM=offscreen:configfile=${CMAKE_SOURCE_DIR}/tests/data/screen_1920x1080.json")
 add_executable(test_desktop_file_types tests/test_desktop_file_types.cpp)
 target_compile_options(test_desktop_file_types PRIVATE -Wall -Wextra -Wpedantic)
 target_compile_definitions(test_desktop_file_types PRIVATE LAUNCHER_PATH="${CMAKE_SOURCE_DIR}/packaging/chrono-text.desktop")
@@ -924,7 +925,7 @@ target_compile_options(test_list_room PRIVATE -Wall -Wextra -Wpedantic)
 target_link_libraries(test_list_room PRIVATE chrono_text_core Qt6::Test)
 add_test(NAME test_list_room COMMAND test_list_room)
 # A screen of 2560 x 1440, so the windows fit at 200% and are not bounded by it
-set_tests_properties(test_list_room PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_QPA_PLATFORM=offscreen:configfile=${CMAKE_SOURCE_DIR}/tests/test_list_room.json")
+set_tests_properties(test_list_room PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_QPA_PLATFORM=offscreen:configfile=${CMAKE_SOURCE_DIR}/tests/data/screen_2560x1440.json")
 add_executable(test_file_types tests/test_file_types.cpp)
 target_compile_options(test_file_types PRIVATE -Wall -Wextra -Wpedantic)
 target_link_libraries(test_file_types PRIVATE chrono_text_core Qt6::Test)
@@ -1051,7 +1052,7 @@ add_executable(test_popup_placement tests/test_popup_placement.cpp)
 target_compile_options(test_popup_placement PRIVATE -Wall -Wextra -Wpedantic)
 target_link_libraries(test_popup_placement PRIVATE chrono_text_core Qt6::Test)
 add_test(NAME test_popup_placement COMMAND test_popup_placement)
-set_tests_properties(test_popup_placement PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_QPA_PLATFORM=offscreen:configfile=${CMAKE_SOURCE_DIR}/tests/test_popup_placement.json")
+set_tests_properties(test_popup_placement PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_QPA_PLATFORM=offscreen:configfile=${CMAKE_SOURCE_DIR}/tests/data/screen_1920x1080.json")
 
 add_executable(test_replace tests/test_replace.cpp)
 target_compile_options(test_replace PRIVATE -Wall -Wextra -Wpedantic)
@@ -1108,11 +1109,11 @@ target_link_libraries(test_settings_of_languages PRIVATE chrono_text_core Qt6::T
 add_test(NAME test_settings_of_languages COMMAND test_settings_of_languages)
 set_tests_properties(test_settings_of_languages PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_QPA_PLATFORM=offscreen:size=1920x1080")
 
-add_executable(test_missing_settings tests/test_missing_settings.cpp)
-target_compile_options(test_missing_settings PRIVATE -Wall -Wextra -Wpedantic)
-target_link_libraries(test_missing_settings PRIVATE chrono_text_core Qt6::Test)
-add_test(NAME test_missing_settings COMMAND test_missing_settings)
-set_tests_properties(test_missing_settings PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_QPA_PLATFORM=offscreen:size=1920x1080")
+add_executable(test_settings_at_work tests/test_settings_at_work.cpp)
+target_compile_options(test_settings_at_work PRIVATE -Wall -Wextra -Wpedantic)
+target_link_libraries(test_settings_at_work PRIVATE chrono_text_core Qt6::Test)
+add_test(NAME test_settings_at_work COMMAND test_settings_at_work)
+set_tests_properties(test_settings_at_work PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_QPA_PLATFORM=offscreen:size=1920x1080")
 
 add_executable(test_theme_editor tests/test_theme_editor.cpp tests/theme_editor_fixture.cpp)
 target_compile_options(test_theme_editor PRIVATE -Wall -Wextra -Wpedantic)
@@ -1157,7 +1158,7 @@ add_test(NAME test_theme_editor_parts COMMAND test_theme_editor_parts)
 set_tests_properties(test_theme_editor_parts PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_QPA_PLATFORM=offscreen:size=1920x1080")
 # The theme files of before version 1.2.155, with which these tests compare
 foreach(test test_text_theme test_layered_themes test_older_themes test_text_styler test_theme_editor test_text_font test_theme_editor_parts)
-    target_compile_definitions(${test} PRIVATE CHRONO_TEXT_OLD_THEMES="${CMAKE_CURRENT_SOURCE_DIR}/tests/data/themes")
+    target_compile_definitions(${test} PRIVATE CHRONO_TEXT_OLD_THEMES="${CMAKE_CURRENT_SOURCE_DIR}/tests/data/xml-editor-themes")
 endforeach()
 
 add_executable(test_switched_off_colors tests/test_switched_off_colors.cpp)

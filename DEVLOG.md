@@ -615,3 +615,10 @@ On Settings › Text area › Theme the group with the font, its size and the li
 No dialog box and no window on top has a minimize button under KDE on X11 any more, as long as the main window is on the screen: 1.2.156 only asked for it, and KDE ignored that. The windows that Qt opens from its own print window still have it. A dialog box is at least 420 pixels wide
 and shows its whole title, such as "Installing update". Both come from the Chrono C++ library 6.0.82. The class names say what each window is: Settings is a `CPreferencesWindow`,
 the Theme Editor is `ThemeEditorWindow`. New test: `test_title_bars`, under a real KWin.
+
+## 1.2.160 (23 December 2026)
+
+Files whose names and places say what they are; nothing on the screen changed. The sources of the editor themes stand in `src/editor_themes/` instead of among those of the documents, `theme_file` is `theme_export`
+there. `file_manager` is `files_on_disk/desktop_programs`; in `src/settings_pages/` the files that add a section are `*_section`, and `colors_page` is `theme_choice_page`. The two root themes are
+`editor-theme-dark.json` and `editor-theme-light.json`, their parts `data/editor-theme-parts.json`. What only tests read stands in `tests/data/`. Two old icons are gone from `art/`. The Chrono C++ library is
+7.0.83, which also leaves the minimize button out of the windows that Qt opens from its own print window.

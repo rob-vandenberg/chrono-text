@@ -2,7 +2,7 @@
 #include "application_setup.h"
 #include "language_switch.h"
 #include "documents/file_commands.h"
-#include "documents/older_themes.h"
+#include "editor_themes/older_themes.h"
 #include "documents/text_styler.h"
 #include "main_window.h"
 #include "preferences.h"
@@ -27,9 +27,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// main.cpp 1.2.155
+// main.cpp 1.2.160
 
 // --- Version history ----------------------------------------------------
+// v1.2.160: Files with clear names and places
 // v1.2.155: Converts the older themes of the user at the first start
 // v1.1.153: Light or dark from the colour table of the library
 // v1.0.137: The main window first opens at 1000 x 800

@@ -20,10 +20,10 @@
 
 #include "chrono/dialog/c_dialog_box.h"
 #include "chrono/updates/c_updater.h"
-#include "documents/all_styles.h"
+#include "editor_themes/all_styles.h"
 #include "documents/column_editor.h"
 #include "documents/text_styler.h"
-#include "documents/text_theme.h"
+#include "editor_themes/text_theme.h"
 #include "keyboard_commands.h"
 #include "import_export/imported_file.h"
 #include "import_export/import_and_export.h"
@@ -36,16 +36,16 @@
 #include "search/search_options.h"
 #include "settings/installed_fonts.h"
 #include "settings/appearance.h"
-#include "settings_pages/appearance_pages.h"
-#include "settings_pages/editing_pages.h"
-#include "settings_pages/files_pages.h"
+#include "settings_pages/appearance_section.h"
+#include "settings_pages/editing_section.h"
+#include "settings_pages/files_section.h"
 #include "settings_pages/kept_part.h"
 #include "settings_pages/languages_page.h"
 #include "settings_pages/printing_page.h"
 #include "settings_pages/search_page.h"
 #include "settings_pages/toolbar_and_menus_page.h"
 #include "settings_pages/themes_part.h"
-#include "settings_pages/window_pages.h"
+#include "settings_pages/window_section.h"
 #include "chrono/program_restart/c_program_restart.h"
 #include "chrono/sections_window/c_search_field.h"
 #include "chrono/sections_window/c_settings_file.h"
@@ -66,9 +66,10 @@
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// preferences.cpp 1.2.159
+// preferences.cpp 1.2.160
 
 // --- Version history ----------------------------------------------------
+// v1.2.160: Files with clear names and places
 // v1.2.159: The window Settings is a CPreferencesWindow; the names of the classes say what they are
 // v1.2.156: The shared CDialogBox
 // v1.0.139: Localization is called Regional Formats

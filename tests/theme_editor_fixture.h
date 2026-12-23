@@ -21,14 +21,14 @@
 #include "completion/auto_completion.h"
 #include "completion/completion_list.h"
 #include "completion/parameter_box.h"
-#include "documents/derived_styles.h"
+#include "editor_themes/derived_styles.h"
 #include "documents/file_commands.h"
 #include "documents/document.h"
 #include "documents/document_tabs.h"
-#include "documents/own_parts.h"
+#include "editor_themes/own_parts.h"
 #include "documents/text_styler.h"
-#include "documents/theme_file.h"
-#include "documents/theme_folder.h"
+#include "editor_themes/theme_export.h"
+#include "editor_themes/theme_folder.h"
 #include "highlights/text_links.h"
 #include "main_window.h"
 #include "marks/mark_commands.h"
@@ -36,7 +36,7 @@
 #include "preferences.h"
 #include "settings/appearance.h"
 #include "settings_pages/color_choice.h"
-#include "settings_pages/colors_page.h"
+#include "settings_pages/theme_choice_page.h"
 #include "theme_editor/theme_editor_window.h"
 #include "theme_editor/style_names.h"
 #include "theme_editor/theme_name_dialog.h"
@@ -70,9 +70,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// theme_editor_fixture.h 1.2.159
+// theme_editor_fixture.h 1.2.160
 
 // --- Version history ----------------------------------------------------
+// v1.2.160: Files with clear names and places
 // v1.2.159: The Theme Editor is ThemeEditorWindow
 // v1.2.156: A theme file is compared without the version of the program that wrote it
 // v1.2.155: A color whose box is off is ticked before another one is chosen

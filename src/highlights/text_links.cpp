@@ -17,8 +17,8 @@
 
 #include "highlights/text_links.h"
 
-#include "documents/own_parts.h"
-#include "documents/part_colors.h"
+#include "editor_themes/own_parts.h"
+#include "editor_themes/part_colors.h"
 #include "documents/text_styler.h"
 #include "highlights/link_finder.h"
 #include "search/match_background.h"
@@ -36,9 +36,10 @@
 #include <array>
 
 // --- Version ------------------------------------------------------------
-// text_links.cpp 0.2.101
+// text_links.cpp 1.2.160
 
 // --- Version history ----------------------------------------------------
+// v1.2.160: Files with clear names and places
 // v0.2.101: The link under the mouse keeps its color when that of the theme is switched off
 // v0.2.99: Links have the color of the theme, also without the mouse
 // v0.2.92: Not in a large file

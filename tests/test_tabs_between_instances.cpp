@@ -16,7 +16,7 @@
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 #include "chrono/dialog/c_dialog_window.h"
-#include "chrono/dialog/drop_answer.h"
+#include "chrono/drag_and_drop/drop_answer.h"
 #include "view/summary_window.h"
 #include "application_setup.h"
 #include "documents/document.h"
@@ -56,9 +56,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_tabs_between_instances.cpp 1.2.156
+// test_tabs_between_instances.cpp 1.2.160
 
 // --- Version history ----------------------------------------------------
+// v1.2.160: Files with clear names and places
 // v1.2.156: One refusal of a drop, and the word of the other window
 // v1.0.133: Uses the Chrono C++ library
 // v0.3.128: Unsaved and new tabs go too

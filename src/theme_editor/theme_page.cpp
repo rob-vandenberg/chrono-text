@@ -19,11 +19,11 @@
 #include "theme_editor/theme_page.h"
 
 #include "documents/line_spacing.h"
-#include "documents/own_parts.h"
-#include "documents/part_colors.h"
-#include "documents/standard_colors.h"
+#include "editor_themes/own_parts.h"
+#include "editor_themes/part_colors.h"
+#include "editor_themes/standard_colors.h"
 #include "documents/text_styler.h"
-#include "documents/theme_parts.h"
+#include "editor_themes/theme_parts.h"
 #include "printing/print_settings.h"
 #include "settings/installed_fonts.h"
 #include "chrono/look/program_scale.h"
@@ -48,9 +48,10 @@
 #include <tuple>
 
 // --- Version ------------------------------------------------------------
-// theme_page.cpp 1.2.155
+// theme_page.cpp 1.2.160
 
 // --- Version history ----------------------------------------------------
+// v1.2.160: Files with clear names and places
 // v1.2.155: The standard colors, a tick box at every color, and where a color comes from
 // v1.0.149: Font family and Font size, each with a tick box; unticked they show those of normal text
 // v1.0.148: Line spacing, 0 to 20 without a unit, in place of Line height

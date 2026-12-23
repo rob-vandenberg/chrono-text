@@ -18,7 +18,7 @@
 #include "theme_editor/sample_marks.h"
 
 #include "documents/bookmarks.h"
-#include "documents/own_parts.h"
+#include "editor_themes/own_parts.h"
 #include "highlights/bracket_look.h"
 #include "view/hidden_lines.h"
 
@@ -29,9 +29,10 @@
 #include <cmath>
 
 // --- Version ------------------------------------------------------------
-// sample_marks.cpp 0.2.105
+// sample_marks.cpp 1.2.160
 
 // --- Version history ----------------------------------------------------
+// v1.2.160: Files with clear names and places
 // v0.2.105: Only the signs to fold themselves are signs; a wider place to click on the bar of the change history
 // v0.2.101: Brackets whose colors are switched off
 // v0.2.100: Initial release

@@ -19,13 +19,13 @@
 #include "documents/document.h"
 #include "documents/document_tabs.h"
 #include "documents/text_styler.h"
-#include "documents/text_theme.h"
+#include "editor_themes/text_theme.h"
 #include "main_window.h"
 #include "menu_table.h"
 #include "preferences.h"
 #include "settings/appearance.h"
 #include "settings_pages/caret_page.h"
-#include "settings_pages/colors_page.h"
+#include "settings_pages/theme_choice_page.h"
 #include "settings_pages/margins_page.h"
 #include "chrono/sections_window/c_scale_slider.h"
 #include "chrono/sections_window/pages/c_general_section.h"
@@ -56,9 +56,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_settings_appearance.cpp 1.2.158
+// test_settings_appearance.cpp 1.2.160
 
 // --- Version history ----------------------------------------------------
+// v1.2.160: Files with clear names and places
 // v1.2.158: The title of the group with the font
 // v1.2.155: The themes are JSON files, and each mode has its own list
 // v1.0.139: Localization is called Regional Formats
@@ -87,7 +88,7 @@
 
 using chrono_text::CaretLook;
 using chrono_text::CaretPage;
-using chrono_text::ColorsPage;
+using chrono_text::ThemeChoicePage;
 using chrono_text::MarginsPage;
 namespace text_scaling = chrono_text::text_scaling;
 namespace text_themes = chrono_text::text_themes;
@@ -141,7 +142,7 @@ private:
     void endProgram();
     QString ownThemes() const;
     void writeTheme(const QString &name, const QByteArray &text) const;
-    ColorsPage *section() const { return qobject_cast<ColorsPage *>(m_preferences->window()->section(2)); }
+    ThemeChoicePage *section() const { return qobject_cast<ThemeChoicePage *>(m_preferences->window()->section(2)); }
     Scintilla::sptr_t background() const { return m_window->textArea()->send(SCI_STYLEGETBACK, STYLE_DEFAULT); }
     void choose(QComboBox *list, const QString &name) const;
     CaretPage *caretPage() const { return qobject_cast<CaretPage *>(m_preferences->window()->section(3)); }

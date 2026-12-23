@@ -18,10 +18,10 @@
 #include "settings_pages/themes_part.h"
 
 #include "documents/text_styler.h"
-#include "documents/text_theme.h"
-#include "documents/theme_files.h"
-#include "documents/theme_folder.h"
-#include "documents/theme_json.h"
+#include "editor_themes/text_theme.h"
+#include "editor_themes/theme_files.h"
+#include "editor_themes/theme_folder.h"
+#include "editor_themes/theme_json.h"
 
 #include <QCoreApplication>
 #include <QFileInfo>
@@ -32,9 +32,10 @@
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// themes_part.cpp 1.2.155
+// themes_part.cpp 1.2.160
 
 // --- Version history ----------------------------------------------------
+// v1.2.160: Files with clear names and places
 // v1.2.155: The themes become JSON files
 // v0.2.123: The new default themes, Chrono Light and Chrono Dark
 // v0.2.97: The themes are in the files of older versions only, and an import adds them

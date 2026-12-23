@@ -19,7 +19,7 @@
 
 #include "chrono/dialog/c_wrapped_label.h"
 #include "chrono/look/program_scale.h"
-#include "documents/text_theme.h"
+#include "editor_themes/text_theme.h"
 #include "import_export/fitting_list.h"
 #include "import_export/part_tick.h"
 #include "chrono/look/scaled_sizes.h"
@@ -35,9 +35,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// import_window.cpp 1.2.156
+// import_window.cpp 1.2.160
 
 // --- Version history ----------------------------------------------------
+// v1.2.160: Files with clear names and places
 // v1.2.156: On the shared CDialogWindow; only the list of the parts scrolls
 // v1.0.133: Uses the Chrono C++ library
 // v0.2.97: Initial release

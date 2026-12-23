@@ -19,11 +19,11 @@
 #pragma once
 
 #include "documents/own_words.h"
-#include "documents/all_styles.h"
+#include "editor_themes/all_styles.h"
 #include "documents/text_font.h"
 #include "documents/text_look.h"
 #include "documents/text_scaling.h"
-#include "documents/text_theme.h"
+#include "editor_themes/text_theme.h"
 
 #include <QObject>
 
@@ -33,9 +33,10 @@
 class ScintillaEditBase;
 
 // --- Version ------------------------------------------------------------
-// text_styler.h 1.2.155
+// text_styler.h 1.2.160
 
 // --- Version history ----------------------------------------------------
+// v1.2.160: Files with clear names and places
 // v1.2.155: The themes for the dark or for the light mode
 // v1.0.148: installedFont and ownTheme
 // v0.2.121: One level of text area scaling for every tab

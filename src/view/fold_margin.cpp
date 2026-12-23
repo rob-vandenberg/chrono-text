@@ -18,8 +18,8 @@
 #include "view/fold_margin.h"
 
 #include "documents/line_spacing.h"
-#include "documents/part_colors.h"
-#include "documents/text_theme.h"
+#include "editor_themes/part_colors.h"
+#include "editor_themes/text_theme.h"
 #include "view/folding.h"
 
 #include <ScintillaEditBase.h>
@@ -29,9 +29,10 @@
 #include <array>
 
 // --- Version ------------------------------------------------------------
-// fold_margin.cpp 1.0.148
+// fold_margin.cpp 1.2.160
 
 // --- Version history ----------------------------------------------------
+// v1.2.160: Files with clear names and places
 // v1.0.148: Uses line_spacing in place of line_height
 // v0.2.114: As wide as the letters ask for when the lines are higher
 // v0.2.101: Signs without a color inside show the margin, and the block with the caret can have that of the others

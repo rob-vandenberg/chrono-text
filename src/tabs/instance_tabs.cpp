@@ -17,7 +17,7 @@
 
 #include "tabs/instance_tabs.h"
 #include "chrono/dialog/c_window_blocker.h"
-#include "chrono/dialog/drop_answer.h"
+#include "chrono/drag_and_drop/drop_answer.h"
 
 #include "documents/document.h"
 #include "documents/document_tabs.h"
@@ -44,9 +44,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// instance_tabs.cpp 1.2.156
+// instance_tabs.cpp 1.2.160
 
 // --- Version history ----------------------------------------------------
+// v1.2.160: Files with clear names and places
 // v1.2.156: One refusal of a drop, which the other window learns of (decisions 230 and 584); our own modal in place of Qt's
 // v0.3.128: Unsaved and new tabs go too, through a copy
 // v0.3.127: Initial release

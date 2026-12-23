@@ -16,10 +16,10 @@
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 #include "documents/document_tabs.h"
-#include "documents/own_parts.h"
+#include "editor_themes/own_parts.h"
 #include "documents/text_look.h"
 #include "documents/text_styler.h"
-#include "documents/theme_folder.h"
+#include "editor_themes/theme_folder.h"
 #include "theme_editor/theme_sample.h"
 #include "view/fold_margin.h"
 #include "view/folding.h"
@@ -41,9 +41,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_theme_sample.cpp 1.2.155
+// test_theme_sample.cpp 1.2.160
 
 // --- Version history ----------------------------------------------------
+// v1.2.160: Files with clear names and places
 // v1.2.155: The standard colors in the sample of all languages; its height is the lower of all lines and half the page
 // v0.2.105: The margins of the changes and of the signs to fold
 // v0.2.100: Initial release

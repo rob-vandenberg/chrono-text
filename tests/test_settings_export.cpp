@@ -17,15 +17,15 @@
 
 
 #include "chrono/dialog/c_window_blocker.h"
-#include "documents/layered_theme.h"
-#include "documents/theme_json.h"
-#include "documents/theme_files.h"
+#include "editor_themes/layered_theme.h"
+#include "editor_themes/theme_json.h"
+#include "editor_themes/theme_files.h"
 #include "application_setup.h"
 #include "chrono/dialog/c_dialog_box.h"
 #include "dialog_boxes.h"
 #include "documents/document_tabs.h"
 #include "documents/text_styler.h"
-#include "documents/text_theme.h"
+#include "editor_themes/text_theme.h"
 #include "main_window.h"
 #include "preferences.h"
 #include "search/finder.h"
@@ -51,9 +51,10 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// test_settings_export.cpp 1.2.159
+// test_settings_export.cpp 1.2.160
 
 // --- Version history ----------------------------------------------------
+// v1.2.160: Files with clear names and places
 // v1.2.159: The Theme Editor is ThemeEditorWindow
 // v1.2.156: The boxes are a CDialogBox
 // v1.2.155: The themes are JSON files; settings files of older versions can still hold XML ones

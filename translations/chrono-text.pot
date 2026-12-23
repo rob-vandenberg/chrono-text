@@ -1233,103 +1233,103 @@ msgctxt "Import|"
 msgid "Also not taken over:"
 msgstr ""
 
-#: ../src/import_export/import_and_export.cpp:79
+#: ../src/import_export/import_and_export.cpp:80
 msgctxt "Import|"
 msgid "Files of Export (*.json *.xml)"
 msgstr ""
 
-#: ../src/import_export/import_and_export.cpp:79
+#: ../src/import_export/import_and_export.cpp:80
 msgctxt "Import|"
 msgid "All files (*)"
 msgstr ""
 
-#: ../src/import_export/import_and_export.cpp:80
-#: ../src/import_export/import_and_export.cpp:191
+#: ../src/import_export/import_and_export.cpp:81
+#: ../src/import_export/import_and_export.cpp:192
 msgctxt "Import|"
 msgid "Import"
 msgstr ""
 
-#: ../src/import_export/import_and_export.cpp:91
+#: ../src/import_export/import_and_export.cpp:92
 msgctxt "Import|"
 msgid "Export"
 msgstr ""
 
-#: ../src/import_export/import_and_export.cpp:91
+#: ../src/import_export/import_and_export.cpp:92
 msgctxt "Import|"
 msgid "Choose what you want to export."
 msgstr ""
 
-#: ../src/import_export/import_and_export.cpp:96
+#: ../src/import_export/import_and_export.cpp:97
 msgctxt "Import|"
 msgid "Export Before Deleting"
 msgstr ""
 
-#: ../src/import_export/import_and_export.cpp:97
+#: ../src/import_export/import_and_export.cpp:98
 msgctxt "Import|"
 msgid "Choose what to keep in a file before all settings are deleted."
 msgstr ""
 
-#: ../src/import_export/import_and_export.cpp:128
+#: ../src/import_export/import_and_export.cpp:129
 msgctxt "Import|"
 msgid "The themes for light and dark mode"
 msgstr ""
 
-#: ../src/import_export/import_and_export.cpp:130
-#: ../src/import_export/import_and_export.cpp:184
+#: ../src/import_export/import_and_export.cpp:131
+#: ../src/import_export/import_and_export.cpp:185
 msgctxt "Import|"
 msgid "Settings"
 msgstr ""
 
-#: ../src/import_export/import_and_export.cpp:130
+#: ../src/import_export/import_and_export.cpp:131
 msgctxt "Import|"
 msgid "With your own keywords and extensions"
 msgstr ""
 
-#: ../src/import_export/import_and_export.cpp:131
-#: ../src/import_export/import_and_export.cpp:186
+#: ../src/import_export/import_and_export.cpp:132
+#: ../src/import_export/import_and_export.cpp:187
 msgctxt "Import|"
 msgid "Keyboard shortcuts"
 msgstr ""
 
-#: ../src/import_export/import_and_export.cpp:131
+#: ../src/import_export/import_and_export.cpp:132
 msgctxt "Import|"
 msgid "With your custom texts and macros"
 msgstr ""
 
-#: ../src/import_export/import_and_export.cpp:132
+#: ../src/import_export/import_and_export.cpp:133
 msgctxt "Import|"
 msgid "Themes"
 msgstr ""
 
-#: ../src/import_export/import_and_export.cpp:139
+#: ../src/import_export/import_and_export.cpp:140
 #, qt-format
 msgctxt "Import|"
 msgid "Not exported, because their theme files are damaged: %1."
 msgstr ""
 
-#: ../src/import_export/import_and_export.cpp:178
+#: ../src/import_export/import_and_export.cpp:179
 #, qt-format
 msgctxt "Import|"
 msgid "Theme \"%1\": the file %2 can't be written"
 msgstr ""
 
-#: ../src/import_export/import_and_export.cpp:189
+#: ../src/import_export/import_and_export.cpp:190
 msgctxt "Import|"
 msgid "Not imported:"
 msgstr ""
 
-#: ../src/import_export/import_and_export.cpp:213
+#: ../src/import_export/import_and_export.cpp:214
 #, qt-format
 msgctxt "Import|"
 msgid "%1: the file %2 can't be written"
 msgstr ""
 
-#: ../src/import_export/imported_file.cpp:153
+#: ../src/import_export/imported_file.cpp:154
 msgctxt "Import|"
 msgid "The file can't be read. Nothing was changed."
 msgstr ""
 
-#: ../src/import_export/imported_file.cpp:155
+#: ../src/import_export/imported_file.cpp:156
 #, qt-format
 msgctxt "Import|"
 msgid ""
@@ -1337,34 +1337,34 @@ msgid ""
 "changed."
 msgstr ""
 
-#: ../src/import_export/imported_file.cpp:157
+#: ../src/import_export/imported_file.cpp:158
 msgctxt "Import|"
 msgid ""
 "This file has settings. Import it in Preferences, or with File › Import...."
 msgstr ""
 
-#: ../src/import_export/imported_file.cpp:159
+#: ../src/import_export/imported_file.cpp:160
 msgctxt "Import|"
 msgid ""
 "This file has keyboard shortcuts. Import it in Keyboard Shortcuts, or with "
 "File › Import...."
 msgstr ""
 
-#: ../src/import_export/imported_file.cpp:161
+#: ../src/import_export/imported_file.cpp:162
 msgctxt "Import|"
 msgid ""
 "This file has a theme. Import it in the Theme Editor, or with File › "
 "Import...."
 msgstr ""
 
-#: ../src/import_export/imported_file.cpp:205
+#: ../src/import_export/imported_file.cpp:206
 msgctxt "Import|"
 msgid ""
 "This file has no settings of Chrono Text, or it is damaged. Nothing was "
 "changed."
 msgstr ""
 
-#: ../src/import_export/imported_file.cpp:241
+#: ../src/import_export/imported_file.cpp:242
 msgctxt "Import|"
 msgid ""
 "This file has no keyboard shortcuts of Chrono Text, or it is damaged. "
@@ -1487,36 +1487,36 @@ msgid ""
 "Can't insert this text: the encoding %1 doesn't have the character \"%2\"."
 msgstr ""
 
-#: ../src/main_window.cpp:364
+#: ../src/main_window.cpp:365
 msgctxt "MainWindow|"
 msgid "Start or Stop Recording"
 msgstr ""
 
-#: ../src/main_window.cpp:1020
+#: ../src/main_window.cpp:1021
 #, qt-format
 msgctxt "MainWindow|"
 msgid "Line %1 has no number. Nothing was sorted."
 msgstr ""
 
-#: ../src/main_window.cpp:1033
+#: ../src/main_window.cpp:1034
 msgctxt "MainWindow|"
 msgid "Clear Change History"
 msgstr ""
 
-#: ../src/main_window.cpp:1034
+#: ../src/main_window.cpp:1035
 msgctxt "MainWindow|"
 msgid ""
 "The marks of changed lines go, and Undo can't go back any more. The text "
 "stays as it is."
 msgstr ""
 
-#: ../src/main_window.cpp:1073
+#: ../src/main_window.cpp:1074
 #, qt-format
 msgctxt "MainWindow|"
 msgid "%1 was pressed. Waiting for the second key..."
 msgstr ""
 
-#: ../src/main_window.cpp:1078
+#: ../src/main_window.cpp:1079
 #, qt-format
 msgctxt "MainWindow|"
 msgid "%1 is no shortcut"
@@ -4250,59 +4250,59 @@ msgctxt "Settings|"
 msgid "Colors"
 msgstr ""
 
-#: ../src/settings_pages/colors_page.cpp:114
+#: ../src/settings_pages/theme_choice_page.cpp:115
 msgctxt "Settings|"
 msgid "Theme"
 msgstr ""
 
-#: ../src/settings_pages/colors_page.cpp:131
+#: ../src/settings_pages/theme_choice_page.cpp:132
 msgctxt "Settings|"
 msgid ""
 "The Theme Editor is open: the tabs show the theme you edit there until you "
 "close it."
 msgstr ""
 
-#: ../src/settings_pages/colors_page.cpp:172
+#: ../src/settings_pages/theme_choice_page.cpp:173
 msgctxt "Settings|"
 msgid "Text area font"
 msgstr ""
 
-#: ../src/settings_pages/colors_page.cpp:173
-#: ../src/theme_editor/theme_page.cpp:186
+#: ../src/settings_pages/theme_choice_page.cpp:174
+#: ../src/theme_editor/theme_page.cpp:187
 msgctxt "Settings|"
 msgid "Font family:"
 msgstr ""
 
-#: ../src/settings_pages/colors_page.cpp:175
-#: ../src/theme_editor/theme_page.cpp:197
+#: ../src/settings_pages/theme_choice_page.cpp:176
+#: ../src/theme_editor/theme_page.cpp:198
 msgctxt "Settings|"
 msgid "Only monospaced"
 msgstr ""
 
-#: ../src/settings_pages/colors_page.cpp:177
-#: ../src/theme_editor/theme_page.cpp:188
+#: ../src/settings_pages/theme_choice_page.cpp:178
+#: ../src/theme_editor/theme_page.cpp:189
 msgctxt "Settings|"
 msgid "Font size:"
 msgstr ""
 
-#: ../src/settings_pages/colors_page.cpp:179
-#: ../src/theme_editor/theme_page.cpp:143
+#: ../src/settings_pages/theme_choice_page.cpp:180
+#: ../src/theme_editor/theme_page.cpp:144
 msgctxt "Settings|"
 msgid "Line spacing:"
 msgstr ""
 
-#: ../src/settings_pages/colors_page.cpp:181
+#: ../src/settings_pages/theme_choice_page.cpp:182
 msgctxt "Settings|"
 msgid "Allow themes to override these settings"
 msgstr ""
 
-#: ../src/settings_pages/colors_page.cpp:209
+#: ../src/settings_pages/theme_choice_page.cpp:210
 #, qt-format
 msgctxt "Settings|"
 msgid "%1 points"
 msgstr ""
 
-#: ../src/settings_pages/colors_page.cpp:213
+#: ../src/settings_pages/theme_choice_page.cpp:214
 msgctxt "Settings|"
 msgid "Text area scaling"
 msgstr ""
@@ -4409,7 +4409,7 @@ msgctxt "Settings|"
 msgid "Matched pair 3:"
 msgstr ""
 
-#: ../src/settings_pages/editing_pages.cpp:38
+#: ../src/settings_pages/editing_section.cpp:39
 msgctxt "Settings|"
 msgid "Editing"
 msgstr ""
@@ -5390,12 +5390,12 @@ msgctxt "Settings|"
 msgid "Style:"
 msgstr ""
 
-#: ../src/settings_pages/window_pages.cpp:39
+#: ../src/settings_pages/window_section.cpp:40
 msgctxt "Settings|"
 msgid "Window"
 msgstr ""
 
-#: ../src/settings_pages/files_pages.cpp:47
+#: ../src/settings_pages/files_section.cpp:48
 msgctxt "Settings|"
 msgid "Files"
 msgstr ""
@@ -5919,23 +5919,23 @@ msgctxt "Settings|"
 msgid "Font:"
 msgstr ""
 
-#: ../src/settings_pages/colors_page.cpp:177
 #: ../src/settings_pages/printing_page.cpp:106
-#: ../src/theme_editor/theme_page.cpp:188
+#: ../src/settings_pages/theme_choice_page.cpp:178
+#: ../src/theme_editor/theme_page.cpp:189
 msgctxt "Settings|"
 msgid "points"
 msgstr ""
 
 #: ../src/settings_pages/printing_page.cpp:108
-#: ../src/theme_editor/theme_page.cpp:193
-#: ../src/theme_editor/theme_page.cpp:283
+#: ../src/theme_editor/theme_page.cpp:194
+#: ../src/theme_editor/theme_page.cpp:284
 msgctxt "Settings|"
 msgid "Bold"
 msgstr ""
 
 #: ../src/settings_pages/printing_page.cpp:109
-#: ../src/theme_editor/theme_page.cpp:194
-#: ../src/theme_editor/theme_page.cpp:283
+#: ../src/theme_editor/theme_page.cpp:195
+#: ../src/theme_editor/theme_page.cpp:284
 msgctxt "Settings|"
 msgid "Italic"
 msgstr ""
@@ -5950,70 +5950,70 @@ msgctxt "Settings|"
 msgid "Open with Chrono Text"
 msgstr ""
 
-#: ../src/theme_editor/theme_page.cpp:172
+#: ../src/theme_editor/theme_page.cpp:173
 msgctxt "Settings|"
 msgid "Text color:"
 msgstr ""
 
-#: ../src/theme_editor/theme_page.cpp:173
+#: ../src/theme_editor/theme_page.cpp:174
 msgctxt "Settings|"
 msgid "Background color:"
 msgstr ""
 
-#: ../src/theme_editor/theme_page.cpp:195
-#: ../src/theme_editor/theme_page.cpp:284
+#: ../src/theme_editor/theme_page.cpp:196
+#: ../src/theme_editor/theme_page.cpp:285
 msgctxt "Settings|"
 msgid "Underline"
 msgstr ""
 
-#: ../src/theme_editor/theme_page.cpp:268
+#: ../src/theme_editor/theme_page.cpp:269
 msgctxt "Settings|"
 msgid "One value for all styles"
 msgstr ""
 
-#: ../src/theme_editor/theme_page.cpp:154
+#: ../src/theme_editor/theme_page.cpp:155
 msgctxt "Settings|"
 msgid "Click on what you want to change"
 msgstr ""
 
-#: ../src/theme_editor/theme_page.cpp:170
+#: ../src/theme_editor/theme_page.cpp:171
 msgctxt "Settings|"
 msgid "For all languages"
 msgstr ""
 
-#: ../src/theme_editor/theme_page.cpp:184
+#: ../src/theme_editor/theme_page.cpp:185
 msgctxt "Settings|"
 msgid "Edge:"
 msgstr ""
 
-#: ../src/theme_editor/theme_page.cpp:185
+#: ../src/theme_editor/theme_page.cpp:186
 msgctxt "Settings|"
 msgid "Inside:"
 msgstr ""
 
-#: ../src/theme_editor/theme_page.cpp:269
+#: ../src/theme_editor/theme_page.cpp:270
 msgctxt "Settings|"
 msgid ""
 "The values are those of \"One value for all styles\" in the list of parts "
 "above."
 msgstr ""
 
-#: ../src/theme_editor/theme_page.cpp:282
+#: ../src/theme_editor/theme_page.cpp:283
 msgctxt "Settings|"
 msgid "Text color"
 msgstr ""
 
-#: ../src/theme_editor/theme_page.cpp:282
+#: ../src/theme_editor/theme_page.cpp:283
 msgctxt "Settings|"
 msgid "Background color"
 msgstr ""
 
-#: ../src/theme_editor/theme_page.cpp:282
+#: ../src/theme_editor/theme_page.cpp:283
 msgctxt "Settings|"
 msgid "Font"
 msgstr ""
 
-#: ../src/theme_editor/theme_page.cpp:283
+#: ../src/theme_editor/theme_page.cpp:284
 msgctxt "Settings|"
 msgid "Size"
 msgstr ""
@@ -6024,12 +6024,12 @@ msgctxt "Settings|"
 msgid "%1 (not on this computer)"
 msgstr ""
 
-#: ../src/settings_pages/appearance_pages.cpp:44
+#: ../src/settings_pages/appearance_section.cpp:45
 msgctxt "Settings|"
 msgid "Text area"
 msgstr ""
 
-#: ../src/settings_pages/themes_part.cpp:174
+#: ../src/settings_pages/themes_part.cpp:175
 #, qt-format
 msgctxt "Settings|"
 msgid "Your own themes that OK or Apply replaces by those in the file: %1."
@@ -9540,25 +9540,25 @@ msgctxt "ThemeEditor|"
 msgid "Tab color 5 in dark mode"
 msgstr ""
 
-#: ../src/theme_editor/theme_page.cpp:496
-#: ../src/theme_editor/theme_page.cpp:499
+#: ../src/theme_editor/theme_page.cpp:497
+#: ../src/theme_editor/theme_page.cpp:500
 #, qt-format
 msgctxt "ThemeEditor|"
 msgid "From %1 in All languages"
 msgstr ""
 
-#: ../src/theme_editor/theme_page.cpp:502
+#: ../src/theme_editor/theme_page.cpp:503
 msgctxt "ThemeEditor|"
 msgid "From the standard colors of Chrono Text"
 msgstr ""
 
-#: ../src/theme_editor/theme_page.cpp:557
+#: ../src/theme_editor/theme_page.cpp:558
 #, qt-format
 msgctxt "ThemeEditor|"
 msgid "This theme file is damaged: %1"
 msgstr ""
 
-#: ../src/theme_editor/theme_page.cpp:560
+#: ../src/theme_editor/theme_page.cpp:561
 msgctxt "ThemeEditor|"
 msgid "What is grey is the same for all styles, see \"All languages\"."
 msgstr ""
@@ -11544,22 +11544,22 @@ msgctxt "ThemeEditor|"
 msgid "Search results"
 msgstr ""
 
-#: ../src/documents/text_theme.cpp:296
+#: ../src/editor_themes/text_theme.cpp:297
 msgctxt "Themes|"
 msgid "Chrono Light"
 msgstr ""
 
-#: ../src/documents/text_theme.cpp:298
+#: ../src/editor_themes/text_theme.cpp:299
 msgctxt "Themes|"
 msgid "Chrono Dark"
 msgstr ""
 
-#: ../src/documents/text_theme.cpp:300
+#: ../src/editor_themes/text_theme.cpp:301
 msgctxt "Themes|"
 msgid "Classic Light"
 msgstr ""
 
-#: ../src/documents/text_theme.cpp:302
+#: ../src/editor_themes/text_theme.cpp:303
 msgctxt "Themes|"
 msgid "Classic Dark"
 msgstr ""
@@ -11732,22 +11732,6 @@ msgstr ""
 #: ../src/clipboard_history/clipboard_panel.cpp:144
 msgctxt "chrono_text::ClipboardPanel|"
 msgid "Clear All"
-msgstr ""
-
-#: ../src/settings_pages/colors_page.cpp:326
-#, qt-format
-msgctxt "chrono_text::ColorsPage|"
-msgid "The theme \"%1\" isn't there. The default theme is used instead."
-msgstr ""
-
-#: ../src/settings_pages/colors_page.cpp:395
-msgctxt "chrono_text::ColorsPage|"
-msgid "Theme in light mode"
-msgstr ""
-
-#: ../src/settings_pages/colors_page.cpp:396
-msgctxt "chrono_text::ColorsPage|"
-msgid "Theme in dark mode"
 msgstr ""
 
 #: ../src/documents/column_editor.cpp:88
@@ -13259,76 +13243,76 @@ msgctxt "chrono_text::GoToWindow|"
 msgid "Cancel"
 msgstr ""
 
-#: ../src/import_export/import_window.cpp:60
+#: ../src/import_export/import_window.cpp:61
 msgctxt "chrono_text::ImportWindow|"
 msgid "Settings"
 msgstr ""
 
-#: ../src/import_export/import_window.cpp:62
+#: ../src/import_export/import_window.cpp:63
 msgctxt "chrono_text::ImportWindow|"
 msgid "Keyboard shortcuts"
 msgstr ""
 
-#: ../src/import_export/import_window.cpp:66
+#: ../src/import_export/import_window.cpp:67
 #, qt-format
 msgctxt "chrono_text::ImportWindow|"
 msgid "Theme \"%1\""
 msgstr ""
 
-#: ../src/import_export/import_window.cpp:74
+#: ../src/import_export/import_window.cpp:75
 msgctxt "chrono_text::ImportWindow|"
 msgid "Replaces your changes to this theme."
 msgstr ""
 
-#: ../src/import_export/import_window.cpp:75
+#: ../src/import_export/import_window.cpp:76
 msgctxt "chrono_text::ImportWindow|"
 msgid "Replaces your own theme with this name."
 msgstr ""
 
-#: ../src/import_export/import_window.cpp:85
+#: ../src/import_export/import_window.cpp:86
 msgctxt "chrono_text::ImportWindow|"
 msgid "can't be read"
 msgstr ""
 
-#: ../src/import_export/import_window.cpp:87
+#: ../src/import_export/import_window.cpp:88
 msgctxt "chrono_text::ImportWindow|"
 msgid "has nothing that Chrono Text can import, or is damaged"
 msgstr ""
 
-#: ../src/import_export/import_window.cpp:89
+#: ../src/import_export/import_window.cpp:90
 #, qt-format
 msgctxt "chrono_text::ImportWindow|"
 msgid "has the settings of %1"
 msgstr ""
 
-#: ../src/import_export/import_window.cpp:91
+#: ../src/import_export/import_window.cpp:92
 msgctxt "chrono_text::ImportWindow|"
 msgid "is a theme, but its name can't be the name of a theme"
 msgstr ""
 
-#: ../src/import_export/import_window.cpp:107
-#: ../src/import_export/import_window.cpp:143
+#: ../src/import_export/import_window.cpp:108
+#: ../src/import_export/import_window.cpp:144
 msgctxt "chrono_text::ImportWindow|"
 msgid "Import"
 msgstr ""
 
-#: ../src/import_export/import_window.cpp:118
+#: ../src/import_export/import_window.cpp:119
 msgctxt "chrono_text::ImportWindow|"
 msgid "Choose what you want to import."
 msgstr ""
 
-#: ../src/import_export/import_window.cpp:134
+#: ../src/import_export/import_window.cpp:135
 #, qt-format
 msgctxt "chrono_text::ImportWindow|"
 msgid "and %1 more"
 msgstr ""
 
-#: ../src/import_export/import_window.cpp:135
+#: ../src/import_export/import_window.cpp:136
 msgctxt "chrono_text::ImportWindow|"
 msgid "Can't be imported:"
 msgstr ""
 
-#: ../src/import_export/import_window.cpp:143
+#: ../src/import_export/import_window.cpp:144
 msgctxt "chrono_text::ImportWindow|"
 msgid "Cancel"
 msgstr ""
@@ -13394,12 +13378,12 @@ msgctxt "chrono_text::IncrementalSearch|"
 msgid "Phrase not found"
 msgstr ""
 
-#: ../src/tabs/instance_tabs.cpp:251
+#: ../src/tabs/instance_tabs.cpp:252
 msgctxt "chrono_text::InstanceTabs|"
 msgid "A new instance of Chrono Text can't be started."
 msgstr ""
 
-#: ../src/tabs/instance_tabs.cpp:397
+#: ../src/tabs/instance_tabs.cpp:398
 #, qt-format
 msgctxt "chrono_text::InstanceTabs|"
 msgid "%1 is open here with changes of its own."
@@ -13491,42 +13475,42 @@ msgctxt "chrono_text::KeyboardCommands|"
 msgid "Keyboard Shortcuts"
 msgstr ""
 
-#: ../src/settings_pages/language_fields.cpp:196
+#: ../src/settings_pages/language_fields.cpp:197
 msgctxt "chrono_text::LanguageFields|"
 msgid "Extensions of the language:"
 msgstr ""
 
-#: ../src/settings_pages/language_fields.cpp:196
+#: ../src/settings_pages/language_fields.cpp:197
 msgctxt "chrono_text::LanguageFields|"
 msgid "Your own extensions:"
 msgstr ""
 
-#: ../src/settings_pages/language_fields.cpp:196
+#: ../src/settings_pages/language_fields.cpp:197
 msgctxt "chrono_text::LanguageFields|"
 msgid "Kind of keyword:"
 msgstr ""
 
-#: ../src/settings_pages/language_fields.cpp:196
+#: ../src/settings_pages/language_fields.cpp:197
 msgctxt "chrono_text::LanguageFields|"
 msgid "Keywords of the language:"
 msgstr ""
 
-#: ../src/settings_pages/language_fields.cpp:196
+#: ../src/settings_pages/language_fields.cpp:197
 msgctxt "chrono_text::LanguageFields|"
 msgid "Your own keywords:"
 msgstr ""
 
-#: ../src/settings_pages/language_fields.cpp:216
+#: ../src/settings_pages/language_fields.cpp:217
 msgctxt "chrono_text::LanguageFields|"
 msgid "Separated by spaces"
 msgstr ""
 
-#: ../src/settings_pages/language_fields.cpp:217
+#: ../src/settings_pages/language_fields.cpp:218
 msgctxt "chrono_text::LanguageFields|"
 msgid "Separated by spaces or lines"
 msgstr ""
 
-#: ../src/settings_pages/language_fields.cpp:241
+#: ../src/settings_pages/language_fields.cpp:242
 #, qt-format
 msgctxt "chrono_text::LanguageFields|"
 msgid ""
@@ -13589,29 +13573,29 @@ msgctxt "chrono_text::ParameterBox|"
 msgid "%1 of %2"
 msgstr ""
 
-#: ../src/preferences.cpp:228
+#: ../src/preferences.cpp:229
 msgctxt "chrono_text::Preferences|"
 msgid "Imported settings"
 msgstr ""
 
-#: ../src/preferences.cpp:190
+#: ../src/preferences.cpp:191
 msgctxt "chrono_text::Preferences|"
 msgid ""
 "You imported settings that are not saved yet. Save them before the Theme "
 "Editor opens?"
 msgstr ""
 
-#: ../src/preferences.cpp:227
+#: ../src/preferences.cpp:228
 msgctxt "chrono_text::Preferences|"
 msgid "Save"
 msgstr ""
 
-#: ../src/preferences.cpp:243
+#: ../src/preferences.cpp:244
 msgctxt "chrono_text::Preferences|"
 msgid "Import Settings"
 msgstr ""
 
-#: ../src/preferences.cpp:244
+#: ../src/preferences.cpp:245
 #, qt-format
 msgctxt "chrono_text::Preferences|"
 msgid ""
@@ -13621,7 +13605,7 @@ msgid ""
 "%1"
 msgstr ""
 
-#: ../src/preferences.cpp:512
+#: ../src/preferences.cpp:513
 msgctxt "chrono_text::Preferences|"
 msgid ""
 "Every setting will be deleted, your keyboard shortcuts, custom texts, "
@@ -13762,74 +13746,74 @@ msgctxt "chrono_text::ReplaceTextsWindow|"
 msgid "&Cancel"
 msgstr ""
 
-#: ../src/search_results/result_list.cpp:182
-#: ../src/search_results/result_list.cpp:188
+#: ../src/search_results/result_list.cpp:183
+#: ../src/search_results/result_list.cpp:189
 msgctxt "chrono_text::ResultList|"
 msgid "1 hit"
 msgstr ""
 
-#: ../src/search_results/result_list.cpp:182
-#: ../src/search_results/result_list.cpp:188
+#: ../src/search_results/result_list.cpp:183
+#: ../src/search_results/result_list.cpp:189
 #, qt-format
 msgctxt "chrono_text::ResultList|"
 msgid "%1 hits"
 msgstr ""
 
-#: ../src/search_results/result_list.cpp:189
+#: ../src/search_results/result_list.cpp:190
 msgctxt "chrono_text::ResultList|"
 msgid "in 1 file"
 msgstr ""
 
-#: ../src/search_results/result_list.cpp:189
+#: ../src/search_results/result_list.cpp:190
 #, qt-format
 msgctxt "chrono_text::ResultList|"
 msgid "in %1 files"
 msgstr ""
 
-#: ../src/search_results/result_list.cpp:190
+#: ../src/search_results/result_list.cpp:191
 #, qt-format
 msgctxt "chrono_text::ResultList|12 hits / in 3 files / 40"
 msgid "%1 %2 of %3 searched"
 msgstr ""
 
-#: ../src/search_results/result_list.cpp:191
+#: ../src/search_results/result_list.cpp:192
 #, qt-format
 msgctxt "chrono_text::ResultList|12 hits in 3 files of 40 searched / 5"
 msgid "%1, %2 skipped"
 msgstr ""
 
-#: ../src/search_results/result_list.cpp:196
+#: ../src/search_results/result_list.cpp:197
 msgctxt "chrono_text::ResultList|"
 msgid "Normal"
 msgstr ""
 
-#: ../src/search_results/result_list.cpp:196
+#: ../src/search_results/result_list.cpp:197
 msgctxt "chrono_text::ResultList|"
 msgid "Extended"
 msgstr ""
 
-#: ../src/search_results/result_list.cpp:196
+#: ../src/search_results/result_list.cpp:197
 msgctxt "chrono_text::ResultList|"
 msgid "Regular expression"
 msgstr ""
 
-#: ../src/search_results/result_list.cpp:199
+#: ../src/search_results/result_list.cpp:200
 msgctxt "chrono_text::ResultList|"
 msgid "Case"
 msgstr ""
 
-#: ../src/search_results/result_list.cpp:201
+#: ../src/search_results/result_list.cpp:202
 msgctxt "chrono_text::ResultList|"
 msgid "Word"
 msgstr ""
 
-#: ../src/search_results/result_list.cpp:207
+#: ../src/search_results/result_list.cpp:208
 #, qt-format
 msgctxt "chrono_text::ResultList|"
 msgid "Search \"%1\" (%2) [%3]"
 msgstr ""
 
-#: ../src/search_results/result_list.cpp:208
+#: ../src/search_results/result_list.cpp:209
 msgctxt "chrono_text::ResultList|"
 msgid "(stopped)"
 msgstr ""
@@ -14159,53 +14143,69 @@ msgctxt "chrono_text::TabButtons|"
 msgid "List of the open files"
 msgstr ""
 
-#: ../src/highlights/text_links.cpp:221
+#: ../src/highlights/text_links.cpp:222
 #, qt-format
 msgctxt "chrono_text::TextLinks|"
 msgid "The link can't be opened: \"%1\"."
 msgstr ""
 
-#: ../src/theme_editor/theme_editor_window.cpp:86
+#: ../src/settings_pages/theme_choice_page.cpp:327
+#, qt-format
+msgctxt "chrono_text::ThemeChoicePage|"
+msgid "The theme \"%1\" isn't there. The default theme is used instead."
+msgstr ""
+
+#: ../src/settings_pages/theme_choice_page.cpp:396
+msgctxt "chrono_text::ThemeChoicePage|"
+msgid "Theme in light mode"
+msgstr ""
+
+#: ../src/settings_pages/theme_choice_page.cpp:397
+msgctxt "chrono_text::ThemeChoicePage|"
+msgid "Theme in dark mode"
+msgstr ""
+
+#: ../src/theme_editor/theme_editor_window.cpp:87
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "Themes (*.json *.xml)"
 msgstr ""
 
-#: ../src/theme_editor/theme_editor_window.cpp:86
+#: ../src/theme_editor/theme_editor_window.cpp:87
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "All files (*)"
 msgstr ""
 
-#: ../src/theme_editor/theme_editor_window.cpp:93
-#: ../src/theme_editor/theme_editor_window.cpp:383
-#: ../src/theme_editor/theme_editor_window.cpp:389
-#: ../src/theme_editor/theme_editor_window.cpp:432
+#: ../src/theme_editor/theme_editor_window.cpp:94
+#: ../src/theme_editor/theme_editor_window.cpp:384
+#: ../src/theme_editor/theme_editor_window.cpp:390
+#: ../src/theme_editor/theme_editor_window.cpp:433
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "Import Themes"
 msgstr ""
 
-#: ../src/theme_editor/theme_editor_window.cpp:99
+#: ../src/theme_editor/theme_editor_window.cpp:100
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "Chrono Text theme (*.json)"
 msgstr ""
 
-#: ../src/theme_editor/theme_editor_window.cpp:100
+#: ../src/theme_editor/theme_editor_window.cpp:101
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "Theme for other programs (*.xml)"
 msgstr ""
 
-#: ../src/theme_editor/theme_editor_window.cpp:101
-#: ../src/theme_editor/theme_editor_window.cpp:443
+#: ../src/theme_editor/theme_editor_window.cpp:102
+#: ../src/theme_editor/theme_editor_window.cpp:444
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "Export Theme"
 msgstr ""
 
-#: ../src/theme_editor/theme_editor_window.cpp:287
+#: ../src/theme_editor/theme_editor_window.cpp:288
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "Theme Editor"
 msgstr ""
 
-#: ../src/theme_editor/theme_editor_window.cpp:287
-#: ../src/theme_editor/theme_editor_window.cpp:337
+#: ../src/theme_editor/theme_editor_window.cpp:288
+#: ../src/theme_editor/theme_editor_window.cpp:338
 #, qt-format
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid ""
@@ -14214,18 +14214,18 @@ msgid ""
 "%1"
 msgstr ""
 
-#: ../src/theme_editor/theme_editor_window.cpp:309
-#: ../src/theme_editor/theme_editor_window.cpp:318
+#: ../src/theme_editor/theme_editor_window.cpp:310
+#: ../src/theme_editor/theme_editor_window.cpp:319
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "Rename Theme"
 msgstr ""
 
-#: ../src/theme_editor/theme_editor_window.cpp:309
+#: ../src/theme_editor/theme_editor_window.cpp:310
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "Rename"
 msgstr ""
 
-#: ../src/theme_editor/theme_editor_window.cpp:318
+#: ../src/theme_editor/theme_editor_window.cpp:319
 #, qt-format
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid ""
@@ -14234,20 +14234,20 @@ msgid ""
 "%1"
 msgstr ""
 
-#: ../src/theme_editor/theme_editor_window.cpp:324
-#: ../src/theme_editor/theme_editor_window.cpp:335
-#: ../src/theme_editor/theme_editor_window.cpp:337
+#: ../src/theme_editor/theme_editor_window.cpp:325
+#: ../src/theme_editor/theme_editor_window.cpp:336
+#: ../src/theme_editor/theme_editor_window.cpp:338
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "New Theme"
 msgstr ""
 
-#: ../src/theme_editor/theme_editor_window.cpp:324
+#: ../src/theme_editor/theme_editor_window.cpp:325
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "Create"
 msgstr ""
 
-#: ../src/theme_editor/theme_editor_window.cpp:335
-#: ../src/theme_editor/theme_editor_window.cpp:443
+#: ../src/theme_editor/theme_editor_window.cpp:336
+#: ../src/theme_editor/theme_editor_window.cpp:444
 #, qt-format
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid ""
@@ -14256,36 +14256,36 @@ msgid ""
 "%1"
 msgstr ""
 
-#: ../src/theme_editor/theme_editor_window.cpp:350
+#: ../src/theme_editor/theme_editor_window.cpp:351
 #, qt-format
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "Delete the theme \"%1\"? This can't be undone."
 msgstr ""
 
-#: ../src/theme_editor/theme_editor_window.cpp:352
+#: ../src/theme_editor/theme_editor_window.cpp:353
 #, qt-format
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "It is the theme in light mode. That becomes \"%1\" again."
 msgstr ""
 
-#: ../src/theme_editor/theme_editor_window.cpp:354
+#: ../src/theme_editor/theme_editor_window.cpp:355
 #, qt-format
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "It is the theme in dark mode. That becomes \"%1\" again."
 msgstr ""
 
-#: ../src/theme_editor/theme_editor_window.cpp:355
+#: ../src/theme_editor/theme_editor_window.cpp:356
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "Delete Theme"
 msgstr ""
 
-#: ../src/theme_editor/theme_editor_window.cpp:356
-#: ../src/theme_editor/theme_editor_window.cpp:360
+#: ../src/theme_editor/theme_editor_window.cpp:357
+#: ../src/theme_editor/theme_editor_window.cpp:361
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "Delete theme"
 msgstr ""
 
-#: ../src/theme_editor/theme_editor_window.cpp:360
+#: ../src/theme_editor/theme_editor_window.cpp:361
 #, qt-format
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid ""
@@ -14294,7 +14294,7 @@ msgid ""
 "%1"
 msgstr ""
 
-#: ../src/theme_editor/theme_editor_window.cpp:375
+#: ../src/theme_editor/theme_editor_window.cpp:376
 #, qt-format
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid ""
@@ -14302,7 +14302,7 @@ msgid ""
 "import?"
 msgstr ""
 
-#: ../src/theme_editor/theme_editor_window.cpp:377
+#: ../src/theme_editor/theme_editor_window.cpp:378
 #, qt-format
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid ""
@@ -14310,42 +14310,42 @@ msgid ""
 "with Restore Defaults and with Delete All Settings."
 msgstr ""
 
-#: ../src/theme_editor/theme_editor_window.cpp:380
+#: ../src/theme_editor/theme_editor_window.cpp:381
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "Replace"
 msgstr ""
 
-#: ../src/theme_editor/theme_editor_window.cpp:381
+#: ../src/theme_editor/theme_editor_window.cpp:382
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "Other Name..."
 msgstr ""
 
-#: ../src/theme_editor/theme_editor_window.cpp:389
+#: ../src/theme_editor/theme_editor_window.cpp:390
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "Import"
 msgstr ""
 
-#: ../src/theme_editor/theme_editor_window.cpp:406
+#: ../src/theme_editor/theme_editor_window.cpp:407
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "can't be read"
 msgstr ""
 
-#: ../src/theme_editor/theme_editor_window.cpp:407
+#: ../src/theme_editor/theme_editor_window.cpp:408
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "is too large for a theme"
 msgstr ""
 
-#: ../src/theme_editor/theme_editor_window.cpp:408
+#: ../src/theme_editor/theme_editor_window.cpp:409
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "is no theme"
 msgstr ""
 
-#: ../src/theme_editor/theme_editor_window.cpp:418
+#: ../src/theme_editor/theme_editor_window.cpp:419
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "can't be written"
 msgstr ""
 
-#: ../src/theme_editor/theme_editor_window.cpp:432
+#: ../src/theme_editor/theme_editor_window.cpp:433
 #, qt-format
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid ""
@@ -14354,39 +14354,39 @@ msgid ""
 "%1"
 msgstr ""
 
-#: ../src/theme_editor/theme_editor_window.cpp:450
+#: ../src/theme_editor/theme_editor_window.cpp:451
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "Discard"
 msgstr ""
 
-#: ../src/theme_editor/theme_editor_window.cpp:451
+#: ../src/theme_editor/theme_editor_window.cpp:452
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "Save"
 msgstr ""
 
-#: ../src/theme_editor/theme_editor_window.cpp:453
+#: ../src/theme_editor/theme_editor_window.cpp:454
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "Unsaved changes"
 msgstr ""
 
-#: ../src/theme_editor/theme_editor_window.cpp:453
+#: ../src/theme_editor/theme_editor_window.cpp:454
 #, qt-format
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "Save the changes you made to the theme \"%1\"?"
 msgstr ""
 
-#: ../src/theme_editor/theme_editor_window.cpp:465
-#: ../src/theme_editor/theme_editor_window.cpp:517
+#: ../src/theme_editor/theme_editor_window.cpp:466
+#: ../src/theme_editor/theme_editor_window.cpp:518
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "Restore Defaults"
 msgstr ""
 
-#: ../src/theme_editor/theme_editor_window.cpp:466
+#: ../src/theme_editor/theme_editor_window.cpp:467
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "Restore defaults"
 msgstr ""
 
-#: ../src/theme_editor/theme_editor_window.cpp:467
+#: ../src/theme_editor/theme_editor_window.cpp:468
 #, qt-format
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid ""
@@ -14394,134 +14394,134 @@ msgid ""
 "keywords and extensions."
 msgstr ""
 
-#: ../src/theme_editor/theme_editor_window.cpp:515
+#: ../src/theme_editor/theme_editor_window.cpp:516
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "Chrono Text - Theme Editor"
 msgstr ""
 
-#: ../src/theme_editor/theme_editor_window.cpp:516
+#: ../src/theme_editor/theme_editor_window.cpp:517
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "Theme:"
 msgstr ""
 
-#: ../src/theme_editor/theme_editor_window.cpp:518
+#: ../src/theme_editor/theme_editor_window.cpp:519
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "Import..."
 msgstr ""
 
-#: ../src/theme_editor/theme_editor_window.cpp:519
+#: ../src/theme_editor/theme_editor_window.cpp:520
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "Export..."
 msgstr ""
 
-#: ../src/theme_editor/theme_editor_window.cpp:520
+#: ../src/theme_editor/theme_editor_window.cpp:521
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "To use this theme, choose it in Preferences > Text area > Theme."
 msgstr ""
 
-#: ../src/theme_editor/theme_editor_window.cpp:521
+#: ../src/theme_editor/theme_editor_window.cpp:522
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "All languages"
 msgstr ""
 
-#: ../src/theme_editor/theme_editor_window.cpp:534
+#: ../src/theme_editor/theme_editor_window.cpp:535
 #, qt-format
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "%1 (in use now)"
 msgstr ""
 
-#: ../src/theme_editor/theme_editor_window.cpp:555
+#: ../src/theme_editor/theme_editor_window.cpp:556
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "New theme"
 msgstr ""
 
-#: ../src/theme_editor/theme_editor_window.cpp:555
+#: ../src/theme_editor/theme_editor_window.cpp:556
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "A damaged theme can't be copied"
 msgstr ""
 
-#: ../src/theme_editor/theme_editor_window.cpp:556
+#: ../src/theme_editor/theme_editor_window.cpp:557
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "Rename the theme"
 msgstr ""
 
-#: ../src/theme_editor/theme_editor_window.cpp:556
+#: ../src/theme_editor/theme_editor_window.cpp:557
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "This theme came with Chrono Text and can't be renamed"
 msgstr ""
 
-#: ../src/theme_editor/theme_editor_window.cpp:557
+#: ../src/theme_editor/theme_editor_window.cpp:558
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "Delete the theme"
 msgstr ""
 
-#: ../src/theme_editor/theme_editor_window.cpp:557
+#: ../src/theme_editor/theme_editor_window.cpp:558
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "This theme came with Chrono Text and can't be deleted"
 msgstr ""
 
-#: ../src/theme_editor/theme_name_dialog.cpp:57
+#: ../src/theme_editor/theme_name_dialog.cpp:58
 msgctxt "chrono_text::ThemeNameDialog|"
 msgid "Name of the theme:"
 msgstr ""
 
-#: ../src/theme_editor/theme_name_dialog.cpp:71
+#: ../src/theme_editor/theme_name_dialog.cpp:72
 msgctxt "chrono_text::ThemeNameDialog|"
 msgid "Cancel"
 msgstr ""
 
-#: ../src/theme_editor/theme_name_dialog.cpp:84
+#: ../src/theme_editor/theme_name_dialog.cpp:85
 msgctxt "chrono_text::ThemeNameDialog|"
 msgid "Name:"
 msgstr ""
 
-#: ../src/theme_editor/theme_name_dialog.cpp:93
+#: ../src/theme_editor/theme_name_dialog.cpp:94
 msgctxt "chrono_text::ThemeNameDialog|"
 msgid "New theme"
 msgstr ""
 
-#: ../src/theme_editor/theme_name_dialog.cpp:94
+#: ../src/theme_editor/theme_name_dialog.cpp:95
 #, qt-format
 msgctxt "chrono_text::ThemeNameDialog|"
 msgid "A copy of %1"
 msgstr ""
 
-#: ../src/theme_editor/theme_name_dialog.cpp:95
+#: ../src/theme_editor/theme_name_dialog.cpp:96
 msgctxt "chrono_text::ThemeNameDialog|"
 msgid "For:"
 msgstr ""
 
-#: ../src/theme_editor/theme_name_dialog.cpp:99
+#: ../src/theme_editor/theme_name_dialog.cpp:100
 msgctxt "chrono_text::ThemeNameDialog|"
 msgid "Dark mode"
 msgstr ""
 
-#: ../src/theme_editor/theme_name_dialog.cpp:100
+#: ../src/theme_editor/theme_name_dialog.cpp:101
 msgctxt "chrono_text::ThemeNameDialog|"
 msgid "Light mode"
 msgstr ""
 
-#: ../src/theme_editor/theme_name_dialog.cpp:154
+#: ../src/theme_editor/theme_name_dialog.cpp:155
 msgctxt "chrono_text::ThemeNameDialog|"
 msgid "Type a name."
 msgstr ""
 
-#: ../src/theme_editor/theme_name_dialog.cpp:157
+#: ../src/theme_editor/theme_name_dialog.cpp:158
 msgctxt "chrono_text::ThemeNameDialog|"
 msgid "A name can't start with a dot or have a / in it."
 msgstr ""
 
-#: ../src/theme_editor/theme_name_dialog.cpp:160
+#: ../src/theme_editor/theme_name_dialog.cpp:161
 msgctxt "chrono_text::ThemeNameDialog|"
 msgid "This name is too long."
 msgstr ""
 
-#: ../src/theme_editor/theme_name_dialog.cpp:163
+#: ../src/theme_editor/theme_name_dialog.cpp:164
 msgctxt "chrono_text::ThemeNameDialog|"
 msgid "There is already a theme with this name."
 msgstr ""
 
-#: ../src/theme_editor/theme_sample.cpp:623
+#: ../src/theme_editor/theme_sample.cpp:624
 #, qt-format
 msgctxt "chrono_text::ThemeSample|"
 msgid "This belongs to %1"

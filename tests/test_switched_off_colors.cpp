@@ -18,10 +18,10 @@
 #include "application_setup.h"
 #include "documents/document.h"
 #include "documents/document_tabs.h"
-#include "documents/layered_theme.h"
-#include "documents/part_colors.h"
+#include "editor_themes/layered_theme.h"
+#include "editor_themes/part_colors.h"
 #include "documents/text_styler.h"
-#include "documents/text_theme.h"
+#include "editor_themes/text_theme.h"
 #include "main_window.h"
 #include "marks/text_marks.h"
 #include "menu_builder.h"
@@ -37,9 +37,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_switched_off_colors.cpp 1.2.155
+// test_switched_off_colors.cpp 1.2.160
 
 // --- Version history ----------------------------------------------------
+// v1.2.160: Files with clear names and places
 // v1.2.155: A color that no layer has is off; the background is read where no letter reaches, also of )
 // v0.2.101: Initial release
 

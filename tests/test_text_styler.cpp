@@ -1,5 +1,5 @@
-#include "documents/theme_files.h"
-#include "documents/theme_parts.h"
+#include "editor_themes/theme_files.h"
+#include "editor_themes/theme_parts.h"
 #include "documents/document.h"
 #include "documents/document_tabs.h"
 #include "documents/file_commands.h"
@@ -7,9 +7,9 @@
 #include "settings/appearance.h"
 #include "settings/installed_fonts.h"
 #include "documents/lexer_setup.h"
-#include "documents/part_colors.h"
+#include "editor_themes/part_colors.h"
 #include "documents/text_styler.h"
-#include "documents/text_theme.h"
+#include "editor_themes/text_theme.h"
 #include "main_window.h"
 #include "chrono_library.h"
 
@@ -29,9 +29,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_text_styler.cpp 1.2.155
+// test_text_styler.cpp 1.2.160
 
 // --- Version history ----------------------------------------------------
+// v1.2.160: Files with clear names and places
 // v1.2.155: The themes are JSON files
 // v1.1.153: The dark theme through Appearance, as the program does
 // v1.0.142: A margin without its background has that of the margin in Chrono Dark or Chrono Light

@@ -30,9 +30,10 @@
 class QWidget;
 
 // --- Version ------------------------------------------------------------
-// imported_file.h 1.0.133
+// imported_file.h 1.2.160
 
 // --- Version history ----------------------------------------------------
+// v1.2.160: Every part of an imported file may be left out
 // v1.0.133: Uses the Chrono C++ library
 // v0.2.105: The choices of an import of shortcuts
 // v0.2.104: The shortcuts of another editor, which can ask a question first
@@ -46,16 +47,16 @@ class KeyboardCommands;
 struct ImportedPart {
     enum class Kind { Settings, Shortcuts, Theme };
     Kind kind = Kind::Settings;
-    QString path;
-    QDateTime created;  // not valid when the file doesn't say it
+    QString path{};
+    QDateTime created{};  // not valid when the file doesn't say it
     // Of the settings and the shortcuts: what to load. Asked when it is used, because shortcuts depend on those in use then.
     // The choices count for shortcuts only.
-    std::function<CImportedSettings(ImportChoices choices)> content;
+    std::function<CImportedSettings(ImportChoices choices)> content{};
     // Asks the user what `content` needs to know, when it needs something; false when cancelled.
-    std::function<bool(ImportChoices choices, QWidget *parent)> ask;
+    std::function<bool(ImportChoices choices, QWidget *parent)> ask{};
     // Of a theme: the file it gets in the folder of the user's themes, and its text.
-    QString theme;
-    QByteArray text;
+    QString theme{};
+    QByteArray text{};
 };
 
 // What a file from anywhere holds, recognized by its content and never by its name.

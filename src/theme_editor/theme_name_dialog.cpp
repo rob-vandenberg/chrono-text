@@ -18,7 +18,7 @@
 #include "theme_editor/theme_name_dialog.h"
 
 #include "chrono/dialog/c_wrapped_label.h"
-#include "documents/theme_folder.h"
+#include "editor_themes/theme_folder.h"
 #include "chrono/look/scaled_sizes.h"
 #include "chrono_library.h"
 #include "chrono/sections_window/c_window_look.h"
@@ -32,9 +32,10 @@
 #include <QVBoxLayout>
 
 // --- Version ------------------------------------------------------------
-// theme_name_dialog.cpp 1.2.156
+// theme_name_dialog.cpp 1.2.160
 
 // --- Version history ----------------------------------------------------
+// v1.2.160: Files with clear names and places
 // v1.2.156: On the shared CDialogWindow
 // v1.2.155: A new theme with every box off, or a copy, for dark or light mode
 // v1.0.133: Uses the Chrono C++ library

@@ -22,11 +22,11 @@
 #include "documents/languages.h"
 #include "chrono/dialog/c_dialog_box.h"
 #include "documents/text_styler.h"
-#include "documents/theme_file.h"
-#include "documents/theme_files.h"
-#include "documents/theme_folder.h"
-#include "documents/theme_json.h"
-#include "documents/theme_parts.h"
+#include "editor_themes/theme_export.h"
+#include "editor_themes/theme_files.h"
+#include "editor_themes/theme_folder.h"
+#include "editor_themes/theme_json.h"
+#include "editor_themes/theme_parts.h"
 #include "chrono/look/scaled_sizes.h"
 #include "chrono_library.h"
 #include "chrono/sections_window/c_search_field.h"
@@ -52,9 +52,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// theme_editor_window.cpp 1.2.159
+// theme_editor_window.cpp 1.2.160
 
 // --- Version history ----------------------------------------------------
+// v1.2.160: Files with clear names and places
 // v1.2.159: ThemeEditorWindow, before this c_theme_editor.cpp
 // v1.2.156: The shared CDialogBox
 // v1.2.155: Themes are JSON files; exports a theme for this program or for others; it starts at 840 x 830; a new theme with every box off, or a copy
@@ -439,7 +440,7 @@ void ThemeEditorWindow::exportTheme()
         return;
     m_settings.setValue(folderKey, QFileInfo(chosen.path).absolutePath());
     const LayeredTheme &theme = m_edited.layers();
-    if (!theme_folder::write(chosen.path, chosen.isForOthers ? theme_file::text(theme) : theme_json::write(theme)))
+    if (!theme_folder::write(chosen.path, chosen.isForOthers ? theme_export::text(theme) : theme_json::write(theme)))
         tell(tr("Export Theme"), tr("The theme file can't be written.\n\n%1").arg(chosen.path));
 }
 

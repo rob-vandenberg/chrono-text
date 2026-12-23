@@ -18,21 +18,22 @@
 #include "chrono/dialog/c_window_blocker.h"
 #include "theme_editor_fixture.h"
 
-#include "documents/layered_theme.h"
-#include "documents/part_colors.h"
+#include "editor_themes/layered_theme.h"
+#include "editor_themes/part_colors.h"
 #include "documents/text_font.h"
-#include "documents/theme_files.h"
-#include "documents/theme_json.h"
-#include "documents/theme_parts.h"
+#include "editor_themes/theme_files.h"
+#include "editor_themes/theme_json.h"
+#include "editor_themes/theme_parts.h"
 #include "printing/print_settings.h"
 
 #include <QLabel>
 #include <QSpinBox>
 
 // --- Version ------------------------------------------------------------
-// test_theme_editor.cpp 1.2.156
+// test_theme_editor.cpp 1.2.160
 
 // --- Version history ----------------------------------------------------
+// v1.2.160: Files with clear names and places
 // v1.2.156: A theme file is compared without the version of the program
 // v1.2.155: The themes with layers: only the changes are in the file, what is off comes from the layer above, and the file for other programs
 // v1.1.153: The parameter box has the colours of a tooltip where the theme gives none
@@ -134,7 +135,7 @@ void TestThemeEditor::aThemeForOtherProgramsLooksTheSame()
     for (const QString &name : text_themes::names()) {
         const LayeredTheme theme = *theme_files::shipped(name);
         const TextTheme here = layered_theme::complete(theme);
-        const TextTheme there = *text_themes::parse(theme_file::text(theme));
+        const TextTheme there = *text_themes::parse(theme_export::text(theme));
         QCOMPARE(there.normalText(), here.normalText());
         QCOMPARE(there.normalBackground(), here.normalBackground());
         for (const LexerTheme &lexer : here.lexers) {
@@ -157,7 +158,7 @@ void TestThemeEditor::aThemeForOtherProgramsLooksTheSame()
                 QCOMPARE(two.fontStyle, one.fontStyle);
             }
         }
-        QVERIFY(!theme_file::text(theme).contains("name=\"Comments\""));  // the standard colors are in the languages
+        QVERIFY(!theme_export::text(theme).contains("name=\"Comments\""));  // the standard colors are in the languages
     }
 }
 
@@ -646,7 +647,7 @@ void TestThemeEditor::theTabsShowTheEditedTheme()
     QCOMPARE(m_window->textStyler()->themeInUse(), QString("chrono-light.json"));
     // Another theme in use, and dark: the tabs go on with the one that is edited, and the page Theme says so.
     m_preferences->open();
-    const auto *themes = m_preferences->window()->findChild<ColorsPage *>();
+    const auto *themes = m_preferences->window()->findChild<ThemeChoicePage *>();
     QVERIFY(!themes->editorNote()->isHidden());
     m_window->textStyler()->setModeThemes({"Zenburn.json", "Bespin.json"});
     QCOMPARE(styled(SCI_STYLEGETBACK, STYLE_DEFAULT), edited);

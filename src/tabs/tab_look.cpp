@@ -17,16 +17,17 @@
 
 #include "tabs/tab_look.h"
 
-#include "documents/part_colors.h"
-#include "documents/text_theme.h"
+#include "editor_themes/part_colors.h"
+#include "editor_themes/text_theme.h"
 
 #include <algorithm>
 #include <cmath>
 
 // --- Version ------------------------------------------------------------
-// tab_look.cpp 0.2.101
+// tab_look.cpp 1.2.160
 
 // --- Version history ----------------------------------------------------
+// v1.2.160: Files with clear names and places
 // v0.2.101: No color when the theme has it switched off
 // v0.2.82: Initial release
 

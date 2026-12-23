@@ -17,7 +17,7 @@
 
 #pragma once
 
-#include "file_manager.h"
+#include "files_on_disk/desktop_programs.h"
 
 #include <QCoreApplication>
 #include <QString>
@@ -25,9 +25,10 @@
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// desktop_opener.h 0.2.89
+// desktop_opener.h 1.2.160
 
 // --- Version history ----------------------------------------------------
+// v1.2.160: Files with clear names and places
 // v0.2.89: Initial release
 
 namespace chrono_text {

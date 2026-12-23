@@ -21,7 +21,7 @@
 #include "search_results/result_look.h"
 #include "documents/lexer_setup.h"
 #include "documents/languages.h"
-#include "documents/standard_colors.h"
+#include "editor_themes/standard_colors.h"
 #include "documents/text_look.h"
 #include "documents/text_styler.h"
 #include "view/fold_margin.h"
@@ -49,9 +49,10 @@
 #include <limits>
 
 // --- Version ------------------------------------------------------------
-// theme_sample.cpp 1.2.155
+// theme_sample.cpp 1.2.160
 
 // --- Version history ----------------------------------------------------
+// v1.2.160: Files with clear names and places
 // v1.2.155: The standard colors stand below normal text in the list of parts; the box of the parameters fits below the sample of all languages
 // v1.1.153: The frame of the focus in the focus colour
 // v0.2.100: The margins, indent guides and brackets of the text area in every sample, and everything else in that of All languages

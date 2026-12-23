@@ -1,4 +1,4 @@
-#include "documents/text_theme.h"
+#include "editor_themes/text_theme.h"
 
 #include <QDir>
 #include <QFile>
@@ -9,9 +9,10 @@
 #include <QtTest>
 
 // --- Version ------------------------------------------------------------
-// test_text_theme.cpp 1.2.155
+// test_text_theme.cpp 1.2.160
 
 // --- Version history ----------------------------------------------------
+// v1.2.160: Files with clear names and places
 // v1.2.155: The themes are JSON files; the older ones can still be read
 // v1.2.154: The theme files stand with the tests
 // v0.2.123: The new default themes, Chrono Light and Chrono Dark

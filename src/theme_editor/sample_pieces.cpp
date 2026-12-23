@@ -20,9 +20,9 @@
 #include "completion/completion_list.h"
 #include "completion/known_words.h"
 #include "completion/parameter_box.h"
-#include "documents/own_parts.h"
-#include "documents/part_colors.h"
-#include "documents/standard_colors.h"
+#include "editor_themes/own_parts.h"
+#include "editor_themes/part_colors.h"
+#include "editor_themes/standard_colors.h"
 #include "documents/text_styler.h"
 #include "marks/text_marks.h"
 #include "search/match_background.h"
@@ -40,9 +40,10 @@
 #include <optional>
 
 // --- Version ------------------------------------------------------------
-// sample_pieces.cpp 1.2.155
+// sample_pieces.cpp 1.2.160
 
 // --- Version history ----------------------------------------------------
+// v1.2.160: Files with clear names and places
 // v1.2.155: The standard colors
 // v0.2.101: Colors that are switched off
 // v0.2.100: Initial release

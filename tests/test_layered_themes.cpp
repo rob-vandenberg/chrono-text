@@ -1,14 +1,14 @@
-#include "documents/derived_styles.h"
+#include "editor_themes/derived_styles.h"
 #include "documents/languages.h"
-#include "documents/layered_theme.h"
+#include "editor_themes/layered_theme.h"
 #include "documents/lexer_setup.h"
-#include "documents/own_parts.h"
-#include "documents/part_colors.h"
+#include "editor_themes/own_parts.h"
+#include "editor_themes/part_colors.h"
 #include "documents/text_styler.h"
-#include "documents/text_theme.h"
-#include "documents/theme_conversion.h"
-#include "documents/theme_json.h"
-#include "documents/theme_parts.h"
+#include "editor_themes/text_theme.h"
+#include "editor_themes/theme_conversion.h"
+#include "editor_themes/theme_json.h"
+#include "editor_themes/theme_parts.h"
 
 #include <ScintillaEditBase.h>
 #include <Scintilla.h>
@@ -23,9 +23,10 @@
 #include <set>
 
 // --- Version ------------------------------------------------------------
-// test_layered_themes.cpp 1.2.155
+// test_layered_themes.cpp 1.2.160
 
 // --- Version history ----------------------------------------------------
+// v1.2.160: Files with clear names and places
 // v1.2.155: The colors that the root themes have themselves, and where a color comes from
 // v1.2.154: Initial release
 
@@ -129,7 +130,7 @@ void TestLayeredThemes::everyPartIsInTheTable()
     for (const StandardColor color : standard_colors::all())
         QCOMPARE(standard_colors::named(standard_colors::nameOf(color)), color);
     // A name that is no standard color would silently count as normal text.
-    const QByteArray table = contentOf(":/data/theme-parts.json");
+    const QByteArray table = contentOf(":/data/editor-theme-parts.json");
     qsizetype named = 0;
     for (const theme_parts::Language &language : theme_parts::languages()) {
         std::set<int> numbers;
