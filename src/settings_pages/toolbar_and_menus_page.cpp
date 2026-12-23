@@ -34,9 +34,10 @@
 #include <QVBoxLayout>
 
 // --- Version ------------------------------------------------------------
-// toolbar_and_menus_page.cpp 1.0.144
+// toolbar_and_menus_page.cpp 1.2.164
 
 // --- Version history ----------------------------------------------------
+// v1.2.164: No color of the text stands in the code: it comes from the root editor themes
 // v1.0.144: The grey button of the own color shows the color that is chosen
 // v1.0.133: Uses the Chrono C++ library
 // v0.3.128: The system tray went to Multi-instance, the sounds to Search
@@ -245,7 +246,7 @@ void ToolbarAndMenusPage::use(const Values &values)
     m_iconStyles->button(static_cast<int>(values.toolbar.style))->setChecked(true);
     m_colorings->button(values.toolbar.isPartial ? 1 : 0)->setChecked(true);
     m_color->setCurrentIndex(static_cast<int>(values.toolbar.color));
-    m_ownColor->show(values.toolbar.ownColor, true, false);
+    m_ownColor->show(values.toolbar.ownColor, true, false, std::nullopt, values.toolbar.ownColor);
     m_isShowing = false;
     take();
 }

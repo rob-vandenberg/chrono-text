@@ -17,6 +17,7 @@
 
 #include "editor_themes/own_parts.h"
 
+#include "editor_themes/part_colors.h"
 #include "editor_themes/text_theme.h"
 #include "chrono/look/window_colours.h"
 #include "chrono_library.h"
@@ -24,9 +25,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// own_parts.cpp 1.2.160
+// own_parts.cpp 1.2.164
 
 // --- Version history ----------------------------------------------------
+// v1.2.164: No color of the text stands in the code: it comes from the root editor themes
 // v1.2.160: Files with clear names and places
 // v1.1.153: Without colours in the theme: the list as every list, the box as a tooltip
 // v0.2.101: The colors of a part that is switched off
@@ -94,7 +96,7 @@ QColor textWithout(const TextTheme &theme, const QString &name)
 {
     const ColourTable &colours = coloursOf(nullptr);
     if (name == bookmarkSign)
-        return QColor(0x1F, 0x5F, 0x9F);
+        return part_colors::ofRoot(theme, name, part_colors::Text);
     if (name == hiddenArrows)
         return theme.textOf(QStringLiteral("Fold"));
     if (name == list)
@@ -106,7 +108,7 @@ QColor textWithout(const TextTheme &theme, const QString &name)
     if (name == parameterInBox)
         return text(theme, box);
     if (name == inputMethod)
-        return QColor(Qt::blue);
+        return part_colors::ofRoot(theme, name, part_colors::Text);
     return theme.normalText();
 }
 
@@ -114,7 +116,7 @@ QColor backgroundWithout(const TextTheme &theme, const QString &name)
 {
     const ColourTable &colours = coloursOf(nullptr);
     if (name == bookmarkSign)
-        return QColor(0x4A, 0x90, 0xD9);
+        return part_colors::ofRoot(theme, name, part_colors::Background);
     if (name == list)
         return colours.colour(ColourRole::ListRowBackground);
     if (name == chosenInList)

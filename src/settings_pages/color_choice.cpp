@@ -28,9 +28,10 @@
 #include <QSignalBlocker>
 
 // --- Version ------------------------------------------------------------
-// color_choice.cpp 1.2.162
+// color_choice.cpp 1.2.164
 
 // --- Version history ----------------------------------------------------
+// v1.2.164: No color of the text stands in the code: it comes from the root editor themes
 // v1.2.162: A note to the right of the button
 // v1.2.156: Our own modal in place of Qt's
 // v1.0.149: Switched on, a color starts from the color it showed grey
@@ -113,7 +114,7 @@ void ColorChoice::setNote(const QString &text)
 
 void ColorChoice::choose()
 {
-    QColorDialog dialog(m_color.value_or(QColor(Qt::black)), window());
+    QColorDialog dialog(m_color.value_or(m_start), window());
     dialog.setOption(QColorDialog::DontUseNativeDialog);
     dialog.setWindowTitle(m_name);
     if (CWindowBlocker::ask(&dialog) != QDialog::Accepted || dialog.currentColor().rgb() == m_color.value_or(QColor()).rgb())

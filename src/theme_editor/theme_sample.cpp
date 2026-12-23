@@ -50,9 +50,10 @@
 #include <limits>
 
 // --- Version ------------------------------------------------------------
-// theme_sample.cpp 1.2.161
+// theme_sample.cpp 1.2.164
 
 // --- Version history ----------------------------------------------------
+// v1.2.164: The sample of all languages is as high as the page has room for
 // v1.2.161: No color of the interface in the code: from src/ui-themes and the base colours
 // v1.2.160: Files with clear names and places
 // v1.2.155: The standard colors stand below normal text in the list of parts; the box of the parameters fits below the sample of all languages
@@ -327,7 +328,7 @@ QScrollArea *ThemeSample::page() const
     return nullptr;
 }
 
-// The colors below the sample stay in view with it, and half a line at its lower edge shows that there is more.
+// As high as the page has room for, so that the page needs no scroll bar, and half a line at its lower edge shows that there is more.
 int ThemeSample::heightOfAll() const
 {
     constexpr int fewest = 6;  // lines
@@ -336,9 +337,21 @@ int ThemeSample::heightOfAll() const
     // With the room for the box below the last one.
     const auto all = static_cast<int>(m_area->send(SCI_VISIBLEFROMDOCLINE, last) + m_area->send(SCI_WRAPCOUNT, last) + m_area->send(SCI_ANNOTATIONGETLINES, last));
     const QScrollArea *around = page();
-    const int half = around == nullptr ? 0 : around->viewport()->height() / 2;
-    const int lines = std::min(all, std::max(fewest, (half - line / 2) / line));
-    return lines * line + line / 2 + 2 * m_area->frameWidth();
+    const int frame = 2 * m_area->frameWidth();
+    const int room = around == nullptr ? 0 : around->viewport()->height() - m_besides;
+    const int lines = std::min(all, std::max(fewest, (room - line / 2 - frame) / line));
+    return lines * line + line / 2 + frame;
+}
+
+// The height of everything on the page but the sample.
+void ThemeSample::measurePage()
+{
+    const QScrollArea *around = page();
+    if (around == nullptr)
+        return;
+    const QWidget *all = around->widget();
+    const int needed = std::max(all->minimumSizeHint().height(), all->heightForWidth(around->viewport()->width()));
+    m_besides = std::max(0, needed - minimumHeight()) + (m_more ? m_more() : 0);
 }
 
 void ThemeSample::showEvent(QShowEvent *event)
@@ -347,8 +360,11 @@ void ThemeSample::showEvent(QShowEvent *event)
     if (m_pieces == nullptr)
         return;
     // A higher window gives it more lines.
-    if (const QScrollArea *around = page())
+    if (const QScrollArea *around = page()) {
         around->viewport()->installEventFilter(this);
+        around->widget()->installEventFilter(this);
+    }
+    measurePage();
     fitHeight();
 }
 
@@ -684,8 +700,11 @@ bool ThemeSample::eventFilter(QObject *watched, QEvent *event)
 {
     if (watched != m_area && watched != m_area->viewport()) {
         // The page around it.
-        if (event->type() == QEvent::Resize)
+        const bool isView = page() != nullptr && watched == page()->viewport();
+        if (event->type() == (isView ? QEvent::Resize : QEvent::LayoutRequest)) {
+            measurePage();
             fitHeight();
+        }
         return QWidget::eventFilter(watched, event);
     }
     const bool isText = watched == m_area->viewport();

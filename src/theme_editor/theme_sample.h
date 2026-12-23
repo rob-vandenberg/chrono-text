@@ -25,6 +25,7 @@
 #include <QRect>
 #include <QWidget>
 
+#include <functional>
 #include <map>
 #include <memory>
 #include <optional>
@@ -33,9 +34,10 @@
 class ScintillaEditBase;
 
 // --- Version ------------------------------------------------------------
-// theme_sample.h 0.2.100
+// theme_sample.h 1.2.164
 
 // --- Version history ----------------------------------------------------
+// v1.2.164: The sample of all languages is as high as the page has room for
 // v0.2.100: The margins, indent guides and brackets of the text area in every sample, and everything else in that of All languages
 // v0.2.72: The list of search results
 // v0.1.68: Tells which parts it shows, and brings one into view
@@ -62,6 +64,8 @@ public:
     static bool exists(const QString &language);
     ThemeSample(const QString &language, QWidget *parent = nullptr);
 
+    // Of the sample of all languages: what the page around it can still need below it, besides what it shows now.
+    void keepRoomFor(const std::function<int()> &more) { m_more = more; }
     // Shows the theme. `styles`: those of the language that can be chosen; any other text is normal text.
     void show(const TextStyler &styler, const std::vector<int> &styles);
     // Gives the part its frame.
@@ -91,6 +95,7 @@ private:
 
     void load();
     void fitHeight();
+    void measurePage();
     int heightOfAll() const;
     QScrollArea *page() const;
     void scrollBy(const QWheelEvent &event);
@@ -114,6 +119,8 @@ private:
     SampleMarks m_marks;
     std::unique_ptr<SamplePieces> m_pieces;  // of all languages only
     QElapsedTimer m_wheelTurned;
+    std::function<int()> m_more;
+    int m_besides = 0;  // the height of the page without the sample
     int m_wheelRest = 0;  // what the wheel turned less than a line
     std::vector<int> m_styles;
     std::map<QString, std::vector<int>> m_others;  // those of the languages around it

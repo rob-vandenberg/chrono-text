@@ -31,9 +31,10 @@
 #include <cmath>
 
 // --- Version ------------------------------------------------------------
-// map_picture.cpp 0.2.94
+// map_picture.cpp 1.2.164
 
 // --- Version history ----------------------------------------------------
+// v1.2.164: A comment says why its two colors stand in the code
 // v0.2.94: Mark
 // v0.2.84: Initial release
 
@@ -181,6 +182,7 @@ const MapPicture::Glyph &MapPicture::glyphOf(char32_t character, int width, int 
     glyph.cells = letter > metrics.horizontalAdvance(u'0') * 1.5 ? 2 : 1;
     const int wide = width * glyph.cells;
     QImage large(wide * larger, height * larger, QImage::Format_Grayscale8);
+    // A mask: how much ink a letter has. Nobody sees these two colors.
     large.fill(Qt::black);
     QPainter painter(&large);
     painter.setFont(font);

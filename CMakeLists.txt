@@ -1,12 +1,13 @@
 cmake_minimum_required(VERSION 3.16)
-project(chrono-text VERSION 1.2.163 LANGUAGES CXX)
+project(chrono-text VERSION 1.2.164 LANGUAGES CXX)
 
 # --- Version ------------------------------------------------------------
-# CMakeLists.txt 1.2.163
+# CMakeLists.txt 1.2.164
 
 # --- Version history ----------------------------------------------------
+# v1.2.164: chrono-cpp-library 7.0.87
 # v1.2.163: Only the version
-# v1.2.162: chrono-cpp-library 7.0.86
+# v1.2.162: chrono-cpp-library 7.0.87
 # v1.2.161: src/ui-themes; test_colors_in_code; chrono-cpp-library 7.0.84
 # v1.2.160: src/editor_themes, the sections of Settings, desktop_programs, the test files in tests/data; chrono-cpp-library 7.0.83
 # v1.2.159: The chrono-cpp-library 6.0.82: no minimize button in the title bar of anything on top; test_title_bars
@@ -197,8 +198,8 @@ if(POLICY CMP0135)
     cmake_policy(SET CMP0135 NEW)  # the files of the archive get the time of the download
 endif()
 FetchContent_Declare(chrono_cpp_library
-    URL https://github.com/rob-vandenberg/chrono-cpp-library/archive/refs/tags/7.0.86.tar.gz
-    URL_HASH SHA256=7322aefe4f9350c298ecb90abdcd428775673641fad41d70997ca2f7fbc8327d)
+    URL https://github.com/rob-vandenberg/chrono-cpp-library/archive/refs/tags/7.0.87.tar.gz
+    URL_HASH SHA256=5c213a2a09058a133653c61518d6aad8852763b4aaa6e0ef6a02ea27b67c6230)
 if(NOT DEFINED FETCHCONTENT_SOURCE_DIR_CHRONO_CPP_LIBRARY AND EXISTS "${CMAKE_SOURCE_DIR}/../chrono-cpp-library/CMakeLists.txt")
     set(FETCHCONTENT_SOURCE_DIR_CHRONO_CPP_LIBRARY "${CMAKE_SOURCE_DIR}/../chrono-cpp-library")
 endif()

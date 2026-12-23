@@ -33,9 +33,10 @@
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// text_printer.cpp 0.2.91
+// text_printer.cpp 1.2.164
 
 // --- Version history ----------------------------------------------------
+// v1.2.164: A comment says why its two colors stand in the code
 // v0.2.91: Initial release
 
 namespace chrono_text {
@@ -302,6 +303,7 @@ void TextPrinter::startPage()
         m_hasFailed = true;
         return;
     }
+    // Paper is white of itself.
     if (m_styles->paper() != Qt::white)
         m_painter->fillRect(m_room, m_styles->paper());
     drawLine(m_job.settings.header, true);
@@ -325,6 +327,7 @@ void TextPrinter::drawLine(const PrintSettings::Line &line, bool isHeader)
     }
     const std::array<qreal, 3> rooms = print_line::roomsOf(widths, place.width(), metrics.horizontalAdvance(QLatin1Char(' ')) * 2);
     m_painter->setFont(font);
+    // Black ink on paper, whatever the theme on the screen.
     m_painter->setPen(Qt::black);
     constexpr std::array<Qt::Alignment, 3> sides{Qt::AlignLeft, Qt::AlignHCenter, Qt::AlignRight};
     for (std::size_t index = 0; index < texts.size(); ++index)

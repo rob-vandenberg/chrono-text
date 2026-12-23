@@ -3,18 +3,18 @@
 #include @"garden\birds.ph"
 implement garden
     open core
-
 class facts
     bird : (string Name, integer Seen).
 clauses
     bird("Robin", 1200).
     bird("Wren", 3).
-
     show() :-
         % One by one
         Show = { (Name) :-
             stdio::write(Name, '!', "\n")‸
         },
-        Thank = { :- stdio::nl },
+        Thank = { :-
+            stdio::nl
+        },
         foreach bird(Name, _) do Show(Name) end foreach, Thank().
 end implement garden

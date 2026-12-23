@@ -28,9 +28,10 @@ class QCheckBox;
 class QLabel;
 
 // --- Version ------------------------------------------------------------
-// color_choice.h 1.2.162
+// color_choice.h 1.2.164
 
 // --- Version history ----------------------------------------------------
+// v1.2.164: No color of the text stands in the code: it comes from the root editor themes
 // v1.2.162: A note to the right of the button
 // v1.0.149: Switched on, a color starts from the color it showed grey
 // v0.2.101: A color that is off shows what is there without it; the button has a circle
@@ -50,7 +51,7 @@ public:
 
     // A color that can't be off has no tick box. Switched off, the button is grey and shows `without`: the color that is there then, or nothing
     // when that isn't one color. Switched on, it starts with `without`; when that isn't one color, with its own, else with `start`.
-    void show(const std::optional<QColor> &color, bool isOn, bool canBeOff, const std::optional<QColor> &without = std::nullopt, const QColor &start = Qt::black);
+    void show(const std::optional<QColor> &color, bool isOn, bool canBeOff, const std::optional<QColor> &without, const QColor &start);
     // The color of its own, also while it is off.
     const std::optional<QColor> &color() const { return m_color; }
     bool isOn() const;

@@ -33,9 +33,10 @@
 #include <array>
 
 // --- Version ------------------------------------------------------------
-// text_look.cpp 1.2.160
+// text_look.cpp 1.2.164
 
 // --- Version history ----------------------------------------------------
+// v1.2.164: No color of the text stands in the code: it comes from the root editor themes
 // v1.2.160: Files with clear names and places
 // v0.2.101: An edge that is switched off has the standard color; brackets
 // v0.2.81: The empty part of Distraction Free
@@ -123,7 +124,7 @@ void applyEdge(ScintillaEditBase *area, const TextTheme &theme, const MarginsLoo
     const QList<int> columns = edgeColumns(look.edgeColumns);
     const ThemeStyle *edge = theme.global(QStringLiteral("Edge colour"));
     const bool isOff = edge != nullptr && part_colors::isOff(*edge, part_colors::Text);
-    const QColor without = isOff ? part_colors::standard(theme, edge->name, part_colors::Text) : QColor(0xC0, 0xC0, 0xC0);
+    const QColor without = isOff ? part_colors::standard(theme, edge->name, part_colors::Text) : part_colors::ofRoot(theme, QStringLiteral("Edge colour"), part_colors::Text);
     const Scintilla::sptr_t colour = scintillaColour(edge != nullptr ? edge->foreground.value_or(without) : without);
     area->send(SCI_MULTIEDGECLEARALL);
     if (columns.isEmpty()) {

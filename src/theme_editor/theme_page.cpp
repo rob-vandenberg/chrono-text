@@ -40,6 +40,7 @@
 #include <QComboBox>
 #include <QEvent>
 #include <QLabel>
+#include <QLayout>
 #include <QSignalBlocker>
 #include <QSpinBox>
 #include <QVBoxLayout>
@@ -48,9 +49,10 @@
 #include <tuple>
 
 // --- Version ------------------------------------------------------------
-// theme_page.cpp 1.2.162
+// theme_page.cpp 1.2.164
 
 // --- Version history ----------------------------------------------------
+// v1.2.164: The page of all languages needs no scroll bar; no color stands in the code
 // v1.2.162: Where a color comes from stands to the right of it
 // v1.2.160: Files with clear names and places
 // v1.2.155: The standard colors, a tick box at every color, and where a color comes from
@@ -158,6 +160,7 @@ ThemePage::ThemePage(EditedTheme &edited, const QString &language)
     m_sample = new ThemeSample(m_language);
     choice->addWidget(m_sample);
     connect(m_sample, &ThemeSample::chosen, this, &ThemePage::choose);
+    m_sample->keepRoomFor([this] { return heightOfMissingRows(); });
     QVBoxLayout *look = addGroup(QString());
     m_parts = new QComboBox;
     m_parts->setSizeAdjustPolicy(QComboBox::AdjustToContents);
@@ -222,7 +225,7 @@ void ThemePage::followColors(ColorChoice *text, ColorChoice *background)
 {
     connect(text, &ColorChoice::changed, this, [this, text] {
         // Every change shows the page again.
-        const QColor color = text->color().value_or(QColor(Qt::black));
+        const QColor color = text->color().value_or(m_edited.theme().normalText());
         if (m_part != selectedText()) {
             takeColor({part_colors::Text}, text->isOn(), color);
             return;
@@ -236,7 +239,7 @@ void ThemePage::followColors(ColorChoice *text, ColorChoice *background)
             m_edited.setColor(m_part, part_colors::Text, color);
     });
     connect(background, &ColorChoice::changed, this, [this, background] {
-        takeColor(backgroundsOf(m_part), background->isOn(), background->color().value_or(QColor(Qt::white)));
+        takeColor(backgroundsOf(m_part), background->isOn(), background->color().value_or(m_edited.theme().normalBackground()));
     });
 }
 
@@ -537,6 +540,26 @@ void ThemePage::showRows()
     for (QWidget *each : std::initializer_list<QWidget *>{m_font, m_size, m_bold, m_italic, m_underline})
         setShown(each, style != nullptr && style->hasFont);
     setShown(m_lineSpacing, m_language.isEmpty() && m_part == normalText());
+}
+
+// How much higher the page is while Normal text is chosen, the part with the most rows. The sample leaves that room free, so that it keeps its height
+// whichever part is chosen.
+int ThemePage::heightOfMissingRows() const
+{
+    int height = 0;
+    const auto add = [&height](const QWidget *control, int times) {
+        const QWidget *row = control->parentWidget();
+        height += times * (row->sizeHint().height() + row->parentWidget()->layout()->spacing());
+    };
+    for (const QWidget *each : std::initializer_list<const QWidget *>{m_foreground, m_background, m_font, m_size, m_lineSpacing, m_bold, m_italic, m_underline}) {
+        if (each->parentWidget()->isHidden())
+            add(each, 1);
+    }
+    for (const QWidget *each : {m_edge, m_inside}) {
+        if (!each->parentWidget()->isHidden())
+            add(each, -1);
+    }
+    return height;
 }
 
 void ThemePage::showNotes(bool isSameForAll)

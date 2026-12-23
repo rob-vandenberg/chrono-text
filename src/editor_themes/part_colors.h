@@ -23,9 +23,10 @@
 #include <optional>
 
 // --- Version ------------------------------------------------------------
-// part_colors.h 1.2.160
+// part_colors.h 1.2.164
 
 // --- Version history ----------------------------------------------------
+// v1.2.164: No color of the text stands in the code: it comes from the root editor themes
 // v1.2.160: Files with clear names and places
 // v1.2.155: A color that no layer of the theme has is off
 // v1.0.142: A margin without a background of its own has that of the margin in the program's own theme
@@ -51,6 +52,8 @@ QColor standard(const TextTheme &theme, const QString &name, Kind kind);
 
 // Whether text is dark: its background is darker than its letters. Which of the program's own themes fits it.
 bool isDark(const QColor &background, const QColor &text);
+// The color of a part in the root theme of the program, the dark or the light one, whichever fits the text.
+QColor ofRoot(const TextTheme &theme, const QString &name, Kind kind);
 
 // What a margin (line numbers, bookmarks, change history, folding) shows without a background of its own: the background
 // of that margin in the program's own theme that fits the text (isDark), or the text background where that theme has

@@ -4231,7 +4231,7 @@ msgid "Wrapped lines:"
 msgstr ""
 
 #: ../src/settings_pages/caret_page.cpp:63
-#: ../src/settings_pages/toolbar_and_menus_page.cpp:100
+#: ../src/settings_pages/toolbar_and_menus_page.cpp:101
 msgctxt "Settings|"
 msgid "Default"
 msgstr ""
@@ -4269,25 +4269,25 @@ msgid "Text area font"
 msgstr ""
 
 #: ../src/settings_pages/theme_choice_page.cpp:174
-#: ../src/theme_editor/theme_page.cpp:178
+#: ../src/theme_editor/theme_page.cpp:181
 msgctxt "Settings|"
 msgid "Font family:"
 msgstr ""
 
 #: ../src/settings_pages/theme_choice_page.cpp:176
-#: ../src/theme_editor/theme_page.cpp:189
+#: ../src/theme_editor/theme_page.cpp:192
 msgctxt "Settings|"
 msgid "Only monospaced"
 msgstr ""
 
 #: ../src/settings_pages/theme_choice_page.cpp:178
-#: ../src/theme_editor/theme_page.cpp:180
+#: ../src/theme_editor/theme_page.cpp:183
 msgctxt "Settings|"
 msgid "Font size:"
 msgstr ""
 
 #: ../src/settings_pages/theme_choice_page.cpp:180
-#: ../src/theme_editor/theme_page.cpp:145
+#: ../src/theme_editor/theme_page.cpp:147
 msgctxt "Settings|"
 msgid "Line spacing:"
 msgstr ""
@@ -4884,8 +4884,8 @@ msgstr ""
 
 #: ../src/settings_pages/special_characters_page.cpp:45
 #: ../src/settings_pages/special_characters_page.cpp:48
-#: ../src/settings_pages/toolbar_and_menus_page.cpp:102
-#: ../src/settings_pages/toolbar_and_menus_page.cpp:106
+#: ../src/settings_pages/toolbar_and_menus_page.cpp:103
+#: ../src/settings_pages/toolbar_and_menus_page.cpp:107
 msgctxt "Settings|"
 msgid "Own color"
 msgstr ""
@@ -5145,187 +5145,187 @@ msgctxt "Settings|"
 msgid "At the document map"
 msgstr ""
 
-#: ../src/settings_pages/toolbar_and_menus_page.cpp:54
+#: ../src/settings_pages/toolbar_and_menus_page.cpp:55
 msgctxt "Settings|"
 msgid "Toolbar and menus"
 msgstr ""
 
-#: ../src/settings_pages/toolbar_and_menus_page.cpp:60
+#: ../src/settings_pages/toolbar_and_menus_page.cpp:61
 msgctxt "Settings|"
 msgid "Toolbar"
 msgstr ""
 
-#: ../src/settings_pages/toolbar_and_menus_page.cpp:93
+#: ../src/settings_pages/toolbar_and_menus_page.cpp:94
 msgctxt "Settings|"
 msgid "Show the toolbar"
 msgstr ""
 
-#: ../src/settings_pages/toolbar_and_menus_page.cpp:94
+#: ../src/settings_pages/toolbar_and_menus_page.cpp:95
 msgctxt "Settings|"
 msgid "Icons:"
 msgstr ""
 
-#: ../src/settings_pages/toolbar_and_menus_page.cpp:94
+#: ../src/settings_pages/toolbar_and_menus_page.cpp:95
 msgctxt "Settings|"
 msgid "Small"
 msgstr ""
 
-#: ../src/settings_pages/toolbar_and_menus_page.cpp:94
+#: ../src/settings_pages/toolbar_and_menus_page.cpp:95
 msgctxt "Settings|"
 msgid "Large"
 msgstr ""
 
-#: ../src/settings_pages/toolbar_and_menus_page.cpp:96
+#: ../src/settings_pages/toolbar_and_menus_page.cpp:97
 msgctxt "Settings|"
 msgid "Fluent"
 msgstr ""
 
-#: ../src/settings_pages/toolbar_and_menus_page.cpp:96
+#: ../src/settings_pages/toolbar_and_menus_page.cpp:97
 msgctxt "Settings|"
 msgid "Filled"
 msgstr ""
 
-#: ../src/settings_pages/toolbar_and_menus_page.cpp:96
+#: ../src/settings_pages/toolbar_and_menus_page.cpp:97
 msgctxt "Settings|"
 msgid "Standard"
 msgstr ""
 
-#: ../src/settings_pages/toolbar_and_menus_page.cpp:97
+#: ../src/settings_pages/toolbar_and_menus_page.cpp:98
 msgctxt "Settings|"
 msgid "Coloring:"
 msgstr ""
 
-#: ../src/settings_pages/toolbar_and_menus_page.cpp:97
+#: ../src/settings_pages/toolbar_and_menus_page.cpp:98
 msgctxt "Settings|"
 msgid "Complete"
 msgstr ""
 
-#: ../src/settings_pages/toolbar_and_menus_page.cpp:97
+#: ../src/settings_pages/toolbar_and_menus_page.cpp:98
 msgctxt "Settings|"
 msgid "Partial"
 msgstr ""
 
-#: ../src/settings_pages/toolbar_and_menus_page.cpp:99
+#: ../src/settings_pages/toolbar_and_menus_page.cpp:100
 msgctxt "Settings|"
 msgid "Color:"
 msgstr ""
 
-#: ../src/settings_pages/toolbar_and_menus_page.cpp:100
+#: ../src/settings_pages/toolbar_and_menus_page.cpp:101
 msgctxt "Settings|"
 msgid "Red"
 msgstr ""
 
-#: ../src/settings_pages/toolbar_and_menus_page.cpp:100
+#: ../src/settings_pages/toolbar_and_menus_page.cpp:101
 msgctxt "Settings|"
 msgid "Green"
 msgstr ""
 
-#: ../src/settings_pages/toolbar_and_menus_page.cpp:100
+#: ../src/settings_pages/toolbar_and_menus_page.cpp:101
 msgctxt "Settings|"
 msgid "Blue"
 msgstr ""
 
-#: ../src/settings_pages/toolbar_and_menus_page.cpp:101
+#: ../src/settings_pages/toolbar_and_menus_page.cpp:102
 msgctxt "Settings|"
 msgid "Purple"
 msgstr ""
 
-#: ../src/settings_pages/toolbar_and_menus_page.cpp:101
+#: ../src/settings_pages/toolbar_and_menus_page.cpp:102
 msgctxt "Settings|"
 msgid "Cyan"
 msgstr ""
 
-#: ../src/settings_pages/toolbar_and_menus_page.cpp:101
+#: ../src/settings_pages/toolbar_and_menus_page.cpp:102
 msgctxt "Settings|"
 msgid "Olive"
 msgstr ""
 
-#: ../src/settings_pages/toolbar_and_menus_page.cpp:101
+#: ../src/settings_pages/toolbar_and_menus_page.cpp:102
 msgctxt "Settings|"
 msgid "Yellow"
 msgstr ""
 
-#: ../src/settings_pages/toolbar_and_menus_page.cpp:102
+#: ../src/settings_pages/toolbar_and_menus_page.cpp:103
 msgctxt "Settings|"
 msgid "The desktop's accent color"
 msgstr ""
 
-#: ../src/settings_pages/toolbar_and_menus_page.cpp:62
+#: ../src/settings_pages/toolbar_and_menus_page.cpp:63
 msgctxt "Settings|"
 msgid "Menu bar"
 msgstr ""
 
-#: ../src/settings_pages/toolbar_and_menus_page.cpp:63
+#: ../src/settings_pages/toolbar_and_menus_page.cpp:64
 msgctxt "Settings|"
 msgid "Show the menu bar"
 msgstr ""
 
-#: ../src/settings_pages/toolbar_and_menus_page.cpp:64
+#: ../src/settings_pages/toolbar_and_menus_page.cpp:65
 msgctxt "Settings|"
 msgid "Show the buttons for a new tab, the list of tabs and closing the tab"
 msgstr ""
 
-#: ../src/settings_pages/toolbar_and_menus_page.cpp:65
+#: ../src/settings_pages/toolbar_and_menus_page.cpp:66
 msgctxt "Settings|"
 msgid "Status bar"
 msgstr ""
 
-#: ../src/settings_pages/toolbar_and_menus_page.cpp:66
+#: ../src/settings_pages/toolbar_and_menus_page.cpp:67
 msgctxt "Settings|"
 msgid "Show the status bar"
 msgstr ""
 
-#: ../src/settings_pages/toolbar_and_menus_page.cpp:69
+#: ../src/settings_pages/toolbar_and_menus_page.cpp:70
 msgctxt "Settings|"
 msgid "Title bar"
 msgstr ""
 
-#: ../src/settings_pages/toolbar_and_menus_page.cpp:70
+#: ../src/settings_pages/toolbar_and_menus_page.cpp:71
 msgctxt "Settings|"
 msgid "Only the file name"
 msgstr ""
 
-#: ../src/settings_pages/toolbar_and_menus_page.cpp:71
+#: ../src/settings_pages/toolbar_and_menus_page.cpp:72
 msgctxt "Settings|"
 msgid "Side panels that open again at the next start"
 msgstr ""
 
-#: ../src/settings_pages/toolbar_and_menus_page.cpp:133
+#: ../src/settings_pages/toolbar_and_menus_page.cpp:134
 msgctxt "Settings|"
 msgid "Project Panels"
 msgstr ""
 
-#: ../src/settings_pages/toolbar_and_menus_page.cpp:131
+#: ../src/settings_pages/toolbar_and_menus_page.cpp:132
 msgctxt "Settings|"
 msgid "Folder as Workspace"
 msgstr ""
 
-#: ../src/settings_pages/toolbar_and_menus_page.cpp:134
+#: ../src/settings_pages/toolbar_and_menus_page.cpp:135
 msgctxt "Settings|"
 msgid "Document Map"
 msgstr ""
 
-#: ../src/settings_pages/toolbar_and_menus_page.cpp:130
+#: ../src/settings_pages/toolbar_and_menus_page.cpp:131
 msgctxt "Settings|"
 msgid "Document List"
 msgstr ""
 
-#: ../src/settings_pages/toolbar_and_menus_page.cpp:135
+#: ../src/settings_pages/toolbar_and_menus_page.cpp:136
 msgctxt "Settings|"
 msgid "Function List"
 msgstr ""
 
-#: ../src/settings_pages/toolbar_and_menus_page.cpp:130
+#: ../src/settings_pages/toolbar_and_menus_page.cpp:131
 msgctxt "Settings|"
 msgid "Character Panel"
 msgstr ""
 
-#: ../src/settings_pages/toolbar_and_menus_page.cpp:130
+#: ../src/settings_pages/toolbar_and_menus_page.cpp:131
 msgctxt "Settings|"
 msgid "Clipboard History"
 msgstr ""
 
-#: ../src/settings_pages/toolbar_and_menus_page.cpp:136
+#: ../src/settings_pages/toolbar_and_menus_page.cpp:137
 msgctxt "Settings|"
 msgid "Panels of plugins"
 msgstr ""
@@ -5386,7 +5386,7 @@ msgctxt "Settings|"
 msgid "Mute all sounds"
 msgstr ""
 
-#: ../src/settings_pages/toolbar_and_menus_page.cpp:95
+#: ../src/settings_pages/toolbar_and_menus_page.cpp:96
 msgctxt "Settings|"
 msgid "Style:"
 msgstr ""
@@ -5922,21 +5922,21 @@ msgstr ""
 
 #: ../src/settings_pages/printing_page.cpp:106
 #: ../src/settings_pages/theme_choice_page.cpp:178
-#: ../src/theme_editor/theme_page.cpp:180
+#: ../src/theme_editor/theme_page.cpp:183
 msgctxt "Settings|"
 msgid "points"
 msgstr ""
 
 #: ../src/settings_pages/printing_page.cpp:108
-#: ../src/theme_editor/theme_page.cpp:185
-#: ../src/theme_editor/theme_page.cpp:275
+#: ../src/theme_editor/theme_page.cpp:188
+#: ../src/theme_editor/theme_page.cpp:278
 msgctxt "Settings|"
 msgid "Bold"
 msgstr ""
 
 #: ../src/settings_pages/printing_page.cpp:109
-#: ../src/theme_editor/theme_page.cpp:186
-#: ../src/theme_editor/theme_page.cpp:275
+#: ../src/theme_editor/theme_page.cpp:189
+#: ../src/theme_editor/theme_page.cpp:278
 msgctxt "Settings|"
 msgid "Italic"
 msgstr ""
@@ -5951,70 +5951,70 @@ msgctxt "Settings|"
 msgid "Open with Chrono Text"
 msgstr ""
 
-#: ../src/theme_editor/theme_page.cpp:174
+#: ../src/theme_editor/theme_page.cpp:177
 msgctxt "Settings|"
 msgid "Text color:"
 msgstr ""
 
-#: ../src/theme_editor/theme_page.cpp:175
+#: ../src/theme_editor/theme_page.cpp:178
 msgctxt "Settings|"
 msgid "Background color:"
 msgstr ""
 
-#: ../src/theme_editor/theme_page.cpp:187
-#: ../src/theme_editor/theme_page.cpp:276
+#: ../src/theme_editor/theme_page.cpp:190
+#: ../src/theme_editor/theme_page.cpp:279
 msgctxt "Settings|"
 msgid "Underline"
 msgstr ""
 
-#: ../src/theme_editor/theme_page.cpp:260
+#: ../src/theme_editor/theme_page.cpp:263
 msgctxt "Settings|"
 msgid "One value for all styles"
 msgstr ""
 
-#: ../src/theme_editor/theme_page.cpp:156
+#: ../src/theme_editor/theme_page.cpp:158
 msgctxt "Settings|"
 msgid "Click on what you want to change"
 msgstr ""
 
-#: ../src/theme_editor/theme_page.cpp:172
+#: ../src/theme_editor/theme_page.cpp:175
 msgctxt "Settings|"
 msgid "For all languages"
 msgstr ""
 
-#: ../src/theme_editor/theme_page.cpp:176
+#: ../src/theme_editor/theme_page.cpp:179
 msgctxt "Settings|"
 msgid "Edge:"
 msgstr ""
 
-#: ../src/theme_editor/theme_page.cpp:177
+#: ../src/theme_editor/theme_page.cpp:180
 msgctxt "Settings|"
 msgid "Inside:"
 msgstr ""
 
-#: ../src/theme_editor/theme_page.cpp:261
+#: ../src/theme_editor/theme_page.cpp:264
 msgctxt "Settings|"
 msgid ""
 "The values are those of \"One value for all styles\" in the list of parts "
 "above."
 msgstr ""
 
-#: ../src/theme_editor/theme_page.cpp:274
+#: ../src/theme_editor/theme_page.cpp:277
 msgctxt "Settings|"
 msgid "Text color"
 msgstr ""
 
-#: ../src/theme_editor/theme_page.cpp:274
+#: ../src/theme_editor/theme_page.cpp:277
 msgctxt "Settings|"
 msgid "Background color"
 msgstr ""
 
-#: ../src/theme_editor/theme_page.cpp:274
+#: ../src/theme_editor/theme_page.cpp:277
 msgctxt "Settings|"
 msgid "Font"
 msgstr ""
 
-#: ../src/theme_editor/theme_page.cpp:275
+#: ../src/theme_editor/theme_page.cpp:278
 msgctxt "Settings|"
 msgid "Size"
 msgstr ""
@@ -9541,25 +9541,25 @@ msgctxt "ThemeEditor|"
 msgid "Tab color 5 in dark mode"
 msgstr ""
 
-#: ../src/theme_editor/theme_page.cpp:491
-#: ../src/theme_editor/theme_page.cpp:493
+#: ../src/theme_editor/theme_page.cpp:494
+#: ../src/theme_editor/theme_page.cpp:496
 #, qt-format
 msgctxt "ThemeEditor|"
 msgid "From %1 in All languages"
 msgstr ""
 
-#: ../src/theme_editor/theme_page.cpp:495
+#: ../src/theme_editor/theme_page.cpp:498
 msgctxt "ThemeEditor|"
 msgid "From the standard colors of Chrono Text"
 msgstr ""
 
-#: ../src/theme_editor/theme_page.cpp:545
+#: ../src/theme_editor/theme_page.cpp:568
 #, qt-format
 msgctxt "ThemeEditor|"
 msgid "This theme file is damaged: %1"
 msgstr ""
 
-#: ../src/theme_editor/theme_page.cpp:548
+#: ../src/theme_editor/theme_page.cpp:571
 msgctxt "ThemeEditor|"
 msgid "What is grey is the same for all styles, see \"All languages\"."
 msgstr ""
@@ -11545,22 +11545,22 @@ msgctxt "ThemeEditor|"
 msgid "Search results"
 msgstr ""
 
-#: ../src/editor_themes/text_theme.cpp:297
+#: ../src/editor_themes/text_theme.cpp:313
 msgctxt "Themes|"
 msgid "Chrono Light"
 msgstr ""
 
-#: ../src/editor_themes/text_theme.cpp:299
+#: ../src/editor_themes/text_theme.cpp:315
 msgctxt "Themes|"
 msgid "Chrono Dark"
 msgstr ""
 
-#: ../src/editor_themes/text_theme.cpp:301
+#: ../src/editor_themes/text_theme.cpp:317
 msgctxt "Themes|"
 msgid "Classic Light"
 msgstr ""
 
-#: ../src/editor_themes/text_theme.cpp:303
+#: ../src/editor_themes/text_theme.cpp:319
 msgctxt "Themes|"
 msgid "Classic Dark"
 msgstr ""
@@ -14522,7 +14522,7 @@ msgctxt "chrono_text::ThemeNameDialog|"
 msgid "There is already a theme with this name."
 msgstr ""
 
-#: ../src/theme_editor/theme_sample.cpp:626
+#: ../src/theme_editor/theme_sample.cpp:642
 #, qt-format
 msgctxt "chrono_text::ThemeSample|"
 msgid "This belongs to %1"

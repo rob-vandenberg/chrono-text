@@ -3,12 +3,13 @@ EnableExplicit
 #Limit = 2500
 Global Total.i = 0
 Define Sky = $FF8000, Flags = %1010
-
 Procedure CountBird(Name.s)
   Total + 1‸
   PrintN("Bird: " + Name)
 EndProcedure
-
+Procedure ShowBirds()
+  PrintN(Str(Total))
+EndProcedure
 CompilerIf #PB_Compiler_OS = #PB_OS_Linux
   OpenConsole()
 CompilerEndIf

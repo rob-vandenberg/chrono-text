@@ -2,7 +2,7 @@
   "editor-theme": {
     "theme": "dark",
     "program": "Chrono Text",
-    "version": "1.2.155",
+    "version": "1.2.164",
     "format": 1,
     "general": {
       "Normal text": {"text": "#C7C7C7", "background": "#2E2E2E", "font": "Source Code Pro", "size": 10, "style": "plain"},

@@ -41,9 +41,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_theme_sample.cpp 1.2.160
+// test_theme_sample.cpp 1.2.164
 
 // --- Version history ----------------------------------------------------
+// v1.2.164: The sample of all languages is as high as the page has room for
 // v1.2.160: Files with clear names and places
 // v1.2.155: The standard colors in the sample of all languages; its height is the lower of all lines and half the page
 // v0.2.105: The margins of the changes and of the signs to fold
@@ -295,9 +296,8 @@ void TestThemeSample::theSampleOfAllLanguagesScrolls()
     QScrollBar *bar = m_sample->textArea()->verticalScrollBar();
     QVERIFY(bar->isVisible());
     QVERIFY(bar->maximum() > 0);
-    const int page = m_page->viewport()->height();
-    QVERIFY(m_sample->height() <= page / 2 && m_sample->height() > page / 3);
     const auto line = static_cast<int>(m_sample->textArea()->send(SCI_TEXTHEIGHT, 0));
+    QVERIFY2(m_sample->height() >= 6 * line && m_sample->height() < 7 * line, qPrintable(QString::number(m_sample->height())));  // beside so much else its smallest height
     QVERIFY(std::abs(m_sample->textArea()->viewport()->height() % line - line / 2) <= 1);  // half a line at its edge
     // A part is brought into view, down and up again, and the list goes along.
     const QWidget *list = m_sample->findChild<QWidget *>("completionList");
@@ -312,7 +312,7 @@ void TestThemeSample::theSampleOfAllLanguagesScrolls()
     QCOMPARE(clicked("Edge colour"), QString("Edge colour"));
     m_page->resize(800, 700);
     QCoreApplication::processEvents();
-    // A higher window, a higher sample: as high as its text, but at most half the page.
+    // A higher window, a higher sample: as high as its text, or as the room beside the rest of the page.
     const Scintilla::sptr_t last = m_sample->textArea()->send(SCI_GETLINECOUNT) - 1;
     const auto lines = static_cast<int>(m_sample->textArea()->send(SCI_VISIBLEFROMDOCLINE, static_cast<Scintilla::uptr_t>(last))) + 1  // some are folded
         + static_cast<int>(m_sample->textArea()->send(SCI_ANNOTATIONGETLINES, static_cast<Scintilla::uptr_t>(last)));  // the box with the parameters
@@ -320,10 +320,12 @@ void TestThemeSample::theSampleOfAllLanguagesScrolls()
     for (const int height : {900, 1000, 2000}) {
         m_page->resize(800, height);
         QCoreApplication::processEvents();
-        const int half = m_page->viewport()->height() / 2;
+        const QLayout *around = m_page->widget()->layout();
+        const QMargins margins = around->contentsMargins();
+        const int room = m_page->viewport()->height() - 600 - around->spacing() - margins.top() - margins.bottom();
         const int shown = m_sample->textArea()->viewport()->height() / line;
-        QVERIFY(m_sample->height() <= half);
-        QVERIFY2(shown == lines || m_sample->height() > half - 2 * line, qPrintable(QString::number(height)));
+        QVERIFY(m_sample->height() <= room);
+        QVERIFY2(shown == lines || m_sample->height() > room - 2 * line, qPrintable(QString::number(height)));
     }
     QVERIFY(m_sample->height() > before);
     QCOMPARE(bar->maximum(), 0);  // all of it is in view

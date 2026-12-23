@@ -759,3 +759,10 @@ Cancel of the progress of printing has its icon too. The Chrono C++ library is 7
 ## 1.2.163 (23 December 2026)
 
 OK, Cancel, Yes and No have their icons in the questions about documents too, such as the one about saving a file.
+
+## 1.2.164 (23 December 2026)
+
+The 23 shipped editor themes beside Chrono Dark and Chrono Light are written from a list of their basic colours; every one looks as before. No colour of the text stands in the code any more: what a theme leaves
+out comes from the root editor theme, the dark or the light one, so letters can always be read on their background. The page "All languages" of the Theme Editor has no scroll bar at 840 x 790 either: its sample is as
+high as the room beside the rest, measured with the rows of Normal text, the part with the most of them, so that it keeps its height whichever part is chosen. Six samples that were shortened in 1.2.162 had lost the
+sign of a second block to fold or an indent guide, and have it again. The Chrono C++ library is 7.0.87.

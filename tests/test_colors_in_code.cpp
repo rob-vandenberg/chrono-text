@@ -22,9 +22,10 @@
 #include <QTest>
 
 // --- Version ------------------------------------------------------------
-// test_colors_in_code.cpp 1.2.161
+// test_colors_in_code.cpp 1.2.164
 
 // --- Version history ----------------------------------------------------
+// v1.2.164: The colors of the text may not stand in the code either
 // v1.2.161: Initial release: no color of the interface stands in the code
 
 using namespace chrono_text;
@@ -47,14 +48,6 @@ void TestColorsInCode::theInterfaceHasNone()
         // Paper is white, and what is printed on it is black.
         {"printing/text_printer.cpp", {"m_styles->paper() != Qt::white", "painter->setPen(Qt::black)", "QPen(Qt::black, thickness"}},
         {"printing/print_styles.cpp", {"contrast(color, Qt::white)", "return QColor(Qt::black)", ": QColor(Qt::white)"}},
-        // The text itself, which has the colors of the editor theme: what a part of it has when the theme gives none.
-        {"editor_themes/text_theme.cpp", {": QColor(Qt::black)", ": QColor(Qt::white)"}},
-        {"editor_themes/own_parts.cpp", {"QColor(0x1F, 0x5F, 0x9F)", "QColor(Qt::blue)", "QColor(0x4A, 0x90, 0xD9)"}},
-        {"documents/text_look.cpp", {": QColor(0xC0, 0xC0, 0xC0)"}},
-        // The color of the text that the user is about to choose, before there is one.
-        {"theme_editor/theme_page.cpp", {"value_or(QColor(Qt::black))", "value_or(QColor(Qt::white))"}},
-        {"settings_pages/color_choice.h", {"&start = Qt::black"}},
-        {"settings_pages/color_choice.cpp", {"value_or(QColor(Qt::black))"}},
         // No colors: the last character there is, and the bits of a color without its opacity.
         {"search/character_range_window.cpp", {"lastOfAll = 0x10FFFF"}},
         {"highlights/bracket_look.cpp", {"& 0xFFFFFF"}},

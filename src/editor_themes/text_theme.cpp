@@ -21,6 +21,7 @@
 #include "settings/settings_folder.h"
 
 #include "editor_themes/derived_styles.h"
+#include "editor_themes/layered_theme.h"
 #include "documents/line_spacing.h"
 #include "editor_themes/theme_files.h"
 
@@ -34,9 +35,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// text_theme.cpp 1.2.160
+// text_theme.cpp 1.2.164
 
 // --- Version history ----------------------------------------------------
+// v1.2.164: No color of the text stands in the code: it comes from the root editor themes
 // v1.2.160: Files with clear names and places
 // v1.2.155: Themes are JSON files with layers; a theme says whether it is dark
 // v1.0.148: lineSpacing in place of lineHeight; a lineHeight of before is not read
@@ -112,6 +114,20 @@ void sort(QStringList &names, const QString &first)
         names.prepend(first);
 }
 
+// Normal text of the program's root theme, for a theme that gives no color of its own: the dark one when what the theme does give is that of a dark
+// theme, so that its letters can always be read.
+const PartValues &normalOfRoot(const TextTheme &theme)
+{
+    constexpr double middle = 0.5;
+    const ThemeStyle *normal = theme.global(QStringLiteral("Default Style"));
+    bool isDark = theme.isDark;
+    if (normal != nullptr && normal->background)
+        isDark = normal->background->lightnessF() < middle;
+    else if (normal != nullptr && normal->foreground)
+        isDark = normal->foreground->lightnessF() > middle;
+    return layered_theme::root(isDark).general.at(QStringLiteral("Default Style"));
+}
+
 QString settingsFolder()
 {
     return settings_folder::folder();
@@ -146,13 +162,13 @@ const ThemeStyle *TextTheme::global(const QString &name) const
 QColor TextTheme::normalText() const
 {
     const ThemeStyle *normal = global(QStringLiteral("Default Style"));
-    return normal != nullptr && normal->foreground ? *normal->foreground : QColor(Qt::black);
+    return normal != nullptr && normal->foreground ? *normal->foreground : *normalOfRoot(*this).text;
 }
 
 QColor TextTheme::normalBackground() const
 {
     const ThemeStyle *normal = global(QStringLiteral("Default Style"));
-    return normal != nullptr && normal->background ? *normal->background : QColor(Qt::white);
+    return normal != nullptr && normal->background ? *normal->background : *normalOfRoot(*this).background;
 }
 
 QColor TextTheme::textOf(const QString &name) const

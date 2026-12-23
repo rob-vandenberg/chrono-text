@@ -108,9 +108,9 @@ editor theme only; the UI theme is step 37 (decision 277). The full description 
 the description of the layers, a private document. Each part below gets its own changelist, "Proceed" and release, so
 the owner can stop after any part. The first part raises y in the version: 1.2.x (decision 236).
 
-State (1.2.161): the program uses the layered themes. Done: the root themes and the layers of 26.1 for colours, 26.2, 26.5,
+State (1.2.164): the program uses the layered themes. Done: the root themes and the layers of 26.1 for colours, 26.2, 26.5, 26.7,
 and of 26.8 the reference program's format in both directions. The themes in the user's folder are converted once. Still
-to do: 26.3, 26.4 (with MS-DOS Style's font), 26.7, VS Code's format of 26.8, and 26.9.
+to do: 26.3, 26.4 (with MS-DOS Style's font), VS Code's format of 26.8, and 26.9.
 
 26.1. **The root layer.** A built-in theme inside the program, not a file, with a dark set and a light set, chosen by
       the brightness of the theme's background; without any theme file the program is still usable (decision 151.2,

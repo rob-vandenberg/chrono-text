@@ -23,9 +23,10 @@
 class QTimer;
 
 // --- Version ------------------------------------------------------------
-// theme_page.h 1.2.162
+// theme_page.h 1.2.164
 
 // --- Version history ----------------------------------------------------
+// v1.2.164: The page of all languages needs no scroll bar
 // v1.2.162: Where a color comes from stands to the right of it
 // v1.2.155: The standard colors, a tick box at every color, and where a color comes from
 // v1.0.149: Tick boxes for the font family and the font size
@@ -115,6 +116,7 @@ private:
     void showFont(const ThemeStyle &style, bool isNormalText);
     // Shows the rows this part can have.
     void showRows();
+    int heightOfMissingRows() const;
     void showNotes(bool isSameForAll);
     // To the right of each color that the part doesn't have itself: the layer that it comes from.
     void showSource();

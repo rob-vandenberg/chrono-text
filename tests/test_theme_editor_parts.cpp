@@ -31,9 +31,10 @@
 #include <QScrollBar>
 
 // --- Version ------------------------------------------------------------
-// test_theme_editor_parts.cpp 1.2.162
+// test_theme_editor_parts.cpp 1.2.164
 
 // --- Version history ----------------------------------------------------
+// v1.2.164: The page of all languages needs no scroll bar either
 // v1.2.162: No page of a language needs a scroll bar at the first size
 // v1.2.161: The first size is 840 x 790
 // v1.2.160: Files with clear names and places
@@ -658,7 +659,7 @@ void TestThemeEditorParts::nothingNeedsAScrollBarAtTheFirstSize()
 {
     window()->resize(840, 790);
     QStringList problems;
-    QStringList languages;  // the page of all languages has more than fits: the tick boxes for all styles
+    QStringList languages{QString()};  // the empty one is the page of all languages
     for (const LexerTheme &lexer : m_window->textStyler()->theme().lexers) {
         if (QFile::exists(":/data/samples/" + lexer.name + ".txt"))
             languages += lexer.name;

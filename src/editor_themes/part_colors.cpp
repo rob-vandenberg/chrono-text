@@ -16,15 +16,19 @@
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 #include "editor_themes/part_colors.h"
+#include "editor_themes/layered_theme.h"
 #include "editor_themes/own_parts.h"
 #include "editor_themes/text_theme.h"
 
 #include <QStringList>
 
+#include <map>
+
 // --- Version ------------------------------------------------------------
-// part_colors.cpp 1.2.160
+// part_colors.cpp 1.2.164
 
 // --- Version history ----------------------------------------------------
+// v1.2.164: No color of the text stands in the code: it comes from the root editor themes
 // v1.2.160: Files with clear names and places
 // v1.2.155: A color that no layer of the theme has is off
 // v1.0.142: A margin without a background of its own has that of the margin in the program's own theme
@@ -103,6 +107,14 @@ std::optional<QColor> backgroundWithout(const TextTheme &theme, const QString &n
 bool isDark(const QColor &background, const QColor &text)
 {
     return background.lightnessF() < text.lightnessF();
+}
+
+QColor ofRoot(const TextTheme &theme, const QString &name, Kind kind)
+{
+    const std::map<QString, PartValues> &root = layered_theme::root(isDark(theme.normalBackground(), theme.normalText())).general;
+    const auto part = root.find(name);
+    const std::optional<QColor> color = part == root.end() ? std::nullopt : kind == Text ? part->second.text : part->second.background;
+    return color.value_or(kind == Text ? theme.normalText() : theme.normalBackground());
 }
 
 QColor marginBackground(const QString &margin, const QColor &textBackground, const QColor &textColor, Kind kind)

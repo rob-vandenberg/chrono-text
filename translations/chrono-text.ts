@@ -4298,7 +4298,7 @@ Open it?</source>
     </message>
     <message>
         <location line="+1"/>
-        <location filename="../src/settings_pages/toolbar_and_menus_page.cpp" line="+100"/>
+        <location filename="../src/settings_pages/toolbar_and_menus_page.cpp" line="+101"/>
         <source>Default</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4334,7 +4334,7 @@ Open it?</source>
     </message>
     <message>
         <location line="+1"/>
-        <location filename="../src/theme_editor/theme_page.cpp" line="+178"/>
+        <location filename="../src/theme_editor/theme_page.cpp" line="+181"/>
         <source>Font family:</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4352,7 +4352,7 @@ Open it?</source>
     </message>
     <message>
         <location line="+2"/>
-        <location filename="../src/theme_editor/theme_page.cpp" line="-35"/>
+        <location filename="../src/theme_editor/theme_page.cpp" line="-36"/>
         <source>Line spacing:</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5982,7 +5982,7 @@ Open it?</source>
     <message>
         <location line="+3"/>
         <location filename="../src/settings_pages/theme_choice_page.cpp" line="-36"/>
-        <location filename="../src/theme_editor/theme_page.cpp" line="+35"/>
+        <location filename="../src/theme_editor/theme_page.cpp" line="+36"/>
         <source>points</source>
         <translation type="unfinished"></translation>
     </message>
@@ -6032,12 +6032,12 @@ Open it?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-104"/>
+        <location line="-105"/>
         <source>Click on what you want to change</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+16"/>
+        <location line="+17"/>
         <source>For all languages</source>
         <translation type="unfinished"></translation>
     </message>
@@ -9607,7 +9607,7 @@ Open it?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+50"/>
+        <location line="+70"/>
         <source>This theme file is damaged: %1</source>
         <translation type="unfinished"></translation>
     </message>
@@ -11600,7 +11600,7 @@ Open it?</source>
 <context>
     <name>Themes</name>
     <message>
-        <location filename="../src/editor_themes/text_theme.cpp" line="+297"/>
+        <location filename="../src/editor_themes/text_theme.cpp" line="+313"/>
         <source>Chrono Light</source>
         <translation type="unfinished"></translation>
     </message>
@@ -14582,7 +14582,7 @@ The settings of now would replace those in the folder.</source>
 <context>
     <name>chrono_text::ThemeSample</name>
     <message>
-        <location filename="../src/theme_editor/theme_sample.cpp" line="+626"/>
+        <location filename="../src/theme_editor/theme_sample.cpp" line="+642"/>
         <source>This belongs to %1</source>
         <translation type="unfinished"></translation>
     </message>

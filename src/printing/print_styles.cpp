@@ -27,9 +27,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// print_styles.cpp 0.2.91
+// print_styles.cpp 1.2.164
 
 // --- Version history ----------------------------------------------------
+// v1.2.164: A comment says why its two colors stand in the code
 // v0.2.91: Initial release
 
 namespace chrono_text {
@@ -74,7 +75,7 @@ PrintStyles::PrintStyles(ScintillaEditBase *area, PrintSettings::Colors colors, 
             return color;
         case Colors::Inverted:
             return inverted(color);
-        case Colors::BlackOnWhite:
+        case Colors::BlackOnWhite:  // the ink and the paper themselves, no color of the interface
             return QColor(Qt::black);
         case Colors::NoBackground:
             break;
