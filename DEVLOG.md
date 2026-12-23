@@ -766,3 +766,8 @@ The 23 shipped editor themes beside Chrono Dark and Chrono Light are written fro
 out comes from the root editor theme, the dark or the light one, so letters can always be read on their background. The page "All languages" of the Theme Editor has no scroll bar at 840 x 790 either: its sample is as
 high as the room beside the rest, measured with the rows of Normal text, the part with the most of them, so that it keeps its height whichever part is chosen. Six samples that were shortened in 1.2.162 had lost the
 sign of a second block to fold or an indent guide, and have it again. The Chrono C++ library is 7.0.87.
+
+## 1.2.165 (23 December 2026)
+
+The sample of "All languages" in the Theme Editor keeps its height too while something has one value for all styles: the sentence that then stands at Normal text is counted. The page is measured only after the
+layouts inside it are up to date, so the sample doesn't jump for a moment when another part is chosen.

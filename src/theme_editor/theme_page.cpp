@@ -49,9 +49,10 @@
 #include <tuple>
 
 // --- Version ------------------------------------------------------------
-// theme_page.cpp 1.2.164
+// theme_page.cpp 1.2.165
 
 // --- Version history ----------------------------------------------------
+// v1.2.165: The sample of all languages keeps its height with one value for all styles too
 // v1.2.164: The page of all languages needs no scroll bar; no color stands in the code
 // v1.2.162: Where a color comes from stands to the right of it
 // v1.2.160: Files with clear names and places
@@ -559,6 +560,9 @@ int ThemePage::heightOfMissingRows() const
         if (!each->parentWidget()->isHidden())
             add(each, -1);
     }
+    // The sentence that stands at Normal text while something has one value for all styles.
+    if (m_note->isHidden() && !m_edited.isDamaged() && m_edited.allStyles() != AllStyles())
+        height += m_note->heightForWidth(m_sample->width()) + m_note->parentWidget()->layout()->spacing();
     return height;
 }
 

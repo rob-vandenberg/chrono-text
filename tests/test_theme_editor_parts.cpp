@@ -31,9 +31,10 @@
 #include <QScrollBar>
 
 // --- Version ------------------------------------------------------------
-// test_theme_editor_parts.cpp 1.2.164
+// test_theme_editor_parts.cpp 1.2.165
 
 // --- Version history ----------------------------------------------------
+// v1.2.165: The sample of all languages keeps its height with one value for all styles too
 // v1.2.164: The page of all languages needs no scroll bar either
 // v1.2.162: No page of a language needs a scroll bar at the first size
 // v1.2.161: The first size is 840 x 790
@@ -85,6 +86,7 @@ private slots:
     void theDropdownOfTheParts();
     void aChoiceScrollsTheSample();
     void nothingNeedsAScrollBarAtTheFirstSize();
+    void theSampleOfAllLanguagesKeepsItsHeight();
     void whatComesLaterIsGrey();
     void leavingTheProgramAsks();
     void theFactoryReset();
@@ -680,6 +682,33 @@ void TestThemeEditorParts::nothingNeedsAScrollBarAtTheFirstSize()
         }
     }
     QVERIFY2(problems.isEmpty(), qPrintable(QString::number(problems.size()) + "\n" + problems.mid(0, 40).join('\n')));
+}
+
+void TestThemeEditorParts::theSampleOfAllLanguagesKeepsItsHeight()
+{
+    window()->resize(840, 790);
+    window()->showLanguage({});
+    QComboBox *parts = page()->partList();
+    const auto heights = [this, parts] {
+        std::set<int> all;
+        for (const char *name : {"Normal text", "Comments", "Bookmark sign", "Selected text", "Links", "Normal text"}) {
+            const int item = parts->findText(name, Qt::MatchExactly);
+            if (item < 0)
+                return std::set<int>{-1};
+            parts->setCurrentIndex(item);
+            emit parts->activated(item);
+            QCoreApplication::processEvents();
+            all.insert(page()->findChild<ThemeSample *>()->height());
+        }
+        return all;
+    };
+    QCOMPARE(heights().size(), std::size_t(1));
+    QVERIFY(!heights().contains(-1));
+    // With one value for all styles a sentence stands at Normal text.
+    page()->allStylesBoxes().front()->click();
+    QCoreApplication::processEvents();
+    QCOMPARE(heights().size(), std::size_t(1));
+    page()->allStylesBoxes().front()->click();
 }
 
 void TestThemeEditorParts::whatComesLaterIsGrey()

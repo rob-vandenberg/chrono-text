@@ -50,9 +50,10 @@
 #include <limits>
 
 // --- Version ------------------------------------------------------------
-// theme_sample.cpp 1.2.164
+// theme_sample.cpp 1.2.165
 
 // --- Version history ----------------------------------------------------
+// v1.2.165: The sample of all languages keeps its height with one value for all styles too
 // v1.2.164: The sample of all languages is as high as the page has room for
 // v1.2.161: No color of the interface in the code: from src/ui-themes and the base colours
 // v1.2.160: Files with clear names and places
@@ -350,6 +351,12 @@ void ThemeSample::measurePage()
     if (around == nullptr)
         return;
     const QWidget *all = around->widget();
+    // Rows that were just shown or hidden count only once the layouts around them know it, from the innermost to the page.
+    const QList<QWidget *> inside = all->findChildren<QWidget *>();
+    std::for_each(inside.rbegin(), inside.rend(), [](const QWidget *each) {
+        if (each->layout() != nullptr)
+            each->layout()->activate();
+    });
     const int needed = std::max(all->minimumSizeHint().height(), all->heightForWidth(around->viewport()->width()));
     m_besides = std::max(0, needed - minimumHeight()) + (m_more ? m_more() : 0);
 }
