@@ -23,9 +23,10 @@
 #include <optional>
 
 // --- Version ------------------------------------------------------------
-// part_colors.h 1.0.142
+// part_colors.h 1.2.155
 
 // --- Version history ----------------------------------------------------
+// v1.2.155: A color that no layer of the theme has is off
 // v1.0.142: A margin without a background of its own has that of the margin in the program's own theme
 // v0.2.101: Initial release
 
@@ -35,12 +36,12 @@ struct TextTheme;
 struct ThemeStyle;
 
 // What a color of the theme is when its tick box is off: what is behind a background, the color that letters have without their own, and the
-// standard color of what must be seen. A color that a theme file doesn't name at all isn't switched off.
+// standard color of what must be seen.
 namespace part_colors {
 
 enum Kind { Text = 1, Background = 2 };  // the bits of a style's counted colours
 
-// The theme names the color, and it doesn't count.
+// No layer of the theme has the color.
 bool isOff(const ThemeStyle &style, Kind kind);
 bool isOff(const TextTheme &theme, const QString &name, Kind kind);
 

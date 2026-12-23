@@ -20,7 +20,7 @@ all decided by the owner:
    reference program's own settings dialogs are not copied; only which settings exist and what they do.
 2. Two kinds of colours:
    1. The editing area (text, syntax colours, margins, caret, selection and the like) takes its colours from the
-      chosen theme file, in the reference program's theme format, and looks exactly as in the reference program.
+      chosen theme: a file of the program's own (item 17). Themes in the reference program's format can be imported and exported.
    2. Everything else (the window, menus, panels, the Settings window) follows the Chrono palette, with Light, Dark
       and Follow the system.
    3. Colouring the whole interface from a theme file is not required.
@@ -271,16 +271,21 @@ to 4), and the owner's decisions.
     TeX); then a file name such as `Makefile`, `CMakeLists.txt`, `SConstruct`, `Rakefile` or `PKGBUILD`; then the
     first line (`#!` with `sh`, `python`, `perl`, `php`, `ruby` or `node`; `<?xml`, `<?php`, `<html`,
     `<!DOCTYPE html`, other `<?`). A new file is Normal Text.
-17. Themes (description 03; decisions 24 and 25). The program ships 25 theme files: the reference program's 23, with
-    only the comments that name it taken out (everything else byte for byte), two of them renamed `classic-light.xml`
-    and `classic-dark.xml`, and Chrono Light (`chrono-light.xml`) and Chrono Dark (`chrono-dark.xml`, with Chrono
-    Light's fonts) (the owner, 17 December 2026). It reads their format: per language
-    the styles (number, colours with `colorStyle`, font, font style, size, keyword list and the user's extra words)
-    and the user's extra extensions, and the global styles. The user's own copy of any theme, and own themes, are in
-    `~/.config/chrono-text/themes/` and win over the shipped files of the same name; a file that cannot be read falls
-    back to the shipped one. The light-mode theme is `chrono-light.xml`, the dark-mode theme `chrono-dark.xml`. A
-    saved choice of the old defaults, `stylers.xml` or `DarkModeDefault.xml`, is read as Chrono Light or Chrono Dark;
-    in an imported settings file the user's copies of those two are Classic Light and Classic Dark.
+17. Themes (description 03; decisions 24, 25, 513 to 523). The program ships 25 themes, 6 light and 19 dark, among them Chrono
+    Light (`chrono-light.json`) and Chrono Dark (`chrono-dark.json`), the first themes in light and in dark mode. A theme is a JSON
+    file that says whether it is light or dark, and which program and version saved it.
+    1. A theme has layers and holds only the colors that it gives itself. A color of a part of a language comes from the first that has it: the language in the theme; the
+       theme's standard color of that kind of part (Comments, Keywords, Strings and so on, 19 kinds); the standard color of Chrono Text; and for a part of no kind, Chrono Text's
+       own color for it, if there is one, then normal text. Text and background go their own way. Chrono Text's standard colors are inside the program, one set for dark and one
+       for light themes, so a theme without any color can be used too. They also have the colors of a terminal, of changed lines and of search results.
+    2. The user's own themes and the changed copies of shipped themes are in `~/.config/chrono-text/themes/`. A changed copy has the name of the shipped theme and holds only
+       what the user changed. A file that cannot be read falls back to the shipped theme.
+    3. Themes of before 1.2.155 were XML files. At the first start each one in the user's folder is converted once; the XML files stay as they are. One with the name of a shipped
+       theme becomes a changed copy. A JSON theme with that name stays, and the XML one is skipped. A converted theme that is deleted later doesn't come back, also after Delete
+       All Settings. Files that can't be converted are named in one message at that start; one that couldn't be written is tried again at the next start.
+       A converted theme looks as it did; a part that the XML file doesn't name has its standard color, not that of normal text.
+    4. A saved name of an XML theme finds the JSON theme of that name, also in an imported settings file. The old defaults, `stylers.xml` or `DarkModeDefault.xml`, are read
+       as Chrono Light or Chrono Dark; in an imported settings file the user's copies of those two are Classic Light and Classic Dark.
 18. Colouring (description 03 sections 3, 4 and 6). Every tab is coloured by the theme when it is added and whenever
     its language changes: the Default Style (colours, font, size, font style), every style reset to it, then the
     language's Lexilla lexer with its keyword lists (02b section 5 and 03 section 4.2, each with the theme's extra
@@ -296,17 +301,17 @@ to 4), and the owner's decisions.
     A color that is switched off (the owner, decision 150) doesn't exist: a background is TRANSPARENT, so that what is behind it shows, and that is not "the
     background of normal text". A bracket on the line with the caret has the color of that line behind it, a sign or a mark of a changed line shows its margin, a margin
     the text area, and a mark shows the mark below it. A text has the color it has without that one: a bracket, a symbol and a link under the mouse that of the letters there.
-    The selection, the carets and the vertical edge must be seen, and get the standard color of the program for a light or a dark theme. The color stays in the theme file.
+    The selection, the carets and the vertical edge must be seen, and get the standard color of the program for a light or a dark theme.
+    First of all a color that is off in a theme is that of the layer above it (item 17); what this item says is for a color that no layer has.
     Nine parts are only in the themes of this program: the bookmark sign (edge and inside), the arrows at hidden lines, the line below folded lines,
     links, the Auto-Completion list and its chosen line, the parameter box and its current parameter, and text typed with an input method. The
     rule above isn't for them: without a color of its own the bookmark sign is blue, the arrows have the color of the fold signs, the line and the
     links that of normal text, the list those of every list in the program, the box those of a tooltip, and the input method blue. The Theme Editor shows the color in use, and
-    only a color that the user chooses comes into the theme file, which the reference program still opens.
+    only a color that the user chooses comes into the theme file.
     Markdown (md, markdown, mdown, mkd), Dart (dart), Zig (zig, zon) and F# (fs, fsi, fsx, fsscript) are languages as
-    all others. A theme without one of them gives it the look of the matching parts of the languages it has; the shipped
-    theme files stay as they are, and a language comes into the user's copy when the user changes one of its parts.
+    all others. The shipped themes have no colors of their own for them: they have the standard colors.
     HTML, PHP, ASP and JSP have the styles and keywords of html, the JavaScript inside it, php and asp together. In an
-    Escape Sequence or ErrorList text the sequences color the text after them. Objective-C uses the C++ lexer
+    Escape Sequence or ErrorList text the sequences color the text after them; in an Escape Sequence text a line without any is normal text. Objective-C uses the C++ lexer
     with lists 0 to 3. A font the system lacks (the default theme's Courier New, the dark theme's Consolas) becomes
     the font of Settings › Text area › Theme (Cascadia Mono at first; the owner, 17 December 2026), and Cascadia Code or Cascadia Mono with "PL" or "NF" behind its name the plain one that ships with the program; sizes are points, and Zoom scales on top. The lexer colours the text as it is drawn, so a very
     large file opens without a wait.
@@ -315,7 +320,7 @@ to 4), and the owner's decisions.
     without the focus), the extra selections, the caret, the extra carets, the fold margin and the white space
     symbols. The line-ending and non-printing marks get their colours with View › Show Symbol.
 20. Chrono's Light, Dark or Follow the system decides which of the two chosen themes colours the text: the one for
-    light mode (`chrono-light.xml` by default) or for dark mode (`chrono-dark.xml`). Switching recolours every tab at
+    light mode (`chrono-light.json` by default) or for dark mode (`chrono-dark.json`). Switching recolours every tab at
     once.
 21. EOL conversion (description 04). Edit › EOL Conversion's three items, Windows (CR LF), Unix (LF) and Macintosh
     (CR), without default shortcuts, convert every line ending in the current tab, mixed ones included, to the chosen
@@ -361,7 +366,7 @@ to 4), and the owner's decisions.
    desktop's own order. Every change takes effect at once. Apply is greyed while nothing differs from what was saved. Cancel, Esc and the close button
    ask "Save the changes you made in Settings?" (Discard, Save, Cancel) when something was not saved; Discard puts
    everything back. Restore Defaults asks first and changes only the active section. Enter never presses OK. The window scales with the UI
-   scaling; at 100% its content opens at 760 x 600 and is never smaller, and never lower than General needs without a scroll bar. Keyboard Shortcuts opens at 760 x 600 and is never smaller; the Theme Editor opens at 840 x 790 and is never smaller than 760 x 600. A size the person gave a window earlier is kept; only the smallest size applies to it. The buttons under the page always have the same room between them, at every scaling; the window is never narrower than they need.
+   scaling; at 100% its content opens at 760 x 600 and is never smaller, and never lower than General needs without a scroll bar. Keyboard Shortcuts opens at 760 x 600 and is never smaller; the Theme Editor opens at 840 x 830 and is never smaller than 760 x 600. A size the person gave a window earlier is kept; only the smallest size applies to it. The buttons under the page always have the same room between them, at every scaling; the window is never narrower than they need.
    No page of Preferences, Keyboard Shortcuts or the Theme Editor has a scroll bar at the bottom at the first size of its window, also with a wider font
    or in a language with longer words: the fields for a folder or an address take the room in their row and get narrower first, down to about 120 pixels at
    100%, and long words go on a second line. The one exception: in the Settings window at its first width of 760, with both a wider font and longer words, a page may scroll sideways (the owner, Q115).
@@ -389,9 +394,10 @@ to 4), and the owner's decisions.
       not stored. A setting that counts only while another is on stands indented under it, and is grey while that one is
       off.
    2. Theme. "Theme in light mode" and "Theme in dark mode" each choose one of the shipped themes or the
-      user's own, by the name of its file, without ".xml"; the program's four themes have their own names: "Chrono
-      Light" (`chrono-light.xml`, the default in light mode and first in the list), "Chrono Dark" (`chrono-dark.xml`,
-      the default in dark mode), "Classic Light" (`classic-light.xml`) and "Classic Dark" (`classic-dark.xml`). A theme whose file is gone or broken gives the default one. Whether selected
+      user's own, by the name of its file, without ".json". The list for light mode has only light themes, that for dark mode only dark ones; a theme of the other
+      kind that was chosen before stays in use, and in that list until another one is chosen. The program's four themes have their own names: "Chrono
+      Light" (`chrono-light.json`, the default in light mode and first in the list), "Chrono Dark" (`chrono-dark.json`,
+      the default in dark mode), "Classic Light" (`classic-light.json`) and "Classic Dark" (`classic-dark.json`). A theme whose file is gone or broken gives the default one. Whether selected
       text has a text color of its own is chosen in the Theme Editor; an imported settings file still brings that choice. Restore Defaults of this page leaves it alone.
       Below them a group sets the font of the text area: "Font family" (the fonts on this computer, read anew at every
       opening), with the tick box "Only monospaced" beside it, "Font size" (the same number field as Font size in the Theme Editor), "Line spacing"
@@ -452,13 +458,15 @@ to 4), and the owner's decisions.
          sample; a part that it can't show naturally stands in the dropdown only. A sample of a language with numbers has one of 4 or 5 digits, unless its numbers have another form. Every part that a sample shows, and that number, is in view at the first width of the window. HTML around a script, PHP or ASP can't be chosen there; its hint says "This belongs to HTML".
          Search results come with step 11 of the roadmap. The parts have plain names, never two the same in one language; the name in the theme file is the hint in the dropdown.
       3. Under it the part: text color and background color, font, size (1 to 99),
-         bold, italic and underline. Every color of every part has a tick box of its own, apart from all others, and a button that opens the color window, with the code of the color in Noto Sans Mono; only
-         Normal text has no boxes. On: the color chosen. Off: what is there without it (item 18, Colouring), and the color chosen stays in the file while the box is off; switched on again, the box starts from what it showed grey. The button
+         bold, italic and underline. Every color of every part, Normal text too, has a tick box of its own, apart from all others, and a button that opens the color window, with the code of the color in Noto Sans Mono.
+         On: the color chosen. Off: that of the layer above (item 17), or what is there without it (item 18, Colouring). Only the colors that are on are saved: a color that was switched off comes back when its
+         box is ticked again until the theme is saved, and not after that. The button
          shows the code and right of it a circle of 20 px with a thin edge, which follow the UI scaling, so in the whole program. While a color is off the button is grey and
          shows the color that the part really has now, at once when that changes; switched on, it starts with that one, so ticking alone changes nothing on screen (the owner, 18 December 2026). Where that isn't one color, as for the
-         letters of selected text, it is empty. What a part can never have is not shown: a part without a font has no font,
+         letters of selected text, it is empty. On the page of a language a small gray line below the two colors says where a color that is off comes from: "From Comments in All languages",
+         "From Normal text in All languages" or "From the standard colors of Chrono Text"; two lines when text and background come from different places. What a part can never have is not shown: a part without a font has no font,
          size, bold, italic and underline (the owner, 15 December 2026). Grey is what another setting or a damaged theme switches off. The box of the text color of
-         selected text (off) counts for every theme, and stays when another theme is used. Font family and Font size, labelled as in Settings, have a tick box in front of the field like the colors, at every part but Normal text. Unticked, the field is grey and shows the value of normal text, the value it gets when ticked; ticked, the part has a value of its own, which ticking starts from what was shown grey. The theme file keeps an unticked value as `fontName=""` / `fontSize=""`, which is "not set" in the reference format; any value read is ticked, also one equal to that of normal text (the owner, 18 December 2026). MS-DOS Style shows its own font, Lucida Console at 10 points, while unticked. A font that is missing stays in the list with "(not on this computer)"; the text then uses
+         selected text (off) counts for every theme, and stays when another theme is used. Font family and Font size, labelled as in Settings, have a tick box in front of the field like the colors, at every part but Normal text. Unticked, the field is grey and shows the value of normal text, the value it gets when ticked; ticked, the part has a value of its own, which ticking starts from what was shown grey. The theme file has no value for what is unticked; any value read is ticked, also one equal to that of normal text (the owner, 18 December 2026). MS-DOS Style shows its own font, Lucida Console at 10 points, while unticked. A font that is missing stays in the list with "(not on this computer)"; the text then uses
          the font of Settings › Text area › Theme, and the theme keeps the name, and its box stays ticked. The list of fonts is that of Settings, with the same tick box "Only monospaced" beside it. Font size, in Settings as here, is a plain number field of 4 to 72 points with "points" behind it, the limits of the
          size on the Printing page (the owner, 18 December 2026): up raises the size, and every change, typed or stepped, shows in the text at once. A size of a
          theme or of Settings outside 4 to 72 is used as the nearest limit, and the field shows that size; the theme file stays as it is. Every opening of the Theme Editor and of Settings looks which fonts are on the computer: one that was installed while the
@@ -467,8 +475,8 @@ to 4), and the owner's decisions.
          paper. It is the number of pixels added to every line at the normal zoom, divided above and below the letters with an odd pixel below, so every step changes the
          line; zooming the text scales them in proportion to the text, rounded to whole pixels (4 at 11 points are 8 at 22 points); the signs in the margins keep the size of the letters. The theme file keeps it as
          `lineSpacing` at the style of normal text; without it, or with a value outside 0 to 20, there is none. A `lineHeight` of before, in a theme or in the settings, is not read (the owner, 18 December 2026).
-      4. When the text or background color of Normal text changes, the styles of every language that had the same color when the theme was opened or last saved change
-         along, unless the user gave them another one since.
+      4. When the text or background color of Normal text changes, every part whose box is off and that has its color from there changes along. A part whose box is on
+         stays as it is, also when it had the same color.
       5. Above the frame with the look of the part stands a dropdown with every part, with its plain name: first those the sample shows, in the order of their first place in it, with the line numbers, the line with the caret, the selected text and the caret behind them, then a
          line, then the others in the order of the theme file; without others there is no line. The name in the theme file is the hint of an item. The dropdown and the sample follow
          each other: a click in the sample sets the dropdown, and a choice in the dropdown gives the part its frame and scrolls to its first place when that is out of view.
@@ -477,39 +485,43 @@ to 4), and the owner's decisions.
          fold margin where the language can fold, with the block at the caret lit, indent guides, a lit pair of brackets and a bracket without a partner. The fold signs have
          the style of Settings, or boxes when that is None. All languages also shows a folded block, the arrows at hidden lines, the signs for spaces, tabs, line ends and
          wrapped lines, the vertical edge, text selected at more places, every mark, the same word, a match while searching, links, matching tags, the Auto-Completion list,
-         the parameter box and text of an input method, in 16 lines, each with words that say what it shows. It shows everything, whatever is switched off in Settings,
+         the parameter box and text of an input method, each with words that say what it shows. Its first three lines show the 19 standard colors. It shows everything, whatever is switched off in Settings,
          in the colors as they are being edited. A click anywhere, also in a margin, only chooses that part: it never folds, sets a bookmark or opens a link.
          In the margin of the fold signs a click on a sign chooses the signs, and anywhere else that margin. The bar of the changed lines looks as narrow as in the text area, but for the mouse and
          its frame it is 2 px wider at both sides (8 px at 100%), except where a bookmark or a fold sign stands.
-         The margin of the fold signs has one color, "Background color". The theme file has two for it: the color chosen goes into both, and off gives the whole margin that background (decision 252). A theme with two
+         The margin of the fold signs has one color, "Background color". The theme file has two for it: the color chosen goes into both, and off gives the whole margin the color of the layer above (item 17). A theme with two
          different colors keeps its pattern until another color is chosen.
-         The sample of All languages is at most half as high as the page and has a scroll bar of its own, always visible, with half a line at its lower edge; a higher window
+         The sample of All languages is as high as its text, but at most half as high as the page, and has a scroll bar of its own, always visible, with half a line at its lower edge; a higher window
          makes it higher, the colors of the chosen part stay in view below it at the first size of the window, and the page scrolls only with a new turn of the wheel.
-      6. Under All languages: the global styles, and "One value for all styles", seven tick boxes (all off) in two columns below the fields, one setting for all themes. The values are those of the
+      6. Under All languages: Normal text, below it in the dropdown the 19 standard colors, each with a text and a background color that every language follows, then the global styles; and "One value for all styles", seven tick boxes (all off) in two columns below the fields, one setting for all themes. The values are those of the
          style "Global override". They replace those of normal text and of every style of a language, never those of the line numbers, the selection, the caret and the
          other global styles; a color that is off there gives every style the color of normal text. What they replace is grey on the pages, with a sentence that says why.
       7. Every change shows at once in the sample and in every open tab. While the window is open the tabs show the theme that is edited, also when another one is in
          use or is chosen; the page Theme then says so. When it closes they show the theme in use again.
       8. The buttons are those of the Settings window: OK, Apply and Cancel. Apply writes the whole theme, the window stays, and it is grey without changes. OK writes it and closes; without changes it only closes. Changes go to the user's own copy of the theme, a file in `themes` in the folder
-         of the settings; the shipped themes never change. In the copy only the changed values differ, also from what another program changed in it meanwhile. A crash
+         of the settings; the shipped themes never change. The copy holds only what the user changed; without any change left it goes. A crash
          or a full disk leaves the old file. When it can't be written, a message names it, nothing is saved, and the window stays with the changes, after OK too.
       9. Cancel, Esc and the X of the window undo everything since the last Apply and close. With unsaved changes they ask first: Save, Discard or Cancel. So do choosing
          another theme to edit and leaving the program. Delete All Settings asks it only for a theme of the user's own, because that one stays.
       10. Restore Defaults is for a shipped theme that the user changed, after a question that names it; it shows at once, and the copy goes at OK or Apply. Else it is grey.
       11. A damaged theme file of the user is never written over: the page says so with its name, everything is grey, and only Restore Defaults works, when it is a shipped theme. A part that
           the theme has no style for can be chosen; instead of its fields a sentence says so.
-      12. New asks for a name, and proposes the name of the theme with a number. The window says which theme the new one starts as a copy of. A name that is empty, is no file name, is too long, or is in use
-          already (whatever its case) gets a sentence that says why, and the window stays. The new theme is a copy of the theme as the window shows it, with the changes
+      12. New asks for a name, and proposes the name of the theme with a number. Below the name is the choice between "New theme", chosen at first, and "A copy of" the theme in the window; below that
+          "For:" with "Dark mode" and "Light mode", at first the mode of the theme in the window. A copy keeps the mode of its original, so "For:" is grey then; back at "New theme" the user's own choice of the mode comes back. A name that is empty, is no file name, is too long, or is in use
+          already (whatever its case) gets a sentence that says why, and the window stays. A "New theme" has every box off, in All languages and in every language, so it looks as Chrono Text's own standard colors; its file holds nothing but its mode and what
+          the format needs. Changes that are not saved are asked about first, as before another theme from the list, and Cancel makes no theme. A copy has the theme as the window shows it, with the changes
           that are not saved yet; the old one stays as it was saved. The new
           theme is the one that is edited then, and is not put in use: under the row with the list stands "To use this theme, choose it in Preferences > Text area > Theme."
       13. Rename and Delete are for a theme of the user's own, damaged or not; for a shipped theme they are grey, with a hint that says why. Rename follows the rules for
           names of New. A renamed theme stays in use when it was, and keeps its unsaved changes. Delete asks first, with the name of the theme. A mode that used it has
           its default theme again, which the question says. The theme in use is edited then.
-      14. "Import..." takes one or more theme files. The name of the file is the name of the theme. Is it in use, then the window asks: Replace, Other Name... or
-          Cancel; for a shipped theme it says that Restore Defaults and Delete All Settings bring that one back. One imported theme is the one that is edited then,
+      14. "Import..." takes one or more theme files, of Chrono Text (.json) or in the reference program's format (.xml), which are converted (item 17). The name of the file is the name of the theme. Is it in use, then the window asks: Replace, Other Name... or
+          Cancel; for a shipped theme it says that Restore Defaults and Delete All Settings bring that one back, and Replace makes a changed copy. One imported theme is the one that is edited then,
           after the question about unsaved changes, with the same sentence under the row; after several the edited theme stays. A file that can't be read, is larger than 10 MB or is no theme is not
           imported, and a message names it. A theme holds only colors, fonts and words: it can make nothing run or open.
-      15. "Export..." writes the theme as the window shows it, with the changes that are not saved yet, to a file. A damaged theme can't be exported or saved as new.
+      15. "Export..." writes the theme as the window shows it, with the changes that are not saved yet, to a file, as one of two kinds: "Chrono Text theme (*.json)", the first, or "Theme for
+          other programs (*.xml)", in which every part of every language has its colors, whatever layer they come from. Markdown, Dart, Zig and F# are in it only when the theme has something of its own for them, such as a color or bold.
+          An exported JSON theme is always whole, also a changed copy, so it looks the same on another computer. A damaged theme can't be exported or saved as new.
       16. A theme that comes or goes is at once in the lists of the page Theme and of this window.
       17. Grey in the list: global styles of later steps (the messages of Find, the current tab and the other tabs). "Search result" comes with Find in Files.
 8. Settings › Keyboard Shortcuts... (right below Preferences..., no default key) opens a window of its own, "Keyboard Shortcuts", made as the Settings window (decision 137):
@@ -683,7 +695,7 @@ to 4), and the owner's decisions.
 
 ### Import and Export (the File menu, Preferences and Keyboard Shortcuts; description 23)
 
-1. The files. Settings: "Chrono Text settings 2026-12-16.json". Keyboard shortcuts with the custom texts: "Chrono Text shortcuts 2026-12-16.json". Themes: one .xml for each, as Export in
+1. The files. Settings: "Chrono Text settings 2026-12-16.json". Keyboard shortcuts with the custom texts: "Chrono Text shortcuts 2026-12-16.json". Themes: one .json for each, as Export in
    the Theme Editor writes it. The JSON files have headings that sort in this order: "Application" (Name, Version), "Backup" (Created: the local time with its difference from UTC), and then
    "Settings", or "Custom texts", "Macros" and "Shortcuts".
    1. The settings file has every setting of Preferences: those of every section, own keywords and extensions, what the Find window and the Column Editor remember of their choices, the
@@ -707,7 +719,7 @@ to 4), and the owner's decisions.
    Cancel as the default. Each file is written completely or not at all; one that can't be is named with the reason, and the window stays. A theme file that is damaged is left out and named.
 5. Delete All Settings has "Export First...", which opens the same window as "Export Before Deleting" and comes back to the question. Nothing is deleted before its button is pressed.
 6. File › Import... takes one or more files and recognizes each by what is in it, never by its name. The window "Import" has a tick box for each part found with the name of its file, all ticked; a theme that replaces an
-   own one says so. Below them: what can't be imported, and why. Of two files with the same part only one can be ticked, at first the newest by Created. Import does the ticked parts at once and keeps them; Cancel changes
+   own one says so. A theme in the reference program's format is converted, as in the Theme Editor. Below them: what can't be imported, and why. Of two files with the same part only one can be ticked, at first the newest by Created. Import does the ticked parts at once and keeps them; Cancel changes
    nothing. Unsaved changes in Preferences, Keyboard Shortcuts or the Theme Editor are asked about first. When a part fails, the others still count and a message names it; a part is taken over completely or not at all.
    The file window of File › Import... and that of Keyboard Shortcuts have two tick boxes between the list of files and "File name:", for the shortcuts in the file only. In every file window the tick boxes stand there, also in those of Save As and Save Session. They are as at first every time the window opens.
    1. "Overwrite existing keys" (on). On: a command in the file gets the keys of the file, none when the file says so, and every other command that has one of them loses it, also as the first of two keys.

@@ -15,6 +15,7 @@
 // You should have received a copy of the GNU Affero General Public License
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 
+#include "documents/theme_json.h"
 #include "theme_editor_fixture.h"
 
 #include "documents/line_spacing.h"
@@ -34,9 +35,10 @@
 
 
 // --- Version ------------------------------------------------------------
-// test_text_font.cpp 1.0.149
+// test_text_font.cpp 1.2.155
 
 // --- Version history ----------------------------------------------------
+// v1.2.155: The themes are JSON files
 // v1.0.149: The Theme Editor greys the font of a part until it is ticked; its labels are those of Settings
 // v1.0.148: Line spacing: every step changes the line, the zoom scales it, Settings greys what the theme sets
 // v1.0.147: The font sizes are number fields: up raises the size, at once; a size outside 4 to 72 is the nearest
@@ -155,10 +157,9 @@ void TestTextFont::theLineSpacingIsAppliedSavedAndRead()
     // Typed as it is.
     page()->lineSpacingBox()->setValue(4);
     window()->applyButton()->click();
-    const QByteArray saved = read(folder() + "themes/chrono-light.xml");
-    const qsizetype start = saved.indexOf("name=\"Default Style\"");
-    QVERIFY(saved.mid(start, saved.indexOf("/>", start) - start).contains("lineSpacing=\"4\""));
-    QCOMPARE(text_themes::load("chrono-light.xml").lineSpacing(), 4);
+    const QByteArray saved = read(folder() + "themes/chrono-light.json");
+    QCOMPARE(theme_json::read(saved)->general.at("Default Style").lineSpacing, std::optional(4));
+    QCOMPARE(text_themes::load("chrono-light.json").lineSpacing(), 4);
     reopen();
     window()->showLanguage({});
     QCOMPARE(page()->lineSpacingBox()->value(), 4);
@@ -246,12 +247,12 @@ void TestTextFont::themesThatDecideKeepTheirOwnFont()
 void TestTextFont::aThemeWithoutAFontTakesThatOfSettings()
 {
     window()->closeWithoutAsking();
-    QByteArray theme = read(":/data/themes/chrono-light.xml");
-    theme.replace("fontName=\"Courier New\" fontStyle=\"0\" fontSize=\"10\"", "fontStyle=\"0\"");
-    write(folder() + "themes/Plain.xml", theme);
+    QByteArray theme = read(":/data/editor-themes/chrono-light.json");
+    theme.replace("\"font\": \"Courier New\", \"size\": 10, ", "");
+    write(folder() + "themes/Plain.json", theme);
     m_window->textStyler()->readThemesAgain();
     ColorsPage *page = settingsPage();
-    const int plain = page->lightList()->findData("Plain.xml");
+    const int plain = page->lightList()->findData("Plain.json");
     QVERIFY(plain >= 0);
     page->lightList()->setCurrentIndex(plain);
     emit page->lightList()->activated(plain);
@@ -295,7 +296,7 @@ void TestTextFont::withoutThemesEveryPartHasTheFontOfSettings()
     page->themesDecideBox()->setChecked(true);
     applySettings();
     QCOMPARE(size(STYLE_DEFAULT), 10);
-    QCOMPARE(read(folder() + "themes/chrono-light.xml"), QByteArray("none"));  // the theme file isn't changed
+    QCOMPARE(read(folder() + "themes/chrono-light.json"), QByteArray("none"));  // the theme file isn't changed
 }
 
 void TestTextFont::theThemeEditorGreysWhatSettingsDecides()
@@ -474,13 +475,13 @@ void TestTextFont::aSizeOutsideTheLimitsIsTheNearest()
     window()->closeWithoutAsking();
     const std::array<std::pair<const char *, int>, 2> sizes{std::pair{"2", PrintSettings::leastSize}, std::pair{"90", PrintSettings::mostSize}};
     for (const auto &[written, used] : sizes) {
-        QByteArray theme = read(":/data/themes/chrono-light.xml");
-        theme.replace("fontName=\"Courier New\" fontStyle=\"0\" fontSize=\"10\"", QByteArray("fontName=\"Courier New\" fontStyle=\"0\" fontSize=\"") + written + "\"");
-        write(folder() + "themes/Size" + written + ".xml", theme);
+        QByteArray theme = read(":/data/editor-themes/chrono-light.json");
+        theme.replace("\"font\": \"Courier New\", \"size\": 10, ", QByteArray("\"font\": \"Courier New\", \"size\": ") + written + ", ");
+        write(folder() + "themes/Size" + written + ".json", theme);
     }
     m_window->textStyler()->readThemesAgain();
     for (const auto &[written, used] : sizes) {
-        const QString name = QStringLiteral("Size%1.xml").arg(written);
+        const QString name = QStringLiteral("Size%1.json").arg(written);
         ColorsPage *settings = settingsPage();
         const int index = settings->lightList()->findData(name);
         QVERIFY(index >= 0);
@@ -488,10 +489,10 @@ void TestTextFont::aSizeOutsideTheLimitsIsTheNearest()
         emit settings->lightList()->activated(index);
         QCOMPARE(size(STYLE_DEFAULT), used);
         applySettings();
-        QVERIFY(read(folder() + "themes/" + name).contains(QByteArray("fontSize=\"") + written + "\""));
+        QVERIFY(read(folder() + "themes/" + name).contains(QByteArray("\"size\": ") + written));
     }
     for (const auto &[written, used] : sizes) {
-        edit(QStringLiteral("Size%1.xml").arg(written));
+        edit(QStringLiteral("Size%1.json").arg(written));
         window()->showLanguage({});
         QCOMPARE(page()->sizeBox()->value(), used);
     }
@@ -500,13 +501,13 @@ void TestTextFont::aSizeOutsideTheLimitsIsTheNearest()
 void TestTextFont::settingsGreysWhatTheThemeSets()
 {
     window()->closeWithoutAsking();
-    const QByteArray normal = "fontName=\"Courier New\" fontStyle=\"0\" fontSize=\"10\"";
-    QByteArray own = read(":/data/themes/chrono-light.xml");
-    own.replace(normal, "fontName=\"Source Code Pro\" fontStyle=\"0\" fontSize=\"12\" lineSpacing=\"3\"");
-    write(folder() + "themes/Own.xml", own);
-    QByteArray plain = read(":/data/themes/chrono-light.xml");
-    plain.replace(normal, "fontStyle=\"0\"");
-    write(folder() + "themes/Plain.xml", plain);
+    const QByteArray normal = "\"font\": \"Courier New\", \"size\": 10, ";
+    QByteArray own = read(":/data/editor-themes/chrono-light.json");
+    own.replace(normal, "\"font\": \"Source Code Pro\", \"size\": 12, \"lineSpacing\": 3, ");
+    write(folder() + "themes/Own.json", own);
+    QByteArray plain = read(":/data/editor-themes/chrono-light.json");
+    plain.replace(normal, "");
+    write(folder() + "themes/Plain.json", plain);
     m_window->textStyler()->readThemesAgain();
     area()->send(SCI_SETZOOM, 0);
     ColorsPage *page = settingsPage();
@@ -529,7 +530,7 @@ void TestTextFont::settingsGreysWhatTheThemeSets()
     page->lineSpacingBox()->setValue(2);
     QCOMPARE(added(), 2);
     // A theme that sets all three: grey with its values, at once.
-    useTheme("Own.xml");
+    useTheme("Own.json");
     QVERIFY(isFree(false, false, false));
     QVERIFY(shows("Source Code Pro", 12, 3));
     QCOMPARE(font(STYLE_DEFAULT), QByteArray("Source Code Pro"));
@@ -544,7 +545,7 @@ void TestTextFont::settingsGreysWhatTheThemeSets()
     QVERIFY(isFree(false, false, false));
     QVERIFY(shows("Source Code Pro", 12, 3));
     // A theme that sets none of them: all free.
-    useTheme("Plain.xml");
+    useTheme("Plain.json");
     QVERIFY(isFree(true, true, true));
     QVERIFY(shows("Cascadia Mono", 10, 2));
     QCOMPARE(added(), 2);

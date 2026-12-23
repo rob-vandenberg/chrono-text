@@ -17,10 +17,9 @@
 
 #include "theme_editor/edited_theme.h"
 
-#include "documents/derived_styles.h"
-#include "documents/own_parts.h"
+#include "documents/standard_colors.h"
 #include "documents/text_styler.h"
-#include "documents/theme_folder.h"
+#include "documents/theme_files.h"
 #include "search_results/found_text.h"
 #include "search_results/result_look.h"
 #include "settings_pages/colors_page.h"
@@ -28,10 +27,14 @@
 #include <QFile>
 #include <QFileInfo>
 
+#include <algorithm>
+#include <utility>
+
 // --- Version ------------------------------------------------------------
-// edited_theme.cpp 0.2.101
+// edited_theme.cpp 1.2.155
 
 // --- Version history ----------------------------------------------------
+// v1.2.155: Changes what the theme itself gives; a color that was switched off comes back until the theme is saved
 // v0.2.101: Whether selected text has the color of the theme; a color that is off stays in the file
 // v0.2.99: Parts that a theme file doesn't have yet
 // v0.1.65: Languages whose styles are derived
@@ -43,60 +46,61 @@ namespace chrono_text {
 
 namespace {
 
-ThemeStyle *find(TextTheme &theme, const ThemePart &part)
+const ThemeStyle *find(const TextTheme &theme, const ThemePart &part)
 {
-    if (part.language.isEmpty()) {
-        for (ThemeStyle &style : theme.globals) {
-            if (style.name == part.name)
-                return &style;
-        }
+    if (part.language.isEmpty())
+        return theme.global(part.name);
+    const LexerTheme *lexer = theme.lexer(part.language);
+    if (lexer == nullptr)
         return nullptr;
-    }
-    for (LexerTheme &lexer : theme.lexers) {
-        if (lexer.name != part.language)
-            continue;
-        for (ThemeStyle &style : lexer.styles) {
-            if (style.id == part.style)
-                return &style;
-        }
-    }
-    return nullptr;
+    const auto found = std::find_if(lexer->styles.begin(), lexer->styles.end(), [&part](const ThemeStyle &style) { return style.id == part.style; });
+    return found == lexer->styles.end() ? nullptr : &*found;
 }
 
-// One of the two colors, as the theme has it, and whether it counts.
-struct Color {
-    std::optional<QColor> ThemeStyle::*written;
-    int bit;
-};
-
-// Gives a color of the default style to the styles that follow it.
-void takeAlong(TextTheme &theme, const TextTheme &start, const ThemeStyle &before, const ThemeStyle &after, const Color &color)
+template <typename Parts, typename Key>
+PartValues valuesIn(const Parts &parts, const Key &key)
 {
-    const ThemeStyle *first = start.global(before.name);
-    if (before.*color.written == after.*color.written || first == nullptr)
-        return;
-    for (std::size_t lexer = 0; lexer < theme.lexers.size(); ++lexer) {
-        for (std::size_t index = 0; index < theme.lexers[lexer].styles.size(); ++index) {
-            ThemeStyle &style = theme.lexers[lexer].styles[index];
-            // A theme keeps its styles and their order while it is edited.
-            const bool wasSame = start.lexers[lexer].styles[index].*color.written == first->*color.written;
-            if ((style.countedColours & color.bit) == 0 || !wasSame || style.*color.written != before.*color.written)
-                continue;
-            style.*color.written = after.*color.written;
-            style.countColours();
-        }
+    const auto found = parts.find(key);
+    return found == parts.end() ? PartValues() : found->second;
+}
+
+// What a theme gives itself to a part.
+PartValues ownIn(const LayeredTheme &theme, const ThemePart &part)
+{
+    if (!part.language.isEmpty()) {
+        const auto language = theme.languages.find(part.language);
+        return language == theme.languages.end() ? PartValues() : valuesIn(language->second.parts, part.style);
+    }
+    const StandardColor color = standard_colors::named(part.name);
+    return color == StandardColor::None ? valuesIn(theme.general, part.name) : valuesIn(theme.standard, color);
+}
+
+template <typename Parts, typename Key>
+void changeIn(Parts &parts, const Key &key, const std::function<void(PartValues &)> &one)
+{
+    PartValues &values = parts[key];
+    one(values);
+    if (values.isEmpty())
+        parts.erase(key);
+}
+
+void changeIn(LayeredTheme &theme, const ThemePart &part, const std::function<void(PartValues &)> &one)
+{
+    if (!part.language.isEmpty()) {
+        LanguageValues &language = theme.languages[part.language];
+        changeIn(language.parts, part.style, one);
+        if (language.isEmpty())
+            theme.languages.erase(part.language);
+    } else if (const StandardColor color = standard_colors::named(part.name); color != StandardColor::None) {
+        changeIn(theme.standard, color, one);
+    } else {
+        changeIn(theme.general, part.name, one);
     }
 }
 
-// A color that the theme never had, switched on and off again without a choice, leaves nothing behind.
-void dropUnchosen(const TextTheme &theme, const ThemeStyle *start, const ThemePart &part, ThemeStyle &style, const Color &color)
+std::optional<QColor> PartValues::*memberOf(part_colors::Kind kind)
 {
-    if ((style.countedColours & color.bit) != 0 || (start != nullptr && (start->*color.written).has_value()) || !(style.*color.written).has_value()
-        || style.*color.written != colorWithout(theme, part, static_cast<part_colors::Kind>(color.bit)))
-        return;
-    (style.*color.written).reset();
-    style.countedColours |= (start == nullptr ? ThemeStyle() : *start).countedColours & color.bit;
-    style.countColours();
+    return kind == part_colors::Text ? &PartValues::text : &PartValues::background;
 }
 
 } // namespace
@@ -154,40 +158,77 @@ bool EditedTheme::isDamaged()
     return m_changes.isDamaged(m_name);
 }
 
-const ThemeStyle *EditedTheme::style(const ThemePart &part)
+const LayeredTheme &EditedTheme::layers()
 {
-    return find(const_cast<TextTheme &>(theme()), part);
+    return m_changes.layers(m_name);
 }
 
-void EditedTheme::change(const ThemePart &part, const std::function<void(ThemeStyle &)> &one)
+PartValues EditedTheme::own(const ThemePart &part)
 {
-    TextTheme changedTheme = theme();
+    return ownIn(layers(), part);
+}
+
+bool EditedTheme::hasOwnColor(const ThemePart &part, part_colors::Kind kind)
+{
+    return (own(part).*memberOf(kind)).has_value();
+}
+
+std::optional<QColor> EditedTheme::colorAbove(const ThemePart &part, part_colors::Kind kind)
+{
+    std::optional<QColor> above;
+    if (!part.language.isEmpty())
+        above = layered_theme::above(layers(), part.language, part.style, memberOf(kind));
+    else
+        above = ownIn(layered_theme::root(layers().isDark), part).*memberOf(kind);
+    return above ? above : colorWithout(theme(), part, kind);
+}
+
+const ThemeStyle *EditedTheme::style(const ThemePart &part)
+{
+    return find(theme(), part);
+}
+
+void EditedTheme::change(const ThemePart &part, const std::function<void(PartValues &)> &one)
+{
     if (isDamaged())
         return;
-    const bool isOurs = part.language.isEmpty() && own_parts::find(part.name) != nullptr;
-    if (isOurs && changedTheme.global(part.name) == nullptr) {
-        changedTheme.globals.emplace_back();
-        changedTheme.globals.back().name = part.name;
-    }
-    ThemeStyle *style = find(changedTheme, part);
-    if (style == nullptr)
-        return;
-    const ThemeStyle before = *style;
-    one(*style);
-    style->countColours();
-    const ThemeStyle after = *style;
-    if (part == normalText()) {
-        takeAlong(changedTheme, m_changes.start(m_name), before, after, {&ThemeStyle::writtenForeground, 1});
-        takeAlong(changedTheme, m_changes.start(m_name), before, after, {&ThemeStyle::writtenBackground, 2});
-    }
-    const ThemeStyle *start = find(const_cast<TextTheme &>(m_changes.start(m_name)), part);
-    dropUnchosen(changedTheme, start, part, *style, {&ThemeStyle::writtenForeground, 1});
-    dropUnchosen(changedTheme, start, part, *style, {&ThemeStyle::writtenBackground, 2});
-    if (isOurs && !style->writtenForeground && !style->writtenBackground && start == nullptr)
-        std::erase_if(changedTheme.globals, [&part](const ThemeStyle &each) { return each.name == part.name; });
-    derived_styles::follow(changedTheme, m_changes.start(m_name), part.language);
+    LayeredTheme changedTheme = layers();
+    changeIn(changedTheme, part, one);
     m_changes.change(m_name, changedTheme);
     emit changed();
+}
+
+void EditedTheme::setColor(const ThemePart &part, part_colors::Kind kind, const QColor &color)
+{
+    change(part, [&](PartValues &values) { values.*memberOf(kind) = color; });
+}
+
+void EditedTheme::switchOn(const ThemePart &part, const std::vector<part_colors::Kind> &kinds, const QColor &start)
+{
+    std::vector<std::pair<part_colors::Kind, QColor>> colors;
+    for (const part_colors::Kind kind : kinds) {
+        const auto before = std::find_if(m_switchedOff.begin(), m_switchedOff.end(), [&](const auto &one) { return std::get<0>(one) == part && std::get<1>(one) == kind; });
+        colors.emplace_back(kind, before != m_switchedOff.end() ? std::get<2>(*before) : colorAbove(part, kind).value_or(start));
+        if (before != m_switchedOff.end())
+            m_switchedOff.erase(before);
+    }
+    change(part, [&colors](PartValues &values) {
+        for (const auto &[kind, color] : colors)
+            values.*memberOf(kind) = color;
+    });
+}
+
+void EditedTheme::switchOff(const ThemePart &part, const std::vector<part_colors::Kind> &kinds)
+{
+    const PartValues before = own(part);
+    for (const part_colors::Kind kind : kinds) {
+        if (const std::optional<QColor> &color = before.*memberOf(kind))
+            m_switchedOff.emplace_back(part, kind, *color);
+    }
+    change(part, [&kinds](PartValues &values) {
+        for (const part_colors::Kind kind : kinds)
+            (values.*memberOf(kind)).reset();
+    });
 }
 
 const AllStyles &EditedTheme::allStyles() const
@@ -236,8 +277,10 @@ QStringList EditedTheme::save()
 {
     // All or nothing: the values for all styles are not kept when the theme can't be written.
     const QStringList failed = m_changes.save();
-    if (failed.isEmpty())
+    if (failed.isEmpty()) {
         keepChoices();
+        m_switchedOff.clear();
+    }
     emit changed();
     return failed;
 }
@@ -245,6 +288,7 @@ QStringList EditedTheme::save()
 void EditedTheme::revert()
 {
     m_changes.revert();
+    m_switchedOff.clear();
     m_styler.setAllStyles(m_savedAll);
     if (m_selectionBefore)
         setSelectionColor(*m_selectionBefore);
@@ -260,20 +304,25 @@ bool EditedTheme::canBeRestored()
 void EditedTheme::restore()
 {
     m_changes.restore(m_name);
+    m_switchedOff.clear();
     emit changed();
-}
-
-std::optional<QByteArray> EditedTheme::text()
-{
-    return m_changes.text(m_name);
 }
 
 bool EditedTheme::saveAs(const QString &fileName)
 {
-    const std::optional<QByteArray> written = text();
-    if (!written || !theme_folder::write(text_themes::ownFile(fileName), *written))
+    if (isDamaged() || !theme_files::save(fileName, LayeredTheme(layers())))
         return false;
     keepChoices();
+    openAgain(fileName);
+    return true;
+}
+
+bool EditedTheme::makeNew(const QString &fileName, bool isDark)
+{
+    LayeredTheme theme;
+    theme.isDark = isDark;
+    if (!theme_files::save(fileName, theme))
+        return false;
     openAgain(fileName);
     return true;
 }

@@ -20,9 +20,10 @@
 #include <QtGlobal>
 
 // --- Version ------------------------------------------------------------
-// style_names_p_to_z.cpp 0.1.65
+// style_names_p_to_z.cpp 1.2.155
 
 // --- Version history ----------------------------------------------------
+// v1.2.155: Names for the parts that not every theme file had
 // v0.1.65: Markdown, Dart, Zig and F#
 // v0.1.64: Initial release
 
@@ -49,6 +50,7 @@ const Table &namesFromPToZ()
             {13, QT_TRANSLATE_NOOP("ThemeEditor", "Signs and operators")},
             {14, QT_TRANSLATE_NOOP("ThemeEditor", "Assembly code")},
             {15, QT_TRANSLATE_NOOP("ThemeEditor", "Text of several lines")},
+            {11, QT_TRANSLATE_NOOP("ThemeEditor", "Text without an end quote")},
         }},
         {"postscript", {
             {0, QT_TRANSLATE_NOOP("ThemeEditor", "Other text")},
@@ -252,6 +254,7 @@ const Table &namesFromPToZ()
             {11, QT_TRANSLATE_NOOP("ThemeEditor", "Special characters")},
             {1, QT_TRANSLATE_NOOP("ThemeEditor", "Comments after ;")},
             {12, QT_TRANSLATE_NOOP("ThemeEditor", "Comments between #| and |#")},
+            {8, QT_TRANSLATE_NOOP("ThemeEditor", "Text without an end quote")},
         }},
         {"smalltalk", {
             {0, QT_TRANSLATE_NOOP("ThemeEditor", "Other text")},
@@ -447,6 +450,7 @@ const Table &namesFromPToZ()
             {2, QT_TRANSLATE_NOOP("ThemeEditor", "Comments after //")},
             {3, QT_TRANSLATE_NOOP("ThemeEditor", "Comments after //!")},
             {19, QT_TRANSLATE_NOOP("ThemeEditor", "Your own keywords")},
+            {12, QT_TRANSLATE_NOOP("ThemeEditor", "Text without an end quote")},
         }},
         {"vhdl", {
             {0, QT_TRANSLATE_NOOP("ThemeEditor", "Other text")},

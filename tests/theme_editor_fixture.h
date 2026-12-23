@@ -55,6 +55,7 @@
 #include <QLineEdit>
 #include <QMessageBox>
 #include <QPushButton>
+#include <QRadioButton>
 #include <QScrollBar>
 #include <QListView>
 #include <QListWidget>
@@ -69,9 +70,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// theme_editor_fixture.h 1.0.133
+// theme_editor_fixture.h 1.2.155
 
 // --- Version history ----------------------------------------------------
+// v1.2.155: A color whose box is off is ticked before another one is chosen
 // v1.0.133: Uses the Chrono C++ library
 // v0.2.103: Initial release (before this version in test_theme_editor.cpp)
 
@@ -103,9 +105,10 @@ protected:
     // What the window that asks for files gives.
     void choosesFiles(const QStringList &imports, const QString &exported = {}) const;
     // Types a name in the window that asks for one and presses its button; gives the sentence there when it stays, and closes it.
-    QString name(const QString &typed, const std::function<void()> &action) const;
+    QString name(const QString &typed, const std::function<void()> &action, bool isCopy = false) const;
     // Chooses the theme to edit.
     void edit(const QString &theme) const;
+    // Ticks its box first when that is off.
     void choose(ColorChoice *choice, const QColor &color) const;
     // Presses a button of the message that comes, and gives its text.
     QString answer(const QString &button, const std::function<void()> &action) const;

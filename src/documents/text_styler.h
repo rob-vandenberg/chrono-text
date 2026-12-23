@@ -33,9 +33,10 @@
 class ScintillaEditBase;
 
 // --- Version ------------------------------------------------------------
-// text_styler.h 1.0.148
+// text_styler.h 1.2.155
 
 // --- Version history ----------------------------------------------------
+// v1.2.155: The themes for the dark or for the light mode
 // v1.0.148: installedFont and ownTheme
 // v0.2.121: One level of text area scaling for every tab
 // v0.2.116: A font that is missing becomes the one given, at last Cascadia Mono
@@ -100,6 +101,8 @@ public:
     void forgetChanges(const QString &themeName);
     // Every theme by the name of its file, as text_themes::names(), also one that is used in place of a file that isn't there yet.
     QStringList themeNames() const;
+    // Those for the dark or for the light mode, with the one in use there, whatever it is.
+    QStringList themeNames(bool isDark) const;
     // While a theme is edited every tab shows it, whichever theme is in use; nothing: the theme in use again.
     void showEdited(const std::optional<QString> &themeName);
     bool isEditing() const { return m_edited.has_value(); }

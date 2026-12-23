@@ -42,7 +42,7 @@ stop() {
 # Only what a build needs is copied in, never the whole folder: of Scintilla, Lexilla and Boost.Regex only their code and licence.
 rm -rf /work
 mkdir -p /work
-tar -C /src -cf - CMakeLists.txt LICENSE cmake src art data fonts packaging translations tests/data/themes \
+tar -C /src -cf - CMakeLists.txt LICENSE cmake src art data fonts packaging translations \
     third_party/scintilla/License.txt third_party/scintilla/include third_party/scintilla/src \
     third_party/scintilla/qt/ScintillaEditBase \
     third_party/lexilla/License.txt third_party/lexilla/include third_party/lexilla/src third_party/lexilla/lexlib \

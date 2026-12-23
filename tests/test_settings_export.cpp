@@ -16,6 +16,9 @@
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 
+#include "documents/layered_theme.h"
+#include "documents/theme_json.h"
+#include "documents/theme_files.h"
 #include "application_setup.h"
 #include "chrono/message_box/c_message_box.h"
 #include "documents/document_tabs.h"
@@ -46,9 +49,10 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// test_settings_export.cpp 1.0.139
+// test_settings_export.cpp 1.2.155
 
 // --- Version history ----------------------------------------------------
+// v1.2.155: The themes are JSON files; settings files of older versions can still hold XML ones
 // v1.0.139: Localization is called Regional Formats
 // v1.0.133: Uses the Chrono C++ library
 // v0.2.123: The new default themes, Chrono Light and Chrono Dark
@@ -181,9 +185,10 @@ void TestSettingsExport::write(const QString &path, const QByteArray &text)
 
 QByteArray TestSettingsExport::changedTheme(const char *color)
 {
-    QByteArray text = read(text_themes::shippedFile(text_themes::lightDefault));
-    const qsizetype at = text.indexOf("fgColor=\"") + 9;
-    return text.replace(at, 6, color);
+    using namespace chrono_text;
+    LayeredTheme theme = *theme_files::shipped(text_themes::lightDefault);
+    theme.languages["cpp"].parts[5].text = QColor(QLatin1Char('#') + QLatin1String(color));
+    return theme_json::write(theme);
 }
 
 void TestSettingsExport::answer(const QStringList &buttons, const std::function<void()> &action)
@@ -267,15 +272,15 @@ void TestSettingsExport::aRoundTripOfEverySection()
             each.value() = !each.value().toBool();
     }
     const std::vector<std::pair<QString, QJsonValue>> chosen = {
-        {"appearance/theme", "dark"}, {"appearance/scale", 120}, {"editor/dark-mode-colors", "My own.xml"},
-        {"editor/light-mode-colors", "Zenburn.xml"}, {"regional-formats/date-order", "YMD"}, {"regional-formats/date-separator", "-"}, {"regional-formats/date-follows-system", false}, {"search/mode", "extended"}, {"languages/hidden", QJsonArray{"ada", "asm"}},
+        {"appearance/theme", "dark"}, {"appearance/scale", 120}, {"editor/dark-mode-colors", "My own.json"},
+        {"editor/light-mode-colors", "Zenburn.json"}, {"regional-formats/date-order", "YMD"}, {"regional-formats/date-separator", "-"}, {"regional-formats/date-follows-system", false}, {"search/mode", "extended"}, {"languages/hidden", QJsonArray{"ada", "asm"}},
         {"languages/own-extensions", QJsonArray{"mine python"}}, {"languages/own-keywords/python-instre1", "chronos kairos"},
         {"files/recent-files", 3}, {"editor/caret-blink-rate", 900},
         {"search/opacity", 45}, {"ColumnEditor/numbers", true}, {"ColumnEditor/initial", "7"}, {"ColumnEditor/format", 2}};
     for (const auto &[key, value] : chosen)
         other[key] = value;
-    write(folder() + "themes/My own.xml", changedTheme("123456"));
-    write(folder() + "themes/chrono-light.xml", changedTheme("654321"));
+    write(folder() + "themes/My own.json", changedTheme("123456"));
+    write(folder() + "themes/chrono-light.json", changedTheme("654321"));
     import(other);  // nothing is skipped
     window()->applyButton()->click();
     QVERIFY(!window()->hasChanges());
@@ -324,46 +329,46 @@ void TestSettingsExport::anImportIsAChangeLikeAnyOther()
 
 void TestSettingsExport::importedThemesAreShownAndWrittenAtApply()
 {
-    write(folder() + "themes/Mine.xml", changedTheme("111111"));
-    write(folder() + "themes/Stays.xml", changedTheme("222222"));
-    write(folder() + "themes/chrono-light.xml", changedTheme("333333"));
+    write(folder() + "themes/Mine.json", changedTheme("111111"));
+    write(folder() + "themes/Stays.json", changedTheme("222222"));
+    write(folder() + "themes/chrono-light.json", changedTheme("333333"));
     QJsonObject other = exported();
-    other["themes/Mine.xml"] = QString::fromUtf8(changedTheme("444444"));
-    other["themes/New one.xml"] = QString::fromUtf8(changedTheme("555555"));
-    other["editor/light-mode-colors"] = "New one.xml";
+    other["themes/Mine.json"] = QString::fromUtf8(changedTheme("444444"));
+    other["themes/New one.json"] = QString::fromUtf8(changedTheme("555555"));
+    other["editor/light-mode-colors"] = "New one.json";
     importOld(other, {"OK"});
     QCOMPARE(m_messages, QStringList("Your own themes that OK or Apply replaces by those in the file: Mine."));
-    QCOMPARE(m_mainWindow->textStyler()->modeThemes().light, QString("New one.xml"));
-    QCOMPARE(read(folder() + "themes/Mine.xml"), changedTheme("111111"));
-    QVERIFY(!QFile::exists(folder() + "themes/New one.xml"));
+    QCOMPARE(m_mainWindow->textStyler()->modeThemes().light, QString("New one.json"));
+    QCOMPARE(read(folder() + "themes/Mine.json"), changedTheme("111111"));
+    QVERIFY(!QFile::exists(folder() + "themes/New one.json"));
     answer({"Discard"}, [this] { window()->cancelButton()->click(); });
     QCOMPARE(m_mainWindow->textStyler()->modeThemes().light, text_themes::lightDefault);
-    QVERIFY(!m_mainWindow->textStyler()->themeNames().contains("New one.xml"));
-    QCOMPARE(read(folder() + "themes/chrono-light.xml"), changedTheme("333333"));
+    QVERIFY(!m_mainWindow->textStyler()->themeNames().contains("New one.json"));
+    QCOMPARE(read(folder() + "themes/chrono-light.json"), changedTheme("333333"));
     openSettings();
     answer({"OK"}, [this] { window()->importButton()->click(); });
     window()->applyButton()->click();
-    QCOMPARE(read(folder() + "themes/Mine.xml"), changedTheme("444444"));
-    QCOMPARE(read(folder() + "themes/New one.xml"), changedTheme("555555"));
-    QCOMPARE(read(folder() + "themes/Stays.xml"), changedTheme("222222"));
-    QCOMPARE(read(folder() + "themes/chrono-light.xml"), changedTheme("333333"));  // an import adds themes, and takes none away
-    QCOMPARE(m_settings->value("editor/light-mode-colors").toString(), QString("New one.xml"));
+    QCOMPARE(read(folder() + "themes/Mine.json"), changedTheme("444444"));
+    QCOMPARE(read(folder() + "themes/New one.json"), changedTheme("555555"));
+    QCOMPARE(read(folder() + "themes/Stays.json"), changedTheme("222222"));
+    QCOMPARE(read(folder() + "themes/chrono-light.json"), changedTheme("333333"));  // an import adds themes, and takes none away
+    QCOMPARE(m_settings->value("editor/light-mode-colors").toString(), QString("New one.json"));
 }
 
 void TestSettingsExport::aThemeThatCantBeWrittenStaysAChange()
 {
     QJsonObject other = exported();
-    other["themes/New one.xml"] = QString::fromUtf8(changedTheme("555555"));
+    other["themes/New one.json"] = QString::fromUtf8(changedTheme("555555"));
     importOld(other);
     QVERIFY(QDir().rmdir(folder() + "themes"));
     write(folder() + "themes", "no folder");
     answer({"OK"}, [this] { window()->okButton()->click(); });
-    QVERIFY(m_messages.value(0).contains("themes/New one.xml"));
+    QVERIFY(m_messages.value(0).contains("themes/New one.json"));
     QVERIFY(window()->isVisible());
     QVERIFY(window()->hasChanges());
     QVERIFY(QFile::remove(folder() + "themes"));
     window()->okButton()->click();
-    QCOMPARE(read(folder() + "themes/New one.xml"), changedTheme("555555"));
+    QCOMPARE(read(folder() + "themes/New one.json"), changedTheme("555555"));
 }
 
 void TestSettingsExport::whatIsNotKnownOrNotAllowedIsSkipped()
@@ -373,14 +378,14 @@ void TestSettingsExport::whatIsNotKnownOrNotAllowedIsSkipped()
     other["from/a-newer-version"] = true;
     other["appearance/scale"] = "large";
     other["appearance/language"] = QJsonObject();  // no value at all
-    other["themes/..%2F..%2Foutside.xml"] = QString::fromUtf8(changedTheme("555555"));
-    other["themes/Broken.xml"] = "no theme";
+    other["themes/..%2F..%2Foutside.json"] = QString::fromUtf8(changedTheme("555555"));
+    other["themes/Broken.json"] = "no theme";
     importOld(other, {"OK"});
     QCOMPARE(m_messages, QStringList("Skipped settings: 5. This version of Chrono Text doesn't know them, or their value isn't allowed."));
     QCOMPARE(m_appearance->theme(), chrono_text::Theme::Dark);
     QCOMPARE(m_appearance->scale(), 100);
     window()->applyButton()->click();
-    QVERIFY(!QFile::exists(m_folder->filePath("outside.xml")));
+    QVERIFY(!QFile::exists(m_folder->filePath("outside.json")));
     QVERIFY(QDir(folder() + "themes").isEmpty());
     QVERIFY(!m_settings->contains("from/a-newer-version"));
 }
@@ -414,7 +419,7 @@ void TestSettingsExport::aFileThatCantBeWritten()
 void TestSettingsExport::aThemeThatIsNotThere()
 {
     QJsonObject other = exported();
-    other["editor/dark-mode-colors"] = "Gone away.xml";
+    other["editor/dark-mode-colors"] = "Gone away.json";
     import(other, {"OK"});
     QCOMPARE(m_messages, QStringList("The theme \"Gone away\" isn't there. The default theme is used instead."));
     QCOMPARE(m_mainWindow->textStyler()->modeThemes().dark, text_themes::darkDefault);

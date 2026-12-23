@@ -26,9 +26,10 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// text_theme.h 1.0.148
+// text_theme.h 1.2.155
 
 // --- Version history ----------------------------------------------------
+// v1.2.155: Themes are JSON files with layers; a theme says whether it is dark
 // v1.0.148: lineSpacing in place of lineHeight
 // v0.2.123: The new default themes, Chrono Light and Chrono Dark
 // v0.2.114: The height of the lines
@@ -87,6 +88,7 @@ struct LexerTheme {
 struct TextTheme {
     std::vector<LexerTheme> lexers;
     std::vector<ThemeStyle> globals;
+    bool isDark = false;  // for the dark mode
 
     // The styles of a language; null when the theme has none.
     const LexerTheme *lexer(const QString &name) const;
@@ -106,22 +108,24 @@ struct TextTheme {
 
 namespace text_themes {
 
-inline const QString lightDefault = QStringLiteral("chrono-light.xml");
-inline const QString darkDefault = QStringLiteral("chrono-dark.xml");
+inline const QString lightDefault = QStringLiteral("chrono-light.json");
+inline const QString darkDefault = QStringLiteral("chrono-dark.json");
 
-// The theme a saved setting names: the defaults of before 0.2.123 are the new defaults.
+// The theme a saved setting names: the defaults of before 0.2.123 are the new defaults, and a file of before 1.2.155 is now a JSON file.
 QString savedName(const QString &name);
-// The theme file a settings file names: the default themes of before 0.2.123 are now the classic ones.
+// The theme file a settings file names: the default themes of before 0.2.123 are now the classic ones, and a file of before 1.2.155 is a
+// JSON file.
 QString renamedFile(const QString &name);
 
-// Reads one theme file; empty when it cannot be read.
+// Reads one theme file, one of this program or one of the reference program; empty when it cannot be read.
 std::optional<TextTheme> read(const QString &file);
+// The text of a theme file of the reference program.
 std::optional<TextTheme> parse(const QByteArray &text);
 // The file of the user's own theme of this name, whether it exists or not, in the themes folder of the program's settings.
 QString ownFile(const QString &name);
 // The shipped file of this name, whether it exists or not.
 QString shippedFile(const QString &name);
-// The user's own files that have the name of a shipped theme: the changes to the themes.
+// The user's own files that have the name of a shipped theme, also those of before 1.2.155: the changes to the themes.
 QStringList changedShipped();
 // Where a theme of this name is found: the user's own file first, then the shipped one; empty when there is none.
 QString find(const QString &name);
@@ -130,7 +134,9 @@ TextTheme load(const QString &name, const QString &otherwise = lightDefault);
 // Every theme there is, shipped or the user's own, by the name of its file: the default theme first, then in the order
 // of the names.
 QStringList names();
-// A theme's name as it is shown: its file's without ".xml"; the four themes of the program have their own name.
+// Those for the dark or for the light mode, the default theme of that mode first.
+QStringList names(bool isDark);
+// A theme's name as it is shown: its file's without ".json"; the four themes of the program have their own name.
 QString shownName(const QString &name);
 
 } // namespace text_themes

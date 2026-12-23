@@ -20,7 +20,11 @@
 #include "documents/languages.h"
 #include "chrono/message_box/c_message_box.h"
 #include "documents/text_styler.h"
+#include "documents/theme_file.h"
+#include "documents/theme_files.h"
 #include "documents/theme_folder.h"
+#include "documents/theme_json.h"
+#include "documents/theme_parts.h"
 #include "chrono/look/scaled_sizes.h"
 #include "chrono_library.h"
 #include "chrono/sections_window/c_search_field.h"
@@ -32,6 +36,7 @@
 #include <QCloseEvent>
 #include <QComboBox>
 #include <QDir>
+#include <QFile>
 #include <QFileDialog>
 #include <QFileInfo>
 #include <QKeyEvent>
@@ -45,9 +50,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// c_theme_editor.cpp 1.0.133
+// c_theme_editor.cpp 1.2.155
 
 // --- Version history ----------------------------------------------------
+// v1.2.155: Themes are JSON files; exports a theme for this program or for others; it starts at 840 x 830; a new theme with every box off, or a copy
 // v1.0.133: Uses the Chrono C++ library
 // v0.3.132: It starts at 840 x 790 and goes no smaller than 760 x 600
 // v0.2.72: The list of search results
@@ -62,7 +68,7 @@ namespace chrono_text {
 
 namespace {
 
-constexpr QSize firstSize(840, 790);
+constexpr QSize firstSize(840, 830);
 constexpr QSize smallestSize(760, 600);
 constexpr int shownItems = 20;  // before the list needs a scroll bar
 constexpr int widestThemeList = 320;
@@ -73,7 +79,7 @@ const QString folderKey = QStringLiteral("theme-editor/last-used-folder");
 
 QString themeFiles()
 {
-    return CThemeEditor::tr("Themes (*.xml)") + QStringLiteral(";;") + CThemeEditor::tr("All files (*)");
+    return CThemeEditor::tr("Themes (*.json *.xml)") + QStringLiteral(";;") + CThemeEditor::tr("All files (*)");
 }
 
 ThemeFileDialogs standardDialogs()
@@ -83,12 +89,28 @@ ThemeFileDialogs standardDialogs()
         return QFileDialog::getOpenFileNames(parent, CThemeEditor::tr("Import Themes"), folder, themeFiles(), nullptr, QFileDialog::DontUseNativeDialog);
     };
     dialogs.chooseExport = [](QWidget *parent, const QString &proposed) {
-        QFileDialog dialog(parent, CThemeEditor::tr("Export Theme"), QString(), themeFiles());
+        const QString ours = CThemeEditor::tr("Chrono Text theme (*.json)");
+        const QString forOthers = CThemeEditor::tr("Theme for other programs (*.xml)");
+        QFileDialog dialog(parent, CThemeEditor::tr("Export Theme"), QString(), ours + QStringLiteral(";;") + forOthers);
         dialog.setOption(QFileDialog::DontUseNativeDialog);
         dialog.setAcceptMode(QFileDialog::AcceptSave);
-        dialog.setDefaultSuffix(QStringLiteral("xml"));
+        const auto suffixOf = [forOthers](const QString &filter) { return filter == forOthers ? QStringLiteral("xml") : QStringLiteral("json"); };
+        dialog.setDefaultSuffix(suffixOf(ours));
+        // The name in the field goes along with the kind.
+        QObject::connect(&dialog, &QFileDialog::filterSelected, &dialog, [&dialog, suffixOf](const QString &filter) {
+            dialog.setDefaultSuffix(suffixOf(filter));
+            const QString file = dialog.selectedFiles().value(0);
+            const QString other = filter == dialog.nameFilters().constFirst() ? QStringLiteral(".xml") : QStringLiteral(".json");
+            if (file.endsWith(other, Qt::CaseInsensitive))
+                dialog.selectFile(file.chopped(other.size()) + QLatin1Char('.') + suffixOf(filter));
+        });
         dialog.selectFile(proposed);
-        return dialog.exec() == QDialog::Accepted ? dialog.selectedFiles().value(0) : QString();
+        if (dialog.exec() != QDialog::Accepted)
+            return ThemeExport();
+        ThemeExport chosen(dialog.selectedFiles().value(0));
+        if (!chosen.isForOthers && !chosen.path.endsWith(QLatin1String(".json"), Qt::CaseInsensitive))
+            chosen.isForOthers = dialog.selectedNameFilter() == forOthers;
+        return chosen;
     };
     return dialogs;
 }
@@ -203,12 +225,12 @@ void CThemeEditor::addLanguages()
     };
     add(QString(), QString());
     std::vector<std::pair<QString, QString>> all;
-    const TextTheme every = text_themes::read(text_themes::shippedFile(text_themes::lightDefault)).value_or(TextTheme());
-    for (const LexerTheme &lexer : every.lexers) {
-        if (lexer.styles.empty())
+    for (const theme_parts::Language &language : theme_parts::languages()) {
+        // Some themes name languages that the program doesn't show here.
+        if (language.parts.empty() || !QFile::exists(QStringLiteral(":/data/samples/%1.txt").arg(language.name)))
             continue;
-        all.emplace_back(languages::shownName(lexer.name), lexer.name);
-        m_fileNames[lexer.name] = lexer.description;
+        all.emplace_back(languages::shownName(language.name), language.name);
+        m_fileNames[language.name] = language.description;
     }
     std::sort(all.begin(), all.end(), [](const auto &one, const auto &other) { return one.first.compare(other.first, Qt::CaseInsensitive) < 0; });
     for (const auto &[shown, name] : all)
@@ -294,13 +316,18 @@ void CThemeEditor::renameTheme()
 
 void CThemeEditor::makeNewTheme()
 {
-    ThemeNameDialog ask(tr("New Theme"), tr("Create"), theme_folder::freeName(text_themes::shownName(m_edited.name())), this, {},
-                        tr("Starts as a copy of %1.").arg(text_themes::shownName(m_edited.name())));
+    ThemeNameDialog ask(tr("New Theme"), tr("Create"), theme_folder::freeName(text_themes::shownName(m_edited.name())), this);
+    ask.askForStart(text_themes::shownName(m_edited.name()), m_edited.layers().isDark);
     if (ask.exec() != QDialog::Accepted)
         return;
     const QString file = theme_folder::fileOf(ask.name());
-    if (m_edited.saveAs(file))
+    // A copy takes the changes that are not saved along; else they are asked about, as before another theme from the list.
+    if (!ask.isCopy() && !settleChanges())
+        return;
+    if (ask.isCopy() ? m_edited.saveAs(file) : m_edited.makeNew(file, ask.isDark()))
         showNewTheme(file);
+    else if (!ask.isCopy())  // no change is left in the window
+        tell(tr("New Theme"), tr("The theme file can't be written.\n\n%1").arg(text_themes::ownFile(file)));
     else
         tell(tr("New Theme"), tr("The theme file can't be written. Your changes are still in the window.\n\n%1").arg(text_themes::ownFile(file)));
 }
@@ -389,7 +416,8 @@ void CThemeEditor::importThemes()
         // One file becomes the theme that is edited; of more, only one that replaces it touches its changes.
         if (name.isEmpty() || ((isOne || name == m_edited.name()) && !settleChanges()))
             continue;
-        if (!theme_folder::write(text_themes::ownFile(name), file.text)) {
+        const std::optional<LayeredTheme> theme = theme_files::from(file.text, name);
+        if (!theme || !theme_files::save(name, *theme)) {
             refused += QStringLiteral("%1: %2").arg(text_themes::ownFile(name), tr("can't be written"));
             continue;
         }
@@ -409,13 +437,13 @@ void CThemeEditor::importThemes()
 
 void CThemeEditor::exportTheme()
 {
-    const std::optional<QByteArray> text = m_edited.text();
-    const QString path = m_dialogs.chooseExport(this, lastFolder() + QLatin1Char('/') + theme_folder::fileOf(text_themes::shownName(m_edited.name())));
-    if (path.isEmpty())
+    const ThemeExport chosen = m_dialogs.chooseExport(this, lastFolder() + QLatin1Char('/') + theme_folder::fileOf(text_themes::shownName(m_edited.name())));
+    if (chosen.path.isEmpty())
         return;
-    m_settings.setValue(folderKey, QFileInfo(path).absolutePath());
-    if (!text || !theme_folder::write(path, *text))
-        tell(tr("Export Theme"), tr("The theme file can't be written.\n\n%1").arg(path));
+    m_settings.setValue(folderKey, QFileInfo(chosen.path).absolutePath());
+    const LayeredTheme &theme = m_edited.layers();
+    if (!theme_folder::write(chosen.path, chosen.isForOthers ? theme_file::text(theme) : theme_json::write(theme)))
+        tell(tr("Export Theme"), tr("The theme file can't be written.\n\n%1").arg(chosen.path));
 }
 
 bool CThemeEditor::settleChanges()
@@ -535,7 +563,7 @@ void CThemeEditor::showButtons()
         button->setAccessibleName(name);
         button->setToolTip(text);
     };
-    hint(m_new, tr("New theme"), m_edited.isDamaged() ? tr("A damaged theme can't be copied") : tr("New theme, a copy of this one"));
+    hint(m_new, tr("New theme"), m_edited.isDamaged() ? tr("A damaged theme can't be copied") : tr("New theme"));
     hint(m_rename, tr("Rename the theme"), isShipped ? tr("This theme came with Chrono Text and can't be renamed") : tr("Rename the theme"));
     hint(m_delete, tr("Delete the theme"), isShipped ? tr("This theme came with Chrono Text and can't be deleted") : tr("Delete the theme"));
     m_export->setEnabled(!m_edited.isDamaged());

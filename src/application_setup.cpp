@@ -18,9 +18,10 @@
 #include <QTranslator>
 
 // --- Version ------------------------------------------------------------
-// application_setup.cpp 1.0.133
+// application_setup.cpp 1.2.155
 
 // --- Version history ----------------------------------------------------
+// v1.2.155: The message about older themes
 // v1.0.133: The library's look in one call
 // v0.3.128: movedTabAsked: -movedTab=<list>
 // v0.3.127: positionAsked: -position=X,Y
@@ -83,6 +84,13 @@ QString settingsProblemText(const chrono_text::settings_folder::Problem &problem
         return QCoreApplication::translate("Application", "The settings could not be moved to \"%1\", so they stay where they were.").arg(problem.folder);
     }
     return {};
+}
+
+QString olderThemesText(const QStringList &files)
+{
+    if (files.isEmpty())
+        return {};
+    return QCoreApplication::translate("Application", "Chrono Text has a new kind of theme files. These themes of yours could not be converted to it:\n\n%1").arg(files.join(QLatin1Char('\n')));
 }
 
 std::optional<chrono_text::Theme> themeAsked(const QStringList &arguments)

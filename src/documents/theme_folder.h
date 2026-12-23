@@ -25,9 +25,10 @@
 #include <optional>
 
 // --- Version ------------------------------------------------------------
-// theme_folder.h 0.1.66
+// theme_folder.h 1.2.155
 
 // --- Version history ----------------------------------------------------
+// v1.2.155: A theme is a JSON file; also reads the files of other programs
 // v0.1.66: The theme in a text
 // v0.1.62: A theme that gets another name
 // v0.1.61: Initial release
@@ -55,8 +56,10 @@ struct ThemeFile {
     QByteArray text;
 };
 
-// The theme in the text of a file from elsewhere; nothing when it is too large or no theme.
-std::optional<TextTheme> themeIn(const QByteArray &text);
+// Whether the text of a file from elsewhere is a theme, of this program or of another one; not when it is too large.
+bool isTheme(const QByteArray &text);
+// The theme in a file of another program, or of this one before version 1.2.155.
+std::optional<TextTheme> olderThemeIn(const QByteArray &text);
 // The text of a file from elsewhere, when it is a theme.
 ThemeFile read(const QString &path);
 // Writes beside the old file, which the new one replaces when it is whole. Makes the folder when it isn't there.

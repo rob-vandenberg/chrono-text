@@ -21,6 +21,7 @@
 #include "search_results/result_look.h"
 #include "documents/lexer_setup.h"
 #include "documents/languages.h"
+#include "documents/standard_colors.h"
 #include "documents/text_look.h"
 #include "documents/text_styler.h"
 #include "view/fold_margin.h"
@@ -48,9 +49,10 @@
 #include <limits>
 
 // --- Version ------------------------------------------------------------
-// theme_sample.cpp 1.1.153
+// theme_sample.cpp 1.2.155
 
 // --- Version history ----------------------------------------------------
+// v1.2.155: The standard colors stand below normal text in the list of parts; the box of the parameters fits below the sample of all languages
 // v1.1.153: The frame of the focus in the focus colour
 // v0.2.100: The margins, indent guides and brackets of the text area in every sample, and everything else in that of All languages
 // v0.2.80: Without the signs to fold
@@ -327,8 +329,9 @@ int ThemeSample::heightOfAll() const
 {
     constexpr int fewest = 6;  // lines
     const int line = sample_place::lineHeight(m_area);
-    const int last = sample_place::lines(m_area) - 1;
-    const auto all = static_cast<int>(m_area->send(SCI_VISIBLEFROMDOCLINE, static_cast<Scintilla::uptr_t>(last)) + m_area->send(SCI_WRAPCOUNT, static_cast<Scintilla::uptr_t>(last)));
+    const auto last = static_cast<Scintilla::uptr_t>(sample_place::lines(m_area) - 1);
+    // With the room for the box below the last one.
+    const auto all = static_cast<int>(m_area->send(SCI_VISIBLEFROMDOCLINE, last) + m_area->send(SCI_WRAPCOUNT, last) + m_area->send(SCI_ANNOTATIONGETLINES, last));
     const QScrollArea *around = page();
     const int half = around == nullptr ? 0 : around->viewport()->height() / 2;
     const int lines = std::min(all, std::max(fewest, (half - line / 2) / line));
@@ -558,7 +561,7 @@ std::vector<ThemePart> ThemeSample::parts() const
     add(m_selectionStart, global(selectedName));
     add(m_firstCaret, global(caretName));
     // What every sample has stands behind the parts of the language.
-    const auto isOfEverySample = [this](const ThemePart &part) { return part == linePart() || (part.language.isEmpty() && part != normalText()); };
+    const auto isOfEverySample = [this](const ThemePart &part) { return part == linePart() || (part.language.isEmpty() && part != normalText() && standard_colors::named(part.name) == StandardColor::None); };
     std::stable_sort(found.begin(), found.end(), [&](const auto &one, const auto &other) {
         return std::pair(isOfEverySample(one.second), one.first) < std::pair(isOfEverySample(other.second), other.first);
     });

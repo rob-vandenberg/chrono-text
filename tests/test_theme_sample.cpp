@@ -41,9 +41,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_theme_sample.cpp 0.2.105
+// test_theme_sample.cpp 1.2.155
 
 // --- Version history ----------------------------------------------------
+// v1.2.155: The standard colors in the sample of all languages; its height is the lower of all lines and half the page
 // v0.2.105: The margins of the changes and of the signs to fold
 // v0.2.100: Initial release
 
@@ -146,8 +147,8 @@ void TestThemeSample::everyLanguageHasTheMarginsAndBrackets()
     open({});
     const std::vector<LexerTheme> lexers = m_styler->theme().lexers;
     for (const LexerTheme &lexer : lexers) {
-        if (lexer.name == "searchResult")
-            continue;  // a list, with no margins of the text area
+        if (lexer.name == "searchResult" || !QFile::exists(":/data/samples/" + lexer.name + ".txt"))
+            continue;  // a list, with no margins of the text area; and languages without a page
         open(lexer.name);
         ScintillaEditBase *area = m_sample->textArea();
         const auto line = [area](unsigned int message, int each) { return area->send(message, static_cast<Scintilla::uptr_t>(each)); };
@@ -239,13 +240,15 @@ void TestThemeSample::theBarOfTheChangesIsWiderForTheMouse()
 void TestThemeSample::allLanguagesShowsEverything()
 {
     open({});
-    const QStringList names{
+    QStringList names{
         "Line number margin", "Bookmark margin", own_parts::bookmarkSign, own_parts::hiddenArrows, "Change History margin", "Change History modified", "Change History saved",
         "Change History revert origin", "Change History revert modified", "Fold margin", "Fold", "Fold active", own_parts::foldedLine, "Indent guideline style", "Brace highlight style",
         "Bad brace colour", "White space symbol", "EOL custom color", "Non-printing characters custom color", "Edge colour", "Selected text colour", "Multi-selected text color",
         "Multi-edit carets color", "Caret colour", "Current line background colour", "Mark Style 1", "Mark Style 2", "Mark Style 3", "Mark Style 4", "Mark Style 5", "Find Mark Style",
         "Smart Highlighting", "Find matches highlight all", own_parts::links, "URL hovered", "Tags match highlighting", "Tags attribute", own_parts::list, own_parts::chosenInList,
         own_parts::box, own_parts::parameterInBox, own_parts::inputMethod};
+    for (const StandardColor color : standard_colors::all())
+        names += standard_colors::nameOf(color);
     QStringList problems;
     const std::vector<ThemePart> parts = m_sample->parts();
     for (const QString &name : names) {
@@ -308,11 +311,21 @@ void TestThemeSample::theSampleOfAllLanguagesScrolls()
     QCOMPARE(clicked("Edge colour"), QString("Edge colour"));
     m_page->resize(800, 700);
     QCoreApplication::processEvents();
-    // A higher window, a higher sample.
+    // A higher window, a higher sample: as high as its text, but at most half the page.
+    const Scintilla::sptr_t last = m_sample->textArea()->send(SCI_GETLINECOUNT) - 1;
+    const auto lines = static_cast<int>(m_sample->textArea()->send(SCI_VISIBLEFROMDOCLINE, static_cast<Scintilla::uptr_t>(last))) + 1  // some are folded
+        + static_cast<int>(m_sample->textArea()->send(SCI_ANNOTATIONGETLINES, static_cast<Scintilla::uptr_t>(last)));  // the box with the parameters
     const int before = m_sample->height();
-    m_page->resize(800, 1000);
-    QCoreApplication::processEvents();
-    QVERIFY(m_sample->height() > before + 100);
+    for (const int height : {900, 1000, 2000}) {
+        m_page->resize(800, height);
+        QCoreApplication::processEvents();
+        const int half = m_page->viewport()->height() / 2;
+        const int shown = m_sample->textArea()->viewport()->height() / line;
+        QVERIFY(m_sample->height() <= half);
+        QVERIFY2(shown == lines || m_sample->height() > half - 2 * line, qPrintable(QString::number(height)));
+    }
+    QVERIFY(m_sample->height() > before);
+    QCOMPARE(bar->maximum(), 0);  // all of it is in view
     // That of a language has all its lines in view.
     open("cpp");
     QVERIFY(!m_sample->textArea()->verticalScrollBar()->isVisible());

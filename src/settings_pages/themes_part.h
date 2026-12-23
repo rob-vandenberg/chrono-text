@@ -18,6 +18,7 @@
 #pragma once
 
 #include "chrono/sections_window/c_settings_part.h"
+#include "documents/layered_theme.h"
 
 #include <QByteArray>
 #include <QString>
@@ -30,9 +31,10 @@
 
 
 // --- Version ------------------------------------------------------------
-// themes_part.h 1.0.133
+// themes_part.h 1.2.155
 
 // --- Version history ----------------------------------------------------
+// v1.2.155: The themes become JSON files
 // v1.0.133: Uses the Chrono C++ library
 // v0.2.97: The themes are in the files of older versions only, and an import adds them
 // v0.1.67: Names the damaged themes that an export leaves out
@@ -66,12 +68,12 @@ public:
     static std::optional<std::pair<QString, QByteArray>> themeFile(const QString &key, const QString &value);
 
 private:
-    // The text of the user's own file of this theme as it is now; nothing when there is none.
-    std::optional<QByteArray> ownText(const QString &name) const;
+    // The user's own file of this theme as it is now; nothing when there is none.
+    static std::optional<LayeredTheme> ownTheme(const QString &name);
 
     TextStyler &m_styler;
     std::function<void(const QStringList &files)> m_tellFailed;
-    std::map<QString, QByteArray> m_imported;
+    std::map<QString, LayeredTheme> m_imported;
 };
 
 } // namespace chrono_text

@@ -1,3 +1,6 @@
+The standard colors: ⟪comments|a comment⟫, ⟪documentation-comments|documentation⟫, ⟪headings|a heading⟫, ⟪errors|an error⟫
+⟪preprocessor|#include⟫ ⟪keywords|if⟫ (⟪variables|robin⟫ ⟪operators|==⟫ ⟪numbers|5⟫) ⟪functions|sing⟫(⟪strings|"loud⟫⟪escape-sequences|\n⟫⟪strings|"⟫, ⟪characters|'a'⟫, ⟪regular-expressions|/b[ir]+d/⟫)
+⟪classes|Bird⟫ ⟪types|int⟫ ⟪labels|again:⟫ ⟪tags|<bird>⟫ ⟪attributes|color=⟫
 ⟪@bookmark|⟫⟦Selected text⟧, and multi-selected ⟪Multi-selected text color|here⟫ and ⟪Multi-selected text color|there⟫ at once.
 ⟪@changed|⟫Changed: marks ⟪Mark Style 1|one⟫ ⟪Mark Style 2|two⟫ ⟪Mark Style 3|three⟫ ⟪Mark Style 4|four⟫ ⟪Mark Style 5|five⟫
 ⟪@saved|⟫Saved: ⟪Find Mark Style|found by Find⟫, ⟪Find matches highlight all|found while typing⟫

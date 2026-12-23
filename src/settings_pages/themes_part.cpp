@@ -19,7 +19,9 @@
 
 #include "documents/text_styler.h"
 #include "documents/text_theme.h"
+#include "documents/theme_files.h"
 #include "documents/theme_folder.h"
+#include "documents/theme_json.h"
 
 #include <QCoreApplication>
 #include <QFileInfo>
@@ -30,9 +32,10 @@
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// themes_part.cpp 0.2.123
+// themes_part.cpp 1.2.155
 
 // --- Version history ----------------------------------------------------
+// v1.2.155: The themes become JSON files
 // v0.2.123: The new default themes, Chrono Light and Chrono Dark
 // v0.2.97: The themes are in the files of older versions only, and an import adds them
 // v0.1.67: Names the damaged themes that an export leaves out
@@ -71,10 +74,9 @@ ThemesPart::ThemesPart(TextStyler &styler, std::function<void(const QStringList 
 {
 }
 
-std::optional<QByteArray> ThemesPart::ownText(const QString &name) const
+std::optional<LayeredTheme> ThemesPart::ownTheme(const QString &name)
 {
-    const theme_folder::ThemeFile own = theme_folder::read(text_themes::ownFile(name));
-    return own.problem == theme_folder::FileProblem::None ? std::optional(own.text) : std::nullopt;
+    return theme_files::read(text_themes::ownFile(name));
 }
 
 bool ThemesPart::isTheme(const QString &key)
@@ -97,35 +99,37 @@ std::optional<std::pair<QString, QByteArray>> ThemesPart::themeFile(const QStrin
 {
     const QString name = text_themes::renamedFile(QUrl::fromPercentEncoding(key.mid(group.size()).toLatin1()));
     const QByteArray text = fromText(value);
-    return isTheme(key) && isThemeFile(name) && theme_folder::themeIn(text) ? std::optional(std::pair(name, text)) : std::nullopt;
+    return isTheme(key) && isThemeFile(name) && theme_folder::isTheme(text) ? std::optional(std::pair(name, text)) : std::nullopt;
 }
 
 void ThemesPart::write(QSettings &settings) const
 {
     for (const QString &name : m_styler.themeNames()) {
         const auto imported = m_imported.find(name);
-        const std::optional<QByteArray> text = imported != m_imported.end() ? std::optional(imported->second) : ownText(name);
-        if (text)
-            settings.setValue(settingsKey(name), settingsText(*text));
+        const std::optional<LayeredTheme> theme = imported != m_imported.end() ? std::optional(imported->second) : ownTheme(name);
+        if (theme)
+            settings.setValue(settingsKey(name), settingsText(theme_json::write(*theme)));
     }
 }
 
 void ThemesPart::load(const QSettings &settings)
 {
-    std::map<QString, QByteArray> imported;
+    std::map<QString, LayeredTheme> imported;
     for (const QString &key : settings.allKeys()) {
-        if (const auto theme = themeFile(key, settings.value(key).toString()); theme && theme->second != ownText(theme->first))
-            imported.insert(*theme);
+        const auto file = themeFile(key, settings.value(key).toString());
+        const std::optional<LayeredTheme> theme = file ? theme_files::from(file->second, file->first) : std::nullopt;
+        if (theme && theme != ownTheme(file->first))
+            imported.emplace(file->first, *theme);
     }
     if (imported.empty() && m_imported.empty())
         return;
     const auto before = std::exchange(m_imported, std::move(imported));
-    for (const auto &[name, text] : before) {
+    for (const auto &[name, theme] : before) {
         if (!m_imported.contains(name))
             m_styler.forgetChanges(name);
     }
-    for (const auto &[name, text] : m_imported)
-        m_styler.showChanged(name, theme_folder::themeIn(text).value_or(TextTheme()));
+    for (const auto &[name, theme] : m_imported)
+        m_styler.showChanged(name, layered_theme::complete(theme));
     m_styler.readThemesAgain();
 }
 
@@ -135,9 +139,9 @@ void ThemesPart::save()
         return;
     QStringList failed;
     for (auto each = m_imported.begin(); each != m_imported.end();) {
-        const auto &[name, text] = *each;
+        const auto &[name, theme] = *each;
         const QString file = text_themes::ownFile(name);
-        if (theme_folder::write(file, text)) {
+        if (theme_files::save(name, theme)) {
             m_styler.forgetChanges(name);
             each = m_imported.erase(each);
         } else {
@@ -154,7 +158,7 @@ void ThemesPart::revert()
 {
     if (m_imported.empty())
         return;
-    for (const auto &[name, text] : std::exchange(m_imported, {}))
+    for (const auto &[name, theme] : std::exchange(m_imported, {}))
         m_styler.forgetChanges(name);
     m_styler.readThemesAgain();
 }
@@ -162,7 +166,7 @@ void ThemesPart::revert()
 QString ThemesPart::importNote() const
 {
     QStringList replaced;
-    for (const auto &[name, text] : m_imported) {
+    for (const auto &[name, theme] : m_imported) {
         if (!isShipped(name) && QFileInfo::exists(text_themes::ownFile(name)))
             replaced += text_themes::shownName(name);
     }

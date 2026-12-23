@@ -24,13 +24,17 @@
 #include <QObject>
 
 #include <functional>
+#include <tuple>
+#include <vector>
 
 class QSettings;
 
 // --- Version ------------------------------------------------------------
-// edited_theme.h 0.2.116
+// edited_theme.h 1.2.155
 
 // --- Version history ----------------------------------------------------
+// v1.2.155: A new theme that gives nothing itself
+// v1.2.155: Changes what the theme itself gives; a color that was switched off comes back until the theme is saved
 // v0.2.116: The settings, for the lists of fonts
 // v0.2.101: Whether selected text has the color of the theme; what a part looks like without its color
 // v0.2.99: Parts that a theme file doesn't have yet
@@ -42,7 +46,7 @@ namespace chrono_text {
 
 class TextStyler;
 
-// A part of a text that a theme gives a look: a style of a language, or a global one.
+// A part of a text that a theme gives a look: a style of a language, or a global one, also a standard color (standard_colors.h).
 struct ThemePart {
     QString language;  // empty: a global style
     int style = 0;     // of a language
@@ -76,12 +80,21 @@ public:
     QSettings &settings() const { return m_settings; }
     bool isDamaged();
 
-    // The style of a part; null when the theme has none.
+    // What the theme gives itself, and that of one part; each value it leaves out has its box off.
+    const LayeredTheme &layers();
+    PartValues own(const ThemePart &part);
+    // Whether the theme itself has the color, and what shows in its place when it hasn't: the color of the layer above; none when it isn't the same
+    // everywhere.
+    bool hasOwnColor(const ThemePart &part, part_colors::Kind kind);
+    std::optional<QColor> colorAbove(const ThemePart &part, part_colors::Kind kind);
+    // The style of a part with everything that the layers give it; null when it has none.
     const ThemeStyle *style(const ThemePart &part);
-    // When the colors of the normal text change, the styles of every language that had the same color when the theme was opened
-    // or saved change along, unless the user gave them another one since.
-    // A part of our own (own_parts.h) comes into the theme with its first color, and goes again when it has none left.
-    void change(const ThemePart &part, const std::function<void(ThemeStyle &)> &one);
+    void change(const ThemePart &part, const std::function<void(PartValues &)> &one);
+    void setColor(const ThemePart &part, part_colors::Kind kind, const QColor &color);
+    // Switched on, a color is the one it had before it was switched off, until the theme is saved; else the one that shows, so that nothing changes on
+    // screen; and when that isn't one color, `start`.
+    void switchOn(const ThemePart &part, const std::vector<part_colors::Kind> &kinds, const QColor &start);
+    void switchOff(const ThemePart &part, const std::vector<part_colors::Kind> &kinds);
     const AllStyles &allStyles() const;
     void setAllStyles(const AllStyles &styles);
     // Whether selected text has the text color of the theme, in every theme.
@@ -95,10 +108,10 @@ public:
     bool canBeRestored();
     void restore();
 
-    // The text of its file as the window shows the theme; empty when it is damaged.
-    std::optional<QByteArray> text();
     // Saves what the window shows as a new theme, and goes on with that one. False when the file can't be written.
     bool saveAs(const QString &fileName);
+    // Makes a new theme with every box off, and goes on with that one. What was not saved is gone. False when the file can't be written.
+    bool makeNew(const QString &fileName, bool isDark);
     // Theme files came or were replaced: edits this one as its file has it.
     void openAgain(const QString &name);
     // Deletes a theme of the user's own. A mode that used it has its default theme again; the theme in use is edited then.
@@ -115,6 +128,7 @@ private:
     TextStyler &m_styler;
     QSettings &m_settings;
     ThemeChanges m_changes;
+    std::vector<std::tuple<ThemePart, part_colors::Kind, QColor>> m_switchedOff;
     AllStyles m_savedAll;
     std::optional<bool> m_selectionBefore;  // the choice for selected text, until this one is saved
     QString m_name;

@@ -1,10 +1,11 @@
 cmake_minimum_required(VERSION 3.16)
-project(chrono-text VERSION 1.2.154 LANGUAGES CXX)
+project(chrono-text VERSION 1.2.155 LANGUAGES CXX)
 
 # --- Version ------------------------------------------------------------
-# CMakeLists.txt 1.2.154
+# CMakeLists.txt 1.2.155
 
 # --- Version history ----------------------------------------------------
+# v1.2.155: The program uses the themes with layers; the theme files of before are only with the tests; test_escape_sequences
 # v1.2.154: Editor themes with layers: the table of all parts, the root themes and the shipped themes as JSON; the theme files of before are with the tests
 # v1.1.153: The chrono-cpp-library 5.0.72: the windows take the colours of its new built-in themes
 # v1.1.152: The desktop entry names every text file type, for Open With (decision 273); test_desktop_file_types
@@ -285,6 +286,8 @@ add_library(chrono_text_core STATIC
     src/documents/old_version.cpp
     src/documents/derived_styles.cpp
     src/documents/layered_theme.cpp
+    src/documents/older_themes.cpp
+    src/documents/theme_files.cpp
     src/documents/standard_colors.cpp
     src/documents/theme_conversion.cpp
     src/documents/theme_json.cpp
@@ -325,6 +328,7 @@ add_library(chrono_text_core STATIC
     src/theme_editor/sample_spot.cpp
     src/documents/lexer_setup.cpp
     src/documents/text_styler.cpp
+    src/documents/escape_sequence_lexer.cpp
     src/documents/line_spacing.cpp
     src/documents/text_font.cpp
     src/documents/text_scaling.cpp
@@ -546,10 +550,6 @@ target_link_libraries(chrono_text_core PUBLIC chrono_cpp Qt6::Widgets Qt6::Print
 # The application icon: its one source is art/chrono-text.svg (G-51)
 # The languages' names and extensions, the reference program's file unchanged (decision 19)
 qt_add_resources(chrono_text_core "languages" PREFIX "/data" BASE data FILES data/langs.xml data/more_langs.xml)
-# The theme files, the reference program's own without the comments that name it (decision 25)
-# They stand with the tests, which compare the themes with layers with them; the program itself uses them until it uses those.
-file(GLOB CHRONO_TEXT_THEMES CONFIGURE_DEPENDS tests/data/themes/*.xml)
-qt_add_resources(chrono_text_core "themes" PREFIX "/data" BASE tests/data FILES ${CHRONO_TEXT_THEMES})
 # The themes with layers: the root theme for dark and for light themes, the shipped themes, and the table of every part they can color
 file(GLOB CHRONO_TEXT_LAYERED_THEMES CONFIGURE_DEPENDS data/root-themes/*.json data/editor-themes/*.json)
 qt_add_resources(chrono_text_core "layered_themes" PREFIX "/data" BASE data FILES data/theme-parts.json ${CHRONO_TEXT_LAYERED_THEMES})
@@ -657,7 +657,6 @@ target_link_libraries(test_text_theme PRIVATE chrono_text_core Qt6::Test)
 # without it that test is skipped.
 set(CHRONO_TEXT_NAME_PATTERNS "" CACHE FILEPATH "Patterns the shipped data files may not hold")
 target_compile_definitions(test_text_theme PRIVATE CHRONO_TEXT_DATA="${CMAKE_CURRENT_SOURCE_DIR}/data"
-    CHRONO_TEXT_OLD_THEMES="${CMAKE_CURRENT_SOURCE_DIR}/tests/data/themes"
     CHRONO_TEXT_NAME_PATTERNS="${CHRONO_TEXT_NAME_PATTERNS}")
 add_test(NAME test_text_theme COMMAND test_text_theme)
 set_tests_properties(test_text_theme PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
@@ -667,6 +666,11 @@ target_compile_options(test_layered_themes PRIVATE -Wall -Wextra -Wpedantic)
 target_link_libraries(test_layered_themes PRIVATE chrono_text_core Qt6::Test)
 add_test(NAME test_layered_themes COMMAND test_layered_themes)
 set_tests_properties(test_layered_themes PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+add_executable(test_older_themes tests/test_older_themes.cpp)
+target_compile_options(test_older_themes PRIVATE -Wall -Wextra -Wpedantic)
+target_link_libraries(test_older_themes PRIVATE chrono_text_core Qt6::Test)
+add_test(NAME test_older_themes COMMAND test_older_themes)
+set_tests_properties(test_older_themes PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
 
 add_executable(test_theme_json tests/test_theme_json.cpp)
 target_compile_options(test_theme_json PRIVATE -Wall -Wextra -Wpedantic)
@@ -679,6 +683,12 @@ target_compile_options(test_text_styler PRIVATE -Wall -Wextra -Wpedantic)
 target_link_libraries(test_text_styler PRIVATE chrono_text_core Qt6::Test)
 add_test(NAME test_text_styler COMMAND test_text_styler)
 set_tests_properties(test_text_styler PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+
+add_executable(test_escape_sequences tests/test_escape_sequences.cpp)
+target_compile_options(test_escape_sequences PRIVATE -Wall -Wextra -Wpedantic)
+target_link_libraries(test_escape_sequences PRIVATE chrono_text_core Qt6::Test)
+add_test(NAME test_escape_sequences COMMAND test_escape_sequences)
+set_tests_properties(test_escape_sequences PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
 
 add_executable(test_column_editing tests/test_column_editing.cpp)
 target_compile_options(test_column_editing PRIVATE -Wall -Wextra -Wpedantic)
@@ -1119,6 +1129,10 @@ target_compile_options(test_theme_editor_parts PRIVATE -Wall -Wextra -Wpedantic)
 target_link_libraries(test_theme_editor_parts PRIVATE chrono_text_core Qt6::Test)
 add_test(NAME test_theme_editor_parts COMMAND test_theme_editor_parts)
 set_tests_properties(test_theme_editor_parts PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_QPA_PLATFORM=offscreen:size=1920x1080")
+# The theme files of before version 1.2.155, with which these tests compare
+foreach(test test_text_theme test_layered_themes test_older_themes test_text_styler test_theme_editor test_text_font test_theme_editor_parts)
+    target_compile_definitions(${test} PRIVATE CHRONO_TEXT_OLD_THEMES="${CMAKE_CURRENT_SOURCE_DIR}/tests/data/themes")
+endforeach()
 
 add_executable(test_switched_off_colors tests/test_switched_off_colors.cpp)
 target_compile_options(test_switched_off_colors PRIVATE -Wall -Wextra -Wpedantic)

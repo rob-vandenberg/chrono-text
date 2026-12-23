@@ -22,6 +22,7 @@
 
 #include "documents/document.h"
 #include "documents/document_tabs.h"
+#include "documents/escape_sequence_lexer.h"
 #include "documents/languages.h"
 #include "documents/lexer_setup.h"
 #include "documents/line_spacing.h"
@@ -44,9 +45,10 @@
 #include <array>
 
 // --- Version ------------------------------------------------------------
-// text_styler.cpp 1.0.149
+// text_styler.cpp 1.2.155
 
 // --- Version history ----------------------------------------------------
+// v1.2.155: The themes for the dark or for the light mode; a line without escape sequences is normal text
 // v1.0.149: MS-DOS Style keeps 10 points while it has no size of its own, also with a font of its own
 // v1.0.148: Line spacing in place of line height; installedFont; ownTheme
 // v1.0.147: A theme's font size is used within 4 to 72 points, those of the Size field
@@ -201,6 +203,8 @@ QByteArray wordsOf(const TextTheme &theme, const QString &language, const QStrin
 void setLexer(ScintillaEditBase *area, const TextTheme &theme, const LexerSetup &setup)
 {
     Scintilla::ILexer5 *lexer = setup.lexer.isEmpty() ? nullptr : CreateLexer(setup.lexer.toUtf8().constData());
+    if (setup.lexer == QLatin1String("escseq"))
+        lexer = escape_sequence_lexer::around(lexer);
     area->send(SCI_SETILEXER, 0, reinterpret_cast<Scintilla::sptr_t>(lexer));
     folding::setCanFold(area, lexer != nullptr && std::any_of(setup.properties.begin(), setup.properties.end(), [](const auto &property) { return property.first == QStringLiteral("fold"); }));
     if (lexer == nullptr)
@@ -514,6 +518,19 @@ QStringList TextStyler::themeNames() const
         if (!names.contains(name))
             names.append(name);
     }
+    std::sort(names.begin() + 1, names.end(), [](const QString &a, const QString &b) { return a.compare(b, Qt::CaseInsensitive) < 0; });  // the default theme stays first
+    return names;
+}
+
+QStringList TextStyler::themeNames(bool isDark) const
+{
+    QStringList names = text_themes::names(isDark);
+    for (const auto &[name, theme] : m_changed) {
+        if (theme.isDark == isDark && !names.contains(name))
+            names.append(name);
+    }
+    if (const QString &inUse = isDark ? m_themes.dark : m_themes.light; !names.contains(inUse))
+        names.append(inUse);
     std::sort(names.begin() + 1, names.end(), [](const QString &a, const QString &b) { return a.compare(b, Qt::CaseInsensitive) < 0; });  // the default theme stays first
     return names;
 }

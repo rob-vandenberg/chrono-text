@@ -25,9 +25,10 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// style_names.cpp 0.2.99
+// style_names.cpp 1.2.155
 
 // --- Version history ----------------------------------------------------
+// v1.2.155: The names of the standard colors
 // v0.2.99: The parts that only our themes have
 // v0.2.72: The list of search results
 // v0.1.64: Plain names for all languages; those of the first 24 stay here
@@ -189,6 +190,7 @@ const std::map<QString, std::map<int, Name>> &languageNames()
             {133, {ownWords, 6}},
             {134, {ownWords, 7}},
             {135, {ownWords, 8}},
+            {9, QT_TRANSLATE_NOOP("ThemeEditor", "Preprocessor lines")},
         }},
         {"javascript.js", {
             {11, QT_TRANSLATE_NOOP("ThemeEditor", "Names")},
@@ -303,6 +305,7 @@ const std::map<QString, std::map<int, Name>> &languageNames()
             {133, {ownWords, 6}},
             {134, {ownWords, 7}},
             {135, {ownWords, 8}},
+            {13, QT_TRANSLATE_NOOP("ThemeEditor", "Text without an end quote")},
         }},
         {"html", {
             {0, QT_TRANSLATE_NOOP("ThemeEditor", "Text")},
@@ -332,6 +335,7 @@ const std::map<QString, std::map<int, Name>> &languageNames()
             {197, {ownAttributes, 2}},
             {198, {ownAttributes, 3}},
             {199, {ownAttributes, 4}},
+            {20, QT_TRANSLATE_NOOP("ThemeEditor", "Comments between <%-- and --%>")},
         }},
         {"xml", {
             {0, QT_TRANSLATE_NOOP("ThemeEditor", "Text")},
@@ -433,6 +437,7 @@ const std::map<QString, std::map<int, Name>> &languageNames()
             {6, QT_TRANSLATE_NOOP("ThemeEditor", "Start and end of a document")},
             {7, QT_TRANSLATE_NOOP("ThemeEditor", "Text kept as it is")},
             {8, QT_TRANSLATE_NOOP("ThemeEditor", "Errors")},
+            {9, QT_TRANSLATE_NOOP("ThemeEditor", "Signs and operators")},
         }},
         {"sql", {
             {5, QT_TRANSLATE_NOOP("ThemeEditor", "Keywords")},
@@ -446,6 +451,9 @@ const std::map<QString, std::map<int, Name>> &languageNames()
             {2, QT_TRANSLATE_NOOP("ThemeEditor", "Comments after --")},
             {3, QT_TRANSLATE_NOOP("ThemeEditor", "Documentation comments")},
             {24, QT_TRANSLATE_NOOP("ThemeEditor", "Text between q' and '")},
+            {0, QT_TRANSLATE_NOOP("ThemeEditor", "Spaces between words")},
+            {11, QT_TRANSLATE_NOOP("ThemeEditor", "Names")},
+            {15, QT_TRANSLATE_NOOP("ThemeEditor", "Comments after #")},
         }},
         {"bash", {
             {0, QT_TRANSLATE_NOOP("ThemeEditor", "Spaces between words")},
@@ -539,6 +547,7 @@ const std::map<QString, std::map<int, Name>> &languageNames()
             {18, QT_TRANSLATE_NOOP("ThemeEditor", "Commands between backquotes")},
             {19, QT_TRANSLATE_NOOP("ThemeEditor", "Data at the end")},
             {24, QT_TRANSLATE_NOOP("ThemeEditor", "Text after %q")},
+            {25, QT_TRANSLATE_NOOP("ThemeEditor", "Text after %Q")},
         }},
         {"perl", {
             {0, QT_TRANSLATE_NOOP("ThemeEditor", "Spaces between words")},
@@ -655,6 +664,25 @@ const std::map<QString, const char *> &globalNames()
 {
     static const std::map<QString, const char *> names{
         {"Default Style", QT_TRANSLATE_NOOP("ThemeEditor", "Normal text")},
+        {"comments", QT_TRANSLATE_NOOP("ThemeEditor", "Comments")},
+        {"documentation-comments", QT_TRANSLATE_NOOP("ThemeEditor", "Documentation comments")},
+        {"keywords", QT_TRANSLATE_NOOP("ThemeEditor", "Keywords")},
+        {"types", QT_TRANSLATE_NOOP("ThemeEditor", "Types")},
+        {"numbers", QT_TRANSLATE_NOOP("ThemeEditor", "Numbers")},
+        {"strings", QT_TRANSLATE_NOOP("ThemeEditor", "Strings")},
+        {"characters", QT_TRANSLATE_NOOP("ThemeEditor", "Characters")},
+        {"escape-sequences", QT_TRANSLATE_NOOP("ThemeEditor", "Escape sequences")},
+        {"regular-expressions", QT_TRANSLATE_NOOP("ThemeEditor", "Regular expressions")},
+        {"operators", QT_TRANSLATE_NOOP("ThemeEditor", "Operators")},
+        {"functions", QT_TRANSLATE_NOOP("ThemeEditor", "Functions")},
+        {"classes", QT_TRANSLATE_NOOP("ThemeEditor", "Classes")},
+        {"variables", QT_TRANSLATE_NOOP("ThemeEditor", "Variables")},
+        {"labels", QT_TRANSLATE_NOOP("ThemeEditor", "Labels")},
+        {"preprocessor", QT_TRANSLATE_NOOP("ThemeEditor", "Preprocessor")},
+        {"tags", QT_TRANSLATE_NOOP("ThemeEditor", "Tags")},
+        {"attributes", QT_TRANSLATE_NOOP("ThemeEditor", "Attributes")},
+        {"headings", QT_TRANSLATE_NOOP("ThemeEditor", "Headings")},
+        {"errors", QT_TRANSLATE_NOOP("ThemeEditor", "Errors")},
         {"Indent guideline style", QT_TRANSLATE_NOOP("ThemeEditor", "Indent guides")},
         {"Brace highlight style", QT_TRANSLATE_NOOP("ThemeEditor", "Matching braces")},
         {"Bad brace colour", QT_TRANSLATE_NOOP("ThemeEditor", "Braces without a match")},

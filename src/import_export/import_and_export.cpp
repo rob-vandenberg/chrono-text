@@ -20,7 +20,9 @@
 #include "chrono/message_box/c_message_box.h"
 #include "documents/text_styler.h"
 #include "documents/text_theme.h"
+#include "documents/theme_files.h"
 #include "documents/theme_folder.h"
+#include "documents/theme_json.h"
 #include "import_export/export_window.h"
 #include "import_export/imported_file.h"
 #include "import_export/import_window.h"
@@ -37,9 +39,10 @@
 #include <optional>
 
 // --- Version ------------------------------------------------------------
-// import_and_export.cpp 1.0.143
+// import_and_export.cpp 1.2.155
 
 // --- Version history ----------------------------------------------------
+// v1.2.155: Themes are JSON files, each a whole theme
 // v1.0.143: Export takes the themes for light and dark mode
 // v1.0.133: Uses the Chrono C++ library
 // v0.2.106: The shortcuts come with the macros
@@ -114,8 +117,9 @@ void ImportAndExport::openExport(const QString &title, const QString &sentence, 
         const QString file = text_themes::find(name);
         if (!QFileInfo::exists(file))
             continue;
-        if (const theme_folder::ThemeFile theme = theme_folder::read(file); theme.problem == theme_folder::FileProblem::None)
-            themes.push_back({theme_folder::fileOf(text_themes::shownName(name)), theme.text});
+        // The whole theme, also when the user's file has only changes: it looks the same on another computer.
+        if (const std::optional<LayeredTheme> theme = theme_files::read(file))
+            themes.push_back({theme_folder::fileOf(text_themes::shownName(name)), theme_json::write(*theme)});
         else
             damaged.append(text_themes::shownName(name));
     }
@@ -166,7 +170,7 @@ void ImportAndExport::import(const std::vector<const ImportedPart *> &parts, Imp
     for (const ImportedPart *part : parts) {
         if (part->kind != ImportedPart::Kind::Theme)
             continue;
-        if (theme_folder::write(text_themes::ownFile(part->theme), part->text))
+        if (const std::optional<LayeredTheme> theme = theme_files::from(part->text, part->theme); theme && theme_files::save(part->theme, *theme))
             hasTheme = true;
         else
             failed.append(text(QT_TRANSLATE_NOOP("Import", "Theme \"%1\": the file %2 can't be written")).arg(text_themes::shownName(part->theme), text_themes::ownFile(part->theme)));

@@ -22,6 +22,7 @@
 #include "completion/parameter_box.h"
 #include "documents/own_parts.h"
 #include "documents/part_colors.h"
+#include "documents/standard_colors.h"
 #include "documents/text_styler.h"
 #include "marks/text_marks.h"
 #include "search/match_background.h"
@@ -39,9 +40,10 @@
 #include <optional>
 
 // --- Version ------------------------------------------------------------
-// sample_pieces.cpp 0.2.101
+// sample_pieces.cpp 1.2.155
 
 // --- Version history ----------------------------------------------------
+// v1.2.155: The standard colors
 // v0.2.101: Colors that are switched off
 // v0.2.100: Initial release
 
@@ -54,6 +56,7 @@ using Scintilla::uptr_t;
 
 // Indicators that the text area uses for nothing else here.
 constexpr int firstIndicator = 8;  // two for each kind of words: what is behind or below them, and their letters
+constexpr int firstStyle = STYLE_LASTPREDEFINED + 1;  // of the standard colors, one for each: a text without a language has no styles
 constexpr int opaque = 255;
 constexpr int rowsOfList = 4;
 
@@ -247,9 +250,25 @@ void SamplePieces::showWords(const TextStyler &styler)
     }
 }
 
+void SamplePieces::showStandardColors(const TextTheme &theme)
+{
+    for (const Piece &piece : m_pieces) {
+        const StandardColor color = standard_colors::named(piece.name);
+        const ThemeStyle *style = color == StandardColor::None ? nullptr : theme.global(piece.name);
+        if (style == nullptr)
+            continue;
+        const int own = firstStyle + static_cast<int>(color);
+        ask(m_area, SCI_STYLESETFORE, own, number(style->foreground.value_or(theme.normalText())));
+        ask(m_area, SCI_STYLESETBACK, own, number(style->background.value_or(theme.normalBackground())));
+        ask(m_area, SCI_STARTSTYLING, piece.start);
+        ask(m_area, SCI_SETSTYLING, piece.end - piece.start, own);
+    }
+}
+
 void SamplePieces::show(const TextStyler &styler)
 {
     const TextTheme &theme = styler.theme();
+    showStandardColors(theme);
     showWords(styler);
     ask(m_area, SCI_SETEDGEMODE, EDGE_LINE);
     m_caretColor = elementOf(m_area, SC_ELEMENT_CARET_ADDITIONAL).value_or(theme.normalText());

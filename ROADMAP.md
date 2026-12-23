@@ -28,7 +28,7 @@ The rows stand in the order of building; a number only names a step.
 | 22 | More than one Chrono Text at the same time | Done (0.3.127) |
 | 37 | The UI theme: the UI colour table, per-window colours, UI theme files, the UI Editor program and a high-contrast UI theme | In progress (library 3.1.x) |
 | 38 | A Windows twin of Chrono Text, the testbed for the library's Windows twin (decision 300) | Not started |
-| 26 | Themes of our own, Chrono Dark and Chrono Light, with standard colors that all languages follow. All color themes that come with the program are made new, from a list of their basic colors. Import of themes of another editor, as it exports them. Each theme file says whether it is light or dark, and the choice of the light or dark theme lists only that kind | Not started |
+| 26 | Themes of our own, Chrono Dark and Chrono Light, with standard colors that all languages follow. All color themes that come with the program are made new, from a list of their basic colors. Import of themes of another editor, as it exports them. Each theme file says whether it is light or dark, and the choice of the light or dark theme lists only that kind | In progress |
 | 27 | Three sets of shortcuts to choose from: those of the reference program, those of VS Code, and a set of our own in which the easiest keys go to what is used most | Not started |
 | 28 | Check for updates and install them, as code shared by every Chrono program | Not started |
 | 17 | User Defined Languages (`userDefineLang.xml`) | Not started |
@@ -106,9 +106,9 @@ editor theme only; the UI theme is step 37 (decision 277). The full description 
 the description of the layers, a private document. Each part below gets its own changelist, "Proceed" and release, so
 the owner can stop after any part. The first part raises y in the version: 1.2.x (decision 236).
 
-State (1.2.154): the base is there as code with tests, and the program doesn't use it yet: the root themes and the
-layers of 26.1, the table and the standard colours of 26.2, the file format of 26.5 with light or dark, program and
-version, the conversion that 26.6 and 26.8 need, and the 25 shipped themes in the new form.
+State (1.2.155): the program uses the layered themes. Done: the root themes and the layers of 26.1 for colours, 26.2, 26.5,
+and of 26.8 the reference program's format in both directions. The themes in the user's folder are converted once. Still
+to do: 26.3, 26.4 (with MS-DOS Style's font), 26.7, VS Code's format of 26.8, and 26.9.
 
 26.1. **The root layer.** A built-in theme inside the program, not a file, with a dark set and a light set, chosen by
       the brightness of the theme's background; without any theme file the program is still usable (decision 151.2,
@@ -119,8 +119,9 @@ version, the conversion that 26.6 and 26.8 need, and the 25 shipped themes in th
 26.2. **Standard colours for all languages.** In All languages: Comments, Keywords, Numbers, Text in quotes and so on,
       each with text and background and a tick box. Every part of each of the 93 languages belongs to one standard
       colour; a test checks that every part is in the table. A language starts with every box off and follows the
-      standard colours. Every theme of today, shipped, own or imported, keeps its boxes and looks exactly as before
-      (decision 151, Q191; points 3 to 8).
+      standard colours. Every shipped theme looks exactly as before, except the corrected parts of Chrono Dark (decision 519) and the parts
+      that a theme never named. An own or imported XML theme looks as before too; a part that it doesn't name gets its
+      standard colour, where it had that of normal text (decision 151, Q191; points 3 to 8).
 26.3. **Every part per language.** Margins, selection, caret, line numbers, marks and so on each get a tick box on a
       language's page, off at first; ticked, that colour counts for this language only. "For all languages" goes
       (decision 156; point 16).
@@ -128,9 +129,9 @@ version, the conversion that 26.6 and 26.8 need, and the 25 shipped themes in th
       set its own, as a colour does with its tick box (decisions 190, 191; point 24). To settle on this part's
       changelist: what Ctrl++ and Ctrl+- change.
 26.5. **Each theme file says light or dark, and which program and version saved it.** The choice of the light theme
-      lists only light themes, that of the dark theme only dark ones (decisions 208, 272; point 25). First the reading
-      chat checks that the reference program still reads such files.
-26.6. **The button "Find the Standard Colors"** for the user's own and imported themes: it moves colours that most
+      lists only light themes, that of the dark theme only dark ones (decisions 208, 272; point 25). The files are the program's own, in
+      JSON.
+26.6. **The conversion finds the standard colours** of the user's own and imported themes, without a button: it moves colours that most
       languages share into the standard colours and switches off the boxes that are the same; nothing looks different
       afterwards (decision 151.3; points 9, 11).
 26.7. **Chrono Dark, Chrono Light and every shipped theme made new the cleanroom way**, as layered themes: the reading

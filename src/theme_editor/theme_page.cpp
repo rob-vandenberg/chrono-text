@@ -21,7 +21,9 @@
 #include "documents/line_spacing.h"
 #include "documents/own_parts.h"
 #include "documents/part_colors.h"
+#include "documents/standard_colors.h"
 #include "documents/text_styler.h"
+#include "documents/theme_parts.h"
 #include "printing/print_settings.h"
 #include "settings/installed_fonts.h"
 #include "chrono/look/program_scale.h"
@@ -46,9 +48,10 @@
 #include <tuple>
 
 // --- Version ------------------------------------------------------------
-// theme_page.cpp 1.0.149
+// theme_page.cpp 1.2.155
 
 // --- Version history ----------------------------------------------------
+// v1.2.155: The standard colors, a tick box at every color, and where a color comes from
 // v1.0.149: Font family and Font size, each with a tick box; unticked they show those of normal text
 // v1.0.148: Line spacing, 0 to 20 without a unit, in place of Line height
 // v1.0.147: Size is a number field of 4 to 72 points, applied at once; its lowest step is "Same as normal text"
@@ -102,14 +105,28 @@ bool isUsed(const QString &name)
         QStringLiteral("Non-printing characters custom color"), QStringLiteral("Document map"), QStringLiteral("Brace highlight style"),
         QStringLiteral("Bad brace colour"), QStringLiteral("Find Mark Style"), QStringLiteral("Mark Style 1"), QStringLiteral("Mark Style 2"),
         QStringLiteral("Mark Style 3"), QStringLiteral("Mark Style 4"), QStringLiteral("Mark Style 5"), all_styles::overrideName};
-    return used.contains(name) || own_parts::find(name) != nullptr || name.startsWith(QLatin1String("Tab color "));
+    return used.contains(name) || own_parts::find(name) != nullptr || standard_colors::named(name) != StandardColor::None || name.startsWith(QLatin1String("Tab color "));
 }
 
-// The default theme, which has every style there is.
-const TextTheme &everyStyle()
+// Some themes name parts that no text of the language has.
+bool isUsed(const QString &language, int number)
 {
-    static const TextTheme theme = text_themes::read(text_themes::shippedFile(text_themes::lightDefault)).value_or(TextTheme());
-    return theme;
+    const theme_parts::Language *known = theme_parts::language(language);
+    return known == nullptr || known->part(number) == nullptr || !style_names::ofLanguage(language, number).isEmpty();
+}
+
+// The colors that a part can have, whether a theme has them or not.
+int colorsOf(const ThemePart &part)
+{
+    if (!part.language.isEmpty()) {
+        const theme_parts::Language *language = theme_parts::language(part.language);
+        const theme_parts::Part *known = language == nullptr ? nullptr : language->part(part.style);
+        return known == nullptr ? theme_parts::bothColors : known->colors;
+    }
+    if (const own_parts::Part *ours = own_parts::find(part.name))
+        return ours->hasBackground ? theme_parts::bothColors : part_colors::Text;
+    const theme_parts::General *known = theme_parts::general(part.name);
+    return known == nullptr ? theme_parts::bothColors : known->colors;
 }
 
 // This margin has two backgrounds in the theme file, drawn dot by dot. The user chooses one color for both.
@@ -118,13 +135,9 @@ bool isFoldMargin(const ThemePart &part)
     return part.language.isEmpty() && part.name == QLatin1String("Fold margin");
 }
 
-constexpr int bothColors = part_colors::Text | part_colors::Background;
-
-// The one that is shown: of two different ones the background, unless only the other is in use.
-std::optional<QColor> foldMarginColor(const ThemeStyle &style)
+std::vector<part_colors::Kind> backgroundsOf(const ThemePart &part)
 {
-    const bool usesOther = !style.background && style.foreground;
-    return usesOther || !style.writtenBackground ? style.writtenForeground : style.writtenBackground;
+    return isFoldMargin(part) ? std::vector{part_colors::Text, part_colors::Background} : std::vector{part_colors::Background};
 }
 
 const char *const lineSpacingLabel = QT_TRANSLATE_NOOP("Settings", "Line spacing:");
@@ -158,6 +171,16 @@ ThemePage::ThemePage(EditedTheme &edited, const QString &language)
     m_note = note(look, "");
     m_foreground = color(look, QT_TRANSLATE_NOOP("Settings", "Text color:"));
     m_background = color(look, QT_TRANSLATE_NOOP("Settings", "Background color:"));
+    m_source = note(look, "");
+    m_source->setForegroundRole(QPalette::PlaceholderText);
+    // As the notes of the Import window.
+    constexpr double smaller = 0.9;
+    QFont small = m_source->font();
+    if (small.pointSizeF() > 0)
+        small.setPointSizeF(small.pointSizeF() * smaller);
+    else
+        small.setPixelSize(qRound(small.pixelSize() * smaller));
+    m_source->setFont(small);
     m_edge = color(look, QT_TRANSLATE_NOOP("Settings", "Edge:"));
     m_inside = color(look, QT_TRANSLATE_NOOP("Settings", "Inside:"));
     m_font = list(look, QT_TRANSLATE_NOOP("Settings", "Font family:"), {}, -1);
@@ -179,20 +202,20 @@ ThemePage::ThemePage(EditedTheme &edited, const QString &language)
     followColors(m_foreground, m_background);
     followColors(m_edge, m_inside);
     connect(m_font, &QComboBox::activated, this, [this] {
-        change([this](ThemeStyle &style) { style.fontName = m_fonts->chosen(); });
+        change([this](PartValues &part) { part.font = m_fonts->chosen(); });
     });
     connect(m_size, &QSpinBox::valueChanged, this, &ThemePage::takeSize);
     // Ticked, a part starts from the value it showed grey, so ticking alone changes nothing on screen; unticked, it has none of its own.
     connect(m_ownFont, &QCheckBox::toggled, this, [this](bool isOn) {
-        const QString family = isOn ? m_fonts->chosen() : QString();
-        change([&family](ThemeStyle &style) { style.fontName = family; });
+        const std::optional<QString> family = isOn ? std::optional(m_fonts->chosen()) : std::nullopt;
+        change([&family](PartValues &part) { part.font = family; });
     });
     connect(m_ownSize, &QCheckBox::toggled, this, [this](bool isOn) {
         const std::optional<int> size = isOn ? std::optional(m_size->value()) : std::nullopt;
-        change([&size](ThemeStyle &style) { style.fontSize = size; });
+        change([&size](PartValues &part) { part.size = size; });
     });
     connect(m_lineSpacing, &QSpinBox::valueChanged, this, [this](int pixels) {
-        change([pixels](ThemeStyle &style) { style.lineSpacing = pixels; });
+        change([pixels](PartValues &part) { part.lineSpacing = pixels; });
     });
     connect(m_bold, &QCheckBox::toggled, this, [this](bool isOn) { takeBits(boldBit, isOn); });
     connect(m_italic, &QCheckBox::toggled, this, [this](bool isOn) { takeBits(italicBit, isOn); });
@@ -207,33 +230,37 @@ void ThemePage::followColors(ColorChoice *text, ColorChoice *background)
 {
     connect(text, &ColorChoice::changed, this, [this, text] {
         // Every change shows the page again.
-        const std::optional<QColor> color = text->color();
-        const bool isOn = text->isOn();
-        if (m_part == selectedText()) {
-            m_edited.setSelectionColor(isOn);
-            if (!isOn)
-                return;
-        }
-        change([&](ThemeStyle &changed) {
-            changed.writtenForeground = color;
-            changed.countedColours = isOn ? changed.countedColours | 1 : changed.countedColours & ~1;
-        });
-    });
-    connect(background, &ColorChoice::changed, this, [this, background] {
-        if (isFoldMargin(m_part)) {
-            change([background](ThemeStyle &changed) {
-                // Two different colors stay until the user chooses another one.
-                if (!changed.writtenForeground || !changed.writtenBackground || background->color() != foldMarginColor(changed))
-                    changed.writtenForeground = changed.writtenBackground = background->color();
-                changed.countedColours = background->isOn() ? changed.countedColours | bothColors : changed.countedColours & ~bothColors;
-            });
+        const QColor color = text->color().value_or(QColor(Qt::black));
+        if (m_part != selectedText()) {
+            takeColor({part_colors::Text}, text->isOn(), color);
             return;
         }
-        change([background](ThemeStyle &changed) {
-            changed.writtenBackground = background->color();
-            changed.countedColours = background->isOn() ? changed.countedColours | 2 : changed.countedColours & ~2;
-        });
+        // Its tick box says whether selected text has the color of the theme, in every theme.
+        const bool isOn = text->isOn();
+        const ThemeStyle *style = m_edited.style(m_part);
+        const bool isOther = isOn && (style == nullptr || style->foreground != color);
+        m_edited.setSelectionColor(isOn);
+        if (isOther)
+            m_edited.setColor(m_part, part_colors::Text, color);
     });
+    connect(background, &ColorChoice::changed, this, [this, background] {
+        takeColor(backgroundsOf(m_part), background->isOn(), background->color().value_or(QColor(Qt::white)));
+    });
+}
+
+void ThemePage::takeColor(const std::vector<part_colors::Kind> &kinds, bool isOn, const QColor &color)
+{
+    const bool wasOn = std::any_of(kinds.begin(), kinds.end(), [this](part_colors::Kind kind) { return m_edited.hasOwnColor(m_part, kind); });
+    if (!isOn) {
+        m_edited.switchOff(m_part, kinds);
+    } else if (!wasOn) {
+        m_edited.switchOn(m_part, kinds, color);
+    } else {
+        change([&](PartValues &part) {
+            for (const part_colors::Kind kind : kinds)
+                (kind == part_colors::Text ? part.text : part.background) = color;
+        });
+    }
 }
 
 void ThemePage::addAllStyles()
@@ -266,9 +293,13 @@ std::vector<ThemePage::Listed> ThemePage::listed() const
 {
     std::vector<Listed> all{{normalText(), normalText().name}};
     if (m_language.isEmpty()) {
-        for (const ThemeStyle &style : everyStyle().globals) {
-            if (style.name != normalText().name)
-                all.push_back({{{}, 0, style.name}, style.name});
+        for (const StandardColor color : standard_colors::all())
+            all.push_back({{{}, 0, standard_colors::nameOf(color)}, standard_colors::nameOf(color)});
+        for (const theme_parts::General &part : theme_parts::general()) {
+            // One name of the theme files has no place in the program. The values for all styles have none at the root, where off means normal text.
+            const bool hasPlace = part.name == all_styles::overrideName || layered_theme::root(false).general.contains(part.name);
+            if (part.name != normalText().name && own_parts::find(part.name) == nullptr && hasPlace)
+                all.push_back({{{}, 0, part.name}, part.name});
         }
         for (const own_parts::Part &part : own_parts::all()) {
             const auto before = std::find_if(all.begin(), all.end(), [&part](const Listed &one) { return one.fileName == part.after; });
@@ -276,15 +307,9 @@ std::vector<ThemePage::Listed> ThemePage::listed() const
         }
         return all;
     }
-    // Also what the theme that is edited has more.
-    for (const TextTheme *theme : {&everyStyle(), &m_edited.theme()}) {
-        const LexerTheme *lexer = theme->lexer(m_language);
-        if (lexer == nullptr)
-            continue;
+    if (const LexerTheme *lexer = m_edited.theme().lexer(m_language)) {
         for (const ThemeStyle &style : lexer->styles) {
-            // The program has no use for the selected line of some themes.
-            constexpr int selectedResult = 5;
-            if (m_language == result_look::language && style.id == selectedResult)
+            if (!isUsed(m_language, style.id))
                 continue;
             const ThemePart part{m_language, style.id, {}};
             if (std::none_of(all.begin(), all.end(), [&part](const Listed &one) { return one.part == part; }))
@@ -402,6 +427,8 @@ std::optional<ThemePart> ThemePage::find(EditedTheme &edited, const QString &lan
     for (const ThemeStyle &style : styles) {
         if (lexer == nullptr && !isUsed(style.name))
             continue;  // a later step
+        if (lexer != nullptr && !isUsed(language, style.id))
+            continue;
         const ThemePart part = lexer == nullptr ? ThemePart{{}, 0, style.name} : ThemePart{language, style.id, {}};
         for (const QString &name : {lexer == nullptr ? style_names::ofGlobal(style.name) : style_names::ofLanguage(language, style.id), style.name}) {
             if (name.compare(words, Qt::CaseInsensitive) == 0)
@@ -424,26 +451,26 @@ void ThemePage::choose(const ThemePart &part)
 
 void ThemePage::showColors(const ThemeStyle &style, bool isUsable, bool canBeSame)
 {
-    // With the values for all styles in it, as the tabs show it.
-    const TextTheme &theme = m_edited.styler().theme();
-    const LexerTheme *lexer = theme.lexer(m_part.language);
-    const ThemeStyle *inUse = m_part.language.isEmpty() ? theme.global(m_part.name) : nullptr;
-    if (lexer != nullptr) {
-        const auto found = std::find_if(lexer->styles.begin(), lexer->styles.end(), [this](const ThemeStyle &one) { return one.id == m_part.style; });
-        inUse = found == lexer->styles.end() ? nullptr : &*found;
-    }
     const AllStyles &all = m_edited.allStyles();
+    const PartValues own = m_edited.own(m_part);
     const auto show = [&](std::initializer_list<ColorChoice *> choices, part_colors::Kind kind, bool isSame) {
         const bool isText = kind == part_colors::Text;
-        const bool isBoth = !isText && isFoldMargin(m_part);
-        const std::optional<QColor> written = isBoth ? foldMarginColor(style) : isText ? style.writtenForeground : style.writtenBackground;
-        const bool isLeftOut = isText && m_part == selectedText() && !m_edited.hasSelectionColor();
-        const bool isOn = written.has_value() && (style.countedColours & (isBoth ? bothColors : kind)) != 0 && !isLeftOut;
-        std::optional<QColor> without = inUse == nullptr || isOn || isLeftOut ? std::nullopt : isText ? inUse->foreground : inUse->background;
-        if (!without && isUsable)
-            without = colorWithout(theme, m_part, kind);
+        // Of two different ones the background is shown, unless only the other is on.
+        const std::optional<QColor> written = isText || (isFoldMargin(m_part) && !own.background) ? own.text : own.background;
+        // The one color that Settings can switch off: what the theme has is there when it is switched on.
+        const bool isOfSettings = isText && m_part == selectedText();
+        const bool isOn = isOfSettings ? m_edited.hasSelectionColor() : written.has_value();
+        std::optional<QColor> without;
+        if (isUsable && !isOn && !isOfSettings) {
+            // The value for all styles, as the tabs show it.
+            const TextTheme &shown = m_edited.styler().theme();
+            if (const ThemeStyle *same = canBeSame && isSame ? shown.global(all_styles::overrideName) : nullptr)
+                without = isText ? same->foreground.value_or(shown.normalText()) : same->background.value_or(shown.normalBackground());
+            else
+                without = m_edited.colorAbove(m_part, kind);
+        }
         for (ColorChoice *each : choices) {
-            each->show(written, isOn, m_part != normalText(), without, isText ? theme.normalText() : theme.normalBackground());
+            each->show(isOfSettings ? style.foreground : written, isOn, true, without, isText ? m_edited.theme().normalText() : m_edited.theme().normalBackground());
             setUsable(each, isUsable && !(canBeSame && isSame));
         }
     };
@@ -451,10 +478,40 @@ void ThemePage::showColors(const ThemeStyle &style, bool isUsable, bool canBeSam
     show({m_background, m_inside}, part_colors::Background, all.hasBackground);
 }
 
+// Where the colors come from that the part doesn't have itself.
+void ThemePage::showSource()
+{
+    QStringList lines;
+    const AllStyles &all = m_edited.allStyles();
+    for (const auto &[kind, member, isSame] : {std::tuple(part_colors::Text, &PartValues::text, all.hasForeground), std::tuple(part_colors::Background, &PartValues::background, all.hasBackground)}) {
+        if (m_part.language.isEmpty() || m_edited.isDamaged() || isSame || (colorsOf(m_part) & kind) == 0)
+            continue;
+        const theme_parts::Language *language = theme_parts::language(m_part.language);
+        const theme_parts::Part *part = language == nullptr ? nullptr : language->part(m_part.style);
+        QString line;
+        switch (layered_theme::sourceOf(m_edited.layers(), m_part.language, m_part.style, member)) {
+        case layered_theme::Source::Itself:
+            continue;
+        case layered_theme::Source::StandardColor:
+            line = QCoreApplication::translate("ThemeEditor", "From %1 in All languages").arg(style_names::ofGlobal(standard_colors::nameOf(part == nullptr ? StandardColor::None : part->standard)));
+            break;
+        case layered_theme::Source::NormalText:
+            line = QCoreApplication::translate("ThemeEditor", "From %1 in All languages").arg(style_names::ofGlobal(normalText().name));
+            break;
+        case layered_theme::Source::Program:
+            line = QCoreApplication::translate("ThemeEditor", "From the standard colors of Chrono Text");
+            break;
+        }
+        if (!lines.contains(line))
+            lines += line;
+    }
+    m_source->setText(lines.join(QLatin1Char('\n')));
+    m_source->setVisible(!lines.isEmpty());
+}
+
 void ThemePage::showPart()
 {
     const ThemeStyle *found = m_edited.isDamaged() ? nullptr : m_edited.style(m_part);
-    const bool isOurs = m_part.language.isEmpty() && own_parts::find(m_part.name) != nullptr;
     const ThemeStyle style = withFont(m_part.language, found == nullptr ? ThemeStyle() : *found);
     const bool isNormalText = m_part == normalText();
     const bool isOfLanguage = !m_part.language.isEmpty();
@@ -465,8 +522,9 @@ void ThemePage::showPart()
     const AllStyles &all = m_edited.allStyles();
     const bool canBeSame = isOfLanguage || isNormalText;
     const auto isOwn = [canBeSame](bool isSame) { return !(canBeSame && isSame); };
-    showColors(style, (found != nullptr || isOurs) && !m_edited.isDamaged(), canBeSame);
-    showRows(style);
+    showColors(style, !m_edited.isDamaged(), canBeSame);
+    showSource();
+    showRows();
     showFont(style, isNormalText);
     // Settings › Text area › Theme can give every part its own font, size and line spacing.
     const bool themesDecide = m_edited.styler().textFont().themesDecide;
@@ -476,45 +534,31 @@ void ThemePage::showPart()
     setUsable(m_bold, style.hasFont && isOwn(all.isBold));
     setUsable(m_italic, style.hasFont && isOwn(all.isItalic));
     setUsable(m_underline, style.hasFont && isOwn(all.isUnderlined));
-    showNotes(found != nullptr || isOurs, canBeSame && all != AllStyles());
+    showNotes(canBeSame && all != AllStyles());
 }
 
-void ThemePage::showRows(const ThemeStyle &style)
+void ThemePage::showRows()
 {
-    const LexerTheme *lexer = everyStyle().lexer(m_part.language);
-    const std::vector<ThemeStyle> &styles = lexer == nullptr ? everyStyle().globals : lexer->styles;
-    const auto found = std::find_if(styles.begin(), styles.end(), [this](const ThemeStyle &one) {
-        return m_part.language.isEmpty() ? one.name == m_part.name : one.id == m_part.style;
-    });
-    const ThemeStyle *usual = found == styles.end() ? nullptr : &*found;
-    const ThemeStyle *rows = m_edited.isDamaged() && usual != nullptr ? usual : &style;
     const bool isSign = m_part.language.isEmpty() && m_part.name == own_parts::bookmarkSign;
-    // Also a color that this theme doesn't have, when the part can have one.
-    const own_parts::Part *ours = m_part.language.isEmpty() ? own_parts::find(m_part.name) : nullptr;
-    const bool isThere = m_edited.isDamaged() || m_edited.style(m_part) != nullptr;
-    const auto can = [&](std::optional<QColor> ThemeStyle::*written) { return isThere && ((rows->*written).has_value() || (usual != nullptr && (usual->*written).has_value())); };
-    setShown(m_foreground, (ours != nullptr || can(&ThemeStyle::writtenForeground)) && !isSign && !isFoldMargin(m_part));
-    setShown(m_background, (ours != nullptr ? ours->hasBackground : can(&ThemeStyle::writtenBackground)) && !isSign);
+    const int colors = colorsOf(m_part);
+    setShown(m_foreground, (colors & part_colors::Text) != 0 && !isSign && !isFoldMargin(m_part));
+    setShown(m_background, (colors & part_colors::Background) != 0 && !isSign);
     setShown(m_edge, isSign);
     setShown(m_inside, isSign);
+    const ThemeStyle *style = m_edited.style(m_part);
     for (QWidget *each : std::initializer_list<QWidget *>{m_font, m_size, m_bold, m_italic, m_underline})
-        setShown(each, rows->hasFont || style.hasFont);
+        setShown(each, style != nullptr && style->hasFont);
     setShown(m_lineSpacing, m_language.isEmpty() && m_part == normalText());
 }
 
-void ThemePage::showNotes(bool hasStyle, bool isSameForAll)
+void ThemePage::showNotes(bool isSameForAll)
 {
     const bool isDamaged = m_edited.isDamaged();
     m_damaged->setText(isDamaged ? QCoreApplication::translate("ThemeEditor", "This theme file is damaged: %1").arg(text_themes::ownFile(m_edited.name())) : QString());
     m_damaged->setVisible(isDamaged);
     m_everywhere->setVisible(m_part.language.isEmpty() && !m_language.isEmpty());
-    QString text;
-    if (!hasStyle && !isDamaged)
-        text = QCoreApplication::translate("ThemeEditor", "This theme has no style of its own for this part.");
-    else if (hasStyle && isSameForAll)
-        text = QCoreApplication::translate("ThemeEditor", "What is grey is the same for all styles, see \"All languages\".");
-    m_note->setText(text);
-    m_note->setVisible(!text.isEmpty());
+    m_note->setText(QCoreApplication::translate("ThemeEditor", "What is grey is the same for all styles, see \"All languages\"."));
+    m_note->setVisible(isSameForAll && !isDamaged);
 }
 
 void ThemePage::showFont(const ThemeStyle &style, bool isNormalText)
@@ -524,16 +568,16 @@ void ThemePage::showFont(const ThemeStyle &style, bool isNormalText)
     const bool fromSettings = !settings.themesDecide;
     // A part without a font or size of its own has those of normal text as the tabs show it; MS-DOS Style has its own.
     const ThemeStyle *inUse = m_edited.isDamaged() ? nullptr : m_edited.style(normalText());
-    // As the theme file has it: an empty value is none of its own.
-    const ThemeStyle *written = m_edited.isDamaged() ? nullptr : m_edited.style(m_part);
+    const PartValues own = m_edited.isDamaged() ? PartValues() : m_edited.own(m_part);
+    const ThemeStyle *complete = m_edited.isDamaged() ? nullptr : m_edited.style(m_part);
     // The rule of the text itself, so the grey value is what the part really has (MS-DOS Style's own size only while it has no font of its own).
-    const ThemeStyle unset = withFont(m_part.language, written == nullptr ? ThemeStyle() : *written);
+    const ThemeStyle unset = withFont(m_part.language, complete == nullptr ? ThemeStyle() : *complete);
     const QString normalFamily = !unset.fontName.isEmpty() ? unset.fontName : inUse != nullptr && !inUse->fontName.isEmpty() ? inUse->fontName : availableFont(settings.family);
     const int normalSize = unset.fontSize.value_or(0) > 0 ? *unset.fontSize : inUse != nullptr && inUse->fontSize.value_or(0) > 0 ? *inUse->fontSize : settings.size;
-    const bool hasOwnFamily = written != nullptr && !written->fontName.isEmpty();
-    const bool hasOwnSize = written != nullptr && written->fontSize.value_or(0) > 0;
-    QString family = hasOwnFamily ? written->fontName : normalFamily;
-    int size = hasOwnSize ? *written->fontSize : normalSize;
+    const bool hasOwnFamily = own.font.has_value();
+    const bool hasOwnSize = own.size.has_value();
+    QString family = own.font.value_or(normalFamily);
+    int size = own.size.value_or(normalSize);
     if (isNormalText) {
         family = style.fontName.isEmpty() ? availableFont(settings.family) : style.fontName;
         size = style.fontSize.value_or(0) > 0 ? *style.fontSize : settings.size;
@@ -549,7 +593,7 @@ void ThemePage::showFont(const ThemeStyle &style, bool isNormalText)
         if (const int shown = std::clamp(size, PrintSettings::leastSize, PrintSettings::mostSize); m_size->value() != shown)
             m_size->setValue(shown);
     }
-    // Normal text has no tick boxes, as its colors: its font and size are always its own.
+    // Normal text has no tick boxes here: its font and size are always its own.
     for (const auto &[box, field, isOwn] : {std::tuple<QCheckBox *, QWidget *, bool>(m_ownFont, m_font, hasOwnFamily), std::tuple<QCheckBox *, QWidget *, bool>(m_ownSize, m_size, hasOwnSize)}) {
         const QSignalBlocker quiet(box);
         box->setChecked(isNormalText || isOwn);
@@ -568,7 +612,7 @@ void ThemePage::showFont(const ThemeStyle &style, bool isNormalText)
     }
 }
 
-void ThemePage::change(const std::function<void(ThemeStyle &)> &one)
+void ThemePage::change(const std::function<void(PartValues &)> &one)
 {
     m_edited.change(m_part, one);
 }
@@ -576,19 +620,17 @@ void ThemePage::change(const std::function<void(ThemeStyle &)> &one)
 void ThemePage::takeSize(int shown)
 {
     const std::optional<int> size = shown;
-    const ThemeStyle *style = m_edited.style(m_part);
-    if (style != nullptr && style->fontSize != size)
-        change([&](ThemeStyle &changed) { changed.fontSize = size; });
+    if (m_edited.own(m_part).size != size)
+        change([&size](PartValues &part) { part.size = size; });
 }
 
 void ThemePage::takeBits(int bit, bool isOn)
 {
     const ThemeStyle *base = m_edited.style(normalText());
+    const ThemeStyle *style = m_edited.style(m_part);
     const int before = base == nullptr ? 0 : base->fontStyle.value_or(0);
-    change([&](ThemeStyle &style) {
-        const int bits = style.fontStyle.value_or(before);
-        style.fontStyle = isOn ? bits | bit : bits & ~bit;
-    });
+    const int bits = style == nullptr ? before : style->fontStyle.value_or(before);
+    change([&](PartValues &part) { part.style = isOn ? bits | bit : bits & ~bit; });
 }
 
 void ThemePage::showAll()

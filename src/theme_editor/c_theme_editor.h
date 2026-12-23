@@ -27,9 +27,10 @@ class QPushButton;
 class QToolButton;
 
 // --- Version ------------------------------------------------------------
-// c_theme_editor.h 1.0.133
+// c_theme_editor.h 1.2.155
 
 // --- Version history ----------------------------------------------------
+// v1.2.155: Exports a theme for this program or for others
 // v1.0.133: Uses the Chrono C++ library
 // v0.1.68: The list of More... is gone
 // v0.1.64: The languages have their names of the Language menu; a new theme says what it is a copy of
@@ -44,11 +45,18 @@ namespace chrono_text {
 
 class ThemePage;
 
+// Where a theme goes, and whether it is one for other programs; an empty path: cancelled.
+struct ThemeExport {
+    ThemeExport(const QString &file = {}) : path(file), isForOthers(file.endsWith(QLatin1String(".xml"), Qt::CaseInsensitive)) {}
+    QString path;
+    bool isForOthers;
+};
+
 // The windows that ask for files. The tests put their own in their place.
 struct ThemeFileDialogs {
     // Empty when cancelled.
     std::function<QStringList(QWidget *parent, const QString &folder)> chooseImports;
-    std::function<QString(QWidget *parent, const QString &proposed)> chooseExport;
+    std::function<ThemeExport(QWidget *parent, const QString &proposed)> chooseExport;
 };
 
 // Settings › Theme Editor...: makes and changes themes. The languages stand in the sidebar, "All languages" first; the theme to

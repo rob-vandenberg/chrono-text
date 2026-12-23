@@ -15,6 +15,9 @@
 // You should have received a copy of the GNU Affero General Public License
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 
+#include "documents/layered_theme.h"
+#include "documents/theme_json.h"
+#include "documents/theme_files.h"
 #include "application_setup.h"
 #include "chrono/message_box/c_message_box.h"
 #include "custom_texts/custom_texts.h"
@@ -71,9 +74,10 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// test_import_export.cpp 1.0.143
+// test_import_export.cpp 1.2.155
 
 // --- Version history ----------------------------------------------------
+// v1.2.155: The themes are JSON files; XML ones are converted
 // v1.0.143: Export takes the themes for light and dark mode
 // v1.0.133: Uses the Chrono C++ library
 // v0.2.123: The new default themes, Chrono Light and Chrono Dark
@@ -213,9 +217,9 @@ QByteArray TestImportExport::read(const QString &name) const
 
 QByteArray TestImportExport::theme(const char *color)
 {
-    QFile file(text_themes::shippedFile(text_themes::lightDefault));
-    QByteArray text = file.open(QIODevice::ReadOnly) ? file.readAll() : QByteArray();
-    return text.replace(text.indexOf("fgColor=\"") + 9, 6, color);
+    LayeredTheme theme = *theme_files::shipped(text_themes::lightDefault);
+    theme.languages["cpp"].parts[5].text = QColor(QLatin1Char('#') + QLatin1String(color));
+    return theme_json::write(theme);
 }
 
 void TestImportExport::during(const std::vector<Step> &steps, const std::function<void()> &action)
@@ -389,8 +393,10 @@ void TestImportExport::theShortcutsFile()
 // Everything that the files hold comes back after all settings were deleted.
 void TestImportExport::exportDeleteImport()
 {
-    write(configuration + "themes/Mine.xml", theme("123456"));
-    write(configuration + "themes/Zenburn.xml", theme("654321"));
+    write(configuration + "themes/Mine.json", theme("123456"));
+    LayeredTheme zenburn = *theme_files::shipped("Zenburn.json");
+    zenburn.languages["cpp"].parts[5].text = QColor(0x65, 0x43, 0x21);
+    QVERIFY(theme_files::save("Zenburn.json", zenburn));
     m_window->textStyler()->readThemesAgain();
     // Every setting of 0.2.96 that differs from the default, with its own shortcuts and custom text.
     write("old.json", read(QStringLiteral(TEST_FOLDER "/export_of_0.2.96.json")));
@@ -419,7 +425,7 @@ void TestImportExport::exportDeleteImport()
     exportAll();
     QCOMPARE(QDir(at("out")).entryList(QDir::Files, QDir::Name), files);
     for (const QString &file : files) {
-        if (file.endsWith(".xml")) {
+        if (!file.contains("settings") && !file.contains("shortcuts")) {  // a theme
             QCOMPARE(read("out/" + file), before[file]);
             continue;
         }
@@ -470,8 +476,12 @@ void TestImportExport::aFileOfTheVersionBefore()
     const QString textName = now.settings().value("custom-texts/1/id").toString();
     QVERIFY(!textName.isEmpty());
     for (auto each = given.begin(); each != given.end(); ++each) {
-        if (each.key() == "custom-texts/1/id" || each.key() == "themes/stylers.xml")  // that theme is classic-light.xml now, below
+        if (each.key() == "custom-texts/1/id" || each.key().startsWith("themes/"))  // the themes are JSON files now, below
             continue;
+        if (each.key().endsWith("-mode-colors")) {
+            QCOMPARE(now.settings().value(each.key()).toString(), text_themes::savedName(each.value().toString()));
+            continue;
+        }
         if (each.key() == "keyboard-shortcuts/Custom%20text%2Fone") {
             QCOMPARE(now.settings().value(KeyboardCommands::settingsKey(KeyboardCommands::customTextCommand(textName))).toString(), each.value().toString());
             continue;
@@ -484,8 +494,11 @@ void TestImportExport::aFileOfTheVersionBefore()
         QVERIFY2(isList ? now.settings().value(key).toStringList() == each.value().toStringList()
                         : now.settings().value(key).toString() == each.value().toString(), qPrintable(key));
     }
-    QCOMPARE(read(configuration + "themes/My own.xml"), given["themes/My own.xml"].toByteArray());
-    QCOMPARE(read(configuration + "themes/classic-light.xml"), given["themes/stylers.xml"].toByteArray());
+    for (const auto &[key, name] : {std::pair("themes/My own.xml", "My own.json"), std::pair("themes/stylers.xml", "classic-light.json")}) {
+        const std::optional<LayeredTheme> own = theme_files::read(at(configuration + "themes/" + name));
+        QVERIFY(own.has_value());
+        QVERIFY(own == theme_files::from(given[key].toByteArray(), name));
+    }
 }
 
 void TestImportExport::aFileOfTheVersionBeforeInTheWindows()
@@ -498,7 +511,7 @@ void TestImportExport::aFileOfTheVersionBeforeInTheWindows()
     QCOMPARE(m_appearance->scale(), 120);
     QCOMPARE(shown("File/New"), QString("Ctrl+N"));
     m_preferences->window()->okButton()->click();
-    QVERIFY(QFile::exists(at(configuration + "themes/My own.xml")));
+    QVERIFY(QFile::exists(at(configuration + "themes/My own.json")));
     m_preferences->openShortcuts();
     m_preferences->shortcutsWindow()->setFileDialogs(dialogs);
     during({press("OK")}, [this] { importFile(m_preferences->shortcutsWindow()); });
@@ -512,7 +525,7 @@ void TestImportExport::aFileOfTheVersionBeforeInTheWindows()
 void TestImportExport::eachWindowRefusesTheOther()
 {
     exportAll();
-    write("Nice.xml", theme("123456"));
+    write("Nice.json", theme("123456"));
     const auto given = [this](CSettingsWindow *window, const QString &file) {
         window->setFileDialogs({[this, file](QWidget *, const QString &) { return at(file); }, {}});
         during({press("OK")}, [window] { importFile(window); });
@@ -521,9 +534,9 @@ void TestImportExport::eachWindowRefusesTheOther()
     m_preferences->open();
     m_preferences->openShortcuts();
     QCOMPARE(given(m_preferences->window(), "out/" + today("shortcuts")), QString("This file has keyboard shortcuts. Import it in Keyboard Shortcuts, or with File › Import...."));
-    QCOMPARE(given(m_preferences->window(), "Nice.xml"), QString("This file has a theme. Import it in the Theme Editor, or with File › Import...."));
+    QCOMPARE(given(m_preferences->window(), "Nice.json"), QString("This file has a theme. Import it in the Theme Editor, or with File › Import...."));
     QCOMPARE(given(m_preferences->shortcutsWindow(), "out/" + today("settings")), QString("This file has settings. Import it in Preferences, or with File › Import...."));
-    QCOMPARE(given(m_preferences->shortcutsWindow(), "Nice.xml"), QString("This file has a theme. Import it in the Theme Editor, or with File › Import...."));
+    QCOMPARE(given(m_preferences->shortcutsWindow(), "Nice.json"), QString("This file has a theme. Import it in the Theme Editor, or with File › Import...."));
     write("text.json", "Dear reader");
     QCOMPARE(given(m_preferences->shortcutsWindow(), "text.json"), QString("This file has no keyboard shortcuts of Chrono Text, or it is damaged. Nothing was changed."));
     QCOMPARE(given(m_preferences->shortcutsWindow(), "gone.json"), QString("The file can't be read. Nothing was changed."));
@@ -541,7 +554,7 @@ void TestImportExport::theWindowExport()
                QCOMPARE(themes->note()->text(), QString("The themes for light and dark mode"));
                exporting->setFolderChooser([this](QWidget *, const QString &) { return at("out"); });
                exporting->browseButton()->click();
-               QCOMPARE(exporting->fileNames(), QStringList({today("settings"), today("shortcuts"), "Chrono Light.xml", "Chrono Dark.xml"}));
+               QCOMPARE(exporting->fileNames(), QStringList({today("settings"), today("shortcuts"), "Chrono Light.json", "Chrono Dark.json"}));
                themes->box()->setChecked(false);
                QVERIFY(exporting->exportButton()->isEnabled());
                exporting->ticks()[0]->box()->setChecked(false);
@@ -561,20 +574,20 @@ void TestImportExport::theWindowExport()
 
     // Once more, with themes of the user's own for light and dark mode, and one that is in neither: the folder is the
     // last one, and a file that is there is asked about.
-    write(configuration + "themes/Mine.xml", theme("123456"));
-    write(configuration + "themes/Broken one.xml", "no theme");
-    write(configuration + "themes/Other.xml", theme("654321"));
+    write(configuration + "themes/Mine.json", theme("123456"));
+    write(configuration + "themes/Broken one.json", "no theme");
+    write(configuration + "themes/Other.json", theme("654321"));
     m_window->textStyler()->readThemesAgain();
-    m_window->textStyler()->setModeThemes({"Mine.xml", "Broken one.xml"});
+    m_window->textStyler()->setModeThemes({"Mine.json", "Broken one.json"});
     write("out/" + today("shortcuts"), "an older one");
     during({[this](QWidget *window) {
                auto *exporting = qobject_cast<ExportWindow *>(window);
                QCOMPARE(exporting->folder(), at("out"));
                QCOMPARE(exporting->ticks()[2]->note()->text(), QString("The themes for light and dark mode"));
-               QCOMPARE(exporting->fileNames(), QStringList({today("settings"), today("shortcuts"), "Mine.xml"}));
+               QCOMPARE(exporting->fileNames(), QStringList({today("settings"), today("shortcuts"), "Mine.json"}));
                exporting->exportButton()->click();  // and Cancel
                QCOMPARE(read("out/" + today("shortcuts")), QByteArray("an older one"));
-               QVERIFY(!QFile::exists(at("out/Mine.xml")) && exporting->isVisible());
+               QVERIFY(!QFile::exists(at("out/Mine.json")) && exporting->isVisible());
                QTimer::singleShot(0, exporting->exportButton(), &QPushButton::click);
            },
             [this](QWidget *window) {
@@ -585,44 +598,44 @@ void TestImportExport::theWindowExport()
            [this] { m_window->actionFor(Command::Export)->trigger(); });
     QCOMPARE(m_messages.value(0), "These files are there already. Replace them?\n\n" + today("shortcuts"));
     QCOMPARE(m_messages.last(), QString("Not exported, because their theme files are damaged: Broken one."));
-    QCOMPARE(read("out/Mine.xml"), theme("123456"));
-    QVERIFY(!QFile::exists(at("out/Other.xml")));
+    QCOMPARE(read("out/Mine.json"), theme("123456"));
+    QVERIFY(!QFile::exists(at("out/Other.json")));
     QVERIFY(read("out/" + today("shortcuts")).contains("Application"));
 }
 
 void TestImportExport::exportTakesTheThemesOfLightAndDarkMode()
 {
     // A changed shipped theme for light mode is exported as it is now; the same theme for both modes is one file.
-    write(configuration + "themes/chrono-light.xml", theme("ABCDEF"));
+    write(configuration + "themes/chrono-light.json", theme("ABCDEF"));
     m_window->textStyler()->readThemesAgain();
-    m_window->textStyler()->setModeThemes({"chrono-light.xml", "chrono-light.xml"});
+    m_window->textStyler()->setModeThemes({"chrono-light.json", "chrono-light.json"});
     during({[this](QWidget *window) {
                auto *exporting = qobject_cast<ExportWindow *>(window);
                exporting->ticks()[0]->box()->setChecked(false);
                exporting->ticks()[1]->box()->setChecked(false);
-               QCOMPARE(exporting->fileNames(), QStringList({"Chrono Light.xml"}));
+               QCOMPARE(exporting->fileNames(), QStringList({"Chrono Light.json"}));
                exporting->folderField()->setText(at("out"));
                exporting->exportButton()->click();
            }},
            [this] { m_window->actionFor(Command::Export)->trigger(); });
-    QCOMPARE(QDir(at("out")).entryList(QDir::Files), QStringList("Chrono Light.xml"));
-    QCOMPARE(read("out/Chrono Light.xml"), theme("ABCDEF"));
+    QCOMPARE(QDir(at("out")).entryList(QDir::Files), QStringList("Chrono Light.json"));
+    QCOMPARE(read("out/Chrono Light.json"), theme("ABCDEF"));
 
     // An unchanged shipped theme for dark mode is exported as it comes with the program.
-    m_window->textStyler()->setModeThemes({"chrono-light.xml", "chrono-dark.xml"});
+    m_window->textStyler()->setModeThemes({"chrono-light.json", "chrono-dark.json"});
     QVERIFY(QDir().mkpath(at("out2")));
     during({[this](QWidget *window) {
                auto *exporting = qobject_cast<ExportWindow *>(window);
                exporting->ticks()[0]->box()->setChecked(false);
                exporting->ticks()[1]->box()->setChecked(false);
-               QCOMPARE(exporting->fileNames(), QStringList({"Chrono Light.xml", "Chrono Dark.xml"}));
+               QCOMPARE(exporting->fileNames(), QStringList({"Chrono Light.json", "Chrono Dark.json"}));
                exporting->folderField()->setText(at("out2"));
                exporting->exportButton()->click();
            }},
            [this] { m_window->actionFor(Command::Export)->trigger(); });
     QFile shipped(text_themes::shippedFile(text_themes::darkDefault));
     QVERIFY(shipped.open(QIODevice::ReadOnly));
-    QCOMPARE(read("out2/Chrono Dark.xml"), shipped.readAll());
+    QCOMPARE(read("out2/Chrono Dark.json"), shipped.readAll());
 }
 
 void TestImportExport::aFolderThatCantBeWritten()
@@ -665,11 +678,13 @@ void TestImportExport::whatCantBeImported()
 {
     write("text.json", "Dear reader");
     write("mail.json", "{\"Application\": {\"Name\": \"Chrono Mail\"}, \"Settings\": {}}");
-    write(".xml", theme("123456"));
-    write("odd.txt", theme("123456"));  // a theme, whatever its name
-    write(configuration + "themes/odd.xml", theme("111111"));
+    write(".json", theme("123456"));
+    // A theme of before 1.2.155 or of another program, whatever its name.
+    const QByteArray older = "<x><GlobalStyles><WidgetStyle name=\"Default Style\" styleID=\"32\" fgColor=\"123456\" bgColor=\"FFFFFF\"/></GlobalStyles></x>";
+    write("odd.txt", older);
+    write(configuration + "themes/odd.json", theme("111111"));
     QStringList files;
-    for (const char *each : {"text.json", "mail.json", ".xml", "gone.json", "odd.txt"})
+    for (const char *each : {"text.json", "mail.json", ".json", "gone.json", "odd.txt"})
         files << at(each);
     m_preferences->importAndExport().setFileChooser([files](QWidget *, const QString &, ImportChoices &) { return files; });
     during({[](QWidget *window) {
@@ -679,16 +694,18 @@ void TestImportExport::whatCantBeImported()
                QCOMPARE(importing->ticks()[0]->note()->text(), QString("odd.txt\nReplaces your own theme with this name."));
                QCOMPARE(importing->problems()->text(),
                         QString("Can't be imported:\ntext.json: has nothing that Chrono Text can import, or is damaged\nmail.json: has the settings of Chrono Mail\n"
-                                ".xml: is a theme, but its name can't be the name of a theme\ngone.json: can't be read"));
+                                ".json: is a theme, but its name can't be the name of a theme\ngone.json: can't be read"));
                importing->ticks()[0]->box()->setChecked(false);
                QVERIFY(!importing->importButton()->isEnabled());
                importing->cancelButton()->click();
            }},
            [this] { m_window->actionFor(Command::Import)->trigger(); });
-    QCOMPARE(read(configuration + "themes/odd.xml"), theme("111111"));
+    QCOMPARE(read(configuration + "themes/odd.json"), theme("111111"));
     importAll({"odd.txt"});
-    QCOMPARE(read(configuration + "themes/odd.xml"), theme("123456"));
-    QVERIFY(m_window->textStyler()->themeNames().contains("odd.xml"));
+    const std::optional<LayeredTheme> converted = theme_json::read(read(configuration + "themes/odd.json"));
+    QVERIFY(converted.has_value());
+    QCOMPARE(converted->general.at("Default Style").text, std::optional(QColor(0x12, 0x34, 0x56)));
+    QVERIFY(m_window->textStyler()->themeNames().contains("odd.json"));
 }
 
 void TestImportExport::theNewestOfTwo()
@@ -759,12 +776,12 @@ void TestImportExport::aPartThatFails()
     m_appearance->setScale(150);
     m_appearance->save();
     m_settings->sync();
-    write("Nice.xml", theme("123456"));
+    write("Nice.json", theme("123456"));
     QVERIFY(QFile::setPermissions(m_settings->fileName(), QFile::ReadOwner));
-    importAll({"out/" + today("settings"), "Nice.xml"}, {press("OK")});
+    importAll({"out/" + today("settings"), "Nice.json"}, {press("OK")});
     QCOMPARE(m_messages.last(), QString("Not imported:\nSettings: the file %1 can't be written").arg(m_settings->fileName()));
     QCOMPARE(m_appearance->scale(), 150);
-    QCOMPARE(read(configuration + "themes/Nice.xml"), theme("123456"));
+    QCOMPARE(read(configuration + "themes/Nice.json"), theme("123456"));
 }
 
 // Imports a file with these elements and returns the message.

@@ -22,6 +22,7 @@
 #include "chrono/sections_window/c_scale_slider.h"
 #include "settings_pages/settings_page.h"
 
+#include <QVariantMap>
 #include <QString>
 
 #include <optional>
@@ -30,9 +31,10 @@ class QComboBox;
 class QSettings;
 
 // --- Version ------------------------------------------------------------
-// colors_page.h 1.0.148
+// colors_page.h 1.2.155
 
 // --- Version history ----------------------------------------------------
+// v1.2.155: The names of the themes in a settings file of before
 // v1.0.148: Line spacing; showFontFields
 // v1.0.147: Font size is a number field
 // v1.0.133: Uses the Chrono C++ library
@@ -58,6 +60,8 @@ class FontFamilyList;
 
 // The themes the settings keep for light and dark mode; the defaults when there are none.
 ModeThemes keptModeThemes(const QSettings *settings);
+// In the settings of a file of Export: the themes by the names that their files have now.
+void nameThemeFiles(QVariantMap &values);
 // A theme that is gone is no longer kept: its mode has its default theme again.
 void forgetTheme(QSettings &settings, const QString &name);
 // A kept theme that has another name now.

@@ -20,9 +20,10 @@
 #include <QtGlobal>
 
 // --- Version ------------------------------------------------------------
-// style_names_a_to_e.cpp 0.1.65
+// style_names_a_to_e.cpp 1.2.155
 
 // --- Version history ----------------------------------------------------
+// v1.2.155: Names for the parts that not every theme file had
 // v0.1.65: Markdown, Dart, Zig and F#
 // v0.1.64: Initial release
 
@@ -73,6 +74,8 @@ const Table &namesFromAToE()
             {9, QT_TRANSLATE_NOOP("ThemeEditor", "Labels")},
             {10, QT_TRANSLATE_NOOP("ThemeEditor", "Comments")},
             {11, QT_TRANSLATE_NOOP("ThemeEditor", "Errors")},
+            {6, QT_TRANSLATE_NOOP("ThemeEditor", "Single characters without an end quote")},
+            {8, QT_TRANSLATE_NOOP("ThemeEditor", "Text without an end quote")},
         }},
         {"asn1", {
             {0, QT_TRANSLATE_NOOP("ThemeEditor", "Other text")},
@@ -104,6 +107,7 @@ const Table &namesFromAToE()
             {221, {ownWords, 6}},
             {222, {ownWords, 7}},
             {223, {ownWords, 8}},
+            {87, QT_TRANSLATE_NOOP("ThemeEditor", "Text without an end quote")},
         }},
         {"asm", {
             {0, QT_TRANSLATE_NOOP("ThemeEditor", "Other text")},
@@ -120,6 +124,7 @@ const Table &namesFromAToE()
             {11, QT_TRANSLATE_NOOP("ThemeEditor", "Comments after the word comment")},
             {12, QT_TRANSLATE_NOOP("ThemeEditor", "Text between single quotes")},
             {14, QT_TRANSLATE_NOOP("ThemeEditor", "Extra instructions of the processor")},
+            {13, QT_TRANSLATE_NOOP("ThemeEditor", "Text without an end quote")},
         }},
         {"autoit", {
             {0, QT_TRANSLATE_NOOP("ThemeEditor", "Other text")},

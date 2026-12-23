@@ -14,9 +14,10 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// theme_conversion.cpp 1.2.154
+// theme_conversion.cpp 1.2.155
 
 // --- Version history ----------------------------------------------------
+// v1.2.155: A part that the root theme colors itself keeps its look; a changed shipped theme keeps the standard colors of that
 // v1.2.154: Initial release
 
 namespace chrono_text {
@@ -183,7 +184,33 @@ std::map<StandardColor, PartValues> standardColors(const std::vector<GivenPart> 
     return result;
 }
 
-// What a part needs itself, to look as before in front of its standard color.
+// What a part has without colors of its own, but for normal text: its standard color, or that of the root theme for the part itself.
+PartValues behind(const LayeredTheme &theme, const GivenPart &part)
+{
+    if (const StandardColor color = standardOf(part); color != StandardColor::None) {
+        const auto found = theme.standard.find(color);
+        return found == theme.standard.end() ? PartValues() : found->second;
+    }
+    const auto &languages = layered_theme::root(theme.isDark).languages;
+    const auto language = languages.find(part.language);
+    if (language == languages.end())
+        return {};
+    const auto found = language->second.parts.find(part.number);
+    return found == language->second.parts.end() ? PartValues() : found->second;
+}
+
+// The parts that only the root theme colors, which the file doesn't name: they looked as normal text.
+void addUnnamed(std::vector<GivenPart> &parts, bool isDark)
+{
+    for (const auto &[language, values] : layered_theme::root(isDark).languages) {
+        for (const auto &[number, color] : values.parts) {
+            if (std::none_of(parts.begin(), parts.end(), [&](const GivenPart &each) { return each.language == language && each.number == number; }))
+                parts.push_back({language, number, {}});
+        }
+    }
+}
+
+// What a part needs itself, to look as before in front of what is behind it.
 PartValues ownValues(const GivenPart &part, const PartValues &standard, const Look &normal, const PartValues &normalFont)
 {
     PartValues own;
@@ -198,8 +225,11 @@ PartValues ownValues(const GivenPart &part, const PartValues &standard, const Lo
         own.font = part.values.font;
     if (hasProgramFont || part.values.size != normalFont.size)
         own.size = part.values.size;
-    if (part.values.style && (isDerived || *part.values.style != normalFont.style.value_or(0)))
+    const int plain = normalFont.style.value_or(0);
+    if (isDerived)
         own.style = part.values.style;
+    else if (const int style = part.values.style.value_or(plain); style != standard.style.value_or(plain))
+        own.style = style;
     return own;
 }
 
@@ -235,19 +265,21 @@ void keepShown(LayeredTheme &result, const TextTheme &before)
 
 namespace theme_conversion {
 
-LayeredTheme layered(const TextTheme &theme)
+LayeredTheme layered(const TextTheme &theme, const LayeredTheme *shipped)
 {
     LayeredTheme result;
     const Look normal{theme.normalText(), theme.normalBackground()};
-    result.isDark = part_colors::isDark(normal.background, normal.text);
-    for (const ThemeStyle &style : theme.globals)
-        result.general.try_emplace(style.name, givenBy(style));
+    result.isDark = shipped == nullptr ? part_colors::isDark(normal.background, normal.text) : shipped->isDark;
+    for (const ThemeStyle &style : theme.globals) {
+        if (standard_colors::named(style.name) == StandardColor::None)
+            result.general.try_emplace(style.name, givenBy(style));
+    }
     const PartValues normalFont = result.general[QStringLiteral("Default Style")];
-    const std::vector<GivenPart> parts = givenParts(theme);
-    result.standard = standardColors(parts, normal);
+    std::vector<GivenPart> parts = givenParts(theme);
+    result.standard = shipped == nullptr ? standardColors(parts, normal) : shipped->standard;
+    addUnnamed(parts, result.isDark);
     for (const GivenPart &part : parts) {
-        const auto standard = result.standard.find(standardOf(part));
-        const PartValues own = ownValues(part, standard == result.standard.end() ? PartValues() : standard->second, normal, normalFont);
+        const PartValues own = ownValues(part, behind(result, part), normal, normalFont);
         if (!own.isEmpty())
             result.languages[part.language].parts[part.number] = own;
     }

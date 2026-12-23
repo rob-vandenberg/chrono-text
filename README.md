@@ -5,7 +5,7 @@ A text editor for Linux, written in C++ with Qt 6 and Scintilla.
 Chrono Text colours the text of more than 90 programming and markup languages, and comes with light and dark themes
 that you can change in its own Theme Editor. It has tabs and two views side by side, search and replace in files,
 column editing, macros, bookmarks, folding, a change history in the margin, and keyboard shortcuts you can set
-yourself. Its theme files use a widely used XML format, so existing themes can be imported.
+yourself. Themes in a widely used XML format can be imported.
 
 ## Installing
 

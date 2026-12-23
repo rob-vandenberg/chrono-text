@@ -17,15 +17,17 @@
 
 #pragma once
 
+#include "documents/layered_theme.h"
 #include "documents/text_theme.h"
 
 #include <map>
 #include <optional>
 
 // --- Version ------------------------------------------------------------
-// theme_changes.h 0.1.62
+// theme_changes.h 1.2.155
 
 // --- Version history ----------------------------------------------------
+// v1.2.155: The changes are made in the layers of a theme
 // v0.1.62: A theme that gets another name
 // v0.1.61: The text of a theme with its changes
 // v0.1.60: What the theme was when it was opened or saved
@@ -42,18 +44,17 @@ class ThemeChanges
 public:
     explicit ThemeChanges(TextStyler &styler);
 
-    // The theme as the user has it now.
+    // The theme as the user has it now, with everything that its layers give, and what it gives itself.
     const TextTheme &theme(const QString &name);
+    const LayeredTheme &layers(const QString &name);
     // The user's own file can't be read as a theme: it can only be restored.
     bool isDamaged(const QString &name);
-    // The theme as it was when it was opened, last saved or restored.
-    const TextTheme &start(const QString &name);
     // A shipped theme that the user changed, or whose own copy is damaged.
     bool canBeRestored(const QString &name);
     // Only a shipped theme has defaults.
     static bool hasDefault(const QString &name);
 
-    void change(const QString &name, const TextTheme &theme);
+    void change(const QString &name, const LayeredTheme &theme);
     // The shipped theme again; the user's copy goes with save().
     void restore(const QString &name);
 
@@ -61,24 +62,21 @@ public:
     void revert();
     // The theme has another name; its changes stay.
     void rename(const QString &from, const QString &to);
-    // The text of the theme's file with its changes; empty when the file can't be read or changed.
-    std::optional<QByteArray> text(const QString &name);
     // Gives the files that could not be written; their changes stay.
     QStringList save();
 
 private:
     struct Entry {
-        TextTheme saved;
-        TextTheme now;
-        TextTheme start;
-        std::optional<TextTheme> shipped;
+        LayeredTheme saved;
+        LayeredTheme now;
+        TextTheme shown;  // the same, complete
+        std::optional<LayeredTheme> shipped;
         bool isDamaged = false;
         bool isRestored = false;  // the user's copy has to go
     };
 
     Entry &entry(const QString &name);
     static bool hasChanged(const Entry &entry);
-    static std::optional<QByteArray> text(const QString &name, const Entry &entry);
     static bool write(const QString &name, const Entry &entry);
 
     TextStyler &m_styler;

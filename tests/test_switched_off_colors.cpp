@@ -18,6 +18,7 @@
 #include "application_setup.h"
 #include "documents/document.h"
 #include "documents/document_tabs.h"
+#include "documents/layered_theme.h"
 #include "documents/part_colors.h"
 #include "documents/text_styler.h"
 #include "documents/text_theme.h"
@@ -36,9 +37,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_switched_off_colors.cpp 0.2.101
+// test_switched_off_colors.cpp 1.2.155
 
 // --- Version history ----------------------------------------------------
+// v1.2.155: A color that no layer has is off; the background is read where no letter reaches, also of )
 // v0.2.101: Initial release
 
 using namespace chrono_text;
@@ -53,7 +55,7 @@ private slots:
     void init();
     void cleanup();
 
-    void aMissingColorIsNotOff();
+    void aColorThatNoLayerHasIsOff();
     void theMarginsShowTheTextArea();
     void whatMustBeSeenHasItsStandardColor();
     void aBracketShowsTheLineWithTheCaret();
@@ -111,20 +113,20 @@ void TestSwitchedOffColors::turnOff(const QString &part, int kind)
     m_window->textStyler()->showChanged(m_window->textStyler()->themeInUse(), theme);
 }
 
-// In the upper left corner of a character, where no letter is.
+// At the left edge of a character, where no letter is: the upper end of ) starts one pixel further.
 QColor TestSwitchedOffColors::colorBehind(ScintillaEditBase *area, int place)
 {
     const QPoint corner(static_cast<int>(area->send(SCI_POINTXFROMPOSITION, 0, place)), static_cast<int>(area->send(SCI_POINTYFROMPOSITION, 0, place)));
-    return area->viewport()->grab().toImage().pixelColor(corner + QPoint(1, 1));
+    return area->viewport()->grab().toImage().pixelColor(corner + QPoint(0, 1));
 }
 
-void TestSwitchedOffColors::aMissingColorIsNotOff()
+void TestSwitchedOffColors::aColorThatNoLayerHasIsOff()
 {
-    ThemeStyle style;
-    style.countedColours = 0;
-    style.writtenForeground = Qt::red;
-    QVERIFY(part_colors::isOff(style, part_colors::Text));
-    QVERIFY(!part_colors::isOff(style, part_colors::Background));
+    LayeredTheme theme;
+    theme.general["Edge colour"].text = Qt::red;
+    const TextTheme complete = layered_theme::complete(theme);
+    QVERIFY(!part_colors::isOff(complete, "Edge colour", part_colors::Text));
+    QVERIFY(part_colors::isOff(complete, "Edge colour", part_colors::Background));
 }
 
 void TestSwitchedOffColors::theMarginsShowTheTextArea()

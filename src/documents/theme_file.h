@@ -17,27 +17,24 @@
 
 #pragma once
 
-#include "documents/text_theme.h"
+#include "documents/layered_theme.h"
 
 #include <QByteArray>
 
-#include <optional>
-
 // --- Version ------------------------------------------------------------
-// theme_file.h 0.2.99
+// theme_file.h 1.2.155
 
 // --- Version history ----------------------------------------------------
+// v1.2.155: Writes a whole theme for other programs; the own files of the program are JSON files (theme_json.h)
 // v0.2.99: Writes global styles that the file doesn't have yet
 // v0.1.58: Initial release
 
 namespace chrono_text {
 
-// Changes in the text of a theme file: only the values that differ are replaced, every other byte stays as it was.
+// A theme as a file for other programs. It has no layers there: every color of every part is in it.
 namespace theme_file {
 
-// The text with what differs between the two, which have the same styles, put in. `to` can have more global styles, behind the others. Empty when the text has no such style, or
-// would not read back as `to`.
-std::optional<QByteArray> changed(const QByteArray &text, const TextTheme &from, const TextTheme &to);
+QByteArray text(const LayeredTheme &theme);
 
 } // namespace theme_file
 

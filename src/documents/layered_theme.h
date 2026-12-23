@@ -10,9 +10,10 @@
 #include <optional>
 
 // --- Version ------------------------------------------------------------
-// layered_theme.h 1.2.154
+// layered_theme.h 1.2.155
 
 // --- Version history ----------------------------------------------------
+// v1.2.155: The root has colors of its own for parts that have no standard color; the standard colors are among the general parts of the complete theme
 // v1.2.154: Initial release
 
 namespace chrono_text {
@@ -47,7 +48,8 @@ struct LanguageValues {
 };
 
 // A theme as its file has it: only what it gives itself. Its layers, for the text color and the background each: a language, the standard color of the
-// part, normal text, and for each of these the root theme of the program behind it.
+// part, normal text, and for each of these the root theme of the program behind it. A few parts
+// without a standard color, as the colors of a terminal, have one of their own in the root theme, before normal text.
 struct LayeredTheme {
     bool isDark = false;
     // The shipped theme of which this holds the changes; empty for a theme of its own.
@@ -64,12 +66,20 @@ namespace layered_theme {
 // The program's own root theme, for dark or for light themes.
 const LayeredTheme &root(bool isDark);
 
-// The theme with everything that the layers give, as the text area uses it. A color that every layer leaves out stays empty.
+// The theme with everything that the layers give, as the text area uses it. A color that every layer leaves out is off (part_colors.h). The standard
+// colors are among its global styles, by their names (standard_colors.h).
 TextTheme complete(const LayeredTheme &theme);
 
 // What a changed copy of a shipped theme holds, and the theme that such a copy makes of the shipped one.
 LayeredTheme changes(const QString &shippedName, const LayeredTheme &shipped, const LayeredTheme &now);
 LayeredTheme withChanges(const LayeredTheme &shipped, const LayeredTheme &changed);
+
+// What the layers above a part of a language give it, up to normal text; nothing when it has the color of that.
+std::optional<QColor> above(const LayeredTheme &theme, const QString &language, int number, std::optional<QColor> PartValues::*color);
+
+// The layer that a color of a language comes from.
+enum class Source { Itself, StandardColor, NormalText, Program };
+Source sourceOf(const LayeredTheme &theme, const QString &language, int number, std::optional<QColor> PartValues::*color);
 
 } // namespace layered_theme
 

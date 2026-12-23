@@ -22,6 +22,7 @@
 
 #include "documents/derived_styles.h"
 #include "documents/line_spacing.h"
+#include "documents/theme_files.h"
 
 #include <QCoreApplication>
 #include <QDir>
@@ -33,9 +34,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// text_theme.cpp 1.0.148
+// text_theme.cpp 1.2.155
 
 // --- Version history ----------------------------------------------------
+// v1.2.155: Themes are JSON files with layers; a theme says whether it is dark
 // v1.0.148: lineSpacing in place of lineHeight; a lineHeight of before is not read
 // v0.2.123: The new default themes, Chrono Light and Chrono Dark
 // v0.2.115: A line height of 100 that a theme names counts as its own
@@ -51,7 +53,7 @@ namespace chrono_text {
 
 namespace {
 
-const QString shippedFolder = QStringLiteral(":/data/themes/");
+const QString shippedFolder = QStringLiteral(":/data/editor-themes/");
 
 std::optional<QColor> colour(const QXmlStreamAttributes &attributes, const QString &name)
 {
@@ -91,6 +93,22 @@ ThemeStyle style(QXmlStreamReader &reader)
     style.keywordClass = attributes.value(QStringLiteral("keywordClass")).toString();
     style.extraWords = reader.readElementText(QXmlStreamReader::SkipChildElements).simplified();
     return style;
+}
+
+const QString extension = QStringLiteral(".json");
+const QString olderExtension = QStringLiteral(".xml");
+
+// The same theme as a file of now.
+QString asJson(const QString &name)
+{
+    return name.endsWith(olderExtension) ? name.chopped(olderExtension.size()) + extension : name;
+}
+
+void sort(QStringList &names, const QString &first)
+{
+    std::sort(names.begin(), names.end(), [](const QString &a, const QString &b) { return a.compare(b, Qt::CaseInsensitive) < 0; });
+    if (names.removeAll(first) != 0)
+        names.prepend(first);
 }
 
 QString settingsFolder()
@@ -161,7 +179,10 @@ std::optional<TextTheme> read(const QString &file)
     QFile input(file);
     if (!input.open(QIODevice::ReadOnly))
         return std::nullopt;
-    return parse(input.readAll());
+    const QByteArray text = input.readAll();
+    if (const std::optional<LayeredTheme> layered = theme_files::in(text))
+        return layered_theme::complete(*layered);
+    return parse(text);
 }
 
 std::optional<TextTheme> parse(const QByteArray &text)
@@ -199,14 +220,14 @@ QString savedName(const QString &name)
 {
     if (name == QStringLiteral("stylers.xml"))
         return lightDefault;
-    return name == QStringLiteral("DarkModeDefault.xml") ? darkDefault : name;
+    return name == QStringLiteral("DarkModeDefault.xml") ? darkDefault : asJson(name);
 }
 
 QString renamedFile(const QString &name)
 {
     if (name == QStringLiteral("stylers.xml"))
-        return QStringLiteral("classic-light.xml");
-    return name == QStringLiteral("DarkModeDefault.xml") ? QStringLiteral("classic-dark.xml") : name;
+        return QStringLiteral("classic-light.json");
+    return name == QStringLiteral("DarkModeDefault.xml") ? QStringLiteral("classic-dark.json") : asJson(name);
 }
 
 QString ownFile(const QString &name)
@@ -222,9 +243,11 @@ QString shippedFile(const QString &name)
 QStringList changedShipped()
 {
     QStringList changed;
-    for (const QString &name : QDir(shippedFolder).entryList({QStringLiteral("*.xml")}, QDir::Files)) {
-        if (QFileInfo::exists(ownFile(name)))
-            changed += ownFile(name);
+    for (const QString &name : QDir(shippedFolder).entryList({QLatin1Char('*') + extension}, QDir::Files)) {
+        for (const QString &each : {name, name.chopped(extension.size()) + olderExtension}) {
+            if (QFileInfo::exists(ownFile(each)))
+                changed += ownFile(each);
+        }
     }
     return changed;
 }
@@ -251,13 +274,19 @@ TextTheme load(const QString &name, const QString &otherwise)
 
 QStringList names()
 {
-    const QStringList pattern{QStringLiteral("*.xml")};
+    const QStringList pattern{QLatin1Char('*') + extension};
     QStringList all = QDir(shippedFolder).entryList(pattern, QDir::Files);
     all += QDir(settingsFolder() + QStringLiteral("themes")).entryList(pattern, QDir::Files);
-    all.removeAll(lightDefault);
     all.removeDuplicates();
-    std::sort(all.begin(), all.end(), [](const QString &a, const QString &b) { return a.compare(b, Qt::CaseInsensitive) < 0; });
-    all.prepend(lightDefault);
+    sort(all, lightDefault);
+    return all;
+}
+
+QStringList names(bool isDark)
+{
+    QStringList all = names();
+    all.removeIf([isDark](const QString &name) { return theme_files::isDark(name) != isDark; });
+    sort(all, isDark ? darkDefault : lightDefault);
     return all;
 }
 
@@ -267,9 +296,9 @@ QString shownName(const QString &name)
         return QCoreApplication::translate("Themes", "Chrono Light");
     if (name == darkDefault)
         return QCoreApplication::translate("Themes", "Chrono Dark");
-    if (name == QStringLiteral("classic-light.xml"))
+    if (name == QStringLiteral("classic-light.json"))
         return QCoreApplication::translate("Themes", "Classic Light");
-    if (name == QStringLiteral("classic-dark.xml"))
+    if (name == QStringLiteral("classic-dark.json"))
         return QCoreApplication::translate("Themes", "Classic Dark");
     return QFileInfo(name).completeBaseName();
 }

@@ -7,9 +7,10 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// theme_parts.h 1.2.154
+// theme_parts.h 1.2.155
 
 // --- Version history ----------------------------------------------------
+// v1.2.155: Which of the two colors a part can have
 // v1.2.154: Initial release
 
 namespace chrono_text {
@@ -17,11 +18,15 @@ namespace chrono_text {
 // Every part that a theme can give a look, from data/theme-parts.json: those of the whole text area and those of each language.
 namespace theme_parts {
 
+// The colors a part can have: 1 the text color, 2 the background.
+constexpr int bothColors = 3;
+
 struct Part {
     int number = 0;        // of the style in the language's lexer
     QString name;          // in the theme files of the reference program
     QString keywordClass;  // the list of words that have this look; empty for the others
     StandardColor standard = StandardColor::None;
+    int colors = bothColors;
 };
 
 struct Language {
@@ -38,12 +43,15 @@ struct General {
     QString name;
     int number = 0;
     bool hasFont = false;
+    int colors = bothColors;
 };
 
 const std::vector<Language> &languages();
 // Null for a language that isn't in the table.
 const Language *language(const QString &name);
 const std::vector<General> &general();
+// Null when there is no such part.
+const General *general(const QString &name);
 
 } // namespace theme_parts
 

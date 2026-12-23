@@ -31,9 +31,10 @@ class QWidget;
 class ScintillaEditBase;
 
 // --- Version ------------------------------------------------------------
-// sample_pieces.h 0.2.100
+// sample_pieces.h 1.2.155
 
 // --- Version history ----------------------------------------------------
+// v1.2.155: The standard colors
 // v0.2.100: Initial release
 
 namespace chrono_text {
@@ -41,6 +42,7 @@ namespace chrono_text {
 class CompletionList;
 class ParameterBox;
 class TextStyler;
+struct TextTheme;
 
 // What only the sample of All languages shows: the pieces of its text that look like a link, a mark or a match, its folded and its hidden lines, the signs
 // for spaces and line ends, the edge, a wrapped line, the list of Auto-Completion and the box of the parameters.
@@ -79,6 +81,7 @@ private:
     void fold();
     void hide();
     void showWords(const TextStyler &styler);
+    void showStandardColors(const TextTheme &theme);
     void addWindows(std::vector<SampleSpot> &spots) const;
 
     ScintillaEditBase *m_area;

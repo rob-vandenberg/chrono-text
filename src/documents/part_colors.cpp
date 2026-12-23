@@ -22,9 +22,10 @@
 #include <QStringList>
 
 // --- Version ------------------------------------------------------------
-// part_colors.cpp 1.0.142
+// part_colors.cpp 1.2.155
 
 // --- Version history ----------------------------------------------------
+// v1.2.155: A color that no layer of the theme has is off
 // v1.0.142: A margin without a background of its own has that of the margin in the program's own theme
 // v0.2.101: Initial release
 
@@ -33,11 +34,6 @@ namespace chrono_text {
 namespace part_colors {
 
 namespace {
-
-const std::optional<QColor> &written(const ThemeStyle &style, Kind kind)
-{
-    return kind == Text ? style.writtenForeground : style.writtenBackground;
-}
 
 std::optional<QColor> colorIn(const TextTheme &theme, const QString &name, Kind kind)
 {
@@ -115,7 +111,7 @@ QColor marginBackground(const QString &margin, const QColor &textBackground, con
 
 bool isOff(const ThemeStyle &style, Kind kind)
 {
-    return written(style, kind).has_value() && (style.countedColours & kind) == 0;
+    return (style.countedColours & kind) == 0;
 }
 
 bool isOff(const TextTheme &theme, const QString &name, Kind kind)

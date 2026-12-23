@@ -20,9 +20,10 @@
 #include <QtGlobal>
 
 // --- Version ------------------------------------------------------------
-// style_names_f_to_o.cpp 0.1.65
+// style_names_f_to_o.cpp 1.2.155
 
 // --- Version history ----------------------------------------------------
+// v1.2.155: Names for the parts that not every theme file had
 // v0.1.65: Markdown, Dart, Zig and F#
 // v0.1.64: Initial release
 
@@ -62,6 +63,7 @@ const Table &namesFromFToO()
             {12, QT_TRANSLATE_NOOP("ThemeEditor", "Operators between dots")},
             {13, QT_TRANSLATE_NOOP("ThemeEditor", "Labels")},
             {14, QT_TRANSLATE_NOOP("ThemeEditor", "Signs that continue a line")},
+            {5, QT_TRANSLATE_NOOP("ThemeEditor", "Text without an end quote")},
         }},
         {"fortran77", {
             {0, QT_TRANSLATE_NOOP("ThemeEditor", "Other text")},
@@ -78,6 +80,7 @@ const Table &namesFromFToO()
             {12, QT_TRANSLATE_NOOP("ThemeEditor", "Operators between dots")},
             {13, QT_TRANSLATE_NOOP("ThemeEditor", "Labels")},
             {14, QT_TRANSLATE_NOOP("ThemeEditor", "Signs that continue a line")},
+            {5, QT_TRANSLATE_NOOP("ThemeEditor", "Text without an end quote")},
         }},
         {"freebasic", {
             {0, QT_TRANSLATE_NOOP("ThemeEditor", "Other text")},
@@ -250,6 +253,7 @@ const Table &namesFromFToO()
             {205, {ownWords, 6}},
             {206, {ownWords, 7}},
             {207, {ownWords, 8}},
+            {51, QT_TRANSLATE_NOOP("ThemeEditor", "Text without an end quote")},
         }},
         {"kix", {
             {31, QT_TRANSLATE_NOOP("ThemeEditor", "Other text")},
@@ -275,6 +279,7 @@ const Table &namesFromFToO()
             {11, QT_TRANSLATE_NOOP("ThemeEditor", "Special characters")},
             {1, QT_TRANSLATE_NOOP("ThemeEditor", "Comments after ;")},
             {12, QT_TRANSLATE_NOOP("ThemeEditor", "Comments between #| and |#")},
+            {8, QT_TRANSLATE_NOOP("ThemeEditor", "Text without an end quote")},
         }},
         {"latex", {
             {0, QT_TRANSLATE_NOOP("ThemeEditor", "Text")},

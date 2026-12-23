@@ -64,9 +64,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_settings_of_languages.cpp 1.0.140
+// test_settings_of_languages.cpp 1.2.155
 
 // --- Version history ----------------------------------------------------
+// v1.2.155: The themes are JSON files
 // v1.0.140: The section numbers of the sections added in 0.3.128
 // v1.0.139: Localization is called Regional Formats
 // v1.0.133: Uses the Chrono C++ library
@@ -539,7 +540,7 @@ void TestSettingsOfLanguages::ownKeywordsColorAtOnce()
     applySettings();
     startProgram();
     QCOMPARE(styleAt(files()->openPath(path("a.html")), 1), SCE_H_TAG);
-    m_window->textStyler()->setModeThemes({"Monokai.xml", "Monokai.xml"});
+    m_window->textStyler()->setModeThemes({"Monokai.json", "Monokai.json"});
     QCOMPARE(styleAt(files()->openPath(path("a.html")), 1), SCE_H_TAG);
     languages = page();
     choose(languages, "html");

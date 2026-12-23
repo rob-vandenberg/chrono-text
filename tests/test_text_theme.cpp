@@ -9,9 +9,10 @@
 #include <QtTest>
 
 // --- Version ------------------------------------------------------------
-// test_text_theme.cpp 1.2.154
+// test_text_theme.cpp 1.2.155
 
 // --- Version history ----------------------------------------------------
+// v1.2.155: The themes are JSON files; the older ones can still be read
 // v1.2.154: The theme files stand with the tests
 // v0.2.123: The new default themes, Chrono Light and Chrono Dark
 // v0.0.19: Initial release
@@ -41,10 +42,10 @@ void TestTextTheme::initTestCase()
 
 void TestTextTheme::allThemesAreShippedAndRead()
 {
-    const QStringList shipped = QDir(QStringLiteral(":/data/themes")).entryList({"*.xml"});
+    const QStringList shipped = QDir(QStringLiteral(CHRONO_TEXT_OLD_THEMES)).entryList({"*.xml"});
     QCOMPARE(shipped.size(), 25);
     for (const QString &name : shipped) {
-        const std::optional<TextTheme> theme = text_themes::read(QStringLiteral(":/data/themes/") + name);
+        const std::optional<TextTheme> theme = text_themes::read(QStringLiteral(CHRONO_TEXT_OLD_THEMES "/") + name);
         QVERIFY2(theme.has_value(), qPrintable(name));
         QVERIFY2(theme->global(QStringLiteral("Default Style")) != nullptr, qPrintable(name));
     }
@@ -52,7 +53,7 @@ void TestTextTheme::allThemesAreShippedAndRead()
 
 void TestTextTheme::theClassicLightThemeHasTheReferenceColours()
 {
-    const TextTheme theme = text_themes::load("classic-light.xml");
+    const TextTheme theme = text_themes::load("classic-light.json");
     const LexerTheme *cpp = theme.lexer(QStringLiteral("cpp"));
     QVERIFY(cpp != nullptr);
     const auto style = [cpp](const QString &name) {
@@ -73,7 +74,7 @@ void TestTextTheme::theClassicLightThemeHasTheReferenceColours()
 
 void TestTextTheme::theClassicDarkThemeHasItsDefaultStyle()
 {
-    const TextTheme theme = text_themes::load("classic-dark.xml");
+    const TextTheme theme = text_themes::load("classic-dark.json");
     const ThemeStyle *defaultStyle = theme.global(QStringLiteral("Default Style"));
     QVERIFY(defaultStyle != nullptr);
     QCOMPARE(defaultStyle->foreground, std::optional<QColor>(QColor(0xDC, 0xDC, 0xCC)));
@@ -107,32 +108,32 @@ void TestTextTheme::theUsersOwnStylersWins()
     const QString folder = QStandardPaths::writableLocation(QStandardPaths::GenericConfigLocation) + "/chrono-text";
     QDir().mkpath(folder);
     QDir().mkpath(folder + "/themes");
-    QFile own(folder + "/themes/chrono-light.xml");
+    QFile own(folder + "/themes/chrono-light.json");
     QVERIFY(own.open(QIODevice::WriteOnly));
-    own.write("<?xml version=\"1.0\"?><Theme><GlobalStyles><WidgetStyle name=\"Default Style\" styleID=\"32\" fgColor=\"112233\" bgColor=\"445566\"/>"
-              "</GlobalStyles></Theme>");
+    own.write("{\"editor-theme\": {\"changes\": \"chrono-light.json\", \"theme\": \"light\", \"general\": {\"Normal text\": {\"text\": \"#112233\"}}}}");
     own.close();
     QCOMPARE(text_themes::find(text_themes::lightDefault), own.fileName());
     const TextTheme theme = text_themes::load(text_themes::lightDefault);
     QCOMPARE(theme.global("Default Style")->foreground, std::optional<QColor>(QColor(0x11, 0x22, 0x33)));
+    QCOMPARE(theme.global("Default Style")->background, std::optional<QColor>(QColor(Qt::white)));  // it has only the changes
     QVERIFY(QFile::remove(own.fileName()));
-    QCOMPARE(text_themes::find(text_themes::lightDefault), QString(":/data/themes/chrono-light.xml"));
+    QCOMPARE(text_themes::find(text_themes::lightDefault), QString(":/data/editor-themes/chrono-light.json"));
 }
 
 void TestTextTheme::theFourThemesOfTheProgramHaveTheirOwnName()
 {
     QCOMPARE(text_themes::shownName(text_themes::lightDefault), QString("Chrono Light"));
     QCOMPARE(text_themes::shownName(text_themes::darkDefault), QString("Chrono Dark"));
-    QCOMPARE(text_themes::shownName("classic-light.xml"), QString("Classic Light"));
-    QCOMPARE(text_themes::shownName("classic-dark.xml"), QString("Classic Dark"));
-    QCOMPARE(text_themes::shownName("Monokai.xml"), QString("Monokai"));
+    QCOMPARE(text_themes::shownName("classic-light.json"), QString("Classic Light"));
+    QCOMPARE(text_themes::shownName("classic-dark.json"), QString("Classic Dark"));
+    QCOMPARE(text_themes::shownName("Monokai.json"), QString("Monokai"));
     QCOMPARE(text_themes::names().first(), text_themes::lightDefault);
     // A setting of before: the old defaults are the new ones; a settings file's old default files are the classic ones.
     QCOMPARE(text_themes::savedName("stylers.xml"), text_themes::lightDefault);
     QCOMPARE(text_themes::savedName("DarkModeDefault.xml"), text_themes::darkDefault);
-    QCOMPARE(text_themes::savedName("Monokai.xml"), QString("Monokai.xml"));
-    QCOMPARE(text_themes::renamedFile("stylers.xml"), QString("classic-light.xml"));
-    QCOMPARE(text_themes::renamedFile("DarkModeDefault.xml"), QString("classic-dark.xml"));
+    QCOMPARE(text_themes::savedName("Monokai.xml"), QString("Monokai.json"));
+    QCOMPARE(text_themes::renamedFile("stylers.xml"), QString("classic-light.json"));
+    QCOMPARE(text_themes::renamedFile("DarkModeDefault.xml"), QString("classic-dark.json"));
 }
 
 void TestTextTheme::theShippedDataHoldsNoForbiddenName()

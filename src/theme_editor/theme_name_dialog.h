@@ -21,13 +21,16 @@
 #include "chrono_library.h"
 
 class QLabel;
+class QRadioButton;
+class QVBoxLayout;
 class QLineEdit;
 class QPushButton;
 
 // --- Version ------------------------------------------------------------
-// theme_name_dialog.h 1.0.133
+// theme_name_dialog.h 1.2.155
 
 // --- Version history ----------------------------------------------------
+// v1.2.155: A new theme with every box off, or a copy, for dark or light mode
 // v1.0.133: Uses the Chrono C++ library
 // v0.1.64: A sentence below the name
 // v0.1.62: Also for another name of a theme
@@ -35,7 +38,7 @@ class QPushButton;
 
 namespace chrono_text {
 
-// Asks for the name of a new theme. A name that can't be used gets a sentence that says why, and the window stays.
+// Asks for the name of a theme, and for a new one also what it starts with. A name that can't be used gets a sentence that says why, and the window stays.
 class ThemeNameDialog : public FixedDialog
 {
     Q_OBJECT
@@ -43,7 +46,18 @@ class ThemeNameDialog : public FixedDialog
 public:
     // `button`: the word on the button that takes the name; `proposed`: the name to start with; `renamed`: the file of the theme that gets
     // the name, which may keep its own.
-    ThemeNameDialog(const QString &title, const QString &button, const QString &proposed, QWidget *parent, const QString &renamed = {}, const QString &note = {});
+    ThemeNameDialog(const QString &title, const QString &button, const QString &proposed, QWidget *parent, const QString &renamed = {});
+
+    // For a new theme: asks whether it is an empty one or a copy of `copied`, the shown name of a theme, and for an empty one whether it is for dark
+    // mode. A copy keeps the mode of its original.
+    void askForStart(const QString &copied, bool isDark);
+    bool isCopy() const;
+    bool isDark() const;
+    QRadioButton *newChoice() const { return m_new; }
+    QRadioButton *copyChoice() const { return m_copy; }
+    QRadioButton *darkChoice() const { return m_dark; }
+    QRadioButton *lightChoice() const { return m_light; }
+
 
     QString name() const;
     QLineEdit *field() const { return m_field; }
@@ -55,9 +69,16 @@ private:
     void showProblem();
 
     QString m_renamed;
+    QLabel *m_label;
     QLineEdit *m_field;
     QLabel *m_problem;
     QPushButton *m_ok;
+    QPushButton *m_cancel;
+    QVBoxLayout *m_start;  // empty, except for a new theme
+    QRadioButton *m_new = nullptr;
+    QRadioButton *m_copy = nullptr;
+    QRadioButton *m_dark = nullptr;
+    QRadioButton *m_light = nullptr;
 };
 
 } // namespace chrono_text

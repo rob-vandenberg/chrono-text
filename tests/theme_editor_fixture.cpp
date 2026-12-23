@@ -18,9 +18,10 @@
 #include "theme_editor_fixture.h"
 
 // --- Version ------------------------------------------------------------
-// theme_editor_fixture.cpp 0.2.103
+// theme_editor_fixture.cpp 1.2.155
 
 // --- Version history ----------------------------------------------------
+// v1.2.155: A color whose box is off is ticked before another one is chosen
 // v0.2.103: Initial release (before this version in test_theme_editor.cpp)
 
 void ThemeEditorFixture::setUpProgram()
@@ -114,13 +115,15 @@ void ThemeEditorFixture::choosesFiles(const QStringList &imports, const QString 
     window()->setFileDialogs({[imports](QWidget *, const QString &) { return imports; }, [exported](QWidget *, const QString &) { return exported; }});
 }
 
-QString ThemeEditorFixture::name(const QString &typed, const std::function<void()> &action) const
+QString ThemeEditorFixture::name(const QString &typed, const std::function<void()> &action, bool isCopy) const
 {
     QString sentence;
     QTimer::singleShot(0, window(), [&] {
         auto *ask = qobject_cast<ThemeNameDialog *>(QApplication::activeModalWidget());
         QVERIFY(ask != nullptr);
         ask->field()->setText(typed);
+        if (isCopy)
+            ask->copyChoice()->click();
         ask->okButton()->click();
         sentence = ask->isVisible() ? ask->problem()->text() : QString();
         if (ask->isVisible())
@@ -139,6 +142,8 @@ void ThemeEditorFixture::reopen()
 
 void ThemeEditorFixture::choose(ColorChoice *choice, const QColor &color) const
 {
+    if (!choice->isOn())
+        choice->box()->click();
     QTimer::singleShot(0, choice, [color] {
         auto *dialog = qobject_cast<QColorDialog *>(QApplication::activeModalWidget());
         QVERIFY(dialog != nullptr);

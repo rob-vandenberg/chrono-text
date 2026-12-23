@@ -22,9 +22,10 @@
 
 
 // --- Version ------------------------------------------------------------
-// derived_styles.cpp 1.2.154
+// derived_styles.cpp 1.2.155
 
 // --- Version history ----------------------------------------------------
+// v1.2.155: These languages no longer follow a change of another language: the layers do that
 // v1.2.154: The fonts of these languages, for a theme with layers
 // v0.1.65: Initial release
 
@@ -199,21 +200,6 @@ void add(TextTheme &theme)
     for (const DerivedLanguage &language : languagesToDerive()) {
         if (theme.lexer(language.name) == nullptr)
             theme.lexers.push_back(derived(theme, language));
-    }
-}
-
-void follow(TextTheme &theme, const TextTheme &start, const QString &changedLanguage)
-{
-    for (const DerivedLanguage &language : languagesToDerive()) {
-        const LexerTheme *first = start.lexer(language.name);
-        const auto found = std::find_if(theme.lexers.begin(), theme.lexers.end(), [&language](const LexerTheme &each) { return each.name == language.name; });
-        if (first == nullptr || !first->isDerived || found == theme.lexers.end())
-            continue;  // the file of the theme has it
-        LexerTheme fresh = derived(theme, language);
-        if (found->isDerived && found->name != changedLanguage)
-            *found = std::move(fresh);
-        else
-            found->isDerived = found->styles == fresh.styles;
     }
 }
 

@@ -1,3 +1,5 @@
+#include "documents/theme_files.h"
+#include "documents/theme_parts.h"
 #include "documents/document.h"
 #include "documents/document_tabs.h"
 #include "documents/file_commands.h"
@@ -27,9 +29,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_text_styler.cpp 1.1.153
+// test_text_styler.cpp 1.2.155
 
 // --- Version history ----------------------------------------------------
+// v1.2.155: The themes are JSON files
 // v1.1.153: The dark theme through Appearance, as the program does
 // v1.0.142: A margin without its background has that of the margin in Chrono Dark or Chrono Light
 // v1.0.133: Uses the Chrono C++ library
@@ -147,21 +150,18 @@ void TestTextStyler::fourMoreLanguagesInEveryTheme()
         Document *document = openWith(each.file, each.text);
         QCOMPARE(lexerOf(document), QByteArray(each.lexer));
         QCOMPARE(styleAt(document, 0), each.style);
-        QCOMPARE(document->textArea()->send(SCI_STYLEGETFORE, static_cast<Scintilla::uptr_t>(each.style)), colour(0x0000FF));
-        QCOMPARE(document->textArea()->send(SCI_STYLEGETBOLD, static_cast<Scintilla::uptr_t>(each.style)), 1);
+        QVERIFY(document->textArea()->send(SCI_STYLEGETFORE, static_cast<Scintilla::uptr_t>(each.style)) != colour(0x000000));
     }
-    // Every shipped theme gives them the colors of its own keywords.
+    // Every shipped theme gives them its standard colors.
     for (const QString &name : text_themes::names()) {
-        const TextTheme theme = text_themes::load(name);
-        const auto colorOf = [&theme](const QString &language, int id) {
-            const LexerTheme *lexer = theme.lexer(language);
-            const auto found = std::find_if(lexer->styles.begin(), lexer->styles.end(), [id](const ThemeStyle &style) { return style.id == id; });
-            return found->foreground;
-        };
-        const std::optional<QColor> keyword = colorOf("cpp", SCE_C_WORD);
+        const LayeredTheme layers = *theme_files::shipped(name);
+        const TextTheme theme = layered_theme::complete(layers);
         for (const Example &each : examples) {
-            QVERIFY2(theme.lexer(each.lexer) != nullptr && theme.lexer(each.lexer)->isDerived, qPrintable(name));
-            QVERIFY2(colorOf(each.lexer, each.style) == keyword, qPrintable(name));
+            const std::vector<ThemeStyle> &styles = theme.lexer(each.lexer)->styles;
+            const auto found = std::find_if(styles.begin(), styles.end(), [&each](const ThemeStyle &style) { return style.id == each.style; });
+            QVERIFY(found != styles.end());
+            const std::optional<QColor> standard = layers.standard.at(theme_parts::language(each.lexer)->part(each.style)->standard).text;
+            QVERIFY2(standard.has_value() && found->foreground == standard, qPrintable(name + ": " + each.lexer));
         }
     }
 }
@@ -187,7 +187,7 @@ void TestTextStyler::init()
 {
     m_folder = std::make_unique<QTemporaryDir>();
     m_window = std::make_unique<MainWindow>();
-    m_window->textStyler()->setModeThemes({"classic-light.xml", "classic-dark.xml"});  // the colours these tests know
+    m_window->textStyler()->setModeThemes({"classic-light.json", "classic-dark.json"});  // the colours these tests know
     m_window->textStyler()->showDark(false);
 }
 
@@ -195,7 +195,7 @@ void TestTextStyler::cleanup()
 {
     m_window.reset();
     m_folder.reset();
-    QFile::remove(QStandardPaths::writableLocation(QStandardPaths::GenericConfigLocation) + "/chrono-text/themes/classic-light.xml");
+    QFile::remove(QStandardPaths::writableLocation(QStandardPaths::GenericConfigLocation) + "/chrono-text/themes/classic-light.json");
 }
 
 Document *TestTextStyler::openWith(const QString &name, const QByteArray &text)
@@ -231,28 +231,12 @@ void TestTextStyler::keywordsGetTheirStyles()
 
 void TestTextStyler::theThemesExtraWordsAndSubstylesCount()
 {
-    // The user's own classic-light.xml: the shipped one with extra words for INSTRUCTION WORD and USER KEYWORDS 1.
-    QFile shipped(":/data/themes/classic-light.xml");
-    QVERIFY(shipped.open(QIODevice::ReadOnly));
-    QByteArray theme = shipped.readAll();
-    const QByteArray instruction = R"(fontStyle="1" fontSize="" keywordClass="instre1" />)";
-    const QByteArray userWords = R"(styleID="128" fgColor="0000FF" bgColor="FFFFFF" fontName="" fontStyle="1" fontSize="" keywordClass="substyle1" />)";
-    const qsizetype cpp = theme.indexOf(R"(<LexerType name="cpp")");
-    QVERIFY(cpp > 0);
-    const qsizetype first = theme.indexOf(instruction, cpp);
-    QVERIFY(first > 0);
-    theme.replace(first, instruction.size(), R"(fontStyle="1" fontSize="" keywordClass="instre1">zork</WordsStyle>)");
-    const qsizetype second = theme.indexOf(userWords, cpp);
-    QVERIFY(second > 0);
-    theme.replace(second, userWords.size(), R"(styleID="128" fgColor="0000FF" bgColor="FFFFFF" fontName="" fontStyle="1" fontSize="" keywordClass="substyle1">blorp</WordsStyle>)");
-    const QString folder = QStandardPaths::writableLocation(QStandardPaths::GenericConfigLocation) + "/chrono-text";
-    QDir().mkpath(folder);
-    QDir().mkpath(folder + "/themes");
-    QFile own(folder + "/themes/classic-light.xml");
-    QVERIFY(own.open(QIODevice::WriteOnly));
-    own.write(theme);
-    own.close();
-    m_window->textStyler()->setTheme("classic-light.xml");
+    // The user's own classic-light.json: the shipped one with extra words for INSTRUCTION WORD and USER KEYWORDS 1.
+    LayeredTheme theme = *theme_files::shipped("classic-light.json");
+    theme.languages["cpp"].words["instre1"] = "zork";
+    theme.languages["cpp"].words["substyle1"] = "blorp";
+    QVERIFY(theme_files::save("classic-light.json", theme));
+    m_window->textStyler()->setTheme("classic-light.json");
     Document *document = openWith("main.cpp", "zork blorp other\n");
     QCOMPARE(styleAt(document, 0), SCE_C_WORD);
     QCOMPARE(styleAt(document, 5), 128);
@@ -280,7 +264,7 @@ void TestTextStyler::theDarkThemeColoursEveryTab()
 {
     Document *cpp = openWith("main.cpp", "int x;\n");
     Document *plain = m_window->documentTabs()->documents().front();
-    m_window->textStyler()->setTheme("classic-dark.xml");
+    m_window->textStyler()->setTheme("classic-dark.json");
     for (Document *document : {cpp, plain}) {
         QCOMPARE(document->textArea()->send(SCI_STYLEGETBACK, STYLE_DEFAULT), colour(0x3F3F3F));
         QCOMPARE(document->textArea()->send(SCI_STYLEGETFORE, STYLE_DEFAULT), colour(0xDCDCCC));
@@ -473,21 +457,11 @@ void TestTextStyler::aWindowStartedDarkUsesTheDarkTheme()
 
 void TestTextStyler::theUsersOwnExtensionsComeFirst()
 {
-    // The user's own classic-light.xml gives Python the extensions "h" and "pyx2".
-    QFile shipped(":/data/themes/classic-light.xml");
-    QVERIFY(shipped.open(QIODevice::ReadOnly));
-    QByteArray theme = shipped.readAll();
-    const QByteArray python = R"(<LexerType name="python" desc="Python" ext="")";
-    QVERIFY(theme.contains(python));
-    theme.replace(python, R"(<LexerType name="python" desc="Python" ext="h PYX2")");
-    const QString folder = QStandardPaths::writableLocation(QStandardPaths::GenericConfigLocation) + "/chrono-text";
-    QDir().mkpath(folder);
-    QDir().mkpath(folder + "/themes");
-    QFile own(folder + "/themes/classic-light.xml");
-    QVERIFY(own.open(QIODevice::WriteOnly));
-    own.write(theme);
-    own.close();
-    m_window->textStyler()->setTheme("classic-light.xml");
+    // The user's own classic-light.json gives Python the extensions "h" and "pyx2".
+    LayeredTheme theme = *theme_files::shipped("classic-light.json");
+    theme.languages["python"].extensions = QStringList({"h", "pyx2"});
+    QVERIFY(theme_files::save("classic-light.json", theme));
+    m_window->textStyler()->setTheme("classic-light.json");
     QCOMPARE(openWith("header.h", "x\n")->language(), QString("python"));  // before langs.xml's C++
     QCOMPARE(openWith("tool.pyx2", "x\n")->language(), QString("python"));
     QCOMPARE(openWith("main.cpp", "x\n")->language(), QString("cpp"));
@@ -499,24 +473,13 @@ void TestTextStyler::aMarginWithoutItsBackgroundHasThatOfTheStandardTheme()
     const QStringList margins{"Line number margin", "Bookmark margin", "Change History margin", "Fold margin"};
     const QString folder = QStandardPaths::writableLocation(QStandardPaths::GenericConfigLocation) + "/chrono-text/themes";
     QDir().mkpath(folder);
-    for (const QString &name : {QString("chrono-dark.xml"), QString("chrono-light.xml")}) {
-        QFile shipped(":/data/themes/" + name);
-        QVERIFY(shipped.open(QIODevice::ReadOnly));
-        QString theme = QString::fromUtf8(shipped.readAll());
-        for (const QString &margin : margins) {
-            const QRegularExpression line("<WidgetStyle name=\"" + margin + "\"[^>]*/>");
-            const QRegularExpressionMatch found = line.match(theme);
-            QVERIFY(found.hasMatch());
-            QString off = found.captured();
-            off.remove(QRegularExpression(" colorStyle=\"\\d\""));
-            off.replace("/>", "colorStyle=\"1\" />");
-            theme.replace(found.capturedStart(), found.capturedLength(), off);
-        }
-        QFile own(folder + "/off-" + name);
-        QVERIFY(own.open(QIODevice::WriteOnly));
-        own.write(theme.toUtf8());
+    for (const QString &name : {QString("chrono-dark.json"), QString("chrono-light.json")}) {
+        LayeredTheme theme = *theme_files::shipped(name);
+        for (const QString &margin : margins)
+            theme.general[margin].background.reset();
+        QVERIFY(theme_files::save("off-" + name, theme));
     }
-    m_window->textStyler()->setModeThemes({"off-chrono-light.xml", "off-chrono-dark.xml"});
+    m_window->textStyler()->setModeThemes({"off-chrono-light.json", "off-chrono-dark.json"});
     Document *document = openWith("main.cpp", "int x;\n");
     ScintillaEditBase *area = document->textArea();
     for (const bool dark : {true, false}) {
@@ -527,14 +490,10 @@ void TestTextStyler::aMarginWithoutItsBackgroundHasThatOfTheStandardTheme()
         QCOMPARE(area->send(SCI_GETMARGINBACKN, 1), colour(expected));  // bookmarks
         QCOMPARE(area->send(SCI_GETMARGINBACKN, 2), colour(expected));  // change history
         // Scintilla gives no way to read the fold margin's colour back: the Theme Editor shows it from this.
-        const std::optional<TextTheme> theme = text_themes::read(folder + (dark ? "/off-chrono-dark.xml" : "/off-chrono-light.xml"));
-        QVERIFY(theme.has_value());
-        for (const QString &margin : margins)
-            QVERIFY2(part_colors::isOff(*theme, margin, part_colors::Background), qPrintable(margin));
-        QCOMPARE(part_colors::without(*theme, "Fold margin", part_colors::Background), std::optional(QColor(expected)));
+        QCOMPARE(m_window->textStyler()->theme().global("Fold margin")->background, std::optional(QColor(expected)));
     }
-    QFile::remove(folder + "/off-chrono-dark.xml");
-    QFile::remove(folder + "/off-chrono-light.xml");
+    QFile::remove(folder + "/off-chrono-dark.json");
+    QFile::remove(folder + "/off-chrono-light.json");
 }
 
 QTEST_MAIN(TestTextStyler)

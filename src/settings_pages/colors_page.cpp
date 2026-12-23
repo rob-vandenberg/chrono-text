@@ -38,9 +38,10 @@
 #include <tuple>
 
 // --- Version ------------------------------------------------------------
-// colors_page.cpp 1.0.148
+// colors_page.cpp 1.2.155
 
 // --- Version history ----------------------------------------------------
+// v1.2.155: Each mode has its own themes to choose from
 // v1.0.148: Line spacing, 0 to 20; Font family, Font size and Line spacing are grey with the theme's value where the theme in use sets it
 // v1.0.147: Font size is a number field like Line height, 4 to 72 points as on the Printing page; a change shows at once
 // v1.0.137: Restore Defaults sets the text area scaling to the standard level, +1
@@ -84,10 +85,18 @@ ModeThemes keptModeThemes(const QSettings *settings)
     return {keptTheme(*settings, lightKey, text_themes::lightDefault), keptTheme(*settings, darkKey, text_themes::darkDefault)};
 }
 
+void nameThemeFiles(QVariantMap &values)
+{
+    for (const QString &key : {lightKey, darkKey}) {
+        if (values.contains(key))
+            values[key] = text_themes::savedName(values[key].toString());
+    }
+}
+
 void forgetTheme(QSettings &settings, const QString &name)
 {
     for (const QString &key : {lightKey, darkKey}) {
-        if (settings.value(key).toString() == name)
+        if (text_themes::savedName(settings.value(key).toString()) == name)
             settings.remove(key);
     }
 }
@@ -95,7 +104,7 @@ void forgetTheme(QSettings &settings, const QString &name)
 void renameKeptTheme(QSettings &settings, const QString &from, const QString &to)
 {
     for (const QString &key : {lightKey, darkKey}) {
-        if (settings.value(key).toString() == from)
+        if (text_themes::savedName(settings.value(key).toString()) == from)
             settings.setValue(key, to);
     }
 }
@@ -148,10 +157,10 @@ ColorsPage::ColorsPage(TextStyler &styler, QSettings &settings)
 void ColorsPage::fillLists()
 {
     const ModeThemes &chosen = m_styler.modeThemes();
-    for (const auto &[list, theme] : {std::pair(m_light, chosen.light), std::pair(m_dark, chosen.dark)}) {
+    for (const auto &[list, theme, isDark] : {std::tuple(m_light, chosen.light, false), std::tuple(m_dark, chosen.dark, true)}) {
         const QSignalBlocker quiet(list);
         list->clear();
-        for (const QString &name : m_styler.themeNames())
+        for (const QString &name : m_styler.themeNames(isDark))
             list->addItem(text_themes::shownName(name), name);
         list->setCurrentIndex(list->findData(theme));
     }
@@ -369,10 +378,7 @@ void ColorsPage::changeEvent(QEvent *event)
 void ColorsPage::use(const ModeThemes &themes)
 {
     m_styler.setModeThemes(themes);
-    const QSignalBlocker quietLight(m_light);
-    const QSignalBlocker quietDark(m_dark);
-    m_light->setCurrentIndex(m_light->findData(themes.light));
-    m_dark->setCurrentIndex(m_dark->findData(themes.dark));
+    fillLists();
     emit changed();
 }
 

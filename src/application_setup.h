@@ -10,9 +10,10 @@
 #include <optional>
 
 // --- Version ------------------------------------------------------------
-// application_setup.h 1.0.133
+// application_setup.h 1.2.155
 
 // --- Version history ----------------------------------------------------
+// v1.2.155: The message about older themes
 // v1.0.133: Uses the Chrono C++ library
 // v0.3.128: movedTabAsked: -movedTab=<list>
 // v0.3.127: positionAsked: -position=X,Y
@@ -31,6 +32,8 @@ void setUpApplication();
 // The program's own arguments, as the program was started, without what main() adds for Qt (-nograb).
 QStringList ownArguments(int argc, char *argv[]);
 
+// The sentence about older theme files of which no theme could be made; empty without any.
+QString olderThemesText(const QStringList &files);
 // One sentence when the folder of the settings can't be used; empty when it can.
 QString settingsProblemText(const chrono_text::settings_folder::Problem &problem);
 

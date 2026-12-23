@@ -23,9 +23,10 @@
 class QTimer;
 
 // --- Version ------------------------------------------------------------
-// theme_page.h 1.0.149
+// theme_page.h 1.2.155
 
 // --- Version history ----------------------------------------------------
+// v1.2.155: The standard colors, a tick box at every color, and where a color comes from
 // v1.0.149: Tick boxes for the font family and the font size
 // v1.0.148: Line spacing in place of Line height
 // v1.0.147: Size is a number field; its lowest step is "Same as normal text"
@@ -88,6 +89,8 @@ public:
     const std::vector<QCheckBox *> &allStylesBoxes() const { return m_all; }
     QLabel *damagedNote() const { return m_damaged; }
     QLabel *partNote() const { return m_note; }
+    // Below the colors of a part of a language: the layers that those come from which the part doesn't have itself.
+    QLabel *sourceNote() const { return m_source; }
 
 protected:
     void changeEvent(QEvent *event) override;
@@ -108,14 +111,16 @@ private:
     void fillList();
     void showPart();
     void followColors(ColorChoice *text, ColorChoice *background);
-    // `style`: what the theme that is edited has for the part, as it is written there.
+    // `style`: what the theme that is edited has for the part, with everything that its layers give.
     void showColors(const ThemeStyle &style, bool isUsable, bool canBeSame);
     void showFont(const ThemeStyle &style, bool isNormalText);
-    // Shows the rows this part can have; those of a damaged theme are the rows of the default theme.
-    void showRows(const ThemeStyle &style);
-    void showNotes(bool hasStyle, bool isSameForAll);
+    // Shows the rows this part can have.
+    void showRows();
+    void showNotes(bool isSameForAll);
+    void showSource();
     void showAll();
-    void change(const std::function<void(ThemeStyle &)> &one);
+    void change(const std::function<void(PartValues &)> &one);
+    void takeColor(const std::vector<part_colors::Kind> &kinds, bool isOn, const QColor &color);
     void takeSize(int size);
     void takeBits(int bit, bool isOn);
     void takeAll();
@@ -131,6 +136,7 @@ private:
     QLabel *m_note;
     ColorChoice *m_foreground;
     ColorChoice *m_background;
+    QLabel *m_source;
     ColorChoice *m_edge;
     ColorChoice *m_inside;
     QComboBox *m_font;

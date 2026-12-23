@@ -1,0 +1,145 @@
+#include "documents/layered_theme.h"
+#include "documents/older_themes.h"
+#include "documents/text_theme.h"
+#include "documents/theme_files.h"
+#include "documents/theme_json.h"
+
+#include <QDir>
+#include <QFile>
+#include <QTemporaryDir>
+#include <QtTest>
+
+#include <algorithm>
+#include <memory>
+
+// --- Version ------------------------------------------------------------
+// test_older_themes.cpp 1.2.155
+
+// --- Version history ----------------------------------------------------
+// v1.2.155: Initial release
+
+using namespace chrono_text;
+
+// The themes of before 1.2.155 in the user's themes folder, at the first start of a version that has its own kind of theme files.
+class TestOlderThemes : public QObject
+{
+    Q_OBJECT
+
+private slots:
+    void init();
+    void cleanup();
+
+    void everyThemeIsConvertedOnce();
+    void aThemeOfThatNameStays();
+    void aDamagedFileIsToldOnce();
+    void whatCantBeWrittenIsTriedAgain();
+    void withoutAThemesFolder();
+
+private:
+    static QByteArray read(const QString &file);
+    static QByteArray shipped(const QString &name) { return read(QStringLiteral(CHRONO_TEXT_OLD_THEMES "/") + name); }
+    QString folder() const { return m_folder->filePath("chrono-text/themes/"); }
+    void write(const QString &name, const QByteArray &text) const;
+
+    std::unique_ptr<QTemporaryDir> m_folder;
+};
+
+void TestOlderThemes::init()
+{
+    m_folder = std::make_unique<QTemporaryDir>();
+    qputenv("XDG_CONFIG_HOME", m_folder->path().toUtf8());
+    QVERIFY(QDir().mkpath(folder()));
+}
+
+void TestOlderThemes::cleanup()
+{
+    QFile::setPermissions(folder(), QFile::ReadOwner | QFile::WriteOwner | QFile::ExeOwner);
+    m_folder.reset();
+}
+
+QByteArray TestOlderThemes::read(const QString &file)
+{
+    QFile input(file);
+    return input.open(QIODevice::ReadOnly) ? input.readAll() : QByteArray("none");
+}
+
+void TestOlderThemes::write(const QString &name, const QByteArray &text) const
+{
+    QFile output(folder() + name);
+    QVERIFY(output.open(QIODevice::WriteOnly));
+    output.write(text);
+}
+
+void TestOlderThemes::everyThemeIsConvertedOnce()
+{
+    const QByteArray mine = shipped("Monokai.xml");
+    const QByteArray changed = shipped("chrono-light.xml").replace("fgColor=\"008000\"", "fgColor=\"123456\"");
+    write("Mine.xml", mine);
+    write("chrono-light.xml", changed);
+    write("Zenburn.xml", shipped("Zenburn.xml"));  // as it came with the program
+    QCOMPARE(older_themes::convert(), QStringList());
+    // The older files stay as they are.
+    QCOMPARE(read(folder() + "Mine.xml"), mine);
+    QCOMPARE(read(folder() + "chrono-light.xml"), changed);
+    QCOMPARE(*theme_files::read(folder() + "Mine.json"), *theme_files::shipped("Monokai.json"));
+    // One with the name of a shipped theme is a changed copy, and one without a change needs no file.
+    const std::optional<LayeredTheme> copy = theme_json::read(read(folder() + "chrono-light.json"));
+    QVERIFY(copy.has_value());
+    QCOMPARE(copy->changedTheme, QString("chrono-light.json"));
+    const std::vector<ThemeStyle> styles = text_themes::load("chrono-light.json").lexer("cpp")->styles;
+    constexpr int comment = 1;
+    QCOMPARE(std::find_if(styles.begin(), styles.end(), [](const ThemeStyle &style) { return style.id == comment; })->foreground, std::optional(QColor(0x12, 0x34, 0x56)));
+    QCOMPARE(read(folder() + "Zenburn.json"), QByteArray("none"));
+    QVERIFY(text_themes::names().contains("Mine.json"));
+    QCOMPARE(text_themes::names().filter(".xml"), QStringList());
+    // Deleted later, by the user or by Delete All Settings, they don't come back.
+    QVERIFY(QFile::remove(folder() + "Mine.json") && QFile::remove(folder() + "chrono-light.json"));
+    QCOMPARE(older_themes::convert(), QStringList());
+    QCOMPARE(read(folder() + "Mine.json"), QByteArray("none"));
+    QCOMPARE(read(folder() + "chrono-light.json"), QByteArray("none"));
+    // One that comes later is converted.
+    write("Later.xml", mine);
+    QCOMPARE(older_themes::convert(), QStringList());
+    QVERIFY(QFile::exists(folder() + "Later.json"));
+}
+
+void TestOlderThemes::aThemeOfThatNameStays()
+{
+    const QByteArray own = theme_json::write(*theme_files::shipped("Obsidian.json"));
+    write("Mine.json", own);
+    write("Mine.xml", shipped("Monokai.xml"));
+    QCOMPARE(older_themes::convert(), QStringList());
+    QCOMPARE(read(folder() + "Mine.json"), own);
+}
+
+void TestOlderThemes::aDamagedFileIsToldOnce()
+{
+    write("Broken.xml", shipped("Monokai.xml").left(5000));
+    write("Mine.xml", shipped("Monokai.xml"));
+    QCOMPARE(older_themes::convert(), QStringList("Broken.xml"));
+    QVERIFY(QFile::exists(folder() + "Mine.json"));
+    QVERIFY(!QFile::exists(folder() + "Broken.json"));
+    QCOMPARE(older_themes::convert(), QStringList());
+}
+
+void TestOlderThemes::whatCantBeWrittenIsTriedAgain()
+{
+    write("Mine.xml", shipped("Monokai.xml"));
+    QVERIFY(QFile::setPermissions(folder(), QFile::ReadOwner | QFile::ExeOwner));
+    if (QFile(folder() + "probe").open(QIODevice::WriteOnly))
+        QSKIP("this user can write everywhere");
+    QCOMPARE(older_themes::convert(), QStringList("Mine.xml"));
+    QVERIFY(QFile::setPermissions(folder(), QFile::ReadOwner | QFile::WriteOwner | QFile::ExeOwner));
+    QCOMPARE(older_themes::convert(), QStringList());
+    QVERIFY(QFile::exists(folder() + "Mine.json"));
+}
+
+void TestOlderThemes::withoutAThemesFolder()
+{
+    QVERIFY(QDir(folder()).removeRecursively());
+    QCOMPARE(older_themes::convert(), QStringList());
+    QVERIFY(!QDir(folder()).exists());
+}
+
+QTEST_MAIN(TestOlderThemes)
+#include "test_older_themes.moc"

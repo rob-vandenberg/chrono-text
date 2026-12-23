@@ -2,6 +2,7 @@
 #include "application_setup.h"
 #include "language_switch.h"
 #include "documents/file_commands.h"
+#include "documents/older_themes.h"
 #include "documents/text_styler.h"
 #include "main_window.h"
 #include "preferences.h"
@@ -26,9 +27,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// main.cpp 1.1.153
+// main.cpp 1.2.155
 
 // --- Version history ----------------------------------------------------
+// v1.2.155: Converts the older themes of the user at the first start
 // v1.1.153: Light or dark from the colour table of the library
 // v1.0.137: The main window first opens at 1000 x 800
 // v1.0.135: The update starts with the main window; its restart runs last
@@ -74,6 +76,7 @@ static int run(int argc, char *argv[])
     const chrono_text::settings_folder::Problem problem = chrono_text::settings_folder::begin();
     const std::unique_ptr<QSettings> settingsInUse = chrono_text::settings_folder::settings();
     QSettings &settings = *settingsInUse;
+    const QStringList olderThemes = chrono_text::older_themes::convert();
     // The theme, the scaling and the language, before the first window; --dark or --light chooses the theme of
     // this run.
     chrono_text::Appearance appearance(settings, themeAsked(arguments));
@@ -105,7 +108,9 @@ static int run(int argc, char *argv[])
     else
         window.show();
     QObject::connect(window.systemTray(), &chrono_text::SystemTray::exited, &application, &QApplication::quit);
-    if (const QString sentence = settingsProblemText(problem); !sentence.isEmpty())
+    QStringList sentences{settingsProblemText(problem), olderThemesText(olderThemes)};
+    sentences.removeAll(QString());
+    if (const QString sentence = sentences.join(QStringLiteral("\n\n")); !sentence.isEmpty())
         QTimer::singleShot(0, &window, [&window, sentence] { window.fileCommands()->askQuestion({.kind = chrono_text::Question::Kind::Warning, .title = QStringLiteral("Chrono Text"), .text = sentence}); });
     // The files given at start (decision 20), through Open's own rules.
     window.fileCommands()->openPaths(filesAsked(arguments));

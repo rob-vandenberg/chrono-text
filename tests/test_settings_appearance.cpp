@@ -54,9 +54,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_settings_appearance.cpp 1.0.139
+// test_settings_appearance.cpp 1.2.155
 
 // --- Version history ----------------------------------------------------
+// v1.2.155: The themes are JSON files, and each mode has its own list
 // v1.0.139: Localization is called Regional Formats
 // v1.0.137: The standard text area scaling is +1
 // v1.0.133: Uses the Chrono C++ library; Localization is section 24, after the Multi-instance page
@@ -320,18 +321,19 @@ void TestSettingsAppearance::theSectionsStandInTheirOrder()
 
 void TestSettingsAppearance::theListsHoldEveryTheme()
 {
-    QCOMPARE(section()->lightList()->count(), 25);
-    QCOMPARE(section()->darkList()->count(), 25);
+    // Each mode has the themes made for it.
+    QCOMPARE(section()->lightList()->count(), 6);
+    QCOMPARE(section()->darkList()->count(), 19);
     QCOMPARE(section()->lightList()->itemText(0), QString("Chrono Light"));
     QCOMPARE(section()->lightList()->currentText(), QString("Chrono Light"));
     QCOMPARE(section()->darkList()->currentText(), QString("Chrono Dark"));
     QVERIFY(section()->lightList()->findText("Solarized-light") > 0);
     // The user's own, also one that replaces a shipped one, once.
-    writeTheme("My own.xml", "<x/>");
-    writeTheme("Zenburn.xml", "<x/>");
+    writeTheme("My own.json", "{}");
+    writeTheme("Zenburn.json", "{}");
     const QStringList names = text_themes::names();
     QCOMPARE(names.size(), 26);
-    QVERIFY(names.contains("My own.xml"));
+    QVERIFY(names.contains("My own.json"));
 }
 
 void TestSettingsAppearance::aChoiceColoursEveryTabAtOnceAndRevertPutsItBack()
@@ -363,7 +365,7 @@ void TestSettingsAppearance::theChoiceForTheOtherModeWaitsForThatMode()
 
 void TestSettingsAppearance::restoreDefaultsChoosesTheDefaultThemes()
 {
-    choose(section()->lightList(), "Zenburn");
+    choose(section()->lightList(), "khaki");
     choose(section()->darkList(), "Zenburn");
     section()->save();
     section()->restoreDefaults();
@@ -375,21 +377,22 @@ void TestSettingsAppearance::restoreDefaultsChoosesTheDefaultThemes()
 
 void TestSettingsAppearance::theThemesAreKeptForTheNextStart()
 {
-    choose(section()->lightList(), "Obsidian");
+    choose(section()->lightList(), "Solarized-light");
+    const auto chosen = background();
     choose(section()->darkList(), "Zenburn");
     m_preferences->window()->applyButton()->click();
     startProgram();
-    QCOMPARE(background(), colour(0x29, 0x31, 0x34));
-    QCOMPARE(section()->lightList()->currentText(), QString("Obsidian"));
+    QCOMPARE(background(), chosen);
+    QCOMPARE(section()->lightList()->currentText(), QString("Solarized-light"));
     QCOMPARE(section()->darkList()->currentText(), QString("Zenburn"));
     QVERIFY(!section()->hasChanges());
 }
 
 void TestSettingsAppearance::aThemeFileThatIsGoneOrBrokenGivesTheDefault()
 {
-    m_settings->setValue("editor/light-mode-colors", "gone.xml");
-    m_settings->setValue("editor/dark-mode-colors", "broken.xml");
-    writeTheme("broken.xml", "<NotATheme");
+    m_settings->setValue("editor/light-mode-colors", "gone.json");
+    m_settings->setValue("editor/dark-mode-colors", "broken.json");
+    writeTheme("broken.json", "{\"editor-theme\"");
     startProgram();
     QCOMPARE(section()->lightList()->currentText(), QString("Chrono Light"));
     QCOMPARE(background(), colour(0xFF, 0xFF, 0xFF));
@@ -403,16 +406,16 @@ void TestSettingsAppearance::aThemeFileThatIsGoneOrBrokenGivesTheDefault()
 void TestSettingsAppearance::aThemeLeavesNothingBehindInTheNext()
 {
     // A theme of the user's own that names only two colours.
-    writeTheme("Small.xml", "<T><GlobalStyles><WidgetStyle name=\"Default Style\" styleID=\"32\" fgColor=\"102030\" bgColor=\"A0B0C0\"/></GlobalStyles></T>");
+    writeTheme("Small.json", "{\"editor-theme\": {\"theme\": \"light\", \"general\": {\"Normal text\": {\"text\": \"#102030\", \"background\": \"#A0B0C0\"}}}}");
     ScintillaEditBase *area = m_window->textArea();
-    m_window->textStyler()->setTheme("Small.xml");
+    m_window->textStyler()->setTheme("Small.json");
     const auto caret = area->send(SCI_GETELEMENTCOLOUR, SC_ELEMENT_CARET);
     const auto line = area->send(SCI_GETELEMENTCOLOUR, SC_ELEMENT_CARET_LINE_BACK);
     const auto size = area->send(SCI_STYLEGETSIZE, STYLE_DEFAULT);
     QCOMPARE(background(), colour(0xA0, 0xB0, 0xC0));
-    m_window->textStyler()->setTheme("Obsidian.xml");
+    m_window->textStyler()->setTheme("Obsidian.json");
     QVERIFY(area->send(SCI_GETELEMENTCOLOUR, SC_ELEMENT_CARET_LINE_BACK) != line);
-    m_window->textStyler()->setTheme("Small.xml");
+    m_window->textStyler()->setTheme("Small.json");
     QCOMPARE(area->send(SCI_GETELEMENTCOLOUR, SC_ELEMENT_CARET), caret);
     QCOMPARE(area->send(SCI_GETELEMENTCOLOUR, SC_ELEMENT_CARET_LINE_BACK), line);
     QCOMPARE(area->send(SCI_STYLEGETSIZE, STYLE_DEFAULT), size);

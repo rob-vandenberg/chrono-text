@@ -18,8 +18,7 @@
 #include "documents/theme_changes.h"
 
 #include "documents/text_styler.h"
-#include "documents/theme_file.h"
-#include "documents/theme_folder.h"
+#include "documents/theme_files.h"
 
 #include <QFile>
 #include <QFileInfo>
@@ -28,9 +27,10 @@
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// theme_changes.cpp 0.1.62
+// theme_changes.cpp 1.2.155
 
 // --- Version history ----------------------------------------------------
+// v1.2.155: The changes are made in the layers of a theme
 // v0.1.62: A theme that gets another name
 // v0.1.61: The text of a theme with its changes
 // v0.1.60: What the theme was when it was opened or saved
@@ -49,16 +49,21 @@ ThemeChanges::Entry &ThemeChanges::entry(const QString &name)
     if (known != m_entries.end())
         return known->second;
     Entry &made = m_entries[name];
-    const std::optional<TextTheme> read = text_themes::read(text_themes::find(name));
+    const std::optional<LayeredTheme> read = theme_files::read(text_themes::find(name));
+    made.shipped = theme_files::shipped(name);
     made.isDamaged = !read.has_value();
-    made.saved = read.value_or(text_themes::read(text_themes::shippedFile(name)).value_or(TextTheme()));
+    made.saved = read.value_or(made.shipped.value_or(LayeredTheme()));
     made.now = made.saved;
-    made.start = made.saved;
-    made.shipped = text_themes::read(text_themes::shippedFile(name));
+    made.shown = layered_theme::complete(made.now);
     return made;
 }
 
 const TextTheme &ThemeChanges::theme(const QString &name)
+{
+    return entry(name).shown;
+}
+
+const LayeredTheme &ThemeChanges::layers(const QString &name)
 {
     return entry(name).now;
 }
@@ -66,11 +71,6 @@ const TextTheme &ThemeChanges::theme(const QString &name)
 bool ThemeChanges::isDamaged(const QString &name)
 {
     return entry(name).isDamaged;
-}
-
-const TextTheme &ThemeChanges::start(const QString &name)
-{
-    return entry(name).start;
 }
 
 bool ThemeChanges::canBeRestored(const QString &name)
@@ -84,12 +84,13 @@ bool ThemeChanges::hasDefault(const QString &name)
     return QFileInfo::exists(text_themes::shippedFile(name));
 }
 
-void ThemeChanges::change(const QString &name, const TextTheme &theme)
+void ThemeChanges::change(const QString &name, const LayeredTheme &theme)
 {
     Entry &changed = entry(name);
     changed.now = theme;
+    changed.shown = layered_theme::complete(theme);
     if (hasChanged(changed))
-        m_styler.showChanged(name, theme);
+        m_styler.showChanged(name, changed.shown);
     else
         m_styler.forgetChanges(name);  // set back by hand
 }
@@ -101,8 +102,7 @@ void ThemeChanges::restore(const QString &name)
     Entry &changed = entry(name);
     changed.isRestored = QFileInfo::exists(text_themes::ownFile(name));
     changed.isDamaged = false;
-    changed.start = changed.shipped.value_or(changed.saved);
-    change(name, TextTheme(changed.start));
+    change(name, LayeredTheme(changed.shipped.value_or(changed.saved)));
 }
 
 bool ThemeChanges::hasChanged(const Entry &entry)
@@ -130,31 +130,14 @@ void ThemeChanges::revert()
         m_styler.forgetChanges(name);
 }
 
-std::optional<QByteArray> ThemeChanges::text(const QString &name, const Entry &entry)
-{
-    const QString own = text_themes::ownFile(name);
-    const QString shipped = text_themes::shippedFile(name);
-    const TextTheme from = entry.isRestored ? entry.shipped.value_or(TextTheme()) : entry.saved;
-    // Read again, so that what another program changed in it meanwhile stays.
-    QFile input(entry.isRestored || !QFileInfo::exists(own) ? shipped : own);
-    if (!input.open(QIODevice::ReadOnly))
-        return std::nullopt;
-    return theme_file::changed(input.readAll(), from, entry.now);
-}
-
-std::optional<QByteArray> ThemeChanges::text(const QString &name)
-{
-    const Entry &one = entry(name);
-    return one.isDamaged ? std::nullopt : text(name, one);
-}
-
 bool ThemeChanges::write(const QString &name, const Entry &entry)
 {
-    const QString own = text_themes::ownFile(name);
-    if (entry.isRestored && entry.shipped && entry.now == *entry.shipped)
-        return !QFileInfo::exists(own) || QFile::remove(own);
-    const std::optional<QByteArray> changed = text(name, entry);
-    return changed && theme_folder::write(own, *changed);
+    const std::optional<LayeredTheme> own = entry.isRestored ? entry.shipped : theme_files::read(text_themes::find(name));
+    // What another program changed in the file meanwhile stays.
+    const LayeredTheme changes = layered_theme::changes({}, entry.isRestored ? own.value_or(entry.saved) : entry.saved, entry.now);
+    LayeredTheme theme = layered_theme::withChanges(own.value_or(entry.saved), changes);
+    theme.changedTheme.clear();
+    return theme_files::save(name, theme);
 }
 
 QStringList ThemeChanges::save()
@@ -163,12 +146,12 @@ QStringList ThemeChanges::save()
     for (auto &[name, entry] : m_entries) {
         if (!hasChanged(entry))
             continue;
-        const std::optional<TextTheme> written = write(name, entry) ? text_themes::read(text_themes::find(name)) : std::nullopt;
+        const std::optional<LayeredTheme> written = write(name, entry) ? theme_files::read(text_themes::find(name)) : std::nullopt;
         if (!written) {
             failed += text_themes::ownFile(name);
             continue;
         }
-        entry = {*written, *written, *written, std::move(entry.shipped)};
+        entry = {*written, *written, layered_theme::complete(*written), std::move(entry.shipped)};
         m_styler.forgetChanges(name);
     }
     return failed;

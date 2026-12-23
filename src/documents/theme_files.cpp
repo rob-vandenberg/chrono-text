@@ -1,0 +1,96 @@
+#include "documents/theme_files.h"
+
+#include "documents/text_theme.h"
+#include "documents/theme_conversion.h"
+#include "documents/theme_folder.h"
+#include "documents/theme_json.h"
+
+#include <QFile>
+#include <QFileInfo>
+
+#include <map>
+
+// --- Version ------------------------------------------------------------
+// theme_files.cpp 1.2.155
+
+// --- Version history ----------------------------------------------------
+// v1.2.155: Initial release
+
+namespace chrono_text {
+
+namespace {
+
+std::optional<QByteArray> textOf(const QString &file)
+{
+    QFile input(file);
+    if (!QFileInfo(file).isFile() || !input.open(QIODevice::ReadOnly))
+        return std::nullopt;
+    const QByteArray text = input.readAll();
+    return input.error() == QFileDevice::NoError ? std::optional(text) : std::nullopt;
+}
+
+} // namespace
+
+namespace theme_files {
+
+std::optional<LayeredTheme> in(const QByteArray &text)
+{
+    std::optional<LayeredTheme> theme = theme_json::read(text);
+    if (!theme || theme->changedTheme.isEmpty())
+        return theme;
+    if (const std::optional<LayeredTheme> unchanged = shipped(theme->changedTheme))
+        return layered_theme::withChanges(*unchanged, *theme);
+    theme->changedTheme.clear();
+    return theme;
+}
+
+std::optional<LayeredTheme> read(const QString &file)
+{
+    const std::optional<QByteArray> text = textOf(file);
+    return text ? in(*text) : std::nullopt;
+}
+
+std::optional<LayeredTheme> shipped(const QString &name)
+{
+    static std::map<QString, std::optional<LayeredTheme>> known;
+    const auto found = known.find(name);
+    if (found != known.end())
+        return found->second;
+    const std::optional<QByteArray> text = textOf(text_themes::shippedFile(name));
+    return known[name] = text ? theme_json::read(*text) : std::nullopt;
+}
+
+std::optional<LayeredTheme> from(const QByteArray &text, const QString &name)
+{
+    const std::optional<LayeredTheme> unchanged = shipped(name);
+    const std::optional<LayeredTheme> own = in(text);
+    // Behind a changed theme lies the root theme of the shipped one.
+    if (own && (!unchanged || own->isDark == unchanged->isDark))
+        return own;
+    const std::optional<TextTheme> complete = own ? std::optional(layered_theme::complete(*own)) : theme_folder::olderThemeIn(text);
+    return complete ? std::optional(theme_conversion::layered(*complete, unchanged ? &*unchanged : nullptr)) : std::nullopt;
+}
+
+bool save(const QString &name, const LayeredTheme &theme)
+{
+    const QString file = text_themes::ownFile(name);
+    const std::optional<LayeredTheme> unchanged = shipped(name);
+    if (!unchanged)
+        return theme_folder::write(file, theme_json::write(theme));
+    const LayeredTheme changes = layered_theme::changes(name, *unchanged, theme);
+    if (changes.general.empty() && changes.standard.empty() && changes.languages.empty())
+        return !QFileInfo::exists(file) || QFile::remove(file);
+    return theme_folder::write(file, theme_json::write(changes));
+}
+
+std::optional<bool> isDark(const QString &name)
+{
+    if (const std::optional<LayeredTheme> theme = shipped(name))
+        return theme->isDark;
+    const std::optional<LayeredTheme> theme = read(text_themes::ownFile(name));
+    return theme ? std::optional(theme->isDark) : std::nullopt;
+}
+
+} // namespace theme_files
+
+} // namespace chrono_text

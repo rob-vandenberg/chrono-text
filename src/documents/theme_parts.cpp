@@ -8,9 +8,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// theme_parts.cpp 1.2.154
+// theme_parts.cpp 1.2.155
 
 // --- Version history ----------------------------------------------------
+// v1.2.155: Which of the two colors a part can have
 // v1.2.154: Initial release
 
 namespace chrono_text {
@@ -24,6 +25,12 @@ struct Table {
     std::vector<General> general;
 };
 
+int colorsOf(const QJsonValue &part)
+{
+    const QString colors = part[QLatin1String("colors")].toString();
+    return colors == QLatin1String("text") ? 1 : colors == QLatin1String("background") ? 2 : bothColors;
+}
+
 Table read()
 {
     Table table;
@@ -32,12 +39,12 @@ Table read()
         return table;
     const QJsonObject written = QJsonDocument::fromJson(file.readAll()).object();
     for (const QJsonValue &each : written.value(QLatin1String("general")).toArray())
-        table.general.push_back({each[QLatin1String("name")].toString(), each[QLatin1String("number")].toInt(), each[QLatin1String("font")].toBool()});
+        table.general.push_back({each[QLatin1String("name")].toString(), each[QLatin1String("number")].toInt(), each[QLatin1String("font")].toBool(), colorsOf(each)});
     for (const QJsonValue &each : written.value(QLatin1String("languages")).toArray()) {
         Language language{each[QLatin1String("name")].toString(), each[QLatin1String("description")].toString(), {}};
         for (const QJsonValue &part : each[QLatin1String("parts")].toArray()) {
             language.parts.push_back({part[QLatin1String("number")].toInt(), part[QLatin1String("name")].toString(), part[QLatin1String("words")].toString(),
-                                      standard_colors::named(part[QLatin1String("standard")].toString())});
+                                      standard_colors::named(part[QLatin1String("standard")].toString()), colorsOf(part)});
         }
         table.languages.push_back(std::move(language));
     }
@@ -72,6 +79,12 @@ const Language *language(const QString &name)
 const std::vector<General> &general()
 {
     return table().general;
+}
+
+const General *general(const QString &name)
+{
+    const auto found = std::find_if(general().begin(), general().end(), [&name](const General &each) { return each.name == name; });
+    return found == general().end() ? nullptr : &*found;
 }
 
 } // namespace theme_parts

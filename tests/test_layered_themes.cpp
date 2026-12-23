@@ -23,16 +23,17 @@
 #include <set>
 
 // --- Version ------------------------------------------------------------
-// test_layered_themes.cpp 1.2.154
+// test_layered_themes.cpp 1.2.155
 
 // --- Version history ----------------------------------------------------
+// v1.2.155: The colors that the root themes have themselves, and where a color comes from
 // v1.2.154: Initial release
 
 using namespace chrono_text;
 
 namespace {
 
-const QString oldFolder = QStringLiteral(":/data/themes/");
+const QString oldFolder = QStringLiteral(CHRONO_TEXT_OLD_THEMES "/");
 const QString newFolder = QStringLiteral(":/data/editor-themes/");
 
 using Look = std::array<qint64, 6>;  // text, background, bold, italic, underline, size
@@ -113,6 +114,8 @@ private slots:
     void theRootThemesHaveEveryPart();
     void theLayersGiveWhatIsOff();
     void aThemeWithoutColorsIsAsTheRoot();
+    void aTerminalHasItsColorsInAThemeWithoutColors();
+    void everyColorSaysWhereItComesFrom();
     void everyShippedThemeLooksAsBefore();
     void theProgramConvertsAsTheShippedFiles();
     void aConvertedThemeKeepsWhatItShowed();
@@ -165,14 +168,20 @@ void TestLayeredThemes::theRootThemesHaveEveryPart()
     for (const bool isDark : {true, false}) {
         const LayeredTheme &root = layered_theme::root(isDark);
         QCOMPARE(root.isDark, isDark);
-        QVERIFY(root.languages.empty());
+        // The parts that belong to no standard color and make no sense as normal text, and no others.
+        const QStringList special{"CSVLint", "diff", "errorlist", "escseq", "searchResult"};
+        for (const auto &[name, values] : root.languages) {
+            QVERIFY2(special.contains(name), qPrintable(name));
+            for (const auto &[number, part] : values.parts)
+                QVERIFY2(theme_parts::language(name)->part(number)->standard == StandardColor::None, qPrintable(QString("%1 %2").arg(name).arg(number)));
+        }
         for (const StandardColor color : standard_colors::all())
             QVERIFY2(root.standard.contains(color) && root.standard.at(color).text.has_value(), qPrintable(standard_colors::nameOf(color)));
         const PartValues normal = root.general.at("Default Style");
         QVERIFY(normal.text && normal.background);
         for (const theme_parts::General &part : theme_parts::general()) {
             if (part.name != "Mark colour")  // no program part
-                QVERIFY2(root.general.contains(part.name), qPrintable(part.name));
+                QVERIFY2(part.name == "Global override" || root.general.contains(part.name), qPrintable(part.name));
         }
         // The colors that the program's own themes have.
         const LayeredTheme own = shipped(isDark ? "chrono-dark" : "chrono-light");
@@ -233,6 +242,73 @@ void TestLayeredThemes::aThemeWithoutColorsIsAsTheRoot()
             QCOMPARE(complete.global(name)->background, values.background);
         }
     }
+}
+
+void TestLayeredThemes::aTerminalHasItsColorsInAThemeWithoutColors()
+{
+    for (const bool isDark : {true, false}) {
+        LayeredTheme theme;
+        theme.isDark = isDark;
+        const TextTheme complete = layered_theme::complete(theme);
+        const auto text = [&complete](const QString &language, int number) {
+            const std::vector<ThemeStyle> &styles = complete.lexer(language)->styles;
+            return std::find_if(styles.begin(), styles.end(), [number](const ThemeStyle &style) { return style.id == number; })->foreground.value_or(complete.normalText());
+        };
+        const auto isRed = [](const QColor &color) { return color.red() > 2 * color.green() && color.red() > 2 * color.blue(); };
+        const auto isGreen = [](const QColor &color) { return color.green() > 2 * color.red() && color.green() > 2 * color.blue(); };
+        QVERIFY(isRed(text("escseq", 2)) && isGreen(text("escseq", 3)));
+        QVERIFY(isRed(text("errorlist", 41)) && isGreen(text("errorlist", 42)));
+        QVERIFY(isRed(text("errorlist", 12)) && isGreen(text("errorlist", 11)));
+        QVERIFY(text("diff", 5).red() > 150 && text("diff", 6).green() > 130);
+        // The files and the matches in the search results stand out.
+        QVERIFY(text("searchResult", 2) != complete.normalText());
+        const std::vector<ThemeStyle> &terminal = complete.lexer("escseq")->styles;
+        constexpr int boldRed = 92;
+        QCOMPARE(std::find_if(terminal.begin(), terminal.end(), [](const ThemeStyle &style) { return style.id == boldRed; })->fontStyle, std::optional(1));
+        // Each can be read on the background of the theme.
+        const auto light = [](const QColor &color) {
+            const auto part = [](double value) { return value <= 0.04045 ? value / 12.92 : std::pow((value + 0.055) / 1.055, 2.4); };
+            return 0.2126 * part(color.redF()) + 0.7152 * part(color.greenF()) + 0.0722 * part(color.blueF());
+        };
+        constexpr double least = 4.5;
+        const auto isReadable = [&](const QString &language, int number) {
+            const double one = light(text(language, number)) + 0.05;
+            const double other = light(complete.normalBackground()) + 0.05;
+            return std::max(one, other) / std::min(one, other) >= least;
+        };
+        for (int number = 1; number <= 8; ++number)
+            QVERIFY2(isReadable("escseq", number), qPrintable(QString::number(number)));
+        for (const int number : {10, 11, 12, 13, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55})
+            QVERIFY2(isReadable("errorlist", number), qPrintable(QString::number(number)));
+        for (const int number : {5, 6})
+            QVERIFY(isReadable("diff", number));
+        const std::vector<ThemeStyle> &results = complete.lexer("searchResult")->styles;
+        QVERIFY(std::find_if(results.begin(), results.end(), [](const ThemeStyle &style) { return style.id == 4; })->background.has_value());
+    }
+}
+
+void TestLayeredThemes::everyColorSaysWhereItComesFrom()
+{
+    using layered_theme::Source;
+    constexpr int comment = 1;
+    constexpr int identifier = 11;
+    LayeredTheme theme;
+    const auto from = [&theme](const QString &language, int number, std::optional<QColor> PartValues::*color = &PartValues::text) { return layered_theme::sourceOf(theme, language, number, color); };
+    QCOMPARE(from("cpp", comment), Source::Program);
+    QCOMPARE(from("cpp", identifier), Source::Program);
+    QCOMPARE(from("escseq", 2), Source::Program);
+    theme.general["Default Style"].text = QColor(1, 2, 3);
+    QCOMPARE(from("cpp", identifier), Source::NormalText);
+    QCOMPARE(from("cpp", comment), Source::Program);
+    QCOMPARE(from("escseq", 2), Source::Program);
+    QCOMPARE(from("cpp", comment, &PartValues::background), Source::Program);
+    theme.general["Default Style"].background = QColor(1, 2, 3);
+    QCOMPARE(from("cpp", comment, &PartValues::background), Source::NormalText);
+    theme.standard[StandardColor::Comments].text = QColor(4, 5, 6);
+    QCOMPARE(from("cpp", comment), Source::StandardColor);
+    theme.languages["cpp"].parts[comment].text = QColor(7, 8, 9);
+    QCOMPARE(from("cpp", comment), Source::Itself);
+    QCOMPARE(from("python", comment), Source::StandardColor);
 }
 
 void TestLayeredThemes::everyShippedThemeLooksAsBefore()
