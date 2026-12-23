@@ -19,6 +19,7 @@
 
 #include "chrono/look/program_scale.h"
 #include "chrono_library.h"
+#include "chrono/look/window_colours.h"
 #include "toolbar/toolbar_button.h"
 
 #include <QMenu>
@@ -27,9 +28,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// toolbar_row.cpp 1.0.133
+// toolbar_row.cpp 1.1.153
 
 // --- Version history ----------------------------------------------------
+// v1.1.153: The lines in the colour of separators in a window
 // v1.0.133: Uses the Chrono C++ library
 // v0.2.87: Initial release
 
@@ -126,9 +128,7 @@ void ToolbarRow::place()
 void ToolbarRow::paintEvent(QPaintEvent *)
 {
     QPainter painter(this);
-    QColor color = palette().color(QPalette::WindowText);
-    constexpr int faint = 70;
-    color.setAlpha(faint);
+    const QColor color = coloursOf(this).colour(ColourRole::WindowSeparator);
     const int inset = scaledSize(lineInset);
     for (const int x : m_lines)
         painter.fillRect(x, inset, 1, height() - 2 * inset, color);

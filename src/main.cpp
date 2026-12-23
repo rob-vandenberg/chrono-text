@@ -7,6 +7,7 @@
 #include "preferences.h"
 #include "chrono/program_restart/c_program_restart.h"
 #include "chrono/look/theme.h"
+#include "chrono/look/window_colours.h"
 #include "chrono_library.h"
 #include "settings/appearance.h"
 #include "settings/settings_folder.h"
@@ -25,9 +26,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// main.cpp 1.0.137
+// main.cpp 1.1.153
 
 // --- Version history ----------------------------------------------------
+// v1.1.153: Light or dark from the colour table of the library
 // v1.0.137: The main window first opens at 1000 x 800
 // v1.0.135: The update starts with the main window; its restart runs last
 // v1.0.133: Uses the Chrono C++ library
@@ -89,7 +91,7 @@ static int run(int argc, char *argv[])
     QObject::connect(&single, &chrono_text::SingleInstance::showRequested, &window, &MainWindow::comeToFront);
     // The text area's theme follows Chrono's Light, Dark or Follow the system at once (description 03 section 7).
     QObject::connect(&appearance, &chrono_text::Appearance::themeChanged, &window,
-                     [&window] { window.textStyler()->showDark(chrono_text::usesDarkColours()); });
+                     [&window] { window.textStyler()->showDark(chrono_text::coloursOf(&window).isDark()); });
     chrono_text::Preferences preferences(window, appearance, settings);
     // Its size and place at 100% (section 2.3); the first time 1000 x 800 at 100%, centred on the desktop.
     constexpr int firstWidth = 1000;

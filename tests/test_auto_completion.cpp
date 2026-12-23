@@ -27,7 +27,9 @@
 #include "preferences.h"
 #include "settings/appearance.h"
 #include "settings_pages/completion_page.h"
+#include "chrono/look/window_colours.h"
 #include "chrono/sections_window/c_settings_window.h"
+#include "chrono_library.h"
 
 #include <ScintillaEditBase.h>
 #include <Scintilla.h>
@@ -48,9 +50,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_auto_completion.cpp 1.0.133
+// test_auto_completion.cpp 1.1.153
 
 // --- Version history ----------------------------------------------------
+// v1.1.153: The chosen one has the colours of the theme while the text has the focus
 // v1.0.133: Uses the Chrono C++ library
 // v0.2.117: Localization stands between Search and Languages
 // v0.2.79: Initial release
@@ -67,6 +70,8 @@ private slots:
     void cleanup();
 
     void everyDefinitionFileIsRead();
+    void theChosenOneHasItsColors();
+    void theParameterBoxFollowsLightAndDark();
     void theFilesOfTheUserWin();
     void typingOpensTheList();
     void whatFitsWhileTyping_data();
@@ -208,6 +213,38 @@ void TestAutoCompletion::everyDefinitionFileIsRead()
     QVERIFY(knownWords("bash").find("while") != nullptr);  // without a file: its keywords
     const KnownWord *append = knownWords("cpp").find("abs");
     QVERIFY(append != nullptr && append->isFunction);
+}
+
+void TestAutoCompletion::theChosenOneHasItsColors()
+{
+    Appearance appearance(*m_settings, Theme::Light);  // the program's own style draws the rows
+    put("wonder wonderful\n|", "normal");
+    CompletionList *list = completion()->list();
+    list->setColors({.text = QColor(1, 2, 3), .background = QColor(250, 240, 230), .chosenText = QColor(9, 9, 9), .chosenBackground = QColor(40, 200, 90)});
+    type("wond");
+    QVERIFY(list->isVisible() && area()->hasFocus());
+    const QImage picture = list->grab().toImage();
+    const QRect row = list->placeOfChosen();
+    QCOMPARE(picture.pixelColor(row.right() - 3, row.center().y()), QColor(40, 200, 90));
+    QCOMPARE(picture.pixelColor(row.right() - 3, row.center().y() + row.height()), QColor(250, 240, 230));
+}
+
+void TestAutoCompletion::theParameterBoxFollowsLightAndDark()
+{
+    Appearance appearance(*m_settings, Theme::Light);
+    auto *box = m_window->findChild<ParameterBox *>();
+    QVERIFY(box != nullptr);
+    box->setColors({}, {}, {});
+    for (const Theme theme : {Theme::Dark, Theme::Light}) {
+        appearance.setTheme(theme);
+        QCoreApplication::processEvents();
+        QCOMPARE(box->palette().color(QPalette::Window), coloursOf(box).colour(ColourRole::TooltipBackground));
+        QCOMPARE(box->palette().color(QPalette::WindowText), coloursOf(box).colour(ColourRole::TooltipText));
+    }
+    box->setColors(QColor(1, 2, 3), QColor(250, 240, 230), {});
+    appearance.setTheme(Theme::Dark);
+    QCoreApplication::processEvents();
+    QCOMPARE(box->palette().color(QPalette::Window), QColor(250, 240, 230));
 }
 
 void TestAutoCompletion::theFilesOfTheUserWin()

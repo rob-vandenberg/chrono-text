@@ -20,7 +20,9 @@
 #include "chrono/look/program_scale.h"
 #include "chrono_library.h"
 #include "chrono/look/scaled_sizes.h"
+#include "chrono/look/window_colours.h"
 
+#include <QEvent>
 #include <QGridLayout>
 #include <QLabel>
 #include <QPalette>
@@ -30,9 +32,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// parameter_box.cpp 1.0.133
+// parameter_box.cpp 1.1.153
 
 // --- Version history ----------------------------------------------------
+// v1.1.153: The colours of a tooltip where the theme gives none
 // v1.0.133: Uses the Chrono C++ library
 // v0.2.100: The place of the present parameter, for the Theme Editor
 // v0.2.99: The colors of the theme
@@ -81,18 +84,30 @@ ParameterBox::ParameterBox(QWidget *window)
 
 void ParameterBox::setColors(const std::optional<QColor> &text, const std::optional<QColor> &background, const std::optional<QColor> &parameter)
 {
-    QPalette palette;
-    if (text) {
-        for (const QPalette::ColorRole role : {QPalette::WindowText, QPalette::ButtonText})
-            palette.setColor(role, *text);
-    }
-    if (background) {
-        for (const QPalette::ColorRole role : {QPalette::Window, QPalette::Button})
-            palette.setColor(role, *background);
-    }
-    setPalette(palette);
+    m_textColor = text;
+    m_backgroundColor = background;
     m_parameterColor = parameter;
+    showColors();
     showCall();
+}
+
+void ParameterBox::changeEvent(QEvent *event)
+{
+    QFrame::changeEvent(event);
+    // Light and dark each have their own tooltip, also with the same theme for the text.
+    if (event->type() == QEvent::PaletteChange)
+        showColors();
+}
+
+void ParameterBox::showColors()
+{
+    const ColourTable &colours = coloursOf(this);
+    QPalette palette;
+    for (const QPalette::ColorRole role : {QPalette::WindowText, QPalette::ButtonText})
+        palette.setColor(role, m_textColor.value_or(colours.colour(ColourRole::TooltipText)));
+    for (const QPalette::ColorRole role : {QPalette::Window, QPalette::Button})
+        palette.setColor(role, m_backgroundColor.value_or(colours.colour(ColourRole::TooltipBackground)));
+    setPalette(palette);  // changes nothing the second time, so it ends there
 }
 
 void ParameterBox::showCall()

@@ -21,7 +21,7 @@
 #include "chrono/look/program_scale.h"
 #include "chrono_library.h"
 #include "chrono/look/scaled_style.h"
-#include "chrono/look/theme.h"
+#include "chrono/look/window_colours.h"
 #include "tabs/tab_look.h"
 
 #include <QApplication>
@@ -40,9 +40,10 @@
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// document_tab_bar.cpp 1.0.133
+// document_tab_bar.cpp 1.1.153
 
 // --- Version history ----------------------------------------------------
+// v1.1.153: The tabs in the two tab colours of the theme; the others are dimmed with their own colour
 // v1.0.133: Uses the Chrono C++ library
 // v0.3.127: A tab dragged out of the window can go to another instance
 // v0.2.83: Whether its area is in use, and a tab dragged away
@@ -59,7 +60,7 @@ namespace {
 constexpr int barHeight = 3;       // pixels at 100%
 constexpr int largeExtra = 6;      // a large tab is this much higher
 constexpr double largeText = 1.15;
-constexpr int dimmedAlpha = 90;    // of 255: how much of the window colour lies over a tab that is not current
+constexpr int dimmedAlpha = 90;    // of 255: how much of the tab colour lies over a tab that is not current
 
 } // namespace
 
@@ -78,11 +79,9 @@ DocumentTabBar::DocumentTabBar(QWidget *parent)
         const bool isChosen = isSelected || !m_settings.othersAreDimmed;
         if (const QColor color = m_colorOf && m_drawn >= 0 ? m_colorOf(m_drawn) : QColor(); color.isValid()) {
             constexpr double half = 0.5;  // a color is there on the other tabs too, less strong
-            return isChosen ? color : tab_look::mixed(color, themeColour(usesDarkColours() ? ThemeColour::Window : ThemeColour::Base), half);
+            return isChosen ? color : tab_look::mixed(color, coloursOf(this).colour(ColourRole::Tab), half);
         }
-        if (usesDarkColours())
-            return isChosen ? themeColour(ThemeColour::Midlight) : QColor();
-        return themeColour(isChosen ? ThemeColour::Base : ThemeColour::Window);
+        return coloursOf(this).colour(isChosen ? ColourRole::SelectedTab : ColourRole::Tab);
     });
 }
 
@@ -107,7 +106,8 @@ void DocumentTabBar::drawOver(QPainter &painter, const QRect &tab, int index, Qt
     // Not over a color: its name would be hard to read.
     if (!m_settings.othersAreDimmed || (m_colorOf && m_colorOf(index).isValid()))
         return;
-    QColor dimmed = palette().color(QPalette::Window);
+    // Over the name alone: the tab itself has this colour already.
+    QColor dimmed = coloursOf(this).colour(ColourRole::Tab);
     dimmed.setAlpha(dimmedAlpha);
     painter.fillRect(tab, dimmed);
 }

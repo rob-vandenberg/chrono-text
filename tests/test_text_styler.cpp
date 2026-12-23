@@ -2,13 +2,13 @@
 #include "documents/document_tabs.h"
 #include "documents/file_commands.h"
 #include "documents/languages.h"
+#include "settings/appearance.h"
 #include "settings/installed_fonts.h"
 #include "documents/lexer_setup.h"
 #include "documents/part_colors.h"
 #include "documents/text_styler.h"
 #include "documents/text_theme.h"
 #include "main_window.h"
-#include "chrono/look/theme.h"
 #include "chrono_library.h"
 
 #include <ILexer.h>
@@ -27,9 +27,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_text_styler.cpp 1.0.142
+// test_text_styler.cpp 1.1.153
 
 // --- Version history ----------------------------------------------------
+// v1.1.153: The dark theme through Appearance, as the program does
 // v1.0.142: A margin without its background has that of the margin in Chrono Dark or Chrono Light
 // v1.0.133: Uses the Chrono C++ library
 // v0.2.123: The new default themes, Chrono Light and Chrono Dark
@@ -463,10 +464,10 @@ void TestTextStyler::darkAndLightSwitchEveryTabAtOnce()
 
 void TestTextStyler::aWindowStartedDarkUsesTheDarkTheme()
 {
-    const bool before = usesDarkColours();
-    useDarkColours(true);
+    QSettings settings(m_folder->filePath("dark.ini"), QSettings::IniFormat);
+    Appearance appearance(settings, Theme::Dark);
     MainWindow dark;
-    useDarkColours(before);
+    appearance.setTheme(Theme::Light);
     QCOMPARE(dark.textArea()->send(SCI_STYLEGETBACK, STYLE_DEFAULT), colour(0x101010));  // Chrono Dark
 }
 

@@ -27,6 +27,7 @@
 #include "chrono/look/program_scale.h"
 #include "chrono_library.h"
 #include "chrono/look/theme.h"
+#include "chrono/look/window_colours.h"
 #include "settings_pages/color_button.h"
 #include "settings_pages/color_choice.h"
 #include "settings_pages/toolbar_and_menus_page.h"
@@ -57,9 +58,10 @@
 #include <set>
 
 // --- Version ------------------------------------------------------------
-// test_toolbar.cpp 1.0.144
+// test_toolbar.cpp 1.1.153
 
 // --- Version history ----------------------------------------------------
+// v1.1.153: The background and the lines in the colours of the theme
 // v1.0.144: The grey button of the own color shows the chosen color, not faded
 // v1.0.133: Uses the Chrono C++ library
 // v0.2.106: The buttons of the macros
@@ -85,6 +87,8 @@ private slots:
     void itsOwnMenu();
     void everyDrawingIsThere();
     void itsLook();
+    void itsColors_data();
+    void itsColors();
     void itsSettings();
     void itIsGoneInTheModes();
 
@@ -282,6 +286,30 @@ void TestToolbar::everyDrawingIsThere()
             QVERIFY(icon.pixmap(16, 16, QIcon::Disabled).toImage() != normal);
         }
     }
+}
+
+void TestToolbar::itsColors_data()
+{
+    QTest::addColumn<bool>("isDark");
+    QTest::newRow("light") << false;
+    QTest::newRow("dark") << true;
+}
+
+void TestToolbar::itsColors()
+{
+    QFETCH(bool, isDark);
+    m_appearance->setTheme(isDark ? Theme::Dark : Theme::Light);
+    QCoreApplication::processEvents();
+    const ColourTable colours = isDark ? ColourTable::dark() : ColourTable::light();
+    const QImage picture = bar()->grab().toImage();
+    const ToolbarButton *cut = button("cut");  // the first of its group
+    QVERIFY(cut->startsGroup());
+    const QPoint start = cut->mapTo(bar(), QPoint(0, cut->height() / 2));
+    QCOMPARE(picture.pixelColor(start - QPoint(1, 0)), colours.colour(ColourRole::ToolbarBackground));
+    int lines = 0;
+    for (int x = start.x() - 14; x < start.x(); ++x)
+        lines += picture.pixelColor(x, start.y()) == colours.colour(ColourRole::WindowSeparator) ? 1 : 0;
+    QCOMPARE(lines, 1);
 }
 
 void TestToolbar::itsLook()

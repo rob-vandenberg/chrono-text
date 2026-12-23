@@ -25,9 +25,10 @@
 #include <QSpinBox>
 
 // --- Version ------------------------------------------------------------
-// test_theme_editor.cpp 1.0.149
+// test_theme_editor.cpp 1.1.153
 
 // --- Version history ----------------------------------------------------
+// v1.1.153: The parameter box has the colours of a tooltip where the theme gives none
 // v1.0.149: Font family and Font size have tick boxes; a ticked color starts from its grey color
 // v1.0.147: Size is a number field: at once, its lowest step is "Same as normal text"
 // v1.0.142: A margin that is off has the margin of the program's own theme
@@ -200,8 +201,8 @@ void TestThemeEditor::ourOwnPartsKeepTheirLook()
         {"Links", theme.normalText(), {}},
         {"Auto-Completion list", colors.color(QPalette::Text), colors.color(QPalette::Base)},
         {"Auto-Completion list: chosen line", colors.color(QPalette::HighlightedText), colors.color(QPalette::Highlight)},
-        {"Parameter box", colors.color(QPalette::WindowText), colors.color(QPalette::Window)},
-        {"Parameter box: current parameter", colors.color(QPalette::WindowText), {}},
+        {"Parameter box", colors.color(QPalette::ToolTipText), colors.color(QPalette::ToolTipBase)},
+        {"Parameter box: current parameter", colors.color(QPalette::ToolTipText), {}},
         {"Text typed with an input method", QColor(Qt::blue), {}},
     };
     for (const Look &look : looks) {

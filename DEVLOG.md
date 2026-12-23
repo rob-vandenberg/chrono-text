@@ -577,3 +577,7 @@ The lists of fonts in Settings and the Theme Editor leave out a font whose name 
 ## 0.2.116 (17 December 2026)
 
 Cascadia Mono is the first font of the text area, and a font a theme names that isn't on the computer shows in the font of Settings. Source Code Pro and Roboto Mono ship with the program. The lists of fonts in Settings and the Theme Editor have one entry for each font, leave out fonts without Latin letters and fonts of signs, and have the tick box "Only monospaced". The line height goes in steps of 5%. The font group, the boxes of the status bar, the number of recent files and the own extensions of a language work at once, and Cancel takes them back.
+
+## 1.1.153 (23 December 2026)
+
+The program uses the shared library 5.0.72 (before: 2.2.11), and its windows have the colours of the library's new built-in themes. The parts it draws itself take their colours from the library's table: the document tabs, the toolbar's lines, the status bar, the document list, and the completion list and parameter box where the theme of the text gives none. How the program works did not change, except that the file windows of Import and Export in Settings remember their place and size.

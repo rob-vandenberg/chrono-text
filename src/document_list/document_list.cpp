@@ -24,6 +24,7 @@
 #include "language_switch.h"
 #include "chrono/look/program_scale.h"
 #include "chrono_library.h"
+#include "chrono/look/window_colours.h"
 #include "tabs/tab_commands.h"
 
 #include <QCollator>
@@ -39,9 +40,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// document_list.cpp 1.0.133
+// document_list.cpp 1.1.153
 
 // --- Version history ----------------------------------------------------
+// v1.1.153: The line between the areas in the colour of separators in a window
 // v1.0.133: Uses the Chrono C++ library
 // v0.2.101: A tab color that the theme has switched off
 // v0.2.84: Initial release
@@ -60,7 +62,7 @@ constexpr int iconSide = 16;     // pixels at 100%
 constexpr int lineHeight = 9;    // of the row with the line between the areas
 constexpr std::array<int, DocumentList::Columns> firstWidths{130, 45, 120};
 
-// The row between the two areas is a line.
+// The row between the two areas is a line, and a chosen row shows as chosen.
 class RowDrawer : public QStyledItemDelegate
 {
 public:
@@ -72,11 +74,17 @@ public:
             QStyledItemDelegate::paint(painter, option, index);
             return;
         }
-        QColor color = option.palette.color(QPalette::Text);
-        constexpr double light = 0.4;
-        color.setAlphaF(light);
-        painter->setPen(color);
+        painter->setPen(coloursOf(option.widget).colour(ColourRole::WindowSeparator));
         painter->drawLine(option.rect.left(), option.rect.center().y(), option.rect.right(), option.rect.center().y());
+    }
+
+protected:
+    void initStyleOption(QStyleOptionViewItem *option, const QModelIndex &index) const override
+    {
+        QStyledItemDelegate::initStyleOption(option, index);
+        // The library draws a chosen row without the focus as a grey one, and the color of the tab would go over it.
+        if (option->state.testFlag(QStyle::State_Selected))
+            option->backgroundBrush = QBrush();
     }
 };
 

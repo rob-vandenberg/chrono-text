@@ -26,6 +26,7 @@
 #include "chrono/look/program_scale.h"
 #include "chrono_library.h"
 #include "chrono/look/theme.h"
+#include "chrono/look/window_colours.h"
 #include "tabs/tab_commands.h"
 
 #include <ScintillaEditBase.h>
@@ -47,9 +48,10 @@
 #include <optional>
 
 // --- Version ------------------------------------------------------------
-// test_document_list.cpp 1.0.133
+// test_document_list.cpp 1.1.153
 
 // --- Version history ----------------------------------------------------
+// v1.1.153: A chosen row with a tab color shows as chosen
 // v1.0.133: Uses the Chrono C++ library
 // v0.2.85: Delete in the list
 // v0.2.84: Initial release
@@ -67,6 +69,7 @@ private slots:
 
     void itShowsTheOpenFiles();
     void itFollowsTheTabs();
+    void aChosenRowWithAColorShowsAsChosen();
     void clickAndEnterOpen();
     void middleClickCloses();
     void theHeadSorts();
@@ -261,6 +264,24 @@ void TestDocumentList::itFollowsTheTabs()
     tabs()->remove(second);
     run(Command::DocumentList);
     QCOMPARE(rows(), QString("a c*"));
+}
+
+void TestDocumentList::aChosenRowWithAColorShowsAsChosen()
+{
+    Document *first = open("a.txt", "a");
+    Document *second = open("b.txt", "b");
+    second->setTabColor(2);
+    const auto shown = [this](const QString &name) {
+        const QRect place = list()->visualItemRect(row(name));
+        return list()->viewport()->grab().toImage().pixelColor(place.right() - 3, place.center().y());
+    };
+    tabs()->setCurrent(second);
+    area()->setFocus();
+    QCoreApplication::processEvents();
+    QCOMPARE(shown("b"), coloursOf(list()).colour(ColourRole::SelectedFill));
+    tabs()->setCurrent(first);
+    QCoreApplication::processEvents();
+    QCOMPARE(shown("b"), m_window->tabCommands()->colors()[1]);
 }
 
 void TestDocumentList::clickAndEnterOpen()

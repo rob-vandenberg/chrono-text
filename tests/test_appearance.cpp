@@ -3,6 +3,7 @@
 #include "settings/appearance.h"
 #include "chrono/look/program_scale.h"
 #include "chrono_library.h"
+#include "chrono/look/window_colours.h"
 
 #include <ScintillaEditBase.h>
 
@@ -21,9 +22,10 @@
 #include <QtTest>
 
 // --- Version ------------------------------------------------------------
-// test_appearance.cpp 1.0.133
+// test_appearance.cpp 1.1.153
 
 // --- Version history ----------------------------------------------------
+// v1.1.153: The colours are those of the library's built-in themes
 // v1.0.133: Uses the Chrono C++ library
 // v0.0.30: The outlines at every scale; the default language
 // v0.0.10: Ctrl+Alt++, Ctrl+Alt+= and Ctrl+Alt+- change the scale by a step, Ctrl+Alt+0 resets it, and it is stored
@@ -34,8 +36,7 @@ using chrono_text::Appearance;
 using chrono_text::Theme;
 
 using chrono_text::setProgramScale;
-using chrono_text::ThemeColour;
-using chrono_text::themeColour;
+using chrono_text::ColourRole;
 
 class TestAppearance : public QObject
 {
@@ -67,9 +68,9 @@ void TestAppearance::theDarkThemeUsesTheChronoPalette()
 {
     QSettings settings(m_folder.filePath(QStringLiteral("dark.conf")), QSettings::IniFormat);
     Appearance appearance(settings, Theme::Dark);
-    QCOMPARE(QApplication::palette().color(QPalette::Window), QColor(QStringLiteral("#202326")));
-    QCOMPARE(QApplication::palette().color(QPalette::WindowText), QColor(QStringLiteral("#FCFCFC")));
-    QCOMPARE(QApplication::palette("QMenu").color(QPalette::Window), QColor(QStringLiteral("#292C30")));
+    QCOMPARE(QApplication::palette().color(QPalette::Window), chrono_text::ColourTable::dark().colour(chrono_text::ColourRole::WindowBackground));
+    QCOMPARE(QApplication::palette().color(QPalette::WindowText), chrono_text::ColourTable::dark().colour(chrono_text::ColourRole::Text));
+    QCOMPARE(QApplication::palette("QMenu").color(QPalette::Window), chrono_text::ColourTable::dark().colour(chrono_text::ColourRole::MenuBackground));
     const auto *scaled = qobject_cast<QProxyStyle *>(QApplication::style());
     QVERIFY(scaled != nullptr);
     QCOMPARE(scaled->baseStyle()->name(), QStringLiteral("fusion"));
@@ -79,9 +80,9 @@ void TestAppearance::theLightThemeUsesTheChronoPalette()
 {
     QSettings settings(m_folder.filePath(QStringLiteral("light.conf")), QSettings::IniFormat);
     Appearance appearance(settings, Theme::Light);
-    QCOMPARE(QApplication::palette().color(QPalette::Window), QColor(QStringLiteral("#EFF0F1")));
-    QCOMPARE(QApplication::palette().color(QPalette::WindowText), QColor(QStringLiteral("#232629")));
-    QCOMPARE(QApplication::palette("QMenu").color(QPalette::Window), QColor(QStringLiteral("#FFFFFF")));
+    QCOMPARE(QApplication::palette().color(QPalette::Window), chrono_text::ColourTable::light().colour(chrono_text::ColourRole::WindowBackground));
+    QCOMPARE(QApplication::palette().color(QPalette::WindowText), chrono_text::ColourTable::light().colour(chrono_text::ColourRole::Text));
+    QCOMPARE(QApplication::palette("QMenu").color(QPalette::Window), chrono_text::ColourTable::light().colour(chrono_text::ColourRole::MenuBackground));
 }
 
 void TestAppearance::darkAndLightChooseTheThemeOfThisRun()
@@ -95,7 +96,7 @@ void TestAppearance::darkAndLightChooseTheThemeOfThisRun()
     QSettings settings(m_folder.filePath(QStringLiteral("asked.conf")), QSettings::IniFormat);
     settings.setValue(QStringLiteral("appearance/theme"), QStringLiteral("light"));
     Appearance appearance(settings, Theme::Dark);
-    QCOMPARE(QApplication::palette().color(QPalette::Window), QColor(QStringLiteral("#202326")));
+    QCOMPARE(QApplication::palette().color(QPalette::Window), chrono_text::ColourTable::dark().colour(chrono_text::ColourRole::WindowBackground));
     QCOMPARE(settings.value(QStringLiteral("appearance/theme")).toString(), QStringLiteral("light"));
 }
 
@@ -204,13 +205,13 @@ void TestAppearance::theOutlinesStayInsideAtEveryScale()
     for (const int percent : {50, 75, 100, 110, 125, 150, 175, 200}) {
         setProgramScale(percent);
         QCoreApplication::processEvents();
-        for (const auto &[widget, line] : std::initializer_list<std::pair<QWidget *, ThemeColour>>{
-                 {button, ThemeColour::ButtonBorder}, {field, ThemeColour::FieldBorder}, {box, ThemeColour::FieldBorder}}) {
+        for (const auto &[widget, line] : std::initializer_list<std::pair<QWidget *, ColourRole>>{
+                 {button, ColourRole::ButtonBorder}, {field, ColourRole::FieldBorder}, {box, ColourRole::FieldBorder}}) {
             const QImage picture = widget->grab().toImage();
             const int right = picture.width() - 1;
             const int bottom = picture.height() - 1;
             for (const QPoint &edge : {QPoint(right / 2, 0), QPoint(right / 2, bottom), QPoint(0, bottom / 2), QPoint(right, bottom / 2)}) {
-                QVERIFY2(picture.pixelColor(edge) == themeColour(line),
+                QVERIFY2(picture.pixelColor(edge) == chrono_text::coloursOf(widget).colour(line),
                          qPrintable(QString("%1 at %2%: %3 at %4,%5").arg(widget->metaObject()->className()).arg(percent)
                                         .arg(picture.pixelColor(edge).name()).arg(edge.x()).arg(edge.y())));
             }

@@ -25,6 +25,8 @@
 #include "documents/text_styler.h"
 #include "view/fold_margin.h"
 #include "theme_editor/style_names.h"
+#include "chrono/look/window_colours.h"
+#include "chrono_library.h"
 
 #include <ScintillaEditBase.h>
 #include <Scintilla.h>
@@ -46,9 +48,10 @@
 #include <limits>
 
 // --- Version ------------------------------------------------------------
-// theme_sample.cpp 0.2.100
+// theme_sample.cpp 1.1.153
 
 // --- Version history ----------------------------------------------------
+// v1.1.153: The frame of the focus in the focus colour
 // v0.2.100: The margins, indent guides and brackets of the text area in every sample, and everything else in that of All languages
 // v0.2.80: Without the signs to fold
 // v0.2.72: The list of search results
@@ -146,7 +149,7 @@ protected:
             draw(*m_sample->m_underMouse, 1);
         draw(m_sample->m_chosen, chosenFrame);
         if (m_sample->m_area->hasFocus()) {
-            painter.setPen(palette().color(QPalette::Highlight));
+            painter.setPen(coloursOf(this).colour(ColourRole::FocusRing));
             painter.drawRect(rect().adjusted(0, 0, -1, -1));
         }
     }

@@ -36,7 +36,7 @@
 #include "settings/installed_fonts.h"
 #include "chrono/look/program_scale.h"
 #include "chrono_library.h"
-#include "chrono/look/theme.h"
+#include "chrono/look/window_colours.h"
 #include "settings_pages/colors_page.h"
 #include "chrono/look/window_place.h"
 #include "workspace/workspace_panel.h"
@@ -105,9 +105,10 @@
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// main_window.cpp 1.0.139
+// main_window.cpp 1.1.153
 
 // --- Version history ----------------------------------------------------
+// v1.1.153: Light or dark from the colour table of the library, which also gives the About box its frame colour
 // v1.0.139: Localization is called Regional Formats
 // v1.0.137: Restore Default Zoom goes back to the standard level, +1
 // v1.0.135: The About box has the repository and Check for Update
@@ -231,7 +232,7 @@ MainWindow::MainWindow(QSettings *settings, const QString &backupFolder, QWidget
     connect(m_files, &chrono_text::FileCommands::fileClosed, m_recent, &chrono_text::RecentFiles::add);
     connect(m_files, &chrono_text::FileCommands::fileOpened, m_recent, &chrono_text::RecentFiles::remove);
     // Every tab is coloured by the theme, from its first moment.
-    m_styler = new chrono_text::TextStyler(m_tabs, chrono_text::usesDarkColours(), chrono_text::keptModeThemes(settings),
+    m_styler = new chrono_text::TextStyler(m_tabs, chrono_text::coloursOf(this).isDark(), chrono_text::keptModeThemes(settings),
                                             chrono_text::keptTextLook(settings), chrono_text::all_styles::kept(settings),
                                             chrono_text::text_font::kept(settings));
     chrono_text::InstalledFonts::instance().setOnlyMonospaced(chrono_text::text_font::onlyMonospaced(settings));
@@ -1033,10 +1034,9 @@ void MainWindow::clearChangeHistory()
 CAboutBox *MainWindow::showAbout()
 {
     if (m_about == nullptr) {
-        // The shared About window (application-requirements.md, chapter 16): the program's scaling and the theme's
-        // frame colour, the repository's link and Check for Update.
+        // The shared About window (application-requirements.md, chapter 16): the program's scaling, the repository's
+        // link and Check for Update.
         CAboutBox::setScaling([](int pixelsAtFullSize) { return chrono_text::scaledSize(pixelsAtFullSize); });
-        CAboutBox::setFrameColour([] { return chrono_text::themeColour(chrono_text::ThemeColour::Frame); });
         CAboutBox::Program program;
         program.displayName = QStringLiteral("Chrono Text");
         program.version = QStringLiteral(CHRONO_TEXT_VERSION);

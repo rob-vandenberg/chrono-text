@@ -30,7 +30,7 @@
 <context>
     <name>CAboutBox</name>
     <message>
-        <location filename="../../chrono-cpp-library/src/chrono/about_box/c_about_box.cpp" line="+348"/>
+        <location filename="../../chrono-cpp-library/src/chrono/about_box/c_about_box.cpp" line="+357"/>
         <source>About %1</source>
         <translation type="unfinished"></translation>
     </message>
@@ -48,7 +48,7 @@
 <context>
     <name>CGeneralSection</name>
     <message>
-        <location filename="../../chrono-cpp-library/src/chrono/sections_window/pages/c_general_section.cpp" line="+219"/>
+        <location filename="../../chrono-cpp-library/src/chrono/sections_window/pages/c_general_section.cpp" line="+220"/>
         <source>General</source>
         <translation type="unfinished"></translation>
     </message>
@@ -142,7 +142,7 @@
 <context>
     <name>CKeyDialog</name>
     <message>
-        <location filename="../../chrono-cpp-library/src/chrono/sections_window/pages/c_key_dialog.cpp" line="+74"/>
+        <location filename="../../chrono-cpp-library/src/chrono/sections_window/pages/c_key_dialog.cpp" line="+75"/>
         <source>Press the new key</source>
         <translation type="unfinished"></translation>
     </message>
@@ -204,7 +204,7 @@
 <context>
     <name>CKeyboardShortcutsSection</name>
     <message>
-        <location filename="../../chrono-cpp-library/src/chrono/sections_window/pages/c_keyboard_shortcuts_section.cpp" line="+435"/>
+        <location filename="../../chrono-cpp-library/src/chrono/sections_window/pages/c_keyboard_shortcuts_section.cpp" line="+436"/>
         <source>Keyboard shortcuts</source>
         <translation type="unfinished"></translation>
     </message>
@@ -225,9 +225,18 @@
     </message>
 </context>
 <context>
+    <name>CPreviewHandleBar</name>
+    <message>
+        <location filename="../../chrono-cpp-library/src/chrono/preview_panel/c_preview_panel.cpp" line="+108"/>
+        <location line="+68"/>
+        <source>Details</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>CReassignQuestion</name>
     <message>
-        <location filename="../../chrono-cpp-library/src/chrono/sections_window/pages/c_reassign_question.cpp" line="+87"/>
+        <location filename="../../chrono-cpp-library/src/chrono/sections_window/pages/c_reassign_question.cpp" line="+88"/>
         <source>Are you sure you want to re-assign it to %1?</source>
         <translation type="unfinished"></translation>
     </message>
@@ -467,7 +476,7 @@
 <context>
     <name>CSearchField</name>
     <message>
-        <location filename="../../chrono-cpp-library/src/chrono/sections_window/c_search_field.cpp" line="+48"/>
+        <location filename="../../chrono-cpp-library/src/chrono/sections_window/c_search_field.cpp" line="+49"/>
         <location line="+35"/>
         <source>Search</source>
         <translation type="unfinished"></translation>
@@ -481,7 +490,7 @@
 <context>
     <name>CSectionsWindow</name>
     <message>
-        <location filename="../../chrono-cpp-library/src/chrono/sections_window/c_sections_window.cpp" line="+726"/>
+        <location filename="../../chrono-cpp-library/src/chrono/sections_window/c_sections_window.cpp" line="+746"/>
         <source>Nothing found</source>
         <translation type="unfinished"></translation>
     </message>
@@ -489,7 +498,7 @@
 <context>
     <name>CSettingsButtons</name>
     <message>
-        <location filename="../../chrono-cpp-library/src/chrono/sections_window/c_settings_buttons.cpp" line="+74"/>
+        <location filename="../../chrono-cpp-library/src/chrono/sections_window/c_settings_buttons.cpp" line="+75"/>
         <source>OK</source>
         <translation type="unfinished"></translation>
     </message>
@@ -507,17 +516,17 @@
 <context>
     <name>CSettingsWindow</name>
     <message>
-        <location filename="../../chrono-cpp-library/src/chrono/sections_window/c_settings_window.cpp" line="+455"/>
+        <location filename="../../chrono-cpp-library/src/chrono/sections_window/c_settings_window.cpp" line="+470"/>
         <source>Settings (*.json)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-381"/>
+        <location line="-395"/>
         <source>All files (*)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+382"/>
+        <location line="+396"/>
         <source>Import Settings</source>
         <translation type="unfinished"></translation>
     </message>
@@ -527,7 +536,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-237"/>
+        <location line="-242"/>
         <source>Restore defaults</source>
         <translation type="unfinished"></translation>
     </message>
@@ -538,7 +547,7 @@
     </message>
     <message>
         <location line="+2"/>
-        <location line="+252"/>
+        <location line="+257"/>
         <source>Restore Defaults</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1409,7 +1418,7 @@ Open it?</source>
 <context>
     <name>MainWindow</name>
     <message>
-        <location filename="../src/main_window.cpp" line="+361"/>
+        <location filename="../src/main_window.cpp" line="+362"/>
         <source>Start or Stop Recording</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1429,7 +1438,7 @@ Open it?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+40"/>
+        <location line="+39"/>
         <source>%1 was pressed. Waiting for the second key...</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4040,7 +4049,7 @@ Open it?</source>
 <context>
     <name>QMessageBox</name>
     <message>
-        <location filename="../../chrono-cpp-library/src/chrono/message_box/c_message_box.cpp" line="+92"/>
+        <location filename="../../chrono-cpp-library/src/chrono/message_box/c_message_box.cpp" line="+96"/>
         <source>Show Details...</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4050,7 +4059,7 @@ Open it?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+893"/>
+        <location line="+914"/>
         <source>&lt;h3&gt;About Qt&lt;/h3&gt;&lt;p&gt;This program uses Qt version %1.&lt;/p&gt;</source>
         <translation type="unfinished"></translation>
     </message>
@@ -12236,7 +12245,7 @@ Open it?</source>
 <context>
     <name>chrono_text::DocumentList</name>
     <message>
-        <location filename="../src/document_list/document_list.cpp" line="+122"/>
+        <location filename="../src/document_list/document_list.cpp" line="+121"/>
         <source>Name</source>
         <translation type="unfinished"></translation>
     </message>
@@ -13801,7 +13810,7 @@ Keep this file in editor?</source>
 <context>
     <name>chrono_text::ParameterBox</name>
     <message>
-        <location filename="../src/completion/parameter_box.cpp" line="+126"/>
+        <location filename="../src/completion/parameter_box.cpp" line="+125"/>
         <source>%1 of %2</source>
         <translation type="unfinished"></translation>
     </message>
@@ -13917,7 +13926,7 @@ Keep this file in editor?</source>
 <context>
     <name>chrono_text::RecordingSign</name>
     <message>
-        <location filename="../src/documents/recording_sign.cpp" line="+50"/>
+        <location filename="../src/documents/recording_sign.cpp" line="+51"/>
         <source>Recording</source>
         <translation type="unfinished"></translation>
     </message>
@@ -14436,7 +14445,7 @@ The settings of now would replace those in the folder.</source>
 <context>
     <name>chrono_text::ThemeSample</name>
     <message>
-        <location filename="../src/theme_editor/theme_sample.cpp" line="+617"/>
+        <location filename="../src/theme_editor/theme_sample.cpp" line="+620"/>
         <source>This belongs to %1</source>
         <translation type="unfinished"></translation>
     </message>

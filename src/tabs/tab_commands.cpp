@@ -23,7 +23,7 @@
 #include "settings/color_square.h"
 #include "chrono/look/program_scale.h"
 #include "chrono_library.h"
-#include "chrono/look/theme.h"
+#include "chrono/look/window_colours.h"
 #include "tabs/tab_look.h"
 #include "tabs/tab_menu.h"
 #include "tabs/tab_preview.h"
@@ -36,9 +36,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// tab_commands.cpp 1.0.133
+// tab_commands.cpp 1.1.153
 
 // --- Version history ----------------------------------------------------
+// v1.1.153: Light or dark from the colour table of the library
 // v1.0.133: Uses the Chrono C++ library
 // v0.2.94: The color squares are shared
 // v0.2.84: Tells that the colors changed
@@ -96,7 +97,7 @@ bool TabCommands::eventFilter(QObject *watched, QEvent *event)
 void TabCommands::takeColors()
 {
     const QPalette palette = m_parts.tabs->palette();
-    m_colors = tab_look::colorsOf(m_parts.styler->theme(), usesDarkColours(), palette.color(QPalette::WindowText), palette.color(QPalette::Window));
+    m_colors = tab_look::colorsOf(m_parts.styler->theme(), coloursOf(m_parts.tabs).isDark(), palette.color(QPalette::WindowText), palette.color(QPalette::Window));
     m_parts.tabs->setColors(m_colors);
     for (int number = 0; number < Document::tabColors; ++number)
         m_actions.at(static_cast<Command>(static_cast<int>(Command::TabColor1) + number))->setIcon(colorSquare(m_colors[static_cast<std::size_t>(number)]));

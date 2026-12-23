@@ -1,10 +1,11 @@
 cmake_minimum_required(VERSION 3.16)
-project(chrono-text VERSION 1.1.152 LANGUAGES CXX)
+project(chrono-text VERSION 1.1.153 LANGUAGES CXX)
 
 # --- Version ------------------------------------------------------------
-# CMakeLists.txt 1.1.152
+# CMakeLists.txt 1.1.153
 
 # --- Version history ----------------------------------------------------
+# v1.1.153: The chrono-cpp-library 5.0.72: the windows take the colours of its new built-in themes
 # v1.1.152: The desktop entry names every text file type, for Open With (decision 273); test_desktop_file_types
 # v1.0.151: The chrono-cpp-library 2.2.11: one loop draws every tick mark; list rows divide their room (decision 270); test_list_room
 # v1.0.150: The chrono-cpp-library 2.2.10: the rows of the Settings list scale exactly with the window
@@ -186,8 +187,8 @@ if(POLICY CMP0135)
     cmake_policy(SET CMP0135 NEW)  # the files of the archive get the time of the download
 endif()
 FetchContent_Declare(chrono_cpp_library
-    URL https://github.com/rob-vandenberg/chrono-cpp-library/archive/refs/tags/2.2.11.tar.gz
-    URL_HASH SHA256=14486f570a6a6894baa635fb28fd589e17769efa93345e0b75a3ac64627d449f)
+    URL https://github.com/rob-vandenberg/chrono-cpp-library/archive/refs/tags/5.0.72.tar.gz
+    URL_HASH SHA256=5c3cf47202f20c1f713e1f9accbceb8defedaa70c3faf14e5df92c23905eeff0)
 if(NOT DEFINED FETCHCONTENT_SOURCE_DIR_CHRONO_CPP_LIBRARY AND EXISTS "${CMAKE_SOURCE_DIR}/../chrono-cpp-library/CMakeLists.txt")
     set(FETCHCONTENT_SOURCE_DIR_CHRONO_CPP_LIBRARY "${CMAKE_SOURCE_DIR}/../chrono-cpp-library")
 endif()

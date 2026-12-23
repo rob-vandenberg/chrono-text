@@ -36,9 +36,10 @@
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// tab_switcher.cpp 1.0.133
+// tab_switcher.cpp 1.1.153
 
 // --- Version history ----------------------------------------------------
+// v1.1.153: The chosen tab shows as chosen while the text has the focus
 // v1.0.133: Uses the Chrono C++ library
 // v0.2.82: Initial release
 
@@ -61,6 +62,7 @@ TabSwitcher::TabSwitcher(DocumentTabs *tabs, QWidget *window, QObject *parent)
 {
     m_list->hide();
     m_list->setFocusPolicy(Qt::NoFocus);  // the keys keep going to the text area, and from there to this object
+    m_list->setProperty("chronoShowsFocus", true);  // the library then shows the row as focused
     m_list->setColumnCount(2);
     m_list->header()->hide();
     m_list->header()->setStretchLastSection(true);

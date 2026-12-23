@@ -12,7 +12,7 @@
 #include "main_window.h"
 #include "chrono/look/program_scale.h"
 #include "chrono_library.h"
-#include "chrono/look/theme.h"
+#include "chrono/look/window_colours.h"
 
 #include <ScintillaEditBase.h>
 #include <Scintilla.h>
@@ -31,9 +31,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_status_bar.cpp 1.0.139
+// test_status_bar.cpp 1.1.153
 
 // --- Version history ----------------------------------------------------
+// v1.1.153: The lines have the colour of separators in a window
 // v1.0.139: Localization is called Regional Formats
 // v1.0.133: Uses the Chrono C++ library
 // v0.1.46: The tick boxes, and clicking the sections
@@ -568,7 +569,7 @@ void TestStatusBar::onlyAShortenedSectionHasATooltip()
 void TestStatusBar::aLineStandsBetweenTheSections()
 {
     type(QByteArray(1500, 'x').constData());
-    const QColor colour = themeColour(ThemeColour::FieldBorder);
+    const QColor colour = coloursOf(sections()).colour(ColourRole::WindowSeparator);
     for (const int scale : {100, 150, 200}) {
         setProgramScale(scale);
         for (const int width : {1200, 560, 480, 340, 320}) {

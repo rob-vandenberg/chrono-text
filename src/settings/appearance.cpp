@@ -28,7 +28,6 @@
 #include <QEvent>
 #include <QFont>
 #include <QLocale>
-#include <QPalette>
 #include <QSettings>
 #include <QStyleFactory>
 #include <QStyleHints>
@@ -38,9 +37,10 @@
 #include <iterator>
 
 // --- Version ------------------------------------------------------------
-// appearance.cpp 1.0.133
+// appearance.cpp 1.1.153
 
 // --- Version history ----------------------------------------------------
+// v1.1.153: The library shows the theme: its colours, the palette and that of the menus
 // v1.0.133: Uses the Chrono C++ library
 // v0.2.112: The underlined letters show only while Alt is held
 // v0.1.66: Import and Export
@@ -188,19 +188,8 @@ QString Appearance::languageOf(const QSettings& settings)
 
 void Appearance::showTheme()
 {
-    const bool dark = isDark(m_theme);
-    // The named colours answer from this theme from now on; the icons follow it (toolbarIcon).
-    useDarkColours(dark);
-    const QPalette palette = dark ? darkPalette() : lightPalette();
-    QApplication::setPalette(palette);
-    // Every menu and every dropdown list has menu_base, in both themes (application-requirements.md, section 9.3.6).
-    QPalette menus = palette;
-    for (const QPalette::ColorRole role : {QPalette::Window, QPalette::Base, QPalette::Button}) {
-        menus.setColor(role, themeColour(ThemeColour::MenuBase));
-    }
-    for (const char* kind : {"QMenu", "QComboBoxPrivateContainer", "QComboBoxListView"}) {
-        QApplication::setPalette(menus, kind);
-    }
+    // The colours the library paints with, the palette of every window, and that of its menus and dropdown lists.
+    useTheme(m_theme);
     emit themeChanged();
 }
 

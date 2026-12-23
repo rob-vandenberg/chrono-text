@@ -172,8 +172,8 @@ to 4), and the owner's decisions.
 5. Each tab shows the file name ("&" as it is), a pin button and a close button. With unsaved changes a round dot stands left of the name: #5050FF, 11 pixels across at
    100%, the same on every tab and in light and dark (the owner, 16 December 2026). Without them there is no icon and no empty place for one; the tab gets wider when the dot comes
    and narrower when it goes. A file that is read-only on disk or in the program, or can't be reached, has an icon; with unsaved changes the dot stands in its place. Settings › Window › Tabs
-   has a set of icons instead: a green ring with a check, an orange disc with "!" (which goes before read-only), a grey ring with a slash. Tabs can be dragged to another place. The current tab carries a coloured bar on top and has its own background (dark
-   #33363A, light #FFFFFF, where the others are #EFF0F1); the others are
+   has a set of icons instead: a green ring with a check, an orange disc with "!" (which goes before read-only), a grey ring with a slash. Tabs can be dragged to another place. The current tab carries a coloured bar on top and has its own background (the theme's
+   color of a selected tab, where the others have its color of a tab); the names of the others are
    dimmer. Only the active tab shows its buttons, and a pinned tab always its pin; what doesn't show takes no room, and the name stands in the center
    of what is left (the owner, 16 December 2026). Settings › Window › Tabs changes this. The second click of a double click on an inactive tab is never one on a button that
    came under the mouse with the first.
@@ -246,7 +246,7 @@ to 4), and the owner's decisions.
     5. Hovering a shortened text shows the full text as a tooltip; a text that is whole has none. The one exception is INS or
        OVR, which always has a help text: "Insert: typing moves the text behind it. Click or press Insert to change." and
        "Overtype: typing replaces the text behind it. Click or press Insert to change."
-    6. One thin line, one pixel wide at every UI scaling, in the palette's color of a field's border stands between every two
+    6. One thin line, one pixel wide at every UI scaling, in the theme's color of the separators in a window stands between every two
        fields shown, just before the text of the next one. None stands before the first field or after the last, and a
        line never touches a text (the owner, decision 77).
     7. A right click anywhere on the status bar opens a menu with six tick boxes, all on at first: Text type, Length,
@@ -300,7 +300,7 @@ to 4), and the owner's decisions.
     Nine parts are only in the themes of this program: the bookmark sign (edge and inside), the arrows at hidden lines, the line below folded lines,
     links, the Auto-Completion list and its chosen line, the parameter box and its current parameter, and text typed with an input method. The
     rule above isn't for them: without a color of its own the bookmark sign is blue, the arrows have the color of the fold signs, the line and the
-    links that of normal text, the list and the box those of the window, and the input method blue. The Theme Editor shows the color in use, and
+    links that of normal text, the list those of every list in the program, the box those of a tooltip, and the input method blue. The Theme Editor shows the color in use, and
     only a color that the user chooses comes into the theme file, which the reference program still opens.
     Markdown (md, markdown, mdown, mkd), Dart (dart), Zig (zig, zon) and F# (fs, fsi, fsx, fsscript) are languages as
     all others. A theme without one of them gives it the look of the matching parts of the languages it has; the shipped

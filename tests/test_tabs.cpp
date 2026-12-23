@@ -21,7 +21,7 @@
 #include "documents/document_tabs.h"
 #include "main_window.h"
 #include "settings/appearance.h"
-#include "chrono/look/theme.h"
+#include "chrono/look/window_colours.h"
 #include "chrono_library.h"
 #include "tabs/tab_board.h"
 #include "tabs/tab_commands.h"
@@ -50,9 +50,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_tabs.cpp 1.0.133
+// test_tabs.cpp 1.1.153
 
 // --- Version history ----------------------------------------------------
+// v1.1.153: The colours of the tabs, in every form and in both themes
 // v1.0.133: Uses the Chrono C++ library
 // v0.2.91: Print works
 // v0.2.89: Rename works
@@ -74,6 +75,8 @@ private slots:
     void aColorStaysAndComesBack();
     void colorsAreReadable_data();
     void colorsAreReadable();
+    void theTabsHaveTheColorsOfTheTheme_data();
+    void theTabsHaveTheColorsOfTheTheme();
     void theMenuOfATab();
     void theMenuKeyOpensTheMenu_data();
     void theMenuKeyOpensTheMenu();
@@ -267,6 +270,39 @@ void TestTabs::colorsAreReadable()
     QTRY_COMPARE(tab_look::contrast(m_window->tabCommands()->colors()[0], Qt::black) < 10, isDark);
     for (const QColor &color : m_window->tabCommands()->colors())
         QVERIFY(tab_look::contrast(color, palette.color(QPalette::WindowText)) >= 4.5);
+}
+
+void TestTabs::theTabsHaveTheColorsOfTheTheme_data()
+{
+    QTest::addColumn<bool>("isDark");
+    QTest::newRow("light") << false;
+    QTest::newRow("dark") << true;
+}
+
+void TestTabs::theTabsHaveTheColorsOfTheTheme()
+{
+    QFETCH(bool, isDark);
+    m_appearance->setTheme(isDark ? Theme::Dark : Theme::Light);
+    open(3);
+    const ColourTable colours = isDark ? ColourTable::dark() : ColourTable::light();
+    const auto check = [&colours](QWidget *drawnOn, const std::function<QRect(int)> &placeOf, bool isDimmed) {
+        const QImage picture = drawnOn->grab().toImage();
+        for (int index = 0; index < 3; ++index) {
+            const QRect tab = placeOf(index);
+            QVERIFY(picture.rect().contains(tab));
+            QCOMPARE(picture.pixelColor(tab.left() + 5, tab.bottom() - 4), colours.colour(index == 2 || !isDimmed ? ColourRole::SelectedTab : ColourRole::Tab));
+        }
+    };
+    const auto inBar = [this](int index) { return bar()->tabRect(index); };
+    const auto onBoard = [this](int index) { return board()->tabRect(index); };
+    check(bar(), inBar, true);
+    use([](TabSettings &settings) { settings.othersAreDimmed = false; });
+    check(bar(), inBar, false);
+    use([](TabSettings &settings) { settings.othersAreDimmed = settings.hasRows = true; });
+    check(board()->viewport(), onBoard, true);
+    use([](TabSettings &settings) { settings.isVertical = true; });
+    QTRY_COMPARE(board()->tabRect(0).top(), 0);  // once the column has its height
+    check(board()->viewport(), onBoard, true);
 }
 
 void TestTabs::theMenuOfATab()

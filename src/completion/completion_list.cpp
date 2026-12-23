@@ -20,10 +20,10 @@
 #include "chrono/look/program_scale.h"
 #include "chrono_library.h"
 #include "chrono/look/toolbar_icon.h"
+#include "chrono/look/window_colours.h"
 
 #include <QAbstractListModel>
 #include <QIcon>
-#include <QGuiApplication>
 #include <QListView>
 #include <QPalette>
 #include <QScrollBar>
@@ -32,9 +32,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// completion_list.cpp 1.0.133
+// completion_list.cpp 1.1.153
 
 // --- Version history ----------------------------------------------------
+// v1.1.153: The chosen one shows as chosen while the text has the focus
 // v1.0.133: Uses the Chrono C++ library
 // v0.2.100: The place of the chosen one, for the Theme Editor
 // v0.2.99: The colors of the theme
@@ -65,7 +66,7 @@ public:
     // Light and dark have their own.
     void makeIcons()
     {
-        const QColor background = m_list->m_colors.background.value_or(QGuiApplication::palette().color(QPalette::Window));
+        const QColor background = m_list->m_colors.background.value_or(coloursOf(m_list).colour(ColourRole::ListRowBackground));
         m_icons.clear();
         for (const QString &name : {QStringLiteral("completion-word"), QStringLiteral("completion-function"), QStringLiteral("file"), QStringLiteral("folder")})
             m_icons.emplace_back(toolbarIconOn(background, name, m_list->m_colors.chosenBackground.value_or(QColor())));
@@ -90,6 +91,8 @@ CompletionList::CompletionList(QWidget *window)
     for (QWidget *each : {static_cast<QWidget *>(this), static_cast<QWidget *>(m_view), m_view->viewport(), static_cast<QWidget *>(m_view->verticalScrollBar())})
         each->setFocusPolicy(Qt::NoFocus);
     m_view->setFrameShape(QFrame::NoFrame);
+    // The keys work here while the text has the focus: the library then shows the row as focused.
+    m_view->setProperty("chronoShowsFocus", true);
     m_view->setUniformItemSizes(true);
     m_view->setEditTriggers(QAbstractItemView::NoEditTriggers);
     m_view->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);

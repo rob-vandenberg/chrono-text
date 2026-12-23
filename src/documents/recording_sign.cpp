@@ -20,15 +20,16 @@
 #include "language_switch.h"
 #include "chrono/look/scaled_sizes.h"
 #include "chrono_library.h"
-#include "chrono/look/theme.h"
+#include "chrono/look/window_colours.h"
 
 #include <QMouseEvent>
 #include <QPainter>
 
 // --- Version ------------------------------------------------------------
-// recording_sign.cpp 1.0.133
+// recording_sign.cpp 1.1.153
 
 // --- Version history ----------------------------------------------------
+// v1.1.153: In the colour of messages about danger
 // v1.0.133: Uses the Chrono C++ library
 // v0.2.109: Also says that a macro runs
 // v0.2.106: Initial release
@@ -54,7 +55,7 @@ void RecordingSign::setRunning(bool isRunning)
 void RecordingSign::paintEvent(QPaintEvent *)
 {
     QPainter painter(this);
-    painter.setPen(themeColour(ThemeColour::Danger));
+    painter.setPen(coloursOf(this).colour(ColourRole::MessageDanger));
     painter.drawText(contentsRect(), Qt::AlignCenter, text());
 }
 

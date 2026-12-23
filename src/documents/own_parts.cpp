@@ -18,16 +18,16 @@
 #include "documents/own_parts.h"
 
 #include "documents/text_theme.h"
-
-#include <QGuiApplication>
-#include <QPalette>
+#include "chrono/look/window_colours.h"
+#include "chrono_library.h"
 
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// own_parts.cpp 0.2.101
+// own_parts.cpp 1.1.153
 
 // --- Version history ----------------------------------------------------
+// v1.1.153: Without colours in the theme: the list as every list, the box as a tooltip
 // v0.2.101: The colors of a part that is switched off
 // v0.2.99: Initial release
 
@@ -91,17 +91,17 @@ QColor background(const TextTheme &theme, const QString &name)
 
 QColor textWithout(const TextTheme &theme, const QString &name)
 {
-    const QPalette window = QGuiApplication::palette();
+    const ColourTable &colours = coloursOf(nullptr);
     if (name == bookmarkSign)
         return QColor(0x1F, 0x5F, 0x9F);
     if (name == hiddenArrows)
         return theme.textOf(QStringLiteral("Fold"));
     if (name == list)
-        return window.color(QPalette::Active, QPalette::Text);
+        return colours.colour(ColourRole::ListText);
     if (name == chosenInList)
-        return window.color(QPalette::Active, QPalette::HighlightedText);
+        return colours.colour(ColourRole::SelectionText);
     if (name == box)
-        return window.color(QPalette::Active, QPalette::WindowText);
+        return colours.colour(ColourRole::TooltipText);
     if (name == parameterInBox)
         return text(theme, box);
     if (name == inputMethod)
@@ -111,15 +111,15 @@ QColor textWithout(const TextTheme &theme, const QString &name)
 
 QColor backgroundWithout(const TextTheme &theme, const QString &name)
 {
-    const QPalette window = QGuiApplication::palette();
+    const ColourTable &colours = coloursOf(nullptr);
     if (name == bookmarkSign)
         return QColor(0x4A, 0x90, 0xD9);
     if (name == list)
-        return window.color(QPalette::Active, QPalette::Base);
+        return colours.colour(ColourRole::ListRowBackground);
     if (name == chosenInList)
-        return window.color(QPalette::Active, QPalette::Highlight);
+        return colours.colour(ColourRole::SelectionBackground);
     if (name == box)
-        return window.color(QPalette::Active, QPalette::Window);
+        return colours.colour(ColourRole::TooltipBackground);
     return theme.normalBackground();
 }
 

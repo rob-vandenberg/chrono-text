@@ -2,7 +2,7 @@
 
 #include "chrono/look/program_scale.h"
 #include "chrono_library.h"
-#include "chrono/look/theme.h"
+#include "chrono/look/window_colours.h"
 
 #include <QEvent>
 #include <QLabel>
@@ -14,9 +14,10 @@
 #include <cmath>
 
 // --- Version ------------------------------------------------------------
-// status_bar_sections.cpp 1.0.133
+// status_bar_sections.cpp 1.1.153
 
 // --- Version history ----------------------------------------------------
+// v1.1.153: The lines in the colour of separators in a window
 // v1.0.133: Uses the Chrono C++ library
 // v0.1.46: Sections the user switches off; clicks; a help text
 // v0.1.43: The lines in a stronger color
@@ -265,7 +266,7 @@ void StatusBarSections::paintEvent(QPaintEvent *)
 {
     QPainter painter(this);
     for (const QRectF &line : lines())
-        painter.fillRect(line, themeColour(ThemeColour::FieldBorder));
+        painter.fillRect(line, coloursOf(this).colour(ColourRole::WindowSeparator));
 }
 
 QSize StatusBarSections::sizeHint() const
