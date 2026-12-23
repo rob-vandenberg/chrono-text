@@ -31,9 +31,10 @@
 
 
 // --- Version ------------------------------------------------------------
-// themes_part.h 1.2.160
+// themes_part.h 1.2.162
 
 // --- Version history ----------------------------------------------------
+// v1.2.162: Comment: the window is called Preferences
 // v1.2.160: Files with clear names and places
 // v1.2.155: The themes become JSON files
 // v1.0.133: Uses the Chrono C++ library
@@ -46,7 +47,7 @@ namespace chrono_text {
 class TextStyler;
 
 // The theme files in the files of Export of older versions: the user's own themes and the changes to those that came with the program. An import
-// adds them. They are shown at once, and written when the Settings window saves.
+// adds them. They are shown at once, and written when the Preferences window saves.
 class ThemesPart : public CSettingsPart
 {
 public:

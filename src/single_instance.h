@@ -24,16 +24,17 @@
 #include <QStringList>
 
 // --- Version ------------------------------------------------------------
-// single_instance.h 0.3.126
+// single_instance.h 1.2.162
 
 // --- Version history ----------------------------------------------------
+// v1.2.162: Comment: the window is called Preferences
 // v0.3.126: runAlongside: a window of its own, next to one that runs
 // v0.0.12: A later start hands over the files it was given
 // v0.0.7: Copied from Chrono IP Scanner 0.0.2
 
 namespace chrono_text {
 
-// One Chrono Text per person, unless the settings ask for more (application-requirements.md, section 17): the first start listens on a local connection
+// One Chrono Text per person, unless the settings ask for more (cpp-application-requirements.md, section 17): the first start listens on a local connection
 // only that person can use; a later start finds it, asks it to come to the front, and ends itself.
 class SingleInstance : public QObject
 {
@@ -46,7 +47,7 @@ public:
     // been handed this start's files to open, asked to come to the front with this start's activation token, and
     // this start should end.
     [[nodiscard]] bool becomeTheOnlyOne(const QByteArray& activationToken = {}, const QStringList& files = {});
-    // For a start with a window of its own (Settings › Files › Startup › More than one instance, or -multiInst): true when no other one
+    // For a start with a window of its own (Preferences › Files › Startup › More than one instance, or -multiInst): true when no other one
     // runs, and this one listens for later starts as becomeTheOnlyOne() does; false when another one runs, which is not told anything.
     [[nodiscard]] bool runAlongside();
 

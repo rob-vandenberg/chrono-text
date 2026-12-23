@@ -69,9 +69,10 @@ class SystemTray;
 }
 
 // --- Version ------------------------------------------------------------
-// main_window.h 1.2.156
+// main_window.h 1.2.162
 
 // --- Version history ----------------------------------------------------
+// v1.2.162: Comment: the window is called Preferences
 // v1.2.156: A dialog box for each step of an update
 // v1.0.139: Localization is called Regional Formats
 // v1.0.135: The update: its updater and window, Check for Update in the About box, the restart through Exit
@@ -196,7 +197,7 @@ public:
     void useOwnExtensions();
     // Where the open tabs and their unsaved changes are kept; empty when they are not.
     const QString &backupFolder() const { return m_backupFolder; }
-    // A later window keeps no tabs between starts, but shows where the first one keeps them (Settings › Files › Startup).
+    // A later window keeps no tabs between starts, but shows where the first one keeps them (Preferences › Files › Startup).
     void showBackupFolder(const QString &folder);
     // The window of a session of its own: it saves its tabs in this session file when it closes.
     void saveSessionAtClose(const QString &path) { m_sessionAtClose = path; }
@@ -222,7 +223,7 @@ public:
     // Opens the About box, or brings it to the front when it is open already.
     CAboutBox *showAbout();
 
-    // The update (application-requirements.md, section 11), kept in the settings: made by the program, never by a
+    // The update (cpp-application-requirements.md, section 11), kept in the settings: made by the program, never by a
     // test, so no test reaches the network. Its Restart leaves as Exit does, which keeps the open tabs and their
     // unsaved changes in the backup, or asks about them, and then starts the installed new version.
     void makeUpdates();

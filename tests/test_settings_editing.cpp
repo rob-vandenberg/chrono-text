@@ -49,9 +49,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_settings_editing.cpp 1.0.133
+// test_settings_editing.cpp 1.2.162
 
 // --- Version history ----------------------------------------------------
+// v1.2.162: Comment: the window is called Preferences
 // v1.0.133: Uses the Chrono C++ library
 // v0.2.117: Localization stands between Search and Languages
 // v0.2.80: Fold commands works
@@ -68,7 +69,7 @@
 
 using namespace chrono_text;
 
-// The pages of Settings › Editing: their settings, what is kept of them, and what is grey.
+// The pages of Preferences › Editing: their settings, what is kept of them, and what is grey.
 class TestSettingsEditing : public QObject
 {
     Q_OBJECT

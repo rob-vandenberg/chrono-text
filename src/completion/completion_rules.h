@@ -24,14 +24,15 @@
 class QSettings;
 
 // --- Version ------------------------------------------------------------
-// completion_rules.h 0.2.79
+// completion_rules.h 1.2.162
 
 // --- Version history ----------------------------------------------------
+// v1.2.162: Comment: the window is called Preferences
 // v0.2.79: Initial release
 
 namespace chrono_text {
 
-// Settings › Editing › Auto-Completion.
+// Preferences › Editing › Auto-Completion.
 struct CompletionRules {
     enum class Kind { Functions, Words, Both };
     static constexpr int mostCharacters = 9;

@@ -9,10 +9,6 @@ Procedure CountBird(Name.s)
   PrintN("Bird: " + Name)
 EndProcedure
 
-Procedure ShowBirds()
-  PrintN(Str(Total))
-EndProcedure
-
 CompilerIf #PB_Compiler_OS = #PB_OS_Linux
   OpenConsole()
 CompilerEndIf

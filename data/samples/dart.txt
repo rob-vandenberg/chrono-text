@@ -1,7 +1,6 @@
 /// Counts the birds in a garden :)
 /* A garden ⟦with its⟧ birds */
 import 'package:garden/trees.dart';
-
 /** One kind of bird. */
 class Bird {
   const Bird(this.name, {this.seen = 0});

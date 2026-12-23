@@ -14,7 +14,6 @@ public:
     }
     std::string name = "Player";
     const char *raw = R"(C:\games)";
-
 private:
     int m_most = 2500;
     int m_total = 0;

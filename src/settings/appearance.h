@@ -26,9 +26,10 @@
 #include <optional>
 
 // --- Version ------------------------------------------------------------
-// appearance.h 1.0.133
+// appearance.h 1.2.162
 
 // --- Version history ----------------------------------------------------
+// v1.2.162: Comment: the window is called Preferences
 // v1.0.133: Uses the Chrono C++ library
 // v0.1.66: Import and Export
 // v0.0.35: CHANGED FROM THE SHARED COPY: keeps the program's font and style when the desktop sets its own
@@ -54,7 +55,7 @@ public:
     void setTheme(Theme theme);
     int scale() const;
     void setScale(int percent);
-    // "en_US"; shown at once in every window (application-requirements.md, section 8.1)
+    // "en_US"; shown at once in every window (cpp-application-requirements.md, section 8.1)
     QString language() const { return m_language; }
     void setLanguage(const QString& language);
 

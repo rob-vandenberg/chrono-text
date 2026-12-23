@@ -24,12 +24,14 @@
 #include <QCheckBox>
 #include <QColorDialog>
 #include <QHBoxLayout>
+#include <QLabel>
 #include <QSignalBlocker>
 
 // --- Version ------------------------------------------------------------
-// color_choice.cpp 1.2.156
+// color_choice.cpp 1.2.162
 
 // --- Version history ----------------------------------------------------
+// v1.2.162: A note to the right of the button
 // v1.2.156: Our own modal in place of Qt's
 // v1.0.149: Switched on, a color starts from the color it showed grey
 // v1.0.133: Uses the Chrono C++ library
@@ -43,6 +45,7 @@ namespace chrono_text {
 namespace {
 
 constexpr int betweenParts = 6;
+constexpr double smaller = 0.9;  // as the notes of the Import window
 
 } // namespace
 
@@ -50,12 +53,25 @@ ColorChoice::ColorChoice(QWidget *parent)
     : QWidget(parent)
     , m_box(new QCheckBox)
     , m_button(new ColorButton)
+    , m_note(new QLabel)
 {
     auto *row = new QHBoxLayout(this);
     row->setContentsMargins(0, 0, 0, 0);
     setScaledSpacing(row, betweenParts);
     row->addWidget(m_box);
     row->addWidget(m_button);
+    row->addWidget(m_note, 1);
+    row->addStretch(0);  // the room of the note, while there is none
+    m_note->setWordWrap(true);
+    m_note->setTextFormat(Qt::PlainText);
+    m_note->setForegroundRole(QPalette::PlaceholderText);
+    QFont small = m_note->font();
+    if (small.pointSizeF() > 0)
+        small.setPointSizeF(small.pointSizeF() * smaller);
+    else
+        small.setPixelSize(qRound(small.pixelSize() * smaller));
+    m_note->setFont(small);
+    m_note->hide();
     connect(m_button, &QPushButton::clicked, this, &ColorChoice::choose);
     connect(m_box, &QCheckBox::toggled, this, [this](bool isOn) {
         // Switched on, it starts from the color it showed grey, so the tick alone changes nothing on screen.
@@ -87,6 +103,12 @@ void ColorChoice::setName(const QString &name)
     m_name = name;
     m_box->setAccessibleName(name);
     m_button->setAccessibleName(name);
+}
+
+void ColorChoice::setNote(const QString &text)
+{
+    m_note->setText(text);
+    m_note->setVisible(!text.isEmpty());
 }
 
 void ColorChoice::choose()

@@ -32,9 +32,10 @@
 #include <QVBoxLayout>
 
 // --- Version ------------------------------------------------------------
-// theme_name_dialog.cpp 1.2.160
+// theme_name_dialog.cpp 1.2.162
 
 // --- Version history ----------------------------------------------------
+// v1.2.162: Its buttons have the icons of the library; the message stands in the room above the buttons
 // v1.2.160: Files with clear names and places
 // v1.2.156: On the shared CDialogWindow
 // v1.2.155: A new theme with every box off, or a copy, for dark or light mode
@@ -63,18 +64,15 @@ ThemeNameDialog::ThemeNameDialog(const QString &title, const QString &button, co
     setWindowTitle(title);
     setBlocking(true);
     m_label->setBuddy(m_field);
-    m_problem->setMinimumHeight(m_problem->fontMetrics().height());  // the window keeps its size when the sentence comes
     auto *column = new QVBoxLayout;
     column->addWidget(m_label);
     column->addWidget(m_field);
-    column->addWidget(m_problem);
     column->addLayout(m_start);
-    setContents(column, {button, tr("Cancel")});
+    setContents(column, {Button(Ok, button), Button(Cancel, tr("Cancel"))});
+    setMessageLine(m_problem);
     setFirstSize(QSize(firstWidth, 0));
     m_ok = pushButton(defaultButton());
     m_cancel = pushButton(escapeButton());
-    m_ok->setIcon(CWindowLook::icon(QStringLiteral("ok")));
-    m_cancel->setIcon(CWindowLook::icon(QStringLiteral("cancel")));
     connect(m_field, &QLineEdit::textEdited, m_problem, &QLabel::clear);
     m_field->selectAll();
     m_field->setFocus();

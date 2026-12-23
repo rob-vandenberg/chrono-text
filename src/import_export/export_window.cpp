@@ -41,9 +41,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// export_window.cpp 1.2.156
+// export_window.cpp 1.2.162
 
 // --- Version history ----------------------------------------------------
+// v1.2.162: Its buttons have the icons of the library
 // v1.2.156: On the shared CDialogWindow
 // v1.0.133: Uses the Chrono C++ library
 // v0.2.97: Initial release
@@ -105,12 +106,10 @@ ExportWindow::ExportWindow(const Texts &texts, std::vector<ExportPart> parts, co
     setScaledMinimumHeight(list, listHeight);
     column->addWidget(list, 1);
 
-    setContents(column, {tr("Export"), tr("Cancel")});
+    setContents(column, {Button(Ok, tr("Export")), Button(Cancel, tr("Cancel"))});
     setFirstSize(QSize(windowWidth, 0));
     m_export = pushButton(defaultButton());
     m_cancel = pushButton(escapeButton());
-    m_export->setIcon(CWindowLook::icon(QStringLiteral("ok")));
-    m_cancel->setIcon(CWindowLook::icon(QStringLiteral("cancel")));
     m_browse->setAutoDefault(false);
 
     connect(m_folder, &QLineEdit::textChanged, this, &ExportWindow::showFiles);

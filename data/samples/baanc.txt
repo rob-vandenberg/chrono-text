@@ -1,10 +1,8 @@
 |* Counts the birds ⟦in the⟧ garden :)
 #include <bic_dam>
 #define LIMIT 2500
-
 table   ttgar001            | The birds
 extern  domain tcdsca       place
-
 function extern long count.birds()
 {
 DLLUSAGE
@@ -19,12 +17,4 @@ ENDDLLUSAGE
     endselect
     message("Birds seen: %d", total)
     return(total)
-}
-
-function extern void show.birds()
-{
-DLLUSAGE
-    Shows the birds that were seen.
-ENDDLLUSAGE
-    message("Thank you")
 }

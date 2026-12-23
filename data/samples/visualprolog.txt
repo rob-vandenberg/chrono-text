@@ -6,7 +6,6 @@ implement garden
 
 class facts
     bird : (string Name, integer Seen).
-
 clauses
     bird("Robin", 1200).
     bird("Wren", 3).
@@ -16,9 +15,6 @@ clauses
         Show = { (Name) :-
             stdio::write(Name, '!', "\n")‸
         },
-        Thank = { :-
-            stdio::nl
-        },
+        Thank = { :- stdio::nl },
         foreach bird(Name, _) do Show(Name) end foreach, Thank().
-
 end implement garden

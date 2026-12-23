@@ -35,9 +35,10 @@ class QWidget;
 #include <functional>
 
 // --- Version ------------------------------------------------------------
-// file_commands.h 0.3.128
+// file_commands.h 1.2.162
 
 // --- Version history ----------------------------------------------------
+// v1.2.162: Comment: the window is called Preferences
 // v0.3.128: A tab that came from another instance, and one that went there
 // v0.2.92: Backup, large files and dropped files
 // v0.2.90: Sessions
@@ -165,7 +166,7 @@ signals:
 
 private:
     Answer ask(const Question &question) const;
-    // Changes one setting for good; changes in the Settings window that are not applied yet stay so.
+    // Changes one setting for good; changes in the Preferences window that are not applied yet stay so.
     void keepOne(const std::function<void(FileSettings &)> &change);
     // Asks where to save the document.
     SaveChoice choosePath(const Document *document, const QString &title, bool isCopy);

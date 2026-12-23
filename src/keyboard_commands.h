@@ -36,9 +36,10 @@ class QSettings;
 class ScintillaEditBase;
 
 // --- Version ------------------------------------------------------------
-// keyboard_commands.h 1.0.139
+// keyboard_commands.h 1.2.162
 
 // --- Version history ----------------------------------------------------
+// v1.2.162: Comment: the window is called Preferences
 // v1.0.139: Localization is called Regional Formats
 // v1.0.133: Uses the Chrono C++ library
 // v0.2.111: The name of a command with its menu
@@ -64,8 +65,8 @@ class CustomTexts;
 void markWorking(QAction *action, const QString &source = QString());
 
 // Every working command of Chrono Text with its keys, on the pages of Keyboard Shortcuts: the menus' commands, the
-// text area's own commands, those of the Settings menu and the Settings window, and the others. Takes the user's keys
-// from the settings and puts them in use. The commands of the Settings window work only there and in the windows like it, those of the UI scaling
+// text area's own commands, those of the Settings menu and the Preferences window, and the others. Takes the user's keys
+// from the settings and puts them in use. The commands of the Preferences window work only there and in the windows like it, those of the UI scaling
 // there and in the main window, and all others only in the main window. No two that work in the same window share a key.
 class KeyboardCommands : public QObject, public CShortcutProgram
 {
@@ -118,7 +119,7 @@ public:
     // How the window of a custom text writes its examples.
     void setRegionalFormats(const CRegionalFormats &regionalFormats) { m_regionalFormats = regionalFormats; }
 
-    // What the Settings window works with.
+    // What the Preferences window works with.
     CSectionKeys::Keys settingsWindowKeys() const;
     // The keys of the UI scaling that work there too; not one the user gave before that the window needs itself.
     struct ScaleKeys {
@@ -156,7 +157,7 @@ private:
         QString id;
         QAction *action = nullptr;    // a menu item or a key of the UI scaling
         int message = 0;              // else a command of the text area
-        const char *name = nullptr;   // of a command of the text area or the Settings window
+        const char *name = nullptr;   // of a command of the text area or the Preferences window
         bool isInMainWindow = true;       // where it works
         bool isInSettingsWindow = false;
         int place = 0;                // the sub-section it stands in

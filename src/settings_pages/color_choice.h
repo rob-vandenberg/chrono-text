@@ -25,11 +25,13 @@
 #include <optional>
 
 class QCheckBox;
+class QLabel;
 
 // --- Version ------------------------------------------------------------
-// color_choice.h 1.0.149
+// color_choice.h 1.2.162
 
 // --- Version history ----------------------------------------------------
+// v1.2.162: A note to the right of the button
 // v1.0.149: Switched on, a color starts from the color it showed grey
 // v0.2.101: A color that is off shows what is there without it; the button has a circle
 // v0.2.99: A color that is in use while it is off isn't grey
@@ -56,6 +58,9 @@ public:
     ColorButton *button() const { return m_button; }
     // The title of the color window, and what a screen reader says.
     void setName(const QString &name);
+    // Small and grey, to the right of the button; nothing when it is empty.
+    void setNote(const QString &text);
+    QLabel *note() const { return m_note; }
 
 signals:
     // The user chose another color, or switched it on or off.
@@ -71,6 +76,7 @@ private:
     QString m_name;
     QCheckBox *m_box;
     ColorButton *m_button;
+    QLabel *m_note;
 };
 
 } // namespace chrono_text

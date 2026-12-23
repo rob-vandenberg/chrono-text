@@ -36,9 +36,10 @@
 
 
 // --- Version ------------------------------------------------------------
-// test_text_font.cpp 1.2.160
+// test_text_font.cpp 1.2.162
 
 // --- Version history ----------------------------------------------------
+// v1.2.162: Comment: the window is called Preferences
 // v1.2.160: Files with clear names and places
 // v1.2.156: Our own modal in place of Qt's
 // v1.2.155: The themes are JSON files
@@ -52,7 +53,7 @@
 // v0.2.116: Cascadia Mono at first, steps of 5, the font group works at once
 // v0.2.115: Initial release
 
-// The size list of the Theme Editor, the line height, and Font family, Font size and Line height in Settings › Text area › Theme.
+// The size list of the Theme Editor, the line height, and Font family, Font size and Line height in Preferences › Text area › Theme.
 
 class TestTextFont : public ThemeEditorFixture
 {

@@ -22,9 +22,10 @@
 class QSettings;
 
 // --- Version ------------------------------------------------------------
-// find_settings.h 0.2.76
+// find_settings.h 1.2.162
 
 // --- Version history ----------------------------------------------------
+// v1.2.162: Comment: the window is called Preferences
 // v0.2.76: Comments, inserting, clipboard, On Selection, Paste Special and Read-Only
 // v0.2.73: Find in Files
 // v0.2.72: The list of search results
@@ -33,7 +34,7 @@ class QSettings;
 
 namespace chrono_text {
 
-// What Settings › Search, group Find, changes. Every value starts at its default.
+// What Preferences › Search, group Find, changes. Every value starts at its default.
 struct FindSettings {
     static constexpr int fewestCharacters = 1;
     static constexpr int mostCharacters = 9999;

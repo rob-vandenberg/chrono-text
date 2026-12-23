@@ -53,9 +53,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_settings_keys.cpp 1.2.159
+// test_settings_keys.cpp 1.2.162
 
 // --- Version history ----------------------------------------------------
+// v1.2.162: Comment: the window is called Preferences
 // v1.2.159: The window Settings is a CPreferencesWindow
 // v1.2.156: The boxes are a CDialogBox
 // v1.0.139: Localization is called Regional Formats
@@ -816,7 +817,7 @@ void TestSettingsKeys::theScalingKeysDoAsTheSlider()
     shortcuts("Other")->revert();
     QTest::keyClick(m_window->sectionList(), Qt::Key_F7, Qt::ControlModifier);
     QCOMPARE(chrono_text::programScale(), 100);
-    // In the main window as before: kept at once, also while the Settings window is open.
+    // In the main window as before: kept at once, also while the Preferences window is open.
     m_mainWindow->activateWindow();
     QVERIFY(QTest::qWaitForWindowActive(m_mainWindow.get()));
     QTest::keyClick(m_mainWindow->focusWidget(), Qt::Key_Minus, Qt::ControlModifier | Qt::AltModifier);

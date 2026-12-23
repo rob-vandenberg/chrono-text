@@ -51,9 +51,10 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// test_settings_pages.cpp 1.2.159
+// test_settings_pages.cpp 1.2.162
 
 // --- Version history ----------------------------------------------------
+// v1.2.162: Comment: the window is called Preferences
 // v1.2.159: The Theme Editor is ThemeEditorWindow
 // v1.0.133: Uses the Chrono C++ library
 // v0.3.132: Keyboard Shortcuts starts at 760, the Theme Editor at 840
@@ -264,7 +265,7 @@ void TestSettingsPages::everyPageFitsInTheWindow()
             }
         }
     }
-    // The Settings window starts at 760: with a wider font and longer words, a page may scroll sideways there (the owner, Q115).
+    // The Preferences window starts at 760: with a wider font and longer words, a page may scroll sideways there (the owner, Q115).
     const bool mayScrollSideways = which == Which::Preferences && widerFont != 100 && longerWords > 0;
     QVERIFY2(mayScrollSideways || tooWide.isEmpty(), qPrintable(QStringLiteral("window %1; ").arg(window->width()) + tooWide.join(", ")));
     if (which == Which::Preferences && widerFont == 100 && longerWords == 0)

@@ -5,11 +5,9 @@ Var Total
 Name "${NAME}"
 OutFile 'garden-setup.exe'
 InstallDir $PROGRAMFILES\Garden
-
 !macro Hello who
   MessageBox MB_OK "Hello $R0, ${who}"‸
 !macroend
-
 SectionGroup "Birds"
 Section "Program"
   SetOutPath $INSTDIR
@@ -17,7 +15,6 @@ Section "Program"
   IntOp $Total 3 + 1200
 SectionEnd
 SectionGroupEnd
-
 Function .onInit
   !insertmacro Hello `Robin`
 FunctionEnd

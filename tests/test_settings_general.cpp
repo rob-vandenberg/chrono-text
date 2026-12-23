@@ -63,9 +63,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_settings_general.cpp 1.2.156
+// test_settings_general.cpp 1.2.162
 
 // --- Version history ----------------------------------------------------
+// v1.2.162: The title says Preferences
 // v1.2.156: The boxes are a CDialogBox
 // v1.0.139: Localization is called Regional Formats
 // v1.0.133: Uses the Chrono C++ library
@@ -379,7 +380,7 @@ void TestSettingsGeneral::preferencesOpensOneSettingsWindow()
     m_mainWindow->actionFor(Command::Preferences)->trigger();
     CSettingsWindow *window = m_preferences->window();
     QVERIFY(window != nullptr && window->isVisible());
-    QCOMPARE(window->windowTitle(), QString("Chrono Text - Settings"));
+    QCOMPARE(window->windowTitle(), QString("Chrono Text - Preferences"));
     m_mainWindow->actionFor(Command::Preferences)->trigger();
     QCOMPARE(m_preferences->window(), window);
     QCOMPARE(window->windowHandle()->transientParent(), m_mainWindow->windowHandle());

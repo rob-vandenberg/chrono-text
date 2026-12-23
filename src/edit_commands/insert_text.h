@@ -25,9 +25,10 @@ class QDateTime;
 class QMimeData;
 
 // --- Version ------------------------------------------------------------
-// insert_text.h 1.0.139
+// insert_text.h 1.2.162
 
 // --- Version history ----------------------------------------------------
+// v1.2.162: Comment: the window is called Preferences
 // v1.0.139: Localization is called Regional Formats
 // v0.2.76: Initial release
 
@@ -43,7 +44,7 @@ QByteArray lineEndingOf(const Document &document);
 // stays as it is.
 QString insertAtCarets(const Document &document, const QByteArray &text);
 
-// The date and time as Settings › Regional Formats says.
+// The date and time as Preferences › Regional Formats says.
 QString dateAndTime(const QDateTime &moment, const CRegionalFormats &regionalFormats, bool isLong, bool isTimeFirst);
 // In an own format such as "yyyy-MM-dd HH:mm:ss", with the names in the language of the program.
 QString dateAndTime(const QDateTime &moment, const QString &format);

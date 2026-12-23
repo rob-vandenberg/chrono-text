@@ -16,12 +16,12 @@ and source-code editor for Windows.
 Chrono Text follows the Chrono application requirements, which every Chrono program shares, with these deviations,
 all decided by the owner:
 
-1. Settings follow the Chrono requirements completely: Chrono Text has the shared Chrono Settings window. The
+1. Settings follow the Chrono requirements completely: Chrono Text has the shared Chrono Preferences window. The
    reference program's own settings dialogs are not copied; only which settings exist and what they do.
 2. Two kinds of colours:
    1. The editing area (text, syntax colours, margins, caret, selection and the like) takes its colours from the
       chosen theme: a file of the program's own (item 17). Themes in the reference program's format can be imported and exported.
-   2. Everything else (the window, menus, panels, the Settings window) follows the Chrono palette, with Light, Dark
+   2. Everything else (the window, menus, panels, the Preferences window) follows the Chrono palette, with Light, Dark
       and Follow the system.
    3. Every colour of the interface comes from the UI theme, none is written in the program (the owner, 23 December 2026). The colours that only
       Chrono Text has, such as the seven of the toolbar, stand in its own `ui-theme-dark.json` and `ui-theme-light.json`; a UI theme can give them
@@ -40,7 +40,7 @@ all decided by the owner:
 
 1. Every popup opens inside its own window when it fits there (the owner, decision 93): the menus of the menu bar and their
    submenus, the menus of the status bar, of the tabs, of the text and of a button, and every dropdown list, in the main
-   window, Settings, Find, the Column Editor and every dialog, now and later.
+   window, Preferences, Find, the Column Editor and every dialog, now and later.
    1. With no room below, it opens upwards: a menu at the mouse with its bottom edge at the mouse, a list above its field; a
       submenu moves up as far as needed, and stays beside its row when that row itself sticks out of the window.
    2. With no room on the right, a menu at the mouse opens to the left with its right edge at the mouse, and a submenu on the
@@ -59,14 +59,14 @@ The detailed features are worked out with the owner in brainstorms, and added he
 
 1. The window holds the open documents in tabs below the menu bar, each with its own text area (Scintilla). Text
    can be typed, selected and edited in it. The title is "<full path> - Chrono Text", with "*" in front while the
-   current document has unsaved changes, and "new <n> - Chrono Text" for a new file (see Documents and tabs). Settings › Window can
+   current document has unsaved changes, and "new <n> - Chrono Text" for a new file (see Documents and tabs). Preferences › Window can
    leave out the folder: "*notes.txt - Chrono Text".
 2. The window and the taskbar show the application icon, `art/chrono-text.svg`.
 3. The window remembers its size and position, kept at 100% so it opens right at every UI scaling, and opens
    maximized again when it was closed maximized. The first time it opens at 1000 x 800 at 100%, centred on the
    desktop. Its content is never smaller than 320 x 180 at 100%. Every window that remembers its place opens exactly
    there, however often it is closed and opened.
-4. By default only one Chrono Text runs per person: a second start brings the running window to the front and ends. Settings › Window ›
+4. By default only one Chrono Text runs per person: a second start brings the running window to the front and ends. Preferences › Window ›
    Multi-instance › More than one instance and `-multiInst` can give a start a window of its own ("More than one instance" below).
 
 ### Languages
@@ -98,14 +98,16 @@ The detailed features are worked out with the owner in brainstorms, and added he
    2. A window with fields (the shared CDialogWindow): Rename, Go to..., Find in these search results, Save Macro, Change Text, the window for
       the name of a theme, Import, Export and the window of a custom text. It blocks what is behind it, can be resized, has no maximize
       button and remembers nothing.
-   3. A normal window on top (the same class): Settings, Keyboard Shortcuts, Theme Editor, Edit Macros, About, Find, Find Characters in
+   3. A normal window on top (the same class): Preferences, Keyboard Shortcuts, Theme Editor, Edit Macros, About, Find, Find Characters in
       Range, Column / Multi-Selection Editor and Run a Macro Multiple Times. It blocks nothing: the user can select and copy text in the main
       window meanwhile. It can be maximized, except Find, whose height is fixed. It opens in the middle the first time, and after that where
       and as large as it was left.
    4. A dialog box and a window with fields open in the middle of the main window every time, also from another window of the program, or of
       the screen while the main window is not visible. Their buttons stand in the same order on every desktop.
    5. A window with fields is never smaller than what shows everything, and has no largest size. A message in it goes on over more lines, also
-      in a word that is too long, and the window becomes as high as that needs, also while the user makes it narrower. Only the lists in
+      in a word that is too long, and the window becomes as high as that needs, also while the user makes it narrower.
+      It stands in the 24 pixels between the last field and the buttons, which stay 24 with and without a message.
+      OK and Cancel have their icons in every window, also where OK is called Import or Export; on Windows buttons have none. Only the lists in
       Import and Export scroll: the list of what can be imported once it is higher than 360 at 100%, and the names of the files that Export writes.
    6. What is blocked gets no keys and no mouse, can't be closed by its close button, and goes on working: it can be moved, minimized and
       maximized. A dialog stands above this program only, never above another.
@@ -132,7 +134,7 @@ The detailed features are worked out with the owner in brainstorms, and added he
 6. The last menu, Help, has no underlined letter (Alt+H is View › Hide Lines) and ends with About, with F1 (the owner); its
    other items come later. Keys given to About before the menu had this name are kept. About
    opens the shared Chrono About box with the program's name, version, icon and licence, the link to the GitHub repository and
-   Check for Update (application-requirements.md, section 11). It keeps its size and place.
+   Check for Update (cpp-application-requirements.md, section 11). It keeps its size and place.
 7. The underlined letters of the menus show only while the keyboard uses the menus (the owner, decision 66); those of
    every window, page, question and message, on buttons, boxes and labels, only while Alt is held (the owner, decision
    180). They go when Alt is released or the window loses the focus, and nothing moves or changes size. Alt with the
@@ -159,7 +161,7 @@ to 4), and the owner's decisions.
 2. Open (Ctrl+O) asks for one or more files in a dialog titled "Open", which starts with the file type "All types (*)" ("*" and not
    the reference program's "*.*", which would hide the many Linux files without an extension). Behind it stand the languages, in the
    order of the Language menu: the long name and the extensions, such as "Python file (*.py;*.pyw)"; a language without extensions, or
-   switched off in Settings › Languages, is not there. Each file opens in a
+   switched off in Preferences › Languages, is not there. Each file opens in a
    new tab at the end; the last becomes current. A file already open (same full path) only becomes current. A file
    that does not exist is created after the question "Create new file"; a file in a missing folder, or one that
    cannot be read, gives an error. A folder opens every file in it and its subfolders, asking first above 200
@@ -174,7 +176,7 @@ to 4), and the owner's decisions.
    (Ctrl+Shift+S) saves every changed tab, after the question "Save All", "Are you sure you want to save all modified files?" with
    Yes (the default), Always Yes and No; it is not asked when only the current tab has changes. Always Yes never asks again. A full disk or a failed write shows an error and keeps the unsaved
    changes; where the folder allows, the old file stays whole when writing fails.
-3a. "Append extension" (on, kept) and "Save As starts with All types" in Settings › Files › Opening and saving are one setting, each
+3a. "Append extension" (on, kept) and "Save As starts with All types" in Preferences › Files › Opening and saving are one setting, each
    other's opposite, for Save As and Save a Copy As.
    1. On, the dialog starts with the language of the file, and a name without an extension gets the first extension of the chosen type.
       Off, it starts with All types and nothing is added. With All types nothing is ever added.
@@ -188,16 +190,16 @@ to 4), and the owner's decisions.
    Cancel; when more than one file to close has unsaved changes, also "Yes to all" and "No to all". Yes on a new
    file opens Save As, and cancelling it cancels the close. Cancel stops the whole command. After closing the
    current tab the one to its right becomes current, else the one to its left. There is always one tab: closing the
-   last leaves an empty "new <n>" tab, unless Settings › Window › Tabs says that it leaves the program.
+   last leaves an empty "new <n>" tab, unless Preferences › Window › Tabs says that it leaves the program.
 5. Each tab shows the file name ("&" as it is), a pin button and a close button. With unsaved changes a round dot stands left of the name: #5050FF, 11 pixels across at
    100%, the same on every tab and in the two UI themes that come with the program (the owner, 16 December 2026). Without them there is no icon and no empty place for one; the tab gets wider when the dot comes
-   and narrower when it goes. A file that is read-only on disk or in the program, or can't be reached, has an icon; with unsaved changes the dot stands in its place. Settings › Window › Tabs
+   and narrower when it goes. A file that is read-only on disk or in the program, or can't be reached, has an icon; with unsaved changes the dot stands in its place. Preferences › Window › Tabs
    has a set of icons instead: a green ring with a check, an orange disc with "!" (which goes before read-only), a grey ring with a slash. Tabs can be dragged to another place. The current tab carries a coloured bar on top and has its own background (the theme's
    color of a selected tab, where the others have its color of a tab); the names of the others are
    dimmer. Only the active tab shows its buttons, and a pinned tab always its pin; what doesn't show takes no room, and the name stands in the center
-   of what is left (the owner, 16 December 2026). Settings › Window › Tabs changes this. The second click of a double click on an inactive tab is never one on a button that
+   of what is left (the owner, 16 December 2026). Preferences › Window › Tabs changes this. The second click of a double click on an inactive tab is never one on a button that
    came under the mouse with the first.
-6. With the default settings of Settings › Files › Startup, Exit does not ask (decision 12): the open tabs are kept, unsaved changes included, and the next start shows them
+6. With the default settings of Preferences › Files › Startup, Exit does not ask (decision 12): the open tabs are kept, unsaved changes included, and the next start shows them
    again in the same order, with the same current tab and pins, and new files keep their "new <n>" names. Every tab,
    also one that isn't shown at the start, comes back exactly as it was left: the same part in view, up and down and
    sideways, and the same caret and selection. Of several carets or a column selection only the main one comes back. The
@@ -209,7 +211,7 @@ to 4), and the owner's decisions.
    start asks "Keep non existing file". When the tabs cannot be kept (a full disk, a folder that cannot be made),
    Exit asks about every unsaved document as Close All does, and Cancel keeps the window open; once answered, the
    tabs kept before are forgotten, so the next start begins with one new tab.
-7. The recent files list (02a section 8; how many and how they show is set in Settings › Files › Recent files): the files closed most
+7. The recent files list (02a section 8; how many and how they show is set in Preferences › Files › Recent files): the files closed most
    recently, newest first, at most 10, each once; an
    open file is never in it, and a file saved under a new name puts its old path in it. It is kept between starts.
    While it is not empty the File menu shows it just above Exit: the entries "&1: <path>" to "1&0: <path>", then
@@ -221,7 +223,7 @@ to 4), and the owner's decisions.
    question "Keep non existing file"; Yes keeps it as unsaved changes, No closes the tab. Each change asks once.
    Reload from Disk (Ctrl+R) reads the current file again, asking first only when it has unsaved changes. Every
    reload keeps the lines in view and the caret with its selection at their line and place in it, as far as the new text
-   has them, unless Settings says to go to the last line.
+   has them, unless Preferences says to go to the last line.
 9. Files and folders given at start open as Open opens them (decision 20); a second start hands them to the running
    window, which opens them and comes to the front, unless that start has a window of its own ("More than one instance" below). Arguments that start with "-" are options, not files.
 10. Encodings (02a section 10; decisions 13 and 15). The text is held as Unicode; the encoding says how the file's
@@ -249,7 +251,7 @@ to 4), and the owner's decisions.
     (Insert switches it). With a selection Pos becomes "Sel: <characters> | <lines>"; a column selection shows
     "Sel: <rows>x<widest row>" with " = <characters>" when every row is as long, else " -> <characters>"; several
     selections show "Sel <count> : <characters> | <lines>", with "..." for the lines above 99 selections. Numbers have
-    the thousands separator of Settings › Regional Formats, also in the short forms and the tooltips, and follow it at once.
+    the thousands separator of Preferences › Regional Formats, also in the short forms and the tooltips, and follow it at once.
     The column of a caret past the end of its line is the one it stands in.
     1. No field has a fixed width, because the length of a text depends on the language of the program. One routine
        measures the texts shown and gives every field its own text's width plus an equal share of the room that is left,
@@ -283,10 +285,10 @@ to 4), and the owner's decisions.
 15. The Language menu, after Encoding: "None (Normal Text)", then the languages in letter submenus A to V (KIXtart, XML
     and YAML as single items), then the User Defined Language part, greyed until step 17. The current tab's language
     has the radio mark; choosing one gives the tab that language and shows its long name in the status bar, and the
-    choice sticks through Save As and the next start. Settings › Languages says which languages the menu has, and whether
+    choice sticks through Save As and the next start. Preferences › Languages says which languages the menu has, and whether
     they stand in submenus or in one list.
 16. A file's language is recognised when it is opened and when it is saved under a new name (unless the user chose
-    one): first by the user's own extensions of Settings › Languages, then by those in the theme in use (a `<LexerType>`'s `ext`, ignoring case), then by its
+    one): first by the user's own extensions of Preferences › Languages, then by those in the theme in use (a `<LexerType>`'s `ext`, ignoring case), then by its
     extension, ignoring case, with the later language of `langs.xml` winning a shared one (`.tex` is
     TeX); then a file name such as `Makefile`, `CMakeLists.txt`, `SConstruct`, `Rakefile` or `PKGBUILD`; then the
     first line (`#!` with `sh`, `python`, `perl`, `php`, `ruby` or `node`; `<?xml`, `<?php`, `<html`,
@@ -333,7 +335,7 @@ to 4), and the owner's decisions.
     HTML, PHP, ASP and JSP have the styles and keywords of html, the JavaScript inside it, php and asp together. In an
     Escape Sequence or ErrorList text the sequences color the text after them; in an Escape Sequence text a line without any is normal text. Objective-C uses the C++ lexer
     with lists 0 to 3. A font the system lacks (the default theme's Courier New, the dark theme's Consolas) becomes
-    the font of Settings › Text area › Theme (Cascadia Mono at first; the owner, 17 December 2026), and Cascadia Code or Cascadia Mono with "PL" or "NF" behind its name the plain one that ships with the program; sizes are points, and Zoom scales on top. The lexer colours the text as it is drawn, so a very
+    the font of Preferences › Text area › Theme (Cascadia Mono at first; the owner, 17 December 2026), and Cascadia Code or Cascadia Mono with "PL" or "NF" behind its name the plain one that ships with the program; sizes are points, and Zoom scales on top. The lexer colours the text as it is drawn, so a very
     large file opens without a wait.
 19. The named global colours (03 section 5), all fully opaque: the current line's background (the current line is
     shown, as in the reference program), the selection's background (the selected text keeps its colour; also
@@ -354,7 +356,7 @@ to 4), and the owner's decisions.
     work on every row, rows shorter than the column get spaces first, and each edit on all rows is one undo step.
     Copy and Cut put a column on the clipboard as a column; Paste into a column of as many rows puts one line on each
     row, and at one caret pastes it as a block. Left, Right, Up, Down, Home, End, Enter and Backspace turn a column
-    into one caret per row; Escape leaves one caret. Settings › Editing changes the caret in the text and the carets per row.
+    into one caret per row; Escape leaves one caret. Preferences › Editing changes the caret in the text and the carets per row.
 23. Several carets (05 section 3): Ctrl + click adds a caret, Ctrl + drag a selection. Typing, Backspace, Delete,
     Enter and Paste act at every caret; Paste with as many clipboard lines as carets puts one line at each. Delete at
     a line end removes the whole line ending (CR LF too) at every caret. Escape leaves only the main caret.
@@ -375,21 +377,21 @@ to 4), and the owner's decisions.
     Spaces pad every number to the width of the larger of the first and the last. The values are kept between
     starts.
 
-### The Settings window
+### The Preferences window
 
-1. The Settings window follows `application-requirements.md` sections 2 to 7, 10, 12 and 19 (decision 27), built as
+1. The Preferences window follows `cpp-application-requirements.md` sections 2 to 7, 10, 12 and 19 (decision 27), built as
    shared code in the Chrono C++ library (`src/chrono/sections_window/`) that names nothing of Chrono Text.
 2. CSectionsWindow: a resizable window with the section list, wide enough for every name also with its scroll bar, the page of the chosen section, which scrolls, and a
    row of buttons with three places; its size and place are remembered. Sub-sections stand indented, and their
    section is only their header: it is never selected. A click on it is a click on its first sub-section, and the keys pass over it, up and down.
-3. CPreferencesWindow: "<Program> - Settings", with Restore Defaults left, and OK, Apply and Cancel right, in the
+3. CPreferencesWindow: "<Program> - Preferences", with Restore Defaults left, and OK, Apply and Cancel right, in the
    desktop's own order. Every change takes effect at once. Apply is greyed while nothing differs from what was saved. Cancel, Esc and the close button
-   ask "Save the changes you made in Settings?" (Discard, Save, Cancel) when something was not saved; Discard puts
+   ask "Save the changes you made in Preferences?" (Discard, Save, Cancel) when something was not saved; Discard puts
    everything back. Restore Defaults asks first and changes only the active section. Enter never presses OK. The window scales with the UI
    scaling; at 100% its content opens at 760 x 600 and is never smaller, and never lower than General needs without a scroll bar. Keyboard Shortcuts opens at 760 x 600 and is never smaller; the Theme Editor opens at 840 x 790 and is never smaller than 760 x 600. A size the person gave a window earlier is kept; only the smallest size applies to it. The buttons under the page always have the same room between them, at every scaling; the window is never narrower than they need.
    No page of Preferences, Keyboard Shortcuts or the Theme Editor has a scroll bar at the bottom at the first size of its window, also with a wider font
    or in a language with longer words: the fields for a folder or an address take the room in their row and get narrower first, down to about 120 pixels at
-   100%, and long words go on a second line. The one exception: in the Settings window at its first width of 760, with both a wider font and longer words, a page may scroll sideways (the owner, Q115).
+   100%, and long words go on a second line. The one exception: in the Preferences window at its first width of 760, with both a wider font and longer words, a page may scroll sideways (the owner, Q115).
 4. Settings › Preferences... (after Language, Ctrl+,) opens the window, or brings the open one to the front.
    Leaving the program asks about unsaved changes in it first. The window always stays above the main window, which stays
    usable, and not above other programs; it can be maximized, not minimized (the owner, 23 December 2026). Of it, Find and the questions, what
@@ -401,7 +403,7 @@ to 4), and the owner's decisions.
    the only keys that move it), Check for updates (Daily, Weekly, Monthly, Quarterly or Never, Daily at first; Check Now looks at once) and, last,
    Factory reset. The first look by itself comes a few seconds after the start, so the window never waits for it. A new version is
    offered in a box, which can also skip it; downloading, installing and Restart each have a box of their own, and Restart leaves as Exit
-   does (application-requirements.md, section 11). "Delete All Settings" asks first, in words that say what is deleted (every setting, the keyboard shortcuts, custom texts, own keywords and extensions, and the changes to the shipped themes) and what is kept (files, unsaved texts and own themes); Reset deletes the settings file and the changes to the shipped themes, and starts the program
+   does (cpp-application-requirements.md, section 11). "Delete All Settings" asks first, in words that say what is deleted (every setting, the keyboard shortcuts, custom texts, own keywords and extensions, and the changes to the shipped themes) and what is kept (files, unsaved texts and own themes); Reset deletes the settings file and the changes to the shipped themes, and starts the program
    again, once the old one is gone. The open tabs and their unsaved changes come back.
 6. Regional Formats, between Search and Languages (the sidebar: General, Text area, Editing, Window, Files, Search, Regional Formats, Languages,
    Printing; the owner, 17 December 2026): Date, Time and Numbers (the thousands separator and the decimal separator). Every number the program shows follows
@@ -448,7 +450,7 @@ to 4), and the owner's decisions.
       font size of every part of the text. It is one level for every tab and both text areas at once, also a new, moved or cloned tab; it is not a font size, so a
       theme's own size never overrules it. View › Zoom › Zoom In and Zoom Out move it one step, up to +9 and down to −9, and Restore Default Zoom sets it to +1, the level it starts with,
       through the menu, their keys (Ctrl+Num+, Ctrl+Num-, Ctrl+Num/ or what the user assigns in Keyboard Shortcuts) and Ctrl with the mouse wheel; these keep it
-      at once, and an open Settings window follows. The slider shows its level in every tab at once, and Cancel brings back what was there. The level is kept with
+      at once, and an open Preferences window follows. The slider shows its level in every tab at once, and Cancel brings back what was there. The level is kept with
       the settings and comes back at the next start, goes with Export and Import, and Restore Defaults and a factory reset give +1 (the owner, 17 December 2026,
       decision 204, and 18 December 2026, decision 242).
    3. Caret and lines. Caret: the width 0, 1 (the default), 2 or 3 pixels, Block or Block after; Blink (on), from 50 to
@@ -485,13 +487,13 @@ to 4), and the owner's decisions.
          box is ticked again until the theme is saved, and not after that. The button
          shows the code and right of it a circle of 20 px with a thin edge, which follow the UI scaling, so in the whole program. While a color is off the button is grey and
          shows the color that the part really has now, at once when that changes; switched on, it starts with that one, so ticking alone changes nothing on screen (the owner, 18 December 2026). Where that isn't one color, as for the
-         letters of selected text, it is empty. On the page of a language a small gray line below the two colors says where a color that is off comes from: "From Comments in All languages",
-         "From Normal text in All languages" or "From the standard colors of Chrono Text"; two lines when text and background come from different places. What a part can never have is not shown: a part without a font has no font,
+         letters of selected text, it is empty. On the page of a language a small gray text to the right of each of the two colors says where that one comes from while it is off: "From Comments in All languages",
+         "From Normal text in All languages" or "From the standard colors of Chrono Text". At the first size of the window, 840 x 790, the page of a language needs no scroll bar. What a part can never have is not shown: a part without a font has no font,
          size, bold, italic and underline (the owner, 15 December 2026). Grey is what another setting or a damaged theme switches off. The box of the text color of
-         selected text (off) counts for every theme, and stays when another theme is used. Font family and Font size, labelled as in Settings, have a tick box in front of the field like the colors, at every part but Normal text. Unticked, the field is grey and shows the value of normal text, the value it gets when ticked; ticked, the part has a value of its own, which ticking starts from what was shown grey. The theme file has no value for what is unticked; any value read is ticked, also one equal to that of normal text (the owner, 18 December 2026). MS-DOS Style shows its own font, Lucida Console at 10 points, while unticked. A font that is missing stays in the list with "(not on this computer)"; the text then uses
-         the font of Settings › Text area › Theme, and the theme keeps the name, and its box stays ticked. The list of fonts is that of Settings, with the same tick box "Only monospaced" beside it. Font size, in Settings as here, is a plain number field of 4 to 72 points with "points" behind it, the limits of the
+         selected text (off) counts for every theme, and stays when another theme is used. Font family and Font size, labelled as in Preferences, have a tick box in front of the field like the colors, at every part but Normal text. Unticked, the field is grey and shows the value of normal text, the value it gets when ticked; ticked, the part has a value of its own, which ticking starts from what was shown grey. The theme file has no value for what is unticked; any value read is ticked, also one equal to that of normal text (the owner, 18 December 2026). MS-DOS Style shows its own font, Lucida Console at 10 points, while unticked. A font that is missing stays in the list with "(not on this computer)"; the text then uses
+         the font of Preferences › Text area › Theme, and the theme keeps the name, and its box stays ticked. The list of fonts is that of Preferences, with the same tick box "Only monospaced" beside it. Font size, in Preferences as here, is a plain number field of 4 to 72 points with "points" behind it, the limits of the
          size on the Printing page (the owner, 18 December 2026): up raises the size, and every change, typed or stepped, shows in the text at once. A size of a
-         theme or of Settings outside 4 to 72 is used as the nearest limit, and the field shows that size; the theme file stays as it is. Every opening of the Theme Editor and of Settings looks which fonts are on the computer: one that was installed while the
+         theme or of Preferences outside 4 to 72 is used as the nearest limit, and the field shows that size; the theme file stays as it is. Every opening of the Theme Editor and of Preferences looks which fonts are on the computer: one that was installed while the
          program runs works at once, in the lists, the sample and the text. "For all languages" stands at the parts that every language shares.
          Line spacing stands under Font size, a plain value 0 to 20 in steps of 1 without a unit behind it, only at Normal text of "All languages": it counts for the whole text in every language, not on
          paper. It is the number of pixels added to every line at the normal zoom, divided above and below the letters with an odd pixel below, so every step changes the
@@ -505,9 +507,9 @@ to 4), and the owner's decisions.
          It is the same on the page All languages, where parts of later steps are grey (the owner, 16 December 2026).
          Every sample but that of the search results looks as the text area does: line numbers, the bookmark margin with a bookmark, the four colors of changed lines, the
          fold margin where the language can fold, with the block at the caret lit, indent guides, a lit pair of brackets and a bracket without a partner. The fold signs have
-         the style of Settings, or boxes when that is None. All languages also shows a folded block, the arrows at hidden lines, the signs for spaces, tabs, line ends and
+         the style of Preferences, or boxes when that is None. All languages also shows a folded block, the arrows at hidden lines, the signs for spaces, tabs, line ends and
          wrapped lines, the vertical edge, text selected at more places, every mark, the same word, a match while searching, links, matching tags, the Auto-Completion list,
-         the parameter box and text of an input method, each with words that say what it shows. Its first three lines show the 19 standard colors. It shows everything, whatever is switched off in Settings,
+         the parameter box and text of an input method, each with words that say what it shows. Its first three lines show the 19 standard colors. It shows everything, whatever is switched off in Preferences,
          in the colors as they are being edited. A click anywhere, also in a margin, only chooses that part: it never folds, sets a bookmark or opens a link.
          In the margin of the fold signs a click on a sign chooses the signs, and anywhere else that margin. The bar of the changed lines looks as narrow as in the text area, but for the mouse and
          its frame it is 2 px wider at both sides (8 px at 100%), except where a bookmark or a fold sign stands.
@@ -520,7 +522,7 @@ to 4), and the owner's decisions.
          other global styles; a color that is off there gives every style the color of normal text. What they replace is grey on the pages, with a sentence that says why.
       7. Every change shows at once in the sample and in every open tab. While the window is open the tabs show the theme that is edited, also when another one is in
          use or is chosen; the page Theme then says so. When it closes they show the theme in use again.
-      8. The buttons are those of the Settings window: OK, Apply and Cancel. Apply writes the whole theme, the window stays, and it is grey without changes. OK writes it and closes; without changes it only closes. Changes go to the user's own copy of the theme, a file in `themes` in the folder
+      8. The buttons are those of the Preferences window: OK, Apply and Cancel. Apply writes the whole theme, the window stays, and it is grey without changes. OK writes it and closes; without changes it only closes. Changes go to the user's own copy of the theme, a file in `themes` in the folder
          of the settings; the shipped themes never change. The copy holds only what the user changed; without any change left it goes. A crash
          or a full disk leaves the old file. When it can't be written, a message names it, nothing is saved, and the window stays with the changes, after OK too.
       9. Cancel, Esc and the X of the window undo everything since the last Apply and close. With unsaved changes they ask first: Save, Discard or Cancel. So do choosing
@@ -546,7 +548,7 @@ to 4), and the owner's decisions.
           An exported JSON theme is always whole, also a changed copy, so it looks the same on another computer. A damaged theme can't be exported or saved as new.
       16. A theme that comes or goes is at once in the lists of the page Theme and of this window.
       17. Grey in the list: global styles that Chrono Text doesn't use: the messages of Find, the current tab and the other tabs, which have the colors of the UI theme.
-8. Settings › Keyboard Shortcuts... (right below Preferences..., no default key) opens a window of its own, "Keyboard Shortcuts", made as the Settings window (decision 137):
+8. Settings › Keyboard Shortcuts... (right below Preferences..., no default key) opens a window of its own, "Chrono Text - Keyboard Shortcuts", made as the Preferences window (decision 137):
    search field, sections, page, Restore Defaults, OK, Cancel and Apply, above the main window and usable beside it. Its size and place are its own. It opens at the page
    that was open last, the first time at File. It can be open together with Preferences: each has its own search, its own Apply and its own question ("Save the changes you made in
    Keyboard Shortcuts?"), also when the program is left. Preferences has no shortcuts. Delete All Settings asks about unsaved changes in this window first.
@@ -606,7 +608,7 @@ to 4), and the owner's decisions.
    the grey text "Nothing found", and Restore Defaults is grey (not in Keyboard Shortcuts, 8.5). Emptying the field brings every section back; the open
    one stays open. Searching changes no setting and loses no unsaved change. Esc empties the field; in an empty field
    it is Cancel.
-10. The Settings window works with the keyboard alone.
+10. The Preferences window works with the keyboard alone.
    1. The search field and the sidebar are one: the sidebar never takes the keyboard. The cursor is in the search field when
       the window opens, after a click on a section, and after Previous section and Next section (PgUp and PgDn), which
       work from everywhere in the window. A click in a field of the page moves the cursor there.
@@ -665,7 +667,7 @@ to 4), and the owner's decisions.
       grey, and a message brings it back for as long as the message shows, without moving the text. Only the file name in the title bar (off). Toolbar: see "The toolbar" below. Menu bar
       and Side panels: see "The menu bar and the panels at the start".
    3. Multi-instance, after Tabs: the groups More than one instance (see "More than one instance") and System tray (see "The system tray
-      and the sounds"). They keep their saved settings, and the Settings search finds them on this page.
+      and the sounds"). They keep their saved settings, and the search of Preferences finds them on this page.
 14. Files, between Window and Search, with the sub-sections Startup, Opening and saving, New files, Backup, Recent files, Large files and File types; Files
    itself has no page. The rules of item 7 hold here too. Backup, Large files and Dropping a folder: see "Backup, large files and dropped files" below. File types and Keep the settings in another folder: see "File types and the folder of the settings" below.
    1. Startup. Reopen the files of last time (on); under it Restore unsaved changes too (on) and Also show files that can't be reached (off), both
@@ -697,7 +699,7 @@ to 4), and the owner's decisions.
       page, and only the list scrolls. A language that is off only leaves
       the menu, also the one the status bar opens, and the file types of Open and Save As: its files are still recognised and coloured, and its key still works. Normal Text can't be switched
       off. A letter without languages disappears. The list works with the keyboard alone: letters go to a language, Space ticks it. The
-      search of Settings finds a language and brings it into view.
+      search of Preferences finds a language and brings it into view.
    2. Compact (on): a submenu for each letter. Off: all languages in one list, in the same order. A Language menu higher than the screen scrolls.
    3. Backslash is an escape character in SQL (on): a quote after a backslash doesn't end the string.
    4. Beside the list stand the fields of one language, under its name. A click on a name in the list chooses the language; a click on a tick box only switches that. The
@@ -708,7 +710,7 @@ to 4), and the owner's decisions.
       2. Kind of keyword, with the plain names of the Theme Editor; Keywords of the language, to read; and Your own keywords, separated by spaces or lines. They show in the tabs at once.
          Where a language makes no difference between capitals and small letters, neither do the own keywords. A language whose keywords can't be added to has no such fields.
       3. They are settings of the program: they count with every theme, beside those in the theme file. Restore Defaults empties them for all languages, after a question that says so
-         when there are any. The search of Settings finds the page by the names of the fields.
+         when there are any. The search of Preferences finds the page by the names of the fields.
 16. Printing, after Languages: see Printing for what they do.
       1. Pages: Print line numbers (on), A form feed starts a new page (off). Colors: As on screen, Inverted, Black on white, No background color (the one at first). Margins: Left, Top, Right and Bottom in mm (0).
       2. Header and Footer, each: Left, Middle and Right (empty), Font (Noto Sans Mono), Size (9 points), Bold and Italic. Insert puts the chosen variable in the field of the two that had the keyboard last, at the caret.
@@ -736,7 +738,7 @@ to 4), and the owner's decisions.
       that Apply or OK replaces.
    3. What this version doesn't know, or whose value isn't allowed, is skipped or gets its default, and a message says how many there were. A theme in use that isn't there: the default theme, and a sentence.
    4. An import in Preferences asks about unsaved changes in the Theme Editor first, and closes it. That opens again only when the imported settings are saved, which it offers.
-4. File › Export... opens the window "Export": tick boxes for Settings, Keyboard shortcuts and Themes (the two of Settings › Text area › Theme, "Theme in light mode" and "Theme in dark mode", whatever they are; one file when they are the same; a factory reset keeps the own themes, so these are all that need keeping, decision 255), all ticked at first; a folder (the documents, later the last one used);
+4. File › Export... opens the window "Export": tick boxes for Settings, Keyboard shortcuts and Themes (the two of Preferences › Text area › Theme, "Theme in light mode" and "Theme in dark mode", whatever they are; one file when they are the same; a factory reset keeps the own themes, so these are all that need keeping, decision 255), all ticked at first; a folder (the documents, later the last one used);
    and the names of the files that will be written. Export is grey when nothing is ticked or the folder isn't there. Files that exist are named in one question, with
    Cancel as the default. Each file is written completely or not at all; one that can't be is named with the reason, and the window stays. A theme file that is damaged is left out and named.
 5. Delete All Settings has "Export First...", which opens the same window as "Export Before Deleting" and comes back to the question. Nothing is deleted before its button is pressed.
@@ -825,7 +827,7 @@ to 4), and the owner's decisions.
 6. A bracket at the caret, one of ( ) [ ] { }, lights up with its partner, by itself and at once: the sign before the caret counts first, else the one behind it. With indent guides shown, the guide that joins them lights up too. Without a partner that bracket alone lights up, in the color of an error, also when another one stands on the other side of the caret.
    1. Brackets belong together by the rule of item 5. The colors are those of the theme ("Matching braces" and "Braces without a match" in the Theme Editor).
    2. Each text area shows its own caret's; with more than one caret the main one counts. It isn't printed and is no change of the file.
-   3. A partner that is far away lights up a moment later; typing never waits for it. A large file does without, unless "Matching brackets" is left on in Settings › Files › Large files, which holds for tags too.
+   3. A partner that is far away lights up a moment later; typing never waits for it. A large file does without, unless "Matching brackets" is left on in Preferences › Files › Large files, which holds for tags too.
 7. Find characters in range... opens a window that stays beside the text: Non-ASCII characters (chosen at first), ASCII characters (0-127), or a custom range (0-255); up or down
    (down), and Wrap around (off). It selects the next whole character whose number is in the range; a line ending of two characters is found as one. Wrong numbers, nothing found and
    going round are told at the bottom of the window.
@@ -852,7 +854,7 @@ to 4), and the owner's decisions.
 ### Find in Files (description 18, version 5)
 
 1. Search › Find in Files... (Ctrl+Shift+F) opens the Find window on its tab Find in Files, in the same way as Find...: a selected text is taken. Find what, Replace with, Filters and Directory; the last two
-   remember what was used, as many as Settings says. "..." chooses a folder, "<<" takes that of the current file. In all sub-folders (on), In hidden folders (off; those whose name starts with a dot). Match whole
+   remember what was used, as many as Preferences says. "..." chooses a folder, "<<" takes that of the current file. In all sub-folders (on), In hidden folders (off; those whose name starts with a dot). Match whole
    word only, Match case and the search modes are those of Find. Buttons: Find All, Replace in Files, Close.
 2. Filters: names with * and ?, separated by spaces or semicolons; capitals don't count. Empty and "*.*" are every file. "!" in front leaves files out, "!/build" the folder at the top and "!+/build" at any depth.
    A "?" shows these examples.
@@ -907,14 +909,14 @@ to 4), and the owner's decisions.
       A language with only block signs, such as HTML: each line gets the pair.
    2. Block Comment puts the signs, with a space, around the selection or the text of the line of the caret; whole lines: the second sign stands at the end of the last one. Block Uncomment takes away the innermost pair
       around the caret or the selection, or the pair that is selected. A language without block signs does both per line. The selection stays on the same text.
-2. Insert, at each caret, in the place of what is selected: Date Time (short) and (long) as Settings › Regional Formats says, without seconds, the time first or the date first (Settings › Editing › Typing and selecting);
+2. Insert, at each caret, in the place of what is selected: Date Time (short) and (long) as Preferences › Regional Formats says, without seconds, the time first or the date first (Preferences › Editing › Typing and selecting);
    (customized) in the own format set there; an empty format puts nothing in. The names of months and days are in the program's language. A character that the encoding doesn't have: nothing comes in, and the bottom line names it.
 3. Copy to Clipboard: the path, the name or the folder of the current file; the names or the paths of all tabs, one on each line. A new tab gives its name, and as its folder the one where Open starts.
 4. On Selection uses the selected text, or the word at the caret (for a path: up to a blank, a quote, a bracket, or one of , ; = and |).
    1. Open File opens the file here and a folder in the file manager. A path that isn't a full one starts at the folder of the current file; ~ and variables such as $HOME are filled in. Open Containing Folder in File
       Manager shows the folder, with the file selected when the file manager can do that. What isn't there: a message with the path.
-   2. Search on Internet opens the browser of the desktop with the search engine of Settings › Search. Nothing is sent before the command is chosen. An own address without http:// or https:// gives a message.
-      Change Search Engine... opens Settings at that place.
+   2. Search on Internet opens the browser of the desktop with the search engine of Preferences › Search. Nothing is sent before the command is chosen. An own address without http:// or https:// gives a message.
+      Change Search Engine... opens Preferences at that place.
    3. Redact Selection: every selected character becomes █, with Shift ●; line endings stay. In an encoding without those signs: # and a full stop. It is a step of its own for Undo.
 5. Paste Special: Paste HTML Content and Paste RTF Content put the source text in, with the line endings of the tab; nothing when the clipboard has none. Copy, Cut and Paste Binary Content keep null characters and every
    other byte, within the program; another program gets the text.
@@ -933,13 +935,13 @@ to 4), and the owner's decisions.
    2. Multi-select Next adds the next place, going round, and shows it. Undo the Latest Added Multi-Select takes the last one away. Skip Current && Go to Next Multi-select leaves the last one out and takes the next, in the way that was used
       last.
    3. Typing, deleting, copying and pasting work at every caret.
-2. Automatic indent (Settings › Editing › Indentation) works while typing with one caret, never when pasting. The kind of indent and its width are those of the language. Enter and its indent are one step for Undo.
+2. Automatic indent (Preferences › Editing › Indentation) works while typing with one caret, never when pasting. The kind of indent and its width are those of the language. Enter and its indent are one step for Undo.
    1. None: a new line starts at the left. Basic: it gets the indent of the last line above that isn't empty. Enter at the start of a line or in the middle of its indent adds nothing.
    2. Advanced, in languages with braces (C, C++, Java, C#, Objective-C, PHP, JavaScript, TypeScript, JSP, CSS, Perl, Rust, PowerShell, JSON, JSON5, Go, Swift, Dart, Zig): behind "{" one indent more; between "{" and "}" the "}" goes to its own
       line. After if, else, for, foreach or while without a brace the next line gets one more, and the line after it goes back; not in CSS, Perl, Rust, PowerShell and JSON. "{" or "}" typed alone on a line goes to the indent of its pair.
    3. Advanced, in Python: one more after a line that ends with ":". In HTML, XML and ASP: one more after a start tag, but not after one without an end tag, such as <br>; a closing tag alone on its line goes back to its start tag. Comments
       don't count. Every other language: as Basic.
-3. Ctrl + double click selects what stands between the two characters of Settings › Editing › Typing and selecting, without them; pairs inside are skipped. It looks on the line, or in the whole text with Across lines. When both characters are
+3. Ctrl + double click selects what stands between the two characters of Preferences › Editing › Typing and selecting, without them; pairs inside are skipped. It looks on the line, or in the whole text with Across lines. When both characters are
    the same, such as two quotes, the nearest at both sides on the line count. No pair: the word. With one of the two fields empty it is what it was without this setting.
 
 ### The Edit menu: Character Panel and Clipboard History (description 19, version 10)
@@ -955,9 +957,9 @@ to 4), and the owner's decisions.
 
 ### The Edit menu: Auto-Completion (description 19, version 11)
 
-1. A list at the caret, inside the window: below the line, or above it when there isn't room. Up, Down, Page Up and Page Down choose, Tab and Enter insert, each when Settings says so, a click inserts, Esc closes. Typing on narrows it; it closes
+1. A list at the caret, inside the window: below the line, or above it when there isn't room. Up, Down, Page Up and Page Down choose, Tab and Enter insert, each when Preferences says so, a click inserts, Esc closes. Typing on narrows it; it closes
    when nothing fits or the caret leaves the word. The keyboard stays with the text. An icon tells functions, words, files and folders apart. What is inserted is one step for Undo.
-2. While typing, from the number of characters in Settings, at the end of a word and never inside one:
+2. While typing, from the number of characters in Preferences, at the end of a word and never inside one:
    1. Functions: the names in the definition file of the language that begin with what was typed, also with a sign in front or inside, such as #include, font-family or Console.Write. Short list off: the whole list of the language, at that place.
       Never in a comment or a text between quotes. A sign alone, such as "=", opens nothing.
    2. Words: every word of the text that begins with it, but not the word at the caret. In a file above 10 MB only the words around the caret. At most 5,000 at once; typing on finds the others. Typing never waits.
@@ -977,10 +979,10 @@ to 4), and the owner's decisions.
 
 1. Show Symbol, for every tab and at the next start too, each with a tick: Space and Tab (dots and arrows), End of Line, Non-Printing Characters (such as a no-break space and the marks of direction), Control Characters && Unicode EOL (on at first; off,
    they take no room), All Characters (these four together; its tick is there when all four are on), Indent Guide (on at first) and Wrap Symbol (a sign where a line goes on at the next row). The colors are the theme's, for line endings and non-printing
-   characters when Settings says so.
+   characters when Preferences says so.
 2. In ErrorList and Escape Sequence (ANSI) texts the escape sequences show only with All Characters.
-3. Word wrap is of the current tab, has a tick and is kept with the open file. The line at the top of the window stays there. Settings gives it to new and opened tabs.
-4. Folding, in the languages that have parts to fold: a margin beside the text with the signs of Settings in the colors of the theme, the part around the caret in its own color. A click folds or unfolds, Ctrl+click with all parts inside. A line stands under what is folded.
+3. Word wrap is of the current tab, has a tick and is kept with the open file. The line at the top of the window stays there. Preferences gives it to new and opened tabs.
+4. Folding, in the languages that have parts to fold: a margin beside the text with the signs of Preferences in the colors of the theme, the part around the caret in its own color. A click folds or unfolds, Ctrl+click with all parts inside. A line stands under what is folded.
    1. Fold All, Unfold All, Fold and Unfold Current Level (the part around the caret), Fold Level and Unfold Level 1 to 8. With "Fold and unfold with the same command" each undoes what is done already.
    2. A caret in what is folded goes to the first line of it. Searching, Go to, Undo and typing open what they need. Folding is no change of the text. What is folded stays so when the file is read again and between starts.
 5. Hide Lines: the selected lines, or that of the caret, go away between two small arrows in the margin of the bookmarks, which is there for them also when bookmarks don't show. A click on an arrow brings them back. Never the first and the last line of the text. Lines
@@ -1000,14 +1002,14 @@ to 4), and the owner's decisions.
    2. A file that became shorter, or that is a new file with the same name, is read from its start. It stops when the file is gone, with a message in the status bar, and when the tab gets another file name. A next start of the program doesn't go on with it.
    3. Once something was added, Undo no longer goes back to before it.
 
-### The tabs (the View menu and Settings › Window › Tabs; description 20)
+### The tabs (the View menu and Preferences › Window › Tabs; description 20)
 
 1. View › Tab chooses the 1st to the 9th tab, the first, last, next and previous one (round), and moves the current tab to the start, the end, forward or backward. Apply Color 1 to 5 and Remove Color: the color is in front of each item.
    A colored tab shows its color when it isn't the active one too, less strong. The color is kept with the open file. The five colors are those of the theme, for light and dark; a theme without them has those of the default theme.
    A color on which the name can't be read well is moved towards the plain tab. Where the dot for unsaved changes can't be seen well on a color, it has a ring around it.
 2. The menu of a tab (right click; that tab becomes the active one; or the menu key or Shift+F10 on the tabs): Close, Close Multiple Tabs, Pin or Unpin, Save, Save As..., Open into, Rename..., Move to Trash, Reload, Print..., Read-Only,
    Read-Only Permission, Copy to Clipboard, Move Document and Apply Color to Tab. What doesn't work yet is grey. A right click beside the tabs opens no menu, a double click there makes a new tab, and a middle click on a tab closes it.
-3. Settings › Window › Tabs, all off unless said:
+3. Preferences › Window › Tabs, all off unless said:
    1. Hide: no tabs; the title of the window names the file.
    2. Several rows: as many rows as the tabs need, at most half of the window; then they scroll.
    3. Vertical: the tabs stand one below the other at the left side. The width can be dragged, and is kept. It goes before Several rows, which is grey then.
@@ -1040,7 +1042,7 @@ to 4), and the owner's decisions.
 5. Document Map: a panel, at the right side at first, with the text of the tab in use very small, in its colors, and a see-through box in the theme's color "Document map" around what is in view; where that color hardly shows, the line around the box has the color of the text. A long text moves along. It follows word wrap, folding, hidden lines, the zoom and scrolling sideways.
 6. A click brings that place to the middle of the text; dragging and the wheel move the text. With the focus in the map Up and Down move one line, Page Up and Page Down one page. The caret stays where it is. Esc goes back to the text.
 7. Typing never waits for the map: it follows a tenth of a second later. With very long lines (more than 400,000 bytes in the part it would show) it is empty, with a sentence that says why.
-8. Settings › Window › Tabs › Preview, At the document map (off): pointing at a place in the map shows that part of the text in its normal size beside the map, after a moment; it goes on with the mouse.
+8. Preferences › Window › Tabs › Preview, At the document map (off): pointing at a place in the map shows that part of the text in its normal size beside the map, after a moment; it goes on with the mouse.
 
 ### Folder as Workspace (the View menu; description 20, version 16)
 
@@ -1051,13 +1053,13 @@ to 4), and the owner's decisions.
 5. Double click or Enter opens a file and goes to its text; on a folder they unfold or fold it. Delete takes a root out of the panel. Esc goes back to the text. Pointing at a root or a file shows its path. A file that went a moment ago gives a message, never the question whether to create it.
 6. Right click, or the menu key. On the empty room: Add..., Remove All. On a root: Remove; on a root and a folder: Copy Path, Find in Files..., Open in File Manager. On a file: Open, Copy Path, Copy File Name, Open in Default Program, Open in File Manager. A program, a script that may be run or a starter asks first before it opens in its default program. Open in Terminal, on everything that is there, opens a terminal in the folder, or in the folder of the file.
 7. The roots and what was unfolded are kept between starts. A root that isn't there, such as a drive that isn't connected, stays, grey and empty, and shows again as it was when it is back. So does a folder that may not be read.
-8. Links to folders show. They can be unfolded with Settings › Files › Opening and saving › Follow symbolic links in Folder as Workspace (off). Unfold all doesn't go into a folder that is also one of those it is in.
+8. Links to folders show. They can be unfolded with Preferences › Files › Opening and saving › Follow symbolic links in Folder as Workspace (off). Unfold all doesn't go into a folder that is also one of those it is in.
 
 ### The file on disk (the File menu; description 21, version 18)
 
 1. Open Containing Folder: File Manager shows the folder, with the file selected when the file manager can do that; Terminal opens a terminal in that folder; Folder as Workspace puts the folder in its panel. Open in Default Viewer opens the file in the program the desktop uses for this kind of file. A program, a script that may be run or a starter asks first. When that program is Chrono Text itself, a sentence says so and nothing opens.
 2. The terminal is the one the desktop or the user chose (`xdg-terminal-exec`, the variable `TERMINAL`, the settings of KDE Plasma), else that of the desktop, else the first known one that is installed. Without one, a sentence says so.
-3. Rename... asks for a name, with the part before the extension selected. The file stays in its folder. A sentence under the field says why a name can't be, and OK is grey then: an empty name, one with a "/", one the disk doesn't take, or one that exists. An existing file is never replaced, also not one that appears at the last moment. Unsaved changes stay unsaved changes; bookmarks, folding, color, pin and the second tab stay. The language follows the new extension, unless it was chosen by hand. Monitoring goes on.
+3. Rename... asks for a name, with the part before the extension selected. The file stays in its folder. A sentence between the field and the buttons says why a name can't be, and OK is grey then: an empty name, one with a "/", one the disk doesn't take, or one that exists. An existing file is never replaced, also not one that appears at the last moment. Unsaved changes stay unsaved changes; bookmarks, folding, color, pin and the second tab stay. The language follows the new extension, unless it was chosen by hand. Monitoring goes on.
 4. For a tab without a file Rename... changes only the name of the tab; it can't be empty or the name of another tab. The name is kept between starts and offered at the first save.
 5. Move to Trash asks, with Cancel as default; with unsaved changes the question says that they are lost. The file goes to the trash of the desktop, from which it can be put back, and its tabs close. When that isn't possible, a sentence says so and the file stays: it is never deleted for good.
 6. All this is for the active tab, also in the menu of a tab. A tab without a file has only Rename... With several tabs chosen in the Document List they are grey.
@@ -1066,12 +1068,12 @@ to 4), and the owner's decisions.
 
 1. Save Session... writes the tabs with a file to a session file, in the XML format of the reference program, so that such files go both ways: of every tab the path, the area it is in, selection and view, language, character set, Read-Only, pin, color, word wrap, bookmarks and folded lines. The tick "Save Folder as Workspace too" (off; grey without folders there) adds the folders of that panel with what is unfolded. Tabs with text but without a file are named in one message after it. Without any tab with a file the item is grey.
 2. Load Session... adds the files of a session to the tabs. A tab that is open stays as it is, with its unsaved changes, color and place. Files that are gone or can't be read, and paths of Windows, are named in one message. A file that isn't a session, or is damaged, gives a sentence and nothing changes. Folders come in Folder as Workspace, beside those that are there. A language other than the file's own counts as chosen by hand.
-3. With Settings › Files › Opening and saving › Extension of session files, a file with that extension opens as a session from Open... and the command line; from the recent files and the panels it opens as text.
+3. With Preferences › Files › Opening and saving › Extension of session files, a file with that extension opens as a session from Open... and the command line; from the recent files and the panels it opens as text.
 4. Restore Previous Session brings back the tabs of when the program was last left, as the start does with Reopen the files of last time, also when that setting is off. It is grey when they are all here. What is open stays. Files that are gone are named in one message. It works more than once: a tab that came back and was closed comes back again, with the unsaved text it had then.
 5. An unsaved text that was kept for a file that is open again comes in a tab of its own, without a file, named as "notes (previous).txt".
 6. Leaving the program without any file or unsaved text keeps the session of before. With Reopen the files of last time off, the files that were open when the program was left are kept, and no unsaved text, because leaving has asked about it.
 
-### Backup, large files and dropped files (Settings › Files; description 21, version 20)
+### Backup, large files and dropped files (Preferences › Files; description 21, version 20)
 
 1. Backup: When saving, keep the old file: No (the default); Simple: name.bak beside the file, in place of the one of before; With date: name.2026-12-16_143005.bak in a folder "chrono-text-backup" beside the file. In a folder of its own (off): all copies go there under the same names, and the folder is made when it isn't there; without a name for the folder they are beside the file, and a name without a path, such as "backups", is a folder beside the file. The copy is the file as it stood on disk before this save, with its dates and permissions. Every save over an existing file makes one, also Save As, Save a Copy As and Replace in Files; a new file and a large file don't.
 2. A copy that can't be made: "The old version of the file could not be kept in "folder". Save anyway?", with No as default. After No nothing is saved, and the file on disk stays as it was. In Replace in Files such a file isn't changed, and is named at the end.
@@ -1081,7 +1083,7 @@ to 4), and the owner's decisions.
 6. A dropped folder goes to Folder as Workspace. With Dropping a folder › Opens its files (off) its files open, those in the folders in it too; above 200 files, the dropped files counted too, a question with the number comes first.
 7. Dropped text goes into the text at that place, as before.
 
-### File types and the folder of the settings (Settings › Files; description 21, version 20)
+### File types and the folder of the settings (Preferences › Files; description 21, version 20)
 
 1. File types: a list of the languages with ticks. A ticked language: its kinds of files open with Chrono Text in the desktop, for this user. The list shows what the desktop says now, again each time the page comes up; a half tick: some of its kinds. Beside it, for the chosen language: its extensions, and the programs that open them now.
 2. Apply changes only the kinds that were ticked or unticked. Unticked, the program that had the kind before gets it back, else the desktop chooses: KDE then takes the program of the kind it descends from, so Java follows C there. The rest of the user's file types stays as it is, and nothing is changed by starting the program. Installed, Chrono Text is in the desktop's list "Open With" for every kind of text file (decision 273). A kind that belongs to several languages, such as that of .h, changes for all of them. The page has no Restore Defaults.
@@ -1093,7 +1095,7 @@ to 4), and the owner's decisions.
 ### Printing (the File menu; description 21, version 19)
 
 1. Print... (Ctrl+P, also in the menu of a tab and on the toolbar) opens the print window, with every printer of the computer and Print to File (PDF), and with Selection when there is one. Print Now prints at once on the default printer: the selection, or else the whole text. Without a default printer a sentence says so, and so it does for an empty text.
-2. On paper: the text in the fonts and sizes in use on the screen (those of the theme, or those of Settings › Text area › Theme when themes may not override them; the owner, 17 December 2026), whatever the zoom on the screen, wrapped at the edge of the page, with the colors of its language. Folded and hidden lines are printed too. Of several selected parts each one starts on a new line. Line numbers are those of the text; a line that goes on at the next row has one number.
+2. On paper: the text in the fonts and sizes in use on the screen (those of the theme, or those of Preferences › Text area › Theme when themes may not override them; the owner, 17 December 2026), whatever the zoom on the screen, wrapped at the edge of the page, with the colors of its language. Folded and hidden lines are printed too. Of several selected parts each one starts on a new line. Line numbers are those of the text; a line that goes on at the next row has one number.
 3. Colors: As on screen, with the background of the theme behind the text (the margins, the header and the footer stay white); Inverted, light for dark; Black on white; No background color: the colors of the theme on white, and of a dark theme made dark enough to read.
 4. Margins go before those of the print window; 0 is that of the printer, and none is smaller than the printer can. Margins that leave no room for text give a sentence.
 5. The header and the footer stand on every page when one of their three texts has something in it, with a line under the header and above the footer. Variables: $(FULL_CURRENT_PATH), $(FILE_NAME), $(CURRENT_DIRECTORY), $(CURRENT_PRINTING_PAGE), $(SHORT_DATE), $(LONG_DATE) and $(TIME); dates and the time follow Regional Formats. A text that would run into another one is cut in the middle, as far as needed.
@@ -1126,7 +1128,7 @@ to 4), and the owner's decisions.
 3. Side panels that open again at the next start, one tick each, all off: Clipboard History, Document List, Character Panel, Folder as Workspace, Document Map, Function List. With its tick, a panel that was open when the program was left opens again at its place and size, also loose, and also when the program was left in Full Screen or another mode; the one that was in front of others at its side is in front again. It never takes the keyboard. Without its tick it stays closed, and opens at its last place when asked for. Grey: Project Panels and Panels of plugins.
 4. The window with the text shows first, then the panels. Search Results never opens again by itself.
 
-### The system tray and the sounds (Settings › Window › Multi-instance, and Settings › Search)
+### The system tray and the sounds (Preferences › Window › Multi-instance, and Preferences › Search)
 
 1. System tray: Nothing (the default), Minimize to the tray, Close to the tray, or Both. Minimizing or closing the window, as chosen, hides it
    and shows Chrono Text's icon in the system tray. File › Exit, and closing the last tab where that leaves the program, always end the program.
@@ -1139,7 +1141,7 @@ to 4), and the owner's decisions.
 5. Started with `-systemtray`, Chrono Text starts with its window hidden and its icon in the system tray. The icon then stays when the window
    shows again, until Close Tray Icon or until the program ends.
 6. On a desktop without a system tray, the group System tray is not shown, `-systemtray` shows the window as usual, and the choice does nothing.
-7. Sounds, on Settings › Search: Mute all sounds (off). The program beeps (the desktop's beep) only when Find finds nothing, and when Go to Next or Previous Change
+7. Sounds, on Preferences › Search: Mute all sounds (off). The program beeps (the desktop's beep) only when Find finds nothing, and when Go to Next or Previous Change
    finds no change. Muted, it never beeps. A change of the tick works at once.
 
 ### Keys in a panel
@@ -1159,10 +1161,10 @@ to 4), and the owner's decisions.
    theme's. It begins when a file is opened, also at the next start.
 5. Go to Next and Previous Change go to the next block of changed lines, and go round. Clear Change History asks first, with Cancel as the default, because Undo can't go back after
    it; unsaved changes stay unsaved.
-6. Settings › Text area › Margins: Show bookmarks (on), Show changed lines in the margin (on), in the text (off). What isn't shown is kept, and the commands work.
+6. Preferences › Text area › Margins: Show bookmarks (on), Show changed lines in the margin (on), in the text (off). What isn't shown is kept, and the commands work.
 7. In a file of 200 MB typing doesn't wait for any of it.
 
-### What lights up by itself (Settings › Text area › Highlighting; description 17, version 3)
+### What lights up by itself (Preferences › Text area › Highlighting; description 17, version 3)
 
 1. The same word elsewhere: a word that is selected completely lights up at its other places in view. Match case (off); Whole word only (on; off: any selection within one line that
    isn't only spaces); or the settings of Find in place of both. It goes with the selection.
@@ -1180,7 +1182,7 @@ to 4), and the owner's decisions.
 1. Search › Mark... (Ctrl+M, Ctrl+M; Ctrl+Shift+M stays free; the owner, 17 December 2026) opens the window of Find on its tab Mark, with the same text and options; new are Bookmark line (off) and Purge for each search (off), both kept. Buttons: Mark All (the default one), Clear all marks, Copy Marked Text, Close.
 2. Mark All gives every match the color "Find Mark". Purge: first the marks of Find go, and with Bookmark line also every bookmark. With Wrap around off it goes from the caret to the end, or to the start with Backward direction; with In selection only there. The bottom line says "Mark: 12 matches in entire file", with the endings that Count has. A mistake in a regular expression gives the message of Find.
 3. Clear all marks takes the marks of Find away, in the selection alone with In selection, and the bookmarks too with Bookmark line.
-4. Mark All Occurrences › Color 1 to 5 marks the selected text, else the word at the caret, everywhere in the tab. Match case (off) and Whole word only (on): Settings › Text area › Highlighting. A selection that isn't a whole word is found all the same. Mark One Occurrence marks only the selection, or the word at the caret. Both leave the selection as it is.
+4. Mark All Occurrences › Color 1 to 5 marks the selected text, else the word at the caret, everywhere in the tab. Match case (off) and Whole word only (on): Preferences › Text area › Highlighting. A selection that isn't a whole word is found all the same. Mark One Occurrence marks only the selection, or the word at the caret. Both leave the selection as it is.
 5. Clear Marks: Clear Color 1 to 5, and Clear All Colors, which leaves the marks of Find.
 6. Jump Up (Ctrl+Shift+1 to 5, and 0 for Find Mark) and Jump Down (Ctrl+1 to 5 and 0) select the next mark of that color, open a folded part, and go on at the other end with "Wrap around" in the status bar. Two marks side by side stay two. Without a mark nothing happens.
 7. Copy Marked Text: Color 1 to 5, All Colors (not those of Find) or Find Mark. The pieces in the order of the text, each on a line of its own with the line ending of the file; when one has a line break in it, a line with ---- stands between them. Letters with more than one color come once. Nothing marked: the clipboard stays as it was.
@@ -1215,7 +1217,7 @@ to 4), and the owner's decisions.
 1. The search mode Regular expression works for Find Next, Count, the background of the matches and every replace button, in the Perl
    syntax of Boost.Regex. `^` and `$` match at every line, whatever its line ending. "." matches no line ending, unless
    ". matches newline" is ticked. A character is one in every alphabet: in `.`, `\w`, `\b`, `[[:upper:]]` and without Match case.
-2. It searches forward only: Find Previous and Shift+Enter show a message box that says why, and Backward direction is grey. With the tick in Settings ›
+2. It searches forward only: Find Previous and Shift+Enter show a message box that says why, and Backward direction is grey. With the tick in Preferences ›
    Search it goes backward too, to the last match that ends before the caret; these are the matches that Count finds. Match whole word only is grey and
    doesn't count.
 3. "Replace with" knows `$1` to `$9`, `${10}`, `$&`, `\1`, `$+{name}`, `\n`, `\r`, `\t`, `\x{20AC}`, and `\U`, `\L`, `\u`, `\l` and `\E` for
@@ -1247,7 +1249,7 @@ The user's own texts, each put in by a key, the menu or a list (roadmap step 4; 
 3. The window "Custom text" has a field of several lines in the editor's font (Enter makes a new line, Tab a tab; Shift+Tab and the
    underlined letters leave it), the words below, each with a help text, the keys of the text, OK and Cancel. A word that is clicked, or chosen with Tab and
    Enter, comes at the cursor in place of a selection. OK is grey while the text is empty. Cancel changes nothing, keys included.
-4. Variables, filled in when the text is put in: %date% and %time% in the format of Settings › Regional Formats; %date_long% (16 December 2026, or December 16, 2026
+4. Variables, filled in when the text is put in: %date% and %time% in the format of Preferences › Regional Formats; %date_long% (16 December 2026, or December 16, 2026
    when the month comes first there) and %weekday% in the language of the program; %filename%, %folder% and %path% of the current file. In a file
    that was never saved %filename% and %path% give the name of the tab and %folder% nothing.
 5. Positions: <selection> becomes the text that was selected, as often as it occurs; at the first <cursor> the caret ends up, the others
@@ -1287,7 +1289,7 @@ The user's own texts, each put in by a key, the menu or a list (roadmap step 4; 
    without a macro and while recording. All runs together are one step for Undo in each file.
    1. Until the end stops when the caret is on the last line (going up: the first one) as a run begins or on the empty line after it, when a run stays on its line and no line went away, when it turns
       round, and when another file is in front.
-9. Edit Macros... opens a window like Keyboard Shortcuts: each macro is a section. The list at the left, about 45% of the window, shows its name, its key and the buttons × and +; the page at the right has its name and its steps. "Current recorded macro" stands first, then the saved ones in the order of the menu, those
+9. Edit Macros... opens the window "Edit Macros", made like Keyboard Shortcuts: each macro is a section. The list at the left, about 45% of the window, shows its name, its key and the buttons × and +; the page at the right has its name and its steps. "Current recorded macro" stands first, then the saved ones in the order of the menu, those
    of a submenu under its name. The recording has the key of Playback there, in grey and without buttons. The search field finds names of macros, texts of steps and keys as the list shows them. A name without room ends in dots and has the whole name in its hint. It is grey while recording, and without a recording and a saved macro. The main window stays usable; a recording or macro
    made meanwhile comes in the list. Edit Macros and Keyboard Shortcuts are never open together: the open one closes first, with its question about changes.
    1. Each step is said in plain words, such as: Type “- ”, New line, File › Save, Find the next “cat”. Change Text (or a double click, or F2) changes a typed text, or the text of a search, in its line; for a
@@ -1332,13 +1334,13 @@ it. Commands are named by their Scintilla names.
    File › Restore Recent Closed File, which works while the recent files list is not empty.
 7. The user can change these keys (Settings › Keyboard Shortcuts...), except Esc; the table is the default.
 
-### More than one instance (Settings › Window › Multi-instance)
+### More than one instance (Preferences › Window › Multi-instance)
 
 1. The group "More than one instance" has three choices: One instance (the default), Always a new instance, and Open a session in a new
    instance (and save the session automatically on exit).
 2. One instance: a later start hands its files to the running window, which comes to the front, and ends.
 3. Always a new instance: every start opens a window of its own.
-4. Open a session in a new instance: a start whose files include a session file (by the extension of session files in Settings › Files ›
+4. Open a session in a new instance: a start whose files include a session file (by the extension of session files in Preferences › Files ›
    Opening and saving) opens a window of its own with that session. When that window closes, it saves its tabs in that session file, with the
    folders of Folder as Workspace when it has any; a new tab without a file has no place in it. When the closing is cancelled, nothing is
    saved. When the file can't be written, one sentence says so. A start without a session file goes as with One instance. The window of a
@@ -1362,7 +1364,7 @@ it. Commands are named by their Scintilla names.
    on Wayland. Let go on its own window, or ended with Escape, nothing changes.
 5. A tab with unsaved changes, and a new file that was never saved, go to another window too, by every way above. It arrives with its
    text, its file name (or "new 1"), its changed mark, language, encoding, line endings, caret and scroll position; not with its undo
-   history. The unsaved text goes through the copies of unsaved changes (Settings › Files › Startup); when the move fails, the tab stays
+   history. The unsaved text goes through the copies of unsaved changes (Preferences › Files › Startup); when the move fails, the tab stays
    where it was and nothing is lost.
    1. A new file there takes the next free number, as a new tab does: "new 2" when "new 1" is open.
    2. When its file is open there without changes, the arriving tab takes its place, with the changed mark.
@@ -1373,6 +1375,6 @@ it. Commands are named by their Scintilla names.
 7. On X11 the new window opens where the tab was let go, whole on that screen; on Wayland the desktop places it.
 8. When the new window can't be started, one sentence says so and the tab stays.
 9. A window of Chrono Text that can't take a tab refuses it, whatever the reason: a dialog box or a window with fields is open there, a tab
-   with unsaved changes whose file is open there with changes of its own, or its text can't be read. Its other windows, such as Settings and Find, take no tab and refuse it too. On another program, as on the desktop, a tab always opens a new window. The refused tab stays where it was and no new window starts. A tab leaves its window
+   with unsaved changes whose file is open there with changes of its own, or its text can't be read. Its other windows, such as Preferences and Find, take no tab and refuse it too. On another program, as on the desktop, a tab always opens a new window. The refused tab stays where it was and no new window starts. A tab leaves its window
    only when the other window has said that it has it. While a dialog box or a window with fields is open, files dropped on the main window
    are refused too; text or a folder can still be dropped on a field of the open window.

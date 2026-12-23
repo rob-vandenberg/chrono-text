@@ -33,9 +33,10 @@
 class ScintillaEditBase;
 
 // --- Version ------------------------------------------------------------
-// text_styler.h 1.2.160
+// text_styler.h 1.2.162
 
 // --- Version history ----------------------------------------------------
+// v1.2.162: Comment: the window is called Preferences
 // v1.2.160: Files with clear names and places
 // v1.2.155: The themes for the dark or for the light mode
 // v1.0.148: installedFont and ownTheme
@@ -94,7 +95,7 @@ public:
 
     // The theme as it is shown, with the values for all styles.
     const TextTheme &theme() const;
-    // The theme in use with the values for all styles, before Settings › Text area › Theme gives it its font, size and line spacing.
+    // The theme in use with the values for all styles, before Preferences › Text area › Theme gives it its font, size and line spacing.
     TextTheme ownTheme() const;
     const QString &themeInUse() const;
     // Uses this in place of the file of that theme, which is not changed, until forgetChanges().

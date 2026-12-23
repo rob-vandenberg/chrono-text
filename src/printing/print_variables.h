@@ -25,9 +25,10 @@
 #include <array>
 
 // --- Version ------------------------------------------------------------
-// print_variables.h 1.0.139
+// print_variables.h 1.2.162
 
 // --- Version history ----------------------------------------------------
+// v1.2.162: Comment: the window is called Preferences
 // v1.0.139: Localization is called Regional Formats
 // v1.0.133: Uses the Chrono C++ library
 // v0.2.91: Initial release
@@ -43,7 +44,7 @@ struct PrintVariables {
     QString replacedIn(QString text, int page) const;
 };
 
-// In the order of the list in Settings › Printing.
+// In the order of the list in Preferences › Printing.
 inline const std::array<QString, 7> printVariableNames{QStringLiteral("$(FULL_CURRENT_PATH)"), QStringLiteral("$(FILE_NAME)"), QStringLiteral("$(CURRENT_DIRECTORY)"),
                                                        QStringLiteral("$(CURRENT_PRINTING_PAGE)"), QStringLiteral("$(SHORT_DATE)"), QStringLiteral("$(LONG_DATE)"),
                                                        QStringLiteral("$(TIME)")};

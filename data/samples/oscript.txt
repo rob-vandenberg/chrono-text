@@ -2,7 +2,6 @@
 #ifdef DEBUG
     Echo( "Debug" )
 #endif
-
 function Integer CountBirds( List birds )
     Integer total = 0
     Dynamic bird

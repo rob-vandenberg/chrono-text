@@ -25,9 +25,10 @@
 
 
 // --- Version ------------------------------------------------------------
-// text_editing.h 0.1.43
+// text_editing.h 1.2.162
 
 // --- Version history ----------------------------------------------------
+// v1.2.162: Comment: the window is called Preferences
 // v0.1.43: Initial release
 
 namespace chrono_text {
@@ -35,7 +36,7 @@ namespace chrono_text {
 class Document;
 class DocumentTabs;
 
-// Keeps every tab to the rules of Settings › Editing: a tab gets them when it is added, the indentation of its language
+// Keeps every tab to the rules of Preferences › Editing: a tab gets them when it is added, the indentation of its language
 // whenever that changes, and every open tab follows a change of the rules at once. The text itself never changes.
 class TextEditing : public QObject
 {

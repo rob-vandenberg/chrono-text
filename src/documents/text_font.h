@@ -27,9 +27,10 @@
 class QSettings;
 
 // --- Version ------------------------------------------------------------
-// text_font.h 1.2.160
+// text_font.h 1.2.162
 
 // --- Version history ----------------------------------------------------
+// v1.2.162: Comment: the window is called Preferences
 // v1.2.160: Files with clear names and places
 // v1.0.148: Line spacing in place of line height; ThemeValues and ofTheme
 // v0.2.116: Cascadia Mono at first; a font of the theme that is missing becomes that of Settings; whether the lists show only monospaced fonts
@@ -37,7 +38,7 @@ class QSettings;
 
 namespace chrono_text {
 
-// Settings › Text area › Theme: the font, size and line spacing of the text, and whether a theme may have its own.
+// Preferences › Text area › Theme: the font, size and line spacing of the text, and whether a theme may have its own.
 struct TextFont {
     QString family = QStringLiteral("Cascadia Mono");  // it comes with the program
     int size = 10;  // points, as Default Style of the themes that come with the program

@@ -26,14 +26,15 @@
 class ScintillaEditBase;
 
 // --- Version ------------------------------------------------------------
-// character_pair.h 0.2.77
+// character_pair.h 1.2.162
 
 // --- Version history ----------------------------------------------------
+// v1.2.162: Comment: the window is called Preferences
 // v0.2.77: Initial release
 
 namespace chrono_text {
 
-// The two characters of Settings › Editing › Typing and selecting, Select between two characters.
+// The two characters of Preferences › Editing › Typing and selecting, Select between two characters.
 struct CharacterPair {
     QString opening;
     QString closing;

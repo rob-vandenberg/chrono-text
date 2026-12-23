@@ -1,12 +1,13 @@
 # --- Version ------------------------------------------------------------
-# translations.cmake 1.0.134
+# translations.cmake 1.2.162
 
 # --- Version history ----------------------------------------------------
+# v1.2.162: Comment: the window is called Preferences
 # v1.0.134: The library's texts from where FetchContent put it
 # v1.0.133: The texts of the Chrono C++ library are gathered too
 # v0.0.5: Initial release, adapted from Chrono IP Scanner
 
-# Translations with Poedit (application-requirements.md, section 8.3). US English is written in the code; every
+# Translations with Poedit (cpp-application-requirements.md, section 8.3). US English is written in the code; every
 # language is a .po file in translations/, made in Poedit from the template translations/chrono-text.pot.
 #
 #   cmake --build build --target update_translations

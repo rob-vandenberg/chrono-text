@@ -34,9 +34,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// go_to_window.cpp 1.2.156
+// go_to_window.cpp 1.2.162
 
 // --- Version history ----------------------------------------------------
+// v1.2.162: Icon on Cancel
 // v1.2.156: On the shared CDialogWindow
 // v1.0.139: Localization is called Regional Formats
 // v0.2.69: Initial release
@@ -75,7 +76,7 @@ GoToWindow::GoToWindow(ScintillaEditBase *area, const CRegionalFormats &regional
     auto *rows = new QVBoxLayout;
     rows->addLayout(kinds);
     rows->addLayout(places);
-    setContents(rows, {tr("&Go"), tr("Cancel")});
+    setContents(rows, {tr("&Go"), Button(Cancel, tr("Cancel"))});
     m_go = pushButton(defaultButton());
 
     connect(m_line, &QRadioButton::toggled, this, &GoToWindow::showPlace);

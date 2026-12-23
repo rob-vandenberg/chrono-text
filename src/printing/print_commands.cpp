@@ -38,7 +38,9 @@
 #include <QPrinter>
 #include <QPrinterInfo>
 #include <QProgressDialog>
+#include <QPushButton>
 #include <QRandomGenerator>
+#include <QStyle>
 
 #include <algorithm>
 #include <cerrno>
@@ -50,9 +52,10 @@
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// print_commands.cpp 1.2.159
+// print_commands.cpp 1.2.162
 
 // --- Version history ----------------------------------------------------
+// v1.2.162: A message says Preferences; an icon on Cancel of the progress
 // v1.2.159: The progress has no minimize button under KDE on X11 either
 // v1.2.156: Our own modal in place of Qt's
 // v1.0.139: Localization is called Regional Formats
@@ -217,7 +220,7 @@ void PrintCommands::print(QPrinter &printer, std::vector<TextPrinter::Range> ran
     const QSizeF paper = layout.fullRect().size();
     constexpr qreal leastText = 20;  // millimetres
     if (paper.width() - margins.left() - margins.right() < leastText || paper.height() - margins.top() - margins.bottom() < leastText) {
-        tell(tr("The margins leave no room for the text. You can change them in Settings › Printing."), true);
+        tell(tr("The margins leave no room for the text. You can change them in Preferences › Printing."), true);
         return;
     }
     printer.setPageMargins(margins, QPageLayout::Millimeter);
@@ -234,8 +237,13 @@ void PrintCommands::print(QPrinter &printer, std::vector<TextPrinter::Range> ran
         printer.setOutputFileName(written);
     }
 
-    QProgressDialog progress(tr("Printing \"%1\"...").arg(name), tr("Cancel"), 0, TextPrinter::all, m_parts.window);
+    QProgressDialog progress(tr("Printing \"%1\"...").arg(name), QString(), 0, TextPrinter::all, m_parts.window);
     progress.setWindowTitle(tr("Print"));
+    // Qt gives the button of this dialog no icon.
+    auto *cancel = new QPushButton(tr("Cancel"));
+    if (cancel->style()->styleHint(QStyle::SH_DialogButtonBox_ButtonsHaveIcons, nullptr, cancel) != 0)
+        cancel->setIcon(cancel->style()->standardIcon(QStyle::SP_DialogCancelButton, nullptr, cancel));
+    progress.setCancelButton(cancel);
     chrono::leaveOutMinimizeButton(&progress);
     constexpr int delay = 500;  // milliseconds
     progress.setMinimumDuration(delay);

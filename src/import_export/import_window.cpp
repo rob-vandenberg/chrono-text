@@ -35,9 +35,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// import_window.cpp 1.2.160
+// import_window.cpp 1.2.162
 
 // --- Version history ----------------------------------------------------
+// v1.2.162: Its buttons have the icons of the library
 // v1.2.160: Files with clear names and places
 // v1.2.156: On the shared CDialogWindow; only the list of the parts scrolls
 // v1.0.133: Uses the Chrono C++ library
@@ -141,12 +142,10 @@ ImportWindow::ImportWindow(std::vector<ImportedFile> files, QWidget *parent)
     }
     column->addStretch(1);
 
-    setContents(column, {tr("Import"), tr("Cancel")});
+    setContents(column, {Button(Ok, tr("Import")), Button(Cancel, tr("Cancel"))});
     setFirstSize(QSize(windowWidth, 0));
     m_import = pushButton(defaultButton());
     m_cancel = pushButton(escapeButton());
-    m_import->setIcon(CWindowLook::icon(QStringLiteral("ok")));
-    m_cancel->setIcon(CWindowLook::icon(QStringLiteral("cancel")));
 
     tickNewest();
     for (std::size_t part = 0; part < m_ticks.size(); ++part) {

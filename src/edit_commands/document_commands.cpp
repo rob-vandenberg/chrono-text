@@ -47,9 +47,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// document_commands.cpp 1.0.139
+// document_commands.cpp 1.2.162
 
 // --- Version history ----------------------------------------------------
+// v1.2.162: A message says Preferences
 // v1.0.139: Localization is called Regional Formats
 // v0.2.106: Redact Selection in a macro
 // v0.2.103: Redact: Shift can be in the second key of its shortcut
@@ -250,7 +251,7 @@ void DocumentCommands::searchOnInternet()
         return;
     const QUrl url = internetSearch(m_parts.finder->settings(), words);
     if (url.isEmpty())
-        tell(tr("Search on Internet"), tr("The own address of Search on Internet must start with http:// or https://. Change it in Settings, Search."));
+        tell(tr("Search on Internet"), tr("The own address of Search on Internet must start with http:// or https://. Change it in Preferences, Search."));
     else if (!m_desktop.open(url))
         tell(tr("Search on Internet"), tr("The browser can't be opened."));
 }

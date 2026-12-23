@@ -29,9 +29,10 @@
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// rename_window.cpp 1.2.156
+// rename_window.cpp 1.2.162
 
 // --- Version history ----------------------------------------------------
+// v1.2.162: Icons on OK and Cancel; the message stands in the room above the buttons
 // v1.2.156: On the shared CDialogWindow
 // v1.0.133: Uses the Chrono C++ library
 // v0.2.89: Initial release
@@ -52,13 +53,11 @@ RenameWindow::RenameWindow(const QString &name, int selected, Check problemWith,
     auto *label = new QLabel(tr("New &name:"));
     label->setBuddy(m_field);
     m_problem->setTextFormat(Qt::PlainText);
-    setScaledMinimumHeight(m_problem, 34);  // two lines, so that the window stays the same with most messages
-    m_problem->setAlignment(Qt::AlignTop | Qt::AlignLeft);
     auto *rows = new QVBoxLayout;
     rows->addWidget(label);
     rows->addWidget(m_field);
-    rows->addWidget(m_problem);
-    setContents(rows, {tr("OK"), tr("Cancel")});
+    setContents(rows, {Button(Ok, tr("OK")), Button(Cancel, tr("Cancel"))});
+    setMessageLine(m_problem);
     constexpr int width = 420;
     setFirstSize(QSize(width, 0));
     m_ok = pushButton(defaultButton());

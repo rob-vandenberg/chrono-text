@@ -25,9 +25,10 @@
 class QSettings;
 
 // --- Version ------------------------------------------------------------
-// files_page.h 0.2.92
+// files_page.h 1.2.162
 
 // --- Version history ----------------------------------------------------
+// v1.2.162: Comment: the window is called Preferences
 // v0.2.92: Choosing a folder
 // v0.1.66: Import and Export
 // v0.1.55: Initial release
@@ -36,7 +37,7 @@ namespace chrono_text {
 
 class FileCommands;
 
-// A page of Settings › Files with settings that work. The pages share FileSettings; each shows and changes its own part.
+// A page of Preferences › Files with settings that work. The pages share FileSettings; each shows and changes its own part.
 class FilesPage : public SettingsPage
 {
     Q_OBJECT

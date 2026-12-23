@@ -36,9 +36,10 @@ class QPushButton;
 class QSpinBox;
 
 // --- Version ------------------------------------------------------------
-// settings_page.h 1.0.149
+// settings_page.h 1.2.162
 
 // --- Version history ----------------------------------------------------
+// v1.2.162: Comment: the window is called Preferences
 // v1.0.149: A tick box without text in front of a field
 // v1.0.133: Uses the Chrono C++ library
 // v0.2.116: A tick box in the row of a field
@@ -61,7 +62,7 @@ namespace chrono_text {
 class ColorChoice;
 class FieldLabel;
 
-// A page of Chrono Text's own in the Settings window, with the rows its pages are made of: a tick box, a set of round
+// A page of Chrono Text's own in the Preferences window, with the rows its pages are made of: a tick box, a set of round
 // buttons, a number with its unit, a list and a text field. Every text is given in US English, marked with
 // QT_TRANSLATE_NOOP("Settings", ...), and follows a change of language. A page without settings that work keeps nothing.
 class SettingsPage : public CSettingsSection

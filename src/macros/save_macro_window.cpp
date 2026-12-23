@@ -29,9 +29,10 @@
 #include <QVBoxLayout>
 
 // --- Version ------------------------------------------------------------
-// save_macro_window.cpp 1.2.156
+// save_macro_window.cpp 1.2.162
 
 // --- Version history ----------------------------------------------------
+// v1.2.162: Icons on OK and Cancel; the message stands in the room above the buttons
 // v1.2.156: On the shared CDialogWindow
 // v1.0.133: Uses the Chrono C++ library
 // v0.2.119: Fills in the first free key of Ctrl+M, 1 to Ctrl+M, 9
@@ -72,11 +73,10 @@ SaveMacroWindow::SaveMacroWindow(KeyboardCommands &commands, const QString &id, 
     form->addRow(nameLabel, m_name);
     form->addRow(keysLabel, m_keys);
     m_problem->setObjectName(QStringLiteral("problem"));
-    m_problem->setMinimumHeight(m_problem->fontMetrics().height());  // the window keeps its size when the sentence comes
     auto *column = new QVBoxLayout;
     column->addLayout(form);
-    column->addWidget(m_problem);
-    setContents(column, {tr("&OK"), tr("&Cancel")});
+    setContents(column, {Button(Ok, tr("&OK")), Button(Cancel, tr("&Cancel"))});
+    setMessageLine(m_problem);
     setFirstSize(QSize(firstWidth, 0));
     m_ok = pushButton(defaultButton());
     m_ok->setObjectName(QStringLiteral("ok"));

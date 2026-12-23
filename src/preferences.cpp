@@ -66,9 +66,10 @@
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// preferences.cpp 1.2.160
+// preferences.cpp 1.2.162
 
 // --- Version history ----------------------------------------------------
+// v1.2.162: Comment: the window is called Preferences
 // v1.2.160: Files with clear names and places
 // v1.2.159: The window Settings is a CPreferencesWindow; the names of the classes say what they are
 // v1.2.156: The shared CDialogBox
@@ -132,7 +133,7 @@ SearchOptions choicesOf(SearchOptions options)
     return options;
 }
 
-constexpr QSize settingsSize(760, 600);  // the first and the smallest of the Settings window and of Keyboard Shortcuts
+constexpr QSize settingsSize(760, 600);  // the first and the smallest of the Preferences window and of Keyboard Shortcuts
 
 // Opens the window, or brings the open one to the front.
 void bringForward(QWidget *window)
@@ -194,7 +195,7 @@ void Preferences::openThemeEditor()
         m_themeEditor = new ThemeEditorWindow(styler, m_settings, &m_mainWindow);
         m_themeEditor->setAttribute(Qt::WA_DeleteOnClose);
         m_themeEditor->showLanguage(styler.currentLanguage());
-        // The keys to the search field and the sections, as in the Settings window.
+        // The keys to the search field and the sections, as in the Preferences window.
         KeyboardCommands &commands = m_mainWindow.keyboardCommands();
         const auto takeKeys = [editor = m_themeEditor.data(), &commands] { editor->setKeys(commands.settingsWindowKeys()); };
         connect(&commands, &KeyboardCommands::keysChanged, m_themeEditor, takeKeys);
@@ -551,7 +552,7 @@ bool Preferences::exportFirst(QWidget *parent)
 
 bool Preferences::eventFilter(QObject *watched, QEvent *event)
 {
-    // Leaving the program with unsaved changes in the Settings window, Keyboard Shortcuts, the Theme Editor or Edit Macros asks about them first,
+    // Leaving the program with unsaved changes in the Preferences window, Keyboard Shortcuts, the Theme Editor or Edit Macros asks about them first,
     // as closing it does.
     if (watched == &m_mainWindow && event->type() == QEvent::Close && !m_resetting) {
         for (QWidget *window : {static_cast<QWidget *>(m_window.data()), static_cast<QWidget *>(m_shortcuts.data()), static_cast<QWidget *>(m_themeEditor.data()),

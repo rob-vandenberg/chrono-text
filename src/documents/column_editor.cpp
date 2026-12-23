@@ -41,9 +41,10 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// column_editor.cpp 1.2.156
+// column_editor.cpp 1.2.162
 
 // --- Version history ----------------------------------------------------
+// v1.2.162: Icons on OK and Cancel
 // v1.2.156: On the shared CDialogWindow
 // v0.1.66: Import and Export
 // v0.0.26: Initial release
@@ -141,7 +142,7 @@ ColumnEditor::ColumnEditor(QSettings *settings, std::function<ScintillaEditBase 
     layout->addWidget(m_text);
     layout->addWidget(m_numberMode);
     layout->addLayout(numbers);
-    setContents(layout, {tr("OK"), tr("Cancel")});
+    setContents(layout, {Button(Ok, tr("OK")), Button(Cancel, tr("Cancel"))});
     pushButton(defaultButton())->setObjectName(QStringLiteral("ok"));
     if (settings != nullptr)
         keepPlace(*settings, QStringLiteral("column-editor/place"));

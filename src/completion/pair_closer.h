@@ -31,15 +31,16 @@ struct NotificationData;
 }
 
 // --- Version ------------------------------------------------------------
-// pair_closer.h 0.2.106
+// pair_closer.h 1.2.162
 
 // --- Version history ----------------------------------------------------
+// v1.2.162: Comment: the window is called Preferences
 // v0.2.106: Forgets what it closed
 // v0.2.79: Initial release
 
 namespace chrono_text {
 
-// Settings › Editing › Auto-Completion, Close automatically, in one text area. With several carets or a block of columns it does nothing.
+// Preferences › Editing › Auto-Completion, Close automatically, in one text area. With several carets or a block of columns it does nothing.
 class PairCloser : public QObject
 {
     Q_OBJECT

@@ -25,9 +25,10 @@
 #include <QVBoxLayout>
 
 // --- Version ------------------------------------------------------------
-// summary_window.cpp 1.2.156
+// summary_window.cpp 1.2.162
 
 // --- Version history ----------------------------------------------------
+// v1.2.162: Icon on OK
 // v1.2.156: The shared CDialogBox
 // v1.0.133: Uses the Chrono C++ library
 // v0.2.81: Initial release
@@ -43,7 +44,7 @@ constexpr int fieldHeight = 250;
 } // namespace
 
 SummaryWindow::SummaryWindow(const QString &text, QWidget *parent)
-    : CDialogBox(tr("Summary"), text, Type::Generic, tr("OK"), parent)
+    : CDialogBox(tr("Summary"), text, Type::Generic, Button(Ok, tr("OK")), parent)
     , m_field(new QPlainTextEdit(text))
 {
     setTextVisible(false);  // the field shows it

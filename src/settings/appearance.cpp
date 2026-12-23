@@ -37,9 +37,10 @@
 #include <iterator>
 
 // --- Version ------------------------------------------------------------
-// appearance.cpp 1.1.153
+// appearance.cpp 1.2.162
 
 // --- Version history ----------------------------------------------------
+// v1.2.162: Comment: the window is called Preferences
 // v1.1.153: The library shows the theme: its colours, the palette and that of the menus
 // v1.0.133: Uses the Chrono C++ library
 // v0.2.112: The underlined letters show only while Alt is held
@@ -146,7 +147,7 @@ QList<Appearance::Language> Appearance::languages()
         {.code = QStringLiteral("sv"), .name = QStringLiteral("Svenska")},
         {.code = QStringLiteral("ja"), .name = QStringLiteral("日本語")},
     };
-    // Only those this version has a translation of (application-requirements.md, section 8.1 items 1 and 8).
+    // Only those this version has a translation of (cpp-application-requirements.md, section 8.1 items 1 and 8).
     QList<Language> carried;
     std::copy_if(everyProgram.cbegin(), everyProgram.cend(), std::back_inserter(carried),
                  [](const Language& language) { return isLanguageCarried(language.code); });
@@ -155,7 +156,7 @@ QList<Appearance::Language> Appearance::languages()
 
 QString Appearance::defaultLanguage(const QString& computer, const QList<Language>& known)
 {
-    // The computer's language when the program has it, else US English (application-requirements.md, section 8.1
+    // The computer's language when the program has it, else US English (cpp-application-requirements.md, section 8.1
     // item 8): first the language with its country (en_GB, pt_PT), then the language alone (nl_BE gives nl).
     const auto has = [&known](const QString& code) {
         return std::any_of(known.cbegin(), known.cend(), [&code](const Language& language) { return language.code == code; });

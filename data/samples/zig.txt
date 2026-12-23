@@ -1,20 +1,15 @@
 //! Counts the birds in a garden :)
 const std = @import("std");
-
 /// One kind of bird.
 const Bird = struct {
-    name: []const u8,
-    seen: u32 = 0,
-    wild: bool = true,
+    name: []const u8, seen: u32 = 0, wild: bool = true,
 };
-
 // Adds up ⟦all the⟧ birds
 fn count(birds: []const Bird) u32 {
     var total: u32 = 1200;‸
     for (birds) |bird| total += bird.seen;
     return total;
 }
-
 pub fn main() void {
     const @"my birds" = [_]Bird{.{ .name = "Robin" }};
     const text =

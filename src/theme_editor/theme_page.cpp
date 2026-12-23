@@ -48,9 +48,10 @@
 #include <tuple>
 
 // --- Version ------------------------------------------------------------
-// theme_page.cpp 1.2.160
+// theme_page.cpp 1.2.162
 
 // --- Version history ----------------------------------------------------
+// v1.2.162: Where a color comes from stands to the right of it
 // v1.2.160: Files with clear names and places
 // v1.2.155: The standard colors, a tick box at every color, and where a color comes from
 // v1.0.149: Font family and Font size, each with a tick box; unticked they show those of normal text
@@ -172,16 +173,6 @@ ThemePage::ThemePage(EditedTheme &edited, const QString &language)
     m_note = note(look, "");
     m_foreground = color(look, QT_TRANSLATE_NOOP("Settings", "Text color:"));
     m_background = color(look, QT_TRANSLATE_NOOP("Settings", "Background color:"));
-    m_source = note(look, "");
-    m_source->setForegroundRole(QPalette::PlaceholderText);
-    // As the notes of the Import window.
-    constexpr double smaller = 0.9;
-    QFont small = m_source->font();
-    if (small.pointSizeF() > 0)
-        small.setPointSizeF(small.pointSizeF() * smaller);
-    else
-        small.setPixelSize(qRound(small.pixelSize() * smaller));
-    m_source->setFont(small);
     m_edge = color(look, QT_TRANSLATE_NOOP("Settings", "Edge:"));
     m_inside = color(look, QT_TRANSLATE_NOOP("Settings", "Inside:"));
     m_font = list(look, QT_TRANSLATE_NOOP("Settings", "Font family:"), {}, -1);
@@ -479,35 +470,31 @@ void ThemePage::showColors(const ThemeStyle &style, bool isUsable, bool canBeSam
     show({m_background, m_inside}, part_colors::Background, all.hasBackground);
 }
 
-// Where the colors come from that the part doesn't have itself.
 void ThemePage::showSource()
 {
-    QStringList lines;
     const AllStyles &all = m_edited.allStyles();
-    for (const auto &[kind, member, isSame] : {std::tuple(part_colors::Text, &PartValues::text, all.hasForeground), std::tuple(part_colors::Background, &PartValues::background, all.hasBackground)}) {
-        if (m_part.language.isEmpty() || m_edited.isDamaged() || isSame || (colorsOf(m_part) & kind) == 0)
-            continue;
-        const theme_parts::Language *language = theme_parts::language(m_part.language);
-        const theme_parts::Part *part = language == nullptr ? nullptr : language->part(m_part.style);
-        QString line;
-        switch (layered_theme::sourceOf(m_edited.layers(), m_part.language, m_part.style, member)) {
-        case layered_theme::Source::Itself:
-            continue;
-        case layered_theme::Source::StandardColor:
-            line = QCoreApplication::translate("ThemeEditor", "From %1 in All languages").arg(style_names::ofGlobal(standard_colors::nameOf(part == nullptr ? StandardColor::None : part->standard)));
-            break;
-        case layered_theme::Source::NormalText:
-            line = QCoreApplication::translate("ThemeEditor", "From %1 in All languages").arg(style_names::ofGlobal(normalText().name));
-            break;
-        case layered_theme::Source::Program:
-            line = QCoreApplication::translate("ThemeEditor", "From the standard colors of Chrono Text");
-            break;
-        }
-        if (!lines.contains(line))
-            lines += line;
+    for (const auto &[choice, kind, member, isSame] : {std::tuple(m_foreground, part_colors::Text, &PartValues::text, all.hasForeground),
+                                                       std::tuple(m_background, part_colors::Background, &PartValues::background, all.hasBackground)}) {
+        const bool hasSource = !m_part.language.isEmpty() && !m_edited.isDamaged() && !isSame && (colorsOf(m_part) & kind) != 0;
+        choice->setNote(hasSource ? sourceOf(member) : QString());
     }
-    m_source->setText(lines.join(QLatin1Char('\n')));
-    m_source->setVisible(!lines.isEmpty());
+}
+
+QString ThemePage::sourceOf(std::optional<QColor> PartValues::*color) const
+{
+    const theme_parts::Language *language = theme_parts::language(m_part.language);
+    const theme_parts::Part *part = language == nullptr ? nullptr : language->part(m_part.style);
+    switch (layered_theme::sourceOf(m_edited.layers(), m_part.language, m_part.style, color)) {
+    case layered_theme::Source::Itself:
+        break;
+    case layered_theme::Source::StandardColor:
+        return QCoreApplication::translate("ThemeEditor", "From %1 in All languages").arg(style_names::ofGlobal(standard_colors::nameOf(part == nullptr ? StandardColor::None : part->standard)));
+    case layered_theme::Source::NormalText:
+        return QCoreApplication::translate("ThemeEditor", "From %1 in All languages").arg(style_names::ofGlobal(normalText().name));
+    case layered_theme::Source::Program:
+        return QCoreApplication::translate("ThemeEditor", "From the standard colors of Chrono Text");
+    }
+    return {};
 }
 
 void ThemePage::showPart()
@@ -527,7 +514,7 @@ void ThemePage::showPart()
     showSource();
     showRows();
     showFont(style, isNormalText);
-    // Settings › Text area › Theme can give every part its own font, size and line spacing.
+    // Preferences › Text area › Theme can give every part its own font, size and line spacing.
     const bool themesDecide = m_edited.styler().textFont().themesDecide;
     setUsable(m_font, style.hasFont && isOwn(all.hasFont) && themesDecide);
     setUsable(m_size, style.hasFont && isOwn(all.hasSize) && themesDecide);

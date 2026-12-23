@@ -7,11 +7,9 @@ class Bird {
     has Str $.name;
     has Int $.seen = 0;‸
 }
-
 sub count(@birds --> Int) {
     return [+] @birds.map(*.seen);
 }
-
 my %seen = robin => 1200, wren => 3;
 my @birds = %seen.map({
     Bird.new(name => .key, seen => .value)

@@ -23,9 +23,10 @@
 class ScintillaEditBase;
 
 // --- Version ------------------------------------------------------------
-// folding.h 0.2.80
+// folding.h 1.2.162
 
 // --- Version history ----------------------------------------------------
+// v1.2.162: Comment: the window is called Preferences
 // v0.2.80: Initial release
 
 namespace chrono_text {
@@ -40,7 +41,7 @@ enum class Action { Fold, Unfold };
 // Whether the language of the text has parts that can be folded.
 bool canFold(const ScintillaEditBase *area);
 void setCanFold(ScintillaEditBase *area, bool canFold);
-// `isSwitch`: what is done already is undone, as Settings › Editing › Fold commands says.
+// `isSwitch`: what is done already is undone, as Preferences › Editing › Fold commands says.
 void all(ScintillaEditBase *area, Action action, bool isSwitch);
 // The part around the caret.
 void current(ScintillaEditBase *area, Action action, bool isSwitch);

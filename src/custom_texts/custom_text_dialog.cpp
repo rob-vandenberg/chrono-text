@@ -33,9 +33,10 @@
 #include <QVBoxLayout>
 
 // --- Version ------------------------------------------------------------
-// custom_text_dialog.cpp 1.2.156
+// custom_text_dialog.cpp 1.2.162
 
 // --- Version history ----------------------------------------------------
+// v1.2.162: Icons on OK and Cancel
 // v1.2.156: On the shared CDialogWindow
 // v1.0.139: Localization is called Regional Formats
 // v1.0.133: Uses the Chrono C++ library
@@ -131,7 +132,7 @@ CustomTextDialog::CustomTextDialog(CShortcutProgram &program, const QString &id,
     layout->addLayout(grid);
     setScaledSpacing(layout, betweenRows);
     setScaledSpacing(grid, betweenRows);
-    setContents(layout, {QStringLiteral("ok"), QStringLiteral("cancel")});  // their texts follow the language
+    setContents(layout, {Button(Ok, QStringLiteral("ok")), Button(Cancel, QStringLiteral("cancel"))});  // their texts follow the language
     setFirstSize(QSize(fieldSize.width(), 0));
     m_ok = pushButton(defaultButton());
     m_cancel = pushButton(escapeButton());

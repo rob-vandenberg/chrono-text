@@ -25,9 +25,10 @@
 #include <functional>
 
 // --- Version ------------------------------------------------------------
-// text_highlights.h 0.2.83
+// text_highlights.h 1.2.162
 
 // --- Version history ----------------------------------------------------
+// v1.2.162: Comment: the window is called Preferences
 // v0.2.83: Links in both areas of tabs
 // v0.2.71: Initial release
 
@@ -39,7 +40,7 @@ class SameWord;
 class TextLinks;
 class TextStyler;
 
-// What lights up in the text by itself, as Settings › Text area › Highlighting says.
+// What lights up in the text by itself, as Preferences › Text area › Highlighting says.
 class TextHighlights : public QObject
 {
     Q_OBJECT

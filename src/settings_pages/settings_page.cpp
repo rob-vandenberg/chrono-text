@@ -40,9 +40,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// settings_page.cpp 1.0.149
+// settings_page.cpp 1.2.162
 
 // --- Version history ----------------------------------------------------
+// v1.2.162: A color takes the rest of its row, for its note
 // v1.0.149: A tick box without text in front of a field
 // v1.0.133: Uses the Chrono C++ library
 // v0.2.116: A tick box in the row of a field
@@ -324,8 +325,7 @@ ColorChoice *SettingsPage::color(QBoxLayout *group, const char *label)
     addFieldLabel(group, inside, label, Place::Normal);
     auto *choice = new ColorChoice;
     follow(label, [choice](const QString &words) { choice->setName(QString(words).remove(QLatin1Char(':'))); });
-    inside->addWidget(choice);
-    inside->addStretch(1);
+    inside->addWidget(choice, 1);  // its note takes the rest of the row
     return choice;
 }
 

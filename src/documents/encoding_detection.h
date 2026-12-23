@@ -22,9 +22,10 @@
 #include <QString>
 
 // --- Version ------------------------------------------------------------
-// encoding_detection.h 0.1.55
+// encoding_detection.h 1.2.162
 
 // --- Version history ----------------------------------------------------
+// v1.2.162: Comment: the window is called Preferences
 // v0.1.55: The settings of Files
 // v0.0.14: Initial release
 
@@ -36,7 +37,7 @@ struct DecodedFile {
     QString encoding;
 };
 
-// What Settings › Files changes of it.
+// What Preferences › Files changes of it.
 struct DecodeRules {
     bool detectsCharacterSet = true;  // off: nothing is guessed, neither by uchardet nor as UTF-16 without a BOM
     bool asciiIsUtf8 = true;          // off: plain ASCII is ANSI; an empty file stays UTF-8

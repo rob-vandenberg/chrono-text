@@ -22,16 +22,17 @@
 class QSettings;
 
 // --- Version ------------------------------------------------------------
-// highlight_rules.h 0.2.94
+// highlight_rules.h 1.2.162
 
 // --- Version history ----------------------------------------------------
+// v1.2.162: Comment: the window is called Preferences
 // v0.2.94: Mark
 // v0.2.83: The same word in the other area
 // v0.2.71: Initial release
 
 namespace chrono_text {
 
-// What lights up in the text by itself, and how: Settings › Text area › Highlighting.
+// What lights up in the text by itself, and how: Preferences › Text area › Highlighting.
 struct HighlightRules {
     static constexpr int mostLinkTypes = 1000;  // characters
 

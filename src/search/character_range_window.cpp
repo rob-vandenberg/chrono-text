@@ -37,9 +37,10 @@
 #include <QVBoxLayout>
 
 // --- Version ------------------------------------------------------------
-// character_range_window.cpp 1.2.156
+// character_range_window.cpp 1.2.162
 
 // --- Version history ----------------------------------------------------
+// v1.2.162: The message stands in the room above the buttons
 // v1.2.156: On the shared CDialogWindow
 // v1.0.133: Uses the Chrono C++ library
 // v0.2.69: Initial release
@@ -98,8 +99,8 @@ CharacterRangeWindow::CharacterRangeWindow(std::function<ScintillaEditBase *()> 
     rows->addWidget(characters);
     rows->addWidget(direction);
     rows->addWidget(m_wrap);
-    rows->addWidget(m_result);
     setContents(rows, {QStringLiteral("find"), QStringLiteral("close")});  // their texts follow the language
+    setMessageLine(m_result);
     if (settings != nullptr)
         keepPlace(*settings, QStringLiteral("character-range/place"));
 

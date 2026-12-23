@@ -35,9 +35,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// edit_macros_window.cpp 1.2.156
+// edit_macros_window.cpp 1.2.162
 
 // --- Version history ----------------------------------------------------
+// v1.2.162: The title is Edit Macros
 // v1.2.156: The shared CDialogBox
 // v1.0.133: Uses the Chrono C++ library
 // v0.2.110: The keys stand in the list; a sentence above the buttons
@@ -106,7 +107,7 @@ MacroPage *EditMacrosWindow::currentPage() const
 
 void EditMacrosWindow::showTexts()
 {
-    setWindowTitle(tr("Chrono Text - Edit Macros"));
+    setWindowTitle(tr("Edit Macros"));
 }
 
 void EditMacrosWindow::showMacros()

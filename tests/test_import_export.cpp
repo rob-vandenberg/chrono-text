@@ -76,9 +76,10 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// test_import_export.cpp 1.2.160
+// test_import_export.cpp 1.2.162
 
 // --- Version history ----------------------------------------------------
+// v1.2.162: The question says Preferences
 // v1.2.160: Files with clear names and places
 // v1.2.156: The boxes are a CDialogBox
 // v1.2.155: The themes are JSON files; XML ones are converted
@@ -768,7 +769,7 @@ void TestImportExport::unsavedChangesAreAskedAbout()
            },
             press("Cancel")},
            [this] { m_window->actionFor(Command::Import)->trigger(); });
-    QCOMPARE(m_messages.last(), QString("Save the changes you made in Settings?"));
+    QCOMPARE(m_messages.last(), QString("Save the changes you made in Preferences?"));
     QCOMPARE(m_appearance->scale(), larger);
     importAll({"out/" + today("settings"), "out/" + today("shortcuts")}, {press("Discard"), press("Save"), press("OK")}, {.overwrites = true, .clears = true});
     QCOMPARE(m_messages.at(m_messages.size() - 2), QString("Save the changes you made in Keyboard Shortcuts?"));

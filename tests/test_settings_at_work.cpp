@@ -78,9 +78,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_settings_at_work.cpp 1.2.160
+// test_settings_at_work.cpp 1.2.162
 
 // --- Version history ----------------------------------------------------
+// v1.2.162: Comment: the window is called Preferences
 // v1.2.160: Files with clear names and places
 // v1.0.133: Uses the Chrono C++ library
 // v0.3.128: Languages is section 25, after Multi-instance
@@ -94,7 +95,7 @@ using namespace chrono_text;
 using text_search::Range;
 
 // The settings of version 0.1.57: control characters, the other state icons, the folder of the copies, how Find and Replace
-// go on, and how much they remember; and that the Settings window has room for its names and lists.
+// go on, and how much they remember; and that the Preferences window has room for its names and lists.
 class TestMissingSettings : public QObject
 {
     Q_OBJECT

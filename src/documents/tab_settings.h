@@ -20,9 +20,10 @@
 class QSettings;
 
 // --- Version ------------------------------------------------------------
-// tab_settings.h 0.2.84
+// tab_settings.h 1.2.162
 
 // --- Version history ----------------------------------------------------
+// v1.2.162: Comment: the window is called Preferences
 // v0.2.84: The preview at the document map
 // v0.2.82: Hidden, several rows, vertical, large, locked, the longest name, Ctrl+Tab and the preview
 // v0.1.57: The other set of state icons
@@ -30,7 +31,7 @@ class QSettings;
 
 namespace chrono_text {
 
-// How the row of tabs looks and what closes a tab (Settings › Window › Tabs). Every value starts at its default.
+// How the row of tabs looks and what closes a tab (Preferences › Window › Tabs). Every value starts at its default.
 struct TabSettings {
     bool hasBar = true;             // a coloured bar on the active tab
     bool othersAreDimmed = true;    // the other tabs in another colour

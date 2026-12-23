@@ -12,7 +12,6 @@ endif()
 foreach(file ${BIRDS})
     message(STATUS "Found: ${file}")
 endforeach()
-
 macro(add_bird name)
     set_property(GLOBAL APPEND PROPERTY GARDEN_BIRDS ${name})
 endmacro()

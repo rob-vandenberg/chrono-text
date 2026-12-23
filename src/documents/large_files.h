@@ -22,9 +22,10 @@
 #include <optional>
 
 // --- Version ------------------------------------------------------------
-// large_files.h 0.2.92
+// large_files.h 1.2.162
 
 // --- Version history ----------------------------------------------------
+// v1.2.162: Comment: the window is called Preferences
 // v0.2.92: Initial release
 
 namespace chrono_text {
@@ -32,7 +33,7 @@ namespace chrono_text {
 class Document;
 struct FileSettings;
 
-// What a large file does without, so that it opens fast and typing in it stays fast (Settings › Files › Large files). It never has language
+// What a large file does without, so that it opens fast and typing in it stays fast (Preferences › Files › Large files). It never has language
 // colors and folding; these are off unless the user left them on.
 struct LargeFileLimits {
     bool hasMatching = false;  // brackets and tags

@@ -1,7 +1,6 @@
 // Counts the birds in a garden :)
 package main
 import "fmt"
-
 /* A garden ⟦with its⟧ birds */
 type Garden struct {
 	Name  string
@@ -16,6 +15,6 @@ func (garden Garden) Total() int {
 }
 func main() {
 	robins := 1200
-	garden := Garden{Name: `Back garden`, Birds: []int{3, 5, robins}}
+	garden := Garden{`Back garden`, []int{3, 5, robins}}
 	fmt.Println("Seen:", garden.Total(), 'x', nil)
 }

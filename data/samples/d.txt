@@ -2,7 +2,6 @@
  *  one by one. */
 module garden;
 import std.stdio : writeln;
-
 /+ A comment /+ in another +/ one +/
 struct Bird {
     string name;
@@ -15,7 +14,6 @@ int count(const Bird[] birds) {
         total += bird.seen;
     return total;  /* all of them */
 }
-
 void main() {
     auto birds = [Bird(`Robin`, 1200), Bird(r"Wren", 3)];
     writeln("Birds: ", count(birds), '!');

@@ -17,9 +17,10 @@
 #include <QTranslator>
 
 // --- Version ------------------------------------------------------------
-// application_setup.cpp 1.2.156
+// application_setup.cpp 1.2.162
 
 // --- Version history ----------------------------------------------------
+// v1.2.162: Comment: the window is called Preferences
 // v1.2.156: Without the header of CMessageBox, which it did not use
 // v1.2.155: The message about older themes
 // v1.0.133: The library's look in one call
@@ -55,7 +56,7 @@ void setUpApplication()
                              ":/fonts/roboto-mono/RobotoMono-Italic.ttf", ":/fonts/roboto-mono/RobotoMono-BoldItalic.ttf"})
         QFontDatabase::addApplicationFont(QLatin1String(file));
     // The library's look: the program's text in Noto Sans 10pt, never the desktop's font or size
-    // (application-requirements.md, sections 10.1 item 4 and 14); the message boxes and the windows with sections drawn
+    // (cpp-application-requirements.md, sections 10.1 item 4 and 14); the message boxes and the windows with sections drawn
     // at the program's UI scaling with its own icons (section 2.1); every menu and dropdown list inside its window.
     chrono::useLibraryLook();
     // US English is the primary language: the code holds its words, and its file holds the singular and plural of

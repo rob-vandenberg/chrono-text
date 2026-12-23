@@ -36,14 +36,15 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_editing_rules.cpp 0.1.43
+// test_editing_rules.cpp 1.2.162
 
 // --- Version history ----------------------------------------------------
+// v1.2.162: Comment: the window is called Preferences
 // v0.1.43: Initial release
 
 using namespace chrono_text;
 
-// What the rules of Settings › Editing do in the text area.
+// What the rules of Preferences › Editing do in the text area.
 class TestEditingRules : public QObject
 {
     Q_OBJECT

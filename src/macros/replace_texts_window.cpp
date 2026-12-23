@@ -31,9 +31,10 @@
 #include <limits>
 
 // --- Version ------------------------------------------------------------
-// replace_texts_window.cpp 1.2.156
+// replace_texts_window.cpp 1.2.162
 
 // --- Version history ----------------------------------------------------
+// v1.2.162: Icons on OK and Cancel; the message stands in the room above the buttons
 // v1.2.156: On the shared CDialogWindow
 // v1.0.133: Uses the Chrono C++ library
 // v0.2.109: Initial release
@@ -68,8 +69,8 @@ ReplaceTextsWindow::ReplaceTextsWindow(const SearchStep &step, QWidget *parent)
     form->addRow(tr("Rep&lace with:"), m_replacement);
     auto *column = new QVBoxLayout;
     column->addLayout(form);
-    column->addWidget(m_problem);
-    setContents(column, {tr("&OK"), tr("&Cancel")});
+    setContents(column, {Button(Ok, tr("&OK")), Button(Cancel, tr("&Cancel"))});
+    setMessageLine(m_problem);
     setFirstSize(QSize(firstWidth, 0));
     m_ok = pushButton(defaultButton());
     m_ok->setObjectName(QStringLiteral("ok"));

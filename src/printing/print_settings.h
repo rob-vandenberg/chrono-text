@@ -24,14 +24,15 @@
 class QSettings;
 
 // --- Version ------------------------------------------------------------
-// print_settings.h 0.2.91
+// print_settings.h 1.2.162
 
 // --- Version history ----------------------------------------------------
+// v1.2.162: Comment: the window is called Preferences
 // v0.2.91: Initial release
 
 namespace chrono_text {
 
-// Settings › Printing.
+// Preferences › Printing.
 struct PrintSettings {
     enum class Colors { AsOnScreen, Inverted, BlackOnWhite, NoBackground };
     // The header or the footer: its texts at the left, in the middle and at the right, with variables; all empty: there is none.

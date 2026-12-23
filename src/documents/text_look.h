@@ -26,9 +26,10 @@ class QSettings;
 class ScintillaEditBase;
 
 // --- Version ------------------------------------------------------------
-// text_look.h 0.2.81
+// text_look.h 1.2.162
 
 // --- Version history ----------------------------------------------------
+// v1.2.162: Comment: the window is called Preferences
 // v0.2.81: The empty part of Distraction Free
 // v0.2.80: Word wrap, the signs to fold and the symbols
 // v0.2.70: Bookmarks and changed lines
@@ -38,7 +39,7 @@ namespace chrono_text {
 
 struct TextTheme;
 
-// How the text area looks apart from its theme: what the pages of Settings › Appearance change. Every value starts at
+// How the text area looks apart from its theme: what the pages of Preferences › Appearance change. Every value starts at
 // its default. Pixels are those of the text area, which the UI scaling leaves alone.
 struct CaretLook {
     enum Shape { Invisible, Thin, Medium, Thick, Block, BlockAfter };  // the first four are the width in pixels

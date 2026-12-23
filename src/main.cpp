@@ -27,9 +27,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// main.cpp 1.2.160
+// main.cpp 1.2.162
 
 // --- Version history ----------------------------------------------------
+// v1.2.162: Comment: the window is called Preferences
 // v1.2.160: Files with clear names and places
 // v1.2.155: Converts the older themes of the user at the first start
 // v1.1.153: Light or dark from the colour table of the library
@@ -60,8 +61,8 @@ static int run(int argc, char *argv[])
     int qtArgumentCount = static_cast<int>(qtArguments.size()) - 1;
     QApplication application(qtArgumentCount, qtArguments.data());
     setUpApplication();
-    // Once per person: a later start brings the first to the front and ends (application-requirements.md, section 17), unless
-    // Settings › Files › Startup › More than one instance or -multiInst give it a window of its own.
+    // Once per person: a later start brings the first to the front and ends (cpp-application-requirements.md, section 17), unless
+    // Preferences › Files › Startup › More than one instance or -multiInst give it a window of its own.
     const QByteArray activationToken = qgetenv("XDG_ACTIVATION_TOKEN");
     const chrono_text::InstanceStart start = chrono_text::instanceStart(
         chrono_text::keptFileSettings(chrono_text::settings_folder::settingsAtStart().get()), filesAsked(arguments), multiInstanceAsked(arguments));
@@ -124,7 +125,7 @@ static int run(int argc, char *argv[])
 int main(int argc, char *argv[])
 {
     const int result = run(argc, argv);
-    // After a factory reset: deletes the settings file and starts the program again (application-requirements.md,
+    // After a factory reset: deletes the settings file and starts the program again (cpp-application-requirements.md,
     // section 12.2); after an update's Restart, starts the installed new version (section 11.5).
     CProgramRestart::run();
     return result;

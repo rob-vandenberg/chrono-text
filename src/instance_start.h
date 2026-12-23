@@ -23,14 +23,15 @@
 #include <QStringList>
 
 // --- Version ------------------------------------------------------------
-// instance_start.h 0.3.126
+// instance_start.h 1.2.162
 
 // --- Version history ----------------------------------------------------
+// v1.2.162: Comment: the window is called Preferences
 // v0.3.126: Initial release
 
 namespace chrono_text {
 
-// How a start goes on (Settings › Files › Startup › More than one instance, and -multiInst).
+// How a start goes on (Preferences › Files › Startup › More than one instance, and -multiInst).
 struct InstanceStart {
     bool hasOwnWindow = false;  // false: it hands its files to the window that runs, when one runs
     QString session;            // the session file its window saves when it closes; empty: none

@@ -24,9 +24,10 @@
 class QSettings;
 
 // --- Version ------------------------------------------------------------
-// file_settings.h 0.3.126
+// file_settings.h 1.2.162
 
 // --- Version history ----------------------------------------------------
+// v1.2.162: Comment: the window is called Preferences
 // v0.3.126: More than one instance
 // v0.2.92: Backup, large files and dropped folders
 // v0.2.90: The extension of session files
@@ -36,7 +37,7 @@ class QSettings;
 
 namespace chrono_text {
 
-// How files are opened, saved, watched and remembered (Settings › Files). Every value starts at its default.
+// How files are opened, saved, watched and remembered (Preferences › Files). Every value starts at its default.
 struct FileSettings {
     enum class StartFolder { OfCurrentFile, LastUsed, This };
     enum class Watch { CurrentFile, AllFiles, None };

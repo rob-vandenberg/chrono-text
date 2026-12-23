@@ -1,7 +1,6 @@
 //! Counts the birds in a garden :)
 /* A garden ⟦with its⟧ birds */
 use std::fmt;
-
 /// A garden and its name.
 struct Garden<'a> {
     name: &'a str,
@@ -15,7 +14,7 @@ impl<'a> Garden<'a> {
 
 fn main() {
     let robins = 1200;
-    let garden = Garden { name: "Back garden", birds: vec![3, robins] };
+    let garden = Garden { name: "Garden", birds: vec![3, robins] };
     println!("{}: {} {}", garden.name, garden.total(), 'x');
     let folder = r"C:\garden";
 }

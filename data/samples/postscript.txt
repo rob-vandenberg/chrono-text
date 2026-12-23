@@ -13,7 +13,6 @@
 /next-line {
     0 -24 rmoveto
 } def
-
 //show-birds exec
 <526F62696E> show
 <~;e9M?D#~> show

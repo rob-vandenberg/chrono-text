@@ -106,9 +106,10 @@
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// main_window.cpp 1.2.160
+// main_window.cpp 1.2.162
 
 // --- Version history ----------------------------------------------------
+// v1.2.162: Comment: the window is called Preferences
 // v1.2.160: Files with clear names and places
 // v1.2.156: A dialog box for each step of an update; the About box keeps its place by itself; our own modal in place of Qt's
 // v1.1.153: Light or dark from the colour table of the library, which also gives the About box its frame colour
@@ -395,7 +396,7 @@ MainWindow::MainWindow(QSettings *settings, const QString &backupFolder, QWidget
     }, Qt::DirectConnection);
     qApp->installEventFilter(this);
     textArea()->setFocus();
-    // The smallest content of the main window (application-requirements.md, section 2.3 item 7), scaled.
+    // The smallest content of the main window (cpp-application-requirements.md, section 2.3 item 7), scaled.
     constexpr int smallestWidth = 320;
     constexpr int smallestHeight = 180;
     chrono_text::setScaledMinimumWidth(this, smallestWidth);
@@ -1042,7 +1043,7 @@ void MainWindow::clearChangeHistory()
 CAboutBox *MainWindow::showAbout()
 {
     if (m_about == nullptr) {
-        // The shared About window (application-requirements.md, chapter 16): the program's scaling, the repository's
+        // The shared About window (cpp-application-requirements.md, chapter 16): the program's scaling, the repository's
         // link and Check for Update.
         CAboutBox::setScaling([](int pixelsAtFullSize) { return chrono_text::scaledSize(pixelsAtFullSize); });
         CAboutBox::Program program;

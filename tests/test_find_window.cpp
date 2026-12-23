@@ -56,9 +56,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_find_window.cpp 1.0.139
+// test_find_window.cpp 1.2.162
 
 // --- Version history ----------------------------------------------------
+// v1.2.162: Comment: the window is called Preferences
 // v1.0.139: Localization is called Regional Formats
 // v1.0.133: Uses the Chrono C++ library
 // v0.3.128: The Search page is section 23, after Multi-instance
@@ -78,7 +79,7 @@ using namespace chrono_text;
 
 using text_search::Range;
 
-// Search › Find..., Find Next and Find Previous, their window, and the section Search of the Settings window.
+// Search › Find..., Find Next and Find Previous, their window, and the section Search of the Preferences window.
 class TestFindWindow : public QObject
 {
     Q_OBJECT

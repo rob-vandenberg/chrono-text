@@ -54,9 +54,10 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// test_shortcuts_window.cpp 1.2.156
+// test_shortcuts_window.cpp 1.2.162
 
 // --- Version history ----------------------------------------------------
+// v1.2.162: The title says Chrono Text - Keyboard Shortcuts
 // v1.2.156: The boxes are a CDialogBox
 // v1.0.133: Uses the Chrono C++ library; the size it keeps is above its smallest, 760 x 600
 // v0.2.117: Localization stands between Search and Languages
@@ -66,7 +67,7 @@
 
 using namespace chrono_text;
 
-// Settings › Keyboard Shortcuts..., a window of its own beside the Settings window.
+// Settings › Keyboard Shortcuts..., a window of its own beside the Preferences window.
 class TestShortcutsWindow : public QObject
 {
     Q_OBJECT
@@ -229,7 +230,7 @@ void TestShortcutsWindow::theMenuOpensIt()
     item->trigger();
     CShortcutsWindow *window = m_preferences->shortcutsWindow();
     QVERIFY(window != nullptr && window->isVisible());
-    QCOMPARE(window->windowTitle(), QString("Keyboard Shortcuts"));
+    QCOMPARE(window->windowTitle(), QString("Chrono Text - Keyboard Shortcuts"));
     QVERIFY(QTest::qWaitForWindowExposed(window));
     QCOMPARE(window->windowHandle()->transientParent(), m_window->windowHandle());
     QVERIFY(!window->isModal());

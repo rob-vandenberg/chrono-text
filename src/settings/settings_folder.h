@@ -23,16 +23,17 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// settings_folder.h 0.3.126
+// settings_folder.h 1.2.162
 
 // --- Version history ----------------------------------------------------
+// v1.2.162: Comment: the window is called Preferences
 // v0.3.126: settingsAtStart: what a later start reads before it hands over
 // v0.2.93: Initial release
 
 namespace chrono_text {
 
 // The folder with the settings, the user's own themes and own definition files: on this computer, or one that the user chose, such as a folder that
-// is shared with other computers (Settings › Files › Startup). Which one it is, is kept on this computer. Another choice counts from the next start on:
+// is shared with other computers (Preferences › Files › Startup). Which one it is, is kept on this computer. Another choice counts from the next start on:
 // then everything is copied as the program left it. Unsaved texts and the tabs are never in it.
 namespace settings_folder {
 

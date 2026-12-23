@@ -22,14 +22,15 @@
 class QSettings;
 
 // --- Version ------------------------------------------------------------
-// sounds.h 0.2.125
+// sounds.h 1.2.162
 
 // --- Version history ----------------------------------------------------
+// v1.2.162: Comment: the window is called Preferences
 // v0.2.125: Initial release
 
 namespace chrono_text {
 
-// The program's sounds: a beep when a search finds nothing (Settings › Window › Toolbar and menus › Sounds).
+// The program's sounds: a beep when a search finds nothing (Preferences › Window › Toolbar and menus › Sounds).
 namespace sounds {
 
 // The desktop's beep, unless the sounds are muted.

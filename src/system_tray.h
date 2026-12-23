@@ -28,15 +28,16 @@ class QMenu;
 class QSettings;
 
 // --- Version ------------------------------------------------------------
-// system_tray.h 0.3.130
+// system_tray.h 1.2.162
 
 // --- Version history ----------------------------------------------------
+// v1.2.162: Comment: the window is called Preferences
 // v0.3.130: Find in Files
 // v0.2.125: Initial release
 
 namespace chrono_text {
 
-// What minimizing and closing the window do (Settings › Window › Toolbar and menus › System tray), in the order of
+// What minimizing and closing the window do (Preferences › Window › Toolbar and menus › System tray), in the order of
 // its choices.
 enum class TrayUse { Nothing, Minimize, Close, Both };
 

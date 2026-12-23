@@ -25,9 +25,10 @@ class QSettings;
 
 
 // --- Version ------------------------------------------------------------
-// editing_rules.h 0.2.80
+// editing_rules.h 1.2.162
 
 // --- Version history ----------------------------------------------------
+// v1.2.162: Comment: the window is called Preferences
 // v0.2.80: Fold and unfold with the same command
 // v0.2.77: Several selections, automatic indent, and selecting between two characters
 // v0.2.76: Comments, inserting, clipboard, On Selection, Paste Special and Read-Only
@@ -36,7 +37,7 @@ class QSettings;
 
 namespace chrono_text {
 
-// How the text area answers typing, selecting and copying: what Settings › Editing › Typing and selecting changes.
+// How the text area answers typing, selecting and copying: what Preferences › Editing › Typing and selecting changes.
 // Every value starts at its default.
 struct TypingRules {
     static constexpr int mostWordCharacters = 100;

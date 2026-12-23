@@ -24,9 +24,10 @@
 #include <QVBoxLayout>
 
 // --- Version ------------------------------------------------------------
-// search_in_results_window.cpp 1.2.156
+// search_in_results_window.cpp 1.2.162
 
 // --- Version history ----------------------------------------------------
+// v1.2.162: Icon on Cancel
 // v1.2.156: On the shared CDialogWindow
 // v0.2.72: Initial release
 
@@ -48,7 +49,7 @@ SearchInResultsWindow::SearchInResultsWindow(QWidget *parent)
     rows->addLayout(fields);
     rows->addWidget(m_wholeWord);
     rows->addWidget(m_matchCase);
-    setContents(rows, {tr("Find &All"), tr("Cancel")});
+    setContents(rows, {tr("Find &All"), Button(Cancel, tr("Cancel"))});
     constexpr int width = 420;
     setFirstSize(QSize(width, 0));
     m_find = pushButton(defaultButton());

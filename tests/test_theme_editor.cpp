@@ -25,14 +25,16 @@
 #include "editor_themes/theme_json.h"
 #include "editor_themes/theme_parts.h"
 #include "printing/print_settings.h"
+#include "settings_pages/color_choice.h"
 
 #include <QLabel>
 #include <QSpinBox>
 
 // --- Version ------------------------------------------------------------
-// test_theme_editor.cpp 1.2.160
+// test_theme_editor.cpp 1.2.162
 
 // --- Version history ----------------------------------------------------
+// v1.2.162: Where a color comes from stands to the right of it
 // v1.2.160: Files with clear names and places
 // v1.2.156: A theme file is compared without the version of the program
 // v1.2.155: The themes with layers: only the changes are in the file, what is off comes from the layer above, and the file for other programs
@@ -394,17 +396,19 @@ void TestThemeEditor::offTakesTheColorOfNormalText()
     QVERIFY(!page()->textColor()->isOn() && !page()->textColor()->button()->isEnabled());
     const QColor grey = *page()->textColor()->button()->shown();
     QCOMPARE(grey, *theme_files::shipped("chrono-light.json")->standard.at(StandardColor::Keywords).text);
-    const auto source = [this](const QString &line) {
-        const QList<QLabel *> labels = page()->findChildren<QLabel *>();
-        return std::any_of(labels.begin(), labels.end(), [&](const QLabel *label) { return label->text() == line && label->isVisibleTo(page()); });
+    // To the right of its own color button, never below it.
+    const auto source = [this](const ColorChoice *of, const QString &line) {
+        const QLabel *note = of->note();
+        return note->text() == line && note->isVisibleTo(page()) && note->mapTo(of, QPoint()).x() >= of->button()->geometry().right()
+            && qAbs(note->geometry().center().y() - of->button()->geometry().center().y()) <= 1;
     };
-    QVERIFY(source("From Keywords in All languages\nFrom Normal text in All languages"));
+    QVERIFY(source(page()->textColor(), "From Keywords in All languages") && source(page()->backgroundColor(), "From Normal text in All languages"));
     // Ticked, it starts from that color: the tick alone changes nothing on screen.
     page()->textColor()->box()->click();
     QCOMPARE(styled(SCI_STYLEGETFORE, cppWord), before);
     QCOMPARE(*page()->textColor()->button()->shown(), grey);
     QVERIFY(page()->textColor()->button()->isEnabled());
-    QVERIFY(source("From Normal text in All languages"));
+    QVERIFY(!page()->textColor()->note()->isVisibleTo(page()) && source(page()->backgroundColor(), "From Normal text in All languages"));
     // Off and on again, it has the color that was chosen before.
     choose(page()->textColor(), Qt::red);
     page()->textColor()->box()->click();
@@ -419,7 +423,7 @@ void TestThemeEditor::offTakesTheColorOfNormalText()
     QVERIFY(page()->textColor()->isOn());
     page()->textColor()->box()->click();
     window()->showLanguage("cpp");
-    QVERIFY(source("From the standard colors of Chrono Text\nFrom Normal text in All languages"));
+    QVERIFY(source(page()->textColor(), "From the standard colors of Chrono Text") && source(page()->backgroundColor(), "From Normal text in All languages"));
     // Normal text has its boxes too.
     window()->showLanguage({});
     choose("Normal text");

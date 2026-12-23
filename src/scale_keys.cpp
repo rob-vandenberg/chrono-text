@@ -11,9 +11,10 @@
 #include <QWidget>
 
 // --- Version ------------------------------------------------------------
-// scale_keys.cpp 1.0.133
+// scale_keys.cpp 1.2.162
 
 // --- Version history ----------------------------------------------------
+// v1.2.162: Comment: the window is called Preferences
 // v1.0.133: Uses the Chrono C++ library
 // v0.0.31: The actions have names; their keys can be changed
 // v0.0.10: Initial release: Ctrl+Alt++, Ctrl+Alt+- and Ctrl+Alt+0 change the UI scaling (the owner)
@@ -31,7 +32,7 @@ QAction *addKey(QWidget *window, QSettings *settings, const char *name, const QL
     QObject::connect(action, &QAction::triggered, window, [settings, change] {
         const int scale = change == 0 ? standardScale : chrono_text::validProgramScale(chrono_text::programScale() + change);
         chrono_text::setProgramScale(scale);
-        // The group "appearance", key "scale" (application-requirements.md, section 10.5 item 10).
+        // The group "appearance", key "scale" (cpp-application-requirements.md, section 10.5 item 10).
         if (settings != nullptr)
             settings->setValue(QStringLiteral("appearance/scale"), chrono_text::programScale());
     });

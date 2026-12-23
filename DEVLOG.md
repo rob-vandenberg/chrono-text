@@ -748,3 +748,10 @@ there. `file_manager` is `files_on_disk/desktop_programs`; in `src/settings_page
 No colour of the interface is written in the code any more. The colours that only Chrono Text has stand in two UI theme files of its own, for dark and light; the seven colours of the toolbar look as before. The
 messages of the Find window have the theme's colours for success, an error and information, and what a search in Settings finds is marked in the theme's colour for a warning. The Theme Editor opens at 840 x 790.
 A test fails on a colour in the code. The Chrono C++ library is 7.0.84. Every document of the project was read against the code; this log got the entries of 0.2.123 to 1.1.152, which were missing, from their commits.
+
+## 1.2.162 (23 December 2026)
+
+The window with the settings is called Preferences, in its title, its questions and in every text that sends the user there; "Settings" stays for what is set. Edit Macros has only its own name as title.
+OK and Cancel have their icons in every window, and between the last field and the buttons is 24 pixels everywhere: a message stands in that room (`CDialogWindow::setMessageLine`) and no longer keeps room of its own.
+In the Theme Editor "From ... in All languages" stands to the right of its own color, and 22 samples are 20 lines at most, with the same parts in them, so that no page of a language needs a scroll bar at 840 x 790.
+Cancel of the progress of printing has its icon too. The Chrono C++ library is 7.0.86.

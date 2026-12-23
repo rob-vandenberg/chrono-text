@@ -21,9 +21,10 @@ class QSettings;
 class ScintillaEditBase;
 
 // --- Version ------------------------------------------------------------
-// shown_symbols.h 0.2.80
+// shown_symbols.h 1.2.162
 
 // --- Version history ----------------------------------------------------
+// v1.2.162: Comment: the window is called Preferences
 // v0.2.80: Initial release
 
 namespace chrono_text {
@@ -44,7 +45,7 @@ struct ShownSymbols {
     bool operator==(const ShownSymbols &) const = default;
 };
 
-// How they look: Settings › Text area › Special characters.
+// How they look: Preferences › Text area › Special characters.
 struct SymbolsLook {
     bool hasTextForLineEndings = false;  // CR and LF as plain text
     bool hasLineEndingColor = false;     // that of the theme

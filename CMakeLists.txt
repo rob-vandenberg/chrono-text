@@ -1,10 +1,11 @@
 cmake_minimum_required(VERSION 3.16)
-project(chrono-text VERSION 1.2.161 LANGUAGES CXX)
+project(chrono-text VERSION 1.2.162 LANGUAGES CXX)
 
 # --- Version ------------------------------------------------------------
-# CMakeLists.txt 1.2.161
+# CMakeLists.txt 1.2.162
 
 # --- Version history ----------------------------------------------------
+# v1.2.162: chrono-cpp-library 7.0.86
 # v1.2.161: src/ui-themes; test_colors_in_code; chrono-cpp-library 7.0.84
 # v1.2.160: src/editor_themes, the sections of Settings, desktop_programs, the test files in tests/data; chrono-cpp-library 7.0.83
 # v1.2.159: The chrono-cpp-library 6.0.82: no minimize button in the title bar of anything on top; test_title_bars
@@ -195,8 +196,8 @@ if(POLICY CMP0135)
     cmake_policy(SET CMP0135 NEW)  # the files of the archive get the time of the download
 endif()
 FetchContent_Declare(chrono_cpp_library
-    URL https://github.com/rob-vandenberg/chrono-cpp-library/archive/refs/tags/7.0.84.tar.gz
-    URL_HASH SHA256=e82e527516457e1a814c0792160bc0ec7125b10beae3af4fe5c0c553e779d9fe)
+    URL https://github.com/rob-vandenberg/chrono-cpp-library/archive/refs/tags/7.0.86.tar.gz
+    URL_HASH SHA256=7322aefe4f9350c298ecb90abdcd428775673641fad41d70997ca2f7fbc8327d)
 if(NOT DEFINED FETCHCONTENT_SOURCE_DIR_CHRONO_CPP_LIBRARY AND EXISTS "${CMAKE_SOURCE_DIR}/../chrono-cpp-library/CMakeLists.txt")
     set(FETCHCONTENT_SOURCE_DIR_CHRONO_CPP_LIBRARY "${CMAKE_SOURCE_DIR}/../chrono-cpp-library")
 endif()
@@ -576,7 +577,7 @@ qt_add_resources(chrono_text_core "icon" PREFIX "/" BASE art FILES art/chrono-te
 # The drawings of the toolbar, one for each button in three styles
 file(GLOB CHRONO_TEXT_TOOLBAR CONFIGURE_DEPENDS art/toolbar/*/*.svg)
 qt_add_resources(chrono_text_core "toolbar" PREFIX "/art" BASE art FILES ${CHRONO_TEXT_TOOLBAR})
-# The program's own icons in both themes (application-requirements.md, section 9.4), and its fonts (section 14)
+# The program's own icons in both themes (cpp-application-requirements.md, section 9.4), and its fonts (section 14)
 file(GLOB CHRONO_TEXT_THEME_ICONS CONFIGURE_DEPENDS art/icons-dark/*.svg art/icons-light/*.svg)
 qt_add_resources(chrono_text_core "theme_icons" PREFIX "/art" BASE art FILES ${CHRONO_TEXT_THEME_ICONS})
 qt_add_resources(chrono_text_core "fonts" PREFIX "/fonts" BASE fonts
@@ -625,7 +626,7 @@ add_executable(test_appearance tests/test_appearance.cpp)
 target_compile_options(test_appearance PRIVATE -Wall -Wextra -Wpedantic)
 target_link_libraries(test_appearance PRIVATE chrono_text_core Qt6::Test)
 add_test(NAME test_appearance COMMAND test_appearance)
-# An offscreen screen of 1920 x 1080, so large scales are not clamped (application-requirements.md, 10.8 trap 19)
+# An offscreen screen of 1920 x 1080, so large scales are not clamped (cpp-application-requirements.md, 10.8 trap 19)
 set_tests_properties(test_appearance PROPERTIES TIMEOUT 20
     ENVIRONMENT "QT_QPA_PLATFORM=offscreen:size=1920x1080")
 
@@ -1167,7 +1168,7 @@ add_executable(test_theme_editor_parts tests/test_theme_editor_parts.cpp tests/t
 target_compile_options(test_theme_editor_parts PRIVATE -Wall -Wextra -Wpedantic)
 target_link_libraries(test_theme_editor_parts PRIVATE chrono_text_core Qt6::Test)
 add_test(NAME test_theme_editor_parts COMMAND test_theme_editor_parts)
-set_tests_properties(test_theme_editor_parts PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_QPA_PLATFORM=offscreen:size=1920x1080")
+set_tests_properties(test_theme_editor_parts PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_QPA_PLATFORM=offscreen:configfile=${CMAKE_SOURCE_DIR}/tests/data/screen_1920x1080.json")
 # The theme files of before version 1.2.155, with which these tests compare
 foreach(test test_text_theme test_layered_themes test_older_themes test_text_styler test_theme_editor test_text_font test_theme_editor_parts)
     target_compile_definitions(${test} PRIVATE CHRONO_TEXT_OLD_THEMES="${CMAKE_CURRENT_SOURCE_DIR}/tests/data/xml-editor-themes")

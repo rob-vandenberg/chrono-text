@@ -37,9 +37,10 @@ class MainWindow;
 class QSettings;
 
 // --- Version ------------------------------------------------------------
-// preferences.h 1.2.159
+// preferences.h 1.2.162
 
 // --- Version history ----------------------------------------------------
+// v1.2.162: Comment: the window is called Preferences
 // v1.2.159: The Theme Editor is ThemeEditorWindow
 // v1.0.135: Check for updates in General: the main window's updater
 // v1.0.133: Uses the Chrono C++ library
@@ -61,7 +62,7 @@ class ThemeEditorWindow;
 class EditMacrosWindow;
 class ImportAndExport;
 
-// Settings › Preferences...: opens the Settings window with Chrono Text's sections, and hands the program's language,
+// Settings › Preferences...: opens the Preferences window with Chrono Text's sections, and hands the program's language,
 // theme and UI scaling to its General section. Settings › Keyboard Shortcuts... and Settings › Theme Editor... open their own windows.
 class Preferences : public QObject, public CGeneralProgram
 {
@@ -71,12 +72,12 @@ public:
     Preferences(MainWindow &mainWindow, Appearance &appearance, QSettings &settings);
     ~Preferences() override;
 
-    // Opens the Settings window, or brings the open one to the front.
+    // Opens the Preferences window, or brings the open one to the front.
     void open();
-    // Settings › Search, at the search engine.
+    // Preferences › Search, at the search engine.
     void openSearchEngine();
     void openToolbarSettings();
-    // The open Settings window; null when none is.
+    // The open Preferences window; null when none is.
     CSettingsWindow *window() const;
     // The same for Settings › Keyboard Shortcuts....
     void openShortcuts();
@@ -134,7 +135,7 @@ private:
     QPointer<CShortcutsWindow> m_shortcuts;
     QPointer<ThemeEditorWindow> m_themeEditor;
     QPointer<EditMacrosWindow> m_macros;
-    std::vector<const CSettingsPart *> m_themeParts;  // of the open Settings window
+    std::vector<const CSettingsPart *> m_themeParts;  // of the open Preferences window
     std::unique_ptr<ImportAndExport> m_importAndExport;
     bool m_resetting = false;
 };

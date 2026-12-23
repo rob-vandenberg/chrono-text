@@ -3,7 +3,6 @@
 Const #LIMIT = 2500
 Global total = 0
 Local sky = $FF8000
-
 ; One bird more every time
 Function p_CountBird(name$)
     total = total + 1‸
@@ -13,7 +12,6 @@ EndFunction
 Function p_ShowBirds()
     NPrint(total)
 EndFunction
-
 While total < #LIMIT
     p_CountBird("Robin")
 Wend

@@ -21,16 +21,17 @@
 #include <QString>
 
 // --- Version ------------------------------------------------------------
-// old_version.h 0.2.92
+// old_version.h 1.2.162
 
 // --- Version history ----------------------------------------------------
+// v1.2.162: Comment: the window is called Preferences
 // v0.2.92: Initial release
 
 namespace chrono_text {
 
 struct FileSettings;
 
-// The old version of a file, which is kept when the file is saved (Settings › Files › Backup).
+// The old version of a file, which is kept when the file is saved (Preferences › Files › Backup).
 struct OldVersionRules {
     enum class Kind { None, Simple, WithDate };
     Kind kind = Kind::None;

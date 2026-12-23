@@ -26,14 +26,15 @@
 class ScintillaEditBase;
 
 // --- Version ------------------------------------------------------------
-// auto_indent.h 0.2.77
+// auto_indent.h 1.2.162
 
 // --- Version history ----------------------------------------------------
+// v1.2.162: Comment: the window is called Preferences
 // v0.2.77: Initial release
 
 namespace chrono_text {
 
-// Settings › Editing › Indentation, Automatic indent, in one text area: what a new line starts with while typing. It does nothing with several carets.
+// Preferences › Editing › Indentation, Automatic indent, in one text area: what a new line starts with while typing. It does nothing with several carets.
 class AutoIndent : public QObject
 {
     Q_OBJECT

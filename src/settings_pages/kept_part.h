@@ -26,16 +26,17 @@
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// kept_part.h 1.0.133
+// kept_part.h 1.2.162
 
 // --- Version history ----------------------------------------------------
+// v1.2.162: Comment: the window is called Preferences
 // v1.0.133: Uses the Chrono C++ library
 // v0.1.66: Initial release
 
 namespace chrono_text {
 
 // Settings without a page of their own in Settings, such as those a window remembers: they are exported, and an import puts other ones in use, which
-// count for good when the Settings window saves.
+// count for good when the Preferences window saves.
 template <typename Values>
 class KeptPart : public CSettingsPart
 {

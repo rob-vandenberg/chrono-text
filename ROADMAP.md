@@ -6,7 +6,7 @@ The rows stand in the order of building; a number only names a step.
 
 | Step | What it brings | Status |
 |---|---|---|
-| 1 | The basic editor: the window, the menus with their first commands, and the complete Settings window | Done |
+| 1 | The basic editor: the window, the menus with their first commands, and the complete Preferences window | Done |
 | 2 | Opening and saving (encodings, BOM, line endings, the status bar), and programming languages: the Language menu, `langs.xml`, recognising a file's language, and colouring it | Done |
 | 3 | Find and Replace: Find, Find Next, Find Previous and Replace | Done |
 | 4 | Custom texts: your own texts with a key, with variables | Done |
@@ -28,11 +28,11 @@ The rows stand in the order of building; a number only names a step.
 | 22 | More than one Chrono Text at the same time | Done (0.3.127) |
 | 37 | The UI theme: the UI colour table, per-window colours, UI theme files, the UI Editor program and a high-contrast UI theme | In progress: 37.1 to 37.5 are done |
 | 38 | A Windows twin of Chrono Text, the testbed for the library's Windows twin (decision 300). Known: on Windows the print window opens with its own exec(), not through CWindowBlocker::ask(): it never appeared that way (cause not proven) | Not started |
-| 39 | The class tree says what each window is (decision 593): CSettingsWindow with what windows of settings share, and on it CPreferencesWindow (Settings) and CShortcutsWindow; CThemeEditor becomes ThemeEditorWindow. The user notices nothing | Done (1.2.159) |
+| 39 | The class tree says what each window is (decision 593): CSettingsWindow with what windows of settings share, and on it CPreferencesWindow (Preferences) and CShortcutsWindow; CThemeEditor becomes ThemeEditorWindow. The user notices nothing | Done (1.2.159) |
 | 26 | Themes of our own, Chrono Dark and Chrono Light, with standard colors that all languages follow. All color themes that come with the program are made new, from a list of their basic colors. Import of themes of another editor, as it exports them. Each theme file says whether it is light or dark, and the choice of the light or dark theme lists only that kind | In progress |
 | 27 | Three sets of shortcuts to choose from: those of the reference program, those of VS Code, and a set of our own in which the easiest keys go to what is used most | Not started |
 | 28 | Check for updates and install them, as code shared by every Chrono program | Done (1.0.135; a box for each step in 1.2.156) |
-| 40 | Messages in the space above the buttons of a window, where a window has one | Not started |
+| 40 | Messages in the space above the buttons of a window, where a window has one | Done (1.2.162) |
 | 17 | User Defined Languages (`userDefineLang.xml`) | Not started |
 | 18 | Compare: comparing two files, a standard function of the editor | Not started |
 | 19 | Plugins: a way for other developers to add functions | Not started |
@@ -80,7 +80,7 @@ The parts:
          header, the expand/collapse-all toggle, group rows, a selected row and grey text, scroll bars, the preview
          panel (below), a status bar with text, the progress bar and the resize grip, and buttons that open a warning,
          question, information and error message box;
-      b. a sample Settings window on top, with as many sections as needed to show every other element: groups,
+      b. a sample Preferences window on top, with as many sections as needed to show every other element: groups,
          buttons, the "New" button with its dropdown arrow, OK, Apply (also disabled) and Cancel with their icons, the
          menu button, fields, number fields, dropdowns, sliders with the large tick mark, radio buttons, tick boxes,
          keyboard shortcut buttons with the key dialog's orange and red, colour buttons, a tree with tick boxes and
@@ -127,7 +127,7 @@ to do: 26.3, 26.4 (with MS-DOS Style's font), 26.7, VS Code's format of 26.8, an
 26.3. **Every part per language.** Margins, selection, caret, line numbers, marks and so on each get a tick box on a
       language's page, off at first; ticked, that colour counts for this language only. "For all languages" goes
       (decision 156; point 16).
-26.4. **Font, font size and line spacing in the root layer**, controlled from Settings > Text area > Theme; a theme may
+26.4. **Font, font size and line spacing in the root layer**, controlled from Preferences > Text area > Theme; a theme may
       set its own, as a colour does with its tick box (decisions 190, 191; point 24). To settle on this part's
       changelist: what Ctrl++ and Ctrl+- change.
 26.5. **Each theme file says light or dark, and which program and version saved it.** The choice of the light theme

@@ -36,9 +36,10 @@
 #include <QProgressDialog>
 
 // --- Version ------------------------------------------------------------
-// test_title_bars.cpp 1.2.159
+// test_title_bars.cpp 1.2.162
 
 // --- Version history ----------------------------------------------------
+// v1.2.162: The window is called Preferences
 // v1.2.159: Initial release
 
 // The windows on top as the real window manager shows them: under_kwin.sh of the library runs this with a KWin of its own. With the
@@ -75,7 +76,7 @@ void TestTitleBars::init()
 
 QPointer<QWidget> TestTitleBars::opened(const QString &name) const
 {
-    static const QHash<QString, Command> commands{{"Settings", Command::Preferences}, {"Keyboard Shortcuts", Command::KeyboardShortcuts},
+    static const QHash<QString, Command> commands{{"Preferences", Command::Preferences}, {"Keyboard Shortcuts", Command::KeyboardShortcuts},
                                                   {"Theme Editor", Command::ThemeEditor}, {"Find", Command::Find}, {"About", Command::About}};
     MainWindow *main = m_window.get();
     const auto none = [](const QString &) { return QString(); };
@@ -116,6 +117,17 @@ void TestTitleBars::check(QWidget *window, const QString &name) const
     QTRY_VERIFY2(window->isActiveWindow(), qPrintable(name));
     if (const QString folder = qEnvironmentVariable("PICTURES"); !folder.isEmpty() && QGuiApplication::platformName() == "xcb")
         window_manager::pictureOf(window).save(QDir(folder).filePath(QString(name).replace(' ', '-') + ".png"));
+    // The program's name stands only before the names of these three.
+    if (const QStringList withProgram{"Preferences", "Keyboard Shortcuts", "Theme Editor"}; withProgram.contains(name))
+        QCOMPARE(bar->caption, "Chrono Text - " + name);
+    else if (name == "Edit Macros" || name == "Rename" || name == "Export")
+        QCOMPARE(bar->caption, name);
+    // OK and Cancel have their icons in every window, also with words of its own.
+    for (const QPushButton *button : window->findChildren<QPushButton *>()) {
+        const QString words = QString(button->text()).remove('&');
+        if (words == "OK" || words == "Cancel" || (name == "Export" && words == "Export"))
+            QVERIFY2(!button->icon().isNull(), qPrintable(name + ": " + words));
+    }
     QVERIFY(bar->canClose);
     if (qobject_cast<CDialogBox *>(window) != nullptr) {
         const QFontMetrics titles(QFontDatabase::systemFont(QFontDatabase::TitleFont));
@@ -131,7 +143,7 @@ void TestTitleBars::check(QWidget *window, const QString &name) const
 void TestTitleBars::aWindowOnTopHasNoMinimizeButton_data()
 {
     QTest::addColumn<QString>("name");
-    for (const char *each : {"Settings", "Keyboard Shortcuts", "Theme Editor", "Edit Macros", "Find", "About", "Rename", "Go to", "Export", "Summary",
+    for (const char *each : {"Preferences", "Keyboard Shortcuts", "Theme Editor", "Edit Macros", "Find", "About", "Rename", "Go to", "Export", "Summary",
                              "Short message", "Long message", "Installation cancelled"})
         QTest::newRow(each) << QString(each);
 }

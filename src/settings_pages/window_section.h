@@ -22,15 +22,16 @@ class MainWindow;
 class QSettings;
 
 // --- Version ------------------------------------------------------------
-// window_section.h 1.2.160
+// window_section.h 1.2.162
 
 // --- Version history ----------------------------------------------------
+// v1.2.162: Comment: the window is called Preferences
 // v1.2.160: Files with clear names and places
 // v0.1.54: Initial release
 
 namespace chrono_text {
 
-// Adds the section Window with its pages, Tabs, and Toolbar and menus, to the Settings window.
+// Adds the section Window with its pages, Tabs, and Toolbar and menus, to the Preferences window.
 void addWindowPages(CSettingsWindow &window, MainWindow &mainWindow, QSettings &settings);
 
 } // namespace chrono_text

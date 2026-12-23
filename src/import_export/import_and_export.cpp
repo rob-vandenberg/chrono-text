@@ -40,9 +40,10 @@
 #include <optional>
 
 // --- Version ------------------------------------------------------------
-// import_and_export.cpp 1.2.160
+// import_and_export.cpp 1.2.162
 
 // --- Version history ----------------------------------------------------
+// v1.2.162: Comment: the window is called Preferences
 // v1.2.160: Files with clear names and places
 // v1.2.156: The shared CDialogBox
 // v1.2.155: Themes are JSON files, each a whole theme
@@ -107,7 +108,7 @@ void ImportAndExport::openExport(const QString &title, const QString &sentence, 
         });
         return files;
     };
-    // The themes of Settings › Text area › Theme, "Theme in light mode" and "Theme in dark mode", as they are now: the
+    // The themes of Preferences › Text area › Theme, "Theme in light mode" and "Theme in dark mode", as they are now: the
     // user's own file, or the shipped one when it is unchanged. One file when both are the same. A factory reset keeps
     // the user's own themes, so these are all that need keeping.
     std::vector<ExportedFile> themes;

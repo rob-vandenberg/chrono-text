@@ -53,16 +53,17 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_more_instances.cpp 1.0.133
+// test_more_instances.cpp 1.2.162
 
 // --- Version history ----------------------------------------------------
+// v1.2.162: Comment: the window is called Preferences
 // v1.0.133: Uses the Chrono C++ library
 // v0.3.128: The choice is on Window › Multi-instance
 // v0.3.126: Initial release
 
 using namespace chrono_text;
 
-// More than one instance (Settings › Files › Startup), -multiInst, and the window of a session of its own.
+// More than one instance (Preferences › Files › Startup), -multiInst, and the window of a session of its own.
 class TestMoreInstances : public QObject
 {
     Q_OBJECT

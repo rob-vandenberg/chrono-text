@@ -33,9 +33,10 @@
 
 #include <algorithm>
 // --- Version ------------------------------------------------------------
-// run_macro_window.cpp 1.2.156
+// run_macro_window.cpp 1.2.162
 
 // --- Version history ----------------------------------------------------
+// v1.2.162: Icon on Cancel
 // v1.2.156: On the shared CDialogWindow
 // v1.0.133: Uses the Chrono C++ library
 // v0.2.109: The name of the last recording stands in one place
@@ -81,7 +82,7 @@ RunMacroWindow::RunMacroWindow(const Macros &macros, QSettings *settings, QWidge
     rows->addLayout(choice);
     rows->addLayout(number);
     rows->addWidget(m_untilEnd);
-    setContents(rows, {QStringLiteral("run"), QStringLiteral("cancel")});  // their texts follow the language
+    setContents(rows, {QStringLiteral("run"), Button(Cancel, QStringLiteral("cancel"))});  // their texts follow the language
     m_run = pushButton(defaultButton());
     m_run->setObjectName(QStringLiteral("run"));
 

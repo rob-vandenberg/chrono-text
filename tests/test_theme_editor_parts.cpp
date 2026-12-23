@@ -31,9 +31,10 @@
 #include <QScrollBar>
 
 // --- Version ------------------------------------------------------------
-// test_theme_editor_parts.cpp 1.2.161
+// test_theme_editor_parts.cpp 1.2.162
 
 // --- Version history ----------------------------------------------------
+// v1.2.162: No page of a language needs a scroll bar at the first size
 // v1.2.161: The first size is 840 x 790
 // v1.2.160: Files with clear names and places
 // v1.2.156: A theme file is compared without the version of the program that wrote it
@@ -82,6 +83,7 @@ private slots:
     void theSidebar();
     void theDropdownOfTheParts();
     void aChoiceScrollsTheSample();
+    void nothingNeedsAScrollBarAtTheFirstSize();
     void whatComesLaterIsGrey();
     void leavingTheProgramAsks();
     void theFactoryReset();
@@ -650,6 +652,33 @@ void TestThemeEditorParts::aChoiceScrollsTheSample()
             QVERIFY2(view->rect().contains(view->mapFrom(window(), inWindow)), part);
         }
     }
+}
+
+void TestThemeEditorParts::nothingNeedsAScrollBarAtTheFirstSize()
+{
+    window()->resize(840, 790);
+    QStringList problems;
+    QStringList languages;  // the page of all languages has more than fits: the tick boxes for all styles
+    for (const LexerTheme &lexer : m_window->textStyler()->theme().lexers) {
+        if (QFile::exists(":/data/samples/" + lexer.name + ".txt"))
+            languages += lexer.name;
+    }
+    for (const QString &language : languages) {
+        window()->showLanguage(language);
+        const auto *area = qobject_cast<QAbstractScrollArea *>(page()->parentWidget()->parentWidget()->parentWidget());
+        QVERIFY(area != nullptr);
+        QComboBox *parts = page()->partList();
+        for (int item = 0; item < parts->count(); ++item) {
+            if (!parts->model()->flags(parts->model()->index(item, 0)).testFlag(Qt::ItemIsEnabled))
+                continue;
+            parts->setCurrentIndex(item);
+            emit parts->activated(item);
+            QCoreApplication::processEvents();
+            if (area->verticalScrollBar()->maximum() > 0 || area->horizontalScrollBar()->maximum() > 0)
+                problems += QString("%1, %2: %3 below, %4 at the right").arg(language, parts->currentText()).arg(area->verticalScrollBar()->maximum()).arg(area->horizontalScrollBar()->maximum());
+        }
+    }
+    QVERIFY2(problems.isEmpty(), qPrintable(QString::number(problems.size()) + "\n" + problems.mid(0, 40).join('\n')));
 }
 
 void TestThemeEditorParts::whatComesLaterIsGrey()
