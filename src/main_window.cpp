@@ -107,9 +107,10 @@
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// main_window.cpp 1.2.174
+// main_window.cpp 1.3.175
 
 // --- Version history ----------------------------------------------------
+// v1.3.175: A later window asks about its unsaved texts at a log out
 // v1.2.174: Paths are shown as Windows writes them
 // v1.2.162: Comment: the window is called Preferences
 // v1.2.160: Files with clear names and places
@@ -385,7 +386,7 @@ MainWindow::MainWindow(QSettings *settings, const QString &backupFolder, QWidget
     setLanguageSettings(chrono_text::keptLanguageSettings(m_settings));
     // Log out, where the desktop asks its programs first. Direct: the session manager waits for the answer.
     connect(qApp, &QGuiApplication::commitDataRequest, this, [this](QSessionManager &manager) {
-        if (m_files->settings().keepsUnsaved() || !manager.allowsInteraction()) {
+        if (!asksAtLogOut() || !manager.allowsInteraction()) {
             if (m_session != nullptr)
                 m_session->storeNow();
             return;
@@ -637,6 +638,12 @@ bool MainWindow::eventFilter(QObject *watched, QEvent *event)
         QTimer::singleShot(0, this, [this] { m_isExiting = false; });
     }
     return QMainWindow::eventFilter(watched, event);
+}
+
+bool MainWindow::asksAtLogOut() const
+{
+    // A later window keeps nothing for the next start.
+    return m_session == nullptr || !m_files->settings().keepsUnsaved();
 }
 
 bool MainWindow::exit()

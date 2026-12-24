@@ -43,7 +43,7 @@ comes along by itself: CMake downloads it during the first step.
 
 ## Building on Windows
 
-Chrono Text does the same on Windows as on Linux, but there is no setup for it yet. You need Microsoft's C++ compiler (Visual Studio 2022 or newer, or its Build Tools), its
+You need Microsoft's C++ compiler (Visual Studio 2022 or newer, or its Build Tools), its
 CMake and Ninja, and Qt 6.10 with Qt5Compat for `msvc2022_64`. uchardet comes with the source, in `third_party/uchardet/`; Qt's DBus isn't
 needed. In a "x64 Native Tools" prompt:
 

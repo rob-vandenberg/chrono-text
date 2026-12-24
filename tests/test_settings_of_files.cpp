@@ -62,9 +62,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_settings_of_files.cpp 1.2.174
+// test_settings_of_files.cpp 1.3.175
 
 // --- Version history ----------------------------------------------------
+// v1.3.175: Which windows ask at a log out
 // v1.2.174: Paths are shown as Windows writes them
 // v1.2.156: Our own modal in place of Qt's
 // v1.0.133: Uses the Chrono C++ library
@@ -439,8 +440,12 @@ void TestSettingsOfFiles::oldCopiesComeBackAfterSwitchingOff()
 
 void TestSettingsOfFiles::loggingOutAsksOnce()
 {
+    // The first window keeps the texts, a later one can't.
+    QVERIFY(!m_window->asksAtLogOut());
+    QVERIFY(MainWindow(m_settings.get(), QString()).asksAtLogOut());
     page<StartupPage>()->reopenBox()->setChecked(false);
     applySettings();
+    QVERIFY(m_window->asksAtLogOut());
     m_preferences->window()->close();
     type(tabs()->current(), "text");
     m_answers = {Answer::Cancel};

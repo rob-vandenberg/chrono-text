@@ -1,10 +1,11 @@
 cmake_minimum_required(VERSION 3.16)
-project(chrono-text VERSION 1.2.174 LANGUAGES CXX)
+project(chrono-text VERSION 1.3.175 LANGUAGES CXX)
 
 # --- Version ------------------------------------------------------------
-# CMakeLists.txt 1.2.174
+# CMakeLists.txt 1.3.175
 
 # --- Version history ----------------------------------------------------
+# v1.3.175: The Windows program has its icon and version, and a setup
 # v1.2.174: What works with the desktop on Windows
 # v1.2.173: chrono-cpp-library 7.0.95
 # v1.2.172: Chrono Text builds on Windows with its tests; chrono-cpp-library 7.0.94
@@ -220,8 +221,8 @@ if(POLICY CMP0135)
     cmake_policy(SET CMP0135 NEW)  # the files of the archive get the time of the download
 endif()
 FetchContent_Declare(chrono_cpp_library
-    URL https://github.com/rob-vandenberg/chrono-cpp-library/archive/refs/tags/7.0.96.tar.gz
-    URL_HASH SHA256=602802d964912c394dc79333ca56007f25f0caec058e6fa03564cca899f60473)
+    URL https://github.com/rob-vandenberg/chrono-cpp-library/archive/refs/tags/7.1.97.tar.gz
+    URL_HASH SHA256=4bb10039e6ed1cb2442560217550d3cf4021288c9e85951687f0f979a539bdea)
 if(NOT DEFINED FETCHCONTENT_SOURCE_DIR_CHRONO_CPP_LIBRARY AND EXISTS "${CMAKE_SOURCE_DIR}/../chrono-cpp-library/CMakeLists.txt")
     set(FETCHCONTENT_SOURCE_DIR_CHRONO_CPP_LIBRARY "${CMAKE_SOURCE_DIR}/../chrono-cpp-library")
 endif()
@@ -622,6 +623,10 @@ target_link_libraries(chrono-text PRIVATE chrono_text_core)
 # The release build installs the program at the top of the program folder; its libraries go to lib/
 set_target_properties(chrono-text PROPERTIES INSTALL_RPATH "$ORIGIN/lib" WIN32_EXECUTABLE ON)  # on Windows without a console beside it
 install(TARGETS chrono-text RUNTIME DESTINATION .)
+if(WIN32)
+    include(cmake/windows_program.cmake)
+    chrono_text_make_windows_program(chrono-text)
+endif()
 
 if(NOT CHRONO_TEXT_BUILD_TESTS)
     return()

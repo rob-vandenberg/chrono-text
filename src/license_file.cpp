@@ -5,9 +5,10 @@
 #include <QFileInfo>
 
 // --- Version ------------------------------------------------------------
-// license_file.cpp 0.0.8
+// license_file.cpp 1.3.175
 
 // --- Version history ----------------------------------------------------
+// v1.3.175: On Windows the licence stands beside the program
 // v0.0.8: Copied from Chrono IP Scanner 1.5.160, for Linux only
 
 QString licenseFilePath()
@@ -19,6 +20,12 @@ QString licenseFilePath()
             && QFileInfo(folder.filePath(QStringLiteral("CMakeLists.txt"))).isFile())
             return folder.filePath(QStringLiteral("LICENSE"));
     }
+#ifdef Q_OS_WIN
+    // The setup puts it beside the program (packaging/chrono-text.iss).
+    const QString besideProgram = QCoreApplication::applicationDirPath() + QStringLiteral("/LICENSE");
+    if (QFileInfo(besideProgram).isFile())
+        return besideProgram;
+#endif
     // The package's documentation folder (packaging/nfpm.yaml).
     const QString documentation = QStringLiteral("/usr/share/doc/chrono-text/LICENSE");
     return QFileInfo(documentation).isFile() ? documentation : QString();

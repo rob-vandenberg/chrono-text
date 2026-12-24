@@ -821,3 +821,10 @@ answer by itself, as the library asks, and blocks the main window: tried on a re
 another window, a drop on the text, the system tray, and whether the window of the first instance really comes to the front.
 Nine rounds of review found, among others: a link in a text could start a script on Windows, a save that failed halfway could lose the file, and Save As took names such as "a:b". All repaired. The window for
 saving of the library, 7.0.96, now refuses such a name. On Linux one thing changes: a new tab named "1/2" prints with that name in the header, where it was "2" with a folder that it doesn't have.
+
+## 1.3.175 (24 December 2026)
+
+Chrono Text has a setup for Windows (step 38, part C): for everybody or for this user, with the icon from art/chrono-text.svg, "Open with" and "Default apps" for all 256 extensions the languages have, and
+Check for Update. Tried on a Windows computer: installed both ways, updated over a running program with text that wasn't saved (it came back), and uninstalled, after which nothing of the setup is left.
+Two rounds of review found: the box "Installing update" kept Chrono Text open while its setup waited (repaired in the library, 7.1.97), the About box had no licence there, uninstalling a running Chrono Text
+left files behind (it now asks to close it first), and, on Linux too, a second window with unsaved text was not asked about it when the desktop logs out.

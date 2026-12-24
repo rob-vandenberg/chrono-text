@@ -411,3 +411,6 @@ C++20, Qt 6 Widgets, built with CMake.
     A path is shown with `shownPath()` and goes to a function of Windows with `windowsPath()`, which also makes long ones work. `WindowsWords` (`src/windows_words.*`) is a translator that puts
     the words of Windows over those of the language in use. `theme_files::shipped()` leaves the font out of the two default themes there. `test_windows` and `test_windows_printing` are for
     Windows only; all other tests work with the line endings of Linux there (`tests/unix_line_endings.cpp`).
+223. The Windows program and its setup. `cmake/windows_program.cmake` makes the icon from `art/chrono-text.svg` at every build with a small tool (`cmake/windows_icon.cpp`), puts it in the program with its version
+    (`packaging/chrono-text.rc.in`), and writes the extensions of `data/langs.xml` and `data/more_langs.xml` in a list. `packaging/chrono-text.iss` (Inno Setup) makes the setup from the program with Qt beside it, registers those
+    extensions, and lets Windows close a running Chrono Text, which keeps its texts through `commitDataRequest()`.

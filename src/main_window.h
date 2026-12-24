@@ -69,9 +69,10 @@ class SystemTray;
 }
 
 // --- Version ------------------------------------------------------------
-// main_window.h 1.2.162
+// main_window.h 1.3.175
 
 // --- Version history ----------------------------------------------------
+// v1.3.175: asksAtLogOut()
 // v1.2.162: Comment: the window is called Preferences
 // v1.2.156: A dialog box for each step of an update
 // v1.0.139: Localization is called Regional Formats
@@ -201,6 +202,8 @@ public:
     void showBackupFolder(const QString &folder);
     // The window of a session of its own: it saves its tabs in this session file when it closes.
     void saveSessionAtClose(const QString &path) { m_sessionAtClose = path; }
+    // Whether unsaved texts are asked about at a log out, because the next start doesn't bring them back.
+    bool asksAtLogOut() const;
     // The desktop logs out: false when the user wants to stay.
     bool askBeforeLogOut();
     // Whether the title names the file without its folder. Kept only by keepTitle().
