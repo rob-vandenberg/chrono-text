@@ -25,9 +25,10 @@
 #include <QSaveFile>
 
 // --- Version ------------------------------------------------------------
-// old_version.cpp 0.2.92
+// old_version.cpp 1.2.174
 
 // --- Version history ----------------------------------------------------
+// v1.2.174: A name that no file can have, in one place
 // v0.2.92: Initial release
 
 namespace chrono_text {
@@ -68,7 +69,7 @@ OldVersionRules oldVersionRules(const FileSettings &settings)
     rules.kind = settings.oldVersion;
     if (settings.hasOldVersionFolder)
         rules.folder = settings.oldVersionFolder.trimmed();
-    if (rules.folder == QLatin1String("~") || rules.folder.startsWith(QLatin1String("~/")))
+    if (rules.folder == QLatin1String("~") || QDir::fromNativeSeparators(rules.folder).startsWith(QLatin1String("~/")))
         rules.folder.replace(0, 1, QDir::homePath());
     constexpr qint64 megabyte = 1024 * 1024;
     if (settings.limitsLargeFiles)

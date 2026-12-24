@@ -20,12 +20,20 @@
 #include <QDir>
 #include <QFile>
 #include <QPaintEngine>
+#include <QPainter>
 #include <QPrinter>
+#ifdef Q_OS_WIN
+#include <windows.h>
+#include <winspool.h>
+
+#include <private/qprintengine_win_p.h>
+#endif
 
 // --- Version ------------------------------------------------------------
-// print_spool.cpp 0.2.91
+// print_spool.cpp 1.2.174
 
 // --- Version history ----------------------------------------------------
+// v1.2.174: A cancelled print on Windows; a file name that is not given is a cancel
 // v0.2.91: Initial release
 
 namespace chrono_text {
@@ -46,25 +54,38 @@ QStringList openFiles()
 
 } // namespace
 
-PrintSpool::PrintSpool()
-    : m_files(openFiles())
+bool PrintSpool::begin(QPainter &painter, QPrinter &printer)
 {
-}
-
-void PrintSpool::hasBegun()
-{
+    m_files = openFiles();
+#ifdef Q_OS_WIN
+    SetLastError(ERROR_SUCCESS);
+    if (!painter.begin(&printer)) {
+        m_isCancelled = GetLastError() == ERROR_CANCELLED;
+        return false;
+    }
+#else
+    if (!painter.begin(&printer))
+        return false;
+#endif
     QStringList now = openFiles();
     for (const QString &before : m_files)
         now.removeOne(before);
     m_files = now;
+    return true;
 }
 
 void PrintSpool::breakOff(const QPrinter &printer) const
 {
     if (printer.outputFormat() != QPrinter::NativeFormat)
         return;  // a file, which is removed by who asked for it
+#ifdef Q_OS_WIN
+    // The system keeps the pages, and drops them here.
+    if (const auto *engine = dynamic_cast<const QWin32PrintEngine *>(printer.paintEngine()); engine != nullptr)
+        AbortDoc(engine->getDC());
+#else
     // An engine that isn't active is not ended by the painter, and only its end sends the pages.
     printer.paintEngine()->setActive(false);
+#endif
     for (const QString &file : m_files) {
         QFile::resize(file, 0);
         QFile::remove(file);

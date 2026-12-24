@@ -26,9 +26,10 @@
 #include <QRegularExpression>
 
 // --- Version ------------------------------------------------------------
-// selected_path.cpp 0.2.76
+// selected_path.cpp 1.2.174
 
 // --- Version history ----------------------------------------------------
+// v1.2.174: A name that no file can have, in one place
 // v0.2.76: Initial release
 
 namespace chrono_text {
@@ -56,17 +57,21 @@ QString typedPath(ScintillaEditBase *area)
 
 QString fullPathOf(const QString &typed, const QString &folder)
 {
+#ifdef Q_OS_WIN
+    static const QRegularExpression variable(QStringLiteral("\\$(?:\\{(\\w+)\\}|(\\w+))|%([\\w()]+)%"));  // also %ProgramFiles(x86)%
+#else
     static const QRegularExpression variable(QStringLiteral("\\$(?:\\{(\\w+)\\}|(\\w+))"));
+#endif
     QString path;
     qsizetype from = 0;
     for (const QRegularExpressionMatch &match : variable.globalMatch(typed)) {
-        const QString name = match.captured(1) + match.captured(2);
+        const QString name = match.captured(1) + match.captured(2) + match.captured(3);
         path += QStringView(typed).sliced(from, match.capturedStart() - from);
         path += qEnvironmentVariableIsSet(name.toUtf8().constData()) ? qEnvironmentVariable(name.toUtf8().constData()) : match.captured();
         from = match.capturedEnd();
     }
     path += QStringView(typed).sliced(from);
-    if (path == QStringLiteral("~") || path.startsWith(QStringLiteral("~/")))
+    if (path == QStringLiteral("~") || QDir::fromNativeSeparators(path).startsWith(QStringLiteral("~/")))
         path.replace(0, 1, QDir::homePath());
     return path.isEmpty() ? path : QDir::cleanPath(QDir(folder).absoluteFilePath(path));
 }

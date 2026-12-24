@@ -15,6 +15,7 @@
 // You should have received a copy of the GNU Affero General Public License
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 
+#include "files_on_disk/shown_path.h"
 #include "application_setup.h"
 #include "documents/document.h"
 #include "documents/document_tabs.h"
@@ -62,9 +63,10 @@
 #include <sys/stat.h>
 
 // --- Version ------------------------------------------------------------
-// test_printing.cpp 1.2.172
+// test_printing.cpp 1.2.174
 
 // --- Version history ----------------------------------------------------
+// v1.2.174: Paths as Windows writes them
 // v1.2.172: Also runs on Windows
 // v1.2.167: The long date of Regional Formats
 // v1.0.139: Localization is called Regional Formats
@@ -252,8 +254,10 @@ void TestPrinting::headerAndFooter()
         QCOMPARE(lines.first().simplified(), QString("notes.txt page %1").arg(page + 1));
         QCOMPARE(lines.last().simplified(), date + " $(WHAT)");
     }
-    PrintVariables variables{"/a/$(TIME).txt", QDateTime(QDate(2026, 12, 16), QTime(9, 5)), CRegionalFormats()};
-    QCOMPARE(variables.replacedIn("$(FULL_CURRENT_PATH)|$(CURRENT_DIRECTORY)|$(FILE_NAME)", 1), QString("/a/$(TIME).txt|/a|$(TIME).txt"));
+    PrintVariables variables{QDir::rootPath() + "a/$(TIME).txt", QDateTime(QDate(2026, 12, 16), QTime(9, 5)), CRegionalFormats()};
+    QCOMPARE(variables.replacedIn("$(FULL_CURRENT_PATH)|$(CURRENT_DIRECTORY)|$(FILE_NAME)", 1), shownPath(QDir::rootPath() + "a/$(TIME).txt|" + QDir::rootPath() + "a") + "|$(TIME).txt");
+    variables.path = "10/12 meeting";  // a new tab
+    QCOMPARE(variables.replacedIn("$(FULL_CURRENT_PATH)|$(CURRENT_DIRECTORY)|$(FILE_NAME)", 1), QString("10/12 meeting||10/12 meeting"));
     variables.regionalFormats.setFollowsSystem(CRegionalFormats::Group::Date, false);
     CRegionalFormats::Values own = variables.regionalFormats.values();
     own.longDateFormat = "yyyy, d.m";

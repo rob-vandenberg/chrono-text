@@ -52,6 +52,7 @@
 #include "chrono/sections_window/c_preferences_window.h"
 #include "chrono/sections_window/pages/c_regional_formats_section.h"
 #include "chrono/sections_window/pages/c_shortcuts_window.h"
+#include "files_on_disk/shown_path.h"
 #include "theme_editor/theme_editor_window.h"
 
 #include <QApplication>
@@ -66,9 +67,10 @@
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// preferences.cpp 1.2.167
+// preferences.cpp 1.2.174
 
 // --- Version history ----------------------------------------------------
+// v1.2.174: Paths are shown as Windows writes them
 // v1.2.167: The long date of Regional Formats
 // v1.2.162: Comment: the window is called Preferences
 // v1.2.160: Files with clear names and places
@@ -244,7 +246,7 @@ std::vector<const CSettingsPart *> Preferences::addParts(CSettingsWindow &window
     // The themes come first: the choice of a theme needs them.
     auto *themes = new ThemesPart(*m_mainWindow.textStyler(), [this](const QStringList &files) {
         CDialogBox message(tr("Import Settings"),
-                           tr("These theme files can't be written. The themes are still shown, but not saved.\n\n%1").arg(files.join(QLatin1Char('\n'))),
+                           tr("These theme files can't be written. The themes are still shown, but not saved.\n\n%1").arg(shownPath(files.join(QLatin1Char('\n')))),
                            CDialogBox::Type::Critical, CDialogBox::Ok, m_window);
         message.setTextFormat(Qt::PlainText);
         message.ask();

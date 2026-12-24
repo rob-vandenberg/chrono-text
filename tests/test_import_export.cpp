@@ -15,6 +15,7 @@
 // You should have received a copy of the GNU Affero General Public License
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 
+#include "files_on_disk/shown_path.h"
 #include "user_folders.h"
 #include "chrono/dialog/c_window_blocker.h"
 #include "editor_themes/layered_theme.h"
@@ -77,9 +78,10 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// test_import_export.cpp 1.2.172
+// test_import_export.cpp 1.2.174
 
 // --- Version history ----------------------------------------------------
+// v1.2.174: Paths are shown as Windows writes them
 // v1.2.172: Also runs on Windows
 // v1.2.162: The question says Preferences
 // v1.2.160: Files with clear names and places
@@ -645,7 +647,11 @@ void TestImportExport::exportTakesTheThemesOfLightAndDarkMode()
     QVERIFY(shipped.open(QIODevice::ReadOnly));
     // As it came, but for the version of the program that wrote it.
     const auto withoutVersion = [](QByteArray text) { return QString::fromUtf8(text).remove(QRegularExpression(R"("version": "[\d.]+",)")); };
-    QCOMPARE(withoutVersion(read("out2/Chrono Dark.json")), withoutVersion(shipped.readAll()));
+    QByteArray expected = shipped.readAll();
+#ifdef Q_OS_WIN  // there it has no font of its own (theme_files)
+    expected.replace("\"font\": \"Courier New\", \"size\": 10", "\"size\": 10");
+#endif
+    QCOMPARE(withoutVersion(read("out2/Chrono Dark.json")), withoutVersion(expected));
 }
 
 void TestImportExport::aFolderThatCantBeWritten()
@@ -664,7 +670,7 @@ void TestImportExport::aFolderThatCantBeWritten()
             press("OK")},
            [this] { m_window->actionFor(Command::Export)->trigger(); });
     QVERIFY(QFile::setPermissions(at("out"), QFile::ReadOwner | QFile::WriteOwner | QFile::ExeOwner));
-    QVERIFY(m_messages.value(0).startsWith("These files can't be written.\n\n" + at("out/" + today("settings")) + ": "));
+    QVERIFY(m_messages.value(0).startsWith("These files can't be written.\n\n" + shownPath(at("out/" + today("settings"))) + ": "));
     QVERIFY(!m_messages.value(0).endsWith(": "));
     QVERIFY(QDir(at("out")).isEmpty());
 }
@@ -792,7 +798,7 @@ void TestImportExport::aPartThatFails()
     write("Nice.json", theme("123456"));
     QVERIFY(QFile::setPermissions(m_settings->fileName(), QFile::ReadOwner));
     importAll({"out/" + today("settings"), "Nice.json"}, {press("OK")});
-    QCOMPARE(m_messages.last(), QString("Not imported:\nSettings: the file %1 can't be written").arg(m_settings->fileName()));
+    QCOMPARE(m_messages.last(), QString("Not imported:\nSettings: the file %1 can't be written").arg(shownPath(m_settings->fileName())));
     QCOMPARE(m_appearance->scale(), 150);
     QCOMPARE(read(configuration + "themes/Nice.json"), theme("123456"));
 }

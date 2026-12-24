@@ -19,6 +19,7 @@
 
 #include "documents/document.h"
 #include "documents/document_tabs.h"
+#include "files_on_disk/shown_path.h"
 
 #include <QAction>
 #include <QFile>
@@ -26,8 +27,9 @@
 #include <QMenu>
 
 #ifdef Q_OS_WIN
+#include "files_on_disk/windows_path.h"
+
 #include <windows.h>
-#include <QDir>
 #else
 #include <sys/stat.h>
 #endif
@@ -36,9 +38,10 @@
 #include <cstring>
 
 // --- Version ------------------------------------------------------------
-// read_only_commands.cpp 1.2.172
+// read_only_commands.cpp 1.2.174
 
 // --- Version history ----------------------------------------------------
+// v1.2.174: Long paths on Windows
 // v1.2.172: The read-only attribute of Windows
 // v0.2.76: Initial release
 
@@ -90,8 +93,8 @@ void ReadOnlyCommands::switchPermission()
     const QString path = document->path();
     const bool isGivenBack = document->isReadOnlyOnDisk();
 #ifdef Q_OS_WIN
-    const QString native = QDir::toNativeSeparators(path);
-    const auto *name = reinterpret_cast<const wchar_t *>(native.utf16());
+    const std::wstring native = windowsPath(path);
+    const wchar_t *name = native.c_str();
     const DWORD now = GetFileAttributesW(name);
     const bool isDone = now != INVALID_FILE_ATTRIBUTES
         && SetFileAttributesW(name, isGivenBack ? now & ~static_cast<DWORD>(FILE_ATTRIBUTE_READONLY) : now | FILE_ATTRIBUTE_READONLY) != 0;
@@ -114,9 +117,9 @@ void ReadOnlyCommands::switchPermission()
     emit document->stateChanged();
     showState();
     if (!isDone)
-        m_tell(tr("Read-Only Permission"), tr("The permission of \"%1\" can't be changed: %2.").arg(path, reason));
+        m_tell(tr("Read-Only Permission"), tr("The permission of \"%1\" can't be changed: %2.").arg(shownPath(path), reason));
     else if (isGivenBack && document->isReadOnlyOnDisk())
-        m_tell(tr("Read-Only Permission"), tr("\"%1\" still can't be written. It may be on a drive that is read-only.").arg(path));
+        m_tell(tr("Read-Only Permission"), tr("\"%1\" still can't be written. It may be on a drive that is read-only.").arg(shownPath(path)));
 }
 
 } // namespace chrono_text

@@ -20,6 +20,7 @@
 #include "chrono/look/program_scale.h"
 #include "chrono_library.h"
 #include "chrono/look/toolbar_icon.h"
+#include "files_on_disk/shown_path.h"
 
 #include <QContextMenuEvent>
 #include <QDir>
@@ -31,9 +32,10 @@
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// folder_tree.cpp 1.0.133
+// folder_tree.cpp 1.2.174
 
 // --- Version history ----------------------------------------------------
+// v1.2.174: Paths are shown as Windows writes them
 // v1.0.133: Uses the Chrono C++ library
 // v0.2.90: Sessions
 // v0.2.85: Initial release
@@ -65,7 +67,7 @@ public:
         switch (role) {
         case Qt::ToolTipRole: {
             const FolderTree::Kind kind = FolderTree::kindOf(this);
-            return kind == FolderTree::Kind::Root || kind == FolderTree::Kind::File ? FolderTree::pathOf(this) : QVariant();
+            return kind == FolderTree::Kind::Root || kind == FolderTree::Kind::File ? shownPath(FolderTree::pathOf(this)) : QVariant();
         }
         case Qt::ForegroundRole:
             return FolderTree::isGone(this) && treeWidget() != nullptr ? treeWidget()->palette().brush(QPalette::Disabled, QPalette::Text) : QVariant();

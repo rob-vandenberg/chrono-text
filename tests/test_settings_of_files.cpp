@@ -15,6 +15,7 @@
 // You should have received a copy of the GNU Affero General Public License
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 
+#include "files_on_disk/shown_path.h"
 #include "chrono/dialog/c_window_blocker.h"
 #include "application_setup.h"
 #include "documents/document.h"
@@ -61,9 +62,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_settings_of_files.cpp 1.2.156
+// test_settings_of_files.cpp 1.2.174
 
 // --- Version history ----------------------------------------------------
+// v1.2.174: Paths are shown as Windows writes them
 // v1.2.156: Our own modal in place of Qt's
 // v1.0.133: Uses the Chrono C++ library
 // v0.3.128: The pages under Files stand one further, after Multi-instance
@@ -784,7 +786,7 @@ void TestSettingsOfFiles::theRecentFilesFollow()
         m_window->recentFiles()->add(QString("/some/folder/%1.txt").arg(number));
     const RecentFilesMenu *menu = m_window->recentFilesMenu();
     QCOMPARE(menu->entryTexts().size(), 10);
-    QCOMPARE(menu->entryTexts()[9], QString("1&0: /some/folder/3.txt"));
+    QCOMPARE(menu->entryTexts()[9], "1&0: " + shownPath("/some/folder/3.txt"));
     const QKeySequence keys = menu->restoreAction()->shortcut();
     RecentFilesPage *recent = page<RecentFilesPage>();
     recent->countBox()->setValue(12);
@@ -792,12 +794,12 @@ void TestSettingsOfFiles::theRecentFilesFollow()
     m_window->recentFiles()->add("/some/folder/13.txt");
     m_window->recentFiles()->add("/some/folder/14.txt");
     QCOMPARE(menu->entryTexts().size(), 12);
-    QCOMPARE(menu->entryTexts()[10], QString("11: /some/folder/4.txt"));
+    QCOMPARE(menu->entryTexts()[10], "11: " + shownPath("/some/folder/4.txt"));
     recent->shownChoice()->button(0)->setChecked(true);
     QCOMPARE(menu->entryTexts()[0], QString("&1: 14.txt"));
     recent->shownChoice()->button(2)->setChecked(true);
     recent->lengthBox()->setValue(12);
-    QCOMPARE(menu->entryTexts()[0], QString("&1: ...er/14.txt"));
+    QCOMPARE(menu->entryTexts()[0], "&1: ..." + shownPath("er/14.txt"));
     recent->submenuBox()->setChecked(true);
     QCOMPARE(menu->submenu()->title(), QString("Recent Files"));
     QVERIFY(menu->submenu()->menuAction()->isVisible());

@@ -24,6 +24,7 @@
 #include "documents/file_commands.h"
 #include "documents/questions.h"
 #include "documents/session_store.h"
+#include "single_instance.h"
 
 #include <QAction>
 #include <QApplication>
@@ -44,9 +45,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// instance_tabs.cpp 1.2.160
+// instance_tabs.cpp 1.2.174
 
 // --- Version history ----------------------------------------------------
+// v1.2.174: Windows are placed by the program on Windows too
 // v1.2.160: Files with clear names and places
 // v1.2.156: One refusal of a drop, which the other window learns of (decisions 230 and 584); our own modal in place of Qt's
 // v0.3.128: Unsaved and new tabs go too, through a copy
@@ -56,8 +58,15 @@ namespace chrono_text {
 
 namespace {
 
+// Wayland leaves the place of a window to the desktop.
+bool canPlaceWindows()
+{
+    return QGuiApplication::platformName() == QLatin1String("xcb") || QGuiApplication::platformName() == QLatin1String("windows");
+}
+
 bool startProcess(const QStringList &arguments)
 {
+    letOtherComeForward();
     return QProcess::startDetached(QCoreApplication::applicationFilePath(), arguments);
 }
 
@@ -198,6 +207,7 @@ void InstanceTabs::drag(Document *document, int area)
         data->setData(movedMimeType(), list.toUtf8());
     const QPointer<QDrag> drag = new QDrag(m_parts.window);
     drag->setMimeData(data);
+    letOtherComeForward();
     CDropSender sender;  // the window that takes the tab, or refuses it, tells this one
     sender.attach(drag);
     m_isDroppedHome = false;
@@ -208,8 +218,8 @@ void InstanceTabs::drag(Document *document, int area)
         return;
     }
     const CDropSender::Result result = sender.result();
-    // Let go on its own title bar or frame, which take no drop: as on the window itself. Only X11 knows where on the screen it was.
-    const bool isOnFrame = result == CDropSender::Result::Nobody && QGuiApplication::platformName() == QLatin1String("xcb")
+    // Let go on its own title bar or frame, which take no drop: as on the window itself. Wayland doesn't say where on the screen it was.
+    const bool isOnFrame = result == CDropSender::Result::Nobody && canPlaceWindows()
         && m_parts.window->frameGeometry().contains(end.place);
     // Refused, whatever the reason: the tab stays, and its copy goes.
     if (result == CDropSender::Result::Refused || isOnFrame) {
@@ -234,8 +244,8 @@ void InstanceTabs::drag(Document *document, int area)
 bool InstanceTabs::startNew(const QString &argument, const std::optional<QPoint> &place)
 {
     QStringList arguments{QStringLiteral("-multiInst")};
-    // Only X11 lets a program choose where its window opens; elsewhere the desktop does.
-    if (place.has_value() && QGuiApplication::platformName() == QLatin1String("xcb"))
+    // Where the desktop lets a program choose where its window opens.
+    if (place.has_value() && canPlaceWindows())
         arguments << QStringLiteral("-position=%1,%2").arg(place->x()).arg(place->y());
     arguments << argument;
     if (m_starter(arguments))

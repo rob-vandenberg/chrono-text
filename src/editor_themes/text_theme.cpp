@@ -35,9 +35,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// text_theme.cpp 1.2.164
+// text_theme.cpp 1.2.174
 
 // --- Version history ----------------------------------------------------
+// v1.2.174: Theme files are read in one place
 // v1.2.164: No color of the text stands in the code: it comes from the root editor themes
 // v1.2.160: Files with clear names and places
 // v1.2.155: Themes are JSON files with layers; a theme says whether it is dark
@@ -193,13 +194,10 @@ namespace text_themes {
 
 std::optional<TextTheme> read(const QString &file)
 {
-    QFile input(file);
-    if (!input.open(QIODevice::ReadOnly))
-        return std::nullopt;
-    const QByteArray text = input.readAll();
-    if (const std::optional<LayeredTheme> layered = theme_files::in(text))
+    if (const std::optional<LayeredTheme> layered = theme_files::read(file))
         return layered_theme::complete(*layered);
-    return parse(text);
+    QFile input(file);
+    return input.open(QIODevice::ReadOnly) ? parse(input.readAll()) : std::nullopt;
 }
 
 std::optional<TextTheme> parse(const QByteArray &text)

@@ -8,6 +8,8 @@
 #include "chrono/popup_placement/c_popup_placement.h"
 #include "chrono/sections_window/c_window_look.h"
 #include "chrono/look/theme.h"
+#include "files_on_disk/shown_path.h"
+#include "windows_words.h"
 
 #include <QApplication>
 #include <QDir>
@@ -15,11 +17,16 @@
 #include <QFont>
 #include <QFontDatabase>
 #include <QTranslator>
+#ifdef Q_OS_WIN
+#include <windows.h>
+#include <shellapi.h>
+#endif
 
 // --- Version ------------------------------------------------------------
-// application_setup.cpp 1.2.162
+// application_setup.cpp 1.2.174
 
 // --- Version history ----------------------------------------------------
+// v1.2.174: On Windows the program's own arguments are read as Windows gives them, and its own words are used
 // v1.2.162: Comment: the window is called Preferences
 // v1.2.156: Without the header of CMessageBox, which it did not use
 // v1.2.155: The message about older themes
@@ -64,13 +71,28 @@ void setUpApplication()
     static QTranslator usEnglish;
     if (usEnglish.isEmpty() && usEnglish.load(QStringLiteral(":/i18n/chrono-text_en_US")))
         QApplication::installTranslator(&usEnglish);
+#ifdef Q_OS_WIN
+    chrono_text::useWindowsWords();
+#endif
 }
 
 QStringList ownArguments(int argc, char *argv[])
 {
     QStringList arguments;
+#ifdef Q_OS_WIN
+    // What Windows gives in `argv` lacks every letter that the code page of the computer doesn't have.
+    Q_UNUSED(argc)
+    Q_UNUSED(argv)
+    int count = 0;
+    if (LPWSTR *all = CommandLineToArgvW(GetCommandLineW(), &count); all != nullptr) {
+        for (int index = 0; index < count; ++index)
+            arguments.append(QString::fromWCharArray(all[index]));
+        LocalFree(all);
+    }
+#else
     for (int index = 0; index < argc; ++index)
         arguments.append(QString::fromLocal8Bit(argv[index]));
+#endif
     return arguments;
 }
 
@@ -80,9 +102,9 @@ QString settingsProblemText(const chrono_text::settings_folder::Problem &problem
     case chrono_text::settings_folder::Problem::Kind::None:
         break;
     case chrono_text::settings_folder::Problem::Kind::Unreachable:
-        return QCoreApplication::translate("Application", "The folder of the settings, \"%1\", can't be reached: Chrono Text uses the settings of this computer until the next start, and doesn't keep changes to them.").arg(problem.folder);
+        return QCoreApplication::translate("Application", "The folder of the settings, \"%1\", can't be reached: Chrono Text uses the settings of this computer until the next start, and doesn't keep changes to them.").arg(chrono_text::shownPath(problem.folder));
     case chrono_text::settings_folder::Problem::Kind::NotMoved:
-        return QCoreApplication::translate("Application", "The settings could not be moved to \"%1\", so they stay where they were.").arg(problem.folder);
+        return QCoreApplication::translate("Application", "The settings could not be moved to \"%1\", so they stay where they were.").arg(chrono_text::shownPath(problem.folder));
     }
     return {};
 }
@@ -91,7 +113,7 @@ QString olderThemesText(const QStringList &files)
 {
     if (files.isEmpty())
         return {};
-    return QCoreApplication::translate("Application", "Chrono Text has a new kind of theme files. These themes of yours could not be converted to it:\n\n%1").arg(files.join(QLatin1Char('\n')));
+    return QCoreApplication::translate("Application", "Chrono Text has a new kind of theme files. These themes of yours could not be converted to it:\n\n%1").arg(chrono_text::shownPath(files.join(QLatin1Char('\n'))));
 }
 
 std::optional<chrono_text::Theme> themeAsked(const QStringList &arguments)

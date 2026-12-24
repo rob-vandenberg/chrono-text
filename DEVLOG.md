@@ -812,3 +812,12 @@ rights, links, scripts and fonts of Linux are skipped on Windows.
 The list of sections in Preferences, Keyboard Shortcuts, the Theme Editor and Edit Macros is at least 180 pixels wide at 100% (chrono-cpp-library 7.0.95). No page needs a horizontal scroll bar
 because of it, at the first and the smallest size of each window and at 100, 125 and 150 percent; tests check it. The Theme Editor opens at 854 x 790 in place of 840, because
 a sentence that wrapped gave 18 of its pages a vertical scroll bar; the other windows keep their sizes.
+
+## 1.2.174 (24 December 2026)
+
+What Chrono Text can do on Linux it does on Windows too (step 38, part B); REQUIREMENTS.md, "On Windows", says what is different there. On Linux nothing changes.
+Saving replaces a file with ReplaceFile of Windows, so the attributes and the access rights stay; Qt's own way loses them. After a cancelled print AbortDoc drops the pages. The print window waits for its
+answer by itself, as the library asks, and blocks the main window: tried on a real screen, and it opened every time. Not tried, because they need a hand at that computer: dragging a tab to
+another window, a drop on the text, the system tray, and whether the window of the first instance really comes to the front.
+Nine rounds of review found, among others: a link in a text could start a script on Windows, a save that failed halfway could lose the file, and Save As took names such as "a:b". All repaired. The window for
+saving of the library, 7.0.96, now refuses such a name. On Linux one thing changes: a new tab named "1/2" prints with that name in the header, where it was "2" with a folder that it doesn't have.

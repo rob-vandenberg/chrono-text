@@ -31,15 +31,17 @@
 #include <QAction>
 #include <QApplication>
 #include <QClipboard>
+#include <QFontDatabase>
 #include <QTimer>
 #include <QtTest>
 
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_column_editing.cpp 1.2.156
+// test_column_editing.cpp 1.2.174
 
 // --- Version history ----------------------------------------------------
+// v1.2.174: The font of the text is there on every system
 // v1.2.156: The boxes are a CDialogBox
 // v1.0.133: Uses the Chrono C++ library
 // v0.0.25: Begin/End Select, in Column Mode, and the Column Mode Tip
@@ -52,6 +54,8 @@ class TestColumnEditing : public QObject
     Q_OBJECT
 
 private slots:
+    // Columns need a font whose characters are all as wide.
+    void initTestCase() { QCOMPARE_GE(QFontDatabase::addApplicationFont(":/fonts/cascadia/CascadiaMono-Regular.ttf"), 0); }
     void init();
     void cleanup();
 

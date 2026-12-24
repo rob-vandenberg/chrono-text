@@ -20,18 +20,55 @@
 #include <QDesktopServices>
 #include <QDir>
 #include <QFile>
+#include <QFileInfo>
 #include <QProcess>
+#include <QSettings>
 #include <QStandardPaths>
+#ifdef Q_OS_WIN
+#include <windows.h>
+#include <shlwapi.h>
+
+#include <array>
+#endif
 
 // --- Version ------------------------------------------------------------
-// browsers.cpp 0.2.81
+// browsers.cpp 1.2.174
 
 // --- Version history ----------------------------------------------------
+// v1.2.174: The browsers of Windows
 // v0.2.81: Initial release
 
 namespace chrono_text {
 
 namespace {
+
+#ifdef Q_OS_WIN
+
+QString programOf(Browser browser)
+{
+    const QString name = browser == Browser::Firefox ? QStringLiteral("firefox.exe") : QStringLiteral("chrome.exe");
+    // Where a program tells Windows where it is: for this user first, then for everyone.
+    for (const char *root : {"HKEY_CURRENT_USER", "HKEY_LOCAL_MACHINE"}) {
+        const QSettings programs(QLatin1String(root) + QStringLiteral("\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\App Paths\\") + name, QSettings::NativeFormat);
+        QString program = programs.value(QStringLiteral(".")).toString();
+        program.remove(QLatin1Char('"'));
+        if (!program.isEmpty() && QFileInfo::exists(program))
+            return program;
+    }
+    return {};
+}
+
+// The one that opens addresses, not the program for this kind of file.
+QString commandOfDefault()
+{
+    std::array<wchar_t, 2048> command{};
+    auto size = static_cast<DWORD>(command.size());
+    if (FAILED(AssocQueryStringW(ASSOCF_NONE, ASSOCSTR_COMMAND, L"https", L"open", command.data(), &size)))
+        return {};
+    return QString::fromWCharArray(command.data());
+}
+
+#else
 
 QString programOf(Browser browser)
 {
@@ -74,6 +111,8 @@ QString commandOfDefault()
     }
     return {};
 }
+
+#endif
 
 bool openIn(Browser browser, const QUrl &url)
 {

@@ -19,22 +19,29 @@
 
 #include <QColor>
 #include <QObject>
-#ifndef Q_OS_WIN
+#ifdef Q_OS_WIN
+#include <QAbstractNativeEventFilter>
+#else
 #include <QDBusMessage>
 #include <QDBusVariant>
 #endif
 
 // --- Version ------------------------------------------------------------
-// accent_color.h 1.2.172
+// accent_color.h 1.2.174
 
 // --- Version history ----------------------------------------------------
+// v1.2.174: The accent color of Windows
 // v1.2.172: No DBus on Windows
 // v0.2.87: Initial release
 
 namespace chrono_text {
 
 // The accent color of the desktop, asked from it in the background and followed. A desktop that has none gives an invalid one.
+#ifdef Q_OS_WIN
+class AccentColor : public QObject, private QAbstractNativeEventFilter
+#else
 class AccentColor : public QObject
+#endif
 {
     Q_OBJECT
 
@@ -46,7 +53,10 @@ public:
 signals:
     void changed();
 
-#ifndef Q_OS_WIN
+#ifdef Q_OS_WIN
+private:
+    bool nativeEventFilter(const QByteArray &kind, void *message, qintptr *result) override;
+#else
 private slots:
     void settingChanged(const QString &group, const QString &name, const QDBusVariant &value);
 

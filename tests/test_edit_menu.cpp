@@ -25,6 +25,7 @@
 #include <Scintilla.h>
 
 #include <QAction>
+#include <QFontDatabase>
 #include <QSettings>
 #include <QStatusBar>
 #include <QTemporaryDir>
@@ -33,9 +34,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_edit_menu.cpp 0.2.75
+// test_edit_menu.cpp 1.2.174
 
 // --- Version history ----------------------------------------------------
+// v1.2.174: The font of the text is there on every system
 // v0.2.75: Initial release
 
 using namespace chrono_text;
@@ -47,6 +49,8 @@ class TestEditMenu : public QObject
     Q_OBJECT
 
 private slots:
+    // Columns need a font whose characters are all as wide.
+    void initTestCase() { QCOMPARE_GE(QFontDatabase::addApplicationFont(":/fonts/cascadia/CascadiaMono-Regular.ttf"), 0); }
     void init();
     void cleanup();
 

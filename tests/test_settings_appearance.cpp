@@ -56,9 +56,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_settings_appearance.cpp 1.2.172
+// test_settings_appearance.cpp 1.2.174
 
 // --- Version history ----------------------------------------------------
+// v1.2.174: The font is free on Windows too
 // v1.2.172: Also runs on Windows
 // v1.2.160: Files with clear names and places
 // v1.2.158: The title of the group with the font
@@ -645,11 +646,7 @@ void TestSettingsAppearance::greySettingsChangeAndKeepNothing()
         }
         return grey;
     };
-#ifdef Q_OS_WIN  // the Courier New of the default theme is there, so the theme gives the font
-    QCOMPARE(greyBoxes(2), QStringList({"Only monospaced"}));
-#else
     QCOMPARE(greyBoxes(2), QStringList());
-#endif
     QCOMPARE(greyBoxes(3), QStringList());
     QCOMPARE(greyBoxes(4).size(), 1);   // the background beyond an edge there is not
     QCOMPARE(greyBoxes(5), QStringList());

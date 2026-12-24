@@ -15,6 +15,7 @@
 // You should have received a copy of the GNU Affero General Public License
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 
+#include "files_on_disk/shown_path.h"
 #include "settings/settings_folder.h"
 #include "chrono/dialog/c_window_blocker.h"
 #include "theme_editor_fixture.h"
@@ -32,9 +33,10 @@
 #include <QScrollBar>
 
 // --- Version ------------------------------------------------------------
-// test_theme_editor_parts.cpp 1.2.173
+// test_theme_editor_parts.cpp 1.2.174
 
 // --- Version history ----------------------------------------------------
+// v1.2.174: The first size and the font on Windows
 // v1.2.173: No page scrolls sideways at any size
 // v1.2.172: Also runs on Windows
 // v1.2.166: The sample of all languages keeps its height when a box is ticked too
@@ -663,10 +665,11 @@ void TestThemeEditorParts::aChoiceScrollsTheSample()
 
 void TestThemeEditorParts::nothingNeedsAScrollBarAtTheFirstSize()
 {
-#ifdef Q_OS_WIN
-    QSKIP("the fonts of Windows are higher");
-#endif
+    #ifdef Q_OS_WIN
+    window()->resize(854, 800);
+#else
     window()->resize(854, 790);
+#endif
     QStringList problems;
     QStringList languages{QString()};  // the empty one is the page of all languages
     for (const LexerTheme &lexer : m_window->textStyler()->theme().lexers) {
@@ -964,7 +967,7 @@ void TestThemeEditorParts::renaming()
         ask->okButton()->click();
     });
     window()->renameButton()->click();
-    QVERIFY(told.contains(settings_folder::folder() + "themes/Newer.json"));
+    QVERIFY(told.contains(shownPath(settings_folder::folder() + "themes/Newer.json")));
     QCOMPARE(window()->edited().name(), QString("Newer.json"));
     QVERIFY(!window()->newThemeNote()->isHidden());
 }
@@ -1214,7 +1217,11 @@ void TestThemeEditorParts::exporting()
     const QString file = m_folder->filePath("Out.json");
     choosesFiles({}, file);
     window()->exportButton()->click();
-    QCOMPARE(withoutVersion(read(file)), withoutVersion(read(":/data/editor-themes/chrono-light.json")));
+    QByteArray shipped = read(":/data/editor-themes/chrono-light.json");
+#ifdef Q_OS_WIN  // there it has no font of its own (theme_files)
+    shipped.replace("\"font\": \"Courier New\", \"size\": 10", "\"size\": 10");
+#endif
+    QCOMPARE(withoutVersion(read(file)), withoutVersion(shipped));
     // The other kind has every color, for programs that know no layers.
     window()->setFileDialogs({[](QWidget *, const QString &) { return QStringList(); }, [this](QWidget *, const QString &) { return ThemeExport(m_folder->filePath("Out.xml")); }});
     window()->exportButton()->click();

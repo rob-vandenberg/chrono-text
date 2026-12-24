@@ -14,9 +14,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_older_themes.cpp 1.2.172
+// test_older_themes.cpp 1.2.174
 
 // --- Version history ----------------------------------------------------
+// v1.2.174: The default themes have no font on Windows
 // v1.2.172: Also runs on Windows
 // v1.2.164: Only the older files of Chrono Light are read; an unchanged copy has a test of its own
 // v1.2.160: Files with clear names and places
@@ -43,6 +44,16 @@ private slots:
 private:
     static QByteArray read(const QString &file);
     static QByteArray shipped(const QString &name) { return read(QStringLiteral(CHRONO_TEXT_OLD_THEMES "/") + name); }
+    // The light theme as it came with the program. On Windows it has no font of its own (theme_files).
+    static QByteArray asShipped()
+    {
+        QByteArray text = shipped("chrono-light.xml");
+#ifdef Q_OS_WIN
+        const qsizetype from = text.indexOf("fontName=", text.indexOf("name=\"Default Style\""));
+        text.replace(from, text.indexOf("fontStyle=", from) - from, "fontName=\"\" ");
+#endif
+        return text;
+    }
     QString folder() const { return m_folder->filePath(CONFIG_ROOT "chrono-text/themes/"); }
     void write(const QString &name, const QByteArray &text) const;
 
@@ -77,8 +88,8 @@ void TestOlderThemes::write(const QString &name, const QByteArray &text) const
 
 void TestOlderThemes::everyThemeIsConvertedOnce()
 {
-    const QByteArray mine = shipped("chrono-light.xml");
-    const QByteArray changed = shipped("chrono-light.xml").replace("fgColor=\"008000\"", "fgColor=\"123456\"");
+    const QByteArray mine = asShipped();
+    const QByteArray changed = asShipped().replace("fgColor=\"008000\"", "fgColor=\"123456\"");
     write("Mine.xml", mine);
     write("chrono-light.xml", changed);
     QCOMPARE(older_themes::convert(), QStringList());
@@ -108,7 +119,7 @@ void TestOlderThemes::everyThemeIsConvertedOnce()
 
 void TestOlderThemes::anUnchangedCopyNeedsNoFile()
 {
-    write("chrono-light.xml", shipped("chrono-light.xml"));  // as it came with the program
+    write("chrono-light.xml", asShipped());  // as it came with the program
     QCOMPARE(older_themes::convert(), QStringList());
     QCOMPARE(read(folder() + "chrono-light.json"), QByteArray("none"));
 }

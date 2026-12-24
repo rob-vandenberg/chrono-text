@@ -17,33 +17,22 @@
 
 #include "toolbar/accent_color.h"
 
-#ifndef Q_OS_WIN
 #include <QDBusArgument>
 #include <QDBusConnection>
 #include <QDBusPendingCallWatcher>
 #include <QDBusPendingReply>
-#endif
 
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// accent_color.cpp 1.2.172
+// accent_color.cpp 1.2.174
 
 // --- Version history ----------------------------------------------------
+// v1.2.174: The accent color of Windows
 // v1.2.172: No DBus on Windows
 // v0.2.87: Initial release
 
 namespace chrono_text {
-
-#ifdef Q_OS_WIN
-
-// Not asked on Windows yet (step 38, part B): the color stays an invalid one.
-AccentColor::AccentColor(QObject *parent)
-    : QObject(parent)
-{
-}
-
-#else
 
 namespace {
 
@@ -97,7 +86,5 @@ void AccentColor::take(const QVariant &value)
     if (std::exchange(m_color, color) != color)
         emit changed();
 }
-
-#endif
 
 } // namespace chrono_text

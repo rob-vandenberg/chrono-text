@@ -17,13 +17,15 @@
 
 #include "step_names.h"
 
+#include "files_on_disk/shown_path.h"
 #include "keyboard_commands.h"
 #include "text_area_keys.h"
 #include "text_commands.h"
 // --- Version ------------------------------------------------------------
-// step_names.cpp 0.2.108
+// step_names.cpp 1.2.174
 
 // --- Version history ----------------------------------------------------
+// v1.2.174: Paths are shown as Windows writes them
 // v0.2.108: Initial release
 
 namespace chrono_text {
@@ -97,9 +99,9 @@ QString StepNames::ofSearch(const SearchStep &search)
     case Action::ReplaceInAll:
         return change(tr("Replace every \u201c%1\u201d with \u201c%2\u201d in all tabs"));
     case Action::FindInFiles:
-        return tr("Find \u201c%1\u201d in the files of %2").arg(options.text, options.folder);
+        return tr("Find \u201c%1\u201d in the files of %2").arg(options.text, shownPath(options.folder));
     case Action::ReplaceInFiles:
-        return tr("Replace \u201c%1\u201d with \u201c%2\u201d in the files of %3").arg(options.text, options.replacement, options.folder);
+        return tr("Replace \u201c%1\u201d with \u201c%2\u201d in the files of %3").arg(options.text, options.replacement, shownPath(options.folder));
     case Action::MarkAll:
         return with(tr("Mark every \u201c%1\u201d"));
     case Action::ClearMarks:

@@ -1,10 +1,11 @@
 cmake_minimum_required(VERSION 3.16)
-project(chrono-text VERSION 1.2.173 LANGUAGES CXX)
+project(chrono-text VERSION 1.2.174 LANGUAGES CXX)
 
 # --- Version ------------------------------------------------------------
-# CMakeLists.txt 1.2.173
+# CMakeLists.txt 1.2.174
 
 # --- Version history ----------------------------------------------------
+# v1.2.174: What works with the desktop on Windows
 # v1.2.173: chrono-cpp-library 7.0.95
 # v1.2.172: Chrono Text builds on Windows with its tests; chrono-cpp-library 7.0.94
 # v1.2.171: chrono-cpp-library 7.0.93
@@ -219,8 +220,8 @@ if(POLICY CMP0135)
     cmake_policy(SET CMP0135 NEW)  # the files of the archive get the time of the download
 endif()
 FetchContent_Declare(chrono_cpp_library
-    URL https://github.com/rob-vandenberg/chrono-cpp-library/archive/refs/tags/7.0.95.tar.gz
-    URL_HASH SHA256=24f1dc136614b6c6a533d982e7e2aec5740b6513cd4e6fa8b1f28db2642e9951)
+    URL https://github.com/rob-vandenberg/chrono-cpp-library/archive/refs/tags/7.0.96.tar.gz
+    URL_HASH SHA256=602802d964912c394dc79333ca56007f25f0caec058e6fa03564cca899f60473)
 if(NOT DEFINED FETCHCONTENT_SOURCE_DIR_CHRONO_CPP_LIBRARY AND EXISTS "${CMAKE_SOURCE_DIR}/../chrono-cpp-library/CMakeLists.txt")
     set(FETCHCONTENT_SOURCE_DIR_CHRONO_CPP_LIBRARY "${CMAKE_SOURCE_DIR}/../chrono-cpp-library")
 endif()
@@ -275,14 +276,11 @@ add_library(chrono_text_core STATIC
     src/sessions/session_file.cpp
     src/files_on_disk/desktop_opener.cpp
     src/files_on_disk/disk_commands.cpp
-    src/files_on_disk/file_associations.cpp
     src/files_on_disk/file_drops.cpp
     src/files_on_disk/rename_window.cpp
-    src/files_on_disk/terminal.cpp
     src/menu_bar_view.cpp
     src/tabs/tab_buttons.cpp
     src/panels/text_command_keys.cpp
-    src/toolbar/accent_color.cpp
     src/toolbar/toolbar.cpp
     src/toolbar/toolbar_button.cpp
     src/toolbar/toolbar_drawing.cpp
@@ -394,6 +392,7 @@ add_library(chrono_text_core STATIC
     src/macros/save_macro_window.cpp
     src/macros/text_places.cpp
     src/documents/recording_sign.cpp
+    src/documents/replacing_file.h
     src/custom_texts/custom_text_inserter.cpp
     src/custom_texts/custom_text_list.cpp
     src/custom_texts/custom_texts.cpp
@@ -443,7 +442,6 @@ add_library(chrono_text_core STATIC
     src/edit_commands/read_only_commands.cpp
     src/edit_commands/selected_path.cpp
     src/edit_commands/selected_text.cpp
-    src/files_on_disk/desktop_programs.cpp
     src/search/internet_search.cpp
     src/search/multi_select.cpp
     src/edit_commands/edit_commands.cpp
@@ -520,7 +518,6 @@ add_library(chrono_text_core STATIC
     src/settings_pages/files_page.cpp
     src/settings_pages/language_fields.cpp
     src/settings_pages/languages_page.cpp
-    src/settings_pages/file_types_page.cpp
     src/settings_pages/language_list.cpp
     src/settings_pages/color_button.cpp
     src/settings_pages/color_choice.cpp
@@ -573,9 +570,13 @@ add_library(chrono_text_core STATIC
 # What each system does in its own way
 if(WIN32)
     target_sources(chrono_text_core PRIVATE src/documents/character_conversion_windows.cpp src/documents/file_attributes_windows.cpp src/documents/file_identity_windows.cpp
-        src/files_on_disk/file_rename_windows.cpp)
+        src/documents/replacing_file_windows.cpp src/files_on_disk/default_apps_windows.cpp src/files_on_disk/desktop_programs_windows.cpp src/files_on_disk/file_rename_windows.cpp
+        src/files_on_disk/terminal_windows.cpp src/files_on_disk/windows_path.cpp src/settings_pages/file_types_page_windows.cpp src/toolbar/accent_color.h src/toolbar/accent_color_windows.cpp src/windows_words.cpp)
+    find_package(Qt6 REQUIRED COMPONENTS PrintSupportPrivate)
+    target_link_libraries(chrono_text_core PRIVATE Qt6::PrintSupportPrivate dwmapi gdi32 ole32 shell32 shlwapi)
 else()
-    target_sources(chrono_text_core PRIVATE src/documents/character_conversion.cpp src/documents/file_attributes.cpp src/documents/file_identity.cpp src/files_on_disk/file_rename.cpp)
+    target_sources(chrono_text_core PRIVATE src/documents/character_conversion.cpp src/documents/file_attributes.cpp src/documents/file_identity.cpp src/files_on_disk/desktop_programs.cpp
+        src/files_on_disk/file_associations.cpp src/files_on_disk/file_rename.cpp src/files_on_disk/terminal.cpp src/settings_pages/file_types_page.cpp src/toolbar/accent_color.cpp)
 endif()
 target_include_directories(chrono_text_core PUBLIC src)
 # Boost.Regex only, without the rest of Boost: its unchanged source, of which the headers are all it needs
@@ -946,12 +947,14 @@ target_compile_options(test_settings_pages PRIVATE ${CHRONO_TEXT_WARNINGS})
 target_link_libraries(test_settings_pages PRIVATE chrono_text_core Qt6::Test)
 add_test(NAME test_settings_pages COMMAND test_settings_pages)
 set_tests_properties(test_settings_pages PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_QPA_PLATFORM=offscreen:configfile=${CMAKE_SOURCE_DIR}/tests/data/screen_1920x1080.json")
-add_executable(test_desktop_file_types tests/test_desktop_file_types.cpp)
-target_compile_options(test_desktop_file_types PRIVATE ${CHRONO_TEXT_WARNINGS})
-target_compile_definitions(test_desktop_file_types PRIVATE LAUNCHER_PATH="${CMAKE_SOURCE_DIR}/packaging/chrono-text.desktop")
-target_link_libraries(test_desktop_file_types PRIVATE chrono_text_core Qt6::Test)
-add_test(NAME test_desktop_file_types COMMAND test_desktop_file_types)
-set_tests_properties(test_desktop_file_types PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+if(NOT WIN32)  # the kinds of files as the desktops of Linux have them
+    add_executable(test_desktop_file_types tests/test_desktop_file_types.cpp)
+    target_compile_options(test_desktop_file_types PRIVATE ${CHRONO_TEXT_WARNINGS})
+    target_compile_definitions(test_desktop_file_types PRIVATE LAUNCHER_PATH="${CMAKE_SOURCE_DIR}/packaging/chrono-text.desktop")
+    target_link_libraries(test_desktop_file_types PRIVATE chrono_text_core Qt6::Test)
+    add_test(NAME test_desktop_file_types COMMAND test_desktop_file_types)
+    set_tests_properties(test_desktop_file_types PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+endif()
 add_executable(test_list_room tests/test_list_room.cpp)
 target_compile_options(test_list_room PRIVATE ${CHRONO_TEXT_WARNINGS})
 target_link_libraries(test_list_room PRIVATE chrono_text_core Qt6::Test)
@@ -1224,6 +1227,20 @@ target_link_libraries(test_save_dialog PRIVATE chrono_text_core Qt6::Test)
 add_test(NAME test_save_dialog COMMAND test_save_dialog)
 set_tests_properties(test_save_dialog PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_QPA_PLATFORM=offscreen:size=1920x1080")
 
+if(WIN32)
+    add_executable(test_windows tests/test_windows.cpp)
+    target_compile_options(test_windows PRIVATE ${CHRONO_TEXT_WARNINGS})
+    target_link_libraries(test_windows PRIVATE chrono_text_core Qt6::Test advapi32)
+    add_test(NAME test_windows COMMAND test_windows)
+    set_tests_properties(test_windows PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+
+    add_executable(test_windows_printing tests/test_windows_printing.cpp)
+    target_compile_options(test_windows_printing PRIVATE ${CHRONO_TEXT_WARNINGS})
+    target_link_libraries(test_windows_printing PRIVATE chrono_text_core Qt6::Test)
+    add_test(NAME test_windows_printing COMMAND test_windows_printing)
+    set_tests_properties(test_windows_printing PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+endif()
+
 # No test can reach a print server, so nothing of a test ever comes out of a printer.
 get_property(all_tests DIRECTORY PROPERTY TESTS)
 set_property(TEST ${all_tests} APPEND PROPERTY ENVIRONMENT "CUPS_SERVER=127.0.0.1:1")
@@ -1233,6 +1250,10 @@ endif()
 # On Windows the folders of the user follow from USERPROFILE: each test gets one of its own, so none writes in those of whoever runs it.
 if(WIN32)
     foreach(test ${all_tests})
+        # The tests type and compare texts with the line endings of Linux; test_windows has those of Windows
+        if(NOT test STREQUAL "test_windows")
+            target_sources(${test} PRIVATE tests/unix_line_endings.cpp)
+        endif()
         # A colon in a file name ends it here, so the file with the screen is named from the build folder; and Qt has no fonts of its own there
         get_property(environment TEST ${test} PROPERTY ENVIRONMENT)
         string(REPLACE "configfile=${CMAKE_SOURCE_DIR}/" "configfile=" environment "${environment}")

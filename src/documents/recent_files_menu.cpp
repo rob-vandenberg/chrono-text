@@ -18,6 +18,7 @@
 
 #include "documents/recent_files_menu.h"
 
+#include "files_on_disk/shown_path.h"
 #include "keyboard_commands.h"
 
 #include "documents/file_commands.h"
@@ -33,9 +34,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// recent_files_menu.cpp 0.1.55
+// recent_files_menu.cpp 1.2.174
 
 // --- Version history ----------------------------------------------------
+// v1.2.174: Paths are shown as Windows writes them
 // v0.1.55: In a submenu, and how the files are shown
 // v0.0.31: Marks the items that work, for the Keyboard shortcuts section
 // v0.0.12: Initial release
@@ -46,6 +48,7 @@ namespace {
 
 QString entryText(int number, QString path)
 {
+    path = chrono_text::shownPath(path);
     path.replace(QLatin1Char('&'), QStringLiteral("&&"));  // a "&" in the path is shown, never a mnemonic
     // "&1:" to "&9:", then "1&0:": the underlined digit is the mnemonic. The entries above ten have none.
     const QString label = number < 10 ? QStringLiteral("&%1:").arg(number) : number == 10 ? QStringLiteral("1&0:") : QStringLiteral("%1:").arg(number);

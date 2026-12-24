@@ -16,6 +16,7 @@
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 
+#include "files_on_disk/shown_path.h"
 #include "user_folders.h"
 #include "chrono/dialog/c_window_blocker.h"
 #include "editor_themes/layered_theme.h"
@@ -52,9 +53,10 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// test_settings_export.cpp 1.2.172
+// test_settings_export.cpp 1.2.174
 
 // --- Version history ----------------------------------------------------
+// v1.2.174: Paths are shown as Windows writes them
 // v1.2.172: Also runs on Windows
 // v1.2.160: Files with clear names and places
 // v1.2.159: The Theme Editor is ThemeEditorWindow
@@ -370,7 +372,7 @@ void TestSettingsExport::aThemeThatCantBeWrittenStaysAChange()
     QVERIFY(QDir().rmdir(folder() + "themes"));
     write(folder() + "themes", "no folder");
     answer({"OK"}, [this] { window()->okButton()->click(); });
-    QVERIFY(m_messages.value(0).contains("themes/New one.json"));
+    QVERIFY(m_messages.value(0).contains(chrono_text::shownPath("themes/New one.json")));
     QVERIFY(window()->isVisible());
     QVERIFY(window()->hasChanges());
     QVERIFY(QFile::remove(folder() + "themes"));

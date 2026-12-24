@@ -15,6 +15,7 @@
 // You should have received a copy of the GNU Affero General Public License
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 
+#include "files_on_disk/shown_path.h"
 #include "application_setup.h"
 #include "documents/document.h"
 #include "documents/document_tabs.h"
@@ -45,9 +46,10 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// test_sessions.cpp 1.2.172
+// test_sessions.cpp 1.2.174
 
 // --- Version history ----------------------------------------------------
+// v1.2.174: Paths as Windows writes them
 // v1.2.172: Also runs on Windows
 // v1.0.133: Uses the Chrono C++ library
 // v0.2.90: Initial release
@@ -452,7 +454,7 @@ void TestSessions::filesThatAreGone()
     action(Command::RestorePreviousSession)->trigger();
     QCOMPARE(names(), QStringList("two.txt"));
     QCOMPARE(m_questions.size(), std::size_t(1));
-    QVERIFY(m_questions.front().text.contains(at("one.txt")));
+    QVERIFY(m_questions.front().text.contains(shownPath(at("one.txt"))));
 }
 
 void TestSessions::leavingWithoutFiles()

@@ -32,6 +32,7 @@
 #include "chrono/sections_window/c_search_field.h"
 #include "chrono/sections_window/c_settings_buttons.h"
 #include "chrono/sections_window/c_window_look.h"
+#include "files_on_disk/shown_path.h"
 #include "theme_editor/theme_name_dialog.h"
 #include "theme_editor/theme_page.h"
 
@@ -52,9 +53,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// theme_editor_window.cpp 1.2.173
+// theme_editor_window.cpp 1.2.174
 
 // --- Version history ----------------------------------------------------
+// v1.2.174: On Windows it opens at 854 x 800
 // v1.2.173: It opens at 854 x 790
 // v1.2.161: It opens at 840 x 790
 // v1.2.160: Files with clear names and places
@@ -75,7 +77,11 @@ namespace chrono_text {
 
 namespace {
 
+#ifdef Q_OS_WIN
+constexpr QSize firstSize(854, 800);  // its fonts are higher
+#else
 constexpr QSize firstSize(854, 790);
+#endif
 constexpr QSize smallestSize(760, 600);
 constexpr int shownItems = 20;  // before the list needs a scroll bar
 constexpr int widestThemeList = 320;
@@ -287,7 +293,7 @@ bool ThemeEditorWindow::save()
     const QStringList failed = m_edited.save();
     if (failed.isEmpty())
         return true;
-    tell(tr("Theme Editor"), tr("The theme file can't be written. Your changes are still in the window.\n\n%1").arg(failed.join(QLatin1Char('\n'))));
+    tell(tr("Theme Editor"), tr("The theme file can't be written. Your changes are still in the window.\n\n%1").arg(shownPath(failed.join(QLatin1Char('\n')))));
     return false;
 }
 
@@ -318,7 +324,7 @@ void ThemeEditorWindow::renameTheme()
     if (isNew)
         m_newTheme = m_edited.name();
     if (!isRenamed)
-        tell(tr("Rename Theme"), tr("The theme file can't be renamed.\n\n%1").arg(text_themes::ownFile(before)));
+        tell(tr("Rename Theme"), tr("The theme file can't be renamed.\n\n%1").arg(shownPath(text_themes::ownFile(before))));
     showThemes();
 }
 
@@ -335,9 +341,9 @@ void ThemeEditorWindow::makeNewTheme()
     if (ask.isCopy() ? m_edited.saveAs(file) : m_edited.makeNew(file, ask.isDark()))
         showNewTheme(file);
     else if (!ask.isCopy())  // no change is left in the window
-        tell(tr("New Theme"), tr("The theme file can't be written.\n\n%1").arg(text_themes::ownFile(file)));
+        tell(tr("New Theme"), tr("The theme file can't be written.\n\n%1").arg(shownPath(text_themes::ownFile(file))));
     else
-        tell(tr("New Theme"), tr("The theme file can't be written. Your changes are still in the window.\n\n%1").arg(text_themes::ownFile(file)));
+        tell(tr("New Theme"), tr("The theme file can't be written. Your changes are still in the window.\n\n%1").arg(shownPath(text_themes::ownFile(file))));
 }
 
 void ThemeEditorWindow::showNewTheme(const QString &name)
@@ -360,7 +366,7 @@ void ThemeEditorWindow::deleteTheme()
         return;
     const QString file = text_themes::ownFile(m_edited.name());
     if (!m_edited.remove())
-        tell(tr("Delete theme"), tr("The theme file can't be deleted.\n\n%1").arg(file));
+        tell(tr("Delete theme"), tr("The theme file can't be deleted.\n\n%1").arg(shownPath(file)));
 }
 
 QString ThemeEditorWindow::lastFolder() const
@@ -409,7 +415,7 @@ void ThemeEditorWindow::importThemes()
             const QString reason = file.problem == theme_folder::FileProblem::Unreadable ? tr("can't be read")
                                    : file.problem == theme_folder::FileProblem::TooLarge ? tr("is too large for a theme")
                                                                                          : tr("is no theme");
-            refused += QStringLiteral("%1: %2").arg(path, reason);
+            refused += QStringLiteral("%1: %2").arg(shownPath(path), reason);
             continue;
         }
         const QString name = importedName(QFileInfo(path).completeBaseName());
@@ -418,7 +424,7 @@ void ThemeEditorWindow::importThemes()
             continue;
         const std::optional<LayeredTheme> theme = theme_files::from(file.text, name);
         if (!theme || !theme_files::save(name, *theme)) {
-            refused += QStringLiteral("%1: %2").arg(text_themes::ownFile(name), tr("can't be written"));
+            refused += QStringLiteral("%1: %2").arg(shownPath(text_themes::ownFile(name)), tr("can't be written"));
             continue;
         }
         hasNew = true;
@@ -443,7 +449,7 @@ void ThemeEditorWindow::exportTheme()
     m_settings.setValue(folderKey, QFileInfo(chosen.path).absolutePath());
     const LayeredTheme &theme = m_edited.layers();
     if (!theme_folder::write(chosen.path, chosen.isForOthers ? theme_export::text(theme) : theme_json::write(theme)))
-        tell(tr("Export Theme"), tr("The theme file can't be written.\n\n%1").arg(chosen.path));
+        tell(tr("Export Theme"), tr("The theme file can't be written.\n\n%1").arg(shownPath(chosen.path)));
 }
 
 bool ThemeEditorWindow::settleChanges()

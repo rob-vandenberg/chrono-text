@@ -20,6 +20,7 @@
 #include "chrono/dialog/c_window_blocker.h"
 #include "documents/document.h"
 #include "documents/document_tabs.h"
+#include "files_on_disk/shown_path.h"
 #include "search/search_progress_window.h"
 #include "search/wait_cursor.h"
 #include "search_results/results_panel.h"
@@ -30,9 +31,10 @@
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// finder_files.cpp 1.2.156
+// finder_files.cpp 1.2.174
 
 // --- Version history ----------------------------------------------------
+// v1.2.174: Paths are shown as Windows writes them
 // v1.2.156: Our own modal in place of Qt's
 // v1.0.139: Localization is called Regional Formats
 // v0.2.107: Searches in files of a macro are recorded and played
@@ -52,14 +54,14 @@ void Finder::followFolder()
 std::optional<FilesIn> Finder::filesWanted(const QString &name)
 {
     QString folder = m_options.folder.trimmed();
-    if (folder == QLatin1String("~") || folder.startsWith(QLatin1String("~/")))
+    if (folder == QLatin1String("~") || QDir::fromNativeSeparators(folder).startsWith(QLatin1String("~/")))
         folder.replace(0, 1, QDir::homePath());
     if (folder.isEmpty()) {
         showResult(ResultLine::Kind::Problem, tr("%1: Choose the folder to search.").arg(name));
         return std::nullopt;
     }
     if (!QDir::isAbsolutePath(folder) || !QFileInfo(folder).isDir()) {
-        showResult(ResultLine::Kind::Problem, tr("%1: The folder \"%2\" doesn't exist.").arg(name, folder));
+        showResult(ResultLine::Kind::Problem, tr("%1: The folder \"%2\" doesn't exist.").arg(name, shownPath(folder)));
         return std::nullopt;
     }
     return FilesIn{QDir::cleanPath(folder), FileFilters(m_options.filters), m_options.isInSubFolders, m_options.isInHiddenFolders};
@@ -132,8 +134,8 @@ void Finder::replaceInFiles()
     const ReplaceInFiles::Wanted wanted{.options = m_options, .query = query, .where = *where, .rules = m_decodeRules, .oldVersion = m_oldVersion};
     const Question question{.kind = Question::Kind::Warning,
                             .title = name,
-                            .text = (filters.isEmpty() ? tr("Replace all occurrences in: %1, for every file?").arg(where->folder)
-                                                       : tr("Replace all occurrences in: %1, for files: %2?").arg(where->folder, filters))
+                            .text = (filters.isEmpty() ? tr("Replace all occurrences in: %1, for every file?").arg(shownPath(where->folder))
+                                                       : tr("Replace all occurrences in: %1, for files: %2?").arg(shownPath(where->folder), filters))
                                     + QStringLiteral("\n\n") + tr("Files on disk are changed at once, and Undo doesn't bring them back."),
                             .answers = {Answer::Replace, Answer::Cancel},
                             .defaultAnswer = Answer::Cancel};
@@ -159,7 +161,7 @@ void Finder::showFilesProgress()
         // The keyboard stays where the user is.
         m_progress->setAttribute(Qt::WA_ShowWithoutActivating, !m_window->isActiveWindow());
     }
-    m_progress->showProgress(progress.folder, progress.file, number(progress.hits), progress.done, progress.files);
+    m_progress->showProgress(shownPath(progress.folder), progress.file, number(progress.hits), progress.done, progress.files);
     if (isNew)
         m_progress->show();
 }
@@ -201,51 +203,51 @@ void Finder::showReplacedInFiles(const ReplaceInFiles::Summary &summary)
     for (const ReplaceInFiles::NotReplaced &each : summary.notReplaced) {
         switch (each.problem) {
         case ReplaceInFiles::Problem::ReadOnly:
-            problems += tr("%1: it is read-only.").arg(each.path);
+            problems += tr("%1: it is read-only.").arg(shownPath(each.path));
             break;
         case ReplaceInFiles::Problem::Encoding:
-            problems += tr("%1: its encoding, %2, can't hold the new text.").arg(each.path, each.encoding);
+            problems += tr("%1: its encoding, %2, can't hold the new text.").arg(shownPath(each.path), each.encoding);
             break;
         case ReplaceInFiles::Problem::Bytes:
-            problems += tr("%1: it holds bytes that don't belong to its encoding, %2.").arg(each.path, each.encoding);
+            problems += tr("%1: it holds bytes that don't belong to its encoding, %2.").arg(shownPath(each.path), each.encoding);
             break;
         case ReplaceInFiles::Problem::TooLarge:
-            problems += tr("%1: its text would become larger than 2 GB.").arg(each.path);
+            problems += tr("%1: its text would become larger than 2 GB.").arg(shownPath(each.path));
             break;
         case ReplaceInFiles::Problem::TooLong:
-            problems += tr("%1: the regular expression takes too long in it.").arg(each.path);
+            problems += tr("%1: the regular expression takes too long in it.").arg(shownPath(each.path));
             break;
         case ReplaceInFiles::Problem::Changed:
-            problems += tr("%1: another program changed it meanwhile.").arg(each.path);
+            problems += tr("%1: another program changed it meanwhile.").arg(shownPath(each.path));
             break;
         case ReplaceInFiles::Problem::DiskFull:
-            problems += tr("%1: the disk is full.").arg(each.path);
+            problems += tr("%1: the disk is full.").arg(shownPath(each.path));
             break;
         case ReplaceInFiles::Problem::OldVersion:
-            problems += tr("%1: its old version could not be kept in \"%2\".").arg(each.path, each.encoding);
+            problems += tr("%1: its old version could not be kept in \"%2\".").arg(shownPath(each.path), shownPath(each.encoding));
             break;
         case ReplaceInFiles::Problem::Failed:
-            problems += tr("%1: it can't be written. Its folder may not take new files.").arg(each.path);
+            problems += tr("%1: it can't be written. Its folder may not take new files.").arg(shownPath(each.path));
             break;
         }
     }
     // The files that are open: the text in their tab is replaced, with Undo. After Cancel nothing changes any more.
     for (const ReplaceInFiles::InTab &each : summary.isStopped ? std::vector<ReplaceInFiles::InTab>() : summary.inTabs) {
         if (each.document == nullptr) {
-            problems += tr("%1: its tab was closed meanwhile.").arg(each.path);
+            problems += tr("%1: its tab was closed meanwhile.").arg(shownPath(each.path));
             continue;
         }
         try {
             const WaitCursor cursor(true);
             const qint64 before = replaced;
-            if (const QString problem = replaceInTab(each.document, each.path, summary.wanted.options, summary.wanted.query, replaced); !problem.isEmpty())
+            if (const QString problem = replaceInTab(each.document, shownPath(each.path), summary.wanted.options, summary.wanted.query, replaced); !problem.isEmpty())
                 problems += problem;
             if (replaced > before) {
                 ++files;
                 ++waiting;
             }
         } catch (const text_search::TakesTooLong &) {
-            problems += tr("%1: the regular expression takes too long in it.").arg(each.path);
+            problems += tr("%1: the regular expression takes too long in it.").arg(shownPath(each.path));
         }
     }
     QString result = tr("Replaced %1 in %2.", "312 occurrences / 14 files")

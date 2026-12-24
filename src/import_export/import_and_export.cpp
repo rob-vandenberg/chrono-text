@@ -24,6 +24,7 @@
 #include "editor_themes/theme_files.h"
 #include "editor_themes/theme_folder.h"
 #include "editor_themes/theme_json.h"
+#include "files_on_disk/shown_path.h"
 #include "import_export/export_window.h"
 #include "import_export/imported_file.h"
 #include "import_export/import_window.h"
@@ -40,9 +41,10 @@
 #include <optional>
 
 // --- Version ------------------------------------------------------------
-// import_and_export.cpp 1.2.162
+// import_and_export.cpp 1.2.174
 
 // --- Version history ----------------------------------------------------
+// v1.2.174: Paths are shown as Windows writes them
 // v1.2.162: Comment: the window is called Preferences
 // v1.2.160: Files with clear names and places
 // v1.2.156: The shared CDialogBox
@@ -177,7 +179,7 @@ void ImportAndExport::import(const std::vector<const ImportedPart *> &parts, Imp
         if (const std::optional<LayeredTheme> theme = theme_files::from(part->text, part->theme); theme && theme_files::save(part->theme, *theme))
             hasTheme = true;
         else
-            failed.append(text(QT_TRANSLATE_NOOP("Import", "Theme \"%1\": the file %2 can't be written")).arg(text_themes::shownName(part->theme), text_themes::ownFile(part->theme)));
+            failed.append(text(QT_TRANSLATE_NOOP("Import", "Theme \"%1\": the file %2 can't be written")).arg(text_themes::shownName(part->theme), shownPath(text_themes::ownFile(part->theme))));
     }
     if (hasTheme)
         m_styler.readThemesAgain();
@@ -212,7 +214,7 @@ QStringList ImportAndExport::keep(const WithWindow &with, const ImportedPart &pa
     }
     if (isKept)
         return notes;
-    failed.append(text(QT_TRANSLATE_NOOP("Import", "%1: the file %2 can't be written")).arg(name, m_settings.fileName()));
+    failed.append(text(QT_TRANSLATE_NOOP("Import", "%1: the file %2 can't be written")).arg(name, shownPath(m_settings.fileName())));
     return {};
 }
 

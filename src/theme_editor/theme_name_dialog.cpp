@@ -17,6 +17,7 @@
 
 #include "theme_editor/theme_name_dialog.h"
 
+#include "chrono/dialog/file_name.h"
 #include "chrono/dialog/c_wrapped_label.h"
 #include "editor_themes/theme_folder.h"
 #include "chrono/look/scaled_sizes.h"
@@ -32,9 +33,10 @@
 #include <QVBoxLayout>
 
 // --- Version ------------------------------------------------------------
-// theme_name_dialog.cpp 1.2.162
+// theme_name_dialog.cpp 1.2.174
 
 // --- Version history ----------------------------------------------------
+// v1.2.174: A name that no file can have, in one place
 // v1.2.162: Its buttons have the icons of the library; the message stands in the room above the buttons
 // v1.2.160: Files with clear names and places
 // v1.2.156: On the shared CDialogWindow
@@ -153,7 +155,7 @@ void ThemeNameDialog::showProblem()
         m_problem->setText(tr("Type a name."));
         break;
     case theme_folder::NameProblem::NoFileName:
-        m_problem->setText(tr("A name can't start with a dot or have a / in it."));
+        m_problem->setText(name().startsWith(QLatin1Char('.')) || chrono::canBeFileName(name()) ? tr("A name can't start with a dot or have a / in it.") : tr("A file can't have this name."));
         break;
     case theme_folder::NameProblem::TooLong:
         m_problem->setText(tr("This name is too long."));

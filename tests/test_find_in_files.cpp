@@ -15,6 +15,7 @@
 // You should have received a copy of the GNU Affero General Public License
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 
+#include "files_on_disk/shown_path.h"
 #include "application_setup.h"
 #include "documents/document.h"
 #include "documents/document_tabs.h"
@@ -62,9 +63,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_find_in_files.cpp 1.2.172
+// test_find_in_files.cpp 1.2.174
 
 // --- Version history ----------------------------------------------------
+// v1.2.174: Paths are shown as Windows writes them
 // v1.2.172: Also runs on Windows
 // v1.2.156: Find closes while a dialog is open
 // v1.0.133: Uses the Chrono C++ library
@@ -308,7 +310,7 @@ void TestFindInFiles::aFolderIsSearchedOnce()
     QVERIFY(QFile::link(path(""), path("z/round")));      // round and round
     QVERIFY(QFile::link(path("gone"), path("nowhere")));
     search("garden");
-    QCOMPARE(rows(), QStringList({"Search \"garden\" (1 hit in 1 file of 1 searched) [Normal]", " " + path("z/a.txt") + " (1 hit)", "\tLine 1: garden"}));
+    QCOMPARE(rows(), QStringList({"Search \"garden\" (1 hit in 1 file of 1 searched) [Normal]", " " + shownPath(path("z/a.txt")) + " (1 hit)", "\tLine 1: garden"}));
 }
 
 void TestFindInFiles::everyEncodingIsRead()
@@ -369,8 +371,8 @@ void TestFindInFiles::theFilesOfAFolderAreSearched()
     run(Command::FindInFiles);
     QCOMPARE(m_window->finder()->options().text, QString("garden"));
     search("garden");
-    QCOMPARE(rows(), QStringList({"Search \"garden\" (4 hits in 3 files of 4 searched) [Normal]", " " + path("a.txt") + " (2 hits)", "\tLine 1: one garden",
-                                  "\tLine 2: and a Garden", " " + path("area.txt") + " (1 hit)", "\tLine 1: garden in the text", " " + path("sub/c.txt") + " (1 hit)",
+    QCOMPARE(rows(), QStringList({"Search \"garden\" (4 hits in 3 files of 4 searched) [Normal]", " " + shownPath(path("a.txt")) + " (2 hits)", "\tLine 1: one garden",
+                                  "\tLine 2: and a Garden", " " + shownPath(path("area.txt")) + " (1 hit)", "\tLine 1: garden in the text", " " + shownPath(path("sub/c.txt")) + " (1 hit)",
                                   QString::fromUtf8("\tLine 1: \xC3\xA9garden")}));
     QVERIFY(!window()->isVisible() && m_window->resultsPanel()->isVisible());
     QTRY_VERIFY(list()->textArea()->hasFocus());
@@ -431,7 +433,7 @@ void TestFindInFiles::anUnsavedTabIsSearchedAsItIs()
     open("a.txt");
     area()->send(SCI_INSERTTEXT, 0, reinterpret_cast<Scintilla::sptr_t>("rose and "));
     search("rose");
-    QCOMPARE(rows().mid(0, 3), QStringList({"Search \"rose\" (1 hit in 1 file of 1 searched) [Normal]", " " + path("a.txt") + " (1 hit)", "\tLine 1: rose and tulip"}));
+    QCOMPARE(rows().mid(0, 3), QStringList({"Search \"rose\" (1 hit in 1 file of 1 searched) [Normal]", " " + shownPath(path("a.txt")) + " (1 hit)", "\tLine 1: rose and tulip"}));
     area()->send(SCI_INSERTTEXT, 0, reinterpret_cast<Scintilla::sptr_t>("red "));
     run(Command::NextResult);
     QCOMPARE(text_search::selection(area()), Range({4, 8}));
@@ -462,7 +464,7 @@ void TestFindInFiles::aFolderThatDoesNotExist()
     setUp("garden");
     window()->setFolder(path("gone"));
     button("Find All")->click();
-    QCOMPARE(result(), QString("Find in Files: The folder \"%1\" doesn't exist.").arg(path("gone")));
+    QCOMPARE(result(), QString("Find in Files: The folder \"%1\" doesn't exist.").arg(shownPath(path("gone"))));
     QVERIFY(list()->isEmpty() && button("Find All")->isEnabled());
     window()->setFolder("");
     button("Find All")->click();
@@ -480,9 +482,9 @@ void TestFindInFiles::theFieldsAreRemembered()
     search("garden", "*.h");
     startProgram();
     run(Command::FindInFiles);
-    QCOMPARE(field<QComboBox>("folder")->lineEdit()->text(), path(""));
+    QCOMPARE(field<QComboBox>("folder")->lineEdit()->text(), shownPath(path("")));
     QCOMPARE(window()->filterHistory(), QStringList({"*.h", "*.cpp", "*.txt"}));
-    QCOMPARE(window()->folderHistory(), QStringList({path("")}));
+    QCOMPARE(window()->folderHistory(), QStringList({shownPath(path(""))}));
     window()->close();
     change([](SearchPage *page) {
         page->filtersBox()->setValue(2);
@@ -501,15 +503,15 @@ void TestFindInFiles::itStartsInTheFolderOfTheFile()
     open("sub/a.txt");
     const auto folder = [this] { return field<QComboBox>("folder")->lineEdit()->text(); };
     run(Command::FindInFiles);
-    QCOMPARE(folder(), path("sub"));  // there was none yet
+    QCOMPARE(QDir::fromNativeSeparators(folder()), path("sub"));  // there was none yet
     window()->setFolder(path("other"));
     window()->close();
     run(Command::FindInFiles);
-    QCOMPARE(folder(), path("other"));
+    QCOMPARE(QDir::fromNativeSeparators(folder()), path("other"));
     window()->close();
     change([](SearchPage *page) { page->currentFolderBox()->click(); });
     run(Command::FindInFiles);
-    QCOMPARE(folder(), path("sub"));
+    QCOMPARE(QDir::fromNativeSeparators(folder()), path("sub"));
 }
 
 void TestFindInFiles::theFolderOfTheFileHasAButton()
@@ -526,7 +528,7 @@ void TestFindInFiles::theFolderOfTheFileHasAButton()
     open("sub/a.txt");
     QVERIFY(ofFile->isEnabled());
     ofFile->click();
-    QCOMPARE(field<QComboBox>("folder")->lineEdit()->text(), path("sub"));
+    QCOMPARE(field<QComboBox>("folder")->lineEdit()->text(), shownPath(path("sub")));
 }
 
 void TestFindInFiles::aLongSearchShowsItsPlace()

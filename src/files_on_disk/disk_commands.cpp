@@ -17,12 +17,14 @@
 
 #include "files_on_disk/disk_commands.h"
 
+#include "chrono/dialog/file_name.h"
 #include "documents/document.h"
 #include "documents/document_tabs.h"
 #include "documents/file_commands.h"
 #include "documents/questions.h"
 #include "files_on_disk/file_rename.h"
 #include "files_on_disk/rename_window.h"
+#include "files_on_disk/shown_path.h"
 
 #include <QAction>
 #include <QDir>
@@ -34,9 +36,10 @@
 #include <array>
 
 // --- Version ------------------------------------------------------------
-// disk_commands.cpp 1.2.172
+// disk_commands.cpp 1.2.174
 
 // --- Version history ----------------------------------------------------
+// v1.2.174: Names that Windows keeps for itself; paths as Windows writes them
 // v1.2.172: The characters a name can't have on Windows
 // v0.2.89: Initial release
 
@@ -117,13 +120,8 @@ QString DiskCommands::problemWith(const Document *document, const QString &name)
     }
     if (name.contains(QLatin1Char('/')))
         return tr("A name can't have a \"/\" in it.");
-#ifdef Q_OS_WIN
-    // No file can have these in its name there, and a "\\" would bring it to another folder.
-    if (std::any_of(name.begin(), name.end(), [](QChar each) { return each < QLatin1Char(' ') || QStringLiteral("\\:*?\"<>|").contains(each); }))
-        return tr("A file can't have this name.");
-#endif
     constexpr int longest = 255;  // bytes
-    if (name == QLatin1String(".") || name == QLatin1String("..") || QFile::encodeName(name).size() > longest)
+    if (!chrono::canBeFileName(name) || QFile::encodeName(name).size() > longest)
         return tr("A file can't have this name.");
     const QString path = QFileInfo(document->path()).dir().filePath(name);
     if (isNameTaken(document->path(), path))
@@ -146,7 +144,7 @@ QString DiskCommands::renameTo(Document *document, const QString &name)
     case RenameResult::Exists:
         return tr("\"%1\" exists already.").arg(name);
     case RenameResult::Gone:
-        return tr("The file \"%1\" doesn't exist any more.").arg(document->path());
+        return tr("The file \"%1\" doesn't exist any more.").arg(shownPath(document->path()));
     case RenameResult::Failed:
         break;
     }
@@ -164,7 +162,7 @@ void DiskCommands::moveToTrash(Document *document)
         m_parts.files->askQuestion(problem);
     };
     if (!QFileInfo(path).isSymLink() && !QFileInfo::exists(path)) {
-        tell(tr("The file \"%1\" doesn't exist any more.").arg(path));
+        tell(tr("The file \"%1\" doesn't exist any more.").arg(shownPath(path)));
         return;
     }
     Question question;
@@ -178,7 +176,7 @@ void DiskCommands::moveToTrash(Document *document)
     if (m_parts.files->askQuestion(question) != Answer::Yes || open.isNull())
         return;
     if (!m_opener.desktop().moveToTrash(path)) {
-        tell(tr("\"%1\" can't be moved to the trash. Perhaps its drive has no trash, or you may not change its folder. The file is still there.").arg(path));
+        tell(tr("\"%1\" can't be moved to the trash. Perhaps its drive has no trash, or you may not change its folder. The file is still there.").arg(shownPath(path)));
         return;
     }
     m_parts.files->removeTrashed(document);

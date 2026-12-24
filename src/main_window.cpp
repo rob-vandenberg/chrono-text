@@ -1,4 +1,5 @@
 #include "chrono/dialog/c_window_blocker.h"
+#include "files_on_disk/shown_path.h"
 #include "main_window.h"
 
 #include "tabs/area_commands.h"
@@ -106,9 +107,10 @@
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// main_window.cpp 1.2.162
+// main_window.cpp 1.2.174
 
 // --- Version history ----------------------------------------------------
+// v1.2.174: Paths are shown as Windows writes them
 // v1.2.162: Comment: the window is called Preferences
 // v1.2.160: Files with clear names and places
 // v1.2.156: A dialog box for each step of an update; the About box keeps its place by itself; our own modal in place of Qt's
@@ -575,7 +577,7 @@ void MainWindow::showTitle()
     if (document == nullptr)
         return;
     // As the reference program: the full path, or only the name where the settings say so, an asterisk in front for unsaved changes, then the program's name.
-    const QString name = document->isNew() || m_hasShortTitle ? document->displayName() : document->path();
+    const QString name = document->isNew() || m_hasShortTitle ? document->displayName() : chrono_text::shownPath(document->path());
     setWindowTitle((document->isUnsaved() ? QStringLiteral("*") : QString()) + name + QStringLiteral(" - Chrono Text"));
 }
 

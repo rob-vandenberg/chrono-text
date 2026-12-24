@@ -15,6 +15,7 @@
 // You should have received a copy of the GNU Affero General Public License
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 
+#include "files_on_disk/shown_path.h"
 #include "chrono/dialog/c_window_blocker.h"
 #include "application_setup.h"
 #include "chrono/dialog/c_dialog_box.h"
@@ -57,9 +58,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_settings_of_window.cpp 1.2.156
+// test_settings_of_window.cpp 1.2.174
 
 // --- Version history ----------------------------------------------------
+// v1.2.174: Paths are shown as Windows writes them
 // v1.2.156: The boxes are a CDialogBox
 // v1.0.133: Uses the Chrono C++ library
 // v0.3.128: Multi-instance after Tabs; the tray and sounds moved away
@@ -553,13 +555,13 @@ void TestSettingsOfWindow::theTitleHasOnlyTheFileName()
     file.write("text");
     file.close();
     m_window->fileCommands()->openPaths({path});
-    QCOMPARE(m_window->windowTitle(), path + " - Chrono Text");
+    QCOMPARE(m_window->windowTitle(), shownPath(path) + " - Chrono Text");
     menusPage()->titleBox()->setChecked(true);
     QCOMPARE(m_window->windowTitle(), QString("notes.txt - Chrono Text"));
     m_window->textArea()->send(SCI_INSERTTEXT, 0, reinterpret_cast<Scintilla::sptr_t>("x"));
     QCOMPARE(m_window->windowTitle(), QString("*notes.txt - Chrono Text"));
     menusPage()->titleBox()->setChecked(false);
-    QCOMPARE(m_window->windowTitle(), "*" + path + " - Chrono Text");
+    QCOMPARE(m_window->windowTitle(), "*" + shownPath(path) + " - Chrono Text");
 }
 
 void TestSettingsOfWindow::everythingIsKeptForTheNextStart()

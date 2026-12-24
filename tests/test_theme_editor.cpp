@@ -15,6 +15,7 @@
 // You should have received a copy of the GNU Affero General Public License
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 
+#include "files_on_disk/shown_path.h"
 #include "settings/settings_folder.h"
 #include "chrono/dialog/c_window_blocker.h"
 #include "theme_editor_fixture.h"
@@ -32,9 +33,10 @@
 #include <QSpinBox>
 
 // --- Version ------------------------------------------------------------
-// test_theme_editor.cpp 1.2.172
+// test_theme_editor.cpp 1.2.174
 
 // --- Version history ----------------------------------------------------
+// v1.2.174: Paths are shown as Windows writes them
 // v1.2.172: Also runs on Windows
 // v1.2.162: Where a color comes from stands to the right of it
 // v1.2.160: Files with clear names and places
@@ -729,7 +731,7 @@ void TestThemeEditor::aDamagedFileIsNotWrittenOver()
     write(folder() + "themes/chrono-light.json", damaged);
     reopen();
     QVERIFY(!page()->damagedNote()->isHidden());
-    QCOMPARE(page()->damagedNote()->text(), "This theme file is damaged: " + settings_folder::folder() + "themes/chrono-light.json");
+    QCOMPARE(page()->damagedNote()->text(), "This theme file is damaged: " + shownPath(settings_folder::folder() + "themes/chrono-light.json"));
     for (const QWidget *each : std::initializer_list<QWidget *>{page()->textColor()->button(), page()->backgroundColor()->button(), page()->fontList(),
                                                               page()->sizeBox(), page()->boldBox(), window()->applyButton()})
         QVERIFY(!each->isEnabled());

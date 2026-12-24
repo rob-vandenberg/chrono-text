@@ -18,6 +18,7 @@
 #include "search_results/find_all.h"
 
 #include "documents/document.h"
+#include "files_on_disk/shown_path.h"
 #include "search_results/results_panel.h"
 
 #include <ScintillaEditBase.h>
@@ -29,9 +30,10 @@
 #include <atomic>
 
 // --- Version ------------------------------------------------------------
-// find_all.cpp 0.2.73
+// find_all.cpp 1.2.174
 
 // --- Version history ----------------------------------------------------
+// v1.2.174: Paths are shown as Windows writes them
 // v0.2.73: Find in Files
 // v0.2.72: Initial release
 
@@ -109,7 +111,7 @@ void FindAll::goOn()
         ++m_results.searched;
         const text_search::TextPart text = text_search::textIn(document->textArea());
         m_job = std::make_unique<Job>();
-        m_job->file = std::make_shared<FoundFile>(document->isNew() ? document->displayName() : document->path(), document->path());
+        m_job->file = std::make_shared<FoundFile>(document->isNew() ? document->displayName() : shownPath(document->path()), document->path());
         m_job->file->follow(m_waiting[m_next - 1], true);
         m_job->text = std::make_unique<TextInMemory>(QByteArray(text.bytes, text.length), wordCharactersOf(document->textArea()));
         m_job->query = m_query;

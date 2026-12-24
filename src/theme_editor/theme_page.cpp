@@ -16,6 +16,7 @@
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 #include "search_results/result_look.h"
+#include "files_on_disk/shown_path.h"
 #include "theme_editor/theme_page.h"
 
 #include "documents/line_spacing.h"
@@ -49,9 +50,10 @@
 #include <tuple>
 
 // --- Version ------------------------------------------------------------
-// theme_page.cpp 1.2.166
+// theme_page.cpp 1.2.174
 
 // --- Version history ----------------------------------------------------
+// v1.2.174: Paths are shown as Windows writes them
 // v1.2.166: The sample of all languages keeps its height when a box is ticked too
 // v1.2.165: The sample of all languages keeps its height with one value for all styles too
 // v1.2.164: The page of all languages needs no scroll bar; no color stands in the code
@@ -570,7 +572,7 @@ int ThemePage::heightOfMissingRows() const
 void ThemePage::showNotes(bool isSameForAll)
 {
     const bool isDamaged = m_edited.isDamaged();
-    m_damaged->setText(isDamaged ? QCoreApplication::translate("ThemeEditor", "This theme file is damaged: %1").arg(text_themes::ownFile(m_edited.name())) : QString());
+    m_damaged->setText(isDamaged ? QCoreApplication::translate("ThemeEditor", "This theme file is damaged: %1").arg(shownPath(text_themes::ownFile(m_edited.name()))) : QString());
     m_damaged->setVisible(isDamaged);
     m_everywhere->setVisible(m_part.language.isEmpty() && !m_language.isEmpty());
     m_note->setText(QCoreApplication::translate("ThemeEditor", "What is grey is the same for all styles, see \"All languages\"."));

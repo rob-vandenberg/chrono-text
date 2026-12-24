@@ -20,6 +20,7 @@
 #include "editor_themes/own_parts.h"
 #include "editor_themes/part_colors.h"
 #include "documents/text_styler.h"
+#include "files_on_disk/desktop_programs.h"
 #include "highlights/link_finder.h"
 #include "search/match_background.h"
 #include "search/text_in_view.h"
@@ -36,9 +37,10 @@
 #include <array>
 
 // --- Version ------------------------------------------------------------
-// text_links.cpp 1.2.160
+// text_links.cpp 1.2.174
 
 // --- Version history ----------------------------------------------------
+// v1.2.174: Windows: a program is known as Windows knows it
 // v1.2.160: Files with clear names and places
 // v0.2.101: The link under the mouse keeps its color when that of the theme is switched off
 // v0.2.99: Links have the color of the theme, also without the mouse
@@ -54,8 +56,11 @@ using text_search::Position;
 using text_search::Range;
 
 // Whether the desktop would start this file in place of showing it.
-bool isProgram(const QFileInfo &file)
+bool isStarted(const QFileInfo &file)
 {
+#ifdef Q_OS_WIN
+    return isProgram(file.filePath());
+#else
     constexpr std::array<const char *, 11> kinds{"application/x-executable", "application/x-sharedlib", "application/x-shellscript", "application/x-desktop",
                                                 "application/vnd.appimage", "application/x-java-archive", "application/x-msdownload", "application/x-ms-dos-executable",
                                                 "application/vnd.microsoft.portable-executable", "application/x-perl",
@@ -68,6 +73,7 @@ bool isProgram(const QFileInfo &file)
         return false;
     QFile script(file.filePath());
     return type.isDefault() || (script.open(QIODevice::ReadOnly) && script.read(2) == "#!");
+#endif
 }
 
 } // namespace
@@ -210,7 +216,7 @@ QUrl TextLinks::toOpen(const QString &address)
     if (!url.isLocalFile())
         return url;
     const QFileInfo file(url.toLocalFile());
-    if (file.isFile() && isProgram(file))
+    if (file.isFile() && isStarted(file))
         return QUrl::fromLocalFile(file.absolutePath());
     return file.exists() ? QUrl::fromLocalFile(file.absoluteFilePath()) : QUrl();
 }

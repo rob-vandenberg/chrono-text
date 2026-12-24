@@ -15,6 +15,7 @@
 // You should have received a copy of the GNU Affero General Public License
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 
+#include "files_on_disk/shown_path.h"
 #include "application_setup.h"
 #include "documents/bookmarks.h"
 #include "documents/document.h"
@@ -59,9 +60,10 @@
 #include <optional>
 
 // --- Version ------------------------------------------------------------
-// test_tab_areas.cpp 1.0.137
+// test_tab_areas.cpp 1.2.174
 
 // --- Version history ----------------------------------------------------
+// v1.2.174: Paths are shown as Windows writes them
 // v1.0.137: The standard text area scaling is +1
 // v1.0.133: Uses the Chrono C++ library
 // v0.2.121: One zoom for both areas; Synchronize Zoom is gone
@@ -380,7 +382,7 @@ void TestTabAreas::theCommandsFollowTheFocus()
     QCOMPARE(names(0), QString("Ab"));
     QCOMPARE(tabs()->areaInUse(), 0);
     QCOMPARE(tabs()->current(), named('a'));
-    QCOMPARE(m_window->windowTitle(), path("a.txt") + " - Chrono Text");
+    QCOMPARE(m_window->windowTitle(), shownPath(path("a.txt")) + " - Chrono Text");
 }
 
 void TestTabAreas::commandsForAllTakeACloneOnce()

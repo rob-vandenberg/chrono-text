@@ -21,6 +21,7 @@
 #include "documents/document_tabs.h"
 #include "documents/file_commands.h"
 #include "documents/text_styler.h"
+#include "files_on_disk/shown_path.h"
 #include "language_switch.h"
 #include "search/text_search.h"
 #include "search/wait_cursor.h"
@@ -39,9 +40,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// results_panel.cpp 1.0.139
+// results_panel.cpp 1.2.174
 
 // --- Version history ----------------------------------------------------
+// v1.2.174: Paths are shown as Windows writes them
 // v1.0.139: Localization is called Regional Formats
 // v0.2.72: Initial release
 
@@ -162,7 +164,7 @@ void ResultsPanel::goTo(const ResultList::Result &result)
             return;
         }
         if (!QFileInfo(result.file->path()).exists()) {
-            m_showProblem(tr("The file \"%1\" isn't there any more.").arg(result.file->path()));
+            m_showProblem(tr("The file \"%1\" isn't there any more.").arg(shownPath(result.file->path())));
             return;
         }
         document = m_files->openPath(result.file->path());
@@ -181,7 +183,7 @@ void ResultsPanel::openSelectedPaths()
         if (QFileInfo(path).exists())
             m_files->openPath(path);
         else
-            m_showProblem(tr("The file \"%1\" isn't there any more.").arg(path));
+            m_showProblem(tr("The file \"%1\" isn't there any more.").arg(shownPath(path)));
     }
 }
 
@@ -215,7 +217,7 @@ QMenu *ResultsPanel::showMenu(const QPoint &place)
     menu->addSeparator();
     add(tr("Copy"), text_search::hasSelection(m_list->textArea()), [this] { m_list->copy(); });
     add(tr("Copy Selected Line(s)"), !m_list->selectedLines().isEmpty(), [this, copyText] { copyText(m_list->selectedLines()); });
-    add(tr("Copy Selected Pathname(s)"), hasPaths, [this, copyText] { copyText(m_list->selectedPaths().join(u'\n')); });
+    add(tr("Copy Selected Pathname(s)"), hasPaths, [this, copyText] { copyText(shownPath(m_list->selectedPaths().join(u'\n'))); });
     add(tr("Select all"), hasRows, [this] { m_list->selectAll(); });
     add(tr("Clear all"), hasRows, [this] { m_list->clear(); });
     menu->addSeparator();

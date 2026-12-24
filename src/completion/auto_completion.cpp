@@ -38,9 +38,10 @@
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// auto_completion.cpp 1.2.160
+// auto_completion.cpp 1.2.174
 
 // --- Version history ----------------------------------------------------
+// v1.2.174: Paths with both separators
 // v1.2.160: Files with clear names and places
 // v0.2.106: Rests while a macro is recorded or played
 // v0.2.99: The colors of the theme
@@ -237,7 +238,7 @@ Suggestions AutoCompletion::pathSuggestions() const
     Suggestions result;
     for (const QString &name : found.names) {
         result.isComplete = result.isComplete || name == typed;
-        result.all.push_back({name, name.endsWith(u'/') ? Suggestion::Kind::Folder : Suggestion::Kind::File, start});
+        result.all.push_back({name, isSeparator(name.back()) ? Suggestion::Kind::Folder : Suggestion::Kind::File, start});
     }
     result.fitting = static_cast<int>(result.all.size());
     return result;
@@ -250,7 +251,7 @@ void AutoCompletion::showList(Asked asked)
     if (asked == Asked::Paths) {
         found = pathSuggestions();
         // Another part of the line than before, unless a folder was typed to its end.
-        const bool isBehindFolder = m_caret > 0 && area()->send(SCI_GETCHARAT, number(m_caret - 1)) == '/';
+        const bool isBehindFolder = m_caret > 0 && isSeparator(QLatin1Char(static_cast<char>(area()->send(SCI_GETCHARAT, number(m_caret - 1)))));
         if (isOpen && !found.all.empty() && found.all.front().start != m_start && !isBehindFolder)
             found.all.clear();
     } else {

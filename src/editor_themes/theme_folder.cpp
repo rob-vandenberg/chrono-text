@@ -17,6 +17,7 @@
 
 #include "editor_themes/theme_folder.h"
 
+#include "chrono/dialog/file_name.h"
 #include "editor_themes/text_theme.h"
 #include "editor_themes/theme_files.h"
 
@@ -28,9 +29,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// theme_folder.cpp 1.2.160
+// theme_folder.cpp 1.2.174
 
 // --- Version history ----------------------------------------------------
+// v1.2.174: A name that no file can have, in one place
 // v1.2.160: Files with clear names and places
 // v1.2.155: A theme is a JSON file; also reads the files of other programs
 // v0.1.66: The theme in a text
@@ -59,7 +61,7 @@ NameProblem problemOf(const QString &typed, const QString &renamed)
     const QString name = typed.trimmed();
     if (name.isEmpty())
         return NameProblem::Empty;
-    if (name.startsWith(QLatin1Char('.')) || std::any_of(name.begin(), name.end(), [](QChar each) { return each == QLatin1Char('/') || !each.isPrint(); }))
+    if (name.startsWith(QLatin1Char('.')) || std::any_of(name.begin(), name.end(), [](QChar each) { return each == QLatin1Char('/') || !each.isPrint(); }) || !chrono::canBeFileName(name))
         return NameProblem::NoFileName;
     if (fileOf(name).toUtf8().size() > longestFileName)
         return NameProblem::TooLong;

@@ -17,6 +17,8 @@
 
 #include "settings_pages/backup_page.h"
 
+#include "files_on_disk/shown_path.h"
+
 #include <QButtonGroup>
 #include <QCheckBox>
 #include <QLineEdit>
@@ -24,9 +26,10 @@
 #include <QVBoxLayout>
 
 // --- Version ------------------------------------------------------------
-// backup_page.cpp 0.2.98
+// backup_page.cpp 1.2.174
 
 // --- Version history ----------------------------------------------------
+// v1.2.174: Paths are shown as Windows writes them
 // v0.2.98: The fields for folders take the room in their row
 // v0.2.92: The settings work
 // v0.1.55: Initial release
@@ -50,7 +53,7 @@ BackupPage::BackupPage(FileCommands &files, QSettings &settings)
     connect(m_folder, &QLineEdit::textChanged, this, &BackupPage::take);
     connect(m_browse, &QPushButton::clicked, this, [this] {
         if (const QString folder = chooseFolder(QT_TRANSLATE_NOOP("Settings", "Folder:"), m_folder->text()); !folder.isEmpty())
-            m_folder->setText(folder);
+            m_folder->setText(shownPath(folder));
     });
 }
 
@@ -58,14 +61,14 @@ void BackupPage::show(const FileSettings &files)
 {
     m_kind->button(static_cast<int>(files.oldVersion))->setChecked(true);
     m_hasFolder->setChecked(files.hasOldVersionFolder);
-    m_folder->setText(files.oldVersionFolder);
+    m_folder->setText(shownPath(files.oldVersionFolder));
 }
 
 void BackupPage::read(FileSettings &files) const
 {
     files.oldVersion = static_cast<OldVersionRules::Kind>(m_kind->checkedId());
     files.hasOldVersionFolder = m_hasFolder->isChecked();
-    files.oldVersionFolder = m_folder->text();
+    files.oldVersionFolder = QDir::fromNativeSeparators(m_folder->text());
 }
 
 void BackupPage::showUsable()

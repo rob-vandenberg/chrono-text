@@ -18,6 +18,7 @@
 #include "view/text_summary.h"
 
 #include "documents/document.h"
+#include "files_on_disk/shown_path.h"
 
 #include <ScintillaEditBase.h>
 #include <Scintilla.h>
@@ -28,9 +29,10 @@
 #include <QStringList>
 
 // --- Version ------------------------------------------------------------
-// text_summary.cpp 1.0.139
+// text_summary.cpp 1.2.174
 
 // --- Version history ----------------------------------------------------
+// v1.2.174: Paths are shown as Windows writes them
 // v1.0.139: Localization is called Regional Formats
 // v0.2.81: Initial release
 
@@ -79,7 +81,7 @@ QString summaryText(const Document &document, const CRegionalFormats &regionalFo
     const auto add = [&](const char *name, const QString &value) { lines << translated(name) + QLatin1Char(' ') + value; };
     if (!document.isNew()) {
         const QFileInfo file(document.path());
-        add(QT_TRANSLATE_NOOP("Summary", "Path:"), document.path());
+        add(QT_TRANSLATE_NOOP("Summary", "Path:"), shownPath(document.path()));
         // Not every disk keeps when a file was made.
         if (const QDateTime created = file.birthTime(); created.isValid())
             add(QT_TRANSLATE_NOOP("Summary", "Created:"), moment(created));

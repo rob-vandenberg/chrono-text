@@ -21,6 +21,7 @@
 #include "chrono/dialog/c_dialog_box.h"
 #include "chrono/dialog/c_wrapped_label.h"
 #include "chrono/dialog/c_dialog_box.h"
+#include "files_on_disk/shown_path.h"
 #include "import_export/part_tick.h"
 #include "chrono/look/scaled_sizes.h"
 #include "chrono_library.h"
@@ -41,9 +42,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// export_window.cpp 1.2.162
+// export_window.cpp 1.2.174
 
 // --- Version history ----------------------------------------------------
+// v1.2.174: Paths are shown as Windows writes them
 // v1.2.162: Its buttons have the icons of the library
 // v1.2.156: On the shared CDialogWindow
 // v1.0.133: Uses the Chrono C++ library
@@ -181,7 +183,7 @@ void ExportWindow::accept()
     for (const ExportedFile *file : files) {
         const QString path = QDir(folder()).filePath(file->name);
         if (const QString reason = CSettingsFile::write(path, file->text); !reason.isEmpty())
-            failed.append(QStringLiteral("%1: %2").arg(path, reason));
+            failed.append(QStringLiteral("%1: %2").arg(shownPath(path), reason));
     }
     if (failed.isEmpty()) {
         CDialogWindow::accept();

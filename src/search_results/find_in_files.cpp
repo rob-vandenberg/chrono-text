@@ -20,6 +20,7 @@
 #include "documents/document.h"
 #include "documents/document_tabs.h"
 #include "documents/text_file.h"
+#include "files_on_disk/shown_path.h"
 #include "search_results/results_panel.h"
 
 #include <QFileInfo>
@@ -27,9 +28,10 @@
 
 
 // --- Version ------------------------------------------------------------
-// find_in_files.cpp 0.2.74
+// find_in_files.cpp 1.2.174
 
 // --- Version history ----------------------------------------------------
+// v1.2.174: Paths are shown as Windows writes them
 // v0.2.74: Replace in Files
 // v0.2.73: Initial release
 
@@ -121,7 +123,7 @@ void FindInFiles::start(const Wanted &wanted)
         if (realPath.isEmpty())
             continue;  // its file is gone
         const text_search::TextPart text = text_search::textIn(document->textArea());
-        SearchJob::OpenText open{std::make_shared<FoundFile>(document->path(), document->path()), QByteArray(text.bytes, text.length), wordCharactersOf(document->textArea())};
+        SearchJob::OpenText open{std::make_shared<FoundFile>(shownPath(document->path()), document->path()), QByteArray(text.bytes, text.length), wordCharactersOf(document->textArea())};
         open.file->follow(document, true);
         job->open.insert(realPath, open);
     }
@@ -147,7 +149,7 @@ void FindInFiles::finish(Job &ended)
     results.files.reserve(job.found.size());
     for (SearchJob::Found &each : job.found) {
         if (each.file == nullptr) {
-            each.file = std::make_shared<FoundFile>(each.path, each.path);
+            each.file = std::make_shared<FoundFile>(shownPath(each.path), each.path);
             if (Document *document = tabs.value(each.realPath); document != nullptr)
                 each.file->follow(document, false);
         }

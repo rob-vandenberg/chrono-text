@@ -21,6 +21,7 @@
 #include "documents/document_tab_bar.h"
 #include "documents/document_tabs.h"
 #include "documents/file_commands.h"
+#include "files_on_disk/shown_path.h"
 #include "language_switch.h"
 #include "chrono/look/program_scale.h"
 #include "chrono_library.h"
@@ -40,9 +41,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// document_list.cpp 1.1.153
+// document_list.cpp 1.2.174
 
 // --- Version history ----------------------------------------------------
+// v1.2.174: Paths are shown as Windows writes them
 // v1.1.153: The line between the areas in the colour of separators in a window
 // v1.0.133: Uses the Chrono C++ library
 // v0.2.101: A tab color that the theme has switched off
@@ -187,7 +189,7 @@ QString DocumentList::textOf(const Document *document, int column) const
     case Extension:
         return hasExtension ? file.suffix() : QString();
     default:
-        return document->isNew() ? QString() : QFileInfo(document->path()).absolutePath();
+        return document->isNew() ? QString() : shownPath(QFileInfo(document->path()).absolutePath());
     }
 }
 
@@ -212,7 +214,7 @@ QTreeWidgetItem *DocumentList::addRow(const Tab &tab)
     row->setData(0, tabRole, static_cast<int>(m_rows.size()));
     m_rows.emplace_back(document, area);
     row->setData(0, areaRole, area);
-    const QString whole = document->isNew() ? document->displayName() : document->path();
+    const QString whole = document->isNew() ? document->displayName() : shownPath(document->path());
     for (int column = 0; column < Columns; ++column) {
         row->setText(column, textOf(document, column));
         row->setToolTip(column, whole);

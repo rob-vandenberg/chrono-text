@@ -15,6 +15,7 @@
 // You should have received a copy of the GNU Affero General Public License
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 
+#include "files_on_disk/shown_path.h"
 #include "application_setup.h"
 #include "documents/document.h"
 #include "documents/document_tabs.h"
@@ -64,9 +65,10 @@
 
 
 // --- Version ------------------------------------------------------------
-// test_replace_in_files.cpp 1.2.172
+// test_replace_in_files.cpp 1.2.174
 
 // --- Version history ----------------------------------------------------
+// v1.2.174: Paths are shown as Windows writes them
 // v1.2.172: Also runs on Windows
 // v0.2.92: The old version of a file
 // v0.2.74: Initial release
@@ -287,7 +289,7 @@ void TestReplaceInFiles::theQuestionIsAskedOnce()
     m_answer = Answer::Cancel;
     replace("red", "blue");
     QCOMPARE(m_asked.size(), std::size_t(1));
-    QCOMPARE(m_asked[0].text, QString("Replace all occurrences in: %1, for every file?\n\nFiles on disk are changed at once, and Undo doesn't bring them back.").arg(QDir::cleanPath(path(""))));
+    QCOMPARE(m_asked[0].text, QString("Replace all occurrences in: %1, for every file?\n\nFiles on disk are changed at once, and Undo doesn't bring them back.").arg(shownPath(QDir::cleanPath(path("")))));
     QVERIFY(m_asked[0].answers == std::vector<Answer>({Answer::Replace, Answer::Cancel}) && m_asked[0].defaultAnswer == Answer::Cancel);
     QCOMPARE(read("a.txt") + read("b.txt"), QByteArray("red\nred\n"));
     QVERIFY(button("Replace in Files")->isEnabled() && window()->isVisible());
@@ -297,7 +299,7 @@ void TestReplaceInFiles::theQuestionIsAskedOnce()
     setUp("red", "blue", SearchMode::Normal, path("gone"));
     button("Replace in Files")->click();
     QVERIFY(m_asked.empty());
-    QCOMPARE(result(), QString("Replace in Files: The folder \"%1\" doesn't exist.").arg(path("gone")));
+    QCOMPARE(result(), QString("Replace in Files: The folder \"%1\" doesn't exist.").arg(shownPath(path("gone"))));
 }
 
 void TestReplaceInFiles::theFilesAreReplaced()
@@ -315,7 +317,7 @@ void TestReplaceInFiles::theFilesAreReplaced()
     QCOMPARE(read("sub/b.txt"), QByteArray("a blue red\n"));
     QCOMPARE(read("c.cpp"), QByteArray("red\n"));
     QCOMPARE(read("picture.txt").size(), 6);
-    QVERIFY(m_asked[0].text.contains("/files, for files: *.txt?"));
+    QVERIFY(m_asked[0].text.contains(shownPath("/files") + ", for files: *.txt?"));
     QCOMPARE(result(), QString("Replaced 3 occurrences in 2 files."));
     QVERIFY2(window()->result()->toolTip().contains("may not be read: 1"), qPrintable(window()->result()->toolTip()));
     QVERIFY(window()->isVisible());
@@ -397,7 +399,7 @@ void TestReplaceInFiles::whatMayNotBeWrittenIsNamed()
     QCOMPARE(read("a.txt") + read("only.txt") + read("shut/b.txt"), QByteArray("blue\nred\nred\n"));
     QCOMPARE(m_asked.size(), std::size_t(2));
     QCOMPARE(m_asked.back().text, QString("Replaced 1 occurrence in 1 file.\n\nNot replaced in:\n%1: it is read-only.\n%2: it can't be written. Its folder may not take new files.")
-                                      .arg(path("only.txt"), path("shut/b.txt")));
+                                      .arg(shownPath(path("only.txt")), shownPath(path("shut/b.txt"))));
     QVERIFY(QDir(path("shut")).entryList(QDir::AllEntries | QDir::Hidden | QDir::NoDotAndDotDot) == QStringList({"b.txt"}));
 }
 
@@ -452,7 +454,7 @@ void TestReplaceInFiles::aTabThatClosedMeanwhileIsNamed()
     m_window->documentTabs()->remove(tab);
     QTRY_VERIFY(button("Replace in Files")->isEnabled());
     QCOMPARE(read("a.txt"), QByteArray("red\n"));
-    QVERIFY(m_asked.back().text.endsWith(path("a.txt") + ": its tab was closed meanwhile."));
+    QVERIFY(m_asked.back().text.endsWith(shownPath(path("a.txt")) + ": its tab was closed meanwhile."));
 }
 
 void TestReplaceInFiles::cancelStopsBetweenTwoFiles()
@@ -532,7 +534,7 @@ void TestReplaceInFiles::theOldVersionIsKept()
     m_asked.clear();
     replace("green", "red");
     QCOMPARE(read("a.txt"), QByteArray("green"));
-    QVERIFY2(m_asked.back().text.contains(path("a.txt") + ": its old version could not be kept in \"" + path("b.txt") + "\"."), qPrintable(m_asked.back().text));
+    QVERIFY2(m_asked.back().text.contains(shownPath(path("a.txt")) + ": its old version could not be kept in \"" + shownPath(path("b.txt")) + "\"."), qPrintable(m_asked.back().text));
 }
 
 void TestReplaceInFiles::manyProblemsAreShortened()

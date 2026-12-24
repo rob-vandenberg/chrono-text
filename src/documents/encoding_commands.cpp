@@ -22,14 +22,16 @@
 #include "documents/document_file.h"
 #include "documents/encodings.h"
 #include "documents/file_commands.h"
+#include "files_on_disk/shown_path.h"
 
 #include <ScintillaEditBase.h>
 #include <Scintilla.h>
 
 // --- Version ------------------------------------------------------------
-// encoding_commands.cpp 0.2.81
+// encoding_commands.cpp 1.2.174
 
 // --- Version history ----------------------------------------------------
+// v1.2.174: Paths are shown as Windows writes them
 // v0.2.81: Not while the tab follows its file
 // v0.2.76: Comments, inserting, clipboard, On Selection, Paste Special and Read-Only
 // v0.0.14: Initial release
@@ -118,7 +120,7 @@ void EncodingCommands::readAgain(Document *document, const QString &encoding)
             Question error;
             error.kind = Question::Kind::Error;
             error.title = tr("ERROR");
-            error.text = tr("Cannot open file \"%1\".").arg(document->path());
+            error.text = tr("Cannot open file \"%1\".").arg(shownPath(document->path()));
             m_files->askQuestion(error);
             return;
         }

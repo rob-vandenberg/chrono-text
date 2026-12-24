@@ -1378,3 +1378,20 @@ it. Commands are named by their Scintilla names.
    with unsaved changes whose file is open there with changes of its own, or its text can't be read. Its other windows, such as Preferences and Find, take no tab and refuse it too. On another program, as on the desktop, a tab always opens a new window. The refused tab stays where it was and no new window starts. A tab leaves its window
    only when the other window has said that it has it. While a dialog box or a window with fields is open, files dropped on the main window
    are refused too; text or a folder can still be dropped on a field of the open window.
+
+### On Windows
+
+Everything Chrono Text can do on Linux it can do on Windows, in the way that is usual there. What Windows doesn't have isn't shown. Where nothing is said here, both are the same.
+
+1. Words: "Recycle Bin" in place of "Trash" and "File Explorer" in place of "File Manager", in every menu, message and page.
+2. Paths are shown and copied with backslashes, `C:\work\notes.txt`. Where a path is typed, both slashes count. Files with a path longer than 260 characters open, save and rename as others (other programs often can't open them), and so do links and folders of the network. In a typed or selected path %APPDATA% and the like are filled in, as $HOME is on Linux.
+3. A file name that Windows keeps for itself (CON, NUL, COM1), one with a character it doesn't take, and one that ends in a dot or a space are refused with "A file can't have this name."
+4. A new file has the line endings of Windows, CR LF, until Preferences › Files › New files says otherwise.
+5. Saving keeps what the file had: hidden and the other attributes, the time it was made, and who may do what with it. A file that can't be replaced because another program has it open is written in place.
+6. Open in File Explorer opens the folder with the file selected. Open in Terminal starts Windows Terminal, else PowerShell 7, Windows PowerShell or the Command Prompt, in the folder of the file.
+7. Before Open in Default Viewer starts a program or a script, whatever Windows counts as one, a message asks first. View in a browser finds the browsers through Windows.
+8. Preferences › Files › File types shows for each kind which program opens it. Windows lets only the user choose that, so there are no ticks but a button to the page "Default apps" of Windows.
+9. Printing uses the print window of Windows, which blocks the program as every dialog box does. A cancelled print sends nothing. A printer that makes a file asks for its name; closing that window is a cancel, without a message.
+10. The text of the two default themes is in the font of Preferences, Cascadia Mono at first, as on Linux; Windows would have the Courier New they name. A font that is chosen stays.
+11. The accent color of the toolbar icons is that of Windows and follows it at once.
+12. The settings, themes and kept tabs are files in one folder of the user, never in the registry.

@@ -24,9 +24,10 @@
 class QUrl;
 
 // --- Version ------------------------------------------------------------
-// files_on_disk/desktop_programs.h 1.2.160
+// files_on_disk/desktop_programs.h 1.2.174
 
 // --- Version history ----------------------------------------------------
+// v1.2.174: The part for Windows has a file of its own
 // v1.2.160: Files with clear names and places
 // v0.2.89: The terminal, the trash and the program of a file
 // v0.2.85: Tells a program file from a document
@@ -40,7 +41,7 @@ struct Desktop {
     std::function<void(const QString &path)> showFile;   // its folder in the file manager, with the file selected when that is possible
     std::function<bool(const QString &folder)> openTerminal = {};
     std::function<bool(const QString &path)> moveToTrash = {};       // false: the file is still there
-    std::function<QString(const QString &path)> programFor = {};     // the desktop file of the program it opens in, such as "kate.desktop"
+    std::function<QString(const QString &path)> programFor = {};     // the desktop file of the program it opens in, such as "kate.desktop"; Windows: only ours
 };
 
 Desktop standardDesktop();

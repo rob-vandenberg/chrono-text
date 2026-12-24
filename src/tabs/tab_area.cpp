@@ -21,6 +21,7 @@
 #include "documents/pending_changes_dot.h"
 #include "chrono/look/program_scale.h"
 #include "chrono_library.h"
+#include "files_on_disk/shown_path.h"
 #include "tabs/tab_board.h"
 #include "tabs/tab_look.h"
 #include "chrono/look/toolbar_icon.h"
@@ -41,9 +42,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// tab_area.cpp 1.0.133
+// tab_area.cpp 1.2.174
 
 // --- Version history ----------------------------------------------------
+// v1.2.174: Paths are shown as Windows writes them
 // v1.0.133: Uses the Chrono C++ library
 // v0.3.127: A tab dragged out of the window can go to another instance
 // v0.2.92: A large file says so in its hint
@@ -449,7 +451,7 @@ void TabArea::showState(Document *document)
         return;
     QString name = tab_look::shortened(document->displayName(), m_settings.longestName);
     m_tabBar->setTabText(index, name.replace(QLatin1Char('&'), QStringLiteral("&&")));  // never a mnemonic
-    QString hint = document->isNew() ? document->displayName() : document->path();
+    QString hint = document->isNew() ? document->displayName() : shownPath(document->path());
     if (document->limits().has_value() || document->isForLargeText())
         hint += QLatin1Char('\n') + QCoreApplication::translate("Documents", "Large file: no language colors, and some functions are off");
     m_tabBar->setTabToolTip(index, hint);

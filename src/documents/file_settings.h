@@ -24,9 +24,10 @@
 class QSettings;
 
 // --- Version ------------------------------------------------------------
-// file_settings.h 1.2.162
+// file_settings.h 1.2.174
 
 // --- Version history ----------------------------------------------------
+// v1.2.174: The line ending of the system for a new file
 // v1.2.162: Comment: the window is called Preferences
 // v0.3.126: More than one instance
 // v0.2.92: Backup, large files and dropped folders
@@ -42,6 +43,8 @@ struct FileSettings {
     enum class StartFolder { OfCurrentFile, LastUsed, This };
     enum class Watch { CurrentFile, AllFiles, None };
     enum class LineEnding { Windows, Unix, Macintosh };
+    // What a new file gets on this system until the user chooses. The tests put their own in its place.
+    static LineEnding &usualLineEnding();
     enum class RecentShown { FileName, FullPath, Shortened };
     // One: a later start hands its files to the window that runs. AlwaysNew: every start has a window of its own. SessionInNew: a session file
     // opens in a window of its own, which saves it when it closes.
@@ -89,7 +92,7 @@ struct FileSettings {
     bool opensHugeWithoutAsking = false;
 
     // New files
-    LineEnding lineEnding = LineEnding::Unix;
+    LineEnding lineEnding = usualLineEnding();
     QString encoding = QStringLiteral("UTF-8");
     bool opensAsciiAsUtf8 = true;
     QString language = QStringLiteral("normal");

@@ -15,6 +15,7 @@
 // You should have received a copy of the GNU Affero General Public License
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 
+#include "files_on_disk/shown_path.h"
 #include "application_setup.h"
 #include "documents/document.h"
 #include "documents/document_tabs.h"
@@ -53,9 +54,10 @@
 #include <optional>
 
 // --- Version ------------------------------------------------------------
-// test_workspace.cpp 1.2.172
+// test_workspace.cpp 1.2.174
 
 // --- Version history ----------------------------------------------------
+// v1.2.174: Paths are shown as Windows writes them
 // v1.2.172: Also runs on Windows
 // v1.0.133: Uses the Chrono C++ library
 // v0.2.89: Open in Terminal works
@@ -265,8 +267,8 @@ void TestWorkspace::foldersFirstThenFiles()
     QTRY_COMPARE(row("work/zoo")->childCount(), 1);
     QTest::keyClick(tree(), Qt::Key_Return);
     QVERIFY(!row("work/zoo")->isExpanded());
-    QCOMPARE(row("work/beta.txt")->toolTip(0), at("work/beta.txt"));
-    QCOMPARE(row("work")->toolTip(0), at("work"));
+    QCOMPARE(row("work/beta.txt")->toolTip(0), shownPath(at("work/beta.txt")));
+    QCOMPARE(row("work")->toolTip(0), shownPath(at("work")));
     QVERIFY(!row("work/zoo")->icon(0).isNull());
     QCOMPARE(tree()->columnWidth(0), tree()->viewport()->width());
 }
@@ -306,7 +308,7 @@ void TestWorkspace::foldersInsideEachOther()
     QVERIFY(m_questions.isEmpty());
     addFolder("work");
     QCOMPARE(m_questions.size(), 1);
-    QVERIFY(m_questions[0].contains(at("work/deep")));
+    QVERIFY(m_questions[0].contains(shownPath(at("work/deep"))));
     QCOMPARE(tree()->roots(), QStringList({at("work/deep"), at("work-other")}));
 }
 
@@ -492,7 +494,7 @@ void TestWorkspace::theMenus()
     QCOMPARE(textsOf(menuOn(row("work/sub"))), QStringList({"Copy Path", "Find in Files...", "|", "Open in File Manager", "Open in Terminal"}));
     QCOMPARE(textsOf(menuOn(row("work/b.txt"))), QStringList({"Open", "|", "Copy Path", "Copy File Name", "Open in Default Program", "|", "Open in File Manager", "Open in Terminal"}));
     choose(row("work/sub"), "Copy Path");
-    QCOMPARE(QGuiApplication::clipboard()->text(), at("work/sub"));
+    QCOMPARE(QGuiApplication::clipboard()->text(), shownPath(at("work/sub")));
     choose(row("work/b.txt"), "Copy File Name");
     QCOMPARE(QGuiApplication::clipboard()->text(), QString("b.txt"));
     choose(row("work/b.txt"), "Open in Default Program");

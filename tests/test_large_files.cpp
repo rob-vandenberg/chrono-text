@@ -15,6 +15,7 @@
 // You should have received a copy of the GNU Affero General Public License
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 
+#include "files_on_disk/shown_path.h"
 #include "application_setup.h"
 #include "documents/document.h"
 #include "documents/document_tabs.h"
@@ -49,9 +50,10 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// test_large_files.cpp 1.2.172
+// test_large_files.cpp 1.2.174
 
 // --- Version history ----------------------------------------------------
+// v1.2.174: Paths are shown as Windows writes them
 // v1.2.172: Also runs on Windows
 // v1.0.133: Uses the Chrono C++ library
 // v0.2.92: Initial release
@@ -208,7 +210,7 @@ void TestLargeFiles::whatIsOff()
     QCOMPARE(folding::canFold(area), !isLarge);
     const QString hint = tabs()->tabBar()->tabToolTip(0);
     QCOMPARE(hint.contains("Large file"), isLarge);
-    QVERIFY(hint.startsWith(at("a.html")));
+    QVERIFY(hint.startsWith(shownPath(at("a.html"))));
     // The caret in the first tag; the word selected; completion typed.
     area->send(SCI_GOTOPOS, 1);
     constexpr int shown = 300;  // milliseconds, longer than anything waits before it shows

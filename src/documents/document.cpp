@@ -17,9 +17,11 @@
 
 #include "documents/document.h"
 
+#include "chrono/dialog/file_name.h"
 #include "documents/bookmarks.h"
 #include "documents/changed_lines.h"
 #include "documents/column_editing.h"
+#include "documents/file_settings.h"
 #include "highlights/bracket_look.h"
 #include "marks/text_marks.h"
 #include "text_area_keys.h"
@@ -30,15 +32,17 @@
 
 #include <QCoreApplication>
 #include <QFileInfo>
+#include <QRegularExpression>
 #include <QUuid>
 
 #include <algorithm>
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// document.cpp 0.2.101
+// document.cpp 1.2.174
 
 // --- Version history ----------------------------------------------------
+// v1.2.174: Windows: a name that a file can have is suggested
 // v0.2.101: Each text area marks its own brackets
 // v0.2.94: Mark
 // v0.2.92: The limits of a large file; a text larger than 2 GB
@@ -92,7 +96,7 @@ Document::Document(QWidget *areaParent, QObject *parent, bool isForLargeText)
         m_textArea->send(SCI_RELEASEDOCUMENT, 0, text);  // the text area holds it
     }
     m_textArea->send(SCI_SETCODEPAGE, SC_CP_UTF8);
-    m_textArea->send(SCI_SETEOLMODE, SC_EOL_LF);  // a new file has the system's line endings
+    m_textArea->send(SCI_SETEOLMODE, FileSettings::usualLineEnding() == FileSettings::LineEnding::Windows ? SC_EOL_CRLF : SC_EOL_LF);  // those of the system
     setUp(m_textArea);
     changed_lines::restart(m_textArea);
 }
@@ -216,6 +220,12 @@ QString Document::suggestedFileName() const
     name.replace(QLatin1Char('/'), QLatin1Char('_'));
     if (name.startsWith(QLatin1Char('~')) || name == QLatin1String(".") || name == QLatin1String(".."))
         name[0] = QLatin1Char('_');  // the dialog would go to a folder instead
+#ifdef Q_OS_WIN
+    static const QRegularExpression never(QStringLiteral("[\\\\:*?\"<>|\\x00-\\x1f]|[. ]$"));
+    name.replace(never, QStringLiteral("_"));
+    if (!chrono::canBeFileName(name))
+        name.prepend(QLatin1Char('_'));  // that of a device, such as "con"
+#endif
     return name;
 }
 

@@ -15,6 +15,7 @@
 // You should have received a copy of the GNU Affero General Public License
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 
+#include "files_on_disk/shown_path.h"
 #include "user_folders.h"
 #include "application_setup.h"
 #include "documents/file_commands.h"
@@ -44,9 +45,10 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// test_settings_folder.cpp 1.2.172
+// test_settings_folder.cpp 1.2.174
 
 // --- Version history ----------------------------------------------------
+// v1.2.174: Paths are shown as Windows writes them
 // v1.2.172: Also runs on Windows
 // v1.0.133: Uses the Chrono C++ library
 // v0.2.93: Initial release
@@ -180,7 +182,7 @@ void TestSettingsFolder::everythingMoves()
     QCOMPARE(m_problem.kind, settings_folder::Problem::Kind::None);
     QCOMPARE(m_settings->fileName(), at("cloud/settings/chrono-text.conf"));
     QCOMPARE(m_settings->value("test/value").toInt(), 8);
-    QCOMPARE(page<StartupPage>()->settingsFolderField()->text(), at("cloud/settings"));
+    QCOMPARE(page<StartupPage>()->settingsFolderField()->text(), shownPath(at("cloud/settings")));
     QCOMPARE(read("cloud/settings/themes/Mine.xml"), QByteArray("my theme"));
     QCOMPARE(read("cloud/settings/autoCompletion/cpp.xml"), QByteArray("my words"));
     QCOMPARE(read("cloud/settings/functionList/cpp.xml"), QByteArray("my functions"));
@@ -234,7 +236,7 @@ void TestSettingsFolder::aFolderThatIsGone()
 
     start();
     QCOMPARE(m_problem.kind, settings_folder::Problem::Kind::Unreachable);
-    QVERIFY(settingsProblemText(m_problem).contains(at("cloud")));
+    QVERIFY(settingsProblemText(m_problem).contains(shownPath(at("cloud"))));
     QCOMPARE(m_settings->value("test/value").toInt(), 1);
     m_settings->setValue("test/value", 3);
     end();

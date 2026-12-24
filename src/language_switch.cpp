@@ -1,6 +1,7 @@
 #include "language_switch.h"
 
 #include "chrono/regional_formats/c_regional_formats.h"
+#include "windows_words.h"
 
 #include <QApplication>
 #include <QFile>
@@ -12,9 +13,10 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// language_switch.cpp 1.0.146
+// language_switch.cpp 1.2.174
 
 // --- Version history ----------------------------------------------------
+// v1.2.174: The words of Windows stay after another language
 // v1.0.146: The names of days and months in Regional Formats follow the program's language (library 2.2.8)
 // v0.1.52: shownLanguage
 // v0.0.30: Whether a language is carried
@@ -82,6 +84,9 @@ void showLanguage(const QString &code)
         if (qtTexts.load(QStringLiteral(":/i18n/qtbase_%1").arg(code)))
             QApplication::installTranslator(&qtTexts);
     }
+#ifdef Q_OS_WIN
+    chrono_text::useWindowsWords();
+#endif
 }
 
 bool isLanguageCarried(const QString &code)

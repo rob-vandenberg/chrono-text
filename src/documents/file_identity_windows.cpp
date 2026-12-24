@@ -17,16 +17,17 @@
 
 #include "documents/file_identity.h"
 
-#include <QDir>
+#include "files_on_disk/windows_path.h"
+
 #include <QFile>
 
 #include <windows.h>
-#include <io.h>
 
 // --- Version ------------------------------------------------------------
-// file_identity_windows.cpp 1.2.172
+// file_identity_windows.cpp 1.2.174
 
 // --- Version history ----------------------------------------------------
+// v1.2.174: A file that is open is looked at by its name: nothing stays open
 // v1.2.172: Initial release: Windows
 
 namespace chrono_text {
@@ -68,7 +69,7 @@ bool FileIdentity::isFile() const
 std::optional<FileIdentity> FileIdentity::of(const QString &path)
 {
     // Only looked at: whoever has it open may go on writing, renaming or removing it. A folder needs the last flag.
-    const HANDLE file = CreateFileW(reinterpret_cast<const wchar_t *>(QDir::toNativeSeparators(path).utf16()), FILE_READ_ATTRIBUTES,
+    const HANDLE file = CreateFileW(windowsPath(path).c_str(), FILE_READ_ATTRIBUTES,
                                     FILE_SHARE_READ | FILE_SHARE_WRITE | FILE_SHARE_DELETE, nullptr, OPEN_EXISTING, FILE_FLAG_BACKUP_SEMANTICS, nullptr);
     if (file == INVALID_HANDLE_VALUE)
         return std::nullopt;
@@ -79,8 +80,8 @@ std::optional<FileIdentity> FileIdentity::of(const QString &path)
 
 std::optional<FileIdentity> FileIdentity::of(const QFileDevice &openFile)
 {
-    const int file = openFile.handle();
-    return file < 0 ? std::nullopt : identityOf(reinterpret_cast<HANDLE>(_get_osfhandle(file)));
+    // By its name: while Qt has a file open, nobody can rename or remove it, and each asked handle() would keep a number of the few there are.
+    return of(openFile.fileName());
 }
 
 } // namespace chrono_text

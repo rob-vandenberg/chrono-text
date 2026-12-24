@@ -19,17 +19,18 @@
 #include "documents/document_file.h"
 
 #include "documents/file_attributes.h"
+#include "documents/replacing_file.h"
 #include <QFile>
 #include <QFileInfo>
-#include <QSaveFile>
 #include <QStorageInfo>
 
 #include <new>
 
 // --- Version ------------------------------------------------------------
-// document_file.cpp 0.2.92
+// document_file.cpp 1.2.174
 
 // --- Version history ----------------------------------------------------
+// v1.2.174: Saving on Windows keeps the attributes and rights
 // v0.2.92: A file that is too large for the memory can't be read
 // v0.2.75: A file keeps its access rules and its other attributes
 // v0.2.74: Replace in Files
@@ -63,7 +64,7 @@ bool hasRoomFor(const QString &path, const QByteArray &bytes)
 
 WriteResult writeWholeFile(const QString &path, const QByteArray &bytes)
 {
-    QSaveFile file(path);
+    ReplacingFile file(path);
     // A folder that takes no new file still lets a writable file in it be saved.
     file.setDirectWriteFallback(true);
     if (file.open(QIODevice::WriteOnly)) {
@@ -83,7 +84,7 @@ ReplaceResult replaceWholeFile(const QString &path, const QByteArray &bytes, con
         return ReplaceResult::Changed;
     if (!info.isWritable())
         return ReplaceResult::ReadOnly;
-    QSaveFile file(path);  // beside the old one, which it takes the place of when everything is written
+    ReplacingFile file(path);  // beside the old one, which it takes the place of when everything is written
     const auto failed = [&] { return hasRoomFor(path, bytes) ? ReplaceResult::Failed : ReplaceResult::DiskFull; };
     if (!file.open(QIODevice::WriteOnly))
         return failed();

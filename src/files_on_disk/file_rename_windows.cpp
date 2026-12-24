@@ -18,30 +18,20 @@
 #include "files_on_disk/file_rename.h"
 
 #include "documents/file_identity.h"
-
-#include <QDir>
+#include "files_on_disk/windows_path.h"
 
 #include <windows.h>
 
 // --- Version ------------------------------------------------------------
-// file_rename_windows.cpp 1.2.172
+// file_rename_windows.cpp 1.2.174
 
 // --- Version history ----------------------------------------------------
+// v1.2.174: Long paths
 // v1.2.172: Initial release: Windows
 
 namespace chrono_text {
 
 namespace {
-
-QString native(const QString &path)
-{
-    return QDir::toNativeSeparators(path);
-}
-
-const wchar_t *wide(const QString &path)
-{
-    return reinterpret_cast<const wchar_t *>(path.utf16());
-}
 
 // The same file under a name that differs only in its capitals.
 bool isOnlyOtherCapitals(const QString &from, const QString &to)
@@ -57,13 +47,13 @@ bool isOnlyOtherCapitals(const QString &from, const QString &to)
 
 bool isNameTaken(const QString &from, const QString &to)
 {
-    return GetFileAttributesW(wide(native(to))) != INVALID_FILE_ATTRIBUTES && !isOnlyOtherCapitals(from, to);
+    return GetFileAttributesW(windowsPath(to).c_str()) != INVALID_FILE_ATTRIBUTES && !isOnlyOtherCapitals(from, to);
 }
 
 RenameResult renameFile(const QString &from, const QString &to)
 {
     // Without the flag to replace: the system itself refuses when the name is taken.
-    if (MoveFileExW(wide(native(from)), wide(native(to)), 0) != 0)
+    if (MoveFileExW(windowsPath(from).c_str(), windowsPath(to).c_str(), 0) != 0)
         return RenameResult::Done;
     switch (GetLastError()) {
     case ERROR_ALREADY_EXISTS:

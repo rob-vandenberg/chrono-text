@@ -19,6 +19,7 @@
 
 #include "documents/file_commands.h"
 #include "documents/questions.h"
+#include "files_on_disk/shown_path.h"
 
 #include <QDir>
 #include <QFileInfo>
@@ -26,9 +27,10 @@
 #include <QUrl>
 
 // --- Version ------------------------------------------------------------
-// desktop_opener.cpp 0.2.89
+// desktop_opener.cpp 1.2.174
 
 // --- Version history ----------------------------------------------------
+// v1.2.174: Paths are shown as Windows writes them
 // v0.2.89: Initial release
 
 namespace chrono_text {
@@ -52,7 +54,7 @@ void DesktopOpener::openInDefaultProgram(const QString &path) const
 {
     const QString title = tr("Open in Default Program");
     if (!QFileInfo::exists(path)) {
-        tell(title, tr("\"%1\" doesn't exist.").arg(path));
+        tell(title, tr("\"%1\" doesn't exist.").arg(shownPath(path)));
         return;
     }
     if (m_desktop.programFor && m_desktop.programFor(path) == QGuiApplication::desktopFileName() + QStringLiteral(".desktop")) {
@@ -67,14 +69,14 @@ void DesktopOpener::openInDefaultProgram(const QString &path) const
         Question question;
         question.kind = Question::Kind::Warning;
         question.title = title;
-        question.text = tr("\"%1\" is a program: opening it can start it.\nOpen it?").arg(path);
+        question.text = tr("\"%1\" is a program: opening it can start it.\nOpen it?").arg(shownPath(path));
         question.answers = {Answer::Yes, Answer::No};
         question.defaultAnswer = Answer::No;
         if (m_files->askQuestion(question) != Answer::Yes)
             return;
     }
     if (!m_desktop.open(QUrl::fromLocalFile(path)))
-        tell(title, tr("\"%1\" can't be opened.").arg(path));
+        tell(title, tr("\"%1\" can't be opened.").arg(shownPath(path)));
 }
 
 void DesktopOpener::showInFileManager(const QString &path) const
@@ -83,11 +85,11 @@ void DesktopOpener::showInFileManager(const QString &path) const
     const QFileInfo info(path);
     if (info.isDir()) {
         if (!m_desktop.open(QUrl::fromLocalFile(path)))
-            tell(title, tr("\"%1\" can't be opened.").arg(path));
+            tell(title, tr("\"%1\" can't be opened.").arg(shownPath(path)));
     } else if (info.dir().exists()) {
         m_desktop.showFile(path);
     } else {
-        tell(title, tr("The folder \"%1\" doesn't exist.").arg(info.absolutePath()));
+        tell(title, tr("The folder \"%1\" doesn't exist.").arg(shownPath(info.absolutePath())));
     }
 }
 
@@ -95,7 +97,7 @@ void DesktopOpener::openTerminalIn(const QString &folder) const
 {
     const QString title = tr("Open in Terminal");
     if (!QFileInfo(folder).isDir())
-        tell(title, tr("The folder \"%1\" doesn't exist.").arg(folder));
+        tell(title, tr("The folder \"%1\" doesn't exist.").arg(shownPath(folder)));
     else if (!m_desktop.openTerminal(folder))
         tell(title, tr("No terminal was found on this computer."));
 }

@@ -15,6 +15,7 @@
 // You should have received a copy of the GNU Affero General Public License
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 
+#include "files_on_disk/shown_path.h"
 #include "chrono/dialog/c_window_blocker.h"
 #include "application_setup.h"
 #include "chrono/dialog/c_dialog_box.h"
@@ -59,9 +60,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_custom_texts.cpp 1.2.167
+// test_custom_texts.cpp 1.2.174
 
 // --- Version history ----------------------------------------------------
+// v1.2.174: Paths are shown as Windows writes them
 // v1.2.167: The long date of Regional Formats
 // v1.2.156: The boxes are a CDialogBox
 // v1.0.139: Localization is called Regional Formats
@@ -339,7 +341,7 @@ void TestCustomTexts::aNewFileAndASavedOne()
     setText("");
     document()->setPath("/some where/notes.txt");
     insert(command);
-    QCOMPARE(text(), QByteArray("notes.txt|/some where|/some where/notes.txt"));
+    QCOMPARE(text(), shownPath("notes.txt|/some where|/some where/notes.txt").toUtf8());
 }
 
 void TestCustomTexts::theNameIsTheStart_data()

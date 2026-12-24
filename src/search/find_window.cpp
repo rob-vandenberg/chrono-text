@@ -19,6 +19,7 @@
 #include "chrono/dialog/c_window_blocker.h"
 
 #include "chrono_library.h"
+#include "files_on_disk/shown_path.h"
 #include "language_switch.h"
 #include "search/history_field.h"
 #include "chrono/look/program_scale.h"
@@ -43,9 +44,10 @@
 #include <QToolTip>
 
 // --- Version ------------------------------------------------------------
-// find_window.cpp 1.2.156
+// find_window.cpp 1.2.174
 
 // --- Version history ----------------------------------------------------
+// v1.2.174: Paths are shown as Windows writes them
 // v1.2.156: On the shared CDialogWindow
 // v1.0.133: Uses the Chrono C++ library
 // v0.2.94: Mark
@@ -164,7 +166,7 @@ FindWindow::FindWindow(const SearchOptions &options, const WindowTransparency &t
     setText(options.text);
     m_replacement->setText(options.replacement);
     m_filters->setText(options.filters);
-    m_folder->setText(options.folder);
+    m_folder->setText(shownPath(options.folder));
     showChoices(options, transparency);
     showChosen();
 
@@ -463,7 +465,7 @@ SearchOptions FindWindow::options() const
     options.mode = static_cast<SearchMode>(m_modes->checkedId());
     options.dotMatchesNewline = m_dotMatchesNewline->isChecked();
     options.filters = m_filters->text();
-    options.folder = m_folder->text();
+    options.folder = QDir::fromNativeSeparators(m_folder->text());
     options.isInSubFolders = m_inSubFolders->isChecked();
     options.isInHiddenFolders = m_inHiddenFolders->isChecked();
     options.hasBookmarks = m_hasBookmarks->isChecked();
@@ -561,7 +563,7 @@ void FindWindow::rememberFiles()
 
 void FindWindow::setFolder(const QString &folder)
 {
-    m_folder->setText(folder);
+    m_folder->setText(shownPath(folder));
 }
 
 void FindWindow::setCurrentFolder(const QString &folder)

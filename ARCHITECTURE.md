@@ -404,7 +404,10 @@ C++20, Qt 6 Widgets, built with CMake.
 221. The colours that only Chrono Text has stand in `src/ui-themes/ui-theme-dark.json` and `ui-theme-light.json`, under its own name in "applications" (D-002). `applicationColor("toolbar_red")`
     (`src/settings/application_color.*`) gives one of the table in use; its first call hands the two files to the library. `test_colors_in_code` fails on a colour in the code; what is no colour of
     the interface (paper, masks, the text's own colours) is named there with its reason.
-222. Windows (step 38, part A: it builds and starts). What the two systems do differently stands in a file of its own with `_windows` behind its name, which
-    `CMakeLists.txt` chooses: `character_conversion`, `file_attributes`, `file_identity` and `file_rename`; a few lines in a file that is the same otherwise are behind `Q_OS_WIN`.
+222. Windows (step 38). What the two systems do differently stands in a file of its own with `_windows` behind its name, which
+    `CMakeLists.txt` chooses: `character_conversion`, `file_attributes`, `file_identity`, `file_rename`, `replacing_file` (Qt's own QSaveFile loses the attributes and rights there), `desktop_programs`, `terminal`, `default_apps`, `file_types_page` and `accent_color`; a few lines in a file that is the same otherwise are behind `Q_OS_WIN`.
     DBus is not there. The settings are always a file, never the registry. The tests get a home folder and a Temp folder of their own in the build folder, and
     `tests/user_folders.h` leads the settings to the folder of each test. `build.bat program` makes the program with Qt beside it in `build-windows/staging`.
+    A path is shown with `shownPath()` and goes to a function of Windows with `windowsPath()`, which also makes long ones work. `WindowsWords` (`src/windows_words.*`) is a translator that puts
+    the words of Windows over those of the language in use. `theme_files::shipped()` leaves the font out of the two default themes there. `test_windows` and `test_windows_printing` are for
+    Windows only; all other tests work with the line endings of Linux there (`tests/unix_line_endings.cpp`).

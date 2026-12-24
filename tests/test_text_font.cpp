@@ -36,9 +36,10 @@
 
 
 // --- Version ------------------------------------------------------------
-// test_text_font.cpp 1.2.172
+// test_text_font.cpp 1.2.174
 
 // --- Version history ----------------------------------------------------
+// v1.2.174: The tests of the font run on Windows too
 // v1.2.172: Also runs on Windows
 // v1.2.162: Comment: the window is called Preferences
 // v1.2.160: Files with clear names and places
@@ -215,9 +216,6 @@ void TestTextFont::aLineSpacingOutOfItsLimitsIsNone()
 
 void TestTextFont::theGroupStartsWithItsFirstValues()
 {
-#ifdef Q_OS_WIN
-    QSKIP("Windows has the Courier New that the default theme names");
-#endif
     ThemeChoicePage *page = settingsPage();
     QCOMPARE(page->familyList()->currentText(), QString("Cascadia Mono"));
     QCOMPARE(page->sizeBox()->value(), 10);
@@ -434,12 +432,11 @@ void TestTextFont::theFontGroupWorksAtOnceAndCancelBringsItBack()
 
 void TestTextFont::aFontOfTheThemeThatIsMissingIsThatOfSettings()
 {
-#ifdef Q_OS_WIN
-    QSKIP("Windows has the Courier New that the default theme names");
-#endif
     window()->closeWithoutAsking();
     // The default theme names Courier New, which isn't on the computer of the tests.
+#ifndef Q_OS_WIN  // Windows has it, and there the theme is read without it
     QVERIFY(!InstalledFonts::instance().isInstalled("Courier New"));
+#endif
     QCOMPARE(font(STYLE_DEFAULT), QByteArray("Cascadia Mono"));
     ThemeChoicePage *page = settingsPage();
     page->familyList()->setCurrentIndex(page->familyList()->findText("Roboto Mono"));
@@ -511,9 +508,6 @@ void TestTextFont::aSizeOutsideTheLimitsIsTheNearest()
 
 void TestTextFont::settingsGreysWhatTheThemeSets()
 {
-#ifdef Q_OS_WIN
-    QSKIP("Windows has the Courier New that the default theme names");
-#endif
     window()->closeWithoutAsking();
     const QByteArray normal = "\"font\": \"Courier New\", \"size\": 10, ";
     QByteArray own = read(":/data/editor-themes/chrono-light.json");

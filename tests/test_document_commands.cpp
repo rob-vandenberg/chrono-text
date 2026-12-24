@@ -15,6 +15,7 @@
 // You should have received a copy of the GNU Affero General Public License
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 
+#include "files_on_disk/shown_path.h"
 #include "application_setup.h"
 #include "documents/document.h"
 #include "documents/document_tabs.h"
@@ -65,9 +66,10 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// test_document_commands.cpp 1.2.172
+// test_document_commands.cpp 1.2.174
 
 // --- Version history ----------------------------------------------------
+// v1.2.174: Paths are shown as Windows writes them
 // v1.2.172: Also runs on Windows
 // v1.2.167: The long date of Regional Formats
 // v1.0.139: Localization is called Regional Formats
@@ -303,16 +305,16 @@ void TestDocumentCommands::namesGoToTheClipboard()
     m_window->fileCommands()->openPath(path("one.txt"));
     m_window->fileCommands()->openPath(path("two.txt"));
     run(Command::CopyFilePath);
-    QCOMPARE(clipboard(), path("two.txt"));
+    QCOMPARE(clipboard(), shownPath(path("two.txt")));
     run(Command::CopyFileName);
     QCOMPARE(clipboard(), QString("two.txt"));
     run(Command::CopyFolder);
-    QCOMPARE(clipboard(), QFileInfo(path("two.txt")).path());
+    QCOMPARE(clipboard(), shownPath(QFileInfo(path("two.txt")).path()));
     m_window->fileCommands()->newFile();
     run(Command::CopyAllFileNames);
     QCOMPARE(clipboard(), QString("one.txt\ntwo.txt\nnew 1"));
     run(Command::CopyAllFilePaths);
-    QCOMPARE(clipboard(), path("one.txt") + '\n' + path("two.txt") + "\nnew 1");
+    QCOMPARE(clipboard(), shownPath(path("one.txt")) + '\n' + shownPath(path("two.txt")) + "\nnew 1");
     run(Command::CopyFilePath);
     QCOMPARE(clipboard(), QString("new 1"));
     run(Command::CopyFolder);
@@ -347,7 +349,7 @@ void TestDocumentCommands::theSelectedFileOpens()
     QVERIFY(m_asked.empty());
     for (const Command command : {Command::OpenSelectedFile, Command::OpenSelectedFolder}) {
         use("sub/gone.txt|", command);
-        QCOMPARE(m_asked.back().text, QString("\"%1\" doesn't exist.").arg(path("sub/gone.txt")));
+        QCOMPARE(m_asked.back().text, QString("\"%1\" doesn't exist.").arg(shownPath(path("sub/gone.txt"))));
     }
     QVERIFY(!QFileInfo::exists(path("sub/gone.txt")));
     use("  |  ", Command::OpenSelectedFile);
@@ -564,7 +566,7 @@ void TestDocumentCommands::readOnlyIsNamedByReplace()
     m_asked.clear();
     press("Replace in Files");
     QTRY_VERIFY(m_asked.size() == 2);
-    QVERIFY(m_asked[1].text.contains(path("a.txt") + ": it is read-only."));
+    QVERIFY(m_asked[1].text.contains(shownPath(path("a.txt")) + ": it is read-only."));
     QCOMPARE(readOnly->bytes(), QByteArray("red"));
     QCOMPARE(read("a.txt"), QByteArray("red"));
 }

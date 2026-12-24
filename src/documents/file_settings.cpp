@@ -26,9 +26,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// file_settings.cpp 0.3.126
+// file_settings.cpp 1.2.174
 
 // --- Version history ----------------------------------------------------
+// v1.2.174: The line ending of the system for a new file
 // v0.3.126: More than one instance
 // v0.2.92: Backup, large files and dropped folders
 // v0.2.90: The extension of session files
@@ -126,6 +127,16 @@ struct Writer {
 };
 
 } // namespace
+
+FileSettings::LineEnding &FileSettings::usualLineEnding()
+{
+#ifdef Q_OS_WIN
+    static LineEnding usual = LineEnding::Windows;
+#else
+    static LineEnding usual = LineEnding::Unix;
+#endif
+    return usual;
+}
 
 FileSettings keptFileSettings(const QSettings *settings)
 {

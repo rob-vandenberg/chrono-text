@@ -15,6 +15,7 @@
 // You should have received a copy of the GNU Affero General Public License
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 
+#include "files_on_disk/shown_path.h"
 #include "application_setup.h"
 #include "documents/document.h"
 #include "documents/document_tabs.h"
@@ -55,9 +56,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_search_results.cpp 1.0.133
+// test_search_results.cpp 1.2.174
 
 // --- Version history ----------------------------------------------------
+// v1.2.174: Paths are shown as Windows writes them
 // v1.0.133: Uses the Chrono C++ library
 // v0.2.73: Up to 2,000 bytes of a long line
 // v0.2.72: Initial release
@@ -285,7 +287,7 @@ void TestSearchResults::everyDocumentIsSearched()
     openFile("b.txt", "nothing\n");
     openFile("c.txt", "x\n\n garden garden\n");
     findAll("garden", true);
-    QCOMPARE(rows(), QStringList({"Search \"garden\" (3 hits in 2 files of 3 searched) [Normal]", " new 1 (1 hit)", "\tLine 1: a garden", " " + path("c.txt") + " (2 hits)",
+    QCOMPARE(rows(), QStringList({"Search \"garden\" (3 hits in 2 files of 3 searched) [Normal]", " new 1 (1 hit)", "\tLine 1: a garden", " " + shownPath(path("c.txt")) + " (2 hits)",
                                   "\tLine 3:  garden garden", "\tLine 3:  garden garden"}));
 }
 
@@ -437,7 +439,7 @@ void TestSearchResults::aClosedFileOpensAgain()
     m_window->documentTabs()->remove(document());
     QVERIFY(QFile::remove(path("b.txt")));
     run(Command::NextResult);
-    QCOMPARE(m_window->statusBar()->currentMessage(), QString("The file \"%1\" isn't there any more.").arg(path("b.txt")));
+    QCOMPARE(m_window->statusBar()->currentMessage(), QString("The file \"%1\" isn't there any more.").arg(shownPath(path("b.txt"))));
 }
 
 void TestSearchResults::theKeysGoRound()
@@ -493,7 +495,7 @@ void TestSearchResults::whatIsSelectedIsCopied()
     choose("Copy Selected Line(s)");
     QCOMPARE(QApplication::clipboard()->text(), QString("  one"));
     choose("Copy Selected Pathname(s)");
-    QCOMPARE(QApplication::clipboard()->text(), path("b.txt"));
+    QCOMPARE(QApplication::clipboard()->text(), shownPath(path("b.txt")));
     goToRow(0);
     choose("Copy Selected Line(s)");
     QCOMPARE(QApplication::clipboard()->text(), QString("a one\n  one"));
@@ -519,7 +521,7 @@ void TestSearchResults::deleteTakesResultsOut()
         QTest::keyClick(list()->textArea(), Qt::Key_Delete);
     };
     remove(2);
-    QCOMPARE(rows(), QStringList({"Search \"one\" (2 hits in 2 files of 2 searched) [Normal]", " new 1 (1 hit)", "\tLine 2: one", " " + path("b.txt") + " (1 hit)", "\tLine 1: one"}));
+    QCOMPARE(rows(), QStringList({"Search \"one\" (2 hits in 2 files of 2 searched) [Normal]", " new 1 (1 hit)", "\tLine 2: one", " " + shownPath(path("b.txt")) + " (1 hit)", "\tLine 1: one"}));
     QCOMPARE(matchesIn(2), QString("one"));
     remove(4);  // with it goes its file
     QCOMPARE(rows(), QStringList({"Search \"one\" (1 hit in 1 file of 2 searched) [Normal]", " new 1 (1 hit)", "\tLine 2: one"}));

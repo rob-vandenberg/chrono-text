@@ -23,6 +23,7 @@
 #include "documents/document_tabs.h"
 #include "documents/file_commands.h"
 #include "documents/questions.h"
+#include "files_on_disk/shown_path.h"
 
 #include <ScintillaEditBase.h>
 #include <Scintilla.h>
@@ -47,9 +48,10 @@
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// print_commands.cpp 1.2.172
+// print_commands.cpp 1.2.174
 
 // --- Version history ----------------------------------------------------
+// v1.2.174: Print to file on Windows; paths as Windows writes them
 // v1.2.172: Makes and replaces the file with Qt and the standard library
 // v1.2.162: A message says Preferences; an icon on Cancel of the progress
 // v1.2.159: The progress has no minimize button under KDE on X11 either
@@ -72,7 +74,13 @@ bool askPrinter(QWidget *parent, QPrinter &printer, bool hasSelection)
         QString base = name.completeBaseName().isEmpty() ? name.fileName() : name.completeBaseName();
         file->setText(file->text() + base.replace(QLatin1Char('/'), QLatin1Char('_')) + QStringLiteral(".pdf"));
     }
+#ifdef Q_OS_WIN
+    // It is a window of Windows, which waits for its answer by itself; meanwhile the program is blocked as by any other.
+    CWindowBlocker::begin(&dialog);
+    return dialog.exec() == QDialog::Accepted;
+#else
     return CWindowBlocker::ask(&dialog) == QDialog::Accepted;
+#endif
 }
 
 std::unique_ptr<QPrinter> usualPrinter()
@@ -228,12 +236,13 @@ void PrintCommands::print(QPrinter &printer, std::vector<TextPrinter::Range> ran
     printer.setPageMargins(margins, QPageLayout::Millimeter);
 
     // A file is written beside the one that was asked, and takes its place when it is complete.
-    const QString wanted = printer.outputFileName();
+    // For "Print to file" Windows asks the name itself, when the printing begins, and gives this one.
+    const QString wanted = printer.outputFileName() == QLatin1String("FILE:") ? QString() : printer.outputFileName();
     QString written;
     if (!wanted.isEmpty()) {
         written = newFileBeside(wanted);
         if (written.isEmpty()) {
-            tell(tr("\"%1\" can't be written.").arg(wanted), true);
+            tell(tr("\"%1\" can't be written.").arg(shownPath(wanted)), true);
             return;
         }
         printer.setOutputFileName(written);
@@ -279,7 +288,7 @@ void PrintCommands::print(QPrinter &printer, std::vector<TextPrinter::Range> ran
             QFile::remove(written);
     }
     if (result == TextPrinter::Result::Failed)
-        tell(wanted.isEmpty() ? tr("\"%1\" can't be printed.").arg(name) : tr("\"%1\" can't be written. Perhaps the disk is full.").arg(wanted), true);
+        tell(wanted.isEmpty() ? tr("\"%1\" can't be printed.").arg(name) : tr("\"%1\" can't be written. Perhaps the disk is full.").arg(shownPath(wanted)), true);
     else if (result == TextPrinter::Result::NoSuchPage)
         tell(tr("The text has no such page: it has %1.").arg(text.pageCount()), false);
 }

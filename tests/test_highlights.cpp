@@ -49,9 +49,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_highlights.cpp 1.2.172
+// test_highlights.cpp 1.2.174
 
 // --- Version history ----------------------------------------------------
+// v1.2.174: Windows: a program is known by its extension
 // v1.2.172: Also runs on Windows
 // v1.0.133: Uses the Chrono C++ library
 // v0.2.71: Initial release
@@ -388,9 +389,9 @@ void TestHighlights::aProgramIsNeverStarted()
     QCOMPARE(TextLinks::toOpen(onWindowsDrive.toString()), onWindowsDrive);
     for (const QUrl &program : {
 #ifndef Q_OS_WIN  // a program is known by its extension there
-             make("run", "#!/bin/sh\n", true), make("own", "#!/opt/own\n", true), make("data", QByteArray("\x01\x02\x00\x03", 4), true),
+             make("run", "#!/bin/sh\n", true), make("own", "#!/opt/own\n", true), make("data", QByteArray("\x01\x02\x00\x03", 4), true), make("b.desktop", "[Desktop Entry]\n", false),
 #endif
-             make("a.sh", "#!/bin/sh\n", false), make("b.desktop", "[Desktop Entry]\n", false), make("c.py", "x = 1\n", false)})
+             make("a.sh", "#!/bin/sh\n", false), make("c.py", "x = 1\n", false)})
         QCOMPARE(TextLinks::toOpen(program.toString()), folder);
     QVERIFY(!TextLinks::toOpen(QUrl::fromLocalFile(m_folder->filePath("gone")).toString()).isValid());
     QCOMPARE(TextLinks::toOpen("http://a.b/c.sh"), QUrl("http://a.b/c.sh"));

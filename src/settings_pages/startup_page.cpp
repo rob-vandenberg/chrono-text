@@ -19,6 +19,7 @@
 
 #include "documents/file_commands.h"
 #include "documents/questions.h"
+#include "files_on_disk/shown_path.h"
 #include "settings/settings_folder.h"
 
 #include <QDesktopServices>
@@ -31,9 +32,10 @@
 #include <QVBoxLayout>
 
 // --- Version ------------------------------------------------------------
-// startup_page.cpp 0.3.128
+// startup_page.cpp 1.2.174
 
 // --- Version history ----------------------------------------------------
+// v1.2.174: Paths are shown as Windows writes them
 // v0.3.128: More than one instance went to Window › Multi-instance
 // v0.3.126: More than one instance
 // v0.2.98: The fields for folders take the room in their row
@@ -78,7 +80,7 @@ StartupPage::StartupPage(FileCommands &files, QSettings &settings, const QString
     connect(m_settingsFolder, &QLineEdit::textChanged, this, showWanted);
     connect(m_browse, &QPushButton::clicked, this, [this] {
         if (const QString folder = chooseFolder(QT_TRANSLATE_NOOP("Settings", "Settings folder"), m_settingsFolder->text()); !folder.isEmpty())
-            m_settingsFolder->setText(folder);
+            m_settingsFolder->setText(shownPath(folder));
     });
     connect(m_openCopies, &QPushButton::clicked, this, &StartupPage::openCopies);
 }
@@ -86,13 +88,13 @@ StartupPage::StartupPage(FileCommands &files, QSettings &settings, const QString
 void StartupPage::showSettingsFolder(const QString &folder)
 {
     m_isElsewhere->setChecked(!folder.isEmpty());
-    m_settingsFolder->setText(folder);
+    m_settingsFolder->setText(shownPath(folder));
 }
 
 QString StartupPage::wantedFolder() const
 {
-    QString folder = m_isElsewhere->isChecked() ? m_settingsFolder->text().trimmed() : QString();
-    if (folder == QLatin1String("~") || folder.startsWith(QLatin1String("~/")))
+    QString folder = m_isElsewhere->isChecked() ? QDir::fromNativeSeparators(m_settingsFolder->text().trimmed()) : QString();
+    if (folder == QLatin1String("~") || QDir::fromNativeSeparators(folder).startsWith(QLatin1String("~/")))
         folder.replace(0, 1, QDir::homePath());
     if (!folder.isEmpty())
         folder = QDir::cleanPath(folder);
@@ -132,7 +134,7 @@ void StartupPage::saveSettingsFolder()
         showSettingsFolder(m_savedFolder);
     };
     if (!settings_folder::canTake(target)) {
-        refuse(tr("The settings can't be kept in \"%1\": nothing can be written there.").arg(target));
+        refuse(tr("The settings can't be kept in \"%1\": nothing can be written there.").arg(shownPath(target)));
         return;
     }
     bool takesCopy = true;
@@ -140,7 +142,7 @@ void StartupPage::saveSettingsFolder()
     const bool isInUse = QDir::cleanPath(settings_folder::folder()) == target || (folder.isEmpty() && settings_folder::isAway());
     if (!isInUse && settings_folder::hasSettings(target)) {
         const Answer answer = files().askQuestion({.title = title(),
-                                                   .text = tr("\"%1\" holds settings of Chrono Text already. Which do you want to use?\nThe settings of now would replace those in the folder.").arg(target),
+                                                   .text = tr("\"%1\" holds settings of Chrono Text already. Which do you want to use?\nThe settings of now would replace those in the folder.").arg(shownPath(target)),
                                                    .answers = {Answer::ThoseOfNow, Answer::ThoseInFolder, Answer::Cancel},
                                                    .defaultAnswer = Answer::ThoseInFolder});
         if (answer == Answer::Cancel) {
@@ -157,7 +159,7 @@ void StartupPage::saveSettingsFolder()
     showSettingsFolder(folder);
     files().askQuestion({.kind = Question::Kind::Information, .title = title(),
                          .text = folder.isEmpty() ? tr("From the next start of Chrono Text on, the settings are on this computer again.")
-                                                  : tr("From the next start of Chrono Text on, the settings are in \"%1\".").arg(folder)});
+                                                  : tr("From the next start of Chrono Text on, the settings are in \"%1\".").arg(shownPath(folder))});
 }
 
 void StartupPage::openCopies()
@@ -165,7 +167,7 @@ void StartupPage::openCopies()
     const QString folder = m_copies->text();
     QDir().mkpath(folder);  // the first copy may still have to come
     if (!QDesktopServices::openUrl(QUrl::fromLocalFile(folder)))
-        askWithMessageBox(this, {.kind = Question::Kind::Error, .title = title(), .text = tr("The folder can't be opened: \"%1\".").arg(folder)});
+        askWithMessageBox(this, {.kind = Question::Kind::Error, .title = title(), .text = tr("The folder can't be opened: \"%1\".").arg(shownPath(folder))});
 }
 
 void StartupPage::show(const FileSettings &files)

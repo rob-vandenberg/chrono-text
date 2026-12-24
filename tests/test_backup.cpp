@@ -15,6 +15,7 @@
 // You should have received a copy of the GNU Affero General Public License
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 
+#include "files_on_disk/shown_path.h"
 #include "application_setup.h"
 #include "documents/document.h"
 #include "documents/document_tabs.h"
@@ -42,9 +43,10 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// test_backup.cpp 1.0.133
+// test_backup.cpp 1.2.174
 
 // --- Version history ----------------------------------------------------
+// v1.2.174: Paths are shown as Windows writes them
 // v1.0.133: Uses the Chrono C++ library
 // v0.2.92: Initial release
 
@@ -249,7 +251,7 @@ void TestBackup::whatCannotBeKept()
     change("two");
     QVERIFY(!files()->save(tabs()->current()));
     QCOMPARE(m_questions.size(), std::size_t(1));
-    QCOMPARE(m_questions.front().text, "The old version of the file could not be kept in \"" + at("no folder") + "\". Save anyway?");
+    QCOMPARE(m_questions.front().text, "The old version of the file could not be kept in \"" + shownPath(at("no folder")) + "\". Save anyway?");
     QCOMPARE(m_questions.front().defaultAnswer, Answer::No);
     QCOMPARE(read("files/a.txt"), QByteArray("one"));
     QCOMPARE(QFileInfo(at("files/a.txt")).lastModified(), before);

@@ -21,6 +21,7 @@
 #include "documents/document.h"
 #include "documents/document_tabs.h"
 #include "documents/file_commands.h"
+#include "files_on_disk/shown_path.h"
 #include "language_switch.h"
 #include "chrono/look/scaled_sizes.h"
 #include "chrono_library.h"
@@ -39,9 +40,10 @@
 #include <QVBoxLayout>
 
 // --- Version ------------------------------------------------------------
-// workspace_panel.cpp 1.2.156
+// workspace_panel.cpp 1.2.174
 
 // --- Version history ----------------------------------------------------
+// v1.2.174: Paths are shown as Windows writes them
 // v1.2.156: Our own modal in place of Qt's
 // v1.0.133: Uses the Chrono C++ library
 // v0.2.90: Sessions
@@ -166,7 +168,7 @@ void WorkspacePanel::addFolder(const QString &folder, const QStringList &unfolde
     Question question;
     question.kind = Question::Kind::Information;
     question.title = tr("Folder as Workspace");
-    question.text = tr("\"%1\" can't be added: it contains \"%2\", which is in the panel already. Remove that one first.").arg(folder, inTheWay);
+    question.text = tr("\"%1\" can't be added: it contains \"%2\", which is in the panel already. Remove that one first.").arg(shownPath(folder), shownPath(inTheWay));
     m_parts.files->askQuestion(question);
 }
 
@@ -187,7 +189,7 @@ void WorkspacePanel::tellCannotOpen(const QString &path) const
     Question question;
     question.kind = Question::Kind::Error;
     question.title = tr("Folder as Workspace");
-    question.text = tr("\"%1\" can't be opened.").arg(path);
+    question.text = tr("\"%1\" can't be opened.").arg(shownPath(path));
     m_parts.files->askQuestion(question);
 }
 
@@ -222,7 +224,7 @@ QMenu *WorkspacePanel::showMenu(QTreeWidgetItem *row, const QPoint &place)
         menu->addAction(tr("Open"), this, [this, path] { openFile(path); });
         menu->addSeparator();
     }
-    menu->addAction(tr("Copy Path"), this, [copy, path] { copy(path); });
+    menu->addAction(tr("Copy Path"), this, [copy, path] { copy(shownPath(path)); });
     if (kind == Kind::File) {
         menu->addAction(tr("Copy File Name"), this, [copy, path] { copy(path.section(u'/', -1)); });
         menu->addAction(tr("Open in Default Program"), this, [this, path] { m_opener.openInDefaultProgram(path); });

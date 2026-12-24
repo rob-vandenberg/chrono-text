@@ -18,16 +18,17 @@
 #include "documents/file_attributes.h"
 
 // --- Version ------------------------------------------------------------
-// file_attributes_windows.cpp 1.2.172
+// file_attributes_windows.cpp 1.2.174
 
 // --- Version history ----------------------------------------------------
+// v1.2.174: A comment
 // v1.2.172: Initial release: Windows
 
 namespace chrono_text {
 
 namespace file_attributes {
 
-// Not made yet for Windows (step 38, part B): the new file has the access rules of its folder, as every new file there.
+// The system gives them to the new file when it takes the place of the old one: see ReplacingFile.
 bool take(QFileDevice &, const QString &)
 {
     return true;

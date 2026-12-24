@@ -38,9 +38,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_switched_off_colors.cpp 1.2.172
+// test_switched_off_colors.cpp 1.2.174
 
 // --- Version history ----------------------------------------------------
+// v1.2.174: A window that is high enough
 // v1.2.172: Also runs on Windows
 // v1.2.160: Files with clear names and places
 // v1.2.155: A color that no layer has is off; the background is read where no letter reaches, also of )
@@ -92,6 +93,7 @@ void TestSwitchedOffColors::init()
     m_settings = std::make_unique<QSettings>(m_folder->filePath("settings.conf"), QSettings::IniFormat);
     m_window = std::make_unique<MainWindow>(m_settings.get(), QString());
     m_window->documentTabs()->current()->setTextFromFile("f(a)\n(\n");
+    m_window->resize(700, 500);  // the first line would scroll away in a lower one
     m_window->show();
     m_window->activateWindow();
     area()->setFocus();

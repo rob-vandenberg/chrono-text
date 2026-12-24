@@ -28,6 +28,7 @@
 #include "edit_commands/read_only_commands.h"
 #include "edit_commands/selected_path.h"
 #include "edit_commands/selected_text.h"
+#include "files_on_disk/shown_path.h"
 #include "search/finder.h"
 #include "search/internet_search.h"
 
@@ -47,9 +48,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// document_commands.cpp 1.2.162
+// document_commands.cpp 1.2.174
 
 // --- Version history ----------------------------------------------------
+// v1.2.174: Paths are shown as Windows writes them
 // v1.2.162: A message says Preferences
 // v1.0.139: Localization is called Regional Formats
 // v0.2.106: Redact Selection in a macro
@@ -116,13 +118,13 @@ bool DocumentCommands::run(Command command)
         insert(dateAndTime(QDateTime::currentDateTime(), rules.dateFormat).toUtf8());
         return true;
     case Command::CopyFilePath:
-        copyText(document->isNew() ? document->displayName() : document->path());
+        copyText(document->isNew() ? document->displayName() : shownPath(document->path()));
         return true;
     case Command::CopyFileName:
         copyText(document->displayName());
         return true;
     case Command::CopyFolder:
-        copyText(folderOf(*document));
+        copyText(shownPath(folderOf(*document)));
         return true;
     case Command::CopyAllFileNames:
         copyNames(false);
@@ -193,7 +195,7 @@ void DocumentCommands::copyNames(bool isPath) const
 {
     QStringList names;
     for (const Document *document : m_parts.tabs->documents())
-        names += isPath && !document->isNew() ? document->path() : document->displayName();
+        names += isPath && !document->isNew() ? shownPath(document->path()) : document->displayName();
     copyText(names.join(u'\n'));
 }
 
@@ -234,13 +236,13 @@ void DocumentCommands::openSelected(bool isFolder)
     const QFileInfo info(path);
     if (!info.isFile() && !info.isDir()) {
         constexpr int longest = 300;  // characters: anything can be selected
-        tell(title, tr("\"%1\" doesn't exist.").arg(path.size() > longest ? path.left(longest) + QStringLiteral("...") : path));
+        tell(title, tr("\"%1\" doesn't exist.").arg(shownPath(path.size() > longest ? path.left(longest) + QStringLiteral("...") : path)));
     } else if (isFolder) {
         m_desktop.showFile(path);
     } else if (info.isFile()) {
         m_parts.files->openPath(path);
     } else if (!m_desktop.open(QUrl::fromLocalFile(path))) {
-        tell(title, tr("\"%1\" can't be opened.").arg(path));
+        tell(title, tr("\"%1\" can't be opened.").arg(shownPath(path)));
     }
 }
 

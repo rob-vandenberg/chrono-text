@@ -24,6 +24,7 @@
 #include "documents/languages.h"
 #include "documents/questions.h"
 #include "documents/session_store.h"
+#include "files_on_disk/shown_path.h"
 #include "workspace/folder_tree.h"
 #include "workspace/workspace_panel.h"
 
@@ -40,9 +41,10 @@
 #include <set>
 
 // --- Version ------------------------------------------------------------
-// session_commands.cpp 1.2.172
+// session_commands.cpp 1.2.174
 
 // --- Version history ----------------------------------------------------
+// v1.2.174: Paths are shown as Windows writes them
 // v1.2.172: On Windows a path of Windows is one of its own
 // v0.3.126: The session of now, and writing it when the window closes; the extension through session_file
 // v0.2.92: Large files
@@ -139,7 +141,7 @@ void SessionCommands::tell(const QString &title, const QString &text, bool isErr
 void SessionCommands::tellMissing(const QString &title, const QStringList &missing) const
 {
     if (!missing.isEmpty())
-        tell(title, tr("These files can't be opened, or aren't there any more:") + QLatin1Char('\n') + listed(missing), false);
+        tell(title, tr("These files can't be opened, or aren't there any more:") + QLatin1Char('\n') + shownPath(listed(missing)), false);
 }
 
 void SessionCommands::choose()
@@ -176,12 +178,12 @@ void SessionCommands::load(const QString &path)
     const QString title = tr("Load Session");
     QByteArray bytes;
     if (!readWholeFile(path, bytes)) {
-        tell(title, tr("\"%1\" can't be opened.").arg(path), true);
+        tell(title, tr("\"%1\" can't be opened.").arg(shownPath(path)), true);
         return;
     }
     const std::optional<SessionFile> session = readSession(bytes);
     if (!session.has_value()) {
-        tell(title, tr("\"%1\" isn't a session file, or it is damaged.").arg(path), true);
+        tell(title, tr("\"%1\" isn't a session file, or it is damaged.").arg(shownPath(path)), true);
         return;
     }
     m_loaded.insert(QDir::cleanPath(path));
@@ -311,7 +313,7 @@ void SessionCommands::save()
         tell(title, tr("The disk is full: the session is not saved."), true);
         return;
     case WriteResult::Failed:
-        tell(title, tr("\"%1\" can't be written: the session is not saved.").arg(choice.path), true);
+        tell(title, tr("\"%1\" can't be written: the session is not saved.").arg(shownPath(choice.path)), true);
         return;
     }
 }
@@ -332,7 +334,7 @@ void SessionCommands::writeAtClose(const QString &path, const QByteArray &bytes)
         tell(title, tr("The disk is full: the session is not saved."), true);
         return;
     case WriteResult::Failed:
-        tell(title, tr("\"%1\" can't be written: the session is not saved.").arg(path), true);
+        tell(title, tr("\"%1\" can't be written: the session is not saved.").arg(shownPath(path)), true);
         return;
     }
 }

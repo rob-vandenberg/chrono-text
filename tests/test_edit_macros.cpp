@@ -15,6 +15,7 @@
 // You should have received a copy of the GNU Affero General Public License
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 
+#include "files_on_disk/shown_path.h"
 #include "chrono/dialog/c_window_blocker.h"
 #include "dialog_boxes.h"
 #include "application_setup.h"
@@ -59,9 +60,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_edit_macros.cpp 1.2.173
+// test_edit_macros.cpp 1.2.174
 
 // --- Version history ----------------------------------------------------
+// v1.2.174: Paths are shown as Windows writes them
 // v1.2.173: No page scrolls sideways at any size
 // v1.2.160: Files with clear names and places
 // v1.2.156: The boxes are a CDialogBox
@@ -410,7 +412,7 @@ void TestEditMacros::aReplacementIsChanged()
     });
     QTest::mouseClick(list->viewport(), Qt::LeftButton, {}, list->visualItemRect(list->item(0)).center());
     QTest::mouseDClick(list->viewport(), Qt::LeftButton, {}, list->visualItemRect(list->item(0)).center());
-    QCOMPARE(steps().constFirst(), QString("Replace “c.t” with “” in the files of /pets"));
+    QCOMPARE(steps().constFirst(), "Replace “c.t” with “” in the files of " + shownPath("/pets"));
     QCOMPARE(*macros().find("1")->steps.constFirst().search, search);
     m_edit->applyButton()->click();
     search.options.text = "c.t";
@@ -700,8 +702,8 @@ void TestEditMacros::stepsInPlainWords()
     click.carets = {{4, 9}};
     QCOMPARE(names.of(click), QString("Select from position 5 to 10"));
     QCOMPARE(search(SearchStep::Action::FindNext), QString("Find the next “%2 cat”"));
-    QCOMPARE(search(SearchStep::Action::FindInFiles), QString("Find “%2 cat” in the files of /pets"));
-    QCOMPARE(search(SearchStep::Action::ReplaceInFiles), QString("Replace “%2 cat” with “dog” in the files of /pets"));
+    QCOMPARE(search(SearchStep::Action::FindInFiles), "Find “%2 cat” in the files of " + shownPath("/pets"));
+    QCOMPARE(search(SearchStep::Action::ReplaceInFiles), "Replace “%2 cat” with “dog” in the files of " + shownPath("/pets"));
 }
 
 void TestEditMacros::choicesStandAboveTheName()

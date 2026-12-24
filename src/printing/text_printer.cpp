@@ -33,9 +33,10 @@
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// text_printer.cpp 1.2.164
+// text_printer.cpp 1.2.174
 
 // --- Version history ----------------------------------------------------
+// v1.2.174: A file name that is not given is a cancel
 // v1.2.164: A comment says why its two colors stand in the code
 // v0.2.91: Initial release
 
@@ -107,9 +108,10 @@ TextPrinter::Result TextPrinter::print(QPrinter &printer)
 {
     QPainter painter;
     PrintSpool spool;
-    if (m_area.isNull() || !painter.begin(&printer))
+    if (m_area.isNull())
         return Result::Failed;
-    spool.hasBegun();
+    if (!spool.begin(painter, printer))
+        return spool.isCancelled() ? Result::Cancelled : Result::Failed;
     m_printer = &printer;
     m_painter = &painter;
     m_styles.emplace(m_area, m_job.settings.colors, printer.resolution());

@@ -1,3 +1,4 @@
+#include "files_on_disk/shown_path.h"
 #include "documents/document.h"
 #include "documents/document_tab_bar.h"
 #include "documents/document_tabs.h"
@@ -28,9 +29,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_documents.cpp 1.2.172
+// test_documents.cpp 1.2.174
 
 // --- Version history ----------------------------------------------------
+// v1.2.174: Paths are shown as Windows writes them
 // v1.2.172: Also runs on Windows
 // v1.0.133: Uses the Chrono C++ library
 // v0.1.67: The dot for pending changes
@@ -228,7 +230,7 @@ void TestDocuments::aMissingFileIsCreatedAfterAsking()
     QVERIFY(files()->openPath(path("missing.txt")) != nullptr);
     QCOMPARE(m_answers.asked.size(), std::size_t(1));
     QCOMPARE(m_answers.asked[0].title, QString("Create new file"));
-    QCOMPARE(m_answers.asked[0].text, QString("\"%1\" doesn't exist. Create it?").arg(path("missing.txt")));
+    QCOMPARE(m_answers.asked[0].text, QString("\"%1\" doesn't exist. Create it?").arg(shownPath(path("missing.txt"))));
     QVERIFY(QFile::exists(path("missing.txt")));
     QCOMPARE(current()->displayName(), QString("missing.txt"));
 }
@@ -362,7 +364,7 @@ void TestDocuments::closeAsksWithThreeButtonsAndCancelKeepsTheTab()
     QVERIFY(!files()->close(document));
     QCOMPARE(m_answers.asked.size(), std::size_t(1));
     QCOMPARE(m_answers.asked[0].title, QString("Save"));
-    QCOMPARE(m_answers.asked[0].text, QString("Save file \"%1\" ?").arg(path("a.txt")));
+    QCOMPARE(m_answers.asked[0].text, QString("Save file \"%1\" ?").arg(shownPath(path("a.txt"))));
     QCOMPARE(m_answers.asked[0].answers, (std::vector<Answer>{Answer::Yes, Answer::No, Answer::Cancel}));
     QCOMPARE(tabNames(tabs()), QStringList({"a.txt"}));
     m_answers.next = {Answer::No};
@@ -455,11 +457,11 @@ void TestDocuments::theTitleShowsThePathAndTheUnsavedMark()
     QCOMPARE(m_window->windowTitle(), QString("new 1 - Chrono Text"));
     writeFile(path("a.txt"), "a");
     Document *document = files()->openPath(path("a.txt"));
-    QCOMPARE(m_window->windowTitle(), path("a.txt") + " - Chrono Text");
+    QCOMPARE(m_window->windowTitle(), shownPath(path("a.txt")) + " - Chrono Text");
     type(document, "x");
-    QCOMPARE(m_window->windowTitle(), "*" + path("a.txt") + " - Chrono Text");
+    QCOMPARE(m_window->windowTitle(), "*" + shownPath(path("a.txt")) + " - Chrono Text");
     files()->save(document);
-    QCOMPARE(m_window->windowTitle(), path("a.txt") + " - Chrono Text");
+    QCOMPARE(m_window->windowTitle(), shownPath(path("a.txt")) + " - Chrono Text");
     files()->newFile();
     QCOMPARE(m_window->windowTitle(), current()->displayName() + " - Chrono Text");
 }
@@ -546,7 +548,7 @@ void TestDocuments::theRecentListHoldsClosedFilesNewestFirst()
     files()->closeAll();
     QCOMPARE(m_window->recentFiles()->paths(), QStringList({path("b&c.txt"), path("a.txt")}));
     QCOMPARE(m_window->recentFilesMenu()->entryTexts(),
-             QStringList({"&1: " + QString(path("b&c.txt")).replace("&", "&&"), "&2: " + path("a.txt")}));
+             QStringList({"&1: " + shownPath(path("b&c.txt")).replace("&", "&&"), "&2: " + shownPath(path("a.txt"))}));
     QVERIFY(m_window->recentFilesMenu()->restoreAction()->isVisible());
     files()->openPath(path("a.txt"));
     QCOMPARE(m_window->recentFiles()->paths(), QStringList({path("b&c.txt")}));  // an open file is never in the list
@@ -599,7 +601,7 @@ void TestDocuments::aFileChangedOnDiskIsReloadedAfterAsking()
     files()->checkCurrentOnDisk();
     QCOMPARE(m_answers.asked.size(), std::size_t(1));
     QCOMPARE(m_answers.asked[0].title, QString("Reload"));
-    QCOMPARE(m_answers.asked[0].text, QString("\"%1\"\n\nThis file has been modified by another program.\nDo you want to reload it?").arg(path("a.txt")));
+    QCOMPARE(m_answers.asked[0].text, QString("\"%1\"\n\nThis file has been modified by another program.\nDo you want to reload it?").arg(shownPath(path("a.txt"))));
     QCOMPARE(m_answers.asked[0].defaultAnswer, Answer::Yes);
     QCOMPARE(document->bytes(), QByteArray("new"));
     QVERIFY(!document->isUnsaved());
@@ -631,7 +633,7 @@ void TestDocuments::aDeletedFileCanBeKeptOrClosed()
     m_answers.next = {Answer::Yes};
     files()->checkCurrentOnDisk();
     QCOMPARE(m_answers.asked[0].title, QString("Keep non existing file"));
-    QCOMPARE(m_answers.asked[0].text, QString("The file \"%1\" doesn't exist anymore.\nKeep this file in editor?").arg(path("a.txt")));
+    QCOMPARE(m_answers.asked[0].text, QString("The file \"%1\" doesn't exist anymore.\nKeep this file in editor?").arg(shownPath(path("a.txt"))));
     QVERIFY(document->isUnsaved());
     files()->checkCurrentOnDisk();
     QCOMPARE(m_answers.asked.size(), std::size_t(1));
@@ -745,7 +747,7 @@ void TestDocuments::exitKeepsEveryTabWithoutAsking()
     QVERIFY(!documents[2]->isUnsaved());
     QVERIFY(documents[2]->isPinned());
     QCOMPARE(kept->current(), documents[1]);
-    QCOMPARE(second->windowTitle(), "*" + path("a.txt") + " - Chrono Text");
+    QCOMPARE(second->windowTitle(), "*" + shownPath(path("a.txt")) + " - Chrono Text");
 }
 
 void TestDocuments::aKeptFileThatIsGoneAsksWhetherToKeepIt()

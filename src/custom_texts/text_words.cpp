@@ -18,6 +18,7 @@
 #include "custom_texts/text_words.h"
 
 #include "documents/document.h"
+#include "files_on_disk/shown_path.h"
 #include "language_switch.h"
 #include "chrono/regional_formats/c_regional_formats.h"
 
@@ -26,9 +27,10 @@
 #include <QLocale>
 
 // --- Version ------------------------------------------------------------
-// text_words.cpp 1.2.167
+// text_words.cpp 1.2.174
 
 // --- Version history ----------------------------------------------------
+// v1.2.174: Paths are shown as Windows writes them
 // v1.2.167: The long date of Regional Formats
 // v1.0.139: Localization is called Regional Formats
 // v1.0.133: Uses the Chrono C++ library
@@ -135,8 +137,8 @@ Values valuesFor(const Document &document, const QDateTime &now, const CRegional
     values.fileName = document.displayName().toUtf8();
     // A file that was never saved has no folder; its name is that of its tab.
     if (!document.isNew())
-        values.folder = QFileInfo(document.path()).path().toUtf8();
-    values.path = document.isNew() ? values.fileName : document.path().toUtf8();
+        values.folder = shownPath(QFileInfo(document.path()).path()).toUtf8();
+    values.path = document.isNew() ? values.fileName : shownPath(document.path()).toUtf8();
     return values;
 }
 

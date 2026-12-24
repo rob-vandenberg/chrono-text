@@ -17,12 +17,15 @@
 
 #include "printing/print_variables.h"
 
+#include "files_on_disk/shown_path.h"
+
 #include <QFileInfo>
 
 // --- Version ------------------------------------------------------------
-// print_variables.cpp 1.2.167
+// print_variables.cpp 1.2.174
 
 // --- Version history ----------------------------------------------------
+// v1.2.174: A name that no file can have, in one place
 // v1.2.167: The long date of Regional Formats
 // v1.0.139: Localization is called Regional Formats
 // v0.2.91: Initial release
@@ -32,7 +35,8 @@ namespace chrono_text {
 QString PrintVariables::replacedIn(QString text, int page) const
 {
     const QFileInfo file(path);
-    const std::array<QString, 7> values{path, file.fileName(), path.contains(QLatin1Char('/')) ? file.absolutePath() : QString(), QString::number(page),
+    const bool isFile = QDir::isAbsolutePath(path);  // else the name of a new tab, which can have a "/" in it
+    const std::array<QString, 7> values{isFile ? shownPath(path) : path, isFile ? file.fileName() : path, isFile ? shownPath(file.absolutePath()) : QString(), QString::number(page),
                                         regionalFormats.date(moment.date()), regionalFormats.longDate(moment.date()), regionalFormats.time(moment.time())};
     // From the left on, so that a name of a file that looks like a variable stays as it is.
     for (qsizetype place = text.indexOf(QLatin1String("$(")); place >= 0; place = text.indexOf(QLatin1String("$("), place)) {

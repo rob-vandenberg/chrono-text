@@ -15,6 +15,7 @@
 // You should have received a copy of the GNU Affero General Public License
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 
+#include "files_on_disk/shown_path.h"
 #include "application_setup.h"
 #include "character_panel/character_panel.h"
 #include "documents/document.h"
@@ -55,9 +56,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_view_window.cpp 1.2.172
+// test_view_window.cpp 1.2.174
 
 // --- Version history ----------------------------------------------------
+// v1.2.174: Paths are shown as Windows writes them
 // v1.2.172: Also runs on Windows
 // v1.0.139: Localization is called Regional Formats
 // v1.0.133: Uses the Chrono C++ library
@@ -418,7 +420,7 @@ void TestViewWindow::summary()
     auto *window = m_window->findChild<SummaryWindow *>();
     QVERIFY(window != nullptr && window->isVisible());
     const QString text = window->field()->toPlainText();
-    QVERIFY2(text.contains("Path: " + path) && text.contains("Characters (without line endings): 2.012\n") && text.contains("Words: 4\n") && text.contains("Lines: 3\n")
+    QVERIFY2(text.contains("Path: " + shownPath(path)) && text.contains("Characters (without line endings): 2.012\n") && text.contains("Words: 4\n") && text.contains("Lines: 3\n")
                  && text.contains("Length in bytes: 2.018\n") && text.contains("Selected characters: 5\n") && text.contains("Selected bytes: 7\n") && text.endsWith("Selected ranges: 2"),
              qPrintable(text));
     QVERIFY(text.contains("Modified: " + regionalFormats.date(QDate::currentDate())));

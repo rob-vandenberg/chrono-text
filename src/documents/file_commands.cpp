@@ -18,6 +18,7 @@
 
 #include "documents/file_commands.h"
 
+#include "chrono/dialog/file_name.h"
 #include "documents/document.h"
 #include "documents/document_file.h"
 #include "documents/document_tabs.h"
@@ -27,6 +28,7 @@
 #include "documents/large_files.h"
 #include "documents/old_version.h"
 #include "documents/text_place.h"
+#include "files_on_disk/shown_path.h"
 
 #include <ScintillaEditBase.h>
 
@@ -42,9 +44,10 @@
 #include <set>
 
 // --- Version ------------------------------------------------------------
-// file_commands.cpp 1.2.156
+// file_commands.cpp 1.2.174
 
 // --- Version history ----------------------------------------------------
+// v1.2.174: Paths are shown as Windows writes them
 // v1.2.156: The order of the buttons of Save with several files is written out
 // v0.3.128: A tab that came from another instance, and one that went there
 // v0.2.92: Backup, large files and dropped files
@@ -267,7 +270,7 @@ void FileCommands::openDropped(const QStringList &paths)
     for (const QString &path : paths) {
         const QFileInfo info(path);
         if (!info.isReadable() || (!info.isDir() && !info.isFile()))
-            failed << path;
+            failed << shownPath(path);
         else
             (info.isDir() ? folders : files) << fullPath(path);
     }
@@ -353,19 +356,23 @@ Document *FileCommands::openPath(const QString &path)
     if (!info.exists()) {
         if (!info.absoluteDir().exists()) {
             showError(tr("Cannot open file"), tr("\"%1\" cannot be opened:\nFolder \"%2\" doesn't exist.")
-                                                  .arg(file, info.absolutePath()));
+                                                  .arg(shownPath(file), shownPath(info.absolutePath())));
+            return nullptr;
+        }
+        if (!chrono::canBeFileName(info.fileName())) {
+            showError(tr("Cannot open file"), tr("\"%1\" cannot be opened:\nA file can't have this name.").arg(shownPath(file)));
             return nullptr;
         }
         Question create;
         create.title = tr("Create new file");
-        create.text = tr("\"%1\" doesn't exist. Create it?").arg(file);
+        create.text = tr("\"%1\" doesn't exist. Create it?").arg(shownPath(file));
         create.answers = {Answer::Yes, Answer::No};
         create.defaultAnswer = Answer::Yes;
         if (ask(create) != Answer::Yes)
             return nullptr;
         QFile empty(file);
         if (!empty.open(QIODevice::WriteOnly)) {
-            showError(tr("Create new file"), tr("Cannot create the file \"%1\".").arg(file));
+            showError(tr("Create new file"), tr("Cannot create the file \"%1\".").arg(shownPath(file)));
             return nullptr;
         }
     }
@@ -382,7 +389,7 @@ FileCommands::SizeAnswer FileCommands::checkSize(const QString &file) const
     Question question;
     question.kind = Question::Kind::Warning;
     question.title = tr("Open");
-    question.text = QStringLiteral("\"%1\"\n\n").arg(file) + tr("Opening a file of %1 can take long and needs as much memory. Open it?").arg(sizeInWords(size));
+    question.text = QStringLiteral("\"%1\"\n\n").arg(shownPath(file)) + tr("Opening a file of %1 can take long and needs as much memory. Open it?").arg(sizeInWords(size));
     question.answers = {Answer::Yes, Answer::No};
     question.defaultAnswer = Answer::No;
     return ask(question) == Answer::Yes ? SizeAnswer::Open : SizeAnswer::No;
@@ -401,10 +408,10 @@ Document *FileCommands::openFile(const QString &file, QStringList *failed)
     if (size == SizeAnswer::TooLarge) {
         const qint64 bytes = QFileInfo(file).size();
         if (failed != nullptr)
-            failed->append(tr("%1 (too large for the memory of this computer)").arg(file));
+            failed->append(tr("%1 (too large for the memory of this computer)").arg(shownPath(file)));
         else
             showError(tr("ERROR"), tr("\"%1\" is too large for the memory of this computer.\nThe file is %2, and opening it needs %3 of free memory.")
-                                       .arg(file, sizeInWords(bytes), sizeInWords(large_files::memoryNeeded(bytes))));
+                                       .arg(shownPath(file), sizeInWords(bytes), sizeInWords(large_files::memoryNeeded(bytes))));
         return nullptr;
     }
     // When the only tab is an unchanged new tab, the opened file takes its place (description 02a section 2.10).
@@ -412,9 +419,9 @@ Document *FileCommands::openFile(const QString &file, QStringList *failed)
     Document *document = read(file);
     if (document == nullptr) {
         if (failed != nullptr)
-            failed->append(file);
+            failed->append(shownPath(file));
         else
-            showError(tr("ERROR"), tr("Cannot open file \"%1\".").arg(file));
+            showError(tr("ERROR"), tr("Cannot open file \"%1\".").arg(shownPath(file)));
         return nullptr;
     }
     m_tabs->append(document);
@@ -434,7 +441,7 @@ bool FileCommands::keepOld(const QString &path) const
     Question question;
     question.kind = Question::Kind::Warning;
     question.title = tr("Backup");
-    question.text = tr("The old version of the file could not be kept in \"%1\". Save anyway?").arg(folder);
+    question.text = tr("The old version of the file could not be kept in \"%1\". Save anyway?").arg(shownPath(folder));
     question.answers = {Answer::Yes, Answer::No};
     question.defaultAnswer = Answer::No;
     return ask(question) == Answer::Yes;
@@ -464,7 +471,7 @@ bool FileCommands::refusedAsReadOnly(const QString &path) const
     if (!file.exists() || file.isWritable())
         return false;
     showError(tr("Save Failed - File is Read-Only"),
-              tr("\"%1\"\nThe file is read-only and cannot be saved.\nPlease remove read-only then save your file.").arg(path));
+              tr("\"%1\"\nThe file is read-only and cannot be saved.\nPlease remove read-only then save your file.").arg(shownPath(path)));
     return true;
 }
 
@@ -664,7 +671,7 @@ bool FileCommands::closeDocuments(const std::vector<Document *> &documents, bool
                 m_tabs->setCurrent(document);  // the user sees the file the question is about
                 Question question;
                 question.title = tr("Save");
-                question.text = tr("Save file \"%1\" ?").arg(document->isNew() ? document->displayName() : document->path());
+                question.text = tr("Save file \"%1\" ?").arg(document->isNew() ? document->displayName() : shownPath(document->path()));
                 question.answers = several ? std::vector<Answer>{Answer::Yes, Answer::YesToAll, Answer::No, Answer::NoToAll, Answer::Cancel}
                                            : std::vector<Answer>{Answer::Yes, Answer::No, Answer::Cancel};
                 question.defaultAnswer = Answer::Yes;
@@ -825,11 +832,11 @@ bool FileCommands::askToReload(Document *document) const
     question.answers = {Answer::Yes, Answer::No};
     if (document->isUnsaved()) {
         question.text = tr("\"%1\"\n\nThis file has been modified by another program.\n"
-                           "Do you want to reload it and lose the changes made in Chrono Text?").arg(document->path());
+                           "Do you want to reload it and lose the changes made in Chrono Text?").arg(shownPath(document->path()));
         question.defaultAnswer = Answer::No;
     } else {
         question.text = tr("\"%1\"\n\nThis file has been modified by another program.\nDo you want to reload it?")
-                            .arg(document->path());
+                            .arg(shownPath(document->path()));
         question.defaultAnswer = Answer::Yes;
     }
     return ask(question) == Answer::Yes;
@@ -842,7 +849,7 @@ bool FileCommands::reload(Document *document)
         // This change is answered: the tab keeps its text, which now differs from the file, and is not asked again.
         document->rememberDiskState();
         document->markUnsaved();
-        showError(tr("ERROR"), tr("Cannot open file \"%1\".").arg(document->path()));
+        showError(tr("ERROR"), tr("Cannot open file \"%1\".").arg(shownPath(document->path())));
         return false;
     }
     // The encoding the tab has stays, also one the user chose: the file is read again in it.
@@ -850,7 +857,7 @@ bool FileCommands::reload(Document *document)
     if (decoded.text.size() >= large_files::huge && !document->isForLargeText()) {
         document->rememberDiskState();
         document->markUnsaved();
-        showError(tr("ERROR"), tr("\"%1\" is larger than 2 GB now. Close its tab and open the file again to read it.").arg(document->path()));
+        showError(tr("ERROR"), tr("\"%1\" is larger than 2 GB now. Close its tab and open the file again to read it.").arg(shownPath(document->path())));
         return false;
     }
     std::vector<std::pair<ScintillaEditBase *, ReloadPlace>> places;
@@ -928,7 +935,7 @@ void FileCommands::check(Document *document, bool isAsked)
     if (state == Document::DiskState::Missing) {
         Question keep;
         keep.title = tr("Keep non existing file");
-        keep.text = tr("The file \"%1\" doesn't exist anymore.\nKeep this file in editor?").arg(document->path());
+        keep.text = tr("The file \"%1\" doesn't exist anymore.\nKeep this file in editor?").arg(shownPath(document->path()));
         keep.answers = {Answer::Yes, Answer::No};
         keep.defaultAnswer = Answer::Yes;
         if (ask(keep) == Answer::Yes) {
@@ -963,7 +970,7 @@ void FileCommands::reloadFromDisk(Document *document)
             check(document, true);
             m_checkingDisk = false;
         } else {
-            showError(tr("ERROR"), tr("Cannot open file \"%1\".").arg(document->path()));
+            showError(tr("ERROR"), tr("Cannot open file \"%1\".").arg(shownPath(document->path())));
         }
         return;
     }

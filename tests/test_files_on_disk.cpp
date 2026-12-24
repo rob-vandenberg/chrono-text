@@ -48,9 +48,10 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// test_files_on_disk.cpp 1.2.172
+// test_files_on_disk.cpp 1.2.174
 
 // --- Version history ----------------------------------------------------
+// v1.2.174: Paths are shown as Windows writes them
 // v1.2.172: Also runs on Windows
 // v1.0.133: Uses the Chrono C++ library
 // v0.2.89: Initial release
@@ -221,6 +222,9 @@ void TestFilesOnDisk::aLinkToNothingIsNotReplaced()
 
 void TestFilesOnDisk::theTerminals()
 {
+#ifdef Q_OS_WIN
+    QSKIP("the ones of Windows are in test_windows");
+#endif
     const QByteArray desktop = qgetenv("XDG_CURRENT_DESKTOP");
     const QByteArray chosen = qgetenv("TERMINAL");
     const auto programs = [] {
@@ -267,7 +271,11 @@ void TestFilesOnDisk::whereAFileIs()
 
 void TestFilesOnDisk::aProgramAsksFirst()
 {
+#ifdef Q_OS_WIN
+    const QString path = write("one.cmd", "echo one\n");
+#else
     const QString path = write("one.sh", "#!/bin/sh\n");
+#endif
     QVERIFY(QFile::setPermissions(path, QFile::ReadOwner | QFile::WriteOwner | QFile::ExeOwner));
     open(path);
     m_answer = Answer::No;
@@ -384,7 +392,7 @@ void TestFilesOnDisk::trash()
     run(Command::MoveToTrash);
     QCOMPARE(m_questions.size(), std::size_t(1));
     QCOMPARE(m_questions.back().defaultAnswer, Answer::Cancel);
-    QCOMPARE(m_questions.back().text, QString("Move \"one.txt\" to the trash?"));
+    QCOMPARE(m_questions.back().text, DiskCommands::tr("Move \"%1\" to the trash?").arg("one.txt"));
     QCOMPARE(current(), document);
     QCOMPARE(read(path), QByteArray("one"));
 

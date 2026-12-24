@@ -20,6 +20,7 @@
 #include "documents/document.h"
 #include "documents/document_tabs.h"
 #include "documents/file_commands.h"
+#include "files_on_disk/shown_path.h"
 #include "view/file_monitor.h"
 #include "view/summary_window.h"
 #include "view/text_summary.h"
@@ -29,9 +30,10 @@
 #include <QMenu>
 
 // --- Version ------------------------------------------------------------
-// file_view_commands.cpp 1.0.139
+// file_view_commands.cpp 1.2.174
 
 // --- Version history ----------------------------------------------------
+// v1.2.174: Paths are shown as Windows writes them
 // v1.0.139: Localization is called Regional Formats
 // v0.2.81: Initial release
 
@@ -133,11 +135,11 @@ void FileViewCommands::monitor()
         return;
     }
     auto *monitor = new FileMonitor(document);
-    const auto tellLost = [this, path = document->path()] { m_showMessage(tr("Monitoring stopped: the file \"%1\" is gone.").arg(path)); };
+    const auto tellLost = [this, path = document->path()] { m_showMessage(tr("Monitoring stopped: the file \"%1\" is gone.").arg(shownPath(path))); };
     connect(monitor, &FileMonitor::lost, this, tellLost);
     if (!monitor->start()) {
         monitor->deleteLater();
-        QFileInfo::exists(document->path()) ? m_showMessage(tr("Cannot open file \"%1\".").arg(document->path())) : tellLost();
+        QFileInfo::exists(document->path()) ? m_showMessage(tr("Cannot open file \"%1\".").arg(shownPath(document->path()))) : tellLost();
     }
 }
 

@@ -20,6 +20,7 @@
 #include "documents/document.h"
 #include "documents/document_tabs.h"
 #include "documents/file_commands.h"
+#include "files_on_disk/shown_path.h"
 
 #include <QAction>
 #include <QClipboard>
@@ -30,9 +31,10 @@
 #include <ranges>
 
 // --- Version ------------------------------------------------------------
-// chosen_tabs.cpp 0.3.127
+// chosen_tabs.cpp 1.2.174
 
 // --- Version history ----------------------------------------------------
+// v1.2.174: Paths are shown as Windows writes them
 // v0.3.127: Move to New Instance and Open in New Instance are for one tab
 // v0.2.91: Print is for one tab
 // v0.2.89: Commands for one file only
@@ -135,8 +137,8 @@ void ChosenTabs::copy(Command command) const
     QStringList lines;
     for (const Document *document : documents()) {
         const QString line = command == Command::CopyFileName || (command == Command::CopyFilePath && document->isNew()) ? document->displayName()
-            : command == Command::CopyFilePath                                                                         ? document->path()
-                                                                                                                       : m_parts.folderOf(*document);
+            : command == Command::CopyFilePath                                                                         ? shownPath(document->path())
+                                                                                                                       : shownPath(m_parts.folderOf(*document));
         // Files of one folder give it once.
         if (command != Command::CopyFolder || !lines.contains(line))
             lines += line;

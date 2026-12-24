@@ -24,9 +24,10 @@
 #include <QStringList>
 
 // --- Version ------------------------------------------------------------
-// single_instance.h 1.2.162
+// single_instance.h 1.2.174
 
 // --- Version history ----------------------------------------------------
+// v1.2.174: The first instance may come to the front on Windows
 // v1.2.162: Comment: the window is called Preferences
 // v0.3.126: runAlongside: a window of its own, next to one that runs
 // v0.0.12: A later start hands over the files it was given
@@ -65,5 +66,9 @@ private:
     QString m_name;
     QLocalServer* m_server = nullptr;
 };
+
+// Lets another start of this program come to the front: Windows allows that only to the program the person works with, or to whom that one allows it.
+// Elsewhere nothing: Wayland has the token, and X11 needs no leave.
+void letOtherComeForward();
 
 } // namespace chrono_text

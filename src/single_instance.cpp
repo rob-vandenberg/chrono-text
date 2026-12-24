@@ -21,13 +21,17 @@
 #include <QLocalSocket>
 #include <QStandardPaths>
 #include <QUrl>
+#ifdef Q_OS_WIN
+#include <windows.h>
+#endif
 
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// single_instance.cpp 0.3.126
+// single_instance.cpp 1.2.174
 
 // --- Version history ----------------------------------------------------
+// v1.2.174: The first instance may come to the front on Windows
 // v0.3.126: runAlongside: a window of its own, next to one that runs
 // v0.0.12: A later start hands over the files it was given, one line each, before "show"
 // v0.0.7: Copied from Chrono IP Scanner 0.0.2
@@ -81,6 +85,13 @@ QString SingleInstance::defaultName()
            + QString::fromLatin1(QCryptographicHash::hash(home, QCryptographicHash::Sha256).toHex().left(16));
 }
 
+void letOtherComeForward()
+{
+#ifdef Q_OS_WIN
+    AllowSetForegroundWindow(ASFW_ANY);
+#endif
+}
+
 bool SingleInstance::runAlongside()
 {
     QLocalSocket other;
@@ -110,6 +121,7 @@ bool SingleInstance::becomeTheOnlyOne(const QByteArray& activationToken, const Q
     if (other.waitForConnected(waitMilliseconds)) {
         for (const QString& file : files)
             other.write(openWord + ' ' + QUrl::toPercentEncoding(file) + '\n');
+        letOtherComeForward();
         other.write(showWord + ' ' + activationToken + '\n');
         other.waitForBytesWritten(waitMilliseconds);
         // The running one hangs up once it has read the message; only then does this start end.

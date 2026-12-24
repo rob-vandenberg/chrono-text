@@ -21,6 +21,7 @@
 #include "documents/document_tabs.h"
 #include "chrono/look/program_scale.h"
 #include "chrono_library.h"
+#include "files_on_disk/shown_path.h"
 
 #include <ScintillaEditBase.h>
 
@@ -32,9 +33,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// tab_preview.cpp 1.0.133
+// tab_preview.cpp 1.2.174
 
 // --- Version history ----------------------------------------------------
+// v1.2.174: Paths are shown as Windows writes them
 // v1.0.133: Uses the Chrono C++ library
 // v0.2.83: Two areas of tabs
 // v0.2.82: Initial release
@@ -99,7 +101,7 @@ void TabPreview::showPicture()
     const int width = qRound(small.deviceIndependentSize().width());
     m_picture->setPixmap(small);
     m_path->setFixedWidth(width);
-    m_path->setText(m_path->fontMetrics().elidedText(m_document->isNew() ? m_document->displayName() : m_document->path(), Qt::ElideMiddle, width));
+    m_path->setText(m_path->fontMetrics().elidedText(m_document->isNew() ? m_document->displayName() : shownPath(m_document->path()), Qt::ElideMiddle, width));
     const int space = scaledSize(margin);
     layout()->setContentsMargins(space, space, space, space);
     layout()->setSpacing(space);

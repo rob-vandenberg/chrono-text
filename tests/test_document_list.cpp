@@ -15,6 +15,7 @@
 // You should have received a copy of the GNU Affero General Public License
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 
+#include "files_on_disk/shown_path.h"
 #include "application_setup.h"
 #include "document_list/document_list_panel.h"
 #include "documents/document.h"
@@ -48,9 +49,10 @@
 #include <optional>
 
 // --- Version ------------------------------------------------------------
-// test_document_list.cpp 1.1.153
+// test_document_list.cpp 1.2.174
 
 // --- Version history ----------------------------------------------------
+// v1.2.174: Paths are shown as Windows writes them
 // v1.1.153: A chosen row with a tab color shows as chosen
 // v1.0.133: Uses the Chrono C++ library
 // v0.2.85: Delete in the list
@@ -234,10 +236,10 @@ void TestDocumentList::itShowsTheOpenFiles()
     open(".hidden", "b");
     QCOMPARE(rows(), QString("notes.final .hidden*"));
     QCOMPARE(row("notes.final")->text(1), QString("txt"));
-    QCOMPARE(row("notes.final")->text(2), QFileInfo(m_folder->filePath("one")).absoluteFilePath());
+    QCOMPARE(row("notes.final")->text(2), shownPath(QFileInfo(m_folder->filePath("one")).absoluteFilePath()));
     QCOMPARE(row(".hidden")->text(1), QString());
     for (int column = 0; column < 3; ++column)
-        QCOMPARE(row("notes.final")->toolTip(column), QFileInfo(m_folder->filePath("one/notes.final.txt")).absoluteFilePath());
+        QCOMPARE(row("notes.final")->toolTip(column), shownPath(QFileInfo(m_folder->filePath("one/notes.final.txt")).absoluteFilePath()));
     run(Command::DocumentList);
     QVERIFY(!m_window->documentListPanel()->isVisible());
     QVERIFY(area()->hasFocus());
@@ -433,9 +435,9 @@ void TestDocumentList::severalAreSavedAndCopied()
     choose("a", "Copy Name");
     QCOMPARE(QGuiApplication::clipboard()->text(), QString("a.txt\nc.txt"));
     choose("a", "Copy Full Path");
-    QCOMPARE(QGuiApplication::clipboard()->text(), all[0]->path() + "\n" + all[2]->path());
+    QCOMPARE(QGuiApplication::clipboard()->text(), shownPath(all[0]->path()) + "\n" + shownPath(all[2]->path()));
     choose("a", "Copy Folder");
-    QCOMPARE(QGuiApplication::clipboard()->text(), QFileInfo(all[0]->path()).absolutePath());
+    QCOMPARE(QGuiApplication::clipboard()->text(), shownPath(QFileInfo(all[0]->path()).absolutePath()));
     choose("a", "Pin");
     choose("a", "Read-Only");
     choose("a", "Apply Color 3");
