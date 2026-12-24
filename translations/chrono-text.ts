@@ -374,12 +374,12 @@
 <context>
     <name>CRegionalFormatsSection</name>
     <message>
-        <location filename="../../chrono-cpp-library/src/chrono/sections_window/pages/c_regional_formats_section.cpp" line="+180"/>
+        <location filename="../../chrono-cpp-library/src/chrono/sections_window/pages/c_regional_formats_section.cpp" line="+178"/>
         <source>Regional Formats</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+393"/>
+        <location line="+411"/>
         <source>Example: %1</source>
         <translation type="unfinished"></translation>
     </message>
@@ -567,7 +567,7 @@
 <context>
     <name>CSectionsWindow</name>
     <message>
-        <location filename="../../chrono-cpp-library/src/chrono/sections_window/c_sections_window.cpp" line="+808"/>
+        <location filename="../../chrono-cpp-library/src/chrono/sections_window/c_sections_window.cpp" line="+810"/>
         <source>Nothing found</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4255,7 +4255,7 @@ Open it?</source>
     <message>
         <location line="+2"/>
         <location filename="../src/settings_pages/indentation_page.cpp" line="+70"/>
-        <location filename="../src/settings_pages/languages_page.cpp" line="+68"/>
+        <location filename="../src/settings_pages/languages_page.cpp" line="+69"/>
         <location filename="../src/settings_pages/margins_page.cpp" line="+67"/>
         <source>None</source>
         <translation type="unfinished"></translation>
@@ -5826,7 +5826,7 @@ Open it?</source>
     </message>
     <message>
         <location filename="../src/settings_pages/languages_page.cpp" line="-16"/>
-        <source>Languages</source>
+        <source>Programming Languages</source>
         <translation type="unfinished"></translation>
     </message>
     <message>

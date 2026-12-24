@@ -161,7 +161,7 @@ to 4), and the owner's decisions.
 2. Open (Ctrl+O) asks for one or more files in a dialog titled "Open", which starts with the file type "All types (*)" ("*" and not
    the reference program's "*.*", which would hide the many Linux files without an extension). Behind it stand the languages, in the
    order of the Language menu: the long name and the extensions, such as "Python file (*.py;*.pyw)"; a language without extensions, or
-   switched off in Preferences › Languages, is not there. Each file opens in a
+   switched off in Preferences › Programming Languages, is not there. Each file opens in a
    new tab at the end; the last becomes current. A file already open (same full path) only becomes current. A file
    that does not exist is created after the question "Create new file"; a file in a missing folder, or one that
    cannot be read, gives an error. A folder opens every file in it and its subfolders, asking first above 200
@@ -285,10 +285,10 @@ to 4), and the owner's decisions.
 15. The Language menu, after Encoding: "None (Normal Text)", then the languages in letter submenus A to V (KIXtart, XML
     and YAML as single items), then the User Defined Language part, greyed until step 17. The current tab's language
     has the radio mark; choosing one gives the tab that language and shows its long name in the status bar, and the
-    choice sticks through Save As and the next start. Preferences › Languages says which languages the menu has, and whether
+    choice sticks through Save As and the next start. Preferences › Programming Languages says which languages the menu has, and whether
     they stand in submenus or in one list.
 16. A file's language is recognised when it is opened and when it is saved under a new name (unless the user chose
-    one): first by the user's own extensions of Preferences › Languages, then by those in the theme in use (a `<LexerType>`'s `ext`, ignoring case), then by its
+    one): first by the user's own extensions of Preferences › Programming Languages, then by those in the theme in use (a `<LexerType>`'s `ext`, ignoring case), then by its
     extension, ignoring case, with the later language of `langs.xml` winning a shared one (`.tex` is
     TeX); then a file name such as `Makefile`, `CMakeLists.txt`, `SConstruct`, `Rakefile` or `PKGBUILD`; then the
     first line (`#!` with `sh`, `python`, `perl`, `php`, `ruby` or `node`; `<?xml`, `<?php`, `<html`,

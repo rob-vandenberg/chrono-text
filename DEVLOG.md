@@ -794,3 +794,8 @@ Preferences › Regional Formats (chrono-cpp-library 7.0.91): the same small gap
 
 Preferences › Regional Formats (chrono-cpp-library 7.0.92): the gaps above "Short date" and "Long date" are 12 at 100%, so the dates are exactly as high as the legend beside them.
 The frame has one height with and without "Follow the system", and no empty room is kept below the last example.
+
+## 1.2.171 (24 December 2026)
+
+The section "Languages" of Preferences is called "Programming Languages"; the menu Language and the keys of the settings file keep their names. The list of sections has no margin
+after its longest name any more (chrono-cpp-library 7.0.93), so it stays as wide as it was.

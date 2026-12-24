@@ -53,9 +53,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_settings_keys.cpp 1.2.162
+// test_settings_keys.cpp 1.2.171
 
 // --- Version history ----------------------------------------------------
+// v1.2.171: The section is called Programming Languages
 // v1.2.162: Comment: the window is called Preferences
 // v1.2.159: The window Settings is a CPreferencesWindow
 // v1.2.156: The boxes are a CDialogBox
@@ -268,7 +269,7 @@ QStringList TestSettingsKeys::rows() const
 
 void TestSettingsKeys::theSubSectionsStandInTheirOrder()
 {
-    QCOMPARE(rows(), QStringList({"General", "Text area", "Theme", "Caret and lines", "Margins", "Highlighting", "Special characters", "Editing", "Typing and selecting", "Indentation", "Auto-Completion", "Window", "Toolbar and menus", "Tabs", "Multi-instance", "Files", "Startup", "Opening and saving", "New files", "Backup", "Recent files", "Large files", "File types", "Search", "Regional Formats", "Languages", "Printing"}));
+    QCOMPARE(rows(), QStringList({"General", "Text area", "Theme", "Caret and lines", "Margins", "Highlighting", "Special characters", "Editing", "Typing and selecting", "Indentation", "Auto-Completion", "Window", "Toolbar and menus", "Tabs", "Multi-instance", "Files", "Startup", "Opening and saving", "New files", "Backup", "Recent files", "Large files", "File types", "Search", "Regional Formats", "Programming Languages", "Printing"}));
     m_window = keysWindow();
     QCOMPARE(rows(), QStringList({"File", "Edit", "Search", "View", "Encoding", "Language", "Text area", "Settings", "Other", "Custom"}));
     QCOMPARE(m_window->section(m_window->currentSection())->title(), QString("File"));

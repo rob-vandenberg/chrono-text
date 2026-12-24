@@ -65,9 +65,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_settings_of_languages.cpp 1.2.156
+// test_settings_of_languages.cpp 1.2.171
 
 // --- Version history ----------------------------------------------------
+// v1.2.171: The section is called Programming Languages
 // v1.2.156: Our own modal in place of Qt's
 // v1.2.155: The themes are JSON files
 // v1.0.140: The section numbers of the sections added in 0.3.128
@@ -220,7 +221,7 @@ void TestSettingsOfLanguages::thePagesStandAfterSearch()
     const CSettingsWindow *window = m_preferences->window();
     QCOMPARE(window->section(23)->title(), QString("Search"));
     QCOMPARE(window->section(24)->title(), QString("Regional Formats"));
-    QCOMPARE(window->section(25)->title(), QString("Languages"));
+    QCOMPARE(window->section(25)->title(), QString("Programming Languages"));
     QCOMPARE(window->section(26)->title(), QString("Printing"));
     QCOMPARE(window->sectionCount(), 27);
     QCOMPARE(languages->languageList()->count(), static_cast<int>(languages::all().size()));

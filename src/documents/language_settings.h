@@ -24,16 +24,17 @@
 class QSettings;
 
 // --- Version ------------------------------------------------------------
-// language_settings.h 1.2.162
+// language_settings.h 1.2.171
 
 // --- Version history ----------------------------------------------------
+// v1.2.171: The section is called Programming Languages
 // v1.2.162: Comment: the window is called Preferences
 // v0.1.63: The user's own keywords and extensions
 // v0.1.56: Initial release
 
 namespace chrono_text {
 
-// What Preferences › Languages changes. Every value starts at its default.
+// What Preferences › Programming Languages changes. Every value starts at its default.
 struct LanguageSettings {
     QStringList hidden;  // the languages that are not in the Language menu, by their keys, in the order of languages::all()
     bool isCompact = true;                 // a submenu per letter; off: one list

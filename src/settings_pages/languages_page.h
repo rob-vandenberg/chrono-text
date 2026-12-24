@@ -28,9 +28,10 @@ class QPushButton;
 class QSettings;
 
 // --- Version ------------------------------------------------------------
-// languages_page.h 0.1.66
+// languages_page.h 1.2.171
 
 // --- Version history ----------------------------------------------------
+// v1.2.171: The section is called Programming Languages
 // v0.1.66: Import and Export
 // v0.1.63: The user's own keywords and extensions of the chosen language
 // v0.1.57: The list fills the page
@@ -40,7 +41,7 @@ namespace chrono_text {
 
 class LanguageFields;
 
-// Languages: what the Language menu shows, the user's own keywords and extensions, and the backslash in SQL.
+// Programming Languages: what the Language menu shows, the user's own keywords and extensions, and the backslash in SQL.
 class LanguagesPage : public SettingsPage
 {
     Q_OBJECT

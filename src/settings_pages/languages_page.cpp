@@ -35,9 +35,10 @@
 #include <QVBoxLayout>
 
 // --- Version ------------------------------------------------------------
-// languages_page.cpp 1.0.133
+// languages_page.cpp 1.2.171
 
 // --- Version history ----------------------------------------------------
+// v1.2.171: The section is called Programming Languages
 // v1.0.133: Uses the Chrono C++ library
 // v0.2.116: Your own extensions count at once
 // v0.2.98: The list gets narrower before the page is too wide
@@ -49,7 +50,7 @@
 namespace chrono_text {
 
 LanguagesPage::LanguagesPage(MainWindow &window, QSettings &settings)
-    : SettingsPage(QT_TRANSLATE_NOOP("Settings", "Languages"), {QStringLiteral("Language")})
+    : SettingsPage(QT_TRANSLATE_NOOP("Settings", "Programming Languages"), {QStringLiteral("Language")})
     , m_window(window)
     , m_settings(settings)
     , m_saved(window.languageSettings())
