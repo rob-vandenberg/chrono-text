@@ -26,9 +26,10 @@
 #include <QSet>
 
 // --- Version ------------------------------------------------------------
-// test_installed_fonts.cpp 1.2.172
+// test_installed_fonts.cpp 1.3.177
 
 // --- Version history ----------------------------------------------------
+// v1.3.177: The two default themes name Cascadia Mono
 // v1.2.172: Also runs on Windows
 // v1.2.160: Files with clear names and places
 // v0.2.118: Fonts for Chinese, Japanese and Korean and Display fonts of a listed font have no entry of their own
@@ -199,6 +200,7 @@ void TestInstalledFonts::onlyMonospacedFontsAtFirst()
     m_preferences->open();
     ThemeChoicePage *settings = settingsPage();
     QComboBox *list = settings->familyList();
+    settings->themesDecideBox()->setChecked(false);  // the default theme sets the font
     QVERIFY(settings->onlyMonospacedBox()->isChecked());
     QCOMPARE(list->findText("Noto Sans"), -1);
     QVERIFY(list->findText("Source Code Pro") >= 0);

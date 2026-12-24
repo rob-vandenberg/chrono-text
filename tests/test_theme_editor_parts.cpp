@@ -33,9 +33,10 @@
 #include <QScrollBar>
 
 // --- Version ------------------------------------------------------------
-// test_theme_editor_parts.cpp 1.2.174
+// test_theme_editor_parts.cpp 1.3.177
 
 // --- Version history ----------------------------------------------------
+// v1.3.177: The two default themes name Cascadia Mono
 // v1.2.174: The first size and the font on Windows
 // v1.2.173: No page scrolls sideways at any size
 // v1.2.172: Also runs on Windows
@@ -295,7 +296,7 @@ void TestThemeEditorParts::msDosStyleShowsItsOwnFont()
 void TestThemeEditorParts::msDosStyleKeepsItsSizeWithAFontOfItsOwn()
 {
     // Normal text at 14 points, decided by the theme.
-    write(folder() + "themes/Mine.json", read(":/data/editor-themes/chrono-light.json").replace("\"font\": \"Courier New\", \"size\": 10", "\"font\": \"Courier New\", \"size\": 14"));
+    write(folder() + "themes/Mine.json", read(":/data/editor-themes/chrono-light.json").replace("\"font\": \"Cascadia Mono\", \"size\": 10", "\"font\": \"Cascadia Mono\", \"size\": 14"));
     reopen();
     edit("Mine.json");
     TextFont decided = m_window->textStyler()->textFont();
@@ -1217,10 +1218,7 @@ void TestThemeEditorParts::exporting()
     const QString file = m_folder->filePath("Out.json");
     choosesFiles({}, file);
     window()->exportButton()->click();
-    QByteArray shipped = read(":/data/editor-themes/chrono-light.json");
-#ifdef Q_OS_WIN  // there it has no font of its own (theme_files)
-    shipped.replace("\"font\": \"Courier New\", \"size\": 10", "\"size\": 10");
-#endif
+    const QByteArray shipped = read(":/data/editor-themes/chrono-light.json");
     QCOMPARE(withoutVersion(read(file)), withoutVersion(shipped));
     // The other kind has every color, for programs that know no layers.
     window()->setFileDialogs({[](QWidget *, const QString &) { return QStringList(); }, [this](QWidget *, const QString &) { return ThemeExport(m_folder->filePath("Out.xml")); }});

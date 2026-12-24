@@ -36,9 +36,10 @@
 
 
 // --- Version ------------------------------------------------------------
-// test_text_font.cpp 1.2.174
+// test_text_font.cpp 1.3.177
 
 // --- Version history ----------------------------------------------------
+// v1.3.177: The two default themes name Cascadia Mono
 // v1.2.174: The tests of the font run on Windows too
 // v1.2.172: Also runs on Windows
 // v1.2.162: Comment: the window is called Preferences
@@ -244,7 +245,7 @@ void TestTextFont::themesThatDecideKeepTheirOwnFont()
     emit page->familyList()->activated(page->familyList()->currentIndex());
     page->lineSpacingBox()->setValue(4);
     applySettings();
-    // The default theme has Courier New at 10 points and no line spacing: only that comes from Settings.
+    // The default theme has Cascadia Mono at 10 points and no line spacing: only that comes from Settings.
     QCOMPARE(font(STYLE_DEFAULT), before);
     QCOMPARE(size(STYLE_DEFAULT), 10);
     QVERIFY(area()->send(SCI_GETEXTRADESCENT) > 0);
@@ -254,7 +255,7 @@ void TestTextFont::aThemeWithoutAFontTakesThatOfSettings()
 {
     window()->closeWithoutAsking();
     QByteArray theme = read(":/data/editor-themes/chrono-light.json");
-    theme.replace("\"font\": \"Courier New\", \"size\": 10, ", "");
+    theme.replace("\"font\": \"Cascadia Mono\", \"size\": 10, ", "");
     write(folder() + "themes/Plain.json", theme);
     m_window->textStyler()->readThemesAgain();
     ThemeChoicePage *page = settingsPage();
@@ -314,7 +315,7 @@ void TestTextFont::theThemeEditorGreysWhatSettingsDecides()
     for (QWidget *field : std::initializer_list<QWidget *>{page()->fontList(), page()->sizeBox(), page()->lineSpacingBox()})
         QVERIFY(!field->isEnabled());
     QVERIFY(page()->boldBox()->isEnabled());
-    // They show what is in use, not the Courier New of the theme.
+    // They show what is in use, not the values of the theme.
     QCOMPARE(page()->fontList()->currentText(), QString("Cascadia Mono"));
     window()->showLanguage("cpp");
     QCOMPARE(page()->fontList()->currentText(), QString("Cascadia Mono"));
@@ -433,12 +434,15 @@ void TestTextFont::theFontGroupWorksAtOnceAndCancelBringsItBack()
 void TestTextFont::aFontOfTheThemeThatIsMissingIsThatOfSettings()
 {
     window()->closeWithoutAsking();
-    // The default theme names Courier New, which isn't on the computer of the tests.
-#ifndef Q_OS_WIN  // Windows has it, and there the theme is read without it
-    QVERIFY(!InstalledFonts::instance().isInstalled("Courier New"));
-#endif
-    QCOMPARE(font(STYLE_DEFAULT), QByteArray("Cascadia Mono"));
+    write(folder() + "themes/Missing.json", read(":/data/editor-themes/chrono-light.json").replace("\"font\": \"Cascadia Mono\"", "\"font\": \"No Such Font\""));
+    m_window->textStyler()->readThemesAgain();
     ThemeChoicePage *page = settingsPage();
+    const int missing = page->lightList()->findData("Missing.json");
+    QVERIFY(missing >= 0);
+    page->lightList()->setCurrentIndex(missing);
+    emit page->lightList()->activated(missing);
+    QCOMPARE(font(STYLE_DEFAULT), QByteArray("Cascadia Mono"));
+    QVERIFY(page->familyList()->isEnabled());
     page->familyList()->setCurrentIndex(page->familyList()->findText("Roboto Mono"));
     emit page->familyList()->activated(page->familyList()->currentIndex());
     QVERIFY(page->themesDecideBox()->isChecked());
@@ -484,7 +488,7 @@ void TestTextFont::aSizeOutsideTheLimitsIsTheNearest()
     const std::array<std::pair<const char *, int>, 2> sizes{std::pair{"2", PrintSettings::leastSize}, std::pair{"90", PrintSettings::mostSize}};
     for (const auto &[written, used] : sizes) {
         QByteArray theme = read(":/data/editor-themes/chrono-light.json");
-        theme.replace("\"font\": \"Courier New\", \"size\": 10, ", QByteArray("\"font\": \"Courier New\", \"size\": ") + written + ", ");
+        theme.replace("\"font\": \"Cascadia Mono\", \"size\": 10, ", QByteArray("\"font\": \"Cascadia Mono\", \"size\": ") + written + ", ");
         write(folder() + "themes/Size" + written + ".json", theme);
     }
     m_window->textStyler()->readThemesAgain();
@@ -509,7 +513,7 @@ void TestTextFont::aSizeOutsideTheLimitsIsTheNearest()
 void TestTextFont::settingsGreysWhatTheThemeSets()
 {
     window()->closeWithoutAsking();
-    const QByteArray normal = "\"font\": \"Courier New\", \"size\": 10, ";
+    const QByteArray normal = "\"font\": \"Cascadia Mono\", \"size\": 10, ";
     QByteArray own = read(":/data/editor-themes/chrono-light.json");
     own.replace(normal, "\"font\": \"Source Code Pro\", \"size\": 12, \"lineSpacing\": 3, ");
     write(folder() + "themes/Own.json", own);
@@ -532,8 +536,8 @@ void TestTextFont::settingsGreysWhatTheThemeSets()
         page->lightList()->setCurrentIndex(index);
         emit page->lightList()->activated(index);
     };
-    // The default theme sets only its size: its Courier New isn't on this computer, so Settings' font is used.
-    QVERIFY(isFree(true, false, true));
+    // The default theme sets its font and its size.
+    QVERIFY(isFree(false, false, true));
     QVERIFY(shows("Cascadia Mono", 10, line_spacing::least));
     page->lineSpacingBox()->setValue(2);
     QCOMPARE(added(), 2);

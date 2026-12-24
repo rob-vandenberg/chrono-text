@@ -78,6 +78,7 @@ The detailed features are worked out with the owner in brainstorms, and added he
 2. A change of language shows at once in every menu, without a restart.
 3. At start the program shows the stored language when it has it, else the computer's language when it has it, else
    US English.
+4. The desktop's menu shows "Text Editor" in the language of the desktop, in the same twelve languages (the owner, 24 December 2026).
 
 ### Theme, fonts and UI scaling
 
@@ -336,7 +337,7 @@ to 4), and the owner's decisions.
     all others. The shipped themes have no colors of their own for them: they have the standard colors.
     HTML, PHP, ASP and JSP have the styles and keywords of html, the JavaScript inside it, php and asp together. In an
     Escape Sequence or ErrorList text the sequences color the text after them; in an Escape Sequence text a line without any is normal text. Objective-C uses the C++ lexer
-    with lists 0 to 3. A font the system lacks (the default theme's Courier New, the dark theme's Consolas) becomes
+    with lists 0 to 3. A font the system lacks (a theme can name any font) becomes
     the font of Preferences › Text area › Theme (Cascadia Mono at first; the owner, 17 December 2026), and Cascadia Code or Cascadia Mono with "PL" or "NF" behind its name the plain one that ships with the program; sizes are points, and Zoom scales on top. The lexer colours the text as it is drawn, so a very
     large file opens without a wait.
 19. The named global colours (03 section 5), all fully opaque: the current line's background (the current line is
@@ -1394,9 +1395,8 @@ Everything Chrono Text can do on Linux it can do on Windows, in the way that is 
 7. Before Open in Default Viewer starts a program or a script, whatever Windows counts as one, a message asks first. View in a browser finds the browsers through Windows.
 8. Preferences › Files › File types shows for each kind which program opens it. Windows lets only the user choose that, so there are no ticks but a button to the page "Default apps" of Windows.
 9. Printing uses the print window of Windows, which blocks the program as every dialog box does. A cancelled print sends nothing. A printer that makes a file asks for its name; closing that window is a cancel, without a message.
-10. The text of the two default themes is in the font of Preferences, Cascadia Mono at first, as on Linux; Windows would have the Courier New they name. A font that is chosen stays.
-11. The accent color of the toolbar icons is that of Windows and follows it at once.
-12. The settings, themes and kept tabs are files in one folder of the user, never in the registry.
-13. One setup, `chrono-text-<version>-x64-setup.exe`, installs Chrono Text for everybody on the computer (an administrator has to agree) or for this user only. It needs Windows 10 version 1809 or newer, brings Microsoft's C++ runtime along and installs that only where it is missing or older, and asks whether a shortcut goes on the desktop (no at first). Uninstalling asks to close Chrono Text when it still runs, and takes away all that the setup made; the settings of the user stay.
-14. After the setup Chrono Text is in "Open with" and in "Default apps" of Windows, for every extension of every language it knows. It never becomes the program for a kind of file by itself: Windows lets only the user choose that.
-15. Check for Update downloads the setup of the new version, checks its fingerprint, starts it and closes the program. The setup offers to close every Chrono Text that still runs; texts that aren't saved come back, as after a log out, and a window that keeps no copies (More than one instance) asks about them first.
+10. The accent color of the toolbar icons is that of Windows and follows it at once.
+11. The settings, themes and kept tabs are files in one folder of the user, never in the registry.
+12. One setup, `chrono-text-<version>-x64-setup.exe`, installs Chrono Text for everybody on the computer (an administrator has to agree) or for this user only. It needs Windows 10 version 1809 or newer, brings Microsoft's C++ runtime along and installs that only where it is missing or older, and asks whether a shortcut goes on the desktop (no at first). Uninstalling asks to close Chrono Text when it still runs, and takes away all that the setup made; the settings of the user stay.
+13. After the setup Chrono Text is in "Open with" and in "Default apps" of Windows, for every extension of every language it knows. It never becomes the program for a kind of file by itself: Windows lets only the user choose that.
+14. Check for Update downloads the setup of the new version, checks its fingerprint, starts it and closes the program. The setup offers to close every Chrono Text that still runs; texts that aren't saved come back, as after a log out, and a window that keeps no copies (More than one instance) asks about them first.

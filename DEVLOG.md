@@ -834,3 +834,9 @@ left files behind (it now asks to close it first), and, on Linux too, a second w
 Chrono Text comes in twelve more languages (step 41): da, de, en_GB, es, fi, fr, it, ja, nb, nl, pt_PT and sv, with the words of the library's own translations. Someone whose computer runs in one of
 them starts in it, unless a language was chosen. A program in Japanese needs a font for it, so Noto Sans JP comes along for a computer that has none. A window with sections is as wide as its widest page
 needs (chrono-cpp-library 7.1.98), and lists and dropdowns are as wide as their words. The texts of the status bar were never marked for translation; now they are.
+
+## 1.3.177 (24 December 2026)
+
+Chrono Light and Chrono Dark name Cascadia Mono, which comes with the program, in place of Courier New, which Linux doesn't have. The exception that took their font away on Windows is gone. "Font family" in Preferences is grey with
+these two themes, as "Font size" already was, until "Allow themes to override these settings" is off. Between two themes that look the same, one of them with a font the computer lacks, Preferences kept showing the fields of the one before; repaired.
+The entry in the desktop's menu says "Text Editor" in the twelve languages of the program; the check of the packages looks for all of them.

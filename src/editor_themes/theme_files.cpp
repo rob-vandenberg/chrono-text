@@ -11,9 +11,10 @@
 #include <map>
 
 // --- Version ------------------------------------------------------------
-// theme_files.cpp 1.2.174
+// theme_files.cpp 1.3.177
 
 // --- Version history ----------------------------------------------------
+// v1.3.177: The default themes keep the font they name on Windows too
 // v1.2.174: On Windows the default themes name no font
 // v1.2.160: Files with clear names and places
 // v1.2.155: Initial release
@@ -61,15 +62,7 @@ std::optional<LayeredTheme> shipped(const QString &name)
     if (found != known.end())
         return found->second;
     const std::optional<QByteArray> text = textOf(text_themes::shippedFile(name));
-    std::optional<LayeredTheme> theme = text ? theme_json::read(*text) : std::nullopt;
-#ifdef Q_OS_WIN
-    // The two themes a new user sees name Courier New, which Linux doesn't have: there the text has the font of Preferences, Cascadia Mono at first.
-    // Windows has it, and the text gets the font of Preferences too, so that Chrono Text looks the same on both.
-    if (theme && (name == text_themes::lightDefault || name == text_themes::darkDefault)) {
-        if (const auto normal = theme->general.find(QStringLiteral("Default Style")); normal != theme->general.end())
-            normal->second.font.reset();
-    }
-#endif
+    const std::optional<LayeredTheme> theme = text ? theme_json::read(*text) : std::nullopt;
     return known[name] = theme;
 }
 

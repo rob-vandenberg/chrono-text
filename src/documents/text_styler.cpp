@@ -45,9 +45,10 @@
 #include <array>
 
 // --- Version ------------------------------------------------------------
-// text_styler.cpp 1.2.160
+// text_styler.cpp 1.3.177
 
 // --- Version history ----------------------------------------------------
+// v1.3.177: A theme that looks the same as the one before shows its own fields in Preferences
 // v1.2.160: Files with clear names and places
 // v1.2.155: The themes for the dark or for the light mode; a line without escape sequences is normal text
 // v1.0.149: MS-DOS Style keeps 10 points while it has no size of its own, also with a font of its own
@@ -480,10 +481,15 @@ void TextStyler::setTheme(const QString &themeName)
 void TextStyler::use(const TextTheme &theme)
 {
     const TextTheme before = std::move(m_theme);
+    const bool isWrittenOtherwise = theme != m_written;
     m_written = theme;
     m_theme = text_font::applied(all_styles::applied(m_written, m_allStyles), m_textFont);
-    if (m_theme == before)
+    if (m_theme == before) {
+        // It looks the same, but what the theme sets itself can differ, such as a font the computer lacks: Preferences shows that.
+        if (isWrittenOtherwise)
+            emit themeChanged();
         return;
+    }
     useOwnExtensions();
     const bool isSameText = hasSameWords(before, m_theme);
     for (Document *document : m_tabs->documents()) {

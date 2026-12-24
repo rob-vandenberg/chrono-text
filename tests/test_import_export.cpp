@@ -78,9 +78,10 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// test_import_export.cpp 1.2.174
+// test_import_export.cpp 1.3.177
 
 // --- Version history ----------------------------------------------------
+// v1.3.177: The two default themes name Cascadia Mono
 // v1.2.174: Paths are shown as Windows writes them
 // v1.2.172: Also runs on Windows
 // v1.2.162: The question says Preferences
@@ -647,10 +648,7 @@ void TestImportExport::exportTakesTheThemesOfLightAndDarkMode()
     QVERIFY(shipped.open(QIODevice::ReadOnly));
     // As it came, but for the version of the program that wrote it.
     const auto withoutVersion = [](QByteArray text) { return QString::fromUtf8(text).remove(QRegularExpression(R"("version": "[\d.]+",)")); };
-    QByteArray expected = shipped.readAll();
-#ifdef Q_OS_WIN  // there it has no font of its own (theme_files)
-    expected.replace("\"font\": \"Courier New\", \"size\": 10", "\"size\": 10");
-#endif
+    const QByteArray expected = shipped.readAll();
     QCOMPARE(withoutVersion(read("out2/Chrono Dark.json")), withoutVersion(expected));
 }
 

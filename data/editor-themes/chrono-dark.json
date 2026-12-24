@@ -5,7 +5,7 @@
     "version": "1.2.155",
     "format": 1,
     "general": {
-      "Normal text": {"text": "#FFFFFF", "background": "#101010", "font": "Courier New", "size": 10, "style": "plain"},
+      "Normal text": {"text": "#FFFFFF", "background": "#101010", "font": "Cascadia Mono", "size": 10, "style": "plain"},
       "Indent guideline style": {"text": "#696969", "background": "#1E1E1E", "style": "plain"},
       "Brace highlight style": {"text": "#FFFFFF", "background": "#00698C", "style": "bold"},
       "Bad brace colour": {"text": "#FFFFFF", "background": "#CA0000", "style": "plain"},
@@ -57,7 +57,7 @@
       "Document map": {"text": "#FFFFFF", "background": "#1E1E1E"},
       "EOL custom color": {"text": "#DADADA"},
       "Non-printing characters custom color": {"text": "#808080"},
-      "Global override": {"text": "#F1F2F3", "background": "#1F1F1F", "font": "Courier New", "style": "plain"},
+      "Global override": {"text": "#F1F2F3", "background": "#1F1F1F", "font": "Cascadia Mono", "style": "plain"},
       "Mark colour": {"text": "#DCDCDC", "background": "#264F78", "style": "plain"}
     },
     "standard": {

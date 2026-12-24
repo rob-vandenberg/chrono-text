@@ -33,9 +33,10 @@
 #include <QSpinBox>
 
 // --- Version ------------------------------------------------------------
-// test_theme_editor.cpp 1.2.174
+// test_theme_editor.cpp 1.3.177
 
 // --- Version history ----------------------------------------------------
+// v1.3.177: The two default themes name Cascadia Mono
 // v1.2.174: Paths are shown as Windows writes them
 // v1.2.172: Also runs on Windows
 // v1.2.162: Where a color comes from stands to the right of it
@@ -594,7 +595,7 @@ void TestThemeEditor::theFontAndSizeHaveTickBoxesThatChangeNothingOnScreen()
     QSpinBox *size = page()->sizeBox();
     QVERIFY(!page()->ownFontBox()->isHidden() && !page()->ownFontBox()->isChecked() && !page()->ownSizeBox()->isChecked());
     QVERIFY(!page()->fontList()->isEnabled() && !size->isEnabled());
-    QVERIFY(page()->fontList()->currentText().startsWith("Courier New"));
+    QVERIFY(page()->fontList()->currentText().startsWith("Cascadia Mono"));
     QCOMPARE(size->value(), 10);
     QCOMPARE(size->minimum(), PrintSettings::leastSize);
     QCOMPARE(size->maximum(), PrintSettings::mostSize);
@@ -605,12 +606,12 @@ void TestThemeEditor::theFontAndSizeHaveTickBoxesThatChangeNothingOnScreen()
     page()->ownFontBox()->click();
     page()->ownSizeBox()->click();
     QVERIFY(page()->fontList()->isEnabled() && size->isEnabled());
-    QVERIFY(page()->fontList()->currentText().startsWith("Courier New"));
+    QVERIFY(page()->fontList()->currentText().startsWith("Cascadia Mono"));
     QCOMPARE(size->value(), 10);
     QCOMPARE(styled(SCI_STYLEGETSIZE, cppWord), shownSize);
     // Ticked writes the value, even one equal to that of normal text, and reading it back it stays ticked.
     window()->applyButton()->click();
-    QCOMPARE(word().font, std::optional(QString("Courier New")));
+    QCOMPARE(word().font, std::optional(QString("Cascadia Mono")));
     QCOMPARE(word().size, std::optional(10));
     reopen();
     edit("Mine.json");
@@ -632,7 +633,7 @@ void TestThemeEditor::theFontAndSizeHaveTickBoxesThatChangeNothingOnScreen()
 
 void TestThemeEditor::aFontThatIsMissing()
 {
-    write(folder() + "themes/Mine.json", read(":/data/editor-themes/chrono-light.json").replace("\"font\": \"Courier New\"", "\"font\": \"No Such Font\""));
+    write(folder() + "themes/Mine.json", read(":/data/editor-themes/chrono-light.json").replace("\"font\": \"Cascadia Mono\"", "\"font\": \"No Such Font\""));
     reopen();
     edit("Mine.json");
     choose("Normal text");

@@ -1,10 +1,11 @@
 cmake_minimum_required(VERSION 3.16)
-project(chrono-text VERSION 1.3.176 LANGUAGES CXX)
+project(chrono-text VERSION 1.3.177 LANGUAGES CXX)
 
 # --- Version ------------------------------------------------------------
-# CMakeLists.txt 1.3.176
+# CMakeLists.txt 1.3.177
 
 # --- Version history ----------------------------------------------------
+# v1.3.177: Only the version
 # v1.3.176: Twelve more languages, a Japanese font; chrono-cpp-library 7.1.98
 # v1.3.175: The Windows program has its icon and version, and a setup
 # v1.2.174: What works with the desktop on Windows

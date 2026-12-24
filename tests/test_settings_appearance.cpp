@@ -56,9 +56,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_settings_appearance.cpp 1.2.174
+// test_settings_appearance.cpp 1.3.177
 
 // --- Version history ----------------------------------------------------
+// v1.3.177: The two default themes name Cascadia Mono
 // v1.2.174: The font is free on Windows too
 // v1.2.172: Also runs on Windows
 // v1.2.160: Files with clear names and places
@@ -646,7 +647,7 @@ void TestSettingsAppearance::greySettingsChangeAndKeepNothing()
         }
         return grey;
     };
-    QCOMPARE(greyBoxes(2), QStringList());
+    QCOMPARE(greyBoxes(2), QStringList("Only monospaced"));  // the default theme sets the font
     QCOMPARE(greyBoxes(3), QStringList());
     QCOMPARE(greyBoxes(4).size(), 1);   // the background beyond an edge there is not
     QCOMPARE(greyBoxes(5), QStringList());

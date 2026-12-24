@@ -24,9 +24,10 @@
 #include <set>
 
 // --- Version ------------------------------------------------------------
-// test_layered_themes.cpp 1.2.164
+// test_layered_themes.cpp 1.3.177
 
 // --- Version history ----------------------------------------------------
+// v1.3.177: The two default themes name Cascadia Mono
 // v1.2.164: The themes made new are compared with the file that the program exports
 // v1.2.160: Files with clear names and places
 // v1.2.155: The colors that the root themes have themselves, and where a color comes from
@@ -65,7 +66,17 @@ QStringList names()
 // the program itself exports.
 std::optional<TextTheme> asXml(const QString &name)
 {
-    return name.startsWith("chrono-") ? text_themes::read(oldFolder + name + ".xml") : text_themes::parse(theme_export::text(shipped(name)));
+    if (!name.startsWith("chrono-"))
+        return text_themes::parse(theme_export::text(shipped(name)));
+    std::optional<TextTheme> theme = text_themes::read(oldFolder + name + ".xml");
+    // The old files name another font, which Windows has.
+    if (theme) {
+        for (ThemeStyle &style : theme->globals) {
+            if (style.fontName == "Courier New")
+                style.fontName = "Cascadia Mono";
+        }
+    }
+    return theme;
 }
 
 // The looks of all styles as the text area has them.

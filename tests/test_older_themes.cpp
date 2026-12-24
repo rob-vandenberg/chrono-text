@@ -14,9 +14,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_older_themes.cpp 1.2.174
+// test_older_themes.cpp 1.3.177
 
 // --- Version history ----------------------------------------------------
+// v1.3.177: The two default themes name Cascadia Mono
 // v1.2.174: The default themes have no font on Windows
 // v1.2.172: Also runs on Windows
 // v1.2.164: Only the older files of Chrono Light are read; an unchanged copy has a test of its own
@@ -44,15 +45,10 @@ private slots:
 private:
     static QByteArray read(const QString &file);
     static QByteArray shipped(const QString &name) { return read(QStringLiteral(CHRONO_TEXT_OLD_THEMES "/") + name); }
-    // The light theme as it came with the program. On Windows it has no font of its own (theme_files).
+    // The light theme in the older format, with the font it names now.
     static QByteArray asShipped()
     {
-        QByteArray text = shipped("chrono-light.xml");
-#ifdef Q_OS_WIN
-        const qsizetype from = text.indexOf("fontName=", text.indexOf("name=\"Default Style\""));
-        text.replace(from, text.indexOf("fontStyle=", from) - from, "fontName=\"\" ");
-#endif
-        return text;
+        return shipped("chrono-light.xml").replace("Courier New", "Cascadia Mono");
     }
     QString folder() const { return m_folder->filePath(CONFIG_ROOT "chrono-text/themes/"); }
     void write(const QString &name, const QByteArray &text) const;
