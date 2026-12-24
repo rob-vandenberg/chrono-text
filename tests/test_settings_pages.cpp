@@ -52,9 +52,10 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// test_settings_pages.cpp 1.2.172
+// test_settings_pages.cpp 1.2.173
 
 // --- Version history ----------------------------------------------------
+// v1.2.173: No page scrolls sideways at any size
 // v1.2.172: Also runs on Windows
 // v1.2.162: Comment: the window is called Preferences
 // v1.2.159: The Theme Editor is ThemeEditorWindow
@@ -78,6 +79,8 @@ private slots:
 
     void everyPageFitsInTheWindow_data();
     void everyPageFitsInTheWindow();
+    void noPageScrollsSideways_data();
+    void noPageScrollsSideways();
 
 private:
     QString at(const QString &name) const { return QDir(m_folder->path()).filePath(name); }
@@ -219,7 +222,7 @@ void TestSettingsPages::everyPageFitsInTheWindow()
         window = m_preferences->themeEditor();
     }
     QTRY_VERIFY(window->isVisible());
-    const int firstWidth = which == Which::ThemeEditor ? 840 : 760;  // at 100%
+    const int firstWidth = which == Which::ThemeEditor ? 854 : 760;  // at 100%
     constexpr int frame = 10;
     if (longerWords == 0)
         QVERIFY2(qAbs(window->width() - firstWidth * scale / 100) <= frame, qPrintable(QString::number(window->width())));
@@ -270,6 +273,57 @@ void TestSettingsPages::everyPageFitsInTheWindow()
     QVERIFY2(mayScrollSideways || tooWide.isEmpty(), qPrintable(QStringLiteral("window %1; ").arg(window->width()) + tooWide.join(", ")));
     if (which == Which::Preferences && widerFont == 100 && longerWords == 0)
         QVERIFY(hasSeenIndentation);
+}
+
+void TestSettingsPages::noPageScrollsSideways_data()
+{
+    QTest::addColumn<int>("scale");
+    QTest::addColumn<Which>("which");
+    for (const auto &[name, which] : {std::pair("Preferences", Which::Preferences), std::pair("Keyboard Shortcuts", Which::KeyboardShortcuts), std::pair("Theme Editor", Which::ThemeEditor)}) {
+        for (const int scale : {100, 125, 150})
+            QTest::addRow("%s, %d%%", name, scale) << scale << which;
+    }
+}
+
+// At the first size of the window and at its smallest one: the list of sections leaves the page the width it needs.
+void TestSettingsPages::noPageScrollsSideways()
+{
+    QFETCH(int, scale);
+    QFETCH(Which, which);
+    write(HOME_CONFIG "/chrono-text/chrono-text.conf", "[appearance]\nscale=" + QByteArray::number(scale) + "\n");
+    setProgramScale(scale);
+    start();
+    CSectionsWindow *window = m_preferences->window();
+    if (which == Which::KeyboardShortcuts) {
+        m_preferences->openShortcuts();
+        window = m_preferences->shortcutsWindow();
+    } else if (which == Which::ThemeEditor) {
+        m_preferences->openThemeEditor();
+        window = m_preferences->themeEditor();
+    }
+    QTRY_VERIFY(window->isVisible());
+    QStringList tooWide;
+    for (const bool isSmallest : {false, true}) {
+        if (isSmallest)
+            window->resize(window->minimumSize());
+        QCoreApplication::processEvents();
+        for (int section = 0; section < window->sectionCount(); ++section) {
+            window->setCurrentSection(section);
+            if (window->currentSection() != section)
+                continue;  // the header of a group
+            QCoreApplication::sendPostedEvents();
+            QCoreApplication::processEvents();
+            for (const QWidget *each = window->page(section); each != nullptr; each = each->parentWidget()) {
+                const auto *scroll = qobject_cast<const QScrollArea *>(each);
+                if (scroll == nullptr)
+                    continue;
+                if (const int more = scroll->horizontalScrollBar()->maximum(); more > 0)
+                    tooWide << QStringLiteral("%1 at %2 x %3: %4 pixels").arg(window->sectionList()->currentItem()->text()).arg(window->width()).arg(window->height()).arg(more);
+                break;
+            }
+        }
+    }
+    QVERIFY2(tooWide.isEmpty(), qPrintable(tooWide.join(", ")));
 }
 
 int main(int argc, char *argv[])

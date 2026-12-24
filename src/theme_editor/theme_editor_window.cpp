@@ -52,9 +52,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// theme_editor_window.cpp 1.2.161
+// theme_editor_window.cpp 1.2.173
 
 // --- Version history ----------------------------------------------------
+// v1.2.173: It opens at 854 x 790
 // v1.2.161: It opens at 840 x 790
 // v1.2.160: Files with clear names and places
 // v1.2.159: ThemeEditorWindow, before this c_theme_editor.cpp
@@ -74,7 +75,7 @@ namespace chrono_text {
 
 namespace {
 
-constexpr QSize firstSize(840, 790);
+constexpr QSize firstSize(854, 790);
 constexpr QSize smallestSize(760, 600);
 constexpr int shownItems = 20;  // before the list needs a scroll bar
 constexpr int widestThemeList = 320;

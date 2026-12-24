@@ -37,6 +37,8 @@
 #include "chrono/sections_window/c_window_look.h"
 #include "chrono/sections_window/pages/c_shortcuts_window.h"
 
+#include <QScopeGuard>
+#include <QScrollBar>
 #include <QAction>
 #include <QCheckBox>
 #include <QFileDialog>
@@ -57,9 +59,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_edit_macros.cpp 1.2.160
+// test_edit_macros.cpp 1.2.173
 
 // --- Version history ----------------------------------------------------
+// v1.2.173: No page scrolls sideways at any size
 // v1.2.160: Files with clear names and places
 // v1.2.156: The boxes are a CDialogBox
 // v1.0.133: Uses the Chrono C++ library
@@ -104,6 +107,7 @@ private slots:
     void theFirstKeyOfTwoIsTakenFromACommand();
     void aLongNameEndsInDots();
     void thePartsStandInLine();
+    void noPageScrollsSideways();
 
 private:
     void open();
@@ -149,6 +153,29 @@ void TestEditMacros::init()
                 {"2", "Second", "Mine", {MacroStep::ofText("2")}}};
     commands().changeMacros(m_macros, {{KeyboardCommands::macroCommand("1"), {QKeySequence("Ctrl+Alt+F8")}}});
     open();
+}
+
+// At the first size of the window and at its smallest one: the list leaves the page the width it needs.
+void TestEditMacros::noPageScrollsSideways()
+{
+    const auto back = qScopeGuard([] { setProgramScale(100); });
+    for (const int scale : {100, 125, 150}) {
+        m_edit.reset();
+        setProgramScale(scale);
+        open();
+        for (const bool isSmallest : {false, true}) {
+            if (isSmallest)
+                m_edit->resize(m_edit->minimumSize());
+            for (int row = 0; row < m_edit->sectionList()->count(); ++row) {
+                choose(row);
+                QCoreApplication::processEvents();
+                for (const QScrollBar *bar : m_edit->findChildren<QScrollBar *>()) {
+                    if (bar->orientation() == Qt::Horizontal && bar->isVisible() && bar->maximum() > 0)
+                        QFAIL(qPrintable(QStringLiteral("%1 pixels at %2, %3%").arg(bar->maximum()).arg(m_edit->width()).arg(scale)));
+                }
+            }
+        }
+    }
 }
 
 void TestEditMacros::cleanup()
@@ -509,7 +536,7 @@ void TestEditMacros::theNameOfTheRecordingIsKept()
 {
     const QString name = QStringLiteral("Current recorded macro");
     rename(name);
-    QCOMPARE(m_edit->messageLine()->text(), QString("The name “Current recorded macro” is kept for the last recording."));
+    QTRY_COMPARE(m_edit->messageLine()->text(), QString("The name “Current recorded macro” is kept for the last recording."));
     QVERIFY(!m_edit->okButton()->isEnabled());
     rename("Other");
     QVERIFY(m_edit->okButton()->isEnabled());
@@ -787,6 +814,11 @@ void TestEditMacros::theFirstKeyOfTwoIsTakenFromACommand()
 
 void TestEditMacros::aLongNameEndsInDots()
 {
+    // The list gives up the room for a scroll bar once the window has its height.
+    for (int round = 0; round < 5; ++round) {
+        QCoreApplication::sendPostedEvents();
+        QCoreApplication::processEvents();
+    }
     const int width = m_edit->sectionList()->width();
     rename(QString(60, 'm'));
     QCoreApplication::processEvents();

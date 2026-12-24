@@ -32,9 +32,10 @@
 #include <QScrollBar>
 
 // --- Version ------------------------------------------------------------
-// test_theme_editor_parts.cpp 1.2.172
+// test_theme_editor_parts.cpp 1.2.173
 
 // --- Version history ----------------------------------------------------
+// v1.2.173: No page scrolls sideways at any size
 // v1.2.172: Also runs on Windows
 // v1.2.166: The sample of all languages keeps its height when a box is ticked too
 // v1.2.165: The sample of all languages keeps its height with one value for all styles too
@@ -665,7 +666,7 @@ void TestThemeEditorParts::nothingNeedsAScrollBarAtTheFirstSize()
 #ifdef Q_OS_WIN
     QSKIP("the fonts of Windows are higher");
 #endif
-    window()->resize(840, 790);
+    window()->resize(854, 790);
     QStringList problems;
     QStringList languages{QString()};  // the empty one is the page of all languages
     for (const LexerTheme &lexer : m_window->textStyler()->theme().lexers) {
@@ -692,7 +693,7 @@ void TestThemeEditorParts::nothingNeedsAScrollBarAtTheFirstSize()
 
 void TestThemeEditorParts::theSampleOfAllLanguagesKeepsItsHeight()
 {
-    window()->resize(840, 790);
+    window()->resize(854, 790);
     window()->showLanguage({});
     QComboBox *parts = page()->partList();
     const auto choose = [parts](const QString &name) {

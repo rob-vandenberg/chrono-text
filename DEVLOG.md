@@ -806,3 +806,9 @@ Chrono Text builds and starts on Windows (step 38, part A), with Microsoft's com
 where no system has it. The settings are a file there as well: Qt's own way would have been the registry. A saved session with paths of Windows was taken for one of the other
 system and refused; on Windows it opens. A program for Windows gets 8 MB for its stack, as on Linux, because a regular expression can go deep. All tests pass on both; those about
 rights, links, scripts and fonts of Linux are skipped on Windows.
+
+## 1.2.173 (24 December 2026)
+
+The list of sections in Preferences, Keyboard Shortcuts, the Theme Editor and Edit Macros is at least 180 pixels wide at 100% (chrono-cpp-library 7.0.95). No page needs a horizontal scroll bar
+because of it, at the first and the smallest size of each window and at 100, 125 and 150 percent; tests check it. The Theme Editor opens at 854 x 790 in place of 840, because
+a sentence that wrapped gave 18 of its pages a vertical scroll bar; the other windows keep their sizes.
