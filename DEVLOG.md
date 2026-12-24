@@ -789,3 +789,8 @@ or without "Follow the system".
 ## 1.2.169 (24 December 2026)
 
 Preferences › Regional Formats (chrono-cpp-library 7.0.91): the same small gap stands above "Short date" as above "Long date".
+
+## 1.2.170 (24 December 2026)
+
+Preferences › Regional Formats (chrono-cpp-library 7.0.92): the gaps above "Short date" and "Long date" are 12 at 100%, so the dates are exactly as high as the legend beside them.
+The frame has one height with and without "Follow the system", and no empty room is kept below the last example.
