@@ -840,3 +840,7 @@ needs (chrono-cpp-library 7.1.98), and lists and dropdowns are as wide as their 
 Chrono Light and Chrono Dark name Cascadia Mono, which comes with the program, in place of Courier New, which Linux doesn't have. The exception that took their font away on Windows is gone. "Font family" in Preferences is grey with
 these two themes, as "Font size" already was, until "Allow themes to override these settings" is off. Between two themes that look the same, one of them with a font the computer lacks, Preferences kept showing the fields of the one before; repaired.
 The entry in the desktop's menu says "Text Editor" in the twelve languages of the program; the check of the packages looks for all of them.
+
+## 1.3.178 (24 December 2026)
+
+"Edit text and source code", the comment of the entry in the desktop's menu, is in the twelve languages of the program too.

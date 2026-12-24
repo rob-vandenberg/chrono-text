@@ -78,7 +78,7 @@ The detailed features are worked out with the owner in brainstorms, and added he
 2. A change of language shows at once in every menu, without a restart.
 3. At start the program shows the stored language when it has it, else the computer's language when it has it, else
    US English.
-4. The desktop's menu shows "Text Editor" in the language of the desktop, in the same twelve languages (the owner, 24 December 2026).
+4. The desktop's menu shows "Text Editor" and "Edit text and source code" in the language of the desktop, in the same twelve languages (the owner, 24 December 2026).
 
 ### Theme, fonts and UI scaling
 

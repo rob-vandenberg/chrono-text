@@ -6,9 +6,10 @@
 # Copyright (C) 2026 Rob Vandenberg
 #
 # --- Version ------------------------------------------------------------
-# package-check.sh 1.3.177
+# package-check.sh 1.3.178
 #
 # --- Version history ----------------------------------------------------
+# v1.3.178: The desktop entry has its comment in every language
 # v1.3.177: The desktop entry says "Text Editor" in every language
 # v1.3.176: The Japanese font and its licence
 # v1.1.152: The desktop entry names the file types, text/plain among them, for Open With
@@ -33,6 +34,7 @@ grep -qx "Exec=chrono-text %F" /usr/share/applications/chrono-text.desktop || { 
 grep -q "^MimeType=.*text/plain;" /usr/share/applications/chrono-text.desktop || { echo "THE DESKTOP ENTRY NAMES NO FILE TYPES"; exit 1; }
 for language in da de en_GB es fr it nl nb pt_PT fi sv ja; do
     grep -q "^GenericName\[$language\]=." /usr/share/applications/chrono-text.desktop || { echo "THE DESKTOP ENTRY HAS NO GENERIC NAME IN $language"; exit 1; }
+    grep -q "^Comment\[$language\]=." /usr/share/applications/chrono-text.desktop || { echo "THE DESKTOP ENTRY HAS NO COMMENT IN $language"; exit 1; }
 done
 [ -s /usr/share/icons/hicolor/scalable/apps/chrono-text.svg ] || { echo "THE APPLICATION ICON IS MISSING"; exit 1; }
 [ -s /usr/share/metainfo/io.github.rob_vandenberg.chrono_text.metainfo.xml ] || { echo "THE APP DESCRIPTION IS MISSING"; exit 1; }
