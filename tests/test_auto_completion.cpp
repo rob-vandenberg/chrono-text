@@ -15,6 +15,7 @@
 // You should have received a copy of the GNU Affero General Public License
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 
+#include "user_folders.h"
 #include "application_setup.h"
 #include "completion/auto_completion.h"
 #include "completion/completion_list.h"
@@ -50,9 +51,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_auto_completion.cpp 1.1.153
+// test_auto_completion.cpp 1.2.172
 
 // --- Version history ----------------------------------------------------
+// v1.2.172: Also runs on Windows
 // v1.1.153: The chosen one has the colours of the theme while the text has the focus
 // v1.0.133: Uses the Chrono C++ library
 // v0.2.117: Localization stands between Search and Languages
@@ -112,7 +114,7 @@ private:
 void TestAutoCompletion::initTestCase()
 {
     m_config = std::make_unique<QTemporaryDir>();
-    qputenv("XDG_CONFIG_HOME", m_config->path().toUtf8());
+    useConfigFolder(m_config->path());
 }
 
 void TestAutoCompletion::init()
@@ -480,7 +482,11 @@ void TestAutoCompletion::pathCompletion()
     put(start + "|");
     run(Command::PathCompletion);
     type("/");
-    QCOMPARE(offered(), QStringList({"index.txt", "inner one/", "me.txt"}));
+    QStringList all{"index.txt", "inner one/", "me.txt"};
+#ifdef Q_OS_WIN
+    all.prepend(".hidden");  // a name with a dot hides nothing there
+#endif
+    QCOMPARE(offered(), all);
     // From the folder of the file.
     QVERIFY(m_window->fileCommands()->openPath(folder.filePath("paths/me.txt")));
     area()->setFocus();

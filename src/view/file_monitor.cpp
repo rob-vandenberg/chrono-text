@@ -19,6 +19,7 @@
 
 #include "documents/document.h"
 #include "documents/encodings.h"
+#include "documents/file_identity.h"
 
 #include <ScintillaEditBase.h>
 #include <Scintilla.h>
@@ -29,12 +30,11 @@
 
 #include <algorithm>
 
-#include <sys/stat.h>
-
 // --- Version ------------------------------------------------------------
-// file_monitor.cpp 0.2.89
+// file_monitor.cpp 1.2.172
 
 // --- Version history ----------------------------------------------------
+// v1.2.172: Asks FileIdentity which file it is
 // v0.2.89: A file renamed here is followed on
 // v0.2.81: Initial release
 
@@ -71,8 +71,7 @@ FileMonitor::FileMonitor(Document *document)
     connect(m_document, &Document::stateChanged, this, [this] {
         if (!m_document->isFollowing() || m_document->path() == m_path)
             return;
-        struct stat state{};
-        if (::stat(QFile::encodeName(m_document->path()).constData(), &state) == 0 && state.st_ino == m_file && state.st_dev == m_disk)
+        if (const std::optional<FileIdentity> now = FileIdentity::of(m_document->path()); now.has_value() && now->number == m_file && now->device == m_disk)
             m_path = m_document->path();  // renamed here
         else
             stop();
@@ -81,13 +80,13 @@ FileMonitor::FileMonitor(Document *document)
 
 bool FileMonitor::isHere(qint64 &size, bool &isOther)
 {
-    struct stat state{};
-    if (::stat(QFile::encodeName(m_path).constData(), &state) != 0 || !S_ISREG(state.st_mode))
+    const std::optional<FileIdentity> now = FileIdentity::of(m_path);
+    if (!now.has_value() || !now->isFile())
         return false;
-    size = state.st_size;
-    isOther = state.st_ino != m_file || state.st_dev != m_disk;
-    m_file = state.st_ino;
-    m_disk = state.st_dev;
+    size = now->size;
+    isOther = now->number != m_file || now->device != m_disk;
+    m_file = now->number;
+    m_disk = now->device;
     return true;
 }
 

@@ -28,9 +28,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_documents.cpp 1.0.133
+// test_documents.cpp 1.2.172
 
 // --- Version history ----------------------------------------------------
+// v1.2.172: Also runs on Windows
 // v1.0.133: Uses the Chrono C++ library
 // v0.1.67: The dot for pending changes
 // v0.1.57: The file types of the dialogs
@@ -649,6 +650,9 @@ void TestDocuments::aDeletedFileCanBeKeptOrClosed()
 
 void TestDocuments::aChangedFileThatCannotBeReadIsAskedOnce()
 {
+#ifdef Q_OS_WIN
+    QSKIP("the rights of files are other ones on Windows");
+#endif
     writeFile(path("a.txt"), "old");
     Document *document = files()->openPath(path("a.txt"));
     changeOnDisk(path("a.txt"), "new");
@@ -682,7 +686,7 @@ void TestDocuments::reloadFromDiskAsksOnlyWithUnsavedChanges()
 void TestDocuments::theFilesGivenAtStartAreFullPathsWithoutOptions()
 {
     QCOMPARE(filesAsked({"chrono-text", "--dark", "/tmp/a.txt", "-x", "b.txt"}),
-             QStringList({"/tmp/a.txt", QDir::cleanPath(QDir::current().absoluteFilePath("b.txt"))}));
+             QStringList({QFileInfo("/tmp/a.txt").absoluteFilePath(), QDir::cleanPath(QDir::current().absoluteFilePath("b.txt"))}));
 }
 
 namespace {

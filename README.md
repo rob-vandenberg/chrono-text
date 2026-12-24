@@ -41,6 +41,18 @@ cmake --build build
 The program is `build/chrono-text`. The Chrono C++ library, which Chrono Text shares with the other Chrono programs,
 comes along by itself: CMake downloads it during the first step.
 
+## Building on Windows
+
+Chrono Text also builds and starts on Windows, but it isn't ready for use there: some parts that work with the desktop are
+still to be made, and there is no setup. You need Microsoft's C++ compiler (Visual Studio 2022 or newer, or its Build Tools), its
+CMake and Ninja, and Qt 6.10 with Qt5Compat for `msvc2022_64`. uchardet comes with the source, in `third_party/uchardet/`; Qt's DBus isn't
+needed. In a "x64 Native Tools" prompt:
+
+```bat
+cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCHRONO_TEXT_BUILD_TESTS=OFF -DCMAKE_PREFIX_PATH=C:\Qt\6.10.2\msvc2022_64
+cmake --build build
+```
+
 ## Building the packages
 
 The Linux packages are made in a container from `packaging/`, with podman and nfpm. The first build makes the

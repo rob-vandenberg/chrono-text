@@ -20,12 +20,17 @@
 #include "documents/document.h"
 #include "documents/file_settings.h"
 
+#ifdef Q_OS_WIN
+#include <windows.h>
+#else
 #include <QFile>
+#endif
 
 // --- Version ------------------------------------------------------------
-// large_files.cpp 0.2.92
+// large_files.cpp 1.2.172
 
 // --- Version history ----------------------------------------------------
+// v1.2.172: The free memory of Windows
 // v0.2.92: Initial release
 
 namespace chrono_text {
@@ -59,6 +64,11 @@ bool fitsInMemory(qint64 size)
     constexpr qint64 never = 50'000'000;  // such a small file is no question
     if (size < never)
         return true;
+#ifdef Q_OS_WIN
+    MEMORYSTATUSEX state{};
+    state.dwLength = sizeof(state);
+    return GlobalMemoryStatusEx(&state) == 0 || memoryNeeded(size) <= static_cast<qint64>(state.ullAvailPageFile);
+#else
     QFile file(QStringLiteral("/proc/meminfo"));
     if (!file.open(QIODevice::ReadOnly))
         return true;
@@ -75,6 +85,7 @@ bool fitsInMemory(qint64 size)
         isTold = isTold || isAvailable;
     }
     return !isTold || memoryNeeded(size) <= free;
+#endif
 }
 
 } // namespace large_files

@@ -15,13 +15,15 @@
 // You should have received a copy of the GNU Affero General Public License
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 
+#include "user_folders.h"
 #include "chrono/dialog/c_window_blocker.h"
 #include "theme_editor_fixture.h"
 
 // --- Version ------------------------------------------------------------
-// theme_editor_fixture.cpp 1.2.156
+// theme_editor_fixture.cpp 1.2.172
 
 // --- Version history ----------------------------------------------------
+// v1.2.172: Also runs on Windows
 // v1.2.156: A theme file is compared without the version of the program that wrote it
 // v1.2.155: A color whose box is off is ticked before another one is chosen
 // v0.2.103: Initial release (before this version in test_theme_editor.cpp)
@@ -35,7 +37,7 @@ void ThemeEditorFixture::setUpProgram()
 void ThemeEditorFixture::start()
 {
     m_folder = std::make_unique<QTemporaryDir>();
-    qputenv("XDG_CONFIG_HOME", m_folder->path().toUtf8());
+    useConfigFolder(m_folder->path());
     QVERIFY(QDir().mkpath(folder() + "themes"));
     m_settings = std::make_unique<QSettings>(folder() + "settings.conf", QSettings::IniFormat);
     open();
@@ -54,6 +56,8 @@ void ThemeEditorFixture::open()
 
 void ThemeEditorFixture::finish()
 {
+    if (m_preferences == nullptr)
+        return;  // a skipped test
     if (window() != nullptr)
         window()->closeWithoutAsking();
     if (m_preferences->window() != nullptr)

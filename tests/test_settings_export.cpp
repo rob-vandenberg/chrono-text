@@ -16,6 +16,7 @@
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 
+#include "user_folders.h"
 #include "chrono/dialog/c_window_blocker.h"
 #include "editor_themes/layered_theme.h"
 #include "editor_themes/theme_json.h"
@@ -51,9 +52,10 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// test_settings_export.cpp 1.2.160
+// test_settings_export.cpp 1.2.172
 
 // --- Version history ----------------------------------------------------
+// v1.2.172: Also runs on Windows
 // v1.2.160: Files with clear names and places
 // v1.2.159: The Theme Editor is ThemeEditorWindow
 // v1.2.156: The boxes are a CDialogBox
@@ -97,7 +99,7 @@ private:
     // As Delete All Settings and its restart do.
     void deleteAllSettings();
     CSettingsWindow *window() const { return m_preferences->window(); }
-    QString folder() const { return m_folder->path() + "/chrono-text/"; }
+    QString folder() const { return m_folder->path() + "/" CONFIG_ROOT "chrono-text/"; }
     QJsonObject exported();
     // Imports these; `messages` gets the texts of the boxes that came, answered with `answers`.
     void import(const QJsonObject &settings, const QStringList &answers = {});
@@ -130,7 +132,7 @@ void TestSettingsExport::initTestCase()
 void TestSettingsExport::init()
 {
     m_folder = std::make_unique<QTemporaryDir>();
-    qputenv("XDG_CONFIG_HOME", m_folder->path().toUtf8());
+    useConfigFolder(m_folder->path());
     QVERIFY(QDir().mkpath(folder() + "themes"));
     m_exportTo = m_folder->filePath("export.json");
     startProgram();

@@ -34,9 +34,10 @@
 #include <array>
 
 // --- Version ------------------------------------------------------------
-// disk_commands.cpp 0.2.89
+// disk_commands.cpp 1.2.172
 
 // --- Version history ----------------------------------------------------
+// v1.2.172: The characters a name can't have on Windows
 // v0.2.89: Initial release
 
 namespace chrono_text {
@@ -116,6 +117,11 @@ QString DiskCommands::problemWith(const Document *document, const QString &name)
     }
     if (name.contains(QLatin1Char('/')))
         return tr("A name can't have a \"/\" in it.");
+#ifdef Q_OS_WIN
+    // No file can have these in its name there, and a "\\" would bring it to another folder.
+    if (std::any_of(name.begin(), name.end(), [](QChar each) { return each < QLatin1Char(' ') || QStringLiteral("\\:*?\"<>|").contains(each); }))
+        return tr("A file can't have this name.");
+#endif
     constexpr int longest = 255;  // bytes
     if (name == QLatin1String(".") || name == QLatin1String("..") || QFile::encodeName(name).size() > longest)
         return tr("A file can't have this name.");

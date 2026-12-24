@@ -30,9 +30,10 @@
 
 
 // --- Version ------------------------------------------------------------
-// settings_folder.cpp 0.3.126
+// settings_folder.cpp 1.2.172
 
 // --- Version history ----------------------------------------------------
+// v1.2.172: On Windows a file too, not the registry
 // v0.3.126: settingsAtStart: what a later start reads before it hands over
 // v0.2.123: The new default themes, Chrono Light and Chrono Dark
 // v0.2.93: Initial release
@@ -46,6 +47,13 @@ namespace {
 const QString fileName = QStringLiteral("chrono-text.conf");
 // Tells a folder that holds our settings from the empty place where a disk should be: the file with the settings can be gone after a factory reset.
 const QString mark = QStringLiteral(".chrono-text-settings");
+
+// The way of the system, but always a file: on Windows that way is the registry.
+#ifdef Q_OS_WIN
+constexpr QSettings::Format fileFormat = QSettings::IniFormat;
+#else
+constexpr QSettings::Format fileFormat = QSettings::NativeFormat;
+#endif
 
 struct State {
     QString folder;                       // empty: home()
@@ -214,7 +222,7 @@ Problem begin()
 
 std::unique_ptr<QSettings> settings()
 {
-    return std::make_unique<QSettings>(fileIn(folder()), QSettings::NativeFormat);
+    return std::make_unique<QSettings>(fileIn(folder()), fileFormat);
 }
 
 std::unique_ptr<QSettings> settingsAtStart()
@@ -222,7 +230,7 @@ std::unique_ptr<QSettings> settingsAtStart()
     const Choice choice = keptChoice();
     // A new folder that takes a copy gets the settings of the one before.
     const QString wanted = choice.isNew && choice.takesCopy ? choice.before : choice.folder;
-    return std::make_unique<QSettings>(fileIn(isReachable(wanted) ? pathOf(wanted) : home()), QSettings::NativeFormat);
+    return std::make_unique<QSettings>(fileIn(isReachable(wanted) ? pathOf(wanted) : home()), fileFormat);
 }
 
 bool isAway()

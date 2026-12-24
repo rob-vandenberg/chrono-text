@@ -20,10 +20,6 @@
 #include "files_on_disk/terminal.h"
 
 #include <QCoreApplication>
-#include <QDBusConnection>
-#include <QDBusMessage>
-#include <QDBusPendingCallWatcher>
-#include <QDBusPendingReply>
 #include <QDesktopServices>
 #include <QFile>
 #include <QDir>
@@ -32,14 +28,21 @@
 #include <QStandardPaths>
 #include <QMimeDatabase>
 #include <QUrl>
+#ifndef Q_OS_WIN
+#include <QDBusConnection>
+#include <QDBusMessage>
+#include <QDBusPendingCallWatcher>
+#include <QDBusPendingReply>
+#endif
 
 #include <algorithm>
 #include <array>
 
 // --- Version ------------------------------------------------------------
-// files_on_disk/desktop_programs.cpp 1.2.160
+// files_on_disk/desktop_programs.cpp 1.2.172
 
 // --- Version history ----------------------------------------------------
+// v1.2.172: No DBus on Windows
 // v1.2.160: Files with clear names and places
 // v0.2.89: The terminal, the trash and the program of a file
 // v0.2.85: Tells a program file from a document
@@ -54,6 +57,16 @@ void openFolderOf(const QString &path)
     QDesktopServices::openUrl(QUrl::fromLocalFile(QFileInfo(path).absolutePath()));
 }
 
+#ifdef Q_OS_WIN
+
+// The file isn't selected yet (step 38, part B).
+void showFile(const QString &path)
+{
+    openFolderOf(path);
+}
+
+#else
+
 // The way every file manager for Linux is asked; one that doesn't know it only shows the folder.
 void showFile(const QString &path)
 {
@@ -67,6 +80,8 @@ void showFile(const QString &path)
         finished->deleteLater();
     });
 }
+
+#endif
 
 // Asked from the tool every desktop has for it; empty when it doesn't know.
 QString programFor(const QString &path)

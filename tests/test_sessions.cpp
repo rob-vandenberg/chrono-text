@@ -45,9 +45,10 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// test_sessions.cpp 1.0.133
+// test_sessions.cpp 1.2.172
 
 // --- Version history ----------------------------------------------------
+// v1.2.172: Also runs on Windows
 // v1.0.133: Uses the Chrono C++ library
 // v0.2.90: Initial release
 
@@ -252,7 +253,7 @@ void TestSessions::aSessionOfTheReferenceProgram()
     QCOMPARE(current()->language(), QString("normal"));
     QCOMPARE(bookmarks::lines(current()->textArea()), std::vector<bookmarks::Line>({1}));
     QCOMPARE(m_questions.size(), std::size_t(1));
-    QVERIFY(m_questions.front().text.contains("C:\\work\\gone.txt"));
+    QVERIFY(QDir::toNativeSeparators(m_questions.front().text).contains(QDir::toNativeSeparators("C:\\work\\gone.txt")));
 }
 
 void TestSessions::openTabsStayAsTheyAre()

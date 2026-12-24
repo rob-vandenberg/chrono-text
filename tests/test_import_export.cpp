@@ -15,6 +15,7 @@
 // You should have received a copy of the GNU Affero General Public License
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 
+#include "user_folders.h"
 #include "chrono/dialog/c_window_blocker.h"
 #include "editor_themes/layered_theme.h"
 #include "editor_themes/theme_json.h"
@@ -76,9 +77,10 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// test_import_export.cpp 1.2.162
+// test_import_export.cpp 1.2.172
 
 // --- Version history ----------------------------------------------------
+// v1.2.172: Also runs on Windows
 // v1.2.162: The question says Preferences
 // v1.2.160: Files with clear names and places
 // v1.2.156: The boxes are a CDialogBox
@@ -157,7 +159,7 @@ private:
 };
 
 const QString save = QStringLiteral("File/Save");
-const QString configuration = QStringLiteral("home/.config/chrono-text/");
+const QString configuration = QStringLiteral(HOME_CONFIG "/chrono-text/");
 
 QKeySequence key(const char *text)
 {
@@ -168,13 +170,11 @@ QKeySequence key(const char *text)
 void TestImportExport::init()
 {
     m_folder = std::make_unique<QTemporaryDir>();
-    qputenv("HOME", at("home").toLocal8Bit());
-    qputenv("XDG_CONFIG_HOME", at("home/.config").toLocal8Bit());
-    qputenv("XDG_DATA_HOME", at("home/.local/share").toLocal8Bit());
+    useHomeIn(m_folder->path());
     qputenv("XDG_CONFIG_DIRS", at("system/config").toLocal8Bit());
     qputenv("XDG_DATA_DIRS", (at("system/share") + ":/usr/share").toLocal8Bit());
     qputenv("XDG_CURRENT_DESKTOP", "");
-    QVERIFY(QStandardPaths::writableLocation(QStandardPaths::GenericConfigLocation).startsWith(m_folder->path()));
+    QVERIFY(isMadeUp(QStandardPaths::writableLocation(QStandardPaths::GenericConfigLocation), m_folder->path()));
     QVERIFY(QDir().mkpath(at("out")));
     m_messages.clear();
     start();
@@ -201,7 +201,7 @@ void TestImportExport::start()
     end();
     m_settings = settings_folder::settings();
     m_appearance = std::make_unique<Appearance>(*m_settings);
-    m_window = std::make_unique<MainWindow>(m_settings.get(), at("home/.local/share/chrono-text/backup"));
+    m_window = std::make_unique<MainWindow>(m_settings.get(), at(HOME_DATA "/chrono-text/backup"));
     m_preferences = std::make_unique<Preferences>(*m_window, *m_appearance, *m_settings);
     m_window->show();
     QVERIFY(QTest::qWaitForWindowActive(m_window.get()));
@@ -650,6 +650,9 @@ void TestImportExport::exportTakesTheThemesOfLightAndDarkMode()
 
 void TestImportExport::aFolderThatCantBeWritten()
 {
+#ifdef Q_OS_WIN
+    QSKIP("the rights of files are other ones on Windows");
+#endif
     QVERIFY(QFile::setPermissions(at("out"), QFile::ReadOwner | QFile::ExeOwner));
     during({[this](QWidget *window) {
                auto *exporting = qobject_cast<ExportWindow *>(window);

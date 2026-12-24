@@ -799,3 +799,10 @@ The frame has one height with and without "Follow the system", and no empty room
 
 The section "Languages" of Preferences is called "Programming Languages"; the menu Language and the keys of the settings file keep their names. The list of sections has no margin
 after its longest name any more (chrono-cpp-library 7.0.93), so it stays as wide as it was.
+
+## 1.2.172 (24 December 2026)
+
+Chrono Text builds and starts on Windows (step 38, part A), with Microsoft's compiler and Qt 6.10.2. On Linux nothing changes. uchardet comes with the source for Windows,
+where no system has it. The settings are a file there as well: Qt's own way would have been the registry. A saved session with paths of Windows was taken for one of the other
+system and refused; on Windows it opens. A program for Windows gets 8 MB for its stack, as on Linux, because a regular expression can go deep. All tests pass on both; those about
+rights, links, scripts and fonts of Linux are skipped on Windows.

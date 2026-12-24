@@ -15,6 +15,7 @@
 // You should have received a copy of the GNU Affero General Public License
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 
+#include "user_folders.h"
 #include "application_setup.h"
 #include "documents/document.h"
 #include "documents/document_tabs.h"
@@ -37,6 +38,7 @@
 
 #include <ScintillaEditBase.h>
 
+#include <QThread>
 #include <QAbstractButton>
 #include <QAction>
 #include <QApplication>
@@ -50,12 +52,14 @@
 #include <QtTest>
 
 #include <deque>
+#include <atomic>
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_more_instances.cpp 1.2.162
+// test_more_instances.cpp 1.2.172
 
 // --- Version history ----------------------------------------------------
+// v1.2.172: Also runs on Windows
 // v1.2.162: Comment: the window is called Preferences
 // v1.0.133: Uses the Chrono C++ library
 // v0.3.128: The choice is on Window › Multi-instance
@@ -112,9 +116,7 @@ void TestMoreInstances::init()
 {
     m_folder = std::make_unique<QTemporaryDir>();
     // A made-up home: nothing of the user's own settings is read or written.
-    qputenv("HOME", path("home").toUtf8());
-    qputenv("XDG_CONFIG_HOME", path("home/.config").toUtf8());
-    qputenv("XDG_DATA_HOME", path("home/.local/share").toUtf8());
+    useHomeIn(m_folder->path());
     m_settings = std::make_unique<QSettings>(path("settings.conf"), QSettings::IniFormat);
     m_answers.clear();
     m_asked.clear();
@@ -239,7 +241,7 @@ void TestMoreInstances::multiInstIsAnOptionAndNoFile()
     QVERIFY(multiInstanceAsked({"chrono-text", "-multiInst", "a.txt"}));
     QVERIFY(!multiInstanceAsked({"chrono-text", "a.txt"}));
     QVERIFY(!multiInstanceAsked({"-multiInst"}));  // the program's own name
-    QCOMPARE(filesAsked({"chrono-text", "-multiInst", "/tmp/a.txt"}), QStringList({"/tmp/a.txt"}));
+    QCOMPARE(filesAsked({"chrono-text", "-multiInst", "/tmp/a.txt"}), QStringList({QFileInfo("/tmp/a.txt").absoluteFilePath()}));
 }
 
 void TestMoreInstances::aWindowOfItsOwnRunsAlongside()
@@ -256,8 +258,13 @@ void TestMoreInstances::aWindowOfItsOwnRunsAlongside()
     QCOMPARE(opened.count(), 0);
     QCOMPARE(asked.count(), 0);
     // A start of one instance still hands its files to the first.
-    SingleInstance third(name);
-    QVERIFY(!third.becomeTheOnlyOne(QByteArrayLiteral("token"), {QStringLiteral("/tmp/a.txt")}));
+    std::atomic<int> isOnlyOne = -1;
+    const std::unique_ptr<QThread> third(QThread::create([&] {  // beside the first, as the other program is
+        isOnlyOne = SingleInstance(name).becomeTheOnlyOne(QByteArrayLiteral("token"), {QStringLiteral("/tmp/a.txt")}) ? 1 : 0;
+    }));
+    third->start();
+    QTRY_VERIFY(third->isFinished());
+    QCOMPARE(isOnlyOne.load(), 0);
     QVERIFY(asked.wait(5000) || asked.count() == 1);
     QCOMPARE(opened.count(), 1);
     QCOMPARE(opened.first().first().toStringList(), QStringList({"/tmp/a.txt"}));
@@ -380,8 +387,8 @@ void TestMoreInstances::twoProgramsWritingTheSettingsKeepBoth()
 {
     // Each program has its own QSettings on the one file: what the other wrote in the meantime stays.
     const QString file = path("shared/chrono-text.conf");
-    QSettings one(file, QSettings::NativeFormat);
-    QSettings two(file, QSettings::NativeFormat);
+    QSettings one(file, SETTINGS_FORMAT);
+    QSettings two(file, SETTINGS_FORMAT);
     one.setValue("files/recent-files", 5);
     one.sync();
     two.setValue("window/mute-sounds", true);
@@ -390,20 +397,24 @@ void TestMoreInstances::twoProgramsWritingTheSettingsKeepBoth()
     one.sync();
     QCOMPARE(one.status(), QSettings::NoError);
     QCOMPARE(two.status(), QSettings::NoError);
-    const QSettings read(file, QSettings::NativeFormat);
+    const QSettings read(file, SETTINGS_FORMAT);
     QCOMPARE(read.value("files/recent-files").toInt(), 5);
     QCOMPARE(read.value("window/mute-sounds").toBool(), true);
     QCOMPARE(read.value("files/open-new").toBool(), true);
     // The last one to write a setting wins.
     two.setValue("files/recent-files", 7);
     two.sync();
-    QCOMPARE(QSettings(file, QSettings::NativeFormat).value("files/recent-files").toInt(), 7);
+    QCOMPARE(QSettings(file, SETTINGS_FORMAT).value("files/recent-files").toInt(), 7);
 }
 
 void TestMoreInstances::theSettingsAtTheStartAreThoseInUse()
 {
     const std::unique_ptr<QSettings> before = settings_folder::settingsAtStart();
-    QCOMPARE(before->fileName(), path("home/.config/chrono-text/chrono-text.conf"));
+#ifdef Q_OS_WIN  // by its name in the folder that is a link (user_folders.h)
+    QCOMPARE(before->fileName(), settings_folder::home() + "chrono-text.conf");
+#else
+    QCOMPARE(before->fileName(), path(HOME_CONFIG "/chrono-text/chrono-text.conf"));
+#endif
     static_cast<void>(settings_folder::begin());
     QCOMPARE(settings_folder::settings()->fileName(), before->fileName());
     QVERIFY(!QFile::exists(before->fileName()));  // reading wrote nothing

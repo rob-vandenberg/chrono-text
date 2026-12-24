@@ -18,14 +18,17 @@
 #pragma once
 
 #include <QColor>
+#include <QObject>
+#ifndef Q_OS_WIN
 #include <QDBusMessage>
 #include <QDBusVariant>
-#include <QObject>
+#endif
 
 // --- Version ------------------------------------------------------------
-// accent_color.h 0.2.87
+// accent_color.h 1.2.172
 
 // --- Version history ----------------------------------------------------
+// v1.2.172: No DBus on Windows
 // v0.2.87: Initial release
 
 namespace chrono_text {
@@ -43,12 +46,15 @@ public:
 signals:
     void changed();
 
+#ifndef Q_OS_WIN
 private slots:
     void settingChanged(const QString &group, const QString &name, const QDBusVariant &value);
 
 private:
     void take(const QVariant &value);
+#endif
 
+private:
     QColor m_color;
 };
 

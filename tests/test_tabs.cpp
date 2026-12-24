@@ -32,6 +32,7 @@
 #include <ScintillaEditBase.h>
 #include <Scintilla.h>
 
+#include <QDir>
 #include <QAction>
 #include <QClipboard>
 #include <QContextMenuEvent>
@@ -50,9 +51,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_tabs.cpp 1.1.153
+// test_tabs.cpp 1.2.172
 
 // --- Version history ----------------------------------------------------
+// v1.2.172: Also runs on Windows
 // v1.1.153: The colours of the tabs, in every form and in both themes
 // v1.0.133: Uses the Chrono C++ library
 // v0.2.91: Print works
@@ -576,7 +578,7 @@ void TestTabs::controlTabShowsAList()
     QVERIFY(list()->isVisible());
     QCOMPARE(list()->topLevelItemCount(), 4);
     QCOMPARE(list()->currentItem()->text(0), QString("file 4.txt"));
-    QCOMPARE(list()->currentItem()->text(1), QFileInfo(tabs()->current()->path()).path());
+    QCOMPARE(list()->currentItem()->text(1), QDir::toNativeSeparators(QFileInfo(tabs()->current()->path()).path()));
     QCOMPARE(currentName(), QString("file 2.txt"));
     press(Qt::Key_Tab, Qt::ControlModifier);
     QCOMPARE(list()->currentItem()->text(0), QString("file 3.txt"));

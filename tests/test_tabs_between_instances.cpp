@@ -15,6 +15,7 @@
 // You should have received a copy of the GNU Affero General Public License
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 
+#include "user_folders.h"
 #include "chrono/dialog/c_dialog_window.h"
 #include "chrono/drag_and_drop/drop_answer.h"
 #include "view/summary_window.h"
@@ -56,9 +57,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_tabs_between_instances.cpp 1.2.160
+// test_tabs_between_instances.cpp 1.2.172
 
 // --- Version history ----------------------------------------------------
+// v1.2.172: Also runs on Windows
 // v1.2.160: Files with clear names and places
 // v1.2.156: One refusal of a drop, and the word of the other window
 // v1.0.133: Uses the Chrono C++ library
@@ -113,7 +115,7 @@ private:
     QString path(const QString &name) const { return m_folder->filePath(name); }
     Document *open(MainWindow &window, const QString &name);
     QStringList names(const MainWindow &window) const;
-    QString copies() const { return path(QStringLiteral("home/.local/share/chrono-text/backup")); }
+    QString copies() const { return path(QStringLiteral(HOME_DATA "/chrono-text/backup")); }
     // The lists of tabs on their way to another instance.
     QStringList moving() const { return QDir(copies() + QStringLiteral("/moving")).entryList(QDir::Files); }
     static void type(MainWindow &window, Document *document, const char *text);
@@ -146,9 +148,7 @@ void TestTabsBetweenInstances::init()
 {
     m_folder = std::make_unique<QTemporaryDir>();
     // A made-up home: nothing of the user's own settings is read or written.
-    qputenv("HOME", path("home").toUtf8());
-    qputenv("XDG_CONFIG_HOME", path("home/.config").toUtf8());
-    qputenv("XDG_DATA_HOME", path("home/.local/share").toUtf8());
+    useHomeIn(m_folder->path());
     m_settings = std::make_unique<QSettings>(path("settings.conf"), QSettings::IniFormat);
     m_started.clear();
     m_canStart = true;
@@ -765,8 +765,8 @@ void TestTabsBetweenInstances::itTakesThePlaceOfItsFileUnchangedThere()
     emit window->documentTabs()->draggedOut(document, 0);
     QTRY_COMPARE(names(*window), QStringList{QStringLiteral("a.txt")});
     QCOMPARE(names(*there), (QStringList{QStringLiteral("b.txt"), QStringLiteral("c.txt")}));
+    QTRY_VERIFY(there->documentTabs()->documents().front()->isUnsaved());
     Document *arrived = there->documentTabs()->documents().front();
-    QVERIFY(arrived->isUnsaved());
     QCOMPARE(there->documentTabs()->current(), arrived);
     QCOMPARE(textOf(*there, arrived), QByteArray("text of b.txt!"));
 }

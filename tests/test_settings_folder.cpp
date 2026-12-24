@@ -15,6 +15,7 @@
 // You should have received a copy of the GNU Affero General Public License
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 
+#include "user_folders.h"
 #include "application_setup.h"
 #include "documents/file_commands.h"
 #include "documents/questions.h"
@@ -43,9 +44,10 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// test_settings_folder.cpp 1.0.133
+// test_settings_folder.cpp 1.2.172
 
 // --- Version history ----------------------------------------------------
+// v1.2.172: Also runs on Windows
 // v1.0.133: Uses the Chrono C++ library
 // v0.2.93: Initial release
 
@@ -91,14 +93,12 @@ private:
 void TestSettingsFolder::init()
 {
     m_folder = std::make_unique<QTemporaryDir>();
-    qputenv("HOME", at("home").toLocal8Bit());
-    qputenv("XDG_CONFIG_HOME", at("home/.config").toLocal8Bit());
-    qputenv("XDG_DATA_HOME", at("home/.local/share").toLocal8Bit());
+    useHomeIn(m_folder->path());
     qputenv("XDG_CONFIG_DIRS", at("system/config").toLocal8Bit());
     qputenv("XDG_DATA_DIRS", (at("system/share") + ":/usr/share").toLocal8Bit());
     qputenv("XDG_CURRENT_DESKTOP", "");
-    QVERIFY(QStandardPaths::writableLocation(QStandardPaths::GenericConfigLocation).startsWith(m_folder->path()));
-    QVERIFY(QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation).startsWith(m_folder->path()));
+    QVERIFY(isMadeUp(QStandardPaths::writableLocation(QStandardPaths::GenericConfigLocation), m_folder->path()));
+    QVERIFY(isMadeUp(QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation), m_folder->path()));
     m_answer = Answer::Cancel;
 }
 
@@ -140,7 +140,7 @@ void TestSettingsFolder::start()
     m_problem = settings_folder::begin();
     m_settings = settings_folder::settings();
     m_appearance = std::make_unique<Appearance>(*m_settings, Theme::Light);
-    m_window = std::make_unique<MainWindow>(m_settings.get(), at("home/.local/share/chrono-text/backup"));
+    m_window = std::make_unique<MainWindow>(m_settings.get(), at(HOME_DATA "/chrono-text/backup"));
     m_preferences = std::make_unique<Preferences>(*m_window, *m_appearance, *m_settings);
     m_window->fileCommands()->setAsker([this](QWidget *, const Question &question) {
         m_questions.push_back(question);
@@ -160,10 +160,10 @@ void TestSettingsFolder::choose(const QString &folder)
 
 void TestSettingsFolder::everythingMoves()
 {
-    write("home/.config/chrono-text/themes/Mine.xml", "my theme");
-    write("home/.config/chrono-text/autoCompletion/cpp.xml", "my words");
-    write("home/.config/chrono-text/functionList/cpp.xml", "my functions");
-    write("home/.config/chrono-text/langs.xml", "my languages");
+    write(HOME_CONFIG "/chrono-text/themes/Mine.xml", "my theme");
+    write(HOME_CONFIG "/chrono-text/autoCompletion/cpp.xml", "my words");
+    write(HOME_CONFIG "/chrono-text/functionList/cpp.xml", "my functions");
+    write(HOME_CONFIG "/chrono-text/langs.xml", "my languages");
     start();
     m_settings->setValue("test/value", 7);
     QVERIFY(!page<StartupPage>()->otherFolderBox()->isChecked());
@@ -189,8 +189,8 @@ void TestSettingsFolder::everythingMoves()
     m_settings->setValue("test/value", 9);
     end();
     // The old folder stays as it was.
-    QCOMPARE(QSettings(at("home/.config/chrono-text/chrono-text.conf"), QSettings::NativeFormat).value("test/value").toInt(), 8);
-    QCOMPARE(read("home/.config/chrono-text/themes/Mine.xml"), QByteArray("my theme"));
+    QCOMPARE(QSettings(at(HOME_CONFIG "/chrono-text/chrono-text.conf"), SETTINGS_FORMAT).value("test/value").toInt(), 8);
+    QCOMPARE(read(HOME_CONFIG "/chrono-text/themes/Mine.xml"), QByteArray("my theme"));
 }
 
 void TestSettingsFolder::aFolderThatHoldsSettings_data()
@@ -228,7 +228,7 @@ void TestSettingsFolder::aFolderThatIsGone()
     start();
     m_settings->setValue("test/value", 2);
     end();
-    const QByteArray here = read("home/.config/chrono-text/chrono-text.conf");
+    const QByteArray here = read(HOME_CONFIG "/chrono-text/chrono-text.conf");
     QVERIFY(QDir().rename(at("cloud"), at("away")));
     QVERIFY(QDir().mkpath(at("cloud")));  // the place of a disk that isn't there
 
@@ -238,7 +238,7 @@ void TestSettingsFolder::aFolderThatIsGone()
     QCOMPARE(m_settings->value("test/value").toInt(), 1);
     m_settings->setValue("test/value", 3);
     end();
-    QCOMPARE(read("home/.config/chrono-text/chrono-text.conf"), here);
+    QCOMPARE(read(HOME_CONFIG "/chrono-text/chrono-text.conf"), here);
     QCOMPARE(QDir(at("cloud")).entryList(QDir::AllEntries | QDir::Hidden | QDir::NoDotAndDotDot), QStringList());
 
     QVERIFY(QDir().rmdir(at("cloud")));
@@ -250,6 +250,9 @@ void TestSettingsFolder::aFolderThatIsGone()
 
 void TestSettingsFolder::whereNothingCanBeWritten()
 {
+#ifdef Q_OS_WIN
+    QSKIP("the rights of files are other ones on Windows");
+#endif
     write("locked/a.txt", "");
     QVERIFY(QFile::setPermissions(at("locked"), QFile::ReadOwner | QFile::ExeOwner));
     start();

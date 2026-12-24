@@ -78,9 +78,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_settings_at_work.cpp 1.2.162
+// test_settings_at_work.cpp 1.2.172
 
 // --- Version history ----------------------------------------------------
+// v1.2.172: Also runs on Windows
 // v1.2.162: Comment: the window is called Preferences
 // v1.2.160: Files with clear names and places
 // v1.0.133: Uses the Chrono C++ library
@@ -310,10 +311,10 @@ void TestMissingSettings::otherStateIcons()
 void TestMissingSettings::theFolderOfTheCopies()
 {
     const StartupPage *startup = page<StartupPage>();
-    QCOMPARE(startup->copiesField()->text(), path("backup"));
+    QCOMPARE(QDir::fromNativeSeparators(startup->copiesField()->text()), path("backup"));
     QVERIFY(startup->copiesField()->isReadOnly() && startup->copiesField()->isEnabled());
     QTest::keyClicks(startup->copiesField(), "x");
-    QCOMPARE(startup->copiesField()->text(), path("backup"));
+    QCOMPARE(QDir::fromNativeSeparators(startup->copiesField()->text()), path("backup"));
     QDir(path("backup")).removeRecursively();
     QDesktopServices::setUrlHandler("file", this, "takeUrl");
     startup->openCopiesButton()->click();

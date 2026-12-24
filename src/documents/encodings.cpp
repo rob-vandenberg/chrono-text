@@ -17,22 +17,21 @@
 
 
 #include "documents/encodings.h"
+#include "documents/character_conversion.h"
 
 #include <QRegularExpression>
 #include <QStringDecoder>
 #include <QStringEncoder>
 
-#include <iconv.h>
-
 #include <array>
-#include <cerrno>
 #include <utility>
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// encodings.cpp 0.2.78
+// encodings.cpp 1.2.172
 
 // --- Version history ----------------------------------------------------
+// v1.2.172: The character sets are in character_conversion.cpp
 // v0.2.78: The last letter of a Windows-1258 text is read
 // v0.1.52: The short name of an encoding
 // v0.1.49: Whether an encoding can hold a text
@@ -103,67 +102,6 @@ QByteArray iconvName(const QString &encoding)
             return name;
     }
     return {};
-}
-
-// A byte the character set does not define is held as a private character U+F700 + byte while the file is open,
-// and written back as that same byte: opening and saving never changes a byte the user did not edit.
-constexpr char32_t keptByteBase = 0xF700;
-
-QByteArray keptByte(unsigned char byte)
-{
-    return QString(QChar(static_cast<char16_t>(keptByteBase + byte))).toUtf8();
-}
-
-// Converts with the system's iconv. Reading a character set, a byte it does not define is kept (above); writing one,
-// a kept byte goes back as itself, and any other character the set cannot hold becomes "?".
-QByteArray convert(const QByteArray &input, const char *from, const char *to)
-{
-    iconv_t converter = iconv_open(to, from);
-    if (converter == reinterpret_cast<iconv_t>(-1))
-        return input;
-    const bool fromUtf8Text = qstrcmp(from, "UTF-8") == 0;
-    QByteArray output;
-    output.reserve(input.size() * 2);
-    char *in = const_cast<char *>(input.constData());
-    std::size_t inLeft = static_cast<std::size_t>(input.size());
-    std::array<char, 4096> buffer{};
-    // Some sets (Windows-1258) hold a letter back until they know that no accent follows.
-    const auto takeHeldBack = [&] {
-        char *out = buffer.data();
-        std::size_t outLeft = buffer.size();
-        iconv(converter, nullptr, nullptr, &out, &outLeft);
-        output.append(buffer.data(), static_cast<qsizetype>(buffer.size() - outLeft));
-    };
-    while (inLeft > 0) {
-        char *out = buffer.data();
-        std::size_t outLeft = buffer.size();
-        const std::size_t result = iconv(converter, &in, &inLeft, &out, &outLeft);
-        output.append(buffer.data(), static_cast<qsizetype>(buffer.size() - outLeft));
-        if (result != static_cast<std::size_t>(-1) || errno == E2BIG)
-            continue;
-        // EILSEQ or EINVAL: a sequence that cannot be converted.
-        takeHeldBack();
-        if (!fromUtf8Text) {
-            output.append(keptByte(static_cast<unsigned char>(*in)));
-            ++in;
-            --inLeft;
-            continue;
-        }
-        const auto lead = static_cast<unsigned char>(*in);
-        std::size_t length = lead >= 0xF0 ? 4 : lead >= 0xE0 ? 3 : lead >= 0xC0 ? 2 : 1;
-        length = qMin(length, inLeft);
-        const QString character = QString::fromUtf8(in, static_cast<qsizetype>(length));
-        const char32_t code = character.isEmpty() ? 0 : character.at(0).unicode();
-        if (character.size() == 1 && code >= keptByteBase && code <= keptByteBase + 0xFF)
-            output.append(static_cast<char>(code - keptByteBase));
-        else
-            output.append('?');  // all the sets here are ASCII-based
-        in += length;
-        inLeft -= length;
-    }
-    takeHeldBack();
-    iconv_close(converter);
-    return output;
 }
 
 QByteArray oem720ToUtf8(const QByteArray &bytes)

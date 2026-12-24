@@ -15,6 +15,7 @@
 // You should have received a copy of the GNU Affero General Public License
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 
+#include "user_folders.h"
 #include "chrono/dialog/c_window_blocker.h"
 #include "application_setup.h"
 #include "chrono/dialog/c_dialog_box.h"
@@ -53,9 +54,10 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// test_vs_code_shortcuts.cpp 1.2.156
+// test_vs_code_shortcuts.cpp 1.2.172
 
 // --- Version history ----------------------------------------------------
+// v1.2.172: Also runs on Windows
 // v1.2.156: The boxes are a CDialogBox
 // v1.0.133: Uses the Chrono C++ library
 // v0.2.109: F1 stays with About
@@ -127,13 +129,11 @@ QKeySequence key(const char *text)
 void TestVsCodeShortcuts::init()
 {
     m_folder = std::make_unique<QTemporaryDir>();
-    qputenv("HOME", at("home").toLocal8Bit());
-    qputenv("XDG_CONFIG_HOME", at("home/.config").toLocal8Bit());
-    qputenv("XDG_DATA_HOME", at("home/.local/share").toLocal8Bit());
+    useHomeIn(m_folder->path());
     qputenv("XDG_CONFIG_DIRS", at("system/config").toLocal8Bit());
     qputenv("XDG_DATA_DIRS", (at("system/share") + ":/usr/share").toLocal8Bit());
     qputenv("XDG_CURRENT_DESKTOP", "");
-    QVERIFY(QStandardPaths::writableLocation(QStandardPaths::GenericConfigLocation).startsWith(m_folder->path()));
+    QVERIFY(isMadeUp(QStandardPaths::writableLocation(QStandardPaths::GenericConfigLocation), m_folder->path()));
     QVERIFY(QDir().mkpath(at("out")));
     m_messages.clear();
     start();
@@ -159,7 +159,7 @@ void TestVsCodeShortcuts::start()
     end();
     m_settings = settings_folder::settings();
     m_appearance = std::make_unique<Appearance>(*m_settings);
-    m_window = std::make_unique<MainWindow>(m_settings.get(), at("home/.local/share/chrono-text/backup"));
+    m_window = std::make_unique<MainWindow>(m_settings.get(), at(HOME_DATA "/chrono-text/backup"));
     m_preferences = std::make_unique<Preferences>(*m_window, *m_appearance, *m_settings);
     m_window->show();
     QVERIFY(QTest::qWaitForWindowActive(m_window.get()));

@@ -15,6 +15,7 @@
 // You should have received a copy of the GNU Affero General Public License
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 
+#include "user_folders.h"
 #include "chrono/dialog/c_window_blocker.h"
 #include "application_setup.h"
 #include "chrono/dialog/c_dialog_box.h"
@@ -54,9 +55,10 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// test_shortcuts_window.cpp 1.2.162
+// test_shortcuts_window.cpp 1.2.172
 
 // --- Version history ----------------------------------------------------
+// v1.2.172: Also runs on Windows
 // v1.2.162: The title says Chrono Text - Keyboard Shortcuts
 // v1.2.156: The boxes are a CDialogBox
 // v1.0.133: Uses the Chrono C++ library; the size it keeps is above its smallest, 760 x 600
@@ -121,14 +123,12 @@ QKeySequence key(const char *text)
 void TestShortcutsWindow::init()
 {
     m_folder = std::make_unique<QTemporaryDir>();
-    qputenv("HOME", at("home").toLocal8Bit());
-    qputenv("XDG_CONFIG_HOME", at("home/.config").toLocal8Bit());
-    qputenv("XDG_DATA_HOME", at("home/.local/share").toLocal8Bit());
+    useHomeIn(m_folder->path());
     qputenv("XDG_CONFIG_DIRS", at("system/config").toLocal8Bit());
     qputenv("XDG_DATA_DIRS", (at("system/share") + ":/usr/share").toLocal8Bit());
     qputenv("XDG_CURRENT_DESKTOP", "");
-    QVERIFY(QStandardPaths::writableLocation(QStandardPaths::GenericConfigLocation).startsWith(m_folder->path()));
-    QVERIFY(QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation).startsWith(m_folder->path()));
+    QVERIFY(isMadeUp(QStandardPaths::writableLocation(QStandardPaths::GenericConfigLocation), m_folder->path()));
+    QVERIFY(isMadeUp(QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation), m_folder->path()));
     m_answer = Answer::Cancel;
 }
 
@@ -169,7 +169,7 @@ void TestShortcutsWindow::start()
     end();
     m_settings = settings_folder::settings();
     m_appearance = std::make_unique<Appearance>(*m_settings, Theme::Light);
-    m_window = std::make_unique<MainWindow>(m_settings.get(), at("home/.local/share/chrono-text/backup"));
+    m_window = std::make_unique<MainWindow>(m_settings.get(), at(HOME_DATA "/chrono-text/backup"));
     m_preferences = std::make_unique<Preferences>(*m_window, *m_appearance, *m_settings);
     m_window->fileCommands()->setAsker([this](QWidget *, const Question &question) {
         m_questions.push_back(question);
@@ -267,7 +267,7 @@ void TestShortcutsWindow::theShortcutsOfTheVersionBeforeAreThere()
                               "1\\id=dash\n1\\text=-\n2\\id=mine\n2\\text=Kind regards\nsize=2\n";
     QByteArray file = before;  // as the file writes the signs in a key
     file.replace("%20", "%2520");
-    write("home/.config/chrono-text/chrono-text.conf", file);
+    write(HOME_CONFIG "/chrono-text/chrono-text.conf", file);
     start();
     for (int round = 0; round < 2; ++round) {
         QCOMPARE(keys(save), QList<QKeySequence>({key("Ctrl+S"), key("F9")}));

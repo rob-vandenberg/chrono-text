@@ -40,9 +40,10 @@
 #include <set>
 
 // --- Version ------------------------------------------------------------
-// session_commands.cpp 0.3.126
+// session_commands.cpp 1.2.172
 
 // --- Version history ----------------------------------------------------
+// v1.2.172: On Windows a path of Windows is one of its own
 // v0.3.126: The session of now, and writing it when the window closes; the extension through session_file
 // v0.2.92: Large files
 // v0.2.90: Initial release
@@ -54,8 +55,13 @@ namespace {
 // A path of the other system, such as "C:\\one.txt", is nowhere here.
 bool isOfWindows(const QString &path)
 {
+#ifdef Q_OS_WIN
+    Q_UNUSED(path)
+    return false;
+#else
     static const QRegularExpression drive(QStringLiteral("^([A-Za-z]:[\\\\/]|\\\\\\\\)"));
     return drive.match(path).hasMatch();
+#endif
 }
 
 // The names, one on a line; not more than fit on a screen.

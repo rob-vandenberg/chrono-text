@@ -33,6 +33,7 @@
 #include <ScintillaEditBase.h>
 #include <Scintilla.h>
 
+#include <QLocale>
 #include <QCheckBox>
 #include <QFile>
 #include <QMenu>
@@ -47,9 +48,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_replace.cpp 1.0.133
+// test_replace.cpp 1.2.172
 
 // --- Version history ----------------------------------------------------
+// v1.2.172: Also runs on Windows
 // v1.0.133: Uses the Chrono C++ library
 // v0.2.77: A file without write permission can be changed here
 // v0.1.50: A selected match counts without Wrap around
@@ -701,7 +703,7 @@ void TestReplace::manyMatchesStayUsable()
     clock.start();
     press("Replace All");
     QVERIFY2(clock.elapsed() < 5000, qPrintable(QString::number(clock.elapsed())));
-    QCOMPARE(message(), QString("Replace All: 100,000 occurrences were replaced"));
+    QCOMPARE(message(), QString("Replace All: " + QLocale().toString(100000) + " occurrences were replaced"));
     QCOMPARE(text(), QByteArray("a mouse and a line of text\n").repeated(100'000));
     clock.restart();
     ask(SCI_UNDO);

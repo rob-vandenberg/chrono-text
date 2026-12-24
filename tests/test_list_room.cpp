@@ -15,6 +15,7 @@
 // You should have received a copy of the GNU Affero General Public License
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 
+#include "user_folders.h"
 #include "application_setup.h"
 #include "main_window.h"
 #include "preferences.h"
@@ -40,9 +41,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_list_room.cpp 1.2.159
+// test_list_room.cpp 1.2.172
 
 // --- Version history ----------------------------------------------------
+// v1.2.172: Also runs on Windows
 // v1.2.159: The Theme Editor is ThemeEditorWindow
 // v1.0.151: Initial release: the lists of the Settings window, the Theme Editor and Keyboard Shortcuts divide their room at all 31
 //           scales, also dragged taller (decision 270)
@@ -114,17 +116,15 @@ void checkRows(const AtFullSize &list, int percent, const QString &name)
 void TestListRoom::initTestCase()
 {
     m_folder = std::make_unique<QTemporaryDir>();
-    qputenv("HOME", at("home").toLocal8Bit());
-    qputenv("XDG_CONFIG_HOME", at("home/.config").toLocal8Bit());
-    qputenv("XDG_DATA_HOME", at("home/.local/share").toLocal8Bit());
+    useHomeIn(m_folder->path());
     qputenv("XDG_CONFIG_DIRS", at("system/config").toLocal8Bit());
     qputenv("XDG_DATA_DIRS", (at("system/share") + ":/usr/share").toLocal8Bit());
     qputenv("XDG_CURRENT_DESKTOP", "");
-    QVERIFY(QStandardPaths::writableLocation(QStandardPaths::GenericConfigLocation).startsWith(m_folder->path()));
+    QVERIFY(isMadeUp(QStandardPaths::writableLocation(QStandardPaths::GenericConfigLocation), m_folder->path()));
     setProgramScale(100);
     m_settings = settings_folder::settings();
     m_appearance = std::make_unique<Appearance>(*m_settings, Theme::Light);
-    m_window = std::make_unique<MainWindow>(m_settings.get(), at("home/.local/share/chrono-text/backup"));
+    m_window = std::make_unique<MainWindow>(m_settings.get(), at(HOME_DATA "/chrono-text/backup"));
     m_preferences = std::make_unique<Preferences>(*m_window, *m_appearance, *m_settings);
     m_window->show();
     m_preferences->open();

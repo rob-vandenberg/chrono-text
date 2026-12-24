@@ -48,9 +48,10 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// test_file_drops.cpp 1.0.133
+// test_file_drops.cpp 1.2.172
 
 // --- Version history ----------------------------------------------------
+// v1.2.172: Also runs on Windows
 // v1.0.133: Uses the Chrono C++ library
 // v0.2.92: Initial release
 
@@ -300,6 +301,9 @@ void TestFileDrops::aSession()
 
 void TestFileDrops::whatCannotBeOpened()
 {
+#ifdef Q_OS_WIN
+    QSKIP("the rights of files are other ones on Windows");
+#endif
     write("a.txt", "a");
     write("secret.txt", "a");
     QVERIFY(QFile::setPermissions(at("secret.txt"), QFile::Permissions()));

@@ -35,6 +35,7 @@
 #include <ScintillaEditBase.h>
 #include <Scintilla.h>
 
+#include <QLocale>
 #include <QCheckBox>
 #include <QFile>
 #include <QMenu>
@@ -49,9 +50,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_regular_expressions.cpp 1.0.133
+// test_regular_expressions.cpp 1.2.172
 
 // --- Version history ----------------------------------------------------
+// v1.2.172: Also runs on Windows
 // v1.0.133: Uses the Chrono C++ library
 // v0.1.51: Groups and conditions in the replacement
 // v0.1.50: Initial release
@@ -618,7 +620,7 @@ void TestRegularExpressions::countingGoesOnBesideTheProgram()
     write(QByteArray("a line of text with 1 number\n").repeated(300'000));
     open("\\d\\w*", "");
     press("Count");
-    QTRY_COMPARE(message(), QString("Count: 300,000 matches in entire file"));
+    QTRY_COMPARE(message(), QString("Count: " + QLocale().toString(300000) + " matches in entire file"));
     // A change of the text stops it.
     press("Count");
     if (message() == QString("Count: counting...")) {
@@ -663,7 +665,7 @@ void TestRegularExpressions::manyMatchesStayUsable()
     clock.start();
     press("Replace All");
     QVERIFY2(clock.elapsed() < 5000, qPrintable(QString::number(clock.elapsed())));
-    QCOMPARE(message(), QString("Replace All: 100,000 occurrences were replaced"));
+    QCOMPARE(message(), QString("Replace All: " + QLocale().toString(100000) + " occurrences were replaced"));
     QCOMPARE(text(), QByteArray("a cow and a line of text\n").repeated(100'000));
     checkUndo(before);
 }

@@ -63,9 +63,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_settings_general.cpp 1.2.167
+// test_settings_general.cpp 1.2.172
 
 // --- Version history ----------------------------------------------------
+// v1.2.172: Also runs on Windows
 // v1.2.167: The long date of Regional Formats
 // v1.2.162: The title says Preferences
 // v1.2.156: The boxes are a CDialogBox
@@ -537,6 +538,9 @@ void TestSettingsGeneral::aFactoryResetDeletesTheSettingsAndKeepsTheOpenTabs()
 
 void TestSettingsGeneral::theNewProgramStartsOnceTheOldOneIsGone()
 {
+#ifdef Q_OS_WIN
+    QSKIP("a script of Linux");
+#endif
     // The new program, in a folder with a space and a quote in its name: it writes whether the old one still lived.
     QProcess old;
     old.start("sleep", {"15"});

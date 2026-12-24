@@ -58,12 +58,14 @@
 
 #include <sys/stat.h>
 
+#include <filesystem>
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_find_in_files.cpp 1.2.156
+// test_find_in_files.cpp 1.2.172
 
 // --- Version history ----------------------------------------------------
+// v1.2.172: Also runs on Windows
 // v1.2.156: Find closes while a dialog is open
 // v1.0.133: Uses the Chrono C++ library
 // v0.2.74: Replace in Files
@@ -192,7 +194,13 @@ void TestFindInFiles::writeMany() const
     for (int number = 0; number < 3; ++number)
         write(QString("many%1.txt").arg(number), text);
     for (int number = 0; number < 600; ++number)
+        {
+#ifdef Q_OS_WIN
+        std::filesystem::create_hard_link(path("many0.txt").toStdWString(), path(QString("other%1.txt").arg(number)).toStdWString());
+#else
         QVERIFY(QFile::link(path("many0.txt"), path(QString("other%1.txt").arg(number))));
+#endif
+    }
 }
 
 QStringList TestFindInFiles::rows() const
@@ -275,7 +283,9 @@ void TestFindInFiles::theFoldersAreWalked()
 {
     for (const char *name : {"b.txt", "A.txt", ".hidden.txt", "sub/c.txt", "sub/deep/d.txt", ".git/e.txt", "build/f.txt"})
         write(name, "x");
+#ifndef Q_OS_WIN
     QCOMPARE(mkfifo(qPrintable(path("pipe.txt")), 0600), 0);  // no file: reading it would wait forever
+#endif
     const auto walk = [this](const QString &filters, bool isInSubFolders, bool isInHiddenFolders) {
         const std::atomic_bool isUnwanted = false;
         QStringList names;
@@ -290,6 +300,9 @@ void TestFindInFiles::theFoldersAreWalked()
 
 void TestFindInFiles::aFolderIsSearchedOnce()
 {
+#ifdef Q_OS_WIN
+    QSKIP("QFile::link makes a shortcut on Windows, which is a file of its own");
+#endif
     write("z/a.txt", "garden");
     QVERIFY(QFile::link(path("z"), path("link")));        // comes first by its name
     QVERIFY(QFile::link(path(""), path("z/round")));      // round and round
@@ -396,6 +409,9 @@ void TestFindInFiles::whatIsNoTextIsSkipped()
     write("picture.bin", QByteArray("garden\0\0\1", 9));
     write("closed.txt", "garden\n");
     write("shut/d.txt", "garden\n");
+#ifdef Q_OS_WIN
+    QSKIP("the rights of files are other ones on Windows");
+#endif
     QVERIFY(QFile::setPermissions(path("closed.txt"), {}));
     QVERIFY(QFile::setPermissions(path("shut"), {}));
     const bool isRoot = QFileInfo(path("closed.txt")).isReadable();

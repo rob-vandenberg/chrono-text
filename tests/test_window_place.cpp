@@ -4,6 +4,7 @@
 #include "single_instance.h"
 #include "chrono/look/window_place.h"
 
+#include <QThread>
 #include <QCoreApplication>
 #include <QSettings>
 #include <QSignalSpy>
@@ -11,10 +12,14 @@
 #include <QWidget>
 #include <QtTest>
 
+#include <atomic>
+#include <memory>
+
 // --- Version ------------------------------------------------------------
-// test_window_place.cpp 1.0.133
+// test_window_place.cpp 1.2.172
 
 // --- Version history ----------------------------------------------------
+// v1.2.172: Also runs on Windows
 // v1.0.133: Uses the Chrono C++ library
 // v0.1.54: A window that opens ten times stays where it was
 // v0.0.12: A second start hands over its files
@@ -133,14 +138,27 @@ void TestWindowPlace::theMainWindowIsAtLeast320By180()
     QCOMPARE(window.minimumSize(), QSize(320, 180));
 }
 
+namespace {
+
+// A second start, which waits for the first: beside it, as the other program is.
+void startSecond(const QString &name, const QStringList &files = {})
+{
+    std::atomic<int> isOnlyOne = -1;
+    const std::unique_ptr<QThread> start(QThread::create([&] { isOnlyOne = chrono_text::SingleInstance(name).becomeTheOnlyOne(QByteArrayLiteral("token"), files) ? 1 : 0; }));
+    start->start();
+    QTRY_VERIFY(start->isFinished());
+    QCOMPARE(isOnlyOne.load(), 0);
+}
+
+} // namespace
+
 void TestWindowPlace::aSecondStartAsksTheFirstToComeToTheFront()
 {
     const QString name = QStringLiteral("chrono-text-test-%1").arg(QCoreApplication::applicationPid());
     chrono_text::SingleInstance first(name);
     QVERIFY(first.becomeTheOnlyOne());
     QSignalSpy asked(&first, &chrono_text::SingleInstance::showRequested);
-    chrono_text::SingleInstance second(name);
-    QVERIFY(!second.becomeTheOnlyOne(QByteArrayLiteral("token")));
+    startSecond(name);
     QVERIFY(asked.wait(5000) || asked.count() == 1);
     QCOMPARE(asked.first().first().toByteArray(), QByteArrayLiteral("token"));
 }
@@ -152,9 +170,8 @@ void TestWindowPlace::aSecondStartHandsOverItsFiles()
     QVERIFY(first.becomeTheOnlyOne());
     QSignalSpy opened(&first, &chrono_text::SingleInstance::openRequested);
     QSignalSpy asked(&first, &chrono_text::SingleInstance::showRequested);
-    chrono_text::SingleInstance second(name);
     const QStringList files{QStringLiteral("/home/user/a b.txt"), QStringLiteral("/home/user/100% & more.txt")};
-    QVERIFY(!second.becomeTheOnlyOne(QByteArrayLiteral("token"), files));
+    startSecond(name, files);
     QVERIFY(asked.wait(5000) || asked.count() == 1);
     QCOMPARE(opened.count(), 1);
     QCOMPARE(opened.first().first().toStringList(), files);

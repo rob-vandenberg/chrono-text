@@ -19,6 +19,16 @@ the rest of Boost (its standalone mode).
 
 Its licence is the Boost Software License 1.0. The release holds no copy of the text; it is in `packaging/licences/BSL-1.0.txt`.
 
+uchardet is the unchanged source of its official release, downloaded on 24 December 2026. Only the build on Windows uses it; on Linux the
+program uses the uchardet of the system.
+
+| Library | Version | Downloaded from | SHA-256 of the archive |
+|---|---|---|---|
+| uchardet | 0.0.8 | https://www.freedesktop.org/software/uchardet/releases/uchardet-0.0.8.tar.xz | e97a60cfc00a1c147a674b097bb1422abd9fa78a2d9ce3f3fdcc2e78a34ac5f0 |
+
+It may be used under the MPL 1.1, the GPL 2.0 or later, or the LGPL 2.1 or later, as each of its files says; the text of the MPL is in
+`uchardet/COPYING`.
+
 The fonts in `fonts/cascadia/` are unchanged files from the folder `ttf/static` of the official release, downloaded on 17 December 2026.
 
 | Fonts | Version | Downloaded from | SHA-256 of the archive |

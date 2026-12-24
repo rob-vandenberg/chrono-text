@@ -35,6 +35,7 @@
 #include <ScintillaEditBase.h>
 #include <Scintilla.h>
 
+#include <QLocale>
 #include <QAction>
 #include <QDir>
 #include <QFileInfo>
@@ -48,9 +49,10 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// test_large_files.cpp 1.0.133
+// test_large_files.cpp 1.2.172
 
 // --- Version history ----------------------------------------------------
+// v1.2.172: Also runs on Windows
 // v1.0.133: Uses the Chrono C++ library
 // v0.2.92: Initial release
 
@@ -101,6 +103,7 @@ private:
 
 void TestLargeFiles::init()
 {
+    QLocale::setDefault(QLocale(QLocale::English, QLocale::UnitedStates));  // the numbers are written as those of this computer
     m_folder = std::make_unique<QTemporaryDir>();
     start();
 }
@@ -267,6 +270,9 @@ void TestLargeFiles::twoGigabytes()
 
 void TestLargeFiles::tooLarge()
 {
+#ifdef Q_OS_WIN
+    QSKIP("a file of Windows has no holes");
+#endif
     write("too large.txt", "x");
     QVERIFY(QFile::resize(at("too large.txt"), large_files::huge * 1000));
     QVERIFY(files()->openPath(at("too large.txt")) == nullptr);

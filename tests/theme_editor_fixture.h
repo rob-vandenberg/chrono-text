@@ -17,6 +17,7 @@
 
 #pragma once
 
+#include "user_folders.h"
 #include "application_setup.h"
 #include "completion/auto_completion.h"
 #include "completion/completion_list.h"
@@ -70,9 +71,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// theme_editor_fixture.h 1.2.160
+// theme_editor_fixture.h 1.2.172
 
 // --- Version history ----------------------------------------------------
+// v1.2.172: Also runs on Windows
 // v1.2.160: Files with clear names and places
 // v1.2.159: The Theme Editor is ThemeEditorWindow
 // v1.2.156: A theme file is compared without the version of the program that wrote it
@@ -92,7 +94,7 @@ protected:
 
     ThemeEditorWindow *window() const { return m_preferences->themeEditor(); }
     ThemePage *page() const { return window()->currentPage(); }
-    QString folder() const { return m_folder->filePath("chrono-text/"); }
+    QString folder() const { return m_folder->filePath(CONFIG_ROOT "chrono-text/"); }
     QByteArray read(const QString &file) const;
     void write(const QString &file, const QByteArray &bytes) const;
     // A theme file, but for the version of the program that wrote it.

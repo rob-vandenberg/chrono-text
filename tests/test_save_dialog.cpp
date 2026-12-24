@@ -45,9 +45,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_save_dialog.cpp 1.2.156
+// test_save_dialog.cpp 1.2.172
 
 // --- Version history ----------------------------------------------------
+// v1.2.172: Also runs on Windows
 // v1.2.156: Our own modal in place of Qt's
 // v1.0.133: Uses the Chrono C++ library
 // v0.2.74: The last type is Zig, since that language was added
@@ -288,7 +289,11 @@ void TestSaveDialog::nothingIsOverwrittenWithoutTheQuestion()
 void TestSaveDialog::savingAgainKeepsTheName_data()
 {
     QTest::addColumn<QString>("file");
-    for (const char *file : {"Makefile", "LICENSE", ".bashrc", "a.pyw", "a.PY", "archive.tar.gz", "a b.txt", "end."})
+    for (const char *file : {"Makefile", "LICENSE", ".bashrc", "a.pyw", "a.PY", "archive.tar.gz", "a b.txt",
+#ifndef Q_OS_WIN
+                             "end.",  // Windows leaves such a dot out
+#endif
+         })
         QTest::newRow(file) << file;
 }
 

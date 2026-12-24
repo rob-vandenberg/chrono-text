@@ -56,9 +56,10 @@ C++20, Qt 6 Widgets, built with CMake.
     something changed and at Exit, and removes backups no tab uses. The main window gets the folder from `main.cpp`;
     without one (the tests that do not test it), Exit asks instead.
 18. Encodings: `src/documents/encodings.*` names the encodings as the status bar shows them and converts between a
-    file's bytes and the program's UTF-8 text, through Qt for UTF-16 and the system's iconv for the character sets
+    file's bytes and the program's UTF-8 text, through Qt for UTF-16 and `character_conversion.*` for the character sets:
+    the system's iconv, and on Windows tables made from it and the code pages of Windows, so both give the same text
     (OEM 720, which iconv lacks, has its own table); `encoding_detection.*` finds a file's encoding, with the system
-    library uchardet (pkg-config; the packages depend on it); `encoding_commands.*` and `encoding_menu.*` give the
+    library uchardet (pkg-config; the packages depend on it; `cmake/uchardet.cmake` builds `third_party/uchardet/` on Windows); `encoding_commands.*` and `encoding_menu.*` give the
     Encoding menu its commands and radio mark. The menu builder keeps each item's untranslated text as its data, so
     such parts find their items.
 19. `src/documents/document_status_bar.*` fills the main window's status bar from the current tab: it follows the
@@ -403,3 +404,7 @@ C++20, Qt 6 Widgets, built with CMake.
 221. The colours that only Chrono Text has stand in `src/ui-themes/ui-theme-dark.json` and `ui-theme-light.json`, under its own name in "applications" (D-002). `applicationColor("toolbar_red")`
     (`src/settings/application_color.*`) gives one of the table in use; its first call hands the two files to the library. `test_colors_in_code` fails on a colour in the code; what is no colour of
     the interface (paper, masks, the text's own colours) is named there with its reason.
+222. Windows (step 38, part A: it builds and starts). What the two systems do differently stands in a file of its own with `_windows` behind its name, which
+    `CMakeLists.txt` chooses: `character_conversion`, `file_attributes`, `file_identity` and `file_rename`; a few lines in a file that is the same otherwise are behind `Q_OS_WIN`.
+    DBus is not there. The settings are always a file, never the registry. The tests get a home folder and a Temp folder of their own in the build folder, and
+    `tests/user_folders.h` leads the settings to the folder of each test. `build.bat program` makes the program with Qt beside it in `build-windows/staging`.

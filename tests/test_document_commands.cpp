@@ -53,15 +53,22 @@
 #include <QTest>
 #include <QUrl>
 
+#ifdef Q_OS_WIN
+#include <io.h>
 #include <sys/stat.h>
+#define chmod _chmod  // which knows only the right to write
+#else
+#include <sys/stat.h>
+#endif
 
 #include <memory>
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// test_document_commands.cpp 1.2.167
+// test_document_commands.cpp 1.2.172
 
 // --- Version history ----------------------------------------------------
+// v1.2.172: Also runs on Windows
 // v1.2.167: The long date of Regional Formats
 // v1.0.139: Localization is called Regional Formats
 // v1.0.133: Uses the Chrono C++ library
@@ -617,7 +624,11 @@ void TestDocumentCommands::thePermissionToWrite()
     run(Command::InsertLongDate);
     QVERIFY2(document()->bytes().contains("the year 20"), document()->bytes().constData());
     item->trigger();
+#ifdef Q_OS_WIN
+    QCOMPARE(mode(), 0666U);
+#else
     QCOMPARE(mode(), 0664U);
+#endif
     QVERIFY(!item->isChecked() && m_asked.empty());
     // A file of somebody else.
     if (QFileInfo("/etc/hostname").isFile()) {

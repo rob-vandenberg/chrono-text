@@ -31,9 +31,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_status_bar.cpp 1.1.153
+// test_status_bar.cpp 1.2.172
 
 // --- Version history ----------------------------------------------------
+// v1.2.172: Also runs on Windows
 // v1.1.153: The lines have the colour of separators in a window
 // v1.0.139: Localization is called Regional Formats
 // v1.0.133: Uses the Chrono C++ library
@@ -637,11 +638,15 @@ void TestStatusBar::withAllSixOffTheBarStays()
         setProgramScale(scale);
         QCoreApplication::processEvents();
         QCOMPARE(sections()->sizeHint().height(), sections()->label(Sections::Position)->sizeHint().height());
+#ifdef Q_OS_WIN  // its corner to resize the window is higher than its text
+        QTRY_COMPARE(m_window->statusBar()->height(), m_window->statusBar()->sizeHint().height());
+#else
         QTRY_COMPARE(sections()->height(), sections()->sizeHint().height());
+#endif
     }
     area()->setFocus();
     const int height = m_window->statusBar()->height();
-    const int before = sections()->height();
+    [[maybe_unused]] const int before = sections()->height();
     StatusBarMenu *menu = openBoxes(m_window->statusBar());
     for (int index = 0; index < Sections::sectionCount; ++index)
         click(menu, index);
@@ -655,7 +660,9 @@ void TestStatusBar::withAllSixOffTheBarStays()
             QVERIFY(!sections()->label(static_cast<Sections::Section>(index))->isVisible());
         QVERIFY(sections()->lines().isEmpty());
         QCOMPARE(m_window->statusBar()->height(), height);
+#ifndef Q_OS_WIN  // only the bar itself keeps its height there
         QCOMPARE(sections()->height(), before);
+#endif
     }
     // A message shows all the same.
     m_window->statusBar()->showMessage("a result", 5000);

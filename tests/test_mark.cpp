@@ -15,6 +15,8 @@
 // You should have received a copy of the GNU Affero General Public License
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 
+#include "user_folders.h"
+#include <QLocale>
 #include "application_setup.h"
 #include "documents/bookmarks.h"
 #include "documents/document.h"
@@ -60,9 +62,10 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// test_mark.cpp 1.0.133
+// test_mark.cpp 1.2.172
 
 // --- Version history ----------------------------------------------------
+// v1.2.172: Also runs on Windows
 // v1.0.133: Uses the Chrono C++ library
 // v0.2.94: Initial release
 
@@ -123,14 +126,12 @@ private:
 void TestMark::init()
 {
     m_folder = std::make_unique<QTemporaryDir>();
-    qputenv("HOME", at("home").toLocal8Bit());
-    qputenv("XDG_CONFIG_HOME", at("home/.config").toLocal8Bit());
-    qputenv("XDG_DATA_HOME", at("home/.local/share").toLocal8Bit());
+    useHomeIn(m_folder->path());
     qputenv("XDG_CONFIG_DIRS", at("system/config").toLocal8Bit());
     qputenv("XDG_DATA_DIRS", (at("system/share") + ":/usr/share").toLocal8Bit());
     qputenv("XDG_CURRENT_DESKTOP", "");
-    QVERIFY(QStandardPaths::writableLocation(QStandardPaths::GenericConfigLocation).startsWith(m_folder->path()));
-    QVERIFY(QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation).startsWith(m_folder->path()));
+    QVERIFY(isMadeUp(QStandardPaths::writableLocation(QStandardPaths::GenericConfigLocation), m_folder->path()));
+    QVERIFY(isMadeUp(QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation), m_folder->path()));
     m_answer = Answer::Cancel;
     start();
 }
@@ -172,7 +173,7 @@ void TestMark::start()
     end();
     m_settings = settings_folder::settings();
     m_appearance = std::make_unique<Appearance>(*m_settings, Theme::Light);
-    m_window = std::make_unique<MainWindow>(m_settings.get(), at("home/.local/share/chrono-text/backup"));
+    m_window = std::make_unique<MainWindow>(m_settings.get(), at(HOME_DATA "/chrono-text/backup"));
     m_preferences = std::make_unique<Preferences>(*m_window, *m_appearance, *m_settings);
     m_window->fileCommands()->setAsker([this](QWidget *, const Question &question) {
         m_questions.push_back(question);
@@ -500,7 +501,7 @@ void TestMark::aMillionMatches()
     QVERIFY(window->isVisible());
     clock.restart();
     click("Mark All");
-    QTRY_COMPARE_WITH_TIMEOUT(result(), QString("Mark: 1,000,000 matches in entire file"), 10000);
+    QTRY_COMPARE_WITH_TIMEOUT(result(), QString("Mark: " + QLocale().toString(1000000) + " matches in entire file"), 10000);
     QTest::qWait(0);
     qInfo() << "marked after" << clock.elapsed();
     clock.restart();

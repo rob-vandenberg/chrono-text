@@ -15,6 +15,7 @@
 // You should have received a copy of the GNU Affero General Public License
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 
+#include "user_folders.h"
 #include "theme_editor_fixture.h"
 
 #include "settings/installed_fonts.h"
@@ -25,9 +26,10 @@
 #include <QSet>
 
 // --- Version ------------------------------------------------------------
-// test_installed_fonts.cpp 1.2.160
+// test_installed_fonts.cpp 1.2.172
 
 // --- Version history ----------------------------------------------------
+// v1.2.172: Also runs on Windows
 // v1.2.160: Files with clear names and places
 // v0.2.118: Fonts for Chinese, Japanese and Korean and Display fonts of a listed font have no entry of their own
 // v0.2.117: A font for one writing system of a listed font has no entry of its own
@@ -96,8 +98,11 @@ QByteArray TestInstalledFonts::font() const
 
 void TestInstalledFonts::aFontWorksAtTheNextOpening()
 {
+#ifdef Q_OS_WIN
+    QSKIP("Windows has other fonts, and tells of new ones by itself");
+#endif
     m_folder = std::make_unique<QTemporaryDir>();
-    qputenv("XDG_CONFIG_HOME", m_folder->path().toUtf8());
+    useConfigFolder(m_folder->path());
     QVERIFY(QDir().mkpath(folder() + "themes"));
     m_settings = std::make_unique<QSettings>(folder() + "settings.conf", QSettings::IniFormat);
     m_settings->setValue("editor/font-family", "Cascadia Test");
@@ -177,7 +182,9 @@ void TestInstalledFonts::theListHasTheFontsOfTheProgram()
     for (const char *family : {"Cascadia Code", "Cascadia Mono", "Source Code Pro", "Roboto Mono", "Noto Sans Mono"})
         QVERIFY2(fonts.isMonospaced(family), family);
     QVERIFY(!fonts.isMonospaced("Noto Sans"));
+#ifndef Q_OS_WIN
     QVERIFY(!fonts.isInstalled("Consolas"));
+#endif
     QVERIFY(std::is_sorted(fonts.families().cbegin(), fonts.families().cend(), [](const QString &one, const QString &other) {
         return QString::compare(one, other, Qt::CaseInsensitive) < 0;
     }));
@@ -185,6 +192,9 @@ void TestInstalledFonts::theListHasTheFontsOfTheProgram()
 
 void TestInstalledFonts::onlyMonospacedFontsAtFirst()
 {
+#ifdef Q_OS_WIN
+    QSKIP("Windows has other fonts, and tells of new ones by itself");
+#endif
     start();
     m_preferences->open();
     ThemeChoicePage *settings = settingsPage();

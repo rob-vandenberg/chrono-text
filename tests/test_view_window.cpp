@@ -55,9 +55,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_view_window.cpp 1.0.139
+// test_view_window.cpp 1.2.172
 
 // --- Version history ----------------------------------------------------
+// v1.2.172: Also runs on Windows
 // v1.0.139: Localization is called Regional Formats
 // v1.0.133: Uses the Chrono C++ library
 // v0.2.83: The tab bar in use
@@ -480,6 +481,9 @@ void TestViewWindow::monitoringNeedsASavedFile()
 
 void TestViewWindow::monitoringTellsWhenTheFileMayNotBeRead()
 {
+#ifdef Q_OS_WIN
+    QSKIP("the rights of files are other ones on Windows");
+#endif
     const QString path = write("a.log", "one\n");
     QVERIFY(m_window->fileCommands()->openPath(path) != nullptr);
     QVERIFY(QFile::setPermissions(path, QFile::Permissions()));

@@ -15,6 +15,7 @@
 // You should have received a copy of the GNU Affero General Public License
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 
+#include "user_folders.h"
 #include "documents/document_tabs.h"
 #include "editor_themes/own_parts.h"
 #include "documents/text_look.h"
@@ -41,9 +42,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_theme_sample.cpp 1.2.164
+// test_theme_sample.cpp 1.2.172
 
 // --- Version history ----------------------------------------------------
+// v1.2.172: Also runs on Windows
 // v1.2.164: The sample of all languages is as high as the page has room for
 // v1.2.160: Files with clear names and places
 // v1.2.155: The standard colors in the sample of all languages; its height is the lower of all lines and half the page
@@ -87,7 +89,7 @@ private:
 void TestThemeSample::init()
 {
     m_folder = std::make_unique<QTemporaryDir>();
-    qputenv("XDG_CONFIG_HOME", m_folder->path().toUtf8());
+    useConfigFolder(m_folder->path());
     m_tabs = std::make_unique<DocumentTabs>();
 }
 

@@ -43,18 +43,14 @@
 #include <QStyle>
 
 #include <algorithm>
-#include <cerrno>
-#include <cstdio>
-
-#include <fcntl.h>
-#include <sys/stat.h>
-#include <unistd.h>
+#include <filesystem>
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// print_commands.cpp 1.2.162
+// print_commands.cpp 1.2.172
 
 // --- Version history ----------------------------------------------------
+// v1.2.172: Makes and replaces the file with Qt and the standard library
 // v1.2.162: A message says Preferences; an icon on Cancel of the progress
 // v1.2.159: The progress has no minimize button under KDE on X11 either
 // v1.2.156: Our own modal in place of Qt's
@@ -98,18 +94,16 @@ bool isServerChoosingPages(const QPrinter &printer)
 QString newFileBeside(const QString &path)
 {
     const QFileInfo old(path);
-    constexpr mode_t usual = 0666;  // less what the user doesn't want
     constexpr int tries = 100;
     for (int number = 0; number < tries; ++number) {
         const QString name = old.dir().filePath(QStringLiteral(".chrono-text-%1.pdf").arg(QRandomGenerator::global()->generate()));
-        const int file = ::open(QFile::encodeName(name).constData(), O_WRONLY | O_CREAT | O_EXCL | O_CLOEXEC, usual);
-        if (file >= 0) {
-            ::close(file);
+        if (QFile file(name); file.open(QIODevice::WriteOnly | QIODevice::NewOnly)) {
+            file.close();
             if (old.exists())
                 QFile::setPermissions(name, old.permissions());
             return name;
         }
-        if (errno != EEXIST)
+        if (!QFileInfo::exists(name))
             break;
     }
     return {};
@@ -121,6 +115,14 @@ bool isComplete(const QString &path)
     QFile file(path);
     constexpr qint64 tail = 64;
     return file.open(QIODevice::ReadOnly) && file.size() > 0 && file.seek(std::max<qint64>(0, file.size() - tail)) && file.readAll().contains("%%EOF");
+}
+
+// Gives a file the name of another, which it replaces.
+bool takesPlace(const QString &file, const QString &name)
+{
+    std::error_code problem;
+    std::filesystem::rename(QFileInfo(file).filesystemFilePath(), QFileInfo(name).filesystemFilePath(), problem);
+    return !problem;
 }
 
 } // namespace
@@ -271,7 +273,7 @@ void PrintCommands::print(QPrinter &printer, std::vector<TextPrinter::Range> ran
     progress.close();
     if (!written.isEmpty()) {
         const bool isPdf = printer.outputFormat() == QPrinter::PdfFormat;
-        if (result == TextPrinter::Result::Printed && ((isPdf && !isComplete(written)) || std::rename(QFile::encodeName(written).constData(), QFile::encodeName(wanted).constData()) != 0))
+        if (result == TextPrinter::Result::Printed && ((isPdf && !isComplete(written)) || !takesPlace(written, wanted)))
             result = TextPrinter::Result::Failed;
         if (result != TextPrinter::Result::Printed)
             QFile::remove(written);

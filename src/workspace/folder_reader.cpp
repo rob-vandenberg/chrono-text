@@ -24,14 +24,14 @@
 #include <QMutex>
 #include <QThreadPool>
 
-#include <sys/stat.h>
 
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// folder_reader.cpp 0.2.85
+// folder_reader.cpp 1.2.172
 
 // --- Version history ----------------------------------------------------
+// v1.2.172: Asks FileIdentity whether it is a folder
 // v0.2.85: Initial release
 
 namespace chrono_text {
@@ -58,7 +58,7 @@ QThreadPool &readers()
 FolderStamp stampOf(const QString &folder)
 {
     FolderStamp stamp = FileIdentity::of(folder);
-    if (!stamp.has_value() || !S_ISDIR(stamp->mode))
+    if (!stamp.has_value() || !stamp->isFolder())
         return std::nullopt;
     // The time of a change can be coarse: after one of just now another can follow with the same time. Such a stamp is like no other,
     // so the folder is read once more.

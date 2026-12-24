@@ -48,9 +48,10 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// test_files_on_disk.cpp 1.0.133
+// test_files_on_disk.cpp 1.2.172
 
 // --- Version history ----------------------------------------------------
+// v1.2.172: Also runs on Windows
 // v1.0.133: Uses the Chrono C++ library
 // v0.2.89: Initial release
 
@@ -147,7 +148,11 @@ void TestFilesOnDisk::start()
     m_window->diskCommands()->opener().setDesktop({.open = [this](const QUrl &url) { m_opened << "open " + url.toLocalFile(); return true; },
                                                   .showFile = [this](const QString &path) { m_opened << "show " + path; },
                                                   .openTerminal = [this](const QString &folder) { m_opened << "terminal " + folder; return m_hasTerminal; },
+#ifdef Q_OS_WIN  // the trash there is that of whoever runs the test
+                                                  .moveToTrash = [this](const QString &path) { return m_hasTrash && QFile::remove(path); },
+#else
                                                   .moveToTrash = [this](const QString &path) { return m_hasTrash && standardDesktop().moveToTrash(path); },
+#endif
                                                   .programFor = [this](const QString &) { return m_default; }});
     m_questions.clear();
     m_opened.clear();
@@ -203,6 +208,9 @@ void TestFilesOnDisk::aFileNeverReplacesAnother()
 
 void TestFilesOnDisk::aLinkToNothingIsNotReplaced()
 {
+#ifdef Q_OS_WIN
+    QSKIP("links need a right of their own on Windows");
+#endif
     const QString one = write("one.txt", "one");
     const QString link = m_folder->filePath("link.txt");
     QVERIFY(QFile::link(m_folder->filePath("nothing"), link));
@@ -412,6 +420,9 @@ void TestFilesOnDisk::trashThatFails()
 
 void TestFilesOnDisk::theTrashOfTheDesktop()
 {
+#ifdef Q_OS_WIN
+    QSKIP("the Recycle Bin of the user is not for a test");
+#endif
     const QString path = write("unique-name.txt", "still here");
     open(path);
     run(Command::MoveToTrash);

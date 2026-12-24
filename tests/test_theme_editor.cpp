@@ -15,6 +15,7 @@
 // You should have received a copy of the GNU Affero General Public License
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 
+#include "settings/settings_folder.h"
 #include "chrono/dialog/c_window_blocker.h"
 #include "theme_editor_fixture.h"
 
@@ -31,9 +32,10 @@
 #include <QSpinBox>
 
 // --- Version ------------------------------------------------------------
-// test_theme_editor.cpp 1.2.162
+// test_theme_editor.cpp 1.2.172
 
 // --- Version history ----------------------------------------------------
+// v1.2.172: Also runs on Windows
 // v1.2.162: Where a color comes from stands to the right of it
 // v1.2.160: Files with clear names and places
 // v1.2.156: A theme file is compared without the version of the program
@@ -727,7 +729,7 @@ void TestThemeEditor::aDamagedFileIsNotWrittenOver()
     write(folder() + "themes/chrono-light.json", damaged);
     reopen();
     QVERIFY(!page()->damagedNote()->isHidden());
-    QCOMPARE(page()->damagedNote()->text(), "This theme file is damaged: " + folder() + "themes/chrono-light.json");
+    QCOMPARE(page()->damagedNote()->text(), "This theme file is damaged: " + settings_folder::folder() + "themes/chrono-light.json");
     for (const QWidget *each : std::initializer_list<QWidget *>{page()->textColor()->button(), page()->backgroundColor()->button(), page()->fontList(),
                                                               page()->sizeBox(), page()->boldBox(), window()->applyButton()})
         QVERIFY(!each->isEnabled());

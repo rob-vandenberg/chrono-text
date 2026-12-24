@@ -53,9 +53,10 @@
 #include <optional>
 
 // --- Version ------------------------------------------------------------
-// test_workspace.cpp 1.0.133
+// test_workspace.cpp 1.2.172
 
 // --- Version history ----------------------------------------------------
+// v1.2.172: Also runs on Windows
 // v1.0.133: Uses the Chrono C++ library
 // v0.2.89: Open in Terminal works
 // v0.2.85: Initial release
@@ -450,6 +451,9 @@ void TestWorkspace::locatingTheCurrentFile()
 
 void TestWorkspace::linksToFolders()
 {
+#ifdef Q_OS_WIN
+    QSKIP("links need a right of their own on Windows");
+#endif
     write("work/sub/a.txt");
     QVERIFY(QFile::link(at("work"), at("work/sub/circle")));
     QVERIFY(QFile::link(at("work/sub"), at("work/link")));
@@ -512,6 +516,9 @@ void TestWorkspace::theMenus()
 
 void TestWorkspace::aProgramIsAskedFirst()
 {
+#ifdef Q_OS_WIN
+    QSKIP("programs are other files on Windows");
+#endif
     write("work/tool.sh", "#!/bin/sh\necho\n");
     write("work/notes.txt", "notes\n");
     write("work/app.desktop", "[Desktop Entry]\nType=Application\nExec=true\n");

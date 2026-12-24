@@ -22,12 +22,11 @@
 #include <QString>
 #include <QTimer>
 
-#include <sys/types.h>
-
 // --- Version ------------------------------------------------------------
-// file_monitor.h 0.2.81
+// file_monitor.h 1.2.172
 
 // --- Version history ----------------------------------------------------
+// v1.2.172: Asks FileIdentity which file it is
 // v0.2.81: Initial release
 
 namespace chrono_text {
@@ -64,8 +63,8 @@ private:
     QTimer m_timer;
     qint64 m_offset = 0;  // up to where the file was read
     QByteArray m_rest;    // read, but not a whole character or line yet
-    ino_t m_file = 0;
-    dev_t m_disk = 0;
+    quint64 m_file = 0;
+    quint64 m_disk = 0;
     int m_missed = 0;
 };
 

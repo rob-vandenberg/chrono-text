@@ -1,3 +1,4 @@
+#include "user_folders.h"
 #include "editor_themes/layered_theme.h"
 #include "editor_themes/older_themes.h"
 #include "editor_themes/text_theme.h"
@@ -13,9 +14,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_older_themes.cpp 1.2.164
+// test_older_themes.cpp 1.2.172
 
 // --- Version history ----------------------------------------------------
+// v1.2.172: Also runs on Windows
 // v1.2.164: Only the older files of Chrono Light are read; an unchanged copy has a test of its own
 // v1.2.160: Files with clear names and places
 // v1.2.155: Initial release
@@ -41,7 +43,7 @@ private slots:
 private:
     static QByteArray read(const QString &file);
     static QByteArray shipped(const QString &name) { return read(QStringLiteral(CHRONO_TEXT_OLD_THEMES "/") + name); }
-    QString folder() const { return m_folder->filePath("chrono-text/themes/"); }
+    QString folder() const { return m_folder->filePath(CONFIG_ROOT "chrono-text/themes/"); }
     void write(const QString &name, const QByteArray &text) const;
 
     std::unique_ptr<QTemporaryDir> m_folder;
@@ -50,7 +52,7 @@ private:
 void TestOlderThemes::init()
 {
     m_folder = std::make_unique<QTemporaryDir>();
-    qputenv("XDG_CONFIG_HOME", m_folder->path().toUtf8());
+    useConfigFolder(m_folder->path());
     QVERIFY(QDir().mkpath(folder()));
 }
 

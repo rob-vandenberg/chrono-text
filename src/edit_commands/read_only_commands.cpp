@@ -25,15 +25,21 @@
 #include <QFileInfo>
 #include <QMenu>
 
+#ifdef Q_OS_WIN
+#include <windows.h>
+#include <QDir>
+#else
 #include <sys/stat.h>
+#endif
 
 #include <cerrno>
 #include <cstring>
 
 // --- Version ------------------------------------------------------------
-// read_only_commands.cpp 0.2.76
+// read_only_commands.cpp 1.2.172
 
 // --- Version history ----------------------------------------------------
+// v1.2.172: The read-only attribute of Windows
 // v0.2.76: Initial release
 
 namespace chrono_text {
@@ -82,10 +88,18 @@ void ReadOnlyCommands::switchPermission()
     if (document == nullptr || document->isNew())
         return;
     const QString path = document->path();
+    const bool isGivenBack = document->isReadOnlyOnDisk();
+#ifdef Q_OS_WIN
+    const QString native = QDir::toNativeSeparators(path);
+    const auto *name = reinterpret_cast<const wchar_t *>(native.utf16());
+    const DWORD now = GetFileAttributesW(name);
+    const bool isDone = now != INVALID_FILE_ATTRIBUTES
+        && SetFileAttributesW(name, isGivenBack ? now & ~static_cast<DWORD>(FILE_ATTRIBUTE_READONLY) : now | FILE_ATTRIBUTE_READONLY) != 0;
+    const QString reason = isDone ? QString() : qt_error_string(static_cast<int>(GetLastError()));
+#else
     const QByteArray name = QFile::encodeName(path);
     constexpr mode_t everyone = S_IWUSR | S_IWGRP | S_IWOTH;
     constexpr mode_t permissions = 07777;
-    const bool isGivenBack = document->isReadOnlyOnDisk();
     struct stat now{};
     bool isDone = stat(name.constData(), &now) == 0;
     if (isDone && isGivenBack) {
@@ -96,6 +110,7 @@ void ReadOnlyCommands::switchPermission()
             m_taken.insert(path, now.st_mode & everyone);
     }
     const QString reason = isDone ? QString() : QString::fromLocal8Bit(std::strerror(errno));
+#endif
     emit document->stateChanged();
     showState();
     if (!isDone)

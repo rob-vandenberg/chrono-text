@@ -22,9 +22,10 @@
 #include <sys/stat.h>
 
 // --- Version ------------------------------------------------------------
-// file_identity.cpp 0.2.74
+// file_identity.cpp 1.2.172
 
 // --- Version history ----------------------------------------------------
+// v1.2.172: isFolder and isFile
 // v0.2.74: Initial release
 
 namespace chrono_text {
@@ -44,6 +45,16 @@ FileIdentity identityFrom(const struct stat &found)
 }
 
 } // namespace
+
+bool FileIdentity::isFolder() const
+{
+    return S_ISDIR(mode);
+}
+
+bool FileIdentity::isFile() const
+{
+    return S_ISREG(mode);
+}
 
 std::optional<FileIdentity> FileIdentity::of(const QString &path)
 {

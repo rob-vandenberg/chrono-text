@@ -62,9 +62,10 @@
 #include <sys/stat.h>
 
 // --- Version ------------------------------------------------------------
-// test_printing.cpp 1.2.167
+// test_printing.cpp 1.2.172
 
 // --- Version history ----------------------------------------------------
+// v1.2.172: Also runs on Windows
 // v1.2.167: The long date of Regional Formats
 // v1.0.139: Localization is called Regional Formats
 // v1.0.133: Uses the Chrono C++ library
@@ -464,6 +465,9 @@ void TestPrinting::aFileThatCanNotBeWritten()
 
 void TestPrinting::theRightsOfTheFile()
 {
+#ifdef Q_OS_WIN
+    QSKIP("Windows has no such permissions");
+#else
     write("one\n");
     const auto others = QFile::ReadGroup | QFile::ReadOther;
     const mode_t before = ::umask(0077);
@@ -480,6 +484,7 @@ void TestPrinting::theRightsOfTheFile()
     print();
     QVERIFY(!(QFile::permissions(m_pdf) & others));
     QVERIFY(pages().front().contains("one"));
+#endif
 }
 
 void TestPrinting::marginsWithoutRoom()

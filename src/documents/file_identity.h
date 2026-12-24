@@ -19,32 +19,34 @@
 
 #include <QString>
 
-#include <sys/types.h>
 
 #include <optional>
 
 class QFileDevice;
 
 // --- Version ------------------------------------------------------------
-// file_identity.h 0.2.74
+// file_identity.h 1.2.172
 
 // --- Version history ----------------------------------------------------
+// v1.2.172: Numbers of Qt instead of those of Linux; isFolder and isFile
 // v0.2.74: Initial release
 
 namespace chrono_text {
 
 // Which file this is and when it was changed last: another one means that somebody wrote it.
 struct FileIdentity {
-    dev_t device = 0;
-    ino_t number = 0;
-    off_t size = 0;
+    quint64 device = 0;
+    quint64 number = 0;
+    qint64 size = 0;
     qint64 changedSeconds = 0;  // its text or its permissions
     qint64 changedNanoseconds = 0;
-    uid_t owner = 0;
-    gid_t group = 0;
-    mode_t mode = 0;
+    quint32 owner = 0;
+    quint32 group = 0;
+    quint32 mode = 0;  // as the system has it: on Windows the attributes, without an owner and a group
     bool operator==(const FileIdentity &) const = default;
 
+    bool isFolder() const;
+    bool isFile() const;
     static std::optional<FileIdentity> of(const QString &path);
     static std::optional<FileIdentity> of(const QFileDevice &openFile);
 };

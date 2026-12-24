@@ -35,9 +35,10 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// custom_text_inserter.cpp 1.0.139
+// custom_text_inserter.cpp 1.2.172
 
 // --- Version history ----------------------------------------------------
+// v1.2.172: Builds on Windows
 // v1.0.139: Localization is called Regional Formats
 // v0.2.76: Comments, inserting, clipboard, On Selection, Paste Special and Read-Only
 // v0.1.52: Initial release
@@ -82,7 +83,7 @@ void CustomTextInserter::showMayInsert()
 void CustomTextInserter::insert(const QString &id)
 {
     const Document *document = m_tabs->current();
-    const QByteArray text = m_texts->text(id).toUtf8().replace("\n", document == nullptr ? "\n" : lineEndingOf(*document));
+    const QByteArray text = m_texts->text(id).toUtf8().replace("\n", document == nullptr ? QByteArray("\n") : lineEndingOf(*document));
     if (document == nullptr || !document->mayChange() || text.isEmpty())
         return;
     ScintillaEditBase *area = document->textArea();

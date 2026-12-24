@@ -52,15 +52,22 @@
 #include <QTemporaryDir>
 #include <QtTest>
 
+#ifdef Q_OS_WIN
+#include <io.h>
 #include <sys/stat.h>
+#define chmod _chmod  // which knows only the right to write
+#else
+#include <sys/stat.h>
+#endif
 
 #include <memory>
 
 
 // --- Version ------------------------------------------------------------
-// test_replace_in_files.cpp 0.2.92
+// test_replace_in_files.cpp 1.2.172
 
 // --- Version history ----------------------------------------------------
+// v1.2.172: Also runs on Windows
 // v0.2.92: The old version of a file
 // v0.2.74: Initial release
 
@@ -338,6 +345,9 @@ void TestReplaceInFiles::aFileWithoutAMatchIsNotTouched()
 
 void TestReplaceInFiles::thePermissionsStay()
 {
+#ifdef Q_OS_WIN
+    QSKIP("Windows has no such permissions");
+#endif
     write("run.sh", "red\n");
     write("own.txt", "red\n");
     QCOMPARE(chmod(qPrintable(path("run.sh")), 0751), 0);
@@ -350,6 +360,9 @@ void TestReplaceInFiles::thePermissionsStay()
 
 void TestReplaceInFiles::aLinkStaysALink()
 {
+#ifdef Q_OS_WIN
+    QSKIP("QFile::link makes a shortcut on Windows, which is a file of its own");
+#endif
     write("real/a.txt", "red\n");
     QVERIFY(QDir().mkpath(m_folder->filePath("outside")));
     QFile outside(m_folder->filePath("outside/b.txt"));
@@ -371,6 +384,9 @@ void TestReplaceInFiles::whatMayNotBeWrittenIsNamed()
     write("a.txt", "red\n");
     write("only.txt", "red\n");
     write("shut/b.txt", "red\n");
+#ifdef Q_OS_WIN
+    QSKIP("a folder can't be shut this way on Windows");
+#endif
     QCOMPARE(chmod(qPrintable(path("only.txt")), 0444), 0);
     QCOMPARE(chmod(qPrintable(path("shut")), 0555), 0);
     const bool isRoot = QFileInfo(path("only.txt")).isWritable();

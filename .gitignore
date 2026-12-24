@@ -5,6 +5,8 @@ scratchpad/
 commit.sh
 push.sh
 build.sh
+build.bat
+release.bat
 release.sh
 dist/
 build/

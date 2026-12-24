@@ -15,6 +15,7 @@
 // You should have received a copy of the GNU Affero General Public License
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 
+#include "user_folders.h"
 #include "application_setup.h"
 #include "documents/document.h"
 #include "documents/document_tabs.h"
@@ -37,9 +38,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_switched_off_colors.cpp 1.2.160
+// test_switched_off_colors.cpp 1.2.172
 
 // --- Version history ----------------------------------------------------
+// v1.2.172: Also runs on Windows
 // v1.2.160: Files with clear names and places
 // v1.2.155: A color that no layer has is off; the background is read where no letter reaches, also of )
 // v0.2.101: Initial release
@@ -86,7 +88,7 @@ void TestSwitchedOffColors::initTestCase()
 void TestSwitchedOffColors::init()
 {
     m_folder = std::make_unique<QTemporaryDir>();
-    qputenv("XDG_CONFIG_HOME", m_folder->path().toUtf8());
+    useConfigFolder(m_folder->path());
     m_settings = std::make_unique<QSettings>(m_folder->filePath("settings.conf"), QSettings::IniFormat);
     m_window = std::make_unique<MainWindow>(m_settings.get(), QString());
     m_window->documentTabs()->current()->setTextFromFile("f(a)\n(\n");

@@ -34,6 +34,7 @@
 #include <ScintillaEditBase.h>
 #include <Scintilla.h>
 
+#include <QLocale>
 #include <QAction>
 #include <QCheckBox>
 #include <QClipboard>
@@ -56,9 +57,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_find_window.cpp 1.2.162
+// test_find_window.cpp 1.2.172
 
 // --- Version history ----------------------------------------------------
+// v1.2.172: Also runs on Windows
 // v1.2.162: Comment: the window is called Preferences
 // v1.0.139: Localization is called Regional Formats
 // v1.0.133: Uses the Chrono C++ library
@@ -569,7 +571,7 @@ void TestFindWindow::aTextThatIsCutOffIsTold_data()
 void TestFindWindow::aTextThatIsCutOffIsTold()
 {
     QFETCH(QString, name);
-    const QString warning = "The text is too long: only the first 32,767 characters were kept.";
+    const QString warning = "The text is too long: only the first " + QLocale().toString(32767) + " characters were kept.";
     run(Command::Replace);
     auto *field = window()->findChild<HistoryField *>(name);
     QLineEdit *line = field->lineEdit();
@@ -631,7 +633,7 @@ void TestFindWindow::aLongSelectionIsCutOffWhenItOpens()
     window()->reject();
     select(0, 32768);
     run(Command::Find);
-    QCOMPARE(message(), QString("The text is too long: only the first 32,767 characters were kept."));
+    QCOMPARE(message(), QString("The text is too long: only the first " + QLocale().toString(32767) + " characters were kept."));
 }
 
 void TestFindWindow::noLetterIsUsedTwice()

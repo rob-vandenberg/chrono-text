@@ -15,6 +15,7 @@
 // You should have received a copy of the GNU Affero General Public License
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 
+#include "user_folders.h"
 #include "application_setup.h"
 #include "documents/file_commands.h"
 #include "documents/questions.h"
@@ -51,9 +52,10 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// test_settings_pages.cpp 1.2.162
+// test_settings_pages.cpp 1.2.172
 
 // --- Version history ----------------------------------------------------
+// v1.2.172: Also runs on Windows
 // v1.2.162: Comment: the window is called Preferences
 // v1.2.159: The Theme Editor is ThemeEditorWindow
 // v1.0.133: Uses the Chrono C++ library
@@ -99,14 +101,12 @@ private:
 void TestSettingsPages::init()
 {
     m_folder = std::make_unique<QTemporaryDir>();
-    qputenv("HOME", at("home").toLocal8Bit());
-    qputenv("XDG_CONFIG_HOME", at("home/.config").toLocal8Bit());
-    qputenv("XDG_DATA_HOME", at("home/.local/share").toLocal8Bit());
+    useHomeIn(m_folder->path());
     qputenv("XDG_CONFIG_DIRS", at("system/config").toLocal8Bit());
     qputenv("XDG_DATA_DIRS", (at("system/share") + ":/usr/share").toLocal8Bit());
     qputenv("XDG_CURRENT_DESKTOP", "");
-    QVERIFY(QStandardPaths::writableLocation(QStandardPaths::GenericConfigLocation).startsWith(m_folder->path()));
-    QVERIFY(QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation).startsWith(m_folder->path()));
+    QVERIFY(isMadeUp(QStandardPaths::writableLocation(QStandardPaths::GenericConfigLocation), m_folder->path()));
+    QVERIFY(isMadeUp(QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation), m_folder->path()));
     m_answer = Answer::Cancel;
 }
 
@@ -147,7 +147,7 @@ void TestSettingsPages::start()
     end();
     m_settings = settings_folder::settings();
     m_appearance = std::make_unique<Appearance>(*m_settings, Theme::Light);
-    m_window = std::make_unique<MainWindow>(m_settings.get(), at("home/.local/share/chrono-text/backup"));
+    m_window = std::make_unique<MainWindow>(m_settings.get(), at(HOME_DATA "/chrono-text/backup"));
     m_preferences = std::make_unique<Preferences>(*m_window, *m_appearance, *m_settings);
     m_window->fileCommands()->setAsker([this](QWidget *, const Question &question) {
         m_questions.push_back(question);
@@ -207,7 +207,7 @@ void TestSettingsPages::everyPageFitsInTheWindow()
     if (longerWords > 0)
         QCoreApplication::installTranslator(&words);
     setProgramScale(scale);
-    write("home/.config/chrono-text/chrono-text.conf", "[appearance]\nscale=" + QByteArray::number(scale) + "\n");
+    write(HOME_CONFIG "/chrono-text/chrono-text.conf", "[appearance]\nscale=" + QByteArray::number(scale) + "\n");
     start();
     QCOMPARE(programScale(), scale);
     CSectionsWindow *window = m_preferences->window();
