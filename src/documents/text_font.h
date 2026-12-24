@@ -27,9 +27,10 @@
 class QSettings;
 
 // --- Version ------------------------------------------------------------
-// text_font.h 1.2.162
+// text_font.h 1.3.179
 
 // --- Version history ----------------------------------------------------
+// v1.3.179: completed: what normal text lacks is that of Preferences, before the values for all styles
 // v1.2.162: Comment: the window is called Preferences
 // v1.2.160: Files with clear names and places
 // v1.0.148: Line spacing in place of line height; ThemeValues and ofTheme
@@ -56,7 +57,9 @@ void keep(QSettings &settings, const TextFont &font);
 // Whether the lists of fonts show only those that are monospaced (at first they do).
 bool onlyMonospaced(const QSettings *settings);
 void keepOnlyMonospaced(QSettings &settings, bool isOn);
-// Themes decide: what Default Style lacks is taken from here, and a font that isn't on this computer becomes this one. Else every style has this font and size, and the text this line spacing; the rest stays the theme's.
+// What Default Style lacks is taken from here. This comes before the values for all styles, which leave the line numbers those of Default Style.
+TextTheme completed(TextTheme theme, const TextFont &font);
+// Themes decide: a font that isn't on this computer becomes this one. Else every style has this font and size, and the text this line spacing; the rest stays the theme's.
 TextTheme applied(TextTheme theme, const TextFont &font);
 
 // What the Default Style of a theme sets itself, and so wins over Settings while themes decide; empty where Settings

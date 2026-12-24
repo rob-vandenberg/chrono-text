@@ -23,9 +23,10 @@
 class QTimer;
 
 // --- Version ------------------------------------------------------------
-// theme_page.h 1.2.164
+// theme_page.h 1.3.179
 
 // --- Version history ----------------------------------------------------
+// v1.3.179: Tick boxes for the font, size and line spacing of normal text
 // v1.2.164: The page of all languages needs no scroll bar
 // v1.2.162: Where a color comes from stands to the right of it
 // v1.2.155: The standard colors, a tick box at every color, and where a color comes from
@@ -80,11 +81,12 @@ public:
     QComboBox *fontList() const { return m_font; }
     QCheckBox *onlyMonospacedBox() const { return m_onlyMonospaced; }
     QSpinBox *sizeBox() const { return m_size; }
-    // Whether the part has a font family and a font size of its own; normal text has none of these boxes.
+    // Whether the part has a font family and a font size of its own.
     QCheckBox *ownFontBox() const { return m_ownFont; }
     QCheckBox *ownSizeBox() const { return m_ownSize; }
     // Of normal text on the page of all languages alone.
     QSpinBox *lineSpacingBox() const { return m_lineSpacing; }
+    QCheckBox *ownLineSpacingBox() const { return m_ownLineSpacing; }
     QCheckBox *boldBox() const { return m_bold; }
     QCheckBox *italicBox() const { return m_italic; }
     QCheckBox *underlineBox() const { return m_underline; }
@@ -113,7 +115,7 @@ private:
     void followColors(ColorChoice *text, ColorChoice *background);
     // `style`: what the theme that is edited has for the part, with everything that its layers give.
     void showColors(const ThemeStyle &style, bool isUsable, bool canBeSame);
-    void showFont(const ThemeStyle &style, bool isNormalText);
+    void showFont(const ThemeStyle &style);
     // Shows the rows this part can have.
     void showRows();
     int heightOfMissingRows() const;
@@ -148,6 +150,7 @@ private:
     QCheckBox *m_ownFont;
     QCheckBox *m_ownSize;
     QSpinBox *m_lineSpacing;
+    QCheckBox *m_ownLineSpacing;
     QCheckBox *m_bold;
     QCheckBox *m_italic;
     QCheckBox *m_underline;

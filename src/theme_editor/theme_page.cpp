@@ -50,9 +50,10 @@
 #include <tuple>
 
 // --- Version ------------------------------------------------------------
-// theme_page.cpp 1.2.174
+// theme_page.cpp 1.3.179
 
 // --- Version history ----------------------------------------------------
+// v1.3.179: Tick boxes for the font, size and line spacing of normal text
 // v1.2.174: Paths are shown as Windows writes them
 // v1.2.166: The sample of all languages keeps its height when a box is ticked too
 // v1.2.165: The sample of all languages keeps its height with one value for all styles too
@@ -189,6 +190,7 @@ ThemePage::ThemePage(EditedTheme &edited, const QString &language)
     m_ownSize = tickBefore(m_size);
     m_lineSpacing = number(look, lineSpacingLabel, nullptr, line_spacing::least, line_spacing::most, line_spacing::least);
     m_lineSpacing->setSingleStep(line_spacing::step);
+    m_ownLineSpacing = tickBefore(m_lineSpacing);
     m_bold = tick(look, QT_TRANSLATE_NOOP("Settings", "Bold"));
     m_italic = tick(look, QT_TRANSLATE_NOOP("Settings", "Italic"));
     m_underline = tick(look, QT_TRANSLATE_NOOP("Settings", "Underline"));
@@ -204,7 +206,8 @@ ThemePage::ThemePage(EditedTheme &edited, const QString &language)
         change([this](PartValues &part) { part.font = m_fonts->chosen(); });
     });
     connect(m_size, &QSpinBox::valueChanged, this, &ThemePage::takeSize);
-    // Ticked, a part starts from the value it showed grey, so ticking alone changes nothing on screen; unticked, it has none of its own.
+    // Ticked, a part starts from the value it showed grey, so ticking alone changes nothing on screen; unticked, it has none of its own, and normal text
+    // has those of Preferences.
     connect(m_ownFont, &QCheckBox::toggled, this, [this](bool isOn) {
         const std::optional<QString> family = isOn ? std::optional(m_fonts->chosen()) : std::nullopt;
         change([&family](PartValues &part) { part.font = family; });
@@ -215,6 +218,10 @@ ThemePage::ThemePage(EditedTheme &edited, const QString &language)
     });
     connect(m_lineSpacing, &QSpinBox::valueChanged, this, [this](int pixels) {
         change([pixels](PartValues &part) { part.lineSpacing = pixels; });
+    });
+    connect(m_ownLineSpacing, &QCheckBox::toggled, this, [this](bool isOn) {
+        const std::optional<int> pixels = isOn ? std::optional(m_lineSpacing->value()) : std::nullopt;
+        change([&pixels](PartValues &part) { part.lineSpacing = pixels; });
     });
     connect(m_bold, &QCheckBox::toggled, this, [this](bool isOn) { takeBits(boldBit, isOn); });
     connect(m_italic, &QCheckBox::toggled, this, [this](bool isOn) { takeBits(italicBit, isOn); });
@@ -520,7 +527,7 @@ void ThemePage::showPart()
     showColors(style, !m_edited.isDamaged(), canBeSame);
     showSource();
     showRows();
-    showFont(style, isNormalText);
+    showFont(style);
     // Preferences › Text area › Theme can give every part its own font, size and line spacing.
     const bool themesDecide = m_edited.styler().textFont().themesDecide;
     setUsable(m_font, style.hasFont && isOwn(all.hasFont) && themesDecide);
@@ -579,7 +586,7 @@ void ThemePage::showNotes(bool isSameForAll)
     m_note->setVisible(isSameForAll && !isDamaged);
 }
 
-void ThemePage::showFont(const ThemeStyle &style, bool isNormalText)
+void ThemePage::showFont(const ThemeStyle &style)
 {
     // Where the theme has none, normal text has those of Settings; while Settings decides, every part shows those in use.
     const TextFont &settings = m_edited.styler().textFont();
@@ -592,18 +599,8 @@ void ThemePage::showFont(const ThemeStyle &style, bool isNormalText)
     const ThemeStyle unset = withFont(m_part.language, complete == nullptr ? ThemeStyle() : *complete);
     const QString normalFamily = !unset.fontName.isEmpty() ? unset.fontName : inUse != nullptr && !inUse->fontName.isEmpty() ? inUse->fontName : availableFont(settings.family);
     const int normalSize = unset.fontSize.value_or(0) > 0 ? *unset.fontSize : inUse != nullptr && inUse->fontSize.value_or(0) > 0 ? *inUse->fontSize : settings.size;
-    const bool hasOwnFamily = own.font.has_value();
-    const bool hasOwnSize = own.size.has_value();
-    QString family = own.font.value_or(normalFamily);
-    int size = own.size.value_or(normalSize);
-    if (isNormalText) {
-        family = style.fontName.isEmpty() ? availableFont(settings.family) : style.fontName;
-        size = style.fontSize.value_or(0) > 0 ? *style.fontSize : settings.size;
-    }
-    if (fromSettings) {
-        family = availableFont(settings.family);
-        size = settings.size;
-    }
+    const QString family = fromSettings ? availableFont(settings.family) : own.font.value_or(normalFamily);
+    const int size = fromSettings ? settings.size : own.size.value_or(normalSize);
     m_fonts->show(family);
     {
         // Only what differs is set: setting the field again rewrites its text, and would undo a size being typed.
@@ -611,14 +608,14 @@ void ThemePage::showFont(const ThemeStyle &style, bool isNormalText)
         if (const int shown = std::clamp(size, PrintSettings::leastSize, PrintSettings::mostSize); m_size->value() != shown)
             m_size->setValue(shown);
     }
-    // Normal text has no tick boxes here: its font and size are always its own.
-    for (const auto &[box, field, isOwn] : {std::tuple<QCheckBox *, QWidget *, bool>(m_ownFont, m_font, hasOwnFamily), std::tuple<QCheckBox *, QWidget *, bool>(m_ownSize, m_size, hasOwnSize)}) {
+    for (const auto &[box, field, isOwn] : {std::tuple<QCheckBox *, QWidget *, bool>(m_ownFont, m_font, own.font.has_value()),
+                                            std::tuple<QCheckBox *, QWidget *, bool>(m_ownSize, m_size, own.size.has_value()),
+                                            std::tuple<QCheckBox *, QWidget *, bool>(m_ownLineSpacing, m_lineSpacing, own.lineSpacing.has_value())}) {
         const QSignalBlocker quiet(box);
-        box->setChecked(isNormalText || isOwn);
-        box->setVisible(!isNormalText);
-        field->setEnabled(isNormalText || isOwn);
+        box->setChecked(isOwn);
+        field->setEnabled(isOwn);
     }
-    if (const int pixels = fromSettings ? settings.lineSpacing : style.lineSpacing.value_or(settings.lineSpacing); isNormalText && m_lineSpacing->value() != pixels) {
+    if (const int pixels = fromSettings ? settings.lineSpacing : own.lineSpacing.value_or(settings.lineSpacing); m_lineSpacing->value() != pixels) {
         const QSignalBlocker quiet(m_lineSpacing);
         m_lineSpacing->setValue(pixels);
     }

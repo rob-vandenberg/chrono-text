@@ -33,9 +33,10 @@
 #include <QSpinBox>
 
 // --- Version ------------------------------------------------------------
-// test_theme_editor.cpp 1.3.177
+// test_theme_editor.cpp 1.3.179
 
 // --- Version history ----------------------------------------------------
+// v1.3.179: Normal text has tick boxes for its font and size
 // v1.3.177: The two default themes name Cascadia Mono
 // v1.2.174: Paths are shown as Windows writes them
 // v1.2.172: Also runs on Windows
@@ -584,10 +585,11 @@ void TestThemeEditor::theFontAndSizeHaveTickBoxesThatChangeNothingOnScreen()
     // The labels are those of Settings.
     QCOMPARE(page()->fontList()->parentWidget()->findChild<QLabel *>()->text(), QString("Font family:"));
     QCOMPARE(page()->sizeBox()->parentWidget()->findChild<QLabel *>()->text(), QString("Font size:"));
-    // Normal text has no tick boxes: its font and size are always its own.
+    // What normal text has in the theme file is ticked.
     window()->showLanguage({});
     choose("Normal text");
-    QVERIFY(page()->ownFontBox()->isHidden() && page()->ownSizeBox()->isHidden());
+    QVERIFY(!page()->ownFontBox()->isHidden() && !page()->ownSizeBox()->isHidden());
+    QVERIFY(page()->ownFontBox()->isChecked() && page()->ownSizeBox()->isChecked());
     QVERIFY(page()->fontList()->isEnabled() && page()->sizeBox()->isEnabled());
     // Unticked, a part shows grey what normal text has, the value it gets when ticked.
     window()->showLanguage("cpp");

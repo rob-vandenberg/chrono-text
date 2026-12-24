@@ -844,3 +844,8 @@ The entry in the desktop's menu says "Text Editor" in the twelve languages of th
 ## 1.3.178 (24 December 2026)
 
 "Edit text and source code", the comment of the entry in the desktop's menu, is in the twelve languages of the program too.
+
+## 1.3.179 (24 December 2026)
+
+Normal text has a tick box at Font family, Font size and Line spacing in the Theme Editor, as every other part has. Unticked, the text takes that value from Preferences, and so do the parts that follow normal text. No theme file is
+changed. "One value for all styles" gave the line numbers its own size and font when normal text had none in the theme; they follow normal text now.

@@ -45,9 +45,10 @@
 #include <array>
 
 // --- Version ------------------------------------------------------------
-// text_styler.cpp 1.3.177
+// text_styler.cpp 1.3.179
 
 // --- Version history ----------------------------------------------------
+// v1.3.179: The line numbers keep the font and size of normal text when those come from Preferences
 // v1.3.177: A theme that looks the same as the one before shows its own fields in Preferences
 // v1.2.160: Files with clear names and places
 // v1.2.155: The themes for the dark or for the light mode; a line without escape sequences is normal text
@@ -254,6 +255,12 @@ bool looksSame(const TextTheme &one, const TextTheme &other, const QString &lang
     });
 }
 
+// What the tabs show of a theme as it is written.
+TextTheme shownAs(const TextTheme &written, const AllStyles &allStyles, const TextFont &font)
+{
+    return text_font::applied(all_styles::applied(text_font::completed(written, font), allStyles), font);
+}
+
 } // namespace
 
 QString installedFont(const QString &name)
@@ -359,7 +366,7 @@ TextStyler::TextStyler(DocumentTabs *tabs, bool dark, ModeThemes themes, TextLoo
     , m_allStyles(allStyles)
     , m_textFont(std::move(textFont))
     , m_written(text_themes::load(themeInUse(), dark ? text_themes::darkDefault : text_themes::lightDefault))
-    , m_theme(text_font::applied(all_styles::applied(m_written, m_allStyles), m_textFont))
+    , m_theme(shownAs(m_written, m_allStyles, m_textFont))
     , m_look(std::move(look))
     , m_scaling(new TextScaling(tabs))
 {
@@ -483,7 +490,7 @@ void TextStyler::use(const TextTheme &theme)
     const TextTheme before = std::move(m_theme);
     const bool isWrittenOtherwise = theme != m_written;
     m_written = theme;
-    m_theme = text_font::applied(all_styles::applied(m_written, m_allStyles), m_textFont);
+    m_theme = shownAs(m_written, m_allStyles, m_textFont);
     if (m_theme == before) {
         // It looks the same, but what the theme sets itself can differ, such as a font the computer lacks: Preferences shows that.
         if (isWrittenOtherwise)

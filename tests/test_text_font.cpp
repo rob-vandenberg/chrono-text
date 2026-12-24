@@ -36,9 +36,10 @@
 
 
 // --- Version ------------------------------------------------------------
-// test_text_font.cpp 1.3.177
+// test_text_font.cpp 1.3.179
 
 // --- Version history ----------------------------------------------------
+// v1.3.179: Normal text can leave its font, size and line spacing to Preferences
 // v1.3.177: The two default themes name Cascadia Mono
 // v1.2.174: The tests of the font run on Windows too
 // v1.2.172: Also runs on Windows
@@ -84,6 +85,9 @@ private slots:
     void theFontListsHaveFixedWidths();
     void aSizeOutsideTheLimitsIsTheNearest();
     void settingsGreysWhatTheThemeSets();
+    void normalTextLeavesToPreferencesWhatIsUnticked();
+    void whatIsUntickedStaysSo();
+    void theLineNumbersFollowNormalText();
 
 private:
     ThemeChoicePage *settingsPage();
@@ -152,6 +156,7 @@ void TestTextFont::theLineSpacingIsAppliedSavedAndRead()
 {
     window()->showLanguage({});
     area()->send(SCI_SETZOOM, 0);  // the value is the number of pixels at the normal zoom
+    page()->ownLineSpacingBox()->click();
     const int text = static_cast<int>(area()->send(SCI_TEXTHEIGHT));
     // Every step changes the line: by one pixel at the normal zoom.
     for (int pixels = line_spacing::least; pixels <= line_spacing::most; pixels += line_spacing::step) {
@@ -183,6 +188,7 @@ void TestTextFont::theZoomScalesTheLineSpacing()
 {
     window()->showLanguage({});
     area()->send(SCI_SETZOOM, 0);
+    page()->ownLineSpacingBox()->click();
     page()->lineSpacingBox()->setValue(4);
     const auto added = [this] { return static_cast<int>(area()->send(SCI_GETEXTRAASCENT) + area()->send(SCI_GETEXTRADESCENT)); };
     QCOMPARE(added(), 4);
@@ -327,7 +333,7 @@ void TestTextFont::theThemeEditorGreysWhatSettingsDecides()
     applySettings();
     QVERIFY(page()->ownFontBox()->isEnabled());  // a part of a language without a font of its own: grey until ticked
     window()->showLanguage({});
-    QVERIFY(page()->fontList()->isEnabled());
+    QVERIFY(page()->fontList()->isEnabled() && page()->sizeBox()->isEnabled() && page()->ownLineSpacingBox()->isEnabled());
     // The labels of the Theme Editor are those of Settings.
     for (const auto &[field, mine] : {std::pair<QWidget *, QWidget *>(settings->familyList(), page()->fontList()), std::pair<QWidget *, QWidget *>(settings->sizeBox(), page()->sizeBox()),
                                       std::pair<QWidget *, QWidget *>(settings->lineSpacingBox(), page()->lineSpacingBox())})
@@ -561,6 +567,121 @@ void TestTextFont::settingsGreysWhatTheThemeSets()
     QVERIFY(isFree(true, true, true));
     QVERIFY(shows("Cascadia Mono", 10, 2));
     QCOMPARE(added(), 2);
+}
+
+void TestTextFont::normalTextLeavesToPreferencesWhatIsUnticked()
+{
+    constexpr int number = 4;  // SCE_C_NUMBER
+    TextFont font;
+    font.family = "Source Code Pro";
+    font.size = 14;
+    font.lineSpacing = 3;
+    m_window->textStyler()->setTextFont(font);
+    area()->send(SCI_SETZOOM, 0);
+    const auto added = [this] { return static_cast<int>(area()->send(SCI_GETEXTRAASCENT) + area()->send(SCI_GETEXTRADESCENT)); };
+    const auto shows = [this](const QString &family, int points, int pixels) {
+        return page()->fontList()->currentText() == family && page()->sizeBox()->value() == points && page()->lineSpacingBox()->value() == pixels;
+    };
+    // Another part with a size of its own, that must not follow.
+    choose("Numbers");
+    page()->ownSizeBox()->click();
+    // The theme has a font and a size, and no line spacing.
+    window()->showLanguage({});
+    choose("Normal text");
+    QVERIFY(page()->ownFontBox()->isChecked() && page()->ownSizeBox()->isChecked() && !page()->ownLineSpacingBox()->isChecked());
+    QVERIFY(page()->fontList()->isEnabled() && page()->sizeBox()->isEnabled() && !page()->lineSpacingBox()->isEnabled());
+    QVERIFY(shows("Cascadia Mono", 10, 3));
+    QCOMPARE(added(), 3);
+    // Ticked, it starts from what was shown grey.
+    page()->ownLineSpacingBox()->click();
+    QVERIFY(page()->lineSpacingBox()->isEnabled());
+    QVERIFY(shows("Cascadia Mono", 10, 3));
+    QCOMPARE(added(), 3);
+    page()->lineSpacingBox()->setValue(7);
+    QCOMPARE(added(), 7);
+    // Unticked, each has the value of Preferences, and so have the parts that follow normal text.
+    page()->ownLineSpacingBox()->click();
+    QCOMPARE(added(), 3);
+    page()->ownFontBox()->click();
+    QVERIFY(!page()->fontList()->isEnabled() && page()->sizeBox()->isEnabled());
+    QVERIFY(shows("Source Code Pro", 10, 3));
+    page()->ownSizeBox()->click();
+    QVERIFY(!page()->sizeBox()->isEnabled());
+    QVERIFY(shows("Source Code Pro", 14, 3));
+    for (const int style : {STYLE_DEFAULT, cppWord, STYLE_LINENUMBER}) {
+        QCOMPARE(this->font(style), QByteArray("Source Code Pro"));
+        QCOMPARE(size(style), 14);
+    }
+    QCOMPARE(size(number), 10);
+    // Another value in Preferences shows at once, in the grey field too.
+    font.size = 16;
+    m_window->textStyler()->setTextFont(font);
+    QCOMPARE(page()->sizeBox()->value(), 16);
+    QCOMPARE(size(cppWord), 16);
+    // Normal text is one part for every language: unticked in one it is unticked in all.
+    window()->showLanguage("cpp");
+    choose("Normal text");
+    QVERIFY(!page()->ownFontBox()->isHidden() && !page()->ownSizeBox()->isHidden());
+    QVERIFY(!page()->ownLineSpacingBox()->isVisibleTo(page()));
+    QVERIFY(!page()->ownFontBox()->isChecked() && !page()->ownSizeBox()->isChecked());
+    page()->ownSizeBox()->click();
+    QVERIFY(page()->sizeBox()->isEnabled());
+    QCOMPARE(page()->sizeBox()->value(), 16);
+    window()->showLanguage("python");
+    choose("Normal text");
+    QVERIFY(page()->ownSizeBox()->isChecked() && !page()->ownFontBox()->isChecked());
+    page()->ownSizeBox()->click();
+    window()->showLanguage({});
+    choose("Normal text");
+    QVERIFY(!page()->ownSizeBox()->isChecked());
+    // Also when Preferences has the same value as the theme had: nothing changes in the text, but the field is grey.
+    page()->ownSizeBox()->click();
+    QCOMPARE(page()->sizeBox()->value(), font.size);
+    page()->ownSizeBox()->click();
+    QVERIFY(!page()->ownSizeBox()->isChecked() && !page()->sizeBox()->isEnabled());
+}
+
+void TestTextFont::whatIsUntickedStaysSo()
+{
+    window()->showLanguage({});
+    page()->ownFontBox()->click();
+    page()->ownSizeBox()->click();
+    window()->applyButton()->click();
+    // The copy of a shipped theme says that they are off.
+    const PartValues saved = theme_json::read(read(folder() + "themes/chrono-light.json"))->general.at("Default Style");
+    QVERIFY(!saved.font && !saved.size && !saved.lineSpacing);
+    QCOMPARE(saved.takenAway, static_cast<int>(PartValues::Font) | PartValues::Size);
+    reopen();
+    window()->showLanguage({});
+    QVERIFY(!page()->ownFontBox()->isChecked() && !page()->ownSizeBox()->isChecked());
+    QVERIFY(!page()->fontList()->isEnabled() && !page()->sizeBox()->isEnabled());
+    // Preferences decides now.
+    ThemeChoicePage *settings = settingsPage();
+    QVERIFY(settings->familyList()->isEnabled() && settings->sizeBox()->isEnabled());
+    settings->sizeBox()->setValue(15);
+    QCOMPARE(size(cppWord), 15);
+    QCOMPARE(page()->sizeBox()->value(), 15);
+    // An update of the shipped theme brings another font and size: they stay off.
+    LayeredTheme updated = *theme_json::read(read(":/data/editor-themes/chrono-light.json"));
+    updated.general["Default Style"].font = "Roboto Mono";
+    updated.general["Default Style"].size = 12;
+    updated.general["Default Style"].text = QColor(Qt::blue);
+    const PartValues normal = layered_theme::withChanges(updated, *theme_json::read(read(folder() + "themes/chrono-light.json"))).general.at("Default Style");
+    QVERIFY(!normal.font && !normal.size);
+    QCOMPARE(normal.text, std::optional(QColor(Qt::blue)));
+}
+
+void TestTextFont::theLineNumbersFollowNormalText()
+{
+    // "One value for all styles" never replaces the font and size of the line numbers, also not when normal text has those of Preferences.
+    window()->showLanguage({});
+    page()->ownFontBox()->click();
+    page()->ownSizeBox()->click();
+    choose("One value for all styles");
+    page()->sizeBox()->setValue(22);
+    page()->allStylesBoxes()[3]->setChecked(true);
+    QCOMPARE(size(cppWord), 22);
+    QCOMPARE(size(STYLE_LINENUMBER), 10);
 }
 
 QTEST_MAIN(TestTextFont)

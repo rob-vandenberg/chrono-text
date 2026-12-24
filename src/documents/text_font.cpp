@@ -26,9 +26,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// text_font.cpp 1.0.148
+// text_font.cpp 1.3.179
 
 // --- Version history ----------------------------------------------------
+// v1.3.179: completed: what normal text lacks is that of Preferences, before the values for all styles
 // v1.0.148: Line spacing (editor/line-spacing) in place of line height; ofTheme says what the theme in use sets itself
 // v1.0.147: A kept size is limited to 4 to 72 points, those of the Font size field
 // v0.2.116: Cascadia Mono at first; a font of the theme that is missing becomes that of Settings; whether the lists show only monospaced fonts
@@ -84,6 +85,21 @@ void keepOnlyMonospaced(QSettings &settings, bool isOn)
     settings.setValue(onlyMonospacedKey, isOn);
 }
 
+TextTheme completed(TextTheme theme, const TextFont &font)
+{
+    for (ThemeStyle &style : theme.globals) {
+        if (style.name != defaultName)
+            continue;
+        if (style.fontName.isEmpty())
+            style.fontName = font.family;
+        if (style.fontSize.value_or(0) <= 0)
+            style.fontSize = font.size;
+        if (!style.lineSpacing)
+            style.lineSpacing = font.lineSpacing;
+    }
+    return theme;
+}
+
 TextTheme applied(TextTheme theme, const TextFont &font)
 {
     if (font.themesDecide) {
@@ -92,17 +108,8 @@ TextTheme applied(TextTheme theme, const TextFont &font)
             if (!style.fontName.isEmpty())
                 style.fontName = availableFont(style.fontName, font.family);
         };
-        for (ThemeStyle &style : theme.globals) {
+        for (ThemeStyle &style : theme.globals)
             present(style);
-            if (style.name != defaultName)
-                continue;
-            if (style.fontName.isEmpty())
-                style.fontName = font.family;
-            if (style.fontSize.value_or(0) <= 0)
-                style.fontSize = font.size;
-            if (!style.lineSpacing)
-                style.lineSpacing = font.lineSpacing;
-        }
         for (LexerTheme &lexer : theme.lexers) {
             for (ThemeStyle &style : lexer.styles)
                 present(style);
