@@ -27,6 +27,7 @@
 #include "chrono_library.h"
 #include "chrono/look/toolbar_icon.h"
 #include "workspace/folder_tree.h"
+#include "view/kept_window_places.h"
 
 #include <ScintillaEditBase.h>
 
@@ -40,9 +41,10 @@
 #include <QVBoxLayout>
 
 // --- Version ------------------------------------------------------------
-// workspace_panel.cpp 1.2.174
+// workspace_panel.cpp 1.3.180
 
 // --- Version history ----------------------------------------------------
+// v1.3.180: This kind of window opens at the size and place where it was left
 // v1.2.174: Paths are shown as Windows writes them
 // v1.2.156: Our own modal in place of Qt's
 // v1.0.133: Uses the Chrono C++ library
@@ -64,6 +66,7 @@ QString askFolder(QWidget *parent, const QString &start)
     dialog.setOption(QFileDialog::DontUseNativeDialog);
     dialog.setFileMode(QFileDialog::Directory);
     dialog.setOption(QFileDialog::ShowDirsOnly);
+    kept_window_places::keep(&dialog, QStringLiteral("workspace-folder"));
     return CWindowBlocker::ask(&dialog) == QDialog::Accepted ? dialog.selectedFiles().value(0) : QString();
 }
 

@@ -23,6 +23,7 @@
 #include "chrono/dialog/c_dialog_box.h"
 #include "files_on_disk/shown_path.h"
 #include "import_export/part_tick.h"
+#include "view/kept_window_places.h"
 #include "chrono/look/scaled_sizes.h"
 #include "chrono_library.h"
 #include "chrono/sections_window/c_settings_file.h"
@@ -42,9 +43,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// export_window.cpp 1.2.174
+// export_window.cpp 1.3.180
 
 // --- Version history ----------------------------------------------------
+// v1.3.180: This kind of window opens at the size and place where it was left
 // v1.2.174: Paths are shown as Windows writes them
 // v1.2.162: Its buttons have the icons of the library
 // v1.2.156: On the shared CDialogWindow
@@ -70,6 +72,7 @@ ExportWindow::ExportWindow(const Texts &texts, std::vector<ExportPart> parts, co
         dialog.setOption(QFileDialog::DontUseNativeDialog);
         dialog.setOption(QFileDialog::ShowDirsOnly);
         dialog.setFileMode(QFileDialog::Directory);
+        kept_window_places::keep(&dialog, QStringLiteral("export-folder"));
         return CWindowBlocker::ask(&dialog) == QDialog::Accepted ? dialog.selectedFiles().value(0) : QString();
     })
     , m_folder(new QLineEdit(QDir::toNativeSeparators(folder)))

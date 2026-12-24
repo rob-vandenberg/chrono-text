@@ -1,10 +1,11 @@
 cmake_minimum_required(VERSION 3.16)
-project(chrono-text VERSION 1.3.179 LANGUAGES CXX)
+project(chrono-text VERSION 1.3.180 LANGUAGES CXX)
 
 # --- Version ------------------------------------------------------------
-# CMakeLists.txt 1.3.179
+# CMakeLists.txt 1.3.180
 
 # --- Version history ----------------------------------------------------
+# v1.3.180: Every window for files, folders, colors and printing opens where it was left
 # v1.3.179: Only the version
 # v1.3.178: Only the version
 # v1.3.177: Only the version
@@ -225,8 +226,8 @@ if(POLICY CMP0135)
     cmake_policy(SET CMP0135 NEW)  # the files of the archive get the time of the download
 endif()
 FetchContent_Declare(chrono_cpp_library
-    URL https://github.com/rob-vandenberg/chrono-cpp-library/archive/refs/tags/7.1.98.tar.gz
-    URL_HASH SHA256=c58ddba05111c3de1fd385958223676945bdbd67aa13d50f370280d09496c1c0)
+    URL https://github.com/rob-vandenberg/chrono-cpp-library/archive/refs/tags/7.1.99.tar.gz
+    URL_HASH SHA256=7f2adb427636993613583e1cc45a84be7b1a6d9027b1148277078ddc03672e06)
 if(NOT DEFINED FETCHCONTENT_SOURCE_DIR_CHRONO_CPP_LIBRARY AND EXISTS "${CMAKE_SOURCE_DIR}/../chrono-cpp-library/CMakeLists.txt")
     set(FETCHCONTENT_SOURCE_DIR_CHRONO_CPP_LIBRARY "${CMAKE_SOURCE_DIR}/../chrono-cpp-library")
 endif()
@@ -566,6 +567,7 @@ add_library(chrono_text_core STATIC
     src/view/fold_margin.cpp
     src/view/folding.cpp
     src/view/hidden_lines.cpp
+    src/view/kept_window_places.cpp
     src/view/shown_symbols.cpp
     src/view/summary_window.cpp
     src/view/text_summary.cpp
@@ -1191,6 +1193,12 @@ target_link_libraries(test_dialog_boxes PRIVATE chrono_text_core Qt6::Test)
 add_test(NAME test_dialog_boxes COMMAND test_dialog_boxes)
 set_tests_properties(test_dialog_boxes PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_QPA_PLATFORM=offscreen:size=1920x1080")
 
+add_executable(test_kept_window_places tests/test_kept_window_places.cpp tests/theme_editor_fixture.cpp)
+target_compile_options(test_kept_window_places PRIVATE ${CHRONO_TEXT_WARNINGS})
+target_link_libraries(test_kept_window_places PRIVATE chrono_text_core Qt6::Test)
+add_test(NAME test_kept_window_places COMMAND test_kept_window_places)
+set_tests_properties(test_kept_window_places PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_QPA_PLATFORM=offscreen:configfile=${CMAKE_SOURCE_DIR}/tests/data/screen_1920x1080.json")
+
 add_executable(test_translations tests/test_translations.cpp tests/theme_editor_fixture.cpp)
 target_compile_definitions(test_translations PRIVATE CHRONO_TEXT_SOURCE_DIR="${PROJECT_SOURCE_DIR}")
 target_compile_options(test_translations PRIVATE ${CHRONO_TEXT_WARNINGS})
@@ -1218,6 +1226,8 @@ if(UNIX AND NOT APPLE)
     foreach(kind x11 wayland)
         add_test(NAME test_title_bars_${kind} COMMAND ${library_tests}/under_kwin.sh ${kind} $<TARGET_FILE:test_title_bars>)
         set_tests_properties(test_title_bars_${kind} PROPERTIES TIMEOUT 60 SKIP_RETURN_CODE 77)
+        add_test(NAME test_kept_window_places_${kind} COMMAND ${library_tests}/under_kwin.sh ${kind} $<TARGET_FILE:test_kept_window_places>)
+        set_tests_properties(test_kept_window_places_${kind} PROPERTIES TIMEOUT 60 SKIP_RETURN_CODE 77)
     endforeach()
 endif()
 

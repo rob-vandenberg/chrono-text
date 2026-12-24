@@ -849,3 +849,11 @@ The entry in the desktop's menu says "Text Editor" in the twelve languages of th
 
 Normal text has a tick box at Font family, Font size and Line spacing in the Theme Editor, as every other part has. Unticked, the text takes that value from Preferences, and so do the parts that follow normal text. No theme file is
 changed. "One value for all styles" gave the line numbers its own size and font when normal text had none in the theme; they follow normal text now.
+
+## 1.3.180 (24 December 2026)
+
+Every window for files, folders, colors and printing opens at the size and place where it was left, each kind its own, also after a restart (REQUIREMENTS.md, Theme, fonts and UI scaling, 6.8). `kept_window_places` keeps
+them in the settings with `chrono::keepPlaceOfDialog()` of the library, 7.1.99. The first time they open in the middle of the main window, a place partly beside the screens becomes the nearest one on them, and one on a screen that is gone the middle of the main window. The window for
+the file that is printed to is made by Qt itself, so it is caught when it shows; where the desktop has a file window of its own, as KDE has, that one shows and its place is the desktop's. Tested without a window manager, and with a real KWin on X11 and Wayland. The Print window keeps with its size whether its Options are open: Qt always starts with them closed, in a window
+as large as with them open. Import and Export of Keyboard Shortcuts had the place of those in Preferences, and have their own now. A test that resizes a window from inside can be answered by KWin
+with the old size, so under KWin the test writes the kept values itself.

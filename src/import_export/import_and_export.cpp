@@ -29,6 +29,7 @@
 #include "import_export/imported_file.h"
 #include "import_export/import_window.h"
 #include "keyboard_commands.h"
+#include "view/kept_window_places.h"
 #include "chrono/sections_window/c_settings_file.h"
 #include "chrono/sections_window/c_settings_window.h"
 
@@ -41,9 +42,10 @@
 #include <optional>
 
 // --- Version ------------------------------------------------------------
-// import_and_export.cpp 1.2.174
+// import_and_export.cpp 1.3.180
 
 // --- Version history ----------------------------------------------------
+// v1.3.180: This kind of window opens at the size and place where it was left
 // v1.2.174: Paths are shown as Windows writes them
 // v1.2.162: Comment: the window is called Preferences
 // v1.2.160: Files with clear names and places
@@ -85,6 +87,7 @@ ImportAndExport::ImportAndExport(QSettings &settings, KeyboardCommands &commands
         dialog.setOption(QFileDialog::DontUseNativeDialog);
         dialog.setFileMode(QFileDialog::ExistingFiles);
         addImportChoices(dialog, choices);
+        kept_window_places::keep(&dialog, QStringLiteral("import"));
         return CWindowBlocker::ask(&dialog) == QDialog::Accepted ? dialog.selectedFiles() : QStringList();
     })
 {

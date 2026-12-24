@@ -19,14 +19,16 @@
 #include "chrono/dialog/c_window_blocker.h"
 
 #include "documents/file_commands.h"
+#include "view/kept_window_places.h"
 
 #include <QCoreApplication>
 #include <QFileDialog>
 
 // --- Version ------------------------------------------------------------
-// files_page.cpp 1.2.156
+// files_page.cpp 1.3.180
 
 // --- Version history ----------------------------------------------------
+// v1.3.180: This kind of window opens at the size and place where it was left
 // v1.2.156: Our own modal in place of Qt's
 // v0.2.92: Choosing a folder
 // v0.1.66: Import and Export
@@ -96,6 +98,7 @@ QString FilesPage::chooseFolder(const char *title, const QString &start)
     dialog.setOption(QFileDialog::DontUseNativeDialog);
     dialog.setFileMode(QFileDialog::Directory);
     dialog.setOption(QFileDialog::ShowDirsOnly);
+    kept_window_places::keep(&dialog, QStringLiteral("preferences-folder"));
     return CWindowBlocker::ask(&dialog) == QDialog::Accepted ? dialog.selectedFiles().value(0) : QString();
 }
 

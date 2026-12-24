@@ -22,6 +22,7 @@
 #include "files_on_disk/shown_path.h"
 #include "language_switch.h"
 #include "search/history_field.h"
+#include "view/kept_window_places.h"
 #include "chrono/look/program_scale.h"
 #include "chrono/look/scaled_sizes.h"
 #include "chrono/look/toolbar_icon.h"
@@ -44,9 +45,10 @@
 #include <QToolTip>
 
 // --- Version ------------------------------------------------------------
-// find_window.cpp 1.2.174
+// find_window.cpp 1.3.180
 
 // --- Version history ----------------------------------------------------
+// v1.3.180: This kind of window opens at the size and place where it was left
 // v1.2.174: Paths are shown as Windows writes them
 // v1.2.156: On the shared CDialogWindow
 // v1.0.133: Uses the Chrono C++ library
@@ -258,6 +260,7 @@ void FindWindow::chooseFolder()
     dialog.setOption(QFileDialog::DontUseNativeDialog);
     dialog.setFileMode(QFileDialog::Directory);
     dialog.setOption(QFileDialog::ShowDirsOnly);
+    kept_window_places::keep(&dialog, QStringLiteral("find-folder"));
     if (CWindowBlocker::ask(&dialog) == QDialog::Accepted && !dialog.selectedFiles().isEmpty())
         setFolder(dialog.selectedFiles().constFirst());
 }

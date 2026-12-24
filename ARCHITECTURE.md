@@ -416,3 +416,5 @@ C++20, Qt 6 Widgets, built with CMake.
 223. The Windows program and its setup. `cmake/windows_program.cmake` makes the icon from `art/chrono-text.svg` at every build with a small tool (`cmake/windows_icon.cpp`), puts it in the program with its version
     (`packaging/chrono-text.rc.in`), and writes the extensions of `data/langs.xml` and `data/more_langs.xml` in a list. `packaging/chrono-text.iss` (Inno Setup) makes the setup from the program with Qt beside it, registers those
     extensions, and lets Windows close a running Chrono Text, which keeps its texts through `commitDataRequest()`.
+224. `src/view/kept_window_places.*`: the windows that are made anew each time they open, those for files, folders, colors and printing, call `keep(window, kind)` right before they show. It keeps size and place in the
+    settings of the program under `window-places/<kind>` through `chrono::keepPlaceOfDialog()` of the library. The main window names the settings once; without settings, as in most tests, nothing is kept.

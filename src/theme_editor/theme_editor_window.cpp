@@ -35,6 +35,7 @@
 #include "files_on_disk/shown_path.h"
 #include "theme_editor/theme_name_dialog.h"
 #include "theme_editor/theme_page.h"
+#include "view/kept_window_places.h"
 
 #include <QCloseEvent>
 #include <QComboBox>
@@ -53,9 +54,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// theme_editor_window.cpp 1.2.174
+// theme_editor_window.cpp 1.3.180
 
 // --- Version history ----------------------------------------------------
+// v1.3.180: This kind of window opens at the size and place where it was left
 // v1.2.174: On Windows it opens at 854 x 800
 // v1.2.173: It opens at 854 x 790
 // v1.2.161: It opens at 840 x 790
@@ -102,6 +104,7 @@ ThemeFileDialogs standardDialogs()
         QFileDialog dialog(parent, ThemeEditorWindow::tr("Import Themes"), folder, themeFiles());
         dialog.setOption(QFileDialog::DontUseNativeDialog);
         dialog.setFileMode(QFileDialog::ExistingFiles);
+        kept_window_places::keep(&dialog, QStringLiteral("import-themes"));
         return CWindowBlocker::ask(&dialog) == QDialog::Accepted ? dialog.selectedFiles() : QStringList();
     };
     dialogs.chooseExport = [](QWidget *parent, const QString &proposed) {
@@ -120,6 +123,7 @@ ThemeFileDialogs standardDialogs()
                 dialog.selectFile(file.chopped(other.size()) + QLatin1Char('.') + suffixOf(filter));
         });
         dialog.selectFile(proposed);
+        kept_window_places::keep(&dialog, QStringLiteral("export-theme"));
         if (CWindowBlocker::ask(&dialog) != QDialog::Accepted)
             return ThemeExport();
         ThemeExport chosen(dialog.selectedFiles().value(0));

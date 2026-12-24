@@ -1,6 +1,6 @@
 # Status of Chrono Text
 
-Version 1.3.179: the window holds documents in tabs, each with a text area that has the reference program's default
+Version 1.3.180: the window holds documents in tabs, each with a text area that has the reference program's default
 keys. New, Open, the saves and the closes of the File menu work, with their questions; the title shows the file's
 full path. The File menu shows a file in the file manager, in a terminal or in its default program, renames it and moves it to the trash. It prints, also to PDF, with line numbers, a header and a footer. It can keep the old version of a file at every save, opens files of more than 2 GB, and opens what is dropped on the window. It saves and loads sessions, and Restore Previous Session brings back the tabs of last time. It keeps the recent files list, files changed or deleted by another program are noticed, and
 files given at start (or to a second start) open in tabs. Exit keeps every tab, unsaved changes included, for the
@@ -24,7 +24,7 @@ Settings › Keyboard Shortcuts... › Custom.
 Macros record what is typed, done and searched in the text, play it back as one step for Undo, many times or until the end of the file, and are saved with a name and a key; a new macro gets the first free key of Ctrl+M, 1 to Ctrl+M, 9. Edit Macros changes their names, keys and steps, and those of the last recording.
 Every text changes at once with the language: US and British English, Danish, Dutch, Finnish, French, German, Italian, Japanese, Norwegian, Portuguese, Spanish and Swedish. The entry in the desktop's menu is in those languages too.
 The window and menus have the colours of the shared library's built-in themes (Light, Dark, Follow the system), Noto Sans 10pt and the UI scaling.
-The window remembers its size and place, and only one Chrono Text runs per person.
+The window remembers its size and place, as does every window for files, folders, colors and printing, and only one Chrono Text runs per person.
 The menu Help holds About (F1), which opens the shared About box. The program looks for a new version by itself, as often as Preferences › General says, and downloads and installs it when you want.
 Dialog boxes block the program's own windows behind them; Preferences, Find and the other normal windows block nothing.
 Alt goes from the text to the menu bar and back, and shows the underlined letters of the menus only then.

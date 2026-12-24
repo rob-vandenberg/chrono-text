@@ -24,10 +24,13 @@
 #include "documents/file_commands.h"
 #include "documents/questions.h"
 #include "files_on_disk/shown_path.h"
+#include "view/kept_window_places.h"
 
 #include <ScintillaEditBase.h>
 #include <Scintilla.h>
 
+#include <QAbstractButton>
+#include <QDialogButtonBox>
 #include <QCoreApplication>
 #include <QDir>
 #include <QFile>
@@ -48,9 +51,10 @@
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// print_commands.cpp 1.2.174
+// print_commands.cpp 1.3.180
 
 // --- Version history ----------------------------------------------------
+// v1.3.180: This kind of window opens at the size and place where it was left
 // v1.2.174: Print to file on Windows; paths as Windows writes them
 // v1.2.172: Makes and replaces the file with Qt and the standard library
 // v1.2.162: A message says Preferences; an icon on Cancel of the progress
@@ -79,6 +83,15 @@ bool askPrinter(QWidget *parent, QPrinter &printer, bool hasSelection)
     CWindowBlocker::begin(&dialog);
     return dialog.exec() == QDialog::Accepted;
 #else
+    // Beside Print and Cancel it has one button, "Options >>".
+    if (const auto *buttons = dialog.findChild<QDialogButtonBox *>(); buttons != nullptr) {
+        for (QAbstractButton *each : buttons->buttons()) {
+            if (buttons->buttonRole(each) != QDialogButtonBox::AcceptRole && buttons->buttonRole(each) != QDialogButtonBox::RejectRole)
+                kept_window_places::keepOpened(each, QStringLiteral("print"));
+        }
+    }
+    kept_window_places::keep(&dialog, QStringLiteral("print"));
+    kept_window_places::keepFileWindowOf(&dialog, QStringLiteral("print-to-file"));
     return CWindowBlocker::ask(&dialog) == QDialog::Accepted;
 #endif
 }

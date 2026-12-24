@@ -16,6 +16,7 @@
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 #include "settings_pages/color_choice.h"
+#include "view/kept_window_places.h"
 #include "chrono/dialog/c_window_blocker.h"
 
 #include "chrono/look/scaled_sizes.h"
@@ -28,9 +29,10 @@
 #include <QSignalBlocker>
 
 // --- Version ------------------------------------------------------------
-// color_choice.cpp 1.2.164
+// color_choice.cpp 1.3.180
 
 // --- Version history ----------------------------------------------------
+// v1.3.180: This kind of window opens at the size and place where it was left
 // v1.2.164: No color of the text stands in the code: it comes from the root editor themes
 // v1.2.162: A note to the right of the button
 // v1.2.156: Our own modal in place of Qt's
@@ -117,6 +119,7 @@ void ColorChoice::choose()
     QColorDialog dialog(m_color.value_or(m_start), window());
     dialog.setOption(QColorDialog::DontUseNativeDialog);
     dialog.setWindowTitle(m_name);
+    kept_window_places::keep(&dialog, QStringLiteral("color"));
     if (CWindowBlocker::ask(&dialog) != QDialog::Accepted || dialog.currentColor().rgb() == m_color.value_or(QColor()).rgb())
         return;
     m_color = QColor(dialog.currentColor().rgb());

@@ -94,7 +94,7 @@ The detailed features are worked out with the owner in brainstorms, and added he
 5. Keys of the UI scaling (the owner, 14 December 2026): Ctrl+Alt++ (also Ctrl+Alt+=) one step of 5% larger, up to
    200%; Ctrl+Alt+- one step smaller, down to 50%; Ctrl+Alt+0 back to 100%. The whole program shows the new scale at
    once, and it is stored at once, so the program opens at it next time.
-6. Beside the main window there are three kinds of windows, all in the program's colours, icons and scale. None has a minimize button.
+6. Beside the main window there are four kinds of windows, those of points 1 to 3 and those of point 8, all in the program's colours, icons and scale. None has a minimize button.
    1. A dialog box (the shared CDialogBox): the messages, the questions and Summary. It blocks what is behind it, can't be resized, and is as
       large as its contents, but at least 420 wide at 100%. Its title is always shown in full; only a too narrow screen may cut it (the owner,
       23 December 2026). The progress of Find in Files looks the same, and blocks nothing.
@@ -117,6 +117,12 @@ The detailed features are worked out with the owner in brainstorms, and added he
    7. The desktop makes the title bar, and KDE gives buttons that a window doesn't ask for: on Wayland a minimize button to every window, and everywhere a
       maximize button to every window that can be resized. So Find, whose height stays the same however it is resized, gets one too in KDE, and is as large as the screen while it is maximized. On X11 none of these windows has a minimize button in KDE either, nor has a window for files, colours or printing; they are not in
       Alt+Tab there (the owner, 23 December 2026). Only one that opens while the main window is minimized or in the system tray still gets the button there.
+   8. A window for a file, a folder, a color or printing opens at the size and place where the user left it, also after a restart, and however it was closed: OK, Cancel, Esc or the close button
+      (the owner, 24 December 2026). It blocks what is behind it. Each kind has a size and place of its own: Open, Save As, Save a Copy, Load Session, Save Session, Import Themes, Export Theme,
+      Import, the folder of Export, Import and Export in Preferences, those in Keyboard Shortcuts, the folder in Preferences, in Find in Files and of Folder as Workspace, the color window, the Print window, and the window for
+      the file it prints to. The first time it opens in the middle of the main window, also from another window. When it would stand partly beside the screens, it opens at the nearest place
+      where it is whole; one from a screen that is gone opens in the middle of the main window again. The Print window opens with its Options open when they were left open. The color window has one size, that of its contents. On Wayland the desktop places every window, so only the size comes back there. The Print window of Windows, and a window for
+      files that the desktop puts in the place of this program's, are the system's: it decides where they open.
 
 ### Menus
 

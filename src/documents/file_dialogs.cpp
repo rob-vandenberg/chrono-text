@@ -20,14 +20,16 @@
 #include "chrono/dialog/c_window_blocker.h"
 
 #include "documents/save_dialog.h"
+#include "view/kept_window_places.h"
 
 #include <QCoreApplication>
 #include <QFileDialog>
 
 // --- Version ------------------------------------------------------------
-// file_dialogs.cpp 1.2.156
+// file_dialogs.cpp 1.3.180
 
 // --- Version history ----------------------------------------------------
+// v1.3.180: This kind of window opens at the size and place where it was left
 // v1.2.156: Our own modal in place of Qt's
 // v0.1.57: File types per language; Append extension and its setting are one
 // v0.0.11: Initial release
@@ -42,6 +44,7 @@ QStringList chooseFilesToOpen(QWidget *parent, const QString &folder, const std:
     dialog.setOption(QFileDialog::DontUseNativeDialog);
     dialog.setFileMode(QFileDialog::ExistingFiles);
     setFileTypes(dialog, types);
+    kept_window_places::keep(&dialog, QStringLiteral("open"));
     if (CWindowBlocker::ask(&dialog) != QDialog::Accepted)
         return {};
     return dialog.selectedFiles();
@@ -50,6 +53,7 @@ QStringList chooseFilesToOpen(QWidget *parent, const QString &folder, const std:
 SaveChoice chooseSavePath(QWidget *parent, const QString &title, const QString &suggestedPath, bool isCopy, const SaveTypes &types)
 {
     SaveDialog dialog(parent, title, suggestedPath, isCopy, types);
+    kept_window_places::keep(&dialog, isCopy ? QStringLiteral("save-copy") : QStringLiteral("save-as"));
     CWindowBlocker::ask(&dialog);
     return dialog.choice();
 }

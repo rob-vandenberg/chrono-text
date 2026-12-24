@@ -86,6 +86,7 @@
 #include "search/go_to_window.h"
 #include "search/incremental_search.h"
 #include "search_results/results_panel.h"
+#include "view/kept_window_places.h"
 
 #include <ScintillaEditBase.h>
 #include <Scintilla.h>
@@ -107,9 +108,10 @@
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// main_window.cpp 1.3.175
+// main_window.cpp 1.3.180
 
 // --- Version history ----------------------------------------------------
+// v1.3.180: The windows for files, folders, colors and printing keep their size and place in its settings
 // v1.3.175: A later window asks about its unsaved texts at a log out
 // v1.2.174: Paths are shown as Windows writes them
 // v1.2.162: Comment: the window is called Preferences
@@ -211,6 +213,7 @@ MainWindow::MainWindow(QSettings *settings, const QString &backupFolder, QWidget
                                             chrono_text::standardFileDialogs()))
     , m_recent(new chrono_text::RecentFiles(settings, this))
 {
+    chrono_text::kept_window_places::keepIn(settings);
     setWindowIcon(QIcon(QStringLiteral(":/chrono-text.svg")));
     auto *center = new QWidget;
     auto *column = new QVBoxLayout(center);  // the bar of Incremental Search comes above or below the tabs

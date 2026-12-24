@@ -20,6 +20,7 @@
 #include "chrono/dialog/c_window_blocker.h"
 
 #include "documents/file_window_choices.h"
+#include "view/kept_window_places.h"
 
 #include <QCheckBox>
 #include <QCoreApplication>
@@ -27,9 +28,10 @@
 #include <QFileDialog>
 
 // --- Version ------------------------------------------------------------
-// session_dialogs.cpp 1.2.156
+// session_dialogs.cpp 1.3.180
 
 // --- Version history ----------------------------------------------------
+// v1.3.180: This kind of window opens at the size and place where it was left
 // v1.2.156: Our own modal in place of Qt's
 // v0.2.108: The tick box above the name
 // v0.2.90: Initial release
@@ -59,6 +61,7 @@ QString chooseToLoad(QWidget *parent, const QString &folder, const QString &exte
     QFileDialog dialog(parent, translated(QT_TRANSLATE_NOOP("Sessions", "Load Session")));
     setUp(dialog, folder, extension);
     dialog.setFileMode(QFileDialog::ExistingFile);
+    kept_window_places::keep(&dialog, QStringLiteral("load-session"));
     return CWindowBlocker::ask(&dialog) == QDialog::Accepted ? dialog.selectedFiles().value(0) : QString();
 }
 
@@ -71,6 +74,7 @@ SessionSaveChoice chooseToSave(QWidget *parent, const QString &folder, const QSt
     auto *folders = new QCheckBox(translated(QT_TRANSLATE_NOOP("Sessions", "Save Folder as Workspace too")), &dialog);
     folders->setEnabled(hasFolders);
     addChoice(dialog, folders);
+    kept_window_places::keep(&dialog, QStringLiteral("save-session"));
     if (CWindowBlocker::ask(&dialog) != QDialog::Accepted)
         return {};
     return {.path = dialog.selectedFiles().value(0), .withFolders = folders->isChecked()};
