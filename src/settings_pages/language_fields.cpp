@@ -39,9 +39,10 @@
 #include <map>
 
 // --- Version ------------------------------------------------------------
-// language_fields.cpp 1.2.160
+// language_fields.cpp 1.3.176
 
 // --- Version history ----------------------------------------------------
+// v1.3.176: The kinds of keywords can be read whole
 // v1.2.160: Files with clear names and places
 // v1.0.133: Uses the Chrono C++ library
 // v0.2.98: Its labels wrap where the page is narrow
@@ -164,7 +165,7 @@ LanguageFields::LanguageFields(QWidget *parent)
         label->setWordWrap(true);
     m_itsExtensions->setReadOnly(true);
     m_itsKeywords->setReadOnly(true);
-    m_kind->setSizePolicy(QSizePolicy::Ignored, QSizePolicy::Fixed);  // never wider than the other fields
+    m_kind->setSizePolicy(QSizePolicy::MinimumExpanding, QSizePolicy::Fixed);  // every kind can be read; the other fields are as wide
     for (QPlainTextEdit *field : {m_itsKeywords, m_ownKeywords}) {
         field->setTabChangesFocus(true);
         field->setSizePolicy(QSizePolicy::Ignored, QSizePolicy::Ignored);  // as high as there is room, never making the page higher

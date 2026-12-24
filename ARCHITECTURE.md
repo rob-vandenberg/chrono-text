@@ -22,7 +22,9 @@ C++20, Qt 6 Widgets, built with CMake.
 9. Languages: `src/language_switch.*` puts a language in use and sets every registered text again on a language
    change (`showTranslated`). `cmake/translations.cmake` gives the target `update_translations`, which gathers the
    texts into `translations/chrono-text.pot`, and builds every `translations/chrono-text_<code>.po` into the program
-   under `:/i18n`. Only US English is carried now.
+   under `:/i18n`, with the library's own texts and those of Qt; `translations/qt/` holds the words of Qt that differ from the program's
+   (`words_<code>.ts`) and the catalogs that Qt does not have. `tests/test_translations.cpp` checks that no text is missing. A text that a
+   function of the program translates must be marked with `QT_TRANSLATE_NOOP`, or it never reaches those files.
 10. Theme and scaling come from the Chrono C++ library, `src/chrono/look/` there (`src/chrono_library.h` makes its names part of
     `chrono_text`): the colour table and its built-in UI themes, `theme_painter.*` (the parts Fusion would shade itself), the UI scaling and
     the icons of the shared windows. `useLibraryLook()` in `src/application_setup.cpp` puts it in use, Noto Sans included. `src/settings/appearance.*`

@@ -35,9 +35,10 @@
 #include <QVBoxLayout>
 
 // --- Version ------------------------------------------------------------
-// languages_page.cpp 1.2.171
+// languages_page.cpp 1.3.176
 
 // --- Version history ----------------------------------------------------
+// v1.3.176: The list is as wide as the names in it
 // v1.2.171: The section is called Programming Languages
 // v1.0.133: Uses the Chrono C++ library
 // v0.2.116: Your own extensions count at once
@@ -68,8 +69,7 @@ LanguagesPage::LanguagesPage(MainWindow &window, QSettings &settings)
     m_all = button(buttons, QT_TRANSLATE_NOOP("Settings", "All"));
     m_none = button(buttons, QT_TRANSLATE_NOOP("Settings", "None"));
     buttons->addStretch(1);
-    setScaledMinimumWidth(m_list, leastListWidth);
-    setScaledMaximumWidth(m_list, listWidth);
+    fitToLanguageNames(m_list, leastListWidth, listWidth);
     whenScaled(this, [this, buttons] {
         m_list->setMinimumHeight(scaledSize(leastListHeight));
         buttons->setSpacing(scaledSize(betweenButtons));

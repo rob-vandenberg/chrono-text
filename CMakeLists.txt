@@ -1,10 +1,11 @@
 cmake_minimum_required(VERSION 3.16)
-project(chrono-text VERSION 1.3.175 LANGUAGES CXX)
+project(chrono-text VERSION 1.3.176 LANGUAGES CXX)
 
 # --- Version ------------------------------------------------------------
-# CMakeLists.txt 1.3.175
+# CMakeLists.txt 1.3.176
 
 # --- Version history ----------------------------------------------------
+# v1.3.176: Twelve more languages, a Japanese font; chrono-cpp-library 7.1.98
 # v1.3.175: The Windows program has its icon and version, and a setup
 # v1.2.174: What works with the desktop on Windows
 # v1.2.173: chrono-cpp-library 7.0.95
@@ -221,8 +222,8 @@ if(POLICY CMP0135)
     cmake_policy(SET CMP0135 NEW)  # the files of the archive get the time of the download
 endif()
 FetchContent_Declare(chrono_cpp_library
-    URL https://github.com/rob-vandenberg/chrono-cpp-library/archive/refs/tags/7.1.97.tar.gz
-    URL_HASH SHA256=4bb10039e6ed1cb2442560217550d3cf4021288c9e85951687f0f979a539bdea)
+    URL https://github.com/rob-vandenberg/chrono-cpp-library/archive/refs/tags/7.1.98.tar.gz
+    URL_HASH SHA256=c58ddba05111c3de1fd385958223676945bdbd67aa13d50f370280d09496c1c0)
 if(NOT DEFINED FETCHCONTENT_SOURCE_DIR_CHRONO_CPP_LIBRARY AND EXISTS "${CMAKE_SOURCE_DIR}/../chrono-cpp-library/CMakeLists.txt")
     set(FETCHCONTENT_SOURCE_DIR_CHRONO_CPP_LIBRARY "${CMAKE_SOURCE_DIR}/../chrono-cpp-library")
 endif()
@@ -623,6 +624,13 @@ target_link_libraries(chrono-text PRIVATE chrono_text_core)
 # The release build installs the program at the top of the program folder; its libraries go to lib/
 set_target_properties(chrono-text PROPERTIES INSTALL_RPATH "$ORIGIN/lib" WIN32_EXECUTABLE ON)  # on Windows without a console beside it
 install(TARGETS chrono-text RUNTIME DESTINATION .)
+# The Japanese font (Noto Sans JP, OFL): files beside the program in fonts/, used only on a computer without a Japanese
+# font. Files, not resources: 9 MB the program reads only when it needs them.
+set(CHRONO_TEXT_JAPANESE_FONTS "${PROJECT_SOURCE_DIR}/fonts/NotoSansJP-Regular.otf" "${PROJECT_SOURCE_DIR}/fonts/NotoSansJP-Bold.otf")
+add_custom_command(TARGET chrono-text POST_BUILD
+    COMMAND ${CMAKE_COMMAND} -E make_directory "$<TARGET_FILE_DIR:chrono-text>/fonts"
+    COMMAND ${CMAKE_COMMAND} -E copy_if_different ${CHRONO_TEXT_JAPANESE_FONTS} "$<TARGET_FILE_DIR:chrono-text>/fonts" VERBATIM)
+install(FILES ${CHRONO_TEXT_JAPANESE_FONTS} DESTINATION fonts)
 if(WIN32)
     include(cmake/windows_program.cmake)
     chrono_text_make_windows_program(chrono-text)
@@ -1179,6 +1187,13 @@ target_compile_options(test_dialog_boxes PRIVATE ${CHRONO_TEXT_WARNINGS})
 target_link_libraries(test_dialog_boxes PRIVATE chrono_text_core Qt6::Test)
 add_test(NAME test_dialog_boxes COMMAND test_dialog_boxes)
 set_tests_properties(test_dialog_boxes PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_QPA_PLATFORM=offscreen:size=1920x1080")
+
+add_executable(test_translations tests/test_translations.cpp tests/theme_editor_fixture.cpp)
+target_compile_definitions(test_translations PRIVATE CHRONO_TEXT_SOURCE_DIR="${PROJECT_SOURCE_DIR}")
+target_compile_options(test_translations PRIVATE ${CHRONO_TEXT_WARNINGS})
+target_link_libraries(test_translations PRIVATE chrono_text_core Qt6::Test)
+add_test(NAME test_translations COMMAND test_translations)
+set_tests_properties(test_translations PROPERTIES TIMEOUT 60 ENVIRONMENT "QT_QPA_PLATFORM=offscreen:size=1920x1080")
 
 add_executable(test_colors_in_code tests/test_colors_in_code.cpp)
 target_include_directories(test_colors_in_code PRIVATE ${chrono_cpp_library_SOURCE_DIR}/tests)

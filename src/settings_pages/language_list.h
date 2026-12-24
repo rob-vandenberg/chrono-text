@@ -20,9 +20,10 @@
 #include <QListWidget>
 
 // --- Version ------------------------------------------------------------
-// language_list.h 0.1.63
+// language_list.h 1.3.176
 
 // --- Version history ----------------------------------------------------
+// v1.3.176: A list as wide as the names of the languages
 // v0.1.63: A click on a tick box can leave the chosen language as it is; Normal Text has no tick box
 // v0.1.57: Initial release
 
@@ -54,5 +55,9 @@ private:
     bool m_areTicksApart = false;
     QListWidgetItem *m_pressed = nullptr;  // on its tick box
 };
+
+// Makes a list of the languages as wide as their names, in every language of the program and at every scale: from
+// `least` to `most` at 100%.
+void fitToLanguageNames(QListWidget *list, int least, int most);
 
 } // namespace chrono_text

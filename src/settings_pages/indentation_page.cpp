@@ -22,6 +22,7 @@
 #include "chrono/look/program_scale.h"
 #include "chrono_library.h"
 #include "chrono/look/scaled_sizes.h"
+#include "settings_pages/language_list.h"
 
 #include <QButtonGroup>
 #include <QCheckBox>
@@ -33,9 +34,10 @@
 
 
 // --- Version ------------------------------------------------------------
-// indentation_page.cpp 1.0.133
+// indentation_page.cpp 1.3.176
 
 // --- Version history ----------------------------------------------------
+// v1.3.176: The list is as wide as the names in it
 // v1.0.133: Uses the Chrono C++ library
 // v0.3.129: The language list fills the height left on the page, at least 150 px wide
 // v0.2.98: The list gets narrower before the page is too wide
@@ -68,7 +70,7 @@ IndentationPage::IndentationPage(TextEditing &editing, QSettings &settings)
 {
     QVBoxLayout *automatic = group(QT_TRANSLATE_NOOP("Settings", "Automatic indent"));
     m_automatic = choice(automatic, {QT_TRANSLATE_NOOP("Settings", "None"), QT_TRANSLATE_NOOP("Settings", "Basic"), QT_TRANSLATE_NOOP("Settings", "Advanced")}, 2);
-    QVBoxLayout *tabs = group(QT_TRANSLATE_NOOP("Settings", "Tabs"));
+    QVBoxLayout *tabs = group(QT_TRANSLATE_NOOP("Indentation", "Tabs"), "Indentation");  // not those of the window, which other languages name otherwise
     m_general = addControls(tabs, Place::Normal);
 
     QVBoxLayout *perLanguage = group(QT_TRANSLATE_NOOP("Settings", "Per language"));
@@ -77,8 +79,7 @@ IndentationPage::IndentationPage(TextEditing &editing, QSettings &settings)
     perLanguage->addLayout(both);
     both->addWidget(m_languages);
     both->addLayout(values, 1);
-    setScaledMinimumWidth(m_languages, leastListWidth);
-    setScaledMaximumWidth(m_languages, listWidth);
+    fitToLanguageNames(m_languages, leastListWidth, listWidth);
     // The list reaches down to the bottom of its group, never shorter than the values beside it.
     letGroupGrow(groupCount() - 1);
     whenScaled(this, [both, values] {

@@ -16,6 +16,7 @@
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 #include "keyboard_commands.h"
+#include "language_switch.h"
 
 #include "custom_texts/custom_text_dialog.h"
 #include "custom_texts/custom_texts.h"
@@ -37,9 +38,10 @@
 #include <tuple>
 
 // --- Version ------------------------------------------------------------
-// keyboard_commands.cpp 1.0.139
+// keyboard_commands.cpp 1.3.176
 
 // --- Version history ----------------------------------------------------
+// v1.3.176: Chrono Text in twelve more languages
 // v1.0.139: Localization is called Regional Formats
 // v0.2.120: A command runs with its own key of the number pad
 // v0.2.111: The name of a command with its menu
@@ -65,13 +67,6 @@ namespace {
 
 constexpr const char *workingProperty = "chrono-text-working";
 const QString settingsGroup = QStringLiteral("keyboard-shortcuts/");
-
-// A menu text without its underlined letter; "&&" is an ampersand.
-QString plain(QString text)
-{
-    const QString ampersand(QChar(0x1));
-    return text.replace(QStringLiteral("&&"), ampersand).remove(QLatin1Char('&')).replace(ampersand, QStringLiteral("&"));
-}
 
 // The menus with a sub-section of their own, by their untranslated names; then come the other sub-sections.
 const QStringList menuPlaces{QStringLiteral("File"), QStringLiteral("Edit"), QStringLiteral("Search"),
@@ -152,7 +147,7 @@ KeyboardCommands::KeyboardCommands(QMenuBar *menuBar, const QList<QAction *> &sc
     for (const QAction *top : menuBar->actions()) {
         if (top->menu() == nullptr)
             continue;
-        const QString name = plain(top->data().toString());
+        const QString name = withoutLetter(top->data().toString());
         collect(top->menu(), {top->menu()}, name);
         if (macros.startOrStop != nullptr && name == QLatin1String("Macro")) {
             Entry entry;
@@ -298,11 +293,11 @@ QList<CShortcutProgram::Action> KeyboardCommands::actions() const
                            : Action{entry.id, tr("Text area"), QCoreApplication::translate("TextArea", entry.name), tr("Text area")});
             continue;
         }
-        const QString menu = plain(entry.menus.first()->title());
+        const QString menu = withoutLetter(entry.menus.first()->title());
         QStringList name;
         for (qsizetype level = 1; level < entry.menus.size(); ++level)
-            name.append(plain(entry.menus[level]->title()));
-        name.append(plain(entry.action->text()));
+            name.append(withoutLetter(entry.menus[level]->title()));
+        name.append(withoutLetter(entry.action->text()));
         const QString fullName = name.join(QStringLiteral(" \u203a "));
         if (entry.place == SettingsPlace)
             all.append({entry.id, tr("Settings menu"), fullName, tr("Settings")});
@@ -487,8 +482,8 @@ QString KeyboardCommands::fullName(const Action &action) const
         return action.name;
     QStringList names;
     for (const auto &menu : entry->menus)
-        names.append(plain(menu->title()));
-    names.append(plain(entry->action->text()));
+        names.append(withoutLetter(menu->title()));
+    names.append(withoutLetter(entry->action->text()));
     return names.join(QStringLiteral(" > "));
 }
 
@@ -554,7 +549,7 @@ bool KeyboardCommands::isUsedInMainWindow(const QKeySequence &key) const
 void KeyboardCommands::collect(QMenu *menu, QList<QMenu *> menus, const QString &path)
 {
     for (QAction *action : menu->actions()) {
-        const QString place = path + QLatin1Char('/') + plain(action->data().toString());
+        const QString place = path + QLatin1Char('/') + withoutLetter(action->data().toString());
         if (action->menu() != nullptr) {
             collect(action->menu(), menus + QList<QMenu *>{action->menu()}, place);
         } else if (action->property(workingProperty).toBool()) {

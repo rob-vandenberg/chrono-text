@@ -36,9 +36,10 @@ class QPushButton;
 class QSpinBox;
 
 // --- Version ------------------------------------------------------------
-// settings_page.h 1.2.162
+// settings_page.h 1.3.176
 
 // --- Version history ----------------------------------------------------
+// v1.3.176: A heading can have a context of its own
 // v1.2.162: Comment: the window is called Preferences
 // v1.0.149: A tick box without text in front of a field
 // v1.0.133: Uses the Chrono C++ library
@@ -85,7 +86,7 @@ protected:
     static void guardFromWheel(QWidget *control);
     enum class Place { Normal, Indented };  // indented: under the setting it belongs to
 
-    QVBoxLayout *group(const char *heading);
+    QVBoxLayout *group(const char *heading, const char *context = "Settings");
     QCheckBox *tick(QBoxLayout *group, const char *text, bool isOn = false, Place place = Place::Normal, const char *context = "Settings");
     // A tick box right of a field, in its row.
     QCheckBox *tickBeside(QWidget *field, const char *text, bool isOn);

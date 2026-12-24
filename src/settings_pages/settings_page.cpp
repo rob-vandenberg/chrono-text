@@ -40,9 +40,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// settings_page.cpp 1.2.162
+// settings_page.cpp 1.3.176
 
 // --- Version history ----------------------------------------------------
+// v1.3.176: A heading can have a context of its own
 // v1.2.162: A color takes the rest of its row, for its note
 // v1.0.149: A tick box without text in front of a field
 // v1.0.133: Uses the Chrono C++ library
@@ -114,11 +115,11 @@ QString SettingsPage::title() const
     return shown(m_title);
 }
 
-QVBoxLayout *SettingsPage::group(const char *heading)
+QVBoxLayout *SettingsPage::group(const char *heading, const char *context)
 {
     QVBoxLayout *inside = addGroup(QString());
     const int index = groupCount() - 1;
-    follow(heading, [label = groupHeading(index)](const QString &text) { label->setText(text); });
+    follow(heading, [label = groupHeading(index)](const QString &text) { label->setText(text); }, context);
     return inside;
 }
 

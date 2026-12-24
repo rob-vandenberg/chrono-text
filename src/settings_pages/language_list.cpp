@@ -17,25 +17,36 @@
 
 #include "settings_pages/language_list.h"
 
+#include "chrono/look/program_scale.h"
+#include "chrono/look/scaled_sizes.h"
 #include "documents/languages.h"
+#include "language_switch.h"
 
 #include <QCoreApplication>
 #include <QEvent>
+#include <QFontMetricsF>
 #include <QMouseEvent>
+#include <QScrollBar>
+#include <QSignalBlocker>
 #include <QStyle>
 #include <QStyleOptionViewItem>
+#include <QtMath>
 
+#include <algorithm>
 #include <utility>
-#include <QSignalBlocker>
 
 // --- Version ------------------------------------------------------------
-// language_list.cpp 0.1.63
+// language_list.cpp 1.3.176
 
 // --- Version history ----------------------------------------------------
+// v1.3.176: A list as wide as the names of the languages
 // v0.1.63: A click on a tick box can leave the chosen language as it is; Normal Text has no tick box
 // v0.1.57: Initial release
 
 namespace chrono_text {
+
+using chrono::scaledSize;
+using chrono::whenScaled;
 
 LanguageList::LanguageList(bool hasNormalText, Qt::CheckState state)
 {
@@ -102,6 +113,26 @@ void LanguageList::nameLanguages()
     const QSignalBlocker quiet(this);  // another name is no other choice
     for (int row = 0; row < count(); ++row)
         item(row)->setText(QCoreApplication::translate("Menu", languages::find(item(row)->data(Qt::UserRole).toString())->menuText));
+}
+
+void fitToLanguageNames(QListWidget *list, int least, int most)
+{
+    const auto fit = [list, least, most] {
+        const QFontMetricsF metrics(list->font(), list);
+        qreal widestName = 0;
+        for (const LanguageInfo &language : languages::all())
+            widestName = std::max(widestName, metrics.horizontalAdvance(QCoreApplication::translate("Menu", language.menuText)));
+        const int widest = qCeil(widestName);
+        const QStyle *style = list->style();
+        const int besideText = style->pixelMetric(QStyle::PM_FocusFrameHMargin, nullptr, list) + 1;
+        const bool hasTicks = dynamic_cast<LanguageList *>(list) != nullptr;
+        const int tick = hasTicks ? style->pixelMetric(QStyle::PM_IndicatorWidth, nullptr, list) + 2 * besideText : 0;
+        const int needed = widest + 2 * besideText + tick + 2 * list->frameWidth() + list->verticalScrollBar()->sizeHint().width();
+        list->setMinimumWidth(std::clamp(needed, scaledSize(least), scaledSize(most)));
+        list->setMaximumWidth(scaledSize(most));
+    };
+    whenScaled(list, fit);
+    showTranslated(list, fit);
 }
 
 } // namespace chrono_text

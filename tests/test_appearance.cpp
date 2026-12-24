@@ -22,9 +22,10 @@
 #include <QtTest>
 
 // --- Version ------------------------------------------------------------
-// test_appearance.cpp 1.2.172
+// test_appearance.cpp 1.3.176
 
 // --- Version history ----------------------------------------------------
+// v1.3.176: Chrono Text in twelve more languages
 // v1.2.172: Also runs on Windows
 // v1.1.153: The colours are those of the library's built-in themes
 // v1.0.133: Uses the Chrono C++ library
@@ -225,9 +226,10 @@ void TestAppearance::theOutlinesStayInsideAtEveryScale()
 
 void TestAppearance::theDefaultLanguageIsOneTheProgramHas()
 {
-    QCOMPARE(Appearance::languages().size(), 1);  // US English is all this version has
-    QCOMPARE(Appearance::defaultLanguage("nl_NL"), QString("en_US"));
-    QCOMPARE(Appearance::defaultLanguage("no_NO"), QString("en_US"));
+    QCOMPARE(Appearance::languages().size(), 13);
+    QCOMPARE(Appearance::defaultLanguage("nl_NL"), QString("nl"));
+    QCOMPARE(Appearance::defaultLanguage("no_NO"), QString("nb"));
+    QCOMPARE(Appearance::defaultLanguage("pt_BR"), QString("en_US"));
     const QList<Appearance::Language> more = {{"en_US", ""}, {"en_GB", ""}, {"nl", ""}, {"nb", ""}};
     QCOMPARE(Appearance::defaultLanguage("nl_BE", more), QString("nl"));
     QCOMPARE(Appearance::defaultLanguage("no_NO", more), QString("nb"));
@@ -238,7 +240,7 @@ void TestAppearance::theDefaultLanguageIsOneTheProgramHas()
 void TestAppearance::aKeptLanguageWithoutATranslationShowsUsEnglish()
 {
     QSettings settings(m_folder.filePath("language.conf"), QSettings::IniFormat);
-    settings.setValue("appearance/language", "nl");
+    settings.setValue("appearance/language", "pl");
     Appearance appearance(settings);
     QCOMPARE(appearance.language(), QString("en_US"));
 }

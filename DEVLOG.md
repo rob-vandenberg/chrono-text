@@ -828,3 +828,9 @@ Chrono Text has a setup for Windows (step 38, part C): for everybody or for this
 Check for Update. Tried on a Windows computer: installed both ways, updated over a running program with text that wasn't saved (it came back), and uninstalled, after which nothing of the setup is left.
 Two rounds of review found: the box "Installing update" kept Chrono Text open while its setup waited (repaired in the library, 7.1.97), the About box had no licence there, uninstalling a running Chrono Text
 left files behind (it now asks to close it first), and, on Linux too, a second window with unsaved text was not asked about it when the desktop logs out.
+
+## 1.3.176 (24 December 2026)
+
+Chrono Text comes in twelve more languages (step 41): da, de, en_GB, es, fi, fr, it, ja, nb, nl, pt_PT and sv, with the words of the library's own translations. Someone whose computer runs in one of
+them starts in it, unless a language was chosen. A program in Japanese needs a font for it, so Noto Sans JP comes along for a computer that has none. A window with sections is as wide as its widest page
+needs (chrono-cpp-library 7.1.98), and lists and dropdowns are as wide as their words. The texts of the status bar were never marked for translation; now they are.

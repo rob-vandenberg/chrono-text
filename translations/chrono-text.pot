@@ -5,7 +5,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "X-Qt-Contexts: true\n"
 
-#: ../src/application_setup.cpp:105
+#: ../src/application_setup.cpp:129
 #, qt-format
 msgctxt "Application|"
 msgid ""
@@ -14,14 +14,14 @@ msgid ""
 "them."
 msgstr ""
 
-#: ../src/application_setup.cpp:107
+#: ../src/application_setup.cpp:131
 #, qt-format
 msgctxt "Application|"
 msgid ""
 "The settings could not be moved to \"%1\", so they stay where they were."
 msgstr ""
 
-#: ../src/application_setup.cpp:116
+#: ../src/application_setup.cpp:140
 #, qt-format
 msgctxt "Application|"
 msgid ""
@@ -39,914 +39,6 @@ msgstr ""
 #: ../src/tabs/area_splitter.cpp:54
 msgctxt "AreaSplitter|"
 msgid "Rotate to &Left"
-msgstr ""
-
-#: ../../chrono-cpp-library/src/chrono/about_box/c_about_box.cpp:355
-#, qt-format
-msgctxt "CAboutBox|"
-msgid "About %1"
-msgstr ""
-
-#: ../../chrono-cpp-library/src/chrono/about_box/c_about_box.cpp:357
-msgctxt "CAboutBox|"
-msgid "Check for Update"
-msgstr ""
-
-#: ../../chrono-cpp-library/src/chrono/about_box/c_about_box.cpp:358
-msgctxt "CAboutBox|"
-msgid "Close"
-msgstr ""
-
-#: ../../chrono-cpp-library/src/chrono/sections_window/pages/c_general_section.cpp:222
-msgctxt "CGeneralSection|"
-msgid "General"
-msgstr ""
-
-#: ../../chrono-cpp-library/src/chrono/sections_window/pages/c_general_section.cpp:339
-msgctxt "CGeneralSection|"
-msgid "Language"
-msgstr ""
-
-#: ../../chrono-cpp-library/src/chrono/sections_window/pages/c_general_section.cpp:340
-msgctxt "CGeneralSection|"
-msgid "User-interface theme"
-msgstr ""
-
-#: ../../chrono-cpp-library/src/chrono/sections_window/pages/c_general_section.cpp:341
-msgctxt "CGeneralSection|"
-msgid "User-interface scaling"
-msgstr ""
-
-#: ../../chrono-cpp-library/src/chrono/sections_window/pages/c_general_section.cpp:342
-#: ../../chrono-cpp-library/src/chrono/sections_window/pages/c_general_section.cpp:366
-msgctxt "CGeneralSection|"
-msgid "Factory reset"
-msgstr ""
-
-#: ../../chrono-cpp-library/src/chrono/sections_window/pages/c_general_section.cpp:344
-msgctxt "CGeneralSection|"
-msgid "Check for updates"
-msgstr ""
-
-#: ../../chrono-cpp-library/src/chrono/sections_window/pages/c_general_section.cpp:345
-msgctxt "CGeneralSection|"
-msgid "Daily"
-msgstr ""
-
-#: ../../chrono-cpp-library/src/chrono/sections_window/pages/c_general_section.cpp:345
-msgctxt "CGeneralSection|"
-msgid "Weekly"
-msgstr ""
-
-#: ../../chrono-cpp-library/src/chrono/sections_window/pages/c_general_section.cpp:345
-msgctxt "CGeneralSection|"
-msgid "Monthly"
-msgstr ""
-
-#: ../../chrono-cpp-library/src/chrono/sections_window/pages/c_general_section.cpp:345
-msgctxt "CGeneralSection|"
-msgid "Quarterly"
-msgstr ""
-
-#: ../../chrono-cpp-library/src/chrono/sections_window/pages/c_general_section.cpp:345
-msgctxt "CGeneralSection|"
-msgid "Never"
-msgstr ""
-
-#: ../../chrono-cpp-library/src/chrono/sections_window/pages/c_general_section.cpp:348
-msgctxt "CGeneralSection|"
-msgid "Check Now"
-msgstr ""
-
-#: ../../chrono-cpp-library/src/chrono/sections_window/pages/c_general_section.cpp:354
-msgctxt "CGeneralSection|"
-msgid "Light"
-msgstr ""
-
-#: ../../chrono-cpp-library/src/chrono/sections_window/pages/c_general_section.cpp:355
-msgctxt "CGeneralSection|"
-msgid "Dark"
-msgstr ""
-
-#: ../../chrono-cpp-library/src/chrono/sections_window/pages/c_general_section.cpp:356
-msgctxt "CGeneralSection|"
-msgid "Follow the system"
-msgstr ""
-
-#: ../../chrono-cpp-library/src/chrono/sections_window/pages/c_general_section.cpp:357
-msgctxt "CGeneralSection|"
-msgid "Delete All Settings"
-msgstr ""
-
-#: ../../chrono-cpp-library/src/chrono/sections_window/pages/c_general_section.cpp:364
-msgctxt "CGeneralSection|"
-msgid "Reset"
-msgstr ""
-
-#: ../../chrono-cpp-library/src/chrono/sections_window/pages/c_general_section.cpp:365
-msgctxt "CGeneralSection|"
-msgid "Export First..."
-msgstr ""
-
-#: ../../chrono-cpp-library/src/chrono/sections_window/pages/c_key_catcher.cpp:88
-msgctxt "CKeyCatcher|"
-msgid "You can also press two keys in a row."
-msgstr ""
-
-#: ../../chrono-cpp-library/src/chrono/sections_window/pages/c_key_question.cpp:64
-msgctxt "CKeyCatcher|"
-msgid "OK"
-msgstr ""
-
-#: ../../chrono-cpp-library/src/chrono/sections_window/pages/c_key_question.cpp:65
-msgctxt "CKeyCatcher|"
-msgid "Cancel"
-msgstr ""
-
-#: ../../chrono-cpp-library/src/chrono/sections_window/pages/c_key_question.cpp:66
-msgctxt "CKeyCatcher|"
-msgid "Press the new key"
-msgstr ""
-
-#: ../../chrono-cpp-library/src/chrono/sections_window/pages/c_key_question.cpp:66
-#, qt-format
-msgctxt "CKeyCatcher|"
-msgid "Press a key for \"%1\""
-msgstr ""
-
-#: ../../chrono-cpp-library/src/chrono/sections_window/pages/c_key_question.cpp:83
-msgctxt "CKeyQuestion|"
-msgid "Keyboard shortcuts"
-msgstr ""
-
-#: ../../chrono-cpp-library/src/chrono/sections_window/pages/c_key_question.cpp:132
-#: ../../chrono-cpp-library/src/chrono/sections_window/pages/c_key_question.cpp:138
-#, qt-format
-msgctxt "CKeyQuestion|"
-msgid "%1 is already used by %2."
-msgstr ""
-
-#: ../../chrono-cpp-library/src/chrono/sections_window/pages/c_key_question.cpp:134
-#, qt-format
-msgctxt "CKeyQuestion|"
-msgid "%1 is already a key of this command."
-msgstr ""
-
-#: ../../chrono-cpp-library/src/chrono/sections_window/pages/c_key_question.cpp:136
-#, qt-format
-msgctxt "CKeyQuestion|"
-msgid "The %1 key is reserved and cannot be assigned."
-msgstr ""
-
-#: ../../chrono-cpp-library/src/chrono/sections_window/pages/c_key_question.cpp:144
-#, qt-format
-msgctxt "CKeyQuestion|"
-msgid "%1 is the first key of %2."
-msgstr ""
-
-#: ../../chrono-cpp-library/src/chrono/sections_window/pages/c_key_question.cpp:143
-#, qt-format
-msgctxt "CKeyQuestion|"
-msgid "%1 and %2 more"
-msgstr ""
-
-#: ../../chrono-cpp-library/src/chrono/sections_window/pages/c_keyboard_shortcuts_section.cpp:437
-msgctxt "CKeyboardShortcutsSection|"
-msgid "Keyboard shortcuts"
-msgstr ""
-
-#: ../../chrono-cpp-library/src/chrono/sections_window/pages/c_keyboard_shortcuts_section.cpp:529
-msgctxt "CKeyboardShortcutsSection|"
-msgid "Restore Keyboard shortcuts"
-msgstr ""
-
-#: ../../chrono-cpp-library/src/chrono/sections_window/pages/c_keyboard_shortcuts_section.cpp:534
-msgctxt "CKeyboardShortcutsSection|"
-msgid ""
-"This resets ALL keyboard shortcuts to their defaults, not just those on the "
-"current page."
-msgstr ""
-
-#: ../../chrono-cpp-library/src/chrono/sections_window/pages/c_keyboard_shortcuts_section.cpp:738
-msgctxt "CKeyboardShortcutsSection|"
-msgid "no key"
-msgstr ""
-
-#: ../../chrono-cpp-library/src/chrono/sections_window/c_preferences_window.cpp:61
-#, qt-format
-msgctxt "CPreferencesWindow|"
-msgid ""
-"This file has no settings of %1, or it is damaged. Nothing was changed.\n"
-"\n"
-"%2"
-msgstr ""
-
-#: ../../chrono-cpp-library/src/chrono/sections_window/c_preferences_window.cpp:64
-#, qt-format
-msgctxt "CPreferencesWindow|"
-msgid ""
-"The file can't be read. Nothing was changed.\n"
-"\n"
-"%1"
-msgstr ""
-
-#: ../../chrono-cpp-library/src/chrono/sections_window/c_preferences_window.cpp:67
-#, qt-format
-msgctxt "CPreferencesWindow|"
-msgid ""
-"This file has the settings of %1, not those of %2. Nothing was changed.\n"
-"\n"
-"%3"
-msgstr ""
-
-#: ../../chrono-cpp-library/src/chrono/sections_window/c_preferences_window.cpp:75
-#, qt-format
-msgctxt "CPreferencesWindow|"
-msgid "%1 - Preferences"
-msgstr ""
-
-#: ../../chrono-cpp-library/src/chrono/sections_window/c_preferences_window.cpp:80
-msgctxt "CPreferencesWindow|"
-msgid "Save the changes you made in Preferences?"
-msgstr ""
-
-#: ../../chrono-cpp-library/src/chrono/sections_window/c_preferences_window.cpp:85
-msgctxt "CPreferencesWindow|"
-msgid "Settings (*.json)"
-msgstr ""
-
-#: ../../chrono-cpp-library/src/chrono/sections_window/c_preferences_window.cpp:86
-msgctxt "CPreferencesWindow|"
-msgid "Import Settings"
-msgstr ""
-
-#: ../../chrono-cpp-library/src/chrono/sections_window/c_preferences_window.cpp:87
-msgctxt "CPreferencesWindow|"
-msgid "Export Settings"
-msgstr ""
-
-#: ../../chrono-cpp-library/src/chrono/sections_window/c_preferences_window.cpp:88
-msgctxt "CPreferencesWindow|"
-msgid "Import all settings from a file"
-msgstr ""
-
-#: ../../chrono-cpp-library/src/chrono/sections_window/c_preferences_window.cpp:89
-msgctxt "CPreferencesWindow|"
-msgid "Export all settings to a file"
-msgstr ""
-
-#: ../../chrono-cpp-library/src/chrono/sections_window/c_preferences_window.cpp:90
-#, qt-format
-msgctxt "CPreferencesWindow|the name of a file: program and date"
-msgid "%1 settings %2"
-msgstr ""
-
-#: ../../chrono-cpp-library/src/chrono/sections_window/c_preferences_window.cpp:93
-#, qt-format
-msgctxt "CPreferencesWindow|"
-msgid ""
-"Skipped settings: %1. This version of %2 doesn't know them, or their value "
-"isn't allowed."
-msgstr ""
-
-#: ../../chrono-cpp-library/src/chrono/preview_panel/c_preview_panel.cpp:109
-#: ../../chrono-cpp-library/src/chrono/preview_panel/c_preview_panel.cpp:177
-msgctxt "CPreviewHandleBar|"
-msgid "Details"
-msgstr ""
-
-#: ../../chrono-cpp-library/src/chrono/sections_window/pages/c_key_question.cpp:80
-msgctxt "CReassignWords|"
-msgid "OK"
-msgstr ""
-
-#: ../../chrono-cpp-library/src/chrono/sections_window/pages/c_key_question.cpp:81
-msgctxt "CReassignWords|"
-msgid "Cancel"
-msgstr ""
-
-#: ../../chrono-cpp-library/src/chrono/sections_window/pages/c_reassign_words.cpp:81
-#, qt-format
-msgctxt "CReassignWords|"
-msgid "Are you sure you want to re-assign it to %1?"
-msgstr ""
-
-#: ../../chrono-cpp-library/src/chrono/sections_window/pages/c_reassign_words.cpp:92
-#, qt-format
-msgctxt "CReassignWords|"
-msgid "This key has already been assigned to %1!"
-msgstr ""
-
-#: ../../chrono-cpp-library/src/chrono/sections_window/pages/c_reassign_words.cpp:92
-#, qt-format
-msgctxt "CReassignWords|"
-msgid "%1 has already been assigned to %2!"
-msgstr ""
-
-#: ../../chrono-cpp-library/src/chrono/sections_window/pages/c_reassign_words.cpp:95
-#, qt-format
-msgctxt "CReassignWords|"
-msgid "Multiple keys that start with %1 have been assigned to"
-msgstr ""
-
-#: ../../chrono-cpp-library/src/chrono/sections_window/pages/c_reassign_words.cpp:96
-msgctxt "CReassignWords|"
-msgid "This key has already been assigned to"
-msgstr ""
-
-#: ../../chrono-cpp-library/src/chrono/sections_window/pages/c_reassign_words.cpp:97
-#, qt-format
-msgctxt "CReassignWords|"
-msgid "%1 has already been assigned to"
-msgstr ""
-
-#: ../../chrono-cpp-library/src/chrono/sections_window/pages/c_reassign_words.cpp:99
-#, qt-format
-msgctxt "CReassignWords|"
-msgid "Are you sure you want to re-assign %1 to %2?"
-msgstr ""
-
-#: ../../chrono-cpp-library/src/chrono/regional_formats/c_regional_formats.cpp:425
-msgctxt "CRegionalFormats|"
-msgid "AM"
-msgstr ""
-
-#: ../../chrono-cpp-library/src/chrono/regional_formats/c_regional_formats.cpp:425
-msgctxt "CRegionalFormats|"
-msgid "PM"
-msgstr ""
-
-#: ../../chrono-cpp-library/src/chrono/sections_window/pages/c_regional_formats_section.cpp:178
-msgctxt "CRegionalFormatsSection|"
-msgid "Regional Formats"
-msgstr ""
-
-#: ../../chrono-cpp-library/src/chrono/sections_window/pages/c_regional_formats_section.cpp:589
-#, qt-format
-msgctxt "CRegionalFormatsSection|"
-msgid "Example: %1"
-msgstr ""
-
-#: ../../chrono-cpp-library/src/chrono/sections_window/pages/c_regional_formats_section.cpp:603
-msgctxt "CRegionalFormatsSection|"
-msgid "Date"
-msgstr ""
-
-#: ../../chrono-cpp-library/src/chrono/sections_window/pages/c_regional_formats_section.cpp:604
-msgctxt "CRegionalFormatsSection|"
-msgid "Time"
-msgstr ""
-
-#: ../../chrono-cpp-library/src/chrono/sections_window/pages/c_regional_formats_section.cpp:605
-msgctxt "CRegionalFormatsSection|"
-msgid "Numbers"
-msgstr ""
-
-#: ../../chrono-cpp-library/src/chrono/sections_window/pages/c_regional_formats_section.cpp:606
-msgctxt "CRegionalFormatsSection|"
-msgid "First day of the week"
-msgstr ""
-
-#: ../../chrono-cpp-library/src/chrono/sections_window/pages/c_regional_formats_section.cpp:607
-msgctxt "CRegionalFormatsSection|"
-msgid "Measurement system"
-msgstr ""
-
-#: ../../chrono-cpp-library/src/chrono/sections_window/pages/c_regional_formats_section.cpp:608
-msgctxt "CRegionalFormatsSection|"
-msgid "Temperature"
-msgstr ""
-
-#: ../../chrono-cpp-library/src/chrono/sections_window/pages/c_regional_formats_section.cpp:614
-msgctxt "CRegionalFormatsSection|"
-msgid "Follow the system"
-msgstr ""
-
-#: ../../chrono-cpp-library/src/chrono/sections_window/pages/c_regional_formats_section.cpp:617
-msgctxt "CRegionalFormatsSection|"
-msgid "Order"
-msgstr ""
-
-#: ../../chrono-cpp-library/src/chrono/sections_window/pages/c_regional_formats_section.cpp:618
-msgctxt "CRegionalFormatsSection|"
-msgid "Separator"
-msgstr ""
-
-#: ../../chrono-cpp-library/src/chrono/sections_window/pages/c_regional_formats_section.cpp:619
-msgctxt "CRegionalFormatsSection|"
-msgid "DD-MM-YYYY"
-msgstr ""
-
-#: ../../chrono-cpp-library/src/chrono/sections_window/pages/c_regional_formats_section.cpp:620
-msgctxt "CRegionalFormatsSection|"
-msgid "MM-DD-YYYY"
-msgstr ""
-
-#: ../../chrono-cpp-library/src/chrono/sections_window/pages/c_regional_formats_section.cpp:621
-msgctxt "CRegionalFormatsSection|"
-msgid "YYYY-MM-DD"
-msgstr ""
-
-#: ../../chrono-cpp-library/src/chrono/sections_window/pages/c_regional_formats_section.cpp:622
-msgctxt "CRegionalFormatsSection|"
-msgid "Custom"
-msgstr ""
-
-#: ../../chrono-cpp-library/src/chrono/sections_window/pages/c_regional_formats_section.cpp:623
-#: ../../chrono-cpp-library/src/chrono/sections_window/pages/c_regional_formats_section.cpp:635
-msgctxt "CRegionalFormatsSection|"
-msgid "Format"
-msgstr ""
-
-#: ../../chrono-cpp-library/src/chrono/sections_window/pages/c_regional_formats_section.cpp:632
-msgctxt "CRegionalFormatsSection|"
-msgid "Short date"
-msgstr ""
-
-#: ../../chrono-cpp-library/src/chrono/sections_window/pages/c_regional_formats_section.cpp:634
-msgctxt "CRegionalFormatsSection|"
-msgid "Long date"
-msgstr ""
-
-#: ../../chrono-cpp-library/src/chrono/sections_window/pages/c_regional_formats_section.cpp:638
-msgctxt "CRegionalFormatsSection|"
-msgid "12-hour clock"
-msgstr ""
-
-#: ../../chrono-cpp-library/src/chrono/sections_window/pages/c_regional_formats_section.cpp:639
-msgctxt "CRegionalFormatsSection|"
-msgid "24-hour clock"
-msgstr ""
-
-#: ../../chrono-cpp-library/src/chrono/sections_window/pages/c_regional_formats_section.cpp:642
-msgctxt "CRegionalFormatsSection|"
-msgid "Thousands separator"
-msgstr ""
-
-#: ../../chrono-cpp-library/src/chrono/sections_window/pages/c_regional_formats_section.cpp:643
-msgctxt "CRegionalFormatsSection|"
-msgid "Decimal separator"
-msgstr ""
-
-#: ../../chrono-cpp-library/src/chrono/sections_window/pages/c_regional_formats_section.cpp:646
-msgctxt "CRegionalFormatsSection|"
-msgid "Currency"
-msgstr ""
-
-#: ../../chrono-cpp-library/src/chrono/sections_window/pages/c_regional_formats_section.cpp:647
-msgctxt "CRegionalFormatsSection|"
-msgid "Currency position"
-msgstr ""
-
-#: ../../chrono-cpp-library/src/chrono/sections_window/pages/c_regional_formats_section.cpp:648
-msgctxt "CRegionalFormatsSection|"
-msgid "Before"
-msgstr ""
-
-#: ../../chrono-cpp-library/src/chrono/sections_window/pages/c_regional_formats_section.cpp:649
-msgctxt "CRegionalFormatsSection|"
-msgid "After"
-msgstr ""
-
-#: ../../chrono-cpp-library/src/chrono/sections_window/pages/c_regional_formats_section.cpp:650
-msgctxt "CRegionalFormatsSection|"
-msgid "Space between currency and number"
-msgstr ""
-
-#: ../../chrono-cpp-library/src/chrono/sections_window/pages/c_regional_formats_section.cpp:653
-msgctxt "CRegionalFormatsSection|"
-msgid "Saturday"
-msgstr ""
-
-#: ../../chrono-cpp-library/src/chrono/sections_window/pages/c_regional_formats_section.cpp:654
-msgctxt "CRegionalFormatsSection|"
-msgid "Sunday"
-msgstr ""
-
-#: ../../chrono-cpp-library/src/chrono/sections_window/pages/c_regional_formats_section.cpp:655
-msgctxt "CRegionalFormatsSection|"
-msgid "Monday"
-msgstr ""
-
-#: ../../chrono-cpp-library/src/chrono/sections_window/pages/c_regional_formats_section.cpp:658
-msgctxt "CRegionalFormatsSection|"
-msgid "Metric system"
-msgstr ""
-
-#: ../../chrono-cpp-library/src/chrono/sections_window/pages/c_regional_formats_section.cpp:659
-msgctxt "CRegionalFormatsSection|"
-msgid "Imperial system"
-msgstr ""
-
-#: ../../chrono-cpp-library/src/chrono/sections_window/pages/c_regional_formats_section.cpp:662
-msgctxt "CRegionalFormatsSection|"
-msgid "Celsius"
-msgstr ""
-
-#: ../../chrono-cpp-library/src/chrono/sections_window/pages/c_regional_formats_section.cpp:663
-msgctxt "CRegionalFormatsSection|"
-msgid "Fahrenheit"
-msgstr ""
-
-#: ../../chrono-cpp-library/src/chrono/sections_window/pages/c_regional_formats_section.cpp:664
-msgctxt "CRegionalFormatsSection|"
-msgid "Kelvin"
-msgstr ""
-
-#: ../../chrono-cpp-library/src/chrono/dialog/c_save_file_dialog.cpp:54
-msgctxt "CSaveFileDialog|"
-msgid "A file can't have this name."
-msgstr ""
-
-#: ../../chrono-cpp-library/src/chrono/sections_window/c_search_field.cpp:49
-#: ../../chrono-cpp-library/src/chrono/sections_window/c_search_field.cpp:84
-msgctxt "CSearchField|"
-msgid "Search"
-msgstr ""
-
-#: ../../chrono-cpp-library/src/chrono/sections_window/c_search_field.cpp:77
-msgctxt "CSearchField|"
-msgid "Search..."
-msgstr ""
-
-#: ../../chrono-cpp-library/src/chrono/sections_window/c_sections_window.cpp:811
-msgctxt "CSectionsWindow|"
-msgid "Nothing found"
-msgstr ""
-
-#: ../../chrono-cpp-library/src/chrono/sections_window/c_settings_buttons.cpp:75
-msgctxt "CSettingsButtons|"
-msgid "OK"
-msgstr ""
-
-#: ../../chrono-cpp-library/src/chrono/sections_window/c_settings_buttons.cpp:76
-msgctxt "CSettingsButtons|"
-msgid "Apply"
-msgstr ""
-
-#: ../../chrono-cpp-library/src/chrono/sections_window/c_settings_buttons.cpp:77
-msgctxt "CSettingsButtons|"
-msgid "Cancel"
-msgstr ""
-
-#: ../../chrono-cpp-library/src/chrono/sections_window/c_settings_window.cpp:81
-msgctxt "CSettingsWindow|"
-msgid "All files (*)"
-msgstr ""
-
-#: ../../chrono-cpp-library/src/chrono/sections_window/c_settings_window.cpp:230
-msgctxt "CSettingsWindow|"
-msgid "Restore defaults"
-msgstr ""
-
-#: ../../chrono-cpp-library/src/chrono/sections_window/c_settings_window.cpp:230
-msgctxt "CSettingsWindow|"
-msgid "Restore the default values on this page?"
-msgstr ""
-
-#: ../../chrono-cpp-library/src/chrono/sections_window/c_settings_window.cpp:228
-#: ../../chrono-cpp-library/src/chrono/sections_window/c_settings_window.cpp:419
-msgctxt "CSettingsWindow|"
-msgid "Restore Defaults"
-msgstr ""
-
-#: ../../chrono-cpp-library/src/chrono/sections_window/c_settings_window.cpp:288
-#, qt-format
-msgctxt "CSettingsWindow|"
-msgid ""
-"The file can't be written.\n"
-"\n"
-"%1"
-msgstr ""
-
-#: ../../chrono-cpp-library/src/chrono/sections_window/c_settings_window.cpp:381
-msgctxt "CSettingsWindow|"
-msgid "Unsaved changes"
-msgstr ""
-
-#: ../../chrono-cpp-library/src/chrono/sections_window/c_settings_window.cpp:379
-msgctxt "CSettingsWindow|"
-msgid "Discard"
-msgstr ""
-
-#: ../../chrono-cpp-library/src/chrono/sections_window/c_settings_window.cpp:380
-msgctxt "CSettingsWindow|"
-msgid "Save"
-msgstr ""
-
-#: ../../chrono-cpp-library/src/chrono/sections_window/c_settings_window.cpp:420
-msgctxt "CSettingsWindow|"
-msgid "Import..."
-msgstr ""
-
-#: ../../chrono-cpp-library/src/chrono/sections_window/c_settings_window.cpp:421
-msgctxt "CSettingsWindow|"
-msgid "Export..."
-msgstr ""
-
-#: ../../chrono-cpp-library/src/chrono/sections_window/pages/c_shortcuts_window.cpp:80
-#, qt-format
-msgctxt "CShortcutsWindow|"
-msgid "%1 - Keyboard Shortcuts"
-msgstr ""
-
-#: ../../chrono-cpp-library/src/chrono/sections_window/pages/c_shortcuts_window.cpp:85
-msgctxt "CShortcutsWindow|"
-msgid "Save the changes you made in Keyboard Shortcuts?"
-msgstr ""
-
-#: ../../chrono-cpp-library/src/chrono/sections_window/pages/c_shortcuts_window.cpp:90
-msgctxt "CShortcutsWindow|"
-msgid "Import Keyboard Shortcuts"
-msgstr ""
-
-#: ../../chrono-cpp-library/src/chrono/sections_window/pages/c_shortcuts_window.cpp:91
-msgctxt "CShortcutsWindow|"
-msgid "Export Keyboard Shortcuts"
-msgstr ""
-
-#: ../../chrono-cpp-library/src/chrono/sections_window/pages/c_shortcuts_window.cpp:92
-msgctxt "CShortcutsWindow|"
-msgid "Import keyboard shortcuts"
-msgstr ""
-
-#: ../../chrono-cpp-library/src/chrono/sections_window/pages/c_shortcuts_window.cpp:93
-msgctxt "CShortcutsWindow|"
-msgid "Export all keyboard shortcuts to a file"
-msgstr ""
-
-#: ../../chrono-cpp-library/src/chrono/sections_window/pages/c_shortcuts_window.cpp:94
-#, qt-format
-msgctxt "CShortcutsWindow|the name of a file: program and date"
-msgid "%1 shortcuts %2"
-msgstr ""
-
-#: ../../chrono-cpp-library/src/chrono/sections_window/pages/c_shortcuts_window.cpp:95
-msgctxt "CShortcutsWindow|"
-msgid "Keyboard shortcuts (*.json *.xml)"
-msgstr ""
-
-#: ../../chrono-cpp-library/src/chrono/sections_window/pages/c_shortcuts_window.cpp:96
-msgctxt "CShortcutsWindow|"
-msgid "Keyboard shortcuts (*.json)"
-msgstr ""
-
-#: ../../chrono-cpp-library/src/chrono/sections_window/pages/c_shortcuts_window.cpp:97
-#, qt-format
-msgctxt "CShortcutsWindow|"
-msgid ""
-"Skipped shortcuts: %1. This version of %2 doesn't know them, or their key "
-"isn't allowed."
-msgstr ""
-
-#: ../../chrono-cpp-library/src/chrono/updates/c_update_steps.cpp:124
-#, qt-format
-msgctxt "CUpdateSteps|"
-msgid "What is new in version %1 (on GitHub)"
-msgstr ""
-
-#: ../../chrono-cpp-library/src/chrono/updates/c_update_steps.cpp:126
-#, qt-format
-msgctxt "CUpdateSteps|"
-msgid "Saved in %1"
-msgstr ""
-
-#: ../../chrono-cpp-library/src/chrono/updates/c_update_steps.cpp:366
-msgctxt "CUpdateSteps|"
-msgid "Downloading update"
-msgstr ""
-
-#: ../../chrono-cpp-library/src/chrono/updates/c_update_steps.cpp:366
-msgctxt "CUpdateSteps|"
-msgid "Stop"
-msgstr ""
-
-#: ../../chrono-cpp-library/src/chrono/updates/c_update_steps.cpp:370
-msgctxt "CUpdateSteps|"
-msgid "Update downloaded"
-msgstr ""
-
-#: ../../chrono-cpp-library/src/chrono/updates/c_update_steps.cpp:370
-msgctxt "CUpdateSteps|"
-msgid "Install"
-msgstr ""
-
-#: ../../chrono-cpp-library/src/chrono/updates/c_update_steps.cpp:371
-#: ../../chrono-cpp-library/src/chrono/updates/c_update_steps.cpp:389
-msgctxt "CUpdateSteps|"
-msgid "Close"
-msgstr ""
-
-#: ../../chrono-cpp-library/src/chrono/updates/c_update_steps.cpp:375
-msgctxt "CUpdateSteps|"
-msgid "Installing update"
-msgstr ""
-
-#: ../../chrono-cpp-library/src/chrono/updates/c_update_steps.cpp:375
-msgctxt "CUpdateSteps|"
-msgid "Cancel"
-msgstr ""
-
-#: ../../chrono-cpp-library/src/chrono/updates/c_update_steps.cpp:381
-msgctxt "CUpdateSteps|"
-msgid "Update complete"
-msgstr ""
-
-#: ../../chrono-cpp-library/src/chrono/updates/c_update_steps.cpp:381
-msgctxt "CUpdateSteps|"
-msgid "Restart"
-msgstr ""
-
-#: ../../chrono-cpp-library/src/chrono/updates/c_update_steps.cpp:382
-msgctxt "CUpdateSteps|"
-msgid "Later"
-msgstr ""
-
-#: ../../chrono-cpp-library/src/chrono/updates/c_update_steps.cpp:387
-msgctxt "CUpdateSteps|"
-msgid "Update available"
-msgstr ""
-
-#: ../../chrono-cpp-library/src/chrono/updates/c_update_steps.cpp:387
-msgctxt "CUpdateSteps|"
-msgid "Skip This Update"
-msgstr ""
-
-#: ../../chrono-cpp-library/src/chrono/updates/c_update_steps.cpp:388
-msgctxt "CUpdateSteps|"
-msgid "Update"
-msgstr ""
-
-#: ../../chrono-cpp-library/src/chrono/updates/c_update_steps.cpp:430
-msgctxt "CUpdateSteps|"
-msgid "Download stopped"
-msgstr ""
-
-#: ../../chrono-cpp-library/src/chrono/updates/c_update_steps.cpp:430
-msgctxt "CUpdateSteps|"
-msgid ""
-"The download has been stopped.\n"
-"The partially downloaded file has been removed."
-msgstr ""
-
-#: ../../chrono-cpp-library/src/chrono/updates/c_update_steps.cpp:440
-msgctxt "CUpdateSteps|"
-msgid "Installation cancelled"
-msgstr ""
-
-#: ../../chrono-cpp-library/src/chrono/updates/c_update_steps.cpp:440
-msgctxt "CUpdateSteps|"
-msgid ""
-"The installation has been cancelled.\n"
-"The update has not been installed."
-msgstr ""
-
-#: ../../chrono-cpp-library/src/chrono/updates/c_updater.cpp:185
-#, qt-format
-msgctxt "CUpdater|"
-msgid "Version %1 is available. You have version %2."
-msgstr ""
-
-#: ../../chrono-cpp-library/src/chrono/updates/c_updater.cpp:191
-#, qt-format
-msgctxt "CUpdater|"
-msgid "Version %1 was downloaded and verified."
-msgstr ""
-
-#: ../../chrono-cpp-library/src/chrono/updates/c_updater.cpp:211
-#: ../../chrono-cpp-library/src/chrono/updates/c_updater.cpp:233
-#: ../../chrono-cpp-library/src/chrono/updates/c_updater.cpp:247
-msgctxt "CUpdater|"
-msgid "Looking for a newer version…"
-msgstr ""
-
-#: ../../chrono-cpp-library/src/chrono/updates/c_updater.cpp:262
-#, qt-format
-msgctxt "CUpdater|"
-msgid "GitHub did not answer the question (error %1). Try again later."
-msgstr ""
-
-#: ../../chrono-cpp-library/src/chrono/updates/c_updater.cpp:263
-msgctxt "CUpdater|"
-msgid ""
-"GitHub could not be reached: the answer was not GitHub's. Try again later."
-msgstr ""
-
-#: ../../chrono-cpp-library/src/chrono/updates/c_updater.cpp:264
-msgctxt "CUpdater|"
-msgid ""
-"GitHub could not be reached. Is this computer connected to the internet?"
-msgstr ""
-
-#: ../../chrono-cpp-library/src/chrono/updates/c_updater.cpp:306
-#, qt-format
-msgctxt "CUpdater|"
-msgid "You have the newest version, %1."
-msgstr ""
-
-#: ../../chrono-cpp-library/src/chrono/updates/c_updater.cpp:346
-#, qt-format
-msgctxt "CUpdater|"
-msgid "The update could not be saved in %1. Choose Update to try again."
-msgstr ""
-
-#: ../../chrono-cpp-library/src/chrono/updates/c_updater.cpp:353
-#: ../../chrono-cpp-library/src/chrono/updates/c_updater.cpp:430
-#, qt-format
-msgctxt "CUpdater|"
-msgid "Downloading version %1"
-msgstr ""
-
-#: ../../chrono-cpp-library/src/chrono/updates/c_updater.cpp:400
-msgctxt "CUpdater|"
-msgid ""
-"The download did not complete: the update could not be written, so check the "
-"free space in your Downloads folder. Nothing was installed. Choose Update to "
-"try again."
-msgstr ""
-
-#: ../../chrono-cpp-library/src/chrono/updates/c_updater.cpp:402
-#: ../../chrono-cpp-library/src/chrono/updates/c_updater.cpp:438
-msgctxt "CUpdater|"
-msgid ""
-"The download did not complete. Nothing was installed. Choose Update to try "
-"again."
-msgstr ""
-
-#: ../../chrono-cpp-library/src/chrono/updates/c_updater.cpp:411
-msgctxt "CUpdater|"
-msgid ""
-"The downloaded file does not match GitHub's fingerprint, so it was not kept "
-"and nothing was installed."
-msgstr ""
-
-#: ../../chrono-cpp-library/src/chrono/updates/c_updater.cpp:420
-msgctxt "CUpdater|"
-msgid ""
-"The update could not be saved. Nothing was installed. Choose Update to try "
-"again."
-msgstr ""
-
-#: ../../chrono-cpp-library/src/chrono/updates/c_updater.cpp:462
-msgctxt "CUpdater|"
-msgid ""
-"The update has changed since it was checked, so it was not installed. Choose "
-"Update to download it again."
-msgstr ""
-
-#: ../../chrono-cpp-library/src/chrono/updates/c_updater.cpp:474
-msgctxt "CUpdater|"
-msgid ""
-"The setup could not be started. It is still in its folder; choose Install to "
-"try again."
-msgstr ""
-
-#: ../../chrono-cpp-library/src/chrono/updates/c_updater.cpp:480
-#, qt-format
-msgctxt "CUpdater|"
-msgid "The program closes so that the setup of version %1 can install it…"
-msgstr ""
-
-#: ../../chrono-cpp-library/src/chrono/updates/c_updater.cpp:490
-#, qt-format
-msgctxt "CUpdater|"
-msgid ""
-"This system's software installer could not be reached: %1. Choose Install to "
-"try again."
-msgstr ""
-
-#: ../../chrono-cpp-library/src/chrono/updates/c_updater.cpp:502
-#: ../../chrono-cpp-library/src/chrono/updates/c_updater.cpp:625
-#, qt-format
-msgctxt "CUpdater|"
-msgid "Installing version %1."
-msgstr ""
-
-#: ../../chrono-cpp-library/src/chrono/updates/c_updater.cpp:570
-msgctxt "CUpdater|"
-msgid "The update was not installed. Choose Install to try again."
-msgstr ""
-
-#: ../../chrono-cpp-library/src/chrono/updates/c_updater.cpp:571
-#, qt-format
-msgctxt "CUpdater|"
-msgid "The update was not installed: %1. Choose Install to try again."
-msgstr ""
-
-#: ../../chrono-cpp-library/src/chrono/updates/c_updater.cpp:576
-#, qt-format
-msgctxt "CUpdater|"
-msgid ""
-"Version %1 has been installed.\n"
-"Restart to use the new version."
-msgstr ""
-
-#: ../../chrono-cpp-library/src/chrono/updates/c_updater.cpp:660
-#, qt-format
-msgctxt "CUpdater|"
-msgid ""
-"This copy was not installed from a package, so it cannot update itself. It "
-"is version %1."
 msgstr ""
 
 #: ../src/documents/column_numbers.cpp:78
@@ -1486,6 +578,11 @@ msgctxt "Import|"
 msgid "search command %1"
 msgstr ""
 
+#: ../src/settings_pages/indentation_page.cpp:73
+msgctxt "Indentation|"
+msgid "Tabs"
+msgstr ""
+
 #: ../src/edit_commands/insert_text.cpp:79
 #, qt-format
 msgctxt "InsertText|"
@@ -1493,36 +590,36 @@ msgid ""
 "Can't insert this text: the encoding %1 doesn't have the character \"%2\"."
 msgstr ""
 
-#: ../src/main_window.cpp:368
+#: ../src/main_window.cpp:369
 msgctxt "MainWindow|"
 msgid "Start or Stop Recording"
 msgstr ""
 
-#: ../src/main_window.cpp:1024
+#: ../src/main_window.cpp:1031
 #, qt-format
 msgctxt "MainWindow|"
 msgid "Line %1 has no number. Nothing was sorted."
 msgstr ""
 
-#: ../src/main_window.cpp:1037
+#: ../src/main_window.cpp:1044
 msgctxt "MainWindow|"
 msgid "Clear Change History"
 msgstr ""
 
-#: ../src/main_window.cpp:1038
+#: ../src/main_window.cpp:1045
 msgctxt "MainWindow|"
 msgid ""
 "The marks of changed lines go, and Undo can't go back any more. The text "
 "stays as it is."
 msgstr ""
 
-#: ../src/main_window.cpp:1077
+#: ../src/main_window.cpp:1084
 #, qt-format
 msgctxt "MainWindow|"
 msgid "%1 was pressed. Waiting for the second key..."
 msgstr ""
 
-#: ../src/main_window.cpp:1082
+#: ../src/main_window.cpp:1089
 #, qt-format
 msgctxt "MainWindow|"
 msgid "%1 is no shortcut"
@@ -4002,49 +3099,6 @@ msgctxt "Menu|"
 msgid "&Edit Macros..."
 msgstr ""
 
-#: ../../chrono-cpp-library/src/chrono/message_box/c_message_box.cpp:96
-msgctxt "QMessageBox|"
-msgid "Show Details..."
-msgstr ""
-
-#: ../../chrono-cpp-library/src/chrono/message_box/c_message_box.cpp:101
-msgctxt "QMessageBox|"
-msgid "Hide Details..."
-msgstr ""
-
-#: ../../chrono-cpp-library/src/chrono/message_box/c_message_box.cpp:1015
-#, qt-format
-msgctxt "QMessageBox|"
-msgid "<h3>About Qt</h3><p>This program uses Qt version %1.</p>"
-msgstr ""
-
-#: ../../chrono-cpp-library/src/chrono/message_box/c_message_box.cpp:1017
-#, qt-format
-msgctxt "QMessageBox|"
-msgid ""
-"<p>Qt is a C++ toolkit for cross-platform application development.</p><p>Qt "
-"provides single-source portability across all major desktop operating "
-"systems. It is also available for embedded Linux and other embedded and "
-"mobile operating systems.</p><p>Qt is available under multiple licensing "
-"options designed to accommodate the needs of our various users.</p><p>Qt "
-"licensed under our commercial license agreement is appropriate for "
-"development of proprietary/commercial software where you do not want to "
-"share any source code with third parties or otherwise cannot comply with the "
-"terms of GNU (L)GPL.</p><p>Qt licensed under GNU (L)GPL is appropriate for "
-"the development of Qt&nbsp;applications provided you can comply with the "
-"terms and conditions of the respective licenses.</p><p>Please see <a "
-"href=\"https://%2/\">%2</a> for an overview of Qt licensing.</p><p>Copyright "
-"(C) The Qt Company Ltd. and other contributors.</p><p>Qt and the Qt logo are "
-"trademarks of The Qt Company Ltd.</p><p>Qt is The Qt Company Ltd. product "
-"developed as an open source project. See <a href=\"https://%3/\">%3</a> for "
-"more information.</p>"
-msgstr ""
-
-#: ../../chrono-cpp-library/src/chrono/message_box/c_message_box.cpp:1036
-msgctxt "QMessageBox|"
-msgid "About Qt"
-msgstr ""
-
 #: ../src/documents/questions.cpp:46
 msgctxt "Questions|"
 msgid "OK"
@@ -4192,8 +3246,8 @@ msgid "Current line"
 msgstr ""
 
 #: ../src/settings_pages/caret_page.cpp:55
-#: ../src/settings_pages/indentation_page.cpp:70
-#: ../src/settings_pages/languages_page.cpp:69
+#: ../src/settings_pages/indentation_page.cpp:72
+#: ../src/settings_pages/languages_page.cpp:70
 #: ../src/settings_pages/margins_page.cpp:67
 msgctxt "Settings|"
 msgid "None"
@@ -4236,7 +3290,7 @@ msgid "Wrapped lines:"
 msgstr ""
 
 #: ../src/settings_pages/caret_page.cpp:63
-#: ../src/settings_pages/toolbar_and_menus_page.cpp:101
+#: ../src/settings_pages/toolbar_and_menus_page.cpp:102
 msgctxt "Settings|"
 msgid "Default"
 msgstr ""
@@ -4508,82 +3562,81 @@ msgctxt "Settings|"
 msgid "Extra link types:"
 msgstr ""
 
-#: ../src/settings_pages/indentation_page.cpp:63
+#: ../src/settings_pages/indentation_page.cpp:65
 msgctxt "Settings|"
 msgid "Indentation"
 msgstr ""
 
-#: ../src/settings_pages/indentation_page.cpp:69
+#: ../src/settings_pages/indentation_page.cpp:71
 msgctxt "Settings|"
 msgid "Automatic indent"
 msgstr ""
 
-#: ../src/settings_pages/indentation_page.cpp:70
+#: ../src/settings_pages/indentation_page.cpp:72
 msgctxt "Settings|"
 msgid "Basic"
 msgstr ""
 
-#: ../src/settings_pages/indentation_page.cpp:70
+#: ../src/settings_pages/indentation_page.cpp:72
 msgctxt "Settings|"
 msgid "Advanced"
 msgstr ""
 
-#: ../src/settings_pages/indentation_page.cpp:71
 #: ../src/settings_pages/tabs_page.cpp:40
 msgctxt "Settings|"
 msgid "Tabs"
 msgstr ""
 
-#: ../src/settings_pages/indentation_page.cpp:74
+#: ../src/settings_pages/indentation_page.cpp:76
 msgctxt "Settings|"
 msgid "Per language"
 msgstr ""
 
-#: ../src/settings_pages/indentation_page.cpp:88
+#: ../src/settings_pages/indentation_page.cpp:89
 msgctxt "Settings|"
 msgid "Use the general values"
 msgstr ""
 
-#: ../src/settings_pages/indentation_page.cpp:163
+#: ../src/settings_pages/indentation_page.cpp:164
 msgctxt "Settings|"
 msgid "Indent with:"
 msgstr ""
 
-#: ../src/settings_pages/indentation_page.cpp:163
+#: ../src/settings_pages/indentation_page.cpp:164
 msgctxt "Settings|"
 msgid "Tab"
 msgstr ""
 
-#: ../src/settings_pages/indentation_page.cpp:163
+#: ../src/settings_pages/indentation_page.cpp:164
 msgctxt "Settings|"
 msgid "Spaces"
 msgstr ""
 
-#: ../src/settings_pages/indentation_page.cpp:164
+#: ../src/settings_pages/indentation_page.cpp:165
 #: ../src/settings_pages/printing_page.cpp:106
 msgctxt "Settings|"
 msgid "Size:"
 msgstr ""
 
-#: ../src/settings_pages/indentation_page.cpp:164
+#: ../src/settings_pages/indentation_page.cpp:165
 #: ../src/settings_pages/search_page.cpp:54
 #: ../src/settings_pages/tabs_page.cpp:51
 msgctxt "Settings|"
 msgid "characters"
 msgstr ""
 
-#: ../src/settings_pages/indentation_page.cpp:166
+#: ../src/settings_pages/indentation_page.cpp:167
 msgctxt "Settings|"
 msgid "Backspace removes a whole indent"
 msgstr ""
 
-#: ../src/settings_pages/indentation_page.cpp:238
+#: ../src/settings_pages/indentation_page.cpp:239
 #, qt-format
 msgctxt "Settings|"
 msgid "%1 (spaces, %2)"
 msgstr ""
 
-#: ../src/settings_pages/indentation_page.cpp:238
+#: ../src/settings_pages/indentation_page.cpp:239
 #, qt-format
 msgctxt "Settings|"
 msgid "%1 (tab, %2)"
@@ -4889,8 +3942,8 @@ msgstr ""
 
 #: ../src/settings_pages/special_characters_page.cpp:45
 #: ../src/settings_pages/special_characters_page.cpp:48
-#: ../src/settings_pages/toolbar_and_menus_page.cpp:103
-#: ../src/settings_pages/toolbar_and_menus_page.cpp:107
+#: ../src/settings_pages/toolbar_and_menus_page.cpp:104
+#: ../src/settings_pages/toolbar_and_menus_page.cpp:106
 msgctxt "Settings|"
 msgid "Own color"
 msgstr ""
@@ -5150,187 +4203,187 @@ msgctxt "Settings|"
 msgid "At the document map"
 msgstr ""
 
-#: ../src/settings_pages/toolbar_and_menus_page.cpp:55
+#: ../src/settings_pages/toolbar_and_menus_page.cpp:56
 msgctxt "Settings|"
 msgid "Toolbar and menus"
 msgstr ""
 
-#: ../src/settings_pages/toolbar_and_menus_page.cpp:61
+#: ../src/settings_pages/toolbar_and_menus_page.cpp:62
 msgctxt "Settings|"
 msgid "Toolbar"
 msgstr ""
 
-#: ../src/settings_pages/toolbar_and_menus_page.cpp:94
+#: ../src/settings_pages/toolbar_and_menus_page.cpp:95
 msgctxt "Settings|"
 msgid "Show the toolbar"
 msgstr ""
 
-#: ../src/settings_pages/toolbar_and_menus_page.cpp:95
+#: ../src/settings_pages/toolbar_and_menus_page.cpp:96
 msgctxt "Settings|"
 msgid "Icons:"
 msgstr ""
 
-#: ../src/settings_pages/toolbar_and_menus_page.cpp:95
+#: ../src/settings_pages/toolbar_and_menus_page.cpp:96
 msgctxt "Settings|"
 msgid "Small"
 msgstr ""
 
-#: ../src/settings_pages/toolbar_and_menus_page.cpp:95
+#: ../src/settings_pages/toolbar_and_menus_page.cpp:96
 msgctxt "Settings|"
 msgid "Large"
 msgstr ""
 
-#: ../src/settings_pages/toolbar_and_menus_page.cpp:97
+#: ../src/settings_pages/toolbar_and_menus_page.cpp:98
 msgctxt "Settings|"
 msgid "Fluent"
 msgstr ""
 
-#: ../src/settings_pages/toolbar_and_menus_page.cpp:97
+#: ../src/settings_pages/toolbar_and_menus_page.cpp:98
 msgctxt "Settings|"
 msgid "Filled"
 msgstr ""
 
-#: ../src/settings_pages/toolbar_and_menus_page.cpp:97
+#: ../src/settings_pages/toolbar_and_menus_page.cpp:98
 msgctxt "Settings|"
 msgid "Standard"
 msgstr ""
 
-#: ../src/settings_pages/toolbar_and_menus_page.cpp:98
+#: ../src/settings_pages/toolbar_and_menus_page.cpp:99
 msgctxt "Settings|"
 msgid "Coloring:"
 msgstr ""
 
-#: ../src/settings_pages/toolbar_and_menus_page.cpp:98
+#: ../src/settings_pages/toolbar_and_menus_page.cpp:99
 msgctxt "Settings|"
 msgid "Complete"
 msgstr ""
 
-#: ../src/settings_pages/toolbar_and_menus_page.cpp:98
+#: ../src/settings_pages/toolbar_and_menus_page.cpp:99
 msgctxt "Settings|"
 msgid "Partial"
 msgstr ""
 
-#: ../src/settings_pages/toolbar_and_menus_page.cpp:100
+#: ../src/settings_pages/toolbar_and_menus_page.cpp:101
 msgctxt "Settings|"
 msgid "Color:"
 msgstr ""
 
-#: ../src/settings_pages/toolbar_and_menus_page.cpp:101
+#: ../src/settings_pages/toolbar_and_menus_page.cpp:102
 msgctxt "Settings|"
 msgid "Red"
 msgstr ""
 
-#: ../src/settings_pages/toolbar_and_menus_page.cpp:101
+#: ../src/settings_pages/toolbar_and_menus_page.cpp:102
 msgctxt "Settings|"
 msgid "Green"
 msgstr ""
 
-#: ../src/settings_pages/toolbar_and_menus_page.cpp:101
+#: ../src/settings_pages/toolbar_and_menus_page.cpp:102
 msgctxt "Settings|"
 msgid "Blue"
 msgstr ""
 
-#: ../src/settings_pages/toolbar_and_menus_page.cpp:102
+#: ../src/settings_pages/toolbar_and_menus_page.cpp:103
 msgctxt "Settings|"
 msgid "Purple"
 msgstr ""
 
-#: ../src/settings_pages/toolbar_and_menus_page.cpp:102
+#: ../src/settings_pages/toolbar_and_menus_page.cpp:103
 msgctxt "Settings|"
 msgid "Cyan"
 msgstr ""
 
-#: ../src/settings_pages/toolbar_and_menus_page.cpp:102
+#: ../src/settings_pages/toolbar_and_menus_page.cpp:103
 msgctxt "Settings|"
 msgid "Olive"
 msgstr ""
 
-#: ../src/settings_pages/toolbar_and_menus_page.cpp:102
+#: ../src/settings_pages/toolbar_and_menus_page.cpp:103
 msgctxt "Settings|"
 msgid "Yellow"
 msgstr ""
 
-#: ../src/settings_pages/toolbar_and_menus_page.cpp:103
+#: ../src/settings_pages/toolbar_and_menus_page.cpp:104
 msgctxt "Settings|"
 msgid "The desktop's accent color"
 msgstr ""
 
-#: ../src/settings_pages/toolbar_and_menus_page.cpp:63
+#: ../src/settings_pages/toolbar_and_menus_page.cpp:64
 msgctxt "Settings|"
 msgid "Menu bar"
 msgstr ""
 
-#: ../src/settings_pages/toolbar_and_menus_page.cpp:64
+#: ../src/settings_pages/toolbar_and_menus_page.cpp:65
 msgctxt "Settings|"
 msgid "Show the menu bar"
 msgstr ""
 
-#: ../src/settings_pages/toolbar_and_menus_page.cpp:65
+#: ../src/settings_pages/toolbar_and_menus_page.cpp:66
 msgctxt "Settings|"
 msgid "Show the buttons for a new tab, the list of tabs and closing the tab"
 msgstr ""
 
-#: ../src/settings_pages/toolbar_and_menus_page.cpp:66
+#: ../src/settings_pages/toolbar_and_menus_page.cpp:67
 msgctxt "Settings|"
 msgid "Status bar"
 msgstr ""
 
-#: ../src/settings_pages/toolbar_and_menus_page.cpp:67
+#: ../src/settings_pages/toolbar_and_menus_page.cpp:68
 msgctxt "Settings|"
 msgid "Show the status bar"
 msgstr ""
 
-#: ../src/settings_pages/toolbar_and_menus_page.cpp:70
+#: ../src/settings_pages/toolbar_and_menus_page.cpp:71
 msgctxt "Settings|"
 msgid "Title bar"
 msgstr ""
 
-#: ../src/settings_pages/toolbar_and_menus_page.cpp:71
+#: ../src/settings_pages/toolbar_and_menus_page.cpp:72
 msgctxt "Settings|"
 msgid "Only the file name"
 msgstr ""
 
-#: ../src/settings_pages/toolbar_and_menus_page.cpp:72
+#: ../src/settings_pages/toolbar_and_menus_page.cpp:73
 msgctxt "Settings|"
 msgid "Side panels that open again at the next start"
 msgstr ""
 
-#: ../src/settings_pages/toolbar_and_menus_page.cpp:134
+#: ../src/settings_pages/toolbar_and_menus_page.cpp:133
 msgctxt "Settings|"
 msgid "Project Panels"
 msgstr ""
 
-#: ../src/settings_pages/toolbar_and_menus_page.cpp:132
+#: ../src/settings_pages/toolbar_and_menus_page.cpp:131
 msgctxt "Settings|"
 msgid "Folder as Workspace"
 msgstr ""
 
-#: ../src/settings_pages/toolbar_and_menus_page.cpp:135
+#: ../src/settings_pages/toolbar_and_menus_page.cpp:134
 msgctxt "Settings|"
 msgid "Document Map"
 msgstr ""
 
-#: ../src/settings_pages/toolbar_and_menus_page.cpp:131
+#: ../src/settings_pages/toolbar_and_menus_page.cpp:130
 msgctxt "Settings|"
 msgid "Document List"
 msgstr ""
 
-#: ../src/settings_pages/toolbar_and_menus_page.cpp:136
+#: ../src/settings_pages/toolbar_and_menus_page.cpp:135
 msgctxt "Settings|"
 msgid "Function List"
 msgstr ""
 
-#: ../src/settings_pages/toolbar_and_menus_page.cpp:131
+#: ../src/settings_pages/toolbar_and_menus_page.cpp:130
 msgctxt "Settings|"
 msgid "Character Panel"
 msgstr ""
 
-#: ../src/settings_pages/toolbar_and_menus_page.cpp:131
+#: ../src/settings_pages/toolbar_and_menus_page.cpp:130
 msgctxt "Settings|"
 msgid "Clipboard History"
 msgstr ""
 
-#: ../src/settings_pages/toolbar_and_menus_page.cpp:137
+#: ../src/settings_pages/toolbar_and_menus_page.cpp:136
 msgctxt "Settings|"
 msgid "Panels of plugins"
 msgstr ""
@@ -5391,7 +4444,7 @@ msgctxt "Settings|"
 msgid "Mute all sounds"
 msgstr ""
 
-#: ../src/settings_pages/toolbar_and_menus_page.cpp:96
+#: ../src/settings_pages/toolbar_and_menus_page.cpp:97
 msgctxt "Settings|"
 msgid "Style:"
 msgstr ""
@@ -5770,17 +4823,17 @@ msgctxt "Settings|"
 msgid "Keep the settings in another folder"
 msgstr ""
 
-#: ../src/settings_pages/languages_page.cpp:53
+#: ../src/settings_pages/languages_page.cpp:54
 msgctxt "Settings|"
 msgid "Programming Languages"
 msgstr ""
 
-#: ../src/settings_pages/languages_page.cpp:64
+#: ../src/settings_pages/languages_page.cpp:65
 msgctxt "Settings|"
 msgid "The Language menu shows"
 msgstr ""
 
-#: ../src/settings_pages/languages_page.cpp:68
+#: ../src/settings_pages/languages_page.cpp:69
 msgctxt "Settings|"
 msgid "All"
 msgstr ""
@@ -6561,6 +5614,80 @@ msgstr ""
 #: ../src/documents/status_bar_menu.cpp:55
 msgctxt "StatusBar|"
 msgid "Edit mode"
+msgstr ""
+
+#: ../src/documents/document_status_bar.cpp:298
+#, qt-format
+msgctxt "StatusBar|"
+msgid "length: %1    lines: %2"
+msgstr ""
+
+#: ../src/documents/document_status_bar.cpp:313
+#, qt-format
+msgctxt "StatusBar|"
+msgid "Ln: %1    Col: %2    "
+msgstr ""
+
+#: ../src/documents/document_status_bar.cpp:344
+#, qt-format
+msgctxt "StatusBar|"
+msgid "Sel: %1x%2"
+msgstr ""
+
+#: ../src/documents/document_status_bar.cpp:354
+#, qt-format
+msgctxt "StatusBar|"
+msgid "Sel %1 : %2 | %3"
+msgstr ""
+
+#: ../src/documents/document_status_bar.cpp:359
+#, qt-format
+msgctxt "StatusBar|"
+msgid "Sel: %1 | %2"
+msgstr ""
+
+#: ../src/documents/document_status_bar.cpp:363
+#, qt-format
+msgctxt "StatusBar|"
+msgid "Pos: %1"
+msgstr ""
+
+#: ../src/documents/document_status_bar.cpp:374
+msgctxt "StatusBar|"
+msgid "Windows (CR LF)"
+msgstr ""
+
+#: ../src/documents/document_status_bar.cpp:377
+msgctxt "StatusBar|"
+msgid "Macintosh (CR)"
+msgstr ""
+
+#: ../src/documents/document_status_bar.cpp:380
+msgctxt "StatusBar|"
+msgid "Unix (LF)"
+msgstr ""
+
+#: ../src/documents/document_status_bar.cpp:398
+msgctxt "StatusBar|"
+msgid "OVR"
+msgstr ""
+
+#: ../src/documents/document_status_bar.cpp:398
+msgctxt "StatusBar|"
+msgid "INS"
+msgstr ""
+
+#: ../src/documents/document_status_bar.cpp:400
+msgctxt "StatusBar|"
+msgid ""
+"Overtype: typing replaces the text behind it. Click or press Insert to "
+"change."
+msgstr ""
+
+#: ../src/documents/document_status_bar.cpp:401
+msgctxt "StatusBar|"
+msgid ""
+"Insert: typing moves the text behind it. Click or press Insert to change."
 msgstr ""
 
 #: ../src/macros/step_names.cpp:44
@@ -13466,123 +12593,123 @@ msgctxt "chrono_text::KeyRows|"
 msgid "no key"
 msgstr ""
 
-#: ../src/keyboard_commands.cpp:177
+#: ../src/keyboard_commands.cpp:172
 msgctxt "chrono_text::KeyboardCommands|"
 msgid "Search settings"
 msgstr ""
 
-#: ../src/keyboard_commands.cpp:178
+#: ../src/keyboard_commands.cpp:173
 msgctxt "chrono_text::KeyboardCommands|"
 msgid "Previous section"
 msgstr ""
 
-#: ../src/keyboard_commands.cpp:179
+#: ../src/keyboard_commands.cpp:174
 msgctxt "chrono_text::KeyboardCommands|"
 msgid "Next section"
 msgstr ""
 
-#: ../src/keyboard_commands.cpp:282 ../src/keyboard_commands.cpp:308
+#: ../src/keyboard_commands.cpp:277 ../src/keyboard_commands.cpp:303
 msgctxt "chrono_text::KeyboardCommands|"
 msgid "Settings"
 msgstr ""
 
-#: ../src/keyboard_commands.cpp:282
+#: ../src/keyboard_commands.cpp:277
 msgctxt "chrono_text::KeyboardCommands|"
 msgid "Settings windows"
 msgstr ""
 
 #: ../src/import_export/shortcuts_file.cpp:245
-#: ../src/keyboard_commands.cpp:287 ../src/keyboard_commands.cpp:404
+#: ../src/keyboard_commands.cpp:282 ../src/keyboard_commands.cpp:399
 msgctxt "chrono_text::KeyboardCommands|"
 msgid "Custom"
 msgstr ""
 
-#: ../src/import_export/merged_macros.cpp:66 ../src/keyboard_commands.cpp:292
+#: ../src/import_export/merged_macros.cpp:66 ../src/keyboard_commands.cpp:287
 msgctxt "chrono_text::KeyboardCommands|"
 msgid "Macro"
 msgstr ""
 
-#: ../src/keyboard_commands.cpp:297 ../src/keyboard_commands.cpp:310
+#: ../src/keyboard_commands.cpp:292 ../src/keyboard_commands.cpp:305
 msgctxt "chrono_text::KeyboardCommands|"
 msgid "Other"
 msgstr ""
 
-#: ../src/keyboard_commands.cpp:297
+#: ../src/keyboard_commands.cpp:292
 msgctxt "chrono_text::KeyboardCommands|"
 msgid "User-interface scaling"
 msgstr ""
 
-#: ../src/keyboard_commands.cpp:298
+#: ../src/keyboard_commands.cpp:293
 msgctxt "chrono_text::KeyboardCommands|"
 msgid "Text area"
 msgstr ""
 
-#: ../src/keyboard_commands.cpp:308
+#: ../src/keyboard_commands.cpp:303
 msgctxt "chrono_text::KeyboardCommands|"
 msgid "Settings menu"
 msgstr ""
 
-#: ../src/keyboard_commands.cpp:404
+#: ../src/keyboard_commands.cpp:399
 msgctxt "chrono_text::KeyboardCommands|"
 msgid "Add Shortcut"
 msgstr ""
 
-#: ../src/keyboard_commands.cpp:404
+#: ../src/keyboard_commands.cpp:399
 msgctxt "chrono_text::KeyboardCommands|"
 msgid "Custom text"
 msgstr ""
 
-#: ../src/keyboard_commands.cpp:404
+#: ../src/keyboard_commands.cpp:399
 msgctxt "chrono_text::KeyboardCommands|"
 msgid "Change this text"
 msgstr ""
 
-#: ../src/keyboard_commands.cpp:404
+#: ../src/keyboard_commands.cpp:399
 msgctxt "chrono_text::KeyboardCommands|"
 msgid "Delete this text"
 msgstr ""
 
-#: ../src/keyboard_commands.cpp:480
+#: ../src/keyboard_commands.cpp:475
 msgctxt "chrono_text::KeyboardCommands|"
 msgid "Keyboard Shortcuts"
 msgstr ""
 
-#: ../src/settings_pages/language_fields.cpp:197
+#: ../src/settings_pages/language_fields.cpp:198
 msgctxt "chrono_text::LanguageFields|"
 msgid "Extensions of the language:"
 msgstr ""
 
-#: ../src/settings_pages/language_fields.cpp:197
+#: ../src/settings_pages/language_fields.cpp:198
 msgctxt "chrono_text::LanguageFields|"
 msgid "Your own extensions:"
 msgstr ""
 
-#: ../src/settings_pages/language_fields.cpp:197
+#: ../src/settings_pages/language_fields.cpp:198
 msgctxt "chrono_text::LanguageFields|"
 msgid "Kind of keyword:"
 msgstr ""
 
-#: ../src/settings_pages/language_fields.cpp:197
+#: ../src/settings_pages/language_fields.cpp:198
 msgctxt "chrono_text::LanguageFields|"
 msgid "Keywords of the language:"
 msgstr ""
 
-#: ../src/settings_pages/language_fields.cpp:197
+#: ../src/settings_pages/language_fields.cpp:198
 msgctxt "chrono_text::LanguageFields|"
 msgid "Your own keywords:"
 msgstr ""
 
-#: ../src/settings_pages/language_fields.cpp:217
+#: ../src/settings_pages/language_fields.cpp:218
 msgctxt "chrono_text::LanguageFields|"
 msgid "Separated by spaces"
 msgstr ""
 
-#: ../src/settings_pages/language_fields.cpp:218
+#: ../src/settings_pages/language_fields.cpp:219
 msgctxt "chrono_text::LanguageFields|"
 msgid "Separated by spaces or lines"
 msgstr ""
 
-#: ../src/settings_pages/language_fields.cpp:242
+#: ../src/settings_pages/language_fields.cpp:243
 #, qt-format
 msgctxt "chrono_text::LanguageFields|"
 msgid ""

@@ -34,9 +34,10 @@
 #include <QVBoxLayout>
 
 // --- Version ------------------------------------------------------------
-// toolbar_and_menus_page.cpp 1.2.164
+// toolbar_and_menus_page.cpp 1.3.176
 
 // --- Version history ----------------------------------------------------
+// v1.3.176: The colors can be read whole
 // v1.2.164: No color of the text stands in the code: it comes from the root editor themes
 // v1.0.144: The grey button of the own color shows the color that is chosen
 // v1.0.133: Uses the Chrono C++ library
@@ -101,8 +102,6 @@ void ToolbarAndMenusPage::addToolbarGroup(QVBoxLayout *group)
                    {QT_TRANSLATE_NOOP("Settings", "Default"), QT_TRANSLATE_NOOP("Settings", "Red"), QT_TRANSLATE_NOOP("Settings", "Green"), QT_TRANSLATE_NOOP("Settings", "Blue"),
                     QT_TRANSLATE_NOOP("Settings", "Purple"), QT_TRANSLATE_NOOP("Settings", "Cyan"), QT_TRANSLATE_NOOP("Settings", "Olive"), QT_TRANSLATE_NOOP("Settings", "Yellow"),
                     QT_TRANSLATE_NOOP("Settings", "The desktop's accent color"), QT_TRANSLATE_NOOP("Settings", "Own color")}, 0, nullptr, Place::Indented);
-    constexpr int leastListWidth = 120;  // before the page is too wide
-    setScaledMinimumWidth(m_color, leastListWidth);
     m_ownColor = new ColorChoice;
     showTranslated(m_ownColor, [this] { m_ownColor->setName(QCoreApplication::translate("Settings", "Own color")); });
     auto *row = static_cast<QBoxLayout *>(m_color->parentWidget()->layout());

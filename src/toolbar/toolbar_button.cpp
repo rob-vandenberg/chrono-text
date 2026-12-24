@@ -25,9 +25,10 @@
 #include <QRegularExpression>
 
 // --- Version ------------------------------------------------------------
-// toolbar_button.cpp 1.0.133
+// toolbar_button.cpp 1.3.176
 
 // --- Version history ----------------------------------------------------
+// v1.3.176: Chrono Text in twelve more languages
 // v1.0.133: Uses the Chrono C++ library
 // v0.2.120: A key of the number pad has one name, as Ctrl+Num+ and Ctrl+Num1
 // v0.2.87: Initial release
@@ -56,10 +57,9 @@ QString ToolbarButton::name() const
 {
     if (m_name != nullptr)
         return QCoreApplication::translate("Toolbar", m_name);
-    static const QRegularExpression letterMark(QStringLiteral("&(.)"));
     // The dots of an item that opens a window, and what some items say behind their name, such as "(Ctrl+Mouse Wheel Up)".
     static const QRegularExpression behind(QStringLiteral("(\\.\\.\\.|…|\\s*\\([^()]*\\))$"));
-    return m_item->text().replace(letterMark, QStringLiteral("\\1")).remove(behind);
+    return withoutLetter(m_item->text()).remove(behind);
 }
 
 void ToolbarButton::follow()

@@ -23,9 +23,10 @@
 #endif
 
 // --- Version ------------------------------------------------------------
-// application_setup.cpp 1.2.174
+// application_setup.cpp 1.3.176
 
 // --- Version history ----------------------------------------------------
+// v1.3.176: Noto Sans JP where the computer has no Japanese font
 // v1.2.174: On Windows the program's own arguments are read as Windows gives them, and its own words are used
 // v1.2.162: Comment: the window is called Preferences
 // v1.2.156: Without the header of CMessageBox, which it did not use
@@ -45,6 +46,28 @@
 //         Appearance
 // v0.0.5: Initial release: the names, the settings' place and the language
 
+namespace {
+
+// Japanese needs a font with its characters. A computer without one gets the Noto Sans JP that comes with the program,
+// for this program only: nothing is installed into the system. It only fills in what the other fonts don't have.
+void useJapaneseFontWhenMissing()
+{
+    if (!QFontDatabase::families(QFontDatabase::Japanese).isEmpty())
+        return;
+    const QDir fonts(QDir(QCoreApplication::applicationDirPath()).filePath(QStringLiteral("fonts")));
+    for (const QString &file : {QStringLiteral("NotoSansJP-Regular.otf"), QStringLiteral("NotoSansJP-Bold.otf")}) {
+        const int id = QFontDatabase::addApplicationFont(fonts.filePath(file));
+        for (const QString &family : QFontDatabase::applicationFontFamilies(id)) {
+            for (const QChar::Script script : {QChar::Script_Common, QChar::Script_Han, QChar::Script_Hiragana, QChar::Script_Katakana}) {
+                if (!QFontDatabase::applicationFallbackFontFamilies(script).contains(family))
+                    QFontDatabase::addApplicationFallbackFontFamily(script, family);
+            }
+        }
+    }
+}
+
+} // namespace
+
 void setUpApplication()
 {
     QApplication::setOrganizationName(QStringLiteral("chrono-text"));
@@ -62,6 +85,7 @@ void setUpApplication()
                              ":/fonts/roboto-mono/RobotoMono-Regular.ttf", ":/fonts/roboto-mono/RobotoMono-Bold.ttf",
                              ":/fonts/roboto-mono/RobotoMono-Italic.ttf", ":/fonts/roboto-mono/RobotoMono-BoldItalic.ttf"})
         QFontDatabase::addApplicationFont(QLatin1String(file));
+    useJapaneseFontWhenMissing();
     // The library's look: the program's text in Noto Sans 10pt, never the desktop's font or size
     // (cpp-application-requirements.md, sections 10.1 item 4 and 14); the message boxes and the windows with sections drawn
     // at the program's UI scaling with its own icons (section 2.1); every menu and dropdown list inside its window.

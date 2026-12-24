@@ -40,9 +40,10 @@
 #include <functional>
 
 // --- Version ------------------------------------------------------------
-// document_status_bar.cpp 1.0.139
+// document_status_bar.cpp 1.3.176
 
 // --- Version history ----------------------------------------------------
+// v1.3.176: Its texts are translated
 // v1.0.139: Localization is called Regional Formats
 // v0.2.109: Says that a macro runs
 // v0.2.106: Says that a macro is recorded
@@ -294,7 +295,7 @@ void DocumentStatusBar::showSize()
     // The length is the number of bytes of the text as UTF-8, which is how the text area holds it.
     const QString length = number(area->send(SCI_GETLENGTH));
     const QString lines = number(area->send(SCI_GETLINECOUNT));
-    m_sections->setText(Sections::Size, translated("length: %1    lines: %2").arg(length, lines),
+    m_sections->setText(Sections::Size, translated(QT_TRANSLATE_NOOP("StatusBar", "length: %1    lines: %2")).arg(length, lines),
                         length + QStringLiteral(" / ") + lines);
 }
 
@@ -309,7 +310,7 @@ void DocumentStatusBar::showPosition()
     const auto main = static_cast<Scintilla::uptr_t>(area->send(SCI_GETMAINSELECTION));
     const auto pastEnd = area->send(SCI_SELECTIONISRECTANGLE) != 0 ? 0 : area->send(SCI_GETSELECTIONNCARETVIRTUALSPACE, main);
     const auto column = area->send(SCI_GETCOLUMN, static_cast<Scintilla::uptr_t>(caret)) + pastEnd;
-    const QString place = translated("Ln: %1    Col: %2    ").arg(number(line + 1), number(column + 1));
+    const QString place = translated(QT_TRANSLATE_NOOP("StatusBar", "Ln: %1    Col: %2    ")).arg(number(line + 1), number(column + 1));
     const auto selections = area->send(SCI_GETSELECTIONS);
     auto charactersOf = [area](Scintilla::sptr_t index) {
         return area->send(SCI_COUNTCHARACTERS, static_cast<Scintilla::uptr_t>(area->send(SCI_GETSELECTIONNSTART, static_cast<Scintilla::uptr_t>(index))),
@@ -340,7 +341,7 @@ void DocumentStatusBar::showPosition()
             widest = qMax(widest, characters);
         }
         const QString sum = (even ? QStringLiteral(" = ") : QStringLiteral(" -> ")) + number(total);
-        selection = translated("Sel: %1x%2").arg(number(selections), number(widest)) + sum;
+        selection = translated(QT_TRANSLATE_NOOP("StatusBar", "Sel: %1x%2")).arg(number(selections), number(widest)) + sum;
         briefSelection = number(selections) + QLatin1Char('x') + number(widest) + sum;
     } else if (selections > 1) {
         Scintilla::sptr_t characters = 0;
@@ -350,16 +351,16 @@ void DocumentStatusBar::showPosition()
             lines += linesOf(index);
         }
         const QString linesText = selections > mostSelectionsWithLines ? QStringLiteral("...") : number(lines);
-        selection = translated("Sel %1 : %2 | %3").arg(number(selections), number(characters), linesText);
+        selection = translated(QT_TRANSLATE_NOOP("StatusBar", "Sel %1 : %2 | %3")).arg(number(selections), number(characters), linesText);
         briefSelection = number(selections) + QStringLiteral(" : ") + number(characters) + QStringLiteral(" | ") + linesText;
     } else if (area->send(SCI_GETSELECTIONEMPTY) == 0) {
         const QString characters = number(charactersOf(0));
         const QString lines = number(linesOf(0));
-        selection = translated("Sel: %1 | %2").arg(characters, lines);
+        selection = translated(QT_TRANSLATE_NOOP("StatusBar", "Sel: %1 | %2")).arg(characters, lines);
         briefSelection = characters + QStringLiteral(" | ") + lines;
     } else {
         briefSelection = number(caret + 1);
-        selection = translated("Pos: %1").arg(briefSelection);
+        selection = translated(QT_TRANSLATE_NOOP("StatusBar", "Pos: %1")).arg(briefSelection);
     }
     m_sections->setText(Sections::Position, place + selection, briefPlace + briefSelection);
 }
@@ -370,13 +371,13 @@ void DocumentStatusBar::showLineEnding()
         return;
     switch (m_document->lineEnding()) {
     case SC_EOL_CRLF:
-        m_sections->setText(Sections::LineEnding, translated("Windows (CR LF)"), QStringLiteral("CR LF"));
+        m_sections->setText(Sections::LineEnding, translated(QT_TRANSLATE_NOOP("StatusBar", "Windows (CR LF)")), QStringLiteral("CR LF"));
         break;
     case SC_EOL_CR:
-        m_sections->setText(Sections::LineEnding, translated("Macintosh (CR)"), QStringLiteral("CR"));
+        m_sections->setText(Sections::LineEnding, translated(QT_TRANSLATE_NOOP("StatusBar", "Macintosh (CR)")), QStringLiteral("CR"));
         break;
     default:
-        m_sections->setText(Sections::LineEnding, translated("Unix (LF)"), QStringLiteral("LF"));
+        m_sections->setText(Sections::LineEnding, translated(QT_TRANSLATE_NOOP("StatusBar", "Unix (LF)")), QStringLiteral("LF"));
         break;
     }
 }
@@ -394,10 +395,10 @@ void DocumentStatusBar::showTypingMode()
     if (m_document == nullptr)
         return;
     const bool isOver = m_document->textArea()->send(SCI_GETOVERTYPE) != 0;
-    m_sections->setText(Sections::TypingMode, isOver ? translated("OVR") : translated("INS"));
+    m_sections->setText(Sections::TypingMode, isOver ? translated(QT_TRANSLATE_NOOP("StatusBar", "OVR")) : translated(QT_TRANSLATE_NOOP("StatusBar", "INS")));
     m_sections->setHelp(Sections::TypingMode,
-                        isOver ? translated("Overtype: typing replaces the text behind it. Click or press Insert to change.")
-                               : translated("Insert: typing moves the text behind it. Click or press Insert to change."));
+                        isOver ? translated(QT_TRANSLATE_NOOP("StatusBar", "Overtype: typing replaces the text behind it. Click or press Insert to change."))
+                               : translated(QT_TRANSLATE_NOOP("StatusBar", "Insert: typing moves the text behind it. Click or press Insert to change.")));
 }
 
 void DocumentStatusBar::sectionClicked(Sections::Section section, const QPoint &globalPosition)

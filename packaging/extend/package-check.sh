@@ -6,9 +6,10 @@
 # Copyright (C) 2026 Rob Vandenberg
 #
 # --- Version ------------------------------------------------------------
-# package-check.sh 1.1.152
+# package-check.sh 1.3.176
 #
 # --- Version history ----------------------------------------------------
+# v1.3.176: The Japanese font and its licence
 # v1.1.152: The desktop entry names the file types, text/plain among them, for Open With
 # v1.0.137: The TLS plugin and OpenSSL, so the update reaches GitHub
 # v0.2.116: The fonts Source Code Pro and Roboto Mono and their licences
@@ -35,6 +36,10 @@ grep -q "^MimeType=.*text/plain;" /usr/share/applications/chrono-text.desktop ||
 [ -s /opt/chrono-text/licences/lexilla/License.txt ] || { echo "LEXILLA'S LICENCE IS MISSING"; exit 1; }
 [ -s /opt/chrono-text/licences/boost-regex/BSL-1.0.txt ] || { echo "THE LICENCE OF BOOST.REGEX IS MISSING"; exit 1; }
 [ -s /opt/chrono-text/licences/noto-fonts/OFL.txt ] || { echo "THE FONTS LICENCE IS MISSING"; exit 1; }
+[ -s /opt/chrono-text/licences/noto-fonts/NotoSansCJK-OFL.txt ] || { echo "THE JAPANESE FONT'S LICENCE IS MISSING"; exit 1; }
+for file in NotoSansJP-Regular.otf NotoSansJP-Bold.otf; do
+    [ -s "/opt/chrono-text/fonts/$file" ] || { echo "THE JAPANESE FONT fonts/$file IS MISSING"; exit 1; }
+done
 [ -s /opt/chrono-text/licences/cascadia-fonts/OFL.txt ] || { echo "THE LICENCE OF CASCADIA IS MISSING"; exit 1; }
 [ -s /opt/chrono-text/licences/source-code-pro-fonts/LICENSE.md ] || { echo "THE LICENCE OF SOURCE CODE PRO IS MISSING"; exit 1; }
 [ -s /opt/chrono-text/licences/roboto-mono-fonts/OFL.txt ] || { echo "THE LICENCE OF ROBOTO MONO IS MISSING"; exit 1; }

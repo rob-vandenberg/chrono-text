@@ -71,8 +71,10 @@ The detailed features are worked out with the owner in brainstorms, and added he
 
 ### Languages
 
-1. Every text the user sees can be translated; the program is written in US English, and US English is the only
-   language carried for now. The other languages come at a milestone.
+1. Every text the user sees is translated; the program is written in US English and comes in twelve more languages: Danish, Dutch, British
+   English, Finnish, French, German, Italian, Japanese, Norwegian, Portuguese (Portugal), Spanish and Swedish. Preferences › General chooses the
+   language. The names of keys are those that Qt's menus show in the same language. No menu and no window has an underlined letter twice, and where
+   a language has too few letters, some items have none. Noto Sans JP comes with the program and is used only where the computer has no Japanese font.
 2. A change of language shows at once in every menu, without a restart.
 3. At start the program shows the stored language when it has it, else the computer's language when it has it, else
    US English.
@@ -391,7 +393,7 @@ to 4), and the owner's decisions.
    scaling; at 100% its content opens at 760 x 600 and is never smaller, and never lower than General needs without a scroll bar. Keyboard Shortcuts opens at 760 x 600 and is never smaller; the Theme Editor opens at 854 x 790 and is never smaller than 760 x 600. A size the person gave a window earlier is kept; only the smallest size applies to it. The buttons under the page always have the same room between them, at every scaling; the window is never narrower than they need.
    No page of Preferences, Keyboard Shortcuts or the Theme Editor has a scroll bar at the bottom at the first size of its window, also with a wider font
    or in a language with longer words: the fields for a folder or an address take the room in their row and get narrower first, down to about 120 pixels at
-   100%, and long words go on a second line. The one exception: in the Preferences window at its first width of 760, with both a wider font and longer words, a page may scroll sideways (the owner, Q115).
+   100%, and long words go on a second line. Where a page needs more room, the window is wider: never narrower than its widest page needs (decision 643).
 4. Settings › Preferences... (after Language, Ctrl+,) opens the window, or brings the open one to the front.
    Leaving the program asks about unsaved changes in it first. The window always stays above the main window, which stays
    usable, and not above other programs; it can be maximized, not minimized (the owner, 23 December 2026). Of it, Find and the questions, what

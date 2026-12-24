@@ -6,9 +6,10 @@
 # Copyright (C) 2026 Rob Vandenberg
 #
 # --- Version ------------------------------------------------------------
-# build_in_container.sh 1.2.154
+# build_in_container.sh 1.3.176
 #
 # --- Version history ----------------------------------------------------
+# v1.3.176: The licence of the Japanese font
 # v1.2.154: The theme files, which stand with the tests now
 # v1.0.137: Qt's tls plugins, so the update reaches GitHub
 # v0.2.116: The licences of Source Code Pro and Roboto Mono
@@ -131,7 +132,7 @@ licence qt /work/packaging/licences/LGPL-3.0.txt /work/packaging/licences/GPL-3.
 licence scintilla /work/third_party/scintilla/License.txt
 licence lexilla /work/third_party/lexilla/License.txt
 licence boost-regex /work/packaging/licences/BSL-1.0.txt
-licence noto-fonts /work/fonts/OFL.txt
+licence noto-fonts /work/fonts/OFL.txt /work/fonts/NotoSansCJK-OFL.txt
 licence cascadia-fonts /work/fonts/cascadia/OFL.txt
 licence source-code-pro-fonts /work/fonts/source-code-pro/LICENSE.md
 licence roboto-mono-fonts /work/fonts/roboto-mono/OFL.txt
