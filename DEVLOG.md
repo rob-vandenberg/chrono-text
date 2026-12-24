@@ -785,3 +785,7 @@ $(LONG_DATE) and %date_long% write it; `text_words::inWords` is gone. Who change
 
 Preferences › Regional Formats (chrono-cpp-library 7.0.90): the fields of the short and the long date start at the same place, and the frame around them keeps its height with
 or without "Follow the system".
+
+## 1.2.169 (24 December 2026)
+
+Preferences › Regional Formats (chrono-cpp-library 7.0.91): the same small gap stands above "Short date" as above "Long date".
