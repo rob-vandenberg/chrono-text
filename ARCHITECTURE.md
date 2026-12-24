@@ -418,3 +418,5 @@ C++20, Qt 6 Widgets, built with CMake.
     extensions, and lets Windows close a running Chrono Text, which keeps its texts through `commitDataRequest()`.
 224. `src/view/kept_window_places.*`: the windows that are made anew each time they open, those for files, folders, colors and printing, call `keep(window, kind)` right before they show. It keeps size and place in the
     settings of the program under `window-places/<kind>` through `chrono::keepPlaceOfDialog()` of the library. The main window names the settings once; without settings, as in most tests, nothing is kept.
+225. The sizes of the document tabs stand in `DocumentTabBar` (the height, the smallest width and the text). `TabRoomStyle` (`src/documents/tab_room_style.*`) lies between Fusion and the scaled style of the library, set by `Appearance`, and
+    tells Qt for these tabs how much room there is between the border and what is in the tab, at the sides and above and below.

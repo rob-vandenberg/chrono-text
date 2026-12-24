@@ -25,11 +25,13 @@
 #include <QVariant>
 
 #include <functional>
+#include <optional>
 
 // --- Version ------------------------------------------------------------
-// document_tab_bar.h 0.3.127
+// document_tab_bar.h 1.3.181
 
 // --- Version history ----------------------------------------------------
+// v1.3.181: roomAround
 // v0.3.127: A tab dragged out of the window can go to another instance
 // v0.2.83: Whether its area is in use, and a tab dragged away
 // v0.2.82: Colors, large tabs, a menu, a middle click and what is under the mouse; what a tab looks like, for the board
@@ -48,6 +50,8 @@ public:
     explicit DocumentTabBar(QWidget *parent = nullptr);
 
     void setSettings(const TabSettings &settings);
+    // Pixels at 100% between the border of a tab and what is in it, at each side and above and below; none is what the style has.
+    std::optional<QSize> roomAround() const;
     // Places everything in the tabs again: their icons and buttons have another size.
     void placeTabs();
     // For a press on a button in this tab: whether it is the second click of a double click whose first one chose the tab. That click

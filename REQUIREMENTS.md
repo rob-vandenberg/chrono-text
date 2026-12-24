@@ -1022,7 +1022,9 @@ to 4), and the owner's decisions.
    1. Hide: no tabs; the title of the window names the file.
    2. Several rows: as many rows as the tabs need, at most half of the window; then they scroll.
    3. Vertical: the tabs stand one below the other at the left side. The width can be dragged, and is kept. It goes before Several rows, which is grey then.
-   4. Small tabs (on): off makes the tabs higher, with larger text.
+   4. Small tabs (on), in pixels at a scale of 100% (the owner, 24 December 2026). Off: a tab is 32 high and at least 140 wide, with the normal text of the program. On: it is 12% smaller, 28 high and at least 120 wide, and its text is 6% smaller.
+      There are always at least 6 pixels between the left and right border of a tab and what is in it. A name is never cut, and never stands over a sign or a button, to keep a tab small: the tab becomes wider.
+      The heights and the text are the same in Several rows and in Vertical. In Vertical a tab is as wide as the column, so the smallest widths don't count there.
    5. Lock the order: a tab can't be dragged. The commands that move it still do.
    6. Longest name, 0 is no limit: a longer name is cut in the middle with "...", so that the extension stays; the hint has the whole path.
    7. Only the pin of pinned tabs: the other tabs have no pin button.

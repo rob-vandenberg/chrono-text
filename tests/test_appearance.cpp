@@ -22,9 +22,10 @@
 #include <QtTest>
 
 // --- Version ------------------------------------------------------------
-// test_appearance.cpp 1.3.176
+// test_appearance.cpp 1.3.181
 
 // --- Version history ----------------------------------------------------
+// v1.3.181: The small tabs have less room at their sides
 // v1.3.176: Chrono Text in twelve more languages
 // v1.2.172: Also runs on Windows
 // v1.1.153: The colours are those of the library's built-in themes
@@ -75,7 +76,7 @@ void TestAppearance::theDarkThemeUsesTheChronoPalette()
     QCOMPARE(QApplication::palette("QMenu").color(QPalette::Window), chrono_text::ColourTable::dark().colour(chrono_text::ColourRole::MenuBackground));
     const auto *scaled = qobject_cast<QProxyStyle *>(QApplication::style());
     QVERIFY(scaled != nullptr);
-    QCOMPARE(scaled->baseStyle()->name(), QStringLiteral("fusion"));
+    QCOMPARE(qobject_cast<QProxyStyle*>(scaled->baseStyle())->baseStyle()->name(), QStringLiteral("fusion"));
 }
 
 void TestAppearance::theLightThemeUsesTheChronoPalette()

@@ -21,6 +21,7 @@
 #include "documents/document_tabs.h"
 #include "main_window.h"
 #include "settings/appearance.h"
+#include "chrono/look/exact_font.h"
 #include "chrono/look/window_colours.h"
 #include "chrono_library.h"
 #include "tabs/tab_board.h"
@@ -47,13 +48,15 @@
 #include <QTreeWidget>
 #include <QWindow>
 
+#include <cmath>
 #include <functional>
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_tabs.cpp 1.2.172
+// test_tabs.cpp 1.3.181
 
 // --- Version history ----------------------------------------------------
+// v1.3.181: Smaller tabs
 // v1.2.172: Also runs on Windows
 // v1.1.153: The colours of the tabs, in every form and in both themes
 // v1.0.133: Uses the Chrono C++ library
@@ -69,6 +72,7 @@ class TestTabs : public QObject
     Q_OBJECT
 
 private slots:
+    void initTestCase() { setUpApplication(); }  // the font of the program
     void init();
     void cleanup();
 
@@ -91,7 +95,10 @@ private slots:
     void theButtonsWorkOnTheBoard();
     void dragging_data();
     void dragging();
-    void largeTabsAreHigher();
+    void bigAndSmallTabs_data();
+    void bigAndSmallTabs();
+    void nothingTouchesTheBorder_data();
+    void nothingTouchesTheBorder();
     void longNames_data();
     void longNames();
     void onlyPinnedTabsHaveAPin();
@@ -521,16 +528,79 @@ void TestTabs::dragging()
     QCOMPARE(currentName(), QString("file 1.txt"));
 }
 
-void TestTabs::largeTabsAreHigher()
+void TestTabs::bigAndSmallTabs_data()
 {
+    QTest::addColumn<int>("scale");
+    for (const int scale : {100, 150, 200})
+        QTest::addRow("%d%%", scale) << scale;
+}
+
+void TestTabs::bigAndSmallTabs()
+{
+    QFETCH(int, scale);
     open(2);
-    const QSize small = bar()->tabRect(0).size();
-    const QFont font = bar()->font();
+    m_appearance->setScale(scale);
+    QCoreApplication::processEvents();
+    const auto size = [scale](int width, int height) { return QSize(width * scale / 100, height * scale / 100); };
+    const double text = exactPixelSize(QApplication::font());
+    // Small is the default. The names are short, so the smallest width counts.
+    QCOMPARE(bar()->tabRect(0).size(), size(120, 28));
+    QVERIFY(std::abs(exactPixelSize(bar()->font()) - text * 0.94) < 0.02);
     use([](TabSettings &settings) { settings.isSmall = false; });
-    QVERIFY(bar()->tabRect(0).height() > small.height() && bar()->height() > small.height());
-    use([](TabSettings &settings) { settings.isSmall = true; });
-    QCOMPARE(bar()->tabRect(0).size(), small);
-    QCOMPARE(bar()->font(), font);
+    QCOMPARE(bar()->tabRect(0).size(), size(140, 32));
+    QCOMPARE(exactPixelSize(bar()->font()), text);
+    // The same in several rows; in a column the width is that of the column.
+    for (const bool isSmall : {false, true}) {
+        use([isSmall](TabSettings &settings) { settings.isSmall = isSmall; settings.hasRows = true; settings.isVertical = false; });
+        QCOMPARE(board()->tabRect(0).size(), isSmall ? size(120, 28) : size(140, 32));
+        use([](TabSettings &settings) { settings.isVertical = true; });
+        QCOMPARE(board()->tabRect(0).size(), QSize(board()->viewport()->width(), size(0, isSmall ? 28 : 32).height()));
+    }
+}
+
+void TestTabs::nothingTouchesTheBorder_data()
+{
+    QTest::addColumn<int>("scale");
+    QTest::addColumn<bool>("isSmall");
+    for (const int scale : {100, 125, 150, 175, 200}) {
+        QTest::addRow("small, %d%%", scale) << scale << true;
+        QTest::addRow("big, %d%%", scale) << scale << false;
+    }
+}
+
+void TestTabs::nothingTouchesTheBorder()
+{
+    QFETCH(int, scale);
+    QFETCH(bool, isSmall);
+    open(2);
+    m_appearance->setScale(scale);
+    use([isSmall](TabSettings &settings) { settings.isSmall = isSmall; });
+    const int least = 6 * scale / 100;
+    for (const QString &name : {QString("a.txt"), QString("a rather long name of a file that is open.txt")}) {
+        for (Document *document : tabs()->documents()) {
+            document->setPath(m_folder->filePath(name));
+            document->setPinned(true);
+        }
+        m_window->textArea()->send(SCI_INSERTTEXT, 0, reinterpret_cast<Scintilla::sptr_t>("x"));  // the dot
+        QCoreApplication::processEvents();
+        for (int index = 0; index < bar()->count(); ++index) {
+            const QRect tab = bar()->tabRect(index);
+            int start = tab.left() + least;
+            if (const QWidget *dot = bar()->tabButton(index, QTabBar::LeftSide)) {
+                QVERIFY(dot->x() >= start);
+                start = dot->geometry().right() + 1;
+            }
+            const QRect buttons = bar()->tabButton(index, QTabBar::RightSide)->geometry();
+            QVERIFY(buttons.right() < tab.right() + 1 - least + 1);
+            QVERIFY(buttons.top() >= tab.top() && buttons.bottom() <= tab.bottom());
+            QStyleOptionTab look = bar()->lookOf(index);
+            look.rect = tab;
+            const QRect room = bar()->style()->subElementRect(QStyle::SE_TabBarTabText, &look, bar());
+            QVERIFY(room.height() >= bar()->fontMetrics().height());  // else the tails of g and p are cut
+            QVERIFY(room.width() >= bar()->fontMetrics().horizontalAdvance(name));
+            QVERIFY2(buttons.left() - start >= bar()->fontMetrics().horizontalAdvance(name), qPrintable(name));
+        }
+    }
 }
 
 void TestTabs::longNames_data()

@@ -18,6 +18,7 @@
 
 #include "settings/appearance.h"
 
+#include "documents/tab_room_style.h"
 #include "language_switch.h"
 #include "chrono/look/program_scale.h"
 #include "chrono_library.h"
@@ -37,9 +38,10 @@
 #include <iterator>
 
 // --- Version ------------------------------------------------------------
-// appearance.cpp 1.2.162
+// appearance.cpp 1.3.181
 
 // --- Version history ----------------------------------------------------
+// v1.3.181: The room around what is in a tab: TabRoomStyle
 // v1.2.162: Comment: the window is called Preferences
 // v1.1.153: The library shows the theme: its colours, the palette and that of the menus
 // v1.0.133: Uses the Chrono C++ library
@@ -96,7 +98,7 @@ Appearance::Appearance(QSettings& settings, std::optional<Theme> asked, QObject*
 void Appearance::useProgramStyle()
 {
     if (qobject_cast<ScaledStyle*>(QApplication::style()) == nullptr) {
-        QApplication::setStyle(new ScaledStyle(QStyleFactory::create(QStringLiteral("Fusion"))));
+        QApplication::setStyle(new ScaledStyle(new TabRoomStyle(QStyleFactory::create(QStringLiteral("Fusion")))));
     }
     // setStyle() gives each kind of widget the desktop's own font for it (menus, tooltips, lists, buttons and more),
     // over the program's font. Setting the program's font takes every one of those away.

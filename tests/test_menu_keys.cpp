@@ -59,9 +59,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_menu_keys.cpp 1.2.156
+// test_menu_keys.cpp 1.3.181
 
 // --- Version history ----------------------------------------------------
+// v1.3.181: The small tabs have less room at their sides
 // v1.2.156: The boxes are a CDialogBox; the tabs have the colours of the theme in use
 // v1.0.133: Uses the Chrono C++ library
 // v0.2.112: The letters of windows show with Alt only
@@ -534,7 +535,7 @@ void TestMenuKeys::theTabInFrontHasItsOwnBackground()
     const auto colour = [tabs](int index) {
         QCoreApplication::processEvents();
         const QRect tab = tabs->tabRect(index);
-        return tabs->grab().toImage().pixelColor(tab.left() + chrono_text::scaledSize(8), tab.center().y()).name().toUpper();
+        return tabs->grab().toImage().pixelColor(tab.left() + chrono_text::scaledSize(4), tab.center().y()).name().toUpper();
     };
     // The colours of the theme in use.
     const auto themes = [tabs](chrono_text::ColourRole role) { return chrono_text::coloursOf(tabs).colour(role).name().toUpper(); };

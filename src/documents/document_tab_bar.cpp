@@ -18,6 +18,7 @@
 
 #include "documents/document_tab_bar.h"
 
+#include "chrono/look/exact_font.h"
 #include "chrono/look/program_scale.h"
 #include "chrono_library.h"
 #include "chrono/look/scaled_style.h"
@@ -37,12 +38,14 @@
 #include <QStyle>
 #include <QStyleHints>
 
+#include <algorithm>
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// document_tab_bar.cpp 1.1.153
+// document_tab_bar.cpp 1.3.181
 
 // --- Version history ----------------------------------------------------
+// v1.3.181: Big tabs as the small ones were, small tabs 12% smaller with text 6% smaller, and a smallest width for both
 // v1.1.153: The tabs in the two tab colours of the theme; the others are dimmed with their own colour
 // v1.0.133: Uses the Chrono C++ library
 // v0.3.127: A tab dragged out of the window can go to another instance
@@ -58,8 +61,13 @@ namespace chrono_text {
 namespace {
 
 constexpr int barHeight = 3;       // pixels at 100%
-constexpr int largeExtra = 6;      // a large tab is this much higher
-constexpr double largeText = 1.15;
+// A small tab is 12% smaller than a big one, its text only 6% (the owner, 24 December 2026).
+constexpr QSize leastBig(140, 32);
+constexpr QSize leastSmall(120, 28);
+constexpr double smallText = 0.94;
+constexpr int leastAround = 2;     // above and below the text
+// Between the border of a small tab and what is in it. At least 6 at the sides is asked; at some scales Qt's places are rounded to one less.
+constexpr QSize smallRoom(7, leastAround);
 constexpr int dimmedAlpha = 90;    // of 255: how much of the tab colour lies over a tab that is not current
 
 } // namespace
@@ -157,8 +165,14 @@ void DocumentTabBar::initStyleOption(QStyleOptionTab *option, int index) const
 
 QSize DocumentTabBar::tabSizeHint(int index) const
 {
-    const QSize size = QTabBar::tabSizeHint(index);
-    return m_settings.isSmall ? size : size + QSize(0, scaledSize(largeExtra));
+    const QSize least = m_settings.isSmall ? leastSmall : leastBig;
+    const int text = fontMetrics().height() + 2 * scaledSize(leastAround);
+    return {std::max(QTabBar::tabSizeHint(index).width(), scaledSize(least.width())), std::max(text, scaledSize(least.height()))};
+}
+
+std::optional<QSize> DocumentTabBar::roomAround() const
+{
+    return m_settings.isSmall ? std::optional(smallRoom) : std::nullopt;
 }
 
 QStyleOptionTab DocumentTabBar::lookOf(int index) const
@@ -184,12 +198,9 @@ void DocumentTabBar::setSettings(const TabSettings &settings)
 {
     m_settings = settings;
     setMovable(!settings.isLocked);
-    QFont larger = QApplication::font(this);
-    if (larger.pointSizeF() > 0)
-        larger.setPointSizeF(larger.pointSizeF() * largeText);
-    else
-        larger.setPixelSize(qRound(larger.pixelSize() * largeText));
-    setFont(settings.isSmall ? QFont() : larger);
+    // Exact: Qt draws whole pixels only, and at 100% both sizes would be 13.
+    const QFont text = QApplication::font(this);
+    setFont(settings.isSmall ? exactFont(text, exactPixelSize(text) * smallText) : QFont());
     update();
 }
 

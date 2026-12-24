@@ -1,10 +1,11 @@
 cmake_minimum_required(VERSION 3.16)
-project(chrono-text VERSION 1.3.180 LANGUAGES CXX)
+project(chrono-text VERSION 1.3.181 LANGUAGES CXX)
 
 # --- Version ------------------------------------------------------------
-# CMakeLists.txt 1.3.180
+# CMakeLists.txt 1.3.181
 
 # --- Version history ----------------------------------------------------
+# v1.3.181: Smaller tabs
 # v1.3.180: Every window for files, folders, colors and printing opens where it was left
 # v1.3.179: Only the version
 # v1.3.178: Only the version
@@ -299,6 +300,7 @@ add_library(chrono_text_core STATIC
     src/documents/document.cpp
     src/documents/document_file.cpp
     src/documents/document_tab_bar.cpp
+    src/documents/tab_room_style.cpp
     src/documents/document_tabs.cpp
     src/documents/pending_changes_dot.cpp
     src/documents/file_commands.cpp

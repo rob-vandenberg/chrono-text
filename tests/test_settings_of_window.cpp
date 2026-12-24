@@ -58,9 +58,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_settings_of_window.cpp 1.2.174
+// test_settings_of_window.cpp 1.3.181
 
 // --- Version history ----------------------------------------------------
+// v1.3.181: Smaller tabs
 // v1.2.174: Paths are shown as Windows writes them
 // v1.2.156: The boxes are a CDialogBox
 // v1.0.133: Uses the Chrono C++ library
@@ -282,6 +283,8 @@ void TestSettingsOfWindow::aPinnedTabKeepsItsPin()
 void TestSettingsOfWindow::anInactiveTabHasNoRoomForButtons()
 {
     newTabs(3);
+    for (Document *document : tabs()->documents())
+        document->setPath(m_folder->filePath("a rather long name of a file.txt"));  // wider than the smallest tab
     const auto width = [this](int tab) { return bar()->tabRect(tab).width(); };
     const int active = width(2);
     const int inactive = width(0);
@@ -303,6 +306,7 @@ void TestSettingsOfWindow::anInactiveTabHasNoRoomForButtons()
 void TestSettingsOfWindow::theTitleStandsInTheCenter()
 {
     newTabs(2);
+    tabs()->documents()[0]->setPath(m_folder->filePath("nnnnn"));  // as much empty room at its left as at its right; a digit has more at its right
     for (const int scale : {100, 150, 200}) {
         chrono_text::setProgramScale(scale);
         QCoreApplication::processEvents();
@@ -330,6 +334,8 @@ void TestSettingsOfWindow::theTitleStandsInTheCenter()
 void TestSettingsOfWindow::theButtonsCanBeSwitchedOff()
 {
     newTabs(2);
+    for (Document *document : tabs()->documents())
+        document->setPath(m_folder->filePath("a rather long name of a file.txt"));  // wider than the smallest tab
     TabsPage *page = tabsPage();
     const int both = bar()->tabRect(1).width();
     page->pinButtonBox()->setChecked(false);

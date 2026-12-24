@@ -42,9 +42,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// tab_area.cpp 1.2.174
+// tab_area.cpp 1.3.181
 
 // --- Version history ----------------------------------------------------
+// v1.3.181: Comment: small tabs have the smaller text
 // v1.2.174: Paths are shown as Windows writes them
 // v1.0.133: Uses the Chrono C++ library
 // v0.3.127: A tab dragged out of the window can go to another instance
@@ -135,7 +136,7 @@ TabArea::TabArea(QWidget *parent)
         m_tabBar->setIconSize(QSize(scaledSize(tabIconPixels), scaledSize(tabIconPixels)));
         for (int index = 0; index < m_tabBar->count(); ++index)
             showDot(index, false);  // the next one has the new size
-        m_tabBar->setSettings(m_settings);  // the larger text of large tabs
+        m_tabBar->setSettings(m_settings);  // the smaller text of small tabs
         showStates();
         arrange();
     });

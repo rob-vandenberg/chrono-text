@@ -857,3 +857,9 @@ them in the settings with `chrono::keepPlaceOfDialog()` of the library, 7.1.99. 
 the file that is printed to is made by Qt itself, so it is caught when it shows; where the desktop has a file window of its own, as KDE has, that one shows and its place is the desktop's. Tested without a window manager, and with a real KWin on X11 and Wayland. The Print window keeps with its size whether its Options are open: Qt always starts with them closed, in a window
 as large as with them open. Import and Export of Keyboard Shortcuts had the place of those in Preferences, and have their own now. A test that resizes a window from inside can be answered by KWin
 with the old size, so under KWin the test writes the kept values itself.
+
+## 1.3.181 (24 December 2026)
+
+Smaller tabs. With "Small tabs" off a tab has the size of the small tabs until now, with a smallest width of 140 pixels; the small tab is 28 high and at least 120 wide, with text of 94%. Qt's style keeps 12 pixels between the border
+of a tab and what is in it. `TabRoomStyle`, a thin layer between Fusion and the scaled style of the library, makes that 7 for the small document tabs, so that small tabs with long names become narrower too. Above and below it is 2 in place of 6: the letters g, p and y lost their tails in a tab of 28. At the sides at least 6 was asked: at 150% the rounding takes one off.
+The small text comes from `exactFont()` of the library: Qt draws whole pixels only, and showed both texts at 13 pixels at 100%.
