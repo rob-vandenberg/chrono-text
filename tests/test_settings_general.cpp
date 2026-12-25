@@ -22,6 +22,7 @@
 #include "documents/document.h"
 #include "documents/document_status_bar.h"
 #include "documents/document_tabs.h"
+#include "language_switch.h"
 #include "main_window.h"
 #include "menu_table.h"
 #include "preferences.h"
@@ -63,9 +64,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_settings_general.cpp 1.2.172
+// test_settings_general.cpp 1.3.184
 
 // --- Version history ----------------------------------------------------
+// v1.3.184: A list or a table on a page keeps PgUp and PgDn
 // v1.2.172: Also runs on Windows
 // v1.2.167: The long date of Regional Formats
 // v1.2.162: The title says Preferences
@@ -205,6 +207,8 @@ void TestSettingsGeneral::cleanup()
     m_section.reset();
     m_fake.reset();
     chrono_text::setProgramScale(100);
+    // Page Down in the list of languages chooses another one, for the whole program.
+    showLanguage(QStringLiteral("en_US"));
 }
 
 void TestSettingsGeneral::startProgram()
@@ -324,8 +328,11 @@ void TestSettingsGeneral::pageUpAndPageDownChangeTheSectionFromEveryField()
                 continue;
             window->setCurrentSection(section);
             const bool isFirst = section == 0;
+            const bool isList = qobject_cast<QAbstractItemView *>(field) != nullptr;
+            if (isList)
+                field->setFocus();  // at its end it passes the key on
             QTest::keyClick(field, isFirst ? Qt::Key_PageDown : Qt::Key_PageUp);
-            const bool keepsKeys = qobject_cast<QComboBox *>(field) != nullptr || qobject_cast<QAbstractSpinBox *>(field) != nullptr;
+            const bool keepsKeys = qobject_cast<QComboBox *>(field) != nullptr || qobject_cast<QAbstractSpinBox *>(field) != nullptr || isList;
             // Moving passes over the row of a section that has sub-sections: Appearance, Editing, Window and Files.
             const int above = section - 1 == 1 || section - 1 == 7 || section - 1 == 11 || section - 1 == 15 ? section - 2 : section - 1;
             const int expected = keepsKeys ? section : isFirst ? 2 : above;
@@ -335,7 +342,7 @@ void TestSettingsGeneral::pageUpAndPageDownChangeTheSectionFromEveryField()
             kinds << field->metaObject()->className();
         }
     }
-    QVERIFY2(kinds.contains("QLineEdit") && kinds.contains("CArrowSlider") && kinds.contains("QComboBox") && kinds.contains("QPushButton"),
+    QVERIFY2(kinds.contains("QLineEdit") && kinds.contains("CArrowSlider") && kinds.contains("QComboBox") && kinds.contains("QPushButton") && kinds.contains("QListWidget"),
              qPrintable(QStringList(kinds.values()).join(' ')));
 }
 
@@ -390,7 +397,7 @@ void TestSettingsGeneral::preferencesOpensOneSettingsWindow()
     m_mainWindow->actionFor(Command::Preferences)->trigger();
     QVERIFY(!window->isMinimized());
     // Only the languages this version carries.
-    QCOMPARE(general()->languageList()->count(), 1);
+    QCOMPARE(general()->languageList()->count(), 13);
     QCOMPARE(general()->languageList()->itemText(0), QString("English (United States)"));
     // At its smallest the General page needs no scroll bar, at every scale, and has no room to spare.
     // The words take the room they need at every scale, also after a larger one. First the window gets its place,

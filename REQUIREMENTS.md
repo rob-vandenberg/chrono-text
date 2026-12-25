@@ -620,13 +620,14 @@ to 4), and the owner's decisions.
 10. The Preferences window works with the keyboard alone.
    1. The search field and the sidebar are one: the sidebar never takes the keyboard. The cursor is in the search field when
       the window opens, after a click on a section, and after Previous section and Next section (PgUp and PgDn), which
-      work from everywhere in the window. A click in a field of the page moves the cursor there.
+      work from everywhere in the window, but for the fields of 4. A click in a field of the page moves the cursor there.
    2. In the search field, typing searches, and Up, Down, PgUp and PgDn move the blue bar of the sidebar. Left, Right, Home,
       End, Del and Backspace belong to the text in the field. At the first and the last section nothing more happens.
    3. The text in the field and the place of the cursor stay when the section changes. The blue bar looks the same whether
       the field has the cursor or not. Search settings (F3, Ctrl+F) goes to the field from everywhere, with its text
       selected, and never changes the section.
-   4. A dropdown or number field keeps PgUp and PgDn; other keys of these commands work from there too.
+   4. A dropdown, a number field, and a list or table on the page keep PgUp and PgDn: a list scrolls by a page, and at its end nothing
+      happens. Other keys of these commands work from there too.
    5. This holds for every window with such a sidebar: Preferences, Keyboard Shortcuts and the Theme Editor. When a search finds
       nothing, Previous and Next section only bring the cursor back to the field.
    6. The keys of the UI scaling do what the slider does: Apply becomes active, and Discard puts the scale back. Pressed

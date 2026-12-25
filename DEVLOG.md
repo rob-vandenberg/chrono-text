@@ -880,3 +880,8 @@ File types for every language. Linux: the packages bring the kinds of file that 
 tick box that works; .ts belongs to TypeScript while videos stay videos; no more messages about what isn't possible.
 Windows: every language keeps its tick box, gray when all its extensions are, and an explanation says why extensions are
 gray and how to choose Chrono Text in Windows.
+
+## 1.3.184 (25 December 2026)
+
+PgUp and PgDn in the windows with a sidebar (Preferences, Keyboard Shortcuts, the Theme Editor): a list or a table that has the
+keyboard keeps them and scrolls by a page, and at its end nothing happens. They went to another section. With library 7.1.101.
