@@ -21,31 +21,16 @@
 #include <QSettings>
 #include <QUrl>
 
-#include <windows.h>
-#include <shlwapi.h>
-
-#include <array>
-
 // --- Version ------------------------------------------------------------
-// default_apps_windows.cpp 1.2.174
+// default_apps_windows.cpp 1.3.182
 
 // --- Version history ----------------------------------------------------
+// v1.3.182: Only the page of Windows: the program of an extension comes from file_types_windows
 // v1.2.174: Initial release: Windows
 
 namespace chrono_text {
 
 namespace default_apps {
-
-QString programFor(const QString &extension)
-{
-    const std::wstring dotted = (QLatin1Char('.') + extension).toStdWString();
-    std::array<wchar_t, 1024> name{};
-    auto size = static_cast<DWORD>(name.size());
-    // Without the flag, Windows gives the program that asks "Open with".
-    if (FAILED(AssocQueryStringW(ASSOCF_INIT_IGNOREUNKNOWN, ASSOCSTR_FRIENDLYAPPNAME, dotted.c_str(), nullptr, name.data(), &size)))
-        return {};
-    return QString::fromWCharArray(name.data());
-}
 
 void openPage()
 {

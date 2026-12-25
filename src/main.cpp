@@ -15,6 +15,9 @@
 #include "documents/file_settings.h"
 #include "instance_start.h"
 #include "single_instance.h"
+#ifdef Q_OS_WIN
+#include "files_on_disk/file_types_windows.h"
+#endif
 #include "tabs/instance_tabs.h"
 #include "system_tray.h"
 #include "chrono/look/window_place.h"
@@ -27,9 +30,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// main.cpp 1.2.162
+// main.cpp 1.3.182
 
 // --- Version history ----------------------------------------------------
+// v1.3.182: -give-back-file-types, for the uninstall on Windows
 // v1.2.162: Comment: the window is called Preferences
 // v1.2.160: Files with clear names and places
 // v1.2.155: Converts the older themes of the user at the first start
@@ -124,6 +128,11 @@ static int run(int argc, char *argv[])
 
 int main(int argc, char *argv[])
 {
+#ifdef Q_OS_WIN
+    // The uninstall starts it like this: no window, only the file types back to the programs they had before.
+    if (argc == 2 && qstrcmp(argv[1], "-give-back-file-types") == 0)
+        return chrono_text::FileTypesOfWindows().giveAllBack() ? 0 : 1;
+#endif
     const int result = run(argc, argv);
     // After a factory reset: deletes the settings file and starts the program again (cpp-application-requirements.md,
     // section 12.2); after an update's Restart, starts the installed new version (section 11.5).

@@ -1,10 +1,11 @@
 cmake_minimum_required(VERSION 3.16)
-project(chrono-text VERSION 1.3.181 LANGUAGES CXX)
+project(chrono-text VERSION 1.3.182 LANGUAGES CXX)
 
 # --- Version ------------------------------------------------------------
-# CMakeLists.txt 1.3.181
+# CMakeLists.txt 1.3.182
 
 # --- Version history ----------------------------------------------------
+# v1.3.182: File types on Windows with tick boxes that work: file_types_windows, test_file_types_windows; library 7.1.100
 # v1.3.181: Smaller tabs
 # v1.3.180: Every window for files, folders, colors and printing opens where it was left
 # v1.3.179: Only the version
@@ -227,8 +228,8 @@ if(POLICY CMP0135)
     cmake_policy(SET CMP0135 NEW)  # the files of the archive get the time of the download
 endif()
 FetchContent_Declare(chrono_cpp_library
-    URL https://github.com/rob-vandenberg/chrono-cpp-library/archive/refs/tags/7.1.99.tar.gz
-    URL_HASH SHA256=7f2adb427636993613583e1cc45a84be7b1a6d9027b1148277078ddc03672e06)
+    URL https://github.com/rob-vandenberg/chrono-cpp-library/archive/refs/tags/7.1.100.tar.gz
+    URL_HASH SHA256=89951ab731d4abf8a7ad6b1e4523d907bb406df3e94f4a4ec8ed15c2cbe0e41b)
 if(NOT DEFINED FETCHCONTENT_SOURCE_DIR_CHRONO_CPP_LIBRARY AND EXISTS "${CMAKE_SOURCE_DIR}/../chrono-cpp-library/CMakeLists.txt")
     set(FETCHCONTENT_SOURCE_DIR_CHRONO_CPP_LIBRARY "${CMAKE_SOURCE_DIR}/../chrono-cpp-library")
 endif()
@@ -579,10 +580,10 @@ add_library(chrono_text_core STATIC
 # What each system does in its own way
 if(WIN32)
     target_sources(chrono_text_core PRIVATE src/documents/character_conversion_windows.cpp src/documents/file_attributes_windows.cpp src/documents/file_identity_windows.cpp
-        src/documents/replacing_file_windows.cpp src/files_on_disk/default_apps_windows.cpp src/files_on_disk/desktop_programs_windows.cpp src/files_on_disk/file_rename_windows.cpp
+        src/documents/replacing_file_windows.cpp src/files_on_disk/default_apps_windows.cpp src/files_on_disk/file_types_windows.cpp src/files_on_disk/desktop_programs_windows.cpp src/files_on_disk/file_rename_windows.cpp
         src/files_on_disk/terminal_windows.cpp src/files_on_disk/windows_path.cpp src/settings_pages/file_types_page_windows.cpp src/toolbar/accent_color.h src/toolbar/accent_color_windows.cpp src/windows_words.cpp)
     find_package(Qt6 REQUIRED COMPONENTS PrintSupportPrivate)
-    target_link_libraries(chrono_text_core PRIVATE Qt6::PrintSupportPrivate dwmapi gdi32 ole32 shell32 shlwapi)
+    target_link_libraries(chrono_text_core PRIVATE Qt6::PrintSupportPrivate advapi32 dwmapi gdi32 ole32 shell32 shlwapi)
 else()
     target_sources(chrono_text_core PRIVATE src/documents/character_conversion.cpp src/documents/file_attributes.cpp src/documents/file_identity.cpp src/files_on_disk/desktop_programs.cpp
         src/files_on_disk/file_associations.cpp src/files_on_disk/file_rename.cpp src/files_on_disk/terminal.cpp src/settings_pages/file_types_page.cpp src/toolbar/accent_color.cpp)
@@ -1263,6 +1264,13 @@ add_test(NAME test_save_dialog COMMAND test_save_dialog)
 set_tests_properties(test_save_dialog PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_QPA_PLATFORM=offscreen:size=1920x1080")
 
 if(WIN32)
+    # Only made-up extensions and names of its own in the registry
+    add_executable(test_file_types_windows tests/test_file_types_windows.cpp)
+    target_compile_options(test_file_types_windows PRIVATE ${CHRONO_TEXT_WARNINGS})
+    target_link_libraries(test_file_types_windows PRIVATE chrono_text_core Qt6::Test advapi32)
+    add_test(NAME test_file_types_windows COMMAND test_file_types_windows)
+    set_tests_properties(test_file_types_windows PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_QPA_PLATFORM=offscreen:size=1920x1080")
+
     add_executable(test_windows tests/test_windows.cpp)
     target_compile_options(test_windows PRIVATE ${CHRONO_TEXT_WARNINGS})
     target_link_libraries(test_windows PRIVATE chrono_text_core Qt6::Test advapi32)

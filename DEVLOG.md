@@ -863,3 +863,13 @@ with the old size, so under KWin the test writes the kept values itself.
 Smaller tabs. With "Small tabs" off a tab has the size of the small tabs until now, with a smallest width of 140 pixels; the small tab is 28 high and at least 120 wide, with text of 94%. Qt's style keeps 12 pixels between the border
 of a tab and what is in it. `TabRoomStyle`, a thin layer between Fusion and the scaled style of the library, makes that 7 for the small document tabs, so that small tabs with long names become narrower too. Above and below it is 2 in place of 6: the letters g, p and y lost their tails in a tab of 28. At the sides at least 6 was asked: at 150% the rounding takes one off.
 The small text comes from `exactFont()` of the library: Qt draws whole pixels only, and showed both texts at 13 pixels at 100%.
+
+## 1.3.182 (25 December 2026)
+
+File types on Windows has tick boxes that work. A tick writes the ordinary default of the user (`HKCU\Software\Classes\.ext`); on Windows 10 build 19045 made-up extensions showed that Windows follows it at once, over a
+default of all users too, and that the former program is back when ours is gone. A choice the user made in Windows wins, but only one with its Hash: without it Windows takes the ordinary default. An extension without any
+default is opened with the first program that offers itself, so after the setup Chrono Text opens many that nobody chose it for; the page doesn't count those as ticked, else "Select unused" would have nothing to do and
+a tick couldn't be removed. Asked about an extension, `AssocQueryString` can make an empty key for it under `Explorer\FileExts`. A page that only shows must not write, so the program is worked out from the registry; compared with the
+answers of Windows for all 256 extensions the 249 with a name are the same, and the other 7 have no name in Windows and get that of their file.
+A newer Windows 11 keeps the choice of the user under `UserChoiceLatest` and lets the old `UserChoice` stand, out of date, so the new one is read first. That comes from what others wrote about it; there was no such computer to try it on.
+`test_settings_keys` crashed: since the twelve languages, Page Down in the list of languages there chose Danish for all tests after it. Every test puts English back now.

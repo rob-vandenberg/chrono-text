@@ -4,9 +4,10 @@
 ; Copyright (C) 2026 Rob Vandenberg <RobVandenberg64@gmail.com>
 ;
 ; --- Version ------------------------------------------------------------
-; chrono-text.iss 1.3.175
+; chrono-text.iss 1.3.182
 ;
 ; --- Version history ----------------------------------------------------
+; v1.3.182: An uninstall gives the file types back to their former programs
 ; v1.3.175: Initial release
 ;
 ; What the Windows setup holds. Everything it needs is handed to it by build.bat, so no path of any computer is written here.
@@ -76,8 +77,8 @@ Source: "{#RuntimeInstaller}"; DestName: "vc_redist.x64.exe"; Flags: dontcopy
 
 [Registry]
 ; Chrono Text in Windows' own Open with and Default apps. HKA is the computer's part of the registry for an install for all users, and the
-; person's own for one for just them; everything here goes again with the uninstall. Windows lets only the person choose the program that
-; opens a kind of file, so nothing here changes what opens what.
+; person's own for one for just them; everything here goes again with the uninstall. Nothing here changes what opens what: that is for the
+; person, in Preferences or in Windows.
 Root: HKA; Subkey: "Software\Classes\Applications\chrono-text.exe"; ValueType: string; ValueName: "FriendlyAppName"; ValueData: "Chrono Text"; Flags: uninsdeletekey
 Root: HKA; Subkey: "Software\Classes\Applications\chrono-text.exe\shell\open\command"; ValueType: string; ValueName: ""; ValueData: """{app}\chrono-text.exe"" ""%1"""
 Root: HKA; Subkey: "Software\Classes\ChronoText.Document"; ValueType: string; ValueName: ""; ValueData: "Text document"; Flags: uninsdeletekey
@@ -108,6 +109,11 @@ Name: "{autodesktop}\Chrono Text"; Filename: "{app}\chrono-text.exe"; Tasks: des
 
 [Run]
 Filename: "{app}\chrono-text.exe"; Description: "Start Chrono Text"; Flags: nowait postinstall skipifsilent
+
+[UninstallRun]
+; First of all, while the program is still there: the extensions this person ticked in Preferences go back to the programs they had. An update
+; doesn't uninstall, so there they stay.
+Filename: "{app}\chrono-text.exe"; Parameters: "-give-back-file-types"; RunOnceId: "FileTypes"; Flags: runhidden skipifdoesntexist
 
 [Code]
 // The C++ runtime. The program needs Microsoft's C++ runtime of the version it was built with, or a

@@ -17,22 +17,17 @@
 
 #pragma once
 
-#include <QString>
-
 // --- Version ------------------------------------------------------------
-// default_apps_windows.h 1.2.174
+// default_apps_windows.h 1.3.182
 
 // --- Version history ----------------------------------------------------
+// v1.3.182: Only the page of Windows: the program of an extension comes from file_types_windows
 // v1.2.174: Initial release: Windows
 
 namespace chrono_text {
 
-// Which program Windows opens a kind of file with. Windows lets only the person choose it, in its own Settings; a program can only show it, and open
-// the page where it is chosen.
 namespace default_apps {
 
-// The name of the program for files with this extension, such as "Notepad"; empty when there is none.
-QString programFor(const QString &extension);
 // The page "Default apps" in the Settings of Windows, at Chrono Text itself when it is installed.
 void openPage();
 

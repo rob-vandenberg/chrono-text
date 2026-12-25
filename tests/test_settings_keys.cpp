@@ -20,6 +20,7 @@
 #include "chrono/dialog/c_dialog_box.h"
 #include "dialog_boxes.h"
 #include "keyboard_commands.h"
+#include "language_switch.h"
 #include "main_window.h"
 #include "preferences.h"
 #include "settings/appearance.h"
@@ -53,9 +54,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_settings_keys.cpp 1.2.171
+// test_settings_keys.cpp 1.3.182
 
 // --- Version history ----------------------------------------------------
+// v1.3.182: Every test starts in English again
 // v1.2.171: The section is called Programming Languages
 // v1.2.162: Comment: the window is called Preferences
 // v1.2.159: The window Settings is a CPreferencesWindow
@@ -217,6 +219,8 @@ void TestSettingsKeys::cleanup()
     m_settings.reset();
     m_folder.reset();
     chrono_text::setProgramScale(100);
+    // Page Down in the list of languages chooses another one, for the whole program.
+    showLanguage(QStringLiteral("en_US"));
 }
 
 void TestSettingsKeys::startProgram()

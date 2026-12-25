@@ -13943,41 +13943,65 @@ msgctxt "chrono_text::WindowModes|"
 msgid "Back to the window (Esc)"
 msgstr "Tillbaka till fönstret (Esc)"
 
-#: ../src/settings_pages/file_types_page_windows.cpp:74
+#: ../src/settings_pages/file_types_page_windows.cpp:256
+#: ../src/settings_pages/file_types_page_windows.cpp:287
+msgctxt "chrono_text::WindowsFileTypesPage|"
+msgid "no program chosen yet"
+msgstr "inget program valt än"
+
+#: ../src/settings_pages/file_types_page_windows.cpp:258
+#: ../src/settings_pages/file_types_page_windows.cpp:288
+#, qt-format
+msgctxt "chrono_text::WindowsFileTypesPage|"
+msgid "%1 (chosen in Windows)"
+msgstr "%1 (valt i Windows)"
+
+#: ../src/settings_pages/file_types_page_windows.cpp:272
+msgctxt "chrono_text::WindowsFileTypesPage|"
+msgid ""
+"Windows doesn't know Chrono Text, because it isn't installed on this "
+"computer."
+msgstr "Windows känner inte till Chrono Text, eftersom det inte är installerat på den här datorn."
+
+#: ../src/settings_pages/file_types_page_windows.cpp:294
+msgctxt "chrono_text::WindowsFileTypesPage|"
+msgid "Extension"
+msgstr "Filtillägg"
+
+#: ../src/settings_pages/file_types_page_windows.cpp:294
+msgctxt "chrono_text::WindowsFileTypesPage|"
+msgid "Now opens with"
+msgstr "Öppnas nu med"
+
+#: ../src/settings_pages/file_types_page_windows.cpp:295
+msgctxt "chrono_text::WindowsFileTypesPage|"
+msgid "Select all"
+msgstr "Markera allt"
+
+#: ../src/settings_pages/file_types_page_windows.cpp:296
+msgctxt "chrono_text::WindowsFileTypesPage|"
+msgid "Select none"
+msgstr "Markera inget"
+
+#: ../src/settings_pages/file_types_page_windows.cpp:297
+msgctxt "chrono_text::WindowsFileTypesPage|"
+msgid "Select unused"
+msgstr "Markera oanvända"
+
+#: ../src/settings_pages/file_types_page_windows.cpp:298
 msgctxt "chrono_text::WindowsFileTypesPage|"
 msgid "Default apps in Windows..."
 msgstr "Standardappar i Windows..."
 
-#: ../src/settings_pages/file_types_page_windows.cpp:84
+#: ../src/settings_pages/file_types_page_windows.cpp:318
+msgctxt "chrono_text::WindowsFileTypesPage|"
+msgid "Not every file type could be changed: Windows doesn't allow it."
+msgstr "Alla filtyper kunde inte ändras: Windows tillåter det inte."
+
+#: ../src/settings_pages/file_types_page_windows.cpp:274
 msgctxt "chrono_text::WindowsFileTypesPage|"
 msgid "This language has no extensions."
 msgstr "Det här språket har inga filtillägg."
-
-#: ../src/settings_pages/file_types_page_windows.cpp:91
-msgctxt "chrono_text::WindowsFileTypesPage|"
-msgid "no program yet"
-msgstr "inget program ännu"
-
-#: ../src/settings_pages/file_types_page_windows.cpp:94
-#, qt-format
-msgctxt "chrono_text::WindowsFileTypesPage|"
-msgid "Files: %1"
-msgstr "Filer: %1"
-
-#: ../src/settings_pages/file_types_page_windows.cpp:94
-#, qt-format
-msgctxt "chrono_text::WindowsFileTypesPage|"
-msgid "They open with: %1"
-msgstr "De öppnas med: %1"
-
-#: ../src/settings_pages/file_types_page_windows.cpp:96
-msgctxt "chrono_text::WindowsFileTypesPage|"
-msgid ""
-"Windows lets only you choose the program for a kind of file, in its own "
-"Settings."
-msgstr ""
-"I Windows kan bara du själv välja programmet för en filtyp, i Windows "
-"Inställningar."
 
 #: ../src/workspace/workspace_panel.cpp:63
 msgctxt "chrono_text::WorkspacePanel|"

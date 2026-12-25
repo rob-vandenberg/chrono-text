@@ -197,7 +197,7 @@ Open it?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/tabs/tab_area.cpp" line="+456"/>
+        <location filename="../src/tabs/tab_area.cpp" line="+457"/>
         <source>Large file: no language colors, and some functions are off</source>
         <translation type="unfinished"></translation>
     </message>
@@ -217,7 +217,7 @@ Open it?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/documents/file_dialogs.cpp" line="+41"/>
+        <location filename="../src/documents/file_dialogs.cpp" line="+43"/>
         <source>Open</source>
         <translation type="unfinished"></translation>
     </message>
@@ -322,7 +322,7 @@ Open it?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/import_export/import_and_export.cpp" line="+83"/>
+        <location filename="../src/import_export/import_and_export.cpp" line="+85"/>
         <source>Files of Export (*.json *.xml)</source>
         <translation type="unfinished"></translation>
     </message>
@@ -333,7 +333,7 @@ Open it?</source>
     </message>
     <message>
         <location line="+1"/>
-        <location line="+111"/>
+        <location line="+112"/>
         <source>Import</source>
         <translation type="unfinished"></translation>
     </message>
@@ -559,7 +559,7 @@ Open it?</source>
 <context>
     <name>MainWindow</name>
     <message>
-        <location filename="../src/main_window.cpp" line="+369"/>
+        <location filename="../src/main_window.cpp" line="+372"/>
         <source>Start or Stop Recording</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3274,7 +3274,7 @@ Open it?</source>
 <context>
     <name>Sessions</name>
     <message>
-        <location filename="../src/sessions/session_dialogs.cpp" line="+51"/>
+        <location filename="../src/sessions/session_dialogs.cpp" line="+53"/>
         <source>All types (*)</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3289,7 +3289,7 @@ Open it?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+8"/>
+        <location line="+9"/>
         <source>Save Session</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3428,19 +3428,19 @@ Open it?</source>
     </message>
     <message>
         <location line="+1"/>
-        <location filename="../src/theme_editor/theme_page.cpp" line="+185"/>
+        <location filename="../src/theme_editor/theme_page.cpp" line="+186"/>
         <source>Font family:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+2"/>
-        <location filename="../src/theme_editor/theme_page.cpp" line="+11"/>
+        <location filename="../src/theme_editor/theme_page.cpp" line="+12"/>
         <source>Only monospaced</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+2"/>
-        <location filename="../src/theme_editor/theme_page.cpp" line="-9"/>
+        <location filename="../src/theme_editor/theme_page.cpp" line="-10"/>
         <source>Font size:</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4549,7 +4549,7 @@ Open it?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/settings_pages/files_section.cpp" line="+54"/>
+        <location filename="../src/settings_pages/files_section.cpp" line="+60"/>
         <source>Files</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5081,32 +5081,32 @@ Open it?</source>
     </message>
     <message>
         <location line="+2"/>
-        <location filename="../src/theme_editor/theme_page.cpp" line="+5"/>
-        <location line="+90"/>
+        <location filename="../src/theme_editor/theme_page.cpp" line="+6"/>
+        <location line="+95"/>
         <source>Bold</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+1"/>
-        <location filename="../src/theme_editor/theme_page.cpp" line="-89"/>
-        <location line="+89"/>
+        <location filename="../src/theme_editor/theme_page.cpp" line="-94"/>
+        <location line="+94"/>
         <source>Italic</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/settings_pages/file_types_page.cpp" line="+59"/>
-        <location filename="../src/settings_pages/file_types_page_windows.cpp" line="+44"/>
+        <location filename="../src/settings_pages/file_types_page_windows.cpp" line="+64"/>
         <source>File types</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+8"/>
-        <location filename="../src/settings_pages/file_types_page_windows.cpp" line="+7"/>
+        <location filename="../src/settings_pages/file_types_page_windows.cpp" line="+15"/>
         <source>Open with Chrono Text</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/theme_editor/theme_page.cpp" line="-101"/>
+        <location filename="../src/theme_editor/theme_page.cpp" line="-107"/>
         <source>Text color:</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5116,8 +5116,8 @@ Open it?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+12"/>
-        <location line="+89"/>
+        <location line="+13"/>
+        <location line="+94"/>
         <source>Underline</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5127,7 +5127,7 @@ Open it?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-105"/>
+        <location line="-111"/>
         <source>Click on what you want to change</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5147,7 +5147,7 @@ Open it?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+84"/>
+        <location line="+90"/>
         <source>The values are those of &quot;One value for all styles&quot; in the list of parts above.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -11396,12 +11396,12 @@ Continue?</source>
 <context>
     <name>chrono_text::ExportWindow</name>
     <message>
-        <location filename="../src/import_export/export_window.cpp" line="+69"/>
+        <location filename="../src/import_export/export_window.cpp" line="+71"/>
         <source>Folder</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+7"/>
+        <location line="+8"/>
         <source>Browse...</source>
         <translation type="unfinished"></translation>
     </message>
@@ -11729,7 +11729,7 @@ Keep this file in editor?</source>
 <context>
     <name>chrono_text::FindWindow</name>
     <message>
-        <location filename="../src/search/find_window.cpp" line="+159"/>
+        <location filename="../src/search/find_window.cpp" line="+161"/>
         <source>Find</source>
         <translation type="unfinished"></translation>
     </message>
@@ -11790,7 +11790,7 @@ Keep this file in editor?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+40"/>
+        <location line="+41"/>
         <source>Swap the two texts</source>
         <translation type="unfinished"></translation>
     </message>
@@ -12888,7 +12888,7 @@ Keep this file in editor?</source>
 <context>
     <name>chrono_text::PrintCommands</name>
     <message>
-        <location filename="../src/printing/print_commands.cpp" line="+159"/>
+        <location filename="../src/printing/print_commands.cpp" line="+172"/>
         <location line="+93"/>
         <source>Print</source>
         <translation type="unfinished"></translation>
@@ -13465,7 +13465,7 @@ The settings of now would replace those in the folder.</source>
 <context>
     <name>chrono_text::ThemeEditorWindow</name>
     <message>
-        <location filename="../src/theme_editor/theme_editor_window.cpp" line="+95"/>
+        <location filename="../src/theme_editor/theme_editor_window.cpp" line="+97"/>
         <source>Themes (*.json *.xml)</source>
         <translation type="unfinished"></translation>
     </message>
@@ -13476,14 +13476,14 @@ The settings of now would replace those in the folder.</source>
     </message>
     <message>
         <location line="+7"/>
-        <location line="+290"/>
+        <location line="+292"/>
         <location line="+6"/>
         <location line="+43"/>
         <source>Import Themes</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-333"/>
+        <location line="-334"/>
         <source>Chrono Text theme (*.json)</source>
         <translation type="unfinished"></translation>
     </message>
@@ -13494,7 +13494,7 @@ The settings of now would replace those in the folder.</source>
     </message>
     <message>
         <location line="+1"/>
-        <location line="+342"/>
+        <location line="+343"/>
         <source>Export Theme</source>
         <translation type="unfinished"></translation>
     </message>
@@ -13846,45 +13846,72 @@ The settings of now would replace those in the folder.</source>
 <context>
     <name>chrono_text::WindowsFileTypesPage</name>
     <message>
-        <location filename="../src/settings_pages/file_types_page_windows.cpp" line="+23"/>
-        <source>Default apps in Windows...</source>
+        <location filename="../src/settings_pages/file_types_page_windows.cpp" line="+177"/>
+        <location line="+31"/>
+        <source>no program chosen yet</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+10"/>
-        <source>This language has no extensions.</source>
+        <location line="-29"/>
+        <location line="+30"/>
+        <source>%1 (chosen in Windows)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+7"/>
-        <source>no program yet</source>
+        <location line="-16"/>
+        <source>Windows doesn&apos;t know Chrono Text, because it isn&apos;t installed on this computer.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+3"/>
-        <source>Files: %1</source>
+        <location line="+22"/>
+        <source>Extension</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+0"/>
-        <source>They open with: %1</source>
+        <source>Now opens with</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+2"/>
-        <source>Windows lets only you choose the program for a kind of file, in its own Settings.</source>
+        <location line="+1"/>
+        <source>Select all</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Select none</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Select unused</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Default apps in Windows...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+20"/>
+        <source>Not every file type could be changed: Windows doesn&apos;t allow it.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="-44"/>
+        <source>This language has no extensions.</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
     <name>chrono_text::WorkspacePanel</name>
     <message>
-        <location filename="../src/workspace/workspace_panel.cpp" line="+63"/>
+        <location filename="../src/workspace/workspace_panel.cpp" line="+65"/>
         <source>Choose a folder</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+40"/>
+        <location line="+41"/>
         <location line="+67"/>
         <location line="+21"/>
         <source>Folder as Workspace</source>

@@ -13988,41 +13988,65 @@ msgctxt "chrono_text::WindowModes|"
 msgid "Back to the window (Esc)"
 msgstr "Zurück zum Fenster (Esc)"
 
-#: ../src/settings_pages/file_types_page_windows.cpp:74
+#: ../src/settings_pages/file_types_page_windows.cpp:256
+#: ../src/settings_pages/file_types_page_windows.cpp:287
+msgctxt "chrono_text::WindowsFileTypesPage|"
+msgid "no program chosen yet"
+msgstr "noch kein Programm gewählt"
+
+#: ../src/settings_pages/file_types_page_windows.cpp:258
+#: ../src/settings_pages/file_types_page_windows.cpp:288
+#, qt-format
+msgctxt "chrono_text::WindowsFileTypesPage|"
+msgid "%1 (chosen in Windows)"
+msgstr "%1 (in Windows gewählt)"
+
+#: ../src/settings_pages/file_types_page_windows.cpp:272
+msgctxt "chrono_text::WindowsFileTypesPage|"
+msgid ""
+"Windows doesn't know Chrono Text, because it isn't installed on this "
+"computer."
+msgstr "Windows kennt Chrono Text nicht, weil es auf diesem Computer nicht installiert ist."
+
+#: ../src/settings_pages/file_types_page_windows.cpp:294
+msgctxt "chrono_text::WindowsFileTypesPage|"
+msgid "Extension"
+msgstr "Erweiterung"
+
+#: ../src/settings_pages/file_types_page_windows.cpp:294
+msgctxt "chrono_text::WindowsFileTypesPage|"
+msgid "Now opens with"
+msgstr "Wird jetzt geöffnet mit"
+
+#: ../src/settings_pages/file_types_page_windows.cpp:295
+msgctxt "chrono_text::WindowsFileTypesPage|"
+msgid "Select all"
+msgstr "Alles auswählen"
+
+#: ../src/settings_pages/file_types_page_windows.cpp:296
+msgctxt "chrono_text::WindowsFileTypesPage|"
+msgid "Select none"
+msgstr "Nichts auswählen"
+
+#: ../src/settings_pages/file_types_page_windows.cpp:297
+msgctxt "chrono_text::WindowsFileTypesPage|"
+msgid "Select unused"
+msgstr "Unbenutzte auswählen"
+
+#: ../src/settings_pages/file_types_page_windows.cpp:298
 msgctxt "chrono_text::WindowsFileTypesPage|"
 msgid "Default apps in Windows..."
 msgstr "Standard-Apps in Windows..."
 
-#: ../src/settings_pages/file_types_page_windows.cpp:84
+#: ../src/settings_pages/file_types_page_windows.cpp:318
+msgctxt "chrono_text::WindowsFileTypesPage|"
+msgid "Not every file type could be changed: Windows doesn't allow it."
+msgstr "Nicht jeder Dateityp konnte geändert werden: Windows lässt es nicht zu."
+
+#: ../src/settings_pages/file_types_page_windows.cpp:274
 msgctxt "chrono_text::WindowsFileTypesPage|"
 msgid "This language has no extensions."
 msgstr "Diese Sprache hat keine Erweiterungen."
-
-#: ../src/settings_pages/file_types_page_windows.cpp:91
-msgctxt "chrono_text::WindowsFileTypesPage|"
-msgid "no program yet"
-msgstr "noch kein Programm"
-
-#: ../src/settings_pages/file_types_page_windows.cpp:94
-#, qt-format
-msgctxt "chrono_text::WindowsFileTypesPage|"
-msgid "Files: %1"
-msgstr "Dateien: %1"
-
-#: ../src/settings_pages/file_types_page_windows.cpp:94
-#, qt-format
-msgctxt "chrono_text::WindowsFileTypesPage|"
-msgid "They open with: %1"
-msgstr "Sie werden geöffnet mit: %1"
-
-#: ../src/settings_pages/file_types_page_windows.cpp:96
-msgctxt "chrono_text::WindowsFileTypesPage|"
-msgid ""
-"Windows lets only you choose the program for a kind of file, in its own "
-"Settings."
-msgstr ""
-"In Windows können nur Sie selbst das Programm für einen Dateityp wählen, in "
-"den Einstellungen von Windows."
 
 #: ../src/workspace/workspace_panel.cpp:63
 msgctxt "chrono_text::WorkspacePanel|"

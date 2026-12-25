@@ -20,6 +20,7 @@
 #include "documents/file_commands.h"
 #ifdef Q_OS_WIN
 #include "files_on_disk/default_apps_windows.h"
+#include "files_on_disk/file_types_windows.h"
 #include "settings_pages/file_types_page_windows.h"
 #else
 #include "files_on_disk/file_associations.h"
@@ -34,10 +35,15 @@
 #include "settings_pages/startup_page.h"
 #include "chrono/sections_window/c_settings_window.h"
 
+#ifdef Q_OS_WIN
+#include <memory>
+#endif
+
 // --- Version ------------------------------------------------------------
-// files_section.cpp 1.2.174
+// files_section.cpp 1.3.182
 
 // --- Version history ----------------------------------------------------
+// v1.3.182: File types on Windows with tick boxes that work
 // v1.2.174: The page File types of Windows
 // v1.2.160: Files with clear names and places
 // v1.0.133: Uses the Chrono C++ library
@@ -59,7 +65,7 @@ void addFilesPages(CSettingsWindow &window, MainWindow &mainWindow, QSettings &s
     window.addSection(new RecentFilesPage(files, settings, *mainWindow.recentFiles()), section);
     window.addSection(new LargeFilesPage(files, settings), section);
 #ifdef Q_OS_WIN
-    window.addSection(new WindowsFileTypesPage(default_apps::openPage), section);
+    window.addSection(new WindowsFileTypesPage(files, std::make_unique<FileTypesOfWindows>(), default_apps::openPage), section);
 #else
     window.addSection(new FileTypesPage(files, file_associations::tellDesktop), section);
 #endif
