@@ -1,10 +1,11 @@
 cmake_minimum_required(VERSION 3.16)
-project(chrono-text VERSION 1.3.184 LANGUAGES CXX)
+project(chrono-text VERSION 1.3.185 LANGUAGES CXX)
 
 # --- Version ------------------------------------------------------------
-# CMakeLists.txt 1.3.184
+# CMakeLists.txt 1.3.185
 
 # --- Version history ----------------------------------------------------
+# v1.3.185: Installing changes no program: the launcher names plain text alone
 # v1.3.184: A list or a table on a page keeps PgUp and PgDn; library 7.1.101
 # v1.3.183: The kinds of file of the package for the tests
 # v1.3.182: File types on Windows with tick boxes that work: file_types_windows, test_file_types_windows; library 7.1.100

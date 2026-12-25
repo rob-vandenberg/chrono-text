@@ -5,8 +5,7 @@
 # Copyright (C) 2026 Rob Vandenberg <RobVandenberg64@gmail.com>
 #
 # Writes packaging/chrono-text-file-types.xml: the kinds of file that the .deb and the .rpm add to the desktop, for the
-# extensions of Chrono Text's languages that the desktop doesn't know. Run it after a change of the lists below, and
-# packaging/desktop-file-types.py after it.
+# extensions of Chrono Text's languages that the desktop doesn't know. Run it after a change of the lists below.
 #   1. Installing must not change what opens a file. So a kind is one of our own, that no program has, and descends from
 #      plain text alone: it opens with the user's program for text until its language is ticked. Only where the desktop
 #      recognizes such a file already by what is in it, such as a shell script, a web page or XML, the extension goes to that
@@ -27,9 +26,10 @@
 #   7. Some extensions are the whole name of a file, such as .bashrc: they are there as a name too, or KDE misses them.
 
 # --- Version ------------------------------------------------------------
-# new-file-types.py 1.3.183
+# new-file-types.py 1.3.185
 
 # --- Version history ----------------------------------------------------
+# v1.3.185: The launcher needs no line of kinds any more
 # v1.3.183: Initial release
 
 import pathlib

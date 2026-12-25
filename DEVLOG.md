@@ -885,3 +885,10 @@ gray and how to choose Chrono Text in Windows.
 
 PgUp and PgDn in the windows with a sidebar (Preferences, Keyboard Shortcuts, the Theme Editor): a list or a table that has the
 keyboard keeps them and scrolls by a page, and at its end nothing happens. They went to another section. With library 7.1.101.
+
+## 1.3.185 (25 December 2026)
+
+Installing changes the program of no file. The desktop entry named 289 kinds of text, and GNOME and desktops like it open a kind with
+a program that names it before one that names only its parent: .cpp, .py, .toml and .json went to Chrono Text without a tick. It names
+plain text alone now, from which all the others descend, so Chrono Text stays in "Open With" for them and for .svg. Measured on
+copies with KDE and gio: where there is a program for plain text, nothing changes; a tick keeps working.

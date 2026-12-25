@@ -6,9 +6,10 @@
 # Copyright (C) 2026 Rob Vandenberg
 #
 # --- Version ------------------------------------------------------------
-# package-check.sh 1.3.183
+# package-check.sh 1.3.185
 #
 # --- Version history ----------------------------------------------------
+# v1.3.185: The desktop entry names plain text alone
 # v1.3.183: The kinds of file that desktops don't know
 # v1.3.178: The desktop entry has its comment in every language
 # v1.3.177: The desktop entry says "Text Editor" in every language
@@ -32,9 +33,9 @@ set -u
 
 [ -s /usr/share/applications/chrono-text.desktop ] || { echo "THE DESKTOP ENTRY IS MISSING"; exit 1; }
 grep -qx "Exec=chrono-text %F" /usr/share/applications/chrono-text.desktop || { echo "THE DESKTOP ENTRY DOES NOT TAKE FILES"; exit 1; }
-grep -q "^MimeType=.*text/plain;" /usr/share/applications/chrono-text.desktop || { echo "THE DESKTOP ENTRY NAMES NO FILE TYPES"; exit 1; }
+# Plain text and nothing else: every kind of text descends from it, so Chrono Text is offered for all of them.
 # A kind that only one program names opens with that one on many desktops, without a choice of the user.
-grep -Eq "^MimeType=(.*;)?(text/x-swift|text/x-typescript|image/svg\+xml);" /usr/share/applications/chrono-text.desktop && { echo "THE DESKTOP ENTRY TAKES FILE TYPES THAT THE USER DID NOT CHOOSE"; exit 1; }
+grep -qx "MimeType=text/plain;" /usr/share/applications/chrono-text.desktop || { echo "THE DESKTOP ENTRY DOES NOT NAME PLAIN TEXT ALONE"; exit 1; }
 KINDS=/usr/share/mime/packages/chrono-text.xml
 [ -s "$KINDS" ] || { echo "THE KINDS OF FILE ARE MISSING"; exit 1; }
 grep -q '<mime-type type="text/x-swift">' "$KINDS" || { echo "THE KINDS OF FILE HAVE NO SWIFT"; exit 1; }
