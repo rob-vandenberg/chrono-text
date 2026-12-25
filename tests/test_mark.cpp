@@ -62,9 +62,10 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// test_mark.cpp 1.2.172
+// test_mark.cpp 1.3.186
 
 // --- Version history ----------------------------------------------------
+// v1.3.186: High-contrast light and dark, borders in themes
 // v1.2.172: Also runs on Windows
 // v1.0.133: Uses the Chrono C++ library
 // v0.2.94: Initial release
@@ -82,6 +83,7 @@ private slots:
     void allOccurrences();
     void oneOccurrenceAndClear();
     void theLastColorIsOnTop();
+    void aMarkHasTheFrameOfTheTheme();
     void marksMoveWithTheText();
     void jumping();
     void copying();
@@ -317,20 +319,33 @@ void TestMark::theLastColorIsOnTop()
     select(2, 6);
     run("Mark One Occurrence", "Color 1");
     const auto shown = [this](int place) { return text_marks::shownAt(area(), place).color.value_or(-1); };
-    QCOMPARE(shown(0), palette[2]);
-    QCOMPARE(shown(3), palette[0]);
+    QCOMPARE(shown(0), palette[2].color);
+    QCOMPARE(shown(3), palette[0].color);
     select(0, 4);
     run("Mark One Occurrence", "Color 3");
-    QCOMPARE(shown(3), palette[2]);
+    QCOMPARE(shown(3), palette[2].color);
     run("Clear Marks", "Clear Color 3");
     QCOMPARE(shown(0), -1);
-    QCOMPARE(shown(3), palette[0]);
+    QCOMPARE(shown(3), palette[0].color);
     QCOMPARE(shown(6), -1);
     // Another theme has other colors.
     const text_marks::Palette before = palette;
     m_window->textStyler()->showDark(true);
     QVERIFY(palette != before);
-    QCOMPARE(shown(3), palette[0]);
+    QCOMPARE(shown(3), palette[0].color);
+}
+
+void TestMark::aMarkHasTheFrameOfTheTheme()
+{
+    open("abcdef\n");
+    select(0, 4);
+    run("Mark One Occurrence", "Color 1");
+    QVERIFY(!text_marks::shownAt(area(), 0).border);
+    m_window->textStyler()->showMode(TextMode::HighContrastDark);
+    const int border = m_window->markCommands()->palette()[0].border;
+    QVERIFY(border != text_marks::noColor);
+    QCOMPARE(text_marks::shownAt(area(), 0).border.value_or(-1), border);
+    QVERIFY(!text_marks::shownAt(area(), 5).border);
 }
 
 void TestMark::marksMoveWithTheText()

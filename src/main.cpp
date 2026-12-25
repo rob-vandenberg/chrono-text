@@ -30,9 +30,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// main.cpp 1.3.182
+// main.cpp 1.3.186
 
 // --- Version history ----------------------------------------------------
+// v1.3.186: High contrast, and Custom with the UI colors of an imported VS Code theme
 // v1.3.182: -give-back-file-types, for the uninstall on Windows
 // v1.2.162: Comment: the window is called Preferences
 // v1.2.160: Files with clear names and places
@@ -100,7 +101,7 @@ static int run(int argc, char *argv[])
     QObject::connect(&single, &chrono_text::SingleInstance::showRequested, &window, &MainWindow::comeToFront);
     // The text area's theme follows Chrono's Light, Dark or Follow the system at once (description 03 section 7).
     QObject::connect(&appearance, &chrono_text::Appearance::themeChanged, &window,
-                     [&window] { window.textStyler()->showDark(chrono_text::coloursOf(&window).isDark()); });
+                     [&window] { window.textStyler()->showMode(chrono_text::textModeOf(&window)); });
     chrono_text::Preferences preferences(window, appearance, settings);
     // Its size and place at 100% (section 2.3); the first time 1000 x 800 at 100%, centred on the desktop.
     constexpr int firstWidth = 1000;

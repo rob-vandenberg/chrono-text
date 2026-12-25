@@ -5,3 +5,4 @@ Every design decision approved by the owner, one file per decision in `decisions
 1. [D-001](decisions/D-001.md) The menu items that only make sense on Windows (14 December 2026).
 2. [D-002](decisions/D-002.md) No colour of the interface in the code (23 December 2026).
 3. [D-003](decisions/D-003.md) The long date is set in Regional Formats (24 December 2026).
+4. [D-004](decisions/D-004.md) High contrast, VS Code themes, and parts of the text area per language (25 December 2026).

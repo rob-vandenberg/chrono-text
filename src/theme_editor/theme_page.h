@@ -23,9 +23,10 @@
 class QTimer;
 
 // --- Version ------------------------------------------------------------
-// theme_page.h 1.3.179
+// theme_page.h 1.3.186
 
 // --- Version history ----------------------------------------------------
+// v1.3.186: Every part of the text area can differ per language; borders
 // v1.3.179: Tick boxes for the font, size and line spacing of normal text
 // v1.2.164: The page of all languages needs no scroll bar
 // v1.2.162: Where a color comes from stands to the right of it
@@ -75,6 +76,8 @@ public:
     QComboBox *partList() const { return m_parts; }
     ColorChoice *textColor() const { return m_foreground; }
     ColorChoice *backgroundColor() const { return m_background; }
+    // Of the parts that can have a frame.
+    ColorChoice *borderColor() const { return m_border; }
     // Those of the bookmark sign, in place of the two above.
     ColorChoice *edgeColor() const { return m_edge; }
     ColorChoice *insideColor() const { return m_inside; }
@@ -104,6 +107,8 @@ private:
         bool operator==(const Listed &) const = default;
     };
 
+    // A part as this page has it: in the sample global styles are those of all languages.
+    ThemePart here(const ThemePart &part) const;
     void addAllStyles();
     std::vector<Listed> listed() const;
     QString shownName(const Listed &one) const;
@@ -113,6 +118,7 @@ private:
     void fillList();
     void showPart();
     void followColors(ColorChoice *text, ColorChoice *background);
+    void showBorder();
     // `style`: what the theme that is edited has for the part, with everything that its layers give.
     void showColors(const ThemeStyle &style, bool isUsable, bool canBeSame);
     void showFont(const ThemeStyle &style);
@@ -137,10 +143,10 @@ private:
     QLabel *m_damaged;
     ThemeSample *m_sample;
     QComboBox *m_parts;
-    QLabel *m_everywhere;
     QLabel *m_note;
     ColorChoice *m_foreground;
     ColorChoice *m_background;
+    ColorChoice *m_border;
     ColorChoice *m_edge;
     ColorChoice *m_inside;
     QComboBox *m_font;

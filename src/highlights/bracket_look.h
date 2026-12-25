@@ -19,6 +19,7 @@
 
 #include "search/text_search.h"
 
+#include <QColor>
 #include <QObject>
 
 #include <vector>
@@ -26,9 +27,10 @@
 class ScintillaEditBase;
 
 // --- Version ------------------------------------------------------------
-// bracket_look.h 0.2.101
+// bracket_look.h 1.3.186
 
 // --- Version history ----------------------------------------------------
+// v1.3.186: High-contrast light and dark, borders in themes
 // v0.2.101: Initial release
 
 namespace chrono_text {
@@ -70,18 +72,25 @@ private:
     void light(int look, text_search::Position place);
     void dress();
     void fill();
+    void fillFrames();
     bool isOnDrawnLine(text_search::Position place) const;
 
     // Numbers that no theme names, lower than those of the marks, which stay above them.
     static constexpr int first = 6;
     static constexpr int second = 7;
+    static constexpr int firstFrame = 4;
+    static constexpr int secondFrame = 5;
 
     ScintillaEditBase *m_area;
     int m_indicator = first;
+    int frame() const { return m_indicator == first ? firstFrame : secondFrame; }
+
     Off m_pair;
     Off m_alone;
+    QColor m_border;  // of the frame of a pair; not valid: none
     std::vector<Lit> m_lit;
     std::vector<text_search::Position> m_filled;
+    std::vector<text_search::Position> m_framed;
     bool m_isKnown = false;  // false: the text changed since, and the marks moved along
 };
 

@@ -20,6 +20,7 @@
 #include "documents/document.h"
 #include "documents/document_tabs.h"
 #include "documents/file_commands.h"
+#include "search_results/result_look.h"
 #include "documents/text_styler.h"
 #include "files_on_disk/shown_path.h"
 #include "language_switch.h"
@@ -40,9 +41,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// results_panel.cpp 1.2.174
+// results_panel.cpp 1.3.186
 
 // --- Version history ----------------------------------------------------
+// v1.3.186: Every part of the text area can differ per language
 // v1.2.174: Paths are shown as Windows writes them
 // v1.0.139: Localization is called Regional Formats
 // v0.2.72: Initial release
@@ -97,8 +99,8 @@ ResultsPanel::ResultsPanel(DocumentTabs *tabs, FileCommands *files, TextStyler *
     setWidget(m_list);
     showTranslated(this, [this] { setWindowTitle(tr("Search Results")); });
     m_list->setWrapsLines(m_wraps);
-    m_list->showTheme(styler->theme());
-    connect(styler, &TextStyler::themeChanged, this, [this, styler] { m_list->showTheme(styler->theme()); });
+    m_list->showTheme(styler->theme(result_look::language));
+    connect(styler, &TextStyler::themeChanged, this, [this, styler] { m_list->showTheme(styler->theme(result_look::language)); });
     connect(m_list, &ResultList::chosen, this, &ResultsPanel::goTo);
     connect(m_list, &ResultList::menuAsked, this, &ResultsPanel::showMenu);
     connect(m_list, &ResultList::changed, this, &ResultsPanel::usableChanged);

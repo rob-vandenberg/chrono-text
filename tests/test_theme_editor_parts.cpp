@@ -20,6 +20,8 @@
 #include "chrono/dialog/c_window_blocker.h"
 #include "theme_editor_fixture.h"
 
+#include "theme_editor/existing_theme_dialog.h"
+
 #include "documents/text_font.h"
 #include "printing/print_settings.h"
 
@@ -33,9 +35,10 @@
 #include <QScrollBar>
 
 // --- Version ------------------------------------------------------------
-// test_theme_editor_parts.cpp 1.3.177
+// test_theme_editor_parts.cpp 1.3.186
 
 // --- Version history ----------------------------------------------------
+// v1.3.186: Every part of the text area can differ per language
 // v1.3.177: The two default themes name Cascadia Mono
 // v1.2.174: The first size and the font on Windows
 // v1.2.173: No page scrolls sideways at any size
@@ -111,6 +114,9 @@ private slots:
     void whatIsNoTheme();
     void aThemeFromElsewhereDoesNoHarm();
     void exporting();
+    void everyPartCanBeOfOneLanguage();
+    void aThemeCanGiveSelectedTextItsColor();
+    void theFontOfMsDosStyleComesFromTheProgramsTheme();
     void theFileNameGoesAlongWithTheKind();
     void deletingATheme();
     void deletingADamagedTheme();
@@ -667,9 +673,9 @@ void TestThemeEditorParts::aChoiceScrollsTheSample()
 void TestThemeEditorParts::nothingNeedsAScrollBarAtTheFirstSize()
 {
     #ifdef Q_OS_WIN
-    window()->resize(854, 800);
+    window()->resize(854, 808);
 #else
-    window()->resize(854, 790);
+    window()->resize(854, 794);
 #endif
     QStringList problems;
     QStringList languages{QString()};  // the empty one is the page of all languages
@@ -697,7 +703,7 @@ void TestThemeEditorParts::nothingNeedsAScrollBarAtTheFirstSize()
 
 void TestThemeEditorParts::theSampleOfAllLanguagesKeepsItsHeight()
 {
-    window()->resize(854, 790);
+    window()->resize(854, 794);
     window()->showLanguage({});
     QComboBox *parts = page()->partList();
     const auto choose = [parts](const QString &name) {
@@ -743,7 +749,7 @@ void TestThemeEditorParts::whatComesLaterIsGrey()
     QVERIFY(!isEnabled("Other tabs"));
     // The colors of the part are in view at the first size of the window, which the screen of the test is too low for.
     const QWidget *view = page()->parentWidget()->parentWidget();
-    constexpr int firstHeight = 790;
+    constexpr int firstHeight = 794;
     const int missing = std::max(0, firstHeight - window()->height());
     for (const QCheckBox *box : page()->allStylesBoxes())
         QVERIFY(box->isVisible());
@@ -1084,11 +1090,9 @@ void TestThemeEditorParts::importingATakenName()
     write(m_folder->filePath("chrono light.xml"), text);
     choosesFiles({m_folder->filePath("chrono light.xml")});
     const QString question = answer("Cancel", [this] { window()->importButton()->click(); });
-    QVERIFY(question.contains("\"Chrono Light\""));
-    QVERIFY(question.contains("Restore Defaults"));
-    QVERIFY(question.contains("Delete All Settings"));
+    QVERIFY(question.contains("There is already a theme with the name \"Chrono Light\"."));
     QCOMPARE(read(folder() + "themes/chrono-light.json"), QByteArray("none"));
-    answer("Replace", [this] { window()->importButton()->click(); });
+    answer("Overwrite", [this] { window()->importButton()->click(); });
     // It is a changed copy, of a light theme.
     const LayeredTheme changes = *theme_json::read(read(folder() + "themes/chrono-light.json"));
     QCOMPARE(changes.changedTheme, QString("chrono-light.json"));
@@ -1107,19 +1111,25 @@ void TestThemeEditorParts::importingATakenName()
     write(folder() + "themes/Sea.json", read(":/data/editor-themes/Monokai.json"));
     write(m_folder->filePath("Sea.xml"), read(CHRONO_TEXT_OLD_THEMES "/Zenburn.xml"));
     choosesFiles({m_folder->filePath("Sea.xml")});
-    QTimer::singleShot(0, window(), [this] {
-        QWidget *message = CWindowBlocker::current();
-        QVERIFY(message != nullptr);
-        QTimer::singleShot(0, window(), [] {
-            auto *ask = qobject_cast<ThemeNameDialog *>(CWindowBlocker::current());
-            QVERIFY(ask != nullptr);
-            QCOMPARE(ask->name(), QString("Sea 2"));
-            ask->okButton()->click();
-        });
-        for (QPushButton *each : message->findChildren<QPushButton *>()) {
-            if (each->text().remove('&') == "Other Name...")
-                each->click();
-        }
+    QTimer::singleShot(0, window(), [] {
+        auto *ask = qobject_cast<ExistingThemeDialog *>(CWindowBlocker::current());
+        QVERIFY(ask != nullptr);
+        QCOMPARE(ask->field()->text(), QString("Sea"));
+        QCOMPARE(ask->focusWidget(), ask->field());
+        QVERIFY(ask->overwriteButton()->isEnabled() && !ask->renameButton()->isEnabled());
+        QTest::keyClick(ask->field(), Qt::Key_Return);  // never overwrites
+        QVERIFY(ask->isVisible());
+        ask->field()->setText("  ");
+        QVERIFY(!ask->overwriteButton()->isEnabled() && !ask->renameButton()->isEnabled());
+        ask->field()->setText("monokai");  // one that came with the program
+        QVERIFY(ask->overwriteButton()->isEnabled() && !ask->renameButton()->isEnabled());
+        ask->field()->setText("a/b");
+        ask->renameButton()->click();
+        QVERIFY(ask->isVisible() && !ask->problem()->text().isEmpty());
+        ask->field()->setText("Sea 2");
+        QVERIFY(ask->problem()->text().isEmpty());
+        QVERIFY(!ask->overwriteButton()->isEnabled() && ask->renameButton()->isEnabled());
+        ask->renameButton()->click();
     });
     window()->importButton()->click();
     QCOMPARE(withoutVersion(read(folder() + "themes/Sea.json")), withoutVersion(read(":/data/editor-themes/Monokai.json")));
@@ -1188,6 +1198,96 @@ void TestThemeEditorParts::aThemeFromElsewhereDoesNoHarm()
     window()->grab();
 }
 
+void TestThemeEditorParts::everyPartCanBeOfOneLanguage()
+{
+    const QColor green(0, 200, 0);
+    const QColor lightRed(255, 220, 220);
+    const auto element = [this](int number) { return static_cast<unsigned int>(area()->send(SCI_GETELEMENTCOLOUR, static_cast<Scintilla::uptr_t>(number))) & 0xFFFFFFU; };
+    const auto asNumber = [](const QColor &color) { return static_cast<unsigned int>(color.red() | (color.green() << 8) | (color.blue() << 16)); };
+    const unsigned int caretBefore = element(SC_ELEMENT_CARET);
+    window()->showLanguage("cpp");
+    for (const char *part : {"Default Style", "Caret colour", "Selected text colour", "Current line background colour", "Line number margin", "Fold margin", "Links", "Mark Style 1", "Brace highlight style"})
+        QVERIFY2(page()->partList()->findText(style_names::ofGlobal(part), Qt::MatchExactly) >= 0, part);
+    for (const char *part : {"Tab color 1", "Global override"})
+        QVERIFY2(page()->partList()->findText(style_names::ofGlobal(part), Qt::MatchExactly) < 0, part);
+    // Off at first, with the color of All languages.
+    const ThemePart caret{"cpp", 0, "Caret colour"};
+    page()->choose(caret);
+    QVERIFY(!page()->textColor()->isOn());
+    QCOMPARE(page()->textColor()->note()->text(), QString("From %1 in All languages").arg(style_names::ofGlobal("Caret colour")));
+    choose(page()->textColor(), green);
+    QCOMPARE(element(SC_ELEMENT_CARET), asNumber(green));
+    page()->choose({"cpp", 0, "Default Style"});
+    choose(page()->backgroundColor(), lightRed);
+    QCOMPARE(styled(SCI_STYLEGETBACK, STYLE_DEFAULT), static_cast<int>(asNumber(lightRed)));
+    QCOMPARE(styled(SCI_STYLEGETBACK, cppWord), static_cast<int>(asNumber(lightRed)));
+    // The text color of what is selected counts for this language, whatever Preferences says.
+    page()->choose({"cpp", 0, "Selected text colour"});
+    choose(page()->textColor(), green);
+    QCOMPARE(element(SC_ELEMENT_SELECTION_TEXT), asNumber(green));
+    QVERIFY(!m_window->textStyler()->look().hasOwnSelectionColor);
+    // Another language in the same tab has none of it, and at once.
+    m_window->documentTabs()->current()->setLanguage("python");
+    QCOMPARE(element(SC_ELEMENT_CARET), caretBefore);
+    QVERIFY(styled(SCI_STYLEGETBACK, STYLE_DEFAULT) != static_cast<int>(asNumber(lightRed)));
+    m_window->documentTabs()->current()->setLanguage("cpp");
+    QCOMPARE(element(SC_ELEMENT_CARET), asNumber(green));
+    // The file has it, and gives it back.
+    window()->applyButton()->click();
+    const LayeredTheme saved = *theme_json::read(read(text_themes::ownFile("chrono-light.json")));
+    QCOMPARE(saved.languages.at("cpp").general.at("Caret colour").text, green);
+    QCOMPARE(saved.languages.at("cpp").general.at("Default Style").background, lightRed);
+    QVERIFY(!saved.languages.contains("python") && !saved.general.contains("Caret colour"));
+    // Other programs can't hold it: they get the colors of all languages.
+    const LayeredTheme all = window()->edited().layers();
+    LayeredTheme without = all;
+    without.languages["cpp"].general.clear();
+    QCOMPARE(theme_export::text(all), theme_export::text(without));
+    page()->choose(caret);
+    page()->textColor()->box()->click();
+    QCOMPARE(element(SC_ELEMENT_CARET), caretBefore);
+}
+
+void TestThemeEditorParts::aThemeCanGiveSelectedTextItsColor()
+{
+    const auto show = [this](const char *name) {
+        window()->themeList()->setCurrentIndex(window()->themeList()->findData(QString(name)));
+        emit window()->themeList()->activated(window()->themeList()->currentIndex());
+        QCOMPARE(window()->edited().name(), QString(name));
+        page()->choose({{}, 0, "Selected text colour"});
+    };
+    QVERIFY(!m_window->textStyler()->look().hasOwnSelectionColor);
+    show("chrono-dark.json");
+    QVERIFY(!page()->textColor()->isOn());
+    show("chrono-high-contrast.json");
+    QVERIFY(page()->textColor()->isOn());
+    // Off is a change of this theme alone, and it is kept.
+    page()->textColor()->box()->click();
+    QVERIFY(!page()->textColor()->isOn() && window()->hasChanges());
+    window()->applyButton()->click();
+    QCOMPARE(theme_json::read(read(text_themes::ownFile("chrono-high-contrast.json")))->hasSelectionText, std::optional(false));
+    QVERIFY(!text_themes::load("chrono-high-contrast.json").hasSelectionText);
+    answer("Restore Defaults", [this] { window()->restoreDefaultsButton()->click(); });
+    page()->choose({{}, 0, "Selected text colour"});
+    QVERIFY(page()->textColor()->isOn());
+    window()->applyButton()->click();
+    QVERIFY(text_themes::load("chrono-high-contrast.json").hasSelectionText);
+}
+
+void TestThemeEditorParts::theFontOfMsDosStyleComesFromTheProgramsTheme()
+{
+    for (const bool isDark : {true, false}) {
+        const PartValues &own = layered_theme::root(isDark).languages.at("nfo").parts.at(STYLE_DEFAULT);
+        QCOMPARE(own.font, QString("Lucida Console"));
+        QCOMPARE(own.size, 10);
+    }
+    m_window->documentTabs()->current()->setLanguage("nfo");
+    QCOMPARE(styled(SCI_STYLEGETSIZE, STYLE_DEFAULT), 10);
+    QByteArray font(64, '\0');
+    font.resize(area()->send(SCI_STYLEGETFONT, STYLE_DEFAULT, reinterpret_cast<Scintilla::sptr_t>(font.data())));
+    QCOMPARE(QString::fromUtf8(font), availableFont("Lucida Console"));
+}
+
 void TestThemeEditorParts::theFileNameGoesAlongWithTheKind()
 {
     m_settings->setValue("theme-editor/last-used-folder", m_folder->path());
@@ -1198,9 +1298,16 @@ void TestThemeEditorParts::theFileNameGoesAlongWithTheKind()
         auto *kinds = dialog->findChild<QComboBox *>("fileTypeCombo");
         auto *name = dialog->findChild<QLineEdit *>("fileNameEdit");
         QVERIFY(kinds != nullptr && name != nullptr);
-        QCOMPARE(kinds->count(), 2);
+        QCOMPARE(kinds->count(), 3);
         QCOMPARE(kinds->itemText(0), QString("Chrono Text theme (*.json)"));
         QCOMPARE(kinds->itemText(1), QString("Theme for other programs (*.xml)"));
+        QCOMPARE(name->text(), QString("Chrono Light.json"));
+        kinds->setCurrentIndex(1);
+        emit kinds->textActivated(kinds->itemText(1));
+        QCOMPARE(name->text(), QString("Chrono Light.xml"));
+        QCOMPARE(kinds->itemText(2), QString("VS Code theme (*.json)"));
+        kinds->setCurrentIndex(2);
+        emit kinds->textActivated(kinds->itemText(2));
         QCOMPARE(name->text(), QString("Chrono Light.json"));
         kinds->setCurrentIndex(1);
         emit kinds->textActivated(kinds->itemText(1));
@@ -1221,7 +1328,7 @@ void TestThemeEditorParts::exporting()
     const QByteArray shipped = read(":/data/editor-themes/chrono-light.json");
     QCOMPARE(withoutVersion(read(file)), withoutVersion(shipped));
     // The other kind has every color, for programs that know no layers.
-    window()->setFileDialogs({[](QWidget *, const QString &) { return QStringList(); }, [this](QWidget *, const QString &) { return ThemeExport(m_folder->filePath("Out.xml")); }});
+    window()->setFileDialogs({[](QWidget *, const QString &, ColorChoices &) { return QStringList(); }, [this](QWidget *, const QString &) { return ThemeExport(m_folder->filePath("Out.xml")); }});
     window()->exportButton()->click();
     QCOMPARE(text_themes::parse(read(m_folder->filePath("Out.xml")))->lexer("cpp")->styles[2].foreground, QColor(Qt::blue));
     choosesFiles({}, file);

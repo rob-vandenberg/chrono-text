@@ -35,9 +35,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// text_theme.cpp 1.2.174
+// text_theme.cpp 1.3.186
 
 // --- Version history ----------------------------------------------------
+// v1.3.186: Every part of the text area can differ per language; borders
 // v1.2.174: Theme files are read in one place
 // v1.2.164: No color of the text stands in the code: it comes from the root editor themes
 // v1.2.160: Files with clear names and places
@@ -160,6 +161,23 @@ const ThemeStyle *TextTheme::global(const QString &name) const
     return nullptr;
 }
 
+TextTheme TextTheme::of(const QString &language) const
+{
+    TextTheme theme = *this;
+    const LexerTheme *own = lexer(language);
+    if (own == nullptr)
+        return theme;
+    theme.hasSelectionText = hasSelectionText || own->hasSelectionText;
+    for (const ThemeStyle &style : own->globals) {
+        const auto same = std::find_if(theme.globals.begin(), theme.globals.end(), [&style](const ThemeStyle &one) { return one.name == style.name; });
+        if (same == theme.globals.end())
+            theme.globals.push_back(style);
+        else
+            *same = style;
+    }
+    return theme;
+}
+
 QColor TextTheme::normalText() const
 {
     const ThemeStyle *normal = global(QStringLiteral("Default Style"));
@@ -182,6 +200,12 @@ QColor TextTheme::backgroundOf(const QString &name) const
 {
     const ThemeStyle *style = global(name);
     return style != nullptr && style->background ? *style->background : normalBackground();
+}
+
+std::optional<QColor> TextTheme::borderOf(const QString &name) const
+{
+    const ThemeStyle *style = global(name);
+    return style == nullptr ? std::nullopt : style->border;
 }
 
 int TextTheme::lineSpacing() const
@@ -311,6 +335,10 @@ QString shownName(const QString &name)
         return QCoreApplication::translate("Themes", "Chrono Light");
     if (name == darkDefault)
         return QCoreApplication::translate("Themes", "Chrono Dark");
+    if (name == highContrastLightDefault)
+        return QCoreApplication::translate("Themes", "Chrono High Contrast Light");
+    if (name == highContrastDarkDefault)
+        return QCoreApplication::translate("Themes", "Chrono High Contrast");
     if (name == QStringLiteral("classic-light.json"))
         return QCoreApplication::translate("Themes", "Classic Light");
     if (name == QStringLiteral("classic-dark.json"))

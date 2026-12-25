@@ -26,9 +26,10 @@
 #include <optional>
 
 // --- Version ------------------------------------------------------------
-// appearance.h 1.2.162
+// appearance.h 1.3.186
 
 // --- Version history ----------------------------------------------------
+// v1.3.186: Two kinds of high contrast, and Custom with the UI colors of an imported VS Code theme
 // v1.2.162: Comment: the window is called Preferences
 // v1.0.133: Uses the Chrono C++ library
 // v0.1.66: Import and Export
@@ -53,13 +54,20 @@ public:
 
     Theme theme() const { return m_theme; }
     void setTheme(Theme theme);
+    // The colors of Theme::Custom, one set: a new one takes its place, and shows at once. They are kept in a file of their own beside the
+    // settings (customFile()), only when the settings are saved; until then the former ones can be put back, by the next setTheme().
+    void showCustom(const ColourTable& colours);
+    bool hasCustom() const { return customColours().has_value(); }
+    bool isCustomNew() const { return m_isCustomNew; }
+    void putBackCustom();
+    static QString customFile();
     int scale() const;
     void setScale(int percent);
     // "en_US"; shown at once in every window (cpp-application-requirements.md, section 8.1)
     QString language() const { return m_language; }
     void setLanguage(const QString& language);
 
-    void save() { write(m_settings); }
+    void save();
     // The values in use, into these settings.
     void write(QSettings& settings) const;
     struct Values
@@ -90,13 +98,20 @@ signals:
     // The colors or the theme changed; what keeps colors of its own makes them again.
     void themeChanged();
     void scaleChanged();
+    // The colors of Custom can't be written: they are shown, but not kept.
+    void customNotKept(const QString& file);
 
 private:
+    // All but the theme.
+    void writeOthers(QSettings& settings) const;
     void showTheme();
     void useProgramStyle();
 
     QSettings& m_settings;
     Theme m_theme = Theme::System;
+    std::optional<ColourTable> m_keptCustom;  // as in the file
+    bool m_isCustomNew = false;
+    bool m_showsOlderCustom = false;
     QString m_language;
 };
 

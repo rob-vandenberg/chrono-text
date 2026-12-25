@@ -38,9 +38,10 @@
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// auto_completion.cpp 1.2.174
+// auto_completion.cpp 1.3.186
 
 // --- Version history ----------------------------------------------------
+// v1.3.186: Every part of the text area can differ per language
 // v1.2.174: Paths with both separators
 // v1.2.160: Files with clear names and places
 // v0.2.106: Rests while a macro is recorded or played
@@ -96,7 +97,8 @@ AutoCompletion::AutoCompletion(DocumentTabs *tabs, const CompletionRules &rules,
 void AutoCompletion::followTheme(TextStyler *styler)
 {
     const auto take = [this, styler] {
-        const TextTheme &theme = styler->theme();
+        const Document *document = m_tabs->current();
+        const TextTheme &theme = document == nullptr ? styler->theme() : styler->theme(document->shownLanguage());
         m_list->setColors({.text = own_parts::ownText(theme, own_parts::list),
                            .background = own_parts::ownBackground(theme, own_parts::list),
                            .chosenText = own_parts::ownText(theme, own_parts::chosenInList),
@@ -104,6 +106,7 @@ void AutoCompletion::followTheme(TextStyler *styler)
         m_box->setColors(own_parts::ownText(theme, own_parts::box), own_parts::ownBackground(theme, own_parts::box), own_parts::ownText(theme, own_parts::parameterInBox));
     };
     connect(styler, &TextStyler::themeChanged, this, take);
+    connect(m_tabs, &DocumentTabs::currentChanged, this, take);
     take();
 }
 

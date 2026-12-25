@@ -33,9 +33,10 @@
 #include <QSpinBox>
 
 // --- Version ------------------------------------------------------------
-// test_theme_editor.cpp 1.3.179
+// test_theme_editor.cpp 1.3.186
 
 // --- Version history ----------------------------------------------------
+// v1.3.186: Every part of the text area can differ per language; borders
 // v1.3.179: Normal text has tick boxes for its font and size
 // v1.3.177: The two default themes name Cascadia Mono
 // v1.2.174: Paths are shown as Windows writes them
@@ -91,6 +92,7 @@ private slots:
     void ourOwnPartsShowAtOnce();
     void ourOwnPartsInTheFile();
     void bracesAndMarksShowAtOnce();
+    void aBorderIsAFrame();
     void everyColorHasABox();
     void aColorThatIsOffShowsWhatIsThere();
     void theMarginOfTheSignsToFoldHasOneColor();
@@ -474,6 +476,34 @@ void TestThemeEditor::bracesAndMarksShowAtOnce()
     }
 }
 
+void TestThemeEditor::aBorderIsAFrame()
+{
+    window()->showLanguage({});
+    QStringList with;
+    for (int item = 0; item < page()->partList()->count(); ++item) {
+        page()->partList()->setCurrentIndex(item);
+        emit page()->partList()->activated(item);
+        if (page()->borderColor()->isVisibleTo(page()))
+            with += page()->partList()->currentText();
+    }
+    QVERIFY2(with.size() == 12, qPrintable(with.join(", ")));
+    ScintillaEditBase *text = area();
+    text->send(SCI_SETTEXT, 0, reinterpret_cast<Scintilla::sptr_t>("one two"));
+    text_marks::add(text, 1, {0, 3}, m_window->markCommands()->palette());
+    choose("Mark 1");
+    QVERIFY(!page()->borderColor()->isOn());
+    const auto background = text_marks::shownAt(text, 1).color;
+    choose(page()->borderColor(), QColor(200, 100, 30));
+    QCOMPARE(text_marks::shownAt(text, 1).border.value_or(-1), 200 | (100 << 8) | (30 << 16));
+    QVERIFY(text_marks::shownAt(text, 1).color == background);
+    // A frame alone.
+    page()->backgroundColor()->box()->click();
+    QVERIFY(!page()->backgroundColor()->isOn() && page()->borderColor()->isOn());
+    QVERIFY(text_marks::shownAt(text, 1).border.has_value());
+    page()->borderColor()->box()->click();
+    QVERIFY(!text_marks::shownAt(text, 1).border);
+}
+
 void TestThemeEditor::everyColorHasABox()
 {
     window()->showLanguage({});
@@ -638,6 +668,7 @@ void TestThemeEditor::aFontThatIsMissing()
     write(folder() + "themes/Mine.json", read(":/data/editor-themes/chrono-light.json").replace("\"font\": \"Cascadia Mono\"", "\"font\": \"No Such Font\""));
     reopen();
     edit("Mine.json");
+    window()->showLanguage({});
     choose("Normal text");
     QCOMPARE(page()->fontList()->currentText(), QString("No Such Font (not on this computer)"));
     QCOMPARE(page()->fontList()->findText("Same as normal text"), -1);
@@ -813,6 +844,7 @@ void TestThemeEditor::normalTextGoesOnWhereABoxIsOff()
     page()->backgroundColor()->box()->click();
     choose(keywords);
     choose(page()->backgroundColor(), Qt::red);
+    window()->showLanguage({});
     choose("Normal text");
     choose(page()->backgroundColor(), Qt::yellow);
     QCOMPARE(back(preprocessor), yellow);  // its box is off

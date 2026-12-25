@@ -20,6 +20,10 @@
 #include "document_map/map_preview.h"
 #include "documents/document.h"
 #include "documents/document_tabs.h"
+#include "document_map/map_picture.h"
+#include "documents/text_styler.h"
+#include "marks/mark_commands.h"
+#include "marks/text_marks.h"
 #include "documents/file_commands.h"
 #include "main_window.h"
 #include "settings/appearance.h"
@@ -46,9 +50,10 @@
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// test_document_map.cpp 1.0.133
+// test_document_map.cpp 1.3.186
 
 // --- Version history ----------------------------------------------------
+// v1.3.186: High-contrast light and dark, borders in themes
 // v1.0.133: Uses the Chrono C++ library
 // v0.2.88: The box is measured against the height of the map
 // v0.2.84: Initial release
@@ -65,6 +70,7 @@ private slots:
     void cleanup();
 
     void itShowsTheTextInItsColors();
+    void aMarkHasItsFrame();
     void theBoxShowsWhatIsInView();
     void clickAndDragMoveTheText();
     void theWheelAndTheKeys();
@@ -180,6 +186,22 @@ void TestDocumentMap::itShowsTheTextInItsColors()
     QVERIFY(strongest(2).second > 0);  // keywords are blue
     run(Command::DocumentMap);
     QVERIFY(!map()->isVisible() && area()->hasFocus());
+}
+
+void TestDocumentMap::aMarkHasItsFrame()
+{
+    open("a.txt", "one two three\n");
+    m_window->textStyler()->showMode(TextMode::HighContrastDark);
+    const text_marks::Palette &palette = m_window->markCommands()->palette();
+    text_marks::add(area(), 1, {4, 7}, palette);
+    settle();
+    const int border = palette[0].border;
+    const QRgb frame = qRgb(border & 0xFF, (border >> 8) & 0xFF, (border >> 16) & 0xFF);
+    const QImage picture = map()->picture();
+    int found = 0;
+    for (int x = 0; x < picture.width(); ++x)
+        found += picture.pixel(x, 0) == frame ? 1 : 0;
+    QCOMPARE(found, 3 * MapPicture::columnWidth);  // the whole word, along its top
 }
 
 void TestDocumentMap::theBoxShowsWhatIsInView()

@@ -46,9 +46,10 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// test_brackets.cpp 1.2.172
+// test_brackets.cpp 1.3.186
 
 // --- Version history ----------------------------------------------------
+// v1.3.186: High-contrast light and dark, borders in themes
 // v1.2.172: Also runs on Windows
 // v1.0.133: Uses the Chrono C++ library
 // v0.2.95: Initial release
@@ -71,6 +72,7 @@ private slots:
     void theMainCaretCounts();
     void aCloneHasItsOwn();
     void theColorsOfTheTheme();
+    void aPairHasTheFrameOfTheTheme();
     void largeFiles();
     void farAway();
     void oneLongLine();
@@ -347,6 +349,26 @@ void TestBrackets::theColorsOfTheTheme()
     QCOMPARE(area()->send(SCI_STYLEGETFORE, STYLE_BRACELIGHT), Scintilla::sptr_t(wanted.red() | (wanted.green() << 8) | (wanted.blue() << 16)));
     paintIn(area());
     QTRY_COMPARE(lit(), QString("0 2"));
+}
+
+void TestBrackets::aPairHasTheFrameOfTheTheme()
+{
+    constexpr int frames[] = {4, 5};
+    const auto framed = [this, &frames](Scintilla::sptr_t place) {
+        return std::any_of(std::begin(frames), std::end(frames), [&](int each) {
+            return area()->send(SCI_INDICATORVALUEAT, static_cast<Scintilla::uptr_t>(each), place) != 0 && area()->send(SCI_INDICGETSTYLE, static_cast<Scintilla::uptr_t>(each)) == INDIC_FULLBOX;
+        });
+    };
+    open("a.txt", "()x");
+    go(0);
+    paintIn(area());
+    QVERIFY(!framed(0) && !framed(1));
+    m_window->textStyler()->showMode(TextMode::HighContrastDark);
+    paintIn(area());
+    QTRY_VERIFY(framed(0) && framed(1) && !framed(2));
+    go(3);
+    paintIn(area());
+    QTRY_VERIFY(!framed(0) && !framed(1));
 }
 
 void TestBrackets::largeFiles()

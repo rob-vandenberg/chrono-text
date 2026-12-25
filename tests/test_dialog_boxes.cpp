@@ -40,14 +40,17 @@
 #include "theme_editor_fixture.h"
 #include "view/summary_window.h"
 
+#include "theme_editor/existing_theme_dialog.h"
+
 #include <QClipboard>
 #include <QLabel>
 #include <QPlainTextEdit>
 
 // --- Version ------------------------------------------------------------
-// test_dialog_boxes.cpp 1.2.160
+// test_dialog_boxes.cpp 1.3.186
 
 // --- Version history ----------------------------------------------------
+// v1.3.186: High-contrast light and dark, borders in themes
 // v1.2.160: Files with clear names and places
 // v1.2.156: Initial release
 
@@ -194,9 +197,6 @@ void TestDialogBoxes::theBoxesOfOtherWindowsOpenOnTheMainWindow()
     QCOMPARE(seen([this] { window()->restoreDefaultsButton()->click(); }), QString("Restore defaults | Generic | Restore Defaults / Cancel | Cancel | modal"));
     name("Mine", [this] { window()->newButton()->click(); });
     QCOMPARE(seen([this] { window()->deleteButton()->click(); }), QString("Delete theme | Confirmation | Delete Theme / Cancel | Cancel | modal"));
-    choosesFiles({folder() + "themes/Mine.json"});
-    QCOMPARE(seen([this] { window()->importButton()->click(); }),
-             QString("Import Themes | Confirmation | Replace / Other Name..., Cancel | Cancel | modal"));
     write(folder() + "wrong.json", "no theme");
     choosesFiles({folder() + "wrong.json"});
     QCOMPARE(seen([this] { window()->importButton()->click(); }), QString("Import Themes | Critical |  / OK | OK | modal"));
@@ -241,6 +241,8 @@ CDialog *TestDialogBoxes::made(const QString &kind) const
         return new ReplaceTextsWindow({}, window());
     if (kind == "theme name")
         return new ThemeNameDialog("New Theme", "Create", "Mine", window());
+    if (kind == "existing theme")
+        return new ExistingThemeDialog("Mine", {"Mine.json"}, window());
     if (kind == "import") {
         ImportedFile file;
         file.parts.push_back({.path = "/a/file.json"});
@@ -265,6 +267,7 @@ void TestDialogBoxes::eachWindowIsOfItsKind_data()
     QTest::newRow("save macro") << "Save Macro" << QStringList{"OK", "Cancel"} << withFields;
     QTest::newRow("change text") << "Change Text" << QStringList{"OK", "Cancel"} << withFields;
     QTest::newRow("theme name") << "New Theme" << QStringList{"Create", "Cancel"} << withFields;
+    QTest::newRow("existing theme") << "Import Theme" << QStringList{"Overwrite", "Rename", "Cancel"} << withFields;
     QTest::newRow("import") << "Import" << QStringList{"Import", "Cancel"} << withFields;
     QTest::newRow("export") << "Export" << QStringList{"Export", "Cancel"} << withFields;
     QTest::newRow("range") << "Find Characters in Range" << QStringList{"Find", "Close"} << onTop;
@@ -286,7 +289,8 @@ void TestDialogBoxes::eachWindowIsOfItsKind()
     QTRY_COMPARE(QApplication::activeWindow(), box);
     QCOMPARE(box->windowTitle(), title);
     QCOMPARE(names(buttonsOf(*box)), buttons);
-    QVERIFY(buttonsOf(*box).constFirst()->isDefault());
+    // Enter never overwrites.
+    QVERIFY(buttonsOf(*box).at(buttons.constFirst() == "Overwrite" ? 1 : 0)->isDefault());
     // The progress of Find in Files blocks nothing.
     QCOMPARE(box->isBlocking(), kind != "normal window on top" && title != "Find in Files");
     QCOMPARE(box->windowModality(), Qt::NonModal);
@@ -394,7 +398,7 @@ void TestDialogBoxes::onlyTheListOfImportScrolls()
     QFETCH(const int, files);
     QFETCH(const bool, scrolls);
     QFETCH(const bool, hasLongName);
-    constexpr int mostHeight = 360;
+    constexpr int mostHeight = 320;
     std::vector<ImportedFile> all;
     for (int i = 0; i < files; ++i) {
         ImportedFile file;

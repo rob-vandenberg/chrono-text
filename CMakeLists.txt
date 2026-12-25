@@ -1,10 +1,11 @@
 cmake_minimum_required(VERSION 3.16)
-project(chrono-text VERSION 1.3.185 LANGUAGES CXX)
+project(chrono-text VERSION 1.3.186 LANGUAGES CXX)
 
 # --- Version ------------------------------------------------------------
-# CMakeLists.txt 1.3.185
+# CMakeLists.txt 1.3.186
 
 # --- Version history ----------------------------------------------------
+# v1.3.186: High contrast, and Custom with the UI colors of an imported VS Code theme; library 7.1.102
 # v1.3.185: Installing changes no program: the launcher names plain text alone
 # v1.3.184: A list or a table on a page keeps PgUp and PgDn; library 7.1.101
 # v1.3.183: The kinds of file of the package for the tests
@@ -231,8 +232,8 @@ if(POLICY CMP0135)
     cmake_policy(SET CMP0135 NEW)  # the files of the archive get the time of the download
 endif()
 FetchContent_Declare(chrono_cpp_library
-    URL https://github.com/rob-vandenberg/chrono-cpp-library/archive/refs/tags/7.1.101.tar.gz
-    URL_HASH SHA256=500ef7e3730e427174323fdda969f041c3019d339ce94526c095b8ac35324f92)
+    URL https://github.com/rob-vandenberg/chrono-cpp-library/archive/refs/tags/7.1.102.tar.gz
+    URL_HASH SHA256=b7a0483f0b6e7de8ebec02e4d8bc9d768299b7e73cb7911081002c356e3ac28e)
 if(NOT DEFINED FETCHCONTENT_SOURCE_DIR_CHRONO_CPP_LIBRARY AND EXISTS "${CMAKE_SOURCE_DIR}/../chrono-cpp-library/CMakeLists.txt")
     set(FETCHCONTENT_SOURCE_DIR_CHRONO_CPP_LIBRARY "${CMAKE_SOURCE_DIR}/../chrono-cpp-library")
 endif()
@@ -352,6 +353,15 @@ add_library(chrono_text_core STATIC
     src/editor_themes/all_styles.cpp
     src/editor_themes/theme_changes.cpp
     src/editor_themes/theme_export.cpp
+    src/editor_themes/json_with_comments.cpp
+    src/editor_themes/vs_code_theme.cpp
+    src/editor_themes/vs_code_colors.cpp
+    src/editor_themes/vs_code_table.cpp
+    src/editor_themes/vs_code_editor_colors.cpp
+    src/editor_themes/vs_code_ui_colors.cpp
+    src/editor_themes/vs_code_export.cpp
+    src/import_export/color_choices.cpp
+    src/settings_pages/custom_colors_part.cpp
     src/documents/own_words.cpp
     src/editor_themes/theme_folder.cpp
     src/theme_editor/theme_editor_window.cpp
@@ -360,6 +370,7 @@ add_library(chrono_text_core STATIC
     src/theme_editor/style_names_f_to_o.cpp
     src/theme_editor/style_names_p_to_z.cpp
     src/theme_editor/style_names.cpp
+    src/theme_editor/existing_theme_dialog.cpp
     src/theme_editor/theme_name_dialog.cpp
     src/theme_editor/theme_page.cpp
     src/theme_editor/theme_sample.cpp
@@ -372,6 +383,7 @@ add_library(chrono_text_core STATIC
     src/documents/line_spacing.cpp
     src/documents/text_font.cpp
     src/documents/text_scaling.cpp
+    src/documents/text_area.cpp
     src/documents/text_look.cpp
     src/documents/line_numbers.cpp
     src/documents/editing_rules.cpp
@@ -476,6 +488,7 @@ add_library(chrono_text_core STATIC
     src/search/text_in_view.cpp
     src/highlights/bracket_light.cpp
     src/highlights/bracket_look.cpp
+    src/highlights/mark_look.cpp
     src/highlights/bracket_lights.cpp
     src/highlights/highlight_rules.cpp
     src/highlights/link_finder.cpp
@@ -601,10 +614,13 @@ target_link_libraries(chrono_text_core PUBLIC chrono_cpp Qt6::Widgets Qt6::Print
 # The languages' names and extensions, the reference program's file unchanged (decision 19)
 qt_add_resources(chrono_text_core "languages" PREFIX "/data" BASE data FILES data/langs.xml data/more_langs.xml)
 # The colors of the interface that only Chrono Text has, for a dark and a light UI theme
-qt_add_resources(chrono_text_core "ui_themes" PREFIX "/ui-themes" BASE src/ui-themes FILES src/ui-themes/ui-theme-dark.json src/ui-themes/ui-theme-light.json)
+qt_add_resources(chrono_text_core "ui_themes" PREFIX "/ui-themes" BASE src/ui-themes FILES src/ui-themes/ui-theme-dark.json src/ui-themes/ui-theme-light.json
+                 src/ui-themes/ui-theme-high-contrast-dark.json src/ui-themes/ui-theme-high-contrast-light.json)
 # The themes with layers: the root theme for dark and for light themes, the shipped themes, and the table of every part they can color
 file(GLOB CHRONO_TEXT_LAYERED_THEMES CONFIGURE_DEPENDS data/root-themes/*.json data/editor-themes/*.json)
 qt_add_resources(chrono_text_core "layered_themes" PREFIX "/data" BASE data FILES data/editor-theme-parts.json ${CHRONO_TEXT_LAYERED_THEMES})
+# What VS Code shows for each color that a theme of it lacks, and the names of its colors for each of ours
+qt_add_resources(chrono_text_core "vs_code_colors" PREFIX "/data" BASE data FILES data/vs-code-colors.json)
 # The functions and words of the languages for Auto-Completion, the reference program's files unchanged
 file(GLOB CHRONO_TEXT_COMPLETION CONFIGURE_DEPENDS data/autoCompletion/*.xml)
 qt_add_resources(chrono_text_core "auto_completion" PREFIX "/data" BASE data FILES ${CHRONO_TEXT_COMPLETION})
@@ -1189,6 +1205,11 @@ target_compile_options(test_text_font PRIVATE ${CHRONO_TEXT_WARNINGS})
 target_link_libraries(test_text_font PRIVATE chrono_text_core Qt6::Test)
 add_test(NAME test_text_font COMMAND test_text_font)
 set_tests_properties(test_text_font PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_QPA_PLATFORM=offscreen:size=1920x1080")
+add_executable(test_vs_code_themes tests/test_vs_code_themes.cpp tests/theme_editor_fixture.cpp)
+target_compile_options(test_vs_code_themes PRIVATE ${CHRONO_TEXT_WARNINGS})
+target_link_libraries(test_vs_code_themes PRIVATE chrono_text_core Qt6::Test)
+add_test(NAME test_vs_code_themes COMMAND test_vs_code_themes)
+set_tests_properties(test_vs_code_themes PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_QPA_PLATFORM=offscreen:size=1920x1080")
 add_executable(test_installed_fonts tests/test_installed_fonts.cpp tests/theme_editor_fixture.cpp)
 target_compile_options(test_installed_fonts PRIVATE ${CHRONO_TEXT_WARNINGS})
 target_link_libraries(test_installed_fonts PRIVATE chrono_text_core Qt6::Test)
@@ -1293,6 +1314,13 @@ get_property(all_tests DIRECTORY PROPERTY TESTS)
 set_property(TEST ${all_tests} APPEND PROPERTY ENVIRONMENT "CUPS_SERVER=127.0.0.1:1")
 if(WIN32)
     file(COPY tests/data/screen_1920x1080.json tests/data/screen_2560x1440.json DESTINATION tests/data)
+endif()
+# Each test has a folder for settings of its own, so none reads or writes the settings and themes of whoever runs it.
+if(NOT WIN32)
+    foreach(test ${all_tests})
+        file(MAKE_DIRECTORY "${CMAKE_BINARY_DIR}/test-home/${test}")
+        set_property(TEST ${test} APPEND PROPERTY ENVIRONMENT "XDG_CONFIG_HOME=${CMAKE_BINARY_DIR}/test-home/${test}")
+    endforeach()
 endif()
 # On Windows the folders of the user follow from USERPROFILE: each test gets one of its own, so none writes in those of whoever runs it.
 if(WIN32)

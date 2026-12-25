@@ -17,6 +17,7 @@
 
 #include "search/match_background.h"
 
+#include "highlights/mark_look.h"
 #include "search/regular_expression.h"
 #include "search/text_in_view.h"
 
@@ -35,9 +36,10 @@
 #include <optional>
 
 // --- Version ------------------------------------------------------------
-// match_background.cpp 1.2.160
+// match_background.cpp 1.3.186
 
 // --- Version history ----------------------------------------------------
+// v1.3.186: Every part of the text area can differ per language; borders
 // v1.2.160: Files with clear names and places
 // v0.2.101: No color when the theme has it switched off
 // v0.2.98: What a theme gives no color has that of normal text
@@ -55,7 +57,6 @@ using text_search::Position;
 using text_search::Range;
 
 constexpr int shortly = 100;           // milliseconds after the last change
-constexpr int transparency = 100;      // of 255: the text stays readable on every colour
 
 // Whether two colours can't be told apart under the transparency above.
 bool isAlike(const QColor &left, const QColor &right)
@@ -66,9 +67,9 @@ bool isAlike(const QColor &left, const QColor &right)
 }
 
 // The colour, or that of the text when it can't be seen on the background.
-QColor visible(const TextStyler &styler, const std::optional<QColor> &colour)
+QColor visible(const TextTheme &theme, const std::optional<QColor> &colour)
 {
-    return !colour || isAlike(*colour, styler.theme().normalBackground()) ? styler.theme().normalText() : *colour;
+    return !colour || isAlike(*colour, theme.normalBackground()) ? theme.normalText() : *colour;
 }
 
 } // namespace
@@ -108,18 +109,21 @@ void MatchBackground::show(const text_search::Query &query)
     follow(m_query.isEmpty() ? nullptr : m_tabs->textArea(m_which));
 }
 
-QColor MatchBackground::colourIn(const TextStyler &styler, const QString &themePart)
+QColor MatchBackground::colourIn(const TextTheme &theme, const QString &themePart)
 {
-    const ThemeStyle *part = styler.theme().global(themePart);
+    const ThemeStyle *part = theme.global(themePart);
     if (part != nullptr && part_colors::isOff(*part, part_colors::Background))
         return {};
-    return visible(styler, part == nullptr ? std::nullopt : part->background);
+    // With a frame it shows without a background too: then that of the text is no color of its own.
+    if (part != nullptr && part->border && part->background)
+        return *part->background == theme.normalBackground() ? QColor() : *part->background;
+    return visible(theme, part == nullptr ? std::nullopt : part->background);
 }
 
-QColor MatchBackground::textColourIn(const TextStyler &styler, const QString &themePart)
+QColor MatchBackground::textColourIn(const TextTheme &theme, const QString &themePart)
 {
-    const ThemeStyle *part = styler.theme().global(themePart);
-    return visible(styler, part == nullptr ? std::nullopt : part->foreground);
+    const ThemeStyle *part = theme.global(themePart);
+    return visible(theme, part == nullptr ? std::nullopt : part->foreground);
 }
 
 void MatchBackground::follow(ScintillaEditBase *area)
@@ -127,7 +131,7 @@ void MatchBackground::follow(ScintillaEditBase *area)
     if (m_area != area) {
         clear();
         if (m_area != nullptr) {
-            m_area->send(SCI_INDICSETSTYLE, static_cast<Scintilla::uptr_t>(m_indicator), INDIC_HIDDEN);  // the other area can show the same text
+            mark_look::hide(m_area, m_indicator);  // the other area can show the same text
             disconnect(m_area, nullptr, this, nullptr);
             m_area->removeEventFilter(this);
         }
@@ -158,10 +162,8 @@ bool MatchBackground::eventFilter(QObject *watched, QEvent *event)
 
 void MatchBackground::clear()
 {
-    if (m_area != nullptr && !m_shown.empty()) {
-        m_area->send(SCI_SETINDICATORCURRENT, m_indicator);
-        m_area->send(SCI_INDICATORCLEARRANGE, 0, m_area->send(SCI_GETLENGTH));
-    }
+    if (m_area != nullptr && !m_shown.empty())
+        mark_look::clear(m_area, m_indicator);
     m_shown.clear();
 }
 
@@ -169,24 +171,14 @@ void MatchBackground::update()
 {
     if (m_area == nullptr)
         return;
-    const QColor colour = colourIn(*m_styler, m_themePart);
-    const Scintilla::sptr_t wanted = colour.red() | (colour.green() << 8) | (colour.blue() << 16);
-    const int shape = colour.isValid() ? INDIC_FULLBOX : INDIC_HIDDEN;
-    if (m_area->send(SCI_INDICGETFORE, m_indicator) != wanted || m_area->send(SCI_INDICGETSTYLE, m_indicator) != shape) {
-        m_area->send(SCI_INDICSETSTYLE, m_indicator, shape);
-        m_area->send(SCI_INDICSETFORE, m_indicator, wanted);
-        m_area->send(SCI_INDICSETALPHA, m_indicator, transparency);
-        m_area->send(SCI_INDICSETOUTLINEALPHA, m_indicator, transparency);
-        m_area->send(SCI_INDICSETUNDER, m_indicator, 1);
-    }
+    const Document *document = m_tabs->currentIn(m_which == DocumentTabs::Which::InUse ? m_tabs->areaInUse() : 1 - m_tabs->areaInUse());
+    mark_look::dress(m_area, m_indicator, MarkLook::of(document == nullptr ? m_styler->theme() : m_styler->theme(document->shownLanguage()), m_themePart));
     std::vector<Range> matches = matchesInView();
     // Filling tells that the text area changed, which brings us here again: then nothing is left to do.
     if (matches == m_shown)
         return;
     clear();
-    m_area->send(SCI_SETINDICATORCURRENT, m_indicator);
-    for (const Range &match : matches)
-        m_area->send(SCI_INDICATORFILLRANGE, static_cast<Scintilla::uptr_t>(match.start), match.end - match.start);
+    mark_look::fill(m_area, m_indicator, matches);
     m_shown = std::move(matches);
 }
 

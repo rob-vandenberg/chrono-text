@@ -31,9 +31,10 @@
 
 
 // --- Version ------------------------------------------------------------
-// themes_part.h 1.2.162
+// themes_part.h 1.3.186
 
 // --- Version history ----------------------------------------------------
+// v1.3.186: High-contrast light and dark, borders in themes
 // v1.2.162: Comment: the window is called Preferences
 // v1.2.160: Files with clear names and places
 // v1.2.155: The themes become JSON files
@@ -60,7 +61,6 @@ public:
     void write(QSettings &settings) const override;
     void load(const QSettings &settings) override;
     bool isExported() const override { return false; }
-    QString importNote() const override;
 
     // How such a file names and writes a theme.
     static bool isTheme(const QString &key);

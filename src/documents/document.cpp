@@ -25,6 +25,7 @@
 #include "highlights/bracket_look.h"
 #include "marks/text_marks.h"
 #include "text_area_keys.h"
+#include "documents/text_area.h"
 #include "documents/text_place.h"
 
 #include <ScintillaEditBase.h>
@@ -39,9 +40,10 @@
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// document.cpp 1.2.174
+// document.cpp 1.3.186
 
 // --- Version history ----------------------------------------------------
+// v1.3.186: High-contrast light and dark, borders in themes
 // v1.2.174: Windows: a name that a file can have is suggested
 // v0.2.101: Each text area marks its own brackets
 // v0.2.94: Mark
@@ -87,7 +89,7 @@ void wrapLines(ScintillaEditBase *textArea, bool wraps)
 
 Document::Document(QWidget *areaParent, QObject *parent, bool isForLargeText)
     : QObject(parent)
-    , m_textArea(new ScintillaEditBase(areaParent))
+    , m_textArea(new TextArea(areaParent))
     , m_isForLargeText(isForLargeText)
 {
     if (m_isForLargeText) {
@@ -136,7 +138,7 @@ Document::~Document()
 
 ScintillaEditBase *Document::addTextArea(QWidget *areaParent)
 {
-    auto *added = new ScintillaEditBase(areaParent);
+    auto *added = new TextArea(areaParent);
     added->send(SCI_SETDOCPOINTER, 0, m_textArea->send(SCI_GETDOCPOINTER));
     setUp(added);
     BracketLook::of(added)->differFrom(*BracketLook::of(m_textArea));

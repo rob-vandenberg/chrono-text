@@ -1,6 +1,9 @@
 #include "application_setup.h"
 #include "main_window.h"
 #include "settings/appearance.h"
+#include "documents/text_styler.h"
+#include "settings/application_color.h"
+#include "chrono/look/contrast.h"
 #include "chrono/look/program_scale.h"
 #include "chrono_library.h"
 #include "chrono/look/window_colours.h"
@@ -12,7 +15,10 @@
 #include <QPushButton>
 #include <QSpinBox>
 #include <QVBoxLayout>
+#include <QFile>
+#include <QFileInfo>
 #include <QFontInfo>
+#include <QStandardPaths>
 #include <QMenu>
 #include <QMenuBar>
 #include <QProxyStyle>
@@ -22,9 +28,10 @@
 #include <QtTest>
 
 // --- Version ------------------------------------------------------------
-// test_appearance.cpp 1.3.181
+// test_appearance.cpp 1.3.186
 
 // --- Version history ----------------------------------------------------
+// v1.3.186: Two kinds of high contrast, and Custom with the UI colors of an imported VS Code theme
 // v1.3.181: The small tabs have less room at their sides
 // v1.3.176: Chrono Text in twelve more languages
 // v1.2.172: Also runs on Windows
@@ -50,6 +57,10 @@ private slots:
     void theDarkThemeUsesTheChronoPalette();
     void theLightThemeUsesTheChronoPalette();
     void darkAndLightChooseTheThemeOfThisRun();
+    void highContrastHasItsOwnColorsAndItsOwnEditorTheme_data();
+    void highContrastHasItsOwnColorsAndItsOwnEditorTheme();
+    void customIsKeptOnlyWhenSavedAndCanBePutBack();
+    void customWithoutItsFileFollowsTheSystem();
     void theProgramFontIsNotoSansAtTenPoints();
     void theMenusScaleWithTheUiScaling();
     void theScaleKeysChangeAndStoreTheScale();
@@ -64,6 +75,8 @@ private:
 void TestAppearance::initTestCase()
 {
     QVERIFY(m_folder.isValid());
+    QStandardPaths::setTestModeEnabled(true);
+    QFile::remove(Appearance::customFile());
     setUpApplication();
 }
 
@@ -101,6 +114,90 @@ void TestAppearance::darkAndLightChooseTheThemeOfThisRun()
     Appearance appearance(settings, Theme::Dark);
     QCOMPARE(QApplication::palette().color(QPalette::Window), chrono_text::ColourTable::dark().colour(chrono_text::ColourRole::WindowBackground));
     QCOMPARE(settings.value(QStringLiteral("appearance/theme")).toString(), QStringLiteral("light"));
+}
+
+void TestAppearance::highContrastHasItsOwnColorsAndItsOwnEditorTheme_data()
+{
+    QTest::addColumn<QString>("word");
+    QTest::addColumn<QColor>("background");
+    QTest::addColumn<QString>("editorTheme");
+    QTest::newRow("dark") << "high-contrast-dark" << QColor(0, 0, 0) << QString(chrono_text::text_themes::highContrastDarkDefault);
+    QTest::newRow("light") << "high-contrast-light" << QColor(255, 255, 255) << QString(chrono_text::text_themes::highContrastLightDefault);
+}
+
+void TestAppearance::highContrastHasItsOwnColorsAndItsOwnEditorTheme()
+{
+    QFETCH(QString, word);
+    QFETCH(QColor, background);
+    QFETCH(QString, editorTheme);
+    QSettings settings(m_folder.filePath(word + QStringLiteral(".conf")), QSettings::IniFormat);
+    settings.setValue(QStringLiteral("appearance/theme"), word);
+    Appearance appearance(settings);
+    QCOMPARE(chrono::themeName(appearance.theme()), word);
+    QCOMPARE(QApplication::palette().color(QPalette::Window), background);
+    MainWindow window(&settings);
+    QCOMPARE(window.textStyler()->themeInUse(), editorTheme);
+    // What only this program draws is seen on it too.
+    for (const char *name : {"toolbar_red", "toolbar_green", "toolbar_blue", "toolbar_purple", "toolbar_cyan", "toolbar_olive", "toolbar_yellow", "toolbar_own", "unsaved_changes_dot"})
+        QVERIFY2(chrono::contrast(chrono_text::applicationColor(name), background) >= 7, name);
+    appearance.save();
+    QCOMPARE(settings.value(QStringLiteral("appearance/theme")).toString(), word);
+}
+
+void TestAppearance::customIsKeptOnlyWhenSavedAndCanBePutBack()
+{
+    const QString file = Appearance::customFile();
+    QVERIFY(!QFileInfo::exists(file));
+    QSettings settings(m_folder.filePath(QStringLiteral("custom.conf")), QSettings::IniFormat);
+    const QColor blue(1, 2, 80);
+    const QColor green(1, 80, 2);
+    chrono::ColourTable imported = chrono::ColourTable::dark();
+    imported.setBase(chrono::BaseColour::Background, blue);
+    {
+        Appearance appearance(settings, Theme::Light);
+        QVERIFY(!appearance.hasCustom());
+        appearance.showCustom(imported);
+        QCOMPARE(appearance.theme(), Theme::Custom);
+        QCOMPARE(QApplication::palette().color(QPalette::Window), blue);
+        QVERIFY(appearance.isCustomNew() && !QFileInfo::exists(file));
+        // Put back: there is none again.
+        appearance.putBackCustom();
+        appearance.setTheme(Theme::Light);
+        QVERIFY(!appearance.hasCustom() && !appearance.isCustomNew());
+        appearance.showCustom(imported);
+        appearance.save();
+        QVERIFY(!appearance.isCustomNew() && QFileInfo::exists(file));
+        // One set: another import takes its place, and the former comes back.
+        chrono::ColourTable other = chrono::ColourTable::light();
+        other.setColour(chrono::ColourRole::WindowBackground, green);
+        appearance.showCustom(other);
+        QVERIFY(!chrono::isDark(Theme::Custom));
+        QCOMPARE(QApplication::palette().color(QPalette::Window), green);
+        appearance.putBackCustom();
+        appearance.setTheme(Theme::Custom);
+        QCOMPARE(QApplication::palette().color(QPalette::Window), blue);
+    }
+    Appearance next(settings);
+    QCOMPARE(next.theme(), Theme::Custom);
+    QCOMPARE(QApplication::palette().color(QPalette::Window), blue);
+}
+
+void TestAppearance::customWithoutItsFileFollowsTheSystem()
+{
+    QSettings settings(m_folder.filePath(QStringLiteral("custom.conf")), QSettings::IniFormat);
+    const QString file = Appearance::customFile();
+    QVERIFY(QFileInfo::exists(file));
+    QFile broken(file);
+    QVERIFY(broken.open(QIODevice::WriteOnly) && broken.write("{\"ui-theme\": {") > 0);
+    broken.close();
+    {
+        const Appearance appearance(settings);
+        QCOMPARE(appearance.theme(), Theme::System);
+        QVERIFY(!appearance.hasCustom());
+    }
+    QVERIFY(QFile::remove(file));
+    const Appearance appearance(settings);
+    QCOMPARE(appearance.theme(), Theme::System);
 }
 
 void TestAppearance::theProgramFontIsNotoSansAtTenPoints()

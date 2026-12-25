@@ -108,9 +108,10 @@
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// main_window.cpp 1.3.180
+// main_window.cpp 1.3.186
 
 // --- Version history ----------------------------------------------------
+// v1.3.186: High contrast, and Custom with the UI colors of an imported VS Code theme
 // v1.3.180: The windows for files, folders, colors and printing keep their size and place in its settings
 // v1.3.175: A later window asks about its unsaved texts at a log out
 // v1.2.174: Paths are shown as Windows writes them
@@ -242,7 +243,7 @@ MainWindow::MainWindow(QSettings *settings, const QString &backupFolder, QWidget
     connect(m_files, &chrono_text::FileCommands::fileClosed, m_recent, &chrono_text::RecentFiles::add);
     connect(m_files, &chrono_text::FileCommands::fileOpened, m_recent, &chrono_text::RecentFiles::remove);
     // Every tab is coloured by the theme, from its first moment.
-    m_styler = new chrono_text::TextStyler(m_tabs, chrono_text::coloursOf(this).isDark(), chrono_text::keptModeThemes(settings),
+    m_styler = new chrono_text::TextStyler(m_tabs, chrono_text::textModeOf(this), chrono_text::keptModeThemes(settings),
                                             chrono_text::keptTextLook(settings), chrono_text::all_styles::kept(settings),
                                             chrono_text::text_font::kept(settings));
     chrono_text::InstalledFonts::instance().setOnlyMonospaced(chrono_text::text_font::onlyMonospaced(settings));

@@ -19,6 +19,8 @@
 
 #include "search/text_search.h"
 
+#include <QColor>
+
 #include <array>
 #include <optional>
 #include <vector>
@@ -27,9 +29,10 @@ class QByteArray;
 class ScintillaEditBase;
 
 // --- Version ------------------------------------------------------------
-// text_marks.h 0.2.101
+// text_marks.h 1.3.186
 
 // --- Version history ----------------------------------------------------
+// v1.3.186: High-contrast light and dark, borders in themes
 // v0.2.101: A kind without a color
 // v0.2.94: Initial release
 
@@ -46,10 +49,19 @@ constexpr int colors = 5;  // 1 to 5
 constexpr int ofFind = 6;
 constexpr int kinds = 6;
 
-// What each kind looks like, as the text area has its colors: red in the lowest byte. A kind without a color shows what is behind it, also another
-// mark.
-using Palette = std::array<int, kinds>;
+// What each kind looks like, as the text area has its colors: red in the lowest byte. A kind without a color and without a frame shows what is behind
+// it, also another mark.
 constexpr int noColor = -1;
+struct Look {
+    int color = noColor;
+    int border = noColor;  // of its frame
+
+    bool isSeen() const { return color != noColor || border != noColor; }
+    bool operator==(const Look &) const = default;
+};
+using Palette = std::array<Look, kinds>;
+// The number of a color; that of no color when it isn't valid.
+int numberOf(const QColor &color);
 constexpr int transparency = 100;  // of 255: the text stays readable
 
 // For every text area that shows marks.
@@ -66,9 +78,10 @@ std::vector<Range> pieces(ScintillaEditBase *area, int kind);
 // The first piece that starts at `from` or behind it, or the last one that ends there or before it.
 std::optional<Range> next(ScintillaEditBase *area, int kind, Position from, bool isBackward);
 
-// The color that shows from a place on, and until where; none: no mark there.
+// The colors that show from a place on, and until where; none: no mark there.
 struct Shown {
     std::optional<int> color;
+    std::optional<int> border;
     Position end = 0;
 };
 Shown shownAt(const ScintillaEditBase *area, Position place);

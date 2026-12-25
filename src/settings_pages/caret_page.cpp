@@ -27,9 +27,10 @@
 #include <QVBoxLayout>
 
 // --- Version ------------------------------------------------------------
-// caret_page.cpp 0.2.80
+// caret_page.cpp 1.3.186
 
 // --- Version history ----------------------------------------------------
+// v1.3.186: High-contrast light and dark, borders in themes
 // v0.2.80: Word wrap works
 // v0.1.66: Import and Export
 // v0.0.40: Initial release
@@ -51,10 +52,7 @@ CaretPage::CaretPage(TextStyler &styler, QSettings &settings)
                          CaretLook::slowestBlink, defaults.blinkRate, Place::Indented);
     m_blinkRate->setSingleStep(CaretLook::blinkStep);
     QVBoxLayout *line = group(QT_TRANSLATE_NOOP("Settings", "Current line"));
-    m_lineMark = choice(line,
-                        {QT_TRANSLATE_NOOP("Settings", "None"), QT_TRANSLATE_NOOP("Settings", "Highlight the background"),
-                         QT_TRANSLATE_NOOP("Settings", "Frame")},
-                        defaults.lineMark);
+    m_highlightsLine = tick(line, QT_TRANSLATE_NOOP("Settings", "Highlight it"));
     m_frameWidth = number(line, QT_TRANSLATE_NOOP("Settings", "Width of the frame:"), QT_TRANSLATE_NOOP("Settings", "px"), 1,
                           CaretLook::widestFrame, defaults.frameWidth, Place::Indented);
     QVBoxLayout *wrap = group(QT_TRANSLATE_NOOP("Settings", "Word wrap"));
@@ -66,10 +64,8 @@ CaretPage::CaretPage(TextStyler &styler, QSettings &settings)
     connect(m_shape, &QComboBox::currentIndexChanged, this, &CaretPage::take);
     connect(m_blinks, &QCheckBox::toggled, this, &CaretPage::take);
     connect(m_blinkRate, &QSpinBox::valueChanged, this, &CaretPage::take);
-    connect(m_lineMark, &QButtonGroup::idToggled, this, [this](int, bool isOn) {
-        if (isOn)
-            take();
-    });
+    connect(m_highlightsLine, &QCheckBox::toggled, this, &CaretPage::take);
+    connect(&m_styler, &TextStyler::themeChanged, this, &CaretPage::showFrameWidth);
     connect(m_wraps, &QCheckBox::toggled, this, &CaretPage::take);
     connect(m_wrapIndent, &QButtonGroup::idToggled, this, [this](int, bool isOn) {
         if (isOn)
@@ -115,7 +111,7 @@ void CaretPage::use(const CaretLook &look)
     m_shape->setCurrentIndex(look.shape);
     m_blinks->setChecked(look.blinks);
     m_blinkRate->setValue(look.blinkRate);
-    m_lineMark->button(look.lineMark)->setChecked(true);
+    m_highlightsLine->setChecked(look.highlightsLine);
     m_frameWidth->setValue(look.frameWidth);
     m_wraps->setChecked(look.wrapsNewTabs);
     m_wrapIndent->button(look.wrapIndent)->setChecked(true);
@@ -123,15 +119,21 @@ void CaretPage::use(const CaretLook &look)
     take();
 }
 
+// Without a frame in the theme there is nothing that has this width.
+void CaretPage::showFrameWidth()
+{
+    setUsable(m_frameWidth, m_highlightsLine->isChecked() && hasLineFrame(m_styler.theme()));
+}
+
 void CaretPage::take()
 {
     if (m_isShowing)
         return;
     TextLook look = m_styler.look();
-    look.caret = {m_shape->currentIndex(), m_blinks->isChecked(), m_blinkRate->value(), m_lineMark->checkedId(), m_frameWidth->value(), m_wraps->isChecked(), m_wrapIndent->checkedId()};
+    look.caret = {m_shape->currentIndex(), m_blinks->isChecked(), m_blinkRate->value(), m_highlightsLine->isChecked(), m_frameWidth->value(), m_wraps->isChecked(), m_wrapIndent->checkedId()};
     setUsable(m_blinkRate, look.caret.blinks);
-    setUsable(m_frameWidth, look.caret.lineMark == CaretLook::Frame);
     m_styler.setLook(look);
+    showFrameWidth();
     emit changed();
 }
 

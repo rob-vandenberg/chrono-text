@@ -35,6 +35,9 @@
 #include "chrono/sections_window/c_settings_window.h"
 #include "theme_editor/theme_editor_window.h"
 
+#include "theme_editor/existing_theme_dialog.h"
+
+#include <QLineEdit>
 #include <QApplication>
 #include <QDate>
 #include <QDir>
@@ -53,9 +56,10 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// test_settings_export.cpp 1.2.174
+// test_settings_export.cpp 1.3.186
 
 // --- Version history ----------------------------------------------------
+// v1.3.186: High-contrast light and dark, borders in themes
 // v1.2.174: Paths are shown as Windows writes them
 // v1.2.172: Also runs on Windows
 // v1.2.160: Files with clear names and places
@@ -207,10 +211,12 @@ void TestSettingsExport::answer(const QStringList &buttons, const std::function<
     QTimer timer;
     timer.setInterval(0);
     connect(&timer, &QTimer::timeout, this, [&] {
-        auto *box = qobject_cast<CDialogBox *>(CWindowBlocker::current());
-        if (box == nullptr || !box->isVisible())
+        auto *box = qobject_cast<CDialog *>(CWindowBlocker::current());
+        const auto *message = qobject_cast<CDialogBox *>(box);
+        const auto *existing = qobject_cast<chrono_text::ExistingThemeDialog *>(box);
+        if ((message == nullptr && existing == nullptr) || !box->isVisible())
             return;
-        m_messages += box->text();
+        m_messages += message != nullptr ? message->text() : existing->field()->text();
         const QString wanted = left.isEmpty() ? QString() : left.takeFirst();
         for (QPushButton *each : buttonsOf(*box)) {
             if (each->text().remove('&') == wanted) {
@@ -219,7 +225,7 @@ void TestSettingsExport::answer(const QStringList &buttons, const std::function<
             }
         }
         box->reject();
-        QFAIL(qPrintable("not expected: " + box->text()));
+        QFAIL(qPrintable("not expected: " + m_messages.last()));
     });
     timer.start();
     action();
@@ -345,8 +351,9 @@ void TestSettingsExport::importedThemesAreShownAndWrittenAtApply()
     other["themes/Mine.json"] = QString::fromUtf8(changedTheme("444444"));
     other["themes/New one.json"] = QString::fromUtf8(changedTheme("555555"));
     other["editor/light-mode-colors"] = "New one.json";
-    importOld(other, {"OK"});
-    QCOMPARE(m_messages, QStringList("Your own themes that OK or Apply replaces by those in the file: Mine."));
+    // One has the name of a theme that exists.
+    importOld(other, {"Overwrite"});
+    QCOMPARE(m_messages, QStringList("Mine"));
     QCOMPARE(m_mainWindow->textStyler()->modeThemes().light, QString("New one.json"));
     QCOMPARE(read(folder() + "themes/Mine.json"), changedTheme("111111"));
     QVERIFY(!QFile::exists(folder() + "themes/New one.json"));
@@ -355,7 +362,7 @@ void TestSettingsExport::importedThemesAreShownAndWrittenAtApply()
     QVERIFY(!m_mainWindow->textStyler()->themeNames().contains("New one.json"));
     QCOMPARE(read(folder() + "themes/chrono-light.json"), changedTheme("333333"));
     openSettings();
-    answer({"OK"}, [this] { window()->importButton()->click(); });
+    answer({"Overwrite"}, [this] { window()->importButton()->click(); });
     window()->applyButton()->click();
     QCOMPARE(read(folder() + "themes/Mine.json"), changedTheme("444444"));
     QCOMPARE(read(folder() + "themes/New one.json"), changedTheme("555555"));

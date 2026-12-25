@@ -30,6 +30,7 @@
 #include "chrono/sections_window/c_window_look.h"
 
 #include <QCheckBox>
+#include <QComboBox>
 #include <QDir>
 #include <QFileDialog>
 #include <QFileInfo>
@@ -43,9 +44,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// export_window.cpp 1.3.180
+// export_window.cpp 1.3.186
 
 // --- Version history ----------------------------------------------------
+// v1.3.186: VS Code themes can be imported and exported
 // v1.3.180: This kind of window opens at the size and place where it was left
 // v1.2.174: Paths are shown as Windows writes them
 // v1.2.162: Its buttons have the icons of the library
@@ -60,6 +62,7 @@ namespace {
 constexpr int windowWidth = 460;
 constexpr int listHeight = 110;  // of the names of the files at least; more get a scroll bar
 constexpr int betweenParts = 8;
+constexpr int underTick = 24;    // where the text of a tick box starts
 constexpr int mostNames = 15;    // in the question about files that are there already
 
 } // namespace
@@ -91,6 +94,23 @@ ExportWindow::ExportWindow(const Texts &texts, std::vector<ExportPart> parts, co
         connect(tick->box(), &QCheckBox::toggled, this, &ExportWindow::showFiles);
         m_ticks.push_back(tick);
         column->addWidget(tick);
+        m_kinds.push_back(nullptr);
+        if (part.kinds.empty())
+            continue;
+        auto *list = new QComboBox;
+        list->setSizeAdjustPolicy(QComboBox::AdjustToContents);
+        list->setAccessibleName(part.name);
+        for (const ExportPart::Kind &kind : part.kinds)
+            list->addItem(kind.name);
+        list->setEnabled(tick->box()->isChecked());
+        connect(tick->box(), &QCheckBox::toggled, list, &QWidget::setEnabled);
+        connect(list, &QComboBox::currentIndexChanged, this, &ExportWindow::showFiles);
+        auto *indented = new QHBoxLayout;
+        addScaledSpacing(indented, underTick);
+        indented->addWidget(list, 0, Qt::AlignLeft);
+        indented->addStretch(1);
+        column->addLayout(indented);
+        m_kinds.back() = list;
     }
     addScaledSpacing(column, betweenParts);
     auto *label = new QLabel(tr("Folder:"));
@@ -137,7 +157,8 @@ std::vector<const ExportedFile *> ExportWindow::chosen() const
     for (std::size_t part = 0; part < m_parts.size(); ++part) {
         if (!m_ticks[part]->box()->isChecked())
             continue;
-        for (const ExportedFile &file : m_parts[part].files)
+        const QComboBox *kinds = m_kinds[part];
+        for (const ExportedFile &file : kinds == nullptr ? m_parts[part].files : m_parts[part].kinds[static_cast<std::size_t>(kinds->currentIndex())].files)
             files.push_back(&file);
     }
     return files;

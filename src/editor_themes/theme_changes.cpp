@@ -27,9 +27,10 @@
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// theme_changes.cpp 1.2.160
+// theme_changes.cpp 1.3.186
 
 // --- Version history ----------------------------------------------------
+// v1.3.186: VS Code themes can be imported and exported
 // v1.2.160: Files with clear names and places
 // v1.2.155: The changes are made in the layers of a theme
 // v0.1.62: A theme that gets another name
@@ -96,6 +97,26 @@ void ThemeChanges::change(const QString &name, const LayeredTheme &theme)
         m_styler.forgetChanges(name);  // set back by hand
 }
 
+void ThemeChanges::add(const QString &name, const LayeredTheme &theme)
+{
+    Entry &added = m_entries[name];
+    added = {};
+    added.isNew = true;
+    change(name, theme);
+}
+
+bool ThemeChanges::isNew(const QString &name) const
+{
+    const auto found = m_entries.find(name);
+    return found != m_entries.end() && found->second.isNew;
+}
+
+bool ThemeChanges::isDark(const QString &name) const
+{
+    const auto found = m_entries.find(name);
+    return found != m_entries.end() && found->second.now.isDark;
+}
+
 void ThemeChanges::restore(const QString &name)
 {
     if (!hasDefault(name))
@@ -108,7 +129,7 @@ void ThemeChanges::restore(const QString &name)
 
 bool ThemeChanges::hasChanged(const Entry &entry)
 {
-    return entry.isRestored || entry.now != entry.saved;
+    return entry.isRestored || entry.isNew || entry.now != entry.saved;
 }
 
 bool ThemeChanges::hasChanges() const
@@ -133,7 +154,11 @@ void ThemeChanges::revert()
 
 bool ThemeChanges::write(const QString &name, const Entry &entry)
 {
+    if (entry.isNew)
+        return theme_files::save(name, entry.now);
     const std::optional<LayeredTheme> own = entry.isRestored ? entry.shipped : theme_files::read(text_themes::find(name));
+    if (entry.now.isDark != own.value_or(entry.saved).isDark)
+        return theme_files::save(name, entry.now);  // an imported one of the other mode is no change of this one
     // What another program changed in the file meanwhile stays.
     const LayeredTheme changes = layered_theme::changes({}, entry.isRestored ? own.value_or(entry.saved) : entry.saved, entry.now);
     LayeredTheme theme = layered_theme::withChanges(own.value_or(entry.saved), changes);

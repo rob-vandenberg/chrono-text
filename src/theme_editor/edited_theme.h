@@ -22,6 +22,7 @@
 #include "editor_themes/theme_changes.h"
 
 #include <QObject>
+#include <QStringList>
 
 #include <functional>
 #include <tuple>
@@ -30,9 +31,10 @@
 class QSettings;
 
 // --- Version ------------------------------------------------------------
-// edited_theme.h 1.2.160
+// edited_theme.h 1.3.186
 
 // --- Version history ----------------------------------------------------
+// v1.3.186: Every part of the text area can differ per language; VS Code themes can be imported and exported
 // v1.2.160: Files with clear names and places
 // v1.2.155: A new theme that gives nothing itself
 // v1.2.155: Changes what the theme itself gives; a color that was switched off comes back until the theme is saved
@@ -47,19 +49,26 @@ namespace chrono_text {
 
 class TextStyler;
 
-// A part of a text that a theme gives a look: a style of a language, or a global one, also a standard color (standard_colors.h).
+// A part of a text that a theme gives a look: a style of a language, or a global one, also a standard color (standard_colors.h). A global one can be
+// that of one language alone.
 struct ThemePart {
-    QString language;  // empty: a global style
+    QString language;  // empty: a global style of all languages
     int style = 0;     // of a language
     QString name;      // of a global style, in the theme file
+
+    bool isGlobal() const { return language.isEmpty() || !name.isEmpty(); }
+    // The same global style for one language alone, or with an empty name for all of them.
+    ThemePart in(const QString &other) const { return {other, 0, name}; }
 
     bool operator==(const ThemePart &) const = default;
 };
 
-// The default style of a theme.
-ThemePart normalText();
+// The default style of a theme, for all languages or for one.
+ThemePart normalText(const QString &language = {});
 // Its text color counts only when the user chose so, whatever the theme is.
 ThemePart selectedText();
+// Whether a language can have the global style for itself: it belongs to the text area, not to the tabs or to the theme as a whole.
+bool canBeOfOneLanguage(const QString &name);
 // What shows in place of a color of a part when that is off; none when it isn't the same everywhere.
 std::optional<QColor> colorWithout(const TextTheme &theme, const ThemePart &part, part_colors::Kind kind);
 
@@ -99,7 +108,7 @@ public:
     const AllStyles &allStyles() const;
     void setAllStyles(const AllStyles &styles);
     // Whether selected text has the text color of the theme, in every theme.
-    bool hasSelectionColor() const;
+    bool hasSelectionColor();
     void setSelectionColor(bool isOn);
 
     bool hasChanges() const;
@@ -113,6 +122,13 @@ public:
     bool saveAs(const QString &fileName);
     // Makes a new theme with every box off, and goes on with that one. What was not saved is gone. False when the file can't be written.
     bool makeNew(const QString &fileName, bool isDark);
+    // Edits a theme from elsewhere under this name, as a change: save() writes its file and uses it for the mode that it is for, revert() goes back to
+    // the theme that was edited before. More than one can come together; the last one is edited.
+    void showImported(const QString &fileName, const LayeredTheme &theme);
+    // Whether there are such themes that are not saved yet.
+    bool hasImported() const { return !m_imported.isEmpty(); }
+    // Whether one of them is another theme than the one that is edited.
+    bool hasOtherImported() const { return m_imported.size() > (m_imported.contains(m_name) ? 1 : 0); }
     // Theme files came or were replaced: edits this one as its file has it.
     void openAgain(const QString &name);
     // Deletes a theme of the user's own. A mode that used it has its default theme again; the theme in use is edited then.
@@ -125,6 +141,9 @@ signals:
 
 private:
     void keepChoices();
+    void useImported();
+    // Whether an imported theme isn't yet the one of its mode: also a change, when its file is here already.
+    bool hasImportedToChoose() const;
 
     TextStyler &m_styler;
     QSettings &m_settings;
@@ -133,6 +152,8 @@ private:
     AllStyles m_savedAll;
     std::optional<bool> m_selectionBefore;  // the choice for selected text, until this one is saved
     QString m_name;
+    QStringList m_imported;
+    QString m_beforeImport;  // the theme that was edited
 };
 
 } // namespace chrono_text

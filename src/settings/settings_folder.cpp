@@ -30,9 +30,10 @@
 
 
 // --- Version ------------------------------------------------------------
-// settings_folder.cpp 1.2.172
+// settings_folder.cpp 1.3.186
 
 // --- Version history ----------------------------------------------------
+// v1.3.186: High contrast, and Custom with the UI colors of an imported VS Code theme
 // v1.2.172: On Windows a file too, not the registry
 // v0.3.126: settingsAtStart: what a later start reads before it hands over
 // v0.2.123: The new default themes, Chrono Light and Chrono Dark
@@ -130,7 +131,7 @@ bool copyFile(const QString &from, const QString &to)
 // The settings come last: without them the folder counts as one that holds none. A file that is there is only replaced when all were read.
 bool copySettings(const QString &from, const QString &to)
 {
-    for (const QString &name : {QStringLiteral("themes"), QStringLiteral("autoCompletion"), QStringLiteral("functionList")}) {
+    for (const QString &name : {QStringLiteral("themes"), QStringLiteral("ui-themes"), QStringLiteral("autoCompletion"), QStringLiteral("functionList")}) {
         QDirIterator files(from + name, QDir::Files | QDir::Hidden, QDirIterator::Subdirectories);
         while (files.hasNext()) {
             const QString file = files.next();

@@ -42,9 +42,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_theme_sample.cpp 1.2.172
+// test_theme_sample.cpp 1.3.186
 
 // --- Version history ----------------------------------------------------
+// v1.3.186: High contrast, and Custom with the UI colors of an imported VS Code theme
 // v1.2.172: Also runs on Windows
 // v1.2.164: The sample of all languages is as high as the page has room for
 // v1.2.160: Files with clear names and places
@@ -105,7 +106,7 @@ void TestThemeSample::open(const QString &language, const TextLook &look)
 {
     m_page.reset();
     if (m_styler == nullptr || m_styler->look() != look)
-        m_styler = std::make_unique<TextStyler>(m_tabs.get(), false, ModeThemes{}, look);
+        m_styler = std::make_unique<TextStyler>(m_tabs.get(), TextMode::Light, ModeThemes{}, look);
     m_page = std::make_unique<QScrollArea>();
     m_page->setWidgetResizable(true);
     auto *inside = new QWidget;

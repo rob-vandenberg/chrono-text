@@ -37,9 +37,10 @@
 #include <array>
 
 // --- Version ------------------------------------------------------------
-// text_links.cpp 1.2.174
+// text_links.cpp 1.3.186
 
 // --- Version history ----------------------------------------------------
+// v1.3.186: Every part of the text area can differ per language
 // v1.2.174: Windows: a program is known as Windows knows it
 // v1.2.160: Files with clear names and places
 // v0.2.101: The link under the mouse keeps its color when that of the theme is switched off
@@ -127,13 +128,14 @@ void TextLinks::showLook()
 {
     const auto number = [](const QColor &colour) { return colour.red() | (colour.green() << 8) | (colour.blue() << 16); };
     const auto set = [this](unsigned int message, int indicator, Scintilla::sptr_t value) { area()->send(message, static_cast<Scintilla::uptr_t>(indicator), value); };
+    const TextTheme &theme = styler().theme(document()->shownLanguage());
     // Without a colour of their own the words keep that of their language, and the line below them has that of normal text.
-    const bool hasColour = own_parts::ownText(styler().theme(), own_parts::links).has_value();
-    const Scintilla::sptr_t text = number(own_parts::text(styler().theme(), own_parts::links));
+    const bool hasColour = own_parts::ownText(theme, own_parts::links).has_value();
+    const Scintilla::sptr_t text = number(own_parts::text(theme, own_parts::links));
     const int letters = hasColour ? INDIC_TEXTFORE : INDIC_HIDDEN;
     const QString underMouse = QStringLiteral("URL hovered");
-    const bool staysSame = part_colors::isOff(styler().theme(), underMouse, part_colors::Text);
-    const Scintilla::sptr_t link = staysSame ? text : number(MatchBackground::textColourIn(styler(), underMouse));
+    const bool staysSame = part_colors::isOff(theme, underMouse, part_colors::Text);
+    const Scintilla::sptr_t link = staysSame ? text : number(MatchBackground::textColourIn(theme, underMouse));
     const int lettersUnderMouse = staysSame ? letters : INDIC_TEXTFORE;
     const int line = m_rules.underlinesLinks ? INDIC_PLAIN : INDIC_HIDDEN;
     const int lineUnderMouse = m_rules.boxesLinks ? INDIC_FULLBOX : line;

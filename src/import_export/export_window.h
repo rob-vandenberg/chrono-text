@@ -28,14 +28,16 @@
 #include <utility>
 #include <vector>
 
+class QComboBox;
 class QLabel;
 class QLineEdit;
 class QPushButton;
 
 // --- Version ------------------------------------------------------------
-// export_window.h 1.2.156
+// export_window.h 1.3.186
 
 // --- Version history ----------------------------------------------------
+// v1.3.186: VS Code themes can be imported and exported
 // v1.2.156: On the shared CDialogWindow
 // v1.0.133: Uses the Chrono C++ library
 // v0.2.97: Initial release
@@ -54,6 +56,12 @@ struct ExportPart {
     QString name;
     QString note;
     std::vector<ExportedFile> files;
+    // Other formats of the same files, to choose from in a list below the tick box; the first one is that of `files`.
+    struct Kind {
+        QString name;
+        std::vector<ExportedFile> files;
+    };
+    std::vector<Kind> kinds{};
 };
 
 // The window Export: what goes into files, and the folder for them. It writes them itself, and is accepted when all are written.
@@ -70,6 +78,8 @@ public:
 
     QString folder() const;
     const std::vector<PartTick *> &ticks() const { return m_ticks; }
+    // The list with the formats of a part; null when it has one.
+    QComboBox *kindList(std::size_t part) const { return m_kinds[part]; }
     QLineEdit *folderField() const { return m_folder; }
     QPushButton *browseButton() const { return m_browse; }
     QPushButton *exportButton() const { return m_export; }
@@ -89,6 +99,7 @@ private:
 
     std::vector<ExportPart> m_parts;
     std::vector<PartTick *> m_ticks;
+    std::vector<QComboBox *> m_kinds;  // one for each part
     FolderChooser m_chooseFolder;
     QLineEdit *m_folder;
     QPushButton *m_browse;

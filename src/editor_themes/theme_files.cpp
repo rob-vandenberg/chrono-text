@@ -11,9 +11,10 @@
 #include <map>
 
 // --- Version ------------------------------------------------------------
-// theme_files.cpp 1.3.177
+// theme_files.cpp 1.3.186
 
 // --- Version history ----------------------------------------------------
+// v1.3.186: High-contrast light and dark, borders in themes
 // v1.3.177: The default themes keep the font they name on Windows too
 // v1.2.174: On Windows the default themes name no font
 // v1.2.160: Files with clear names and places
@@ -71,7 +72,8 @@ std::optional<LayeredTheme> from(const QByteArray &text, const QString &name)
     const std::optional<LayeredTheme> unchanged = shipped(name);
     const std::optional<LayeredTheme> own = in(text);
     // Behind a changed theme lies the root theme of the shipped one.
-    if (own && (!unchanged || own->isDark == unchanged->isDark))
+    // One of the other mode is no change of it but a whole theme with that name, and says its mode itself.
+    if (own && (!unchanged || own->isDark == unchanged->isDark || own->changedTheme.isEmpty()))
         return own;
     const std::optional<TextTheme> complete = own ? std::optional(layered_theme::complete(*own)) : theme_folder::olderThemeIn(text);
     return complete ? std::optional(theme_conversion::layered(*complete, unchanged ? &*unchanged : nullptr)) : std::nullopt;
@@ -81,19 +83,19 @@ bool save(const QString &name, const LayeredTheme &theme)
 {
     const QString file = text_themes::ownFile(name);
     const std::optional<LayeredTheme> unchanged = shipped(name);
-    if (!unchanged)
+    if (!unchanged || theme.isDark != unchanged->isDark)
         return theme_folder::write(file, theme_json::write(theme));
     const LayeredTheme changes = layered_theme::changes(name, *unchanged, theme);
-    if (changes.general.empty() && changes.standard.empty() && changes.languages.empty())
+    if (changes.general.empty() && changes.standard.empty() && changes.languages.empty() && !changes.hasSelectionText)
         return !QFileInfo::exists(file) || QFile::remove(file);
     return theme_folder::write(file, theme_json::write(changes));
 }
 
 std::optional<bool> isDark(const QString &name)
 {
-    if (const std::optional<LayeredTheme> theme = shipped(name))
-        return theme->isDark;
-    const std::optional<LayeredTheme> theme = read(text_themes::ownFile(name));
+    std::optional<LayeredTheme> theme = read(text_themes::ownFile(name));
+    if (!theme)
+        theme = shipped(name);
     return theme ? std::optional(theme->isDark) : std::nullopt;
 }
 

@@ -35,9 +35,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_text_search.cpp 1.2.160
+// test_text_search.cpp 1.3.186
 
 // --- Version history ----------------------------------------------------
+// v1.3.186: Every part of the text area can differ per language
 // v1.2.160: Files with clear names and places
 // v0.1.45: Initial release
 
@@ -110,7 +111,7 @@ void TestTextSearch::initTestCase()
 void TestTextSearch::init()
 {
     m_tabs = std::make_unique<DocumentTabs>();
-    m_styler = new TextStyler(m_tabs.get(), false);
+    m_styler = new TextStyler(m_tabs.get(), TextMode::Light);
     m_tabs->append(m_tabs->createDocument());
     m_tabs->resize(600, 400);
     m_tabs->show();
@@ -314,7 +315,7 @@ void TestTextSearch::theBackgroundCanBeSeenInEveryTheme()
 {
     for (const QString &name : text_themes::names()) {
         m_styler->setTheme(name);
-        const QColor shown = MatchBackground::colourIn(*m_styler);
+        const QColor shown = MatchBackground::colourIn(m_styler->theme());
         const QColor behind = *m_styler->theme().global("Default Style")->background;
         const int difference = std::abs(shown.red() - behind.red()) + std::abs(shown.green() - behind.green()) + std::abs(shown.blue() - behind.blue());
         QVERIFY2(difference >= 60, qPrintable(name));

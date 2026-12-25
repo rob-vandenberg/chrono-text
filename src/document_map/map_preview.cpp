@@ -32,9 +32,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// map_preview.cpp 1.0.133
+// map_preview.cpp 1.3.186
 
 // --- Version history ----------------------------------------------------
+// v1.3.186: Every part of the text area can differ per language
 // v1.0.133: Uses the Chrono C++ library
 // v0.2.84: Initial release
 
@@ -99,8 +100,8 @@ void MapPreview::showText()
     const auto number = [](std::ptrdiff_t value) { return static_cast<Scintilla::uptr_t>(value); };
     if (isHidden()) {
         m_text->send(SCI_SETDOCPOINTER, 0, m_area->send(SCI_GETDOCPOINTER));
-        applyThemeStyles(m_text, m_styler->theme(), document->language());
-        applyTextLook(m_text, m_styler->theme(), m_styler->look());
+        applyThemeStyles(m_text, m_styler->theme(document->language()), document->language());
+        applyTextLook(m_text, m_styler->theme(document->language()), m_styler->look());
         m_text->send(SCI_SETCARETLINEVISIBLE, 0);
         m_text->send(SCI_SETCARETLINEFRAME, 0);
         m_text->send(SCI_SETZOOM, number(m_area->send(SCI_GETZOOM)));

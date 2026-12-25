@@ -31,9 +31,10 @@
 #include <cmath>
 
 // --- Version ------------------------------------------------------------
-// map_picture.cpp 1.2.164
+// map_picture.cpp 1.3.186
 
 // --- Version history ----------------------------------------------------
+// v1.3.186: High-contrast light and dark, borders in themes
 // v1.2.164: A comment says why its two colors stand in the code
 // v0.2.94: Mark
 // v0.2.84: Initial release
@@ -119,13 +120,13 @@ std::vector<MapPicture::Cell> MapPicture::cellsOf(const QByteArray &styled, int 
         const auto style = static_cast<unsigned char>(styled[at + 1]);
         while (next < marks.size() && marks[next].end <= at / 2)
             ++next;
-        const std::optional<QRgb> mark = next < marks.size() ? marks[next].color : std::nullopt;
+        const Mark mark = next < marks.size() ? marks[next] : Mark();
         if (byte == '\t') {
             do
-                cells.push_back({U' ', style, mark});
+                cells.push_back({U' ', style, mark.color, mark.border});
             while (cells.size() % static_cast<std::size_t>(tabWidth) != 0);
         } else if (byte < 0x80) {
-            cells.push_back({byte < U' ' ? U' ' : static_cast<char32_t>(byte), style, mark});
+            cells.push_back({byte < U' ' ? U' ' : static_cast<char32_t>(byte), style, mark.color, mark.border});
         } else {
             const int length = byte >= 0xF0 ? 4 : byte >= 0xE0 ? 3 : 2;
             constexpr std::array<int, 5> firstBits{0, 0, 0x1F, 0x0F, 0x07};
@@ -134,7 +135,7 @@ std::vector<MapPicture::Cell> MapPicture::cellsOf(const QByteArray &styled, int 
                 at += 2;
                 character = (character << 6) | (static_cast<unsigned char>(styled[at]) & 0x3FU);
             }
-            cells.push_back({character, style, mark});
+            cells.push_back({character, style, mark.color, mark.border});
         }
     }
     return cells;
@@ -146,7 +147,8 @@ std::vector<MapPicture::Mark> MapPicture::marksOf(const ScintillaEditBase *area,
     for (std::ptrdiff_t place = from; place < to;) {
         const text_marks::Shown shown = text_marks::shownAt(area, place);
         place = shown.end;
-        marks.push_back({place - from, shown.color ? std::optional(colorOf(*shown.color)) : std::nullopt});
+        const auto seen = [](const std::optional<int> &color) { return color ? std::optional(colorOf(*color)) : std::nullopt; };
+        marks.push_back({place - from, seen(shown.color), seen(shown.border)});
     }
     return marks;
 }
@@ -285,6 +287,17 @@ std::optional<QImage> MapPicture::draw(const ScintillaEditBase *area, QSize size
                     auto *pixels = reinterpret_cast<QRgb *>(picture.scanLine(y + down));
                     for (int along = 0; along < wide && x + along < size.width(); ++along)
                         pixels[x + along] = glyph == nullptr ? back : between(back, fore, glyph->cover[static_cast<std::size_t>(down * wide + along)]);
+                }
+            }
+            if (const std::optional<QRgb> &border = cells[at].border) {
+                const bool isFirst = at == starts[part] || cells[at - 1].border != border;
+                const bool isLast = at + 1 == until || cells[at + 1].border != border;
+                for (int down = std::max(0, -y); down < height && y + down < size.height(); ++down) {
+                    auto *pixels = reinterpret_cast<QRgb *>(picture.scanLine(y + down));
+                    for (int along = 0; along < wide && x + along < size.width(); ++along) {
+                        if (down == 0 || down == height - 1 || (isFirst && along == 0) || (isLast && along == wide - 1))
+                            pixels[x + along] = *border;
+                    }
                 }
             }
             x += wide;

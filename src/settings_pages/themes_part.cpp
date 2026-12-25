@@ -32,9 +32,10 @@
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// themes_part.cpp 1.2.160
+// themes_part.cpp 1.3.186
 
 // --- Version history ----------------------------------------------------
+// v1.3.186: High-contrast light and dark, borders in themes
 // v1.2.160: Files with clear names and places
 // v1.2.155: The themes become JSON files
 // v0.2.123: The new default themes, Chrono Light and Chrono Dark
@@ -48,11 +49,6 @@ namespace {
 
 const QString group = QStringLiteral("themes/");
 const QString inOtherBytes = QStringLiteral("base64:");  // before a text that is no UTF-8
-
-bool isShipped(const QString &name)
-{
-    return QFileInfo::exists(text_themes::shippedFile(name));
-}
 
 QByteArray fromText(const QString &text)
 {
@@ -162,17 +158,6 @@ void ThemesPart::revert()
     for (const auto &[name, theme] : std::exchange(m_imported, {}))
         m_styler.forgetChanges(name);
     m_styler.readThemesAgain();
-}
-
-QString ThemesPart::importNote() const
-{
-    QStringList replaced;
-    for (const auto &[name, theme] : m_imported) {
-        if (!isShipped(name) && QFileInfo::exists(text_themes::ownFile(name)))
-            replaced += text_themes::shownName(name);
-    }
-    return replaced.isEmpty() ? QString()
-                              : QCoreApplication::translate("Settings", "Your own themes that OK or Apply replaces by those in the file: %1.").arg(replaced.join(QStringLiteral(", ")));
 }
 
 } // namespace chrono_text

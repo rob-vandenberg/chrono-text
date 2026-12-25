@@ -17,6 +17,7 @@
 
 #include "theme_editor/sample_pieces.h"
 
+#include "highlights/mark_look.h"
 #include "completion/completion_list.h"
 #include "completion/known_words.h"
 #include "completion/parameter_box.h"
@@ -40,9 +41,10 @@
 #include <optional>
 
 // --- Version ------------------------------------------------------------
-// sample_pieces.cpp 1.2.160
+// sample_pieces.cpp 1.3.186
 
 // --- Version history ----------------------------------------------------
+// v1.3.186: Every part of the text area can differ per language; borders
 // v1.2.160: Files with clear names and places
 // v1.2.155: The standard colors
 // v0.2.101: Colors that are switched off
@@ -191,24 +193,25 @@ void SamplePieces::showWords(const TextStyler &styler)
         QColor color;
         int strength = text_marks::transparency;
         std::optional<QColor> letters;
+        QColor border;
     };
     const auto behind = [&styler](const QString &part) {
-        const QColor color = MatchBackground::colourIn(styler, part);
-        return Look{.shape = color.isValid() ? INDIC_FULLBOX : INDIC_HIDDEN, .color = color, .letters = std::nullopt};
+        const MarkLook look = MarkLook::of(styler.theme(), part);
+        return Look{.shape = look.background.isValid() ? INDIC_FULLBOX : INDIC_HIDDEN, .color = look.background, .letters = std::nullopt, .border = look.border};
     };
     std::map<QString, Look> looks;
     for (const char *part : {"Find matches highlight all", "Smart Highlighting", "Tags match highlighting", "Tags attribute"})
         looks[QLatin1String(part)] = behind(QLatin1String(part));
-    looks[own_parts::links] = {.shape = INDIC_PLAIN, .color = own_parts::text(theme, own_parts::links), .letters = own_parts::ownText(theme, own_parts::links)};
+    looks[own_parts::links] = {.shape = INDIC_PLAIN, .color = own_parts::text(theme, own_parts::links), .letters = own_parts::ownText(theme, own_parts::links), .border = {}};
     const QString underMouse = QStringLiteral("URL hovered");
     if (part_colors::isOff(theme, underMouse, part_colors::Text)) {
         looks[underMouse] = looks[own_parts::links];
     } else {
-        const QColor color = MatchBackground::textColourIn(styler, underMouse);
-        looks[underMouse] = {.shape = INDIC_PLAIN, .color = color, .letters = color};
+        const QColor color = MatchBackground::textColourIn(theme, underMouse);
+        looks[underMouse] = {.shape = INDIC_PLAIN, .color = color, .letters = color, .border = {}};
     }
     if (const std::optional<QColor> color = elementOf(m_area, SC_ELEMENT_SELECTION_ADDITIONAL_BACK))
-        looks[multiPart] = {.shape = INDIC_FULLBOX, .color = *color, .strength = opaque, .letters = elementOf(m_area, SC_ELEMENT_SELECTION_ADDITIONAL_TEXT)};
+        looks[multiPart] = {.shape = INDIC_FULLBOX, .color = *color, .strength = opaque, .letters = elementOf(m_area, SC_ELEMENT_SELECTION_ADDITIONAL_TEXT), .border = {}};
     const auto set = [this](unsigned int message, int indicator, sptr_t value) { m_area->send(message, static_cast<uptr_t>(indicator), value); };
     const auto fill = [this](int indicator, const Piece &piece) {
         ask(m_area, SCI_SETINDICATORCURRENT, indicator);
@@ -219,9 +222,9 @@ void SamplePieces::showWords(const TextStyler &styler)
     int next = firstIndicator;
     for (const auto &[name, look] : looks) {
         if (next == numbersOfMarks)
-            next += text_marks::kinds + 1;
+            next += text_marks::kinds + 2;
         const int shape = next++;
-        const int letters = next++;
+        const int letters = next++;  // or the frame: no words have both
         set(SCI_INDICSETSTYLE, shape, look.shape);
         set(SCI_INDICSETFORE, shape, number(look.color));
         set(SCI_INDICSETALPHA, shape, look.strength);
@@ -229,6 +232,8 @@ void SamplePieces::showWords(const TextStyler &styler)
         set(SCI_INDICSETUNDER, shape, look.shape == INDIC_FULLBOX ? 1 : 0);
         set(SCI_INDICSETSTYLE, letters, look.letters ? INDIC_TEXTFORE : INDIC_HIDDEN);
         set(SCI_INDICSETFORE, letters, number(look.letters.value_or(QColor())));
+        if (!look.letters)
+            mark_look::dressFrame(m_area, letters, look.border);
         for (const Piece &piece : m_pieces) {
             if (piece.name != name)
                 continue;
@@ -239,8 +244,8 @@ void SamplePieces::showWords(const TextStyler &styler)
     text_marks::Palette palette{};
     for (const Piece &piece : m_pieces) {
         if (const int kind = markOf(piece.name); kind != 0) {
-            const QColor color = MatchBackground::colourIn(styler, piece.name);
-            palette.at(static_cast<std::size_t>(kind - 1)) = color.isValid() ? static_cast<int>(number(color)) : text_marks::noColor;
+            const MarkLook look = MarkLook::of(theme, piece.name);
+            palette.at(static_cast<std::size_t>(kind - 1)) = {.color = text_marks::numberOf(look.background), .border = text_marks::numberOf(look.border)};
         }
         if (piece.name == own_parts::inputMethod)
             fill(INDICATOR_IME, piece);

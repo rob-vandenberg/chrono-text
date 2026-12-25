@@ -38,9 +38,10 @@
 #include <tuple>
 
 // --- Version ------------------------------------------------------------
-// theme_choice_page.cpp 1.2.160
+// theme_choice_page.cpp 1.3.186
 
 // --- Version history ----------------------------------------------------
+// v1.3.186: Two kinds of high contrast, and Custom with the UI colors of an imported VS Code theme
 // v1.2.160: Files with clear names and places
 // v1.2.158: The group with the font has the title Text area font
 // v1.2.155: Each mode has its own themes to choose from
@@ -70,6 +71,8 @@ namespace {
 constexpr int themesShown = 20;  // before the list needs a scroll bar, as the language list
 const QString lightKey = QStringLiteral("editor/light-mode-colors");
 const QString darkKey = QStringLiteral("editor/dark-mode-colors");
+const QString highContrastLightKey = QStringLiteral("editor/high-contrast-light-colors");
+const QString highContrastDarkKey = QStringLiteral("editor/high-contrast-dark-colors");
 
 // The kept theme, or the default one when its file is gone.
 QString keptTheme(const QSettings &settings, const QString &key, const QString &byDefault)
@@ -84,12 +87,34 @@ ModeThemes keptModeThemes(const QSettings *settings)
 {
     if (settings == nullptr)
         return {};
-    return {keptTheme(*settings, lightKey, text_themes::lightDefault), keptTheme(*settings, darkKey, text_themes::darkDefault)};
+    return {keptTheme(*settings, lightKey, text_themes::lightDefault), keptTheme(*settings, darkKey, text_themes::darkDefault),
+            keptTheme(*settings, highContrastLightKey, text_themes::highContrastLightDefault), keptTheme(*settings, highContrastDarkKey, text_themes::highContrastDarkDefault)};
+}
+
+const QString &themeKeyOf(TextMode mode)
+{
+    switch (mode) {
+    case TextMode::Light:
+        break;
+    case TextMode::Dark:
+        return darkKey;
+    case TextMode::HighContrastLight:
+        return highContrastLightKey;
+    case TextMode::HighContrastDark:
+        return highContrastDarkKey;
+    }
+    return lightKey;
+}
+
+void keepModeThemes(QSettings &settings, const ModeThemes &themes)
+{
+    for (const TextMode mode : {TextMode::Light, TextMode::Dark, TextMode::HighContrastLight, TextMode::HighContrastDark})
+        settings.setValue(themeKeyOf(mode), themes.of(mode));
 }
 
 void nameThemeFiles(QVariantMap &values)
 {
-    for (const QString &key : {lightKey, darkKey}) {
+    for (const QString &key : {lightKey, darkKey, highContrastLightKey, highContrastDarkKey}) {
         if (values.contains(key))
             values[key] = text_themes::savedName(values[key].toString());
     }
@@ -97,7 +122,7 @@ void nameThemeFiles(QVariantMap &values)
 
 void forgetTheme(QSettings &settings, const QString &name)
 {
-    for (const QString &key : {lightKey, darkKey}) {
+    for (const QString &key : {lightKey, darkKey, highContrastLightKey, highContrastDarkKey}) {
         if (text_themes::savedName(settings.value(key).toString()) == name)
             settings.remove(key);
     }
@@ -105,7 +130,7 @@ void forgetTheme(QSettings &settings, const QString &name)
 
 void renameKeptTheme(QSettings &settings, const QString &from, const QString &to)
 {
-    for (const QString &key : {lightKey, darkKey}) {
+    for (const QString &key : {lightKey, darkKey, highContrastLightKey, highContrastDarkKey}) {
         if (text_themes::savedName(settings.value(key).toString()) == from)
             settings.setValue(key, to);
     }
@@ -118,13 +143,16 @@ ThemeChoicePage::ThemeChoicePage(TextStyler &styler, QSettings &settings)
     , m_saved(styler.modeThemes())
     , m_light(new QComboBox)
     , m_dark(new QComboBox)
+    , m_highContrastLight(new QComboBox)
+    , m_highContrastDark(new QComboBox)
 {
-    for (QComboBox *list : {m_light, m_dark}) {
+    for (QComboBox *list : {m_light, m_dark, m_highContrastLight, m_highContrastDark}) {
         list->setSizeAdjustPolicy(QComboBox::AdjustToContents);
         list->setMaxVisibleItems(themesShown);
         addGroup(QString())->addWidget(list, 0, Qt::AlignLeft);
         connect(list, &QComboBox::activated, this, [this] {
-            m_styler.setModeThemes({m_light->currentData().toString(), m_dark->currentData().toString()});
+            m_styler.setModeThemes({m_light->currentData().toString(), m_dark->currentData().toString(), m_highContrastLight->currentData().toString(),
+                                    m_highContrastDark->currentData().toString()});
             emit changed();
         });
     }
@@ -139,7 +167,7 @@ ThemeChoicePage::ThemeChoicePage(TextStyler &styler, QSettings &settings)
     addFontGroup();
     addScalingGroup();
     connect(&m_styler, &TextStyler::themeRenamed, this, [this](const QString &from, const QString &to) {
-        for (QString *each : {&m_saved.light, &m_saved.dark}) {
+        for (QString *each : m_saved.all()) {
             if (*each == from)
                 *each = to;
         }
@@ -147,10 +175,11 @@ ThemeChoicePage::ThemeChoicePage(TextStyler &styler, QSettings &settings)
     // The Theme Editor made, imported, renamed or deleted one.
     connect(&m_styler, &TextStyler::themesChanged, this, [this] {
         const QStringList names = m_styler.themeNames();
-        if (!names.contains(m_saved.light))
-            m_saved.light = text_themes::lightDefault;
-        if (!names.contains(m_saved.dark))
-            m_saved.dark = text_themes::darkDefault;
+        ModeThemes defaults;
+        for (std::size_t mode = 0; mode < m_saved.all().size(); ++mode) {
+            if (!names.contains(*m_saved.all()[mode]))
+                *m_saved.all()[mode] = *defaults.all()[mode];
+        }
         fillLists();
         emit changed();
     });
@@ -159,12 +188,13 @@ ThemeChoicePage::ThemeChoicePage(TextStyler &styler, QSettings &settings)
 void ThemeChoicePage::fillLists()
 {
     const ModeThemes &chosen = m_styler.modeThemes();
-    for (const auto &[list, theme, isDark] : {std::tuple(m_light, chosen.light, false), std::tuple(m_dark, chosen.dark, true)}) {
+    for (const auto &[list, mode] : {std::pair(m_light, TextMode::Light), std::pair(m_dark, TextMode::Dark), std::pair(m_highContrastLight, TextMode::HighContrastLight),
+                                    std::pair(m_highContrastDark, TextMode::HighContrastDark)}) {
         const QSignalBlocker quiet(list);
         list->clear();
-        for (const QString &name : m_styler.themeNames(isDark))
+        for (const QString &name : m_styler.themeNames(mode))
             list->addItem(text_themes::shownName(name), name);
-        list->setCurrentIndex(list->findData(theme));
+        list->setCurrentIndex(list->findData(chosen.of(mode)));
     }
 }
 
@@ -289,8 +319,7 @@ bool ThemeChoicePage::hasChanges() const
 void ThemeChoicePage::save()
 {
     m_saved = m_styler.modeThemes();
-    m_settings.setValue(lightKey, m_saved.light);
-    m_settings.setValue(darkKey, m_saved.dark);
+    keepModeThemes(m_settings, m_saved);
     if (m_selectionBefore)
         keepSelectionColor(m_settings, m_styler.look());
     m_selectionBefore.reset();
@@ -312,8 +341,7 @@ void ThemeChoicePage::revert()
 
 void ThemeChoicePage::write(QSettings &settings) const
 {
-    settings.setValue(lightKey, m_styler.modeThemes().light);
-    settings.setValue(darkKey, m_styler.modeThemes().dark);
+    keepModeThemes(settings, m_styler.modeThemes());
     keepSelectionColor(settings, m_styler.look());
     text_font::keep(settings, m_shown);
     text_font::keepOnlyMonospaced(settings, m_onlyMonospaced->isChecked());
@@ -344,7 +372,8 @@ void ThemeChoicePage::load(const QSettings &settings)
     if (!m_selectionBefore)
         m_selectionBefore = m_styler.look().hasOwnSelectionColor;
     setSelectionColor(keptTextLook(&settings).hasOwnSelectionColor);
-    use({kept(lightKey, text_themes::lightDefault), kept(darkKey, text_themes::darkDefault)});
+    use({kept(lightKey, text_themes::lightDefault), kept(darkKey, text_themes::darkDefault), kept(highContrastLightKey, text_themes::highContrastLightDefault),
+         kept(highContrastDarkKey, text_themes::highContrastDarkDefault)});
     showFont(text_font::kept(&settings));
     m_onlyMonospaced->setChecked(text_font::onlyMonospaced(&settings));
     showLevel(text_scaling::kept(settings));
@@ -395,7 +424,9 @@ void ThemeChoicePage::showTexts()
 {
     setGroupHeading(m_light, tr("Theme in light mode"));
     setGroupHeading(m_dark, tr("Theme in dark mode"));
-    for (QComboBox *list : {m_light, m_dark}) {
+    setGroupHeading(m_highContrastLight, tr("Theme in high-contrast light"));
+    setGroupHeading(m_highContrastDark, tr("Theme in high-contrast dark"));
+    for (QComboBox *list : {m_light, m_dark, m_highContrastLight, m_highContrastDark}) {
         for (int index = 0; index < list->count(); ++index)
             list->setItemText(index, text_themes::shownName(list->itemData(index).toString()));
     }

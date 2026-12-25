@@ -24,9 +24,10 @@
 #include <optional>
 
 // --- Version ------------------------------------------------------------
-// theme_changes.h 1.2.160
+// theme_changes.h 1.3.186
 
 // --- Version history ----------------------------------------------------
+// v1.3.186: VS Code themes can be imported and exported
 // v1.2.160: Files with clear names and places
 // v1.2.155: The changes are made in the layers of a theme
 // v0.1.62: A theme that gets another name
@@ -56,6 +57,12 @@ public:
     static bool hasDefault(const QString &name);
 
     void change(const QString &name, const LayeredTheme &theme);
+    // Shows a theme that has no file yet; save() makes it.
+    void add(const QString &name, const LayeredTheme &theme);
+    // Whether it has no file yet.
+    bool isNew(const QString &name) const;
+    // Of a theme that was changed or added here.
+    bool isDark(const QString &name) const;
     // The shipped theme again; the user's copy goes with save().
     void restore(const QString &name);
 
@@ -74,6 +81,7 @@ private:
         std::optional<LayeredTheme> shipped;
         bool isDamaged = false;
         bool isRestored = false;  // the user's copy has to go
+        bool isNew = false;       // it has no file yet
     };
 
     Entry &entry(const QString &name);

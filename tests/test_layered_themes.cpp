@@ -10,6 +10,9 @@
 #include "editor_themes/theme_export.h"
 #include "editor_themes/theme_json.h"
 #include "editor_themes/theme_parts.h"
+#include "marks/text_marks.h"
+
+#include "chrono/look/contrast.h"
 
 #include <ScintillaEditBase.h>
 #include <Scintilla.h>
@@ -24,9 +27,10 @@
 #include <set>
 
 // --- Version ------------------------------------------------------------
-// test_layered_themes.cpp 1.3.177
+// test_layered_themes.cpp 1.3.186
 
 // --- Version history ----------------------------------------------------
+// v1.3.186: The font of MS-DOS Style; borders
 // v1.3.177: The two default themes name Cascadia Mono
 // v1.2.164: The themes made new are compared with the file that the program exports
 // v1.2.160: Files with clear names and places
@@ -54,11 +58,14 @@ LayeredTheme shipped(const QString &name)
     return theme_json::read(contentOf(newFolder + name + ".json")).value_or(LayeredTheme());
 }
 
+// The themes that there was a file for before the layers.
 QStringList names()
 {
     QStringList found;
-    for (const QString &file : QDir(newFolder).entryList({"*.json"}))
-        found += file.chopped(5);
+    for (const QString &file : QDir(newFolder).entryList({"*.json"})) {
+        if (file != text_themes::highContrastDarkDefault && file != text_themes::highContrastLightDefault)
+            found += file.chopped(5);
+    }
     return found;
 }
 
@@ -142,6 +149,9 @@ private slots:
     void aConvertedThemeKeepsWhatItShowed();
     void aPageOfSeveralLanguagesKeepsItsColors();
     void ownWordsAndExtensionsStay();
+    void everyTextOfHighContrastIsReadAtSevenToOne_data();
+    void everyTextOfHighContrastIsReadAtSevenToOne();
+    void aBorderIsKeptAndInherited();
 };
 
 void TestLayeredThemes::everyPartIsInTheTable()
@@ -190,7 +200,7 @@ void TestLayeredThemes::theRootThemesHaveEveryPart()
         const LayeredTheme &root = layered_theme::root(isDark);
         QCOMPARE(root.isDark, isDark);
         // The parts that belong to no standard color and make no sense as normal text, and no others.
-        const QStringList special{"CSVLint", "diff", "errorlist", "escseq", "searchResult"};
+        const QStringList special{"CSVLint", "diff", "errorlist", "escseq", "nfo", "searchResult"};
         for (const auto &[name, values] : root.languages) {
             QVERIFY2(special.contains(name), qPrintable(name));
             for (const auto &[number, part] : values.parts)
@@ -342,7 +352,17 @@ void TestLayeredThemes::everyShippedThemeLooksAsBefore()
     std::map<PartOfLanguage, int> notInTheTheme;
     QCOMPARE(names().size(), 25);
     for (const QString &name : names()) {
-        const TextTheme before = *asXml(name);
+        TextTheme before = *asXml(name);
+        // The program itself gave MS-DOS Style its font, where the file named none.
+        for (LexerTheme &lexer : before.lexers) {
+            if (lexer.name != "nfo")
+                continue;
+            for (ThemeStyle &style : lexer.styles) {
+                if (style.fontName.isEmpty())
+                    style.fontName = "Lucida Console";
+                style.fontSize = style.fontSize.value_or(10);
+            }
+        }
         const TextTheme now = layered_theme::complete(shipped(name));
         for (const theme_parts::Language &language : theme_parts::languages()) {
             std::set<int> named;
@@ -511,6 +531,93 @@ void TestLayeredThemes::ownWordsAndExtensionsStay()
     const auto instruction = std::find_if(styles.begin(), styles.end(), [](const ThemeStyle &style) { return style.id == 5; });
     QCOMPARE(instruction->keywordClass, QString("instre1"));
     QCOMPARE(instruction->extraWords, QString("mine <yours>"));
+}
+
+void TestLayeredThemes::everyTextOfHighContrastIsReadAtSevenToOne_data()
+{
+    QTest::addColumn<QString>("name");
+    QTest::addColumn<bool>("isDark");
+    QTest::newRow("dark") << "chrono-high-contrast" << true;
+    QTest::newRow("light") << "chrono-high-contrast-light" << false;
+}
+
+// The text on its own background and on that of the caret line; on the selection it can still be read.
+void TestLayeredThemes::everyTextOfHighContrastIsReadAtSevenToOne()
+{
+    QFETCH(QString, name);
+    QFETCH(bool, isDark);
+    const TextTheme theme = layered_theme::complete(shipped(name));
+    QCOMPARE(theme.isDark, isDark);
+    QCOMPARE(theme.normalBackground(), isDark ? QColor(0, 0, 0) : QColor(255, 255, 255));
+    const auto backgroundOf = [&theme](const char *name) { return *theme.global(name)->background; };
+    const QColor caretLine = backgroundOf("Current line background colour");
+    const QColor selection = backgroundOf("Selected text colour");
+    // Plain to see beside the text and in the line with the caret, with a text color of its own.
+    QVERIFY(chrono::contrast(selection, theme.normalBackground()) >= 3 && chrono::contrast(selection, caretLine) >= 3);
+    QVERIFY(theme.hasSelectionText);
+    qint64 compared = 0;
+    QStringList weak;
+    std::map<QString, QColor> letters;  // every color that text without a background of its own can have, with one place that has it
+    const auto check = [&](const ThemeStyle &style, const QString &where) {
+        const QColor text = style.foreground.value_or(theme.normalText());
+        const QColor behind = style.background.value_or(theme.normalBackground());
+        const QString message = QString("%1 %2: %3 on %4").arg(where, style.name, text.name(), behind.name());
+        if (chrono::contrast(text, behind) < 7 || (!style.background && chrono::contrast(text, caretLine) < 7))
+            weak += message;
+        ++compared;
+    };
+    letters.emplace("Normal text", theme.normalText());
+    for (const LexerTheme &lexer : theme.lexers) {
+        for (const ThemeStyle &style : lexer.styles) {
+            check(style, lexer.name);
+            if (style.background.value_or(theme.normalBackground()) == theme.normalBackground())
+                letters.emplace(lexer.name + ' ' + style.name, style.foreground.value_or(theme.normalText()));
+        }
+    }
+    QVERIFY(compared > 1000);
+    for (const char *name : {"Default Style", "Line number margin", "Brace highlight style", "Bad brace colour", "Selected text colour", "Caret colour", "URL hovered",
+                             "White space symbol", "EOL custom color", "Non-printing characters custom color", "Fold", "Fold active"}) {
+        const ThemeStyle *style = theme.global(name);
+        QVERIFY2(style != nullptr, name);
+        check(*style, "All languages");
+    }
+    QVERIFY2(weak.isEmpty(), qPrintable(weak.join('\n')));
+    // The marks lie between the text and its background, at the strength that the text area gives them: every color of the code on them.
+    for (const char *name : {"Smart Highlighting", "Find Mark Style", "Mark Style 1", "Mark Style 2", "Mark Style 3", "Mark Style 4", "Mark Style 5", "Find matches highlight all",
+                             "Tags match highlighting", "Tags attribute"}) {
+        const QColor mark = backgroundOf(name);
+        const auto part = [](int above, int below) { return below + (above - below) * text_marks::transparency / 255; };
+        const QColor behind = theme.normalBackground();
+        const QColor shown(part(mark.red(), behind.red()), part(mark.green(), behind.green()), part(mark.blue(), behind.blue()));
+        QVERIFY2(shown != behind, name);
+        for (const auto &[where, text] : letters)
+            QVERIFY2(chrono::contrast(text, shown) >= 7, qPrintable(QString("%1: %2, %3 on %4").arg(name, where, text.name(), shown.name())));
+    }
+    // Their frames stand out, and so do those of the matching brackets and the current line.
+    for (const char *name : {"Smart Highlighting", "Find Mark Style", "Mark Style 1", "Mark Style 2", "Mark Style 3", "Mark Style 4", "Mark Style 5", "Find matches highlight all",
+                             "Tags match highlighting", "Tags attribute", "Brace highlight style", "Current line background colour"}) {
+        const std::optional<QColor> border = theme.borderOf(name);
+        QVERIFY2(border.has_value(), name);
+        QVERIFY2(chrono::contrast(*border, theme.normalBackground()) >= 3 && chrono::contrast(*border, caretLine) >= 3, name);
+    }
+    for (int number = 1; isDark && number <= 5; ++number)
+        QVERIFY(chrono::contrast(QColor(255, 255, 255), backgroundOf(qPrintable(QString("Tab color dark mode %1").arg(number)))) >= 7);
+}
+
+void TestLayeredThemes::aBorderIsKeptAndInherited()
+{
+    const QString part = "Mark Style 1";
+    LayeredTheme theme = shipped("chrono-dark");
+    QVERIFY(!layered_theme::complete(theme).borderOf(part));
+    theme.general[part].border = QColor("#12AB34");
+    const std::optional<LayeredTheme> again = theme_json::read(theme_json::write(theme));
+    QVERIFY(again.has_value());
+    QCOMPARE(again->general.at(part).border, theme.general[part].border);
+    QCOMPARE(layered_theme::complete(*again).borderOf(part), std::optional(QColor("#12AB34")));
+    // The background is what it was.
+    QCOMPARE(layered_theme::complete(*again).global(part)->background, layered_theme::complete(shipped("chrono-dark")).global(part)->background);
+    // The format of other programs has none.
+    QVERIFY(!theme_export::text(theme).contains("12AB34"));
 }
 
 QTEST_MAIN(TestLayeredThemes)

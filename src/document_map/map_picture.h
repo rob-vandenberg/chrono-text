@@ -29,9 +29,10 @@
 class ScintillaEditBase;
 
 // --- Version ------------------------------------------------------------
-// map_picture.h 0.2.94
+// map_picture.h 1.3.186
 
 // --- Version history ----------------------------------------------------
+// v1.3.186: High-contrast light and dark, borders in themes
 // v0.2.94: Mark
 // v0.2.84: Initial release
 
@@ -69,15 +70,17 @@ public:
     std::optional<QImage> draw(const ScintillaEditBase *area, QSize size, const MapPlace &place, int width);
 
 private:
-    // A part of a line with a color behind it, from the end of the one before to `end`.
+    // A part of a line with a color behind it or a frame around it, from the end of the one before to `end`.
     struct Mark {
         std::ptrdiff_t end = 0;  // in bytes
         std::optional<QRgb> color;
+        std::optional<QRgb> border;
     };
     struct Cell {
         char32_t character = 0;
         unsigned char style = 0;
         std::optional<QRgb> mark = {};
+        std::optional<QRgb> border = {};
     };
     struct Glyph {
         int cells = 1;

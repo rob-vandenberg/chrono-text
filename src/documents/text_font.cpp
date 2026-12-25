@@ -26,9 +26,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// text_font.cpp 1.3.179
+// text_font.cpp 1.3.186
 
 // --- Version history ----------------------------------------------------
+// v1.3.186: The font of MS-DOS Style comes from the root theme
 // v1.3.179: completed: what normal text lacks is that of Preferences, before the values for all styles
 // v1.0.148: Line spacing (editor/line-spacing) in place of line height; ofTheme says what the theme in use sets itself
 // v1.0.147: A kept size is limited to 4 to 72 points, those of the Font size field
@@ -105,7 +106,7 @@ TextTheme applied(TextTheme theme, const TextFont &font)
     if (font.themesDecide) {
         // A font that isn't on this computer, as Consolas, is that of Settings.
         const auto present = [&font](ThemeStyle &style) {
-            if (!style.fontName.isEmpty())
+            if (!style.fontName.isEmpty() && !style.hasFontOfProgram)
                 style.fontName = availableFont(style.fontName, font.family);
         };
         for (ThemeStyle &style : theme.globals)

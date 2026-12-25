@@ -17,6 +17,7 @@
 
 #pragma once
 
+#include "editor_themes/vs_code_theme.h"
 #include "import_export/import_choices.h"
 #include "chrono/sections_window/c_settings_file.h"
 
@@ -24,15 +25,20 @@
 #include <QDateTime>
 #include <QString>
 
+#include <QMap>
+#include <QStringList>
+
 #include <functional>
+#include <optional>
 #include <vector>
 
 class QWidget;
 
 // --- Version ------------------------------------------------------------
-// imported_file.h 1.2.160
+// imported_file.h 1.3.186
 
 // --- Version history ----------------------------------------------------
+// v1.3.186: VS Code themes can be imported and exported; a theme whose name exists is overwritten or renamed
 // v1.2.160: Every part of an imported file may be left out
 // v1.0.133: Uses the Chrono C++ library
 // v0.2.105: The choices of an import of shortcuts
@@ -57,6 +63,8 @@ struct ImportedPart {
     // Of a theme: the file it gets in the folder of the user's themes, and its text.
     QString theme{};
     QByteArray text{};
+    // Of a theme in the format of VS Code, which can have colors of the interface too.
+    std::optional<VsCodeTheme> colors{};
 };
 
 // What a file from anywhere holds, recognized by its content and never by its name.
@@ -74,7 +82,10 @@ ImportedFile findParts(const QString &path, const KeyboardCommands &commands);
 
 // What Import in Preferences and in Keyboard Shortcuts takes out of a file; the themes of a file of an older version go with the settings. For any other
 // file: what it holds, and where that can be imported.
-CImportedSettings readForPreferences(const QString &path, const KeyboardCommands &commands);
+// `names`: the themes there are; a question about each that comes with the same name, on top of `parent`.
+CImportedSettings readForPreferences(const QString &path, const KeyboardCommands &commands, const QStringList &names, QWidget *parent);
+// The names that themes got when they came in, by those they had: the settings of the same file choose them by these.
+void useNewNames(CImportedSettings &settings, const QMap<QString, QString> &newNames);
 CImportedSettings readForShortcuts(const QString &path, KeyboardCommands &commands, ImportChoices choices, QWidget *parent);
 // The content of a part with shortcuts. The commands have the default shortcuts and custom texts afterwards when the choices say so.
 CImportedSettings shortcutsOf(const ImportedPart &part, KeyboardCommands &commands, ImportChoices choices);

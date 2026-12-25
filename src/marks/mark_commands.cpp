@@ -16,6 +16,8 @@
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 #include "marks/mark_commands.h"
+
+#include "highlights/mark_look.h"
 #include "documents/document.h"
 #include "documents/document_tabs.h"
 #include "documents/text_styler.h"
@@ -34,9 +36,10 @@
 #include <optional>
 
 // --- Version ------------------------------------------------------------
-// mark_commands.cpp 1.0.133
+// mark_commands.cpp 1.3.186
 
 // --- Version history ----------------------------------------------------
+// v1.3.186: Every part of the text area can differ per language; borders
 // v1.0.133: Uses the Chrono C++ library
 // v0.2.101: A mark whose color is switched off in the theme
 // v0.2.94: Initial release
@@ -69,7 +72,12 @@ MarkCommands::MarkCommands(const Parts &parts, const std::map<Command, QAction *
     , m_actions(actions)
     , m_marker(new Marker(this))
 {
-    connect(m_parts.styler, &TextStyler::themeChanged, this, &MarkCommands::takeColors);
+    connect(m_parts.styler, &TextStyler::themeChanged, this, [this] {
+        takeColors();
+        for (const Document *document : m_parts.tabs->documents())
+            text_marks::recolor(document->textArea(), paletteOf(m_parts.styler->theme(document->shownLanguage())));
+    });
+    connect(m_parts.tabs, &DocumentTabs::currentChanged, this, &MarkCommands::takeColors);
     whenScaled(m_parts.tabs, [this] { takeColors(); });
     takeColors();
     const auto clearResult = [this] { m_parts.showResult(QString()); };
@@ -78,14 +86,34 @@ MarkCommands::MarkCommands(const Parts &parts, const std::map<Command, QAction *
     connect(m_marker, &Marker::stopped, this, [this] { m_parts.showResult(tr("Mark: stopped")); });
 }
 
+namespace {
+
+MarkLook lookOf(const TextTheme &theme, int kind)
+{
+    return MarkLook::of(theme, kind == text_marks::ofFind ? QStringLiteral("Find Mark Style") : QStringLiteral("Mark Style %1").arg(kind));
+}
+
+} // namespace
+
+text_marks::Palette MarkCommands::paletteOf(const TextTheme &theme)
+{
+    text_marks::Palette palette{};
+    for (int kind = 1; kind <= text_marks::kinds; ++kind) {
+        const MarkLook look = lookOf(theme, kind);
+        palette.at(static_cast<std::size_t>(kind - 1)) = {.color = text_marks::numberOf(look.background), .border = text_marks::numberOf(look.border)};
+    }
+    return palette;
+}
+
 void MarkCommands::takeColors()
 {
-    const text_marks::Palette before = m_palette;
+    // Those of the current tab: a language can have marks of its own.
+    const Document *current = m_parts.tabs->current();
+    const TextTheme &theme = current == nullptr ? m_parts.styler->theme() : m_parts.styler->theme(current->shownLanguage());
+    m_palette = paletteOf(theme);
     for (int kind = 1; kind <= text_marks::kinds; ++kind) {
-        const QString part = kind == text_marks::ofFind ? QStringLiteral("Find Mark Style") : QStringLiteral("Mark Style %1").arg(kind);
-        const QColor color = MatchBackground::colourIn(*m_parts.styler, part);
-        m_palette.at(static_cast<std::size_t>(kind - 1)) = color.isValid() ? color.red() | (color.green() << 8) | (color.blue() << 16) : text_marks::noColor;
-        const QIcon icon = colorSquare(color);
+        const MarkLook look = lookOf(theme, kind);
+        const QIcon icon = colorSquare(look.background.isValid() ? look.background : look.border);
         const auto give = [this, &icon, kind](Command first) { m_actions.at(static_cast<Command>(static_cast<int>(first) + kind - 1))->setIcon(icon); };
         for (const Command first : {Command::JumpUpToColor1, Command::JumpDownToColor1, Command::CopyColor1})
             give(first);
@@ -94,10 +122,6 @@ void MarkCommands::takeColors()
                 give(first);
         }
     }
-    if (m_palette == before)
-        return;
-    for (const Document *document : m_parts.tabs->documents())
-        text_marks::recolor(document->textArea(), m_palette);
 }
 
 bool MarkCommands::run(Command command)

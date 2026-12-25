@@ -23,10 +23,14 @@
 #include "chrono/look/program_scale.h"
 #include "chrono_library.h"
 #include "chrono/look/scaled_style.h"
+#include "chrono/look/ui_theme_file.h"
 #include "chrono/look/underlined_letters.h"
+#include "settings/settings_folder.h"
 
 #include <QApplication>
+#include <QDir>
 #include <QEvent>
+#include <QFileInfo>
 #include <QFont>
 #include <QLocale>
 #include <QSettings>
@@ -38,9 +42,10 @@
 #include <iterator>
 
 // --- Version ------------------------------------------------------------
-// appearance.cpp 1.3.181
+// appearance.cpp 1.3.186
 
 // --- Version history ----------------------------------------------------
+// v1.3.186: Two kinds of high contrast, and Custom with the UI colors of an imported VS Code theme
 // v1.3.181: The room around what is in a tab: TabRoomStyle
 // v1.2.162: Comment: the window is called Preferences
 // v1.1.153: The library shows the theme: its colours, the palette and that of the menus
@@ -76,6 +81,12 @@ Appearance::Appearance(QSettings& settings, std::optional<Theme> asked, QObject*
     , m_theme(asked.value_or(themeFromName(keptValue(settings, themeField).toString())))
     , m_language(languageOf(settings))
 {
+    QString problem;
+    m_keptCustom = loadUiTheme(customFile(), &problem);
+    setCustomColours(m_keptCustom);
+    // Its file is gone or broken.
+    if (m_theme == Theme::Custom && !m_keptCustom)
+        m_theme = Theme::System;
     useProgramStyle();
     UnderlinedLetters::follow();
     // A value that is not a number gives the standard size, never the smallest.
@@ -198,10 +209,50 @@ void Appearance::showTheme()
 
 void Appearance::setTheme(Theme theme)
 {
-    if (theme != m_theme) {
+    if (theme != m_theme || (theme == Theme::Custom && m_showsOlderCustom)) {
+        m_showsOlderCustom = false;
         m_theme = theme;
         showTheme();
     }
+}
+
+QString Appearance::customFile()
+{
+    return settings_folder::folder() + QStringLiteral("ui-themes/custom.json");
+}
+
+void Appearance::showCustom(const ColourTable& colours)
+{
+    setCustomColours(colours);
+    m_isCustomNew = true;
+    m_theme = Theme::Custom;
+    m_showsOlderCustom = false;
+    showTheme();
+}
+
+void Appearance::putBackCustom()
+{
+    setCustomColours(m_keptCustom);
+    m_isCustomNew = false;
+    m_showsOlderCustom = true;
+}
+
+void Appearance::save()
+{
+    if (m_isCustomNew) {
+        QString problem;
+        const QString file = customFile();
+        if (!QDir().mkpath(QFileInfo(file).absolutePath())
+            || !saveUiTheme(file, *customColours(), QStringLiteral("Chrono Text"), QCoreApplication::applicationVersion(), &problem)) {
+            // Everything else is kept, and the theme stays the former one.
+            writeOthers(m_settings);
+            emit customNotKept(file);
+            return;
+        }
+        m_keptCustom = customColours();
+        m_isCustomNew = false;
+    }
+    write(m_settings);
 }
 
 int Appearance::scale() const
@@ -226,6 +277,11 @@ void Appearance::setLanguage(const QString& language)
 void Appearance::write(QSettings& settings) const
 {
     settings.setValue(appearanceGroup + themeField, themeName(m_theme));
+    writeOthers(settings);
+}
+
+void Appearance::writeOthers(QSettings& settings) const
+{
     settings.setValue(appearanceGroup + scaleField, scale());
     settings.setValue(appearanceGroup + languageField, m_language);
 }

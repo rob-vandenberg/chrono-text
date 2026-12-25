@@ -17,8 +17,10 @@
 
 #include "highlights/matching_tags.h"
 
+#include "highlights/mark_look.h"
 #include "documents/document.h"
 #include "highlights/tag_finder.h"
+#include "documents/text_styler.h"
 #include "search/match_background.h"
 
 #include <ScintillaEditBase.h>
@@ -27,9 +29,10 @@
 #include <QStringList>
 
 // --- Version ------------------------------------------------------------
-// matching_tags.cpp 0.2.101
+// matching_tags.cpp 1.3.186
 
 // --- Version history ----------------------------------------------------
+// v1.3.186: Every part of the text area can differ per language; borders
 // v0.2.101: Not shown when the theme has its color switched off
 // v0.2.92: Not in a large file
 // v0.2.83: The same text in two areas
@@ -47,16 +50,16 @@ void MatchingTags::setRules(const HighlightRules &rules)
 void MatchingTags::leave()
 {
     clear();
-    hide(tagIndicator);
-    hide(attributeIndicator);
+    for (const int indicator : {tagIndicator, attributeIndicator})
+        mark_look::hide(area(), indicator);
     m_place = -1;
 }
 
 void MatchingTags::clear()
 {
     if (m_isShown) {
-        mark(tagIndicator, {});
-        mark(attributeIndicator, {});
+        mark_look::clear(area(), tagIndicator);
+        mark_look::clear(area(), attributeIndicator);
     }
     m_isShown = false;
 }
@@ -65,18 +68,7 @@ void MatchingTags::update()
 {
     static const QStringList withTags{QStringLiteral("html"), QStringLiteral("xml"), QStringLiteral("php"), QStringLiteral("asp"), QStringLiteral("jsp")};
     for (const auto &[indicator, part] : {std::pair(tagIndicator, "Tags match highlighting"), std::pair(attributeIndicator, "Tags attribute")}) {
-        constexpr int transparency = 100;  // of 255: the text stays readable on every colour
-        const auto number = static_cast<Scintilla::uptr_t>(indicator);
-        const QColor colour = MatchBackground::colourIn(styler(), QLatin1String(part));
-        const Scintilla::sptr_t wanted = colour.red() | (colour.green() << 8) | (colour.blue() << 16);
-        const int shape = colour.isValid() ? INDIC_FULLBOX : INDIC_HIDDEN;
-        if (area()->send(SCI_INDICGETFORE, number) == wanted && area()->send(SCI_INDICGETSTYLE, number) == shape)
-            continue;
-        area()->send(SCI_INDICSETSTYLE, number, shape);
-        area()->send(SCI_INDICSETFORE, number, wanted);
-        area()->send(SCI_INDICSETALPHA, number, transparency);
-        area()->send(SCI_INDICSETOUTLINEALPHA, number, transparency);
-        area()->send(SCI_INDICSETUNDER, number, 1);
+        mark_look::dress(area(), indicator, MarkLook::of(styler().theme(document()->shownLanguage()), QLatin1String(part)));
     }
     const QString language = document()->language();
     const text_search::Position caret = area()->send(SCI_GETCURRENTPOS);
@@ -97,9 +89,9 @@ void MatchingTags::update()
     if (found.tags.empty())
         return;
     m_isShown = true;
-    mark(tagIndicator, found.tags);
+    mark_look::fill(area(), tagIndicator, found.tags);
     if (m_rules.showsAttributes)
-        mark(attributeIndicator, found.attributes);
+        mark_look::fill(area(), attributeIndicator, found.attributes);
 }
 
 } // namespace chrono_text

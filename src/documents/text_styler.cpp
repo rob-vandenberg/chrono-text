@@ -18,6 +18,9 @@
 
 #include "documents/text_styler.h"
 
+#include "chrono/look/window_colours.h"
+#include "chrono_library.h"
+
 #include "view/folding.h"
 
 #include "documents/document.h"
@@ -45,9 +48,10 @@
 #include <array>
 
 // --- Version ------------------------------------------------------------
-// text_styler.cpp 1.3.179
+// text_styler.cpp 1.3.186
 
 // --- Version history ----------------------------------------------------
+// v1.3.186: Every part of the text area can differ per language
 // v1.3.179: The line numbers keep the font and size of normal text when those come from Preferences
 // v1.3.177: A theme that looks the same as the one before shows its own fields in Preferences
 // v1.2.160: Files with clear names and places
@@ -248,7 +252,7 @@ bool hasSameWords(const TextTheme &one, const TextTheme &other)
 bool looksSame(const TextTheme &one, const TextTheme &other, const QString &language)
 {
     const QStringList styled = styledWith(language);
-    return one.globals == other.globals && std::all_of(styled.begin(), styled.end(), [&](const QString &each) {
+    return std::all_of(styled.begin(), styled.end(), [&](const QString &each) {
         const LexerTheme *a = one.lexer(each);
         const LexerTheme *b = other.lexer(each);
         return a == nullptr || b == nullptr ? a == b : a->styles == b->styles;
@@ -259,6 +263,16 @@ bool looksSame(const TextTheme &one, const TextTheme &other, const QString &lang
 TextTheme shownAs(const TextTheme &written, const AllStyles &allStyles, const TextFont &font)
 {
     return text_font::applied(all_styles::applied(text_font::completed(written, font), allStyles), font);
+}
+
+std::map<QString, TextTheme> shownInLanguages(const TextTheme &written, const AllStyles &allStyles, const TextFont &font)
+{
+    std::map<QString, TextTheme> themes;
+    for (const LexerTheme &language : written.lexers) {
+        if (!language.globals.empty())
+            themes[language.name] = shownAs(written.of(language.name), allStyles, font);
+    }
+    return themes;
 }
 
 } // namespace
@@ -282,20 +296,6 @@ QString availableFont(const QString &name, const QString &instead)
         return installed;
     // Cascadia Mono comes with the program.
     return InstalledFonts::instance().isInstalled(instead) ? instead : QStringLiteral("Cascadia Mono");
-}
-
-ThemeStyle withFont(const QString &language, ThemeStyle style)
-{
-    if (language != QLatin1String("nfo"))
-        return style;
-    style.hasFont = true;
-    // Its font and its size each count until the theme gives one of its own.
-    constexpr int itsSize = 10;
-    if (style.fontName.isEmpty())
-        style.fontName = QStringLiteral("Lucida Console");
-    if (style.fontSize.value_or(0) <= 0)
-        style.fontSize = itsSize;
-    return style;
 }
 
 void applyThemeStyles(ScintillaEditBase *area, const TextTheme &theme, const QString &language)
@@ -334,7 +334,7 @@ void applyThemeStyles(ScintillaEditBase *area, const TextTheme &theme, const QSt
     }
     // Text without a lexer, the DOS style, has one style of its own in the theme.
     if (const LexerTheme *plain = setup.lexer.isEmpty() && !isResults ? theme.lexer(language) : nullptr; plain != nullptr && !plain->styles.empty()) {
-        const ThemeStyle style = withFont(language, plain->styles.front());
+        const ThemeStyle &style = plain->styles.front();
         applyStyle(area, defaultStyle, style);
         applyStyle(area, 0, style);
     }
@@ -358,15 +358,45 @@ void applyTextTheme(ScintillaEditBase *area, const TextTheme &theme, const QStri
     applyThemeStyles(area, theme, language);
 }
 
-TextStyler::TextStyler(DocumentTabs *tabs, bool dark, ModeThemes themes, TextLook look, AllStyles allStyles, TextFont textFont)
+TextMode textModeOf(const QWidget *window)
+{
+    const ColourTable &colours = coloursOf(window);
+    if (colours.isHighContrast())
+        return colours.isDark() ? TextMode::HighContrastDark : TextMode::HighContrastLight;
+    return colours.isDark() ? TextMode::Dark : TextMode::Light;
+}
+
+const QString &defaultThemeOf(TextMode mode)
+{
+    static const ModeThemes defaults;
+    return defaults.of(mode);
+}
+
+const QString &ModeThemes::of(TextMode mode) const
+{
+    switch (mode) {
+    case TextMode::Light:
+        break;
+    case TextMode::Dark:
+        return dark;
+    case TextMode::HighContrastLight:
+        return highContrastLight;
+    case TextMode::HighContrastDark:
+        return highContrastDark;
+    }
+    return light;
+}
+
+TextStyler::TextStyler(DocumentTabs *tabs, TextMode mode, ModeThemes themes, TextLook look, AllStyles allStyles, TextFont textFont)
     : QObject(tabs)
     , m_tabs(tabs)
-    , m_dark(dark)
+    , m_mode(mode)
     , m_themes(std::move(themes))
     , m_allStyles(allStyles)
     , m_textFont(std::move(textFont))
-    , m_written(text_themes::load(themeInUse(), dark ? text_themes::darkDefault : text_themes::lightDefault))
+    , m_written(text_themes::load(themeInUse(), defaultThemeOf(mode)))
     , m_theme(shownAs(m_written, m_allStyles, m_textFont))
+    , m_ofLanguages(shownInLanguages(m_written, m_allStyles, m_textFont))
     , m_look(std::move(look))
     , m_scaling(new TextScaling(tabs))
 {
@@ -380,8 +410,12 @@ TextStyler::TextStyler(DocumentTabs *tabs, bool dark, ModeThemes themes, TextLoo
     });
     connect(m_tabs, &DocumentTabs::documentChanged, this, [this](Document *document) {
         const auto applied = m_applied.find(document);
-        if (applied == m_applied.end() || applied->second != document->shownLanguage())
-            style(document);
+        if (applied != m_applied.end() && applied->second == document->shownLanguage())
+            return;
+        const TextTheme *before = applied == m_applied.end() ? &m_theme : &theme(applied->second);
+        style(document);
+        if (before != &theme(document->shownLanguage()))
+            emit themeChanged();
     });
     // Closed tabs are forgotten.
     connect(m_tabs, &DocumentTabs::arrangementChanged, this, [this] {
@@ -395,12 +429,8 @@ TextStyler::TextStyler(DocumentTabs *tabs, bool dark, ModeThemes themes, TextLoo
 
 void TextStyler::showFontsAgain()
 {
-    for (const Document *document : m_tabs->documents()) {
-        for (ScintillaEditBase *textArea : document->textAreas()) {
-            applyThemeStyles(textArea, m_theme, document->shownLanguage());
-            applyTextLook(textArea, m_theme, m_look);
-        }
-    }
+    for (const Document *document : m_tabs->documents())
+        showThemeAgain(document);
     emit themeChanged();
     emit lookChanged();
 }
@@ -410,17 +440,23 @@ const TextTheme &TextStyler::theme() const
     return m_theme;
 }
 
+const TextTheme &TextStyler::theme(const QString &language) const
+{
+    const auto own = m_ofLanguages.find(language);
+    return own == m_ofLanguages.end() ? m_theme : own->second;
+}
+
 TextTheme TextStyler::ownTheme() const
 {
     return all_styles::applied(m_written, m_allStyles);
 }
 
-void TextStyler::showDark(bool dark)
+void TextStyler::showMode(TextMode mode)
 {
-    if (dark == m_dark)
+    if (mode == m_mode)
         return;
     const QString before = themeInUse();
-    m_dark = dark;
+    m_mode = mode;
     setTheme(shownTheme());
     if (themeInUse() != before)
         emit themeInUseChanged();
@@ -457,14 +493,14 @@ void TextStyler::setLook(const TextLook &look)
     m_tabs->setBorder(m_look.margins.border);
     for (const Document *document : m_tabs->documents()) {
         for (ScintillaEditBase *textArea : document->textAreas())
-            applyTextLook(textArea, m_theme, m_look);
+            applyTextLook(textArea, theme(document->shownLanguage()), m_look);
     }
     emit lookChanged();
 }
 
 const QString &TextStyler::themeInUse() const
 {
-    return m_dark ? m_themes.dark : m_themes.light;
+    return m_themes.of(m_mode);
 }
 
 // The theme's extra extensions become the first step of recognising a file's language.
@@ -482,16 +518,18 @@ void TextStyler::setTheme(const QString &themeName)
 {
     // A theme file that is gone or broken: the default theme of the mode.
     const auto changed = m_changed.find(themeName);
-    use(changed != m_changed.end() ? changed->second : text_themes::load(themeName, m_dark ? text_themes::darkDefault : text_themes::lightDefault));
+    use(changed != m_changed.end() ? changed->second : text_themes::load(themeName, defaultThemeOf(m_mode)));
 }
 
 void TextStyler::use(const TextTheme &theme)
 {
     const TextTheme before = std::move(m_theme);
+    const std::map<QString, TextTheme> beforeInLanguages = std::move(m_ofLanguages);
     const bool isWrittenOtherwise = theme != m_written;
     m_written = theme;
     m_theme = shownAs(m_written, m_allStyles, m_textFont);
-    if (m_theme == before) {
+    m_ofLanguages = shownInLanguages(m_written, m_allStyles, m_textFont);
+    if (m_theme == before && m_ofLanguages == beforeInLanguages) {
         // It looks the same, but what the theme sets itself can differ, such as a font the computer lacks: Preferences shows that.
         if (isWrittenOtherwise)
             emit themeChanged();
@@ -500,16 +538,25 @@ void TextStyler::use(const TextTheme &theme)
     useOwnExtensions();
     const bool isSameText = hasSameWords(before, m_theme);
     for (Document *document : m_tabs->documents()) {
-        if (!isSameText) {
+        const QString language = document->shownLanguage();
+        const auto own = beforeInLanguages.find(language);
+        const TextTheme &shownBefore = own == beforeInLanguages.end() ? before : own->second;
+        const TextTheme &shown = this->theme(language);
+        if (!isSameText)
             style(document);
-        } else if (!looksSame(before, m_theme, document->shownLanguage())) {
-            for (ScintillaEditBase *textArea : document->textAreas()) {
-                applyThemeStyles(textArea, m_theme, document->shownLanguage());
-                applyTextLook(textArea, m_theme, m_look);
-            }
-        }
+        else if (shownBefore.globals != shown.globals || shownBefore.hasSelectionText != shown.hasSelectionText || !looksSame(shownBefore, shown, language))
+            showThemeAgain(document);
     }
     emit themeChanged();
+}
+
+void TextStyler::showThemeAgain(const Document *document) const
+{
+    const TextTheme &shown = theme(document->shownLanguage());
+    for (ScintillaEditBase *textArea : document->textAreas()) {
+        applyThemeStyles(textArea, shown, document->shownLanguage());
+        applyTextLook(textArea, shown, m_look);
+    }
 }
 
 void TextStyler::showChanged(const QString &themeName, const TextTheme &theme)
@@ -536,14 +583,17 @@ QStringList TextStyler::themeNames() const
     return names;
 }
 
-QStringList TextStyler::themeNames(bool isDark) const
+QStringList TextStyler::themeNames(TextMode mode) const
 {
+    const bool isDark = mode == TextMode::Dark || mode == TextMode::HighContrastDark;
     QStringList names = text_themes::names(isDark);
+    names.removeAll(defaultThemeOf(mode));
+    names.prepend(defaultThemeOf(mode));
     for (const auto &[name, theme] : m_changed) {
         if (theme.isDark == isDark && !names.contains(name))
             names.append(name);
     }
-    if (const QString &inUse = isDark ? m_themes.dark : m_themes.light; !names.contains(inUse))
+    if (const QString &inUse = m_themes.of(mode); !names.contains(inUse))
         names.append(inUse);
     std::sort(names.begin() + 1, names.end(), [](const QString &a, const QString &b) { return a.compare(b, Qt::CaseInsensitive) < 0; });  // the default theme stays first
     return names;
@@ -573,7 +623,7 @@ void TextStyler::readThemesAgain()
 
 void TextStyler::renameTheme(const QString &from, const QString &to)
 {
-    for (QString *each : {&m_themes.light, &m_themes.dark}) {
+    for (QString *each : m_themes.all()) {
         if (*each == from)
             *each = to;
     }
@@ -664,9 +714,10 @@ void TextStyler::style(Document *document)
 {
     m_applied[document] = document->shownLanguage();
     ScintillaEditBase *first = document->textAreas().front();
-    applyTextTheme(first, m_theme, document->shownLanguage());
+    const TextTheme &shown = theme(document->shownLanguage());
+    applyTextTheme(first, shown, document->shownLanguage());
     styleBackslash(document);
-    applyTextLook(first, m_theme, m_look);
+    applyTextLook(first, shown, m_look);
     for (ScintillaEditBase *textArea : document->textAreas()) {
         if (textArea != first)
             styleOther(textArea, document);
@@ -677,8 +728,9 @@ void TextStyler::style(Document *document)
 void TextStyler::styleOther(ScintillaEditBase *textArea, const Document *document) const
 {
     folding::setCanFold(textArea, folding::canFold(document->textAreas().front()));
-    applyThemeStyles(textArea, m_theme, document->shownLanguage());
-    applyTextLook(textArea, m_theme, m_look);
+    const TextTheme &shown = theme(document->shownLanguage());
+    applyThemeStyles(textArea, shown, document->shownLanguage());
+    applyTextLook(textArea, shown, m_look);
 }
 
 } // namespace chrono_text

@@ -27,7 +27,9 @@
 #include "keyboard_commands.h"
 #include "import_export/imported_file.h"
 #include "import_export/import_and_export.h"
+#include "import_export/color_choices.h"
 #include "import_export/import_choices.h"
+#include "import_export/imported_file.h"
 #include "import_export/shortcuts_file.h"
 #include "macros/edit_macros_window.h"
 #include "main_window.h"
@@ -43,6 +45,8 @@
 #include "settings_pages/languages_page.h"
 #include "settings_pages/printing_page.h"
 #include "settings_pages/search_page.h"
+#include "settings_pages/custom_colors_part.h"
+#include "settings_pages/theme_choice_page.h"
 #include "settings_pages/toolbar_and_menus_page.h"
 #include "settings_pages/themes_part.h"
 #include "settings_pages/window_section.h"
@@ -53,10 +57,13 @@
 #include "chrono/sections_window/pages/c_regional_formats_section.h"
 #include "chrono/sections_window/pages/c_shortcuts_window.h"
 #include "files_on_disk/shown_path.h"
+#include "editor_themes/vs_code_editor_colors.h"
+#include "theme_editor/existing_theme_dialog.h"
 #include "theme_editor/theme_editor_window.h"
 
 #include <QApplication>
 #include <QEvent>
+#include <QFileDialog>
 #include <QLocale>
 #include <QPushButton>
 #include <QSettings>
@@ -67,9 +74,10 @@
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// preferences.cpp 1.2.174
+// preferences.cpp 1.3.186
 
 // --- Version history ----------------------------------------------------
+// v1.3.186: Two kinds of high contrast, and Custom with the UI colors of an imported VS Code theme
 // v1.2.174: Paths are shown as Windows writes them
 // v1.2.167: The long date of Regional Formats
 // v1.2.162: Comment: the window is called Preferences
@@ -155,6 +163,13 @@ Preferences::Preferences(MainWindow &mainWindow, Appearance &appearance, QSettin
     , m_appearance(appearance)
     , m_settings(settings)
 {
+    connect(&m_appearance, &Appearance::customNotKept, this, [this](const QString &file) {
+        CDialogBox message(tr("Import Settings"),
+                           tr("The imported UI colors can't be written. They are still shown, but not saved.\n\n%1").arg(shownPath(file)),
+                           CDialogBox::Type::Critical, CDialogBox::Ok, m_window);
+        message.setTextFormat(Qt::PlainText);
+        message.ask();
+    });
     connect(&m_mainWindow, &MainWindow::preferencesAsked, this, &Preferences::open);
     connect(&m_mainWindow, &MainWindow::keyboardShortcutsAsked, this, &Preferences::openShortcuts);
     connect(&m_mainWindow, &MainWindow::editMacrosAsked, this, &Preferences::openMacros);
@@ -181,7 +196,8 @@ Preferences::Preferences(MainWindow &mainWindow, Appearance &appearance, QSettin
         action(*made);
     };
     m_importAndExport = std::make_unique<ImportAndExport>(m_settings, m_mainWindow.keyboardCommands(), *m_mainWindow.textStyler(),
-                                                         ImportAndExport::Windows{settingsWindow, shortcuts, [this] { return settleAll(); }});
+                                                         ImportAndExport::Windows{settingsWindow, shortcuts, [this] { return settleAll(); },
+                                                                                  [this](const ImportedColors &colors) { showImported(colors); }});
     connect(&m_mainWindow, &MainWindow::importAsked, this, [this] { m_importAndExport->importFiles(&m_mainWindow); });
     connect(&m_mainWindow, &MainWindow::exportAsked, this, [this] { m_importAndExport->exportFiles(&m_mainWindow); });
 }
@@ -197,6 +213,7 @@ void Preferences::openThemeEditor()
         TextStyler &styler = *m_mainWindow.textStyler();
         m_themeEditor = new ThemeEditorWindow(styler, m_settings, &m_mainWindow);
         m_themeEditor->setAttribute(Qt::WA_DeleteOnClose);
+        giveUiColors(*m_themeEditor);
         m_themeEditor->showLanguage(styler.currentLanguage());
         // The keys to the search field and the sections, as in the Preferences window.
         KeyboardCommands &commands = m_mainWindow.keyboardCommands();
@@ -276,8 +293,86 @@ std::vector<const CSettingsPart *> Preferences::addParts(CSettingsWindow &window
         .shown = [bar = m_mainWindow.incrementalSearch()->bar()] { return bar->options(); },
     }));
     window.setMayImport([this] { return closeThemeEditor(); });
-    window.setFileReader([&commands = m_mainWindow.keyboardCommands()](const QString &path) { return readForPreferences(path, commands); });
-    return {themes, allStyles};
+    auto *customColors = new CustomColorsPart(m_appearance);
+    window.addPart(customColors);
+    m_customColors[&window] = customColors;
+    connect(&window, &QObject::destroyed, this, [this, gone = &window] { m_customColors.remove(gone); });
+    const auto choices = std::make_shared<ColorChoices>();
+    window.setImportDialogSetup([choices](QFileDialog &dialog) {
+        addColorChoices(dialog, *choices);
+        // Themes of VS Code can have this ending too.
+        dialog.setNameFilters(dialog.nameFilters().replaceInStrings(QStringLiteral("(*.json)"), QStringLiteral("(*.json *.jsonc)")));
+    });
+    window.setFileReader([this, choices, &window, customColors](const QString &path) { return readFile(path, *choices, window, *customColors); });
+    return {themes, allStyles, customColors};
+}
+
+CImportedSettings Preferences::readFile(const QString &path, ColorChoices choices, CSettingsWindow &window, CustomColorsPart &customColors) const
+{
+    const KeyboardCommands &commands = m_mainWindow.keyboardCommands();
+    const ImportedFile found = findParts(path, commands);
+    const ImportedPart *theme = found.part(ImportedPart::Kind::Theme);
+    if (theme == nullptr || !theme->colors)
+        return readForPreferences(path, commands, m_mainWindow.textStyler()->themeNames(), &window);
+    CImportedSettings nothing;
+    nothing.isCancelled = true;
+    QString file = theme->theme;
+    if (choices.editorColors && vs_code_editor_colors::areIn(*theme->colors)) {
+        file = ExistingThemeDialog::fileFor(text_themes::shownName(file), m_mainWindow.textStyler()->themeNames(), &window);
+        if (file.isEmpty())
+            return nothing;
+    }
+    ImportedColors colors;
+    colors.add(*theme->colors, file, choices);
+    if (!colors.isEmpty())
+        return withColors(colors, window, customColors);
+    return nothing;  // both tick boxes are off
+}
+
+CImportedSettings Preferences::withColors(const ImportedColors &colors, const CSettingsWindow &window, CustomColorsPart &customColors)
+{
+    CImportedSettings settings = window.inUse();
+    colors.addTo(settings.values);
+    customColors.offer(colors.uiColors);
+    return settings;
+}
+
+void Preferences::showImported(const ImportedColors &colors)
+{
+    if (!open())
+        return;
+    const QStringList notes = m_window->use(withColors(colors, *m_window, *m_customColors.value(m_window)));
+    // Where the choice stands that the import made.
+    for (int section = 0; section < m_window->sectionCount(); ++section) {
+        if (colors.uiColors ? qobject_cast<CGeneralSection *>(m_window->section(section)) != nullptr : qobject_cast<ThemeChoicePage *>(m_window->section(section)) != nullptr)
+            m_window->setCurrentSection(section);
+    }
+    if (!notes.isEmpty()) {
+        CDialogBox message(tr("Import Settings"), notes.join(QStringLiteral("\n\n")), CDialogBox::Type::Information, CDialogBox::Ok, m_window);
+        message.setTextFormat(Qt::PlainText);
+        message.ask();
+    }
+}
+
+void Preferences::giveUiColors(ThemeEditorWindow &editor)
+{
+    editor.setImportedUiColors({
+        .mayShow = [this] { return m_window == nullptr || CWindowBlocker::close(m_window); },
+        .show = [this](const chrono::ColourTable &colors) {
+            if (!m_appearance.isCustomNew())
+                m_beforeImport = m_appearance.theme();
+            m_appearance.showCustom(colors);
+        },
+        .areNew = [this] { return m_appearance.isCustomNew(); },
+        .keep = [this] {
+            m_appearance.save();
+            return !m_appearance.isCustomNew();
+        },
+        .putBack = [this] {
+            m_appearance.putBackCustom();
+            m_appearance.setTheme(m_beforeImport);
+        },
+    });
 }
 
 void Preferences::giveKeys(CSectionsWindow &window, const std::function<void(int)> &stepScale)
@@ -382,19 +477,24 @@ std::pair<CSettingsWindow *, std::vector<const CSettingsPart *>> Preferences::ma
     return {window, themeParts};
 }
 
-void Preferences::open()
+bool Preferences::open()
 {
+    // It shows the choices that an import in the Theme Editor changes.
+    if (m_themeEditor != nullptr && m_themeEditor->hasImported() && !closeThemeEditor())
+        return false;
     InstalledFonts::instance().readAgain();
     if (m_window == nullptr) {
         std::tie(m_window, m_themeParts) = makeWindow();
         m_window->setAttribute(Qt::WA_DeleteOnClose);
     }
     bringForward(m_window);
+    return true;
 }
 
 void Preferences::openToolbarSettings()
 {
-    open();
+    if (!open())
+        return;
     m_window->searchField()->clear();
     for (int section = 0; section < m_window->sectionCount(); ++section) {
         if (qobject_cast<ToolbarAndMenusPage *>(m_window->section(section)) != nullptr)
@@ -404,7 +504,8 @@ void Preferences::openToolbarSettings()
 
 void Preferences::openSearchEngine()
 {
-    open();
+    if (!open())
+        return;
     m_window->searchField()->clear();  // a search there can have hidden the page
     for (int section = 0; section < m_window->sectionCount(); ++section) {
         if (auto *page = qobject_cast<SearchPage *>(m_window->section(section))) {
@@ -455,6 +556,12 @@ CGeneralProgram::Theme Preferences::themeOf(chrono_text::Theme theme)
         return Theme::Light;
     case chrono_text::Theme::Dark:
         return Theme::Dark;
+    case chrono_text::Theme::HighContrastLight:
+        return Theme::HighContrastLight;
+    case chrono_text::Theme::HighContrastDark:
+        return Theme::HighContrastDark;
+    case chrono_text::Theme::Custom:
+        return Theme::Custom;
     case chrono_text::Theme::System:
         break;
     }
@@ -473,7 +580,31 @@ void Preferences::setTheme(Theme theme)
     case Theme::System:
         m_appearance.setTheme(chrono_text::Theme::System);
         break;
+    case Theme::HighContrastLight:
+        m_appearance.setTheme(chrono_text::Theme::HighContrastLight);
+        break;
+    case Theme::HighContrastDark:
+        m_appearance.setTheme(chrono_text::Theme::HighContrastDark);
+        break;
+    case Theme::Custom:
+        m_appearance.setTheme(chrono_text::Theme::Custom);
+        break;
     }
+}
+
+CGeneralProgram::CustomTheme Preferences::customTheme() const
+{
+    return m_appearance.hasCustom() ? CustomTheme::There : CustomTheme::Empty;
+}
+
+bool Preferences::isCustomThemeNew() const
+{
+    return m_appearance.isCustomNew();
+}
+
+void Preferences::putBackCustomTheme()
+{
+    m_appearance.putBackCustom();
 }
 
 int Preferences::scale() const
@@ -503,7 +634,9 @@ CGeneralProgram::Values Preferences::read(const QSettings &settings) const
     const Appearance::Values kept = Appearance::kept(settings);
     const CUpdater *update = updater();
     const CUpdateCheck::HowOften now = update != nullptr ? update->howOften() : CUpdateCheck::HowOften::Daily;
-    return {kept.language, themeOf(kept.theme), kept.scale,
+    // The settings of a computer with an imported theme, on one without.
+    const Theme theme = kept.theme == chrono_text::Theme::Custom && !m_appearance.hasCustom() ? Theme::System : themeOf(kept.theme);
+    return {kept.language, theme, kept.scale,
             CUpdateCheck::howOftenFromName(settings.value(QStringLiteral("update/how_often_to_check")).toString(), now)};
 }
 

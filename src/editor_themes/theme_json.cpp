@@ -12,9 +12,10 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// theme_json.cpp 1.2.160
+// theme_json.cpp 1.3.186
 
 // --- Version history ----------------------------------------------------
+// v1.3.186: Every part of the text area can differ per language; borders
 // v1.2.160: Files with clear names and places
 // v1.2.154: Initial release
 
@@ -27,6 +28,7 @@ using Lines = std::vector<std::pair<QString, QByteArray>>;  // names with their 
 constexpr int format = 1;
 const QString normalText = QStringLiteral("Default Style");  // its name in the program
 const QString writtenNormalText = QStringLiteral("Normal text");
+const QString selectionText = QStringLiteral("selected-text-color");  // true: selected text has that of the theme
 
 const std::vector<std::pair<int, QString>> &styleWords()
 {
@@ -94,6 +96,7 @@ Lines linesOf(const PartValues &part)
     const auto itself = [](const auto &one) { return QJsonValue(one); };
     add(QStringLiteral("text"), part.text, PartValues::Text, color);
     add(QStringLiteral("background"), part.background, PartValues::Background, color);
+    add(QStringLiteral("border"), part.border, PartValues::Border, color);
     add(QStringLiteral("font"), part.font, PartValues::Font, itself);
     add(QStringLiteral("size"), part.size, PartValues::Size, itself);
     add(QStringLiteral("style"), part.style, PartValues::Style, [](int bits) { return QJsonValue(styleText(bits)); });
@@ -118,6 +121,7 @@ PartValues partIn(const QJsonObject &object)
     };
     take(QStringLiteral("text"), part.text, PartValues::Text, color);
     take(QStringLiteral("background"), part.background, PartValues::Background, color);
+    take(QStringLiteral("border"), part.border, PartValues::Border, color);
     take(QStringLiteral("font"), part.font, PartValues::Font, [](const QJsonValue &value) { return value.toString().isEmpty() ? std::nullopt : std::optional(value.toString()); });
     take(QStringLiteral("size"), part.size, PartValues::Size, [](const QJsonValue &value) { return value.toInt() > 0 ? std::optional(value.toInt()) : std::nullopt; });
     take(QStringLiteral("style"), part.style, PartValues::Style, [](const QJsonValue &value) { return styleBits(value.toString()); });
@@ -128,20 +132,30 @@ PartValues partIn(const QJsonObject &object)
     return part;
 }
 
-Lines generalLines(const LayeredTheme &theme)
+Lines generalLines(const std::map<QString, PartValues> &general)
 {
     Lines lines;
     const auto add = [&](const QString &name) {
-        const auto found = theme.general.find(name);
+        const auto found = general.find(name);
         const QString shown = name == normalText ? writtenNormalText : name;
-        if (found != theme.general.end() && std::none_of(lines.begin(), lines.end(), [&shown](const auto &line) { return line.first == shown; }))
+        if (found != general.end() && std::none_of(lines.begin(), lines.end(), [&shown](const auto &line) { return line.first == shown; }))
             lines.emplace_back(shown, onOneLine(linesOf(found->second)));
     };
     for (const theme_parts::General &part : theme_parts::general())
         add(part.name);
-    for (const auto &[name, values] : theme.general)
+    for (const auto &[name, values] : general)
         add(name);
     return lines;
+}
+
+std::map<QString, PartValues> generalIn(const QJsonObject &object)
+{
+    std::map<QString, PartValues> general;
+    for (auto each = object.begin(); each != object.end(); ++each) {
+        if (const PartValues values = partIn(each.value().toObject()); !values.isEmpty())
+            general[each.key() == writtenNormalText ? normalText : each.key()] = values;
+    }
+    return general;
 }
 
 Lines languageLines(const QString &name, const LanguageValues &language)
@@ -156,6 +170,8 @@ Lines languageLines(const QString &name, const LanguageValues &language)
             words.emplace_back(list, written(text));
         lines.emplace_back(QStringLiteral("words"), onLines(words, 4));
     }
+    if (!language.general.empty())
+        lines.emplace_back(QStringLiteral("general"), onLines(generalLines(language.general), 4));
     if (!language.parts.empty()) {
         Lines parts;
         for (const auto &[number, values] : language.parts) {
@@ -178,6 +194,7 @@ LanguageValues languageIn(const QJsonObject &object)
     const QJsonObject words = object.value(QLatin1String("words")).toObject();
     for (auto each = words.begin(); each != words.end(); ++each)
         language.words[each.key()] = each.value().toString().simplified();
+    language.general = generalIn(object.value(QLatin1String("general")).toObject());
     const QJsonObject parts = object.value(QLatin1String("parts")).toObject();
     for (auto each = parts.begin(); each != parts.end(); ++each) {
         bool isNumber = false;
@@ -202,11 +219,9 @@ std::optional<LayeredTheme> read(const QByteArray &text)
     LayeredTheme theme;
     theme.isDark = kind == QLatin1String("dark");
     theme.changedTheme = written.value(QLatin1String("changes")).toString();
-    const QJsonObject general = written.value(QLatin1String("general")).toObject();
-    for (auto each = general.begin(); each != general.end(); ++each) {
-        if (const PartValues values = partIn(each.value().toObject()); !values.isEmpty())
-            theme.general[each.key() == writtenNormalText ? normalText : each.key()] = values;
-    }
+    if (const QJsonValue selection = written.value(selectionText); selection.isBool())
+        theme.hasSelectionText = selection.toBool();
+    theme.general = generalIn(written.value(QLatin1String("general")).toObject());
     const QJsonObject standard = written.value(QLatin1String("standard")).toObject();
     for (const StandardColor color : standard_colors::all()) {
         if (const PartValues values = partIn(standard.value(standard_colors::nameOf(color)).toObject()); !values.isEmpty())
@@ -238,7 +253,9 @@ QByteArray write(const LayeredTheme &theme)
                 {QStringLiteral("format"), written(format)}};
     if (!theme.changedTheme.isEmpty())
         lines.emplace_back(QStringLiteral("changes"), written(theme.changedTheme));
-    lines.emplace_back(QStringLiteral("general"), onLines(generalLines(theme), 2));
+    if (theme.hasSelectionText)
+        lines.emplace_back(selectionText, written(*theme.hasSelectionText));
+    lines.emplace_back(QStringLiteral("general"), onLines(generalLines(theme.general), 2));
     lines.emplace_back(QStringLiteral("standard"), onLines(standard, 2));
     lines.emplace_back(QStringLiteral("languages"), onLines(languages, 2));
     return onLines({{QStringLiteral("editor-theme"), onLines(lines, 1)}}, 0) + '\n';

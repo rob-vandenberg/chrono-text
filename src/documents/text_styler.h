@@ -27,15 +27,17 @@
 
 #include <QObject>
 
+#include <array>
 #include <map>
 #include <optional>
 
 class ScintillaEditBase;
 
 // --- Version ------------------------------------------------------------
-// text_styler.h 1.2.162
+// text_styler.h 1.3.186
 
 // --- Version history ----------------------------------------------------
+// v1.3.186: Every part of the text area can differ per language
 // v1.2.162: Comment: the window is called Preferences
 // v1.2.160: Files with clear names and places
 // v1.2.155: The themes for the dark or for the light mode
@@ -74,13 +76,22 @@ void applyThemeStyles(ScintillaEditBase *area, const TextTheme &theme, const QSt
 QString availableFont(const QString &name, const QString &instead = QStringLiteral("Cascadia Mono"));
 // The font a theme names as this computer has it, a Cascadia with more signs as the plain one; empty when it has none.
 QString installedFont(const QString &name);
-// The style as it is used: that of MS-DOS Style has a font of its own when the theme gives it none.
-ThemeStyle withFont(const QString &language, ThemeStyle style);
 
-// The themes of the text area in light and in dark mode, by the name of their files.
+// What the interface is like now; each has a theme of the text area of its own.
+enum class TextMode { Light, Dark, HighContrastLight, HighContrastDark };
+TextMode textModeOf(const QWidget *window);
+// The theme that the program ships for the mode.
+const QString &defaultThemeOf(TextMode mode);
+
+// The themes of the text area in light mode, in dark mode and in high contrast, light and dark, by the name of their files.
 struct ModeThemes {
     QString light = text_themes::lightDefault;
     QString dark = text_themes::darkDefault;
+    QString highContrastLight = text_themes::highContrastLightDefault;
+    QString highContrastDark = text_themes::highContrastDarkDefault;
+
+    const QString &of(TextMode mode) const;
+    std::array<QString *, 4> all() { return {&light, &dark, &highContrastLight, &highContrastDark}; }
     bool operator==(const ModeThemes &) const = default;
 };
 
@@ -91,10 +102,12 @@ class TextStyler : public QObject
     Q_OBJECT
 
 public:
-    TextStyler(DocumentTabs *tabs, bool dark, ModeThemes themes = {}, TextLook look = {}, AllStyles allStyles = {}, TextFont textFont = {});
+    TextStyler(DocumentTabs *tabs, TextMode mode, ModeThemes themes = {}, TextLook look = {}, AllStyles allStyles = {}, TextFont textFont = {});
 
     // The theme as it is shown, with the values for all styles.
     const TextTheme &theme() const;
+    // As a text in that language shows it: a language can have parts of the whole text area for itself.
+    const TextTheme &theme(const QString &language) const;
     // The theme in use with the values for all styles, before Preferences › Text area › Theme gives it its font, size and line spacing.
     TextTheme ownTheme() const;
     const QString &themeInUse() const;
@@ -103,8 +116,8 @@ public:
     void forgetChanges(const QString &themeName);
     // Every theme by the name of its file, as text_themes::names(), also one that is used in place of a file that isn't there yet.
     QStringList themeNames() const;
-    // Those for the dark or for the light mode, with the one in use there, whatever it is.
-    QStringList themeNames(bool isDark) const;
+    // Those to choose from for a mode, its default theme first, with the one in use there, whatever it is. High contrast has the light or the dark ones too.
+    QStringList themeNames(TextMode mode) const;
     // While a theme is edited every tab shows it, whichever theme is in use; nothing: the theme in use again.
     void showEdited(const std::optional<QString> &themeName);
     bool isEditing() const { return m_edited.has_value(); }
@@ -118,10 +131,11 @@ public:
     void setAllStyles(const AllStyles &styles);
     const TextFont &textFont() const;
     void setTextFont(const TextFont &font);
-    // Uses the dark-mode or the light-mode theme, and colours every tab with it at once.
-    void showDark(bool dark);
+    // Uses the theme of that mode, and colours every tab with it at once.
+    void showMode(TextMode mode);
+    void showDark(bool dark) { showMode(dark ? TextMode::Dark : TextMode::Light); }
     const ModeThemes &modeThemes() const;
-    // The themes for light and dark mode; colours every tab at once when the one in use is another.
+    // The themes for each mode; colours every tab at once when the one in use is another.
     void setModeThemes(const ModeThemes &themes);
     const TextLook &look() const;
     // Gives every tab the look at once, and each tab added later.
@@ -136,13 +150,13 @@ public:
     TextScaling &scaling() const { return *m_scaling; }
 
 signals:
-    // Every tab has the colours of another theme.
+    // Every tab has the colours of another theme, or a tab got another language that has parts of the text area for itself.
     void themeChanged();
     // Another theme is in use, whether it looks different or not.
     void themeInUseChanged();
     // isEditing() changed.
     void editingChanged();
-    // There are other themes than before, or other ones are chosen for light or dark mode.
+    // There are other themes than before, or other ones are chosen for a mode.
     void themesChanged();
     // Comes before themesChanged().
     void themeRenamed(const QString &from, const QString &to);
@@ -157,10 +171,11 @@ private:
     void useOwnExtensions() const;
     // Other fonts are on this computer than before.
     void showFontsAgain();
+    void showThemeAgain(const Document *document) const;
     void styleBackslash(const Document *document) const;
 
     DocumentTabs *m_tabs;
-    bool m_dark;
+    TextMode m_mode;
     bool m_sqlBackslashEscapes = true;
     ModeThemes m_themes;
     std::optional<QString> m_edited;
@@ -169,6 +184,7 @@ private:
     TextFont m_textFont;
     TextTheme m_written;  // the theme without the values for all styles
     TextTheme m_theme;
+    std::map<QString, TextTheme> m_ofLanguages;  // for those that have something for themselves
     TextLook m_look;
     std::map<Document *, QString> m_applied;
     TextScaling *m_scaling;

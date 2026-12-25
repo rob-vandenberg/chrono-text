@@ -33,9 +33,10 @@
 #include <QVBoxLayout>
 
 // --- Version ------------------------------------------------------------
-// theme_name_dialog.cpp 1.2.174
+// theme_name_dialog.cpp 1.3.186
 
 // --- Version history ----------------------------------------------------
+// v1.3.186: High-contrast light and dark, borders in themes
 // v1.2.174: A name that no file can have, in one place
 // v1.2.162: Its buttons have the icons of the library; the message stands in the room above the buttons
 // v1.2.160: Files with clear names and places
@@ -147,23 +148,25 @@ void ThemeNameDialog::accept()
 
 void ThemeNameDialog::showProblem()
 {
-    switch (theme_folder::problemOf(name(), m_renamed)) {
+    m_problem->setText(sentenceFor(name(), m_renamed));
+}
+
+QString ThemeNameDialog::sentenceFor(const QString &typed, const QString &renamed)
+{
+    const QString name = typed.trimmed();
+    switch (theme_folder::problemOf(name, renamed)) {
     case theme_folder::NameProblem::None:
-        m_problem->clear();
         break;
     case theme_folder::NameProblem::Empty:
-        m_problem->setText(tr("Type a name."));
-        break;
+        return tr("Type a name.");
     case theme_folder::NameProblem::NoFileName:
-        m_problem->setText(name().startsWith(QLatin1Char('.')) || chrono::canBeFileName(name()) ? tr("A name can't start with a dot or have a / in it.") : tr("A file can't have this name."));
-        break;
+        return name.startsWith(QLatin1Char('.')) || chrono::canBeFileName(name) ? tr("A name can't start with a dot or have a / in it.") : tr("A file can't have this name.");
     case theme_folder::NameProblem::TooLong:
-        m_problem->setText(tr("This name is too long."));
-        break;
+        return tr("This name is too long.");
     case theme_folder::NameProblem::Taken:
-        m_problem->setText(tr("There is already a theme with this name."));
-        break;
+        return tr("There is already a theme with this name.");
     }
+    return {};
 }
 
 } // namespace chrono_text

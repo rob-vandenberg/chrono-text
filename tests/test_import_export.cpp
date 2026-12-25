@@ -48,6 +48,8 @@
 #include "chrono/sections_window/pages/c_keyboard_shortcuts_section.h"
 #include "chrono/sections_window/pages/c_shortcuts_window.h"
 
+#include "theme_editor/existing_theme_dialog.h"
+
 #include <QAbstractButton>
 #include <QAction>
 #include <QApplication>
@@ -78,9 +80,10 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// test_import_export.cpp 1.3.177
+// test_import_export.cpp 1.3.186
 
 // --- Version history ----------------------------------------------------
+// v1.3.186: High-contrast light and dark, borders in themes
 // v1.3.177: The two default themes name Cascadia Mono
 // v1.2.174: Paths are shown as Windows writes them
 // v1.2.172: Also runs on Windows
@@ -259,6 +262,11 @@ void TestImportExport::during(const std::vector<Step> &steps, const std::functio
 TestImportExport::Step TestImportExport::press(const QString &button)
 {
     return [this, button](QWidget *window) {
+        if (const auto *existing = qobject_cast<ExistingThemeDialog *>(window)) {
+            (button == "Overwrite" ? existing->overwriteButton() : existing->cancelButton())->click();
+            QVERIFY(button == "Overwrite" || button == "Cancel");
+            return;
+        }
         auto *box = qobject_cast<CDialogBox *>(window);
         QVERIFY(box != nullptr);
         m_messages << box->text();
@@ -410,7 +418,7 @@ void TestImportExport::exportDeleteImport()
     m_window->textStyler()->readThemesAgain();
     // Every setting of 0.2.96 that differs from the default, with its own shortcuts and custom text.
     write("old.json", read(QStringLiteral(TEST_FOLDER "/data/export_of_0.2.96.json")));
-    importAll({"old.json"}, {press("OK")}, {.overwrites = true, .clears = true});
+    importAll({"old.json"}, {press("Overwrite"), press("OK")}, {.overwrites = true, .clears = true});
     setKeys("Text area/LINEDELETE", {key("Ctrl+Alt+F5")});
     m_window->customTexts()->set({"mine", "Two\nlines"});
     setKeys("Custom text/mine", {key("Ctrl+Alt+K"), key("Ctrl+Alt+F6")});
@@ -429,7 +437,7 @@ void TestImportExport::exportDeleteImport()
     QStringList paths;
     for (const QString &file : files)
         paths << "out/" + file;
-    importAll(paths, {press("OK")}, {.overwrites = true, .clears = true});
+    importAll(paths, {press("Overwrite"), press("OK")}, {.overwrites = true, .clears = true});
     start();  // all of it was kept
     QVERIFY(QDir(at("out")).removeRecursively() && QDir().mkpath(at("out")));
     exportAll();
@@ -473,7 +481,7 @@ void TestImportExport::aFileOfTheVersionBefore()
                QVERIFY(importing->problems() == nullptr);
                importing->importButton()->click();
            },
-            press("OK")},
+            press("Overwrite"), press("OK")},
            [this] { m_window->actionFor(Command::Import)->trigger(); });
     start();
     CPassingSettings now;
@@ -517,7 +525,7 @@ void TestImportExport::aFileOfTheVersionBeforeInTheWindows()
     const CSettingsFileDialogs dialogs{[file](QWidget *, const QString &) { return file; }, {}};
     m_preferences->open();
     m_preferences->window()->setFileDialogs(dialogs);
-    m_preferences->window()->importButton()->click();  // without a word about the shortcuts in it
+    during({press("Overwrite")}, [this] { m_preferences->window()->importButton()->click(); });  // of Classic Light, without a word about the shortcuts in it
     QCOMPARE(m_appearance->scale(), 120);
     QCOMPARE(shown("File/New"), QString("Ctrl+N"));
     m_preferences->window()->okButton()->click();
@@ -708,7 +716,7 @@ void TestImportExport::whatCantBeImported()
                auto *importing = qobject_cast<ImportWindow *>(window);
                QCOMPARE(importing->ticks().size(), 1U);
                QCOMPARE(importing->ticks()[0]->box()->text(), QString("Theme \"odd\""));
-               QCOMPARE(importing->ticks()[0]->note()->text(), QString("odd.txt\nReplaces your own theme with this name."));
+               QCOMPARE(importing->ticks()[0]->note()->text(), QString("odd.txt"));
                QCOMPARE(importing->problems()->text(),
                         QString("Can't be imported:\ntext.json: has nothing that Chrono Text can import, or is damaged\nmail.json: has the settings of Chrono Mail\n"
                                 ".json: is a theme, but its name can't be the name of a theme\ngone.json: can't be read"));
@@ -718,7 +726,7 @@ void TestImportExport::whatCantBeImported()
            }},
            [this] { m_window->actionFor(Command::Import)->trigger(); });
     QCOMPARE(read(configuration + "themes/odd.json"), theme("111111"));
-    importAll({"odd.txt"});
+    importAll({"odd.txt"}, {press("Overwrite")});
     const std::optional<LayeredTheme> converted = theme_json::read(read(configuration + "themes/odd.json"));
     QVERIFY(converted.has_value());
     QCOMPARE(converted->general.at("Default Style").text, std::optional(QColor(0x12, 0x34, 0x56)));

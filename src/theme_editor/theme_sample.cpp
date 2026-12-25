@@ -23,6 +23,7 @@
 #include "documents/languages.h"
 #include "editor_themes/standard_colors.h"
 #include "settings/application_color.h"
+#include "documents/text_area.h"
 #include "documents/text_look.h"
 #include "documents/text_styler.h"
 #include "view/fold_margin.h"
@@ -50,9 +51,10 @@
 #include <limits>
 
 // --- Version ------------------------------------------------------------
-// theme_sample.cpp 1.2.165
+// theme_sample.cpp 1.3.186
 
 // --- Version history ----------------------------------------------------
+// v1.3.186: Every part of the text area can differ per language; borders
 // v1.2.165: The sample of all languages keeps its height with one value for all styles too
 // v1.2.164: The sample of all languages is as high as the page has room for
 // v1.2.161: No color of the interface in the code: from src/ui-themes and the base colours
@@ -110,6 +112,12 @@ bool isOfOther(const ThemePart &part, const QString &language)
 bool isSpace(int character)
 {
     return character == ' ' || character == '\t' || character == '\n' || character == 0;
+}
+
+// A global style of one language has the places of that of all languages.
+ThemePart inSample(const ThemePart &part)
+{
+    return part.isGlobal() ? part.in({}) : part;
 }
 
 } // namespace
@@ -173,7 +181,7 @@ bool ThemeSample::exists(const QString &language)
 ThemeSample::ThemeSample(const QString &language, QWidget *parent)
     : QWidget(parent)
     , m_language(language)
-    , m_area(new ScintillaEditBase(this))
+    , m_area(new TextArea(this))
     , m_frames(new Frames(this))
     , m_marks(m_area)
     , m_chosen(normalText())
@@ -247,7 +255,7 @@ void ThemeSample::load()
 
 void ThemeSample::show(const TextStyler &styler, const std::vector<int> &styles)
 {
-    const TextTheme &theme = styler.theme();
+    const TextTheme &theme = styler.theme(m_language);
     m_styles = styles;
     m_others.clear();
     for (const QString &other : styledWith(m_language)) {
@@ -266,6 +274,7 @@ void ThemeSample::show(const TextStyler &styler, const std::vector<int> &styles)
     look.hasOwnSelectionColor = styler.look().hasOwnSelectionColor;
     look.caret.blinks = false;
     look.caret.shape = CaretLook::Medium;
+    look.caret.frameWidth = styler.look().caret.frameWidth;
     look.margins.showsLineNumbers = !isOfResults();  // those stand in its text
     // The list of search results has no such margins.
     look.margins.showsBookmarks = !isOfResults();
@@ -290,6 +299,7 @@ void ThemeSample::show(const TextStyler &styler, const std::vector<int> &styles)
     applyTextLook(m_area, theme, look);
     showEscapeSequences(m_area, true);
     if (isOfResults()) {
+        m_area->setLineFrame(std::nullopt, 1);  // the list has none
         result_look::showCurrentLine(m_area, theme);
         m_area->send(SCI_STARTSTYLING, 0);
         m_area->send(SCI_SETSTYLINGEX, static_cast<Scintilla::uptr_t>(m_resultStyles.size()), reinterpret_cast<Scintilla::sptr_t>(m_resultStyles.constData()));
@@ -318,6 +328,11 @@ void ThemeSample::showCaret(int position)
     m_area->send(SCI_SETSELECTION, static_cast<Scintilla::uptr_t>(m_selectionEnd), m_selectionStart);
     m_area->send(SCI_ADDSELECTION, static_cast<Scintilla::uptr_t>(m_caret), m_caret);
     m_frames->showAgain();
+}
+
+ScintillaEditBase *ThemeSample::textArea() const
+{
+    return m_area;
 }
 
 QScrollArea *ThemeSample::page() const
@@ -408,8 +423,9 @@ void ThemeSample::resizeEvent(QResizeEvent *event)
     fitHeight();
 }
 
-void ThemeSample::choose(const ThemePart &part)
+void ThemeSample::choose(const ThemePart &chosenPart)
 {
+    const ThemePart part = inSample(chosenPart);
     m_chosen = part;
     m_frames->showAgain();
 }
@@ -510,8 +526,9 @@ ThemePart ThemeSample::partAt(const QPoint &place) const
     return isInCaretLine && text == normalText() ? linePart() : text;
 }
 
-std::vector<QRect> ThemeSample::placesOf(const ThemePart &part) const
+std::vector<QRect> ThemeSample::placesOf(const ThemePart &chosenPart) const
 {
+    const ThemePart part = inSample(chosenPart);
     const auto height = static_cast<int>(m_area->send(SCI_TEXTHEIGHT, 0));
     const QRect all = m_area->viewport()->rect();
     const int left = sample_place::leftOfText(m_area);
@@ -597,8 +614,9 @@ std::vector<ThemePart> ThemeSample::parts() const
     return parts;
 }
 
-void ThemeSample::bringIntoView(const ThemePart &part)
+void ThemeSample::bringIntoView(const ThemePart &chosenPart)
 {
+    const ThemePart part = inSample(chosenPart);
     const std::vector<QRect> places = placesOf(part);
     // Those as high as the sample are everywhere.
     if (places.empty() || places.front().height() >= m_area->viewport()->height())

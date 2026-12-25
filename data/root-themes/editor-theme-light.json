@@ -279,6 +279,11 @@
           "172": {"name": "Sequence Unknown", "text": "#FFFF78"}
         }
       },
+      "nfo": {
+        "parts": {
+          "32": {"name": "DEFAULT", "font": "Lucida Console", "size": 10}
+        }
+      },
       "searchResult": {
         "parts": {
           "1": {"name": "Search Header", "text": "#000080", "background": "#BBBBFF"},

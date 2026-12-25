@@ -21,11 +21,13 @@
 #include "editor_themes/theme_folder.h"
 #include "editor_themes/theme_json.h"
 #include "import_export/added_shortcuts.h"
+#include "import_export/color_choices.h"
 #include "import_export/keybindings_file.h"
 #include "import_export/shortcuts_file.h"
 #include "keyboard_commands.h"
 #include "settings_pages/theme_choice_page.h"
 #include "settings_pages/themes_part.h"
+#include "theme_editor/existing_theme_dialog.h"
 
 #include <QCoreApplication>
 #include <QFile>
@@ -35,9 +37,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// imported_file.cpp 1.2.160
+// imported_file.cpp 1.3.186
 
 // --- Version history ----------------------------------------------------
+// v1.3.186: VS Code themes can be imported and exported; a theme whose name exists is overwritten or renamed
 // v1.2.160: Files with clear names and places
 // v1.2.155: Themes in JSON files
 // v0.2.106: The part "Macros"
@@ -68,6 +71,13 @@ void addTheme(ImportedFile &found, const QByteArray &bytes)
         found.problem = ImportedFile::Problem::ThemeName;
     else
         found.parts.push_back({ImportedPart::Kind::Theme, found.path, {}, {}, {}, taken.isEmpty() ? theme_folder::fileOf(name) : taken, bytes});
+}
+
+void addColors(ImportedFile &found, const VsCodeTheme &theme)
+{
+    addTheme(found, {});
+    if (!found.parts.empty())
+        found.parts.back().colors = theme;
 }
 
 void findJson(ImportedFile &found, const QByteArray &bytes, const KeyboardCommands &commands)
@@ -190,6 +200,8 @@ ImportedFile findParts(const QString &path, const KeyboardCommands &commands)
         found.problem = ImportedFile::Problem::Unreadable;
     else if (const std::optional<keybindings_file::Content> keybindings = keybindings_file::read(bytes))
         addKeybindings(found, *keybindings, commands);
+    else if (const std::optional<VsCodeTheme> theme = vsCodeThemeIn(path))
+        addColors(found, *theme);
     else if (bytes.left(largestStart).contains('<') && !bytes.left(bytes.indexOf('<')).contains('{'))
         findXml(found, bytes, commands);
     else
@@ -197,7 +209,15 @@ ImportedFile findParts(const QString &path, const KeyboardCommands &commands)
     return found;
 }
 
-CImportedSettings readForPreferences(const QString &path, const KeyboardCommands &commands)
+void useNewNames(CImportedSettings &settings, const QMap<QString, QString> &newNames)
+{
+    for (const TextMode mode : {TextMode::Light, TextMode::Dark, TextMode::HighContrastLight, TextMode::HighContrastDark}) {
+        if (const auto chosen = settings.values.find(themeKeyOf(mode)); chosen != settings.values.end())
+            *chosen = newNames.value(chosen->toString(), chosen->toString());
+    }
+}
+
+CImportedSettings readForPreferences(const QString &path, const KeyboardCommands &commands, const QStringList &names, QWidget *parent)
 {
     const ImportedFile found = findParts(path, commands);
     const ImportedPart *settings = found.part(ImportedPart::Kind::Settings);
@@ -207,13 +227,21 @@ CImportedSettings readForPreferences(const QString &path, const KeyboardCommands
         return refused;
     }
     CImportedSettings imported = settings->content({});
+    QStringList all = names;
+    QMap<QString, QString> newNames;
     for (const ImportedPart &each : found.parts) {
         if (each.kind != ImportedPart::Kind::Theme)
             continue;
+        const QString file = ExistingThemeDialog::fileFor(text_themes::shownName(each.theme), all, parent);
+        if (file.isEmpty())
+            continue;
+        all += file;
+        newNames.insert(each.theme, file);
         // As the program writes it, also one of before 1.2.155.
-        const std::optional<LayeredTheme> theme = theme_files::from(each.text, each.theme);
-        imported.values.insert(ThemesPart::settingsKey(each.theme), ThemesPart::settingsText(theme ? theme_json::write(*theme) : each.text));
+        const std::optional<LayeredTheme> theme = theme_files::from(each.text, file);
+        imported.values.insert(ThemesPart::settingsKey(file), ThemesPart::settingsText(theme ? theme_json::write(*theme) : each.text));
     }
+    useNewNames(imported, newNames);
     return imported;
 }
 

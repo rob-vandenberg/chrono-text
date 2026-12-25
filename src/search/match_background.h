@@ -27,9 +27,10 @@
 #include <QTimer>
 
 // --- Version ------------------------------------------------------------
-// match_background.h 0.2.101
+// match_background.h 1.3.186
 
 // --- Version history ----------------------------------------------------
+// v1.3.186: Every part of the text area can differ per language; borders
 // v0.2.101: No color when the theme has it switched off
 // v0.2.83: The area of tabs that is not in use
 // v0.2.71: The same word elsewhere, matching tags and links
@@ -40,6 +41,7 @@
 namespace chrono_text {
 
 class TextStyler;
+struct TextTheme;
 
 // Gives every match in view a background in the current tab, shortly after the text, the place in it or the search
 // changed. The match that is selected keeps the colour of a selection.
@@ -56,11 +58,11 @@ public:
     // What to show; an empty query shows nothing.
     void show(const text_search::Query &query);
 
-    // The theme's own colour for matches; when that is the colour of the background, that of the text. No valid one when it is switched off:
+    // The theme's own colour for matches; when that is the colour of the background, that of the text, or none beside a frame. No valid one when it is switched off:
     // then nothing shows.
-    static QColor colourIn(const TextStyler &styler, const QString &themePart = QStringLiteral("Find matches highlight all"));
+    static QColor colourIn(const TextTheme &theme, const QString &themePart = QStringLiteral("Find matches highlight all"));
     // The same for a part of the theme that colours the letters.
-    static QColor textColourIn(const TextStyler &styler, const QString &themePart);
+    static QColor textColourIn(const TextTheme &theme, const QString &themePart);
 
     static constexpr int indicator = 28;  // the number the themes give this colour
     static constexpr int incrementalIndicator = 20;  // one that no theme names

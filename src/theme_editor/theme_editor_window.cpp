@@ -23,6 +23,8 @@
 #include "chrono/dialog/c_dialog_box.h"
 #include "documents/text_styler.h"
 #include "editor_themes/theme_export.h"
+#include "editor_themes/vs_code_editor_colors.h"
+#include "editor_themes/vs_code_export.h"
 #include "editor_themes/theme_files.h"
 #include "editor_themes/theme_folder.h"
 #include "editor_themes/theme_json.h"
@@ -33,6 +35,7 @@
 #include "chrono/sections_window/c_settings_buttons.h"
 #include "chrono/sections_window/c_window_look.h"
 #include "files_on_disk/shown_path.h"
+#include "theme_editor/existing_theme_dialog.h"
 #include "theme_editor/theme_name_dialog.h"
 #include "theme_editor/theme_page.h"
 #include "view/kept_window_places.h"
@@ -54,9 +57,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// theme_editor_window.cpp 1.3.180
+// theme_editor_window.cpp 1.3.186
 
 // --- Version history ----------------------------------------------------
+// v1.3.186: VS Code themes can be imported and exported; a theme whose name exists is overwritten or renamed
 // v1.3.180: This kind of window opens at the size and place where it was left
 // v1.2.174: On Windows it opens at 854 x 800
 // v1.2.173: It opens at 854 x 790
@@ -80,9 +84,9 @@ namespace chrono_text {
 namespace {
 
 #ifdef Q_OS_WIN
-constexpr QSize firstSize(854, 800);  // its fonts are higher
+constexpr QSize firstSize(854, 808);  // its fonts are higher
 #else
-constexpr QSize firstSize(854, 790);
+constexpr QSize firstSize(854, 794);
 #endif
 constexpr QSize smallestSize(760, 600);
 constexpr int shownItems = 20;  // before the list needs a scroll bar
@@ -94,16 +98,17 @@ const QString folderKey = QStringLiteral("theme-editor/last-used-folder");
 
 QString themeFiles()
 {
-    return ThemeEditorWindow::tr("Themes (*.json *.xml)") + QStringLiteral(";;") + ThemeEditorWindow::tr("All files (*)");
+    return ThemeEditorWindow::tr("Themes (*.json *.jsonc *.xml)") + QStringLiteral(";;") + ThemeEditorWindow::tr("All files (*)");
 }
 
 ThemeFileDialogs standardDialogs()
 {
     ThemeFileDialogs dialogs;
-    dialogs.chooseImports = [](QWidget *parent, const QString &folder) {
+    dialogs.chooseImports = [](QWidget *parent, const QString &folder, ColorChoices &choices) {
         QFileDialog dialog(parent, ThemeEditorWindow::tr("Import Themes"), folder, themeFiles());
         dialog.setOption(QFileDialog::DontUseNativeDialog);
         dialog.setFileMode(QFileDialog::ExistingFiles);
+        addColorChoices(dialog, choices);
         kept_window_places::keep(&dialog, QStringLiteral("import-themes"));
         return CWindowBlocker::ask(&dialog) == QDialog::Accepted ? dialog.selectedFiles() : QStringList();
     };
@@ -111,14 +116,15 @@ ThemeFileDialogs standardDialogs()
         const QString ours = ThemeEditorWindow::tr("Chrono Text theme (*.json)");
         const QString forOthers = ThemeEditorWindow::tr("Theme for other programs (*.xml)");
         CSaveFileDialog dialog(parent, ThemeEditorWindow::tr("Export Theme"));
-        dialog.setNameFilters({ours, forOthers});
+        const QString forVsCode = ThemeEditorWindow::tr("VS Code theme (*.json)");
+        dialog.setNameFilters({ours, forOthers, forVsCode});
         const auto suffixOf = [forOthers](const QString &filter) { return filter == forOthers ? QStringLiteral("xml") : QStringLiteral("json"); };
         dialog.setDefaultSuffix(suffixOf(ours));
         // The name in the field goes along with the kind.
         QObject::connect(&dialog, &QFileDialog::filterSelected, &dialog, [&dialog, suffixOf](const QString &filter) {
             dialog.setDefaultSuffix(suffixOf(filter));
             const QString file = dialog.selectedFiles().value(0);
-            const QString other = filter == dialog.nameFilters().constFirst() ? QStringLiteral(".xml") : QStringLiteral(".json");
+            const QString other = suffixOf(filter) == QLatin1String("json") ? QStringLiteral(".xml") : QStringLiteral(".json");
             if (file.endsWith(other, Qt::CaseInsensitive))
                 dialog.selectFile(file.chopped(other.size()) + QLatin1Char('.') + suffixOf(filter));
         });
@@ -126,9 +132,15 @@ ThemeFileDialogs standardDialogs()
         kept_window_places::keep(&dialog, QStringLiteral("export-theme"));
         if (CWindowBlocker::ask(&dialog) != QDialog::Accepted)
             return ThemeExport();
+        // The end of the name goes before the kind that is chosen.
+        using Kind = ThemeExport::Kind;
         ThemeExport chosen(dialog.selectedFiles().value(0));
-        if (!chosen.isForOthers && !chosen.path.endsWith(QLatin1String(".json"), Qt::CaseInsensitive))
-            chosen.isForOthers = dialog.selectedNameFilter() == forOthers;
+        if (chosen.kind == Kind::ForOthers)
+            return chosen;
+        if (dialog.selectedNameFilter() == forVsCode)
+            chosen.kind = Kind::VsCode;
+        else if (dialog.selectedNameFilter() == forOthers && !chosen.path.endsWith(QLatin1String(".json"), Qt::CaseInsensitive))
+            chosen.kind = Kind::ForOthers;
         return chosen;
     };
     return dialogs;
@@ -295,8 +307,11 @@ void ThemeEditorWindow::openTheme(int index)
 bool ThemeEditorWindow::save()
 {
     const QStringList failed = m_edited.save();
-    if (failed.isEmpty())
-        return true;
+    if (failed.isEmpty()) {
+        const bool isKept = !hasImportedUiColors() || m_uiColors.keep();  // tells it itself when it can't
+        showButtons();
+        return isKept;
+    }
     tell(tr("Theme Editor"), tr("The theme file can't be written. Your changes are still in the window.\n\n%1").arg(shownPath(failed.join(QLatin1Char('\n')))));
     return false;
 }
@@ -334,6 +349,9 @@ void ThemeEditorWindow::renameTheme()
 
 void ThemeEditorWindow::makeNewTheme()
 {
+    // Imported themes that aren't saved yet are themes of their own: a copy of one doesn't take their place.
+    if (m_edited.hasImported() && !settleChanges())
+        return;
     ThemeNameDialog ask(tr("New Theme"), tr("Create"), theme_folder::freeName(text_themes::shownName(m_edited.name())), this);
     ask.askForStart(text_themes::shownName(m_edited.name()), m_edited.layers().isDark);
     if (ask.exec() != QDialog::Accepted)
@@ -358,6 +376,10 @@ void ThemeEditorWindow::showNewTheme(const QString &name)
 
 void ThemeEditorWindow::deleteTheme()
 {
+    // Other imported themes that aren't saved yet don't go along with this one. Discard takes this one back too when it was imported.
+    const QString chosen = m_edited.name();
+    if (m_edited.hasOtherImported() && (!settleChanges() || m_edited.name() != chosen))
+        return;
     const QString name = text_themes::shownName(m_edited.name());
     const ModeThemes &modes = m_edited.styler().modeThemes();
     QString text = tr("Delete the theme \"%1\"? This can't be undone.").arg(name);
@@ -365,6 +387,10 @@ void ThemeEditorWindow::deleteTheme()
         text += QStringLiteral("\n\n") + tr("It is the theme in light mode. That becomes \"%1\" again.").arg(text_themes::shownName(text_themes::lightDefault));
     if (modes.dark == m_edited.name())
         text += QStringLiteral("\n\n") + tr("It is the theme in dark mode. That becomes \"%1\" again.").arg(text_themes::shownName(text_themes::darkDefault));
+    if (modes.highContrastLight == m_edited.name())
+        text += QStringLiteral("\n\n") + tr("It is the theme in high-contrast light. That becomes \"%1\" again.").arg(text_themes::shownName(text_themes::highContrastLightDefault));
+    if (modes.highContrastDark == m_edited.name())
+        text += QStringLiteral("\n\n") + tr("It is the theme in high-contrast dark. That becomes \"%1\" again.").arg(text_themes::shownName(text_themes::highContrastDarkDefault));
     const CDialogBox::Button remove(tr("Delete Theme"));
     if (CDialogBox::ask(tr("Delete theme"), text, CDialogBox::Type::Confirmation, {{remove}, {CDialogBox::Cancel}}, this, CDialogBox::Cancel) != remove)
         return;
@@ -379,33 +405,19 @@ QString ThemeEditorWindow::lastFolder() const
     return folder.isEmpty() || !QFileInfo(folder).isDir() ? QDir::homePath() : folder;
 }
 
-QString ThemeEditorWindow::importedName(const QString &name)
+QString ThemeEditorWindow::importedName(const QString &name, const QStringList &names)
 {
-    const QString file = theme_folder::taken(name);
-    if (file.isEmpty() && theme_folder::problemOf(name) == theme_folder::NameProblem::None)
-        return theme_folder::fileOf(name);
-    if (!file.isEmpty()) {
-        QString text = tr("There is already a theme with the name \"%1\". Replace it with the one you import?").arg(text_themes::shownName(file));
-        if (ThemeChanges::hasDefault(file)) {
-            text += QStringLiteral("\n\n") + tr("\"%1\" came with Chrono Text. It comes back, and the one you import goes, with Restore Defaults and with Delete All Settings.")
-                                             .arg(text_themes::shownName(file));
-        }
-        const CDialogBox::Button replace(tr("Replace"));
-        const CDialogBox::Button other(tr("Other Name..."));
-        const CDialogBox::Button clicked =
-            CDialogBox::ask(tr("Import Themes"), text, CDialogBox::Type::Confirmation, {{replace}, {other, CDialogBox::Cancel}}, this, CDialogBox::Cancel);
-        if (clicked == replace)
-            return file;
-        if (clicked != other)
-            return {};
-    }
-    ThemeNameDialog ask(tr("Import Themes"), tr("Import"), file.isEmpty() ? name : theme_folder::freeName(text_themes::shownName(file)), this);
+    const theme_folder::NameProblem problem = theme_folder::problemOf(name);
+    if (problem == theme_folder::NameProblem::None || problem == theme_folder::NameProblem::Taken)
+        return ExistingThemeDialog::fileFor(name, names, this);
+    ThemeNameDialog ask(tr("Import Themes"), tr("Import"), name, this);
     return ask.exec() == QDialog::Accepted ? theme_folder::fileOf(ask.name()) : QString();
 }
 
 void ThemeEditorWindow::importThemes()
 {
-    const QStringList paths = m_dialogs.chooseImports(this, lastFolder());
+    ColorChoices choices;
+    const QStringList paths = m_dialogs.chooseImports(this, lastFolder(), choices);
     if (paths.isEmpty())
         return;
     m_settings.setValue(folderKey, QFileInfo(paths.first()).absolutePath());
@@ -413,7 +425,18 @@ void ThemeEditorWindow::importThemes()
     QStringList refused;
     QString edited;  // what is edited afterwards
     bool hasNew = false;
+    ImportedColors colors;
+    QStringList names = m_edited.styler().themeNames();  // also those that this import adds
     for (const QString &path : paths) {
+        if (const std::optional<VsCodeTheme> theme = vsCodeThemeIn(path)) {
+            const bool hasEditorColors = choices.editorColors && vs_code_editor_colors::areIn(*theme);
+            const QString name = hasEditorColors ? importedName(QFileInfo(path).completeBaseName(), names) : QString();
+            if (!hasEditorColors || !name.isEmpty()) {
+                colors.add(*theme, name, choices);
+                names += name;
+            }
+            continue;
+        }
         const theme_folder::ThemeFile file = theme_folder::read(path);
         if (file.problem != theme_folder::FileProblem::None) {
             const QString reason = file.problem == theme_folder::FileProblem::Unreadable ? tr("can't be read")
@@ -422,7 +445,7 @@ void ThemeEditorWindow::importThemes()
             refused += QStringLiteral("%1: %2").arg(shownPath(path), reason);
             continue;
         }
-        const QString name = importedName(QFileInfo(path).completeBaseName());
+        const QString name = importedName(QFileInfo(path).completeBaseName(), names);
         // One file becomes the theme that is edited; of more, only one that replaces it touches its changes.
         if (name.isEmpty() || ((isOne || name == m_edited.name()) && !settleChanges()))
             continue;
@@ -432,6 +455,7 @@ void ThemeEditorWindow::importThemes()
             continue;
         }
         hasNew = true;
+        names += name;
         if (isOne || name == m_edited.name())
             edited = name;
     }
@@ -443,6 +467,19 @@ void ThemeEditorWindow::importThemes()
         showNewTheme(edited);
     if (!refused.isEmpty())
         tell(tr("Import Themes"), tr("Not imported:\n\n%1").arg(refused.join(QLatin1Char('\n'))));
+    showImported(colors);
+}
+
+void ThemeEditorWindow::showImported(const ImportedColors &colors)
+{
+    // It chooses other themes than Preferences shows, so that window closes, after its question about unsaved changes.
+    if (colors.isEmpty() || !settleChanges() || (m_uiColors.mayShow && !m_uiColors.mayShow()))
+        return;
+    for (const auto &[name, theme] : colors.editorThemes)
+        m_edited.showImported(name, theme);
+    if (colors.uiColors && m_uiColors.show)
+        m_uiColors.show(*colors.uiColors);
+    showButtons();
 }
 
 void ThemeEditorWindow::exportTheme()
@@ -452,7 +489,7 @@ void ThemeEditorWindow::exportTheme()
         return;
     m_settings.setValue(folderKey, QFileInfo(chosen.path).absolutePath());
     const LayeredTheme &theme = m_edited.layers();
-    if (!theme_folder::write(chosen.path, chosen.isForOthers ? theme_export::text(theme) : theme_json::write(theme)))
+    if (!theme_folder::write(chosen.path, chosen.kind == ThemeExport::Kind::ForOthers ? theme_export::text(theme) : chosen.kind == ThemeExport::Kind::VsCode ? vs_code_export::text(theme) : theme_json::write(theme)))
         tell(tr("Export Theme"), tr("The theme file can't be written.\n\n%1").arg(shownPath(chosen.path)));
 }
 
@@ -463,14 +500,22 @@ bool ThemeEditorWindow::settleChanges()
     const CDialogBox::Button discard(tr("Discard"));
     const CDialogBox::Button keep(tr("Save"));
     const CDialogBox::Button clicked =
-        CDialogBox::ask(tr("Unsaved changes"), tr("Save the changes you made to the theme \"%1\"?").arg(text_themes::shownName(m_edited.name())),
+        CDialogBox::ask(tr("Unsaved changes"), m_edited.hasChanges() ? tr("Save the changes you made to the theme \"%1\"?").arg(text_themes::shownName(m_edited.name())) : tr("Save the UI colors you imported?"),
                         CDialogBox::Type::Confirmation, {{discard}, {keep, CDialogBox::Cancel}}, this, CDialogBox::Cancel);
     if (clicked == keep)
         return save();
     if (clicked != discard)
         return false;
-    m_edited.revert();
+    revert();
     return true;
+}
+
+void ThemeEditorWindow::revert()
+{
+    m_edited.revert();
+    if (hasImportedUiColors())
+        m_uiColors.putBack();
+    showButtons();
 }
 
 void ThemeEditorWindow::restoreDefaults()
@@ -486,7 +531,7 @@ void ThemeEditorWindow::restoreDefaults()
 void ThemeEditorWindow::closeWithoutAsking()
 {
     m_asksOnClose = false;
-    m_edited.revert();
+    revert();
     close();
 }
 
@@ -542,13 +587,14 @@ void ThemeEditorWindow::showThemes()
 {
     const QSignalBlocker quiet(m_themes);
     m_themes->clear();
-    for (const QString &name : text_themes::names()) {
+    for (const QString &name : m_edited.styler().themeNames()) {
         const QString shown = text_themes::shownName(name);
         m_themes->addItem(name == m_edited.styler().themeInUse() ? tr("%1 (in use now)").arg(shown) : shown, name);
     }
     m_themes->setCurrentIndex(m_themes->findData(m_edited.name()));
     const ModeThemes &modes = m_edited.styler().modeThemes();
-    if (m_newTheme != m_edited.name() || m_newTheme == modes.light || m_newTheme == modes.dark)
+    if (m_newTheme != m_edited.name() || m_newTheme == modes.light || m_newTheme == modes.dark || m_newTheme == modes.highContrastLight
+        || m_newTheme == modes.highContrastDark)
         m_newTheme.clear();
     m_newThemeNote->setVisible(!m_newTheme.isEmpty());
 }

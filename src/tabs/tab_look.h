@@ -23,9 +23,10 @@
 #include <array>
 
 // --- Version ------------------------------------------------------------
-// tab_look.h 0.2.82
+// tab_look.h 1.3.186
 
 // --- Version history ----------------------------------------------------
+// v1.3.186: High contrast, and Custom with the UI colors of an imported VS Code theme
 // v0.2.82: Initial release
 
 namespace chrono_text {
@@ -36,9 +37,11 @@ struct TextTheme;
 namespace tab_look {
 
 constexpr int colors = 5;
+// Enough for text of this size (WCAG 2, level AA).
+constexpr double readableContrast = 4.5;
 
 // Colors 1 to 5 of the theme, for light or dark; a theme without them has those of the default theme. Each is moved towards `base`, the tab without a color, until `text` is easy to read on it.
-std::array<QColor, colors> colorsOf(const TextTheme &theme, bool isDark, const QColor &text, const QColor &base);
+std::array<QColor, colors> colorsOf(const TextTheme &theme, bool isDark, const QColor &text, const QColor &base, double leastContrast = readableContrast);
 // As WCAG counts it, from 1 to 21.
 double contrast(const QColor &one, const QColor &other);
 QColor mixed(const QColor &one, const QColor &other, double share);

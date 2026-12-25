@@ -20,9 +20,10 @@
 #include <QtGlobal>
 
 // --- Version ------------------------------------------------------------
-// style_names_p_to_z.cpp 1.2.155
+// style_names_p_to_z.cpp 1.3.186
 
 // --- Version history ----------------------------------------------------
+// v1.3.186: Links of txt2tags have a name of their own
 // v1.2.155: Names for the parts that not every theme file had
 // v0.1.65: Markdown, Dart, Zig and F#
 // v0.1.64: Initial release
@@ -418,7 +419,7 @@ const Table &namesFromPToZ()
             {15, QT_TRANSLATE_NOOP("ThemeEditor", "Quotes")},
             {16, QT_TRANSLATE_NOOP("ThemeEditor", "Text with a line through it")},
             {17, QT_TRANSLATE_NOOP("ThemeEditor", "Lines across the page")},
-            {18, QT_TRANSLATE_NOOP("ThemeEditor", "Links")},
+            {18, QT_TRANSLATE_NOOP("ThemeEditor", "Marked links")},
             {19, QT_TRANSLATE_NOOP("ThemeEditor", "Tables")},
             {20, QT_TRANSLATE_NOOP("ThemeEditor", "Code in the text")},
             {21, QT_TRANSLATE_NOOP("ThemeEditor", "Blocks of code")},

@@ -892,3 +892,13 @@ Installing changes the program of no file. The desktop entry named 289 kinds of 
 a program that names it before one that names only its parent: .cpp, .py, .toml and .json went to Chrono Text without a tick. It names
 plain text alone now, from which all the others descend, so Chrono Text stays in "Open With" for them and for .svg. Measured on
 copies with KDE and gio: where there is a program for plain text, nothing changes; a tick keeps working.
+
+## 1.3.186 (25 December 2026)
+
+The rest of roadmap step 26, with 37.6 and 37.7. Preferences › General has two kinds of high contrast and Custom.
+Every text in high contrast has a contrast of 7 to 1, checked by tests over every role and every part. VS Code themes can be imported, the colors of the text and those of the window, and exported.
+On the page of a language in the Theme Editor every part of the text area has its own boxes, and MS-DOS Style's font stands in the root themes.
+An imported VS Code theme looks as in VS Code: `data/vs-code-colors.json` holds VS Code's own defaults for its four kinds of theme and which of its colors belongs to each of ours. A test compares them
+with what VS Code shows for five themes, 1 step of 255 allowed. In high contrast a selected row and an active tab have an outline, because no gray has both 3 to 1 beside black and 7 to 1 behind white text.
+There are two kinds of high contrast, light and dark, each with an editor theme and a theme list. Parts such as the current line, the brackets and the marks can have a border, which the text area, the sample and the document map draw and VS Code themes bring along.
+The three choices for the current line became one tick box. An imported theme whose name exists is asked about in one window with Overwrite, Rename and Cancel.

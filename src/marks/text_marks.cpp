@@ -24,9 +24,10 @@
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// text_marks.cpp 0.2.101
+// text_marks.cpp 1.3.186
 
 // --- Version history ----------------------------------------------------
+// v1.3.186: High-contrast light and dark, borders in themes
 // v0.2.101: A kind without a color
 // v0.2.94: Initial release
 
@@ -43,6 +44,7 @@ using Scintilla::uptr_t;
 // number at a place is the last mark there. One more indicator shows the color of that one.
 constexpr int firstIndicator = 12;  // numbers that no theme names
 constexpr int shownIndicator = firstIndicator + kinds;
+constexpr int frameIndicator = shownIndicator + 1;
 
 int indicatorOf(int kind)
 {
@@ -79,15 +81,21 @@ void empty(ScintillaEditBase *area, int indicator, const Range &range)
     ask(area, SCI_INDICATORCLEARRANGE, range.start, range.end - range.start);
 }
 
-void show(ScintillaEditBase *area, const Range &range, int color)
+void show(ScintillaEditBase *area, const Range &range, const Look &look)
 {
-    fill(area, shownIndicator, range, color | SC_INDICVALUEBIT);
+    for (const auto &[indicator, color] : {std::pair(shownIndicator, look.color), std::pair(frameIndicator, look.border)}) {
+        if (color == noColor)
+            empty(area, indicator, range);
+        else
+            fill(area, indicator, range, color | SC_INDICVALUEBIT);
+    }
 }
 
 // Shows the last mark of each place again; `present`: the kinds that can be there.
 void showAgain(ScintillaEditBase *area, const Range &range, const std::vector<int> &present, const Palette &palette)
 {
-    empty(area, shownIndicator, range);
+    for (const int indicator : {shownIndicator, frameIndicator})
+        empty(area, indicator, range);
     if (present.empty())
         return;
     for (Position place = range.start; place < range.end;) {
@@ -95,7 +103,7 @@ void showAgain(ScintillaEditBase *area, const Range &range, const std::vector<in
         int last = 0;
         int top = 0;
         for (const int kind : present) {
-            const bool isSeen = palette.at(static_cast<std::size_t>(kind - 1)) != noColor;
+            const bool isSeen = palette.at(static_cast<std::size_t>(kind - 1)).isSeen();
             const int value = isSeen ? valueAt(area, indicatorOf(kind), place) : 0;
             end = std::min(end, endAt(area, indicatorOf(kind), place));
             if (value > last) {
@@ -121,6 +129,11 @@ std::vector<int> kindsIn(ScintillaEditBase *area)
 
 } // namespace
 
+int numberOf(const QColor &color)
+{
+    return color.isValid() ? color.red() | (color.green() << 8) | (color.blue() << 16) : noColor;
+}
+
 void setUp(ScintillaEditBase *area)
 {
     ask(area, SCI_INDICSETSTYLE, shownIndicator, INDIC_FULLBOX);
@@ -128,6 +141,11 @@ void setUp(ScintillaEditBase *area)
     ask(area, SCI_INDICSETALPHA, shownIndicator, transparency);
     ask(area, SCI_INDICSETOUTLINEALPHA, shownIndicator, transparency);
     ask(area, SCI_INDICSETUNDER, shownIndicator, 1);
+    constexpr int opaque = 255;
+    ask(area, SCI_INDICSETSTYLE, frameIndicator, INDIC_FULLBOX);
+    ask(area, SCI_INDICSETFLAGS, frameIndicator, SC_INDICFLAG_VALUEFORE);
+    ask(area, SCI_INDICSETALPHA, frameIndicator, 0);
+    ask(area, SCI_INDICSETOUTLINEALPHA, frameIndicator, opaque);
 }
 
 void add(ScintillaEditBase *area, int kind, const Range &range, const Palette &palette)
@@ -142,8 +160,8 @@ void add(ScintillaEditBase *area, int kind, const Range &range, const Palette &p
         whole.end = std::max(whole.end, endAt(area, indicator, range.end - 1));
     static int last = 0;
     fill(area, indicator, whole, ++last);
-    if (const int color = palette.at(static_cast<std::size_t>(kind - 1)); color != noColor)
-        show(area, whole, color);
+    if (const Look &look = palette.at(static_cast<std::size_t>(kind - 1)); look.isSeen())
+        show(area, whole, look);
 }
 
 void clear(ScintillaEditBase *area, int kind, const std::vector<Range> &ranges, const Palette &palette)
@@ -222,8 +240,11 @@ std::optional<Range> next(ScintillaEditBase *area, int kind, Position from, bool
 
 Shown shownAt(const ScintillaEditBase *area, Position place)
 {
-    const int value = valueAt(area, shownIndicator, place);
-    return {.color = value == 0 ? std::nullopt : std::optional(value & SC_INDICVALUEMASK), .end = endAt(area, shownIndicator, place)};
+    const auto colorOf = [&](int indicator) {
+        const int value = valueAt(area, indicator, place);
+        return value == 0 ? std::nullopt : std::optional(value & SC_INDICVALUEMASK);
+    };
+    return {.color = colorOf(shownIndicator), .border = colorOf(frameIndicator), .end = std::min(endAt(area, shownIndicator, place), endAt(area, frameIndicator, place))};
 }
 
 void copy(ScintillaEditBase *area, const std::vector<int> &wanted)

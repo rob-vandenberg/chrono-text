@@ -17,6 +17,7 @@
 
 #include "import_export/keybindings_file.h"
 
+#include "editor_themes/json_with_comments.h"
 #include "chrono/dialog/c_dialog_box.h"
 #include "import_export/imported_shortcuts.h"
 #include "import_export/keybinding_keys.h"
@@ -37,9 +38,10 @@
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// keybindings_file.cpp 1.2.156
+// keybindings_file.cpp 1.3.186
 
 // --- Version history ----------------------------------------------------
+// v1.3.186: Reads JSON with remarks as an imported theme does
 // v1.2.156: The shared CDialogBox
 // v1.0.133: Uses the Chrono C++ library
 // v0.2.105: Its keys win, or come in only when they are free; no text on the screen names the other editor
@@ -56,44 +58,6 @@ constexpr qsizetype longestKey = 40;  // of a key that isn't known, in the messa
 QString text(const char *sentence)
 {
     return QCoreApplication::translate("Import", sentence);
-}
-
-// Plain JSON: without comments, and without a comma that has nothing behind it.
-QByteArray plainJson(const QByteArray &bytes)
-{
-    QByteArray plain;
-    plain.reserve(bytes.size());
-    qsizetype comma = -1;  // where the last one stands in `plain`, when only white space came since
-    bool isInText = false;
-    for (qsizetype at = bytes.startsWith("\xEF\xBB\xBF") ? 3 : 0; at < bytes.size(); ++at) {
-        const char sign = bytes[at];
-        const char next = at + 1 < bytes.size() ? bytes[at + 1] : '\0';
-        if (isInText) {
-            plain.append(sign);
-            if (sign == '\\' && next != '\0') {
-                plain.append(next);
-                ++at;
-            }
-            isInText = sign != '"';
-        } else if (sign == '/' && next == '/') {
-            const qsizetype end = bytes.indexOf('\n', at);
-            at = end < 0 ? bytes.size() : end - 1;
-        } else if (sign == '/' && next == '*') {
-            const qsizetype end = bytes.indexOf("*/", at + 2);
-            if (end < 0)
-                return {};
-            at = end + 1;
-        } else {
-            const bool isEmpty = sign == ' ' || sign == '\t' || sign == '\r' || sign == '\n';
-            if ((sign == ']' || sign == '}') && comma >= 0)
-                plain[comma] = ' ';
-            if (!isEmpty)
-                comma = sign == ',' ? plain.size() : -1;
-            isInText = sign == '"';
-            plain.append(sign);
-        }
-    }
-    return plain;
 }
 
 // Whether the line counts while the keyboard is in a text that can be changed, and needs nothing else.

@@ -23,9 +23,10 @@
 class QSettings;
 
 // --- Version ------------------------------------------------------------
-// caret_page.h 0.2.80
+// caret_page.h 1.3.186
 
 // --- Version history ----------------------------------------------------
+// v1.3.186: High-contrast light and dark, borders in themes
 // v0.2.80: Word wrap works
 // v0.1.66: Import and Export
 // v0.0.40: Initial release
@@ -52,13 +53,14 @@ public:
     QComboBox *shapeList() const { return m_shape; }
     QCheckBox *blinkBox() const { return m_blinks; }
     QSpinBox *blinkRateBox() const { return m_blinkRate; }
-    QButtonGroup *lineChoice() const { return m_lineMark; }
+    QCheckBox *lineBox() const { return m_highlightsLine; }
     QCheckBox *wrapBox() const { return m_wraps; }
     QButtonGroup *wrapChoice() const { return m_wrapIndent; }
     QSpinBox *frameWidthBox() const { return m_frameWidth; }
 
 private:
     void use(const CaretLook &look);
+    void showFrameWidth();
     void take();  // what the controls show
 
     TextStyler &m_styler;
@@ -67,7 +69,7 @@ private:
     QComboBox *m_shape;
     QCheckBox *m_blinks;
     QSpinBox *m_blinkRate;
-    QButtonGroup *m_lineMark;
+    QCheckBox *m_highlightsLine;
     QSpinBox *m_frameWidth;
     QCheckBox *m_wraps;
     QButtonGroup *m_wrapIndent;

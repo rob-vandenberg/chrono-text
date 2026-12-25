@@ -27,9 +27,10 @@ class QLineEdit;
 class QPushButton;
 
 // --- Version ------------------------------------------------------------
-// theme_name_dialog.h 1.2.156
+// theme_name_dialog.h 1.3.186
 
 // --- Version history ----------------------------------------------------
+// v1.3.186: High-contrast light and dark, borders in themes
 // v1.2.156: On the shared CDialogWindow
 // v1.2.155: A new theme with every box off, or a copy, for dark or light mode
 // v1.0.133: Uses the Chrono C++ library
@@ -59,6 +60,9 @@ public:
     QRadioButton *darkChoice() const { return m_dark; }
     QRadioButton *lightChoice() const { return m_light; }
 
+
+    // Why a theme can't have this name; empty when it can.
+    static QString sentenceFor(const QString &name, const QString &renamed);
 
     QString name() const;
     QLineEdit *field() const { return m_field; }

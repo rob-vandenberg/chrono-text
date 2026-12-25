@@ -1,0 +1,20 @@
+{
+    "ui-theme": {
+        "theme": "dark",
+        "applications": {
+            "chrono-text": {
+                "sample_frame_on_dark": "#ffff00",
+                "sample_frame_on_light": "#900000",
+                "toolbar_blue": "#8cd3ff",
+                "toolbar_cyan": "#70e0e8",
+                "toolbar_green": "#7ee09a",
+                "toolbar_olive": "#d8d870",
+                "toolbar_own": "#8cd3ff",
+                "toolbar_purple": "#e0b3ff",
+                "toolbar_red": "#ff9c8c",
+                "toolbar_yellow": "#ffff00",
+                "unsaved_changes_dot": "#ffc34d"
+            }
+        }
+    }
+}

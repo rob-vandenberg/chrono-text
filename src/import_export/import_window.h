@@ -29,15 +29,17 @@ class QLabel;
 class QPushButton;
 
 // --- Version ------------------------------------------------------------
-// import_window.h 1.2.156
+// import_window.h 1.3.186
 
 // --- Version history ----------------------------------------------------
+// v1.3.186: VS Code themes can be imported and exported; a theme whose name exists is overwritten or renamed
 // v1.2.156: On the shared CDialogWindow
 // v1.0.133: Uses the Chrono C++ library
 // v0.2.97: Initial release
 
 namespace chrono_text {
 
+class ColorTicks;
 class PartTick;
 
 // The window Import: a tick box for every part of the files that were chosen, and why something can't be imported. Of two files with the same part
@@ -52,6 +54,8 @@ public:
     // Imports the parts that are ticked; false when the user wants to go on as it was, and then the window stays.
     using Importer = std::function<bool(const std::vector<const ImportedPart *> &parts)>;
     void setImporter(Importer importer) { m_importer = std::move(importer); }
+    // What is taken of the themes that can have both; null when nothing can be imported.
+    ColorTicks *colorTicks() const { return m_colors; }
 
     const std::vector<PartTick *> &ticks() const { return m_ticks; }
     // What can't be imported; null when all can.
@@ -69,6 +73,7 @@ private:
     std::vector<const ImportedPart *> m_parts;
     std::vector<PartTick *> m_ticks;  // one for each part
     Importer m_importer;
+    ColorTicks *m_colors = nullptr;
     QLabel *m_problems = nullptr;
     QPushButton *m_import;
     QPushButton *m_cancel;

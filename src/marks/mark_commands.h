@@ -29,15 +29,17 @@
 class QAction;
 
 // --- Version ------------------------------------------------------------
-// mark_commands.h 0.2.94
+// mark_commands.h 1.3.186
 
 // --- Version history ----------------------------------------------------
+// v1.3.186: Every part of the text area can differ per language; borders
 // v0.2.94: Initial release
 
 namespace chrono_text {
 
 class Document;
 class DocumentTabs;
+struct TextTheme;
 class Marker;
 class TextStyler;
 
@@ -59,6 +61,7 @@ public:
     bool run(Command command);
 
     // The colors of the theme.
+    // Of the current tab.
     const text_marks::Palette &palette() const { return m_palette; }
 
 private:
@@ -71,7 +74,9 @@ private:
     Parts m_parts;
     std::map<Command, QAction *> m_actions;
     Marker *m_marker;
-    text_marks::Palette m_palette{};
+    static text_marks::Palette paletteOf(const TextTheme &theme);
+
+    text_marks::Palette m_palette{};  // of the current tab
 };
 
 } // namespace chrono_text

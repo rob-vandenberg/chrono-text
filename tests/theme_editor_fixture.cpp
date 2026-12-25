@@ -20,9 +20,10 @@
 #include "theme_editor_fixture.h"
 
 // --- Version ------------------------------------------------------------
-// theme_editor_fixture.cpp 1.2.172
+// theme_editor_fixture.cpp 1.3.186
 
 // --- Version history ----------------------------------------------------
+// v1.3.186: High contrast, and Custom with the UI colors of an imported VS Code theme
 // v1.2.172: Also runs on Windows
 // v1.2.156: A theme file is compared without the version of the program that wrote it
 // v1.2.155: A color whose box is off is ticked before another one is chosen
@@ -124,7 +125,7 @@ QPoint ThemeEditorFixture::placeOf(const QByteArray &word) const
 
 void ThemeEditorFixture::choosesFiles(const QStringList &imports, const QString &exported) const
 {
-    window()->setFileDialogs({[imports](QWidget *, const QString &) { return imports; }, [exported](QWidget *, const QString &) { return exported; }});
+    window()->setFileDialogs({[imports](QWidget *, const QString &, ColorChoices &) { return imports; }, [exported](QWidget *, const QString &) { return exported; }});
 }
 
 QString ThemeEditorFixture::name(const QString &typed, const std::function<void()> &action, bool isCopy) const
@@ -168,7 +169,7 @@ void ThemeEditorFixture::choose(ColorChoice *choice, const QColor &color) const
 QString ThemeEditorFixture::answer(const QString &button, const std::function<void()> &action) const
 {
     QString text;
-    QTimer::singleShot(0, window(), [&] {
+    QTimer::singleShot(0, this, [&] {
         QWidget *message = CWindowBlocker::current();
         QVERIFY(message != nullptr);
         for (const QLabel *label : message->findChildren<QLabel *>())

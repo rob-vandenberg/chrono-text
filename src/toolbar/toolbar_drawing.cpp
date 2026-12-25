@@ -16,6 +16,8 @@
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 #include "toolbar/toolbar_drawing.h"
+#include "chrono_library.h"
+#include "chrono/look/window_colours.h"
 #include "settings/application_color.h"
 
 #include <QFile>
@@ -27,9 +29,10 @@
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// toolbar_drawing.cpp 1.2.161
+// toolbar_drawing.cpp 1.3.186
 
 // --- Version history ----------------------------------------------------
+// v1.3.186: High contrast, and Custom with the UI colors of an imported VS Code theme
 // v1.2.161: No color of the interface in the code: from src/ui-themes and the base colours
 // v0.2.87: Initial release
 
@@ -63,10 +66,12 @@ public:
     QPixmap scaledPixmap(const QSize &size, QIcon::Mode mode, QIcon::State, qreal scale) override
     {
         const bool isGray = mode == QIcon::Disabled;
-        const QString key = QStringLiteral("%1/%2x%3/%4/%5").arg(m_key).arg(size.width()).arg(size.height()).arg(isGray).arg(scale);
+        // In high contrast a gray icon can still be recognized.
+        const double strength = !isGray ? 1 : coloursOf(nullptr).isHighContrast() ? 0.6 : 0.35;
+        const QString key = QStringLiteral("%1/%2x%3/%4/%5").arg(m_key).arg(size.width()).arg(size.height()).arg(strength).arg(scale);
         QPixmap picture;
         if (!QPixmapCache::find(key, &picture)) {
-            picture = QPixmap::fromImage(drawn(size, isGray));
+            picture = QPixmap::fromImage(drawn(size, strength));
             picture.setDevicePixelRatio(scale);
             QPixmapCache::insert(key, picture);
         }
@@ -76,7 +81,7 @@ public:
     QIconEngine *clone() const override { return new Drawing(*this); }
 
 private:
-    QImage drawn(const QSize &size, bool isGray) const
+    QImage drawn(const QSize &size, double strength) const
     {
         QImage image(size, QImage::Format_ARGB32_Premultiplied);
         image.fill(Qt::transparent);
@@ -87,9 +92,8 @@ private:
             QSvgRenderer(R"(<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">)" + piece + "</svg>").render(&painter, QRectF(QPointF(), size));
         }
         painter.end();
-        if (!isGray)
+        if (strength == 1)
             return image;
-        constexpr double strength = 0.35;  // of a gray icon
         for (int y = 0; y < image.height(); ++y) {
             auto *line = reinterpret_cast<QRgb *>(image.scanLine(y));
             for (int x = 0; x < image.width(); ++x) {

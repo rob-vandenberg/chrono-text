@@ -36,9 +36,10 @@
 
 
 // --- Version ------------------------------------------------------------
-// test_text_font.cpp 1.3.179
+// test_text_font.cpp 1.3.186
 
 // --- Version history ----------------------------------------------------
+// v1.3.186: Every part of the text area can differ per language
 // v1.3.179: Normal text can leave its font, size and line spacing to Preferences
 // v1.3.177: The two default themes name Cascadia Mono
 // v1.2.174: The tests of the font run on Windows too
@@ -618,7 +619,7 @@ void TestTextFont::normalTextLeavesToPreferencesWhatIsUnticked()
     m_window->textStyler()->setTextFont(font);
     QCOMPARE(page()->sizeBox()->value(), 16);
     QCOMPARE(size(cppWord), 16);
-    // Normal text is one part for every language: unticked in one it is unticked in all.
+    // Normal text of one language: its boxes are off at first, and count for it alone.
     window()->showLanguage("cpp");
     choose("Normal text");
     QVERIFY(!page()->ownFontBox()->isHidden() && !page()->ownSizeBox()->isHidden());
@@ -629,8 +630,7 @@ void TestTextFont::normalTextLeavesToPreferencesWhatIsUnticked()
     QCOMPARE(page()->sizeBox()->value(), 16);
     window()->showLanguage("python");
     choose("Normal text");
-    QVERIFY(page()->ownSizeBox()->isChecked() && !page()->ownFontBox()->isChecked());
-    page()->ownSizeBox()->click();
+    QVERIFY(!page()->ownSizeBox()->isChecked() && !page()->ownFontBox()->isChecked());
     window()->showLanguage({});
     choose("Normal text");
     QVERIFY(!page()->ownSizeBox()->isChecked());

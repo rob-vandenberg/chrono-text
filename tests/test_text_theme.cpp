@@ -9,9 +9,10 @@
 #include <QtTest>
 
 // --- Version ------------------------------------------------------------
-// test_text_theme.cpp 1.2.160
+// test_text_theme.cpp 1.3.186
 
 // --- Version history ----------------------------------------------------
+// v1.3.186: High contrast, and Custom with the UI colors of an imported VS Code theme
 // v1.2.160: Files with clear names and places
 // v1.2.155: The themes are JSON files; the older ones can still be read
 // v1.2.154: The theme files stand with the tests
@@ -125,6 +126,8 @@ void TestTextTheme::theFourThemesOfTheProgramHaveTheirOwnName()
 {
     QCOMPARE(text_themes::shownName(text_themes::lightDefault), QString("Chrono Light"));
     QCOMPARE(text_themes::shownName(text_themes::darkDefault), QString("Chrono Dark"));
+    QCOMPARE(text_themes::shownName(text_themes::highContrastDarkDefault), QString("Chrono High Contrast"));
+    QCOMPARE(text_themes::shownName(text_themes::highContrastLightDefault), QString("Chrono High Contrast Light"));
     QCOMPARE(text_themes::shownName("classic-light.json"), QString("Classic Light"));
     QCOMPARE(text_themes::shownName("classic-dark.json"), QString("Classic Dark"));
     QCOMPARE(text_themes::shownName("Monokai.json"), QString("Monokai"));

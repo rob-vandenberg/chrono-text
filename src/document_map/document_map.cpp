@@ -39,9 +39,10 @@
 #include <map>
 
 // --- Version ------------------------------------------------------------
-// document_map.cpp 1.0.133
+// document_map.cpp 1.3.186
 
 // --- Version history ----------------------------------------------------
+// v1.3.186: Every part of the text area can differ per language
 // v1.0.133: Uses the Chrono C++ library
 // v0.2.98: What a theme gives no color has that of normal text
 // v0.2.94: Mark
@@ -158,12 +159,14 @@ void DocumentMap::paintEvent(QPaintEvent *)
         painter.drawText(rect().adjusted(scaledSize(margin), scaledSize(margin), -scaledSize(margin), -scaledSize(margin)), Qt::TextWordWrap | Qt::AlignTop, m_problem);
         return;
     }
-    QColor color = MatchBackground::textColourIn(*m_styler, QStringLiteral("Document map"));
+    const Document *document = m_tabs->current();
+    const TextTheme &theme = document == nullptr ? m_styler->theme() : m_styler->theme(document->shownLanguage());
+    QColor color = MatchBackground::textColourIn(theme, QStringLiteral("Document map"));
     constexpr int filled = 45;  // of 255
     constexpr int line = 160;
     // A box that hardly shows, such as black on dark, has a line in the color of the text.
     constexpr double clear = 2.2;  // contrast; black on the dark theme has 2.0, orange on white 2.4
-    QColor edge = tab_look::contrast(color, m_styler->theme().normalBackground()) < clear ? MatchBackground::textColourIn(*m_styler, QStringLiteral("Default Style")) : color;
+    QColor edge = tab_look::contrast(color, theme.normalBackground()) < clear ? MatchBackground::textColourIn(theme, QStringLiteral("Default Style")) : color;
     edge.setAlpha(line);
     painter.setPen(QPen(edge, 1));
     color.setAlpha(filled);

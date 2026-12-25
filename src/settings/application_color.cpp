@@ -21,9 +21,10 @@
 #include "chrono/look/window_colours.h"
 
 // --- Version ------------------------------------------------------------
-// application_color.cpp 1.2.161
+// application_color.cpp 1.3.186
 
 // --- Version history ----------------------------------------------------
+// v1.3.186: Two kinds of high contrast, and Custom with the UI colors of an imported VS Code theme
 // v1.2.161: Initial release: the colors that only Chrono Text has, from its own UI theme files
 
 namespace chrono_text {
@@ -31,7 +32,8 @@ namespace chrono_text {
 QColor applicationColor(const char *name)
 {
     [[maybe_unused]] static const bool isRead = [] {
-        chrono::useApplicationColours(QStringLiteral(":/ui-themes/ui-theme-dark.json"), QStringLiteral(":/ui-themes/ui-theme-light.json"));
+        chrono::useApplicationColours(QStringLiteral(":/ui-themes/ui-theme-dark.json"), QStringLiteral(":/ui-themes/ui-theme-light.json"),
+                                      QStringLiteral(":/ui-themes/ui-theme-high-contrast-dark.json"), QStringLiteral(":/ui-themes/ui-theme-high-contrast-light.json"));
         return true;
     }();
     return chrono::coloursOf(nullptr).colour(QStringLiteral("chrono-text"), QLatin1String(name));

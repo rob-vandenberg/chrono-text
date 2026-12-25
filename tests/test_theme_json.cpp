@@ -7,9 +7,10 @@
 #include <QTest>
 
 // --- Version ------------------------------------------------------------
-// test_theme_json.cpp 1.2.160
+// test_theme_json.cpp 1.3.186
 
 // --- Version history ----------------------------------------------------
+// v1.3.186: High-contrast light and dark, borders in themes
 // v1.2.160: Files with clear names and places
 // v1.2.154: Initial release
 
@@ -37,7 +38,7 @@ LayeredTheme TestThemeJson::theme()
 {
     LayeredTheme theme;
     theme.isDark = true;
-    theme.general["Default Style"] = {QColor("#101112"), QColor("#202122"), QString("Noto \"Sans\" Ωmega"), 11, 0, 3, 0};
+    theme.general["Default Style"] = {QColor("#101112"), QColor("#202122"), QColor("#303132"), QString("Noto \"Sans\" Ωmega"), 11, 0, 3, 0};
     theme.general["Caret colour"].text = QColor("#ABCDEF");
     theme.standard[StandardColor::Comments].text = QColor("#00FF00");
     theme.standard[StandardColor::EscapeSequences].background = QColor("#000001");
@@ -78,7 +79,11 @@ void TestThemeJson::theShippedFilesAreWrittenTheSame()
             const QByteArray text = file.readAll();
             const std::optional<LayeredTheme> read = theme_json::read(text);
             QVERIFY2(read.has_value(), qPrintable(name));
-            QVERIFY2(lines(theme_json::write(*read)) == lines(text), qPrintable(name));
+            const QList<QByteArray> written = lines(theme_json::write(*read));
+            const QList<QByteArray> shipped = lines(text);
+            for (qsizetype line = 0; line < std::min(written.size(), shipped.size()); ++line)
+                QVERIFY2(written[line] == shipped[line], qPrintable(name + ": " + written[line] + " | " + shipped[line]));
+            QCOMPARE(written.size(), shipped.size());
         }
     }
 }

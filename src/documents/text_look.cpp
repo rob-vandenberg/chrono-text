@@ -17,6 +17,7 @@
 
 #include "documents/text_look.h"
 
+#include "documents/text_area.h"
 #include "documents/line_numbers.h"
 #include "documents/margin_marks.h"
 #include "editor_themes/part_colors.h"
@@ -30,12 +31,15 @@
 #include <QSettings>
 #include <QStringList>
 
+#include <algorithm>
 #include <array>
+#include <optional>
 
 // --- Version ------------------------------------------------------------
-// text_look.cpp 1.2.164
+// text_look.cpp 1.3.186
 
 // --- Version history ----------------------------------------------------
+// v1.3.186: Every part of the text area can differ per language; borders
 // v1.2.164: No color of the text stands in the code: it comes from the root editor themes
 // v1.2.160: Files with clear names and places
 // v0.2.101: An edge that is switched off has the standard color; brackets
@@ -50,12 +54,13 @@ namespace chrono_text {
 namespace {
 
 constexpr int mostColumnDigits = 5;
+const QString currentLine = QStringLiteral("Current line background colour");
 
 const QString selectionColorKey = QStringLiteral("editor/selected-text-own-color");
 const QString caretShapeKey = QStringLiteral("editor/caret-shape");
 const QString caretBlinksKey = QStringLiteral("editor/caret-blinks");
 const QString blinkRateKey = QStringLiteral("editor/caret-blink-rate");
-const QString lineMarkKey = QStringLiteral("editor/current-line");
+const QString highlightsLineKey = QStringLiteral("editor/current-line");
 const QString frameWidthKey = QStringLiteral("editor/current-line-frame-width");
 const QString wrapsNewTabsKey = QStringLiteral("editor/word-wrap");
 const QString wrapIndentKey = QStringLiteral("editor/word-wrap-indent");
@@ -100,10 +105,19 @@ void applyCaret(ScintillaEditBase *area, const CaretLook &look)
 void applyCurrentLine(ScintillaEditBase *area, const TextTheme &theme, const CaretLook &look)
 {
     // A theme that names no colour for the current line leaves it unmarked.
-    const ThemeStyle *line = theme.global(QStringLiteral("Current line background colour"));
-    const bool isMarked = look.lineMark != CaretLook::None && line != nullptr && line->background.has_value();
-    area->send(SCI_SETCARETLINEFRAME, static_cast<Scintilla::uptr_t>(look.lineMark == CaretLook::Frame ? look.frameWidth : 0));
-    area->send(SCI_SETCARETLINEVISIBLE, isMarked ? 1 : 0);
+    const ThemeStyle *line = look.highlightsLine ? theme.global(currentLine) : nullptr;
+    const std::optional<QColor> background = line == nullptr ? std::nullopt : line->background;
+    const std::optional<QColor> border = line == nullptr ? std::nullopt : line->border;
+    if (background || border) {
+        // Also a line with a frame alone is one that Scintilla marks, so that it draws the line again when the caret leaves it.
+        constexpr Scintilla::sptr_t opaque = Scintilla::sptr_t(0xFF) << 24;
+        area->send(SCI_SETCARETLINELAYER, background ? SC_LAYER_BASE : SC_LAYER_UNDER_TEXT);
+        area->send(SCI_SETELEMENTCOLOUR, SC_ELEMENT_CARET_LINE_BACK, background ? opaque | scintillaColour(*background) : 0);
+    } else {
+        area->send(SCI_SETCARETLINEVISIBLE, 0);
+    }
+    if (auto *own = qobject_cast<TextArea *>(area))
+        own->setLineFrame(border, look.frameWidth);
 }
 
 void applySelectionColor(ScintillaEditBase *area, const TextTheme &theme, bool hasOwnColor)
@@ -112,7 +126,7 @@ void applySelectionColor(ScintillaEditBase *area, const TextTheme &theme, bool h
     for (const int element : {SC_ELEMENT_SELECTION_TEXT, SC_ELEMENT_SELECTION_INACTIVE_TEXT, SC_ELEMENT_SELECTION_SECONDARY_TEXT,
                               SC_ELEMENT_SELECTION_ADDITIONAL_TEXT}) {
         const auto number = static_cast<Scintilla::uptr_t>(element);
-        if (hasOwnColor && selected != nullptr && selected->foreground)
+        if ((hasOwnColor || theme.hasSelectionText) && selected != nullptr && selected->foreground)
             area->send(SCI_SETELEMENTCOLOUR, number, scintillaColour(*selected->foreground) | (Scintilla::sptr_t(0xFF) << 24));
         else
             area->send(SCI_RESETELEMENTCOLOUR, number);
@@ -152,7 +166,9 @@ TextLook keptTextLook(const QSettings *settings)
     caret.shape = keptNumber(*settings, caretShapeKey, caret.shape, CaretLook::Invisible, CaretLook::BlockAfter);
     caret.blinks = settings->value(caretBlinksKey, caret.blinks).toBool();
     caret.blinkRate = keptNumber(*settings, blinkRateKey, caret.blinkRate, CaretLook::fastestBlink, CaretLook::slowestBlink);
-    caret.lineMark = keptNumber(*settings, lineMarkKey, caret.lineMark, CaretLook::None, CaretLook::Frame);
+    // Before 1.3.186 it was one of three: nothing, the background and a frame.
+    constexpr int lastOfThree = 2;
+    caret.highlightsLine = keptNumber(*settings, highlightsLineKey, 1, 0, lastOfThree) != 0;
     caret.frameWidth = keptNumber(*settings, frameWidthKey, caret.frameWidth, 1, CaretLook::widestFrame);
     caret.wrapsNewTabs = settings->value(wrapsNewTabsKey, caret.wrapsNewTabs).toBool();
     caret.wrapIndent = keptNumber(*settings, wrapIndentKey, caret.wrapIndent, CaretLook::AtLeft, CaretLook::Indented);
@@ -184,7 +200,7 @@ void keepCaretLook(QSettings &settings, const CaretLook &look)
     settings.setValue(caretShapeKey, look.shape);
     settings.setValue(caretBlinksKey, look.blinks);
     settings.setValue(blinkRateKey, look.blinkRate);
-    settings.setValue(lineMarkKey, look.lineMark);
+    settings.setValue(highlightsLineKey, look.highlightsLine ? 1 : 0);
     settings.setValue(frameWidthKey, look.frameWidth);
     settings.setValue(wrapsNewTabsKey, look.wrapsNewTabs);
     settings.setValue(wrapIndentKey, look.wrapIndent);
@@ -204,6 +220,13 @@ void keepMarginsLook(QSettings &settings, const MarginsLook &look)
     settings.setValue(borderKey, look.border);
     settings.setValue(foldSignsKey, look.foldSigns);
     settings.setValue(distractionFreeKey, look.distractionFreePart);
+}
+
+bool hasLineFrame(const TextTheme &theme)
+{
+    const auto isFramed = [](const ThemeStyle &style) { return style.name == currentLine && style.border; };
+    return std::any_of(theme.globals.begin(), theme.globals.end(), isFramed)
+           || std::any_of(theme.lexers.begin(), theme.lexers.end(), [&](const LexerTheme &each) { return std::any_of(each.globals.begin(), each.globals.end(), isFramed); });
 }
 
 QList<int> edgeColumns(const QString &typed)

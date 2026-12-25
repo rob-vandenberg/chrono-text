@@ -36,9 +36,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// tab_commands.cpp 1.1.153
+// tab_commands.cpp 1.3.186
 
 // --- Version history ----------------------------------------------------
+// v1.3.186: High contrast, and Custom with the UI colors of an imported VS Code theme
 // v1.1.153: Light or dark from the colour table of the library
 // v1.0.133: Uses the Chrono C++ library
 // v0.2.94: The color squares are shared
@@ -97,7 +98,10 @@ bool TabCommands::eventFilter(QObject *watched, QEvent *event)
 void TabCommands::takeColors()
 {
     const QPalette palette = m_parts.tabs->palette();
-    m_colors = tab_look::colorsOf(m_parts.styler->theme(), coloursOf(m_parts.tabs).isDark(), palette.color(QPalette::WindowText), palette.color(QPalette::Window));
+    const ColourTable &table = coloursOf(m_parts.tabs);
+    constexpr double highContrast = 7;
+    m_colors = tab_look::colorsOf(m_parts.styler->theme(), table.isDark(), palette.color(QPalette::WindowText), palette.color(QPalette::Window),
+                                  table.isHighContrast() ? highContrast : tab_look::readableContrast);
     m_parts.tabs->setColors(m_colors);
     for (int number = 0; number < Document::tabColors; ++number)
         m_actions.at(static_cast<Command>(static_cast<int>(Command::TabColor1) + number))->setIcon(colorSquare(m_colors[static_cast<std::size_t>(number)]));

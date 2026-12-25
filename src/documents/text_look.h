@@ -26,9 +26,10 @@ class QSettings;
 class ScintillaEditBase;
 
 // --- Version ------------------------------------------------------------
-// text_look.h 1.2.162
+// text_look.h 1.3.186
 
 // --- Version history ----------------------------------------------------
+// v1.3.186: High-contrast light and dark, borders in themes
 // v1.2.162: Comment: the window is called Preferences
 // v0.2.81: The empty part of Distraction Free
 // v0.2.80: Word wrap, the signs to fold and the symbols
@@ -43,7 +44,6 @@ struct TextTheme;
 // its default. Pixels are those of the text area, which the UI scaling leaves alone.
 struct CaretLook {
     enum Shape { Invisible, Thin, Medium, Thick, Block, BlockAfter };  // the first four are the width in pixels
-    enum LineMark { None, Background, Frame };
     static constexpr int slowestBlink = 2500;
     static constexpr int fastestBlink = 50;
     static constexpr int blinkStep = 50;
@@ -52,7 +52,7 @@ struct CaretLook {
     int shape = Thin;
     bool blinks = true;
     int blinkRate = 600;  // milliseconds
-    int lineMark = Background;
+    bool highlightsLine = true;  // the line with the caret has the background and the frame of the theme
     int frameWidth = 1;
     enum WrapIndent { AtLeft, Aligned, Indented };  // where the rest of a wrapped line starts
     bool wrapsNewTabs = false;
@@ -97,6 +97,9 @@ void keepMarginsLook(QSettings &settings, const MarginsLook &look);
 
 // The columns in what the user typed, each once, in the order typed.
 QList<int> edgeColumns(const QString &typed);
+
+// Whether the theme has a frame for the line with the caret, in any language.
+bool hasLineFrame(const TextTheme &theme);
 
 // Gives a text area the look; after the theme, whose colours it uses. Not the border, which is around the text area.
 void applyTextLook(ScintillaEditBase *area, const TextTheme &theme, const TextLook &look);

@@ -26,9 +26,10 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// text_theme.h 1.2.160
+// text_theme.h 1.3.186
 
 // --- Version history ----------------------------------------------------
+// v1.3.186: Every part of the text area can differ per language; borders
 // v1.2.160: Files with clear names and places
 // v1.2.155: Themes are JSON files with layers; a theme says whether it is dark
 // v1.0.148: lineSpacing in place of lineHeight
@@ -53,6 +54,8 @@ struct ThemeStyle {
     // A colour that does not count (colorStyle, or no attribute) is empty: the Default Style's colour stays.
     std::optional<QColor> foreground;
     std::optional<QColor> background;
+    // The color of its frame; empty: none. Only this program's themes have it.
+    std::optional<QColor> border;
     // Whether the file gives it a font, be it an empty one; the named colours have none.
     bool hasFont = false;
     // Empty: the Default Style's font.
@@ -66,6 +69,8 @@ struct ThemeStyle {
     QString extraWords;
     // Only of the Default Style, and only in this program's themes: the room between the lines, line_spacing. Empty: none.
     std::optional<int> lineSpacing;
+    // The font is that of the root theme of the program: a computer without it has the program's own font in its place.
+    bool hasFontOfProgram = false;
 
     bool operator==(const ThemeStyle &) const = default;
     // Sets foreground and background again after a change of the written ones.
@@ -79,6 +84,9 @@ struct LexerTheme {
     // The user's own extra extensions, which come first when a file's language is recognised.
     QStringList extensions;
     std::vector<ThemeStyle> styles;
+    // The global styles that differ for this language, complete.
+    std::vector<ThemeStyle> globals;
+    bool hasSelectionText = false;  // the text color of what is selected is its own
     // The theme file doesn't have the language: its styles come from those of others (derived_styles.h).
     bool isDerived = false;
 
@@ -90,11 +98,14 @@ struct TextTheme {
     std::vector<LexerTheme> lexers;
     std::vector<ThemeStyle> globals;
     bool isDark = false;  // for the dark mode
+    bool hasSelectionText = false;  // selected text has the color of the theme, whatever Preferences says
 
     // The styles of a language; null when the theme has none.
     const LexerTheme *lexer(const QString &name) const;
     // A global style by its name; null when the theme has none.
     const ThemeStyle *global(const QString &name) const;
+    // The theme as a text in that language shows it: its own global styles in the place of those of all languages.
+    TextTheme of(const QString &language) const;
 
     // The colours of normal text, and those of a global style. A style that the theme doesn't have, or whose colour is
     // switched off, has the colour of normal text: never one of the text area's own, of the desktop or of another theme.
@@ -102,6 +113,8 @@ struct TextTheme {
     QColor normalBackground() const;
     QColor textOf(const QString &name) const;
     QColor backgroundOf(const QString &name) const;
+    // The color of the frame of a global style; nothing when it has none.
+    std::optional<QColor> borderOf(const QString &name) const;
     // Of the whole text: the room between the lines, line_spacing.
     int lineSpacing() const;
     bool operator==(const TextTheme &) const = default;
@@ -111,6 +124,8 @@ namespace text_themes {
 
 inline const QString lightDefault = QStringLiteral("chrono-light.json");
 inline const QString darkDefault = QStringLiteral("chrono-dark.json");
+inline const QString highContrastLightDefault = QStringLiteral("chrono-high-contrast-light.json");
+inline const QString highContrastDarkDefault = QStringLiteral("chrono-high-contrast.json");
 
 // The theme a saved setting names: the defaults of before 0.2.123 are the new defaults, and a file of before 1.2.155 is now a JSON file.
 QString savedName(const QString &name);

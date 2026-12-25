@@ -38,9 +38,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_switched_off_colors.cpp 1.2.174
+// test_switched_off_colors.cpp 1.3.186
 
 // --- Version history ----------------------------------------------------
+// v1.3.186: High-contrast light and dark, borders in themes
 // v1.2.174: A window that is high enough
 // v1.2.172: Also runs on Windows
 // v1.2.160: Files with clear names and places
@@ -196,11 +197,10 @@ void TestSwitchedOffColors::aMarkWithoutAColorShowsTheOneBelow()
 {
     ask(SCI_GOTOPOS, 7);  // another line than the marks
     text_marks::Palette palette;
-    palette.fill(text_marks::noColor);
     const QColor without = colorBehind(area(), 0);
     text_marks::add(area(), 2, {0, 2}, palette);
     QCOMPARE(colorBehind(area(), 0), without);
-    palette[0] = 0x0000FF;
+    palette[0].color = 0x0000FF;
     text_marks::add(area(), 1, {0, 2}, palette);
     const QColor below = colorBehind(area(), 0);
     QVERIFY(below != without);

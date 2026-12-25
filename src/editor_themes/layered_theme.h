@@ -10,9 +10,10 @@
 #include <optional>
 
 // --- Version ------------------------------------------------------------
-// layered_theme.h 1.2.160
+// layered_theme.h 1.3.186
 
 // --- Version history ----------------------------------------------------
+// v1.3.186: Every part of the text area can differ per language; borders
 // v1.2.160: Files with clear names and places
 // v1.2.155: The root has colors of its own for parts that have no standard color; the standard colors are among the general parts of the complete theme
 // v1.2.154: Initial release
@@ -24,14 +25,16 @@ struct TextTheme;
 // What a theme itself gives to one part. An empty value has its box off: the layer above decides.
 struct PartValues {
     // The values that a changed copy of a shipped theme takes away.
-    enum Value { Text = 1, Background = 2, Font = 4, Size = 8, Style = 16, LineSpacing = 32 };
+    enum Value { Text = 1, Background = 2, Font = 4, Size = 8, Style = 16, LineSpacing = 32, Border = 64 };
 
     std::optional<QColor> text;
     std::optional<QColor> background;
+    std::optional<QColor> border;  // the frame of a part that can have one
     std::optional<QString> font;
     std::optional<int> size;   // in points
     std::optional<int> style;  // bits: 1 bold, 2 italic, 4 underline
     std::optional<int> lineSpacing;  // of normal text alone
+    // Those that a changed copy takes away from its shipped theme; in a theme of its own those that are off, whatever the root theme has.
     int takenAway = 0;
 
     bool isEmpty() const { return *this == PartValues(); }
@@ -40,6 +43,8 @@ struct PartValues {
 
 struct LanguageValues {
     std::map<int, PartValues> parts;
+    // The parts of the whole text area for this language alone, by their names as in LayeredTheme.
+    std::map<QString, PartValues> general;
     // Extra words of the user, by the list of words they belong to. Empty words, and empty extensions, are those that a changed copy takes away.
     std::map<QString, QString> words;
     std::optional<QStringList> extensions;
@@ -58,6 +63,8 @@ struct LayeredTheme {
     std::map<QString, PartValues> general;  // by the name of the part, "Default Style" for normal text
     std::map<StandardColor, PartValues> standard;
     std::map<QString, LanguageValues> languages;
+    // Whether selected text has the text color of the theme, also while Preferences says that it keeps its own.
+    std::optional<bool> hasSelectionText;
 
     bool operator==(const LayeredTheme &) const = default;
 };
@@ -79,7 +86,7 @@ LayeredTheme withChanges(const LayeredTheme &shipped, const LayeredTheme &change
 std::optional<QColor> above(const LayeredTheme &theme, const QString &language, int number, std::optional<QColor> PartValues::*color);
 
 // The layer that a color of a language comes from.
-enum class Source { Itself, StandardColor, NormalText, Program };
+enum class Source { Itself, StandardColor, NormalTextOfLanguage, NormalText, Program };
 Source sourceOf(const LayeredTheme &theme, const QString &language, int number, std::optional<QColor> PartValues::*color);
 
 } // namespace layered_theme

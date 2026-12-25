@@ -31,9 +31,10 @@ class QComboBox;
 class QSettings;
 
 // --- Version ------------------------------------------------------------
-// theme_choice_page.h 1.2.160
+// theme_choice_page.h 1.3.186
 
 // --- Version history ----------------------------------------------------
+// v1.3.186: Two kinds of high contrast, and Custom with the UI colors of an imported VS Code theme
 // v1.2.160: Files with clear names and places
 // v1.2.155: The names of the themes in a settings file of before
 // v1.0.148: Line spacing; showFontFields
@@ -59,8 +60,11 @@ namespace chrono_text {
 
 class FontFamilyList;
 
-// The themes the settings keep for light and dark mode; the defaults when there are none.
+// The themes the settings keep for each mode; the defaults when there are none.
 ModeThemes keptModeThemes(const QSettings *settings);
+void keepModeThemes(QSettings &settings, const ModeThemes &themes);
+// The setting with the theme of a mode.
+const QString &themeKeyOf(TextMode mode);
 // In the settings of a file of Export: the themes by the names that their files have now.
 void nameThemeFiles(QVariantMap &values);
 // A theme that is gone is no longer kept: its mode has its default theme again.
@@ -87,6 +91,8 @@ public:
 
     QComboBox *lightList() const;
     QComboBox *darkList() const;
+    QComboBox *highContrastLightList() const { return m_highContrastLight; }
+    QComboBox *highContrastDarkList() const { return m_highContrastDark; }
     QComboBox *familyList() const { return m_family; }
     QSpinBox *sizeBox() const { return m_size; }
     QSpinBox *lineSpacingBox() const { return m_lineSpacing; }
@@ -125,6 +131,8 @@ private:
     QStringList m_missing;  // the themes that an import names and that aren't there
     QComboBox *m_light;
     QComboBox *m_dark;
+    QComboBox *m_highContrastLight;
+    QComboBox *m_highContrastDark;
     TextFont m_shown;  // in the tabs at once
     TextFont m_savedFont;  // until Apply or OK
     QComboBox *m_family;

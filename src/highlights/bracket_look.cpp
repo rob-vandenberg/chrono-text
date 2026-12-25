@@ -19,16 +19,19 @@
 
 #include "editor_themes/part_colors.h"
 #include "editor_themes/text_theme.h"
+#include "highlights/mark_look.h"
 
 #include <ScintillaEditBase.h>
 #include <Scintilla.h>
 
 #include <algorithm>
+#include <utility>
 
 // --- Version ------------------------------------------------------------
-// bracket_look.cpp 1.2.160
+// bracket_look.cpp 1.3.186
 
 // --- Version history ----------------------------------------------------
+// v1.3.186: High-contrast light and dark, borders in themes
 // v1.2.160: Files with clear names and places
 // v0.2.101: Initial release
 
@@ -58,7 +61,7 @@ BracketLook::BracketLook(ScintillaEditBase *area)
     , m_area(area)
 {
     // The marks are in the text, so also those of another area.
-    for (const int each : {first, second})
+    for (const int each : {first, second, firstFrame, secondFrame})
         ask(m_area, SCI_INDICSETSTYLE, each, INDIC_HIDDEN);
     // The line with the caret is another one, the selection reaches the bracket, or the line is drawn only with the focus.
     connect(m_area, &ScintillaEditBase::updateUi, this, &BracketLook::fill);
@@ -76,6 +79,8 @@ void BracketLook::show(const TextTheme &theme)
     };
     m_pair = offIn(QStringLiteral("Brace highlight style"));
     m_alone = offIn(QStringLiteral("Bad brace colour"));
+    m_border = theme.borderOf(QStringLiteral("Brace highlight style")).value_or(QColor());
+    mark_look::dressFrame(m_area, frame(), m_border);
     dress();
 }
 
@@ -137,7 +142,7 @@ void BracketLook::dress()
 
 bool BracketLook::isOnDrawnLine(Position place) const
 {
-    if (ask(m_area, SCI_GETCARETLINEVISIBLE) == 0 || ask(m_area, SCI_GETCARETLINEFRAME) != 0 || (ask(m_area, SCI_GETFOCUS) == 0 && ask(m_area, SCI_GETCARETLINEVISIBLEALWAYS) == 0)
+    if (ask(m_area, SCI_GETCARETLINEVISIBLE) == 0 || ask(m_area, SCI_GETCARETLINELAYER) != SC_LAYER_BASE || (ask(m_area, SCI_GETFOCUS) == 0 && ask(m_area, SCI_GETCARETLINEVISIBLEALWAYS) == 0)
         || ask(m_area, SCI_LINEFROMPOSITION, place) != ask(m_area, SCI_LINEFROMPOSITION, ask(m_area, SCI_GETCURRENTPOS)))
         return false;
     // Those two go over the line.
@@ -148,6 +153,27 @@ bool BracketLook::isOnDrawnLine(Position place) const
             return false;
     }
     return true;
+}
+
+// A frame around each bracket of a pair.
+void BracketLook::fillFrames()
+{
+    std::vector<Position> wanted;
+    for (const Lit &lit : m_lit) {
+        if (m_border.isValid() && lit.look == STYLE_BRACELIGHT)
+            wanted.push_back(lit.place);
+    }
+    if (m_isKnown && wanted == m_framed)
+        return;
+    m_framed = wanted;
+    ask(m_area, SCI_SETINDICATORCURRENT, frame());
+    ask(m_area, SCI_INDICATORCLEARRANGE, 0, ask(m_area, SCI_GETLENGTH));
+    int value = 0;
+    for (const Position place : wanted) {
+        // Another number for each, so that two brackets beside each other have a frame each.
+        ask(m_area, SCI_SETINDICATORVALUE, ++value);
+        ask(m_area, SCI_INDICATORFILLRANGE, place, 1);
+    }
 }
 
 // The text area leaves out the color of the line behind a lit bracket: it comes back as a mark in that color.
@@ -170,12 +196,13 @@ void BracketLook::fill()
         }
     }
     // Filling tells that the text area changed, which brings us here again.
-    if (m_isKnown && wanted == m_filled)
+    fillFrames();
+    if (std::exchange(m_isKnown, true) && wanted == m_filled)
         return;
-    m_isKnown = true;
     m_filled = wanted;
     ask(m_area, SCI_SETINDICATORCURRENT, m_indicator);
     ask(m_area, SCI_INDICATORCLEARRANGE, 0, ask(m_area, SCI_GETLENGTH));
+    ask(m_area, SCI_SETINDICATORVALUE, 1);
     for (const Position place : wanted)
         ask(m_area, SCI_INDICATORFILLRANGE, place, 1);
 }

@@ -34,9 +34,10 @@
 class ScintillaEditBase;
 
 // --- Version ------------------------------------------------------------
-// theme_sample.h 1.2.164
+// theme_sample.h 1.3.186
 
 // --- Version history ----------------------------------------------------
+// v1.3.186: High-contrast light and dark, borders in themes
 // v1.2.164: The sample of all languages is as high as the page has room for
 // v0.2.100: The margins, indent guides and brackets of the text area in every sample, and everything else in that of All languages
 // v0.2.72: The list of search results
@@ -49,6 +50,7 @@ class QWheelEvent;
 
 namespace chrono_text {
 
+class TextArea;
 class TextStyler;
 
 // A short text in a language, colored with the theme that is edited. A click, or the caret moved by the arrow keys, chooses the
@@ -74,7 +76,7 @@ public:
     // Scrolls to the first place of the part when it is out of view, the sample and the page around it.
     void bringIntoView(const ThemePart &part);
 
-    ScintillaEditBase *textArea() const { return m_area; }
+    ScintillaEditBase *textArea() const;
     // What the sample shows and the user can choose there, in the order of the first places.
     std::vector<ThemePart> parts() const;
     // The part at a place in the text area. It can be of another language, around the sample: that one can't be chosen here.
@@ -114,7 +116,7 @@ private:
 
     QString m_language;
     QByteArray m_resultStyles;
-    ScintillaEditBase *m_area;
+    TextArea *m_area;
     Frames *m_frames;
     SampleMarks m_marks;
     std::unique_ptr<SamplePieces> m_pieces;  // of all languages only

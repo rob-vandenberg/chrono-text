@@ -23,9 +23,10 @@
 #include <optional>
 
 // --- Version ------------------------------------------------------------
-// part_colors.h 1.2.164
+// part_colors.h 1.3.186
 
 // --- Version history ----------------------------------------------------
+// v1.3.186: High-contrast light and dark, borders in themes
 // v1.2.164: No color of the text stands in the code: it comes from the root editor themes
 // v1.2.160: Files with clear names and places
 // v1.2.155: A color that no layer of the theme has is off
@@ -41,7 +42,7 @@ struct ThemeStyle;
 // standard color of what must be seen.
 namespace part_colors {
 
-enum Kind { Text = 1, Background = 2 };  // the bits of a style's counted colours
+enum Kind { Text = 1, Background = 2, Border = 4 };  // the first two are the bits of a style's counted colours
 
 // No layer of the theme has the color.
 bool isOff(const ThemeStyle &style, Kind kind);

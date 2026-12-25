@@ -21,6 +21,7 @@
 #include "chrono/look/program_scale.h"
 #include "editor_themes/text_theme.h"
 #include "import_export/fitting_list.h"
+#include "import_export/color_choices.h"
 #include "import_export/part_tick.h"
 #include "chrono/look/scaled_sizes.h"
 #include "chrono_library.h"
@@ -35,9 +36,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// import_window.cpp 1.2.162
+// import_window.cpp 1.3.186
 
 // --- Version history ----------------------------------------------------
+// v1.3.186: VS Code themes can be imported and exported; a theme whose name exists is overwritten or renamed
 // v1.2.162: Its buttons have the icons of the library
 // v1.2.160: Files with clear names and places
 // v1.2.156: On the shared CDialogWindow; only the list of the parts scrolls
@@ -49,7 +51,7 @@ namespace chrono_text {
 namespace {
 
 constexpr int windowWidth = 460;
-constexpr int mostHeight = 360;  // of the list; a longer one gets a scroll bar
+constexpr int mostHeight = 320;  // of the list; a longer one gets a scroll bar
 constexpr int leastWidth = 240;
 constexpr int betweenParts = 8;
 constexpr int mostProblems = 4;  // files named that can't be imported
@@ -66,16 +68,6 @@ QString nameOf(const ImportedPart &part)
         break;
     }
     return ImportWindow::tr("Theme \"%1\"").arg(text_themes::shownName(part.theme));
-}
-
-QString noteOf(const ImportedPart &part)
-{
-    const QString file = QFileInfo(part.path).fileName();
-    if (part.kind != ImportedPart::Kind::Theme || !QFileInfo::exists(text_themes::ownFile(part.theme)))
-        return file;
-    const QString replaces = QFileInfo::exists(text_themes::shippedFile(part.theme)) ? ImportWindow::tr("Replaces your changes to this theme.")
-                                                                                   : ImportWindow::tr("Replaces your own theme with this name.");
-    return file + QLatin1Char('\n') + replaces;
 }
 
 QString problemOf(const ImportedFile &file)
@@ -122,13 +114,16 @@ ImportWindow::ImportWindow(std::vector<ImportedFile> files, QWidget *parent)
         auto *list = new QVBoxLayout(content);
         list->setContentsMargins(0, 0, 0, 0);
         for (const ImportedPart *part : m_parts) {
-            auto *tick = new PartTick(nameOf(*part), noteOf(*part));
+            auto *tick = new PartTick(nameOf(*part), QFileInfo(part->path).fileName());
             m_ticks.push_back(tick);
             list->addWidget(tick);
         }
         // Only the parts scroll, and only when there are many; what is said above and below them is always whole.
         auto *area = new FittingList(content, leastWidth, mostHeight);
         column->addWidget(area, growing);
+        addScaledSpacing(column, betweenParts);
+        m_colors = new ColorTicks;
+        column->addWidget(m_colors);
     }
     if (!problems.isEmpty()) {
         // A whole folder can be chosen, and the window has to fit on the screen.
@@ -154,6 +149,10 @@ ImportWindow::ImportWindow(std::vector<ImportedFile> files, QWidget *parent)
                 untickOthers(part);
             showImport();
         });
+    }
+    if (m_colors != nullptr) {
+        for (QCheckBox *box : {m_colors->editorColors(), m_colors->uiColors()})
+            connect(box, &QCheckBox::toggled, this, &ImportWindow::showImport);
     }
     showImport();
 }
@@ -198,7 +197,22 @@ void ImportWindow::untickOthers(std::size_t part)
 
 void ImportWindow::showImport()
 {
-    m_import->setEnabled(std::any_of(m_ticks.begin(), m_ticks.end(), [](const PartTick *tick) { return tick->box()->isChecked(); }));
+    bool hasSomething = false;
+    std::vector<const VsCodeTheme *> themes;
+    for (std::size_t part = 0; part < m_parts.size(); ++part) {
+        if (!m_ticks[part]->box()->isChecked())
+            continue;
+        if (m_parts[part]->colors)
+            themes.push_back(&*m_parts[part]->colors);
+        else
+            hasSomething = true;
+    }
+    if (m_colors != nullptr) {
+        m_colors->showFor(themes);
+        for (const QCheckBox *box : {m_colors->editorColors(), m_colors->uiColors()})
+            hasSomething = hasSomething || (box->isEnabled() && box->isChecked());
+    }
+    m_import->setEnabled(hasSomething);
 }
 
 } // namespace chrono_text

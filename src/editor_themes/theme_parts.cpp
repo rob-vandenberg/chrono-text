@@ -8,9 +8,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// theme_parts.cpp 1.2.160
+// theme_parts.cpp 1.3.186
 
 // --- Version history ----------------------------------------------------
+// v1.3.186: High-contrast light and dark, borders in themes
 // v1.2.160: Files with clear names and places
 // v1.2.155: Which of the two colors a part can have
 // v1.2.154: Initial release
@@ -40,7 +41,8 @@ Table read()
         return table;
     const QJsonObject written = QJsonDocument::fromJson(file.readAll()).object();
     for (const QJsonValue &each : written.value(QLatin1String("general")).toArray())
-        table.general.push_back({each[QLatin1String("name")].toString(), each[QLatin1String("number")].toInt(), each[QLatin1String("font")].toBool(), colorsOf(each)});
+        table.general.push_back({each[QLatin1String("name")].toString(), each[QLatin1String("number")].toInt(), each[QLatin1String("font")].toBool(), colorsOf(each),
+                                 each[QLatin1String("border")].toBool()});
     for (const QJsonValue &each : written.value(QLatin1String("languages")).toArray()) {
         Language language{each[QLatin1String("name")].toString(), each[QLatin1String("description")].toString(), {}};
         for (const QJsonValue &part : each[QLatin1String("parts")].toArray()) {

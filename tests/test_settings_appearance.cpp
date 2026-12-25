@@ -56,9 +56,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_settings_appearance.cpp 1.3.177
+// test_settings_appearance.cpp 1.3.186
 
 // --- Version history ----------------------------------------------------
+// v1.3.186: Two kinds of high contrast, and Custom with the UI colors of an imported VS Code theme
 // v1.3.177: The two default themes name Cascadia Mono
 // v1.2.174: The font is free on Windows too
 // v1.2.172: Also runs on Windows
@@ -127,6 +128,8 @@ private slots:
     void selectedTextCanHaveItsOwnColor();
     void theCaretFollowsItsSettings();
     void theCurrentLineFollowsItsSettings();
+    void theFrameOfTheCurrentLineIsDrawnWithItsWidth();
+    void theOldChoiceOfTheCurrentLineIsKept();
     void theLineNumbersAreAsWideAsTheyNeed();
     void theVerticalEdgeFollowsItsColumns();
     void theSpaceAroundTheText();
@@ -321,11 +324,13 @@ void TestSettingsAppearance::theSectionsStandInTheirOrder()
     // Appearance itself has no page.
     m_preferences->window()->setCurrentSection(1);
     QCOMPARE(m_preferences->window()->currentSection(), 2);
-    QCOMPARE(section()->groupCount(), 4);
+    QCOMPARE(section()->groupCount(), 6);
     QCOMPARE(section()->groupHeading(0)->text(), QString("Theme in light mode"));
     QCOMPARE(section()->groupHeading(1)->text(), QString("Theme in dark mode"));
-    QCOMPARE(section()->groupHeading(2)->text(), QString("Text area font"));
-    QCOMPARE(section()->groupHeading(3)->text(), QString("Text area scaling"));
+    QCOMPARE(section()->groupHeading(2)->text(), QString("Theme in high-contrast light"));
+    QCOMPARE(section()->groupHeading(3)->text(), QString("Theme in high-contrast dark"));
+    QCOMPARE(section()->groupHeading(4)->text(), QString("Text area font"));
+    QCOMPARE(section()->groupHeading(5)->text(), QString("Text area scaling"));
 }
 
 void TestSettingsAppearance::theTitleOfTheFontFollowsTheLanguageAndIsFound()
@@ -341,22 +346,32 @@ void TestSettingsAppearance::theTitleOfTheFontFollowsTheLanguageAndIsFound()
     };
     m_preferences->window()->searchField()->setText("Text area font");
     QCOMPARE(m_preferences->window()->currentSection(), 2);
-    QCOMPARE(section()->groupHeading(2)->text().remove(QRegularExpression("<[^>]*>")), QString("Text area font"));
+    QCOMPARE(section()->groupHeading(4)->text().remove(QRegularExpression("<[^>]*>")), QString("Text area font"));
     m_preferences->window()->searchField()->clear();
     OneTitle oneTitle;
     QVERIFY(QCoreApplication::installTranslator(&oneTitle));
     QCoreApplication::processEvents();
-    QCOMPARE(section()->groupHeading(2)->text(), QString("Lettertype"));
+    QCOMPARE(section()->groupHeading(4)->text(), QString("Lettertype"));
     QCoreApplication::removeTranslator(&oneTitle);
     QCoreApplication::processEvents();
-    QCOMPARE(section()->groupHeading(2)->text(), QString("Text area font"));
+    QCOMPARE(section()->groupHeading(4)->text(), QString("Text area font"));
 }
 
 void TestSettingsAppearance::theListsHoldEveryTheme()
 {
     // Each mode has the themes made for it.
-    QCOMPARE(section()->lightList()->count(), 6);
-    QCOMPARE(section()->darkList()->count(), 19);
+    QCOMPARE(section()->lightList()->count(), 7);
+    QCOMPARE(section()->darkList()->count(), 20);
+    // High contrast has the dark ones, its own first.
+    QCOMPARE(section()->highContrastDarkList()->count(), 20);
+    QCOMPARE(section()->highContrastDarkList()->itemText(0), QString("Chrono High Contrast"));
+    QCOMPARE(section()->highContrastDarkList()->currentText(), QString("Chrono High Contrast"));
+    QVERIFY(section()->highContrastDarkList()->findText("Obsidian") > 0);
+    QVERIFY(section()->highContrastDarkList()->findText("Solarized-light") < 0);
+    QCOMPARE(section()->highContrastLightList()->count(), 7);
+    QCOMPARE(section()->highContrastLightList()->itemText(0), QString("Chrono High Contrast Light"));
+    QCOMPARE(section()->highContrastLightList()->currentText(), QString("Chrono High Contrast Light"));
+    QVERIFY(section()->highContrastLightList()->findText("Obsidian") < 0);
     QCOMPARE(section()->lightList()->itemText(0), QString("Chrono Light"));
     QCOMPARE(section()->lightList()->currentText(), QString("Chrono Light"));
     QCOMPARE(section()->darkList()->currentText(), QString("Chrono Dark"));
@@ -365,7 +380,7 @@ void TestSettingsAppearance::theListsHoldEveryTheme()
     writeTheme("My own.json", "{}");
     writeTheme("Zenburn.json", "{}");
     const QStringList names = text_themes::names();
-    QCOMPARE(names.size(), 26);
+    QCOMPARE(names.size(), 28);
     QVERIFY(names.contains("My own.json"));
 }
 
@@ -392,6 +407,18 @@ void TestSettingsAppearance::theChoiceForTheOtherModeWaitsForThatMode()
     QCOMPARE(background(), colour(0xFF, 0xFF, 0xFF));
     m_window->textStyler()->showDark(true);
     QCOMPARE(background(), colour(0x29, 0x31, 0x34));
+    // High contrast has a choice of its own.
+    m_window->textStyler()->showMode(chrono_text::TextMode::HighContrastDark);
+    QCOMPARE(background(), colour(0, 0, 0));
+    choose(section()->highContrastDarkList(), "Obsidian");
+    QCOMPARE(background(), colour(0x29, 0x31, 0x34));
+    section()->save();
+    QCOMPARE(m_settings->value("editor/high-contrast-dark-colors").toString(), QString("Obsidian.json"));
+    choose(section()->highContrastDarkList(), "Zenburn");
+    section()->revert();
+    QCOMPARE(section()->highContrastDarkList()->currentText(), QString("Obsidian"));
+    section()->restoreDefaults();
+    QCOMPARE(background(), colour(0, 0, 0));
     m_window->textStyler()->showDark(false);
     QCOMPARE(background(), colour(0xFF, 0xFF, 0xFF));
 }
@@ -497,17 +524,51 @@ void TestSettingsAppearance::theCaretFollowsItsSettings()
 void TestSettingsAppearance::theCurrentLineFollowsItsSettings()
 {
     QCOMPARE(ask(SCI_GETCARETLINEVISIBLE), 1);
-    QCOMPARE(ask(SCI_GETCARETLINEFRAME), 0);
+    QVERIFY(caretPage()->lineBox()->isChecked());
+    // A theme without a frame: there is nothing that has this width.
     QVERIFY(!caretPage()->frameWidthBox()->isEnabled());
-    caretPage()->lineChoice()->button(CaretLook::Frame)->click();
+    m_window->textStyler()->showMode(chrono_text::TextMode::HighContrastDark);
     QVERIFY(caretPage()->frameWidthBox()->isEnabled());
-    QCOMPARE(ask(SCI_GETCARETLINEFRAME), 1);
-    caretPage()->frameWidthBox()->setValue(4);
-    QCOMPARE(ask(SCI_GETCARETLINEFRAME), 4);
-    caretPage()->lineChoice()->button(CaretLook::None)->click();
+    caretPage()->lineBox()->click();
+    QVERIFY(!caretPage()->frameWidthBox()->isEnabled());
     QCOMPARE(ask(SCI_GETCARETLINEVISIBLE), 0);
     m_window->textStyler()->showDark(true);  // also with another theme
     QCOMPARE(ask(SCI_GETCARETLINEVISIBLE), 0);
+    caretPage()->lineBox()->click();
+    QCOMPARE(ask(SCI_GETCARETLINEVISIBLE), 1);
+    QVERIFY(!caretPage()->frameWidthBox()->isEnabled());
+}
+
+void TestSettingsAppearance::theFrameOfTheCurrentLineIsDrawnWithItsWidth()
+{
+    m_window->textStyler()->showMode(chrono_text::TextMode::HighContrastDark);
+    ScintillaEditBase *area = m_window->textArea();
+    area->send(SCI_SETTEXT, 0, reinterpret_cast<Scintilla::sptr_t>("one\ntwo\nthree"));
+    area->send(SCI_GOTOLINE, 1);
+    area->send(SCI_SETCARETLINEVISIBLEALWAYS, 1);
+    const QColor frame = *m_window->textStyler()->theme().borderOf("Current line background colour");
+    const auto rowsInFrame = [&] {
+        const QImage picture = area->viewport()->grab().toImage();
+        const int height = ask(SCI_TEXTHEIGHT, 1);
+        int rows = 0;
+        while (rows < height && picture.pixelColor(picture.width() / 2, int((height + rows) * picture.devicePixelRatio())) == frame)
+            ++rows;
+        return rows;
+    };
+    QCOMPARE(rowsInFrame(), 1);
+    caretPage()->frameWidthBox()->setValue(3);
+    QCOMPARE(rowsInFrame(), 3);
+    caretPage()->lineBox()->click();
+    QCOMPARE(rowsInFrame(), 0);
+}
+
+void TestSettingsAppearance::theOldChoiceOfTheCurrentLineIsKept()
+{
+    for (const auto &[old, isOn] : {std::pair(0, false), std::pair(1, true), std::pair(2, true)}) {
+        QSettings settings(QDir(m_settings->fileName() + ".old").path(), QSettings::IniFormat);
+        settings.setValue("editor/current-line", old);
+        QCOMPARE(chrono_text::keptTextLook(&settings).caret.highlightsLine, isOn);
+    }
 }
 
 void TestSettingsAppearance::theLineNumbersAreAsWideAsTheyNeed()
@@ -591,7 +652,7 @@ void TestSettingsAppearance::theLookIsKeptDiscardedAndRestored()
 {
     const auto changeAll = [this] {
         caretPage()->shapeList()->setCurrentIndex(CaretLook::Block);
-        caretPage()->lineChoice()->button(CaretLook::Frame)->click();
+        caretPage()->lineBox()->click();
         caretPage()->frameWidthBox()->setValue(3);
         marginsPage()->lineNumbersBox()->click();
         marginsPage()->edgeField()->setText("72");
@@ -613,7 +674,7 @@ void TestSettingsAppearance::theLookIsKeptDiscardedAndRestored()
     startProgram();
     QVERIFY(m_window->textStyler()->look() == changed);
     QCOMPARE(ask(SCI_GETMARGINWIDTHN, 0), 0);
-    QCOMPARE(ask(SCI_GETCARETLINEFRAME), 3);
+    QCOMPARE(m_window->textStyler()->look().caret.frameWidth, 3);
     QCOMPARE(marginsPage()->edgeField()->text(), QString("72"));
     QVERIFY(!m_preferences->window()->hasChanges());
     caretPage()->restoreDefaults();  // the open page only

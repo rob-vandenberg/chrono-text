@@ -26,11 +26,11 @@ The rows stand in the order of building; a number only names a step.
 | 16 | Macros: recording, playing back and saving | Done (0.2.108) |
 | 20 | The system tray icon and sounds, with their settings | Done |
 | 22 | More than one Chrono Text at the same time | Done (0.3.127) |
-| 37 | The UI theme: the UI colour table, per-window colours, UI theme files, the UI Editor program and a high-contrast UI theme | In progress: 37.1 to 37.5 are done |
+| 37 | The UI theme: the UI colour table, per-window colours, UI theme files, the UI Editor program and a high-contrast UI theme | Done |
 | 38 | A Windows twin of Chrono Text, the testbed for the library's Windows twin (decision 300). | Done: part A, it builds and starts there (1.2.172), part B, everything it can do on Linux (1.2.174), and part C, the setup (1.3.175) |
 | 41 | Chrono Text in the 12 other languages of the library: Danish, German, British English, Spanish, French, Italian, Dutch, Norwegian, Portuguese, Finnish, Swedish and Japanese | Done (1.3.176) |
 | 39 | The class tree says what each window is (decision 593): CSettingsWindow with what windows of settings share, and on it CPreferencesWindow (Preferences) and CShortcutsWindow; CThemeEditor becomes ThemeEditorWindow. The user notices nothing | Done (1.2.159) |
-| 26 | Themes of our own, Chrono Dark and Chrono Light, with standard colors that all languages follow. All color themes that come with the program are made new, from a list of their basic colors. Import of themes of another editor, as it exports them. Each theme file says whether it is light or dark, and the choice of the light or dark theme lists only that kind | In progress |
+| 26 | Themes of our own, Chrono Dark and Chrono Light, with standard colors that all languages follow. All color themes that come with the program are made new, from a list of their basic colors. Import of themes of another editor, as it exports them. Each theme file says whether it is light or dark, and the choice of the light or dark theme lists only that kind | Done |
 | 27 | Three sets of shortcuts to choose from: those of the reference program, those of VS Code, and a set of our own in which the easiest keys go to what is used most | Not started |
 | 28 | Check for updates and install them, as code shared by every Chrono program | Done (1.0.135; a box for each step in 1.2.156) |
 | 40 | Messages in the space above the buttons of a window, where a window has one | Done (1.2.162) |
@@ -97,10 +97,10 @@ The parts:
       Every element uses an existing colour where the meaning is the same; new colours (the splitter bar, the group
       row background, and any the samples need) are listed in the report for the owner to strike. Many changes are
       expected once the owner sees it working.
-37.6. **A high-contrast UI theme**, for monitors of the visually impaired (decision 212).
+37.6. **A high-contrast UI theme**, for monitors of the visually impaired (decision 212); two of them, light and dark (decision 697). Done in 1.3.186.
 37.7. **The meeting point with step 26, last:** import and export of UI themes, alone or merged with an editor theme
       into one file, told apart by their section names (decisions 274, 277). Export asks the format: JSON for VS
-      Code, XML for the reference program (decisions 275, 276).
+      Code, XML for the reference program (decisions 275, 276). Done in 1.3.186.
 
 ## Step 26 in detail: the layered editor themes
 
@@ -109,9 +109,8 @@ editor theme only; the UI theme is step 37 (decision 277). The full description 
 the description of the layers, a private document. Each part below gets its own changelist, "Proceed" and release, so
 the owner can stop after any part. The first part raises y in the version: 1.2.x (decision 236).
 
-State (1.2.164): the program uses the layered themes. Done: the root themes and the layers of 26.1 for colours, 26.2, 26.5, 26.7,
-and of 26.8 the reference program's format in both directions. The themes in the user's folder are converted once. Still
-to do: 26.3, 26.4 (with MS-DOS Style's font), VS Code's format of 26.8, and 26.9.
+State (1.3.186): done, all parts. 26.4 was done in 1.3.179 and 26.6 in 1.2.155; 26.3, the font of MS-DOS Style, VS Code's format
+of 26.8 and 26.9 came with 1.3.186.
 
 26.1. **The root layer.** A built-in theme inside the program, not a file, with a dark set and a light set, chosen by
       the brightness of the theme's background; without any theme file the program is still usable (decision 151.2,
