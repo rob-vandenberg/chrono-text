@@ -33,9 +33,10 @@
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// added_shortcuts.cpp 0.2.107
+// added_shortcuts.cpp 2.0.187
 
 // --- Version history ----------------------------------------------------
+// v2.0.187: One import and one export for every Chrono program
 // v0.2.107: The macros of the file
 // v0.2.105: Its keys win, or come in only when they are free
 // v0.2.104: What every import of shortcuts does stands in imported_shortcuts
@@ -261,7 +262,7 @@ std::optional<AddedShortcuts> readAddedShortcuts(const QByteArray &bytes)
     return hasPart && !xml.hasError() ? std::optional(added) : std::nullopt;
 }
 
-CImportedSettings withAdded(const AddedShortcuts &added, const KeyboardCommands &commands, ImportChoices choices)
+CImportedSettings withAdded(const AddedShortcuts &added, const KeyboardCommands &commands)
 {
     QHash<QString, QString> names = imported_shortcuts::names(commands);
     int missing = 0;
@@ -291,7 +292,7 @@ CImportedSettings withAdded(const AddedShortcuts &added, const KeyboardCommands 
         if (each.key.key || !each.key.isKnown)
             changes.push_back(changed);
     }
-    const merged_keys::Result merged = choices.overwrites ? merged_keys::overwriting(commands, base, changes, names) : merged_keys::adding(commands, base, changes, names);
+    const merged_keys::Result merged = merged_keys::overwriting(commands, base, changes, names);
     QStringList others;
     for (const auto &[count, sentence] : {std::pair(missing, QT_TRANSLATE_NOOP("Import", "Commands that Chrono Text doesn't have: %1.")),
                                           std::pair(added.plugins, QT_TRANSLATE_NOOP("Import", "Commands of plugins: %1.")),

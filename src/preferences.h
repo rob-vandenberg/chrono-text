@@ -22,15 +22,14 @@
 #include "chrono/sections_window/c_settings_file.h"
 #include "chrono/sections_window/pages/c_general_section.h"
 
-#include <QHash>
 #include <QObject>
 #include <QPointer>
 
 #include <functional>
 #include <memory>
 #include <utility>
-#include <vector>
 
+class CImportExport;
 class CSettingsPart;
 class CShortcutsWindow;
 class CSectionsWindow;
@@ -39,9 +38,10 @@ class MainWindow;
 class QSettings;
 
 // --- Version ------------------------------------------------------------
-// preferences.h 1.3.186
+// preferences.h 2.0.187
 
 // --- Version history ----------------------------------------------------
+// v2.0.187: One import and one export for every Chrono program
 // v1.3.186: Two kinds of high contrast, and Custom with the UI colors of an imported VS Code theme
 // v1.2.162: Comment: the window is called Preferences
 // v1.2.159: The Theme Editor is ThemeEditorWindow
@@ -63,11 +63,6 @@ namespace chrono_text {
 class Appearance;
 class ThemeEditorWindow;
 class EditMacrosWindow;
-class CustomColorsPart;
-class ImportAndExport;
-struct ColorChoices;
-struct ImportedColors;
-
 // Settings › Preferences...: opens the Preferences window with Chrono Text's sections, and hands the program's language,
 // theme and UI scaling to its General section. Settings › Keyboard Shortcuts... and Settings › Theme Editor... open their own windows.
 class Preferences : public QObject, public CGeneralProgram
@@ -97,7 +92,7 @@ public:
     ThemeEditorWindow *themeEditor() const;
 
     // File › Import... and File › Export....
-    ImportAndExport &importAndExport() { return *m_importAndExport; }
+    CImportExport &importExport() { return *m_importExport; }
 
     QList<Language> languages() const override;
     QString language() const override;
@@ -105,9 +100,7 @@ public:
     void setLanguage(const QString &code) override;
     Theme theme() const override;
     void setTheme(Theme theme) override;
-    CustomTheme customTheme() const override;
-    bool isCustomThemeNew() const override;
-    void putBackCustomTheme() override;
+    CCustomUiTheme &customTheme() override;
     int scale() const override;
     void setScale(int percent) override;
     void save() override;
@@ -124,24 +117,16 @@ protected:
 
 private:
     static Theme themeOf(chrono_text::Theme theme);
-    // The second: its parts about themes, for settleImported().
-    std::pair<CSettingsWindow *, std::vector<const CSettingsPart *>> makeWindow();
+    // The second: its part about themes, for settleImported().
+    std::pair<CSettingsWindow *, const CSettingsPart *> makeWindow();
     CShortcutsWindow *makeShortcuts();
-    // What Export and Import take along besides the pages. Returns those about themes.
-    std::vector<const CSettingsPart *> addParts(CSettingsWindow &window);
-    // What a file for Import in the Preferences window has, for that window.
-    CImportedSettings readFile(const QString &path, ColorChoices choices, CSettingsWindow &window, CustomColorsPart &customColors) const;
-    // The settings in use with these colors in their place.
-    static CImportedSettings withColors(const ImportedColors &colors, const CSettingsWindow &window, CustomColorsPart &customColors);
-    // Opens the Preferences window with the imported colors, as changes that are not saved.
-    void showImported(const ImportedColors &colors);
-    void giveUiColors(ThemeEditorWindow &editor);
-    // An import shows other themes, which the Theme Editor would hide: it closes, after its question about unsaved changes.
+    void makeImportExport();
+    // What Export and Import take along besides the pages. Returns that about themes.
+    const CSettingsPart *addParts(CSettingsWindow &window);
+    // After its question about unsaved changes; false when it stays open.
     bool closeThemeEditor();
-    // Asks about the unsaved changes in every open window, before File › Import... puts others in their place.
-    bool settleAll();
-    // The window works on what Import brought: that is saved first, after a question. False when the user doesn't want to.
-    bool settleImported(const std::vector<const CSettingsPart *> &parts, const QString &question);
+    // The Theme Editor works on what Import brought: that is saved first, after a question. False when the user doesn't want to.
+    bool settleImported();
     // The keys to the search field and the sections, and those of the UI scaling, are the user's, and a change counts at once.
     void giveKeys(CSectionsWindow &window, const std::function<void(int direction)> &stepScale);
 
@@ -152,10 +137,8 @@ private:
     QPointer<CShortcutsWindow> m_shortcuts;
     QPointer<ThemeEditorWindow> m_themeEditor;
     QPointer<EditMacrosWindow> m_macros;
-    QHash<CSettingsWindow *, CustomColorsPart *> m_customColors;  // of each window there is
-    chrono_text::Theme m_beforeImport{};  // the theme before the Theme Editor imported UI colors
-    std::vector<const CSettingsPart *> m_themeParts;  // of the open Preferences window
-    std::unique_ptr<ImportAndExport> m_importAndExport;
+    const CSettingsPart *m_themePart = nullptr;  // of the open Preferences window
+    std::unique_ptr<CImportExport> m_importExport;
     bool m_resetting = false;
 };
 

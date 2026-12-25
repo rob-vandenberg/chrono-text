@@ -220,7 +220,7 @@ msgctxt "DesktopOpener|"
 msgid "No terminal was found on this computer."
 msgstr "Der blev ikke fundet en terminal på denne computer."
 
-#: ../src/documents/document.cpp:215
+#: ../src/documents/document.cpp:216
 #, qt-format
 msgctxt "Documents|"
 msgid "new %1"
@@ -290,12 +290,6 @@ msgctxt "Import|"
 msgid "%1 is already used by %2"
 msgstr "%1 bruges allerede af %2"
 
-#: ../src/import_export/merged_keys.cpp:174
-#, qt-format
-msgctxt "Import|"
-msgid "it has the key %1 already"
-msgstr "den har allerede tasten %1"
-
 #: ../src/import_export/imported_shortcuts.cpp:70
 #, qt-format
 msgctxt "Import|"
@@ -357,160 +351,22 @@ msgctxt "Import|"
 msgid "Also not taken over:"
 msgstr "Heller ikke overtaget:"
 
-#: ../src/import_export/import_and_export.cpp:92
-msgctxt "Import|"
-msgid "All files (*)"
-msgstr "Alle filer (*)"
-
-#: ../src/import_export/import_and_export.cpp:92
-msgctxt "Import|"
-msgid "Files of Export (*.json *.jsonc *.xml)"
-msgstr "Filer fra Eksportér (*.json *.jsonc *.xml)"
-
-#: ../src/import_export/import_and_export.cpp:93
-#: ../src/import_export/import_and_export.cpp:258
+#: ../src/import_export/chrono_text_parts.cpp:193
 msgctxt "Import|"
 msgid "Import"
 msgstr "Importér"
 
-#: ../src/import_export/import_and_export.cpp:105
-msgctxt "Import|"
-msgid "Export"
-msgstr "Eksportér"
-
-#: ../src/import_export/import_and_export.cpp:105
-msgctxt "Import|"
-msgid "Choose what you want to export."
-msgstr "Vælg, hvad du vil eksportere."
-
-#: ../src/import_export/import_and_export.cpp:110
-msgctxt "Import|"
-msgid "Export Before Deleting"
-msgstr "Eksportér før sletning"
-
-#: ../src/import_export/import_and_export.cpp:111
-msgctxt "Import|"
-msgid "Choose what to keep in a file before all settings are deleted."
-msgstr "Vælg, hvad du vil beholde i en fil, før alle indstillinger slettes."
-
-#: ../src/import_export/import_and_export.cpp:155
-msgctxt "Import|"
-msgid "The themes for light mode, dark mode and high contrast"
-msgstr "Temaerne til lys tilstand, mørk tilstand og høj kontrast"
-
-#: ../src/import_export/import_and_export.cpp:156
-msgctxt "Import|"
-msgid "The themes for light and dark mode"
-msgstr "Temaerne til lys og mørk tilstand"
-
-#: ../src/import_export/import_and_export.cpp:158
-#: ../src/import_export/import_and_export.cpp:251
-msgctxt "Import|"
-msgid "Settings"
-msgstr "Indstillinger"
-
-#: ../src/import_export/import_and_export.cpp:158
-msgctxt "Import|"
-msgid "With your own keywords and extensions"
-msgstr "Med dine egne nøgleord og filtyper"
-
-#: ../src/import_export/import_and_export.cpp:159
-#: ../src/import_export/import_and_export.cpp:253
-msgctxt "Import|"
-msgid "Keyboard shortcuts"
-msgstr "Tastaturgenveje"
-
-#: ../src/import_export/import_and_export.cpp:159
-msgctxt "Import|"
-msgid "With your custom texts and macros"
-msgstr "Med dine tilpassede tekster og makroer"
-
-#: ../src/import_export/import_and_export.cpp:160
-msgctxt "Import|"
-msgid "Themes"
-msgstr "Temaer"
-
-#: ../src/import_export/import_and_export.cpp:167
+#: ../src/import_export/chrono_text_parts.cpp:113
 #, qt-format
 msgctxt "Import|"
 msgid "Not exported, because their theme files are damaged: %1."
 msgstr "Ikke eksporteret, fordi deres temafiler er beskadigede: %1."
 
-#: ../src/import_export/import_and_export.cpp:245
+#: ../src/import_export/chrono_text_parts.cpp:254
 #, qt-format
 msgctxt "Import|"
 msgid "Theme \"%1\": the file %2 can't be written"
 msgstr "Tema \"%1\": kan ikke skrive filen %2"
-
-#: ../src/import_export/import_and_export.cpp:256
-msgctxt "Import|"
-msgid "Not imported:"
-msgstr "Ikke importeret:"
-
-#: ../src/import_export/import_and_export.cpp:280
-#, qt-format
-msgctxt "Import|"
-msgid "%1: the file %2 can't be written"
-msgstr "%1: kan ikke skrive filen %2"
-
-#: ../src/import_export/imported_file.cpp:163
-msgctxt "Import|"
-msgid "The file can't be read. Nothing was changed."
-msgstr "Kan ikke læse filen. Intet blev ændret."
-
-#: ../src/import_export/imported_file.cpp:165
-#, qt-format
-msgctxt "Import|"
-msgid ""
-"This file has the settings of %1, not those of Chrono Text. Nothing was "
-"changed."
-msgstr ""
-"Denne fil har indstillingerne til %1, ikke til Chrono Text. Intet blev "
-"ændret."
-
-#: ../src/import_export/imported_file.cpp:167
-msgctxt "Import|"
-msgid ""
-"This file has settings. Import it in Preferences, or with File › Import...."
-msgstr ""
-"Denne fil har indstillinger. Importér den i Præferencer eller med Fil › "
-"Importér...."
-
-#: ../src/import_export/imported_file.cpp:169
-msgctxt "Import|"
-msgid ""
-"This file has keyboard shortcuts. Import it in Keyboard Shortcuts, or with "
-"File › Import...."
-msgstr ""
-"Denne fil har tastaturgenveje. Importér den i Tastaturgenveje eller med Fil "
-"› Importér...."
-
-#: ../src/import_export/imported_file.cpp:171
-msgctxt "Import|"
-msgid ""
-"This file has a theme. Import it in the Theme Editor, or with File › "
-"Import...."
-msgstr ""
-"Denne fil har et tema. Importér det i Temaeditor eller med Fil › "
-"Importér...."
-
-#: ../src/import_export/imported_file.cpp:225
-msgctxt "Import|"
-msgid ""
-"This file has no settings of Chrono Text, or it is damaged. Nothing was "
-"changed."
-msgstr ""
-"Denne fil har ingen indstillinger til Chrono Text eller er beskadiget. "
-"Intet blev ændret."
-
-#: ../src/import_export/imported_file.cpp:269
-msgctxt "Import|"
-msgid ""
-"This file has no keyboard shortcuts of Chrono Text, or it is damaged. "
-"Nothing was changed."
-msgstr ""
-"Denne fil har ingen tastaturgenveje til Chrono Text eller er beskadiget. "
-"Intet blev ændret."
 
 #: ../src/import_export/keybindings_file.cpp:130
 #, qt-format
@@ -542,12 +398,12 @@ msgctxt "Import|"
 msgid "Lines that aren't a shortcut: %1."
 msgstr "Linjer, der ikke er en genvej: %1."
 
-#: ../src/import_export/keybindings_file.cpp:230
+#: ../src/import_export/keybindings_file.cpp:216
 msgctxt "Import|"
 msgid "Import Keyboard Shortcuts"
 msgstr "Importér tastaturgenveje"
 
-#: ../src/import_export/keybindings_file.cpp:231
+#: ../src/import_export/keybindings_file.cpp:217
 msgctxt "Import|"
 msgid ""
 "This file holds only the shortcuts that were changed. Load the default "
@@ -555,34 +411,6 @@ msgid ""
 msgstr ""
 "Denne fil har kun de genveje, der er ændret. Indlæs først det programs "
 "standardgenveje?"
-
-#: ../src/import_export/import_choices.cpp:45
-msgctxt "Import|"
-msgid "Overwrite existing keys"
-msgstr "Overskriv eksisterende taster"
-
-#: ../src/import_export/import_choices.cpp:46
-msgctxt "Import|"
-msgid ""
-"On: the file wins; another command that has the same key loses it. Off: your "
-"keys stay; a key from the file only comes in when it is free."
-msgstr ""
-"Til: filen vinder; en anden kommando med samme tast mister den. Fra: dine "
-"taster bliver; en tast fra filen kommer kun med, når den er ledig."
-
-#: ../src/import_export/import_choices.cpp:48
-msgctxt "Import|"
-msgid "Clear existing shortcuts before import"
-msgstr "Ryd eksisterende genveje før import"
-
-#: ../src/import_export/import_choices.cpp:49
-msgctxt "Import|"
-msgid ""
-"All shortcuts go back to how they were when Chrono Text was installed. Then "
-"the file is imported."
-msgstr ""
-"Alle genveje bliver, som de var, da Chrono Text blev installeret. Derefter "
-"importeres filen."
 
 #: ../src/import_export/added_macros.cpp:95
 #, qt-format
@@ -626,18 +454,6 @@ msgstr "Erstat i projekter"
 msgctxt "Import|"
 msgid "search command %1"
 msgstr "søgekommando %1"
-
-#: ../src/import_export/color_choices.cpp:56
-#: ../src/import_export/color_choices.cpp:82
-msgctxt "Import|"
-msgid "Editor colors"
-msgstr "Farver i teksten"
-
-#: ../src/import_export/color_choices.cpp:57
-#: ../src/import_export/color_choices.cpp:83
-msgctxt "Import|"
-msgid "UI colors"
-msgstr "Farver i brugerfladen"
 
 #: ../src/settings_pages/indentation_page.cpp:73
 msgctxt "Indentation|"
@@ -3263,47 +3079,47 @@ msgctxt "Sessions|"
 msgid "Save Folder as Workspace too"
 msgstr "Gem også mappen som arbejdsområde"
 
-#: ../src/settings_pages/caret_page.cpp:40
+#: ../src/settings_pages/caret_page.cpp:41
 msgctxt "Settings|"
 msgid "Caret and lines"
 msgstr "Markør og linjer"
 
-#: ../src/settings_pages/caret_page.cpp:46
+#: ../src/settings_pages/caret_page.cpp:47
 msgctxt "Settings|"
 msgid "Caret"
 msgstr "Markør"
 
-#: ../src/settings_pages/caret_page.cpp:47
+#: ../src/settings_pages/caret_page.cpp:48
 msgctxt "Settings|"
 msgid "Width:"
 msgstr "Bredde:"
 
-#: ../src/settings_pages/caret_page.cpp:48
+#: ../src/settings_pages/caret_page.cpp:49
 msgctxt "Settings|"
 msgid "Block"
 msgstr "Blok"
 
-#: ../src/settings_pages/caret_page.cpp:48
+#: ../src/settings_pages/caret_page.cpp:49
 msgctxt "Settings|"
 msgid "Block after"
 msgstr "Blok efter"
 
-#: ../src/settings_pages/caret_page.cpp:49
+#: ../src/settings_pages/caret_page.cpp:50
 msgctxt "Settings|"
 msgid "Blink"
 msgstr "Blink"
 
-#: ../src/settings_pages/caret_page.cpp:50
+#: ../src/settings_pages/caret_page.cpp:51
 msgctxt "Settings|"
 msgid "Blink rate:"
 msgstr "Blinkhastighed:"
 
-#: ../src/settings_pages/caret_page.cpp:50
+#: ../src/settings_pages/caret_page.cpp:51
 msgctxt "Settings|"
 msgid "ms"
 msgstr "ms"
 
-#: ../src/settings_pages/caret_page.cpp:53
+#: ../src/settings_pages/caret_page.cpp:54
 msgctxt "Settings|"
 msgid "Current line"
 msgstr "Aktuel linje"
@@ -3315,44 +3131,44 @@ msgctxt "Settings|"
 msgid "None"
 msgstr "Ingen"
 
-#: ../src/settings_pages/caret_page.cpp:55
+#: ../src/settings_pages/caret_page.cpp:56
 msgctxt "Settings|"
 msgid "Width of the frame:"
 msgstr "Rammens bredde:"
 
-#: ../src/settings_pages/caret_page.cpp:55
+#: ../src/settings_pages/caret_page.cpp:56
 #: ../src/settings_pages/margins_page.cpp:75
 msgctxt "Settings|"
 msgid "px"
 msgstr "px"
 
-#: ../src/settings_pages/caret_page.cpp:57
+#: ../src/settings_pages/caret_page.cpp:58
 msgctxt "Settings|"
 msgid "Word wrap"
 msgstr "Tekstombrydning"
 
-#: ../src/settings_pages/caret_page.cpp:58
+#: ../src/settings_pages/caret_page.cpp:59
 msgctxt "Settings|"
 msgid "Wrap long lines in every new tab"
 msgstr "Ombryd lange linjer i hver ny fane"
 
-#: ../src/settings_pages/caret_page.cpp:59
+#: ../src/settings_pages/caret_page.cpp:60
 msgctxt "Settings|"
 msgid "Wrapped lines:"
 msgstr "Ombrudte linjer:"
 
-#: ../src/settings_pages/caret_page.cpp:60
+#: ../src/settings_pages/caret_page.cpp:61
 #: ../src/settings_pages/toolbar_and_menus_page.cpp:102
 msgctxt "Settings|"
 msgid "Default"
 msgstr "Standard"
 
-#: ../src/settings_pages/caret_page.cpp:60
+#: ../src/settings_pages/caret_page.cpp:61
 msgctxt "Settings|"
 msgid "Aligned"
 msgstr "Justeret"
 
-#: ../src/settings_pages/caret_page.cpp:60
+#: ../src/settings_pages/caret_page.cpp:61
 msgctxt "Settings|"
 msgid "Indented"
 msgstr "Indrykket"
@@ -3538,7 +3354,7 @@ msgctxt "Settings|"
 msgid "The same word elsewhere"
 msgstr "Det samme ord andre steder"
 
-#: ../src/settings_pages/caret_page.cpp:54
+#: ../src/settings_pages/caret_page.cpp:55
 #: ../src/settings_pages/highlighting_page.cpp:44
 msgctxt "Settings|"
 msgid "Highlight it"
@@ -11386,6 +11202,7 @@ msgctxt "chrono_text::EncodingCommands|"
 msgid "Cannot open file \"%1\"."
 msgstr "Kan ikke åbne filen \"%1\"."
 
+#: ../src/import_export/chrono_text_parts.cpp:193
 #: ../src/theme_editor/existing_theme_dialog.cpp:62
 msgctxt "chrono_text::ExistingThemeDialog|"
 msgid "Import Theme"
@@ -11408,71 +11225,6 @@ msgstr "Overskriv"
 msgctxt "chrono_text::ExistingThemeDialog|"
 msgid "Rename"
 msgstr "Omdøb"
-
-#: ../src/import_export/export_window.cpp:74
-msgctxt "chrono_text::ExportWindow|"
-msgid "Folder"
-msgstr "Mappe"
-
-#: ../src/import_export/export_window.cpp:82
-msgctxt "chrono_text::ExportWindow|"
-msgid "Browse..."
-msgstr "Gennemse..."
-
-#: ../src/import_export/export_window.cpp:116
-msgctxt "chrono_text::ExportWindow|"
-msgid "Folder:"
-msgstr "Mappe:"
-
-#: ../src/import_export/export_window.cpp:124
-msgctxt "chrono_text::ExportWindow|"
-msgid "These files will be written:"
-msgstr "Disse filer bliver skrevet:"
-
-#: ../src/import_export/export_window.cpp:134
-msgctxt "chrono_text::ExportWindow|"
-msgid "Export"
-msgstr "Eksportér"
-
-#: ../src/import_export/export_window.cpp:134
-msgctxt "chrono_text::ExportWindow|"
-msgid "Cancel"
-msgstr "Annuller"
-
-#: ../src/import_export/export_window.cpp:193
-#, qt-format
-msgctxt "chrono_text::ExportWindow|"
-msgid "and %1 more"
-msgstr "og %1 mere"
-
-#: ../src/import_export/export_window.cpp:195
-#, qt-format
-msgctxt "chrono_text::ExportWindow|"
-msgid ""
-"These files are there already. Replace them?\n"
-"\n"
-"%1"
-msgstr ""
-"Disse filer findes allerede. Erstat dem?\n"
-"\n"
-"%1"
-
-#: ../src/import_export/export_window.cpp:194
-msgctxt "chrono_text::ExportWindow|"
-msgid "Replace"
-msgstr "Erstat"
-
-#: ../src/import_export/export_window.cpp:216
-#, qt-format
-msgctxt "chrono_text::ExportWindow|"
-msgid ""
-"These files can't be written.\n"
-"\n"
-"%1"
-msgstr ""
-"Kan ikke skrive disse filer.\n"
-"\n"
-"%1"
 
 #: ../src/documents/file_commands.cpp:313
 msgctxt "chrono_text::FileCommands|"
@@ -12618,70 +12370,6 @@ msgctxt "chrono_text::GoToWindow|"
 msgid "Cancel"
 msgstr "Annuller"
 
-#: ../src/import_export/import_window.cpp:64
-msgctxt "chrono_text::ImportWindow|"
-msgid "Settings"
-msgstr "Indstillinger"
-
-#: ../src/import_export/import_window.cpp:66
-msgctxt "chrono_text::ImportWindow|"
-msgid "Keyboard shortcuts"
-msgstr "Tastaturgenveje"
-
-#: ../src/import_export/import_window.cpp:70
-#, qt-format
-msgctxt "chrono_text::ImportWindow|"
-msgid "Theme \"%1\""
-msgstr "Tema \"%1\""
-
-#: ../src/import_export/import_window.cpp:79
-msgctxt "chrono_text::ImportWindow|"
-msgid "can't be read"
-msgstr "kan ikke læses"
-
-#: ../src/import_export/import_window.cpp:81
-msgctxt "chrono_text::ImportWindow|"
-msgid "has nothing that Chrono Text can import, or is damaged"
-msgstr "har intet, Chrono Text kan importere, eller er beskadiget"
-
-#: ../src/import_export/import_window.cpp:83
-#, qt-format
-msgctxt "chrono_text::ImportWindow|"
-msgid "has the settings of %1"
-msgstr "har indstillingerne til %1"
-
-#: ../src/import_export/import_window.cpp:85
-msgctxt "chrono_text::ImportWindow|"
-msgid "is a theme, but its name can't be the name of a theme"
-msgstr "er et tema, men dets navn kan ikke være et temas navn"
-
-#: ../src/import_export/import_window.cpp:101
-#: ../src/import_export/import_window.cpp:140
-msgctxt "chrono_text::ImportWindow|"
-msgid "Import"
-msgstr "Importér"
-
-#: ../src/import_export/import_window.cpp:112
-msgctxt "chrono_text::ImportWindow|"
-msgid "Choose what you want to import."
-msgstr "Vælg, hvad du vil importere."
-
-#: ../src/import_export/import_window.cpp:131
-#, qt-format
-msgctxt "chrono_text::ImportWindow|"
-msgid "and %1 more"
-msgstr "og %1 mere"
-
-#: ../src/import_export/import_window.cpp:132
-msgctxt "chrono_text::ImportWindow|"
-msgid "Can't be imported:"
-msgstr "Kan ikke importeres:"
-
-#: ../src/import_export/import_window.cpp:140
-msgctxt "chrono_text::ImportWindow|"
-msgid "Cancel"
-msgstr "Annuller"
-
 #: ../src/search/incremental_bar.cpp:83
 msgctxt "chrono_text::IncrementalBar|"
 msgid "Close"
@@ -12944,12 +12632,12 @@ msgctxt "chrono_text::ParameterBox|"
 msgid "%1 of %2"
 msgstr "%1 af %2"
 
-#: ../src/preferences.cpp:250
+#: ../src/preferences.cpp:216
 msgctxt "chrono_text::Preferences|"
 msgid "Imported settings"
 msgstr "Importerede indstillinger"
 
-#: ../src/preferences.cpp:211
+#: ../src/preferences.cpp:216
 msgctxt "chrono_text::Preferences|"
 msgid ""
 "You imported settings that are not saved yet. Save them before the Theme "
@@ -12958,41 +12646,12 @@ msgstr ""
 "Du har importeret indstillinger, der ikke er gemt endnu. Gem dem, før "
 "Temaeditoren åbner?"
 
-#: ../src/preferences.cpp:249
+#: ../src/preferences.cpp:215
 msgctxt "chrono_text::Preferences|"
 msgid "Save"
 msgstr "Gem"
 
-#: ../src/preferences.cpp:167 ../src/preferences.cpp:265
-#: ../src/preferences.cpp:351
-msgctxt "chrono_text::Preferences|"
-msgid "Import Settings"
-msgstr "Importér indstillinger"
-
-#: ../src/preferences.cpp:168
-#, qt-format
-msgctxt "chrono_text::Preferences|"
-msgid ""
-"The imported UI colors can't be written. They are still shown, but not "
-"saved.\n"
-"\n"
-"%1"
-msgstr "Kan ikke skrive de importerede farver i brugerfladen. De vises stadig, men er ikke gemt.\n\n%1"
-
-#: ../src/preferences.cpp:266
-#, qt-format
-msgctxt "chrono_text::Preferences|"
-msgid ""
-"These theme files can't be written. The themes are still shown, but not "
-"saved.\n"
-"\n"
-"%1"
-msgstr ""
-"Kan ikke skrive disse temafiler. Temaerne vises stadig, men er ikke gemt.\n"
-"\n"
-"%1"
-
-#: ../src/preferences.cpp:650
+#: ../src/preferences.cpp:515
 msgctxt "chrono_text::Preferences|"
 msgid ""
 "Every setting will be deleted, your keyboard shortcuts, custom texts, "
@@ -13574,54 +13233,34 @@ msgctxt "chrono_text::ThemeChoicePage|"
 msgid "Theme in high-contrast dark"
 msgstr "Tema i mørk med høj kontrast"
 
-#: ../src/theme_editor/theme_editor_window.cpp:101
-msgctxt "chrono_text::ThemeEditorWindow|"
-msgid "All files (*)"
-msgstr "Alle filer (*)"
-
-#: ../src/theme_editor/theme_editor_window.cpp:101
-msgctxt "chrono_text::ThemeEditorWindow|"
-msgid "Themes (*.json *.jsonc *.xml)"
-msgstr "Temaer (*.json *.jsonc *.xml)"
-
-#: ../src/theme_editor/theme_editor_window.cpp:108
-#: ../src/theme_editor/theme_editor_window.cpp:406
-#: ../src/theme_editor/theme_editor_window.cpp:462
-msgctxt "chrono_text::ThemeEditorWindow|"
-msgid "Import Themes"
-msgstr "Importér temaer"
-
-#: ../src/import_export/import_and_export.cpp:126
-#: ../src/theme_editor/theme_editor_window.cpp:116
+#: ../src/theme_editor/theme_editor_window.cpp:100
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "Chrono Text theme (*.json)"
 msgstr "Chrono Text-tema (*.json)"
 
-#: ../src/import_export/import_and_export.cpp:127
-#: ../src/theme_editor/theme_editor_window.cpp:117
+#: ../src/theme_editor/theme_editor_window.cpp:101
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "Theme for other programs (*.xml)"
 msgstr "Tema til andre programmer (*.xml)"
 
-#: ../src/import_export/import_and_export.cpp:128
-#: ../src/theme_editor/theme_editor_window.cpp:119
+#: ../src/theme_editor/theme_editor_window.cpp:103
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "VS Code theme (*.json)"
 msgstr "VS Code-tema (*.json)"
 
-#: ../src/theme_editor/theme_editor_window.cpp:118
-#: ../src/theme_editor/theme_editor_window.cpp:486
+#: ../src/theme_editor/theme_editor_window.cpp:102
+#: ../src/theme_editor/theme_editor_window.cpp:410
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "Export Theme"
 msgstr "Eksportér tema"
 
-#: ../src/theme_editor/theme_editor_window.cpp:315
+#: ../src/theme_editor/theme_editor_window.cpp:298
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "Theme Editor"
 msgstr "Temaeditor"
 
-#: ../src/theme_editor/theme_editor_window.cpp:315
-#: ../src/theme_editor/theme_editor_window.cpp:365
+#: ../src/theme_editor/theme_editor_window.cpp:298
+#: ../src/theme_editor/theme_editor_window.cpp:351
 #, qt-format
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid ""
@@ -13633,18 +13272,18 @@ msgstr ""
 "\n"
 "%1"
 
-#: ../src/theme_editor/theme_editor_window.cpp:337
-#: ../src/theme_editor/theme_editor_window.cpp:346
+#: ../src/theme_editor/theme_editor_window.cpp:320
+#: ../src/theme_editor/theme_editor_window.cpp:329
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "Rename Theme"
 msgstr "Omdøb tema"
 
-#: ../src/theme_editor/theme_editor_window.cpp:337
+#: ../src/theme_editor/theme_editor_window.cpp:320
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "Rename"
 msgstr "Omdøb"
 
-#: ../src/theme_editor/theme_editor_window.cpp:346
+#: ../src/theme_editor/theme_editor_window.cpp:329
 #, qt-format
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid ""
@@ -13656,20 +13295,20 @@ msgstr ""
 "\n"
 "%1"
 
-#: ../src/theme_editor/theme_editor_window.cpp:352
-#: ../src/theme_editor/theme_editor_window.cpp:363
-#: ../src/theme_editor/theme_editor_window.cpp:365
+#: ../src/theme_editor/theme_editor_window.cpp:338
+#: ../src/theme_editor/theme_editor_window.cpp:349
+#: ../src/theme_editor/theme_editor_window.cpp:351
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "New Theme"
 msgstr "Nyt tema"
 
-#: ../src/theme_editor/theme_editor_window.cpp:352
+#: ../src/theme_editor/theme_editor_window.cpp:338
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "Create"
 msgstr "Opret"
 
-#: ../src/theme_editor/theme_editor_window.cpp:363
-#: ../src/theme_editor/theme_editor_window.cpp:486
+#: ../src/theme_editor/theme_editor_window.cpp:349
+#: ../src/theme_editor/theme_editor_window.cpp:410
 #, qt-format
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid ""
@@ -13681,36 +13320,36 @@ msgstr ""
 "\n"
 "%1"
 
-#: ../src/theme_editor/theme_editor_window.cpp:378
+#: ../src/theme_editor/theme_editor_window.cpp:368
 #, qt-format
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "Delete the theme \"%1\"? This can't be undone."
 msgstr "Slet temaet \"%1\"? Det kan ikke fortrydes."
 
-#: ../src/theme_editor/theme_editor_window.cpp:380
+#: ../src/theme_editor/theme_editor_window.cpp:370
 #, qt-format
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "It is the theme in light mode. That becomes \"%1\" again."
 msgstr "Det er temaet i lys tilstand. Den bliver \"%1\" igen."
 
-#: ../src/theme_editor/theme_editor_window.cpp:382
+#: ../src/theme_editor/theme_editor_window.cpp:372
 #, qt-format
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "It is the theme in dark mode. That becomes \"%1\" again."
 msgstr "Det er temaet i mørk tilstand. Den bliver \"%1\" igen."
 
-#: ../src/theme_editor/theme_editor_window.cpp:387
+#: ../src/theme_editor/theme_editor_window.cpp:377
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "Delete Theme"
 msgstr "Slet tema"
 
-#: ../src/theme_editor/theme_editor_window.cpp:388
-#: ../src/theme_editor/theme_editor_window.cpp:392
+#: ../src/theme_editor/theme_editor_window.cpp:378
+#: ../src/theme_editor/theme_editor_window.cpp:382
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "Delete theme"
 msgstr "Slet tema"
 
-#: ../src/theme_editor/theme_editor_window.cpp:392
+#: ../src/theme_editor/theme_editor_window.cpp:382
 #, qt-format
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid ""
@@ -13722,93 +13361,51 @@ msgstr ""
 "\n"
 "%1"
 
-#: ../src/theme_editor/theme_editor_window.cpp:384
+#: ../src/theme_editor/theme_editor_window.cpp:374
 #, qt-format
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "It is the theme in high-contrast light. That becomes \"%1\" again."
 msgstr "Det er temaet i lys med høj kontrast. Den bliver \"%1\" igen."
 
-#: ../src/theme_editor/theme_editor_window.cpp:386
+#: ../src/theme_editor/theme_editor_window.cpp:376
 #, qt-format
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "It is the theme in high-contrast dark. That becomes \"%1\" again."
 msgstr "Det er temaet i mørk med høj kontrast. Den bliver \"%1\" igen."
 
-#: ../src/theme_editor/theme_editor_window.cpp:406
-msgctxt "chrono_text::ThemeEditorWindow|"
-msgid "Import"
-msgstr "Importér"
-
-#: ../src/theme_editor/theme_editor_window.cpp:435
-msgctxt "chrono_text::ThemeEditorWindow|"
-msgid "can't be read"
-msgstr "kan ikke læses"
-
-#: ../src/theme_editor/theme_editor_window.cpp:436
-msgctxt "chrono_text::ThemeEditorWindow|"
-msgid "is too large for a theme"
-msgstr "er for stor til et tema"
-
-#: ../src/theme_editor/theme_editor_window.cpp:437
-msgctxt "chrono_text::ThemeEditorWindow|"
-msgid "is no theme"
-msgstr "er ikke et tema"
-
-#: ../src/theme_editor/theme_editor_window.cpp:447
-msgctxt "chrono_text::ThemeEditorWindow|"
-msgid "can't be written"
-msgstr "kan ikke skrives"
-
-#: ../src/theme_editor/theme_editor_window.cpp:462
-#, qt-format
-msgctxt "chrono_text::ThemeEditorWindow|"
-msgid ""
-"Not imported:\n"
-"\n"
-"%1"
-msgstr ""
-"Ikke importeret:\n"
-"\n"
-"%1"
-
-#: ../src/theme_editor/theme_editor_window.cpp:493
+#: ../src/theme_editor/theme_editor_window.cpp:417
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "Discard"
 msgstr "Forkast"
 
-#: ../src/theme_editor/theme_editor_window.cpp:494
+#: ../src/theme_editor/theme_editor_window.cpp:418
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "Save"
 msgstr "Gem"
 
-#: ../src/theme_editor/theme_editor_window.cpp:496
+#: ../src/theme_editor/theme_editor_window.cpp:420
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "Unsaved changes"
 msgstr "Ikke-gemte ændringer"
 
-#: ../src/theme_editor/theme_editor_window.cpp:496
+#: ../src/theme_editor/theme_editor_window.cpp:420
 #, qt-format
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "Save the changes you made to the theme \"%1\"?"
 msgstr "Gem de ændringer, du lavede i temaet \"%1\"?"
 
-#: ../src/theme_editor/theme_editor_window.cpp:496
-msgctxt "chrono_text::ThemeEditorWindow|"
-msgid "Save the UI colors you imported?"
-msgstr "Gem de farver i brugerfladen, du importerede?"
-
-#: ../src/theme_editor/theme_editor_window.cpp:516
-#: ../src/theme_editor/theme_editor_window.cpp:568
+#: ../src/theme_editor/theme_editor_window.cpp:432
+#: ../src/theme_editor/theme_editor_window.cpp:484
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "Restore Defaults"
 msgstr "Gendan standarder"
 
-#: ../src/theme_editor/theme_editor_window.cpp:517
+#: ../src/theme_editor/theme_editor_window.cpp:433
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "Restore defaults"
 msgstr "Gendan standarder"
 
-#: ../src/theme_editor/theme_editor_window.cpp:518
+#: ../src/theme_editor/theme_editor_window.cpp:434
 #, qt-format
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid ""
@@ -13818,138 +13415,138 @@ msgstr ""
 "Gendan temaet \"%1\"? Alle dine ændringer af det forsvinder: farver, "
 "skrifttyper, egne nøgleord og filtyper."
 
-#: ../src/theme_editor/theme_editor_window.cpp:566
+#: ../src/theme_editor/theme_editor_window.cpp:482
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "Chrono Text - Theme Editor"
 msgstr "Chrono Text - Temaeditor"
 
-#: ../src/theme_editor/theme_editor_window.cpp:567
+#: ../src/theme_editor/theme_editor_window.cpp:483
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "Theme:"
 msgstr "Tema:"
 
-#: ../src/theme_editor/theme_editor_window.cpp:569
+#: ../src/theme_editor/theme_editor_window.cpp:485
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "Import..."
 msgstr "Importér..."
 
-#: ../src/theme_editor/theme_editor_window.cpp:570
+#: ../src/theme_editor/theme_editor_window.cpp:486
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "Export..."
 msgstr "Eksportér..."
 
-#: ../src/theme_editor/theme_editor_window.cpp:571
+#: ../src/theme_editor/theme_editor_window.cpp:487
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "To use this theme, choose it in Preferences > Text area > Theme."
 msgstr ""
 "For at bruge dette tema skal du vælge det i Præferencer > Tekstområde > "
 "Tema."
 
-#: ../src/theme_editor/theme_editor_window.cpp:572
+#: ../src/theme_editor/theme_editor_window.cpp:488
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "All languages"
 msgstr "Alle sprog"
 
-#: ../src/theme_editor/theme_editor_window.cpp:585
+#: ../src/theme_editor/theme_editor_window.cpp:501
 #, qt-format
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "%1 (in use now)"
 msgstr "%1 (i brug nu)"
 
-#: ../src/theme_editor/theme_editor_window.cpp:607
+#: ../src/theme_editor/theme_editor_window.cpp:523
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "New theme"
 msgstr "Nyt tema"
 
-#: ../src/theme_editor/theme_editor_window.cpp:607
+#: ../src/theme_editor/theme_editor_window.cpp:523
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "A damaged theme can't be copied"
 msgstr "Et beskadiget tema kan ikke kopieres"
 
-#: ../src/theme_editor/theme_editor_window.cpp:608
+#: ../src/theme_editor/theme_editor_window.cpp:524
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "Rename the theme"
 msgstr "Omdøb temaet"
 
-#: ../src/theme_editor/theme_editor_window.cpp:608
+#: ../src/theme_editor/theme_editor_window.cpp:524
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "This theme came with Chrono Text and can't be renamed"
 msgstr "Dette tema følger med Chrono Text og kan ikke omdøbes"
 
-#: ../src/theme_editor/theme_editor_window.cpp:609
+#: ../src/theme_editor/theme_editor_window.cpp:525
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "Delete the theme"
 msgstr "Slet temaet"
 
-#: ../src/theme_editor/theme_editor_window.cpp:609
+#: ../src/theme_editor/theme_editor_window.cpp:525
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "This theme came with Chrono Text and can't be deleted"
 msgstr "Dette tema følger med Chrono Text og kan ikke slettes"
 
-#: ../src/theme_editor/theme_name_dialog.cpp:61
+#: ../src/theme_editor/theme_name_dialog.cpp:62
 msgctxt "chrono_text::ThemeNameDialog|"
 msgid "Name of the theme:"
 msgstr "Temaets navn:"
 
 #: ../src/theme_editor/existing_theme_dialog.cpp:74
-#: ../src/theme_editor/theme_name_dialog.cpp:73
+#: ../src/theme_editor/theme_name_dialog.cpp:74
 msgctxt "chrono_text::ThemeNameDialog|"
 msgid "Cancel"
 msgstr "Annuller"
 
 #: ../src/theme_editor/existing_theme_dialog.cpp:66
-#: ../src/theme_editor/theme_name_dialog.cpp:85
+#: ../src/theme_editor/theme_name_dialog.cpp:86
 msgctxt "chrono_text::ThemeNameDialog|"
 msgid "Name:"
 msgstr "Navn:"
 
-#: ../src/theme_editor/theme_name_dialog.cpp:94
+#: ../src/theme_editor/theme_name_dialog.cpp:95
 msgctxt "chrono_text::ThemeNameDialog|"
 msgid "New theme"
 msgstr "Nyt tema"
 
-#: ../src/theme_editor/theme_name_dialog.cpp:95
+#: ../src/theme_editor/theme_name_dialog.cpp:96
 #, qt-format
 msgctxt "chrono_text::ThemeNameDialog|"
 msgid "A copy of %1"
 msgstr "En kopi af %1"
 
-#: ../src/theme_editor/theme_name_dialog.cpp:96
+#: ../src/theme_editor/theme_name_dialog.cpp:97
 msgctxt "chrono_text::ThemeNameDialog|"
 msgid "For:"
 msgstr "Til:"
 
-#: ../src/theme_editor/theme_name_dialog.cpp:100
+#: ../src/theme_editor/theme_name_dialog.cpp:101
 msgctxt "chrono_text::ThemeNameDialog|"
 msgid "Dark mode"
 msgstr "Mørk tilstand"
 
-#: ../src/theme_editor/theme_name_dialog.cpp:101
+#: ../src/theme_editor/theme_name_dialog.cpp:102
 msgctxt "chrono_text::ThemeNameDialog|"
 msgid "Light mode"
 msgstr "Lys tilstand"
 
-#: ../src/theme_editor/theme_name_dialog.cpp:160
+#: ../src/theme_editor/theme_name_dialog.cpp:161
 msgctxt "chrono_text::ThemeNameDialog|"
 msgid "Type a name."
 msgstr "Skriv et navn."
 
-#: ../src/theme_editor/theme_name_dialog.cpp:162
+#: ../src/theme_editor/theme_name_dialog.cpp:163
 msgctxt "chrono_text::ThemeNameDialog|"
 msgid "A name can't start with a dot or have a / in it."
 msgstr "Et navn må ikke begynde med et punktum eller indeholde en /."
 
-#: ../src/theme_editor/theme_name_dialog.cpp:162
+#: ../src/theme_editor/theme_name_dialog.cpp:163
 msgctxt "chrono_text::ThemeNameDialog|"
 msgid "A file can't have this name."
 msgstr "En fil kan ikke have dette navn."
 
-#: ../src/theme_editor/theme_name_dialog.cpp:164
+#: ../src/theme_editor/theme_name_dialog.cpp:165
 msgctxt "chrono_text::ThemeNameDialog|"
 msgid "This name is too long."
 msgstr "Dette navn er for langt."
 
-#: ../src/theme_editor/theme_name_dialog.cpp:166
+#: ../src/theme_editor/theme_name_dialog.cpp:167
 msgctxt "chrono_text::ThemeNameDialog|"
 msgid "There is already a theme with this name."
 msgstr "Der er allerede et tema med dette navn."

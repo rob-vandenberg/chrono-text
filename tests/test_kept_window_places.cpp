@@ -18,8 +18,7 @@
 #include "theme_editor_fixture.h"
 
 #include "chrono/sections_window/pages/c_shortcuts_window.h"
-#include "import_export/export_window.h"
-#include "import_export/import_and_export.h"
+#include "chrono/import_export/c_import_export.h"
 #include "printing/print_commands.h"
 #include "search/find_window.h"
 #include "search/finder.h"
@@ -47,9 +46,10 @@
 #include <map>
 
 // --- Version ------------------------------------------------------------
-// test_kept_window_places.cpp 1.3.180
+// test_kept_window_places.cpp 2.0.187
 
 // --- Version history ----------------------------------------------------
+// v2.0.187: One import and one export for every Chrono program
 // v1.3.180: Initial release
 
 using namespace chrono_text;
@@ -170,16 +170,10 @@ void TestKeptWindowPlaces::open(const QString &kind)
         if (kind == "save-session")
             m_window->fileCommands()->openPaths({m_settings->fileName()});  // without a file there is nothing to save
         m_window->actionFor(command->second)->trigger();
-    } else if (kind == "import-themes") {
-        window()->importButton()->click();
     } else if (kind == "export-theme") {
         window()->exportButton()->click();
     } else if (kind == "import") {
-        m_preferences->importAndExport().importFiles(m_window.get());
-    } else if (kind == "export-folder") {
-        ExportWindow asks({}, {}, folder(), m_window.get());
-        asks.show();
-        asks.browseButton()->click();
+        m_preferences->importExport().importFiles(m_window.get());
     } else if (kind == "preferences-folder") {
         m_preferences->open();
         auto *backup = m_preferences->window()->findChild<BackupPage *>();
@@ -243,8 +237,8 @@ void TestKeptWindowPlaces::visit(const QString &kind, const std::function<void(Q
 void TestKeptWindowPlaces::everyWindowComesBackAfterARestart_data()
 {
     QTest::addColumn<int>("way");
-    const QStringList kinds{"open",   "save-as",       "save-copy",          "load-session", "save-session",     "import-themes", "export-theme",
-                            "import", "export-folder", "preferences-folder", "find-folder",  "workspace-folder", "color",
+    const QStringList kinds{"open",   "save-as",       "save-copy",          "load-session", "save-session",     "export-theme",
+                            "import", "preferences-folder", "find-folder",  "workspace-folder", "color",
 #ifndef Q_OS_WIN
                             "print",  // on Windows it is a window of the system
 #endif
@@ -271,9 +265,10 @@ void TestKeptWindowPlaces::everyWindowComesBackAfterARestart()
         QVERIFY2((middle - m_window->frameGeometry().center()).manhattanLength() <= near, qPrintable(QStringLiteral("%1,%2").arg(middle.x()).arg(middle.y())));
     if (hasWindowManager()) {
         // It answers a change from within in its own time, so there the kept values are written here: what counts is how the window opens.
-        QVERIFY(m_settings->contains("window-places/" + kind + "-size"));
-        m_settings->setValue("window-places/" + kind + "-size", QSizeF(left.size()));
-        m_settings->setValue("window-places/" + kind + "-position", left.topLeft());
+        const QString place = kind == "import" ? QString("settings-window/import-place") : "window-places/" + kind;
+        QVERIFY(m_settings->contains(place + "-size"));
+        m_settings->setValue(place + "-size", QSizeF(left.size()));
+        m_settings->setValue(place + "-position", left.topLeft());
     }
     restart();
     QRect again;
@@ -292,14 +287,11 @@ void TestKeptWindowPlaces::theWindowsDoNotMoveEachOther()
     visit("open", [&](QDialog &dialog) { opened = change(dialog, dialog.size() + QSize(80, 70), {20, 30}); });
     visit("save-as", [&](QDialog &dialog) { QCOMPARE(shownPlace(dialog), saveAs); });
     visit("open", [&](QDialog &dialog) { QCOMPARE(shownPlace(dialog), opened); });
-    // Two windows with the same button.
-    QRect preferences;
-    visit("preferences-import", [&](QDialog &dialog) { preferences = shownPlace(dialog); });
-    m_preferences->window()->closeWithoutAsking();
+    // The window of Import is one, whatever asks for it.
     QRect shortcuts;
     visit("shortcuts-import", [&](QDialog &dialog) { shortcuts = change(dialog, dialog.size() + QSize(30, 20), {40, 60}); });
     m_preferences->shortcutsWindow()->closeWithoutAsking();
-    visit("preferences-import", [&](QDialog &dialog) { QCOMPARE(shownPlace(dialog), preferences); });
+    visit("preferences-import", [&](QDialog &dialog) { QCOMPARE(shownPlace(dialog), shortcuts); });
     m_preferences->window()->closeWithoutAsking();
     visit("shortcuts-import", [&](QDialog &dialog) { QCOMPARE(shownPlace(dialog), shortcuts); });
     m_preferences->shortcutsWindow()->closeWithoutAsking();

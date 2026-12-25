@@ -17,23 +17,28 @@
 
 #pragma once
 
+#include "documents/text_styler.h"
 #include "editor_themes/all_styles.h"
 #include "editor_themes/part_colors.h"
 #include "editor_themes/theme_changes.h"
 
+#include <QMap>
 #include <QObject>
 #include <QStringList>
 
 #include <functional>
+#include <map>
+#include <optional>
 #include <tuple>
 #include <vector>
 
 class QSettings;
 
 // --- Version ------------------------------------------------------------
-// edited_theme.h 1.3.186
+// edited_theme.h 2.0.187
 
 // --- Version history ----------------------------------------------------
+// v2.0.187: One import and one export for every Chrono program
 // v1.3.186: Every part of the text area can differ per language; VS Code themes can be imported and exported
 // v1.2.160: Files with clear names and places
 // v1.2.155: A new theme that gives nothing itself
@@ -47,7 +52,6 @@ class QSettings;
 
 namespace chrono_text {
 
-class TextStyler;
 
 // A part of a text that a theme gives a look: a style of a language, or a global one, also a standard color (standard_colors.h). A global one can be
 // that of one language alone.
@@ -122,9 +126,15 @@ public:
     bool saveAs(const QString &fileName);
     // Makes a new theme with every box off, and goes on with that one. What was not saved is gone. False when the file can't be written.
     bool makeNew(const QString &fileName, bool isDark);
-    // Edits a theme from elsewhere under this name, as a change: save() writes its file and uses it for the mode that it is for, revert() goes back to
-    // the theme that was edited before. More than one can come together; the last one is edited.
-    void showImported(const QString &fileName, const LayeredTheme &theme);
+    // Edits a theme from elsewhere under this name, as a change: save() writes its file, and uses it for the mode that it is for when that is asked;
+    // revert() goes back to the theme that was edited before. More than one can come together; the last one is edited.
+    void showImported(const QString &fileName, const LayeredTheme &theme, bool isForItsMode);
+    // Other settings came, and are kept already: the choices here that are not of one theme are those now.
+    void takeKeptChoices();
+    // The settings that came with imported themes choose these for their modes, which counts when the themes are saved.
+    void chooseWhenSaved(const QMap<TextMode, QString> &names) { m_toChoose = names; }
+    // As ThemeChanges::unsaved().
+    std::map<QString, std::optional<LayeredTheme>> unsaved() const { return m_changes.unsaved(); }
     // Whether there are such themes that are not saved yet.
     bool hasImported() const { return !m_imported.isEmpty(); }
     // Whether one of them is another theme than the one that is edited.
@@ -142,9 +152,9 @@ signals:
 private:
     void keepChoices();
     void useImported();
-    // Whether an imported theme isn't yet the one of its mode: also a change, when its file is here already.
+    // Whether an imported theme for a mode isn't yet the one of it: also a change, when its file is here already.
     bool hasImportedToChoose() const;
-
+    ModeThemes modesWithImported() const;
     TextStyler &m_styler;
     QSettings &m_settings;
     ThemeChanges m_changes;
@@ -153,6 +163,8 @@ private:
     std::optional<bool> m_selectionBefore;  // the choice for selected text, until this one is saved
     QString m_name;
     QStringList m_imported;
+    QStringList m_forTheirModes;  // of these
+    QMap<TextMode, QString> m_toChoose;
     QString m_beforeImport;  // the theme that was edited
 };
 

@@ -57,6 +57,9 @@
 #include <QMessageBox>
 #include <QPushButton>
 #include <QRadioButton>
+#include "chrono/import_export/export_file.h"
+
+#include <QAbstractButton>
 #include <QScrollBar>
 #include <QListView>
 #include <QListWidget>
@@ -71,9 +74,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// theme_editor_fixture.h 1.2.172
+// theme_editor_fixture.h 2.0.187
 
 // --- Version history ----------------------------------------------------
+// v2.0.187: One import and one export for every Chrono program
 // v1.2.172: Also runs on Windows
 // v1.2.160: Files with clear names and places
 // v1.2.159: The Theme Editor is ThemeEditorWindow
@@ -111,6 +115,9 @@ protected:
     void reopen();
     // What the window that asks for files gives.
     void choosesFiles(const QStringList &imports, const QString &exported = {}) const;
+    // Presses Import... of the Theme Editor, or another button. When a file can bring more than one part, `parts` are ticked in the window that asks;
+    // without any it doesn't come. `answers` are the buttons of what comes after it. Gives the texts of those.
+    QString imports(const QList<chrono::FilePart> &parts, const QStringList &answers = {}, QAbstractButton *button = nullptr) const;
     // Types a name in the window that asks for one and presses its button; gives the sentence there when it stays, and closes it.
     QString name(const QString &typed, const std::function<void()> &action, bool isCopy = false) const;
     // Chooses the theme to edit.

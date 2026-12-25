@@ -32,11 +32,14 @@
 #include "preferences.h"
 #include "search/finder.h"
 #include "settings/appearance.h"
+#include "chrono/import_export/c_import_export.h"
+#include "chrono/import_export/c_parts_dialog.h"
 #include "chrono/sections_window/c_settings_window.h"
 #include "theme_editor/theme_editor_window.h"
 
 #include "theme_editor/existing_theme_dialog.h"
 
+#include <QCheckBox>
 #include <QLineEdit>
 #include <QApplication>
 #include <QDate>
@@ -56,9 +59,10 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// test_settings_export.cpp 1.3.186
+// test_settings_export.cpp 2.0.187
 
 // --- Version history ----------------------------------------------------
+// v2.0.187: One import and one export for every Chrono program
 // v1.3.186: High-contrast light and dark, borders in themes
 // v1.2.174: Paths are shown as Windows writes them
 // v1.2.172: Also runs on Windows
@@ -89,8 +93,8 @@ private slots:
     void theButtonsAndTheProposedName();
     void aRoundTripOfEverySection();
     void anImportIsAChangeLikeAnyOther();
-    void importedThemesAreShownAndWrittenAtApply();
-    void aThemeThatCantBeWrittenStaysAChange();
+    void importedThemesCountAtOnce();
+    void aThemeThatCantBeWritten();
     void whatIsNotKnownOrNotAllowedIsSkipped();
     void aFileThatIsNoExportChangesNothing();
     void aFileThatCantBeWritten();
@@ -127,6 +131,7 @@ private:
     QString m_exportTo;
     QString m_proposed;
     QStringList m_messages;
+    bool m_takesThemes = false;
 };
 
 void TestSettingsExport::initTestCase()
@@ -141,6 +146,7 @@ void TestSettingsExport::init()
     useConfigFolder(m_folder->path());
     QVERIFY(QDir().mkpath(folder() + "themes"));
     m_exportTo = m_folder->filePath("export.json");
+    m_takesThemes = false;
     startProgram();
 }
 
@@ -158,11 +164,11 @@ void TestSettingsExport::openSettings()
 {
     QTRY_VERIFY(window() == nullptr);  // one that was closed is gone
     m_preferences->open();
-    window()->setFileDialogs({[this](QWidget *, const QString &) { return m_folder->filePath("import.json"); },
-                              [this](QWidget *, const QString &proposed) {
-                                  m_proposed = proposed;
-                                  return m_exportTo;
-                              }});
+    m_preferences->importExport().setFileDialogs({[this](QWidget *, const QString &) { return QStringList{m_folder->filePath("import.json")}; },
+                                                  [this](QWidget *, const QString &proposed, const CSaveFileDialog::Question &) {
+                                                      m_proposed = proposed;
+                                                      return m_exportTo;
+                                                  }});
 }
 
 void TestSettingsExport::endProgram()
@@ -208,10 +214,22 @@ void TestSettingsExport::answer(const QStringList &buttons, const std::function<
 {
     m_messages.clear();
     QStringList left = buttons;
-    QTimer timer;
-    timer.setInterval(0);
-    connect(&timer, &QTimer::timeout, this, [&] {
+    QPointer<CPartsDialog> chosen;
+    QObject running;  // ends the looking
+    // A timer of its own for each look: an answer can open the next window, and a timer never runs inside itself.
+    const std::function<void()> look = [&] {
+        QTimer::singleShot(1, &running, look);
         auto *box = qobject_cast<CDialog *>(CWindowBlocker::current());
+        // The part of the window is ticked already, and the themes when the test wants them.
+        if (auto *parts = qobject_cast<CPartsDialog *>(box); parts != nullptr && parts != chosen && parts->isVisible()) {
+            chosen = parts;
+            if (QCheckBox *themes = parts->box(chrono::FilePart::EditorThemes); themes != nullptr)
+                themes->setChecked(m_takesThemes);
+            parts->actionButton()->click();
+            if (parts->isVisible())
+                parts->reject();
+            return;
+        }
         const auto *message = qobject_cast<CDialogBox *>(box);
         const auto *existing = qobject_cast<chrono_text::ExistingThemeDialog *>(box);
         if ((message == nullptr && existing == nullptr) || !box->isVisible())
@@ -226,8 +244,8 @@ void TestSettingsExport::answer(const QStringList &buttons, const std::function<
         }
         box->reject();
         QFAIL(qPrintable("not expected: " + m_messages.last()));
-    });
-    timer.start();
+    };
+    look();
     action();
     QCOMPARE(left, QStringList());
 }
@@ -236,9 +254,7 @@ QJsonObject TestSettingsExport::exported()
 {
     answer({}, [this] { window()->exportButton()->click(); });
     const QJsonObject all = QJsonDocument::fromJson(read(m_exportTo)).object();
-    if (all["Application"].toObject()["Name"].toString() != "Chrono Text")
-        return {};
-    return all["Settings"].toObject();
+    return all["Programs"].toObject()["Chrono Text"].toObject()["Settings"].toObject();
 }
 
 void TestSettingsExport::import(const QJsonObject &settings, const QStringList &answers)
@@ -272,7 +288,7 @@ void TestSettingsExport::theButtonsAndTheProposedName()
     QTRY_COMPARE(left(exporting) + exporting->width(), left(window()->sectionList()) + window()->sectionList()->width());
     QCOMPARE(import->mapTo(window(), QPoint(0, 0)).y(), window()->okButton()->mapTo(window(), QPoint(0, 0)).y());
     exported();
-    QVERIFY(m_proposed.endsWith("/Chrono Text settings " + QDate::currentDate().toString(Qt::ISODate) + ".json"));
+    QVERIFY(m_proposed.endsWith("/Chrono Text " + QDate::currentDate().toString(Qt::ISODate) + ".json"));
 }
 
 void TestSettingsExport::aRoundTripOfEverySection()
@@ -338,11 +354,11 @@ void TestSettingsExport::anImportIsAChangeLikeAnyOther()
     QCOMPARE(exported(), before);
     // What the file doesn't have is the default.
     m_appearance->setScale(150);
-    import({});
+    import({{"search/match-case", true}});
     QCOMPARE(m_appearance->scale(), 100);
 }
 
-void TestSettingsExport::importedThemesAreShownAndWrittenAtApply()
+void TestSettingsExport::importedThemesCountAtOnce()
 {
     write(folder() + "themes/Mine.json", changedTheme("111111"));
     write(folder() + "themes/Stays.json", changedTheme("222222"));
@@ -351,40 +367,36 @@ void TestSettingsExport::importedThemesAreShownAndWrittenAtApply()
     other["themes/Mine.json"] = QString::fromUtf8(changedTheme("444444"));
     other["themes/New one.json"] = QString::fromUtf8(changedTheme("555555"));
     other["editor/light-mode-colors"] = "New one.json";
-    // One has the name of a theme that exists.
+    // One has the name of a theme that exists. The settings wait for Apply, the themes don't.
+    m_takesThemes = true;
     importOld(other, {"Overwrite"});
     QCOMPARE(m_messages, QStringList("Mine"));
     QCOMPARE(m_mainWindow->textStyler()->modeThemes().light, QString("New one.json"));
-    QCOMPARE(read(folder() + "themes/Mine.json"), changedTheme("111111"));
-    QVERIFY(!QFile::exists(folder() + "themes/New one.json"));
-    answer({"Discard"}, [this] { window()->cancelButton()->click(); });
-    QCOMPARE(m_mainWindow->textStyler()->modeThemes().light, text_themes::lightDefault);
-    QVERIFY(!m_mainWindow->textStyler()->themeNames().contains("New one.json"));
-    QCOMPARE(read(folder() + "themes/chrono-light.json"), changedTheme("333333"));
-    openSettings();
-    answer({"Overwrite"}, [this] { window()->importButton()->click(); });
-    window()->applyButton()->click();
     QCOMPARE(read(folder() + "themes/Mine.json"), changedTheme("444444"));
     QCOMPARE(read(folder() + "themes/New one.json"), changedTheme("555555"));
     QCOMPARE(read(folder() + "themes/Stays.json"), changedTheme("222222"));
     QCOMPARE(read(folder() + "themes/chrono-light.json"), changedTheme("333333"));  // an import adds themes, and takes none away
+    answer({"Discard"}, [this] { window()->cancelButton()->click(); });
+    QCOMPARE(m_mainWindow->textStyler()->modeThemes().light, text_themes::lightDefault);
+    QVERIFY(m_mainWindow->textStyler()->themeNames().contains("New one.json"));
+    openSettings();
+    answer({"Overwrite", "Overwrite"}, [this] { window()->importButton()->click(); });
+    window()->applyButton()->click();
     QCOMPARE(m_settings->value("editor/light-mode-colors").toString(), QString("New one.json"));
 }
 
-void TestSettingsExport::aThemeThatCantBeWrittenStaysAChange()
+void TestSettingsExport::aThemeThatCantBeWritten()
 {
     QJsonObject other = exported();
     other["themes/New one.json"] = QString::fromUtf8(changedTheme("555555"));
-    importOld(other);
     QVERIFY(QDir().rmdir(folder() + "themes"));
     write(folder() + "themes", "no folder");
-    answer({"OK"}, [this] { window()->okButton()->click(); });
+    m_takesThemes = true;
+    importOld(other, {"OK"});
+    QVERIFY(m_messages.value(0).startsWith("Not imported:\nTheme \"New one\": the file "));
     QVERIFY(m_messages.value(0).contains(chrono_text::shownPath("themes/New one.json")));
-    QVERIFY(window()->isVisible());
-    QVERIFY(window()->hasChanges());
+    QVERIFY(!m_mainWindow->textStyler()->themeNames().contains("New one.json"));
     QVERIFY(QFile::remove(folder() + "themes"));
-    window()->okButton()->click();
-    QCOMPARE(read(folder() + "themes/New one.json"), changedTheme("555555"));
 }
 
 void TestSettingsExport::whatIsNotKnownOrNotAllowedIsSkipped()
@@ -409,17 +421,17 @@ void TestSettingsExport::whatIsNotKnownOrNotAllowedIsSkipped()
 void TestSettingsExport::aFileThatIsNoExportChangesNothing()
 {
     const QJsonObject before = exported();
-    const QString none = "This file has no settings of Chrono Text, or it is damaged. Nothing was changed.";
+    const QString none = "This file has nothing that Chrono Text can import, or it is damaged.";
     for (const QByteArray &text : {QByteArray(), QByteArray("Dear reader"), QByteArray("{\"program\": \"Chrono Text\", \"settings\": {\"appearance/theme\": \"dark\""),
                                    QByteArray("[1, 2]"), QByteArray("{\"program\": \"<b>bold</b>\", \"settings\": {}}")}) {
         importFile(text, {"OK"});
         QVERIFY(m_messages.value(0).startsWith(none));
     }
     importFile("{\"program\": \"Chrono Mail\", \"settings\": {\"appearance/theme\": \"dark\"}}", {"OK"});
-    QVERIFY(m_messages.value(0).startsWith("This file has the settings of Chrono Mail, not those of Chrono Text. Nothing was changed."));
+    QVERIFY(m_messages.value(0).startsWith("This file was made by Chrono Mail. Its settings can't be used in Chrono Text."));
     QVERIFY(QFile::remove(m_folder->filePath("import.json")));
     answer({"OK"}, [this] { window()->importButton()->click(); });
-    QVERIFY(m_messages.value(0).startsWith("The file can't be read. Nothing was changed."));
+    QVERIFY(m_messages.value(0).startsWith("The file can't be read."));
     QVERIFY(!window()->hasChanges());
     QCOMPARE(exported(), before);
 }
@@ -428,7 +440,8 @@ void TestSettingsExport::aFileThatCantBeWritten()
 {
     m_exportTo = m_folder->filePath("no folder/export.json");
     answer({"OK"}, [this] { window()->exportButton()->click(); });
-    QCOMPARE(m_messages, QStringList("The file can't be written.\n\n" + m_exportTo));
+    QCOMPARE(m_messages.size(), 1);
+    QVERIFY(m_messages.first().startsWith("The file can't be written.\n\n" + chrono_text::shownPath(m_exportTo) + ": "));
     QVERIFY(!QFile::exists(m_exportTo));
 }
 

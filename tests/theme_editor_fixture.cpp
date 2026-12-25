@@ -17,12 +17,16 @@
 
 #include "user_folders.h"
 #include "chrono/dialog/c_window_blocker.h"
+#include "chrono/import_export/c_import_export.h"
+#include "chrono/import_export/c_parts_dialog.h"
 #include "theme_editor_fixture.h"
 
+#include <QCheckBox>
 // --- Version ------------------------------------------------------------
-// theme_editor_fixture.cpp 1.3.186
+// theme_editor_fixture.cpp 2.0.187
 
 // --- Version history ----------------------------------------------------
+// v2.0.187: One import and one export for every Chrono program
 // v1.3.186: High contrast, and Custom with the UI colors of an imported VS Code theme
 // v1.2.172: Also runs on Windows
 // v1.2.156: A theme file is compared without the version of the program that wrote it
@@ -125,9 +129,55 @@ QPoint ThemeEditorFixture::placeOf(const QByteArray &word) const
 
 void ThemeEditorFixture::choosesFiles(const QStringList &imports, const QString &exported) const
 {
-    window()->setFileDialogs({[imports](QWidget *, const QString &, ColorChoices &) { return imports; }, [exported](QWidget *, const QString &) { return exported; }});
+    m_preferences->importExport().setFileDialogs({[imports](QWidget *, const QString &) { return imports; }, {}});
+    if (window() != nullptr)
+        window()->setFileDialogs({[exported](QWidget *, const QString &) { return exported; }});
 }
 
+QString ThemeEditorFixture::imports(const QList<chrono::FilePart> &parts, const QStringList &answers, QAbstractButton *button) const
+{
+    QString text;
+    bool isChosen = parts.isEmpty();
+    QStringList left = answers;
+    QList<QPointer<QWidget>> seen;
+    QObject running;  // ends the looking
+    // A timer of its own for each look: an answer can open the next window, and a timer never runs inside itself.
+    const std::function<void()> look = [&] {
+        QTimer::singleShot(1, &running, look);
+        QWidget *asks = CWindowBlocker::current();
+        if (asks == nullptr || !asks->isVisible() || seen.contains(asks))
+            return;
+        seen.append(asks);
+        if (auto *dialog = qobject_cast<CPartsDialog *>(asks); dialog != nullptr && !isChosen) {
+            isChosen = true;
+            for (const chrono::FilePart part : {chrono::FilePart::Settings, chrono::FilePart::UiTheme, chrono::FilePart::EditorThemes, chrono::FilePart::Shortcuts}) {
+                if (QCheckBox *box = dialog->box(part); box != nullptr)
+                    box->setChecked(parts.contains(part));
+            }
+            QCOMPARE(dialog->chosen().size(), parts.size());
+            dialog->actionButton()->click();
+            if (dialog->isVisible())  // after Cancel in a question
+                dialog->reject();
+            return;
+        }
+        for (const QLabel *label : asks->findChildren<QLabel *>())
+            text += label->text() + '\n';
+        const QString wanted = left.isEmpty() ? QString() : left.takeFirst();
+        for (QPushButton *each : asks->findChildren<QPushButton *>()) {
+            if (each->text().remove('&') == wanted) {
+                each->click();
+                return;
+            }
+        }
+        asks->close();
+        QFAIL(qPrintable("not expected: " + text));
+    };
+    look();
+    (button != nullptr ? button : window()->importButton())->click();
+    if (!isChosen || !left.isEmpty())
+        QTest::qFail("a window that was expected didn't come", __FILE__, __LINE__);
+    return text;
+}
 QString ThemeEditorFixture::name(const QString &typed, const std::function<void()> &action, bool isCopy) const
 {
     QString sentence;

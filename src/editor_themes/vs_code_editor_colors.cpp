@@ -18,21 +18,23 @@
 #include "editor_themes/vs_code_editor_colors.h"
 
 #include "chrono/look/contrast.h"
+#include "chrono/vs_code_themes/vs_code_colours.h"
+#include "chrono/vs_code_themes/vs_code_theme.h"
+#include "chrono_library.h"
 #include "editor_themes/layered_theme.h"
 #include "editor_themes/text_theme.h"
 #include "editor_themes/theme_parts.h"
-#include "editor_themes/vs_code_colors.h"
-#include "editor_themes/vs_code_table.h"
-#include "editor_themes/vs_code_theme.h"
+#include "editor_themes/vs_code_editor_table.h"
 
 #include <algorithm>
 #include <map>
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// vs_code_editor_colors.cpp 1.3.186
+// vs_code_editor_colors.cpp 2.0.187
 
 // --- Version history ----------------------------------------------------
+// v2.0.187: One import and one export for every Chrono program
 // v1.3.186: Initial release
 
 namespace chrono_text {
@@ -50,7 +52,7 @@ constexpr double leastContrast = 3;
 constexpr int markStrength = 100;  // of 255: the marks lie over the text with this opacity
 constexpr double opaque = 255;
 
-bool isSelectedText(const vs_code_table::EditorColor &color)
+bool isSelectedText(const vs_code_editor_table::EditorColor &color)
 {
     return color.isText && color.part == QLatin1String("Selected text colour");
 }
@@ -185,7 +187,7 @@ std::optional<QColor> plain(const std::optional<QColor> &color, const QColor &be
 }
 
 // VS Code draws no frame of its own around the current line when the theme gives that line a background.
-bool isOnlyByDefaultBesideABackground(const VsCodeTheme &theme, const vs_code_table::EditorColor &border)
+bool isOnlyByDefaultBesideABackground(const VsCodeTheme &theme, const vs_code_editor_table::EditorColor &border)
 {
     return border.part == currentLine && theme.colors.contains(currentLineBackground) && !theme.colors.contains(border.names.constFirst());
 }
@@ -215,7 +217,7 @@ void give(LanguageValues &values, const theme_parts::Language &language, Standar
 // program's root theme has a color for gets one here.
 void addWithoutStandard(LayeredTheme &result, const VsCodeTheme &theme, const QColor &behind, const QColor &letters)
 {
-    const VsCodeColors colors(theme);
+    const VsCodeColours colors(theme);
     for (const auto &[language, values] : layered_theme::root(theme.isDark()).languages) {
         for (const auto &[number, part] : values.parts) {
             if (!part.text && !part.background)
@@ -225,7 +227,7 @@ void addWithoutStandard(LayeredTheme &result, const VsCodeTheme &theme, const QC
             own.background = behind;
         }
     }
-    for (const vs_code_table::LanguageColor &row : vs_code_table::languageColors()) {
+    for (const vs_code_editor_table::LanguageColor &row : vs_code_editor_table::languageColors()) {
         const auto colorOf = [&](const QString &name) {
             if (name.isEmpty())
                 return std::optional<QColor>();
@@ -259,7 +261,7 @@ void switchOffTakenStyles(LayeredTheme &result)
 // What `addWithoutStandard` reads: the colors of a terminal and of what was added and deleted. More parts have one name, and the first of them is written.
 void writeWithoutStandard(VsCodeTheme &result, const TextTheme &complete)
 {
-    const auto styleOf = [&complete](const vs_code_table::LanguageColor &row) -> const ThemeStyle * {
+    const auto styleOf = [&complete](const vs_code_editor_table::LanguageColor &row) -> const ThemeStyle * {
         const LexerTheme *lexer = complete.lexer(row.language);
         if (lexer == nullptr)
             return nullptr;
@@ -270,7 +272,7 @@ void writeWithoutStandard(VsCodeTheme &result, const TextTheme &complete)
     // A terminal has one color for a text and for a background. The one that is like the background of the theme is that of the background: as a text it
     // had to become another one to be read, and an import does that again.
     const QString likeBackground = complete.isDark ? QStringLiteral("terminal.ansiBlack") : QStringLiteral("terminal.ansiWhite");
-    for (const vs_code_table::LanguageColor &row : vs_code_table::languageColors()) {
+    for (const vs_code_editor_table::LanguageColor &row : vs_code_editor_table::languageColors()) {
         if (!row.text.isEmpty() || row.background != likeBackground || written.contains(likeBackground))
             continue;
         if (const ThemeStyle *style = styleOf(row); style != nullptr && style->background) {
@@ -278,7 +280,7 @@ void writeWithoutStandard(VsCodeTheme &result, const TextTheme &complete)
             result.colors[likeBackground] = *style->background;
         }
     }
-    for (const vs_code_table::LanguageColor &row : vs_code_table::languageColors()) {
+    for (const vs_code_editor_table::LanguageColor &row : vs_code_editor_table::languageColors()) {
         const bool isScope = row.text.startsWith(scopeWord);
         const QString name = isScope ? row.text.mid(scopeWord.size()) : row.text;
         // Beside a background the text has another color; and the other names belong to a standard color or a part of the text area.
@@ -329,19 +331,13 @@ namespace vs_code_editor_colors {
 
 bool areIn(const VsCodeTheme &theme)
 {
-    const auto isNamed = [&theme](const vs_code_table::EditorColor &each) {
+    const auto isNamed = [&theme](const vs_code_editor_table::EditorColor &each) {
         return std::any_of(each.names.begin(), each.names.end(), [&theme](const QString &given) {
             const QString name = given.section(QLatin1Char(' '), -1);
-            return isOfTextArea(name) && theme.colors.contains(name);
+            return vs_code_theme::isOfTextArea(name) && theme.colors.contains(name);
         });
     };
-    return !theme.rows.empty() || std::any_of(vs_code_table::editorColors().begin(), vs_code_table::editorColors().end(), isNamed);
-}
-
-bool isOfTextArea(const QString &name)
-{
-    static const QStringList others{QStringLiteral("editorWidget."), QStringLiteral("editorHoverWidget."), QStringLiteral("editorGroupHeader.")};
-    return name.startsWith(QLatin1String("editor")) && std::none_of(others.begin(), others.end(), [&name](const QString &each) { return name.startsWith(each); });
+    return !theme.rows.empty() || std::any_of(vs_code_editor_table::editorColors().begin(), vs_code_editor_table::editorColors().end(), isNamed);
 }
 
 LayeredTheme from(const VsCodeTheme &theme)
@@ -354,11 +350,11 @@ LayeredTheme from(const VsCodeTheme &theme)
         if (row.scopes.isEmpty() && row.text && !theme.colors.contains(textColor))
             given.colors[textColor] = *row.text;
     }
-    const VsCodeColors colors(given);
-    const QColor ofVsCode = VsCodeColors(VsCodeTheme{.kind = theme.kind, .colors = {}, .rows = {}}).color(backgroundColor).value_or(layered_theme::root(theme.isDark()).general.at(normalText).background.value());
+    const VsCodeColours colors(given);
+    const QColor ofVsCode = VsCodeColours(VsCodeTheme{.kind = theme.kind, .colors = {}, .rows = {}}).color(backgroundColor).value_or(layered_theme::root(theme.isDark()).general.at(normalText).background.value());
     const QColor behind = vs_code_theme::over(colors.color(backgroundColor).value_or(ofVsCode), ofVsCode);
     const QColor letters = plain(colors.color(textColor), behind).value_or(layered_theme::root(theme.isDark()).general.at(normalText).text.value());
-    for (const vs_code_table::EditorColor &each : vs_code_table::editorColors()) {
+    for (const vs_code_editor_table::EditorColor &each : vs_code_editor_table::editorColors()) {
         const std::optional<QColor> color = colors.first(each.names);
         PartValues &values = result.general[each.part];
         if (each.isBorder) {
@@ -429,7 +425,7 @@ void addTo(VsCodeTheme &result, const LayeredTheme &theme)
     result.kind = theme.isDark ? VsCodeKind::Dark : VsCodeKind::Light;
     QColor none = complete.normalBackground();
     none.setAlpha(0);
-    for (const vs_code_table::EditorColor &each : vs_code_table::editorColors()) {
+    for (const vs_code_editor_table::EditorColor &each : vs_code_editor_table::editorColors()) {
         const ThemeStyle *style = each.isImportOnly ? nullptr : complete.global(each.part);
         // Selected text keeps its colors unless the theme says otherwise.
         if (style == nullptr || (isSelectedText(each) && !complete.hasSelectionText))
@@ -439,7 +435,7 @@ void addTo(VsCodeTheme &result, const LayeredTheme &theme)
             // One that can't be seen, where VS Code would draw a frame that the theme doesn't have.
             if (style->border)
                 result.colors[name] = *style->border;
-            else if (VsCodeColors(result).color(name) && !isOnlyByDefaultBesideABackground(result, each))
+            else if (VsCodeColours(result).color(name) && !isOnlyByDefaultBesideABackground(result, each))
                 result.colors[name] = none;
             continue;
         }

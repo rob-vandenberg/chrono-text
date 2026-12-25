@@ -17,25 +17,23 @@
 
 #pragma once
 
-#include "chrono/look/colour_table.h"
-
-#include <QJsonObject>
 #include <QString>
 #include <QStringList>
 
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// vs_code_table.h 1.3.186
+// vs_code_editor_table.h 2.0.187
 
 // --- Version history ----------------------------------------------------
+// v2.0.187: One import and one export for every Chrono program
 // v1.3.186: Initial release
 
 namespace chrono_text {
 
 // What data/vs-code-colors.json says of the colors of VS Code. In a list of names the first one that gives a color counts, and a name can have a word
 // in front of it (VsCodeColors::first).
-namespace vs_code_table {
+namespace vs_code_editor_table {
 
 // A color of the text area, by the name of its part in a theme of this program.
 struct EditorColor {
@@ -55,24 +53,9 @@ struct LanguageColor {
     QString background;
 };
 
-struct RoleColor {
-    chrono::ColourRole role = chrono::ColourRole::Text;
-    QStringList names;
-    chrono::ColourRole behind = chrono::ColourRole::WindowBackground;
-};
-
-struct BaseColor {
-    chrono::BaseColour base = chrono::BaseColour::Text;
-    QString name;
-};
-
-// What VS Code shows for a color that a theme lacks, by its name, for each kind of theme.
-const QJsonObject &defaults();
 const std::vector<EditorColor> &editorColors();
 const std::vector<LanguageColor> &languageColors();
-const std::vector<RoleColor> &roleColors();
-const std::vector<BaseColor> &baseColors();
 
-} // namespace vs_code_table
+} // namespace vs_code_editor_table
 
 } // namespace chrono_text

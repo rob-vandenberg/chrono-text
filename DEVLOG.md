@@ -902,3 +902,10 @@ An imported VS Code theme looks as in VS Code: `data/vs-code-colors.json` holds 
 with what VS Code shows for five themes, 1 step of 255 allowed. In high contrast a selected row and an active tab have an outline, because no gray has both 3 to 1 beside black and 7 to 1 behind white text.
 There are two kinds of high contrast, light and dark, each with an editor theme and a theme list. Parts such as the current line, the brackets and the marks can have a border, which the text area, the sample and the document map draw and VS Code themes bring along.
 The three choices for the current line became one tick box. An imported theme whose name exists is asked about in one window with Overwrite, Rename and Cancel.
+
+## 2.0.187 (25 December 2026)
+
+One import and one export, from the shared library 7.1.103 (D-005). The windows and files of Import and Export, the reading of VS Code themes and the keeping of Custom moved there; Chrono Text tells the library only which parts it has (`ChronoTextParts`).
+Imported editor themes of every kind wait for Apply in the Theme Editor now, not only those of VS Code. Files of every older version still come in, also the one that 0.2.96 wrote itself.
+Export takes the themes as the Theme Editor shows them, saved or not. Settings imported in the Theme Editor together with a theme choose it when it is saved, because until then it has no file.
+Five rounds of review found: a byte order mark that hid a UI theme, a full disk that made every later import fail until a restart, damaged themes that were not named when nothing else was left, and Cancel that did not always do what the requirements say.

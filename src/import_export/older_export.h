@@ -17,27 +17,24 @@
 
 #pragma once
 
-#include "chrono/look/colour_table.h"
-
 // --- Version ------------------------------------------------------------
-// vs_code_ui_colors.h 1.3.186
+// older_export.h 2.0.187
 
 // --- Version history ----------------------------------------------------
-// v1.3.186: Initial release
+// v2.0.187: Initial release: the files of Export of older versions, from the settings pages
+
+namespace chrono {
+class ExportFile;
+}
 
 namespace chrono_text {
 
-struct VsCodeTheme;
+// The files of Export of older versions of this program, with everything where it is now: at first the shortcuts and the theme files stood among the
+// settings, and the themes had other file names.
+namespace older_export {
 
-// The colors of the interface in a color theme of VS Code, as a UI theme of this program and back.
-namespace vs_code_ui_colors {
+void update(chrono::ExportFile &file);
 
-// Whether the theme says anything about the interface.
-bool areIn(const VsCodeTheme &theme);
-// What the theme lacks is as VS Code shows it without that (vs_code_colors.h). A text that is below 3:1 on its background is made readable.
-chrono::ColourTable from(const VsCodeTheme &theme);
-void addTo(VsCodeTheme &result, const chrono::ColourTable &colors);
-
-} // namespace vs_code_ui_colors
+} // namespace older_export
 
 } // namespace chrono_text

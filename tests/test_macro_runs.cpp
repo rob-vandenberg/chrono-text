@@ -47,9 +47,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_macro_runs.cpp 1.2.160
+// test_macro_runs.cpp 2.0.187
 
 // --- Version history ----------------------------------------------------
+// v2.0.187: One import and one export for every Chrono program
 // v1.2.160: Files with clear names and places
 // v0.2.109: The status bar says that a macro runs
 // v0.2.107: Initial release
@@ -98,7 +99,7 @@ private:
     void write(const QString &name, const QByteArray &bytes) const;
     QByteArray read(const QString &name) const;
     // Gives the message of the import.
-    QString import(const QByteArray &macros, ImportChoices choices = {}) const;
+    QString import(const QByteArray &macros) const;
 
     std::unique_ptr<QTemporaryDir> m_folder;
     std::unique_ptr<QSettings> m_settings;
@@ -178,12 +179,12 @@ QByteArray TestMacroRuns::read(const QString &name) const
     return file.open(QFile::ReadOnly) ? file.readAll() : QByteArray();
 }
 
-QString TestMacroRuns::import(const QByteArray &macros, ImportChoices choices) const
+QString TestMacroRuns::import(const QByteArray &macros) const
 {
     const auto added = readAddedShortcuts("<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n<NotepadPlus><Macros>" + macros + "</Macros></NotepadPlus>");
     if (!added)
         return "no such file";
-    const CImportedSettings imported = withAdded(*added, m_window->keyboardCommands(), choices);
+    const CImportedSettings imported = withAdded(*added, m_window->keyboardCommands());
     QSettings settings(m_folder->filePath("import.conf"), QSettings::IniFormat);
     settings.clear();
     for (auto each = imported.values.cbegin(); each != imported.values.cend(); ++each)
@@ -504,10 +505,7 @@ void TestMacroRuns::keysOfImportedMacros()
     const auto file = [](const char *name) {
         return QByteArray("<Macro name=\"") + name + "\" Ctrl=\"yes\" Alt=\"no\" Shift=\"no\" Key=\"78\"><Action type=\"1\" message=\"2170\" wParam=\"0\" lParam=\"0\" sParam=\"x\"/></Macro>";
     };
-    const QString message = import(file("Careful"), {.overwrites = false});
-    QVERIFY2(message.contains("Macro › Careful: ") && message.contains("Ctrl+N"), qPrintable(message));
-    QVERIFY(macros().action(macros().all().constFirst().id)->shortcut().isEmpty());
-    import(file("Strong"), {.overwrites = true});
+    import(file("Strong"));
     QCOMPARE(macros().action(macros().all().constLast().id)->shortcut(), QKeySequence("Ctrl+N"));
     QVERIFY(m_window->actionFor(Command::New)->shortcut().isEmpty());
 }

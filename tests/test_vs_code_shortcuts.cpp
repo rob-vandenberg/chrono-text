@@ -21,8 +21,8 @@
 #include "chrono/dialog/c_dialog_box.h"
 #include "dialog_boxes.h"
 #include "custom_texts/custom_texts.h"
-#include "import_export/import_and_export.h"
-#include "import_export/import_window.h"
+#include "chrono/import_export/c_import_export.h"
+#include "chrono/import_export/c_parts_dialog.h"
 #include "import_export/keybinding_keys.h"
 #include "import_export/keybindings_file.h"
 #include "import_export/ready_made_shortcuts.h"
@@ -54,9 +54,10 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// test_vs_code_shortcuts.cpp 1.2.172
+// test_vs_code_shortcuts.cpp 2.0.187
 
 // --- Version history ----------------------------------------------------
+// v2.0.187: One import and one export for every Chrono program
 // v1.2.172: Also runs on Windows
 // v1.2.156: The boxes are a CDialogBox
 // v1.0.133: Uses the Chrono C++ library
@@ -83,8 +84,6 @@ private slots:
     void theSetAtWork();
     void theFileOnTopOfTheSet();
     void theFileWithoutTheSet();
-    void onlyFreeKeys();
-    void clearedFirst();
     void cancelled();
     void whatIsLeftOut();
     void laterLinesWin();
@@ -104,8 +103,6 @@ private:
     void useSet() { importFile(R"([{"key": "f9", "command": "something.we.do.not.have"}])", {"Yes", "OK"}); }
     // Import... in Keyboard Shortcuts; the buttons answer the messages.
     void importFile(const QByteArray &text, const QStringList &buttons);
-    // The same with File › Import..., which keeps it at once.
-    void importMenuFile(const QByteArray &text, ImportChoices choices, const QString &answer);
     QString shown(const QString &id) const { return KeyboardCommands::keysText(m_window->keyboardCommands().keys(id)); }
     void setKeys(const QString &id, const QList<QKeySequence> &keys) { m_window->keyboardCommands().setKeys({{id, keys}}); }
 
@@ -225,7 +222,7 @@ void TestVsCodeShortcuts::importFile(const QByteArray &text, const QStringList &
 {
     write("keys.txt", text);  // the name says nothing
     CShortcutsWindow *window = open();
-    window->setFileDialogs({[this](QWidget *, const QString &) { return at("keys.txt"); }, {}});
+    m_preferences->importExport().setFileDialogs({[this](QWidget *, const QString &) { return QStringList{at("keys.txt")}; }, {}});
     std::vector<Step> steps;
     for (const QString &button : buttons)
         steps.push_back(press(button));
@@ -470,51 +467,6 @@ void TestVsCodeShortcuts::theFileWithoutTheSet()
     QCOMPARE(shown("Text area/LINECUT"), QString("Ctrl+L"));
 }
 
-// With "Overwrite existing keys" off no command loses a key.
-void TestVsCodeShortcuts::onlyFreeKeys()
-{
-    importMenuFile(swaps, {.overwrites = false, .clears = false}, "No");
-    QCOMPARE(m_messages.last(), QString("Shortcuts taken over: 1.\n\nNot taken over:\n"
-                                        "Edit › Undo: Ctrl+K is already used by Edit › Comment/Uncomment › Single Line Comment\n"
-                                        "Edit › Redo: Ctrl+N is already used by File › New\n"
-                                        "Edit › Select All: Ctrl+S is already used by File › Save\n"
-                                        "File › Open...: Ctrl+O is already used by File › Open..."));
-    QCOMPARE(shown("File/Save"), QString("Ctrl+S F9"));
-    QCOMPARE(shown("Edit/Select All"), QString("Ctrl+A"));
-    QCOMPARE(shown("File/Open..."), QString("Ctrl+O"));
-    QCOMPARE(shown(comment), QString("Ctrl+K"));
-    // With the set: after the file comes what is free of it, and a key that does nothing there stays.
-    importMenuFile(R"([{"key": "alt+z", "command": "undo"}])", {.overwrites = false, .clears = false}, "Yes");
-    QCOMPARE(m_messages.last(), QString("Shortcuts taken over: 1."));
-    QCOMPARE(shown("Edit/Undo"), QString("Ctrl+Z Alt+Backspace Alt+Z"));
-    QCOMPARE(shown("View/Word wrap"), QString());
-    QCOMPARE(shown("Text area/LINECUT"), QString("Ctrl+L"));
-    QCOMPARE(shown(comment), QString("Ctrl+K"));
-}
-
-// With Clear the defaults come back first, so it is always asked whether the set has to be there.
-void TestVsCodeShortcuts::clearedFirst()
-{
-    useSet();
-    m_preferences->shortcutsWindow()->okButton()->click();
-    QTRY_VERIFY(m_preferences->shortcutsWindow() == nullptr);
-    importMenuFile(R"([{"key": "f9", "command": "undo"}])", {.overwrites = true, .clears = true}, "No");
-    QCOMPARE(shown("Edit/Undo"), QString("F9 Ctrl+Z Alt+Backspace"));
-    QCOMPARE(shown(comment), QString("Ctrl+K"));
-    QCOMPARE(shown("Text area/LINECUT"), QString("Ctrl+L"));
-}
-
-void TestVsCodeShortcuts::importMenuFile(const QByteArray &text, ImportChoices choices, const QString &answer)
-{
-    write("keybindings.json", text);
-    m_preferences->importAndExport().setFileChooser([this, choices](QWidget *, const QString &, ImportChoices &given) {
-        given = choices;
-        return QStringList{at("keybindings.json")};
-    });
-    during({[](QWidget *window) { qobject_cast<ImportWindow *>(window)->importButton()->click(); }, press(answer), press("OK")},
-           [this] { m_window->actionFor(Command::Import)->trigger(); });
-}
-
 void TestVsCodeShortcuts::cancelled()
 {
     importFile(changes, {"Cancel"});
@@ -577,7 +529,7 @@ void TestVsCodeShortcuts::aDamagedFile()
     for (const char *text : {"[{\"key\": \"f9\", \"command\": \"undo\"}", "[{\"key\": \"f9\", \"command\": \"undo\"}] /* no end", "// nothing yet\n[\n]", "[1, 2]",
                              "{\"key\": \"f9\", \"command\": \"undo\"}", "[{\"key\": \"f9\",, \"command\": \"undo\"}]"}) {
         importFile(text, {"OK"});
-        QVERIFY2(m_messages.last().startsWith("This file has no keyboard shortcuts of Chrono Text, or it is damaged."), text);
+        QVERIFY2(m_messages.last().startsWith("This file has nothing that Chrono Text can import, or it is damaged."), text);
         QVERIFY(!m_preferences->shortcutsWindow()->hasChanges());
     }
 }
@@ -585,12 +537,12 @@ void TestVsCodeShortcuts::aDamagedFile()
 void TestVsCodeShortcuts::theMenuFile()
 {
     write("keybindings.json", changes);
-    m_preferences->importAndExport().setFileChooser([this](QWidget *, const QString &, ImportChoices &) { return QStringList{at("keybindings.json")}; });
+    m_preferences->importExport().setFileDialogs({[this](QWidget *, const QString &) { return QStringList{at("keybindings.json")}; }, {}});
     const auto start = [](QWidget *window) {
-        auto *importing = qobject_cast<ImportWindow *>(window);
+        auto *importing = qobject_cast<CPartsDialog *>(window);
         QVERIFY(importing != nullptr);
-        QCOMPARE(importing->ticks().size(), std::size_t(1));
-        importing->importButton()->click();
+        QCOMPARE(importing->chosen(), QList<chrono::FilePart>{chrono::FilePart::Shortcuts});
+        importing->actionButton()->click();
     };
     // Cancel goes back to the window Import, with nothing changed.
     during({[this, start](QWidget *window) {

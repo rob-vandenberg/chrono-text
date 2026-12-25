@@ -1,6 +1,7 @@
 #include "application_setup.h"
 #include "main_window.h"
 #include "settings/appearance.h"
+#include "settings/settings_folder.h"
 #include "documents/text_styler.h"
 #include "settings/application_color.h"
 #include "chrono/look/contrast.h"
@@ -28,9 +29,10 @@
 #include <QtTest>
 
 // --- Version ------------------------------------------------------------
-// test_appearance.cpp 1.3.186
+// test_appearance.cpp 2.0.187
 
 // --- Version history ----------------------------------------------------
+// v2.0.187: One import and one export for every Chrono program
 // v1.3.186: Two kinds of high contrast, and Custom with the UI colors of an imported VS Code theme
 // v1.3.181: The small tabs have less room at their sides
 // v1.3.176: Chrono Text in twelve more languages
@@ -72,11 +74,20 @@ private:
     QTemporaryDir m_folder;
 };
 
+namespace {
+
+QString customFile()
+{
+    return chrono_text::settings_folder::folder() + QStringLiteral("ui-themes/custom.json");
+}
+
+} // namespace
+
 void TestAppearance::initTestCase()
 {
     QVERIFY(m_folder.isValid());
     QStandardPaths::setTestModeEnabled(true);
-    QFile::remove(Appearance::customFile());
+    QFile::remove(customFile());
     setUpApplication();
 }
 
@@ -146,7 +157,7 @@ void TestAppearance::highContrastHasItsOwnColorsAndItsOwnEditorTheme()
 
 void TestAppearance::customIsKeptOnlyWhenSavedAndCanBePutBack()
 {
-    const QString file = Appearance::customFile();
+    const QString file = customFile();
     QVERIFY(!QFileInfo::exists(file));
     QSettings settings(m_folder.filePath(QStringLiteral("custom.conf")), QSettings::IniFormat);
     const QColor blue(1, 2, 80);
@@ -155,25 +166,32 @@ void TestAppearance::customIsKeptOnlyWhenSavedAndCanBePutBack()
     imported.setBase(chrono::BaseColour::Background, blue);
     {
         Appearance appearance(settings, Theme::Light);
-        QVERIFY(!appearance.hasCustom());
-        appearance.showCustom(imported);
+        QVERIFY(!appearance.custom().isThere());
+        appearance.custom().use(imported);
+        appearance.setTheme(Theme::Custom);
         QCOMPARE(appearance.theme(), Theme::Custom);
         QCOMPARE(QApplication::palette().color(QPalette::Window), blue);
-        QVERIFY(appearance.isCustomNew() && !QFileInfo::exists(file));
+        QVERIFY(appearance.custom().isNew() && !QFileInfo::exists(file));
         // Put back: there is none again.
-        appearance.putBackCustom();
+        appearance.custom().putBack();
         appearance.setTheme(Theme::Light);
-        QVERIFY(!appearance.hasCustom() && !appearance.isCustomNew());
-        appearance.showCustom(imported);
+        QVERIFY(!appearance.custom().isThere() && !appearance.custom().isNew());
+        appearance.custom().use(imported);
+        appearance.setTheme(Theme::Custom);
+        // The theme is not kept before its colors are.
         appearance.save();
-        QVERIFY(!appearance.isCustomNew() && QFileInfo::exists(file));
+        QVERIFY(settings.value(QStringLiteral("appearance/theme")).toString() != QLatin1String("custom"));
+        QVERIFY(appearance.custom().keep());
+        appearance.save();
+        QVERIFY(!appearance.custom().isNew() && QFileInfo::exists(file));
         // One set: another import takes its place, and the former comes back.
         chrono::ColourTable other = chrono::ColourTable::light();
         other.setColour(chrono::ColourRole::WindowBackground, green);
-        appearance.showCustom(other);
+        appearance.custom().use(other);
+        appearance.setTheme(Theme::Custom);
         QVERIFY(!chrono::isDark(Theme::Custom));
         QCOMPARE(QApplication::palette().color(QPalette::Window), green);
-        appearance.putBackCustom();
+        appearance.custom().putBack();
         appearance.setTheme(Theme::Custom);
         QCOMPARE(QApplication::palette().color(QPalette::Window), blue);
     }
@@ -185,15 +203,15 @@ void TestAppearance::customIsKeptOnlyWhenSavedAndCanBePutBack()
 void TestAppearance::customWithoutItsFileFollowsTheSystem()
 {
     QSettings settings(m_folder.filePath(QStringLiteral("custom.conf")), QSettings::IniFormat);
-    const QString file = Appearance::customFile();
+    const QString file = customFile();
     QVERIFY(QFileInfo::exists(file));
     QFile broken(file);
     QVERIFY(broken.open(QIODevice::WriteOnly) && broken.write("{\"ui-theme\": {") > 0);
     broken.close();
     {
-        const Appearance appearance(settings);
+        Appearance appearance(settings);
         QCOMPARE(appearance.theme(), Theme::System);
-        QVERIFY(!appearance.hasCustom());
+        QVERIFY(!appearance.custom().isThere());
     }
     QVERIFY(QFile::remove(file));
     const Appearance appearance(settings);

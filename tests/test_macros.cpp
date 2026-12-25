@@ -52,9 +52,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_macros.cpp 1.2.160
+// test_macros.cpp 2.0.187
 
 // --- Version history ----------------------------------------------------
+// v2.0.187: One import and one export for every Chrono program
 // v1.2.160: Files with clear names and places
 // v1.2.156: Our own modal in place of Qt's
 // v0.2.119: Tests for the keys Ctrl+M, 1 to Ctrl+M, 9 and the key pair of Mark
@@ -118,7 +119,7 @@ private:
     // Saves the last recording in the window, with this name and key.
     void save(const QString &name, const QKeySequence &key = {});
     QAction *item(const QString &name) const;
-    void import(const QJsonObject &parts, ImportChoices choices = {}, int *skipped = nullptr);
+    void import(const QJsonObject &parts, int *skipped = nullptr);
 
     std::unique_ptr<QTemporaryDir> m_folder;
     std::unique_ptr<QSettings> m_settings;
@@ -188,9 +189,9 @@ QAction *TestMacros::item(const QString &name) const
     return nullptr;
 }
 
-void TestMacros::import(const QJsonObject &parts, ImportChoices choices, int *skipped)
+void TestMacros::import(const QJsonObject &parts, int *skipped)
 {
-    const CImportedSettings imported = shortcuts_file::values(shortcuts_file::read(parts), commands(), choices);
+    const CImportedSettings imported = shortcuts_file::values(shortcuts_file::read(parts), commands());
     QSettings settings(m_folder->filePath("import.conf"), QSettings::IniFormat);
     settings.clear();
     for (auto each = imported.values.cbegin(); each != imported.values.cend(); ++each)
@@ -653,7 +654,7 @@ void TestMacros::theFileHoldsTheMacros()
     const MacroSteps steps = macros().all().first().steps;
     macros().setAll({});
     int skipped = 0;
-    import(parts, {}, &skipped);
+    import(parts, &skipped);
     QCOMPARE(skipped, 0);
     QCOMPARE(macros().all().size(), 1);
     QCOMPARE(macros().all().first().steps, steps);
@@ -676,38 +677,33 @@ void TestMacros::anImportAddsMacros()
         const Macro *macro = macros().named(name);
         return macro == nullptr ? QString("none") : QKeySequence::listToString(commands().keys(KeyboardCommands::macroCommand(macro->id)), QKeySequence::PortableText);
     };
-    ImportChoices adds;
-    adds.overwrites = false;
-    // Another macro with the name gets a number; its key is in use.
-    import(file("Mine", "cd", {"Ctrl+Alt+F8"}), adds);
+    // Another macro with the name gets a number, and the key of the file.
+    import(file("Mine", "cd", {"Ctrl+Alt+F8"}));
     QCOMPARE(macros().all().size(), 2);
-    QCOMPARE(keysOf("Mine"), QString("Ctrl+Alt+F8"));
-    QCOMPARE(keysOf("Mine (2)"), QString());
-    // The same file again adds nothing.
-    import(file("Mine", "cd", {"Ctrl+Alt+F8"}), adds);
-    QCOMPARE(macros().all().size(), 2);
-    // The file wins.
-    import(file("Other", "ef", {"Ctrl+Alt+F8"}, "Group"));
     QCOMPARE(keysOf("Mine"), QString());
+    QCOMPARE(keysOf("Mine (2)"), QString("Ctrl+Alt+F8"));
+    // The same file again adds nothing.
+    import(file("Mine", "cd", {"Ctrl+Alt+F8"}));
+    QCOMPARE(macros().all().size(), 2);
+    import(file("Other", "ef", {"Ctrl+Alt+F8"}, "Group"));
+    QCOMPARE(keysOf("Mine (2)"), QString());
     QCOMPARE(keysOf("Other"), QString("Ctrl+Alt+F8"));
     QVERIFY(item("Other") == nullptr);
     QVERIFY(item("Group") != nullptr && item("Group")->menu() != nullptr);
     QCOMPARE(item("Group")->menu()->actions().first()->text(), QString("Other"));
-    // Clear takes the keys, never a macro.
-    ImportChoices clears;
-    clears.clears = true;
-    import(file("New", "gh", {"Ctrl+Alt+F9"}), clears);
+    // What isn't in the file keeps its keys.
+    import(file("New", "gh", {"Ctrl+Alt+F9"}));
     QCOMPARE(macros().all().size(), 4);
-    QCOMPARE(keysOf("Other"), QString());
+    QCOMPARE(keysOf("Other"), QString("Ctrl+Alt+F8"));
     QCOMPARE(keysOf("New"), QString("Ctrl+Alt+F9"));
-    // Of more keys the first; one that has a key keeps it when the file only adds.
+    // Of more keys the first; one that is here gets the key of the file.
     import(file("Newest", "ij", {"Ctrl+Alt+F10", "Ctrl+Alt+F11"}));
     QCOMPARE(keysOf("Newest"), QString("Ctrl+Alt+F10"));
-    import(file("Newest", "ij", {"Ctrl+Alt+F12"}), adds);
-    QCOMPARE(keysOf("Newest"), QString("Ctrl+Alt+F10"));
+    import(file("Newest", "ij", {"Ctrl+Alt+F12"}));
+    QCOMPARE(keysOf("Newest"), QString("Ctrl+Alt+F12"));
     // What is damaged is left out.
     int skipped = 0;
-    import(QJsonObject{{"Macros", QJsonArray{"no macro", QJsonObject{{"Name", "Empty"}, {"Steps", QJsonArray()}}}}}, {}, &skipped);
+    import(QJsonObject{{"Macros", QJsonArray{"no macro", QJsonObject{{"Name", "Empty"}, {"Steps", QJsonArray()}}}}}, &skipped);
     QCOMPARE(skipped, 2);
     QCOMPARE(macros().all().size(), 5);
 }

@@ -17,7 +17,7 @@
 
 #include "import_export/keybindings_file.h"
 
-#include "editor_themes/json_with_comments.h"
+#include "chrono/vs_code_themes/json_with_comments.h"
 #include "chrono/dialog/c_dialog_box.h"
 #include "import_export/imported_shortcuts.h"
 #include "import_export/keybinding_keys.h"
@@ -38,9 +38,10 @@
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// keybindings_file.cpp 1.3.186
+// keybindings_file.cpp 2.0.187
 
 // --- Version history ----------------------------------------------------
+// v2.0.187: One import and one export for every Chrono program
 // v1.3.186: Reads JSON with remarks as an imported theme does
 // v1.2.156: The shared CDialogBox
 // v1.0.133: Uses the Chrono C++ library
@@ -170,7 +171,7 @@ QString Lines::note(const merged_keys::Result &merged, const QStringList &lost) 
 
 std::optional<Content> read(const QByteArray &bytes)
 {
-    const QJsonDocument document = QJsonDocument::fromJson(plainJson(bytes));
+    const QJsonDocument document = QJsonDocument::fromJson(chrono::plainJson(bytes));
     if (!document.isArray())
         return std::nullopt;
     Content content;
@@ -193,26 +194,12 @@ std::optional<Content> read(const QByteArray &bytes)
     return content.lines.empty() ? std::nullopt : std::optional(content);
 }
 
-CImportedSettings values(const Content &content, const KeyboardCommands &commands, Base base, ImportChoices choices)
+CImportedSettings values(const Content &content, const KeyboardCommands &commands, Base base)
 {
     const CShortcutProgram::Keys inUse = merged_keys::inUse(commands);
     const CShortcutProgram::Keys first = base == Base::ReadyMade ? ready_made_shortcuts::keys(commands) : inUse;
     const Lines lines(content, commands, first);
-    merged_keys::Result merged;
-    if (choices.overwrites) {
-        merged = merged_keys::overwriting(commands, first, lines.changes(), lines.names());
-    } else {
-        merged = merged_keys::adding(commands, inUse, lines.changes(), lines.names());
-        if (base == Base::ReadyMade) {
-            // Then what is still free of the set, without the keys that the file takes away. Nobody is told about the others: they aren't in the file.
-            std::vector<merged_keys::Change> ofTheSet;
-            for (auto each = first.cbegin(); each != first.cend(); ++each) {
-                const auto changed = std::find_if(lines.changes().cbegin(), lines.changes().cend(), [&each](const merged_keys::Change &one) { return one.id == each.key(); });
-                ofTheSet.push_back({each.key(), changed == lines.changes().cend() ? each.value() : changed->rest, {}, {}, {}});
-            }
-            merged.keys = merged_keys::adding(commands, merged.keys, ofTheSet, lines.names()).keys;
-        }
-    }
+    const merged_keys::Result merged = merged_keys::overwriting(commands, first, lines.changes(), lines.names());
     CImportedSettings imported = imported_shortcuts::withKeys(commands, merged.keys);
     // A key of the set that does nothing here is gone as well.
     const auto isUnusable = [&](const QString &id, const QKeySequence &key) {
@@ -222,9 +209,9 @@ CImportedSettings values(const Content &content, const KeyboardCommands &command
     return imported;
 }
 
-std::optional<Base> askBase(const KeyboardCommands &commands, ImportChoices choices, QWidget *parent)
+std::optional<Base> askBase(const KeyboardCommands &commands, QWidget *parent)
 {
-    if (!choices.clears && ready_made_shortcuts::isInUse(commands))
+    if (ready_made_shortcuts::isInUse(commands))
         return Base::ReadyMade;
     const CDialogBox::Button clicked =
         CDialogBox::ask(text(QT_TRANSLATE_NOOP("Import", "Import Keyboard Shortcuts")),

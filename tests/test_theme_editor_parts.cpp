@@ -35,9 +35,10 @@
 #include <QScrollBar>
 
 // --- Version ------------------------------------------------------------
-// test_theme_editor_parts.cpp 1.3.186
+// test_theme_editor_parts.cpp 2.0.187
 
 // --- Version history ----------------------------------------------------
+// v2.0.187: One import and one export for every Chrono program
 // v1.3.186: Every part of the text area can differ per language
 // v1.3.177: The two default themes name Cascadia Mono
 // v1.2.174: The first size and the font on Windows
@@ -1072,6 +1073,10 @@ void TestThemeEditorParts::importingOneTheme()
     QVERIFY(window()->hasChanges());
     QVERIFY(!text_themes::names().contains("Sea.json"));
     answer("Discard", [this] { window()->importButton()->click(); });
+    // It shows at once, and Apply writes it.
+    QCOMPARE(window()->themeList()->currentText(), QString("Sea"));
+    QVERIFY(!QFile::exists(folder() + "themes/Sea.json"));
+    window()->applyButton()->click();
     QCOMPARE(withoutVersion(read(folder() + "themes/Sea.json")), withoutVersion(read(":/data/editor-themes/Monokai.json")));  // converted
     QCOMPARE(window()->themeList()->currentText(), QString("Sea"));
     QVERIFY(!window()->newThemeNote()->isHidden());
@@ -1093,6 +1098,8 @@ void TestThemeEditorParts::importingATakenName()
     QVERIFY(question.contains("There is already a theme with the name \"Chrono Light\"."));
     QCOMPARE(read(folder() + "themes/chrono-light.json"), QByteArray("none"));
     answer("Overwrite", [this] { window()->importButton()->click(); });
+    QCOMPARE(read(folder() + "themes/chrono-light.json"), QByteArray("none"));
+    window()->applyButton()->click();
     // It is a changed copy, of a light theme.
     const LayeredTheme changes = *theme_json::read(read(folder() + "themes/chrono-light.json"));
     QCOMPARE(changes.changedTheme, QString("chrono-light.json"));
@@ -1132,6 +1139,7 @@ void TestThemeEditorParts::importingATakenName()
         ask->renameButton()->click();
     });
     window()->importButton()->click();
+    window()->applyButton()->click();
     QCOMPARE(withoutVersion(read(folder() + "themes/Sea.json")), withoutVersion(read(":/data/editor-themes/Monokai.json")));
     QCOMPARE(withoutVersion(read(folder() + "themes/Sea 2.json")), withoutVersion(read(":/data/editor-themes/Zenburn.json")));
     QCOMPARE(window()->themeList()->currentText(), QString("Sea 2"));
@@ -1145,13 +1153,16 @@ void TestThemeEditorParts::importingSeveral()
     choosesFiles({m_folder->filePath("One.xml"), m_folder->filePath("Three.xml"), m_folder->filePath("Two.xml")});
     choose(keywords);
     choose(page()->textColor(), Qt::red);
-    const QString told = answer("OK", [this] { window()->importButton()->click(); });
-    QVERIFY(told.contains("Three.xml: is no theme"));
-    QVERIFY(!told.contains("One.xml"));
-    // The edited theme stays, with its changes.
-    QCOMPARE(window()->themeList()->currentText(), QString("Chrono Light (in use now)"));
-    QVERIFY(window()->hasChanges());
-    QCOMPARE(styled(SCI_STYLEGETFORE, cppWord), red);
+    // The changes are asked about once.
+    const QString told = imports({}, {"Save", "OK"});
+    QVERIFY(told.contains("This file has nothing that Chrono Text can import, or it is damaged.") && told.contains("Three.xml"));
+    QCOMPARE(window()->themeList()->currentText(), QString("Two"));
+    QVERIFY(window()->hasChanges() && !QFile::exists(folder() + "themes/One.json"));
+    const ModeThemes before = m_window->textStyler()->modeThemes();
+    window()->applyButton()->click();
+    QVERIFY(!window()->hasChanges() && QFile::exists(folder() + "themes/One.json") && QFile::exists(folder() + "themes/Two.json"));
+    QCOMPARE(m_window->textStyler()->modeThemes(), before);
+    QCOMPARE(text_themes::load("chrono-light.json").lexer("cpp")->styles[2].foreground, QColor(Qt::red));
     QVERIFY(window()->themeList()->findData("One.json") > 0);
     QVERIFY(window()->themeList()->findData("Two.json") > 0);
     QCOMPARE(window()->themeList()->findData("Three.json"), -1);
@@ -1328,7 +1339,7 @@ void TestThemeEditorParts::exporting()
     const QByteArray shipped = read(":/data/editor-themes/chrono-light.json");
     QCOMPARE(withoutVersion(read(file)), withoutVersion(shipped));
     // The other kind has every color, for programs that know no layers.
-    window()->setFileDialogs({[](QWidget *, const QString &, ColorChoices &) { return QStringList(); }, [this](QWidget *, const QString &) { return ThemeExport(m_folder->filePath("Out.xml")); }});
+    window()->setFileDialogs({[this](QWidget *, const QString &) { return ThemeExport(m_folder->filePath("Out.xml")); }});
     window()->exportButton()->click();
     QCOMPARE(text_themes::parse(read(m_folder->filePath("Out.xml")))->lexer("cpp")->styles[2].foreground, QColor(Qt::blue));
     choosesFiles({}, file);

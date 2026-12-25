@@ -27,9 +27,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// merged_keys.cpp 1.0.133
+// merged_keys.cpp 2.0.187
 
 // --- Version history ----------------------------------------------------
+// v2.0.187: One import and one export for every Chrono program
 // v1.0.133: Uses the Chrono C++ library
 // v0.2.110: A macro that has a key keeps it when a file only adds
 // v0.2.105: Initial release
@@ -154,35 +155,6 @@ Result overwriting(const KeyboardCommands &commands, const CShortcutProgram::Key
         }
         if (!change->order.isEmpty())
             std::stable_sort(own.begin(), own.end(), [change](const QKeySequence &a, const QKeySequence &b) { return change->order.indexOf(a) < change->order.indexOf(b); });
-    }
-    return result;
-}
-
-Result adding(const KeyboardCommands &commands, const CShortcutProgram::Keys &base, const std::vector<Change> &changes, const QHash<QString, QString> &names)
-{
-    const Rules rules(commands);
-    Result result;
-    result.keys = base;
-    for (const Change &change : changes) {
-        QList<QKeySequence> &own = result.keys[change.id];
-        result.left += change.reasons;
-        bool hasSome = false;
-        for (const QKeySequence &key : change.fresh) {
-            if (std::any_of(own.cbegin(), own.cend(), [&](const QKeySequence &each) { return rules.isSameKey(each, key); })) {
-                hasSome = true;
-            } else if (commands.hasOneKey(change.id) && !own.isEmpty()) {
-                result.left.append(line(names, change.id, text(QT_TRANSLATE_NOOP("Import", "it has the key %1 already")).arg(CKeyQuestion::text(own.constFirst()))));
-            } else if (rules.isReserved(change.id, key)) {
-                result.left.append(reservedLine(names, change.id, key));
-            } else if (const QString owner = rules.ownerOf(result.keys, change.id, key); !owner.isEmpty()) {
-                result.left.append(usedLine(names, rules, change.id, key, owner, result.keys.value(owner)));
-            } else {
-                own.append(key);
-                hasSome = true;
-            }
-        }
-        if (hasSome)
-            ++result.taken;
     }
     return result;
 }

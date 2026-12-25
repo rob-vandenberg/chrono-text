@@ -27,9 +27,10 @@
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// theme_changes.cpp 1.3.186
+// theme_changes.cpp 2.0.187
 
 // --- Version history ----------------------------------------------------
+// v2.0.187: One import and one export for every Chrono program
 // v1.3.186: VS Code themes can be imported and exported
 // v1.2.160: Files with clear names and places
 // v1.2.155: The changes are made in the layers of a theme
@@ -135,6 +136,16 @@ bool ThemeChanges::hasChanged(const Entry &entry)
 bool ThemeChanges::hasChanges() const
 {
     return std::any_of(m_entries.begin(), m_entries.end(), [](const auto &each) { return hasChanged(each.second); });
+}
+
+std::map<QString, std::optional<LayeredTheme>> ThemeChanges::unsaved() const
+{
+    std::map<QString, std::optional<LayeredTheme>> themes;
+    for (const auto &[name, entry] : m_entries) {
+        if (hasChanged(entry))
+            themes.emplace(name, entry.shipped && entry.now == *entry.shipped ? std::nullopt : std::optional(entry.now));
+    }
+    return themes;
 }
 
 void ThemeChanges::rename(const QString &from, const QString &to)

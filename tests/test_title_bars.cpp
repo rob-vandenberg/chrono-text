@@ -20,7 +20,7 @@
 #include "chrono/updates/c_update_steps.h"
 #include "chrono/updates/c_updater.h"
 #include "files_on_disk/rename_window.h"
-#include "import_export/export_window.h"
+#include "chrono/import_export/c_parts_dialog.h"
 #include "keyboard_commands.h"
 #include "printing/print_commands.h"
 #include "macros/edit_macros_window.h"
@@ -36,9 +36,10 @@
 #include <QProgressDialog>
 
 // --- Version ------------------------------------------------------------
-// test_title_bars.cpp 1.2.162
+// test_title_bars.cpp 2.0.187
 
 // --- Version history ----------------------------------------------------
+// v2.0.187: One import and one export for every Chrono program
 // v1.2.162: The window is called Preferences
 // v1.2.159: Initial release
 
@@ -94,7 +95,7 @@ QPointer<QWidget> TestTitleBars::opened(const QString &name) const
     else if (name == "Go to")
         made = new GoToWindow(area(), CRegionalFormats(QLocale::c()), main);
     else if (name == "Export")
-        made = new ExportWindow({"Export", "Choose what you want to export."}, {{"Settings", {}, {{"a.json", "text"}}}}, folder(), main);
+        made = new CPartsDialog({"Export", "Choose what you want to export:", {}, "Export..."}, {{chrono::FilePart::Settings, "Settings", true}}, main);
     else if (name == "Summary")
         made = new SummaryWindow("Lines: 1", main);
     else if (name == "Short message")
@@ -125,7 +126,7 @@ void TestTitleBars::check(QWidget *window, const QString &name) const
     // OK and Cancel have their icons in every window, also with words of its own.
     for (const QPushButton *button : window->findChildren<QPushButton *>()) {
         const QString words = QString(button->text()).remove('&');
-        if (words == "OK" || words == "Cancel" || (name == "Export" && words == "Export"))
+        if (words == "OK" || words == "Cancel" || (name == "Export" && words == "Export..."))
             QVERIFY2(!button->icon().isNull(), qPrintable(name + ": " + words));
     }
     QVERIFY(bar->canClose);

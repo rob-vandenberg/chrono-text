@@ -17,7 +17,6 @@
 
 #pragma once
 
-#include "import_export/import_choices.h"
 #include "macros/macros.h"
 #include "chrono/sections_window/c_settings_file.h"
 
@@ -29,9 +28,10 @@
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// shortcuts_file.h 1.0.133
+// shortcuts_file.h 2.0.187
 
 // --- Version history ----------------------------------------------------
+// v2.0.187: One import and one export for every Chrono program
 // v1.0.133: Uses the Chrono C++ library
 // v0.2.106: The part "Macros"
 // v0.2.105: An import adds to the shortcuts in use
@@ -65,11 +65,12 @@ struct Content {
     int skipped = 0;  // what is none of these
 };
 Content read(const QJsonObject &parts);
-// The same from the settings of a file of an older version.
-Content read(const QVariantMap &settings);
-// The shortcuts in use with those of the file, as the values that the commands load. The macros of the file come behind those that are here: never in
+// The parts for the settings of a file of an older version, which had the shortcuts among them.
+QJsonObject partsOf(const QVariantMap &settings);
+// The shortcuts in use with those of the file, as the values that the commands load. A command in the file gets the keys of the file, which any other
+// command loses; every other command keeps its keys. The macros of the file come behind those that are here: never in
 // the place of one, and not again when the same one is here already.
-CImportedSettings values(const Content &content, const KeyboardCommands &commands, ImportChoices choices);
+CImportedSettings values(const Content &content, const KeyboardCommands &commands);
 // Whether a value in a file of an older version, which has all settings together, is one of these.
 bool isOne(const QString &key);
 

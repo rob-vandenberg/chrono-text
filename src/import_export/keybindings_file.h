@@ -17,7 +17,6 @@
 
 #pragma once
 
-#include "import_export/import_choices.h"
 #include "chrono/sections_window/c_settings_file.h"
 
 #include <QByteArray>
@@ -29,9 +28,10 @@
 class QWidget;
 
 // --- Version ------------------------------------------------------------
-// keybindings_file.h 1.0.133
+// keybindings_file.h 2.0.187
 
 // --- Version history ----------------------------------------------------
+// v2.0.187: One import and one export for every Chrono program
 // v1.0.133: Uses the Chrono C++ library
 // v0.2.105: Its keys win, or come in only when they are free; no text on the screen names the other editor
 // v0.2.104: Initial release
@@ -61,10 +61,10 @@ std::optional<Content> read(const QByteArray &bytes);
 
 // What the lines are added to.
 enum class Base { InUse, ReadyMade };
-CImportedSettings values(const Content &content, const KeyboardCommands &commands, Base base, ImportChoices choices);
+CImportedSettings values(const Content &content, const KeyboardCommands &commands, Base base);
 
-// Asks whether the set has to be there first, unless it is in use already and stays; none when the user cancels.
-std::optional<Base> askBase(const KeyboardCommands &commands, ImportChoices choices, QWidget *parent);
+// Asks whether the set has to be there first, unless it is in use already; none when the user cancels.
+std::optional<Base> askBase(const KeyboardCommands &commands, QWidget *parent);
 
 } // namespace keybindings_file
 

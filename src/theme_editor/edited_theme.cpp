@@ -31,9 +31,10 @@
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// edited_theme.cpp 1.3.186
+// edited_theme.cpp 2.0.187
 
 // --- Version history ----------------------------------------------------
+// v2.0.187: One import and one export for every Chrono program
 // v1.3.186: Every part of the text area can differ per language; VS Code themes can be imported and exported
 // v1.2.160: Files with clear names and places
 // v1.2.155: Changes what the theme itself gives; a color that was switched off comes back until the theme is saved
@@ -324,6 +325,8 @@ void EditedTheme::revert()
     m_changes.revert();
     if (hasImported()) {
         m_imported.clear();
+        m_forTheirModes.clear();
+        m_toChoose.clear();
         m_name = m_beforeImport;
         m_styler.showEdited(m_name);
     }
@@ -350,12 +353,22 @@ void EditedTheme::restore()
     emit changed();
 }
 
-void EditedTheme::showImported(const QString &fileName, const LayeredTheme &theme)
+void EditedTheme::takeKeptChoices()
+{
+    m_savedAll = m_styler.allStyles();
+    m_selectionBefore.reset();
+    emit changed();
+}
+
+void EditedTheme::showImported(const QString &fileName, const LayeredTheme &theme, bool isForItsMode)
 {
     if (!hasImported())
         m_beforeImport = m_name;
     m_imported.removeOne(fileName);
     m_imported.append(fileName);
+    m_forTheirModes.removeOne(fileName);
+    if (isForItsMode)
+        m_forTheirModes.append(fileName);
     m_switchedOff.clear();
     if (QFileInfo::exists(text_themes::find(fileName)))
         m_changes.change(fileName, theme);
@@ -366,22 +379,30 @@ void EditedTheme::showImported(const QString &fileName, const LayeredTheme &them
     emit changed();
 }
 
-bool EditedTheme::hasImportedToChoose() const
+ModeThemes EditedTheme::modesWithImported() const
 {
     ModeThemes modes = m_styler.modeThemes();
-    for (const QString &name : m_imported)
+    for (auto each = m_toChoose.begin(); each != m_toChoose.end(); ++each)
+        modes.set(each.key(), each.value());
+    for (const QString &name : m_forTheirModes)
         (m_changes.isDark(name) ? modes.dark : modes.light) = name;
-    return modes != m_styler.modeThemes();
+    return modes;
 }
 
+bool EditedTheme::hasImportedToChoose() const
+{
+    return modesWithImported() != m_styler.modeThemes();
+}
 void EditedTheme::useImported()
 {
     if (!hasImported())
         return;
-    ModeThemes modes = m_styler.modeThemes();
-    for (const QString &name : std::exchange(m_imported, {}))
-        (m_changes.layers(name).isDark ? modes.dark : modes.light) = name;
-    keepModeThemes(m_settings, modes);
+    const ModeThemes modes = modesWithImported();
+    m_imported.clear();
+    m_forTheirModes.clear();
+    m_toChoose.clear();
+    if (modes != m_styler.modeThemes())
+        keepModeThemes(m_settings, modes);
     m_styler.readThemesAgain();
     m_styler.setModeThemes(modes);
 }
@@ -409,6 +430,8 @@ void EditedTheme::openAgain(const QString &name)
 {
     m_changes.revert();
     m_imported.clear();
+    m_forTheirModes.clear();
+    m_toChoose.clear();
     m_styler.readThemesAgain();
     open(name);
 }
@@ -423,6 +446,8 @@ bool EditedTheme::rename(const QString &fileName)
     m_name = fileName;
     m_changes.rename(before, fileName);
     std::replace(m_imported.begin(), m_imported.end(), before, fileName);
+    std::replace(m_forTheirModes.begin(), m_forTheirModes.end(), before, fileName);
+    std::replace(m_toChoose.begin(), m_toChoose.end(), before, fileName);
     renameKeptTheme(m_settings, before, fileName);
     m_styler.renameTheme(before, fileName);
     emit changed();

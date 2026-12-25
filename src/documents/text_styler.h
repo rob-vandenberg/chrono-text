@@ -34,9 +34,10 @@
 class ScintillaEditBase;
 
 // --- Version ------------------------------------------------------------
-// text_styler.h 1.3.186
+// text_styler.h 2.0.187
 
 // --- Version history ----------------------------------------------------
+// v2.0.187: One import and one export for every Chrono program
 // v1.3.186: Every part of the text area can differ per language
 // v1.2.162: Comment: the window is called Preferences
 // v1.2.160: Files with clear names and places
@@ -91,6 +92,7 @@ struct ModeThemes {
     QString highContrastDark = text_themes::highContrastDarkDefault;
 
     const QString &of(TextMode mode) const;
+    void set(TextMode mode, const QString &name) { *all()[static_cast<std::size_t>(mode)] = name; }
     std::array<QString *, 4> all() { return {&light, &dark, &highContrastLight, &highContrastDark}; }
     bool operator==(const ModeThemes &) const = default;
 };

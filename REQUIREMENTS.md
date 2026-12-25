@@ -110,16 +110,16 @@ The detailed features are worked out with the owner in brainstorms, and added he
    5. A window with fields is never smaller than what shows everything, and has no largest size. A message in it goes on over more lines, also
       in a word that is too long, and the window becomes as high as that needs, also while the user makes it narrower.
       It stands in the 24 pixels between the last field and the buttons, which stay 24 with and without a message.
-      OK and Cancel have their icons in every window, also where OK is called Import or Export; on Windows buttons have none. Only the lists in
-      Import and Export scroll: the list of what can be imported once it is higher than 320 at 100%, and the names of the files that Export writes.
+      OK and Cancel have their icons in every window, also where OK is called Import or Export; on Windows buttons have none. The windows of
+      Import and Export have a tick box for each part and never scroll.
    6. What is blocked gets no keys and no mouse, can't be closed by its close button, and goes on working: it can be moved, minimized and
       maximized. A dialog stands above this program only, never above another.
    7. The desktop makes the title bar, and KDE gives buttons that a window doesn't ask for: on Wayland a minimize button to every window, and everywhere a
       maximize button to every window that can be resized. So Find, whose height stays the same however it is resized, gets one too in KDE, and is as large as the screen while it is maximized. On X11 none of these windows has a minimize button in KDE either, nor has a window for files, colours or printing; they are not in
       Alt+Tab there (the owner, 23 December 2026). Only one that opens while the main window is minimized or in the system tray still gets the button there.
    8. A window for a file, a folder, a color or printing opens at the size and place where the user left it, also after a restart, and however it was closed: OK, Cancel, Esc or the close button
-      (the owner, 24 December 2026). It blocks what is behind it. Each kind has a size and place of its own: Open, Save As, Save a Copy, Load Session, Save Session, Import Themes, Export Theme,
-      Import, the folder of Export, Import and Export in Preferences, those in Keyboard Shortcuts, the folder in Preferences, in Find in Files and of Folder as Workspace, the color window, the Print window, and the window for
+      (the owner, 24 December 2026). It blocks what is behind it. Each kind has a size and place of its own: Open, Save As, Save a Copy, Load Session, Save Session, Export Theme,
+      Import and Export (one of each, wherever they are opened from), the folder in Preferences, in Find in Files and of Folder as Workspace, the color window, the Print window, and the window for
       the file it prints to. The first time it opens in the middle of the main window, also from another window. When it would stand partly beside the screens, it opens at the nearest place
       where it is whole; one from a screen that is gone opens in the middle of the main window again. The Print window opens with its Options open when they were left open. The color window has one size, that of its contents. On Wayland the desktop places every window, so only the size comes back there. The Print window of Windows, and a window for
       files that the desktop puts in the place of this program's, are the system's: it decides where they open.
@@ -127,9 +127,9 @@ The detailed features are worked out with the owner in brainstorms, and added he
    1. The two of high contrast are for people who see little: white and yellow text on black, or black text on white with blue for what is active; clear borders on fields, buttons, groups and menus, and a focus line of two pixels. Every text has a contrast of at least
       7 to 1 with what is behind it, also in the editor themes Chrono High Contrast and Chrono High Contrast Light; gray text of what is switched off can still be read and still differs. What only marks something, such as the selected row of a
       list, the active tab, selected text in the text area, arrows and the signs of messages, has at least 3 to 1 with what is beside it: a selected row and an active tab have an outline, yellow on black and blue on white, and selected text is black on light blue, or white on dark blue. The 7 to 1 also holds for every color of the code on a mark, whose background is therefore pale or dark; its border is what marks it. In those editor themes the current line, the matching brackets, the same word elsewhere, matching tags, search results and the marks have a border.
-   2. Custom shows the UI colors of an imported VS Code theme (item 17.5 of the text and its themes) and is gray while there are none. The file says light or dark; that chooses between "Theme in light mode" and "Theme in dark mode"
+   2. Custom shows the colors of an imported UI theme or VS Code theme (item 17.5 of the text and its themes) and is gray while there are none. "Import Theme..." to the right of it, always visible, takes such a file, shows the colors at once and chooses Custom; OK or Apply keeps it, Cancel brings back the former theme. The file says light or dark; that chooses between "Theme in light mode" and "Theme in dark mode"
       and between the two sets of icons. When its colors are gone or damaged, the program follows the system and Custom is gray again. A factory reset keeps the colors, as it keeps own themes;
-      exported settings don't hold them.
+      an export has them as "User-interface theme".
 
 ### Menus
 
@@ -328,15 +328,15 @@ to 4), and the owner's decisions.
        A converted theme looks as it did; a part that the XML file doesn't name has its standard color, not that of normal text.
     4. A saved name of an XML theme finds the JSON theme of that name, also in an imported settings file. The old defaults, `stylers.xml` or `DarkModeDefault.xml`, are read
        as Chrono Light or Chrono Dark; in an imported settings file the user's copies of those two are Classic Light and Classic Dark.
-    5. Themes of VS Code (decisions 165, 275, 276, 690). They are taken wherever themes can be imported (the Theme Editor, File › Import..., Preferences), recognized by what is in them,
-       also with comments and a comma too many. Such a file can hold two kinds of colors, and the import window has a tick box for each, both on at first and gray when no chosen file has that kind:
-       1. "Editor colors" make a theme with the name of the file. It looks as in VS Code: what the file lacks is the color that VS Code itself shows
+    5. Themes of VS Code (decisions 165, 275, 276, 690). They are taken wherever something can be imported, recognized by what is in them,
+       also with comments and a comma too many. Such a file can hold two parts, for which Import has its tick boxes:
+       1. "Editor theme" makes a theme with the name of the file. It looks as in VS Code: what the file lacks is the color that VS Code itself shows
           then, in a dark, a light, a dark high contrast or a light high contrast theme, and a color that follows another one there follows it here too. Of the rules for a kind of text the most precise one counts, and a rule for a scope counts for those inside it; an escape sequence without a rule looks like the string around it, and any other kind of text without one is normal text. Bold, italic and underlined are off where the file doesn't name them. Only the tab colors 1 to 5 come from
           the program's own theme, because VS Code has none. Its borders become "Border color:"; the border that VS Code gives the current line by itself counts only when the file gives that line neither a background nor a border (decision 702). Backgrounds in the rules for kinds of text aren't taken: VS Code doesn't show them. A file that names another one with "include" is read together with it when that lies in the same
           folder. The theme is chosen for its mode at once (decision 696).
-       2. "UI colors" become the theme Custom in Preferences › General. There is one: a new import replaces it. What the file lacks is as VS Code shows it, as with the editor colors. Only a text
+       2. "User-interface theme" becomes the theme Custom in Preferences › General. There is one: a new import replaces it. What the file lacks is as VS Code shows it, as with the editor colors. Only a text
           below a contrast of 3 to 1 with its background gets another shade, until it has that; what is switched off is left alone.
-       3. Everything shows at once. Apply or OK keeps it; Cancel with Discard puts everything back, the former Custom too.
+       3. What counts at once and what waits for Apply: Import and Export, 2.3.
        4. The export "VS Code theme (*.json)" writes one file with the colors of the text and of the window ("type", "colors", "tokenColors"). Imported again it gives the same colors for all that the format can
           hold. The window's colors are those in use when they are of the same mode as the theme, else those of our own UI theme. VS Code itself takes a theme as part of an extension; none is made.
 18. Colouring (description 03 sections 3, 4 and 6). Every tab is coloured by the theme when it is added and whenever
@@ -572,8 +572,8 @@ to 4), and the owner's decisions.
           names of New. A renamed theme stays in use when it was, and keeps its unsaved changes. Delete asks first, with the name of the theme. A mode that used it has
           its default theme again, which the question says. The theme in use is edited then.
       14. "Import..." takes one or more theme files, of Chrono Text (.json), in the reference program's format (.xml) or of VS Code (.json, .jsonc), which are converted (items 17 and 17.5). The name of the file is the name of the theme. Is there a theme with that name, of the user or of the program, then one window says so and has
-          a field "Name:" and the buttons Overwrite, Rename and Cancel (decision 701), wherever themes are imported. Rename can be used once the name is new and not empty, Overwrite only while a theme has it; Enter never overwrites; Cancel leaves that theme out. Overwriting a shipped theme makes a changed copy, and Restore Defaults brings it back. One imported theme is the one that is edited then,
-          after the question about unsaved changes, with the same sentence under the row; after several the edited theme stays; but of VS Code themes the last one shows, because it isn't saved before Apply or OK. While such themes wait, New and Delete ask about them first, as another theme from the list does. A file that can't be read, is larger than 10 MB or is no theme is not
+          a field "Name:" and the buttons Overwrite, Rename and Cancel (decision 701), wherever themes are imported. Rename can be used once the name is new and not empty, Overwrite only while a theme has it; Enter never overwrites; Cancel leaves that theme out. Overwriting a shipped theme makes a changed copy, and Restore Defaults brings it back. An imported theme is the one that is edited then, the last one of several,
+          after the question about unsaved changes, with the same sentence under the row. It isn't saved before Apply or OK; while imported themes wait, New and Delete ask about them first, as another theme from the list does. A file that can't be read or is no theme is not
           imported, and a message names it. A theme holds only colors, fonts and words: it can make nothing run or open.
       15. "Export..." writes the theme as the window shows it, with the changes that are not saved yet, to a file, as one of three kinds: "Chrono Text theme (*.json)", the first, "VS Code theme (*.json)" (item 17.5), or "Theme for
           other programs (*.xml)", in which every part of every language has its colors, whatever layer they come from. Markdown, Dart, Zig and F# are in it only when the theme has something of its own for them, such as a color or bold.
@@ -747,65 +747,67 @@ to 4), and the owner's decisions.
 16. Printing, after Languages: see Printing for what they do.
       1. Pages: Print line numbers (on), A form feed starts a new page (off). Colors: As on screen, Inverted, Black on white, No background color (the one at first). Margins: Left, Top, Right and Bottom in mm (0).
       2. Header and Footer, each: Left, Middle and Right (empty), Font (Noto Sans Mono), Size (9 points), Bold and Italic. Insert puts the chosen variable in the field of the two that had the keyboard last, at the caret.
-17. "Import..." and "Export..." stand below the list of sections on every page of this window and of Keyboard Shortcuts, together as wide as the list, and work on the
-   settings of that window. See Import and Export.
+17. "Import..." and "Export..." stand below the list of sections on every page of this window and of Keyboard Shortcuts, together as wide as the list, and start
+   with the part of that window. See Import and Export.
 
-### Import and Export (the File menu, Preferences and Keyboard Shortcuts; description 23)
+### Import and Export (the File menu, Preferences, Keyboard Shortcuts and the Theme Editor; decisions 705 to 711)
 
-1. The files. Settings: "Chrono Text settings 2026-12-16.json". Keyboard shortcuts with the custom texts: "Chrono Text shortcuts 2026-12-16.json". Themes: one .json for each, as Export in
-   the Theme Editor writes it. The JSON files have headings that sort in this order: "Application" (Name, Version), "Backup" (Created: the local time with its difference from UTC), and then
-   "Settings", or "Custom texts", "Macros" and "Shortcuts".
-   1. The settings file has every setting of Preferences: those of every section, own keywords and extensions, what the Find window and the Column Editor remember of their choices, the
+One import and one export, the same in every Chrono program; they come from the shared library.
+
+1. The file. An export writes one file, "Chrono Text 2026-12-25.json", with every part that is ticked: Settings, User-interface theme, Editor themes and Keyboard shortcuts. The settings and shortcuts stand
+   under the name of their program, so one file can hold several Chrono programs; the UI theme is shared, and the last one counts; the editor themes stand by name.
+   1. Settings: every setting of Preferences: those of every section, own keywords and extensions, what the Find window and the Column Editor remember of their choices, the
       values for all styles, and the names of the themes in use. Not in it: shortcuts, custom texts, themes, open tabs and their texts, recent files, the last searches, the places of windows and the
       folders used last.
-   2. The shortcuts file has the commands whose keys differ from the default, each with a list of keys (empty: no key), and every custom text with its keys. A command is found again in another language and
+   2. Keyboard shortcuts: the commands whose keys differ from the default, each with a list of keys (empty: no key), and every custom text with its keys. A command is found again in another language and
       in a later version. Every macro is in it too, with its name, keys, steps and submenu; a step that is a custom text holds the text itself.
-   3. Files of earlier versions, with everything in one, still count with all that is in them.
-   4. A file holds values only: nothing in it can make the program run or open something, and a theme gets no other place than the folder of the themes.
-2. Export... in Preferences and in Keyboard Shortcuts writes the file of that window, with the values as it shows them, saved or not. The file window asks before it replaces a file; a write
-   that fails gives a message and leaves the old file whole.
-3. Import... in those windows is a change as any other: everything shows at once, Apply or OK keeps it, Cancel with Discard puts everything back. It replaces everything that the
-   file of that window holds; what the file doesn't have becomes the default.
-   1. A file with something else gives one sentence: what it holds and where it can be imported. A file that is damaged or comes from another Chrono program (which the message names) changes nothing.
-   2. Of a file of an earlier version each window takes its own part, and Preferences the themes too. Imported themes are added: own themes and changes that the file doesn't have stay. One with the name of
-      a theme that exists is asked about, as in the Theme Editor.
-   3. What this version doesn't know, or whose value isn't allowed, is skipped or gets its default, and a message says how many there were. A theme in use that isn't there: the default theme, and a sentence.
-   4. An import in Preferences asks about unsaved changes in the Theme Editor first, and closes it. That opens again only when the imported settings are saved, which it offers.
-4. File › Export... opens the window "Export": tick boxes for Settings, Keyboard shortcuts and Themes (the two of Preferences › Text area › Theme, "Theme in light mode" and "Theme in dark mode", whatever they are, and those in high contrast when they aren't the shipped ones as they came; one file when they are the same; below Themes a list says as which kind, as in the Theme Editor; a factory reset keeps the own themes, so these are all that need keeping, decision 255), all ticked at first; a folder (the documents, later the last one used);
-   and the names of the files that will be written. Export is grey when nothing is ticked or the folder isn't there. Files that exist are named in one question, with
-   Cancel as the default. Each file is written completely or not at all; one that can't be is named with the reason, and the window stays. A theme file that is damaged is left out and named.
-5. Delete All Settings has "Export First...", which opens the same window as "Export Before Deleting" and comes back to the question. Nothing is deleted before its button is pressed.
-6. File › Import... takes one or more files and recognizes each by what is in it, never by its name. The window "Import" has a tick box for each part found with the name of its file, all ticked; a theme
-   with the name of one that exists is asked about, as in the Theme Editor. A theme in the reference program's format is converted, as in the Theme Editor. Below them: what can't be imported, and why; with more than 4 such files the first 4 and "and 12 more". Of two files with the same part only one can be ticked, at first the newest by Created. Import does the ticked parts at once and keeps them; Cancel changes
-   nothing. Unsaved changes in Preferences, Keyboard Shortcuts or the Theme Editor are asked about first. When a part fails, the others still count and a message names it; a part is taken over completely or not at all.
-   The file window of File › Import... and that of Keyboard Shortcuts have two tick boxes between the list of files and "File name:", for the shortcuts in the file only. In every file window the tick boxes stand there, also in those of Save As and Save Session. They are as at first every time the window opens.
-   1. "Overwrite existing keys" (on). On: a command in the file gets the keys of the file, none when the file says so, and every other command that has one of them loses it, also as the first of two keys.
-      Off: no command loses a key; a key of the file only comes in when it is free, beside those the command has, and a command without keys in the file stays as it is.
-   2. "Clear existing shortcuts before import" (off). On: all shortcuts and custom texts go back to how they were installed, and then the file is imported; the other box is on and grey, and comes back as it was.
-   3. The custom texts of the file are added. One that is here already isn't doubled and gets its keys by 1. With 2 on exactly those of the file are there.
-      The macros of the file are added as well, and no macro is ever deleted. The same one (name and steps) isn't doubled and gets its keys by 1; another one with a name that is there comes as "Name (2)", and
-      in the menu a macro keeps its submenu. With 2 on, the macros that were here lose their keys only.
-   4. Commands that aren't in the file stay as they are. The keys in use are those that the window shows, also when they aren't applied yet. Cancel brings everything back.
+   3. Editor themes: all own and changed themes, not only those in use, each as a whole. User-interface theme: the colors of Custom.
+   4. Files of every earlier version still count with all that is in them, and so does every other kind that could be imported: a theme file, one in the reference program's format, one of VS Code, and the shortcuts files of 7 and 9.
+   5. A file holds values only: nothing in it can make the program run or open something, and a theme gets no other place than the folder of the themes.
+2. Import, for every file whatever kind it is. The program recognizes it by what is in it, never by its name. The first line says what it is, such as "This file was made by Chrono Text. You can import these parts:" or "This is a theme for VS Code. You can
+   import these parts:", with a tick box for each part below it, and the buttons Import and Cancel.
+   1. A part shows only when the file holds it, Chrono Text has it, and it is meant for Chrono Text; one that doesn't fit isn't there at all. Settings and shortcuts are only for the program that made them, the UI theme and editor themes for every one that has them. A line says
+      what can't be used, such as "Its settings and keyboard shortcuts can't be used in Chrono Text." When nothing fits, only that message comes. A file that can't be read, is damaged or has nothing for Chrono Text gives a message and changes nothing.
+   2. Ticked at first: from File › Import... everything; from the button in a window only the part of that window (Preferences: Settings; "Import Theme...": User-interface theme; Theme Editor: Editor themes; Keyboard Shortcuts: Keyboard shortcuts). When the file holds only that part, the dialog is skipped.
+   3. From File › Import... the import counts at once. In a window its own part waits for Apply or OK, and Cancel with Discard puts it back; the other parts that the user ticked count at once. Unsaved changes in the windows of those parts are asked about first.
+      The Theme Editor shows the imported theme, the last one of several; New and Delete ask about waiting ones first.
+   4. Several files come one after another, each with its own dialog; Cancel ends the import.
+   5. Settings replace all settings; what the file doesn't have becomes the default. What this version doesn't know, or whose value isn't allowed, is skipped or gets its default, and a message says how many there were. A theme in use that isn't there: the default theme, and a sentence. When
+      settings and a UI theme come together, the settings say which theme is in use, except with "Import Theme...", which chooses Custom.
+   6. Themes are added: own themes and changes that the file doesn't have stay. One with the name of a theme that exists is asked about, as in the Theme Editor, and settings from the same file that choose it follow a new name.
+   7. When a part can't be written, the others still count and a message names it; a part is taken over completely or not at all, and of the editor themes each one by itself.
+3. Export: "Choose what you want to export:" with the same tick boxes, and the buttons Export... and Cancel, from File › Export..., Preferences and Keyboard Shortcuts, with the values as the windows show them, saved or not. Only parts that there are: User-interface theme when Custom has colors, Editor themes when the user made or changed one.
+   Ticked at first as in 2.2. Export... opens the window for saving with the name filled in. A theme file that is damaged is left out and named.
+   1. When the chosen file exists, a window says what it holds and what is exported, with Overwrite, Merge, Rename and Cancel in that order. Merge replaces the ticked parts and adds those that aren't there yet: settings, shortcuts and UI theme each as a whole, editor themes one by one, by name.
+      What isn't ticked, and what is of other programs, stays exactly as it was. Merge is there only for a file of a Chrono program that can be read, and is what Enter does then; Enter never overwrites. Rename goes back to the window for saving.
+   2. A write that fails, such as on a full disk, gives a message and leaves the old file whole.
+4. The Theme Editor has an export of its own, of the one theme it shows; only there the kinds for VS Code and for other programs are made.
+5. Delete All Settings has "Export First...", which opens the export with everything ticked and comes back to the question. Nothing is deleted before its button is pressed.
+6. Keyboard shortcuts in a file:
+   1. A command in the file gets the keys of the file, none when the file says so, and every other command that has one of them loses it, also as the first of two keys. Commands that aren't in the file keep their keys.
+   2. The custom texts of the file are added. One that is here already isn't doubled and gets the keys of the file.
+   3. The macros of the file are added as well, and no macro is ever deleted. The same one (name and steps) isn't doubled and gets the keys of the file; another one with a name that is there comes as "Name (2)", and
+      in the menu a macro keeps its submenu.
+   4. The keys in use are those that the window shows, also when they aren't applied yet. Cancel brings everything back.
    5. After every import of shortcuts a message says how many were taken over, then "Not taken over:" with the reasons, and "Lost their key:" with each command that lost keys to another one, or to a key
-      that does nothing now, and those keys. At most 15 lines for each list, then "and 8 more"; an empty list isn't there. With 2 on, what was lost is compared with the shortcuts as installed.
+      that does nothing now, and those keys. At most 15 lines for each list, then "and 8 more"; an empty list isn't there.
 7. The shortcuts file of the reference program is taken by File › Import... and by Keyboard Shortcuts. It holds only what was changed there, so it adds: those commands get their new keys, every other command
    and the custom texts stay. It is recognized by itself, and nothing on the screen names the program.
-   1. The checks of Keyboard Shortcuts count, for the result of the whole file: a reserved key and a key that types text aren't taken over, and the two tick boxes of 6 decide about a key that another command has.
+   1. The checks of Keyboard Shortcuts count, for the result of the whole file: a reserved key and a key that types text aren't taken over. A key that another command has goes to the command of the file, as in 6.1.
    2. The message is that of 6.5. Commands that Chrono Text doesn't have, plugins and own commands: only their number.
    3. Its macros are added as those of 6.3, with their keys and submenu. A step that Chrono Text can't do is left out, and the message names it under "Macros without steps that Chrono Text can't do:". A
       macro with no step left isn't added, and stands under "Not taken over:".
-8. Import... in Keyboard Shortcuts opens the file window at once, and the program recognizes the kind of file itself. Chrono Text has the default shortcuts of another editor ready; they come in only with Yes
+8. Chrono Text has the default shortcuts of another editor ready; they come in only with Yes
    to the question of 9.
    1. Every command in the list of description 26 gets exactly the keys of that editor. A command without a key there keeps its own when it is free. A key that does something there which Chrono Text
       doesn't have does nothing. Two exceptions: UI scaling › Smaller keeps Ctrl+Alt+-, as Larger keeps its keys, and F1 stays with Help › About.
    2. Other commands and custom texts keep their keys when those are free, and lose them when the ready-made shortcuts need them, also as the first of two keys. Ctrl+, and the keys of the shipped custom texts stay.
 9. The shortcuts file of that editor is taken by File › Import... and by Keyboard Shortcuts, recognized by what is in it; comments and a comma too many are allowed. It holds only what was changed there, so it adds.
-   When the shortcuts in use aren't those of 8, or all shortcuts are cleared first, one question comes: "This file holds only the shortcuts that were changed. Load the default shortcuts of that program first?",
+   When the shortcuts in use aren't those of 8, one question comes: "This file holds only the shortcuts that were changed. Load the default shortcuts of that program first?",
    with Yes (the default), No and Cancel. Nothing on the screen names that program.
    1. Later lines win. A line can take a key away from a command, or all its keys. A line with a condition counts only when that is about the text having the keyboard. Left out: more than two keys, a command
       with arguments, a key that Chrono Text doesn't know.
-   2. After Yes, with "Overwrite existing keys" off, the keys of the file come in first and then what is still free of the default shortcuts; the message names only what stayed out of the file.
-   3. The message at the end is that of 6.5. A damaged file changes nothing, and nothing in a file can make the program run or open something.
+   2. The message at the end is that of 6.5. A damaged file changes nothing, and nothing in a file can make the program run or open something.
 
 ### Find
 
@@ -1318,7 +1320,7 @@ The user's own texts, each put in by a key, the menu or a list (roadmap step 4; 
    number goes to the next new macro (the owner, 17 December 2026). OK is grey without a name, for a name that another macro has and for "Current recorded macro", which a sentence says.
 6. Saved macros have no page in Keyboard Shortcuts, but their keys count there: a key that a macro has is named with the macro. Delete All Settings deletes them.
    1. A macro has one key at most. + asks for a key, which takes the place of the one it has; × takes the key away and is grey without one.
-   2. A macro that has more keys, in the settings or in a file that is imported, keeps the first. A macro that has a key keeps it when a file only adds, and the message says so. Custom texts and commands can have
+   2. A macro that has more keys, in the settings or in a file that is imported, keeps the first. Custom texts and commands can have
       several keys.
 7. Searches are recorded with their text and every choice of the Find window: Find Next and Find Previous (by menu, key or window), Count, Find All, Replace, Replace All, those in all tabs and in files, and
    Mark. A macro searches with its own text: the texts, choices and history of the Find window stay as they are. The next step waits until a search is ready. A question, such as that of Replace in Files, is

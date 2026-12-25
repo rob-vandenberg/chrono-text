@@ -35,9 +35,10 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// shortcuts_file.cpp 0.2.110
+// shortcuts_file.cpp 2.0.187
 
 // --- Version history ----------------------------------------------------
+// v2.0.187: One import and one export for every Chrono program
 // v0.2.110: A macro has one key
 // v0.2.107: How macros are added stands in merged_macros
 // v0.2.106: The part "Macros"
@@ -193,34 +194,39 @@ Content read(const QJsonObject &parts)
     return content;
 }
 
-Content read(const QVariantMap &settings)
+QJsonObject partsOf(const QVariantMap &settings)
 {
-    Content content;
+    const auto listOf = [](const QString &keys) { return QJsonArray::fromStringList(keys.split(QLatin1Char(' '), Qt::SkipEmptyParts)); };
+    QJsonObject shortcuts;
     for (auto each = settings.cbegin(); each != settings.cend(); ++each) {
         if (!each.key().startsWith(keysGroup))
             continue;
         const QString id = QUrl::fromPercentEncoding(each.key().sliced(keysGroup.size()).toLatin1());
         if (!KeyboardCommands::isCustomText(id))
-            content.commands.append({id, each.value().toString()});
+            shortcuts.insert(id, listOf(each.value().toString()));
     }
-    content.hasTexts = settings.contains(textsGroup + QStringLiteral("size"));
+    QJsonObject parts{{shortcutsPart, shortcuts}};
+    if (!settings.contains(textsGroup + QStringLiteral("size")))
+        return parts;
+    QJsonArray texts;
     const int count = settings.value(textsGroup + QStringLiteral("size")).toInt();
     for (int place = 1; place <= count && settings.contains(textsGroup + QString::number(place) + QStringLiteral("/text")); ++place) {
         const QString group = textsGroup + QString::number(place);
         const QString id = settings.value(group + QStringLiteral("/id")).toString();
         const QString key = KeyboardCommands::settingsKey(KeyboardCommands::customTextCommand(id));
-        content.texts.append({settings.value(group + QStringLiteral("/text")).toString(),
-                              settings.contains(key) ? settings.value(key).toString() : KeyboardCommands::keysText(CustomTexts::defaultKeys(id))});
+        const QString keys = settings.contains(key) ? settings.value(key).toString() : KeyboardCommands::keysText(CustomTexts::defaultKeys(id));
+        texts.append(QJsonObject{{keysField, listOf(keys)}, {textField, settings.value(group + QStringLiteral("/text")).toString()}});
     }
-    return content;
+    parts.insert(customTextsPart, texts);
+    return parts;
 }
 
-CImportedSettings values(const Content &content, const KeyboardCommands &commands, ImportChoices choices)
+CImportedSettings values(const Content &content, const KeyboardCommands &commands)
 {
     QHash<QString, QString> names = imported_shortcuts::names(commands);
-    CShortcutProgram::Keys base = merged_keys::inUse(commands);
+    const CShortcutProgram::Keys base = merged_keys::inUse(commands);
     QList<std::pair<QString, QString>> given = content.commands;
-    // The custom texts in use: the name and the text. With Clear those of the file are all there are.
+    // The custom texts in use: the name and the text.
     QList<QStringList> texts = asLists(commands.customTexts()->all());
     if (content.hasTexts) {
         // The file has no names for the texts: one that is here already, or is one of the first three, stays that one.
@@ -228,11 +234,6 @@ CImportedSettings values(const Content &content, const KeyboardCommands &command
         for (const QStringList &each : asLists(commands.customTexts()->withDefaults())) {
             if (!known.contains(each))
                 known.append(each);
-        }
-        if (choices.clears) {
-            for (const QStringList &each : std::as_const(texts))
-                base.remove(KeyboardCommands::customTextCommand(each.value(0)));
-            texts.clear();
         }
         for (const auto &[text, keys] : content.texts) {
             const auto same = std::find_if(known.cbegin(), known.cend(), [&text](const QStringList &one) { return one.value(1) == text; });
@@ -249,10 +250,6 @@ CImportedSettings values(const Content &content, const KeyboardCommands &command
     CImportedSettings imported;
     imported.skipped = content.skipped;
     QList<Macro> macros = commands.macros()->all();
-    if (choices.clears) {
-        for (const Macro &each : std::as_const(macros))
-            base[KeyboardCommands::macroCommand(each.id)].clear();
-    }
     for (const Content::ImportedMacro &each : content.macros) {
         Macro macro = each.macro;
         imported.skipped += findTexts(macro.steps, texts);
@@ -277,7 +274,7 @@ CImportedSettings values(const Content &content, const KeyboardCommands &command
         if (KeyboardCommands::isMacro(id) && changes.back().fresh.size() > 1)
             changes.back().fresh.resize(1);  // the first one stays
     }
-    const merged_keys::Result merged = choices.overwrites ? merged_keys::overwriting(commands, base, changes, names) : merged_keys::adding(commands, base, changes, names);
+    const merged_keys::Result merged = merged_keys::overwriting(commands, base, changes, names);
     for (auto each = merged.keys.cbegin(); each != merged.keys.cend(); ++each)
         imported.values.insert(KeyboardCommands::settingsKey(each.key()), KeyboardCommands::keysText(each.value()));
     imported.notes.append(imported_shortcuts::note({merged.taken, merged.left, {}, merged_keys::lost(commands, base, merged.keys, names)}));

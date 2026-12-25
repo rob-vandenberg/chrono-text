@@ -1,10 +1,11 @@
 cmake_minimum_required(VERSION 3.16)
-project(chrono-text VERSION 1.3.186 LANGUAGES CXX)
+project(chrono-text VERSION 2.0.187 LANGUAGES CXX)
 
 # --- Version ------------------------------------------------------------
-# CMakeLists.txt 1.3.186
+# CMakeLists.txt 2.0.187
 
 # --- Version history ----------------------------------------------------
+# v2.0.187: One import and one export for every Chrono program; library 7.1.103
 # v1.3.186: High contrast, and Custom with the UI colors of an imported VS Code theme; library 7.1.102
 # v1.3.185: Installing changes no program: the launcher names plain text alone
 # v1.3.184: A list or a table on a page keeps PgUp and PgDn; library 7.1.101
@@ -232,8 +233,8 @@ if(POLICY CMP0135)
     cmake_policy(SET CMP0135 NEW)  # the files of the archive get the time of the download
 endif()
 FetchContent_Declare(chrono_cpp_library
-    URL https://github.com/rob-vandenberg/chrono-cpp-library/archive/refs/tags/7.1.102.tar.gz
-    URL_HASH SHA256=b7a0483f0b6e7de8ebec02e4d8bc9d768299b7e73cb7911081002c356e3ac28e)
+    URL https://github.com/rob-vandenberg/chrono-cpp-library/archive/refs/tags/7.1.103.tar.gz
+    URL_HASH SHA256=23eb74c4c5c711a5a463989575fc0f9274520e3975355f0309711fe12de46d6d)
 if(NOT DEFINED FETCHCONTENT_SOURCE_DIR_CHRONO_CPP_LIBRARY AND EXISTS "${CMAKE_SOURCE_DIR}/../chrono-cpp-library/CMakeLists.txt")
     set(FETCHCONTENT_SOURCE_DIR_CHRONO_CPP_LIBRARY "${CMAKE_SOURCE_DIR}/../chrono-cpp-library")
 endif()
@@ -353,15 +354,9 @@ add_library(chrono_text_core STATIC
     src/editor_themes/all_styles.cpp
     src/editor_themes/theme_changes.cpp
     src/editor_themes/theme_export.cpp
-    src/editor_themes/json_with_comments.cpp
-    src/editor_themes/vs_code_theme.cpp
-    src/editor_themes/vs_code_colors.cpp
-    src/editor_themes/vs_code_table.cpp
+    src/editor_themes/vs_code_editor_table.cpp
     src/editor_themes/vs_code_editor_colors.cpp
-    src/editor_themes/vs_code_ui_colors.cpp
     src/editor_themes/vs_code_export.cpp
-    src/import_export/color_choices.cpp
-    src/settings_pages/custom_colors_part.cpp
     src/documents/own_words.cpp
     src/editor_themes/theme_folder.cpp
     src/theme_editor/theme_editor_window.cpp
@@ -434,7 +429,6 @@ add_library(chrono_text_core STATIC
     src/settings_pages/margins_page.cpp
     src/settings_pages/highlighting_page.cpp
     src/settings_pages/special_characters_page.cpp
-    src/settings_pages/themes_part.cpp
     src/preferences.cpp
     src/search/brackets.cpp
     src/search/character_range.cpp
@@ -523,17 +517,13 @@ add_library(chrono_text_core STATIC
     src/settings_pages/search_page.cpp
     src/import_export/added_shortcuts.cpp
     src/import_export/command_numbers.cpp
-    src/import_export/export_window.cpp
-    src/import_export/imported_file.cpp
     src/import_export/imported_shortcuts.cpp
-    src/import_export/import_and_export.cpp
-    src/import_export/import_choices.cpp
-    src/import_export/fitting_list.cpp
-    src/import_export/import_window.cpp
+    src/import_export/chrono_text_parts.cpp
+    src/import_export/older_export.cpp
+    src/import_export/theme_object.cpp
     src/import_export/merged_keys.cpp
     src/import_export/keybinding_keys.cpp
     src/import_export/keybindings_file.cpp
-    src/import_export/part_tick.cpp
     src/import_export/ready_made_shortcuts.cpp
     src/import_export/shortcuts_file.cpp
     src/settings_pages/tabs_page.cpp
@@ -619,7 +609,7 @@ qt_add_resources(chrono_text_core "ui_themes" PREFIX "/ui-themes" BASE src/ui-th
 # The themes with layers: the root theme for dark and for light themes, the shipped themes, and the table of every part they can color
 file(GLOB CHRONO_TEXT_LAYERED_THEMES CONFIGURE_DEPENDS data/root-themes/*.json data/editor-themes/*.json)
 qt_add_resources(chrono_text_core "layered_themes" PREFIX "/data" BASE data FILES data/editor-theme-parts.json ${CHRONO_TEXT_LAYERED_THEMES})
-# What VS Code shows for each color that a theme of it lacks, and the names of its colors for each of ours
+# The names of the colors of VS Code for each color of the text area
 qt_add_resources(chrono_text_core "vs_code_colors" PREFIX "/data" BASE data FILES data/vs-code-colors.json)
 # The functions and words of the languages for Auto-Completion, the reference program's files unchanged
 file(GLOB CHRONO_TEXT_COMPLETION CONFIGURE_DEPENDS data/autoCompletion/*.xml)

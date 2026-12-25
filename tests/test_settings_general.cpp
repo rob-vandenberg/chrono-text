@@ -64,9 +64,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_settings_general.cpp 1.3.184
+// test_settings_general.cpp 2.0.187
 
 // --- Version history ----------------------------------------------------
+// v2.0.187: One import and one export for every Chrono program
 // v1.3.184: A list or a table on a page keeps PgUp and PgDn
 // v1.2.172: Also runs on Windows
 // v1.2.167: The long date of Regional Formats
@@ -116,6 +117,7 @@ public:
     int scale() const override { return chrono_text::programScale(); }
     void setScale(int percent) override { chrono_text::setProgramScale(percent); }
     void save() override { ++saves; }
+    CCustomUiTheme &customTheme() override { return m_customTheme; }
     QString factoryResetText() const override { return "What is deleted and what is kept."; }
     void factoryReset() override { ++resets; }
 
@@ -125,6 +127,7 @@ public:
 private:
     QString m_language = "en_US";
     Theme m_theme = Theme::System;
+    CCustomUiTheme m_customTheme;
 };
 
 struct Seen {

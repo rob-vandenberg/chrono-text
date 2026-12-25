@@ -29,9 +29,10 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// merged_keys.h 1.0.133
+// merged_keys.h 2.0.187
 
 // --- Version history ----------------------------------------------------
+// v2.0.187: One import and one export for every Chrono program
 // v1.0.133: Uses the Chrono C++ library
 // v0.2.105: Initial release
 
@@ -62,9 +63,6 @@ CShortcutProgram::Keys inUse(const KeyboardCommands &commands);
 // The file wins: a command in it gets exactly the keys above, and every other command loses one that is in their way. Of two commands in the file with
 // the same key the first one has it. A command that gets none of its new keys stays as it is.
 Result overwriting(const KeyboardCommands &commands, const CShortcutProgram::Keys &base, const std::vector<Change> &changes, const QHash<QString, QString> &names);
-// No command loses a key: a key of the file comes in only when it is free, behind those that the command has.
-Result adding(const KeyboardCommands &commands, const CShortcutProgram::Keys &base, const std::vector<Change> &changes, const QHash<QString, QString> &names);
-
 // One line for each command that had a key before and hasn't now, because another command has it, or because `isUnusable` says that it does nothing.
 QStringList lost(const KeyboardCommands &commands, const CShortcutProgram::Keys &before, const CShortcutProgram::Keys &after, const QHash<QString, QString> &names,
                  const std::function<bool(const QString &id, const QKeySequence &key)> &isUnusable = {});

@@ -1,6 +1,6 @@
 # Status of Chrono Text
 
-Version 1.3.186: the window holds documents in tabs, each with a text area that has the reference program's default
+Version 2.0.187: the window holds documents in tabs, each with a text area that has the reference program's default
 keys. New, Open, the saves and the closes of the File menu work, with their questions; the title shows the file's
 full path. The File menu shows a file in the file manager, in a terminal or in its default program, renames it and moves it to the trash. It prints, also to PDF, with line numbers, a header and a footer. It can keep the old version of a file at every save, opens files of more than 2 GB, and opens what is dropped on the window. It saves and loads sessions, and Restore Previous Session brings back the tabs of last time. It keeps the recent files list, files changed or deleted by another program are noticed, and
 files given at start (or to a second start) open in tabs. Exit keeps every tab, unsaved changes included, for the
@@ -23,7 +23,7 @@ Custom texts, with variables such as the date, come in by a key, by Edit › Ins
 Settings › Keyboard Shortcuts... › Custom.
 Macros record what is typed, done and searched in the text, play it back as one step for Undo, many times or until the end of the file, and are saved with a name and a key; a new macro gets the first free key of Ctrl+M, 1 to Ctrl+M, 9. Edit Macros changes their names, keys and steps, and those of the last recording.
 Every text changes at once with the language: US and British English, Danish, Dutch, Finnish, French, German, Italian, Japanese, Norwegian, Portuguese, Spanish and Swedish. The entry in the desktop's menu is in those languages too.
-The window and menus have the colours of the shared library's built-in themes (Light, Dark, Follow the system, High-contrast light, High-contrast dark), or those of an imported VS Code theme (Custom), Noto Sans 10pt and the UI scaling.
+The window and menus have the colours of the shared library's built-in themes (Light, Dark, Follow the system, High-contrast light, High-contrast dark), or those of an imported UI theme or VS Code theme (Custom), Noto Sans 10pt and the UI scaling.
 The window remembers its size and place, as does every window for files, folders, colors and printing, and only one Chrono Text runs per person.
 The menu Help holds About (F1), which opens the shared About box. The program looks for a new version by itself, as often as Preferences › General says, and downloads and installs it when you want.
 Dialog boxes block the program's own windows behind them; Preferences, Find and the other normal windows block nothing.
@@ -32,5 +32,5 @@ Ctrl+Alt++, Ctrl+Alt+- and Ctrl+Alt+0 change the UI scaling. Settings › Prefer
 the General section (language, theme, UI scaling and factory reset), the sections Text area, Editing, Window, Files
 and Search, the Regional Formats section (which the numbers in the status bar follow, and which sets the short and the long date), and Languages and Printing. Settings › Keyboard Shortcuts... opens a window of its own with every command (its keys can be one or two in a row; the keys of the number pad, as Ctrl+Num+, are keys of their own), divided over
 sections by menu. A search field in each finds settings, or commands and keys, and both windows work with the keyboard
-alone. File › Import... and Export... bring the settings, the shortcuts with the custom texts, and own themes to another computer or back after a factory reset, each in a file of its own; a shortcuts file of the reference program is taken too. Two choices say whether the keys of a file win over those in use, and a message says what changed. Menus and dropdown lists open inside their window when they fit there. The zoom is one level for every tab, Text area scaling on Preferences › Text area › Theme, from −9 to +9 points with the same slider as User-interface scaling, and comes back at the next start.
+alone. File › Import... and Export... bring the settings, the UI theme, own editor themes and the shortcuts with the custom texts to another computer or back after a factory reset, all in one file, in which the user ticks the parts; an export can be merged into a file that exists. A shortcuts file of the reference program is taken too, and a message says which commands lost a key. Menus and dropdown lists open inside their window when they fit there. The zoom is one level for every tab, Text area scaling on Preferences › Text area › Theme, from −9 to +9 points with the same slider as User-interface scaling, and comes back at the next start.
 It does the same on Windows (step 38), in the way that is usual there, with a setup of its own, "Open with", "Default apps" and Check for Update.

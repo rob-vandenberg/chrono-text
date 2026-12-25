@@ -15,32 +15,27 @@
 // You should have received a copy of the GNU Affero General Public License
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 
-#include "editor_themes/vs_code_table.h"
+#include "editor_themes/vs_code_editor_table.h"
 
 #include <QFile>
 #include <QJsonArray>
 #include <QJsonDocument>
-
-#include <optional>
+#include <QJsonObject>
 
 // --- Version ------------------------------------------------------------
-// vs_code_table.cpp 1.3.186
+// vs_code_editor_table.cpp 2.0.187
 
 // --- Version history ----------------------------------------------------
+// v2.0.187: One import and one export for every Chrono program
 // v1.3.186: Initial release
 
 namespace chrono_text {
 
 namespace {
 
-using chrono::ColourRole;
-
 struct Table {
-    QJsonObject defaults;
-    std::vector<vs_code_table::EditorColor> editor;
-    std::vector<vs_code_table::LanguageColor> languages;
-    std::vector<vs_code_table::RoleColor> roles;
-    std::vector<vs_code_table::BaseColor> bases;
+    std::vector<vs_code_editor_table::EditorColor> editor;
+    std::vector<vs_code_editor_table::LanguageColor> languages;
 };
 
 QStringList namesIn(const QJsonValue &row)
@@ -51,15 +46,6 @@ QStringList namesIn(const QJsonValue &row)
     return names;
 }
 
-std::optional<ColourRole> roleNamed(const QString &key)
-{
-    for (int index = 0; index < chrono::colourRoleCount; ++index) {
-        if (const auto role = static_cast<ColourRole>(index); chrono::colourRoleKey(role) == key)
-            return role;
-    }
-    return std::nullopt;
-}
-
 Table readTable()
 {
     Table table;
@@ -67,7 +53,6 @@ Table readTable()
     if (!file.open(QIODevice::ReadOnly))
         return table;
     const QJsonObject written = QJsonDocument::fromJson(file.readAll()).object();
-    table.defaults = written.value(QLatin1String("defaults")).toObject();
     const QString normalText = QStringLiteral("Normal text");
     for (const QJsonValue &row : written.value(QLatin1String("editor")).toArray()) {
         const QString part = row[QLatin1String("part")].toString();
@@ -78,16 +63,6 @@ Table readTable()
     for (const QJsonValue &row : written.value(QLatin1String("languages")).toArray())
         table.languages.push_back({row[QLatin1String("language")].toString(), row[QLatin1String("part")].toInt(), row[QLatin1String("text")].toString(),
                                    row[QLatin1String("background")].toString()});
-    for (const QJsonValue &row : written.value(QLatin1String("ui")).toArray()) {
-        const std::optional<ColourRole> role = roleNamed(row[QLatin1String("role")].toString());
-        const std::optional<ColourRole> behind = roleNamed(row[QLatin1String("behind")].toString());
-        if (role && behind)
-            table.roles.push_back({*role, namesIn(row), *behind});
-    }
-    for (const QJsonValue &row : written.value(QLatin1String("base")).toArray()) {
-        if (const auto base = chrono::baseColourFromKey(row[QLatin1String("base")].toString()))
-            table.bases.push_back({*base, row[QLatin1String("name")].toString()});
-    }
     return table;
 }
 
@@ -99,12 +74,7 @@ const Table &table()
 
 } // namespace
 
-namespace vs_code_table {
-
-const QJsonObject &defaults()
-{
-    return table().defaults;
-}
+namespace vs_code_editor_table {
 
 const std::vector<EditorColor> &editorColors()
 {
@@ -116,16 +86,6 @@ const std::vector<LanguageColor> &languageColors()
     return table().languages;
 }
 
-const std::vector<RoleColor> &roleColors()
-{
-    return table().roles;
-}
-
-const std::vector<BaseColor> &baseColors()
-{
-    return table().bases;
-}
-
-} // namespace vs_code_table
+} // namespace vs_code_editor_table
 
 } // namespace chrono_text

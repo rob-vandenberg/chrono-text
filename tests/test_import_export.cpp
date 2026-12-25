@@ -29,10 +29,8 @@
 #include "keyboard_commands.h"
 #include "documents/text_styler.h"
 #include "editor_themes/text_theme.h"
-#include "import_export/export_window.h"
-#include "import_export/import_and_export.h"
-#include "import_export/import_window.h"
-#include "import_export/part_tick.h"
+#include "chrono/import_export/c_import_export.h"
+#include "chrono/import_export/c_parts_dialog.h"
 #include "main_window.h"
 #include "menu_table.h"
 #include "preferences.h"
@@ -67,8 +65,6 @@
 #include <QFile>
 #include <QFileInfo>
 #include <QLabel>
-#include <QFileDialog>
-#include <QListWidget>
 #include <QPushButton>
 #include <QSettings>
 #include <QStandardPaths>
@@ -80,9 +76,10 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// test_import_export.cpp 1.3.186
+// test_import_export.cpp 2.0.187
 
 // --- Version history ----------------------------------------------------
+// v2.0.187: One import and one export for every Chrono program
 // v1.3.186: High-contrast light and dark, borders in themes
 // v1.3.177: The two default themes name Cascadia Mono
 // v1.2.174: Paths are shown as Windows writes them
@@ -102,6 +99,7 @@
 // v0.2.97: Initial release
 
 using namespace chrono_text;
+using chrono::FilePart;
 
 // File › Import... and File › Export..., and the files of Preferences and Keyboard Shortcuts.
 class TestImportExport : public QObject
@@ -117,21 +115,19 @@ private slots:
     void exportDeleteImport();
     void aFileOfTheVersionBefore();
     void aFileOfTheVersionBeforeInTheWindows();
-    void eachWindowRefusesTheOther();
-    void theWindowExport();
-    void exportTakesTheThemesOfLightAndDarkMode();
-    void aFolderThatCantBeWritten();
+    void aWindowTicksOnlyItsOwnPart();
+    void exportOffersWhatThereIs();
+    void aFileThatCantBeWritten();
     void exportBeforeDeleting();
     void whatCantBeImported();
-    void theNewestOfTwo();
+    void severalFiles();
+    void otherPartsCountAtOnce();
     void unsavedChangesAreAskedAbout();
     void aPartThatFails();
     void newKeysOfAnotherProgram();
     void keysThatAreLeftOut();
     void aDamagedShortcutsFile();
-    void theTickBoxes();
-    void withoutOverwriting();
-    void cancelAfterClear();
+    void theFileWins();
 
 private:
     using Step = std::function<void(QWidget *window)>;
@@ -145,16 +141,22 @@ private:
     void during(const std::vector<Step> &steps, const std::function<void()> &action);
     // A step that presses the button of a message and keeps its text.
     Step press(const QString &button);
+    // A step for the window of Import or Export: ticks these parts and no other, or leaves it as it is, and presses its button.
+    static Step take(const std::optional<QList<FilePart>> &parts = std::nullopt);
+    // What the windows that ask for files give.
+    void choosesFiles(const QStringList &files, const QString &exported = {});
+    // Everything into out/all.json.
     void exportAll();
     // Chooses the files in File › Import... and imports what is ticked then.
-    void importAll(const QStringList &files, const std::vector<Step> &more = {}, ImportChoices choices = {});
+    void importAll(const QStringList &files, const std::vector<Step> &more = {});
     static void importFile(CSettingsWindow *window) { window->importButton()->click(); }
     QString importShortcuts(const QByteArray &elements);
     QString shown(const QString &id) const { return KeyboardCommands::keysText(keys(id)); }
     QList<QKeySequence> keys(const QString &id) const { return m_window->keyboardCommands().keys(id); }
     void setKeys(const QString &id, const QList<QKeySequence> &keys) { m_window->keyboardCommands().setKeys({{id, keys}}); }
-    QString today(const QString &kind) const { return QString("Chrono Text %1 %2.json").arg(kind, QDate::currentDate().toString(Qt::ISODate)); }
+    static QStringList ticked(QWidget *window);
 
+    QString m_proposed;
     QStringList m_messages;
     QList<CDialogBox::Type> m_types;  // of the same messages
     std::unique_ptr<QTemporaryDir> m_folder;
@@ -282,31 +284,56 @@ TestImportExport::Step TestImportExport::press(const QString &button)
     };
 }
 
-void TestImportExport::exportAll()
+TestImportExport::Step TestImportExport::take(const std::optional<QList<FilePart>> &parts)
 {
-    during({[this](QWidget *window) {
-               auto *exporting = qobject_cast<ExportWindow *>(window);
-               QVERIFY(exporting != nullptr);
-               exporting->folderField()->setText(at("out"));
-               exporting->exportButton()->click();
-           }},
-           [this] { m_window->actionFor(Command::Export)->trigger(); });
+    return [parts](QWidget *window) {
+        auto *dialog = qobject_cast<CPartsDialog *>(window);
+        QVERIFY(dialog != nullptr);
+        if (parts) {
+            for (const FilePart part : {FilePart::Settings, FilePart::UiTheme, FilePart::EditorThemes, FilePart::Shortcuts}) {
+                if (QCheckBox *box = dialog->box(part); box != nullptr)
+                    box->setChecked(parts->contains(part));
+            }
+            QCOMPARE(dialog->chosen().size(), parts->size());
+        }
+        dialog->actionButton()->click();
+    };
 }
 
-void TestImportExport::importAll(const QStringList &files, const std::vector<Step> &more, ImportChoices choices)
+// Each box of the window, with a + when it is ticked.
+QStringList TestImportExport::ticked(QWidget *window)
+{
+    QStringList all;
+    const auto *dialog = qobject_cast<CPartsDialog *>(window);
+    for (const FilePart part : {FilePart::Settings, FilePart::UiTheme, FilePart::EditorThemes, FilePart::Shortcuts}) {
+        if (const QCheckBox *box = dialog == nullptr ? nullptr : dialog->box(part); box != nullptr)
+            all << (box->isChecked() ? "+" : "") + box->text().remove('&');
+    }
+    return all;
+}
+
+void TestImportExport::choosesFiles(const QStringList &files, const QString &exported)
 {
     QStringList paths;
     for (const QString &file : files)
         paths << (QDir::isAbsolutePath(file) ? file : at(file));
-    m_preferences->importAndExport().setFileChooser([paths, choices](QWidget *, const QString &, ImportChoices &given) {
-        given = choices;
-        return paths;
-    });
-    std::vector<Step> steps{[](QWidget *window) {
-        auto *importing = qobject_cast<ImportWindow *>(window);
-        QVERIFY(importing != nullptr);
-        importing->importButton()->click();
-    }};
+    m_preferences->importExport().setFileDialogs({[paths](QWidget *, const QString &) { return paths; },
+                                                  [this, exported](QWidget *, const QString &proposed, const CSaveFileDialog::Question &) {
+                                                      m_proposed = proposed;
+                                                      return exported.isEmpty() ? QString() : at(exported);
+                                                  }});
+}
+
+void TestImportExport::exportAll()
+{
+    choosesFiles({}, "out/all.json");
+    during({take()}, [this] { m_window->actionFor(Command::Export)->trigger(); });
+}
+
+void TestImportExport::importAll(const QStringList &files, const std::vector<Step> &more)
+{
+    choosesFiles(files);
+    std::vector<Step> steps{take()};
     steps.insert(steps.end(), more.begin(), more.end());
     during(steps, [this] { m_window->actionFor(Command::Import)->trigger(); });
 }
@@ -335,31 +362,28 @@ void TestImportExport::theShortcutsFile()
     setKeys("Custom text/mine", {key("Ctrl+Alt+K")});
     m_preferences->openShortcuts();
     CShortcutsWindow *window = m_preferences->shortcutsWindow();
-    QString proposed;
-    window->setFileDialogs({[this](QWidget *, const QString &) { return at("a.json"); },
-                            [&](QWidget *, const QString &name) {
-                                proposed = name;
-                                return at("a.json");
-                            }});
-    window->exportButton()->click();
-    QVERIFY(proposed.endsWith("/" + today("shortcuts")));
+    choosesFiles({"a.json"}, "a.json");
+    during({[](QWidget *asks) {
+               QCOMPARE(ticked(asks), QStringList({"Settings", "+Keyboard shortcuts"}));
+               take()(asks);
+           }},
+           [window] { window->exportButton()->click(); });
+    QVERIFY(m_proposed.endsWith("/Chrono Text " + QDate::currentDate().toString(Qt::ISODate) + ".json"));
     const QByteArray text = read("a.json");
-    // The headings in this order, with capitals.
-    qsizetype before = -1;
-    for (const char *heading : {"\n    \"Application\"", "\n    \"Backup\"", "\n    \"Custom texts\"", "\n    \"Macros\"", "\n    \"Shortcuts\""}) {
-        QVERIFY2(text.indexOf(heading) > before, heading);
-        before = text.indexOf(heading);
-    }
     const QJsonObject all = QJsonDocument::fromJson(text).object();
-    QCOMPARE(all.size(), 5);
+    QCOMPARE(all.keys(), QStringList({"Application", "Backup", "Programs"}));
+    const QJsonObject program = all["Programs"].toObject()["Chrono Text"].toObject();
+    QCOMPARE(program.keys(), QStringList({"Keyboard shortcuts", "Version"}));
+    const QJsonObject own = program["Keyboard shortcuts"].toObject();
+    QCOMPARE(own.keys(), QStringList({"Custom texts", "Macros", "Shortcuts"}));
     QCOMPARE(all["Application"].toObject().keys(), QStringList({"Name", "Version"}));
     const QDateTime created = QDateTime::fromString(all["Backup"].toObject()["Created"].toString(), Qt::ISODate);
     QVERIFY(created.isValid() && std::abs(created.secsTo(QDateTime::currentDateTime())) < 60);
     QVERIFY(all["Backup"].toObject()["Created"].toString().contains(QRegularExpression("^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d([+-]\\d\\d:\\d\\d|Z)$")));
     // Only what differs; a command without a key has an empty list.
-    QCOMPARE(all["Shortcuts"].toObject(), QJsonObject({{"File/Save", QJsonArray{"F9", "Ctrl+Alt+F9"}}, {"File/Open...", QJsonArray()}}));
-    QCOMPARE(all["Custom texts"].toArray().size(), 4);
-    QCOMPARE(all["Custom texts"].toArray().last().toObject(), QJsonObject({{"Keys", QJsonArray{"Ctrl+Alt+K"}}, {"Text", "Kind regards"}}));
+    QCOMPARE(own["Shortcuts"].toObject(), QJsonObject({{"File/Save", QJsonArray{"F9", "Ctrl+Alt+F9"}}, {"File/Open...", QJsonArray()}}));
+    QCOMPARE(own["Custom texts"].toArray().size(), 4);
+    QCOMPARE(own["Custom texts"].toArray().last().toObject(), QJsonObject({{"Keys", QJsonArray{"Ctrl+Alt+K"}}, {"Text", "Kind regards"}}));
 
     // It is shown at once; Discard puts it back, Apply keeps it. A command that the file doesn't have stays as it is.
     window->closeWithoutAsking();
@@ -371,7 +395,6 @@ void TestImportExport::theShortcutsFile()
     m_window->keyboardCommands().saveKeys();
     m_preferences->openShortcuts();
     window = m_preferences->shortcutsWindow();
-    window->setFileDialogs({[this](QWidget *, const QString &) { return at("a.json"); }, {}});
     during({press("OK")}, [window] { importFile(window); });
     QCOMPARE(m_messages.last(), QString("Shortcuts taken over: 6."));
     QCOMPARE(shown(save), QString("F9 Ctrl+Alt+F9"));
@@ -386,7 +409,6 @@ void TestImportExport::theShortcutsFile()
     QTRY_VERIFY(m_preferences->shortcutsWindow() == nullptr);
     m_preferences->openShortcuts();
     window = m_preferences->shortcutsWindow();
-    window->setFileDialogs({[this](QWidget *, const QString &) { return at("a.json"); }, {}});
     during({press("OK")}, [window] { importFile(window); });
     window->okButton()->click();
     start();
@@ -400,7 +422,8 @@ void TestImportExport::theShortcutsFile()
     write("marked.json", "\xEF\xBB\xBF" + text);  // as an editor can save it
     importAll({"marked.json"}, {press("OK")});
     QCOMPARE(shown(save), QString("F9 Ctrl+Alt+F9"));
-    QJsonObject newer = all;
+    // A file of before 2.0.187 has the parts of this one program at its top.
+    QJsonObject newer{{"Application", all["Application"]}, {"Custom texts", own["Custom texts"]}, {"Macros", own["Macros"]}};
     newer["Shortcuts"] = QJsonObject{{"File/Save", QJsonArray{"F9"}}, {"File/Something new", QJsonArray{"F3"}}, {"File/New", 3}};
     write("b.json", QJsonDocument(newer).toJson());
     importAll({"b.json"}, {press("OK")});
@@ -408,7 +431,7 @@ void TestImportExport::theShortcutsFile()
     QCOMPARE(shown(save), QString("F9"));
 }
 
-// Everything that the files hold comes back after all settings were deleted.
+// Everything that the file holds comes back after all settings were deleted.
 void TestImportExport::exportDeleteImport()
 {
     write(configuration + "themes/Mine.json", theme("123456"));
@@ -416,45 +439,38 @@ void TestImportExport::exportDeleteImport()
     zenburn.languages["cpp"].parts[5].text = QColor(0x65, 0x43, 0x21);
     QVERIFY(theme_files::save("Zenburn.json", zenburn));
     m_window->textStyler()->readThemesAgain();
+    m_appearance->custom().use(chrono::ColourTable::dark());
+    QVERIFY(m_appearance->custom().keep());
     // Every setting of 0.2.96 that differs from the default, with its own shortcuts and custom text.
     write("old.json", read(QStringLiteral(TEST_FOLDER "/data/export_of_0.2.96.json")));
-    importAll({"old.json"}, {press("Overwrite"), press("OK")}, {.overwrites = true, .clears = true});
+    importAll({"old.json"}, {press("Overwrite"), press("OK")});
     setKeys("Text area/LINEDELETE", {key("Ctrl+Alt+F5")});
     m_window->customTexts()->set({"mine", "Two\nlines"});
     setKeys("Custom text/mine", {key("Ctrl+Alt+K"), key("Ctrl+Alt+F6")});
     m_window->keyboardCommands().saveKeys();
     exportAll();
-    const QStringList files = QDir(at("out")).entryList(QDir::Files, QDir::Name);
-    QCOMPARE(files.size(), 4);  // the settings, the shortcuts and the themes for light and dark mode
-    QHash<QString, QByteArray> before;
-    for (const QString &file : files)
-        before.insert(file, read("out/" + file));
+    QCOMPARE(QDir(at("out")).entryList(QDir::Files), QStringList("all.json"));
+    QJsonObject before = QJsonDocument::fromJson(read("out/all.json")).object();
+    QCOMPARE(before.keys(), QStringList({"Application", "Backup", "Editor themes", "Programs", "ui-theme"}));
+    // Every own and changed theme, not only those in use.
+    QCOMPARE(before["Editor themes"].toObject().keys(), QStringList({"Classic Light", "Mine", "My own", "Zenburn"}));
 
     end();
     QVERIFY(QDir(at(configuration)).removeRecursively());
     start();
     QCOMPARE(shown("Text area/LINEDELETE"), QString("Ctrl+Shift+L"));
-    QStringList paths;
-    for (const QString &file : files)
-        paths << "out/" + file;
-    importAll(paths, {press("Overwrite"), press("OK")}, {.overwrites = true, .clears = true});
+    write("all.json", read("out/all.json"));
+    importAll({"all.json"}, {press("Overwrite"), press("Overwrite"), press("OK")});
     start();  // all of it was kept
-    QVERIFY(QDir(at("out")).removeRecursively() && QDir().mkpath(at("out")));
     exportAll();
-    QCOMPARE(QDir(at("out")).entryList(QDir::Files, QDir::Name), files);
-    for (const QString &file : files) {
-        if (!file.contains("settings") && !file.contains("shortcuts")) {  // a theme
-            QCOMPARE(read("out/" + file), before[file]);
-            continue;
-        }
-        QJsonObject now = QJsonDocument::fromJson(read("out/" + file)).object();
-        QJsonObject then = QJsonDocument::fromJson(before[file]).object();
-        now.remove("Backup");
-        then.remove("Backup");
-        QCOMPARE(now, then);
-        QVERIFY(now[file.contains("settings") ? "Settings" : "Shortcuts"].toObject().size() > 2);
-    }
+    QJsonObject now = QJsonDocument::fromJson(read("out/all.json")).object();
+    for (QJsonObject *each : {&now, &before})
+        each->remove("Backup");
+    for (const QString &part : before.keys())
+        QVERIFY2(now[part] == before[part], qPrintable(part));
+    QCOMPARE(now, before);
     QCOMPARE(m_window->customTexts()->all().last().text, QString("Two\nlines"));
+    QVERIFY(m_appearance->custom().isThere());
 }
 
 // The file was made by 0.2.96 itself, with every tick the other way around.
@@ -465,21 +481,11 @@ void TestImportExport::aFileOfTheVersionBefore()
     QVERIFY(old.open(QIODevice::ReadOnly));
     const QVariantMap given = QJsonDocument::fromJson(old.readAll()).object()["settings"].toObject().toVariantMap();
     QVERIFY(given.size() > 600);
-    m_preferences->importAndExport().setFileChooser([&file](QWidget *, const QString &, ImportChoices &choices) {
-        choices.clears = true;
-        return QStringList(file);
-    });
+    m_window->customTexts()->setAll({});
+    choosesFiles({file});
     during({[](QWidget *window) {
-               auto *importing = qobject_cast<ImportWindow *>(window);
-               QStringList names;
-               for (const PartTick *tick : importing->ticks()) {
-                   names << tick->box()->text();
-                   QVERIFY(tick->box()->isChecked());
-                   QCOMPARE(tick->note()->text(), QString("export_of_0.2.96.json"));
-               }
-               QCOMPARE(names, QStringList({"Settings", "Keyboard shortcuts", "Theme \"My own\"", "Theme \"Classic Light\""}));
-               QVERIFY(importing->problems() == nullptr);
-               importing->importButton()->click();
+               QCOMPARE(ticked(window), QStringList({"+Settings", "+Editor themes", "+Keyboard shortcuts"}));
+               take()(window);
            },
             press("Overwrite"), press("OK")},
            [this] { m_window->actionFor(Command::Import)->trigger(); });
@@ -521,18 +527,20 @@ void TestImportExport::aFileOfTheVersionBefore()
 
 void TestImportExport::aFileOfTheVersionBeforeInTheWindows()
 {
-    const QString file = QStringLiteral(TEST_FOLDER "/data/export_of_0.2.96.json");
-    const CSettingsFileDialogs dialogs{[file](QWidget *, const QString &) { return file; }, {}};
+    choosesFiles({QStringLiteral(TEST_FOLDER "/data/export_of_0.2.96.json")});
     m_preferences->open();
-    m_preferences->window()->setFileDialogs(dialogs);
-    during({press("Overwrite")}, [this] { m_preferences->window()->importButton()->click(); });  // of Classic Light, without a word about the shortcuts in it
+    during({[](QWidget *window) {
+                QCOMPARE(ticked(window), QStringList({"+Settings", "Editor themes", "Keyboard shortcuts"}));
+                take(QList<FilePart>{FilePart::Settings, FilePart::EditorThemes})(window);
+            },
+            press("Overwrite")},  // Classic Light, without a word about the shortcuts in it
+           [this] { importFile(m_preferences->window()); });
     QCOMPARE(m_appearance->scale(), 120);
     QCOMPARE(shown("File/New"), QString("Ctrl+N"));
     m_preferences->window()->okButton()->click();
     QVERIFY(QFile::exists(at(configuration + "themes/My own.json")));
     m_preferences->openShortcuts();
-    m_preferences->shortcutsWindow()->setFileDialogs(dialogs);
-    during({press("OK")}, [this] { importFile(m_preferences->shortcutsWindow()); });
+    during({take(), press("OK")}, [this] { importFile(m_preferences->shortcutsWindow()); });
     QCOMPARE(shown("File/New"), QString("Ctrl+Alt+Shift+F9"));
     QCOMPARE(shown("Edit/Redo"), QString());
     QCOMPARE(m_window->customTexts()->all().last().text, QString("Best regards"));
@@ -540,144 +548,110 @@ void TestImportExport::aFileOfTheVersionBeforeInTheWindows()
     m_preferences->shortcutsWindow()->okButton()->click();
 }
 
-void TestImportExport::eachWindowRefusesTheOther()
+void TestImportExport::aWindowTicksOnlyItsOwnPart()
 {
     exportAll();
     write("Nice.json", theme("123456"));
-    const auto given = [this](CSettingsWindow *window, const QString &file) {
-        window->setFileDialogs({[this, file](QWidget *, const QString &) { return at(file); }, {}});
-        during({press("OK")}, [window] { importFile(window); });
-        return window->hasChanges() ? QString("changed") : m_messages.last().section("\n\n", 0, 0);
-    };
     m_preferences->open();
     m_preferences->openShortcuts();
-    QCOMPARE(given(m_preferences->window(), "out/" + today("shortcuts")), QString("This file has keyboard shortcuts. Import it in Keyboard Shortcuts, or with File › Import...."));
-    QCOMPARE(given(m_preferences->window(), "Nice.json"), QString("This file has a theme. Import it in the Theme Editor, or with File › Import...."));
-    QCOMPARE(given(m_preferences->shortcutsWindow(), "out/" + today("settings")), QString("This file has settings. Import it in Preferences, or with File › Import...."));
-    QCOMPARE(given(m_preferences->shortcutsWindow(), "Nice.json"), QString("This file has a theme. Import it in the Theme Editor, or with File › Import...."));
-    write("text.json", "Dear reader");
-    QCOMPARE(given(m_preferences->shortcutsWindow(), "text.json"), QString("This file has no keyboard shortcuts of Chrono Text, or it is damaged. Nothing was changed."));
-    QCOMPARE(given(m_preferences->shortcutsWindow(), "gone.json"), QString("The file can't be read. Nothing was changed."));
+    const auto offered = [this](CSettingsWindow *window, const QString &file) {
+        QStringList boxes;
+        choosesFiles({file});
+        during({[&boxes](QWidget *asks) {
+                   boxes = ticked(asks);
+                   const auto *dialog = qobject_cast<CPartsDialog *>(asks);
+                   QCOMPARE(dialog->actionButton()->isEnabled(), !dialog->chosen().isEmpty());
+                   asks->close();
+               }},
+               [window] { importFile(window); });
+        return boxes;
+    };
+    QCOMPARE(offered(m_preferences->window(), "out/all.json"), QStringList({"+Settings", "Keyboard shortcuts"}));
+    QCOMPARE(offered(m_preferences->shortcutsWindow(), "out/all.json"), QStringList({"Settings", "+Keyboard shortcuts"}));
+    QCOMPARE(offered(m_preferences->window(), "Nice.json"), QStringList("Editor theme"));
+    QCOMPARE(offered(m_preferences->shortcutsWindow(), "Nice.json"), QStringList("Editor theme"));
+    QVERIFY(!m_preferences->window()->hasChanges() && !m_preferences->shortcutsWindow()->hasChanges());
 }
 
-void TestImportExport::theWindowExport()
+void TestImportExport::otherPartsCountAtOnce()
 {
-    during({[this](QWidget *window) {
-               auto *exporting = qobject_cast<ExportWindow *>(window);
-               QCOMPARE(exporting->windowTitle(), QString("Export"));
-               QCOMPARE(exporting->folder(), QStandardPaths::writableLocation(QStandardPaths::DocumentsLocation));
-               QCOMPARE(exporting->ticks().size(), 3U);
-               PartTick *themes = exporting->ticks()[2];
-               QVERIFY(themes->isEnabled() && themes->box()->isChecked());
-               QCOMPARE(themes->note()->text(), QString("The themes for light and dark mode"));
-               exporting->setFolderChooser([this](QWidget *, const QString &) { return at("out"); });
-               exporting->browseButton()->click();
-               QCOMPARE(exporting->fileNames(), QStringList({today("settings"), today("shortcuts"), "Chrono Light.json", "Chrono Dark.json"}));
-               themes->box()->setChecked(false);
-               QVERIFY(exporting->exportButton()->isEnabled());
-               exporting->ticks()[0]->box()->setChecked(false);
-               QCOMPARE(exporting->fileList()->text(), today("shortcuts"));
-               exporting->ticks()[1]->box()->setChecked(false);
-               QVERIFY(!exporting->exportButton()->isEnabled());
-               exporting->ticks()[1]->box()->setChecked(true);
-               for (const char *none : {"", "/no such folder", "out"}) {
-                   exporting->folderField()->setText(none);
-                   QVERIFY2(!exporting->exportButton()->isEnabled(), none);
-               }
-               exporting->folderField()->setText(at("out"));
-               exporting->exportButton()->click();
+    setKeys(save, {key("F9")});
+    m_window->keyboardCommands().saveKeys();
+    exportAll();
+    setKeys(save, {key("F10")});
+    m_window->keyboardCommands().saveKeys();
+    m_appearance->setScale(150);
+    m_appearance->save();
+    m_preferences->open();
+    choosesFiles({"out/all.json"});
+    during({take(QList<FilePart>{FilePart::Settings, FilePart::Shortcuts}), press("OK")}, [this] { importFile(m_preferences->window()); });
+    QCOMPARE(m_appearance->scale(), 100);
+    during({press("Discard")}, [this] { m_preferences->window()->cancelButton()->click(); });
+    QCOMPARE(m_appearance->scale(), 150);
+    start();
+    QCOMPARE(m_appearance->scale(), 150);
+    QCOMPARE(shown(save), QString("F9"));
+}
+
+void TestImportExport::exportOffersWhatThereIs()
+{
+    // Without a theme of the user's own, changed or imported.
+    choosesFiles({}, "out/a.json");
+    during({[](QWidget *window) {
+               QCOMPARE(ticked(window), QStringList({"+Settings", "+Keyboard shortcuts"}));
+               take(QList<FilePart>{FilePart::Shortcuts})(window);
            }},
            [this] { m_window->actionFor(Command::Export)->trigger(); });
-    QCOMPARE(QDir(at("out")).entryList(QDir::Files), QStringList(today("shortcuts")));
+    const auto partsOf = [this](const QString &file) {
+        const QJsonObject all = QJsonDocument::fromJson(read(file)).object();
+        QStringList parts = all.keys() + all["Programs"].toObject()["Chrono Text"].toObject().keys();
+        parts.removeIf([](const QString &each) { return QStringList{"Application", "Backup", "Programs", "Version"}.contains(each); });
+        return parts;
+    };
+    QCOMPARE(partsOf("out/a.json"), QStringList("Keyboard shortcuts"));
 
-    // Once more, with themes of the user's own for light and dark mode, and one that is in neither: the folder is the
-    // last one, and a file that is there is asked about.
-    write(configuration + "themes/Mine.json", theme("123456"));
+    // One that is damaged is named, also when it is the only one.
     write(configuration + "themes/Broken one.json", "no theme");
+    m_window->textStyler()->readThemesAgain();
+    choosesFiles({}, "out/c.json");
+    during({take(), press("OK")}, [this] { m_window->actionFor(Command::Export)->trigger(); });
+    QCOMPARE(m_messages.last(), QString("Not exported, because their theme files are damaged: Broken one."));
+    write(configuration + "themes/chrono-light.json", theme("ABCDEF"));
     write(configuration + "themes/Other.json", theme("654321"));
     m_window->textStyler()->readThemesAgain();
-    m_window->textStyler()->setModeThemes({"Mine.json", "Broken one.json"});
-    write("out/" + today("shortcuts"), "an older one");
-    during({[this](QWidget *window) {
-               auto *exporting = qobject_cast<ExportWindow *>(window);
-               QCOMPARE(exporting->folder(), at("out"));
-               QCOMPARE(exporting->ticks()[2]->note()->text(), QString("The themes for light and dark mode"));
-               QCOMPARE(exporting->fileNames(), QStringList({today("settings"), today("shortcuts"), "Mine.json"}));
-               exporting->exportButton()->click();  // and Cancel
-               QCOMPARE(read("out/" + today("shortcuts")), QByteArray("an older one"));
-               QVERIFY(!QFile::exists(at("out/Mine.json")) && exporting->isVisible());
-               QTimer::singleShot(0, exporting->exportButton(), &QPushButton::click);
-           },
-            [this](QWidget *window) {
-                QVERIFY(qobject_cast<CDialogBox *>(window)->defaultButton() == CDialogBox::Cancel);
-                press("Cancel")(window);
+    m_appearance->custom().use(chrono::ColourTable::light());
+    choosesFiles({}, "out/b.json");
+    during({[](QWidget *window) {
+                QCOMPARE(ticked(window), QStringList({"+Settings", "+User-interface theme", "+Editor themes", "+Keyboard shortcuts"}));
+                take(QList<FilePart>{FilePart::UiTheme, FilePart::EditorThemes})(window);
             },
-            press("Replace"), press("OK")},
+            press("OK")},
            [this] { m_window->actionFor(Command::Export)->trigger(); });
-    QCOMPARE(m_messages.value(0), "These files are there already. Replace them?\n\n" + today("shortcuts"));
     QCOMPARE(m_messages.last(), QString("Not exported, because their theme files are damaged: Broken one."));
     QCOMPARE(m_types.last(), CDialogBox::Type::Information);
-    QCOMPARE(read("out/Mine.json"), theme("123456"));
-    QVERIFY(!QFile::exists(at("out/Other.json")));
-    QVERIFY(read("out/" + today("shortcuts")).contains("Application"));
+    QCOMPARE(partsOf("out/b.json"), QStringList({"Editor themes", "ui-theme"}));
+    // The whole theme, by the name that the user sees.
+    const QJsonObject themes = QJsonDocument::fromJson(read("out/b.json")).object()["Editor themes"].toObject();
+    QCOMPARE(themes.keys(), QStringList({"Chrono Light", "Other"}));
+    QCOMPARE(themes["Chrono Light"].toObject(), QJsonDocument::fromJson(theme("ABCDEF")).object()["editor-theme"].toObject());
 }
 
-void TestImportExport::exportTakesTheThemesOfLightAndDarkMode()
-{
-    // A changed shipped theme for light mode is exported as it is now; the same theme for both modes is one file.
-    write(configuration + "themes/chrono-light.json", theme("ABCDEF"));
-    m_window->textStyler()->readThemesAgain();
-    m_window->textStyler()->setModeThemes({"chrono-light.json", "chrono-light.json"});
-    during({[this](QWidget *window) {
-               auto *exporting = qobject_cast<ExportWindow *>(window);
-               exporting->ticks()[0]->box()->setChecked(false);
-               exporting->ticks()[1]->box()->setChecked(false);
-               QCOMPARE(exporting->fileNames(), QStringList({"Chrono Light.json"}));
-               exporting->folderField()->setText(at("out"));
-               exporting->exportButton()->click();
-           }},
-           [this] { m_window->actionFor(Command::Export)->trigger(); });
-    QCOMPARE(QDir(at("out")).entryList(QDir::Files), QStringList("Chrono Light.json"));
-    QCOMPARE(read("out/Chrono Light.json"), theme("ABCDEF"));
-
-    // An unchanged shipped theme for dark mode is exported as it comes with the program.
-    m_window->textStyler()->setModeThemes({"chrono-light.json", "chrono-dark.json"});
-    QVERIFY(QDir().mkpath(at("out2")));
-    during({[this](QWidget *window) {
-               auto *exporting = qobject_cast<ExportWindow *>(window);
-               exporting->ticks()[0]->box()->setChecked(false);
-               exporting->ticks()[1]->box()->setChecked(false);
-               QCOMPARE(exporting->fileNames(), QStringList({"Chrono Light.json", "Chrono Dark.json"}));
-               exporting->folderField()->setText(at("out2"));
-               exporting->exportButton()->click();
-           }},
-           [this] { m_window->actionFor(Command::Export)->trigger(); });
-    QFile shipped(text_themes::shippedFile(text_themes::darkDefault));
-    QVERIFY(shipped.open(QIODevice::ReadOnly));
-    // As it came, but for the version of the program that wrote it.
-    const auto withoutVersion = [](QByteArray text) { return QString::fromUtf8(text).remove(QRegularExpression(R"("version": "[\d.]+",)")); };
-    const QByteArray expected = shipped.readAll();
-    QCOMPARE(withoutVersion(read("out2/Chrono Dark.json")), withoutVersion(expected));
-}
-
-void TestImportExport::aFolderThatCantBeWritten()
+void TestImportExport::aFileThatCantBeWritten()
 {
 #ifdef Q_OS_WIN
     QSKIP("the rights of files are other ones on Windows");
 #endif
     QVERIFY(QFile::setPermissions(at("out"), QFile::ReadOwner | QFile::ExeOwner));
-    during({[this](QWidget *window) {
-               auto *exporting = qobject_cast<ExportWindow *>(window);
-               exporting->folderField()->setText(at("out"));
-               exporting->exportButton()->click();
-               QVERIFY(exporting->isVisible());
-               exporting->cancelButton()->click();
-           },
+    choosesFiles({}, "out/all.json");
+    during({[](QWidget *window) {
+                take()(window);
+                QVERIFY(window->isVisible());
+                window->close();
+            },
             press("OK")},
            [this] { m_window->actionFor(Command::Export)->trigger(); });
     QVERIFY(QFile::setPermissions(at("out"), QFile::ReadOwner | QFile::WriteOwner | QFile::ExeOwner));
-    QVERIFY(m_messages.value(0).startsWith("These files can't be written.\n\n" + shownPath(at("out/" + today("settings"))) + ": "));
-    QVERIFY(!m_messages.value(0).endsWith(": "));
+    QVERIFY(m_messages.value(0).startsWith("The file can't be written.\n\n" + shownPath(at("out/all.json")) + ": "));
     QVERIFY(QDir(at("out")).isEmpty());
 }
 
@@ -685,46 +659,38 @@ void TestImportExport::exportBeforeDeleting()
 {
     m_preferences->open();
     const auto *general = qobject_cast<CGeneralSection *>(m_preferences->window()->section(0));
-    const Step exporting = [this](QWidget *window) {
-        auto *exported = qobject_cast<ExportWindow *>(window);
-        QCOMPARE(exported->windowTitle(), QString("Export Before Deleting"));
-        exported->folderField()->setText(at("out"));
-        exported->exportButton()->click();
+    choosesFiles({}, "out/all.json");
+    const Step exporting = [](QWidget *window) {
+        QCOMPARE(window->windowTitle(), QString("Export"));
+        QCOMPARE(ticked(window), QStringList({"+Settings", "+Keyboard shortcuts"}));
+        take()(window);
     };
-    const Step cancelling = [](QWidget *window) { qobject_cast<ExportWindow *>(window)->cancelButton()->click(); };
+    const Step cancelling = [](QWidget *window) { window->close(); };
     during({press("Export First..."), exporting, press("Export First..."), cancelling, press("Cancel")}, [general] { general->factoryResetButton()->click(); });
     QCOMPARE(m_messages.size(), 3);
     QCOMPARE(m_messages[0], m_messages[2]);
-    QCOMPARE(QDir(at("out")).entryList(QDir::Files).size(), 4);  // the settings, the shortcuts and the themes for light and dark mode
+    QVERIFY(QFile::exists(at("out/all.json")));
     QVERIFY(m_window->isVisible() && m_preferences->window()->isVisible());
 }
 
 void TestImportExport::whatCantBeImported()
 {
     write("text.json", "Dear reader");
-    write("mail.json", "{\"Application\": {\"Name\": \"Chrono Mail\"}, \"Settings\": {}}");
-    write(".json", theme("123456"));
+    write("mail.json", "{\"Application\": {\"Name\": \"Chrono Mail\"}, \"Settings\": {\"a\": 1}}");
     // A theme of before 1.2.155 or of another program, whatever its name.
     const QByteArray older = "<x><GlobalStyles><WidgetStyle name=\"Default Style\" styleID=\"32\" fgColor=\"123456\" bgColor=\"FFFFFF\"/></GlobalStyles></x>";
     write("odd.txt", older);
     write(configuration + "themes/odd.json", theme("111111"));
-    QStringList files;
-    for (const char *each : {"text.json", "mail.json", ".json", "gone.json", "odd.txt"})
-        files << at(each);
-    m_preferences->importAndExport().setFileChooser([files](QWidget *, const QString &, ImportChoices &) { return files; });
-    during({[](QWidget *window) {
-               auto *importing = qobject_cast<ImportWindow *>(window);
-               QCOMPARE(importing->ticks().size(), 1U);
-               QCOMPARE(importing->ticks()[0]->box()->text(), QString("Theme \"odd\""));
-               QCOMPARE(importing->ticks()[0]->note()->text(), QString("odd.txt"));
-               QCOMPARE(importing->problems()->text(),
-                        QString("Can't be imported:\ntext.json: has nothing that Chrono Text can import, or is damaged\nmail.json: has the settings of Chrono Mail\n"
-                                ".json: is a theme, but its name can't be the name of a theme\ngone.json: can't be read"));
-               importing->ticks()[0]->box()->setChecked(false);
-               QVERIFY(!importing->importButton()->isEnabled());
-               importing->cancelButton()->click();
-           }},
+    choosesFiles({"text.json", "mail.json", "gone.json", "odd.txt"});
+    during({press("OK"), press("OK"), press("OK"),
+            [](QWidget *window) {
+                QCOMPARE(ticked(window), QStringList("+Editor theme"));
+                window->close();
+            }},
            [this] { m_window->actionFor(Command::Import)->trigger(); });
+    QCOMPARE(m_messages.value(0), "This file has nothing that Chrono Text can import, or it is damaged.\n\n" + shownPath(at("text.json")));
+    QCOMPARE(m_messages.value(1), QString("This file was made by Chrono Mail. Its settings can't be used in Chrono Text."));
+    QCOMPARE(m_messages.value(2), "The file can't be read.\n\n" + shownPath(at("gone.json")));
     QCOMPARE(read(configuration + "themes/odd.json"), theme("111111"));
     importAll({"odd.txt"}, {press("Overwrite")});
     const std::optional<LayeredTheme> converted = theme_json::read(read(configuration + "themes/odd.json"));
@@ -733,34 +699,19 @@ void TestImportExport::whatCantBeImported()
     QVERIFY(m_window->textStyler()->themeNames().contains("odd.json"));
 }
 
-void TestImportExport::theNewestOfTwo()
+void TestImportExport::severalFiles()
 {
-    const auto file = [this](const QString &name, const QString &created, int scale) {
-        write(name, QJsonDocument(QJsonObject{{"Application", QJsonObject{{"Name", "Chrono Text"}}}, {"Backup", QJsonObject{{"Created", created}}},
-                                              {"Settings", QJsonObject{{"appearance/scale", scale}}}}).toJson());
+    const auto file = [this](const QString &name, int scale) {
+        write(name, QJsonDocument(QJsonObject{{"Application", QJsonObject{{"Name", "Chrono Text"}}}, {"Settings", QJsonObject{{"appearance/scale", scale}}}}).toJson());
     };
-    // Half past one in the one zone is earlier than one o'clock in the other.
-    file("a.json", "2026-12-16T13:30:00+01:00", 110);
-    file("b.json", "2026-12-16T13:00:00+00:00", 120);
-    file("c.json", "no date", 130);
-    const QStringList files{at("a.json"), at("b.json"), at("c.json")};
-    m_preferences->importAndExport().setFileChooser([&files](QWidget *, const QString &, ImportChoices &) { return files; });
-    during({[](QWidget *window) {
-               auto *importing = qobject_cast<ImportWindow *>(window);
-               const auto ticked = [importing] {
-                   QList<bool> all;
-                   for (const PartTick *tick : importing->ticks())
-                       all << tick->box()->isChecked();
-                   return all;
-               };
-               QCOMPARE(ticked(), QList<bool>({false, true, false}));
-               importing->ticks()[0]->box()->click();
-               QCOMPARE(ticked(), QList<bool>({true, false, false}));
-               importing->importButton()->click();
-           }},
-           [this] { m_window->actionFor(Command::Import)->trigger(); });
-    QCOMPARE(m_appearance->scale(), 110);
-    QCOMPARE(m_settings->value("appearance/scale").toInt(), 110);
+    file("a.json", 110);
+    file("b.json", 120);
+    file("c.json", 130);
+    choosesFiles({"a.json", "b.json", "c.json"});
+    // One after the other; Cancel ends it.
+    during({take(), take(), [](QWidget *window) { window->close(); }}, [this] { m_window->actionFor(Command::Import)->trigger(); });
+    QCOMPARE(m_appearance->scale(), 120);
+    QCOMPARE(m_settings->value("appearance/scale").toInt(), 120);
 }
 
 void TestImportExport::unsavedChangesAreAskedAbout()
@@ -774,19 +725,17 @@ void TestImportExport::unsavedChangesAreAskedAbout()
     QVERIFY(larger > 100);
     auto *page = qobject_cast<CKeyboardShortcutsSection *>(m_preferences->shortcutsWindow()->section(0));
     page->assign(save, key("F9"));
-    const QStringList files{at("out/" + today("settings")), at("out/" + today("shortcuts"))};
-    m_preferences->importAndExport().setFileChooser([&files](QWidget *, const QString &, ImportChoices &) { return files; });
+    choosesFiles({"out/all.json"});
     during({[](QWidget *window) {
-               auto *importing = qobject_cast<ImportWindow *>(window);
-               importing->importButton()->click();
-               QVERIFY(importing->isVisible());  // after Cancel
-               importing->cancelButton()->click();
+               take()(window);
+               QVERIFY(window->isVisible());  // after Cancel
+               window->close();
            },
             press("Cancel")},
            [this] { m_window->actionFor(Command::Import)->trigger(); });
     QCOMPARE(m_messages.last(), QString("Save the changes you made in Preferences?"));
     QCOMPARE(m_appearance->scale(), larger);
-    importAll({"out/" + today("settings"), "out/" + today("shortcuts")}, {press("Discard"), press("Save"), press("OK")}, {.overwrites = true, .clears = true});
+    importAll({"out/all.json"}, {press("Discard"), press("Discard"), press("OK")});
     QCOMPARE(m_messages.at(m_messages.size() - 2), QString("Save the changes you made in Keyboard Shortcuts?"));
     // Both windows are still open and show what came in, with nothing to save.
     QCOMPARE(m_appearance->scale(), 100);
@@ -801,9 +750,12 @@ void TestImportExport::aPartThatFails()
     m_appearance->setScale(150);
     m_appearance->save();
     m_settings->sync();
-    write("Nice.json", theme("123456"));
+    QJsonObject all = QJsonDocument::fromJson(read("out/all.json")).object();
+    all["Editor themes"] = QJsonObject{{"Nice", QJsonDocument::fromJson(theme("123456")).object()["editor-theme"]}};
+    write("all.json", QJsonDocument(all).toJson());
+    choosesFiles({"all.json"});
     QVERIFY(QFile::setPermissions(m_settings->fileName(), QFile::ReadOwner));
-    importAll({"out/" + today("settings"), "Nice.json"}, {press("OK")});
+    during({take(QList<FilePart>{FilePart::Settings, FilePart::EditorThemes}), press("OK")}, [this] { m_window->actionFor(Command::Import)->trigger(); });
     QCOMPARE(m_messages.last(), QString("Not imported:\nSettings: the file %1 can't be written").arg(shownPath(m_settings->fileName())));
     QCOMPARE(m_appearance->scale(), 150);
     QCOMPARE(read(configuration + "themes/Nice.json"), theme("123456"));
@@ -888,12 +840,12 @@ void TestImportExport::aDamagedShortcutsFile()
 {
     m_preferences->openShortcuts();
     CShortcutsWindow *window = m_preferences->shortcutsWindow();
-    window->setFileDialogs({[this](QWidget *, const QString &) { return at("shortcuts.xml"); }, {}});
+    choosesFiles({"shortcuts.xml"});
     const QByteArray good = "<NotepadPlus><InternalCommands><Shortcut id=\"41006\" Key=\"120\"/></InternalCommands>";
     for (const QByteArray &text : {good, QByteArray("<NotepadPlus></NotepadPlus>"), QByteArray("<Other><InternalCommands/></Other>"), QByteArray()}) {
         write("shortcuts.xml", text);
         during({press("OK")}, [window] { importFile(window); });
-        QVERIFY(m_messages.last().startsWith("This file has no keyboard shortcuts of Chrono Text, or it is damaged."));
+        QVERIFY(m_messages.last().startsWith("This file has nothing that Chrono Text can import, or it is damaged."));
         QCOMPARE(shown(save), QString("Ctrl+S"));
     }
     // A whole one is a change in the window, as any other.
@@ -905,60 +857,16 @@ void TestImportExport::aDamagedShortcutsFile()
     QCOMPARE(shown(save), QString("Ctrl+S"));
 }
 
-// In both windows for a file, and each time as at first.
-void TestImportExport::theTickBoxes()
-{
-    const Step look = [](QWidget *window) {
-        auto *dialog = qobject_cast<QFileDialog *>(window);
-        QVERIFY(dialog != nullptr);
-        auto *overwrite = dialog->findChild<QCheckBox *>("overwriteKeys");
-        auto *clear = dialog->findChild<QCheckBox *>("clearShortcuts");
-        QVERIFY(overwrite != nullptr && clear != nullptr);
-        QCOMPARE(overwrite->text(), QString("Overwrite existing keys"));
-        QCOMPARE(clear->text(), QString("Clear existing shortcuts before import"));
-        const auto topOf = [dialog](const QWidget *widget) { return widget->mapTo(dialog, QPoint()).y(); };
-        QVERIFY(topOf(overwrite) < topOf(clear) && topOf(clear) < topOf(dialog->findChild<QWidget *>("fileNameEdit")));
-        QVERIFY(overwrite->isChecked() && overwrite->isEnabled() && !clear->isChecked());
-        overwrite->click();
-        clear->click();
-        QVERIFY(overwrite->isChecked() && !overwrite->isEnabled());
-        clear->click();
-        QVERIFY(!overwrite->isChecked() && overwrite->isEnabled());
-        dialog->reject();
-    };
-    for (int time = 0; time < 2; ++time)
-        during({look}, [this] { m_window->actionFor(Command::Import)->trigger(); });
-    m_preferences->openShortcuts();
-    during({look}, [this] { importFile(m_preferences->shortcutsWindow()); });
-    // Preferences has no shortcuts.
-    m_preferences->open();
-    during({[](QWidget *window) {
-               auto *dialog = qobject_cast<QFileDialog *>(window);
-               QVERIFY(dialog != nullptr && dialog->findChild<QCheckBox *>("overwriteKeys") == nullptr);
-               dialog->reject();
-           }},
-           [this] { m_preferences->window()->importButton()->click(); });
-}
-
 const QByteArray ours = R"({"Application": {"Name": "Chrono Text"},
     "Shortcuts": {"File/Save": ["Ctrl+N", "F9"], "File/Open...": [], "Edit/Undo": ["Ctrl+K,Ctrl+U"]},
     "Custom texts": [{"Text": "Kind regards", "Keys": ["Ctrl+Alt+K", "Ctrl+D"]}, {"Text": "Mine", "Keys": ["F10"]}]})";
 
-void TestImportExport::withoutOverwriting()
+// A command in the file gets the keys of the file, and any other one loses them. What isn't in the file stays.
+void TestImportExport::theFileWins()
 {
     m_window->customTexts()->set({"mine", "Mine"});
+    setKeys("File/Close", {key("Ctrl+Alt+F11")});
     write("ours.json", ours);
-    importAll({"ours.json"}, {press("OK")}, {.overwrites = false, .clears = false});
-    QCOMPARE(m_messages.last(), QString("Shortcuts taken over: 3.\n\nNot taken over:\n"
-                                        "Edit › Undo: Ctrl+K is already used by Edit › Comment/Uncomment › Single Line Comment\n"
-                                        "File › Save: Ctrl+N is already used by File › New\n"
-                                        "Custom › Kind regards: Ctrl+D is already used by Text area › Duplicate the selection or the line"));
-    QCOMPARE(shown(save), QString("Ctrl+S F9"));
-    QCOMPARE(shown("File/Open..."), QString("Ctrl+O"));
-    QCOMPARE(shown("File/New"), QString("Ctrl+N"));
-    QCOMPARE(m_window->customTexts()->all().size(), 5);  // "Mine" isn't doubled
-    QCOMPARE(shown("Custom text/mine"), QString("F10"));
-    QCOMPARE(shown("Custom text/" + m_window->customTexts()->all().last().id), QString("Ctrl+Alt+K"));
     importAll({"ours.json"}, {press("OK")});
     QCOMPARE(m_messages.last(), QString("Shortcuts taken over: 5.\n\nLost their key:\n"
                                         "File › New: Ctrl+N\n"
@@ -967,54 +875,12 @@ void TestImportExport::withoutOverwriting()
     QCOMPARE(shown(save), QString("Ctrl+N F9"));
     QCOMPARE(shown("File/New"), QString());
     QCOMPARE(shown("File/Open..."), QString());
+    QCOMPARE(shown("File/Close"), QString("Ctrl+Alt+F11"));
     QCOMPARE(shown("Edit/Undo"), QString("Ctrl+K,Ctrl+U"));
     QCOMPARE(shown("Edit/Comment/Uncomment/Single Line Comment"), QString());  // it has the first of the two
     QCOMPARE(shown("Text area/SELECTIONDUPLICATE"), QString());
-    QCOMPARE(m_window->customTexts()->all().size(), 5);
-}
-
-// Clear is a change in the window as well: Cancel brings everything back, and OK keeps exactly what the file has.
-void TestImportExport::cancelAfterClear()
-{
-    m_window->customTexts()->set({"own", "Own"});
-    setKeys("File/New", {key("Ctrl+Alt+F11")});
-    m_window->keyboardCommands().saveKeys();
-    write("ours.json", ours);
-    const Step choose = [this](QWidget *window) {
-        auto *dialog = qobject_cast<QFileDialog *>(window);
-        QVERIFY(dialog != nullptr);
-        dialog->findChild<QCheckBox *>("clearShortcuts")->click();
-        dialog->setDirectory(m_folder->path());
-        dialog->findChild<QLineEdit *>("fileNameEdit")->setText(at("ours.json"));
-        static_cast<QDialog *>(dialog)->accept();
-    };
-    const auto isFromFile = [this] {
-        QStringList texts;
-        for (const CustomText &each : m_window->customTexts()->all())
-            texts << each.text;
-        QCOMPARE(texts, QStringList({"Kind regards", "Mine"}));
-        QCOMPARE(shown("File/New"), QString());  // its default is a key of the file
-        QCOMPARE(shown("File/Close"), QString("Ctrl+W"));
-        QCOMPARE(shown(save), QString("Ctrl+N F9"));
-    };
-    setKeys("File/Close", {key("F12")});
-    m_window->keyboardCommands().saveKeys();
-    m_preferences->openShortcuts();
-    during({choose, press("OK")}, [this] { importFile(m_preferences->shortcutsWindow()); });
-    isFromFile();
-    // Compared with the defaults: New had another key of the user, and Open... has none by the choice of the file.
-    QVERIFY(m_messages.last().contains("\nFile › New: Ctrl+N\n"));
-    QVERIFY(!m_messages.last().contains("Ctrl+Alt+F11") && !m_messages.last().contains("F12") && !m_messages.last().contains("Open..."));
-    during({press("Discard")}, [this] { m_preferences->shortcutsWindow()->cancelButton()->click(); });
-    QCOMPARE(shown("File/New"), QString("Ctrl+Alt+F11"));
-    QCOMPARE(shown("File/Close"), QString("F12"));
-    QCOMPARE(m_window->customTexts()->all().last().text, QString("Own"));
-    QTRY_VERIFY(m_preferences->shortcutsWindow() == nullptr);
-    m_preferences->openShortcuts();
-    during({choose, press("OK")}, [this] { importFile(m_preferences->shortcutsWindow()); });
-    m_preferences->shortcutsWindow()->okButton()->click();
-    start();
-    isFromFile();
+    QCOMPARE(shown("Custom text/mine"), QString("F10"));
+    QCOMPARE(m_window->customTexts()->all().size(), 5);  // "Mine" isn't doubled
 }
 
 int main(int argc, char *argv[])

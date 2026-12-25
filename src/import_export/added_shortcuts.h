@@ -20,8 +20,6 @@
 #include "chrono/sections_window/c_settings_file.h"
 
 #include "import_export/added_macros.h"
-#include "import_export/import_choices.h"
-
 #include <QByteArray>
 #include <QKeySequence>
 #include <QList>
@@ -31,9 +29,10 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// added_shortcuts.h 1.0.133
+// added_shortcuts.h 2.0.187
 
 // --- Version history ----------------------------------------------------
+// v2.0.187: One import and one export for every Chrono program
 // v1.0.133: Uses the Chrono C++ library
 // v0.2.107: The macros of the file
 // v0.2.105: Its keys win, or come in only when they are free
@@ -78,6 +77,6 @@ struct AddedShortcuts {
 std::optional<AddedShortcuts> readAddedShortcuts(const QByteArray &bytes);
 // The keys in use with those of the file, as the values that the commands load, and a note about what was taken over and what wasn't. The checks of
 // the window count: no two commands of the same window share a key, and a reserved key is never given.
-CImportedSettings withAdded(const AddedShortcuts &added, const KeyboardCommands &commands, ImportChoices choices);
+CImportedSettings withAdded(const AddedShortcuts &added, const KeyboardCommands &commands);
 
 } // namespace chrono_text

@@ -18,19 +18,21 @@
 #pragma once
 
 #include "chrono/sections_window/c_sections_window.h"
-#include "import_export/color_choices.h"
 #include "theme_editor/edited_theme.h"
 
 #include <functional>
+#include <utility>
+#include <vector>
 
 class QComboBox;
 class QPushButton;
 class QToolButton;
 
 // --- Version ------------------------------------------------------------
-// theme_editor_window.h 1.3.186
+// theme_editor_window.h 2.0.187
 
 // --- Version history ----------------------------------------------------
+// v2.0.187: One import and one export for every Chrono program
 // v1.3.186: VS Code themes can be imported and exported; a theme whose name exists is overwritten or renamed
 // v1.2.159: ThemeEditorWindow, before this c_theme_editor.h
 // v1.2.155: Exports a theme for this program or for others
@@ -57,20 +59,8 @@ struct ThemeExport {
     Kind kind;
 };
 
-// The UI colors that come with an imported theme: what shows them, keeps them and puts the former ones back.
-struct ImportedUiColors {
-    // False when the user wants to go on as it was.
-    std::function<bool()> mayShow;
-    std::function<void(const chrono::ColourTable &colors)> show;
-    std::function<bool()> areNew;
-    std::function<bool()> keep;
-    std::function<void()> putBack;
-};
-
-// The windows that ask for files. The tests put their own in their place.
+// The window that asks for a file. The tests put their own in its place.
 struct ThemeFileDialogs {
-    // Empty when cancelled.
-    std::function<QStringList(QWidget *parent, const QString &folder, ColorChoices &choices)> chooseImports;
     std::function<ThemeExport(QWidget *parent, const QString &proposed)> chooseExport;
 };
 
@@ -84,10 +74,11 @@ public:
     ThemeEditorWindow(TextStyler &styler, QSettings &settings, QWidget *parent = nullptr);
 
     EditedTheme &edited() { return m_edited; }
-    bool hasChanges() const { return m_edited.hasChanges() || hasImportedUiColors(); }
+    bool hasChanges() const { return m_edited.hasChanges(); }
     // Whether an import that is not saved yet shows other themes than those of Preferences.
-    bool hasImported() const { return m_edited.hasImported() || hasImportedUiColors(); }
-    void setImportedUiColors(ImportedUiColors access) { m_uiColors = std::move(access); }
+    bool hasImported() const { return m_edited.hasImported(); }
+    // Edits these themes from elsewhere, by the names of their files, as changes; `areForTheirModes`: saving them also puts each in use for its mode.
+    void showImported(const std::vector<std::pair<QString, LayeredTheme>> &themes, bool areForTheirModes);
     // Opens the page of a language, by its name in the theme files; that of all languages when there is none.
     void showLanguage(const QString &name);
     // The page that is open; null while a search finds nothing.
@@ -113,6 +104,10 @@ public:
     // Closes the window and forgets every unsaved change, without a question (a factory reset).
     void closeWithoutAsking();
 
+signals:
+    // The button Import...: a click on it imports from a file (CImportExport).
+    void importAsked();
+
 protected:
     void closeEvent(QCloseEvent *event) override;
     void keyPressEvent(QKeyEvent *event) override;
@@ -128,13 +123,6 @@ private:
     void makeNewTheme();
     void renameTheme();
     void deleteTheme();
-    bool hasImportedUiColors() const { return m_uiColors.areNew && m_uiColors.areNew(); }
-    // Puts back what was not saved.
-    void revert();
-    void importThemes();
-    void showImported(const ImportedColors &colors);
-    // The file an imported theme gets, after a question when its name is one of `names` or no file can have it; empty: not this one.
-    QString importedName(const QString &name, const QStringList &names);
     void exportTheme();
     void showNewTheme(const QString &name);
     void tell(const QString &title, const QString &text);
@@ -147,7 +135,6 @@ private:
     QSettings &m_settings;
     EditedTheme m_edited;
     ThemeFileDialogs m_dialogs;
-    ImportedUiColors m_uiColors;
     QString m_newTheme;  // made or imported just now, and not in use yet
     QHash<QString, QString> m_fileNames;  // of the languages, in the theme file
     QStringList m_languages;  // for each section, its name in the theme files

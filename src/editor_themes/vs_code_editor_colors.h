@@ -20,29 +20,31 @@
 #include <QStringList>
 
 // --- Version ------------------------------------------------------------
-// vs_code_editor_colors.h 1.3.186
+// vs_code_editor_colors.h 2.0.187
 
 // --- Version history ----------------------------------------------------
+// v2.0.187: One import and one export for every Chrono program
 // v1.3.186: Initial release
+
+namespace chrono {
+struct VsCodeTheme;
+}
 
 namespace chrono_text {
 
 struct LayeredTheme;
-struct VsCodeTheme;
 
 // The colors of the text area in a color theme of VS Code, as a theme of this program and back.
 namespace vs_code_editor_colors {
 
 // Whether the theme says anything about the text area.
-bool areIn(const VsCodeTheme &theme);
-// Whether this name is one of the text area, and not of a window or a panel.
-bool isOfTextArea(const QString &name);
-// Its scopes fill the standard colors, and those of one language that language. What the theme lacks is as VS
-// Code shows it without that (vs_code_colors.h), but for the tab colors 1 to 5, which it doesn't have: they are those of the program.
-LayeredTheme from(const VsCodeTheme &theme);
+bool areIn(const chrono::VsCodeTheme &theme);
+// Its scopes fill the standard colors, and those of one language that language. What the theme lacks is as VS Code shows it without that
+// (chrono/vs_code_themes/vs_code_colours.h), but for the tab colors 1 to 5, which it doesn't have: they are those of the program.
+LayeredTheme from(const chrono::VsCodeTheme &theme);
 // What the format can hold: the general colors that it has too, the standard colors, and for each language the color that most of its parts with one
 // standard color have, when that is another.
-void addTo(VsCodeTheme &result, const LayeredTheme &theme);
+void addTo(chrono::VsCodeTheme &result, const LayeredTheme &theme);
 
 } // namespace vs_code_editor_colors
 

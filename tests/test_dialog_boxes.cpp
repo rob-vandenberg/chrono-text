@@ -17,17 +17,14 @@
 
 #include "chrono/dialog/c_dialog_window.h"
 #include "chrono/dialog/c_window_blocker.h"
+#include "chrono/import_export/c_parts_dialog.h"
 #include "chrono/sections_window/c_window_look.h"
 #include "dialog_boxes.h"
 #include "documents/column_editor.h"
 #include "documents/column_mode_tip.h"
 #include "documents/questions.h"
 #include "files_on_disk/rename_window.h"
-#include "import_export/export_window.h"
-#include "import_export/fitting_list.h"
-#include "import_export/import_window.h"
 #include "import_export/keybindings_file.h"
-#include "import_export/part_tick.h"
 #include "keyboard_commands.h"
 #include "macros/macros.h"
 #include "macros/replace_texts_window.h"
@@ -47,9 +44,10 @@
 #include <QPlainTextEdit>
 
 // --- Version ------------------------------------------------------------
-// test_dialog_boxes.cpp 1.3.186
+// test_dialog_boxes.cpp 2.0.187
 
 // --- Version history ----------------------------------------------------
+// v2.0.187: One import and one export for every Chrono program
 // v1.3.186: High-contrast light and dark, borders in themes
 // v1.2.160: Files with clear names and places
 // v1.2.156: Initial release
@@ -82,16 +80,13 @@ private slots:
     void aQuestionHasItsIconAndButtons_data();
     void aQuestionHasItsIconAndButtons();
     void theBoxesOfOtherWindowsOpenOnTheMainWindow();
-    void theBoxesOfExportAndImport();
+    void theTipOfColumnMode();
     void eachWindowIsOfItsKind_data();
     void eachWindowIsOfItsKind();
     void aLetterInAFieldAnswersNothing();
     void aWindowThatOpensAgainKeepsTheKeyboardWhereItWas();
     void aCopyHoldsTheSummary();
     void enterClosesTheSummaryAlsoAfterAClickInItsText();
-    void importNamesNoMoreThanFourFilesThatItCantTake();
-    void onlyTheListOfImportScrolls_data();
-    void onlyTheListOfImportScrolls();
     void theDiskIsNotLookedAtBehindADialog();
     void theProgramEndsWithADialogOpen();
 
@@ -199,20 +194,13 @@ void TestDialogBoxes::theBoxesOfOtherWindowsOpenOnTheMainWindow()
     QCOMPARE(seen([this] { window()->deleteButton()->click(); }), QString("Delete theme | Confirmation | Delete Theme / Cancel | Cancel | modal"));
     write(folder() + "wrong.json", "no theme");
     choosesFiles({folder() + "wrong.json"});
-    QCOMPARE(seen([this] { window()->importButton()->click(); }), QString("Import Themes | Critical |  / OK | OK | modal"));
+    QCOMPARE(seen([this] { window()->importButton()->click(); }), QString("Import | Critical |  / OK | OK | modal"));
     QVERIFY(window()->isVisible());
 }
 
-void TestDialogBoxes::theBoxesOfExportAndImport()
+void TestDialogBoxes::theTipOfColumnMode()
 {
     QCOMPARE(seen([this] { showColumnModeTip(m_window.get()); }), QString("Column Mode Tip | Information |  / OK | OK | modal"));
-    ExportWindow exporting({"Export", "Choose."}, {{"Settings", {}, {{"there.json", "text"}}}}, folder(), window());
-    exporting.show();
-    write(folder() + "there.json", "older");
-    QCOMPARE(seen([&exporting] { exporting.exportButton()->click(); }), QString("Export | Confirmation | Replace / Cancel | Cancel | modal"));
-    QVERIFY(exporting.isVisible());
-    QCOMPARE(read(folder() + "there.json"), QByteArray("older"));
-    exporting.close();
 }
 
 CDialog *TestDialogBoxes::made(const QString &kind) const
@@ -243,12 +231,10 @@ CDialog *TestDialogBoxes::made(const QString &kind) const
         return new ThemeNameDialog("New Theme", "Create", "Mine", window());
     if (kind == "existing theme")
         return new ExistingThemeDialog("Mine", {"Mine.json"}, window());
-    if (kind == "import") {
-        ImportedFile file;
-        file.parts.push_back({.path = "/a/file.json"});
-        return new ImportWindow({file}, window());
-    }
-    return new ExportWindow({"Export", "Choose."}, {{"Settings", {}, {{"a.json", "text"}}}}, folder(), window());
+    const QList<CPartsDialog::Part> parts{{chrono::FilePart::Settings, "Settings", true}};
+    if (kind == "import")
+        return new CPartsDialog({"Import", "This file was made by Chrono Text. You can import these parts:", {}, "Import"}, parts, window());
+    return new CPartsDialog({"Export", "Choose what you want to export:", {}, "Export..."}, parts, window());
 }
 
 void TestDialogBoxes::eachWindowIsOfItsKind_data()
@@ -269,7 +255,7 @@ void TestDialogBoxes::eachWindowIsOfItsKind_data()
     QTest::newRow("theme name") << "New Theme" << QStringList{"Create", "Cancel"} << withFields;
     QTest::newRow("existing theme") << "Import Theme" << QStringList{"Overwrite", "Rename", "Cancel"} << withFields;
     QTest::newRow("import") << "Import" << QStringList{"Import", "Cancel"} << withFields;
-    QTest::newRow("export") << "Export" << QStringList{"Export", "Cancel"} << withFields;
+    QTest::newRow("export") << "Export" << QStringList{"Export...", "Cancel"} << withFields;
     QTest::newRow("range") << "Find Characters in Range" << QStringList{"Find", "Close"} << onTop;
     QTest::newRow("column") << "Column / Multi-Selection Editor" << QStringList{"OK", "Cancel"} << onTop;
     QTest::newRow("run") << "Run a Macro Multiple Times" << QStringList{"Run", "Cancel"} << onTop;
@@ -353,98 +339,6 @@ void TestDialogBoxes::enterClosesTheSummaryAlsoAfterAClickInItsText()
     QCOMPARE(box->focusWidget(), field);
     QTest::keyClick(field, Qt::Key_Return);
     QTRY_VERIFY(box == nullptr || !box->isVisible());
-}
-
-void TestDialogBoxes::importNamesNoMoreThanFourFilesThatItCantTake()
-{
-    const auto linesFor = [this](int files) {
-        std::vector<ImportedFile> all(static_cast<std::size_t>(files));
-        for (ImportedFile &file : all) {
-            file.path = "/a/damaged.json";
-            file.problem = ImportedFile::Problem::Nothing;
-        }
-        return ImportWindow(all, window()).problems()->text().split('\n');
-    };
-    QCOMPARE(linesFor(4).size(), 5);  // the first line says what they are
-    QCOMPARE(linesFor(40).size(), 6);
-    QCOMPARE(linesFor(40).constLast(), QString("and 36 more"));
-    // A whole folder: it fits on the screen of a small laptop, with the bar of the desktop and a title bar.
-    std::vector<ImportedFile> folder(40);
-    for (std::size_t i = 0; i < folder.size(); ++i) {
-        folder[i].path = QString("/a/a file with some name %1.json").arg(i);
-        if (i % 2 == 0)
-            folder[i].parts.push_back({.path = folder[i].path});
-        else
-            folder[i].problem = ImportedFile::Problem::Nothing;
-    }
-    ImportWindow box(folder, window());
-    box.show();
-    constexpr int smallScreen = 720 - 44;
-    QVERIFY2(box.height() <= CWindowLook::scaledSize(smallScreen), qPrintable(QString::number(box.height())));
-}
-
-void TestDialogBoxes::onlyTheListOfImportScrolls_data()
-{
-    QTest::addColumn<int>("files");
-    QTest::addColumn<bool>("scrolls");
-    QTest::addColumn<bool>("hasLongName");
-    QTest::newRow("a few") << 1 << false << false;
-    QTest::newRow("many") << 12 << true << false;
-    QTest::newRow("a long name") << 1 << false << true;
-}
-
-void TestDialogBoxes::onlyTheListOfImportScrolls()
-{
-    QFETCH(const int, files);
-    QFETCH(const bool, scrolls);
-    QFETCH(const bool, hasLongName);
-    constexpr int mostHeight = 320;
-    std::vector<ImportedFile> all;
-    for (int i = 0; i < files; ++i) {
-        ImportedFile file;
-        file.path = QString("/a/a file with a name of some words %1.json").arg(i);
-        file.parts.push_back({.path = file.path});
-        file.parts.push_back({.kind = ImportedPart::Kind::Shortcuts, .path = file.path});
-        all.push_back(file);
-    }
-    ImportedFile theme;
-    theme.path = "/a/theme.json";
-    theme.parts.push_back({.kind = ImportedPart::Kind::Theme, .path = theme.path, .theme = "a theme with a name that is quite a lot longer than most"});
-    if (hasLongName)
-        all.push_back(theme);
-    ImportedFile damaged;
-    damaged.path = "/a/" + QString("averylongnamewithoutspaces").repeated(6) + ".json";
-    damaged.problem = ImportedFile::Problem::Nothing;
-    all.push_back(damaged);
-    ImportWindow box(all, window());
-    box.show();
-    auto *list = box.findChild<FittingList *>();
-    const auto isRight = [&] {
-        QCoreApplication::sendPostedEvents();
-        const QRect inList(list->mapTo(&box, QPoint()), list->size());
-        const QRect message(box.problems()->mapTo(&box, QPoint()), box.problems()->size());
-        // Each note is whole.
-        for (const PartTick *tick : box.ticks()) {
-            if (tick->box()->width() < tick->box()->sizeHint().width() || list->viewport()->width() < tick->box()->sizeHint().width())
-                return false;
-            if (tick->note()->height() < tick->note()->heightForWidth(tick->note()->width()) || tick->visibleRegion().isEmpty() != (tick->y() >= list->viewport()->height()))
-                return false;
-        }
-        if (list->viewport()->height() != list->height())
-            return false;
-        const int most = CWindowLook::scaledSize(mostHeight);
-        return list->verticalScrollBar()->isVisible() == scrolls && !list->isAncestorOf(box.problems()) && message.top() > inList.bottom()
-               && box.problems()->height() >= box.problems()->heightForWidth(box.problems()->width())
-               && box.importButton()->mapTo(&box, QPoint()).y() > message.bottom() && (scrolls ? list->height() >= most : list->height() <= most);
-    };
-    QTRY_VERIFY(isRight());
-    const int first = box.height();
-    // Narrower: the message takes more lines, and the window becomes higher.
-    box.resize(box.minimumWidth(), box.height());
-    QTRY_VERIFY(hasLongName || box.height() > first);
-    QTRY_VERIFY(isRight());
-    box.resize(box.width() + 300, box.height() + 100);
-    QTRY_VERIFY(isRight());
 }
 
 void TestDialogBoxes::aCopyHoldsTheSummary()

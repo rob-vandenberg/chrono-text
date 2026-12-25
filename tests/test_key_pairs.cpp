@@ -67,9 +67,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_key_pairs.cpp 1.2.156
+// test_key_pairs.cpp 2.0.187
 
 // --- Version history ----------------------------------------------------
+// v2.0.187: One import and one export for every Chrono program
 // v1.2.156: The boxes are a CDialogBox
 // v1.0.137: The standard text area scaling is +1
 // v1.0.133: Uses the Chrono C++ library
@@ -893,7 +894,7 @@ void TestKeyPairs::theFileOfTheShortcutsHoldsPairs()
     give(saveCopy, {key("Ctrl+K, ,"), key("F9")});
     const QJsonObject parts = shortcuts_file::parts(commands());
     give(saveCopy, {});
-    const CImportedSettings imported = shortcuts_file::values(shortcuts_file::read(parts), commands(), {});
+    const CImportedSettings imported = shortcuts_file::values(shortcuts_file::read(parts), commands());
     QCOMPARE(imported.skipped, 0);
     QSettings settings(m_folder->filePath("import.conf"), QSettings::IniFormat);
     for (auto each = imported.values.cbegin(); each != imported.values.cend(); ++each)

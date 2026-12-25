@@ -1,32 +1,32 @@
 #include "theme_editor_fixture.h"
 
 #include "chrono/dialog/c_window_blocker.h"
+#include "chrono/import_export/c_import_export.h"
+#include "chrono/import_export/export_file.h"
 #include "chrono/look/contrast.h"
 #include "chrono/look/window_colours.h"
 #include "chrono/sections_window/pages/c_general_section.h"
+#include "chrono/vs_code_themes/vs_code_colours.h"
+#include "chrono/vs_code_themes/vs_code_table.h"
+#include "chrono/vs_code_themes/vs_code_theme.h"
+#include "chrono/vs_code_themes/vs_code_ui_colours.h"
 #include "editor_themes/theme_files.h"
 #include "editor_themes/theme_json.h"
 #include "editor_themes/theme_parts.h"
-#include "editor_themes/vs_code_colors.h"
 #include "editor_themes/vs_code_editor_colors.h"
 #include "editor_themes/vs_code_export.h"
-#include "editor_themes/vs_code_table.h"
-#include "editor_themes/vs_code_ui_colors.h"
-#include "import_export/color_choices.h"
-#include "import_export/export_window.h"
-#include "import_export/import_and_export.h"
-#include "import_export/import_window.h"
-#include "import_export/imported_file.h"
-#include "import_export/part_tick.h"
+#include "import_export/theme_object.h"
 #include "keyboard_commands.h"
+#include "settings_pages/theme_choice_page.h"
+#include "settings/settings_folder.h"
 
 #include <QButtonGroup>
-#include <QFileDialog>
 
 // --- Version ------------------------------------------------------------
-// test_vs_code_themes.cpp 1.3.186
+// test_vs_code_themes.cpp 2.0.187
 
 // --- Version history ----------------------------------------------------
+// v2.0.187: One import and one export for every Chrono program
 // v1.3.186: Initial release
 
 using chrono::ColourRole;
@@ -93,6 +93,8 @@ void checkTexts(const ColourTable &colors)
 
 } // namespace
 
+using chrono::FilePart;
+
 // The color themes of VS Code: their import into the editor themes and into Custom, and their export.
 class TestVsCodeThemes : public ThemeEditorFixture
 {
@@ -127,24 +129,28 @@ private slots:
     void exportedAndImportedAgainIsTheSame();
     void moreThemes();
     void importInTheThemeEditor();
+    void settingsChooseAThemeThatWaits();
+    void cancelInTheQuestions();
+    void unsavedThemesAreExported();
     void cancelInTheThemeEditorPutsEverythingBack();
     void aThemeOfTheOtherModeIsReplaced();
     void theSameThemeAgainIsChosen();
     void anImportedThemeThatIsDeletedChoosesNothing();
     void importedThemesAreNotLostWithNewAndDelete();
-    void uiColorsOfPreferencesAreNotOfTheThemeEditor();
+    void uiColorsWaitInPreferences();
     void uiColorsThatCannotBeKept();
     void importInPreferences();
     void importInTheMenuFile();
-    void theTickBoxesFollowTheFiles();
-    void exportInTheMenuFile();
+    void exportInTheThemeEditor();
 
 private:
     QString at(const QString &name) const { return m_files.filePath(name); }
     static QColor windowColor() { return QApplication::palette().color(QPalette::Window); }
     TextStyler *styler() const { return m_window->textStyler(); }
-    // Imports a file in the Preferences window.
-    void importHere(const QString &name, ColorChoices choices = {});
+    static QString customFile() { return settings_folder::folder() + "ui-themes/custom.json"; }
+    CGeneralSection *general() const { return m_preferences->window()->findChild<CGeneralSection *>(); }
+    // Import Theme... on the page General of Preferences.
+    void importHere(const QString &name, const QList<FilePart> &parts = {}, const QStringList &answers = {});
 
     QTemporaryDir m_files;
 };
@@ -182,7 +188,7 @@ void TestVsCodeThemes::theColorsAreThoseOfVsCode()
 {
     QFETCH(const QByteArray, theme);
     QFETCH(const VsCodeKind, kind);
-    const VsCodeColors colors(theme.isEmpty() ? VsCodeTheme{.kind = kind, .colors = {}, .rows = {}} : *vs_code_theme::read(theme));
+    const VsCodeColours colors(theme.isEmpty() ? VsCodeTheme{.kind = kind, .colors = {}, .rows = {}} : *vs_code_theme::read(theme));
     const QJsonObject shown = QJsonDocument::fromJson(read(QFINDTESTDATA("data/vs-code-shows.json"))).object()[QLatin1String(QTest::currentDataTag())].toObject();
     QVERIFY(shown.size() > 100);
     for (const QString &name : vs_code_table::defaults().keys()) {
@@ -207,15 +213,15 @@ void TestVsCodeThemes::aChangedColorChangesWhatFollowsIt()
     VsCodeTheme theme;
     theme.colors["foreground"] = QColor("#40FF80");
     theme.colors["editor.background"] = QColor("#203040");
-    const VsCodeColors colors(theme);
+    const VsCodeColours colors(theme);
     const auto isLike = [&colors](const char *name, const char *color) { return colors.color(name) && QColor(colors.color(name)->rgb()) == QColor(color); };
     QVERIFY(isLike("descriptionForeground", "#40FF80") && colors.color("descriptionForeground")->alpha() < 255);
     QVERIFY(isLike("editorGutter.background", "#203040"));
     QVERIFY(isLike("tab.activeBackground", "#203040"));
     // In the text area and in the windows.
     QCOMPARE(vs_code_editor_colors::from(theme).general.at("Fold margin").background, QColor("#203040"));
-    QCOMPARE(vs_code_ui_colors::from(theme).colour(ColourRole::SelectedTab), QColor("#203040"));
-    QCOMPARE(vs_code_ui_colors::from(theme).colour(ColourRole::Text), QColor("#40FF80"));
+    QCOMPARE(vs_code_ui_colours::from(theme).colour(ColourRole::SelectedTab), QColor("#203040"));
+    QCOMPARE(vs_code_ui_colours::from(theme).colour(ColourRole::Text), QColor("#40FF80"));
 }
 
 void TestVsCodeThemes::anIncludedFileIsBelowTheTheme()
@@ -224,25 +230,21 @@ void TestVsCodeThemes::anIncludedFileIsBelowTheTheme()
         "tokenColors": [{"scope": "comment", "settings": {"foreground": "#008000"}}, {"scope": "string", "settings": {"foreground": "#800000"}}]})");
     write(at("above.json"), R"({"include": "./base.json", "colors": {"editor.foreground": "#202020"},
         "tokenColors": [{"scope": "comment", "settings": {"foreground": "#007070"}}]})");
-    const std::optional<VsCodeTheme> theme = vsCodeThemeIn(at("above.json"));
+    const std::optional<VsCodeTheme> theme = vs_code_theme::in(at("above.json"));
     QVERIFY(theme && theme->kind == VsCodeKind::Light);
     const LayeredTheme colors = vs_code_editor_colors::from(*theme);
     QCOMPARE(colors.general.at("Default Style").background, QColor("#FFFFF0"));
     QCOMPARE(colors.general.at("Default Style").text, QColor("#202020"));
     QCOMPARE(colors.standard.at(StandardColor::Comments).text, QColor("#007070"));
     QCOMPARE(colors.standard.at(StandardColor::Strings).text, QColor("#800000"));
-    // Also in File > Import and in Preferences, and when a file says nothing else.
+    // Also when a file says nothing else.
     write(at("only.json"), R"({"include": "./base.json"})");
-    for (const char *name : {"above.json", "only.json"}) {
-        const ImportedFile found = findParts(at(name), m_window->keyboardCommands());
-        QVERIFY2(found.parts.size() == 1 && found.parts.front().colors, name);
-        QCOMPARE(vs_code_editor_colors::from(*found.parts.front().colors).standard.at(StandardColor::Strings).text, QColor("#800000"));
-    }
+    QCOMPARE(vs_code_editor_colors::from(*vs_code_theme::in(at("only.json"))).standard.at(StandardColor::Strings).text, QColor("#800000"));
     // Without the other file the theme is what it says itself, and two that name each other come to an end.
     QVERIFY(QFile::remove(at("base.json")));
-    QCOMPARE(vsCodeThemeIn(at("above.json"))->colors.size(), std::size_t(1));
+    QCOMPARE(vs_code_theme::in(at("above.json"))->colors.size(), std::size_t(1));
     write(at("base.json"), R"({"include": "./above.json", "colors": {"foreground": "#111111"}})");
-    QVERIFY(vsCodeThemeIn(at("above.json"))->colors.contains("foreground"));
+    QVERIFY(vs_code_theme::in(at("above.json"))->colors.contains("foreground"));
 }
 
 void TestVsCodeThemes::theEditorColors()
@@ -401,7 +403,7 @@ void TestVsCodeThemes::theLanguagesWithoutStandardColors()
 void TestVsCodeThemes::theUiColors()
 {
     const VsCodeTheme theme = *vs_code_theme::read(night);
-    const ColourTable colors = vs_code_ui_colors::from(theme);
+    const ColourTable colors = vs_code_ui_colours::from(theme);
     QVERIFY(colors.isDark());
     QCOMPARE(colors.colour(ColourRole::WindowBackground), QColor("#0A1A2A"));
     QCOMPARE(colors.colour(ColourRole::FocusRing), QColor("#3366CC"));
@@ -410,13 +412,13 @@ void TestVsCodeThemes::theUiColors()
     QCOMPARE(colors.colour(ColourRole::SidebarBackground), QColor("#0A1A2A"));
     // The text of the file is as dark as its background.
     checkTexts(colors);
-    QVERIFY(!vs_code_ui_colors::areIn(*vs_code_theme::read(onlyText)) && vs_code_editor_colors::areIn(*vs_code_theme::read(onlyText)));
-    QVERIFY(vs_code_ui_colors::areIn(*vs_code_theme::read(onlyUi)) && !vs_code_editor_colors::areIn(*vs_code_theme::read(onlyUi)));
+    QVERIFY(!vs_code_ui_colours::areIn(*vs_code_theme::read(onlyText)) && vs_code_editor_colors::areIn(*vs_code_theme::read(onlyText)));
+    QVERIFY(vs_code_ui_colours::areIn(*vs_code_theme::read(onlyUi)) && !vs_code_editor_colors::areIn(*vs_code_theme::read(onlyUi)));
 }
 
 void TestVsCodeThemes::aTextOnDarkAndLightBackgroundsCanBeRead()
 {
-    checkTexts(vs_code_ui_colors::from(*vs_code_theme::read(R"({"type": "light", "colors": {"foreground": "#333333", "editorWidget.background": "#F8F8F8",
+    checkTexts(vs_code_ui_colours::from(*vs_code_theme::read(R"({"type": "light", "colors": {"foreground": "#333333", "editorWidget.background": "#F8F8F8",
         "sideBar.background": "#202020", "sideBar.foreground": "#DDDDDD", "input.background": "#101010", "titleBar.activeBackground": "#300030",
         "list.hoverBackground": "#FFFFFF", "tab.activeBackground": "#000000", "list.activeSelectionBackground": "#808080"}})")));
 }
@@ -503,10 +505,10 @@ void TestVsCodeThemes::exportedAndImportedAgainIsTheSame()
     for (const ColourTable &colors : {ColourTable::dark(), ColourTable::light(), ColourTable::highContrastDark(), ColourTable::highContrastLight()}) {
         VsCodeTheme theme;
         theme.kind = colors.isDark() ? VsCodeKind::Dark : VsCodeKind::Light;
-        vs_code_ui_colors::addTo(theme, colors);
-        const ColourTable again = vs_code_ui_colors::from(*vs_code_theme::read(vs_code_theme::write(theme)));
+        vs_code_ui_colours::addTo(theme, colors);
+        const ColourTable again = vs_code_ui_colours::from(*vs_code_theme::read(vs_code_theme::write(theme)));
         VsCodeTheme second;
-        vs_code_ui_colors::addTo(second, again);
+        vs_code_ui_colours::addTo(second, again);
         for (const auto &[name, color] : theme.colors) {
             // But for a text that can't be read.
             if (second.colors.at(name) != color)
@@ -523,9 +525,9 @@ void TestVsCodeThemes::moreThemes()
     if (!folder.exists())
         QSKIP("no folder with other themes");
     for (const QString &file : folder.entryList({"*.json", "*.jsonc"})) {
-        const std::optional<VsCodeTheme> theme = vsCodeThemeIn(folder.filePath(file));
+        const std::optional<VsCodeTheme> theme = vs_code_theme::in(folder.filePath(file));
         QVERIFY2(theme.has_value(), qPrintable(file));
-        checkTexts(vs_code_ui_colors::from(*theme));
+        checkTexts(vs_code_ui_colours::from(*theme));
         const LayeredTheme editor = vs_code_editor_colors::from(*theme);
         QCOMPARE(editor.general.at("Default Style").background, theme->colors.at("editor.background"));
         QVERIFY(editor.standard.size() > 8);
@@ -535,17 +537,18 @@ void TestVsCodeThemes::moreThemes()
 void TestVsCodeThemes::importInTheThemeEditor()
 {
     choosesFiles({at("Night.jsonc")});
-    window()->importButton()->click();
-    // It shows at once, and no file is written yet.
+    imports({FilePart::EditorThemes, FilePart::UiTheme});
+    // The editor theme shows at once and waits for Apply; the UI theme counts at once.
     QCOMPARE(window()->edited().name(), QString("Night.json"));
     QCOMPARE(window()->themeList()->currentData().toString(), QString("Night.json"));
     QCOMPARE(styler()->theme().normalBackground(), QColor("#102030"));
     QCOMPARE(m_appearance->theme(), chrono_text::Theme::Custom);
     QCOMPARE(windowColor(), QColor("#0A1A2A"));
     QVERIFY(window()->applyButton()->isEnabled());
-    QVERIFY(!QFile::exists(text_themes::ownFile("Night.json")) && !QFile::exists(Appearance::customFile()));
+    QVERIFY(!QFile::exists(text_themes::ownFile("Night.json")) && QFile::exists(customFile()));
+    QCOMPARE(m_settings->value("appearance/theme").toString(), QString("custom"));
     window()->okButton()->click();
-    QVERIFY(QFile::exists(text_themes::ownFile("Night.json")) && QFile::exists(Appearance::customFile()));
+    QVERIFY(QFile::exists(text_themes::ownFile("Night.json")));
     QTRY_VERIFY(window() == nullptr);
     // The theme for dark mode is used, because Custom is dark.
     QCOMPARE(styler()->modeThemes().dark, QString("Night.json"));
@@ -554,15 +557,77 @@ void TestVsCodeThemes::importInTheThemeEditor()
     QCOMPARE(m_settings->value("appearance/theme").toString(), QString("custom"));
 }
 
+void TestVsCodeThemes::settingsChooseAThemeThatWaits()
+{
+    // Everything exported with an own theme in use for both modes, and imported in the Theme Editor where that theme isn't.
+    choosesFiles({at("Night.jsonc")});
+    imports({FilePart::EditorThemes});
+    window()->applyButton()->click();
+    chrono::ExportFile file;
+    file.setSettings("Chrono Text", {{"editor/dark-mode-colors", "Night.json"}, {"editor/high-contrast-dark-colors", "Night.json"}});
+    file.setEditorThemes({{"Night", chrono_text::theme_object::from(*chrono_text::theme_files::read(text_themes::ownFile("Night.json")))}});
+    QVERIFY(file.write(at("all.json"), "Chrono Text").isEmpty());
+    window()->okButton()->click();
+    QTRY_VERIFY(window() == nullptr);
+    styler()->setModeThemes({});
+    chrono_text::keepModeThemes(*m_settings, {});
+    QVERIFY(QFile::remove(text_themes::ownFile("Night.json")));
+    styler()->readThemesAgain();
+
+    m_preferences->openThemeEditor();
+    choosesFiles({at("all.json")});
+    const QString said = imports({FilePart::Settings, FilePart::EditorThemes});
+    QVERIFY2(!said.contains("isn't there"), qPrintable(said));
+    QCOMPARE(styler()->modeThemes(), ModeThemes());
+    QVERIFY(window()->applyButton()->isEnabled());
+    window()->okButton()->click();
+    QTRY_VERIFY(window() == nullptr);
+    QCOMPARE(styler()->modeThemes().dark, QString("Night.json"));
+    QCOMPARE(styler()->modeThemes().highContrastDark, QString("Night.json"));
+    QCOMPARE(m_settings->value("editor/dark-mode-colors").toString(), QString("Night.json"));
+}
+
+void TestVsCodeThemes::cancelInTheQuestions()
+{
+    // Files with only an editor theme: there is no window with tick boxes.
+    write(at("Other.json"), onlyText);
+    choosesFiles({at("Text.json")});
+    window()->importButton()->click();
+    window()->applyButton()->click();
+    // About a name: only that theme is left out.
+    choosesFiles({at("Text.json"), at("Other.json")});
+    imports({}, {"Cancel"});
+    QCOMPARE(window()->edited().name(), QString("Other.json"));
+    // About unsaved changes: the import ends.
+    choosesFiles({at("Text.json"), at("Night.jsonc")});
+    imports({}, {"Cancel"});
+    QCOMPARE(window()->edited().name(), QString("Other.json"));
+    QVERIFY(window()->hasImported());
+}
+
+void TestVsCodeThemes::unsavedThemesAreExported()
+{
+    choosesFiles({at("Text.json")});
+    window()->importButton()->click();
+    QVERIFY(!QFile::exists(text_themes::ownFile("Text.json")));
+    m_preferences->importExport().setFileDialogs({{}, [this](QWidget *, const QString &, const CSaveFileDialog::Question &) { return at("exported.json"); }});
+    QPushButton menu;
+    connect(&menu, &QPushButton::clicked, this, [this] { m_preferences->importExport().exportFile(m_window.get()); });
+    imports({FilePart::EditorThemes}, {}, &menu);
+    QFile written(at("exported.json"));
+    QVERIFY(written.open(QIODevice::ReadOnly));
+    QCOMPARE(chrono::ExportFile::read(written.readAll(), QString())->editorThemes().keys(), QStringList("Text"));
+    QVERIFY(window()->hasImported());
+}
+
 void TestVsCodeThemes::cancelInTheThemeEditorPutsEverythingBack()
 {
     const QString theme = window()->edited().name();
     const QColor before = windowColor();
     const chrono_text::Theme mode = m_appearance->theme();
-    choosesFiles({at("Night.jsonc"), at("Interface.json")});
-    window()->importButton()->click();
-    // One set of UI colors: the last file that has them.
-    QCOMPARE(windowColor(), QColor("#F0E8D8"));
+    choosesFiles({at("Night.jsonc")});
+    imports({FilePart::EditorThemes});
+    QCOMPARE(windowColor(), before);
     // Preferences shows the choices that change here, so it asks first.
     answer("Cancel", [this] { m_preferences->open(); });
     QVERIFY(m_preferences->window() == nullptr);
@@ -570,15 +635,16 @@ void TestVsCodeThemes::cancelInTheThemeEditorPutsEverythingBack()
     QTRY_VERIFY(window() == nullptr);
     QCOMPARE(windowColor(), before);
     QCOMPARE(m_appearance->theme(), mode);
-    QVERIFY(!m_appearance->hasCustom() && !styler()->themeNames().contains("Night.json"));
+    QVERIFY(!m_appearance->custom().isThere() && !styler()->themeNames().contains("Night.json"));
     QCOMPARE(styler()->themeInUse(), theme);
     m_preferences->openThemeEditor();
-    // The UI colors alone are a change too.
+    // The UI colors alone are no change of this window: they count at once.
     choosesFiles({at("Interface.json")});
-    window()->importButton()->click();
+    imports({FilePart::UiTheme});
     QCOMPARE(window()->edited().name(), theme);
-    QVERIFY(answer("Discard", [this] { window()->cancelButton()->click(); }).contains("Save the UI colors you imported?"));
-    QCOMPARE(windowColor(), before);
+    QVERIFY(!window()->hasChanges());
+    window()->cancelButton()->click();
+    QCOMPARE(windowColor(), QColor("#F0E8D8"));
 }
 
 void TestVsCodeThemes::aThemeOfTheOtherModeIsReplaced()
@@ -616,10 +682,10 @@ void TestVsCodeThemes::theSameThemeAgainIsChosen()
 {
     const QString before = styler()->modeThemes().dark;
     choosesFiles({at("Night.jsonc")});
-    window()->importButton()->click();
+    imports({FilePart::EditorThemes});
     window()->applyButton()->click();
     styler()->setModeThemes({.light = styler()->modeThemes().light, .dark = before});
-    answer("Overwrite", [this] { window()->importButton()->click(); });
+    imports({FilePart::EditorThemes}, {"Overwrite"});
     QVERIFY(window()->applyButton()->isEnabled());
     window()->applyButton()->click();
     QCOMPARE(styler()->modeThemes().dark, QString("Night.json"));
@@ -642,7 +708,7 @@ void TestVsCodeThemes::importedThemesAreNotLostWithNewAndDelete()
     const QString night = text_themes::ownFile("Night.json");
     const QString other = text_themes::ownFile("Text.json");
     choosesFiles({at("Night.jsonc"), at("Text.json")});
-    window()->importButton()->click();
+    imports({FilePart::EditorThemes});
     // Cancel leaves everything as it is.
     answer("Cancel", [this] { window()->deleteButton()->click(); });
     QVERIFY(window()->edited().hasOtherImported() && !QFile::exists(night) && !QFile::exists(other));
@@ -653,7 +719,7 @@ void TestVsCodeThemes::importedThemesAreNotLostWithNewAndDelete()
     QVERIFY(!window()->hasImported() && !window()->hasChanges() && !QFile::exists(night) && !QFile::exists(other));
 }
 
-void TestVsCodeThemes::uiColorsOfPreferencesAreNotOfTheThemeEditor()
+void TestVsCodeThemes::uiColorsWaitInPreferences()
 {
     window()->closeWithoutAsking();
     QTRY_VERIFY(window() == nullptr);
@@ -661,10 +727,12 @@ void TestVsCodeThemes::uiColorsOfPreferencesAreNotOfTheThemeEditor()
     m_appearance->save();
     m_preferences->open();
     importHere("Interface.json");
-    QVERIFY(m_appearance->isCustomNew());
-    // They have to be saved first, as other imported settings.
-    answer("Cancel", [this] { m_preferences->openThemeEditor(); });
-    QVERIFY(window() == nullptr && m_appearance->isCustomNew());
+    QVERIFY(m_appearance->custom().isNew());
+    // Another import that counts at once saves the window first.
+    m_preferences->openThemeEditor();
+    choosesFiles({at("Interface.json")});
+    imports({FilePart::UiTheme}, {"Cancel"});
+    QVERIFY(m_appearance->custom().isNew() && !QFile::exists(customFile()));
     CSettingsWindow *preferences = m_preferences->window();
     answer("Discard", [preferences] { preferences->cancelButton()->click(); });
     QCOMPARE(m_appearance->theme(), chrono_text::Theme::Dark);
@@ -681,7 +749,7 @@ void TestVsCodeThemes::uiColorsThatCannotBeKept()
     importHere("Interface.json");
     m_appearance->setScale(110);
     // A file stands where the folder should come.
-    const QString folder = QFileInfo(Appearance::customFile()).absolutePath();
+    const QString folder = QFileInfo(customFile()).absolutePath();
     QVERIFY(!QFileInfo::exists(folder));
     write(folder, "");
     answer("OK", [preferences] { preferences->applyButton()->click(); });
@@ -695,18 +763,10 @@ void TestVsCodeThemes::uiColorsThatCannotBeKept()
     m_appearance->save();
 }
 
-void TestVsCodeThemes::importHere(const QString &name, ColorChoices choices)
+void TestVsCodeThemes::importHere(const QString &name, const QList<FilePart> &parts, const QStringList &answers)
 {
-    QTimer::singleShot(0, this, [path = at(name), choices] {
-        auto *dialog = qobject_cast<QFileDialog *>(CWindowBlocker::current());
-        QVERIFY(dialog != nullptr);
-        QVERIFY(dialog->nameFilters().first().contains("(*.json *.jsonc)"));
-        dialog->selectFile(path);
-        dialog->findChild<QCheckBox *>("editorColors")->setChecked(choices.editorColors);
-        dialog->findChild<QCheckBox *>("uiColors")->setChecked(choices.uiColors);
-        static_cast<QDialog *>(dialog)->accept();
-    });
-    m_preferences->window()->importButton()->click();
+    choosesFiles({at(name)});
+    imports(parts, answers, general()->importThemeButton());
 }
 
 void TestVsCodeThemes::importInPreferences()
@@ -715,122 +775,63 @@ void TestVsCodeThemes::importInPreferences()
     QTRY_VERIFY(window() == nullptr);
     m_preferences->open();
     CSettingsWindow *preferences = m_preferences->window();
-    auto *general = preferences->findChild<CGeneralSection *>();
-    const auto button = [&general](CGeneralProgram::Theme theme) { return general->themeButtons()->button(static_cast<int>(theme)); };
-    QAbstractButton *custom = button(CGeneralProgram::Theme::Custom);
-    QVERIFY(custom != nullptr && !custom->isEnabled());
+    const auto custom = [this] { return general()->themeButtons()->button(static_cast<int>(CGeneralProgram::Theme::Custom)); };
+    QVERIFY(custom()->isVisibleTo(preferences) && !custom()->isEnabled());
     const ModeThemes modes = styler()->modeThemes();
     const QColor before = windowColor();
-    importHere("Night.jsonc");
-    QVERIFY(custom->isEnabled() && custom->isChecked());
+    importHere("Night.jsonc", {FilePart::UiTheme});
+    QVERIFY(custom()->isEnabled() && custom()->isChecked());
     QCOMPARE(windowColor(), QColor("#0A1A2A"));
-    QCOMPARE(styler()->modeThemes().dark, QString("Night.json"));
-    QCOMPARE(styler()->theme().normalBackground(), QColor("#102030"));
-    QVERIFY(preferences->hasChanges() && !QFile::exists(Appearance::customFile()));
+    QCOMPARE(styler()->modeThemes(), modes);
+    QVERIFY(preferences->hasChanges() && !QFile::exists(customFile()));
     answer("Discard", [preferences] { preferences->cancelButton()->click(); });
     QCOMPARE(windowColor(), before);
-    QCOMPARE(styler()->modeThemes(), modes);
-    QVERIFY(!m_appearance->hasCustom());
+    QVERIFY(!m_appearance->custom().isThere());
     QTRY_VERIFY(m_preferences->window() == nullptr);
 
-    // Only the UI colors, and kept; then others in their place, and the former ones back.
+    // Kept; then others in their place with the editor theme, which counts at once, and the former UI colors back.
     m_preferences->open();
     preferences = m_preferences->window();
-    general = preferences->findChild<CGeneralSection *>();
-    QVERIFY(!button(CGeneralProgram::Theme::Custom)->isEnabled());
-    importHere("Night.jsonc", {.editorColors = false, .uiColors = true});
-    QCOMPARE(styler()->modeThemes(), modes);
-    preferences->applyButton()->click();
-    QVERIFY(!preferences->hasChanges() && QFile::exists(Appearance::customFile()));
+    QVERIFY(!custom()->isEnabled());
     importHere("Interface.json");
-    QCOMPARE(windowColor(), QColor("#F0E8D8"));
-    QVERIFY(preferences->hasChanges());
-    answer("Discard", [preferences] { preferences->cancelButton()->click(); });
+    preferences->applyButton()->click();
+    QVERIFY(!preferences->hasChanges() && QFile::exists(customFile()));
+    importHere("Night.jsonc", {FilePart::UiTheme, FilePart::EditorThemes});
     QCOMPARE(windowColor(), QColor("#0A1A2A"));
+    QVERIFY(preferences->hasChanges());
+    QVERIFY(QFile::exists(text_themes::ownFile("Night.json")));
+    QCOMPARE(styler()->theme().normalBackground(), QColor("#102030"));
+    answer("Discard", [preferences] { preferences->cancelButton()->click(); });
+    QCOMPARE(windowColor(), QColor("#F0E8D8"));
     QCOMPARE(m_appearance->theme(), chrono_text::Theme::Custom);
+    QCOMPARE(styler()->modeThemes().dark, QString("Night.json"));
+    QCOMPARE(m_settings->value("editor/dark-mode-colors").toString(), QString("Night.json"));
 }
 
 void TestVsCodeThemes::importInTheMenuFile()
 {
     window()->closeWithoutAsking();
     QTRY_VERIFY(window() == nullptr);
-    m_preferences->importAndExport().setFileChooser([this](QWidget *, const QString &, ImportChoices &) { return QStringList{at("Night.jsonc")}; });
-    QTimer::singleShot(0, this, [] {
-        auto *importing = qobject_cast<ImportWindow *>(CWindowBlocker::current());
-        QVERIFY(importing != nullptr);
-        ColorTicks *ticks = importing->colorTicks();
-        QVERIFY(ticks->editorColors()->isEnabled() && ticks->editorColors()->isChecked() && ticks->uiColors()->isEnabled() && ticks->uiColors()->isChecked());
-        ticks->editorColors()->setChecked(false);
-        ticks->uiColors()->setChecked(false);
-        QVERIFY(!importing->importButton()->isEnabled());
-        ticks->editorColors()->setChecked(true);
-        ticks->uiColors()->setChecked(true);
-        importing->importButton()->click();
-    });
-    m_window->actionFor(Command::Import)->trigger();
-    // The Preferences window has it as a change.
-    CSettingsWindow *preferences = m_preferences->window();
-    QVERIFY(preferences != nullptr && preferences->hasChanges());
+    choosesFiles({at("Night.jsonc")});
+    QPushButton menu;  // in the place of File > Import...
+    connect(&menu, &QPushButton::clicked, m_window->actionFor(Command::Import), &QAction::trigger);
+    imports({FilePart::EditorThemes, FilePart::UiTheme}, {}, &menu);
+    // It counts at once.
+    QVERIFY(m_preferences->window() == nullptr);
     QCOMPARE(windowColor(), QColor("#0A1A2A"));
-    preferences->okButton()->click();
     QCOMPARE(m_settings->value("appearance/theme").toString(), QString("custom"));
+    QCOMPARE(styler()->themeInUse(), QString("Night.json"));
     QVERIFY(QFile::exists(text_themes::ownFile("Night.json")));
 }
 
-void TestVsCodeThemes::theTickBoxesFollowTheFiles()
+void TestVsCodeThemes::exportInTheThemeEditor()
 {
-    QFileDialog dialog(nullptr, QString(), m_files.path());
-    dialog.setOption(QFileDialog::DontUseNativeDialog);
-    dialog.setFileMode(QFileDialog::ExistingFiles);
-    ColorChoices choices{false, false};
-    addColorChoices(dialog, choices);
-    QVERIFY(choices.editorColors && choices.uiColors);
-    auto *editorColors = dialog.findChild<QCheckBox *>("editorColors");
-    auto *uiColors = dialog.findChild<QCheckBox *>("uiColors");
-    QCOMPARE(editorColors->text(), QString("Editor colors"));
-    QCOMPARE(uiColors->text(), QString("UI colors"));
-    QVERIFY(editorColors->isChecked() && !editorColors->isEnabled() && uiColors->isChecked() && !uiColors->isEnabled());
-    const auto shows = [&](const char *file, bool hasEditor, bool hasUi) {
-        dialog.selectFile(at(file));
-        emit dialog.currentChanged(at(file));
-        return QTest::qWaitFor([&] { return editorColors->isEnabled() == hasEditor && uiColors->isEnabled() == hasUi; }, 2000);
-    };
-    QVERIFY(shows("Text.json", true, false));
-    QVERIFY(shows("Interface.json", false, true));
-    QVERIFY(shows("Night.jsonc", true, true));
-    uiColors->click();
-    QVERIFY(choices.editorColors && !choices.uiColors);
-}
-
-void TestVsCodeThemes::exportInTheMenuFile()
-{
-    window()->closeWithoutAsking();
-    QTRY_VERIFY(window() == nullptr);
-    QTimer::singleShot(0, this, [this] {
-        auto *exporting = qobject_cast<ExportWindow *>(CWindowBlocker::current());
-        QVERIFY(exporting != nullptr && exporting->kindList(0) == nullptr);
-        exporting->ticks()[0]->box()->setChecked(false);
-        exporting->ticks()[1]->box()->setChecked(false);
-        QComboBox *kinds = exporting->kindList(2);
-        QCOMPARE(kinds->count(), 3);
-        QCOMPARE(kinds->itemText(2), QString("VS Code theme (*.json)"));
-        kinds->setCurrentIndex(1);
-        QCOMPARE(exporting->fileNames(), QStringList({"Chrono Light.xml", "Chrono Dark.xml"}));
-        kinds->setCurrentIndex(2);
-        QCOMPARE(exporting->fileNames(), QStringList({"Chrono Light.json", "Chrono Dark.json"}));
-        exporting->folderField()->setText(m_files.path());
-        exporting->exportButton()->click();
-    });
-    m_window->actionFor(Command::Export)->trigger();
-    const QJsonObject light = QJsonDocument::fromJson(read(at("Chrono Light.json"))).object();
+    window()->setFileDialogs({[this](QWidget *, const QString &) { return ThemeExport(at("One.json"), ThemeExport::Kind::VsCode); }});
+    window()->exportButton()->click();
+    const QJsonObject light = QJsonDocument::fromJson(read(at("One.json"))).object();
     QCOMPARE(light.keys(), QStringList({"colors", "tokenColors", "type"}));
     QCOMPARE(light["type"].toString(), QString("light"));
-    QVERIFY(vsCodeThemeIn(at("Chrono Dark.json"))->isDark());
-    // In the Theme Editor too.
-    m_preferences->openThemeEditor();
-    window()->setFileDialogs({{}, [this](QWidget *, const QString &) { return ThemeExport(at("One.json"), ThemeExport::Kind::VsCode); }});
-    window()->exportButton()->click();
-    QVERIFY(vsCodeThemeIn(at("One.json")).has_value());
+    QVERIFY(vs_code_theme::in(at("One.json")).has_value());
 }
 
 QTEST_MAIN(TestVsCodeThemes)

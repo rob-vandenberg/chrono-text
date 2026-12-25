@@ -216,7 +216,7 @@ msgctxt "DesktopOpener|"
 msgid "No terminal was found on this computer."
 msgstr "このコンピューターにターミナルが見つかりません。"
 
-#: ../src/documents/document.cpp:215
+#: ../src/documents/document.cpp:216
 #, qt-format
 msgctxt "Documents|"
 msgid "new %1"
@@ -286,12 +286,6 @@ msgctxt "Import|"
 msgid "%1 is already used by %2"
 msgstr "%1 は既に %2 で使われています"
 
-#: ../src/import_export/merged_keys.cpp:174
-#, qt-format
-msgctxt "Import|"
-msgid "it has the key %1 already"
-msgstr "すでにキー %1 があります"
-
 #: ../src/import_export/imported_shortcuts.cpp:70
 #, qt-format
 msgctxt "Import|"
@@ -353,149 +347,22 @@ msgctxt "Import|"
 msgid "Also not taken over:"
 msgstr "ほかに取り込まなかったもの:"
 
-#: ../src/import_export/import_and_export.cpp:92
-msgctxt "Import|"
-msgid "All files (*)"
-msgstr "すべてのファイル (*)"
-
-#: ../src/import_export/import_and_export.cpp:92
-msgctxt "Import|"
-msgid "Files of Export (*.json *.jsonc *.xml)"
-msgstr "エクスポートのファイル (*.json *.jsonc *.xml)"
-
-#: ../src/import_export/import_and_export.cpp:93
-#: ../src/import_export/import_and_export.cpp:258
+#: ../src/import_export/chrono_text_parts.cpp:193
 msgctxt "Import|"
 msgid "Import"
 msgstr "インポート"
 
-#: ../src/import_export/import_and_export.cpp:105
-msgctxt "Import|"
-msgid "Export"
-msgstr "エクスポート"
-
-#: ../src/import_export/import_and_export.cpp:105
-msgctxt "Import|"
-msgid "Choose what you want to export."
-msgstr "エクスポートするものを選んでください。"
-
-#: ../src/import_export/import_and_export.cpp:110
-msgctxt "Import|"
-msgid "Export Before Deleting"
-msgstr "削除する前にエクスポート"
-
-#: ../src/import_export/import_and_export.cpp:111
-msgctxt "Import|"
-msgid "Choose what to keep in a file before all settings are deleted."
-msgstr "すべての設定を削除する前に、ファイルに残すものを選んでください。"
-
-#: ../src/import_export/import_and_export.cpp:155
-msgctxt "Import|"
-msgid "The themes for light mode, dark mode and high contrast"
-msgstr "ライトモード、ダークモード、ハイコントラストのテーマ"
-
-#: ../src/import_export/import_and_export.cpp:156
-msgctxt "Import|"
-msgid "The themes for light and dark mode"
-msgstr "ライトモードとダークモードのテーマ"
-
-#: ../src/import_export/import_and_export.cpp:158
-#: ../src/import_export/import_and_export.cpp:251
-msgctxt "Import|"
-msgid "Settings"
-msgstr "設定"
-
-#: ../src/import_export/import_and_export.cpp:158
-msgctxt "Import|"
-msgid "With your own keywords and extensions"
-msgstr "独自のキーワードと拡張子を含みます"
-
-#: ../src/import_export/import_and_export.cpp:159
-#: ../src/import_export/import_and_export.cpp:253
-msgctxt "Import|"
-msgid "Keyboard shortcuts"
-msgstr "キーボードショートカット"
-
-#: ../src/import_export/import_and_export.cpp:159
-msgctxt "Import|"
-msgid "With your custom texts and macros"
-msgstr "カスタムテキストとマクロを含みます"
-
-#: ../src/import_export/import_and_export.cpp:160
-msgctxt "Import|"
-msgid "Themes"
-msgstr "テーマ"
-
-#: ../src/import_export/import_and_export.cpp:167
+#: ../src/import_export/chrono_text_parts.cpp:113
 #, qt-format
 msgctxt "Import|"
 msgid "Not exported, because their theme files are damaged: %1."
 msgstr "テーマファイルが壊れているため、エクスポートされませんでした: %1。"
 
-#: ../src/import_export/import_and_export.cpp:245
+#: ../src/import_export/chrono_text_parts.cpp:254
 #, qt-format
 msgctxt "Import|"
 msgid "Theme \"%1\": the file %2 can't be written"
 msgstr "テーマ「%1」: ファイル %2 に書き込めません"
-
-#: ../src/import_export/import_and_export.cpp:256
-msgctxt "Import|"
-msgid "Not imported:"
-msgstr "インポートされなかったもの:"
-
-#: ../src/import_export/import_and_export.cpp:280
-#, qt-format
-msgctxt "Import|"
-msgid "%1: the file %2 can't be written"
-msgstr "%1: ファイル %2 に書き込めません"
-
-#: ../src/import_export/imported_file.cpp:163
-msgctxt "Import|"
-msgid "The file can't be read. Nothing was changed."
-msgstr "ファイルを読み取れません。何も変更されていません。"
-
-#: ../src/import_export/imported_file.cpp:165
-#, qt-format
-msgctxt "Import|"
-msgid ""
-"This file has the settings of %1, not those of Chrono Text. Nothing was "
-"changed."
-msgstr "このファイルは Chrono Text ではなく %1 の設定です。何も変更されていません。"
-
-#: ../src/import_export/imported_file.cpp:167
-msgctxt "Import|"
-msgid ""
-"This file has settings. Import it in Preferences, or with File › Import...."
-msgstr "このファイルは設定です。環境設定、または [ファイル] › [インポート...] でインポートしてください。"
-
-#: ../src/import_export/imported_file.cpp:169
-msgctxt "Import|"
-msgid ""
-"This file has keyboard shortcuts. Import it in Keyboard Shortcuts, or with "
-"File › Import...."
-msgstr ""
-"このファイルはキーボードショートカットです。「キーボードショートカット」、または [ファイル] › [インポート...] でインポートしてください。"
-
-#: ../src/import_export/imported_file.cpp:171
-msgctxt "Import|"
-msgid ""
-"This file has a theme. Import it in the Theme Editor, or with File › "
-"Import...."
-msgstr "このファイルはテーマです。テーマエディター、または [ファイル] › [インポート...] でインポートしてください。"
-
-#: ../src/import_export/imported_file.cpp:225
-msgctxt "Import|"
-msgid ""
-"This file has no settings of Chrono Text, or it is damaged. Nothing was "
-"changed."
-msgstr "このファイルには Chrono Text の設定がないか、ファイルが壊れています。何も変更されていません。"
-
-#: ../src/import_export/imported_file.cpp:269
-msgctxt "Import|"
-msgid ""
-"This file has no keyboard shortcuts of Chrono Text, or it is damaged. "
-"Nothing was changed."
-msgstr "このファイルには Chrono Text のキーボードショートカットがないか、ファイルが壊れています。何も変更されていません。"
 
 #: ../src/import_export/keybindings_file.cpp:130
 #, qt-format
@@ -527,42 +394,17 @@ msgctxt "Import|"
 msgid "Lines that aren't a shortcut: %1."
 msgstr "ショートカットではない行: %1。"
 
-#: ../src/import_export/keybindings_file.cpp:230
+#: ../src/import_export/keybindings_file.cpp:216
 msgctxt "Import|"
 msgid "Import Keyboard Shortcuts"
 msgstr "キーボードショートカットをインポート"
 
-#: ../src/import_export/keybindings_file.cpp:231
+#: ../src/import_export/keybindings_file.cpp:217
 msgctxt "Import|"
 msgid ""
 "This file holds only the shortcuts that were changed. Load the default "
 "shortcuts of that program first?"
 msgstr "このファイルには変更されたショートカットだけが含まれています。先にそのプログラムの既定のショートカットを読み込みますか?"
-
-#: ../src/import_export/import_choices.cpp:45
-msgctxt "Import|"
-msgid "Overwrite existing keys"
-msgstr "既存のキーを上書き"
-
-#: ../src/import_export/import_choices.cpp:46
-msgctxt "Import|"
-msgid ""
-"On: the file wins; another command that has the same key loses it. Off: your "
-"keys stay; a key from the file only comes in when it is free."
-msgstr ""
-"オン: ファイルが優先され、同じキーを持つほかのコマンドはキーを失います。オフ: 今のキーが残り、ファイルのキーは空いている場合にだけ追加されます。"
-
-#: ../src/import_export/import_choices.cpp:48
-msgctxt "Import|"
-msgid "Clear existing shortcuts before import"
-msgstr "インポートの前に既存のショートカットを消去"
-
-#: ../src/import_export/import_choices.cpp:49
-msgctxt "Import|"
-msgid ""
-"All shortcuts go back to how they were when Chrono Text was installed. Then "
-"the file is imported."
-msgstr "すべてのショートカットが Chrono Text のインストール時の状態に戻り、その後ファイルがインポートされます。"
 
 #: ../src/import_export/added_macros.cpp:95
 #, qt-format
@@ -606,18 +448,6 @@ msgstr "プロジェクトで置換"
 msgctxt "Import|"
 msgid "search command %1"
 msgstr "検索コマンド %1"
-
-#: ../src/import_export/color_choices.cpp:56
-#: ../src/import_export/color_choices.cpp:82
-msgctxt "Import|"
-msgid "Editor colors"
-msgstr "テキストの色"
-
-#: ../src/import_export/color_choices.cpp:57
-#: ../src/import_export/color_choices.cpp:83
-msgctxt "Import|"
-msgid "UI colors"
-msgstr "画面の色"
 
 #: ../src/settings_pages/indentation_page.cpp:73
 msgctxt "Indentation|"
@@ -3241,47 +3071,47 @@ msgctxt "Sessions|"
 msgid "Save Folder as Workspace too"
 msgstr "フォルダーワークスペースも保存"
 
-#: ../src/settings_pages/caret_page.cpp:40
+#: ../src/settings_pages/caret_page.cpp:41
 msgctxt "Settings|"
 msgid "Caret and lines"
 msgstr "カーソルと行"
 
-#: ../src/settings_pages/caret_page.cpp:46
+#: ../src/settings_pages/caret_page.cpp:47
 msgctxt "Settings|"
 msgid "Caret"
 msgstr "カーソル"
 
-#: ../src/settings_pages/caret_page.cpp:47
+#: ../src/settings_pages/caret_page.cpp:48
 msgctxt "Settings|"
 msgid "Width:"
 msgstr "幅:"
 
-#: ../src/settings_pages/caret_page.cpp:48
+#: ../src/settings_pages/caret_page.cpp:49
 msgctxt "Settings|"
 msgid "Block"
 msgstr "ブロック"
 
-#: ../src/settings_pages/caret_page.cpp:48
+#: ../src/settings_pages/caret_page.cpp:49
 msgctxt "Settings|"
 msgid "Block after"
 msgstr "ブロック (文字の後)"
 
-#: ../src/settings_pages/caret_page.cpp:49
+#: ../src/settings_pages/caret_page.cpp:50
 msgctxt "Settings|"
 msgid "Blink"
 msgstr "点滅"
 
-#: ../src/settings_pages/caret_page.cpp:50
+#: ../src/settings_pages/caret_page.cpp:51
 msgctxt "Settings|"
 msgid "Blink rate:"
 msgstr "点滅の間隔:"
 
-#: ../src/settings_pages/caret_page.cpp:50
+#: ../src/settings_pages/caret_page.cpp:51
 msgctxt "Settings|"
 msgid "ms"
 msgstr "ms"
 
-#: ../src/settings_pages/caret_page.cpp:53
+#: ../src/settings_pages/caret_page.cpp:54
 msgctxt "Settings|"
 msgid "Current line"
 msgstr "現在の行"
@@ -3293,44 +3123,44 @@ msgctxt "Settings|"
 msgid "None"
 msgstr "なし"
 
-#: ../src/settings_pages/caret_page.cpp:55
+#: ../src/settings_pages/caret_page.cpp:56
 msgctxt "Settings|"
 msgid "Width of the frame:"
 msgstr "枠の幅:"
 
-#: ../src/settings_pages/caret_page.cpp:55
+#: ../src/settings_pages/caret_page.cpp:56
 #: ../src/settings_pages/margins_page.cpp:75
 msgctxt "Settings|"
 msgid "px"
 msgstr "px"
 
-#: ../src/settings_pages/caret_page.cpp:57
+#: ../src/settings_pages/caret_page.cpp:58
 msgctxt "Settings|"
 msgid "Word wrap"
 msgstr "行の折り返し"
 
-#: ../src/settings_pages/caret_page.cpp:58
+#: ../src/settings_pages/caret_page.cpp:59
 msgctxt "Settings|"
 msgid "Wrap long lines in every new tab"
 msgstr "新しいタブでは常に長い行を折り返す"
 
-#: ../src/settings_pages/caret_page.cpp:59
+#: ../src/settings_pages/caret_page.cpp:60
 msgctxt "Settings|"
 msgid "Wrapped lines:"
 msgstr "折り返した行:"
 
-#: ../src/settings_pages/caret_page.cpp:60
+#: ../src/settings_pages/caret_page.cpp:61
 #: ../src/settings_pages/toolbar_and_menus_page.cpp:102
 msgctxt "Settings|"
 msgid "Default"
 msgstr "標準"
 
-#: ../src/settings_pages/caret_page.cpp:60
+#: ../src/settings_pages/caret_page.cpp:61
 msgctxt "Settings|"
 msgid "Aligned"
 msgstr "揃える"
 
-#: ../src/settings_pages/caret_page.cpp:60
+#: ../src/settings_pages/caret_page.cpp:61
 msgctxt "Settings|"
 msgid "Indented"
 msgstr "インデントする"
@@ -3514,7 +3344,7 @@ msgctxt "Settings|"
 msgid "The same word elsewhere"
 msgstr "同じ単語のほかの箇所"
 
-#: ../src/settings_pages/caret_page.cpp:54
+#: ../src/settings_pages/caret_page.cpp:55
 #: ../src/settings_pages/highlighting_page.cpp:44
 msgctxt "Settings|"
 msgid "Highlight it"
@@ -11342,6 +11172,7 @@ msgctxt "chrono_text::EncodingCommands|"
 msgid "Cannot open file \"%1\"."
 msgstr "ファイル「%1」を開けません。"
 
+#: ../src/import_export/chrono_text_parts.cpp:193
 #: ../src/theme_editor/existing_theme_dialog.cpp:62
 msgctxt "chrono_text::ExistingThemeDialog|"
 msgid "Import Theme"
@@ -11364,71 +11195,6 @@ msgstr "上書き"
 msgctxt "chrono_text::ExistingThemeDialog|"
 msgid "Rename"
 msgstr "名前の変更"
-
-#: ../src/import_export/export_window.cpp:74
-msgctxt "chrono_text::ExportWindow|"
-msgid "Folder"
-msgstr "フォルダー"
-
-#: ../src/import_export/export_window.cpp:82
-msgctxt "chrono_text::ExportWindow|"
-msgid "Browse..."
-msgstr "参照..."
-
-#: ../src/import_export/export_window.cpp:116
-msgctxt "chrono_text::ExportWindow|"
-msgid "Folder:"
-msgstr "フォルダー:"
-
-#: ../src/import_export/export_window.cpp:124
-msgctxt "chrono_text::ExportWindow|"
-msgid "These files will be written:"
-msgstr "次のファイルに書き込みます:"
-
-#: ../src/import_export/export_window.cpp:134
-msgctxt "chrono_text::ExportWindow|"
-msgid "Export"
-msgstr "エクスポート"
-
-#: ../src/import_export/export_window.cpp:134
-msgctxt "chrono_text::ExportWindow|"
-msgid "Cancel"
-msgstr "キャンセル"
-
-#: ../src/import_export/export_window.cpp:193
-#, qt-format
-msgctxt "chrono_text::ExportWindow|"
-msgid "and %1 more"
-msgstr "ほか %1 件"
-
-#: ../src/import_export/export_window.cpp:195
-#, qt-format
-msgctxt "chrono_text::ExportWindow|"
-msgid ""
-"These files are there already. Replace them?\n"
-"\n"
-"%1"
-msgstr ""
-"次のファイルはすでに存在します。置き換えますか?\n"
-"\n"
-"%1"
-
-#: ../src/import_export/export_window.cpp:194
-msgctxt "chrono_text::ExportWindow|"
-msgid "Replace"
-msgstr "置換"
-
-#: ../src/import_export/export_window.cpp:216
-#, qt-format
-msgctxt "chrono_text::ExportWindow|"
-msgid ""
-"These files can't be written.\n"
-"\n"
-"%1"
-msgstr ""
-"次のファイルに書き込めません。\n"
-"\n"
-"%1"
 
 #: ../src/documents/file_commands.cpp:313
 msgctxt "chrono_text::FileCommands|"
@@ -12543,70 +12309,6 @@ msgctxt "chrono_text::GoToWindow|"
 msgid "Cancel"
 msgstr "キャンセル"
 
-#: ../src/import_export/import_window.cpp:64
-msgctxt "chrono_text::ImportWindow|"
-msgid "Settings"
-msgstr "設定"
-
-#: ../src/import_export/import_window.cpp:66
-msgctxt "chrono_text::ImportWindow|"
-msgid "Keyboard shortcuts"
-msgstr "キーボードショートカット"
-
-#: ../src/import_export/import_window.cpp:70
-#, qt-format
-msgctxt "chrono_text::ImportWindow|"
-msgid "Theme \"%1\""
-msgstr "テーマ「%1」"
-
-#: ../src/import_export/import_window.cpp:79
-msgctxt "chrono_text::ImportWindow|"
-msgid "can't be read"
-msgstr "読み取れません"
-
-#: ../src/import_export/import_window.cpp:81
-msgctxt "chrono_text::ImportWindow|"
-msgid "has nothing that Chrono Text can import, or is damaged"
-msgstr "Chrono Text でインポートできるものがないか、壊れています"
-
-#: ../src/import_export/import_window.cpp:83
-#, qt-format
-msgctxt "chrono_text::ImportWindow|"
-msgid "has the settings of %1"
-msgstr "%1 の設定です"
-
-#: ../src/import_export/import_window.cpp:85
-msgctxt "chrono_text::ImportWindow|"
-msgid "is a theme, but its name can't be the name of a theme"
-msgstr "テーマですが、その名前はテーマの名前に使えません"
-
-#: ../src/import_export/import_window.cpp:101
-#: ../src/import_export/import_window.cpp:140
-msgctxt "chrono_text::ImportWindow|"
-msgid "Import"
-msgstr "インポート"
-
-#: ../src/import_export/import_window.cpp:112
-msgctxt "chrono_text::ImportWindow|"
-msgid "Choose what you want to import."
-msgstr "インポートするものを選んでください。"
-
-#: ../src/import_export/import_window.cpp:131
-#, qt-format
-msgctxt "chrono_text::ImportWindow|"
-msgid "and %1 more"
-msgstr "ほか %1 件"
-
-#: ../src/import_export/import_window.cpp:132
-msgctxt "chrono_text::ImportWindow|"
-msgid "Can't be imported:"
-msgstr "インポートできないもの:"
-
-#: ../src/import_export/import_window.cpp:140
-msgctxt "chrono_text::ImportWindow|"
-msgid "Cancel"
-msgstr "キャンセル"
-
 #: ../src/search/incremental_bar.cpp:83
 msgctxt "chrono_text::IncrementalBar|"
 msgid "Close"
@@ -12865,53 +12567,24 @@ msgctxt "chrono_text::ParameterBox|"
 msgid "%1 of %2"
 msgstr "%1 / %2"
 
-#: ../src/preferences.cpp:250
+#: ../src/preferences.cpp:216
 msgctxt "chrono_text::Preferences|"
 msgid "Imported settings"
 msgstr "インポートした設定"
 
-#: ../src/preferences.cpp:211
+#: ../src/preferences.cpp:216
 msgctxt "chrono_text::Preferences|"
 msgid ""
 "You imported settings that are not saved yet. Save them before the Theme "
 "Editor opens?"
 msgstr "インポートした設定がまだ保存されていません。テーマエディターを開く前に保存しますか?"
 
-#: ../src/preferences.cpp:249
+#: ../src/preferences.cpp:215
 msgctxt "chrono_text::Preferences|"
 msgid "Save"
 msgstr "保存"
 
-#: ../src/preferences.cpp:167 ../src/preferences.cpp:265
-#: ../src/preferences.cpp:351
-msgctxt "chrono_text::Preferences|"
-msgid "Import Settings"
-msgstr "設定のインポート"
-
-#: ../src/preferences.cpp:168
-#, qt-format
-msgctxt "chrono_text::Preferences|"
-msgid ""
-"The imported UI colors can't be written. They are still shown, but not "
-"saved.\n"
-"\n"
-"%1"
-msgstr "インポートした画面の色を書き込めません。色は表示されたままですが、保存されていません。\n\n%1"
-
-#: ../src/preferences.cpp:266
-#, qt-format
-msgctxt "chrono_text::Preferences|"
-msgid ""
-"These theme files can't be written. The themes are still shown, but not "
-"saved.\n"
-"\n"
-"%1"
-msgstr ""
-"次のテーマファイルに書き込めません。テーマは表示されたままですが、保存されていません。\n"
-"\n"
-"%1"
-
-#: ../src/preferences.cpp:650
+#: ../src/preferences.cpp:515
 msgctxt "chrono_text::Preferences|"
 msgid ""
 "Every setting will be deleted, your keyboard shortcuts, custom texts, "
@@ -13484,54 +13157,34 @@ msgctxt "chrono_text::ThemeChoicePage|"
 msgid "Theme in high-contrast dark"
 msgstr "ハイコントラスト (ダーク) のテーマ"
 
-#: ../src/theme_editor/theme_editor_window.cpp:101
-msgctxt "chrono_text::ThemeEditorWindow|"
-msgid "All files (*)"
-msgstr "すべてのファイル (*)"
-
-#: ../src/theme_editor/theme_editor_window.cpp:101
-msgctxt "chrono_text::ThemeEditorWindow|"
-msgid "Themes (*.json *.jsonc *.xml)"
-msgstr "テーマ (*.json *.jsonc *.xml)"
-
-#: ../src/theme_editor/theme_editor_window.cpp:108
-#: ../src/theme_editor/theme_editor_window.cpp:406
-#: ../src/theme_editor/theme_editor_window.cpp:462
-msgctxt "chrono_text::ThemeEditorWindow|"
-msgid "Import Themes"
-msgstr "テーマをインポート"
-
-#: ../src/import_export/import_and_export.cpp:126
-#: ../src/theme_editor/theme_editor_window.cpp:116
+#: ../src/theme_editor/theme_editor_window.cpp:100
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "Chrono Text theme (*.json)"
 msgstr "Chrono Text のテーマ (*.json)"
 
-#: ../src/import_export/import_and_export.cpp:127
-#: ../src/theme_editor/theme_editor_window.cpp:117
+#: ../src/theme_editor/theme_editor_window.cpp:101
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "Theme for other programs (*.xml)"
 msgstr "ほかのプログラム用のテーマ (*.xml)"
 
-#: ../src/import_export/import_and_export.cpp:128
-#: ../src/theme_editor/theme_editor_window.cpp:119
+#: ../src/theme_editor/theme_editor_window.cpp:103
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "VS Code theme (*.json)"
 msgstr "VS Code のテーマ (*.json)"
 
-#: ../src/theme_editor/theme_editor_window.cpp:118
-#: ../src/theme_editor/theme_editor_window.cpp:486
+#: ../src/theme_editor/theme_editor_window.cpp:102
+#: ../src/theme_editor/theme_editor_window.cpp:410
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "Export Theme"
 msgstr "テーマをエクスポート"
 
-#: ../src/theme_editor/theme_editor_window.cpp:315
+#: ../src/theme_editor/theme_editor_window.cpp:298
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "Theme Editor"
 msgstr "テーマエディター"
 
-#: ../src/theme_editor/theme_editor_window.cpp:315
-#: ../src/theme_editor/theme_editor_window.cpp:365
+#: ../src/theme_editor/theme_editor_window.cpp:298
+#: ../src/theme_editor/theme_editor_window.cpp:351
 #, qt-format
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid ""
@@ -13543,18 +13196,18 @@ msgstr ""
 "\n"
 "%1"
 
-#: ../src/theme_editor/theme_editor_window.cpp:337
-#: ../src/theme_editor/theme_editor_window.cpp:346
+#: ../src/theme_editor/theme_editor_window.cpp:320
+#: ../src/theme_editor/theme_editor_window.cpp:329
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "Rename Theme"
 msgstr "テーマの名前を変更"
 
-#: ../src/theme_editor/theme_editor_window.cpp:337
+#: ../src/theme_editor/theme_editor_window.cpp:320
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "Rename"
 msgstr "名前の変更"
 
-#: ../src/theme_editor/theme_editor_window.cpp:346
+#: ../src/theme_editor/theme_editor_window.cpp:329
 #, qt-format
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid ""
@@ -13566,20 +13219,20 @@ msgstr ""
 "\n"
 "%1"
 
-#: ../src/theme_editor/theme_editor_window.cpp:352
-#: ../src/theme_editor/theme_editor_window.cpp:363
-#: ../src/theme_editor/theme_editor_window.cpp:365
+#: ../src/theme_editor/theme_editor_window.cpp:338
+#: ../src/theme_editor/theme_editor_window.cpp:349
+#: ../src/theme_editor/theme_editor_window.cpp:351
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "New Theme"
 msgstr "新しいテーマ"
 
-#: ../src/theme_editor/theme_editor_window.cpp:352
+#: ../src/theme_editor/theme_editor_window.cpp:338
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "Create"
 msgstr "作成"
 
-#: ../src/theme_editor/theme_editor_window.cpp:363
-#: ../src/theme_editor/theme_editor_window.cpp:486
+#: ../src/theme_editor/theme_editor_window.cpp:349
+#: ../src/theme_editor/theme_editor_window.cpp:410
 #, qt-format
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid ""
@@ -13591,36 +13244,36 @@ msgstr ""
 "\n"
 "%1"
 
-#: ../src/theme_editor/theme_editor_window.cpp:378
+#: ../src/theme_editor/theme_editor_window.cpp:368
 #, qt-format
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "Delete the theme \"%1\"? This can't be undone."
 msgstr "テーマ「%1」を削除しますか? これは元に戻せません。"
 
-#: ../src/theme_editor/theme_editor_window.cpp:380
+#: ../src/theme_editor/theme_editor_window.cpp:370
 #, qt-format
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "It is the theme in light mode. That becomes \"%1\" again."
 msgstr "これはライトモードのテーマです。ライトモードは「%1」に戻ります。"
 
-#: ../src/theme_editor/theme_editor_window.cpp:382
+#: ../src/theme_editor/theme_editor_window.cpp:372
 #, qt-format
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "It is the theme in dark mode. That becomes \"%1\" again."
 msgstr "これはダークモードのテーマです。ダークモードは「%1」に戻ります。"
 
-#: ../src/theme_editor/theme_editor_window.cpp:387
+#: ../src/theme_editor/theme_editor_window.cpp:377
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "Delete Theme"
 msgstr "テーマを削除"
 
-#: ../src/theme_editor/theme_editor_window.cpp:388
-#: ../src/theme_editor/theme_editor_window.cpp:392
+#: ../src/theme_editor/theme_editor_window.cpp:378
+#: ../src/theme_editor/theme_editor_window.cpp:382
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "Delete theme"
 msgstr "テーマを削除"
 
-#: ../src/theme_editor/theme_editor_window.cpp:392
+#: ../src/theme_editor/theme_editor_window.cpp:382
 #, qt-format
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid ""
@@ -13632,93 +13285,51 @@ msgstr ""
 "\n"
 "%1"
 
-#: ../src/theme_editor/theme_editor_window.cpp:384
+#: ../src/theme_editor/theme_editor_window.cpp:374
 #, qt-format
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "It is the theme in high-contrast light. That becomes \"%1\" again."
 msgstr "これはハイコントラスト (ライト) のテーマです。そのテーマは「%1」に戻ります。"
 
-#: ../src/theme_editor/theme_editor_window.cpp:386
+#: ../src/theme_editor/theme_editor_window.cpp:376
 #, qt-format
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "It is the theme in high-contrast dark. That becomes \"%1\" again."
 msgstr "これはハイコントラスト (ダーク) のテーマです。そのテーマは「%1」に戻ります。"
 
-#: ../src/theme_editor/theme_editor_window.cpp:406
-msgctxt "chrono_text::ThemeEditorWindow|"
-msgid "Import"
-msgstr "インポート"
-
-#: ../src/theme_editor/theme_editor_window.cpp:435
-msgctxt "chrono_text::ThemeEditorWindow|"
-msgid "can't be read"
-msgstr "読み取れません"
-
-#: ../src/theme_editor/theme_editor_window.cpp:436
-msgctxt "chrono_text::ThemeEditorWindow|"
-msgid "is too large for a theme"
-msgstr "テーマとしては大きすぎます"
-
-#: ../src/theme_editor/theme_editor_window.cpp:437
-msgctxt "chrono_text::ThemeEditorWindow|"
-msgid "is no theme"
-msgstr "テーマではありません"
-
-#: ../src/theme_editor/theme_editor_window.cpp:447
-msgctxt "chrono_text::ThemeEditorWindow|"
-msgid "can't be written"
-msgstr "書き込めません"
-
-#: ../src/theme_editor/theme_editor_window.cpp:462
-#, qt-format
-msgctxt "chrono_text::ThemeEditorWindow|"
-msgid ""
-"Not imported:\n"
-"\n"
-"%1"
-msgstr ""
-"インポートされなかったもの:\n"
-"\n"
-"%1"
-
-#: ../src/theme_editor/theme_editor_window.cpp:493
+#: ../src/theme_editor/theme_editor_window.cpp:417
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "Discard"
 msgstr "変更を破棄"
 
-#: ../src/theme_editor/theme_editor_window.cpp:494
+#: ../src/theme_editor/theme_editor_window.cpp:418
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "Save"
 msgstr "保存"
 
-#: ../src/theme_editor/theme_editor_window.cpp:496
+#: ../src/theme_editor/theme_editor_window.cpp:420
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "Unsaved changes"
 msgstr "保存されていない変更"
 
-#: ../src/theme_editor/theme_editor_window.cpp:496
+#: ../src/theme_editor/theme_editor_window.cpp:420
 #, qt-format
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "Save the changes you made to the theme \"%1\"?"
 msgstr "テーマ「%1」に加えた変更を保存しますか?"
 
-#: ../src/theme_editor/theme_editor_window.cpp:496
-msgctxt "chrono_text::ThemeEditorWindow|"
-msgid "Save the UI colors you imported?"
-msgstr "インポートした画面の色を保存しますか?"
-
-#: ../src/theme_editor/theme_editor_window.cpp:516
-#: ../src/theme_editor/theme_editor_window.cpp:568
+#: ../src/theme_editor/theme_editor_window.cpp:432
+#: ../src/theme_editor/theme_editor_window.cpp:484
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "Restore Defaults"
 msgstr "既定値に戻す"
 
-#: ../src/theme_editor/theme_editor_window.cpp:517
+#: ../src/theme_editor/theme_editor_window.cpp:433
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "Restore defaults"
 msgstr "既定値に戻す"
 
-#: ../src/theme_editor/theme_editor_window.cpp:518
+#: ../src/theme_editor/theme_editor_window.cpp:434
 #, qt-format
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid ""
@@ -13726,136 +13337,136 @@ msgid ""
 "keywords and extensions."
 msgstr "テーマ「%1」を元に戻しますか? 色、フォント、独自のキーワードと拡張子など、加えた変更はすべて消えます。"
 
-#: ../src/theme_editor/theme_editor_window.cpp:566
+#: ../src/theme_editor/theme_editor_window.cpp:482
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "Chrono Text - Theme Editor"
 msgstr "Chrono Text - テーマエディター"
 
-#: ../src/theme_editor/theme_editor_window.cpp:567
+#: ../src/theme_editor/theme_editor_window.cpp:483
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "Theme:"
 msgstr "テーマ:"
 
-#: ../src/theme_editor/theme_editor_window.cpp:569
+#: ../src/theme_editor/theme_editor_window.cpp:485
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "Import..."
 msgstr "インポート..."
 
-#: ../src/theme_editor/theme_editor_window.cpp:570
+#: ../src/theme_editor/theme_editor_window.cpp:486
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "Export..."
 msgstr "エクスポート..."
 
-#: ../src/theme_editor/theme_editor_window.cpp:571
+#: ../src/theme_editor/theme_editor_window.cpp:487
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "To use this theme, choose it in Preferences > Text area > Theme."
 msgstr "このテーマを使うには、[環境設定] > [テキスト領域] > [テーマ] で選んでください。"
 
-#: ../src/theme_editor/theme_editor_window.cpp:572
+#: ../src/theme_editor/theme_editor_window.cpp:488
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "All languages"
 msgstr "すべての言語"
 
-#: ../src/theme_editor/theme_editor_window.cpp:585
+#: ../src/theme_editor/theme_editor_window.cpp:501
 #, qt-format
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "%1 (in use now)"
 msgstr "%1 (使用中)"
 
-#: ../src/theme_editor/theme_editor_window.cpp:607
+#: ../src/theme_editor/theme_editor_window.cpp:523
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "New theme"
 msgstr "新しいテーマ"
 
-#: ../src/theme_editor/theme_editor_window.cpp:607
+#: ../src/theme_editor/theme_editor_window.cpp:523
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "A damaged theme can't be copied"
 msgstr "壊れたテーマはコピーできません"
 
-#: ../src/theme_editor/theme_editor_window.cpp:608
+#: ../src/theme_editor/theme_editor_window.cpp:524
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "Rename the theme"
 msgstr "テーマの名前を変更"
 
-#: ../src/theme_editor/theme_editor_window.cpp:608
+#: ../src/theme_editor/theme_editor_window.cpp:524
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "This theme came with Chrono Text and can't be renamed"
 msgstr "このテーマは Chrono Text に付属のもので、名前を変更できません"
 
-#: ../src/theme_editor/theme_editor_window.cpp:609
+#: ../src/theme_editor/theme_editor_window.cpp:525
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "Delete the theme"
 msgstr "テーマを削除"
 
-#: ../src/theme_editor/theme_editor_window.cpp:609
+#: ../src/theme_editor/theme_editor_window.cpp:525
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "This theme came with Chrono Text and can't be deleted"
 msgstr "このテーマは Chrono Text に付属のもので、削除できません"
 
-#: ../src/theme_editor/theme_name_dialog.cpp:61
+#: ../src/theme_editor/theme_name_dialog.cpp:62
 msgctxt "chrono_text::ThemeNameDialog|"
 msgid "Name of the theme:"
 msgstr "テーマの名前:"
 
 #: ../src/theme_editor/existing_theme_dialog.cpp:74
-#: ../src/theme_editor/theme_name_dialog.cpp:73
+#: ../src/theme_editor/theme_name_dialog.cpp:74
 msgctxt "chrono_text::ThemeNameDialog|"
 msgid "Cancel"
 msgstr "キャンセル"
 
 #: ../src/theme_editor/existing_theme_dialog.cpp:66
-#: ../src/theme_editor/theme_name_dialog.cpp:85
+#: ../src/theme_editor/theme_name_dialog.cpp:86
 msgctxt "chrono_text::ThemeNameDialog|"
 msgid "Name:"
 msgstr "名前:"
 
-#: ../src/theme_editor/theme_name_dialog.cpp:94
+#: ../src/theme_editor/theme_name_dialog.cpp:95
 msgctxt "chrono_text::ThemeNameDialog|"
 msgid "New theme"
 msgstr "新しいテーマ"
 
-#: ../src/theme_editor/theme_name_dialog.cpp:95
+#: ../src/theme_editor/theme_name_dialog.cpp:96
 #, qt-format
 msgctxt "chrono_text::ThemeNameDialog|"
 msgid "A copy of %1"
 msgstr "%1 のコピー"
 
-#: ../src/theme_editor/theme_name_dialog.cpp:96
+#: ../src/theme_editor/theme_name_dialog.cpp:97
 msgctxt "chrono_text::ThemeNameDialog|"
 msgid "For:"
 msgstr "対象:"
 
-#: ../src/theme_editor/theme_name_dialog.cpp:100
+#: ../src/theme_editor/theme_name_dialog.cpp:101
 msgctxt "chrono_text::ThemeNameDialog|"
 msgid "Dark mode"
 msgstr "ダークモード"
 
-#: ../src/theme_editor/theme_name_dialog.cpp:101
+#: ../src/theme_editor/theme_name_dialog.cpp:102
 msgctxt "chrono_text::ThemeNameDialog|"
 msgid "Light mode"
 msgstr "ライトモード"
 
-#: ../src/theme_editor/theme_name_dialog.cpp:160
+#: ../src/theme_editor/theme_name_dialog.cpp:161
 msgctxt "chrono_text::ThemeNameDialog|"
 msgid "Type a name."
 msgstr "名前を入力してください。"
 
-#: ../src/theme_editor/theme_name_dialog.cpp:162
+#: ../src/theme_editor/theme_name_dialog.cpp:163
 msgctxt "chrono_text::ThemeNameDialog|"
 msgid "A name can't start with a dot or have a / in it."
 msgstr "名前をピリオドで始めたり、/ を使ったりすることはできません。"
 
-#: ../src/theme_editor/theme_name_dialog.cpp:162
+#: ../src/theme_editor/theme_name_dialog.cpp:163
 msgctxt "chrono_text::ThemeNameDialog|"
 msgid "A file can't have this name."
 msgstr "この名前はファイルに使えません。"
 
-#: ../src/theme_editor/theme_name_dialog.cpp:164
+#: ../src/theme_editor/theme_name_dialog.cpp:165
 msgctxt "chrono_text::ThemeNameDialog|"
 msgid "This name is too long."
 msgstr "この名前は長すぎます。"
 
-#: ../src/theme_editor/theme_name_dialog.cpp:166
+#: ../src/theme_editor/theme_name_dialog.cpp:167
 msgctxt "chrono_text::ThemeNameDialog|"
 msgid "There is already a theme with this name."
 msgstr "この名前のテーマはすでにあります。"

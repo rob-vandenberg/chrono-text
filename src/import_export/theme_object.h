@@ -17,40 +17,30 @@
 
 #pragma once
 
-#include "editor_themes/vs_code_theme.h"
+#include "editor_themes/layered_theme.h"
 
-#include <QJsonValue>
+#include <QJsonObject>
+#include <QString>
 
-#include <utility>
+#include <optional>
 
 // --- Version ------------------------------------------------------------
-// vs_code_colors.h 1.3.186
+// theme_object.h 2.0.187
 
 // --- Version history ----------------------------------------------------
-// v1.3.186: Initial release
+// v2.0.187: New: one import and one export for every Chrono program
 
 namespace chrono_text {
 
-// The colors that VS Code shows with a theme: those of its file, and for each one that it lacks VS Code's own default for that kind of theme, which
-// can follow another color as it is in this theme.
-class VsCodeColors
-{
-public:
-    explicit VsCodeColors(VsCodeTheme theme)
-        : m_theme(std::move(theme))
-    {
-    }
+// An editor theme as a file of Export has it: what stands under "editor-theme" in a theme file.
+namespace theme_object {
 
-    // Nothing where VS Code shows nothing. It can have an opacity.
-    std::optional<QColor> color(const QString &name) const;
-    // The first of these that gives a color. "=35% NAME": with that part of its opacity, for what VS Code draws as a frame and this program as a
-    // background.
-    std::optional<QColor> first(const QStringList &names) const;
+QJsonObject from(const LayeredTheme &theme);
+// The text of a theme file that is no JSON. What becomes of it depends on the theme whose name it gets.
+QJsonObject ofOlder(const QByteArray &text);
+// As it is in the theme file with this name; nothing when it is damaged.
+std::optional<LayeredTheme> read(const QJsonObject &theme, const QString &file);
 
-private:
-    std::optional<QColor> valueOf(const QJsonValue &rule) const;
-
-    VsCodeTheme m_theme;
-};
+} // namespace theme_object
 
 } // namespace chrono_text
