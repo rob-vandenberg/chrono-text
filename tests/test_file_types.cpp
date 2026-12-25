@@ -36,6 +36,7 @@
 #include <QFileInfo>
 #include <QLabel>
 #include <QLineEdit>
+#include <QMimeDatabase>
 #include <QPushButton>
 #include <QSettings>
 #include <QStandardPaths>
@@ -47,9 +48,10 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// test_file_types.cpp 1.2.156
+// test_file_types.cpp 1.3.183
 
 // --- Version history ----------------------------------------------------
+// v1.3.183: The kinds of file of our own package
 // v1.2.156: Our own modal in place of Qt's
 // v1.0.133: Uses the Chrono C++ library
 // v0.2.93: Initial release
@@ -61,6 +63,7 @@ class TestFileTypes : public QObject
     Q_OBJECT
 
 private slots:
+    void initTestCase();
     void init();
     void cleanup();
 
@@ -68,7 +71,11 @@ private slots:
     void withAndWithoutATick();
     void whoHadNoneBefore();
     void cancelChangesNothing();
-    void whatIsNotPossible();
+    void everyLanguageHasATickBox();
+    void installingChangesNothing();
+    void typeScriptAndVideos_data();
+    void typeScriptAndVideos();
+    void withoutOurKinds();
     void whenItCannotBeWritten();
     void aListForOneDesktop();
     void notInstalled();
@@ -85,6 +92,7 @@ private:
     Answer m_answer = Answer::Cancel;
 
     std::unique_ptr<QTemporaryDir> m_folder;
+    QTemporaryDir m_kinds;  // the kinds of file as our package adds them
     std::unique_ptr<QSettings> m_settings;
     std::unique_ptr<Appearance> m_appearance;
     std::unique_ptr<MainWindow> m_window;
@@ -95,6 +103,12 @@ private:
     void tick(const QString &language, Qt::CheckState state) const;
 };
 
+void TestFileTypes::initTestCase()
+{
+    QVERIFY(QDir(m_kinds.path()).mkpath("mime/packages"));
+    QVERIFY(QFile::copy(OUR_KINDS, m_kinds.filePath("mime/packages/chrono-text.xml")));
+}
+
 // The whole home folder is made up: the real settings and file types are never read or written.
 void TestFileTypes::init()
 {
@@ -103,7 +117,7 @@ void TestFileTypes::init()
     qputenv("XDG_CONFIG_HOME", at("home/.config").toLocal8Bit());
     qputenv("XDG_DATA_HOME", at("home/.local/share").toLocal8Bit());
     qputenv("XDG_CONFIG_DIRS", at("system/config").toLocal8Bit());
-    qputenv("XDG_DATA_DIRS", (at("system/share") + ":/usr/share").toLocal8Bit());
+    qputenv("XDG_DATA_DIRS", (at("system/share") + ":" + m_kinds.path() + ":/usr/share").toLocal8Bit());
     qputenv("XDG_CURRENT_DESKTOP", "");
     QVERIFY(QStandardPaths::writableLocation(QStandardPaths::GenericConfigLocation).startsWith(m_folder->path()));
     QVERIFY(QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation).startsWith(m_folder->path()));
@@ -240,19 +254,95 @@ void TestFileTypes::cancelChangesNothing()
     QVERIFY(!QFileInfo::exists(list()));
 }
 
-void TestFileTypes::whatIsNotPossible()
+void TestFileTypes::everyLanguageHasATickBox()
 {
     install();
     start();
     FileTypesPage *page = this->page<FileTypesPage>();
-    // In the desktop .ts is a video and a kind of text: only the text opens here.
-    QVERIFY(!file_associations::kindsOf("ts", false).contains("video/mp2t"));
+    for (int row = 0; row < page->list()->count(); ++row) {
+        QVERIFY2(!page->list()->item(row)->isHidden(), qPrintable(page->list()->item(row)->text()));
+        QVERIFY(!LanguageList::isGray(page->list()->item(row)));
+    }
     page->list()->setCurrentItem(page->rowOf("cpp"));
-    if (file_associations::kindsOf("ino", false).isEmpty())
-        QVERIFY(page->details()->text().section("Not possible: ", 1).contains(".ino"));
-    page->list()->setCurrentItem(page->rowOf("zig"));
-    if (file_associations::kindsOf("zig", false).isEmpty())
-        QVERIFY(!page->rowOf("zig")->data(Qt::CheckStateRole).isValid());
+    QVERIFY(page->details()->text().contains(".ino"));
+    page->list()->setCurrentItem(page->rowOf("actionscript"));
+    QVERIFY(page->details()->text().startsWith("Files: .mx\n"));  // .as is a spreadsheet on the desktop
+    // A picture isn't opened by ticking XML.
+    page->list()->setCurrentItem(page->rowOf("xml"));
+    QVERIFY(!page->details()->text().contains(".svg"));
+
+    tick("swift", Qt::Checked);
+    m_preferences->window()->apply();
+    QCOMPARE(file_associations::programFor("text/x-swift"), QString("chrono-text.desktop"));
+    QCOMPARE(page->rowOf("swift")->checkState(), Qt::Checked);
+}
+
+void TestFileTypes::installingChangesNothing()
+{
+    // What the desktop recognizes by its contents stays what it was.
+    const auto kindOf = [this](const QString &name, const QByteArray &bytes) {
+        write(name, bytes);
+        return QMimeDatabase().mimeTypeForFile(at(name));
+    };
+    QCOMPARE(kindOf("run.bash", "#!/bin/bash\necho\n").name(), QString("application/x-shellscript"));
+    QCOMPARE(kindOf("page.shtml", "<!DOCTYPE html>\n<html></html>\n").name(), QString("text/html"));
+    QVERIFY(kindOf("page.jsp", "<%@ page language=\"java\" %>\n<html></html>\n").inherits("text/html"));
+    QCOMPARE(kindOf("app.vcxproj", "<?xml version=\"1.0\"?>\n<Project/>\n").name(), QString("application/xml"));
+    QCOMPARE(kindOf("a.out", QByteArray("\x7f") + "ELF\2\1\1" + QByteArray(9, 0) + QByteArray("\2\0\x3e\0", 4) + QByteArray(60, 0)).name(), QString("application/x-executable"));
+    QCOMPARE(kindOf("photo.png.copy", "\x89PNG\r\n\x1a\n").name(), QString("image/png"));
+    // Text is in, whatever its language.
+    QCOMPARE(kindOf("part.inc", "<?php\necho 1;\n").name(), QString("text/x-include-file"));
+    QCOMPARE(kindOf("unit.inc", "const a = 1;\n").name(), QString("text/x-include-file"));
+    // In common use for something else than our language: a name that fits all.
+    QCOMPARE(QMimeDatabase().mimeTypeForFile("main.s", QMimeDatabase::MatchExtension).comment(), QString("Source code"));
+    QCOMPARE(QMimeDatabase().mimeTypeForFile("app.pro", QMimeDatabase::MatchExtension).comment(), QString("Source code"));
+    // A file whose whole name is an extension.
+    QCOMPARE(kindOf(".bashrc", "alias a=b\n").name(), QString("text/x-shell-source"));
+}
+
+void TestFileTypes::typeScriptAndVideos_data()
+{
+    QTest::addColumn<bool>("hasRuleForVideos");
+    QTest::newRow("an ordinary desktop") << false;
+    QTest::newRow("a rule of the computer's own: .ts is a video") << true;
+}
+
+void TestFileTypes::typeScriptAndVideos()
+{
+    QFETCH(bool, hasRuleForVideos);
+    if (hasRuleForVideos) {
+        write("rule/mime/packages/videos.xml", "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<mime-info xmlns=\"http://www.freedesktop.org/standards/shared-mime-info\">"
+                                               "<mime-type type=\"video/mp2t\"><glob pattern=\"*.ts\" weight=\"80\"/></mime-type></mime-info>\n");
+        qputenv("XDG_DATA_DIRS", (at("rule") + ":" + m_kinds.path() + ":/usr/share").toLocal8Bit());
+        // Qt looks again after some seconds
+        QTRY_VERIFY_WITH_TIMEOUT(QMimeDatabase().mimeTypeForName("video/mp2t").globPatterns().count("*.ts") > 1, 8000);
+    }
+    QCOMPARE(file_associations::kindsOf("ts", false), QStringList("text/x-typescript"));
+    const auto kindOf = [this](const QByteArray &bytes) {
+        write("file.ts", bytes);
+        return QMimeDatabase().mimeTypeForFile(at("file.ts")).name();
+    };
+    for (const char *code : {"// a comment\nimport a;\n", "/* a comment */\n", "import a from 'b';\n", "class A {}\n", "function a() {}\n", "'use strict';\n", "x = 1;\n"})
+        QCOMPARE(kindOf(code), QString("text/x-typescript"));
+    QCOMPARE(kindOf(QByteArray("G" + QByteArray(187, 'a')).repeated(8)), QString("video/mp2t"));
+    QCOMPARE(kindOf(QByteArray("abcdG" + QByteArray(187, 'a')).repeated(8)), QString("video/mp2t"));  // with a time code before each packet
+    QCOMPARE(kindOf("<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<!DOCTYPE TS>\n<TS version=\"2.1\" language=\"nl\">\n</TS>\n"), QString("text/vnd.trolltech.linguist"));
+}
+
+void TestFileTypes::withoutOurKinds()
+{
+    // As on a desktop that has none of them: a kind of that language is missing altogether.
+    qputenv("XDG_DATA_DIRS", (at("system/share") + ":/usr/share").toLocal8Bit());
+    if (QFileInfo::exists("/usr/share/mime/packages/chrono-text.xml"))
+        QSKIP("Chrono Text's own package is installed here");
+    // Qt looks again after some seconds
+    QTRY_VERIFY_WITH_TIMEOUT(!QMimeDatabase().mimeTypeForName("text/x-zig").isValid(), 8000);
+    install();
+    start();
+    FileTypesPage *page = this->page<FileTypesPage>();
+    QVERIFY(page->rowOf("zig")->isHidden());
+    QVERIFY(!page->rowOf("cpp")->isHidden());
+    QVERIFY(!page->rowOf("normal")->isHidden());
 }
 
 void TestFileTypes::whenItCannotBeWritten()
@@ -288,7 +378,20 @@ void TestFileTypes::notInstalled()
     start();
     FileTypesPage *page = this->page<FileTypesPage>();
     QVERIFY(page->details()->text().contains("isn't installed"));
-    QVERIFY(!page->rowOf("cpp")->data(Qt::CheckStateRole).isValid());
+    for (int row = 0; row < page->list()->count(); ++row) {
+        QListWidgetItem *item = page->list()->item(row);
+        QVERIFY(!item->isHidden());
+        QVERIFY(LanguageList::isGray(item));
+        QCOMPARE(item->checkState(), Qt::Unchecked);
+    }
+    // A click on the gray tick box, or the space bar, changes nothing; the row can be chosen.
+    QListWidgetItem *cpp = page->rowOf("cpp");
+    page->list()->scrollToItem(cpp);
+    QTest::mouseClick(page->list()->viewport(), Qt::LeftButton, {}, static_cast<LanguageList *>(page->list())->tickBox(cpp).center());
+    QTest::keyClick(page->list(), Qt::Key_Space);
+    QCOMPARE(page->list()->currentItem(), cpp);
+    QCOMPARE(cpp->checkState(), Qt::Unchecked);
+    QVERIFY(!page->hasChanges());
 }
 
 int main(int argc, char *argv[])

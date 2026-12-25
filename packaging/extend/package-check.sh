@@ -6,9 +6,10 @@
 # Copyright (C) 2026 Rob Vandenberg
 #
 # --- Version ------------------------------------------------------------
-# package-check.sh 1.3.178
+# package-check.sh 1.3.183
 #
 # --- Version history ----------------------------------------------------
+# v1.3.183: The kinds of file that desktops don't know
 # v1.3.178: The desktop entry has its comment in every language
 # v1.3.177: The desktop entry says "Text Editor" in every language
 # v1.3.176: The Japanese font and its licence
@@ -32,6 +33,17 @@ set -u
 [ -s /usr/share/applications/chrono-text.desktop ] || { echo "THE DESKTOP ENTRY IS MISSING"; exit 1; }
 grep -qx "Exec=chrono-text %F" /usr/share/applications/chrono-text.desktop || { echo "THE DESKTOP ENTRY DOES NOT TAKE FILES"; exit 1; }
 grep -q "^MimeType=.*text/plain;" /usr/share/applications/chrono-text.desktop || { echo "THE DESKTOP ENTRY NAMES NO FILE TYPES"; exit 1; }
+# A kind that only one program names opens with that one on many desktops, without a choice of the user.
+grep -Eq "^MimeType=(.*;)?(text/x-swift|text/x-typescript|image/svg\+xml);" /usr/share/applications/chrono-text.desktop && { echo "THE DESKTOP ENTRY TAKES FILE TYPES THAT THE USER DID NOT CHOOSE"; exit 1; }
+KINDS=/usr/share/mime/packages/chrono-text.xml
+[ -s "$KINDS" ] || { echo "THE KINDS OF FILE ARE MISSING"; exit 1; }
+grep -q '<mime-type type="text/x-swift">' "$KINDS" || { echo "THE KINDS OF FILE HAVE NO SWIFT"; exit 1; }
+# Where the system keeps a database of them, it took them in at the install.
+if [ -s /usr/share/mime/globs2 ]; then
+    for each in "text/x-swift:*.swift" "text/x-typescript:*.ts" "text/x-ini:*.ini" "application/xml:*.csproj"; do
+        grep -qF ":$each" /usr/share/mime/globs2 || { echo "THE SYSTEM DOES NOT KNOW THE KIND $each"; exit 1; }
+    done
+fi
 for language in da de en_GB es fr it nl nb pt_PT fi sv ja; do
     grep -q "^GenericName\[$language\]=." /usr/share/applications/chrono-text.desktop || { echo "THE DESKTOP ENTRY HAS NO GENERIC NAME IN $language"; exit 1; }
     grep -q "^Comment\[$language\]=." /usr/share/applications/chrono-text.desktop || { echo "THE DESKTOP ENTRY HAS NO COMMENT IN $language"; exit 1; }

@@ -30,15 +30,17 @@
 #include <QSignalBlocker>
 #include <QStyle>
 #include <QStyleOptionViewItem>
+#include <QStyledItemDelegate>
 #include <QtMath>
 
 #include <algorithm>
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// language_list.cpp 1.3.176
+// language_list.cpp 1.3.183
 
 // --- Version history ----------------------------------------------------
+// v1.3.183: A row can be gray
 // v1.3.176: A list as wide as the names of the languages
 // v0.1.63: A click on a tick box can leave the chosen language as it is; Normal Text has no tick box
 // v0.1.57: Initial release
@@ -48,8 +50,29 @@ namespace chrono_text {
 using chrono::scaledSize;
 using chrono::whenScaled;
 
+namespace {
+
+constexpr int grayRole = Qt::UserRole + 1;
+
+class RowDrawer : public QStyledItemDelegate
+{
+public:
+    using QStyledItemDelegate::QStyledItemDelegate;
+
+protected:
+    void initStyleOption(QStyleOptionViewItem *option, const QModelIndex &index) const override
+    {
+        QStyledItemDelegate::initStyleOption(option, index);
+        if (index.data(grayRole).toBool())
+            option->state &= ~QStyle::State_Enabled;
+    }
+};
+
+} // namespace
+
 LanguageList::LanguageList(bool hasNormalText, Qt::CheckState state)
 {
+    setItemDelegate(new RowDrawer(this));
     for (const LanguageInfo &language : languages::all()) {
         if (language.name == languages::normal && !hasNormalText)
             continue;
@@ -68,6 +91,17 @@ void LanguageList::changeEvent(QEvent *event)
         nameLanguages();
 }
 
+void LanguageList::setGray(QListWidgetItem *item, bool isGray)
+{
+    item->setData(grayRole, isGray);
+    item->setFlags(item->flags().setFlag(Qt::ItemIsUserCheckable, !isGray));
+}
+
+bool LanguageList::isGray(const QListWidgetItem *item)
+{
+    return item->data(grayRole).toBool();
+}
+
 QRect LanguageList::tickBox(const QListWidgetItem *item) const
 {
     QStyleOptionViewItem option;
@@ -81,7 +115,7 @@ QRect LanguageList::tickBox(const QListWidgetItem *item) const
 QListWidgetItem *LanguageList::itemWithTickBoxAt(const QPoint &place) const
 {
     QListWidgetItem *item = m_areTicksApart ? itemAt(place) : nullptr;
-    return item != nullptr && item->data(Qt::CheckStateRole).isValid() && tickBox(item).contains(place) ? item : nullptr;
+    return item != nullptr && item->data(Qt::CheckStateRole).isValid() && item->flags().testFlag(Qt::ItemIsUserCheckable) && tickBox(item).contains(place) ? item : nullptr;
 }
 
 void LanguageList::mousePressEvent(QMouseEvent *event)

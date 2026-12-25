@@ -873,3 +873,10 @@ a tick couldn't be removed. Asked about an extension, `AssocQueryString` can mak
 answers of Windows for all 256 extensions the 249 with a name are the same, and the other 7 have no name in Windows and get that of their file.
 A newer Windows 11 keeps the choice of the user under `UserChoiceLatest` and lets the old `UserChoice` stand, out of date, so the new one is read first. That comes from what others wrote about it; there was no such computer to try it on.
 `test_settings_keys` crashed: since the twelve languages, Page Down in the list of languages there chose Danish for all tests after it. Every test puts English back now.
+
+## 1.3.183 (25 December 2026)
+
+File types for every language. Linux: the packages bring the kinds of file that desktops don't know, so each of the 98 languages has a
+tick box that works; .ts belongs to TypeScript while videos stay videos; no more messages about what isn't possible.
+Windows: every language keeps its tick box, gray when all its extensions are, and an explanation says why extensions are
+gray and how to choose Chrono Text in Windows.

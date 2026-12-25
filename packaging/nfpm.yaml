@@ -4,9 +4,10 @@
 # Copyright (C) 2026 Rob Vandenberg
 #
 # --- Version ------------------------------------------------------------
-# nfpm.yaml 1.0.137
+# nfpm.yaml 1.3.183
 #
 # --- Version history ----------------------------------------------------
+# v1.3.183: The kinds of file that desktops don't know
 # v1.0.137: ca-certificates and OpenSSL, for the update
 # v0.2.91: The print system, for the list of printers
 # v0.0.14: uchardet, from each system
@@ -39,6 +40,8 @@ contents:
     type: symlink
   - src: packaging/chrono-text.desktop
     dst: /usr/share/applications/chrono-text.desktop
+  - src: packaging/chrono-text-file-types.xml
+    dst: /usr/share/mime/packages/chrono-text.xml
   - src: packaging/io.github.rob_vandenberg.chrono_text.metainfo.xml
     dst: /usr/share/metainfo/io.github.rob_vandenberg.chrono_text.metainfo.xml
   - src: art/chrono-text.svg

@@ -28,9 +28,10 @@
 #include <array>
 
 // --- Version ------------------------------------------------------------
-// test_desktop_file_types.cpp 1.1.152
+// test_desktop_file_types.cpp 1.3.183
 
 // --- Version history ----------------------------------------------------
+// v1.3.183: The launcher leaves out the kinds that only we name
 // v1.1.152: Initial release: the launcher names the text type of every language's extensions, and no other kind (decision 273)
 
 class TestDesktopFileTypes : public QObject
@@ -39,6 +40,7 @@ class TestDesktopFileTypes : public QObject
 
 private slots:
     void theLauncherNamesEveryLanguagesFileType();
+    void theLauncherLeavesOutWhatOnlyWeName();
 };
 
 namespace {
@@ -69,18 +71,44 @@ QStringList extensions()
     return found;
 }
 
-} // namespace
-
-void TestDesktopFileTypes::theLauncherNamesEveryLanguagesFileType()
+QSet<QString> namedByTheLauncher()
 {
-    if (!QFile::exists(QStringLiteral("/usr/share/mime/globs2")))
-        QSKIP("This machine has no file type database");
     QSet<QString> named;
     for (const QString &line : lines(QStringLiteral(LAUNCHER_PATH))) {
         if (line.startsWith(QLatin1String("MimeType=")))
             for (const QString &kind : line.mid(9).split(QLatin1Char(';'), Qt::SkipEmptyParts))
                 named << kind;
     }
+    return named;
+}
+
+// The kinds that our package brings, written out whole.
+QSet<QString> ownKinds()
+{
+    QSet<QString> kinds;
+    QFile file(QStringLiteral(OUR_KINDS));
+    if (!file.open(QIODevice::ReadOnly))
+        return kinds;
+    QXmlStreamReader xml(&file);
+    QString kind;
+    while (!xml.atEnd()) {
+        xml.readNext();
+        if (xml.isStartElement() && xml.name() == QLatin1String("mime-type"))
+            kind = xml.attributes().value(QLatin1String("type")).toString();
+        else if (xml.isStartElement() && xml.name() == QLatin1String("comment"))
+            kinds << kind;
+    }
+    return kinds;
+}
+
+} // namespace
+
+void TestDesktopFileTypes::theLauncherNamesEveryLanguagesFileType()
+{
+    if (!QFile::exists(QStringLiteral("/usr/share/mime/globs2")))
+        QSKIP("This machine has no file type database");
+    const QSet<QString> named = namedByTheLauncher();
+    const QSet<QString> own = ownKinds();
     const QStringList all = extensions();
     QVERIFY(all.size() > 100);
 
@@ -88,7 +116,7 @@ void TestDesktopFileTypes::theLauncherNamesEveryLanguagesFileType()
     QStringList missing;
     for (const QString &extension : all) {
         for (const QString &kind : chrono_text::file_associations::kindsOf(extension, true))
-            if (!named.contains(kind))
+            if (!named.contains(kind) && !own.contains(kind))
                 missing << kind + QStringLiteral(" (.") + extension + QLatin1Char(')');
     }
     for (const QString &kind : {QStringLiteral("text/plain"), QStringLiteral("application/xml"), QStringLiteral("application/json"), QStringLiteral("application/yaml")})
@@ -107,6 +135,22 @@ void TestDesktopFileTypes::theLauncherNamesEveryLanguagesFileType()
             foreign << kind;
     }
     QVERIFY2(foreign.isEmpty(), qPrintable(QStringLiteral("The launcher names kinds that aren't text: ") + foreign.join(QStringLiteral(", "))));
+}
+
+void TestDesktopFileTypes::theLauncherLeavesOutWhatOnlyWeName()
+{
+    // Many desktops open a kind with the only program that names it, without a choice of the user.
+    const QSet<QString> named = namedByTheLauncher();
+    const QSet<QString> own = ownKinds();
+    QVERIFY(own.contains(QStringLiteral("text/x-swift")) && own.contains(QStringLiteral("text/x-typescript")));
+    QVERIFY(!named.contains(QStringLiteral("image/svg+xml")));
+    for (const QString &kind : own)
+        QVERIFY2(!named.contains(kind), qPrintable(kind));
+    // One below another kind opens with the program of that one: only pages for the browser have such a parent.
+    QFile file(QStringLiteral(OUR_KINDS));
+    QVERIFY(file.open(QIODevice::ReadOnly));
+    const QString text = QString::fromUtf8(file.readAll());
+    QCOMPARE(text.count(QLatin1String("<sub-class-of ")), text.count(QLatin1String("<sub-class-of type=\"text/plain\"/>")) + text.count(QLatin1String("<sub-class-of type=\"text/html\"/>")));
 }
 
 QTEST_GUILESS_MAIN(TestDesktopFileTypes)

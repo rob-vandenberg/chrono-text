@@ -11692,7 +11692,7 @@ msgstr ""
 "Filen \"%1\" finns inte längre.\n"
 "Behålla den i redigeraren?"
 
-#: ../src/settings_pages/file_types_page.cpp:164
+#: ../src/settings_pages/file_types_page.cpp:166
 msgctxt "chrono_text::FileTypesPage|"
 msgid ""
 "The desktop doesn't know Chrono Text, because it isn't installed on this "
@@ -11701,35 +11701,24 @@ msgstr ""
 "Skrivbordet känner inte till Chrono Text, eftersom det inte är installerat "
 "på den här datorn."
 
-#: ../src/settings_pages/file_types_page.cpp:178
+#: ../src/settings_pages/file_types_page.cpp:181
 #, qt-format
 msgctxt "chrono_text::FileTypesPage|"
 msgid "Files: %1"
 msgstr "Filer: %1"
 
-#: ../src/settings_pages/file_types_page.cpp:182
+#: ../src/settings_pages/file_types_page.cpp:178
 msgctxt "chrono_text::FileTypesPage|"
 msgid "what the desktop chooses"
 msgstr "det som skrivbordet väljer"
 
-#: ../src/settings_pages/file_types_page.cpp:185
+#: ../src/settings_pages/file_types_page.cpp:181
 #, qt-format
 msgctxt "chrono_text::FileTypesPage|"
 msgid "They open with: %1"
 msgstr "De öppnas med: %1"
 
-#: ../src/settings_pages/file_types_page.cpp:188
-#, qt-format
-msgctxt "chrono_text::FileTypesPage|"
-msgid "Not possible: %1. Your desktop has no kind of file for these."
-msgstr "Inte möjligt: %1. Ditt skrivbord har ingen filtyp för dessa."
-
-#: ../src/settings_pages/file_types_page.cpp:190
-msgctxt "chrono_text::FileTypesPage|"
-msgid "This language has no extensions."
-msgstr "Det här språket har inga filtillägg."
-
-#: ../src/settings_pages/file_types_page.cpp:204
+#: ../src/settings_pages/file_types_page.cpp:194
 msgctxt "chrono_text::FileTypesPage|"
 msgid ""
 "The file types can't be changed: the file mimeapps.list in your settings "
@@ -13943,62 +13932,73 @@ msgctxt "chrono_text::WindowModes|"
 msgid "Back to the window (Esc)"
 msgstr "Tillbaka till fönstret (Esc)"
 
-#: ../src/settings_pages/file_types_page_windows.cpp:256
-#: ../src/settings_pages/file_types_page_windows.cpp:287
+#: ../src/settings_pages/file_types_page_windows.cpp:276
+#: ../src/settings_pages/file_types_page_windows.cpp:323
 msgctxt "chrono_text::WindowsFileTypesPage|"
 msgid "no program chosen yet"
 msgstr "inget program valt än"
 
-#: ../src/settings_pages/file_types_page_windows.cpp:258
-#: ../src/settings_pages/file_types_page_windows.cpp:288
+#: ../src/settings_pages/file_types_page_windows.cpp:292
 #, qt-format
 msgctxt "chrono_text::WindowsFileTypesPage|"
-msgid "%1 (chosen in Windows)"
-msgstr "%1 (valt i Windows)"
+msgid ""
+"Grayed out extensions can't be changed here, because you already chose a "
+"program for them in Windows. To open them with Chrono Text, right-click a %1 "
+"file in File Explorer and choose \"Open with\" > \"Choose another app\". "
+"Select Chrono Text, then tick \"Always use this app to open %1 files\" and "
+"click OK (Windows 10), or click \"Always\" (Windows 11)."
+msgstr "Gråtonade filtillägg kan inte ändras här, eftersom du redan har valt ett program för dem i Windows. Om du vill öppna dem med Chrono Text högerklickar du på en %1-fil i Utforskaren och väljer \"Öppna med\" > \"Välj en annan app\". Välj Chrono Text, markera sedan \"Använd alltid den här appen för att öppna %1-filer\" och klicka på OK (Windows 10), eller klicka på \"Alltid\" (Windows 11)."
 
-#: ../src/settings_pages/file_types_page_windows.cpp:272
+#: ../src/settings_pages/file_types_page_windows.cpp:297
+msgctxt "chrono_text::WindowsFileTypesPage|"
+msgid ""
+"Grayed out extensions can't be changed here, because you already chose a "
+"program for them in Windows."
+msgstr "Gråtonade filtillägg kan inte ändras här, eftersom du redan har valt ett program för dem i Windows."
+
+#: ../src/settings_pages/file_types_page_windows.cpp:307
 msgctxt "chrono_text::WindowsFileTypesPage|"
 msgid ""
 "Windows doesn't know Chrono Text, because it isn't installed on this "
 "computer."
 msgstr "Windows känner inte till Chrono Text, eftersom det inte är installerat på den här datorn."
 
-#: ../src/settings_pages/file_types_page_windows.cpp:294
+#: ../src/settings_pages/file_types_page_windows.cpp:329
 msgctxt "chrono_text::WindowsFileTypesPage|"
 msgid "Extension"
 msgstr "Filtillägg"
 
-#: ../src/settings_pages/file_types_page_windows.cpp:294
+#: ../src/settings_pages/file_types_page_windows.cpp:329
 msgctxt "chrono_text::WindowsFileTypesPage|"
 msgid "Now opens with"
 msgstr "Öppnas nu med"
 
-#: ../src/settings_pages/file_types_page_windows.cpp:295
+#: ../src/settings_pages/file_types_page_windows.cpp:330
 msgctxt "chrono_text::WindowsFileTypesPage|"
 msgid "Select all"
 msgstr "Markera allt"
 
-#: ../src/settings_pages/file_types_page_windows.cpp:296
+#: ../src/settings_pages/file_types_page_windows.cpp:331
 msgctxt "chrono_text::WindowsFileTypesPage|"
 msgid "Select none"
 msgstr "Markera inget"
 
-#: ../src/settings_pages/file_types_page_windows.cpp:297
+#: ../src/settings_pages/file_types_page_windows.cpp:332
 msgctxt "chrono_text::WindowsFileTypesPage|"
 msgid "Select unused"
 msgstr "Markera oanvända"
 
-#: ../src/settings_pages/file_types_page_windows.cpp:298
+#: ../src/settings_pages/file_types_page_windows.cpp:333
 msgctxt "chrono_text::WindowsFileTypesPage|"
 msgid "Default apps in Windows..."
 msgstr "Standardappar i Windows..."
 
-#: ../src/settings_pages/file_types_page_windows.cpp:318
+#: ../src/settings_pages/file_types_page_windows.cpp:353
 msgctxt "chrono_text::WindowsFileTypesPage|"
 msgid "Not every file type could be changed: Windows doesn't allow it."
 msgstr "Alla filtyper kunde inte ändras: Windows tillåter det inte."
 
-#: ../src/settings_pages/file_types_page_windows.cpp:274
+#: ../src/settings_pages/file_types_page_windows.cpp:309
 msgctxt "chrono_text::WindowsFileTypesPage|"
 msgid "This language has no extensions."
 msgstr "Det här språket har inga filtillägg."

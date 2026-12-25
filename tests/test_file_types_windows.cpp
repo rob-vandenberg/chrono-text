@@ -37,9 +37,10 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// test_file_types_windows.cpp 1.3.182
+// test_file_types_windows.cpp 1.3.183
 
 // --- Version history ----------------------------------------------------
+// v1.3.183: Gray languages and the explanation
 // v1.3.182: Initial release
 
 using namespace chrono_text;
@@ -133,7 +134,9 @@ private slots:
     void selectNone();
     void selectUnused();
     void onlyApplyChangesWindows();
-    void aChoiceInWindowsIsGrey();
+    void aChoiceInWindowsIsGray();
+    void aLanguageWithOnlyGrayExtensions();
+    void theExplanation();
     void backFromWindows();
     void whenItCannotBeWritten();
     void notInstalled();
@@ -394,7 +397,7 @@ void TestFileTypesWindows::selectNone()
     m_page->selectAll()->click();
     m_page->selectNone()->click();
     for (int row = 0; row < m_page->list()->count(); ++row)
-        QVERIFY(m_page->list()->item(row)->checkState() == Qt::Unchecked);
+        QCOMPARE(m_page->list()->item(row)->checkState(), m_page->list()->item(row) == m_page->rowOf("normal") ? Qt::Checked : Qt::Unchecked);
     QCOMPARE(show("cpp", "hpp")->checkState(0), Qt::Unchecked);
     m_page->save();
     QVERIFY(!m_states.at("hpp").isOurs);
@@ -433,17 +436,74 @@ void TestFileTypesWindows::onlyApplyChangesWindows()
     QVERIFY(m_questions.empty());
 }
 
-void TestFileTypesWindows::aChoiceInWindowsIsGrey()
+void TestFileTypesWindows::aChoiceInWindowsIsGray()
 {
     open();
     QTreeWidgetItem *other = show("cpp", "cpp");
     QVERIFY(other->isDisabled());
     QCOMPARE(other->checkState(0), Qt::Unchecked);
-    QCOMPARE(other->text(1), QString("Other (chosen in Windows)"));
+    QCOMPARE(other->text(1), QString("Other"));
     QTreeWidgetItem *own = show("normal", "txt");
     QVERIFY(own->isDisabled());
     QCOMPARE(own->checkState(0), Qt::Checked);
-    QCOMPARE(own->text(1), QString("Chrono Text (chosen in Windows)"));
+    QCOMPARE(own->text(1), QString("Chrono Text"));
+}
+
+void TestFileTypesWindows::aLanguageWithOnlyGrayExtensions()
+{
+    for (const QString &extension : languages::extensionsOf("yaml"))
+        m_states[extension] = {true, true, "Chrono Text"};
+    for (const QString &extension : languages::extensionsOf("rust"))
+        m_states[extension] = {false, true, "Other"};
+    open();
+    const auto isGray = [this](const QString &language) { return LanguageList::isGray(m_page->rowOf(language)); };
+    QVERIFY(isGray("yaml"));
+    QCOMPARE(stateOf("yaml"), Qt::Checked);
+    QVERIFY(isGray("rust"));
+    QCOMPARE(stateOf("rust"), Qt::Unchecked);
+    QVERIFY(!isGray("cpp"));  // some of them
+    // Nothing changes a gray one, but it can be chosen.
+    auto *list = static_cast<LanguageList *>(m_page->list());
+    list->scrollToItem(m_page->rowOf("rust"));
+    QTest::mouseClick(list->viewport(), Qt::LeftButton, {}, list->tickBox(m_page->rowOf("rust")).center());
+    QCOMPARE(list->currentItem(), m_page->rowOf("rust"));
+    QTest::keyClick(list, Qt::Key_Space);
+    QCOMPARE(stateOf("rust"), Qt::Unchecked);
+    QVERIFY(!m_page->hasChanges());
+    // One of the others becomes Chrono Text's in Windows, one not: off.
+    m_states[languages::extensionsOf("yaml").constFirst()] = {false, true, "Other"};
+    QEvent back(QEvent::WindowActivate);
+    QCoreApplication::sendEvent(m_page.get(), &back);
+    QVERIFY(isGray("yaml"));
+    QCOMPARE(stateOf("yaml"), Qt::Unchecked);
+}
+
+void TestFileTypesWindows::theExplanation()
+{
+    const QStringList extensions = languages::extensionsOf("cpp");
+    const QString first = extensions.at(0).toLower();
+    const QString second = extensions.at(1).toLower();
+    const QString sentence = "Grayed out extensions can't be changed here, because you already chose a program for them in Windows.";
+    for (auto &[extension, state] : m_states)
+        state.isChosen = false;
+    // Gray, and one of them opens with another program: how to change it, for the first of those.
+    m_states[first] = {true, true, "Chrono Text"};
+    m_states[second] = {false, true, "Other"};
+    open();
+    show("cpp", second);
+    QVERIFY(m_page->explanation()->isVisible());
+    QVERIFY(m_page->explanation()->text().startsWith(sentence + " To open them"));
+    QVERIFY(m_page->explanation()->text().contains("right-click a ." + second + " file"));
+    QVERIFY(m_page->explanation()->text().contains("open ." + second + " files"));
+    // Chosen in Windows as the text says, and back: only why it is gray.
+    m_states[second] = {true, true, "Chrono Text"};
+    QEvent back(QEvent::WindowActivate);
+    QCoreApplication::sendEvent(m_page.get(), &back);
+    QVERIFY(m_page->explanation()->isVisible());
+    QCOMPARE(m_page->explanation()->text(), sentence);
+    // Nothing gray.
+    show("python", "py");
+    QVERIFY(!m_page->explanation()->isVisible());
 }
 
 void TestFileTypesWindows::backFromWindows()
@@ -483,8 +543,10 @@ void TestFileTypesWindows::notInstalled()
     open();
     QVERIFY(m_page->note()->isVisible());
     QVERIFY(m_page->note()->text().contains("isn't installed"));
-    QVERIFY(!m_page->rowOf("cpp")->data(Qt::CheckStateRole).isValid());
+    for (int row = 0; row < m_page->list()->count(); ++row)
+        QVERIFY(LanguageList::isGray(m_page->list()->item(row)));
     QVERIFY(show("cpp", "h")->isDisabled());
+    QVERIFY(!m_page->explanation()->isVisible());  // the sentence says why
     QVERIFY(!m_page->selectAll()->isEnabled());
 }
 

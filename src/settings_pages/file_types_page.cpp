@@ -32,9 +32,10 @@
 #include <algorithm>
 
 // --- Version ------------------------------------------------------------
-// file_types_page.cpp 1.0.133
+// file_types_page.cpp 1.3.183
 
 // --- Version history ----------------------------------------------------
+// v1.3.183: Only the languages and extensions that work here; gray where the program isn't installed
 // v1.0.133: Uses the Chrono C++ library
 // v0.2.93: The settings work
 // v0.1.57: Initial release
@@ -77,7 +78,6 @@ FileTypesPage::FileTypesPage(FileCommands &files, std::function<void()> tellDesk
     row->addWidget(m_details, 1);
     types->addLayout(row, 1);
     letGroupGrow(0);
-    readLanguages();
     readDesktop();
     m_list->setCurrentRow(0);
     connect(m_list, &QListWidget::itemChanged, this, [this](const QListWidgetItem *item) {
@@ -99,15 +99,14 @@ QListWidgetItem *FileTypesPage::rowOf(const QString &language) const
 
 void FileTypesPage::readLanguages()
 {
+    m_languages.clear();
     for (int row = 0; row < m_list->count(); ++row) {
         const QString language = m_list->item(row)->data(Qt::UserRole).toString();
         Kinds &found = m_languages[language];
-        found.extensions = languages::extensionsOf(language);
-        found.extensions.removeDuplicates();
-        for (const QString &extension : found.extensions) {
+        for (const QString &extension : languages::extensionsOf(language)) {
             const QStringList kinds = file_associations::kindsOf(extension, language == languages::normal);
-            if (kinds.isEmpty())
-                found.impossible << extension;
+            if (!kinds.isEmpty())
+                found.extensions << extension;
             found.kinds += kinds;
         }
         found.kinds.removeDuplicates();
@@ -116,6 +115,8 @@ void FileTypesPage::readLanguages()
 
 void FileTypesPage::readDesktop()
 {
+    // The kinds too: they come and go with the program and with others.
+    readLanguages();
     m_isInstalled = file_associations::isInstalled(ourselves);
     m_saved.clear();
     for (const auto &[language, each] : m_languages) {
@@ -135,17 +136,18 @@ void FileTypesPage::showTicks()
         QListWidgetItem *item = m_list->item(row);
         const QStringList &kinds = m_languages.at(item->data(Qt::UserRole).toString()).kinds;
         const auto chosen = std::count_if(kinds.begin(), kinds.end(), [this](const QString &kind) { return m_wanted.contains(kind); });
-        if (kinds.isEmpty() || !m_isInstalled)
-            item->setData(Qt::CheckStateRole, QVariant());  // no tick box: it isn't possible
-        else
-            item->setCheckState(chosen == 0 ? Qt::Unchecked : chosen == kinds.size() ? Qt::Checked : Qt::PartiallyChecked);
+        item->setHidden(m_isInstalled && kinds.isEmpty());
+        m_list->setGray(item, !m_isInstalled);
+        item->setCheckState(chosen == 0 ? Qt::Unchecked : chosen == kinds.size() ? Qt::Checked : Qt::PartiallyChecked);
     }
+    if (m_list->currentItem() != nullptr && m_list->currentItem()->isHidden())
+        m_list->setCurrentRow(0);  // None has plain text on every desktop
     m_isShowing = false;
 }
 
 void FileTypesPage::take(const QListWidgetItem *item)
 {
-    if (!item->data(Qt::CheckStateRole).isValid())
+    if (LanguageList::isGray(item))
         return;
     for (const QString &kind : m_languages.at(item->data(Qt::UserRole).toString()).kinds) {
         if (item->checkState() == Qt::Checked)
@@ -170,25 +172,13 @@ void FileTypesPage::showDetails()
         return;
     }
     const Kinds &found = m_languages.at(item->data(Qt::UserRole).toString());
-    QStringList parts;
-    QStringList possible = found.extensions;
-    for (const QString &each : found.impossible)
-        possible.removeAll(each);
-    if (!possible.isEmpty()) {
-        parts << tr("Files: %1").arg(withDots(possible));
-        QStringList programs;
-        for (const QString &kind : found.kinds) {
-            const QString program = file_associations::programFor(kind);
-            programs << (program.isEmpty() ? tr("what the desktop chooses") : file_associations::nameOf(program));
-        }
-        programs.removeDuplicates();
-        parts << tr("They open with: %1").arg(programs.join(QStringLiteral(", ")));
+    QStringList programs;
+    for (const QString &kind : found.kinds) {
+        const QString program = file_associations::programFor(kind);
+        programs << (program.isEmpty() ? tr("what the desktop chooses") : file_associations::nameOf(program));
     }
-    if (!found.impossible.isEmpty())
-        parts << tr("Not possible: %1. Your desktop has no kind of file for these.").arg(withDots(found.impossible));
-    if (found.extensions.isEmpty())
-        parts << tr("This language has no extensions.");
-    m_details->setText(parts.join(QStringLiteral("\n\n")));
+    programs.removeDuplicates();
+    m_details->setText(tr("Files: %1").arg(withDots(found.extensions)) + QStringLiteral("\n\n") + tr("They open with: %1").arg(programs.join(QStringLiteral(", "))));
 }
 
 void FileTypesPage::save()

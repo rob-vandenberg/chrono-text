@@ -37,14 +37,16 @@
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// file_types_page_windows.cpp 1.3.182
+// file_types_page_windows.cpp 1.3.183
 
 // --- Version history ----------------------------------------------------
+// v1.3.183: Every language has a tick box; an explanation about gray extensions
 // v1.3.182: Tick boxes for the languages and their extensions, and three buttons for all at once
 // v1.2.174: Initial release: Windows
 
 namespace chrono_text {
 
+using chrono::scaledSize;
 using chrono::whenScaled;
 
 namespace {
@@ -67,6 +69,7 @@ WindowsFileTypesPage::WindowsFileTypesPage(FileCommands &files, std::unique_ptr<
     , m_list(new LanguageList(true, Qt::Unchecked))
     , m_extensions(new QTreeWidget)
     , m_note(new QLabel)
+    , m_explanation(new QLabel)
     , m_all(new QPushButton)
     , m_none(new QPushButton)
     , m_unused(new QPushButton)
@@ -90,8 +93,15 @@ WindowsFileTypesPage::WindowsFileTypesPage(FileCommands &files, std::unique_ptr<
     m_extensions->header()->setSectionResizeMode(QHeaderView::ResizeToContents);
     m_extensions->header()->setStretchLastSection(true);
     m_extensions->installEventFilter(this);
+    m_extensions->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Ignored);  // it gets the height that the explanation leaves
     lists->addWidget(m_list);
-    lists->addWidget(m_extensions, 1);
+    m_explanation->setWordWrap(true);
+    m_explanation->setTextFormat(Qt::PlainText);
+    auto *right = new QVBoxLayout;
+    right->setSpacing(space);
+    right->addWidget(m_extensions, 1);
+    right->addWidget(m_explanation);
+    lists->addLayout(right, 1);
     group->addLayout(lists, 1);
     m_note->setWordWrap(true);
     m_note->setTextFormat(Qt::PlainText);
@@ -110,7 +120,7 @@ WindowsFileTypesPage::WindowsFileTypesPage(FileCommands &files, std::unique_ptr<
         showNote();
     });
     connect(m_list, &QListWidget::itemChanged, this, [this](const QListWidgetItem *item) {
-        if (m_isShowing || !item->data(Qt::CheckStateRole).isValid())
+        if (m_isShowing || LanguageList::isGray(item))
             return;
         const bool isTicked = item->checkState() == Qt::Checked;
         for (const QString &extension : m_languages[item->data(Qt::UserRole).toString()])
@@ -183,6 +193,12 @@ void WindowsFileTypesPage::forgetWhatIsDone()
     });
 }
 
+// Not what the user chose in Windows itself: only Windows can change that.
+bool WindowsFileTypesPage::canChange(const QString &extension) const
+{
+    return m_isInstalled && !m_states.at(extension).isChosen;
+}
+
 bool WindowsFileTypesPage::isWanted(const QString &extension) const
 {
     const auto change = m_changes.find(extension);
@@ -217,19 +233,23 @@ void WindowsFileTypesPage::showTicks()
     m_isShowing = true;
     for (int row = 0; row < m_list->count(); ++row) {
         QListWidgetItem *item = m_list->item(row);
+        const QStringList &extensions = m_languages[item->data(Qt::UserRole).toString()];
         // Those that only Windows can change don't count: with them, a click would never fill or empty the tick box.
         int possible = 0;
         int wanted = 0;
-        for (const QString &extension : m_languages[item->data(Qt::UserRole).toString()]) {
-            if (m_isInstalled && !m_states.at(extension).isChosen) {
+        for (const QString &extension : extensions) {
+            if (canChange(extension)) {
                 ++possible;
                 wanted += isWanted(extension) ? 1 : 0;
             }
         }
-        if (possible == 0)
-            item->setData(Qt::CheckStateRole, QVariant());  // no tick box: nothing can be ticked
-        else
+        m_list->setGray(item, possible == 0);
+        if (possible == 0) {
+            const bool areOurs = !extensions.isEmpty() && std::ranges::all_of(extensions, [this](const QString &each) { return m_states.at(each).isOurs; });
+            item->setCheckState(areOurs ? Qt::Checked : Qt::Unchecked);
+        } else {
             item->setCheckState(wanted == 0 ? Qt::Unchecked : wanted == possible ? Qt::Checked : Qt::PartiallyChecked);
+        }
     }
     m_isShowing = false;
 }
@@ -253,15 +273,30 @@ void WindowsFileTypesPage::showExtensions()
     for (int row = 0; row < extensions.size(); ++row) {
         const State &state = m_states.at(extensions.at(row));
         QTreeWidgetItem *item = m_extensions->topLevelItem(row);
-        QString program = state.program.isEmpty() ? tr("no program chosen yet") : state.program;
-        if (state.isChosen)
-            program = tr("%1 (chosen in Windows)").arg(program);
+        const QString program = state.program.isEmpty() ? tr("no program chosen yet") : state.program;
         item->setText(Program, program);
         item->setToolTip(Program, program);
         item->setCheckState(Extension, isWanted(extensions.at(row)) ? Qt::Checked : Qt::Unchecked);
-        item->setDisabled(state.isChosen || !m_isInstalled);
+        item->setDisabled(!canChange(extensions.at(row)));
     }
     m_isShowing = false;
+    showExplanation(extensions);
+}
+
+void WindowsFileTypesPage::showExplanation(const QStringList &extensions)
+{
+    const bool isAnyGray = std::ranges::any_of(extensions, [this](const QString &each) { return m_states.at(each).isChosen; });
+    // How to choose Chrono Text is told for one that opens with another program: not for one that was chosen like that already.
+    const auto other = std::ranges::find_if(extensions, [this](const QString &each) { return m_states.at(each).isChosen && !m_states.at(each).isOurs; });
+    if (other != extensions.end()) {
+        m_explanation->setText(tr("Grayed out extensions can't be changed here, because you already chose a program for them in Windows. To open them with Chrono Text, "
+                                  "right-click a %1 file in File Explorer and choose \"Open with\" > \"Choose another app\". Select Chrono Text, then tick "
+                                  "\"Always use this app to open %1 files\" and click OK (Windows 10), or click \"Always\" (Windows 11).")
+                                   .arg(QLatin1Char('.') + *other));
+    } else {
+        m_explanation->setText(tr("Grayed out extensions can't be changed here, because you already chose a program for them in Windows."));
+    }
+    m_explanation->setVisible(m_isInstalled && isAnyGray);
 }
 
 void WindowsFileTypesPage::showNote()
@@ -278,14 +313,14 @@ void WindowsFileTypesPage::showNote()
         button->setEnabled(m_isInstalled);
 }
 
-// Wide enough to read why a row is grey, with a program name of common length before it.
+// Wide enough to read that no program is chosen, and high enough for some rows.
 void WindowsFileTypesPage::giveRoomForPrograms()
 {
     const QFontMetrics metrics(m_extensions->font(), m_extensions);
-    const int name = 8 * metrics.averageCharWidth();
     const int beside = 4 * (m_extensions->style()->pixelMetric(QStyle::PM_FocusFrameHMargin, nullptr, m_extensions) + 1);
-    const int program = std::max(metrics.horizontalAdvance(tr("no program chosen yet")),
-                                 name + metrics.horizontalAdvance(tr("%1 (chosen in Windows)").arg(QString())));
+    constexpr int leastHeight = 110;
+    m_extensions->setMinimumHeight(scaledSize(leastHeight));
+    const int program = metrics.horizontalAdvance(tr("no program chosen yet"));
     m_extensions->setMinimumWidth(m_extensions->header()->sectionSizeHint(Extension) + program + beside + 2 * m_extensions->frameWidth());
 }
 

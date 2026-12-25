@@ -28,16 +28,18 @@
 class QLabel;
 
 // --- Version ------------------------------------------------------------
-// file_types_page.h 0.2.93
+// file_types_page.h 1.3.183
 
 // --- Version history ----------------------------------------------------
+// v1.3.183: Only the languages and extensions that work here; gray where the program isn't installed
 // v0.2.93: The settings work
 // v0.1.57: Initial release
 
 namespace chrono_text {
 
 // Files › File types: which kinds of files the desktop opens with the program. A kind can belong to several languages: their ticks go together. It is
-// kept by the desktop, for this user, and not in the settings of the program.
+// kept by the desktop, for this user, and not in the settings of the program. A language without any kind on this desktop isn't in the list. Where
+// the program isn't installed, all languages are, and they are gray.
 class FileCommands;
 
 class FileTypesPage : public SettingsPage
@@ -64,8 +66,7 @@ protected:
 
 private:
     struct Kinds {
-        QStringList extensions;
-        QStringList impossible;  // extensions without a kind of their own
+        QStringList extensions;  // those with a kind of text on this desktop: only they can open with the program
         QStringList kinds;
     };
     void readDesktop();

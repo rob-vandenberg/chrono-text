@@ -11,14 +11,16 @@
 #   2. text/plain and every type of that database that descends from it (/usr/share/mime/subclasses).
 # Of both, only a text type is taken: one that descends from text/plain and isn't a picture, video, sound, font or
 # model, as the program decides in kindsOf() (src/files_on_disk/file_associations.cpp). So .ts is TypeScript here,
-# never the video.
+# never the video. Left out are the kinds that Chrono Text's own package adds (packaging/new-file-types.py), also on a
+# computer where it is installed.
 # Run it again whenever a language is added; tests/test_desktop_file_types.cpp fails while the line is out of date.
 # It prints the extensions that have no text file type of their own in the database.
 
 # --- Version ------------------------------------------------------------
-# desktop-file-types.py 1.1.152
+# desktop-file-types.py 1.3.183
 
 # --- Version history ----------------------------------------------------
+# v1.3.183: Leaves out the kinds of our own package
 # v1.1.152: Initial release
 
 import pathlib
@@ -29,6 +31,8 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 LAUNCHER = ROOT / "packaging" / "chrono-text.desktop"
 LANGUAGES = [ROOT / "data" / "langs.xml", ROOT / "data" / "more_langs.xml"]
 DATABASE = pathlib.Path("/usr/share/mime")
+OWN = ROOT / "packaging" / "chrono-text-file-types.xml"
+MIME_TYPE = "{http://www.freedesktop.org/standards/shared-mime-info}mime-type"
 
 
 def extensions():
@@ -72,9 +76,22 @@ def text_types():
     return {kind for kind in kinds | {"text/plain"} if is_text(kind, set()) and not kind.startswith(OTHERS)}
 
 
+def types_in(path):
+    return {each.get("type") for each in ElementTree.parse(path).getroot().iter(MIME_TYPE)}
+
+
+# Those that no other package has.
+def own_types():
+    others = set()
+    for path in (DATABASE / "packages").glob("*.xml"):
+        if path.name != "chrono-text.xml":
+            others |= types_in(path)
+    return types_in(OWN) - others
+
+
 def main():
     globs = types_by_glob()
-    text = text_types()
+    text = text_types() - own_types()
     kinds = set(text)
     unknown = []
     for extension in extensions():

@@ -11714,7 +11714,7 @@ msgstr ""
 "Le fichier « %1 » n'existe plus.\n"
 "Le garder dans l'éditeur ?"
 
-#: ../src/settings_pages/file_types_page.cpp:164
+#: ../src/settings_pages/file_types_page.cpp:166
 msgctxt "chrono_text::FileTypesPage|"
 msgid ""
 "The desktop doesn't know Chrono Text, because it isn't installed on this "
@@ -11723,36 +11723,24 @@ msgstr ""
 "Le bureau ne connaît pas Chrono Text, car il n'est pas installé sur cet "
 "ordinateur."
 
-#: ../src/settings_pages/file_types_page.cpp:178
+#: ../src/settings_pages/file_types_page.cpp:181
 #, qt-format
 msgctxt "chrono_text::FileTypesPage|"
 msgid "Files: %1"
 msgstr "Fichiers : %1"
 
-#: ../src/settings_pages/file_types_page.cpp:182
+#: ../src/settings_pages/file_types_page.cpp:178
 msgctxt "chrono_text::FileTypesPage|"
 msgid "what the desktop chooses"
 msgstr "ce que choisit le bureau"
 
-#: ../src/settings_pages/file_types_page.cpp:185
+#: ../src/settings_pages/file_types_page.cpp:181
 #, qt-format
 msgctxt "chrono_text::FileTypesPage|"
 msgid "They open with: %1"
 msgstr "Ils s'ouvrent avec : %1"
 
-#: ../src/settings_pages/file_types_page.cpp:188
-#, qt-format
-msgctxt "chrono_text::FileTypesPage|"
-msgid "Not possible: %1. Your desktop has no kind of file for these."
-msgstr ""
-"Impossible : %1. Votre bureau n'a pas de type de fichier pour ceux-ci."
-
-#: ../src/settings_pages/file_types_page.cpp:190
-msgctxt "chrono_text::FileTypesPage|"
-msgid "This language has no extensions."
-msgstr "Ce langage n'a pas d'extensions."
-
-#: ../src/settings_pages/file_types_page.cpp:204
+#: ../src/settings_pages/file_types_page.cpp:194
 msgctxt "chrono_text::FileTypesPage|"
 msgid ""
 "The file types can't be changed: the file mimeapps.list in your settings "
@@ -13996,62 +13984,73 @@ msgctxt "chrono_text::WindowModes|"
 msgid "Back to the window (Esc)"
 msgstr "Retour à la fenêtre (Échap)"
 
-#: ../src/settings_pages/file_types_page_windows.cpp:256
-#: ../src/settings_pages/file_types_page_windows.cpp:287
+#: ../src/settings_pages/file_types_page_windows.cpp:276
+#: ../src/settings_pages/file_types_page_windows.cpp:323
 msgctxt "chrono_text::WindowsFileTypesPage|"
 msgid "no program chosen yet"
 msgstr "aucun programme choisi"
 
-#: ../src/settings_pages/file_types_page_windows.cpp:258
-#: ../src/settings_pages/file_types_page_windows.cpp:288
+#: ../src/settings_pages/file_types_page_windows.cpp:292
 #, qt-format
 msgctxt "chrono_text::WindowsFileTypesPage|"
-msgid "%1 (chosen in Windows)"
-msgstr "%1 (choisi dans Windows)"
+msgid ""
+"Grayed out extensions can't be changed here, because you already chose a "
+"program for them in Windows. To open them with Chrono Text, right-click a %1 "
+"file in File Explorer and choose \"Open with\" > \"Choose another app\". "
+"Select Chrono Text, then tick \"Always use this app to open %1 files\" and "
+"click OK (Windows 10), or click \"Always\" (Windows 11)."
+msgstr "Les extensions grisées ne peuvent pas être modifiées ici, car vous avez déjà choisi un programme pour elles dans Windows. Pour les ouvrir avec Chrono Text, cliquez avec le bouton droit sur un fichier %1 dans l'Explorateur de fichiers et choisissez \"Ouvrir avec\" > \"Choisir une autre application\". Sélectionnez Chrono Text, cochez ensuite \"Toujours utiliser cette application pour ouvrir les fichiers %1\" et cliquez sur OK (Windows 10), ou cliquez sur \"Toujours\" (Windows 11)."
 
-#: ../src/settings_pages/file_types_page_windows.cpp:272
+#: ../src/settings_pages/file_types_page_windows.cpp:297
+msgctxt "chrono_text::WindowsFileTypesPage|"
+msgid ""
+"Grayed out extensions can't be changed here, because you already chose a "
+"program for them in Windows."
+msgstr "Les extensions grisées ne peuvent pas être modifiées ici, car vous avez déjà choisi un programme pour elles dans Windows."
+
+#: ../src/settings_pages/file_types_page_windows.cpp:307
 msgctxt "chrono_text::WindowsFileTypesPage|"
 msgid ""
 "Windows doesn't know Chrono Text, because it isn't installed on this "
 "computer."
 msgstr "Windows ne connaît pas Chrono Text, car il n'est pas installé sur cet ordinateur."
 
-#: ../src/settings_pages/file_types_page_windows.cpp:294
+#: ../src/settings_pages/file_types_page_windows.cpp:329
 msgctxt "chrono_text::WindowsFileTypesPage|"
 msgid "Extension"
 msgstr "Extension"
 
-#: ../src/settings_pages/file_types_page_windows.cpp:294
+#: ../src/settings_pages/file_types_page_windows.cpp:329
 msgctxt "chrono_text::WindowsFileTypesPage|"
 msgid "Now opens with"
 msgstr "S'ouvre actuellement avec"
 
-#: ../src/settings_pages/file_types_page_windows.cpp:295
+#: ../src/settings_pages/file_types_page_windows.cpp:330
 msgctxt "chrono_text::WindowsFileTypesPage|"
 msgid "Select all"
 msgstr "Tout sélectionner"
 
-#: ../src/settings_pages/file_types_page_windows.cpp:296
+#: ../src/settings_pages/file_types_page_windows.cpp:331
 msgctxt "chrono_text::WindowsFileTypesPage|"
 msgid "Select none"
 msgstr "Ne rien sélectionner"
 
-#: ../src/settings_pages/file_types_page_windows.cpp:297
+#: ../src/settings_pages/file_types_page_windows.cpp:332
 msgctxt "chrono_text::WindowsFileTypesPage|"
 msgid "Select unused"
 msgstr "Sélectionner les inutilisées"
 
-#: ../src/settings_pages/file_types_page_windows.cpp:298
+#: ../src/settings_pages/file_types_page_windows.cpp:333
 msgctxt "chrono_text::WindowsFileTypesPage|"
 msgid "Default apps in Windows..."
 msgstr "Applications par défaut dans Windows..."
 
-#: ../src/settings_pages/file_types_page_windows.cpp:318
+#: ../src/settings_pages/file_types_page_windows.cpp:353
 msgctxt "chrono_text::WindowsFileTypesPage|"
 msgid "Not every file type could be changed: Windows doesn't allow it."
 msgstr "Certains types de fichier n'ont pas pu être modifiés : Windows ne le permet pas."
 
-#: ../src/settings_pages/file_types_page_windows.cpp:274
+#: ../src/settings_pages/file_types_page_windows.cpp:309
 msgctxt "chrono_text::WindowsFileTypesPage|"
 msgid "This language has no extensions."
 msgstr "Ce langage n'a pas d'extensions."

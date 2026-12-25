@@ -1,0 +1,1533 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-License-Identifier: AGPL-3.0-only. Chrono Text, a text editor for Linux. Copyright (C) 2026 Rob Vandenberg.
+     Written by packaging/new-file-types.py: change that one. -->
+<mime-info xmlns="http://www.freedesktop.org/standards/shared-mime-info">
+  <mime-type type="text/x-actionscript-other-source">
+    <comment>Source code</comment>
+    <comment xml:lang="da">Kildekode</comment>
+    <comment xml:lang="de">Quelltext</comment>
+    <comment xml:lang="en_GB">Source code</comment>
+    <comment xml:lang="es">Código fuente</comment>
+    <comment xml:lang="fi">Lähdekoodi</comment>
+    <comment xml:lang="fr">Code source</comment>
+    <comment xml:lang="it">Codice sorgente</comment>
+    <comment xml:lang="ja">ソースコード</comment>
+    <comment xml:lang="nb">Kildekode</comment>
+    <comment xml:lang="nl">Broncode</comment>
+    <comment xml:lang="pt">Código-fonte</comment>
+    <comment xml:lang="sv">Källkod</comment>
+    <sub-class-of type="text/plain"/>
+    <generic-icon name="text-x-generic"/>
+    <glob pattern="*.mx" weight="10"/>
+  </mime-type>
+  <mime-type type="text/x-ada-source">
+    <comment>Ada source code</comment>
+    <comment xml:lang="da">Ada-kildekode</comment>
+    <comment xml:lang="de">Ada-Quelltext</comment>
+    <comment xml:lang="en_GB">Ada source code</comment>
+    <comment xml:lang="es">Código fuente de Ada</comment>
+    <comment xml:lang="fi">Ada-lähdekoodi</comment>
+    <comment xml:lang="fr">Code source Ada</comment>
+    <comment xml:lang="it">Codice sorgente Ada</comment>
+    <comment xml:lang="ja">Ada ソースコード</comment>
+    <comment xml:lang="nb">Ada-kildekode</comment>
+    <comment xml:lang="nl">Ada-broncode</comment>
+    <comment xml:lang="pt">Código-fonte de Ada</comment>
+    <comment xml:lang="sv">Ada-källkod</comment>
+    <sub-class-of type="text/plain"/>
+    <generic-icon name="text-x-script"/>
+    <glob pattern="*.ada" weight="10"/>
+  </mime-type>
+  <mime-type type="text/x-ansi">
+    <comment>ANSI file</comment>
+    <comment xml:lang="da">ANSI-fil</comment>
+    <comment xml:lang="de">ANSI-Datei</comment>
+    <comment xml:lang="en_GB">ANSI file</comment>
+    <comment xml:lang="es">Archivo de ANSI</comment>
+    <comment xml:lang="fi">ANSI-tiedosto</comment>
+    <comment xml:lang="fr">Fichier ANSI</comment>
+    <comment xml:lang="it">File ANSI</comment>
+    <comment xml:lang="ja">ANSI ファイル</comment>
+    <comment xml:lang="nb">ANSI-fil</comment>
+    <comment xml:lang="nl">ANSI-bestand</comment>
+    <comment xml:lang="pt">Ficheiro de ANSI</comment>
+    <comment xml:lang="sv">ANSI-fil</comment>
+    <sub-class-of type="text/plain"/>
+    <generic-icon name="text-x-generic"/>
+    <glob pattern="*.ans" weight="10"/>
+  </mime-type>
+  <mime-type type="text/x-arduino-source">
+    <comment>Arduino source code</comment>
+    <comment xml:lang="da">Arduino-kildekode</comment>
+    <comment xml:lang="de">Arduino-Quelltext</comment>
+    <comment xml:lang="en_GB">Arduino source code</comment>
+    <comment xml:lang="es">Código fuente de Arduino</comment>
+    <comment xml:lang="fi">Arduino-lähdekoodi</comment>
+    <comment xml:lang="fr">Code source Arduino</comment>
+    <comment xml:lang="it">Codice sorgente Arduino</comment>
+    <comment xml:lang="ja">Arduino ソースコード</comment>
+    <comment xml:lang="nb">Arduino-kildekode</comment>
+    <comment xml:lang="nl">Arduino-broncode</comment>
+    <comment xml:lang="pt">Código-fonte de Arduino</comment>
+    <comment xml:lang="sv">Arduino-källkod</comment>
+    <sub-class-of type="text/plain"/>
+    <generic-icon name="text-x-script"/>
+    <glob pattern="*.ino" weight="10"/>
+  </mime-type>
+  <mime-type type="text/x-asm">
+    <comment>Assembly source code</comment>
+    <comment xml:lang="da">Assembly-kildekode</comment>
+    <comment xml:lang="de">Assembly-Quelltext</comment>
+    <comment xml:lang="en_GB">Assembly source code</comment>
+    <comment xml:lang="es">Código fuente de Assembly</comment>
+    <comment xml:lang="fi">Assembly-lähdekoodi</comment>
+    <comment xml:lang="fr">Code source Assembly</comment>
+    <comment xml:lang="it">Codice sorgente Assembly</comment>
+    <comment xml:lang="ja">Assembly ソースコード</comment>
+    <comment xml:lang="nb">Assembly-kildekode</comment>
+    <comment xml:lang="nl">Assembly-broncode</comment>
+    <comment xml:lang="pt">Código-fonte de Assembly</comment>
+    <comment xml:lang="sv">Assembly-källkod</comment>
+    <sub-class-of type="text/plain"/>
+    <generic-icon name="text-x-script"/>
+    <glob pattern="*.asm" weight="10"/>
+  </mime-type>
+  <mime-type type="text/x-asn1">
+    <comment>ASN.1 file</comment>
+    <comment xml:lang="da">ASN.1-fil</comment>
+    <comment xml:lang="de">ASN.1-Datei</comment>
+    <comment xml:lang="en_GB">ASN.1 file</comment>
+    <comment xml:lang="es">Archivo de ASN.1</comment>
+    <comment xml:lang="fi">ASN.1-tiedosto</comment>
+    <comment xml:lang="fr">Fichier ASN.1</comment>
+    <comment xml:lang="it">File ASN.1</comment>
+    <comment xml:lang="ja">ASN.1 ファイル</comment>
+    <comment xml:lang="nb">ASN.1-fil</comment>
+    <comment xml:lang="nl">ASN.1-bestand</comment>
+    <comment xml:lang="pt">Ficheiro de ASN.1</comment>
+    <comment xml:lang="sv">ASN.1-fil</comment>
+    <sub-class-of type="text/plain"/>
+    <generic-icon name="text-x-generic"/>
+    <glob pattern="*.mib" weight="10"/>
+  </mime-type>
+  <mime-type type="text/x-asp-source">
+    <comment>ASP source code</comment>
+    <comment xml:lang="da">ASP-kildekode</comment>
+    <comment xml:lang="de">ASP-Quelltext</comment>
+    <comment xml:lang="en_GB">ASP source code</comment>
+    <comment xml:lang="es">Código fuente de ASP</comment>
+    <comment xml:lang="fi">ASP-lähdekoodi</comment>
+    <comment xml:lang="fr">Code source ASP</comment>
+    <comment xml:lang="it">Codice sorgente ASP</comment>
+    <comment xml:lang="ja">ASP ソースコード</comment>
+    <comment xml:lang="nb">ASP-kildekode</comment>
+    <comment xml:lang="nl">ASP-broncode</comment>
+    <comment xml:lang="pt">Código-fonte de ASP</comment>
+    <comment xml:lang="sv">ASP-källkod</comment>
+    <sub-class-of type="text/html"/>
+    <generic-icon name="text-x-script"/>
+    <glob pattern="*.aspx" weight="10"/>
+  </mime-type>
+  <mime-type type="text/x-autoit">
+    <comment>AutoIt source code</comment>
+    <comment xml:lang="da">AutoIt-kildekode</comment>
+    <comment xml:lang="de">AutoIt-Quelltext</comment>
+    <comment xml:lang="en_GB">AutoIt source code</comment>
+    <comment xml:lang="es">Código fuente de AutoIt</comment>
+    <comment xml:lang="fi">AutoIt-lähdekoodi</comment>
+    <comment xml:lang="fr">Code source AutoIt</comment>
+    <comment xml:lang="it">Codice sorgente AutoIt</comment>
+    <comment xml:lang="ja">AutoIt ソースコード</comment>
+    <comment xml:lang="nb">AutoIt-kildekode</comment>
+    <comment xml:lang="nl">AutoIt-broncode</comment>
+    <comment xml:lang="pt">Código-fonte de AutoIt</comment>
+    <comment xml:lang="sv">AutoIt-källkod</comment>
+    <sub-class-of type="text/plain"/>
+    <generic-icon name="text-x-script"/>
+    <glob pattern="*.au3" weight="10"/>
+  </mime-type>
+  <mime-type type="text/x-avisynth">
+    <comment>AviSynth source code</comment>
+    <comment xml:lang="da">AviSynth-kildekode</comment>
+    <comment xml:lang="de">AviSynth-Quelltext</comment>
+    <comment xml:lang="en_GB">AviSynth source code</comment>
+    <comment xml:lang="es">Código fuente de AviSynth</comment>
+    <comment xml:lang="fi">AviSynth-lähdekoodi</comment>
+    <comment xml:lang="fr">Code source AviSynth</comment>
+    <comment xml:lang="it">Codice sorgente AviSynth</comment>
+    <comment xml:lang="ja">AviSynth ソースコード</comment>
+    <comment xml:lang="nb">AviSynth-kildekode</comment>
+    <comment xml:lang="nl">AviSynth-broncode</comment>
+    <comment xml:lang="pt">Código-fonte de AviSynth</comment>
+    <comment xml:lang="sv">AviSynth-källkod</comment>
+    <sub-class-of type="text/plain"/>
+    <generic-icon name="text-x-script"/>
+    <glob pattern="*.avs" weight="10"/>
+    <glob pattern="*.avsi" weight="10"/>
+  </mime-type>
+  <mime-type type="text/x-baanc-other-source">
+    <comment>Source code</comment>
+    <comment xml:lang="da">Kildekode</comment>
+    <comment xml:lang="de">Quelltext</comment>
+    <comment xml:lang="en_GB">Source code</comment>
+    <comment xml:lang="es">Código fuente</comment>
+    <comment xml:lang="fi">Lähdekoodi</comment>
+    <comment xml:lang="fr">Code source</comment>
+    <comment xml:lang="it">Codice sorgente</comment>
+    <comment xml:lang="ja">ソースコード</comment>
+    <comment xml:lang="nb">Kildekode</comment>
+    <comment xml:lang="nl">Broncode</comment>
+    <comment xml:lang="pt">Código-fonte</comment>
+    <comment xml:lang="sv">Källkod</comment>
+    <sub-class-of type="text/plain"/>
+    <generic-icon name="text-x-generic"/>
+    <glob pattern="*.cln" weight="10"/>
+  </mime-type>
+  <mime-type type="text/x-basic-source">
+    <comment>BASIC source code</comment>
+    <comment xml:lang="da">BASIC-kildekode</comment>
+    <comment xml:lang="de">BASIC-Quelltext</comment>
+    <comment xml:lang="en_GB">BASIC source code</comment>
+    <comment xml:lang="es">Código fuente de BASIC</comment>
+    <comment xml:lang="fi">BASIC-lähdekoodi</comment>
+    <comment xml:lang="fr">Code source BASIC</comment>
+    <comment xml:lang="it">Codice sorgente BASIC</comment>
+    <comment xml:lang="ja">BASIC ソースコード</comment>
+    <comment xml:lang="nb">BASIC-kildekode</comment>
+    <comment xml:lang="nl">BASIC-broncode</comment>
+    <comment xml:lang="pt">Código-fonte de BASIC</comment>
+    <comment xml:lang="sv">BASIC-källkod</comment>
+    <sub-class-of type="text/plain"/>
+    <generic-icon name="text-x-script"/>
+    <glob pattern="*.bas" weight="10"/>
+    <glob pattern="*.bi" weight="10"/>
+  </mime-type>
+  <mime-type type="text/x-batch-other-source">
+    <comment>Source code</comment>
+    <comment xml:lang="da">Kildekode</comment>
+    <comment xml:lang="de">Quelltext</comment>
+    <comment xml:lang="en_GB">Source code</comment>
+    <comment xml:lang="es">Código fuente</comment>
+    <comment xml:lang="fi">Lähdekoodi</comment>
+    <comment xml:lang="fr">Code source</comment>
+    <comment xml:lang="it">Codice sorgente</comment>
+    <comment xml:lang="ja">ソースコード</comment>
+    <comment xml:lang="nb">Kildekode</comment>
+    <comment xml:lang="nl">Broncode</comment>
+    <comment xml:lang="pt">Código-fonte</comment>
+    <comment xml:lang="sv">Källkod</comment>
+    <sub-class-of type="text/plain"/>
+    <generic-icon name="text-x-generic"/>
+    <glob pattern="*.nt" weight="10"/>
+  </mime-type>
+  <mime-type type="text/x-batch-source">
+    <comment>Batch source code</comment>
+    <comment xml:lang="da">Batch-kildekode</comment>
+    <comment xml:lang="de">Batch-Quelltext</comment>
+    <comment xml:lang="en_GB">Batch source code</comment>
+    <comment xml:lang="es">Código fuente de Batch</comment>
+    <comment xml:lang="fi">Batch-lähdekoodi</comment>
+    <comment xml:lang="fr">Code source Batch</comment>
+    <comment xml:lang="it">Codice sorgente Batch</comment>
+    <comment xml:lang="ja">Batch ソースコード</comment>
+    <comment xml:lang="nb">Batch-kildekode</comment>
+    <comment xml:lang="nl">Batch-broncode</comment>
+    <comment xml:lang="pt">Código-fonte de Batch</comment>
+    <comment xml:lang="sv">Batch-källkod</comment>
+    <sub-class-of type="text/plain"/>
+    <generic-icon name="text-x-script"/>
+    <glob pattern="*.bat" weight="10"/>
+    <glob pattern="*.cmd" weight="10"/>
+  </mime-type>
+  <mime-type type="text/x-blitzbasic-other-source">
+    <comment>Source code</comment>
+    <comment xml:lang="da">Kildekode</comment>
+    <comment xml:lang="de">Quelltext</comment>
+    <comment xml:lang="en_GB">Source code</comment>
+    <comment xml:lang="es">Código fuente</comment>
+    <comment xml:lang="fi">Lähdekoodi</comment>
+    <comment xml:lang="fr">Code source</comment>
+    <comment xml:lang="it">Codice sorgente</comment>
+    <comment xml:lang="ja">ソースコード</comment>
+    <comment xml:lang="nb">Kildekode</comment>
+    <comment xml:lang="nl">Broncode</comment>
+    <comment xml:lang="pt">Código-fonte</comment>
+    <comment xml:lang="sv">Källkod</comment>
+    <sub-class-of type="text/plain"/>
+    <generic-icon name="text-x-generic"/>
+    <glob pattern="*.bb" weight="10"/>
+  </mime-type>
+  <mime-type type="text/x-caml-other-source">
+    <comment>Source code</comment>
+    <comment xml:lang="da">Kildekode</comment>
+    <comment xml:lang="de">Quelltext</comment>
+    <comment xml:lang="en_GB">Source code</comment>
+    <comment xml:lang="es">Código fuente</comment>
+    <comment xml:lang="fi">Lähdekoodi</comment>
+    <comment xml:lang="fr">Code source</comment>
+    <comment xml:lang="it">Codice sorgente</comment>
+    <comment xml:lang="ja">ソースコード</comment>
+    <comment xml:lang="nb">Kildekode</comment>
+    <comment xml:lang="nl">Broncode</comment>
+    <comment xml:lang="pt">Código-fonte</comment>
+    <comment xml:lang="sv">Källkod</comment>
+    <sub-class-of type="text/plain"/>
+    <generic-icon name="text-x-generic"/>
+    <glob pattern="*.thy" weight="10"/>
+  </mime-type>
+  <mime-type type="text/x-cobol-other-source">
+    <comment>Source code</comment>
+    <comment xml:lang="da">Kildekode</comment>
+    <comment xml:lang="de">Quelltext</comment>
+    <comment xml:lang="en_GB">Source code</comment>
+    <comment xml:lang="es">Código fuente</comment>
+    <comment xml:lang="fi">Lähdekoodi</comment>
+    <comment xml:lang="fr">Code source</comment>
+    <comment xml:lang="it">Codice sorgente</comment>
+    <comment xml:lang="ja">ソースコード</comment>
+    <comment xml:lang="nb">Kildekode</comment>
+    <comment xml:lang="nl">Broncode</comment>
+    <comment xml:lang="pt">Código-fonte</comment>
+    <comment xml:lang="sv">Källkod</comment>
+    <sub-class-of type="text/plain"/>
+    <generic-icon name="text-x-generic"/>
+    <glob pattern="*.cdc" weight="10"/>
+  </mime-type>
+  <mime-type type="text/x-cobol-other-text">
+    <comment>Text file</comment>
+    <comment xml:lang="da">Tekstfil</comment>
+    <comment xml:lang="de">Textdatei</comment>
+    <comment xml:lang="en_GB">Text file</comment>
+    <comment xml:lang="es">Archivo de texto</comment>
+    <comment xml:lang="fi">Tekstitiedosto</comment>
+    <comment xml:lang="fr">Fichier texte</comment>
+    <comment xml:lang="it">File di testo</comment>
+    <comment xml:lang="ja">テキストファイル</comment>
+    <comment xml:lang="nb">Tekstfil</comment>
+    <comment xml:lang="nl">Tekstbestand</comment>
+    <comment xml:lang="pt">Ficheiro de texto</comment>
+    <comment xml:lang="sv">Textfil</comment>
+    <sub-class-of type="text/plain"/>
+    <generic-icon name="text-x-generic"/>
+    <glob pattern="*.lst" weight="10"/>
+  </mime-type>
+  <mime-type type="text/x-cobol-source">
+    <comment>COBOL source code</comment>
+    <comment xml:lang="da">COBOL-kildekode</comment>
+    <comment xml:lang="de">COBOL-Quelltext</comment>
+    <comment xml:lang="en_GB">COBOL source code</comment>
+    <comment xml:lang="es">Código fuente de COBOL</comment>
+    <comment xml:lang="fi">COBOL-lähdekoodi</comment>
+    <comment xml:lang="fr">Code source COBOL</comment>
+    <comment xml:lang="it">Codice sorgente COBOL</comment>
+    <comment xml:lang="ja">COBOL ソースコード</comment>
+    <comment xml:lang="nb">COBOL-kildekode</comment>
+    <comment xml:lang="nl">COBOL-broncode</comment>
+    <comment xml:lang="pt">Código-fonte de COBOL</comment>
+    <comment xml:lang="sv">COBOL-källkod</comment>
+    <sub-class-of type="text/plain"/>
+    <generic-icon name="text-x-script"/>
+    <glob pattern="*.cbd" weight="10"/>
+    <glob pattern="*.cpy" weight="10"/>
+  </mime-type>
+  <mime-type type="text/x-coffeescript-source">
+    <comment>CoffeeScript source code</comment>
+    <comment xml:lang="da">CoffeeScript-kildekode</comment>
+    <comment xml:lang="de">CoffeeScript-Quelltext</comment>
+    <comment xml:lang="en_GB">CoffeeScript source code</comment>
+    <comment xml:lang="es">Código fuente de CoffeeScript</comment>
+    <comment xml:lang="fi">CoffeeScript-lähdekoodi</comment>
+    <comment xml:lang="fr">Code source CoffeeScript</comment>
+    <comment xml:lang="it">Codice sorgente CoffeeScript</comment>
+    <comment xml:lang="ja">CoffeeScript ソースコード</comment>
+    <comment xml:lang="nb">CoffeeScript-kildekode</comment>
+    <comment xml:lang="nl">CoffeeScript-broncode</comment>
+    <comment xml:lang="pt">Código-fonte de CoffeeScript</comment>
+    <comment xml:lang="sv">CoffeeScript-källkod</comment>
+    <sub-class-of type="text/plain"/>
+    <generic-icon name="text-x-script"/>
+    <glob pattern="*.litcoffee" weight="10"/>
+  </mime-type>
+  <mime-type type="text/x-csound">
+    <comment>CSound source code</comment>
+    <comment xml:lang="da">CSound-kildekode</comment>
+    <comment xml:lang="de">CSound-Quelltext</comment>
+    <comment xml:lang="en_GB">CSound source code</comment>
+    <comment xml:lang="es">Código fuente de CSound</comment>
+    <comment xml:lang="fi">CSound-lähdekoodi</comment>
+    <comment xml:lang="fr">Code source CSound</comment>
+    <comment xml:lang="it">Codice sorgente CSound</comment>
+    <comment xml:lang="ja">CSound ソースコード</comment>
+    <comment xml:lang="nb">CSound-kildekode</comment>
+    <comment xml:lang="nl">CSound-broncode</comment>
+    <comment xml:lang="pt">Código-fonte de CSound</comment>
+    <comment xml:lang="sv">CSound-källkod</comment>
+    <sub-class-of type="text/plain"/>
+    <generic-icon name="text-x-script"/>
+    <glob pattern="*.sco" weight="10"/>
+    <glob pattern="*.csd" weight="10"/>
+  </mime-type>
+  <mime-type type="text/x-csound-other-source">
+    <comment>Source code</comment>
+    <comment xml:lang="da">Kildekode</comment>
+    <comment xml:lang="de">Quelltext</comment>
+    <comment xml:lang="en_GB">Source code</comment>
+    <comment xml:lang="es">Código fuente</comment>
+    <comment xml:lang="fi">Lähdekoodi</comment>
+    <comment xml:lang="fr">Code source</comment>
+    <comment xml:lang="it">Codice sorgente</comment>
+    <comment xml:lang="ja">ソースコード</comment>
+    <comment xml:lang="nb">Kildekode</comment>
+    <comment xml:lang="nl">Broncode</comment>
+    <comment xml:lang="pt">Código-fonte</comment>
+    <comment xml:lang="sv">Källkod</comment>
+    <sub-class-of type="text/plain"/>
+    <generic-icon name="text-x-generic"/>
+    <glob pattern="*.orc" weight="10"/>
+  </mime-type>
+  <mime-type type="text/x-dart-source">
+    <comment>Dart source code</comment>
+    <comment xml:lang="da">Dart-kildekode</comment>
+    <comment xml:lang="de">Dart-Quelltext</comment>
+    <comment xml:lang="en_GB">Dart source code</comment>
+    <comment xml:lang="es">Código fuente de Dart</comment>
+    <comment xml:lang="fi">Dart-lähdekoodi</comment>
+    <comment xml:lang="fr">Code source Dart</comment>
+    <comment xml:lang="it">Codice sorgente Dart</comment>
+    <comment xml:lang="ja">Dart ソースコード</comment>
+    <comment xml:lang="nb">Dart-kildekode</comment>
+    <comment xml:lang="nl">Dart-broncode</comment>
+    <comment xml:lang="pt">Código-fonte de Dart</comment>
+    <comment xml:lang="sv">Dart-källkod</comment>
+    <sub-class-of type="text/plain"/>
+    <generic-icon name="text-x-script"/>
+    <glob pattern="*.dart" weight="10"/>
+  </mime-type>
+  <mime-type type="text/x-erlang-source">
+    <comment>Erlang source code</comment>
+    <comment xml:lang="da">Erlang-kildekode</comment>
+    <comment xml:lang="de">Erlang-Quelltext</comment>
+    <comment xml:lang="en_GB">Erlang source code</comment>
+    <comment xml:lang="es">Código fuente de Erlang</comment>
+    <comment xml:lang="fi">Erlang-lähdekoodi</comment>
+    <comment xml:lang="fr">Code source Erlang</comment>
+    <comment xml:lang="it">Codice sorgente Erlang</comment>
+    <comment xml:lang="ja">Erlang ソースコード</comment>
+    <comment xml:lang="nb">Erlang-kildekode</comment>
+    <comment xml:lang="nl">Erlang-broncode</comment>
+    <comment xml:lang="pt">Código-fonte de Erlang</comment>
+    <comment xml:lang="sv">Erlang-källkod</comment>
+    <sub-class-of type="text/plain"/>
+    <generic-icon name="text-x-script"/>
+    <glob pattern="*.hrl" weight="10"/>
+  </mime-type>
+  <mime-type type="text/x-error-list-other-text">
+    <comment>Text file</comment>
+    <comment xml:lang="da">Tekstfil</comment>
+    <comment xml:lang="de">Textdatei</comment>
+    <comment xml:lang="en_GB">Text file</comment>
+    <comment xml:lang="es">Archivo de texto</comment>
+    <comment xml:lang="fi">Tekstitiedosto</comment>
+    <comment xml:lang="fr">Fichier texte</comment>
+    <comment xml:lang="it">File di testo</comment>
+    <comment xml:lang="ja">テキストファイル</comment>
+    <comment xml:lang="nb">Tekstfil</comment>
+    <comment xml:lang="nl">Tekstbestand</comment>
+    <comment xml:lang="pt">Ficheiro de texto</comment>
+    <comment xml:lang="sv">Textfil</comment>
+    <sub-class-of type="text/plain"/>
+    <generic-icon name="text-x-generic"/>
+    <glob pattern="*.err" weight="10"/>
+  </mime-type>
+  <mime-type type="text/x-escript-other-source">
+    <comment>Source code</comment>
+    <comment xml:lang="da">Kildekode</comment>
+    <comment xml:lang="de">Quelltext</comment>
+    <comment xml:lang="en_GB">Source code</comment>
+    <comment xml:lang="es">Código fuente</comment>
+    <comment xml:lang="fi">Lähdekoodi</comment>
+    <comment xml:lang="fr">Code source</comment>
+    <comment xml:lang="it">Codice sorgente</comment>
+    <comment xml:lang="ja">ソースコード</comment>
+    <comment xml:lang="nb">Kildekode</comment>
+    <comment xml:lang="nl">Broncode</comment>
+    <comment xml:lang="pt">Código-fonte</comment>
+    <comment xml:lang="sv">Källkod</comment>
+    <sub-class-of type="text/plain"/>
+    <generic-icon name="text-x-generic"/>
+    <glob pattern="*.em" weight="10"/>
+  </mime-type>
+  <mime-type type="text/x-forth">
+    <comment>Forth source code</comment>
+    <comment xml:lang="da">Forth-kildekode</comment>
+    <comment xml:lang="de">Forth-Quelltext</comment>
+    <comment xml:lang="en_GB">Forth source code</comment>
+    <comment xml:lang="es">Código fuente de Forth</comment>
+    <comment xml:lang="fi">Forth-lähdekoodi</comment>
+    <comment xml:lang="fr">Code source Forth</comment>
+    <comment xml:lang="it">Codice sorgente Forth</comment>
+    <comment xml:lang="ja">Forth ソースコード</comment>
+    <comment xml:lang="nb">Forth-kildekode</comment>
+    <comment xml:lang="nl">Forth-broncode</comment>
+    <comment xml:lang="pt">Código-fonte de Forth</comment>
+    <comment xml:lang="sv">Forth-källkod</comment>
+    <sub-class-of type="text/plain"/>
+    <generic-icon name="text-x-script"/>
+    <glob pattern="*.forth" weight="10"/>
+  </mime-type>
+  <mime-type type="text/x-fortran-source">
+    <comment>Fortran source code</comment>
+    <comment xml:lang="da">Fortran-kildekode</comment>
+    <comment xml:lang="de">Fortran-Quelltext</comment>
+    <comment xml:lang="en_GB">Fortran source code</comment>
+    <comment xml:lang="es">Código fuente de Fortran</comment>
+    <comment xml:lang="fi">Fortran-lähdekoodi</comment>
+    <comment xml:lang="fr">Code source Fortran</comment>
+    <comment xml:lang="it">Codice sorgente Fortran</comment>
+    <comment xml:lang="ja">Fortran ソースコード</comment>
+    <comment xml:lang="nb">Fortran-kildekode</comment>
+    <comment xml:lang="nl">Fortran-broncode</comment>
+    <comment xml:lang="pt">Código-fonte de Fortran</comment>
+    <comment xml:lang="sv">Fortran-källkod</comment>
+    <sub-class-of type="text/plain"/>
+    <generic-icon name="text-x-script"/>
+    <glob pattern="*.f2k" weight="10"/>
+    <glob pattern="*.f23" weight="10"/>
+  </mime-type>
+  <mime-type type="text/x-fortran77">
+    <comment>Fortran 77 source code</comment>
+    <comment xml:lang="da">Fortran 77-kildekode</comment>
+    <comment xml:lang="de">Fortran 77-Quelltext</comment>
+    <comment xml:lang="en_GB">Fortran 77 source code</comment>
+    <comment xml:lang="es">Código fuente de Fortran 77</comment>
+    <comment xml:lang="fi">Fortran 77-lähdekoodi</comment>
+    <comment xml:lang="fr">Code source Fortran 77</comment>
+    <comment xml:lang="it">Codice sorgente Fortran 77</comment>
+    <comment xml:lang="ja">Fortran 77 ソースコード</comment>
+    <comment xml:lang="nb">Fortran 77-kildekode</comment>
+    <comment xml:lang="nl">Fortran 77-broncode</comment>
+    <comment xml:lang="pt">Código-fonte de Fortran 77</comment>
+    <comment xml:lang="sv">Fortran 77-källkod</comment>
+    <sub-class-of type="text/plain"/>
+    <generic-icon name="text-x-script"/>
+    <glob pattern="*.f77" weight="10"/>
+  </mime-type>
+  <mime-type type="text/x-fsharp">
+    <comment>F# source code</comment>
+    <comment xml:lang="da">F#-kildekode</comment>
+    <comment xml:lang="de">F#-Quelltext</comment>
+    <comment xml:lang="en_GB">F# source code</comment>
+    <comment xml:lang="es">Código fuente de F#</comment>
+    <comment xml:lang="fi">F#-lähdekoodi</comment>
+    <comment xml:lang="fr">Code source F#</comment>
+    <comment xml:lang="it">Codice sorgente F#</comment>
+    <comment xml:lang="ja">F# ソースコード</comment>
+    <comment xml:lang="nb">F#-kildekode</comment>
+    <comment xml:lang="nl">F#-broncode</comment>
+    <comment xml:lang="pt">Código-fonte de F#</comment>
+    <comment xml:lang="sv">F#-källkod</comment>
+    <sub-class-of type="text/plain"/>
+    <generic-icon name="text-x-script"/>
+    <glob pattern="*.fsi" weight="10"/>
+    <glob pattern="*.fsx" weight="10"/>
+    <glob pattern="*.fsscript" weight="10"/>
+  </mime-type>
+  <mime-type type="text/x-fsharp-other-source">
+    <comment>Source code</comment>
+    <comment xml:lang="da">Kildekode</comment>
+    <comment xml:lang="de">Quelltext</comment>
+    <comment xml:lang="en_GB">Source code</comment>
+    <comment xml:lang="es">Código fuente</comment>
+    <comment xml:lang="fi">Lähdekoodi</comment>
+    <comment xml:lang="fr">Code source</comment>
+    <comment xml:lang="it">Codice sorgente</comment>
+    <comment xml:lang="ja">ソースコード</comment>
+    <comment xml:lang="nb">Kildekode</comment>
+    <comment xml:lang="nl">Broncode</comment>
+    <comment xml:lang="pt">Código-fonte</comment>
+    <comment xml:lang="sv">Källkod</comment>
+    <sub-class-of type="text/plain"/>
+    <generic-icon name="text-x-generic"/>
+    <glob pattern="*.fs" weight="10"/>
+  </mime-type>
+  <mime-type type="text/x-gdscript-source">
+    <comment>GDScript source code</comment>
+    <comment xml:lang="da">GDScript-kildekode</comment>
+    <comment xml:lang="de">GDScript-Quelltext</comment>
+    <comment xml:lang="en_GB">GDScript source code</comment>
+    <comment xml:lang="es">Código fuente de GDScript</comment>
+    <comment xml:lang="fi">GDScript-lähdekoodi</comment>
+    <comment xml:lang="fr">Code source GDScript</comment>
+    <comment xml:lang="it">Codice sorgente GDScript</comment>
+    <comment xml:lang="ja">GDScript ソースコード</comment>
+    <comment xml:lang="nb">GDScript-kildekode</comment>
+    <comment xml:lang="nl">GDScript-broncode</comment>
+    <comment xml:lang="pt">Código-fonte de GDScript</comment>
+    <comment xml:lang="sv">GDScript-källkod</comment>
+    <sub-class-of type="text/plain"/>
+    <generic-icon name="text-x-script"/>
+    <glob pattern="*.gd" weight="10"/>
+  </mime-type>
+  <mime-type type="text/x-gui4cli-other-source">
+    <comment>Source code</comment>
+    <comment xml:lang="da">Kildekode</comment>
+    <comment xml:lang="de">Quelltext</comment>
+    <comment xml:lang="en_GB">Source code</comment>
+    <comment xml:lang="es">Código fuente</comment>
+    <comment xml:lang="fi">Lähdekoodi</comment>
+    <comment xml:lang="fr">Code source</comment>
+    <comment xml:lang="it">Codice sorgente</comment>
+    <comment xml:lang="ja">ソースコード</comment>
+    <comment xml:lang="nb">Kildekode</comment>
+    <comment xml:lang="nl">Broncode</comment>
+    <comment xml:lang="pt">Código-fonte</comment>
+    <comment xml:lang="sv">Källkod</comment>
+    <sub-class-of type="text/plain"/>
+    <generic-icon name="text-x-generic"/>
+    <glob pattern="*.gui" weight="10"/>
+  </mime-type>
+  <mime-type type="text/x-hollywood">
+    <comment>Hollywood source code</comment>
+    <comment xml:lang="da">Hollywood-kildekode</comment>
+    <comment xml:lang="de">Hollywood-Quelltext</comment>
+    <comment xml:lang="en_GB">Hollywood source code</comment>
+    <comment xml:lang="es">Código fuente de Hollywood</comment>
+    <comment xml:lang="fi">Hollywood-lähdekoodi</comment>
+    <comment xml:lang="fr">Code source Hollywood</comment>
+    <comment xml:lang="it">Codice sorgente Hollywood</comment>
+    <comment xml:lang="ja">Hollywood ソースコード</comment>
+    <comment xml:lang="nb">Hollywood-kildekode</comment>
+    <comment xml:lang="nl">Hollywood-broncode</comment>
+    <comment xml:lang="pt">Código-fonte de Hollywood</comment>
+    <comment xml:lang="sv">Hollywood-källkod</comment>
+    <sub-class-of type="text/plain"/>
+    <generic-icon name="text-x-script"/>
+    <glob pattern="*.hws" weight="10"/>
+  </mime-type>
+  <mime-type type="text/x-include-file">
+    <comment>Include file</comment>
+    <comment xml:lang="da">Include-fil</comment>
+    <comment xml:lang="de">Include-Datei</comment>
+    <comment xml:lang="en_GB">Include file</comment>
+    <comment xml:lang="es">Archivo de inclusión</comment>
+    <comment xml:lang="fi">Include-tiedosto</comment>
+    <comment xml:lang="fr">Fichier d'inclusion</comment>
+    <comment xml:lang="it">File di inclusione</comment>
+    <comment xml:lang="ja">インクルードファイル</comment>
+    <comment xml:lang="nb">Include-fil</comment>
+    <comment xml:lang="nl">Include-bestand</comment>
+    <comment xml:lang="pt">Ficheiro de inclusão</comment>
+    <comment xml:lang="sv">Include-fil</comment>
+    <sub-class-of type="text/plain"/>
+    <generic-icon name="text-x-generic"/>
+    <glob pattern="*.inc" weight="10"/>
+  </mime-type>
+  <mime-type type="text/x-ini">
+    <comment>INI file</comment>
+    <comment xml:lang="da">INI-fil</comment>
+    <comment xml:lang="de">INI-Datei</comment>
+    <comment xml:lang="en_GB">INI file</comment>
+    <comment xml:lang="es">Archivo de INI</comment>
+    <comment xml:lang="fi">INI-tiedosto</comment>
+    <comment xml:lang="fr">Fichier INI</comment>
+    <comment xml:lang="it">File INI</comment>
+    <comment xml:lang="ja">INI ファイル</comment>
+    <comment xml:lang="nb">INI-fil</comment>
+    <comment xml:lang="nl">INI-bestand</comment>
+    <comment xml:lang="pt">Ficheiro de INI</comment>
+    <comment xml:lang="sv">INI-fil</comment>
+    <sub-class-of type="text/plain"/>
+    <generic-icon name="text-x-generic"/>
+    <glob pattern="*.ini" weight="10"/>
+    <glob pattern="*.inf" weight="10"/>
+  </mime-type>
+  <mime-type type="text/x-ini-other-text">
+    <comment>Text file</comment>
+    <comment xml:lang="da">Tekstfil</comment>
+    <comment xml:lang="de">Textdatei</comment>
+    <comment xml:lang="en_GB">Text file</comment>
+    <comment xml:lang="es">Archivo de texto</comment>
+    <comment xml:lang="fi">Tekstitiedosto</comment>
+    <comment xml:lang="fr">Fichier texte</comment>
+    <comment xml:lang="it">File di testo</comment>
+    <comment xml:lang="ja">テキストファイル</comment>
+    <comment xml:lang="nb">Tekstfil</comment>
+    <comment xml:lang="nl">Tekstbestand</comment>
+    <comment xml:lang="pt">Ficheiro de texto</comment>
+    <comment xml:lang="sv">Textfil</comment>
+    <sub-class-of type="text/plain"/>
+    <generic-icon name="text-x-generic"/>
+    <glob pattern="*.wer" weight="10"/>
+  </mime-type>
+  <mime-type type="text/x-inno-setup">
+    <comment>Inno Setup source code</comment>
+    <comment xml:lang="da">Inno Setup-kildekode</comment>
+    <comment xml:lang="de">Inno Setup-Quelltext</comment>
+    <comment xml:lang="en_GB">Inno Setup source code</comment>
+    <comment xml:lang="es">Código fuente de Inno Setup</comment>
+    <comment xml:lang="fi">Inno Setup-lähdekoodi</comment>
+    <comment xml:lang="fr">Code source Inno Setup</comment>
+    <comment xml:lang="it">Codice sorgente Inno Setup</comment>
+    <comment xml:lang="ja">Inno Setup ソースコード</comment>
+    <comment xml:lang="nb">Inno Setup-kildekode</comment>
+    <comment xml:lang="nl">Inno Setup-broncode</comment>
+    <comment xml:lang="pt">Código-fonte de Inno Setup</comment>
+    <comment xml:lang="sv">Inno Setup-källkod</comment>
+    <sub-class-of type="text/plain"/>
+    <generic-icon name="text-x-script"/>
+    <glob pattern="*.iss" weight="10"/>
+  </mime-type>
+  <mime-type type="text/x-intel-hex">
+    <comment>Intel HEX file</comment>
+    <comment xml:lang="da">Intel HEX-fil</comment>
+    <comment xml:lang="de">Intel HEX-Datei</comment>
+    <comment xml:lang="en_GB">Intel HEX file</comment>
+    <comment xml:lang="es">Archivo de Intel HEX</comment>
+    <comment xml:lang="fi">Intel HEX-tiedosto</comment>
+    <comment xml:lang="fr">Fichier Intel HEX</comment>
+    <comment xml:lang="it">File Intel HEX</comment>
+    <comment xml:lang="ja">Intel HEX ファイル</comment>
+    <comment xml:lang="nb">Intel HEX-fil</comment>
+    <comment xml:lang="nl">Intel HEX-bestand</comment>
+    <comment xml:lang="pt">Ficheiro de Intel HEX</comment>
+    <comment xml:lang="sv">Intel HEX-fil</comment>
+    <sub-class-of type="text/plain"/>
+    <generic-icon name="text-x-generic"/>
+    <glob pattern="*.hex" weight="10"/>
+  </mime-type>
+  <mime-type type="text/x-javascript-source">
+    <comment>JavaScript source code</comment>
+    <comment xml:lang="da">JavaScript-kildekode</comment>
+    <comment xml:lang="de">JavaScript-Quelltext</comment>
+    <comment xml:lang="en_GB">JavaScript source code</comment>
+    <comment xml:lang="es">Código fuente de JavaScript</comment>
+    <comment xml:lang="fi">JavaScript-lähdekoodi</comment>
+    <comment xml:lang="fr">Code source JavaScript</comment>
+    <comment xml:lang="it">Codice sorgente JavaScript</comment>
+    <comment xml:lang="ja">JavaScript ソースコード</comment>
+    <comment xml:lang="nb">JavaScript-kildekode</comment>
+    <comment xml:lang="nl">JavaScript-broncode</comment>
+    <comment xml:lang="pt">Código-fonte de JavaScript</comment>
+    <comment xml:lang="sv">JavaScript-källkod</comment>
+    <sub-class-of type="text/plain"/>
+    <generic-icon name="text-x-script"/>
+    <glob pattern="*.jsx" weight="10"/>
+    <glob pattern="*.vue" weight="10"/>
+  </mime-type>
+  <mime-type type="text/x-json5-source">
+    <comment>JSON5 file</comment>
+    <comment xml:lang="da">JSON5-fil</comment>
+    <comment xml:lang="de">JSON5-Datei</comment>
+    <comment xml:lang="en_GB">JSON5 file</comment>
+    <comment xml:lang="es">Archivo de JSON5</comment>
+    <comment xml:lang="fi">JSON5-tiedosto</comment>
+    <comment xml:lang="fr">Fichier JSON5</comment>
+    <comment xml:lang="it">File JSON5</comment>
+    <comment xml:lang="ja">JSON5 ファイル</comment>
+    <comment xml:lang="nb">JSON5-fil</comment>
+    <comment xml:lang="nl">JSON5-bestand</comment>
+    <comment xml:lang="pt">Ficheiro de JSON5</comment>
+    <comment xml:lang="sv">JSON5-fil</comment>
+    <sub-class-of type="text/plain"/>
+    <generic-icon name="text-x-generic"/>
+    <glob pattern="*.json5" weight="10"/>
+    <glob pattern="*.jsonc" weight="10"/>
+  </mime-type>
+  <mime-type type="text/x-jsp">
+    <comment>JSP source code</comment>
+    <comment xml:lang="da">JSP-kildekode</comment>
+    <comment xml:lang="de">JSP-Quelltext</comment>
+    <comment xml:lang="en_GB">JSP source code</comment>
+    <comment xml:lang="es">Código fuente de JSP</comment>
+    <comment xml:lang="fi">JSP-lähdekoodi</comment>
+    <comment xml:lang="fr">Code source JSP</comment>
+    <comment xml:lang="it">Codice sorgente JSP</comment>
+    <comment xml:lang="ja">JSP ソースコード</comment>
+    <comment xml:lang="nb">JSP-kildekode</comment>
+    <comment xml:lang="nl">JSP-broncode</comment>
+    <comment xml:lang="pt">Código-fonte de JSP</comment>
+    <comment xml:lang="sv">JSP-källkod</comment>
+    <sub-class-of type="text/html"/>
+    <generic-icon name="text-x-script"/>
+    <glob pattern="*.jsp" weight="10"/>
+  </mime-type>
+  <mime-type type="text/x-kixtart">
+    <comment>KIXtart source code</comment>
+    <comment xml:lang="da">KIXtart-kildekode</comment>
+    <comment xml:lang="de">KIXtart-Quelltext</comment>
+    <comment xml:lang="en_GB">KIXtart source code</comment>
+    <comment xml:lang="es">Código fuente de KIXtart</comment>
+    <comment xml:lang="fi">KIXtart-lähdekoodi</comment>
+    <comment xml:lang="fr">Code source KIXtart</comment>
+    <comment xml:lang="it">Codice sorgente KIXtart</comment>
+    <comment xml:lang="ja">KIXtart ソースコード</comment>
+    <comment xml:lang="nb">KIXtart-kildekode</comment>
+    <comment xml:lang="nl">KIXtart-broncode</comment>
+    <comment xml:lang="pt">Código-fonte de KIXtart</comment>
+    <comment xml:lang="sv">KIXtart-källkod</comment>
+    <sub-class-of type="text/plain"/>
+    <generic-icon name="text-x-script"/>
+    <glob pattern="*.kix" weight="10"/>
+  </mime-type>
+  <mime-type type="text/x-lex-source">
+    <comment>Lex source code</comment>
+    <comment xml:lang="da">Lex-kildekode</comment>
+    <comment xml:lang="de">Lex-Quelltext</comment>
+    <comment xml:lang="en_GB">Lex source code</comment>
+    <comment xml:lang="es">Código fuente de Lex</comment>
+    <comment xml:lang="fi">Lex-lähdekoodi</comment>
+    <comment xml:lang="fr">Code source Lex</comment>
+    <comment xml:lang="it">Codice sorgente Lex</comment>
+    <comment xml:lang="ja">Lex ソースコード</comment>
+    <comment xml:lang="nb">Lex-kildekode</comment>
+    <comment xml:lang="nl">Lex-broncode</comment>
+    <comment xml:lang="pt">Código-fonte de Lex</comment>
+    <comment xml:lang="sv">Lex-källkod</comment>
+    <sub-class-of type="text/plain"/>
+    <generic-icon name="text-x-script"/>
+    <glob pattern="*.lex" weight="10"/>
+  </mime-type>
+  <mime-type type="text/x-lisp-source">
+    <comment>Lisp source code</comment>
+    <comment xml:lang="da">Lisp-kildekode</comment>
+    <comment xml:lang="de">Lisp-Quelltext</comment>
+    <comment xml:lang="en_GB">Lisp source code</comment>
+    <comment xml:lang="es">Código fuente de Lisp</comment>
+    <comment xml:lang="fi">Lisp-lähdekoodi</comment>
+    <comment xml:lang="fr">Code source Lisp</comment>
+    <comment xml:lang="it">Codice sorgente Lisp</comment>
+    <comment xml:lang="ja">Lisp ソースコード</comment>
+    <comment xml:lang="nb">Lisp-kildekode</comment>
+    <comment xml:lang="nl">Lisp-broncode</comment>
+    <comment xml:lang="pt">Código-fonte de Lisp</comment>
+    <comment xml:lang="sv">Lisp-källkod</comment>
+    <sub-class-of type="text/plain"/>
+    <generic-icon name="text-x-script"/>
+    <glob pattern="*.lsp" weight="10"/>
+  </mime-type>
+  <mime-type type="text/x-markdown-source">
+    <comment>Markdown file</comment>
+    <comment xml:lang="da">Markdown-fil</comment>
+    <comment xml:lang="de">Markdown-Datei</comment>
+    <comment xml:lang="en_GB">Markdown file</comment>
+    <comment xml:lang="es">Archivo de Markdown</comment>
+    <comment xml:lang="fi">Markdown-tiedosto</comment>
+    <comment xml:lang="fr">Fichier Markdown</comment>
+    <comment xml:lang="it">File Markdown</comment>
+    <comment xml:lang="ja">Markdown ファイル</comment>
+    <comment xml:lang="nb">Markdown-fil</comment>
+    <comment xml:lang="nl">Markdown-bestand</comment>
+    <comment xml:lang="pt">Ficheiro de Markdown</comment>
+    <comment xml:lang="sv">Markdown-fil</comment>
+    <sub-class-of type="text/plain"/>
+    <generic-icon name="text-x-generic"/>
+    <glob pattern="*.mdown" weight="10"/>
+  </mime-type>
+  <mime-type type="text/x-mmixal-other-source">
+    <comment>Source code</comment>
+    <comment xml:lang="da">Kildekode</comment>
+    <comment xml:lang="de">Quelltext</comment>
+    <comment xml:lang="en_GB">Source code</comment>
+    <comment xml:lang="es">Código fuente</comment>
+    <comment xml:lang="fi">Lähdekoodi</comment>
+    <comment xml:lang="fr">Code source</comment>
+    <comment xml:lang="it">Codice sorgente</comment>
+    <comment xml:lang="ja">ソースコード</comment>
+    <comment xml:lang="nb">Kildekode</comment>
+    <comment xml:lang="nl">Broncode</comment>
+    <comment xml:lang="pt">Código-fonte</comment>
+    <comment xml:lang="sv">Källkod</comment>
+    <sub-class-of type="text/plain"/>
+    <generic-icon name="text-x-generic"/>
+    <glob pattern="*.mms" weight="10"/>
+  </mime-type>
+  <mime-type type="text/x-nim-source">
+    <comment>Nim source code</comment>
+    <comment xml:lang="da">Nim-kildekode</comment>
+    <comment xml:lang="de">Nim-Quelltext</comment>
+    <comment xml:lang="en_GB">Nim source code</comment>
+    <comment xml:lang="es">Código fuente de Nim</comment>
+    <comment xml:lang="fi">Nim-lähdekoodi</comment>
+    <comment xml:lang="fr">Code source Nim</comment>
+    <comment xml:lang="it">Codice sorgente Nim</comment>
+    <comment xml:lang="ja">Nim ソースコード</comment>
+    <comment xml:lang="nb">Nim-kildekode</comment>
+    <comment xml:lang="nl">Nim-broncode</comment>
+    <comment xml:lang="pt">Código-fonte de Nim</comment>
+    <comment xml:lang="sv">Nim-källkod</comment>
+    <sub-class-of type="text/plain"/>
+    <generic-icon name="text-x-script"/>
+    <glob pattern="*.nim" weight="10"/>
+  </mime-type>
+  <mime-type type="text/x-nncrontab-other-text">
+    <comment>Text file</comment>
+    <comment xml:lang="da">Tekstfil</comment>
+    <comment xml:lang="de">Textdatei</comment>
+    <comment xml:lang="en_GB">Text file</comment>
+    <comment xml:lang="es">Archivo de texto</comment>
+    <comment xml:lang="fi">Tekstitiedosto</comment>
+    <comment xml:lang="fr">Fichier texte</comment>
+    <comment xml:lang="it">File di testo</comment>
+    <comment xml:lang="ja">テキストファイル</comment>
+    <comment xml:lang="nb">Tekstfil</comment>
+    <comment xml:lang="nl">Tekstbestand</comment>
+    <comment xml:lang="pt">Ficheiro de texto</comment>
+    <comment xml:lang="sv">Textfil</comment>
+    <sub-class-of type="text/plain"/>
+    <generic-icon name="text-x-generic"/>
+    <glob pattern="*.tab" weight="10"/>
+    <glob pattern="*.spf" weight="10"/>
+  </mime-type>
+  <mime-type type="text/x-nsis">
+    <comment>NSIS source code</comment>
+    <comment xml:lang="da">NSIS-kildekode</comment>
+    <comment xml:lang="de">NSIS-Quelltext</comment>
+    <comment xml:lang="en_GB">NSIS source code</comment>
+    <comment xml:lang="es">Código fuente de NSIS</comment>
+    <comment xml:lang="fi">NSIS-lähdekoodi</comment>
+    <comment xml:lang="fr">Code source NSIS</comment>
+    <comment xml:lang="it">Codice sorgente NSIS</comment>
+    <comment xml:lang="ja">NSIS ソースコード</comment>
+    <comment xml:lang="nb">NSIS-kildekode</comment>
+    <comment xml:lang="nl">NSIS-broncode</comment>
+    <comment xml:lang="pt">Código-fonte de NSIS</comment>
+    <comment xml:lang="sv">NSIS-källkod</comment>
+    <sub-class-of type="text/plain"/>
+    <generic-icon name="text-x-script"/>
+    <glob pattern="*.nsi" weight="10"/>
+    <glob pattern="*.nsh" weight="10"/>
+  </mime-type>
+  <mime-type type="text/x-oscript-other-source">
+    <comment>Source code</comment>
+    <comment xml:lang="da">Kildekode</comment>
+    <comment xml:lang="de">Quelltext</comment>
+    <comment xml:lang="en_GB">Source code</comment>
+    <comment xml:lang="es">Código fuente</comment>
+    <comment xml:lang="fi">Lähdekoodi</comment>
+    <comment xml:lang="fr">Code source</comment>
+    <comment xml:lang="it">Codice sorgente</comment>
+    <comment xml:lang="ja">ソースコード</comment>
+    <comment xml:lang="nb">Kildekode</comment>
+    <comment xml:lang="nl">Broncode</comment>
+    <comment xml:lang="pt">Código-fonte</comment>
+    <comment xml:lang="sv">Källkod</comment>
+    <sub-class-of type="text/plain"/>
+    <generic-icon name="text-x-generic"/>
+    <glob pattern="*.osx" weight="10"/>
+  </mime-type>
+  <mime-type type="text/x-pascal-other-source">
+    <comment>Source code</comment>
+    <comment xml:lang="da">Kildekode</comment>
+    <comment xml:lang="de">Quelltext</comment>
+    <comment xml:lang="en_GB">Source code</comment>
+    <comment xml:lang="es">Código fuente</comment>
+    <comment xml:lang="fi">Lähdekoodi</comment>
+    <comment xml:lang="fr">Code source</comment>
+    <comment xml:lang="it">Codice sorgente</comment>
+    <comment xml:lang="ja">ソースコード</comment>
+    <comment xml:lang="nb">Kildekode</comment>
+    <comment xml:lang="nl">Broncode</comment>
+    <comment xml:lang="pt">Código-fonte</comment>
+    <comment xml:lang="sv">Källkod</comment>
+    <sub-class-of type="text/plain"/>
+    <generic-icon name="text-x-generic"/>
+    <glob pattern="*.pp" weight="10"/>
+  </mime-type>
+  <mime-type type="text/x-pascal-source">
+    <comment>Pascal source code</comment>
+    <comment xml:lang="da">Pascal-kildekode</comment>
+    <comment xml:lang="de">Pascal-Quelltext</comment>
+    <comment xml:lang="en_GB">Pascal source code</comment>
+    <comment xml:lang="es">Código fuente de Pascal</comment>
+    <comment xml:lang="fi">Pascal-lähdekoodi</comment>
+    <comment xml:lang="fr">Code source Pascal</comment>
+    <comment xml:lang="it">Codice sorgente Pascal</comment>
+    <comment xml:lang="ja">Pascal ソースコード</comment>
+    <comment xml:lang="nb">Pascal-kildekode</comment>
+    <comment xml:lang="nl">Pascal-broncode</comment>
+    <comment xml:lang="pt">Código-fonte de Pascal</comment>
+    <comment xml:lang="sv">Pascal-källkod</comment>
+    <sub-class-of type="text/plain"/>
+    <generic-icon name="text-x-script"/>
+    <glob pattern="*.lpr" weight="10"/>
+    <glob pattern="*.dpr" weight="10"/>
+  </mime-type>
+  <mime-type type="text/x-php-source">
+    <comment>PHP source code</comment>
+    <comment xml:lang="da">PHP-kildekode</comment>
+    <comment xml:lang="de">PHP-Quelltext</comment>
+    <comment xml:lang="en_GB">PHP source code</comment>
+    <comment xml:lang="es">Código fuente de PHP</comment>
+    <comment xml:lang="fi">PHP-lähdekoodi</comment>
+    <comment xml:lang="fr">Code source PHP</comment>
+    <comment xml:lang="it">Codice sorgente PHP</comment>
+    <comment xml:lang="ja">PHP ソースコード</comment>
+    <comment xml:lang="nb">PHP-kildekode</comment>
+    <comment xml:lang="nl">PHP-broncode</comment>
+    <comment xml:lang="pt">Código-fonte de PHP</comment>
+    <comment xml:lang="sv">PHP-källkod</comment>
+    <sub-class-of type="text/plain"/>
+    <generic-icon name="text-x-script"/>
+    <glob pattern="*.phpt" weight="10"/>
+  </mime-type>
+  <mime-type type="text/x-powershell-source">
+    <comment>PowerShell source code</comment>
+    <comment xml:lang="da">PowerShell-kildekode</comment>
+    <comment xml:lang="de">PowerShell-Quelltext</comment>
+    <comment xml:lang="en_GB">PowerShell source code</comment>
+    <comment xml:lang="es">Código fuente de PowerShell</comment>
+    <comment xml:lang="fi">PowerShell-lähdekoodi</comment>
+    <comment xml:lang="fr">Code source PowerShell</comment>
+    <comment xml:lang="it">Codice sorgente PowerShell</comment>
+    <comment xml:lang="ja">PowerShell ソースコード</comment>
+    <comment xml:lang="nb">PowerShell-kildekode</comment>
+    <comment xml:lang="nl">PowerShell-broncode</comment>
+    <comment xml:lang="pt">Código-fonte de PowerShell</comment>
+    <comment xml:lang="sv">PowerShell-källkod</comment>
+    <sub-class-of type="text/plain"/>
+    <generic-icon name="text-x-script"/>
+    <glob pattern="*.ps1" weight="10"/>
+    <glob pattern="*.psm1" weight="10"/>
+    <glob pattern="*.psd1" weight="10"/>
+  </mime-type>
+  <mime-type type="text/x-properties">
+    <comment>Properties file</comment>
+    <comment xml:lang="da">Properties-fil</comment>
+    <comment xml:lang="de">Properties-Datei</comment>
+    <comment xml:lang="en_GB">Properties file</comment>
+    <comment xml:lang="es">Archivo de Properties</comment>
+    <comment xml:lang="fi">Properties-tiedosto</comment>
+    <comment xml:lang="fr">Fichier Properties</comment>
+    <comment xml:lang="it">File Properties</comment>
+    <comment xml:lang="ja">Properties ファイル</comment>
+    <comment xml:lang="nb">Properties-fil</comment>
+    <comment xml:lang="nl">Properties-bestand</comment>
+    <comment xml:lang="pt">Ficheiro de Properties</comment>
+    <comment xml:lang="sv">Properties-fil</comment>
+    <sub-class-of type="text/plain"/>
+    <generic-icon name="text-x-generic"/>
+    <glob pattern="*.properties" weight="10"/>
+  </mime-type>
+  <mime-type type="text/x-properties-other-text">
+    <comment>Text file</comment>
+    <comment xml:lang="da">Tekstfil</comment>
+    <comment xml:lang="de">Textdatei</comment>
+    <comment xml:lang="en_GB">Text file</comment>
+    <comment xml:lang="es">Archivo de texto</comment>
+    <comment xml:lang="fi">Tekstitiedosto</comment>
+    <comment xml:lang="fr">Fichier texte</comment>
+    <comment xml:lang="it">File di testo</comment>
+    <comment xml:lang="ja">テキストファイル</comment>
+    <comment xml:lang="nb">Tekstfil</comment>
+    <comment xml:lang="nl">Tekstbestand</comment>
+    <comment xml:lang="pt">Ficheiro de texto</comment>
+    <comment xml:lang="sv">Textfil</comment>
+    <sub-class-of type="text/plain"/>
+    <generic-icon name="text-x-generic"/>
+    <glob pattern="*.conf" weight="10"/>
+    <glob pattern="*.cf" weight="10"/>
+    <glob pattern="*.cfg" weight="10"/>
+    <glob pattern="*.gitattributes" weight="10"/>
+    <glob pattern=".gitattributes" weight="10"/>
+    <glob pattern="*.gitconfig" weight="10"/>
+    <glob pattern=".gitconfig" weight="10"/>
+    <glob pattern="*.gitmodules" weight="10"/>
+    <glob pattern=".gitmodules" weight="10"/>
+    <glob pattern="*.editorconfig" weight="10"/>
+    <glob pattern=".editorconfig" weight="10"/>
+  </mime-type>
+  <mime-type type="text/x-purebasic-other-source">
+    <comment>Source code</comment>
+    <comment xml:lang="da">Kildekode</comment>
+    <comment xml:lang="de">Quelltext</comment>
+    <comment xml:lang="en_GB">Source code</comment>
+    <comment xml:lang="es">Código fuente</comment>
+    <comment xml:lang="fi">Lähdekoodi</comment>
+    <comment xml:lang="fr">Code source</comment>
+    <comment xml:lang="it">Codice sorgente</comment>
+    <comment xml:lang="ja">ソースコード</comment>
+    <comment xml:lang="nb">Kildekode</comment>
+    <comment xml:lang="nl">Broncode</comment>
+    <comment xml:lang="pt">Código-fonte</comment>
+    <comment xml:lang="sv">Källkod</comment>
+    <sub-class-of type="text/plain"/>
+    <generic-icon name="text-x-generic"/>
+    <glob pattern="*.pb" weight="10"/>
+  </mime-type>
+  <mime-type type="text/x-python-source">
+    <comment>Python source code</comment>
+    <comment xml:lang="da">Python-kildekode</comment>
+    <comment xml:lang="de">Python-Quelltext</comment>
+    <comment xml:lang="en_GB">Python source code</comment>
+    <comment xml:lang="es">Código fuente de Python</comment>
+    <comment xml:lang="fi">Python-lähdekoodi</comment>
+    <comment xml:lang="fr">Code source Python</comment>
+    <comment xml:lang="it">Codice sorgente Python</comment>
+    <comment xml:lang="ja">Python ソースコード</comment>
+    <comment xml:lang="nb">Python-kildekode</comment>
+    <comment xml:lang="nl">Python-broncode</comment>
+    <comment xml:lang="pt">Código-fonte de Python</comment>
+    <comment xml:lang="sv">Python-källkod</comment>
+    <sub-class-of type="text/plain"/>
+    <generic-icon name="text-x-script"/>
+    <glob pattern="*.pxd" weight="10"/>
+    <glob pattern="*.pxi" weight="10"/>
+    <glob pattern="*.pyi" weight="10"/>
+  </mime-type>
+  <mime-type type="text/x-r-other-source">
+    <comment>Source code</comment>
+    <comment xml:lang="da">Kildekode</comment>
+    <comment xml:lang="de">Quelltext</comment>
+    <comment xml:lang="en_GB">Source code</comment>
+    <comment xml:lang="es">Código fuente</comment>
+    <comment xml:lang="fi">Lähdekoodi</comment>
+    <comment xml:lang="fr">Code source</comment>
+    <comment xml:lang="it">Codice sorgente</comment>
+    <comment xml:lang="ja">ソースコード</comment>
+    <comment xml:lang="nb">Kildekode</comment>
+    <comment xml:lang="nl">Broncode</comment>
+    <comment xml:lang="pt">Código-fonte</comment>
+    <comment xml:lang="sv">Källkod</comment>
+    <sub-class-of type="text/plain"/>
+    <generic-icon name="text-x-generic"/>
+    <glob pattern="*.s" weight="10"/>
+  </mime-type>
+  <mime-type type="text/x-r-source">
+    <comment>R source code</comment>
+    <comment xml:lang="da">R-kildekode</comment>
+    <comment xml:lang="de">R-Quelltext</comment>
+    <comment xml:lang="en_GB">R source code</comment>
+    <comment xml:lang="es">Código fuente de R</comment>
+    <comment xml:lang="fi">R-lähdekoodi</comment>
+    <comment xml:lang="fr">Code source R</comment>
+    <comment xml:lang="it">Codice sorgente R</comment>
+    <comment xml:lang="ja">R ソースコード</comment>
+    <comment xml:lang="nb">R-kildekode</comment>
+    <comment xml:lang="nl">R-broncode</comment>
+    <comment xml:lang="pt">Código-fonte de R</comment>
+    <comment xml:lang="sv">R-källkod</comment>
+    <sub-class-of type="text/plain"/>
+    <generic-icon name="text-x-script"/>
+    <glob pattern="*.r" weight="10"/>
+    <glob pattern="*.splus" weight="10"/>
+  </mime-type>
+  <mime-type type="text/x-raku">
+    <comment>Raku source code</comment>
+    <comment xml:lang="da">Raku-kildekode</comment>
+    <comment xml:lang="de">Raku-Quelltext</comment>
+    <comment xml:lang="en_GB">Raku source code</comment>
+    <comment xml:lang="es">Código fuente de Raku</comment>
+    <comment xml:lang="fi">Raku-lähdekoodi</comment>
+    <comment xml:lang="fr">Code source Raku</comment>
+    <comment xml:lang="it">Codice sorgente Raku</comment>
+    <comment xml:lang="ja">Raku ソースコード</comment>
+    <comment xml:lang="nb">Raku-kildekode</comment>
+    <comment xml:lang="nl">Raku-broncode</comment>
+    <comment xml:lang="pt">Código-fonte de Raku</comment>
+    <comment xml:lang="sv">Raku-källkod</comment>
+    <sub-class-of type="text/plain"/>
+    <generic-icon name="text-x-script"/>
+    <glob pattern="*.raku" weight="10"/>
+    <glob pattern="*.rakumod" weight="10"/>
+    <glob pattern="*.rakudoc" weight="10"/>
+    <glob pattern="*.rakutest" weight="10"/>
+    <glob pattern="*.p6" weight="10"/>
+    <glob pattern="*.pod6" weight="10"/>
+    <glob pattern="*.t6" weight="10"/>
+  </mime-type>
+  <mime-type type="text/x-rebol">
+    <comment>REBOL source code</comment>
+    <comment xml:lang="da">REBOL-kildekode</comment>
+    <comment xml:lang="de">REBOL-Quelltext</comment>
+    <comment xml:lang="en_GB">REBOL source code</comment>
+    <comment xml:lang="es">Código fuente de REBOL</comment>
+    <comment xml:lang="fi">REBOL-lähdekoodi</comment>
+    <comment xml:lang="fr">Code source REBOL</comment>
+    <comment xml:lang="it">Codice sorgente REBOL</comment>
+    <comment xml:lang="ja">REBOL ソースコード</comment>
+    <comment xml:lang="nb">REBOL-kildekode</comment>
+    <comment xml:lang="nl">REBOL-broncode</comment>
+    <comment xml:lang="pt">Código-fonte de REBOL</comment>
+    <comment xml:lang="sv">REBOL-källkod</comment>
+    <sub-class-of type="text/plain"/>
+    <generic-icon name="text-x-script"/>
+    <glob pattern="*.reb" weight="10"/>
+  </mime-type>
+  <mime-type type="text/x-rebol-other-source">
+    <comment>Source code</comment>
+    <comment xml:lang="da">Kildekode</comment>
+    <comment xml:lang="de">Quelltext</comment>
+    <comment xml:lang="en_GB">Source code</comment>
+    <comment xml:lang="es">Código fuente</comment>
+    <comment xml:lang="fi">Lähdekoodi</comment>
+    <comment xml:lang="fr">Code source</comment>
+    <comment xml:lang="it">Codice sorgente</comment>
+    <comment xml:lang="ja">ソースコード</comment>
+    <comment xml:lang="nb">Kildekode</comment>
+    <comment xml:lang="nl">Broncode</comment>
+    <comment xml:lang="pt">Código-fonte</comment>
+    <comment xml:lang="sv">Källkod</comment>
+    <sub-class-of type="text/plain"/>
+    <generic-icon name="text-x-generic"/>
+    <glob pattern="*.r2" weight="10"/>
+    <glob pattern="*.r3" weight="10"/>
+  </mime-type>
+  <mime-type type="text/x-sas">
+    <comment>SAS source code</comment>
+    <comment xml:lang="da">SAS-kildekode</comment>
+    <comment xml:lang="de">SAS-Quelltext</comment>
+    <comment xml:lang="en_GB">SAS source code</comment>
+    <comment xml:lang="es">Código fuente de SAS</comment>
+    <comment xml:lang="fi">SAS-lähdekoodi</comment>
+    <comment xml:lang="fr">Code source SAS</comment>
+    <comment xml:lang="it">Codice sorgente SAS</comment>
+    <comment xml:lang="ja">SAS ソースコード</comment>
+    <comment xml:lang="nb">SAS-kildekode</comment>
+    <comment xml:lang="nl">SAS-broncode</comment>
+    <comment xml:lang="pt">Código-fonte de SAS</comment>
+    <comment xml:lang="sv">SAS-källkod</comment>
+    <sub-class-of type="text/plain"/>
+    <generic-icon name="text-x-script"/>
+    <glob pattern="*.sas" weight="10"/>
+  </mime-type>
+  <mime-type type="text/x-shell-source">
+    <comment>Shell source code</comment>
+    <comment xml:lang="da">Shell-kildekode</comment>
+    <comment xml:lang="de">Shell-Quelltext</comment>
+    <comment xml:lang="en_GB">Shell source code</comment>
+    <comment xml:lang="es">Código fuente de Shell</comment>
+    <comment xml:lang="fi">Shell-lähdekoodi</comment>
+    <comment xml:lang="fr">Code source Shell</comment>
+    <comment xml:lang="it">Codice sorgente Shell</comment>
+    <comment xml:lang="ja">Shell ソースコード</comment>
+    <comment xml:lang="nb">Shell-kildekode</comment>
+    <comment xml:lang="nl">Shell-broncode</comment>
+    <comment xml:lang="pt">Código-fonte de Shell</comment>
+    <comment xml:lang="sv">Shell-källkod</comment>
+    <sub-class-of type="text/plain"/>
+    <generic-icon name="text-x-script"/>
+    <glob pattern="*.bash_profile" weight="10"/>
+    <glob pattern=".bash_profile" weight="10"/>
+    <glob pattern="*.bashrc" weight="10"/>
+    <glob pattern=".bashrc" weight="10"/>
+    <glob pattern="*.profile" weight="10"/>
+    <glob pattern=".profile" weight="10"/>
+  </mime-type>
+  <mime-type type="text/x-smalltalk-other-source">
+    <comment>Source code</comment>
+    <comment xml:lang="da">Kildekode</comment>
+    <comment xml:lang="de">Quelltext</comment>
+    <comment xml:lang="en_GB">Source code</comment>
+    <comment xml:lang="es">Código fuente</comment>
+    <comment xml:lang="fi">Lähdekoodi</comment>
+    <comment xml:lang="fr">Code source</comment>
+    <comment xml:lang="it">Codice sorgente</comment>
+    <comment xml:lang="ja">ソースコード</comment>
+    <comment xml:lang="nb">Kildekode</comment>
+    <comment xml:lang="nl">Broncode</comment>
+    <comment xml:lang="pt">Código-fonte</comment>
+    <comment xml:lang="sv">Källkod</comment>
+    <sub-class-of type="text/plain"/>
+    <generic-icon name="text-x-generic"/>
+    <glob pattern="*.st" weight="10"/>
+  </mime-type>
+  <mime-type type="text/x-spice-other-text">
+    <comment>Text file</comment>
+    <comment xml:lang="da">Tekstfil</comment>
+    <comment xml:lang="de">Textdatei</comment>
+    <comment xml:lang="en_GB">Text file</comment>
+    <comment xml:lang="es">Archivo de texto</comment>
+    <comment xml:lang="fi">Tekstitiedosto</comment>
+    <comment xml:lang="fr">Fichier texte</comment>
+    <comment xml:lang="it">File di testo</comment>
+    <comment xml:lang="ja">テキストファイル</comment>
+    <comment xml:lang="nb">Tekstfil</comment>
+    <comment xml:lang="nl">Tekstbestand</comment>
+    <comment xml:lang="pt">Ficheiro de texto</comment>
+    <comment xml:lang="sv">Textfil</comment>
+    <sub-class-of type="text/plain"/>
+    <generic-icon name="text-x-generic"/>
+    <glob pattern="*.scp" weight="10"/>
+  </mime-type>
+  <mime-type type="text/x-srecord">
+    <comment>S-Record file</comment>
+    <comment xml:lang="da">S-Record-fil</comment>
+    <comment xml:lang="de">S-Record-Datei</comment>
+    <comment xml:lang="en_GB">S-Record file</comment>
+    <comment xml:lang="es">Archivo de S-Record</comment>
+    <comment xml:lang="fi">S-Record-tiedosto</comment>
+    <comment xml:lang="fr">Fichier S-Record</comment>
+    <comment xml:lang="it">File S-Record</comment>
+    <comment xml:lang="ja">S-Record ファイル</comment>
+    <comment xml:lang="nb">S-Record-fil</comment>
+    <comment xml:lang="nl">S-Record-bestand</comment>
+    <comment xml:lang="pt">Ficheiro de S-Record</comment>
+    <comment xml:lang="sv">S-Record-fil</comment>
+    <sub-class-of type="text/plain"/>
+    <generic-icon name="text-x-generic"/>
+    <glob pattern="*.mot" weight="10"/>
+    <glob pattern="*.srec" weight="10"/>
+  </mime-type>
+  <mime-type type="text/x-structured-text-other-source">
+    <comment>Source code</comment>
+    <comment xml:lang="da">Kildekode</comment>
+    <comment xml:lang="de">Quelltext</comment>
+    <comment xml:lang="en_GB">Source code</comment>
+    <comment xml:lang="es">Código fuente</comment>
+    <comment xml:lang="fi">Lähdekoodi</comment>
+    <comment xml:lang="fr">Code source</comment>
+    <comment xml:lang="it">Codice sorgente</comment>
+    <comment xml:lang="ja">ソースコード</comment>
+    <comment xml:lang="nb">Kildekode</comment>
+    <comment xml:lang="nl">Broncode</comment>
+    <comment xml:lang="pt">Código-fonte</comment>
+    <comment xml:lang="sv">Källkod</comment>
+    <sub-class-of type="text/plain"/>
+    <generic-icon name="text-x-generic"/>
+    <glob pattern="*.stx" weight="10"/>
+  </mime-type>
+  <mime-type type="text/x-swift">
+    <comment>Swift source code</comment>
+    <comment xml:lang="da">Swift-kildekode</comment>
+    <comment xml:lang="de">Swift-Quelltext</comment>
+    <comment xml:lang="en_GB">Swift source code</comment>
+    <comment xml:lang="es">Código fuente de Swift</comment>
+    <comment xml:lang="fi">Swift-lähdekoodi</comment>
+    <comment xml:lang="fr">Code source Swift</comment>
+    <comment xml:lang="it">Codice sorgente Swift</comment>
+    <comment xml:lang="ja">Swift ソースコード</comment>
+    <comment xml:lang="nb">Swift-kildekode</comment>
+    <comment xml:lang="nl">Swift-broncode</comment>
+    <comment xml:lang="pt">Código-fonte de Swift</comment>
+    <comment xml:lang="sv">Swift-källkod</comment>
+    <sub-class-of type="text/plain"/>
+    <generic-icon name="text-x-script"/>
+    <glob pattern="*.swift" weight="10"/>
+  </mime-type>
+  <mime-type type="text/x-tcl-source">
+    <comment>Tcl source code</comment>
+    <comment xml:lang="da">Tcl-kildekode</comment>
+    <comment xml:lang="de">Tcl-Quelltext</comment>
+    <comment xml:lang="en_GB">Tcl source code</comment>
+    <comment xml:lang="es">Código fuente de Tcl</comment>
+    <comment xml:lang="fi">Tcl-lähdekoodi</comment>
+    <comment xml:lang="fr">Code source Tcl</comment>
+    <comment xml:lang="it">Codice sorgente Tcl</comment>
+    <comment xml:lang="ja">Tcl ソースコード</comment>
+    <comment xml:lang="nb">Tcl-kildekode</comment>
+    <comment xml:lang="nl">Tcl-broncode</comment>
+    <comment xml:lang="pt">Código-fonte de Tcl</comment>
+    <comment xml:lang="sv">Tcl-källkod</comment>
+    <sub-class-of type="text/plain"/>
+    <generic-icon name="text-x-script"/>
+    <glob pattern="*.itcl" weight="10"/>
+  </mime-type>
+  <mime-type type="text/x-tektronix-hex">
+    <comment>Tektronix HEX file</comment>
+    <comment xml:lang="da">Tektronix HEX-fil</comment>
+    <comment xml:lang="de">Tektronix HEX-Datei</comment>
+    <comment xml:lang="en_GB">Tektronix HEX file</comment>
+    <comment xml:lang="es">Archivo de Tektronix HEX</comment>
+    <comment xml:lang="fi">Tektronix HEX-tiedosto</comment>
+    <comment xml:lang="fr">Fichier Tektronix HEX</comment>
+    <comment xml:lang="it">File Tektronix HEX</comment>
+    <comment xml:lang="ja">Tektronix HEX ファイル</comment>
+    <comment xml:lang="nb">Tektronix HEX-fil</comment>
+    <comment xml:lang="nl">Tektronix HEX-bestand</comment>
+    <comment xml:lang="pt">Ficheiro de Tektronix HEX</comment>
+    <comment xml:lang="sv">Tektronix HEX-fil</comment>
+    <sub-class-of type="text/plain"/>
+    <generic-icon name="text-x-generic"/>
+    <glob pattern="*.tek" weight="10"/>
+  </mime-type>
+  <mime-type type="text/x-toml-source">
+    <comment>TOML file</comment>
+    <comment xml:lang="da">TOML-fil</comment>
+    <comment xml:lang="de">TOML-Datei</comment>
+    <comment xml:lang="en_GB">TOML file</comment>
+    <comment xml:lang="es">Archivo de TOML</comment>
+    <comment xml:lang="fi">TOML-tiedosto</comment>
+    <comment xml:lang="fr">Fichier TOML</comment>
+    <comment xml:lang="it">File TOML</comment>
+    <comment xml:lang="ja">TOML ファイル</comment>
+    <comment xml:lang="nb">TOML-fil</comment>
+    <comment xml:lang="nl">TOML-bestand</comment>
+    <comment xml:lang="pt">Ficheiro de TOML</comment>
+    <comment xml:lang="sv">TOML-fil</comment>
+    <sub-class-of type="text/plain"/>
+    <generic-icon name="text-x-generic"/>
+    <glob pattern="*.toml" weight="10"/>
+  </mime-type>
+  <mime-type type="text/x-tsql">
+    <comment>Transact-SQL source code</comment>
+    <comment xml:lang="da">Transact-SQL-kildekode</comment>
+    <comment xml:lang="de">Transact-SQL-Quelltext</comment>
+    <comment xml:lang="en_GB">Transact-SQL source code</comment>
+    <comment xml:lang="es">Código fuente de Transact-SQL</comment>
+    <comment xml:lang="fi">Transact-SQL-lähdekoodi</comment>
+    <comment xml:lang="fr">Code source Transact-SQL</comment>
+    <comment xml:lang="it">Codice sorgente Transact-SQL</comment>
+    <comment xml:lang="ja">Transact-SQL ソースコード</comment>
+    <comment xml:lang="nb">Transact-SQL-kildekode</comment>
+    <comment xml:lang="nl">Transact-SQL-broncode</comment>
+    <comment xml:lang="pt">Código-fonte de Transact-SQL</comment>
+    <comment xml:lang="sv">Transact-SQL-källkod</comment>
+    <sub-class-of type="text/plain"/>
+    <generic-icon name="text-x-script"/>
+    <glob pattern="*.tsql" weight="10"/>
+  </mime-type>
+  <mime-type type="text/x-typescript">
+    <comment>TypeScript source code</comment>
+    <comment xml:lang="da">TypeScript-kildekode</comment>
+    <comment xml:lang="de">TypeScript-Quelltext</comment>
+    <comment xml:lang="en_GB">TypeScript source code</comment>
+    <comment xml:lang="es">Código fuente de TypeScript</comment>
+    <comment xml:lang="fi">TypeScript-lähdekoodi</comment>
+    <comment xml:lang="fr">Code source TypeScript</comment>
+    <comment xml:lang="it">Codice sorgente TypeScript</comment>
+    <comment xml:lang="ja">TypeScript ソースコード</comment>
+    <comment xml:lang="nb">TypeScript-kildekode</comment>
+    <comment xml:lang="nl">TypeScript-broncode</comment>
+    <comment xml:lang="pt">Código-fonte de TypeScript</comment>
+    <comment xml:lang="sv">TypeScript-källkod</comment>
+    <sub-class-of type="text/plain"/>
+    <generic-icon name="text-x-script"/>
+    <glob pattern="*.ts" weight="90"/>
+    <glob pattern="*.tsx" weight="10"/>
+  </mime-type>
+  <mime-type type="text/x-vb-source">
+    <comment>Visual Basic source code</comment>
+    <comment xml:lang="da">Visual Basic-kildekode</comment>
+    <comment xml:lang="de">Visual Basic-Quelltext</comment>
+    <comment xml:lang="en_GB">Visual Basic source code</comment>
+    <comment xml:lang="es">Código fuente de Visual Basic</comment>
+    <comment xml:lang="fi">Visual Basic-lähdekoodi</comment>
+    <comment xml:lang="fr">Code source Visual Basic</comment>
+    <comment xml:lang="it">Codice sorgente Visual Basic</comment>
+    <comment xml:lang="ja">Visual Basic ソースコード</comment>
+    <comment xml:lang="nb">Visual Basic-kildekode</comment>
+    <comment xml:lang="nl">Visual Basic-broncode</comment>
+    <comment xml:lang="pt">Código-fonte de Visual Basic</comment>
+    <comment xml:lang="sv">Visual Basic-källkod</comment>
+    <sub-class-of type="text/plain"/>
+    <generic-icon name="text-x-script"/>
+    <glob pattern="*.vba" weight="10"/>
+  </mime-type>
+  <mime-type type="text/x-verilog-source">
+    <comment>Verilog source code</comment>
+    <comment xml:lang="da">Verilog-kildekode</comment>
+    <comment xml:lang="de">Verilog-Quelltext</comment>
+    <comment xml:lang="en_GB">Verilog source code</comment>
+    <comment xml:lang="es">Código fuente de Verilog</comment>
+    <comment xml:lang="fi">Verilog-lähdekoodi</comment>
+    <comment xml:lang="fr">Code source Verilog</comment>
+    <comment xml:lang="it">Codice sorgente Verilog</comment>
+    <comment xml:lang="ja">Verilog ソースコード</comment>
+    <comment xml:lang="nb">Verilog-kildekode</comment>
+    <comment xml:lang="nl">Verilog-broncode</comment>
+    <comment xml:lang="pt">Código-fonte de Verilog</comment>
+    <comment xml:lang="sv">Verilog-källkod</comment>
+    <sub-class-of type="text/plain"/>
+    <generic-icon name="text-x-script"/>
+    <glob pattern="*.vh" weight="10"/>
+  </mime-type>
+  <mime-type type="text/x-visual-prolog-other-source">
+    <comment>Source code</comment>
+    <comment xml:lang="da">Kildekode</comment>
+    <comment xml:lang="de">Quelltext</comment>
+    <comment xml:lang="en_GB">Source code</comment>
+    <comment xml:lang="es">Código fuente</comment>
+    <comment xml:lang="fi">Lähdekoodi</comment>
+    <comment xml:lang="fr">Code source</comment>
+    <comment xml:lang="it">Codice sorgente</comment>
+    <comment xml:lang="ja">ソースコード</comment>
+    <comment xml:lang="nb">Kildekode</comment>
+    <comment xml:lang="nl">Broncode</comment>
+    <comment xml:lang="pt">Código-fonte</comment>
+    <comment xml:lang="sv">Källkod</comment>
+    <sub-class-of type="text/plain"/>
+    <generic-icon name="text-x-generic"/>
+    <glob pattern="*.pro" weight="10"/>
+    <glob pattern="*.i" weight="10"/>
+    <glob pattern="*.ph" weight="10"/>
+  </mime-type>
+  <mime-type type="text/x-windows-resource-other-text">
+    <comment>Text file</comment>
+    <comment xml:lang="da">Tekstfil</comment>
+    <comment xml:lang="de">Textdatei</comment>
+    <comment xml:lang="en_GB">Text file</comment>
+    <comment xml:lang="es">Archivo de texto</comment>
+    <comment xml:lang="fi">Tekstitiedosto</comment>
+    <comment xml:lang="fr">Fichier texte</comment>
+    <comment xml:lang="it">File di testo</comment>
+    <comment xml:lang="ja">テキストファイル</comment>
+    <comment xml:lang="nb">Tekstfil</comment>
+    <comment xml:lang="nl">Tekstbestand</comment>
+    <comment xml:lang="pt">Ficheiro de texto</comment>
+    <comment xml:lang="sv">Textfil</comment>
+    <sub-class-of type="text/plain"/>
+    <generic-icon name="text-x-generic"/>
+    <glob pattern="*.rc" weight="10"/>
+  </mime-type>
+  <mime-type type="text/x-zig">
+    <comment>Zig source code</comment>
+    <comment xml:lang="da">Zig-kildekode</comment>
+    <comment xml:lang="de">Zig-Quelltext</comment>
+    <comment xml:lang="en_GB">Zig source code</comment>
+    <comment xml:lang="es">Código fuente de Zig</comment>
+    <comment xml:lang="fi">Zig-lähdekoodi</comment>
+    <comment xml:lang="fr">Code source Zig</comment>
+    <comment xml:lang="it">Codice sorgente Zig</comment>
+    <comment xml:lang="ja">Zig ソースコード</comment>
+    <comment xml:lang="nb">Zig-kildekode</comment>
+    <comment xml:lang="nl">Zig-broncode</comment>
+    <comment xml:lang="pt">Código-fonte de Zig</comment>
+    <comment xml:lang="sv">Zig-källkod</comment>
+    <sub-class-of type="text/plain"/>
+    <generic-icon name="text-x-script"/>
+    <glob pattern="*.zig" weight="10"/>
+    <glob pattern="*.zon" weight="10"/>
+  </mime-type>
+  <mime-type type="application/x-perl">
+    <glob pattern="*.plx" weight="10"/>
+  </mime-type>
+  <mime-type type="application/x-php">
+    <glob pattern="*.phtml" weight="10"/>
+  </mime-type>
+  <mime-type type="application/x-ruby">
+    <glob pattern="*.rbw" weight="10"/>
+  </mime-type>
+  <mime-type type="application/x-shellscript">
+    <glob pattern="*.bash" weight="10"/>
+    <glob pattern="*.bsh" weight="10"/>
+  </mime-type>
+  <mime-type type="application/xml">
+    <glob pattern="*.xaml" weight="10"/>
+    <glob pattern="*.mxml" weight="10"/>
+    <glob pattern="*.xsml" weight="10"/>
+    <glob pattern="*.wsdl" weight="10"/>
+    <glob pattern="*.sxbl" weight="10"/>
+    <glob pattern="*.sitemap" weight="10"/>
+    <glob pattern="*.plist" weight="10"/>
+    <glob pattern="*.slnx" weight="10"/>
+    <glob pattern="*.targets" weight="10"/>
+    <glob pattern="*.vcproj" weight="10"/>
+    <glob pattern="*.vcxproj" weight="10"/>
+    <glob pattern="*.csproj" weight="10"/>
+    <glob pattern="*.csxproj" weight="10"/>
+    <glob pattern="*.vbproj" weight="10"/>
+    <glob pattern="*.dbproj" weight="10"/>
+    <glob pattern="*.dproj" weight="10"/>
+    <glob pattern="*.wxs" weight="10"/>
+    <glob pattern="*.wixproj" weight="10"/>
+    <glob pattern="*.ilproj" weight="10"/>
+  </mime-type>
+  <mime-type type="text/html">
+    <glob pattern="*.shtml" weight="10"/>
+    <glob pattern="*.shtm" weight="10"/>
+    <glob pattern="*.hta" weight="10"/>
+  </mime-type>
+  <mime-type type="text/x-python">
+    <glob pattern="*.pyw" weight="10"/>
+  </mime-type>
+</mime-info>

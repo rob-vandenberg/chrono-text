@@ -20,9 +20,10 @@
 #include <QListWidget>
 
 // --- Version ------------------------------------------------------------
-// language_list.h 1.3.176
+// language_list.h 1.3.183
 
 // --- Version history ----------------------------------------------------
+// v1.3.183: A row can be gray
 // v1.3.176: A list as wide as the names of the languages
 // v0.1.63: A click on a tick box can leave the chosen language as it is; Normal Text has no tick box
 // v0.1.57: Initial release
@@ -39,6 +40,9 @@ public:
 
     // A click on a tick box only changes that; only a click on the name chooses the language.
     void setTicksApart(bool isApart) { m_areTicksApart = isApart; }
+    // A gray row can still be chosen; its tick box shows its state, but no click or key changes it.
+    void setGray(QListWidgetItem *item, bool isGray);
+    static bool isGray(const QListWidgetItem *item);
     // The tick box of a row, in the viewport.
     QRect tickBox(const QListWidgetItem *item) const;
 

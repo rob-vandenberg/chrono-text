@@ -30,9 +30,10 @@ class QTreeWidget;
 class QTreeWidgetItem;
 
 // --- Version ------------------------------------------------------------
-// file_types_page_windows.h 1.3.182
+// file_types_page_windows.h 1.3.183
 
 // --- Version history ----------------------------------------------------
+// v1.3.183: Every language has a tick box; an explanation about gray extensions
 // v1.3.182: Tick boxes for the languages and their extensions, and three buttons for all at once
 // v1.2.174: Initial release: Windows
 
@@ -41,8 +42,8 @@ namespace chrono_text {
 class FileCommands;
 
 // Files › File types on Windows: which extensions open with Chrono Text, for this user. A tick is what the user wants; the program beside it is
-// what Windows does now. An extension of several languages is one and the same tick. What the user chose in Windows itself is grey: a button
-// opens the page of Windows for that. It is kept by Windows, and not in the settings of the program.
+// what Windows does now. An extension of several languages is one and the same tick. What the user chose in Windows itself is gray, with an explanation: a
+// button opens the page of Windows for that. A language of which all extensions are gray is gray too. It is kept by Windows, and not in the settings of the program.
 class WindowsFileTypesPage : public SettingsPage
 {
     Q_OBJECT
@@ -53,6 +54,7 @@ public:
     QListWidget *list() const { return m_list; }
     QTreeWidget *extensions() const { return m_extensions; }
     QLabel *note() const { return m_note; }
+    QLabel *explanation() const { return m_explanation; }
     QPushButton *selectAll() const { return m_all; }
     QPushButton *selectNone() const { return m_none; }
     QPushButton *selectUnused() const { return m_unused; }
@@ -75,6 +77,7 @@ private:
 
     void readWindows();
     void forgetWhatIsDone();
+    bool canChange(const QString &extension) const;
     bool isWanted(const QString &extension) const;
     void want(const QString &extension, bool isWanted);
     // Goes through all extensions that can be ticked: the function says what each one gets, or leaves it.
@@ -85,12 +88,14 @@ private:
     void giveRoomForPrograms();
     void showTexts();
     void showNote();
+    void showExplanation(const QStringList &extensions);
 
     FileCommands &m_files;
     std::unique_ptr<FileTypesOfWindows> m_types;
     LanguageList *m_list;
     QTreeWidget *m_extensions;
     QLabel *m_note;
+    QLabel *m_explanation;  // why extensions are gray, and how to change that in Windows
     QPushButton *m_all;
     QPushButton *m_none;
     QPushButton *m_unused;

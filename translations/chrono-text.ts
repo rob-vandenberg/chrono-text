@@ -5094,14 +5094,14 @@ Open it?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/settings_pages/file_types_page.cpp" line="+59"/>
-        <location filename="../src/settings_pages/file_types_page_windows.cpp" line="+64"/>
+        <location filename="../src/settings_pages/file_types_page.cpp" line="+60"/>
+        <location filename="../src/settings_pages/file_types_page_windows.cpp" line="+66"/>
         <source>File types</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="+8"/>
-        <location filename="../src/settings_pages/file_types_page_windows.cpp" line="+15"/>
+        <location filename="../src/settings_pages/file_types_page_windows.cpp" line="+16"/>
         <source>Open with Chrono Text</source>
         <translation type="unfinished"></translation>
     </message>
@@ -11663,17 +11663,17 @@ Keep this file in editor?</source>
 <context>
     <name>chrono_text::FileTypesPage</name>
     <message>
-        <location filename="../src/settings_pages/file_types_page.cpp" line="+97"/>
+        <location filename="../src/settings_pages/file_types_page.cpp" line="+98"/>
         <source>The desktop doesn&apos;t know Chrono Text, because it isn&apos;t installed on this computer.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+14"/>
+        <location line="+15"/>
         <source>Files: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="-3"/>
         <source>what the desktop chooses</source>
         <translation type="unfinished"></translation>
     </message>
@@ -11683,17 +11683,7 @@ Keep this file in editor?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+3"/>
-        <source>Not possible: %1. Your desktop has no kind of file for these.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location line="+2"/>
-        <source>This language has no extensions.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location line="+14"/>
+        <location line="+13"/>
         <source>The file types can&apos;t be changed: the file mimeapps.list in your settings can&apos;t be written.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -13846,19 +13836,23 @@ The settings of now would replace those in the folder.</source>
 <context>
     <name>chrono_text::WindowsFileTypesPage</name>
     <message>
-        <location filename="../src/settings_pages/file_types_page_windows.cpp" line="+177"/>
-        <location line="+31"/>
+        <location filename="../src/settings_pages/file_types_page_windows.cpp" line="+194"/>
+        <location line="+47"/>
         <source>no program chosen yet</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-29"/>
-        <location line="+30"/>
-        <source>%1 (chosen in Windows)</source>
+        <location line="-31"/>
+        <source>Grayed out extensions can&apos;t be changed here, because you already chose a program for them in Windows. To open them with Chrono Text, right-click a %1 file in File Explorer and choose &quot;Open with&quot; &gt; &quot;Choose another app&quot;. Select Chrono Text, then tick &quot;Always use this app to open %1 files&quot; and click OK (Windows 10), or click &quot;Always&quot; (Windows 11).</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-16"/>
+        <location line="+5"/>
+        <source>Grayed out extensions can&apos;t be changed here, because you already chose a program for them in Windows.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+10"/>
         <source>Windows doesn&apos;t know Chrono Text, because it isn&apos;t installed on this computer.</source>
         <translation type="unfinished"></translation>
     </message>

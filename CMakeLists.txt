@@ -1,10 +1,11 @@
 cmake_minimum_required(VERSION 3.16)
-project(chrono-text VERSION 1.3.182 LANGUAGES CXX)
+project(chrono-text VERSION 1.3.183 LANGUAGES CXX)
 
 # --- Version ------------------------------------------------------------
-# CMakeLists.txt 1.3.182
+# CMakeLists.txt 1.3.183
 
 # --- Version history ----------------------------------------------------
+# v1.3.183: The kinds of file of the package for the tests
 # v1.3.182: File types on Windows with tick boxes that work: file_types_windows, test_file_types_windows; library 7.1.100
 # v1.3.181: Smaller tabs
 # v1.3.180: Every window for files, folders, colors and printing opens where it was left
@@ -971,7 +972,7 @@ set_tests_properties(test_settings_pages PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_Q
 if(NOT WIN32)  # the kinds of files as the desktops of Linux have them
     add_executable(test_desktop_file_types tests/test_desktop_file_types.cpp)
     target_compile_options(test_desktop_file_types PRIVATE ${CHRONO_TEXT_WARNINGS})
-    target_compile_definitions(test_desktop_file_types PRIVATE LAUNCHER_PATH="${CMAKE_SOURCE_DIR}/packaging/chrono-text.desktop")
+    target_compile_definitions(test_desktop_file_types PRIVATE LAUNCHER_PATH="${CMAKE_SOURCE_DIR}/packaging/chrono-text.desktop" OUR_KINDS="${CMAKE_SOURCE_DIR}/packaging/chrono-text-file-types.xml")
     target_link_libraries(test_desktop_file_types PRIVATE chrono_text_core Qt6::Test)
     add_test(NAME test_desktop_file_types COMMAND test_desktop_file_types)
     set_tests_properties(test_desktop_file_types PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
@@ -985,6 +986,7 @@ set_tests_properties(test_list_room PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_QPA_PL
 if(NOT WIN32)  # the lists of file types as the desktops of Linux have them
     add_executable(test_file_types tests/test_file_types.cpp)
     target_compile_options(test_file_types PRIVATE ${CHRONO_TEXT_WARNINGS})
+    target_compile_definitions(test_file_types PRIVATE OUR_KINDS="${CMAKE_SOURCE_DIR}/packaging/chrono-text-file-types.xml")
     target_link_libraries(test_file_types PRIVATE chrono_text_core Qt6::Test)
     add_test(NAME test_file_types COMMAND test_file_types)
     set_tests_properties(test_file_types PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
