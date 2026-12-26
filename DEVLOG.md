@@ -917,3 +917,7 @@ The tick box "Preview" in the dialog of File › Import... (D-006), with the sha
 ## 2.0.189 (26 December 2026)
 
 The tick box "Activate theme after import" in the dialog of File › Import... (D-007), with the shared library 7.1.105. `ChronoTextParts::themeToShow()` picks the editor theme for the preview and for activating it.
+
+## 2.0.190 (26 December 2026)
+
+The window "Installing update" has a full bar with moving stripes, from the shared library 7.1.106 (its D-088).

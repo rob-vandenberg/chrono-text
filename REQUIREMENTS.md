@@ -433,7 +433,7 @@ to 4), and the owner's decisions.
    the system), User-interface scaling (50% to 200% in steps of 5%, applied when the slider is released or by an arrow key,
    the only keys that move it), Check for updates (Daily, Weekly, Monthly, Quarterly or Never, Daily at first; Check Now looks at once) and, last,
    Factory reset. The first look by itself comes a few seconds after the start, so the window never waits for it. A new version is
-   offered in a box, which can also skip it; downloading, installing and Restart each have a box of their own, and Restart leaves as Exit
+   offered in a box, which can also skip it; downloading, installing and Restart each have a box of their own (the one of installing has a full bar with moving stripes, in the colors of the theme; decision 714), and Restart leaves as Exit
    does (cpp-application-requirements.md, section 11). "Delete All Settings" asks first, in words that say what is deleted (every setting, the keyboard shortcuts, custom texts, own keywords and extensions, and the changes to the shipped themes) and what is kept (files, unsaved texts and own themes); Reset deletes the settings file and the changes to the shipped themes, and starts the program
    again, once the old one is gone. The open tabs and their unsaved changes come back.
 6. Regional Formats, between Search and Languages (the sidebar: General, Text area, Editing, Window, Files, Search, Regional Formats, Languages,
