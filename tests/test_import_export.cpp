@@ -76,9 +76,10 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// test_import_export.cpp 2.0.189
+// test_import_export.cpp 2.0.191
 
 // --- Version history ----------------------------------------------------
+// v2.0.191: The title bar of the Import window names the file; library 7.1.107
 // v2.0.189: Activate theme after import in File > Import...; library 7.1.105
 // v2.0.187: One import and one export for every Chrono program
 // v1.3.186: High-contrast light and dark, borders in themes
@@ -713,7 +714,17 @@ void TestImportExport::severalFiles()
     file("c.json", 130);
     choosesFiles({"a.json", "b.json", "c.json"});
     // One after the other; Cancel ends it.
-    during({take(), take(), [](QWidget *window) { window->close(); }}, [this] { m_window->actionFor(Command::Import)->trigger(); });
+    QStringList titles;
+    const auto takeNext = [&titles](QWidget *window) {
+        titles << window->windowTitle();
+        take()(window);
+    };
+    during({takeNext, takeNext, [&titles](QWidget *window) {
+                titles << window->windowTitle();
+                window->close();
+            }},
+           [this] { m_window->actionFor(Command::Import)->trigger(); });
+    QCOMPARE(titles, QStringList({"Import - a.json", "Import - b.json", "Import - c.json"}));
     QCOMPARE(m_appearance->scale(), 120);
     QCOMPARE(m_settings->value("appearance/scale").toInt(), 120);
 }

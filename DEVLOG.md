@@ -921,3 +921,7 @@ The tick box "Activate theme after import" in the dialog of File › Import... (
 ## 2.0.190 (26 December 2026)
 
 The window "Installing update" has a full bar with moving stripes, from the shared library 7.1.106 (its D-088).
+
+## 2.0.191 (26 December 2026)
+
+The title bar of the Import window names the file, from the shared library 7.1.107 (its D-089).
