@@ -28,6 +28,7 @@
 #include "import_export/added_shortcuts.h"
 #include "import_export/keybindings_file.h"
 #include "import_export/older_export.h"
+#include "import_export/reference_program.h"
 #include "import_export/theme_object.h"
 #include "keyboard_commands.h"
 #include "settings_pages/theme_choice_page.h"
@@ -44,9 +45,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// chrono_text_parts.cpp 2.0.189
+// chrono_text_parts.cpp 2.0.193
 
 // --- Version history ----------------------------------------------------
+// v2.0.193: Three files with shortcuts for Import... in Keyboard Shortcuts
 // v2.0.189: Activate theme after import in File > Import...; library 7.1.105
 // v2.0.188: Preview in File > Import...; library 7.1.104
 // v2.0.187: New: one import and one export for every Chrono program
@@ -158,6 +160,7 @@ std::optional<CFoundFile> ChronoTextParts::findOther(const QString &path, const 
         const QString name = QFileInfo(path).completeBaseName();
         if (theme_files::from(content, theme_folder::fileOf(name))) {
             found.kind = CFoundFile::Kind::OtherTheme;
+            found.program = reference_program::name;
             found.content.setEditorThemes({{name, theme_object::ofOlder(content)}});
             return found;
         }

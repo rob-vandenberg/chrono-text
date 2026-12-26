@@ -441,3 +441,5 @@ C++20, Qt 6 Widgets, built with CMake.
     Scintilla draws the current line with a background or a frame, never both, so `TextArea` (`src/documents/text_area`) paints the frame itself after Scintilla has painted.
 231. `ExistingThemeDialog` (`src/theme_editor/`) is the one question for an imported theme whose name exists. Every import asks it with `fileFor()`, which gives the name of the file, or nothing. Settings from the same file
     that choose a renamed theme get the new name (`ChronoTextParts::nameThemes`).
+232. The three files with shortcuts stand in `data/keyboard-shortcuts/` under neutral names; CMakeLists.txt puts them in `keyboard-shortcuts/` beside the program under the names that the user sees. The name of the reference program stands in `src/import_export/reference_program.h` only, and CMakeLists.txt reads it there.
+    They were made once from the default keys, `ready_made_shortcuts` and the descriptions of the reference program. A changed default key also changes `chrono-text.json` and `DIFFERENCES.md`: `test_shortcut_sets` fails until the first one follows.

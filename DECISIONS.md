@@ -9,3 +9,4 @@ Every design decision approved by the owner, one file per decision in `decisions
 5. [D-005](decisions/D-005.md) One import and one export (25 December 2026).
 6. [D-006](decisions/D-006.md) Preview in the import (26 December 2026).
 7. [D-007](decisions/D-007.md) Activate theme after import (26 December 2026).
+8. [D-008](decisions/D-008.md) Three files with shortcuts (26 December 2026).

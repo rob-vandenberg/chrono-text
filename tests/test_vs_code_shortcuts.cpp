@@ -54,9 +54,10 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// test_vs_code_shortcuts.cpp 2.0.187
+// test_vs_code_shortcuts.cpp 2.0.193
 
 // --- Version history ----------------------------------------------------
+// v2.0.193: Three files with shortcuts for Import... in Keyboard Shortcuts
 // v2.0.187: One import and one export for every Chrono program
 // v1.2.172: Also runs on Windows
 // v1.2.156: The boxes are a CDialogBox
@@ -101,8 +102,8 @@ private:
     CShortcutsWindow *open();
     // It comes in only with a file that changes something; this one has nothing for Chrono Text.
     void useSet() { importFile(R"([{"key": "f9", "command": "something.we.do.not.have"}])", {"Yes", "OK"}); }
-    // Import... in Keyboard Shortcuts; the buttons answer the messages.
-    void importFile(const QByteArray &text, const QStringList &buttons);
+    // Import... in Keyboard Shortcuts: first its window, unless the file is damaged, then the buttons answer the messages.
+    void importFile(const QByteArray &text, const QStringList &buttons, bool isDamaged = false);
     QString shown(const QString &id) const { return KeyboardCommands::keysText(m_window->keyboardCommands().keys(id)); }
     void setKeys(const QString &id, const QList<QKeySequence> &keys) { m_window->keyboardCommands().setKeys({{id, keys}}); }
 
@@ -218,12 +219,21 @@ CShortcutsWindow *TestVsCodeShortcuts::open()
     return m_preferences->shortcutsWindow();
 }
 
-void TestVsCodeShortcuts::importFile(const QByteArray &text, const QStringList &buttons)
+void TestVsCodeShortcuts::importFile(const QByteArray &text, const QStringList &buttons, bool isDamaged)
 {
     write("keys.txt", text);  // the name says nothing
     CShortcutsWindow *window = open();
     m_preferences->importExport().setFileDialogs({[this](QWidget *, const QString &) { return QStringList{at("keys.txt")}; }, {}});
     std::vector<Step> steps;
+    if (!isDamaged) {
+        steps.push_back([](QWidget *shown) {
+            auto *importing = qobject_cast<CPartsDialog *>(shown);
+            QVERIFY(importing != nullptr);
+            QCOMPARE(importing->chosen(), QList<chrono::FilePart>{chrono::FilePart::Shortcuts});
+            importing->actionButton()->click();
+            shown->close();  // Cancel at the question comes back to it
+        });
+    }
     for (const QString &button : buttons)
         steps.push_back(press(button));
     during(steps, [window] { window->importButton()->click(); });
@@ -528,7 +538,7 @@ void TestVsCodeShortcuts::aDamagedFile()
 {
     for (const char *text : {"[{\"key\": \"f9\", \"command\": \"undo\"}", "[{\"key\": \"f9\", \"command\": \"undo\"}] /* no end", "// nothing yet\n[\n]", "[1, 2]",
                              "{\"key\": \"f9\", \"command\": \"undo\"}", "[{\"key\": \"f9\",, \"command\": \"undo\"}]"}) {
-        importFile(text, {"OK"});
+        importFile(text, {"OK"}, true);
         QVERIFY2(m_messages.last().startsWith("This file has nothing that Chrono Text can import, or it is damaged."), text);
         QVERIFY(!m_preferences->shortcutsWindow()->hasChanges());
     }

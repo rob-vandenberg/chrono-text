@@ -76,9 +76,10 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// test_import_export.cpp 2.0.191
+// test_import_export.cpp 2.0.193
 
 // --- Version history ----------------------------------------------------
+// v2.0.193: Three files with shortcuts for Import... in Keyboard Shortcuts
 // v2.0.191: The title bar of the Import window names the file; library 7.1.107
 // v2.0.189: Activate theme after import in File > Import...; library 7.1.105
 // v2.0.187: One import and one export for every Chrono program
@@ -400,7 +401,7 @@ void TestImportExport::theShortcutsFile()
     m_window->keyboardCommands().saveKeys();
     m_preferences->openShortcuts();
     window = m_preferences->shortcutsWindow();
-    during({press("OK")}, [window] { importFile(window); });
+    during({take(), press("OK")}, [window] { importFile(window); });
     QCOMPARE(m_messages.last(), QString("Shortcuts taken over: 6."));
     QCOMPARE(shown(save), QString("F9 Ctrl+Alt+F9"));
     QCOMPARE(shown("File/Open..."), QString());
@@ -414,7 +415,7 @@ void TestImportExport::theShortcutsFile()
     QTRY_VERIFY(m_preferences->shortcutsWindow() == nullptr);
     m_preferences->openShortcuts();
     window = m_preferences->shortcutsWindow();
-    during({press("OK")}, [window] { importFile(window); });
+    during({take(), press("OK")}, [window] { importFile(window); });
     window->okButton()->click();
     start();
     QCOMPARE(shown(save), QString("F9 Ctrl+Alt+F9"));
@@ -865,7 +866,7 @@ void TestImportExport::aDamagedShortcutsFile()
     }
     // A whole one is a change in the window, as any other.
     write("shortcuts.xml", good + "</NotepadPlus>");
-    during({press("OK")}, [window] { importFile(window); });
+    during({take(), press("OK")}, [window] { importFile(window); });
     QCOMPARE(shown(save), QString("F9"));
     QVERIFY(window->hasChanges());
     during({press("Discard")}, [window] { window->cancelButton()->click(); });

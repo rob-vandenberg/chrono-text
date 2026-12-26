@@ -1,10 +1,11 @@
 cmake_minimum_required(VERSION 3.16)
-project(chrono-text VERSION 2.0.192 LANGUAGES CXX)
+project(chrono-text VERSION 2.0.193 LANGUAGES CXX)
 
 # --- Version ------------------------------------------------------------
-# CMakeLists.txt 2.0.192
+# CMakeLists.txt 2.0.193
 
 # --- Version history ----------------------------------------------------
+# v2.0.193: Three files with shortcuts for Import... in Keyboard Shortcuts, test_shortcut_sets; library 7.1.109
 # v2.0.192: Preferences and Keyboard Shortcuts are as small as 760 x 600 in every language; test_smallest_window; library 7.1.108
 # v2.0.191: The title bar of the Import window names the file; library 7.1.107
 # v2.0.190: Moving stripes while an update is installed; library 7.1.106
@@ -238,8 +239,8 @@ if(POLICY CMP0135)
     cmake_policy(SET CMP0135 NEW)  # the files of the archive get the time of the download
 endif()
 FetchContent_Declare(chrono_cpp_library
-    URL https://github.com/rob-vandenberg/chrono-cpp-library/archive/refs/tags/7.1.108.tar.gz
-    URL_HASH SHA256=d829dea41ce988c7ab5db7d0770b5ac357af3a717905197ccfc1e0ad6286f4f5)
+    URL https://github.com/rob-vandenberg/chrono-cpp-library/archive/refs/tags/7.1.109.tar.gz
+    URL_HASH SHA256=2d87b09efb4374ea3ae8817363950d76a20b9c518fd6d4890b44802377f707c2)
 if(NOT DEFINED FETCHCONTENT_SOURCE_DIR_CHRONO_CPP_LIBRARY AND EXISTS "${CMAKE_SOURCE_DIR}/../chrono-cpp-library/CMakeLists.txt")
     set(FETCHCONTENT_SOURCE_DIR_CHRONO_CPP_LIBRARY "${CMAKE_SOURCE_DIR}/../chrono-cpp-library")
 endif()
@@ -653,6 +654,16 @@ add_custom_command(TARGET chrono-text POST_BUILD
     COMMAND ${CMAKE_COMMAND} -E make_directory "$<TARGET_FILE_DIR:chrono-text>/fonts"
     COMMAND ${CMAKE_COMMAND} -E copy_if_different ${CHRONO_TEXT_JAPANESE_FONTS} "$<TARGET_FILE_DIR:chrono-text>/fonts" VERBATIM)
 install(FILES ${CHRONO_TEXT_JAPANESE_FONTS} DESTINATION fonts)
+# The files with shortcuts for Import... in Keyboard Shortcuts, beside the program in keyboard-shortcuts/. One has the name of the reference program, which
+# stands in one source file only.
+set(CHRONO_TEXT_NAME_FILE "${PROJECT_SOURCE_DIR}/src/import_export/reference_program.h")
+set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS "${CHRONO_TEXT_NAME_FILE}")
+file(STRINGS "${CHRONO_TEXT_NAME_FILE}" CHRONO_TEXT_REFERENCE_NAME REGEX "QString name = ")
+string(REGEX REPLACE "^.*\"(.+)\".*$" "\\1" CHRONO_TEXT_REFERENCE_NAME "${CHRONO_TEXT_REFERENCE_NAME}")
+configure_file(data/keyboard-shortcuts/chrono-text.json "${CMAKE_BINARY_DIR}/keyboard-shortcuts/Chrono Text.json" COPYONLY)
+configure_file(data/keyboard-shortcuts/vs-code.json "${CMAKE_BINARY_DIR}/keyboard-shortcuts/VS Code.json" COPYONLY)
+configure_file(data/keyboard-shortcuts/reference-program.json "${CMAKE_BINARY_DIR}/keyboard-shortcuts/${CHRONO_TEXT_REFERENCE_NAME}.json" COPYONLY)
+install(DIRECTORY "${CMAKE_BINARY_DIR}/keyboard-shortcuts" DESTINATION .)
 if(WIN32)
     include(cmake/windows_program.cmake)
     chrono_text_make_windows_program(chrono-text)
@@ -955,6 +966,11 @@ target_compile_options(test_vs_code_shortcuts PRIVATE ${CHRONO_TEXT_WARNINGS})
 target_link_libraries(test_vs_code_shortcuts PRIVATE chrono_text_core Qt6::Test)
 add_test(NAME test_vs_code_shortcuts COMMAND test_vs_code_shortcuts)
 set_tests_properties(test_vs_code_shortcuts PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+add_executable(test_shortcut_sets tests/test_shortcut_sets.cpp)
+target_compile_options(test_shortcut_sets PRIVATE ${CHRONO_TEXT_WARNINGS})
+target_link_libraries(test_shortcut_sets PRIVATE chrono_text_core Qt6::Test)
+add_test(NAME test_shortcut_sets COMMAND test_shortcut_sets)
+set_tests_properties(test_shortcut_sets PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
 
 add_executable(test_import_export tests/test_import_export.cpp)
 target_compile_options(test_import_export PRIVATE ${CHRONO_TEXT_WARNINGS})

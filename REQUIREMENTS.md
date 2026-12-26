@@ -750,7 +750,7 @@ to 4), and the owner's decisions.
 17. "Import..." and "Export..." stand below the list of sections on every page of this window and of Keyboard Shortcuts, together as wide as the list, and start
    with the part of that window. See Import and Export.
 
-### Import and Export (the File menu, Preferences, Keyboard Shortcuts and the Theme Editor; decisions 705 to 711)
+### Import and Export (the File menu, Preferences, Keyboard Shortcuts and the Theme Editor; decisions 705 to 711 and 722)
 
 One import and one export, the same in every Chrono program; they come from the shared library.
 
@@ -765,10 +765,10 @@ One import and one export, the same in every Chrono program; they come from the 
    4. Files of every earlier version still count with all that is in them, and so does every other kind that could be imported: a theme file, one in the reference program's format, one of VS Code, and the shortcuts files of 7 and 9.
    5. A file holds values only: nothing in it can make the program run or open something, and a theme gets no other place than the folder of the themes.
 2. Import, for every file whatever kind it is. The program recognizes it by what is in it, never by its name. The title bar names the file with its extension, without its folder: "Import - dark_modern.json" (decision 719); the messages have the title "Import". The first line says what it is, such as "This file was made by Chrono Text. You can import these parts:" or "This is a theme for VS Code. You can
-   import these parts:", with a tick box for each part below it, and the buttons Import and Cancel.
+   import these parts:" (a theme in the format of the reference program is called by the real name of that program, in every language), with a tick box for each part below it, and the buttons Import and Cancel.
    1. A part shows only when the file holds it, Chrono Text has it, and it is meant for Chrono Text; one that doesn't fit isn't there at all. Settings and shortcuts are only for the program that made them, the UI theme and editor themes for every one that has them. A line says
       what can't be used, such as "Its settings and keyboard shortcuts can't be used in Chrono Text." When nothing fits, only that message comes. A file that can't be read, is damaged or has nothing for Chrono Text gives a message and changes nothing.
-   2. Ticked at first: from File › Import... everything; from the button in a window only the part of that window (Preferences: Settings; "Import Theme...": User-interface theme; Theme Editor: Editor themes; Keyboard Shortcuts: Keyboard shortcuts). When the file holds only that part, the dialog is skipped.
+   2. Ticked at first: from File › Import... everything; from the button in a window only the part of that window (Preferences: Settings; "Import Theme...": User-interface theme; Theme Editor: Editor themes; Keyboard Shortcuts: Keyboard shortcuts). When the file holds only that part, the dialog is skipped, except in Keyboard Shortcuts, where it always shows.
    3. From File › Import... the import counts at once. In a window its own part waits for Apply or OK, and Cancel with Discard puts it back; the other parts that the user ticked count at once. Unsaved changes in the windows of those parts are asked about first.
       The Theme Editor shows the imported theme, the last one of several; New and Delete ask about waiting ones first.
    4. Several files come one after another, each with its own dialog; Cancel ends the import.
@@ -797,6 +797,10 @@ One import and one export, the same in every Chrono program; they come from the 
    4. The keys in use are those that the window shows, also when they aren't applied yet. Cancel brings everything back.
    5. After every import of shortcuts a message says how many were taken over, then "Not taken over:" with the reasons, and "Lost their key:" with each command that lost keys to another one, or to a key
       that does nothing now, and those keys. At most 15 lines for each list, then "and 8 more"; an empty list isn't there.
+   6. Three files with shortcuts come with the program (decision 722), in the folder "keyboard-shortcuts" beside it: "Chrono Text.json" (the default keys), "VS Code.json" (its default keys for the commands that both have, those of 8) and one with the real name of the reference program (its default keys
+      for the commands that both have, those of the text area included). They are export files with nothing but shortcuts: no settings, themes, custom texts or macros. A command without a key in a set isn't in its file, so that a set takes a key away only when it needs that key itself. They are
+      imported as any other file: what they bring overwrites and the rest stays, also after another set. `data/keyboard-shortcuts/DIFFERENCES.md` lists what differs.
+   7. Import... in Keyboard Shortcuts opens the folder with these files the first time, and later the folder last used with this button, which is remembered apart from that of the other imports. When that folder is gone, the one with the files again. An export never proposes the folder with the files by itself.
 7. The shortcuts file of the reference program is taken by File › Import... and by Keyboard Shortcuts. It holds only what was changed there, so it adds: those commands get their new keys, every other command
    and the custom texts stay. It is recognized by itself, and nothing on the screen names the program.
    1. The checks of Keyboard Shortcuts count, for the result of the whole file: a reserved key and a key that types text aren't taken over. A key that another command has goes to the command of the file, as in 6.1.

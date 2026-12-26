@@ -53,6 +53,7 @@
 #include "theme_editor/theme_editor_window.h"
 
 #include <QApplication>
+#include <QDir>
 #include <QEvent>
 #include <QFileDialog>
 #include <QLocale>
@@ -65,9 +66,10 @@
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// preferences.cpp 2.0.187
+// preferences.cpp 2.0.193
 
 // --- Version history ----------------------------------------------------
+// v2.0.193: Three files with shortcuts for Import... in Keyboard Shortcuts
 // v2.0.187: One import and one export for every Chrono program
 // v1.3.186: Two kinds of high contrast, and Custom with the UI colors of an imported VS Code theme
 // v1.2.174: Paths are shown as Windows writes them
@@ -178,6 +180,8 @@ void Preferences::makeImportExport()
                                            .settleMacros = [this] { return m_macros == nullptr || m_macros->settleChanges(); }};
     m_importExport = std::make_unique<CImportExport>(
         std::make_unique<ChronoTextParts>(m_settings, *this, preferences, shortcuts, m_mainWindow.keyboardCommands(), *m_mainWindow.textStyler(), windows), &m_settings);
+    // CMakeLists.txt puts them there, and the packages have them there.
+    m_importExport->setShortcutFilesFolder(QDir(QCoreApplication::applicationDirPath()).filePath(QStringLiteral("keyboard-shortcuts")));
 }
 
 Preferences::~Preferences() = default;

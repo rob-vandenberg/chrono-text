@@ -6,9 +6,10 @@
 # Copyright (C) 2026 Rob Vandenberg
 #
 # --- Version ------------------------------------------------------------
-# package-check.sh 1.3.185
+# package-check.sh 2.0.193
 #
 # --- Version history ----------------------------------------------------
+# v2.0.193: The three files with shortcuts
 # v1.3.185: The desktop entry names plain text alone
 # v1.3.183: The kinds of file that desktops don't know
 # v1.3.178: The desktop entry has its comment in every language
@@ -59,6 +60,12 @@ done
 for file in NotoSansJP-Regular.otf NotoSansJP-Bold.otf; do
     [ -s "/opt/chrono-text/fonts/$file" ] || { echo "THE JAPANESE FONT fonts/$file IS MISSING"; exit 1; }
 done
+# Those of Chrono Text, of VS Code and of the reference program.
+SHORTCUTS=/opt/chrono-text/keyboard-shortcuts
+for file in "Chrono Text.json" "VS Code.json"; do
+    [ -s "$SHORTCUTS/$file" ] || { echo "THE SHORTCUTS keyboard-shortcuts/$file ARE MISSING"; exit 1; }
+done
+[ "$(grep -l '"Keyboard shortcuts"' "$SHORTCUTS"/*.json | wc -l)" -eq 3 ] || { echo "THERE ARE NOT THREE FILES WITH SHORTCUTS"; exit 1; }
 [ -s /opt/chrono-text/licences/cascadia-fonts/OFL.txt ] || { echo "THE LICENCE OF CASCADIA IS MISSING"; exit 1; }
 [ -s /opt/chrono-text/licences/source-code-pro-fonts/LICENSE.md ] || { echo "THE LICENCE OF SOURCE CODE PRO IS MISSING"; exit 1; }
 [ -s /opt/chrono-text/licences/roboto-mono-fonts/OFL.txt ] || { echo "THE LICENCE OF ROBOTO MONO IS MISSING"; exit 1; }
