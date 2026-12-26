@@ -44,9 +44,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// chrono_text_parts.cpp 2.0.188
+// chrono_text_parts.cpp 2.0.189
 
 // --- Version history ----------------------------------------------------
+// v2.0.189: Activate theme after import in File > Import...; library 7.1.105
 // v2.0.188: Preview in File > Import...; library 7.1.104
 // v2.0.187: New: one import and one export for every Chrono program
 
@@ -183,39 +184,51 @@ void ChronoTextParts::preview(const CFoundFile &file, const QList<FilePart> &par
 {
     // The UI theme comes first: it can change the mode.
     CWindowParts::preview(file, parts);
-    m_styler.showPreview(parts.contains(FilePart::EditorThemes) ? toPreview(file.content) : std::nullopt);
+    std::optional<TextTheme> shown;
+    if (const QString name = themeToShow(file, parts); !name.isEmpty())
+        shown = layered_theme::complete(*theme_object::read(file.content.editorThemes().value(name).toObject(), theme_folder::fileOf(name)));
+    m_styler.showPreview(shown);
 }
 
-std::optional<TextTheme> ChronoTextParts::toPreview(const chrono::ExportFile &file) const
+QString ChronoTextParts::themeToShow(const CFoundFile &file, const QList<FilePart> &parts) const
 {
-    const TextMode mode = m_styler.mode();
+    if (!parts.contains(FilePart::EditorThemes))
+        return {};
+    const std::optional<chrono::ColourTable> colors = parts.contains(FilePart::UiTheme) ? coloursOf(file) : std::nullopt;
+    const TextMode mode = colors ? textModeOf(*colors) : m_styler.mode();
     const bool isDark = mode == TextMode::Dark || mode == TextMode::HighContrastDark;
-    const QString chosen = text_themes::savedName(file.settings(programName()).value(themeKeyOf(mode)).toString());
-    std::optional<LayeredTheme> best;
-    const QJsonObject themes = file.editorThemes();
+    const QString chosen = text_themes::savedName(file.content.settings(programName()).value(themeKeyOf(mode)).toString());
+    QString best;
+    bool isBestDark = false;
+    const QJsonObject themes = file.content.editorThemes();
     for (auto each = themes.begin(); each != themes.end(); ++each) {
         const std::optional<LayeredTheme> theme = theme_object::read(each.value().toObject(), theme_folder::fileOf(each.key()));
         if (!theme)
             continue;
         if (fileNamed(each.key()) == chosen)
-            return layered_theme::complete(*theme);
-        if (!best || (best->isDark != isDark && theme->isDark == isDark))
-            best = theme;
+            return each.key();
+        if (best.isEmpty() || (isBestDark != isDark && theme->isDark == isDark)) {
+            best = each.key();
+            isBestDark = theme->isDark;
+        }
     }
-    return best ? std::optional(layered_theme::complete(*best)) : std::nullopt;
+    return best;
 }
 
 bool ChronoTextParts::prepare(CFoundFile &file, const CChosenParts &chosen)
 {
     const bool isFromThemeEditor = chosen.waiting == FilePart::EditorThemes;
     const bool hasThemes = chosen.parts.contains(FilePart::EditorThemes);
+    const bool isActivated = chosen.themes == CChosenParts::Themes::Activated;
+    // Before anything changes: the one that Preview shows.
+    m_toActivate = isActivated ? themeToShow(file, chosen.parts) : QString();
     if (ThemeEditorWindow *editor = m_windows.themeEditor(); editor != nullptr && (hasThemes || chosen.parts.contains(FilePart::Settings))) {
         // An import shows other themes, which the Theme Editor would hide: it closes, unless the import comes from there.
         if (!(isFromThemeEditor ? chosen.isNext || editor->settleChanges() : m_windows.closeThemeEditor()))
             return false;
     }
-    if (hasThemes && file.kind == CFoundFile::Kind::VsCodeTheme) {
-        // It is chosen for its mode, which Preferences shows too.
+    if (hasThemes && (isActivated || (chosen.themes == CChosenParts::Themes::Chosen && file.kind == CFoundFile::Kind::VsCodeTheme))) {
+        // It is chosen for a mode, which Preferences shows too.
         CSettingsWindow *open = preferences().open();
         if (!(isFromThemeEditor ? m_windows.closePreferences() : open == nullptr || open->settleChanges()))
             return false;
@@ -238,11 +251,12 @@ QString ChronoTextParts::fileFor(const QString &name, const QStringList &names, 
     return ask.exec() == QDialog::Accepted ? theme_folder::fileOf(ask.name()) : QString();
 }
 
-void ChronoTextParts::nameThemes(CFoundFile &file, QWidget *over) const
+void ChronoTextParts::nameThemes(CFoundFile &file, QWidget *over)
 {
     QStringList names = m_styler.themeNames();  // also those that this import adds
     QMap<QString, QString> newNames;
     QJsonObject named;
+    QString toActivate;
     const QJsonObject themes = file.content.editorThemes();
     for (auto each = themes.begin(); each != themes.end(); ++each) {
         const QString own = fileFor(each.key(), names, over);
@@ -251,7 +265,10 @@ void ChronoTextParts::nameThemes(CFoundFile &file, QWidget *over) const
         named.insert(own, each.value());
         names += own;
         newNames.insert(fileNamed(each.key()), own);
+        if (each.key() == m_toActivate)
+            toActivate = own;
     }
+    m_toActivate = toActivate;  // none when it is left out
     file.content.setEditorThemes(named);
     // The settings of the same file choose the themes by their files.
     QJsonObject settings = file.content.settings(programName());
@@ -280,11 +297,31 @@ QStringList ChronoTextParts::take(FilePart part, const CFoundFile &file, const C
         return {};
     }
     const Themes saved = save(themes, failed);
-    if (isForItsMode && !saved.empty())
-        choose(saved);
+    const auto isSaved = [&saved](const QString &file) { return std::any_of(saved.begin(), saved.end(), [&file](const auto &each) { return each.first == file; }); };
+    if (!isSaved(m_toActivate))
+        m_toActivate.clear();
+    if (isForItsMode && chosen.themes == CChosenParts::Themes::Chosen) {
+        QMap<TextMode, QString> toChoose;
+        for (const auto &[file, theme] : saved)
+            toChoose.insert(theme.isDark ? TextMode::Dark : TextMode::Light, file);
+        choose(toChoose);
+    }
     return {};
 }
 
+void ChronoTextParts::activate(QStringList &failed)
+{
+    // The UI theme comes first: it can change the mode.
+    CWindowParts::activate(failed);
+    const QString file = std::exchange(m_toActivate, QString());
+    if (file.isEmpty())
+        return;
+    const TextMode mode = m_styler.mode();
+    const QString before = m_styler.modeThemes().of(mode);
+    choose({{mode, file}});
+    if (!isKept(failed))
+        choose({{mode, before}});
+}
 QStringList ChronoTextParts::takeSettingsBesideEditor(CFoundFile file, const CChosenParts &chosen, QStringList &failed)
 {
     // Themes that wait in the Theme Editor have no file yet: they are chosen when they are saved, and until then the mode keeps its theme.
@@ -322,12 +359,14 @@ ChronoTextParts::Themes ChronoTextParts::save(const Themes &themes, QStringList 
     return saved;
 }
 
-void ChronoTextParts::choose(const Themes &themes)
+void ChronoTextParts::choose(const QMap<TextMode, QString> &themes)
 {
+    if (themes.isEmpty())
+        return;
     with(preferences(), [&themes](CSettingsWindow &window) {
         CImportedSettings settings = window.inUse();
-        for (const auto &[file, theme] : themes)
-            settings.values.insert(themeKeyOf(theme.isDark ? TextMode::Dark : TextMode::Light), file);
+        for (auto each = themes.begin(); each != themes.end(); ++each)
+            settings.values.insert(themeKeyOf(each.key()), each.value());
         window.use(settings);
         window.apply();
     });

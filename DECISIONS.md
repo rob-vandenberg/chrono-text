@@ -8,3 +8,4 @@ Every design decision approved by the owner, one file per decision in `decisions
 4. [D-004](decisions/D-004.md) High contrast, VS Code themes, and parts of the text area per language (25 December 2026).
 5. [D-005](decisions/D-005.md) One import and one export (25 December 2026).
 6. [D-006](decisions/D-006.md) Preview in the import (26 December 2026).
+7. [D-007](decisions/D-007.md) Activate theme after import (26 December 2026).

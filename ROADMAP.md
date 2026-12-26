@@ -33,7 +33,7 @@ The rows stand in the order of building; a number only names a step.
 | 26 | Themes of our own, Chrono Dark and Chrono Light, with standard colors that all languages follow. All color themes that come with the program are made new, from a list of their basic colors. Import of themes of another editor, as it exports them. Each theme file says whether it is light or dark, and the choice of the light or dark theme lists only that kind | Done |
 | 27 | Three sets of shortcuts to choose from: those of the reference program, those of VS Code, and a set of our own in which the easiest keys go to what is used most | Not started |
 | 28 | Check for updates and install them, as code shared by every Chrono program | Done (1.0.135; a box for each step in 1.2.156) |
-| 42 | One import and one export, the same in every Chrono program, with all parts in one file (decisions 705 to 711) | Done (2.0.187); with a preview of the themes (2.0.188) |
+| 42 | One import and one export, the same in every Chrono program, with all parts in one file (decisions 705 to 711) | Done (2.0.187); with a preview of the themes (2.0.188) and the choice to activate them (2.0.189) |
 | 40 | Messages in the space above the buttons of a window, where a window has one | Done (1.2.162) |
 | 17 | User Defined Languages (`userDefineLang.xml`) | Not started |
 | 18 | Compare: comparing two files, a standard function of the editor | Not started |

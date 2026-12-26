@@ -1,10 +1,12 @@
 #include "theme_editor_fixture.h"
 
+#include "chrono/dialog/c_dialog_box.h"
 #include "chrono/dialog/c_window_blocker.h"
 #include "chrono/import_export/c_import_export.h"
 #include "chrono/import_export/c_parts_dialog.h"
 #include "chrono/import_export/export_file.h"
 #include "chrono/look/contrast.h"
+#include "chrono/look/ui_theme_json.h"
 #include "chrono/look/window_colours.h"
 #include "chrono/sections_window/pages/c_general_section.h"
 #include "chrono/vs_code_themes/vs_code_colours.h"
@@ -20,13 +22,17 @@
 #include "keyboard_commands.h"
 #include "settings_pages/theme_choice_page.h"
 #include "settings/settings_folder.h"
-
+#include "theme_editor/existing_theme_dialog.h"
 #include <QButtonGroup>
+#include <QPointer>
 
+#include <functional>
+#include <vector>
 // --- Version ------------------------------------------------------------
-// test_vs_code_themes.cpp 2.0.188
+// test_vs_code_themes.cpp 2.0.189
 
 // --- Version history ----------------------------------------------------
+// v2.0.189: Activate theme after import in File > Import...; library 7.1.105
 // v2.0.188: Preview in File > Import...; library 7.1.104
 // v2.0.187: One import and one export for every Chrono program
 // v1.3.186: Initial release
@@ -35,6 +41,8 @@ using chrono::ColourRole;
 using chrono::ColourTable;
 
 namespace {
+
+const QColor severalWindow(0xF0, 0xE0, 0xD0);
 
 // With comments, commas too many, a color with an opacity, a later row that wins, and rows for one language.
 const QByteArray night = R"({
@@ -145,10 +153,21 @@ private slots:
     void importInTheMenuFile();
     void previewInTheMenuFile();
     void previewOfOneOfSeveralThemes();
+    void whatPreviewShowsIsActivated_data();
+    void whatPreviewShowsIsActivated();
+    void themesThatAreOnlyAdded();
+    void activatedThemesAndSettings();
+    void anActivatedThemeWithAnotherName();
+    void anActivatedThemeThatCantBeKept();
     void exportInTheThemeEditor();
 
 private:
     QString at(const QString &name) const { return m_files.filePath(name); }
+    // Three editor themes, a light UI theme with severalWindow for its windows, and these settings.
+    void writeSeveral(const QJsonObject &settings);
+    // File > Import... of this file: `first` with the tick boxes, then Import, then a step for each further window.
+    void importsInTheMenuFile(const QString &file, bool isActivated, const std::vector<std::function<void(QWidget *)>> &steps = {},
+                              const std::function<void(CPartsDialog &)> &first = {});
     static QColor windowColor() { return QApplication::palette().color(QPalette::Window); }
     TextStyler *styler() const { return m_window->textStyler(); }
     static QString customFile() { return settings_folder::folder() + "ui-themes/custom.json"; }
@@ -893,6 +912,199 @@ void TestVsCodeThemes::previewOfOneOfSeveralThemes()
     QCOMPARE(shown({{"editor/light-mode-colors", "C light.json"}}), QColor("#E0E0E0"));
     styler()->showMode(chrono_text::TextMode::Dark);
     QCOMPARE(shown({{"editor/light-mode-colors", "C light.json"}}), QColor("#101010"));
+}
+
+void TestVsCodeThemes::importsInTheMenuFile(const QString &file, bool isActivated, const std::vector<std::function<void(QWidget *)>> &steps,
+                                            const std::function<void(CPartsDialog &)> &first)
+{
+    choosesFiles({at(file)});
+    std::size_t done = 0;
+    QPointer<QWidget> last;
+    QObject running;
+    const std::function<void()> look = [&] {
+        QTimer::singleShot(1, &running, look);
+        QWidget *current = CWindowBlocker::current();
+        if (current == nullptr || !current->isVisible() || current == last)
+            return;
+        last = current;
+        if (auto *dialog = qobject_cast<CPartsDialog *>(current)) {
+            dialog->activateBox()->setChecked(isActivated);
+            if (first)
+                first(*dialog);
+            dialog->actionButton()->click();
+        } else if (done < steps.size()) {
+            steps[done++](current);
+        } else {
+            current->close();
+            QFAIL("a window that was not expected");
+        }
+    };
+    look();
+    m_preferences->importExport().importFiles(m_window.get());
+    QCOMPARE(done, steps.size());
+}
+
+void TestVsCodeThemes::whatPreviewShowsIsActivated_data()
+{
+    QTest::addColumn<chrono_text::Theme>("theme");
+    QTest::addColumn<QString>("file");
+    QTest::addColumn<bool>("hasUiTheme");
+    for (const auto &[name, theme] : {std::pair("light", chrono_text::Theme::Light), std::pair("dark", chrono_text::Theme::Dark),
+                                      std::pair("high contrast", chrono_text::Theme::HighContrastLight)}) {
+        for (const bool hasUiTheme : {true, false}) {
+            QTest::addRow("%s, VS Code, %d", name, hasUiTheme) << theme << "Night.jsonc" << hasUiTheme;
+            QTest::addRow("%s, Chrono, %d", name, hasUiTheme) << theme << "several.json" << hasUiTheme;
+        }
+    }
+}
+
+void TestVsCodeThemes::whatPreviewShowsIsActivated()
+{
+    QFETCH(chrono_text::Theme, theme);
+    QFETCH(QString, file);
+    QFETCH(bool, hasUiTheme);
+    window()->closeWithoutAsking();
+    QTRY_VERIFY(window() == nullptr);
+    writeSeveral({});
+    m_appearance->setTheme(theme);
+    m_appearance->save();
+    const QColor windows = windowColor();
+    const ModeThemes modes = styler()->modeThemes();
+    QColor shownWindows;
+    QColor shownText;
+    importsInTheMenuFile(file, true, {}, [&](CPartsDialog &dialog) {
+        dialog.box(FilePart::UiTheme)->setChecked(hasUiTheme);
+        dialog.previewBox()->setChecked(true);
+        shownWindows = windowColor();
+        shownText = styler()->theme().normalBackground();
+        // The import is the same without the preview.
+        if (file == "Night.jsonc")
+            dialog.previewBox()->setChecked(false);
+    });
+    QCOMPARE(windowColor(), shownWindows);
+    QCOMPARE(styler()->theme().normalBackground(), shownText);
+    QCOMPARE(windowColor() == windows, !hasUiTheme);
+    QCOMPARE(m_appearance->theme(), hasUiTheme ? chrono_text::Theme::Custom : theme);
+    // Only for the mode in use, and kept.
+    const TextMode mode = textModeOf(m_window.get());
+    const QString own = file == "Night.jsonc" ? "Night.json" : mode == TextMode::Dark ? "A dark.json" : "B light.json";
+    QCOMPARE(styler()->themeInUse(), own);
+    ModeThemes expected = modes;
+    expected.set(mode, own);
+    QCOMPARE(styler()->modeThemes(), expected);
+    QCOMPARE(m_settings->value(chrono_text::themeKeyOf(mode)).toString(), own);
+    if (file == "several.json")
+        QVERIFY(QFile::exists(text_themes::ownFile("A dark.json")) && QFile::exists(text_themes::ownFile("C light.json")));
+}
+
+void TestVsCodeThemes::themesThatAreOnlyAdded()
+{
+    window()->closeWithoutAsking();
+    QTRY_VERIFY(window() == nullptr);
+    const ModeThemes modes = styler()->modeThemes();
+    const QColor windows = windowColor();
+    const QColor text = styler()->theme().normalBackground();
+    const chrono_text::Theme theme = m_appearance->theme();
+    importsInTheMenuFile("Night.jsonc", false, {}, [](CPartsDialog &dialog) { dialog.previewBox()->setChecked(true); });
+    QCOMPARE(windowColor(), windows);
+    QCOMPARE(styler()->theme().normalBackground(), text);
+    QCOMPARE(styler()->modeThemes(), modes);
+    QCOMPARE(m_appearance->theme(), theme);
+    QVERIFY(m_appearance->custom().isThere() && QFile::exists(customFile()) && styler()->themeNames().contains("Night.json"));
+    // There is one Custom: in use, it shows what comes in.
+    m_appearance->setTheme(chrono_text::Theme::Custom);
+    m_appearance->save();
+    QCOMPARE(windowColor(), QColor("#0A1A2A"));
+    writeSeveral({});
+    importsInTheMenuFile("several.json", false);
+    QCOMPARE(windowColor(), severalWindow);
+    QCOMPARE(styler()->modeThemes(), modes);
+}
+
+void TestVsCodeThemes::activatedThemesAndSettings()
+{
+    window()->closeWithoutAsking();
+    QTRY_VERIFY(window() == nullptr);
+    m_appearance->setTheme(chrono_text::Theme::Light);
+    m_appearance->save();
+    const QJsonObject settings{{"appearance/theme", "dark"}, {"editor/light-mode-colors", "C light.json"}, {"editor/dark-mode-colors", "A dark.json"}};
+    writeSeveral(settings);
+    // Not activated: the settings decide.
+    importsInTheMenuFile("several.json", false);
+    QCOMPARE(m_appearance->theme(), chrono_text::Theme::Dark);
+    QCOMPARE(styler()->themeInUse(), QString("A dark.json"));
+    // Activated: the UI theme, which is light, and the light editor theme that the settings choose.
+    const auto overwrite = [](QWidget *asks) { qobject_cast<chrono_text::ExistingThemeDialog *>(asks)->overwriteButton()->click(); };
+    importsInTheMenuFile("several.json", true, {overwrite, overwrite, overwrite});
+    QCOMPARE(m_appearance->theme(), chrono_text::Theme::Custom);
+    QCOMPARE(m_settings->value("appearance/theme").toString(), QString("custom"));
+    QCOMPARE(windowColor(), severalWindow);
+    QCOMPARE(styler()->themeInUse(), QString("C light.json"));
+    // Without the UI theme the settings decide about light and dark, and the text has the theme that Preview showed.
+    QColor shown;
+    importsInTheMenuFile("several.json", true, {overwrite, overwrite, overwrite}, [&](CPartsDialog &dialog) {
+        dialog.box(FilePart::UiTheme)->setChecked(false);
+        dialog.previewBox()->setChecked(true);
+        shown = styler()->theme().normalBackground();
+    });
+    QCOMPARE(m_appearance->theme(), chrono_text::Theme::Dark);
+    QCOMPARE(styler()->theme().normalBackground(), shown);
+    QCOMPARE(styler()->modeThemes().dark, QString("C light.json"));
+}
+
+void TestVsCodeThemes::anActivatedThemeWithAnotherName()
+{
+    window()->closeWithoutAsking();
+    QTRY_VERIFY(window() == nullptr);
+    importsInTheMenuFile("Night.jsonc", false);
+    const ModeThemes modes = styler()->modeThemes();
+    const auto noUiTheme = [](CPartsDialog &dialog) { dialog.box(FilePart::UiTheme)->setChecked(false); };
+    // Left out: nothing is activated.
+    importsInTheMenuFile("Night.jsonc", true, {[](QWidget *asks) { qobject_cast<chrono_text::ExistingThemeDialog *>(asks)->cancelButton()->click(); }}, noUiTheme);
+    QCOMPARE(styler()->modeThemes(), modes);
+    importsInTheMenuFile("Night.jsonc", true, {[](QWidget *asks) {
+                             auto *existing = qobject_cast<chrono_text::ExistingThemeDialog *>(asks);
+                             existing->field()->setText("Evening");
+                             existing->renameButton()->click();
+                         }}, noUiTheme);
+    QCOMPARE(styler()->themeInUse(), QString("Evening.json"));
+}
+
+void TestVsCodeThemes::anActivatedThemeThatCantBeKept()
+{
+    window()->closeWithoutAsking();
+    QTRY_VERIFY(window() == nullptr);
+    m_settings->sync();
+    const QString before = styler()->themeInUse();
+    const QFile::Permissions permissions = QFile::permissions(m_settings->fileName());
+    QVERIFY(QFile::setPermissions(m_settings->fileName(), QFile::ReadOwner));
+    QString said;
+    importsInTheMenuFile("Night.jsonc", true, {[&said](QWidget *box) {
+                             said = qobject_cast<CDialogBox *>(box)->text();
+                             qobject_cast<CDialogBox *>(box)->accept();
+                         }}, [](CPartsDialog &dialog) { dialog.box(FilePart::UiTheme)->setChecked(false); });
+    QFile::setPermissions(m_settings->fileName(), permissions);
+    QVERIFY2(said.contains("can't be written"), qPrintable(said));
+    QCOMPARE(styler()->themeInUse(), before);
+    QVERIFY(QFile::exists(text_themes::ownFile("Night.json")));
+}
+
+void TestVsCodeThemes::writeSeveral(const QJsonObject &settings)
+{
+    const auto theme = [](bool isDark, const char *background) {
+        LayeredTheme made;
+        made.isDark = isDark;
+        made.general["Default Style"].background = QColor(background);
+        return chrono_text::theme_object::from(made);
+    };
+    chrono::ExportFile file;
+    if (!settings.isEmpty())
+        file.setSettings("Chrono Text", settings);
+    ColourTable colors = ColourTable::light();
+    colors.setColour(ColourRole::WindowBackground, severalWindow);
+    file.setUiTheme(QJsonDocument::fromJson(chrono::uiThemeJson({}, colors, "Chrono Text", "1")).object()["ui-theme"].toObject());
+    file.setEditorThemes({{"A dark", theme(true, "#101010")}, {"B light", theme(false, "#F0F0F0")}, {"C light", theme(false, "#E0E0E0")}});
+    QVERIFY(file.write(at("several.json"), "Chrono Text").isEmpty());
 }
 
 void TestVsCodeThemes::importInTheMenuFile()

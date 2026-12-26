@@ -913,3 +913,7 @@ Five rounds of review found: a byte order mark that hid a UI theme, a full disk 
 ## 2.0.188 (26 December 2026)
 
 The tick box "Preview" in the dialog of File › Import... (D-006), with the shared library 7.1.104. `TextStyler::showPreview()` puts a theme over the one in use and the one that is edited, without changing which those are.
+
+## 2.0.189 (26 December 2026)
+
+The tick box "Activate theme after import" in the dialog of File › Import... (D-007), with the shared library 7.1.105. `ChronoTextParts::themeToShow()` picks the editor theme for the preview and for activating it.

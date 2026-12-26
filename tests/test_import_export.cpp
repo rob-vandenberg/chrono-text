@@ -76,9 +76,10 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// test_import_export.cpp 2.0.187
+// test_import_export.cpp 2.0.189
 
 // --- Version history ----------------------------------------------------
+// v2.0.189: Activate theme after import in File > Import...; library 7.1.105
 // v2.0.187: One import and one export for every Chrono program
 // v1.3.186: High-contrast light and dark, borders in themes
 // v1.3.177: The two default themes name Cascadia Mono
@@ -296,6 +297,9 @@ TestImportExport::Step TestImportExport::take(const std::optional<QList<FilePart
             }
             QCOMPARE(dialog->chosen().size(), parts->size());
         }
+        // The settings say which themes are in use; test_vs_code_themes activates them.
+        if (dialog->activateBox() != nullptr)
+            dialog->activateBox()->setChecked(false);
         dialog->actionButton()->click();
     };
 }

@@ -20,6 +20,7 @@
 #include "chrono/import_export/c_window_parts.h"
 #include "editor_themes/layered_theme.h"
 
+#include <QMap>
 #include <QString>
 #include <QStringList>
 
@@ -28,9 +29,10 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// chrono_text_parts.h 2.0.188
+// chrono_text_parts.h 2.0.189
 
 // --- Version history ----------------------------------------------------
+// v2.0.189: Activate theme after import in File > Import...; library 7.1.105
 // v2.0.188: Preview in File > Import...; library 7.1.104
 // v2.0.187: New: one import and one export for every Chrono program
 
@@ -39,7 +41,7 @@ namespace chrono_text {
 class KeyboardCommands;
 class TextStyler;
 class ThemeEditorWindow;
-
+enum class TextMode;
 // What Chrono Text has for the import and the export of every Chrono program: besides the settings, the UI theme and the keyboard shortcuts its editor
 // themes, and the files of other programs and of its own older versions.
 class ChronoTextParts : public CWindowParts
@@ -64,31 +66,32 @@ public:
     void leaveOutDamaged(chrono::ExportFile &file) const override;
     std::optional<CFoundFile> findOther(const QString &path, const QByteArray &content) const override;
     QJsonObject editorThemeOf(const chrono::VsCodeTheme &theme) const override;
-    // The editor theme too: of several the one that the settings in the file choose for the mode that shows, else the first one for that mode, else the
-    // first one.
+    // The editor theme too, that of themeToShow().
     bool canPreview(chrono::FilePart part) const override;
     void preview(const CFoundFile &file, const QList<chrono::FilePart> &parts) override;
     bool prepare(CFoundFile &file, const CChosenParts &chosen) override;
     QStringList take(chrono::FilePart part, const CFoundFile &file, const CChosenParts &chosen, QStringList &failed) override;
+    void activate(QStringList &failed) override;
 
 private:
     // With the theme files they come to.
     using Themes = std::vector<std::pair<QString, LayeredTheme>>;
 
-    std::optional<TextTheme> toPreview(const chrono::ExportFile &file) const;
+    // The one editor theme of the file that Preview shows and that is activated, by its name there, when these parts come in: the one that the settings in
+    // the file choose for the mode that shows then, else the first one for that mode, else the first one.
+    QString themeToShow(const CFoundFile &file, const QList<chrono::FilePart> &parts) const;
     // Gives each theme its file in the folder of the user's themes, after a question when its name exists; Cancel leaves that one out.
-    void nameThemes(CFoundFile &file, QWidget *over) const;
+    void nameThemes(CFoundFile &file, QWidget *over);
     // The file a theme gets, after a question when its name is one of `names` or no file can have it; empty: not this one.
     static QString fileFor(const QString &name, const QStringList &names, QWidget *over);
     // Returns those that are written.
     QStringList takeSettingsBesideEditor(CFoundFile file, const CChosenParts &chosen, QStringList &failed);
     Themes save(const Themes &themes, QStringList &failed);
-    // Each for the mode that it is for.
-    void choose(const Themes &themes);
-
+    void choose(const QMap<TextMode, QString> &themes);
     KeyboardCommands &m_commands;
     TextStyler &m_styler;
     Windows m_windows;
+    QString m_toActivate;  // the theme that activate() puts in use, by its name in the file and then by its theme file
 };
 
 } // namespace chrono_text

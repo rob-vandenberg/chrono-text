@@ -33,10 +33,15 @@
 
 class ScintillaEditBase;
 
+namespace chrono {
+class ColourTable;
+}
+
 // --- Version ------------------------------------------------------------
-// text_styler.h 2.0.188
+// text_styler.h 2.0.189
 
 // --- Version history ----------------------------------------------------
+// v2.0.189: Activate theme after import in File > Import...; library 7.1.105
 // v2.0.188: Preview in File > Import...; library 7.1.104
 // v2.0.187: One import and one export for every Chrono program
 // v1.3.186: Every part of the text area can differ per language
@@ -82,6 +87,7 @@ QString installedFont(const QString &name);
 // What the interface is like now; each has a theme of the text area of its own.
 enum class TextMode { Light, Dark, HighContrastLight, HighContrastDark };
 TextMode textModeOf(const QWidget *window);
+TextMode textModeOf(const chrono::ColourTable &colors);
 // The theme that the program ships for the mode.
 const QString &defaultThemeOf(TextMode mode);
 

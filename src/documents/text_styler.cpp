@@ -48,9 +48,10 @@
 #include <array>
 
 // --- Version ------------------------------------------------------------
-// text_styler.cpp 2.0.188
+// text_styler.cpp 2.0.189
 
 // --- Version history ----------------------------------------------------
+// v2.0.189: Activate theme after import in File > Import...; library 7.1.105
 // v2.0.188: Preview in File > Import...; library 7.1.104
 // v1.3.186: Every part of the text area can differ per language
 // v1.3.179: The line numbers keep the font and size of normal text when those come from Preferences
@@ -361,10 +362,14 @@ void applyTextTheme(ScintillaEditBase *area, const TextTheme &theme, const QStri
 
 TextMode textModeOf(const QWidget *window)
 {
-    const ColourTable &colours = coloursOf(window);
-    if (colours.isHighContrast())
-        return colours.isDark() ? TextMode::HighContrastDark : TextMode::HighContrastLight;
-    return colours.isDark() ? TextMode::Dark : TextMode::Light;
+    return textModeOf(coloursOf(window));
+}
+
+TextMode textModeOf(const ColourTable &colors)
+{
+    if (colors.isHighContrast())
+        return colors.isDark() ? TextMode::HighContrastDark : TextMode::HighContrastLight;
+    return colors.isDark() ? TextMode::Dark : TextMode::Light;
 }
 
 const QString &defaultThemeOf(TextMode mode)
