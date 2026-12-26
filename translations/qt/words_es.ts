@@ -5,7 +5,7 @@
     <name>QPlatformTheme</name>
     <message>
       <source>Restore Defaults</source>
-      <translation>Restaurar valores predeterminados</translation>
+      <translation>Restaurar predeterminados</translation>
     </message>
   </context>
   <context>

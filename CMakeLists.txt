@@ -1,10 +1,11 @@
 cmake_minimum_required(VERSION 3.16)
-project(chrono-text VERSION 2.0.191 LANGUAGES CXX)
+project(chrono-text VERSION 2.0.192 LANGUAGES CXX)
 
 # --- Version ------------------------------------------------------------
-# CMakeLists.txt 2.0.191
+# CMakeLists.txt 2.0.192
 
 # --- Version history ----------------------------------------------------
+# v2.0.192: Preferences and Keyboard Shortcuts are as small as 760 x 600 in every language; test_smallest_window; library 7.1.108
 # v2.0.191: The title bar of the Import window names the file; library 7.1.107
 # v2.0.190: Moving stripes while an update is installed; library 7.1.106
 # v2.0.189: Activate theme after import in File > Import...; library 7.1.105
@@ -237,8 +238,8 @@ if(POLICY CMP0135)
     cmake_policy(SET CMP0135 NEW)  # the files of the archive get the time of the download
 endif()
 FetchContent_Declare(chrono_cpp_library
-    URL https://github.com/rob-vandenberg/chrono-cpp-library/archive/refs/tags/7.1.107.tar.gz
-    URL_HASH SHA256=901a9773183e2dfb88472f90a2d3a52739184c8ca510e4df61b9c57731f0b761)
+    URL https://github.com/rob-vandenberg/chrono-cpp-library/archive/refs/tags/7.1.108.tar.gz
+    URL_HASH SHA256=d829dea41ce988c7ab5db7d0770b5ac357af3a717905197ccfc1e0ad6286f4f5)
 if(NOT DEFINED FETCHCONTENT_SOURCE_DIR_CHRONO_CPP_LIBRARY AND EXISTS "${CMAKE_SOURCE_DIR}/../chrono-cpp-library/CMakeLists.txt")
     set(FETCHCONTENT_SOURCE_DIR_CHRONO_CPP_LIBRARY "${CMAKE_SOURCE_DIR}/../chrono-cpp-library")
 endif()
@@ -981,6 +982,11 @@ target_compile_options(test_settings_pages PRIVATE ${CHRONO_TEXT_WARNINGS})
 target_link_libraries(test_settings_pages PRIVATE chrono_text_core Qt6::Test)
 add_test(NAME test_settings_pages COMMAND test_settings_pages)
 set_tests_properties(test_settings_pages PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_QPA_PLATFORM=offscreen:configfile=${CMAKE_SOURCE_DIR}/tests/data/screen_1920x1080.json")
+add_executable(test_smallest_window tests/test_smallest_window.cpp)
+target_compile_options(test_smallest_window PRIVATE ${CHRONO_TEXT_WARNINGS})
+target_link_libraries(test_smallest_window PRIVATE chrono_text_core Qt6::Test)
+add_test(NAME test_smallest_window COMMAND test_smallest_window)
+set_tests_properties(test_smallest_window PROPERTIES TIMEOUT 20 ENVIRONMENT "QT_QPA_PLATFORM=offscreen:configfile=${CMAKE_SOURCE_DIR}/tests/data/screen_1920x1080.json")
 if(NOT WIN32)  # the kinds of files as the desktops of Linux have them
     add_executable(test_desktop_file_types tests/test_desktop_file_types.cpp)
     target_compile_options(test_desktop_file_types PRIVATE ${CHRONO_TEXT_WARNINGS})

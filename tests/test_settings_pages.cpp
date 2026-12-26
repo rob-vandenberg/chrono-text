@@ -52,9 +52,10 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// test_settings_pages.cpp 1.2.173
+// test_settings_pages.cpp 2.0.192
 
 // --- Version history ----------------------------------------------------
+// v2.0.192: Preferences and Keyboard Shortcuts stay 760 wide with a wider font or longer words
 // v1.2.173: No page scrolls sideways at any size
 // v1.2.172: Also runs on Windows
 // v1.2.162: Comment: the window is called Preferences
@@ -224,7 +225,7 @@ void TestSettingsPages::everyPageFitsInTheWindow()
     QTRY_VERIFY(window->isVisible());
     const int firstWidth = which == Which::ThemeEditor ? 854 : 760;  // at 100%
     constexpr int frame = 10;
-    if (longerWords == 0)
+    if (longerWords == 0 || which != Which::ThemeEditor)
         QVERIFY2(qAbs(window->width() - firstWidth * scale / 100) <= frame, qPrintable(QString::number(window->width())));
     if (widerFont != 100) {
         QFont font = window->font();
@@ -268,8 +269,8 @@ void TestSettingsPages::everyPageFitsInTheWindow()
             }
         }
     }
-    // The Preferences window starts at 760: with a wider font and longer words, a page may scroll sideways there (the owner, Q115).
-    const bool mayScrollSideways = which == Which::Preferences && widerFont != 100 && longerWords > 0;
+    // Preferences and Keyboard Shortcuts stay 760 wide: with a wider font or longer words a page may scroll sideways there.
+    const bool mayScrollSideways = which != Which::ThemeEditor && (widerFont != 100 || longerWords > 0);
     QVERIFY2(mayScrollSideways || tooWide.isEmpty(), qPrintable(QStringLiteral("window %1; ").arg(window->width()) + tooWide.join(", ")));
     if (which == Which::Preferences && widerFont == 100 && longerWords == 0)
         QVERIFY(hasSeenIndentation);

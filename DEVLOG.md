@@ -925,3 +925,7 @@ The window "Installing update" has a full bar with moving stripes, from the shar
 ## 2.0.191 (26 December 2026)
 
 The title bar of the Import window names the file, from the shared library 7.1.107 (its D-089).
+
+## 2.0.192 (26 December 2026)
+
+Preferences and Keyboard Shortcuts are never smaller than 760 x 600 at 100%, the same in every language, with the shared library 7.1.108 (its D-090). A page that needs more room gets a scroll bar: in Finnish only Indentation has one at the bottom. `test_smallest_window` checks in every language that the buttons are whole at 760. The Spanish button "Restaurar valores predeterminados" was one pixel too long and is now "Restaurar predeterminados".

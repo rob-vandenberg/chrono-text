@@ -13420,12 +13420,12 @@ msgstr "¿Guardar los cambios que hizo en el tema «%1»?"
 #: ../src/theme_editor/theme_editor_window.cpp:484
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "Restore Defaults"
-msgstr "Restaurar valores predeterminados"
+msgstr "Restaurar predeterminados"
 
 #: ../src/theme_editor/theme_editor_window.cpp:433
 msgctxt "chrono_text::ThemeEditorWindow|"
 msgid "Restore defaults"
-msgstr "Restaurar valores predeterminados"
+msgstr "Restaurar predeterminados"
 
 #: ../src/theme_editor/theme_editor_window.cpp:434
 #, qt-format
