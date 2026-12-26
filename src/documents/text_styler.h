@@ -34,9 +34,10 @@
 class ScintillaEditBase;
 
 // --- Version ------------------------------------------------------------
-// text_styler.h 2.0.187
+// text_styler.h 2.0.188
 
 // --- Version history ----------------------------------------------------
+// v2.0.188: Preview in File > Import...; library 7.1.104
 // v2.0.187: One import and one export for every Chrono program
 // v1.3.186: Every part of the text area can differ per language
 // v1.2.162: Comment: the window is called Preferences
@@ -123,6 +124,9 @@ public:
     // While a theme is edited every tab shows it, whichever theme is in use; nothing: the theme in use again.
     void showEdited(const std::optional<QString> &themeName);
     bool isEditing() const { return m_edited.has_value(); }
+    // Every tab shows this theme for a while, whichever is in use or edited; nothing: as it is without it.
+    void showPreview(const std::optional<TextTheme> &theme);
+    TextMode mode() const { return m_mode; }
     // A theme file came, went or was replaced: shows the theme as it is now.
     void readThemesAgain();
     // A theme file has another name: what used it, uses it on.
@@ -181,6 +185,7 @@ private:
     bool m_sqlBackslashEscapes = true;
     ModeThemes m_themes;
     std::optional<QString> m_edited;
+    std::optional<TextTheme> m_preview;
     std::map<QString, TextTheme> m_changed;
     AllStyles m_allStyles;
     TextFont m_textFont;

@@ -28,9 +28,10 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// chrono_text_parts.h 2.0.187
+// chrono_text_parts.h 2.0.188
 
 // --- Version history ----------------------------------------------------
+// v2.0.188: Preview in File > Import...; library 7.1.104
 // v2.0.187: New: one import and one export for every Chrono program
 
 namespace chrono_text {
@@ -63,6 +64,10 @@ public:
     void leaveOutDamaged(chrono::ExportFile &file) const override;
     std::optional<CFoundFile> findOther(const QString &path, const QByteArray &content) const override;
     QJsonObject editorThemeOf(const chrono::VsCodeTheme &theme) const override;
+    // The editor theme too: of several the one that the settings in the file choose for the mode that shows, else the first one for that mode, else the
+    // first one.
+    bool canPreview(chrono::FilePart part) const override;
+    void preview(const CFoundFile &file, const QList<chrono::FilePart> &parts) override;
     bool prepare(CFoundFile &file, const CChosenParts &chosen) override;
     QStringList take(chrono::FilePart part, const CFoundFile &file, const CChosenParts &chosen, QStringList &failed) override;
 
@@ -70,6 +75,7 @@ private:
     // With the theme files they come to.
     using Themes = std::vector<std::pair<QString, LayeredTheme>>;
 
+    std::optional<TextTheme> toPreview(const chrono::ExportFile &file) const;
     // Gives each theme its file in the folder of the user's themes, after a question when its name exists; Cancel leaves that one out.
     void nameThemes(CFoundFile &file, QWidget *over) const;
     // The file a theme gets, after a question when its name is one of `names` or no file can have it; empty: not this one.

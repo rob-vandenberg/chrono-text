@@ -48,9 +48,10 @@
 #include <array>
 
 // --- Version ------------------------------------------------------------
-// text_styler.cpp 1.3.186
+// text_styler.cpp 2.0.188
 
 // --- Version history ----------------------------------------------------
+// v2.0.188: Preview in File > Import...; library 7.1.104
 // v1.3.186: Every part of the text area can differ per language
 // v1.3.179: The line numbers keep the font and size of normal text when those come from Preferences
 // v1.3.177: A theme that looks the same as the one before shows its own fields in Preferences
@@ -516,6 +517,10 @@ void TextStyler::useOwnExtensions() const
 
 void TextStyler::setTheme(const QString &themeName)
 {
+    if (m_preview) {
+        use(*m_preview);
+        return;
+    }
     // A theme file that is gone or broken: the default theme of the mode.
     const auto changed = m_changed.find(themeName);
     use(changed != m_changed.end() ? changed->second : text_themes::load(themeName, defaultThemeOf(m_mode)));
@@ -613,6 +618,14 @@ void TextStyler::showEdited(const std::optional<QString> &themeName)
     setTheme(shownTheme());
     if (isEditing() != wasEditing)
         emit editingChanged();
+}
+
+void TextStyler::showPreview(const std::optional<TextTheme> &theme)
+{
+    if (!theme && !m_preview)
+        return;
+    m_preview = theme;
+    setTheme(shownTheme());
 }
 
 void TextStyler::readThemesAgain()

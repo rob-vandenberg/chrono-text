@@ -909,3 +909,7 @@ One import and one export, from the shared library 7.1.103 (D-005). The windows 
 Imported editor themes of every kind wait for Apply in the Theme Editor now, not only those of VS Code. Files of every older version still come in, also the one that 0.2.96 wrote itself.
 Export takes the themes as the Theme Editor shows them, saved or not. Settings imported in the Theme Editor together with a theme choose it when it is saved, because until then it has no file.
 Five rounds of review found: a byte order mark that hid a UI theme, a full disk that made every later import fail until a restart, damaged themes that were not named when nothing else was left, and Cancel that did not always do what the requirements say.
+
+## 2.0.188 (26 December 2026)
+
+The tick box "Preview" in the dialog of File › Import... (D-006), with the shared library 7.1.104. `TextStyler::showPreview()` puts a theme over the one in use and the one that is edited, without changing which those are.

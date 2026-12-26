@@ -44,9 +44,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// chrono_text_parts.cpp 2.0.187
+// chrono_text_parts.cpp 2.0.188
 
 // --- Version history ----------------------------------------------------
+// v2.0.188: Preview in File > Import...; library 7.1.104
 // v2.0.187: New: one import and one export for every Chrono program
 
 using chrono::FilePart;
@@ -171,6 +172,37 @@ std::optional<CFoundFile> ChronoTextParts::findOther(const QString &path, const 
 QJsonObject ChronoTextParts::editorThemeOf(const chrono::VsCodeTheme &theme) const
 {
     return vs_code_editor_colors::areIn(theme) ? theme_object::from(vs_code_editor_colors::from(theme)) : QJsonObject();
+}
+
+bool ChronoTextParts::canPreview(FilePart part) const
+{
+    return part == FilePart::EditorThemes || CWindowParts::canPreview(part);
+}
+
+void ChronoTextParts::preview(const CFoundFile &file, const QList<FilePart> &parts)
+{
+    // The UI theme comes first: it can change the mode.
+    CWindowParts::preview(file, parts);
+    m_styler.showPreview(parts.contains(FilePart::EditorThemes) ? toPreview(file.content) : std::nullopt);
+}
+
+std::optional<TextTheme> ChronoTextParts::toPreview(const chrono::ExportFile &file) const
+{
+    const TextMode mode = m_styler.mode();
+    const bool isDark = mode == TextMode::Dark || mode == TextMode::HighContrastDark;
+    const QString chosen = text_themes::savedName(file.settings(programName()).value(themeKeyOf(mode)).toString());
+    std::optional<LayeredTheme> best;
+    const QJsonObject themes = file.editorThemes();
+    for (auto each = themes.begin(); each != themes.end(); ++each) {
+        const std::optional<LayeredTheme> theme = theme_object::read(each.value().toObject(), theme_folder::fileOf(each.key()));
+        if (!theme)
+            continue;
+        if (fileNamed(each.key()) == chosen)
+            return layered_theme::complete(*theme);
+        if (!best || (best->isDark != isDark && theme->isDark == isDark))
+            best = theme;
+    }
+    return best ? std::optional(layered_theme::complete(*best)) : std::nullopt;
 }
 
 bool ChronoTextParts::prepare(CFoundFile &file, const CChosenParts &chosen)
