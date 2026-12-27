@@ -108,9 +108,10 @@
 #include <utility>
 
 // --- Version ------------------------------------------------------------
-// main_window.cpp 1.3.186
+// main_window.cpp 2.0.194
 
 // --- Version history ----------------------------------------------------
+// v2.0.194: Ctrl+Shift+R starts and stops recording (D-009)
 // v1.3.186: High contrast, and Custom with the UI colors of an imported VS Code theme
 // v1.3.180: The windows for files, folders, colors and printing keep their size and place in its settings
 // v1.3.175: A later window asks about its unsaved texts at a log out
@@ -371,6 +372,7 @@ MainWindow::MainWindow(QSettings *settings, const QString &backupFolder, QWidget
     auto *startOrStop = new QAction(this);
     startOrStop->setData(QStringLiteral("Start or Stop Recording"));
     showTranslated(this, [startOrStop] { startOrStop->setText(tr("Start or Stop Recording")); });
+    startOrStop->setShortcut(QKeySequence(QStringLiteral("Ctrl+Shift+R"), QKeySequence::PortableText));
     addAction(startOrStop);
     m_keyboardCommands = new chrono_text::KeyboardCommands(menuBar(), addScaleKeys(this, m_settings), m_customTexts, {m_macros, startOrStop}, m_settings);
     m_keyboardCommands->setRegionalFormats(m_regionalFormats);

@@ -1,7 +1,7 @@
 {
     "Application": {
         "Name": "Chrono Text",
-        "Version": "2.0.193"
+        "Version": "2.0.194"
     },
     "Programs": {
         "Chrono Text": {
@@ -52,6 +52,7 @@
                     "File/Save All": ["Ctrl+Shift+S"],
                     "File/Save As...": ["Ctrl+Alt+S"],
                     "Macro/Playback": ["Ctrl+Shift+P"],
+                    "Macro/Start or Stop Recording": ["Ctrl+Shift+R"],
                     "Search/Bookmark/Next Bookmark": ["F2"],
                     "Search/Bookmark/Previous Bookmark": ["Shift+F2"],
                     "Search/Bookmark/Toggle Bookmark": ["Ctrl+F2"],
@@ -184,7 +185,7 @@
                     "View/Zoom/Zoom Out (Ctrl+Mouse Wheel Down)": ["Ctrl+Num+-"]
                 }
             },
-            "Version": "2.0.193"
+            "Version": "2.0.194"
         }
     }
 }

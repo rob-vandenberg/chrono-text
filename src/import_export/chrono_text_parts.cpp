@@ -45,9 +45,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// chrono_text_parts.cpp 2.0.193
+// chrono_text_parts.cpp 2.0.194
 
 // --- Version history ----------------------------------------------------
+// v2.0.194: The Import window names the program that shortcuts are of (D-009)
 // v2.0.193: Three files with shortcuts for Import... in Keyboard Shortcuts
 // v2.0.189: Activate theme after import in File > Import...; library 7.1.105
 // v2.0.188: Preview in File > Import...; library 7.1.104
@@ -145,6 +146,7 @@ std::optional<CFoundFile> ChronoTextParts::findOther(const QString &path, const 
     CFoundFile found;
     if (const std::optional<keybindings_file::Content> keybindings = keybindings_file::read(content)) {
         found.kind = CFoundFile::Kind::OtherShortcuts;
+        found.program = QStringLiteral("VS Code");
         const auto base = std::make_shared<keybindings_file::Base>(keybindings_file::Base::InUse);
         found.shortcuts = [this, base, own = *keybindings] { return keybindings_file::values(own, m_commands, *base); };
         found.ask = [this, base](QWidget *over) {
@@ -167,6 +169,7 @@ std::optional<CFoundFile> ChronoTextParts::findOther(const QString &path, const 
     }
     if (const std::optional<AddedShortcuts> added = readAddedShortcuts(content)) {
         found.kind = CFoundFile::Kind::OtherShortcuts;
+        found.program = reference_program::name;
         found.shortcuts = [this, own = *added] { return withAdded(own, m_commands); };
         return found;
     }

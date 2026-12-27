@@ -802,7 +802,7 @@ One import and one export, the same in every Chrono program; they come from the 
       imported as any other file: what they bring overwrites and the rest stays, also after another set. `data/keyboard-shortcuts/DIFFERENCES.md` lists what differs.
    7. Import... in Keyboard Shortcuts opens the folder with these files the first time, and later the folder last used with this button, which is remembered apart from that of the other imports. When that folder is gone, the one with the files again. An export never proposes the folder with the files by itself.
 7. The shortcuts file of the reference program is taken by File › Import... and by Keyboard Shortcuts. It holds only what was changed there, so it adds: those commands get their new keys, every other command
-   and the custom texts stay. It is recognized by itself, and nothing on the screen names the program.
+   and the custom texts stay. It is recognized by itself, and the Import window says "This file has the keyboard shortcuts of ..." with the real name of that program, in every language (decision 723).
    1. The checks of Keyboard Shortcuts count, for the result of the whole file: a reserved key and a key that types text aren't taken over. A key that another command has goes to the command of the file, as in 6.1.
    2. The message is that of 6.5. Commands that Chrono Text doesn't have, plugins and own commands: only their number.
    3. Its macros are added as those of 6.3, with their keys and submenu. A step that Chrono Text can't do is left out, and the message names it under "Macros without steps that Chrono Text can't do:". A
@@ -814,7 +814,7 @@ One import and one export, the same in every Chrono program; they come from the 
    2. Other commands and custom texts keep their keys when those are free, and lose them when the ready-made shortcuts need them, also as the first of two keys. Ctrl+, and the keys of the shipped custom texts stay.
 9. The shortcuts file of that editor is taken by File › Import... and by Keyboard Shortcuts, recognized by what is in it; comments and a comma too many are allowed. It holds only what was changed there, so it adds.
    When the shortcuts in use aren't those of 8, one question comes: "This file holds only the shortcuts that were changed. Load the default shortcuts of that program first?",
-   with Yes (the default), No and Cancel. Nothing on the screen names that program.
+   with Yes (the default), No and Cancel. The Import window before it says "This file has the keyboard shortcuts of VS Code." (decision 723).
    1. Later lines win. A line can take a key away from a command, or all its keys. A line with a condition counts only when that is about the text having the keyboard. Left out: more than two keys, a command
       with arguments, a key that Chrono Text doesn't know.
    2. The message at the end is that of 6.5. A damaged file changes nothing, and nothing in a file can make the program run or open something.
@@ -1315,7 +1315,7 @@ The user's own texts, each put in by a key, the menu or a list (roadmap step 4; 
 ### Macros (the menu Macro; description 24)
 
 1. The menu: Start Recording, Stop Recording, Playback (Ctrl+Shift+P), Save Current Recorded Macro..., Run a Macro Multiple Times... and Edit Macros..., and under a line the saved macros, each with its
-   key; macros with a submenu stand in it. The first five have buttons in the toolbar. Keyboard Shortcuts › Other also has Start or Stop Recording, one command for both.
+   key; macros with a submenu stand in it. The first five have buttons in the toolbar. Keyboard Shortcuts › Other also has Start or Stop Recording (Ctrl+Shift+R), one command for both.
    1. Start is grey while recording, and Stop while not. Playback and Save are grey while recording and without a recording. Save makes a copy, as often as it is used.
    2. Start throws the last recording away without a question. The last recording stays until the next one, also after Chrono Text is closed.
 2. While recording, the mouse pointer over the text is the arrow turned round, and the status bar says "Recording" in red, also when it is hidden otherwise; a click on it stops. While a macro is recorded or

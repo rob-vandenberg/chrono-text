@@ -52,9 +52,10 @@
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_macros.cpp 2.0.187
+// test_macros.cpp 2.0.194
 
 // --- Version history ----------------------------------------------------
+// v2.0.194: Ctrl+Shift+R starts and stops recording (D-009)
 // v2.0.187: One import and one export for every Chrono program
 // v1.2.160: Files with clear names and places
 // v1.2.156: Our own modal in place of Qt's
@@ -92,6 +93,7 @@ private slots:
     void nothingClosesByItself();
     void whatIsRecorded();
     void whatCanBeUsedWhen();
+    void oneKeyStartsAndStops();
     void theLastRecordingStays();
     void theStatusBarSaysIt();
 
@@ -411,6 +413,21 @@ void TestMacros::whatCanBeUsedWhen()
     QCOMPARE(usable(), QString("0100"));
     commands().action("Macro/Start or Stop Recording")->trigger();
     QCOMPARE(usable(), QString("1000"));
+}
+
+// Ctrl+Shift+R does both, and isn't recorded itself.
+void TestMacros::oneKeyStartsAndStops()
+{
+    const auto isRecording = [this] { return action(Command::StopRecording)->isEnabled(); };
+    QVERIFY(!isRecording());
+    press(Qt::Key_R, Qt::ControlModifier | Qt::ShiftModifier);
+    QVERIFY(isRecording());
+    type("ab");
+    press(Qt::Key_R, Qt::ControlModifier | Qt::ShiftModifier);
+    QVERIFY(!isRecording());
+    use(Command::PlayMacro);
+    QCOMPARE(text(), QByteArray("abab"));
+    QVERIFY(!isRecording());
 }
 
 void TestMacros::theLastRecordingStays()

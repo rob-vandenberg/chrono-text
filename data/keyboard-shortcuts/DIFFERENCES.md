@@ -2,9 +2,9 @@
 
 The three files in this folder come with the program, in its folder `keyboard-shortcuts`, and Import... in Keyboard Shortcuts offers them:
 
-1. `chrono-text.json`: the default keys of Chrono Text, 182 commands.
+1. `chrono-text.json`: the default keys of Chrono Text, 183 commands.
 2. `vs-code.json`: the default keys of VS Code for the commands that both programs have, 123 commands.
-3. `reference-program.json`: the default keys of the reference program for the commands that both programs have, 175 commands. Its name beside the program is that of the program itself.
+3. `reference-program.json`: the default keys of the reference program for the commands that both programs have, 176 commands. Its name beside the program is that of the program itself.
 
 A command that isn't in a file keeps the keys it has, unless the file needs one of them for another command. The custom texts and macros are in none of the files.
 Two keys of VS Code are left out on purpose: F1 stays with About, and `Ctrl+Alt+-` with User-interface scaling, Smaller.
@@ -107,7 +107,7 @@ Everything that differs, 8 commands. The text area has the same keys in both.
 
 ## Not in the set of VS Code
 
-83 commands of our own set.
+84 commands of our own set.
 
 | Command | Chrono Text | VS Code | Reference program |
 |---|---|---|---|
@@ -131,6 +131,7 @@ Everything that differs, 8 commands. The text area has the same keys in both.
 | File > Reload from Disk | `Ctrl+R` | (not in the file) | `Ctrl+R` |
 | File > Save All | `Ctrl+Shift+S` | (not in the file) | `Ctrl+Shift+S` |
 | Macro > Playback | `Ctrl+Shift+P` | (not in the file) | `Ctrl+Shift+P` |
+| Macro > Start or Stop Recording | `Ctrl+Shift+R` | (not in the file) | `Ctrl+Shift+R` |
 | Search > Bookmark > Next Bookmark | `F2` | (not in the file) | `F2` |
 | Search > Bookmark > Previous Bookmark | `Shift+F2` | (not in the file) | `Shift+F2` |
 | Search > Bookmark > Toggle Bookmark | `Ctrl+F2` | (not in the file) | `Ctrl+F2` |

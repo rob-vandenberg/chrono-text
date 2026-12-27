@@ -36,14 +36,16 @@
 #include <QSettings>
 #include <QTemporaryDir>
 #include <QTimer>
+#include <QUrl>
 #include <QtTest>
 
 #include <memory>
 
 // --- Version ------------------------------------------------------------
-// test_keyboard_shortcuts.cpp 1.2.156
+// test_keyboard_shortcuts.cpp 2.0.194
 
 // --- Version history ----------------------------------------------------
+// v2.0.194: Ctrl+Shift+R starts and stops recording (D-009)
 // v1.2.156: The boxes are a CDialogBox
 // v1.0.133: Uses the Chrono C++ library
 // v0.2.120: A key of the number pad is named Num5
@@ -160,6 +162,8 @@ private slots:
     void theTextAreaFollowsItsKeys();
     void theKeysAreKeptForTheNextStart();
     void aDamagedSettingsFileGivesNoAmbiguousKey();
+    void aNewDefaultKeyLeavesTheKeysOfTheUser_data();
+    void aNewDefaultKeyLeavesTheKeysOfTheUser();
 
 private:
     void startProgram();
@@ -424,6 +428,34 @@ void TestKeyboardShortcuts::aDamagedSettingsFileGivesNoAmbiguousKey()
     QCOMPARE(m_section->shownKeys("File/Open..."), QStringList({"F9"}));  // the first in the list has it
     QCOMPARE(m_section->shownKeys(save), QStringList({"Ctrl+D"}));
     QVERIFY(m_section->shownKeys(duplicate).isEmpty());
+}
+
+void TestKeyboardShortcuts::aNewDefaultKeyLeavesTheKeysOfTheUser_data()
+{
+    QTest::addColumn<QString>("command");
+    QTest::addColumn<QStringList>("keys");
+    QTest::newRow("a command") << save << QStringList({"Ctrl+S", "Ctrl+Shift+R"});
+    QTest::newRow("the first of two keys") << save << QStringList({"Ctrl+S", "Ctrl+Shift+R, A"});
+    QTest::newRow("the text area") << deleteLine << QStringList({"Ctrl+Shift+R"});
+    QTest::newRow("a custom text") << "Custom text/dash" << QStringList({"Ctrl+Shift+R"});
+}
+
+// Ctrl+Shift+R came with 2.0.194.
+void TestKeyboardShortcuts::aNewDefaultKeyLeavesTheKeysOfTheUser()
+{
+    QFETCH(const QString, command);
+    QFETCH(const QStringList, keys);
+    const QString startOrStop = QStringLiteral("Macro/Start or Stop Recording");
+    QCOMPARE(m_section->shownKeys(startOrStop), QStringList({"Ctrl+Shift+R"}));
+    QString kept = keys.join(' ');
+    m_settings->setValue("keyboard-shortcuts/" + QString::fromLatin1(QUrl::toPercentEncoding(command)), kept.replace(", ", ","));
+    startProgram();
+    QCOMPARE(m_section->shownKeys(command), keys);
+    QVERIFY(m_section->shownKeys(startOrStop).isEmpty());
+    QVERIFY(!m_section->hasChanges());
+    m_section->restoreDefaults();
+    QCOMPARE(m_section->shownKeys(startOrStop), QStringList({"Ctrl+Shift+R"}));
+    QVERIFY(!m_section->shownKeys(command).contains("Ctrl+Shift+R"));
 }
 
 QTEST_MAIN(TestKeyboardShortcuts)

@@ -933,3 +933,7 @@ Preferences and Keyboard Shortcuts are never smaller than 760 x 600 at 100%, the
 ## 2.0.193 (26 December 2026)
 
 Three files with shortcuts come with the program, beside it in `keyboard-shortcuts/`: the default keys of Chrono Text, those of VS Code and those of the reference program (D-008), with the shared library 7.1.109 (its D-091). Import... in Keyboard Shortcuts opens their folder and always shows its window. A theme of the reference program is called by its real name. `test_shortcut_sets` checks that each file comes in completely and that the first one equals the default keys; the package check and `build.bat` check that all three are there.
+
+## 2.0.194 (27 December 2026)
+
+Start or Stop Recording has Ctrl+Shift+R as its default key, in the program and in its two files with shortcuts (D-009). A user's own Ctrl+Shift+R stays with the command that has it. The Import window names the program that a file with shortcuts is of, with the shared library 7.1.110 (its D-092).

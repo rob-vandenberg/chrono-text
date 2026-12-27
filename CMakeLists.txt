@@ -1,10 +1,11 @@
 cmake_minimum_required(VERSION 3.16)
-project(chrono-text VERSION 2.0.193 LANGUAGES CXX)
+project(chrono-text VERSION 2.0.194 LANGUAGES CXX)
 
 # --- Version ------------------------------------------------------------
-# CMakeLists.txt 2.0.193
+# CMakeLists.txt 2.0.194
 
 # --- Version history ----------------------------------------------------
+# v2.0.194: Ctrl+Shift+R starts and stops recording, the Import window names the program; library 7.1.110
 # v2.0.193: Three files with shortcuts for Import... in Keyboard Shortcuts, test_shortcut_sets; library 7.1.109
 # v2.0.192: Preferences and Keyboard Shortcuts are as small as 760 x 600 in every language; test_smallest_window; library 7.1.108
 # v2.0.191: The title bar of the Import window names the file; library 7.1.107
@@ -239,8 +240,8 @@ if(POLICY CMP0135)
     cmake_policy(SET CMP0135 NEW)  # the files of the archive get the time of the download
 endif()
 FetchContent_Declare(chrono_cpp_library
-    URL https://github.com/rob-vandenberg/chrono-cpp-library/archive/refs/tags/7.1.109.tar.gz
-    URL_HASH SHA256=2d87b09efb4374ea3ae8817363950d76a20b9c518fd6d4890b44802377f707c2)
+    URL https://github.com/rob-vandenberg/chrono-cpp-library/archive/refs/tags/7.1.110.tar.gz
+    URL_HASH SHA256=bf0df8b577fb6fe30522809107da922e6fd53e386d19dd2581bf42a4a115997c)
 if(NOT DEFINED FETCHCONTENT_SOURCE_DIR_CHRONO_CPP_LIBRARY AND EXISTS "${CMAKE_SOURCE_DIR}/../chrono-cpp-library/CMakeLists.txt")
     set(FETCHCONTENT_SOURCE_DIR_CHRONO_CPP_LIBRARY "${CMAKE_SOURCE_DIR}/../chrono-cpp-library")
 endif()

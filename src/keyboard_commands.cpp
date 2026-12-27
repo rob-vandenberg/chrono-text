@@ -38,9 +38,10 @@
 #include <tuple>
 
 // --- Version ------------------------------------------------------------
-// keyboard_commands.cpp 1.3.176
+// keyboard_commands.cpp 2.0.194
 
 // --- Version history ----------------------------------------------------
+// v2.0.194: Ctrl+Shift+R starts and stops recording (D-009)
 // v1.3.176: Chrono Text in twelve more languages
 // v1.0.139: Localization is called Regional Formats
 // v0.2.120: A command runs with its own key of the number pad
@@ -153,6 +154,7 @@ KeyboardCommands::KeyboardCommands(QMenuBar *menuBar, const QList<QAction *> &sc
             Entry entry;
             entry.id = name + QLatin1Char('/') + macros.startOrStop->data().toString();
             entry.action = macros.startOrStop;
+            entry.defaults = macros.startOrStop->shortcuts();
             entry.menus = {top->menu()};
             entry.place = RemainingPlace;
             add(entry);

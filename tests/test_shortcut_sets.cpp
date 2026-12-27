@@ -56,9 +56,10 @@
 #include <vector>
 
 // --- Version ------------------------------------------------------------
-// test_shortcut_sets.cpp 2.0.193
+// test_shortcut_sets.cpp 2.0.194
 
 // --- Version history ----------------------------------------------------
+// v2.0.194: The Import window names the program that shortcuts are of (D-009)
 // v2.0.193: Initial release
 
 using namespace chrono_text;
@@ -83,8 +84,8 @@ private slots:
     void aSetAfterAnotherSet();
     void theFolder();
     void theWindowOfTheImport();
-    void aThemeOfTheReferenceProgram();
-
+    void theImportNamesTheProgram_data();
+    void theImportNamesTheProgram();
 private:
     using Step = std::function<void(QWidget *window)>;
     QString at(const QString &name) const { return QDir(m_folder->path()).filePath(name); }
@@ -456,16 +457,34 @@ void TestShortcutSets::theWindowOfTheImport()
     QVERIFY(!m_preferences->shortcutsWindow()->hasChanges());
 }
 
-void TestShortcutSets::aThemeOfTheReferenceProgram()
+void TestShortcutSets::theImportNamesTheProgram_data()
 {
-    write("Mine.xml", "<NotepadPlus><GlobalStyles><WidgetStyle name=\"Default Style\" styleID=\"32\" fgColor=\"123456\" bgColor=\"FFFFFF\"/></GlobalStyles></NotepadPlus>");
-    m_preferences->importExport().setFileDialogs({[this](QWidget *, const QString &) { return QStringList(at("Mine.xml")); }, {}});
+    QTest::addColumn<QByteArray>("content");
+    QTest::addColumn<QString>("program");
+    QTest::addColumn<QString>("sentence");
+    QTest::newRow("a theme of the reference program")
+        << QByteArray("<NotepadPlus><GlobalStyles><WidgetStyle name=\"Default Style\" styleID=\"32\" fgColor=\"123456\" bgColor=\"FFFFFF\"/></GlobalStyles></NotepadPlus>")
+        << reference_program::name << "This is a theme for %1. You can import these parts:";
+    QTest::newRow("shortcuts of the reference program")
+        << QByteArray("<NotepadPlus><InternalCommands><Shortcut id=\"41006\" Ctrl=\"no\" Alt=\"no\" Shift=\"no\" Key=\"120\"/></InternalCommands></NotepadPlus>")
+        << reference_program::name << "This file has the keyboard shortcuts of %1. You can import these parts:";
+    QTest::newRow("shortcuts of VS Code")
+        << QByteArray("[{\"key\": \"f9\", \"command\": \"workbench.action.files.save\"}]") << vsCode << "This file has the keyboard shortcuts of %1. You can import these parts:";
+}
+
+void TestShortcutSets::theImportNamesTheProgram()
+{
+    QFETCH(const QByteArray, content);
+    QFETCH(const QString, program);
+    QFETCH(const QString, sentence);
+    write("Mine", content);
+    m_preferences->importExport().setFileDialogs({[this](QWidget *, const QString &) { return QStringList(at("Mine")); }, {}});
     QStringList sentences;
     for (const auto &language : Appearance::languages()) {
         m_appearance->setLanguage(language.code);
         during({[&](QWidget *window) {
                    for (const QLabel *label : window->findChildren<QLabel *>()) {
-                       if (label->text().contains(reference_program::name))
+                       if (label->text().contains(program))
                            sentences << label->text();
                    }
                    window->close();
@@ -474,7 +493,7 @@ void TestShortcutSets::aThemeOfTheReferenceProgram()
     }
     m_appearance->setLanguage("en_US");
     QCOMPARE(sentences.size(), Appearance::languages().size());
-    QVERIFY2(sentences.contains(QString("This is a theme for %1. You can import these parts:").arg(reference_program::name)), qPrintable(sentences.join('|')));
+    QVERIFY2(sentences.contains(sentence.arg(program)), qPrintable(sentences.join('|')));
 }
 
 int main(int argc, char *argv[])
